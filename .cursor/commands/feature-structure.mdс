@@ -1,0 +1,156 @@
+# FEATURE-STRUCTURE — “Скелет фичи” → документ по структуре
+
+Собирает из пользовательского описания (дерево папок/файлов + роли экранов/коннекторов/VM/компонентов) **структурированный документ**, который удобно использовать как вход для `/plan`, `/sync_rfc` и `/build`.
+
+## Когда использовать
+
+- Когда у вас есть “каркас” новой фичи (как в примере `Catalog` / `Menu`) и вы хотите зафиксировать его в репозитории как живую спецификацию.
+- Когда нужно быстро оформить “структуру фичи” в единый документ до начала кодинга/планирования.
+- Когда нужно стандартизировать подобные описания, чтобы дальше их можно было автоматом превращать в микротаски.
+
+## Выход (куда писать)
+
+Создай новый файл:
+
+- `memory-bank/docs/feature-structure-{YYYYMMDD}-{slug}.md`
+
+Где:
+- `YYYYMMDD` — дата (например, `20260317`)
+- `slug` — kebab-case по ключевой теме, например: `catalog-category-subcategory` или `menu-screens`
+
+Если документ относится к активной задаче из `memory-bank/tasks.md`, добавь в задачу ссылку:
+- `Spec: memory-bank/docs/feature-structure-...md`
+
+## Progressive Rule Loading
+
+```
+Load: .cursor/rules/isolation_rules/Core/memory-bank-paths.mdc
+Load: .cursor/rules/isolation_rules/Core/project-mobile-app.mdc
+Load: .cursor/rules/isolation_rules/Core/carelink-playbook.mdc
+Load: .cursor/rules/isolation_rules/Core/file-structure-component-colocation.mdc
+```
+
+## Входные данные (что ожидается от пользователя)
+
+Обычно это блок вида:
+- Заголовок/номер секции
+- `Feature: <name>`
+- Дерево файлов (путь → файлы/папки)
+- Описание экранов и коннекторов (props, обязанности, события)
+- Общие компоненты
+- ViewModel (state + methods)
+
+Если часть информации отсутствует — **не выдумывай**; пометь как `TBD`.
+
+## Алгоритм преобразования
+
+1. **Нормализуй дерево файлов**
+   - Приведи пути к единому виду (без лишних пробелов, с код-блоком).
+   - Отдельно выдели:
+     - Screens (Triple Split где применимо)
+     - Components (колокация, index.ts реэкспорты)
+     - state/ (VM + types)
+
+2. **Собери “контракт экранов”**
+   - Для каждого Screen/Connector выпиши:
+     - **Responsibilities** (что делает)
+     - **Inputs/Props** (как в описании)
+     - **Events** (callbacks)
+     - **Navigation params** (что берём из route)
+
+3. **Собери “контракт компонентов”**
+   - Для каждого компонента:
+     - props + event handlers
+     - testIDs (если есть интерактив)
+     - зависимости (темизация, локализация, списки)
+
+4. **Зафиксируй VM/State контракт**
+   - state shape (типы, ключи)
+   - методы (сигнатуры)
+   - источники данных (API/React Query/RTK/моки)
+   - пагинация/ошибки/загрузка
+
+5. **Добавь раздел “Открытые вопросы / TBD”**
+   - Навигационные маршруты/типы (`RootStackParamList`) — если не указаны
+   - Где живут моки/fixtures
+   - i18n (Lingui) — какие строки должны быть в коннекторе
+
+6. **Добавь тест-план (коротко)**
+   - Unit: VM (sorting, tags, pagination)
+   - UI: Screen snapshot-like (RNTL), список/пагинация, badges
+   - Integration: навигация category → subcategory → product
+
+## Формат документа (обязательная структура)
+
+Документ должен выглядеть так:
+
+```markdown
+# Feature Structure: {FeatureName} — {Short Title}
+
+**Date:** YYYY-MM-DD
+**Owner:** (optional)
+**Status:** Draft | In review | Accepted
+
+## Summary
+- [1–3 bullets: что это за структура и зачем]
+
+## Scope
+- In scope:
+- Out of scope:
+
+## Directory / File Layout
+```text
+<вставить дерево файлов>
+```
+
+## Screens
+
+### {ScreenName}
+- **File(s):** `...`
+- **Responsibilities:**
+- **Props:**
+- **Events:**
+- **Navigation params:**
+
+## Components
+
+### {ComponentName}
+- **File(s):** `...`
+- **Props:**
+- **Events:**
+- **Notes:** (lists, images, performance, a11y)
+
+## State / ViewModel
+- **Files:** `...`
+- **Types:** (key types)
+- **State:**
+- **Methods:**
+- **Loading/Error:**
+- **Pagination:**
+
+## Data Sources
+- API:
+- Cache:
+- Mocks/fixtures:
+
+## Localization (Lingui)
+- Strings prepared in connector(s): TBD/описание
+
+## Test Plan
+- Unit:
+- Component/UI (RNTL):
+- Navigation/integration:
+
+## Open Questions / TBD
+- [список]
+```
+
+## Usage
+
+```
+/feature-structure
+/feature-structure Catalog category-subcategory
+```
+
+Правило: если пользователь дал несколько фич (как `Catalog` и `Menu`) — создавай **один документ на фичу** (2 файла), либо один общий файл с двумя верхнеуровневыми разделами — выбери вариант, который лучше подходит под дальнейшую работу (если их будут реализовывать отдельно — лучше 2 файла).
+

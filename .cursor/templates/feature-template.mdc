@@ -1,0 +1,129 @@
+---
+description: Universal feature template (structure, layers, flow, tests, RFC)
+globs: "{features/**,screen/**,navigation/**,components/**,hooks/**,services/**,utils/**,modal/**,App.tsx,App.cosmos.tsx,jest.setup.ts}"
+alwaysApply: false
+---
+
+# Feature Template (универсальный)
+
+Используй этот шаблон при создании/рефакторинге любой фичи. Цель — **моделировать структуру** так, чтобы фича была Production Ready: масштабируемая, тестируемая, с явными границами и flow-документацией.
+
+## 1) Эталонное дерево фичи
+
+```text
+features/<feature-name>/
+  index.ts
+
+  domain/
+    types.ts
+    errors.ts
+    rules.ts
+    machine.ts              # (опц.) state machine / transitions (без React)
+
+  data/
+    <Thing>Storage.ts
+    <Thing>Api.ts
+    mappers.ts              # (опц.) преобразования DTO ↔ domain
+
+  hooks/
+    index.ts
+    use<Feature>.ts
+    useGuards.ts
+    useTelemetry.ts
+
+  navigation/
+    index.ts
+    types.ts
+    <Feature>FlowContext.tsx    # (опц.)
+    use<Feature>Navigation.ts
+    use<Feature>StackSetup.ts   # (опц.)
+
+  components/
+    <ComponentName>/
+      <ComponentName>.tsx
+      <ComponentName>.test.tsx
+      <ComponentName>.fixture.tsx
+      index.ts
+
+  screens/
+    <screen-name>/
+      index.ts
+      <ScreenName>.connected.tsx
+      <ScreenName>.screen.tsx
+      <ScreenName>.test.tsx         # (опц.)
+      <ScreenName>.fixture.tsx      # (опц.)
+```
+
+## 2) Границы и зависимости (Clean boundaries)
+
+- **Внешние импорты**: только `@/features/<feature-name>` (через `index.ts`).
+- **Domain**:
+  - не импортирует React, navigation, UI.
+  - содержит правила/ошибки/состояния/машину.
+- **Data**:
+  - содержит storage/api адаптеры и мапперы.
+  - не содержит UI.
+- **Hooks / Connected**:
+  - сшивает domain + data + navigation.
+  - готовит данные/строки/коллбеки для `.screen.tsx`.
+- **UI (`*.screen.tsx`, components)**:
+  - “глупый” рендер: props in → UI out.
+  - не знает, откуда данные, и не трогает storage/api напрямую.
+
+## 3) Моделирование flow (как машина состояний)
+
+- Любой многошаговый сценарий описывается как:
+  - **State** (шаги/состояния),
+  - **Events** (submit/back/skip/cancel/retry),
+  - **Transitions** (таблица или reducer),
+  - **Effects** (I/O: storage/api/navigation) вынесены из чистых transitions.
+
+## 4) Flow options и entry-points
+
+- Все параметры, влияющие на flow, передаются **на входе** (route params / props entry-screen).
+- Для nested flows: entry params → `initialParams` первого nested экрана.
+- Опции должны быть типизированы и не быть “магическими строками”.
+
+## 5) Guards (обязательны)
+
+На entry-point (экран/модалка/route) проверять:
+- наличие данных в storage,
+- валидность route params,
+- доступность платформенных возможностей.
+
+При проблемах: **мягкий fallback** (перенаправление/замена экрана/понятное сообщение), без dead-end.
+
+## 6) Логи и наблюдаемость
+
+- Логи структурированные, без секретов.
+- Минимальный набор:
+  - `eventId`, `flowId/correlationId`, `step`, `result`, `durationMs`, `errorKey`.
+- Логирование не живёт в UI — только domain/service или тонкий адаптер.
+
+## 7) RFC и диаграммы (для сложных фич — обязательно)
+
+Если фича нетривиальная (auth/onboarding/security/nested-flow):
+- создать RFC с диаграммами в Mermaid:
+  - user flow / sequence,
+  - state machine.
+- RFC включает: цели/нецели, интеграции, error model, logging, test plan.
+
+## 8) Тестовая матрица (Production Ready)
+
+- UI-level (RNTL) тесты для критичных flow:
+  - happy-path,
+  - ошибки и edge-cases,
+  - переходы шагов,
+  - guard/fallback,
+  - двойной тап / быстрые переходы (race).
+- Domain-level: чистые тесты правил/машины (быстрые, без RN).
+- Инфраструктура моков — централизованно в `jest.setup.ts` (storage/safe-area/i18n/svg/icons/permissions).
+
+## 9) Definition of Done (шаблон)
+
+- **Код**: границы фичи соблюдены, нет deep-import наружу/внутрь чужих фич.
+- **Flow**: states/events/transitions ясны, options типизированы, guards есть.
+- **Тесты**: зелёные, матрица покрывает ключевые сценарии.
+- **RFC**: для сложной фичи есть RFC + Mermaid диаграммы.
+- **Логи**: ключевые события покрыты, секреты не логируются.
+

@@ -1,0 +1,29 @@
+---
+description: Carelink screen pattern — Triple Split and screen by id. Load when editing files in screen/.
+globs: "**/screen/**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Screens: Triple Split and screen by id
+
+When working with files in **`screen/`** follow the Carelink screen pattern and variants by screen type.
+
+## Triple Split (mandatory)
+
+- **Three files per screen:** route entry point (in `app/`), **`[Name].connected.tsx`** (logic and data), **`[Name].screen.tsx`** (presentational View).
+- **Connected:** data loading (RTK Query, hooks), prop preparation, localization (Lingui) — strings passed to View ready. No layout/styles here.
+- **Screen:** only layout and component calls from `@/components` or `../components`. Inline components forbidden (e.g. `renderItem` inside screen file) — extract to feature `components` folder. Styles only `StyleSheet.create`, colors from theme/constants.
+
+## Screen by id from params (single subject)
+
+For a single-entity screen by id from route (e.g. contact profile):
+
+- **Connected:** id from **`route.params`** (React Navigation); normalize to string (e.g. **`ensureString(id)`**). API request with **`skip: !id`** so API is not called until id is available.
+- **Errors:** pass to View **one string** **`errorMessage`** (404 "not found", generic error). RTK Query error typing (status, data.message) in Connected. Do not pass raw `error` to Screen.
+- **Route:** for a new group — register screen in React Navigation Stack (e.g. `MemberProfile` in `RootStackParamList` with param `{ memberId: string }`), navigate via `navigation.navigate('MemberProfile', { memberId })`.
+
+## References
+
+- Full template and id example: `.cursor/templates/screen_triple_split.md` (§5).
+- Rules: carelink-playbook §2 (Triple Split), §6.9 (profile by id, errorMessage).
+- Memory: `memory-bank/reflection/cursor-update-proposal-member-profile-20-21.md`.

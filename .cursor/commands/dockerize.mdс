@@ -1,0 +1,7 @@
+# Dockerize — Production Docker
+
+Generate Docker artifacts **only when explicitly requested** (e.g., tooling/CI/ancillary services). Carelink использует Go backend + мобильное приложение на React Native/Expo: Docker в первую очередь относится к backend/инфраструктуре, а для mobile по умолчанию сборка идёт через Expo/EAS.
+
+- **Input:** Project structure and runtime requirements.
+- **Output:** Generate a multi-stage Dockerfile (layer caching, non-root user) and docker-compose.yml with healthchecks and non-root execution where applicable. Place in project root or documented location.
+- If Memory Bank exists, append to `memory-bank/progress.md`: "Generated Dockerfile and docker-compose.yml."

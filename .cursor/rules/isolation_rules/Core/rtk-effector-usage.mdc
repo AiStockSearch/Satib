@@ -1,0 +1,57 @@
+---
+description: Rules for using RTK Query and Effector in Carelink (server and client state)
+globs: 
+  - "**/*.ts"
+  - "**/*.tsx"
+  - "store/**"
+alwaysApply: false
+---
+
+# RTK Query and Effector in Carelink
+
+## Purpose
+
+- **RTK Query** — server state: API requests, cache, tag invalidation, deduplication, refetch. All requests go through `authenticatedBaseQuery` (Bearer + 401→refresh→retry).
+- **Effector** — client state: UI flags, settings, form state, data not tied to a single API request. No provider; subscribe via `useUnit` / hooks from `store/effector/`.
+
+## When to use what
+
+| Task | Solution | Location |
+|------|----------|----------|
+| GET/POST to CareLink backend | RTK Query (createApi / injectEndpoints) | `store/api/baseApi.ts`, `store/api/*Slice.ts` |
+| Cache records across screens, invalidation | RTK Query, tagTypes + providesTags/invalidatesTags | In slice when defining endpoints |
+| Global UI (modals, sidebar, onboarding step) | Effector (createStore, createEvent) | `store/effector/*.ts` |
+| Local screen/form state | useState / useReducer in Connected or component | — |
+
+## Structure
+
+- **`store/baseQuery.ts`** — custom baseQuery built on `authenticatedFetch`. Do not change without aligning with apiClient (refresh, onUnauthorized).
+- **`store/api/baseApi.ts`** — single createApi, tagTypes. New endpoints via `injectEndpoints` in separate files (`store/api/meApiSlice.ts`, `store/api/ledgerApiSlice.ts`, etc.).
+- **`store/index.ts`** — configureStore, RTK Query reducer and middleware.
+- **`store/effector/`** — Effector stores (e.g. `uiStore.ts`). Export wrapper hooks from the same file.
+
+## Patterns
+
+### RTK Query in Connected layer
+
+- Call hooks (`useGetMeQuery`, `useLazyGetMeQuery`, etc.) only in **Connected** components or feature hooks. Pass to View ready data and callbacks (same as with plain services).
+- On error/missing data use fallback (as in meApi.getMe → null): View must not know about isError, only `data ?? fallback`.
+
+### Effector in components
+
+- Use `useUnit(store)` or hooks like `useUiStore()` to subscribe to slices and avoid extra re-renders.
+- Fire events (createEvent) in handlers (onPress, useEffect by condition).
+
+### Using both together
+
+- In one screen: RTK Query for loading a list, Effector for "selected item" or "filter open" flag. Do not duplicate the same data in Redux and Effector.
+
+## Migrating existing services
+
+- Services (`services/meApi.ts`, `ledgerApi.ts`) can stay for backward compatibility and mocks (e.g. EXPO_PUBLIC_MOCK_ME=1). Prefer new code on RTK Query; when needed call `dispatch(meApiSlice.util.invalidateTags(['Me']))` after mutations.
+- Hooks (`useCurrentUserRole`, etc.) can internally switch to useGetMeQuery instead of getMe(), keeping the same API for View.
+
+## References
+
+- ADR: `memory-bank/decisions/adr-rtk-query-vs-zustand-20260302.md`
+- Playbook §1–2 (Clean Architecture), §12 Action Items (apiSlice RTK Query)

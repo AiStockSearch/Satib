@@ -1,0 +1,8 @@
+# Testify — Tests for TypeScript/React Native
+
+Analyze the selected or current file and generate tests that cover behavior, edge cases, and error conditions.
+
+- **Input:** The code currently selected in the editor, or the current file — **TypeScript or TSX** (components, hooks, utils).
+- **Action:** Generate tests using **Jest** and **React Native Testing Library** (component tests, hook tests, utility unit tests). Do not generate Go-style table-driven tests (TDT).
+- **Output:** Propose generated test code for the user to insert (or insert into the file if the user prefers).
+- If Memory Bank exists, append to `memory-bank/progress.md`: "Generated tests for [target] (Jest + React Native Testing Library)."

@@ -1,0 +1,100 @@
+---
+description: File system structure and component colocation (Feature-Sliced Component). React Cosmos, RNTL, Maestro. Follow when creating and updating components.
+globs: "**/*.{ts,tsx}"
+alwaysApply: true
+---
+
+# File System & Component Colocation (Carelink)
+
+**Goal:** All component artifacts (logic, styles, tests, fixtures, mocks) live in one "black box". This is critical for **React Cosmos**, **Maestro**, and **RNTL** together.
+
+---
+
+## 1. Component directory (Colocation)
+
+All files belonging to one component must be **in one folder**.
+
+### 1.1. Preferred scheme: one folder per component
+
+For component `[ComponentName]` create a folder with:
+
+| File | Purpose |
+|------|---------|
+| `[ComponentName].tsx` | Main component code |
+| `[ComponentName].styles.ts` | Styles (StyleSheet.create), if extracted from .tsx |
+| `[ComponentName].fixture.tsx` | React Cosmos — visual states (optional) |
+| `[ComponentName].test.tsx` | RNTL — unit/integration tests |
+| `[ComponentName].types.ts` | Interfaces, prop types, Zod schemas (if needed) |
+| `handlers.ts` | Local MSW mocks for this component (if needed) |
+| `index.ts` | Re-export component and types for external import |
+
+**Placement examples:**
+
+- Global UI Kit: `components/Atoms/Button/Button.tsx`, `Button.test.tsx`, `Button.fixture.tsx`, `index.ts`.
+- Feature screen component: `screen/profile/components/FamilyCircleMyCard/FamilyCircleMyCard.tsx`, `FamilyCircleMyCard.test.tsx`, `index.ts`.
+
+Existing **flat** directories (e.g. `screen/profile/components/` with `FamilyCircleMyCard.tsx`, `FamilyCircleMyCard.test.tsx` next to other components) are acceptable; when refactoring or adding fixtures/Cosmos prefer moving to "one folder per component".
+
+### 1.2. Screens (Triple Split)
+
+Screens still follow **Triple Split** (carelink-playbook):  
+`index.ts`, `[Name].connected.tsx`, `[Name].screen.tsx` in the screen folder. Screen components live in `screen/[feature]/components/` (as folders or flat files per 1.1).
+
+---
+
+## 2. Naming rules
+
+- **PascalCase** for components and fixtures: `UserCard.tsx`, `UserCard.fixture.tsx`.
+- **camelCase** for helper files: `handlers.ts`, `utils.ts`.
+- **Component folder:** same name as component, PascalCase: `UserCard/`, `FamilyCircleMyCard/`.
+- **Maestro:** scenarios in `.maestro/` at project root or inside a feature (e.g. `screen/auth/.maestro/`). YAML names — kebab-case: `auth_form.yaml`, `family_circle.yaml`.
+
+---
+
+## 3. Isolation and dependencies
+
+- **Deep imports** from other components' folders are forbidden (e.g. `import from '../OtherFeature/SomeComponent/utils'`). Import only the component's public API (via `index.ts` or root component file).
+- Components used in **multiple features** go in `components/` (Atoms, Molecules, Organisms). Feature-specific ones in `screen/[feature]/components/` or `app/[feature]/components/`.
+- **Import paths:** always use **absolute aliases** from `tsconfig.json`. In this project: `@/*` → project root, i.e. `@/components/...`, `@/screen/...`, `@/utils/...`, `@/constants/...`.
+
+---
+
+## 4. Automatic context gathering for tests and fixtures
+
+- Before creating a new feature, test, or fixture check **`docs/`**, **`requirements/`**, **`memory-bank/creative/`**, and **`memory-bank/flows/`** for logic or scenario descriptions.
+- If an `.md` with feature/flow description is found — use it as the main source of test cases and fixture scenarios.
+- **Finding test cases:** when specs are missing, check for **`.spec.md`** or **`.feature`** files. If none — analyze component prop types and add tests for all meaningful combinations of optional fields and enum states.
+
+---
+
+## 5. Integration with tools
+
+### 5.1. React Cosmos
+
+- Fixture `[ComponentName].fixture.tsx` lives **next to** the component. Cosmos discovers it without extra path config.
+- **Multi-fixtures (multiple variants in one file):** use **default export — object**: `export default { Default: () => <Comp />, Loading: () => <Comp loading />, Error: () => <Comp error /> };`. Named exports (`export function Default()`) do not yield multiple variants in Cosmos UI — only default is recognized. See `memory-bank/systemPatterns.md` → React Cosmos.
+- **Providers:** for a new fixture that depends on context (useLingui, useSafeAreaInsets, GestureDetector, RTK Query / useGetXQuery) ensure the matching provider is in **App.cosmos.tsx**. Order: GestureHandlerRootView → SafeAreaProvider → ProviderRedux → TransComponentProvider → NativeFixtureLoader. On Render Error in simulator due to context — add provider in App.cosmos.tsx and update "React Cosmos" in `memory-bank/systemPatterns.md`.
+
+### 5.2. RNTL (Jest + React Native Testing Library)
+
+- In `[ComponentName].test.tsx` import the component and optionally states from the fixture. With **default export object** in fixture: `import fixtures from './[ComponentName].fixture'; const { Default, Error } = fixtures;` or `const { Default } = require('./[ComponentName].fixture').default;`. This keeps tests aligned with same props/states as Cosmos.
+
+### 5.3. Maestro
+
+- In `.maestro/*.yaml` scenarios use **testID** set in `[ComponentName].tsx`. When generating or updating scenarios for a component — ensure all interactive elements have stable `testID` and that `tapOn`, `inputText` steps reference these IDs from the same component/feature.
+
+---
+
+## 6. Target behavior example (e.g. /test-integration command)
+
+For requests like "integration tests / Cosmos / Maestro for component X":
+
+1. Ensure the component is in its own folder (or create folder when refactoring).
+2. Add `[ComponentName].types.ts` if needed and use types from `@/` or local.
+3. Generate or update **`[ComponentName].fixture.tsx`**: states "Success", "Error", "Loading", etc. as **default export object** (see §5.1); optionally wire local `handlers.ts` (MSW) for "Error 401" etc.
+4. Generate or update **`[ComponentName].test.tsx`**: use fixture states to assert rendering and behavior (RNTL).
+5. Optionally generate or update **`.maestro/[feature]_[flow].yaml`**: steps `tapOn`, `inputText` by `testID` added in `[ComponentName].tsx`.
+
+---
+
+*This rule complements carelink-playbook and project-mobile-app: screen structure (Triple Split) and global architecture come from the playbook; component artifact colocation and naming come from this rule.*

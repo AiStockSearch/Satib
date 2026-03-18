@@ -1,0 +1,39 @@
+---
+description: Defines canonical paths for core Memory Bank files.
+globs: memory-bank-paths.mdc
+alwaysApply: true
+---
+
+# CORE MEMORY BANK FILE LOCATIONS
+
+**CRITICAL:** All core Memory Bank files reside within the `memory-bank/` directory at the project root. Do NOT create or modify these files outside this directory unless explicitly instructed for archiving purposes.
+
+* **Tasks File:** `memory-bank/tasks.md` - This file is used for active, in-progress task tracking, detailing steps, checklists, and component lists. Its content, particularly the detailed checklists, is merged into the main archive document for the task upon completion. After archival, `tasks.md` is cleared to be ready for the next task. It is an ephemeral working document during a task's lifecycle, with its persistent record captured in the task's archive file.
+* **Active Context File:** `memory-bank/activeContext.md`
+* **Progress File:** `memory-bank/progress.md`
+* **Project Brief File:** `memory-bank/projectbrief.md`
+* **Product Context File:** `memory-bank/productContext.md`
+* **System Patterns File:** `memory-bank/systemPatterns.md`
+* **Tech Context File:** `memory-bank/techContext.md`
+* **Style Guide File:** `memory-bank/style-guide.md`
+* **Creative Phase Docs:** `memory-bank/creative/creative-[feature_name].md`
+* **Reflection Docs:** `memory-bank/reflection/reflection-[task_id].md`
+* **RFC Directory:** `memory-bank/rfc/` — RFC documents `rfc-[task_id].md` (created by `/generate_rfc`, updated by `/sync_rfc`; see `.cursor/commands/sync_rfc_improved.mdс`).
+* **Archive Directory:** `memory-bank/archive/` — one **subdirectory per task** `[YYYY-MM-DDThhmm-taskSlug]/` containing `README.md` and **snapshot copies** (tasks-*.md, progress-*.md, rfc-*-snapshot.md, adr-*-snapshot.md, R&D/creative, reflection reference or copy). Originals remain in memory-bank; do not move them.
+* **task_id:** Task identifier for reflection/archive: slug of the current task in `tasks.md` (Latin, hyphens; e.g. "Onboarding flow" → `onboarding-flow`). If no task — use `YYYY-MM-DD` or short name from plan. Must be unique per task for reflection and archive.
+* **Flows Directory:** `memory-bank/flows/` — flow-check reports (`flow-check-YYYY-MM-DD.md`), **aggregated-issues.md** (aggregated flow-check issues). On each `/flow-check` with findings: add entries to aggregated-issues.md **without duplicates by meaning** (same issue — update existing entry: flow source, priority; high wins). Single source of truth for "what to fix" across scenarios.
+* **Audit Directory:** `memory-bank/audit/` — Security audit reports (`audit-{timestamp}.md`, created by `/agent audit`)
+
+**Canonical references (fixed in .cursor settings):** when loading context and running commands, treat these as key references:
+* **Plan vs Plan Creative:** `memory-bank/plan-and-plan-creative-sync.md` — sync between standard plan and creative plan, selection criteria.
+* **Style Guide:** `memory-bank/style-guide.md` — colors, spacing, typography, components, A11y.
+* **System Patterns:** `memory-bank/systemPatterns.md` — code patterns, Expo Router, storage, Lingui.
+* **Aggregated Flow Issues:** `memory-bank/flows/aggregated-issues.md` — aggregated flow-check issues for task prioritization.
+* **ADR Workflow Improvements:** `memory-bank/decisions/adr-workflow-improvements-20260301.md` — decisions on command ↔ Memory Bank linkage.
+* **R&D Workflow Commands:** `memory-bank/creative/rnd-workflow-commands-improvement.md` — research on command and workflow improvements.
+
+**Required folders:** `creative/`, `archive/`, `flows/`, `reflection/`, `decisions/`, `rfc/`. If a command creates an artifact in one of them and the folder is missing — create it (and .gitkeep if needed).
+
+**Verification Mandate:** Before any `create_file` or `edit_file` operation on these core files, verify the path starts with `memory-bank/`. If attempting to create a new core file (e.g., `tasks.md` at the start of a project), ensure it is created at `memory-bank/tasks.md`.
+
+**Workflow and commands:** Which commands read/write these paths and how they load rules: **Core/commands-workflow.mdc** and **.cursor/commands/README.md** (Integration table).

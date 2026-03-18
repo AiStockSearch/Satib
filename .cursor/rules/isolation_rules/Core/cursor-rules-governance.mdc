@@ -1,0 +1,29 @@
+# Cursor rules governance (Carelink)
+
+## Goal
+
+Keep `.cursor/` (commands, rules, templates) consistent, reviewable, and versioned separately from feature work.
+
+## Layout
+
+- **Commands:** `.cursor/commands/` — command files (`.md` or `.mdс`). Full list and behavior: **`.cursor/commands/README.md`**. Same file, section **"Integration of commands with rules"** — which command loads which rules from `isolation_rules` (Load).
+- **Rules:** `.cursor/rules/isolation_rules/` — Core, Level1–4, Phases, visual-maps. Rules are loaded by commands per README tables; overall workflow and RFC-first — **Core/commands-workflow.mdc**.
+- **Templates:** `.cursor/templates/` — canonical list (per `.cursor/commands/README.md`): **Creative:** `adr_template.md`, `rnd_template.md`. **Agent:** `agent_template.md`, `agentignore_defaults.md`. **Security:** `cursorignore_security_defaults.md`, `agent_security_snippet.md`. Others (screen, snippet, etc.) — via `/change-cursor template`.
+- **Memory Bank:** all context and task artifacts — only in `memory-bank/` (paths in **Core/memory-bank-paths.mdc**).
+
+## Policy
+
+- **All changes under** `.cursor/**` **must be made in the dedicated branch** `chore/cursor-rules`.
+- Each change to `.cursor/rules/**` should be paired with:
+  - an update to `.cursor/README.md` and/or `.cursor/commands/README.md` if behavior changes, and
+  - a short note in `memory-bank/decisionLog.md` if the change affects workflow, security posture, or definition-of-done.
+- Avoid mixing app feature changes with `.cursor/**` changes in the same PR.
+- When adding or changing commands, update `.cursor/commands/README.md` (including the rules integration table when the set of loaded rules changes).
+
+## Review checklist (for PRs touching `.cursor/**`)
+
+- Rules remain compatible with project stack (Expo + RN + TS).
+- No paths outside `memory-bank/` are introduced for Memory Bank artifacts.
+- Command descriptions (`.cursor/commands/*.md` / `*.mdс`) match actual behavior and file paths.
+- The "Integration of commands with rules" table in README matches the Load list in command files.
+

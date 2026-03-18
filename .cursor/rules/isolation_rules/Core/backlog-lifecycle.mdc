@@ -1,0 +1,56 @@
+---
+description: Backlog formation, format, and closing when item is taken by VAN
+globs: "**/tasks.md", "**/memory-bank/**"
+alwaysApply: false
+---
+
+# BACKLOG LIFECYCLE (memory-bank/tasks.md)
+
+**Section in tasks.md:** `## Backlog` (or `## Backlog AUF` / project-specific name). All backlog items live in one section; when an item is taken into work it is **closed** (see below).
+
+## Formation and adding to Backlog
+
+Items are added **only** to the `## Backlog` section in `memory-bank/tasks.md`. Format:
+
+- Checkbox: `- [ ]` (open) or `- [x]` (closed / taken into work).
+- Task description (one line or short list).
+- **Source tag:** `[discovered-by: <source>]` — where the item came from.
+- **Scope (recommended):** `backend | mobile | shared | tests | infra | product`.
+- Optional: priority `high|medium|low`, date.
+
+**Sources (tags):**
+
+| Tag | When added |
+|-----|-------------|
+| `[discovered-by: build]` | /build — new task/blocker discovered during implementation |
+| `[discovered-by: sync_rfc]` | /sync_rfc — task out of current RFC scope |
+| `[discovered-by: microtasks]` | /microtasks — out-of-scope from Execution Plan |
+| `[discovered-by: archive]` | /archive — next steps/debt from archived docs |
+| `[discovered-by: reflect]` | /reflect — New Ideas & Opportunities, Risks (not closed in task) |
+| `[discovered-by: step1_business]` | /step1_business — identified to-dos |
+| `[discovered-by: step2_scan]` | /step2_scan — refactor, reuse, legacy |
+| `[discovered-by: step3_data]` | /step3_data — migrations, new endpoints, adapters |
+| `[discovered-by: step4_edge]` | /step4_edge — metrics, alerts, extra tests |
+| `[discovered-by: plan-creative]` | /plan creative — out-of-scope from creative pass |
+
+Do not duplicate by meaning: if the same task already exists in Backlog — update that item (source, priority), do not add a second one.
+
+## Closing an item when taken by VAN (mandatory)
+
+**When the user runs /van with a formulation that clearly matches one of the Backlog items** (by text or explicit reference):
+
+1. **Identify the matching item** in the `## Backlog` section (by wording or user indication).
+2. **Close that item in tasks.md:**
+   - change `- [ ]` to `- [x]` for that item;
+   - add note `→ taken by VAN, YYYY-MM-DD` (optional but recommended for history).
+3. **Update** `memory-bank/tasks.md` and `memory-bank/activeContext.md` as in a normal VAN (current task = this formulation).
+
+If the /van formulation does not match any Backlog item (new idea), do not close anything; new items may be added later from /build, /reflect, etc.
+
+**Result:** Backlog must not keep items open (`[ ]`) that are already the current VAN task. This avoids duplication and confusion between "queue" and "current task".
+
+## References
+
+- Adding during /build: **Core/build-adr-backlog.mdc**.
+- Adding during /archive, /reflect, /sync_rfc, /microtasks, VAN steps: `.cursor/commands/README.md`, respective command .mdс files.
+- VAN → Archive cycle: `memory-bank/backlog-and-workflow.md`.

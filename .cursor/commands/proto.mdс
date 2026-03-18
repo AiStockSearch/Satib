@@ -1,0 +1,7 @@
+# Proto — gRPC Definitions
+
+Generate/update gRPC `.proto` definitions **only when explicitly requested**. Carelink использует **двойной стек**: Go backend + мобильное приложение на React Native/Expo. Эта команда полезна, когда нужно обновить/задокументировать backend-контракты (часто — в другом репо) или зафиксировать shared контракты между backend и mobile.
+
+- **Input:** Domain logic from the codebase (comments, structs, or described behavior).
+- **Output:** Create or update `.proto` files in a clearly documented location (only if such a proto directory exists or the user asks to create one). Avoid inventing Apollo Federation directives unless the project actually uses them. Для текущего mobile-репозитория по умолчанию **ничего не генерировать**, пока пользователь явно не попросит.
+- If Memory Bank exists, append to `memory-bank/progress.md`: "Generated/updated .proto definitions for [domain/feature]."

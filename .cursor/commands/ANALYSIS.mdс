@@ -1,0 +1,264 @@
+# Анализ проблем и улучшения команд Cursor
+
+**Дата:** 2026-03-13  
+**Область:** `.cursor/commands/` — все кастомные команды CareLink
+
+---
+
+## Найденные проблемы: 7 системных дыр
+
+---
+
+### Проблема 1 — `sync_rfc` не сохраняет RFC в файл [КРИТИЧЕСКАЯ]
+
+**Где:** `van.md` → раздел `/sync_rfc`
+
+**Симптом:** После `/sync_rfc` RFC существует только в диалоге. При смене сессии Cursor весь контекст (endpoint-контракты, Go-типы, схемы таблиц, договорённости) теряется. `tasks.md` обновляется, но не содержит полного технического описания.
+
+**Что не так в промпте:**
+```
+// БЫЛО (неполно):
+"записывает/обновляет их в memory-bank/tasks.md"
+// нет указания создать отдельный RFC-файл
+// нет инструкции читать полный диалог
+// нет git commit
+// нет ссылок на ADR/R&D
+```
+
+**Исправление:** Новый `sync_rfc_improved.md` — создаёт `memory-bank/rfc/rfc-[task_id].md` с полной структурой; читает весь диалог + все ADR + все R&D; делает git commit; обновляет RFC при каждом вызове.
+
+---
+
+### Проблема 2 — `rnd.md` слишком тонкий [КРИТИЧЕСКАЯ]
+
+**Где:** `rnd.md` — 7 строк
+
+**Симптом:** Команда не имеет workflow. ИИ не знает:
+- Читать ли существующие R&D перед созданием нового (→ дубли)
+- Читать ли ADR перед написанием (→ противоречит принятым решениям)
+- Куда сохранять (только шаблон пути, но нет инструкции)
+- Нет git commit
+- Нет связи с `/sync_rfc`
+- Нет формата документа
+
+**Что не так в промпте:**
+```
+// БЫЛО (слишком коротко):
+"Perform a deep-dive research... Compare 2-3 different approaches..."
+"Output: create or update a document in memory-bank/creative/"
+// 7 строк — нет workflow, нет шаблона, нет интеграции
+```
+
+**Исправление:** Полный `rnd.md` — 7-шаговый workflow; чтение существующих R&D и ADR; полный шаблон документа; git commit; интеграция с sync_rfc; backlinking.
+
+---
+
+### Проблема 3 — `adr.md` слишком тонкий [КРИТИЧЕСКАЯ]
+
+**Где:** `adr.md` — 7 строк
+
+**Симптом:** Аналогично R&D. ИИ не знает:
+- Читать ли существующие ADR (→ создаёт дубли или противоречия)
+- Как структурировать документ (нет шаблона)
+- Когда создавать superseding ADR вместо обновления существующего
+- Как связать ADR с RFC и R&D
+- Нет git commit
+- Нет инструкции обновить RFC после создания ADR
+
+**Что не так в промпте:**
+```
+// БЫЛО:
+"Generate an Architecture Decision Record (ADR) for the current change."
+"Use template: .cursor/templates/adr_template.md"
+// без шаблона в командном файле, без workflow, без интеграции
+```
+
+**Исправление:** Полный `adr.md` — workflow с проверкой дублей; полный шаблон; superseding mechanism; git commit; обновление RFC после создания; таблица разделения ответственности ADR vs R&D.
+
+---
+
+### Проблема 4 — `build.md` не читает ADR и R&D перед реализацией [ВЫСОКАЯ]
+
+**Где:** `build.md` → Workflow шаг 1
+
+**Симптом:** `/build` начинается с проверки `tasks.md` и `creative-*.md`, но не читает:
+- `memory-bank/decisions/adr-*.md` → реализация может нарушить принятые архитектурные решения
+- `memory-bank/creative/rnd-*.md` → не использует выводы R&D
+- `memory-bank/rfc/rfc-[task_id].md` → не имеет полного контекста контрактов
+
+**Что не так в промпте:**
+```
+// БЫЛО (Reads from):
+// - memory-bank/tasks.md
+// - memory-bank/creative/creative-*.md
+// - memory-bank/activeContext.md
+// НЕТ: adr-*.md, rnd-*.md, rfc-*.md
+```
+
+**Исправление:** Новый `build.md` добавляет:
+- Session Context Restoration (обязательный первый шаг)
+- ADR/RND Compliance Check перед написанием кода
+- Чтение RFC как primary source of truth для edge cases и контрактов
+
+---
+
+### Проблема 5 — `build.md` не имеет backlog tracking [ВЫСОКАЯ]
+
+**Где:** `build.md` — нет секции Backlog
+
+**Симптом:** Во время реализации разработчик (или ИИ) находит:
+- Дополнительные баги / tech debt
+- Пропущенные фичи
+- Security улучшения
+
+Без явной инструкции эти находки просто игнорируются или добавляются устно в чат.
+
+**Исправление:** Новый `build.md` — раздел "Backlog Tracking (MANDATORY when new tasks are discovered)" с форматом записи и тегом `[discovered-by: build]`.
+
+---
+
+### Проблема 6 — Нет git commit после создания документов [ВЫСОКАЯ]
+
+**Где:** `rnd.md`, `adr.md`, `plan-creative.md`, `reflect.md`, `sync_rfc`, `archive.md`
+
+**Симптом:** Документы создаются, но не коммитятся. При сбросе рабочей директории или переключении веток теряется работа.
+
+**Что не так:** Только `archive.md` упоминает `git diff` для синхронизации. Нет инструкции делать `git add` + `git commit` после создания каждого документа.
+
+**Исправление:** Git commit добавлен в:
+- `rnd.md` (шаг 7)
+- `adr.md` (шаг 7)  
+- `sync_rfc_improved.md` (шаг 6)
+- `build.md` (шаг 7, после каждой фазы)
+- `plan-creative.md` (шаг 8)
+
+Формат: `git commit -m "docs([scope]): [description]"`
+
+---
+
+### Проблема 7 — Нет команды восстановления контекста при смене сессии [ВЫСОКАЯ]
+
+**Где:** отсутствует команда `ctx.md`
+
+**Симптом:** При открытии новой сессии Cursor ИИ не знает:
+- Какая задача активна
+- Какие ADR приняты
+- Где остановились в реализации
+- Какой RFC актуальный
+
+`van.md` упоминает `[State Memory]` в конце ответов, но нет явной команды для восстановления состояния.
+
+**Исправление:** Новая команда `/ctx` (`ctx.md`) — читает 8 файлов Memory Bank, выдаёт структурированный summary, предлагает следующую команду.
+
+---
+
+## Дополнительные улучшения: промпты написаны неточно
+
+### `plan-creative.md` — не читает существующие ADR
+
+**Было:**
+```
+Reads: tasks.md, activeContext.md, projectbrief.md, flows/aggregated-issues.md, systemPatterns.md
+```
+
+**Проблема:** Не читает `adr-*.md` и `rnd-*.md`. Creative pass может переоткрывать уже закрытые вопросы.
+
+**Исправлено:** Добавлено чтение всех ADR и RND как первый шаг, с явной инструкцией: "Если ADR уже существует по этой теме → не переоткрывать, ссылаться на ADR".
+
+---
+
+### `creative.md` — ADR mode и R&D mode не интегрированы с sync_rfc
+
+**Было:** ADR mode создаёт файл, но не обновляет RFC.
+
+**Проблема:** ADR создан изолированно; RFC не знает о нём.
+
+**Рекомендация:** В ADR mode добавить шаг: "Если существует `rfc-[task_id].md` → обновить секцию Architecture Decisions".
+
+---
+
+### `reflect.md` — R&D и ADR создаются после реализации без чтения RFC
+
+**Было:** `/reflect` создаёт ADR и R&D по завершении задачи, но не читает RFC перед этим.
+
+**Проблема:** ADR может документировать решение, которое уже описано в RFC иначе.
+
+**Рекомендация:** В шаг 4 (Create ADR) добавить: "Read `memory-bank/rfc/rfc-[task_id].md` first to align ADR with RFC context."
+
+---
+
+### `van.md` — `[State Memory]` не везде применяется
+
+**Было:** `[State Memory]` упоминается в RFC-first секции, но нет инструкции добавлять его **в конце каждого ответа** VAN-сессии.
+
+**Рекомендация:** Добавить в каждый шаг (step1–step4, generate_rfc, sync_rfc): "Append `[State Memory]` block at the end of every response."
+
+---
+
+## Что создано
+
+| Файл | Статус | Что изменилось |
+|------|--------|----------------|
+| `rnd.md` | ✅ Переписан | Полный workflow, шаблон, git commit, интеграция с sync_rfc |
+| `adr.md` | ✅ Переписан | Полный workflow, шаблон, superseding mechanism, git commit |
+| `sync_rfc_improved.md` | ✅ Новая версия | RFC сохраняется в файл, читает весь контекст, ADR/RND, git commit |
+| `build.md` | ✅ Улучшен | Context restoration, ADR compliance, backlog tracking, git commit per phase |
+| `plan-creative.md` | ✅ Улучшен | Читает ADR/RND, не переоткрывает закрытые вопросы, git commit, backlog |
+| `ctx.md` | ✅ Новая команда | Session context restoration — читает 8 файлов, выдаёт summary |
+
+---
+
+## Архитектура хранилища: что должно существовать
+
+```
+memory-bank/
+  activeContext.md           ← текущий фокус
+  tasks.md                   ← задачи + backlog
+  progress.md                ← история прогресса
+  projectbrief.md            ← фундамент проекта
+  decisionLog.md             ← журнал всех ADR и R&D
+  rfc/
+    rfc-[task_id].md         ← ← ← НОВОЕ: RFC как персистентный файл
+  decisions/
+    adr-{YYYYMMDD-slug}.md   ← архитектурные решения (immutable)
+  creative/
+    rnd-{slug}.md            ← R&D исследования
+    creative-{feature}.md    ← design decisions
+  flows/
+    aggregated-issues.md     ← проблемы по flow-check
+    flow-check-*.md          ← отчёты flow-check
+  reflection/
+    reflection-[task_id].md
+    cursor-update-proposal-[task_id].md
+  archive/
+    [YYYY-MM-DDThhmm-slug]/
+  audit/
+    flow-check-security-*.md
+```
+
+---
+
+## Рекомендуемый workflow с исправлениями
+
+```
+Новая сессия → /ctx                    ← восстановить контекст
+                 ↓
+/van [task]  →  /step1 → /step2 → /step3 → /step4
+                 ↓
+              /rnd [topic]              ← если нужно исследование
+                 ↓
+              /adr [topic]              ← зафиксировать решение
+                 ↓
+              /generate_rfc            ← создать RFC-документ
+                 ↓
+              /sync_rfc                ← СОХРАНИТЬ RFC В ФАЙЛ + git commit
+                 ↓
+/plan creative  ← читает ADR/RND, не переоткрывает
+  или /plan     ← стандартный план
+                 ↓
+/build          ← ctx restore → ADR compliance → код → тесты → git commit
+                 ↓
+/reflect        ← читает RFC, создаёт ADR/R&D по итогам, git commit
+                 ↓
+/archive        ← финал, git commit
+```

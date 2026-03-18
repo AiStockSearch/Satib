@@ -1,0 +1,45 @@
+---
+description: Hard ban on Expo Router in Carelink Mobile; only router is React Navigation Stack.
+globs: "**/*.{ts,tsx,js,jsx}"
+alwaysApply: true
+---
+
+# Rule: No Expo Router in Carelink Mobile
+
+In this repository **Expo Router is not used and must not be used**. The only source of navigation is React Navigation Stack (`@react-navigation/native`, `@react-navigation/native-stack`) via `App.tsx`, `NavigationContainer`, `RootNavigator`, and `RootStackParamList`.
+
+## Forbidden
+
+- Any imports from `expo-router`:
+  - `import { useRouter } from 'expo-router'`
+  - `import { Stack, Tabs } from 'expo-router'`
+  - `import 'expo-router/entry'`
+- Use of Expo Router hooks and API:
+  - `useRouter()`, `router.push(...)`, `router.replace(...)`, `router.back()` etc.
+- File-based routing as the source of truth for navigation (`app/*` as routes, `_layout.tsx`, groups `(tabs)`, `(family)` etc.).
+
+Any new code with such imports or calls is considered a **legacy anti-pattern** requiring immediate migration to React Navigation Stack.
+
+## Allowed / Required pattern
+
+- Navigation only via React Navigation:
+  - `NavigationContainer` in `App.tsx` / `App.cosmos.tsx`.
+  - `createNativeStackNavigator` in `navigation/RootNavigator.tsx`.
+  - Route types in `navigation/types.ts` (`RootStackParamList` and derived).
+  - Hooks `useNavigation`, `useRoute`, types `NativeStackNavigationProp`, `NativeStackScreenProps`.
+- All screens are registered in `RootNavigator` (or nested stacks) and use Triple Split:
+  - Connected layer receives `navigation`/`route` and passes only ready callbacks and data to View.
+
+## Checklist for /agent check and review
+
+When checking manually or via `/agent check`:
+
+- Search the codebase for signs of Expo Router:
+  - string `expo-router`
+  - `useRouter(`
+  - `router.push(`
+  - `router.replace(`
+  - `_layout.tsx` in `app/`
+- Treat any such findings as a playbook violation:
+  - mark the file as requiring migration;
+  - suggest a rewrite to React Navigation Stack (via `RootNavigator` and `useNavigation`/`NativeStackScreenProps`).

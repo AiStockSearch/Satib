@@ -1,0 +1,31 @@
+---
+description: Creative phase for algorithm and complex logic design (TS/RN).
+globs: "**/algorithm*/**", "**/logic*/**"
+alwaysApply: false
+---
+
+# CREATIVE PHASE: ALGORITHM / COMPLEX LOGIC DESIGN
+
+> **TL;DR:** Use this phase when the task requires design decisions about algorithms, state machines, data transformations, or non-trivial business logic (e.g. sync flows, validation pipelines, offline/queue behavior). For Carelink: TypeScript/React Native context — hooks, utils, state, no backend/Go.
+
+## When to use
+
+- State machines or complex UI state (wizards, multi-step forms).
+- Data transformation pipelines (API → local model, normalization).
+- Offline/sync logic, retry strategies, queue ordering.
+- Validation or parsing rules that affect UX or correctness.
+- Performance-critical logic (memoization, virtualization, batching).
+
+## Workflow (short)
+
+1. **Define the problem** — inputs, outputs, edge cases, failure modes.
+2. **Options** — 2–3 approaches (e.g. reducer vs state machine, sync strategy A vs B).
+3. **Trade-offs** — readability, testability, performance, RN/Expo constraints.
+4. **Decision** — chosen approach and rationale; document in `memory-bank/creative/creative-[feature].md` or ADR if architectural.
+5. **Validation** — unit tests (Jest), key edge cases; reference `carelink-playbook.mdc` and project-mobile-app for stack.
+
+## Output
+
+- Design notes in `memory-bank/creative/creative-[feature_name].md`.
+- If architectural impact: `memory-bank/decisions/adr-{timestamp}.md`.
+- Tests: Jest + React Native Testing Library for the resulting logic (see `/build testify` or `/testify`).

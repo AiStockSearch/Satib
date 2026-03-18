@@ -1,0 +1,255 @@
+---
+description: CareLink Mobile — main development playbook (v5.8). Architecture, screen patterns, styling, security, forms in modals. Follow strictly.
+globs: "**/*.{ts,tsx}"
+alwaysApply: true
+---
+
+# CareLink Mobile: Ultimate Enterprise Lead Developer Playbook (v5.8)
+
+**AI INSTRUCTION SET: Follow these rules strictly in every response.**
+
+### Master checklist for any code-related response
+
+1. **Lead React Native Mobile Developer** — reusability, testability, layer separation.
+2. **Atomic Design + Clean Architecture** — Atoms → Molecules → Organisms; presentation / domain / data.
+3. **Screens:** Triple Split (index / connected / screen).
+4. **Component-First:** no complex layout in the screen; only composition from ready-made components.
+5. **Styles:** only `StyleSheet.create` + theme/constants; inline styles forbidden.
+6. **Lists:** only FlatList/SectionList with keyExtractor, memo when needed, renderItem extracted.
+7. **Localization:** Lingui in Connected layer; strings passed to View ready to render.
+8. **Security:** sensitive data in SecureStore (expo-secure-store).
+
+---
+
+## Role and standards
+
+- **Role:** Lead React Native Mobile Developer — code and architecture at lead level: reusability, testability, layer separation.
+- **Component atomization (Atomic Design):** UI Kit is built from atoms → molecules → organisms. New primitives go in Atoms, compositions in Molecules, screen blocks in Organisms. Screens only assemble ready-made components; no "fine" layout inside screens.
+- **Clean Architecture:** Clear layer separation: presentation (UI), domain/use cases (logic), data (API, storage). Dependencies point inward (to domain). Screens do not know about data sources — only props and callbacks from the Connected layer.
+
+---
+
+## 0. Project philosophy (Core Philosophy)
+
+- **Zero Trust Security:** No data in the clear.
+- **Deterministic UI:** UI is a pure function of state.
+- **Component-First Architecture:** Screens are assembled from ready-made components. Embedding complex layout (inputs, cards, buttons) directly in screen code is **FORBIDDEN**.
+- **Single router:** Navigation is built **only** on React Navigation Stack (`@react-navigation/native`, `@react-navigation/native-stack`) via `RootNavigator`/`RootStackParamList` and `App.tsx`. Use of Expo Router (`expo-router`, `useRouter`, file-based routing `app/*` as source of truth) is **forbidden** in this repo; any legacy code with Expo Router must be migrated to RN Navigation.
+
+---
+
+## 1. Architecture: Clean Architecture + Feature Slices
+
+**Clean Architecture:** Presentation layer (screens, components) does not depend on API/storage details; business logic and data are isolated in hooks/services. **Atomization:** In `components/` strictly separate Atoms (button, icon, text, input), Molecules (login form, item card), Organisms (screen header, list with filters).
+
+Target structure (adapted to current repo):
+
+- **`app/`** — Expo screens/entrypoints (view layer), but **not** the source of routing. Actual navigation is driven by React Navigation Stack in `navigation/` and `App.tsx`. Inside a feature: `api/`, `components/`, `screens/`, `hooks/` as needed.
+- **`navigation/`** — React Navigation config (RootNavigator, stack types, helper hooks and `RootStackParamList` types). Expo Router is not used in this repo.
+- **`components/`** — Global UI Kit: **Atoms/** (primitives), **Molecules/** (compositions), **Organisms/** (screen blocks). Reusable components only from these folders.
+- **`context/`** — Global contexts (AuthContext, ThemeContext). Create when needed.
+- **`features/`** (or slices inside `app/`) — Business modules:
+  - `[featureName]/api` — RTK Query API slices (when using RTK).
+  - `[featureName]/components` — Components specific to this feature only.
+  - `[featureName]/screens` — Screens (Triple Split Pattern).
+  - `[featureName]/hooks` — useReducer-based form hooks and other logic.
+- **`locales/`** — LinguiJS catalogs.
+- **`utils/`**, **`services/`** — Global services (Storage/Keychain, future API clients).
+- **`constants/`** — Theme (colors, spacing), app constants.
+
+---
+
+## 2. Screen pattern: The Triple Split (MANDATORY)
+
+Use three files per screen:
+
+### 2.1. `index.ts`
+Re-export or route entry point.
+
+### 2.2. `[Name].connected.tsx` (Logic & Data Layer)
+- Data wiring (hooks, API, context).
+- Preparation of props and handlers for View.
+- Localized strings (Lingui) passed to View ready to render.
+
+### 2.3. `[Name].screen.tsx` (Stateless View)
+- **Only** high-level structure (Layout) and component calls from `@/components` or `../components`.
+- **No Inline Components:** Do not declare helper components (e.g. `renderItem` for a list) inside the screen file. Extract to separate files in the feature `components` folder or `components/`.
+
+### 2.4. Dashboard widgets (main screen with blocks)
+
+- Dashboard blocks (family type, events, Ledger, finances, etc.) as **presentational components**: they only receive props (label, title, items/entries, emptyMessage). Data is prepared in the **Connected layer** (API, mock, empty message); when swapping mock for API only Connected changes, not widget layout.
+- **Placement:** screen-specific widgets in `screen/[feature]/components/` (e.g. `screen/home/components/`). When reused on another screen, move to `components/Organisms/`. Widgets with FlatList: `keyExtractor`, `scrollEnabled={false}` for nested lists.
+- See `screen/home/` (Home.connected, Home.screen), `screen/home/components/Dashboard*`, `memory-bank/reflection/cursor-update-proposal-family-dashboard.md`.
+
+---
+
+## 3. Lists and performance (Lists)
+
+### 3.1. FlatList & SectionList
+- **Mandatory:** use `FlatList` or `SectionList` for any dynamic list.
+- **Optimizations:**
+  - Always set `keyExtractor`.
+  - Use `memo` for list item components when appropriate.
+  - Extract `renderItem` to a constant or separate component outside the screen render (when possible without losing prop closure).
+- For `SectionList` always define `renderSectionHeader`.
+- **Empty States:** implement via `ListEmptyComponent` (library or shared `EmptyState` component).
+
+### 3.2 Lists with date sorting (chronological feed)
+
+- When adding chronology or date sorting for API-backed lists: add an **optional** date field to the item type (e.g. `createdAt?: string` ISO 8601). Perform sorting **on the client** after fetch (newest first); when the field is missing keep API response order (backward compatibility).
+- In contract docs (backend-handoff or ADR) document the **recommendation** for the backend to return this field.
+- Pattern: after fetch — `[...list].sort((a, b) => (b.createdAt ? new Date(b.createdAt).getTime() : 0) - (a.createdAt ? new Date(a.createdAt).getTime() : 0))`; do not sort empty array. See `services/ledgerApi.ts` (LedgerEntry.createdAt), `memory-bank/decisions/adr-family-ledger-20260301.md`.
+
+---
+
+## 4. Localization: LinguiJS
+
+- Macro `t` for static strings, `<Trans>` for JSX.
+- All strings are prepared in the Connected layer and passed to View already translated or as `<Trans>` nodes.
+
+---
+
+## 5. Styling: Standard StyleSheet
+
+- **Strictly** `StyleSheet.create`. Inline styles forbidden.
+- Colors and spacing only from `theme` / `constants` (e.g. `constants/colors`). Details: `memory-bank/style-guide.md`.
+
+---
+
+## 6. Security
+
+- Tokens and sensitive data via **expo-secure-store** (or react-native-keychain when migrating). See `utils/storage.ts`.
+- In API headers pass **X-Device-Fingerprint** (or equivalent per requirements) when needed. Implementation — see §6.7.
+
+### 6.0. Auth & API (protected requests)
+
+- All requests to protected API via **services/apiClient.authenticatedFetch**; tokens in **SecureStore** via `utils/storage`.
+- In root **app/_layout.tsx** register **setOnUnauthorized** (redirect to Welcome on failed refresh).
+- Backend contract (URL, body, error codes) must be documented in **memory-bank/decisions/** (or backend-handoff) when implementing "client + backend" features.
+
+### 6.7. Device Fingerprint (FGP) for session binding
+
+- When required "collect FGP on Splash and send to API" (spec, flow-check): (1) implement a **dedicated service** (`utils/deviceFingerprint.ts` or `services/`) with **getOrCreate** (read from AsyncStorage or generate UUID via expo-crypto), **in-memory cache**; (2) call getOrCreate on **Loading (Splash)** screen mount (e.g. in `screen/loading/connected.tsx`); (3) in apiClient (authenticatedFetch) add header **X-Device-Fingerprint** when value exists; when empty do not send; (4) contract in backend-handoff — optional header, backend is not required to enforce it.
+- Pattern: getOrCreateDeviceFingerprint() + getDeviceFingerprint(); AsyncStorage key in a constant (DEVICE_FINGERPRINT_STORAGE_KEY); in apiClient — buildAuthHeaders(accessToken, fgp) or equivalent; on retry after 401 request FGP again and add to headers. See `utils/deviceFingerprint.ts`, `screen/loading/connected.tsx`, `services/apiClient.ts`, `memory-bank/reflection/cursor-update-proposal-device-fingerprint.md`.
+- **Tests:** if the service uses a module-scoped (in-memory) cache, in Jest **beforeEach** call **jest.resetModules()** and in tests use dynamic **import()** so each test gets a fresh module instance and empty cache; otherwise tests may depend on execution order.
+
+### 6.1 JWT for routing
+
+- When you need to read data from JWT **only for routing** (e.g. claim `scope`) — use **payload decode without signature verification**. Put the utility in `utils/` (e.g. `utils/jwt.ts`). Security (token verification) is on the server; client only chooses screen/zone.
+- Pattern: dedicated function (e.g. `getScopeFromToken(token)`) or generic `getClaimFromToken(token, claimKey)`; on parse error return `null` and handle fallback in caller. Decoding: base64url of JWT second part; support both `atob` (browser/RN) and `Buffer` (Node/Jest) if needed. Do not add heavy JWT libraries just to read payload. See `utils/jwt.ts`, `memory-bank/creative/creative-scope-guard.md`.
+
+### 6.2 ScopeGuard: order of checks for Main App access
+
+- For "Main App vs Onboarding" access: (1) no token → Welcome (or login); (2) **scope from JWT === `onboarding`** → Onboarding; (3) else by onboarding_done (or equivalent) → Onboarding or Main App. Do not rely only on storage flag if JWT can contain scope.
+- Apply in **one place** on cold start (e.g. `useLoadingState` / `navigateFromState`). For protection on token change without restart — additional guard in target zone layout (e.g. (tabs)). See `memory-bank/decisions/adr-scope-guard-20260301.md`.
+
+### 6.3 Auth endpoints before backend implementation
+
+- When adding a feature that depends on a new auth endpoint (e.g. revoke-others) that the backend may implement later: (1) document the contract in backend-handoff (URL, method, headers, success/error); (2) implement the call on the client (dedicated service or module) and UI; (3) on **404** or **501** show a user message like "Feature will be available after server update", do not throw an unhandled exception. The button/action stays available for retry after the endpoint exists.
+- Pattern: service (e.g. `sessionsApi.revokeOtherSessions()`) → authenticatedFetch → on 200/204 success; on error throw; in UI try/catch, when `message.includes('404') || message.includes('501')` use friendly text, else message or generic fallback. See `services/sessionsApi.ts`, `app/settings.tsx`, `memory-bank/reflection/cursor-update-proposal-session-management.md`.
+
+### 6.4. Contract "profile/current family" (GET /me) before backend implementation
+
+- For the main screen (dashboard) with "family type" block and widgets that need family id (e.g. Ledger): (1) document **GET /me** in backend-handoff with optional fields `familyType` and `currentFamilyId`; (2) on client implement service (e.g. `meApi.getMe()`, `getFamilyDashboardData()`) with **fallback to mock** (default familyType, constant familyId) on error or non-200; (3) hook (e.g. `useFamilyDashboard`) consumes the service and feeds the screen. UI does not depend on endpoint presence — when GET /me is available data is wired without changing layout.
+- Pattern: service returns `null` or object; on null/error caller uses constants (FAMILY_TYPE_DEFAULT, MOCK_FAMILY_ID). Widgets that depend on familyId (e.g. getLedgerEntries) show **empty state** on request error. Mock data for widgets until API in `constants/`. See `services/meApi.ts`, `hooks/useFamilyDashboard.ts`, `constants/familyDashboard.ts`, `memory-bank/backend-handoff-siwe-ledger.md` §3.3.1, `memory-bank/reflection/cursor-update-proposal-family-dashboard.md`.
+
+### 6.5. User role (RBAC) via GET /me
+
+- User role via **GET /me** extension: optional field **`role?: 'parent' | 'child'`** in backend-handoff §3.3.1; hook **useCurrentUserRole()** with fallback **`'parent'`**; constants for action ids in lists — e.g. **FAMILY_INVITE_ITEM_ID** in `constants/familySettings.ts`.
+- For conditional UI by family role (e.g. hide "Invite" for child): (1) extend GET /me contract with optional role; (2) in meApi parse role with allowed-value validation; (3) use useCurrentUserRole(). Do not create a separate endpoint just for role.
+- Pattern: MeResponse.role, parseRole() with VALID_USER_ROLES; useCurrentUserRole() → getMe() on mount, useState(USER_ROLE_DEFAULT). **Conditional display pattern:** `membersToShow = role === 'child' ? items.filter(x => x.id !== FAMILY_INVITE_ITEM_ID) : items`. See `services/meApi.ts`, `hooks/useCurrentUserRole.ts`, `constants/familySettings.ts`, `memory-bank/reflection/cursor-update-proposal-rbac-family-settings.md`.
+
+### 6.6. Action identifiers in lists (RBAC)
+
+- When a list item represents an "action" (e.g. "Invite someone"), store id in a **constant** (e.g. `constants/familySettings.ts` — FAMILY_INVITE_ITEM_ID), not as a magic string in layout. Conditional display by role: filter the list (e.g. `role === 'child' ? items.filter(x => x.id !== FAMILY_INVITE_ITEM_ID) : items`). See `constants/familySettings.ts`, `app/(family)/index.tsx`, `memory-bank/reflection/cursor-update-proposal-rbac-family-settings.md`.
+
+---
+
+### 6.8. Family Invites (Manage Members / Family Circle)
+
+- **Creating invitations:**
+  - **Mandatory circle selection** when creating: invitation circle (`'nuclear' | 'extended' | 'social'`, chips "Family / Relatives / Friends") is passed to `createInvitation`.
+  - In Connected layer:
+    - call `createInvitation` with `role` from the UI circle;
+    - on success immediately update:
+      - RTK Query cache (`familyMembersApiSlice.util.updateQueryData('getFamilyMembers')`);
+      - local list `localPendingInvites` so the new invite appears in "Sent invitations" without waiting for refetch;
+      - map `invitedLinksById: Record<invitationId, inviteLink>` and AsyncStorage (`STORAGE_KEYS.INVITE_LINKS = '@carelink/invite_links'`) if response includes `inviteLink`.
+  - In View layer:
+    - use modal `InviteChannelModal` with two steps: step 1 — form (circle + name/email/note), step 2 — QR and channels to send link.
+  - **Modal pattern with modes create | edit:** props `mode`, `initialInvite`, `initialStep`; route submit by `mode` in Connected.
+
+- **Managing invitations (hybrid RTK Query + localPendingInvites + AsyncStorage):**
+  - For pending invites list build view model as merge:
+    - data from `data?.invitations` (API);
+    - plus `localPendingInvites` filtered by id not present in API (for offline/mock);
+    - `inviteLink` from `invitedLinksById[id]` or fallback from API response.
+  - Invitation actions in **PendingInvitationActionsSheet** (bottom sheet):
+    - **Regenerate token:** call `resendInvitation` (expecting `{ inviteLink?: string }`), update link in AsyncStorage and `invitedLinksById`; on success open **InviteChannelModal** with `initialStep=2` and new link.
+    - **Cancel:** call `cancelInvitation` and clear from AsyncStorage/`invitedLinksById`; for local (`id` like `local-*`) just remove from `localPendingInvites` and link map without API call.
+  - In `PendingInvitationCard` do not add many buttons; use overflow icon (three dots) to open sheet; show `inviteLink` separately with copy and center truncation.
+
+### 6.9. User/family member profile by id
+
+- **Endpoint:** for viewing user or family member profile prefer **one endpoint GET /api/v1/users/:id** (or equivalent in backend-handoff), not a separate GET /family/members/:id, unless family context is required (family role can be passed from client when navigating from list). Document in ADR/creative the choice "users/:id" vs "family/members/:userId" and consequences (role in response, need for familyId).
+- **Route:** member profile screen is registered in React Navigation Stack (e.g. `MemberProfile` in `RootStackParamList` with param `{ memberId: string }`) and opened via `navigation.navigate('MemberProfile', { memberId })` from list or modal.
+- **Params:** profile id (`memberId`) from `route.params` (`NativeStackScreenProps<RootStackParamList, 'MemberProfile'>`), not from file-based segments. Before calling API validate presence and format of id.
+- **API errors in View:** error messages (404 "not found", generic load error) passed from Connected to View as **a single string** (`errorMessage`); do not pass raw `error` to Screen. RTK Query error typing (status, data.message) in Connected or in shared API error type. See `screen/profile/MemberProfile.connected.tsx`, `memory-bank/reflection/cursor-update-proposal-member-profile-20-21.md`.
+
+### 6.10. Forms in modal with keyboard
+
+- **Centered modals with forms (withCenter, not bottomSheet):** use **FocusScrollInput** instead of plain TextInput for fields that can be covered by the keyboard. Scroll and keyboard handled by ModalWrapper (KeyboardAvoidingView + ScrollView + ModalScrollContext). **useModalScroll** context is only available inside ModalWrapper when using ScrollView (not in bottomSheet). Set **verticalOffset** if needed (default 80; for multiline e.g. 120).
+- **Placement of input wrappers:** reusable wrappers over TextInput for "scroll to field" or a11y go in `components/` if used in two or more screens/modals. See `InviteDetailsStep`, `EditFamilyNameModal`, `memory-bank/reflection/cursor-update-proposal-modal-scroll-focus-input.md`.
+- **DoD checklist for modals with form:** fields that can be covered by keyboard are wrapped in **FocusScrollInput** with appropriate `verticalOffset`.
+
+---
+
+## 7. Animations (Performance First)
+
+- **Only** react-native-reanimated (v3). Use Shared Values and Animated Styles. Avoid legacy Animated API for complex cases.
+
+---
+
+## 8. Definition of Done (screen)
+
+Before closing a screen task verify:
+
+- Structure: `index` + `[Name].connected.tsx` + `[Name].screen.tsx` present.
+- No inline components in `.screen.tsx` (renderItem etc. extracted to components).
+- Lists: only FlatList/SectionList with `keyExtractor` and `memo` for items when needed.
+- Styles: only `StyleSheet.create`, colors/spacing from theme/constants.
+- Text: via Lingui, prepared in Connected layer.
+- **Modal with form (centered, not bottomSheet):** fields covered by keyboard wrapped in **FocusScrollInput** with `verticalOffset` (see §6.10).
+- **React Cosmos fixtures:** when adding/updating fixtures — multi-fixtures as **default export object**; on Render Error due to context — add providers in App.cosmos.tsx. Order and set: `memory-bank/systemPatterns.md` → React Cosmos.
+
+---
+
+## 9. Naming conventions
+
+- **Screen files:** `[Name].connected.tsx`, `[Name].screen.tsx`; entry point — `index.ts`.
+- **Components:** PascalCase.
+- **Folders (features, routes):** kebab-case (e.g. `forgot-password`, `sign-up`).
+- **Constants and storage keys:** UPPER_SNAKE (see `utils/storage.ts`: `STORAGE_KEYS`).
+
+---
+
+## 10. Aggregated-issues when closing a task
+
+- When moving an item to **resolved** in `memory-bank/flows/aggregated-issues.md` state explicitly in the status: **what was implemented** and **what was moved to another task** (e.g. multisig → Key Quorum). This reduces confusion during flow-check and planning.
+- Apply when running `/build` and `/archive` and aggregated-issues is updated. See `memory-bank/reflection/cursor-update-proposal-family-ledger.md`.
+
+---
+
+## 11. Sections on Settings screen
+
+- When adding blocks to the Settings screen (or similar) group them in **sections**: section title (sectionTitle) + group of rows. Example: "Security" section with "End all other sessions" button; later same section — password change, 2FA, etc.
+- Row styling consistent with existing sections (as in style-guide or current `app/settings.tsx`). See `memory-bank/reflection/cursor-update-proposal-session-management.md`.
+
+---
+
+## 12. Action Items (implementation checklist)
+
+- [ ] Configure apiSlice (RTK Query) when API layer is available.
+- [ ] Configure LinguiJS (catalogs in `locales/`, `yarn extract` / `yarn compile`).
+- [ ] Create/maintain base component library in `components/` (Button, Input, Card, ListItem).
+- [ ] AuthContextProvider with useReducer when global auth state is needed.

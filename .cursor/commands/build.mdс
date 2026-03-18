@@ -1,0 +1,225 @@
+# BUILD Command - Code Implementation
+
+This command implements the planned changes following the implementation plan and creative phase decisions. It enforces a test-driven approach where tests are written for all success criteria and must pass before completing each phase.
+
+**Subcommands:** If the user invoked `/build` with a subcommand (e.g. `/build testify`, `/build proto`, `/build dockerize`, `/build security-check`), execute **only** that subcommand (see "Build Subcommands" below), then update `memory-bank/progress.md`. Otherwise run the full build workflow.
+
+## Build Subcommands
+
+### `/build security-check`
+- **Action:** Run a quick security check (equivalent to `/agent check`). If critical (high-severity) issues are found, **abort** the build and report them; suggest `/agent audit`. If no critical issues, continue with the normal build workflow.
+- **After completion:** Append to `memory-bank/progress.md`: "Security check passed before build." If aborted, do not update progress with build steps until issues are resolved.
+
+### `/build testify` (or `!testify`)
+- **Input:** The code currently selected in the editor, or the current file — TypeScript or TSX.
+- **Action:** Generate tests using **Jest** and **React Native Testing Library** (component tests, hook tests, utility unit tests). For Go code: use `testing` + `testify`. Cover edge cases and error conditions per the Acceptance Criteria in the RFC (`memory-bank/rfc/rfc-[task_id].md` → Edge Cases section).
+- **After completion:** Append to `memory-bank/progress.md`: "Generated tests for [target]."
+
+### `/build proto`
+- **Note (Carelink stack):** This repository is the mobile app part of a system with a Go backend. Generating `.proto` is **not part of the default mobile workflow** unless the user explicitly asks to add/maintain backend/shared contracts from here.
+- **Input:** Domain logic from the codebase.
+- **Action:** Generate or update `.proto` files with appropriate services and messages (only if explicitly requested). Do not invent a backend architecture if it doesn’t exist in the repo.
+- **After completion:** Append to `memory-bank/progress.md`: "Generated/updated .proto definitions for [domain/feature]."
+
+### `/build dockerize`
+- **Note (Carelink stack):** Prefer Expo/EAS build for mobile. Use Docker artifacts **only** when the user explicitly requests containerization (e.g., backend services, tooling, CI, or ancillary services).
+- **Input:** Project structure and runtime requirements.
+- **Action:** Generate:
+  - A **multi-stage Dockerfile** (production-ready, non-root user `USER 1001`, layer caching).
+  - A **docker-compose.yml** with healthchecks, `security_opt: [no-new-privileges:true]`, non-root execution.
+  - CareLink services: `api` (Go), `postgres:16`, `redis:7-alpine`, `mailhog` (dev).
+- **After completion:** Append to `memory-bank/progress.md`: "Generated Dockerfile and docker-compose.yml."
+
+## Memory Bank Integration
+
+**Reads (MANDATORY — load at start of every /build session):**
+- `memory-bank/tasks.md` — implementation plan, checklists, active microtasks
+- `memory-bank/activeContext.md` — current phase and focus
+- `memory-bank/rfc/rfc-[task_id].md` — **primary source of truth**: contracts, edge cases, acceptance criteria
+- `memory-bank/decisions/adr-*.md` — **ALL ADRs**: implementation MUST follow committed decisions; if a decision needs to change, create a superseding ADR first
+- `memory-bank/creative/rnd-*.md` — R&D conclusions that inform implementation approach
+- `memory-bank/creative/creative-*.md` — Design decisions (Level 3-4)
+- `memory-bank/progress.md` — current build status
+
+**Updates:**
+- `memory-bank/tasks.md` — microtask completion status, test results, phase gates
+- `memory-bank/progress.md` — phase completion, build observations, subcommand artifacts
+- `memory-bank/tasks.md` `## Backlog` section — any new tasks discovered during build
+
+## Session Context Restoration (CRITICAL)
+
+**At the start of every `/build` session** (including after switching sessions or reopening Cursor):
+
+```
+1. Read memory-bank/activeContext.md
+2. Read memory-bank/rfc/rfc-[task_id].md        ← restores full task context
+3. Read memory-bank/tasks.md (active task only)
+4. Read memory-bank/decisions/adr-*.md           ← constraints for implementation
+5. Read memory-bank/creative/rnd-*.md            ← approach conclusions
+6. Read memory-bank/progress.md (last 20 lines)  ← where we left off
+```
+
+This replaces the need to remember conversation history. Do NOT proceed with coding until these files are loaded.
+
+## Progressive Rule Loading
+
+### Step 1: Load Core Rules
+```
+Load: .cursor/rules/isolation_rules/main.mdc
+Load: .cursor/rules/isolation_rules/Core/memory-bank-paths.mdc
+Load: .cursor/rules/isolation_rules/Core/command-execution.mdc
+Load: .cursor/rules/isolation_rules/Core/project-mobile-app.mdc
+Load: .cursor/rules/isolation_rules/Core/carelink-playbook.mdc
+Load: .cursor/rules/isolation_rules/Core/production-ready-feature-modeling.mdc
+```
+
+### Step 2: Load BUILD Mode Map
+```
+Load: .cursor/rules/isolation_rules/visual-maps/build-mode-map.mdc
+```
+
+### Step 3: Load Complexity-Specific Implementation Rules
+**Level 1:**
+```
+Load: .cursor/rules/isolation_rules/Level1/workflow-level1.mdc
+Load: .cursor/rules/isolation_rules/Level1/optimized-workflow-level1.mdc
+```
+**Level 2:**
+```
+Load: .cursor/rules/isolation_rules/Level2/workflow-level2.mdc
+```
+**Level 3-4:**
+```
+Load: .cursor/rules/isolation_rules/Level3/implementation-intermediate.mdc
+Load: .cursor/rules/isolation_rules/Level4/phased-implementation.mdc
+```
+
+## Workflow
+
+1. **Restore Context (MANDATORY — do this even if session feels "fresh")**
+   - Run Session Context Restoration steps above.
+   - Verify: RFC exists and is synced; active task is identified; all ADRs are read.
+   - If RFC is missing → run `/sync_rfc` before coding.
+
+2. **Verify Prerequisites**
+   - Check `memory-bank/tasks.md` for planning completion.
+   - For Level 3-4: verify creative phase documents exist.
+   - Verify no ADR conflicts implementation approach. If conflict found → do not proceed; create superseding ADR first.
+
+3. **ADR/RND Compliance Check**
+   Before writing any code, verify each implementation decision against existing ADRs:
+   - Auth tokens → SecureStore (not AsyncStorage) per ADR
+   - Device fingerprint → SecureStore per ADR
+   - Solana verify → ed25519 separate endpoint per ADR
+   - bcrypt/Argon2id for recoveryHint per ADR
+   - Non-root Docker per ADR (only if the task explicitly includes Docker artifacts)
+   - If implementation would violate an ADR → stop, flag, create superseding ADR via `/adr`
+
+4. **Execute Implementation**
+
+   **Level 1 (Quick Bug Fix):**
+   - Review bug report; examine relevant code.
+   - Implement targeted fix.
+   - Write test(s) validating the fix.
+   - Run tests and ensure they pass.
+   - Git commit; update `memory-bank/tasks.md`.
+
+   **Level 2 (Simple Enhancement):**
+   - Review build plan and RFC contracts.
+   - Implement changes sequentially.
+   - Write tests for each success criterion.
+   - Run all tests and ensure they pass.
+   - Git commit per logical unit; update `memory-bank/tasks.md`.
+
+   **Level 3-4 (Feature/System):**
+   - Review plan, RFC, ADRs, and creative decisions.
+   - Build in planned phases; **each phase has a git commit**.
+   - For each phase:
+     - Implement phase code.
+     - Write tests for all phase success criteria (from RFC → Edge Cases).
+     - Run tests; ensure all pass.
+     - **Do NOT proceed to next phase until all tests pass.**
+     - Git commit phase completion.
+     - Update `memory-bank/tasks.md` and `memory-bank/progress.md`.
+
+5. **Test-Driven Phase Completion**
+   - Extract success criteria from RFC (`rfc-[task_id].md` → Edge Cases & Acceptance Criteria).
+   - Write test cases covering each criterion.
+   - Execute all tests.
+   - **Gate:** All tests MUST pass before phase completion.
+   - Document test results in `memory-bank/tasks.md`.
+   - If tests fail: fix implementation, re-run tests, repeat until all pass.
+
+6. **Backlog Tracking (MANDATORY when new tasks are discovered)**
+   During implementation, if you discover:
+   - A related bug or debt item
+   - A missing feature required for completeness
+   - A security improvement needed
+   - A refactor that would unblock future work
+   
+   → Immediately add to `memory-bank/tasks.md` under `## Backlog`:
+   ```markdown
+   ## Backlog
+   - [ ] [task description] — discovered during /build [task_id], [date], priority: high|medium|low
+   ```
+   Do NOT silently skip discovered issues. Capture them in backlog even if not fixing now.
+
+7. **If the task cannot be completed in this build session**
+   - If после нескольких циклов (`implement → tests → fix → tests`) задача **не закрывается** (тесты не удаётся довести до зелёного или выяснились крупные неизвестные):
+     - **Не зацикливаться** на одном и том же вопросе “как мы будем это решать?” в бесконечном `/build`.
+     - Зафиксировать в `memory-bank/progress.md` и в активном блоке `tasks.md`:
+       - что именно сделано в этой сессии;
+       - какие тесты/критерии пока не выполнены;
+       - какие блокеры/неизвестные мешают двигаться дальше.
+   - Затем выбрать стратегию:
+     - **A. Уточнить/перепланировать задачу:**
+       - Запустить `/plan` или `/plan creative` ещё раз **по этому же task_id**, чтобы:
+         - детализировать план;
+         - или разбить текущую реализацию на 2–3 более мелкие фазы (например: `backend endpoint`, `mobile UI`, `integration tests`).
+       - Обновить `tasks.md` новыми микротасками/фазами.
+     - **B. Вынести часть работы в отдельные задачи:**
+       - Для крупных или ортогональных блокеров (например, “нужен новый Go endpoint”, “нужен рефактор навигации”) добавить записи в `## Backlog` с явным scope (`backend | mobile | shared`) и тегом `[discovered-by: build]`.
+       - При необходимости пользователь затем может создать новые задачи через `/van`, используя эти backlog-пункты как вход.
+   - Если блокирующий подзадача была реализована позже в отдельной ветке/задаче:
+     - При возвращении к исходной задаче начать с `/ctx` и убедиться, что:
+       - соответствующий backlog-пункт помечен как решённый;
+       - план/микротаски обновлены;
+       - можно продолжать `/build` с учётом уже решённого подзадачи.
+
+8. **Git Commit per Phase (MANDATORY)**
+   After each completed phase:
+   ```bash
+   git add [changed files]
+   git commit -m "feat([scope]): [phase description] — phase [N] of [task_id]"
+   ```
+   After updating memory-bank documents:
+   ```bash
+   git add memory-bank/tasks.md memory-bank/progress.md
+   git commit -m "docs(mb): update progress for [task_id] phase [N]"
+   ```
+
+9. **Verification**
+   - Verify all build steps completed.
+   - Verify all success criteria tests pass.
+   - Verify all ADRs still respected (no silent violations).
+   - Verify backlog is updated.
+   - Update `memory-bank/tasks.md` with completion status.
+
+## Usage
+
+- **Full build:** `/build` — start implementation from plan in `memory-bank/tasks.md`.
+- **Resume build:** `/build` — always starts with context restoration; safe to call repeatedly.
+- **Subcommands:** `/build testify`, `/build proto`, `/build dockerize`, `/build security-check`.
+
+## Next Steps
+
+After implementation complete, proceed to `/reflect` command.
+
+## State Memory (append to every /build response)
+
+```
+> [State Memory]
+> Task: {task_id} | Phase: {N}/{total} | Tests: {pass/fail/pending}
+> RFC: memory-bank/rfc/rfc-{task_id}.md | ADRs loaded: {count}
+> Backlog items added: {N or "none"} | Last commit: {hash or "pending"}
+```

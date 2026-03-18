@@ -1,0 +1,45 @@
+---
+description: Project context — Expo/React Native mobile app (Carelink). Load when working in this repo.
+globs: project-mobile-app.mdc
+alwaysApply: true
+---
+
+# Carelink: Mobile App Context
+
+**Project:** mobile app **Carelink** (Expo + React Native + TypeScript).  
+**Role:** Lead React Native Mobile Developer — component atomization (Atomic Design: Atoms → Molecules → Organisms), Clean Architecture (presentation / domain / data separation).
+
+## Stack
+
+- **Runtime:** Expo SDK ~54, React Native 0.81, React 19
+- **Language:** TypeScript
+- **Routing:** React Navigation Stack (file-based routing not used; routes in `app/` are entry points; navigation via `navigation/` and RootNavigator).
+- **Navigation:** React Navigation (native-stack, bottom-tabs)
+- **Localization:** Lingui (`locales/`, `yarn extract` / `yarn compile`)
+- **Storage:** `@react-native-async-storage/async-storage`, `expo-secure-store` (see `utils/storage.ts`)
+
+## Important for Memory Bank commands
+
+- **/build:** implement in **TypeScript/TSX**, not Go. Tests — **Jest + React Native Testing Library** (or RN equivalent), not Go table-driven tests.
+- **/build testify:** generate unit/component tests for TS/TSX (Jest, React Native Testing Library).
+- **/build proto:** project has no gRPC — do not create .proto unless explicitly requested.
+- **/build dockerize:** for mobile app not a priority; build via EAS Build / Expo.
+- **/plan, /creative:** consider only mobile stack (components, screens, navigation, accessibility, device performance).
+
+## Structure
+
+- `app/` — screens and route entry points (React Navigation from `navigation/`)
+- `components/` — reusable components
+- `screen/` — screen logic
+- `hooks/`, `utils/`, `constants/`, `wrapper/`, `locales/`
+
+**Architecture and patterns:** see **carelink-playbook.mdc** (Triple Split screens, Component-First, StyleSheet, security, lists, Lingui, Reanimated).
+
+## Run and build
+
+- **Development:** `npx expo start`, `npx expo run:ios`, `npx expo run:android`. Simulators/emulators per platform.
+- **Build:** EAS Build (Expo Application Services); config in `eas.json` if needed.
+
+## Memory Bank
+
+Context files: `memory-bank/projectbrief.md`, `memory-bank/techContext.md`, `memory-bank/productContext.md`, `memory-bank/systemPatterns.md`. For **`/plan`** and **`/build`** use **`memory-bank/systemPatterns.md`** (code patterns, storage, Lingui).

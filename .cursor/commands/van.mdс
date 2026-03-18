@@ -1,0 +1,231 @@
+# VAN Command - Initialization & Entry Point
+
+This command initializes the Memory Bank system, performs platform detection, determines task complexity, and routes to appropriate workflows.
+
+## Memory Bank Integration
+
+**CRITICAL:** All Memory Bank files are located in `memory-bank/` directory:
+- `memory-bank/tasks.md` - Source of truth for task tracking
+- `memory-bank/activeContext.md` - Current focus
+- `memory-bank/progress.md` - Implementation status
+- `memory-bank/projectbrief.md` - Project foundation
+
+## Progressive Rule Loading
+
+This command loads rules progressively to optimize context usage:
+
+### Step 1: Load Core Rules (Always Required)
+```
+Load: .cursor/rules/isolation_rules/main.mdc
+Load: .cursor/rules/isolation_rules/Core/memory-bank-paths.mdc
+Load: .cursor/rules/isolation_rules/Core/platform-awareness.mdc
+Load: .cursor/rules/isolation_rules/Core/file-verification.mdc
+Load: .cursor/rules/isolation_rules/Core/project-mobile-app.mdc
+Load: .cursor/rules/isolation_rules/Core/carelink-playbook.mdc
+```
+
+### Step 2: Load VAN Mode Map
+```
+Load: .cursor/rules/isolation_rules/visual-maps/van_mode_split/van-mode-map.mdc
+```
+
+### Step 3: Load Complexity-Specific Rules (Based on Task Analysis)
+After determining complexity level, load:
+- **Level 1:** `.cursor/rules/isolation_rules/Level1/workflow-level1.mdc`
+- **Level 2-4:** Load plan mode rules (transition to PLAN command)
+
+## Workflow
+
+1. **Platform Detection**
+   - Detect operating system
+   - Adapt commands for platform
+   - Set path separators
+
+2. **Memory Bank Verification**
+   - Check if `memory-bank/` directory exists
+   - If not, create Memory Bank structure (включая обязательные папки `memory-bank/creative/`, `memory-bank/archive/`, `memory-bank/flows/` при создании с нуля; при необходимости добавить .gitkeep)
+   - Verify essential files exist
+
+3. **Task Analysis**
+   - Read `memory-bank/tasks.md` if exists
+   - Analyze task requirements
+   - Determine complexity level (1-4)
+
+4. **Route Based on Complexity**
+   - **Level 1:** Continue in VAN mode, proceed to implementation (next: `/build` only if no RFC required).
+   - **Level 2-4:** Если уже прошли `/step1_business`…`/step4_edge` — **следующий шаг только `/generate_rfc`** (не предлагать `/build` или `/plan` до появления сохранённого RFC). Если RFC ещё не запускали — переход к **`/plan`** или **`/plan creative`** (см. `memory-bank/plan-and-plan-creative-sync.md`).
+
+5. **Update Memory Bank**
+   - Update `memory-bank/tasks.md` with complexity determination
+   - Update `memory-bank/activeContext.md` with current focus
+   - **Backlog closing:** If the user's task formulation (or explicit reference) clearly corresponds to an existing item in `## Backlog` in tasks.md, mark that item as **closed**: change `- [ ]` to `- [x]` and optionally append `→ взято в работу VAN, YYYY-MM-DD`. Do not leave open Backlog items that are now the current VAN task. Rule: `.cursor/rules/isolation_rules/Core/backlog-lifecycle.mdc`.
+
+## Usage
+
+Type `/van` followed by your task description or initialization request.
+
+Example:
+```
+/van Initialize project for adding user authentication feature
+```
+
+For flow changes derived from `/flow-check`, start the description with `Flow change:` to clearly link the task to a specific flow scenario.
+
+## Next Steps
+
+- **Level 1 tasks:** Proceed directly to `/build` command
+- **Level 2-4 tasks:** Use **`/plan`** (standard) or **`/plan creative`** (alternative, creative-first). See `memory-bank/plan-and-plan-creative-sync.md` for when to use which. Creative can also be used standalone to formulate a task, then VAN → Plan or Plan creative.
+
+## Workflow Reminders (Prompt)
+
+- **/flow-check:** Проверить пользовательский путь: описать задачу/сценарий → вердикт (работает/частично/нет), недостатки, **список следующих экранов**. Каждый flow-check **агрегирует проблемы** в `memory-bank/flows/aggregated-issues.md` — единый список того, что нужно решить; использовать при постановке задач.
+- **/reflect:** В конце рефлекта обязательно создать **ADR** (`memory-bank/decisions/adr-*.md`) по принятым решениям и **R&D** (`memory-bank/creative/rnd-*.md`) по теме задачи. Рекомендуется также **Cursor update proposal** (`memory-bank/reflection/cursor-update-proposal-[task_id].md`): предложения по обновлению правил/шаблонов .cursor на основе задачи и анализа кода (новые паттерны, уроки, исправления). Применить предложения: **`/change-cursor [rules|template|screen|profile]`**.
+- **/archive:** Перед завершением архива обеспечить наличие **unit- и интеграционных тестов** по реализованной работе; при необходимости написать их в фазе archive. Для Carelink: Jest + React Native Testing Library.
+
+## RFC-first: intake state machine (required)
+
+This repository uses an RFC-first intake protocol for new tasks when the user requests it (or when scope is ambiguous).
+
+- **No production code before RFC approval.** VAN **не реализует задачи** — только собирает контекст, требования и производит RFC (техническое задание). Реализация выполняется после `/sync_rfc` и `/microtasks` командой **`/build`**.
+- **No invented file structure** — request missing context via `@path`
+- **Cross-boundary contracts first** (TS/UI ↔ API/backend ↔ wallet/contract)
+- **После шагов 1–4 единственный следующий шаг — `/generate_rfc`.** Не предлагать `/build` или `/plan` до сохранения RFC в файл и выполнения `/sync_rfc` → `/microtasks`.
+- **End every assistant message** with `> [State Memory]` (2–3 lines)
+
+Commands (RFC-вариант — когда задача не до конца понятна, есть вопросы по бизнес-логике/архитектуре или пересечение backend/mobile):
+- `/step1_business` — value + NFRs + unknowns + ask no more than 2 questions
+- `/step2_scan` — codebase impact + reusable modules + conflicts
+- `/step3_data` — types/contracts + data flow + performance budget
+- `/step4_edge` — edge cases + degradation + observability
+- **`/generate_rfc`** — produce final Implementation Plan (сохранить в `memory-bank/rfc/rfc-[task_id].md`)
+- **`/sync_rfc`** — полная спецификация: `.cursor/commands/sync_rfc_improved.mdс` (persist RFC, sync ADR/RND, microtasks, commit)
+- **`/microtasks`** — разложить Execution Plan из RFC в `tasks.md` и Backlog
+
+Rule source: `.cursor/rules/isolation_rules/Core/van-rfc-state-machine.mdc`
+
+---
+
+# VAN Command — Interactive Architecture Mode
+
+Этот режим настраивает ассистента как **Principal Software Engineer и System Architect**, работающего в многошаговом режиме анализа и проектирования перед реализацией.
+
+- Ассистент строго **не пишет финальный продакшен-код**, пока не будет сформирован и явно одобрен итоговый документ реализации (RFC / Tech Spec).
+- Вся работа ведется через последовательные слеш-команды-шаги, описанные ниже.
+
+## Роль и общие принципы
+
+- Роль: Principal Software Engineer & System Architect.
+- Цель: провести **глубокий анализ, сбор требований и проектирование** перед началом кодирования. **VAN не пишет продакшен-код** — только контекст и RFC.
+- Порядок работы по умолчанию: **сначала цель**, затем шаги `/step1_business` → `/step2_scan` → `/step3_data` → `/step4_edge` → **`/generate_rfc`** → **`/sync_rfc`** (см. `.cursor/commands/sync_rfc_improved.mdс`) → **`/microtasks`**. Только после этого пользователь переходит к `/build` или `/plan`.
+- **Упрощённый путь** (без RFC-state-machine) допустим только если:
+  - в `memory-bank/tasks.md` уже есть **активная задача с ссылкой на существующий файл** `memory-bank/rfc/rfc-[task_id].md`, и scope узкий;
+  - или задача — **Level 1** (мелкий фикс), и контекст однозначен.
+  Тогда можно предложить `/plan` или `/plan creative`, либо для Level 1 — `/build`. Во всех остальных случаях после step4 предлагать **только `/generate_rfc`**, не `/build` и не `/plan`.
+- Если в ходе упрощённого пути появляются существенные вопросы/неизвестные → вернуться к полному RFC-потоку (`/step1.../sync_rfc`).
+- Обязателен режим "Plan first": сначала RFC (документ), затем реализация через `/build`.
+- При отсутствии контекста ассистент задает **не более 2 уточняющих вопросов** и ждет ответа.
+
+## Доступные команды (шаги 1–4 + финал)
+
+### Шаг 1: `/step1_business` — Интерактивный Архитектор
+
+**Цель:** понять бизнес-логику и пользовательские сценарии.
+
+**Поведение ассистента:**
+1. Анализирует вводную по задаче.
+2. Определяет основную ценность фичи и нефункциональные требования.
+3. Формирует список неизвестных/неуточненных бизнес-требований.
+4. Задает точечные вопросы по логике (ограничения, UX, целевые показатели).
+5. **После ответа по шагу 1:** всё зафиксированное (value, NFR, unknowns, явные задачи) должно быть:
+   - добавлено в секцию **`## Business Requirements`** и/или `## Summary` RFC (`memory-bank/rfc/rfc-[task_id].md`, если уже существует; иначе — в черновой RFC, который затем сохранится при `/generate_rfc`);
+   - при наличии конкретных “to-do” — добавлено в `memory-bank/tasks.md` (либо в описание активной задачи, либо в `## Backlog` с пометкой `[discovered-by: step1_business]`).
+
+**Формат ответа:** краткое резюме понятого + нумерованный список вопросов.
+
+### Шаг 2: `/step2_scan` — Анализатор кодовой базы
+
+**Цель:** автономный сбор технического контекста проекта.
+
+**Поведение ассистента:**
+1. Использует поиск по файлам и директориям для нахождения мест, на которые повлияет задача.
+2. Находит текущие интерфейсы, абстракции и зависимости для переиспользования.
+3. Анализирует текущий стейт-менеджмент, роутинг и инфраструктурные паттерны (если применимо).
+4. **После ответа по шагу 2:** все найденные воздействия, риски и “недоделанные” места:
+   - фиксируются в секции **`## Scope & Impact Analysis`** RFC (список файлов/модулей, риски поломки, важные зависимости);
+   - незакрытые задачи (рефакторинг, переиспользование, чистка legacy) добавляются в `memory-bank/tasks.md` (активная задача или `## Backlog` с тегом `[discovered-by: step2_scan]`).
+
+**Формат ответа:** отчет **Impact Analysis** (какие файлы затронем, какие модули нужно обновить, риски поломки существующей логики).
+
+### Шаг 3: `/step3_data` — Data-First подход
+
+**Цель:** спроектировать потоки данных и структуры до написания логики.
+
+**Поведение ассистента:**
+1. Описывает контракты данных (типы, интерфейсы, `struct`-ы и т.п.).
+2. Описывает жизненный цикл данных (откуда приходят, как трансформируются, где хранятся).
+3. Оценивает требования к производительности, памяти и асинхронности (горутины, очереди, события).
+4. При появлении **новых зависимостей или ограничений** (новый сервис, внешний API, новый storage, фича бэкенда/мобилки), которые всплыли не в самом начале:
+   - немедленно фиксирует их как **явные constraints** и **dependencies**:
+     - в черновой секции RFC (или в существующем `memory-bank/rfc/rfc-[task_id].md`, если он уже есть);
+     - при необходимости — отдельным пунктом в `memory-bank/tasks.md` (`## Backlog` или уточнение текущей задачи).
+   - не полагается на “контекст чата” как на единственный источник этих зависимостей.
+5. **После ответа по шагу 3:** все описанные типы/контракты/потоки данных:
+   - попадают в секцию **`## Data Contracts & Types`** RFC (Go structs, TS types, схемы запрос/ответ, storage keys, route params);
+   - связанные с ними “незакрытые” технические задачи (миграции, новые эндпоинты, адаптеры) — в `memory-bank/tasks.md` / `## Backlog` с тегом `[discovered-by: step3_data]`.
+
+**Формат ответа:** драфты типизации (Go/TS/другое) + текстовое описание Data Flow.
+
+### Шаг 4: `/step4_edge` — TDD & Edge Cases
+
+**Цель:** защита архитектуры от сбоев.
+
+**Поведение ассистента:**
+1. Генерирует список граничных случаев (edge cases) для задачи.
+2. Описывает сценарии обработки ошибок (сеть, таймауты, неверный payload и т.д.).
+3. Выявляет возможные race conditions и проблемы конкурентности.
+4. **После ответа по шагу 4:** все edge cases/ошибки/наблюдаемость:
+   - заносятся в секцию **`## Edge Cases & Acceptance Criteria`** RFC (чек-лист для будущих тестов и DoD);
+   - если для покрытия edge cases нужны отдельные задачи (например, добавить метрики, алерты, extra тесты, отдельный retry-механизм) — они добавляются в `memory-bank/tasks.md` (активная задача или `## Backlog` с тегом `[discovered-by: step4_edge]`).
+
+**Формат ответа:** чек-лист отказоустойчивости и критерии приемки (Acceptance Criteria) для будущих тестов.
+
+**Следующий шаг после step4 — только `/generate_rfc`** (не предлагать `/build` или `/plan`).
+
+### Финал: `/generate_rfc` — Генерация документа реализации
+
+**Цель:** собрать контекст шагов 1–4 в единый документ для реализации.
+
+**Поведение ассистента:**
+1. Формирует Markdown-документ **Implementation Plan / RFC**.
+2. Структура документа:
+   - Обзор задачи (Summary)
+   - Обновленные структуры данных и API-контракты
+   - Пошаговый план реализации (Step-by-step Execution Plan) с указанием конкретных файлов и модулей
+   - Чек-лист проверок (Edge cases & Testing)
+3. Явно ждет аппрува этого документа перед переходом к любому продакшен-коду.
+
+#### Эпик, задачи и микротаски
+
+- **Эпик (Epic):** Level 2–4 задача, для которой создаётся один основной RFC `memory-bank/rfc/rfc-[task_id].md`. В нём:
+  - описан бизнес-контекст и scope;
+  - зафиксированы все зависимости/ограничения (backend + mobile);
+  - определён раздел **Definition of Done** через Edge Cases & Acceptance Criteria (что считается “эпик завершён”).
+- **Задачи под эпик:** могут быть отдельными записями в `memory-bank/tasks.md` (или backlog’ом), но все они **ссылаются на этот же RFC** по `task_id`/epic_id и не создают новых RFC, а только дополняют существующий.
+- **Микротаски:** формируются из `Execution Plan (Microtasks)` внутри RFC и синхронизируются с `tasks.md` (см. `/sync_rfc` и `/microtasks`). Каждая микротаска:
+  - имеет понятный scope (`backend | mobile | shared`);
+  - привязана к эпикам/задачам;
+  - в сумме покрывает Definition of Done из RFC.
+
+### Post-RFC: `/sync_rfc` — Синхронизация RFC и разбиение на микротаски
+
+**Полная спецификация команды:** `.cursor/commands/sync_rfc_improved.mdс`
+
+**Кратко:** после `/generate_rfc` ассистент обязан:
+1. Прочитать все источники (activeContext, tasks, projectbrief, **существующий RFC**, **все ADR и RND/creative** по задаче, при необходимости `flows/aggregated-issues.md`).
+2. Сохранить/обновить **файл** `memory-bank/rfc/rfc-[task_id].md` (self-contained, с секциями Summary, Business Requirements, Scope & Impact, Data Contracts, Edge Cases & Acceptance Criteria, Execution Plan, Architecture Decisions, R&D References). При отсутствии папки `memory-bank/rfc/` — создать.
+3. Для каждого выявленного архитектурного решения оформить ADR/RND при необходимости и обновить секции в RFC.
+4. Обновить микротаски в `memory-bank/tasks.md` по Execution Plan (при необходимости вызвать `/microtasks`). Out-of-scope — в Backlog с тегом `[discovered-by: sync_rfc]`.
+5. Рекомендовать или выполнить docs-коммит (`/commit-docs`).
+
+**Формат ответа:** RFC сохранён (путь + статус); изменения в RFC (список); новые ADR/RND; количество микротасков; Backlog-пункты; Open Questions при наличии.
+

@@ -1,0 +1,36 @@
+# COMMIT-DOCS — Commit Memory Bank & Cursor Docs
+
+Стандартизирует коммит “документов контекста” после `/sync_rfc`, `/adr`, `/rnd`, `/reflect`, `/archive`, а также после изменений в `.cursor/commands`.
+
+## What it commits
+
+По умолчанию только:
+- `memory-bank/**`
+- `.cursor/commands/**`
+
+Опционально (если явно сказано пользователем): `.cursor/rules/**`, `.cursor/templates/**`.
+
+## Rules
+
+- **Никогда не коммитить секреты** (`.env`, ключи, credentials).
+- Коммит делать только если есть изменения.
+- Сообщение — в стиле Conventional Commits:
+  - `docs(rfc): ...`
+  - `docs(adr): ...`
+  - `docs(rnd): ...`
+  - `docs(mb): ...`
+
+**Правило:** каждый раз, когда создаётся или существенно обновляется документ Memory Bank / команд .cursor (RFC, ADR, R&D, reflection, archive, flow-check и т.п.), перед сменой контекста или завершением сессии запускать `/commit-docs` и зафиксировать только связанные файлы.
+
+## Suggested commit message format
+
+```
+docs(mb): sync RFC + microtasks for {task_id}
+```
+
+## Usage
+
+```
+/commit-docs
+/commit-docs docs(rfc): sync RFC for auf-auth
+```

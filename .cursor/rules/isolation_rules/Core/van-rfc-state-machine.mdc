@@ -1,0 +1,96 @@
+---
+description: RFC-first VAN task intake state machine (no production code before Tech Spec)
+globs: ".cursor/commands/van.md", "memory-bank/tasks.md", "memory-bank/activeContext.md"
+alwaysApply: false
+---
+## RFC-first intake protocol (VAN)
+
+### Goal
+Before any production implementation, perform **requirements discovery + impact analysis + data contracts + edge cases**, then generate and get explicit approval for a single **RFC / Tech Spec** document. **No final production code** is allowed before the RFC is approved. **VAN does not implement tasks** — it only gathers context and produces the RFC; implementation is done via `/build` after `/sync_rfc` and `/microtasks`.
+
+### Goal-first, then context expansion (required)
+Always start by clarifying the **goal / desired outcome**, then explicitly expand context before deeper steps:
+- Identify the **mobile + server boundary** (Expo/RN/TS ↔ API/DB) impacted by the goal.
+- List what repo context must be inspected (modules, screens, services, migrations, env, compose).
+- If anything is missing, ask the user to attach it via `@...` (no more than 2 questions), then wait.
+
+### Hard constraints
+- **No production code before RFC**: you may read/scan the repo, collect context, and propose changes, but do not implement final code until the RFC is produced and approved.
+- **No invented file structure**: never assume file paths, abstractions, or existing modules. If needed context is missing, ask the user to attach files via `@`.
+- **Cross-boundary contracts first**: when changes cross TS/UI ↔ backend/API ↔ crypto/wallet/contract boundaries, explicitly define serialization, types, and error surfaces.
+- **End every assistant message with State Memory**: always include a final block:
+  - `> [State Memory]` with **2–3 lines** summarizing key decisions and the current step in the state machine.
+
+### State machine commands (strict)
+
+#### `/step1_business` — Business logic
+Do:
+- Identify **primary user value** and **non-functional requirements** (security, UX, perf, reliability).
+- List **unknown business requirements**.
+- Ask **no more than 2 targeted questions** (then wait for answers).
+
+Do not:
+- Do not start implementation.
+
+#### `/step2_scan` — Impact analysis (codebase scan)
+Do:
+- Scan the repository to locate **affected screens/components/services**.
+- Identify **reusable interfaces/utilities/components**.
+- List **architecture conflicts** and risks (routing, auth, storage, UI patterns).
+
+Do not:
+- Do not implement; only mapping and proposals.
+
+#### `/step3_data` — Data-first & performance
+Do:
+- Design data contracts: TypeScript types, API shapes, storage keys, any ABI if applicable.
+- Describe **data flow** and **state management** boundaries (connected vs screen, services, hooks).
+- Set a **performance budget** (memory/CPU/async, algorithmic complexity where relevant).
+
+Do not:
+- Do not implement; only spec.
+
+#### `/step4_edge` — TDD, edge cases & observability
+Do:
+- Enumerate **edge cases**, race conditions, and attack vectors.
+- Define **degradation paths** (offline, timeout, third-party API failure).
+- Define observability: logs (error/trace), metrics, and what to monitor.
+
+Do not:
+- Do not implement; only spec and test plan.
+
+#### `/criticize` — Devil’s advocate (optional)
+Do:
+- Critique the proposed architecture (bottlenecks, scalability, complexity).
+- Suggest simplifications and alternative approaches.
+
+#### Next step after `/step4_edge`
+**Only `/generate_rfc`** — do not suggest `/build` or `/plan` until the RFC document exists and is persisted.
+
+#### `/generate_rfc` — Implementation Plan (final doc)
+Generate a Markdown RFC and **persist it to file** `memory-bank/rfc/rfc-[task_id].md` (create `memory-bank/rfc/` if missing). Structure:
+- 1. Summary & Architecture Overview
+- 2. Cross-Boundary Data Contracts (API/Types)
+- 3. Step-by-step Execution Plan (with **specific file paths** as discovered in `/step2_scan`)
+- 4. Edge cases, Testing & Observability
+- 5. Memory Bank Updates (proposals to update global `.cursor` rules/templates)
+
+### Interaction style rules
+- Keep questions minimal: **no more than 2 per response** during discovery.
+- When you need missing context, ask the user to attach the exact files/folders via `@...`.
+- If the user requests coding before RFC approval, respond with: “RFC first” and continue the state machine.
+
+### Post-RFC synchronization (required after generate_rfc)
+
+#### `/sync_rfc` — Sync RFC and break into microtasks
+Full specification: **`.cursor/commands/sync_rfc_improved.mdс`** (or `sync_rfc_improved.md`).
+
+Do:
+- Re-read **all** context: `memory-bank/rfc/rfc-[task_id].md`, `projectbrief.md`, `tasks.md`, `activeContext.md`, **all** `memory-bank/decisions/adr-*.md`, **all** `memory-bank/creative/rnd-*.md` and `creative-*.md`, and `flows/aggregated-issues.md` if present.
+- Persist or update the RFC file so it is self-contained (no reliance on chat history).
+- Reconcile the RFC with ADR/RND and agreements; create missing ADR/RND as needed.
+- Update `memory-bank/tasks.md` with **atomic microtasks** from the RFC Execution Plan (or run `/microtasks`).
+
+Do not:
+- Do not start production implementation inside `/sync_rfc`; it is documentation + planning only.
+

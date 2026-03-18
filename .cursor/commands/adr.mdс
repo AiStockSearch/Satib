@@ -1,0 +1,158 @@
+# ADR — Architecture Decision Record
+
+Generate an Architecture Decision Record (ADR) for a committed architectural decision. ADRs are the authoritative, immutable record of *why* a choice was made — they are referenced by `/sync_rfc`, `/build`, `/reflect`, and `/archive`.
+
+## When to use
+
+- After `/rnd` reaches a clear recommendation and the team commits to it.
+- From `/reflect` (MANDATORY for Level 2–4) to document decisions made during implementation.
+- From `/sync_rfc` when RFC alignment surfaces a new architectural commitment.
+- Standalone: `/adr <topic>` when a decision needs to be formalised immediately.
+
+## Memory Bank Integration (двойной стек: Go backend + мобильное приложение)
+
+**Reads (MANDATORY — load before writing):**
+- `memory-bank/activeContext.md` — current task and focus
+- `memory-bank/tasks.md` — task requirements and phase
+- `memory-bank/decisions/adr-*.md` — ALL existing ADRs; new ADR must not duplicate or silently contradict them
+- `memory-bank/creative/rnd-*.md` — R&D documents that preceded this decision (link them)
+- `memory-bank/projectbrief.md` — project constraints and stack
+- If triggered by `/sync_rfc`: also read `memory-bank/rfc/rfc-[task_id].md` — embed ADR reference into RFC
+
+**Creates:**
+- `memory-bank/decisions/adr-{YYYYMMDD-slug}.md` — the ADR (immutable after Status: Accepted)
+
+**Updates:**
+- `memory-bank/tasks.md` — append ADR reference in active task block
+- `memory-bank/decisionLog.md` — append entry: date, file, one-line decision (create if missing)
+- If triggered by `/sync_rfc`: update `memory-bank/rfc/rfc-[task_id].md` — add link to ADR in the Decisions section
+
+## Progressive Rule Loading
+
+```
+Load: .cursor/rules/isolation_rules/Core/memory-bank-paths.mdc
+Load: .cursor/rules/isolation_rules/Core/project-mobile-app.mdc
+Load: .cursor/rules/isolation_rules/Core/carelink-playbook.mdc
+```
+
+## Workflow
+
+1. **Load context (MANDATORY first step)**
+   - Read `memory-bank/activeContext.md` and `memory-bank/tasks.md`.
+   - Scan `memory-bank/decisions/adr-*.md` — list all existing ADRs, check for duplicate or conflicting topic.
+   - Read linked R&D document from `memory-bank/creative/rnd-*.md` if one exists.
+   - If an ADR on the same topic already exists with Status: Accepted → **do not create a new one**; instead propose a **superseding ADR** (Status: Supersedes ADR-XXXXXX).
+
+2. **Define the decision**
+   - One sentence in imperative: *"Use Argon2id instead of bcrypt for recoveryHint storage."*
+   - Identify status: Proposed | Accepted | Superseded | Deprecated.
+
+3. **Document context**
+   - What problem does this solve? What forces are in play?
+   - What constraints apply for the **overall system**:
+     - Go backend (gRPC/HTTP, Postgres, Docker/K8s, observability, security requirements)
+     - React Native/Expo mobile app (TypeScript, React Navigation-only, SecureStore for sensitive data, Lingui, StyleSheet-only, EAS/CI)
+   - Явно указать, какие части решения относятся к backend, какие — к мобильному клиенту, а какие — к shared контрактам (типы, протоколы, ошибки).
+
+4. **Alternatives considered**
+   - 2–3 alternatives, each with a reason it was rejected.
+   - Reference R&D document if one was produced.
+
+5. **Consequences**
+   - Positive: what gets better.
+   - Negative / trade-offs: what we accept.
+   - Security impact (mandatory for auth/crypto/session decisions).
+
+6. **Write document**
+   - Use template below; save to `memory-bank/decisions/adr-{YYYYMMDD-slug}.md`.
+   - Slug: kebab-case summary, e.g. `20260313-argon2id-recovery-hint`.
+
+7. **Git commit (MANDATORY)**
+   ```bash
+   git add memory-bank/decisions/adr-{YYYYMMDD-slug}.md memory-bank/tasks.md memory-bank/decisionLog.md
+   git commit -m "docs(adr): {YYYYMMDD-slug} — {one-line decision}"
+   ```
+
+8. **Update dependent files**
+   - `tasks.md` active task: `ADR: memory-bank/decisions/adr-{slug}.md`
+   - `decisionLog.md`: `{YYYY-MM-DD} | adr-{slug}.md | {decision sentence}`
+   - If `/sync_rfc` triggered this: update RFC Decisions section with ADR link.
+
+## Document Template
+
+```markdown
+# ADR-{YYYYMMDD-slug}: {Title}
+
+**Date:** YYYY-MM-DD
+**Status:** Proposed | Accepted | Superseded | Deprecated
+**Task:** [task_id or slug]
+**Supersedes:** (if applicable) `memory-bank/decisions/adr-{old-slug}.md`
+**Triggered by:** /adr | /reflect | /sync_rfc | /creative
+
+## Context
+
+[What is the situation? What forces (technical, security, performance, team) are in play?
+Mention project stack: Go backend (gRPC/HTTP, DB, infra) **и** React Native/Expo mobile app (React Navigation, storage constraints SecureStore/AsyncStorage, testing Jest/RNTL), и как решение затрагивает каждый слой.]
+
+## Decision
+
+**[Imperative sentence: what we have decided to do.]**
+
+## Alternatives Considered
+
+### Option A — [Name] (rejected)
+[Why it was rejected — 1–3 sentences]
+
+### Option B — [Name] (rejected)
+[Why it was rejected — 1–3 sentences]
+
+### Option C — [Name] (chosen)
+[Why this option was selected]
+
+## Consequences
+
+**Positive:**
+- [Benefit 1]
+- [Benefit 2]
+
+**Negative / trade-offs:**
+- [Trade-off 1]
+- [Trade-off 2]
+
+**Security impact:** [none | low | medium | high — brief rationale]
+
+## Implementation Notes
+[Optional: concrete file paths, patterns, or migration steps to keep this decision actionable for /build]
+
+## References
+- R&D: `memory-bank/creative/rnd-{related-slug}.md` (if applicable)
+- RFC: `memory-bank/rfc/rfc-[task_id].md` (if applicable)
+- [External reference]
+```
+
+## Usage
+
+```
+/adr                                      # derive topic from activeContext.md
+/adr <topic>                              # explicit topic
+/adr argon2id-recovery-hint              # example
+/adr solana-verify-nonce-replay          # example
+/adr jwt-token-binding-fingerprint       # example
+```
+
+## Relationship with /rnd
+
+| R&D | ADR |
+|-----|-----|
+| Explores options, produces recommendation | Records the committed decision |
+| Can be updated as new information arrives | Immutable once Accepted |
+| Created during research/planning phase | Created when decision is committed |
+| `memory-bank/creative/rnd-*.md` | `memory-bank/decisions/adr-*.md` |
+
+Typical sequence: `/rnd` → options explored → `/adr` → decision committed → `/sync_rfc` → RFC updated.
+
+## Next Steps
+
+- After ADR is Accepted → run `/sync_rfc` to embed the decision in the active RFC.
+- If decision changes during `/build` → do not silently update; create a **superseding ADR** and reference both in `decisionLog.md`.
+- On `/reflect` → verify that all implementation-time decisions have corresponding ADRs.

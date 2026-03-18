@@ -1,0 +1,81 @@
+---
+description: Workflow and command integration — aligned with .cursor/commands/README.md
+globs: "**/commands/**", "**/memory-bank/**"
+alwaysApply: false
+---
+
+# COMMANDS WORKFLOW (aligned with .cursor/commands/README.md)
+
+**Source of truth:** `.cursor/commands/README.md` — full list of commands, subcommands, Next steps, and the table of command ↔ rules integration.
+
+## Main workflow (by complexity)
+
+- **Level 1:** VAN → BUILD → REFLECT (optional ARCHIVE).
+- **Level 2:** VAN → PLAN → BUILD → REFLECT → ARCHIVE.
+- **Level 3–4:** VAN → PLAN → CREATIVE → BUILD → REFLECT → ARCHIVE.
+
+After VAN (Level 2–4), **/plan** or **/plan creative** are allowed (choice criteria: `memory-bank/plan-and-plan-creative-sync.md`).
+
+## RFC-first path
+
+When the task is not fully clear or crosses boundaries (backend/mobile):
+
+1. **VAN steps:** `/step1_business` → `/step2_scan` → `/step3_data` → `/step4_edge`.
+2. **After step4 the only next step is `/generate_rfc`** (do not suggest /build or /plan).
+3. **VAN does not implement tasks** — only gathers context and produces RFC; implementation is via **/build** after RFC and microtasks are persisted.
+4. Chain: **/generate_rfc** → **/sync_rfc** (full spec: `.cursor/commands/sync_rfc_improved.mdс`) → **/rfc-check** (optional) → **/microtasks** → **/commit-docs** if needed. Then **/build** or **/plan**.
+
+Extending epic DoD is allowed only via RND → ADR → /sync_rfc; everything else goes to Backlog and a new /van.
+
+## TODO: ADR/RND before continuing implementation (core)
+
+**When implementation is blocked by an open choice** (library, format, contract, technology):
+
+1. **Do not substitute with a "convenient" implementation** — do not lock in a library or approach without a decision.
+2. **Add an explicit TODO in code or tasks.md:** “Run /adr and /rnd, then continue implementation” (or shorter: “TODO: /adr /rnd → then implementation”).
+3. **If needed add a Backlog item** in `memory-bank/tasks.md` with tag `[discovered-by: build]` (or `[discovered-by: sync_rfc]`), scope, and short description (what is stubbed, what choice is needed).
+4. **Before continuing implementation:** run **/adr** and/or **/rnd** (compare options, record decision), persist in `memory-bank/decisions/` and `memory-bank/creative/`, update RFC via **/sync_rfc** if needed.
+5. **After ADR/RND exist** — replace stubs, add tests (including with known fixtures) and continue **/build**.
+
+This order applies **to all commands** where an open technical/architectural choice can appear: /build, /plan, /creative, and when such cases are found in sync_rfc or microtasks.
+
+## Workflow hardening commands
+
+Make RFC/task context durable across sessions:
+
+- **/rfc-check** — ensure RFC is self-contained (no chat dependency). Reads: activeContext, tasks, RFC, ADR, RND. Paths: `memory-bank/` (see memory-bank-paths.mdc).
+- **/microtasks** — expand RFC Execution Plan into `memory-bank/tasks.md` and Backlog. Reads: activeContext, tasks, RFC (Execution Plan). Updates: tasks.md.
+- **/commit-docs** — commit only `memory-bank/**` and `.cursor/commands/**` (optionally .cursor/rules, .cursor/templates). Conventional Commits: docs(mb):, docs(rfc):, docs(adr):, etc.
+
+## Reflect & Archive requirements
+
+- **/reflect:** Must **create file** `memory-bank/reflection/reflection-[task_id].md` (not only output to chat). For Level 2–4 — at least one ADR and one R&D for the task. At the end — Debrief (progress, activeContext, decisionLog).
+- **/archive:** Run only after **Pre-archive checklist:** reflection-[task_id].md present and filled; for Level 2–4 — at least one ADR and one R&D; if RFC exists — RFC file must exist. Put in archive **only copies (snapshots)** in `memory-bank/archive/[YYYY-MM-DDThhmm-taskSlug]/`: README, tasks-*.md, progress-*.md, rfc-*-snapshot.md, adr-*-snapshot.md, R&D/creative, reflection link or copy. Do not move originals.
+
+## Global invariant: Idea → Plan → Definition of Result
+
+For main commands (van, plan, sync_rfc, microtasks, build, flow-check, test-integration, reflect, archive):
+
+- **Idea:** in tasks.md and in RFC (Summary, Business Requirements).
+- **Plan:** in RFC (Execution Plan, Data, Flows, Endpoints) and in tasks.md (microtasks).
+- **Result:** in RFC (Edge Cases & Acceptance Criteria), in /reflect (actual outcome), in /archive (final README and snapshots).
+
+## Recommended readings before key commands
+
+Before running a command, load context per table (source: `.cursor/commands/README.md` → “What to read before key commands”):
+
+| Command | Read in Memory Bank (and elsewhere) |
+|--------|-------------------------------------|
+| **/plan** | tasks.md, activeContext.md, projectbrief.md; for screens/flow — flows/aggregated-issues.md, systemPatterns.md |
+| **/build** | tasks.md; for Level 3–4 — creative/creative-*.md, style-guide.md |
+| **/reflect** | tasks.md, progress.md; for Level 3–4 — creative/creative-*.md |
+| **/archive** | tasks.md, reflection/reflection-*.md, progress.md; for screen/flow tasks — flows/aggregated-issues.md, flow-check-*.md |
+
+## Integration with rules
+
+Which command loads which rules — see **“Integration of commands with rules”** in `.cursor/commands/README.md`: tables for commands with full load (main + Core + Mode map + Level), commands with Core only (paths, project-mobile-app, carelink-playbook), and commands without explicit Load. Rules from `isolation_rules` are loaded by commands per that description.
+
+**Additional rules for command behavior (from README/commands):**
+- **/creative** — mode selection (ADR / R&D / Standard) by `type` in tasks.md: **Core/creative-task-types.mdc**.
+- **/build** — respect all ADRs; on conflict use superseding ADR; new tasks to Backlog with tag `[discovered-by: build]`: **Core/build-adr-backlog.mdc**.
+- **Backlog lifecycle:** Formation and sources of Backlog items — **Core/backlog-lifecycle.mdc**. When a Backlog item becomes the current VAN task, **close** that item in tasks.md ([x] and optional note “→ taken by VAN”).

@@ -1,0 +1,35 @@
+---
+description: /build must respect all ADRs; new tasks discovered during build → Backlog
+globs: "**/build*/**", "**/tasks.md", "**/decisions/**"
+alwaysApply: false
+---
+
+# BUILD: ADR COMPLIANCE & BACKLOG (aligned with .cursor/commands)
+
+## ADR compliance (mandatory)
+
+- **Before implementation** the **/build** command must read **all** files `memory-bank/decisions/adr-*.md`. Implementation **must not violate** decisions recorded there.
+- **On conflict:** if the proposed code contradicts an existing ADR — **do not continue implementation**. First create a new (superseding) ADR via **/adr**, record the override/replacement of the old decision, then continue /build.
+- Example constraints from ADRs (Carelink): tokens in SecureStore (not AsyncStorage), device fingerprint in SecureStore, Solana verify — separate endpoint, bcrypt/Argon2id for recoveryHint, Docker non-root. Check the current set in `memory-bank/decisions/adr-*.md`.
+
+## Backlog when new tasks are discovered during build
+
+- If **new tasks** are discovered during **/build** (improvements, refactors, missing endpoints, blockers), **do not add them silently to the current DoD**.
+- **Mandatory:** add an entry in `memory-bank/tasks.md` under **`## Backlog`** with:
+  - short task description;
+  - **scope:** `backend | mobile | shared | tests | infra`;
+  - tag **`[discovered-by: build]`**.
+- Large or orthogonal blockers (e.g. “new Go endpoint needed”, “navigation refactor”) — separate Backlog items; later take into work via a new **/van** with that task formulation.
+
+## TODO for stubs / open choice (core)
+
+If **stubs** are left in code due to an unresolved choice (library, format, contract):
+
+1. Add in code or in `tasks.md` a **TODO:** “Run /adr and /rnd, then continue implementation”.
+2. Add an item to **Backlog** with tag `[discovered-by: build]`, scope, and description (what is stubbed, what choice is needed).
+3. **Do not continue implementation** of that part until **/adr** and/or **/rnd** are done and the decision is recorded in memory-bank.
+4. After ADR/RND exist — replace stubs, add tests (e.g. with known message/signature/address or other fixtures) and continue /build.
+
+See also **Core/commands-workflow.mdc** → “TODO: ADR/RND before continuing implementation (core)”.
+
+**Reference:** full /build description and checklist — `.cursor/commands/README.md` and `.cursor/commands/build.mdс` (ADR/RND Compliance Check, Backlog Tracking).

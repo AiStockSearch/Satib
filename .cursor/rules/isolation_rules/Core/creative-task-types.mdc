@@ -1,0 +1,21 @@
+---
+description: /creative mode by task type in tasks.md — ADR vs R&D vs Standard creative
+globs: "**/creative*/**", "**/tasks.md"
+alwaysApply: false
+---
+
+# CREATIVE TASK TYPES (aligned with .cursor/commands/README.md)
+
+The **/creative** command selects mode by the **`type:`** field in the active task in `memory-bank/tasks.md`:
+
+| type in tasks.md              | /creative mode | Output |
+|-------------------------------|----------------|--------|
+| `type: architecture-decision` | **ADR**        | `memory-bank/decisions/adr-{timestamp}.md` (or adr-[task_id].md) |
+| `type: research-spike`        | **R&D**        | `memory-bank/creative/rnd-{feature}.md` |
+| (default, no type)            | **Standard**   | `memory-bank/creative/creative-[feature_name].md` |
+
+**Templates:** when generating, use `.cursor/templates/adr_template.md` for ADR and `.cursor/templates/rnd_template.md` for R&D (if files exist).
+
+**Next steps after /creative:** if more creative phases are needed — run /creative again; otherwise → **/build**. For ADR/R&D the document is created once per current task; when the task changes, type is taken from the new block in tasks.md.
+
+**Reference:** full command description — `.cursor/commands/README.md` (Available Commands → /creative).

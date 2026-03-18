@@ -1,0 +1,112 @@
+# CTX — Context Restoration Command
+
+Restore full project and task context at the start of a new Cursor session, after a break, or any time context feels lost. This command reads the persisted Memory Bank state so you never have to rely on conversation history.
+
+**Use this command** at the start of every new session before any `/van`, `/plan`, `/build`, `/reflect`, or `/sync_rfc` call.
+
+## Invocation
+
+```
+/ctx                     # full context restore for current active task
+/ctx [task_id]           # restore context for a specific task
+/ctx status              # show current task status without loading all files
+```
+
+## What it does
+
+Reads the following files in order and constructs a summary of the current project state:
+
+```
+1. memory-bank/activeContext.md            ← what we're working on right now
+2. memory-bank/tasks.md                    ← active task + backlog
+3. memory-bank/rfc/rfc-[task_id].md        ← RFC (primary context document)
+4. memory-bank/decisions/adr-*.md          ← ALL committed architectural decisions
+5. memory-bank/creative/rnd-*.md           ← ALL R&D conclusions
+6. memory-bank/progress.md (last 30 lines) ← where we left off
+7. memory-bank/projectbrief.md             ← project foundation
+8. memory-bank/flows/aggregated-issues.md  ← open flow problems (if exists)
+```
+
+## Output
+
+After reading all files, produce a structured summary:
+
+```markdown
+## Context Restored
+
+**Active Task:** {task_id} — {title}
+**Complexity:** Level {N}
+**Current Phase:** {planning | creative | build | reflect | archive}
+**RFC:** {path to RFC file} — status: {draft|approved|in-progress}
+
+### What We're Building
+{2–3 sentences from RFC Summary}
+
+### Where We Left Off
+{last 3 entries from progress.md}
+
+### Active Microtask
+{current unchecked microtask from tasks.md}
+
+### Committed Architecture Decisions
+{list of ADR file names + one-line decision each}
+
+### R&D Conclusions
+{list of RND file names + one-line recommendation each}
+
+### Open Questions
+{list from RFC → Open Questions, if any}
+
+### Backlog (top 3 by priority)
+{top 3 backlog items from tasks.md}
+
+---
+Ready to continue. Suggested next command: /build | /sync_rfc | /reflect
+```
+
+## Memory Bank Integration
+
+**Reads:** all files listed above  
+**Does NOT write** — this is a read-only command for context restoration
+
+## When Context is Incomplete
+
+If key files are missing:
+- `rfc-[task_id].md` missing → suggest `/sync_rfc` to generate it
+- `activeContext.md` empty or stale → suggest `/van` to re-initialise
+- No ADRs found → note this; suggest reviewing whether decisions need to be formalised
+- `progress.md` missing last phase entry → request user to confirm current state
+
+## Progressive Rule Loading
+
+```
+Load: .cursor/rules/isolation_rules/Core/memory-bank-paths.mdc
+Load: .cursor/rules/isolation_rules/Core/project-mobile-app.mdc
+Load: .cursor/rules/isolation_rules/Core/carelink-playbook.mdc
+```
+
+## Usage Examples
+
+```
+/ctx                          # morning startup — restore what we were doing
+/ctx auf-phase1               # restore context for AUF Phase 1 task
+/ctx status                   # quick: just show task name and phase
+```
+
+## Integration with Other Commands
+
+Every command in the workflow (van, plan, plan-creative, build, reflect, archive) calls the same file-reading sequence internally. `/ctx` makes this **explicit and standalone** — useful when:
+- Opening a new Cursor window mid-task
+- Coming back after several days
+- Switching between tasks and returning
+- Cursor's context window has been truncated/compacted
+
+## Why This Command Exists
+
+The biggest source of context loss in AI-assisted development is the **gap between sessions**. Without a session restoration command:
+- The AI forgets ADRs → generates code that violates committed decisions
+- The AI forgets RFC contracts → generates code with wrong endpoint signatures
+- The AI forgets R&D conclusions → re-explores already-settled questions
+- The AI doesn't know what phase we're in → asks redundant questions
+
+`/ctx` + RFC persistence via `/sync_rfc` together ensure **zero context loss** across sessions.
