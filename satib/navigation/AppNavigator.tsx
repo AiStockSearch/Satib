@@ -1,36 +1,32 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import React from 'react';
-
-import { AppHeader } from '@/components/AppHeader';
+import { ChatsScreen } from '@/screens/ChatsScreen';
+import { CreateListingScreen } from '@/screens/CreateListingScreen';
 import { DetailsScreen } from '@/screens/DetailsScreen';
+import { FavoritesScreen } from '@/screens/FavoritesScreen';
+import { HomeScreen } from '@/screens/HomeScreen';
+import { ProfileScreen } from '@/screens/ProfileScreen';
 
-import { RootTabsNavigator } from './RootTabsNavigator';
 import type { AppStackParamList } from './types';
+import { APP_ROUTER } from '@/constants/ROUTER';
+
+const options = { headerShown: false };
 
 const Stack = createNativeStackNavigator<AppStackParamList>();
 
 export function AppNavigator() {
   return (
-    <Stack.Navigator
-      screenOptions={{
-        header: ({ navigation, options, route, back }) => {
-          const title = typeof options.title === 'string' ? options.title : route.name;
-          return (
-            <AppHeader
-              title={title}
-              canGoBack={Boolean(back)}
-              onPressBack={() => navigation.goBack()}
-            />
-          );
-        },
-      }}
-    >
+    <Stack.Navigator>
+      <Stack.Screen name={APP_ROUTER.Home} component={HomeScreen} options={options} />
+      <Stack.Screen name={APP_ROUTER.Favorites} component={FavoritesScreen} options={options} />
+      <Stack.Screen name={APP_ROUTER.Chats} component={ChatsScreen} options={options} />
+      <Stack.Screen name={APP_ROUTER.Profile} component={ProfileScreen} options={options} />
       <Stack.Screen
-        name='RootTabs'
-        component={RootTabsNavigator}
-        options={{ headerShown: false }}
+        name={APP_ROUTER.CreateListing}
+        component={CreateListingScreen}
+        options={options}
       />
-      <Stack.Screen name='Details' component={DetailsScreen} options={{ title: 'Details' }} />
+      <Stack.Screen name={APP_ROUTER.Details} component={DetailsScreen} options={options} />
     </Stack.Navigator>
   );
 }

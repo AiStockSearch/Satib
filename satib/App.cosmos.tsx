@@ -13,7 +13,7 @@ export default function CosmosApp() {
 
   return (
     <AppWrapper>
-          <NativeFixtureLoader rendererConfig={rendererConfig} moduleWrappers={moduleWrappers} />
+      <NativeFixtureLoader rendererConfig={rendererConfig} moduleWrappers={moduleWrappers} />
     </AppWrapper>
   );
 }

@@ -2,6 +2,7 @@ import React, { forwardRef, memo, useImperativeHandle, useState } from 'react';
 
 import type { AppBottomTabsRef, AppTabKey } from './AppBottomTabs.types';
 import { AppBottomTabsView } from './AppBottomTabs.view';
+import { APP_ROUTER } from '@/constants/ROUTER';
 
 export type AppBottomTabsProps = {
   activeTab?: AppTabKey;
@@ -17,7 +18,6 @@ export const AppBottomTabs = memo(
     { activeTab: activeTabProp, onTabPress, onCtaPress, unreadChats, visible = true, testID },
     ref
   ) {
-    // По требованию: изначальное значение всегда "Главная".
     const [visibleState, setVisibleState] = useState(visible);
 
     useImperativeHandle(
@@ -31,7 +31,7 @@ export const AppBottomTabs = memo(
 
     return (
       <AppBottomTabsView
-        activeTab={activeTabProp ?? 'Home'}
+        activeTab={activeTabProp ?? APP_ROUTER.Home}
         onTabPress={onTabPress}
         onCtaPress={onCtaPress}
         unreadChats={unreadChats}

@@ -1,6 +1,8 @@
+import type { NavigatorScreenParams } from '@react-navigation/native';
+
 export type RootStackParamList = {
   Auth: undefined;
-  App: undefined;
+  App: NavigatorScreenParams<AppStackParamList>;
   Modal: { from?: 'tab-one' | 'tab-two' } | undefined;
 };
 
@@ -9,11 +11,10 @@ export type AuthStackParamList = {
 };
 
 export type AppStackParamList = {
-  RootTabs: undefined;
+  Home: undefined;
+  Favorites: undefined;
+  Chats: undefined;
+  Profile: undefined;
+  CreateListing: undefined;
   Details: { itemId: string; title?: string };
-};
-
-export type RootTabsParamList = {
-  TabOne: undefined;
-  TabTwo: undefined;
 };

@@ -1,42 +1,120 @@
-import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/native';
-import React from 'react';
+import {
+  CommonActions,
+  DarkTheme,
+  DefaultTheme,
+  NavigationContainer,
+} from '@react-navigation/native';
+import React, { useCallback, useState } from 'react';
 import 'react-native-gesture-handler';
 import 'react-native-reanimated';
+import { StyleSheet, View } from 'react-native';
 
+import { AppBottomTabs } from '@/components/AppBottomTabs';
 import { useColorScheme } from '@/components/useColorScheme';
 import { useAuth } from '@/navigation/auth/AuthContext';
 import { ModalScreen } from '@/screens/ModalScreen';
 
 import { AppNavigator } from './AppNavigator';
 import { AuthNavigator } from './AuthNavigator';
+import { appBottomTabsRef } from '../components/AppBottomTabs/bottomTabsRef';
 import { createStackNavigator } from '@react-navigation/stack';
 import type { RootStackParamList } from './types';
+import { rootNavigationRef } from './navigationRef';
+import { APP_ROUTER } from '@/constants/ROUTER';
 
 const RootStack = createStackNavigator<RootStackParamList>();
+
+function getActiveAppTabFromRootState(): 'Home' | 'Favorites' | 'Chats' | 'Profile' {
+  if (!rootNavigationRef.isReady()) return APP_ROUTER.Home;
+  const rootState = rootNavigationRef.getRootState();
+  const appRoute = rootState.routes.find((r) => r.name === 'App');
+  const nestedState = appRoute?.state as
+    | { index?: number; routes?: Array<{ name: string }> }
+    | undefined;
+  const nestedActive = nestedState?.routes?.[nestedState.index ?? 0]?.name;
+  return nestedActive === 'Favorites' || nestedActive === 'Chats' || nestedActive === 'Profile'
+    ? nestedActive
+    : APP_ROUTER.Home;
+}
 
 export function RootNavigator() {
   const colorScheme = useColorScheme();
   const { isSignedIn } = useAuth();
+  const [, forceRerender] = useState(0);
+
+  const handleStateChange = useCallback(() => {
+    forceRerender((x) => x + 1);
+  }, []);
 
   return (
-    <NavigationContainer theme={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <RootStack.Navigator>
-        {isSignedIn ? (
-          <RootStack.Screen name='App' component={AppNavigator} options={{ headerShown: false }} />
-        ) : (
-          <RootStack.Screen
-            name='Auth'
-            component={AuthNavigator}
-            options={{ headerShown: false }}
-          />
-        )}
+    <View style={styles.root}>
+      <NavigationContainer
+        ref={rootNavigationRef}
+        theme={colorScheme === 'dark' ? DarkTheme : DefaultTheme}
+        onStateChange={handleStateChange}
+      >
+        <RootStack.Navigator>
+          {isSignedIn ? (
+            <RootStack.Screen
+              name='App'
+              component={AppNavigator}
+              options={{ headerShown: false }}
+            />
+          ) : (
+            <RootStack.Screen
+              name='Auth'
+              component={AuthNavigator}
+              options={{ headerShown: false }}
+            />
+          )}
 
-        <RootStack.Screen
-          name='Modal'
-          component={ModalScreen}
-          options={{ presentation: 'modal', headerShown: false }}
+          <RootStack.Screen
+            name='Modal'
+            component={ModalScreen}
+            options={{ presentation: 'modal', headerShown: false }}
+          />
+        </RootStack.Navigator>
+      </NavigationContainer>
+
+      {isSignedIn ? (
+        <AppBottomTabs
+          ref={appBottomTabsRef}
+          activeTab={getActiveAppTabFromRootState()}
+          unreadChats
+          onCtaPress={() => {
+            if (!rootNavigationRef.isReady()) return;
+            rootNavigationRef.dispatch(
+              CommonActions.navigate('App', {
+                screen: APP_ROUTER.CreateListing,
+              })
+            );
+          }}
+          onTabPress={(tab) => {
+            if (!rootNavigationRef.isReady()) return;
+            // По требованию: повторный тап по активному табу → "переходим на данный стак" (reset к корню).
+            rootNavigationRef.dispatch(
+              CommonActions.reset({
+                index: 0,
+                routes: [
+                  {
+                    name: 'App',
+                    state: {
+                      index: 0,
+                      routes: [{ name: tab }],
+                    },
+                  },
+                ],
+              })
+            );
+          }}
         />
-      </RootStack.Navigator>
-    </NavigationContainer>
+      ) : null}
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+});

@@ -1,0 +1,148 @@
+import React from 'react';
+import { fireEvent, render } from '@testing-library/react-native';
+import { Pressable } from 'react-native';
+
+import { RootNavigator } from './RootNavigator';
+
+import { rootNavigationRef } from './navigationRef';
+import { CommonActions } from '@react-navigation/native';
+
+// NOTE:
+// В этом тесте мы целимся именно в интеграцию RootNavigator -> callbacks AppBottomTabs,
+// поэтому AppBottomTabs мокнут (чтобы не тащить в тест reanimated/safe-area/expo-symbols).
+
+jest.mock('react-native-gesture-handler', () => ({}));
+
+jest.mock('react-native-reanimated', () => ({}));
+
+jest.mock('@/components/useColorScheme', () => ({
+  useColorScheme: () => 'light',
+}));
+
+jest.mock('@/navigation/auth/AuthContext', () => ({
+  useAuth: () => ({
+    isSignedIn: true,
+    signIn: jest.fn(),
+    signOut: jest.fn(),
+  }),
+}));
+
+jest.mock('./navigationRef', () => ({
+  rootNavigationRef: {
+    isReady: jest.fn(() => true),
+    getRootState: jest.fn(() => ({
+      routes: [
+        {
+          name: 'App',
+          state: {
+            index: 0,
+            routes: [{ name: 'Home' }],
+          },
+        },
+      ],
+    })),
+    dispatch: jest.fn(),
+  },
+}));
+
+jest.mock('./AppNavigator', () => ({
+  AppNavigator: () => null,
+}));
+
+jest.mock('./AuthNavigator', () => ({
+  AuthNavigator: () => null,
+}));
+
+jest.mock('@/screens/ModalScreen', () => ({
+  ModalScreen: () => null,
+}));
+
+jest.mock('@/components/AppBottomTabs', () => ({
+  AppBottomTabs: ({
+    onTabPress,
+    onCtaPress,
+  }: {
+    onTabPress: (tab: any) => void;
+    onCtaPress: () => void;
+  }) => (
+    <>
+      <Pressable testID='bottom-tab-Home' onPress={() => onTabPress('Home')} />
+      <Pressable testID='bottom-tab-Favorites' onPress={() => onTabPress('Favorites')} />
+      <Pressable testID='bottom-tab-Chats' onPress={() => onTabPress('Chats')} />
+      <Pressable testID='bottom-tab-Profile' onPress={() => onTabPress('Profile')} />
+      <Pressable testID='bottom-tab-cta' onPress={onCtaPress} />
+    </>
+  ),
+}));
+
+jest.mock('@react-navigation/native', () => {
+  return {
+    NavigationContainer: ({ children }: { children: React.ReactNode }) => children,
+    DefaultTheme: {},
+    DarkTheme: {},
+    CommonActions: {
+      reset: jest.fn((payload: unknown) => ({ type: 'RESET', payload })),
+      navigate: jest.fn((name: unknown, params: unknown) => ({ type: 'NAVIGATE', name, params })),
+    },
+  };
+});
+
+jest.mock('@react-navigation/stack', () => {
+  return {
+    createStackNavigator: () => ({
+      Navigator: ({ children }: { children: React.ReactNode }) => children,
+      Screen: () => null,
+    }),
+  };
+});
+
+describe('RootNavigator (bottom tabs integration)', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  it('tap по tab вызывает dispatch(reset(...)) с выбранным табом', () => {
+    const { dispatch } = rootNavigationRef;
+    const resetMock = CommonActions.reset as jest.Mock;
+
+    const { getByTestId } = render(<RootNavigator />);
+
+    fireEvent.press(getByTestId('bottom-tab-Favorites'));
+
+    expect(resetMock).toHaveBeenCalledWith({
+      index: 0,
+      routes: [{ name: 'App', state: { index: 0, routes: [{ name: 'Favorites' }] } }],
+    });
+    expect(dispatch).toHaveBeenCalledWith({
+      type: 'RESET',
+      payload: expect.anything(),
+    });
+  });
+
+  it('tap по CTA вызывает dispatch(navigate(App, CreateListing))', () => {
+    const { dispatch } = rootNavigationRef;
+    const navigateMock = CommonActions.navigate as jest.Mock;
+
+    const { getByTestId } = render(<RootNavigator />);
+
+    fireEvent.press(getByTestId('bottom-tab-cta'));
+
+    expect(navigateMock).toHaveBeenCalledWith('App', { screen: 'CreateListing' });
+    expect(dispatch).toHaveBeenCalledWith({
+      type: 'NAVIGATE',
+      name: 'App',
+      params: { screen: 'CreateListing' },
+    });
+  });
+
+  it('если rootNavigationRef.isReady() = false, то dispatch не вызывается', () => {
+    const { dispatch, isReady } = rootNavigationRef;
+
+    (isReady as jest.Mock).mockReturnValue(false);
+
+    const { getByTestId } = render(<RootNavigator />);
+    fireEvent.press(getByTestId('bottom-tab-Favorites'));
+
+    expect(dispatch).not.toHaveBeenCalled();
+  });
+});
