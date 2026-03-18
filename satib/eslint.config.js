@@ -23,6 +23,26 @@ export default [
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
+    files: ['screens/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            "CallExpression[callee.object.name='StyleSheet'][callee.property.name='create'] Property[value.type='Literal'][value.raw=/^-?\\d/][key.type='Identifier'][key.name!='flex'][key.name!='opacity'][key.name!='zIndex'][key.name!='elevation'][key.name!='shadowOpacity'][key.name!='aspectRatio']",
+          message:
+            "Запрещены 'сырые' числа в StyleSheet.create для экранов. Оберни значение в s()/vs()/ms() из '@/utils/scale' (исключения: flex/opacity/zIndex/elevation/shadowOpacity/aspectRatio).",
+        },
+        {
+          selector:
+            "CallExpression[callee.object.name='StyleSheet'][callee.property.name='create'] Property[value.type='UnaryExpression'][value.operator='-'][value.argument.type='Literal'][key.type='Identifier'][key.name!='zIndex']",
+          message:
+            "Запрещены 'сырые' отрицательные числа в StyleSheet.create для экранов. Используй s(-x)/vs(-x)/ms(-x) из '@/utils/scale' (исключение: zIndex).",
+        },
+      ],
+    },
+  },
+  {
     files: ['**/*.{ts,tsx,js,jsx}'],
     plugins: {
       react,

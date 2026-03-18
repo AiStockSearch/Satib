@@ -23,6 +23,9 @@ memory-bank/
 # Metro
 .metro-health-check*
 
+# React Cosmos
+cosmos.imports.*
+
 # debug
 npm-debug.*
 yarn-debug.*

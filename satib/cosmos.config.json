@@ -1,0 +1,7 @@
+{
+  "$schema": "http://json.schemastore.org/cosmos-config",
+  "host": "localhost",
+  "port": 5001,
+  "portRetries": 0,
+  "exposeImports": "cosmos.imports.ts"
+}
