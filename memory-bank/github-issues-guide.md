@@ -1,8 +1,12 @@
-# GitHub Issues Integration Guide
+# GitHub Issues Integration Guide (Optional/Future)
 
-**Purpose**: Linking Carelink's 4-phase workflow with GitHub Issues for team collaboration and tracking.
+**Status**: 🟡 Optional - Use this when you want team-wide tracking on GitHub.com  
+**Current Workflow**: ✅ LOCAL (memory-bank/) - See [`LOCAL-WORKFLOW.md`](./LOCAL-WORKFLOW.md) instead
 
-**Scope**: RFC → Tasks → GitHub Issues → PRs → Archive
+**Purpose**: Reference guide for optional GitHub Issues integration with Carelink's 4-phase workflow.  
+**When to Use**: When team grows or you need centralized GitHub tracking.
+
+**Scope**: RFC → Tasks → GitHub Issues → PRs → Archive (Optional integration)
 
 ---
 

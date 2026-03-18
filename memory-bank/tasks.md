@@ -233,61 +233,65 @@ EOF
 
 ---
 
-## GitHub Issues Integration
+## Local Workflow (Primary) 
 
-### Workflow: RFC → Tasks → GitHub Issues → PRs
+**Status**: ✅ Active  
+**See**: [`LOCAL-WORKFLOW.md`](./LOCAL-WORKFLOW.md) for complete local guide
 
-**Step 1:** RFC Execution Plan (PHASE 1)
-```
-PHASE 1 → RFC§1, RFC§2, RFC§3 → 3 main steps
-```
+### Workflow: RFC → Tasks (Local) → Implementation
 
-**Step 2:** Derive Tasks (PHASE 2)
+**PHASE 1-2**: Create specs locally
 ```
-/plan command → Create tasks.md with 3+ tasks per RFC step
-```
+/van → /step1-4 → /generate_rfc → /sync_rfc → /plan
 
-**Step 3:** Create GitHub Issues
-```bash
-# For each task, create an issue
-gh issue create --title "TASK #1: [name]" \
-  --label "feat/[name],phase-3-result" \
-  --body "**RFC**: rfc.md§1 | **Files**: src/... | **Coverage**: ..."
+Output: memory-bank/rfc.md, memory-bank/tasks.md
 ```
 
-**Step 4:** Implement (PHASE 3)
+**PHASE 3**: Developer implements
 ```
-PR created → Links issue: "Fixes #123"
-Tests pass → Coverage ≥90%
-Code review → Approved
-Merged → Issue closes automatically
-```
-
-**Step 5:** Archive (PHASE 4)
-```
-Feature complete → copy to memory-bank/archive/
-Reflection → link GitHub issue URL
-Decision log → update with learnings
+Read: tasks.md (what to build, which files)
+Code: Create files per tasks paths  
+Test: 90%+ coverage
+Commit: git commit -m "feat(name): ..."
 ```
 
-### Quick Commands
+**PHASE 4**: Archive & learn
+```
+/reflect → reflection-*.md
+/archive → memory-bank/archive/  
+Done: Ready for next session
+```
+
+### Quick Workflow
 
 ```bash
-# List all phase-3 tasks
-gh issue list --label "phase-3-result" --state all
+# Session start: Restore context
+/ctx
 
-# View task details
-gh issue view 123
+# Read requirements
+cat memory-bank/rfc.md
+cat memory-bank/tasks.md
 
-# Link to PR (in PR description)
-Fixes #123
+# Implement (per tasks.md files list)
+git checkout -b feature/auth-task
+echo "src/features/auth/..."  # Create per tasks
 
-# Close issue after merge
-gh issue close 123 --comment "Done"
+# Commit with semantic message
+git commit -m "feat(auth): implement authentication"
 
-# Export issues to CSV
-gh issue list --label "phase-3-result" --json number,title,state,labels
+# Phase complete
+/reflect && /archive && /debrief
 ```
+
+---
+
+## GitHub Issues Integration (Optional/Future)
+
+**When to activate**: Team needs centralized tracking on GitHub.com
+
+**See**: [`github-issues-guide.md`](./github-issues-guide.md) for integration details
+
+For now, work locally in `tasks.md` and use git commits for tracking.
 
 ---
 

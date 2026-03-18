@@ -46,33 +46,59 @@
 
 | File | Purpose | Contents |
 |------|---------|----------|
-| `github-issues-guide.md` | **NEW**: GitHub Issues workflow integration | RFC → Tasks → Issues → PRs → Archive |
+| `LOCAL-WORKFLOW.md` | **PRIMARY**: Local development guide | Quick start + PHASE 1-4 steps + examples |
+| `github-issues-guide.md` | **Optional/Future**: GitHub integration | RFC → Tasks → Issues → PRs → Archive |
 | `archive/` | Historical feature snapshots | RFC/ADR/RND/reflection per feature |
 | `archive/README.md` | Archive usage guide | How to store & restore context |
 
 ---
 
-## New Features (Updated)
+## Workflows
 
-### ✨ GitHub Issues Integration
+### ✅ PRIMARY: LOCAL Workflow
 
-**Tasks now support GitHub Issues format!**
+**Status**: Active — Use this for daily development  
+**See**: [`LOCAL-WORKFLOW.md`](./LOCAL-WORKFLOW.md)
 
-**`tasks.md`** includes:
-- ✅ File paths (created/modified)
-- ✅ RFC/ADR/R&D links for each task
-- ✅ Test coverage expectations
-- ✅ Implementation flow diagrams
-- ✅ Code examples (Redux patterns, tests)
-- ✅ Quick GitHub CLI commands
+Work entirely within `memory-bank/` files using git commits for tracking:
 
-**Create issues from tasks**:
 ```bash
+PHASE 1 (IDEA)     → /van, /plan → rfc.md, adr.md
+PHASE 2 (PLAN)     → /plan → tasks.md (what to build)
+PHASE 3 (RESULT)   → /build, /testify → implement + update RFC
+PHASE 4 (DOCS)     → /reflect, /archive → snapshots + learnings
+```
+
+**Key files for LOCAL workflow**:
+- `rfc.md` — Specification (what to build)
+- `tasks.md` — Task list + file paths (which files, what changes)
+- `phase-result.md` — Outcome summary + test coverage
+- Git commits — Track implementation progress
+
+---
+
+### 🟡 FUTURE: GitHub Issues Integration (Optional)
+
+**Status**: Optional — Activate when team needs centralized tracking  
+**See**: [`github-issues-guide.md`](./github-issues-guide.md)
+
+For larger teams, export `tasks.md` to GitHub Issues:
+
+```bash
+tasks.md (LOCAL)  →  GitHub Issues (gh create)  →  PRs  →  Archive
+```
+
+**When to use**:
+- Team collaboration needed
+- Need central issue view on GitHub.com
+- Tracking across multiple repos
+
+**Quick setup**:
+```bash
+# For each task create an issue:
 gh issue create --title "TASK #1: [Name]" \
   --label "feat/[name],L2,phase-3-result"
 ```
-
-**See**: `github-issues-guide.md` for full integration guide
 
 ---
 
