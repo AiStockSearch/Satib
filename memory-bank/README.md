@@ -31,22 +31,67 @@
 
 ### Active Session Files
 
-| File | Purpose | Phase | Updates | Status |
-|------|---------|-------|---------|--------|
-| `rfc.md` | Feature specification + Execution Plan | IDEA→RESULT | Concurrent | Template |
-| `adr.md` | Architecture Decision Record | IDEA→RESULT | Concurrent | Template |
-| `rnd.md` | Research & Discovery findings | IDEA→RESULT | Concurrent | Template |
-| `tasks.md` | Microtasks + backlog | PLAN | During PHASE 2 | Template |
-| `activeContext.md` | Current session state | ALL | Every phase transition | Template |
-| `progress.md` | Session time tracking + summary | ALL | Continuous | Template |
-| `decisionLog.md` | Project-wide decision history | ALL | Quarterly | Template |
+| File | Purpose | Phase | Format | Status |
+|------|---------|-------|--------|--------|
+| `rfc.md` | Feature specification + Execution Plan | IDEA→RESULT | Markdown | Template |
+| `adr.md` | Architecture Decision Record | IDEA→RESULT | Markdown | Template |
+| `rnd.md` | Research & Discovery findings | IDEA→RESULT | Markdown | Template |
+| `tasks.md` | Microtasks + GitHub Issues format | PLAN→RESULT | GitHub Issues | Template |
+| `phase-result.md` | PHASE 3 outcome + flow + test coverage | RESULT | Report view | Template |
+| `activeContext.md` | Current session state | ALL | Markdown | Template |
+| `progress.md` | Session time tracking + summary | ALL | Markdown | Template |
+| `decisionLog.md` | Project-wide decision history | ALL | Markdown | Template |
 
-### Archive & History
+### Integration & Tracking
 
-| File/Folder | Purpose | Contents |
-|-------------|---------|----------|
+| File | Purpose | Contents |
+|------|---------|----------|
+| `github-issues-guide.md` | **NEW**: GitHub Issues workflow integration | RFC → Tasks → Issues → PRs → Archive |
 | `archive/` | Historical feature snapshots | RFC/ADR/RND/reflection per feature |
 | `archive/README.md` | Archive usage guide | How to store & restore context |
+
+---
+
+## New Features (Updated)
+
+### ✨ GitHub Issues Integration
+
+**Tasks now support GitHub Issues format!**
+
+**`tasks.md`** includes:
+- ✅ File paths (created/modified)
+- ✅ RFC/ADR/R&D links for each task
+- ✅ Test coverage expectations
+- ✅ Implementation flow diagrams
+- ✅ Code examples (Redux patterns, tests)
+- ✅ Quick GitHub CLI commands
+
+**Create issues from tasks**:
+```bash
+gh issue create --title "TASK #1: [Name]" \
+  --label "feat/[name],L2,phase-3-result"
+```
+
+**See**: `github-issues-guide.md` for full integration guide
+
+---
+
+### ✨ Phase Result Summary
+
+**New `phase-result.md` shows**:
+- ✅ What was built (outcome)
+- ✅ Final implementation flow (with diagrams)
+- ✅ Files created/modified (paths tracked)
+- ✅ Test coverage report (backlog + breakdown)
+- ✅ RFC alignment (execution plan match)
+- ✅ ADR validation (decisions confirmed)
+- ✅ R&D findings applied (research used)
+- ✅ Git commits + PR link
+- ✅ Performance metrics
+- ✅ Known issues & TODOs
+
+**Purpose**: Executive summary of PHASE 3 result
+**When to use**: After code implementation completes
 
 ---
 
@@ -356,7 +401,9 @@ cat memory-bank/archive/*/      # Browse past features
 
 ## Related docs
 
-- **Skills**: `.cursor/skills/carelink-4phase-workflow/`
-- **Workflow**: `.cursor/rules/isolation_rules/Core/commands-workflow.mdc`
-- **Archive**: `memory-bank/archive/README.md`
-- **Commands**: `.cursor/skills/carelink-4phase-workflow/COMMANDS-REFERENCE.md`
+- **Skills**: `.cursor/skills/carelink-4phase-workflow/` (Workflow reference)
+- **Commands**: `.cursor/skills/carelink-4phase-workflow/COMMANDS-REFERENCE.md` (Phase commands)
+- **GitHub Issues Guide**: `memory-bank/github-issues-guide.md` (RFC → Issues → PRs)
+- **Phase Result**: `memory-bank/phase-result.md` (PHASE 3 outcome view)
+- **Archive**: `memory-bank/archive/README.md` (Context snapshots)
+- **Workflow**: `.cursor/rules/isolation_rules/Core/commands-workflow.mdc` (Execution rules)
