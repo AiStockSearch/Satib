@@ -26,6 +26,42 @@ archive/
 
 ---
 
+## Archived Features
+
+### 1. eslint-prettier-ts-config-2026-03-18 ✅
+**Feature**: Production-ready ESLint 9, Prettier 3, and TypeScript 5.9 setup  
+**Status**: Complete and production-ready  
+**Duration**: ~80 minutes (PHASE 1-4)  
+**Contents**:
+- `INDEX.md` — Complete feature summary and quick reference
+- `DECISIONS.md` — 3 ADRs (flat config, StyleSheet pattern, font loading)
+- `CONFIGURATIONS.md` — Technical reference for all 7 config files
+- `README.md` — Archive overview and usage guide
+
+**Key Outcomes**:
+- ✅ 6 configuration files created (115 lines)
+- ✅ 5 source files modified to pass linting/typing
+- ✅ All checks passing (0 errors, 0 warnings, 0 type errors)
+- ✅ Pre-commit hook infrastructure operational
+- ✅ Team-ready with 5 npm scripts
+
+**Git Reference**: Commit `8552cfa` contains all changes  
+**Complexity**: L2 (Configuration + Integration)
+
+**How to Reference This Feature**:
+```bash
+# View the commit
+git show 8552cfa
+
+# Restore from session
+/ctx archive:eslint-prettier-ts-config-2026-03-18
+
+# Read full documentation
+cat memory-bank/archive/eslint-prettier-ts-config-2026-03-18/INDEX.md
+```
+
+---
+
 ## When to Archive
 
 **Trigger**: After `/archive` command completes in PHASE 4

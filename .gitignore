@@ -8,9 +8,7 @@ node_modules/
 dist/
 web-build/
 expo-env.d.ts
-memory-bank/
 .cursor/
-satib/memory-bank/
 
 # Native
 .kotlin/
