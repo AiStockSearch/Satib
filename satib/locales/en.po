@@ -1,0 +1,136 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-03-18 20:56+0500\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#: screens/DetailsScreen.tsx:21
+msgid "(не задан)"
+msgstr "(not set)"
+
+#: screens/ProfileScreen.tsx:34
+msgid "English"
+msgstr "English"
+
+#: screens/DetailsScreen.tsx:19
+msgid "itemId:"
+msgstr "itemId:"
+
+#: screens/ModalScreen.tsx:13
+msgid "Modal"
+msgstr "Modal"
+
+#: screens/CreateListingScreen.tsx:19
+msgid "MVP экран-заглушка для центральной CTA."
+msgstr "MVP placeholder screen for the central CTA."
+
+#: screens/DetailsScreen.tsx:52
+msgid "setParams: обновить title"
+msgstr "setParams: update title"
+
+#: screens/DetailsScreen.tsx:20
+msgid "title:"
+msgstr "title:"
+
+#: screens/SignInScreen.tsx:19
+#: screens/SignInScreen.tsx:26
+msgid "Войти"
+msgstr "Sign In"
+
+#: components/AppBottomTabs/AppBottomTabs.tabs.ts:22
+#: screens/HomeScreen.tsx:23
+msgid "Главная"
+msgstr "Home"
+
+#: screens/DetailsScreen.tsx:32
+msgid "Детали"
+msgstr "Details"
+
+#: screens/CreateListingScreen.tsx:28
+msgid "Закрыть"
+msgstr "Close"
+
+#: screens/HomeScreen.tsx:17
+msgid "Из Home"
+msgstr "From Home"
+
+#: components/AppBottomTabs/AppBottomTabs.tabs.ts:28
+#: screens/FavoritesScreen.tsx:13
+msgid "Избранное"
+msgstr "Favorites"
+
+#: components/EditScreenInfo.tsx:37
+msgid "Измените любой текст, сохраните файл — и приложение обновится автоматически."
+msgstr "Change any text, save the file, and your app will automatically update."
+
+#: components/AppBottomTabs/AppBottomTabs.tabs.ts:40
+#: screens/ProfileScreen.tsx:20
+msgid "Личный кабинет"
+msgstr "Profile"
+
+#: components/EditScreenInfo.tsx:49
+msgid "Нажмите сюда, если приложение не обновляется автоматически после изменений"
+msgstr "Tap here if your app doesn't automatically update after making changes"
+
+#: components/AppHeader/AppHeader.tsx:54
+msgid "Назад"
+msgstr "Back"
+
+#: screens/DetailsScreen.tsx:18
+msgid "Обновлено в"
+msgstr "Updated at"
+
+#: components/EditScreenInfo.tsx:21
+msgid "Откройте код этого экрана:"
+msgstr "Open up the code for this screen:"
+
+#: screens/HomeScreen.tsx:18
+msgid "Открыть Details"
+msgstr "Open Details"
+
+#: screens/ProfileScreen.tsx:15
+msgid "Переключить язык"
+msgstr "Switch language"
+
+#: components/AppHeader/AppHeader.tsx:55
+msgid "Поиск"
+msgstr "Search"
+
+#: components/AppHeader/AppHeader.tsx:56
+msgid "Поиск..."
+msgstr "Search..."
+
+#: components/AppBottomTabs/AppBottomTabs.view.tsx:33
+#: screens/CreateListingScreen.tsx:16
+msgid "Разместить объявление"
+msgstr "Create listing"
+
+#: screens/ProfileScreen.tsx:34
+msgid "Русский"
+msgstr "Russian"
+
+#: components/AppBottomTabs/AppBottomTabs.tabs.ts:34
+#: screens/ChatsScreen.tsx:13
+msgid "Чаты"
+msgstr "Chats"
+
+#: screens/DetailsScreen.tsx:17
+msgid "Элемент"
+msgstr "Item"
+
+#: screens/SignInScreen.tsx:22
+msgid "Это заглушка Auth-экрана. Нажми кнопку — попадёшь в App-стек."
+msgstr "This is a placeholder Auth screen. Press the button and you will get to the App stack."
+
+#: screens/ProfileScreen.tsx:25
+msgid "Язык"
+msgstr "Language"

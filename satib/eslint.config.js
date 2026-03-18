@@ -1,10 +1,16 @@
 import js from '@eslint/js';
+import pluginLingui from 'eslint-plugin-lingui';
 import tseslint from 'typescript-eslint';
 import react from 'eslint-plugin-react';
 import reactNative from 'eslint-plugin-react-native';
 import prettierPlugin from 'eslint-plugin-prettier';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
+const tsconfigRootDir = path.dirname(fileURLToPath(import.meta.url));
 
 export default [
+  pluginLingui.configs['flat/recommended'],
   {
     ignores: [
       'node_modules/',
@@ -13,6 +19,17 @@ export default [
       'build/',
       'coverage/',
       '*.config.js',
+      'jest.config.cjs',
+      '__mocks__/',
+      'cosmos.imports.ts',
+      '**/*.fixture.tsx',
+      '**/*.fixture.ts',
+      '**/*.test.ts',
+      '**/*.test.tsx',
+      '**/*.spec.ts',
+      '**/*.spec.tsx',
+      '**/*.snapshots.ts',
+      '**/*.snapshots.tsx',
       'expo-env.d.ts',
       '.next/',
       'out/',
@@ -67,6 +84,26 @@ export default [
     },
     rules: {
       'prettier/prettier': 'error',
+      'lingui/no-unlocalized-strings': [
+        'warn',
+        {
+          ignore: [
+            // Colors / style literals (we don't want to translate these)
+            '^#([0-9a-fA-F]{3}){1,2}$',
+            '^rgba\\(.*\\)$',
+            '^rgb\\(.*\\)$',
+            '^hsla\\(.*\\)$',
+            '^hsl\\(.*\\)$',
+            // Technical strings (not UI text)
+            '^https?://.*$',
+            '^www\\..*$',
+            '^\\d+$',
+            // Navigation route names in this repo are not shown as UI
+            '^(Home|Favorites|Chats|Profile|Details|CreateListing|SignIn|Modal|App|Auth)$',
+          ],
+          ignoreNames: ['testID', 'href', 'id', 'itemId', 'path', 'activeTab', 'tab'],
+        },
+      ],
       '@typescript-eslint/no-unused-vars': [
         'error',
         {
@@ -83,6 +120,39 @@ export default [
       'react-native/split-platform-components': 'warn',
       'react-native/no-inline-styles': 'warn',
       'react-native/no-color-literals': 'off',
+    },
+  },
+  {
+    files: ['**/*.ts', '**/*.tsx'],
+    ignores: ['**/*.d.ts'],
+    languageOptions: {
+      parser: tseslint.parser,
+      parserOptions: {
+        project: ['./tsconfig.json'],
+        tsconfigRootDir,
+      },
+    },
+    rules: {
+      'lingui/no-unlocalized-strings': [
+        'warn',
+        {
+          ignore: [
+            // Colors / style literals (we don't want to translate these)
+            '^#([0-9a-fA-F]{3}){1,2}$',
+            '^rgba\\(.*\\)$',
+            '^rgb\\(.*\\)$',
+            '^hsla\\(.*\\)$',
+            '^hsl\\(.*\\)$',
+            // Technical strings (not UI text)
+            '^https?://.*$',
+            '^www\\..*$',
+            '^\\d+$',
+            '^(Home|Favorites|Chats|Profile|Details|CreateListing|SignIn|Modal|App|Auth)$',
+          ],
+          ignoreNames: ['testID', 'href', 'id', 'itemId', 'path', 'activeTab', 'tab'],
+          useTsTypes: true,
+        },
+      ],
     },
   },
 ];

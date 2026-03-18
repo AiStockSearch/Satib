@@ -1,11 +1,13 @@
 import React from 'react';
 import { StyleSheet } from 'react-native';
+import { Trans } from '@lingui/react/macro';
 
 import { ExternalLink } from './ExternalLink';
 import { MonoText } from './StyledText';
 import { Text, View } from './Themed';
 
 import Colors from '@/constants/Colors';
+import { ms, s, vs } from '@/utils/scale';
 
 export default function EditScreenInfo({ path }: { path: string }) {
   return (
@@ -16,7 +18,7 @@ export default function EditScreenInfo({ path }: { path: string }) {
           lightColor='rgba(0,0,0,0.8)'
           darkColor='rgba(255,255,255,0.8)'
         >
-          Open up the code for this screen:
+          <Trans>Откройте код этого экрана:</Trans>
         </Text>
 
         <View
@@ -32,7 +34,9 @@ export default function EditScreenInfo({ path }: { path: string }) {
           lightColor='rgba(0,0,0,0.8)'
           darkColor='rgba(255,255,255,0.8)'
         >
-          Change any of the text, save the file, and your app will automatically update.
+          <Trans>
+            Измените любой текст, сохраните файл — и приложение обновится автоматически.
+          </Trans>
         </Text>
       </View>
 
@@ -42,7 +46,9 @@ export default function EditScreenInfo({ path }: { path: string }) {
           href='https://docs.expo.io/get-started/create-a-new-app/#opening-the-app-on-your-phonetablet'
         >
           <Text style={styles.helpLinkText} lightColor={Colors.light.tint}>
-            Tap here if your app doesn't automatically update after making changes
+            <Trans>
+              Нажмите сюда, если приложение не обновляется автоматически после изменений
+            </Trans>
           </Text>
         </ExternalLink>
       </View>
@@ -53,27 +59,27 @@ export default function EditScreenInfo({ path }: { path: string }) {
 const styles = StyleSheet.create({
   getStartedContainer: {
     alignItems: 'center',
-    marginHorizontal: 50,
+    marginHorizontal: s(50),
   },
   homeScreenFilename: {
-    marginVertical: 7,
+    marginVertical: vs(7),
   },
   codeHighlightContainer: {
-    borderRadius: 3,
-    paddingHorizontal: 4,
+    borderRadius: ms(3),
+    paddingHorizontal: s(4),
   },
   getStartedText: {
-    fontSize: 17,
-    lineHeight: 24,
+    fontSize: ms(17),
+    lineHeight: ms(24),
     textAlign: 'center',
   },
   helpContainer: {
-    marginTop: 15,
-    marginHorizontal: 20,
+    marginTop: vs(15),
+    marginHorizontal: s(20),
     alignItems: 'center',
   },
   helpLink: {
-    paddingVertical: 15,
+    paddingVertical: vs(15),
   },
   helpLinkText: {
     textAlign: 'center',

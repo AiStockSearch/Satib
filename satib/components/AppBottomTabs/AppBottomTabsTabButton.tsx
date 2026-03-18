@@ -1,6 +1,7 @@
 import { SymbolView } from 'expo-symbols';
 import React, { memo } from 'react';
 import { Pressable, View } from 'react-native';
+import { useLingui } from '@lingui/react';
 
 import { ms, s } from '@/utils/scale';
 
@@ -23,6 +24,7 @@ export const AppBottomTabsTabButton = memo(function AppBottomTabsTabButton({
   onPress,
   badgeDot = false,
 }: AppBottomTabsTabButtonProps) {
+  const { i18n } = useLingui();
   const iconColor = isActive ? palette.active : palette.muted;
 
   const activeEdgeStyle =
@@ -35,7 +37,7 @@ export const AppBottomTabsTabButton = memo(function AppBottomTabsTabButton({
   return (
     <Pressable
       accessibilityRole='button'
-      accessibilityLabel={item.label}
+      accessibilityLabel={i18n._(item.label)}
       accessibilityState={isActive ? { selected: true } : {}}
       onPress={onPress}
       style={[
@@ -51,8 +53,12 @@ export const AppBottomTabsTabButton = memo(function AppBottomTabsTabButton({
         <View style={styles.iconRelative}>
           <SymbolView name={item.icon} size={s(22)} tintColor={iconColor} />
           {badgeDot ? (
-            <View style={styles.badgeDotOuter}>
-              <View style={styles.badgeDot} />
+            <View
+              testID={`bottom-tab-${item.key}-badge`}
+              style={styles.badgeDotOuter}
+              accessibilityRole='image'
+            >
+              <View testID={`bottom-tab-${item.key}-badge-dot`} style={styles.badgeDot} />
             </View>
           ) : null}
         </View>

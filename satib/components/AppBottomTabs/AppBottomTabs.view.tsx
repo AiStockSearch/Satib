@@ -1,6 +1,8 @@
 import { SymbolView } from 'expo-symbols';
 import React, { memo, useEffect, useMemo } from 'react';
 import { Pressable, View } from 'react-native';
+import { useLingui } from '@lingui/react';
+import { t } from '@lingui/macro';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -27,6 +29,8 @@ export const AppBottomTabsView = memo(function AppBottomTabsView({
   visible = true,
   testID,
 }: AppBottomTabsViewProps) {
+  const { i18n } = useLingui();
+  const ctaAccessibilityLabel = i18n._(t`Разместить объявление`);
   const colorScheme = useColorScheme();
   const insets = useSafeAreaInsets();
 
@@ -91,6 +95,8 @@ export const AppBottomTabsView = memo(function AppBottomTabsView({
 
       <Pressable
         onPress={onCtaPress}
+        accessibilityRole='button'
+        accessibilityLabel={ctaAccessibilityLabel}
         style={[styles.ctaButton, { left: CTA_LEFT }]}
         testID='bottom-tab-cta'
       >
