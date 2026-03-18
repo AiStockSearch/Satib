@@ -1,0 +1,10 @@
+node_modules/
+.expo/
+dist/
+build/
+coverage/
+pnpm-lock.yaml
+*.config.js
+expo-env.d.ts
+.next/
+out/
