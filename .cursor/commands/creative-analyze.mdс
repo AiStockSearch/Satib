@@ -1,5 +1,235 @@
-# Creative Analyze — Architecture & R&D Focus
+# Creative Analyze — Architecture & R&D Analysis
 
-Analyze the project's current architecture and documentation. Propose a creative, high-level design or optimization for the current task that standard patterns might miss. Focus on R&D and scalability.
+Analyze the project's current architecture, tech stack, and implementation patterns. Propose creative, high-level designs or optimizations that address the active task and might not be obvious from standard patterns.
 
-If the project uses Memory Bank: you may read `memory-bank/activeContext.md` and `memory-bank/tasks.md` for context, and optionally write design notes to `memory-bank/creative/` or reference `.cursor/templates/adr_template.md` / `rnd_template.md` if the output is an ADR or R&D comparison.
+## When to use
+
+- **Deep design phase:** When task requires fundamental architectural or technology choices
+- **Performance optimization:** Analyzing bottlenecks, scalability concerns, tech upgrade paths
+- **Tech debt analysis:** Assessing trade-offs, refactoring strategies, library migrations
+- **R&D integration:** When RFC requires research before/alongside implementation planning
+- **Standalone exploration:** Before `/plan` or `/plan creative` to build shared understanding
+- **Crisis analysis:** When something breaks unexpectedly ("Why did payment flow fail?")
+
+## Input & Context
+
+**Always read first:**
+1. `memory-bank/projectbrief.md` — project architecture, tech stack, conventions
+2. `memory-bank/tasks.md` → active task, complexity level, requirements
+3. `memory-bank/rfc/rfc-[task_id].md` → RFC constraints and contracts (if exists)
+4. `memory-bank/decisions/adr-*.md` → existing architecture decisions
+5. `memory-bank/creative/rnd-*.md` → prior research conclusions
+6. Codebase structure (app/, services/, components/, redux/, etc.)
+7. Package.json and critical dependencies (version, alternatives)
+
+## Workflow
+
+**Step 1: Understand Current State**
+- **Architecture:** Layer breakdown (UI/components, state/redux, services/API, utilities)
+- **Tech stack:** React Native version, Expo, Redux/state management, networking (fetch, axios, etc), testing (Jest, RNTL)
+- **Patterns:** Component structure (Atomic Design?), triple-split (index/connected/screen)?
+- **Scale:** Team size, codebase age, complexity level
+- **Pain points:** Known limitations, performance issues, developer friction
+
+**Step 2: Analyze Task in Context**
+- How does new task intersect with existing architecture?
+- Which layers need changes (UI, state, API, data)?
+- Are there conflicting patterns or tech choices?
+- Do existing decisions (ADR) constrain options?
+
+**Step 3: Identify Design Options**
+- **Option A:** Conservative approach (minimal changes, reuse existing patterns)
+- **Option B:** Optimized approach (refactor for task needs, reduce tech debt)
+- **Option C:** Advanced approach (new tech, architecture shift, major improvement)
+
+For each option:
+- **Pros:** Performance, maintainability, developer experience, scalability
+- **Cons:** Risk, complexity, migration cost, learning curve
+- **Effort:** Estimated implementation time (hours/days)
+- **Trade-offs:** What are we gaining vs losing?
+
+**Step 4: Research & Benchmark** (if needed)
+- Compare libraries/frameworks: performance, bundle size, adoption, maintenance
+- Benchmark critical operations: rendering performance, state update speed, API latency
+- Check compatibility: version constraints, peer dependencies, plugin ecosystem
+- Review alternatives: migration paths, deprecation warnings, future-proofing
+
+**Step 5: Propose Creative Solution**
+- Synthesize findings into a **recommended approach**
+- Highlight how this addresses task requirements and risk mitigation
+- Propose implementation strategy (phased vs one-shot, tests, rollback plan)
+- List open questions or dependencies
+
+**Step 6: Document & Output**
+Create or append to analysis document (see template below).
+
+If task warrants formal decision: suggest creating `/adr` or `/rnd` as follow-up.
+
+**Step 7: Git Commit** (if creating document)
+```bash
+git add memory-bank/creative/creative-analyze-[task_id].md
+git commit -m "docs(analyze): architecture analysis for [task_id]"
+```
+
+## Output Template
+
+```markdown
+# Creative Analysis — [Task Title]
+
+**Date:** 2026-03-18  
+**Analyst:** [Your name]  
+**Task ID:** feature-payment  
+**Complexity:** Level 3
+
+---
+
+## 1. Current State Analysis
+
+### Architecture Overview
+[Current structure with diagram or ASCII]
+
+### Tech Stack
+- React Native: 0.72.x
+- Expo: 50.x
+- State: Redux Toolkit + Thunk
+- Networking: Fetch API + custom middleware
+- Testing: Jest + React Native Testing Library
+
+### Known Patterns
+- Triple-split screen structure (index/connected/screen)
+- Atomic Design component hierarchy
+- Redux slices per domain
+
+### Current Pain Points
+- [Identify 2-3 bottlenecks or limitations]
+
+---
+
+## 2. Task Requirements vs Current Architecture
+
+**Task:** Add payment integration  
+**Key Requirements:**
+- Handle sensitive card data securely
+- Support multiple payment providers (Stripe, Square)
+- Retry logic for failed transactions
+- Real-time payment status updates
+
+**Architecture Gaps:**
+- No async payment service abstraction (API calls are inline in components)
+- State management for async operations could be improved (no abort/cancellation)
+- No observability/logging for financial transactions
+
+---
+
+## 3. Design Options
+
+### Option A: Minimal (Conservative)
+**Approach:** Add payment service alongside existing patterns
+- New Redux slice for payment state
+- Inline Stripe SDK in component (via service wrapper)
+- Standard fetch + error handling
+
+**Pros:** Quick, minimal refactoring, reuses existing patterns  
+**Cons:** Coupled to single provider, no abstraction for future providers  
+**Effort:** 8 hours  
+**Risk:** Provider lock-in
+
+---
+
+### Option B: Optimized (Recommended)
+**Approach:** Abstract payment provider layer + enhanced Redux patterns
+- Payment provider abstraction (interface for Stripe/Square/etc)
+- Enhanced Redux with abort controller + pending states
+- Service layer for provider-agnostic transactions
+
+**Pros:** Scalable to multiple providers, better state management, testable  
+**Cons:** Slightly more upfront work  
+**Effort:** 16 hours  
+**Risk:** Low (proven patterns)
+
+---
+
+### Option C: Advanced (Future-proofing)
+**Approach:** Monadic transaction pipeline + provider plugin system
+- Composable transaction steps (validation → tokenization → processing → confirmation)
+- Plugin system for new providers (no code changes needed)
+- Async state machine for complex flows
+- Advanced observability/audit logging
+
+**Pros:** Highly extensible, advanced for future complexity  
+**Cons:** Over-engineering for current scope, steep learning curve  
+**Effort:** 32+ hours  
+**Risk:** Complexity, may not be needed
+
+---
+
+## 4. Benchmarks & Research
+
+| Feature | Stripe Web SDK | Square Web SDK | Alternatives |
+|---------|----------------|----------------|--------------|
+| Bundle size | 45 KB gzipped | 62 KB gzipped | Adyen (50 KB) |
+| Mobile support | Via webview | Via native SDK | Good |
+| Setup time | 30 mins | 20 mins | Varies |
+| Documentation | Excellent | Good | Mixed |
+
+**Conclusion:** Stripe recommended (smallest, best mobile support, most documentation).
+
+---
+
+## 5. Recommendation
+
+**Go with Option B (Optimized).**
+
+**Why:**
+- Balanced effort vs benefit
+- Extensible without overengineering
+- Aligns with Clean Architecture principles
+- Easier testing and provider migration
+
+**Implementation Path:**
+1. Create `PaymentProvider` interface (Strategy pattern)
+2. Implement `StripePaymentProvider`
+3. Add Redux slice with transactional state
+4. Add service layer (`paymentService.ts`)
+5. Create component wrapper (PaymentForm → connected → screen)
+6. Add unit + integration tests
+
+---
+
+## 6. Open Questions
+
+- Multi-currency support needed? → Impacts provider selection
+- Offline transaction queueing? → Adds complexity
+- Admin dashboard for transaction history? → Out of scope?
+
+---
+
+## 7. Follow-Up Actions
+
+- [ ] Create ADR: **Architecture Decision — Payment Provider Abstraction**
+- [ ] Create R&D: **Payment Libraries Comparison** (if deeper research warranted)
+- [ ] Share findings with team (all three options)
+- [ ] Approve Option B before proceeding to `/plan`
+
+---
+
+## Next Steps
+
+- Review with team (if needed)
+- Create ADR if decision is finalized
+- Proceed to `/plan` or `/plan creative`
+```
+
+## Notes
+
+- **Depth:** Adjust analysis depth based on task complexity (Level 1 = quick, Level 4 = thorough)
+- **Collaboration:** If team-based, share analysis for feedback before comitting to approach
+- **Documentation:** Save analysis document in `memory-bank/creative/` for future reference
+- **ADR connection:** If analysis leads to formal decision, create ADR and reference this analysis
+
+## Next Steps
+
+- Discuss findings with team  
+- Create ADR if decision is finalized
+- Proceed to `/plan` or `/plan creative` based on analysis confidence
+- Reference this creative analysis in RFC and decision documentation

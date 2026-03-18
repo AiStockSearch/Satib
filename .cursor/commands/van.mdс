@@ -51,14 +51,63 @@ After determining complexity level, load:
    - Analyze task requirements
    - Determine complexity level (1-4)
 
-4. **Route Based on Complexity**
-   - **Level 1:** Continue in VAN mode, proceed to implementation (next: `/build` only if no RFC required).
-   - **Level 2-4:** Если уже прошли `/step1_business`…`/step4_edge` — **следующий шаг только `/generate_rfc`** (не предлагать `/build` или `/plan` до появления сохранённого RFC). Если RFC ещё не запускали — переход к **`/plan`** или **`/plan creative`** (см. `memory-bank/plan-and-plan-creative-sync.md`).
+4. **Route Based on Complexity & RFC Status**
+
+   **Decision Tree:**
+   
+   ```
+   Is task scope clear & all requirements documented?
+   ├─ YES (no unknowns, contracts clear, acceptance criteria defined)
+   │  └─ Level 1 (bug fix, tiny feature)? → `/build` immediately
+   │  └─ Level 2-4 (feature, system change)? → `/plan` or `/plan creative`
+   │
+   └─ NO (unclear scope, unknowns exist, need cross-boundary contracts, ambiguous requirements)
+      └─ User requests RFC intake? → `/step1_business` (start RFC pipeline)
+      └─ Otherwise? → `/plan` or `/plan creative` (planning will surface unknowns)
+   ```
+   
+   **Specific Routes:**
+   
+   1. **Level 1 (Quick Bug Fix, 1-4 hours)**
+      - Characteristics: Clear problem, localized fix, minimal side effects
+      - Next step: `/build` immediately
+      - No plan or RFC needed for Level 1
+   
+   2. **Level 2-4 (Enhancement/Feature/System, 8+ hours)**
+      - **Option A: Standard Planning** (if scope is reasonably clear)
+        - Next step: `/plan` (create detailed implementation plan in `memory-bank/tasks.md`)
+        - After plan review: `/build`
+      - **Option B: Creative-First Planning** (if design choices or tech decisions are unclear)
+        - Next step: `/plan creative` (explore design options first, then plan)
+        - After plan review: `/build` or `/creative` (if design work needed)
+      - **Option C: RFC-First Intake** (if scope is genuinely ambiguous, cross-boundary, or risky)
+        - Next step: `/step1_business` (start RFC intake phase)
+        - Sequence: `/step1_business` → `/step2_scan` → `/step3_data` → `/step4_edge` → `/generate_rfc` (save RFC)
+        - After RFC saved: `/sync_rfc` (sync RFC → `memory-bank/rfc/rfc-[task_id].md`)
+        - Then: `/microtasks` (break RFC into microtasks in `memory-bank/tasks.md`)
+        - Finally: `/build`
+
+   **Decision: Which Planning Path?**
+   - **Use `/plan` (standard)** if: scope clear, RFC exists or not needed, just need implementation steps
+   - **Use `/plan creative`** if: design/tech decisions are open, need exploration before committing to approach
+   - **Use RFC intake** if: scope is risky/ambiguous, cross-boundary (backend+mobile+wallet), unknowns exist, stakeholder buy-in needed
 
 5. **Update Memory Bank**
-   - Update `memory-bank/tasks.md` with complexity determination
-   - Update `memory-bank/activeContext.md` with current focus
-   - **Backlog closing:** If the user's task formulation (or explicit reference) clearly corresponds to an existing item in `## Backlog` in tasks.md, mark that item as **closed**: change `- [ ]` to `- [x]` and optionally append `→ взято в работу VAN, YYYY-MM-DD`. Do not leave open Backlog items that are now the current VAN task. Rule: `.cursor/rules/isolation_rules/Core/backlog-lifecycle.mdc`.
+   - Update `memory-bank/tasks.md`: add task ID, title, complexity level, current status
+   - Update `memory-bank/activeContext.md`: set current focus, phase, next step
+   - **Backlog closing:** If user's task description matches existing backlog item in `memory-bank/tasks.md`, mark as closed:
+     ```markdown
+     ## Backlog
+     - [x] Old task description → взято в работу VAN, 2026-03-18
+     ```
+     Rule: `.cursor/rules/isolation_rules/Core/backlog-lifecycle.mdc`
+   - Create/update `memory-bank/rfc/rfc-[task_id].md` if RFC already exists for this task
+
+6. **Optional: Git Commit**
+   ```bash
+   git add memory-bank/activeContext.md memory-bank/tasks.md
+   git commit -m "task(van): initialize [task_id] — complexity Level [N], route [planning-type]"
+   ```
 
 ## Usage
 

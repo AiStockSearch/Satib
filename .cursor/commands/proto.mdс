@@ -1,7 +1,134 @@
 # Proto — gRPC Definitions
 
-Generate/update gRPC `.proto` definitions **only when explicitly requested**. Carelink использует **двойной стек**: Go backend + мобильное приложение на React Native/Expo. Эта команда полезна, когда нужно обновить/задокументировать backend-контракты (часто — в другом репо) или зафиксировать shared контракты между backend и mobile.
+Generate or update gRPC `.proto` files for backend service contracts and cross-boundary data structures.
 
-- **Input:** Domain logic from the codebase (comments, structs, or described behavior).
-- **Output:** Create or update `.proto` files in a clearly documented location (only if such a proto directory exists or the user asks to create one). Avoid inventing Apollo Federation directives unless the project actually uses them. Для текущего mobile-репозитория по умолчанию **ничего не генерировать**, пока пользователь явно не попросит.
-- If Memory Bank exists, append to `memory-bank/progress.md`: "Generated/updated .proto definitions for [domain/feature]."
+**IMPORTANT (Carelink):** This repository is the **mobile app** part of a dual-stack system (Go backend + React Native/Expo frontend). Generating `.proto` is **optional**:
+- **DO generate** if: Backend contracts are stored in this repo, or user explicitly requests cross-boundary contract documentation
+- **DON'T generate** by default: Proto files live in backend repo or are not yet required
+
+## When to use
+
+- **Explicit request:** `/build proto` or `/proto` when frontend-backend contracts need documenting
+- **RFC-triggered:** If RFC mentions gRPC/protobuf and contracts are unclear
+- **Tooling/CI:** When setting up code generation pipelines or API mocking
+
+## Input & Context
+
+**Always read first:**
+1. `memory-bank/tasks.md` → current task context
+2. `memory-bank/rfc/rfc-[task_id].md` → API contracts, data structures, edge cases (if exists)
+3. Existing `.proto` files in repo (if any) → adopt naming, package conventions
+4. Backend interface definitions or Go types that translate to proto messages
+
+## Workflow
+
+**Step 1: Analyze Scope**
+- Which domain? (e.g., auth, payments, notifications)
+- Services: RPC methods to expose?
+- Messages: Input/output/domain models?
+- Where to store: `proto/`, `api/proto/`, backend-linked path, or backend repo?
+
+**Step 2: Design Proto Structure**
+- Package name (e.g., `carelink.auth`, `carelink.payments`)
+- Service definitions (if applicable)
+- Message types: Request, Response, Domain models
+- Enums for status codes, error types
+- Import common types (google.protobuf.Timestamp, google.protobuf.Empty, etc.)
+
+**Step 3: Generate Proto Files**
+- Create `.proto` file with proper syntax (`proto3` strongly recommended)
+- Include comments for fields and services
+- Separate logical concerns (e.g., `common.proto` for shared types)
+
+**Step 4: Document Bindings**
+- If backend is separate repo: Add comment with backend repo link and sync process
+- If code generation needed: Document tool (protoc, grpc-web, etc)
+- Add version info (protobuf version, gRPC plugin versions)
+
+**Step 5: Validate & Commit**
+- Syntax check (use `protoc --lint_out=. file.proto` if protoc available, or manual review)
+- Ensure backward compatibility if updating existing proto
+- Commit with message: `docs(proto): [service/message definitions]`
+
+**Step 6: Update Memory Bank**
+- If Memory Bank exists, append to `memory-bank/progress.md`:
+  ```
+  - Generated/updated .proto definitions:
+    - Package: [package.name]
+    - Services: [service names]
+    - File(s): [path/to/*.proto]
+  ```
+
+**Step 7: Git Commit**
+```bash
+git add proto/**/*.proto
+git commit -m "docs(proto): [domain] service contracts"
+```
+
+## Proto Template
+
+```protobuf
+syntax = "proto3";
+
+package carelink.[domain];
+
+// Shared types (optional import)
+// import "google/protobuf/timestamp.proto";
+// import "google/protobuf/empty.proto";
+
+// ============================================================
+// Message Definitions
+// ============================================================
+
+message [DomainObject] {
+  string id = 1;
+  string name = 2;
+  // ... fields reflecting domain model
+}
+
+message [RequestType] {
+  string user_id = 1;
+  [DomainObject] data = 2;
+  // ... input fields and validation requirements
+}
+
+message [ResponseType] {
+  bool success = 1;
+  [DomainObject] result = 2;
+  string error_message = 3;
+  // ... output fields
+}
+
+// Optional: Status/Error enums
+enum [DomainStatus] {
+  [STATUS_UNKNOWN] = 0;
+  [STATUS_ACTIVE] = 1;
+  [STATUS_INACTIVE] = 2;
+}
+
+// ============================================================
+// Service Definition (if applicable)
+// ============================================================
+
+service [DomainService] {
+  // Core operations
+  rpc Create[DomainObject]([RequestType]) returns ([ResponseType]);
+  rpc Read[DomainObject](string) returns ([ResponseType]);
+  rpc Update[DomainObject]([RequestType]) returns ([ResponseType]);
+  rpc Delete[DomainObject](string) returns ([ResponseType]);
+}
+```
+
+## Notes
+
+- **Protobuf version:** Recommend proto3 (proto2 only if legacy backend requires)
+- **Field numbers:** 1-15 for frequent fields (compact encoding), 16+ for optional
+- **Backward compatibility:** Never reuse field numbers when updating; use `reserved` if deprecating
+- **Import path:** If shared types exist, create `common.proto` with `package carelink;`
+
+## Next Steps
+
+- Integrate into CI/CD build pipeline (protoc code generation)
+- Share proto definitions with backend team (sync process)
+- Add to API documentation or OpenAPI spec if applicable
+- Reference in RFC as contract definition

@@ -93,19 +93,75 @@ Load: .cursor/rules/isolation_rules/Level4/reflection-comprehensive.mdc
    - Document process improvements
    - Document technical improvements
 
-4. **Create ADR (Architecture Decision Record)**
+4. **Create ADR (MANDATORY for Level 2-4, Optional for Level 1)**
+   **CRITICAL:** Do NOT skip ADR creation for Level 2+ tasks. Every shipped feature/component includes architectural decisions that must be formalized and linked to code.
+   
    - Create `memory-bank/decisions/adr-{timestamp}.md` (or `adr-[task_id].md`).
-   - Document decisions made during the task: context, options considered, chosen approach, consequences.
-   - Use `.cursor/templates/adr_template.md` if available. Append reference to `memory-bank/decisionLog.md` in Debrief.
+   - Document **all decisions made during the task**: context (why the decision was needed), options considered, chosen approach, consequences (positive and negative).
+   - Use `.cursor/templates/adr_template.md` for structure.
+   - Include references to:
+     - Original RFC/requirements (if changed, document why)
+     - Related code files (app/services/X, app/components/Y, etc.)
+     - Any `constraints` or `supersedes` if updating prior ADRs
+     - Any trade-offs accepted
+   - **Level 1 tasks:** If ADR is not separate file, create brief decision note in reflection document instead.
+   - **Append to `memory-bank/decisionLog.md`** after creation: `- [ADR-{ID}](decisions/adr-{timestamp}.md) — {one-line decision} ({date})`
+   - **Git commit:**
+     ```bash
+     git add memory-bank/decisions/adr-*.md memory-bank/decisionLog.md
+     git commit -m "docs(adr): architecture decision for [task_id] — [decision summary]"
+     ```
 
-5. **Create R&D Document**
-   - Create `memory-bank/creative/rnd-{feature_or_task}.md`.
-   - Summarize research or comparison of approaches relevant to the work done: 2–3 options, trade-offs, conclusions or recommendations.
-   - Use `.cursor/templates/rnd_template.md` if available. For small tasks, a short section is acceptable.
+5. **Create R&D Document (MANDATORY for Level 2-4, Optional for Level 1)**
+   **CRITICAL:** Do NOT skip R&D for Level 2+ tasks when research/comparison was involved. If task involved library/framework/architecture choices, formalize the research.
+   
+   - Create `memory-bank/creative/rnd-{feature_or_component}.md` (e.g., `rnd-payment-integration.md`, `rnd-state-management.md`).
+   - Document the **research/comparison done**: problem statement, 2-3 options evaluated, trade-offs, benchmarks (if applicable), final recommendation or conclusion.
+   - Use `.cursor/templates/rnd_template.md` for structure.
+   - Include:
+     - **Options considered** (e.g., Redux vs Zustand vs Recoil, Stripe vs Square, etc.)
+     - **Evaluation criteria** (bundle size, performance, learning curve, community, maintenance, etc.)
+     - **Benchmarks/comparisons** (if quantifiable: latency, throughput, size, etc.)
+     - **Trade-offs** (what we gain, what we lose with each option)
+     - **Final recommendation** and reasoning
+     - **Implementation notes** for future reference
+   - **Level 1 tasks:** If no research was needed, create brief tech note in reflection document instead.
+   - **Append to task context** if R&D informs future decisions
+   - **Git commit:**
+     ```bash
+     git add memory-bank/creative/rnd-*.md
+     git commit -m "docs(rnd): research findings for [feature]"
+     ```
 
-5a. **Create Cursor update proposal (recommended)**
+5a. **Create Cursor update proposal (Recommended, especially for Level 3-4)**
    - Create `memory-bank/reflection/cursor-update-proposal-[task_id].md`.
-   - Based on the task and analysis of the code written: propose updates to `.cursor` — new or updated **rules** (summary/lessons to bake into `.cursor/rules/`), **templates** (e.g. template screen, snippet), **patterns** discovered in the codebase, and **fixes** needed in existing rules. This extends the "dynamic Cursor" from lessons learned. Can be applied later via `/change-cursor [rules|template|screen|profile]`.
+   - Based on the task implementation and patterns discovered, propose updates to `.cursor`:
+     - **New rules** recommended (summary/lessons to bake into `.cursor/rules/`)
+     - **Template improvements** (e.g., template screen patterns, snippets, component structure)
+     - **Discovered patterns** in the codebase (recurring solutions, best practices, anti-patterns to avoid)
+     - **Fixes needed** in existing rules (conflicts, outdated guidance, missing coverage)
+     - **Tool recommendations** (new linters, formatters, testing libraries, etc.)
+   - This document is used by `/change-cursor [rules|template|screen|profile]` to update the cursor system with lessons learned.
+   - **Example structure:**
+     ```markdown
+     # Cursor Update Proposal — [task_id]
+
+     ## New Rules Recommended
+     - Triple-split screen pattern clarity (see app/screens/... examples)
+     - Redux thunk retry logic best practice
+
+     ## Template Improvements
+     - Update screen template with loading/error states
+     - Add payment component boilerplate
+
+     ## Discovered Patterns
+     - All async operations require abort controller
+     - All API calls should go through service layer (not components)
+
+     ## Fixes Needed
+     - Current "component structure" rule missing mention of service layer
+     - Redux template outdated (no mention of createAsyncThunk or loading states)
+     ```
 
 6. **Create Reflection Document (MANDATORY — write to file)**
    - **Обязательно создать файл** `memory-bank/reflection/reflection-[task_id].md` на диске. Не ограничиваться выводом текста в чат — без существующего файла `/archive` не может быть выполнен (см. Pre-archive checklist в archive.mdс).

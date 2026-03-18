@@ -12,74 +12,114 @@ Restore full project and task context at the start of a new Cursor session, afte
 /ctx status              # show current task status without loading all files
 ```
 
-## What it does
-
-Reads the following files in order and constructs a summary of the current project state:
-
-```
-1. memory-bank/activeContext.md            ← what we're working on right now
-2. memory-bank/tasks.md                    ← active task + backlog
-3. memory-bank/rfc/rfc-[task_id].md        ← RFC (primary context document)
-4. memory-bank/decisions/adr-*.md          ← ALL committed architectural decisions
-5. memory-bank/creative/rnd-*.md           ← ALL R&D conclusions
-6. memory-bank/progress.md (last 30 lines) ← where we left off
-7. memory-bank/projectbrief.md             ← project foundation
-8. memory-bank/flows/aggregated-issues.md  ← open flow problems (if exists)
-```
-
-## Output
-
-After reading all files, produce a structured summary:
-
-```markdown
-## Context Restored
-
-**Active Task:** {task_id} — {title}
-**Complexity:** Level {N}
-**Current Phase:** {planning | creative | build | reflect | archive}
-**RFC:** {path to RFC file} — status: {draft|approved|in-progress}
-
-### What We're Building
-{2–3 sentences from RFC Summary}
-
-### Where We Left Off
-{last 3 entries from progress.md}
-
-### Active Microtask
-{current unchecked microtask from tasks.md}
-
-### Committed Architecture Decisions
-{list of ADR file names + one-line decision each}
-
-### R&D Conclusions
-{list of RND file names + one-line recommendation each}
-
-### Open Questions
-{list from RFC → Open Questions, if any}
-
-### Backlog (top 3 by priority)
-{top 3 backlog items from tasks.md}
-
----
-Ready to continue. Suggested next command: /build | /sync_rfc | /reflect
-```
-
 ## Memory Bank Integration
 
-**Reads:** all files listed above  
+**Reads (MANDATORY — load in order):**
+1. `memory-bank/activeContext.md` — what we're working on right now
+2. `memory-bank/tasks.md` — active task + backlog + metadata
+3. `memory-bank/rfc/rfc-[task_id].md` — RFC (primary context document, if exists)
+4. `memory-bank/decisions/adr-*.md` — ALL committed architectural decisions
+5. `memory-bank/creative/rnd-*.md` — ALL R&D conclusions
+6. `memory-bank/progress.md` (last 30 lines) — where we left off, what was done
+7. `memory-bank/projectbrief.md` — project foundation, stack, conventions
+8. `memory-bank/decisionLog.md` — decision history (if exists)
+9. `memory-bank/flows/aggregated-issues.md` — open flow problems (if exists)
+
 **Does NOT write** — this is a read-only command for context restoration
 
-## When Context is Incomplete
+## Workflow
 
-If key files are missing:
-- `rfc-[task_id].md` missing → suggest `/sync_rfc` to generate it
-- `activeContext.md` empty or stale → suggest `/van` to re-initialise
-- No ADRs found → note this; suggest reviewing whether decisions need to be formalised
-- `progress.md` missing last phase entry → request user to confirm current state
+**Step 1: Check Environment**
+- Verify working directory: `pwd` → should be project root with `memory-bank/`
+- Check git status: `git status` → branches, uncommitted changes
+- Set current branch if needed: `git checkout [branch]`
+
+**Step 2: Load Memory Bank (in order)**
+- Attempt to read each file above
+- If file missing, note it and continue (suggest `/van` or `/sync_rfc` to fill gaps)
+- Parse task metadata: ID, title, complexity level, phase
+- Extract current focus from activeContext.md
+
+**Step 3: Construct Context Summary**
+Output structured restoration summary:
+
+```markdown
+## ✅ Context Restored
+
+**Active Task:** [task_id] — [title]
+**Complexity:** Level [1-4]
+**Status:** [VAN | PLAN | CREATIVE | BUILD | REFLECT | ARCHIVE]
+**Progress:** [X% complete or "Phase Y/Z complete"]
+
+### What We're Building
+{Summary from RFC or activeContext, 2-3 sentences}
+
+### Current Focus
+{Specific goal for this phase}
+
+### Where We Left Off
+{Last 3 progress entries with timestamps}
+
+### Key Files
+{Files modified in last session from activeContext}
+
+### Committed Architecture Decisions (ADRs)
+- **[ADR-001](decisions/adr-*.md)** — Decision summary
+- **[ADR-002](decisions/adr-*.md)** — Decision summary
+
+### Tech Research Conclusions (R&D)
+- **[RND-Payments](creative/rnd-*.md)** — Recommendation summary
+- **[RND-Auth](creative/rnd-*.md)** — Recommendation summary
+
+### Active Acceptance Criteria (from RFC)
+{List uncompleted AC items from RFC or tasks.md}
+
+### Current Microtask Queue
+- [ ] [Task 1] — [estimated hours]
+- [ ] [Task 2] — [estimated hours]
+- [ ] [Task 3] — [estimated hours]
+
+### Known Blockers
+{Any blockers, open questions, dependencies}
+
+### Top 3 Backlog Items
+- [Priority 1] — [description]
+- [Priority 2] — [description]
+- [Priority 3] — [description]
+
+---
+
+## ✅ Ready to Continue
+
+**Suggested next command:** 
+- If in BUILD phase: `/build` (continue implementation)
+- If in REFLECT phase: `/reflect` (finalize reflection + ADR)
+- If in ARCHIVE phase: `/archive` (finalize and close)
+- If RFC needs sync: `/sync_rfc` (update RFC + microtasks)
+- If unsure: `/van` (reinitialize and clarify phase routing)
+
+---
+
+## Context Gaps Detected
+{If files are missing or incomplete, suggest remediation}
+```
+
+**Step 4: Handle Missing Context**
+If key files missing:
+- `rfc-[task_id].md` missing → suggest: `/sync_rfc` to generate + persist RFC
+- `activeContext.md` stale or missing → suggest: `/van` to re-initialize
+- No ADRs found, but task requires decisions → suggest: `/adr` to formalize
+- `progress.md` severely out of date → suggest: `/debrief` to sync
+- Multiple ADRs/RNDs exist → output them all (full decision history)
+
+**Step 5: Ready to Proceed**
+- Display next suggested command based on current phase
+- Await user to execute next step with full context loaded
 
 ## Progressive Rule Loading
 
 ```
+Load: .cursor/rules/isolation_rules/main.mdc
 Load: .cursor/rules/isolation_rules/Core/memory-bank-paths.mdc
 Load: .cursor/rules/isolation_rules/Core/project-mobile-app.mdc
 Load: .cursor/rules/isolation_rules/Core/carelink-playbook.mdc
@@ -87,26 +127,56 @@ Load: .cursor/rules/isolation_rules/Core/carelink-playbook.mdc
 
 ## Usage Examples
 
+### Example 1: Start of day
 ```
-/ctx                          # morning startup — restore what we were doing
-/ctx auf-phase1               # restore context for AUF Phase 1 task
-/ctx status                   # quick: just show task name and phase
+User: /ctx
+→ Output: Full context (what task, what phase, what was done, what's next)
+→ Next: User runs `/build` or `/reflect` based on phase
 ```
 
-## Integration with Other Commands
+### Example 2: Resume specific task
+```
+User: /ctx feature-payment
+→ Output: Context for feature-payment task specifically
+→ Next: If in BUILD phase, run `/build`; if in REFLECT, run `/reflect`
+```
 
-Every command in the workflow (van, plan, plan-creative, build, reflect, archive) calls the same file-reading sequence internally. `/ctx` makes this **explicit and standalone** — useful when:
-- Opening a new Cursor window mid-task
-- Coming back after several days
-- Switching between tasks and returning
-- Cursor's context window has been truncated/compacted
+### Example 3: Quick status check
+```
+User: /ctx status
+→ Output: One-liner (task name, complexity, phase, % complete)
+→ Purpose: Quick orientation without loading all documents
+```
 
-## Why This Command Exists
+### Example 4: Resume after multi-day break
+```
+User: /ctx
+→ If RFC missing: Suggest `/sync_rfc` first
+→ If decisions stale: Suggest reviewing ADRs and R&D
+→ If progress.md empty: Ask user to confirm current state
+→ Output: Full context with gap indicators
+```
 
-The biggest source of context loss in AI-assisted development is the **gap between sessions**. Without a session restoration command:
-- The AI forgets ADRs → generates code that violates committed decisions
-- The AI forgets RFC contracts → generates code with wrong endpoint signatures
-- The AI forgets R&D conclusions → re-explores already-settled questions
-- The AI doesn't know what phase we're in → asks redundant questions
+## Integration with Workflow
 
-`/ctx` + RFC persistence via `/sync_rfc` together ensure **zero context loss** across sessions.
+Every command in the system (van, plan, build, reflect, archive) reads the same Memory Bank files internally. `/ctx` makes this reading **explicit, standalone, and user-visible**:
+
+- **Solo session start:** `/ctx` → decide next step → execute
+- **Context loss:** Mid-task feeling lost? `/ctx` → full context restored
+- **Handoff:** Transitioning to another developer? They run `/ctx` to see exactly where task stands
+- **Debugging:** "Why did the AI generate that code?" → `/ctx` shows all ADRs and decisions that should have been respected
+
+## Key Guarantee
+
+With `/ctx` + persistent RFC + ADR/RND storage, the system guarantees:
+- ✅ **No forgotten ADRs** — all decisions always available via `/ctx`
+- ✅ **No forgotten RFC** — stored in memory-bank/rfc/, synced via `/sync_rfc`
+- ✅ **No forgotten R&D** — conclusions preserved in memory-bank/creative/rnd-*
+- ✅ **No forgotten progress** — last 30 lines of progress.md shows exactly where we left off
+- ✅ **No forgotten architecture** — activeContext.md always reflects current phase and focus
+
+## Next Steps
+
+- Execute `/ctx` at session start
+- Run suggested next command based on phase
+- At session end: run `/debrief` to sync context
