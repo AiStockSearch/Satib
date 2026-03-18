@@ -15,4 +15,3 @@ export function trackCtaPress(): void {
 export function trackTabLongPress(_tabId: AppTabKey): void {
   // intentionally no-op
 }
-

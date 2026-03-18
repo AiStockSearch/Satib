@@ -16,7 +16,15 @@ export type AppBottomTabsProps = {
 
 export const AppBottomTabs = memo(
   forwardRef<AppBottomTabsRef, AppBottomTabsProps>(function AppBottomTabs(
-    { activeTab: activeTabProp, onTabPress, onTabLongPress, onCtaPress, unreadChats, visible = true, testID },
+    {
+      activeTab: activeTabProp,
+      onTabPress,
+      onTabLongPress,
+      onCtaPress,
+      unreadChats,
+      visible = true,
+      testID,
+    },
     ref
   ) {
     const [visibleState, setVisibleState] = useState(visible);
