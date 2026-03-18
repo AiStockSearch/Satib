@@ -1,20 +1,39 @@
 ---
-description: Workflow and command integration — aligned with .cursor/commands/README.md
+description: 4-Phase Workflow (IDEA → PLAN → RESULT → DOCS) and command integration
 globs: "**/commands/**", "**/memory-bank/**"
 alwaysApply: false
 ---
 
-# COMMANDS WORKFLOW (aligned with .cursor/commands/README.md)
+# 4-PHASE WORKFLOW: IDEA → PLAN → RESULT → DOCS
 
-**Source of truth:** `.cursor/commands/README.md` — full list of commands, subcommands, Next steps, and the table of command ↔ rules integration.
+**Source of truth:** `.cursor/commands/` command files and `main.mdc` architecture diagrams.
 
-## Main workflow (by complexity)
+Every development task follows a **4-phase lifecycle**:
+1. **PHASE 1: IDEA** — Gather requirements, create RFC, ADR, R&D
+2. **PHASE 2: PLAN** — Create implementation roadmap from IDEA outputs
+3. **PHASE 3: RESULT** — Implement, verify, update IDEA artifacts with findings
+4. **PHASE 4: DOCS** — Finalize learnings, archive, update .cursor for next cycle
 
-- **Level 1:** VAN → BUILD → REFLECT (optional ARCHIVE).
-- **Level 2:** VAN → PLAN → BUILD → REFLECT → ARCHIVE.
-- **Level 3–4:** VAN → PLAN → CREATIVE → BUILD → REFLECT → ARCHIVE.
+## Main workflow routing (by complexity & clarity)
 
-After VAN (Level 2–4), **/plan** or **/plan creative** are allowed (choice criteria: `memory-bank/plan-and-plan-creative-sync.md`).
+**Level 1 (Quick Fix, Scope Clear):**
+```
+/van (complexity check) → /build → /reflect (optional ARCHIVE)
+```
+*(IDEA phase is implicit; PLAN phase skipped)*
+
+**Level 2-4 (Enhancement/Feature/System, Scope Clear):**
+```
+/van → /plan (or /plan-creative) → /build → /reflect → ARCHIVE
+```
+*(IDEA phase uses existing scope; PLAN phase explicit)*
+
+**Level 2-4 (Ambiguous Scope, Cross-Boundary, Risky):**
+```
+/van → /step1_business → /step2_scan → /step3_data → /step4_edge 
+→ /generate_rfc → /sync_rfc → /microtasks → /plan → /build → /reflect → ARCHIVE
+```
+*(IDEA phase includes full RFC intake; then standard PLAN-RESULT-DOCS)*
 
 ## RFC-first path
 

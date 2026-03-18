@@ -11,41 +11,64 @@ NO process can continue without verifying Memory Bank existence
 
 > **TL;DR:** This system uses optimized context management and adaptive rule loading to maximize token efficiency while preserving the structured development approach.
 
-## 🧭 OPTIMIZED MODE ARCHITECTURE
+## 🧭 4-PHASE WORKFLOW ARCHITECTURE
+
+The entire development cycle is organized into **4 distinct phases**:
+
+```mermaid
+graph LR
+    IDEA["📋 PHASE 1: IDEA<br/>RFC + ADR + R&D<br/>(/van /step1-4 /generate_rfc)"]
+    
+    PLAN["📐 PHASE 2: PLAN<br/>/plan or /plan-creative<br/>Create microtasks"]
+    
+    BUILD["🔨 PHASE 3: RESULT<br/>/build + update RFC/ADR/RND<br/>feature-structure + testify"]
+    
+    DOCS["📚 PHASE 4: DOCS<br/>/reflect /archive<br/>/commit /change-cursor"]
+    
+    IDEA --> PLAN
+    PLAN --> BUILD
+    BUILD --> DOCS
+    DOCS -->|Next Task| IDEA
+    
+    style IDEA fill:#2E86AB,stroke:#1A4D6D,color:white
+    style PLAN fill:#A23B72,stroke:#6B1645,color:white
+    style BUILD fill:#F18F01,stroke:#C77700,color:white
+    style DOCS fill:#06A77D,stroke:#045242,color:white
+```
+
+**Each phase has well-defined entry points, responsibilities, and exit deliverables.**
+
+### 🧠 Memory Bank Core System
 
 ```mermaid
 graph TD
-    subgraph "Memory Bank Core"
-        Context["Context Manager"]
-        Rules["Rule Loader"]
-        FileIO["File Manager"]
-        Transition["Mode Transition"]
-    end
-
-    subgraph "Custom Modes"
-        VAN["VAN<br>Initialization"]
-        PLAN["PLAN<br>Planning"]
-        CREATIVE["CREATIVE<br>Design"]
-        BUILD["BUILD<br>Building"]
-        REFLECT["REFLECT<br>Review"]
-        ARCHIVE["ARCHIVE<br>Documentation"]
-    end
+    MB["Memory Bank<br/>Persistent Context"]
     
-    Context --> VAN & PLAN & CREATIVE & BUILD & REFLECT & ARCHIVE
-    Rules --> VAN & PLAN & CREATIVE & BUILD & REFLECT & ARCHIVE
-    FileIO --> VAN & PLAN & CREATIVE & BUILD & REFLECT & ARCHIVE
-    Transition --> VAN & PLAN & CREATIVE & BUILD & REFLECT & ARCHIVE
+    MB -->|PHASE 1: IDEA| RFC["RFC Document<br/>Contracts & Spec"]
+    MB -->|PHASE 1: IDEA| ADR["Architecture Decisions<br/>ADR Records"]
+    MB -->|PHASE 1: IDEA| RND["R&D Findings<br/>Tech Conclusions"]
     
-    VAN --> PLAN
-    PLAN --> CREATIVE
-    CREATIVE --> BUILD
-    BUILD --> REFLECT
-    REFLECT --> ARCHIVE
+    MB -->|PHASE 2: PLAN| PLAN["Plan Document<br/>Microtasks & Timeline"]
     
-    style Context fill:#4da6ff,stroke:#0066cc,color:white
-    style Rules fill:#ffa64d,stroke:#cc7a30,color:white
-    style FileIO fill:#4dbb5f,stroke:#36873f,color:white
-    style Transition fill:#d94dbb,stroke:#a3378a,color:white
+    MB -->|PHASE 3: RESULT| FEAT["Feature Code<br/>Implementation + Tests"]
+    MB -->|PHASE 3: RESULT| FS["Feature Structure<br/>Pattern Documentation"]
+    MB -->|PHASE 3: RESULT| UPDRFCADR["Updated RFC/ADR/RND<br/>With Implementation Details"]
+    
+    MB -->|PHASE 4: DOCS| REFLECT["Reflection Document<br/>Lessons & Decisions"]
+    MB -->|PHASE 4: DOCS| ARCHIVE["Task Archive<br/>Snapshot & Summary"]
+    MB -->|PHASE 4: DOCS| COMMITS["Git Commits<br/>Persistence & History"]
+    
+    style MB fill:#FFB703,stroke:#FD7014,color:black
+    style RFC fill:#2E86AB,stroke:#1A4D6D,color:white
+    style ADR fill:#2E86AB,stroke:#1A4D6D,color:white
+    style RND fill:#2E86AB,stroke:#1A4D6D,color:white
+    style PLAN fill:#A23B72,stroke:#6B1645,color:white
+    style FEAT fill:#F18F01,stroke:#C77700,color:white
+    style FS fill:#F18F01,stroke:#C77700,color:white
+    style UPDRFCADR fill:#F18F01,stroke:#C77700,color:white
+    style REFLECT fill:#06A77D,stroke:#045242,color:white
+    style ARCHIVE fill:#06A77D,stroke:#045242,color:white
+    style COMMITS fill:#06A77D,stroke:#045242,color:white
 ```
 
 ## 📈 ADAPTIVE COMPLEXITY MODEL
