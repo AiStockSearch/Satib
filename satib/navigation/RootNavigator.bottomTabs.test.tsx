@@ -1,6 +1,5 @@
-import React from 'react';
+import React, { act } from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
-import { Pressable } from 'react-native';
 
 import { RootNavigator } from './RootNavigator';
 
@@ -25,6 +24,17 @@ jest.mock('@/navigation/auth/AuthContext', () => ({
     signIn: jest.fn(),
     signOut: jest.fn(),
   }),
+}));
+
+const mockTrackTabPress = jest.fn();
+const mockTrackCtaPress = jest.fn();
+const mockTrackTabLongPress = jest.fn();
+const mockCaptureOnTabLongPress = jest.fn();
+
+jest.mock('@/utils/bottomTabsAnalytics', () => ({
+  trackTabPress: (...args: unknown[]) => mockTrackTabPress(...args),
+  trackCtaPress: () => mockTrackCtaPress(),
+  trackTabLongPress: (...args: unknown[]) => mockTrackTabLongPress(...args),
 }));
 
 jest.mock('./navigationRef', () => ({
@@ -60,19 +70,37 @@ jest.mock('@/screens/ModalScreen', () => ({
 jest.mock('@/components/AppBottomTabs', () => ({
   AppBottomTabs: ({
     onTabPress,
+    onTabLongPress,
     onCtaPress,
   }: {
     onTabPress: (tab: any) => void;
+    onTabLongPress?: (tab: any) => void;
     onCtaPress: () => void;
-  }) => (
-    <>
-      <Pressable testID='bottom-tab-Home' onPress={() => onTabPress('Home')} />
-      <Pressable testID='bottom-tab-Favorites' onPress={() => onTabPress('Favorites')} />
-      <Pressable testID='bottom-tab-Chats' onPress={() => onTabPress('Chats')} />
-      <Pressable testID='bottom-tab-Profile' onPress={() => onTabPress('Profile')} />
-      <Pressable testID='bottom-tab-cta' onPress={onCtaPress} />
-    </>
-  ),
+  }) => {
+    const { Pressable } = require('react-native') as typeof import('react-native');
+    mockCaptureOnTabLongPress(onTabLongPress);
+    return (
+      <>
+        <Pressable
+          testID='bottom-tab-Home'
+          onPress={() => onTabPress('Home')}
+        />
+        <Pressable
+          testID='bottom-tab-Favorites'
+          onPress={() => onTabPress('Favorites')}
+        />
+        <Pressable
+          testID='bottom-tab-Chats'
+          onPress={() => onTabPress('Chats')}
+        />
+        <Pressable
+          testID='bottom-tab-Profile'
+          onPress={() => onTabPress('Profile')}
+        />
+        <Pressable testID='bottom-tab-cta' onPress={onCtaPress} />
+      </>
+    );
+  },
 }));
 
 jest.mock('@react-navigation/native', () => {
@@ -99,6 +127,7 @@ jest.mock('@react-navigation/stack', () => {
 describe('RootNavigator (bottom tabs integration)', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    (rootNavigationRef.isReady as jest.Mock).mockReturnValue(true);
   });
 
   it('tap по tab вызывает dispatch(reset(...)) с выбранным табом', () => {
@@ -117,6 +146,7 @@ describe('RootNavigator (bottom tabs integration)', () => {
       type: 'RESET',
       payload: expect.anything(),
     });
+    expect(mockTrackTabPress).toHaveBeenCalledWith('Favorites');
   });
 
   it('tap по CTA вызывает dispatch(navigate(App, CreateListing))', () => {
@@ -133,6 +163,7 @@ describe('RootNavigator (bottom tabs integration)', () => {
       name: 'App',
       params: { screen: 'CreateListing' },
     });
+    expect(mockTrackCtaPress).toHaveBeenCalled();
   });
 
   it('если rootNavigationRef.isReady() = false, то dispatch не вызывается', () => {
@@ -143,6 +174,27 @@ describe('RootNavigator (bottom tabs integration)', () => {
     const { getByTestId } = render(<RootNavigator />);
     fireEvent.press(getByTestId('bottom-tab-Favorites'));
 
+    expect(dispatch).not.toHaveBeenCalled();
+    expect(mockTrackTabPress).not.toHaveBeenCalled();
+  });
+
+  it('longPress по табу вызывает analytics adapter (без навигации)', () => {
+    const { dispatch } = rootNavigationRef;
+
+    const { getByTestId } = render(<RootNavigator />);
+    void getByTestId('bottom-tab-Chats');
+
+    const capturedOnTabLongPress = mockCaptureOnTabLongPress.mock.calls[0]?.[0] as
+      | ((tab: any) => void)
+      | undefined;
+
+    expect(typeof capturedOnTabLongPress).toBe('function');
+
+    act(() => {
+      capturedOnTabLongPress?.('Chats');
+    });
+
+    expect(mockTrackTabLongPress).toHaveBeenCalledWith('Chats');
     expect(dispatch).not.toHaveBeenCalled();
   });
 });

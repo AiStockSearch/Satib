@@ -8,6 +8,7 @@ export type AppBottomTabsRef = {
 export type AppBottomTabsViewProps = {
   activeTab: AppTabKey;
   onTabPress: (tab: AppTabKey) => void;
+  onTabLongPress?: (tab: AppTabKey) => void;
   onCtaPress: () => void;
   unreadChats?: boolean;
   visible?: boolean;

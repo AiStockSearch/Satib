@@ -7,6 +7,7 @@ import { APP_ROUTER } from '@/constants/ROUTER';
 export type AppBottomTabsProps = {
   activeTab?: AppTabKey;
   onTabPress: (tab: AppTabKey) => void;
+  onTabLongPress?: (tab: AppTabKey) => void;
   onCtaPress: () => void;
   unreadChats?: boolean;
   visible?: boolean;
@@ -15,7 +16,7 @@ export type AppBottomTabsProps = {
 
 export const AppBottomTabs = memo(
   forwardRef<AppBottomTabsRef, AppBottomTabsProps>(function AppBottomTabs(
-    { activeTab: activeTabProp, onTabPress, onCtaPress, unreadChats, visible = true, testID },
+    { activeTab: activeTabProp, onTabPress, onTabLongPress, onCtaPress, unreadChats, visible = true, testID },
     ref
   ) {
     const [visibleState, setVisibleState] = useState(visible);
@@ -33,6 +34,7 @@ export const AppBottomTabs = memo(
       <AppBottomTabsView
         activeTab={activeTabProp ?? APP_ROUTER.Home}
         onTabPress={onTabPress}
+        onTabLongPress={onTabLongPress}
         onCtaPress={onCtaPress}
         unreadChats={unreadChats}
         visible={visibleState}

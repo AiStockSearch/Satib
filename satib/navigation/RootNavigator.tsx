@@ -21,6 +21,7 @@ import { createStackNavigator } from '@react-navigation/stack';
 import type { RootStackParamList } from './types';
 import { rootNavigationRef } from './navigationRef';
 import { APP_ROUTER } from '@/constants/ROUTER';
+import { trackCtaPress, trackTabLongPress, trackTabPress } from '@/utils/bottomTabsAnalytics';
 
 const RootStack = createStackNavigator<RootStackParamList>();
 
@@ -83,6 +84,7 @@ export function RootNavigator() {
           unreadChats
           onCtaPress={() => {
             if (!rootNavigationRef.isReady()) return;
+            trackCtaPress();
             rootNavigationRef.dispatch(
               CommonActions.navigate('App', {
                 screen: APP_ROUTER.CreateListing,
@@ -91,6 +93,7 @@ export function RootNavigator() {
           }}
           onTabPress={(tab) => {
             if (!rootNavigationRef.isReady()) return;
+            trackTabPress(tab);
             // По требованию: повторный тап по активному табу → "переходим на данный стак" (reset к корню).
             rootNavigationRef.dispatch(
               CommonActions.reset({
@@ -106,6 +109,10 @@ export function RootNavigator() {
                 ],
               })
             );
+          }}
+          onTabLongPress={(tab) => {
+            if (!rootNavigationRef.isReady()) return;
+            trackTabLongPress(tab);
           }}
         />
       ) : null}

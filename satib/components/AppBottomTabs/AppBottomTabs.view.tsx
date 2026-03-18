@@ -24,6 +24,7 @@ import { AppBottomTabsTabButton } from './AppBottomTabsTabButton';
 export const AppBottomTabsView = memo(function AppBottomTabsView({
   activeTab,
   onTabPress,
+  onTabLongPress,
   onCtaPress,
   unreadChats = false,
   visible = true,
@@ -76,6 +77,7 @@ export const AppBottomTabsView = memo(function AppBottomTabsView({
             isActive={activeTab === item.key}
             palette={palette}
             onPress={() => onTabPress(item.key)}
+            onLongPress={() => onTabLongPress?.(item.key)}
           />
         ))}
 
@@ -89,6 +91,7 @@ export const AppBottomTabsView = memo(function AppBottomTabsView({
             palette={palette}
             onPress={() => onTabPress(item.key)}
             badgeDot={item.key === 'Chats' ? unreadChats : false}
+            onLongPress={() => onTabLongPress?.(item.key)}
           />
         ))}
       </View>
