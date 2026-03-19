@@ -3,14 +3,14 @@ import React from 'react';
 import { ChatsScreen } from '@/screens/ChatsScreen';
 import { CreateListingScreen } from '@/screens/CreateListingScreen';
 import { DetailsScreen } from '@/screens/DetailsScreen';
-import { FavoritesScreen } from '@/screens/FavoritesScreen';
+import { FavoritesScreen } from '@/screens/Favorites';
 import { HomeScreen } from '@/screens/HomeScreen';
 import { HowToOrderScreen } from '@/screens/HowToOrder';
 import { NotFoundScreen } from '@/screens/NotFound';
-import { ProfileScreen } from '@/screens/ProfileScreen';
 
 import type { AppStackParamList } from './types';
 import { APP_ROUTER } from '@/constants/ROUTER';
+import { ProfileScreen } from '@/screens/ProfileScreen';
 
 const options = { headerShown: false };
 

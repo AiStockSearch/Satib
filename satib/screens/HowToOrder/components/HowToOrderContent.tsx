@@ -4,7 +4,7 @@ import { NotFoundFooter } from '@/screens/NotFound/components/NotFoundFooter';
 import { vs } from '@/utils/scale';
 
 import { IMPORTANT_BULLETS, STEP_CARDS } from './HowToOrder.data';
-import { HowToOrderHeader } from './HowToOrderHeader';
+import { HowToOrderHeader } from '@/components/AppHeader';
 import { HowToOrderStepSection } from './HowToOrderStepSection';
 import { HowToOrderSupportCard } from './HowToOrderSupportCard';
 import { InfoNote } from './InfoNote';
