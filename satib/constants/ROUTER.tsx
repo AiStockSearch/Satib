@@ -7,6 +7,9 @@ export const APP_ROUTER = {
   Profile: 'Profile',
   CreateListing: 'CreateListing',
   Details: 'Details',
+  Notifications: 'Notifications',
+  NotFound: 'NotFound',
+  HowToOrder: 'HowToOrder',
 } as const satisfies Record<keyof AppStackParamList, keyof AppStackParamList>;
 
 export const AUTH_ROUTER = {
