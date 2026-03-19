@@ -17,4 +17,7 @@ export type AppStackParamList = {
   Profile: undefined;
   CreateListing: undefined;
   Details: { itemId: string; title?: string };
+  Notifications: undefined;
+  NotFound: undefined;
+  HowToOrder: undefined;
 };

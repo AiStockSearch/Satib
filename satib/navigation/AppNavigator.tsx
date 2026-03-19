@@ -5,6 +5,8 @@ import { CreateListingScreen } from '@/screens/CreateListingScreen';
 import { DetailsScreen } from '@/screens/DetailsScreen';
 import { FavoritesScreen } from '@/screens/FavoritesScreen';
 import { HomeScreen } from '@/screens/HomeScreen';
+import { HowToOrderScreen } from '@/screens/HowToOrder';
+import { NotFoundScreen } from '@/screens/NotFound';
 import { ProfileScreen } from '@/screens/ProfileScreen';
 
 import type { AppStackParamList } from './types';
@@ -27,6 +29,8 @@ export function AppNavigator() {
         options={options}
       />
       <Stack.Screen name={APP_ROUTER.Details} component={DetailsScreen} options={options} />
+      <Stack.Screen name={APP_ROUTER.NotFound} component={NotFoundScreen} options={options} />
+      <Stack.Screen name={APP_ROUTER.HowToOrder} component={HowToOrderScreen} options={options} />
     </Stack.Navigator>
   );
 }
