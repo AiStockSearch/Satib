@@ -1,0 +1,42 @@
+import type React from 'react';
+import type { SymbolView } from 'expo-symbols';
+
+export type SymbolViewName = React.ComponentProps<typeof SymbolView>['name'];
+
+export type FavoritesTabKey = 'favorites' | 'savedSearches';
+
+export type FavoriteCardVM = {
+  id: string;
+  imageUri: string;
+  priceText: string;
+  title: string;
+  subtitle: string;
+  isLiked: boolean;
+};
+
+export type SavedSearchVM = {
+  id: string;
+  query: string;
+  categoryLabel: string;
+  categoryPath: string;
+  sortByLabel: string;
+  sortLabel: string;
+  resultBadgeText: string;
+  resultBadgeTone: 'success' | 'muted';
+  emailNotifyLabel: string;
+  emailEnabled: boolean;
+};
+
+export type FavoritesViewModel = {
+  headerTitle: string;
+  tabs: Array<{ key: FavoritesTabKey; label: string; count: number }>;
+  activeTab: FavoritesTabKey;
+  favoriteItems: FavoriteCardVM[];
+  savedSearchItems: SavedSearchVM[];
+  clearFiltersLabel: string;
+  emptyFavoritesTitle: string;
+  emptyFavoritesSubtitle: string;
+  emptySavedSearchesTitle: string;
+  emptySavedSearchesSubtitle: string;
+};
+
