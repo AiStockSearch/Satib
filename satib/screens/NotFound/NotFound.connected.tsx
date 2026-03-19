@@ -8,7 +8,6 @@ import { APP_ROUTER } from '@/constants/ROUTER';
 import { NotFoundView } from './NotFound.screen';
 import { ScrollView, StyleSheet } from 'react-native';
 
-
 export function NotFoundScreen({ errorMessage }: { errorMessage?: string }) {
   const { i18n } = useLingui();
   const navigation = useNavigation();
@@ -31,7 +30,7 @@ export function NotFoundScreen({ errorMessage }: { errorMessage?: string }) {
   }, [navigation]);
 
   return (
-    <ScrollView contentContainerStyle={styles.contentContainer}>
+    <ScrollView bounces={false} contentContainerStyle={[styles.contentContainer]}>
       <NotFoundView
         searchPlaceholder={searchPlaceholder}
         title={title}

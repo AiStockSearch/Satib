@@ -3,12 +3,12 @@ import { Image, StyleSheet, TextInput, TouchableOpacity, View } from 'react-nati
 
 import { ms, s, vs } from '@/utils/scale';
 
-const imgSearch = require('../../../assets/images/not-found/search.png');
-const imgMenu = require('../../../assets/images/not-found/menu.png');
+const imgSearch = require('../../assets/images/not-found/search.png');
+const imgMenu = require('../../assets/images/not-found/menu.png');
 
-const imgUnion = require('../../../assets/images/not-found/union.png');
-const imgEllipse33 = require('../../../assets/images/not-found/ellipse33.png');
-const imgEllipse2579 = require('../../../assets/images/not-found/ellipse2579.png');
+const imgUnion = require('../../assets/images/not-found/union.png');
+const imgEllipse33 = require('../../assets/images/not-found/ellipse33.png');
+const imgEllipse2579 = require('../../assets/images/not-found/ellipse2579.png');
 
 export type NotFoundHeaderProps = {
   searchPlaceholder: string;

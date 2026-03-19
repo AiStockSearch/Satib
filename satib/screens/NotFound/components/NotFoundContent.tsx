@@ -1,13 +1,14 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View,Dimensions } from 'react-native';
 
 import { Typography } from '@/components/Typography';
 import { ms, s, vs } from '@/utils/scale';
 
 import { NotFoundCtaButton } from './NotFoundCtaButton';
 import { NotFoundFooter } from './NotFoundFooter';
-import { NotFoundHeader } from './NotFoundHeader';
+import { NotFoundHeader } from '@/components/AppHeader';
 import { NotFoundIllustration } from './NotFoundIllustration';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export type NotFoundContentProps = {
   errorMessage?: string;
@@ -21,21 +22,22 @@ export type NotFoundContentProps = {
 };
 
 export function NotFoundContent(props: NotFoundContentProps) {
+  const insets=useSafeAreaInsets();
   return (
-    <View style={styles.page} accessibilityLabel='not-found-screen'>
+    <View style={[styles.page,{
+      paddingTop:insets.top,
+    }]} accessibilityLabel='not-found-screen'>
       <NotFoundHeader
         searchPlaceholder={props.searchPlaceholder}
         onPressMenu={props.onPressMenu}
         onPressNotifications={props.onPressNotifications}
       />
-
       <View style={styles.main}>
         <NotFoundIllustration />
-
+        <View style={{top:-vs(30)}}>
         <Typography variant='h1' weight='semibold' family='inter' style={styles.title}>
           {props.title}
         </Typography>
-
 
         <Typography variant='body' weight='regular' family='inter' style={styles.subtitle}>
           {props.subtitle}
@@ -46,7 +48,7 @@ export function NotFoundContent(props: NotFoundContentProps) {
             {props.errorMessage}
           </Typography>
         )}
-
+        </View>
         <NotFoundCtaButton ctaLabel={props.ctaLabel} onPressGoHome={props.onPressGoHome} />
       </View>
 
@@ -55,6 +57,8 @@ export function NotFoundContent(props: NotFoundContentProps) {
   );
 }
 
+const HEIGHT=Dimensions.get('window').height;
+
 const styles = StyleSheet.create({
   page: {
     flex: 1,
@@ -62,6 +66,7 @@ const styles = StyleSheet.create({
   },
   main: {
     flex: 1,
+    height: HEIGHT*0.7,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: s(16),

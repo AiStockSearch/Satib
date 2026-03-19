@@ -6,8 +6,10 @@ import { ComponentPressableSocialIcon } from '@/components/ExternalLink';
 import { Typography } from '@/components/Typography';
 import { NOT_FOUND_FOOTER_LINKS } from '@/constants/NotFoundFooterLinks';
 import { ms, s, vs } from '@/utils/scale';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export function NotFoundFooter() {
+  const insets=useSafeAreaInsets();
   const telegramItem = NOT_FOUND_FOOTER_LINKS.find((x) => x.key === 'telegram');
   const instagramItem = NOT_FOUND_FOOTER_LINKS.find((x) => x.key === 'instagram');
 
@@ -71,6 +73,7 @@ export function NotFoundFooter() {
         {instagramItem && instagramItem.href && <ComponentPressableSocialIcon href={instagramItem.href} icon={instagramItem.icon} overlayIcon={instagramItem.overlayIcon} testID={instagramItem.testID} />}
 
       </View>
+      <View style={{height:insets.bottom+vs(30)}} />
     </View>
   );
 }

@@ -13,7 +13,7 @@ const styles = StyleSheet.create({
   illustration: {
     width: vs(343),
     height: vs(209),
-    marginBottom: vs(18),
+    // marginBottom: vs(18),
   },
 });
 
