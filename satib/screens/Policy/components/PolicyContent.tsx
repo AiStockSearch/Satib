@@ -74,6 +74,7 @@ export const PolicyContent = memo(function PolicyContent({
       <View style={styles.headerRow}>
         <Pressable
           accessibilityRole='button'
+          testID='policy-back-button'
           hitSlop={10}
           onPress={onPressBack}
           style={styles.backButton}
@@ -87,7 +88,7 @@ export const PolicyContent = memo(function PolicyContent({
       </View>
 
       <View style={styles.body}>
-        <Typography variant='h1' weight='semibold' style={styles.title}>
+        <Typography testID='policy-title' variant='h1' weight='semibold' style={styles.title}>
           {vm.title}
         </Typography>
         <Typography variant='body' weight='regular' style={styles.intro}>
@@ -103,13 +104,25 @@ export const PolicyContent = memo(function PolicyContent({
           />
         ))}
 
-        <View style={{ marginBottom: vs(60),top:-20 }}>
+        <View style={styles.contactWrap}>
           {vm.contactEmailLabel ? (
-            <Typography onPress={() => Linking.openURL(`mailto:${vm.contactEmail}`)} variant='body' weight='semibold' style={styles.contact}>
+            <Typography
+              testID='policy-email-link'
+              onPress={() => Linking.openURL(`mailto:${vm.contactEmail}`)}
+              variant='body'
+              weight='semibold'
+              style={styles.contact}
+            >
               {vm.contactEmailLabel} {vm.contactEmail}
             </Typography>
           ) : (
-            <Typography onPress={() => Linking.openURL(`mailto:${vm.contactEmail}`)} variant='body' weight='semibold' style={styles.contact}>
+            <Typography
+              testID='policy-email-link'
+              onPress={() => Linking.openURL(`mailto:${vm.contactEmail}`)}
+              variant='body'
+              weight='semibold'
+              style={styles.contact}
+            >
               {vm.contactEmail}
             </Typography>
           )}
@@ -172,6 +185,10 @@ const styles = StyleSheet.create({
     color: 'rgba(76, 177, 243, 0.9)',
 
     opacity: 0.9,
+  },
+  contactWrap: {
+    marginBottom: vs(60),
+    top: -20,
   },
 });
 

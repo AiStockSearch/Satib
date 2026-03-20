@@ -32,8 +32,9 @@ export const OurCompanyContent = memo(function OurCompanyContent({
       contentContainerStyle={[styles.contentContainer, { paddingTop: insets.top, backgroundColor }]}
       showsVerticalScrollIndicator={false}
     >
-      <View style={styles.headerRow}>
+      <View style={styles.headerRow} testID='our-company-header'>
         <Pressable
+          testID='our-company-back-button'
           accessibilityRole='button'
           accessibilityLabel='Назад'
           hitSlop={10}
@@ -48,7 +49,11 @@ export const OurCompanyContent = memo(function OurCompanyContent({
         </Pressable>
       </View>
 
-      <MarketingRequisitesBlock title={vm.requisitesTitle} rows={vm.requisitesRows} />
+      <MarketingRequisitesBlock
+        title={vm.requisitesTitle}
+        rows={vm.requisitesRows}
+        testID='our-company-requisites-block'
+      />
       <View style={styles.mapWrap}>
         <MarketingMapBlock caption={vm.mapCaption} />
       </View>
