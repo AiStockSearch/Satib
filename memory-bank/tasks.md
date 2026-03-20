@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: 🟡 In Progress  
-**Updated**: 2026-03-19 (tests sync)
+**Updated**: 2026-03-20
 
 ---
 
@@ -42,6 +42,7 @@
     - `satib/screens/Favorites/components/FavoritesContent.test.tsx`
 
   - [x] Доведение composition-слоя Home: локальные `Home*Block`/карточки вынесены в global `components/Organisms/*` и `components/Molecules/*`
+  - [x] Cleanup: `HomeOfferCardFeatured` без inline styles (перенос в `StyleSheet.create`), без изменений разметки
 
 - [x] Favorites: интеграция состояний `Избранное` / `Сохраненные поиски` + empty-state
   - RFC: `memory-bank/rfc/rfc-favorites-saved-searches.md`

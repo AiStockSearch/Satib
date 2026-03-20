@@ -79,6 +79,7 @@
 
 Дополнительно (technical):
 - `HomeOfferCard` доведён до переиспользуемого composition-contract через разбиение на `HomeOfferCardGrid` и `HomeOfferCardFeatured` + тонкий роутер `HomeOfferCard`.
+- В рамках подготовки к стабильным Cosmos/Jest: `HomeOfferCardFeatured` переведён с inline styles на `StyleSheet.create` (разметка/значения не менялись).
 
 Проверка:
 
