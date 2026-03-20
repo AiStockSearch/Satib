@@ -1,71 +1,293 @@
-# RFC: Request for Comments
+# RFC (Index)
 
-**Status**: 🔴 Empty (Ready for PHASE 1 IDEA)  
-**Created**: 2026-03-18  
-**Last Updated**: —  
-**Complexity Level**: —
+- `bottom-tab-bar`: `memory-bank/rfc/rfc-bottom-tab-bar.md`
+- `typography-system`: `memory-bank/rfc/rfc-typography-system.md`
+- `token-management`: `memory-bank/rfc/rfc-token-management.md`
+- `core-infra-event-bus`: `memory-bank/rfc/rfc-core-infra-event-bus.md`
+- `how-to-order-component-decomposition`: `memory-bank/rfc/rfc-how-to-order-component-decomposition.md`
+- `favorites-saved-searches`: `memory-bank/rfc/rfc-favorites-saved-searches.md`
+- `home-marketing-organisms`: `memory-bank/rfc/rfc-home-marketing-organisms.md`
+- `profile-requisites-screen`: `memory-bank/rfc/rfc-profile-requisites-screen.md`
 
-## Problem Statement
+---
 
-*Describe the problem that needs to be solved. Include:*
-- What's the current state?
-- What needs to change?
-- Why is this important?
+# RFC: Bottom Tab Bar (бизнес-требования)
 
-## Target Audience / Users
+**Task ID**: `bottom-tab-bar`  
+**Phase**: IDEA  
+**Source design**: Figma `VU2YpVZH2OsU3ehg9H7CJN` node `2102:75679`  
+**Last updated**: 2026-03-18  
 
-*Who will benefit from this feature?*
-- Primary users:
-- Secondary users:
+---
 
-## Success Criteria
+## Step 1 — Business requirements
 
-- [ ] Criterion 1
-- [ ] Criterion 2
-- [ ] Criterion 3
+### Problem statement
 
-## Execution Plan
+Нужен единый нижний таббар, который:
 
-*Numbered steps that guide implementation:*
+- даёт быстрый доступ к ключевым зонам приложения (4 раздела),
+- выделяет центральное ключевое действие (CTA) «Разместить объявление»,
+- визуально отражает активный раздел и наличие новых событий (badge) для «Чаты».
 
-1. **Step 1**: ...
-2. **Step 2**: ...
-3. **Step 3**: ...
-4. **Step 4**: ...
+### Goals (business)
 
-## Architecture / Design
+- Уменьшить время до основного действия (создание объявления доступно всегда).
+- Сделать навигацию предсказуемой и “стандартной” для пользователя (паттерн marketplace/classifieds).
+- Поддержать сигнал “есть новое” в чатах без захода в раздел.
 
-*High-level component structure:*
+### Non-goals
 
-```
-ComponentTree:
-└── Root
-    ├── Feature
-    └── Integration
-```
+- Проработка бизнес-логики создания объявления (контент/валидации/платежи) — отдельный эпик.
+- Полная дизайн-система/токены под весь UI — только то, что нужно для таббара.
 
-*State management approach:*
-- Redux action types: `ACTION_TYPE_HERE`
-- Thunks: `thunk_name_here`
+### Information architecture (IA)
 
-*Key Interfaces:*
-```typescript
-interface KeyInterface {
-  // TBD or defined
-}
-```
+Таббар содержит 5 интерактивных элементов:
 
-## Risks & Unknowns
+1. **Tab**: Главная
+2. **Tab**: Избранное
+3. **CTA** (центр): Разместить объявление (“+”)
+4. **Tab**: Чаты (с возможным badge-dot)
+5. **Tab**: Личный кабинет
 
-- 🤔 **Risk 1**: Description → *Needs R&D? Assign to `/generate_rnd`*
-- 🤔 **Risk 2**: Description
+### User stories
 
-## Open Technical Choices (TBD)
+- Как пользователь, я могу перейти в любой раздел одним тапом по табу.
+- Как пользователь, я могу начать создание объявления из любой точки, нажав центральную CTA.
+- Как пользователь, я вижу индикатор новых сообщений в чатах (badge-dot) и могу перейти в «Чаты».
 
-- ❓ **Choice 1**: React Context vs Redux for feature state? → *Needs ADR? Assign to `/generate_adr`*
-- ❓ **Choice 2**: Server vs on-device caching?
+### Functional requirements
 
-## Notes
+- **FR-1**: Тап по табу открывает соответствующий раздел.
+- **FR-2**: Активный таб визуально выделен (подложка/пилюля как в макете).
+- **FR-3**: Центральная CTA всегда видима и кликабельна.
+- **FR-4**: Badge-dot для «Чаты» отображается при наличии непрочитанных событий.
+- **FR-5**: Поддержать `onLongPress` на табах (для будущих UX сценариев) — без обязательного действия сейчас.
 
-- Link to related RFC/ADR/R&D files
-- References to issues, discussions, or specs
+### UX rules / expected behavior (MVP)
+
+- Поведение “повторный тап по активному табу”:
+  - вариант B: `pop-to-top` (reset вложенного стека к корню текущей зоны).
+  - В реализации: при повторном тапе по активному табу делается `CommonActions.reset` на соответствующий root-маршрут (`App`, затем `Home|Favorites|Chats|Profile`).
+
+### Accessibility requirements (A11y)
+
+- Каждый элемент имеет корректный `accessibilityRole` (tab/button) и `accessibilityLabel`.
+- Активный таб объявляется как selected (`accessibilityState.selected`).
+- Tap-target не меньше ~44×44dp, `hitSlop` ≥ 8dp.
+- Safe-area снизу учитывается.
+- Badge-dot должен быть отражён в доступности (например, “Чаты, новые сообщения”).
+  - В текущей реализации badge-dot имеет стабильные `testID`, но `accessibilityLabel` для badge копии остаётся **TBD** по согласованному тексту.
+
+### Analytics requirements
+
+- `tab_press` (tab_id)
+- `cta_press` (create_listing)
+- `tab_long_press` (tab_id) — опционально
+
+Схема именования/пэйлоады — **TBD** (зависит от системы аналитики). На текущий момент трекинг в коде не реализован.
+
+### Acceptance criteria (business-level)
+
+- Пользователь может за 1 тап перейти в 4 зоны.
+- Пользователь может стартовать создание объявления через центральную CTA.
+- В «Чаты» корректно отображается badge-dot при наличии unread.
+
+---
+
+## Open questions (carry to Step 2/3)
+
+- Как именно открывается flow создания объявления (modal vs stack)?
+  - Фиксация: используется stack-маршрут `CreateListing` (navigation через `CommonActions.navigate('App', { screen: 'CreateListing' })`).
+- Источник truth для badge (локально/сервер/RTK Query) и правила “прочитано”.
+  - Фиксация (MVP): `unreadChats` передаётся в `AppBottomTabs` из навигационного слоя (сейчас boolean; правила прочитанности/серверная синхронизация — вне scope таббара).
+- Повторный тап по активному табу: scroll-to-top или pop-to-top?
+  - Фиксация: pop-to-top через `reset` (см. выше).
+
+## Step 2 — Execution / Integration notes (по факту реализации)
+
+### Интеграционные точки
+
+- Компонент: `satib/components/AppBottomTabs`
+  - Ключевые интерактивные селекторы:
+    - табы: `testID='bottom-tab-${tabKey}'` (например `bottom-tab-Chats`)
+    - CTA: `testID='bottom-tab-cta'`
+    - badge-dot (unread): `testID='bottom-tab-${tabKey}-badge'` и `bottom-tab-${tabKey}-badge-dot`
+- Навигация:
+  - `satib/navigation/RootNavigator.tsx`
+    - `onTabPress` реализован как `CommonActions.reset(...)` для возврата к корню выбранной зоны
+    - `onCtaPress` реализован как `CommonActions.navigate('App', { screen: 'CreateListing' })`
+
+### Тестовое покрытие (integration)
+
+- Добавлен сквозной Jest-тест `satib/navigation/RootNavigator.bottomTabs.test.tsx`, который проверяет:
+  - `dispatch(reset(...))` при тапах по табам
+  - `dispatch(navigate(...))` при тапе по CTA
+  - guard `rootNavigationRef.isReady()`
+
+### Что остаётся TBD
+
+- `onLongPress` для табов: в текущей реализации не добавлен обработчик.
+- Доступность badge-dot: `accessibilityLabel`/copy для “новые сообщения” требует согласования текста.
+- Аналитика: `tab_press` / `cta_press` пока не трекаются в коде.
+
+---
+
+# RFC: Typography system (satib)
+
+**Task ID**: `typography-system`  
+**Phase**: RESULT (infra)  
+**Last updated**: 2026-03-18
+
+---
+
+## Problem / Goal
+
+В проекте `satib` нужна единая, управляемая типографика:
+
+- централизованная регистрация шрифтов (Inter / InterDisplay / SpaceMono),
+- единый компонент для текста, который задаёт `fontFamily`, `fontSize`, `lineHeight` по понятным вариантам (title/h1/t/span),
+- предсказуемая работа в React Cosmos (для визуального подбора) без падений из‑за отсутствующих asset’ов.
+
+## Non-goals
+
+- Полная дизайн‑система/токены для всего приложения.
+- Автоматическая миграция всего существующего UI на новый компонент (делается по мере касания файлов).
+- Maestro e2e: в репозитории пока нет `.maestro/` сценариев; покрытие делаем через Cosmos + (опционально) Jest/RNTL.
+
+---
+
+## User flow / Usage
+
+### Типовой usage
+
+- Обычный текст:
+  - `<Typography variant="t">...</Typography>`
+- Заголовок:
+  - `<Typography variant="title" weight="semibold">...</Typography>`
+  - `<Typography variant="h1">...</Typography>`
+- Display-шрифт:
+  - `<Typography family="interDisplay" variant="title">...</Typography>`
+- Моно:
+  - `<Typography family="mono" variant="inherit">...</Typography>`
+
+### Визуальная проверка
+
+- `TypographyProbe` показывает варианты `title/h1/t/span`
+- Cosmos fixture `Typography.fixture.tsx` содержит несколько пресетов (Inter regular, Inter light italic, InterDisplay semibold, Mono)
+
+---
+
+## API (component contract)
+
+### `Typography` props
+
+- `variant`: `title | h1 | t | span | ...` (плюс legacy варианты `body/heading1/...` оставлены)
+- `family`: `inter | interDisplay | mono`
+- `weight`: `regular | light | thin | medium | semibold | bold | black | extraLight | extraBold`
+- `italic?: boolean`
+- Прочие props пробрасываются в `Themed.Text` (включая `lightColor/darkColor`, `numberOfLines`, `testID`).
+
+### Шрифтовой контракт (fontFamily keys)
+
+Шрифты регистрируются в `useFontLoader()` под ключами:
+
+- `InterRegular`, `InterBold`, ... и `InterBoldItalic`, ...
+- `InterDisplayRegular`, `InterDisplayBold`, ... и `InterDisplayBoldItalic`, ...
+- `SpaceMono`
+
+`Typography` подбирает нужный ключ по комбинации `family + weight + italic`.
+
+---
+
+## Implementation notes
+
+### Fonts
+
+- Файлы: `satib/assets/fonts/*.ttf`
+- Регистрация: `satib/hooks/useFontLoader.tsx`
+  - добавлены `Inter*`, `InterDisplay*`, `SpaceMono`
+  - `SplashScreen.preventAutoHideAsync()` перенесён в `useEffect` с `catch`, чтобы Cosmos/рантайм не падал
+- Cosmos: `satib/App.cosmos.tsx` вызывает `useFontLoader()` и ждёт `loaded`.
+
+### Typography
+
+- Компоненты: `satib/components/Typography/*`
+  - `Typography.tsx`: выбор `fontFamily` по `family/weight/italic`
+  - `Typography.styles.ts`: шкала `fontSize` через `ms()`, `lineHeight` через `vs()` (SV), варианты `title/h1/t/span`
+  - `TypographyProbe.tsx`: визуальный пробник; добавлены стабильные `testID` (`typography-probe-value-{variant}`)
+  - `Typography.fixture.tsx`: multi-fixture для Cosmos
+
+### Cursor rules
+
+- Добавлено правило: `.cursor/rules/isolation_rules/Core/typography-component-usage.mdc`
+  - Новому коду предписано использовать `@/components/Typography` вместо прямого `Text`.
+
+---
+
+## Risks / Edge cases
+
+- **Риск**: несоответствие ключей `fontFamily` между `useFontLoader` и `Typography.styles.ts`.
+  - **Митигируем**: ключи заданы константно, `Typography` выбирает только из известного набора.
+- **Риск**: `SplashScreen` в Cosmos.
+  - **Митигируем**: safe-call через `catch`.
+- **Риск**: в репозитории нет e2e (Maestro), поэтому regressions ловим визуально в Cosmos + unit через Jest.
+
+---
+
+## Test plan
+
+- **Cosmos**:
+  - Открыть `Typography.fixture.tsx` и проверить рендер вариантов `title/h1/t/span` во всех пресетах.
+- **Jest/RNTL (опционально, рекомендуется)**:
+  - Тесты на маппинг `family/weight/italic -> fontFamily`.
+  - Тесты на `lineHeight` для `title/h1/t/span` (сравнение с `vs(...)`).
+
+---
+
+# RFC: Управление access/refresh токенами (TokenManager)
+
+**Task ID**: `token-management`  
+**Phase**: IDEA → PLAN → RESULT  
+**Last updated**: 2026-03-18
+
+См. отдельный документ: `memory-bank/rfc/rfc-token-management.md`.
+
+---
+
+# RFC: HowToOrder component decomposition
+
+**Task ID**: `how-to-order-component-decomposition`  
+**Phase**: RESULT (refactor)  
+**Last updated**: 2026-03-19
+
+См. отдельный документ: `memory-bank/rfc/rfc-how-to-order-component-decomposition.md`.
+
+---
+
+# RFC: Home Marketing Organisms + Profile Requisites follow-up
+
+**Task ID**: `home-marketing-organisms` (+ follow-up `profile-requisites-screen`)  
+**Phase**: RESULT (synced)  
+**Last updated**: 2026-03-19 (profile requisites sync)
+
+См. отдельный документ: `memory-bank/rfc/rfc-home-marketing-organisms.md`.
+
+Sync status (2026-03-19):
+
+- `HomeContent` переключен на глобальные `Marketing*` импорты.
+- Добавлен `MarketingContactsBlock` и подключен в Home.
+- Удалены legacy-дубли `HomeAboutBlock`, `HomeValuesBlock`, `HomeFeaturesBlock`, `HomeDownloadBlock`, `HomeMapBlock`, `HomeContactsBlock` из `satib/screens/Home/components`.
+- Для `Marketing` organisms вынесены inline каталоги `svg/image` в отдельные `*.assets.ts` файлы рядом с компонентами.
+- `AppNavigator` переведен на прямые импорты экранов (`Home`, `Favorites`, `Profile`), shim-файлы могут оставаться как compatibility re-export и не используются роутером.
+- Добавлены тесты/фикстуры для `MarketingContactsBlock`, `LegalFooter`, `PrimaryCtaButton` и component-level тесты для `NotFound/HowToOrder/Home.connected/Favorites`.
+- Добавлен новый props-driven organism `MarketingRequisitesBlock` и подключен в новый `Profile` экран в формате Triple Split (`Profile.connected/screen/types + components/ProfileContent`).
+- Для `MarketingRequisitesBlock` добавлены артефакты test coverage:
+  - `satib/components/Organisms/Marketing/MarketingRequisitesBlock/MarketingRequisitesBlock.fixture.tsx`
+  - `satib/components/Organisms/Marketing/MarketingRequisitesBlock/MarketingRequisitesBlock.test.tsx`
+  - `satib/maestro/profile_requisites_flow.yaml`
+- Проверка:
+  - `pnpm test -- HomeContent.integration` проходит.
+  - `pnpm test MarketingContactsBlock.test.tsx LegalFooter.test.tsx PrimaryCtaButton.test.tsx NotFoundContent.test.tsx HowToOrderContent.test.tsx Home.connected.test.tsx WrapperFlatList.test.tsx SavedSearchCard.test.tsx FavoritesContent.test.tsx` -> `9 passed, 16 tests`.
+  - `pnpm test -- MarketingRequisitesBlock.test.tsx` -> `1 passed, 5 tests`.

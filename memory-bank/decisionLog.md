@@ -1,6 +1,6 @@
 # Decision Log
 
-**Updated**: 2026-03-18  
+**Updated**: 2026-03-19  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
@@ -15,7 +15,12 @@
 | State management approach | — | — | `adr.md` | Choose Redux vs Context | — |
 | Router library | — | — | — | expo-router vs RN Navigation | — |
 | Network layer | — | — | — | REST vs GraphQL | — |
-| Testing framework | — | — | — | Jest + RNTL vs other | — |
+| Testing framework | 2026-03-18 | ✅ Implemented | — | Нужна проверка навигационной логики таббара и CTA | Jest + RNTL (jest-expo preset) + сквозной `RootNavigator.bottomTabs` integration test |
+| Core state/event runtime | 2026-03-18 | ✅ Proposed | `memory-bank/decisions/adr-20260318-core-infra-datastore-eventbus.md` | Custom `DataStore` (state-machine) + typed `EventBus` + MMKV persistence для Famous/search | Единая маршрутизация push/ws -> domain -> React providers без утечек подписок |
+| Token refresh runtime | 2026-03-18 | ✅ Proposed | `memory-bank/decisions/adr-20260318-tokenmanager-refresh-strategy.md` | Hybrid refresh (exp timer + fallback 401), single-flight и идемпотентный force-logout | Единый транспортный interceptor 401->refresh->retry once |
+| Famous data model | 2026-03-18 | ✅ Proposed | `memory-bank/decisions/adr-20260318-famous-payload-model.md` | Paymos/Search/Marked with MVP stub and MMKV persistence | Стабильные контракты хранения + UI обновления |
+| PushRouter stub payload | 2026-03-18 | ✅ Proposed | `memory-bank/decisions/adr-20260318-pushrouter-mock-serialization.md` | JSON-safe meta with chatId; mapping into domain events | Можно мокать push и сериализовать входные события |
+| Home marketing import boundary | 2026-03-19 | ✅ Accepted | `memory-bank/decisions/adr-20260319-home-marketing-import-boundary.md` | Зафиксировать migration-путь от `Home*Block` к `Marketing*` с единым public API | Снижено дублирование UI и подготовлен cleanup/follow-up план |
 
 ---
 
@@ -35,6 +40,48 @@
 
 *Decisions within active feature work*
 
+### Feature: Typography system (satib)
+
+**Decision**: Централизовать типографику через `Typography` вместо прямого `Text`
+- **Date**: 2026-03-18
+- **Status**: ✅ Implemented
+- **Chosen Option**: `satib/components/Typography/*` как единая точка правды (variants `title/h1/t/span`, `family/weight/italic`)
+- **Rationale**: облегчает массовые изменения типографики и автоматические рефакторы; единый API для экранов/компонентов
+- **Validation**: `pnpm -C satib type-check` проходит; в Cosmos есть `TypographyProbe` + multi-fixture
+
+**Decision**: Регистрировать Inter/InterDisplay шрифты через `useFontLoader` и подключать его в Cosmos
+- **Date**: 2026-03-18
+- **Status**: ✅ Implemented
+- **Chosen Option**: `satib/hooks/useFontLoader.tsx` регистрирует `Inter*`, `InterDisplay*`, `SpaceMono`; `satib/App.cosmos.tsx` вызывает `useFontLoader()`
+- **Rationale**: единообразная загрузка шрифтов в app и Cosmos; снижение runtime-ошибок на отсутствующих asset’ах; стабильный `fontFamily` контракт
+- **Validation**: `pnpm -C satib type-check` проходит; Cosmos fixture рендерится через `App.cosmos.tsx` провайдеры
+
+### Feature: HowToOrder component decomposition
+
+**Decision**: Разделить `HowToOrderContent` на composition-слой + отдельные UI-блоки и data-module
+- **Date**: 2026-03-19
+- **Status**: ✅ Implemented
+- **Chosen Option**:
+  - `HowToOrderHeader`
+  - `HowToOrderStepSection`
+  - `HowToOrderSupportCard`
+  - `InfoNote`
+  - `HowToOrder.data.ts` (контент и типы)
+- **Rationale**: снизить когнитивную сложность экрана и упростить точечные изменения без дублирования JSX/стилей
+- **Validation**: `ReadLints` по измененным файлам — без ошибок
+- **RFC**: `memory-bank/rfc/rfc-how-to-order-component-decomposition.md`
+
+### Feature: Home marketing organisms
+
+**Decision**: Использовать `components/Organisms/Marketing/*` как основной слой reusable маркетинговых блоков
+- **Date**: 2026-03-19
+- **Status**: ✅ Accepted
+- **Chosen Option**: прямой импорт `Marketing*` в `HomeContent` вместо локальных `Home*Block`
+- **Rationale**: уменьшение дублирования, единый контракт и переносимость блоков между экранами
+- **Validation**: зафиксировано в ADR + reflection + integration test-plan
+- **ADR**: `memory-bank/decisions/adr-20260319-home-marketing-import-boundary.md`
+- **R&D**: `memory-bank/creative/rnd-home-marketing-organisms.md`
+
 ### Feature: [Name] (RFC reference)
 
 **Decision 1**: Component state strategy
@@ -52,6 +99,26 @@
 - **Rationale**: Handles transient errors without overwhelming server
 - **Validation**: Tested with mock failures
 - **Commit**: `def456abc`
+
+**Decision 3**: Test harness for bottom tabs
+- **Date**: 2026-03-18
+- **Status**: ✅ Implemented
+- **Chosen Option**: Jest + React Native Testing Library с `jest-expo` preset
+- **Rationale**: Надежно проверять payload’ы `CommonActions.reset/navigate` по stable `testID` без зависимости от native stack rendering
+- **Validation**: тест `pnpm test -- RootNavigator.bottomTabs.test.tsx` проходит
+
+**Decision 4**: Analytics for bottom tabs (MVP)
+- **Date**: 2026-03-18
+- **Status**: ✅ Implemented
+- **Chosen Option**: no-op adapter `utils/bottomTabsAnalytics.ts`
+- **Rationale**: зафиксировать точки вызова и контракт событий без привязки к SDK; замена на реальную аналитику не потребует рефакторинга UI/навигации
+- **Validation**: `RootNavigator.bottomTabs` test проверяет вызовы adapter на press/cta/longPress
+
+**Decision 5**: Badge-dot accessibility copy (MVP)
+- **Date**: 2026-03-18
+- **Status**: ✅ Implemented
+- **Chosen Option**: `accessibilityLabel="Чаты, новые сообщения"` (Lingui `t`)
+- **Rationale**: обеспечить базовую доступность уже в MVP и иметь точку для будущего согласования copy
 
 ---
 

@@ -1,324 +1,154 @@
-# Tasks & Backlog (GitHub Issues Format)
+# Tasks & Backlog
 
-**Status**: 🔴 Empty (Ready for PHASE 2 PLAN)  
-**Updated**: 2026-03-18  
-**Relates to RFC**: `memory-bank/rfc.md`  
-**Discovery Source**: `[discovered-by: van|build|reflect|archive]`
+**Status**: 🟡 In Progress  
+**Updated**: 2026-03-19 (tests sync)
 
 ---
 
 ## Active Tasks (This Sprint)
 
-*Ordered by dependency; max 2-hour scope per task. Ready for `gh issue create`*
+- [x] HowToOrder: декомпозиция `HowToOrderContent` на компонентные блоки и data-module
+  - RFC: `memory-bank/rfc/rfc-how-to-order-component-decomposition.md`
+  - Done in:
+    - `satib/screens/HowToOrder/components/HowToOrderContent.tsx`
+    - `satib/screens/HowToOrder/components/HowToOrderHeader.tsx`
+    - `satib/screens/HowToOrder/components/HowToOrderStepSection.tsx`
+    - `satib/screens/HowToOrder/components/HowToOrderSupportCard.tsx`
+    - `satib/screens/HowToOrder/components/InfoNote.tsx`
+    - `satib/screens/HowToOrder/components/HowToOrder.data.ts`
 
----
+- [x] Home marketing organisms: завершить миграцию композиции `HomeContent`
+  - RFC: `memory-bank/rfc/rfc-home-marketing-organisms.md`
+  - Reflection: `memory-bank/reflection/reflection-home-marketing-organisms-2026-03-19.md`
+  - ADR: `memory-bank/decisions/adr-20260319-home-marketing-import-boundary.md`
+  - R&D: `memory-bank/creative/rnd-home-marketing-organisms.md`
+  - Archive: `memory-bank/archive/2026-03-19T1525-home-marketing-organisms/`
+  - [x] Переключены основные блоки `HomeContent` на `Marketing*` импорты
+  - [x] Незакрытые части вынесены в Backlog с тегами `[discovered-by: reflect]` / `[discovered-by: archive]`
+  - [x] Добавлены тестовые артефакты по связанным блокам (`MarketingContactsBlock`, `LegalFooter`, `PrimaryCtaButton`, `NotFound/HowToOrder/Home/Favorites`):
+    - `satib/components/Organisms/Marketing/MarketingContactsBlock/MarketingContactsBlock.fixture.tsx`
+    - `satib/components/Organisms/Marketing/MarketingContactsBlock/MarketingContactsBlock.test.tsx`
+    - `satib/components/Organisms/LegalFooter/LegalFooter.fixture.tsx`
+    - `satib/components/Organisms/LegalFooter/LegalFooter.test.tsx`
+    - `satib/components/Molecules/PrimaryCtaButton/PrimaryCtaButton.fixture.tsx`
+    - `satib/components/Molecules/PrimaryCtaButton/PrimaryCtaButton.test.tsx`
+    - `satib/screens/NotFound/components/NotFoundContent.test.tsx`
+    - `satib/screens/HowToOrder/components/HowToOrderContent.test.tsx`
+    - `satib/screens/Home/Home.screen.test.tsx`
+    - `satib/screens/Home/Home.connected.test.tsx`
+    - `satib/screens/Home/Home.integration.fixture.tsx`
+    - `satib/screens/Favorites/components/WrapperFlatList.test.tsx`
+    - `satib/screens/Favorites/components/SavedSearchCard.test.tsx`
+    - `satib/screens/Favorites/components/FavoritesContent.test.tsx`
 
-### TASK #1: [Feature Name]
+  - [x] Доведение composition-слоя Home: локальные `Home*Block`/карточки вынесены в global `components/Organisms/*` и `components/Molecules/*`
 
-**Type**: `feature` | **Scope**: 1-2 hours | **Depends on**: None  
-**RFC Section**: RFC§1 | **Discovered by**: `[discovered-by: van]`
+- [x] Favorites: интеграция состояний `Избранное` / `Сохраненные поиски` + empty-state
+  - RFC: `memory-bank/rfc/rfc-favorites-saved-searches.md`
+  - Done in:
+    - `satib/screens/Favorites/index.ts`
+    - `satib/screens/Favorites/Favorites.connected.tsx`
+    - `satib/screens/Favorites/Favorites.screen.tsx`
+    - `satib/screens/Favorites/Favorites.types.ts`
+    - `satib/screens/Favorites/components/*`
+    - `satib/screens/FavoritesScreen.tsx` (shim re-export)
+  - Tests/Cosmos:
+    - `satib/screens/Favorites/Favorites.integration.test.tsx`
+    - `satib/screens/Favorites/Favorites.integration.fixture.tsx`
+  - Core typing:
+    - `satib/core/datastore/types.ts` (`PaymosItem`, `PaymosMeta`, `FamousSearchQuery`)
+    - `satib/core/datastore/actions.ts` / `satib/core/datastore/reducer.ts`
 
-**Labels** (GitHub):
-```yaml
-- feat/[feature-name]
-- L1  # Complexity
-- phase-3-result
-```
+- [x] Фикс тестовой стабильности: добавить `testID` для tabов/CTA и badge-dot в `AppBottomTabs`
+  - Done in: `satib/components/AppBottomTabs/*`
+- [x] Улучшить доступность CTA: `accessibilityRole/Label` у центральной кнопки
+  - Done in: `satib/components/AppBottomTabs/AppBottomTabs.view.tsx`
+- [x] Поднять Jest+RNTL infrastructure в `satib` (jest config/setup, babel ESM fix)
+  - Done in: `satib/jest.config.cjs`, `satib/jest.setup.ts`, `satib/babel.config.js`
+- [x] Добавить сквозной integration тест навигации таббара: `RootNavigator.bottomTabs.test.tsx`
+  - Проверка: `cd satib && pnpm test -- RootNavigator.bottomTabs.test.tsx`
+- [x] Обновить RFC единым источником правды: `memory-bank/rfc.md` через `/sync_rfc`
+- [x] Badge-dot доступность: добавить `accessibilityLabel`/copy для “Чаты, новые сообщения”
+  - Done in: `satib/components/AppBottomTabs/AppBottomTabsTabButton.tsx` (Lingui `t` макро)
+- [x] `onLongPress` для табов (FR-5): обработчик в `AppBottomTabsTabButton` + проп в `AppBottomTabs` + проброс в `RootNavigator`
+  - Done in: `satib/components/AppBottomTabs/*`, `satib/navigation/RootNavigator.tsx`
+- [x] Аналитика: внедрить события `tab_press`, `cta_press`, `tab_long_press` через минимальный noop adapter
+  - Done in: `satib/utils/bottomTabsAnalytics.ts`, `satib/navigation/RootNavigator.tsx`
+- [x] Полная проверка: `pnpm test` + `pnpm type-check` для `satib` (включая `RootNavigator.bottomTabs.test.tsx`)
+- [ ] DOCS: сформировать `/reflect` и при необходимости `/archive` для Bottom Tab Bar
+  - Зависит от: того, что считаем “Done Definition” для текущей фичи (какие TBD закрываем)
 
-#### Problem & Context
-- Problem statement from RFC§1
-- Business value / user impact
-- Related feature / spike
+- [x] Typography: зарегистрировать шрифты Inter/InterDisplay/SpaceMono и подключить в Cosmos
+  - Done in: `satib/assets/fonts/*`, `satib/hooks/useFontLoader.tsx`, `satib/App.cosmos.tsx`
+- [x] Typography: добавить компонент `Typography` с `variant title/h1/t/span` (SV lineHeight через `vs()`)
+  - Done in: `satib/components/Typography/*`
+- [x] Typography: добавить `TypographyProbe` + multi-fixture для Cosmos (Inter/InterDisplay/Mono + italic)
+  - Done in: `satib/components/Typography/TypographyProbe.tsx`, `satib/components/Typography/Typography.fixture.tsx`
+- [x] Cursor rules: зафиксировать правило использования `Typography` для текста
+  - Done in: `.cursor/rules/isolation_rules/Core/typography-component-usage.mdc`
+- [x] DOCS: `/reflect` + `/archive` для `typography-system`
+  - Reflection: `memory-bank/reflection/reflection-typography-system-2026-03-18.md`
+  - Archive: `memory-bank/archive/2026-03-18T2246-typography-system/`
+- [x] TESTS: добавить Jest+RNTL тесты для `Typography` (fontFamily mapping + lineHeight variants)
+  - Target: `satib/components/Typography/Typography.test.tsx`
+- [x] REFACTOR: обновить fixtures на `Typography` (минимум `ExternalLink.fixture.tsx` убрать прямой `Text`)
+  - Target: `satib/components/ExternalLink.fixture.tsx`
 
-#### Acceptance Criteria
-- [ ] Subtask 1.1: Description
-- [ ] Subtask 1.2: Description  
-- [ ] Tests passing: Jest coverage ≥ 90%
-- [ ] RFC updated (if implementation deviates)
-- [ ] Code reviewed
+- [x] Auth/Security: реализовать управление access/refresh токенами (TokenManager) [discovered-by: van]
+  - RFC: `memory-bank/rfc/rfc-token-management.md`
+  - [x] M1. `expo-secure-store`: адаптер `SecureStorageAdapter` + storage keys (depends on none)
+    - Done in: `satib/core/storage/SecureStorageAdapter.ts`
+  - [x] M2. `TokenManager` (singleton): in-memory cache + single-flight refresh + idempotent clear/unauthorized (depends on M1)
+    - Done in: `satib/core/auth/TokenManager.ts`
+    - Tests: `satib/core/auth/TokenManager.test.ts`
+  - [x] M3. `authenticatedFetch`: Authorization header + 401->refresh->retry once (depends on M2)
+    - Done in: `satib/core/auth/authenticatedFetch.ts`
+    - Tests: `satib/core/auth/authenticatedFetch.test.ts`
+  - [x] M4. Интеграция с runtime: `TokenManager.onUnauthorized` -> `EventBus auth:unauthorized` -> `AuthProvider.signOut` (depends on M2 + Core infra `M3` EventBus)
+    - Done in: `satib/wrapper/AppWrapper.tsx`
+    - EventBus: `satib/core/events/EventBus.ts`, `satib/core/events/events.types.ts`
+  - [x] M5. Jest tests: single-flight refresh, 401->refresh->retry, refresh-fail->logout (depends on M2 + M3)
+    - Single-flight: `satib/core/auth/TokenManager.test.ts`
+    - 401 -> refresh -> retry: `satib/core/auth/authenticatedFetch.test.ts`
+    - refresh-fail -> logout: `satib/wrapper/authRuntime.integration.test.tsx`
 
-#### Files Involved
-
-**Created**:
-```
-src/features/[feature]/index.ts
-src/features/[feature]/connected.ts
-src/features/[feature]/screen.tsx
-src/features/[feature]/__tests__/screen.test.tsx
-src/store/slices/[slice].ts (new)
-```
-
-**Modified**:
-```
-src/navigation/stack.ts (added route)
-src/types/index.ts (added interfaces)
-```
-
-**Related Documentation**:
-- **RFC**: [`../rfc.md§1`](../rfc.md#section-1) (Problem Statement, Execution Plan)
-- **ADR**: [`../adr.md#State-Management`](../adr.md#decision-state-management) (Tech choice: Redux)
-- **R&D**: [`../rnd.md#Performance`](../rnd.md#research-performance) (Findings on rendering perf)
-
-#### Test Coverage
-
-**Unit Tests** (`src/features/.../screen.test.tsx`):
-```typescript
-✅ Renders with props
-✅ User tap/interaction handlers
-✅ Redux state selectors
-✅ Loading state UI
-✅ Error state UI
-✅ Edge cases
-```
-
-**Target Coverage**: 90% | **Current**: [pending]
-
-**Test Commands**:
-```bash
-npm test -- src/features/[feature]/__tests__/screen.test.tsx
-npm test -- --coverage src/features/[feature]/
-```
-
-#### Implementation Flow
-
-```
-User Action (E.g., Tap Button)
-  ↓
-Redux Action: dispatch(action())
-  ↓
-Async Thunk: API call to backend
-  ↓
-Loading State: UI shows spinner
-  ↓
-Success: dispatch(action.fulfilled())
-  ↓
-Redux State: data normalized in store
-  ↓
-Selector: useSelector(selectData)
-  ↓
-Component Re-render: Display data
-  ↓
-Output: User sees result
-```
-
-#### Code Example
-
-**Redux Slice** (`src/store/slices/[slice].ts`):
-```typescript
-export const fetchData = createAsyncThunk(
-  '[feature]/fetchData',
-  async (payload, { rejectWithValue }) => {
-    try {
-      const { data } = await api.get('/endpoint');
-      return data;
-    } catch (error) {
-      return rejectWithValue(error.response?.data?.message);
-    }
-  }
-);
-```
-
-**Connected Component** (`src/features/.../connected.ts`):
-```typescript
-import { useSelector, useDispatch } from 'react-redux';
-import { fetchData, selectData } from '../../store/slices/[slice]';
-
-export const Connected = () => {
-  const dispatch = useDispatch();
-  const data = useSelector(selectData);
-  
-  return (
-    <Screen 
-      data={data}
-      onAction={() => dispatch(fetchData())}
-    />
-  );
-};
-```
-
-**Table-Driven Tests** (`__tests__/screen.test.tsx`):
-```typescript
-describe('FeatureScreen', () => {
-  const testCases = [
-    { state: 'empty', data: null, expect: 'spinner' },
-    { state: 'filled', data: mockData, expect: 'content' },
-    { state: 'error', error: 'Failed', expect: 'error message' },
-  ];
-  
-  test.each(testCases)('renders $state state', ({ data, expect }) => {
-    render(<Screen data={data} />);
-    expect(screen.getByTestId('content')).toHaveTextContent(expect);
-  });
-});
-```
-
-#### Definition of Done
-- [ ] Code written following Triple-Split pattern
-- [ ] Tests passing with ≥90% coverage
-- [ ] Code reviewed (`reviewed-by: @username`)
-- [ ] RFC updated (if assumptions changed)
-- [ ] ADR finalized (no TBD choices)
-- [ ] Merged to main
-- [ ] Commit message: `feat(feature-name): [description]`
-
-**GitHub Issue Creation**:
-```bash
-gh issue create \
-  --title "[Feature Name]" \
-  --label "feat/[feature-name],L1,phase-3-result" \
-  --body-file - << 'EOF'
-**RFC**: rfc.md§1
-**Files Created**: src/features/...
-**Test Coverage**: 90%
-**Status**: Ready for implementation
-EOF
-```
-
----
-
-### TASK #2: [Feature Name 2]
-
-**Type**: `feature` | **Scope**: 1-2 hours | **Depends on**: TASK #1  
-**RFC Section**: RFC§2
-
-**[Same structure as TASK #1]**
-
----
-
-### TASK #3: [Feature Name 3]
-
-**Type**: `feature` | **Scope**: 1-2 hours | **Depends on**: None  
-**RFC Section**: RFC§3
-
-**[Same structure as TASK #1]**
+- [ ] Core infra: MMKV + EventBus + Logger + SyncStorage + Context routing [discovered-by: van]
+  - RFC: `memory-bank/rfc/rfc-core-infra-event-bus.md`
+  - [x] M1. `react-native-mmkv`: `SyncStorage` adapter + TTL JSON workflow (depends on none)
+    - Done in: `satib/core/storage/SyncStorage.ts`
+    - Tests: `satib/core/storage/SyncStorage.test.ts`
+  - [x] M2. `Logger`: redaction policy + `safeExecute` wrapper (try/catch) (depends on none)
+    - Done in: `satib/core/logger/Logger.ts`, `satib/core/logger/ConsoleLogger.ts`
+    - Tests: `satib/core/logger/Logger.test.ts`
+  - [x] M3. `EventBus`: typed emitter (emit/on/once + unsubscribe) (depends on none; optional: use Logger)
+    - Done in: `satib/core/events/EventBus.ts`, `satib/core/events/events.types.ts`
+  - [x] M4. `DataStore`: state-machine (reducer + subscribe/dispatch + hydrate/persist controller) (depends on Core infra `M3` + Sync storage `M1` + optional Logger `M2`)
+    - Done in: `satib/core/datastore/DataStore.ts`, `satib/core/datastore/reducer.ts`, `satib/core/datastore/actions.ts`, `satib/core/datastore/types.ts`
+    - Tests: `satib/core/datastore/DataStore.test.ts`
+  - [x] M5. `AppCoreProvider` + hooks: `useAppCore`, `useEventBusListener`, `useDataStoreSelector` (depends on `DataStore` M4 + EventBus M3)
+    - Done in: `satib/core/react/AppCoreProvider.tsx`
+  - [x] M6. React slice/provides: `famous` (Paymos <=150, searchQueries strings, pinnedPaymosIds) + persistence reducer->MMKV (depends on DataStore M4 + SyncStorage M1)
+    - Done in: `satib/core/datastore/actions.ts`, `satib/core/datastore/reducer.ts`, `satib/core/react/contexts/FamousContext.tsx`
+    - Tests: `satib/core/react/contexts/FamousContext.test.tsx`, `satib/core/datastore/DataStore.test.ts`
+  - [x] M7. `PushRouter` (stub) + интеграция реакторами EventBus -> DataStore dispatch (payload JSON-safe + `chatId`) (depends on EventBus M3 + DataStore M4 + Famous actions M6)
+    - Done in: `satib/core/push/PushRouter.ts`, `satib/core/react/AppCoreProvider.tsx`, `satib/core/events/events.types.ts`
+    - Tests: `satib/core/push/PushRouter.test.ts`, `satib/core/react/AppCoreProvider.reactors.test.tsx`
+  - [x] M8. `WebSocketManager` (MVP skeleton) + ws->EventBus->DataStore wiring (depends on EventBus M3 + DataStore M4)
+    - Done in: `satib/core/ws/WebSocketManager.ts`, `satib/core/react/AppCoreProvider.tsx`, `satib/core/events/events.types.ts`
+    - Tests: `satib/core/ws/WebSocketManager.test.ts`
 
 ---
 
 ## Backlog (Future Sprints)
 
-**Deferred Work** `[defer-to-sprint-2]`:
-- [ ] [Task Name] — `[discovered-by: build]`
-      - Description: Discovered during implementation
-      - Scope: 2-4 hours
-      - RFC Section: —
+- [ ] Bottom Tab Bar: бизнес-требования и UX-спека по Figma [discovered-by: van]
+  - Source: `VU2YpVZH2OsU3ehg9H7CJN` node `2102:75679`
+  - Требования: 4 таба + центральная CTA-кнопка “Разместить объявление”
+  - Состояния: default/active + индикатор (badge-dot) для “Чаты”
+  - A11y: роли/лейблы, selected-state, hitSlop ≥ 8, safe-area
+  - Навигация: повторный тап по активному табу (scroll-to-top / reset) — TBD
+  - Аналитика: события tap(tab_id), tap(create_listing), longPress(tab_id) — TBD
 
-**Won't Fix** `[wontfix: reason]`:
-- [ ] [Task Name] — Out of scope / unclear value
-      - Reason documented
-
----
-
-## Completed Tasks (Archive)
-
-✅ **[Completed Feature]** (Completed: 2026-03-18)
-- **Files**: `src/features/...`, `src/store/slices/...`
-- **Test Coverage**: 95%
-- **Commits**: `abc123def456`, `def456abc789`
-- **GitHub Issues**: Fixes #123
-- **Related Docs**: RFC§X, ADR-Decision, RND-Finding
-
----
-
-## Summary Statistics
-
-| Metric | Value |
-|--------|-------|
-| **Total Tasks** | X |
-| **In Progress** | X |
-| **Completed** | X |
-| **Avg Test Coverage** | X% |
-| **Files Created/Modified** | X |
-| **Git Commits** | X |
-| **GitHub Issues** | #123, #124, #125 |
-
----
-
-## Local Workflow (Primary) 
-
-**Status**: ✅ Active  
-**See**: [`LOCAL-WORKFLOW.md`](./LOCAL-WORKFLOW.md) for complete local guide
-
-### Workflow: RFC → Tasks (Local) → Implementation
-
-**PHASE 1-2**: Create specs locally
-```
-/van → /step1-4 → /generate_rfc → /sync_rfc → /plan
-
-Output: memory-bank/rfc.md, memory-bank/tasks.md
-```
-
-**PHASE 3**: Developer implements
-```
-Read: tasks.md (what to build, which files)
-Code: Create files per tasks paths  
-Test: 90%+ coverage
-Commit: git commit -m "feat(name): ..."
-```
-
-**PHASE 4**: Archive & learn
-```
-/reflect → reflection-*.md
-/archive → memory-bank/archive/  
-Done: Ready for next session
-```
-
-### Quick Workflow
-
-```bash
-# Session start: Restore context
-/ctx
-
-# Read requirements
-cat memory-bank/rfc.md
-cat memory-bank/tasks.md
-
-# Implement (per tasks.md files list)
-git checkout -b feature/auth-task
-echo "src/features/auth/..."  # Create per tasks
-
-# Commit with semantic message
-git commit -m "feat(auth): implement authentication"
-
-# Phase complete
-/reflect && /archive && /debrief
-```
-
----
-
-## GitHub Issues Integration (Optional/Future)
-
-**When to activate**: Team needs centralized tracking on GitHub.com
-
-**See**: [`github-issues-guide.md`](./github-issues-guide.md) for integration details
-
-For now, work locally in `tasks.md` and use git commits for tracking.
-
----
-
-## Process Notes
-
-**Backlog Tags**:
-- `[discovered-by: van]` — PHASE 1 intake
-- `[discovered-by: build]` — PHASE 3 implementation discovery
-- `[discovered-by: reflect]` — PHASE 4 learning
-- `[discovered-by: archive]` — Historical pattern
-
-**Task Scope Rule**: ≤ 2 hours; if larger, split into subtasks
-
-**Test Coverage Minimum**: 90% for feature code, 100% for utils
-
-**File Naming**:
-- Feature: Triple-Split pattern (`index.ts`, `connected.ts`, `screen.tsx`)
-- Tests: Co-located in `__tests__/` directory
-- Redux: `src/store/slices/[name].ts`
-
----
-
-## Related Documents
-
-- **Phase Result**: [`phase-result.md`](./phase-result.md) (outcome + flow + coverage summary)
-- **RFC**: [`rfc.md`](./rfc.md) (what to build)
-- **ADR**: [`adr.md`](./adr.md) (how to build)
-- **R&D**: [`rnd.md`](./rnd.md) (research findings)
-- **Progress**: [`progress.md`](./progress.md) (time tracking)
-- **Skills**: [`../.cursor/skills/carelink-4phase-workflow/`](../.cursor/skills/carelink-4phase-workflow/)
+- [x] Home: убрать cross-feature dependency `HomeContent -> NotFoundFooter` (scope: mobile, priority: high) [discovered-by: reflect, archive]
+- [ ] Home: добавить `.maestro/home_content_primary_flow.yaml` (scope: tests, priority: medium) [discovered-by: reflect, archive]
+- [x] MarketingContactsBlock: покрыть fixture/test сценарии 0/1/5 items (scope: tests, priority: medium) [discovered-by: reflect, archive]

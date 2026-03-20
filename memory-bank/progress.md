@@ -2,8 +2,37 @@
 
 **Session Date**: 2026-03-18  
 **Total Duration**: — minutes  
-**Feature**: —  
-**Status**: 🔴 Not Started / 🟡 In Progress / 🟢 Complete
+**Feature**: TokenManager + Core infra (EventBus/DataStore/MMKV/Famous/PushRouter/WebSocketManager)  
+**Status**: 🟢 Complete (implementation)
+
+## Debrief Update (2026-03-19)
+
+- Подготовлен `/reflect` по задаче `home-marketing-organisms`.
+- Созданы артефакты:
+  - `memory-bank/reflection/reflection-home-marketing-organisms-2026-03-19.md`
+  - `memory-bank/decisions/adr-20260319-home-marketing-import-boundary.md`
+  - `memory-bank/creative/rnd-home-marketing-organisms.md`
+- В `tasks.md` добавлены follow-up задачи по:
+  - удалению зависимости `HomeContent -> NotFoundFooter`,
+  - расширению integration/e2e покрытия (`HomeContent`, `.maestro`),
+  - до-покрытию `MarketingContactsBlock` тестами/фикстурами.
+
+## Archive Update (2026-03-19)
+
+- Задача `home-marketing-organisms` заархивирована:
+  - `memory-bank/archive/2026-03-19T1525-home-marketing-organisms/`
+- В архив добавлены snapshot-копии:
+  - RFC, Reflection, ADR, R&D
+  - `tasks/progress/activeContext/decisionLog` состояния на момент архивации
+- Незавершенные пункты выделены в backlog с приоритетами и тегами `[discovered-by: reflect, archive]`.
+
+## Reflect Update (2026-03-19)
+
+- Выполнен повторный `/reflect` по `home-marketing-organisms` после доработок.
+- В reflection синхронизированы:
+  - закрытие зависимости `HomeContent -> NotFoundFooter`,
+  - добавленное тестовое покрытие (`MarketingContactsBlock`, `LegalFooter`, `PrimaryCtaButton`, `NotFound/HowToOrder/Home/Favorites`),
+  - актуальные открытые пункты (`.maestro` и `flow-check`).
 
 ---
 
@@ -31,8 +60,8 @@
 ### PHASE 1: IDEA
 - ⏱️ **Time Spent**: 30 min (target: 30-60 min for L1)
 - **Status**: Started
-- **Completed**: `/van`, `/step1`
-- **Next**: Continue `/step2-4`, then `/generate_rfc`
+- **Completed**: `/van`, `/step1`, `/generate_rfc`
+- **Next**: Continue `/step2-4` (оставшиеся требования) и затем зафиксировать задачи в PHASE 2
 
 ### PHASE 2: PLAN
 - ⏱️ **Time Spent**: 0 min
@@ -41,16 +70,22 @@
 - **Next**: Waiting for PHASE 1 complete
 
 ### PHASE 3: RESULT
-- ⏱️ **Time Spent**: 0 min
-- **Status**: Not started
-- **Completed**: —
-- **Next**: Waiting for PHASE 2 complete
+- ⏱️ **Time Spent**: — minutes
+- **Status**: Started
+- **Completed**:
+  - SecureStore adapter + TokenManager + authenticatedFetch + runtime wiring + tests (Auth/Security M1–M5)
+  - Core infra: SyncStorage (MMKV) + Logger + EventBus + DataStore + AppCoreProvider + FamousContext + PushRouter + WebSocketManager (M1–M8)
+- **Build check**:
+  - `cd satib && pnpm type-check` ✅
+  - `cd satib && pnpm test` ✅ (warnings only)
+  - `cd satib && pnpm lint` ✅ (warnings only)
+- **Next**: PHASE 4 (DOCS) — reflection/archive/commit (по запросу)
 
 ### PHASE 4: DOCS
-- ⏱️ **Time Spent**: 0 min
-- **Status**: Not started
-- **Completed**: —
-- **Next**: Waiting for PHASE 3 complete
+- ⏱️ **Time Spent**: — minutes
+- **Status**: Started
+- **Completed**: `/reflect` (reflection-bottom-tab-bar-2026-03-18)
+- **Next**: `/archive` (snapshot) и затем git commit (если требуется)
 
 ---
 
@@ -72,8 +107,7 @@
 
 *New work found during implementation or planning:*
 
-- 🔍 Discovery 1: Description → Action: `[defer-to-sprint-X]` or `[include-in-phase-3]`
-- 🔍 Discovery 2: Description → Action: TBD
+- 🔍 Discovery: Typography system + fonts integration for Cosmos → **Action: implemented now**
 
 ---
 

@@ -1,7 +1,7 @@
 # Active Context
 
-**Current Session**: 2026-03-18  
-**Last Updated**: 2026-03-18 (HH:MM)  
+**Current Session**: 2026-03-19  
+**Last Updated**: 2026-03-19 (`/reflect` home-marketing-organisms sync)  
 **User**: developer-name
 
 ---
@@ -9,9 +9,17 @@
 ## Current Feature / Work Item
 
 **Feature Name**: —  
-**Status**: 🔴 Not Started / 🟡 In Progress / 🟢 Complete  
-**Complexity Level**: L1 / L2 / L3 / L4 (—)  
-**Phase**: IDEA / PLAN / RESULT / DOCS (—)
+**Status**: 🟡 Ready for next task intake  
+**Complexity Level**: —  
+**Phase**: IDEA
+
+### Recently Archived
+
+- `home-marketing-organisms`:
+  - Archive: `memory-bank/archive/2026-03-19T1525-home-marketing-organisms/`
+  - Reflection: `memory-bank/reflection/reflection-home-marketing-organisms-2026-03-19.md`
+  - RFC: `memory-bank/rfc/rfc-home-marketing-organisms.md`
+  - Post-reflect sync: test coverage and open items updated
 
 ---
 
@@ -22,17 +30,18 @@
 **Goals**: Gather requirements and create RFC, ADR, R&D if needed
 
 **Commands Completed**:
-- [ ] `/van` — Feature intake
-- [ ] `/step1` through `/step4` — Requirements gathering
-- [ ] `/generate_rfc` — RFC created
-- [ ] `/sync_rfc` — RFC persisted to `memory-bank/rfc.md`
-- [ ] `/generate_adr` — ADR created (if needed)
-- [ ] `/generate_rnd` — R&D created (if needed)
+- [x] `/van` — Feature intake
+- [x] `/step1_business` — Business requirements
+- [x] `/step2` through `/step4` — Requirements gathering
+- [x] `/generate_rfc` — RFC created/updated
+- [x] `/sync_rfc` — RFC persisted to `memory-bank/rfc.md`
+- [x] `/generate_adr` — ADR created (if needed)
+- [x] `/generate_rnd` — R&D created (if needed)
 
 **Exit Checklist** (Ready for PHASE 2?):
-- [ ] RFC file exists with Problem Statement + Execution Plan
-- [ ] ADR exists if RFC has TBD choices
-- [ ] R&D exists if high-risk items identified
+- [x] RFC file exists with Problem Statement + Execution Plan
+- [x] ADR exists if RFC has TBD choices
+- [x] R&D exists if high-risk items identified
 
 **Blockers**: —
 
@@ -43,14 +52,14 @@
 **Goals**: Derive microtasks from RFC Execution Plan
 
 **Commands Completed**:
-- [ ] `/plan` — Microtasks derived
-- [ ] `/plan-creative` — Explore 3+ architecture options (optional)
-- [ ] `/microtasks` — Acceptance criteria detailed
+- [x] `/plan` — Microtasks derived
+- [x] `/plan-creative` — Explore 3+ architecture options (optional)
+- [x] `/microtasks` — Acceptance criteria detailed
 
 **Exit Checklist** (Ready for PHASE 3?):
-- [ ] `tasks.md` populated with ordered microtasks
+- [x] `tasks.md` populated with ordered microtasks
 - [ ] Each task ≤ 2 hours in scope
-- [ ] Dependencies explicit
+- [x] Dependencies explicit
 
 **Blockers**: —
 
@@ -61,18 +70,18 @@
 **Goals**: Implement features with concurrent RFC/ADR/R&D updates
 
 **Commands Completed**:
-- [ ] `/build` — Pre-flight checks passed
-- [ ] `/testify` — Jest + RNTL tests written
-- [ ] *Manual implementation* — Code written
+- [x] `/build` — Pre-flight checks passed
+- [x] `/testify` — Jest + RNTL tests written
+- [x] *Manual implementation* — Code written
 - [ ] `/feature-structure` — Component tree documented
 
 **Concurrent Updates**:
-- [ ] RFC updated for implementation changes
+- [x] RFC updated for implementation changes
 - [ ] ADR finalized (no TBD choices)
 - [ ] R&D documented findings
 
 **Exit Checklist** (Ready for PHASE 4?):
-- [ ] All microtasks completed
+- [x] All microtasks completed
 - [ ] Test coverage meets criteria
 - [ ] RFC/ADR/R&D current and consistent
 
@@ -85,15 +94,15 @@
 **Goals**: Capture learnings and archive work
 
 **Commands Completed**:
-- [ ] `/reflect` — Learning file created
-- [ ] `/archive` — Snapshot stored
+- [x] `/reflect` — Learning file created
+- [x] `/archive` — Snapshot stored
 - [ ] `/commit-docs` — Git commits created
-- [ ] `/debrief` — Memory Bank synced
+- [x] `/debrief` — Memory Bank synced
 - [ ] `/change-cursor` — Cursor updates proposed (optional)
 
 **Exit Checklist** (Work complete?):
-- [ ] Reflection document exists (`reflection-<date>.md`)
-- [ ] Archive snapshot stored
+- [x] Reflection document exists (`reflection-<date>.md`)
+- [x] Archive snapshot stored
 - [ ] Git commits with semantic messages
 - [ ] Session marked complete
 
@@ -105,11 +114,11 @@
 
 | File | Phase | Status | Last Updated |
 |------|-------|--------|--------------|
-| `rfc.md` | IDEA | 🔴 Empty | — |
-| `adr.md` | IDEA | 🔴 Empty | — |
-| `rnd.md` | IDEA | 🔴 Empty | — |
-| `tasks.md` | PLAN | 🔴 Empty | — |
-| `reflection-*.md` | DOCS | — | — |
+| `rfc-bottom-tab-bar.md` | IDEA | ✅ Updated | 2026-03-18 |
+| `adr.md` | IDEA | 🟡 See `memory-bank/decisions/*` | 2026-03-18 |
+| `rnd.md` | IDEA | ✅ Updated | 2026-03-18 |
+| `tasks.md` | PLAN | 🟡 In Progress | 2026-03-18 |
+| `reflection-*.md` | DOCS | ✅ Created | 2026-03-18 |
 | `progress.md` | META | ✅ Exists | 2026-03-18 |
 
 ---
@@ -118,8 +127,30 @@
 
 *Work found outside initial RFC scope*
 
-- [ ] [Item] — `[discovered-by: build|reflect]` — Defer/Include?
-- [ ] [Item] — Scope: X hours
+- [x] Typography system + font integration (satib)
+  - **Scope**: UI infra (не из Bottom Tab Bar RFC)
+  - **Done**:
+    - `satib/hooks/useFontLoader.tsx`: регистрация `Inter*`, `InterDisplay*`, `SpaceMono` + safe SplashScreen в Cosmos
+    - `satib/App.cosmos.tsx`: загрузка шрифтов в Cosmos через `useFontLoader`
+    - `satib/components/Typography/*`: `Typography` + variants `title/h1/t/span`, `TypographyProbe`, multi-fixture для Cosmos
+    - `.cursor/rules/isolation_rules/Core/typography-component-usage.mdc`: правило “использовать Typography для текста”
+    - DOCS: reflection + archive
+      - `memory-bank/reflection/reflection-typography-system-2026-03-18.md`
+      - `memory-bank/archive/2026-03-18T2246-typography-system/`
+    - Tests/Refactor:
+      - `satib/components/Typography/Typography.test.tsx`
+      - `satib/components/ExternalLink.fixture.tsx` переведён на `Typography`
+
+- [x] HowToOrder component decomposition (satib)
+  - **Scope**: refactor/maintainability (без изменения UX flow)
+  - **Done**:
+    - `satib/screens/HowToOrder/components/HowToOrderContent.tsx`: стал composition-only
+    - `satib/screens/HowToOrder/components/HowToOrderHeader.tsx`
+    - `satib/screens/HowToOrder/components/HowToOrderStepSection.tsx`
+    - `satib/screens/HowToOrder/components/HowToOrderSupportCard.tsx`
+    - `satib/screens/HowToOrder/components/InfoNote.tsx`
+    - `satib/screens/HowToOrder/components/HowToOrder.data.ts`
+  - RFC: `memory-bank/rfc/rfc-how-to-order-component-decomposition.md`
 
 ---
 
@@ -130,6 +161,7 @@
 - **ADR/R&D Blocking**: Cannot run `/build` until ADR/R&D exist (if RFC requires them)
 - **Reflection Mandatory**: L2-4 complexity requires file-based `/reflect` output
 - **Context Restore**: Run `/ctx` at next session startup to reload context
+ - **Current RFC draft**: `memory-bank/rfc/rfc-token-management.md` + `memory-bank/rfc/rfc-core-infra-event-bus.md` (core TokenManager runtime + core infra)
 
 ---
 
