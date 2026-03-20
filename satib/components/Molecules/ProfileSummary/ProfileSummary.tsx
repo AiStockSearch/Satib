@@ -72,14 +72,12 @@ export const ProfileSummary = memo(function ProfileSummary({
         </View>
 
         <Typography variant='span' weight='medium' style={[styles.ratingText, { color: 'rgba(0,0,0,1)' }]}>
-          {rating.toFixed(1)} &nbsp;
+          {rating ? rating.toString() : '0.0'} &nbsp;
         </Typography>
         <Typography variant='span' weight='medium' style={[styles.ratingText, { color: 'rgba(0,0,0,0.45)' }]}>
-          {reviewsCount} отзывов
+          {reviewsCount}
         </Typography>
       </View>
-
-      {/* чтобы фон “не прыгал” при светлой/тёмной теме */}
       <View style={[{ backgroundColor: bg, height: 0 }]} />
     </View>
   );

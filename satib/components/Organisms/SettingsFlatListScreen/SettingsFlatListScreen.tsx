@@ -1,0 +1,95 @@
+import React, { ComponentType, JSXElementConstructor, memo, ReactElement, useMemo } from 'react';
+import { FlatList, FlatListProps, StyleSheet, View } from 'react-native';
+
+import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
+import { AppHeader } from '@/components/AppHeader';
+import { SettingsDescriptionText } from '@/components/Molecules/SettingsDescriptionText';
+import { s, vs } from '@/utils/scale';
+
+import type { SettingsFlatListScreenProps } from './SettingsFlatListScreen.types';
+
+export const SettingsFlatListScreen = memo(function SettingsFlatListScreen({
+  screenBg,
+  headerTitle,
+  onPressBack,
+
+  data,
+  keyExtractor,
+  renderItem,
+
+  bottomInset,
+
+  description,
+  descriptionVariant = 't',
+  descriptionWeight = 'light',
+  descriptionColor,
+
+  headerTopSpacerHeight,
+  separatorHeight,
+  footerSpacerHeight,
+
+  extraBottomPadding,
+  listHeaderComponent,
+}: SettingsFlatListScreenProps) {
+  const contentBottomPadding = useMemo(() => {
+    const paddingExtra = extraBottomPadding ?? vs(24);
+    return TAB_BAR_HEIGHT + paddingExtra + bottomInset;
+  }, [bottomInset, extraBottomPadding]);
+
+  const resolvedDescriptionColor =
+    typeof descriptionColor === 'string' ? descriptionColor : 'rgba(0,0,0,0.45)';
+
+  const defaultListHeader = useMemo(() => {
+    if (!description && !headerTopSpacerHeight) return undefined;
+
+    return (
+      <View>
+        {description ? (
+          <SettingsDescriptionText
+            text={description}
+            variant={descriptionVariant}
+            weight={descriptionWeight}
+            color={resolvedDescriptionColor}
+          />
+        ) : null}
+        {headerTopSpacerHeight ? <View style={{ height: headerTopSpacerHeight }} /> : null}
+      </View>
+    );
+  }, [description, descriptionVariant, descriptionWeight, headerTopSpacerHeight, resolvedDescriptionColor]);
+
+  const resolvedListHeaderComponent = listHeaderComponent ?? defaultListHeader;
+
+  return (
+    <View style={[styles.screen, { backgroundColor: screenBg }]}>
+      <AppHeader title={headerTitle} canGoBack onPressBack={onPressBack} />
+
+      <FlatList
+        data={data}
+        keyExtractor={(x) => keyExtractor(x)}
+        showsVerticalScrollIndicator={false}
+        renderItem={renderItem}
+        contentContainerStyle={[styles.content, { paddingBottom: contentBottomPadding }]}
+        ListHeaderComponent={resolvedListHeaderComponent as ComponentType<FlatListProps<any>> | ReactElement<unknown, string | JSXElementConstructor<any>> | null | undefined}
+        ItemSeparatorComponent={
+          separatorHeight
+            ? () => <View style={{ height: separatorHeight }} />
+            : undefined
+        }
+        ListFooterComponent={
+          footerSpacerHeight ? <View style={{ height: footerSpacerHeight }} /> : undefined
+        }
+      />
+    </View>
+  );
+});
+
+const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+  },
+  content: {
+    paddingHorizontal: s(16),
+    paddingTop: vs(16),
+  },
+});
+

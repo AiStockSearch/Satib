@@ -8,12 +8,11 @@ export type SettingsBlockModel = {
 
 export type SettingsScreenViewProps = {
   screenBg: string;
-  topInset: number;
   cardBorder: string;
   separatorColor: string;
   bottomInset: number;
   blocks: SettingsBlockModel[];
-  avatarUri: string | null;
-  onAvatarChange: (uri: string | null) => void;
+  headerTitle: string;
+  onPressBack: () => void;
 };
 

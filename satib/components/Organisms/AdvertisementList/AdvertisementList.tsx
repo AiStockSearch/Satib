@@ -1,0 +1,55 @@
+import React, { memo, useCallback } from 'react';
+import { FlatList, StyleSheet, View } from 'react-native';
+import type { ListRenderItemInfo } from 'react-native';
+
+import { vs } from '@/utils/scale';
+import { AdvertisementCard } from '@/components/Molecules/AdvertisementCard';
+
+import type { AdvertisementItemModel } from './AdvertisementList.models';
+import type { AdvertisementListProps } from './AdvertisementList.types';
+
+const SEPARATOR_HEIGHT = vs(12);
+const LIST_PADDING_BOTTOM = 60;
+
+export const AdvertisementList = memo(function AdvertisementList({
+  items,
+  onPressAdvertise,
+  onPressEdit,
+  onPressDelete,
+  onPressMore,
+}: AdvertisementListProps) {
+  const renderItem = useCallback(
+    ({ item }: ListRenderItemInfo<AdvertisementItemModel>) => (
+      <AdvertisementCard
+        item={item}
+        onPressAdvertise={onPressAdvertise}
+        onPressEdit={onPressEdit}
+        onPressDelete={onPressDelete}
+        onPressMore={onPressMore}
+      />
+    ),
+    [onPressAdvertise, onPressDelete, onPressEdit, onPressMore]
+  );
+
+  return (
+    <FlatList
+      testID='advertisement-list'
+      data={items}
+      keyExtractor={(x) => x.id}
+      renderItem={renderItem}
+      contentContainerStyle={styles.listContent}
+      ItemSeparatorComponent={() => <View style={styles.separator} />}
+    />
+  );
+});
+
+const styles = StyleSheet.create({
+  listContent: {
+    paddingHorizontal: 16,
+    paddingBottom: LIST_PADDING_BOTTOM,
+  },
+  separator: {
+    height: SEPARATOR_HEIGHT,
+  },
+});
+

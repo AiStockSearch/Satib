@@ -29,13 +29,13 @@ export const SettingsActionRow = memo(function SettingsActionRow({
         style={({ pressed }) => [styles.row, pressed ? { opacity: 0.82 } : null]}
         testID={`settings-row-${row.id}`}
       >
-        <View style={styles.left}>
-          {row.leftIcon ? (
+        {row.leftIcon ? (
+          <View style={styles.left}>
             <SymbolView name={toIcon(row.leftIcon)} size={s(18)} tintColor={iconColor} />
-          ) : (
-            <View style={styles.leftPlaceholder} />
-          )}
-        </View>
+          </View>
+        ) : (
+          <View />
+        )}
 
         <View style={styles.center}>
           <Typography variant='span' weight='light' style={styles.label} numberOfLines={1}>

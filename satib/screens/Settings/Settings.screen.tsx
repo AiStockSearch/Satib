@@ -1,83 +1,47 @@
-import React, { memo } from 'react';
-import { FlatList, StyleSheet, View } from 'react-native';
+import React, { memo, useCallback } from 'react';
+import type { ListRenderItemInfo } from 'react-native';
 
-import { AvatarUpload } from '@/components/Molecules/AvatarUpload';
-import { ProfileSummary } from '@/components/Molecules/ProfileSummary';
 import { SettingsActionBlock } from '@/components/Organisms/SettingsActionBlock';
-import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
-import { s, vs } from '@/utils/scale';
+import { SettingsFlatListScreen } from '@/components/Organisms/SettingsFlatListScreen';
+import { vs } from '@/utils/scale';
 
-import type { SettingsScreenViewProps } from './Settings.types';
+import type { SettingsBlockModel, SettingsScreenViewProps } from './Settings.types';
 
 export const SettingsScreenView = memo(function SettingsScreenView({
   screenBg,
-  topInset,
   cardBorder,
   separatorColor,
   bottomInset,
   blocks,
-  avatarUri,
-  onAvatarChange,
+  headerTitle,
+  onPressBack,
 }: SettingsScreenViewProps) {
-  return (
-    <View style={[styles.screen, { backgroundColor: screenBg }]}>
-      <FlatList
-        data={blocks}
-        keyExtractor={(x) => x.id}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={[
-          styles.content,
-          { paddingBottom: TAB_BAR_HEIGHT + vs(24) + bottomInset, paddingTop: topInset },
-        ]}
-        ListHeaderComponent={
-          <View style={styles.profileHeader}>
-            <AvatarUpload
-              size={s(64)}
-              initialUri={avatarUri}
-              onUriChange={onAvatarChange}
-              testID='settings-avatar'
-            />
-            <View style={styles.profileMeta}>
-              <ProfileSummary name='Виктор Андреев' rating={4.9} reviewsCount={75} />
-            </View>
-          </View>
-        }
-        ItemSeparatorComponent={() => <View style={{ height: vs(12) }} />}
-        renderItem={({ item }) => (
-          <SettingsActionBlock
-            id={item.id}
-            rows={item.rows}
-            backgroundColor={item.backgroundColor}
-            borderColor={cardBorder}
-            separatorColor={separatorColor}
-            testID={`settings-block-${item.id}`}
-          />
-        )}
-        ListFooterComponent={<View style={{ height: vs(12) }} />}
+  const renderItem = useCallback(
+    ({ item }: ListRenderItemInfo<SettingsBlockModel>) => (
+      <SettingsActionBlock
+        id={item.id}
+        rows={item.rows}
+        backgroundColor={item.backgroundColor}
+        borderColor={cardBorder}
+        separatorColor={separatorColor}
+        testID={`settings-block-${item.id}`}
       />
-    </View>
+    ),
+    [cardBorder, separatorColor]
   );
-});
 
-const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-  },
-  content: {
-    paddingHorizontal: s(16),
-    paddingTop: vs(16),
-    flexGrow: 1,
-  },
-  profileHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: s(12),
-    paddingBottom: vs(28),
-    paddingTop: vs(32),
-  },
-  profileMeta: {
-    justifyContent:'center',
-    flex:1
-  },
+  return (
+    <SettingsFlatListScreen
+      screenBg={screenBg}
+      headerTitle={headerTitle}
+      onPressBack={onPressBack}
+      data={blocks}
+      keyExtractor={(x) => x.id}
+      renderItem={renderItem}
+      bottomInset={bottomInset}
+      separatorHeight={vs(12)}
+      footerSpacerHeight={vs(12)}
+    />
+  );
 });
 

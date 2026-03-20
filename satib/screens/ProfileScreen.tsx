@@ -1,10 +1,9 @@
 import React from 'react';
 
-import { SettingsScreen } from '@/screens/Settings';
+import { ProfileScreen as ProfileScreenConnected } from '@/screens/Profile';
 
-// В текущей реализации маршрут `Profile` отображает экран настроек.
 export function ProfileScreen() {
-  return <SettingsScreen />;
+  return <ProfileScreenConnected />;
 }
 
 export default ProfileScreen;

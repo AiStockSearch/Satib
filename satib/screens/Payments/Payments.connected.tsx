@@ -1,0 +1,106 @@
+import React, { memo, useCallback, useMemo } from 'react';
+import { useNavigation } from '@react-navigation/native';
+
+import { t } from '@lingui/macro';
+import { useLingui } from '@lingui/react';
+
+import { useColorScheme } from '@/components/useColorScheme';
+
+import { PaymentsView } from './Payments.screen';
+import type { PaymentItemModel, PaymentsViewProps } from './Payments.types';
+
+const paymentsMock: PaymentItemModel[] = [
+  {
+    id: '1',
+    title: '7 дней продвижения/\nвыделение цветом/Reels',
+    amountText: '-2 100 сум',
+    amountColor: '#B46B78',
+    balanceText: '210,56 сум',
+    detailsTitle: 'Ноутбук Apple MacBook Air 13 Spa...',
+    detailsTitleColor: '#76A4C8',
+    validUntilText: 'Действует до 23:59 25.04.2025',
+    orderNumberText: '№ 120122246',
+    dateText: '18.04.2025',
+  },
+  {
+    id: '2',
+    title: 'Пополнение счёта',
+    amountText: '2 100 сум',
+    amountColor: '#90CDA8',
+    balanceText: '2 210,56 сум',
+    orderNumberText: '№ 120122246',
+    dateText: '18.04.2025',
+  },
+  {
+    id: '3',
+    title: '7 дней продвижения/\nвыделение цветом/Reels',
+    amountText: '-2 100 сум',
+    amountColor: '#B46B78',
+    balanceText: '210,56 сум',
+    detailsTitle: 'Ноутбук Apple MacBook Air 13 Spa...',
+    detailsTitleColor: '#76A4C8',
+    validUntilText: 'Действует до 23:59 25.04.2025',
+    orderNumberText: '№ 120122246',
+    dateText: '18.04.2025',
+  },
+  {
+    id: '4',
+    title: 'Пополнение счёта',
+    amountText: '2 100 сум',
+    amountColor: '#90CDA8',
+    balanceText: '2 210,56 сум',
+    orderNumberText: '№ 120122246',
+    dateText: '18.04.2025',
+  },
+  {
+    id: '5',
+    title: '7 дней продвижения/\nвыделение цветом/Reels',
+    amountText: '-2 100 сум',
+    amountColor: '#B46B78',
+    balanceText: '210,56 сум',
+    detailsTitle: 'Ноутбук Apple MacBook Air 13 Spa...',
+    detailsTitleColor: '#76A4C8',
+    validUntilText: 'Действует до 23:59 25.04.2025',
+    orderNumberText: '№ 120122246',
+    dateText: '18.04.2025',
+  },
+  {
+    id: '6',
+    title: 'Пополнение счёта',
+    amountText: '2 100 сум',
+    amountColor: '#90CDA8',
+    balanceText: '2 210,56 сум',
+    orderNumberText: '№ 120122246',
+    dateText: '18.04.2025',
+  },
+];
+
+export const PaymentsScreen = memo(function PaymentsScreen() {
+  const { i18n } = useLingui();
+  const scheme = useColorScheme();
+  const navigation = useNavigation();
+
+  const onPressBack = useCallback(() => {
+    if (navigation.canGoBack()) {
+      navigation.goBack();
+      return;
+    }
+    navigation.navigate('Profile' as never);
+  }, [navigation]);
+
+  const viewProps = useMemo<PaymentsViewProps>(
+    () => ({
+      screenBg: scheme === 'dark' ? 'rgba(255,255,255,0.03)' : '#F3F4F6',
+      headerTitle: i18n._(t`Платежи`),
+      filterLabel: i18n._(t`Сортировать по`),
+      items: paymentsMock,
+      onPressBack,
+      onPressFilter: () => undefined,
+      onPressSearch: () => undefined,
+    }),
+    [i18n, onPressBack, scheme]
+  );
+
+  return <PaymentsView {...viewProps} />;
+});
+

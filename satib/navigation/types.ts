@@ -13,15 +13,24 @@ export type AuthStackParamList = {
 export type AppStackParamList = {
   Home: undefined;
   Profile:undefined;
+  Settings: undefined;
   About: undefined;
   Favorites: undefined;
   Chats: undefined;
+  ChatDialog: { chatId: string; title: string };
   OurCompany: undefined;
   Contacts: undefined;
   Policy: undefined;
+  EditContacts: undefined;
+  EditEmail: undefined;
+  RequisitesSettings: undefined;
+  DeleteAccount: undefined;
   CreateListing: undefined;
   Details: { itemId: string; title?: string };
   Notifications: undefined;
+  Advertisement: undefined;
+  Reviews: undefined;
+  Payments: undefined;
   NotFound: undefined;
   HowToOrder: undefined;
 };

@@ -1,0 +1,36 @@
+/* eslint-disable lingui/no-unlocalized-strings */
+import React from 'react';
+import { Text } from 'react-native';
+
+import { SettingsFlatListScreen } from './SettingsFlatListScreen';
+
+const data = [{ id: '1', title: 'One' }, { id: '2', title: 'Two' }];
+
+export default {
+  Default: () => (
+    <SettingsFlatListScreen
+      screenBg='#fff'
+      headerTitle='Настройки'
+      onPressBack={() => undefined}
+      data={data}
+      keyExtractor={(item) => item.id}
+      renderItem={({ item }) => <Text testID={`item-${item.id}`}>{item.title}</Text>}
+      bottomInset={0}
+      description='Описание экрана'
+      separatorHeight={8}
+      footerSpacerHeight={16}
+    />
+  ),
+  WithCustomHeader: () => (
+    <SettingsFlatListScreen
+      screenBg='#fff'
+      headerTitle='Настройки'
+      onPressBack={() => undefined}
+      data={data}
+      keyExtractor={(item) => item.id}
+      renderItem={({ item }) => <Text testID={`item-${item.id}`}>{item.title}</Text>}
+      bottomInset={10}
+      listHeaderComponent={<Text testID='custom-header'>Custom Header</Text>}
+    />
+  ),
+};

@@ -83,5 +83,25 @@ describe('SettingsActionBlock', () => {
 
     expect(mockSettingsActionRow).toHaveBeenCalledTimes(0);
   });
+
+  it('supports custom testID and summary accessibility role', () => {
+    mockUseColorScheme.mockReturnValue('light');
+
+    const rows: SettingsActionRowModel[] = [{ id: 'single', label: 'Single', onPress: jest.fn() }];
+    const { getByTestId } = render(
+      <SettingsActionBlock
+        id='blk-custom'
+        testID='custom-settings-block'
+        rows={rows}
+        backgroundColor='#fff'
+        borderColor='#000'
+        separatorColor='rgba(0,0,0,0.08)'
+      />
+    );
+
+    const node = getByTestId('custom-settings-block');
+    expect(node).toBeTruthy();
+    expect(node.props.accessibilityRole).toBe('summary');
+  });
 });
 
