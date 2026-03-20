@@ -41,6 +41,7 @@ describe('About.connected', () => {
       'Details',
       expect.objectContaining({ itemId: 'home-about' })
     );
+    expect(mockNavigate).toHaveBeenNthCalledWith(2, 'Contacts');
   });
 
   it('opens platform links for contact rows', () => {

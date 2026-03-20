@@ -22,10 +22,7 @@ export function AboutScreen({ navigation }: Props) {
   }, [i18n, navigation]);
 
   const onPressContactCta = useCallback(() => {
-    navigation.navigate('Details', {
-      itemId: 'home-contacts',
-      title: i18n._(t`Контакты`),
-    });
+    navigation.navigate('Contacts');
   }, [i18n, navigation]);
 
   const onPressAppStore = useCallback(() => {

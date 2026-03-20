@@ -12,6 +12,7 @@ import { HomeScreen } from '@/screens/Home/Home.connected';
 import type { AppStackParamList } from './types';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { ProfileScreen } from '@/screens/ProfileScreen';
+import { ContactsScreen } from '@/screens/Contacts/Contacts.connected';
 
 const options = { headerShown: false };
 
@@ -26,6 +27,7 @@ export function AppNavigator() {
       <Stack.Screen name={APP_ROUTER.Chats} component={ChatsScreen} options={options} />
       <Stack.Screen name={APP_ROUTER.Profile} component={ProfileScreen} options={options} />
       <Stack.Screen name={APP_ROUTER.OurCompany} component={OurCompanyScreen} options={options} />
+      <Stack.Screen name={APP_ROUTER.Contacts} component={ContactsScreen} options={options} />
       <Stack.Screen
         name={APP_ROUTER.CreateListing}
         component={CreateListingScreen}
