@@ -1,20 +1,23 @@
 import React from 'react';
 import { Trans } from '@lingui/react/macro';
 import { Alert, StyleSheet, View } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ComponentPressableSocialIcon } from '@/components/ExternalLink';
 import { Typography } from '@/components/Typography';
+import { APP_ROUTER } from '@/constants/ROUTER';
 import { NOT_FOUND_FOOTER_LINKS } from '@/constants/NotFoundFooterLinks';
 import { s, vs } from '@/utils/scale';
 
 export function LegalFooter() {
+  const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const telegramItem = NOT_FOUND_FOOTER_LINKS.find((x) => x.key === 'telegram');
   const instagramItem = NOT_FOUND_FOOTER_LINKS.find((x) => x.key === 'instagram');
 
   const onPressPrivacyPolicy = () => {
-    Alert.alert('Политика конфиденциальности');
+    navigation.navigate(APP_ROUTER.Policy as never);
   };
   const onPressUserAgreement = () => {
     Alert.alert('Пользовательского соглашения');

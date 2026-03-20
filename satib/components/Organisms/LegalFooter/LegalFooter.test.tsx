@@ -5,6 +5,13 @@ import { fireEvent, render } from '@testing-library/react-native';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { LegalFooter } from './LegalFooter';
 
+const mockNavigate = jest.fn();
+jest.mock('@react-navigation/native', () => ({
+  useNavigation: () => ({
+    navigate: mockNavigate,
+  }),
+}));
+
 jest.mock('react-native-safe-area-context', () => {
   const actual = jest.requireActual('react-native-safe-area-context');
   return {
@@ -45,6 +52,7 @@ describe('LegalFooter', () => {
     fireEvent.press(getByText('Политики конфиденциальности.'));
     fireEvent.press(getByText('условия публичной оферты.'));
 
-    expect(Alert.alert).toHaveBeenCalledTimes(3);
+    expect(mockNavigate).toHaveBeenCalledWith('Policy');
+    expect(Alert.alert).toHaveBeenCalledTimes(2);
   });
 });

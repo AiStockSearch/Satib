@@ -7,6 +7,7 @@ export const APP_ROUTER = {
   Chats: 'Chats',
   OurCompany: 'OurCompany',
   Contacts: 'Contacts',
+  Policy: 'Policy',
   Profile: 'Profile',
   CreateListing: 'CreateListing',
   Details: 'Details',

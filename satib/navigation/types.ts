@@ -18,6 +18,7 @@ export type AppStackParamList = {
   Chats: undefined;
   OurCompany: undefined;
   Contacts: undefined;
+  Policy: undefined;
   CreateListing: undefined;
   Details: { itemId: string; title?: string };
   Notifications: undefined;
