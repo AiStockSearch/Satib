@@ -12,8 +12,10 @@ import type { SavedSearchVM } from '../Favorites.types';
 
 export const SavedSearchCard = memo(function SavedSearchCard({
   item,
+  onRemove,
 }: {
   item: SavedSearchVM;
+  onRemove: (query: string) => void;
 }) {
   const scheme = useColorScheme();
   const text = Colors[scheme].text;
@@ -35,7 +37,12 @@ export const SavedSearchCard = memo(function SavedSearchCard({
             {item.query}
           </Typography>
         </View>
-        <Pressable accessibilityRole='button' hitSlop={ms(8)}>
+        <Pressable
+          accessibilityRole='button'
+          hitSlop={ms(8)}
+          onPress={() => onRemove(item.sourceQuery)}
+          testID={`saved-search-remove-${item.id}`}
+        >
           <SymbolView
             name={{ ios: 'xmark', android: 'close', web: 'close' }}
             size={s(16)}

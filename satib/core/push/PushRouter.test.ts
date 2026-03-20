@@ -1,0 +1,51 @@
+import { EventBus } from '@/core/events/EventBus';
+import { PushRouter } from './PushRouter';
+
+describe('PushRouter (MVP)', () => {
+  it('routes chat_message to chat:message_received', () => {
+    const eventBus = new EventBus();
+    const router = new PushRouter({ eventBus });
+
+    const handler = jest.fn();
+    eventBus.on('chat:message_received', handler);
+
+    router.route({
+      type: 'chat_message',
+      chatId: 'c1',
+      eventId: 'e1',
+      createdAt: '2026-03-18T00:00:00.000Z',
+      payload: { messageId: 'm1' },
+    });
+
+    expect(handler).toHaveBeenCalledWith({
+      chatId: 'c1',
+      messageId: 'm1',
+      createdAt: '2026-03-18T00:00:00.000Z',
+    });
+  });
+
+  it('routes notification to notifications:invalidate', () => {
+    const eventBus = new EventBus();
+    const router = new PushRouter({ eventBus });
+
+    const handler = jest.fn();
+    eventBus.on('notifications:invalidate', handler);
+
+    router.route({ type: 'notification', chatId: 'c-any' });
+
+    expect(handler).toHaveBeenCalledWith(undefined);
+  });
+
+  it('routes unknown type to settings:invalidate', () => {
+    const eventBus = new EventBus();
+    const router = new PushRouter({ eventBus });
+
+    const handler = jest.fn();
+    eventBus.on('settings:invalidate', handler);
+
+    router.route({ type: 'weird', chatId: 'c-any' });
+
+    expect(handler).toHaveBeenCalledWith(undefined);
+  });
+});
+

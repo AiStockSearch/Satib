@@ -1,20 +1,155 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { useLingui } from '@lingui/react';
 import { t } from '@lingui/macro';
+import { useFamous } from '@/core/react/contexts/FamousContext';
+import type { FamousSearchQuery, PaymosItem } from '@/core/datastore/types';
 
 import { FavoritesView } from './Favorites.screen';
 import type { FavoriteCardVM, FavoritesTabKey, FavoritesViewModel, SavedSearchVM } from './Favorites.types';
 
+const DEFAULT_IMAGE = 'https://picsum.photos/seed/satib-favorites-default/600/600';
+
+function readString(source: Record<string, unknown>, keys: string[], fallback = ''): string {
+  for (const key of keys) {
+    const value = source[key];
+    if (typeof value === 'string' && value.trim()) return value.trim();
+  }
+  return fallback;
+}
+
+function readNumber(source: Record<string, unknown>, keys: string[]): number | null {
+  for (const key of keys) {
+    const value = source[key];
+    if (typeof value === 'number' && Number.isFinite(value)) return value;
+    if (typeof value === 'string') {
+      const parsed = Number(value.replace(',', '.'));
+      if (Number.isFinite(parsed)) return parsed;
+    }
+  }
+  return null;
+}
+
+function formatPrice(price: number | null, currency: string | null): string {
+  if (price === null) return '—';
+  const resolvedCurrency = currency?.trim() || 'UZS';
+  return `${new Intl.NumberFormat('ru-RU').format(price)} ${resolvedCurrency}`;
+}
+
+function toRecord(value: unknown): Record<string, unknown> {
+  if (typeof value === 'object' && value !== null) return value as Record<string, unknown>;
+  return {};
+}
+
+function mapPaymosToFavorite(item: PaymosItem, isLiked: boolean): FavoriteCardVM {
+  const record = item as Record<string, unknown>;
+  const meta = toRecord(record.meta);
+
+  const price = readNumber(meta, ['price', 'priceValue', 'amount']) ?? readNumber(record, ['price']);
+  const currency = readString(meta, ['currency', 'currencyCode'], '').toLowerCase() === 'uzs'
+    ? 'сум'
+    : readString(meta, ['currency', 'currencyCode'], '');
+  const imageUri = readString(meta, ['image', 'imageUri', 'thumbnail', 'photo'], '');
+  const titleFromLabel = typeof record.label === 'string' ? record.label.trim() : '';
+
+  return {
+    id: String(item.id),
+    imageUri: imageUri || readString(record, ['imageUri', 'image', 'photo', 'thumbnail', 'cover'], DEFAULT_IMAGE),
+    priceText: readString(meta, ['priceText'], '') || formatPrice(price, currency || null),
+    title: titleFromLabel || readString(record, ['title', 'name'], 'Объявление'),
+    subtitle:
+      readString(meta, ['location', 'city', 'district'], '') ||
+      readString(record, ['subtitle', 'location', 'city'], ''),
+    isLiked,
+  };
+}
+
+type ParsedSavedSearch = {
+  sourceQuery: string;
+  query: string;
+  categoryPath: string;
+  sortLabel: string;
+  emailEnabled: boolean;
+};
+
+function parseSavedSearch(rawQuery: string): ParsedSavedSearch {
+  const sourceQuery = rawQuery;
+  const fallback: ParsedSavedSearch = {
+    sourceQuery,
+    query: rawQuery,
+    categoryPath: 'Долгосрочная аренда квартир / Квартиры / Недвижимость',
+    sortLabel: 'Сначала дешевле',
+    emailEnabled: true,
+  };
+
+  const trimmed = rawQuery.trim();
+  if (!trimmed.startsWith('{')) return fallback;
+
+  try {
+    const parsed = JSON.parse(trimmed) as Record<string, unknown>;
+    return {
+      sourceQuery,
+      query: readString(parsed, ['query', 'q', 'title'], fallback.query),
+      categoryPath: readString(parsed, ['categoryPath', 'category'], fallback.categoryPath),
+      sortLabel: readString(parsed, ['sortLabel', 'sortBy', 'sort'], fallback.sortLabel),
+      emailEnabled: typeof parsed.emailEnabled === 'boolean' ? parsed.emailEnabled : fallback.emailEnabled,
+    };
+  } catch {
+    return fallback;
+  }
+}
+
+function searchQueryKey(query: FamousSearchQuery): string {
+  return typeof query === 'string' ? query.trim() : JSON.stringify(query);
+}
+
 export function FavoritesScreen() {
   const { i18n } = useLingui();
+  const { state, actions } = useFamous();
   const [activeTab, setActiveTab] = useState<FavoritesTabKey>('favorites');
 
   const onSelectTab = useCallback((key: FavoritesTabKey) => setActiveTab(key), []);
-  const onToggleLike = useCallback((_id: string) => {}, []);
+  const onToggleLike = useCallback((id: string) => {
+    actions.togglePinnedPaymosId(id);
+  }, [actions]);
 
-  // Сейчас делаем empty-state под макеты; позже заменим на реальные данные.
-  const favorites = useMemo<FavoriteCardVM[]>(() => [], []);
-  const savedSearches = useMemo<SavedSearchVM[]>(() => [], []);
+  const onRemoveSavedSearch = useCallback((queryKey: string) => {
+    const found = state.searchQueries.find((query) => searchQueryKey(query) === queryKey);
+    if (!found) return;
+    actions.removeSearchQuery(found);
+  }, [actions, state.searchQueries]);
+
+  const onClearSavedSearches = useCallback(() => {
+    actions.clearSearchQueries();
+  }, [actions]);
+
+  const favorites = useMemo<FavoriteCardVM[]>(() => {
+    const pinned = new Set(state.pinnedPaymosIds);
+    return state.paymos
+      .filter((item) => pinned.has(item.id))
+      .map((item) => mapPaymosToFavorite(item, true));
+  }, [state.paymos, state.pinnedPaymosIds]);
+
+  const savedSearches = useMemo<SavedSearchVM[]>(
+    () =>
+      state.searchQueries.map((rawQuery, index) => {
+        const rawQueryString = typeof rawQuery === 'string' ? rawQuery : JSON.stringify(rawQuery);
+        const parsed = parseSavedSearch(rawQueryString);
+        return {
+          id: `${rawQueryString}-${index}`,
+          sourceQuery: searchQueryKey(rawQuery),
+          query: parsed.query,
+          categoryLabel: i18n._(t`Категория:`),
+          categoryPath: parsed.categoryPath,
+          sortByLabel: i18n._(t`Сортировать по`),
+          sortLabel: parsed.sortLabel,
+          resultBadgeText: i18n._(t`Новые объявления не найдены`),
+          resultBadgeTone: 'muted',
+          emailNotifyLabel: i18n._(t`Сообщать о новых объявлениях по email`),
+          emailEnabled: parsed.emailEnabled,
+        };
+      }),
+    [i18n, state.searchQueries]
+  );
 
   const vm = useMemo<FavoritesViewModel>(() => {
     const tabs = [
@@ -40,6 +175,14 @@ export function FavoritesScreen() {
     };
   }, [activeTab, favorites, i18n, savedSearches]);
 
-  return <FavoritesView vm={vm} onSelectTab={onSelectTab} onToggleLike={onToggleLike} />;
+  return (
+    <FavoritesView
+      vm={vm}
+      onSelectTab={onSelectTab}
+      onToggleLike={onToggleLike}
+      onRemoveSavedSearch={onRemoveSavedSearch}
+      onClearSavedSearches={onClearSavedSearches}
+    />
+  );
 }
 

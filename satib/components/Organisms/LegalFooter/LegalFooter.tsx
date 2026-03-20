@@ -1,21 +1,31 @@
 import React from 'react';
 import { Trans } from '@lingui/react/macro';
-import { StyleSheet, View } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ComponentPressableSocialIcon } from '@/components/ExternalLink';
 import { Typography } from '@/components/Typography';
 import { NOT_FOUND_FOOTER_LINKS } from '@/constants/NotFoundFooterLinks';
-import { ms, s, vs } from '@/utils/scale';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { s, vs } from '@/utils/scale';
 
-export function NotFoundFooter() {
-  const insets=useSafeAreaInsets();
+export function LegalFooter() {
+  const insets = useSafeAreaInsets();
   const telegramItem = NOT_FOUND_FOOTER_LINKS.find((x) => x.key === 'telegram');
   const instagramItem = NOT_FOUND_FOOTER_LINKS.find((x) => x.key === 'instagram');
 
+  const onPressPrivacyPolicy = () => {
+    Alert.alert('Политика конфиденциальности');
+  };
+  const onPressUserAgreement = () => {
+    Alert.alert('Пользовательского соглашения');
+  };
+  const onPressPublicOffer = () => {
+    Alert.alert('Условия публичной оферты');
+  }; 
+
   return (
     <View style={styles.footer}>
-      <View style={styles.footerTextBlock}>
+      <View>
         <Typography variant='caption' weight='regular' family='inter' style={styles.footerText}>
           <Trans>Satib — онлайн-платформа объявлений.</Trans>
         </Typography>
@@ -30,21 +40,11 @@ export function NotFoundFooter() {
           style={[styles.footerText, styles.footerTextParagraph]}
         >
           <Trans>Используя сервис Satib, вы принимаете условия </Trans>
-          <Typography
-            variant='caption'
-            weight='regular'
-            family='inter'
-            style={styles.footerLink}
-          >
+          <Typography onPress={onPressUserAgreement} variant='caption' weight='regular' family='inter' style={styles.footerLink}>
             <Trans>Пользовательского соглашения</Trans>
           </Typography>
           <Trans> и </Trans>
-          <Typography
-            variant='caption'
-            weight='regular'
-            family='inter'
-            style={styles.footerLink}
-          >
+          <Typography onPress={onPressPrivacyPolicy} variant='caption' weight='regular' family='inter' style={styles.footerLink}>
             <Trans>Политики конфиденциальности.</Trans>
           </Typography>
         </Typography>
@@ -53,12 +53,7 @@ export function NotFoundFooter() {
           <Trans>
             Размещая объявления и оплачивая услуги на платформе Satib, пользователь принимает{' '}
           </Trans>
-          <Typography
-            variant='caption'
-            weight='regular'
-            family='inter'
-            style={styles.footerLink}
-          >
+          <Typography onPress={onPressPublicOffer} variant='caption' weight='regular' family='inter' style={styles.footerLink}>
             <Trans>условия публичной оферты.</Trans>
           </Typography>
         </Typography>
@@ -69,11 +64,24 @@ export function NotFoundFooter() {
       </View>
 
       <View style={styles.socialRow}>
-        {telegramItem && telegramItem.href && <ComponentPressableSocialIcon href={telegramItem.href} icon={telegramItem.icon} overlayIcon={telegramItem.overlayIcon} testID={telegramItem.testID} />}
-        {instagramItem && instagramItem.href && <ComponentPressableSocialIcon href={instagramItem.href} icon={instagramItem.icon} overlayIcon={instagramItem.overlayIcon} testID={instagramItem.testID} />}
-
+        {telegramItem && telegramItem.href && (
+          <ComponentPressableSocialIcon
+            href={telegramItem.href}
+            icon={telegramItem.icon}
+            overlayIcon={telegramItem.overlayIcon}
+            testID={telegramItem.testID}
+          />
+        )}
+        {instagramItem && instagramItem.href && (
+          <ComponentPressableSocialIcon
+            href={instagramItem.href}
+            icon={instagramItem.icon}
+            overlayIcon={instagramItem.overlayIcon}
+            testID={instagramItem.testID}
+          />
+        )}
       </View>
-      <View style={{height:insets.bottom+vs(30)}} />
+      <View style={{ height: insets.bottom + vs(30) }} />
     </View>
   );
 }
@@ -86,12 +94,9 @@ const styles = StyleSheet.create({
     paddingBottom: vs(28),
     position: 'relative',
   },
-  footerTextBlock: {
-    paddingRight: s(92),
-  },
   footerText: {
     color: '#969da3',
-    lineHeight: vs(20),
+    lineHeight: vs(16),
   },
   footerTextParagraph: {
     marginTop: vs(10),
@@ -107,32 +112,4 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: s(12),
   },
-  socialIconCircle: {
-    width: s(44),
-    height: s(44),
-    borderRadius: ms(16),
-    overflow: 'hidden',
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  socialInstagram: {
-    width: s(44),
-    height: vs(44),
-    resizeMode: 'contain',
-  },
-  socialTelegram: {
-    width: s(44),
-    height: vs(44),
-    resizeMode: 'contain',
-  },
-  socialTelegramOverlay: {
-    position: 'absolute',
-    width: '56%',
-    height: '54%',
-    left: '25%',
-    top: '18%',
-    resizeMode: 'contain',
-  },
 });
-

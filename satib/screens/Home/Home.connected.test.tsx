@@ -1,0 +1,67 @@
+/// <reference types="jest" />
+
+import React from 'react';
+import { fireEvent, render } from '@testing-library/react-native';
+
+import { LinguiProvider } from '../../i18n/LinguiProvider';
+
+import { HomeScreen } from './Home.connected';
+
+jest.mock('expo-symbols', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+  return { SymbolView: () => React.createElement(View) };
+});
+
+jest.mock('react-native-reanimated-carousel', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+
+  function MockCarousel({ data, renderItem }: { data: { id: string }[]; renderItem: (a: { item: unknown }) => React.ReactNode }) {
+    return (
+      <View testID='home-accordion-carousel-mock'>
+        {data.map((item) => (
+          <View key={item.id}>{renderItem({ item })}</View>
+        ))}
+      </View>
+    );
+  }
+
+  return { __esModule: true, default: MockCarousel };
+});
+
+jest.mock('react-native-reanimated', () => ({
+  __esModule: true,
+  default: {},
+  useSharedValue: (initial: number) => ({ value: initial }),
+  interpolate: (_value: number, _inputRange: number[], outputRange: number[]) =>
+    outputRange[Math.min(2, outputRange.length - 1)] ?? 0,
+  Extrapolation: { CLAMP: 'clamp' },
+}));
+
+jest.mock('react-native-safe-area-context', () => ({
+  ...jest.requireActual('react-native-safe-area-context'),
+  useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
+}));
+
+describe('HomeScreen (Home.connected)', () => {
+  it('navigates to Details when user taps an offer card in recommendations', () => {
+    const navigate = jest.fn();
+
+    const { getByTestId } = render(
+      <LinguiProvider>
+        <HomeScreen navigation={{ navigate } as any} route={{} as any} />
+      </LinguiProvider>
+    );
+
+    // SectionList в тестах часто не монтирует нижние секции — жмём карточку из «Для вас».
+    fireEvent.press(getByTestId('home-offer-card-real-estate-3'));
+
+    expect(navigate).toHaveBeenCalledWith(
+      'Details',
+      expect.objectContaining({
+        itemId: 'real-estate-3',
+      })
+    );
+  });
+});

@@ -2,8 +2,10 @@ import type { AppStackParamList, AuthStackParamList } from '@/navigation/types';
 
 export const APP_ROUTER = {
   Home: 'Home',
+  About: 'About',
   Favorites: 'Favorites',
   Chats: 'Chats',
+  OurCompany: 'OurCompany',
   Profile: 'Profile',
   CreateListing: 'CreateListing',
   Details: 'Details',

@@ -16,6 +16,7 @@ export type FavoriteCardVM = {
 
 export type SavedSearchVM = {
   id: string;
+  sourceQuery: string;
   query: string;
   categoryLabel: string;
   categoryPath: string;
@@ -38,5 +39,12 @@ export type FavoritesViewModel = {
   emptyFavoritesSubtitle: string;
   emptySavedSearchesTitle: string;
   emptySavedSearchesSubtitle: string;
+};
+
+export type FavoritesHandlers = {
+  onSelectTab: (key: FavoritesTabKey) => void;
+  onToggleLike: (id: string) => void;
+  onRemoveSavedSearch: (query: string) => void;
+  onClearSavedSearches: () => void;
 };
 

@@ -99,7 +99,7 @@ export default [
             '^www\\..*$',
             '^\\d+$',
             // Navigation route names in this repo are not shown as UI
-            '^(Home|Favorites|Chats|Profile|Details|CreateListing|SignIn|Modal|App|Auth)$',
+            '^(Home|Favorites|Chats|OurCompany|Details|CreateListing|SignIn|Modal|App|Auth)$',
           ],
           ignoreNames: ['testID', 'href', 'id', 'itemId', 'path', 'activeTab', 'tab'],
         },
@@ -147,7 +147,7 @@ export default [
             '^https?://.*$',
             '^www\\..*$',
             '^\\d+$',
-            '^(Home|Favorites|Chats|Profile|Details|CreateListing|SignIn|Modal|App|Auth)$',
+            '^(Home|Favorites|Chats|OurCompany|Details|CreateListing|SignIn|Modal|App|Auth)$',
           ],
           ignoreNames: ['testID', 'href', 'id', 'itemId', 'path', 'activeTab', 'tab'],
           useTsTypes: true,

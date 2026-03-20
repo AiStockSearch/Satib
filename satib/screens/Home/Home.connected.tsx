@@ -1,0 +1,140 @@
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import React, { useCallback, useMemo } from 'react';
+import { useLingui } from '@lingui/react';
+import { t } from '@lingui/macro';
+
+import type { AppStackParamList } from '@/navigation/types';
+
+import { HomeView } from './Home.screen';
+import type { HomeSectionItem, HomeViewModel } from './Home.types';
+
+type Props = NativeStackScreenProps<AppStackParamList, 'Home'>;
+
+export function HomeScreen({ navigation }: Props) {
+  const { i18n } = useLingui();
+
+  const vm = useMemo<HomeViewModel>(() => {
+    const imgRealEstate = require('@/assets/images/values/image.png');
+    const imgTransport = require('@/assets/images/values/image-1.png');
+    const imgBuilding = require('@/assets/images/values/image-2.png');
+    const imgRecommendation = require('@/assets/images/interface.png');
+
+    const realEstate1: HomeSectionItem = {
+      id: 'real-estate-1',
+      title: i18n._(t`Квартира в новостройке`),
+      subtitle: i18n._(t`92 м² • 5 этаж • Ташкент`),
+      badge: i18n._(t`Популярное`),
+      image: imgRealEstate,
+    };
+    const realEstate2: HomeSectionItem = {
+      id: 'real-estate-2',
+      title: i18n._(t`Дом с участком`),
+      subtitle: i18n._(t`6 соток • 3 комнаты • Чирчик`),
+      image: imgRealEstate,
+    };
+    const realEstate3: HomeSectionItem = {
+      id: 'real-estate-3',
+      title: i18n._(t`Коммерческое помещение`),
+      subtitle: i18n._(t`120 м² • Центр • Отличная локация`),
+      badge: i18n._(t`Скидка`),
+      image: imgRealEstate,
+    };
+
+    const transport1: HomeSectionItem = {
+      id: 'transport-1',
+      title: i18n._(t`Автомобиль в отличном состоянии`),
+      subtitle: i18n._(t`2018 • 78 000 км • Торг`),
+      image: imgTransport,
+    };
+    const transport2: HomeSectionItem = {
+      id: 'transport-2',
+      title: i18n._(t`Мотоцикл для города`),
+      subtitle: i18n._(t`2020 • 9 500 км`),
+      badge: i18n._(t`Горячее`),
+      image: imgTransport,
+    };
+    const transport3: HomeSectionItem = {
+      id: 'transport-3',
+      title: i18n._(t`Грузовой автомобиль`),
+      subtitle: i18n._(t`2016 • 4.5 т • Проверено`),
+      image: imgTransport,
+    };
+
+    const building1: HomeSectionItem = {
+      id: 'building-1',
+      title: i18n._(t`Материалы для ремонта`),
+      subtitle: i18n._(t`Цены от производителя • Доставка`),
+      image: imgBuilding,
+    };
+    const building2: HomeSectionItem = {
+      id: 'building-2',
+      title: i18n._(t`Бригада строителей`),
+      subtitle: i18n._(t`Ремонт • Отделка • Гарантия`),
+      badge: i18n._(t`Рекомендовано`),
+      image: imgBuilding,
+    };
+    const building3: HomeSectionItem = {
+      id: 'building-3',
+      title: i18n._(t`Окна и двери`),
+      subtitle: i18n._(t`Под заказ • С замером`),
+      image: imgBuilding,
+    };
+
+    const rec1: HomeSectionItem = {
+      id: 'rec-1',
+      title: i18n._(t`Уютная квартира рядом с парком`),
+      subtitle: i18n._(t`88 м² • Виды • Спокойный район`),
+      image: imgRecommendation,
+    };
+    const rec2: HomeSectionItem = {
+      id: 'rec-2',
+      title: i18n._(t`Техника для дома`),
+      subtitle: i18n._(t`Новые поступления • Limited`),
+      badge: i18n._(t`Новое`),
+      image: imgRecommendation,
+    };
+    const rec3: HomeSectionItem = {
+      id: 'rec-3',
+      title: i18n._(t`Популярное предложение недели`),
+      subtitle: i18n._(t`Сравните цены и выберите лучшее`),
+      image: imgRecommendation,
+    };
+
+    return {
+      title: i18n._(t`Главная`),
+      subtitle: i18n._(t`Подборки по категориям и рекомендации`),
+      categories: [
+        { id: 'cat-real-estate', label: i18n._(t`Недвижимость`), image: imgRealEstate, offer: realEstate1 },
+        { id: 'cat-transport', label: i18n._(t`Транспорт`), image: imgTransport, offer: transport1 },
+        { id: 'cat-building', label: i18n._(t`Строительство`), image: imgBuilding, offer: building1 },
+        { id: 'cat-recommend', label: i18n._(t`Рекомендации`), image: imgRecommendation, offer: rec1 },
+      ],
+      accordionTitle: i18n._(t`Популярные предложения`),
+      accordionItems: (() => {
+        const base = [realEstate1, transport2, building2, realEstate2, transport1];
+        // В макете и по задаче это "50-100"; тут делаем заметный объём, чтобы увидеть бесконечное поведение.
+        return Array.from({ length: 18 }, (_, idx) => {
+          const item = base[idx % base.length];
+          return { ...item, id: `${item.id}-acc-${idx}` };
+        });
+      })(),
+      featuredTitle: i18n._(t`Для вас`),
+      featuredItems: [realEstate3, transport3, building3, rec2],
+      recommendationsTitle: i18n._(t`Рекомендации для вас`),
+      recommendationsItems: [rec1, rec2, rec3],
+    };
+  }, [i18n]);
+
+  const onPressItem = useCallback(
+    (item: HomeSectionItem) => {
+      navigation.navigate('Details', {
+        itemId: item.id,
+        title: item.title,
+      });
+    },
+    [navigation]
+  );
+
+  return <HomeView vm={vm} onPressItem={onPressItem} />;
+}
+

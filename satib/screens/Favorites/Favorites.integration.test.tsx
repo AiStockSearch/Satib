@@ -1,0 +1,141 @@
+import { Pressable, Text, View } from 'react-native';
+import { fireEvent, render, waitFor } from '@testing-library/react-native';
+
+import { EventBus } from '@/core/events/EventBus';
+import { AppCoreProvider } from '@/core/react/AppCoreProvider';
+import { useFamous } from '@/core/react/contexts/FamousContext';
+import { FamousProvider } from '@/core/react/contexts/FamousContext';
+import { LinguiProvider } from '@/i18n/LinguiProvider';
+
+import { FavoritesScreen } from './Favorites.connected';
+
+jest.mock('expo-symbols', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+  return {
+    SymbolView: ({ testID }: { testID?: string }) => React.createElement(View, { testID }),
+  };
+});
+
+jest.mock('react-native-safe-area-context', () => {
+  return {
+    SafeAreaProvider: ({ children }: { children: unknown }) => children,
+    useSafeAreaInsets: () => ({ top: 0, right: 0, bottom: 0, left: 0 }),
+  };
+});
+
+function buildPaymos(count: number) {
+  return Array.from({ length: count }).map((_, idx) => ({
+    id: `pay-${idx + 1}`,
+    label: `Listing #${idx + 1}`,
+    meta: {
+      price: 100000 + idx,
+      currency: 'UZS',
+      location: 'Tashkent',
+      imageUri: `https://picsum.photos/seed/fav-${idx + 1}/300/300`,
+    },
+  }));
+}
+
+function FamousIntegrationHarness() {
+  const { state, actions } = useFamous();
+
+  return (
+    <>
+      <View>
+        <Pressable
+          testID='scenario-add-150'
+          onPress={() => {
+            actions.mergePaymos(buildPaymos(150));
+            actions.mergePaymos([{ id: 'pay-151', label: 'Listing #151' }]);
+          }}
+        >
+          <Text>Add 151 paymos</Text>
+        </Pressable>
+
+        <Pressable
+          testID='scenario-pin-first-2'
+          onPress={() => {
+            actions.togglePinnedPaymosId('pay-1');
+            actions.togglePinnedPaymosId('pay-2');
+          }}
+        >
+          <Text>Pin first two</Text>
+        </Pressable>
+
+        <Pressable
+          testID='scenario-add-searches'
+          onPress={() => {
+            actions.addSearchQuery('Аренда Ташкент');
+            actions.addSearchQuery({
+              query: 'Аренда Андижан',
+              categoryPath: 'Долгосрочная аренда квартир / Квартиры / Недвижимость',
+              sortLabel: 'Сначала дешевле',
+              emailEnabled: true,
+            });
+          }}
+        >
+          <Text>Add searches</Text>
+        </Pressable>
+      </View>
+
+      <Text testID='probe-paymos-count'>{state.paymos.length}</Text>
+      <Text testID='probe-pinned-count'>{state.pinnedPaymosIds.length}</Text>
+      <Text testID='probe-search-count'>{state.searchQueries.length}</Text>
+
+      <FavoritesScreen />
+    </>
+  );
+}
+
+describe('Favorites + Famous core integration', () => {
+  it('supports 150 limit, pin/unpin, search remove and clear-all via screen controls', async () => {
+    const eventBus = new EventBus();
+
+    const screen = render(
+      <LinguiProvider>
+        <AppCoreProvider eventBus={eventBus}>
+          <FamousProvider>
+            <FamousIntegrationHarness />
+          </FamousProvider>
+        </AppCoreProvider>
+      </LinguiProvider>
+    );
+
+    fireEvent.press(screen.getByTestId('scenario-add-150'));
+    fireEvent.press(screen.getByTestId('scenario-pin-first-2'));
+    fireEvent.press(screen.getByTestId('scenario-add-searches'));
+
+    await waitFor(() => {
+      expect(screen.getByTestId('probe-paymos-count').props.children).toBe(150);
+      expect(screen.getByTestId('probe-pinned-count').props.children).toBe(2);
+      expect(screen.getByTestId('probe-search-count').props.children).toBe(2);
+    });
+
+    // Favorites tab: two pinned cards visible.
+    expect(screen.getByTestId('favorite-card-pay-1')).toBeTruthy();
+    expect(screen.getByTestId('favorite-card-pay-2')).toBeTruthy();
+
+    // Heart toggle removes first pinned favorite.
+    fireEvent.press(screen.getByTestId('favorite-like-pay-1'));
+    await waitFor(() => {
+      expect(screen.queryByTestId('favorite-card-pay-1')).toBeNull();
+      expect(screen.getByTestId('probe-pinned-count').props.children).toBe(1);
+    });
+
+    // Switch to saved searches and remove one row.
+    fireEvent.press(screen.getByTestId('favorites-tab-savedSearches'));
+    fireEvent.press(screen.getByTestId('saved-search-remove-Аренда Ташкент-0'));
+    await waitFor(() => {
+      expect(screen.getByTestId('probe-search-count').props.children).toBe(1);
+    });
+
+    // Clear all saved searches.
+    fireEvent.press(screen.getByTestId('saved-search-clear-all'));
+    await waitFor(() => {
+      expect(screen.getByTestId('probe-search-count').props.children).toBe(0);
+      expect(screen.getByTestId('favorites-empty')).toBeTruthy();
+    });
+  });
+});
+

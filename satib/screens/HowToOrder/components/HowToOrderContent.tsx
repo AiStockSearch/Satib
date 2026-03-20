@@ -1,6 +1,6 @@
 import React from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
-import { NotFoundFooter } from '@/screens/NotFound/components/NotFoundFooter';
+import { LegalFooter } from '@/components/Organisms/LegalFooter/LegalFooter';
 import { vs } from '@/utils/scale';
 
 import { IMPORTANT_BULLETS, STEP_CARDS } from './HowToOrder.data';
@@ -35,7 +35,7 @@ export function HowToOrderContent(props: HowToOrderContentProps) {
 
       <HowToOrderSupportCard title={props.supportTitle} description={props.supportDescription} buttonLabel={props.supportButtonLabel} />
 
-      <NotFoundFooter />
+      <LegalFooter />
     </ScrollView>
   );
 }

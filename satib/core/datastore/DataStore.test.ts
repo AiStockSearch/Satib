@@ -1,0 +1,110 @@
+import { createSyncStorage } from '../storage/SyncStorage';
+import { createDataStore } from './DataStore';
+import type { ILogger } from '../logger/Logger';
+import {
+  chatMessageReceived,
+  famousAddSearchQuery,
+  famousMergePaymos,
+  notificationsSetBadgeCount,
+  settingsMerge,
+} from './actions';
+import { initialAppState } from './types';
+import type { AppState } from './types';
+
+describe('DataStore', () => {
+  it('dispatch updates snapshot, notifies listeners, and persists snapshot', () => {
+    const logger: ILogger = {
+      debug: jest.fn(),
+      info: jest.fn(),
+      warn: jest.fn(),
+      error: jest.fn(),
+    };
+
+    const storage = createSyncStorage({ id: 'test.datastore.dispatch' });
+    const storageKey = '@carelink/datastore/snapshot:test.dispatch';
+
+    const store = createDataStore({ logger, syncStorage: storage, storageKey });
+    const listener = jest.fn();
+    store.subscribe(listener);
+
+    store.dispatch(settingsMerge({ someFlag: true }));
+    store.dispatch(chatMessageReceived({ chatId: 'c1', messageId: 'm1' }));
+    store.dispatch(notificationsSetBadgeCount(7));
+    store.dispatch(famousAddSearchQuery('hello'));
+    store.dispatch(
+      famousMergePaymos([
+        { id: 'p1', label: 'one' },
+        { id: 'p2', label: 'two' },
+        { id: 'p1', label: 'one-dup' },
+      ])
+    );
+
+    const snapshot = store.getSnapshot();
+    expect(snapshot.settings.someFlag).toBe(true);
+    expect(snapshot.chat.unreadCountByChatId.c1).toBe(1);
+    expect(snapshot.chat.lastMessageIdByChatId.c1).toBe('m1');
+    expect(snapshot.notifications.badgeCount).toBe(7);
+    expect(snapshot.famous.searchQueries).toEqual(['hello']);
+    expect(snapshot.famous.paymos.map((p) => p.id)).toEqual(['p1', 'p2']);
+
+    expect(listener).toHaveBeenCalledTimes(5);
+
+    const persisted = storage.getJson<AppState>(storageKey);
+    expect(persisted).toEqual(snapshot);
+  });
+
+  it('unsubscribe stops notifications', () => {
+    const logger: ILogger = {
+      debug: jest.fn(),
+      info: jest.fn(),
+      warn: jest.fn(),
+      error: jest.fn(),
+    };
+
+    const storage = createSyncStorage({ id: 'test.datastore.unsubscribe' });
+    const storageKey = '@carelink/datastore/snapshot:test.unsubscribe';
+    const store = createDataStore({ logger, syncStorage: storage, storageKey });
+
+    const listener1 = jest.fn();
+    const listener2 = jest.fn();
+
+    const unsub1 = store.subscribe(listener1);
+    store.subscribe(listener2);
+
+    unsub1();
+    store.dispatch(settingsMerge({ a: 1 }));
+
+    expect(listener1).toHaveBeenCalledTimes(0);
+    expect(listener2).toHaveBeenCalledTimes(1);
+  });
+
+  it('hydrate loads snapshot from SyncStorage', async () => {
+    const logger: ILogger = {
+      debug: jest.fn(),
+      info: jest.fn(),
+      warn: jest.fn(),
+      error: jest.fn(),
+    };
+
+    const storage = createSyncStorage({ id: 'test.datastore.hydrate' });
+    const storageKey = '@carelink/datastore/snapshot:test.hydrate';
+
+    const custom: AppState = {
+      ...initialAppState,
+      notifications: { badgeCount: 42 },
+      famous: { paymos: [], searchQueries: ['q1'], pinnedPaymosIds: [] },
+    };
+
+    storage.setJson(storageKey, custom);
+
+    const store = createDataStore({ logger, syncStorage: storage, storageKey });
+    const listener = jest.fn();
+    store.subscribe(listener);
+
+    await store.hydrate();
+
+    expect(store.getSnapshot()).toEqual(custom);
+    expect(listener).toHaveBeenCalledTimes(1);
+  });
+});
+

@@ -1,11 +1,11 @@
 import React from 'react';
 import { StyleSheet, View,Dimensions } from 'react-native';
 
+import { PrimaryCtaButton } from '@/components/Molecules/PrimaryCtaButton/PrimaryCtaButton';
+import { LegalFooter } from '@/components/Organisms/LegalFooter/LegalFooter';
 import { Typography } from '@/components/Typography';
 import { ms, s, vs } from '@/utils/scale';
 
-import { NotFoundCtaButton } from './NotFoundCtaButton';
-import { NotFoundFooter } from './NotFoundFooter';
 import { NotFoundHeader } from '@/components/AppHeader';
 import { NotFoundIllustration } from './NotFoundIllustration';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -49,10 +49,14 @@ export function NotFoundContent(props: NotFoundContentProps) {
           </Typography>
         )}
         </View>
-        <NotFoundCtaButton ctaLabel={props.ctaLabel} onPressGoHome={props.onPressGoHome} />
+        <PrimaryCtaButton
+          label={props.ctaLabel}
+          onPress={props.onPressGoHome}
+          testID='not-found-go-home-button'
+        />
       </View>
 
-      <NotFoundFooter/>
+      <LegalFooter />
     </View>
   );
 }

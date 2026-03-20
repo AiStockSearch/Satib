@@ -18,6 +18,8 @@ export const FavoritesContent = memo(function FavoritesContent({
   vm,
   onSelectTab,
   onToggleLike,
+  onRemoveSavedSearch,
+  onClearSavedSearches,
 }: FavoritesViewProps) {
   const insets = useSafeAreaInsets();
   const scheme = useColorScheme();
@@ -28,7 +30,13 @@ export const FavoritesContent = memo(function FavoritesContent({
     <View style={[styles.screen, { backgroundColor: bg, paddingTop: insets.top }]}>
       <FavoritesHeader title={vm.headerTitle} />
       <FavoritesTabs tabs={vm.tabs} activeTab={vm.activeTab} onSelectTab={onSelectTab} />
-      <WrapperFlatList vm={vm} onToggleLike={onToggleLike} footerSpace={footerSpace} />
+      <WrapperFlatList
+        vm={vm}
+        onToggleLike={onToggleLike}
+        onRemoveSavedSearch={onRemoveSavedSearch}
+        onClearSavedSearches={onClearSavedSearches}
+        footerSpace={footerSpace}
+      />
     </View>
   );
 });
