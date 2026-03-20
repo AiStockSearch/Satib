@@ -22,13 +22,13 @@ const Stack = createNativeStackNavigator<AppStackParamList>();
 export function AppNavigator() {
   return (
     <Stack.Navigator>
-      {/* <Stack.Screen name={APP_ROUTER.Home} component={HomeScreen} options={options} />
+      <Stack.Screen name={APP_ROUTER.Home} component={HomeScreen} options={options} />
       <Stack.Screen name={APP_ROUTER.About} component={AboutScreen} options={options} />
       <Stack.Screen name={APP_ROUTER.Favorites} component={FavoritesScreen} options={options} />
       <Stack.Screen name={APP_ROUTER.Chats} component={ChatsScreen} options={options} />
       <Stack.Screen name={APP_ROUTER.Profile} component={ProfileScreen} options={options} />
       <Stack.Screen name={APP_ROUTER.OurCompany} component={OurCompanyScreen} options={options} />
-      <Stack.Screen name={APP_ROUTER.Contacts} component={ContactsScreen} options={options} /> */}
+      <Stack.Screen name={APP_ROUTER.Contacts} component={ContactsScreen} options={options} />
       <Stack.Screen name={APP_ROUTER.Policy} component={PolicyScreen} options={options} />
       <Stack.Screen
         name={APP_ROUTER.CreateListing}

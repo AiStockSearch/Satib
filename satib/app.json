@@ -17,7 +17,10 @@
       "buildReactNativeFromSource": true,
       "bundleIdentifier": "com.slavagood.satib",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSPhotoLibraryUsageDescription": "Нужен доступ к фото, чтобы загружать и обновлять аватар.",
+        "NSPhotoLibraryAddUsageDescription": "Нужен доступ к фото, чтобы сохранить выбранное изображение в библиотеку.",
+        "NSCameraUsageDescription": "Нужен доступ к камере для создания фото (если вы решите использовать камеру)."
       }
     },
     "android": {
@@ -42,7 +45,21 @@
     },
     "owner": "slavagood",
     "plugins": [
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "The app accesses your photos to let you share them with your friends.",
+          "colors": {
+            "cropToolbarColor": "#000000"
+          },
+          "dark": {
+            "colors": {
+              "cropToolbarColor": "#000000"
+            }
+          }
+        }
+      ]
     ]
   }
 }
