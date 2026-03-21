@@ -1,7 +1,6 @@
 import React, { memo } from 'react';
-import { ImageBackground, Pressable, StyleSheet, View } from 'react-native';
+import { ImageBackground, StyleSheet, TouchableOpacity, View } from 'react-native';
 
-import { Text } from '@/components/Themed';
 import { Typography } from '@/components/Typography';
 import { ms, s, vs } from '@/utils/scale';
 import { MARKETING_ABOUT_BG } from './MarketingAboutBlock.assets';
@@ -14,6 +13,25 @@ export type MarketingAboutBlockProps = {
   onPressCta: () => void;
 };
 
+
+const ButtonAbout = memo(function ButtonAbout({
+  label,
+  onPress,
+}: {
+  label: string;
+  onPress: () => void;
+}) {
+  return <TouchableOpacity accessibilityRole='button'
+    testID='button-about'
+
+    onPress={onPress} style={styles.cta}>
+    <Typography variant='caption' weight='semibold' style={styles.ctaText}>
+      {label}
+    </Typography>
+  </TouchableOpacity>
+});
+
+
 export const MarketingAboutBlock = memo(function MarketingAboutBlock({
   pill,
   title,
@@ -21,40 +39,78 @@ export const MarketingAboutBlock = memo(function MarketingAboutBlock({
   ctaLabel,
   onPressCta,
 }: MarketingAboutBlockProps) {
-  return (
-    <ImageBackground source={MARKETING_ABOUT_BG} style={styles.root}>
-      <View style={styles.pill}>
-        <Typography variant='caption' weight='medium' style={styles.pillText}>
-          {pill}
+  try {
+    const [pillLines, setPillLines] = React.useState(1);
+    const handlePressPill = () => {
+      setPillLines(pillLines === 1 ? 2 : 1);
+    };
+
+    return (
+      <ImageBackground source={MARKETING_ABOUT_BG} style={styles.root}>
+        <TouchableOpacity onPress={handlePressPill} style={styles.pill}>
+          <Typography
+            numberOfLines={pillLines === 1 ? 1 : undefined}
+            variant='caption' weight='medium' style={styles.pillText}>
+            {pill}
+          </Typography>
+        </TouchableOpacity>
+
+        <Typography variant='heading2' weight='bold' style={styles.title}>
+          {title}
         </Typography>
-      </View>
 
-      <Typography variant='heading2' weight='bold' style={styles.title}>
-        {title}
-      </Typography>
+        <Typography variant='button' style={styles.description}>
+          {description}
+        </Typography>
 
-      <Typography variant='button' style={styles.description}>
-        {description}
-      </Typography>
+        <ButtonAbout label={ctaLabel} onPress={onPressCta} />
+      </ImageBackground>
+    );
+  } catch (error) {
+    pill='О компании';
+    title='Ваша надежная платформа\nдля размещения и поиска\nобъявлений!';
+    description='Satib — это место, где вы можете найти все, что вам нужно, и предложить свои товары и услуги другим.';
+    ctaLabel='К покупкам';
+    onPressCta=()=>undefined;
+    return (
+      <ImageBackground source={MARKETING_ABOUT_BG} style={styles.root}>
+        <TouchableOpacity style={styles.pill}>
+          <Typography
+            variant='caption'
+            weight='medium'
+            style={styles.pillText}
+            >
+            {pill}
+          </Typography>
+        </TouchableOpacity>
 
-      <Pressable accessibilityRole='button' onPress={onPressCta} style={styles.cta}>
-        <Text style={styles.ctaText}>{ctaLabel}</Text>
-      </Pressable>
-    </ImageBackground>
-  );
+        <Typography variant='heading2' weight='bold' style={styles.title}>
+          {title}
+        </Typography>
+
+        <Typography variant='button' style={styles.description}>
+          {description}
+        </Typography>
+
+        <ButtonAbout label={ctaLabel} onPress={onPressCta} />
+      </ImageBackground>
+    );
+  }
 });
+
+
 
 const styles = StyleSheet.create({
   root: {
-    paddingHorizontal: s(18),
-    paddingTop: vs(20),
-    paddingBottom: vs(22),
+    paddingHorizontal: s(25),
+    paddingTop: vs(25),
+    paddingBottom: vs(105),
     backgroundColor: '#EAF7F3',
     alignItems: 'center',
   },
   pill: {
     backgroundColor: 'rgba(242,246,249,0.72)',
-    paddingHorizontal: s(16),
+    paddingHorizontal: s(20),
     paddingVertical: vs(8),
     borderRadius: ms(999),
   },
@@ -62,22 +118,23 @@ const styles = StyleSheet.create({
     opacity: 0.72,
     fontSize: ms(10),
     lineHeight: vs(10),
+    textAlign: 'center',
   },
   title: {
     textAlign: 'center',
     marginTop: vs(18),
     fontSize: ms(20),
-    lineHeight: vs(20),
+    lineHeight: vs(22),
   },
   description: {
     textAlign: 'center',
-    marginTop: vs(18),
+    marginTop: vs(20),
+    marginBottom: vs(25),
     opacity: 0.7,
-    fontSize: ms(12),
-    lineHeight: vs(14),
+    fontSize: ms(14),
+    lineHeight: vs(16),
   },
   cta: {
-    marginTop: vs(22),
     backgroundColor: '#6EC684',
     borderRadius: ms(14),
     minWidth: s(210),
