@@ -1,9 +1,11 @@
 import React from 'react';
 
 import { MarketingFeaturesBlock } from './MarketingFeaturesBlock';
+import { ScrollView } from 'react-native';
 
 export default {
   Default: () => (
+    <ScrollView backgroundColor='red'>
     <MarketingFeaturesBlock
       title="Все, что нужно для удобной и эффективной работы"
       items={[
@@ -12,14 +14,19 @@ export default {
         { title: 'Профессиональная поддержка', description: 'Команда поддержки готова помочь' },
       ]}
     />
+    </ScrollView>
   ),
   ManyItems: () => (
+    <ScrollView>
+
     <MarketingFeaturesBlock
       title="Все, что нужно"
       items={Array.from({ length: 7 }).map((_, i) => ({ title: `T${i}`, description: `D${i}` }))}
-    />
+      />
+      </ScrollView>
   ),
   LongText: () => (
+    <ScrollView>
     <MarketingFeaturesBlock
       title="Очень длинный заголовок, чтобы проверить переносы, выравнивание и устойчивость верстки"
       items={[
@@ -30,6 +37,7 @@ export default {
         },
       ]}
     />
+    </ScrollView>
   ),
 };
 

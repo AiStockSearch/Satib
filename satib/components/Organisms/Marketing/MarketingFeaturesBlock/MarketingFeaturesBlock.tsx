@@ -28,12 +28,19 @@ export const MarketingFeaturesBlock = memo(function MarketingFeaturesBlock({
             style={styles.card}
           >
             <View style={styles.cardContent}>
-              <Typography variant='body' weight='bold' style={styles.cardTitle}>
-                {it.title}
-              </Typography>
-              <Typography variant='caption' style={styles.cardDesc}>
-                {it.description}
-              </Typography>
+              <View style={{
+                width: s(260),
+                paddingHorizontal: 'auto',
+                gap: vs(8),
+                marginTop: vs(30),
+              }}>
+                <Typography variant='body' weight='bold' style={styles.cardTitle}>
+                  {it.title}
+                </Typography>
+                <Typography variant='caption' style={styles.cardDesc}>
+                  {it.description}
+                </Typography>
+              </View>
             </View>
           </ImageBackground>
         ))}
@@ -50,14 +57,19 @@ const styles = StyleSheet.create({
   title: {
     textAlign: 'center',
     opacity: 0.85,
-    marginBottom: vs(12),
+    marginBottom: vs(20),
+    marginTop: vs(20),
+    letterSpacing: -0.6,
+    paddingHorizontal: s(20),
   },
   stack: {
-    gap: vs(12),
+    gap: vs(8),
   },
   card: {
     borderRadius: ms(18),
     overflow: 'hidden',
+    justifyContent: 'center',
+    alignItems: 'center',
     height: s(290),
   },
   cardContent: {
@@ -65,18 +77,21 @@ const styles = StyleSheet.create({
     top: 0,
     left: 0,
     right: 0,
-    padding: s(16),
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   cardTitle: {
     textAlign: 'center',
-    marginTop: vs(14),
+    fontSize: ms(16),
+    lineHeight: vs(18),
+    letterSpacing: 0.6,
   },
   cardDesc: {
     textAlign: 'center',
     opacity: 0.65,
-    marginTop: vs(6),
-    paddingHorizontal: s(18),
-    lineHeight: vs(18),
+    fontSize: ms(14),
+    lineHeight: vs(16),
+    letterSpacing: -0.6,
   },
 });
 
