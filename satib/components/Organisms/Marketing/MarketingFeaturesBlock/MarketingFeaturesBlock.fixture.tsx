@@ -5,7 +5,7 @@ import { ScrollView } from 'react-native';
 
 export default {
   Default: () => (
-    <ScrollView backgroundColor='red'>
+    <ScrollView>
     <MarketingFeaturesBlock
       title="Все, что нужно для удобной и эффективной работы"
       items={[
