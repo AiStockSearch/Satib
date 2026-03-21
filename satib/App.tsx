@@ -1,5 +1,6 @@
 import MainApp from './App.main';
-// import CosmosApp from './App.cosmos';
+import CosmosApp from './App.cosmos';
 
-export default MainApp;
-// export default CosmosApp;
+const cosmos=true
+
+export default cosmos ? CosmosApp : MainApp;
