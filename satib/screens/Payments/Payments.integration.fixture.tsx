@@ -1,0 +1,70 @@
+import React from 'react';
+import { View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+import { LinguiProvider } from '@/i18n/LinguiProvider';
+
+import { PaymentsView } from './Payments.screen';
+import type { PaymentItemModel, PaymentsViewProps } from './Payments.types';
+
+const sampleItems: PaymentItemModel[] = [
+  {
+    id: '1',
+    title: '7 дней продвижения/\nвыделение цветом/Reels',
+    amountText: '-2 100 сум',
+    amountColor: '#B46B78',
+    balanceText: '210,56 сум',
+    detailsTitle: 'Ноутбук Apple MacBook Air 13 Spa...',
+    detailsTitleColor: '#76A4C8',
+    validUntilText: 'Действует до 23:59 25.04.2025',
+    orderNumberText: '№ 120122246',
+    dateText: '18.04.2025',
+  },
+  {
+    id: '2',
+    title: 'Пополнение счёта',
+    amountText: '2 100 сум',
+    amountColor: '#90CDA8',
+    balanceText: '2 210,56 сум',
+    orderNumberText: '№ 120122247',
+    dateText: '18.04.2025',
+  },
+];
+
+function buildProps(overrides: Partial<PaymentsViewProps> = {}): PaymentsViewProps {
+  return {
+    screenBg: '#F3F4F6',
+    headerTitle: 'Платежи',
+    filterLabel: 'Сортировать по',
+    items: sampleItems,
+    onPressBack: () => undefined,
+    onPressFilter: () => undefined,
+    onPressSearch: () => undefined,
+    ...overrides,
+  };
+}
+
+function WithProviders({ children }: React.PropsWithChildren) {
+  return (
+    <SafeAreaProvider>
+      <LinguiProvider>{children}</LinguiProvider>
+    </SafeAreaProvider>
+  );
+}
+
+export default {
+  Default: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <PaymentsView {...buildProps()} />
+      </View>
+    </WithProviders>
+  ),
+  EmptyList: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <PaymentsView {...buildProps({ items: [] })} />
+      </View>
+    </WithProviders>
+  ),
+};

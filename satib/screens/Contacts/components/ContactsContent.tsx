@@ -40,6 +40,7 @@ export const ContactsContent = memo(function ContactsContent({
           hitSlop={10}
           onPress={onPressBack}
           style={styles.backButton}
+          testID='contacts-back'
         >
           <SymbolView
             name={{ ios: 'chevron.left', android: 'arrow_back', web: 'arrow_back' }}

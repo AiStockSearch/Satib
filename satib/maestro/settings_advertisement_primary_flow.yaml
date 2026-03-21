@@ -1,0 +1,21 @@
+appId: com.anonymous.satib
+---
+- launchApp
+- tapOn:
+    id: "settings-row-payments"
+- assertVisible:
+    id: "settings-form-text-field"
+- tapOn:
+    id: "settings-select-country"
+- tapOn:
+    id: "settings-checkbox-toggle"
+- tapOn:
+    id: "advertisement-back"
+- assertVisible:
+    id: "advertisement-header"
+- tapOn:
+    id: "advertisement-filter-left"
+- tapOn:
+    id: "advertisement-search"
+- tapOn:
+    id: "advertisement-more-ad-100"

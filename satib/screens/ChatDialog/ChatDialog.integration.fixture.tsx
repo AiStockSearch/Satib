@@ -1,0 +1,72 @@
+import React from 'react';
+import { View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+import { LinguiProvider } from '@/i18n/LinguiProvider';
+
+import { ChatDialogView } from './ChatDialog.screen';
+import type { ChatDialogMessageModel, ChatDialogViewProps } from './ChatDialog.types';
+
+const mixedMessages: ChatDialogMessageModel[] = [
+  { id: '1', text: 'Здравствуйте! А какая модель колонки?', timeText: '18:12', isMine: false },
+  { id: '2', text: 'Добрый день!', timeText: '18:16', isMine: true },
+  {
+    id: '3',
+    text: 'JBL PartyBox 310, обладают мощным звуком и хорошей функциональностью.',
+    timeText: '18:16',
+    isMine: true,
+  },
+];
+
+function buildProps(overrides: Partial<ChatDialogViewProps> = {}): ChatDialogViewProps {
+  return {
+    screenBg: '#DCEAF5',
+    title: 'Чат с продавцом',
+    messages: mixedMessages,
+    onPressBack: () => undefined,
+    ...overrides,
+  };
+}
+
+function WithProviders({ children }: React.PropsWithChildren) {
+  return (
+    <SafeAreaProvider>
+      <LinguiProvider>{children}</LinguiProvider>
+    </SafeAreaProvider>
+  );
+}
+
+export default {
+  Default: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <ChatDialogView {...buildProps()} />
+      </View>
+    </WithProviders>
+  ),
+  LongTitle: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <ChatDialogView
+          {...buildProps({
+            title: 'Очень длинный заголовок чата для проверки переноса и обрезки в шапке',
+          })}
+        />
+      </View>
+    </WithProviders>
+  ),
+  MineOnly: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <ChatDialogView
+          {...buildProps({
+            messages: [
+              { id: 'a', text: 'Отправлено мной', timeText: '12:00', isMine: true },
+              { id: 'b', text: 'Ещё сообщение', timeText: '12:01', isMine: true },
+            ],
+          })}
+        />
+      </View>
+    </WithProviders>
+  ),
+};
