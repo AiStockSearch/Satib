@@ -28,13 +28,15 @@ export function LegalFooter() {
 
   return (
     <View style={styles.footer}>
-      <View>
+      <View style={{gap: vs(14)}}>
+        <View>
         <Typography variant='caption' weight='regular' family='inter' style={styles.footerText}>
           <Trans>Satib — онлайн-платформа объявлений.</Trans>
         </Typography>
         <Typography variant='caption' weight='regular' family='inter' style={styles.footerText}>
           <Trans>© Satib, 2026. Все права защищены.</Trans>
         </Typography>
+        </View>
 
         <Typography
           variant='caption'
@@ -93,13 +95,13 @@ const styles = StyleSheet.create({
   footer: {
     backgroundColor: '#f7f7f7',
     paddingHorizontal: s(16),
-    paddingTop: vs(40),
-    paddingBottom: vs(28),
+    paddingTop: vs(50),
+    paddingBottom: vs(50),
     position: 'relative',
   },
   footerText: {
     color: '#969da3',
-    lineHeight: vs(16),
+    lineHeight: vs(14),
   },
   footerTextParagraph: {
     marginTop: vs(10),
