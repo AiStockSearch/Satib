@@ -1,6 +1,31 @@
 // Stabilize gesture handler imports for tests.
 import 'react-native-gesture-handler/jestSetup';
 
+jest.mock('expo-notifications/build/NotificationsHandler', () => ({
+  setNotificationHandler: jest.fn(),
+}));
+
+jest.mock('expo-notifications', () => ({
+  setNotificationHandler: jest.fn(),
+  addNotificationReceivedListener: jest.fn(() => ({ remove: jest.fn() })),
+  addNotificationResponseReceivedListener: jest.fn(() => ({ remove: jest.fn() })),
+  addPushTokenListener: jest.fn(() => ({ remove: jest.fn() })),
+  getPermissionsAsync: jest.fn(async () => ({
+    status: 'granted',
+    granted: true,
+    canAskAgain: false,
+    expires: 'never',
+  })),
+  requestPermissionsAsync: jest.fn(async () => ({
+    status: 'granted',
+    granted: true,
+    canAskAgain: false,
+    expires: 'never',
+  })),
+  scheduleNotificationAsync: jest.fn(async () => 'mock-notification-id'),
+  getExpoPushTokenAsync: jest.fn(async () => ({ data: 'mock-expo-token', type: 'expo' })),
+}));
+
 // Used by expo-linking/expo modules; silence babel-preset-expo warning.
 process.env.EXPO_OS = process.env.EXPO_OS ?? 'ios';
 
