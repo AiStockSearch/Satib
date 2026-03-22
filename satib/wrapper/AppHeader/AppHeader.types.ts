@@ -1,0 +1,42 @@
+import type { ComponentProps } from 'react';
+import { SymbolView } from 'expo-symbols';
+
+export type AppHeaderSymbolName = ComponentProps<typeof SymbolView>['name'];
+
+export type AppHeaderAction = {
+  key: string;
+  accessibilityLabel: string;
+  icon: AppHeaderSymbolName;
+  onPress: () => void;
+  /** Точка уведомления или число (например, активных фильтров). */
+  badge?: 'dot' | number;
+  /** Для RNTL / Maestro (`tapOn` по id). */
+  testID?: string;
+};
+
+export type AppHeaderMode = 'title' | 'search';
+
+/** `listing` — кнопка «назад» на сером сквиркле с акцентной стрелкой, заголовок по центру экрана. */
+export type AppHeaderVariant = 'default' | 'listing';
+
+export type AppHeaderProps = {
+  mode?: AppHeaderMode;
+  variant?: AppHeaderVariant;
+  title: string;
+  description?: string;
+  canGoBack?: boolean;
+  onPressBack?: () => void;
+  rightActions?: AppHeaderAction[];
+  searchQuery?: string;
+  goBack?: boolean;
+  onChangeSearchQuery?: (value: string) => void;
+  searchPlaceholder?: string;
+  /** Меню/фильтры в правой части поля поиска (иконка «гамбургер»). */
+  onPressSearchMenu?: () => void;
+  searchMenuAccessibilityLabel?: string;
+  testID?: string;
+  /** Режим поиска: `testID` для `TextInput`. */
+  searchInputTestID?: string;
+  /** Режим поиска: `testID` для кнопки меню в поле. */
+  searchMenuButtonTestID?: string;
+};
