@@ -1,3 +1,6 @@
+import { registerExpoNotificationHandler } from '@/utils/notificationsBootstrap';
+import { StyleSheet } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { LanguageProvider } from '../i18n/LanguageContext';
 import { LinguiProvider } from '../i18n/LinguiProvider';
@@ -8,6 +11,7 @@ import { tokenManager } from '@/core/auth/TokenManager';
 import { useAuth } from '../navigation/auth/AuthContext';
 import { AppCoreProvider } from '@/core/react/AppCoreProvider';
 import { FamousProvider } from '@/core/react/contexts/FamousContext';
+import { Toasts } from '@backpackapp-io/react-native-toast';
 
 function AppAuthRuntime({ eventBus }: { eventBus: EventBus }): null {
   const { signOut } = useAuth();
@@ -36,18 +40,32 @@ function AppAuthRuntime({ eventBus }: { eventBus: EventBus }): null {
 
 export const AppWrapper = ({ children }: { children: React.ReactNode }) => {
   const eventBus = useMemo(() => new EventBus(), []);
+
+  useEffect(() => {
+    void registerExpoNotificationHandler();
+  }, []);
+
   return (
-    <SafeAreaProvider>
-      <AuthProvider>
-        <LanguageProvider>
-          <LinguiProvider>
-            <AppCoreProvider eventBus={eventBus}>
-              <AppAuthRuntime eventBus={eventBus} />
-              <FamousProvider>{children}</FamousProvider>
-            </AppCoreProvider>
-          </LinguiProvider>
-        </LanguageProvider>
-      </AuthProvider>
-    </SafeAreaProvider>
+    <GestureHandlerRootView style={styles.gestureRoot}>
+      <SafeAreaProvider>
+        <AuthProvider>
+          <LanguageProvider>
+            <LinguiProvider>
+              <AppCoreProvider eventBus={eventBus}>
+                <AppAuthRuntime eventBus={eventBus} />
+                <FamousProvider>
+                  {children}
+                  <Toasts extraInsets={{ bottom: 4 }} />
+                </FamousProvider>
+              </AppCoreProvider>
+            </LinguiProvider>
+          </LanguageProvider>
+        </AuthProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 };
+
+const styles = StyleSheet.create({
+  gestureRoot: { flex: 1 },
+});
