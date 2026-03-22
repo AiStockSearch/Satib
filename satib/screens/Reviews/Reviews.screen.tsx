@@ -1,7 +1,7 @@
 import React, { memo, useCallback } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 
-import { AppHeader } from '@/components/AppHeader';
+import { AppHeader } from '@/wrapper/AppHeader';
 import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
 import { s, vs } from '@/utils/scale';
 

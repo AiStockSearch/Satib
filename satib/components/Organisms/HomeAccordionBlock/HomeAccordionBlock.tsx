@@ -52,7 +52,6 @@ export const HomeAccordionBlock = memo(function HomeAccordionBlock({
 
   return (
     <View style={styles.wrap} testID='home-accordion-block'>
-      {title ? <HomeSectionHeader title={title} /> : null}
       <View style={styles.carouselClip}>
         <Carousel
           loop

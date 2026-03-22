@@ -8,7 +8,7 @@ import type { HomeCategory } from '@/screens/Home/Home.types';
 const cat = (id: string, label: string, oid: string): HomeCategory => ({
   id,
   label,
-  offer: { id: oid, title: 'T', subtitle: 'S' },
+  offer: { id: oid, title: 'T', subtitle: 'S', priceText: '' },
 });
 
 describe('HomeSubcategoriesHorizontalGridCarousel', () => {

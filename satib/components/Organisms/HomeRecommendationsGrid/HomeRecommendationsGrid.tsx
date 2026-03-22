@@ -6,6 +6,7 @@ import { View } from '@/components/Themed';
 import { HomeOfferCard } from '@/components/Molecules/HomeOfferCard';
 
 import type { HomeSectionItem } from '@/screens/Home/Home.types';
+import { AppHeader } from '@/wrapper/AppHeader';
 
 export type HomeRecommendationsGridProps = {
   title: string;
@@ -20,12 +21,7 @@ export const HomeRecommendationsGrid = memo(function HomeRecommendationsGrid({
 }: HomeRecommendationsGridProps) {
   return (
     <View style={styles.wrap} testID='home-recommendations-grid'>
-      <View style={styles.titleRow}>
-        <Typography variant='t' weight='semibold'>
-          {title}
-        </Typography>
-      </View>
-
+      {title.length > 0 && <AppHeader title={title} withoutInsets />}
       <FlatList
         testID='home-recommendations-grid-list'
         data={items}

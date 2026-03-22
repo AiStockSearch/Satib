@@ -1,7 +1,7 @@
 import React, { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { AppHeader } from '@/components/AppHeader';
+import { AppHeader } from '@/wrapper/AppHeader';
 import { SettingsDescriptionText } from '@/components/Molecules/SettingsDescriptionText';
 import { s, vs } from '@/utils/scale';
 

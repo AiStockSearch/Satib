@@ -1,7 +1,7 @@
 import React, { memo } from 'react';
 import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
-import { AppHeader } from '@/components/AppHeader';
+import { AppHeader } from '@/wrapper/AppHeader';
 import { Typography } from '@/components/Typography';
 import { PrimaryCtaButton } from '@/components/Molecules/PrimaryCtaButton';
 import { SettingsFormCheckboxRow } from '@/components/Molecules/SettingsFormCheckboxRow';

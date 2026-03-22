@@ -3,7 +3,6 @@ import { SectionList, StyleSheet } from 'react-native';
 
 import { View } from '@/components/Themed';
 
-import { HomeSearchFakeHeader } from '@/components/Organisms/HomeSearchFakeHeader';
 import { HomeAccordionBlock } from '@/components/Organisms/HomeAccordionBlock';
 import { HomeFeaturedHorizontal } from '@/components/Organisms/HomeFeaturedHorizontal';
 import { HomeRecommendationsGrid } from '@/components/Organisms/HomeRecommendationsGrid';
@@ -11,10 +10,18 @@ import { HomeSubcategoriesHorizontalGridCarousel } from '@/components/Organisms/
 import type { HomeSectionItem, HomeViewModel } from './Home.types';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { vs } from 'react-native-size-matters';
+import { AppHeader } from '@/wrapper/AppHeader';
+import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
+
+/** Фон поля поиска и кнопки уведомлений (макет). */
+const HOME_HEADER_CHROME_BG = '#F0F2F5';
+/** Иконки поиска / меню и placeholder. */
+const HOME_HEADER_CHROME_FG = 'rgba(0,0,0,0.45)';
 
 export type HomeViewProps = {
   vm: HomeViewModel;
   onPressItem: (item: HomeSectionItem) => void;
+  appHeaderRightActions: AppHeaderAction[];
 };
 
 type HomeBlockKind = 'subcategories' | 'accordion' | 'featured' | 'recommendations';
@@ -24,7 +31,7 @@ type HomeBlock = {
   kind: HomeBlockKind;
 };
 
-export function HomeView({ vm, onPressItem }: HomeViewProps) {
+export function HomeView({ vm, onPressItem, appHeaderRightActions }: HomeViewProps) {
   const insets = useSafeAreaInsets();
   const sections = React.useMemo(
     (): Array<{ title: string; data: HomeBlock[] }> => [
@@ -37,11 +44,23 @@ export function HomeView({ vm, onPressItem }: HomeViewProps) {
   );
 
   const footerStyles = { height: insets.bottom + vs(30) };
+  const [searchQuery, setSearchQuery] = React.useState('');
 
   return (
     <View style={styles.container} testID='home-screen'>
-      <HomeSearchFakeHeader title={vm.title} onPressMenu={() => undefined} onPressNotifications={() => undefined} />
-
+      <AppHeader
+        testID='home-app-header'
+        title={vm.title}
+        mode='search'
+        searchInputTestID='home-search-input'
+        searchMenuButtonTestID='home-search-menu'
+        onPressSearchMenu={() => undefined}
+        searchQuery={searchQuery}
+        onChangeSearchQuery={setSearchQuery}
+        searchFieldBackgroundColor={HOME_HEADER_CHROME_BG}
+        searchChromeColor={HOME_HEADER_CHROME_FG}
+        rightActions={appHeaderRightActions}
+      />
       <SectionList
         testID='home-main-section-list'
         sections={sections}
@@ -59,7 +78,9 @@ export function HomeView({ vm, onPressItem }: HomeViewProps) {
             case 'accordion':
               return <HomeAccordionBlock title={vm.accordionTitle} items={vm.accordionItems} onPressItem={onPressItem} />;
             case 'featured':
-              return <HomeFeaturedHorizontal title={vm.featuredTitle} items={vm.featuredItems} onPressItem={onPressItem} />;
+              return (
+                <HomeFeaturedHorizontal title={vm.featuredTitle} items={vm.featuredItems} onPressItem={onPressItem} />
+              );
             case 'recommendations':
               return (
                 <HomeRecommendationsGrid
@@ -82,6 +103,7 @@ export function HomeView({ vm, onPressItem }: HomeViewProps) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor:'#fff',
   },
   listContent: {
     paddingBottom: 28,

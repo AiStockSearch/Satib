@@ -48,7 +48,10 @@ describe('Advertisement.connected', () => {
 
     expect(capturedProps.headerTitle).toBe('Мои объявления');
     expect(capturedProps.filterLabel).toBe('Все объявления 2');
-    expect(capturedProps.items).toHaveLength(2);
+    expect(capturedProps.items).toHaveLength(10);
+    expect(capturedProps.listHasMore).toBe(true);
+    expect(capturedProps.listRef).toBeDefined();
+    expect(typeof capturedProps.onListLoadMore).toBe('function');
     expect(capturedProps.cartCount).toBe(5);
   });
 

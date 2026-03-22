@@ -2,6 +2,28 @@
 import React from 'react';
 import { render } from '@testing-library/react-native';
 
+jest.mock('expo-clipboard', () => ({
+  setStringAsync: jest.fn(() => Promise.resolve()),
+}));
+
+jest.mock('expo-symbols', () => ({
+  SymbolView: 'SymbolView',
+}));
+
+jest.mock('@backpackapp-io/react-native-toast', () => {
+  const toastFn = jest.fn();
+  return {
+    toast: Object.assign(toastFn, {
+      success: jest.fn(),
+      error: jest.fn(),
+      loading: jest.fn(),
+      dismiss: jest.fn(),
+    }),
+    ToastPosition: { BOTTOM: 2 },
+    Toasts: () => null,
+  };
+});
+
 import { MarketingRequisitesBlock } from './MarketingRequisitesBlock';
 
 describe('MarketingRequisitesBlock', () => {
@@ -22,11 +44,16 @@ describe('MarketingRequisitesBlock', () => {
   });
 
   it('renders with empty rows without crash', () => {
-    const { getByText, queryByText } = render(
-      <MarketingRequisitesBlock title='Реквизиты' rows={[]} />
+    const { getByText, queryByText, getByTestId } = render(
+      <MarketingRequisitesBlock title='Реквизиты' rows={[]} testID='req-block' />
     );
 
     expect(getByText('Реквизиты')).toBeTruthy();
+    expect(getByText('Недостаточно данных')).toBeTruthy();
+    expect(
+      getByText('Список реквизитов появится здесь, когда данные будут доступны.')
+    ).toBeTruthy();
+    expect(getByTestId('req-block-empty')).toBeTruthy();
     expect(queryByText('ИНН')).toBeNull();
   });
 

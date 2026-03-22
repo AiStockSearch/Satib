@@ -44,6 +44,15 @@ jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
 }));
 
+jest.mock('@/wrapper/AppHeader/parts/AppHeaderShell', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+  return {
+    AppHeaderShell: ({ children, testID, style }: { children: React.ReactNode; testID?: string; style?: unknown }) =>
+      React.createElement(View, { testID, style }, children),
+  };
+});
+
 describe('HomeScreen (Home.connected)', () => {
   it('navigates to Details when user taps an offer card in recommendations', () => {
     const navigate = jest.fn();

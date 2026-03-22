@@ -31,8 +31,12 @@ export const AppHeader = memo(function AppHeader({
   testID,
   searchInputTestID,
   searchMenuButtonTestID,
+  searchFieldBackgroundColor,
+  searchChromeColor,
+  searchRightActionTileBackgroundColor,
   goBack = false,
   description,
+  withoutInsets,
 }: AppHeaderProps) {
   const { i18n } = useLingui();
   const insets = useSafeAreaInsets();
@@ -50,7 +54,7 @@ export const AppHeader = memo(function AppHeader({
   if (mode === 'title' && variant === 'default' && !canGoBack) {
     return (
       <AppHeaderShell
-        paddingTop={insets.top}
+        paddingTop={withoutInsets ? 0 : insets.top}
         borderBottomColor={'transparent'}
         backgroundColor={'transparent'}
         testID={testID}
@@ -63,11 +67,16 @@ export const AppHeader = memo(function AppHeader({
     )
   }
   if (mode === 'search') {
+    const resolvedSearchFieldBg = searchFieldBackgroundColor ?? theme.searchFieldBg;
+    const resolvedSearchChrome = searchChromeColor ?? theme.searchPlaceholder;
+    const resolvedSearchTileBg =
+      searchRightActionTileBackgroundColor ?? searchFieldBackgroundColor ?? theme.searchFieldBg;
+
     return (
       <AppHeaderShell
-        paddingTop={insets.top}
+        paddingTop={withoutInsets ? 0 : insets.top}
         borderBottomColor={'transparent'}
-        backgroundColor={ undefined}
+        backgroundColor={undefined}
         testID={testID}
       >
         <View style={[styles.row, styles.rowSearch]}>
@@ -86,8 +95,8 @@ export const AppHeader = memo(function AppHeader({
             placeholder={resolvedSearchPlaceholder}
             searchAccessibilityLabel={searchAccessibilityLabel}
             textColor={theme.text}
-            fieldBackgroundColor={'#fff'}
-            placeholderColor={theme.searchPlaceholder}
+            fieldBackgroundColor={resolvedSearchFieldBg}
+            placeholderColor={resolvedSearchChrome}
             elevateOnListing={isListing}
             onPressMenu={onPressSearchMenu}
             menuAccessibilityLabel={resolvedSearchMenuA11y}
@@ -99,6 +108,7 @@ export const AppHeader = memo(function AppHeader({
             iconTint={theme.text}
             elevateOnListing={isListing}
             pinTrailing={titleCentered}
+            actionTileBackgroundColor={resolvedSearchTileBg}
           />
         </View>
       </AppHeaderShell>

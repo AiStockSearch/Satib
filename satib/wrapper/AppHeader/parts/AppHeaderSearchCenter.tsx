@@ -97,6 +97,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: s(8),
+    backgroundColor:'#ededed',
+    borderWidth:1,
+    borderColor:'#ededed',
   },
   searchInput: {
     flex: 1,

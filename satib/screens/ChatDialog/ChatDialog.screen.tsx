@@ -3,7 +3,7 @@ import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 
 import { SymbolView } from 'expo-symbols';
 
-import { AppHeader } from '@/components/AppHeader';
+import { AppHeader } from '@/wrapper/AppHeader';
 import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
 import { Typography } from '@/components/Typography';
 import { s, vs } from '@/utils/scale';

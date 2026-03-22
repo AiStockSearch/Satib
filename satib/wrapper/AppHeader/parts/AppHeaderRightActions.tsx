@@ -14,6 +14,8 @@ export type AppHeaderRightActionsProps = {
   /** В listing — тот же фон, что у поля поиска (отдельная «плитка» под иконку). */
   /** Когда центральный заголовок в absolute (listing) — иначе блок прилипает к «назад». */
   pinTrailing?: boolean;
+  /** Фон квадратной кнопки под иконкой (например, как у поля поиска на главной). */
+  actionTileBackgroundColor?: string;
 };
 
 export const AppHeaderRightActions = memo(function AppHeaderRightActions({
@@ -21,6 +23,7 @@ export const AppHeaderRightActions = memo(function AppHeaderRightActions({
   iconTint,
   elevateOnListing,
   pinTrailing,
+  actionTileBackgroundColor,
 }: AppHeaderRightActionsProps) {
   return (
     <View style={[styles.right, elevateOnListing && styles.sideOnTop, pinTrailing && styles.rightTrailing]}>
@@ -41,6 +44,7 @@ export const AppHeaderRightActions = memo(function AppHeaderRightActions({
             hitSlop={ms(10)}
             style={[
               styles.iconButton,
+              actionTileBackgroundColor != null ? { backgroundColor: actionTileBackgroundColor } : null,
             ]}
           >
             {({ pressed }) => (

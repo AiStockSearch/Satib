@@ -73,7 +73,6 @@ const styles = StyleSheet.create({
   cardGrid: {
     width: '100%',
     borderRadius: s(14),
-    overflow: 'hidden',
     marginBottom: vs(12),
   },
   imageGrid: {

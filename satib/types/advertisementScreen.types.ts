@@ -1,3 +1,7 @@
+import type { RefObject } from 'react';
+
+import type { ScrollPaginatedFlatListHandle } from '@/wrapper/ScrollPaginatedFlatList';
+
 export type AdvertisementStatus = 'active' | 'moderation';
 
 export type AdvertisementCountsModel = {
@@ -32,4 +36,9 @@ export type AdvertisementViewProps = {
   onPressEdit: (id: string) => void;
   onPressDelete: (id: string) => void;
   onPressMore: (id: string) => void;
+
+  /** Пагинация: ref на ScrollPaginatedFlatList — `appendItems` после ответа API. */
+  listRef?: RefObject<ScrollPaginatedFlatListHandle<AdvertisementItemModel> | null>;
+  listHasMore?: boolean;
+  onListLoadMore?: () => void;
 };

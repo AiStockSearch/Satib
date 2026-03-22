@@ -1,6 +1,10 @@
 import React from 'react';
 import { render } from '@testing-library/react-native';
 
+jest.mock('expo-symbols', () => ({
+  SymbolView: 'SymbolView',
+}));
+
 import { MarketingValuesBlock } from './MarketingValuesBlock';
 
 describe('MarketingValuesBlock', () => {
@@ -35,12 +39,22 @@ describe('MarketingValuesBlock', () => {
   });
 
   it('renders title/subtitle with empty items', () => {
-    const { getByText, queryByText } = render(
-      <MarketingValuesBlock title="Values title" subtitle="Values subtitle" items={[]} />
+    const { getByText, queryByText, getByTestId } = render(
+      <MarketingValuesBlock
+        title='Values title'
+        subtitle='Values subtitle'
+        items={[]}
+        testID='values-block'
+      />
     );
 
     expect(getByText('Values title')).toBeTruthy();
     expect(getByText('Values subtitle')).toBeTruthy();
+    expect(getByText('Пока нет блоков')).toBeTruthy();
+    expect(
+      getByText('Карточки ценностей появятся здесь, когда данные будут доступны.')
+    ).toBeTruthy();
+    expect(getByTestId('values-block-empty')).toBeTruthy();
     expect(queryByText('Title 0')).toBeNull();
   });
 });

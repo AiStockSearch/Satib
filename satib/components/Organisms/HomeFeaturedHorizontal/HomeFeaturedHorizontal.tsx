@@ -9,7 +9,7 @@ import type { HomeSectionItem } from '@/screens/Home/Home.types';
 import { s, vs } from '@/utils/scale';
 
 export type HomeFeaturedHorizontalProps = {
-  title: string;
+  title?: string;
   items: HomeSectionItem[];
   onPressItem: (item: HomeSectionItem) => void;
 };

@@ -2,7 +2,7 @@ import React, { ComponentType, JSXElementConstructor, memo, ReactElement, useMem
 import { FlatList, FlatListProps, StyleSheet, View } from 'react-native';
 
 import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
-import { AppHeader } from '@/components/AppHeader';
+import { AppHeader } from '@/wrapper/AppHeader';
 import { SettingsDescriptionText } from '@/components/Molecules/SettingsDescriptionText';
 import { s, vs } from '@/utils/scale';
 

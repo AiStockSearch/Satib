@@ -4,7 +4,7 @@ import { LegalFooter } from '@/components/Organisms/LegalFooter/LegalFooter';
 import { vs } from '@/utils/scale';
 
 import { IMPORTANT_BULLETS, STEP_CARDS } from './HowToOrder.data';
-import { HowToOrderHeader } from '@/components/AppHeader';
+import { HowToOrderHeader } from '@/wrapper/AppHeader';
 import { HowToOrderStepSection } from './HowToOrderStepSection';
 import { HowToOrderSupportCard } from './HowToOrderSupportCard';
 import { InfoNote } from './InfoNote';

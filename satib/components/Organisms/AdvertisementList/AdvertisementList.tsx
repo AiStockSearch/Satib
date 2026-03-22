@@ -18,6 +18,7 @@ export const AdvertisementList = memo(function AdvertisementList({
   onPressDelete,
   onPressMore,
 }: AdvertisementListProps) {
+  
   const renderItem = useCallback(
     ({ item }: ListRenderItemInfo<AdvertisementItemModel>) => (
       <AdvertisementCard

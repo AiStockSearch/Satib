@@ -21,6 +21,7 @@ export type AppHeaderVariant = 'default' | 'listing';
 
 export type AppHeaderProps = {
   mode?: AppHeaderMode;
+  withoutInsets?: boolean;
   variant?: AppHeaderVariant;
   title: string;
   description?: string;
@@ -39,4 +40,10 @@ export type AppHeaderProps = {
   searchInputTestID?: string;
   /** Режим поиска: `testID` для кнопки меню в поле. */
   searchMenuButtonTestID?: string;
+  /** Режим поиска: фон поля ввода (плитка). По умолчанию — токен темы `searchFieldBg`. */
+  searchFieldBackgroundColor?: string;
+  /** Режим поиска: цвет иконок поиска/меню и placeholder. По умолчанию — `searchPlaceholder` темы. */
+  searchChromeColor?: string;
+  /** Режим поиска: фон квадратных кнопок справа. По умолчанию — как у поля или белый. */
+  searchRightActionTileBackgroundColor?: string;
 };

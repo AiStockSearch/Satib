@@ -7,7 +7,7 @@ import type { HomeCategory } from '@/screens/Home/Home.types';
 const mk = (id: string, label: string, offerId: string): HomeCategory => ({
   id,
   label,
-  offer: { id: offerId, title: `Offer ${offerId}`, subtitle: 's' },
+  offer: { id: offerId, title: `Offer ${offerId}`, subtitle: 's', priceText: '' },
 });
 
 const few: HomeCategory[] = [

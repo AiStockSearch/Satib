@@ -6,7 +6,7 @@ import { LegalFooter } from '@/components/Organisms/LegalFooter/LegalFooter';
 import { Typography } from '@/components/Typography';
 import { ms, s, vs } from '@/utils/scale';
 
-import { NotFoundHeader } from '@/components/AppHeader';
+import { NotFoundHeader } from '@/wrapper/AppHeader';
 import { NotFoundIllustration } from './NotFoundIllustration';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 

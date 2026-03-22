@@ -1,9 +1,15 @@
-import React, { memo } from 'react';
+/* eslint-disable lingui/no-unlocalized-strings */
+import React, { memo, type ReactNode } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
-
-import { Typography } from '@/components/Typography';
-import { ms, s, vs } from '@/utils/scale';
+import { SymbolView } from 'expo-symbols';
 import { SvgXml } from 'react-native-svg';
+
+import { IllustratedEmptyState } from '@/components/Organisms/IllustratedEmptyState';
+import { Typography } from '@/components/Typography';
+import { useColorScheme } from '@/components/useColorScheme';
+import Colors from '@/constants/Colors';
+import { ms, s, vs } from '@/utils/scale';
+
 import {
   MARKETING_VALUES_COLORS,
   MARKETING_VALUES_ICONS,
@@ -14,20 +20,72 @@ export type MarketingValuesBlockProps = {
   title: string;
   subtitle: string;
   items: Array<{ title: string; description: string }>;
+  testID?: string;
+  emptyStateTitle?: string;
+  emptyStateSubtitle?: string;
+  emptyIllustration?: ReactNode;
+  emptyIllustrationBackdrop?: boolean;
 };
+
+const DEFAULT_VALUES_EMPTY_TITLE = 'Пока нет блоков';
+const DEFAULT_VALUES_EMPTY_SUBTITLE =
+  'Карточки ценностей появятся здесь, когда данные будут доступны.';
 
 export const MarketingValuesBlock = memo(function MarketingValuesBlock({
   title,
   subtitle,
   items,
+  testID,
+  emptyStateTitle = DEFAULT_VALUES_EMPTY_TITLE,
+  emptyStateSubtitle = DEFAULT_VALUES_EMPTY_SUBTITLE,
+  emptyIllustration,
+  emptyIllustrationBackdrop,
 }: MarketingValuesBlockProps) {
+  const scheme = useColorScheme();
+  const headerColor = Colors[scheme].text;
+  const subtitleMuted = scheme === 'dark' ? 'rgba(255,255,255,0.65)' : 'rgba(15,23,36,0.65)';
+  const symbolTint = scheme === 'dark' ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.45)';
+
+  if (items.length === 0) {
+    return (
+      <View style={styles.root} testID={testID}>
+        <View style={styles.header}>
+          <Typography variant='heading2' weight='bold' style={[styles.title, { color: headerColor }]}>
+            {title}
+          </Typography>
+          <Typography variant='caption' style={[styles.subtitle, { color: subtitleMuted }]}>
+            {subtitle}
+          </Typography>
+        </View>
+
+        <IllustratedEmptyState
+          title={emptyStateTitle}
+          subtitle={emptyStateSubtitle}
+          testID={testID ? `${testID}-empty` : undefined}
+          illustrationBackdrop={emptyIllustrationBackdrop}
+          illustration={
+            emptyIllustration !== undefined ? (
+              emptyIllustration
+            ) : (
+              <SymbolView
+                name={{ ios: 'doc.text.magnifyingglass', android: 'find_in_page', web: 'find_in_page' }}
+                size={s(28)}
+                tintColor={symbolTint}
+              />
+            )
+          }
+        />
+      </View>
+    );
+  }
+
   return (
-    <View style={styles.root}>
+    <View style={styles.root} testID={testID}>
       <View style={styles.header}>
-        <Typography variant='heading2' weight='bold' style={styles.title}>
+        <Typography variant='heading2' weight='bold' style={[styles.title, { color: headerColor }]}>
           {title}
         </Typography>
-        <Typography variant='caption' style={styles.subtitle}>
+        <Typography variant='caption' style={[styles.subtitle, { color: subtitleMuted }]}>
           {subtitle}
         </Typography>
       </View>

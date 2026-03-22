@@ -57,7 +57,7 @@ export const MarketingDownloadBlock = memo(function MarketingDownloadBlock({
 
 const styles = StyleSheet.create({
   root: {
-    marginTop: vs(16),
+    marginTop: vs(52),
     borderRadius: ms(16),
     marginHorizontal: s(16),
     paddingTop: vs(35),
@@ -66,6 +66,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#CFE9FF',
     overflow: 'hidden',
     minHeight: vs(400),
+    marginBottom: vs(52),
   },
   content: {
     width: s(273),

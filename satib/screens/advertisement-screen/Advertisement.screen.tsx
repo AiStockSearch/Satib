@@ -1,7 +1,8 @@
 import React, { memo, useCallback } from 'react';
-import { FlatList, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { AppHeader } from '@/components/AppHeader';
+import { AppHeader } from '@/wrapper/AppHeader';
+import { ScrollPaginatedFlatList } from '@/wrapper/ScrollPaginatedFlatList';
 import { Typography } from '@/components/Typography';
 import { s, vs } from '@/utils/scale';
 
@@ -23,9 +24,10 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
   onPressEdit,
   onPressDelete,
   onPressMore,
+  listRef,
+  listHasMore,
+  onListLoadMore,
 }: AdvertisementViewProps) {
-  const cartBadge = cartCount > 0 ? 'dot' : undefined;
-
   const renderItem = useCallback(
     ({ item }: { item: AdvertisementItemModel }) => (
       <AdvertisementScreenListItem
@@ -42,16 +44,17 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
   return (
     <View style={[styles.screen, { backgroundColor: screenBg }]}>
       <AppHeader
+        variant='listing'
         title={headerTitle}
         canGoBack
         onPressBack={onPressBack}
         rightActions={[
           {
-            key: 'cart',
-            accessibilityLabel: 'cart',
-            icon: { ios: 'cart', android: 'shopping_cart', web: 'shopping_cart' } as any,
-            onPress: () => undefined,
-            badge: cartBadge,
+            key: 'filter',
+            accessibilityLabel: filterLabel,
+            icon: { ios: 'slider.horizontal.3', android: 'tune', web: 'tune' } as const,
+            onPress: onPressFilter,
+            ...(cartCount > 0 ? { badge: cartCount } : {}),
           },
         ]}
       />
@@ -62,17 +65,21 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
         onPressSearch={onPressSearch}
       />
 
-      <FlatList
+      <ScrollPaginatedFlatList<AdvertisementItemModel>
+        ref={listRef}
         data={items}
         keyExtractor={(x) => x.id}
         renderItem={renderItem}
         contentContainerStyle={styles.listContent}
         ItemSeparatorComponent={AdvertisementScreenListSeparator}
-        ListFooterComponent={
+        onLoadMore={onListLoadMore}
+        hasMore={listHasMore}
+        loadMoreDistanceFromBottomPx={200}
+        renderListFooter={({ itemCount }) => (
           <Typography variant='caption' weight='regular' style={styles.footerText}>
-            Всего объявлений: {items.length}
+            Всего объявлений: {itemCount}
           </Typography>
-        }
+        )}
       />
     </View>
   );

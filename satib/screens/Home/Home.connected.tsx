@@ -4,6 +4,7 @@ import { useLingui } from '@lingui/react';
 import { t } from '@lingui/macro';
 
 import type { AppStackParamList } from '@/navigation/types';
+import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
 
 import { HomeView } from './Home.screen';
 import type { HomeSectionItem, HomeViewModel } from './Home.types';
@@ -23,6 +24,7 @@ export function HomeScreen({ navigation }: Props) {
       id: 'real-estate-1',
       title: i18n._(t`Квартира в новостройке`),
       subtitle: i18n._(t`92 м² • 5 этаж • Ташкент`),
+      priceText: '',
       badge: i18n._(t`Популярное`),
       image: imgRealEstate,
     };
@@ -30,12 +32,14 @@ export function HomeScreen({ navigation }: Props) {
       id: 'real-estate-2',
       title: i18n._(t`Дом с участком`),
       subtitle: i18n._(t`6 соток • 3 комнаты • Чирчик`),
+      priceText: '',
       image: imgRealEstate,
     };
     const realEstate3: HomeSectionItem = {
       id: 'real-estate-3',
       title: i18n._(t`Коммерческое помещение`),
       subtitle: i18n._(t`120 м² • Центр • Отличная локация`),
+      priceText: '',
       badge: i18n._(t`Скидка`),
       image: imgRealEstate,
     };
@@ -44,12 +48,14 @@ export function HomeScreen({ navigation }: Props) {
       id: 'transport-1',
       title: i18n._(t`Автомобиль в отличном состоянии`),
       subtitle: i18n._(t`2018 • 78 000 км • Торг`),
+      priceText: '',
       image: imgTransport,
     };
     const transport2: HomeSectionItem = {
       id: 'transport-2',
       title: i18n._(t`Мотоцикл для города`),
       subtitle: i18n._(t`2020 • 9 500 км`),
+      priceText: '',
       badge: i18n._(t`Горячее`),
       image: imgTransport,
     };
@@ -57,6 +63,7 @@ export function HomeScreen({ navigation }: Props) {
       id: 'transport-3',
       title: i18n._(t`Грузовой автомобиль`),
       subtitle: i18n._(t`2016 • 4.5 т • Проверено`),
+      priceText: '',
       image: imgTransport,
     };
 
@@ -64,12 +71,14 @@ export function HomeScreen({ navigation }: Props) {
       id: 'building-1',
       title: i18n._(t`Материалы для ремонта`),
       subtitle: i18n._(t`Цены от производителя • Доставка`),
+      priceText: '',
       image: imgBuilding,
     };
     const building2: HomeSectionItem = {
       id: 'building-2',
       title: i18n._(t`Бригада строителей`),
       subtitle: i18n._(t`Ремонт • Отделка • Гарантия`),
+      priceText: '',
       badge: i18n._(t`Рекомендовано`),
       image: imgBuilding,
     };
@@ -77,6 +86,7 @@ export function HomeScreen({ navigation }: Props) {
       id: 'building-3',
       title: i18n._(t`Окна и двери`),
       subtitle: i18n._(t`Под заказ • С замером`),
+      priceText: '',
       image: imgBuilding,
     };
 
@@ -84,12 +94,14 @@ export function HomeScreen({ navigation }: Props) {
       id: 'rec-1',
       title: i18n._(t`Уютная квартира рядом с парком`),
       subtitle: i18n._(t`88 м² • Виды • Спокойный район`),
+      priceText: '',
       image: imgRecommendation,
     };
     const rec2: HomeSectionItem = {
       id: 'rec-2',
       title: i18n._(t`Техника для дома`),
       subtitle: i18n._(t`Новые поступления • Limited`),
+      priceText: '',
       badge: i18n._(t`Новое`),
       image: imgRecommendation,
     };
@@ -97,6 +109,7 @@ export function HomeScreen({ navigation }: Props) {
       id: 'rec-3',
       title: i18n._(t`Популярное предложение недели`),
       subtitle: i18n._(t`Сравните цены и выберите лучшее`),
+      priceText: '',
       image: imgRecommendation,
     };
 
@@ -135,6 +148,20 @@ export function HomeScreen({ navigation }: Props) {
     [navigation]
   );
 
-  return <HomeView vm={vm} onPressItem={onPressItem} />;
+  const appHeaderRightActions = useMemo(
+    (): AppHeaderAction[] => [
+      {
+        key: 'notifications',
+        testID: 'home-notifications-button',
+        accessibilityLabel: i18n._(t`Уведомления`),
+        icon: { ios: 'bell', android: 'notifications', web: 'notifications' } as const,
+        onPress: () => undefined,
+        badge: 'dot',
+      },
+    ],
+    [i18n]
+  );
+
+  return <HomeView vm={vm} onPressItem={onPressItem} appHeaderRightActions={appHeaderRightActions} />;
 }
 

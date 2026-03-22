@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
   },
   filterBtn: {
     flex: 1,
-    minHeight: vs(42),
+    minHeight: vs(35),
     borderRadius: 10,
     backgroundColor: '#fff',
     paddingHorizontal: s(12),

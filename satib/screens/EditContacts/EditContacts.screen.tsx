@@ -1,7 +1,7 @@
 import React, { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { AppHeader } from '@/components/AppHeader';
+import { AppHeader } from '@/wrapper/AppHeader';
 import { PrimaryCtaButton } from '@/components/Molecules/PrimaryCtaButton';
 import { SettingsFormSelectRow } from '@/components/Molecules/SettingsFormSelectRow';
 import { SettingsFormTextField } from '@/components/Molecules/SettingsFormTextField';

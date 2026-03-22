@@ -1,15 +1,19 @@
-import React, { memo, useCallback, useMemo, type ReactElement } from 'react';
+import React, { memo, useCallback, useMemo, useRef, useState, type ReactElement } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
+import type { ScrollPaginatedFlatListHandle } from '@/wrapper/ScrollPaginatedFlatList';
 import { useColorScheme } from '@/components/useColorScheme';
 import type { AppStackParamList } from '@/navigation/types';
 
 import { AdvertisementScreenView } from '@/screens/advertisement-screen/Advertisement.screen';
 import type { AdvertisementItemModel, AdvertisementViewProps } from '@/types/advertisementScreen.types';
+
+const PAGE_SIZE = 10;
+const TOTAL_ITEMS = 45;
 
 function AdvertisementScreenInner(): ReactElement {
   const { i18n } = useLingui();
@@ -35,30 +39,48 @@ function AdvertisementScreenInner(): ReactElement {
   const onPressDelete = useCallback((_id: string) => undefined, []);
   const onPressMore = useCallback((_id: string) => undefined, []);
 
-  const items = useMemo<AdvertisementItemModel[]>(
-    () => [
-      {
-        id: 'ad-1',
-        title: 'HP Pavilion 15, 2021 года выпуска...',
+  const fullCatalog = useMemo<AdvertisementItemModel[]>(() => {
+    const out: AdvertisementItemModel[] = [];
+    for (let i = 0; i < TOTAL_ITEMS; i += 1) {
+      const moderated = i % 4 === 1;
+      out.push({
+        id: `ad-${i + 1}`,
+        title: `HP Pavilion 15, объявление ${i + 1}...`,
         priceText: '278 878 сум',
         locationText: 'Ташкент, Алмазарский р-н',
-        status: 'active',
-        statusText: 'Активно еще 13 дней',
-        counts: { views: 15, likes: 15, calls: 15, messages: 15 },
-      },
-      {
-        id: 'ad-2',
-        title: 'HP Pavilion 15, 2021 года выпуска...',
-        priceText: '278 878 сум',
-        locationText: 'Ташкент, Алмазарский р-н',
-        status: 'moderation',
-        statusText: 'Проверяется модератором',
-        statusHint: 'Обычно это занимает до 24 часов',
-        counts: { views: 0, likes: 0, calls: 0, messages: 0 },
-      },
-    ],
-    []
-  );
+        status: moderated ? 'moderation' : 'active',
+        statusText: moderated ? 'Проверяется модератором' : 'Активно еще 13 дней',
+        statusHint: moderated ? 'Обычно это занимает до 24 часов' : undefined,
+        counts: { views: i, likes: i, calls: i, messages: i },
+      });
+    }
+    return out;
+  }, []);
+
+  const items = useMemo(() => fullCatalog.slice(0, PAGE_SIZE), [fullCatalog]);
+
+  const listRef = useRef<ScrollPaginatedFlatListHandle<AdvertisementItemModel>>(null);
+  const loadedEndRef = useRef(PAGE_SIZE);
+  const [listHasMore, setListHasMore] = useState(true);
+
+  const onListLoadMore = useCallback(() => {
+    const end = loadedEndRef.current;
+    if (end >= fullCatalog.length) {
+      listRef.current?.cancelLoadMore();
+      setListHasMore(false);
+      return;
+    }
+
+    setTimeout(() => {
+      const next = Math.min(end + PAGE_SIZE, fullCatalog.length);
+      const slice = fullCatalog.slice(end, next);
+      loadedEndRef.current = next;
+      if (next >= fullCatalog.length) {
+        setListHasMore(false);
+      }
+      listRef.current?.appendItems(slice);
+    }, 400);
+  }, [fullCatalog]);
 
   const viewProps = useMemo<AdvertisementViewProps>(() => {
     return {
@@ -67,6 +89,9 @@ function AdvertisementScreenInner(): ReactElement {
       cartCount: 5,
       filterLabel,
       items,
+      listRef,
+      listHasMore,
+      onListLoadMore,
       onPressBack,
       onPressFilter,
       onPressSearch,
@@ -79,6 +104,8 @@ function AdvertisementScreenInner(): ReactElement {
     filterLabel,
     headerTitle,
     items,
+    listHasMore,
+    onListLoadMore,
     onPressAdvertise,
     onPressBack,
     onPressDelete,
