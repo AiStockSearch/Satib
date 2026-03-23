@@ -110,6 +110,24 @@ jest.mock('@/components/Modal/ActivePromotionsModal', () => {
   };
 });
 
+jest.mock('@/components/Modal/ActionModal', () => {
+  return {
+    ActionModal: () => null,
+  };
+});
+
+jest.mock('@/components/Modal/ListingActionsModal', () => {
+  return {
+    ListingActionsModal: () => null,
+  };
+});
+
+jest.mock('@/components/Modal/AdvertisementStatusesModal', () => {
+  return {
+    AdvertisementStatusesModal: () => null,
+  };
+});
+
 jest.mock('@/screens/advertisement-screen/components/AdvertisementScreenListItem', () => {
   const React = require('react');
   const { Text } = require('react-native');
@@ -144,6 +162,7 @@ function buildProps(overrides: Partial<AdvertisementViewProps> = {}): Advertisem
     onPressEdit: jest.fn(),
     onPressDelete: jest.fn(),
     onPressMore: jest.fn(),
+    onPressHeaderStatus: jest.fn(),
     ...overrides,
   };
 }

@@ -11,6 +11,7 @@ import { useModalVisible } from '@/wrapper/Modal/action.modal';
 import type { AppStackParamList } from '@/navigation/types';
 
 import { AdvertisementScreenView } from '@/screens/advertisement-screen/Advertisement.screen';
+import type { AdvertisementStatusStatItem, ListingActionItem } from '@/components/Modal';
 import type { AdvertisementItemModel, AdvertisementSortKey, AdvertisementViewProps } from '@/types/advertisementScreen.types';
 import { sortAdvertisements } from './Advertisement.sorting.utils';
 import type { SearchItem } from '@/components/Modal/SearchableListModal';
@@ -42,6 +43,9 @@ function AdvertisementScreenInner(): ReactElement {
   const { visible: sortingModalVisible, show: showSortingModal, hide: hideSortingModal } = useModalVisible();
   const { visible: searchModalVisible, show: showSearchModal, hide: hideSearchModal } = useModalVisible();
   const { visible: activePromotionsModalVisible, show: showActivePromotionsModal, hide: hideActivePromotionsModal } = useModalVisible();
+  const { visible: listingActionsModalVisible, show: showListingActionsModal, hide: hideListingActionsModal } = useModalVisible();
+  const { visible: deactivateModalVisible, show: showDeactivateModal, hide: hideDeactivateModal } = useModalVisible();
+  const { visible: statusListModalVisible, show: showStatusListModal, hide: hideStatusListModal } = useModalVisible();
 
   const screenBg = scheme === 'dark' ? 'rgba(255,255,255,0.03)' : '#F2F3F5';
   const headerTitle = i18n._(t`Мои объявления`);
@@ -172,10 +176,15 @@ function AdvertisementScreenInner(): ReactElement {
   }, [hideSearchModal]);
   const onPressAdvertise = useCallback((_id: string) => undefined, []);
   const onPressEdit = useCallback((_id: string) => undefined, []);
-  const onPressDelete = useCallback((_id: string) => undefined, []);
+  const onPressDelete = useCallback((_id: string) => {
+    showDeactivateModal();
+  }, [showDeactivateModal]);
   const onPressMore = useCallback((_id: string) => {
-    showActivePromotionsModal();
-  }, [showActivePromotionsModal]);
+    showListingActionsModal();
+  }, [showListingActionsModal]);
+  const onPressHeaderStatus = useCallback(() => {
+    showStatusListModal();
+  }, [showStatusListModal]);
   const activePromotionsItems = useMemo(
     () => [
       { id: 'top', title: 'Поднятие в топ', statusText: 'Осталось: 30 дней', iconName: 'chart.bar.fill', iconColor: '#6EC684', iconBg: 'rgba(110,198,132,0.18)' as const },
@@ -187,6 +196,47 @@ function AdvertisementScreenInner(): ReactElement {
     ],
     [],
   );
+  const listingActionItems = useMemo<ListingActionItem[]>(
+    () => [
+      { id: 'edit', label: 'Редактировать', iconName: 'pencil.and.outline' },
+      { id: 'autorenew', label: 'Включить автопродление', iconName: 'arrow.triangle.2.circlepath' },
+      { id: 'promotions', label: 'Активные продвижения', iconName: 'bolt' },
+      { id: 'deactivate', label: 'Деактивировать', iconName: 'trash', iconColor: '#DA354D', textColor: '#DA354D' },
+    ],
+    [],
+  );
+  const statusListItems = useMemo<AdvertisementStatusStatItem[]>(
+    () => [
+      { id: 'all', label: 'Все объявления', count: 2 },
+      { id: 'active', label: 'Активные', count: 1 },
+      { id: 'inactive', label: 'Неактивные', count: 0 },
+      { id: 'moderation', label: 'На модерации', count: 1 },
+      { id: 'archive', label: 'Архив', count: 0 },
+    ],
+    [],
+  );
+  const onSelectStatusListItem = useCallback((_id: string) => {
+    hideStatusListModal();
+  }, [hideStatusListModal]);
+  const onSelectListingAction = useCallback(
+    (id: string) => {
+      if (id === 'promotions') {
+        hideListingActionsModal();
+        showActivePromotionsModal();
+        return;
+      }
+      if (id === 'deactivate') {
+        hideListingActionsModal();
+        showDeactivateModal();
+        return;
+      }
+      hideListingActionsModal();
+    },
+    [hideListingActionsModal, showActivePromotionsModal, showDeactivateModal],
+  );
+  const onConfirmDeactivate = useCallback(() => {
+    hideDeactivateModal();
+  }, [hideDeactivateModal]);
 
   const fullCatalog = useMemo<AdvertisementItemModel[]>(() => {
     const out: AdvertisementItemModel[] = [];
@@ -266,6 +316,7 @@ function AdvertisementScreenInner(): ReactElement {
       onPressEdit,
       onPressDelete,
       onPressMore,
+      onPressHeaderStatus,
       sortingModalVisible,
       onCloseSortingModal: hideSortingModal,
       onSelectSorting,
@@ -283,6 +334,17 @@ function AdvertisementScreenInner(): ReactElement {
       activePromotionsModalVisible,
       onCloseActivePromotionsModal: hideActivePromotionsModal,
       activePromotionsItems,
+      listingActionsModalVisible,
+      onCloseListingActionsModal: hideListingActionsModal,
+      onSelectListingAction,
+      listingActionItems,
+      deactivateModalVisible,
+      onConfirmDeactivate,
+      onCloseDeactivateModal: hideDeactivateModal,
+      statusListModalVisible,
+      onCloseStatusListModal: hideStatusListModal,
+      onSelectStatusListItem,
+      statusListItems,
     };
   }, [
     filterLabel,
@@ -295,6 +357,7 @@ function AdvertisementScreenInner(): ReactElement {
     onPressDelete,
     onPressEdit,
     onPressFilter,
+    onPressHeaderStatus,
     onPressMore,
     onPressSearch,
     onSearchModalLoadMore,
@@ -304,8 +367,17 @@ function AdvertisementScreenInner(): ReactElement {
     onSelectSorting,
     activePromotionsItems,
     activePromotionsModalVisible,
+    deactivateModalVisible,
     hideActivePromotionsModal,
+    hideDeactivateModal,
+    hideListingActionsModal,
+    hideStatusListModal,
+    listingActionItems,
+    listingActionsModalVisible,
+    onConfirmDeactivate,
     onCloseSearchModal,
+    onSelectListingAction,
+    onSelectStatusListItem,
     searchModalErrorText,
     searchModalHasMore,
     searchModalItems,
@@ -313,6 +385,8 @@ function AdvertisementScreenInner(): ReactElement {
     searchModalVisible,
     searchQuery,
     hideSortingModal,
+    statusListItems,
+    statusListModalVisible,
     sortingModalVisible,
     screenBg,
   ]);

@@ -4,6 +4,8 @@ export { SortingModal, SortingModalConnected, SortingModalScreen } from './Sorti
 export { ActionModal } from './ActionModal';
 export { StatusModal } from './StatusModal';
 export { ActivePromotionsModal } from './ActivePromotionsModal';
+export { ListingActionsModal } from './ListingActionsModal';
+export { AdvertisementStatusesModal } from './AdvertisementStatusesModal';
 export type {
   PaymentMethodDraft,
   PaymentMethodItem,
@@ -23,3 +25,5 @@ export type { SortingModalProps, SortingModalScreenProps, SortingOptionItem } fr
 export type { ActionModalProps } from './ActionModal';
 export type { StatusModalProps } from './StatusModal';
 export type { ActivePromotionsModalProps, PromotionItem } from './ActivePromotionsModal';
+export type { ListingActionsModalProps, ListingActionItem } from './ListingActionsModal';
+export type { AdvertisementStatusesModalProps, AdvertisementStatusStatItem } from './AdvertisementStatusesModal';

@@ -1,6 +1,6 @@
 import type { RefObject } from 'react';
 import type { SearchItem } from '@/components/Modal/SearchableListModal';
-import type { PromotionItem } from '@/components/Modal';
+import type { AdvertisementStatusStatItem, ListingActionItem, PromotionItem } from '@/components/Modal';
 
 import type { ScrollPaginatedFlatListHandle } from '@/wrapper/ScrollPaginatedFlatList';
 
@@ -42,6 +42,7 @@ export type AdvertisementViewProps = {
   onPressEdit: (id: string) => void;
   onPressDelete: (id: string) => void;
   onPressMore: (id: string) => void;
+  onPressHeaderStatus: () => void;
   sortingModalVisible?: boolean;
   onCloseSortingModal?: () => void;
   onSelectSorting?: (id: string) => void;
@@ -59,6 +60,17 @@ export type AdvertisementViewProps = {
   activePromotionsModalVisible?: boolean;
   onCloseActivePromotionsModal?: () => void;
   activePromotionsItems?: PromotionItem[];
+  listingActionsModalVisible?: boolean;
+  onCloseListingActionsModal?: () => void;
+  onSelectListingAction?: (id: string) => void;
+  listingActionItems?: ListingActionItem[];
+  deactivateModalVisible?: boolean;
+  onConfirmDeactivate?: () => void;
+  onCloseDeactivateModal?: () => void;
+  statusListModalVisible?: boolean;
+  onCloseStatusListModal?: () => void;
+  onSelectStatusListItem?: (id: string) => void;
+  statusListItems?: AdvertisementStatusStatItem[];
 
   /** Пагинация: ref на ScrollPaginatedFlatList — `appendItems` после ответа API. */
   listRef?: RefObject<ScrollPaginatedFlatListHandle<AdvertisementItemModel> | null>;

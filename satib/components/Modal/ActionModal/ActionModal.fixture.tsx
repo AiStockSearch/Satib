@@ -39,4 +39,28 @@ export default {
       testIDPrefix='fixture-action-block-user'
     />
   ),
+  DeactivateAdvertisement: () => (
+    <ActionModal
+      visible
+      title='Деактивировать объявление?'
+      description='Оно перестанет отображаться в поиске и ленте'
+      primaryLabel='Деактивировать'
+      secondaryLabel='Отмена'
+      onPrimaryPress={() => {}}
+      onSecondaryPress={() => {}}
+      testIDPrefix='fixture-action-deactivate-advertisement'
+    />
+  ),
+  LongDescription: () => (
+    <ActionModal
+      visible
+      title='Подтвердите действие'
+      description='Длинный текст для визуальной проверки переноса строк в модалке. Этот сценарий нужен для smoke-check в Cosmos, когда описание занимает 2-4 строки.'
+      primaryLabel='Подтвердить'
+      secondaryLabel='Отмена'
+      onPrimaryPress={() => {}}
+      onSecondaryPress={() => {}}
+      testIDPrefix='fixture-action-long-description'
+    />
+  ),
 };

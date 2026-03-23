@@ -4,7 +4,10 @@ import { StyleSheet, View } from 'react-native';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { ScrollPaginatedFlatList } from '@/wrapper/ScrollPaginatedFlatList';
 import { Typography } from '@/components/Typography';
+import { ActionModal } from '@/components/Modal/ActionModal';
 import { ActivePromotionsModal } from '@/components/Modal/ActivePromotionsModal';
+import { AdvertisementStatusesModal } from '@/components/Modal/AdvertisementStatusesModal';
+import { ListingActionsModal } from '@/components/Modal/ListingActionsModal';
 import { SearchableListModal } from '@/components/Modal/SearchableListModal';
 import { SortingModal } from '@/components/Modal/SortingModal';
 import { s, vs } from '@/utils/scale';
@@ -30,6 +33,7 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
   onPressEdit,
   onPressDelete,
   onPressMore,
+  onPressHeaderStatus,
   sortingModalVisible = false,
   onCloseSortingModal,
   onSelectSorting,
@@ -47,6 +51,17 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
   activePromotionsModalVisible = false,
   onCloseActivePromotionsModal,
   activePromotionsItems = [],
+  listingActionsModalVisible = false,
+  onCloseListingActionsModal,
+  onSelectListingAction,
+  listingActionItems = [],
+  deactivateModalVisible = false,
+  onConfirmDeactivate,
+  onCloseDeactivateModal,
+  statusListModalVisible = false,
+  onCloseStatusListModal,
+  onSelectStatusListItem,
+  statusListItems = [],
   listRef,
   listHasMore,
   onListLoadMore,
@@ -76,7 +91,7 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
             key: 'filter',
             accessibilityLabel: filterLabel,
             icon: { ios: 'slider.horizontal.3', android: 'tune', web: 'tune' } as const,
-            onPress: onPressFilter,
+            onPress: onPressHeaderStatus,
             ...(cartCount > 0 ? { badge: cartCount } : {}),
           },
         ]}
@@ -133,6 +148,28 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
         closeLabel="Закрыть"
         onClose={onCloseActivePromotionsModal ?? noop}
         items={activePromotionsItems}
+      />
+      <ListingActionsModal
+        visible={listingActionsModalVisible}
+        onClose={onCloseListingActionsModal ?? noop}
+        items={listingActionItems}
+        onSelect={onSelectListingAction ?? noopWithId}
+      />
+      <AdvertisementStatusesModal
+        visible={statusListModalVisible}
+        onClose={onCloseStatusListModal ?? noop}
+        items={statusListItems}
+        onSelect={onSelectStatusListItem ?? noopWithId}
+      />
+      <ActionModal
+        visible={deactivateModalVisible}
+        title="Деактивировать объявление?"
+        description="Оно перестанет отображаться в поиске и ленте"
+        primaryLabel="Деактивировать"
+        secondaryLabel="Отмена"
+        onPrimaryPress={onConfirmDeactivate ?? noop}
+        onSecondaryPress={onCloseDeactivateModal ?? noop}
+        testIDPrefix="advertisement-deactivate"
       />
     </View>
   );

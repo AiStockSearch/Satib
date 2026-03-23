@@ -4,25 +4,23 @@ import { ms, s, vs } from '@/utils/scale';
 
 export const statusModalStyles = StyleSheet.create({
   card: {
-    backgroundColor: '#F2F2F3',
     borderRadius: ms(16),
-    paddingHorizontal: s(20),
     paddingTop: vs(28),
     paddingBottom: vs(24),
     width: '100%',
     alignItems: 'center',
   },
   mailIconWrap: {
-    width: s(116),
-    height: s(116),
+    width: s(100),
+    height: s(100),
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: vs(24),
   },
   successOuter: {
-    width: s(110),
-    height: s(110),
-    borderRadius: s(55),
+    width: s(100),
+    height: s(100),
+    borderRadius: s(45),
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: vs(24),
@@ -42,12 +40,13 @@ export const statusModalStyles = StyleSheet.create({
   description: {
     textAlign: 'center',
     color: '#949DA5',
-    lineHeight: 41 / 2,
+    fontSize: ms(14),
+    lineHeight: ms(16),
     marginBottom: vs(28),
   },
   button: {
-    minHeight: vs(56),
-    borderRadius: ms(14),
+    minHeight: vs(38),
+    borderRadius: ms(8),
     alignSelf: 'stretch',
     alignItems: 'center',
     justifyContent: 'center',

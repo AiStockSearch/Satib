@@ -86,4 +86,23 @@ export default {
       onClose={() => {}}
     />
   ),
+  ExpiredOnly: () => (
+    <ActivePromotionsModal
+      visible
+      title='Активные продвижения'
+      closeLabel='Закрыть'
+      items={[
+        {
+          id: 'reels-expired',
+          title: 'Reels',
+          statusText: 'Срок истек',
+          statusColor: '#DA354D',
+          iconName: 'play.rectangle.fill',
+          iconColor: '#DC8195',
+          iconBg: 'rgba(220,129,149,0.18)',
+        },
+      ]}
+      onClose={() => {}}
+    />
+  ),
 };

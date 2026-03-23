@@ -46,6 +46,7 @@ function buildProps(overrides: Partial<AdvertisementViewProps> = {}): Advertisem
     onPressEdit: noopId,
     onPressDelete: noopId,
     onPressMore: noopId,
+    onPressHeaderStatus: noop,
     ...overrides,
   };
 }
@@ -77,6 +78,132 @@ export default {
     <WithProviders>
       <View style={{ flex: 1 }}>
         <AdvertisementScreenView {...buildProps({ items: [sampleItems[0]!] })} />
+      </View>
+    </WithProviders>
+  ),
+  SortingModalOpen: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <AdvertisementScreenView {...buildProps({ sortingModalVisible: true })} />
+      </View>
+    </WithProviders>
+  ),
+  SearchModalOpen: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <AdvertisementScreenView
+          {...buildProps({
+            searchModalVisible: true,
+            searchModalItems: [
+              { id: 'brand-1', label: 'Apple (iPhone)' },
+              { id: 'brand-2', label: 'Samsung' },
+              { id: 'brand-3', label: 'Xiaomi' },
+            ],
+            searchModalQuery: 'ap',
+          })}
+        />
+      </View>
+    </WithProviders>
+  ),
+  SearchModalLoading: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <AdvertisementScreenView
+          {...buildProps({
+            searchModalVisible: true,
+            searchModalLoading: true,
+            searchModalItems: [],
+            searchModalQuery: 'sam',
+          })}
+        />
+      </View>
+    </WithProviders>
+  ),
+  SearchModalError: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <AdvertisementScreenView
+          {...buildProps({
+            searchModalVisible: true,
+            searchModalErrorText: 'Не удалось загрузить бренды. Попробуйте снова.',
+            searchModalItems: [],
+            searchModalQuery: 'iph',
+          })}
+        />
+      </View>
+    </WithProviders>
+  ),
+  SearchModalEmptyResult: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <AdvertisementScreenView
+          {...buildProps({
+            searchModalVisible: true,
+            searchModalItems: [],
+            searchModalQuery: 'non-existent-brand',
+          })}
+        />
+      </View>
+    </WithProviders>
+  ),
+  ActivePromotionsModalOpen: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <AdvertisementScreenView
+          {...buildProps({
+            activePromotionsModalVisible: true,
+            activePromotionsItems: [
+              { id: 'top', title: 'Поднятие в топ', statusText: 'Осталось: 30 дней', iconName: 'chart.bar.fill', iconColor: '#6EC684', iconBg: 'rgba(110,198,132,0.18)' },
+              { id: 'price', title: 'Выделение цены', statusText: 'Осталось: 1 день', statusColor: '#DA354D', iconName: 'tag.fill', iconColor: '#F0A85E', iconBg: 'rgba(240,168,94,0.18)' },
+            ],
+          })}
+        />
+      </View>
+    </WithProviders>
+  ),
+  ListingActionsModalOpen: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <AdvertisementScreenView
+          {...buildProps({
+            listingActionsModalVisible: true,
+            listingActionItems: [
+              { id: 'edit', label: 'Редактировать', iconName: 'pencil.and.outline' },
+              { id: 'autorenew', label: 'Включить автопродление', iconName: 'arrow.triangle.2.circlepath' },
+              { id: 'promotions', label: 'Активные продвижения', iconName: 'bolt' },
+              { id: 'deactivate', label: 'Деактивировать', iconName: 'trash', iconColor: '#DA354D', textColor: '#DA354D' },
+            ],
+          })}
+        />
+      </View>
+    </WithProviders>
+  ),
+  AdvertisementStatusesModalOpen: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <AdvertisementScreenView
+          {...buildProps({
+            statusListModalVisible: true,
+            statusListItems: [
+              { id: 'all', label: 'Все объявления', count: 2 },
+              { id: 'active', label: 'Активные', count: 1 },
+              { id: 'inactive', label: 'Неактивные', count: 0 },
+              { id: 'moderation', label: 'На модерации', count: 1 },
+              { id: 'archive', label: 'Архив', count: 0 },
+            ],
+          })}
+        />
+      </View>
+    </WithProviders>
+  ),
+  DeactivateConfirmModalOpen: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <AdvertisementScreenView
+          {...buildProps({
+            deactivateModalVisible: true,
+          })}
+        />
       </View>
     </WithProviders>
   ),

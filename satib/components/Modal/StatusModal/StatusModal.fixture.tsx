@@ -47,4 +47,28 @@ export default {
       testIDPrefix='fixture-status-user-blocked'
     />
   ),
+  ConfirmEmailWithHighlighted: () => (
+    <StatusModal
+      visible
+      iconType='mail'
+      title='Подтвердите свою почту!'
+      description='На ваш электронный адрес отправлено письмо. Если не пришло, напишите нам на '
+      highlightedText='support@satib.uz'
+      buttonLabel='Готово'
+      onClose={() => {}}
+      testIDPrefix='fixture-status-confirm-email-highlighted'
+    />
+  ),
+  SuccessWithHighlightedText: () => (
+    <StatusModal
+      visible
+      iconType='success'
+      title='Проверка завершена'
+      description='Если у вас остались вопросы, свяжитесь с нами: '
+      highlightedText='hello@satib.uz'
+      buttonLabel='Понятно'
+      onClose={() => {}}
+      testIDPrefix='fixture-status-success-highlighted'
+    />
+  ),
 };
