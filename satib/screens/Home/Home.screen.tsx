@@ -44,7 +44,12 @@ export function HomeView({ vm, onPressItem, onPressCategory, appHeaderRightActio
     []
   );
 
-  const footerStyles = { height: insets.bottom + vs(30) };
+  const footerStyles = React.useMemo(
+    () => ({
+      height: insets.bottom + vs(30),
+    }),
+    [insets.bottom],
+  );
   const [searchQuery, setSearchQuery] = React.useState('');
 
   return (
@@ -106,13 +111,10 @@ export function HomeView({ vm, onPressItem, onPressCategory, appHeaderRightActio
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor:'#fff',
+    backgroundColor: '#fff',
   },
   listContent: {
     paddingBottom: 28,
-  },
-  footerSpacer: {
-    height: 16,
   },
 });
 

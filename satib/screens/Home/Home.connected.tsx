@@ -126,7 +126,6 @@ export function HomeScreen({ navigation }: Props) {
       accordionTitle: i18n._(t`Популярные предложения`),
       accordionItems: (() => {
         const base = [realEstate1, transport2, building2, realEstate2, transport1];
-        // В макете и по задаче это "50-100"; тут делаем заметный объём, чтобы увидеть бесконечное поведение.
         return Array.from({ length: 18 }, (_, idx) => {
           const item = base[idx % base.length];
           return { ...item, id: `${item.id}-acc-${idx}` };

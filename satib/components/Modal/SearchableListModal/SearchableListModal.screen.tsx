@@ -107,7 +107,7 @@ export function SearchableListModalScreen({
           <Typography style={styles.closeText}>{closeLabel}</Typography>
         </Pressable>
 
-        <Typography style={styles.title}>{title}</Typography>
+        <Typography weight='bold' style={styles.title}>{title}</Typography>
 
         {searchEnabled ? (
           <TextInput

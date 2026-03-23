@@ -5,6 +5,13 @@ import { act, render } from '@testing-library/react-native';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 
 import AdvertisementScreen from './Advertisement.connected';
+import {
+  trackSearchModalClose,
+  trackSearchModalLoadMore,
+  trackSearchModalOpen,
+  trackSearchModalQueryChange,
+  trackSearchModalSelect,
+} from '@/utils/searchModalAnalytics';
 
 let capturedProps: any;
 
@@ -29,6 +36,14 @@ jest.mock('@react-navigation/native', () => ({
 
 jest.mock('@/components/useColorScheme', () => ({
   useColorScheme: () => 'light',
+}));
+
+jest.mock('@/utils/searchModalAnalytics', () => ({
+  trackSearchModalOpen: jest.fn(),
+  trackSearchModalQueryChange: jest.fn(),
+  trackSearchModalSelect: jest.fn(),
+  trackSearchModalLoadMore: jest.fn(),
+  trackSearchModalClose: jest.fn(),
 }));
 
 describe('Advertisement.connected', () => {
@@ -101,5 +116,90 @@ describe('Advertisement.connected', () => {
 
     capturedProps.onPressBack();
     expect(mockNavigate).toHaveBeenCalledWith('Profile');
+  });
+
+  it('opens remote search modal and tracks analytics', () => {
+    jest.useFakeTimers();
+    mockCanGoBack.mockReturnValue(true);
+
+    render(
+      <LinguiProvider>
+        <AdvertisementScreen />
+      </LinguiProvider>
+    );
+
+    act(() => {
+      capturedProps.onPressSearch();
+      jest.runAllTimers();
+    });
+
+    expect(capturedProps.searchModalVisible).toBe(true);
+    expect(trackSearchModalOpen).toHaveBeenCalledWith({
+      modalId: 'advertisement-brand-search',
+      mode: 'single',
+      source: 'remote',
+    });
+    expect(capturedProps.searchModalItems.length).toBeGreaterThan(0);
+    jest.useRealTimers();
+  });
+
+  it('latest-only guard ignores stale responses for search query', () => {
+    jest.useFakeTimers();
+    mockCanGoBack.mockReturnValue(true);
+
+    render(
+      <LinguiProvider>
+        <AdvertisementScreen />
+      </LinguiProvider>
+    );
+
+    act(() => {
+      capturedProps.onSearchModalQueryChange('ap');
+      capturedProps.onSearchModalQueryChange('xi');
+      jest.runAllTimers();
+    });
+
+    expect(capturedProps.searchModalQuery).toBe('xi');
+    expect(
+      capturedProps.searchModalItems.every((x: { label: string }) => String(x.label).toLowerCase().includes('xi'))
+    ).toBe(true);
+    expect(trackSearchModalQueryChange).toHaveBeenCalledWith({
+      modalId: 'advertisement-brand-search',
+      queryLength: 2,
+      source: 'remote',
+    });
+    jest.useRealTimers();
+  });
+
+  it('tracks select/load-more/close analytics for search modal', () => {
+    jest.useFakeTimers();
+    mockCanGoBack.mockReturnValue(true);
+
+    render(
+      <LinguiProvider>
+        <AdvertisementScreen />
+      </LinguiProvider>
+    );
+
+    act(() => {
+      capturedProps.onPressSearch();
+      jest.runAllTimers();
+      capturedProps.onSearchModalLoadMore();
+      capturedProps.onSearchModalSelect(['brand-1']);
+      capturedProps.onCloseSearchModal();
+    });
+
+    expect(trackSearchModalLoadMore).toHaveBeenCalled();
+    expect(trackSearchModalSelect).toHaveBeenCalledWith({
+      modalId: 'advertisement-brand-search',
+      itemId: 'brand-1',
+      mode: 'single',
+      selectedCount: 1,
+    });
+    expect(trackSearchModalClose).toHaveBeenCalledWith({
+      modalId: 'advertisement-brand-search',
+      reason: 'single_select',
+    });
+    jest.useRealTimers();
   });
 });

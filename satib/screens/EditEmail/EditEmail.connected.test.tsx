@@ -14,6 +14,9 @@ jest.mock('./EditEmail.screen', () => ({
     return null;
   },
 }));
+jest.mock('@/components/Modal/StatusModal', () => ({
+  StatusModal: () => null,
+}));
 
 const mockCanGoBack = jest.fn();
 const mockGoBack = jest.fn();

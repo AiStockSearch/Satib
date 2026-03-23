@@ -14,6 +14,9 @@ jest.mock('./DeleteAccount.screen', () => ({
     return null;
   },
 }));
+jest.mock('@/components/Modal/ActionModal', () => ({
+  ActionModal: () => null,
+}));
 
 const mockCanGoBack = jest.fn();
 const mockGoBack = jest.fn();
@@ -77,7 +80,7 @@ describe('DeleteAccount.connected', () => {
     );
 
     expect(capturedProps.title).toBe('Удалить учётную запись');
-    expect(capturedProps.description).toBe('Скоро будет форма');
+    expect(capturedProps.description).toBe('Вы можете удалить аккаунт безвозвратно');
   });
 });
 

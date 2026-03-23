@@ -41,7 +41,7 @@ jest.mock('@/wrapper/AppHeader', () => {
   };
 });
 
-jest.mock('@/components/Modal', () => {
+jest.mock('@/components/Modal/SortingModal', () => {
   const React = require('react');
   const { Pressable, View } = require('react-native');
   return {
@@ -60,6 +60,51 @@ jest.mock('@/components/Modal', () => {
             { testID: 'sorting-modal-mock' },
             React.createElement(Pressable, { testID: 'sorting-modal-mock-close', onPress: onClose }),
             React.createElement(Pressable, { testID: 'sorting-modal-mock-select-old', onPress: () => onSelect('old') })
+          )
+        : null,
+  };
+});
+
+jest.mock('@/components/Modal/SearchableListModal', () => {
+  const React = require('react');
+  const { Pressable, View } = require('react-native');
+  return {
+    SearchableListModal: ({
+      visible,
+      onClose,
+      onChangeSelection,
+    }: {
+      visible: boolean;
+      onClose: () => void;
+      onChangeSelection?: (ids: string[]) => void;
+    }) =>
+      visible
+        ? React.createElement(
+            View,
+            { testID: 'search-modal-mock' },
+            React.createElement(Pressable, { testID: 'search-modal-mock-close', onPress: onClose }),
+            React.createElement(Pressable, { testID: 'search-modal-mock-select-apple', onPress: () => onChangeSelection?.(['brand-1']) })
+          )
+        : null,
+  };
+});
+
+jest.mock('@/components/Modal/ActivePromotionsModal', () => {
+  const React = require('react');
+  const { Pressable, View } = require('react-native');
+  return {
+    ActivePromotionsModal: ({
+      visible,
+      onClose,
+    }: {
+      visible: boolean;
+      onClose: () => void;
+    }) =>
+      visible
+        ? React.createElement(
+            View,
+            { testID: 'active-promotions-modal-mock' },
+            React.createElement(Pressable, { testID: 'active-promotions-modal-mock-close', onPress: onClose })
           )
         : null,
   };
@@ -168,5 +213,29 @@ describe('AdvertisementScreenView', () => {
 
     expect(onCloseSortingModal).toHaveBeenCalledTimes(1);
     expect(onSelectSorting).toHaveBeenCalledWith('old');
+  });
+
+  it('wires search modal callbacks', () => {
+    const onCloseSearchModal = jest.fn();
+    const onSearchModalSelect = jest.fn();
+
+    const { getByTestId } = render(
+      <LinguiProvider>
+        <AdvertisementScreenView
+          {...buildProps({
+            searchModalVisible: true,
+            onCloseSearchModal,
+            onSearchModalSelect,
+            searchModalItems: [{ id: 'brand-1', label: 'Apple' }],
+          })}
+        />
+      </LinguiProvider>
+    );
+
+    expect(getByTestId('search-modal-mock')).toBeTruthy();
+    fireEvent.press(getByTestId('search-modal-mock-close'));
+    fireEvent.press(getByTestId('search-modal-mock-select-apple'));
+    expect(onCloseSearchModal).toHaveBeenCalledTimes(1);
+    expect(onSearchModalSelect).toHaveBeenCalledWith(['brand-1']);
   });
 });

@@ -12,6 +12,15 @@ jest.mock('./ChatDialog.screen', () => ({
     return null;
   },
 }));
+jest.mock('@/components/Modal/ActionModal', () => ({
+  ActionModal: () => null,
+}));
+jest.mock('@/components/Modal/StatusModal', () => ({
+  StatusModal: () => null,
+}));
+jest.mock('@/components/Modal/SearchableListModal', () => ({
+  SearchableListModal: () => null,
+}));
 
 const mockCanGoBack = jest.fn();
 const mockGoBack = jest.fn();

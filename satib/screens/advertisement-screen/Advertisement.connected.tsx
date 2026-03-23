@@ -13,9 +13,19 @@ import type { AppStackParamList } from '@/navigation/types';
 import { AdvertisementScreenView } from '@/screens/advertisement-screen/Advertisement.screen';
 import type { AdvertisementItemModel, AdvertisementSortKey, AdvertisementViewProps } from '@/types/advertisementScreen.types';
 import { sortAdvertisements } from './Advertisement.sorting.utils';
+import type { SearchItem } from '@/components/Modal/SearchableListModal';
+import {
+  trackSearchModalClose,
+  trackSearchModalLoadMore,
+  trackSearchModalOpen,
+  trackSearchModalQueryChange,
+  trackSearchModalSelect,
+} from '@/utils/searchModalAnalytics';
 
 const PAGE_SIZE = 10;
 const TOTAL_ITEMS = 45;
+const SEARCH_PAGE_SIZE = 12;
+const SEARCH_MODAL_ID = 'advertisement-brand-search';
 const SORTING_OPTION_TO_KEY: Record<string, AdvertisementSortKey> = {
   new: 'new',
   old: 'old',
@@ -30,6 +40,8 @@ function AdvertisementScreenInner(): ReactElement {
   const scheme = useColorScheme();
   const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
   const { visible: sortingModalVisible, show: showSortingModal, hide: hideSortingModal } = useModalVisible();
+  const { visible: searchModalVisible, show: showSearchModal, hide: hideSearchModal } = useModalVisible();
+  const { visible: activePromotionsModalVisible, show: showActivePromotionsModal, hide: hideActivePromotionsModal } = useModalVisible();
 
   const screenBg = scheme === 'dark' ? 'rgba(255,255,255,0.03)' : '#F2F3F5';
   const headerTitle = i18n._(t`Мои объявления`);
@@ -66,11 +78,115 @@ function AdvertisementScreenInner(): ReactElement {
   const onPressFilter = useCallback(() => {
     showSortingModal();
   }, [showSortingModal]);
-  const onPressSearch = useCallback(() => undefined, []);
+  const allBrands = React.useMemo<SearchItem[]>(
+    () =>
+      [
+        'Apple (iPhone)', 'Xiaomi', 'Redmi', 'Poco', 'Realme', 'Oppo', 'Vivo', 'Huawei', 'Honor', 'Tecno',
+        'Infinix', 'Itel', 'Nokia', 'Samsung', 'OnePlus', 'Google Pixel', 'Sony', 'Asus', 'Lenovo', 'Motorola',
+      ].map((label, idx) => ({ id: `brand-${idx + 1}`, label, keywords: [label.toLowerCase()] })),
+    [],
+  );
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchModalItems, setSearchModalItems] = useState<SearchItem[]>([]);
+  const [searchModalLoading, setSearchModalLoading] = useState(false);
+  const [searchModalErrorText, setSearchModalErrorText] = useState<string | null>(null);
+  const [searchModalHasMore, setSearchModalHasMore] = useState(false);
+  const activeRequestIdRef = useRef(0);
+  const loadedSearchEndRef = useRef(0);
+  const searchModalCloseReasonRef = useRef<'close_button' | 'single_select'>('close_button');
+
+  const filterBrandsByQuery = useCallback(
+    (query: string) => allBrands.filter((x) => x.label.toLowerCase().includes(query.trim().toLowerCase())),
+    [allBrands],
+  );
+
+  const requestSearchPage = useCallback(
+    (query: string, mode: 'replace' | 'append') => {
+      const requestId = activeRequestIdRef.current + 1;
+      activeRequestIdRef.current = requestId;
+      setSearchModalLoading(true);
+      setSearchModalErrorText(null);
+
+      setTimeout(() => {
+        // latest-only guard: ignore stale responses
+        if (activeRequestIdRef.current !== requestId) {
+          return;
+        }
+        const filtered = filterBrandsByQuery(query);
+        if (mode === 'replace') {
+          const firstPage = filtered.slice(0, SEARCH_PAGE_SIZE);
+          loadedSearchEndRef.current = firstPage.length;
+          setSearchModalItems(firstPage);
+          setSearchModalHasMore(firstPage.length < filtered.length);
+        } else {
+          const currentEnd = loadedSearchEndRef.current;
+          const nextEnd = Math.min(currentEnd + SEARCH_PAGE_SIZE, filtered.length);
+          const nextPage = filtered.slice(currentEnd, nextEnd);
+          loadedSearchEndRef.current = nextEnd;
+          setSearchModalItems((prev) => [...prev, ...nextPage]);
+          setSearchModalHasMore(nextEnd < filtered.length);
+        }
+        setSearchModalLoading(false);
+      }, 250);
+    },
+    [filterBrandsByQuery],
+  );
+
+  const onPressSearch = useCallback(() => {
+    trackSearchModalOpen({ modalId: SEARCH_MODAL_ID, mode: 'single', source: 'remote' });
+    showSearchModal();
+    setSearchQuery('');
+    requestSearchPage('', 'replace');
+  }, [requestSearchPage, showSearchModal]);
+
+  const onSearchModalQueryChange = useCallback(
+    (query: string) => {
+      setSearchQuery(query);
+      trackSearchModalQueryChange({ modalId: SEARCH_MODAL_ID, queryLength: query.length, source: 'remote' });
+      requestSearchPage(query, 'replace');
+    },
+    [requestSearchPage],
+  );
+
+  const onSearchModalLoadMore = useCallback(() => {
+    trackSearchModalLoadMore({ modalId: SEARCH_MODAL_ID, source: 'remote', hasMoreBefore: searchModalHasMore });
+    if (!searchModalHasMore || searchModalLoading) return;
+    requestSearchPage(searchQuery, 'append');
+  }, [requestSearchPage, searchModalHasMore, searchModalLoading, searchQuery]);
+
+  const onSearchModalRetry = useCallback(() => {
+    requestSearchPage(searchQuery, 'replace');
+  }, [requestSearchPage, searchQuery]);
+
+  const onSearchModalSelect = useCallback((selectedIds: string[]) => {
+    const selectedId = selectedIds[0];
+    if (!selectedId) return;
+    trackSearchModalSelect({ modalId: SEARCH_MODAL_ID, itemId: selectedId, mode: 'single', selectedCount: 1 });
+    searchModalCloseReasonRef.current = 'single_select';
+  }, []);
+
+  const onCloseSearchModal = useCallback(() => {
+    trackSearchModalClose({ modalId: SEARCH_MODAL_ID, reason: searchModalCloseReasonRef.current });
+    searchModalCloseReasonRef.current = 'close_button';
+    hideSearchModal();
+  }, [hideSearchModal]);
   const onPressAdvertise = useCallback((_id: string) => undefined, []);
   const onPressEdit = useCallback((_id: string) => undefined, []);
   const onPressDelete = useCallback((_id: string) => undefined, []);
-  const onPressMore = useCallback((_id: string) => undefined, []);
+  const onPressMore = useCallback((_id: string) => {
+    showActivePromotionsModal();
+  }, [showActivePromotionsModal]);
+  const activePromotionsItems = useMemo(
+    () => [
+      { id: 'top', title: 'Поднятие в топ', statusText: 'Осталось: 30 дней', iconName: 'chart.bar.fill', iconColor: '#6EC684', iconBg: 'rgba(110,198,132,0.18)' as const },
+      { id: 'price', title: 'Выделение цены', statusText: 'Осталось: 1 день', statusColor: '#DA354D', iconName: 'tag.fill', iconColor: '#F0A85E', iconBg: 'rgba(240,168,94,0.18)' as const },
+      { id: 'color', title: 'Выделение цветом', statusText: 'Осталось: 3 дня', statusColor: '#FF9B21', iconName: 'pencil.and.outline', iconColor: '#68B5EA', iconBg: 'rgba(104,181,234,0.18)' as const },
+      { id: 'urgent', title: 'Срочное', statusText: 'Осталось: 30 дней', iconName: 'bolt.fill', iconColor: '#F4C94F', iconBg: 'rgba(244,201,79,0.18)' as const },
+      { id: 'reels', title: 'Reels', statusText: 'Срок истек', statusColor: '#DA354D', iconName: 'play.rectangle.fill', iconColor: '#DC8195', iconBg: 'rgba(220,129,149,0.18)' as const },
+      { id: 'autorenew', title: 'Автопродление', statusText: 'Включено', statusColor: '#949DA5', iconName: 'arrow.triangle.2.circlepath', iconColor: '#B18DDF', iconBg: 'rgba(177,141,223,0.18)' as const },
+    ],
+    [],
+  );
 
   const fullCatalog = useMemo<AdvertisementItemModel[]>(() => {
     const out: AdvertisementItemModel[] = [];
@@ -153,6 +269,20 @@ function AdvertisementScreenInner(): ReactElement {
       sortingModalVisible,
       onCloseSortingModal: hideSortingModal,
       onSelectSorting,
+      searchModalVisible,
+      onCloseSearchModal,
+      searchModalItems,
+      searchModalLoading,
+      searchModalErrorText,
+      searchModalHasMore,
+      searchModalQuery: searchQuery,
+      onSearchModalQueryChange,
+      onSearchModalLoadMore,
+      onSearchModalRetry,
+      onSearchModalSelect,
+      activePromotionsModalVisible,
+      onCloseActivePromotionsModal: hideActivePromotionsModal,
+      activePromotionsItems,
     };
   }, [
     filterLabel,
@@ -167,7 +297,21 @@ function AdvertisementScreenInner(): ReactElement {
     onPressFilter,
     onPressMore,
     onPressSearch,
+    onSearchModalLoadMore,
+    onSearchModalQueryChange,
+    onSearchModalRetry,
+    onSearchModalSelect,
     onSelectSorting,
+    activePromotionsItems,
+    activePromotionsModalVisible,
+    hideActivePromotionsModal,
+    onCloseSearchModal,
+    searchModalErrorText,
+    searchModalHasMore,
+    searchModalItems,
+    searchModalLoading,
+    searchModalVisible,
+    searchQuery,
     hideSortingModal,
     sortingModalVisible,
     screenBg,

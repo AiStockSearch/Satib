@@ -15,6 +15,7 @@ export const ChatDialogView = memo(function ChatDialogView({
   title,
   messages,
   onPressBack,
+  onPressMenu,
 }: ChatDialogViewProps) {
   return (
     <View style={[styles.screen, { backgroundColor: screenBg }]}>
@@ -27,7 +28,7 @@ export const ChatDialogView = memo(function ChatDialogView({
             key: 'chat-menu',
             accessibilityLabel: 'menu',
             icon: { ios: 'ellipsis', android: 'more_horiz', web: 'more_horiz' } as any,
-            onPress: () => undefined,
+            onPress: onPressMenu,
           },
         ]}
       />

@@ -6,7 +6,7 @@ import { Pressable } from 'react-native';
 import { Typography } from '@/components/Typography';
 import type { FavoritesViewModel } from '../Favorites.types';
 import { FavoriteCard } from './FavoriteCard';
-import { styles } from './FavoritesContent';
+import { favoritesContentStyles as styles } from './FavoritesContent.styles';
 import { FavoritesEmptyState } from './FavoritesEmptyState';
 import { SavedSearchCard } from './SavedSearchCard';
 

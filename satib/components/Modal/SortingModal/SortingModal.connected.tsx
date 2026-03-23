@@ -1,8 +1,8 @@
 import React from 'react';
 import { useLingui } from '@lingui/react';
 import { t } from '@lingui/macro';
+import { SearchableListModalConnected } from '@/components/Modal/SearchableListModal';
 
-import { SortingModalScreen } from './SortingModal.screen';
 import type { SortingModalProps, SortingOptionItem } from './SortingModal.types';
 
 const DEFAULT_OPTION_IDS = {
@@ -35,15 +35,23 @@ export function SortingModalConnected({
   );
 
   return (
-    <SortingModalScreen
+    <SearchableListModalConnected
       visible={visible}
       title={title ?? i18n._(t`Сортировать по`)}
       closeLabel={closeLabel ?? i18n._(t`Закрыть`)}
-      options={options ?? defaultOptions}
+      searchEnabled={false}
+      mode="single"
+      items={(options ?? defaultOptions).map((option) => ({
+        id: option.id,
+        label: option.label,
+      }))}
+      optionTestIDPrefix="sorting-modal-option"
+      closeButtonTestID="sorting-modal-close-button"
       onClose={onClose}
-      onSelect={(id) => {
+      onChangeSelection={(ids) => {
+        const id = ids[0];
+        if (!id) return;
         onSelect(id);
-        onClose();
       }}
     />
   );

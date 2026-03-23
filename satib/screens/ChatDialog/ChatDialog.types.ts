@@ -10,5 +10,6 @@ export type ChatDialogViewProps = {
   title: string;
   messages: ChatDialogMessageModel[];
   onPressBack: () => void;
+  onPressMenu: () => void;
 };
 

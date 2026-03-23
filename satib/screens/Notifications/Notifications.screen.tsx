@@ -15,10 +15,11 @@ export const NotificationsView = memo(function NotificationsView({
   sections,
   onPressBack,
   bottomInset,
+  onPressNotification,
 }: NotificationsViewProps) {
   const renderItem = useCallback(
-    ({ item }: { item: NotificationsItemModel }) => <NotificationFeedItem item={item} />,
-    []
+    ({ item }: { item: NotificationsItemModel }) => <NotificationFeedItem item={item} onPress={onPressNotification} />,
+    [onPressNotification]
   );
 
   return (

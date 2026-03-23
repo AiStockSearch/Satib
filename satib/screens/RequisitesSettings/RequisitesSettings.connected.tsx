@@ -4,7 +4,9 @@ import { useNavigation } from '@react-navigation/native';
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
+import { StatusModal } from '@/components/Modal/StatusModal';
 import { useColorScheme } from '@/components/useColorScheme';
+import { useModalVisible } from '@/wrapper/Modal/action.modal';
 
 import { RequisitesSettingsView } from './RequisitesSettings.screen';
 
@@ -12,6 +14,7 @@ export const RequisitesSettingsScreen = memo(function RequisitesSettingsScreen()
   const { i18n } = useLingui();
   const scheme = useColorScheme();
   const navigation = useNavigation();
+  const { visible, show, hide } = useModalVisible();
 
   const screenBg = scheme === 'dark' ? 'rgba(255,255,255,0.03)' : '#F2F3F5';
 
@@ -79,67 +82,67 @@ export const RequisitesSettingsScreen = memo(function RequisitesSettingsScreen()
   }, []);
 
   const onPressSave = useCallback(() => {
-    // TODO: подключить отправку формы.
-  }, [companyName, legalAddress, index, egghul, vatPayerChecked, inn, contactPerson, email]);
+    show();
+  }, [show, companyName, legalAddress, index, egghul, vatPayerChecked, inn, contactPerson, email]);
 
   const cityRegionFinalValue = useMemo(() => cityRegionValue, [cityRegionValue]);
 
   return (
-    <RequisitesSettingsView
-      screenBg={screenBg}
-      title={title}
-      onPressBack={onPressBack}
+    <>
+      <RequisitesSettingsView
+        screenBg={screenBg}
+        title={title}
+        onPressBack={onPressBack}
+        companyNameLabel={companyNameLabel}
+        companyNameValue={companyName}
+        companyNamePlaceholder={companyNamePlaceholder}
+        onChangeCompanyName={onChangeCompanyName}
+        legalAddressLabel={legalAddressLabel}
+        legalAddressValue={legalAddress}
+        legalAddressPlaceholder={legalAddressPlaceholder}
+        onChangeLegalAddress={onChangeLegalAddress}
+        indexLabel={indexLabel}
+        indexValue={index}
+        indexPlaceholder={indexPlaceholder}
+        onChangeIndex={onChangeIndex}
+        cityRegionLabel={cityRegionLabel}
+        cityRegionValue={cityRegionFinalValue}
+        cityRegionPlaceholder={cityRegionPlaceholder}
+        onPressCityRegion={onPressCityRegion}
+        egghulLabel={egghulLabel}
+        egghulValue={egghul}
+        egghulPlaceholder={egghulPlaceholder}
+        onChangeEgghul={onChangeEgghul}
+        vatPayerLabel={vatPayerLabel}
+        vatPayerChecked={vatPayerChecked}
+        onToggleVatPayer={onToggleVatPayer}
+        innLabel={innLabel}
+        innValue={inn}
+        innPlaceholder={innPlaceholder}
+        onChangeInn={onChangeInn}
+        contactPersonLabel={contactPersonLabel}
+        contactPersonValue={contactPerson}
+        contactPersonPlaceholder={contactPersonPlaceholder}
+        onChangeContactPerson={onChangeContactPerson}
+        phoneLabel={phoneLabel}
+        phoneValue={phoneValue}
+        emailLabel={emailLabel}
+        emailValue={email}
+        emailPlaceholder={emailPlaceholder}
+        onChangeEmail={onChangeEmail}
 
-      companyNameLabel={companyNameLabel}
-      companyNameValue={companyName}
-      companyNamePlaceholder={companyNamePlaceholder}
-      onChangeCompanyName={onChangeCompanyName}
-
-      legalAddressLabel={legalAddressLabel}
-      legalAddressValue={legalAddress}
-      legalAddressPlaceholder={legalAddressPlaceholder}
-      onChangeLegalAddress={onChangeLegalAddress}
-
-      indexLabel={indexLabel}
-      indexValue={index}
-      indexPlaceholder={indexPlaceholder}
-      onChangeIndex={onChangeIndex}
-
-      cityRegionLabel={cityRegionLabel}
-      cityRegionValue={cityRegionFinalValue}
-      cityRegionPlaceholder={cityRegionPlaceholder}
-      onPressCityRegion={onPressCityRegion}
-
-      egghulLabel={egghulLabel}
-      egghulValue={egghul}
-      egghulPlaceholder={egghulPlaceholder}
-      onChangeEgghul={onChangeEgghul}
-
-      vatPayerLabel={vatPayerLabel}
-      vatPayerChecked={vatPayerChecked}
-      onToggleVatPayer={onToggleVatPayer}
-
-      innLabel={innLabel}
-      innValue={inn}
-      innPlaceholder={innPlaceholder}
-      onChangeInn={onChangeInn}
-
-      contactPersonLabel={contactPersonLabel}
-      contactPersonValue={contactPerson}
-      contactPersonPlaceholder={contactPersonPlaceholder}
-      onChangeContactPerson={onChangeContactPerson}
-
-      phoneLabel={phoneLabel}
-      phoneValue={phoneValue}
-
-      emailLabel={emailLabel}
-      emailValue={email}
-      emailPlaceholder={emailPlaceholder}
-      onChangeEmail={onChangeEmail}
-
-      saveLabel={saveLabel}
-      onPressSave={onPressSave}
-    />
+        saveLabel={saveLabel}
+        onPressSave={onPressSave}
+      />
+      <StatusModal
+        visible={visible}
+        title={i18n._(t`Реквизиты обновлены`)}
+        description={i18n._(t`Изменения сохранены и применены к вашему профилю`)}
+        buttonLabel={i18n._(t`Готово`)}
+        onClose={hide}
+        testIDPrefix='requisites-saved-modal'
+      />
+    </>
   );
 });
 

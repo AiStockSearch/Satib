@@ -1,4 +1,6 @@
 import type { RefObject } from 'react';
+import type { SearchItem } from '@/components/Modal/SearchableListModal';
+import type { PromotionItem } from '@/components/Modal';
 
 import type { ScrollPaginatedFlatListHandle } from '@/wrapper/ScrollPaginatedFlatList';
 
@@ -43,6 +45,20 @@ export type AdvertisementViewProps = {
   sortingModalVisible?: boolean;
   onCloseSortingModal?: () => void;
   onSelectSorting?: (id: string) => void;
+  searchModalVisible?: boolean;
+  onCloseSearchModal?: () => void;
+  searchModalItems?: SearchItem[];
+  searchModalLoading?: boolean;
+  searchModalErrorText?: string | null;
+  searchModalHasMore?: boolean;
+  searchModalQuery?: string;
+  onSearchModalQueryChange?: (query: string) => void;
+  onSearchModalLoadMore?: () => void;
+  onSearchModalRetry?: () => void;
+  onSearchModalSelect?: (selectedIds: string[]) => void;
+  activePromotionsModalVisible?: boolean;
+  onCloseActivePromotionsModal?: () => void;
+  activePromotionsItems?: PromotionItem[];
 
   /** Пагинация: ref на ScrollPaginatedFlatList — `appendItems` после ответа API. */
   listRef?: RefObject<ScrollPaginatedFlatListHandle<AdvertisementItemModel> | null>;

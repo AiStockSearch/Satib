@@ -4,7 +4,9 @@ import { StyleSheet, View } from 'react-native';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { ScrollPaginatedFlatList } from '@/wrapper/ScrollPaginatedFlatList';
 import { Typography } from '@/components/Typography';
-import { SortingModal } from '@/components/Modal';
+import { ActivePromotionsModal } from '@/components/Modal/ActivePromotionsModal';
+import { SearchableListModal } from '@/components/Modal/SearchableListModal';
+import { SortingModal } from '@/components/Modal/SortingModal';
 import { s, vs } from '@/utils/scale';
 
 import { AdvertisementScreenFilterBar } from '@/screens/advertisement-screen/components/AdvertisementScreenFilterBar';
@@ -31,6 +33,20 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
   sortingModalVisible = false,
   onCloseSortingModal,
   onSelectSorting,
+  searchModalVisible = false,
+  onCloseSearchModal,
+  searchModalItems = [],
+  searchModalLoading = false,
+  searchModalErrorText,
+  searchModalHasMore = false,
+  searchModalQuery = '',
+  onSearchModalQueryChange,
+  onSearchModalLoadMore,
+  onSearchModalRetry,
+  onSearchModalSelect,
+  activePromotionsModalVisible = false,
+  onCloseActivePromotionsModal,
+  activePromotionsItems = [],
   listRef,
   listHasMore,
   onListLoadMore,
@@ -93,6 +109,30 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
         visible={sortingModalVisible}
         onClose={onCloseSortingModal ?? noop}
         onSelect={onSelectSorting ?? noopWithId}
+      />
+
+      <SearchableListModal
+        visible={searchModalVisible}
+        onClose={onCloseSearchModal ?? noop}
+        title="Поиск по брендам"
+        mode="single"
+        items={searchModalItems}
+        loading={searchModalLoading}
+        errorText={searchModalErrorText}
+        hasMore={searchModalHasMore}
+        searchValue={searchModalQuery}
+        onSearchChange={onSearchModalQueryChange}
+        onLoadMore={onSearchModalLoadMore}
+        onRetry={onSearchModalRetry}
+        onChangeSelection={onSearchModalSelect}
+        optionTestIDPrefix="advertisement-search-option"
+      />
+      <ActivePromotionsModal
+        visible={activePromotionsModalVisible}
+        title="Активные продвижения"
+        closeLabel="Закрыть"
+        onClose={onCloseActivePromotionsModal ?? noop}
+        items={activePromotionsItems}
       />
     </View>
   );

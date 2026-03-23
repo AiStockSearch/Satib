@@ -1,5 +1,5 @@
 import React from 'react';
-import { KeyboardAvoidingView, Pressable, ScrollView, StatusBar, StyleSheet, View } from 'react-native';
+import { Dimensions, KeyboardAvoidingView, Pressable, ScrollView, StatusBar, StyleSheet, View } from 'react-native';
 import Animated, {
   FadeIn,
   FadeOut,
@@ -17,6 +17,7 @@ export const ModalWrapper = ({
   withCenter = false,
   backgroundColor = '#f2f2f3',
   bottomSheet = false,
+  useScrollView,
 }: {
   children: React.ReactNode;
   onClose: () => void;
@@ -24,6 +25,7 @@ export const ModalWrapper = ({
   backgroundColor?: string;
   withCenter?: boolean;
   bottomSheet?: boolean;
+  useScrollView?: boolean;
 }) => {
   const insets = useSafeAreaInsets();
   const styles = useModalStyles();
@@ -57,26 +59,38 @@ export const ModalWrapper = ({
   }, [hideBottomTabs, showBottomTabs, visible]);
 
   if (!visible) return null;
+  const shouldUseScrollView = useScrollView ?? !bottomSheet;
 
   const content = (
     <KeyboardAvoidingView behavior="padding" keyboardVerticalOffset={insets.top}>
       <StatusBar barStyle="light-content" />
       <ModalScrollContext.Provider value={{ scrollToY }}>
-        <ScrollView
-          ref={scrollRef}
-          scrollEnabled={!bottomSheet}
-          showsVerticalScrollIndicator={false}
-          keyboardShouldPersistTaps="handled"
-          contentContainerStyle={[styles.scrollContent,{backgroundColor}]}
-        >
+        {shouldUseScrollView ? (
+          <ScrollView
+            ref={scrollRef}
+            scrollEnabled={!bottomSheet}
+            showsVerticalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={[styles.scrollContent, { backgroundColor,
+              }]}
+          >
+            <Animated.View
+              entering={FadeIn}
+              exiting={FadeOut}
+              style={[styles.container, withCenter && dynamicStyles.centeredModal]}
+            >
+              {children}
+            </Animated.View>
+          </ScrollView>
+        ) : (
           <Animated.View
             entering={FadeIn}
             exiting={FadeOut}
-            style={[styles.container, withCenter && dynamicStyles.centeredModal]}
+            style={[styles.container, styles.scrollContent, { backgroundColor }, withCenter && dynamicStyles.centeredModal]}
           >
             {children}
           </Animated.View>
-        </ScrollView>
+        )}
       </ModalScrollContext.Provider>
     </KeyboardAvoidingView>
   );

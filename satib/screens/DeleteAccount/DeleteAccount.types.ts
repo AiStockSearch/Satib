@@ -3,5 +3,7 @@ export type DeleteAccountViewProps = {
   title: string;
   description: string;
   onPressBack: () => void;
+  deleteButtonLabel: string;
+  onPressDeleteAccount: () => void;
 };
 

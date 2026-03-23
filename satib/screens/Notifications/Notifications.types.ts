@@ -30,5 +30,6 @@ export type NotificationsViewProps = {
   sections: NotificationsSectionModel[];
   onPressBack: () => void;
   bottomInset: number;
+  onPressNotification?: (id: string) => void;
 };
 

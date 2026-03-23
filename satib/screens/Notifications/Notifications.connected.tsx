@@ -5,8 +5,10 @@ import { useNavigation } from '@react-navigation/native';
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
+import { StatusModal } from '@/components/Modal/StatusModal';
 import { useColorScheme } from '@/components/useColorScheme';
 import { APP_ROUTER } from '@/constants/ROUTER';
+import { useModalVisible } from '@/wrapper/Modal/action.modal';
 
 import { NotificationsView } from './Notifications.screen';
 import type { NotificationsSectionModel, NotificationsViewProps } from './Notifications.types';
@@ -109,6 +111,7 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
   const scheme = useColorScheme();
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
+  const { visible, show, hide } = useModalVisible();
 
   const screenBg = scheme === 'dark' ? 'rgba(255,255,255,0.03)' : '#F2F3F5';
 
@@ -123,6 +126,12 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
     navigation.navigate(APP_ROUTER.Home as never);
   }, [navigation]);
 
+  const onPressNotification = useCallback((id: string) => {
+    if (id === 'activated') {
+      show();
+    }
+  }, [show]);
+
   const viewProps = useMemo<NotificationsViewProps>(
     () => ({
       screenBg,
@@ -130,10 +139,23 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
       sections,
       onPressBack,
       bottomInset: insets.bottom,
+      onPressNotification,
     }),
-    [screenBg, headerTitle, onPressBack, insets.bottom]
+    [screenBg, headerTitle, onPressBack, insets.bottom, onPressNotification]
   );
 
-  return <NotificationsView {...viewProps} />;
+  return (
+    <>
+      <NotificationsView {...viewProps} />
+      <StatusModal
+        visible={visible}
+        title={i18n._(t`Уведомления включены`)}
+        description={i18n._(t`Мы сообщим вам о новых возможностях продвижения ваших объявлений`)}
+        buttonLabel={i18n._(t`Понятно`)}
+        onClose={hide}
+        testIDPrefix='notifications-enabled-modal'
+      />
+    </>
+  );
 });
 
