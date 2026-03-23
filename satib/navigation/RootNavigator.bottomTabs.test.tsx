@@ -2,6 +2,7 @@ import React, { act } from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
 import { RootNavigator } from './RootNavigator';
+import { uiEventBus } from '@/core/events/uiEventBus';
 
 import { rootNavigationRef } from './navigationRef';
 import { CommonActions } from '@react-navigation/native';
@@ -30,6 +31,7 @@ const mockTrackTabPress = jest.fn();
 const mockTrackCtaPress = jest.fn();
 const mockTrackTabLongPress = jest.fn();
 const mockCaptureOnTabLongPress = jest.fn();
+const mockSetVisible = jest.fn();
 
 jest.mock('@/utils/bottomTabsAnalytics', () => ({
   trackTabPress: (...args: unknown[]) => mockTrackTabPress(...args),
@@ -52,6 +54,14 @@ jest.mock('./navigationRef', () => ({
       ],
     })),
     dispatch: jest.fn(),
+  },
+}));
+
+jest.mock('../components/AppBottomTabs/bottomTabsRef', () => ({
+  appBottomTabsRef: {
+    current: {
+      setVisible: (...args: unknown[]) => mockSetVisible(...args),
+    },
   },
 }));
 
@@ -196,5 +206,17 @@ describe('RootNavigator (bottom tabs integration)', () => {
 
     expect(mockTrackTabLongPress).toHaveBeenCalledWith('Chats');
     expect(dispatch).not.toHaveBeenCalled();
+  });
+
+  it('реагирует на ui-события hide/show для нижнего таббара', () => {
+    render(<RootNavigator />);
+
+    act(() => {
+      uiEventBus.emit('ui:bottom-tabs:hide', undefined);
+      uiEventBus.emit('ui:bottom-tabs:show', undefined);
+    });
+
+    expect(mockSetVisible).toHaveBeenNthCalledWith(1, false);
+    expect(mockSetVisible).toHaveBeenNthCalledWith(2, true);
   });
 });

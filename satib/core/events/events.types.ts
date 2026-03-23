@@ -16,4 +16,6 @@ export type AppEventMap = {
   'notifications:invalidate': undefined;
   'search:invalidate': undefined;
   'ws:channel_switch': { slot: number; url: string } | undefined;
+  'ui:bottom-tabs:hide': undefined;
+  'ui:bottom-tabs:show': undefined;
 };

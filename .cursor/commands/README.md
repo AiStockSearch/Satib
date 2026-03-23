@@ -133,6 +133,7 @@ Standalone commands that run a focused prompt. Use when you want a quick result 
 | `/testify` | Generate tests for selected/current **TypeScript/TSX** code (Jest + React Native Testing Library); behavior, edge cases, errors. |
 | `/proto` | Generate/update gRPC `.proto` definitions (explicit request only). (Not used by Carelink by default.) |
 | `/dockerize` | Generate production multi-stage Dockerfile and docker-compose; non-root, healthchecks. (Mobile app: EAS/Expo build preferred.) |
+| `/issues-log` | Build/update GitHub-ready completed tasks log from git history + memory-bank + RFC/archive/reflection sources. Supports incremental sync: `state:save`, `since:last`, `full`, and `gh:prepare`. |
 
 ## Workflow hardening commands
 

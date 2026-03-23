@@ -4,7 +4,7 @@ import {
   DefaultTheme,
   NavigationContainer,
 } from '@react-navigation/native';
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import 'react-native-gesture-handler';
 import 'react-native-reanimated';
 import { StyleSheet, View } from 'react-native';
@@ -22,6 +22,7 @@ import type { RootStackParamList } from './types';
 import { rootNavigationRef } from './navigationRef';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { trackCtaPress, trackTabLongPress, trackTabPress } from '@/utils/bottomTabsAnalytics';
+import { uiEventBus } from '@/core/events/uiEventBus';
 
 const RootStack = createStackNavigator<RootStackParamList>();
 
@@ -45,6 +46,20 @@ export function RootNavigator() {
 
   const handleStateChange = useCallback(() => {
     forceRerender((x) => x + 1);
+  }, []);
+
+  useEffect(() => {
+    const unsubHide = uiEventBus.on('ui:bottom-tabs:hide', () => {
+      appBottomTabsRef.current?.setVisible(false);
+    });
+    const unsubShow = uiEventBus.on('ui:bottom-tabs:show', () => {
+      appBottomTabsRef.current?.setVisible(true);
+    });
+
+    return () => {
+      unsubHide();
+      unsubShow();
+    };
   }, []);
 
   return (

@@ -38,7 +38,13 @@ function AppAuthRuntime({ eventBus }: { eventBus: EventBus }): null {
   return null;
 }
 
-export const AppWrapper = ({ children }: { children: React.ReactNode }) => {
+export const AppWrapper = ({
+  children,
+  disableCoreProvider = false,
+}: {
+  children: React.ReactNode;
+  disableCoreProvider?: boolean;
+}) => {
   const eventBus = useMemo(() => new EventBus(), []);
 
   useEffect(() => {
@@ -51,13 +57,20 @@ export const AppWrapper = ({ children }: { children: React.ReactNode }) => {
         <AuthProvider>
           <LanguageProvider>
             <LinguiProvider>
-              <AppCoreProvider eventBus={eventBus}>
-                <AppAuthRuntime eventBus={eventBus} />
-                <FamousProvider>
+              {disableCoreProvider ? (
+                <>
                   {children}
                   <Toasts extraInsets={{ bottom: 4 }} />
-                </FamousProvider>
-              </AppCoreProvider>
+                </>
+              ) : (
+                <AppCoreProvider eventBus={eventBus}>
+                  <AppAuthRuntime eventBus={eventBus} />
+                  <FamousProvider>
+                    {children}
+                    <Toasts extraInsets={{ bottom: 4 }} />
+                  </FamousProvider>
+                </AppCoreProvider>
+              )}
             </LinguiProvider>
           </LanguageProvider>
         </AuthProvider>

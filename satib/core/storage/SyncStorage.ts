@@ -1,5 +1,3 @@
-import { createMMKV, type MMKV } from 'react-native-mmkv';
-
 type JsonTtlWrapper = {
   t: 'ttl';
   expAt: number; // epoch ms
@@ -19,19 +17,59 @@ export interface ISyncStorageAdapter {
   getJson<T>(key: string): T | null;
 }
 
+type MinimalStorage = {
+  getString: (key: string) => string | null;
+  setString: (key: string, value: string) => void;
+  removeItem: (key: string) => void;
+};
+
+function createInMemoryStorage(): MinimalStorage {
+  const map = new Map<string, string>();
+  return {
+    getString: (key) => map.get(key) ?? null,
+    setString: (key, value) => {
+      map.set(key, value);
+    },
+    removeItem: (key) => {
+      map.delete(key);
+    },
+  };
+}
+
+function createNativeStorage(id: string): MinimalStorage {
+  try {
+    // Важно: lazy-require, чтобы app не падал в Expo Go/без NitroModules.
+    const mmkvModule = require('react-native-mmkv') as {
+      createMMKV: (opts: { id: string }) => {
+        getString: (key: string) => string | undefined;
+        set: (key: string, value: string) => void;
+        remove: (key: string) => void;
+      };
+    };
+    const mmkv = mmkvModule.createMMKV({ id });
+    return {
+      getString: (key) => mmkv.getString(key) ?? null,
+      setString: (key, value) => mmkv.set(key, value),
+      removeItem: (key) => mmkv.remove(key),
+    };
+  } catch {
+    return createInMemoryStorage();
+  }
+}
+
 export function createSyncStorage(deps?: { id?: string }): ISyncStorageAdapter {
-  const mmkv: MMKV = createMMKV({ id: deps?.id ?? 'syncStorage.default' });
+  const storage = createNativeStorage(deps?.id ?? 'syncStorage.default');
 
   function getString(key: string): string | null {
-    return mmkv.getString(key) ?? null;
+    return storage.getString(key);
   }
 
   function setString(key: string, value: string): void {
-    mmkv.set(key, value);
+    storage.setString(key, value);
   }
 
   function removeItem(key: string): void {
-    mmkv.remove(key);
+    storage.removeItem(key);
   }
 
   function setJson<T>(key: string, value: T, options?: SetJsonOptions): void {
@@ -41,7 +79,7 @@ export function createSyncStorage(deps?: { id?: string }): ISyncStorageAdapter {
         ? ({ t: 'ttl', expAt: Date.now() + ttlMs, v: value } satisfies JsonTtlWrapper)
         : value;
 
-    mmkv.set(key, JSON.stringify(raw));
+    storage.setString(key, JSON.stringify(raw));
   }
 
   function getJson<T>(key: string): T | null {
