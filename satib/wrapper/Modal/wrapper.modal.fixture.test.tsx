@@ -1,10 +1,17 @@
 import React from 'react';
-import TestRenderer, { act } from 'react-test-renderer';
+const TestRenderer = require('react-test-renderer');
+const { act } = TestRenderer;
 
 import fixtures from './wrapper.modal.fixture';
 
 if (typeof global.clearImmediate !== 'function') {
   global.clearImmediate = (() => {}) as typeof global.clearImmediate;
+}
+if (typeof global.setImmediate !== 'function') {
+  global.setImmediate = ((fn: (...args: never[]) => void, ...args: never[]) => {
+    fn(...args);
+    return 0 as unknown as NodeJS.Immediate;
+  }) as typeof global.setImmediate;
 }
 
 jest.mock('react-native-safe-area-context', () => ({
@@ -35,7 +42,7 @@ jest.mock('react-native-gesture-handler', () => {
 
 describe('ModalWrapper fixtures', () => {
   it('renders centered compact fixture', () => {
-    let tree: TestRenderer.ReactTestRenderer;
+    let tree: { toJSON: () => unknown };
     act(() => {
       tree = TestRenderer.create(<fixtures.CenteredCompact />);
     });
@@ -43,7 +50,7 @@ describe('ModalWrapper fixtures', () => {
   });
 
   it('renders centered long fixture', () => {
-    let tree: TestRenderer.ReactTestRenderer;
+    let tree: { toJSON: () => unknown };
     act(() => {
       tree = TestRenderer.create(<fixtures.CenteredLongScrollable />);
     });
