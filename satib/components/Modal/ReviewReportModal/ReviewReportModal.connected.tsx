@@ -8,6 +8,7 @@ import type { ReviewReportModalProps } from './ReviewReportModal.types';
 export function ReviewReportModalConnected({
   visible,
   closeLabel,
+  showCloseButton = true,
   title,
   reasonsTitle,
   commentLabel,
@@ -29,6 +30,7 @@ export function ReviewReportModalConnected({
     <ReviewReportModalScreen
       visible={visible}
       closeLabel={closeLabel ?? i18n._(t`Закрыть`)}
+      showCloseButton={showCloseButton}
       title={title ?? i18n._(t`Пожаловаться на отзыв`)}
       reasonsTitle={reasonsTitle ?? i18n._(t`Причина жалобы`)}
       commentLabel={commentLabel ?? i18n._(t`Комментарий`)}

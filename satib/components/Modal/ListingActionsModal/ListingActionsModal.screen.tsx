@@ -1,41 +1,78 @@
 import React from 'react';
-import { Pressable, View } from 'react-native';
-import { SymbolView } from 'expo-symbols';
+import { View } from 'react-native';
 
-import { Typography } from '@/components/Typography';
+import { ModalAppHeader, ModalOptionRow, ModalState } from '@/components/Molecules/Modal';
 import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
+import { getModalIcon } from '../assets';
 
 import { listingActionsModalStyles as styles } from './ListingActionsModal.styles';
 import type { ListingActionsModalScreenProps } from './ListingActionsModal.types';
 
 export function ListingActionsModalScreen({
   visible,
+  closeLabel,
+  showCloseButton = true,
   onClose,
   items,
+  isLoading = false,
+  errorText,
+  emptyTitle,
+  emptyDescription,
+  retryLabel,
+  onRetry,
   onSelect,
 }: ListingActionsModalScreenProps) {
+  const stateKind = isLoading ? 'loading' : errorText ? 'error' : items.length === 0 ? 'empty' : null;
+
   return (
     <ModalWrapper visible={visible} bottomSheet onClose={onClose} backgroundColor="transparent">
       <View style={styles.card}>
-        <View style={styles.list}>
-          {items.map((item) => (
-            <Pressable
-              key={item.id}
-              testID={`listing-actions-modal-option-${item.id}`}
-              style={styles.row}
-              onPress={() => onSelect(item.id)}
-            >
-              <SymbolView name={item.iconName} size={20} tintColor={item.iconColor ?? '#23252C'} />
-              <Typography
-                variant="t"
-                weight="medium"
-                style={[styles.label, item.textColor ? { color: item.textColor } : null]}
+        <ModalAppHeader
+          title='Действия'
+          closeLabel={closeLabel}
+          showCloseButton={showCloseButton}
+          onClose={onClose}
+          testIDPrefix='listing-actions-modal'
+        />
+        {stateKind ? (
+          <ModalState
+            kind={stateKind}
+            title={stateKind === 'empty' ? emptyTitle : undefined}
+            description={stateKind === 'error' ? errorText : emptyDescription}
+            retryLabel={retryLabel}
+            onRetry={stateKind === 'error' ? onRetry : undefined}
+            testIDPrefix='listing-actions-modal-state'
+          />
+        ) : (
+          <View style={styles.list}>
+            {items.map((item) => (
+              <View
+                key={item.id}
+                style={styles.row}
               >
-                {item.label}
-              </Typography>
-            </Pressable>
-          ))}
-        </View>
+                <ModalOptionRow
+                  item={{
+                    id: item.id,
+                    label: item.label,
+                    destructive: item.textColor === '#f04444',
+                    leading: item.icon
+                      ? { type: 'icon', icon: item.icon }
+                      : {
+                        type: 'icon',
+                        icon: React.createElement(getModalIcon(item.iconName), {
+                          size: 20,
+                          color: item.iconColor ?? '#23252C',
+                        }),
+                      },
+                  }}
+                  onPress={onSelect}
+                  testID={`listing-actions-modal-option-${item.id}`}
+                  chevron={false}
+                />
+              </View>
+            ))}
+          </View>
+        )}
       </View>
     </ModalWrapper>
   );

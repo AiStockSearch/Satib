@@ -1,6 +1,7 @@
 export type ReviewReplyModalProps = {
   visible: boolean;
   closeLabel?: string;
+  showCloseButton?: boolean;
   title?: string;
   inputPlaceholder?: string;
   submitLabel?: string;
@@ -13,6 +14,7 @@ export type ReviewReplyModalProps = {
 export type ReviewReplyModalScreenProps = {
   visible: boolean;
   closeLabel: string;
+  showCloseButton?: boolean;
   title: string;
   inputPlaceholder: string;
   submitLabel: string;

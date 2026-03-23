@@ -1,21 +1,36 @@
 export type ReviewActionItem = {
   id: string;
   label: string;
-  iconName: 'exclamationmark.shield';
+  iconName?: string;
 };
 
 export type ReviewActionsModalProps = {
   visible: boolean;
   closeLabel?: string;
+  showCloseButton?: boolean;
   actions?: ReviewActionItem[];
+  isLoading?: boolean;
+  errorText?: string;
+  emptyTitle?: string;
+  emptyDescription?: string;
+  retryLabel?: string;
+  onRetry?: () => void;
   onClose: () => void;
-  onSelectAction: (id: string) => void;
+  onSelect?: (id: string) => void;
+  onSelectAction?: (id: string) => void; // legacy alias
 };
 
 export type ReviewActionsModalScreenProps = {
   visible: boolean;
   closeLabel: string;
+  showCloseButton?: boolean;
   actions: ReviewActionItem[];
+  isLoading?: boolean;
+  errorText?: string;
+  emptyTitle?: string;
+  emptyDescription?: string;
+  retryLabel?: string;
+  onRetry?: () => void;
   onClose: () => void;
-  onSelectAction: (id: string) => void;
+  onSelect: (id: string) => void;
 };

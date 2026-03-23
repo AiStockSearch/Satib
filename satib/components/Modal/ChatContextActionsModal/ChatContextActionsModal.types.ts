@@ -1,13 +1,12 @@
-import type { ComponentProps, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import type { ImageSourcePropType } from 'react-native';
-import type { SymbolView } from 'expo-symbols';
 
 export type ChatContextLeadingType = 'avatar' | 'listing' | 'icon';
 
 export type ChatContextActionItem = {
   id: string;
   label: string;
-  iconName?: ComponentProps<typeof SymbolView>['name'];
+  iconName?: string;
   iconTintColor?: string;
   trailingText?: string;
   leadingType?: ChatContextLeadingType;
@@ -18,14 +17,30 @@ export type ChatContextActionItem = {
 
 export type ChatContextActionsModalScreenProps = {
   visible: boolean;
+  closeLabel?: string;
+  showCloseButton?: boolean;
   items: ChatContextActionItem[];
+  isLoading?: boolean;
+  errorText?: string;
+  emptyTitle?: string;
+  emptyDescription?: string;
+  retryLabel?: string;
+  onRetry?: () => void;
   onClose: () => void;
   onSelect: (id: string) => void;
 };
 
 export type ChatContextActionsModalProps = {
   visible: boolean;
+  closeLabel?: string;
+  showCloseButton?: boolean;
   items: ChatContextActionItem[];
+  isLoading?: boolean;
+  errorText?: string;
+  emptyTitle?: string;
+  emptyDescription?: string;
+  retryLabel?: string;
+  onRetry?: () => void;
   onClose: () => void;
   onSelect: (id: string) => void;
 };

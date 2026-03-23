@@ -1,8 +1,8 @@
 import React from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { ModalAppHeader, ModalButton } from '@/components/Molecules/Modal';
 import { ModalTextField } from '@/components/Molecules/ModalTextField';
-import { Typography } from '@/components/Typography';
 import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
 
 import { reviewReplyModalStyles as styles } from './ReviewReplyModal.styles';
@@ -11,6 +11,7 @@ import type { ReviewReplyModalScreenProps } from './ReviewReplyModal.types';
 export function ReviewReplyModalScreen({
   visible,
   closeLabel,
+  showCloseButton = true,
   title,
   inputPlaceholder,
   submitLabel,
@@ -24,14 +25,13 @@ export function ReviewReplyModalScreen({
   return (
     <ModalWrapper visible={visible} onClose={onClose} bottomSheet backgroundColor='transparent'>
       <View style={styles.card}>
-        <Pressable onPress={onClose} testID='review-reply-close' style={styles.closeButton}>
-        <Typography variant='body' weight='semibold' onPress={onClose} style={styles.closeText}>
-          {closeLabel}
-        </Typography>
-        </Pressable>
-        <Typography variant='title' weight='bold' style={styles.title}>
-          {title}
-        </Typography>
+        <ModalAppHeader
+          title={title}
+          closeLabel={closeLabel}
+          showCloseButton={showCloseButton}
+          onClose={onClose}
+          testIDPrefix='review-reply'
+        />
         <ModalTextField
           value={value}
           placeholder={inputPlaceholder}
@@ -41,17 +41,14 @@ export function ReviewReplyModalScreen({
           maxLength={1000}
           testID='review-reply-input'
         />
-        <Pressable
-          accessibilityRole='button'
+        <ModalButton
+          label={submitLabel}
           onPress={onSubmit}
           disabled={!canSubmit}
-          style={[styles.button, !canSubmit && styles.buttonDisabled]}
           testID='review-reply-submit'
-        >
-          <Typography variant='button' weight='bold' style={styles.buttonText}>
-            {submitLabel}
-          </Typography>
-        </Pressable>
+          size='sm'
+          variant='primary'
+        />
       </View>
     </ModalWrapper>
   );

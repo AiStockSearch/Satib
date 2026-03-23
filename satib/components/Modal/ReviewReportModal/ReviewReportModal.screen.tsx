@@ -1,6 +1,7 @@
 import React from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { ModalAppHeader, ModalButton } from '@/components/Molecules/Modal';
 import { ModalTextField } from '@/components/Molecules/ModalTextField';
 import { SettingsFormCheckboxRow } from '@/components/Molecules/SettingsFormCheckboxRow/SettingsFormCheckboxRow';
 import { Typography } from '@/components/Typography';
@@ -12,6 +13,7 @@ import type { ReviewReportModalScreenProps } from './ReviewReportModal.types';
 export function ReviewReportModalScreen({
   visible,
   closeLabel,
+  showCloseButton = true,
   title,
   reasonsTitle,
   commentLabel,
@@ -32,15 +34,13 @@ export function ReviewReportModalScreen({
   return (
     <ModalWrapper visible={visible} bottomSheet onClose={onClose} backgroundColor='transparent'>
       <View style={styles.card}>
-        <Pressable onPress={onClose} testID='review-report-close' style={styles.closeButton}>
-        <Typography variant='body' weight='semibold' onPress={onClose} style={styles.closeText}>
-          {closeLabel}
-        </Typography>
-        </Pressable>
-
-        <Typography  weight='bold' style={styles.title}>
-          {title}
-        </Typography>
+        <ModalAppHeader
+          title={title}
+          closeLabel={closeLabel}
+          showCloseButton={showCloseButton}
+          onClose={onClose}
+          testIDPrefix='review-report'
+        />
 
         <Typography  weight='regular' style={styles.sectionTitle}>
           {reasonsTitle}
@@ -70,22 +70,17 @@ export function ReviewReportModalScreen({
           />
         </View>
 
-        <Pressable
-          accessibilityRole='button'
-          testID='review-report-submit'
+        <ModalButton
+          label={submitLabel}
           onPress={onSubmit}
           disabled={!canSubmit}
-          style={[styles.button, styles.submitButton, !canSubmit && styles.submitButtonDisabled]}
-        >
-          <Typography variant='button' weight='bold' family='inter' style={styles.submitText}>
-            {submitLabel}
-          </Typography>
-        </Pressable>
-        <Pressable accessibilityRole='button' testID='review-report-cancel' onPress={onCancel} style={[styles.button, styles.cancelButton]}>
-          <Typography variant='button' weight='medium' family='inter' style={styles.cancelText}>
-            {cancelLabel}
-          </Typography>
-        </Pressable>
+          testID='review-report-submit'
+          size='sm'
+          variant='primary'
+        />
+        <View style={styles.cancelButtonWrap}>
+          <ModalButton label={cancelLabel} onPress={onCancel} testID='review-report-cancel' size='sm' variant='secondary' />
+        </View>
       </View>
     </ModalWrapper>
   );

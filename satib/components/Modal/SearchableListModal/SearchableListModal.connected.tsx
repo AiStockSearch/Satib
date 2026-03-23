@@ -22,6 +22,7 @@ export function SearchableListModalConnected({
   onClose,
   title,
   closeLabel,
+  showCloseButton = true,
   searchPlaceholder,
   submitLabel,
   searchEnabled = true,
@@ -114,6 +115,7 @@ export function SearchableListModalConnected({
       visible={visible}
       title={title ?? i18n._(t`Выберите значение`)}
       closeLabel={closeLabel ?? i18n._(t`Закрыть`)}
+      showCloseButton={showCloseButton}
       searchPlaceholder={searchPlaceholder ?? i18n._(t`Поиск...`)}
       submitLabel={submitLabel ?? i18n._(t`Применить`)}
       searchEnabled={searchEnabled}

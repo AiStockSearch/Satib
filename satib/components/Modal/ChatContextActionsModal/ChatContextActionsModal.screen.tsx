@@ -1,29 +1,15 @@
 import React from 'react';
-import { Image, Pressable, View } from 'react-native';
-import { SymbolView } from 'expo-symbols';
+import { Image, View } from 'react-native';
 
+import { ModalAppHeader, ModalOptionRow, ModalState } from '@/components/Molecules/Modal';
 import { Typography } from '@/components/Typography';
 import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
+import { getModalIcon } from '../assets';
 
 import { chatContextActionsModalStyles as styles } from './ChatContextActionsModal.styles';
 import type { ChatContextActionItem, ChatContextActionsModalScreenProps } from './ChatContextActionsModal.types';
 
-function LeadingIcon({
-  iconName,
-  iconTintColor,
-}: {
-  iconName?: React.ComponentProps<typeof SymbolView>['name'];
-  iconTintColor?: string;
-}) {
-  if (!iconName) return null;
-  return (
-    <View style={styles.leadingFallback}>
-      <SymbolView name={iconName} size={20} tintColor={iconTintColor ?? '#23252C'} />
-    </View>
-  );
-}
-
-function LeadingContent({ item }: { item: ChatContextActionItem }) {
+function buildLeading(item: ChatContextActionItem) {
   if (item.leading) return <>{item.leading}</>;
 
   if (item.leadingType === 'avatar') {
@@ -53,40 +39,72 @@ function LeadingContent({ item }: { item: ChatContextActionItem }) {
     );
   }
 
-  return <LeadingIcon iconName={item.iconName} iconTintColor={item.iconTintColor} />;
+  if (!item.iconName) return null;
+  const Icon = getModalIcon(item.iconName);
+  return (
+    <View style={styles.leadingFallback}>
+      <Icon size={20} color={item.iconTintColor ?? '#23252C'} />
+    </View>
+  );
 }
 
 export function ChatContextActionsModalScreen({
   visible,
+  closeLabel,
+  showCloseButton = true,
   items,
+  isLoading = false,
+  errorText,
+  emptyTitle,
+  emptyDescription,
+  retryLabel,
+  onRetry,
   onClose,
   onSelect,
 }: ChatContextActionsModalScreenProps) {
+  const stateKind = isLoading ? 'loading' : errorText ? 'error' : items.length === 0 ? 'empty' : null;
+
   return (
     <ModalWrapper visible={visible} bottomSheet onClose={onClose} backgroundColor='transparent'>
       <View style={styles.card}>
-        <View style={styles.list}>
-          {items.map((item) => (
-            <Pressable
-              key={item.id}
-              testID={`chat-context-actions-option-${item.id}`}
-              style={styles.row}
-              onPress={() => onSelect(item.id)}
-            >
-              <View style={styles.rowLeft}>
-                <LeadingContent item={item} />
-                <Typography weight='regular' style={styles.label}>
-                  {item.label}
-                </Typography>
-                {item.trailingText ? (
-                  <Typography weight='bold' style={styles.trailingText}>
-                    {item.trailingText}
-                  </Typography>
-                ) : null}
-              </View>
-            </Pressable>
-          ))}
-        </View>
+        <ModalAppHeader
+          title='Действия'
+          closeLabel={closeLabel}
+          showCloseButton={showCloseButton}
+          onClose={onClose}
+          testIDPrefix='chat-context-actions-modal'
+        />
+        {stateKind ? (
+          <ModalState
+            kind={stateKind}
+            title={stateKind === 'empty' ? emptyTitle : undefined}
+            description={stateKind === 'error' ? errorText : emptyDescription}
+            retryLabel={retryLabel}
+            onRetry={stateKind === 'error' ? onRetry : undefined}
+            testIDPrefix='chat-context-actions-state'
+          />
+        ) : (
+          <View style={styles.list}>
+            {items.map((item) => {
+              const leading = buildLeading(item);
+              return (
+                <View key={item.id} style={styles.row}>
+                  <ModalOptionRow
+                    item={{
+                      id: item.id,
+                      label: item.label,
+                      trailingText: item.trailingText,
+                      leading: leading ? { type: 'icon', icon: leading } : { type: 'none' },
+                    }}
+                    onPress={onSelect}
+                    testID={`chat-context-actions-option-${item.id}`}
+                    chevron={false}
+                  />
+                </View>
+              );
+            })}
+          </View>
+        )}
       </View>
     </ModalWrapper>
   );

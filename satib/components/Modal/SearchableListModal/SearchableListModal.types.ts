@@ -19,7 +19,8 @@ export type SearchSubmitPayload = {
 export type SearchableListModalScreenProps = {
   visible: boolean;
   title: string;
-  closeLabel: string;
+  closeLabel?: string;
+  showCloseButton?: boolean;
   searchPlaceholder: string;
   submitLabel: string;
   searchEnabled: boolean;
@@ -48,6 +49,7 @@ export type SearchableListModalProps = {
 
   title?: string;
   closeLabel?: string;
+  showCloseButton?: boolean;
   searchPlaceholder?: string;
   submitLabel?: string;
   searchEnabled?: boolean;

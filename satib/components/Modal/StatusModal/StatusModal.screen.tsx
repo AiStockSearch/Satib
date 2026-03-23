@@ -1,7 +1,7 @@
 import React from 'react';
-import { Linking, Pressable, View } from 'react-native';
-import { SymbolView } from 'expo-symbols';
+import { Linking, View } from 'react-native';
 
+import { ModalButton } from '@/components/Molecules/Modal';
 import { Typography } from '@/components/Typography';
 import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
 
@@ -50,7 +50,7 @@ function StatusIcon({ iconType, accentColor }: { iconType: StatusModalIconType; 
   if (iconType === 'mail') {
     return (
       <View style={styles.mailIconWrap}>
-        <SymbolView name='envelope.fill' size={52} tintColor='#DDE2E7' />
+        <Typography weight='bold' style={styles.mailGlyph}>@</Typography>
       </View>
     );
   }
@@ -58,7 +58,7 @@ function StatusIcon({ iconType, accentColor }: { iconType: StatusModalIconType; 
   return (
     <View style={[styles.successOuter, { backgroundColor: `${accentColor}33` }]}>
       <View style={[styles.successInner, { backgroundColor: accentColor }]}>
-        <SymbolView name='checkmark' size={40} tintColor='#FFFFFF' />
+        <Typography weight='bold' style={styles.successGlyph}>✓</Typography>
       </View>
     </View>
   );
@@ -88,16 +88,13 @@ export function StatusModalScreen({
             renderTextWithEmailLinks(highlightedText, 'highlighted', { color: accentColor, fontSize: ms(14), lineHeight: ms(16) })
           ) : null}
         </Typography>
-        <Pressable
-          accessibilityRole='button'
+        <ModalButton
+          label={buttonLabel}
           onPress={onClose}
+          variant='primary'
+          size='sm'
           testID={`${testIDPrefix}-button`}
-          style={styles.button}
-        >
-          <Typography variant='button' weight='bold' family='inter' style={styles.buttonText}>
-            {buttonLabel}
-          </Typography>
-        </Pressable>
+        />
       </View>
     </ModalWrapper>
   );

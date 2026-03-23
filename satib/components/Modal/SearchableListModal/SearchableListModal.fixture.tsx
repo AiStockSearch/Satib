@@ -59,6 +59,17 @@ export default {
       onSearchChange={() => {}}
     />
   ),
+  RemoteLongListKeyboard: () => (
+    <SearchableListModalConnected
+      visible
+      onClose={() => {}}
+      items={longList}
+      hasMore
+      defaultSearchValue="Элемент 1"
+      onLoadMore={() => {}}
+      onSearchChange={() => {}}
+    />
+  ),
   MultiSelect: () => (
     <SearchableListModalConnected
       visible

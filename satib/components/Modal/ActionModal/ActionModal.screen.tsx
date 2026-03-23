@@ -1,6 +1,7 @@
 import React from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { ModalButton } from '@/components/Molecules/Modal';
 import { Typography } from '@/components/Typography';
 import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
 
@@ -15,8 +16,6 @@ export function ActionModalScreen({
   secondaryLabel,
   onPrimaryPress,
   onSecondaryPress,
-  primaryButtonColor,
-  secondaryButtonColor,
   testIDPrefix,
 }: ActionModalScreenProps) {
   return (
@@ -29,27 +28,21 @@ export function ActionModalScreen({
           {description}
         </Typography>
 
-        <Pressable
-          accessibilityRole='button'
+        <ModalButton
+          label={primaryLabel}
           onPress={onPrimaryPress}
           testID={`${testIDPrefix}-primary`}
-          style={[styles.button, { backgroundColor: primaryButtonColor }]}
-        >
-          <Typography variant='button' weight='medium' family='inter' style={styles.primaryButtonText}>
-            {primaryLabel}
-          </Typography>
-        </Pressable>
+          size='sm'
+          variant='destructive'
+        />
 
-        <Pressable
-          accessibilityRole='button'
+        <ModalButton
+          label={secondaryLabel}
           onPress={onSecondaryPress}
           testID={`${testIDPrefix}-secondary`}
-          style={[styles.button, { backgroundColor: secondaryButtonColor }]}
-        >
-          <Typography variant='button' weight='medium' family='inter' style={styles.secondaryButtonText}>
-            {secondaryLabel}
-          </Typography>
-        </Pressable>
+          size='sm'
+          variant='secondary'
+        />
       </View>
     </ModalWrapper>
   );

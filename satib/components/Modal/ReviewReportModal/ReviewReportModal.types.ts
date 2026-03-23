@@ -11,6 +11,7 @@ export type ReviewReportPayload = {
 export type ReviewReportModalProps = {
   visible: boolean;
   closeLabel?: string;
+  showCloseButton?: boolean;
   title?: string;
   reasonsTitle?: string;
   commentLabel?: string;
@@ -30,6 +31,7 @@ export type ReviewReportModalProps = {
 export type ReviewReportModalScreenProps = {
   visible: boolean;
   closeLabel: string;
+  showCloseButton?: boolean;
   title: string;
   reasonsTitle: string;
   commentLabel: string;

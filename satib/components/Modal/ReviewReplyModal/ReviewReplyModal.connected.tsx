@@ -8,6 +8,7 @@ import type { ReviewReplyModalProps } from './ReviewReplyModal.types';
 export function ReviewReplyModalConnected({
   visible,
   closeLabel,
+  showCloseButton = true,
   title,
   inputPlaceholder,
   submitLabel,
@@ -22,6 +23,7 @@ export function ReviewReplyModalConnected({
     <ReviewReplyModalScreen
       visible={visible}
       closeLabel={closeLabel ?? i18n._(t`Закрыть`)}
+      showCloseButton={showCloseButton}
       title={title ?? i18n._(t`Ваш ответ`)}
       inputPlaceholder={inputPlaceholder ?? i18n._(t`Добавьте ответ`)}
       submitLabel={submitLabel ?? i18n._(t`Отправить`)}

@@ -6,8 +6,6 @@ export type ActionModalScreenProps = {
   secondaryLabel: string;
   onPrimaryPress: () => void;
   onSecondaryPress: () => void;
-  primaryButtonColor: string;
-  secondaryButtonColor: string;
   testIDPrefix: string;
 };
 
@@ -19,7 +17,5 @@ export type ActionModalProps = {
   secondaryLabel: string;
   onPrimaryPress: () => void;
   onSecondaryPress: () => void;
-  primaryButtonColor?: string;
-  secondaryButtonColor?: string;
   testIDPrefix?: string;
 };

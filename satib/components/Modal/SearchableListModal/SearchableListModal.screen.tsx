@@ -1,35 +1,17 @@
 import React from 'react';
-import { ActivityIndicator, FlatList, Pressable, TextInput, View } from 'react-native';
+import { ActivityIndicator, Dimensions, FlatList, Keyboard, TextInput, View } from 'react-native';
+import { ModalAppHeader, ModalButton, ModalOptionRow, ModalState } from '@/components/Molecules/Modal';
 import { Typography } from '@/components/Typography';
 import { ModalWrapper } from '@/wrapper/Modal';
 import { searchableListModalStyles as styles } from './SearchableListModal.styles';
 import type { SearchItem, SearchableListModalScreenProps } from './SearchableListModal.types';
-
-function StateBlock({
-  text,
-  retryLabel,
-  onRetry,
-}: {
-  text: string;
-  retryLabel?: string;
-  onRetry?: () => void;
-}) {
-  return (
-    <View style={styles.centerState}>
-      <Typography style={styles.stateText}>{text}</Typography>
-      {onRetry ? (
-        <Pressable style={styles.retryButton} onPress={onRetry} testID="searchable-list-modal-retry">
-          <Typography style={styles.retryText}>{retryLabel ?? 'Повторить'}</Typography>
-        </Pressable>
-      ) : null}
-    </View>
-  );
-}
+import { ms } from '@/utils/scale';
 
 export function SearchableListModalScreen({
   visible,
   title,
   closeLabel,
+  showCloseButton = true,
   searchPlaceholder,
   submitLabel,
   searchEnabled,
@@ -51,36 +33,92 @@ export function SearchableListModalScreen({
   submitButtonTestID,
   searchInputTestID,
 }: SearchableListModalScreenProps) {
+  const screenHeight = Dimensions.get('window').height;
+  const MODAL_HEIGHT_RATIO = 0.82;
+  const MIN_LIST_HEIGHT = ms(140);
+  const MULTI_RESERVED_HEIGHT = ms(230);
+  const SINGLE_RESERVED_HEIGHT = ms(190);
+
   const selectedSet = React.useMemo(() => new Set(selectedIds), [selectedIds]);
+  const [isSearchFocused, setIsSearchFocused] = React.useState(false);
+  const [keyboardHeight, setKeyboardHeight] = React.useState(0);
+
+  React.useEffect(() => {
+    const showSub = Keyboard.addListener('keyboardDidShow', (event) => {
+      setKeyboardHeight(event.endCoordinates.height);
+    });
+    const hideSub = Keyboard.addListener('keyboardDidHide', () => {
+      setKeyboardHeight(0);
+    });
+
+    return () => {
+      showSub.remove();
+      hideSub.remove();
+    };
+  }, []);
+
+  const listMaxHeight = React.useMemo(() => {
+    const baseModalHeight = screenHeight * MODAL_HEIGHT_RATIO;
+    const reserved = mode === 'multi' ? MULTI_RESERVED_HEIGHT : SINGLE_RESERVED_HEIGHT;
+    const keyboardDelta = isSearchFocused ? keyboardHeight : 0;
+    const computed = baseModalHeight - reserved - keyboardDelta;
+    return Math.max(MIN_LIST_HEIGHT, computed);
+  }, [isSearchFocused, keyboardHeight, mode, screenHeight]);
+
+  const selectedItems = React.useMemo(() => items.filter((item) => selectedSet.has(item.id)), [items, selectedSet]);
+  const unselectedItems = React.useMemo(
+    () => items.filter((item) => !selectedSet.has(item.id)),
+    [items, selectedSet],
+  );
+  const listItems = React.useMemo(
+    () => (mode === 'multi' ? [...selectedItems, ...unselectedItems] : items),
+    [items, mode, selectedItems, unselectedItems],
+  );
+  const handleOptionPress = React.useCallback(
+    (id: string) => {
+      if (isSearchFocused) {
+        Keyboard.dismiss();
+        setIsSearchFocused(false);
+      }
+      onToggleItem(id);
+    },
+    [isSearchFocused, onToggleItem],
+  );
 
   const renderItem = React.useCallback(
-    ({ item }: { item: SearchItem }) => {
+    ({ item, index }: { item: SearchItem; index: number }) => {
       const selected = selectedSet.has(item.id);
+      const showSelectedLabel = mode === 'multi' && selectedItems.length > 0 && index === 0;
+      const showUnselectedLabel = mode === 'multi' && selectedItems.length > 0 && index === selectedItems.length;
       return (
-        <Pressable
-          testID={`${optionTestIDPrefix}-${item.id}`}
-          disabled={item.disabled}
-          onPress={() => onToggleItem(item.id)}
-          style={[
-            styles.optionRow,
-            selected && styles.optionRowSelected,
-            item.disabled && styles.optionRowDisabled,
-          ]}
-        >
-          <View style={styles.optionLeft}>
-            {item.icon}
-            <View>
-              <Typography weight='medium' style={styles.optionLabel}>{item.label}</Typography>
-              {item.subtitle ? <Typography style={styles.optionSubtitle}>{item.subtitle}</Typography> : null}
-            </View>
+        <View>
+          {showSelectedLabel ? <Typography style={styles.sectionTitle}>Выбрано</Typography> : null}
+          {showUnselectedLabel ? <Typography style={styles.sectionTitle}>Не выбрано</Typography> : null}
+          <View
+            style={[
+              styles.optionRowWrap,
+              selected && styles.optionRowSelected,
+              item.disabled && styles.optionRowDisabled,
+            ]}
+          >
+            <ModalOptionRow
+              item={{
+                id: item.id,
+                label: item.label,
+                subtitle: item.subtitle,
+                disabled: item.disabled,
+                leading: item.icon ? { type: 'icon', icon: item.icon } : { type: 'none' },
+                trailingText: mode === 'multi' ? (selected ? '✓' : '+') : undefined,
+              }}
+              onPress={handleOptionPress}
+              chevron={mode !== 'multi'}
+              testID={`${optionTestIDPrefix}-${item.id}`}
+            />
           </View>
-          <Typography weight='medium' style={styles.optionRight}>
-            {mode === 'multi' ? (selected ? '✓' : '+') : '›'}
-          </Typography>
-        </Pressable>
+        </View>
       );
     },
-    [mode, onToggleItem, optionTestIDPrefix, selectedSet],
+    [handleOptionPress, mode, optionTestIDPrefix, selectedItems.length, selectedSet],
   );
 
   const keyExtractor = React.useCallback((item: SearchItem) => item.id, []);
@@ -103,11 +141,13 @@ export function SearchableListModalScreen({
       backgroundColor='transparent'
     >
       <View style={styles.card}>
-        <Pressable testID={closeButtonTestID} hitSlop={12} style={styles.closeButton} onPress={onClose}>
-          <Typography style={styles.closeText}>{closeLabel}</Typography>
-        </Pressable>
-
-        <Typography weight='bold' style={styles.title}>{title}</Typography>
+        <ModalAppHeader
+          title={title}
+          closeLabel={closeLabel}
+          showCloseButton={showCloseButton}
+          onClose={onClose}
+          testIDPrefix={closeButtonTestID.replace('-button', '')}
+        />
 
         {searchEnabled ? (
           <TextInput
@@ -116,26 +156,29 @@ export function SearchableListModalScreen({
             value={query}
             placeholder={searchPlaceholder}
             onChangeText={onSearchChange}
+            onFocus={() => setIsSearchFocused(true)}
+            onBlur={() => setIsSearchFocused(false)}
             placeholderTextColor="#9ba0a8"
           />
         ) : null}
 
         {loading && items.length === 0 ? (
-          <View style={styles.centerState}>
-            <ActivityIndicator />
-          </View>
+          <ModalState kind='loading' />
         ) : null}
 
-        {!loading && errorText ? <StateBlock text={errorText} onRetry={onRetry} /> : null}
+        {!loading && errorText ? (
+          <ModalState kind='error' title={errorText} onRetry={onRetry} testIDPrefix='searchable-list-modal' />
+        ) : null}
 
         {!loading && !errorText && items.length === 0 ? (
-          <StateBlock text='Ничего не найдено' />
+          <ModalState kind='empty' testIDPrefix='searchable-list-modal' />
         ) : null}
 
         {!errorText && items.length > 0 ? (
           <FlatList
             testID="searchable-list-modal-list"
-            data={items}
+            data={listItems}
+            style={[styles.list, { maxHeight: listMaxHeight }]}
             keyExtractor={keyExtractor}
             renderItem={renderItem}
             onEndReachedThreshold={0.4}
@@ -144,16 +187,31 @@ export function SearchableListModalScreen({
                 onLoadMore();
               }
             }}
-            contentContainerStyle={styles.listContent}
+            contentContainerStyle={[
+              styles.listContent,
+              isSearchFocused && {
+                paddingBottom: keyboardHeight + ms(16),
+              },
+            ]}
             ListFooterComponent={footer}
             keyboardShouldPersistTaps="handled"
           />
         ) : null}
 
         {mode === 'multi' ? (
-          <Pressable testID={submitButtonTestID} style={styles.submitButton} onPress={onSubmit}>
-            <Typography style={styles.submitButtonText}>{submitLabel}</Typography>
-          </Pressable>
+          <ModalButton
+            testID={submitButtonTestID}
+            label={submitLabel}
+            onPress={() => {
+              if (isSearchFocused) {
+                Keyboard.dismiss();
+                setIsSearchFocused(false);
+              }
+              onSubmit();
+            }}
+            size='md'
+            variant='primary'
+          />
         ) : null}
       </View>
     </ModalWrapper>

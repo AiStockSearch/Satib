@@ -7,26 +7,8 @@ export const activePromotionsModalStyles = StyleSheet.create({
     borderRadius: ms(16),
     width: '100%',
   },
-  closeButton: {
-    position: 'absolute',
-    right: s(2),
-    paddingHorizontal: s(4),
-    paddingVertical: vs(4),
-    zIndex: 2,
-  },
-  closeText: {
-    color: '#4CB1F3',
-    fontSize: ms(12),
-  },
-  title: {
-    color: '#23252C',
-    marginTop: vs(8),
-    marginBottom: vs(14),
-    fontSize: ms(16),
-    fontWeight:'bold'
-  },
   list: {
-    gap: vs(8),
+    marginTop: vs(8),
   },
   itemCard: {
     backgroundColor: '#F2F2F3',

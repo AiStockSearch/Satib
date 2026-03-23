@@ -6,14 +6,30 @@ export type AdvertisementStatusStatItem = {
 
 export type AdvertisementStatusesModalScreenProps = {
   visible: boolean;
+  closeLabel?: string;
+  showCloseButton?: boolean;
   onClose: () => void;
   items: AdvertisementStatusStatItem[];
+  isLoading?: boolean;
+  errorText?: string;
+  emptyTitle?: string;
+  emptyDescription?: string;
+  retryLabel?: string;
+  onRetry?: () => void;
   onSelect: (id: string) => void;
 };
 
 export type AdvertisementStatusesModalProps = {
   visible: boolean;
+  closeLabel?: string;
+  showCloseButton?: boolean;
   onClose: () => void;
   items: AdvertisementStatusStatItem[];
+  isLoading?: boolean;
+  errorText?: string;
+  emptyTitle?: string;
+  emptyDescription?: string;
+  retryLabel?: string;
+  onRetry?: () => void;
   onSelect: (id: string) => void;
 };

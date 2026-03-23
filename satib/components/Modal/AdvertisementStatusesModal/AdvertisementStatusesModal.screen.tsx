@@ -1,7 +1,7 @@
 import React from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
-import { Typography } from '@/components/Typography';
+import { ModalAppHeader, ModalOptionRow, ModalState } from '@/components/Molecules/Modal';
 import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
 
 import { advertisementStatusesModalStyles as styles } from './AdvertisementStatusesModal.styles';
@@ -9,35 +9,60 @@ import type { AdvertisementStatusesModalScreenProps } from './AdvertisementStatu
 
 export function AdvertisementStatusesModalScreen({
   visible,
+  closeLabel,
+  showCloseButton = true,
   onClose,
   items,
+  isLoading = false,
+  errorText,
+  emptyTitle,
+  emptyDescription,
+  retryLabel,
+  onRetry,
   onSelect,
 }: AdvertisementStatusesModalScreenProps) {
+  const stateKind = isLoading ? 'loading' : errorText ? 'error' : items.length === 0 ? 'empty' : null;
+
   return (
     <ModalWrapper visible={visible} bottomSheet onClose={onClose} backgroundColor="transparent">
       <View style={styles.card}>
-        <View style={styles.list}>
-          {items.map((item) => (
-            <Pressable
-              key={item.id}
-              testID={`advertisement-statuses-modal-option-${item.id}`}
-              style={styles.row}
-              onPress={() => onSelect(item.id)}
-            >
-              <View style={styles.left}>
-                <Typography variant="t" weight="medium" style={styles.label}>
-                  {item.label}
-                </Typography>
-                <Typography variant="t" weight="medium" style={styles.count}>
-                  {item.count}
-                </Typography>
+        <ModalAppHeader
+          title='Статусы объявлений'
+          closeLabel={closeLabel}
+          showCloseButton={showCloseButton}
+          onClose={onClose}
+          testIDPrefix='advertisement-statuses-modal'
+        />
+        {stateKind ? (
+          <ModalState
+            kind={stateKind}
+            title={stateKind === 'empty' ? emptyTitle : undefined}
+            description={stateKind === 'error' ? errorText : emptyDescription}
+            retryLabel={retryLabel}
+            onRetry={stateKind === 'error' ? onRetry : undefined}
+            testIDPrefix='advertisement-statuses-modal-state'
+          />
+        ) : (
+          <View style={styles.list}>
+            {items.map((item) => (
+              <View
+                key={item.id}
+                style={styles.row}
+              >
+                <ModalOptionRow
+                  item={{
+                    id: item.id,
+                    label: item.label,
+                    trailingText: String(item.count),
+                    leading: { type: 'none' },
+                  }}
+                  onPress={onSelect}
+                  testID={`advertisement-statuses-modal-option-${item.id}`}
+                />
               </View>
-              <Typography variant="t" weight="medium" style={styles.chevron}>
-                ›
-              </Typography>
-            </Pressable>
-          ))}
-        </View>
+            ))}
+          </View>
+        )}
       </View>
     </ModalWrapper>
   );

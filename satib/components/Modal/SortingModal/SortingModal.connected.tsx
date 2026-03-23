@@ -19,6 +19,7 @@ export function SortingModalConnected({
   onSelect,
   title,
   closeLabel,
+  showCloseButton = true,
   options,
 }: SortingModalProps) {
   const { i18n } = useLingui();
@@ -39,6 +40,7 @@ export function SortingModalConnected({
       visible={visible}
       title={title ?? i18n._(t`Сортировать по`)}
       closeLabel={closeLabel ?? i18n._(t`Закрыть`)}
+      showCloseButton={showCloseButton}
       searchEnabled={false}
       mode="single"
       items={(options ?? defaultOptions).map((option) => ({

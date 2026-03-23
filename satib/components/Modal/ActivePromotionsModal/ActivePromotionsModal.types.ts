@@ -1,12 +1,9 @@
-import type { ComponentProps } from 'react';
-import type { SymbolView } from 'expo-symbols';
-
 export type PromotionItem = {
   id: string;
   title: string;
   statusText: string;
   statusColor?: string;
-  iconName: ComponentProps<typeof SymbolView>['name'];
+  iconName?: string;
   iconColor: string;
   iconBg: string;
 };
@@ -15,8 +12,17 @@ export type ActivePromotionsModalScreenProps = {
   visible: boolean;
   title: string;
   closeLabel: string;
+  showCloseButton?: boolean;
   onClose: () => void;
   items: PromotionItem[];
+  isLoading?: boolean;
+  errorText?: string;
+  emptyTitle?: string;
+  emptyDescription?: string;
+  retryLabel?: string;
+  onRetry?: () => void;
 };
 
-export type ActivePromotionsModalProps = ActivePromotionsModalScreenProps;
+export type ActivePromotionsModalProps = Omit<ActivePromotionsModalScreenProps, 'closeLabel'> & {
+  closeLabel?: string;
+};

@@ -17,6 +17,11 @@ export const statusModalStyles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: vs(24),
   },
+  mailGlyph: {
+    color: '#DDE2E7',
+    fontSize: ms(52),
+    lineHeight: ms(52),
+  },
   successOuter: {
     width: s(100),
     height: s(100),
@@ -32,6 +37,11 @@ export const statusModalStyles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  successGlyph: {
+    color: '#FFFFFF',
+    fontSize: ms(34),
+    lineHeight: ms(34),
+  },
   title: {
     textAlign: 'center',
     color: '#23252C',
@@ -43,16 +53,5 @@ export const statusModalStyles = StyleSheet.create({
     fontSize: ms(14),
     lineHeight: ms(16),
     marginBottom: vs(28),
-  },
-  button: {
-    minHeight: vs(38),
-    borderRadius: ms(8),
-    alignSelf: 'stretch',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#4CB1F3',
-  },
-  buttonText: {
-    color: '#FFFFFF',
   },
 });

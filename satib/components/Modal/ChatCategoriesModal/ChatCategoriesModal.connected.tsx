@@ -8,6 +8,7 @@ import type { ChatCategoriesModalProps } from './ChatCategoriesModal.types';
 export function ChatCategoriesModalConnected({
   visible,
   closeLabel,
+  showCloseButton = true,
   items,
   onClose,
   onSelect,
@@ -18,6 +19,7 @@ export function ChatCategoriesModalConnected({
     <ChatCategoriesModalScreen
       visible={visible}
       closeLabel={closeLabel ?? i18n._(t`Закрыть`)}
+      showCloseButton={showCloseButton}
       items={items}
       onClose={onClose}
       onSelect={onSelect}

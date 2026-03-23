@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { ms, s, vs } from '@/utils/scale';
+import { ms, vs } from '@/utils/scale';
 
 export const actionModalStyles = StyleSheet.create({
   card: {
@@ -20,17 +20,5 @@ export const actionModalStyles = StyleSheet.create({
     fontSize:ms(14),
     lineHeight: ms(14),
     marginBottom: vs(14),
-  },
-  button: {
-    height: vs(36),
-    borderRadius: ms(8),
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  primaryButtonText: {
-    color: '#FFFFFF',
-  },
-  secondaryButtonText: {
-    color: '#4E5256',
   },
 });
