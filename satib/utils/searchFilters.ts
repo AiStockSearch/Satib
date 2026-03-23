@@ -1,0 +1,158 @@
+import type { FamousSearchQuery } from '@/core/datastore/types';
+
+export type MapSource = 'list' | 'geolocation' | 'yandex' | 'webview';
+
+export type SearchFilterPayload = {
+  category: string;
+  location: string;
+  price: {
+    min: number | null;
+    max: number | null;
+  };
+  condition: 'any' | 'new' | 'used';
+  /** Диагонали экрана (мультивыбор). */
+  diagonal: string[];
+  processorManufacturers: string[];
+  processorModels: string[];
+  rating: {
+    from: number;
+    to: number;
+  };
+  exchangeEnabled: boolean;
+  mapSource: MapSource;
+  mapPoint: {
+    lat: number;
+    lng: number;
+    address: string;
+  } | null;
+};
+
+export type NormalizedSearchQuery = {
+  query: string;
+  categoryPath: string;
+  location: string;
+  sortLabel: string;
+  emailEnabled: boolean;
+  filters: SearchFilterPayload;
+};
+
+export type CategoryFiltersInitialValues = {
+  category: string;
+  location: string;
+  minPrice: string;
+  maxPrice: string;
+  condition: 'any' | 'new' | 'used';
+  diagonal: string[];
+  processorManufacturers: string[];
+  processorModels: string[];
+  ratingFrom: string;
+  ratingTo: string;
+  exchangeEnabled: boolean;
+  mapSource: MapSource;
+  mapLat: string;
+  mapLng: string;
+  mapAddress: string;
+};
+
+function toNumber(value: unknown, fallback: number): number {
+  const next = typeof value === 'number' ? value : Number(value);
+  return Number.isFinite(next) ? next : fallback;
+}
+
+function clampRating(value: number): number {
+  return Math.max(0, Math.min(10, value));
+}
+
+function normalizeArray(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((x): x is string => typeof x === 'string') : [];
+}
+
+/** Нормализует diagonal из payload: массив строк или legacy одна строка. */
+export function normalizeDiagonals(value: unknown): string[] {
+  if (Array.isArray(value)) return value.filter((x): x is string => typeof x === 'string');
+  if (typeof value === 'string' && value.trim() !== '') return [value];
+  return [];
+}
+
+export function normalizeFilterPayload(
+  payload: Record<string, unknown>,
+  sortLabel: string
+): NormalizedSearchQuery {
+  const rawPrice = (payload.price as { min?: unknown; max?: unknown } | undefined) ?? {};
+  const rawRating = (payload.rating as { from?: unknown; to?: unknown } | undefined) ?? {};
+  const mapSource = payload.mapSource;
+
+  return {
+    query: (payload.category as string | undefined) ?? '',
+    categoryPath: (payload.category as string | undefined) ?? '',
+    location: (payload.location as string | undefined) ?? '',
+    sortLabel,
+    emailEnabled: false,
+    filters: {
+      category: (payload.category as string | undefined) ?? '',
+      location: (payload.location as string | undefined) ?? '',
+      price: {
+        min: rawPrice.min === null || rawPrice.min === '' ? null : toNumber(rawPrice.min, 0),
+        max: rawPrice.max === null || rawPrice.max === '' ? null : toNumber(rawPrice.max, 0),
+      },
+      condition: (payload.condition as SearchFilterPayload['condition'] | undefined) ?? 'any',
+      diagonal: normalizeDiagonals(payload.diagonal),
+      processorManufacturers: normalizeArray(payload.processorManufacturers),
+      processorModels: normalizeArray(payload.processorModels),
+      rating: {
+        from: clampRating(toNumber(rawRating.from, 0)),
+        to: clampRating(toNumber(rawRating.to, 10)),
+      },
+      exchangeEnabled: Boolean(payload.exchangeEnabled),
+      mapSource:
+        mapSource === 'geolocation' || mapSource === 'yandex' || mapSource === 'webview'
+          ? mapSource
+          : 'list',
+      mapPoint:
+        payload.mapPoint && typeof payload.mapPoint === 'object'
+          ? {
+              lat: toNumber((payload.mapPoint as { lat?: unknown }).lat, 0),
+              lng: toNumber((payload.mapPoint as { lng?: unknown }).lng, 0),
+              address: String((payload.mapPoint as { address?: unknown }).address ?? ''),
+            }
+          : null,
+    },
+  };
+}
+
+export function getInitialValuesFromSearchQueries(
+  queries: FamousSearchQuery[],
+  defaults: CategoryFiltersInitialValues
+): CategoryFiltersInitialValues {
+  const last = queries[queries.length - 1];
+  if (!last || typeof last === 'string') return defaults;
+  const filters = (last as { filters?: Partial<SearchFilterPayload> }).filters;
+  if (!filters) return defaults;
+
+  const next: CategoryFiltersInitialValues = {
+    category: filters.category ?? defaults.category,
+    location: filters.location ?? defaults.location,
+    minPrice: filters.price?.min == null ? '' : String(filters.price.min),
+    maxPrice: filters.price?.max == null ? '' : String(filters.price.max),
+    condition: filters.condition ?? defaults.condition,
+    diagonal:
+      filters.diagonal === undefined || filters.diagonal === null
+        ? defaults.diagonal
+        : normalizeDiagonals(filters.diagonal),
+    processorManufacturers: filters.processorManufacturers?.length
+      ? filters.processorManufacturers
+      : defaults.processorManufacturers,
+    processorModels: filters.processorModels?.length
+      ? filters.processorModels
+      : defaults.processorModels,
+    ratingFrom: String(filters.rating?.from ?? defaults.ratingFrom),
+    ratingTo: String(filters.rating?.to ?? defaults.ratingTo),
+    exchangeEnabled: filters.exchangeEnabled ?? defaults.exchangeEnabled,
+    mapSource: filters.mapSource ?? defaults.mapSource,
+    mapLat: filters.mapPoint == null ? defaults.mapLat : String(filters.mapPoint.lat),
+    mapLng: filters.mapPoint == null ? defaults.mapLng : String(filters.mapPoint.lng),
+    mapAddress: filters.mapPoint?.address ?? defaults.mapAddress,
+  };
+
+  return next;
+}

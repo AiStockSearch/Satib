@@ -45,8 +45,11 @@ export type FamousSearchQuery = string | FamousSearchQueryObject;
 
 export type FamousState = {
   paymos: PaymosItem[];
-  searchQueries: FamousSearchQuery[];
   pinnedPaymosIds: string[];
+};
+
+export type SearchState = {
+  savedQueries: FamousSearchQuery[];
 };
 
 export type AppState = {
@@ -54,6 +57,7 @@ export type AppState = {
   chat: ChatState;
   notifications: NotificationsState;
   famous: FamousState;
+  search: SearchState;
 };
 
 export const initialAppState: AppState = {
@@ -65,7 +69,9 @@ export const initialAppState: AppState = {
   notifications: { badgeCount: 0 },
   famous: {
     paymos: [],
-    searchQueries: [],
     pinnedPaymosIds: [],
+  },
+  search: {
+    savedQueries: [],
   },
 };

@@ -10,6 +10,7 @@ import { NotFoundScreen } from '@/screens/NotFound/NotFound.connected';
 import { OurCompanyScreen } from '@/screens/OurCompany/OurCompany.connected';
 import { HomeScreen } from '@/screens/Home/Home.connected';
 import { CategoryFiltersScreen } from '@/screens/CategoryFilters';
+import { CategoryFiltersMapPickerScreen } from '@/screens/CategoryFiltersMapPicker';
 import { RealEstateCategoryScreen } from '@/screens/RealEstateCategory';
 import type { AppStackParamList } from './types';
 import { APP_ROUTER } from '@/constants/ROUTER';
@@ -76,6 +77,11 @@ const HomeRouteStack = () => {
       <HomeStack.Screen
         name={APP_ROUTER.CategoryFilters}
         component={CategoryFiltersScreen}
+        options={{ ...options, presentation: 'modal' }}
+      />
+      <HomeStack.Screen
+        name={APP_ROUTER.CategoryFiltersMapPicker}
+        component={CategoryFiltersMapPickerScreen}
         options={{ ...options, presentation: 'modal' }}
       />
     </HomeStack.Navigator>

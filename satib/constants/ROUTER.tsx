@@ -25,6 +25,7 @@ export const APP_ROUTER = {
   HowToOrder: 'HowToOrder',
   RealEstateCategory: 'RealEstateCategory',
   CategoryFilters: 'CategoryFilters',
+  CategoryFiltersMapPicker: 'CategoryFiltersMapPicker',
 } as const satisfies Record<keyof AppStackParamList, keyof AppStackParamList>;
 
 export const AUTH_ROUTER = {

@@ -3,9 +3,9 @@ import { createDataStore } from './DataStore';
 import type { ILogger } from '../logger/Logger';
 import {
   chatMessageReceived,
-  famousAddSearchQuery,
   famousMergePaymos,
   notificationsSetBadgeCount,
+  searchAddQuery,
   settingsMerge,
 } from './actions';
 import { initialAppState } from './types';
@@ -30,7 +30,7 @@ describe('DataStore', () => {
     store.dispatch(settingsMerge({ someFlag: true }));
     store.dispatch(chatMessageReceived({ chatId: 'c1', messageId: 'm1' }));
     store.dispatch(notificationsSetBadgeCount(7));
-    store.dispatch(famousAddSearchQuery('hello'));
+    store.dispatch(searchAddQuery('hello'));
     store.dispatch(
       famousMergePaymos([
         { id: 'p1', label: 'one' },
@@ -44,7 +44,7 @@ describe('DataStore', () => {
     expect(snapshot.chat.unreadCountByChatId.c1).toBe(1);
     expect(snapshot.chat.lastMessageIdByChatId.c1).toBe('m1');
     expect(snapshot.notifications.badgeCount).toBe(7);
-    expect(snapshot.famous.searchQueries).toEqual(['hello']);
+    expect(snapshot.search.savedQueries).toEqual(['hello']);
     expect(snapshot.famous.paymos.map((p) => p.id)).toEqual(['p1', 'p2']);
 
     expect(listener).toHaveBeenCalledTimes(5);
@@ -92,7 +92,8 @@ describe('DataStore', () => {
     const custom: AppState = {
       ...initialAppState,
       notifications: { badgeCount: 42 },
-      famous: { paymos: [], searchQueries: ['q1'], pinnedPaymosIds: [] },
+      famous: { paymos: [], pinnedPaymosIds: [] },
+      search: { savedQueries: ['q1'] },
     };
 
     storage.setJson(storageKey, custom);
@@ -105,6 +106,32 @@ describe('DataStore', () => {
 
     expect(store.getSnapshot()).toEqual(custom);
     expect(listener).toHaveBeenCalledTimes(1);
+  });
+
+  it('hydrate migrates legacy famous.searchQueries to search.savedQueries', async () => {
+    const logger: ILogger = {
+      debug: jest.fn(),
+      info: jest.fn(),
+      warn: jest.fn(),
+      error: jest.fn(),
+    };
+
+    const storage = createSyncStorage({ id: 'test.datastore.hydrate.legacy.search' });
+    const storageKey = '@carelink/datastore/snapshot:test.hydrate.legacy.search';
+
+    storage.setJson(storageKey, {
+      ...initialAppState,
+      famous: {
+        ...initialAppState.famous,
+        searchQueries: ['legacy-q'],
+      },
+      search: undefined,
+    } as unknown);
+
+    const store = createDataStore({ logger, syncStorage: storage, storageKey });
+    await store.hydrate();
+
+    expect(store.getSnapshot().search.savedQueries).toEqual(['legacy-q']);
   });
 });
 

@@ -4,6 +4,7 @@ import { Pressable, StyleSheet } from 'react-native';
 import { Typography } from '@/components/Typography';
 import { View } from '@/components/Themed';
 import { useFamous } from '@/core/react/contexts/FamousContext';
+import { useSearch } from '@/core/react/contexts/SearchContext';
 import { s, vs } from '@/utils/scale';
 
 import { FavoritesScreen } from './Favorites.connected';
@@ -23,12 +24,13 @@ function buildPaymos(count: number) {
 
 function ScenarioPanel() {
   const { state, actions } = useFamous();
+  const { searchQueries, actions: searchActions } = useSearch();
 
   return (
     <View style={styles.panel}>
       <Typography variant='caption' weight='semibold'>
         Core probes: paymos={state.paymos.length}, pinned={state.pinnedPaymosIds.length}, searches=
-        {state.searchQueries.length}
+        {searchQueries.length}
       </Typography>
 
       <View style={styles.row}>
@@ -57,8 +59,8 @@ function ScenarioPanel() {
         <Pressable
           style={styles.button}
           onPress={() => {
-            actions.addSearchQuery('Аренда Ташкент');
-            actions.addSearchQuery({
+            searchActions.addSearchQuery('Аренда Ташкент');
+            searchActions.addSearchQuery({
               query: 'Аренда Андижан',
               categoryPath: 'Долгосрочная аренда квартир / Квартиры / Недвижимость',
               sortLabel: 'Сначала дешевле',
@@ -69,7 +71,7 @@ function ScenarioPanel() {
           <Typography variant='caption'>+searches</Typography>
         </Pressable>
 
-        <Pressable style={styles.button} onPress={() => actions.clearSearchQueries()}>
+        <Pressable style={styles.button} onPress={() => searchActions.clearSearchQueries()}>
           <Typography variant='caption'>clear searches</Typography>
         </Pressable>
       </View>

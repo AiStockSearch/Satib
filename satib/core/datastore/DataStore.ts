@@ -50,7 +50,18 @@ export function createDataStore(deps: CreateDataStoreDeps): IDataStore {
     try {
       const snapshot = deps.syncStorage.getJson<AppState>(storageKey);
       if (snapshot) {
-        state = snapshot;
+        const legacySearchQueries = (
+          snapshot as AppState & {
+            famous?: { searchQueries?: AppState['search']['savedQueries'] };
+          }
+        ).famous?.searchQueries;
+
+        state = {
+          ...snapshot,
+          search: snapshot.search ?? {
+            savedQueries: legacySearchQueries ?? [],
+          },
+        };
       }
       notify();
     } catch (err) {

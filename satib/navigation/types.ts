@@ -34,5 +34,20 @@ export type AppStackParamList = {
   NotFound: undefined;
   HowToOrder: undefined;
   RealEstateCategory: undefined;
-  CategoryFilters: undefined;
+  CategoryFilters:
+    | {
+        pickedMap?: {
+          lat: number;
+          lng: number;
+          address: string;
+          source: 'yandex' | 'webview';
+        };
+      }
+    | undefined;
+  CategoryFiltersMapPicker: {
+    source: 'yandex' | 'webview';
+    initialAddress?: string;
+    initialLat?: number;
+    initialLng?: number;
+  };
 };

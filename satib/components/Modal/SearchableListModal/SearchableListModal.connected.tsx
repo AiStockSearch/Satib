@@ -62,6 +62,16 @@ export function SearchableListModalConnected({
 
   const query = searchValue ?? localQuery;
   const activeSelectedIds = selectedIds ?? localSelectedIds;
+  const selectionRef = React.useRef<string[]>(activeSelectedIds);
+  const queryRef = React.useRef<string>(query);
+
+  React.useEffect(() => {
+    selectionRef.current = activeSelectedIds;
+  }, [activeSelectedIds]);
+
+  React.useEffect(() => {
+    queryRef.current = query;
+  }, [query]);
 
   const filteredItems = React.useMemo(() => {
     if (!searchEnabled) return items;
@@ -72,6 +82,7 @@ export function SearchableListModalConnected({
   }, [items, onSearchChange, query, searchEnabled]);
 
   const emitSelection = React.useCallback((nextSelectedIds: string[]) => {
+    selectionRef.current = nextSelectedIds;
     if (!selectedIds) {
       setLocalSelectedIds(nextSelectedIds);
     }
@@ -79,6 +90,7 @@ export function SearchableListModalConnected({
   }, [onChangeSelection, selectedIds]);
 
   const handleSearchChange = React.useCallback((nextQuery: string) => {
+    queryRef.current = nextQuery;
     if (searchValue === undefined) {
       setLocalQuery(nextQuery);
     }
@@ -92,7 +104,7 @@ export function SearchableListModalConnected({
     if (mode === 'single') {
       const next = [id];
       emitSelection(next);
-      onSubmitSelection?.({ selectedIds: next, query });
+      onSubmitSelection?.({ selectedIds: next, query: queryRef.current });
       onClose();
       return;
     }
@@ -102,13 +114,16 @@ export function SearchableListModalConnected({
       ? activeSelectedIds.filter((selectedId) => selectedId !== id)
       : [...activeSelectedIds, id];
     emitSelection(next);
-  }, [activeSelectedIds, emitSelection, filteredItems, mode, onClose, onSubmitSelection, query]);
+  }, [activeSelectedIds, emitSelection, filteredItems, mode, onClose, onSubmitSelection]);
 
   const handleSubmit = React.useCallback(() => {
-    const payload: SearchSubmitPayload = { selectedIds: activeSelectedIds, query };
+    const payload: SearchSubmitPayload = {
+      selectedIds: selectionRef.current,
+      query: queryRef.current,
+    };
     onSubmitSelection?.(payload);
     onClose();
-  }, [activeSelectedIds, onClose, onSubmitSelection, query]);
+  }, [onClose, onSubmitSelection]);
 
   return (
     <SearchableListModalScreen

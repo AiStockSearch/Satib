@@ -4,7 +4,7 @@ import type { DataStoreAction } from './actions';
 
 const MAX_PAYMOS = 150;
 
-function serializeSearchQuery(query: AppState['famous']['searchQueries'][number]): string {
+function serializeSearchQuery(query: AppState['search']['savedQueries'][number]): string {
   return typeof query === 'string' ? query.trim() : JSON.stringify(query);
 }
 
@@ -40,39 +40,44 @@ export function reduceDataStore(state: AppState, action: DataStoreAction): AppSt
         notifications: { badgeCount: action.payload.badgeCount },
       };
 
+    case 'search/addQuery':
     case 'famous/addSearchQuery': {
       const { query } = action.payload;
       const normalized = serializeSearchQuery(query);
       if (!normalized) return state;
 
-      const exists = state.famous.searchQueries.some((item) => serializeSearchQuery(item) === normalized);
+      const exists = state.search.savedQueries.some(
+        (item) => serializeSearchQuery(item) === normalized
+      );
       return {
         ...state,
-        famous: {
-          ...state.famous,
-          searchQueries: exists ? state.famous.searchQueries : [...state.famous.searchQueries, query],
+        search: {
+          ...state.search,
+          savedQueries: exists ? state.search.savedQueries : [...state.search.savedQueries, query],
         },
       };
     }
 
+    case 'search/removeQuery':
     case 'famous/removeSearchQuery': {
       const { query } = action.payload;
       const target = serializeSearchQuery(query);
       return {
         ...state,
-        famous: {
-          ...state.famous,
-          searchQueries: state.famous.searchQueries.filter((q) => serializeSearchQuery(q) !== target),
+        search: {
+          ...state.search,
+          savedQueries: state.search.savedQueries.filter((q) => serializeSearchQuery(q) !== target),
         },
       };
     }
 
+    case 'search/clearQueries':
     case 'famous/clearSearchQueries':
       return {
         ...state,
-        famous: {
-          ...state.famous,
-          searchQueries: [],
+        search: {
+          ...state.search,
+          savedQueries: [],
         },
       };
 

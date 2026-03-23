@@ -1,10 +1,6 @@
 import React, { createContext, useMemo } from 'react';
 import type { FamousSearchQuery } from '@/core/datastore/types';
-import {
-  famousAddSearchQuery,
-  famousClearSearchQueries,
-  famousRemoveSearchQuery,
-} from '@/core/datastore/actions';
+import { searchAddQuery, searchClearQueries, searchRemoveQuery } from '@/core/datastore/actions';
 import { useAppCore, useDataStoreSelector } from '@/core/react/AppCoreProvider';
 
 type SearchActions = {
@@ -22,14 +18,13 @@ export const SearchContext = createContext<SearchContextValue | null>(null);
 
 export function SearchProvider({ children }: { children: React.ReactNode }) {
   const { dataStore } = useAppCore();
-  const searchQueries = useDataStoreSelector((s) => s.famous.searchQueries);
+  const searchQueries = useDataStoreSelector((s) => s.search.savedQueries);
 
   const actions: SearchActions = useMemo(
     () => ({
-      addSearchQuery: (query: FamousSearchQuery) => dataStore.dispatch(famousAddSearchQuery(query)),
-      removeSearchQuery: (query: FamousSearchQuery) =>
-        dataStore.dispatch(famousRemoveSearchQuery(query)),
-      clearSearchQueries: () => dataStore.dispatch(famousClearSearchQueries()),
+      addSearchQuery: (query: FamousSearchQuery) => dataStore.dispatch(searchAddQuery(query)),
+      removeSearchQuery: (query: FamousSearchQuery) => dataStore.dispatch(searchRemoveQuery(query)),
+      clearSearchQueries: () => dataStore.dispatch(searchClearQueries()),
     }),
     [dataStore]
   );

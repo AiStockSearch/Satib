@@ -11,7 +11,6 @@ function FamousStateProbe() {
   const { state } = useFamous();
   return (
     <>
-      <Text testID='famous-search'>{state.searchQueries.join('|')}</Text>
       <Text testID='famous-pinned'>{state.pinnedPaymosIds.join('|')}</Text>
       <Text testID='famous-paymos'>{state.paymos.map((p) => p.id).join('|')}</Text>
     </>
@@ -46,8 +45,6 @@ describe('FamousContext', () => {
     });
 
     await act(async () => {
-      actions!.addSearchQuery('q1');
-      actions!.addSearchQuery('q1');
       actions!.mergePaymos([
         { id: 'p1', label: 'one' },
         { id: 'p2', label: 'two' },
@@ -57,7 +54,6 @@ describe('FamousContext', () => {
     });
 
     await waitFor(() => {
-      expect(getByTestId('famous-search').props.children).toBe('q1');
       expect(getByTestId('famous-pinned').props.children).toBe('p1');
       expect(getByTestId('famous-paymos').props.children).toBe('p1|p2');
     });

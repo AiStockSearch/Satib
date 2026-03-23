@@ -1,0 +1,53 @@
+import {
+  buildCategoryFiltersApplyPayload,
+  buildSelectedLabelsSummary,
+} from '@/screens/CategoryFilters/utils/categoryFiltersViewUtils';
+
+describe('categoryFiltersViewUtils', () => {
+  it('builds selected labels summary with stable option order', () => {
+    const summary = buildSelectedLabelsSummary(
+      [
+        { id: 'intel', label: 'Intel' },
+        { id: 'amd', label: 'AMD' },
+        { id: 'sun', label: 'Sun Microsystems' },
+      ],
+      ['amd', 'intel'],
+      'placeholder'
+    );
+    expect(summary).toBe('Intel, AMD');
+  });
+
+  it('returns placeholder when there is no selected ids', () => {
+    expect(buildSelectedLabelsSummary([{ id: 'intel', label: 'Intel' }], [], 'Выберите')).toBe(
+      'Выберите'
+    );
+  });
+
+  it('builds apply payload with numeric guards and map fallback address', () => {
+    const payload = buildCategoryFiltersApplyPayload({
+      selectedCategory: 'Моноблоки',
+      selectedLocation: 'Ташкент',
+      minPrice: '100',
+      maxPrice: 'NaN',
+      condition: 'any',
+      selectedDiagonals: ['21.5"'],
+      selectedManufacturers: ['intel'],
+      selectedModels: ['core-i5'],
+      ratingFrom: '0',
+      ratingTo: '10',
+      exchangeEnabled: false,
+      mapSource: 'yandex',
+      mapLat: '41.31',
+      mapLng: '69.24',
+      mapAddress: '',
+    });
+
+    expect(payload.diagonal).toEqual(['21.5"']);
+    expect(payload.price).toEqual({ min: 100, max: null });
+    expect(payload.mapPoint).toEqual({
+      lat: 41.31,
+      lng: 69.24,
+      address: 'Ташкент',
+    });
+  });
+});

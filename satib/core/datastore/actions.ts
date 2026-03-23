@@ -7,6 +7,10 @@ export type DataStoreAction =
       payload: { chatId: string; messageId: string };
     }
   | { type: 'notifications/setBadgeCount'; payload: { badgeCount: number } }
+  | { type: 'search/addQuery'; payload: { query: FamousSearchQuery } }
+  | { type: 'search/removeQuery'; payload: { query: FamousSearchQuery } }
+  | { type: 'search/clearQueries' }
+  // Legacy aliases for backward compatibility during migration.
   | { type: 'famous/addSearchQuery'; payload: { query: FamousSearchQuery } }
   | { type: 'famous/removeSearchQuery'; payload: { query: FamousSearchQuery } }
   | { type: 'famous/clearSearchQueries' }
@@ -45,6 +49,18 @@ export function famousRemoveSearchQuery(query: FamousSearchQuery): DataStoreActi
 
 export function famousClearSearchQueries(): DataStoreAction {
   return { type: 'famous/clearSearchQueries' };
+}
+
+export function searchAddQuery(query: FamousSearchQuery): DataStoreAction {
+  return { type: 'search/addQuery', payload: { query } };
+}
+
+export function searchRemoveQuery(query: FamousSearchQuery): DataStoreAction {
+  return { type: 'search/removeQuery', payload: { query } };
+}
+
+export function searchClearQueries(): DataStoreAction {
+  return { type: 'search/clearQueries' };
 }
 
 export function famousTogglePinnedPaymosId(paymosId: string): DataStoreAction {

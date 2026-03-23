@@ -1,12 +1,17 @@
 import React, { memo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { SymbolView } from 'expo-symbols';
-
 import { Typography } from '@/components/Typography';
 import { ms, s, vs } from '@/utils/scale';
 
+import { SvgXml } from 'react-native-svg';
 import type { SettingsFormCheckboxRowProps } from './SettingsFormCheckboxRow.types';
+
+const svg=`
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.3333 3.33333L5.66667 11L2.66667 8" stroke="green" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+`
 
 export const SettingsFormCheckboxRow = memo(function SettingsFormCheckboxRow({
   label,
@@ -24,7 +29,9 @@ export const SettingsFormCheckboxRow = memo(function SettingsFormCheckboxRow({
           checked ? { backgroundColor: checkedColor, borderColor: checkedColor, } : { borderColor },
         ]}
       >
-        {checked ? <SymbolView name='checkmark.square.fill' size={16} tintColor='#fff' /> : null}
+        {checked ? <View style={styles.squareChecked} >
+          <SvgXml xml={svg} />
+        </View> : null}
       </View>
 
       <Typography variant='span' weight='light' style={styles.label}>
@@ -35,11 +42,19 @@ export const SettingsFormCheckboxRow = memo(function SettingsFormCheckboxRow({
 });
 
 const styles = StyleSheet.create({
+  squareChecked: {
+    width: s(16),
+    height: s(16),
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: ms(4),
+    backgroundColor: '#fff',
+  },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: s(10),
-    paddingVertical: vs(2),
+    paddingVertical: vs(0),
   },
   square: {
     width: s(18),

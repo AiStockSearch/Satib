@@ -5,6 +5,7 @@ import { EventBus } from '@/core/events/EventBus';
 import { AppCoreProvider } from '@/core/react/AppCoreProvider';
 import { useFamous } from '@/core/react/contexts/FamousContext';
 import { FamousProvider } from '@/core/react/contexts/FamousContext';
+import { SearchProvider, useSearch } from '@/core/react/contexts/SearchContext';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 
 import { FavoritesScreen } from './Favorites.connected';
@@ -39,6 +40,7 @@ function buildPaymos(count: number) {
 
 function FamousIntegrationHarness() {
   const { state, actions } = useFamous();
+  const { searchQueries, actions: searchActions } = useSearch();
 
   return (
     <>
@@ -66,8 +68,8 @@ function FamousIntegrationHarness() {
         <Pressable
           testID='scenario-add-searches'
           onPress={() => {
-            actions.addSearchQuery('Аренда Ташкент');
-            actions.addSearchQuery({
+            searchActions.addSearchQuery('Аренда Ташкент');
+            searchActions.addSearchQuery({
               query: 'Аренда Андижан',
               categoryPath: 'Долгосрочная аренда квартир / Квартиры / Недвижимость',
               sortLabel: 'Сначала дешевле',
@@ -81,7 +83,7 @@ function FamousIntegrationHarness() {
 
       <Text testID='probe-paymos-count'>{state.paymos.length}</Text>
       <Text testID='probe-pinned-count'>{state.pinnedPaymosIds.length}</Text>
-      <Text testID='probe-search-count'>{state.searchQueries.length}</Text>
+      <Text testID='probe-search-count'>{searchQueries.length}</Text>
 
       <FavoritesScreen />
     </>
@@ -95,9 +97,11 @@ describe('Favorites + Famous core integration', () => {
     const screen = render(
       <LinguiProvider>
         <AppCoreProvider eventBus={eventBus}>
-          <FamousProvider>
-            <FamousIntegrationHarness />
-          </FamousProvider>
+          <SearchProvider>
+            <FamousProvider>
+              <FamousIntegrationHarness />
+            </FamousProvider>
+          </SearchProvider>
         </AppCoreProvider>
       </LinguiProvider>
     );
