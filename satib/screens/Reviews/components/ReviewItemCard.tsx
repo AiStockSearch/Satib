@@ -10,9 +10,11 @@ import type { ReviewItemModel } from '../Reviews.types';
 
 type ReviewItemCardProps = {
   item: ReviewItemModel;
+  onPressMore: (reviewId: string) => void;
+  onPressReply: (reviewId: string) => void;
 };
 
-export const ReviewItemCard = memo(function ReviewItemCard({ item }: ReviewItemCardProps) {
+export const ReviewItemCard = memo(function ReviewItemCard({ item, onPressMore, onPressReply }: ReviewItemCardProps) {
   return (
     <View style={styles.card} testID={`review-item-${item.id}`}>
       <View style={styles.header}>
@@ -25,7 +27,7 @@ export const ReviewItemCard = memo(function ReviewItemCard({ item }: ReviewItemC
           </Typography>
         </View>
 
-        <Pressable accessibilityRole='button' style={styles.moreBtn}>
+        <Pressable accessibilityRole='button' style={styles.moreBtn} onPress={() => onPressMore(item.id)} testID={`review-more-${item.id}`}>
           <SymbolView name={'ellipsis' as any} size={16} tintColor='rgba(0,0,0,0.45)' />
         </Pressable>
       </View>
@@ -49,7 +51,7 @@ export const ReviewItemCard = memo(function ReviewItemCard({ item }: ReviewItemC
         {item.text}
       </Typography>
 
-      <Pressable accessibilityRole='button' style={styles.replyBtn}>
+      <Pressable accessibilityRole='button' style={styles.replyBtn} onPress={() => onPressReply(item.id)} testID={`review-reply-${item.id}`}>
         <Typography variant='caption' weight='medium' style={styles.replyBtnText}>
           Ответить
         </Typography>

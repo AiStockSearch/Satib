@@ -5,6 +5,7 @@ import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
 import { useColorScheme } from '@/components/useColorScheme';
+import { useModalVisible } from '@/wrapper/Modal/action.modal';
 
 import { ReviewsView } from './Reviews.screen';
 import type { ReviewItemModel, ReviewsDistributionItem, ReviewsViewProps } from './Reviews.types';
@@ -53,6 +54,12 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
   const { i18n } = useLingui();
   const scheme = useColorScheme();
   const navigation = useNavigation();
+  const { visible: reviewActionsModalVisible, show: showReviewActionsModal, hide: hideReviewActionsModal } = useModalVisible();
+  const { visible: reviewReportModalVisible, show: showReviewReportModal, hide: hideReviewReportModal } = useModalVisible();
+  const { visible: reviewReplyModalVisible, show: showReviewReplyModal, hide: hideReviewReplyModal } = useModalVisible();
+  const [reviewReportReasonIds, setReviewReportReasonIds] = React.useState<string[]>([]);
+  const [reviewReportComment, setReviewReportComment] = React.useState('');
+  const [reviewReplyText, setReviewReplyText] = React.useState('');
 
   const screenBg = scheme === 'dark' ? 'rgba(255,255,255,0.03)' : '#F2F3F5';
 
@@ -64,6 +71,46 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
     navigation.navigate('Profile' as never);
   }, [navigation]);
 
+  const onPressReviewMore = useCallback((reviewId: string) => {
+    void reviewId;
+    showReviewActionsModal();
+  }, [showReviewActionsModal]);
+
+  const onPressReviewReply = useCallback((reviewId: string) => {
+    void reviewId;
+    showReviewReplyModal();
+  }, [showReviewReplyModal]);
+
+  const onSelectReviewAction = useCallback((actionId: string) => {
+    if (actionId !== 'report') {
+      hideReviewActionsModal();
+      return;
+    }
+    hideReviewActionsModal();
+    showReviewReportModal();
+  }, [hideReviewActionsModal, showReviewReportModal]);
+
+  const onToggleReviewReportReason = useCallback((reasonId: string) => {
+    setReviewReportReasonIds((prev) => (
+      prev.includes(reasonId) ? prev.filter((id) => id !== reasonId) : [...prev, reasonId]
+    ));
+  }, []);
+
+  const onSubmitReviewReport = useCallback(() => {
+    hideReviewReportModal();
+    setReviewReportReasonIds([]);
+    setReviewReportComment('');
+  }, [hideReviewReportModal]);
+
+  const onCancelReviewReport = useCallback(() => {
+    hideReviewReportModal();
+  }, [hideReviewReportModal]);
+
+  const onSubmitReviewReply = useCallback(() => {
+    hideReviewReplyModal();
+    setReviewReplyText('');
+  }, [hideReviewReplyModal]);
+
   const viewProps = useMemo<ReviewsViewProps>(
     () => ({
       screenBg,
@@ -74,8 +121,46 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
       distribution,
       reviews: reviewsMock,
       onPressBack,
+      onPressReviewMore,
+      onPressReviewReply,
+      reviewActionsModalVisible,
+      onCloseReviewActionsModal: hideReviewActionsModal,
+      onSelectReviewAction,
+      reviewReportModalVisible,
+      reviewReportReasonIds,
+      reviewReportComment,
+      onCloseReviewReportModal: hideReviewReportModal,
+      onToggleReviewReportReason,
+      onChangeReviewReportComment: setReviewReportComment,
+      onSubmitReviewReport,
+      onCancelReviewReport,
+      reviewReplyModalVisible,
+      reviewReplyText,
+      onCloseReviewReplyModal: hideReviewReplyModal,
+      onChangeReviewReplyText: setReviewReplyText,
+      onSubmitReviewReply,
     }),
-    [screenBg, i18n, onPressBack]
+    [
+      screenBg,
+      i18n,
+      onPressBack,
+      onPressReviewMore,
+      onPressReviewReply,
+      reviewActionsModalVisible,
+      hideReviewActionsModal,
+      onSelectReviewAction,
+      reviewReportModalVisible,
+      reviewReportReasonIds,
+      reviewReportComment,
+      hideReviewReportModal,
+      onToggleReviewReportReason,
+      onSubmitReviewReport,
+      onCancelReviewReport,
+      reviewReplyModalVisible,
+      reviewReplyText,
+      hideReviewReplyModal,
+      onSubmitReviewReply,
+    ]
   );
 
   return <ReviewsView {...viewProps} />;

@@ -21,7 +21,7 @@ export const SettingsFormCheckboxRow = memo(function SettingsFormCheckboxRow({
       <View
         style={[
           styles.square,
-          checked ? { backgroundColor: checkedColor, borderColor: checkedColor } : { borderColor },
+          checked ? { backgroundColor: checkedColor, borderColor: checkedColor, } : { borderColor },
         ]}
       >
         {checked ? <SymbolView name='checkmark.square.fill' size={16} tintColor='#fff' /> : null}

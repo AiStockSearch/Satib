@@ -28,5 +28,23 @@ export type ReviewsViewProps = {
   distribution: ReviewsDistributionItem[];
   reviews: ReviewItemModel[];
   onPressBack: () => void;
+  onPressReviewMore: (reviewId: string) => void;
+  onPressReviewReply: (reviewId: string) => void;
+  reviewActionsModalVisible: boolean;
+  onCloseReviewActionsModal: () => void;
+  onSelectReviewAction: (actionId: string) => void;
+  reviewReportModalVisible: boolean;
+  reviewReportReasonIds: string[];
+  reviewReportComment: string;
+  onCloseReviewReportModal: () => void;
+  onToggleReviewReportReason: (reasonId: string) => void;
+  onChangeReviewReportComment: (value: string) => void;
+  onSubmitReviewReport: () => void;
+  onCancelReviewReport: () => void;
+  reviewReplyModalVisible: boolean;
+  reviewReplyText: string;
+  onCloseReviewReplyModal: () => void;
+  onChangeReviewReplyText: (value: string) => void;
+  onSubmitReviewReply: () => void;
 };
 
