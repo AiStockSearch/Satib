@@ -9,6 +9,7 @@ import { HowToOrderScreen } from '@/screens/HowToOrder/HowToOrder.connected';
 import { NotFoundScreen } from '@/screens/NotFound/NotFound.connected';
 import { OurCompanyScreen } from '@/screens/OurCompany/OurCompany.connected';
 import { HomeScreen } from '@/screens/Home/Home.connected';
+import { CategoryFiltersScreen } from '@/screens/CategoryFilters';
 import { RealEstateCategoryScreen } from '@/screens/RealEstateCategory';
 import type { AppStackParamList } from './types';
 import { APP_ROUTER } from '@/constants/ROUTER';
@@ -71,6 +72,11 @@ const HomeRouteStack = () => {
         name={APP_ROUTER.RealEstateCategory}
         component={RealEstateCategoryScreen}
         options={options}
+      />
+      <HomeStack.Screen
+        name={APP_ROUTER.CategoryFilters}
+        component={CategoryFiltersScreen}
+        options={{ ...options, presentation: 'modal' }}
       />
     </HomeStack.Navigator>
   );

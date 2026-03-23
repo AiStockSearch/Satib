@@ -35,6 +35,7 @@ export type RealEstateCategoryViewProps = {
   onPressBack: () => void;
   rightActions: AppHeaderAction[];
   onPressSearchMenu: () => void;
+  onPressFilters: () => void;
   onPressSubcategory: (category: HomeCategory) => void;
   onPressItem: (item: HomeSectionItem) => void;
 };
@@ -144,12 +145,12 @@ export const RealEstateCategoryView = memo(function RealEstateCategoryView({
   onPressBack,
   rightActions,
   onPressSearchMenu,
+  onPressFilters,
   onPressSubcategory,
   onPressItem,
 }: RealEstateCategoryViewProps) {
   const insets = useSafeAreaInsets();
   const [sortModalVisible, setSortModalVisible] = useState(false);
-  const [filterModalVisible, setFilterModalVisible] = useState(false);
 
   const sections = useMemo(
     (): Array<{ title: string; data: RealEstateBlock[] }> => [
@@ -198,14 +199,6 @@ export const RealEstateCategoryView = memo(function RealEstateCategoryView({
         onRequestClose={() => setSortModalVisible(false)}
         testID='real-estate-category-sort-modal'
       />
-      <RealEstateSimpleModal
-        visible={filterModalVisible}
-        title={vm.filterModalTitle}
-        closeLabel={vm.closeModalLabel}
-        onRequestClose={() => setFilterModalVisible(false)}
-        testID='real-estate-category-filter-modal'
-      />
-
       <SectionList
         testID='real-estate-category-section-list'
         sections={sections}
@@ -233,7 +226,7 @@ export const RealEstateCategoryView = memo(function RealEstateCategoryView({
                   filtersLabel={vm.filtersLabel}
                   activeFiltersCount={vm.activeFiltersCount}
                   onPressSort={() => setSortModalVisible(true)}
-                  onPressFilters={() => setFilterModalVisible(true)}
+                  onPressFilters={onPressFilters}
                 />
               );
             case 'accordion':

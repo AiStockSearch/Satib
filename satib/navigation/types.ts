@@ -34,4 +34,5 @@ export type AppStackParamList = {
   NotFound: undefined;
   HowToOrder: undefined;
   RealEstateCategory: undefined;
+  CategoryFilters: undefined;
 };

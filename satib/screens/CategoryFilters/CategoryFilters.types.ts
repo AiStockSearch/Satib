@@ -1,0 +1,26 @@
+export type CategoryFiltersViewModel = {
+  title: string;
+  clearLabel: string;
+  applyLabel: string;
+  categoryLabel: string;
+  locationLabel: string;
+  priceLabel: string;
+  conditionLabel: string;
+  anyConditionLabel: string;
+  newConditionLabel: string;
+  usedConditionLabel: string;
+  diagonalLabel: string;
+  processorManufacturerLabel: string;
+  processorManufacturerPlaceholder: string;
+  processorModelLabel: string;
+  processorModelPlaceholder: string;
+  ratingLabel: string;
+  ratingFromLabel: string;
+  ratingToLabel: string;
+  exchangeLabel: string;
+  chooseOnYandexMapLabel: string;
+  chooseInWebViewMapLabel: string;
+  byGeolocationLabel: string;
+  selectedCategory: string;
+  selectedLocation: string;
+};

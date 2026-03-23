@@ -11,6 +11,7 @@ import { tokenManager } from '@/core/auth/TokenManager';
 import { useAuth } from '../navigation/auth/AuthContext';
 import { AppCoreProvider } from '@/core/react/AppCoreProvider';
 import { FamousProvider } from '@/core/react/contexts/FamousContext';
+import { SearchProvider } from '@/core/react/contexts/SearchContext';
 import { Toasts } from '@backpackapp-io/react-native-toast';
 
 function AppAuthRuntime({ eventBus }: { eventBus: EventBus }): null {
@@ -65,10 +66,12 @@ export const AppWrapper = ({
               ) : (
                 <AppCoreProvider eventBus={eventBus}>
                   <AppAuthRuntime eventBus={eventBus} />
-                  <FamousProvider>
-                    {children}
-                    <Toasts extraInsets={{ bottom: 4 }} />
-                  </FamousProvider>
+                  <SearchProvider>
+                    <FamousProvider>
+                      {children}
+                      <Toasts extraInsets={{ bottom: 4 }} />
+                    </FamousProvider>
+                  </SearchProvider>
                 </AppCoreProvider>
               )}
             </LinguiProvider>

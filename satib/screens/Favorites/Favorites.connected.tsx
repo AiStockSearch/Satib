@@ -2,10 +2,16 @@ import React, { useCallback, useMemo, useState } from 'react';
 import { useLingui } from '@lingui/react';
 import { t } from '@lingui/macro';
 import { useFamous } from '@/core/react/contexts/FamousContext';
+import { useSearch } from '@/core/react/contexts/SearchContext';
 import type { FamousSearchQuery, PaymosItem } from '@/core/datastore/types';
 
 import { FavoritesView } from './Favorites.screen';
-import type { FavoriteCardVM, FavoritesTabKey, FavoritesViewModel, SavedSearchVM } from './Favorites.types';
+import type {
+  FavoriteCardVM,
+  FavoritesTabKey,
+  FavoritesViewModel,
+  SavedSearchVM,
+} from './Favorites.types';
 
 const DEFAULT_IMAGE = 'https://picsum.photos/seed/satib-favorites-default/600/600';
 
@@ -44,16 +50,20 @@ function mapPaymosToFavorite(item: PaymosItem, isLiked: boolean): FavoriteCardVM
   const record = item as Record<string, unknown>;
   const meta = toRecord(record.meta);
 
-  const price = readNumber(meta, ['price', 'priceValue', 'amount']) ?? readNumber(record, ['price']);
-  const currency = readString(meta, ['currency', 'currencyCode'], '').toLowerCase() === 'uzs'
-    ? 'сум'
-    : readString(meta, ['currency', 'currencyCode'], '');
+  const price =
+    readNumber(meta, ['price', 'priceValue', 'amount']) ?? readNumber(record, ['price']);
+  const currency =
+    readString(meta, ['currency', 'currencyCode'], '').toLowerCase() === 'uzs'
+      ? 'сум'
+      : readString(meta, ['currency', 'currencyCode'], '');
   const imageUri = readString(meta, ['image', 'imageUri', 'thumbnail', 'photo'], '');
   const titleFromLabel = typeof record.label === 'string' ? record.label.trim() : '';
 
   return {
     id: String(item.id),
-    imageUri: imageUri || readString(record, ['imageUri', 'image', 'photo', 'thumbnail', 'cover'], DEFAULT_IMAGE),
+    imageUri:
+      imageUri ||
+      readString(record, ['imageUri', 'image', 'photo', 'thumbnail', 'cover'], DEFAULT_IMAGE),
     priceText: readString(meta, ['priceText'], '') || formatPrice(price, currency || null),
     title: titleFromLabel || readString(record, ['title', 'name'], 'Объявление'),
     subtitle:
@@ -91,7 +101,8 @@ function parseSavedSearch(rawQuery: string): ParsedSavedSearch {
       query: readString(parsed, ['query', 'q', 'title'], fallback.query),
       categoryPath: readString(parsed, ['categoryPath', 'category'], fallback.categoryPath),
       sortLabel: readString(parsed, ['sortLabel', 'sortBy', 'sort'], fallback.sortLabel),
-      emailEnabled: typeof parsed.emailEnabled === 'boolean' ? parsed.emailEnabled : fallback.emailEnabled,
+      emailEnabled:
+        typeof parsed.emailEnabled === 'boolean' ? parsed.emailEnabled : fallback.emailEnabled,
     };
   } catch {
     return fallback;
@@ -104,34 +115,41 @@ function searchQueryKey(query: FamousSearchQuery): string {
 
 export function FavoritesScreen() {
   const { i18n } = useLingui();
-  const { state, actions } = useFamous();
+  const { state: famousState, actions: famousActions } = useFamous();
+  const { searchQueries, actions: searchActions } = useSearch();
   const [activeTab, setActiveTab] = useState<FavoritesTabKey>('favorites');
 
   const onSelectTab = useCallback((key: FavoritesTabKey) => setActiveTab(key), []);
-  const onToggleLike = useCallback((id: string) => {
-    actions.togglePinnedPaymosId(id);
-  }, [actions]);
+  const onToggleLike = useCallback(
+    (id: string) => {
+      famousActions.togglePinnedPaymosId(id);
+    },
+    [famousActions]
+  );
 
-  const onRemoveSavedSearch = useCallback((queryKey: string) => {
-    const found = state.searchQueries.find((query) => searchQueryKey(query) === queryKey);
-    if (!found) return;
-    actions.removeSearchQuery(found);
-  }, [actions, state.searchQueries]);
+  const onRemoveSavedSearch = useCallback(
+    (queryKey: string) => {
+      const found = searchQueries.find((query) => searchQueryKey(query) === queryKey);
+      if (!found) return;
+      searchActions.removeSearchQuery(found);
+    },
+    [searchActions, searchQueries]
+  );
 
   const onClearSavedSearches = useCallback(() => {
-    actions.clearSearchQueries();
-  }, [actions]);
+    searchActions.clearSearchQueries();
+  }, [searchActions]);
 
   const favorites = useMemo<FavoriteCardVM[]>(() => {
-    const pinned = new Set(state.pinnedPaymosIds);
-    return state.paymos
+    const pinned = new Set(famousState.pinnedPaymosIds);
+    return famousState.paymos
       .filter((item) => pinned.has(item.id))
       .map((item) => mapPaymosToFavorite(item, true));
-  }, [state.paymos, state.pinnedPaymosIds]);
+  }, [famousState.paymos, famousState.pinnedPaymosIds]);
 
   const savedSearches = useMemo<SavedSearchVM[]>(
     () =>
-      state.searchQueries.map((rawQuery, index) => {
+      searchQueries.map((rawQuery, index) => {
         const rawQueryString = typeof rawQuery === 'string' ? rawQuery : JSON.stringify(rawQuery);
         const parsed = parseSavedSearch(rawQueryString);
         return {
@@ -148,13 +166,17 @@ export function FavoritesScreen() {
           emailEnabled: parsed.emailEnabled,
         };
       }),
-    [i18n, state.searchQueries]
+    [i18n, searchQueries]
   );
 
   const vm = useMemo<FavoritesViewModel>(() => {
     const tabs = [
       { key: 'favorites' as const, label: i18n._(t`Избранное`), count: favorites.length },
-      { key: 'savedSearches' as const, label: i18n._(t`Сохраненные поиски`), count: savedSearches.length },
+      {
+        key: 'savedSearches' as const,
+        label: i18n._(t`Сохраненные поиски`),
+        count: savedSearches.length,
+      },
     ];
 
     return {
@@ -185,4 +207,3 @@ export function FavoritesScreen() {
     />
   );
 }
-

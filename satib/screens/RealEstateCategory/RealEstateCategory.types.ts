@@ -11,6 +11,5 @@ export type RealEstateCategoryViewModel = {
   filtersLabel: string;
   activeFiltersCount: number;
   sortModalTitle: string;
-  filterModalTitle: string;
   closeModalLabel: string;
 };

@@ -112,7 +112,6 @@ export function RealEstateCategoryScreen({ navigation }: Props) {
       filtersLabel: i18n._(t`Фильтры`),
       activeFiltersCount: 3,
       sortModalTitle: i18n._(t`Сортировка`),
-      filterModalTitle: i18n._(t`Фильтры`),
       closeModalLabel: i18n._(t`Закрыть`),
     };
   }, [i18n]);
@@ -157,6 +156,7 @@ export function RealEstateCategoryScreen({ navigation }: Props) {
       onPressBack={() => navigation.goBack()}
       rightActions={rightActions}
       onPressSearchMenu={() => undefined}
+      onPressFilters={() => navigation.navigate(APP_ROUTER.CategoryFilters)}
       onPressSubcategory={onPressSubcategory}
       onPressItem={onPressItem}
     />
