@@ -23,6 +23,7 @@ export const APP_ROUTER = {
   Payments: 'Payments',
   NotFound: 'NotFound',
   HowToOrder: 'HowToOrder',
+  RealEstateCategory: 'RealEstateCategory',
 } as const satisfies Record<keyof AppStackParamList, keyof AppStackParamList>;
 
 export const AUTH_ROUTER = {
