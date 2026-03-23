@@ -9,6 +9,7 @@ import { HowToOrderScreen } from '@/screens/HowToOrder/HowToOrder.connected';
 import { NotFoundScreen } from '@/screens/NotFound/NotFound.connected';
 import { OurCompanyScreen } from '@/screens/OurCompany/OurCompany.connected';
 import { HomeScreen } from '@/screens/Home/Home.connected';
+import { RealEstateCategoryScreen } from '@/screens/RealEstateCategory';
 import type { AppStackParamList } from './types';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { ProfileScreen } from '@/screens/ProfileScreen';
@@ -29,39 +30,66 @@ const options = { headerShown: false };
 
 const Stack = createNativeStackNavigator<AppStackParamList>();
 
-export function AppNavigator() {
+const ProfileStack = createNativeStackNavigator<AppStackParamList>();
+const SettingsStack = () => {
   return (
-    <Stack.Navigator>
-      <Stack.Screen name={APP_ROUTER.Home} component={HomeScreen} options={options} />
-      <Stack.Screen name={APP_ROUTER.About} component={AboutScreen} options={options} />
-      <Stack.Screen name={APP_ROUTER.Favorites} component={FavoritesScreen} options={options} />
-      <Stack.Screen name={APP_ROUTER.Chats} component={ChatsScreen} options={options} />
-      <Stack.Screen name={APP_ROUTER.ChatDialog} component={ChatDialogScreen} options={options} />
-      <Stack.Screen name={APP_ROUTER.Profile} component={ProfileScreen} options={options} />
-      <Stack.Screen name={APP_ROUTER.Settings} component={SettingsScreen} options={options} />
-      <Stack.Screen name={APP_ROUTER.OurCompany} component={OurCompanyScreen} options={options} />
-      <Stack.Screen name={APP_ROUTER.Contacts} component={ContactsScreen} options={options} />
-      <Stack.Screen name={APP_ROUTER.Policy} component={PolicyScreen} options={options} />
-      <Stack.Screen
-        name={APP_ROUTER.CreateListing}
-        component={CreateListingScreen}
-        options={options}
-      />
-      <Stack.Screen name={APP_ROUTER.Details} component={DetailsScreen} options={options} />
-      <Stack.Screen name={APP_ROUTER.NotFound} component={NotFoundScreen} options={options} />
+    <ProfileStack.Navigator>
+      <ProfileStack.Screen name={APP_ROUTER.Profile} component={ProfileScreen} options={options} />
+      <ProfileStack.Screen name={APP_ROUTER.Settings} component={SettingsScreen} options={options} />
+      <ProfileStack.Screen name={APP_ROUTER.EditContacts} component={EditContactsScreen} options={options} />
+      <ProfileStack.Screen name={APP_ROUTER.EditEmail} component={EditEmailScreen} options={options} />
       <Stack.Screen name={APP_ROUTER.HowToOrder} component={HowToOrderScreen} options={options} />
-      <Stack.Screen name={APP_ROUTER.EditContacts} component={EditContactsScreen} options={options} />
-      <Stack.Screen name={APP_ROUTER.EditEmail} component={EditEmailScreen} options={options} />
-      <Stack.Screen
+      <ProfileStack.Screen
         name={APP_ROUTER.RequisitesSettings}
         component={RequisitesSettingsScreen}
         options={options}
       />
-      <Stack.Screen name={APP_ROUTER.DeleteAccount} component={DeleteAccountScreen} options={options} />
-      <Stack.Screen name={APP_ROUTER.Notifications} component={NotificationsScreen} options={options} />
+      <ProfileStack.Screen name={APP_ROUTER.DeleteAccount} component={DeleteAccountScreen} options={options} />
       <Stack.Screen name={APP_ROUTER.Advertisement} component={AdvertisementScreen} options={options} />
       <Stack.Screen name={APP_ROUTER.Reviews} component={ReviewsScreen} options={options} />
       <Stack.Screen name={APP_ROUTER.Payments} component={PaymentsScreen} options={options} />
+    </ProfileStack.Navigator>
+  );
+};
+
+const ChatStack = createNativeStackNavigator<AppStackParamList>();
+const ChatRouteStack = () => {
+  return (
+    <ChatStack.Navigator>
+      <ChatStack.Screen name={APP_ROUTER.Chats} component={ChatsScreen} options={options} />
+      <ChatStack.Screen name={APP_ROUTER.ChatDialog} component={ChatDialogScreen} options={options} />
+    </ChatStack.Navigator>
+  );
+};
+
+const HomeStack = createNativeStackNavigator<AppStackParamList>();
+const HomeRouteStack = () => {
+  return (
+    <HomeStack.Navigator>
+      <HomeStack.Screen name={APP_ROUTER.Home} component={HomeScreen} options={options} />
+      <HomeStack.Screen
+        name={APP_ROUTER.RealEstateCategory}
+        component={RealEstateCategoryScreen}
+        options={options}
+      />
+    </HomeStack.Navigator>
+  );
+};
+
+export function AppNavigator() {
+  return (
+    <Stack.Navigator>
+      <Stack.Screen name={APP_ROUTER.Home} component={HomeRouteStack} options={options} />
+      <Stack.Screen name={APP_ROUTER.Profile} component={SettingsStack} options={options} />
+      <Stack.Screen name={APP_ROUTER.Chats} component={ChatRouteStack} options={options} />
+      <Stack.Screen name={APP_ROUTER.Details} component={DetailsScreen} options={options} />
+      <Stack.Screen name={APP_ROUTER.Favorites} component={FavoritesScreen} options={options} />
+
+      <Stack.Screen name={APP_ROUTER.OurCompany} component={OurCompanyScreen} options={options} />
+      <Stack.Screen name={APP_ROUTER.Policy} component={PolicyScreen} options={options} />
+      <Stack.Screen name={APP_ROUTER.Contacts} component={ContactsScreen} options={options} />
+      <Stack.Screen name={APP_ROUTER.About} component={AboutScreen} options={options} />
+      <Stack.Screen name={APP_ROUTER.Notifications} component={NotificationsScreen} options={options} />
     </Stack.Navigator>
   );
 }

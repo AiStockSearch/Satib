@@ -80,11 +80,13 @@ describe('Notifications.connected', () => {
       </LinguiProvider>
     );
 
-    expect(capturedProps.headerTitle).toBe('Настройки уведомлений');
-    expect(capturedProps.description).toContain('email-уведомления');
-    expect(Array.isArray(capturedProps.items)).toBe(true);
-    expect(capturedProps.items).toHaveLength(10);
-    expect(capturedProps.items.find((x: any) => x.id === 'messages')?.enabled).toBe(true);
+    expect(capturedProps.headerTitle).toBe('Уведомления');
+    expect(Array.isArray(capturedProps.sections)).toBe(true);
+    expect(capturedProps.sections).toHaveLength(2);
+    expect(capturedProps.sections[0].title).toBe('Сегодня');
+    expect(capturedProps.sections[0].data).toHaveLength(2);
+    expect(capturedProps.sections[1].title).toBe('Вчера');
+    expect(capturedProps.sections[1].data).toHaveLength(6);
   });
 });
 

@@ -1,17 +1,34 @@
+import type { ComponentProps } from 'react';
+import type { SymbolView } from 'expo-symbols';
+
+export type NotificationsIconName = ComponentProps<typeof SymbolView>['name'];
+
 export type NotificationsItemModel = {
   id: string;
   title: string;
-  subtitle: string;
-  enabled: boolean;
+  message: string;
+  time: string;
+  iconName: NotificationsIconName;
+  iconColor: string;
+  iconBackground: string;
+  avatarUri?: string;
+  iconBadgeName?: NotificationsIconName;
+  iconBadgeColor?: string;
+  iconBadgeBackground?: string;
+  unread?: boolean;
+};
+
+export type NotificationsSectionModel = {
+  id: string;
+  title: string;
+  data: NotificationsItemModel[];
 };
 
 export type NotificationsViewProps = {
   screenBg: string;
   headerTitle: string;
-  description: string;
-  items: NotificationsItemModel[];
+  sections: NotificationsSectionModel[];
   onPressBack: () => void;
-  onToggleItem: (id: string) => void;
   bottomInset: number;
 };
 

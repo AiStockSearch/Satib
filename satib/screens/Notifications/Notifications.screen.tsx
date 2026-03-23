@@ -1,37 +1,66 @@
 import React, { memo, useCallback } from 'react';
-import { SettingsFlatListScreen } from '@/components/Organisms/SettingsFlatListScreen';
-import { vs } from '@/utils/scale';
+import { SectionList, StyleSheet, View } from 'react-native';
 
-import { NotificationToggleItem } from './components/NotificationToggleItem/NotificationToggleItem';
-import type { NotificationsItemModel, NotificationsViewProps } from './Notifications.types';
+import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
+import { Typography } from '@/components/Typography';
+import { AppHeader } from '@/wrapper/AppHeader';
+import { s, vs } from '@/utils/scale';
+
+import { NotificationFeedItem } from './components/NotificationFeedItem/NotificationFeedItem';
+import type { NotificationsItemModel, NotificationsSectionModel, NotificationsViewProps } from './Notifications.types';
 
 export const NotificationsView = memo(function NotificationsView({
   screenBg,
   headerTitle,
-  description,
-  items,
+  sections,
   onPressBack,
-  onToggleItem,
   bottomInset,
 }: NotificationsViewProps) {
   const renderItem = useCallback(
-    ({ item }: { item: NotificationsItemModel }) => <NotificationToggleItem item={item} onToggle={onToggleItem} />,
-    [onToggleItem]
+    ({ item }: { item: NotificationsItemModel }) => <NotificationFeedItem item={item} />,
+    []
   );
 
   return (
-    <SettingsFlatListScreen
-      screenBg={screenBg}
-      headerTitle={headerTitle}
-      onPressBack={onPressBack}
-      data={items}
-      keyExtractor={(x) => x.id}
-      renderItem={renderItem as any}
-      bottomInset={bottomInset}
-      description={description}
-      headerTopSpacerHeight={vs(10)}
-      separatorHeight={vs(3)}
-    />
+    <View style={[styles.screen, { backgroundColor: screenBg }]}>
+      <AppHeader title={headerTitle} canGoBack onPressBack={onPressBack} variant='listing' />
+
+      <SectionList
+        sections={sections}
+        keyExtractor={(item) => item.id}
+        renderItem={renderItem}
+        renderSectionHeader={({ section }: { section: NotificationsSectionModel }) => (
+          <Typography variant='caption' weight='regular' style={styles.sectionTitle}>
+            {section.title}
+          </Typography>
+        )}
+        showsVerticalScrollIndicator={false}
+        stickySectionHeadersEnabled={false}
+        contentContainerStyle={[styles.content, { paddingBottom: TAB_BAR_HEIGHT + bottomInset + vs(20) }]}
+        ItemSeparatorComponent={() => <View style={styles.itemGap} />}
+        SectionSeparatorComponent={() => <View style={styles.sectionGap} />}
+      />
+    </View>
   );
+});
+
+const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+  },
+  content: {
+    paddingHorizontal: s(16),
+    paddingTop: vs(10),
+  },
+  sectionTitle: {
+    color: '#969DA3',
+    marginBottom: vs(12),
+  },
+  itemGap: {
+    height: vs(7),
+  },
+  sectionGap: {
+    height: vs(18),
+  },
 });
 

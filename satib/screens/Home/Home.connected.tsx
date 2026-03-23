@@ -163,6 +163,10 @@ export function HomeScreen({ navigation }: Props) {
     [navigation]
   );
 
+  const onPressNotifications = useCallback(() => {
+    navigation.navigate(APP_ROUTER.Notifications);
+  }, [navigation]);
+
   const appHeaderRightActions = useMemo(
     (): AppHeaderAction[] => [
       {
@@ -170,11 +174,11 @@ export function HomeScreen({ navigation }: Props) {
         testID: 'home-notifications-button',
         accessibilityLabel: i18n._(t`Уведомления`),
         icon: { ios: 'bell', android: 'notifications', web: 'notifications' } as const,
-        onPress: () => undefined,
+        onPress: onPressNotifications,
         badge: 'dot',
       },
     ],
-    [i18n]
+    [i18n, onPressNotifications]
   );
 
   return (

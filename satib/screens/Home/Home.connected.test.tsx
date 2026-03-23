@@ -54,6 +54,20 @@ jest.mock('@/wrapper/AppHeader/parts/AppHeaderShell', () => {
 });
 
 describe('HomeScreen (Home.connected)', () => {
+  it('navigates to Notifications when user taps header bell button', () => {
+    const navigate = jest.fn();
+
+    const { getByTestId } = render(
+      <LinguiProvider>
+        <HomeScreen navigation={{ navigate } as any} route={{} as any} />
+      </LinguiProvider>
+    );
+
+    fireEvent.press(getByTestId('home-notifications-button'));
+
+    expect(navigate).toHaveBeenCalledWith('Notifications');
+  });
+
   it('navigates to Details when user taps an offer card in recommendations', () => {
     const navigate = jest.fn();
 
@@ -77,13 +91,13 @@ describe('HomeScreen (Home.connected)', () => {
   it('navigates to RealEstateCategory when user taps the real estate category chip', () => {
     const navigate = jest.fn();
 
-    const { getByTestId } = render(
+    const { getAllByTestId } = render(
       <LinguiProvider>
         <HomeScreen navigation={{ navigate } as any} route={{} as any} />
       </LinguiProvider>
     );
 
-    fireEvent.press(getByTestId('home-subcategory-cat-real-estate'));
+    fireEvent.press(getAllByTestId('home-subcategory-cat-real-estate')[0]);
 
     expect(navigate).toHaveBeenCalledWith('RealEstateCategory');
   });

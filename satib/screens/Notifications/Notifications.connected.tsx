@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useMemo, useState } from 'react';
+import React, { memo, useCallback, useMemo } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 
@@ -6,70 +6,101 @@ import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
 import { useColorScheme } from '@/components/useColorScheme';
+import { APP_ROUTER } from '@/constants/ROUTER';
 
 import { NotificationsView } from './Notifications.screen';
-import type { NotificationsItemModel, NotificationsViewProps } from './Notifications.types';
+import type { NotificationsSectionModel, NotificationsViewProps } from './Notifications.types';
 
-const initialItems: Array<Omit<NotificationsItemModel, 'enabled'> & { enabled: boolean }> = [
+const sections: NotificationsSectionModel[] = [
   {
-    id: 'saved-searches',
-    title: 'Сохраненные поиски',
-    subtitle: 'Подборки объявлений по вашим сохраненным поискам',
-    enabled: false,
+    id: 'today',
+    title: 'Сегодня',
+    data: [
+      {
+        id: 'saved-item',
+        title: 'Вашу вещь сохранили',
+        message: 'Рекламируйте "Сдается в аренду новая 2-х комнатная ...", чтобы быстрее продать',
+        time: '9 мин назад',
+        iconName: { ios: 'heart.fill', android: 'favorite', web: 'favorite' } as const,
+        iconColor: '#DA354D',
+        iconBackground: '#EAECEF',
+        avatarUri: 'https://www.figma.com/api/mcp/asset/54100477-3b08-4c79-bbdc-df3ec906405d',
+        iconBadgeName: { ios: 'heart.fill', android: 'favorite', web: 'favorite' } as const,
+        iconBadgeBackground: '#DA354D',
+        iconBadgeColor: '#FFFFFF',
+        unread: true,
+      },
+      {
+        id: 'expiration-soon',
+        title: 'Срок размещения истекает',
+        message: 'Ваше объявление скоро станет скрытым. Продлите размещение',
+        time: '2 ч назад',
+        iconName: { ios: 'clock.fill', android: 'schedule', web: 'schedule' } as const,
+        iconColor: '#3E88F5',
+        iconBackground: 'rgba(62,136,245,0.12)',
+        unread: true,
+      },
+    ],
   },
   {
-    id: 'paid-services',
-    title: 'Платные услуги',
-    subtitle: 'Изменения статусов подключенных услуг',
-    enabled: false,
-  },
-  {
-    id: 'personal-selections',
-    title: 'Персональные подборки',
-    subtitle: 'Подборки интересующих объявлений и категорий',
-    enabled: false,
-  },
-  {
-    id: 'satib-partners',
-    title: 'Акции от Satib и наших партнеров',
-    subtitle: 'Скидки и специальные предложения',
-    enabled: false,
-  },
-  {
-    id: 'seller-discounts',
-    title: 'Скидки от продавцов',
-    subtitle: 'Акции и персональные предложения',
-    enabled: true,
-  },
-  {
-    id: 'news',
-    title: 'Новости',
-    subtitle: 'Информация о компании и новых функциях Satib',
-    enabled: false,
-  },
-  {
-    id: 'tips',
-    title: 'Советы от Satib',
-    subtitle: 'Рекомендации по эффективной работе с сайтом',
-    enabled: false,
-  },
-  {
-    id: 'messages',
-    title: 'Сообщения',
-    subtitle: 'Уведомления о новых сообщениях в мессенджере',
-    enabled: true,
-  },
-  {
-    id: 'reviews',
-    title: 'Отзывы',
-    subtitle: 'Новые отзывы о вас; предложения оценить другим пользователем и решения об обновлениях',
-    enabled: false,
-  },
-  {
-    id: 'delivery',
-    title: 'Доставка Satib',
-    subtitle: 'Уведомления о статусах заказа',
-    enabled: true,
+    id: 'yesterday',
+    title: 'Вчера',
+    data: [
+      {
+        id: 'promoted',
+        title: 'Объявление продвигается',
+        message: 'Товар снова в топе - больше просмотров, больше шансов на продажу!',
+        time: '10.11.25',
+        iconName: { ios: 'bolt.fill', android: 'bolt', web: 'bolt' } as const,
+        iconColor: '#FF7B0D',
+        iconBackground: 'rgba(255,123,13,0.10)',
+      },
+      {
+        id: 'activated',
+        title: 'Мы активировали ваши объявления',
+        message: 'Ваш товар теперь виден покупателям! Начинайте получать отклики',
+        time: '10.11.25',
+        iconName: { ios: 'bag.fill', android: 'shopping_bag', web: 'shopping_bag' } as const,
+        iconColor: '#4CAF50',
+        iconBackground: 'rgba(76,175,80,0.10)',
+      },
+      {
+        id: 'rejected',
+        title: 'Объявление отклонено',
+        message: 'Ваше объявление не прошло проверку. Исправьте ошибки',
+        time: '10.11.25',
+        iconName: { ios: 'exclamationmark.triangle.fill', android: 'warning', web: 'warning' } as const,
+        iconColor: '#DA354D',
+        iconBackground: 'rgba(218,53,77,0.10)',
+      },
+      {
+        id: 'moderation',
+        title: 'Объявление на модерации',
+        message: 'Мы проверяем ваше объявление. Обычно это занимает несколько минут',
+        time: '10.11.25',
+        iconName: { ios: 'hourglass', android: 'hourglass_empty', web: 'hourglass_empty' } as const,
+        iconColor: '#3E88F5',
+        iconBackground: 'rgba(62,136,245,0.10)',
+      },
+      {
+        id: 'review',
+        title: 'Новый отзыв',
+        message: 'Вам оставили отзыв! Посмотрите, что думают о вас покупатели',
+        time: '10.11.25',
+        iconName: { ios: 'message.fill', android: 'chat', web: 'chat' } as const,
+        iconColor: '#4CAF50',
+        iconBackground: 'rgba(76,175,80,0.10)',
+      },
+      {
+        id: 'confirm-email',
+        title: 'Подтвердите e-mail',
+        message: 'Для полноценного использования аккаунта подтвердите свой e-mail',
+        time: '10.11.25',
+        iconName: { ios: 'envelope.fill', android: 'mail', web: 'mail' } as const,
+        iconColor: '#FFAD33',
+        iconBackground: 'rgba(255,173,51,0.10)',
+      },
+    ],
   },
 ];
 
@@ -81,14 +112,7 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
 
   const screenBg = scheme === 'dark' ? 'rgba(255,255,255,0.03)' : '#F2F3F5';
 
-  const headerTitle = i18n._(t`Настройки уведомлений`);
-  const description = i18n._(t`Настройте email-уведомления, чтобы получать только то, что важно именно вам!`);
-
-  const [items, setItems] = useState<NotificationsItemModel[]>(() => initialItems);
-
-  const onToggleItem = useCallback((id: string) => {
-    setItems((prev) => prev.map((x) => (x.id === id ? { ...x, enabled: !x.enabled } : x)));
-  }, []);
+  const headerTitle = i18n._(t`Уведомления`);
 
   const onPressBack = useCallback(() => {
     if (navigation.canGoBack()) {
@@ -96,20 +120,18 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
       return;
     }
 
-    navigation.navigate('Home' as never);
+    navigation.navigate(APP_ROUTER.Home as never);
   }, [navigation]);
 
   const viewProps = useMemo<NotificationsViewProps>(
     () => ({
       screenBg,
       headerTitle,
-      description,
-      items,
+      sections,
       onPressBack,
-      onToggleItem,
       bottomInset: insets.bottom,
     }),
-    [screenBg, headerTitle, description, items, onPressBack, onToggleItem, insets.bottom]
+    [screenBg, headerTitle, onPressBack, insets.bottom]
   );
 
   return <NotificationsView {...viewProps} />;
