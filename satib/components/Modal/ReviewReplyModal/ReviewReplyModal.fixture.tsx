@@ -20,4 +20,13 @@ export default {
       onSubmit={() => {}}
     />
   ),
+  LongReply: () => (
+    <ReviewReplyModal
+      visible
+      value='Спасибо за подробный отзыв. Мы обязательно учтем ваше замечание и улучшим описание товара, чтобы избежать недопониманий в будущем.'
+      onClose={() => {}}
+      onChangeValue={() => {}}
+      onSubmit={() => {}}
+    />
+  ),
 };

@@ -6,7 +6,7 @@ import fixtures from './ModalTextField.fixture';
 
 describe('ModalTextField fixtures', () => {
   it('exports expected fixture scenarios', () => {
-    expect(Object.keys(fixtures)).toEqual(expect.arrayContaining(['SingleLine', 'TextArea']));
+    expect(Object.keys(fixtures)).toEqual(expect.arrayContaining(['SingleLine', 'TextArea', 'TextAreaPlaceholderOnly']));
   });
 
   it('renders TextArea fixture', () => {
@@ -14,5 +14,11 @@ describe('ModalTextField fixtures', () => {
     const { getByText } = render(<TextArea />);
     expect(getByText('Комментарий')).toBeTruthy();
     expect(getByText('23/1000')).toBeTruthy();
+  });
+
+  it('does not count placeholder as typed text', () => {
+    const TextAreaPlaceholderOnly = fixtures.TextAreaPlaceholderOnly as React.ComponentType;
+    const { getByText } = render(<TextAreaPlaceholderOnly />);
+    expect(getByText('0/1000')).toBeTruthy();
   });
 });

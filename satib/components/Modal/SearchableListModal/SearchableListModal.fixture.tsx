@@ -70,4 +70,22 @@ export default {
       onSubmitSelection={() => {}}
     />
   ),
+  SingleSelectWithPreselected: () => (
+    <SearchableListModalConnected
+      visible
+      onClose={() => {}}
+      mode="single"
+      items={baseItems}
+      selectedIds={['apple']}
+      onChangeSelection={() => {}}
+    />
+  ),
+  SearchDisabled: () => (
+    <SearchableListModalConnected
+      visible
+      onClose={() => {}}
+      searchEnabled={false}
+      items={baseItems}
+    />
+  ),
 };

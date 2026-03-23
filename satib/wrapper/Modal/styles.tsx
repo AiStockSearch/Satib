@@ -80,11 +80,22 @@ export function useModalStyles() {
           paddingVertical: ms(10),
           backgroundColor: colors.overlayBg,
         },
+        centeredContainer: {
+          alignSelf: 'center',
+        },
+        nonScrollContent: {
+          justifyContent: 'center',
+          alignItems: 'center',
+          paddingBottom: ms(24),
+        },
         scrollContent: {
           flexGrow: 1,
           justifyContent: 'center',
           alignItems: 'center',
           paddingBottom: ms(24),
+        },
+        centeredScrollContent: {
+          justifyContent: 'center',
         },
       }),
     [colors],

@@ -93,4 +93,13 @@ export default {
       payAmount={12345678}
     />
   ),
+  Hidden: () => (
+    <PaymentMethodModalConnected
+      visible={false}
+      onClose={() => {}}
+      walletAmount={120000}
+      bonusAmount={300}
+      payAmount={5820}
+    />
+  ),
 };

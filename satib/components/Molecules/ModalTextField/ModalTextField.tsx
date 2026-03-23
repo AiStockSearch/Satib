@@ -18,7 +18,9 @@ export const ModalTextField = memo(function ModalTextField({
   inputProps,
 }: ModalTextFieldProps) {
   const isTextArea = multiline || numberOfLines > 1;
-  const currentLength = value.length;
+  const inputValue = typeof value === 'string' ? value : '';
+  // Counter is based only on entered value, never on placeholder.
+  const currentLength = Array.from(inputValue).length;
 
   return (
     <View style={styles.field}>
@@ -30,7 +32,7 @@ export const ModalTextField = memo(function ModalTextField({
 
       <TextInput
         testID={testID}
-        value={value}
+        value={inputValue}
         onChangeText={onChangeText}
         placeholder={placeholder}
         placeholderTextColor='rgba(0,0,0,0.35)'

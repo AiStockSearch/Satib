@@ -9,4 +9,12 @@ export default {
       onSelectAction={() => {}}
     />
   ),
+  CustomActionLabel: () => (
+    <ReviewActionsModal
+      visible
+      actions={[{ id: 'report', label: 'Пожаловаться на отзыв', iconName: 'exclamationmark.shield' }]}
+      onClose={() => {}}
+      onSelectAction={() => {}}
+    />
+  ),
 };

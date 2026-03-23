@@ -36,4 +36,17 @@ export default {
       onCancel={() => {}}
     />
   ),
+  MultipleReasonsAndLongComment: () => (
+    <ReviewReportModal
+      visible
+      reasons={reasons}
+      selectedReasonIds={['offensive', 'spam', 'other']}
+      comment='Очень длинный комментарий для проверки поведения text-area в модалке и счётчика символов при большом объеме введенного текста.'
+      onClose={() => {}}
+      onToggleReason={() => {}}
+      onChangeComment={() => {}}
+      onSubmit={() => {}}
+      onCancel={() => {}}
+    />
+  ),
 };

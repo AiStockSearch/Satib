@@ -31,6 +31,7 @@ export const ModalWrapper = ({
   const styles = useModalStyles();
   const { hideBottomTabs, showBottomTabs } = useBottomTabsVisibility();
   const scrollRef = React.useRef<ScrollView | null>(null);
+  const isCenteredMode = withCenter && !bottomSheet;
   const dynamicStyles = React.useMemo(
     () =>
       StyleSheet.create({
@@ -59,7 +60,12 @@ export const ModalWrapper = ({
   }, [hideBottomTabs, showBottomTabs, visible]);
 
   if (!visible) return null;
-  const shouldUseScrollView = useScrollView ?? !bottomSheet;
+  /**
+   * Centered mode defaults to content-fit (no ScrollView) to prevent
+   * full-height stretching for compact content. Long centered content can
+   * still opt-in with `useScrollView={true}`.
+   */
+  const shouldUseScrollView = useScrollView ?? (isCenteredMode ? false : !bottomSheet);
 
   const content = (
     <KeyboardAvoidingView behavior="padding" keyboardVerticalOffset={insets.top}>
@@ -67,26 +73,37 @@ export const ModalWrapper = ({
       <ModalScrollContext.Provider value={{ scrollToY }}>
         {shouldUseScrollView ? (
           <ScrollView
+            testID='modal-wrapper-scrollview'
             ref={scrollRef}
             scrollEnabled={!bottomSheet}
             showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
-            contentContainerStyle={[styles.scrollContent, { backgroundColor,
-              }]}
+            contentContainerStyle={[
+              styles.scrollContent,
+              isCenteredMode && styles.centeredScrollContent,
+              { backgroundColor },
+            ]}
           >
             <Animated.View
               entering={FadeIn}
               exiting={FadeOut}
-              style={[styles.container, withCenter && dynamicStyles.centeredModal]}
+              style={[styles.container, isCenteredMode && styles.centeredContainer, withCenter && dynamicStyles.centeredModal]}
             >
               {children}
             </Animated.View>
           </ScrollView>
         ) : (
           <Animated.View
+            testID='modal-wrapper-nonscroll'
             entering={FadeIn}
             exiting={FadeOut}
-            style={[styles.container, styles.scrollContent, { backgroundColor }, withCenter && dynamicStyles.centeredModal]}
+            style={[
+              styles.container,
+              styles.nonScrollContent,
+              isCenteredMode && styles.centeredContainer,
+              { backgroundColor },
+              withCenter && dynamicStyles.centeredModal,
+            ]}
           >
             {children}
           </Animated.View>

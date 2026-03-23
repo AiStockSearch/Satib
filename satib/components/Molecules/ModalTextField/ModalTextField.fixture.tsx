@@ -21,4 +21,15 @@ export default {
       maxLength={1000}
     />
   ),
+  TextAreaPlaceholderOnly: () => (
+    <ModalTextField
+      label='Комментарий'
+      value=''
+      placeholder='Опишите причину'
+      onChangeText={() => {}}
+      multiline
+      numberOfLines={5}
+      maxLength={1000}
+    />
+  ),
 };

@@ -24,4 +24,13 @@ export default {
       options={[{ id: 'with-photo', label: 'Только с фото' }]}
     />
   ),
+  CustomTitleAndClose: () => (
+    <SortingModalConnected
+      visible
+      title='Сортировка объявлений'
+      closeLabel='Скрыть'
+      onClose={() => {}}
+      onSelect={() => {}}
+    />
+  ),
 };
