@@ -12,7 +12,6 @@ import type {
 } from './PaymentMethodModal.types';
 import { PaymentMethodModalScreen } from './PaymentMethodModal.screen';
 import { buildBonusLabel, buildPayLabel, buildWalletAmountLabel } from './PaymentMethodModal.utils';
-import { Alert } from 'react-native';
 import { svg } from './svg';
 
 function resolveInitialMethodId(methods: PaymentMethodItem[], initialMethodId?: string | null) {
@@ -57,13 +56,16 @@ function PaymentMethodModalConnectedInner(
         icon: svg['wallet'],
       },
       {
-        id: 'paynet', title: 'PAYNET', icon: svg['paynet'],
+        id: 'paynet',
+        title: 'PAYNET',
+        icon: svg['paynet'],
         disabled: true,
-
       },
       {
-        id: 'click', title: 'ClickUZ', icon: svg['click'],
-        disabled: true,
+        id: 'click',
+        title: 'ClickUZ',
+        icon: svg['click'],
+        disabled: false,
       },
       {
         id: 'payme', title: 'Payme', icon: svg['payme'],
@@ -90,7 +92,6 @@ function PaymentMethodModalConnectedInner(
       const payload: PaymentMethodSubmitPayload = { ...draft, payAmount };
       onSubmit?.(payload);
       onPay?.(payload);
-      Alert.alert('submit called');
     },
     [onPay, onSubmit, payAmount],
   );

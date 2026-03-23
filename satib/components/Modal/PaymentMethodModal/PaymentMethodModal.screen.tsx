@@ -9,6 +9,14 @@ import { paymentMethodModalStyles as styles } from './PaymentMethodModal.styles'
 import type { PaymentMethodModalScreenProps } from './PaymentMethodModal.types';
 import { SvgXml } from 'react-native-svg';
 
+function renderMethodIcon(icon?: PaymentMethodModalScreenProps['methods'][number]['icon']) {
+  if (!icon) return null;
+  if (typeof icon === 'string') {
+    return <SvgXml xml={icon} width={20} height={20} />;
+  }
+  return <>{icon}</>;
+}
+
 export function PaymentMethodModalScreen({
   visible,
   title,
@@ -43,9 +51,7 @@ export function PaymentMethodModalScreen({
                 onPress={() => onSelectMethod(method.id)}
                 style={[styles.row, isSelected && styles.rowSelected, method.disabled && styles.rowDisabled]}
               >
-                {method?.icon &&<View style={styles.methodIcon}>
-                  <SvgXml xml={method.icon} width={20} height={20} />
-                </View>}
+                <View style={styles.methodIcon}>{renderMethodIcon(method.icon)}</View>
                 <View style={styles.rowContent}>
                   <Typography style={styles.rowTitle}>{method.title}</Typography>
                   {!!method.description && <Typography style={styles.rowDescription}>{method.description}</Typography>}

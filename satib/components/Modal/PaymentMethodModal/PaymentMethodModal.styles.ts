@@ -8,9 +8,10 @@ export const paymentMethodModalStyles = StyleSheet.create({
     alignSelf: 'center',
     borderTopLeftRadius: ms(20),
     borderTopRightRadius: ms(20),
-    paddingTop: vs(2),
-    paddingBottom: vs(4),
-    position:'relative',
+    paddingTop: vs(8),
+    paddingBottom: vs(8),
+    paddingHorizontal: s(2),
+    position: 'relative',
   },
   header: {
     flexDirection: 'row',
@@ -19,10 +20,10 @@ export const paymentMethodModalStyles = StyleSheet.create({
   },
   closeButton: {
     paddingHorizontal: s(8),
-    position:'absolute',
-    right: s(4),
-    top: s(1),
-    zIndex:2,
+    position: 'absolute',
+    right: s(2),
+    top: vs(4),
+    zIndex: 2,
     paddingVertical: vs(4),
   },
   closeText: {
@@ -34,11 +35,11 @@ export const paymentMethodModalStyles = StyleSheet.create({
     color: '#22252d',
     fontSize: ms(16),
     fontWeight: '700',
-    marginBottom: vs(14),
+    marginBottom: vs(12),
   },
   list: {
     gap: vs(4),
-    marginBottom: vs(4),
+    marginBottom: vs(8),
   },
   row: {
     minHeight: vs(38),
@@ -123,7 +124,7 @@ export const paymentMethodModalStyles = StyleSheet.create({
     backgroundColor: '#66c17c',
     justifyContent: 'center',
     alignItems: 'center',
-    zIndex:2
+    zIndex: 2,
   },
   payButtonText: {
     color: '#ffffff',
