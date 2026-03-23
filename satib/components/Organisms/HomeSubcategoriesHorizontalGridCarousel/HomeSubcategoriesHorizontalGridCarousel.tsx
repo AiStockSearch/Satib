@@ -1,11 +1,11 @@
 import React, { memo, useMemo, useState } from 'react';
 import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
-import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Dimensions, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { HomeSubcategoryCard } from '@/components/Molecules/HomeSubcategoryCard';
 import { View as ThemedView } from '@/components/Themed';
 
-import type { HomeCategory, HomeSectionItem } from '@/screens/Home/Home.types';
+import type { HomeCategory } from '@/screens/Home/Home.types';
 import { s } from '@/utils/scale';
 
 const COLS = 3;
@@ -15,7 +15,7 @@ const ITEMS_PER_PAGE = COLS * ROWS;
 export type HomeSubcategoriesHorizontalGridCarouselProps = {
   title?: string;
   categories: HomeCategory[];
-  onPressOffer: (offer: HomeSectionItem) => void;
+  onPressCategory: (category: HomeCategory) => void;
   /** Фиксированная ширина (Cosmos/Jest); на экранах не задавать. */
   testLayoutWidth?: number;
 };
@@ -35,20 +35,19 @@ function splitPageIntoRows(page: HomeCategory[]): [HomeCategory[], HomeCategory[
 
 export const HomeSubcategoriesHorizontalGridCarousel = memo(function HomeSubcategoriesHorizontalGridCarousel({
   categories,
-  onPressOffer,
+  onPressCategory,
   testLayoutWidth,
 }: HomeSubcategoriesHorizontalGridCarouselProps) {
   const { width: windowWidth } = useWindowDimensions();
-  const layoutWidth = testLayoutWidth ?? windowWidth;
   const [activePage, setActivePage] = useState(0);
 
-  const pages = useMemo(() => chunk(categories, ITEMS_PER_PAGE), [categories]);
+  const pages = useMemo(() => chunk([...categories,...categories,...categories,...categories], ITEMS_PER_PAGE), [categories]);
 
   const cardWidth = 175;
 
   const onMomentumScrollEnd = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const x = e.nativeEvent.contentOffset.x;
-    const next = Math.round(x / layoutWidth);
+    const next = Math.round(x / cardWidth);
     setActivePage(Math.max(0, Math.min(next, Math.max(0, pages.length - 1))));
   };
 
@@ -57,11 +56,10 @@ export const HomeSubcategoriesHorizontalGridCarousel = memo(function HomeSubcate
       <ScrollView
         testID='home-subcategories-carousel-pages'
         horizontal
-        pagingEnabled
         showsHorizontalScrollIndicator={false}
         onMomentumScrollEnd={onMomentumScrollEnd}
         contentContainerStyle={{
-          paddingHorizontal:s(10),
+          paddingHorizontal: s(10),
           flexGrow:1,
         }}
       >
@@ -70,7 +68,7 @@ export const HomeSubcategoriesHorizontalGridCarousel = memo(function HomeSubcate
           const rows: HomeCategory[][] = [row0, row1];
 
           return (
-            <View key={`page-${pageIdx}`} style={[styles.page, { width: layoutWidth }]}>
+            <View key={`page-${pageIdx}`} style={[styles.page]}>
               {rows.map((rowItems, rowIndex) => (
                 <View
                   key={`page-${pageIdx}-row-${rowIndex}`}
@@ -86,13 +84,13 @@ export const HomeSubcategoriesHorizontalGridCarousel = memo(function HomeSubcate
                       image={cat.image}
                       backgroundColor={getCardBg(cat.id)}
                       cardWidth={cardWidth}
-                      onPress={() => onPressOffer(cat.offer)}
+                      onPress={() => onPressCategory(cat)}
                     />
                   ))}
                   {rowItems.length < COLS
                     ? Array.from({ length: COLS - rowItems.length }).map((_, i) => (
-                        <View key={`page-${pageIdx}-row-${rowIndex}-empty-${i}`} style={{ width: cardWidth }} />
-                      ))
+                      <View key={`page-${pageIdx}-row-${rowIndex}-empty-${i}`} style={{ width: cardWidth }} />
+                    ))
                     : null}
                 </View>
               ))}
@@ -129,14 +127,16 @@ function getCardBg(id: string) {
 
 const styles = StyleSheet.create({
   wrap: {
+    width: Dimensions.get('window').width,
     marginTop: 14,
-    marginBottom:s(20)
+    marginBottom: s(20)
   },
   page: {
     flexShrink: 0,
   },
   row: {
     flexDirection: 'row',
+    flex:1
   },
   dotsRow: {
     flexDirection: 'row',

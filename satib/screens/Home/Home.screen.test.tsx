@@ -89,10 +89,15 @@ const defaultHeaderActions: AppHeaderAction[] = [
   },
 ];
 
-function renderHomeView(onPressItem = jest.fn()) {
+function renderHomeView(onPressItem = jest.fn(), onPressCategory = jest.fn()) {
   return render(
     <LinguiProvider>
-      <HomeView vm={minimalVm} onPressItem={onPressItem} appHeaderRightActions={defaultHeaderActions} />
+      <HomeView
+        vm={minimalVm}
+        onPressItem={onPressItem}
+        onPressCategory={onPressCategory}
+        appHeaderRightActions={defaultHeaderActions}
+      />
     </LinguiProvider>
   );
 }

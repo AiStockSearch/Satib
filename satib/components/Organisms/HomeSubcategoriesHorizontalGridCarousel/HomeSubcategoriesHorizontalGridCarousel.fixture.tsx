@@ -22,12 +22,12 @@ const layout = { testLayoutWidth: 390 as const };
 
 export default {
   Default: () => (
-    <HomeSubcategoriesHorizontalGridCarousel {...layout} categories={few} onPressOffer={() => undefined} />
+    <HomeSubcategoriesHorizontalGridCarousel {...layout} categories={few} onPressCategory={() => undefined} />
   ),
   Many: () => (
-    <HomeSubcategoriesHorizontalGridCarousel {...layout} categories={many} onPressOffer={() => undefined} />
+    <HomeSubcategoriesHorizontalGridCarousel {...layout} categories={many} onPressCategory={() => undefined} />
   ),
   Empty: () => (
-    <HomeSubcategoriesHorizontalGridCarousel {...layout} categories={[]} onPressOffer={() => undefined} />
+    <HomeSubcategoriesHorizontalGridCarousel {...layout} categories={[]} onPressCategory={() => undefined} />
   ),
 };

@@ -7,7 +7,7 @@ import { HomeAccordionBlock } from '@/components/Organisms/HomeAccordionBlock';
 import { HomeFeaturedHorizontal } from '@/components/Organisms/HomeFeaturedHorizontal';
 import { HomeRecommendationsGrid } from '@/components/Organisms/HomeRecommendationsGrid';
 import { HomeSubcategoriesHorizontalGridCarousel } from '@/components/Organisms/HomeSubcategoriesHorizontalGridCarousel';
-import type { HomeSectionItem, HomeViewModel } from './Home.types';
+import type { HomeCategory, HomeSectionItem, HomeViewModel } from './Home.types';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { vs } from 'react-native-size-matters';
 import { AppHeader } from '@/wrapper/AppHeader';
@@ -21,6 +21,7 @@ const HOME_HEADER_CHROME_FG = 'rgba(0,0,0,0.45)';
 export type HomeViewProps = {
   vm: HomeViewModel;
   onPressItem: (item: HomeSectionItem) => void;
+  onPressCategory: (category: HomeCategory) => void;
   appHeaderRightActions: AppHeaderAction[];
 };
 
@@ -31,7 +32,7 @@ type HomeBlock = {
   kind: HomeBlockKind;
 };
 
-export function HomeView({ vm, onPressItem, appHeaderRightActions }: HomeViewProps) {
+export function HomeView({ vm, onPressItem, onPressCategory, appHeaderRightActions }: HomeViewProps) {
   const insets = useSafeAreaInsets();
   const sections = React.useMemo(
     (): Array<{ title: string; data: HomeBlock[] }> => [
@@ -74,7 +75,9 @@ export function HomeView({ vm, onPressItem, appHeaderRightActions }: HomeViewPro
         renderItem={({ item }) => {
           switch (item.kind) {
             case 'subcategories':
-              return <HomeSubcategoriesHorizontalGridCarousel categories={vm.categories} onPressOffer={onPressItem} />;
+              return (
+                <HomeSubcategoriesHorizontalGridCarousel categories={vm.categories} onPressCategory={onPressCategory} />
+              );
             case 'accordion':
               return <HomeAccordionBlock title={vm.accordionTitle} items={vm.accordionItems} onPressItem={onPressItem} />;
             case 'featured':

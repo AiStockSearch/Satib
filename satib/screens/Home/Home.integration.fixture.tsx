@@ -51,6 +51,7 @@ export default {
       <HomeView
         vm={homeIntegrationMinimalVm}
         onPressItem={() => undefined}
+        onPressCategory={() => undefined}
         appHeaderRightActions={homeHeaderRightActionsStub}
       />
     </WithProviders>

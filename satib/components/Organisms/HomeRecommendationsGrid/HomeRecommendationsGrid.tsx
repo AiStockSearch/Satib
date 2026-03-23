@@ -1,9 +1,9 @@
 import React, { memo } from 'react';
 import { FlatList, StyleSheet } from 'react-native';
 
-import { Typography } from '@/components/Typography';
 import { View } from '@/components/Themed';
 import { HomeOfferCard } from '@/components/Molecules/HomeOfferCard';
+import { HomeSectionHeader } from '@/components/Molecules/HomeSectionHeader';
 
 import type { HomeSectionItem } from '@/screens/Home/Home.types';
 import { AppHeader } from '@/wrapper/AppHeader';
@@ -12,16 +12,22 @@ export type HomeRecommendationsGridProps = {
   title: string;
   items: HomeSectionItem[];
   onPressItem: (item: HomeSectionItem) => void;
+  /** `appHeader` — как на главной; `sectionHeader` — без второго AppHeader (вложенные экраны). */
+  titlePresentation?: 'appHeader' | 'sectionHeader';
 };
 
 export const HomeRecommendationsGrid = memo(function HomeRecommendationsGrid({
   title,
   items,
   onPressItem,
+  titlePresentation = 'appHeader',
 }: HomeRecommendationsGridProps) {
+  const showTitle = title.length > 0;
+
   return (
     <View style={styles.wrap} testID='home-recommendations-grid'>
-      {title.length > 0 && <AppHeader title={title} withoutInsets />}
+      {showTitle && titlePresentation === 'appHeader' ? <AppHeader title={title} withoutInsets /> : null}
+      {showTitle && titlePresentation === 'sectionHeader' ? <HomeSectionHeader title={title} /> : null}
       <FlatList
         testID='home-recommendations-grid-list'
         data={items}

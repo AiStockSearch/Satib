@@ -12,15 +12,15 @@ const cat = (id: string, label: string, oid: string): HomeCategory => ({
 });
 
 describe('HomeSubcategoriesHorizontalGridCarousel', () => {
-  it('renders subcategory cells and fires onPressOffer', () => {
+  it('renders subcategory cells and fires onPressCategory', () => {
     const categories: HomeCategory[] = [cat('k1', 'L1', 'offer-1'), cat('k2', 'L2', 'offer-2')];
-    const onPressOffer = jest.fn();
+    const onPressCategory = jest.fn();
 
     const { getByTestId, getByText } = render(
       <HomeSubcategoriesHorizontalGridCarousel
         testLayoutWidth={390}
         categories={categories}
-        onPressOffer={onPressOffer}
+        onPressCategory={onPressCategory}
       />
     );
 
@@ -29,7 +29,7 @@ describe('HomeSubcategoriesHorizontalGridCarousel', () => {
     expect(getByText('L1')).toBeTruthy();
 
     fireEvent.press(getByTestId('home-subcategory-k2'));
-    expect(onPressOffer).toHaveBeenCalledWith(categories[1].offer);
+    expect(onPressCategory).toHaveBeenCalledWith(categories[1]);
   });
 
   it('shows pagination dots when multiple pages', () => {
@@ -39,7 +39,7 @@ describe('HomeSubcategoriesHorizontalGridCarousel', () => {
       <HomeSubcategoriesHorizontalGridCarousel
         testLayoutWidth={390}
         categories={categories}
-        onPressOffer={() => undefined}
+        onPressCategory={() => undefined}
       />
     );
 
@@ -54,7 +54,7 @@ describe('HomeSubcategoriesHorizontalGridCarousel', () => {
       <HomeSubcategoriesHorizontalGridCarousel
         testLayoutWidth={390}
         categories={categories}
-        onPressOffer={() => undefined}
+        onPressCategory={() => undefined}
       />
     );
 
@@ -77,7 +77,7 @@ describe('HomeSubcategoriesHorizontalGridCarousel', () => {
       <HomeSubcategoriesHorizontalGridCarousel
         testLayoutWidth={390}
         categories={[]}
-        onPressOffer={() => undefined}
+        onPressCategory={() => undefined}
       />
     );
 

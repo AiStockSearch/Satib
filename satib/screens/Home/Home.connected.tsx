@@ -3,11 +3,12 @@ import React, { useCallback, useMemo } from 'react';
 import { useLingui } from '@lingui/react';
 import { t } from '@lingui/macro';
 
+import { APP_ROUTER } from '@/constants/ROUTER';
 import type { AppStackParamList } from '@/navigation/types';
 import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
 
 import { HomeView } from './Home.screen';
-import type { HomeSectionItem, HomeViewModel } from './Home.types';
+import type { HomeCategory, HomeSectionItem, HomeViewModel } from './Home.types';
 
 type Props = NativeStackScreenProps<AppStackParamList, 'Home'>;
 
@@ -148,6 +149,20 @@ export function HomeScreen({ navigation }: Props) {
     [navigation]
   );
 
+  const onPressCategory = useCallback(
+    (category: HomeCategory) => {
+      if (category.id === 'cat-real-estate') {
+        navigation.navigate(APP_ROUTER.RealEstateCategory);
+        return;
+      }
+      navigation.navigate(APP_ROUTER.Details, {
+        itemId: category.offer.id,
+        title: category.offer.title,
+      });
+    },
+    [navigation]
+  );
+
   const appHeaderRightActions = useMemo(
     (): AppHeaderAction[] => [
       {
@@ -162,6 +177,13 @@ export function HomeScreen({ navigation }: Props) {
     [i18n]
   );
 
-  return <HomeView vm={vm} onPressItem={onPressItem} appHeaderRightActions={appHeaderRightActions} />;
+  return (
+    <HomeView
+      vm={vm}
+      onPressItem={onPressItem}
+      onPressCategory={onPressCategory}
+      appHeaderRightActions={appHeaderRightActions}
+    />
+  );
 }
 

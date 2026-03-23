@@ -73,4 +73,18 @@ describe('HomeScreen (Home.connected)', () => {
       })
     );
   });
+
+  it('navigates to RealEstateCategory when user taps the real estate category chip', () => {
+    const navigate = jest.fn();
+
+    const { getByTestId } = render(
+      <LinguiProvider>
+        <HomeScreen navigation={{ navigate } as any} route={{} as any} />
+      </LinguiProvider>
+    );
+
+    fireEvent.press(getByTestId('home-subcategory-cat-real-estate'));
+
+    expect(navigate).toHaveBeenCalledWith('RealEstateCategory');
+  });
 });
