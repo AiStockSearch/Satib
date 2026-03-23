@@ -3,6 +3,7 @@ import type { RefObject } from 'react';
 import type { ScrollPaginatedFlatListHandle } from '@/wrapper/ScrollPaginatedFlatList';
 
 export type AdvertisementStatus = 'active' | 'moderation';
+export type AdvertisementSortKey = 'new' | 'old' | 'positive' | 'negative' | 'with-photo';
 
 export type AdvertisementCountsModel = {
   views: number;
@@ -16,6 +17,9 @@ export type AdvertisementItemModel = {
   title: string;
   priceText: string;
   locationText: string;
+  createdAt?: string;
+  score?: number;
+  hasPhoto?: boolean;
   status: AdvertisementStatus;
   statusText: string;
   statusHint?: string;
@@ -36,6 +40,9 @@ export type AdvertisementViewProps = {
   onPressEdit: (id: string) => void;
   onPressDelete: (id: string) => void;
   onPressMore: (id: string) => void;
+  sortingModalVisible?: boolean;
+  onCloseSortingModal?: () => void;
+  onSelectSorting?: (id: string) => void;
 
   /** Пагинация: ref на ScrollPaginatedFlatList — `appendItems` после ответа API. */
   listRef?: RefObject<ScrollPaginatedFlatListHandle<AdvertisementItemModel> | null>;

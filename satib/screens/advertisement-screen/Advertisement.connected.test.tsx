@@ -1,6 +1,6 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
-import { render } from '@testing-library/react-native';
+import { act, render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 
@@ -47,12 +47,33 @@ describe('Advertisement.connected', () => {
     );
 
     expect(capturedProps.headerTitle).toBe('Мои объявления');
-    expect(capturedProps.filterLabel).toBe('Все объявления 2');
+    expect(capturedProps.filterLabel).toBe('Сортировать по: Новые');
     expect(capturedProps.items).toHaveLength(10);
+    expect(capturedProps.items[0].id).toBe('ad-45');
     expect(capturedProps.listHasMore).toBe(true);
     expect(capturedProps.listRef).toBeDefined();
     expect(typeof capturedProps.onListLoadMore).toBe('function');
     expect(capturedProps.cartCount).toBe(5);
+  });
+
+  it('updates sort key and filter label after selecting sorting option', () => {
+    mockCanGoBack.mockReturnValue(true);
+
+    render(
+      <LinguiProvider>
+        <AdvertisementScreen />
+      </LinguiProvider>
+    );
+
+    expect(capturedProps.filterLabel).toBe('Сортировать по: Новые');
+    expect(capturedProps.items[0].id).toBe('ad-45');
+
+    act(() => {
+      capturedProps.onSelectSorting('old');
+    });
+
+    expect(capturedProps.filterLabel).toBe('Сортировать по: Старые');
+    expect(capturedProps.items[0].id).toBe('ad-1');
   });
 
   it('goBack when canGoBack=true', () => {

@@ -15,11 +15,13 @@ export const ModalWrapper = ({
   onClose,
   visible,
   withCenter = false,
+  backgroundColor = '#f2f2f3',
   bottomSheet = false,
 }: {
   children: React.ReactNode;
   onClose: () => void;
   visible: boolean;
+  backgroundColor?: string;
   withCenter?: boolean;
   bottomSheet?: boolean;
 }) => {
@@ -65,7 +67,7 @@ export const ModalWrapper = ({
           scrollEnabled={!bottomSheet}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
-          contentContainerStyle={styles.scrollContent}
+          contentContainerStyle={[styles.scrollContent,{backgroundColor}]}
         >
           <Animated.View
             entering={FadeIn}

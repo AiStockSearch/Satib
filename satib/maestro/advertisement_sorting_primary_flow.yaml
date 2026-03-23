@@ -1,0 +1,14 @@
+appId: com.anonymous.satib
+---
+- launchApp
+- tapOn:
+    id: "settings-row-payments"
+- assertVisible:
+    id: "advertisement-filter"
+- tapOn:
+    id: "advertisement-filter"
+- assertVisible:
+    id: "sorting-modal-option-old"
+- tapOn:
+    id: "sorting-modal-option-old"
+- assertVisible: "Сортировать по: Старые"

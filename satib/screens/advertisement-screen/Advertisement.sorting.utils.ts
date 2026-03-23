@@ -1,0 +1,72 @@
+import type { AdvertisementItemModel, AdvertisementSortKey } from '@/types/advertisementScreen.types';
+
+function toTimestamp(value?: string): number {
+  if (!value) return Number.NaN;
+  const parsed = Date.parse(value);
+  return Number.isNaN(parsed) ? Number.NaN : parsed;
+}
+
+function hasAtLeastOneSortableDate(items: AdvertisementItemModel[]): boolean {
+  return items.some((item) => Number.isFinite(toTimestamp(item.createdAt)));
+}
+
+function byIdAsc(a: AdvertisementItemModel, b: AdvertisementItemModel): number {
+  return a.id.localeCompare(b.id);
+}
+
+function byIdDesc(a: AdvertisementItemModel, b: AdvertisementItemModel): number {
+  return b.id.localeCompare(a.id);
+}
+
+export function sortAdvertisements(
+  items: AdvertisementItemModel[],
+  sortKey: AdvertisementSortKey,
+): AdvertisementItemModel[] {
+  const copy = [...items];
+
+  switch (sortKey) {
+    case 'new': {
+      if (!hasAtLeastOneSortableDate(copy)) return copy;
+      return copy.sort((a, b) => {
+        const left = toTimestamp(a.createdAt);
+        const right = toTimestamp(b.createdAt);
+        const leftSafe = Number.isFinite(left) ? left : Number.NEGATIVE_INFINITY;
+        const rightSafe = Number.isFinite(right) ? right : Number.NEGATIVE_INFINITY;
+        return rightSafe - leftSafe;
+      });
+    }
+    case 'old': {
+      if (!hasAtLeastOneSortableDate(copy)) return copy;
+      return copy.sort((a, b) => {
+        const left = toTimestamp(a.createdAt);
+        const right = toTimestamp(b.createdAt);
+        const leftSafe = Number.isFinite(left) ? left : Number.POSITIVE_INFINITY;
+        const rightSafe = Number.isFinite(right) ? right : Number.POSITIVE_INFINITY;
+        return leftSafe - rightSafe;
+      });
+    }
+    case 'positive':
+      return copy.sort((a, b) => {
+        const left = typeof a.score === 'number' ? a.score : Number.NEGATIVE_INFINITY;
+        const right = typeof b.score === 'number' ? b.score : Number.NEGATIVE_INFINITY;
+        if (right === left) return byIdAsc(a, b);
+        return right - left;
+      });
+    case 'negative':
+      return copy.sort((a, b) => {
+        const left = typeof a.score === 'number' ? a.score : Number.POSITIVE_INFINITY;
+        const right = typeof b.score === 'number' ? b.score : Number.POSITIVE_INFINITY;
+        if (right === left) return byIdDesc(a, b);
+        return left - right;
+      });
+    case 'with-photo':
+      return copy.sort((a, b) => {
+        const left = a.hasPhoto ? 1 : 0;
+        const right = b.hasPhoto ? 1 : 0;
+        if (right === left) return byIdAsc(a, b);
+        return right - left;
+      });
+    default:
+      return copy;
+  }
+}

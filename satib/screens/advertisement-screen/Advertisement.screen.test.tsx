@@ -16,7 +16,7 @@ jest.mock('expo-symbols', () => {
   };
 });
 
-jest.mock('@/components/AppHeader', () => {
+jest.mock('@/wrapper/AppHeader', () => {
   const React = require('react');
   const { View, Pressable, Text } = require('react-native');
   return {
@@ -38,6 +38,38 @@ jest.mock('@/components/AppHeader', () => {
         <Text>{title}</Text>
       </View>
     ),
+  };
+});
+
+jest.mock('@/components/Modal', () => {
+  const React = require('react');
+  const { Pressable, View } = require('react-native');
+  return {
+    SortingModal: ({
+      visible,
+      onClose,
+      onSelect,
+    }: {
+      visible: boolean;
+      onClose: () => void;
+      onSelect: (id: string) => void;
+    }) =>
+      visible
+        ? React.createElement(
+            View,
+            { testID: 'sorting-modal-mock' },
+            React.createElement(Pressable, { testID: 'sorting-modal-mock-close', onPress: onClose }),
+            React.createElement(Pressable, { testID: 'sorting-modal-mock-select-old', onPress: () => onSelect('old') })
+          )
+        : null,
+  };
+});
+
+jest.mock('@/screens/advertisement-screen/components/AdvertisementScreenListItem', () => {
+  const React = require('react');
+  const { Text } = require('react-native');
+  return {
+    AdvertisementScreenListItem: ({ item }: { item: { title: string } }) => React.createElement(Text, null, item.title),
   };
 });
 
@@ -111,5 +143,30 @@ describe('AdvertisementScreenView', () => {
 
     fireEvent.press(getByLabelText('Назад'));
     expect(onPressBack).toHaveBeenCalledTimes(1);
+  });
+
+  it('wires sorting modal callbacks', () => {
+    const onCloseSortingModal = jest.fn();
+    const onSelectSorting = jest.fn();
+
+    const { getByTestId } = render(
+      <LinguiProvider>
+        <AdvertisementScreenView
+          {...buildProps({
+            sortingModalVisible: true,
+            onCloseSortingModal,
+            onSelectSorting,
+          })}
+        />
+      </LinguiProvider>
+    );
+
+    expect(getByTestId('sorting-modal-mock')).toBeTruthy();
+
+    fireEvent.press(getByTestId('sorting-modal-mock-close'));
+    fireEvent.press(getByTestId('sorting-modal-mock-select-old'));
+
+    expect(onCloseSortingModal).toHaveBeenCalledTimes(1);
+    expect(onSelectSorting).toHaveBeenCalledWith('old');
   });
 });

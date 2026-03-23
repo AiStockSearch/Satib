@@ -1,4 +1,5 @@
 export { PaymentMethodModal, PaymentMethodModalConnected, PaymentMethodModalScreen } from './PaymentMethodModal';
+export { SortingModal, SortingModalConnected, SortingModalScreen } from './SortingModal';
 export type {
   PaymentMethodDraft,
   PaymentMethodItem,
@@ -7,3 +8,4 @@ export type {
   PaymentMethodModalScreenProps,
   PaymentMethodSubmitPayload,
 } from './PaymentMethodModal';
+export type { SortingModalProps, SortingModalScreenProps, SortingOptionItem } from './SortingModal';

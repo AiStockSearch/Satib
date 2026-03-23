@@ -4,12 +4,16 @@ import { StyleSheet, View } from 'react-native';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { ScrollPaginatedFlatList } from '@/wrapper/ScrollPaginatedFlatList';
 import { Typography } from '@/components/Typography';
+import { SortingModal } from '@/components/Modal';
 import { s, vs } from '@/utils/scale';
 
 import { AdvertisementScreenFilterBar } from '@/screens/advertisement-screen/components/AdvertisementScreenFilterBar';
 import { AdvertisementScreenListItem } from '@/screens/advertisement-screen/components/AdvertisementScreenListItem';
 import { AdvertisementScreenListSeparator } from '@/screens/advertisement-screen/components/AdvertisementScreenListSeparator';
 import type { AdvertisementItemModel, AdvertisementViewProps } from '@/types/advertisementScreen.types';
+
+const noop = () => undefined;
+const noopWithId = (_id: string) => undefined;
 
 export const AdvertisementScreenView = memo(function AdvertisementScreenView({
   screenBg,
@@ -24,6 +28,9 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
   onPressEdit,
   onPressDelete,
   onPressMore,
+  sortingModalVisible = false,
+  onCloseSortingModal,
+  onSelectSorting,
   listRef,
   listHasMore,
   onListLoadMore,
@@ -80,6 +87,12 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
             Всего объявлений: {itemCount}
           </Typography>
         )}
+      />
+
+      <SortingModal
+        visible={sortingModalVisible}
+        onClose={onCloseSortingModal ?? noop}
+        onSelect={onSelectSorting ?? noopWithId}
       />
     </View>
   );
