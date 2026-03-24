@@ -1,0 +1,2 @@
+export { WalletMethodOption } from './WalletMethodOption';
+

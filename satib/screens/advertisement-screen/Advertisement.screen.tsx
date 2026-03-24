@@ -8,6 +8,7 @@ import { ActionModal } from '@/components/Modal/ActionModal';
 import { ActivePromotionsModal } from '@/components/Modal/ActivePromotionsModal';
 import { AdvertisementStatusesModal } from '@/components/Modal/AdvertisementStatusesModal';
 import { ListingActionsModal } from '@/components/Modal/ListingActionsModal';
+import { PaymentMethodModal } from '@/components/Modal/PaymentMethodModal';
 import { SearchableListModal } from '@/components/Modal/SearchableListModal';
 import { s, vs } from '@/utils/scale';
 
@@ -50,6 +51,7 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
   activePromotionsModalVisible = false,
   onCloseActivePromotionsModal,
   activePromotionsItems = [],
+  onSelectActivePromotion,
   listingActionsModalVisible = false,
   onCloseListingActionsModal,
   onSelectListingAction,
@@ -61,6 +63,10 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
   onCloseStatusListModal,
   onSelectStatusListItem,
   statusListItems = [],
+  paymentMethodModalVisible = false,
+  onClosePaymentMethodModal,
+  advertisePayAmount = 0,
+  onPayAdvertise,
   listRef,
   listHasMore,
   onListLoadMore,
@@ -144,6 +150,7 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
         closeLabel="Закрыть"
         onClose={onCloseActivePromotionsModal ?? noop}
         items={activePromotionsItems}
+        onSelectItem={onSelectActivePromotion}
       />
       <ListingActionsModal
         visible={listingActionsModalVisible}
@@ -166,6 +173,12 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
         onPrimaryPress={onConfirmDeactivate ?? noop}
         onSecondaryPress={onCloseDeactivateModal ?? noop}
         testIDPrefix="advertisement-deactivate"
+      />
+      <PaymentMethodModal
+        visible={paymentMethodModalVisible}
+        onClose={onClosePaymentMethodModal ?? noop}
+        payAmount={advertisePayAmount}
+        onPay={onPayAdvertise}
       />
     </View>
   );

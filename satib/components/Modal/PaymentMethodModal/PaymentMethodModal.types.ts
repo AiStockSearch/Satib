@@ -28,9 +28,9 @@ export type PaymentMethodModalScreenProps = {
 export type PaymentMethodModalProps = {
   visible: boolean;
   onClose: () => void;
-  walletAmount: number;
-  bonusAmount: number;
-  payAmount: number;
+  walletAmount?: number;
+  bonusAmount?: number;
+  payAmount?: number;
   onMethodChange?: (methodId: string) => void;
   onBonusChange?: (next: boolean) => void;
   onPay?: (payload: { methodId: string | null; bonusEnabled: boolean; payAmount: number }) => void;

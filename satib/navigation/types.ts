@@ -12,7 +12,7 @@ export type AuthStackParamList = {
 
 export type AppStackParamList = {
   Home: undefined;
-  Profile:undefined;
+  Profile: undefined;
   Settings: undefined;
   About: undefined;
   Favorites: undefined;
@@ -32,6 +32,7 @@ export type AppStackParamList = {
   Advertisement: undefined;
   Reviews: undefined;
   Payments: undefined;
+  MyWallet: undefined;
   NotFound: undefined;
   HowToOrder: undefined;
   RealEstateCategory: undefined;

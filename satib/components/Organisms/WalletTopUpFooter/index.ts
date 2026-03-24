@@ -1,0 +1,2 @@
+export { WalletTopUpFooter } from './WalletTopUpFooter';
+

@@ -61,6 +61,7 @@ export type AdvertisementViewProps = {
   activePromotionsModalVisible?: boolean;
   onCloseActivePromotionsModal?: () => void;
   activePromotionsItems?: PromotionItem[];
+  onSelectActivePromotion?: (promotionId: string) => void;
   listingActionsModalVisible?: boolean;
   onCloseListingActionsModal?: () => void;
   onSelectListingAction?: (id: string) => void;
@@ -72,6 +73,10 @@ export type AdvertisementViewProps = {
   onCloseStatusListModal?: () => void;
   onSelectStatusListItem?: (id: string) => void;
   statusListItems?: AdvertisementStatusStatItem[];
+  paymentMethodModalVisible?: boolean;
+  onClosePaymentMethodModal?: () => void;
+  advertisePayAmount?: number;
+  onPayAdvertise?: (payload: { methodId: string | null; bonusEnabled: boolean; payAmount: number }) => void;
 
   /** Пагинация: ref на ScrollPaginatedFlatList — `appendItems` после ответа API. */
   listRef?: RefObject<ScrollPaginatedFlatListHandle<AdvertisementItemModel> | null>;

@@ -30,6 +30,7 @@ export const PROFILE_FINANCE_ROW_TEMPLATES: ProfileRowTemplate[] = [
     labelKey: 'balance',
     valueKey: 'balance',
     leftIcon: { ios: 'wallet.pass', android: 'wallet', web: 'wallet' } as any,
+    navigateTo: 'MyWallet',
   },
   {
     id: 'bonuses',

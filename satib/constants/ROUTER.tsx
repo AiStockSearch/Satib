@@ -22,6 +22,7 @@ export const APP_ROUTER = {
   Advertisement: 'Advertisement',
   Reviews: 'Reviews',
   Payments: 'Payments',
+  MyWallet: 'MyWallet',
   NotFound: 'NotFound',
   HowToOrder: 'HowToOrder',
   RealEstateCategory: 'RealEstateCategory',

@@ -1,0 +1,2 @@
+export { WalletStepBadge } from './WalletStepBadge';
+

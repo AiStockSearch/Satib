@@ -1,0 +1,2 @@
+export { WalletAmountChip } from './WalletAmountChip';
+

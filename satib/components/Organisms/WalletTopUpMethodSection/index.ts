@@ -1,0 +1,2 @@
+export { WalletTopUpMethodSection } from './WalletTopUpMethodSection';
+

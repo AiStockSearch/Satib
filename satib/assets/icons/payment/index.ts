@@ -1,4 +1,2 @@
-export { WalletPaymentIcon } from './WalletPaymentIcon';
-export { PaynetPaymentIcon } from './PaynetPaymentIcon';
-export { ClickPaymentIcon } from './ClickPaymentIcon';
-export { PaymePaymentIcon } from './PaymePaymentIcon';
+export { renderPaymentMethodIcon } from './paymentMethodIcons';
+export type { PaymentIconId } from './paymentMethodIcons';

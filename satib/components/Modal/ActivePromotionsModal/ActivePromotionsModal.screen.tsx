@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 
 import { ModalAppHeader, ModalState } from '@/components/Molecules/Modal';
 import { Typography } from '@/components/Typography';
@@ -22,6 +22,7 @@ export function ActivePromotionsModalScreen({
   emptyDescription,
   retryLabel,
   onRetry,
+  onSelectItem,
 }: ActivePromotionsModalScreenProps) {
   const stateKind = isLoading ? 'loading' : errorText ? 'error' : items.length === 0 ? 'empty' : null;
 
@@ -47,7 +48,13 @@ export function ActivePromotionsModalScreen({
         ) : (
           <ScrollView bounces={false} showsVerticalScrollIndicator={false} style={styles.list}>
             {items.map((item) => (
-              <View key={item.id} style={styles.itemCard}>
+              <Pressable
+                key={item.id}
+                style={styles.itemCard}
+                onPress={() => onSelectItem?.(item.id)}
+                disabled={!onSelectItem}
+                testID={`active-promotions-item-${item.id}`}
+              >
                 <View style={[styles.itemIconWrap, { backgroundColor: item.iconBg }]}>
                   {React.createElement(getModalIcon(item.iconName), { size: 20, color: item.iconColor })}
                 </View>
@@ -55,6 +62,11 @@ export function ActivePromotionsModalScreen({
                   <Typography variant='body' weight='bold' family='inter' style={styles.itemTitle}>
                     {item.title}
                   </Typography>
+                  {item.amountText ? (
+                    <Typography variant='body' weight='medium' style={styles.itemAmount}>
+                      {item.amountText}
+                    </Typography>
+                  ) : null}
                   <Typography
                     variant='body'
                     weight='light'
@@ -63,7 +75,7 @@ export function ActivePromotionsModalScreen({
                     {item.statusText}
                   </Typography>
                 </View>
-              </View>
+              </Pressable>
             ))}
           </ScrollView>
         )}

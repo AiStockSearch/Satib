@@ -9,6 +9,7 @@ import { ActionModal } from '@/components/Modal/ActionModal';
 import type { SettingsActionRowModel } from '@/components/Molecules/SettingsActionRow';
 import { useColorScheme } from '@/components/useColorScheme';
 import { tokenManager } from '@/core/auth/TokenManager';
+import { useWallet } from '@/core/react/contexts/WalletContext';
 import { useAuth } from '@/navigation/auth/AuthContext';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
 import {
@@ -27,6 +28,7 @@ export const ProfileScreen = memo(function ProfileScreen() {
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
   const { signOut } = useAuth();
+  const { walletBalance, bonusBalance } = useWallet();
   const { visible: logoutModalVisible, show: showLogoutModal, hide: hideLogoutModal } = useModalVisible();
 
   const screenBg = scheme === 'dark' ? 'rgba(255,255,255,0.03)' : '#F2F3F5';
@@ -52,11 +54,11 @@ export const ProfileScreen = memo(function ProfileScreen() {
 
   const values = useMemo(
     () => ({
-      balance: i18n._(t`120 000 сум`),
-      bonuses: i18n._(t`0 сум`),
+      balance: `${new Intl.NumberFormat('ru-RU').format(walletBalance)} ${i18n._(t`сум`)}`,
+      bonuses: `${new Intl.NumberFormat('ru-RU').format(bonusBalance)} ${i18n._(t`бонусов`)}`,
       packageLeft: i18n._(t`5 объявлений`),
     }),
-    [i18n]
+    [bonusBalance, i18n, walletBalance]
   );
 
   const financeRows = useMemo<SettingsActionRowModel[]>(
@@ -65,8 +67,9 @@ export const ProfileScreen = memo(function ProfileScreen() {
         ...row,
         label: labels[row.labelKey],
         value: row.valueKey ? values[row.valueKey] : undefined,
+        onPress: row.navigateTo ? () => navigation.navigate(row.navigateTo as never) : undefined,
       })),
-    [labels, values]
+    [labels, navigation, values]
   );
 
   const actionRows = useMemo<SettingsActionRowModel[]>(

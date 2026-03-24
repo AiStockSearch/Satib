@@ -28,6 +28,7 @@ import { SettingsScreen } from '@/screens/Settings';
 import { ReviewsScreen } from '@/screens/Reviews';
 import { ChatDialogScreen } from '@/screens/ChatDialog/ChatDialog.connected';
 import { PaymentsScreen } from '@/screens/Payments';
+import { MyWalletScreen } from '@/screens/MyWallet';
 
 const options = { headerShown: false };
 
@@ -56,6 +57,7 @@ const SettingsStack = () => {
       <Stack.Screen name={APP_ROUTER.Advertisement} component={AdvertisementScreen} options={options} />
       <Stack.Screen name={APP_ROUTER.Reviews} component={ReviewsScreen} options={options} />
       <Stack.Screen name={APP_ROUTER.Payments} component={PaymentsScreen} options={options} />
+      <Stack.Screen name={APP_ROUTER.MyWallet} component={MyWalletScreen} options={options} />
     </ProfileStack.Navigator>
   );
 };

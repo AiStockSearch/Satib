@@ -13,7 +13,7 @@ export const activePromotionsModalStyles = StyleSheet.create({
   itemCard: {
     backgroundColor: '#F2F2F3',
     borderRadius: ms(8),
-    height: vs(52),
+    minHeight: vs(58),
     paddingHorizontal: s(12),
     paddingVertical: vs(6),
     flexDirection: 'row',
@@ -37,6 +37,11 @@ export const activePromotionsModalStyles = StyleSheet.create({
     color: '#23252C',
     fontSize: ms(14),
     lineHeight: ms(16),
+  },
+  itemAmount: {
+    color: '#1F1F1F',
+    fontSize: ms(12),
+    lineHeight: ms(14),
   },
   itemStatus: {
     color: '#23252C',

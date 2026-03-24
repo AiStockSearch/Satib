@@ -1,7 +1,9 @@
 import React from 'react';
 import { useLingui } from '@lingui/react';
 import { t } from '@lingui/macro';
+import { renderPaymentMethodIcon } from '@/assets/icons/payment';
 import { ModalDraftWrapper } from '@/wrapper/Modal';
+import { useWallet } from '@/core/react/contexts/WalletContext';
 
 import type {
   PaymentMethodDraft,
@@ -12,7 +14,6 @@ import type {
 } from './PaymentMethodModal.types';
 import { PaymentMethodModalScreen } from './PaymentMethodModal.screen';
 import { buildBonusLabel, buildPayLabel, buildWalletAmountLabel } from './PaymentMethodModal.utils';
-import { svg } from './svg';
 
 function resolveInitialMethodId(methods: PaymentMethodItem[], initialMethodId?: string | null) {
   if (initialMethodId && methods.some((m) => m.id === initialMethodId && !m.disabled)) {
@@ -31,9 +32,9 @@ function PaymentMethodModalConnectedInner(
     onSubmit,
     onMethodChange,
     onBonusChange,
-    walletAmount,
-    bonusAmount,
-    payAmount,
+    walletAmount: walletAmountProp,
+    bonusAmount: bonusAmountProp,
+    payAmount: payAmountProp,
     title,
     closeLabel,
     bonusLabel,
@@ -46,6 +47,10 @@ function PaymentMethodModalConnectedInner(
   ref: React.ForwardedRef<PaymentMethodModalHandle>,
 ) {
   const { i18n } = useLingui();
+  const { walletBalance, bonusBalance, topUpAmount } = useWallet();
+  const walletAmount = walletAmountProp ?? walletBalance;
+  const bonusAmount = bonusAmountProp ?? bonusBalance;
+  const payAmount = payAmountProp ?? topUpAmount;
   const defaultMethods = React.useMemo<PaymentMethodItem[]>(
     () => [
       {
@@ -53,23 +58,23 @@ function PaymentMethodModalConnectedInner(
         title: i18n._(t`Мой кошелёк`),
         description: buildWalletAmountLabel(i18n, walletAmount),
         disabled: false,
-        icon: svg['wallet'],
+        icon: renderPaymentMethodIcon('wallet'),
       },
       {
         id: 'paynet',
         title: 'PAYNET',
-        icon: svg['paynet'],
-        disabled: true,
+        icon: renderPaymentMethodIcon('paynet'),
+        disabled: false,
       },
       {
         id: 'click',
         title: 'ClickUZ',
-        icon: svg['click'],
+        icon: renderPaymentMethodIcon('click'),
         disabled: false,
       },
       {
-        id: 'payme', title: 'Payme', icon: svg['payme'],
-        disabled: true,
+        id: 'payme', title: 'Payme', icon: renderPaymentMethodIcon('payme'),
+        disabled: false,
       },
     ],
     [i18n, walletAmount],

@@ -2,6 +2,7 @@ export type PromotionItem = {
   id: string;
   title: string;
   statusText: string;
+  amountText?: string;
   statusColor?: string;
   iconName?: string;
   iconColor: string;
@@ -21,6 +22,7 @@ export type ActivePromotionsModalScreenProps = {
   emptyDescription?: string;
   retryLabel?: string;
   onRetry?: () => void;
+  onSelectItem?: (promotionId: string) => void;
 };
 
 export type ActivePromotionsModalProps = Omit<ActivePromotionsModalScreenProps, 'closeLabel'> & {

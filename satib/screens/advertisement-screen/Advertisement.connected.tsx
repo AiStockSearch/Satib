@@ -83,15 +83,21 @@ function AdvertisementScreenInner(): ReactElement {
     hideDeactivateModal,
     statusListModalVisible,
     hideStatusListModal,
+    paymentMethodModalVisible,
+    hidePaymentMethodModal,
     onPressDelete,
+    onPressAdvertise,
     onPressMore,
     onPressHeaderStatus,
     activePromotionsItems,
+    onSelectActivePromotion,
     listingActionItems,
     statusListItems,
     onSelectStatusListItem,
     onSelectListingAction,
     onConfirmDeactivate,
+    advertisePayAmount,
+    onPayAdvertise,
   } = useAdvertisementActions();
 
   const {
@@ -109,7 +115,6 @@ function AdvertisementScreenInner(): ReactElement {
     cleanupSearchTimers,
   } = useAdvertisementSearchModal({ showSearchModal, hideSearchModal });
 
-  const onPressAdvertise = useCallback((_id: string) => undefined, []);
   const onPressEdit = useCallback((_id: string) => undefined, []);
 
   const fullCatalog = useMemo<AdvertisementItemModel[]>(() => {
@@ -186,6 +191,7 @@ function AdvertisementScreenInner(): ReactElement {
       activePromotionsModalVisible,
       onCloseActivePromotionsModal: hideActivePromotionsModal,
       activePromotionsItems,
+      onSelectActivePromotion,
       listingActionsModalVisible,
       onCloseListingActionsModal: hideListingActionsModal,
       onSelectListingAction,
@@ -197,6 +203,10 @@ function AdvertisementScreenInner(): ReactElement {
       onCloseStatusListModal: hideStatusListModal,
       onSelectStatusListItem,
       statusListItems,
+      paymentMethodModalVisible,
+      onClosePaymentMethodModal: hidePaymentMethodModal,
+      advertisePayAmount,
+      onPayAdvertise,
     };
   }, [
     filterLabel,
@@ -221,6 +231,7 @@ function AdvertisementScreenInner(): ReactElement {
     sortOptions,
     activePromotionsItems,
     activePromotionsModalVisible,
+    onSelectActivePromotion,
     deactivateModalVisible,
     hideActivePromotionsModal,
     hideDeactivateModal,
@@ -240,6 +251,10 @@ function AdvertisementScreenInner(): ReactElement {
     searchQuery,
     statusListItems,
     statusListModalVisible,
+    paymentMethodModalVisible,
+    hidePaymentMethodModal,
+    advertisePayAmount,
+    onPayAdvertise,
     screenBg,
   ]);
 
