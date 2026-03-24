@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: 🟡 In Progress  
-**Updated**: 2026-03-24
+**Updated**: 2026-03-25
 
 ---
 
@@ -369,6 +369,9 @@
 
 ## Backlog (Future Sprints)
 
+- [ ] **Mobile: единая тема (design tokens)** — внедрить глобальные семантические токены + `ThemeProvider`/`useAppTheme`, постепенно убрать хардкод цветов; пилот на 1–2 экранах, затем ADR (scope: mobile, priority: high) [discovered-by: /rnd 2026-03-25]
+  - R&D: `memory-bank/creative/rnd-mobile-unified-design-tokens.md` (conclusion: **Option 1** — Context + hook + typed tokens; rollout волнами; Option 3 только после spike + ADR)
+
 - [ ] Chat modal parity: подключить `ChatContextActionsModal` и `ChatCategoriesModal` в реальный `ChatDialog` flow (вместо fallback/legacy сценариев), добавить integration tests на action/callback chain (scope: mobile, priority: medium) [discovered-by: microtasks]
 - [ ] Advertisement modal flows: привязать `ListingActionsModal` к реальным handlers (`edit/autorenew/deactivate`) на уровне connected screen (scope: mobile, priority: medium) [discovered-by: microtasks]
 - [ ] Advertisement statuses modal: подключить выбор статуса к реальной фильтрации списка (all/active/inactive/moderation/archive) вместо close-only поведения (scope: mobile, priority: medium) [discovered-by: microtasks]
@@ -582,6 +585,14 @@
     - `pnpm --dir satib exec jest screens/MyWallet/MyWallet.connected.test.tsx components/Modal/PaymentMethodModal/PaymentMethodModal.integration.test.tsx components/Modal/PaymentMethodModal/PaymentMethodModal.fixture.test.tsx` ✅
     - `ReadLints` по `MyWallet.connected.test.tsx` и `WalletTopUpFooter.tsx` ✅
 - [x] MyWallet top-up browser-return UX: переход в браузер + success/error модалки + loading lock (scope: mobile, priority: high) [discovered-by: build]
+  - Reflection:
+    - `memory-bank/reflection/reflection-mywallet-topup-browser-return-2026-03-25.md`
+  - ADR:
+    - `memory-bank/decisions/adr-20260325-mywallet-topup-browser-return-flow.md`
+  - R&D:
+    - `memory-bank/creative/rnd-mywallet-topup-browser-return-flow.md`
+  - Cursor update proposal:
+    - `memory-bank/reflection/cursor-update-proposal-mywallet-topup-browser-return-2026-03-25.md`
   - Done in:
     - `satib/screens/MyWallet/MyWallet.connected.tsx`
     - `satib/screens/MyWallet/MyWallet.screen.tsx`
@@ -595,6 +606,9 @@
     - `pnpm --dir satib test -- --runTestsByPath screens/MyWallet/MyWallet.connected.test.tsx components/Modal/PaymentMethodModal/PaymentMethodModal.integration.test.tsx components/Modal/PaymentMethodModal/PaymentMethodModal.fixture.test.tsx` ✅
     - `ReadLints` по измененным wallet-файлам ✅
 - [ ] MyWallet top-up flow: device-level QA checklist pass (Chrome deep-link/fallback/return success/error branches) (scope: mobile, priority: medium) [discovered-by: sync_rfc]
+- [ ] MyWallet top-up: backend-confirmed payment status before success modal (polling/callback contract) (scope: shared, priority: high) [discovered-by: reflect]
+- [ ] Shared external browser flow hook: вынести `Linking + AppState + timeout + cleanup` в reusable `useExternalFlowReturn` (scope: shared, priority: medium) [discovered-by: reflect]
+- [ ] MyWallet analytics: добавить события `topup_provider_open`, `topup_return_success`, `topup_return_timeout`, `topup_return_error` (scope: mobile, priority: medium) [discovered-by: reflect]
 - [ ] Modal observability: ввести единый analytics contract для modal lifecycle (`open/primary/secondary/close_reason`) и подключить в connected flows (scope: mobile, priority: medium) [discovered-by: reflect]
 - [ ] Modal wrapper: добавить визуальный regression-check centered layout (snapshot/visual diff) для compact/long сценариев (scope: tests, priority: medium) [discovered-by: reflect]
 - [ ] Modal tests: вынести shared runtime mocks/polyfills (`StatusBar`, reanimated, immediate APIs) в единый helper для wrapper/fixture тестов (scope: tests, priority: low) [discovered-by: reflect]

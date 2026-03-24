@@ -1,13 +1,21 @@
 # Decision Log
 
-**Updated**: 2026-03-23  
+**Updated**: 2026-03-25  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### R&D (2026-03-25)
+
+- `rnd-mobile-unified-design-tokens.md` — единая тема RN: рекомендован **ThemeProvider + useAppTheme + семантические токены** (альтернатива: полный prop-drilling или внешняя lib только после spike + ADR).
 
 ### Sync RFC (2026-03-23)
 
 - **`/sync_rfc`**: индекс `memory-bank/rfc.md` дополнен **всеми 15** файлами из `memory-bank/rfc/` (включая `modal-system-unification`, `universal-search-modal`, `payment-method-modal-and-smooth-toggle`, `github-issues-log-automation` и др.).
 - **`rfc-category-filters-search-provider-2026-03-24.md`**: зафиксированы глобальные пути UI-kit для блоков фильтров (`satib/components/Molecules|Organisms`) и документация по React Cosmos / `cosmos.imports.ts`.
+
+### Reflect (2026-03-25)
+
+- [ADR-20260325](decisions/adr-20260325-mywallet-topup-browser-return-flow.md) — MyWallet top-up browser-return orchestration через `Linking + AppState + timeout` и loading-lock UX (2026-03-25)
 
 ---
 

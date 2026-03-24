@@ -30,7 +30,13 @@ export type AppStackParamList = {
   Notifications: undefined;
   NotificationsSettings: undefined;
   Advertisement: undefined;
-  Reviews: undefined;
+  Reviews:
+    | {
+        mode?: 'my' | 'seller';
+        sellerId?: string;
+        sellerName?: string;
+      }
+    | undefined;
   Payments: undefined;
   MyWallet: undefined;
   NotFound: undefined;

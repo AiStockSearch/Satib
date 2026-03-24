@@ -23,6 +23,7 @@ export const ReviewsView = memo(function ReviewsView({
   onPressBack,
   onPressReviewMore,
   onPressReviewReply,
+  canReplyToReviews = true,
   reviewActionsModalVisible,
   onCloseReviewActionsModal,
   onSelectReviewAction,
@@ -46,9 +47,10 @@ export const ReviewsView = memo(function ReviewsView({
         item={item}
         onPressMore={onPressReviewMore}
         onPressReply={onPressReviewReply}
+        canReply={canReplyToReviews}
       />
     ),
-    [onPressReviewMore, onPressReviewReply]
+    [canReplyToReviews, onPressReviewMore, onPressReviewReply]
   );
 
   return (

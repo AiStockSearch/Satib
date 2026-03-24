@@ -12,9 +12,15 @@ type ReviewItemCardProps = {
   item: ReviewItemModel;
   onPressMore: (reviewId: string) => void;
   onPressReply: (reviewId: string) => void;
+  canReply?: boolean;
 };
 
-export const ReviewItemCard = memo(function ReviewItemCard({ item, onPressMore, onPressReply }: ReviewItemCardProps) {
+export const ReviewItemCard = memo(function ReviewItemCard({
+  item,
+  onPressMore,
+  onPressReply,
+  canReply = true,
+}: ReviewItemCardProps) {
   return (
     <View style={styles.card} testID={`review-item-${item.id}`}>
       <View style={styles.header}>
@@ -51,11 +57,13 @@ export const ReviewItemCard = memo(function ReviewItemCard({ item, onPressMore, 
         {item.text}
       </Typography>
 
-      <Pressable accessibilityRole='button' style={styles.replyBtn} onPress={() => onPressReply(item.id)} testID={`review-reply-${item.id}`}>
-        <Typography variant='caption' weight='medium' style={styles.replyBtnText}>
-          Ответить
-        </Typography>
-      </Pressable>
+      {canReply ? (
+        <Pressable accessibilityRole='button' style={styles.replyBtn} onPress={() => onPressReply(item.id)} testID={`review-reply-${item.id}`}>
+          <Typography variant='caption' weight='medium' style={styles.replyBtnText}>
+            Ответить
+          </Typography>
+        </Pressable>
+      ) : null}
 
       {item.reply ? (
         <View style={styles.replyCard}>

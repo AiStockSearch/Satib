@@ -1,11 +1,13 @@
 import React, { memo, useCallback, useMemo } from 'react';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import type { RouteProp } from '@react-navigation/native';
 
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
 import { useColorScheme } from '@/components/useColorScheme';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
+import type { AppStackParamList } from '@/navigation/types';
 
 import { ReviewsView } from './Reviews.screen';
 import type { ReviewItemModel, ReviewsDistributionItem, ReviewsViewProps } from './Reviews.types';
@@ -54,6 +56,7 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
   const { i18n } = useLingui();
   const scheme = useColorScheme();
   const navigation = useNavigation();
+  const route = useRoute<RouteProp<AppStackParamList, 'Reviews'>>();
   const { visible: reviewActionsModalVisible, show: showReviewActionsModal, hide: hideReviewActionsModal } = useModalVisible();
   const { visible: reviewReportModalVisible, show: showReviewReportModal, hide: hideReviewReportModal } = useModalVisible();
   const { visible: reviewReplyModalVisible, show: showReviewReplyModal, hide: hideReviewReplyModal } = useModalVisible();
@@ -62,6 +65,9 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
   const [reviewReplyText, setReviewReplyText] = React.useState('');
 
   const screenBg = scheme === 'dark' ? 'rgba(255,255,255,0.03)' : '#F2F3F5';
+  const reviewMode = route.params?.mode ?? 'my';
+  const isSellerMode = reviewMode === 'seller';
+  const sellerName = route.params?.sellerName ?? i18n._(t`Продавец`);
 
   const onPressBack = useCallback(() => {
     if (navigation.canGoBack()) {
@@ -78,8 +84,9 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
 
   const onPressReviewReply = useCallback((reviewId: string) => {
     void reviewId;
+    if (isSellerMode) return;
     showReviewReplyModal();
-  }, [showReviewReplyModal]);
+  }, [isSellerMode, showReviewReplyModal]);
 
   const onSelectReviewAction = useCallback((actionId: string) => {
     if (actionId !== 'report') {
@@ -114,15 +121,20 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
   const viewProps = useMemo<ReviewsViewProps>(
     () => ({
       screenBg,
-      title: i18n._(t`Мои отзывы`),
+      title: isSellerMode ? i18n._(t`Отзывы продавца`) : i18n._(t`Мои отзывы`),
       averageRatingText: '4.9',
-      summarySubtitle: i18n._(t`У вас много хороших отзывов`),
-      summaryHint: i18n._(t`Хотите улучшить свой рейтинг?`),
+      summarySubtitle: isSellerMode
+        ? i18n._(t`Рейтинг продавца ${sellerName}`)
+        : i18n._(t`У вас много хороших отзывов`),
+      summaryHint: isSellerMode
+        ? i18n._(t`Ознакомьтесь с отзывами перед покупкой`)
+        : i18n._(t`Хотите улучшить свой рейтинг?`),
       distribution,
       reviews: reviewsMock,
       onPressBack,
       onPressReviewMore,
       onPressReviewReply,
+      canReplyToReviews: !isSellerMode,
       reviewActionsModalVisible,
       onCloseReviewActionsModal: hideReviewActionsModal,
       onSelectReviewAction,
@@ -143,9 +155,11 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
     [
       screenBg,
       i18n,
+      isSellerMode,
       onPressBack,
       onPressReviewMore,
       onPressReviewReply,
+      sellerName,
       reviewActionsModalVisible,
       hideReviewActionsModal,
       onSelectReviewAction,

@@ -1,0 +1,1 @@
+export { formatListingMeta } from './formatListingMeta';

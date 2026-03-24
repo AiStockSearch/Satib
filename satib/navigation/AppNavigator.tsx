@@ -1,12 +1,10 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import React from 'react';
 import { ChatsScreen } from '@/screens/ChatsScreen';
-import { CreateListingScreen } from '@/screens/CreateListingScreen';
-import { DetailsScreen } from '@/screens/DetailsScreen';
+import { DetailsScreen } from '@/screens/Details';
 import { FavoritesScreen } from '@/screens/Favorites/Favorites.connected';
 import { AboutScreen } from '@/screens/About/About.connected';
 import { HowToOrderScreen } from '@/screens/HowToOrder/HowToOrder.connected';
-import { NotFoundScreen } from '@/screens/NotFound/NotFound.connected';
 import { OurCompanyScreen } from '@/screens/OurCompany/OurCompany.connected';
 import { HomeScreen } from '@/screens/Home/Home.connected';
 import { CategoryFiltersScreen } from '@/screens/CategoryFilters';

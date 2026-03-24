@@ -30,6 +30,7 @@ export type ReviewsViewProps = {
   onPressBack: () => void;
   onPressReviewMore: (reviewId: string) => void;
   onPressReviewReply: (reviewId: string) => void;
+  canReplyToReviews?: boolean;
   reviewActionsModalVisible: boolean;
   onCloseReviewActionsModal: () => void;
   onSelectReviewAction: (actionId: string) => void;
