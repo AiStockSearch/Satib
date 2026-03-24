@@ -22,4 +22,23 @@ export default {
       />
     </View>
   ),
+  ShortValue: () => (
+    <FilterSelectField label='Бренд' value='Apple' testID='category-filters-cosmos-select-brand' onPress={() => undefined} />
+  ),
+  LocationCity: () => (
+    <FilterSelectField
+      label='Город'
+      value='Самарканд'
+      testID='category-filters-cosmos-select-city'
+      onPress={() => undefined}
+    />
+  ),
+  PriceBucket: () => (
+    <FilterSelectField
+      label='Ценовой диапазон'
+      value='100 000 — 500 000'
+      testID='category-filters-cosmos-select-price'
+      onPress={() => undefined}
+    />
+  ),
 };

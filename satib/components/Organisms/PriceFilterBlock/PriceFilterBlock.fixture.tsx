@@ -19,14 +19,49 @@ function Stateful() {
   );
 }
 
+const pad = { paddingHorizontal: 16 };
+
 export default {
   Interactive: () => <Stateful />,
   EmptyInputs: () => (
-    <View style={{ paddingHorizontal: 16 }}>
+    <View style={pad}>
       <PriceFilterBlock
         label='Цена, сум'
         minPrice=''
         maxPrice=''
+        onSetMinPrice={() => undefined}
+        onSetMaxPrice={() => undefined}
+      />
+    </View>
+  ),
+  MinFilled: () => (
+    <View style={pad}>
+      <PriceFilterBlock
+        label='Цена, сум'
+        minPrice='10 000'
+        maxPrice=''
+        onSetMinPrice={() => undefined}
+        onSetMaxPrice={() => undefined}
+      />
+    </View>
+  ),
+  MaxFilled: () => (
+    <View style={pad}>
+      <PriceFilterBlock
+        label='Цена, сум'
+        minPrice=''
+        maxPrice='500 000'
+        onSetMinPrice={() => undefined}
+        onSetMaxPrice={() => undefined}
+      />
+    </View>
+  ),
+  BothFilled: () => (
+    <View style={pad}>
+      <PriceFilterBlock
+        label='Цена, сум'
+        minPrice='50 000'
+        maxPrice='1 200 000'
         onSetMinPrice={() => undefined}
         onSetMaxPrice={() => undefined}
       />
