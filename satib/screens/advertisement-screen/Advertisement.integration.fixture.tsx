@@ -37,10 +37,16 @@ function buildProps(overrides: Partial<AdvertisementViewProps> = {}): Advertisem
     screenBg: '#F2F3F5',
     headerTitle: 'Мои объявления',
     cartCount: 5,
-    filterLabel: 'Все объявления 2',
+    filterLabel: 'Сортировать по',
+    filterDescription: 'Новые',
+    sortOptions: [
+      { id: 'new', label: 'Новые' },
+      { id: 'old', label: 'Старые' },
+    ],
+    selectedSortId: 'new',
     items: sampleItems,
     onPressBack: noop,
-    onPressFilter: noop,
+    onSelectSorting: noopId,
     onPressSearch: noop,
     onPressAdvertise: noopId,
     onPressEdit: noopId,
@@ -78,13 +84,6 @@ export default {
     <WithProviders>
       <View style={{ flex: 1 }}>
         <AdvertisementScreenView {...buildProps({ items: [sampleItems[0]!] })} />
-      </View>
-    </WithProviders>
-  ),
-  SortingModalOpen: () => (
-    <WithProviders>
-      <View style={{ flex: 1 }}>
-        <AdvertisementScreenView {...buildProps({ sortingModalVisible: true })} />
       </View>
     </WithProviders>
   ),

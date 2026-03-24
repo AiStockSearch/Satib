@@ -62,7 +62,8 @@ describe('Advertisement.connected', () => {
     );
 
     expect(capturedProps.headerTitle).toBe('Мои объявления');
-    expect(capturedProps.filterLabel).toBe('Сортировать по: Новые');
+    expect(capturedProps.filterLabel).toBe('Сортировать по');
+    expect(capturedProps.filterDescription).toBe('Новые');
     expect(capturedProps.items).toHaveLength(10);
     expect(capturedProps.items[0].id).toBe('ad-45');
     expect(capturedProps.listHasMore).toBe(true);
@@ -80,14 +81,15 @@ describe('Advertisement.connected', () => {
       </LinguiProvider>
     );
 
-    expect(capturedProps.filterLabel).toBe('Сортировать по: Новые');
+    expect(capturedProps.filterLabel).toBe('Сортировать по');
+    expect(capturedProps.filterDescription).toBe('Новые');
     expect(capturedProps.items[0].id).toBe('ad-45');
 
     act(() => {
       capturedProps.onSelectSorting('old');
     });
 
-    expect(capturedProps.filterLabel).toBe('Сортировать по: Старые');
+    expect(capturedProps.filterDescription).toBe('Старые');
     expect(capturedProps.items[0].id).toBe('ad-1');
   });
 

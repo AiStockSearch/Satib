@@ -9,7 +9,6 @@ import { ActivePromotionsModal } from '@/components/Modal/ActivePromotionsModal'
 import { AdvertisementStatusesModal } from '@/components/Modal/AdvertisementStatusesModal';
 import { ListingActionsModal } from '@/components/Modal/ListingActionsModal';
 import { SearchableListModal } from '@/components/Modal/SearchableListModal';
-import { SortingModal } from '@/components/Modal/SortingModal';
 import { s, vs } from '@/utils/scale';
 
 import { AdvertisementScreenFilterBar } from '@/screens/advertisement-screen/components/AdvertisementScreenFilterBar';
@@ -25,18 +24,18 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
   headerTitle,
   cartCount,
   filterLabel,
+  filterDescription,
+  sortOptions,
+  selectedSortId,
   items,
   onPressBack,
-  onPressFilter,
+  onSelectSorting,
   onPressSearch,
   onPressAdvertise,
   onPressEdit,
   onPressDelete,
   onPressMore,
   onPressHeaderStatus,
-  sortingModalVisible = false,
-  onCloseSortingModal,
-  onSelectSorting,
   searchModalVisible = false,
   onCloseSearchModal,
   searchModalItems = [],
@@ -99,7 +98,10 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
 
       <AdvertisementScreenFilterBar
         filterLabel={filterLabel}
-        onPressFilter={onPressFilter}
+        filterDescription={filterDescription}
+        sortOptions={sortOptions}
+        selectedSortId={selectedSortId}
+        onSelectSorting={onSelectSorting}
         onPressSearch={onPressSearch}
       />
 
@@ -118,12 +120,6 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
             Всего объявлений: {itemCount}
           </Typography>
         )}
-      />
-
-      <SortingModal
-        visible={sortingModalVisible}
-        onClose={onCloseSortingModal ?? noop}
-        onSelect={onSelectSorting ?? noopWithId}
       />
 
       <SearchableListModal

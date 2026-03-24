@@ -144,6 +144,7 @@ export const AppHeader = memo(function AppHeader({
             <AppHeaderTitleDefaultCenter title={title} textColor={theme.text} />
           )}
         </View>
+        <View style={{flex:1}}/>
         <AppHeaderRightActions
           actions={rightActions}
           iconTint={theme.text}

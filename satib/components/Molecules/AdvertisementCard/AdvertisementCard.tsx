@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
   advertiseButton: {
-    height: 42,
+    height: 38,
     borderRadius: 12,
     backgroundColor: '#6EC684',
     justifyContent: 'center',

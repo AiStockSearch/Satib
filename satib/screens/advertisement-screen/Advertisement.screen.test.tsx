@@ -41,27 +41,23 @@ jest.mock('@/wrapper/AppHeader', () => {
   };
 });
 
-jest.mock('@/components/Modal/SortingModal', () => {
+jest.mock('@/components/Molecules/SortSelectWithSearch', () => {
   const React = require('react');
-  const { Pressable, View } = require('react-native');
+  const { Pressable, Text } = require('react-native');
   return {
-    SortingModal: ({
-      visible,
-      onClose,
+    SortSelectWithSearch: ({
       onSelect,
+      value,
+      testIDPrefix,
     }: {
-      visible: boolean;
-      onClose: () => void;
       onSelect: (id: string) => void;
-    }) =>
-      visible
-        ? React.createElement(
-            View,
-            { testID: 'sorting-modal-mock' },
-            React.createElement(Pressable, { testID: 'sorting-modal-mock-close', onPress: onClose }),
-            React.createElement(Pressable, { testID: 'sorting-modal-mock-select-old', onPress: () => onSelect('old') })
-          )
-        : null,
+      value: string;
+      testIDPrefix?: string;
+    }) => (
+      <Pressable testID={testIDPrefix ?? 'sort-select'} onPress={() => onSelect('old')}>
+        <Text>{value}</Text>
+      </Pressable>
+    ),
   };
 });
 
@@ -153,10 +149,16 @@ function buildProps(overrides: Partial<AdvertisementViewProps> = {}): Advertisem
     screenBg: '#F2F3F5',
     headerTitle: 'Мои объявления',
     cartCount: 0,
-    filterLabel: 'Все',
+    filterLabel: 'Сортировать по',
+    filterDescription: 'Новые',
+    sortOptions: [
+      { id: 'new', label: 'Новые' },
+      { id: 'old', label: 'Старые' },
+    ],
+    selectedSortId: 'new',
     items,
     onPressBack: jest.fn(),
-    onPressFilter: jest.fn(),
+    onSelectSorting: jest.fn(),
     onPressSearch: jest.fn(),
     onPressAdvertise: jest.fn(),
     onPressEdit: jest.fn(),
@@ -179,20 +181,20 @@ describe('AdvertisementScreenView', () => {
     expect(getByText('Test ad')).toBeTruthy();
   });
 
-  it('invokes onPressFilter and onPressSearch from filter bar', () => {
-    const onPressFilter = jest.fn();
+  it('invokes onSelectSorting and onPressSearch from filter bar', () => {
+    const onSelectSorting = jest.fn();
     const onPressSearch = jest.fn();
 
     const { getByTestId } = render(
       <LinguiProvider>
-        <AdvertisementScreenView {...buildProps({ onPressFilter, onPressSearch })} />
+        <AdvertisementScreenView {...buildProps({ onSelectSorting, onPressSearch })} />
       </LinguiProvider>
     );
 
     fireEvent.press(getByTestId('advertisement-filter'));
     fireEvent.press(getByTestId('advertisement-search'));
 
-    expect(onPressFilter).toHaveBeenCalledTimes(1);
+    expect(onSelectSorting).toHaveBeenCalledWith('old');
     expect(onPressSearch).toHaveBeenCalledTimes(1);
   });
 
@@ -207,31 +209,6 @@ describe('AdvertisementScreenView', () => {
 
     fireEvent.press(getByLabelText('Назад'));
     expect(onPressBack).toHaveBeenCalledTimes(1);
-  });
-
-  it('wires sorting modal callbacks', () => {
-    const onCloseSortingModal = jest.fn();
-    const onSelectSorting = jest.fn();
-
-    const { getByTestId } = render(
-      <LinguiProvider>
-        <AdvertisementScreenView
-          {...buildProps({
-            sortingModalVisible: true,
-            onCloseSortingModal,
-            onSelectSorting,
-          })}
-        />
-      </LinguiProvider>
-    );
-
-    expect(getByTestId('sorting-modal-mock')).toBeTruthy();
-
-    fireEvent.press(getByTestId('sorting-modal-mock-close'));
-    fireEvent.press(getByTestId('sorting-modal-mock-select-old'));
-
-    expect(onCloseSortingModal).toHaveBeenCalledTimes(1);
-    expect(onSelectSorting).toHaveBeenCalledWith('old');
   });
 
   it('wires search modal callbacks', () => {

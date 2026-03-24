@@ -1,6 +1,7 @@
 import type { RefObject } from 'react';
 import type { SearchItem } from '@/components/Modal/SearchableListModal';
 import type { AdvertisementStatusStatItem, ListingActionItem, PromotionItem } from '@/components/Modal';
+import type { SortSelectOption } from '@/components/Molecules/SortSelectWithSearch';
 
 import type { ScrollPaginatedFlatListHandle } from '@/wrapper/ScrollPaginatedFlatList';
 
@@ -33,19 +34,19 @@ export type AdvertisementViewProps = {
   headerTitle: string;
   cartCount: number;
   filterLabel: string;
+  filterDescription: string;
+  sortOptions: SortSelectOption[];
+  selectedSortId: string;
   items: AdvertisementItemModel[];
 
   onPressBack: () => void;
-  onPressFilter: () => void;
+  onSelectSorting: (id: string) => void;
   onPressSearch: () => void;
   onPressAdvertise: (id: string) => void;
   onPressEdit: (id: string) => void;
   onPressDelete: (id: string) => void;
   onPressMore: (id: string) => void;
   onPressHeaderStatus: () => void;
-  sortingModalVisible?: boolean;
-  onCloseSortingModal?: () => void;
-  onSelectSorting?: (id: string) => void;
   searchModalVisible?: boolean;
   onCloseSearchModal?: () => void;
   searchModalItems?: SearchItem[];

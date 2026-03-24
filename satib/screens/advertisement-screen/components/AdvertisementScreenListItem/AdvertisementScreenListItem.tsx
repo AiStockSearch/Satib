@@ -11,8 +11,31 @@ import { ms, s, vs } from '@/utils/scale';
 
 import { useNavigation } from '@react-navigation/native';
 import type { AdvertisementScreenListItemProps } from './AdvertisementScreenListItem.types';
+import { SvgXml } from 'react-native-svg';
 
 const IMAGE = require('@/assets/images/downloadImage.png');
+
+const svg=[
+  `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M15.5625 9.9375C15.5625 13.56 12.6225 16.5 9 16.5C5.3775 16.5 2.4375 13.56 2.4375 9.9375C2.4375 6.315 5.3775 3.375 9 3.375C12.6225 3.375 15.5625 6.315 15.5625 9.9375Z" stroke="#45484B" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9 6V9.75" stroke="#45484B" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.75 1.5H11.25" stroke="#45484B" stroke-width="1.125" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+`,
+`<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 1.5V3.75" stroke="#45484B" stroke-width="1.125" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 1.5V3.75" stroke="#45484B" stroke-width="1.125" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2.625 6.81641H15.375" stroke="#45484B" stroke-width="1.125" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M15.75 6.375V12.75C15.75 15 14.625 16.5 12 16.5H6C3.375 16.5 2.25 15 2.25 12.75V6.375C2.25 4.125 3.375 2.625 6 2.625H12C14.625 2.625 15.75 4.125 15.75 6.375Z" stroke="#45484B" stroke-width="1.125" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.7703 10.2734H11.777" stroke="#45484B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.7703 12.5234H11.777" stroke="#45484B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.99588 10.2734H9.00262" stroke="#45484B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.99588 12.5234H9.00262" stroke="#45484B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.22147 10.2734H6.2282" stroke="#45484B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.22147 12.5234H6.2282" stroke="#45484B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+`
+]
 
 export const AdvertisementScreenListItem = memo(function AdvertisementScreenListItem({
   item,
@@ -51,33 +74,38 @@ export const AdvertisementScreenListItem = memo(function AdvertisementScreenList
   const itemStatusHint = {
     'moderation':
       <View style={{
-        borderWidth: 1,
-        borderColor: 'rgba(0,0,0,0.12)',
         marginTop: vs(12),
         paddingVertical: vs(4),
         paddingHorizontal: vs(8),
         borderRadius: vs(4),
+        borderLeftWidth: 2,
+        borderColor: 'rgba(0,0,0,0.12)',
       }}>
-        <Typography numberOfLines={2} variant='caption' weight='regular' family='inter' style={styles.statusHint}>
-          Проверяется модератором
-        </Typography>
-        <Typography numberOfLines={2} variant='caption' weight='regular' family='inter' style={styles.statusHint}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: s(4) }}>
+          <SvgXml xml={svg[0]} width={18} height={18} />
+          <Typography numberOfLines={2}  weight='medium' family='inter' style={styles.statusHint}>
+            Проверяется модератором
+          </Typography>
+        </View>
+        <Typography numberOfLines={2}  weight='light' family='inter' style={styles.statusHint}>
           Обычно это занимает до 24 часов
         </Typography>
       </View>,
     'active':
       <View style={{
-        borderWidth: 1,
+        borderLeftWidth: 2,
         borderColor: 'rgba(0,0,0,0.12)',
         marginTop: vs(12),
         paddingVertical: vs(4),
         paddingHorizontal: vs(8),
         borderRadius: vs(4),
-        backgroundColor: 'rgba(97, 172, 47, 0.06)'
       }}>
-        <Typography numberOfLines={2} variant='caption' weight='regular' family='inter' style={styles.statusHint}>
-          Активно еще 13 дней
-        </Typography>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: s(4) }}>
+          <SvgXml xml={svg[1]} width={18} height={18} />
+          <Typography numberOfLines={2} weight='medium' family='inter' style={styles.statusHint}>
+            Активно еще 13 дней
+          </Typography>
+        </View>
       </View>,
     'default': null,
   }
@@ -136,7 +164,7 @@ const styles = StyleSheet.create({
   },
   price: { marginVertical: vs(4), color: '#232325', lineHeight: vs(16) },
   secondary: { marginTop: vs(2), color: 'rgba(0,0,0,0.45)', lineHeight: vs(10) },
-  statusHint: { marginTop: vs(2), color: '#232325', fontSize: s(12) },
+  statusHint: { marginTop: vs(2), color: '#232325', fontSize: s(12),lineHeight: vs(14) },
   moreBtn: {
     position: 'absolute',
     right: 6,
