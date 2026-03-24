@@ -8,6 +8,10 @@
 
 - `rnd-mobile-unified-design-tokens.md` — единая тема RN: рекомендован **ThemeProvider + useAppTheme + семантические токены** (альтернатива: полный prop-drilling или внешняя lib только после spike + ADR).
 
+### ADR (2026-03-25)
+
+- [ADR-20260325](decisions/adr-20260325-shopify-restyle-not-default.md) — **Shopify Restyle не принимается как базовая система стилей** в `satib`; базовый путь — Context + typed tokens; Restyle только после spike и нового ADR.
+
 ### Sync RFC (2026-03-23)
 
 - **`/sync_rfc`**: индекс `memory-bank/rfc.md` дополнен **всеми 15** файлами из `memory-bank/rfc/` (включая `modal-system-unification`, `universal-search-modal`, `payment-method-modal-and-smooth-toggle`, `github-issues-log-automation` и др.).

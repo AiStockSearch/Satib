@@ -369,8 +369,9 @@
 
 ## Backlog (Future Sprints)
 
-- [ ] **Mobile: единая тема (design tokens)** — внедрить глобальные семантические токены + `ThemeProvider`/`useAppTheme`, постепенно убрать хардкод цветов; пилот на 1–2 экранах, затем ADR (scope: mobile, priority: high) [discovered-by: /rnd 2026-03-25]
-  - R&D: `memory-bank/creative/rnd-mobile-unified-design-tokens.md` (conclusion: **Option 1** — Context + hook + typed tokens; rollout волнами; Option 3 только после spike + ADR)
+- [ ] **Mobile: единая тема (design tokens)** — внедрить глобальные семантические токены + `ThemeProvider`/`useAppTheme`, постепенно убрать хардкод цветов; пилот на 1–2 экранах (scope: mobile, priority: high) [discovered-by: /rnd 2026-03-25]
+  - R&D: `memory-bank/creative/rnd-mobile-unified-design-tokens.md` (conclusion: **Option 1** — Context + hook + typed tokens; rollout волнами)
+  - ADR: `memory-bank/decisions/adr-20260325-shopify-restyle-not-default.md` (**Shopify Restyle не является стандартом**; повторный рассмотрение только после spike + superseding ADR)
 
 - [ ] Chat modal parity: подключить `ChatContextActionsModal` и `ChatCategoriesModal` в реальный `ChatDialog` flow (вместо fallback/legacy сценариев), добавить integration tests на action/callback chain (scope: mobile, priority: medium) [discovered-by: microtasks]
 - [ ] Advertisement modal flows: привязать `ListingActionsModal` к реальным handlers (`edit/autorenew/deactivate`) на уровне connected screen (scope: mobile, priority: medium) [discovered-by: microtasks]
