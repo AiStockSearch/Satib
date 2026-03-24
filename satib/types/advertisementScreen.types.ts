@@ -77,6 +77,13 @@ export type AdvertisementViewProps = {
   onClosePaymentMethodModal?: () => void;
   advertisePayAmount?: number;
   onPayAdvertise?: (payload: { methodId: string | null; bonusEnabled: boolean; payAmount: number }) => void;
+  autoRenewSuccessModalVisible?: boolean;
+  onCloseAutoRenewSuccessModal?: () => void;
+  autoRenewSuccessTitle?: string;
+  autoRenewSuccessDescription?: string;
+  autoRenewFailModalVisible?: boolean;
+  onCloseAutoRenewFailModal?: () => void;
+  onRetryAutoRenew?: () => void;
 
   /** Пагинация: ref на ScrollPaginatedFlatList — `appendItems` после ответа API. */
   listRef?: RefObject<ScrollPaginatedFlatListHandle<AdvertisementItemModel> | null>;

@@ -10,6 +10,7 @@ import { AdvertisementStatusesModal } from '@/components/Modal/AdvertisementStat
 import { ListingActionsModal } from '@/components/Modal/ListingActionsModal';
 import { PaymentMethodModal } from '@/components/Modal/PaymentMethodModal';
 import { SearchableListModal } from '@/components/Modal/SearchableListModal';
+import { StatusModal } from '@/components/Modal/StatusModal';
 import { s, vs } from '@/utils/scale';
 
 import { AdvertisementScreenFilterBar } from '@/screens/advertisement-screen/components/AdvertisementScreenFilterBar';
@@ -67,6 +68,13 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
   onClosePaymentMethodModal,
   advertisePayAmount = 0,
   onPayAdvertise,
+  autoRenewSuccessModalVisible = false,
+  onCloseAutoRenewSuccessModal,
+  autoRenewSuccessTitle = 'Автопродление включено',
+  autoRenewSuccessDescription = 'Объявление будет продлеваться автоматически',
+  autoRenewFailModalVisible = false,
+  onCloseAutoRenewFailModal,
+  onRetryAutoRenew,
   listRef,
   listHasMore,
   onListLoadMore,
@@ -179,6 +187,24 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
         onClose={onClosePaymentMethodModal ?? noop}
         payAmount={advertisePayAmount}
         onPay={onPayAdvertise}
+      />
+      <StatusModal
+        visible={autoRenewSuccessModalVisible}
+        title={autoRenewSuccessTitle}
+        description={autoRenewSuccessDescription}
+        buttonLabel="Понятно"
+        onClose={onCloseAutoRenewSuccessModal ?? noop}
+        testIDPrefix="advertisement-autorenew-success"
+      />
+      <ActionModal
+        visible={autoRenewFailModalVisible}
+        title="Не удалось включить автопродление"
+        description="Недостаточно средств на кошельке. Пополните баланс и попробуйте снова."
+        primaryLabel="Повторить"
+        secondaryLabel="Отмена"
+        onPrimaryPress={onRetryAutoRenew ?? noop}
+        onSecondaryPress={onCloseAutoRenewFailModal ?? noop}
+        testIDPrefix="advertisement-autorenew-fail"
       />
     </View>
   );

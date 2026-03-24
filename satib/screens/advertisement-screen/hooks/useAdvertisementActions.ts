@@ -23,6 +23,8 @@ export function useAdvertisementActions() {
     actions: { applyPromotionPayment },
   } = useWallet();
   const [selectedPromotionId, setSelectedPromotionId] = useState<keyof typeof PROMOTION_PRICE_BY_ID>('top');
+  const [isAutoRenewEnabled, setIsAutoRenewEnabled] = useState(false);
+  const [lastAutoRenewAction, setLastAutoRenewAction] = useState<'enable' | 'disable'>('enable');
   const {
     visible: activePromotionsModalVisible,
     show: showActivePromotionsModal,
@@ -47,6 +49,16 @@ export function useAdvertisementActions() {
     visible: paymentMethodModalVisible,
     show: showPaymentMethodModal,
     hide: hidePaymentMethodModal,
+  } = useModalVisible();
+  const {
+    visible: autoRenewSuccessModalVisible,
+    show: showAutoRenewSuccessModal,
+    hide: hideAutoRenewSuccessModal,
+  } = useModalVisible();
+  const {
+    visible: autoRenewFailModalVisible,
+    show: showAutoRenewFailModal,
+    hide: hideAutoRenewFailModal,
   } = useModalVisible();
 
   const onPressDelete = useCallback((_id: string) => {
@@ -127,11 +139,15 @@ export function useAdvertisementActions() {
   const listingActionItems = useMemo<ListingActionItem[]>(
     () => [
       { id: 'edit', label: 'Редактировать', iconName: 'pencil.and.outline' },
-      { id: 'autorenew', label: 'Включить автопродление', iconName: 'arrow.triangle.2.circlepath' },
+      {
+        id: 'autorenew',
+        label: isAutoRenewEnabled ? 'Отключить автопродление' : 'Включить автопродление',
+        iconName: 'arrow.triangle.2.circlepath',
+      },
       { id: 'promotions', label: 'Активные продвижения', iconName: 'bolt' },
       { id: 'deactivate', label: 'Деактивировать', iconName: 'trash', iconColor: '#DA354D', textColor: '#DA354D' },
     ],
-    [],
+    [isAutoRenewEnabled],
   );
   const statusListItems = useMemo<AdvertisementStatusStatItem[]>(
     () => [
@@ -159,6 +175,33 @@ export function useAdvertisementActions() {
   const onPressAdvertise = useCallback((_id: string) => {
     showActivePromotionsModal();
   }, [showActivePromotionsModal]);
+  const runAutoRenew = useCallback(() => {
+    hideAutoRenewFailModal();
+    if (isAutoRenewEnabled) {
+      setIsAutoRenewEnabled(false);
+      setLastAutoRenewAction('disable');
+      showAutoRenewSuccessModal();
+      return;
+    }
+    const payAmount = PROMOTION_PRICE_BY_ID.autorenew;
+    const isSuccess = walletBalance >= payAmount;
+    if (isSuccess) {
+      applyPromotionPayment({ methodId: 'wallet', payAmount, bonusEnabled: false });
+      setIsAutoRenewEnabled(true);
+      setLastAutoRenewAction('enable');
+      showAutoRenewSuccessModal();
+      return;
+    }
+    showAutoRenewFailModal();
+  }, [
+    applyPromotionPayment,
+    hideAutoRenewFailModal,
+    isAutoRenewEnabled,
+    showAutoRenewFailModal,
+    showAutoRenewSuccessModal,
+    walletBalance,
+  ]);
+
   const onSelectActivePromotion = useCallback(
     (promotionId: string) => {
       if (!(promotionId in PROMOTION_PRICE_BY_ID)) return;
@@ -180,9 +223,14 @@ export function useAdvertisementActions() {
         showDeactivateModal();
         return;
       }
+      if (id === 'autorenew') {
+        hideListingActionsModal();
+        runAutoRenew();
+        return;
+      }
       hideListingActionsModal();
     },
-    [hideListingActionsModal, showActivePromotionsModal, showDeactivateModal],
+    [hideListingActionsModal, runAutoRenew, showActivePromotionsModal, showDeactivateModal],
   );
   const onConfirmDeactivate = useCallback(() => {
     hideDeactivateModal();
@@ -206,6 +254,17 @@ export function useAdvertisementActions() {
     hideStatusListModal,
     paymentMethodModalVisible,
     hidePaymentMethodModal,
+    autoRenewSuccessModalVisible,
+    hideAutoRenewSuccessModal,
+    autoRenewSuccessTitle:
+      lastAutoRenewAction === 'disable' ? 'Автопродление отключено' : 'Автопродление включено',
+    autoRenewSuccessDescription:
+      lastAutoRenewAction === 'disable'
+        ? 'Автопродление больше не будет применяться к объявлению'
+        : 'Объявление будет продлеваться автоматически',
+    autoRenewFailModalVisible,
+    hideAutoRenewFailModal,
+    runAutoRenew,
     onPressDelete,
     onPressAdvertise,
     onPressMore,
