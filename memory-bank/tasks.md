@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: 🟡 In Progress  
-**Updated**: 2026-03-26 (`/build`: Crystal Restyle + Polaris M1–M8)
+**Updated**: 2026-03-24 (`/sync_rfc`: Crystal RFC B–D → `tasks.md`; `/build` M1–M8 ранее)
 
 ---
 
@@ -11,7 +11,7 @@
   - ADR: `memory-bank/decisions/adr-20260326-restyle-polaris-default.md`
   - R&D (история): `memory-bank/creative/rnd-mobile-unified-design-tokens.md`
   - Гайд: [Shopify Restyle — Shopify Design System](https://shopify.github.io/restyle/guides/shopify-design-system)
-  - RFC: *отсутствует* — план синхронизирован с ADR; при расширении миграции рекомендуется `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md` + `/sync_rfc`
+  - RFC: `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md` (**синхронизирован** `/sync_rfc` 2026-03-24)
   - ### Microtasks
   - Phase 1 — foundation
   - [x] M1. Добавить зависимости `@shopify/restyle` и `@shopify/polaris-tokens` в `satib` (scope: mobile, depends on: none, DoD: `pnpm install` без критичных peer warnings, lockfile обновлён)
@@ -24,6 +24,20 @@
   - Phase 3 — quality + governance
   - [x] M7. Зафиксировать правило в `memory-bank/systemPatterns.md` (и при необходимости playbook): новый UI — через Restyle-токены; legacy `StyleSheet` — миграция при касании (scope: docs, depends on: M6, DoD: один явный абзац + ссылка на ADR)
   - [x] M8. Добавить узкий Jest-smoke: рендер дочернего компонента под `ThemeProvider` без ошибки (scope: tests, depends on: M3, DoD: тест green в CI-таргете) — `pnpm test -- --runTestsByPath theme/AppRestyleProvider.test.tsx` ✅
+
+- [ ] **Mobile: Crystal — RFC phases B–D (post-foundation)** [discovered-by: sync_rfc 2026-03-24]
+  - RFC: `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md` (§3 Phase B–D)
+  - ADR: `memory-bank/decisions/adr-20260326-restyle-polaris-default.md`
+  - ### Microtasks (выровнены с RFC Execution Plan)
+  - Phase B — VCS
+  - [ ] RF-B1. Закоммитить `satib/package.json` + `satib/pnpm-lock.yaml` с зависимостями `@shopify/restyle` / `@shopify/polaris-tokens` (отдельно от несвязанных deps при необходимости — split commit; DoD: свежий clone + `pnpm install` в `satib` подтягивает Crystal deps)
+  - Phase C — тема и миграция
+  - [ ] RF-C1. Расширять семантические `colors` / `spacing` в `satib/theme/restyleTheme.ts` по мере реальных экранов; не размазывать сырые ключи Polaris по компонентам (DoD: новые смыслы — только через тему)
+  - [ ] RF-C2. При втором+ потребителе ввести shared Restyle-примитивы (`Box`/`Text` или аналог) в `satib/components/Atoms/` или `satib/theme/`, экспорт + Cosmos fixtures по playbook (DoD: нет копипаста `createBox` в каждой фиче)
+  - [ ] RF-C3. Волновая миграция высокотрафиковых экранов (`satib/screens/*`, `satib/components/*`) на токены Crystal; регрессия — Cosmos / чеклист (DoD: приёмка по acceptance criteria RFC §4.2)
+  - Phase D — качество
+  - [ ] RF-D1. При конфликте playbook «StyleSheet vs Restyle» — явное исключение в `.cursor/rules/.../carelink-playbook.mdc` со ссылкой на ADR-20260326 (DoD: правило читается без противоречий)
+  - [ ] RF-D2. По мере падений RNTL из‑за `useTheme` без контекста — общий helper `renderWithRestyle` / обёртка в `jest.setup` или `test-utils` (DoD: целевые изолированные тесты зелёные без дублирования провайдера)
 
 - [x] Modal system unification: shared modal molecules + typography normalization [discovered-by: van]
   - RFC:
@@ -391,8 +405,7 @@
 - [ ] **Product/analytics (optional):** добавить в `pickedMap` или в telemetry явный признак `mapEngine: 'yandex' | 'google'` при сохранении точки с map picker (scope: mobile, priority: low) [discovered-by: reflect]
 - [ ] **Tests:** Maestro smoke для `CategoryFiltersMapPicker` в двух режимах (с ключом Яндекса / без — Google fallback) (scope: tests, priority: low) [discovered-by: reflect]
 
-- [ ] **RFC:** `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md` — NFR, dark mode матрица, Cosmos/Jest стратегия, волны миграции legacy StyleSheet (scope: docs, priority: medium) [discovered-by: microtasks]
-- [ ] **Mobile:** волновая миграция остального UI на Restyle после пилота M6 (без big-bang) (scope: mobile, priority: medium) [discovered-by: microtasks]
+- [ ] **Crystal (optional):** Maestro smoke на смену системной темы (когда будет эталонный экран + стабильные `testID`) — см. RFC Open Questions (scope: tests, priority: low) [discovered-by: sync_rfc]
 
 - [ ] Chat modal parity: подключить `ChatContextActionsModal` и `ChatCategoriesModal` в реальный `ChatDialog` flow (вместо fallback/legacy сценариев), добавить integration tests на action/callback chain (scope: mobile, priority: medium) [discovered-by: microtasks]
 - [ ] Advertisement modal flows: привязать `ListingActionsModal` к реальным handlers (`edit/autorenew/deactivate`) на уровне connected screen (scope: mobile, priority: medium) [discovered-by: microtasks]
@@ -643,11 +656,12 @@
 - [ ] MyWallet top-up: backend-confirmed payment status before success modal (polling/callback contract) (scope: shared, priority: high) [discovered-by: reflect]
 - [ ] Shared external browser flow hook: вынести `Linking + AppState + timeout + cleanup` в reusable `useExternalFlowReturn` (scope: shared, priority: medium) [discovered-by: reflect]
 - [ ] MyWallet analytics: добавить события `topup_provider_open`, `topup_return_success`, `topup_return_timeout`, `topup_return_error` (scope: mobile, priority: medium) [discovered-by: reflect]
-- [x] **Reflect (2026-03-26):** Wallet context + advertisements promotions / autorenew modal UX
+- [x] **Reflect (2026-03-26):** Wallet context + advertisements promotions / autorenew modal UX *(ARCHIVED — см. `memory-bank/archive/2026-03-26T1545-wallet-context-promotions-autorenew/`)* 
   - Reflection: `memory-bank/reflection/reflection-wallet-context-promotions-autorenew-2026-03-26.md`
   - ADR: `memory-bank/decisions/adr-20260326-wallet-context-promotions-flow.md`
   - R&D: `memory-bank/creative/rnd-wallet-context-financial-state-mobile.md`
   - Cursor update proposal: `memory-bank/reflection/cursor-update-proposal-wallet-context-promotions-2026-03-26.md`
+  - Archive: `memory-bank/archive/2026-03-26T1545-wallet-context-promotions-autorenew/README.md`
 - [ ] Modal observability: ввести единый analytics contract для modal lifecycle (`open/primary/secondary/close_reason`) и подключить в connected flows (scope: mobile, priority: medium) [discovered-by: reflect]
 - [ ] Modal wrapper: добавить визуальный regression-check centered layout (snapshot/visual diff) для compact/long сценариев (scope: tests, priority: medium) [discovered-by: reflect]
 - [ ] Modal tests: вынести shared runtime mocks/polyfills (`StatusBar`, reanimated, immediate APIs) в единый helper для wrapper/fixture тестов (scope: tests, priority: low) [discovered-by: reflect]

@@ -1,7 +1,8 @@
 # Active Context
 
 **Current Session**: 2026-03-26  
-**Last Updated**: 2026-03-26 (`/reflect`: **wallet-context + promotions/autorenew** — reflection/ADR/R&D/proposal; backlog: per-listing autorenew/API, sync модалок, guard баланса, RNTL. Ранее в сессии: **CategoryFiltersMapPicker** — Яндекс + Google fallback.)  
+**Last Updated**: 2026-03-26 (`/archive`: wallet-context-promotions-autorenew → `memory-bank/archive/2026-03-26T1545-wallet-context-promotions-autorenew/`.)  
+**Previous**: 2026-03-24 (`/sync_rfc`: Crystal — активная задача **Crystal RFC B–D** в `tasks.md` (`RF-B1`…`RF-D2`), индекс `memory-bank/rfc.md` → `restyle-polaris-theme`, revision в RFC, чистка Backlog-дублей; кошелёк/карты — в `/reflect` 2026-03-26 ниже.)  
 **User**: developer-name
 
 ---
@@ -9,20 +10,20 @@
 ## Current Feature / Work Item
 
 **Feature Name**: Ready for next task intake  
-**Status**: ✅ Archive complete for searchable-list-modal follow-up; open follow-ups tracked in Backlog  
+**Status**: ✅ Archive complete (searchable-list-modal follow-up; wallet-context-promotions-autorenew); open follow-ups в Backlog  
 **Complexity Level**: Level 3  
 **Phase**: IDEA
 
 ### Current Focus (Now)
 
-- Reflect **wallet-context-promotions-autorenew** (2026-03-26):
+- Reflect **wallet-context-promotions-autorenew** (2026-03-26) + **архив**:
   - `memory-bank/reflection/reflection-wallet-context-promotions-autorenew-2026-03-26.md`
   - ADR: `memory-bank/decisions/adr-20260326-wallet-context-promotions-flow.md`
   - R&D: `memory-bank/creative/rnd-wallet-context-financial-state-mobile.md`
   - Proposal: `memory-bank/reflection/cursor-update-proposal-wallet-context-promotions-2026-03-26.md`
-  - Follow-up в `tasks.md` → Backlog (API per-listing, UI sync, PaymentMethodModal guard, тесты хука).
-- Архив завершен:
-  - `memory-bank/archive/2026-03-24T2253-searchable-list-modal-followup/`
+  - Archive: `memory-bank/archive/2026-03-26T1545-wallet-context-promotions-autorenew/README.md`
+  - Follow-up в `tasks.md` → Backlog (API per-listing, UI sync, PaymentMethodModal guard, RNTL хука).
+- Архив (ранее): `memory-bank/archive/2026-03-24T2253-searchable-list-modal-followup/`
 - Открытые продолжения вынесены в `tasks.md -> Backlog`:
   - `M7` callback-contract hardening,
   - shared keyboard viewport helper,

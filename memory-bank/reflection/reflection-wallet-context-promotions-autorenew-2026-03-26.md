@@ -52,4 +52,4 @@
 
 - Закрепить API для автопродления и продвижений; заменить моки в `useAdvertisementActions`.
 - Добавить RNTL на автопродление и выбор promotion.
-- После стабилизации — `/archive` с копией snapshot в `memory-bank/archive/`.
+- Выполнено: `/archive` — `memory-bank/archive/2026-03-26T1545-wallet-context-promotions-autorenew/`.

@@ -18,6 +18,10 @@
 - [ADR-20260326-map-picker](decisions/adr-20260326-category-filters-map-picker-yandex-google-fallback.md) — **CategoryFiltersMapPicker:** Яндекс.Карты при наличии ключа, **Google Maps (react-native-maps)** как fallback без ключа; iOS MapKit через Expo config plugin (`withYandexMaps.js`).
 - [ADR-20260326-wallet](decisions/adr-20260326-wallet-context-promotions-flow.md) — **WalletContext:** согласованные балансы/модалки; `applyTopUpPayment` / `applyPromotionPayment`; flow продвижений и автопродления на экране объявлений.
 
+### Sync RFC (2026-03-24)
+
+- **`/sync_rfc` (Crystal / Restyle + Polaris):** `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md` — микротаски Phase B–D вынесены в **`tasks.md`** как активная задача **Crystal RFC B–D** (`RF-B1`…`RF-D2`); в **`memory-bank/rfc.md`** добавлен индекс `restyle-polaris-theme`; **Backlog** — удалены дубли «RFC restyle NFR» и «волновая миграция» (покрыто `RF-C3`); опциональный Maestro — отдельный пункт Backlog. ADR без изменений: `adr-20260326-restyle-polaris-default.md`.
+
 ### Sync RFC (2026-03-23)
 
 - **`/sync_rfc`**: индекс `memory-bank/rfc.md` дополнен **всеми 15** файлами из `memory-bank/rfc/` (включая `modal-system-unification`, `universal-search-modal`, `payment-method-modal-and-smooth-toggle`, `github-issues-log-automation` и др.).
@@ -30,6 +34,10 @@
 ### Reflect (2026-03-26)
 
 - [ADR-20260326](decisions/adr-20260326-wallet-context-promotions-flow.md) — `WalletContext` для согласованных балансов/модалок; разделение `applyTopUpPayment` / `applyPromotionPayment`; flow продвижений и автопродления на экране объявлений (2026-03-26)
+
+### Archive (2026-03-26)
+
+- **wallet-context-promotions-autorenew:** `memory-bank/archive/2026-03-26T1545-wallet-context-promotions-autorenew/` — README + snapshot-копии reflection/ADR/R&D/proposal и фрагментов tasks/progress.
 
 ---
 

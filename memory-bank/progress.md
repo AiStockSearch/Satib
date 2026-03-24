@@ -1,9 +1,21 @@
+## Archive (2026-03-26, wallet-context-promotions-autorenew)
+
+- Создана папка архива со snapshot-копиями и README: `memory-bank/archive/2026-03-26T1545-wallet-context-promotions-autorenew/`.
+- В `memory-bank/tasks.md` у checkpoint reflect добавлена ссылка на archive.
+
 ## Build Update (2026-03-26, React Native Crystal — Restyle + Polaris)
 
 - Исправлен импорт **`createTheme`**: named export `import { createTheme } from '@shopify/restyle'` (default в Jest давал `(0, _restyle.default) is not a function`).
 - Проверка: `pnpm --dir satib test -- --runTestsByPath theme/AppRestyleProvider.test.tsx` ✅.
 - Документация: добавлен `memory-bank/systemPatterns.md` (раздел Theme Crystal + ссылка на ADR-20260326); в `tasks.md` закрыты M1–M8 по Crystal.
 - Коммит: `0af1d67` (в коммит не включены `satib/package.json` / `pnpm-lock.yaml` — в рабочем дереве смешаны другие зависимости; зафиксируйте `@shopify/restyle` + `@shopify/polaris-tokens` и lock отдельно при готовности).
+
+## Sync RFC (2026-03-24, Crystal / Restyle + Polaris)
+
+- Выровнено с ADR-20260326: **`memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md`** (revision history), индекс **`memory-bank/rfc.md`** → `restyle-polaris-theme`.
+- **`memory-bank/tasks.md`**: активная задача **Crystal — RFC phases B–D** с микротасками `RF-B1`…`RF-D2`; foundation M1–M8 без изменений (`[x]`).
+- **Backlog**: убраны дубли по Crystal; добавлен опциональный Maestro (RFC Open Questions).
+- Следующий шаг по процессу: при необходимости **`/microtasks`** для разбиения `RF-C3`; реализация — **`/build`**.
 
 ## Reflect / Debrief (2026-03-26, CategoryFiltersMapPicker dual maps)
 
