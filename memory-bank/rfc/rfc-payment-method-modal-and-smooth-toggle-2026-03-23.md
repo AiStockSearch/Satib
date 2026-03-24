@@ -3,7 +3,7 @@
 **Task ID**: `payment-method-modal-smooth-toggle`  
 **Phase**: RESULT (feature)  
 **Last updated**: 2026-03-23  
-**Last synced**: 2026-03-24 00:05  
+**Last synced**: 2026-03-25 00:35  
 **Status**: in-progress (iOS manual verification)
 
 ---
@@ -209,4 +209,69 @@
 - Bottom-sheet interaction hardening (tap submit vs pan gesture): ✅
 - Визуальное совпадение с референсом (`M5`): ✅
 - Финальный iOS pass (`M8`): 🟡 pending (manual QA)
+
+---
+
+## Sync Update (2026-03-24): Payment icons source-of-truth hardening
+
+### Context
+
+После декомпозиции wallet/modal слоёв проявилась runtime-регрессия Metro: `Unable to resolve module ./WalletPaymentIcon` из `satib/assets/icons/payment/index.ts`. Причина — индекс продолжал экспортировать component-files, которые были удалены после перехода на единый icon-renderer.
+
+### Implemented fix
+
+- Зафиксирован единый контракт рендера иконок: `renderPaymentMethodIcon(id)` в `satib/assets/icons/payment/paymentMethodIcons.tsx`.
+- Удалены битые экспорты из `satib/assets/icons/payment/index.ts` (несуществующие `WalletPaymentIcon`, `PaynetPaymentIcon`, `ClickPaymentIcon`, `PaymePaymentIcon`).
+- `MyWallet.connected` и `PaymentMethodModal.connected` синхронизированы на один путь получения иконок (через `renderPaymentMethodIcon`), без прямых импортов удалённых icon-компонентов.
+- Иконки, используемые в modal-domain, остаются совместимы с текущим SVG-источником (`PaymentMethodModal/svg.tsx`) и отображаются как ReactNode в контрактах modal/wallet.
+
+### Validation
+
+- `ReadLints` по затронутым файлам: без новых ошибок.
+- Поиск по репозиторию не находит оставшихся импортов удалённых payment icon components.
+
+### Follow-up
+
+- Pending остаётся manual iOS verification (`M8`) для визуального подтверждения pixel-level соответствия иконок в `PaymentMethodModal` и `MyWallet`.
+
+---
+
+## Sync Update (2026-03-25): MyWallet top-up browser return flow + loading/error UX
+
+### Context
+
+Пользовательский сценарий для `MyWallet` требовал end-to-end UX при пополнении:
+- после подтверждения оплаты открывать браузер (приоритетно Google Chrome);
+- после возврата в приложение показывать success-модалку;
+- во время выполнения блокировать изменения параметров пополнения (с сохранением scroll).
+
+### Implemented fix
+
+- В `MyWallet.connected` добавлен async flow submit:
+  - open URL в `googlechrome://...` (если доступно),
+  - fallback в `https://...`,
+  - отслеживание возврата через `AppState` (`background -> active`),
+  - on-return success: `StatusModal` (`Пополнение успешно`, `Проверьте баланс`).
+- Добавлен fail-safe path:
+  - если URL не открылся или возврат не произошел в timeout (90s), показывается `ActionModal` с `Повторить/Отмена`.
+- Добавлен loading contract для wallet UI:
+  - `isLoading` проброшен в view/организмы/молекулы;
+  - блокированы input/chips/method-select + кнопка top-up (`disabled`);
+  - добавлено визуальное затемнение контента;
+  - в footer-кнопке показывается `ActivityIndicator + "Загрузка..."`.
+
+### Validation
+
+- Lints: `ReadLints` по измененным wallet-файлам — без новых ошибок.
+- Tests:
+  - `screens/MyWallet/MyWallet.connected.test.tsx` ✅
+  - `components/Modal/PaymentMethodModal/PaymentMethodModal.integration.test.tsx` ✅
+  - `components/Modal/PaymentMethodModal/PaymentMethodModal.fixture.test.tsx` ✅
+
+### Follow-up
+
+- Pending остаётся device-level manual QA checklist (iOS/Android):
+  - Chrome deep-link availability,
+  - browser fallback,
+  - success/error modal branches after return.
 

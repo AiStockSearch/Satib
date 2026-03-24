@@ -545,6 +545,15 @@
     - `pnpm --dir satib test --runTestsByPath screens/Favorites/Favorites.integration.test.tsx core/react/contexts/SearchContext.test.tsx` ✅
 
 - [x] PaymentMethodModal: pixel-perfect visual pass by reference (`M5`) (scope: mobile, priority: medium) [discovered-by: archive]
+- [x] Payment icons runtime hotfix: убрать битые exports и унифицировать icon renderer (`renderPaymentMethodIcon`) для `PaymentMethodModal` + `MyWallet` (scope: mobile, priority: high) [discovered-by: sync_rfc]
+  - Done in:
+    - `satib/assets/icons/payment/index.ts`
+    - `satib/assets/icons/payment/paymentMethodIcons.tsx`
+    - `satib/components/Modal/PaymentMethodModal/PaymentMethodModal.connected.tsx`
+    - `satib/screens/MyWallet/MyWallet.connected.tsx`
+  - Validation:
+    - `ReadLints` по измененным файлам ✅
+    - module-resolution regression `./WalletPaymentIcon` устранена ✅
 - [ ] PaymentMethodModal: manual iOS verification + `Home.screen` cleanup (`M8`) (cleanup done, manual iOS verification pending) (scope: mobile, priority: medium) [discovered-by: archive]
   - Archive reference: `memory-bank/archive/2026-03-24T0015-payment-method-modal-followup-m5-m8/`
 - [ ] Modal interactions: добавить shared `withModalGestureHoc` adapter для единообразного подключения swipe-close (scope: mobile, priority: medium) [discovered-by: reflect]
@@ -565,6 +574,27 @@
   - Validation:
     - `pnpm --dir satib exec jest screens/Notifications/Notifications.connected.test.tsx` ✅
     - `ReadLints` по `satib/screens/Notifications/Notifications.connected.test.tsx` ✅
+- [x] MyWallet top-up modal flow test coverage: добавить connected-level тесты на открытие modal и submit payload chain (`applyTopUpPayment` + close) (scope: tests, priority: medium) [discovered-by: build]
+  - Done in:
+    - `satib/screens/MyWallet/MyWallet.connected.test.tsx`
+    - `satib/components/Organisms/WalletTopUpFooter/WalletTopUpFooter.tsx` (import cleanup)
+  - Validation:
+    - `pnpm --dir satib exec jest screens/MyWallet/MyWallet.connected.test.tsx components/Modal/PaymentMethodModal/PaymentMethodModal.integration.test.tsx components/Modal/PaymentMethodModal/PaymentMethodModal.fixture.test.tsx` ✅
+    - `ReadLints` по `MyWallet.connected.test.tsx` и `WalletTopUpFooter.tsx` ✅
+- [x] MyWallet top-up browser-return UX: переход в браузер + success/error модалки + loading lock (scope: mobile, priority: high) [discovered-by: build]
+  - Done in:
+    - `satib/screens/MyWallet/MyWallet.connected.tsx`
+    - `satib/screens/MyWallet/MyWallet.screen.tsx`
+    - `satib/screens/MyWallet/MyWallet.types.ts`
+    - `satib/components/Organisms/WalletTopUpFooter/WalletTopUpFooter.tsx`
+    - `satib/components/Organisms/WalletTopUpAmountSection/WalletTopUpAmountSection.tsx`
+    - `satib/components/Organisms/WalletTopUpMethodSection/WalletTopUpMethodSection.tsx`
+    - `satib/components/Molecules/WalletAmountChip/WalletAmountChip.tsx`
+    - `satib/components/Molecules/WalletMethodOption/WalletMethodOption.tsx`
+  - Validation:
+    - `pnpm --dir satib test -- --runTestsByPath screens/MyWallet/MyWallet.connected.test.tsx components/Modal/PaymentMethodModal/PaymentMethodModal.integration.test.tsx components/Modal/PaymentMethodModal/PaymentMethodModal.fixture.test.tsx` ✅
+    - `ReadLints` по измененным wallet-файлам ✅
+- [ ] MyWallet top-up flow: device-level QA checklist pass (Chrome deep-link/fallback/return success/error branches) (scope: mobile, priority: medium) [discovered-by: sync_rfc]
 - [ ] Modal observability: ввести единый analytics contract для modal lifecycle (`open/primary/secondary/close_reason`) и подключить в connected flows (scope: mobile, priority: medium) [discovered-by: reflect]
 - [ ] Modal wrapper: добавить визуальный regression-check centered layout (snapshot/visual diff) для compact/long сценариев (scope: tests, priority: medium) [discovered-by: reflect]
 - [ ] Modal tests: вынести shared runtime mocks/polyfills (`StatusBar`, reanimated, immediate APIs) в единый helper для wrapper/fixture тестов (scope: tests, priority: low) [discovered-by: reflect]

@@ -1129,3 +1129,27 @@ Moving into requirements gathering phase.
 - Validation:
   - `pnpm --dir satib exec jest screens/Notifications/Notifications.connected.test.tsx` ✅
   - `ReadLints` по `satib/screens/Notifications/Notifications.connected.test.tsx` ✅
+
+## Build Update (2026-03-24, mywallet top-up flow test hardening)
+
+- Выполнен targeted hardening для wallet/payment flow:
+  - добавлен `satib/screens/MyWallet/MyWallet.connected.test.tsx` с кейсами:
+    - `onPressTopUp` открывает `PaymentMethodModal`;
+    - `PaymentMethodModal.onSubmit` вызывает `applyTopUpPayment(payload)` и закрывает modal (`hide`).
+  - в `WalletTopUpFooter` убран неиспользуемый импорт `Pressable`.
+- Validation:
+  - `pnpm --dir satib exec jest screens/MyWallet/MyWallet.connected.test.tsx components/Modal/PaymentMethodModal/PaymentMethodModal.integration.test.tsx components/Modal/PaymentMethodModal/PaymentMethodModal.fixture.test.tsx` ✅
+  - `ReadLints` по `MyWallet.connected.test.tsx` и `WalletTopUpFooter.tsx` ✅
+
+## Build Update (2026-03-25, mywallet browser-return flow + loading/error UX)
+
+- Выполнен `/build` по user-scenario пополнения кошелька:
+  - `MyWallet.connected`: submit flow открывает браузер (`googlechrome://` с fallback на `https://`), отслеживает возврат через `AppState`, показывает `StatusModal` success после возврата;
+  - добавлен fail-safe: если URL не открылся/таймаут возврата (90s), показывается `ActionModal` ошибки (`Повторить/Отмена`);
+  - добавлен loading-lock contract: блокируются input/chips/method-select/top-up button, при этом scroll экрана сохраняется;
+  - `WalletTopUpFooter`: spinner + `Загрузка...` на CTA в loading-состоянии.
+- Обновлены связанные wallet view contracts:
+  - `MyWallet.types` + `MyWallet.screen` + wallet molecules/organisms для `isLoading`.
+- Validation:
+  - `pnpm --dir satib test -- --runTestsByPath screens/MyWallet/MyWallet.connected.test.tsx components/Modal/PaymentMethodModal/PaymentMethodModal.integration.test.tsx components/Modal/PaymentMethodModal/PaymentMethodModal.fixture.test.tsx` ✅
+  - `ReadLints` по измененным `MyWallet/*` и wallet component файлам ✅

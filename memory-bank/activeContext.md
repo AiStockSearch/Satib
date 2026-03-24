@@ -1,7 +1,7 @@
 # Active Context
 
-**Current Session**: 2026-03-23  
-**Last Updated**: 2026-03-23 (`/sync_rfc`: индекс `memory-bank/rfc.md` дополнен всеми RFC из `memory-bank/rfc/`; `rfc-category-filters-search-provider-2026-03-24.md` — секции UI-kit границы + Cosmos; `activeContext.md` синхронизирован)  
+**Current Session**: 2026-03-24  
+**Last Updated**: 2026-03-25 (`/sync_rfc`: синхронизирован `rfc-payment-method-modal-and-smooth-toggle` с browser-return UX для `MyWallet` + loading/error модалки; `tasks.md`/`progress.md`/`activeContext.md` обновлены)  
 **User**: developer-name
 
 ---
@@ -22,6 +22,15 @@
   - shared keyboard viewport helper,
   - device-level smoke checklist для searchable modal.
 - Контекст готов к запуску новой задачи через `/van`.
+- Hotfix sync (2026-03-24): устранена runtime-regression `Unable to resolve module ./WalletPaymentIcon` после консолидации payment icons:
+  - единый source-of-truth для рендера: `satib/assets/icons/payment/paymentMethodIcons.tsx` (`renderPaymentMethodIcon`);
+  - удалены битые component exports из `satib/assets/icons/payment/index.ts`;
+  - `PaymentMethodModal.connected` и `MyWallet.connected` выровнены на единый icon renderer.
+- Build + sync (2026-03-25): реализован flow пополнения `MyWallet`:
+  - submit -> open browser (Chrome приоритет, web fallback);
+  - возврат в app -> success `StatusModal`;
+  - fail/timeout -> `ActionModal` retry/cancel;
+  - loading lock на интерактивных элементах (input/chips/method/button) с сохраненным scroll.
 - Новый RFC синхронизирован для search/filter направления:
   - `memory-bank/rfc/rfc-category-filters-search-provider-2026-03-24.md`
   - Фокус: разделение `SearchProvider` и `FamousProvider`, prefill `CategoryFilters`, map source modal (`list|geolocation|yandex|webview`).
