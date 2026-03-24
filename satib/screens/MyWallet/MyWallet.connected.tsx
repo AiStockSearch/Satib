@@ -1,5 +1,4 @@
-import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AppState, Linking } from 'react-native';
+import React, { memo, useCallback, useMemo, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
@@ -10,6 +9,7 @@ import { PaymentMethodModal } from '@/components/Modal/PaymentMethodModal';
 import { StatusModal } from '@/components/Modal/StatusModal';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
 import type { PaymentMethodItem, PaymentMethodSubmitPayload } from '@/components/Modal';
+import { useExternalBrowserFlow } from '@/hooks/useExternalBrowserFlow';
 
 import { MyWalletView } from './MyWallet.screen';
 import type { MyWalletViewProps, WalletTopUpMethod } from './MyWallet.types';
@@ -33,9 +33,6 @@ export const MyWalletScreen = memo(function MyWalletScreen() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccessModalVisible, setIsSuccessModalVisible] = useState(false);
   const [isErrorModalVisible, setIsErrorModalVisible] = useState(false);
-  const waitingBrowserReturnRef = useRef(false);
-  const appStateRef = useRef(AppState.currentState);
-  const returnTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const {
     walletBalance,
     bonusBalance,
@@ -45,32 +42,18 @@ export const MyWalletScreen = memo(function MyWalletScreen() {
     actions: { setTopUpAmountFromInput, setTopUpAmount, setSelectedMethodId, applyTopUpPayment },
   } = useWallet();
   const { visible: paymentModalVisible, show: showPaymentModal, hide: hidePaymentModal } = useModalVisible();
-
-  useEffect(() => {
-    const subscription = AppState.addEventListener('change', (nextState) => {
-      const wasBackground = appStateRef.current.match(/inactive|background/);
-      appStateRef.current = nextState;
-
-      if (!waitingBrowserReturnRef.current) return;
-      if (!wasBackground || nextState !== 'active') return;
-
-      if (returnTimeoutRef.current) {
-        clearTimeout(returnTimeoutRef.current);
-        returnTimeoutRef.current = null;
-      }
-      waitingBrowserReturnRef.current = false;
-      setIsSubmitting(false);
-      setIsSuccessModalVisible(true);
-    });
-
-    return () => {
-      if (returnTimeoutRef.current) {
-        clearTimeout(returnTimeoutRef.current);
-        returnTimeoutRef.current = null;
-      }
-      subscription.remove();
-    };
+  const handleBrowserReturn = useCallback(() => {
+    setIsSubmitting(false);
+    setIsSuccessModalVisible(true);
   }, []);
+  const handleBrowserFailure = useCallback(() => {
+    setIsSubmitting(false);
+    setIsErrorModalVisible(true);
+  }, []);
+  const { startWaiting, failFlow, openExternalUrls } = useExternalBrowserFlow({
+    onReturn: handleBrowserReturn,
+    onFailure: handleBrowserFailure,
+  });
 
   const onPressBack = useCallback(() => {
     if (navigation.canGoBack()) {
@@ -110,44 +93,15 @@ export const MyWalletScreen = memo(function MyWalletScreen() {
       setIsSubmitting(true);
       applyTopUpPayment(payload);
       hidePaymentModal();
-      waitingBrowserReturnRef.current = true;
-      if (returnTimeoutRef.current) {
-        clearTimeout(returnTimeoutRef.current);
-      }
-      returnTimeoutRef.current = setTimeout(() => {
-        if (!waitingBrowserReturnRef.current) return;
-        waitingBrowserReturnRef.current = false;
-        setIsSubmitting(false);
-        setIsErrorModalVisible(true);
-      }, 90_000);
+      startWaiting();
 
       const paymentUrl = `https://payments.google.com/?method=${payload.methodId ?? 'unknown'}&amount=${payload.payAmount}`;
       const chromeUrl = `googlechrome://payments.google.com/?method=${payload.methodId ?? 'unknown'}&amount=${payload.payAmount}`;
-      try {
-        const chromeSupported = await Linking.canOpenURL(chromeUrl);
-        if (chromeSupported) {
-          await Linking.openURL(chromeUrl);
-          return;
-        }
-
-        const supported = await Linking.canOpenURL(paymentUrl);
-        if (supported) {
-          await Linking.openURL(paymentUrl);
-          return;
-        }
-      } catch {
-        // Browser open failure handled below via error modal.
-      }
-
-      if (returnTimeoutRef.current) {
-        clearTimeout(returnTimeoutRef.current);
-        returnTimeoutRef.current = null;
-      }
-      waitingBrowserReturnRef.current = false;
-      setIsSubmitting(false);
-      setIsErrorModalVisible(true);
+      const opened = await openExternalUrls([chromeUrl, paymentUrl]);
+      if (opened) return;
+      failFlow();
     },
-    [applyTopUpPayment, hidePaymentModal, isSubmitting]
+    [applyTopUpPayment, failFlow, hidePaymentModal, isSubmitting, openExternalUrls, startWaiting]
   );
 
   const amountText = useMemo(() => formatAmount(topUpAmount), [topUpAmount]);

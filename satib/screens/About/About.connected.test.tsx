@@ -44,8 +44,9 @@ describe('About.connected', () => {
     expect(mockNavigate).toHaveBeenNthCalledWith(2, 'Contacts');
   });
 
-  it('opens platform links for contact rows', () => {
-    const openURLSpy = jest.spyOn(Linking, 'openURL').mockResolvedValueOnce(true as never);
+  it('opens platform links for contact rows', async () => {
+    jest.spyOn(Linking, 'canOpenURL').mockResolvedValue(true);
+    const openURLSpy = jest.spyOn(Linking, 'openURL').mockResolvedValue(true as never);
 
     render(
       <LinguiProvider>
@@ -56,6 +57,7 @@ describe('About.connected', () => {
     capturedProps.onPressContactRow('phone');
     capturedProps.onPressContactRow('email');
     capturedProps.onPressContactRow('address');
+    await Promise.resolve();
 
     expect(openURLSpy).toHaveBeenCalledWith(expect.stringMatching(/^tel:/));
     expect(openURLSpy).toHaveBeenCalledWith(expect.stringMatching(/^mailto:/));

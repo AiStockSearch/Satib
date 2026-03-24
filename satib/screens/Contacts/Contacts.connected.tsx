@@ -5,6 +5,7 @@ import { t } from '@lingui/macro';
 import { Linking } from 'react-native';
 
 import type { AppStackParamList } from '@/navigation/types';
+import { useExternalBrowserFlow } from '@/hooks/useExternalBrowserFlow';
 
 import { ContactsView } from './Contacts.screen';
 import type { ContactsHandlers, ContactsViewModel } from './Contacts.types';
@@ -13,6 +14,10 @@ type Props = NativeStackScreenProps<AppStackParamList, 'Contacts'>;
 
 export function ContactsScreen({ navigation }: Props) {
   const { i18n } = useLingui();
+  const { openExternalUrls } = useExternalBrowserFlow({
+    onReturn: () => undefined,
+    onFailure: () => undefined,
+  });
 
   const onPressBack = useCallback<ContactsHandlers['onPressBack']>(() => {
     if (navigation.canGoBack()) {
@@ -66,20 +71,20 @@ export function ContactsScreen({ navigation }: Props) {
         case 'address':
           if (address) {
             const encoded = encodeURIComponent(address.replace(/\s+/g, ' ').trim());
-            Linking.openURL(`https://www.google.com/maps/place/${encoded}`);
+            void openExternalUrls([`https://www.google.com/maps/place/${encoded}`]);
           }
           break;
       }
     },
-    [vm.contacts.items]
+    [openExternalUrls, vm.contacts.items]
   );
 
   const onPressContactCta = useCallback<ContactsHandlers['onPressContactCta']>(() => {
     const telegramUrl = process.env.EXPO_PUBLIC_SATIB_TELEGRAM_URL as string | undefined;
     if (!telegramUrl) return;
 
-    void Linking.openURL(telegramUrl).catch(() => undefined);
-  }, []);
+    void openExternalUrls([telegramUrl]);
+  }, [openExternalUrls]);
 
   return (
     <ContactsView

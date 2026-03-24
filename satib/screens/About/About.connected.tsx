@@ -4,6 +4,7 @@ import { useLingui } from '@lingui/react';
 import { t } from '@lingui/macro';
 
 import type { AppStackParamList } from '@/navigation/types';
+import { useExternalBrowserFlow } from '@/hooks/useExternalBrowserFlow';
 
 import { AboutView } from './About.screen';
 import type { AboutViewModel } from './About.types';
@@ -13,6 +14,10 @@ type Props = NativeStackScreenProps<AppStackParamList, 'About'>;
 
 export function AboutScreen({ navigation }: Props) {
   const { i18n } = useLingui();
+  const { openExternalUrls } = useExternalBrowserFlow({
+    onReturn: () => undefined,
+    onFailure: () => undefined,
+  });
 
   const onPressAboutCta = useCallback(() => {
     navigation.navigate('Details', {
@@ -143,7 +148,14 @@ export function AboutScreen({ navigation }: Props) {
         Linking.openURL(`mailto:${vm.contacts.items.find((item) => item.type === 'email')?.value}`);
         break;
       case 'address':
-        Linking.openURL(`https://www.google.com/maps/place/${vm.contacts.items.find((item) => item.type === 'address')?.value}`);
+        const address = vm.contacts.items.find((item) => item.type === 'address')?.value;
+        const encodedAddress = address
+          ? encodeURIComponent(address.replace(/\s+/g, ' ').trim())
+          : undefined;
+        if (!encodedAddress) break;
+        void openExternalUrls([
+          `https://www.google.com/maps/place/${encodedAddress}`,
+        ]);
         break;
     }
   }
