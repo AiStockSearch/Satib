@@ -54,6 +54,63 @@ export type CategoryFiltersInitialValues = {
   mapAddress: string;
 };
 
+function arraysEqualSorted(a: string[], b: string[]): boolean {
+  if (a.length !== b.length) return false;
+  const sa = [...a].sort();
+  const sb = [...b].sort();
+  return sa.every((v, i) => v === sb[i]);
+}
+
+function mapPointEqual(
+  a: SearchFilterPayload['mapPoint'],
+  b: SearchFilterPayload['mapPoint']
+): boolean {
+  if (a == null && b == null) return true;
+  if (a == null || b == null) return false;
+  return a.lat === b.lat && a.lng === b.lng && a.address === b.address;
+}
+
+/**
+ * Сколько «измерений» фильтра отличаются от baseline (как в CategoryFilters до применения).
+ * Используется для бейджа на кнопке «Фильтры».
+ */
+export function countActiveFilterDimensions(
+  applied: SearchFilterPayload,
+  baseline: SearchFilterPayload
+): number {
+  let n = 0;
+  if (applied.category !== baseline.category) n += 1;
+  if (applied.location !== baseline.location) n += 1;
+  if (applied.price.min !== baseline.price.min || applied.price.max !== baseline.price.max) {
+    n += 1;
+  }
+  if (applied.condition !== baseline.condition) n += 1;
+  if (!arraysEqualSorted(applied.diagonal, baseline.diagonal)) n += 1;
+  if (!arraysEqualSorted(applied.processorManufacturers, baseline.processorManufacturers)) n += 1;
+  if (!arraysEqualSorted(applied.processorModels, baseline.processorModels)) n += 1;
+  if (applied.rating.from !== baseline.rating.from || applied.rating.to !== baseline.rating.to) {
+    n += 1;
+  }
+  if (applied.exchangeEnabled !== baseline.exchangeEnabled) n += 1;
+  if (applied.mapSource !== baseline.mapSource || !mapPointEqual(applied.mapPoint, baseline.mapPoint)) {
+    n += 1;
+  }
+  return n;
+}
+
+/** Последний сохранённый объект запроса с полем `filters` (как после CategoryFilters → apply). */
+export function getLastSearchFilterPayload(queries: FamousSearchQuery[]): SearchFilterPayload | null {
+  for (let i = queries.length - 1; i >= 0; i -= 1) {
+    const q = queries[i];
+    if (typeof q !== 'object' || q === null) continue;
+    const raw = (q as { filters?: unknown }).filters;
+    if (raw && typeof raw === 'object') {
+      return raw as SearchFilterPayload;
+    }
+  }
+  return null;
+}
+
 function toNumber(value: unknown, fallback: number): number {
   const next = typeof value === 'number' ? value : Number(value);
   return Number.isFinite(next) ? next : fallback;

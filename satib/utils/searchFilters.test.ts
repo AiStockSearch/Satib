@@ -1,10 +1,48 @@
 import {
+  countActiveFilterDimensions,
+  getLastSearchFilterPayload,
   getInitialValuesFromSearchQueries,
   normalizeDiagonals,
   normalizeFilterPayload,
 } from '@/utils/searchFilters';
 
+const basePayload = {
+  category: 'Моноблоки',
+  location: 'Ташкент',
+  price: { min: null as number | null, max: null as number | null },
+  condition: 'any' as const,
+  diagonal: ['21.5"'],
+  processorManufacturers: ['cyrix'],
+  processorModels: [] as string[],
+  rating: { from: 0, to: 10 },
+  exchangeEnabled: false,
+  mapSource: 'list' as const,
+  mapPoint: null,
+};
+
 describe('searchFilters', () => {
+  it('getLastSearchFilterPayload returns last object with filters', () => {
+    expect(getLastSearchFilterPayload([])).toBeNull();
+    expect(getLastSearchFilterPayload(['x'])).toBeNull();
+    expect(
+      getLastSearchFilterPayload([
+        { query: 'a', filters: { ...basePayload, condition: 'new' } },
+      ])?.condition
+    ).toBe('new');
+  });
+
+  it('countActiveFilterDimensions is zero when identical to baseline', () => {
+    expect(countActiveFilterDimensions(basePayload, basePayload)).toBe(0);
+  });
+
+  it('countActiveFilterDimensions counts differing groups', () => {
+    const changed = {
+      ...basePayload,
+      price: { min: 100, max: null },
+      condition: 'used' as const,
+    };
+    expect(countActiveFilterDimensions(changed, basePayload)).toBe(2);
+  });
   it('normalizeDiagonals accepts legacy string or array', () => {
     expect(normalizeDiagonals('21.5"')).toEqual(['21.5"']);
     expect(normalizeDiagonals(['24"', '27"'])).toEqual(['24"', '27"']);

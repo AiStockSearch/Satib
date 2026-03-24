@@ -8,12 +8,12 @@ import {
   PROCESSOR_MODEL_OPTIONS,
 } from '@/screens/CategoryFilters/CategoryFilters.constants';
 import type { FilterSectionItemId } from '@/screens/CategoryFilters/CategoryFilters.sections';
-import { FilterSelectField } from '@/screens/CategoryFilters/components/Molecules/FilterSelectField/FilterSelectField';
-import { NumericRangeInputs } from '@/screens/CategoryFilters/components/Molecules/NumericRangeInputs/NumericRangeInputs';
-import { ConditionSegmentedControl } from '@/screens/CategoryFilters/components/Molecules/ConditionSegmentedControl/ConditionSegmentedControl';
-import { FilterAccordionBlock } from '@/screens/CategoryFilters/components/Organisms/FilterAccordionBlock';
-import { PriceFilterBlock } from '@/screens/CategoryFilters/components/Organisms/PriceFilterBlock/PriceFilterBlock';
-import { ProcessorAccordionBlock } from '@/screens/CategoryFilters/components/Organisms/ProcessorAccordionBlock/ProcessorAccordionBlock';
+import { FilterSelectField } from '@/components/Molecules/FilterSelectField/FilterSelectField';
+import { NumericRangeInputs } from '@/components/Molecules/NumericRangeInputs/NumericRangeInputs';
+import { ConditionSegmentedControl } from '@/components/Molecules/ConditionSegmentedControl/ConditionSegmentedControl';
+import { FilterAccordionBlock } from '@/components/Organisms/FilterAccordionBlock';
+import { PriceFilterBlock } from '@/components/Organisms/PriceFilterBlock/PriceFilterBlock';
+import { ProcessorAccordionBlock } from '@/components/Organisms/ProcessorAccordionBlock/ProcessorAccordionBlock';
 import type { CategoryFiltersViewProps } from '@/screens/CategoryFilters/CategoryFilters.types';
 import { s } from '@/utils/scale';
 

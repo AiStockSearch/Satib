@@ -1,5 +1,5 @@
 import React, { memo, useMemo, useState } from 'react';
-import { Modal, Pressable, SectionList, StyleSheet, View } from 'react-native';
+import { Pressable, SectionList, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SymbolView } from 'expo-symbols';
 import { vs } from 'react-native-size-matters';
@@ -7,6 +7,7 @@ import { vs } from 'react-native-size-matters';
 import { HomeAccordionBlock } from '@/components/Organisms/HomeAccordionBlock';
 import { HomeRecommendationsGrid } from '@/components/Organisms/HomeRecommendationsGrid';
 import { HomeSubcategoriesHorizontalGridCarousel } from '@/components/Organisms/HomeSubcategoriesHorizontalGridCarousel';
+import { SortingModal } from '@/components/Modal/SortingModal';
 import { Typography } from '@/components/Typography';
 import { View as ThemedView } from '@/components/Themed';
 import type { HomeCategory, HomeSectionItem } from '@/screens/Home/Home.types';
@@ -19,6 +20,7 @@ import type { RealEstateCategoryViewModel } from './RealEstateCategory.types';
 const HEADER_CHROME_BG = '#F0F2F5';
 const HEADER_CHROME_FG = 'rgba(0,0,0,0.45)';
 const FILTER_BTN_BG = '#3A3A3C';
+const TOOLBAR_BTN_HEIGHT = s(38);
 
 type RealEstateBlockKind = 'subcategories' | 'sortFilter' | 'accordion' | 'recommendations';
 
@@ -38,6 +40,7 @@ export type RealEstateCategoryViewProps = {
   onPressFilters: () => void;
   onPressSubcategory: (category: HomeCategory) => void;
   onPressItem: (item: HomeSectionItem) => void;
+  onSelectSort?: (sortId: string) => void;
 };
 
 function RealEstateSortFilterToolbar({
@@ -63,7 +66,7 @@ function RealEstateSortFilterToolbar({
       >
         <SymbolView
           name={{ ios: 'arrow.up.arrow.down', android: 'swap_vert', web: 'swap_vert' }}
-          size={s(18)}
+          size={s(16)}
           tintColor='rgba(0,0,0,0.55)'
         />
         <Typography variant='t' weight='medium' style={toolbarStyles.sortLabel}>
@@ -78,7 +81,7 @@ function RealEstateSortFilterToolbar({
       >
         <SymbolView
           name={{ ios: 'slider.horizontal.3', android: 'tune', web: 'tune' }}
-          size={s(18)}
+          size={s(16)}
           tintColor='#fff'
         />
         <Typography variant='t' weight='semibold' style={toolbarStyles.filterLabel}>
@@ -96,47 +99,6 @@ function RealEstateSortFilterToolbar({
   );
 }
 
-function RealEstateSimpleModal({
-  visible,
-  title,
-  closeLabel,
-  onRequestClose,
-  testID,
-}: {
-  visible: boolean;
-  title: string;
-  closeLabel: string;
-  onRequestClose: () => void;
-  testID: string;
-}) {
-  return (
-    <Modal visible={visible} transparent animationType='fade' onRequestClose={onRequestClose}>
-      <Pressable
-        accessibilityRole='button'
-        style={modalStyles.backdrop}
-        onPress={onRequestClose}
-        testID={`${testID}-backdrop`}
-      >
-        <Pressable style={modalStyles.sheet} onPress={(e) => e.stopPropagation()} testID={testID}>
-          <Typography variant='h1' weight='semibold' style={modalStyles.modalTitle}>
-            {title}
-          </Typography>
-          <Pressable
-            accessibilityRole='button'
-            testID={`${testID}-close`}
-            onPress={onRequestClose}
-            style={modalStyles.closeBtn}
-          >
-            <Typography variant='t' weight='semibold' style={modalStyles.closeLabel}>
-              {closeLabel}
-            </Typography>
-          </Pressable>
-        </Pressable>
-      </Pressable>
-    </Modal>
-  );
-}
-
 export const RealEstateCategoryView = memo(function RealEstateCategoryView({
   vm,
   searchQuery,
@@ -148,6 +110,7 @@ export const RealEstateCategoryView = memo(function RealEstateCategoryView({
   onPressFilters,
   onPressSubcategory,
   onPressItem,
+  onSelectSort,
 }: RealEstateCategoryViewProps) {
   const insets = useSafeAreaInsets();
   const [sortModalVisible, setSortModalVisible] = useState(false);
@@ -192,12 +155,15 @@ export const RealEstateCategoryView = memo(function RealEstateCategoryView({
         rightActions={rightActions}
       />
 
-      <RealEstateSimpleModal
+      <SortingModal
         visible={sortModalVisible}
         title={vm.sortModalTitle}
         closeLabel={vm.closeModalLabel}
-        onRequestClose={() => setSortModalVisible(false)}
-        testID='real-estate-category-sort-modal'
+        onClose={() => setSortModalVisible(false)}
+        onSelect={(id) => {
+          setSortModalVisible(false);
+          onSelectSort?.(id);
+        }}
       />
       <SectionList
         testID='real-estate-category-section-list'
@@ -275,67 +241,57 @@ const toolbarStyles = StyleSheet.create({
     paddingHorizontal: s(16),
     marginTop: s(4),
     marginBottom: s(8),
+    gap: s(10),
   },
   sortBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: s(8),
-    paddingVertical: s(8),
+    justifyContent: 'center',
+    gap: s(6),
+    flex: 1,
+    height: TOOLBAR_BTN_HEIGHT,
+    paddingHorizontal: s(12),
+    borderRadius: s(12),
+    backgroundColor: 'rgba(0,0,0,0.06)',
   },
   sortLabel: {
     color: 'rgba(0,0,0,0.85)',
+    fontSize: s(14),
+    fontWeight: '500',
+    lineHeight: s(16),
   },
   filterBtn: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: s(8),
+    justifyContent: 'center',
+    gap: s(6),
+    height: TOOLBAR_BTN_HEIGHT,
+    paddingHorizontal: s(12),
     backgroundColor: FILTER_BTN_BG,
-    paddingHorizontal: s(16),
-    paddingVertical: s(10),
     borderRadius: s(12),
     position: 'relative',
   },
   filterLabel: {
     color: '#fff',
+    fontSize: s(14),
+    fontWeight: '600',
+    lineHeight: s(16),
   },
   filterBadge: {
     position: 'absolute',
-    top: -6,
+    top: -5,
     right: -4,
-    minWidth: s(20),
-    height: 20,
+    minWidth: s(18),
+    height: s(18),
     borderRadius: s(999),
     backgroundColor: '#FF3B30',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: s(5),
+    paddingHorizontal: s(4),
   },
   filterBadgeText: {
     color: '#fff',
-    fontSize: s(11),
-  },
-});
-
-const modalStyles = StyleSheet.create({
-  backdrop: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.45)',
-    justifyContent: 'center',
-    paddingHorizontal: s(24),
-  },
-  sheet: {
-    backgroundColor: '#fff',
-    borderRadius: s(16),
-    padding: s(20),
-  },
-  modalTitle: {
-    marginBottom: s(16),
-  },
-  closeBtn: {
-    alignSelf: 'flex-start',
-    paddingVertical: s(8),
-  },
-  closeLabel: {
-    color: 'rgba(0,0,0,0.85)',
+    fontSize: s(10),
   },
 });

@@ -4,7 +4,7 @@ import {
   parsePrice,
   percentToValue,
   valueToPercent,
-} from '@/screens/CategoryFilters/components/Organisms/PriceFilterBlock/priceSliderMath';
+} from '@/components/Organisms/PriceFilterBlock/priceSliderMath';
 
 describe('priceSliderMath', () => {
   it('clamps number in range', () => {

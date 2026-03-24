@@ -1,4 +1,8 @@
+import type { I18n } from '@lingui/core';
+
 import type { SearchFilterPayload } from '@/utils/searchFilters';
+import { buildCategoryFiltersVm } from '@/screens/CategoryFilters/utils/categoryFiltersVm';
+import { DIAGONAL_OPTIONS } from '@/screens/CategoryFilters/CategoryFilters.constants';
 
 type Option = { id: string; label: string };
 
@@ -36,6 +40,28 @@ export type ApplyPayloadInput = {
   mapLng: string;
   mapAddress: string;
 };
+
+/** Baseline совпадает с дефолтами CategoryFilters (пустой список savedQueries). */
+export function buildDefaultCategoryFiltersPayload(i18n: I18n): SearchFilterPayload {
+  const vm = buildCategoryFiltersVm(i18n);
+  return buildCategoryFiltersApplyPayload({
+    selectedCategory: vm.selectedCategory,
+    selectedLocation: vm.selectedLocation,
+    minPrice: '',
+    maxPrice: '',
+    condition: 'any',
+    selectedDiagonals: DIAGONAL_OPTIONS[0] ? [DIAGONAL_OPTIONS[0]] : [],
+    selectedManufacturers: ['cyrix'],
+    selectedModels: [],
+    ratingFrom: '0',
+    ratingTo: '10',
+    exchangeEnabled: false,
+    mapSource: 'list',
+    mapLat: '',
+    mapLng: '',
+    mapAddress: '',
+  });
+}
 
 export function buildCategoryFiltersApplyPayload(input: ApplyPayloadInput): SearchFilterPayload {
   return {

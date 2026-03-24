@@ -77,12 +77,12 @@ const HomeRouteStack = () => {
       <HomeStack.Screen
         name={APP_ROUTER.CategoryFilters}
         component={CategoryFiltersScreen}
-        options={{ ...options, presentation: 'modal' }}
+        options={{ ...options }}
       />
       <HomeStack.Screen
         name={APP_ROUTER.CategoryFiltersMapPicker}
         component={CategoryFiltersMapPickerScreen}
-        options={{ ...options, presentation: 'modal' }}
+        options={{ ...options }}
       />
     </HomeStack.Navigator>
   );

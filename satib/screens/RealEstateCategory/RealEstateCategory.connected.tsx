@@ -3,18 +3,32 @@ import React, { useCallback, useMemo, useState } from 'react';
 import { useLingui } from '@lingui/react';
 import { t } from '@lingui/macro';
 
+import { useSearch } from '@/core/react/contexts/SearchContext';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import type { AppStackParamList } from '@/navigation/types';
 import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
 
 import { RealEstateCategoryView } from './RealEstateCategory.screen';
 import type { HomeCategory, HomeSectionItem } from '@/screens/Home/Home.types';
+import { buildDefaultCategoryFiltersPayload } from '@/screens/CategoryFilters/utils/categoryFiltersViewUtils';
+import {
+  countActiveFilterDimensions,
+  getLastSearchFilterPayload,
+} from '@/utils/searchFilters';
 
 type Props = NativeStackScreenProps<AppStackParamList, 'RealEstateCategory'>;
 
 export function RealEstateCategoryScreen({ navigation }: Props) {
   const { i18n } = useLingui();
+  const { searchQueries } = useSearch();
   const [searchQuery, setSearchQuery] = useState('');
+  const baselineFilters = useMemo(() => buildDefaultCategoryFiltersPayload(i18n), [i18n]);
+
+  const activeFiltersCount = useMemo(() => {
+    const applied = getLastSearchFilterPayload(searchQueries);
+    if (!applied) return 0;
+    return countActiveFilterDimensions(applied, baselineFilters);
+  }, [searchQueries, baselineFilters]);
 
   const vm = useMemo(() => {
     const img = require('@/assets/images/values/image.png');
@@ -110,11 +124,11 @@ export function RealEstateCategoryScreen({ navigation }: Props) {
       recommendationsItems,
       sortLabel: i18n._(t`Сортировать`),
       filtersLabel: i18n._(t`Фильтры`),
-      activeFiltersCount: 3,
+      activeFiltersCount,
       sortModalTitle: i18n._(t`Сортировка`),
       closeModalLabel: i18n._(t`Закрыть`),
     };
-  }, [i18n]);
+  }, [activeFiltersCount, i18n]);
 
   const onPressItem = useCallback(
     (item: HomeSectionItem) => {
@@ -147,6 +161,8 @@ export function RealEstateCategoryScreen({ navigation }: Props) {
     [i18n, navigation]
   );
 
+  const onSelectSort = useCallback((_sortId: string) => undefined, []);
+
   return (
     <RealEstateCategoryView
       vm={vm}
@@ -159,6 +175,7 @@ export function RealEstateCategoryScreen({ navigation }: Props) {
       onPressFilters={() => navigation.navigate(APP_ROUTER.CategoryFilters)}
       onPressSubcategory={onPressSubcategory}
       onPressItem={onPressItem}
+      onSelectSort={onSelectSort}
     />
   );
 }

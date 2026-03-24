@@ -1,8 +1,8 @@
 import React, { memo, useMemo, useRef, useState } from 'react';
 import { PanResponder, StyleSheet, View } from 'react-native';
 import { Typography } from '@/components/Typography';
-import { NumericRangeInputs } from '@/screens/CategoryFilters/components/Molecules/NumericRangeInputs/NumericRangeInputs';
-import { PriceRangeSlider } from '@/screens/CategoryFilters/components/Molecules/PriceRangeSlider/PriceRangeSlider';
+import { NumericRangeInputs } from '@/components/Molecules/NumericRangeInputs/NumericRangeInputs';
+import { PriceRangeSlider } from '@/components/Molecules/PriceRangeSlider/PriceRangeSlider';
 import { s } from '@/utils/scale';
 import {
   PRICE_MAX_LIMIT,
