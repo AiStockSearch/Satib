@@ -15,6 +15,8 @@ import { SearchProvider } from '@/core/react/contexts/SearchContext';
 import { WalletProvider } from '@/core/react/contexts/WalletContext';
 import { Toasts } from '@backpackapp-io/react-native-toast';
 
+import { AppRestyleProvider } from '@/theme';
+
 function AppAuthRuntime({ eventBus }: { eventBus: EventBus }): null {
   const { signOut } = useAuth();
 
@@ -43,9 +45,12 @@ function AppAuthRuntime({ eventBus }: { eventBus: EventBus }): null {
 export const AppWrapper = ({
   children,
   disableCoreProvider = false,
+  /** Зафиксировать светлую/тёмную Restyle-тему (Cosmos, тесты). */
+  restyleScheme,
 }: {
   children: React.ReactNode;
   disableCoreProvider?: boolean;
+  restyleScheme?: 'light' | 'dark';
 }) => {
   const eventBus = useMemo(() => new EventBus(), []);
 
@@ -56,30 +61,32 @@ export const AppWrapper = ({
   return (
     <GestureHandlerRootView style={styles.gestureRoot}>
       <SafeAreaProvider>
-        <AuthProvider>
-          <LanguageProvider>
-            <LinguiProvider>
-              {disableCoreProvider ? (
-                <>
-                  {children}
-                  <Toasts extraInsets={{ bottom: 4 }} />
-                </>
-              ) : (
-                <AppCoreProvider eventBus={eventBus}>
-                  <AppAuthRuntime eventBus={eventBus} />
-                  <WalletProvider>
-                    <SearchProvider>
-                      <FamousProvider>
-                        {children}
-                        <Toasts extraInsets={{ bottom: 4 }} />
-                      </FamousProvider>
-                    </SearchProvider>
-                  </WalletProvider>
-                </AppCoreProvider>
-              )}
-            </LinguiProvider>
-          </LanguageProvider>
-        </AuthProvider>
+        <AppRestyleProvider forcedScheme={restyleScheme}>
+          <AuthProvider>
+            <LanguageProvider>
+              <LinguiProvider>
+                {disableCoreProvider ? (
+                  <>
+                    {children}
+                    <Toasts extraInsets={{ bottom: 4 }} />
+                  </>
+                ) : (
+                  <AppCoreProvider eventBus={eventBus}>
+                    <AppAuthRuntime eventBus={eventBus} />
+                    <WalletProvider>
+                      <SearchProvider>
+                        <FamousProvider>
+                          {children}
+                          <Toasts extraInsets={{ bottom: 4 }} />
+                        </FamousProvider>
+                      </SearchProvider>
+                    </WalletProvider>
+                  </AppCoreProvider>
+                )}
+              </LinguiProvider>
+            </LanguageProvider>
+          </AuthProvider>
+        </AppRestyleProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );

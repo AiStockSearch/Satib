@@ -1,3 +1,9 @@
+## Build Update (2026-03-26, React Native Crystal — Restyle + Polaris)
+
+- Исправлен импорт **`createTheme`**: named export `import { createTheme } from '@shopify/restyle'` (default в Jest давал `(0, _restyle.default) is not a function`).
+- Проверка: `pnpm --dir satib test -- --runTestsByPath theme/AppRestyleProvider.test.tsx` ✅.
+- Документация: добавлен `memory-bank/systemPatterns.md` (раздел Theme Crystal + ссылка на ADR-20260326); в `tasks.md` закрыты M1–M8 по Crystal.
+
 ## Reflect / Debrief (2026-03-26, CategoryFiltersMapPicker dual maps)
 
 - Зафиксирована рефлексия по интеграции карт на экране выбора точки:

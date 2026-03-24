@@ -1,29 +1,29 @@
 # Tasks & Backlog
 
 **Status**: 🟡 In Progress  
-**Updated**: 2026-03-26 (`/reflect`: map picker Yandex + Google fallback)
+**Updated**: 2026-03-26 (`/build`: Crystal Restyle + Polaris M1–M8)
 
 ---
 
 ## Active Tasks (This Sprint)
 
-- [ ] **Mobile: «React Native Crystal» — Restyle + Polaris tokens** [discovered-by: product 2026-03-26, /microtasks]
+- [x] **Mobile: «React Native Crystal» — Restyle + Polaris tokens** [discovered-by: product 2026-03-26, /microtasks] — `/build` 2026-03-26: foundation + smoke test; импорт `createTheme` как named export для Jest
   - ADR: `memory-bank/decisions/adr-20260326-restyle-polaris-default.md`
   - R&D (история): `memory-bank/creative/rnd-mobile-unified-design-tokens.md`
   - Гайд: [Shopify Restyle — Shopify Design System](https://shopify.github.io/restyle/guides/shopify-design-system)
-  - RFC: *отсутствует* — план ниже синхронизирован с ADR Implementation Notes; после старта `/build` рекомендуется `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md` + `/sync_rfc`
+  - RFC: *отсутствует* — план синхронизирован с ADR; при расширении миграции рекомендуется `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md` + `/sync_rfc`
   - ### Microtasks
   - Phase 1 — foundation
-  - [ ] M1. Добавить зависимости `@shopify/restyle` и `@shopify/polaris-tokens` в `satib` (scope: mobile, depends on: none, DoD: `pnpm install` без критичных peer warnings, lockfile обновлён)
-  - [ ] M2. Создать `satib/theme/restyleTheme.ts`: `createTheme`, маппинг Polaris tokens в `colors` / `spacing` по образцу гайда, `export type AppRestyleTheme` (scope: mobile, depends on: M1, DoD: модуль компилируется, тип темы экспортируется)
-  - [ ] M3. Подключить Restyle `ThemeProvider` в `satib/wrapper/AppWrapper.tsx` (внутри существующего дерева провайдеров), передать `theme` (scope: mobile, depends on: M2, DoD: cold start без runtime error, текущие экраны без регрессии навигации)
+  - [x] M1. Добавить зависимости `@shopify/restyle` и `@shopify/polaris-tokens` в `satib` (scope: mobile, depends on: none, DoD: `pnpm install` без критичных peer warnings, lockfile обновлён)
+  - [x] M2. Создать `satib/theme/restyleTheme.ts`: `createTheme`, маппинг Polaris tokens в `colors` / `spacing` по образцу гайда, `export type AppRestyleTheme` (scope: mobile, depends on: M1, DoD: модуль компилируется, тип темы экспортируется)
+  - [x] M3. Подключить Restyle `ThemeProvider` в `satib/wrapper/AppWrapper.tsx` (внутри существующего дерева провайдеров), передать `theme` (scope: mobile, depends on: M2, DoD: cold start без runtime error, текущие экраны без регрессии навигации)
   - Phase 2 — dark mode + tooling
-  - [ ] M4. Связать тему с `useColorScheme`: light/dark варианты (`createTheme` ×2 или расширение токенов) и переключение `ThemeProvider` (scope: mobile, depends on: M3, DoD: смена системной темы меняет объект темы в Restyle)
-  - [ ] M5. Обновить `satib/App.cosmos.tsx`: обёртка Cosmos-дерева в тот же `ThemeProvider` (при необходимости фиксированный `theme` для стабильных скриншотов) (scope: tests, depends on: M3, DoD: целевые fixtures не падают с missing theme context)
-  - [ ] M6. Пилот на 1 экране или 1 organism: заменить часть хардкод-цветов на `useTheme<AppRestyleTheme>()` / примитивы Restyle (scope: mobile, depends on: M4, DoD: визуально приемлемо, `ReadLints` чистый по затронутым файлам)
+  - [x] M4. Связать тему с `useColorScheme`: light/dark варианты (`createTheme` ×2 или расширение токенов) и переключение `ThemeProvider` (scope: mobile, depends on: M3, DoD: смена системной темы меняет объект темы в Restyle)
+  - [x] M5. Обновить `satib/App.cosmos.tsx`: обёртка Cosmos-дерева в тот же `ThemeProvider` (при необходимости фиксированный `theme` для стабильных скриншотов) (scope: tests, depends on: M3, DoD: целевые fixtures не падают с missing theme context)
+  - [x] M6. Пилот на 1 экране или 1 organism: заменить часть хардкод-цветов на `useTheme<AppRestyleTheme>()` / примитивы Restyle (scope: mobile, depends on: M4, DoD: визуально приемлемо, `ReadLints` чистый по затронутым файлам)
   - Phase 3 — quality + governance
-  - [ ] M7. Зафиксировать правило в `memory-bank/systemPatterns.md` (и при необходимости playbook): новый UI — через Restyle-токены; legacy `StyleSheet` — миграция при касании (scope: docs, depends on: M6, DoD: один явный абзац + ссылка на ADR)
-  - [ ] M8. Добавить узкий Jest-smoke: рендер дочернего компонента под `ThemeProvider` без ошибки (scope: tests, depends on: M3, DoD: тест green в CI-таргете)
+  - [x] M7. Зафиксировать правило в `memory-bank/systemPatterns.md` (и при необходимости playbook): новый UI — через Restyle-токены; legacy `StyleSheet` — миграция при касании (scope: docs, depends on: M6, DoD: один явный абзац + ссылка на ADR)
+  - [x] M8. Добавить узкий Jest-smoke: рендер дочернего компонента под `ThemeProvider` без ошибки (scope: tests, depends on: M3, DoD: тест green в CI-таргете) — `pnpm test -- --runTestsByPath theme/AppRestyleProvider.test.tsx` ✅
 
 - [x] Modal system unification: shared modal molecules + typography normalization [discovered-by: van]
   - RFC:

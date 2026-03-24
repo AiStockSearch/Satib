@@ -30,7 +30,7 @@ export default function CosmosApp() {
   if (!loaded || error) return null;
 
   return (
-    <AppWrapper disableCoreProvider>
+    <AppWrapper disableCoreProvider restyleScheme='light'>
       {/*
         LegalFooter и другие блоки вызывают useNavigation().
         Без NavigationContainer Cosmos падает при рендере фикстур с футером.

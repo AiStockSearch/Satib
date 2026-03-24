@@ -1,12 +1,24 @@
+import { useTheme } from '@shopify/restyle';
 import React from 'react';
-import { Image, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
+
+import { AppImage } from '@/components/Molecules/AppImage';
+import type { AppRestyleTheme } from '@/theme';
 
 import { vs } from '@/utils/scale';
 
 const illustration404 = require('../../../assets/images/not-found/illustration_404.png');
 
 export function NotFoundIllustration() {
-  return <Image source={illustration404} style={styles.illustration} resizeMode='contain' />;
+  const { colors } = useTheme<AppRestyleTheme>();
+  return (
+    <AppImage
+      source={illustration404}
+      containerStyle={[styles.illustration, { backgroundColor: colors.backgroundRegular }]}
+      imageStyle={styles.illustration}
+      contentFit='contain'
+    />
+  );
 }
 
 const styles = StyleSheet.create({
