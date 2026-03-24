@@ -1,3 +1,10 @@
+## Build Update (2026-03-26, Crystal RF-C3a — оболочка)
+
+- Расширен `satib/theme/restyleTheme.ts` (scheme `light|dark` + семантика шапки/таббара); `useAppHeaderTheme` на `useTheme<AppRestyleTheme>`; `AppHeader` без локальных HEX для shell/tiles.
+- `AppBottomTabs`: палитра из Restyle, бейдж/CTA inner из токенов; `withAppProviders` в cosmos fixture test обёрнут в `AppRestyleProvider`.
+- Тесты: `theme/AppRestyleProvider.test.tsx`, `cosmos/cosmos-scenarios-home-marketing-wrappers.fixture.test.tsx` ✅.
+- Infra follow-up: **`dc99cdc`** (остаток deps + lock после RF-B1).
+
 ## Build Update (2026-03-26, Crystal RF-B1 — deps в VCS)
 
 - Закоммичены только **`@shopify/restyle`** + **`@shopify/polaris-tokens`** и согласованный **`pnpm-lock.yaml`**: коммит **`280d322`**.

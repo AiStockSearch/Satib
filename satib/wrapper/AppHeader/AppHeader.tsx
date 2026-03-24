@@ -16,6 +16,57 @@ import { AppHeaderTitleDefaultCenter, AppHeaderTitleDefaultLeft } from '@/wrappe
 import { AppHeaderTitleListingCenter } from '@/wrapper/AppHeader/parts/AppHeaderTitleListingCenter';
 import { s } from '@/utils/scale';
 
+function normalizeColor(input?: string): string {
+  return (input ?? '').trim().toLowerCase();
+}
+
+function isLightBackgroundColor(input?: string): boolean {
+  const color = normalizeColor(input);
+  if (!color) return false;
+
+  const lightNamed = new Set(['#fff', '#ffffff', 'white', 'transparent']);
+  if (lightNamed.has(color)) return true;
+
+  const hex8Match = color.match(/^#([0-9a-f]{8})$/i);
+  if (hex8Match) {
+    const hex = hex8Match[1].slice(0, 6);
+    const r = parseInt(hex.slice(0, 2), 16);
+    const g = parseInt(hex.slice(2, 4), 16);
+    const b = parseInt(hex.slice(4, 6), 16);
+    const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    return luminance >= 0.72;
+  }
+
+  const hexMatch = color.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if (hexMatch) {
+    const hex = hexMatch[1];
+    const expanded = hex.length === 3 ? hex.split('').map((c) => `${c}${c}`).join('') : hex;
+    const r = parseInt(expanded.slice(0, 2), 16);
+    const g = parseInt(expanded.slice(2, 4), 16);
+    const b = parseInt(expanded.slice(4, 6), 16);
+    const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    return luminance >= 0.72;
+  }
+
+  const rgbMatch = color.match(/^rgba?\(([^)]+)\)$/);
+  if (rgbMatch) {
+    const parts = rgbMatch[1].split(',').map((p) => Number(p.trim()));
+    const [r = 0, g = 0, b = 0, a = 1] = parts;
+    const alpha = Number.isFinite(a) ? Math.min(1, Math.max(0, a)) : 1;
+    const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    const effective = luminance * alpha + 1 * (1 - alpha);
+    return effective >= 0.72;
+  }
+
+  const hslMatch = color.match(/^hsla?\(\s*([0-9.]+)\s*,\s*([0-9.]+)%\s*,\s*([0-9.]+)%/i);
+  if (hslMatch) {
+    const l = Number(hslMatch[3]) / 100;
+    return l >= 0.78;
+  }
+
+  return false;
+}
+
 export const AppHeader = memo(function AppHeader({
   mode = 'title',
   variant = 'default',
@@ -36,6 +87,7 @@ export const AppHeader = memo(function AppHeader({
   searchRightActionTileBackgroundColor,
   goBack = false,
   description,
+  backgroundColor,
   withoutInsets,
 }: AppHeaderProps) {
   const { i18n } = useLingui();
@@ -49,34 +101,45 @@ export const AppHeader = memo(function AppHeader({
 
   const isListing = variant === 'listing';
   const titleCentered = mode === 'title' && isListing;
-  const chevronTint = isListing ? theme.tint : theme.text;
+  const resolvedShellBg = backgroundColor ?? (isListing ? theme.listingHeaderBg : theme.defaultShellBg);
+  const isLightBg = isLightBackgroundColor(resolvedShellBg);
+  /** Текст заголовка / поля поиска (текущая Restyle-схема). */
+  const headerContentColor = theme.text;
+  /** Кнопки на светлых «плитках» (назад, экшены справа) — тёмный глиф на белой плитке. */
+  const chromeIconTint = theme.chromeGlyphOnPill;
+  const chevronTint = isListing && !isLightBg ? theme.tint : chromeIconTint;
+  const secondaryOnHeader = theme.secondaryLabel;
+  const rightActionTileBg = isLightBg ? theme.searchFieldBg : undefined;
 
   if (mode === 'title' && variant === 'default' && !canGoBack) {
     return (
       <AppHeaderShell
         paddingTop={withoutInsets ? 0 : insets.top}
         borderBottomColor={'transparent'}
-        backgroundColor={'transparent'}
+        backgroundColor={resolvedShellBg}
         testID={testID}
       >
         <View style={[styles.row, { justifyContent: 'flex-start' }]}>
           <AppHeaderTitleDefaultLeft
-            title={title} textColor={theme.text} />
+            title={title} textColor={headerContentColor} />
         </View>
       </AppHeaderShell>
     )
   }
   if (mode === 'search') {
     const resolvedSearchFieldBg = searchFieldBackgroundColor ?? theme.searchFieldBg;
-    const resolvedSearchChrome = searchChromeColor ?? theme.searchPlaceholder;
+    const resolvedSearchChrome = searchChromeColor ?? (isLightBg ? secondaryOnHeader : theme.searchPlaceholder);
     const resolvedSearchTileBg =
-      searchRightActionTileBackgroundColor ?? searchFieldBackgroundColor ?? theme.searchFieldBg;
+      searchRightActionTileBackgroundColor ??
+      searchFieldBackgroundColor ??
+      rightActionTileBg ??
+      theme.searchFieldBg;
 
     return (
       <AppHeaderShell
         paddingTop={withoutInsets ? 0 : insets.top}
         borderBottomColor={'transparent'}
-        backgroundColor={undefined}
+        backgroundColor={resolvedShellBg}
         testID={testID}
       >
         <View style={[styles.row, styles.rowSearch]}>
@@ -94,7 +157,7 @@ export const AppHeader = memo(function AppHeader({
             onChangeSearchQuery={onChangeSearchQuery}
             placeholder={resolvedSearchPlaceholder}
             searchAccessibilityLabel={searchAccessibilityLabel}
-            textColor={theme.text}
+            textColor={headerContentColor}
             fieldBackgroundColor={resolvedSearchFieldBg}
             placeholderColor={resolvedSearchChrome}
             elevateOnListing={isListing}
@@ -105,7 +168,7 @@ export const AppHeader = memo(function AppHeader({
           />
           <AppHeaderRightActions
             actions={rightActions}
-            iconTint={theme.text}
+            iconTint={chromeIconTint}
             elevateOnListing={isListing}
             pinTrailing={titleCentered}
             actionTileBackgroundColor={resolvedSearchTileBg}
@@ -119,7 +182,7 @@ export const AppHeader = memo(function AppHeader({
     <AppHeaderShell
       paddingTop={insets.top}
       borderBottomColor={theme.borderBottom}
-      backgroundColor={isListing ? theme.listingHeaderBg : undefined}
+      backgroundColor={resolvedShellBg}
       testID={testID}
     >
       <View style={[styles.row, titleCentered && styles.rowTitleOverlay]}>
@@ -136,20 +199,21 @@ export const AppHeader = memo(function AppHeader({
           {titleCentered ? (
             <AppHeaderTitleListingCenter
               title={title}
-              textColor={theme.text}
+              textColor={headerContentColor}
               description={description}
-              descriptionColor={theme.searchPlaceholder}
+              descriptionColor={secondaryOnHeader}
             />
           ) : (
-            <AppHeaderTitleDefaultCenter title={title} textColor={theme.text} />
+            <AppHeaderTitleDefaultCenter title={title} textColor={headerContentColor} />
           )}
         </View>
         <View style={{flex:1}}/>
         <AppHeaderRightActions
           actions={rightActions}
-          iconTint={theme.text}
+          iconTint={chromeIconTint}
           elevateOnListing={isListing}
           pinTrailing={titleCentered}
+          actionTileBackgroundColor={rightActionTileBg}
         />
       </View>
     </AppHeaderShell>

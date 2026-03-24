@@ -11,7 +11,9 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useColorScheme } from '@/components/useColorScheme';
+import { useTheme } from '@shopify/restyle';
+
+import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
 import { CTA_LEFT } from './AppBottomTabs.layout';
@@ -32,7 +34,7 @@ export const AppBottomTabsView = memo(function AppBottomTabsView({
 }: AppBottomTabsViewProps) {
   const { i18n } = useLingui();
   const ctaAccessibilityLabel = i18n._(t`Разместить объявление`);
-  const colorScheme = useColorScheme();
+  const theme = useTheme<AppRestyleTheme>();
   const insets = useSafeAreaInsets();
 
   const translateY = useSharedValue(visible ? 0 : vs(90));
@@ -54,7 +56,7 @@ export const AppBottomTabsView = memo(function AppBottomTabsView({
     opacity: opacity.value,
   }));
 
-  const palette = useMemo(() => getBottomTabsPalette(colorScheme), [colorScheme]);
+  const palette = useMemo(() => getBottomTabsPalette(theme.colors), [theme.colors]);
 
   return (
     <Animated.View
@@ -103,7 +105,7 @@ export const AppBottomTabsView = memo(function AppBottomTabsView({
         style={[styles.ctaButton, { left: CTA_LEFT }]}
         testID='bottom-tab-cta'
       >
-        <View style={styles.ctaInner}>
+        <View style={[styles.ctaInner, { backgroundColor: palette.ctaInnerBg }]}>
           <SymbolView
             name={{ ios: 'plus', android: 'add', web: 'add' }}
             size={s(20)}

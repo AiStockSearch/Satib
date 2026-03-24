@@ -60,12 +60,15 @@ export const AppBottomTabsTabButton = memo(function AppBottomTabsTabButton({
           {badgeDot ? (
             <View
               testID={`bottom-tab-${item.key}-badge`}
-              style={styles.badgeDotOuter}
+              style={[styles.badgeDotOuter, { backgroundColor: palette.badgeDotRing }]}
               accessibilityRole='image'
               accessibilityLabel={badgeAccessibilityLabel}
               accessible
             >
-              <View testID={`bottom-tab-${item.key}-badge-dot`} style={styles.badgeDot} />
+              <View
+                testID={`bottom-tab-${item.key}-badge-dot`}
+                style={[styles.badgeDot, { backgroundColor: palette.badgeDot }]}
+              />
             </View>
           ) : null}
         </View>

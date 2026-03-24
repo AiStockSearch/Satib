@@ -1,6 +1,9 @@
 import { createTheme } from '@shopify/restyle';
 import { themes } from '@shopify/polaris-tokens';
 
+/** Тёмный глиф на светлых «плитках» шапки (назад / экшены) — всегда light-mobile text, в т.ч. в dark scheme. */
+const polarisLightMobileText = themes['light-mobile'].color['color-text'];
+
 /** Polaris `rem` spacing → px for Restyle numeric spacing. */
 function remTokenToPx(remStr: string): number {
   const raw = remStr.replace(/rem/g, '').trim();
@@ -17,8 +20,9 @@ type PolarisThemeSlice = {
 /**
  * Семантическая тема приложения (Crystal): маппинг Polaris → ключи Restyle.
  * Light: `light-mobile`; dark: `dark-experimental` (Polaris v9).
+ * `scheme` — для пары ключей, где light/dark слайсы Polaris дают разный смысл (канвас шапки/таббара).
  */
-function buildAppRestyleTheme(slice: PolarisThemeSlice) {
+function buildAppRestyleTheme(slice: PolarisThemeSlice, scheme: 'light' | 'dark') {
   const c = slice.color;
   const s = slice.space;
 
@@ -39,6 +43,24 @@ function buildAppRestyleTheme(slice: PolarisThemeSlice) {
       errorPrimary: c['color-text-critical'],
       iconBackgroundDark: c['color-bg-surface-inverse'],
       borderSubtle: c['color-border'],
+      /** App shell — header / listing (RF-C3a) */
+      headerListingCanvasBg:
+        scheme === 'light' ? c['color-bg-surface-secondary'] : c['color-bg'],
+      headerDefaultShellBg: c['color-bg-surface'],
+      headerChromeSeparator: c['color-border-secondary'],
+      headerSearchFieldBg: c['color-bg-fill-secondary'],
+      headerListingBackPlate:
+        scheme === 'light' ? c['color-bg-surface'] : c['color-bg-surface-secondary-active'],
+      headerChromeGlyphOnPill: polarisLightMobileText,
+      /** Bottom tabs bar */
+      tabBarCanvasBg: scheme === 'light' ? c['color-bg-surface'] : c['color-bg'],
+      tabIconActive: scheme === 'light' ? c['color-text-link'] : c['color-text'],
+      tabMutedForeground: c['color-text-secondary'],
+      tabBarBorder: c['color-border-secondary'],
+      tabActiveWash: c['color-bg-fill-info-secondary'],
+      tabCtaOuter: c['color-bg-surface'],
+      tabCtaInner: c['color-bg-fill-success'],
+      tabBadgeDot: c['color-bg-fill-critical'],
     },
     spacing: {
       none: remTokenToPx(s['space-0']),
@@ -53,8 +75,8 @@ function buildAppRestyleTheme(slice: PolarisThemeSlice) {
   });
 }
 
-export const appRestyleThemeLight = buildAppRestyleTheme(themes['light-mobile']);
+export const appRestyleThemeLight = buildAppRestyleTheme(themes['light-mobile'], 'light');
 
-export const appRestyleThemeDark = buildAppRestyleTheme(themes['dark-experimental']);
+export const appRestyleThemeDark = buildAppRestyleTheme(themes['dark-experimental'], 'dark');
 
 export type AppRestyleTheme = typeof appRestyleThemeLight;

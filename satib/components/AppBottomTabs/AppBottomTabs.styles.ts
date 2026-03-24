@@ -122,7 +122,6 @@ export const styles = StyleSheet.create({
     width: s(5),
     height: vs(5),
     borderRadius: ms(999),
-    backgroundColor: '#FF3B30',
   },
   badgeDotOuter: {
     position: 'absolute',
@@ -130,7 +129,6 @@ export const styles = StyleSheet.create({
     right: s(1),
     width: s(8),
     height: vs(8),
-    backgroundColor: 'white',
     borderRadius: ms(999),
     alignItems: 'center',
     justifyContent: 'center',
@@ -158,7 +156,6 @@ export const styles = StyleSheet.create({
     width: s(28),
     height: s(28),
     borderRadius: ms(999),
-    backgroundColor: '#6EC684',
     alignItems: 'center',
     justifyContent: 'center',
   },

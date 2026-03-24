@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: 🟡 In Progress  
-**Updated**: 2026-03-26 (`/build`: Crystal RF-B1 закоммичен `280d322`; локально восстановлен полный `package.json` для map-picker WIP — см. Backlog)
+**Updated**: 2026-03-26 (`/build`: deps `dc99cdc` + Crystal **RF-C3a** оболочка; RF-C1 ключи wave 1 в `restyleTheme.ts`)
 
 ---
 
@@ -34,7 +34,7 @@
   - Phase C — тема и миграция (порядок: **C1 → волны C3\***; C2 по триггеру)
   - [ ] RF-C1. Перед каждой волной **RF-C3\***: добавить в `satib/theme/restyleTheme.ts` все новые семантические ключи, нужные этой волне; **запрет** прямого импорта `themes` / сырых Polaris-ключей в мигрируемых файлах (scope: **mobile**, depends on: RF-B1, DoD: `rg '@shopify/polaris-tokens'` вне `restyleTheme.ts` по затронутым путям = 0; расширение темы в том же PR, что волна)
   - [ ] RF-C2. При **втором** компоненте с одинаковым паттерном Restyle (`createBox`/`createText` дубликат) вынести shared-примитив в `satib/components/Atoms/` **или** `satib/theme/`, публичный `index.ts`, при необходимости **default export object** fixtures для Cosmos (scope: **mobile** | **tests**, depends on: RF-C1 для типов темы, DoD: два потребителя импортируют один примитив; playbook colocation соблюдён)
-  - [ ] RF-C3a. **Wave 1 — оболочка:** мигрировать повторяющиеся фон/бордер/иконки на `useTheme<AppRestyleTheme>()` в `satib/wrapper/AppHeader/AppHeader.tsx` и `satib/components/AppBottomTabs/` (`*.tsx`, не трогать `.fixture`/`.test` без нужды) (scope: **mobile**, depends on: RF-B1, RF-C1 для ключей этой волны, DoD: RFC §4.2 + `ReadLints` по путям; `testID` стабильны)
+  - [x] RF-C3a. **Wave 1 — оболочка:** мигрировать повторяющиеся фон/бордер/иконки на `useTheme<AppRestyleTheme>()` в `satib/wrapper/AppHeader/AppHeader.tsx` и `satib/components/AppBottomTabs/` (`*.tsx`, не трогать `.fixture`/`.test` без нужды) (scope: **mobile**, depends on: RF-B1, RF-C1 для ключей этой волны, DoD: RFC §4.2 + `ReadLints` по путям; `testID` стабильны) — `useAppHeaderTheme` → Restyle; палитра табов + бейдж/CTA из темы; Cosmos `withAppProviders` + `AppRestyleProvider`; тесты см. ниже
   - [ ] RF-C3b. **Wave 2 — home feed molecules:** мигрировать хардкод-поверхности на токены темы в `satib/components/Molecules/HomeOfferCard/` и `satib/components/Molecules/HomeAccordionCard/` (scope: **mobile**, depends on: RF-C3a, RF-C1 для ключей волны, DoD: §4.2 + Cosmos fixtures этих компонентов без missing theme)
   - [ ] RF-C3c. **Wave 3 — детали объявления:** частичная миграция цветов/разделителей в `satib/screens/Details/` (connected/screen + ключевые организмы, без смены бизнес-логики) (scope: **mobile**, depends on: RF-C3b, RF-C1 для ключей волны, DoD: §4.2 + таргетные тесты Details, если есть — зелёные)
   - Phase D — docs / tests (триггеры)
@@ -406,7 +406,7 @@
 - [ ] **Mobile + docs:** задокументировать и настроить **Google Maps API keys** (Android/iOS / EAS secrets) для fallback-ветки `react-native-maps`, когда `EXPO_PUBLIC_YANDEX_MAPKIT_API_KEY` не задан (scope: mobile | docs, priority: medium) [discovered-by: reflect]
 - [ ] **Product/analytics (optional):** добавить в `pickedMap` или в telemetry явный признак `mapEngine: 'yandex' | 'google'` при сохранении точки с map picker (scope: mobile, priority: low) [discovered-by: reflect]
 - [ ] **Tests:** Maestro smoke для `CategoryFiltersMapPicker` в двух режимах (с ключом Яндекса / без — Google fallback) (scope: tests, priority: low) [discovered-by: reflect]
-- [ ] **infra:** закоммитить **остаток** `satib/package.json` + `pnpm-lock.yaml` (например `expo-image`, `expo-location`, `react-native-maps`, `react-native-webview`, `react-native-yamap`), выведенный из-под RF-B1 split; иначе `git clone` без локального восстановления ломает map-picker (scope: **infra**, priority: **high**) [discovered-by: build, Crystal RF-B1 follow-up]
+- [x] **infra:** закоммитить **остаток** `satib/package.json` + `pnpm-lock.yaml` (например `expo-image`, `expo-location`, `react-native-maps`, `react-native-webview`, `react-native-yamap`), выведенный из-под RF-B1 split; иначе `git clone` без локального восстановления ломает map-picker (scope: **infra**, priority: **high**) [discovered-by: build, Crystal RF-B1 follow-up] — **`dc99cdc`**
 
 - [ ] **Crystal (optional):** Maestro smoke на смену системной темы (когда будет эталонный экран + стабильные `testID`) — см. RFC Open Questions (scope: tests, priority: low) [discovered-by: sync_rfc]
 - [ ] **Tests:** unit tests для `remTokenToPx` (NaN, пустая строка, не-`rem`) — вынести pure-функцию из `restyleTheme.ts` при необходимости (scope: tests, priority: low) [discovered-by: microtasks]

@@ -93,6 +93,7 @@ import appBottomTabsFixtures from '@/components/AppBottomTabs/AppBottomTabs.fixt
 import appHeaderFixtures from '@/wrapper/AppHeader/AppHeader.fixture';
 import scrollPaginatedFixtures from '@/wrapper/ScrollPaginatedFlatList/ScrollPaginatedFlatList.fixture';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { AppRestyleProvider } from '@/theme';
 
 const safeAreaInitialMetrics = {
   frame: { x: 0, y: 0, width: 390, height: 844 },
@@ -101,9 +102,11 @@ const safeAreaInitialMetrics = {
 
 function withAppProviders(ui: React.ReactElement) {
   return (
-    <LinguiProvider>
-      <SafeAreaProvider initialMetrics={safeAreaInitialMetrics}>{ui}</SafeAreaProvider>
-    </LinguiProvider>
+    <AppRestyleProvider forcedScheme='light'>
+      <LinguiProvider>
+        <SafeAreaProvider initialMetrics={safeAreaInitialMetrics}>{ui}</SafeAreaProvider>
+      </LinguiProvider>
+    </AppRestyleProvider>
   );
 }
 
