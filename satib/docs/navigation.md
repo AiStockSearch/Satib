@@ -7,6 +7,10 @@
 - Ветка App: `navigation/AppNavigator.tsx` (табы + Details)
 - Модалки: `Modal` в корневом стеке
 
+## Pixel Perfect (React Cosmos)
+
+Для изолированной разработки компонентов (fixtures) и Pixel Perfect см. `docs/pixel-perfect-cosmos.md`.
+
 ## Типы маршрутов
 
 Типы параметров определены в `navigation/types.ts`:
@@ -28,13 +32,13 @@
 В `DetailsScreen` по нажатию кнопки:
 
 ```ts
-navigation.setParams({ title: '...' })
+navigation.setParams({ title: '...' });
 ```
 
 и, например, обновляем заголовок:
 
 ```ts
-navigation.setOptions({ title })
+navigation.setOptions({ title });
 ```
 
 ## Пример 3: открыть модалку (Root Modal) из вложенного навигатора
@@ -48,4 +52,3 @@ navigation.setOptions({ title })
 ```ts
 Modal: { from?: 'tab-one' | 'tab-two' } | undefined
 ```
-

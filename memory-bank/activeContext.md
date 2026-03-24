@@ -1,17 +1,80 @@
 # Active Context
 
-**Current Session**: 2026-03-19  
-**Last Updated**: 2026-03-19 (`/reflect` home-marketing-organisms sync)  
+**Current Session**: 2026-03-23  
+**Last Updated**: 2026-03-23 (`/sync_rfc`: индекс `memory-bank/rfc.md` дополнен всеми RFC из `memory-bank/rfc/`; `rfc-category-filters-search-provider-2026-03-24.md` — секции UI-kit границы + Cosmos; `activeContext.md` синхронизирован)  
 **User**: developer-name
 
 ---
 
 ## Current Feature / Work Item
 
-**Feature Name**: —  
-**Status**: 🟡 Ready for next task intake  
-**Complexity Level**: —  
+**Feature Name**: Ready for next task intake  
+**Status**: ✅ Archive complete for searchable-list-modal follow-up; open follow-ups tracked in Backlog  
+**Complexity Level**: Level 3  
 **Phase**: IDEA
+
+### Current Focus (Now)
+
+- Архив завершен:
+  - `memory-bank/archive/2026-03-24T2253-searchable-list-modal-followup/`
+- Открытые продолжения вынесены в `tasks.md -> Backlog`:
+  - `M7` callback-contract hardening,
+  - shared keyboard viewport helper,
+  - device-level smoke checklist для searchable modal.
+- Контекст готов к запуску новой задачи через `/van`.
+- Новый RFC синхронизирован для search/filter направления:
+  - `memory-bank/rfc/rfc-category-filters-search-provider-2026-03-24.md`
+  - Фокус: разделение `SearchProvider` и `FamousProvider`, prefill `CategoryFilters`, map source modal (`list|geolocation|yandex|webview`).
+  - Sync status: execution plan steps M10-M16 отражены в `tasks.md`, follow-ups вынесены в Backlog.
+  - Актуализация 2026-03-24: в RFC зафиксированы **`diagonal: string[]`** + `normalizeDiagonals` (legacy string), аккордеоны диагонали/рейтинга, мультивыбор диагонали чекбоксами, `SmoothToggleSwitch` для обмена; индекс: `memory-bank/rfc.md` → `category-filters-search-provider`.
+  - `/sync_rfc` (2026-03-23): полный **индекс RFC** (15 записей: sorting modal, modal system/batch, payment modal, universal search, github automation и др.); в **category-filters RFC** добавлены абзацы про **глобальные Molecules/Organisms** фильтров и **Cosmos** (`cosmos.imports`, fixture-тесты).
+
+- Инициализирован VAN для унификации модальных окон в `satib/components/Modal`.
+- Зафиксирована задача в `memory-bank/tasks.md` с microtasks M1-M9:
+  - shared molecules (`ModalHeader`, варианты option-row),
+  - normalization typography/styles,
+  - refactor пропсов + tests + Cosmos fixtures.
+- Создан RFC-драфт:
+  - `memory-bank/rfc/rfc-modal-system-unification-2026-03-24.md` (Step 1: business requirements, NFR, unknowns).
+- Зафиксированы решения Step 1:
+  - controlled visual cleanup допустим;
+  - единый close contract: `showCloseButton?: boolean`, `closeLabel?: string`;
+  - добавлен mandatory scope на unified `empty/error` state для модалок.
+- Step 2 (scan) выполнен:
+  - определены зоны impact (`satib/components/Modal/*`, `Molecules/Modal/*`, fixtures/tests, modal index exports);
+  - зафиксированы ключевые риски миграции (`testID` stability, callback regressions, typography drift);
+  - findings добавлены в `tasks.md` с тегом `[discovered-by: step2_scan]`.
+- Дополнительные требования пользователя зафиксированы:
+  - единый `ModalButton` contract (size/weight/variants);
+  - отдельный `ModalAppHeader`/`ModalHeader`;
+  - вынос modal utils/assets в dedicated слой;
+  - migration `expo-symbols` -> SVG в модалках.
+- Step 3 (data) выполнен:
+  - зафиксированы новые shared type contracts (`ModalHeader`, `ModalButton`, `ModalState`, `ModalOptionItem`, `ModalIconName`);
+  - описан data flow миграции (connected -> mapper -> shared molecules);
+  - добавлены Step3 findings в `tasks.md` (`F3`, `F4`, `F5`).
+- Step 4 (edge) выполнен:
+  - добавлены edge-cases для close/buttons/options/state/SVG migration;
+  - зафиксированы деградационные сценарии и observability events для modal lifecycle;
+  - добавлены Step4 findings в `tasks.md` (`F6`, `F7`, `F8`).
+- `/sync_rfc` выполнен:
+  - RFC дополнен секциями Architecture Decisions и R&D References;
+  - создан ADR `memory-bank/decisions/adr-20260324-modal-system-unification.md`;
+  - создан R&D `memory-bank/creative/rnd-modal-system-unification.md`;
+  - задача в `tasks.md` синхронизирована с RFC/ADR/R&D ссылками.
+- `/microtasks` выполнен:
+  - восстановлен canonical RFC `memory-bank/rfc/rfc-modal-system-unification-2026-03-24.md` с `Execution Plan (Microtasks)`;
+  - активная задача в `tasks.md` разложена в 13 атомарных microtasks по фазам (contracts -> migration -> quality gates);
+  - у каждого microtask явно заданы scope, dependencies и DoD.
+- `/sync_rfc` (повторно, с каноничным контентом) выполнен:
+  - RFC обновлен полным содержимым (sections Step1-Step4 + Execution Plan + Test Plan);
+  - ADR файл восстановлен из пустого состояния;
+  - R&D файл восстановлен и привязан к активной задаче.
+- `/microtasks` (повторно) выполнен:
+  - проверено соответствие `tasks.md` блоку `Step-by-step Execution Plan` в RFC;
+  - структура микротасков уже консистентна (13 атомарных шагов, scope/depends on/DoD присутствуют);
+  - новые backlog пункты не выявлены.
+- Следующий рекомендуемый шаг: `/build` для реализации.
 
 ### Recently Archived
 
@@ -95,6 +158,7 @@
 
 **Commands Completed**:
 - [x] `/reflect` — Learning file created
+- [x] `/reflect` — Learning capture for `AvatarUpload/useImagePicker/Settings/ProfileSummary/SettingsActionBlock`
 - [x] `/archive` — Snapshot stored
 - [ ] `/commit-docs` — Git commits created
 - [x] `/debrief` — Memory Bank synced

@@ -1,8 +1,13 @@
 # Decision Log
 
-**Updated**: 2026-03-19  
+**Updated**: 2026-03-23  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### Sync RFC (2026-03-23)
+
+- **`/sync_rfc`**: индекс `memory-bank/rfc.md` дополнен **всеми 15** файлами из `memory-bank/rfc/` (включая `modal-system-unification`, `universal-search-modal`, `payment-method-modal-and-smooth-toggle`, `github-issues-log-automation` и др.).
+- **`rfc-category-filters-search-provider-2026-03-24.md`**: зафиксированы глобальные пути UI-kit для блоков фильтров (`satib/components/Molecules|Organisms`) и документация по React Cosmos / `cosmos.imports.ts`.
 
 ---
 
@@ -21,6 +26,15 @@
 | Famous data model | 2026-03-18 | ✅ Proposed | `memory-bank/decisions/adr-20260318-famous-payload-model.md` | Paymos/Search/Marked with MVP stub and MMKV persistence | Стабильные контракты хранения + UI обновления |
 | PushRouter stub payload | 2026-03-18 | ✅ Proposed | `memory-bank/decisions/adr-20260318-pushrouter-mock-serialization.md` | JSON-safe meta with chatId; mapping into domain events | Можно мокать push и сериализовать входные события |
 | Home marketing import boundary | 2026-03-19 | ✅ Accepted | `memory-bank/decisions/adr-20260319-home-marketing-import-boundary.md` | Зафиксировать migration-путь от `Home*Block` к `Marketing*` с единым public API | Снижено дублирование UI и подготовлен cleanup/follow-up план |
+| Modal draft wrapper (forwardRef) | 2026-03-23 | ✅ Implemented | `memory-bank/decisions/adr-20260323-modal-draft-wrapper-forwardref.md` | Нужен единый submit/close контракт, guard и orchestration большого количества модалок | Внедрен generic `ModalDraftWrapper` + screen-level aggregation + guard-path tests |
+| Bottom-sheet gesture thresholds | 2026-03-23 | ✅ Accepted | `memory-bank/decisions/adr-20260323-bottom-sheet-gesture-thresholds.md` | CTA tap конфликтовал с pan gesture в modal bottom-sheet | Добавлены `activeOffsetY`/`failOffsetX`, стабилизирован tap по `Оплатить` без потери swipe-close UX |
+| Universal search modal architecture | 2026-03-24 | ✅ Accepted | `memory-bank/decisions/adr-20260324-universal-search-modal-architecture.md` | Нужна reusable модалка local+remote+multi без регрессии `SortingModal` | Принят `SearchableListModal` + compat adapter + внешний remote orchestration |
+| Universal search modal runtime integration | 2026-03-24 | ✅ Accepted | `memory-bank/decisions/adr-20260324-universal-search-modal-runtime-integration.md` | Нужен race-safe remote сценарий и event contract без SDK lock-in | Latest-only guard в connected + no-op analytics adapter + regression tests |
+| Modal windows batch architecture | 2026-03-24 | ✅ Accepted | `memory-bank/decisions/adr-20260324-modal-windows-batch-architecture.md` | Нужен reusable набор модалок с единым split-паттерном и test/cosmos совместимостью | Добавлены `ActionModal/StatusModal/ActivePromotionsModal`, интеграции в экраны и docs артефакты reflect |
+| Modal follow-up chat/review Cosmos coverage | 2026-03-24 | ✅ Accepted | `memory-bank/decisions/adr-20260324-modal-followup-chat-review-cosmos.md` | Нужен системный baseline для modal fixtures/tests + typed leading в chat actions + корректная input counter semantics | Расширены fixtures/tests по modal family, введен `leadingType` contract, placeholder исключен из counter |
+| Modal fixtures aggregated smoke runner | 2026-03-24 | ✅ Accepted | `memory-bank/decisions/adr-20260324-modal-fixtures-smoke-runner.md` | Нужен единый автоматический регрессионный запуск по всем modal fixtures | Добавлен `modal-fixtures.smoke.test.tsx` с unified mocks и single-run baseline |
+| ModalWrapper centered content-fit | 2026-03-24 | ✅ Accepted | `memory-bank/decisions/adr-20260324-modalwrapper-centered-content-fit.md` | Нужен предсказуемый centered layout без избыточного растяжения compact dialog модалок | Введен content-fit default + explicit scroll opt-in для long centered контента |
+| SearchableListModal keyboard viewport stabilization | 2026-03-24 | ✅ Accepted | `memory-bank/decisions/adr-20260324-searchable-list-modal-keyboard-viewport.md` | При открытой клавиатуре список обрезался снизу, а header мог становиться нестабильным из-за двойной компенсации | Принят screen-level keyboard-aware list viewport; контейнер фиксирован, list высота адаптируется к keyboard inset |
 
 ---
 
@@ -81,6 +95,117 @@
 - **Validation**: зафиксировано в ADR + reflection + integration test-plan
 - **ADR**: `memory-bank/decisions/adr-20260319-home-marketing-import-boundary.md`
 - **R&D**: `memory-bank/creative/rnd-home-marketing-organisms.md`
+
+### Feature: GitHub issues log automation
+
+**Decision**: Вести единый GitHub-ready лог выполненных задач в Memory Bank
+- **Date**: 2026-03-23
+- **Status**: ✅ Implemented
+- **Chosen Option**: единый файл `memory-bank/github-issues-completed-work-2026-03-23.md` в формате Epic -> Issue -> Subtasks
+- **Rationale**: быстро отвечать на вопросы “что сделано/для чего/какие тесты/есть ли Cosmos” без ручной сверки по чату
+- **Validation**: документ сформирован и расширен по screens/components/core/cosmos/toast/clipboard
+
+**Decision**: Добавить инкрементальную синхронизацию issues-лога от последней точки
+- **Date**: 2026-03-23
+- **Status**: ✅ Implemented
+- **Chosen Option**: кастомная команда `/.issues-log` с режимами `state:save`, `since:last`, `full`, `gh:prepare`
+- **Rationale**: не пересобирать весь лог, а добавлять только delta-изменения после последнего baseline
+- **Validation**:
+  - `.cursor/commands/issues-log.mdс`
+  - `.cursor/commands/README.md` обновлен
+  - state сохранен в `memory-bank/.issues-log-state.json`
+
+### Feature: PaymentMethodModal + SmoothToggleSwitch
+
+**Decision**: Visibility нижнего таббара управлять через EventBus + custom hook, а не прямым ref-доступом из модалок
+- **Date**: 2026-03-23
+- **Status**: 🟡 Planned (creative)
+- **Chosen Option**: события `ui:bottom-tabs:hide/show` + `useBottomTabsVisibility` + подписка в `RootNavigator`
+- **Rationale**: decoupled UI, масштабируемо на любые модалки, соответствует ранее принятому ADR по EventBus runtime
+- **Reference**: `memory-bank/creative/creative-payment-method-modal-smooth-toggle.md`
+
+**Decision**: Contract `PaymentMethodModal` перевести на props-driven amounts + callbacks + Lingui pluralization
+- **Date**: 2026-03-23
+- **Status**: 🟡 Planned (creative)
+- **Chosen Option**: `walletAmount`/`bonusAmount` через props, callbacks `onMethodChange/onBonusChange/onPay`, тексты через `plural`
+- **Rationale**: компонент становится reusable и локализуемым без hardcode строк/сумм
+- **Reference**: `memory-bank/creative/creative-payment-method-modal-smooth-toggle.md`
+
+**Decision**: Ввести `ModalDraftWrapper` (forwardRef) с guard-семантикой `close != submit`
+- **Date**: 2026-03-23
+- **Status**: ✅ Implemented
+- **Chosen Option**: generic handle API (`open/close/reset/submit/getDraft`) + `guard(draft)` перед submit
+- **Rationale**: масштабирование modal-flow без дублирования; screen агрегирует payload и решает дальнейший callback/API путь
+- **ADR**: `memory-bank/decisions/adr-20260323-modal-draft-wrapper-forwardref.md`
+
+### Feature: Advertisement sorting modal
+
+**Decision**: Сортировку на текущем этапе выполнять на клиенте через `AdvertisementSortKey` + pure helper
+- **Date**: 2026-03-23
+- **Status**: ✅ Accepted
+- **Chosen Option**: client-side sorting в connected-слое с `sortAdvertisements(items, sortKey)` и fallback на неполных данных
+- **Rationale**: быстрый UX rollout без блокировки на backend contract, при сохранении тестируемости и deterministic поведения
+- **ADR**: `memory-bank/decisions/adr-20260323-advertisement-sorting-modal-client-runtime.md`
+- **R&D**: `memory-bank/creative/rnd-advertisement-sorting-modal.md`
+
+### Feature: Modal windows batch
+
+**Decision**: Реализовать modal batch через reusable компоненты в `components/Modal`, а не screen-local JSX
+- **Date**: 2026-03-24
+- **Status**: ✅ Accepted
+- **Chosen Option**: `ActionModal`, `StatusModal`, `ActivePromotionsModal` + split-структура (`types/styles/screen/connected/index`)
+- **Rationale**: уменьшить дублирование, ускорить повторное подключение в разных экранах и упростить поддержку через единый API
+- **Validation**:
+  - reflection: `memory-bank/reflection/reflection-modal-windows-batch-2026-03-24.md`
+  - ADR: `memory-bank/decisions/adr-20260324-modal-windows-batch-architecture.md`
+  - R&D: `memory-bank/creative/rnd-modal-windows-batch.md`
+
+**Decision**: Для визуальной проверки модалок использовать расширенную React Cosmos fixture-матрицу
+- **Date**: 2026-03-23
+- **Status**: ✅ Implemented
+- **Chosen Option**: `PaymentMethodModal.fixture.tsx` с 5+ сценариями (Default/WithoutBonus/GuardBlocked/PreselectedMethod/LargeAmounts)
+- **Rationale**: быстрый regression-check UI и modal-state без запуска полного screen flow
+- **Reference**: `memory-bank/creative/creative-payment-method-modal-smooth-toggle.md` (React Cosmos addendum)
+
+**Decision**: В bottom-sheet модалках вводить baseline thresholds для pan gesture
+- **Date**: 2026-03-23
+- **Status**: ✅ Accepted
+- **Chosen Option**: `activeOffsetY([-12, 12])` + `failOffsetX([-20, 20])` в `ModalGestureClose`
+- **Rationale**: устранить конкуренцию tap CTA и swipe-close при микро-движении пальца
+- **ADR**: `memory-bank/decisions/adr-20260323-bottom-sheet-gesture-thresholds.md`
+
+### Feature: Modal follow-up (chat/review + Cosmos)
+
+**Decision**: Для chat context actions использовать data-driven leading-контракт вместо ad-hoc JSX
+- **Date**: 2026-03-24
+- **Status**: ✅ Implemented
+- **Chosen Option**: `leadingType: 'avatar' | 'listing' | 'icon'` + `leadingImageSource` + `leadingAvatarText`
+- **Rationale**: единообразный рендер и predictable fallback для аватаров/товаров/иконок
+- **ADR**: `memory-bank/decisions/adr-20260324-modal-followup-chat-review-cosmos.md`
+
+**Decision**: Считать input counter только по `value` (placeholder excluded)
+- **Date**: 2026-03-24
+- **Status**: ✅ Implemented
+- **Chosen Option**: `Array.from(value).length` с explicit fixture-test на `0/1000` при placeholder-only
+- **Rationale**: корректная UX-семантика счетчика и отсутствие ложных значений
+
+### Feature: Modal fixtures smoke runner
+
+**Decision**: Использовать единый агрегированный smoke-test по всем modal fixtures
+- **Date**: 2026-03-24
+- **Status**: ✅ Implemented
+- **Chosen Option**: `satib/components/Modal/modal-fixtures.smoke.test.tsx` + unified mocks (`ModalWrapper`, `ModalDraftWrapper`, `expo-symbols`, `SmoothToggleSwitch`)
+- **Rationale**: один быстрый regression target для всего fixture слоя вместо разрозненных запусков
+- **ADR**: `memory-bank/decisions/adr-20260324-modal-fixtures-smoke-runner.md`
+
+### Feature: ModalWrapper centered content-fit
+
+**Decision**: Для centered non-bottom-sheet модалок использовать content-fit default
+- **Date**: 2026-03-24
+- **Status**: ✅ Implemented
+- **Chosen Option**: `withCenter=true` + `bottomSheet=false` => default non-scroll; для длинного контента explicit `useScrollView={true}`
+- **Rationale**: устранить визуальное растяжение compact centered модалок при сохранении long-content сценариев
+- **ADR**: `memory-bank/decisions/adr-20260324-modalwrapper-centered-content-fit.md`
 
 ### Feature: [Name] (RFC reference)
 

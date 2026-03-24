@@ -10,6 +10,16 @@
   - `*.screen.tsx` — presentation-only
   - `index.ts` — public API
 
+## `ModalWrapper`: centered content-fit contract
+
+- `withCenter` используется для center-aligned модалок (dialog-style).
+- В centered режиме (`withCenter=true`, `bottomSheet=false`) дефолт:
+  - `useScrollView=false` (content-fit, без растяжения контейнера на всю высоту).
+- Для длинного centered контента:
+  - передавать `useScrollView={true}` и проверять прокрутку в fixture/тестах.
+- Для bottom-sheet (`bottomSheet=true`) поведение не меняется:
+  - `useScrollView` по умолчанию выключен, чтобы не провоцировать nested list конфликты.
+
 ## Рекомендуемая структура
 
 - `components/Modal/<FeatureModal>/`

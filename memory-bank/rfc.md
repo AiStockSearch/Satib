@@ -1,13 +1,20 @@
 # RFC (Index)
 
+- `advertisement-sorting-modal`: `memory-bank/rfc/rfc-advertisement-sorting-modal-2026-03-23.md`
 - `bottom-tab-bar`: `memory-bank/rfc/rfc-bottom-tab-bar.md`
-- `typography-system`: `memory-bank/rfc/rfc-typography-system.md`
-- `token-management`: `memory-bank/rfc/rfc-token-management.md`
+- `category-filters-search-provider`: `memory-bank/rfc/rfc-category-filters-search-provider-2026-03-24.md`
 - `core-infra-event-bus`: `memory-bank/rfc/rfc-core-infra-event-bus.md`
-- `how-to-order-component-decomposition`: `memory-bank/rfc/rfc-how-to-order-component-decomposition.md`
 - `favorites-saved-searches`: `memory-bank/rfc/rfc-favorites-saved-searches.md`
+- `github-issues-log-automation`: `memory-bank/rfc/rfc-github-issues-log-automation.md`
 - `home-marketing-organisms`: `memory-bank/rfc/rfc-home-marketing-organisms.md`
+- `how-to-order-component-decomposition`: `memory-bank/rfc/rfc-how-to-order-component-decomposition.md`
+- `modal-system-unification`: `memory-bank/rfc/rfc-modal-system-unification-2026-03-24.md`
+- `modal-windows-batch`: `memory-bank/rfc/rfc-modal-windows-batch-2026-03-24.md`
+- `payment-method-modal-and-smooth-toggle`: `memory-bank/rfc/rfc-payment-method-modal-and-smooth-toggle-2026-03-23.md`
 - `profile-requisites-screen`: `memory-bank/rfc/rfc-profile-requisites-screen.md`
+- `token-management`: `memory-bank/rfc/rfc-token-management.md`
+- `typography-system`: `memory-bank/rfc/rfc-typography-system.md`
+- `universal-search-modal`: `memory-bank/rfc/rfc-universal-search-modal-2026-03-24.md`
 
 ---
 
