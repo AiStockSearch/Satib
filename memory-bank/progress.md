@@ -1,3 +1,13 @@
+## Build Update (2026-03-26, Crystal RF-B1 — deps в VCS)
+
+- Закоммичены только **`@shopify/restyle`** + **`@shopify/polaris-tokens`** и согласованный **`pnpm-lock.yaml`**: коммит **`280d322`**.
+- Локально восстановлен полный `package.json` (map-picker и др.); дифф **`package.json` / lock** снова незакоммичен — пункт в **`tasks.md` → Backlog** (infra, high).
+- Проверка: `pnpm test -- --runTestsByPath theme/AppRestyleProvider.test.tsx` ✅ на lock после RF-B1.
+
+## Microtasks (2026-03-26, Crystal / Restyle + Polaris)
+
+- Нормализована активная задача **Crystal RFC B–D** в `tasks.md`: **RF-B1**, **RF-C1**, **RF-C2**, **RF-C3a–c**, **RF-D1**, **RF-D2** с тегами scope и зависимостями; **Backlog** +3 пункта (`remTokenToPx`, wave 4+, codegen optional). RFC revision обновлён.
+
 ## Archive (2026-03-26, wallet-context-promotions-autorenew)
 
 - Создана папка архива со snapshot-копиями и README: `memory-bank/archive/2026-03-26T1545-wallet-context-promotions-autorenew/`.

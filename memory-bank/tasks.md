@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: 🟡 In Progress  
-**Updated**: 2026-03-24 (`/sync_rfc`: Crystal RFC B–D → `tasks.md`; `/build` M1–M8 ранее)
+**Updated**: 2026-03-26 (`/build`: Crystal RF-B1 закоммичен `280d322`; локально восстановлен полный `package.json` для map-picker WIP — см. Backlog)
 
 ---
 
@@ -25,19 +25,21 @@
   - [x] M7. Зафиксировать правило в `memory-bank/systemPatterns.md` (и при необходимости playbook): новый UI — через Restyle-токены; legacy `StyleSheet` — миграция при касании (scope: docs, depends on: M6, DoD: один явный абзац + ссылка на ADR)
   - [x] M8. Добавить узкий Jest-smoke: рендер дочернего компонента под `ThemeProvider` без ошибки (scope: tests, depends on: M3, DoD: тест green в CI-таргете) — `pnpm test -- --runTestsByPath theme/AppRestyleProvider.test.tsx` ✅
 
-- [ ] **Mobile: Crystal — RFC phases B–D (post-foundation)** [discovered-by: sync_rfc 2026-03-24]
-  - RFC: `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md` (§3 Phase B–D)
+- [ ] **Mobile: Crystal — RFC phases B–D (post-foundation)** [task_id: `restyle-polaris-theme-2026-03-26`; discovered-by: sync_rfc 2026-03-24; normalized `/microtasks` 2026-03-26]
+  - RFC: `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md` (§3 Phase B–D, §4.2 приёмка)
   - ADR: `memory-bank/decisions/adr-20260326-restyle-polaris-default.md`
-  - ### Microtasks (выровнены с RFC Execution Plan)
-  - Phase B — VCS
-  - [ ] RF-B1. Закоммитить `satib/package.json` + `satib/pnpm-lock.yaml` с зависимостями `@shopify/restyle` / `@shopify/polaris-tokens` (отдельно от несвязанных deps при необходимости — split commit; DoD: свежий clone + `pnpm install` в `satib` подтягивает Crystal deps)
-  - Phase C — тема и миграция
-  - [ ] RF-C1. Расширять семантические `colors` / `spacing` в `satib/theme/restyleTheme.ts` по мере реальных экранов; не размазывать сырые ключи Polaris по компонентам (DoD: новые смыслы — только через тему)
-  - [ ] RF-C2. При втором+ потребителе ввести shared Restyle-примитивы (`Box`/`Text` или аналог) в `satib/components/Atoms/` или `satib/theme/`, экспорт + Cosmos fixtures по playbook (DoD: нет копипаста `createBox` в каждой фиче)
-  - [ ] RF-C3. Волновая миграция высокотрафиковых экранов (`satib/screens/*`, `satib/components/*`) на токены Crystal; регрессия — Cosmos / чеклист (DoD: приёмка по acceptance criteria RFC §4.2)
-  - Phase D — качество
-  - [ ] RF-D1. При конфликте playbook «StyleSheet vs Restyle» — явное исключение в `.cursor/rules/.../carelink-playbook.mdc` со ссылкой на ADR-20260326 (DoD: правило читается без противоречий)
-  - [ ] RF-D2. По мере падений RNTL из‑за `useTheme` без контекста — общий helper `renderWithRestyle` / обёртка в `jest.setup` или `test-utils` (DoD: целевые изолированные тесты зелёные без дублирования провайдера)
+  - ### Microtasks (atomic)
+  - Phase B — VCS / infra
+  - [x] RF-B1. Закоммитить `@shopify/restyle` и `@shopify/polaris-tokens` в **VCS** (scope: **infra**, depends on: none, DoD: после `git clone` + `pnpm install` в `satib` пакеты доступны; при смешанном diff — **`git cherry-pick` / отдельный коммит** только строк deps + соответствующий фрагмент `pnpm-lock.yaml`, без чужих фич) — коммит **`280d322`**; после коммита рабочее дерево снова с map-picker deps (не в VCS до отдельного коммита, см. Backlog)
+  - Phase C — тема и миграция (порядок: **C1 → волны C3\***; C2 по триггеру)
+  - [ ] RF-C1. Перед каждой волной **RF-C3\***: добавить в `satib/theme/restyleTheme.ts` все новые семантические ключи, нужные этой волне; **запрет** прямого импорта `themes` / сырых Polaris-ключей в мигрируемых файлах (scope: **mobile**, depends on: RF-B1, DoD: `rg '@shopify/polaris-tokens'` вне `restyleTheme.ts` по затронутым путям = 0; расширение темы в том же PR, что волна)
+  - [ ] RF-C2. При **втором** компоненте с одинаковым паттерном Restyle (`createBox`/`createText` дубликат) вынести shared-примитив в `satib/components/Atoms/` **или** `satib/theme/`, публичный `index.ts`, при необходимости **default export object** fixtures для Cosmos (scope: **mobile** | **tests**, depends on: RF-C1 для типов темы, DoD: два потребителя импортируют один примитив; playbook colocation соблюдён)
+  - [ ] RF-C3a. **Wave 1 — оболочка:** мигрировать повторяющиеся фон/бордер/иконки на `useTheme<AppRestyleTheme>()` в `satib/wrapper/AppHeader/AppHeader.tsx` и `satib/components/AppBottomTabs/` (`*.tsx`, не трогать `.fixture`/`.test` без нужды) (scope: **mobile**, depends on: RF-B1, RF-C1 для ключей этой волны, DoD: RFC §4.2 + `ReadLints` по путям; `testID` стабильны)
+  - [ ] RF-C3b. **Wave 2 — home feed molecules:** мигрировать хардкод-поверхности на токены темы в `satib/components/Molecules/HomeOfferCard/` и `satib/components/Molecules/HomeAccordionCard/` (scope: **mobile**, depends on: RF-C3a, RF-C1 для ключей волны, DoD: §4.2 + Cosmos fixtures этих компонентов без missing theme)
+  - [ ] RF-C3c. **Wave 3 — детали объявления:** частичная миграция цветов/разделителей в `satib/screens/Details/` (connected/screen + ключевые организмы, без смены бизнес-логики) (scope: **mobile**, depends on: RF-C3b, RF-C1 для ключей волны, DoD: §4.2 + таргетные тесты Details, если есть — зелёные)
+  - Phase D — docs / tests (триггеры)
+  - [ ] RF-D1. Добавить в `.cursor/rules/isolation_rules/Core/carelink-playbook.mdc` явный подпункт: **Crystal** — новые примитивы/цвета через Restyle + `AppRestyleTheme`; исключение к «только StyleSheet» для `Box`/`Text` из Restyle; ссылка на ADR-20260326 (scope: **docs**, depends on: RF-C2 **или** первой завершённой волной RF-C3* — что наступит раньше, DoD: правило читается без противоречия §5 StyleSheet)
+  - [ ] RF-D2. После **первого** падения RNTL/`useTheme` без контекста: ввести `renderWithRestyle` (например `satib/test-utils/renderWithRestyle.tsx`) и задокументировать в `memory-bank/systemPatterns.md` одну строку «как рендерить изолированно» (scope: **tests** | **docs**, depends on: none, DoD: падающий тест зелёный; вызовов дублирующего `<AppRestyleProvider>` в N файлах не больше чем до рефактора волны)
 
 - [x] Modal system unification: shared modal molecules + typography normalization [discovered-by: van]
   - RFC:
@@ -404,8 +406,12 @@
 - [ ] **Mobile + docs:** задокументировать и настроить **Google Maps API keys** (Android/iOS / EAS secrets) для fallback-ветки `react-native-maps`, когда `EXPO_PUBLIC_YANDEX_MAPKIT_API_KEY` не задан (scope: mobile | docs, priority: medium) [discovered-by: reflect]
 - [ ] **Product/analytics (optional):** добавить в `pickedMap` или в telemetry явный признак `mapEngine: 'yandex' | 'google'` при сохранении точки с map picker (scope: mobile, priority: low) [discovered-by: reflect]
 - [ ] **Tests:** Maestro smoke для `CategoryFiltersMapPicker` в двух режимах (с ключом Яндекса / без — Google fallback) (scope: tests, priority: low) [discovered-by: reflect]
+- [ ] **infra:** закоммитить **остаток** `satib/package.json` + `pnpm-lock.yaml` (например `expo-image`, `expo-location`, `react-native-maps`, `react-native-webview`, `react-native-yamap`), выведенный из-под RF-B1 split; иначе `git clone` без локального восстановления ломает map-picker (scope: **infra**, priority: **high**) [discovered-by: build, Crystal RF-B1 follow-up]
 
 - [ ] **Crystal (optional):** Maestro smoke на смену системной темы (когда будет эталонный экран + стабильные `testID`) — см. RFC Open Questions (scope: tests, priority: low) [discovered-by: sync_rfc]
+- [ ] **Tests:** unit tests для `remTokenToPx` (NaN, пустая строка, не-`rem`) — вынести pure-функцию из `restyleTheme.ts` при необходимости (scope: tests, priority: low) [discovered-by: microtasks]
+- [ ] **Mobile:** Crystal **wave 4+**: чаты, профиль, категории/фильтры, прочие модалки — инвентаризация hex после закрытия RF-C3c (scope: mobile, priority: medium) [discovered-by: microtasks]
+- [ ] **Shared (optional):** строгий union ключей `colors` / codegen от Polaris — RFC Open Q2 (scope: shared, priority: low) [discovered-by: microtasks]
 
 - [ ] Chat modal parity: подключить `ChatContextActionsModal` и `ChatCategoriesModal` в реальный `ChatDialog` flow (вместо fallback/legacy сценариев), добавить integration tests на action/callback chain (scope: mobile, priority: medium) [discovered-by: microtasks]
 - [ ] Advertisement modal flows: привязать `ListingActionsModal` к реальным handlers (`edit/autorenew/deactivate`) на уровне connected screen (scope: mobile, priority: medium) [discovered-by: microtasks]
