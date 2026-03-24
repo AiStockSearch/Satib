@@ -1,12 +1,16 @@
-import React, { memo, useMemo } from 'react';
+import React, { memo, useCallback, useMemo } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
+import { ActionModal } from '@/components/Modal/ActionModal';
 import type { SettingsActionRowModel } from '@/components/Molecules/SettingsActionRow';
 import { useColorScheme } from '@/components/useColorScheme';
+import { tokenManager } from '@/core/auth/TokenManager';
+import { useAuth } from '@/navigation/auth/AuthContext';
+import { useModalVisible } from '@/wrapper/Modal/action.modal';
 import {
   PROFILE_ACTION_ROW_TEMPLATES,
   PROFILE_FINANCE_ROW_TEMPLATES,
@@ -22,6 +26,8 @@ export const ProfileScreen = memo(function ProfileScreen() {
   const scheme = useColorScheme();
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
+  const { signOut } = useAuth();
+  const { visible: logoutModalVisible, show: showLogoutModal, hide: hideLogoutModal } = useModalVisible();
 
   const screenBg = scheme === 'dark' ? 'rgba(255,255,255,0.03)' : '#F2F3F5';
   const separatorColor = scheme === 'dark' ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.08)';
@@ -78,10 +84,17 @@ export const ProfileScreen = memo(function ProfileScreen() {
       {
         ...PROFILE_LOGOUT_ROW_TEMPLATE,
         label: labels[PROFILE_LOGOUT_ROW_TEMPLATE.labelKey],
+        onPress: showLogoutModal,
       },
     ],
-    [labels]
+    [labels, showLogoutModal]
   );
+
+  const onConfirmLogout = useCallback(() => {
+    hideLogoutModal();
+    signOut();
+    void tokenManager.clearTokens('manual_logout');
+  }, [hideLogoutModal, signOut]);
 
   const viewProps = useMemo<ProfileViewProps>(
     () => ({
@@ -99,6 +112,20 @@ export const ProfileScreen = memo(function ProfileScreen() {
     [screenBg, financeRows, actionRows, logoutRows, separatorColor, insets.bottom, insets.top]
   );
 
-  return <ProfileView {...viewProps} />;
+  return (
+    <>
+      <ProfileView {...viewProps} />
+      <ActionModal
+        visible={logoutModalVisible}
+        title={i18n._(t`Выйти из аккаунта?`)}
+        description={i18n._(t`Вы действительно хотите завершить текущую сессию?`)}
+        primaryLabel={i18n._(t`Выйти`)}
+        secondaryLabel={i18n._(t`Отмена`)}
+        onPrimaryPress={onConfirmLogout}
+        onSecondaryPress={hideLogoutModal}
+        testIDPrefix='profile-logout-modal'
+      />
+    </>
+  );
 });
 

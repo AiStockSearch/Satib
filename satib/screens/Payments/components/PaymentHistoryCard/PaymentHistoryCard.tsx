@@ -14,45 +14,56 @@ export const PaymentHistoryCard = memo(function PaymentHistoryCard({ item }: Pay
   return (
     <View style={styles.card} testID={`payment-card-${item.id}`}>
       <View style={styles.topRow}>
-        <Typography variant='t' weight='regular' style={styles.title}>
+        <Typography weight='regular' style={styles.title}>
           {item.title}
         </Typography>
         <View style={styles.amountWrap}>
-          <Typography variant='t' weight='semibold' style={[styles.amount, { color: item.amountColor }]}>
+          <Typography weight='medium' style={[styles.amount, { color: item.amountColor }]}>
             {item.amountText}
           </Typography>
-          <Typography variant='caption' weight='regular' style={styles.balance}>
+          <Typography weight='regular' style={styles.balance}>
             {item.balanceText}
           </Typography>
         </View>
       </View>
 
-      {item.detailsTitle ? (
-        <Typography variant='body' weight='medium' style={[styles.detailsTitle, { color: item.detailsTitleColor ?? '#5A9AC7' }]} numberOfLines={1}>
-          {item.detailsTitle}
-        </Typography>
-      ) : null}
+      <View style={styles.detailsRow}>
+        {item.detailsTitle ? (
+          <Typography weight='regular' numberOfLines={2} style={[styles.detailsTitle, { color: item.detailsTitleColor ?? '#5A9AC7' }]} numberOfLines={1}>
+            {item.detailsTitle}
+          </Typography>
+        ) : null}
+        {item.validUntilText ? (
+          <Typography weight='light' style={styles.validUntil}>
+            {item.validUntilText}
+          </Typography>
+        ) : null}
+      </View>
 
-      {item.validUntilText ? (
-        <Typography variant='body' weight='regular' style={styles.validUntil}>
-          {item.validUntilText}
+      <View style={styles.metaRow}>
+        <Typography weight='regular' style={styles.metaText}>
+          {item.orderNumberText}
         </Typography>
-      ) : null}
-
-      <Typography variant='caption' weight='regular' style={styles.metaText}>
-        {item.orderNumberText}
-      </Typography>
-      <Typography variant='caption' weight='regular' style={styles.metaText}>
-        {item.dateText}
-      </Typography>
+        <Typography weight='regular' style={styles.metaText}>
+          {item.dateText}
+        </Typography>
+      </View>
     </View>
   );
 });
 
 const styles = StyleSheet.create({
+  detailsRow: {
+    marginTop: vs(10),
+    gap: s(4),
+  },
+  metaRow: {
+    gap: s(2),
+    marginTop: vs(10),
+  },
   card: {
     borderRadius: 12,
-    backgroundColor: '#FAFAFB',
+    backgroundColor: '#fff',
     paddingHorizontal: s(14),
     paddingVertical: vs(12),
   },
@@ -60,30 +71,51 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     justifyContent: 'space-between',
-    gap: s(8),
   },
   title: {
-    flex: 1,
     color: '#2F3032',
+    fontSize: s(14),
+    fontWeight: '500',
+    lineHeight: s(14),
+    letterSpacing: -s(0.25),
   },
   amountWrap: {
-    alignItems: 'flex-end',
+    flexDirection: 'column',
+    gap: s(4),
   },
-  amount: {},
+  amount: {
+    color: '#3A3B3D',
+    fontSize: s(14),
+    textTransform: 'uppercase',
+    textAlign: 'right',
+    fontWeight: '500',
+    lineHeight: s(14),
+  },
   balance: {
-    marginTop: vs(2),
-    color: 'rgba(0,0,0,0.45)',
+    color: '#3A3B3D',
+    fontSize: s(12),
+    textAlign: 'right',
+    fontWeight: '500',
+    lineHeight: s(12),
   },
   detailsTitle: {
-    marginTop: vs(4),
+    color: '#4CB1F3',
+    fontSize: s(12),
+    fontWeight: '500',
+    lineHeight: s(12),
+    letterSpacing: -s(0.25),
   },
   validUntil: {
-    marginTop: vs(2),
     color: 'rgba(0,0,0,0.45)',
+    fontSize: s(12),
+    fontWeight: '400',
+    lineHeight: s(12),
   },
   metaText: {
-    marginTop: vs(4),
     color: 'rgba(0,0,0,0.35)',
+    fontSize: s(12),
+    fontWeight: '400',
+    lineHeight: s(12),
   },
 });
 

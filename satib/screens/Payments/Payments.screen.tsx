@@ -5,7 +5,7 @@ import { SymbolView } from 'expo-symbols';
 
 import { AppHeader } from '@/wrapper/AppHeader';
 import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
-import { Typography } from '@/components/Typography';
+import { SortSelectWithSearch } from '@/components/Molecules/SortSelectWithSearch';
 import { s, vs } from '@/utils/scale';
 
 import type { PaymentItemModel, PaymentsViewProps } from './Payments.types';
@@ -15,9 +15,12 @@ export const PaymentsView = memo(function PaymentsView({
   screenBg,
   headerTitle,
   filterLabel,
+  filterDescription,
+  sortOptions,
+  selectedSortId,
   items,
   onPressBack,
-  onPressFilter,
+  onSelectSorting,
   onPressSearch,
 }: PaymentsViewProps) {
   const renderItem = useCallback(
@@ -30,13 +33,17 @@ export const PaymentsView = memo(function PaymentsView({
       <AppHeader title={headerTitle} canGoBack onPressBack={onPressBack} />
 
       <View style={styles.filterRow}>
-        <Pressable onPress={onPressFilter} style={styles.filterButton} testID='payments-filter' accessibilityRole='button'>
-          <SymbolView name={'arrow.up.arrow.down' as any} size={16} tintColor='rgba(0,0,0,0.5)' />
-          <Typography variant='body' weight='regular' style={styles.filterText}>
-            {filterLabel}
-          </Typography>
-          <SymbolView name={{ ios: 'chevron.down', android: 'expand_more', web: 'expand_more' }} size={16} tintColor='rgba(0,0,0,0.5)' />
-        </Pressable>
+        <View style={styles.filterBtn}>
+
+          <SortSelectWithSearch
+            title={filterLabel}
+            value={filterDescription}
+            options={sortOptions}
+            selectedId={selectedSortId}
+            onSelect={onSelectSorting}
+            testIDPrefix='payments-filter'
+          />
+        </View>
 
         <Pressable onPress={onPressSearch} style={styles.searchButton} testID='payments-search' accessibilityRole='button'>
           <SymbolView name='magnifyingglass' size={18} tintColor='rgba(0,0,0,0.5)' />
@@ -52,11 +59,21 @@ export const PaymentsView = memo(function PaymentsView({
         contentContainerStyle={styles.listContent}
         ListFooterComponent={<View style={{ height: TAB_BAR_HEIGHT + vs(20) }} />}
       />
+
     </View>
   );
 });
 
 const styles = StyleSheet.create({
+  filterBtn: {
+    flex: 1,
+    borderWidth: 1,
+    minHeight: vs(38),
+    backgroundColor: '#fff',
+    borderColor: 'rgba(0,0,0,0.08)',
+    borderRadius: s(12),
+    position: 'relative',
+  },
   screen: { flex: 1 },
   filterRow: {
     flexDirection: 'row',
@@ -66,25 +83,11 @@ const styles = StyleSheet.create({
     marginTop: vs(8),
     marginBottom: vs(10),
   },
-  filterButton: {
-    flex: 1,
-    minHeight: vs(42),
-    borderRadius: 10,
-    backgroundColor: '#F1F2F4',
-    paddingHorizontal: s(12),
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: s(8),
-  },
-  filterText: {
-    flex: 1,
-    color: '#3A3B3D',
-  },
   searchButton: {
-    width: s(42),
-    height: s(42),
+    width: vs(35),
+    height: vs(35),
     borderRadius: 10,
-    backgroundColor: '#F1F2F4',
+    backgroundColor: '#fff',
     alignItems: 'center',
     justifyContent: 'center',
   },

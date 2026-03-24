@@ -7,6 +7,7 @@ import { useSearch } from '@/core/react/contexts/SearchContext';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import type { AppStackParamList } from '@/navigation/types';
 import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
+import type { SortSelectOption } from '@/components/Molecules/SortSelectWithSearch';
 
 import { RealEstateCategoryView } from './RealEstateCategory.screen';
 import type { HomeCategory, HomeSectionItem } from '@/screens/Home/Home.types';
@@ -22,7 +23,22 @@ export function RealEstateCategoryScreen({ navigation }: Props) {
   const { i18n } = useLingui();
   const { searchQueries } = useSearch();
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedSortId, setSelectedSortId] = useState('new');
   const baselineFilters = useMemo(() => buildDefaultCategoryFiltersPayload(i18n), [i18n]);
+  const sortOptions = useMemo<SortSelectOption[]>(
+    () => [
+      { id: 'new', label: i18n._(t`Новые`) },
+      { id: 'old', label: i18n._(t`Старые`) },
+      { id: 'positive', label: i18n._(t`Положительные`) },
+      { id: 'negative', label: i18n._(t`Отрицательные`) },
+      { id: 'with-photo', label: i18n._(t`С фото`) },
+    ],
+    [i18n]
+  );
+  const selectedSortLabel = useMemo(() => {
+    const selected = sortOptions.find((x) => x.id === selectedSortId);
+    return selected?.label ?? i18n._(t`Новые`);
+  }, [i18n, selectedSortId, sortOptions]);
 
   const activeFiltersCount = useMemo(() => {
     const applied = getLastSearchFilterPayload(searchQueries);
@@ -161,7 +177,7 @@ export function RealEstateCategoryScreen({ navigation }: Props) {
     [i18n, navigation]
   );
 
-  const onSelectSort = useCallback((_sortId: string) => undefined, []);
+  const onSelectSort = useCallback((sortId: string) => setSelectedSortId(sortId), []);
 
   return (
     <RealEstateCategoryView
@@ -175,6 +191,9 @@ export function RealEstateCategoryScreen({ navigation }: Props) {
       onPressFilters={() => navigation.navigate(APP_ROUTER.CategoryFilters)}
       onPressSubcategory={onPressSubcategory}
       onPressItem={onPressItem}
+      selectedSortId={selectedSortId}
+      sortDescription={selectedSortLabel}
+      sortOptions={sortOptions}
       onSelectSort={onSelectSort}
     />
   );

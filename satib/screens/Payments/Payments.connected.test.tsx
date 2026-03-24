@@ -1,6 +1,6 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
-import { render } from '@testing-library/react-native';
+import { act, render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 
@@ -48,7 +48,23 @@ describe('Payments.connected', () => {
 
     expect(capturedProps.headerTitle).toBe('Платежи');
     expect(capturedProps.filterLabel).toBe('Сортировать по');
+    expect(capturedProps.filterDescription).toBe('Новые');
     expect(capturedProps.items).toHaveLength(6);
+  });
+
+  it('updates filter label after selecting sorting option', () => {
+    mockCanGoBack.mockReturnValue(true);
+
+    render(
+      <LinguiProvider>
+        <PaymentsScreen />
+      </LinguiProvider>
+    );
+
+    act(() => {
+      capturedProps.onSelectSorting('old');
+    });
+    expect(capturedProps.filterDescription).toBe('Старые');
   });
 
   it('goBack when canGoBack=true', () => {

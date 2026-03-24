@@ -15,6 +15,16 @@ jest.mock('./Profile.screen', () => ({
   },
 }));
 
+jest.mock('@/components/Modal/ActionModal', () => ({
+  ActionModal: () => null,
+}));
+
+jest.mock('@/navigation/auth/AuthContext', () => ({
+  useAuth: () => ({
+    signOut: jest.fn(),
+  }),
+}));
+
 const mockNavigate = jest.fn();
 
 jest.mock('@react-navigation/native', () => ({

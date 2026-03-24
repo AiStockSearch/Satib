@@ -1,9 +1,10 @@
-import React, { memo, useCallback, useMemo } from 'react';
+import React, { memo, useCallback, useMemo, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
+import type { SortSelectOption } from '@/components/Molecules/SortSelectWithSearch';
 import { useColorScheme } from '@/components/useColorScheme';
 
 import { PaymentsView } from './Payments.screen';
@@ -79,6 +80,26 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
   const { i18n } = useLingui();
   const scheme = useColorScheme();
   const navigation = useNavigation();
+  const [selectedSortId, setSelectedSortId] = useState('new');
+  const sortOptions = useMemo<SortSelectOption[]>(
+    () => [
+      { id: 'new', label: i18n._(t`Новые`) },
+      { id: 'old', label: i18n._(t`Старые`) },
+      { id: 'positive', label: i18n._(t`Положительные`) },
+      { id: 'negative', label: i18n._(t`Отрицательные`) },
+      { id: 'with-photo', label: i18n._(t`С фото`) },
+    ],
+    [i18n]
+  );
+
+
+  const selectedSortLabel = useMemo(() => {
+    if (selectedSortId === 'old') return i18n._(t`Старые`);
+    if (selectedSortId === 'positive') return i18n._(t`Положительные`);
+    if (selectedSortId === 'negative') return i18n._(t`Отрицательные`);
+    if (selectedSortId === 'with-photo') return i18n._(t`С фото`);
+    return i18n._(t`Новые`);
+  }, [i18n, selectedSortId]);
 
   const onPressBack = useCallback(() => {
     if (navigation.canGoBack()) {
@@ -92,13 +113,16 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
     () => ({
       screenBg: scheme === 'dark' ? 'rgba(255,255,255,0.03)' : '#F3F4F6',
       headerTitle: i18n._(t`Платежи`),
-      filterLabel: i18n._(t`Сортировать по`),
+      filterLabel: `${i18n._(t`Сортировать по`)}`,
+      filterDescription: selectedSortLabel,
+      sortOptions,
+      selectedSortId,
       items: paymentsMock,
       onPressBack,
-      onPressFilter: () => undefined,
+      onSelectSorting: setSelectedSortId,
       onPressSearch: () => undefined,
     }),
-    [i18n, onPressBack, scheme]
+    [i18n, onPressBack, scheme, selectedSortId, selectedSortLabel, sortOptions]
   );
 
   return <PaymentsView {...viewProps} />;

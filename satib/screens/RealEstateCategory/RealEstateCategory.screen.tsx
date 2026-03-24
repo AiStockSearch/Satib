@@ -1,13 +1,14 @@
-import React, { memo, useMemo, useState } from 'react';
+import React, { memo, useMemo } from 'react';
 import { Pressable, SectionList, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SymbolView } from 'expo-symbols';
 import { vs } from 'react-native-size-matters';
 
+import type { SortSelectOption } from '@/components/Molecules/SortSelectWithSearch';
 import { HomeAccordionBlock } from '@/components/Organisms/HomeAccordionBlock';
 import { HomeRecommendationsGrid } from '@/components/Organisms/HomeRecommendationsGrid';
 import { HomeSubcategoriesHorizontalGridCarousel } from '@/components/Organisms/HomeSubcategoriesHorizontalGridCarousel';
-import { SortingModal } from '@/components/Modal/SortingModal';
+import { SortSelectWithSearch } from '@/components/Molecules/SortSelectWithSearch';
 import { Typography } from '@/components/Typography';
 import { View as ThemedView } from '@/components/Themed';
 import type { HomeCategory, HomeSectionItem } from '@/screens/Home/Home.types';
@@ -40,39 +41,43 @@ export type RealEstateCategoryViewProps = {
   onPressFilters: () => void;
   onPressSubcategory: (category: HomeCategory) => void;
   onPressItem: (item: HomeSectionItem) => void;
-  onSelectSort?: (sortId: string) => void;
+  selectedSortId: string;
+  sortDescription: string;
+  sortOptions: SortSelectOption[];
+  onSelectSort: (sortId: string) => void;
 };
 
 function RealEstateSortFilterToolbar({
   sortLabel,
+  sortDescription,
+  sortOptions,
+  selectedSortId,
   filtersLabel,
   activeFiltersCount,
-  onPressSort,
+  onSelectSort,
   onPressFilters,
 }: {
   sortLabel: string;
+  sortDescription: string;
+  sortOptions: SortSelectOption[];
+  selectedSortId: string;
   filtersLabel: string;
   activeFiltersCount: number;
-  onPressSort: () => void;
+  onSelectSort: (sortId: string) => void;
   onPressFilters: () => void;
 }) {
   return (
     <View style={toolbarStyles.toolbar} testID='real-estate-category-sort-filter-toolbar'>
-      <Pressable
-        accessibilityRole='button'
-        testID='real-estate-category-sort'
-        onPress={onPressSort}
-        style={toolbarStyles.sortBtn}
-      >
-        <SymbolView
-          name={{ ios: 'arrow.up.arrow.down', android: 'swap_vert', web: 'swap_vert' }}
-          size={s(16)}
-          tintColor='rgba(0,0,0,0.55)'
+      <View style={toolbarStyles.sortBtn}>
+        <SortSelectWithSearch
+          title={sortLabel}
+          value={sortDescription}
+          options={sortOptions}
+          selectedId={selectedSortId}
+          onSelect={onSelectSort}
+          testIDPrefix='real-estate-category-sort'
         />
-        <Typography variant='t' weight='medium' style={toolbarStyles.sortLabel}>
-          {sortLabel}
-        </Typography>
-      </Pressable>
+      </View>
       <Pressable
         accessibilityRole='button'
         testID='real-estate-category-filters'
@@ -110,10 +115,12 @@ export const RealEstateCategoryView = memo(function RealEstateCategoryView({
   onPressFilters,
   onPressSubcategory,
   onPressItem,
+  selectedSortId,
+  sortDescription,
+  sortOptions,
   onSelectSort,
 }: RealEstateCategoryViewProps) {
   const insets = useSafeAreaInsets();
-  const [sortModalVisible, setSortModalVisible] = useState(false);
 
   const sections = useMemo(
     (): Array<{ title: string; data: RealEstateBlock[] }> => [
@@ -155,16 +162,6 @@ export const RealEstateCategoryView = memo(function RealEstateCategoryView({
         rightActions={rightActions}
       />
 
-      <SortingModal
-        visible={sortModalVisible}
-        title={vm.sortModalTitle}
-        closeLabel={vm.closeModalLabel}
-        onClose={() => setSortModalVisible(false)}
-        onSelect={(id) => {
-          setSortModalVisible(false);
-          onSelectSort?.(id);
-        }}
-      />
       <SectionList
         testID='real-estate-category-section-list'
         sections={sections}
@@ -189,9 +186,12 @@ export const RealEstateCategoryView = memo(function RealEstateCategoryView({
               return (
                 <RealEstateSortFilterToolbar
                   sortLabel={vm.sortLabel}
+                  sortDescription={sortDescription}
+                  sortOptions={sortOptions}
+                  selectedSortId={selectedSortId}
                   filtersLabel={vm.filtersLabel}
                   activeFiltersCount={vm.activeFiltersCount}
-                  onPressSort={() => setSortModalVisible(true)}
+                  onSelectSort={onSelectSort}
                   onPressFilters={onPressFilters}
                 />
               );
@@ -244,24 +244,16 @@ const toolbarStyles = StyleSheet.create({
     gap: s(10),
   },
   sortBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: s(6),
     flex: 1,
-    height: TOOLBAR_BTN_HEIGHT,
-    paddingHorizontal: s(12),
+    borderWidth: 1,
+    backgroundColor: '#fff',
+    borderColor: 'rgba(0,0,0,0.08)',
     borderRadius: s(12),
-    backgroundColor: 'rgba(0,0,0,0.06)',
-  },
-  sortLabel: {
-    color: 'rgba(0,0,0,0.85)',
-    fontSize: s(14),
-    fontWeight: '500',
-    lineHeight: s(16),
+    position: 'relative',
+    minHeight: TOOLBAR_BTN_HEIGHT,
   },
   filterBtn: {
-    flex: 1,
+    flex: 0.4,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',

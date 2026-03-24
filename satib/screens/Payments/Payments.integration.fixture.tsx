@@ -36,9 +36,15 @@ function buildProps(overrides: Partial<PaymentsViewProps> = {}): PaymentsViewPro
     screenBg: '#F3F4F6',
     headerTitle: 'Платежи',
     filterLabel: 'Сортировать по',
+    filterDescription: 'Новые',
+    sortOptions: [
+      { id: 'new', label: 'Новые' },
+      { id: 'old', label: 'Старые' },
+    ],
+    selectedSortId: 'new',
     items: sampleItems,
     onPressBack: () => undefined,
-    onPressFilter: () => undefined,
+    onSelectSorting: () => undefined,
     onPressSearch: () => undefined,
     ...overrides,
   };

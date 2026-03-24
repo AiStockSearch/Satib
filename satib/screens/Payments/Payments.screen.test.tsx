@@ -16,7 +16,7 @@ jest.mock('expo-symbols', () => {
   };
 });
 
-jest.mock('@/components/AppHeader', () => {
+jest.mock('@/wrapper/AppHeader', () => {
   const React = require('react');
   const { View, Pressable, Text } = require('react-native');
   return {
@@ -41,6 +41,24 @@ jest.mock('@/components/AppHeader', () => {
   };
 });
 
+jest.mock('@/components/Molecules/SortSelectWithSearch', () => {
+  const React = require('react');
+  const { Pressable, Text } = require('react-native');
+  return {
+    SortSelectWithSearch: ({
+      onSelect,
+      value,
+    }: {
+      onSelect: (id: string) => void;
+      value: string;
+    }) => (
+      <Pressable testID='payments-filter' onPress={() => onSelect('old')}>
+        <Text>{value}</Text>
+      </Pressable>
+    ),
+  };
+});
+
 function buildProps(overrides: Partial<PaymentsViewProps> = {}): PaymentsViewProps {
   const items: PaymentItemModel[] = [
     {
@@ -58,9 +76,15 @@ function buildProps(overrides: Partial<PaymentsViewProps> = {}): PaymentsViewPro
     screenBg: '#F3F4F6',
     headerTitle: 'Платежи',
     filterLabel: 'Сортировать по',
+    filterDescription: 'Новые',
+    sortOptions: [
+      { id: 'new', label: 'Новые' },
+      { id: 'old', label: 'Старые' },
+    ],
+    selectedSortId: 'new',
     items,
     onPressBack: jest.fn(),
-    onPressFilter: jest.fn(),
+    onSelectSorting: jest.fn(),
     onPressSearch: jest.fn(),
     ...overrides,
   };
@@ -78,20 +102,20 @@ describe('PaymentsView', () => {
     expect(getByText('Оплата')).toBeTruthy();
   });
 
-  it('invokes onPressFilter and onPressSearch', () => {
-    const onPressFilter = jest.fn();
+  it('invokes onSelectSorting and onPressSearch', () => {
+    const onSelectSorting = jest.fn();
     const onPressSearch = jest.fn();
 
     const { getByTestId } = render(
       <LinguiProvider>
-        <PaymentsView {...buildProps({ onPressFilter, onPressSearch })} />
+        <PaymentsView {...buildProps({ onSelectSorting, onPressSearch })} />
       </LinguiProvider>
     );
 
     fireEvent.press(getByTestId('payments-filter'));
     fireEvent.press(getByTestId('payments-search'));
 
-    expect(onPressFilter).toHaveBeenCalledTimes(1);
+    expect(onSelectSorting).toHaveBeenCalledWith('old');
     expect(onPressSearch).toHaveBeenCalledTimes(1);
   });
 

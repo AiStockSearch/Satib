@@ -1,3 +1,5 @@
+import type { SortSelectOption } from '@/components/Molecules/SortSelectWithSearch';
+
 export type PaymentItemModel = {
   id: string;
   title: string;
@@ -15,9 +17,12 @@ export type PaymentsViewProps = {
   screenBg: string;
   headerTitle: string;
   filterLabel: string;
+  filterDescription: string;
+  sortOptions: SortSelectOption[];
+  selectedSortId: string;
   items: PaymentItemModel[];
   onPressBack: () => void;
-  onPressFilter: () => void;
+  onSelectSorting: (id: string) => void;
   onPressSearch: () => void;
 };
 
