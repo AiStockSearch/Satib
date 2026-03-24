@@ -1,16 +1,24 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
-import { render } from '@testing-library/react-native';
+import { act, render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 
 import { SettingsScreen } from './Settings.connected';
 
 let capturedProps: any;
+let capturedActionModalProps: any;
 
 jest.mock('./Settings.screen', () => ({
   SettingsScreenView: (props: any) => {
     capturedProps = props;
+    return null;
+  },
+}));
+
+jest.mock('@/components/Modal/ActionModal', () => ({
+  ActionModal: (props: any) => {
+    capturedActionModalProps = props;
     return null;
   },
 }));
@@ -39,9 +47,10 @@ describe('Settings.connected', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     capturedProps = undefined;
+    capturedActionModalProps = undefined;
   });
 
-  it('wires row navigation for notifications', () => {
+  it('wires row actions and opens delete modal', () => {
     mockCanGoBack.mockReturnValue(false);
 
     render(
@@ -69,13 +78,18 @@ describe('Settings.connected', () => {
     editEmail.onPress();
     requisites.onPress();
     notifications.onPress();
-    deleteAccount.onPress();
+    act(() => {
+      deleteAccount.onPress();
+    });
 
     expect(mockNavigate).toHaveBeenNthCalledWith(1, 'EditContacts');
     expect(mockNavigate).toHaveBeenNthCalledWith(2, 'EditEmail');
     expect(mockNavigate).toHaveBeenNthCalledWith(3, 'RequisitesSettings');
-    expect(mockNavigate).toHaveBeenNthCalledWith(4, 'Notifications');
-    expect(mockNavigate).toHaveBeenNthCalledWith(5, 'DeleteAccount');
+    expect(mockNavigate).toHaveBeenNthCalledWith(4, 'NotificationsSettings');
+    expect(mockNavigate).toHaveBeenCalledTimes(4);
+
+    expect(capturedActionModalProps.visible).toBe(true);
+    expect(capturedActionModalProps.testIDPrefix).toBe('delete-account-modal');
   });
 
   it('goBack button navigates Home when canGoBack=false', () => {

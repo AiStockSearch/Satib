@@ -1,11 +1,11 @@
 import React, { memo } from 'react';
-import { Image, Pressable, StyleSheet, View } from 'react-native';
-import { SymbolView } from 'expo-symbols';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Typography } from '@/components/Typography';
 import { ms, s, vs } from '@/utils/scale';
 
 import type { NotificationsItemModel } from '../../Notifications.types';
+import { NotificationFeedItemVisual } from './NotificationFeedItemVisual';
 
 type NotificationFeedItemProps = {
   item: NotificationsItemModel;
@@ -24,39 +24,18 @@ export const NotificationFeedItem = memo(function NotificationFeedItem({
       onPress={onPress ? () => onPress(item.id) : undefined}
       disabled={!onPress}
     >
-      <View style={[styles.iconWrap, { backgroundColor: item.iconBackground }]}>
-        {item.avatarUri ? (
-          <Image source={{ uri: item.avatarUri }} style={styles.avatar} resizeMode='cover' />
-        ) : (
-          <SymbolView name={item.iconName} size={s(16)} tintColor={item.iconColor} />
-        )}
-        {item.iconBadgeName ? (
-          <View
-            style={[
-              styles.iconBadge,
-              { backgroundColor: item.iconBadgeBackground ?? '#DA354D' },
-            ]}
-          >
-            <SymbolView
-              name={item.iconBadgeName}
-              size={s(8)}
-              tintColor={item.iconBadgeColor ?? '#FFFFFF'}
-            />
-          </View>
-        ) : null}
-        {item.unread ? <View style={styles.unreadDot} /> : null}
-      </View>
+      <NotificationFeedItemVisual item={item} />
 
       <View style={styles.content}>
         <View style={styles.titleRow}>
-          <Typography variant='caption' weight='semibold' style={styles.title} numberOfLines={1}>
+          <Typography  weight='medium' style={styles.title} numberOfLines={1}>
             {item.title}
           </Typography>
-          <Typography variant='micro' weight='regular' style={styles.time} numberOfLines={1}>
+          <Typography  weight='regular' style={styles.time} numberOfLines={1}>
             {item.time}
           </Typography>
         </View>
-        <Typography variant='caption' weight='regular' style={styles.message} numberOfLines={2}>
+        <Typography  weight='regular' style={styles.message} numberOfLines={2}>
           {item.message}
         </Typography>
       </View>
@@ -66,7 +45,7 @@ export const NotificationFeedItem = memo(function NotificationFeedItem({
 
 const styles = StyleSheet.create({
   card: {
-    minHeight: vs(88),
+    minHeight: vs(32),
     borderRadius: ms(10),
     paddingHorizontal: s(12),
     paddingVertical: vs(14),
@@ -82,42 +61,9 @@ const styles = StyleSheet.create({
   cardPressed: {
     opacity: 0.86,
   },
-  iconWrap: {
-    width: s(34),
-    height: s(34),
-    borderRadius: ms(999),
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'visible',
-  },
-  avatar: {
-    width: '100%',
-    height: '100%',
-    borderRadius: ms(999),
-  },
-  iconBadge: {
-    position: 'absolute',
-    right: -s(2),
-    bottom: -vs(2),
-    width: s(14),
-    height: s(14),
-    borderRadius: ms(999),
-    borderWidth: 1,
-    borderColor: '#FFFFFF',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  unreadDot: {
-    position: 'absolute',
-    top: -vs(2),
-    left: -s(2),
-    width: s(6),
-    height: s(6),
-    borderRadius: ms(999),
-    backgroundColor: '#4CAF50',
-  },
   content: {
     flex: 1,
+    gap: vs(8),
   },
   titleRow: {
     flexDirection: 'row',
@@ -128,15 +74,17 @@ const styles = StyleSheet.create({
   title: {
     color: '#232325',
     flex: 1,
-    lineHeight: vs(16),
+    lineHeight: vs(12),
+    fontSize: s(12),
   },
   time: {
     color: '#969DA3',
-    lineHeight: vs(14),
+    lineHeight: vs(12),
+    fontSize: s(10),
   },
   message: {
     color: '#969DA3',
-    marginTop: vs(6),
-    lineHeight: vs(16),
+    fontSize: s(12),
+    lineHeight: vs(14),
   },
 });

@@ -25,7 +25,6 @@ export const AppHeaderTitleListingCenter = memo(function AppHeaderTitleListingCe
     <View style={styles.titleAbsoluteWrap} pointerEvents='none'>
       <View style={styles.textColumn}>
         <Typography
-          variant='h1'
           weight='semibold'
           numberOfLines={1}
           style={[styles.title, { color: textColor }]}
@@ -61,7 +60,8 @@ const styles = StyleSheet.create({
   },
   title: {
     textAlign: 'center',
-    lineHeight: vs(22),
+    lineHeight: vs(18),
+    fontSize: s(16),
   },
   description: {
     textAlign: 'center',

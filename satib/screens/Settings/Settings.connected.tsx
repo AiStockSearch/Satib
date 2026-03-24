@@ -5,8 +5,11 @@ import { useNavigation } from '@react-navigation/native';
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
+import { ActionModal } from '@/components/Modal/ActionModal';
 import type { SettingsActionRowModel } from '@/components/Molecules/SettingsActionRow';
 import { useColorScheme } from '@/components/useColorScheme';
+import { APP_ROUTER } from '@/constants/ROUTER';
+import { useModalVisible } from '@/wrapper/Modal/action.modal';
 
 import { SettingsScreenView } from './Settings.screen';
 import type { SettingsBlockModel } from './Settings.types';
@@ -17,6 +20,7 @@ export const SettingsScreen = memo(function SettingsScreen() {
   const insets = useSafeAreaInsets();
 
   const navigation = useNavigation();
+  const { visible, show, hide } = useModalVisible();
 
   const screenBg = scheme === 'dark' ? 'rgba(255,255,255,0.03)' : '#F2F3F5';
   const cardBg = scheme === 'dark' ? 'rgba(255,255,255,0.06)' : '#FFFFFF';
@@ -37,8 +41,10 @@ export const SettingsScreen = memo(function SettingsScreen() {
   const onPressEditContacts = useCallback(() => navigation.navigate('EditContacts' as never), [navigation]);
   const onPressEditEmail = useCallback(() => navigation.navigate('EditEmail' as never), [navigation]);
   const onPressRequisites = useCallback(() => navigation.navigate('RequisitesSettings' as never), [navigation]);
-  const onPressNotifications = useCallback(() => navigation.navigate('Notifications' as never), [navigation]);
-  const onPressDeleteAccount = useCallback(() => navigation.navigate('DeleteAccount' as never), [navigation]);
+  const onPressNotifications = useCallback(() => navigation.navigate(APP_ROUTER.NotificationsSettings as never), [navigation]);
+  const onPressDeleteAccount = useCallback(() => {
+    show();
+  }, [show]);
 
   const blocks = useMemo<SettingsBlockModel[]>(
     () => {
@@ -76,15 +82,27 @@ export const SettingsScreen = memo(function SettingsScreen() {
   );
 
   return (
-    <SettingsScreenView
-      screenBg={screenBg}
-      cardBorder={cardBorder}
-      separatorColor={separatorColor}
-      bottomInset={insets.bottom}
-      blocks={blocks}
-      headerTitle={headerTitle}
-      onPressBack={onPressBack}
-    />
+    <>
+      <SettingsScreenView
+        screenBg={screenBg}
+        cardBorder={cardBorder}
+        separatorColor={separatorColor}
+        bottomInset={insets.bottom}
+        blocks={blocks}
+        headerTitle={headerTitle}
+        onPressBack={onPressBack}
+      />
+      <ActionModal
+        visible={visible}
+        title={i18n._(t`Удалить аккаунт?`)}
+        description={i18n._(t`После удаления все ваши данные, объявления и сообщения будут безвозвратно удалены`)}
+        primaryLabel={i18n._(t`Удалить навсегда`)}
+        secondaryLabel={i18n._(t`Отмена`)}
+        onPrimaryPress={hide}
+        onSecondaryPress={hide}
+        testIDPrefix='delete-account-modal'
+      />
+    </>
   );
 });
 

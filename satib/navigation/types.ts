@@ -28,6 +28,7 @@ export type AppStackParamList = {
   CreateListing: undefined;
   Details: { itemId: string; title?: string };
   Notifications: undefined;
+  NotificationsSettings: undefined;
   Advertisement: undefined;
   Reviews: undefined;
   Payments: undefined;

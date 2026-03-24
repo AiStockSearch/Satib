@@ -18,6 +18,7 @@ export const APP_ROUTER = {
   CreateListing: 'CreateListing',
   Details: 'Details',
   Notifications: 'Notifications',
+  NotificationsSettings: 'NotificationsSettings',
   Advertisement: 'Advertisement',
   Reviews: 'Reviews',
   Payments: 'Payments',

@@ -17,7 +17,6 @@ export const AppHeaderTitleDefaultLeft = memo(function AppHeaderTitleDefaultLeft
   return (
     <View style={styles.left} pointerEvents='none'>
       <Typography
-        variant='h1'
         weight='semibold'
         numberOfLines={1}
         style={[styles.titleBase, styles.titleLeft, { color: textColor }]}
@@ -36,7 +35,6 @@ export const AppHeaderTitleDefaultCenter = memo(function AppHeaderTitleDefaultCe
   return (
     <View style={styles.center} pointerEvents='none'>
       <Typography
-        variant='h1'
         weight='semibold'
         numberOfLines={1}
         style={[styles.titleBase, styles.titleCenter, { color: textColor }]}
@@ -61,12 +59,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: s(10),
   },
   titleBase: {
-    lineHeight: vs(22),
+    lineHeight: vs(18),
+    fontSize: s(16),
   },
   titleCenter: {
+    lineHeight: vs(18),
+    fontSize: s(16),
     textAlign: 'center',
   },
   titleLeft: {
+    lineHeight: vs(18),
+    fontSize: s(16),
     textAlign: 'left',
   },
 });

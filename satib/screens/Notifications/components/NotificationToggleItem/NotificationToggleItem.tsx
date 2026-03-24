@@ -4,10 +4,15 @@ import { Pressable, StyleSheet, Switch, View } from 'react-native';
 import { Typography } from '@/components/Typography';
 import { ms, s, vs } from '@/utils/scale';
 
-import type { NotificationsItemModel } from '../../Notifications.types';
+export type NotificationToggleItemModel = {
+  id: string;
+  title: string;
+  subtitle: string;
+  enabled: boolean;
+};
 
 export type NotificationToggleItemProps = {
-  item: NotificationsItemModel;
+  item: NotificationToggleItemModel;
   onToggle: (id: string) => void;
 };
 

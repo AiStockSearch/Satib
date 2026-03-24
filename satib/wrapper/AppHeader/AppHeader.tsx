@@ -132,16 +132,18 @@ export const AppHeader = memo(function AppHeader({
           chevronTint={chevronTint}
           elevateOnListing={isListing}
         />
-        {titleCentered ? (
-          <AppHeaderTitleListingCenter
-            title={title}
-            textColor={theme.text}
-            description={description}
-            descriptionColor={theme.searchPlaceholder}
-          />
-        ) : (
-          <AppHeaderTitleDefaultCenter title={title} textColor={theme.text} />
-        )}
+        <View style={{ flex: 1,zIndex:-1,  position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
+          {titleCentered ? (
+            <AppHeaderTitleListingCenter
+              title={title}
+              textColor={theme.text}
+              description={description}
+              descriptionColor={theme.searchPlaceholder}
+            />
+          ) : (
+            <AppHeaderTitleDefaultCenter title={title} textColor={theme.text} />
+          )}
+        </View>
         <AppHeaderRightActions
           actions={rightActions}
           iconTint={theme.text}

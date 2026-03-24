@@ -22,6 +22,7 @@ import { EditEmailScreen } from '@/screens/EditEmail';
 import { RequisitesSettingsScreen } from '@/screens/RequisitesSettings';
 import { DeleteAccountScreen } from '@/screens/DeleteAccount';
 import { NotificationsScreen } from '@/screens/Notifications';
+import { NotificationsSettingsScreen } from '@/screens/NotificationsSettings';
 import { AdvertisementScreen } from '@/screens/advertisement-screen';
 import { SettingsScreen } from '@/screens/Settings';
 import { ReviewsScreen } from '@/screens/Reviews';
@@ -44,6 +45,11 @@ const SettingsStack = () => {
       <ProfileStack.Screen
         name={APP_ROUTER.RequisitesSettings}
         component={RequisitesSettingsScreen}
+        options={options}
+      />
+      <ProfileStack.Screen
+        name={APP_ROUTER.NotificationsSettings}
+        component={NotificationsSettingsScreen}
         options={options}
       />
       <ProfileStack.Screen name={APP_ROUTER.DeleteAccount} component={DeleteAccountScreen} options={options} />

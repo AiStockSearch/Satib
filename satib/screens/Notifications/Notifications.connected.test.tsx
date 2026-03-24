@@ -1,12 +1,13 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
-import { render } from '@testing-library/react-native';
+import { act, render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 
 import { NotificationsScreen } from './Notifications.connected';
 
 let capturedProps: any;
+let capturedStatusModalProps: any;
 
 jest.mock('./Notifications.screen', () => ({
   NotificationsView: (props: any) => {
@@ -15,7 +16,10 @@ jest.mock('./Notifications.screen', () => ({
   },
 }));
 jest.mock('@/components/Modal/StatusModal', () => ({
-  StatusModal: () => null,
+  StatusModal: (props: any) => {
+    capturedStatusModalProps = props;
+    return null;
+  },
 }));
 
 const mockCanGoBack = jest.fn();
@@ -42,6 +46,7 @@ describe('Notifications.connected', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     capturedProps = undefined;
+    capturedStatusModalProps = undefined;
   });
 
   it('goBack when canGoBack=true', () => {
@@ -90,6 +95,29 @@ describe('Notifications.connected', () => {
     expect(capturedProps.sections[0].data).toHaveLength(2);
     expect(capturedProps.sections[1].title).toBe('Вчера');
     expect(capturedProps.sections[1].data).toHaveLength(6);
+  });
+
+  it('opens status modal only for activated notification', () => {
+    mockCanGoBack.mockReturnValue(false);
+
+    render(
+      <LinguiProvider>
+        <NotificationsScreen />
+      </LinguiProvider>
+    );
+
+    expect(capturedStatusModalProps.visible).toBe(false);
+
+    act(() => {
+      capturedProps.onPressNotification('saved-item');
+    });
+    expect(capturedStatusModalProps.visible).toBe(false);
+
+    act(() => {
+      capturedProps.onPressNotification('activated');
+    });
+    expect(capturedStatusModalProps.visible).toBe(true);
+    expect(capturedStatusModalProps.testIDPrefix).toBe('notifications-enabled-modal');
   });
 });
 

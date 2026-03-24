@@ -25,7 +25,6 @@ export const NotificationsView = memo(function NotificationsView({
   return (
     <View style={[styles.screen, { backgroundColor: screenBg }]}>
       <AppHeader title={headerTitle} canGoBack onPressBack={onPressBack} variant='listing' />
-
       <SectionList
         sections={sections}
         keyExtractor={(item) => item.id}
@@ -55,13 +54,14 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     color: '#969DA3',
-    marginBottom: vs(12),
+    fontSize: s(14),
+    lineHeight: vs(14),
   },
   itemGap: {
     height: vs(7),
   },
   sectionGap: {
-    height: vs(18),
+    height: vs(10),
   },
 });
 
