@@ -1,3 +1,23 @@
+## Reflect / Debrief (2026-03-26, CategoryFiltersMapPicker dual maps)
+
+- Зафиксирована рефлексия по интеграции карт на экране выбора точки:
+  - **Яндекс** (`react-native-yamap` + `EXPO_PUBLIC_YANDEX_MAPKIT_API_KEY` + `YaMap.init`) как основной режим.
+  - **Google** (`react-native-maps`, `PROVIDER_GOOGLE`) как fallback, если ключа Яндекса нет.
+  - **Expo:** `satib/app.config.ts`, плагин `satib/plugins/withYandexMaps.js` для iOS `AppDelegate` (YMKMapKit).
+- Артефакты: `reflection-category-filters-map-picker-yandex-google-2026-03-26.md`, ADR `adr-20260326-category-filters-map-picker-yandex-google-fallback.md`, R&D `rnd-category-filters-map-picker-map-providers.md`, cursor proposal `cursor-update-proposal-category-filters-map-picker-dual-maps-2026-03-26.md`.
+- В `tasks.md` → Backlog добавлены пункты: Google API keys / документация, опционально `mapEngine` в payload, Maestro smoke для обеих веток.
+
+## Reflect / Debrief (2026-03-26, wallet-context-promotions-autorenew)
+
+- Выполнен `/reflect` по связке: `WalletContext`, экран `MyWallet`, профиль, `PaymentMethodModal`, экран «Мои объявления» (выбор продвижения, оплата, автопродление с модалками успеха/ошибки и переключатель вкл/выкл).
+- Созданы артефакты:
+  - `memory-bank/reflection/reflection-wallet-context-promotions-autorenew-2026-03-26.md`
+  - `memory-bank/decisions/adr-20260326-wallet-context-promotions-flow.md`
+  - `memory-bank/creative/rnd-wallet-context-financial-state-mobile.md`
+  - `memory-bank/reflection/cursor-update-proposal-wallet-context-promotions-2026-03-26.md`
+- В `memory-bank/tasks.md` добавлена отметка о завершённой рефлексии и в **Backlog** вынесены follow-up: per-listing autorenew + API, синхронизация UI модалок, guard баланса в `PaymentMethodModal`, RNTL на `useAdvertisementActions`.
+- В `memory-bank/decisionLog.md` добавлена ссылка на ADR-20260326.
+
 ## Build Update (2026-03-24, category-filters composition/perf verification re-run #5)
 
 - Повторный verification pass по `CategoryFilters` выполнен:
@@ -1153,3 +1173,16 @@ Moving into requirements gathering phase.
 - Validation:
   - `pnpm --dir satib test -- --runTestsByPath screens/MyWallet/MyWallet.connected.test.tsx components/Modal/PaymentMethodModal/PaymentMethodModal.integration.test.tsx components/Modal/PaymentMethodModal/PaymentMethodModal.fixture.test.tsx` ✅
   - `ReadLints` по измененным `MyWallet/*` и wallet component файлам ✅
+
+## Reflect Update (2026-03-25, mywallet browser-return flow)
+
+- Выполнен `/reflect` по задаче `mywallet-topup-browser-return`.
+- Созданы артефакты:
+  - `memory-bank/reflection/reflection-mywallet-topup-browser-return-2026-03-25.md`
+  - `memory-bank/decisions/adr-20260325-mywallet-topup-browser-return-flow.md`
+  - `memory-bank/creative/rnd-mywallet-topup-browser-return-flow.md`
+  - `memory-bank/reflection/cursor-update-proposal-mywallet-topup-browser-return-2026-03-25.md`
+- В `tasks.md` добавлены follow-up backlog пункты `[discovered-by: reflect]`:
+  - backend-confirmed payment status перед success modal;
+  - shared hook `useExternalFlowReturn`;
+  - analytics events для top-up browser lifecycle.

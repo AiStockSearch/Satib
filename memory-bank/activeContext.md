@@ -1,7 +1,7 @@
 # Active Context
 
-**Current Session**: 2026-03-24  
-**Last Updated**: 2026-03-25 (`/sync_rfc`: синхронизирован `rfc-payment-method-modal-and-smooth-toggle` с browser-return UX для `MyWallet` + loading/error модалки; `tasks.md`/`progress.md`/`activeContext.md` обновлены)  
+**Current Session**: 2026-03-26  
+**Last Updated**: 2026-03-26 (`/reflect`: **wallet-context + promotions/autorenew** — reflection/ADR/R&D/proposal; backlog: per-listing autorenew/API, sync модалок, guard баланса, RNTL. Ранее в сессии: **CategoryFiltersMapPicker** — Яндекс + Google fallback.)  
 **User**: developer-name
 
 ---
@@ -15,6 +15,12 @@
 
 ### Current Focus (Now)
 
+- Reflect **wallet-context-promotions-autorenew** (2026-03-26):
+  - `memory-bank/reflection/reflection-wallet-context-promotions-autorenew-2026-03-26.md`
+  - ADR: `memory-bank/decisions/adr-20260326-wallet-context-promotions-flow.md`
+  - R&D: `memory-bank/creative/rnd-wallet-context-financial-state-mobile.md`
+  - Proposal: `memory-bank/reflection/cursor-update-proposal-wallet-context-promotions-2026-03-26.md`
+  - Follow-up в `tasks.md` → Backlog (API per-listing, UI sync, PaymentMethodModal guard, тесты хука).
 - Архив завершен:
   - `memory-bank/archive/2026-03-24T2253-searchable-list-modal-followup/`
 - Открытые продолжения вынесены в `tasks.md -> Backlog`:
@@ -31,6 +37,12 @@
   - возврат в app -> success `StatusModal`;
   - fail/timeout -> `ActionModal` retry/cancel;
   - loading lock на интерактивных элементах (input/chips/method/button) с сохраненным scroll.
+- Reflect (2026-03-25): оформлены артефакты по `mywallet-topup-browser-return`:
+  - reflection: `memory-bank/reflection/reflection-mywallet-topup-browser-return-2026-03-25.md`
+  - ADR: `memory-bank/decisions/adr-20260325-mywallet-topup-browser-return-flow.md`
+  - R&D: `memory-bank/creative/rnd-mywallet-topup-browser-return-flow.md`
+  - cursor update proposal: `memory-bank/reflection/cursor-update-proposal-mywallet-topup-browser-return-2026-03-25.md`
+  - в backlog добавлены follow-up пункты по backend-confirmed success, shared external-flow hook и analytics lifecycle.
 - Новый RFC синхронизирован для search/filter направления:
   - `memory-bank/rfc/rfc-category-filters-search-provider-2026-03-24.md`
   - Фокус: разделение `SearchProvider` и `FamousProvider`, prefill `CategoryFilters`, map source modal (`list|geolocation|yandex|webview`).

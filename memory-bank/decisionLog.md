@@ -1,6 +1,6 @@
 # Decision Log
 
-**Updated**: 2026-03-25  
+**Updated**: 2026-03-26  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
@@ -15,6 +15,8 @@
 ### ADR (2026-03-26)
 
 - [ADR-20260326](decisions/adr-20260326-restyle-polaris-default.md) — **базовая тема: Restyle + Polaris tokens** (внутреннее имя стека: «React Native Crystal»); supersede ADR-20260325.
+- [ADR-20260326-map-picker](decisions/adr-20260326-category-filters-map-picker-yandex-google-fallback.md) — **CategoryFiltersMapPicker:** Яндекс.Карты при наличии ключа, **Google Maps (react-native-maps)** как fallback без ключа; iOS MapKit через Expo config plugin (`withYandexMaps.js`).
+- [ADR-20260326-wallet](decisions/adr-20260326-wallet-context-promotions-flow.md) — **WalletContext:** согласованные балансы/модалки; `applyTopUpPayment` / `applyPromotionPayment`; flow продвижений и автопродления на экране объявлений.
 
 ### Sync RFC (2026-03-23)
 
@@ -24,6 +26,10 @@
 ### Reflect (2026-03-25)
 
 - [ADR-20260325](decisions/adr-20260325-mywallet-topup-browser-return-flow.md) — MyWallet top-up browser-return orchestration через `Linking + AppState + timeout` и loading-lock UX (2026-03-25)
+
+### Reflect (2026-03-26)
+
+- [ADR-20260326](decisions/adr-20260326-wallet-context-promotions-flow.md) — `WalletContext` для согласованных балансов/модалок; разделение `applyTopUpPayment` / `applyPromotionPayment`; flow продвижений и автопродления на экране объявлений (2026-03-26)
 
 ---
 

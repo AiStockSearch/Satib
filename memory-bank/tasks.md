@@ -1,11 +1,29 @@
 # Tasks & Backlog
 
 **Status**: 🟡 In Progress  
-**Updated**: 2026-03-25
+**Updated**: 2026-03-26 (`/reflect`: map picker Yandex + Google fallback)
 
 ---
 
 ## Active Tasks (This Sprint)
+
+- [ ] **Mobile: «React Native Crystal» — Restyle + Polaris tokens** [discovered-by: product 2026-03-26, /microtasks]
+  - ADR: `memory-bank/decisions/adr-20260326-restyle-polaris-default.md`
+  - R&D (история): `memory-bank/creative/rnd-mobile-unified-design-tokens.md`
+  - Гайд: [Shopify Restyle — Shopify Design System](https://shopify.github.io/restyle/guides/shopify-design-system)
+  - RFC: *отсутствует* — план ниже синхронизирован с ADR Implementation Notes; после старта `/build` рекомендуется `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md` + `/sync_rfc`
+  - ### Microtasks
+  - Phase 1 — foundation
+  - [ ] M1. Добавить зависимости `@shopify/restyle` и `@shopify/polaris-tokens` в `satib` (scope: mobile, depends on: none, DoD: `pnpm install` без критичных peer warnings, lockfile обновлён)
+  - [ ] M2. Создать `satib/theme/restyleTheme.ts`: `createTheme`, маппинг Polaris tokens в `colors` / `spacing` по образцу гайда, `export type AppRestyleTheme` (scope: mobile, depends on: M1, DoD: модуль компилируется, тип темы экспортируется)
+  - [ ] M3. Подключить Restyle `ThemeProvider` в `satib/wrapper/AppWrapper.tsx` (внутри существующего дерева провайдеров), передать `theme` (scope: mobile, depends on: M2, DoD: cold start без runtime error, текущие экраны без регрессии навигации)
+  - Phase 2 — dark mode + tooling
+  - [ ] M4. Связать тему с `useColorScheme`: light/dark варианты (`createTheme` ×2 или расширение токенов) и переключение `ThemeProvider` (scope: mobile, depends on: M3, DoD: смена системной темы меняет объект темы в Restyle)
+  - [ ] M5. Обновить `satib/App.cosmos.tsx`: обёртка Cosmos-дерева в тот же `ThemeProvider` (при необходимости фиксированный `theme` для стабильных скриншотов) (scope: tests, depends on: M3, DoD: целевые fixtures не падают с missing theme context)
+  - [ ] M6. Пилот на 1 экране или 1 organism: заменить часть хардкод-цветов на `useTheme<AppRestyleTheme>()` / примитивы Restyle (scope: mobile, depends on: M4, DoD: визуально приемлемо, `ReadLints` чистый по затронутым файлам)
+  - Phase 3 — quality + governance
+  - [ ] M7. Зафиксировать правило в `memory-bank/systemPatterns.md` (и при необходимости playbook): новый UI — через Restyle-токены; legacy `StyleSheet` — миграция при касании (scope: docs, depends on: M6, DoD: один явный абзац + ссылка на ADR)
+  - [ ] M8. Добавить узкий Jest-smoke: рендер дочернего компонента под `ThemeProvider` без ошибки (scope: tests, depends on: M3, DoD: тест green в CI-таргете)
 
 - [x] Modal system unification: shared modal molecules + typography normalization [discovered-by: van]
   - RFC:
@@ -369,13 +387,19 @@
 
 ## Backlog (Future Sprints)
 
-- [ ] **Mobile: единая тема («React Native Crystal»)** — **@shopify/restyle** + **@shopify/polaris-tokens** по [гайду Shopify Design System](https://shopify.github.io/restyle/guides/shopify-design-system); `ThemeProvider` Restyle в корне, миграция хардкодов волнами (scope: mobile, priority: high) [discovered-by: product 2026-03-26]
-  - R&D (история): `memory-bank/creative/rnd-mobile-unified-design-tokens.md`
-  - ADR (актуально): `memory-bank/decisions/adr-20260326-restyle-polaris-default.md`
-  - ADR (superseded): `memory-bank/decisions/adr-20260325-shopify-restyle-not-default.md`
+- [ ] **Mobile + docs:** задокументировать и настроить **Google Maps API keys** (Android/iOS / EAS secrets) для fallback-ветки `react-native-maps`, когда `EXPO_PUBLIC_YANDEX_MAPKIT_API_KEY` не задан (scope: mobile | docs, priority: medium) [discovered-by: reflect]
+- [ ] **Product/analytics (optional):** добавить в `pickedMap` или в telemetry явный признак `mapEngine: 'yandex' | 'google'` при сохранении точки с map picker (scope: mobile, priority: low) [discovered-by: reflect]
+- [ ] **Tests:** Maestro smoke для `CategoryFiltersMapPicker` в двух режимах (с ключом Яндекса / без — Google fallback) (scope: tests, priority: low) [discovered-by: reflect]
+
+- [ ] **RFC:** `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md` — NFR, dark mode матрица, Cosmos/Jest стратегия, волны миграции legacy StyleSheet (scope: docs, priority: medium) [discovered-by: microtasks]
+- [ ] **Mobile:** волновая миграция остального UI на Restyle после пилота M6 (без big-bang) (scope: mobile, priority: medium) [discovered-by: microtasks]
 
 - [ ] Chat modal parity: подключить `ChatContextActionsModal` и `ChatCategoriesModal` в реальный `ChatDialog` flow (вместо fallback/legacy сценариев), добавить integration tests на action/callback chain (scope: mobile, priority: medium) [discovered-by: microtasks]
 - [ ] Advertisement modal flows: привязать `ListingActionsModal` к реальным handlers (`edit/autorenew/deactivate`) на уровне connected screen (scope: mobile, priority: medium) [discovered-by: microtasks]
+- [ ] Advertisement autorenew: привязать флаг включения к `listingId` и API вместо локального state в `useAdvertisementActions` (scope: shared, priority: high) [discovered-by: reflect]
+- [ ] Advertisement promotions: синхронизировать строку «Автопродление» в `ActivePromotionsModal` с флагом меню «Включить/Отключить автопродление» (scope: mobile, priority: medium) [discovered-by: reflect]
+- [ ] PaymentMethodModal: блокировать submit при выборе кошелька и недостаточном балансе; опционально CTA «Пополнить» (scope: mobile, priority: medium) [discovered-by: reflect]
+- [ ] Tests: RNTL для `useAdvertisementActions` — выбор типа продвижения, `advertisePayAmount`, автопродление success/fail модалки (scope: tests, priority: medium) [discovered-by: reflect]
 - [ ] Advertisement statuses modal: подключить выбор статуса к реальной фильтрации списка (all/active/inactive/moderation/archive) вместо close-only поведения (scope: mobile, priority: medium) [discovered-by: microtasks]
 - [ ] Advertisement statuses counts: считать значения из фактического source списка/API вместо hardcoded значений (scope: shared, priority: medium) [discovered-by: microtasks]
 
@@ -431,6 +455,14 @@
   - Follow-up hardening:
     - убран лишний `goBack()` после `navigate(CategoryFilters, params)` в map-picker save flow;
     - добавлены unit-тесты `utils/searchFilters.test.ts` на `mapPoint` normalize/prefill.
+  - Reflect (2026-03-26) — dual maps (Яндекс primary, Google fallback):
+    - reflection: `memory-bank/reflection/reflection-category-filters-map-picker-yandex-google-2026-03-26.md`
+    - ADR: `memory-bank/decisions/adr-20260326-category-filters-map-picker-yandex-google-fallback.md`
+    - R&D: `memory-bank/creative/rnd-category-filters-map-picker-map-providers.md`
+    - cursor proposal: `memory-bank/reflection/cursor-update-proposal-category-filters-map-picker-dual-maps-2026-03-26.md`
+  - Расширение после первоначального DoD:
+    - `satib/app.config.ts`, `satib/plugins/withYandexMaps.js` (iOS MapKit в `AppDelegate`)
+    - зависимости: `react-native-yamap` + `react-native-maps`; проп `useYandexMap`; Cosmos-сценарий `GoogleFallback`
 - [x] CategoryFilters API persistence: подключить сохранение/восстановление фильтров через backend contract вместо временного in-memory flow (scope: shared, priority: medium) [discovered-by: microtasks]
   - Done in:
     - `satib/utils/categoryFiltersApi.ts`
@@ -454,7 +486,7 @@
     - `satib/screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.fixture.test.tsx`
   - Scenarios:
     - `CategoryFilters`: `Default`, `WithPickedMap`
-    - `CategoryFiltersMapPicker`: `Yandex`, `WebView`
+    - `CategoryFiltersMapPicker`: `Yandex`, `WebView`, `GoogleFallback`
   - Validation:
     - `pnpm --dir satib test --runTestsByPath screens/CategoryFilters/CategoryFilters.fixture.test.tsx screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.fixture.test.tsx` ✅
 
@@ -611,6 +643,11 @@
 - [ ] MyWallet top-up: backend-confirmed payment status before success modal (polling/callback contract) (scope: shared, priority: high) [discovered-by: reflect]
 - [ ] Shared external browser flow hook: вынести `Linking + AppState + timeout + cleanup` в reusable `useExternalFlowReturn` (scope: shared, priority: medium) [discovered-by: reflect]
 - [ ] MyWallet analytics: добавить события `topup_provider_open`, `topup_return_success`, `topup_return_timeout`, `topup_return_error` (scope: mobile, priority: medium) [discovered-by: reflect]
+- [x] **Reflect (2026-03-26):** Wallet context + advertisements promotions / autorenew modal UX
+  - Reflection: `memory-bank/reflection/reflection-wallet-context-promotions-autorenew-2026-03-26.md`
+  - ADR: `memory-bank/decisions/adr-20260326-wallet-context-promotions-flow.md`
+  - R&D: `memory-bank/creative/rnd-wallet-context-financial-state-mobile.md`
+  - Cursor update proposal: `memory-bank/reflection/cursor-update-proposal-wallet-context-promotions-2026-03-26.md`
 - [ ] Modal observability: ввести единый analytics contract для modal lifecycle (`open/primary/secondary/close_reason`) и подключить в connected flows (scope: mobile, priority: medium) [discovered-by: reflect]
 - [ ] Modal wrapper: добавить визуальный regression-check centered layout (snapshot/visual diff) для compact/long сценариев (scope: tests, priority: medium) [discovered-by: reflect]
 - [ ] Modal tests: вынести shared runtime mocks/polyfills (`StatusBar`, reanimated, immediate APIs) в единый helper для wrapper/fixture тестов (scope: tests, priority: low) [discovered-by: reflect]
