@@ -1,7 +1,8 @@
 # ADR-20260325-shopify-restyle-not-default: не использовать Shopify Restyle как базовую систему стилей в мобильном клиенте
 
 **Date:** 2026-03-25  
-**Status:** Accepted  
+**Status:** Superseded  
+**Superseded by:** `memory-bank/decisions/adr-20260326-restyle-polaris-default.md` (2026-03-26)  
 **Task:** mobile-unified-theme-tokens  
 **Triggered by:** /adr (explicit topic: Shopify Restyle)
 

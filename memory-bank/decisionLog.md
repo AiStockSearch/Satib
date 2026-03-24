@@ -10,7 +10,11 @@
 
 ### ADR (2026-03-25)
 
-- [ADR-20260325](decisions/adr-20260325-shopify-restyle-not-default.md) — **Shopify Restyle не принимается как базовая система стилей** в `satib`; базовый путь — Context + typed tokens; Restyle только после spike и нового ADR.
+- [ADR-20260325](decisions/adr-20260325-shopify-restyle-not-default.md) — ~~Shopify Restyle не принимается~~ → **Superseded** см. ADR-20260326.
+
+### ADR (2026-03-26)
+
+- [ADR-20260326](decisions/adr-20260326-restyle-polaris-default.md) — **базовая тема: Restyle + Polaris tokens** (внутреннее имя стека: «React Native Crystal»); supersede ADR-20260325.
 
 ### Sync RFC (2026-03-23)
 

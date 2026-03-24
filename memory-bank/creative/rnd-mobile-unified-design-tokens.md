@@ -2,7 +2,7 @@
 
 **Date:** 2026-03-25  
 **Task:** mobile-unified-theme-tokens  
-**Status:** final  
+**Status:** final (исторический; продуктовое решение 2026-03-26 — см. **ADR-20260326**: целевой стек **Restyle + Polaris tokens**, внутр. имя «React Native Crystal»)  
 **Triggered by:** /rnd (explicit request: хук / библиотека / провайдер; единая цветовая гамма от темы; «тема в старшем уровне», желательно через пропсы)
 
 ## Research Question
