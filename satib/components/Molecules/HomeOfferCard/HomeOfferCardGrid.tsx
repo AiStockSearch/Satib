@@ -1,10 +1,12 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 import type { ImageSourcePropType } from 'react-native';
-import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
+import { AppImage } from '@/components/Molecules/AppImage';
 import { Typography } from '@/components/Typography';
-import { View as ThemedView } from '@/components/Themed';
 import type { HomeSectionItem } from '@/screens/Home/Home.types';
+import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 
 export type HomeOfferCardGridProps = {
@@ -20,51 +22,53 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
   onPress,
   testID,
 }: HomeOfferCardGridProps) {
+  const { colors } = useTheme<AppRestyleTheme>();
   const image = item.image as ImageSourcePropType | undefined;
+
+  const frameStyle = useMemo(
+    () => ({
+      backgroundColor: colors.homeOfferGridImagePlaceholderBg,
+      borderColor: colors.homeOfferGridImageBorder,
+    }),
+    [colors]
+  );
 
   return (
     <Pressable accessibilityRole='button' testID={testID} onPress={onPress}>
-      <ThemedView style={styles.cardGrid} lightColor='#fff' darkColor='rgba(255,255,255,0.06)'>
-        {image ?
-          <View style={styles.imageFrame}>
-            <Image source={fallbackImage||image} style={styles.imageGrid} resizeMode='cover' />
+      <View style={[styles.cardGrid, { backgroundColor: colors.homeOfferGridSurface }]}>
+        {image ? (
+          <View style={[styles.imageFrame, frameStyle]}>
+            <AppImage
+              source={image ?? fallbackImage}
+              containerStyle={styles.imageGrid}
+              imageStyle={styles.imageGrid}
+              contentFit='cover'
+            />
           </View>
-          : null}
+        ) : null}
 
         <View style={styles.content}>
           <View style={styles.priceClamp}>
-            <Typography
-              variant='caption'
-              weight='medium'
-              style={styles.priceText}
-              numberOfLines={1}
-            >
-              {item.priceText||'0.00'} {item.currencyCode||'сум'}
+            <Typography variant='caption' weight='medium' style={styles.priceText} numberOfLines={1}>
+              {item.priceText || '0.00'} {item.currencyCode || 'сум'}
             </Typography>
           </View>
           <View style={styles.titleClamp}>
-            <Typography
-              variant='caption'
-              weight='medium'
-              style={styles.titleText}
-              numberOfLines={2}
-            >
+            <Typography variant='caption' weight='medium' style={styles.titleText} numberOfLines={2}>
               {item.title}
             </Typography>
           </View>
           <View style={styles.subtitleClamp}>
             <Typography
               variant='caption'
-              lightColor='rgba(0,0,0,0.55)'
-              darkColor='rgba(255,255,255,0.6)'
               numberOfLines={1}
-              style={styles.subtitleText}
+              style={[styles.subtitleText, { color: colors.foregroundSubdued }]}
             >
               {item.subtitle}
             </Typography>
           </View>
         </View>
-      </ThemedView>
+      </View>
     </Pressable>
   );
 });
@@ -83,9 +87,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     overflow: 'hidden',
     height: vs(164),
-    backgroundColor: 'rgba(0,0,0,0.06)',
     borderWidth: 1,
-    borderColor: 'rgba(0,0,0,0.12)',
     marginBottom: vs(8),
   },
   content: {
@@ -114,24 +116,4 @@ const styles = StyleSheet.create({
   subtitleText: {
     flex: 1,
   },
-  badge: {
-    alignSelf: 'flex-start',
-    borderRadius: s(999),
-    paddingHorizontal: s(10),
-    paddingVertical: vs(6),
-  },
-  badgeText: {
-    textAlign: 'center',
-  },
-  title: {
-    marginTop: vs(2),
-    lineHeight: vs(12),
-  },
-  titleWithBadge: {
-    marginTop: vs(10),
-  },
-  subtitle: {
-    marginTop: vs(6),
-  },
 });
-

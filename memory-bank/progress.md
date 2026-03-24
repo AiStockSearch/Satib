@@ -1,3 +1,9 @@
+## Build Update (2026-03-26, Crystal RF-C3b — home feed molecules)
+
+- Расширен `satib/theme/restyleTheme.ts` семантикой featured/grid/accordion для `HomeOfferCard` и `HomeAccordionCard`; миграция с HEX/`ThemedView` на `useTheme<AppRestyleTheme>()` / токены.
+- `HomeOfferCardGrid`: корректный приоритет изображения `image ?? fallbackImage`.
+- Тесты: `HomeOfferCard.test.tsx`, `HomeAccordionCard.test.tsx`, `cosmos-scenarios-home-marketing-wrappers.fixture.test.tsx` ✅; `ReadLints` по затронутым путям ✅; `rg '@shopify/polaris-tokens'` в `HomeOfferCard`/`HomeAccordionCard` = 0.
+
 ## Build Update (2026-03-26, Crystal RF-C3a — оболочка)
 
 - Расширен `satib/theme/restyleTheme.ts` (scheme `light|dark` + семантика шапки/таббара); `useAppHeaderTheme` на `useTheme<AppRestyleTheme>`; `AppHeader` без локальных HEX для shell/tiles.

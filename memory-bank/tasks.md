@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: 🟡 In Progress  
-**Updated**: 2026-03-26 (`/build`: deps `dc99cdc` + Crystal **RF-C3a** оболочка; RF-C1 ключи wave 1 в `restyleTheme.ts`)
+**Updated**: 2026-03-26 (`/build`: Crystal **RF-C3b** — HomeOfferCard + HomeAccordionCard на Restyle; тесты с `AppRestyleProvider`; `rg` polaris в молекулах wave 2 = 0)
 
 ---
 
@@ -35,7 +35,7 @@
   - [ ] RF-C1. Перед каждой волной **RF-C3\***: добавить в `satib/theme/restyleTheme.ts` все новые семантические ключи, нужные этой волне; **запрет** прямого импорта `themes` / сырых Polaris-ключей в мигрируемых файлах (scope: **mobile**, depends on: RF-B1, DoD: `rg '@shopify/polaris-tokens'` вне `restyleTheme.ts` по затронутым путям = 0; расширение темы в том же PR, что волна)
   - [ ] RF-C2. При **втором** компоненте с одинаковым паттерном Restyle (`createBox`/`createText` дубликат) вынести shared-примитив в `satib/components/Atoms/` **или** `satib/theme/`, публичный `index.ts`, при необходимости **default export object** fixtures для Cosmos (scope: **mobile** | **tests**, depends on: RF-C1 для типов темы, DoD: два потребителя импортируют один примитив; playbook colocation соблюдён)
   - [x] RF-C3a. **Wave 1 — оболочка:** мигрировать повторяющиеся фон/бордер/иконки на `useTheme<AppRestyleTheme>()` в `satib/wrapper/AppHeader/AppHeader.tsx` и `satib/components/AppBottomTabs/` (`*.tsx`, не трогать `.fixture`/`.test` без нужды) (scope: **mobile**, depends on: RF-B1, RF-C1 для ключей этой волны, DoD: RFC §4.2 + `ReadLints` по путям; `testID` стабильны) — `useAppHeaderTheme` → Restyle; палитра табов + бейдж/CTA из темы; Cosmos `withAppProviders` + `AppRestyleProvider`; тесты см. ниже
-  - [ ] RF-C3b. **Wave 2 — home feed molecules:** мигрировать хардкод-поверхности на токены темы в `satib/components/Molecules/HomeOfferCard/` и `satib/components/Molecules/HomeAccordionCard/` (scope: **mobile**, depends on: RF-C3a, RF-C1 для ключей волны, DoD: §4.2 + Cosmos fixtures этих компонентов без missing theme)
+  - [x] RF-C3b. **Wave 2 — home feed molecules:** мигрировать хардкод-поверхности на токены темы в `satib/components/Molecules/HomeOfferCard/` и `satib/components/Molecules/HomeAccordionCard/` (scope: **mobile**, depends on: RF-C3a, RF-C1 для ключей волны, DoD: §4.2 + Cosmos fixtures этих компонентов без missing theme) — семантика в `restyleTheme.ts`; RNTL обёрнут в `AppRestyleProvider`; `HomeOfferCardGrid`: `source={image ?? fallbackImage}`; таргетные тесты ✅
   - [ ] RF-C3c. **Wave 3 — детали объявления:** частичная миграция цветов/разделителей в `satib/screens/Details/` (connected/screen + ключевые организмы, без смены бизнес-логики) (scope: **mobile**, depends on: RF-C3b, RF-C1 для ключей волны, DoD: §4.2 + таргетные тесты Details, если есть — зелёные)
   - Phase D — docs / tests (триггеры)
   - [ ] RF-D1. Добавить в `.cursor/rules/isolation_rules/Core/carelink-playbook.mdc` явный подпункт: **Crystal** — новые примитивы/цвета через Restyle + `AppRestyleTheme`; исключение к «только StyleSheet» для `Box`/`Text` из Restyle; ссылка на ADR-20260326 (scope: **docs**, depends on: RF-C2 **или** первой завершённой волной RF-C3* — что наступит раньше, DoD: правило читается без противоречия §5 StyleSheet)

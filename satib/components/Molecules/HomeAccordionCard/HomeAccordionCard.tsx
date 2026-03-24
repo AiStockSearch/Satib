@@ -1,7 +1,11 @@
 import React, { memo } from 'react';
 import type { ImageSourcePropType } from 'react-native';
-import { Image, Pressable, StyleSheet } from 'react-native';
-import { View } from '@/components/Themed';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
+
+import { useColorScheme } from '@/components/useColorScheme';
+import { AppImage } from '@/components/Molecules/AppImage';
+import type { AppRestyleTheme } from '@/theme';
 
 export type HomeAccordionCardItem = {
   id: string;
@@ -22,6 +26,11 @@ function getColorById(id: string) {
 }
 
 export const HomeAccordionCard = memo(function HomeAccordionCard({ item, onPressItem }: HomeAccordionCardProps) {
+  const colorScheme = useColorScheme() ?? 'light';
+  const { colors } = useTheme<AppRestyleTheme>();
+  const surfaceColor =
+    colorScheme === 'light' ? colors.homeAccordionThumbSurface : getColorById(item.id);
+
   return (
     <Pressable
       accessibilityRole='button'
@@ -29,8 +38,15 @@ export const HomeAccordionCard = memo(function HomeAccordionCard({ item, onPress
       onPress={() => onPressItem(item)}
       style={styles.cardPressable}
     >
-      <View style={styles.card} lightColor='#fff' darkColor={getColorById(item.id)}>
-        {item.image ? <Image source={item.image} style={styles.cardImage} resizeMode='stretch' /> : null}
+      <View
+        style={[
+          styles.card,
+          { backgroundColor: surfaceColor, borderColor: colors.homeAccordionThumbBorder },
+        ]}
+      >
+        {item.image ? (
+          <AppImage source={item.image} containerStyle={styles.cardImage} imageStyle={styles.cardImage} contentFit='fill' />
+        ) : null}
       </View>
     </Pressable>
   );
@@ -44,7 +60,6 @@ const styles = StyleSheet.create({
   },
   card: {
     borderWidth: 1,
-    borderColor: 'rgba(0,0,0,0.4)',
     width: '100%',
     height: '100%',
     borderRadius: 16,
@@ -70,4 +85,3 @@ const styles = StyleSheet.create({
     bottom: 10,
   },
 });
-

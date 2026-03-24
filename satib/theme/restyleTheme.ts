@@ -61,6 +61,23 @@ function buildAppRestyleTheme(slice: PolarisThemeSlice, scheme: 'light' | 'dark'
       tabCtaOuter: c['color-bg-surface'],
       tabCtaInner: c['color-bg-fill-success'],
       tabBadgeDot: c['color-bg-fill-critical'],
+      /** Home — featured promo offer card (RF-C3b) */
+      homeOfferFeaturedSurface: c['color-bg-fill-info-secondary'],
+      homeOfferFeaturedBadgeBg: c['color-bg-fill-info'],
+      homeOfferFeaturedBadgeText: c['color-text-info'],
+      homeOfferFeaturedBadgeBorder: c['color-border-secondary'],
+      homeOfferFeaturedHeadline: c['color-text'],
+      homeOfferFeaturedSubtitle: c['color-text-secondary'],
+      homeOfferFeaturedCtaBg: c['color-bg-fill-info'],
+      homeOfferFeaturedCtaText: c['color-text-info'],
+      homeOfferFeaturedCtaBorder: c['color-border-secondary'],
+      /** Home — grid offer card */
+      homeOfferGridSurface: scheme === 'light' ? c['color-bg-surface'] : c['color-bg-fill-secondary'],
+      homeOfferGridImagePlaceholderBg: c['color-bg-fill-tertiary'],
+      homeOfferGridImageBorder: c['color-border'],
+      /** Home — accordion carousel thumb */
+      homeAccordionThumbSurface: c['color-bg-surface'],
+      homeAccordionThumbBorder: c['color-border'],
     },
     spacing: {
       none: remTokenToPx(s['space-0']),
