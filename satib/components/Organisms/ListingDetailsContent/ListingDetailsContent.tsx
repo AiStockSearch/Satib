@@ -1,6 +1,8 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 import { SectionList, StyleSheet } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
+import type { AppRestyleTheme } from '@/theme';
 import { vs } from '@/utils/scale';
 
 import type { ListingDetailsContentProps } from './ListingDetailsContent.types';
@@ -45,6 +47,22 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
   activeImageIndex,
   footerComponent,
 }: ListingDetailsContentProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const listStyles = useMemo(
+    () =>
+      StyleSheet.create({
+        container: {
+          backgroundColor: theme.colors.listingDetailsSurface,
+          flex: 1,
+        },
+        sectionListContent: {
+          gap: vs(1),
+          paddingBottom: vs(24),
+        },
+      }),
+    [theme]
+  );
+
   const sections: Array<{ key: string; data: [string] }> = [
     { key: 'hero', data: ['hero'] },
     { key: 'main', data: ['main'] },
@@ -58,12 +76,12 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
 
   return (
     <SectionList
-      style={styles.container}
+      style={listStyles.container}
       sections={sections}
       keyExtractor={(item) => item}
       stickySectionHeadersEnabled={false}
       showsVerticalScrollIndicator={false}
-      contentContainerStyle={styles.sectionListContent}
+      contentContainerStyle={listStyles.sectionListContent}
       renderSectionHeader={() => null}
       renderItem={({ section }) => {
         if (section.key === 'hero') {
@@ -143,14 +161,4 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
       ListFooterComponent={footerComponent ?? null}
     />
   );
-});
-
-const styles = StyleSheet.create({
-  container: {
-    backgroundColor: '#F3F4F6',
-  },
-  sectionListContent: {
-    gap: vs(10),
-    paddingBottom: vs(24),
-  },
 });

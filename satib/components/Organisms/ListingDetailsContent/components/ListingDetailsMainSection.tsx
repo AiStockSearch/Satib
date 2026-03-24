@@ -1,10 +1,12 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 import { FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 
-import { listingDetailsSharedStyles } from './ListingDetailsShared.styles';
+import { useListingDetailsSharedStyles } from './useListingDetailsSharedStyles';
 
 type Props = {
   statusTags: string[];
@@ -21,8 +23,53 @@ export const ListingDetailsMainSection = memo(function ListingDetailsMainSection
   onPressCall,
   onPressChat,
 }: Props) {
+  const theme = useTheme<AppRestyleTheme>();
+  const shared = useListingDetailsSharedStyles();
+  const styles = useMemo(
+    () =>
+      StyleSheet.create({
+        tagsRow: { gap: s(8), paddingBottom: vs(8) },
+        tagPill: {
+          backgroundColor: theme.colors.listingDetailsTagPillBg,
+          borderRadius: s(16),
+          paddingHorizontal: s(12),
+          paddingVertical: vs(6),
+        },
+        tagText: {
+          color: theme.colors.listingDetailsTagPillText,
+          fontSize: s(10),
+          lineHeight: vs(10),
+        },
+        title: {
+          marginTop: vs(6),
+          fontSize: s(18),
+          lineHeight: vs(18),
+          color: theme.colors.listingDetailsTextPrimary,
+        },
+        price: {
+          marginTop: vs(6),
+          fontSize: s(20),
+          lineHeight: vs(20),
+          color: theme.colors.listingDetailsTextPrimary,
+        },
+        actionRow: { flexDirection: 'row', gap: s(10), marginTop: vs(14) },
+        actionButton: {
+          flex: 1,
+          height: vs(35),
+          borderRadius: s(12),
+          alignItems: 'center',
+          justifyContent: 'center',
+        },
+        callButton: { backgroundColor: theme.colors.listingDetailsCtaCallBg },
+        chatButton: { backgroundColor: theme.colors.listingDetailsCtaChatBg },
+        actionButtonLabelCall: { color: theme.colors.listingDetailsCtaCallLabel, fontSize: 16 },
+        actionButtonLabelChat: { color: theme.colors.listingDetailsCtaChatLabel, fontSize: 16 },
+      }),
+    [theme]
+  );
+
   return (
-    <View style={listingDetailsSharedStyles.section}>
+    <View style={shared.section}>
       <FlatList
         horizontal
         data={statusTags}
@@ -45,40 +92,16 @@ export const ListingDetailsMainSection = memo(function ListingDetailsMainSection
       </Typography>
       <View style={styles.actionRow}>
         <Pressable style={[styles.actionButton, styles.callButton]} onPress={onPressCall}>
-          <Typography variant='body' weight='bold' style={styles.actionButtonLabel}>
+          <Typography variant='body' weight='bold' style={styles.actionButtonLabelCall}>
             Позвонить
           </Typography>
         </Pressable>
         <Pressable style={[styles.actionButton, styles.chatButton]} onPress={onPressChat}>
-          <Typography variant='body' weight='bold' style={styles.actionButtonLabel}>
+          <Typography variant='body' weight='bold' style={styles.actionButtonLabelChat}>
             Написать
           </Typography>
         </Pressable>
       </View>
     </View>
   );
-});
-
-const styles = StyleSheet.create({
-  tagsRow: { gap: s(8), paddingBottom: vs(8) },
-  tagPill: {
-    backgroundColor: '#F2F6F9',
-    borderRadius: s(16),
-    paddingHorizontal: s(12),
-    paddingVertical: vs(6),
-  },
-  tagText: { color: 'rgba(0,0,0,0.6)', fontSize: s(10), lineHeight: vs(10) },
-  title: { marginTop: vs(6), fontSize: s(18), lineHeight: vs(18),color: '#232325' },
-  price: { marginTop: vs(6), fontSize: s(20), lineHeight: vs(20),color: '#232325' },
-  actionRow: { flexDirection: 'row', gap: s(10), marginTop: vs(14) },
-  actionButton: {
-    flex: 1,
-    height: vs(35),
-    borderRadius: s(12),
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  callButton: { backgroundColor: '#6EC684' },
-  chatButton: { backgroundColor: '#56B4EA' },
-  actionButtonLabel: { color: '#fff', fontSize: 16 },
 });

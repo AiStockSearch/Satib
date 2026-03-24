@@ -1,0 +1,93 @@
+import React from 'react';
+import { render } from '@testing-library/react-native';
+
+import { DetailsView } from './Details.screen';
+import { AppRestyleProvider } from '@/theme';
+
+jest.mock('@/wrapper/AppHeader', () => {
+  const React = require('react');
+  const { View, Pressable } = require('react-native');
+  return {
+    AppHeader: ({
+      rightActions = [],
+    }: {
+      rightActions?: Array<{ key: string; testID?: string; onPress: () => void }>;
+    }) => (
+      <View>
+        {rightActions.map((a: { key: string; testID?: string; onPress: () => void }) => (
+          <Pressable key={a.key} testID={a.testID} onPress={a.onPress} accessibilityLabel={a.key} />
+        ))}
+      </View>
+    ),
+  };
+});
+
+jest.mock('@/components/Organisms/LegalFooter', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+  return {
+    LegalFooter: () => <View testID='legal-footer-mock' />,
+  };
+});
+
+import type { DetailsViewModel } from './Details.types';
+
+const minimalVm: DetailsViewModel = {
+  id: 't1',
+  title: 'Test',
+  priceText: '0',
+  statusTags: [],
+  locationTitle: 'Loc',
+  locationSubtitle: 'Sub',
+  latitude: 0,
+  longitude: 0,
+  description: 'd',
+  characteristics: [],
+  seller: {
+    id: 's1',
+    avatarUri: undefined,
+    name: 'Seller',
+    ratingText: '5',
+    reviewsText: '1',
+    reviewsUrl: 'https://example.com',
+    lastSeenText: 'x',
+    replySpeedText: 'y',
+  },
+  quickQuestions: [],
+  listingMeta: { listingNumber: '1', publishedAt: new Date().toISOString(), views: 1 },
+  similarItems: [],
+  images: [{ id: 'i1', uri: 'https://example.com/x.png' }],
+};
+
+function renderDetails(ui: React.ReactElement) {
+  return render(<AppRestyleProvider forcedScheme='light'>{ui}</AppRestyleProvider>);
+}
+
+describe('DetailsView', () => {
+  it('renders without theme context error', () => {
+    const { getByTestId } = renderDetails(
+      <DetailsView
+        isFavorite={false}
+        vm={minimalVm}
+        activeImageIndex={0}
+        isDescriptionExpanded={false}
+        isAllCharacteristicsExpanded={false}
+        onPressBack={() => undefined}
+        onPressShare={() => undefined}
+        onPressFavorite={() => undefined}
+        onPressCall={() => undefined}
+        onPressChat={() => undefined}
+        onPressOpenMap={() => undefined}
+        onPressSeller={() => undefined}
+        onPressSellerReviews={() => undefined}
+        onToggleDescription={() => undefined}
+        onPressAllCharacteristics={() => undefined}
+        onPressReport={() => undefined}
+        onPressSimilarItem={() => undefined}
+        onSubmitQuestion={() => undefined}
+        onActiveImageChange={() => undefined}
+      />
+    );
+    expect(getByTestId('details-share-button')).toBeTruthy();
+  });
+});

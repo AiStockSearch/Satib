@@ -1,9 +1,13 @@
-import React, { memo } from 'react';
-import { FlatList, Image, StyleSheet, View } from 'react-native';
+import React, { memo, useMemo } from 'react';
+import { FlatList, StyleSheet, View, type ImageStyle, type ViewStyle } from 'react-native';
+import { useTheme } from '@shopify/restyle';
+import { AppImage } from '@/components/Molecules/AppImage';
 
+import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 
 import type { ListingImageModel } from '../ListingDetailsContent.types';
+import { probeImageUrl } from '../utils';
 
 type Props = {
   images: ListingImageModel[];
@@ -11,20 +15,108 @@ type Props = {
   onActiveImageChange: (index: number) => void;
 };
 
+const HeroImageItem = memo(function HeroImageItem({
+  item,
+  heroImageStyle,
+  heroImageFillStyle,
+}: {
+  item: ListingImageModel;
+  heroImageStyle: ViewStyle;
+  heroImageFillStyle: ImageStyle;
+}) {
+  const resolvedSource = item.uri
+    ? {
+        uri: item.uri,
+        headers: {
+          Accept: 'image/*',
+        },
+      }
+    : item.source;
+
+  React.useEffect(() => {
+    if (!item.uri) return;
+    let isCancelled = false;
+    void probeImageUrl(item.uri).then((result) => {
+      if (isCancelled || result.ok) return;
+      console.warn(
+        `[ListingDetailsHeroSection] probe failed: ${item.id} -> ${item.uri}; status=${result.status ?? 'n/a'}; contentType=${result.contentType ?? 'n/a'}; error=${result.errorMessage ?? 'n/a'}`
+      );
+    });
+    return () => {
+      isCancelled = true;
+    };
+  }, [item.id, item.uri]);
+
+  return (
+    <AppImage
+      source={resolvedSource}
+      containerStyle={heroImageStyle}
+      imageStyle={heroImageFillStyle}
+      contentFit='cover'
+      cachePolicy='memory-disk'
+      transition={120}
+      onError={() => {
+        if (item.uri) {
+          console.warn(`[ListingDetailsHeroSection] image failed: ${item.id} -> ${item.uri}`);
+        } else {
+          console.warn(`[ListingDetailsHeroSection] image failed: ${item.id} (uri is empty)`);
+        }
+      }}
+    />
+  );
+});
+
 export const ListingDetailsHeroSection = memo(function ListingDetailsHeroSection({
   images,
   activeImageIndex,
   onActiveImageChange,
 }: Props) {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = useMemo(
+    () =>
+      StyleSheet.create({
+        heroImage: {
+          width: s(248),
+          height: vs(328),
+          borderRadius: s(8),
+          marginHorizontal: s(2),
+          borderWidth: 1,
+          borderColor: theme.colors.listingDetailsHeroImageBorder,
+        },
+        heroImageFill: {
+          width: '100%',
+          height: '100%',
+        },
+        dotsRow: {
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: s(6),
+          marginTop: vs(8),
+        },
+        dot: {
+          width: s(8),
+          height: s(8),
+          borderRadius: s(4),
+          backgroundColor: theme.colors.listingDetailsPagerDot,
+        },
+        dotActive: {
+          backgroundColor: theme.colors.listingDetailsPagerDotActive,
+        },
+      }),
+    [theme]
+  );
+
   return (
     <>
       <FlatList
         horizontal
-        pagingEnabled
         data={images}
         keyExtractor={(x) => x.id}
         showsHorizontalScrollIndicator={false}
-        renderItem={({ item }) => <Image source={{ uri: item.uri }} style={styles.heroImage} resizeMode='cover' />}
+        renderItem={({ item }) => (
+          <HeroImageItem item={item} heroImageStyle={styles.heroImage} heroImageFillStyle={styles.heroImageFill} />
+        )}
         onMomentumScrollEnd={(event) => {
           const width = event.nativeEvent.layoutMeasurement.width;
           const offset = event.nativeEvent.contentOffset.x;
@@ -39,30 +131,4 @@ export const ListingDetailsHeroSection = memo(function ListingDetailsHeroSection
       </View>
     </>
   );
-});
-
-const styles = StyleSheet.create({
-  heroImage: {
-    width: s(358),
-    height: vs(284),
-    borderRadius: s(16),
-    marginHorizontal: s(8),
-    marginTop: vs(8),
-  },
-  dotsRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: s(6),
-    marginTop: vs(8),
-  },
-  dot: {
-    width: s(8),
-    height: s(8),
-    borderRadius: s(4),
-    backgroundColor: 'rgba(0,0,0,0.2)',
-  },
-  dotActive: {
-    backgroundColor: 'rgba(0,0,0,0.65)',
-  },
 });

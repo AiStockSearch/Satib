@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: 🟡 In Progress  
-**Updated**: 2026-03-26 (`/build`: Crystal **RF-C3b** — HomeOfferCard + HomeAccordionCard на Restyle; тесты с `AppRestyleProvider`; `rg` polaris в молекулах wave 2 = 0)
+**Updated**: 2026-03-26 (`/build`: Crystal **RF-C3c** — Details + ListingDetailsContent на Restyle; `Details.screen.test.tsx`; `rg` polaris в wave 3 путях = 0)
 
 ---
 
@@ -36,7 +36,7 @@
   - [ ] RF-C2. При **втором** компоненте с одинаковым паттерном Restyle (`createBox`/`createText` дубликат) вынести shared-примитив в `satib/components/Atoms/` **или** `satib/theme/`, публичный `index.ts`, при необходимости **default export object** fixtures для Cosmos (scope: **mobile** | **tests**, depends on: RF-C1 для типов темы, DoD: два потребителя импортируют один примитив; playbook colocation соблюдён)
   - [x] RF-C3a. **Wave 1 — оболочка:** мигрировать повторяющиеся фон/бордер/иконки на `useTheme<AppRestyleTheme>()` в `satib/wrapper/AppHeader/AppHeader.tsx` и `satib/components/AppBottomTabs/` (`*.tsx`, не трогать `.fixture`/`.test` без нужды) (scope: **mobile**, depends on: RF-B1, RF-C1 для ключей этой волны, DoD: RFC §4.2 + `ReadLints` по путям; `testID` стабильны) — `useAppHeaderTheme` → Restyle; палитра табов + бейдж/CTA из темы; Cosmos `withAppProviders` + `AppRestyleProvider`; тесты см. ниже
   - [x] RF-C3b. **Wave 2 — home feed molecules:** мигрировать хардкод-поверхности на токены темы в `satib/components/Molecules/HomeOfferCard/` и `satib/components/Molecules/HomeAccordionCard/` (scope: **mobile**, depends on: RF-C3a, RF-C1 для ключей волны, DoD: §4.2 + Cosmos fixtures этих компонентов без missing theme) — семантика в `restyleTheme.ts`; RNTL обёрнут в `AppRestyleProvider`; `HomeOfferCardGrid`: `source={image ?? fallbackImage}`; таргетные тесты ✅
-  - [ ] RF-C3c. **Wave 3 — детали объявления:** частичная миграция цветов/разделителей в `satib/screens/Details/` (connected/screen + ключевые организмы, без смены бизнес-логики) (scope: **mobile**, depends on: RF-C3b, RF-C1 для ключей волны, DoD: §4.2 + таргетные тесты Details, если есть — зелёные)
+  - [x] RF-C3c. **Wave 3 — детали объявления:** частичная миграция цветов/разделителей в `satib/screens/Details/` (connected/screen + ключевые организмы, без смены бизнес-логики) (scope: **mobile**, depends on: RF-C3b, RF-C1 для ключей волны, DoD: §4.2 + таргетные тесты Details, если есть — зелёные) — `Details.screen` + `ListingDetailsContent` + секции; `useListingDetailsSharedStyles`; семантика `listingDetails*` в `restyleTheme.ts`; RNTL `Details.screen.test.tsx` (моки `AppHeader`/`LegalFooter`) ✅
   - Phase D — docs / tests (триггеры)
   - [ ] RF-D1. Добавить в `.cursor/rules/isolation_rules/Core/carelink-playbook.mdc` явный подпункт: **Crystal** — новые примитивы/цвета через Restyle + `AppRestyleTheme`; исключение к «только StyleSheet» для `Box`/`Text` из Restyle; ссылка на ADR-20260326 (scope: **docs**, depends on: RF-C2 **или** первой завершённой волной RF-C3* — что наступит раньше, DoD: правило читается без противоречия §5 StyleSheet)
   - [ ] RF-D2. После **первого** падения RNTL/`useTheme` без контекста: ввести `renderWithRestyle` (например `satib/test-utils/renderWithRestyle.tsx`) и задокументировать в `memory-bank/systemPatterns.md` одну строку «как рендерить изолированно» (scope: **tests** | **docs**, depends on: none, DoD: падающий тест зелёный; вызовов дублирующего `<AppRestyleProvider>` в N файлах не больше чем до рефактора волны)
@@ -406,6 +406,9 @@
 - [ ] **Mobile + docs:** задокументировать и настроить **Google Maps API keys** (Android/iOS / EAS secrets) для fallback-ветки `react-native-maps`, когда `EXPO_PUBLIC_YANDEX_MAPKIT_API_KEY` не задан (scope: mobile | docs, priority: medium) [discovered-by: reflect]
 - [ ] **Product/analytics (optional):** добавить в `pickedMap` или в telemetry явный признак `mapEngine: 'yandex' | 'google'` при сохранении точки с map picker (scope: mobile, priority: low) [discovered-by: reflect]
 - [ ] **Tests:** Maestro smoke для `CategoryFiltersMapPicker` в двух режимах (с ключом Яндекса / без — Google fallback) (scope: tests, priority: low) [discovered-by: reflect]
+- [ ] **Mobile (optional):** `CategoryFiltersMapPicker` — при росте числа пинов рассмотреть возврат `ClusteredYamap`, если оверлеи полигона не нужны (scope: mobile, priority: low) [discovered-by: reflect]
+- [ ] **Shared/product:** границы города/района на карте — **GeoJSON/API** вместо прямоугольного мок-bbox (scope: shared | mobile, priority: medium) [discovered-by: reflect]
+- [ ] **Product/UI copy:** явно развести «объявления **в кадре карты**» vs «в **выбранном** городе/районе» для пилюли и шита (scope: product | mobile, priority: medium) [discovered-by: reflect]
 - [x] **infra:** закоммитить **остаток** `satib/package.json` + `pnpm-lock.yaml` (например `expo-image`, `expo-location`, `react-native-maps`, `react-native-webview`, `react-native-yamap`), выведенный из-под RF-B1 split; иначе `git clone` без локального восстановления ломает map-picker (scope: **infra**, priority: **high**) [discovered-by: build, Crystal RF-B1 follow-up] — **`dc99cdc`**
 
 - [ ] **Crystal (optional):** Maestro smoke на смену системной темы (когда будет эталонный экран + стабильные `testID`) — см. RFC Open Questions (scope: tests, priority: low) [discovered-by: sync_rfc]
@@ -482,6 +485,11 @@
   - Расширение после первоначального DoD:
     - `satib/app.config.ts`, `satib/plugins/withYandexMaps.js` (iOS MapKit в `AppDelegate`)
     - зависимости: `react-native-yamap` + `react-native-maps`; проп `useYandexMap`; Cosmos-сценарий `GoogleFallback`
+  - Reflect (2026-03-26) — UX follow-up: валюта, JS-кластеры, маркер «Я», полигон зоны (реализован и **снят** по продукту):
+    - reflection: `memory-bank/reflection/reflection-category-filters-map-picker-ux-followup-2026-03-26.md`
+    - ADR: `memory-bank/decisions/adr-20260326-category-filters-map-picker-markers-currency-yamap-clustering.md`
+    - R&D: `memory-bank/creative/rnd-category-filters-map-picker-map-overlays-vs-clustered-yamap.md`
+    - cursor proposal: `memory-bank/reflection/cursor-update-proposal-category-filters-map-picker-ux-2026-03-26.md`
 - [x] CategoryFilters API persistence: подключить сохранение/восстановление фильтров через backend contract вместо временного in-memory flow (scope: shared, priority: medium) [discovered-by: microtasks]
   - Done in:
     - `satib/utils/categoryFiltersApi.ts`

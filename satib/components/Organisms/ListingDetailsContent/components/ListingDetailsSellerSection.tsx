@@ -1,12 +1,15 @@
-import React, { memo } from 'react';
-import { Image, Pressable, StyleSheet, View } from 'react-native';
+import React, { memo, useMemo } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { SymbolView } from 'expo-symbols';
+import { useTheme } from '@shopify/restyle';
+import { AppImage } from '@/components/Molecules/AppImage';
 
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 
 import type { ListingSellerModel } from '../ListingDetailsContent.types';
-import { listingDetailsSharedStyles } from './ListingDetailsShared.styles';
+import { useListingDetailsSharedStyles } from './useListingDetailsSharedStyles';
 import { SvgXml } from 'react-native-svg';
 
 type Props = {
@@ -34,15 +37,60 @@ export const ListingDetailsSellerSection = memo(function ListingDetailsSellerSec
   onPressSeller,
   onPressReviews,
 }: Props) {
+  const theme = useTheme<AppRestyleTheme>();
+  const shared = useListingDetailsSharedStyles();
+  const styles = useMemo(
+    () =>
+      StyleSheet.create({
+        container: { gap: vs(6) },
+        headerRow: { flexDirection: 'row', alignItems: 'center', gap: vs(8), marginVertical: vs(8) },
+        headerInfo: { gap: vs(6), justifyContent: 'center' },
+        metaRow: { gap: vs(4), flexDirection: 'row', alignItems: 'center' },
+        sellerTitle: { fontSize: s(16), lineHeight: vs(16), color: theme.colors.listingDetailsTextPrimary },
+        avatarImage: {
+          width: vs(44),
+          height: vs(44),
+          borderRadius: 100,
+          backgroundColor: theme.colors.listingDetailsAvatarImagePlaceholderBg,
+        },
+        avatarFallback: {
+          width: vs(44),
+          height: vs(44),
+          borderRadius: 100,
+          backgroundColor: theme.colors.listingDetailsAvatarFallbackBg,
+          alignItems: 'center',
+          justifyContent: 'center',
+        },
+        avatarFallbackText: {
+          fontSize: s(16),
+          lineHeight: vs(16),
+          color: theme.colors.listingDetailsAvatarFallbackText,
+        },
+        ratingRow: { flexDirection: 'row', alignItems: 'center', gap: vs(6) },
+        starsRow: { flexDirection: 'row', alignItems: 'center', gap: s(2) },
+        reviewsLink: {
+          fontSize: s(14),
+          lineHeight: vs(14),
+          color: theme.colors.listingDetailsLink,
+          textDecorationLine: 'underline',
+        },
+        spaceTop8: { fontSize: s(16), lineHeight: vs(16), color: theme.colors.listingDetailsTextPrimary },
+        spaceTop4: { fontSize: s(14), lineHeight: vs(14), color: theme.colors.listingDetailsTextPrimary },
+        spaceTop2: { fontSize: s(12), lineHeight: vs(12), color: theme.colors.listingDetailsTextSecondary },
+      }),
+    [theme]
+  );
+
   const sellerInitial = seller.name.trim().charAt(0).toUpperCase() || 'A';
+  const strokeColor = theme.colors.listingDetailsDecorativeIconStroke;
 
   return (
-    <Pressable style={[listingDetailsSharedStyles.section, styles.container]} onPress={onPressSeller}>
+    <Pressable style={[shared.section, styles.container]} onPress={onPressSeller}>
       <Typography weight='bold' style={styles.sellerTitle}>Продавец</Typography>
 
       <View style={styles.headerRow}>
         {seller.avatarUri ? (
-          <Image source={seller.avatarUri} style={styles.avatarImage} />
+          <AppImage source={seller.avatarUri} containerStyle={styles.avatarImage} imageStyle={styles.avatarImage} contentFit='cover' />
         ) : (
           <View style={styles.avatarFallback}>
             <Typography weight='bold' style={styles.avatarFallbackText}>{sellerInitial}</Typography>
@@ -58,7 +106,7 @@ export const ListingDetailsSellerSection = memo(function ListingDetailsSellerSec
                   key={index}
                   name={'star.fill' as any}
                   size={16}
-                  tintColor={index < 4 ? '#F4C94F' : '#DA354D'}
+                  tintColor={index < 4 ? theme.colors.listingDetailsStarOn : theme.colors.listingDetailsStarOff}
                 />
               ))}
             </View>
@@ -70,34 +118,10 @@ export const ListingDetailsSellerSection = memo(function ListingDetailsSellerSec
       </View>
       {svg.map((item:{key:'lastSeenText' | 'replySpeedText',svg:string},index:number)=>(
         <View key={index} style={styles.metaRow}>
-          <SvgXml xml={item.svg} />
+          <SvgXml xml={item.svg.replace(/#45484B/g, strokeColor)} />
           <Typography weight='light' style={styles.spaceTop2}>{seller[item.key]}</Typography>
         </View>
       ))}
     </Pressable>
   );
-});
-
-const styles = StyleSheet.create({
-  container: { gap: vs(6) },
-  headerRow: { flexDirection: 'row', alignItems: 'center', gap: vs(8), marginVertical: vs(8) },
-  headerInfo: { gap: vs(6), justifyContent: 'center' },
-  metaRow: { gap: vs(4), flexDirection: 'row', alignItems: 'center' },
-  sellerTitle: { fontSize: s(16), lineHeight: vs(16), color: '#232325' },
-  avatarImage: { width: vs(44), height: vs(44), borderRadius: 100, backgroundColor: '#232325' },
-  avatarFallback: {
-    width: vs(44),
-    height: vs(44),
-    borderRadius: 100,
-    backgroundColor: '#D4D8DD',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  avatarFallbackText: { fontSize: s(16), lineHeight: vs(16), color: '#232325' },
-  ratingRow: { flexDirection: 'row', alignItems: 'center', gap: vs(6) },
-  starsRow: { flexDirection: 'row', alignItems: 'center', gap: s(2) },
-  reviewsLink: { fontSize: s(14), lineHeight: vs(14), color: '#56B4EA', textDecorationLine: 'underline' },
-  spaceTop8: { fontSize: s(16), lineHeight: vs(16) },
-  spaceTop4: { fontSize: s(14), lineHeight: vs(14) },
-  spaceTop2: { fontSize: s(12), lineHeight: vs(12) },
 });

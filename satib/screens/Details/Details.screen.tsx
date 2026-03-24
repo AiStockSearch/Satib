@@ -1,9 +1,11 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
-import { AppHeader } from '@/wrapper/AppHeader';
 import { ListingDetailsContent } from '@/components/Organisms/ListingDetailsContent';
 import { LegalFooter } from '@/components/Organisms/LegalFooter';
+import type { AppRestyleTheme } from '@/theme';
+import { AppHeader } from '@/wrapper/AppHeader';
 
 import type { DetailsViewProps } from './Details.types';
 
@@ -28,13 +30,23 @@ export const DetailsView = memo(function DetailsView({
   onSubmitQuestion,
   onActiveImageChange,
 }: DetailsViewProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const screenStyles = useMemo(
+    () =>
+      StyleSheet.create({
+        screen: { flex: 1, backgroundColor: theme.colors.listingDetailsScreenCanvas },
+      }),
+    [theme]
+  );
+
   return (
-    <View style={styles.screen}>
+    <View style={screenStyles.screen}>
       <AppHeader
         variant='listing'
         title={``}
         canGoBack
         onPressBack={onPressBack}
+        backgroundColor={theme.colors.listingDetailsSurface}
         rightActions={[
           {
             key: 'share',
@@ -85,11 +97,4 @@ export const DetailsView = memo(function DetailsView({
       {/* success modal for ask flow is owned by connected layer */}
     </View>
   );
-});
-
-const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: '#F3F4F6',
-  },
 });

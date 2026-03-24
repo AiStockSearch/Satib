@@ -1,3 +1,17 @@
+## Reflect / Debrief (2026-03-26, CategoryFiltersMapPicker — UX follow-up)
+
+- Завершена рефлексия по доработке экрана выбора точки на карте: **символ валюты** (`mapPickerPriceDisplay`), **JS-кластеризация** и `MapClusterBubbleMarker`, маркер **«Я»**, эксперимент с полигоном границ (закраска) и **удаление** полигона по продуктовому решению.
+- Зафиксировано ограничение **`ClusteredYamap`** (подмена `children` только маркерами кластера) — для кастомной композиции с оверлеями используется **`YaMap`** на этой ветке.
+- Артефакты: `reflection-category-filters-map-picker-ux-followup-2026-03-26.md`, ADR `adr-20260326-category-filters-map-picker-markers-currency-yamap-clustering.md`, R&D `rnd-category-filters-map-picker-map-overlays-vs-clustered-yamap.md`, proposal `cursor-update-proposal-category-filters-map-picker-ux-2026-03-26.md`.
+- В `tasks.md` → **Backlog** добавлены: опциональный возврат `ClusteredYamap` при нагрузке, GeoJSON границ, явная копирайт-семантика «в кадре» vs «в городе».
+
+## Build Update (2026-03-26, Crystal RF-C3c — listing Details)
+
+- Расширен `satib/theme/restyleTheme.ts` семантикой **`listingDetails*`** (канвас экрана, поверхности, текст, CTA, hero/pager, чипы, продавец, звёзды).
+- `Details.screen`: фон экрана и шапки из темы; `ListingDetailsContent` + секции `ListingDetailsContent/components/*` на `useTheme` + `useMemo(StyleSheet.create)`; общие отступы/ссылки — **`useListingDetailsSharedStyles`** (вместо удалённого `ListingDetailsShared.styles.ts`).
+- SVG-иконки мета-строк продавца: подстановка цвета обводки из темы (`#45484B` → `listingDetailsDecorativeIconStroke`).
+- Тесты: `screens/Details/Details.screen.test.tsx` ✅ (`AppRestyleProvider`, моки `AppHeader`/`LegalFooter`); `rg '@shopify/polaris-tokens'` в `screens/Details` и `ListingDetailsContent` = 0.
+
 ## Build Update (2026-03-26, Crystal RF-C3b — home feed molecules)
 
 - Расширен `satib/theme/restyleTheme.ts` семантикой featured/grid/accordion для `HomeOfferCard` и `HomeAccordionCard`; миграция с HEX/`ThemedView` на `useTheme<AppRestyleTheme>()` / токены.
