@@ -1,3 +1,9 @@
+## Build Update (2026-03-26, Crystal RF-D1 + RF-D2 — playbook + RNTL helper)
+
+- **RF-D1:** в `carelink-playbook.mdc` добавлены ссылка в master checklist (п.5) и **§5.1 Crystal** (Restyle, `AppRestyleTheme`, запрет сырых Polaris вне `restyleTheme.ts`, согласование с `StyleSheet`, ADR-20260326).
+- **RF-D2:** `satib/test-utils/renderWithRestyle.tsx` (wrapper `AppRestyleProvider` + `forcedScheme`), smoke `renderWithRestyle.test.tsx`; строка в `memory-bank/systemPatterns.md` про изолированный RNTL.
+- Рефактор тестов: `HomeOfferCard.test`, `HomeAccordionCard.test`, `Details.screen.test`, `CategoryFiltersMapPicker.fixture.test` — `renderWithRestyle` вместо дублирующих обёрток. Тесты таргетно ✅.
+
 ## Reflect / Debrief (2026-03-26, CategoryFiltersMapPicker — UX follow-up)
 
 - Завершена рефлексия по доработке экрана выбора точки на карте: **символ валюты** (`mapPickerPriceDisplay`), **JS-кластеризация** и `MapClusterBubbleMarker`, маркер **«Я»**, эксперимент с полигоном границ (закраска) и **удаление** полигона по продуктовому решению.

@@ -14,7 +14,7 @@ alwaysApply: true
 2. **Atomic Design + Clean Architecture** — Atoms → Molecules → Organisms; presentation / domain / data.
 3. **Screens:** Triple Split (index / connected / screen).
 4. **Component-First:** no complex layout in the screen; only composition from ready-made components.
-5. **Styles:** only `StyleSheet.create` + theme/constants; inline styles forbidden.
+5. **Styles:** only `StyleSheet.create` + theme/constants; inline styles forbidden. **Crystal / Restyle:** см. §5.1 (не дублировать HEX/Polaris вне `restyleTheme.ts`).
 6. **Lists:** only FlatList/SectionList with keyExtractor, memo when needed, renderItem extracted.
 7. **Localization:** Lingui in Connected layer; strings passed to View ready to render.
 8. **Security:** sensitive data in SecureStore (expo-secure-store).
@@ -113,6 +113,13 @@ Re-export or route entry point.
 
 - **Strictly** `StyleSheet.create`. Inline styles forbidden.
 - Colors and spacing only from `theme` / `constants` (e.g. `constants/colors`). Details: `memory-bank/style-guide.md`.
+
+### 5.1 Crystal (Shopify Restyle + Polaris tokens)
+
+- **Направление Crystal:** новые семантические **цвета** и **spacing** добавляются в одном месте — `satib/theme/restyleTheme.ts` (`AppRestyleTheme`); **не** импортировать `themes` / сырые ключи из `@shopify/polaris-tokens` в экранах и компонентах (только внутри сборки темы).
+- **Потребление:** `useTheme<AppRestyleTheme>()`; при необходимости примитивы Restyle (`createBox` / `createText` и т.д.) с темизируемыми пропсами — без хардкода палитры вне темы.
+- **Согласование с §5:** динамические стили из токенов — через `useMemo(() => StyleSheet.create({ ... }), [theme])` **или** через темизируемые пропсы Restyle-примитивов; это **не** «inline styles» в смысле произвольных `style={{ color: '#fff' }}` в JSX.
+- **ADR:** `memory-bank/decisions/adr-20260326-restyle-polaris-default.md`.
 
 ---
 

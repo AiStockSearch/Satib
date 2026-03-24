@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: 🟡 In Progress  
-**Updated**: 2026-03-26 (`/build`: Crystal **RF-C3c** — Details + ListingDetailsContent на Restyle; `Details.screen.test.tsx`; `rg` polaris в wave 3 путях = 0)
+**Updated**: 2026-03-26 (`/build`: Crystal **RF-D1** playbook §5.1 + **RF-D2** `renderWithRestyle` + рефактор RNTL; `systemPatterns.md`)
 
 ---
 
@@ -38,8 +38,8 @@
   - [x] RF-C3b. **Wave 2 — home feed molecules:** мигрировать хардкод-поверхности на токены темы в `satib/components/Molecules/HomeOfferCard/` и `satib/components/Molecules/HomeAccordionCard/` (scope: **mobile**, depends on: RF-C3a, RF-C1 для ключей волны, DoD: §4.2 + Cosmos fixtures этих компонентов без missing theme) — семантика в `restyleTheme.ts`; RNTL обёрнут в `AppRestyleProvider`; `HomeOfferCardGrid`: `source={image ?? fallbackImage}`; таргетные тесты ✅
   - [x] RF-C3c. **Wave 3 — детали объявления:** частичная миграция цветов/разделителей в `satib/screens/Details/` (connected/screen + ключевые организмы, без смены бизнес-логики) (scope: **mobile**, depends on: RF-C3b, RF-C1 для ключей волны, DoD: §4.2 + таргетные тесты Details, если есть — зелёные) — `Details.screen` + `ListingDetailsContent` + секции; `useListingDetailsSharedStyles`; семантика `listingDetails*` в `restyleTheme.ts`; RNTL `Details.screen.test.tsx` (моки `AppHeader`/`LegalFooter`) ✅
   - Phase D — docs / tests (триггеры)
-  - [ ] RF-D1. Добавить в `.cursor/rules/isolation_rules/Core/carelink-playbook.mdc` явный подпункт: **Crystal** — новые примитивы/цвета через Restyle + `AppRestyleTheme`; исключение к «только StyleSheet» для `Box`/`Text` из Restyle; ссылка на ADR-20260326 (scope: **docs**, depends on: RF-C2 **или** первой завершённой волной RF-C3* — что наступит раньше, DoD: правило читается без противоречия §5 StyleSheet)
-  - [ ] RF-D2. После **первого** падения RNTL/`useTheme` без контекста: ввести `renderWithRestyle` (например `satib/test-utils/renderWithRestyle.tsx`) и задокументировать в `memory-bank/systemPatterns.md` одну строку «как рендерить изолированно» (scope: **tests** | **docs**, depends on: none, DoD: падающий тест зелёный; вызовов дублирующего `<AppRestyleProvider>` в N файлах не больше чем до рефактора волны)
+  - [x] RF-D1. Добавить в `.cursor/rules/isolation_rules/Core/carelink-playbook.mdc` явный подпункт: **Crystal** — новые примитивы/цвета через Restyle + `AppRestyleTheme`; исключение к «только StyleSheet» для `Box`/`Text` из Restyle; ссылка на ADR-20260326 (scope: **docs**, depends on: RF-C2 **или** первой завершённой волной RF-C3* — что наступит раньше, DoD: правило читается без противоречия §5 StyleSheet) — **§5.1 Crystal** + уточнение в master checklist п.5
+  - [x] RF-D2. После **первого** падения RNTL/`useTheme` без контекста: ввести `renderWithRestyle` (например `satib/test-utils/renderWithRestyle.tsx`) и задокументировать в `memory-bank/systemPatterns.md` одну строку «как рендерить изолированно» (scope: **tests** | **docs**, depends on: none, DoD: падающий тест зелёный; вызовов дублирующего `<AppRestyleProvider>` в N файлах не больше чем до рефактора волны) — `satib/test-utils/renderWithRestyle.tsx` + `renderWithRestyle.test.tsx`; рефактор: `HomeOfferCard` / `HomeAccordionCard` / `Details.screen` / `CategoryFiltersMapPicker.fixture` тесты
 
 - [x] Modal system unification: shared modal molecules + typography normalization [discovered-by: van]
   - RFC:

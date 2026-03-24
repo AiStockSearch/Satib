@@ -1,8 +1,7 @@
 import React from 'react';
-import { render } from '@testing-library/react-native';
 
 import { DetailsView } from './Details.screen';
-import { AppRestyleProvider } from '@/theme';
+import { renderWithRestyle } from '@/test-utils/renderWithRestyle';
 
 jest.mock('@/wrapper/AppHeader', () => {
   const React = require('react');
@@ -60,7 +59,7 @@ const minimalVm: DetailsViewModel = {
 };
 
 function renderDetails(ui: React.ReactElement) {
-  return render(<AppRestyleProvider forcedScheme='light'>{ui}</AppRestyleProvider>);
+  return renderWithRestyle(ui);
 }
 
 describe('DetailsView', () => {

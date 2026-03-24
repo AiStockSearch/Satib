@@ -1,14 +1,10 @@
 import React from 'react';
-import { fireEvent, render } from '@testing-library/react-native';
+import { fireEvent } from '@testing-library/react-native';
 
 import { HomeOfferCard } from './HomeOfferCard';
-import { AppRestyleProvider } from '@/theme';
+import { renderWithRestyle } from '@/test-utils/renderWithRestyle';
 
 import type { HomeSectionItem } from '@/screens/Home/Home.types';
-
-function renderOffer(ui: React.ReactElement) {
-  return render(<AppRestyleProvider forcedScheme='light'>{ui}</AppRestyleProvider>);
-}
 
 const item: HomeSectionItem = {
   id: 't1',
@@ -32,7 +28,7 @@ const featuredWithBadge: HomeSectionItem = {
 
 describe('HomeOfferCard', () => {
   it('renders texts and badge for grid variant', () => {
-    const { getByText, getByTestId, queryByText } = renderOffer(
+    const { getByText, getByTestId, queryByText } = renderWithRestyle(
       <HomeOfferCard item={item} variant='grid' onPress={() => undefined} />
     );
 
@@ -44,7 +40,7 @@ describe('HomeOfferCard', () => {
   });
 
   it('does not render badge when missing', () => {
-    const { queryByText, getByText } = renderOffer(
+    const { queryByText, getByText } = renderWithRestyle(
       <HomeOfferCard item={{ id: 'x', title: 'A', subtitle: 'B' }} onPress={() => undefined} />
     );
 
@@ -54,14 +50,14 @@ describe('HomeOfferCard', () => {
 
   it('calls onPress when pressed', () => {
     const onPress = jest.fn();
-    const { getByTestId } = renderOffer(<HomeOfferCard item={item} onPress={onPress} />);
+    const { getByTestId } = renderWithRestyle(<HomeOfferCard item={item} onPress={onPress} />);
 
     fireEvent.press(getByTestId('home-offer-card-t1'));
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 
   it('uses distinct testID per item id', () => {
-    const { getByTestId } = renderOffer(
+    const { getByTestId } = renderWithRestyle(
       <HomeOfferCard item={{ id: 'unique-id', title: 'T', subtitle: 'S' }} onPress={() => undefined} />
     );
 
@@ -69,7 +65,7 @@ describe('HomeOfferCard', () => {
   });
 
   it('renders featured with badge fallback and default ctaLabel', () => {
-    const { getByTestId, getByText } = renderOffer(
+    const { getByTestId, getByText } = renderWithRestyle(
       <HomeOfferCard item={featuredNoBadge} variant='featured' onPress={() => undefined} />
     );
 
@@ -81,7 +77,7 @@ describe('HomeOfferCard', () => {
   });
 
   it('renders featured with custom badge and custom ctaLabel', () => {
-    const { getByTestId, getByText } = renderOffer(
+    const { getByTestId, getByText } = renderWithRestyle(
       <HomeOfferCard
         item={featuredWithBadge}
         variant='featured'
@@ -99,7 +95,7 @@ describe('HomeOfferCard', () => {
 
   it('calls onPress when featured pressed', () => {
     const onPress = jest.fn();
-    const { getByTestId } = renderOffer(
+    const { getByTestId } = renderWithRestyle(
       <HomeOfferCard item={featuredNoBadge} variant='featured' onPress={onPress} />
     );
 
