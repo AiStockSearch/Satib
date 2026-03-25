@@ -38,12 +38,7 @@ export const HomeAccordionCard = memo(function HomeAccordionCard({ item, onPress
       onPress={() => onPressItem(item)}
       style={styles.cardPressable}
     >
-      <View
-        style={[
-          styles.card,
-          { backgroundColor: surfaceColor, borderColor: colors.homeAccordionThumbBorder },
-        ]}
-      >
+      <View style={[styles.card, { backgroundColor: surfaceColor }]}>
         {item.image ? (
           <AppImage source={item.image} containerStyle={styles.cardImage} imageStyle={styles.cardImage} contentFit='fill' />
         ) : null}
@@ -59,17 +54,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   card: {
-    borderWidth: 1,
     width: '100%',
     height: '100%',
-    borderRadius: 16,
+    borderRadius: 5,
     overflow: 'hidden',
     position: 'relative',
   },
   cardImage: {
     width: '100%',
     height: '100%',
-    borderRadius: 16,
+    borderRadius: 5,
+    resizeMode: 'cover',
   },
   cardBg: {
     position: 'absolute',

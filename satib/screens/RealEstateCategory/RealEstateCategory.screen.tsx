@@ -196,6 +196,9 @@ export const RealEstateCategoryView = memo(function RealEstateCategoryView({
                 />
               );
             case 'accordion':
+              if (vm.accordionItems.length === 0) {
+                return null;
+              }
               return (
                 <HomeAccordionBlock title={vm.accordionTitle} items={vm.accordionItems} onPressItem={onPressItem} />
               );

@@ -64,16 +64,17 @@ describe('HomeOfferCard', () => {
     expect(getByTestId('home-offer-card-unique-id')).toBeTruthy();
   });
 
-  it('renders featured with badge fallback and default ctaLabel', () => {
+  it('renders featured promo layout: chip, title, CTA (макет «Для бизнеса»)', () => {
     const { getByTestId, getByText } = renderWithRestyle(
       <HomeOfferCard item={featuredNoBadge} variant='featured' onPress={() => undefined} />
     );
 
-    expect(getByTestId('home-offer-card-feat-1')).toBeTruthy();
+    const card = getByTestId('home-offer-card-feat-1');
+    expect(card).toBeTruthy();
     expect(getByText('Для бизнеса')).toBeTruthy();
     expect(getByText('Featured title')).toBeTruthy();
-    expect(getByText('Featured subtitle')).toBeTruthy();
     expect(getByText('Подать заявку')).toBeTruthy();
+    expect(card.props.accessibilityHint).toBe('Подать заявку');
   });
 
   it('renders featured with custom badge and custom ctaLabel', () => {
@@ -86,11 +87,12 @@ describe('HomeOfferCard', () => {
       />
     );
 
-    expect(getByTestId('home-offer-card-feat-2')).toBeTruthy();
+    const card = getByTestId('home-offer-card-feat-2');
+    expect(card).toBeTruthy();
     expect(getByText('Акция')).toBeTruthy();
     expect(getByText('Promo title')).toBeTruthy();
-    expect(getByText('Promo subtitle')).toBeTruthy();
     expect(getByText('Custom CTA')).toBeTruthy();
+    expect(card.props.accessibilityHint).toBe('Custom CTA');
   });
 
   it('calls onPress when featured pressed', () => {

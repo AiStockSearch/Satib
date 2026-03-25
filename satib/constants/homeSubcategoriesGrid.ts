@@ -1,0 +1,7 @@
+import { s, vs } from '@/utils/scale';
+
+export const SUBCATEGORIES_GRID_COLS = 3;
+export const SUBCATEGORIES_GRID_ROWS = 2;
+export const SUBCATEGORIES_ITEMS_PER_PAGE = SUBCATEGORIES_GRID_COLS * SUBCATEGORIES_GRID_ROWS;
+export const SUBCATEGORIES_CARD_WIDTH = s(133);
+export const SUBCATEGORIES_CARD_HEIGHT = vs(96);

@@ -14,7 +14,7 @@ import { AppHeaderSearchCenter } from '@/wrapper/AppHeader/parts/AppHeaderSearch
 import { AppHeaderShell } from '@/wrapper/AppHeader/parts/AppHeaderShell';
 import { AppHeaderTitleDefaultCenter, AppHeaderTitleDefaultLeft } from '@/wrapper/AppHeader/parts/AppHeaderTitleDefaultCenter';
 import { AppHeaderTitleListingCenter } from '@/wrapper/AppHeader/parts/AppHeaderTitleListingCenter';
-import { s } from '@/utils/scale';
+import { s, vs } from '@/utils/scale';
 
 function normalizeColor(input?: string): string {
   return (input ?? '').trim().toLowerCase();
@@ -85,6 +85,7 @@ export const AppHeader = memo(function AppHeader({
   searchFieldBackgroundColor,
   searchChromeColor,
   searchRightActionTileBackgroundColor,
+  searchChromeLayout = 'default',
   goBack = false,
   description,
   backgroundColor,
@@ -110,6 +111,9 @@ export const AppHeader = memo(function AppHeader({
   const chevronTint = isListing && !isLightBg ? theme.tint : chromeIconTint;
   const secondaryOnHeader = theme.secondaryLabel;
   const rightActionTileBg = isLightBg ? theme.searchFieldBg : undefined;
+  const isHomeSearchChrome = mode === 'search' && searchChromeLayout === 'home';
+  const searchRowHeight = isHomeSearchChrome ? vs(40) : APP_HEADER_ROW_HEIGHT;
+  const rightActionsIconTint = isHomeSearchChrome ? headerContentColor : chromeIconTint;
 
   if (mode === 'title' && variant === 'default' && !canGoBack) {
     return (
@@ -142,7 +146,14 @@ export const AppHeader = memo(function AppHeader({
         backgroundColor={resolvedShellBg}
         testID={testID}
       >
-        <View style={[styles.row, styles.rowSearch]}>
+        <View
+          style={[
+            styles.row,
+            styles.rowSearch,
+            isHomeSearchChrome && styles.rowSearchHome,
+            { height: searchRowHeight },
+          ]}
+        >
           {goBack && <AppHeaderLeftBack
             canGoBack={canGoBack}
             onPressBack={onPressBack}
@@ -165,13 +176,15 @@ export const AppHeader = memo(function AppHeader({
             menuAccessibilityLabel={resolvedSearchMenuA11y}
             searchInputTestID={searchInputTestID}
             searchMenuButtonTestID={searchMenuButtonTestID}
+            chromeLayout={searchChromeLayout === 'home' ? 'home' : 'default'}
           />
           <AppHeaderRightActions
             actions={rightActions}
-            iconTint={chromeIconTint}
+            iconTint={rightActionsIconTint}
             elevateOnListing={isListing}
             pinTrailing={titleCentered}
             actionTileBackgroundColor={resolvedSearchTileBg}
+            chromeLayout={searchChromeLayout === 'home' ? 'home' : 'default'}
           />
         </View>
       </AppHeaderShell>
@@ -232,5 +245,9 @@ const styles = StyleSheet.create({
   },
   rowSearch: {
     gap: s(8),
+  },
+  rowSearchHome: {
+    paddingHorizontal: s(16),
+    gap: s(5),
   },
 });

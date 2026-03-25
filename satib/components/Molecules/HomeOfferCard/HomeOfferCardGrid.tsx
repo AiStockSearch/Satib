@@ -1,6 +1,6 @@
 import React, { memo, useMemo } from 'react';
 import type { ImageSourcePropType } from 'react-native';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
 import { AppImage } from '@/components/Molecules/AppImage';
@@ -32,10 +32,12 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
     }),
     [colors]
   );
+  const priceText = item.priceText?.trim() ? item.priceText : '278 878';
+  const currencyCode = item.currencyCode ?? 'сум';
 
   return (
     <Pressable accessibilityRole='button' testID={testID} onPress={onPress}>
-      <View style={[styles.cardGrid]}>
+      <View style={styles.cardGrid}>
         {image ? (
           <View style={[styles.imageFrame, frameStyle]}>
             <AppImage
@@ -50,7 +52,7 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
         <View style={styles.content}>
           <View style={styles.priceClamp}>
             <Typography  weight='bold' style={styles.priceText} numberOfLines={1}>
-              {item.priceText || '0.00'} {item.currencyCode || 'сум'}
+              {priceText} {currencyCode}
             </Typography>
           </View>
           <View style={styles.titleClamp}>
@@ -75,52 +77,59 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
 
 const styles = StyleSheet.create({
   cardGrid: {
-    width: '100%',
-    borderRadius: s(14),
-    marginBottom: vs(12),
+    width: s(166),
+    minHeight: vs(275),
   },
   imageGrid: {
     width: '100%',
-    height: vs(164),
+    height: vs(190),
   },
   imageFrame: {
-    borderRadius: 8,
+    borderRadius: s(5),
     overflow: 'hidden',
-    height: vs(164),
-    borderWidth: 1,
-    marginBottom: vs(8),
+    height: vs(190),
+    borderWidth: StyleSheet.hairlineWidth,
+    marginBottom: vs(6),
+    ...Platform.select({
+      ios: {
+        shadowColor: 'rgb(35, 35, 35)',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 2.5,
+      },
+      android: {
+        elevation: 2,
+      },
+      default: {},
+    }),
   },
   content: {
-    // paddingVertical: vs(12),
+    paddingTop: vs(2),
   },
   priceClamp: {
-    height: vs(18),
+    height: vs(20),
     overflow: 'hidden',
   },
   priceText: {
-    flex: 1,
-    fontSize: 16,
-    lineHeight: vs(16),
+    fontSize: 12,
+    lineHeight: vs(18),
   },
   titleClamp: {
-    height: vs(28),
+    marginTop: vs(4),
+    height: vs(36),
     overflow: 'hidden',
-    fontSize: 13,
-    lineHeight: vs(13),
   },
   titleText: {
-    flex: 1,
-    fontSize: 13,
-    lineHeight: vs(13),
+    fontSize: 12,
+    lineHeight: vs(18),
   },
   subtitleClamp: {
-    height: vs(14),
-    top: -4,
+    marginTop: vs(6),
+    height: vs(16),
     overflow: 'hidden',
   },
   subtitleText: {
-    flex: 1,
     fontSize: 12,
-    lineHeight: vs(12),
+    lineHeight: vs(16),
   },
 });

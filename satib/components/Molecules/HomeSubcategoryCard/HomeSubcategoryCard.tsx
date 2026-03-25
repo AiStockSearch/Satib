@@ -1,11 +1,12 @@
 import React, { memo } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { AppImageBackground } from '@/components/Molecules/AppImage';
 
 import { Typography } from '@/components/Typography';
 
 import type { HomeSubcategoryCardProps } from './HomeSubcategoryCard.types';
-import { ms } from '@/utils/scale';
+import { ms, s } from '@/utils/scale';
+import { SUBCATEGORIES_CARD_HEIGHT } from '@/components/Organisms/HomeSubcategoriesHorizontalGridCarousel/HomeSubcategoriesHorizontalGridCarousel.utils';
 
 export const HomeSubcategoryCard = memo(function HomeSubcategoryCard({
   id,
@@ -52,15 +53,28 @@ export const HomeSubcategoryCard = memo(function HomeSubcategoryCard({
 const styles = StyleSheet.create({
   pressable: {
     borderRadius: ms(6),
+    borderWidth:1,
   },
   pressed: {
     opacity: 0.9,
   },
   cardFace: {
-    height: ms(97),
+    height: SUBCATEGORIES_CARD_HEIGHT,
     position: 'relative',
     overflow: 'hidden',
     borderRadius: ms(6),
+    ...Platform.select({
+      ios: {
+        shadowColor: 'rgb(35, 35, 35)',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 2.5,
+      },
+      android: {
+        elevation: 2,
+      },
+      default: {},
+    }),
   },
   label: {
     position: 'absolute',
@@ -75,10 +89,11 @@ const styles = StyleSheet.create({
   },
   image: {
     position: 'absolute',
-    left: 0,
-    top: ms(27),
-    width: '100%',
-    height: ms(70),
+    top:0,
+    zIndex:-2,
+    bottom:0,
+    left:0,
+    right:0,
     overflow: 'hidden',
   },
 });

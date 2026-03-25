@@ -44,11 +44,20 @@ const items: HomeSectionItem[] = [
 ];
 
 describe('HomeAccordionBlock', () => {
-  it('returns null when items are empty', () => {
+  it('returns null when there is no title, no items and no children (guard data at screen level)', () => {
     const { queryByTestId } = render(
       <HomeAccordionBlock items={[]} onPressItem={() => undefined} />
     );
     expect(queryByTestId('home-accordion-block')).toBeNull();
+  });
+
+  it('renders only section header when items empty but title is set', () => {
+    const { getByTestId, queryByTestId } = render(
+      <HomeAccordionBlock title='Только заголовок' items={[]} onPressItem={() => undefined} />
+    );
+    expect(getByTestId('home-accordion-block')).toBeTruthy();
+    expect(getByTestId('home-section-header')).toBeTruthy();
+    expect(queryByTestId('home-accordion-parallax-carousel')).toBeNull();
   });
 
   it('renders carousel items and block testID', () => {

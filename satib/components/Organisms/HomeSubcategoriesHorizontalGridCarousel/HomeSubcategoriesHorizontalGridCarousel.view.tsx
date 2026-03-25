@@ -1,0 +1,57 @@
+import React, { memo } from 'react';
+import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
+
+import { HomeSubcategoriesCarouselDots } from '@/components/Molecules/HomeSubcategoriesCarouselDots';
+import { HomeSubcategoriesCarouselPage } from '@/components/Molecules/HomeSubcategoriesCarouselPage';
+import type { HomeCategory } from '@/screens/Home/Home.types';
+import { vs } from '@/utils/scale';
+
+export type HomeSubcategoriesHorizontalGridCarouselViewProps = {
+  pages: HomeCategory[][];
+  pageWidth: number;
+  activePage: number;
+  onPressCategory: (category: HomeCategory) => void;
+  onMomentumScrollEnd: (e: NativeSyntheticEvent<NativeScrollEvent>) => void;
+};
+
+export const HomeSubcategoriesHorizontalGridCarouselView = memo(function HomeSubcategoriesHorizontalGridCarouselView({
+  pages,
+  pageWidth,
+  activePage,
+  onPressCategory,
+  onMomentumScrollEnd,
+}: HomeSubcategoriesHorizontalGridCarouselViewProps) {
+  return (
+    <View style={styles.wrap} testID='home-subcategories-carousel'>
+      <ScrollView
+        testID='home-subcategories-carousel-pages'
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        onMomentumScrollEnd={onMomentumScrollEnd}
+        contentContainerStyle={styles.pagesContent}
+      >
+        {pages.map((pageItems, pageIdx) => (
+          <HomeSubcategoriesCarouselPage
+            key={`page-${pageIdx}`}
+            pageItems={pageItems}
+            pageIdx={pageIdx}
+            pageWidth={pageWidth}
+            onPressCategory={onPressCategory}
+          />
+        ))}
+      </ScrollView>
+      <HomeSubcategoriesCarouselDots pagesCount={pages.length} activePage={activePage} />
+    </View>
+  );
+});
+
+const styles = StyleSheet.create({
+  wrap: {
+    marginTop: vs(20),
+  },
+  pagesContent: {
+    flexGrow: 1,
+    paddingBottom: 2,
+  },
+});

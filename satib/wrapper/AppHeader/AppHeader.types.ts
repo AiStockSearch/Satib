@@ -47,4 +47,9 @@ export type AppHeaderProps = {
   searchChromeColor?: string;
   /** Режим поиска: фон квадратных кнопок справа. По умолчанию — как у поля или белый. */
   searchRightActionTileBackgroundColor?: string;
+  /**
+   * Пресет визуала поиска как в макете главной (375): ряд 40dp, поле и кнопка 40×40, r=5, отступы 16 и зазор 5.
+   * Остальные экраны оставляют `default`.
+   */
+  searchChromeLayout?: 'default' | 'home';
 };

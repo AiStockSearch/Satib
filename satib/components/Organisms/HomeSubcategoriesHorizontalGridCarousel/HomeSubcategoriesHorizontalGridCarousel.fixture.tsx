@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { HomeSubcategoriesHorizontalGridCarousel } from './HomeSubcategoriesHorizontalGridCarousel';
+import { HomeSubcategoriesHorizontalGridCarousel } from '.';
 
 import type { HomeCategory } from '@/screens/Home/Home.types';
 

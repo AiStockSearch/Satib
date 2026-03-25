@@ -14,6 +14,8 @@ export type HomeCategory = {
   id: string;
   label: string;
   image?: ImageSourcePropType;
+  /** Фон плитки категории (макет Figma); иначе хэш по `id`. */
+  tileBackgroundColor?: string;
   offer: HomeSectionItem;
 };
 

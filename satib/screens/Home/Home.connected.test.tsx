@@ -7,6 +7,21 @@ import { LinguiProvider } from '../../i18n/LinguiProvider';
 
 import { HomeScreen } from './Home.connected';
 
+jest.mock('@/api/notification', () => ({
+  useNotificationUnreadCountQuery: () => ({ data: { count: 0 } }),
+  notificationUnreadCountQueryKey: () => ['notifications', 'unread-count'],
+}));
+
+jest.mock('@/core/react/AppCoreProvider', () => ({
+  useEventBusListener: () => undefined,
+}));
+
+jest.mock('@tanstack/react-query', () => ({
+  useQueryClient: () => ({
+    invalidateQueries: jest.fn(),
+  }),
+}));
+
 jest.mock('expo-symbols', () => {
   const React = require('react');
   const { View } = require('react-native');
@@ -68,7 +83,7 @@ describe('HomeScreen (Home.connected)', () => {
     expect(navigate).toHaveBeenCalledWith('Notifications');
   });
 
-  it('navigates to Details when user taps an offer card in recommendations', () => {
+  it('navigates to Details when user taps a non-real-estate category chip', () => {
     const navigate = jest.fn();
 
     const { getByTestId } = render(
@@ -77,13 +92,12 @@ describe('HomeScreen (Home.connected)', () => {
       </LinguiProvider>
     );
 
-    // SectionList в тестах часто не монтирует нижние секции — жмём карточку из «Для вас».
-    fireEvent.press(getByTestId('home-offer-card-real-estate-3'));
+    fireEvent.press(getByTestId('home-subcategory-cat-transport'));
 
     expect(navigate).toHaveBeenCalledWith(
       'Details',
       expect.objectContaining({
-        itemId: 'real-estate-3',
+        itemId: 'transport-1',
       })
     );
   });

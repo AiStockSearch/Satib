@@ -16,6 +16,8 @@ export type AppHeaderRightActionsProps = {
   pinTrailing?: boolean;
   /** Фон квадратной кнопки под иконкой (например, как у поля поиска на главной). */
   actionTileBackgroundColor?: string;
+  /** `home` — плитка 40×40, r=5, иконка 24 (макет главной). */
+  chromeLayout?: 'default' | 'home';
 };
 
 export const AppHeaderRightActions = memo(function AppHeaderRightActions({
@@ -24,7 +26,10 @@ export const AppHeaderRightActions = memo(function AppHeaderRightActions({
   elevateOnListing,
   pinTrailing,
   actionTileBackgroundColor,
+  chromeLayout = 'default',
 }: AppHeaderRightActionsProps) {
+  const isHome = chromeLayout === 'home';
+
   return (
     <View style={[styles.right, elevateOnListing && styles.sideOnTop, pinTrailing && styles.rightTrailing]}>
       {actions.slice(0, 2).map((a) => {
@@ -44,6 +49,7 @@ export const AppHeaderRightActions = memo(function AppHeaderRightActions({
             hitSlop={ms(10)}
             style={[
               styles.iconButton,
+              isHome && styles.iconButtonHome,
               actionTileBackgroundColor != null ? { backgroundColor: actionTileBackgroundColor } : null,
             ]}
           >
@@ -51,11 +57,13 @@ export const AppHeaderRightActions = memo(function AppHeaderRightActions({
               <View style={styles.actionIconWrap}>
                 <SymbolView
                   name={a.icon}
-                  size={s(22)}
+                  size={isHome ? s(24) : s(22)}
                   tintColor={iconTint}
                   style={getPressedIconStyle(pressed)}
                 />
-                {a.badge === 'dot' ? <View style={styles.badgeDot} /> : null}
+                {a.badge === 'dot' ? (
+                  <View style={[styles.badgeDot, isHome && styles.badgeDotHome]} />
+                ) : null}
                 {countBadge != null ? (
                   <View style={styles.badgeCount} accessibilityElementsHidden>
                     <Text style={styles.badgeCountText}>{formatActionBadgeCount(countBadge)}</Text>
@@ -91,6 +99,11 @@ const styles = StyleSheet.create({
     borderRadius: ms(12),
     backgroundColor: '#fff',
   },
+  iconButtonHome: {
+    width: s(40),
+    height: s(40),
+    borderRadius: ms(5),
+  },
   actionIconWrap: {
     minWidth: s(28),
     minHeight: vs(24),
@@ -124,5 +137,13 @@ const styles = StyleSheet.create({
     height: vs(8),
     borderRadius: ms(999),
     backgroundColor: '#FF3B30',
+  },
+  badgeDotHome: {
+    top: vs(2),
+    right: s(2),
+    width: s(4),
+    height: vs(4),
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: '#F2F6F9',
   },
 });

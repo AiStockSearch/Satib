@@ -20,6 +20,8 @@ export type AppHeaderSearchCenterProps = {
   menuAccessibilityLabel?: string;
   searchInputTestID?: string;
   searchMenuButtonTestID?: string;
+  /** `home` — размеры/радиусы как в макете главной. */
+  chromeLayout?: 'default' | 'home';
 };
 
 export const AppHeaderSearchCenter = memo(function AppHeaderSearchCenter({
@@ -35,15 +37,23 @@ export const AppHeaderSearchCenter = memo(function AppHeaderSearchCenter({
   menuAccessibilityLabel,
   searchInputTestID,
   searchMenuButtonTestID,
+  chromeLayout = 'default',
 }: AppHeaderSearchCenterProps) {
   const showMenu = typeof onPressMenu === 'function';
+  const isHome = chromeLayout === 'home';
 
   return (
     <View style={[styles.searchWrap, elevateOnListing && styles.searchOnTop]}>
-      <View style={[styles.search, { backgroundColor: fieldBackgroundColor }]}>
+      <View
+        style={[
+          styles.search,
+          isHome && styles.searchHome,
+          { backgroundColor: fieldBackgroundColor },
+        ]}
+      >
         <SymbolView
           name={{ ios: 'magnifyingglass', android: 'search', web: 'search' }}
-          size={18}
+          size={isHome ? 16 : 18}
           tintColor={placeholderColor}
         />
         <TextInput
@@ -54,7 +64,11 @@ export const AppHeaderSearchCenter = memo(function AppHeaderSearchCenter({
           placeholderTextColor={placeholderColor}
           autoCorrect={false}
           autoCapitalize='none'
-          style={[styles.searchInput, { color: textColor }]}
+          style={[
+            styles.searchInput,
+            isHome && styles.searchInputHome,
+            { color: textColor },
+          ]}
           accessibilityLabel={searchAccessibilityLabel}
         />
         {showMenu ? (
@@ -69,7 +83,7 @@ export const AppHeaderSearchCenter = memo(function AppHeaderSearchCenter({
             {({ pressed }) => (
               <SymbolView
                 name={{ ios: 'line.3.horizontal', android: 'menu', web: 'menu' }}
-                size={s(20)}
+                size={isHome ? s(24) : s(20)}
                 tintColor={placeholderColor}
                 style={getPressedIconStyle(pressed)}
               />
@@ -97,15 +111,29 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: s(8),
-    backgroundColor:'#ededed',
-    borderWidth:1,
-    borderColor:'#ededed',
+    backgroundColor: '#ededed',
+    borderWidth: 1,
+    borderColor: '#ededed',
+  },
+  searchHome: {
+    height: vs(40),
+    borderRadius: ms(5),
+    paddingHorizontal: s(12),
+    gap: s(8),
+    borderWidth: 0,
   },
   searchInput: {
     flex: 1,
     height: vs(40),
     fontSize: ms(14),
     fontWeight: '500',
+  },
+  searchInputHome: {
+    fontWeight: '400',
+    lineHeight: vs(22),
+    paddingVertical: 0,
+    margin: 0,
+    height: vs(40),
   },
   menuHit: {
     alignItems: 'center',

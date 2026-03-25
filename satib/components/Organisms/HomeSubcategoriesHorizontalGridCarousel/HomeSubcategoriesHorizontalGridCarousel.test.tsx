@@ -1,9 +1,10 @@
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
-import { HomeSubcategoriesHorizontalGridCarousel } from './HomeSubcategoriesHorizontalGridCarousel';
+import { HomeSubcategoriesHorizontalGridCarousel } from '.';
 
 import type { HomeCategory } from '@/screens/Home/Home.types';
+import { s } from '@/utils/scale';
 
 const cat = (id: string, label: string, oid: string): HomeCategory => ({
   id,
@@ -59,7 +60,7 @@ describe('HomeSubcategoriesHorizontalGridCarousel', () => {
     );
 
     const list = getByTestId('home-subcategories-carousel-pages');
-    expect(getByTestId('home-subcategories-carousel-dot-0')).toHaveStyle({ width: 18 });
+    expect(getByTestId('home-subcategories-carousel-dot-0')).toHaveStyle({ width: s(10) });
 
     fireEvent(list, 'onMomentumScrollEnd', {
       nativeEvent: {
@@ -69,7 +70,7 @@ describe('HomeSubcategoriesHorizontalGridCarousel', () => {
       },
     });
 
-    expect(getByTestId('home-subcategories-carousel-dot-1')).toHaveStyle({ width: 18 });
+    expect(getByTestId('home-subcategories-carousel-dot-1')).toHaveStyle({ width: s(10) });
   });
 
   it('renders empty carousel', () => {

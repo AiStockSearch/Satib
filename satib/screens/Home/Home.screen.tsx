@@ -3,20 +3,21 @@ import { SectionList, StyleSheet } from 'react-native';
 
 import { View } from '@/components/Themed';
 
-import { HomeAccordionBlock } from '@/components/Organisms/HomeAccordionBlock';
-import { HomeFeaturedHorizontal } from '@/components/Organisms/HomeFeaturedHorizontal';
-import { HomeRecommendationsGrid } from '@/components/Organisms/HomeRecommendationsGrid';
 import { HomeSubcategoriesHorizontalGridCarousel } from '@/components/Organisms/HomeSubcategoriesHorizontalGridCarousel';
-import type { HomeCategory, HomeSectionItem, HomeViewModel } from './Home.types';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { vs } from 'react-native-size-matters';
 import { AppHeader } from '@/wrapper/AppHeader';
 import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { vs } from 'react-native-size-matters';
+import type { HomeCategory, HomeSectionItem, HomeViewModel } from './Home.types';
+import { HomeAccordionBlock } from '@/components/Organisms/HomeAccordionBlock';
+import type { HomeAccordionCardItem } from '@/components/Molecules/HomeAccordionCard';
+import { HomeFeaturedHorizontal } from '@/components/Organisms/HomeFeaturedHorizontal';
+import { HomeRecommendationsGrid } from '@/components/Organisms/HomeRecommendationsGrid';
 
-/** Фон поля поиска и кнопки уведомлений (макет). */
-const HOME_HEADER_CHROME_BG = 'rgb(240,242,245)';
-/** Иконки поиска / меню и placeholder. */
-const HOME_HEADER_CHROME_FG = 'hsla(0, 0%, 0%, 0.45)';
+/** `--color-bg-subtle` / макет главной. */
+const HOME_HEADER_CHROME_BG = '#F2F6F9';
+/** `--color-text-tertiary`: иконки поиска / меню и placeholder. */
+const HOME_HEADER_CHROME_FG = '#969DA3';
 
 export type HomeViewProps = {
   vm: HomeViewModel;
@@ -58,6 +59,7 @@ export function HomeView({ vm, onPressItem, onPressCategory, appHeaderRightActio
         testID='home-app-header'
         title={vm.title}
         mode='search'
+        searchChromeLayout='home'
         searchInputTestID='home-search-input'
         searchMenuButtonTestID='home-search-menu'
         onPressSearchMenu={() => undefined}
@@ -65,6 +67,7 @@ export function HomeView({ vm, onPressItem, onPressCategory, appHeaderRightActio
         onChangeSearchQuery={setSearchQuery}
         searchFieldBackgroundColor={HOME_HEADER_CHROME_BG}
         searchChromeColor={HOME_HEADER_CHROME_FG}
+        searchRightActionTileBackgroundColor={HOME_HEADER_CHROME_BG}
         rightActions={appHeaderRightActions}
       />
       <SectionList
@@ -84,10 +87,23 @@ export function HomeView({ vm, onPressItem, onPressCategory, appHeaderRightActio
                 <HomeSubcategoriesHorizontalGridCarousel categories={vm.categories} onPressCategory={onPressCategory} />
               );
             case 'accordion':
-              return <HomeAccordionBlock title={vm.accordionTitle} items={vm.accordionItems} onPressItem={onPressItem} />;
+              if (vm.accordionItems.length === 0) {
+                return null;
+              }
+              return (
+                <HomeAccordionBlock
+                  title={vm.accordionTitle}
+                  items={vm.accordionItems}
+                  onPressItem={(item: HomeAccordionCardItem) =>
+                    onPressItem({ ...item, priceText: '' })
+                  }
+                />
+              );
             case 'featured':
               return (
-                <HomeFeaturedHorizontal title={vm.featuredTitle} items={vm.featuredItems} onPressItem={onPressItem} />
+                <HomeFeaturedHorizontal
+                  items={vm.featuredItems}
+                  onPressItem={(item: HomeSectionItem) => onPressItem(item)} />
               );
             case 'recommendations':
               return (
