@@ -2,6 +2,7 @@
 
 - Добавлен **`satib/components/Organisms/ListingDetailsContent/utils/probeImageUrl.test.ts`**: мок `global.fetch`, сценарии HEAD-only success, HEAD без `content-type`, fallback GET при non-image / !ok, оба провала → приоритет ошибки HEAD, сеть на HEAD + успех GET, оба throw → сообщение HEAD.
 - `pnpm test -- components/Organisms/ListingDetailsContent/utils/probeImageUrl.test.ts` ✅.
+- В VCS добавлены ранее локальные **`probeImageUrl.ts`** + export в `utils/index.ts` (коммит **`139f4d4`**), чтобы CI видел импорты тестов.
 
 ## Build Update (2026-03-24, remTokenToPx unit tests)
 
