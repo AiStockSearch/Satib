@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: 🟡 In Progress  
-**Updated**: 2026-03-26 (`/build`: Crystal **RF-D1** playbook §5.1 + **RF-D2** `renderWithRestyle` + рефактор RNTL; `systemPatterns.md`)
+**Updated**: 2026-03-26 (`/build`: Crystal **RFC B–D закрыт** — RF-C1 верификация + RF-C2 N/A до `createBox`/`createText`; смоук Jest theme/cosmos)
 
 ---
 
@@ -25,15 +25,15 @@
   - [x] M7. Зафиксировать правило в `memory-bank/systemPatterns.md` (и при необходимости playbook): новый UI — через Restyle-токены; legacy `StyleSheet` — миграция при касании (scope: docs, depends on: M6, DoD: один явный абзац + ссылка на ADR)
   - [x] M8. Добавить узкий Jest-smoke: рендер дочернего компонента под `ThemeProvider` без ошибки (scope: tests, depends on: M3, DoD: тест green в CI-таргете) — `pnpm test -- --runTestsByPath theme/AppRestyleProvider.test.tsx` ✅
 
-- [ ] **Mobile: Crystal — RFC phases B–D (post-foundation)** [task_id: `restyle-polaris-theme-2026-03-26`; discovered-by: sync_rfc 2026-03-24; normalized `/microtasks` 2026-03-26]
+- [x] **Mobile: Crystal — RFC phases B–D (post-foundation)** [task_id: `restyle-polaris-theme-2026-03-26`; discovered-by: sync_rfc 2026-03-24; normalized `/microtasks` 2026-03-26] — `/build` 2026-03-26: все микротаски B / C3\* / D выполнены; RF-C1 верифицирован; RF-C2 зафиксирован как N/A до появления дубликата `createBox`/`createText`
   - RFC: `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md` (§3 Phase B–D, §4.2 приёмка)
   - ADR: `memory-bank/decisions/adr-20260326-restyle-polaris-default.md`
   - ### Microtasks (atomic)
   - Phase B — VCS / infra
   - [x] RF-B1. Закоммитить `@shopify/restyle` и `@shopify/polaris-tokens` в **VCS** (scope: **infra**, depends on: none, DoD: после `git clone` + `pnpm install` в `satib` пакеты доступны; при смешанном diff — **`git cherry-pick` / отдельный коммит** только строк deps + соответствующий фрагмент `pnpm-lock.yaml`, без чужих фич) — коммит **`280d322`**; после коммита рабочее дерево снова с map-picker deps (не в VCS до отдельного коммита, см. Backlog)
   - Phase C — тема и миграция (порядок: **C1 → волны C3\***; C2 по триггеру)
-  - [ ] RF-C1. Перед каждой волной **RF-C3\***: добавить в `satib/theme/restyleTheme.ts` все новые семантические ключи, нужные этой волне; **запрет** прямого импорта `themes` / сырых Polaris-ключей в мигрируемых файлах (scope: **mobile**, depends on: RF-B1, DoD: `rg '@shopify/polaris-tokens'` вне `restyleTheme.ts` по затронутым путям = 0; расширение темы в том же PR, что волна)
-  - [ ] RF-C2. При **втором** компоненте с одинаковым паттерном Restyle (`createBox`/`createText` дубликат) вынести shared-примитив в `satib/components/Atoms/` **или** `satib/theme/`, публичный `index.ts`, при необходимости **default export object** fixtures для Cosmos (scope: **mobile** | **tests**, depends on: RF-C1 для типов темы, DoD: два потребителя импортируют один примитив; playbook colocation соблюдён)
+  - [x] RF-C1. Перед каждой волной **RF-C3\***: добавить в `satib/theme/restyleTheme.ts` все новые семантические ключи, нужные этой волне; **запрет** прямого импорта `themes` / сырых Polaris-ключей в мигрируемых файлах (scope: **mobile**, depends on: RF-B1, DoD: `rg '@shopify/polaris-tokens'` вне `restyleTheme.ts` по затронутым путям = 0; расширение темы в том же PR, что волна) — **верификация 2026-03-26:** волны C3a–c соблюдены; по всему `satib` `rg '@shopify/polaris-tokens'` → только `theme/restyleTheme.ts`
+  - [x] RF-C2. При **втором** компоненте с одинаковым паттерном Restyle (`createBox`/`createText` дубликат) вынести shared-примитив в `satib/components/Atoms/` **или** `satib/theme/`, публичный `index.ts`, при необходимости **default export object** fixtures для Cosmos (scope: **mobile** | **tests**, depends on: RF-C1 для типов темы, DoD: два потребителя импортируют один примитив; playbook colocation соблюдён) — **N/A на 2026-03-26:** в `satib` нет `createBox`/`createText`; триггер «второй потребитель» не наступил — правило зафиксировано в `memory-bank/systemPatterns.md`; при появлении дубликата — выполнить извлечение
   - [x] RF-C3a. **Wave 1 — оболочка:** мигрировать повторяющиеся фон/бордер/иконки на `useTheme<AppRestyleTheme>()` в `satib/wrapper/AppHeader/AppHeader.tsx` и `satib/components/AppBottomTabs/` (`*.tsx`, не трогать `.fixture`/`.test` без нужды) (scope: **mobile**, depends on: RF-B1, RF-C1 для ключей этой волны, DoD: RFC §4.2 + `ReadLints` по путям; `testID` стабильны) — `useAppHeaderTheme` → Restyle; палитра табов + бейдж/CTA из темы; Cosmos `withAppProviders` + `AppRestyleProvider`; тесты см. ниже
   - [x] RF-C3b. **Wave 2 — home feed molecules:** мигрировать хардкод-поверхности на токены темы в `satib/components/Molecules/HomeOfferCard/` и `satib/components/Molecules/HomeAccordionCard/` (scope: **mobile**, depends on: RF-C3a, RF-C1 для ключей волны, DoD: §4.2 + Cosmos fixtures этих компонентов без missing theme) — семантика в `restyleTheme.ts`; RNTL обёрнут в `AppRestyleProvider`; `HomeOfferCardGrid`: `source={image ?? fallbackImage}`; таргетные тесты ✅
   - [x] RF-C3c. **Wave 3 — детали объявления:** частичная миграция цветов/разделителей в `satib/screens/Details/` (connected/screen + ключевые организмы, без смены бизнес-логики) (scope: **mobile**, depends on: RF-C3b, RF-C1 для ключей волны, DoD: §4.2 + таргетные тесты Details, если есть — зелёные) — `Details.screen` + `ListingDetailsContent` + секции; `useListingDetailsSharedStyles`; семантика `listingDetails*` в `restyleTheme.ts`; RNTL `Details.screen.test.tsx` (моки `AppHeader`/`LegalFooter`) ✅

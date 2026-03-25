@@ -1,3 +1,10 @@
+## Build Update (2026-03-26, Crystal RFC B–D — closure / RF-C1 + RF-C2)
+
+- **RF-C1:** контрольный `rg '@shopify/polaris-tokens'` по `satib` → единственное вхождение в `theme/restyleTheme.ts`.
+- **RF-C2:** дубликатов `createBox`/`createText` в коде нет — извлечение примитива не выполнялось; правило триггера добавлено в `memory-bank/systemPatterns.md`.
+- Родительская задача **Crystal — RFC phases B–D** в `tasks.md` отмечена **[x]**.
+- Смоук: `AppRestyleProvider.test.tsx`, `renderWithRestyle.test.tsx`, `cosmos-scenarios-home-marketing-wrappers.fixture.test.tsx` ✅.
+
 ## Build Update (2026-03-26, Crystal RF-D1 + RF-D2 — playbook + RNTL helper)
 
 - **RF-D1:** в `carelink-playbook.mdc` добавлены ссылка в master checklist (п.5) и **§5.1 Crystal** (Restyle, `AppRestyleTheme`, запрет сырых Polaris вне `restyleTheme.ts`, согласование с `StyleSheet`, ADR-20260326).
