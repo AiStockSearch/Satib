@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: 🟡 In Progress  
-**Updated**: 2026-03-26 (`/build`: Crystal **RFC B–D закрыт** — RF-C1 верификация + RF-C2 N/A до `createBox`/`createText`; смоук Jest theme/cosmos)
+**Updated**: 2026-03-26 (`/build`: RNTL для `AppImage` / `AppImageBackground` — `AppImage.test.tsx`, мок `expo-image`)
 
 ---
 

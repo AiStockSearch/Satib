@@ -1,3 +1,8 @@
+## Build Update (2026-03-26, AppImage RNTL)
+
+- Добавлен `satib/components/Molecules/AppImage/AppImage.test.tsx`: мок `expo-image` (URI с `__error__` → `onError`), кейсы success / error / `fallbackSource` / `showStatusLabel` на ошибке, smoke `AppImageBackground` + children.
+- `pnpm test -- components/Molecules/AppImage/AppImage.test.tsx` ✅.
+
 ## Build Update (2026-03-26, Crystal RFC B–D — closure / RF-C1 + RF-C2)
 
 - **RF-C1:** контрольный `rg '@shopify/polaris-tokens'` по `satib` → единственное вхождение в `theme/restyleTheme.ts`.
