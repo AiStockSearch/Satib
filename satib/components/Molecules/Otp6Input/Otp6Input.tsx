@@ -5,7 +5,7 @@ import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 import type { Otp6InputProps } from './Otp6Input.types';
 
-const OTP_LEN = 6;
+const OTP_LEN = 4;
 
 function normalizeOtp(input: string): string {
   return input.replace(/\D/g, '').slice(0, OTP_LEN);

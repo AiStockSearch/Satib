@@ -6,6 +6,7 @@ export type HttpErrorDto = {
 
 export type StartSmsLoginDto = {
   phone: string;
+  lang?: 'uz' | 'ru' | 'en' | 'tj';
 };
 
 export type StartSmsOkDto = {

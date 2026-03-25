@@ -1,4 +1,4 @@
-import { useStartSmsLoginMutation } from '@/api/auth/useAuthMutations';
+import { useRegisterSmsStartMutation, useStartSmsLoginMutation } from '@/api/auth/useAuthMutations';
 import { AuthFlagSelectModal, type AuthCountryOption } from '@/components/Molecules/AuthFlagSelectModal';
 import type { AuthStackParamList } from '@/navigation/types';
 import { digitsOnly, getPhoneCountry, isPhoneComplete, type PhoneCountry } from '@/utils/phone';
@@ -7,6 +7,8 @@ import { useLingui } from '@lingui/react';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { SignInSmsStartScreen } from './SignInSmsStart.screen';
+import { MutationOptions } from '@tanstack/react-query';
+import { RegistrationQueuedDto } from '@/api';
 
 type Props = NativeStackScreenProps<AuthStackParamList, 'SignInSmsStart'>;
 
@@ -46,11 +48,11 @@ export function SignInSmsStartConnected({ navigation }: Props) {
   const [countryId, setCountryId] = useState<PhoneCountry['id']>('uz');
   const country = useMemo(() => getPhoneCountry(countryId), [countryId]);
   const [nationalDigits, setNationalDigits] = useState('');
-
   const [flagModalVisible, setFlagModalVisible] = useState(false);
   const [cooldownLeft, setCooldownLeft] = useState(0);
 
   const startSms = useStartSmsLoginMutation();
+  const registerSms = useRegisterSmsStartMutation();
 
   useEffect(() => {
     if (cooldownLeft <= 0) return;
@@ -61,20 +63,33 @@ export function SignInSmsStartConnected({ navigation }: Props) {
   const onSubmit = useCallback(() => {
     if (cooldownLeft > 0) return;
     const phone = `${country.dialCode}${digitsOnly(nationalDigits)}`;
-    startSms.mutate(
-      { phone },
-      {
-        onSuccess: () => {
-          navigation.navigate('SignInSmsConfirm', { phone, mode });
-        },
-        onError: (err) => {
-          const msg = toErrorMessage(err, '');
-          const retryAfter = msg ? parseRetryAfterSeconds(msg) : null;
-          if (retryAfter) setCooldownLeft(retryAfter);
-        },
-      }
-    );
-  }, [cooldownLeft, country.dialCode, mode, nationalDigits, navigation, startSms]);
+
+    const handleSuccess:any={
+      onSuccess: (data:any) => {
+        console.log('data onSuccess', data);
+        navigation.navigate('SignInSmsConfirm', { phone, mode });
+      },
+      onError: (err:any) => {
+        const msg = toErrorMessage(err, '');
+        const retryAfter = msg ? parseRetryAfterSeconds(msg) : null;
+        if (retryAfter) setCooldownLeft(retryAfter);
+      },
+    }
+
+    switch (mode) {
+      case 'register':
+        registerSms.mutate(
+          { phone, lang:country.lang },
+          handleSuccess
+        );
+        break;
+      case 'login':
+        startSms.mutate(
+          { phone},
+          handleSuccess
+        );
+        break;
+  }}, [mode,cooldownLeft, country.dialCode, mode, nationalDigits, navigation, startSms]);
 
   const onPressCountry = useCallback(() => {
     setFlagModalVisible(true);

@@ -1,16 +1,19 @@
-import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { t } from '@lingui/macro';
-import { useLingui } from '@lingui/react';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import type { AuthStackParamList } from '@/navigation/types';
 import {
+  useConfirmRegisterSmsMutation,
   useConfirmSmsLoginMutation,
+  useRegisterSmsStartMutation,
   useStartSmsLoginMutation,
 } from '@/api/auth/useAuthMutations';
+import { showBriefHintToast } from '@/components/Molecules/BriefHintToast';
 import { useAuth } from '@/navigation/auth/AuthContext';
-import { SignInSmsConfirmScreen } from './SignInSmsConfirm.screen';
-import { Platform } from 'react-native';
+import type { AuthStackParamList } from '@/navigation/types';
 import { useOtpListener } from '@avasapp/react-native-otp-autofill';
+import { t } from '@lingui/macro';
+import { useLingui } from '@lingui/react';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Keyboard, Platform } from 'react-native';
+import { SignInSmsConfirmScreen } from './SignInSmsConfirm.screen';
 
 type Props = NativeStackScreenProps<AuthStackParamList, 'SignInSmsConfirm'>;
 
@@ -37,12 +40,6 @@ function toErrorMessage(err: unknown, fallback: string): string {
   return fallback;
 }
 
-function parseRetryAfterSeconds(message: string): number | null {
-  const m = message.match(/через\s+(\d+)\s*сек/i) ?? message.match(/(\d+)\s*сек/i);
-  if (!m) return null;
-  const n = Number(m[1]);
-  return Number.isFinite(n) && n > 0 ? n : null;
-}
 
 export function SignInSmsConfirmConnected({ route, navigation }: Props) {
   const { i18n } = useLingui();
@@ -52,7 +49,9 @@ export function SignInSmsConfirmConnected({ route, navigation }: Props) {
   const [code, setCode] = useState('');
 
   const confirmSms = useConfirmSmsLoginMutation();
+  const confirmRegisterSms = useConfirmRegisterSmsMutation();
   const startSms = useStartSmsLoginMutation();
+  const registerSms = useRegisterSmsStartMutation();
 
   const [resendLeft, setResendLeft] = useState(59);
 
@@ -65,16 +64,36 @@ export function SignInSmsConfirmConnected({ route, navigation }: Props) {
     },
   });
 
-  const onSubmit = useCallback(() => {
-    confirmSms.mutate(
-      { phone, code },
-      {
-        onSuccess: () => {
-          signIn();
-        },
-      }
-    );
-  }, [code, confirmSms, phone, signIn]);
+  const onSubmit = React.useCallback(() => {
+    console.log('onSubmit');
+    const handleSuccess= {
+      onSuccess: (data:any) => {
+        console.log('data onSuccess', data);
+        signIn();
+        Keyboard.dismiss();
+      },
+      onError: (err:any) => {
+        console.log('err onError', err);
+        setCode('');
+        const msg = toErrorMessage(err, i18n._(t`Ошибка. Попробуйте ещё раз.`));
+        showBriefHintToast(msg);
+        Keyboard.dismiss();
+      },
+    }
+    switch (route.params.mode) {
+      case 'login':
+        confirmSms.mutate(
+          { phone, code },
+          handleSuccess
+        );
+        break;
+      case 'register':
+        confirmRegisterSms.mutate(
+          { phone, code },
+          handleSuccess
+        );
+    }
+  }, [code, confirmSms, confirmRegisterSms, phone, route.params.mode, signIn]);
 
   React.useEffect(() => {
     if (Platform.OS !== 'android') return;
@@ -96,23 +115,36 @@ export function SignInSmsConfirmConnected({ route, navigation }: Props) {
     return `${mm}:${ss}`;
   }, [resendLeft]);
 
-  const onResend = useCallback(() => {
-    if (resendLeft > 0) return;
-    startSms.mutate(
-      { phone },
-      {
-        onSuccess: () => {
-          setCode('');
-          setResendLeft(59);
-        },
-        onError: (err) => {
-          const msg = toErrorMessage(err, '');
-          const retryAfter = msg ? parseRetryAfterSeconds(msg) : null;
-          if (retryAfter) setResendLeft(retryAfter);
-        },
-      }
-    );
-  }, [phone, resendLeft, startSms]);
+  const onResend = React.useCallback(() => {
+    console.log('onResend');
+    const handleSuccess:any={
+      onSuccess: (data:any) => {
+        showBriefHintToast(data.message);
+        setCode('');
+        setResendLeft(59);
+        Keyboard.dismiss();
+      },
+      onError: (err:any) => {
+        console.log('err onError', err);
+        setCode('');
+        const msg = toErrorMessage(err, i18n._(t`Ошибка. Попробуйте ещё раз.`));
+        showBriefHintToast(msg);
+      },
+    }
+    switch (route.params.mode) {
+      case 'login':
+        startSms.mutate(
+          { phone },
+          handleSuccess
+        );
+        break;
+      case 'register':
+        registerSms.mutate(
+          { phone },
+          handleSuccess
+        );
+    }
+  }, [phone, registerSms, route.params.mode, startSms]);
 
   const isSubmitting = confirmSms.isPending;
   const isResending = startSms.isPending;
@@ -121,7 +153,7 @@ export function SignInSmsConfirmConnected({ route, navigation }: Props) {
   const vm = useMemo(
     () => ({
       title: i18n._(t`Подтверждение`),
-      subtitle: i18n._(t`Введите 6‑значный код, отправленный на ${phone}`),
+      subtitle: i18n._(t`Введите 4‑значный код, отправленный на ${phone}`),
       submitLabel: i18n._(t`Войти`),
       resendLabel: i18n._(t`Отправить код ещё раз`),
       resendTimerLabel,
