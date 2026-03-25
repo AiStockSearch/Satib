@@ -7,9 +7,9 @@ import { HomeAccordionCard } from '@/components/Molecules/HomeAccordionCard';
 import type { HomeAccordionCardItem } from '@/components/Molecules/HomeAccordionCard';
 import { s, vs } from '@/utils/scale';
 
-const WIDTH_RATIO = [0.33, 0.42, 0.44] as const;
+const WIDTH_RATIO = [0.42, 0.42, 0.42] as const;
 
-const HEIGHT_RATIO = [0.7, 0.84, 1, 0.84, 0.7] as const;
+const HEIGHT_RATIO = [0.65, 0.8, 1.1, 0.8, 0.65] as const;
 
 export type HomeAccordionParallaxCarouselProps = {
   items: HomeAccordionCardItem[];
@@ -25,8 +25,8 @@ export const HomeAccordionParallaxCarousel = memo(function HomeAccordionParallax
   const { width: screenWidth } = useWindowDimensions();
   const progress = useSharedValue(0);
 
-  const slideWidth = 115;
-  const slideHeight = vs(205);
+  const slideWidth = s(115);
+  const slideHeight = s(205);
 
   const scaleXFar = (WIDTH_RATIO[0] * screenWidth) / Math.max(1, slideWidth);
   const scaleXSide = (WIDTH_RATIO[1] * screenWidth) / Math.max(1, slideWidth);

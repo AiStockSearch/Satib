@@ -9,6 +9,17 @@ type HomeMockAssets = {
   transport: ImageSourcePropType;
   building: ImageSourcePropType;
   recommendation: ImageSourcePropType;
+  /**
+   * Картинки бегущей полосы «Популярные предложения» (порядок совпадает с `buildRepeatedAccordion`):
+   * `realEstate1` → `transport2` → `building2` → `realEstate2` → `transport1`.
+   */
+  accordionStrip?: readonly [
+    ImageSourcePropType,
+    ImageSourcePropType,
+    ImageSourcePropType,
+    ImageSourcePropType,
+    ImageSourcePropType,
+  ];
 };
 
 function buildRepeatedAccordion(items: HomeSectionItem[]): HomeSectionItem[] {
@@ -118,6 +129,7 @@ export class HomeSectionListMockBuilder {
       image: this.assets.recommendation,
     };
 
+
     return {
       title: this.t('Главная'),
       subtitle: this.t('Подборки по категориям и рекомендации'),
@@ -152,7 +164,28 @@ export class HomeSectionListMockBuilder {
         },
       ],
       accordionTitle: this.t('Популярные предложения'),
-      accordionItems: buildRepeatedAccordion([realEstate1, transport2, building2, realEstate2, transport1]),
+      accordionItems: buildRepeatedAccordion([
+        {
+          ...realEstate1,
+          image: this.assets.accordionStrip?.[0] ?? realEstate1.image,
+        },
+        {
+          ...transport2,
+          image: this.assets.accordionStrip?.[1] ?? transport2.image,
+        },
+        {
+          ...building2,
+          image: this.assets.accordionStrip?.[2] ?? building2.image,
+        },
+        {
+          ...realEstate2,
+          image: this.assets.accordionStrip?.[3] ?? realEstate2.image,
+        },
+        {
+          ...transport1,
+          image: this.assets.accordionStrip?.[4] ?? transport1.image,
+        },
+      ]),
       featuredTitle: this.t('Для вас'),
       featuredItems: [realEstate3, transport3, building3, rec2],
       recommendationsTitle: this.t('Рекомендации для вас'),
