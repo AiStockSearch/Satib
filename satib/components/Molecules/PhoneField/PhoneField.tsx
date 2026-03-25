@@ -19,6 +19,7 @@ export const PhoneField = memo(function PhoneField({
 }: PhoneFieldProps) {
   const { colors } = useTheme<AppRestyleTheme>();
   const placeholder = useMemo(() => getNationalPlaceholder(country), [country]);
+  const isIncomplete = digits.length > 0 && digits.length < country.nationalNumberLength;
 
   const styles = useMemo(
     () =>
@@ -38,6 +39,12 @@ export const PhoneField = memo(function PhoneField({
           height: vs(38),
           gap: s(10),
           width: '100%',
+        },
+        rowIncomplete: {
+          backgroundColor: colors.settingsCardSurface,
+        },
+        rowError: {
+          borderColor: colors.errorPrimary,
         },
         countryButton: {
           flexDirection: 'row',
@@ -79,7 +86,7 @@ export const PhoneField = memo(function PhoneField({
         {label}
       </Typography>
 
-      <View style={styles.row}>
+      <View style={[styles.row, isIncomplete ? styles.rowIncomplete : undefined, errorMessage ? styles.rowError : undefined]}>
         <Pressable
           testID={`${testIDPrefix}.countryButton`}
           accessibilityRole='button'

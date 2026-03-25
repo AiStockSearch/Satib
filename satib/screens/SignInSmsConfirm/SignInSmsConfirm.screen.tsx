@@ -51,6 +51,14 @@ function createStyles(colors: AppRestyleTheme['colors'], insetTop: number) {
       fontSize: ms(14),
       lineHeight: vs(16),
     },
+    hint: {
+      color: colors.foregroundRegular,
+      opacity: 0.55,
+      marginTop: vs(10),
+      textAlign: 'center',
+      fontSize: ms(12),
+      lineHeight: vs(14),
+    },
     error: {
       color: colors.errorPrimary,
       marginTop: vs(14),
@@ -117,6 +125,12 @@ export function SignInSmsConfirmScreen({
         disabled={vm.isSubmitting}
       />
 
+      {vm.hintMessage ? (
+        <Typography variant='caption' style={styles.hint} testID='signInSmsConfirm.hint'>
+          {vm.hintMessage}
+        </Typography>
+      ) : null}
+
       {vm.errorMessage ? (
         <Typography variant='caption' style={styles.error}>
           {vm.errorMessage}
@@ -148,7 +162,7 @@ export function SignInSmsConfirmScreen({
           testID='signInSmsConfirm.submitButton'
           label={vm.submitLabel}
           onPress={handlers.onSubmit}
-          disabled={vm.isSubmitting}
+          disabled={vm.submitDisabled}
           palette='blue'
           loading={vm.isSubmitting}
         />

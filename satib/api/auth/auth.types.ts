@@ -15,7 +15,7 @@ export type StartSmsOkDto = {
 
 export type LoginBySmsDto = {
   phone: string;
-  code: string; // 6 digits
+  code: string; // 4 digits
 };
 
 export type LoginByPasswordDto = {
@@ -65,7 +65,7 @@ export type RegistrationQueuedDto = {
 
 export type RegisterSmsConfirmDto = {
   phone: string;
-  code: string; // 6 digits
+  code: string; // 4 digits
 };
 
 export type RegisterSmsConfirmSuccessDto = {

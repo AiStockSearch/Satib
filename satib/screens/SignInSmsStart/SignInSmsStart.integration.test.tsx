@@ -18,14 +18,25 @@ jest.mock('@/utils/requestUserGeolocation', () => ({
   requestUserGeolocation: async () => ({ ok: true, coords: { latitude: 0, longitude: 0 } }),
 }));
 
+const mockToastSpy = jest.fn();
+jest.mock('@/components/Molecules/BriefHintToast', () => ({
+  showBriefHintToast: (msg: string) => mockToastSpy(msg),
+}));
+
 const mockStartSms = { mutate: jest.fn(), isPending: false, error: null as unknown };
+const mockRegisterSms = { mutate: jest.fn(), isPending: false, error: null as unknown };
 jest.mock('@/api/auth/useAuthMutations', () => ({
   useStartSmsLoginMutation: () => mockStartSms,
+  useRegisterSmsStartMutation: () => mockRegisterSms,
 }));
 
 describe('SignInSmsStart (integration)', () => {
   beforeEach(() => {
     mockStartSms.mutate.mockReset();
+    mockRegisterSms.mutate.mockReset();
+    mockStartSms.error = null;
+    mockRegisterSms.error = null;
+    mockToastSpy.mockReset();
   });
 
   it('does not submit until phone is complete', () => {
@@ -69,6 +80,46 @@ describe('SignInSmsStart (integration)', () => {
     expect(nav.navigate).toHaveBeenCalledWith('SignInSmsConfirm', expect.objectContaining({ phone: '+79991234567' }));
   });
 
+  it('submits register flow via register mutation and navigates with mode=register', () => {
+    const nav = { navigate: jest.fn() };
+    mockRegisterSms.mutate.mockImplementation((_input: unknown, opts?: { onSuccess?: () => void }) => opts?.onSuccess?.());
+
+    const { getByTestId } = renderWithRestyle(
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      <LinguiProvider>
+        <SignInSmsStartConnected navigation={nav as any} route={{ params: undefined } as any} />
+      </LinguiProvider>
+    );
+
+    // switch to register tab
+    fireEvent.press(getByTestId('auth-tabs.register'));
+
+    fireEvent.changeText(getByTestId('signInSmsStart.phoneField.input'), '901234567');
+    fireEvent.press(getByTestId('signInSmsStart.submitButton'));
+
+    expect(mockRegisterSms.mutate).toHaveBeenCalledTimes(1);
+    expect(nav.navigate).toHaveBeenCalledWith(
+      'SignInSmsConfirm',
+      expect.objectContaining({ phone: expect.any(String), mode: 'register' })
+    );
+  });
+
+  it('shows error from register mutation when in register mode', () => {
+    const nav = { navigate: jest.fn() };
+    mockRegisterSms.error = { response: { data: { message: 'Телефон уже зарегистрирован' } } } as unknown;
+
+    const { getByTestId, getByText } = renderWithRestyle(
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      <LinguiProvider>
+        <SignInSmsStartConnected navigation={nav as any} route={{ params: undefined } as any} />
+      </LinguiProvider>
+    );
+
+    fireEvent.press(getByTestId('auth-tabs.register'));
+    // mapped to a human-readable message
+    expect(getByText('Такой телефон уже зарегистрирован. Войдите через SMS-код.')).toBeTruthy();
+  });
+
   it('starts cooldown on rate-limit and blocks submit until cooldown ends', () => {
     jest.useFakeTimers();
     const nav = { navigate: jest.fn() };
@@ -106,6 +157,55 @@ describe('SignInSmsStart (integration)', () => {
       });
       jest.useRealTimers();
     }
+  });
+
+  it('auto switches to register when login says not registered', () => {
+    const nav = { navigate: jest.fn() };
+    mockStartSms.mutate.mockImplementation((_input: unknown, opts?: { onError?: (e: unknown) => void }) => {
+      opts?.onError?.({ response: { data: { statusCode: 401, message: 'Номер телефона не зарегистрирован', error: 'Unauthorized' } } });
+    });
+    mockRegisterSms.mutate.mockImplementation((_input: unknown, opts?: { onSuccess?: () => void }) => opts?.onSuccess?.());
+
+    const { getByTestId } = renderWithRestyle(
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      <LinguiProvider>
+        <SignInSmsStartConnected navigation={nav as any} route={{ params: undefined } as any} />
+      </LinguiProvider>
+    );
+
+    fireEvent.changeText(getByTestId('signInSmsStart.phoneField.input'), '901234567');
+    fireEvent.press(getByTestId('signInSmsStart.submitButton'));
+
+    expect(mockStartSms.mutate).toHaveBeenCalledTimes(1);
+    expect(mockToastSpy).toHaveBeenCalledWith('Номер не найден. Переключили на регистрацию.');
+
+    // auto submit should use register mutation right away (no second press)
+    expect(mockRegisterSms.mutate).toHaveBeenCalledTimes(1);
+  });
+
+  it('auto switches to login when register says already registered', () => {
+    const nav = { navigate: jest.fn() };
+    mockRegisterSms.mutate.mockImplementation((_input: unknown, opts?: { onError?: (e: unknown) => void }) => {
+      opts?.onError?.({ response: { data: { statusCode: 409, message: 'Такой телефон уже зарегистрирован. Войдите через SMS-код.', error: 'Conflict' } } });
+    });
+    mockStartSms.mutate.mockImplementation((_input: unknown, opts?: { onSuccess?: () => void }) => opts?.onSuccess?.());
+
+    const { getByTestId } = renderWithRestyle(
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      <LinguiProvider>
+        <SignInSmsStartConnected navigation={nav as any} route={{ params: undefined } as any} />
+      </LinguiProvider>
+    );
+
+    fireEvent.press(getByTestId('auth-tabs.register'));
+    fireEvent.changeText(getByTestId('signInSmsStart.phoneField.input'), '901234567');
+    fireEvent.press(getByTestId('signInSmsStart.submitButton'));
+
+    expect(mockRegisterSms.mutate).toHaveBeenCalledTimes(1);
+    expect(mockToastSpy).toHaveBeenCalledWith('Номер уже зарегистрирован. Переключили на вход.');
+
+    // auto submit should use login mutation right away (no second press)
+    expect(mockStartSms.mutate).toHaveBeenCalledTimes(1);
   });
 });
 

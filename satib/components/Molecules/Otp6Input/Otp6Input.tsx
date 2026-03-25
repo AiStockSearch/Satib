@@ -45,6 +45,9 @@ export const Otp6Input = memo(function Otp6Input({
           alignItems: 'center',
           justifyContent: 'center',
         },
+        cellWrapFilled: {
+          backgroundColor: colors.backgroundSurface,
+        },
         cellWrapActive: {
           borderColor: colors.authStubCtaBg,
         },
@@ -117,12 +120,17 @@ export const Otp6Input = memo(function Otp6Input({
     <View style={styles.row} testID={`${testIDPrefix}.root`}>
       {digits.map((d, idx) => {
         const isActive = idx === activeIndex;
+        const isFilled = d.length > 0;
         return (
           <Pressable
             key={idx}
             accessibilityRole='button'
             onPress={() => onPressCell(idx)}
-            style={[styles.cellWrap, isActive ? styles.cellWrapActive : undefined]}
+            style={[
+              styles.cellWrap,
+              isFilled ? styles.cellWrapFilled : undefined,
+              isActive ? styles.cellWrapActive : undefined,
+            ]}
             testID={`${testIDPrefix}.cell.${idx}`}
           >
             <TextInput

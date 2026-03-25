@@ -1,7 +1,9 @@
 export type SignInSmsConfirmViewModel = {
   title: string;
   subtitle: string;
+  hintMessage: string | null;
   submitLabel: string;
+  submitDisabled: boolean;
   resendLabel: string;
   resendTimerLabel: string;
   resendDisabled: boolean;
