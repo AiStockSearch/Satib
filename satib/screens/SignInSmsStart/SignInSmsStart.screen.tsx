@@ -4,7 +4,7 @@ import { useTheme } from '@shopify/restyle';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 import type { SignInSmsStartHandlers, SignInSmsStartViewModel } from './SignInSmsStart.types';
-import { PrimaryCtaButton } from '@/components/Molecules/PrimaryCtaButton';
+import { CtaButton } from '@/components/Molecules/CtaButton';
 import { AuthSegmentedTabs } from '@/components/Molecules/AuthSegmentedTabs';
 import { PhoneField } from '@/components/Molecules/PhoneField';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -58,13 +58,14 @@ export function SignInSmsStartScreen({
       />
 
       <View style={styles.ctaWrap}>
-        <PrimaryCtaButton
+        <CtaButton
           testID='signInSmsStart.submitButton'
           label={vm.submitLabel}
           onPress={handlers.onSubmit}
           disabled={vm.isSubmitting}
-          palette='blue'
+          variant='primarySolid'
           loading={vm.isSubmitting}
+          size='m'
         />
       </View>
     </View>

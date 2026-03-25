@@ -1,10 +1,10 @@
-import React, { memo, useMemo } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
+import React, { memo, useMemo } from 'react';
+import { StyleSheet, View } from 'react-native';
 
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
-import { Typography } from '@/components/Typography';
+import { CtaButton } from '../CtaButton';
 import type { AuthSegmentedTabsProps } from './AuthSegmentedTabs.types';
 
 export const AuthSegmentedTabs = memo(function AuthSegmentedTabs({
@@ -45,27 +45,19 @@ export const AuthSegmentedTabs = memo(function AuthSegmentedTabs({
 
   return (
     <View style={styles.row} testID={`${testIDPrefix}.root`}>
-      <Pressable
-        testID={`${testIDPrefix}.login`}
-        accessibilityRole='button'
-        style={[styles.tab, styles.leftTab, activeId === 'login' ? styles.tabActive : undefined]}
+      <CtaButton
+        label={leftLabel}
         onPress={() => onChange('login')}
-      >
-        <Typography variant='span' weight='semibold' style={[styles.text, activeId !== 'login' ? styles.textInactive : undefined]}>
-          {leftLabel}
-        </Typography>
-      </Pressable>
+        variant={activeId !== 'login'?'secondary':'primarySubtle'}
+        size='m'
+      />
 
-      <Pressable
-        testID={`${testIDPrefix}.register`}
-        accessibilityRole='button'
-        style={[styles.tab, activeId === 'register' ? styles.tabActive : undefined]}
+      <CtaButton
+        label={rightLabel}
         onPress={() => onChange('register')}
-      >
-        <Typography variant='span' weight='semibold' style={[styles.text, activeId !== 'register' ? styles.textInactive : undefined]}>
-          {rightLabel}
-        </Typography>
-      </Pressable>
+        variant={activeId === 'login'?'secondary':'primarySubtle'}
+        size='m'
+      />
     </View>
   );
 });

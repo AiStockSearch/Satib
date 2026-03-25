@@ -5,7 +5,8 @@ import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 import type { SignInSmsConfirmHandlers, SignInSmsConfirmViewModel } from './SignInSmsConfirm.types';
 import { Otp6Input } from '@/components/Molecules/Otp6Input';
-import { PrimaryCtaButton } from '@/components/Molecules/PrimaryCtaButton';
+import { CtaButton } from '@/components/Molecules/CtaButton';
+import { AuthResendTimerChip } from '@/components/Molecules/AuthResendTimerChip';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SvgXml } from 'react-native-svg';
 import { buildBackChevronXml } from '@/wrapper/AppHeader/parts/AppHeaderLeftBack';
@@ -70,18 +71,6 @@ function createStyles(colors: AppRestyleTheme['colors'], insetTop: number) {
       marginTop: vs(14),
       alignItems: 'center',
     },
-    timerChip: {
-      paddingHorizontal: s(12),
-      paddingVertical: vs(6),
-      borderRadius: ms(10),
-      backgroundColor: colors.advertisementListItemHintBorder,
-    },
-    timerText: {
-      color: colors.foregroundRegular,
-      opacity: 0.8,
-      fontSize: ms(12),
-      lineHeight: vs(14),
-    },
     ctaWrap: { gap: vs(8), marginTop: vs(22) },
   });
 }
@@ -138,33 +127,28 @@ export function SignInSmsConfirmScreen({
       ) : null}
 
       <View style={styles.timerWrap}>
-        <View style={styles.timerChip} testID='signInSmsConfirm.timerChip'>
-          <Typography variant='caption' weight='semibold' style={styles.timerText}>
-            {vm.resendTimerLabel}
-          </Typography>
-        </View>
-
+        <AuthResendTimerChip label={vm.resendTimerLabel} testID='signInSmsConfirm.timerChip' />
       </View>
 
       <View style={styles.ctaWrap}>
-        {!vm.resendDisabled ? (
-          <PrimaryCtaButton
+          <CtaButton
             testID='signInSmsConfirm.resendButton'
             label={vm.resendLabel}
             onPress={handlers.onResend}
             disabled={vm.resendDisabled}
             loading={vm.isResending}
-            palette='grey'
+            variant='linkPrimary'
+            size='s'
           />
-        ) : null}
 
-        <PrimaryCtaButton
+        <CtaButton
           testID='signInSmsConfirm.submitButton'
           label={vm.submitLabel}
           onPress={handlers.onSubmit}
           disabled={vm.submitDisabled}
-          palette='blue'
+          variant='primarySolid'
           loading={vm.isSubmitting}
+          size='s'
         />
       </View>
     </View>

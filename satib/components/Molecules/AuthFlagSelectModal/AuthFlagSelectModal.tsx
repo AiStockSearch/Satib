@@ -83,7 +83,7 @@ export const AuthFlagSelectModal = memo(function AuthFlagSelectModal({
                   {opt.flagEmoji}
                 </Typography>
                   <Typography variant='span' weight='medium' style={styles.textPrimary} numberOfLines={1}>
-                    {opt.title}
+                  {opt.dialCode} {opt.title}
                   </Typography>
               </View>
 
