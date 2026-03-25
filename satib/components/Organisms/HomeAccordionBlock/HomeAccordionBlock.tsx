@@ -2,7 +2,6 @@ import React, { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import type { HomeAccordionCardItem } from '@/components/Molecules/HomeAccordionCard/HomeAccordionCard';
-import { HomeSectionHeader } from '@/components/Molecules/HomeSectionHeader';
 import { HomeAccordionParallaxCarousel } from '@/components/Organisms/HomeAccordionParallaxCarousel';
 import { vs } from '@/utils/scale';
 
@@ -28,7 +27,6 @@ export const HomeAccordionBlock = memo(function HomeAccordionBlock({
 
   return (
     <View style={styles.wrap} testID='home-accordion-block'>
-      {title?.trim() ? <HomeSectionHeader title={title.trim()} /> : null}
       {showCarousel ? <HomeAccordionParallaxCarousel items={items} onPressItem={onPressItem} /> : null}
       {children}
     </View>
@@ -37,6 +35,6 @@ export const HomeAccordionBlock = memo(function HomeAccordionBlock({
 
 const styles = StyleSheet.create({
   wrap: {
-    marginTop: vs(12),
+    marginTop: vs(30),
   },
 });

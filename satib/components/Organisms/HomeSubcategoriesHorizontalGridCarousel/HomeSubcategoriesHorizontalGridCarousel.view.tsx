@@ -48,10 +48,10 @@ export const HomeSubcategoriesHorizontalGridCarouselView = memo(function HomeSub
 
 const styles = StyleSheet.create({
   wrap: {
-    marginTop: vs(20),
+    marginTop: vs(10),
   },
   pagesContent: {
-    flexGrow: 1,
+    // flexGrow: 1,
     paddingBottom: 2,
   },
 });

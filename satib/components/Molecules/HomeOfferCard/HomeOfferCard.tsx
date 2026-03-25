@@ -16,21 +16,8 @@ export type HomeOfferCardProps = {
 export const HomeOfferCard = memo(function HomeOfferCard({
   item,
   onPress,
-  variant = 'grid',
-  ctaLabel = 'Подать заявку',
 }: HomeOfferCardProps) {
   const testID = `home-offer-card-${item.id}`;
 
-  if (variant === 'featured') {
-    return (
-      <HomeOfferCardFeatured
-        item={item}
-        onPress={onPress}
-        testID={testID}
-        ctaLabel={ctaLabel}
-      />
-    );
-  }
-
-  return <HomeOfferCardGrid item={item} onPress={onPress} testID={testID} />;
+  return 
 });

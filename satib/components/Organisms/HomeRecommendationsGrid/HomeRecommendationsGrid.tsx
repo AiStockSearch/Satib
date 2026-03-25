@@ -1,7 +1,7 @@
 import React, { memo } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 
-import { HomeOfferCard } from '@/components/Molecules/HomeOfferCard';
+import { HomeOfferCard, HomeOfferCardGrid } from '@/components/Molecules/HomeOfferCard';
 import { HomeSectionHeader } from '@/components/Molecules/HomeSectionHeader';
 
 import type { HomeSectionItem } from '@/screens/Home/Home.types';
@@ -38,9 +38,7 @@ export const HomeRecommendationsGrid = memo(function HomeRecommendationsGrid({
         contentContainerStyle={styles.gridContent}
         columnWrapperStyle={styles.columnWrapper}
         renderItem={({ item }) => (
-          <View style={styles.tile}>
-            <HomeOfferCard item={item} onPress={() => onPressItem(item)} />
-          </View>
+          <HomeOfferCardGrid item={item} onPress={() => onPressItem(item)} testID={`home-offer-card-${item.id}`} />
         )}
       />
     </View>
@@ -57,10 +55,6 @@ const styles = StyleSheet.create({
   },
   columnWrapper: {
     justifyContent: 'space-between',
-    paddingHorizontal: s(16),
-  },
-  tile: {
-    width: s(166),
   },
 });
 

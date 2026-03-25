@@ -1,11 +1,8 @@
 import React, { memo } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
-
-import { HomeOfferCard } from '@/components/Molecules/HomeOfferCard';
-
+import { HomeOfferCardFeatured } from '@/components/Molecules/HomeOfferCard/HomeOfferCardFeatured';
 import type { HomeSectionItem } from '@/screens/Home/Home.types';
 import { s, vs } from '@/utils/scale';
-import { HomeOfferCardFeatured } from '@/components/Molecules/HomeOfferCard/HomeOfferCardFeatured';
 
 export type HomeFeaturedHorizontalProps = {
   items: HomeSectionItem[];
@@ -40,7 +37,7 @@ export const HomeFeaturedHorizontal = memo(function HomeFeaturedHorizontal({
 
 const styles = StyleSheet.create({
   wrap: {
-    marginTop: vs(18),
+    marginTop: vs(40),
   },
   separator: {
     width: s(11),

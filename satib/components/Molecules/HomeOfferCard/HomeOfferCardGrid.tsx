@@ -1,6 +1,6 @@
 import React, { memo, useMemo } from 'react';
 import type { ImageSourcePropType } from 'react-native';
-import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Dimensions, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
 import { AppImage } from '@/components/Molecules/AppImage';
@@ -36,14 +36,19 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
   const currencyCode = item.currencyCode ?? 'сум';
 
   return (
-    <Pressable accessibilityRole='button' testID={testID} onPress={onPress}>
-      <View style={styles.cardGrid}>
+    <Pressable accessibilityRole='button' testID={testID} onPress={onPress} style={styles.cardGrid}>
+      <View style={{ marginHorizontal: s(5), marginBottom: vs(10), 
+        overflow: 'hidden',
+        borderTopLeftRadius: s(8), borderTopRightRadius: s(8)
+        }}>
+
+        <View style={{ height: vs(190) }} />
         {image ? (
           <View style={[styles.imageFrame, frameStyle]}>
             <AppImage
               source={image ?? fallbackImage}
-              containerStyle={styles.imageGrid}
-              imageStyle={styles.imageGrid}
+              containerStyle={{ flex: 1 }}
+              imageStyle={{ flex: 1 }}
               contentFit='cover'
             />
           </View>
@@ -51,12 +56,12 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
 
         <View style={styles.content}>
           <View style={styles.priceClamp}>
-            <Typography  weight='bold' style={styles.priceText} numberOfLines={1}>
+            <Typography weight='bold' style={styles.priceText} numberOfLines={1}>
               {priceText} {currencyCode}
             </Typography>
           </View>
           <View style={styles.titleClamp}>
-            <Typography  weight='medium' style={styles.titleText} numberOfLines={2}>
+            <Typography weight='medium' style={styles.titleText} numberOfLines={2}>
               {item.title}
             </Typography>
           </View>
@@ -77,59 +82,51 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
 
 const styles = StyleSheet.create({
   cardGrid: {
-    width: s(166),
+    overflow: 'hidden',
     minHeight: vs(275),
-  },
-  imageGrid: {
-    width: '100%',
-    height: vs(190),
+    borderRadius: s(5),
+    width: (Dimensions.get('window').width) / 2,
   },
   imageFrame: {
     borderRadius: s(5),
-    overflow: 'hidden',
+    zIndex: -1,
     height: vs(190),
-    borderWidth: StyleSheet.hairlineWidth,
-    marginBottom: vs(6),
-    ...Platform.select({
-      ios: {
-        shadowColor: 'rgb(35, 35, 35)',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.1,
-        shadowRadius: 2.5,
-      },
-      android: {
-        elevation: 2,
-      },
-      default: {},
-    }),
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    marginHorizontal: -s(10),
   },
   content: {
     paddingTop: vs(2),
+    paddingHorizontal: s(3),
+    maxHeight: vs(79),
   },
   priceClamp: {
     height: vs(20),
     overflow: 'hidden',
   },
   priceText: {
-    fontSize: 12,
+    fontSize: 16,
     lineHeight: vs(18),
+    letterSpacing: -0.6,
   },
   titleClamp: {
-    marginTop: vs(4),
-    height: vs(36),
+    minHeight: vs(36),
     overflow: 'hidden',
   },
   titleText: {
-    fontSize: 12,
-    lineHeight: vs(18),
+    fontSize: 14,
+    letterSpacing: -0.6,
+    lineHeight: vs(14),
   },
   subtitleClamp: {
-    marginTop: vs(6),
     height: vs(16),
     overflow: 'hidden',
   },
   subtitleText: {
     fontSize: 12,
-    lineHeight: vs(16),
+    lineHeight: vs(13),
   },
 });

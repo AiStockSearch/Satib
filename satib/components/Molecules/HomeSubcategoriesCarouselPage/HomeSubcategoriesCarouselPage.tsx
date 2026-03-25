@@ -56,7 +56,7 @@ export const HomeSubcategoriesCarouselPage = memo(function HomeSubcategoriesCaro
 const styles = StyleSheet.create({
   page: {
     flexShrink: 0,
-    paddingHorizontal: s(16),
+    paddingHorizontal: s(6),
   },
   row: {
     flexDirection: 'row',

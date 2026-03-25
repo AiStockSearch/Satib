@@ -38,12 +38,22 @@ export const HomeSubcategoryCard = memo(function HomeSubcategoryCard({
           {label}
         </Typography>
         {image ? (
-          <AppImageBackground
-            source={image}
-            style={styles.image}
-            imageStyle={styles.image}
-            contentFit='cover'
-          />
+          <View style={{
+            marginHorizontal: -s(10),
+            top: 0,
+            zIndex: -2,
+            bottom: 0,
+            left: 0,
+            right: 0,
+            position: 'absolute',
+          }}>
+            <AppImageBackground
+              source={image}
+              style={styles.image}
+              imageStyle={styles.image}
+              contentFit='cover'
+            />
+          </View>
         ) : null}
       </View>
     </Pressable>
@@ -52,8 +62,9 @@ export const HomeSubcategoryCard = memo(function HomeSubcategoryCard({
 
 const styles = StyleSheet.create({
   pressable: {
-    borderRadius: ms(6),
-    borderWidth:1,
+    borderRadius: ms(10),
+    overflow: 'hidden',
+    borderWidth: StyleSheet.hairlineWidth,
   },
   pressed: {
     opacity: 0.9,
@@ -63,18 +74,6 @@ const styles = StyleSheet.create({
     position: 'relative',
     overflow: 'hidden',
     borderRadius: ms(6),
-    ...Platform.select({
-      ios: {
-        shadowColor: 'rgb(35, 35, 35)',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.1,
-        shadowRadius: 2.5,
-      },
-      android: {
-        elevation: 2,
-      },
-      default: {},
-    }),
   },
   label: {
     position: 'absolute',
@@ -88,12 +87,7 @@ const styles = StyleSheet.create({
     textAlign: 'left',
   },
   image: {
-    position: 'absolute',
-    top:0,
-    zIndex:-2,
-    bottom:0,
-    left:0,
-    right:0,
+    flex: 1,
     overflow: 'hidden',
   },
 });

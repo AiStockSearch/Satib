@@ -6,6 +6,7 @@ import { Typography } from '@/components/Typography';
 import { HomeOfferCard } from '@/components/Molecules/HomeOfferCard';
 
 import type { HomeCategory } from '@/screens/Home/Home.types';
+import { vs } from '@/utils/scale';
 
 export type HomeCategoriesHorizontalProps = {
   title?: string;
@@ -92,7 +93,7 @@ export const HomeCategoriesHorizontal = memo(function HomeCategoriesHorizontal({
 
 const styles = StyleSheet.create({
   wrap: {
-    marginTop: 14,
+    marginTop: vs(30),
   },
   titleRow: {
     marginHorizontal: 16,
