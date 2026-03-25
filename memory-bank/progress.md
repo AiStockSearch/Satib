@@ -1,3 +1,10 @@
+## Build Update (2026-03-24, remTokenToPx unit tests)
+
+- Вынесена pure-функция **`remTokenToPx`** в `satib/theme/remTokenToPx.ts`; `restyleTheme.ts` импортирует её.
+- Добавлен **`satib/theme/remTokenToPx.test.ts`**: happy-path `*rem`, пустая строка / whitespace / нечисло / `rem` / строка `"NaN"`, `parseFloat` для `1.2.3rem`, документированное поведение для строк без суффикса `rem` и для `10px`.
+- `pnpm test -- theme/remTokenToPx.test.ts` и смоук с `theme/AppRestyleProvider.test.tsx` ✅.
+- Backlog в `tasks.md`: пункт про `remTokenToPx` → **[x]**.
+
 ## Build Update (2026-03-26, AppImage RNTL)
 
 - Добавлен `satib/components/Molecules/AppImage/AppImage.test.tsx`: мок `expo-image` (URI с `__error__` → `onError`), кейсы success / error / `fallbackSource` / `showStatusLabel` на ошибке, smoke `AppImageBackground` + children.

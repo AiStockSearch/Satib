@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: 🟡 In Progress  
-**Updated**: 2026-03-26 (`/build`: RNTL для `AppImage` / `AppImageBackground` — `AppImage.test.tsx`, мок `expo-image`)
+**Updated**: 2026-03-24 (`/build`: `remTokenToPx` вынесен в `theme/remTokenToPx.ts` + Jest TDT `remTokenToPx.test.ts`; backlog Crystal закрыт по пункту)
 
 ---
 
@@ -412,7 +412,7 @@
 - [x] **infra:** закоммитить **остаток** `satib/package.json` + `pnpm-lock.yaml` (например `expo-image`, `expo-location`, `react-native-maps`, `react-native-webview`, `react-native-yamap`), выведенный из-под RF-B1 split; иначе `git clone` без локального восстановления ломает map-picker (scope: **infra**, priority: **high**) [discovered-by: build, Crystal RF-B1 follow-up] — **`dc99cdc`**
 
 - [ ] **Crystal (optional):** Maestro smoke на смену системной темы (когда будет эталонный экран + стабильные `testID`) — см. RFC Open Questions (scope: tests, priority: low) [discovered-by: sync_rfc]
-- [ ] **Tests:** unit tests для `remTokenToPx` (NaN, пустая строка, не-`rem`) — вынести pure-функцию из `restyleTheme.ts` при необходимости (scope: tests, priority: low) [discovered-by: microtasks]
+- [x] **Tests:** unit tests для `remTokenToPx` (NaN, пустая строка, не-`rem`) — вынести pure-функцию из `restyleTheme.ts` при необходимости (scope: tests, priority: low) [discovered-by: microtasks] — **`satib/theme/remTokenToPx.ts`** + **`remTokenToPx.test.ts`**; `restyleTheme` импортирует helper; `pnpm test -- theme/remTokenToPx.test.ts` ✅
 - [ ] **Mobile:** Crystal **wave 4+**: чаты, профиль, категории/фильтры, прочие модалки — инвентаризация hex после закрытия RF-C3c (scope: mobile, priority: medium) [discovered-by: microtasks]
 - [ ] **Shared (optional):** строгий union ключей `colors` / codegen от Polaris — RFC Open Q2 (scope: shared, priority: low) [discovered-by: microtasks]
 

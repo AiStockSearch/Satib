@@ -1,16 +1,10 @@
 import { createTheme } from '@shopify/restyle';
 import { themes } from '@shopify/polaris-tokens';
 
+import { remTokenToPx } from './remTokenToPx';
+
 /** Тёмный глиф на светлых «плитках» шапки (назад / экшены) — всегда light-mobile text, в т.ч. в dark scheme. */
 const polarisLightMobileText = themes['light-mobile'].color['color-text'];
-
-/** Polaris `rem` spacing → px for Restyle numeric spacing. */
-function remTokenToPx(remStr: string): number {
-  const raw = remStr.replace(/rem/g, '').trim();
-  const n = parseFloat(raw);
-  if (Number.isNaN(n)) return 0;
-  return Math.round(n * 16);
-}
 
 type PolarisThemeSlice = {
   color: (typeof themes)['light']['color'];
