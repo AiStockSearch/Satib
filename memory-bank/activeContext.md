@@ -1,8 +1,9 @@
 # Active Context
 
-**Current Session**: 2026-03-26  
-**Last Updated**: 2026-03-26 (`/archive`: wallet-context-promotions-autorenew → `memory-bank/archive/2026-03-26T1545-wallet-context-promotions-autorenew/`.)  
-**Previous**: 2026-03-24 (`/sync_rfc`: Crystal — активная задача **Crystal RFC B–D** в `tasks.md` (`RF-B1`…`RF-D2`), индекс `memory-bank/rfc.md` → `restyle-polaris-theme`, revision в RFC, чистка Backlog-дублей; кошелёк/карты — в `/reflect` 2026-03-26 ниже.)  
+**Current Session**: 2026-03-24  
+**Last Updated**: 2026-03-24 (`/debrief`: синхронизация контекста после волны opportunistic `/build` — тесты `remTokenToPx`, `probeImageUrl`, `savedSearchQueries`, RNTL `AppImage`; Crystal RFC B–D закрыт ранее; см. `progress.md` + `decisionLog.md`.)  
+**Previous**: 2026-03-26 (`/reflect`: **CategoryFiltersMapPicker UX follow-up** — валюта, JS-кластеры, YaMap vs ClusteredYamap, полигон снят; см. `reflection-category-filters-map-picker-ux-followup-2026-03-26.md` + ADR `adr-20260326-category-filters-map-picker-markers-currency-yamap-clustering.md`.)  
+**Earlier**: 2026-03-26 (`/archive`: wallet-context-promotions-autorenew → `memory-bank/archive/2026-03-26T1545-wallet-context-promotions-autorenew/`); до этого 2026-03-24 — `/sync_rfc` Crystal **RFC B–D** в `tasks.md`, индекс `memory-bank/rfc.md` → `restyle-polaris-theme`.  
 **User**: developer-name
 
 ---
@@ -16,6 +17,7 @@
 
 ### Current Focus (Now)
 
+- **Debrief (2026-03-24):** активные микротаски Crystal / modal-unification / map-picker core в `tasks.md` помечены выполненными; последняя работа — **качество и VCS**: unit-тесты для `theme/remTokenToPx`, `ListingDetailsContent/utils/probeImageUrl` (+ коммит `probeImageUrl.ts` и export), `utils/savedSearchQueries` (+ модуль в репозитории), RNTL для `AppImage` (стабильный сценарий `showStatusLabel` на ошибке). Новых ADR в этой волне нет. Следующий шаг: **`/van`** или пункт из **Backlog** в `tasks.md`.
 - Reflect **wallet-context-promotions-autorenew** (2026-03-26) + **архив**:
   - `memory-bank/reflection/reflection-wallet-context-promotions-autorenew-2026-03-26.md`
   - ADR: `memory-bank/decisions/adr-20260326-wallet-context-promotions-flow.md`

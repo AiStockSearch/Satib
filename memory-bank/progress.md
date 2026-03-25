@@ -1,3 +1,9 @@
+## Debrief snapshot (2026-03-24)
+
+- **Сводка:** закрыты backlog-пункт и долги по тестам: `remTokenToPx`, `probeImageUrl` (+ исходник в VCS), `savedSearchQueries` (+ helper в VCS), RNTL `AppImage`. Crystal **RFC phases B–D** и foundation — **[x]** в `tasks.md` (см. более ранние Build Update).
+- **Состояние спринта:** открытых блокирующих микротасков в шапке Active Tasks нет; приоритизация — **Backlog** в `tasks.md` или новый intake **`/van`**.
+- **Документы:** обновлены `activeContext.md`, `decisionLog.md`, этот файл; отдельный reflection-файл под волну тестов не создавался (инкремент без смены продуктового scope). Коммит только MB: сообщение `docs(mb): debrief — sync activeContext, decisionLog, progress, tasks` (перед `git commit` при «грязном» индексе: `git restore --staged .`, затем точечный `git add`).
+
 ## Build Update (2026-03-24, savedSearchQueries unit tests)
 
 - Добавлен **`satib/utils/savedSearchQueries.test.ts`**: `getSavedSearchQueryKey` — trim строк, `JSON.stringify` для object, различие ключей при разном порядке полей в литерале.

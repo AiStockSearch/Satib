@@ -1,8 +1,14 @@
 # Decision Log
 
-**Updated**: 2026-03-26  
+**Updated**: 2026-03-24  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### Debrief (2026-03-24)
+
+- **Quality / tests (opportunistic `/build`):** вынесен и покрыт тестами `remTokenToPx` (`satib/theme/remTokenToPx.ts`); матрица Jest для `probeImageUrl` (мок `fetch`, HEAD→GET); `getSavedSearchQueryKey` + модуль `savedSearchQueries.ts` закоммичены вместе с тестами; RNTL для `AppImage` / `AppImageBackground`.
+- **Новых ADR** в этой волне нет; архитектурные решения по Crystal / map-picker / wallet остаются в ADR от 2026-03-25–26 (см. ниже).
+- **Процесс git:** при `git commit` коммитится весь индекс — перед коммитом проверять `git status` / `git diff --cached`; инцидент с широким коммитом при добавлении `savedSearchQueries` снят через `git reset --mixed HEAD~1` и узкий повторный коммит.
 
 ### R&D (2026-03-25)
 
@@ -34,6 +40,7 @@
 ### Reflect (2026-03-26)
 
 - [ADR-20260326](decisions/adr-20260326-wallet-context-promotions-flow.md) — `WalletContext` для согласованных балансов/модалок; разделение `applyTopUpPayment` / `applyPromotionPayment`; flow продвижений и автопродления на экране объявлений (2026-03-26)
+- [ADR-20260326-map-ux](decisions/adr-20260326-category-filters-map-picker-markers-currency-yamap-clustering.md) — **CategoryFiltersMapPicker:** валюта через `currencySymbol` + форматтер; JS-кластеры + `MapClusterBubbleMarker`; маркер точки «Я»; **YaMap** вместо **ClusteredYamap** для совместимости children (Polygon по необходимости); полигон bbox **снят** с релиза (2026-03-26)
 
 ### Archive (2026-03-26)
 

@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: 🟡 In Progress  
-**Updated**: 2026-03-24 (`/build`: Jest для `getSavedSearchQueryKey` — `utils/savedSearchQueries.test.ts`)
+**Updated**: 2026-03-24 (`/debrief`: `activeContext.md`, `decisionLog.md`, `progress.md` — снимок волны тестов + готовность к `/van` / Backlog)
 
 ---
 
