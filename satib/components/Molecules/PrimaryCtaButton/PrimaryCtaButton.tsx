@@ -28,7 +28,7 @@ export function PrimaryCtaButton({
   const isDisabled = disabled || loading;
 
   const colorCatalog = React.useMemo(() => {
-    const blue = { bg: colors.authStubCtaBg, label: '#fff' };
+    const blue = { bg: '#4CB1F3', label: '#fff' };
     const red = { bg: colors.modalButtonDestructiveBg, label: colors.modalButtonDestructiveLabel };
     const green = { bg: colors.advertisementPromoteCtaBg, label: colors.advertisementPromoteCtaLabel };
     const grey = { bg: colors.buttonBackgroundPlain, label: colors.foregroundRegular };

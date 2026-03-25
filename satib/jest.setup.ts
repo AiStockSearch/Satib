@@ -1,6 +1,28 @@
 // Stabilize gesture handler imports for tests.
 import 'react-native-gesture-handler/jestSetup';
 
+// Some expo/axios URL utilities require TextEncoder in Jest (jsdom).
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const { TextEncoder, TextDecoder } = require('util');
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+global.TextEncoder = global.TextEncoder ?? (TextEncoder as any);
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+global.TextDecoder = global.TextDecoder ?? (TextDecoder as any);
+
+// Prevent react-native-worklets native init in Jest.
+// Reanimated mock expects some helpers to exist.
+jest.mock('react-native-worklets', () => ({
+  createSerializable: (value: unknown) => value,
+  makeShareableCloneRecursive: (value: unknown) => value,
+  serializableMappingCache: new Map(),
+  scheduleOnUI: (worklet: (...args: unknown[]) => unknown) => {
+    return (...args: unknown[]) => worklet(...args);
+  },
+  runOnUI: (worklet: (...args: unknown[]) => unknown) => {
+    return (...args: unknown[]) => worklet(...args);
+  },
+}));
+
 // Reanimated is heavily used by modals/bottom-sheets; use a stable mock in Jest.
 jest.mock('react-native-reanimated', () => {
   // eslint-disable-next-line @typescript-eslint/no-var-requires
@@ -40,6 +62,16 @@ jest.mock('expo-notifications', () => ({
   getExpoPushTokenAsync: jest.fn(async () => ({ data: 'mock-expo-token', type: 'expo' })),
 }));
 
+// Safe area is provided by native runtime; mock for Jest.
+jest.mock('react-native-safe-area-context', () => {
+  const React = require('react');
+  return {
+    SafeAreaProvider: ({ children }: { children: React.ReactNode }) => children,
+    SafeAreaView: ({ children }: { children: React.ReactNode }) => children,
+    useSafeAreaInsets: () => ({ top: 0, right: 0, bottom: 0, left: 0 }),
+  };
+});
+
 // Used by expo-linking/expo modules; silence babel-preset-expo warning.
 process.env.EXPO_OS = process.env.EXPO_OS ?? 'ios';
 
@@ -64,3 +96,12 @@ jest.mock('react-native-mmkv', () => {
     })),
   };
 });
+
+// Native cookie manager isn't available in Jest; mock it.
+jest.mock('@react-native-cookies/cookies', () => ({
+  __esModule: true,
+  default: {
+    setFromResponse: jest.fn(async () => undefined),
+    clearAll: jest.fn(async () => true),
+  },
+}));

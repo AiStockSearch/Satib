@@ -4,17 +4,16 @@ import { Extrapolation, interpolate, useSharedValue } from 'react-native-reanima
 import Carousel from 'react-native-reanimated-carousel';
 
 import { HomeAccordionCard } from '@/components/Molecules/HomeAccordionCard/HomeAccordionCard';
+import type { HomeAccordionCardItem } from '@/components/Molecules/HomeAccordionCard/HomeAccordionCard';
 import { HomeSectionHeader } from '@/components/Molecules/HomeSectionHeader';
 import { View } from '@/components/Themed';
 import { vs } from '@/utils/scale';
 
-import type { HomeSectionItem } from '@/screens/Home/Home.types';
-
 export type HomeAccordionBlockProps = {
   title?: string;
   children?: React.ReactNode;
-  items: HomeSectionItem[];
-  onPressItem: (item: HomeSectionItem) => void;
+  items: HomeAccordionCardItem[];
+  onPressItem: (item: HomeAccordionCardItem) => void;
 };
 
 const WIDTH_RATIO = [
@@ -52,6 +51,7 @@ export const HomeAccordionBlock = memo(function HomeAccordionBlock({
 
   return (
     <View style={styles.wrap} testID='home-accordion-block'>
+      {title ? <HomeSectionHeader title={title} /> : null}
       <View style={styles.carouselClip}>
         <Carousel
           loop

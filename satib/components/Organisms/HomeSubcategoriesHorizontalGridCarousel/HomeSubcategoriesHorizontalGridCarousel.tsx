@@ -41,40 +41,36 @@ export const HomeSubcategoriesHorizontalGridCarousel = memo(function HomeSubcate
   const { width: windowWidth } = useWindowDimensions();
   const [activePage, setActivePage] = useState(0);
 
-  const pages = useMemo(() => chunk([...categories,...categories,...categories,...categories], ITEMS_PER_PAGE), [categories]);
+  const pages = useMemo(() => chunk(categories, ITEMS_PER_PAGE), [categories]);
 
   const cardWidth = 175;
+  const pageWidth = testLayoutWidth ?? windowWidth;
 
   const onMomentumScrollEnd = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const x = e.nativeEvent.contentOffset.x;
-    const next = Math.round(x / cardWidth);
+    const next = Math.round(x / Math.max(1, pageWidth));
     setActivePage(Math.max(0, Math.min(next, Math.max(0, pages.length - 1))));
   };
 
   return (
-    <ThemedView style={styles.wrap} testID='home-subcategories-carousel'>
+    <ThemedView style={[styles.wrap, { width: pageWidth }]} testID='home-subcategories-carousel'>
       <ScrollView
         testID='home-subcategories-carousel-pages'
         horizontal
         showsHorizontalScrollIndicator={false}
         onMomentumScrollEnd={onMomentumScrollEnd}
-        contentContainerStyle={{
-          paddingHorizontal: s(10),
-          flexGrow:1,
-        }}
+        contentContainerStyle={[styles.pagesContent, { paddingHorizontal: s(10) }]}
       >
         {pages.map((pageItems, pageIdx) => {
           const [row0, row1] = splitPageIntoRows(pageItems);
           const rows: HomeCategory[][] = [row0, row1];
 
           return (
-            <View key={`page-${pageIdx}`} style={[styles.page]}>
+            <View key={`page-${pageIdx}`} style={[styles.page, { width: pageWidth }]}>
               {rows.map((rowItems, rowIndex) => (
                 <View
                   key={`page-${pageIdx}-row-${rowIndex}`}
-                  style={[
-                    styles.row,
-                  ]}
+                  style={styles.row}
                 >
                   {rowItems.map((cat) => (
                     <HomeSubcategoryCard
@@ -134,16 +130,18 @@ function getCardBg(id: string) {
 
 const styles = StyleSheet.create({
   wrap: {
-    width: Dimensions.get('window').width,
     marginTop: 14,
-    marginBottom: s(20)
+    marginBottom: s(20),
   },
   page: {
     flexShrink: 0,
   },
   row: {
     flexDirection: 'row',
-    flex:1
+    flex: 1,
+  },
+  pagesContent: {
+    flexGrow: 1,
   },
   dotsRow: {
     flexDirection: 'row',

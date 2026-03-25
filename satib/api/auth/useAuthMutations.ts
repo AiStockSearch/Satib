@@ -2,6 +2,7 @@ import { useMutation } from '@tanstack/react-query';
 import { authApi } from '@/api/auth/authApi';
 import type { LoginByPasswordDto, LoginBySmsDto, RegisterSmsConfirmDto, RegDto, StartSmsLoginDto } from '@/api/auth/auth.types';
 import { tokenManager } from '@/core/auth/TokenManager';
+import { getAuthTransport } from '@/api/config';
 
 export function useStartSmsLoginMutation() {
   return useMutation({
@@ -13,7 +14,9 @@ export function useConfirmSmsLoginMutation() {
   return useMutation({
     mutationFn: async (input: LoginBySmsDto) => {
       const result = await authApi.confirmSmsLogin(input);
-      await tokenManager.setTokens(result.tokens);
+      if (getAuthTransport() === 'bearer') {
+        await tokenManager.setTokens(result.tokens);
+      }
       return result;
     },
   });
@@ -29,7 +32,9 @@ export function useConfirmRegisterSmsMutation() {
   return useMutation({
     mutationFn: async (input: RegisterSmsConfirmDto) => {
       const result = await authApi.confirmRegisterSms(input);
-      await tokenManager.setTokens(result.tokens);
+      if (getAuthTransport() === 'bearer') {
+        await tokenManager.setTokens(result.tokens);
+      }
       return result;
     },
   });
@@ -39,7 +44,9 @@ export function useLoginByPasswordMutation() {
   return useMutation({
     mutationFn: async (input: LoginByPasswordDto) => {
       const result = await authApi.loginByPassword(input);
-      await tokenManager.setTokens(result.tokens);
+      if (getAuthTransport() === 'bearer') {
+        await tokenManager.setTokens(result.tokens);
+      }
       return result;
     },
   });
@@ -49,7 +56,9 @@ export function useLogoutMutation() {
   return useMutation({
     mutationFn: async () => {
       await authApi.logout();
-      await tokenManager.clearTokens('logout');
+      if (getAuthTransport() === 'bearer') {
+        await tokenManager.clearTokens('logout');
+      }
     },
   });
 }

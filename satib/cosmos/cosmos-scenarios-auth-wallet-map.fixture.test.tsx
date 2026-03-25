@@ -43,12 +43,12 @@ describe('Cosmos · Auth UI kit', () => {
     expect(getByTestId('cosmos-phone-field.countryButton')).toBeTruthy();
   });
 
-  it('Otp6Input: 6 ячеек по testIDPrefix', () => {
+  it('Otp6Input: 4 ячейки по testIDPrefix', () => {
     const Empty = otpFixtures.Empty as FixtureFn;
     const { getByTestId } = render(<Empty />);
     expect(getByTestId('cosmos-otp6.root')).toBeTruthy();
     expect(getByTestId('cosmos-otp6.input.0')).toBeTruthy();
-    expect(getByTestId('cosmos-otp6.input.5')).toBeTruthy();
+    expect(getByTestId('cosmos-otp6.input.3')).toBeTruthy();
   });
 
   it('AuthFlagSelectModal: опции доступны внутри модалки', () => {

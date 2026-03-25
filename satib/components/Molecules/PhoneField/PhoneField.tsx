@@ -49,11 +49,16 @@ export const PhoneField = memo(function PhoneField({
         countryButton: {
           flexDirection: 'row',
           alignItems: 'center',
-          width: vs(38),
+          // width: vs(38),
           height: vs(36),
           justifyContent: 'center',
         },
-        flag: { fontSize: ms(18) },
+        flag: { 
+          top:2.5,
+          paddingLeft:10,
+          fontSize: ms(14),
+          lineHeight: ms(16),
+         },
         input: {
           flex: 1,
           color: colors.foregroundRegular,
@@ -95,6 +100,7 @@ export const PhoneField = memo(function PhoneField({
         >
           <Typography variant='span' style={styles.flag}>
             {country.flagEmoji}
+            {country.dialCode}
           </Typography>
         </Pressable>
 

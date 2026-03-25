@@ -17,6 +17,7 @@ import { Toasts } from '@backpackapp-io/react-native-toast';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { createAppQueryClient } from '@/api/reactQuery/queryClient';
 import { authApi } from '@/api/auth/authApi';
+import { getAuthTransport } from '@/api/config';
 
 import { AppRestyleProvider } from '@/theme';
 
@@ -24,6 +25,16 @@ function AppAuthRuntime({ eventBus }: { eventBus: EventBus }): null {
   const { signOut } = useAuth();
 
   useEffect(() => {
+    if (getAuthTransport() === 'cookie') {
+      // Cookie mode: TokenManager refresh/hydration is not used.
+      const unsubscribe = eventBus.on('auth:unauthorized', () => {
+        signOut();
+      });
+      return () => {
+        unsubscribe();
+      };
+    }
+
     const unsubscribe = eventBus.on('auth:unauthorized', () => {
       signOut();
     });

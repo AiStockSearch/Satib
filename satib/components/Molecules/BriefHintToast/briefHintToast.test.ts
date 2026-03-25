@@ -49,7 +49,7 @@ describe('showBriefHintToast', () => {
         styles: expect.objectContaining({
           text: expect.objectContaining({
             fontSize: 20,
-            color: '#1A1A1A',
+            color: 'rgb(26,26,26)',
           }),
         }),
       })
@@ -65,7 +65,7 @@ describe('showBriefHintToast', () => {
         position: DEFAULT_BRIEF_HINT_TOAST_OPTIONS.position,
         styles: expect.objectContaining({
           text: expect.objectContaining({
-            color: '#1A1A1A',
+            color: 'rgb(26,26,26)',
           }),
         }),
       })

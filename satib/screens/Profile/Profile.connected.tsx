@@ -8,7 +8,6 @@ import { useLingui } from '@lingui/react';
 
 import { ActionModal } from '@/components/Modal/ActionModal';
 import type { SettingsActionRowModel } from '@/components/Molecules/SettingsActionRow';
-import { tokenManager } from '@/core/auth/TokenManager';
 import { useWallet } from '@/core/react/contexts/WalletContext';
 import {
   PROFILE_ACTION_ROW_TEMPLATES,
@@ -95,8 +94,23 @@ export const ProfileScreen = memo(function ProfileScreen() {
 
   const onConfirmLogout = useCallback(() => {
     hideLogoutModal();
+    // UI should exit immediately; network cleanup happens in background.
     signOut();
-    void tokenManager.clearTokens('manual_logout');
+    void (async () => {
+      const [{ authApi }, { getAuthTransport }, { tokenManager }] = await Promise.all([
+        import('@/api/auth/authApi'),
+        import('@/api/config'),
+        import('@/core/auth/TokenManager'),
+      ]);
+
+      try {
+        await authApi.logout();
+      } finally {
+        if (getAuthTransport() === 'bearer') {
+          await tokenManager.clearTokens('logout');
+        }
+      }
+    })();
   }, [hideLogoutModal, signOut]);
 
   const viewProps = useMemo<ProfileViewProps>(

@@ -128,9 +128,11 @@ export function ModalOptionRow({ item, onPress, testID, chevron = true }: ModalO
   const theme = useTheme<AppRestyleTheme>();
   const styles = React.useMemo(() => buildOptionStyles(theme.colors), [theme.colors]);
   const trailingText = item.trailingText ?? (typeof item.trailingCount === 'number' ? String(item.trailingCount) : undefined);
+  const trailingNumber = trailingText != null ? Number(trailingText) : undefined;
+  const trailingIsNumber = trailingNumber != null && Number.isFinite(trailingNumber);
 
   let disabled = item.disabled;
-  if (trailingText && Number(trailingText) === 0) {
+  if (trailingIsNumber && trailingNumber === 0) {
     disabled = true;
   }
 
@@ -160,7 +162,19 @@ export function ModalOptionRow({ item, onPress, testID, chevron = true }: ModalO
       </View>
 
       <View style={styles.right}>
-        {trailingText && Number(trailingText) > 0 ? <Typography weight='regular' style={styles.trailingText}>{trailingText}</Typography> : null}
+        {trailingText ? (
+          trailingIsNumber ? (
+            trailingNumber > 0 ? (
+              <Typography weight='regular' style={styles.trailingText}>
+                {trailingText}
+              </Typography>
+            ) : null
+          ) : (
+            <Typography weight='regular' style={styles.trailingText}>
+              {trailingText}
+            </Typography>
+          )
+        ) : null}
         {chevron ? <Typography weight='medium' style={styles.chevron}>›</Typography> : null}
       </View>
     </TouchableOpacity>

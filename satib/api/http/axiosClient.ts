@@ -1,6 +1,7 @@
 import axios, { type AxiosError, type AxiosInstance, type InternalAxiosRequestConfig } from 'axios';
-import { buildServerApiUrl, getSatibServerBaseUrl } from '@/api/config';
+import { buildServerApiUrl, getAuthTransport, getSatibServerBaseUrl } from '@/api/config';
 import { tokenManager } from '@/core/auth/TokenManager';
+import { authApi } from '@/api/auth/authApi';
 
 type CreateAxiosDeps = {
   baseUrl?: string | null;
@@ -25,13 +26,16 @@ export function createAuthenticatedAxiosClient(deps: CreateAxiosDeps = {}): Axio
   }
 
   const tm = deps.tokenManager ?? tokenManager;
+  const authTransport = getAuthTransport();
 
   const client = axios.create({
     baseURL: buildServerApiUrl(baseUrl),
     headers: { Accept: 'application/json' },
+    withCredentials: authTransport === 'cookie',
   });
 
   client.interceptors.request.use((config: RetriableRequestConfig) => {
+    if (authTransport === 'cookie') return config;
     const accessToken = tm.getAccessToken();
     if (!accessToken) return config;
     config.headers = config.headers ?? {};
@@ -43,6 +47,21 @@ export function createAuthenticatedAxiosClient(deps: CreateAxiosDeps = {}): Axio
     (response) => response,
     async (error: unknown) => {
       if (!isAxiosErrorWithStatus(error, 401)) throw error;
+      if (authTransport === 'cookie') {
+        const config = (error as AxiosError).config as RetriableRequestConfig | undefined;
+        if (!config) throw error;
+        if (config._didRetry) throw error;
+        config._didRetry = true;
+
+        try {
+          // Cookie-based refresh: server reads refresh cookie, sets new cookies.
+          await authApi.refreshTokens({ refreshToken: '' });
+          return client.request(config);
+        } catch {
+          // Refresh failed -> bubble up 401 to let UI/runtime sign out
+          throw error;
+        }
+      }
 
       const config = (error as AxiosError).config as RetriableRequestConfig | undefined;
       if (!config) throw error;
@@ -75,9 +94,11 @@ export function createPublicAxiosClient(deps: Omit<CreateAxiosDeps, 'tokenManage
     throw new Error('EXPO_PUBLIC_SATIB_SERVER_API_URL is missing');
   }
 
+  const authTransport = getAuthTransport();
   return axios.create({
     baseURL: buildServerApiUrl(baseUrl),
     headers: { Accept: 'application/json' },
+    withCredentials: authTransport === 'cookie',
   });
 }
 

@@ -1,7 +1,9 @@
 import { createPublicAxiosClient } from '@/api/http/axiosClient';
+import { getAuthTransport } from '@/api/config';
 import { redactFields } from '@/core/logger/Logger';
 import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
 import type { AxiosResponse } from 'axios';
+import { cookieSessionManager } from '@/core/auth/CookieSessionManager';
 import type {
   AdminLoginDto,
   LoginByPasswordDto,
@@ -73,6 +75,7 @@ function requireTokenPair(payload: { accessToken?: string; refreshToken?: string
 
 export function createAuthApi(deps: AuthApiDeps = {}) {
   const http = createPublicAxiosClient({ baseUrl: deps.baseUrl });
+  const authTransport = getAuthTransport();
   const logger =
     deps.logger ??
     new ConsoleLogger({
@@ -88,6 +91,17 @@ export function createAuthApi(deps: AuthApiDeps = {}) {
   const logResponse = (event: string, fields: Record<string, unknown>) => {
     logger.info(event, redactFields(fields));
   };
+
+  async function persistSetCookieIfNeeded(resp: Pick<AxiosResponse, 'headers'> & { config?: { baseURL?: string } }): Promise<void> {
+    if (authTransport !== 'cookie') return;
+    const headers = resp.headers as Record<string, unknown> | undefined;
+    if (!headers) return;
+    const setCookie = headers['set-cookie'];
+    if (!setCookie) return;
+    const baseURL = resp.config?.baseURL;
+    if (!baseURL) return;
+    await cookieSessionManager.setFromSetCookieHeader(baseURL, setCookie as any);
+  }
 
   async function startSmsLogin(input: StartSmsLoginDto): Promise<StartSmsOkDto> {
     logRequest('auth.start_sms_login.request', { endpoint: '/auth/login/sms', input });
@@ -109,12 +123,17 @@ export function createAuthApi(deps: AuthApiDeps = {}) {
     logRequest('auth.confirm_sms_login.request', { endpoint: '/auth/login/sms/confirmation', input });
     try {
       const resp = await http.post<SmsLoginSuccessDto>('/auth/login/sms/confirmation', input);
+      await persistSetCookieIfNeeded(resp);
       logResponse('auth.confirm_sms_login.response', {
         endpoint: '/auth/login/sms/confirmation',
         status: resp.status,
         setCookiePresent: hasSetCookieHeader(resp),
         bodyKeys: resp.data && typeof resp.data === 'object' ? Object.keys(resp.data as any) : null,
       });
+      if (authTransport === 'cookie') {
+        // Cookie-only session mode: treat Set-Cookie as the session carrier.
+        return { ...resp.data, tokens: { accessToken: 'cookie', refreshToken: 'cookie' } };
+      }
       return { ...resp.data, tokens: requireTokenPair(resp.data, { setCookiePresent: hasSetCookieHeader(resp) }) };
     } catch (err) {
       logResponse('auth.confirm_sms_login.error', { endpoint: '/auth/login/sms/confirmation', error: getAxiosErrorMeta(err) });
@@ -179,12 +198,16 @@ export function createAuthApi(deps: AuthApiDeps = {}) {
     logRequest('auth.confirm_register_sms.request', { endpoint: '/auth/register/sms/confirmation', input });
     try {
       const resp = await http.post<RegisterSmsConfirmSuccessDto>('/auth/register/sms/confirmation', input);
+      await persistSetCookieIfNeeded(resp);
       logResponse('auth.confirm_register_sms.response', {
         endpoint: '/auth/register/sms/confirmation',
         status: resp.status,
         setCookiePresent: hasSetCookieHeader(resp),
         bodyKeys: resp.data && typeof resp.data === 'object' ? Object.keys(resp.data as any) : null,
       });
+      if (authTransport === 'cookie') {
+        return { ...resp.data, tokens: { accessToken: 'cookie', refreshToken: 'cookie' } };
+      }
       return { ...resp.data, tokens: requireTokenPair(resp.data, { setCookiePresent: hasSetCookieHeader(resp) }) };
     } catch (err) {
       logResponse('auth.confirm_register_sms.error', { endpoint: '/auth/register/sms/confirmation', error: getAxiosErrorMeta(err) });
@@ -193,12 +216,42 @@ export function createAuthApi(deps: AuthApiDeps = {}) {
   }
 
   async function refreshTokens(input: { refreshToken: string }): Promise<RefreshTokensResponseDto> {
-    const { data } = await http.post<RefreshTokensResponseDto>('/auth/refresh', input);
-    return data;
+    if (authTransport === 'cookie') {
+      // Cookie-mode refresh: refreshToken is stored in httpOnly cookie.
+      const resp = await http.post<RefreshTokensResponseDto>('/auth/refresh', {});
+      await persistSetCookieIfNeeded(resp);
+      logResponse('auth.refresh.response', {
+        endpoint: '/auth/refresh',
+        status: resp.status,
+        setCookiePresent: hasSetCookieHeader(resp),
+        bodyKeys: resp.data && typeof resp.data === 'object' ? Object.keys(resp.data as any) : null,
+      });
+      return resp.data;
+    }
+
+    const resp = await http.post<RefreshTokensResponseDto>('/auth/refresh', input);
+    logResponse('auth.refresh.response', {
+      endpoint: '/auth/refresh',
+      status: resp.status,
+      setCookiePresent: hasSetCookieHeader(resp),
+      bodyKeys: resp.data && typeof resp.data === 'object' ? Object.keys(resp.data as any) : null,
+    });
+    return resp.data;
   }
 
   async function logout(): Promise<void> {
-    await http.post('/auth/logout');
+    try {
+      const resp = await http.post('/auth/logout');
+      logResponse('auth.logout.response', {
+        endpoint: '/auth/logout',
+        status: resp.status,
+        setCookiePresent: hasSetCookieHeader(resp),
+      });
+    } finally {
+      if (authTransport === 'cookie') {
+        await cookieSessionManager.clearAll();
+      }
+    }
   }
 
   return {
