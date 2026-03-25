@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: 🟡 In Progress  
-**Updated**: 2026-03-24 (`/build`: `remTokenToPx` вынесен в `theme/remTokenToPx.ts` + Jest TDT `remTokenToPx.test.ts`; backlog Crystal закрыт по пункту)
+**Updated**: 2026-03-24 (`/build`: Jest для `probeImageUrl` — `ListingDetailsContent/utils/probeImageUrl.test.ts`, мок `fetch`)
 
 ---
 
