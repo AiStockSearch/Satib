@@ -14,9 +14,9 @@ import { AppHeader } from '@/wrapper/AppHeader';
 import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
 
 /** Фон поля поиска и кнопки уведомлений (макет). */
-const HOME_HEADER_CHROME_BG = '#F0F2F5';
+const HOME_HEADER_CHROME_BG = 'rgb(240,242,245)';
 /** Иконки поиска / меню и placeholder. */
-const HOME_HEADER_CHROME_FG = 'rgba(0,0,0,0.45)';
+const HOME_HEADER_CHROME_FG = 'hsla(0, 0%, 0%, 0.45)';
 
 export type HomeViewProps = {
   vm: HomeViewModel;
@@ -111,7 +111,7 @@ export function HomeView({ vm, onPressItem, onPressCategory, appHeaderRightActio
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: 'white',
   },
   listContent: {
     paddingBottom: 28,

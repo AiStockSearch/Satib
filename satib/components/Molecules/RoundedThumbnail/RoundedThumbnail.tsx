@@ -1,5 +1,6 @@
 import React, { memo } from 'react';
-import { Image, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { AppImage } from '@/components/Molecules/AppImage';
 
 import type { RoundedThumbnailProps } from './RoundedThumbnail.types';
 
@@ -13,7 +14,7 @@ export const RoundedThumbnail = memo(function RoundedThumbnail({
 }: RoundedThumbnailProps) {
   return (
     <View style={[styles.wrap, { width, height, borderRadius }]} testID={testID}>
-      <Image source={source} style={styles.image} resizeMode='cover' />
+      <AppImage source={source} containerStyle={styles.image} imageStyle={styles.image} contentFit='cover' />
       {children ? (
         <View style={styles.overlay} pointerEvents='box-none'>
           {children}

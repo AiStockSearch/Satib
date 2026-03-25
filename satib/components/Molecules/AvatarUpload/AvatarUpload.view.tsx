@@ -1,8 +1,11 @@
-import React, { memo } from 'react';
-import { ActivityIndicator, Image, Modal, Pressable, StyleSheet, View } from 'react-native';
+import React, { memo, useMemo } from 'react';
+import { ActivityIndicator, Modal, Pressable, StyleSheet, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 import { SvgXml } from 'react-native-svg';
 
+import { AppImage } from '@/components/Molecules/AppImage';
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 import { ms, s } from '@/utils/scale';
 
 import type { AvatarUploadViewProps } from './AvatarUpload.types';
@@ -22,22 +25,65 @@ export const AvatarUploadView = memo(function AvatarUploadView({
   onPickFromCamera,
   onPickFromGallery,
 }: AvatarUploadViewProps) {
+  const { colors } = useTheme<AppRestyleTheme>();
+
+  const themed = useMemo(
+    () =>
+      StyleSheet.create({
+        loadingOverlay: {
+          ...StyleSheet.absoluteFillObject,
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundColor: colors.avatarUploadImageLoadingScrim,
+        },
+        modalBackdrop: {
+          flex: 1,
+          justifyContent: 'center',
+          paddingHorizontal: s(16),
+          backgroundColor: colors.avatarUploadPickerBackdrop,
+        },
+        modalCard: {
+          borderRadius: ms(14),
+          padding: s(12),
+          gap: s(8),
+          backgroundColor: colors.avatarUploadPickerCard,
+        },
+        modalCloseText: {
+          color: colors.avatarUploadPickerLink,
+        },
+        modalAction: {
+          minHeight: s(48),
+          borderRadius: ms(10),
+          justifyContent: 'center',
+          paddingHorizontal: s(14),
+          backgroundColor: colors.avatarUploadPickerRow,
+        },
+      }),
+    [
+      colors.avatarUploadImageLoadingScrim,
+      colors.avatarUploadPickerBackdrop,
+      colors.avatarUploadPickerCard,
+      colors.avatarUploadPickerLink,
+      colors.avatarUploadPickerRow,
+    ]
+  );
+
   return (
     <>
       <View style={[styles.wrap, { width: size, height: size }]}>
         <View style={[styles.circle, { backgroundColor: bg, borderColor: ring, width: size, height: size }]}>
           {uri ? (
-            <Image source={{ uri }} style={styles.image} resizeMode='cover' />
+            <AppImage source={{ uri }} containerStyle={styles.image} imageStyle={styles.image} contentFit='cover' />
           ) : (
             <View style={styles.placeholderInner} testID='settings-avatar-placeholder'>
-              <Typography variant='span' weight='semibold' style={{ opacity: 0.35 }}>
+              <Typography variant='span' weight='semibold' style={styles.placeholderLabel}>
                 Фото
               </Typography>
             </View>
           )}
 
           {isPicking ? (
-            <View style={[styles.loadingOverlay, { backgroundColor: 'rgba(0,0,0,0.18)' }]}>
+            <View style={themed.loadingOverlay}>
               <ActivityIndicator />
             </View>
           ) : null}
@@ -68,21 +114,21 @@ export const AvatarUploadView = memo(function AvatarUploadView({
         visible={isSourceModalVisible}
         onRequestClose={onCloseSourceModal}
       >
-        <Pressable style={styles.modalBackdrop} onPress={onCloseSourceModal}>
-          <Pressable style={styles.modalCard} onPress={() => undefined}>
+        <Pressable style={themed.modalBackdrop} onPress={onCloseSourceModal}>
+          <Pressable style={themed.modalCard} onPress={() => undefined}>
             <Pressable style={styles.modalCloseRow} onPress={onCloseSourceModal}>
-              <Typography variant='body' weight='regular' style={styles.modalCloseText}>
+              <Typography variant='body' weight='regular' style={themed.modalCloseText}>
                 Закрыть
               </Typography>
             </Pressable>
 
-            <Pressable style={styles.modalAction} onPress={onPickFromCamera}>
+            <Pressable style={themed.modalAction} onPress={onPickFromCamera}>
               <Typography variant='body' weight='regular'>
                 Камера
               </Typography>
             </Pressable>
 
-            <Pressable style={styles.modalAction} onPress={onPickFromGallery}>
+            <Pressable style={themed.modalAction} onPress={onPickFromGallery}>
               <Typography variant='body' weight='regular'>
                 Библиотека фотографий
               </Typography>
@@ -113,9 +159,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  loadingOverlay: {
-    alignItems: 'center',
-    justifyContent: 'center',
+  placeholderLabel: {
+    opacity: 0.35,
   },
   overlayBtn: {
     position: 'absolute',
@@ -127,31 +172,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  modalBackdrop: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.18)',
-    justifyContent: 'center',
-    paddingHorizontal: s(16),
-  },
-  modalCard: {
-    backgroundColor: '#F7F7F7',
-    borderRadius: ms(14),
-    padding: s(12),
-    gap: s(8),
-  },
   modalCloseRow: {
     alignSelf: 'flex-end',
     paddingVertical: s(4),
   },
-  modalCloseText: {
-    color: '#4BAEEA',
-  },
-  modalAction: {
-    minHeight: s(48),
-    borderRadius: ms(10),
-    backgroundColor: '#FFFFFF',
-    justifyContent: 'center',
-    paddingHorizontal: s(14),
-  },
 });
-

@@ -6,7 +6,7 @@ import { ActionModal, ReviewReportModal, StatusModal } from '@/components/Modal'
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { useOpenStreetMap } from '@/hooks/useOpenStreetMap';
 import { useListingShare } from '@/hooks/useListingShare';
-import type { AppStackParamList } from '@/navigation/types';
+import type { AppStackParamList, MapPickerBrowseResult } from '@/navigation/types';
 
 import { DetailsView } from './Details.screen';
 import type { DetailsViewModel } from './Details.types';
@@ -85,15 +85,15 @@ function buildDetailsVm(itemId: string, title?: string): DetailsViewModel {
     images: [
       {
         id: 'image-1',
-        uri: 'https://images.unsplash.com/photo-1698052987932-a72f1f81d7fb?auto=format&fit=crop&w=1200&q=80',
+         uri: 'https://picsum.photos/seed/listing-1/900/1200',
       },
       {
         id: 'image-2',
-        uri: 'https://images.unsplash.com/photo-1698052987932-a72f1f81d7fb?auto=format&fit=crop&w=1200&q=80',
+         uri: 'https://picsum.photos/seed/listing-2/900/1200',
       },
       {
         id: 'image-3',
-        uri: 'https://images.unsplash.com/photo-1698052987932-a72f1f81d7fb?auto=format&fit=crop&w=1200&q=80',
+         uri: 'https://picsum.photos/seed/listing-3/900/1200',
       },
     ],
   };
@@ -101,6 +101,7 @@ function buildDetailsVm(itemId: string, title?: string): DetailsViewModel {
 
 export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: Props) {
   const { itemId, title } = route.params;
+  const [mapBrowseResult, setMapBrowseResult] = useState<MapPickerBrowseResult | null>(null);
   const [isFavorite, setIsFavorite] = useState(false);
   const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false);
   const [isAllCharacteristicsExpanded, setIsAllCharacteristicsExpanded] = useState(false);
@@ -114,8 +115,26 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
   const modalTransitionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const vm = useMemo(() => buildDetailsVm(itemId, title), [itemId, title]);
+  const vmForView = useMemo(() => {
+    if (!mapBrowseResult) {
+      return vm;
+    }
+    return {
+      ...vm,
+      locationTitle: `${mapBrowseResult.address} (${mapBrowseResult.lat.toFixed(4)}, ${mapBrowseResult.lng.toFixed(4)})`,
+    };
+  }, [mapBrowseResult, vm]);
   const { shareListing } = useListingShare();
-  const { openMapByCoordinates, resolveAddressByCoordinates } = useOpenStreetMap();
+  const { resolveAddressByCoordinates } = useOpenStreetMap();
+
+  useEffect(() => {
+    const incoming = route.params.mapPickerBrowseResult;
+    if (!incoming) {
+      return;
+    }
+    setMapBrowseResult(incoming);
+    navigation.setParams({ mapPickerBrowseResult: undefined });
+  }, [navigation, route.params.mapPickerBrowseResult]);
 
   useEffect(() => {
     let cancelled = false;
@@ -151,7 +170,7 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
       navigation.goBack();
       return;
     }
-    navigation.navigate(APP_ROUTER.Home);
+    navigation.navigate(APP_ROUTER.Home, { screen: APP_ROUTER.Home });
   }, [navigation]);
 
   const onPressShare = useCallback(() => {
@@ -181,8 +200,22 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
   }, [navigation, vm.id, vm.seller.name]);
 
   const onPressOpenMap = useCallback(() => {
-    void openMapByCoordinates({ latitude: vm.latitude, longitude: vm.longitude });
-  }, [openMapByCoordinates, vm.latitude, vm.longitude]);
+    const initialAddress = [vm.locationTitle, vm.locationSubtitle].filter(Boolean).join(', ');
+    // CategoryFiltersMapPicker зарегистрирован только внутри HomeRouteStack, не в корневом стеке с Details.
+    navigation.navigate(APP_ROUTER.Home, {
+      screen: APP_ROUTER.CategoryFiltersMapPicker,
+      params: {
+        source: 'yandex',
+        initialLat: vm.latitude,
+        initialLng: vm.longitude,
+        initialAddress: initialAddress.length > 0 ? initialAddress : undefined,
+        browseOnly: true,
+        browseReturnItemId: vm.id,
+        browseReturnTitle: vm.title,
+        hideCoordinateFields: true,
+      },
+    });
+  }, [navigation, vm.id, vm.latitude, vm.longitude, vm.locationSubtitle, vm.locationTitle, vm.title]);
 
   const onPressSeller = useCallback(() => {
     Alert.alert('Профиль продавца', 'Переход на страницу продавца будет подключен отдельным экраном.');
@@ -231,7 +264,7 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
     <>
       <DetailsView
         isFavorite={isFavorite}
-        vm={vm}
+        vm={vmForView}
         activeImageIndex={activeImageIndex}
         isDescriptionExpanded={isDescriptionExpanded}
         isAllCharacteristicsExpanded={isAllCharacteristicsExpanded}

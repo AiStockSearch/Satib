@@ -29,7 +29,7 @@ export const FilterSelectField = memo(function FilterSelectField({
         <SymbolView
           name={{ ios: 'chevron.down', android: 'expand_more', web: 'expand_more' }}
           size={s(12)}
-          tintColor='rgba(0,0,0,0.55)'
+          tintColor='hsla(0, 0%, 0%, 0.55)'
         />
       </Pressable>
     </>
@@ -37,16 +37,16 @@ export const FilterSelectField = memo(function FilterSelectField({
 });
 
 const styles = StyleSheet.create({
-  label: { color: '#242424',fontSize: 16,lineHeight: 18 },
+  label: { color: 'rgb(36,36,36)', fontSize: 16, lineHeight: 18 },
   selectField: {
     minHeight: vs(32),
-    backgroundColor: '#fff',
+    backgroundColor: 'white',
     borderRadius: s(10),
     paddingHorizontal: s(12),
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  selectValue: { color: '#1f1f1f',fontSize: 14,lineHeight: 16 },
+  selectValue: { color: 'rgb(31,31,31)', fontSize: 14, lineHeight: 16 },
 });
 

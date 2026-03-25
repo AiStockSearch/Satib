@@ -1,9 +1,11 @@
 import React, { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
 import { MarketingContactsButton } from '@/components/Molecules/MarketingContactsButton';
 import { MarketingContactsRow } from '@/components/Molecules/MarketingContactsRow';
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 import { MARKETING_CONTACTS_ICONS } from './MarketingContactsBlock.assets';
 
@@ -29,12 +31,13 @@ export const MarketingContactsBlock = memo(function MarketingContactsBlock({
   onPressCta,
   handlePressRow
 }: MarketingContactsBlockProps) {
+  const { colors } = useTheme<AppRestyleTheme>();
   return (
-    <View style={styles.root}>
+    <View style={[styles.root, { backgroundColor: colors.backgroundSubdued }]}>
       <Typography variant='heading2' weight='bold' style={styles.title}>
         {title}
       </Typography>
-      <Typography variant='body' weight='regular' style={styles.subtitle}>
+      <Typography variant='body' weight='regular' style={[styles.subtitle, { color: colors.marketingDownloadSubtitle }]}>
         {subtitle}
       </Typography>
       <MarketingContactsButton label={ctaLabel} onPress={onPressCta} iconXml={MARKETING_CONTACTS_ICONS[0]} />
@@ -71,7 +74,6 @@ export const MarketingContactsBlock = memo(function MarketingContactsBlock({
 const styles = StyleSheet.create({
   root: {
     marginTop: vs(16),
-    backgroundColor: '#F3F3F3',
   },
   title: {
     textAlign: 'center',
@@ -84,7 +86,6 @@ const styles = StyleSheet.create({
     fontSize: ms(16),
     lineHeight: vs(18),
     letterSpacing: -0.6,
-    color: '#636970',
   },
   list: {
     gap: vs(8),

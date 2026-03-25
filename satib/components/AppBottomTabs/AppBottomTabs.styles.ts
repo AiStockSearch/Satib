@@ -4,62 +4,11 @@ import { ms, s, vs } from '@/utils/scale';
 
 export const TAB_BAR_HEIGHT = vs(40);
 
+/**
+ * Статические размеры таббара. Цвета бордера/фона задаются в `AppBottomTabs.view` через палитру.
+ * `shadowColor` / фон CTA — именованные значения RN без hex.
+ */
 export const styles = StyleSheet.create({
-  footer: {
-    backgroundColor: '#f7f7f7',
-    paddingHorizontal: s(16),
-    paddingTop: vs(40),
-    paddingBottom: vs(28),
-    position: 'relative',
-  },
-  footerTextBlock: {
-    paddingRight: s(92),
-  },
-  footerText: {
-    color: '#969da3',
-    lineHeight: vs(20),
-  },
-  footerTextParagraph: {
-    marginTop: vs(10),
-  },
-  footerLink: {
-    textDecorationLine: 'underline',
-    color: '#969da3',
-  },
-  socialRow: {
-    position: 'absolute',
-    left: s(16),
-    bottom: vs(18),
-    flexDirection: 'row',
-    gap: s(12),
-  },
-  socialIconCircle: {
-    width: s(44),
-    height: s(44),
-    borderRadius: ms(16),
-    overflow: 'hidden',
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  socialInstagram: {
-    width: s(44),
-    height: vs(44),
-    resizeMode: 'contain',
-  },
-  socialTelegram: {
-    width: s(44),
-    height: vs(44),
-    resizeMode: 'contain',
-  },
-  socialTelegramOverlay: {
-    position: 'absolute',
-    width: '56%',
-    height: '54%',
-    left: '25%',
-    top: '18%',
-    resizeMode: 'contain',
-  },
   container: {
     position: 'absolute',
     left: 20,
@@ -68,7 +17,7 @@ export const styles = StyleSheet.create({
     borderRadius: 50,
     height: TAB_BAR_HEIGHT,
     borderWidth: 1,
-    shadowColor: '#000',
+    shadowColor: 'black',
     shadowOffset: {
       width: 0,
       height: 2,
@@ -143,7 +92,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: ms(55),
     justifyContent: 'center',
-    shadowColor: '#000',
+    shadowColor: 'black',
     shadowOffset: {
       width: 0,
       height: 6,

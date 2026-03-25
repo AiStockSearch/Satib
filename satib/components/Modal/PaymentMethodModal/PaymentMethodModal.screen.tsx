@@ -1,11 +1,13 @@
 import React from 'react';
 import { Pressable, TouchableOpacity, View } from 'react-native';
-import { SmoothToggleSwitch } from '@/components/Molecules/SmoothToggleSwitch';
+import { useTheme } from '@shopify/restyle';
 
+import { SmoothToggleSwitch } from '@/components/Molecules/SmoothToggleSwitch';
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 import { ModalWrapper } from '@/wrapper/Modal';
 
-import { paymentMethodModalStyles as styles } from './PaymentMethodModal.styles';
+import { createPaymentMethodModalStyles } from './PaymentMethodModal.styles';
 import type { PaymentMethodModalScreenProps } from './PaymentMethodModal.types';
 import { SvgXml } from 'react-native-svg';
 
@@ -31,6 +33,9 @@ export function PaymentMethodModalScreen({
   onToggleBonus,
   onPay,
 }: PaymentMethodModalScreenProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = React.useMemo(() => createPaymentMethodModalStyles(theme.colors), [theme.colors]);
+
   return (
     <ModalWrapper visible={visible} onClose={onClose} bottomSheet>
       <View style={styles.card}>
@@ -38,7 +43,7 @@ export function PaymentMethodModalScreen({
             <Typography style={styles.closeText}>{closeLabel}</Typography>
           </Pressable>
 
-        <Typography style={styles.title}>{title}</Typography>
+        <Typography weight='bold' style={styles.title}>{title}</Typography>
 
         <View style={styles.list}>
           {methods.map((method) => {
@@ -53,8 +58,8 @@ export function PaymentMethodModalScreen({
               >
                 <View style={styles.methodIcon}>{renderMethodIcon(method.icon)}</View>
                 <View style={styles.rowContent}>
-                  <Typography style={styles.rowTitle}>{method.title}</Typography>
-                  {!!method.description && <Typography style={styles.rowDescription}>{method.description}</Typography>}
+                  <Typography weight='medium' style={styles.rowTitle}>{method.title}</Typography>
+                  {!!method.description && <Typography weight='light' style={styles.rowDescription}>{method.description}</Typography>}
                 </View>
 
                 <View style={[styles.radioOuter, isSelected && styles.radioOuterSelected]}>
@@ -66,12 +71,12 @@ export function PaymentMethodModalScreen({
         </View>
 
         <View style={styles.bonusRow}>
-          <Typography style={styles.bonusLabel}>{bonusLabel}</Typography>
+          <Typography weight='medium' style={styles.bonusLabel}>{bonusLabel}</Typography>
           <SmoothToggleSwitch value={bonusEnabled} onValueChange={onToggleBonus} testID="payment-method-bonus-toggle" />
         </View>
 
         <TouchableOpacity testID='payment-method-submit-button' style={styles.payButton} onPress={onPay}>
-          <Typography style={styles.payButtonText}>{payLabel}</Typography>
+          <Typography weight='bold' style={styles.payButtonText}>{payLabel}</Typography>
         </TouchableOpacity>
       </View>
     </ModalWrapper>

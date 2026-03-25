@@ -3,12 +3,12 @@ import React, { memo, useCallback, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { SymbolView } from 'expo-symbols';
+import { useTheme } from '@shopify/restyle';
 
 import { IllustratedEmptyState } from '@/components/Organisms/IllustratedEmptyState';
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast';
 import { Typography } from '@/components/Typography';
-import { useColorScheme } from '@/components/useColorScheme';
-import Colors from '@/constants/Colors';
+import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
 export type MarketingRequisitesRow = {
@@ -43,9 +43,7 @@ export const MarketingRequisitesBlock = memo(function MarketingRequisitesBlock({
   emptyIllustration,
   emptyIllustrationBackdrop,
 }: MarketingRequisitesBlockProps) {
-  const scheme = useColorScheme();
-  const text = Colors[scheme].text;
-  const symbolTint = scheme === 'dark' ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.45)';
+  const { colors } = useTheme<AppRestyleTheme>();
 
   const onCopyValue = useCallback((value: string) => {
     void Clipboard.setStringAsync(value).then(() => {
@@ -56,7 +54,7 @@ export const MarketingRequisitesBlock = memo(function MarketingRequisitesBlock({
   if (rows.length === 0) {
     return (
       <View style={styles.root} testID={testID}>
-        <Typography variant='heading2' weight='medium' style={[styles.title, { color: text }]}>
+        <Typography variant='heading2' weight='medium' style={[styles.title, { color: colors.foregroundRegular }]}>
           {title}
         </Typography>
 
@@ -72,7 +70,7 @@ export const MarketingRequisitesBlock = memo(function MarketingRequisitesBlock({
               <SymbolView
                 name={{ ios: 'doc.text.magnifyingglass', android: 'find_in_page', web: 'find_in_page' }}
                 size={s(28)}
-                tintColor={symbolTint}
+                tintColor={colors.marketingValuesSymbolTint}
               />
             )
           }
@@ -83,7 +81,7 @@ export const MarketingRequisitesBlock = memo(function MarketingRequisitesBlock({
 
   return (
     <View style={styles.root} testID={testID}>
-      <Typography variant='heading2' weight='medium' style={[styles.title, { color: text }]}>
+      <Typography variant='heading2' weight='medium' style={[styles.title, { color: colors.foregroundRegular }]}>
         {title}
       </Typography>
 
@@ -91,12 +89,26 @@ export const MarketingRequisitesBlock = memo(function MarketingRequisitesBlock({
         {rows.map((row, index) => (
           <View
             key={`${row.label}-${index}`}
-            style={[styles.row, index % 2 === 0 ? styles.rowEven : styles.rowOdd]}
+            style={[
+              styles.row,
+              index % 2 === 0
+                ? [styles.rowEven, { backgroundColor: colors.marketingRequisitesRowEven }]
+                : [styles.rowOdd, { backgroundColor: colors.marketingRequisitesRowOdd }],
+            ]}
           >
-            <Typography variant='caption' weight='light' style={styles.label}>
+            <Typography
+              variant='caption'
+              weight='light'
+              style={[styles.label, { color: colors.marketingRequisitesLabel }]}
+            >
               {row.label}
             </Typography>
-            <Typography onPress={() => onCopyValue(row.value)} variant='caption' weight='regular' style={styles.value}>
+            <Typography
+              onPress={() => onCopyValue(row.value)}
+              variant='caption'
+              weight='regular'
+              style={[styles.value, { color: colors.marketingRequisitesValue }]}
+            >
               {row.value}
             </Typography>
           </View>
@@ -130,19 +142,17 @@ const styles = StyleSheet.create({
     gap: s(8),
   },
   rowEven: {
-    backgroundColor: '#F1F1F1',
+    backgroundColor: 'transparent',
   },
   rowOdd: {
-    backgroundColor: '#ECECEC',
+    backgroundColor: 'transparent',
   },
   label: {
     flex: 0.3,
-    color: '#4C4C4C',
     lineHeight: vs(16),
   },
   value: {
     flex: 0.7,
-    color: '#1A1A1A',
     textAlign: 'left',
     lineHeight: vs(16),
   },

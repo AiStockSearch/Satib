@@ -47,7 +47,7 @@ export function ContactsScreen({ navigation }: Props) {
           },
         ],
       },
-      mapCaption: i18n._(t`Ташкент • Узбекистан`),
+      mapCaption: i18n._(t`Москва • Россия`),
     };
   }, [i18n]);
 

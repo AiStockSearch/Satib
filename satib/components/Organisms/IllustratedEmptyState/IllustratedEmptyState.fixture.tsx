@@ -20,7 +20,7 @@ export default {
         <SymbolView
           name={{ ios: 'doc.text.magnifyingglass', android: 'find_in_page', web: 'find_in_page' }}
           size={28}
-          tintColor='rgba(0,0,0,0.45)'
+          tintColor='hsla(0, 0%, 0%, 0.45)'
         />
       }
       testID='illustrated-empty-symbol'
@@ -34,7 +34,7 @@ export default {
         <SymbolView
           name={{ ios: 'heart', android: 'favorite', web: 'favorite' }}
           size={30}
-          tintColor='#8B5CF6'
+          tintColor='rgb(139,92,246)'
         />
       }
       illustrationBackdrop={false}

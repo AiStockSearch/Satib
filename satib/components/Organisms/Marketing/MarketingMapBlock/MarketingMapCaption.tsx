@@ -1,7 +1,9 @@
 import React, { memo, useCallback, useState } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
 export type MarketingMapCaptionProps = {
@@ -13,6 +15,7 @@ export const MarketingMapCaption = memo(function MarketingMapCaption({
   caption,
   testID,
 }: MarketingMapCaptionProps) {
+  const { colors } = useTheme<AppRestyleTheme>();
   const [lines, setLines] = useState<number | undefined>(1);
 
   const handlePress = useCallback(() => {
@@ -24,14 +27,17 @@ export const MarketingMapCaption = memo(function MarketingMapCaption({
       accessibilityRole='button'
       accessibilityLabel={caption}
       onPress={handlePress}
-      style={styles.caption}
+      style={[
+        styles.caption,
+        { backgroundColor: colors.marketingMapCaptionBg, borderColor: colors.marketingMapCaptionBorder },
+      ]}
       testID={testID}
     >
       <Typography
         numberOfLines={lines}
         variant='caption'
         weight='regular'
-        style={styles.captionText}
+        style={[styles.captionText, { color: colors.marketingMapCaptionText }]}
       >
         {caption}
       </Typography>
@@ -44,11 +50,9 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: s(14),
     bottom: vs(14),
-    backgroundColor: 'rgba(0,0,0,0.02)',
     borderRadius: ms(20),
     borderWidth: 1,
     maxWidth: s(200),
-    borderColor: 'rgba(0,0,0,0.4)',
     minHeight: vs(20),
     justifyContent: 'center',
     alignItems: 'center',
@@ -62,6 +66,5 @@ const styles = StyleSheet.create({
     fontWeight: 'regular',
     fontSize: ms(10),
     lineHeight: vs(12),
-    color: '#121212',
   },
 });

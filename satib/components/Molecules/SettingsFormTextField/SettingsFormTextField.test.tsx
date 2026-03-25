@@ -2,11 +2,17 @@
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
+import { AppRestyleProvider } from '@/theme';
+
 import { SettingsFormTextField } from './SettingsFormTextField';
+
+function renderField(ui: React.ReactElement) {
+  return render(<AppRestyleProvider forcedScheme='light'>{ui}</AppRestyleProvider>);
+}
 
 describe('SettingsFormTextField', () => {
   it('renders label and value', () => {
-    const { getByText, getByDisplayValue } = render(
+    const { getByText, getByDisplayValue } = renderField(
       <SettingsFormTextField label='Имя' value='Иван' onChangeText={() => undefined} />
     );
 
@@ -16,7 +22,7 @@ describe('SettingsFormTextField', () => {
 
   it('calls onChangeText on input change', () => {
     const onChangeText = jest.fn();
-    const { getByDisplayValue } = render(
+    const { getByDisplayValue } = renderField(
       <SettingsFormTextField label='Имя' value='Иван' onChangeText={onChangeText} />
     );
 
@@ -25,7 +31,7 @@ describe('SettingsFormTextField', () => {
   });
 
   it('respects editable=false and testID', () => {
-    const { getByTestId } = render(
+    const { getByTestId } = renderField(
       <SettingsFormTextField
         label='Email'
         value='user@test.com'

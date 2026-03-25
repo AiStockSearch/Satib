@@ -4,6 +4,7 @@ import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
 
 import { AdvertisementScreenView } from './Advertisement.screen';
 import type { AdvertisementItemModel, AdvertisementViewProps } from '@/types/advertisementScreen.types';
@@ -146,7 +147,7 @@ function buildProps(overrides: Partial<AdvertisementViewProps> = {}): Advertisem
   ];
 
   return {
-    screenBg: '#F2F3F5',
+    screenBg: appRestyleThemeLight.colors.advertisementScreenCanvas,
     headerTitle: 'Мои объявления',
     cartCount: 0,
     filterLabel: 'Сортировать по',

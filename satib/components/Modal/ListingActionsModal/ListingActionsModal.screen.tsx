@@ -1,7 +1,9 @@
 import React from 'react';
 import { View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
 import { ModalAppHeader, ModalOptionRow, ModalState } from '@/components/Molecules/Modal';
+import type { AppRestyleTheme } from '@/theme';
 import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
 import { getModalIcon } from '../assets';
 
@@ -22,6 +24,8 @@ export function ListingActionsModalScreen({
   onRetry,
   onSelect,
 }: ListingActionsModalScreenProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const defaultIconColor = theme.colors.modalIconDefault;
   const stateKind = isLoading ? 'loading' : errorText ? 'error' : items.length === 0 ? 'empty' : null;
 
   return (
@@ -54,14 +58,16 @@ export function ListingActionsModalScreen({
                   item={{
                     id: item.id,
                     label: item.label,
-                    destructive: item.textColor === '#f04444',
+                    destructive: item.destructive === true,
                     leading: item.icon
                       ? { type: 'icon', icon: item.icon }
                       : {
                         type: 'icon',
                         icon: React.createElement(getModalIcon(item.iconName), {
                           size: 20,
-                          color: item.iconColor ?? '#23252C',
+                          color:
+                            item.iconColor ??
+                            (item.destructive ? theme.colors.modalDestructiveText : defaultIconColor),
                         }),
                       },
                   }}

@@ -1,5 +1,6 @@
 import React, { memo } from 'react';
-import { ImageBackground, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { AppImageBackground } from '@/components/Molecules/AppImage';
 
 import { Typography } from '@/components/Typography';
 import { ms, s, vs } from '@/utils/scale';
@@ -22,10 +23,11 @@ export const MarketingFeaturesBlock = memo(function MarketingFeaturesBlock({
 
       <View style={styles.stack}>
         {items.map((it, index) => (
-          <ImageBackground
+          <AppImageBackground
             key={`${it.title}-${index}`}
             source={MARKETING_FEATURES_IMAGES[index % MARKETING_FEATURES_IMAGES.length]}
             style={styles.card}
+            contentFit='cover'
           >
             <View style={styles.cardContent}>
               <View style={{
@@ -42,7 +44,7 @@ export const MarketingFeaturesBlock = memo(function MarketingFeaturesBlock({
                 </Typography>
               </View>
             </View>
-          </ImageBackground>
+          </AppImageBackground>
         ))}
       </View>
     </View>

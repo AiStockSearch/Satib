@@ -1,9 +1,12 @@
-import React, { memo } from 'react';
-import { Image, Pressable, StyleSheet, View } from 'react-native';
+import React, { memo, useMemo } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
+import { AppImage } from '@/components/Molecules/AppImage';
 
 import { SymbolView } from 'expo-symbols';
 
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 
 import type { ChatItemModel } from '../Chats.types';
@@ -15,31 +18,119 @@ type ChatListItemProps = {
   onPress?: () => void;
 };
 
+function createChatListItemStyles(colors: AppRestyleTheme['colors']) {
+  return StyleSheet.create({
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: s(8),
+      paddingVertical: vs(8),
+      gap: s(8),
+      backgroundColor: colors.chatListRowBg,
+      borderRadius: 10,
+    },
+    avatar: {
+      width: s(34),
+      height: s(34),
+      borderRadius: s(17),
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    thumbWrap: {
+      width: s(38),
+      height: s(38),
+      borderRadius: 8,
+      overflow: 'hidden',
+      backgroundColor: colors.chatThumbPlaceholderBg,
+    },
+    thumb: {
+      width: '100%',
+      height: '100%',
+    },
+    avatarLetter: {
+      color: colors.chatAvatarLetterOnBrand,
+    },
+    center: {
+      flex: 1,
+      minWidth: 0,
+    },
+    titleRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: s(8),
+    },
+    title: {
+      color: colors.chatListTitle,
+      flex: 1,
+    },
+    time: {
+      color: colors.chatListTime,
+    },
+    product: {
+      marginTop: vs(2),
+      color: colors.chatListProduct,
+    },
+    preview: {
+      marginTop: vs(1),
+      color: colors.chatListPreview,
+    },
+    right: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: vs(6),
+      minWidth: s(20),
+    },
+    badge: {
+      minWidth: s(18),
+      height: s(18),
+      borderRadius: s(9),
+      backgroundColor: colors.chatUnreadBadgeBg,
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingHorizontal: s(4),
+    },
+    badgeText: {
+      color: colors.chatUnreadBadgeText,
+      fontSize: 11,
+      lineHeight: 12,
+    },
+  });
+}
+
 export const ChatListItem = memo(function ChatListItem({ item, onPress }: ChatListItemProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = useMemo(() => createChatListItemStyles(theme.colors), [theme.colors]);
+
   const avatarBg =
-    item.avatarVariant === 'person' ? '#E9EAED' :
-    item.avatarVariant === 'female' ? '#BFE8FF' :
-    '#4DA2D8';
+    item.avatarVariant === 'person'
+      ? theme.colors.chatAvatarPersonBg
+      : item.avatarVariant === 'female'
+        ? theme.colors.chatAvatarFemaleBg
+        : theme.colors.chatAvatarSupportBg;
+
+  const personGlyphTint = theme.colors.chatAvatarGlyphMuted;
+  const femaleGlyphTint = theme.colors.chatAvatarGlyphAccent;
 
   return (
     <Pressable style={styles.row} testID={`chat-item-${item.id}`} accessibilityRole='button' onPress={onPress}>
       <View style={[styles.avatar, { backgroundColor: avatarBg }]}>
         {item.avatarVariant === 'person' ? (
-          <SymbolView name={'person.crop.circle' as any} size={18} tintColor='rgba(0,0,0,0.35)' />
+          <SymbolView name={'person.crop.circle' as any} size={18} tintColor={personGlyphTint} />
         ) : item.avatarVariant === 'female' ? (
-          <SymbolView name={'person.crop.circle.fill' as any} size={18} tintColor='#2FA7F6' />
+          <SymbolView name={'person.crop.circle.fill' as any} size={18} tintColor={femaleGlyphTint} />
         ) : item.avatarLetter ? (
           <Typography variant='caption' weight='semibold' style={styles.avatarLetter}>
             {item.avatarLetter}
           </Typography>
         ) : (
-          <SymbolView name={'person' as any} size={18} tintColor='rgba(0,0,0,0.35)' />
+          <SymbolView name={'person' as any} size={18} tintColor={personGlyphTint} />
         )}
       </View>
 
       {item.hasProductThumb !== false ? (
         <View style={styles.thumbWrap}>
-          <Image source={PRODUCT_THUMB} style={styles.thumb} resizeMode='cover' />
+          <AppImage source={PRODUCT_THUMB} containerStyle={styles.thumb} imageStyle={styles.thumb} contentFit='cover' />
         </View>
       ) : null}
 
@@ -63,7 +154,7 @@ export const ChatListItem = memo(function ChatListItem({ item, onPress }: ChatLi
 
       <View style={styles.right}>
         {item.isRead ? (
-          <SymbolView name={'checkmark.circle.fill' as any} size={14} tintColor='#63C87A' />
+          <SymbolView name={'checkmark.circle.fill' as any} size={14} tintColor={theme.colors.chatReadReceiptTint} />
         ) : null}
         {item.unreadCount ? (
           <View style={styles.badge}>
@@ -73,89 +164,9 @@ export const ChatListItem = memo(function ChatListItem({ item, onPress }: ChatLi
           </View>
         ) : null}
         {item.isPinned ? (
-          <SymbolView name={'pin.fill' as any} size={14} tintColor='rgba(0,0,0,0.35)' />
+          <SymbolView name={'pin.fill' as any} size={14} tintColor={theme.colors.chatPinTint} />
         ) : null}
       </View>
     </Pressable>
   );
 });
-
-const styles = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: s(8),
-    paddingVertical: vs(8),
-    gap: s(8),
-    backgroundColor: '#fff',
-    borderRadius: 10,
-  },
-  avatar: {
-    width: s(34),
-    height: s(34),
-    borderRadius: s(17),
-    backgroundColor: '#4DA2D8',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  thumbWrap: {
-    width: s(38),
-    height: s(38),
-    borderRadius: 8,
-    overflow: 'hidden',
-    backgroundColor: 'rgba(0,0,0,0.06)',
-  },
-  thumb: {
-    width: '100%',
-    height: '100%',
-  },
-  avatarLetter: {
-    color: '#fff',
-  },
-  center: {
-    flex: 1,
-    minWidth: 0,
-  },
-  titleRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: s(8),
-  },
-  title: {
-    color: '#202020',
-    flex: 1,
-  },
-  time: {
-    color: 'rgba(0,0,0,0.4)',
-  },
-  product: {
-    marginTop: vs(2),
-    color: '#2B2B2B',
-  },
-  preview: {
-    marginTop: vs(1),
-    color: 'rgba(0,0,0,0.35)',
-  },
-  right: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: vs(6),
-    minWidth: s(20),
-  },
-  badge: {
-    minWidth: s(18),
-    height: s(18),
-    borderRadius: s(9),
-    backgroundColor: '#68C37B',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: s(4),
-  },
-  badgeText: {
-    color: '#fff',
-    fontSize: 11,
-    lineHeight: 12,
-  },
-});
-

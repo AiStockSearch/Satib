@@ -1,5 +1,6 @@
 import React, { memo } from 'react';
-import { ImageBackground, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { AppImageBackground } from '@/components/Molecules/AppImage';
 
 import { Typography } from '@/components/Typography';
 
@@ -33,13 +34,13 @@ export const HomeSubcategoryCard = memo(function HomeSubcategoryCard({
       ]}
     >
       {image ? (
-        <ImageBackground source={image} style={faceStyle} resizeMode='cover'>
+        <AppImageBackground source={image} style={faceStyle} contentFit='cover'>
           <View style={styles.labelSlot}>
             <Typography variant='span' weight='semibold' style={styles.label} numberOfLines={2}>
               {label}
             </Typography>
           </View>
-        </ImageBackground>
+        </AppImageBackground>
       ) : (
         <View style={faceStyle}>
           <View style={styles.labelSlot}>

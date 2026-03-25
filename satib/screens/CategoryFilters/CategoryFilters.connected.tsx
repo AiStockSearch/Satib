@@ -7,6 +7,7 @@ import { useSearch } from '@/core/react/contexts/SearchContext';
 
 import type { AppStackParamList } from '@/navigation/types';
 import { APP_ROUTER } from '@/constants/ROUTER';
+import { getSavedSearchQueryKey } from '@/utils/savedSearchQueries';
 import { getInitialValuesFromSearchQueries, normalizeFilterPayload } from '@/utils/searchFilters';
 import type { FamousSearchQuery } from '@/core/datastore/types';
 import { buildCategoryFiltersApplyPayload } from '@/screens/CategoryFilters/utils/categoryFiltersViewUtils';
@@ -32,6 +33,15 @@ export function CategoryFiltersScreen({ navigation, route }: Props) {
   // TODO: replace with backend-provided options when endpoint is ready.
   const diagonalOptions = DIAGONAL_OPTIONS;
 
+  const focusSavedSearchKey = route.params?.focusSavedSearchKey;
+
+  const queriesForInitial = useMemo(() => {
+    const merged = remoteLatestQuery ? [...searchQueries, remoteLatestQuery] : searchQueries;
+    if (!focusSavedSearchKey) return merged;
+    const match = searchQueries.find((q) => getSavedSearchQueryKey(q) === focusSavedSearchKey);
+    return match ? [match] : merged;
+  }, [focusSavedSearchKey, remoteLatestQuery, searchQueries]);
+
   useEffect(() => {
     let active = true;
     void categoryFiltersApi.loadLatest().then((query) => {
@@ -45,9 +55,7 @@ export function CategoryFiltersScreen({ navigation, route }: Props) {
 
   const initialValues = useMemo(
     () =>
-      getInitialValuesFromSearchQueries(
-        remoteLatestQuery ? [...searchQueries, remoteLatestQuery] : searchQueries,
-        {
+      getInitialValuesFromSearchQueries(queriesForInitial, {
         category: vm.selectedCategory,
         location: vm.selectedLocation,
         minPrice: '',
@@ -63,9 +71,8 @@ export function CategoryFiltersScreen({ navigation, route }: Props) {
         mapLat: '',
         mapLng: '',
         mapAddress: '',
-      }
-      ),
-    [diagonalOptions, remoteLatestQuery, searchQueries, vm.selectedCategory, vm.selectedLocation]
+      }),
+    [diagonalOptions, queriesForInitial, vm.selectedCategory, vm.selectedLocation]
   );
 
   useEffect(() => {
@@ -81,14 +88,19 @@ export function CategoryFiltersScreen({ navigation, route }: Props) {
       diagonalOptions={diagonalOptions}
       initialValues={initialValues}
       pickedMap={route.params?.pickedMap}
-      onOpenMapPicker={(source, current) =>
+      onOpenMapPicker={(source, current) => {
+        const loc = initialValues.location?.trim() ?? '';
+        const cityLabel = loc.includes(',') ? loc.split(',')[0]!.trim() : loc.length > 0 ? loc : undefined;
         navigation.navigate(APP_ROUTER.CategoryFiltersMapPicker, {
           source,
           initialAddress: current.address,
           initialLat: current.lat === '' ? undefined : Number(current.lat),
           initialLng: current.lng === '' ? undefined : Number(current.lng),
-        })
-      }
+          cityLabel,
+          activeFiltersCount:
+            searchQueries.length > 0 ? Math.min(99, searchQueries.length) : current.lat ? 1 : undefined,
+        });
+      }}
       onMapSourceSelected={(source) => {
         trackCategoryFiltersMapSourceSelected(source);
       }}

@@ -1,6 +1,7 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
-import { render } from '@testing-library/react-native';
+
+import { renderWithRestyle } from '@/test-utils/renderWithRestyle';
 
 import fixtures from './StatusModal.fixture';
 
@@ -30,7 +31,7 @@ describe('StatusModal fixtures', () => {
 
   it('renders ConfirmEmail fixture', () => {
     const ConfirmEmail = fixtures.ConfirmEmail as React.ComponentType;
-    const { getByText } = render(<ConfirmEmail />);
+    const { getByText } = renderWithRestyle(<ConfirmEmail />);
     expect(getByText('Подтвердите свою почту!')).toBeTruthy();
     expect(getByText('Готово')).toBeTruthy();
   });

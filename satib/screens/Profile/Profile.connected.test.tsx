@@ -3,6 +3,8 @@ import React from 'react';
 import { render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { WalletProvider } from '@/core/react/contexts/WalletContext';
+import { AppRestyleProvider } from '@/theme';
 
 import { ProfileScreen } from './Profile.connected';
 
@@ -33,13 +35,21 @@ jest.mock('@react-navigation/native', () => ({
   }),
 }));
 
-jest.mock('@/components/useColorScheme', () => ({
-  useColorScheme: () => 'light',
-}));
-
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, right: 0, bottom: 8, left: 0 }),
 }));
+
+function renderProfile() {
+  return render(
+    <AppRestyleProvider forcedScheme='light'>
+      <WalletProvider>
+        <LinguiProvider>
+          <ProfileScreen />
+        </LinguiProvider>
+      </WalletProvider>
+    </AppRestyleProvider>
+  );
+}
 
 describe('Profile.connected', () => {
   beforeEach(() => {
@@ -48,11 +58,7 @@ describe('Profile.connected', () => {
   });
 
   it('passes localized profile texts', () => {
-    render(
-      <LinguiProvider>
-        <ProfileScreen />
-      </LinguiProvider>
-    );
+    renderProfile();
 
     expect(capturedProps.name).toBe('Виктор Андреев');
     expect(capturedProps.reviewsCount).toBe(75);
@@ -63,11 +69,7 @@ describe('Profile.connected', () => {
   });
 
   it('navigates to Advertisement from row action', () => {
-    render(
-      <LinguiProvider>
-        <ProfileScreen />
-      </LinguiProvider>
-    );
+    renderProfile();
 
     const myAds = capturedProps.actionRows.find((x: any) => x.id === 'my-advertisements');
     myAds.onPress();

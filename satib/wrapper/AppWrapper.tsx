@@ -14,6 +14,9 @@ import { FamousProvider } from '@/core/react/contexts/FamousContext';
 import { SearchProvider } from '@/core/react/contexts/SearchContext';
 import { WalletProvider } from '@/core/react/contexts/WalletContext';
 import { Toasts } from '@backpackapp-io/react-native-toast';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { createAppQueryClient } from '@/api/reactQuery/queryClient';
+import { authApi } from '@/api/auth/authApi';
 
 import { AppRestyleProvider } from '@/theme';
 
@@ -27,6 +30,10 @@ function AppAuthRuntime({ eventBus }: { eventBus: EventBus }): null {
 
     tokenManager.setOnUnauthorized(({ reason }) => {
       eventBus.emit('auth:unauthorized', { reason });
+    });
+
+    tokenManager.setRefreshTokensFn(async ({ refreshToken }) => {
+      return await authApi.refreshTokens({ refreshToken });
     });
 
     // Гидратация токенов в RAM из SecureStore для дальнейших запросов.
@@ -53,6 +60,7 @@ export const AppWrapper = ({
   restyleScheme?: 'light' | 'dark';
 }) => {
   const eventBus = useMemo(() => new EventBus(), []);
+  const queryClient = useMemo(() => createAppQueryClient(), []);
 
   useEffect(() => {
     void registerExpoNotificationHandler();
@@ -62,30 +70,32 @@ export const AppWrapper = ({
     <GestureHandlerRootView style={styles.gestureRoot}>
       <SafeAreaProvider>
         <AppRestyleProvider forcedScheme={restyleScheme}>
-          <AuthProvider>
-            <LanguageProvider>
-              <LinguiProvider>
-                {disableCoreProvider ? (
-                  <>
-                    {children}
-                    <Toasts extraInsets={{ bottom: 4 }} />
-                  </>
-                ) : (
-                  <AppCoreProvider eventBus={eventBus}>
-                    <AppAuthRuntime eventBus={eventBus} />
-                    <WalletProvider>
-                      <SearchProvider>
-                        <FamousProvider>
-                          {children}
-                          <Toasts extraInsets={{ bottom: 4 }} />
-                        </FamousProvider>
-                      </SearchProvider>
-                    </WalletProvider>
-                  </AppCoreProvider>
-                )}
-              </LinguiProvider>
-            </LanguageProvider>
-          </AuthProvider>
+          <QueryClientProvider client={queryClient}>
+            <AuthProvider>
+              <LanguageProvider>
+                <LinguiProvider>
+                  {disableCoreProvider ? (
+                    <>
+                      {children}
+                      <Toasts extraInsets={{ bottom: 4 }} />
+                    </>
+                  ) : (
+                    <AppCoreProvider eventBus={eventBus}>
+                      <AppAuthRuntime eventBus={eventBus} />
+                      <WalletProvider>
+                        <SearchProvider>
+                          <FamousProvider>
+                            {children}
+                            <Toasts extraInsets={{ bottom: 4 }} />
+                          </FamousProvider>
+                        </SearchProvider>
+                      </WalletProvider>
+                    </AppCoreProvider>
+                  )}
+                </LinguiProvider>
+              </LanguageProvider>
+            </AuthProvider>
+          </QueryClientProvider>
         </AppRestyleProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>

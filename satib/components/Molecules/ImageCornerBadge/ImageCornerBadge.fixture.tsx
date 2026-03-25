@@ -4,9 +4,9 @@ import React from 'react';
 import { ImageCornerBadge } from './ImageCornerBadge';
 
 export default {
-  NewGreen: () => <ImageCornerBadge label='NEW' color='#6EC684' />,
-  SaleRed: () => <ImageCornerBadge label='SALE' color='#E25555' />,
-  TopBlue: () => <ImageCornerBadge label='TOP' color='#4BAEEA' />,
-  LongLabel: () => <ImageCornerBadge label='Предзаказ' color='rgba(35, 35, 37, 0.75)' />,
-  Short: () => <ImageCornerBadge label='−30%' color='#45484B' />,
+  NewGreen: () => <ImageCornerBadge label='NEW' color='rgb(110,198,132)' />,
+  SaleRed: () => <ImageCornerBadge label='SALE' color='rgb(226,85,85)' />,
+  TopBlue: () => <ImageCornerBadge label='TOP' color='rgb(75,174,234)' />,
+  LongLabel: () => <ImageCornerBadge label='Предзаказ' color='hsla(240, 3%, 11%, 0.75)' />,
+  Short: () => <ImageCornerBadge label='−30%' color='rgb(69,72,75)' />,
 };

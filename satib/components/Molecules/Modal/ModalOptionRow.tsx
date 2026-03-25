@@ -1,7 +1,10 @@
 import React from 'react';
-import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
+import { AppImage } from '@/components/Molecules/AppImage';
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
 import type { ModalOptionItem } from './types';
@@ -13,19 +16,106 @@ type ModalOptionRowProps = {
   chevron?: boolean;
 };
 
-function renderLeading(item: ModalOptionItem) {
+type ThemedOptionStyles = ReturnType<typeof buildOptionStyles>;
+
+function buildOptionStyles(colors: AppRestyleTheme['colors']) {
+  return StyleSheet.create({
+    row: {
+      minHeight: vs(38),
+      borderRadius: ms(10),
+      backgroundColor: colors.modalRowMutedBg,
+      paddingHorizontal: s(14),
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: s(10),
+    },
+    rowDisabled: {
+      opacity: 0.55,
+    },
+    left: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: s(8),
+      flex: 1,
+    },
+    textBlock: {
+      flex: 1,
+    },
+    label: {
+      color: colors.modalBodyText,
+      fontSize: ms(14),
+    },
+    subtitle: {
+      marginTop: vs(2),
+      color: colors.modalSubtitleText,
+      fontSize: ms(12),
+    },
+    destructiveLabel: {
+      color: colors.modalDestructiveText,
+    },
+    right: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: s(8),
+    },
+    trailingText: {
+      color: colors.modalLinkText,
+      fontSize: ms(14),
+      lineHeight: ms(20),
+    },
+    chevron: {
+      color: colors.modalMutedText,
+      fontSize: ms(20),
+      top: vs(1),
+      lineHeight: ms(20),
+    },
+    leadingWrap: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: s(22),
+      height: s(22),
+    },
+    leadingImage: {
+      width: s(32),
+      height: s(32),
+      borderRadius: ms(8),
+      resizeMode: 'cover',
+    },
+    leadingAvatar: {
+      width: s(32),
+      height: s(32),
+      borderRadius: s(16),
+      resizeMode: 'cover',
+    },
+    avatarFallback: {
+      width: s(32),
+      height: s(32),
+      borderRadius: s(16),
+      backgroundColor: colors.listingDetailsBorderFaint,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    avatarFallbackText: {
+      color: colors.modalIconDefault,
+      fontSize: ms(11),
+    },
+  });
+}
+
+function renderLeading(item: ModalOptionItem, st: ThemedOptionStyles) {
   if (!item.leading || item.leading.type === 'none') return null;
-  if (item.leading.type === 'icon') return <View style={styles.leadingWrap}>{item.leading.icon}</View>;
+  if (item.leading.type === 'icon') return <View style={st.leadingWrap}>{item.leading.icon}</View>;
   if (item.leading.type === 'image') {
-    return <Image source={item.leading.image} style={styles.leadingImage} />;
+    return <AppImage source={item.leading.image} containerStyle={st.leadingImage} imageStyle={st.leadingImage} contentFit='cover' />;
   }
   if (item.leading.type === 'avatar') {
     if (item.leading.avatarImage) {
-      return <Image source={item.leading.avatarImage} style={styles.leadingAvatar} />;
+      return <AppImage source={item.leading.avatarImage} containerStyle={st.leadingAvatar} imageStyle={st.leadingAvatar} contentFit='cover' />;
     }
     return (
-      <View style={styles.avatarFallback}>
-        <Typography weight='bold' style={styles.avatarFallbackText}>
+      <View style={st.avatarFallback}>
+        <Typography weight='bold' style={st.avatarFallbackText}>
           {item.leading.avatarText ?? '?'}
         </Typography>
       </View>
@@ -35,17 +125,24 @@ function renderLeading(item: ModalOptionItem) {
 }
 
 export function ModalOptionRow({ item, onPress, testID, chevron = true }: ModalOptionRowProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = React.useMemo(() => buildOptionStyles(theme.colors), [theme.colors]);
   const trailingText = item.trailingText ?? (typeof item.trailingCount === 'number' ? String(item.trailingCount) : undefined);
 
+  let disabled = item.disabled;
+  if (trailingText && Number(trailingText) === 0) {
+    disabled = true;
+  }
+
   return (
-    <Pressable
+    <TouchableOpacity
       testID={testID}
-      disabled={item.disabled}
+      disabled={disabled}
       onPress={() => onPress(item.id)}
-      style={[styles.row, item.disabled ? styles.rowDisabled : null]}
+      style={[styles.row, disabled ? styles.rowDisabled : null]}
     >
       <View style={styles.left}>
-        {renderLeading(item)}
+        {renderLeading(item, styles)}
         <View style={styles.textBlock}>
           <Typography
             weight='medium'
@@ -55,7 +152,7 @@ export function ModalOptionRow({ item, onPress, testID, chevron = true }: ModalO
             {item.label}
           </Typography>
           {item.subtitle ? (
-            <Typography style={styles.subtitle} numberOfLines={1}>
+            <Typography weight='bold' style={styles.subtitle} numberOfLines={1}>
               {item.subtitle}
             </Typography>
           ) : null}
@@ -63,90 +160,9 @@ export function ModalOptionRow({ item, onPress, testID, chevron = true }: ModalO
       </View>
 
       <View style={styles.right}>
-        {trailingText ? <Typography style={styles.trailingText}>{trailingText}</Typography> : null}
-        {chevron ? <Typography style={styles.chevron}>›</Typography> : null}
+        {trailingText && Number(trailingText) > 0 ? <Typography weight='regular' style={styles.trailingText}>{trailingText}</Typography> : null}
+        {chevron ? <Typography weight='medium' style={styles.chevron}>›</Typography> : null}
       </View>
-    </Pressable>
+    </TouchableOpacity>
   );
 }
-
-const styles = StyleSheet.create({
-  row: {
-    minHeight: vs(38),
-    borderRadius: ms(10),
-    backgroundColor: '#ededed',
-    paddingHorizontal: s(14),
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: s(10),
-  },
-  rowDisabled: {
-    opacity: 0.55,
-  },
-  left: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: s(8),
-    flex: 1,
-  },
-  textBlock: {
-    flex: 1,
-  },
-  label: {
-    color: '#2c2d34',
-    fontSize: ms(14),
-  },
-  subtitle: {
-    marginTop: vs(2),
-    color: '#6a6d75',
-    fontSize: ms(12),
-  },
-  destructiveLabel: {
-    color: '#f04444',
-  },
-  right: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: s(8),
-  },
-  trailingText: {
-    color: '#4ea6e9',
-    fontSize: ms(14),
-  },
-  chevron: {
-    color: '#9ca3af',
-    fontSize: ms(20),
-    lineHeight: ms(20),
-  },
-  leadingWrap: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: s(22),
-    height: s(22),
-  },
-  leadingImage: {
-    width: s(32),
-    height: s(32),
-    borderRadius: ms(8),
-    resizeMode: 'cover',
-  },
-  leadingAvatar: {
-    width: s(32),
-    height: s(32),
-    borderRadius: s(16),
-    resizeMode: 'cover',
-  },
-  avatarFallback: {
-    width: s(32),
-    height: s(32),
-    borderRadius: s(16),
-    backgroundColor: 'rgba(0,0,0,0.08)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  avatarFallbackText: {
-    color: '#23252c',
-    fontSize: ms(11),
-  },
-});

@@ -1,13 +1,15 @@
 import React from 'react';
 import { View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
 import { ModalAppHeader, ModalButton } from '@/components/Molecules/Modal';
 import { ModalTextField } from '@/components/Molecules/ModalTextField';
 import { SettingsFormCheckboxRow } from '@/components/Molecules/SettingsFormCheckboxRow/SettingsFormCheckboxRow';
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
 
-import { reviewReportModalStyles as styles } from './ReviewReportModal.styles';
+import { createReviewReportModalStyles } from './ReviewReportModal.styles';
 import type { ReviewReportModalScreenProps } from './ReviewReportModal.types';
 
 export function ReviewReportModalScreen({
@@ -29,6 +31,8 @@ export function ReviewReportModalScreen({
   onSubmit,
   onCancel,
 }: ReviewReportModalScreenProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = React.useMemo(() => createReviewReportModalStyles(theme.colors), [theme.colors]);
   const canSubmit = selectedReasonIds.length > 0;
 
   return (
@@ -42,7 +46,7 @@ export function ReviewReportModalScreen({
           testIDPrefix='review-report'
         />
 
-        <Typography  weight='regular' style={styles.sectionTitle}>
+        <Typography  weight='medium' style={styles.sectionTitle}>
           {reasonsTitle}
         </Typography>
         <View style={styles.reasonsWrap}>
@@ -59,7 +63,11 @@ export function ReviewReportModalScreen({
 
         <View style={styles.commentWrap}>
           <ModalTextField
-            label={commentLabel}
+            label={
+              <Typography  weight='medium' style={styles.sectionTitle}>
+              {commentLabel}
+              </Typography>
+            }
             value={comment}
             placeholder={commentPlaceholder}
             onChangeText={onChangeComment}

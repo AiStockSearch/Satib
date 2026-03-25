@@ -2,15 +2,21 @@
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
+import { AppRestyleProvider } from '@/theme';
+
 import { AdvertisementHeader } from './AdvertisementHeader';
 
 jest.mock('expo-symbols', () => ({
   SymbolView: () => null,
 }));
 
+function renderHeader(ui: React.ReactElement) {
+  return render(<AppRestyleProvider forcedScheme='light'>{ui}</AppRestyleProvider>);
+}
+
 describe('AdvertisementHeader', () => {
   it('renders title and cart count', () => {
-    const { getByText, getByTestId } = render(
+    const { getByText, getByTestId } = renderHeader(
       <AdvertisementHeader headerTitle='Объявления' cartCount={7} onPressBack={() => undefined} />
     );
 
@@ -21,7 +27,7 @@ describe('AdvertisementHeader', () => {
 
   it('calls onPressBack', () => {
     const onPressBack = jest.fn();
-    const { getByTestId } = render(
+    const { getByTestId } = renderHeader(
       <AdvertisementHeader headerTitle='Объявления' cartCount={0} onPressBack={onPressBack} />
     );
 

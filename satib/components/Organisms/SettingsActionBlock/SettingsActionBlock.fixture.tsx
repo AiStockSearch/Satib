@@ -11,18 +11,18 @@ export default {
         { id: 'profile-edit', label: 'Редактировать профиль', onPress: () => undefined },
         { id: 'profile-password', label: 'Сменить пароль', onPress: () => undefined },
       ]}
-      backgroundColor='#fff'
-      borderColor='rgba(0,0,0,0.08)'
-      separatorColor='rgba(0,0,0,0.08)'
+      backgroundColor='white'
+      borderColor='hsla(0, 0%, 0%, 0.08)'
+      separatorColor='hsla(0, 0%, 0%, 0.08)'
     />
   ),
   Empty: () => (
     <SettingsActionBlock
       id='empty'
       rows={[]}
-      backgroundColor='#fff'
-      borderColor='rgba(0,0,0,0.08)'
-      separatorColor='rgba(0,0,0,0.08)'
+      backgroundColor='white'
+      borderColor='hsla(0, 0%, 0%, 0.08)'
+      separatorColor='hsla(0, 0%, 0%, 0.08)'
     />
   ),
 };

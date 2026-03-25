@@ -1,11 +1,13 @@
-import * as Linking from 'expo-linking';
 import * as WebBrowser from 'expo-web-browser';
-import React from 'react';
-import { Image, Platform, Pressable } from 'react-native';
+import React, { useMemo } from 'react';
+import { Platform, Pressable, StyleSheet } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 import type { ImageSourcePropType } from 'react-native';
-import { useExternalBrowserFlow } from '@/hooks/useExternalBrowserFlow';
 
-import { styles } from './AppBottomTabs/AppBottomTabs.styles';
+import { AppImage } from '@/components/Molecules/AppImage';
+import { useExternalBrowserFlow } from '@/hooks/useExternalBrowserFlow';
+import type { AppRestyleTheme } from '@/theme';
+import { ms, s } from '@/utils/scale';
 
 type Props = React.PropsWithChildren<{
   href: string;
@@ -38,6 +40,27 @@ export function ExternalLink({ href, style, children, testID }: Props) {
   );
 }
 
+function createSocialIconStyles(colors: AppRestyleTheme['colors']) {
+  return StyleSheet.create({
+    socialIconCircle: {
+      width: s(44),
+      height: s(44),
+      borderRadius: ms(16),
+      overflow: 'hidden',
+      backgroundColor: colors.legalFooterSocialIconBg,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    socialTelegramOverlay: {
+      position: 'absolute',
+      width: '56%',
+      height: '54%',
+      left: '25%',
+      top: '18%',
+      resizeMode: 'contain',
+    },
+  });
+}
 
 export const ComponentPressableSocialIcon = ({
   href,
@@ -50,15 +73,25 @@ export const ComponentPressableSocialIcon = ({
   overlayIcon?: ImageSourcePropType;
   testID: string;
 }) => {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = useMemo(() => createSocialIconStyles(theme.colors), [theme.colors]);
+
   return (
     <ExternalLink href={href} style={styles.socialIconCircle} testID={testID}>
-      <Image source={icon} style={styles.socialIconCircle} />
+      <AppImage
+        source={icon}
+        containerStyle={styles.socialIconCircle}
+        imageStyle={styles.socialIconCircle}
+        contentFit='cover'
+      />
       {overlayIcon ? (
-        <Image source={overlayIcon} style={styles.socialTelegramOverlay} />
+        <AppImage
+          source={overlayIcon}
+          containerStyle={styles.socialTelegramOverlay}
+          imageStyle={styles.socialTelegramOverlay}
+          contentFit='cover'
+        />
       ) : null}
     </ExternalLink>
   );
 };
-
-
-

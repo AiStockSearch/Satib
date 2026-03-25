@@ -45,7 +45,7 @@ export const SettingsActionRow = memo(function SettingsActionRow({
 
         <View style={styles.right}>
           {row.value ? (
-            <Typography variant='span' weight='medium' style={[styles.valueText, { color: '#000000' }]} numberOfLines={1}>
+            <Typography variant='span' weight='medium' style={[styles.valueText, { color: 'black' }]} numberOfLines={1}>
               {row.value}
             </Typography>
           ) : null}
@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
     paddingVertical: ms(6),
     paddingHorizontal: s(10),
     gap: s(4),
-    backgroundColor: '#FFFFFF',
+    backgroundColor: 'white',
     marginBottom: vs(2),
     borderRadius: ms(10),
   },
@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
     width: s(18),
     height: s(18),
     borderRadius: ms(6),
-    backgroundColor: 'rgba(0,0,0,0.06)',
+    backgroundColor: 'hsla(0, 0%, 0%, 0.06)',
   },
   center: {
     flex: 1,
@@ -119,12 +119,12 @@ const styles = StyleSheet.create({
     minWidth: s(22),
     height: s(22),
     borderRadius: ms(999),
-    backgroundColor: '#6EC684',
+    backgroundColor: 'rgb(110,198,132)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   badgeText: {
-    color: '#fff',
+    color: 'white',
     fontSize: ms(14),
     lineHeight: vs(14),
     letterSpacing: -0.6,

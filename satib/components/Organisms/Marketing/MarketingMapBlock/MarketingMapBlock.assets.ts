@@ -34,12 +34,12 @@ export const MARKETING_MAP_PIN_SVG = `<svg width="31" height="37" viewBox="0 0 3
 <feBlend mode="normal" in="SourceGraphic" in2="effect5_dropShadow_2102_37264" result="shape"/>
 </filter>
 <linearGradient id="paint0_linear_2102_37264" x1="15.1396" y1="0.589844" x2="15.1396" y2="22.5898" gradientUnits="userSpaceOnUse">
-<stop stop-color="#FBF9F9"/>
-<stop offset="1" stop-color="#E9E9E9"/>
+<stop stop-color="rgb(251,249,249)"/>
+<stop offset="1" stop-color="rgb(233,233,233)"/>
 </linearGradient>
 <linearGradient id="paint1_linear_2102_37264" x1="15.1396" y1="4.08984" x2="15.1396" y2="19.0898" gradientUnits="userSpaceOnUse">
-<stop stop-color="#7BB5FF"/>
-<stop offset="1" stop-color="#006FFF"/>
+<stop stop-color="rgb(123,181,255)"/>
+<stop offset="1" stop-color="rgb(0,111,255)"/>
 </linearGradient>
 </defs>
 </svg>

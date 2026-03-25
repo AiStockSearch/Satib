@@ -1,12 +1,13 @@
 import React, { memo, useCallback, useMemo, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTheme } from '@shopify/restyle';
 
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
-import { useColorScheme } from '@/components/useColorScheme';
 import { APP_ROUTER } from '@/constants/ROUTER';
+import type { AppRestyleTheme } from '@/theme';
 import type { NotificationToggleItemModel } from '@/screens/Notifications/components/NotificationToggleItem/NotificationToggleItem';
 
 import { NotificationsSettingsView } from './NotificationsSettings.screen';
@@ -27,7 +28,7 @@ const initialItems: NotificationToggleItemModel[] = [
 
 export const NotificationsSettingsScreen = memo(function NotificationsSettingsScreen() {
   const { i18n } = useLingui();
-  const scheme = useColorScheme();
+  const { colors } = useTheme<AppRestyleTheme>();
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
 
@@ -48,7 +49,7 @@ export const NotificationsSettingsScreen = memo(function NotificationsSettingsSc
 
   const viewProps = useMemo<NotificationsSettingsViewProps>(
     () => ({
-      screenBg: scheme === 'dark' ? 'rgba(255,255,255,0.03)' : '#F2F3F5',
+      screenBg: colors.settingsScreenCanvas,
       headerTitle: i18n._(t`Настройки уведомлений`),
       description: i18n._(t`Настройте email-уведомления, чтобы получать только то, что важно именно вам!`),
       items,
@@ -56,9 +57,8 @@ export const NotificationsSettingsScreen = memo(function NotificationsSettingsSc
       onPressBack,
       onToggle,
     }),
-    [i18n, insets.bottom, items, onPressBack, onToggle, scheme]
+    [colors.settingsScreenCanvas, i18n, insets.bottom, items, onPressBack, onToggle]
   );
 
   return <NotificationsSettingsView {...viewProps} />;
 });
-

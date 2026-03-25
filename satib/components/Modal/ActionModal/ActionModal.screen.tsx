@@ -1,11 +1,13 @@
 import React from 'react';
 import { View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
 import { ModalButton } from '@/components/Molecules/Modal';
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
 
-import { actionModalStyles as styles } from './ActionModal.styles';
+import { createActionModalStyles } from './ActionModal.styles';
 import type { ActionModalScreenProps } from './ActionModal.types';
 
 export function ActionModalScreen({
@@ -18,6 +20,9 @@ export function ActionModalScreen({
   onSecondaryPress,
   testIDPrefix,
 }: ActionModalScreenProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = React.useMemo(() => createActionModalStyles(theme.colors), [theme.colors]);
+
   return (
     <ModalWrapper visible={visible} bottomSheet onClose={onSecondaryPress} backgroundColor='transparent'>
       <View style={styles.card}>

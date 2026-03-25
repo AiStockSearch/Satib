@@ -34,7 +34,7 @@ export const ReviewItemCard = memo(function ReviewItemCard({
         </View>
 
         <Pressable accessibilityRole='button' style={styles.moreBtn} onPress={() => onPressMore(item.id)} testID={`review-more-${item.id}`}>
-          <SymbolView name={'ellipsis' as any} size={16} tintColor='rgba(0,0,0,0.45)' />
+          <SymbolView name={'ellipsis' as any} size={16} tintColor='hsla(0, 0%, 0%, 0.45)' />
         </Pressable>
       </View>
 
@@ -44,7 +44,7 @@ export const ReviewItemCard = memo(function ReviewItemCard({
             key={`${item.id}-star-${idx}`}
             name={'star.fill' as any}
             size={12}
-            tintColor={idx < item.rating ? '#F3BC37' : 'rgba(0,0,0,0.12)'}
+            tintColor={idx < item.rating ? 'rgb(243,188,55)' : 'hsla(0, 0%, 0%, 0.12)'}
           />
         ))}
       </View>
@@ -84,7 +84,7 @@ export const ReviewItemCard = memo(function ReviewItemCard({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#fff',
+    backgroundColor: 'white',
     borderRadius: 12,
     paddingHorizontal: s(12),
     paddingTop: vs(10),
@@ -96,11 +96,11 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
   },
   author: {
-    color: '#242424',
+    color: 'rgb(36,36,36)',
   },
   date: {
     marginTop: vs(2),
-    color: 'rgba(0,0,0,0.45)',
+    color: 'hsla(0, 0%, 0%, 0.45)',
   },
   moreBtn: {
     width: 28,
@@ -115,28 +115,28 @@ const styles = StyleSheet.create({
   },
   product: {
     marginTop: vs(6),
-    color: 'rgba(0,0,0,0.45)',
+    color: 'hsla(0, 0%, 0%, 0.45)',
   },
   body: {
     marginTop: vs(6),
-    color: '#303030',
+    color: 'rgb(48,48,48)',
     lineHeight: 18,
   },
   replyBtn: {
     marginTop: vs(8),
     alignSelf: 'flex-start',
     borderRadius: 6,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: 'rgb(243,244,246)',
     paddingHorizontal: s(8),
     paddingVertical: vs(4),
   },
   replyBtnText: {
-    color: 'rgba(0,0,0,0.65)',
+    color: 'hsla(0, 0%, 0%, 0.65)',
   },
   replyCard: {
     marginTop: vs(10),
     borderRadius: 10,
-    backgroundColor: '#F7F7F8',
+    backgroundColor: 'rgb(247,247,248)',
     paddingHorizontal: s(10),
     paddingVertical: vs(8),
   },

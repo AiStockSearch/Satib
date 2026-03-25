@@ -31,5 +31,7 @@ export const APP_ROUTER = {
 } as const satisfies Record<keyof AppStackParamList, keyof AppStackParamList>;
 
 export const AUTH_ROUTER = {
-  SignIn: 'SignIn',
+  SignInSmsStart: 'SignInSmsStart',
+  SignInSmsConfirm: 'SignInSmsConfirm',
+  SignInPassword: 'SignInPassword',
 } as const satisfies Record<keyof AuthStackParamList, keyof AuthStackParamList>;

@@ -8,7 +8,7 @@ import { SettingsFlatListScreen } from './SettingsFlatListScreen';
 const appHeaderCalls: unknown[] = [];
 const settingsDescriptionCalls: unknown[] = [];
 
-jest.mock('@/components/AppHeader', () => ({
+jest.mock('@/wrapper/AppHeader', () => ({
   AppHeader: (props: unknown) => {
     const { Text: MockText } = require('react-native');
     appHeaderCalls.push(props);

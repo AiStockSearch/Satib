@@ -37,16 +37,16 @@ describe('categoryFiltersViewUtils', () => {
       ratingTo: '10',
       exchangeEnabled: false,
       mapSource: 'yandex',
-      mapLat: '41.31',
-      mapLng: '69.24',
+      mapLat: '55.7558',
+      mapLng: '37.6173',
       mapAddress: '',
     });
 
     expect(payload.diagonal).toEqual(['21.5"']);
     expect(payload.price).toEqual({ min: 100, max: null });
     expect(payload.mapPoint).toEqual({
-      lat: 41.31,
-      lng: 69.24,
+      lat: 55.7558,
+      lng: 37.6173,
       address: 'Ташкент',
     });
   });

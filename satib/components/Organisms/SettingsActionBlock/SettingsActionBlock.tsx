@@ -14,8 +14,8 @@ export const SettingsActionBlock = memo(function SettingsActionBlock({
   separatorColor,
 }: SettingsActionBlockProps) {
   const scheme = useColorScheme();
-  const iconColor = scheme === 'dark' ? 'rgba(255,255,255,0.82)' : 'rgba(0,0,0,0.75)';
-  const chevronColor = scheme === 'dark' ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.35)';
+  const iconColor = scheme === 'dark' ? 'hsla(0, 0%, 100%, 0.82)' : 'hsla(0, 0%, 0%, 0.75)';
+  const chevronColor = scheme === 'dark' ? 'hsla(0, 0%, 100%, 0.6)' : 'hsla(0, 0%, 0%, 0.35)';
 
   const renderRow = useCallback(
     (row: SettingsActionRowModel, index: number) => {

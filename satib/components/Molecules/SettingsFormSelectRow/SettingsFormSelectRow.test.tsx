@@ -2,15 +2,21 @@
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
+import { AppRestyleProvider } from '@/theme';
+
 import { SettingsFormSelectRow } from './SettingsFormSelectRow';
 
 jest.mock('expo-symbols', () => ({
   SymbolView: () => null,
 }));
 
+function renderRow(ui: React.ReactElement) {
+  return render(<AppRestyleProvider forcedScheme='light'>{ui}</AppRestyleProvider>);
+}
+
 describe('SettingsFormSelectRow', () => {
   it('renders label and value', () => {
-    const { getByText } = render(
+    const { getByText } = renderRow(
       <SettingsFormSelectRow label='Страна' value='Казахстан' onPress={() => undefined} />
     );
 
@@ -33,7 +39,7 @@ describe('SettingsFormSelectRow', () => {
 
   it('calls onPress and has button role', () => {
     const onPress = jest.fn();
-    const { getByTestId } = render(
+    const { getByTestId } = renderRow(
       <SettingsFormSelectRow
         label='Страна'
         value='Казахстан'

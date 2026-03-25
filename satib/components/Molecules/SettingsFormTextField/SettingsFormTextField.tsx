@@ -1,7 +1,9 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
 import type { SettingsFormTextFieldProps } from './SettingsFormTextField.types';
@@ -13,15 +15,49 @@ export const SettingsFormTextField = memo(function SettingsFormTextField({
   onChangeText,
   editable = true,
   testID,
-  inputBackgroundColor = '#FFFFFF',
-  inputTextColor = '#232325',
-  placeholderTextColor = 'rgba(0,0,0,0.35)',
+  inputBackgroundColor,
+  inputTextColor,
+  placeholderTextColor,
   autoCapitalize = 'none',
   labelMarginBottom = 0,
 }: SettingsFormTextFieldProps) {
+  const { colors } = useTheme<AppRestyleTheme>();
+
+  const bg = inputBackgroundColor ?? colors.settingsCardSurface;
+  const txt = inputTextColor ?? colors.foregroundRegular;
+  const placeholderResolved = placeholderTextColor ?? colors.modalTextFieldPlaceholder;
+
+  const labelThemed = useMemo(
+    () =>
+      StyleSheet.create({
+        label: {
+          color: colors.settingsFormCheckboxLabel,
+          marginBottom: labelMarginBottom,
+        },
+      }),
+    [colors.settingsFormCheckboxLabel, labelMarginBottom]
+  );
+
+  const inputThemed = useMemo(
+    () =>
+      StyleSheet.create({
+        input: {
+          height: vs(50),
+          borderRadius: ms(10),
+          paddingHorizontal: s(14),
+          fontSize: 16,
+          paddingVertical: 0,
+          backgroundColor: bg,
+          color: txt,
+          opacity: editable ? 1 : 0.9,
+        },
+      }),
+    [bg, txt, editable]
+  );
+
   return (
     <View style={styles.field}>
-      <Typography variant='caption' weight='light' style={[styles.label]}>
+      <Typography variant='caption' weight='light' style={labelThemed.label}>
         {label}
       </Typography>
 
@@ -30,18 +66,11 @@ export const SettingsFormTextField = memo(function SettingsFormTextField({
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
-        placeholderTextColor={placeholderTextColor}
+        placeholderTextColor={placeholderResolved}
         editable={editable}
         autoCorrect={false}
         autoCapitalize={autoCapitalize}
-        style={[
-          styles.input,
-          {
-            backgroundColor: inputBackgroundColor,
-            color: inputTextColor,
-            opacity: editable ? 1 : 0.9,
-          },
-        ]}
+        style={inputThemed.input}
       />
     </View>
   );
@@ -51,15 +80,4 @@ const styles = StyleSheet.create({
   field: {
     gap: vs(8),
   },
-  label: {
-    color: 'rgba(0,0,0,0.45)',
-  },
-  input: {
-    height: vs(50),
-    borderRadius: ms(10),
-    paddingHorizontal: s(14),
-    fontSize: 16,
-    paddingVertical: 0,
-  },
 });
-

@@ -1,8 +1,12 @@
 import React from 'react';
 import { View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
+
 import { ModalAppHeader, ModalOptionRow, ModalState } from '@/components/Molecules/Modal';
+import type { AppRestyleTheme } from '@/theme';
 import { ModalWrapper } from '@/wrapper/Modal';
-import { sortingModalStyles as styles } from './SortingModal.styles';
+
+import { createSortingModalStyles } from './SortingModal.styles';
 import type { SortingModalScreenProps } from './SortingModal.types';
 
 export function SortingModalScreen({
@@ -20,6 +24,9 @@ export function SortingModalScreen({
   onClose,
   onSelect,
 }: SortingModalScreenProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = React.useMemo(() => createSortingModalStyles(theme.colors), [theme.colors]);
+
   const stateKind = isLoading ? 'loading' : errorText ? 'error' : options.length === 0 ? 'empty' : null;
 
   return (

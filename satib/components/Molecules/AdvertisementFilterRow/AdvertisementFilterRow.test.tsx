@@ -2,15 +2,21 @@
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
+import { AppRestyleProvider } from '@/theme';
+
 import { AdvertisementFilterRow } from './AdvertisementFilterRow';
 
 jest.mock('expo-symbols', () => ({
   SymbolView: () => null,
 }));
 
+function renderRow(ui: React.ReactElement) {
+  return render(<AppRestyleProvider forcedScheme='light'>{ui}</AppRestyleProvider>);
+}
+
 describe('AdvertisementFilterRow', () => {
   it('renders filter label', () => {
-    const { getByText, getByTestId } = render(
+    const { getByText, getByTestId } = renderRow(
       <AdvertisementFilterRow
         filterLabel='Активные'
         onPressFilter={() => undefined}
@@ -25,7 +31,7 @@ describe('AdvertisementFilterRow', () => {
   it('calls actions on button presses', () => {
     const onPressFilter = jest.fn();
     const onPressSearch = jest.fn();
-    const { getByTestId } = render(
+    const { getByTestId } = renderRow(
       <AdvertisementFilterRow
         filterLabel='Все'
         onPressFilter={onPressFilter}

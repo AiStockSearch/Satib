@@ -1,12 +1,14 @@
 import React from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
 import { ModalAppHeader, ModalState } from '@/components/Molecules/Modal';
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
 import { getModalIcon } from '../assets';
 
-import { activePromotionsModalStyles as styles } from './ActivePromotionsModal.styles';
+import { createActivePromotionsModalStyles } from './ActivePromotionsModal.styles';
 import type { ActivePromotionsModalScreenProps } from './ActivePromotionsModal.types';
 
 export function ActivePromotionsModalScreen({
@@ -24,6 +26,9 @@ export function ActivePromotionsModalScreen({
   onRetry,
   onSelectItem,
 }: ActivePromotionsModalScreenProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = React.useMemo(() => createActivePromotionsModalStyles(theme.colors), [theme.colors]);
+
   const stateKind = isLoading ? 'loading' : errorText ? 'error' : items.length === 0 ? 'empty' : null;
 
   return (

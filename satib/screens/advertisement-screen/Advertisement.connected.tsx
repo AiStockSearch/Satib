@@ -6,7 +6,7 @@ import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
 import type { SortSelectOption } from '@/components/Molecules/SortSelectWithSearch';
-import { useColorScheme } from '@/components/useColorScheme';
+import { useTheme } from '@shopify/restyle';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
 import type { AppStackParamList } from '@/navigation/types';
 
@@ -15,6 +15,7 @@ import type { AdvertisementItemModel, AdvertisementSortKey, AdvertisementViewPro
 import { useAdvertisementSearchModal } from './hooks/useAdvertisementSearchModal';
 import { useAdvertisementListPagination } from './hooks/useAdvertisementListPagination';
 import { useAdvertisementActions } from './hooks/useAdvertisementActions';
+import type { AppRestyleTheme } from '@/theme';
 
 const TOTAL_ITEMS = 45;
 const SORTING_OPTION_TO_KEY: Record<string, AdvertisementSortKey> = {
@@ -28,11 +29,11 @@ const DEFAULT_SORT_KEY: AdvertisementSortKey = 'new';
 
 function AdvertisementScreenInner(): ReactElement {
   const { i18n } = useLingui();
-  const scheme = useColorScheme();
+  const { colors } = useTheme<AppRestyleTheme>();
   const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
   const { visible: searchModalVisible, show: showSearchModal, hide: hideSearchModal } = useModalVisible();
 
-  const screenBg = scheme === 'dark' ? 'rgba(255,255,255,0.03)' : '#F2F3F5';
+  const screenBg = colors.advertisementScreenCanvas;
   const headerTitle = i18n._(t`Мои объявления`);
   const [selectedSortKey, setSelectedSortKey] = useState<AdvertisementSortKey>(DEFAULT_SORT_KEY);
   const selectedSortLabel = useMemo(() => {

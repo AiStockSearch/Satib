@@ -3,7 +3,9 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RouteProp } from '@react-navigation/native';
 
-import { useColorScheme } from '@/components/useColorScheme';
+import { useTheme } from '@shopify/restyle';
+
+import type { AppRestyleTheme } from '@/theme';
 import { ActionModal } from '@/components/Modal/ActionModal';
 import { SearchableListModal } from '@/components/Modal/SearchableListModal';
 import { StatusModal } from '@/components/Modal/StatusModal';
@@ -40,7 +42,7 @@ const messagesMock: ChatDialogMessageModel[] = [
 export const ChatDialogScreen = memo(function ChatDialogScreen() {
   const navigation = useNavigation<AppNavigation>();
   const route = useRoute<ChatDialogRoute>();
-  const scheme = useColorScheme();
+  const theme = useTheme<AppRestyleTheme>();
   const { visible: menuVisible, show: showMenu, hide: hideMenu } = useModalVisible();
   const { visible: blockConfirmVisible, show: showBlockConfirm, hide: hideBlockConfirm } = useModalVisible();
   const { visible: blockedVisible, show: showBlockedSuccess, hide: hideBlockedSuccess } = useModalVisible();
@@ -72,13 +74,13 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
 
   const viewProps = useMemo<ChatDialogViewProps>(
     () => ({
-      screenBg: scheme === 'dark' ? 'rgba(255,255,255,0.03)' : '#DCEAF5',
+      screenBg: theme.colors.chatDialogScreenCanvas,
       title: route.params?.title ?? 'Чат',
       messages: messagesMock,
       onPressBack,
       onPressMenu,
     }),
-    [onPressBack, onPressMenu, route.params?.title, scheme]
+    [onPressBack, onPressMenu, route.params?.title, theme.colors.chatDialogScreenCanvas]
   );
 
   return (

@@ -46,7 +46,7 @@ export const PaymentsView = memo(function PaymentsView({
         </View>
 
         <Pressable onPress={onPressSearch} style={styles.searchButton} testID='payments-search' accessibilityRole='button'>
-          <SymbolView name='magnifyingglass' size={18} tintColor='rgba(0,0,0,0.5)' />
+          <SymbolView name='magnifyingglass' size={18} tintColor='hsla(0, 0%, 0%, 0.5)' />
         </Pressable>
       </View>
 
@@ -69,8 +69,8 @@ const styles = StyleSheet.create({
     flex: 1,
     borderWidth: 1,
     minHeight: vs(38),
-    backgroundColor: '#fff',
-    borderColor: 'rgba(0,0,0,0.08)',
+    backgroundColor: 'white',
+    borderColor: 'hsla(0, 0%, 0%, 0.08)',
     borderRadius: s(12),
     position: 'relative',
   },
@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
     width: vs(35),
     height: vs(35),
     borderRadius: 10,
-    backgroundColor: '#fff',
+    backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
   },

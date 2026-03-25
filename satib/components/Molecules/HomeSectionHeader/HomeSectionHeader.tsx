@@ -10,7 +10,7 @@ export type HomeSectionHeaderProps = {
 
 export const HomeSectionHeader = memo(function HomeSectionHeader({ title }: HomeSectionHeaderProps) {
   return (
-    <View style={styles.wrap} testID='home-section-header' lightColor='#fff' darkColor='rgba(255,255,255,0.06)'>
+    <View style={styles.wrap} testID='home-section-header' lightColor='white' darkColor='hsla(0, 0%, 100%, 0.06)'>
       <Typography variant='t' weight='semibold'>
         {title}
       </Typography>

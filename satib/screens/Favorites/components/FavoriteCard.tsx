@@ -1,6 +1,7 @@
 import React, { memo } from 'react';
-import { Image, Pressable, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 import { SymbolView } from 'expo-symbols';
+import { AppImage } from '@/components/Molecules/AppImage';
 
 import { Typography } from '@/components/Typography';
 import { View } from '@/components/Themed';
@@ -19,12 +20,12 @@ export const FavoriteCard = memo(function FavoriteCard({
 }) {
   const scheme = useColorScheme();
   const text = Colors[scheme].text;
-  const secondary = scheme === 'dark' ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.45)';
+  const secondary = scheme === 'dark' ? 'hsla(0, 0%, 100%, 0.55)' : 'hsla(0, 0%, 0%, 0.45)';
 
   return (
     <View style={styles.card} testID={`favorite-card-${item.id}`}>
       <View style={styles.imageWrap}>
-        <Image source={{ uri: item.imageUri }} style={styles.image} resizeMode='cover' />
+        <AppImage source={{ uri: item.imageUri }} containerStyle={styles.image} imageStyle={styles.image} contentFit='cover' />
       </View>
 
       <View style={styles.meta}>
@@ -46,7 +47,7 @@ export const FavoriteCard = memo(function FavoriteCard({
                   web: item.isLiked ? 'favorite' : 'favorite_border',
                 }}
                 size={s(16)}
-                tintColor={item.isLiked ? '#FF3B30' : secondary}
+                tintColor={item.isLiked ? 'rgb(255,59,48)' : secondary}
                 style={{ opacity: pressed ? 0.65 : 1 }}
               />
             )}
@@ -80,7 +81,7 @@ const styles = StyleSheet.create({
     borderRadius: CARD_RADIUS,
     overflow: 'hidden',
     aspectRatio: 1,
-    backgroundColor: 'rgba(0,0,0,0.06)',
+    backgroundColor: 'hsla(0, 0%, 0%, 0.06)',
   },
   image: {
     width: '100%',

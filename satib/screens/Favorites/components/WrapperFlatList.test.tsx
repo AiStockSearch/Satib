@@ -60,6 +60,7 @@ describe('WrapperFlatList', () => {
         onToggleLike={() => undefined}
         onRemoveSavedSearch={() => undefined}
         onClearSavedSearches={() => undefined}
+        onPressSavedSearch={() => undefined}
         footerSpace={{ height: 10 }}
       />
     );
@@ -74,6 +75,7 @@ describe('WrapperFlatList', () => {
         onToggleLike={() => undefined}
         onRemoveSavedSearch={() => undefined}
         onClearSavedSearches={onClearSavedSearches}
+        onPressSavedSearch={() => undefined}
         footerSpace={{ height: 10 }}
       />
     );

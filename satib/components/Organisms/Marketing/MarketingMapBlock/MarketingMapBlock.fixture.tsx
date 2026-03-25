@@ -4,14 +4,17 @@ import React from 'react';
 import { MarketingMapBlock } from './MarketingMapBlock';
 
 export default {
-  Default: () => <MarketingMapBlock caption="Ташкент • Узбекистан" />,
-  ShortCaption: () => <MarketingMapBlock caption="Ташкент" />,
+  Default: () => <MarketingMapBlock caption="Москва • Россия" />,
+  CustomBubble: () => (
+    <MarketingMapBlock caption="Москва • Россия" markerLabel="от 1 200 000 ₽" />
+  ),
+  ShortCaption: () => <MarketingMapBlock caption="Москва" />,
   EmptyCaption: () => <MarketingMapBlock caption="" />,
   LongText: () => (
     <MarketingMapBlock caption="Очень длинная подпись локации, чтобы проверить переносы и стабильность в ограниченной ширине" />
   ),
   LongTextMultiline: () => (
-    <MarketingMapBlock caption="Ташкент, Узбекистан • Центральный офис • Проспект Мустакиллик, д. 00 — строка для проверки переносов под картой" />
+    <MarketingMapBlock caption="Москва, Россия • Центральный офис • Пример длинной подписи под картой" />
   ),
 };
 

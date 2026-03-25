@@ -14,16 +14,17 @@ export type AppHeaderLeftBackProps = {
   chevronTint: string;
   elevateOnListing: boolean;
 };
-const svg=`
-<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M11.3174 14.9405L6.42738 10.0505C5.84988 9.47305 5.84988 8.52805 6.42738 7.95055L11.3174 3.06055" stroke="#4CB1F3" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-`
+export function buildBackChevronXml(strokeColor: string) {
+  return `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.3174 14.9405L6.42738 10.0505C5.84988 9.47305 5.84988 8.52805 6.42738 7.95055L11.3174 3.06055" stroke="${strokeColor}" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+}
 
 export const AppHeaderLeftBack = memo(function AppHeaderLeftBack({
   canGoBack,
   onPressBack,
   backAccessibilityLabel,
+  chevronTint,
   elevateOnListing,
 }: AppHeaderLeftBackProps) {
   return (
@@ -40,7 +41,7 @@ export const AppHeaderLeftBack = memo(function AppHeaderLeftBack({
             // !useListingBackStyle ? styles.listingBackElevated : null,
           ]}
         >
-            <SvgXml xml={svg} />
+            <SvgXml xml={buildBackChevronXml(chevronTint)} />
         </Pressable>
       ) : (
         <View style={styles.leftPlaceholder} />

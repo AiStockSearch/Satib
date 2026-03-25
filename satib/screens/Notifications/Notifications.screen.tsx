@@ -1,13 +1,38 @@
-import React, { memo, useCallback } from 'react';
+import React, { memo, useCallback, useMemo } from 'react';
 import { SectionList, StyleSheet, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
 import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { s, vs } from '@/utils/scale';
 
 import { NotificationFeedItem } from './components/NotificationFeedItem/NotificationFeedItem';
 import type { NotificationsItemModel, NotificationsSectionModel, NotificationsViewProps } from './Notifications.types';
+
+function createNotificationsScreenStyles(colors: AppRestyleTheme['colors']) {
+  return StyleSheet.create({
+    screen: {
+      flex: 1,
+    },
+    content: {
+      paddingHorizontal: s(16),
+      paddingTop: vs(10),
+    },
+    sectionTitle: {
+      color: colors.notificationSectionLabel,
+      fontSize: s(14),
+      lineHeight: vs(14),
+    },
+    itemGap: {
+      height: vs(7),
+    },
+    sectionGap: {
+      height: vs(10),
+    },
+  });
+}
 
 export const NotificationsView = memo(function NotificationsView({
   screenBg,
@@ -17,6 +42,9 @@ export const NotificationsView = memo(function NotificationsView({
   bottomInset,
   onPressNotification,
 }: NotificationsViewProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = useMemo(() => createNotificationsScreenStyles(theme.colors), [theme.colors]);
+
   const renderItem = useCallback(
     ({ item }: { item: NotificationsItemModel }) => <NotificationFeedItem item={item} onPress={onPressNotification} />,
     [onPressNotification]
@@ -43,25 +71,3 @@ export const NotificationsView = memo(function NotificationsView({
     </View>
   );
 });
-
-const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-  },
-  content: {
-    paddingHorizontal: s(16),
-    paddingTop: vs(10),
-  },
-  sectionTitle: {
-    color: '#969DA3',
-    fontSize: s(14),
-    lineHeight: vs(14),
-  },
-  itemGap: {
-    height: vs(7),
-  },
-  sectionGap: {
-    height: vs(10),
-  },
-});
-

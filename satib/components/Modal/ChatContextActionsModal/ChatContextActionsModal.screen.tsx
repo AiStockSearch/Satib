@@ -1,52 +1,16 @@
 import React from 'react';
-import { Image, View } from 'react-native';
+import { View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
+import { AppImage } from '@/components/Molecules/AppImage';
 import { ModalAppHeader, ModalOptionRow, ModalState } from '@/components/Molecules/Modal';
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
 import { getModalIcon } from '../assets';
 
-import { chatContextActionsModalStyles as styles } from './ChatContextActionsModal.styles';
+import { createChatContextActionsModalStyles } from './ChatContextActionsModal.styles';
 import type { ChatContextActionItem, ChatContextActionsModalScreenProps } from './ChatContextActionsModal.types';
-
-function buildLeading(item: ChatContextActionItem) {
-  if (item.leading) return <>{item.leading}</>;
-
-  if (item.leadingType === 'avatar') {
-    if (item.leadingImageSource &&
-      typeof item.leadingImageSource === 'object' &&
-      'uri' in item.leadingImageSource) {
-      return (
-        <View style={styles.avatarWrap}>
-          <Image source={item.leadingImageSource} style={styles.listingImage} />
-        </View>
-      );
-    }
-    return (
-      <View style={styles.avatarWrap}>
-        <Typography weight='bold' style={styles.avatarText}>
-          {item.leadingAvatarText ?? '?'}
-        </Typography>
-      </View>
-    );
-  }
-
-  if (item.leadingType === 'listing') {
-    return (
-      <View style={styles.listingThumb}>
-        {item.leadingImageSource ? <Image source={item.leadingImageSource} style={styles.listingImage} /> : null}
-      </View>
-    );
-  }
-
-  if (!item.iconName) return null;
-  const Icon = getModalIcon(item.iconName);
-  return (
-    <View style={styles.leadingFallback}>
-      <Icon size={20} color={item.iconTintColor ?? '#23252C'} />
-    </View>
-  );
-}
 
 export function ChatContextActionsModalScreen({
   visible,
@@ -62,6 +26,66 @@ export function ChatContextActionsModalScreen({
   onClose,
   onSelect,
 }: ChatContextActionsModalScreenProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = React.useMemo(() => createChatContextActionsModalStyles(theme.colors), [theme.colors]);
+  const defaultIconColor = theme.colors.modalIconDefault;
+
+  const buildLeading = React.useCallback(
+    (item: ChatContextActionItem) => {
+      if (item.leading) return <>{item.leading}</>;
+
+      if (item.leadingType === 'avatar') {
+        if (
+          item.leadingImageSource &&
+          typeof item.leadingImageSource === 'object' &&
+          'uri' in item.leadingImageSource
+        ) {
+          return (
+            <View style={styles.avatarWrap}>
+              <AppImage
+                source={item.leadingImageSource}
+                containerStyle={styles.listingImage}
+                imageStyle={styles.listingImage}
+                contentFit='cover'
+              />
+            </View>
+          );
+        }
+        return (
+          <View style={styles.avatarWrap}>
+            <Typography weight='bold' style={styles.avatarText}>
+              {item.leadingAvatarText ?? '?'}
+            </Typography>
+          </View>
+        );
+      }
+
+      if (item.leadingType === 'listing') {
+        return (
+          <View style={styles.listingThumb}>
+            {item.leadingImageSource ? (
+              <AppImage
+                source={item.leadingImageSource}
+                containerStyle={styles.listingImage}
+                imageStyle={styles.listingImage}
+                contentFit='cover'
+              />
+            ) : null}
+          </View>
+        );
+      }
+
+      if (!item.iconName) return null;
+      const Icon = getModalIcon(item.iconName);
+      return (
+        <View style={styles.leadingFallback}>
+          <Icon size={20} color={item.iconTintColor ?? defaultIconColor} />
+        </View>
+      );
+    },
+    [defaultIconColor, styles],
+  );
+
   const stateKind = isLoading ? 'loading' : errorText ? 'error' : items.length === 0 ? 'empty' : null;
 
   return (

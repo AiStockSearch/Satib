@@ -64,7 +64,7 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
   const [reviewReportComment, setReviewReportComment] = React.useState('');
   const [reviewReplyText, setReviewReplyText] = React.useState('');
 
-  const screenBg = scheme === 'dark' ? 'rgba(255,255,255,0.03)' : '#F2F3F5';
+  const screenBg = scheme === 'dark' ? 'hsla(0, 0%, 100%, 0.03)' : 'rgb(242,243,245)';
   const reviewMode = route.params?.mode ?? 'my';
   const isSellerMode = reviewMode === 'seller';
   const sellerName = route.params?.sellerName ?? i18n._(t`Продавец`);

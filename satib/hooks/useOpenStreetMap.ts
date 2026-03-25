@@ -1,6 +1,8 @@
 import { useCallback } from 'react';
 
 import { useExternalBrowserFlow } from '@/hooks/useExternalBrowserFlow';
+import type { ListingExternalMapInput } from '@/utils/getListingExternalMapUrl';
+import { getListingExternalMapUrl } from '@/utils/getListingExternalMapUrl';
 
 type OpenStreetMapCoordinates = {
   latitude: number;
@@ -27,6 +29,14 @@ export function useOpenStreetMap() {
     [openExternalUrls]
   );
 
+  /** Яндекс.Карты (https) при наличии EXPO_PUBLIC_YANDEX_MAPKIT_API_KEY, иначе Google Maps. */
+  const openListingInExternalMaps = useCallback(
+    async (input: ListingExternalMapInput) => {
+      await openExternalUrls([getListingExternalMapUrl(input)]);
+    },
+    [openExternalUrls]
+  );
+
   const resolveAddressByCoordinates = useCallback(
     async ({ latitude, longitude }: OpenStreetMapCoordinates): Promise<string | null> => {
       const lat = Number.isFinite(latitude) ? latitude : 0;
@@ -49,6 +59,7 @@ export function useOpenStreetMap() {
 
   return {
     openMapByCoordinates,
+    openListingInExternalMaps,
     resolveAddressByCoordinates,
   };
 }

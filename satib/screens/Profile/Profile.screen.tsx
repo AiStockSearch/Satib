@@ -1,5 +1,5 @@
 import React, { memo } from 'react';
-import { Image, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { SettingsActionBlock } from '@/components/Organisms/SettingsActionBlock';
 import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
@@ -64,51 +64,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: s(12),
     minHeight: vs(76),
-  },
-  avatarWrap: {
-    width: s(62),
-    height: s(62),
-    borderRadius: s(31),
-    overflow: 'hidden',
-    position: 'relative',
-    backgroundColor: 'rgba(0,0,0,0.08)',
-  },
-  avatar: {
-    width: '100%',
-    height: '100%',
-  },
-  avatarCameraBadge: {
-    position: 'absolute',
-    right: 0,
-    bottom: 0,
-    width: s(18),
-    height: s(18),
-    borderRadius: s(9),
-    backgroundColor: '#5CAEF6',
-    borderWidth: 2,
-    borderColor: '#F2F3F5',
-  },
-  heroMeta: {
-    flex: 1,
-  },
-  nameText: {
-    color: '#1f1f1f',
-    fontSize: 16,
-  },
-  ratingRow: {
-    marginTop: vs(2),
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: s(4),
-  },
-  starText: {
-    color: '#F3BC37',
-  },
-  ratingText: {
-    color: '#2A2A2A',
-  },
-  reviewsText: {
-    color: 'rgba(0,0,0,0.45)',
   },
   blockGap: {
     height: vs(14),

@@ -18,10 +18,10 @@ export const DEFAULT_BRIEF_HINT_TOAST_OPTIONS: ToastOptions = {
   disableShadow: false,
   styles: {
     pressable: {
-      backgroundColor: '#FFFFFF',
+      backgroundColor: 'white',
       borderRadius: ms(8),
       borderWidth: StyleSheet.hairlineWidth,
-      borderColor: 'rgba(0,0,0,0.08)',
+      borderColor: 'hsla(0, 0%, 0%, 0.08)',
     },
     view: {
       paddingVertical: vs(2),
@@ -31,7 +31,7 @@ export const DEFAULT_BRIEF_HINT_TOAST_OPTIONS: ToastOptions = {
     text: {
       fontSize: ms(10),
       lineHeight: vs(12),
-      color: '#1A1A1A',
+      color: 'rgb(26,26,26)',
       padding: 0,
       textAlign: 'center',
       flex: 0,

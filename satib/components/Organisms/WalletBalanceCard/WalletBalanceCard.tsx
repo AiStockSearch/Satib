@@ -1,7 +1,9 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
 type WalletBalanceCardProps = {
@@ -10,11 +12,58 @@ type WalletBalanceCardProps = {
   bonusPillLabel: string;
 };
 
+function createWalletBalanceCardStyles(colors: AppRestyleTheme['colors']) {
+  return StyleSheet.create({
+    balanceCard: {
+      borderRadius: ms(10),
+      minHeight: vs(128),
+      gap: vs(4),
+      paddingHorizontal: s(20),
+      paddingVertical: vs(18),
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: colors.walletBalanceCardBg,
+    },
+    balanceLabel: {
+      color: colors.walletBalanceLabelOnCard,
+      fontSize: s(14),
+      lineHeight: vs(14),
+    },
+    balanceValue: {
+      color: colors.walletBalanceValueOnCard,
+      fontSize: ms(20),
+      lineHeight: vs(20),
+    },
+    bonusPill: {
+      borderRadius: ms(999),
+      backgroundColor: colors.walletBonusPillBg,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: s(4),
+      marginTop: vs(4),
+      paddingHorizontal: s(8),
+      paddingVertical: vs(4),
+    },
+    bonusPillText: {
+      color: colors.walletBonusPillText,
+      fontSize: s(12),
+      lineHeight: vs(12),
+    },
+    giftEmoji: {
+      fontSize: ms(14),
+      lineHeight: ms(16),
+    },
+  });
+}
+
 export const WalletBalanceCard = memo(function WalletBalanceCard({
   balanceLabel,
   balanceValue,
   bonusPillLabel,
 }: WalletBalanceCardProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = useMemo(() => createWalletBalanceCardStyles(theme.colors), [theme.colors]);
+
   return (
     <View style={styles.balanceCard}>
       <Typography weight='regular' style={styles.balanceLabel}>
@@ -33,46 +82,3 @@ export const WalletBalanceCard = memo(function WalletBalanceCard({
     </View>
   );
 });
-
-const styles = StyleSheet.create({
-  balanceCard: {
-    borderRadius: ms(10),
-    minHeight: vs(128),
-    gap: vs(4),
-    paddingHorizontal: s(20),
-    paddingVertical: vs(18),
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#69B2D8',
-  },
-  balanceLabel: {
-    color: 'rgba(255,255,255,0.92)',
-    fontSize: s(14),
-    lineHeight: vs(14),
-  },
-  balanceValue: {
-    color: '#FFFFFF',
-    fontSize: ms(20),
-    lineHeight: vs(20),
-  },
-  bonusPill: {
-    borderRadius: ms(999),
-    backgroundColor: '#FFFFFF',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: s(4),
-    marginTop: vs(4),
-    paddingHorizontal: s(8),
-    paddingVertical: vs(4),
-  },
-  bonusPillText: {
-    color: '#4A4A4A',
-    fontSize: s(12),
-    lineHeight: vs(12),
-  },
-  giftEmoji: {
-    fontSize: ms(14),
-    lineHeight: ms(16),
-  },
-});
-

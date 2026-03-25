@@ -1,7 +1,9 @@
 import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
 import type { ModalHeaderProps } from './types';
@@ -16,6 +18,44 @@ export function ModalAppHeader({
   onClose,
   testIDPrefix,
 }: ModalHeaderProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = React.useMemo(
+    () =>
+      StyleSheet.create({
+        container: {
+          width: '100%',
+          marginBottom: vs(10),
+          paddingTop: vs(2),
+        },
+        row: {
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: s(8),
+        },
+        closeButton: {
+          marginLeft: s(8),
+          paddingHorizontal: s(4),
+          paddingVertical: vs(4),
+        },
+        closeText: {
+          color: theme.colors.modalLinkText,
+          fontSize: ms(12),
+        },
+        title: {
+          color: theme.colors.modalTitleText,
+          fontSize: ms(18),
+          flex: 1,
+        },
+        subtitle: {
+          marginTop: vs(4),
+          color: theme.colors.modalSubtitleText,
+          fontSize: ms(13),
+        },
+      }),
+    [theme.colors],
+  );
+
   const closeVisible = showCloseButton && typeof onClose === 'function';
 
   return (
@@ -45,36 +85,3 @@ export function ModalAppHeader({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    width: '100%',
-    marginBottom: vs(10),
-    paddingTop: vs(2),
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: s(8),
-  },
-  closeButton: {
-    marginLeft: s(8),
-    paddingHorizontal: s(4),
-    paddingVertical: vs(4),
-  },
-  closeText: {
-    color: '#4ea6e9',
-    fontSize: ms(12),
-  },
-  title: {
-    color: '#22252d',
-    fontSize: ms(18),
-    flex: 1,
-  },
-  subtitle: {
-    marginTop: vs(4),
-    color: '#6a6d75',
-    fontSize: ms(13),
-  },
-});

@@ -27,7 +27,7 @@ export default {
   ),
   WithOverlay: () => (
     <RoundedThumbnail source={source} width={100} height={100} borderRadius={12} testID='cosmos-rounded-overlay'>
-      <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.25)' }} />
+      <View style={{ flex: 1, backgroundColor: 'hsla(0, 0%, 0%, 0.25)' }} />
     </RoundedThumbnail>
   ),
 };

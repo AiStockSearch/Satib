@@ -35,6 +35,7 @@
     "eas:new-project": "eas project:init"
   },
   "dependencies": {
+    "@avasapp/react-native-otp-autofill": "^1.0.2",
     "@backpackapp-io/react-native-toast": "^0.15.1",
     "@lingui/core": "^5.9.3",
     "@lingui/macro": "^5.9.3",
@@ -45,6 +46,8 @@
     "@react-navigation/stack": "^7.4.7",
     "@shopify/polaris-tokens": "^9.4.2",
     "@shopify/restyle": "^2.4.5",
+    "@tanstack/react-query": "^5.95.2",
+    "axios": "^1.13.6",
     "expo": "~55.0.7",
     "expo-clipboard": "~55.0.9",
     "expo-constants": "~55.0.8",

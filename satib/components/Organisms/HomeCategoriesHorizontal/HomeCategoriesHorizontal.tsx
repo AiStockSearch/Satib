@@ -41,7 +41,7 @@ export const HomeCategoriesHorizontal = memo(function HomeCategoriesHorizontal({
   return (
     <View style={styles.wrap} testID='home-categories-horizontal'>
       {title ? (
-        <View style={styles.titleRow} lightColor='#fff' darkColor='rgba(255,255,255,0.06)'>
+        <View style={styles.titleRow} lightColor='white' darkColor='hsla(0, 0%, 100%, 0.06)'>
           <Typography variant='t' weight='semibold'>
             {title}
           </Typography>
@@ -118,11 +118,11 @@ const styles = StyleSheet.create({
     height: 6,
     borderRadius: 999,
     width: 6,
-    backgroundColor: 'rgba(0,0,0,0.22)',
+    backgroundColor: 'hsla(0, 0%, 0%, 0.22)',
   },
   dotActive: {
     width: 18,
-    backgroundColor: 'rgba(0,0,0,0.55)',
+    backgroundColor: 'hsla(0, 0%, 0%, 0.55)',
   },
 });
 

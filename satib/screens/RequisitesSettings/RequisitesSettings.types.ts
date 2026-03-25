@@ -1,5 +1,4 @@
 export type RequisitesSettingsViewProps = {
-  screenBg: string;
   title: string;
   onPressBack: () => void;
 

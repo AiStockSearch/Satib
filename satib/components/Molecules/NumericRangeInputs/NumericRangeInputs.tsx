@@ -31,7 +31,7 @@ export const NumericRangeInputs = memo(function NumericRangeInputs({
         onChangeText={onSetMin}
         keyboardType='numeric'
         placeholder={minPlaceholder}
-        placeholderTextColor='rgba(0,0,0,0.35)'
+        placeholderTextColor='hsla(0, 0%, 0%, 0.35)'
         style={styles.input}
       />
       <TextInput
@@ -40,7 +40,7 @@ export const NumericRangeInputs = memo(function NumericRangeInputs({
         onChangeText={onSetMax}
         keyboardType='numeric'
         placeholder={maxPlaceholder}
-        placeholderTextColor='rgba(0,0,0,0.35)'
+        placeholderTextColor='hsla(0, 0%, 0%, 0.35)'
         style={styles.input}
       />
     </View>
@@ -52,13 +52,13 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     minHeight: vs(32),
-    backgroundColor: '#fff',
+    backgroundColor: 'white',
     borderRadius: s(10),
     paddingHorizontal: s(12),
     fontSize: 14,
     lineHeight: 16,
     fontWeight: '600',
-    color: '#1f1f1f',
+    color: 'rgb(31,31,31)',
   },
 });
 

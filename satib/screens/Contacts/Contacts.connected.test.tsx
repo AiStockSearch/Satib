@@ -45,7 +45,7 @@ describe('Contacts.connected', () => {
 
     expect(capturedProps.vm.contacts.title).toBe('Контакты');
     expect(capturedProps.vm.contacts.items.length).toBeGreaterThanOrEqual(4);
-    expect(capturedProps.vm.mapCaption).toBe('Ташкент • Узбекистан');
+    expect(capturedProps.vm.mapCaption).toBe('Москва • Россия');
   });
 
   it('goBack when canGoBack=true', () => {

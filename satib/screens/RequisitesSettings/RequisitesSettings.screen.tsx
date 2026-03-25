@@ -1,5 +1,6 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
 import { AppHeader } from '@/wrapper/AppHeader';
 import { Typography } from '@/components/Typography';
@@ -7,12 +8,12 @@ import { PrimaryCtaButton } from '@/components/Molecules/PrimaryCtaButton';
 import { SettingsFormCheckboxRow } from '@/components/Molecules/SettingsFormCheckboxRow';
 import { SettingsFormSelectRow } from '@/components/Molecules/SettingsFormSelectRow';
 import { SettingsFormTextField } from '@/components/Molecules/SettingsFormTextField';
+import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
 import type { RequisitesSettingsViewProps } from './RequisitesSettings.types';
 
 export const RequisitesSettingsView = memo(function RequisitesSettingsView({
-  screenBg,
   title,
   onPressBack,
 
@@ -66,8 +67,45 @@ export const RequisitesSettingsView = memo(function RequisitesSettingsView({
   saveLabel,
   onPressSave,
 }: RequisitesSettingsViewProps) {
+  const { colors } = useTheme<AppRestyleTheme>();
+
+  const screenThemed = useMemo(
+    () =>
+      StyleSheet.create({
+        root: {
+          flex: 1,
+          backgroundColor: colors.settingsScreenCanvas,
+        },
+      }),
+    [colors.settingsScreenCanvas]
+  );
+
+  const phoneStyles = useMemo(
+    () =>
+      StyleSheet.create({
+        label: {
+          color: colors.settingsFormCheckboxLabel,
+          marginBottom: vs(6),
+        },
+        phoneInput: {
+          backgroundColor: colors.settingsCardSurface,
+        },
+        phoneIcon: {
+          backgroundColor: colors.settingsPhoneAccentBar,
+        },
+        phoneText: {
+          color: colors.settingsFormCheckboxLabel,
+        },
+      }),
+    [
+      colors.settingsCardSurface,
+      colors.settingsFormCheckboxLabel,
+      colors.settingsPhoneAccentBar,
+    ]
+  );
+
   return (
-    <View style={[styles.screen, { backgroundColor: screenBg }]}>
+    <View style={screenThemed.root}>
       <AppHeader title={title} canGoBack onPressBack={onPressBack} />
 
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
@@ -105,12 +143,9 @@ export const RequisitesSettingsView = memo(function RequisitesSettingsView({
             placeholder={cityRegionPlaceholder}
             onPress={onPressCityRegion}
             testID='requisites-city-region'
-            containerBackgroundColor='#FFFFFF'
-            valueTextColor='rgba(0,0,0,0.55)'
             labelMarginBottom={vs(6)}
             chevronName={{ ios: 'chevron.down', android: 'chevron_right', web: 'chevron_right' }}
             chevronRotateDeg='-90deg'
-            chevronTintColor='rgba(0,0,0,0.45)'
           />
 
           <SettingsFormTextField
@@ -148,12 +183,12 @@ export const RequisitesSettingsView = memo(function RequisitesSettingsView({
           />
 
           <View>
-            <Typography variant='caption' weight='light' style={styles.label}>
+            <Typography variant='caption' weight='light' style={phoneStyles.label}>
               {phoneLabel}
             </Typography>
-            <View style={styles.phoneInput}>
-              <View style={styles.phoneIcon} />
-              <TextInput value={phoneValue} editable={false} style={styles.phoneText} />
+            <View style={[styles.phoneInput, phoneStyles.phoneInput]}>
+              <View style={[styles.phoneIcon, phoneStyles.phoneIcon]} />
+              <TextInput value={phoneValue} editable={false} style={[styles.phoneText, phoneStyles.phoneText]} />
             </View>
           </View>
 
@@ -177,9 +212,6 @@ export const RequisitesSettingsView = memo(function RequisitesSettingsView({
 });
 
 const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-  },
   scrollContent: {
     paddingHorizontal: s(16),
     paddingTop: vs(16),
@@ -188,65 +220,8 @@ const styles = StyleSheet.create({
   form: {
     gap: vs(12),
   },
-  label: {
-    color: 'rgba(0,0,0,0.45)',
-    marginBottom: vs(6),
-  },
-  field: {
-    gap: vs(8),
-  },
-  input: {
-    height: vs(50),
-    backgroundColor: '#F2F2F2',
-    borderRadius: ms(10),
-    paddingHorizontal: s(14),
-    color: '#232325',
-    fontSize: 16,
-    paddingVertical: 0,
-  },
-  selectRow: {
-    height: vs(50),
-    backgroundColor: '#F2F2F2',
-    borderRadius: ms(10),
-    paddingHorizontal: s(14),
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  selectText: {
-    color: 'rgba(0,0,0,0.55)',
-    flex: 1,
-    marginRight: s(12),
-  },
-  selectChevron: {
-    transform: [{ rotate: '-90deg' }],
-  },
-  checkboxRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: s(10),
-    paddingVertical: vs(2),
-  },
-  checkboxSquare: {
-    width: s(18),
-    height: s(18),
-    borderRadius: ms(4),
-    backgroundColor: '#fff',
-    borderWidth: 1,
-    borderColor: 'rgba(0,0,0,0.18)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  checkboxSquareChecked: {
-    backgroundColor: '#6EC684',
-    borderColor: '#6EC684',
-  },
-  checkboxLabel: {
-    color: 'rgba(0,0,0,0.55)',
-  },
   phoneInput: {
     height: vs(50),
-    backgroundColor: '#FFFFFF',
     borderRadius: ms(10),
     flexDirection: 'row',
     alignItems: 'center',
@@ -257,12 +232,10 @@ const styles = StyleSheet.create({
     width: s(26),
     height: vs(12),
     borderRadius: ms(4),
-    backgroundColor: '#6EC684',
     alignSelf: 'center',
   },
   phoneText: {
     flex: 1,
-    color: 'rgba(0,0,0,0.45)',
     fontSize: 14,
     paddingVertical: 0,
   },
@@ -276,5 +249,3 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
 });
-
-// Intentionally no local Field component: use shared SettingsForm* molecules.

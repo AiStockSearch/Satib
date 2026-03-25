@@ -1,6 +1,20 @@
 // Stabilize gesture handler imports for tests.
 import 'react-native-gesture-handler/jestSetup';
 
+// Reanimated is heavily used by modals/bottom-sheets; use a stable mock in Jest.
+jest.mock('react-native-reanimated', () => {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const Reanimated = require('react-native-reanimated/mock');
+  // Some libs expect `call` to exist.
+  Reanimated.default.call = () => undefined;
+  return Reanimated;
+});
+
+jest.mock('react-native-reanimated/src/Animated', () => {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  return require('react-native-reanimated/mock');
+});
+
 jest.mock('expo-notifications/build/NotificationsHandler', () => ({
   setNotificationHandler: jest.fn(),
 }));

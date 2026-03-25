@@ -1,9 +1,10 @@
 /// <reference types="jest" />
 
 import React from 'react';
-import { fireEvent, render } from '@testing-library/react-native';
+import { fireEvent } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { renderWithRestyle } from '@/test-utils/renderWithRestyle';
 
 import { ChatDialogView } from './ChatDialog.screen';
 import type { ChatDialogMessageModel } from './ChatDialog.types';
@@ -16,7 +17,7 @@ jest.mock('expo-symbols', () => {
   };
 });
 
-jest.mock('@/components/AppHeader', () => {
+jest.mock('@/wrapper/AppHeader', () => {
   const React = require('react');
   const { View, Pressable, Text } = require('react-native');
   return {
@@ -45,17 +46,20 @@ const messages: ChatDialogMessageModel[] = [
   { id: '1', text: 'Привет', timeText: '10:00', isMine: false },
 ];
 
+function renderChat(ui: React.ReactElement) {
+  return renderWithRestyle(<LinguiProvider>{ui}</LinguiProvider>);
+}
+
 describe('ChatDialogView', () => {
   it('renders title and first message bubble', () => {
-    const { getByText } = render(
-      <LinguiProvider>
-        <ChatDialogView
-          screenBg='#DCEAF5'
-          title='Сделка #1'
-          messages={messages}
-          onPressBack={() => undefined}
-        />
-      </LinguiProvider>
+    const { getByText } = renderChat(
+      <ChatDialogView
+        screenBg='transparent'
+        title='Сделка #1'
+        messages={messages}
+        onPressBack={() => undefined}
+        onPressMenu={() => undefined}
+      />,
     );
 
     expect(getByText('Сделка #1')).toBeTruthy();
@@ -65,15 +69,14 @@ describe('ChatDialogView', () => {
   it('invokes onPressBack from header', () => {
     const onPressBack = jest.fn();
 
-    const { getByLabelText } = render(
-      <LinguiProvider>
-        <ChatDialogView
-          screenBg='#DCEAF5'
-          title='Чат'
-          messages={messages}
-          onPressBack={onPressBack}
-        />
-      </LinguiProvider>
+    const { getByLabelText } = renderChat(
+      <ChatDialogView
+        screenBg='transparent'
+        title='Чат'
+        messages={messages}
+        onPressBack={onPressBack}
+        onPressMenu={() => undefined}
+      />,
     );
 
     fireEvent.press(getByLabelText('Назад'));
@@ -81,15 +84,14 @@ describe('ChatDialogView', () => {
   });
 
   it('exposes stable testIDs on input bar actions', () => {
-    const { getByTestId } = render(
-      <LinguiProvider>
-        <ChatDialogView
-          screenBg='#DCEAF5'
-          title='Чат'
-          messages={messages}
-          onPressBack={() => undefined}
-        />
-      </LinguiProvider>
+    const { getByTestId } = renderChat(
+      <ChatDialogView
+        screenBg='transparent'
+        title='Чат'
+        messages={messages}
+        onPressBack={() => undefined}
+        onPressMenu={() => undefined}
+      />,
     );
 
     expect(getByTestId('chat-attach-image')).toBeTruthy();

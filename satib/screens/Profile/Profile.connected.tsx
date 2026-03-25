@@ -1,38 +1,38 @@
 import React, { memo, useCallback, useMemo } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTheme } from '@shopify/restyle';
 
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
 import { ActionModal } from '@/components/Modal/ActionModal';
 import type { SettingsActionRowModel } from '@/components/Molecules/SettingsActionRow';
-import { useColorScheme } from '@/components/useColorScheme';
 import { tokenManager } from '@/core/auth/TokenManager';
 import { useWallet } from '@/core/react/contexts/WalletContext';
-import { useAuth } from '@/navigation/auth/AuthContext';
-import { useModalVisible } from '@/wrapper/Modal/action.modal';
 import {
   PROFILE_ACTION_ROW_TEMPLATES,
   PROFILE_FINANCE_ROW_TEMPLATES,
   PROFILE_HEADER_DEFAULTS,
   PROFILE_LOGOUT_ROW_TEMPLATE,
 } from '@/constants/profileMenu';
+import { useAuth } from '@/navigation/auth/AuthContext';
+import { useModalVisible } from '@/wrapper/Modal/action.modal';
 
 import { ProfileView } from './Profile.screen';
 import type { ProfileViewProps } from './Profile.types';
 
 export const ProfileScreen = memo(function ProfileScreen() {
   const { i18n } = useLingui();
-  const scheme = useColorScheme();
+  const { colors } = useTheme<AppRestyleTheme>();
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
   const { signOut } = useAuth();
   const { walletBalance, bonusBalance } = useWallet();
   const { visible: logoutModalVisible, show: showLogoutModal, hide: hideLogoutModal } = useModalVisible();
 
-  const screenBg = scheme === 'dark' ? 'rgba(255,255,255,0.03)' : '#F2F3F5';
-  const separatorColor = scheme === 'dark' ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.08)';
+  const screenBg = colors.settingsScreenCanvas;
+  const separatorColor = colors.settingsRowSeparator;
 
   const labels = useMemo(
     () => ({
@@ -131,4 +131,3 @@ export const ProfileScreen = memo(function ProfileScreen() {
     </>
   );
 });
-

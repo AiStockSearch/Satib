@@ -7,8 +7,8 @@ export const MARKETING_CONTACTS_ICONS = [
 </g>
 <defs>
 <linearGradient id="paint0_linear_2102_37303" x1="17.4986" y1="2.28125" x2="17.4986" y2="32.4903" gradientUnits="userSpaceOnUse">
-<stop stop-color="#2AABEE"/>
-<stop offset="1" stop-color="#229ED9"/>
+<stop stop-color="rgb(42,171,238)"/>
+<stop offset="1" stop-color="rgb(34,158,217)"/>
 </linearGradient>
 <clipPath id="clip0_2102_37303">
 <rect width="30.4348" height="30.4348" fill="white" transform="translate(2.28125 2.28125)"/>
@@ -18,7 +18,7 @@ export const MARKETING_CONTACTS_ICONS = [
 `,
   `<svg width="51" height="51" viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g filter="url(#filter0_di_2102_37274)">
-<circle cx="25.5" cy="21.5" r="17.5" fill="#6EC684"/>
+<circle cx="25.5" cy="21.5" r="17.5" fill="rgb(110,198,132)"/>
 </g>
 <path d="M21.6633 15.1255C21.019 14.723 20.1739 14.7897 19.63 15.3336L18.7083 16.2553C17.3085 17.6551 18.6238 21.24 21.6462 24.2623C24.6685 27.2846 28.2534 28.6 29.6532 27.2001L30.5749 26.2785C31.2112 25.6422 31.1943 24.5937 30.5373 23.9367L29.1097 22.5091C28.4527 21.8521 27.4042 21.8353 26.768 22.4716L26.57 22.6695C26.2265 23.0131 25.6723 23.0467 25.2854 22.7275C24.9123 22.4196 24.5407 22.0876 24.1808 21.7277C23.8209 21.3678 23.4889 20.9962 23.181 20.623C22.8618 20.2362 22.8954 19.682 23.239 19.3385L23.4369 19.1405C23.9385 18.6389 24.0343 17.8811 23.7304 17.2609" stroke="white" stroke-width="1.0744" stroke-linecap="round"/>
 <path d="M28.6247 18.9841C28.4499 18.5578 28.1895 18.1584 27.8433 17.8122C27.5167 17.4856 27.1427 17.2353 26.7434 17.0613" stroke="white" stroke-width="1.0744" stroke-linecap="round"/>
@@ -45,7 +45,7 @@ export const MARKETING_CONTACTS_ICONS = [
 `,
   `<svg width="51" height="51" viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g filter="url(#filter0_di_2102_37281)">
-<circle cx="25.5" cy="21.5" r="17.5" fill="#969DA3"/>
+<circle cx="25.5" cy="21.5" r="17.5" fill="rgb(150,157,163)"/>
 </g>
 <path d="M23.9167 29.2375C20.7437 28.5175 18.375 25.6799 18.375 22.2891C18.375 18.354 21.565 15.1641 25.5 15.1641C29.435 15.1641 32.625 18.354 32.625 22.2891C32.625 25.6799 30.2563 28.5175 27.0833 29.2375" stroke="white" stroke-width="1.1875" stroke-linecap="round"/>
 <path d="M25.5 19.125V22.0798C25.5 22.2122 25.5661 22.3358 25.6763 22.4092L27.875 23.875" stroke="white" stroke-width="1.1875" stroke-linecap="round"/>
@@ -76,7 +76,7 @@ export const MARKETING_CONTACTS_ICONS = [
 `,
   `<svg width="51" height="51" viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g filter="url(#filter0_di_2102_37295)">
-<circle cx="25.5" cy="21.5" r="17.5" fill="#969DA3"/>
+<circle cx="25.5" cy="21.5" r="17.5" fill="rgb(150,157,163)"/>
 </g>
 <path d="M17.5859 19.918V19.1263C17.5859 16.9402 19.3581 15.168 21.5443 15.168H29.4609C31.6471 15.168 33.4193 16.9402 33.4193 19.1263V23.8763C33.4193 26.0624 31.6471 27.8346 29.4609 27.8346H21.5443C19.3581 27.8346 17.5859 26.0624 17.5859 23.8763V23.0846" stroke="white" stroke-width="1.1875" stroke-linecap="round"/>
 <path d="M20.7539 19.125L24.5539 21.975C25.1169 22.3972 25.8909 22.3972 26.4539 21.975L30.2539 19.125" stroke="white" stroke-width="1.1875" stroke-linecap="round" stroke-linejoin="round"/>
@@ -102,7 +102,7 @@ export const MARKETING_CONTACTS_ICONS = [
 `,
   `<svg width="51" height="51" viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g filter="url(#filter0_di_2102_37288)">
-<circle cx="25.5" cy="21.5" r="17.5" fill="#969DA3"/>
+<circle cx="25.5" cy="21.5" r="17.5" fill="rgb(150,157,163)"/>
 </g>
 <path d="M22.0987 14.9621C23.0819 14.3407 24.2501 13.9805 25.5033 13.9805C29.0011 13.9805 31.8366 16.7865 31.8366 20.2478C31.8366 24.5448 26.7699 29.0221 25.5033 29.0221C24.2366 29.0221 19.1699 24.5448 19.1699 20.2478C19.1699 19.1461 19.4572 18.1108 19.9616 17.2113" stroke="white" stroke-width="1.1875" stroke-linecap="round"/>
 <path d="M27.7892 20.5736C27.8489 20.3654 27.8809 20.1454 27.8809 19.918C27.8809 18.6063 26.8175 17.543 25.5059 17.543C24.1942 17.543 23.1309 18.6063 23.1309 19.918C23.1309 21.2296 24.1942 22.293 25.5059 22.293C25.688 22.293 25.8654 22.2725 26.0357 22.2336" stroke="white" stroke-width="1.1875" stroke-linecap="round"/>

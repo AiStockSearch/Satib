@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     top: -vs(12),
     justifyContent: 'center',
-    backgroundColor: 'rgba(69, 72, 75, 0.1)',
+    backgroundColor: 'hsla(210, 4%, 28%, 0.1)',
     borderRadius: 10,
   },
   pressable: {

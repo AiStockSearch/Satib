@@ -3,6 +3,7 @@ import React from 'react';
 import { render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { AppRestyleProvider } from '@/theme';
 
 import { RequisitesSettingsScreen } from './RequisitesSettings.connected';
 
@@ -30,9 +31,15 @@ jest.mock('@react-navigation/native', () => ({
   }),
 }));
 
-jest.mock('@/components/useColorScheme', () => ({
-  useColorScheme: () => 'light',
-}));
+function renderConnected() {
+  return render(
+    <AppRestyleProvider forcedScheme='light'>
+      <LinguiProvider>
+        <RequisitesSettingsScreen />
+      </LinguiProvider>
+    </AppRestyleProvider>
+  );
+}
 
 describe('RequisitesSettings.connected', () => {
   beforeEach(() => {
@@ -43,11 +50,7 @@ describe('RequisitesSettings.connected', () => {
   it('goBack when canGoBack=true', () => {
     mockCanGoBack.mockReturnValue(true);
 
-    render(
-      <LinguiProvider>
-        <RequisitesSettingsScreen />
-      </LinguiProvider>
-    );
+    renderConnected();
 
     capturedProps.onPressBack();
 
@@ -58,11 +61,7 @@ describe('RequisitesSettings.connected', () => {
   it('navigate Home when canGoBack=false', () => {
     mockCanGoBack.mockReturnValue(false);
 
-    render(
-      <LinguiProvider>
-        <RequisitesSettingsScreen />
-      </LinguiProvider>
-    );
+    renderConnected();
 
     capturedProps.onPressBack();
 
@@ -73,11 +72,7 @@ describe('RequisitesSettings.connected', () => {
   it('passes localized labels and initial values to view', () => {
     mockCanGoBack.mockReturnValue(false);
 
-    render(
-      <LinguiProvider>
-        <RequisitesSettingsScreen />
-      </LinguiProvider>
-    );
+    renderConnected();
 
     expect(capturedProps.title).toBe('Реквизиты');
     expect(capturedProps.companyNameLabel).toBe('Юридическое название компании');
@@ -91,4 +86,3 @@ describe('RequisitesSettings.connected', () => {
     expect(capturedProps.phoneValue).toBe('+998 (XX) XXX-XX-XX');
   });
 });
-

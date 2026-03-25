@@ -109,7 +109,7 @@ export const AppBottomTabsView = memo(function AppBottomTabsView({
           <SymbolView
             name={{ ios: 'plus', android: 'add', web: 'add' }}
             size={s(20)}
-            tintColor='white'
+            tintColor={palette.ctaGlyph}
           />
         </View>
       </Pressable>

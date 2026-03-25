@@ -56,16 +56,16 @@ describe('searchFilters', () => {
         location: 'Ташкент',
         rating: { from: -10, to: 99 },
         mapSource: 'yandex',
-        mapPoint: { lat: '41.31', lng: '69.24', address: 'Ташкент, центр' },
+        mapPoint: { lat: '55.76', lng: '37.62', address: 'Москва, центр' },
       },
       'Фильтры'
     );
 
     expect(normalized.filters.mapSource).toBe('yandex');
     expect(normalized.filters.mapPoint).toEqual({
-      lat: 41.31,
-      lng: 69.24,
-      address: 'Ташкент, центр',
+      lat: 55.76,
+      lng: 37.62,
+      address: 'Москва, центр',
     });
     expect(normalized.filters.rating).toEqual({ from: 0, to: 10 });
   });

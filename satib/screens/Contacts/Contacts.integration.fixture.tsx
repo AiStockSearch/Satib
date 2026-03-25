@@ -23,7 +23,7 @@ export const contactsIntegrationVm: ContactsViewModel = {
       },
     ],
   },
-  mapCaption: 'Ташкент • Узбекистан',
+  mapCaption: 'Москва • Россия',
 };
 
 function WithProviders({ children }: React.PropsWithChildren) {

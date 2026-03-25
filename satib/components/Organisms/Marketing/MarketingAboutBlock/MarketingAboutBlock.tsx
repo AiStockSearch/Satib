@@ -1,7 +1,10 @@
 import React, { memo } from 'react';
-import { ImageBackground, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
+import { AppImageBackground } from '@/components/Molecules/AppImage';
 
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 import { MARKETING_ABOUT_BG } from './MarketingAboutBlock.assets';
 
@@ -17,15 +20,19 @@ export type MarketingAboutBlockProps = {
 const ButtonAbout = memo(function ButtonAbout({
   label,
   onPress,
+  backgroundColor,
+  textColor,
 }: {
   label: string;
   onPress: () => void;
+  backgroundColor: string;
+  textColor: string;
 }) {
   return <TouchableOpacity accessibilityRole='button'
     testID='button-about'
 
-    onPress={onPress} style={styles.cta}>
-    <Typography variant='caption' weight='semibold' style={styles.ctaText}>
+    onPress={onPress} style={[styles.cta, { backgroundColor }]}>
+    <Typography variant='caption' weight='semibold' style={[styles.ctaText, { color: textColor }]}>
       {label}
     </Typography>
   </TouchableOpacity>
@@ -39,6 +46,7 @@ export const MarketingAboutBlock = memo(function MarketingAboutBlock({
   ctaLabel,
   onPressCta,
 }: MarketingAboutBlockProps) {
+  const { colors } = useTheme<AppRestyleTheme>();
   try {
     const [pillLines, setPillLines] = React.useState(1);
     const handlePressPill = () => {
@@ -46,8 +54,12 @@ export const MarketingAboutBlock = memo(function MarketingAboutBlock({
     };
 
     return (
-      <ImageBackground source={MARKETING_ABOUT_BG} style={styles.root}>
-        <TouchableOpacity onPress={handlePressPill} style={styles.pill}>
+      <AppImageBackground
+        source={MARKETING_ABOUT_BG}
+        style={[styles.root, { backgroundColor: colors.marketingAboutSurface }]}
+        contentFit='cover'
+      >
+        <TouchableOpacity onPress={handlePressPill} style={[styles.pill, { backgroundColor: colors.marketingAboutPillBg }]}>
           <Typography
             numberOfLines={pillLines === 1 ? 1 : undefined}
             variant='caption' weight='medium' style={styles.pillText}>
@@ -63,8 +75,13 @@ export const MarketingAboutBlock = memo(function MarketingAboutBlock({
           {description}
         </Typography>
 
-        <ButtonAbout label={ctaLabel} onPress={onPressCta} />
-      </ImageBackground>
+        <ButtonAbout
+          label={ctaLabel}
+          onPress={onPressCta}
+          backgroundColor={colors.marketingAboutCtaBg}
+          textColor={colors.marketingAboutCtaLabel}
+        />
+      </AppImageBackground>
     );
   } catch (error) {
     pill='О компании';
@@ -73,8 +90,12 @@ export const MarketingAboutBlock = memo(function MarketingAboutBlock({
     ctaLabel='К покупкам';
     onPressCta=()=>undefined;
     return (
-      <ImageBackground source={MARKETING_ABOUT_BG} style={styles.root}>
-        <TouchableOpacity style={styles.pill}>
+      <AppImageBackground
+        source={MARKETING_ABOUT_BG}
+        style={[styles.root, { backgroundColor: colors.marketingAboutSurface }]}
+        contentFit='cover'
+      >
+        <TouchableOpacity style={[styles.pill, { backgroundColor: colors.marketingAboutPillBg }]}>
           <Typography
             variant='caption'
             weight='medium'
@@ -92,8 +113,13 @@ export const MarketingAboutBlock = memo(function MarketingAboutBlock({
           {description}
         </Typography>
 
-        <ButtonAbout label={ctaLabel} onPress={onPressCta} />
-      </ImageBackground>
+        <ButtonAbout
+          label={ctaLabel}
+          onPress={onPressCta}
+          backgroundColor={colors.marketingAboutCtaBg}
+          textColor={colors.marketingAboutCtaLabel}
+        />
+      </AppImageBackground>
     );
   }
 });
@@ -105,11 +131,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: s(25),
     paddingTop: vs(25),
     paddingBottom: vs(105),
-    backgroundColor: '#EAF7F3',
     alignItems: 'center',
   },
   pill: {
-    backgroundColor: 'rgba(242,246,249,0.72)',
     paddingHorizontal: s(20),
     paddingVertical: vs(8),
     borderRadius: ms(999),
@@ -135,7 +159,6 @@ const styles = StyleSheet.create({
     lineHeight: vs(16),
   },
   cta: {
-    backgroundColor: '#6EC684',
     borderRadius: ms(14),
     minWidth: s(210),
     height: s(40),
@@ -143,7 +166,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   ctaText: {
-    color: '#fff',
     fontWeight: '700',
     fontSize: ms(14),
     lineHeight: vs(16),

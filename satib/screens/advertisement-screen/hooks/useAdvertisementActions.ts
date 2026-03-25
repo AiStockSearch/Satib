@@ -1,8 +1,10 @@
 import { useCallback, useMemo, useState } from 'react';
+import { useTheme } from '@shopify/restyle';
 
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
 import type { AdvertisementStatusStatItem, ListingActionItem, PaymentMethodSubmitPayload } from '@/components/Modal';
 import { useWallet } from '@/core/react/contexts/WalletContext';
+import type { AppRestyleTheme } from '@/theme';
 
 const PROMOTION_PRICE_BY_ID: Record<string, number> = {
   top: 3000,
@@ -18,6 +20,7 @@ function formatSum(value: number): string {
 }
 
 export function useAdvertisementActions() {
+  const { colors } = useTheme<AppRestyleTheme>();
   const {
     walletBalance,
     actions: { applyPromotionPayment },
@@ -78,63 +81,71 @@ export function useAdvertisementActions() {
         title: 'Поднятие в топ',
         amountText: `Пакет: ${formatSum(PROMOTION_PRICE_BY_ID.top)}`,
         statusText: 'Осталось: 30 дней',
-        statusColor: walletBalance < PROMOTION_PRICE_BY_ID.top ? '#DA354D' : undefined,
+        statusColor:
+          walletBalance < PROMOTION_PRICE_BY_ID.top ? colors.promotionStatusInsufficient : undefined,
         iconName: 'chart.bar.fill',
-        iconColor: '#6EC684',
-        iconBg: 'rgba(110,198,132,0.18)' as const,
+        iconColor: colors.promotionIconTop,
+        iconBg: colors.promotionWashTop,
       },
       {
         id: 'price',
         title: 'Выделение цены',
         amountText: `Пакет: ${formatSum(PROMOTION_PRICE_BY_ID.price)}`,
         statusText: 'Осталось: 1 день',
-        statusColor: '#DA354D',
+        statusColor: colors.promotionStatusInsufficient,
         iconName: 'tag.fill',
-        iconColor: '#F0A85E',
-        iconBg: 'rgba(240,168,94,0.18)' as const,
+        iconColor: colors.promotionIconPrice,
+        iconBg: colors.promotionWashPrice,
       },
       {
         id: 'color',
         title: 'Выделение цветом',
         amountText: `Пакет: ${formatSum(PROMOTION_PRICE_BY_ID.color)}`,
         statusText: 'Осталось: 3 дня',
-        statusColor: walletBalance < PROMOTION_PRICE_BY_ID.color ? '#DA354D' : '#FF9B21',
+        statusColor:
+          walletBalance < PROMOTION_PRICE_BY_ID.color
+            ? colors.promotionStatusInsufficient
+            : colors.promotionStatusCaution,
         iconName: 'pencil.and.outline',
-        iconColor: '#68B5EA',
-        iconBg: 'rgba(104,181,234,0.18)' as const,
+        iconColor: colors.promotionIconHighlight,
+        iconBg: colors.promotionWashColor,
       },
       {
         id: 'urgent',
         title: 'Срочное',
         amountText: `Пакет: ${formatSum(PROMOTION_PRICE_BY_ID.urgent)}`,
         statusText: 'Осталось: 30 дней',
-        statusColor: walletBalance < PROMOTION_PRICE_BY_ID.urgent ? '#DA354D' : undefined,
+        statusColor:
+          walletBalance < PROMOTION_PRICE_BY_ID.urgent ? colors.promotionStatusInsufficient : undefined,
         iconName: 'bolt.fill',
-        iconColor: '#F4C94F',
-        iconBg: 'rgba(244,201,79,0.18)' as const,
+        iconColor: colors.promotionIconUrgent,
+        iconBg: colors.promotionWashUrgent,
       },
       {
         id: 'reels',
         title: 'Reels',
         amountText: `Пакет: ${formatSum(PROMOTION_PRICE_BY_ID.reels)}`,
         statusText: 'Срок истек',
-        statusColor: '#DA354D',
+        statusColor: colors.promotionStatusInsufficient,
         iconName: 'play.rectangle.fill',
-        iconColor: '#DC8195',
-        iconBg: 'rgba(220,129,149,0.18)' as const,
+        iconColor: colors.promotionIconReels,
+        iconBg: colors.promotionWashReels,
       },
       {
         id: 'autorenew',
         title: 'Автопродление',
         amountText: `Пакет: ${formatSum(PROMOTION_PRICE_BY_ID.autorenew)}`,
         statusText: 'Включено',
-        statusColor: walletBalance < PROMOTION_PRICE_BY_ID.autorenew ? '#DA354D' : '#949DA5',
+        statusColor:
+          walletBalance < PROMOTION_PRICE_BY_ID.autorenew
+            ? colors.promotionStatusInsufficient
+            : colors.promotionStatusMuted,
         iconName: 'arrow.triangle.2.circlepath',
-        iconColor: '#B18DDF',
-        iconBg: 'rgba(177,141,223,0.18)' as const,
+        iconColor: colors.promotionIconAutorenew,
+        iconBg: colors.promotionWashAutorenew,
       },
     ],
-    [walletBalance],
+    [colors, walletBalance],
   );
   const listingActionItems = useMemo<ListingActionItem[]>(
     () => [
@@ -145,7 +156,7 @@ export function useAdvertisementActions() {
         iconName: 'arrow.triangle.2.circlepath',
       },
       { id: 'promotions', label: 'Активные продвижения', iconName: 'bolt' },
-      { id: 'deactivate', label: 'Деактивировать', iconName: 'trash', iconColor: '#DA354D', textColor: '#DA354D' },
+      { id: 'deactivate', label: 'Деактивировать', iconName: 'trash', destructive: true },
     ],
     [isAutoRenewEnabled],
   );

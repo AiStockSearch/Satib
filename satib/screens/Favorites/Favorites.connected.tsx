@@ -1,11 +1,19 @@
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useNavigation } from '@react-navigation/native';
 import React, { useCallback, useMemo, useState } from 'react';
 import { useLingui } from '@lingui/react';
 import { t } from '@lingui/macro';
+import { ActionModal } from '@/components/Modal/ActionModal';
+import { APP_ROUTER } from '@/constants/ROUTER';
 import { useFamous } from '@/core/react/contexts/FamousContext';
 import { useSearch } from '@/core/react/contexts/SearchContext';
-import type { FamousSearchQuery, PaymosItem } from '@/core/datastore/types';
+import type { PaymosItem } from '@/core/datastore/types';
+import type { AppStackParamList } from '@/navigation/types';
+import { activateSavedSearchQuery } from '@/utils/activateSavedSearchQuery';
+import { getSavedSearchQueryKey } from '@/utils/savedSearchQueries';
 
 import { FavoritesView } from './Favorites.screen';
+import { SavedSearchActionsSheet } from './components/SavedSearchActionsSheet';
 import type {
   FavoriteCardVM,
   FavoritesTabKey,
@@ -109,15 +117,19 @@ function parseSavedSearch(rawQuery: string): ParsedSavedSearch {
   }
 }
 
-function searchQueryKey(query: FamousSearchQuery): string {
-  return typeof query === 'string' ? query.trim() : JSON.stringify(query);
-}
+type SavedSearchConfirmState =
+  | { kind: 'none' }
+  | { kind: 'remove'; queryKey: string }
+  | { kind: 'clearAll' };
 
 export function FavoritesScreen() {
   const { i18n } = useLingui();
+  const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
   const { state: famousState, actions: famousActions } = useFamous();
   const { searchQueries, actions: searchActions } = useSearch();
   const [activeTab, setActiveTab] = useState<FavoritesTabKey>('favorites');
+  const [savedSearchConfirm, setSavedSearchConfirm] = useState<SavedSearchConfirmState>({ kind: 'none' });
+  const [savedSearchSheetKey, setSavedSearchSheetKey] = useState<string | null>(null);
 
   const onSelectTab = useCallback((key: FavoritesTabKey) => setActiveTab(key), []);
   const onToggleLike = useCallback(
@@ -129,16 +141,87 @@ export function FavoritesScreen() {
 
   const onRemoveSavedSearch = useCallback(
     (queryKey: string) => {
-      const found = searchQueries.find((query) => searchQueryKey(query) === queryKey);
+      const found = searchQueries.find((query) => getSavedSearchQueryKey(query) === queryKey);
       if (!found) return;
-      searchActions.removeSearchQuery(found);
+      setSavedSearchConfirm({ kind: 'remove', queryKey });
     },
-    [searchActions, searchQueries]
+    [searchQueries]
   );
 
+  const onPressSavedSearch = useCallback((queryKey: string) => {
+    setSavedSearchSheetKey(queryKey);
+  }, []);
+
+  const closeSavedSearchSheet = useCallback(() => {
+    setSavedSearchSheetKey(null);
+  }, []);
+
+  const onSavedSearchSheetEdit = useCallback(() => {
+    if (!savedSearchSheetKey) return;
+    const key = savedSearchSheetKey;
+    setSavedSearchSheetKey(null);
+    navigation.navigate(APP_ROUTER.Home, {
+      screen: APP_ROUTER.CategoryFilters,
+      params: { focusSavedSearchKey: key },
+    });
+  }, [navigation, savedSearchSheetKey]);
+
+  const onSavedSearchSheetApply = useCallback(() => {
+    if (!savedSearchSheetKey) return;
+    const found = searchQueries.find((q) => getSavedSearchQueryKey(q) === savedSearchSheetKey);
+    if (!found) {
+      setSavedSearchSheetKey(null);
+      return;
+    }
+    setSavedSearchSheetKey(null);
+    activateSavedSearchQuery(found, searchActions);
+    navigation.navigate(APP_ROUTER.Home, { screen: APP_ROUTER.Home });
+  }, [navigation, savedSearchSheetKey, searchActions, searchQueries]);
+
   const onClearSavedSearches = useCallback(() => {
-    searchActions.clearSearchQueries();
-  }, [searchActions]);
+    if (searchQueries.length === 0) return;
+    setSavedSearchConfirm({ kind: 'clearAll' });
+  }, [searchQueries]);
+
+  const onSavedSearchConfirmPrimary = useCallback(() => {
+    if (savedSearchConfirm.kind === 'remove') {
+      const found = searchQueries.find((q) => getSavedSearchQueryKey(q) === savedSearchConfirm.queryKey);
+      if (found) searchActions.removeSearchQuery(found);
+    } else if (savedSearchConfirm.kind === 'clearAll') {
+      searchActions.clearSearchQueries();
+    }
+    setSavedSearchConfirm({ kind: 'none' });
+  }, [savedSearchConfirm, searchActions, searchQueries]);
+
+  const onSavedSearchConfirmDismiss = useCallback(() => {
+    setSavedSearchConfirm({ kind: 'none' });
+  }, []);
+
+  const cancelLabel = useMemo(() => i18n._(t`Отмена`), [i18n]);
+
+  const confirmModalVisible = savedSearchConfirm.kind !== 'none';
+  const confirmModalTitle =
+    savedSearchConfirm.kind === 'remove'
+      ? i18n._(t`Удалить сохранённый поиск?`)
+      : savedSearchConfirm.kind === 'clearAll'
+        ? i18n._(t`Очистить все сохранённые поиски?`)
+        : '';
+  const confirmModalDescription =
+    savedSearchConfirm.kind === 'remove'
+      ? i18n._(t`Этот поисковый запрос будет удалён из списка.`)
+      : savedSearchConfirm.kind === 'clearAll'
+        ? i18n._(t`Все сохранённые поиски будут удалены.`)
+        : '';
+  const confirmModalPrimaryLabel =
+    savedSearchConfirm.kind === 'remove'
+      ? i18n._(t`Удалить`)
+      : savedSearchConfirm.kind === 'clearAll'
+        ? i18n._(t`Очистить`)
+        : '';
+  const confirmModalTestIdPrefix =
+    savedSearchConfirm.kind === 'remove'
+      ? 'favorites-saved-search-remove'
+      : 'favorites-saved-search-clear-all';
 
   const favorites = useMemo<FavoriteCardVM[]>(() => {
     const pinned = new Set(famousState.pinnedPaymosIds);
@@ -154,7 +237,7 @@ export function FavoritesScreen() {
         const parsed = parseSavedSearch(rawQueryString);
         return {
           id: `${rawQueryString}-${index}`,
-          sourceQuery: searchQueryKey(rawQuery),
+          sourceQuery: getSavedSearchQueryKey(rawQuery),
           query: parsed.query,
           categoryLabel: i18n._(t`Категория:`),
           categoryPath: parsed.categoryPath,
@@ -197,13 +280,46 @@ export function FavoritesScreen() {
     };
   }, [activeTab, favorites, i18n, savedSearches]);
 
+  const savedSearchSheetItem = useMemo(() => {
+    if (!savedSearchSheetKey) return null;
+    return savedSearches.find((x) => x.sourceQuery === savedSearchSheetKey) ?? null;
+  }, [savedSearchSheetKey, savedSearches]);
+
+  const savedSearchSheetTitle = savedSearchSheetItem?.query ?? i18n._(t`Сохранённый поиск`);
+  const savedSearchSheetDescription = savedSearchSheetItem
+    ? `${savedSearchSheetItem.categoryPath} · ${savedSearchSheetItem.sortLabel}`
+    : undefined;
+
   return (
-    <FavoritesView
-      vm={vm}
-      onSelectTab={onSelectTab}
-      onToggleLike={onToggleLike}
-      onRemoveSavedSearch={onRemoveSavedSearch}
-      onClearSavedSearches={onClearSavedSearches}
-    />
+    <>
+      <FavoritesView
+        vm={vm}
+        onSelectTab={onSelectTab}
+        onToggleLike={onToggleLike}
+        onRemoveSavedSearch={onRemoveSavedSearch}
+        onClearSavedSearches={onClearSavedSearches}
+        onPressSavedSearch={onPressSavedSearch}
+      />
+      <SavedSearchActionsSheet
+        visible={savedSearchSheetKey != null}
+        title={savedSearchSheetTitle}
+        description={savedSearchSheetDescription}
+        applyLabel={i18n._(t`Применить`)}
+        editLabel={i18n._(t`Редактировать`)}
+        onApply={onSavedSearchSheetApply}
+        onEdit={onSavedSearchSheetEdit}
+        onClose={closeSavedSearchSheet}
+      />
+      <ActionModal
+        visible={confirmModalVisible}
+        title={confirmModalTitle}
+        description={confirmModalDescription}
+        primaryLabel={confirmModalPrimaryLabel}
+        secondaryLabel={cancelLabel}
+        onPrimaryPress={onSavedSearchConfirmPrimary}
+        onSecondaryPress={onSavedSearchConfirmDismiss}
+        testIDPrefix={confirmModalTestIdPrefix}
+      />
+    </>
   );
 }

@@ -13,21 +13,30 @@ import type { SavedSearchVM } from '../Favorites.types';
 export const SavedSearchCard = memo(function SavedSearchCard({
   item,
   onRemove,
+  onPress,
 }: {
   item: SavedSearchVM;
   onRemove: (query: string) => void;
+  onPress: (queryKey: string) => void;
 }) {
   const scheme = useColorScheme();
   const text = Colors[scheme].text;
-  const muted = scheme === 'dark' ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.4)';
-  const border = scheme === 'dark' ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.08)';
-  const chipBg = item.resultBadgeTone === 'success' ? '#E9F8EE' : '#F4F5F7';
-  const chipText = item.resultBadgeTone === 'success' ? '#2F9E5C' : '#B0B5BC';
+  const muted = scheme === 'dark' ? 'hsla(0, 0%, 100%, 0.5)' : 'hsla(0, 0%, 0%, 0.4)';
+  const border = scheme === 'dark' ? 'hsla(0, 0%, 100%, 0.12)' : 'hsla(0, 0%, 0%, 0.08)';
+  const chipBg = item.resultBadgeTone === 'success' ? 'rgb(233,248,238)' : 'rgb(244,245,247)';
+  const chipText = item.resultBadgeTone === 'success' ? 'rgb(47,158,92)' : 'rgb(176,181,188)';
+
+  const openActions = () => onPress(item.sourceQuery);
 
   return (
     <View style={[styles.wrap, { borderBottomColor: border }]}>
       <View style={styles.queryRow}>
-        <View style={[styles.queryChip, { borderColor: border }]}>
+        <Pressable
+          accessibilityRole='button'
+          style={[styles.queryChip, { borderColor: border }]}
+          onPress={openActions}
+          testID={`saved-search-open-${item.id}`}
+        >
           <SymbolView
             name={{ ios: 'magnifyingglass', android: 'search', web: 'search' }}
             size={s(14)}
@@ -36,7 +45,7 @@ export const SavedSearchCard = memo(function SavedSearchCard({
           <Typography variant='caption' weight='regular' style={{ color: text }}>
             {item.query}
           </Typography>
-        </View>
+        </Pressable>
         <Pressable
           accessibilityRole='button'
           hitSlop={ms(8)}
@@ -46,39 +55,41 @@ export const SavedSearchCard = memo(function SavedSearchCard({
           <SymbolView
             name={{ ios: 'xmark', android: 'close', web: 'close' }}
             size={s(16)}
-            tintColor='#CE6D8C'
+            tintColor='rgb(206,109,140)'
           />
         </Pressable>
       </View>
 
-      <Typography variant='caption' weight='regular' style={[styles.meta, { color: muted }]}>
-        {item.categoryLabel} <Typography variant='caption' weight='medium'>{item.categoryPath}</Typography>
-      </Typography>
-
-      <Typography variant='caption' weight='regular' style={[styles.meta, { color: muted }]}>
-        {item.sortByLabel} <Typography variant='caption' weight='medium'>{item.sortLabel}</Typography>
-      </Typography>
-
-      <View style={[styles.badge, { backgroundColor: chipBg }]}>
-        <Typography variant='caption' weight='regular' style={{ color: chipText }}>
-          {item.resultBadgeText}
+      <Pressable accessibilityRole='button' onPress={openActions}>
+        <Typography variant='caption' weight='regular' style={[styles.meta, { color: muted }]}>
+          {item.categoryLabel} <Typography variant='caption' weight='medium'>{item.categoryPath}</Typography>
         </Typography>
-      </View>
 
-      <View style={styles.emailRow}>
-        <SymbolView
-          name={{
-            ios: item.emailEnabled ? 'checkmark.square.fill' : 'square',
-            android: item.emailEnabled ? 'check_box' : 'check_box_outline_blank',
-            web: item.emailEnabled ? 'check_box' : 'check_box_outline_blank',
-          }}
-          size={s(16)}
-          tintColor='#4CC56A'
-        />
-        <Typography variant='caption' weight='regular' style={{ color: text }}>
-          {item.emailNotifyLabel}
+        <Typography variant='caption' weight='regular' style={[styles.meta, { color: muted }]}>
+          {item.sortByLabel} <Typography variant='caption' weight='medium'>{item.sortLabel}</Typography>
         </Typography>
-      </View>
+
+        <View style={[styles.badge, { backgroundColor: chipBg }]}>
+          <Typography variant='caption' weight='regular' style={{ color: chipText }}>
+            {item.resultBadgeText}
+          </Typography>
+        </View>
+
+        <View style={styles.emailRow}>
+          <SymbolView
+            name={{
+              ios: item.emailEnabled ? 'checkmark.square.fill' : 'square',
+              android: item.emailEnabled ? 'check_box' : 'check_box_outline_blank',
+              web: item.emailEnabled ? 'check_box' : 'check_box_outline_blank',
+            }}
+            size={s(16)}
+            tintColor='rgb(76,197,106)'
+          />
+          <Typography variant='caption' weight='regular' style={{ color: text }}>
+            {item.emailNotifyLabel}
+          </Typography>
+        </View>
+      </Pressable>
     </View>
   );
 });

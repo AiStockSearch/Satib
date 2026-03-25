@@ -21,6 +21,7 @@ export type AppHeaderVariant = 'default' | 'listing';
 
 export type AppHeaderProps = {
   mode?: AppHeaderMode;
+  backgroundColor?: string;
   withoutInsets?: boolean;
   variant?: AppHeaderVariant;
   title: string;

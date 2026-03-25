@@ -1,16 +1,18 @@
 /* eslint-disable lingui/no-unlocalized-strings */
-import React from 'react';
+import React, { type ReactElement } from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
+
+import { AppRestyleProvider } from '@/theme';
 
 import { SettingsFormCheckboxRow } from './SettingsFormCheckboxRow';
 
-jest.mock('expo-symbols', () => ({
-  SymbolView: () => null,
-}));
+function renderCheckbox(ui: ReactElement) {
+  return render(<AppRestyleProvider forcedScheme='light'>{ui}</AppRestyleProvider>);
+}
 
 describe('SettingsFormCheckboxRow', () => {
   it('renders label and checkbox role', () => {
-    const { getByText, getByTestId } = render(
+    const { getByText, getByTestId } = renderCheckbox(
       <SettingsFormCheckboxRow
         label='Чекбокс'
         checked={false}
@@ -25,7 +27,7 @@ describe('SettingsFormCheckboxRow', () => {
 
   it('calls onToggle on press', () => {
     const onToggle = jest.fn();
-    const { getByTestId } = render(
+    const { getByTestId } = renderCheckbox(
       <SettingsFormCheckboxRow
         label='Toggle'
         checked

@@ -170,16 +170,16 @@ const styles = StyleSheet.create({
   banner: {
     marginBottom: 8,
     fontSize: 12,
-    color: 'rgba(0,0,0,0.55)',
+    color: 'hsla(0, 0%, 0%, 0.55)',
   },
   row: {
     paddingVertical: 10,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: 'rgba(0,0,0,0.08)',
+    borderBottomColor: 'hsla(0, 0%, 0%, 0.08)',
   },
   footerHint: {
     marginTop: 12,
     fontSize: 12,
-    color: 'rgba(0,0,0,0.45)',
+    color: 'hsla(0, 0%, 0%, 0.45)',
   },
 });

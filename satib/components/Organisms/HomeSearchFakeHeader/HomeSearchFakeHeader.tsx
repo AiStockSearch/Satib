@@ -33,9 +33,9 @@ export const HomeSearchFakeHeader = memo(function HomeSearchFakeHeader({
 
   const bg = Colors[scheme].background;
   const text = Colors[scheme].text;
-  const inputBg = scheme === 'dark' ? 'rgba(255,255,255,0.08)' : '#F2F6F9';
-  const border = scheme === 'dark' ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
-  const placeholderColor = scheme === 'dark' ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.45)';
+  const inputBg = scheme === 'dark' ? 'hsla(0, 0%, 100%, 0.08)' : 'rgb(242,246,249)';
+  const border = scheme === 'dark' ? 'hsla(0, 0%, 100%, 0.08)' : 'hsla(0, 0%, 0%, 0.08)';
+  const placeholderColor = scheme === 'dark' ? 'hsla(0, 0%, 100%, 0.55)' : 'hsla(0, 0%, 0%, 0.45)';
 
   return (
     <View style={[styles.wrap, { backgroundColor: bg, paddingTop: insets.top }]} testID='home-search-fake-header'>
@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingBottom: 10,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: 'rgba(0,0,0,0.08)',
+    borderBottomColor: 'hsla(0, 0%, 0%, 0.08)',
   },
   title: {
     paddingTop: vs(4),

@@ -49,7 +49,7 @@ export function OurCompanyScreen({ navigation }: Props) {
         { label: 'Генеральный директор', value: 'Малышев Сергей Константинович' },
         { label: 'Главный бухгалтер', value: 'Базротер Татьяна Васильевна' },
       ],
-      mapCaption: 'Ташкент • Узбекистан',
+      mapCaption: 'Москва • Россия',
     };
   }, []);
 

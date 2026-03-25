@@ -20,7 +20,7 @@ export const FavoritesTabs = memo(function FavoritesTabs({
 }) {
   const scheme = useColorScheme();
   const text = Colors[scheme].text;
-  const muted = scheme === 'dark' ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.45)';
+  const muted = scheme === 'dark' ? 'hsla(0, 0%, 100%, 0.55)' : 'hsla(0, 0%, 0%, 0.45)';
   const underline = text;
 
   return (
@@ -65,7 +65,7 @@ export const FavoritesTabs = memo(function FavoritesTabs({
 const styles = StyleSheet.create({
   wrap: {
     flexDirection: 'row',
-    borderBottomColor: 'rgba(0,0,0,0.1)',
+    borderBottomColor: 'hsla(0, 0%, 0%, 0.1)',
     borderBottomWidth: 1,
     marginHorizontal: s(12),
     gap: s(18),

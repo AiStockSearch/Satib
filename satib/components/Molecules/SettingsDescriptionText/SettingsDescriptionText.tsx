@@ -10,7 +10,7 @@ export const SettingsDescriptionText = memo(function SettingsDescriptionText({
   testID,
   variant = 't',
   weight = 'light',
-  color = 'rgba(0,0,0,0.45)',
+  color = 'hsla(0, 0%, 0%, 0.45)',
   style,
 }: SettingsDescriptionTextProps) {
   return (

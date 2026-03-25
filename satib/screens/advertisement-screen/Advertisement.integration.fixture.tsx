@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
 import type { AdvertisementItemModel, AdvertisementViewProps } from '@/types/advertisementScreen.types';
 
 import { AdvertisementScreenView } from './Advertisement.screen';
@@ -34,7 +35,7 @@ const sampleItems: AdvertisementItemModel[] = [
 
 function buildProps(overrides: Partial<AdvertisementViewProps> = {}): AdvertisementViewProps {
   return {
-    screenBg: '#F2F3F5',
+    screenBg: appRestyleThemeLight.colors.advertisementScreenCanvas,
     headerTitle: 'Мои объявления',
     cartCount: 5,
     filterLabel: 'Сортировать по',
@@ -152,8 +153,23 @@ export default {
           {...buildProps({
             activePromotionsModalVisible: true,
             activePromotionsItems: [
-              { id: 'top', title: 'Поднятие в топ', statusText: 'Осталось: 30 дней', iconName: 'chart.bar.fill', iconColor: '#6EC684', iconBg: 'rgba(110,198,132,0.18)' },
-              { id: 'price', title: 'Выделение цены', statusText: 'Осталось: 1 день', statusColor: '#DA354D', iconName: 'tag.fill', iconColor: '#F0A85E', iconBg: 'rgba(240,168,94,0.18)' },
+              {
+                id: 'top',
+                title: 'Поднятие в топ',
+                statusText: 'Осталось: 30 дней',
+                iconName: 'chart.bar.fill',
+                iconColor: appRestyleThemeLight.colors.promotionIconTop,
+                iconBg: appRestyleThemeLight.colors.promotionWashTop,
+              },
+              {
+                id: 'price',
+                title: 'Выделение цены',
+                statusText: 'Осталось: 1 день',
+                statusColor: appRestyleThemeLight.colors.promotionStatusInsufficient,
+                iconName: 'tag.fill',
+                iconColor: appRestyleThemeLight.colors.promotionIconPrice,
+                iconBg: appRestyleThemeLight.colors.promotionWashPrice,
+              },
             ],
           })}
         />
@@ -170,7 +186,7 @@ export default {
               { id: 'edit', label: 'Редактировать', iconName: 'pencil.and.outline' },
               { id: 'autorenew', label: 'Включить автопродление', iconName: 'arrow.triangle.2.circlepath' },
               { id: 'promotions', label: 'Активные продвижения', iconName: 'bolt' },
-              { id: 'deactivate', label: 'Деактивировать', iconName: 'trash', iconColor: '#DA354D', textColor: '#DA354D' },
+              { id: 'deactivate', label: 'Деактивировать', iconName: 'trash', destructive: true },
             ],
           })}
         />

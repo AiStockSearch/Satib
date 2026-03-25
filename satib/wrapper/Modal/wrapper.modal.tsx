@@ -4,29 +4,36 @@ import Animated, {
   FadeIn,
   FadeOut,
 } from 'react-native-reanimated';
+import { useTheme } from '@shopify/restyle';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import type { AppRestyleTheme } from '@/theme';
+import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
+
 import { ModalScrollContext } from './provider.modal';
 import { useModalStyles } from './styles';
 import { ModalGestureClose } from './wrapper.gesture';
-import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
 
 export const ModalWrapper = ({
   children,
   onClose,
   visible,
   withCenter = false,
-  backgroundColor = '#f2f2f3',
+  backgroundColor: backgroundColorProp,
   bottomSheet = false,
   useScrollView,
 }: {
   children: React.ReactNode;
   onClose: () => void;
   visible: boolean;
+  /** По умолчанию — `modalSheetCanvasBg` из Crystal-темы. */
   backgroundColor?: string;
   withCenter?: boolean;
   bottomSheet?: boolean;
   useScrollView?: boolean;
 }) => {
+  const theme = useTheme<AppRestyleTheme>();
+  const backgroundColor = backgroundColorProp ?? theme.colors.modalSheetCanvasBg;
   const insets = useSafeAreaInsets();
   const styles = useModalStyles();
   const { hideBottomTabs, showBottomTabs } = useBottomTabsVisibility();

@@ -64,13 +64,13 @@ export const ReviewsSummaryCard = memo(function ReviewsSummaryCard({
 const styles = StyleSheet.create({
   card: {
     borderRadius: 12,
-    backgroundColor: '#fff',
+    backgroundColor: 'white',
     paddingHorizontal: s(12),
     paddingTop: vs(10),
     paddingBottom: vs(10),
   },
   title: {
-    color: 'rgba(0,0,0,0.7)',
+    color: 'hsla(0, 0%, 0%, 0.7)',
   },
   contentRow: {
     marginTop: vs(8),
@@ -81,13 +81,13 @@ const styles = StyleSheet.create({
     width: s(84),
   },
   avg: {
-    color: '#232325',
+    color: 'rgb(35,35,37)',
     fontSize: 30,
     lineHeight: 34,
   },
   muted: {
     marginTop: vs(2),
-    color: 'rgba(0,0,0,0.45)',
+    color: 'hsla(0, 0%, 0%, 0.45)',
   },
   right: {
     flex: 1,
@@ -101,33 +101,33 @@ const styles = StyleSheet.create({
   },
   distLabel: {
     width: s(22),
-    color: 'rgba(0,0,0,0.55)',
+    color: 'hsla(0, 0%, 0%, 0.55)',
   },
   track: {
     flex: 1,
     height: 4,
     borderRadius: 999,
-    backgroundColor: 'rgba(0,0,0,0.12)',
+    backgroundColor: 'hsla(0, 0%, 0%, 0.12)',
     overflow: 'hidden',
   },
   fill: {
     height: '100%',
-    backgroundColor: '#78C88C',
+    backgroundColor: 'rgb(120,200,140)',
   },
   distPercent: {
     width: s(28),
     textAlign: 'right',
-    color: 'rgba(0,0,0,0.55)',
+    color: 'hsla(0, 0%, 0%, 0.55)',
   },
   hintWrap: {
     marginTop: vs(10),
     borderRadius: 8,
-    backgroundColor: '#F4F5F7',
+    backgroundColor: 'rgb(244,245,247)',
     paddingVertical: vs(8),
     paddingHorizontal: s(10),
   },
   hintText: {
-    color: 'rgba(0,0,0,0.55)',
+    color: 'hsla(0, 0%, 0%, 0.55)',
   },
 });
 

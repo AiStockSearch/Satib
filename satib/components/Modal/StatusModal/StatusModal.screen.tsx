@@ -1,28 +1,42 @@
 import React from 'react';
 import { Linking, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
 import { ModalButton } from '@/components/Molecules/Modal';
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
+import { ms } from '@/utils/scale';
 import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
 
-import { statusModalStyles as styles } from './StatusModal.styles';
+import { createStatusModalStyles } from './StatusModal.styles';
 import type { StatusModalIconType, StatusModalScreenProps } from './StatusModal.types';
-import { ms } from '@/utils/scale';
 
-const EMAIL_LINK_COLOR = '#4CB1F3';
 const EMAIL_REGEX = /([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/gi;
 
-function renderTextWithEmailLinks(text: string, keyPrefix: string, style?: object) {
+function renderTextWithEmailLinks(
+  text: string,
+  keyPrefix: string,
+  linkColor: string,
+  style?: object,
+) {
   const chunks = text.split(EMAIL_REGEX);
   return chunks.map((chunk, index) => {
     const isEmail = EMAIL_REGEX.test(chunk);
     EMAIL_REGEX.lastIndex = 0;
     if (!isEmail) {
       return (
-        <Typography key={`${keyPrefix}-text-${index}`} variant='caption' weight='light' style={[style,{
-          fontSize: ms(14),
-          lineHeight: ms(16)
-        }]}>
+        <Typography
+          key={`${keyPrefix}-text-${index}`}
+          variant='caption'
+          weight='light'
+          style={[
+            style,
+            {
+              fontSize: ms(14),
+              lineHeight: ms(16),
+            },
+          ]}
+        >
           {chunk}
         </Typography>
       );
@@ -37,7 +51,7 @@ function renderTextWithEmailLinks(text: string, keyPrefix: string, style?: objec
         key={`${keyPrefix}-email-${index}`}
         variant='caption'
         weight='medium'
-        style={[style, { color: EMAIL_LINK_COLOR, fontSize: ms(14), lineHeight: ms(16) }]}
+        style={[style, { color: linkColor, fontSize: ms(14), lineHeight: ms(16) }]}
         onPress={onPressEmail}
       >
         {chunk}
@@ -46,11 +60,21 @@ function renderTextWithEmailLinks(text: string, keyPrefix: string, style?: objec
   });
 }
 
-function StatusIcon({ iconType, accentColor }: { iconType: StatusModalIconType; accentColor: string }) {
+function StatusIcon({
+  iconType,
+  accentColor,
+  styles,
+}: {
+  iconType: StatusModalIconType;
+  accentColor: string;
+  styles: ReturnType<typeof createStatusModalStyles>;
+}) {
   if (iconType === 'mail') {
     return (
       <View style={styles.mailIconWrap}>
-        <Typography weight='bold' style={styles.mailGlyph}>@</Typography>
+        <Typography weight='bold' style={styles.mailGlyph}>
+          @
+        </Typography>
       </View>
     );
   }
@@ -58,7 +82,9 @@ function StatusIcon({ iconType, accentColor }: { iconType: StatusModalIconType; 
   return (
     <View style={[styles.successOuter, { backgroundColor: `${accentColor}33` }]}>
       <View style={[styles.successInner, { backgroundColor: accentColor }]}>
-        <Typography weight='bold' style={styles.successGlyph}>✓</Typography>
+        <Typography weight='bold' style={styles.successGlyph}>
+          ✓
+        </Typography>
       </View>
     </View>
   );
@@ -75,17 +101,25 @@ export function StatusModalScreen({
   testIDPrefix,
   highlightedText,
 }: StatusModalScreenProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = React.useMemo(() => createStatusModalStyles(theme.colors), [theme.colors]);
+  const linkColor = theme.colors.modalEmailLink;
+
   return (
     <ModalWrapper visible={visible} onClose={onClose} bottomSheet backgroundColor='transparent'>
       <View style={styles.card}>
-        <StatusIcon iconType={iconType} accentColor={accentColor} />
+        <StatusIcon iconType={iconType} accentColor={accentColor} styles={styles} />
         <Typography variant='heading2' weight='bold' style={styles.title}>
           {title}
         </Typography>
         <Typography variant='t' weight='light' style={styles.description}>
-          {renderTextWithEmailLinks(description, 'description')}
+          {renderTextWithEmailLinks(description, 'description', linkColor)}
           {highlightedText ? (
-            renderTextWithEmailLinks(highlightedText, 'highlighted', { color: accentColor, fontSize: ms(14), lineHeight: ms(16) })
+            renderTextWithEmailLinks(highlightedText, 'highlighted', linkColor, {
+              color: accentColor,
+              fontSize: ms(14),
+              lineHeight: ms(16),
+            })
           ) : null}
         </Typography>
         <ModalButton

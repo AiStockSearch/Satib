@@ -19,8 +19,8 @@ export const FavoritesEmptyState = memo(function FavoritesEmptyState({
 }) {
   const scheme = useColorScheme();
   const text = Colors[scheme].text;
-  const muted = scheme === 'dark' ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.45)';
-  const iconBg = scheme === 'dark' ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.05)';
+  const muted = scheme === 'dark' ? 'hsla(0, 0%, 100%, 0.55)' : 'hsla(0, 0%, 0%, 0.45)';
+  const iconBg = scheme === 'dark' ? 'hsla(0, 0%, 100%, 0.08)' : 'hsla(0, 0%, 0%, 0.05)';
 
   return (
     <View style={styles.wrap} testID='favorites-empty'>

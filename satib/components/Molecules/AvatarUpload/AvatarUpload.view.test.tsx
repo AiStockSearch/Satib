@@ -2,8 +2,16 @@
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
-import { AVATAR_UPLOAD_OVERLAY_SVG } from './AvatarUpload.constants';
+import { AppRestyleProvider } from '@/theme';
+
+import { buildAvatarUploadOverlaySvg } from './AvatarUpload.constants';
 import { AvatarUploadView } from './AvatarUpload.view';
+
+const TEST_OVERLAY_XML = buildAvatarUploadOverlaySvg({
+  circleFill: 'crimson',
+  circleStroke: 'navy',
+  innerFill: 'white',
+});
 
 describe('AvatarUploadView', () => {
   function createBaseProps() {
@@ -13,10 +21,10 @@ describe('AvatarUploadView', () => {
       isPicking: false,
       isSourceModalVisible: false,
       testID: 'settings-avatar',
-      overlayBg: 'rgba(255,255,255,0.9)',
-      bg: '#E6E8EB',
-      ring: 'rgba(0,0,0,0.08)',
-      overlaySvgXml: AVATAR_UPLOAD_OVERLAY_SVG,
+      overlayBg: 'hsla(0, 0%, 100%, 0.9)',
+      bg: 'lightgray',
+      ring: 'hsla(0, 0%, 0%, 0.08)',
+      overlaySvgXml: TEST_OVERLAY_XML,
       onPressOverlay: jest.fn(),
       onCloseSourceModal: jest.fn(),
       onPickFromCamera: jest.fn(),
@@ -24,9 +32,13 @@ describe('AvatarUploadView', () => {
     };
   }
 
+  function renderView(ui: React.ReactElement) {
+    return render(<AppRestyleProvider forcedScheme='light'>{ui}</AppRestyleProvider>);
+  }
+
   it('renders placeholder when uri is null', () => {
     const props = createBaseProps();
-    const { getByText, getByTestId } = render(<AvatarUploadView {...props} />);
+    const { getByText, getByTestId } = renderView(<AvatarUploadView {...props} />);
 
     expect(getByText('Фото')).toBeTruthy();
     expect(getByTestId('settings-avatar-placeholder')).toBeTruthy();
@@ -34,7 +46,7 @@ describe('AvatarUploadView', () => {
 
   it('calls onPressOverlay by overlay tap', () => {
     const props = createBaseProps();
-    const { getByTestId } = render(<AvatarUploadView {...props} />);
+    const { getByTestId } = renderView(<AvatarUploadView {...props} />);
 
     fireEvent.press(getByTestId('settings-avatar'));
     expect(props.onPressOverlay).toHaveBeenCalledTimes(1);
@@ -42,7 +54,7 @@ describe('AvatarUploadView', () => {
 
   it('renders source modal actions when visible', () => {
     const props = createBaseProps();
-    const { getByText } = render(<AvatarUploadView {...props} isSourceModalVisible />);
+    const { getByText } = renderView(<AvatarUploadView {...props} isSourceModalVisible />);
 
     expect(getByText('Закрыть')).toBeTruthy();
     expect(getByText('Камера')).toBeTruthy();
@@ -51,7 +63,7 @@ describe('AvatarUploadView', () => {
 
   it('calls modal action handlers', () => {
     const props = createBaseProps();
-    const { getByText } = render(<AvatarUploadView {...props} isSourceModalVisible />);
+    const { getByText } = renderView(<AvatarUploadView {...props} isSourceModalVisible />);
 
     fireEvent.press(getByText('Камера'));
     fireEvent.press(getByText('Библиотека фотографий'));
@@ -62,4 +74,3 @@ describe('AvatarUploadView', () => {
     expect(props.onCloseSourceModal).toHaveBeenCalledTimes(1);
   });
 });
-

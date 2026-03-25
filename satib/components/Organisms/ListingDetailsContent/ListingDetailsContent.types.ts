@@ -1,8 +1,10 @@
 import type { ReactElement } from 'react';
+import type { ImageSourcePropType } from 'react-native';
 
 export type ListingImageModel = {
   id: string;
-  uri: string;
+  uri?: string;
+  source?: ImageSourcePropType;
 };
 
 export type ListingCharacteristicModel = {

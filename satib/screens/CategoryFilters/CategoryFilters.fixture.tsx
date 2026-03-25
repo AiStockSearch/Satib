@@ -81,7 +81,7 @@ export default {
         vm={vm}
         diagonalOptions={DIAGONAL_OPTIONS}
         initialValues={initialValues}
-        pickedMap={{ lat: 41.311081, lng: 69.240562, address: 'Ташкент, центр', source: 'yandex' }}
+        pickedMap={{ lat: 55.7558, lng: 37.6173, address: 'Москва, центр', source: 'yandex' }}
         onOpenMapPicker={() => undefined}
         onMapSourceSelected={() => undefined}
         onClose={() => undefined}

@@ -54,6 +54,7 @@ describe('FavoritesContent', () => {
         onToggleLike={() => undefined}
         onRemoveSavedSearch={() => undefined}
         onClearSavedSearches={() => undefined}
+        onPressSavedSearch={() => undefined}
       />
     );
 

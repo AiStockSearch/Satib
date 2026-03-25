@@ -1,9 +1,11 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
 import { WalletAmountChip } from '@/components/Molecules/WalletAmountChip';
 import { WalletStepBadge } from '@/components/Molecules/WalletStepBadge';
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
 type WalletTopUpAmountSectionProps = {
@@ -16,6 +18,53 @@ type WalletTopUpAmountSectionProps = {
   isLoading?: boolean;
 };
 
+function createWalletTopUpAmountSectionStyles(colors: AppRestyleTheme['colors']) {
+  return StyleSheet.create({
+    card: {
+      borderRadius: ms(10),
+      backgroundColor: colors.walletTopUpSectionCardBg,
+      padding: s(14),
+      gap: vs(12),
+      marginTop: vs(12),
+      marginBottom: vs(12),
+    },
+    sectionHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: s(10),
+    },
+    sectionTitle: {
+      color: colors.walletTopUpSectionTitle,
+      fontSize: s(16),
+      lineHeight: vs(16),
+    },
+    amountInputWrap: {
+      borderRadius: ms(10),
+      backgroundColor: colors.walletTopUpAmountFieldBg,
+      minHeight: vs(38),
+      paddingHorizontal: s(14),
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    amountInput: {
+      flex: 1,
+      color: colors.walletTopUpAmountInput,
+      fontSize: ms(14),
+      lineHeight: ms(18),
+      fontFamily: 'InterDisplay-Medium',
+    },
+    amountSuffix: {
+      color: colors.walletTopUpAmountSuffix,
+      fontSize: s(12),
+      lineHeight: vs(12),
+    },
+    chipsRow: {
+      flexDirection: 'row',
+      gap: s(8),
+    },
+  });
+}
+
 export const WalletTopUpAmountSection = memo(function WalletTopUpAmountSection({
   title,
   amountValue,
@@ -25,6 +74,9 @@ export const WalletTopUpAmountSection = memo(function WalletTopUpAmountSection({
   onPressAmountChip,
   isLoading = false,
 }: WalletTopUpAmountSectionProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = useMemo(() => createWalletTopUpAmountSectionStyles(theme.colors), [theme.colors]);
+
   return (
     <View style={styles.card}>
       <View style={styles.sectionHeader}>
@@ -40,7 +92,7 @@ export const WalletTopUpAmountSection = memo(function WalletTopUpAmountSection({
           onChangeText={onChangeAmount}
           keyboardType='number-pad'
           placeholder='0'
-          placeholderTextColor='rgba(0,0,0,0.3)'
+          placeholderTextColor={theme.colors.modalTextFieldPlaceholder}
           style={styles.amountInput}
           testID='my-wallet-amount-input'
           editable={!isLoading}
@@ -56,49 +108,3 @@ export const WalletTopUpAmountSection = memo(function WalletTopUpAmountSection({
     </View>
   );
 });
-
-const styles = StyleSheet.create({
-  card: {
-    borderRadius: ms(10),
-    backgroundColor: '#fff',
-    padding: s(14),
-    gap: vs(12),
-    marginTop: vs(12),
-    marginBottom: vs(12),
-  },
-  sectionHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: s(10),
-  },
-  sectionTitle: {
-    color: '#2A2A2A',
-    fontSize: s(16),
-    lineHeight: vs(16),
-  },
-  amountInputWrap: {
-    borderRadius: ms(10),
-    backgroundColor: '#F4F4F4',
-    minHeight: vs(38),
-    paddingHorizontal: s(14),
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  amountInput: {
-    flex: 1,
-    color: '#1F1F1F',
-    fontSize: ms(14),
-    lineHeight: ms(18),
-    fontFamily: 'InterDisplay-Medium',
-  },
-  amountSuffix: {
-    color: 'rgba(0,0,0,0.45)',
-    fontSize: s(12),
-    lineHeight: vs(12),
-  },
-  chipsRow: {
-    flexDirection: 'row',
-    gap: s(8),
-  },
-});
-

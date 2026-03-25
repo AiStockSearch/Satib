@@ -20,7 +20,7 @@ const baseVm: OurCompanyViewModel = {
     { label: 'Юридический адрес', value: '105082, г. Ташкент, Спартаковская площадь, д. 16/15, стр. 6' },
     { label: 'ИНН', value: '9701048328' },
   ],
-  mapCaption: 'Ташкент • Узбекистан',
+  mapCaption: 'Москва • Россия',
 };
 
 function FixtureShell({ vm }: { vm: OurCompanyViewModel }) {

@@ -10,6 +10,14 @@ export default {
       onChangeText={() => {}}
     />
   ),
+  SingleLineLongValue: () => (
+    <ModalTextField
+      label='Имя'
+      value='Очень длинное значение поля ввода, чтобы проверить поведение верстки и обрезки текста'
+      placeholder='Введите текст'
+      onChangeText={() => {}}
+    />
+  ),
   TextArea: () => (
     <ModalTextField
       label='Комментарий'

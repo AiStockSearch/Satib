@@ -5,7 +5,9 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
-import { useColorScheme } from '@/components/useColorScheme';
+import { useTheme } from '@shopify/restyle';
+
+import type { AppRestyleTheme } from '@/theme';
 import type { AppStackParamList } from '@/navigation/types';
 
 import { ChatsView } from './Chats.screen';
@@ -61,10 +63,8 @@ const chatsMock: ChatItemModel[] = [
 
 export const ChatsScreen = memo(function ChatsScreen() {
   const { i18n } = useLingui();
-  const scheme = useColorScheme();
+  const theme = useTheme<AppRestyleTheme>();
   const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
-
-  const screenBg = scheme === 'dark' ? 'rgba(255,255,255,0.03)' : '#F2F3F5';
 
   const onPressBack = useCallback(() => {
     if (navigation.canGoBack()) {
@@ -83,7 +83,7 @@ export const ChatsScreen = memo(function ChatsScreen() {
 
   const viewProps = useMemo<ChatsViewProps>(
     () => ({
-      screenBg,
+      screenBg: theme.colors.chatListScreenCanvas,
       title: i18n._(t`Мои сообщения`),
       filterLabel: i18n._(t`Все сообщения`),
       supportTitle: i18n._(t`Чат-поддержка`),
@@ -94,7 +94,7 @@ export const ChatsScreen = memo(function ChatsScreen() {
       onPressFilter: () => undefined,
       onPressSearch: () => undefined,
     }),
-    [i18n, onPressBack, onPressChat, screenBg]
+    [i18n, onPressBack, onPressChat, theme.colors.chatListScreenCanvas]
   );
 
   return <ChatsView {...viewProps} />;

@@ -12,7 +12,7 @@ import { FavoritesScreen } from './Favorites.connected';
 function buildPaymos(count: number) {
   return Array.from({ length: count }).map((_, idx) => ({
     id: `pay-${idx + 1}`,
-    label: `Listing #${idx + 1}`,
+    label: `Listing №${idx + 1}`,
     meta: {
       price: 100000 + idx,
       currency: 'UZS',
@@ -38,7 +38,7 @@ function ScenarioPanel() {
           style={styles.button}
           onPress={() => {
             actions.mergePaymos(buildPaymos(150));
-            actions.mergePaymos([{ id: 'pay-151', label: 'Listing #151' }]);
+            actions.mergePaymos([{ id: 'pay-151', label: 'Listing №151' }]);
           }}
         >
           <Typography variant='caption'>+150 paymos</Typography>
@@ -51,7 +51,7 @@ function ScenarioPanel() {
             actions.togglePinnedPaymosId('pay-2');
           }}
         >
-          <Typography variant='caption'>pin #1/#2</Typography>
+          <Typography variant='caption'>pin №1/№2</Typography>
         </Pressable>
       </View>
 
@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
   },
   button: {
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: 'rgba(0,0,0,0.2)',
+    borderColor: 'hsla(0, 0%, 0%, 0.2)',
     borderRadius: 8,
     paddingHorizontal: s(10),
     paddingVertical: vs(6),

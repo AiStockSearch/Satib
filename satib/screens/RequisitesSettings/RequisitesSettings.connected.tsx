@@ -5,18 +5,14 @@ import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
 import { StatusModal } from '@/components/Modal/StatusModal';
-import { useColorScheme } from '@/components/useColorScheme';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
 
 import { RequisitesSettingsView } from './RequisitesSettings.screen';
 
 export const RequisitesSettingsScreen = memo(function RequisitesSettingsScreen() {
   const { i18n } = useLingui();
-  const scheme = useColorScheme();
   const navigation = useNavigation();
   const { visible, show, hide } = useModalVisible();
-
-  const screenBg = scheme === 'dark' ? 'rgba(255,255,255,0.03)' : '#F2F3F5';
 
   const title = i18n._(t`Реквизиты`);
   const companyNameLabel = i18n._(t`Юридическое название компании`);
@@ -90,7 +86,6 @@ export const RequisitesSettingsScreen = memo(function RequisitesSettingsScreen()
   return (
     <>
       <RequisitesSettingsView
-        screenBg={screenBg}
         title={title}
         onPressBack={onPressBack}
         companyNameLabel={companyNameLabel}
@@ -145,4 +140,3 @@ export const RequisitesSettingsScreen = memo(function RequisitesSettingsScreen()
     </>
   );
 });
-

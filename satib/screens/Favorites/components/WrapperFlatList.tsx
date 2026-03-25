@@ -15,12 +15,14 @@ export const WrapperFlatList = ({
   onToggleLike,
   onRemoveSavedSearch,
   onClearSavedSearches,
+  onPressSavedSearch,
   footerSpace,
 }: {
   vm: FavoritesViewModel;
   onToggleLike: (id: string) => void;
   onRemoveSavedSearch: (query: string) => void;
   onClearSavedSearches: () => void;
+  onPressSavedSearch: (queryKey: string) => void;
   footerSpace: StyleProp<ViewStyle>;
 }) => {
   if (vm.activeTab === 'favorites') {
@@ -65,7 +67,9 @@ export const WrapperFlatList = ({
       keyExtractor={(x) => x.id}
       contentContainerStyle={styles.savedContent}
       showsVerticalScrollIndicator={false}
-      renderItem={({ item }) => <SavedSearchCard item={item} onRemove={onRemoveSavedSearch} />}
+      renderItem={({ item }) => (
+        <SavedSearchCard item={item} onRemove={onRemoveSavedSearch} onPress={onPressSavedSearch} />
+      )}
       ListFooterComponent={
         <View style={styles.footer}>
           <Pressable

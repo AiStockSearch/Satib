@@ -48,7 +48,7 @@ const vm: AboutViewModel = {
     ctaLabel: 'Написать нам',
     items: [{ type: 'phone', label: 'Телефон', value: '+998' }],
   },
-  map: { caption: 'Ташкент • Узбекистан' },
+  map: { caption: 'Москва • Россия' },
   footer: { legalText: 'Legal', telegramLabel: 'Telegram', instagramLabel: 'Instagram' },
 };
 
@@ -75,7 +75,7 @@ describe('HomeContent integration', () => {
     expect(getByText('Функции')).toBeTruthy();
     expect(getByText('Скачивайте приложение!')).toBeTruthy();
     expect(getByText('Контакты')).toBeTruthy();
-    expect(getByText('Ташкент • Узбекистан')).toBeTruthy();
+    expect(getByText('Москва • Россия')).toBeTruthy();
 
     fireEvent.press(getByText('К покупкам'));
     fireEvent.press(getByText('App Store'));

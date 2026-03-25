@@ -117,12 +117,19 @@ export const HomeSubcategoriesHorizontalGridCarousel = memo(function HomeSubcate
   );
 });
 
-const cardBgPool = ['#E9F7EE', '#EAF1FF', '#FFF0E6', '#E9F3F8', '#F0E8FF', '#FDEFF3'];
+const cardBgPoolRgb = [
+  'rgb(233,247,238)',
+  'rgb(234,241,255)',
+  'rgb(255,240,230)',
+  'rgb(233,243,248)',
+  'rgb(240,232,255)',
+  'rgb(253,239,243)',
+];
 
 function getCardBg(id: string) {
   let hash = 0;
-  for (let i = 0; i < id.length; i += 1) hash = (hash + id.charCodeAt(i) * 17) % cardBgPool.length;
-  return cardBgPool[hash] ?? cardBgPool[0];
+  for (let i = 0; i < id.length; i += 1) hash = (hash + id.charCodeAt(i) * 17) % cardBgPoolRgb.length;
+  return cardBgPoolRgb[hash] ?? cardBgPoolRgb[0];
 }
 
 const styles = StyleSheet.create({
@@ -147,12 +154,12 @@ const styles = StyleSheet.create({
   dot: {
     height: 6,
     borderRadius: 999,
-    backgroundColor: 'rgba(0,0,0,0.22)',
+    backgroundColor: 'hsla(0, 0%, 0%, 0.22)',
     width: 6,
   },
   dotActive: {
     width: 18,
-    backgroundColor: 'rgba(0,0,0,0.55)',
+    backgroundColor: 'hsla(0, 0%, 0%, 0.55)',
   },
   dotInactive: {},
 });

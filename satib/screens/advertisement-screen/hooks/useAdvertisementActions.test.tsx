@@ -1,5 +1,8 @@
 /* eslint-disable lingui/no-unlocalized-strings */
+import React from 'react';
 import { act, renderHook } from '@testing-library/react-native';
+
+import { AppRestyleProvider } from '@/theme';
 
 import { useAdvertisementActions } from './useAdvertisementActions';
 
@@ -14,14 +17,24 @@ function setupModalMocks() {
   const listingActions = { show: jest.fn(), hide: jest.fn(), visible: false };
   const deactivate = { show: jest.fn(), hide: jest.fn(), visible: false };
   const statuses = { show: jest.fn(), hide: jest.fn(), visible: false };
+  const payment = { show: jest.fn(), hide: jest.fn(), visible: false };
+  const autoRenewSuccess = { show: jest.fn(), hide: jest.fn(), visible: false };
+  const autoRenewFail = { show: jest.fn(), hide: jest.fn(), visible: false };
 
   mockUseModalVisible
     .mockReturnValueOnce(activePromotions)
     .mockReturnValueOnce(listingActions)
     .mockReturnValueOnce(deactivate)
-    .mockReturnValueOnce(statuses);
+    .mockReturnValueOnce(statuses)
+    .mockReturnValueOnce(payment)
+    .mockReturnValueOnce(autoRenewSuccess)
+    .mockReturnValueOnce(autoRenewFail);
 
-  return { activePromotions, listingActions, deactivate, statuses };
+  return { activePromotions, listingActions, deactivate, statuses, payment, autoRenewSuccess, autoRenewFail };
+}
+
+function hookWrapper({ children }: { children: React.ReactNode }) {
+  return <AppRestyleProvider forcedScheme='light'>{children}</AppRestyleProvider>;
 }
 
 describe('useAdvertisementActions', () => {
@@ -31,7 +44,7 @@ describe('useAdvertisementActions', () => {
 
   it('opens delete/listing/status modals from handlers', () => {
     const refs = setupModalMocks();
-    const { result } = renderHook(() => useAdvertisementActions());
+    const { result } = renderHook(() => useAdvertisementActions(), { wrapper: hookWrapper });
 
     act(() => {
       result.current.onPressDelete('ad-1');
@@ -46,7 +59,7 @@ describe('useAdvertisementActions', () => {
 
   it('routes listing action to promotions flow', () => {
     const refs = setupModalMocks();
-    const { result } = renderHook(() => useAdvertisementActions());
+    const { result } = renderHook(() => useAdvertisementActions(), { wrapper: hookWrapper });
 
     act(() => {
       result.current.onSelectListingAction('promotions');
@@ -59,7 +72,7 @@ describe('useAdvertisementActions', () => {
 
   it('routes listing action to deactivate flow and confirm closes modal', () => {
     const refs = setupModalMocks();
-    const { result } = renderHook(() => useAdvertisementActions());
+    const { result } = renderHook(() => useAdvertisementActions(), { wrapper: hookWrapper });
 
     act(() => {
       result.current.onSelectListingAction('deactivate');
@@ -73,7 +86,7 @@ describe('useAdvertisementActions', () => {
 
   it('hides status modal on status selection', () => {
     const refs = setupModalMocks();
-    const { result } = renderHook(() => useAdvertisementActions());
+    const { result } = renderHook(() => useAdvertisementActions(), { wrapper: hookWrapper });
 
     act(() => {
       result.current.onSelectStatusListItem('active');
@@ -84,7 +97,7 @@ describe('useAdvertisementActions', () => {
 
   it('only closes listing actions for non-special action', () => {
     const refs = setupModalMocks();
-    const { result } = renderHook(() => useAdvertisementActions());
+    const { result } = renderHook(() => useAdvertisementActions(), { wrapper: hookWrapper });
 
     act(() => {
       result.current.onSelectListingAction('edit');

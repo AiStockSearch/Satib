@@ -1,14 +1,49 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
 import { WalletBalanceCard } from '@/components/Organisms/WalletBalanceCard';
 import { WalletTopUpAmountSection } from '@/components/Organisms/WalletTopUpAmountSection';
 import { WalletTopUpFooter } from '@/components/Organisms/WalletTopUpFooter';
 import { WalletTopUpMethodSection } from '@/components/Organisms/WalletTopUpMethodSection';
+import type { AppRestyleTheme } from '@/theme';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { s, vs } from '@/utils/scale';
 
 import type { MyWalletViewProps } from './MyWallet.types';
+
+function createMyWalletScreenStyles(colors: AppRestyleTheme['colors']) {
+  return StyleSheet.create({
+    screen: {
+      flex: 1,
+      backgroundColor: colors.walletTopUpScreenCanvas,
+    },
+    loadingContainer: {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      right: 0,
+      bottom: 0,
+      backgroundColor: colors.modalWrapperOverlayScrim,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    body: {
+      flex: 1,
+      justifyContent: 'space-between',
+    },
+    content: {
+      paddingHorizontal: s(16),
+      paddingTop: vs(8),
+      paddingBottom: vs(12),
+      gap: vs(14),
+    },
+    contentLocked: {
+      opacity: 0.72,
+      position: 'relative',
+    },
+  });
+}
 
 export const MyWalletView = memo(function MyWalletView({
   headerTitle,
@@ -33,6 +68,9 @@ export const MyWalletView = memo(function MyWalletView({
   onSelectMethod,
   onPressTopUp,
 }: MyWalletViewProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = useMemo(() => createMyWalletScreenStyles(theme.colors), [theme.colors]);
+
   return (
     <View style={styles.screen} testID='my-wallet-screen'>
       <AppHeader title={headerTitle} canGoBack onPressBack={onPressBack} />
@@ -63,7 +101,7 @@ export const MyWalletView = memo(function MyWalletView({
             />
             {isLoading && (
               <View style={styles.loadingContainer}>
-                <ActivityIndicator size='small' color='#72C58A' />
+                <ActivityIndicator size='small' color={theme.colors.walletTopUpLoadingSpinner} />
               </View>
             )}
           </View>
@@ -80,33 +118,4 @@ export const MyWalletView = memo(function MyWalletView({
       </View>
     </View>
   );
-});
-
-const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: '#F3F4F6',
-  },
-  loadingContainer: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-  },
-  body: {
-    flex: 1,
-    justifyContent: 'space-between',
-  },
-  content: {
-    paddingHorizontal: s(16),
-    paddingTop: vs(8),
-    paddingBottom: vs(12),
-    gap: vs(14),
-  },
-  contentLocked: {
-    opacity: 0.72,
-    position: 'relative',
-  },
 });

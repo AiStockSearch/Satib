@@ -46,5 +46,7 @@ export type FavoritesHandlers = {
   onToggleLike: (id: string) => void;
   onRemoveSavedSearch: (query: string) => void;
   onClearSavedSearches: () => void;
+  /** Тап по карточке сохранённого поиска (не по крестику) — открыть действия «Применить» / «Редактировать». */
+  onPressSavedSearch: (queryKey: string) => void;
 };
 

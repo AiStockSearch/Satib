@@ -1,5 +1,6 @@
 import React from 'react';
-import { ImageBackground, Pressable, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
+import { AppImageBackground } from '@/components/Molecules/AppImage';
 
 import { Typography } from '@/components/Typography';
 import { ms, s, vs } from '@/utils/scale';
@@ -14,7 +15,12 @@ type HowToOrderSupportCardProps = {
 
 export function HowToOrderSupportCard({ title, description, buttonLabel }: HowToOrderSupportCardProps) {
   return (
-    <ImageBackground source={{ uri: supportImageUri }} style={styles.supportCard} imageStyle={styles.supportCardImage}>
+    <AppImageBackground
+      source={{ uri: supportImageUri }}
+      style={styles.supportCard}
+      imageStyle={styles.supportCardImage}
+      contentFit='cover'
+    >
       <Typography variant='h1' family='inter' weight='semibold' style={styles.supportTitle}>
         {title}
       </Typography>
@@ -28,7 +34,7 @@ export function HowToOrderSupportCard({ title, description, buttonLabel }: HowTo
           {buttonLabel}
         </Typography>
       </Pressable>
-    </ImageBackground>
+    </AppImageBackground>
   );
 }
 

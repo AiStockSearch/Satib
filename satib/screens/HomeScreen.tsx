@@ -22,7 +22,7 @@ export function HomeScreen({ navigation }: Props) {
       <Text style={styles.title}>
         <Trans>Главная</Trans>
       </Text>
-      <View style={styles.separator} lightColor='#eee' darkColor='rgba(255,255,255,0.1)' />
+      <View style={styles.separator} lightColor='rgb(238,238,238)' darkColor='hsla(0, 0%, 100%, 0.1)' />
       <EditScreenInfo path='screens/HomeScreen.tsx' />
 
       <Pressable
@@ -60,11 +60,11 @@ const styles = StyleSheet.create({
     borderRadius: ms(10),
     paddingHorizontal: s(16),
     paddingVertical: vs(12),
-    backgroundColor: '#2e78b7',
+    backgroundColor: 'rgb(46,120,183)',
     marginTop: vs(12),
   },
   buttonText: {
-    color: '#fff',
+    color: 'white',
     fontWeight: '700',
   },
 });

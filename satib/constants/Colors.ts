@@ -1,19 +1,25 @@
-const tintColorLight = '#2f95dc';
-const tintColorDark = '#fff';
+/**
+ * @deprecated Prefer `useTheme<AppRestyleTheme>()` + семантические ключи из `restyleTheme`.
+ * Оставлен для постепенной миграции legacy-компонентов: значения берутся из Crystal-темы, без hex.
+ */
+import { appRestyleThemeDark, appRestyleThemeLight } from '@/theme/restyleTheme';
+
+const light = appRestyleThemeLight.colors;
+const dark = appRestyleThemeDark.colors;
 
 export default {
   light: {
-    text: '#000',
-    background: '#fff',
-    tint: tintColorLight,
-    tabIconDefault: '#ccc',
-    tabIconSelected: tintColorLight,
+    text: light.body,
+    background: light.backgroundRegular,
+    tint: light.tabIconActive,
+    tabIconDefault: light.tabMutedForeground,
+    tabIconSelected: light.tabIconActive,
   },
   dark: {
-    text: '#fff',
-    background: '#000',
-    tint: tintColorDark,
-    tabIconDefault: '#ccc',
-    tabIconSelected: tintColorDark,
+    text: dark.body,
+    background: dark.backgroundRegular,
+    tint: dark.tabIconActive,
+    tabIconDefault: dark.tabMutedForeground,
+    tabIconSelected: dark.tabIconActive,
   },
-};
+} as const;

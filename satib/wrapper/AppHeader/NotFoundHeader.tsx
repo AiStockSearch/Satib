@@ -1,5 +1,6 @@
 import React from 'react';
-import { Image, StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
+import { AppImage } from '@/components/Molecules/AppImage';
 
 import { ms, s, vs } from '@/utils/scale';
 
@@ -19,9 +20,9 @@ export type NotFoundHeaderProps = {
 function BellIcon() {
   return (
     <View style={styles.bellOuter} testID='not-found-bell-icon'>
-      <Image source={imgUnion} style={styles.bellUnion} />
-      <Image source={imgEllipse33} style={styles.bellEllipse33} />
-      <Image source={imgEllipse2579} style={styles.bellEllipse2579} />
+      <AppImage source={imgUnion} containerStyle={styles.bellUnion} imageStyle={styles.bellUnion} contentFit='contain' />
+      <AppImage source={imgEllipse33} containerStyle={styles.bellEllipse33} imageStyle={styles.bellEllipse33} contentFit='contain' />
+      <AppImage source={imgEllipse2579} containerStyle={styles.bellEllipse2579} imageStyle={styles.bellEllipse2579} contentFit='contain' />
     </View>
   );
 }
@@ -30,7 +31,7 @@ export function NotFoundHeader(props: NotFoundHeaderProps) {
   return (
     <View style={styles.header}>
       <View style={styles.searchBox}>
-        <Image source={imgSearch} style={styles.searchIcon} />
+        <AppImage source={imgSearch} containerStyle={styles.searchIcon} imageStyle={styles.searchIcon} contentFit='contain' />
         <TextInput
           value=''
           placeholder={props.searchPlaceholder}
@@ -46,7 +47,7 @@ export function NotFoundHeader(props: NotFoundHeaderProps) {
         style={styles.menuButton}
         testID='not-found-menu-button'
       >
-        <Image source={imgMenu} style={styles.menuIcon} />
+        <AppImage source={imgMenu} containerStyle={styles.menuIcon} imageStyle={styles.menuIcon} contentFit='contain' />
       </TouchableOpacity>
 
       <TouchableOpacity

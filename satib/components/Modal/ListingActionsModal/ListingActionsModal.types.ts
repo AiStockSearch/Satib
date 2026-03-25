@@ -6,6 +6,9 @@ export type ListingActionItem = {
   iconName?: string;
   icon?: ReactNode;
   iconColor?: string;
+  /** Деструктивное действие (красный текст) без хардкода hex в screen. */
+  destructive?: boolean;
+  /** @deprecated Предпочтительно `destructive`. */
   textColor?: string;
 };
 

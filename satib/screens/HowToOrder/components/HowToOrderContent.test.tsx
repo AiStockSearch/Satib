@@ -3,7 +3,7 @@ import { render } from '@testing-library/react-native';
 
 import { HowToOrderContent } from './HowToOrderContent';
 
-jest.mock('@/components/AppHeader', () => {
+jest.mock('@/wrapper/AppHeader', () => {
   const React = require('react');
   const { View } = require('react-native');
   return {

@@ -22,6 +22,20 @@ export default {
       onPressMore={() => undefined}
     />
   ),
+  LongTitle: () => (
+    <AdvertisementCard
+      item={{
+        ...itemBase,
+        id: 'ad-3',
+        status: 'active',
+        title: 'Очень длинный заголовок объявления для проверки устойчивости карточки и переноса текста',
+      }}
+      onPressAdvertise={() => undefined}
+      onPressEdit={() => undefined}
+      onPressDelete={() => undefined}
+      onPressMore={() => undefined}
+    />
+  ),
   Moderation: () => (
     <AdvertisementCard
       item={{ ...itemBase, id: 'ad-2', status: 'moderation' }}

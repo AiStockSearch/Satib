@@ -7,11 +7,59 @@ export type RootStackParamList = {
 };
 
 export type AuthStackParamList = {
-  SignIn: undefined;
+  SignInSmsStart: { initialMode?: 'login' | 'register' } | undefined;
+  SignInSmsConfirm: { phone: string; mode: 'login' | 'register' };
+};
+
+export type CategoryFiltersRouteParams =
+  | {
+      pickedMap?: {
+        lat: number;
+        lng: number;
+        address: string;
+        source: 'yandex' | 'webview';
+      };
+      /** Ключ сохранённого поиска (`getSavedSearchQueryKey`) — форма префиллится только этим запросом. */
+      focusSavedSearchKey?: string;
+    }
+  | undefined;
+
+export type MapPickerBrowseResult = {
+  lat: number;
+  lng: number;
+  address: string;
+};
+
+export type CategoryFiltersMapPickerRouteParams = {
+  source: 'yandex' | 'webview';
+  initialAddress?: string;
+  initialLat?: number;
+  initialLng?: number;
+  /** Подпись населённого пункта в шапке карты (например первая часть location из фильтров). */
+  cityLabel?: string;
+  /** Число активных фильтров для бейджа на кнопке фильтра в шапке. */
+  activeFiltersCount?: number;
+  /** true: открыто с экрана объявления — «Сохранить» только закрывает экран, без записи в фильтры */
+  browseOnly?: boolean;
+  /** При browseOnly: вернуть выбранную точку на экран объявления (id из листинга). */
+  browseReturnItemId?: string;
+  browseReturnTitle?: string;
+  /** true — не показывать блок широта/долгота/адрес (только карта и кнопки). */
+  hideCoordinateFields?: boolean;
+  /** true — скрыть только поле адреса (координаты остаются), если форма видна. */
+  hideAddressField?: boolean;
+};
+
+/** Экраны стека «Дом» (HomeRouteStack): фильтры и map picker живут только здесь. */
+export type HomeStackParamList = {
+  Home: undefined;
+  RealEstateCategory: undefined;
+  CategoryFilters: CategoryFiltersRouteParams;
+  CategoryFiltersMapPicker: CategoryFiltersMapPickerRouteParams;
 };
 
 export type AppStackParamList = {
-  Home: undefined;
+  Home: NavigatorScreenParams<HomeStackParamList>;
   Profile: undefined;
   Settings: undefined;
   About: undefined;
@@ -26,7 +74,7 @@ export type AppStackParamList = {
   RequisitesSettings: undefined;
   DeleteAccount: undefined;
   CreateListing: undefined;
-  Details: { itemId: string; title?: string };
+  Details: { itemId: string; title?: string; mapPickerBrowseResult?: MapPickerBrowseResult };
   Notifications: undefined;
   NotificationsSettings: undefined;
   Advertisement: undefined;
@@ -42,20 +90,6 @@ export type AppStackParamList = {
   NotFound: undefined;
   HowToOrder: undefined;
   RealEstateCategory: undefined;
-  CategoryFilters:
-    | {
-        pickedMap?: {
-          lat: number;
-          lng: number;
-          address: string;
-          source: 'yandex' | 'webview';
-        };
-      }
-    | undefined;
-  CategoryFiltersMapPicker: {
-    source: 'yandex' | 'webview';
-    initialAddress?: string;
-    initialLat?: number;
-    initialLng?: number;
-  };
+  CategoryFilters: CategoryFiltersRouteParams;
+  CategoryFiltersMapPicker: CategoryFiltersMapPickerRouteParams;
 };

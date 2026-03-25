@@ -127,7 +127,7 @@ export function AboutScreen({ navigation }: Props) {
         ],
       },
       map: {
-        caption: i18n._(t`Ташкент • Узбекистан`),
+        caption: i18n._(t`Москва • Россия`),
       },
       footer: {
         legalText: i18n._(

@@ -41,7 +41,7 @@ const baseVm: AboutViewModel = {
     items: [{ type: 'phone', label: 'Телефон', value: '+998-71-120-55-00' }],
   },
   map: {
-    caption: 'Ташкент • Узбекистан',
+    caption: 'Москва • Россия',
   },
   footer: {
     legalText: 'Legal',

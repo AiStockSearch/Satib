@@ -11,23 +11,23 @@ export const AdvertisementCountsRow = memo(function AdvertisementCountsRow({ cou
   return (
     <View style={styles.countsRow}>
       <View style={styles.countCell}>
-        <SymbolView name={'eye' as any} size={14} tintColor='rgba(0,0,0,0.35)' />
+        <SymbolView name={'eye' as any} size={14} tintColor='hsla(0, 0%, 0%, 0.35)' />
         <Text style={styles.countText}>{counts.views}</Text>
       </View>
       <View style={styles.countCell}>
-        <SymbolView name={'heart.fill' as any} size={14} tintColor='rgba(0,0,0,0.35)' />
+        <SymbolView name={'heart.fill' as any} size={14} tintColor='hsla(0, 0%, 0%, 0.35)' />
         <Text style={styles.countText}>{counts.likes}</Text>
       </View>
       <View style={styles.countCell}>
-        <SymbolView name={'message' as any} size={14} tintColor='rgba(0,0,0,0.35)' />
+        <SymbolView name={'message' as any} size={14} tintColor='hsla(0, 0%, 0%, 0.35)' />
         <Text style={styles.countText}>{counts.messages}</Text>
       </View>
       <View style={styles.countCell}>
-        <SymbolView name={'bubble.left.and.bubble.right' as any} size={14} tintColor='rgba(0,0,0,0.35)' />
+        <SymbolView name={'bubble.left.and.bubble.right' as any} size={14} tintColor='hsla(0, 0%, 0%, 0.35)' />
         <Text style={styles.countText}>{counts.comments}</Text>
       </View>
       <View style={styles.countCell}>
-        <SymbolView name={'bookmark' as any} size={14} tintColor='rgba(0,0,0,0.35)' />
+        <SymbolView name={'bookmark' as any} size={14} tintColor='hsla(0, 0%, 0%, 0.35)' />
         <Text style={styles.countText}>{counts.saves}</Text>
       </View>
     </View>
@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
   },
   countText: {
     fontSize: vs(12),
-    color: 'rgba(0,0,0,0.45)',
+    color: 'hsla(0, 0%, 0%, 0.45)',
   },
 });
 

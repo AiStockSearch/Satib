@@ -3,6 +3,8 @@ import React from 'react';
 import { act, render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { AppRestyleProvider } from '@/theme';
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
 
 import AdvertisementScreen from './Advertisement.connected';
 import {
@@ -34,10 +36,6 @@ jest.mock('@react-navigation/native', () => ({
   }),
 }));
 
-jest.mock('@/components/useColorScheme', () => ({
-  useColorScheme: () => 'light',
-}));
-
 jest.mock('@/utils/searchModalAnalytics', () => ({
   trackSearchModalOpen: jest.fn(),
   trackSearchModalQueryChange: jest.fn(),
@@ -45,6 +43,16 @@ jest.mock('@/utils/searchModalAnalytics', () => ({
   trackSearchModalLoadMore: jest.fn(),
   trackSearchModalClose: jest.fn(),
 }));
+
+function renderConnected() {
+  return render(
+    <AppRestyleProvider forcedScheme='light'>
+      <LinguiProvider>
+        <AdvertisementScreen />
+      </LinguiProvider>
+    </AppRestyleProvider>
+  );
+}
 
 describe('Advertisement.connected', () => {
   beforeEach(() => {
@@ -55,11 +63,7 @@ describe('Advertisement.connected', () => {
   it('passes localized header, filter label and mock items', () => {
     mockCanGoBack.mockReturnValue(true);
 
-    render(
-      <LinguiProvider>
-        <AdvertisementScreen />
-      </LinguiProvider>
-    );
+    renderConnected();
 
     expect(capturedProps.headerTitle).toBe('Мои объявления');
     expect(capturedProps.filterLabel).toBe('Сортировать по');
@@ -70,16 +74,13 @@ describe('Advertisement.connected', () => {
     expect(capturedProps.listRef).toBeDefined();
     expect(typeof capturedProps.onListLoadMore).toBe('function');
     expect(capturedProps.cartCount).toBe(5);
+    expect(capturedProps.screenBg).toBe(appRestyleThemeLight.colors.advertisementScreenCanvas);
   });
 
   it('updates sort key and filter label after selecting sorting option', () => {
     mockCanGoBack.mockReturnValue(true);
 
-    render(
-      <LinguiProvider>
-        <AdvertisementScreen />
-      </LinguiProvider>
-    );
+    renderConnected();
 
     expect(capturedProps.filterLabel).toBe('Сортировать по');
     expect(capturedProps.filterDescription).toBe('Новые');
@@ -96,11 +97,7 @@ describe('Advertisement.connected', () => {
   it('goBack when canGoBack=true', () => {
     mockCanGoBack.mockReturnValue(true);
 
-    render(
-      <LinguiProvider>
-        <AdvertisementScreen />
-      </LinguiProvider>
-    );
+    renderConnected();
 
     capturedProps.onPressBack();
     expect(mockGoBack).toHaveBeenCalledTimes(1);
@@ -110,11 +107,7 @@ describe('Advertisement.connected', () => {
   it('navigates to Profile when canGoBack=false', () => {
     mockCanGoBack.mockReturnValue(false);
 
-    render(
-      <LinguiProvider>
-        <AdvertisementScreen />
-      </LinguiProvider>
-    );
+    renderConnected();
 
     capturedProps.onPressBack();
     expect(mockNavigate).toHaveBeenCalledWith('Profile');
@@ -124,11 +117,7 @@ describe('Advertisement.connected', () => {
     jest.useFakeTimers();
     mockCanGoBack.mockReturnValue(true);
 
-    render(
-      <LinguiProvider>
-        <AdvertisementScreen />
-      </LinguiProvider>
-    );
+    renderConnected();
 
     act(() => {
       capturedProps.onPressSearch();
@@ -149,11 +138,7 @@ describe('Advertisement.connected', () => {
     jest.useFakeTimers();
     mockCanGoBack.mockReturnValue(true);
 
-    render(
-      <LinguiProvider>
-        <AdvertisementScreen />
-      </LinguiProvider>
-    );
+    renderConnected();
 
     act(() => {
       capturedProps.onSearchModalQueryChange('ap');
@@ -177,11 +162,7 @@ describe('Advertisement.connected', () => {
     jest.useFakeTimers();
     mockCanGoBack.mockReturnValue(true);
 
-    render(
-      <LinguiProvider>
-        <AdvertisementScreen />
-      </LinguiProvider>
-    );
+    renderConnected();
 
     act(() => {
       capturedProps.onPressSearch();

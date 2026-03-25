@@ -1,13 +1,14 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React, { memo, type ReactNode } from 'react';
-import { Image, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 import { SymbolView } from 'expo-symbols';
 import { SvgXml } from 'react-native-svg';
+import { AppImage } from '@/components/Molecules/AppImage';
 
 import { IllustratedEmptyState } from '@/components/Organisms/IllustratedEmptyState';
 import { Typography } from '@/components/Typography';
-import { useColorScheme } from '@/components/useColorScheme';
-import Colors from '@/constants/Colors';
+import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
 import {
@@ -41,19 +42,16 @@ export const MarketingValuesBlock = memo(function MarketingValuesBlock({
   emptyIllustration,
   emptyIllustrationBackdrop,
 }: MarketingValuesBlockProps) {
-  const scheme = useColorScheme();
-  const headerColor = Colors[scheme].text;
-  const subtitleMuted = scheme === 'dark' ? 'rgba(255,255,255,0.65)' : 'rgba(15,23,36,0.65)';
-  const symbolTint = scheme === 'dark' ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.45)';
+  const { colors } = useTheme<AppRestyleTheme>();
 
   if (items.length === 0) {
     return (
       <View style={styles.root} testID={testID}>
         <View style={styles.header}>
-          <Typography variant='heading2' weight='bold' style={[styles.title, { color: headerColor }]}>
+          <Typography variant='heading2' weight='bold' style={[styles.title, { color: colors.foregroundRegular }]}>
             {title}
           </Typography>
-          <Typography variant='caption' style={[styles.subtitle, { color: subtitleMuted }]}>
+          <Typography variant='caption' style={[styles.subtitle, { color: colors.marketingValuesSubtitle }]}>
             {subtitle}
           </Typography>
         </View>
@@ -70,7 +68,7 @@ export const MarketingValuesBlock = memo(function MarketingValuesBlock({
               <SymbolView
                 name={{ ios: 'doc.text.magnifyingglass', android: 'find_in_page', web: 'find_in_page' }}
                 size={s(28)}
-                tintColor={symbolTint}
+                tintColor={colors.marketingValuesSymbolTint}
               />
             )
           }
@@ -82,10 +80,10 @@ export const MarketingValuesBlock = memo(function MarketingValuesBlock({
   return (
     <View style={styles.root} testID={testID}>
       <View style={styles.header}>
-        <Typography variant='heading2' weight='bold' style={[styles.title, { color: headerColor }]}>
+        <Typography variant='heading2' weight='bold' style={[styles.title, { color: colors.foregroundRegular }]}>
           {title}
         </Typography>
-        <Typography variant='caption' style={[styles.subtitle, { color: subtitleMuted }]}>
+        <Typography variant='caption' style={[styles.subtitle, { color: colors.marketingValuesSubtitle }]}>
           {subtitle}
         </Typography>
       </View>
@@ -102,7 +100,12 @@ export const MarketingValuesBlock = memo(function MarketingValuesBlock({
             ]}
           >
             <View style={styles.imageWrap}>
-              <Image source={MARKETING_VALUES_IMAGES[index % MARKETING_VALUES_IMAGES.length]} style={styles.image} />
+              <AppImage
+                source={MARKETING_VALUES_IMAGES[index % MARKETING_VALUES_IMAGES.length]}
+                containerStyle={styles.image}
+                imageStyle={styles.image}
+                contentFit='cover'
+              />
             </View>
             <View style={styles.contentRow}>
               <View style={styles.textCol}>
@@ -112,7 +115,7 @@ export const MarketingValuesBlock = memo(function MarketingValuesBlock({
                     {it.title}
                   </Typography>
                 </View>
-                <Typography variant='caption' style={styles.cardDesc}>
+                <Typography variant='caption' style={[styles.cardDesc, { color: colors.marketingValuesDescription }]}>
                   {it.description}
                 </Typography>
               </View>
@@ -186,7 +189,6 @@ const styles = StyleSheet.create({
     marginTop: vs(8),
     fontSize: ms(12),
     lineHeight: vs(14),
-    color: '#0F1724',
     opacity: 0.65,
   },
 });

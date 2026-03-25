@@ -1,6 +1,14 @@
 import { Pressable, Text, View } from 'react-native';
 import { fireEvent, render, waitFor } from '@testing-library/react-native';
 
+jest.mock('@react-navigation/native', () => {
+  const actual = jest.requireActual('@react-navigation/native');
+  return {
+    ...actual,
+    useNavigation: () => ({ navigate: jest.fn() }),
+  };
+});
+
 import { EventBus } from '@/core/events/EventBus';
 import { AppCoreProvider } from '@/core/react/AppCoreProvider';
 import { useFamous } from '@/core/react/contexts/FamousContext';
@@ -22,6 +30,44 @@ jest.mock('react-native-safe-area-context', () => {
   return {
     SafeAreaProvider: ({ children }: { children: unknown }) => children,
     useSafeAreaInsets: () => ({ top: 0, right: 0, bottom: 0, left: 0 }),
+  };
+});
+
+jest.mock('./components/SavedSearchActionsSheet', () => ({
+  SavedSearchActionsSheet: () => null,
+}));
+
+jest.mock('@/components/Modal/ActionModal', () => {
+  const React = require('react');
+  const { Pressable, View } = require('react-native');
+  return {
+    ActionModal: ({
+      visible,
+      onPrimaryPress,
+      onSecondaryPress,
+      testIDPrefix = 'action-modal',
+    }: {
+      visible: boolean;
+      onPrimaryPress: () => void;
+      onSecondaryPress: () => void;
+      testIDPrefix?: string;
+    }) => {
+      if (!visible) return null;
+      return React.createElement(
+        View,
+        { testID: `${testIDPrefix}-mock-root` },
+        React.createElement(Pressable, {
+          accessibilityRole: 'button',
+          testID: `${testIDPrefix}-primary`,
+          onPress: onPrimaryPress,
+        }),
+        React.createElement(Pressable, {
+          accessibilityRole: 'button',
+          testID: `${testIDPrefix}-secondary`,
+          onPress: onSecondaryPress,
+        })
+      );
+    },
   };
 });
 
@@ -131,11 +177,19 @@ describe('Favorites + Famous core integration', () => {
     fireEvent.press(screen.getByTestId('favorites-tab-savedSearches'));
     fireEvent.press(screen.getByTestId('saved-search-remove-Аренда Ташкент-0'));
     await waitFor(() => {
+      expect(screen.getByTestId('favorites-saved-search-remove-primary')).toBeTruthy();
+    });
+    fireEvent.press(screen.getByTestId('favorites-saved-search-remove-primary'));
+    await waitFor(() => {
       expect(screen.getByTestId('probe-search-count').props.children).toBe(1);
     });
 
     // Clear all saved searches.
     fireEvent.press(screen.getByTestId('saved-search-clear-all'));
+    await waitFor(() => {
+      expect(screen.getByTestId('favorites-saved-search-clear-all-primary')).toBeTruthy();
+    });
+    fireEvent.press(screen.getByTestId('favorites-saved-search-clear-all-primary'));
     await waitFor(() => {
       expect(screen.getByTestId('probe-search-count').props.children).toBe(0);
       expect(screen.getByTestId('favorites-empty')).toBeTruthy();

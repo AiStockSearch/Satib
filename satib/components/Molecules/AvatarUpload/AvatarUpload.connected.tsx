@@ -1,11 +1,10 @@
-import React, { memo } from 'react';
-import { useMemo } from 'react';
+import React, { memo, useMemo } from 'react';
+import { useTheme } from '@shopify/restyle';
 
-import { useColorScheme } from '@/components/useColorScheme';
+import type { AppRestyleTheme } from '@/theme';
 import { s } from '@/utils/scale';
 
-import { getAvatarUploadColors } from './AvatarUpload.colors';
-import { AVATAR_UPLOAD_OVERLAY_SVG } from './AvatarUpload.constants';
+import { buildAvatarUploadOverlaySvg } from './AvatarUpload.constants';
 import { useAvatarUpload } from './AvatarUpload.hook';
 import type { AvatarUploadProps } from './AvatarUpload.types';
 import { AvatarUploadView } from './AvatarUpload.view';
@@ -16,8 +15,27 @@ export const AvatarUploadConnected = memo(function AvatarUploadConnected({
   testID = 'settings-avatar-upload',
   onUriChange,
 }: AvatarUploadProps) {
-  const scheme = useColorScheme();
-  const { bg, ring, overlayBg } = useMemo(() => getAvatarUploadColors(scheme), [scheme]);
+  const { colors } = useTheme<AppRestyleTheme>();
+  const { bg, ring, overlayBg, overlaySvgXml } = useMemo(
+    () => ({
+      bg: colors.avatarUploadSlotBg,
+      ring: colors.avatarUploadRing,
+      overlayBg: colors.avatarUploadOverlayWash,
+      overlaySvgXml: buildAvatarUploadOverlaySvg({
+        circleFill: colors.avatarUploadOverlayCircle,
+        circleStroke: colors.avatarUploadOverlayCircleStroke,
+        innerFill: colors.avatarUploadOverlayIcon,
+      }),
+    }),
+    [
+      colors.avatarUploadOverlayCircle,
+      colors.avatarUploadOverlayCircleStroke,
+      colors.avatarUploadOverlayIcon,
+      colors.avatarUploadOverlayWash,
+      colors.avatarUploadRing,
+      colors.avatarUploadSlotBg,
+    ]
+  );
   const { uri, isPicking, isSourceModalVisible, onPressOverlay, onCloseSourceModal, onPickFromCamera, onPickFromGallery } =
     useAvatarUpload({ initialUri, onUriChange });
 
@@ -31,7 +49,7 @@ export const AvatarUploadConnected = memo(function AvatarUploadConnected({
       overlayBg={overlayBg}
       bg={bg}
       ring={ring}
-      overlaySvgXml={AVATAR_UPLOAD_OVERLAY_SVG}
+      overlaySvgXml={overlaySvgXml}
       onPressOverlay={onPressOverlay}
       onCloseSourceModal={onCloseSourceModal}
       onPickFromCamera={onPickFromCamera}
@@ -39,4 +57,3 @@ export const AvatarUploadConnected = memo(function AvatarUploadConnected({
     />
   );
 });
-

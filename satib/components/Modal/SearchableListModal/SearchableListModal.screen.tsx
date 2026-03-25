@@ -1,11 +1,15 @@
 import React from 'react';
 import { ActivityIndicator, Dimensions, FlatList, Keyboard, TextInput, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
+
 import { ModalAppHeader, ModalButton, ModalOptionRow, ModalState } from '@/components/Molecules/Modal';
 import { Typography } from '@/components/Typography';
-import { ModalWrapper } from '@/wrapper/Modal';
-import { searchableListModalStyles as styles } from './SearchableListModal.styles';
-import type { SearchItem, SearchableListModalScreenProps } from './SearchableListModal.types';
+import type { AppRestyleTheme } from '@/theme';
 import { ms } from '@/utils/scale';
+import { ModalWrapper } from '@/wrapper/Modal';
+
+import { createSearchableListModalStyles } from './SearchableListModal.styles';
+import type { SearchItem, SearchableListModalScreenProps } from './SearchableListModal.types';
 
 export function SearchableListModalScreen({
   visible,
@@ -33,6 +37,9 @@ export function SearchableListModalScreen({
   submitButtonTestID,
   searchInputTestID,
 }: SearchableListModalScreenProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = React.useMemo(() => createSearchableListModalStyles(theme.colors), [theme.colors]);
+
   const screenHeight = Dimensions.get('window').height;
   const MODAL_HEIGHT_RATIO = 0.82;
   const MIN_LIST_HEIGHT = ms(140);
@@ -118,7 +125,7 @@ export function SearchableListModalScreen({
         </View>
       );
     },
-    [handleOptionPress, mode, optionTestIDPrefix, selectedItems.length, selectedSet],
+    [handleOptionPress, mode, optionTestIDPrefix, selectedItems.length, selectedSet, styles],
   );
 
   const keyExtractor = React.useCallback((item: SearchItem) => item.id, []);
@@ -130,7 +137,7 @@ export function SearchableListModalScreen({
         <ActivityIndicator />
       </View>
     );
-  }, [hasMore, loading]);
+  }, [hasMore, loading, styles.centerState]);
 
   return (
     <ModalWrapper
@@ -158,7 +165,7 @@ export function SearchableListModalScreen({
             onChangeText={onSearchChange}
             onFocus={() => setIsSearchFocused(true)}
             onBlur={() => setIsSearchFocused(false)}
-            placeholderTextColor="#9ba0a8"
+            placeholderTextColor={theme.colors.modalSearchPlaceholder}
           />
         ) : null}
 

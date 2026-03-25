@@ -29,7 +29,7 @@ export const PaymentHistoryCard = memo(function PaymentHistoryCard({ item }: Pay
 
       <View style={styles.detailsRow}>
         {item.detailsTitle ? (
-          <Typography weight='regular' numberOfLines={2} style={[styles.detailsTitle, { color: item.detailsTitleColor ?? '#5A9AC7' }]} numberOfLines={1}>
+          <Typography weight='regular' numberOfLines={2} style={[styles.detailsTitle, { color: item.detailsTitleColor ?? 'rgb(90,154,199)' }]} numberOfLines={1}>
             {item.detailsTitle}
           </Typography>
         ) : null}
@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
   },
   card: {
     borderRadius: 12,
-    backgroundColor: '#fff',
+    backgroundColor: 'white',
     paddingHorizontal: s(14),
     paddingVertical: vs(12),
   },
@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   title: {
-    color: '#2F3032',
+    color: 'rgb(47,48,50)',
     fontSize: s(14),
     fontWeight: '500',
     lineHeight: s(14),
@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
     gap: s(4),
   },
   amount: {
-    color: '#3A3B3D',
+    color: 'rgb(58,59,61)',
     fontSize: s(14),
     textTransform: 'uppercase',
     textAlign: 'right',
@@ -92,27 +92,27 @@ const styles = StyleSheet.create({
     lineHeight: s(14),
   },
   balance: {
-    color: '#3A3B3D',
+    color: 'rgb(58,59,61)',
     fontSize: s(12),
     textAlign: 'right',
     fontWeight: '500',
     lineHeight: s(12),
   },
   detailsTitle: {
-    color: '#4CB1F3',
+    color: 'rgb(76,177,243)',
     fontSize: s(12),
     fontWeight: '500',
     lineHeight: s(12),
     letterSpacing: -s(0.25),
   },
   validUntil: {
-    color: 'rgba(0,0,0,0.45)',
+    color: 'hsla(0, 0%, 0%, 0.45)',
     fontSize: s(12),
     fontWeight: '400',
     lineHeight: s(12),
   },
   metaText: {
-    color: 'rgba(0,0,0,0.35)',
+    color: 'hsla(0, 0%, 0%, 0.35)',
     fontSize: s(12),
     fontWeight: '400',
     lineHeight: s(12),

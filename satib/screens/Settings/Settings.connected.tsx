@@ -1,14 +1,15 @@
 import React, { memo, useCallback, useMemo } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
+import { useTheme } from '@shopify/restyle';
 
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
 import { ActionModal } from '@/components/Modal/ActionModal';
 import type { SettingsActionRowModel } from '@/components/Molecules/SettingsActionRow';
-import { useColorScheme } from '@/components/useColorScheme';
 import { APP_ROUTER } from '@/constants/ROUTER';
+import type { AppRestyleTheme } from '@/theme';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
 
 import { SettingsScreenView } from './Settings.screen';
@@ -16,16 +17,16 @@ import type { SettingsBlockModel } from './Settings.types';
 
 export const SettingsScreen = memo(function SettingsScreen() {
   const { i18n } = useLingui();
-  const scheme = useColorScheme();
+  const { colors } = useTheme<AppRestyleTheme>();
   const insets = useSafeAreaInsets();
 
   const navigation = useNavigation();
   const { visible, show, hide } = useModalVisible();
 
-  const screenBg = scheme === 'dark' ? 'rgba(255,255,255,0.03)' : '#F2F3F5';
-  const cardBg = scheme === 'dark' ? 'rgba(255,255,255,0.06)' : '#FFFFFF';
-  const cardBorder = scheme === 'dark' ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.08)';
-  const separatorColor = scheme === 'dark' ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.08)';
+  const screenBg = colors.settingsScreenCanvas;
+  const cardBg = colors.settingsCardSurface;
+  const cardBorder = colors.settingsCardBorder;
+  const separatorColor = colors.settingsRowSeparator;
 
   const headerTitle = i18n._(t`Настройки профиля`);
 
@@ -105,4 +106,3 @@ export const SettingsScreen = memo(function SettingsScreen() {
     </>
   );
 });
-

@@ -1,7 +1,9 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 import { Pressable, StyleSheet, Switch, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
 export type NotificationToggleItemModel = {
@@ -16,7 +18,41 @@ export type NotificationToggleItemProps = {
   onToggle: (id: string) => void;
 };
 
+function createToggleItemStyles(colors: AppRestyleTheme['colors']) {
+  return StyleSheet.create({
+    card: {
+      backgroundColor: colors.notificationCardSurface,
+      borderRadius: ms(12),
+      paddingHorizontal: s(16),
+      paddingVertical: vs(14),
+    },
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: s(2),
+    },
+    textCol: {
+      flex: 1,
+    },
+    title: {
+      color: colors.notificationTitle,
+    },
+    subtitle: {
+      color: colors.notificationMeta,
+      marginTop: vs(4),
+    },
+    switchPressable: {
+      paddingLeft: s(8),
+    },
+  });
+}
+
 export const NotificationToggleItem = memo(function NotificationToggleItem({ item, onToggle }: NotificationToggleItemProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = useMemo(() => createToggleItemStyles(theme.colors), [theme.colors]);
+  const { notificationToggleTrackOn, notificationToggleTrackOff, notificationToggleThumb } = theme.colors;
+
   return (
     <View style={styles.card} testID={`notifications-item-${item.id}`}>
       <View style={styles.row}>
@@ -38,41 +74,12 @@ export const NotificationToggleItem = memo(function NotificationToggleItem({ ite
           <Switch
             value={item.enabled}
             onValueChange={() => onToggle(item.id)}
-            trackColor={{ false: 'rgba(0,0,0,0.12)', true: '#6EC684' }}
-            thumbColor={item.enabled ? '#FFFFFF' : '#FFFFFF'}
-            ios_backgroundColor='rgba(0,0,0,0.12)'
+            trackColor={{ false: notificationToggleTrackOff, true: notificationToggleTrackOn }}
+            thumbColor={notificationToggleThumb}
+            ios_backgroundColor={notificationToggleTrackOff}
           />
         </Pressable>
       </View>
     </View>
   );
 });
-
-const styles = StyleSheet.create({
-  card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: ms(12),
-    paddingHorizontal: s(16),
-    paddingVertical: vs(14),
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: s(2),
-  },
-  textCol: {
-    flex: 1,
-  },
-  title: {
-    color: '#232325',
-  },
-  subtitle: {
-    color: 'rgba(0,0,0,0.45)',
-    marginTop: vs(4),
-  },
-  switchPressable: {
-    paddingLeft: s(8),
-  },
-});
-

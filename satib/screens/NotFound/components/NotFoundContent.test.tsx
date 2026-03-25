@@ -11,7 +11,7 @@ jest.mock('react-native-safe-area-context', () => {
   };
 });
 
-jest.mock('@/components/AppHeader', () => {
+jest.mock('@/wrapper/AppHeader', () => {
   const React = require('react');
   const { View } = require('react-native');
   return {

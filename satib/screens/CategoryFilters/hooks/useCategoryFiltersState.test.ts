@@ -55,18 +55,18 @@ describe('useCategoryFiltersState reducer', () => {
     const next = categoryFiltersStateReducer(state, {
       type: 'applyPickedMap',
       payload: {
-        lat: 41.31,
-        lng: 69.24,
-        address: 'Ташкент, центр',
+        lat: 55.7558,
+        lng: 37.6173,
+        address: 'Москва, центр',
         source: 'yandex',
         fallbackLocation: 'Ташкент',
       },
     });
 
     expect(next.mapSource).toBe('yandex');
-    expect(next.mapLat).toBe('41.31');
-    expect(next.mapLng).toBe('69.24');
-    expect(next.mapAddress).toBe('Ташкент, центр');
-    expect(next.selectedLocation).toBe('Ташкент, центр');
+    expect(next.mapLat).toBe('55.7558');
+    expect(next.mapLng).toBe('37.6173');
+    expect(next.mapAddress).toBe('Москва, центр');
+    expect(next.selectedLocation).toBe('Москва, центр');
   });
 });

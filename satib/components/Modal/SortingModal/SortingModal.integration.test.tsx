@@ -1,8 +1,10 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
-import { fireEvent, render } from '@testing-library/react-native';
+import { fireEvent } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { renderWithRestyle } from '@/test-utils/renderWithRestyle';
+
 import { SortingModalConnected } from './SortingModal.connected';
 
 jest.mock('@/wrapper/Modal', () => {
@@ -19,7 +21,7 @@ describe('SortingModalConnected integration', () => {
     const onClose = jest.fn();
     const onSelect = jest.fn();
 
-    const { getByTestId } = render(
+    const { getByTestId } = renderWithRestyle(
       <LinguiProvider>
         <SortingModalConnected visible onClose={onClose} onSelect={onSelect} />
       </LinguiProvider>,
@@ -35,13 +37,13 @@ describe('SortingModalConnected integration', () => {
     const onClose = jest.fn();
     const onSelect = jest.fn();
 
-    const { getByTestId } = render(
+    const { getByTestId } = renderWithRestyle(
       <LinguiProvider>
         <SortingModalConnected visible onClose={onClose} onSelect={onSelect} />
       </LinguiProvider>,
     );
 
-    fireEvent.press(getByTestId('sorting-modal-close-button'));
+    fireEvent.press(getByTestId('sorting-modal-close-close-button'));
 
     expect(onClose).toHaveBeenCalledTimes(1);
     expect(onSelect).not.toHaveBeenCalled();
@@ -57,7 +59,7 @@ describe('SortingModalConnected integration', () => {
     const onClose = jest.fn();
     const onSelect = jest.fn();
 
-    const { getByTestId } = render(
+    const { getByTestId } = renderWithRestyle(
       <LinguiProvider>
         <SortingModalConnected visible onClose={onClose} onSelect={onSelect} />
       </LinguiProvider>,
@@ -73,7 +75,7 @@ describe('SortingModalConnected integration', () => {
     const onClose = jest.fn();
     const onSelect = jest.fn();
 
-    const { queryByTestId } = render(
+    const { queryByTestId } = renderWithRestyle(
       <LinguiProvider>
         <SortingModalConnected visible={false} onClose={onClose} onSelect={onSelect} />
       </LinguiProvider>,

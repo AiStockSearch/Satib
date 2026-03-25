@@ -2,11 +2,17 @@
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
+import { AppRestyleProvider } from '@/theme';
+
 import { AdvertisementCard } from './AdvertisementCard';
 
 jest.mock('expo-symbols', () => ({
   SymbolView: () => null,
 }));
+
+function renderCard(ui: React.ReactElement) {
+  return render(<AppRestyleProvider forcedScheme='light'>{ui}</AppRestyleProvider>);
+}
 
 const baseItem = {
   id: 'ad-100',
@@ -21,7 +27,7 @@ describe('AdvertisementCard', () => {
   it('renders active card and calls more/advertise actions', () => {
     const onPressMore = jest.fn();
     const onPressAdvertise = jest.fn();
-    const { getByTestId, getByText } = render(
+    const { getByTestId, getByText } = renderCard(
       <AdvertisementCard
         item={{ ...baseItem, status: 'active' }}
         onPressAdvertise={onPressAdvertise}
@@ -44,7 +50,7 @@ describe('AdvertisementCard', () => {
   it('renders moderation actions and calls edit/delete', () => {
     const onPressEdit = jest.fn();
     const onPressDelete = jest.fn();
-    const { getByTestId, queryByTestId, getByText } = render(
+    const { getByTestId, queryByTestId, getByText } = renderCard(
       <AdvertisementCard
         item={{ ...baseItem, id: 'ad-200', status: 'moderation' }}
         onPressAdvertise={() => undefined}

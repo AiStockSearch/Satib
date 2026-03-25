@@ -1,7 +1,9 @@
 import React from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
 import type { ModalStateProps } from './types';
@@ -20,6 +22,45 @@ export function ModalState({
   onRetry,
   testIDPrefix,
 }: ModalStateProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = React.useMemo(
+    () =>
+      StyleSheet.create({
+        container: {
+          minHeight: vs(84),
+          alignItems: 'center',
+          justifyContent: 'center',
+          paddingHorizontal: s(8),
+        },
+        title: {
+          color: theme.colors.modalListSectionLabel,
+          fontSize: ms(13),
+          marginTop: vs(4),
+        },
+        description: {
+          color: theme.colors.modalMetaMuted,
+          fontSize: ms(12),
+          marginTop: vs(4),
+          textAlign: 'center',
+        },
+        retryButton: {
+          marginTop: vs(8),
+          minHeight: vs(34),
+          borderRadius: ms(10),
+          backgroundColor: theme.colors.modalRowPressedBg,
+          alignItems: 'center',
+          justifyContent: 'center',
+          paddingHorizontal: s(12),
+        },
+        retryText: {
+          color: theme.colors.modalBodyText,
+          fontSize: ms(13),
+          fontWeight: '700',
+        },
+      }),
+    [theme.colors],
+  );
+
   const resolvedTitle = title ?? TITLE_BY_KIND[kind];
 
   return (
@@ -39,37 +80,3 @@ export function ModalState({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    minHeight: vs(84),
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: s(8),
-  },
-  title: {
-    color: '#6a6d75',
-    fontSize: ms(13),
-    marginTop: vs(4),
-  },
-  description: {
-    color: '#8b8f96',
-    fontSize: ms(12),
-    marginTop: vs(4),
-    textAlign: 'center',
-  },
-  retryButton: {
-    marginTop: vs(8),
-    minHeight: vs(34),
-    borderRadius: ms(10),
-    backgroundColor: '#e3e3e3',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: s(12),
-  },
-  retryText: {
-    color: '#2c2d34',
-    fontSize: ms(13),
-    fontWeight: '700',
-  },
-});

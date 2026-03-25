@@ -1,7 +1,9 @@
 import React from 'react';
 import { View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
 import { ModalAppHeader, ModalOptionRow, ModalState } from '@/components/Molecules/Modal';
+import type { AppRestyleTheme } from '@/theme';
 import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
 import { getModalIcon } from '../assets';
 
@@ -22,6 +24,8 @@ export function ReviewActionsModalScreen({
   onClose,
   onSelect,
 }: ReviewActionsModalScreenProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const defaultIconColor = theme.colors.modalIconDefault;
   const stateKind = isLoading ? 'loading' : errorText ? 'error' : actions.length === 0 ? 'empty' : null;
 
   return (
@@ -58,7 +62,10 @@ export function ReviewActionsModalScreen({
                     leading: action.iconName
                       ? {
                         type: 'icon',
-                        icon: React.createElement(getModalIcon(action.iconName), { size: 20, color: '#23252C' }),
+                        icon: React.createElement(getModalIcon(action.iconName), {
+                          size: 20,
+                          color: defaultIconColor,
+                        }),
                       }
                       : { type: 'none' },
                   }}

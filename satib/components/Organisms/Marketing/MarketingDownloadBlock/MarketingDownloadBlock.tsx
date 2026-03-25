@@ -1,7 +1,10 @@
 import React, { memo } from 'react';
-import { ImageBackground, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
+import { AppImageBackground } from '@/components/Molecules/AppImage';
 
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 import { SvgXml } from 'react-native-svg';
 import {
@@ -26,24 +29,37 @@ export const MarketingDownloadBlock = memo(function MarketingDownloadBlock({
   onPressAppStore,
   onPressGooglePlay,
 }: MarketingDownloadBlockProps) {
+  const { colors } = useTheme<AppRestyleTheme>();
   return (
-    <ImageBackground source={MARKETING_DOWNLOAD_BG} style={styles.root}>
+    <AppImageBackground
+      source={MARKETING_DOWNLOAD_BG}
+      style={[styles.root, { backgroundColor: colors.marketingDownloadSurface }]}
+      contentFit='cover'
+    >
       <View style={styles.content}>
         <Typography variant='heading2' weight='bold' style={styles.title}>
           {title}
         </Typography>
-        <Typography variant='caption' style={styles.subtitle}>
+        <Typography variant='caption' style={[styles.subtitle, { color: colors.marketingDownloadSubtitle }]}>
           {subtitle}
         </Typography>
 
         <View style={styles.buttons}>
-          <Pressable accessibilityRole='button' onPress={onPressAppStore} style={styles.storeButton}>
+          <Pressable
+            accessibilityRole='button'
+            onPress={onPressAppStore}
+            style={[styles.storeButton, { backgroundColor: colors.marketingDownloadStoreBg }]}
+          >
             <SvgXml xml={MARKETING_DOWNLOAD_STORE_ICONS[0]} width={s(20)} height={s(24)} />
             <Typography variant='button' weight='semibold'>
               {appStoreLabel}
             </Typography>
           </Pressable>
-          <Pressable accessibilityRole='button' onPress={onPressGooglePlay} style={styles.storeButton}>
+          <Pressable
+            accessibilityRole='button'
+            onPress={onPressGooglePlay}
+            style={[styles.storeButton, { backgroundColor: colors.marketingDownloadStoreBg }]}
+          >
             <SvgXml xml={MARKETING_DOWNLOAD_STORE_ICONS[1]} width={s(23)} height={s(24)} />
             <Typography variant='button' weight='semibold'>
               {googlePlayLabel}
@@ -51,7 +67,7 @@ export const MarketingDownloadBlock = memo(function MarketingDownloadBlock({
           </Pressable>
         </View>
       </View>
-    </ImageBackground>
+    </AppImageBackground>
   );
 });
 
@@ -63,7 +79,6 @@ const styles = StyleSheet.create({
     paddingTop: vs(35),
     paddingBottom: vs(125),
     paddingHorizontal: s(16),
-    backgroundColor: '#CFE9FF',
     overflow: 'hidden',
     minHeight: vs(400),
     marginBottom: vs(52),
@@ -86,7 +101,6 @@ const styles = StyleSheet.create({
     fontSize: ms(14),
     letterSpacing: 0.6,
     textAlign: 'center',
-    color: '#636970',
   },
   buttons: {
     marginTop: vs(14),
@@ -98,7 +112,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: s(10),
-    backgroundColor: 'rgba(255,255,255,0.65)',
     borderRadius: ms(12),
     paddingHorizontal: s(14),
     minWidth: s(130),

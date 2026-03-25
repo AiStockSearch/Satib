@@ -1,7 +1,9 @@
 import React from 'react';
 import { Pressable, StyleSheet } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
 import type { ModalButtonProps, ModalButtonSize, ModalButtonVariant } from './types';
@@ -9,20 +11,6 @@ import type { ModalButtonProps, ModalButtonSize, ModalButtonVariant } from './ty
 const HEIGHT_BY_SIZE: Record<ModalButtonSize, number> = {
   sm: vs(38),
   md: vs(40),
-};
-
-const CONTAINER_BY_VARIANT: Record<ModalButtonVariant, object> = {
-  primary: { backgroundColor: '#2c2d34' },
-  secondary: { backgroundColor: '#ededed' },
-  destructive: { backgroundColor: '#f04444' },
-  ghost: { backgroundColor: 'transparent' },
-};
-
-const TEXT_BY_VARIANT: Record<ModalButtonVariant, object> = {
-  primary: { color: '#ffffff' },
-  secondary: { color: '#2c2d34' },
-  destructive: { color: '#ffffff' },
-  ghost: { color: '#2c2d34' },
 };
 
 export function ModalButton({
@@ -34,6 +22,24 @@ export function ModalButton({
   fullWidth = true,
   testID,
 }: ModalButtonProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const variantStyles = React.useMemo(() => {
+    const { colors } = theme;
+    const container: Record<ModalButtonVariant, object> = {
+      primary: { backgroundColor: colors.modalButtonPrimaryBg },
+      secondary: { backgroundColor: colors.modalButtonSecondaryBg },
+      destructive: { backgroundColor: colors.modalButtonDestructiveBg },
+      ghost: { backgroundColor: 'transparent' },
+    };
+    const text: Record<ModalButtonVariant, object> = {
+      primary: { color: colors.modalButtonPrimaryLabel },
+      secondary: { color: colors.modalButtonSecondaryLabel },
+      destructive: { color: colors.modalButtonDestructiveLabel },
+      ghost: { color: colors.modalButtonGhostLabel },
+    };
+    return { container, text };
+  }, [theme]);
+
   return (
     <Pressable
       testID={testID}
@@ -44,7 +50,7 @@ export function ModalButton({
         styles.base,
         { minHeight: HEIGHT_BY_SIZE[size] },
         fullWidth ? styles.fullWidth : null,
-        CONTAINER_BY_VARIANT[variant],
+        variantStyles.container[variant],
         disabled ? styles.disabled : null,
       ]}
     >
@@ -52,7 +58,7 @@ export function ModalButton({
         variant='button'
         weight={variant === 'primary' ? 'bold' : 'medium'}
         family='inter'
-        style={[styles.label, TEXT_BY_VARIANT[variant]]}
+        style={[styles.label, variantStyles.text[variant]]}
         numberOfLines={1}
       >
         {label}

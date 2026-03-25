@@ -3,6 +3,7 @@ import React from 'react';
 import { act, render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { AppRestyleProvider } from '@/theme';
 
 import { SettingsScreen } from './Settings.connected';
 
@@ -35,13 +36,19 @@ jest.mock('@react-navigation/native', () => ({
   }),
 }));
 
-jest.mock('@/components/useColorScheme', () => ({
-  useColorScheme: () => 'light',
-}));
-
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, right: 0, bottom: 10, left: 0 }),
 }));
+
+function renderSettings() {
+  return render(
+    <AppRestyleProvider forcedScheme='light'>
+      <LinguiProvider>
+        <SettingsScreen />
+      </LinguiProvider>
+    </AppRestyleProvider>
+  );
+}
 
 describe('Settings.connected', () => {
   beforeEach(() => {
@@ -53,11 +60,7 @@ describe('Settings.connected', () => {
   it('wires row actions and opens delete modal', () => {
     mockCanGoBack.mockReturnValue(false);
 
-    render(
-      <LinguiProvider>
-        <SettingsScreen />
-      </LinguiProvider>
-    );
+    renderSettings();
 
     const rows = capturedProps.blocks[0].rows;
     expect(rows).toHaveLength(5);
@@ -95,11 +98,7 @@ describe('Settings.connected', () => {
   it('goBack button navigates Home when canGoBack=false', () => {
     mockCanGoBack.mockReturnValue(false);
 
-    render(
-      <LinguiProvider>
-        <SettingsScreen />
-      </LinguiProvider>
-    );
+    renderSettings();
 
     capturedProps.onPressBack();
 
@@ -110,11 +109,7 @@ describe('Settings.connected', () => {
   it('goBack button calls navigation.goBack when canGoBack=true', () => {
     mockCanGoBack.mockReturnValue(true);
 
-    render(
-      <LinguiProvider>
-        <SettingsScreen />
-      </LinguiProvider>
-    );
+    renderSettings();
 
     capturedProps.onPressBack();
 

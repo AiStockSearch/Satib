@@ -21,4 +21,12 @@ export default {
       testID='settings-select-placeholder'
     />
   ),
+  LongValue: () => (
+    <SettingsFormSelectRow
+      label='Местоположение'
+      value='Ташкент, Мирабадский район, очень длинное значение для проверки обрезки'
+      onPress={() => undefined}
+      testID='settings-select-long'
+    />
+  ),
 };

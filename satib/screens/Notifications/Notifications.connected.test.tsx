@@ -3,6 +3,7 @@ import React from 'react';
 import { act, render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { AppRestyleProvider } from '@/theme';
 
 import { NotificationsScreen } from './Notifications.connected';
 
@@ -34,13 +35,19 @@ jest.mock('@react-navigation/native', () => ({
   }),
 }));
 
-jest.mock('@/components/useColorScheme', () => ({
-  useColorScheme: () => 'light',
-}));
-
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, right: 0, bottom: 7, left: 0 }),
 }));
+
+function renderNotifications() {
+  return render(
+    <AppRestyleProvider forcedScheme='light'>
+      <LinguiProvider>
+        <NotificationsScreen />
+      </LinguiProvider>
+    </AppRestyleProvider>
+  );
+}
 
 describe('Notifications.connected', () => {
   beforeEach(() => {
@@ -52,11 +59,7 @@ describe('Notifications.connected', () => {
   it('goBack when canGoBack=true', () => {
     mockCanGoBack.mockReturnValue(true);
 
-    render(
-      <LinguiProvider>
-        <NotificationsScreen />
-      </LinguiProvider>
-    );
+    renderNotifications();
 
     capturedProps.onPressBack();
 
@@ -67,11 +70,7 @@ describe('Notifications.connected', () => {
   it('navigate Home when canGoBack=false', () => {
     mockCanGoBack.mockReturnValue(false);
 
-    render(
-      <LinguiProvider>
-        <NotificationsScreen />
-      </LinguiProvider>
-    );
+    renderNotifications();
 
     capturedProps.onPressBack();
 
@@ -82,11 +81,7 @@ describe('Notifications.connected', () => {
   it('passes initial items to view', () => {
     mockCanGoBack.mockReturnValue(false);
 
-    render(
-      <LinguiProvider>
-        <NotificationsScreen />
-      </LinguiProvider>
-    );
+    renderNotifications();
 
     expect(capturedProps.headerTitle).toBe('Уведомления');
     expect(Array.isArray(capturedProps.sections)).toBe(true);
@@ -100,11 +95,7 @@ describe('Notifications.connected', () => {
   it('opens status modal only for activated notification', () => {
     mockCanGoBack.mockReturnValue(false);
 
-    render(
-      <LinguiProvider>
-        <NotificationsScreen />
-      </LinguiProvider>
-    );
+    renderNotifications();
 
     expect(capturedStatusModalProps.visible).toBe(false);
 

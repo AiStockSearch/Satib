@@ -22,4 +22,23 @@ describe('PrimaryCtaButton', () => {
     fireEvent.press(getByTestId('cta-custom'));
     expect(onPress).toHaveBeenCalledTimes(1);
   });
+
+  it('does not call onPress when disabled', () => {
+    const onPress = jest.fn();
+    const { getByTestId } = render(
+      <PrimaryCtaButton label='CTA' onPress={onPress} testID='cta-disabled' disabled />
+    );
+    fireEvent.press(getByTestId('cta-disabled'));
+    expect(onPress).toHaveBeenCalledTimes(0);
+  });
+
+  it('shows loader and blocks press when loading', () => {
+    const onPress = jest.fn();
+    const { getByTestId } = render(
+      <PrimaryCtaButton label='CTA' onPress={onPress} testID='cta-loading' loading />
+    );
+    expect(getByTestId('cta-loading.loader')).toBeTruthy();
+    fireEvent.press(getByTestId('cta-loading'));
+    expect(onPress).toHaveBeenCalledTimes(0);
+  });
 });

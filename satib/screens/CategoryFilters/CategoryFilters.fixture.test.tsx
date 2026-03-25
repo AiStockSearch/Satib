@@ -79,6 +79,6 @@ describe('CategoryFilters fixtures', () => {
     const Scenario = fixtures.WithPickedMap as React.ComponentType;
     const { getByTestId, getByText } = render(<Scenario />);
     expect(getByTestId('category-filters-screen')).toBeTruthy();
-    expect(getByText('Ташкент, центр')).toBeTruthy();
+    expect(getByText('Москва, центр')).toBeTruthy();
   });
 });

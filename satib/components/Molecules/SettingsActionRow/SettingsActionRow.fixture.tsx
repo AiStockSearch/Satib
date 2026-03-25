@@ -4,9 +4,9 @@ import React from 'react';
 import { SettingsActionRow } from './SettingsActionRow';
 import type { SettingsActionRowModel } from './SettingsActionRow.types';
 
-const iconColor = 'rgba(0,0,0,0.75)';
-const chevronColor = 'rgba(0,0,0,0.35)';
-const separatorColor = 'rgba(0,0,0,0.08)';
+const iconColor = 'hsla(0, 0%, 0%, 0.75)';
+const chevronColor = 'hsla(0, 0%, 0%, 0.35)';
+const separatorColor = 'hsla(0, 0%, 0%, 0.08)';
 
 const buildRow = (partial: Partial<SettingsActionRowModel> & { id: string; label: string }): SettingsActionRowModel => ({
   id: partial.id,

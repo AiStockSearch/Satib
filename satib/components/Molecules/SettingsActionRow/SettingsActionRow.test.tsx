@@ -12,10 +12,10 @@ jest.mock('expo-symbols', () => ({
 
 describe('SettingsActionRow', () => {
   const baseProps = {
-    separatorColor: 'rgba(0,0,0,0.1)',
+    separatorColor: 'hsla(0, 0%, 0%, 0.1)',
     showSeparator: false,
-    iconColor: 'rgba(0,0,0,0.75)',
-    chevronColor: 'rgba(0,0,0,0.35)',
+    iconColor: 'hsla(0, 0%, 0%, 0.75)',
+    chevronColor: 'hsla(0, 0%, 0%, 0.35)',
   };
 
   it('renders root pressable with label and testID', () => {

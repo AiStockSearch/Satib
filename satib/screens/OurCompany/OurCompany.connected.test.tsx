@@ -28,7 +28,7 @@ describe('OurCompany.connected', () => {
     render(<OurCompanyScreen navigation={navigation} route={{} as any} />);
 
     expect(capturedProps).toBeTruthy();
-    expect(capturedProps.vm.mapCaption).toBe('Ташкент • Узбекистан');
+    expect(capturedProps.vm.mapCaption).toBe('Москва • Россия');
     expect(capturedProps.vm.requisitesTitle).toBe('Реквизиты ООО "Satib"');
     expect(capturedProps.vm.requisitesRows.length).toBeGreaterThan(0);
   });
