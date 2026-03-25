@@ -1,3 +1,8 @@
+## Build Update (2026-03-24, savedSearchQueries unit tests)
+
+- Добавлен **`satib/utils/savedSearchQueries.test.ts`**: `getSavedSearchQueryKey` — trim строк, `JSON.stringify` для object, различие ключей при разном порядке полей в литерале.
+- `pnpm test -- utils/savedSearchQueries.test.ts` ✅.
+
 ## Build Update (2026-03-24, probeImageUrl unit tests)
 
 - Добавлен **`satib/components/Organisms/ListingDetailsContent/utils/probeImageUrl.test.ts`**: мок `global.fetch`, сценарии HEAD-only success, HEAD без `content-type`, fallback GET при non-image / !ok, оба провала → приоритет ошибки HEAD, сеть на HEAD + успех GET, оба throw → сообщение HEAD.
