@@ -41,6 +41,12 @@ export const NotificationsView = memo(function NotificationsView({
   onPressBack,
   bottomInset,
   onPressNotification,
+  onEndReached,
+  isRefreshing,
+  onRefresh,
+  emptyTitle,
+  readAllLabel,
+  onReadAll,
 }: NotificationsViewProps) {
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(() => createNotificationsScreenStyles(theme.colors), [theme.colors]);
@@ -52,7 +58,25 @@ export const NotificationsView = memo(function NotificationsView({
 
   return (
     <View style={[styles.screen, { backgroundColor: screenBg }]}>
-      <AppHeader title={headerTitle} canGoBack onPressBack={onPressBack} variant='listing' />
+      <AppHeader
+        title={headerTitle}
+        canGoBack
+        onPressBack={onPressBack}
+        variant='listing'
+        rightActions={
+          onReadAll && readAllLabel
+            ? [
+                {
+                  key: 'read-all',
+                  accessibilityLabel: readAllLabel,
+                  icon: { ios: 'checkmark.circle', android: 'done_all', web: 'done_all' } as const,
+                  onPress: onReadAll,
+                  testID: 'notifications-read-all',
+                },
+              ]
+            : []
+        }
+      />
       <SectionList
         sections={sections}
         keyExtractor={(item) => item.id}
@@ -67,6 +91,17 @@ export const NotificationsView = memo(function NotificationsView({
         contentContainerStyle={[styles.content, { paddingBottom: TAB_BAR_HEIGHT + bottomInset + vs(20) }]}
         ItemSeparatorComponent={() => <View style={styles.itemGap} />}
         SectionSeparatorComponent={() => <View style={styles.sectionGap} />}
+        onEndReached={onEndReached}
+        onEndReachedThreshold={0.4}
+        refreshing={Boolean(isRefreshing)}
+        onRefresh={onRefresh}
+        ListEmptyComponent={
+          emptyTitle ? (
+            <Typography variant='body' weight='regular' style={styles.sectionTitle}>
+              {emptyTitle}
+            </Typography>
+          ) : null
+        }
       />
     </View>
   );

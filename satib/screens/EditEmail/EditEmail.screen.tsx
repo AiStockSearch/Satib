@@ -2,7 +2,7 @@ import React, { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AppHeader } from '@/wrapper/AppHeader';
-import { PrimaryCtaButton } from '@/components/Molecules/PrimaryCtaButton';
+import { CtaButton } from '@/components/Molecules/CtaButton';
 import { SettingsFormTextFieldWithRightIcon } from '@/components/Molecules/SettingsFormTextFieldWithRightIcon';
 import { s, vs } from '@/utils/scale';
 
@@ -42,7 +42,13 @@ export const EditEmailView = memo(function EditEmailView({
           }}
         />
 
-        <PrimaryCtaButton label={saveLabel} onPress={onPressSave} testID='edit-email-save' />
+        <CtaButton
+          testID='edit-email-save'
+          label={saveLabel}
+          onPress={onPressSave}
+          variant='primarySolid'
+          size='m'
+        />
       </View>
     </View>
   );

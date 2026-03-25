@@ -2,7 +2,7 @@ import React from 'react';
 import { View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
-import { ModalButton } from '@/components/Molecules/Modal';
+import { CtaButton } from '@/components/Molecules/CtaButton';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
@@ -33,19 +33,19 @@ export function ActionModalScreen({
           {description}
         </Typography>
 
-        <ModalButton
+        <CtaButton
           label={primaryLabel}
           onPress={onPrimaryPress}
           testID={`${testIDPrefix}-primary`}
-          size='sm'
+          size='s'
           variant='destructive'
         />
 
-        <ModalButton
+        <CtaButton
           label={secondaryLabel}
           onPress={onSecondaryPress}
           testID={`${testIDPrefix}-secondary`}
-          size='sm'
+          size='s'
           variant='secondary'
         />
       </View>

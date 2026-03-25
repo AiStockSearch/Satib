@@ -4,11 +4,11 @@ import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { SvgXml } from 'react-native-svg';
 
-import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 
 import type { ListingActiveActionsRowProps } from './ListingActiveActionsRow.types';
+import { CtaButton } from '../CtaButton';
 
 const GLYPH = '{{GLYPH}}';
 
@@ -19,24 +19,12 @@ const BOLT_SVG_TEMPLATE = `<svg width="18" height="18" viewBox="0 0 18 18" fill=
 
 function createListingActiveStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
-    root: { marginTop: vs(10), flexDirection: 'row', gap: s(4) },
-    greenBtn: {
-      flex: 1,
-      height: vs(35),
-      borderRadius: 10,
-      backgroundColor: colors.advertisementPromoteCtaBg,
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: s(4),
-      marginRight: s(10),
-    },
-    greenBtnText: { color: colors.advertisementPromoteCtaLabel, fontSize: s(14) },
+    root: {  flexDirection: 'row', gap: s(8) },
     dotsBtn: {
       width: s(35),
       height: vs(35),
       borderRadius: 10,
-      backgroundColor: colors.advertisementFilterSurface,
+      backgroundColor: colors.ctaGhostBgPressed,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -58,17 +46,14 @@ export const ListingActiveActionsRow = memo(function ListingActiveActionsRow({
 
   return (
     <View style={styles.root}>
-      <TouchableOpacity
-        accessibilityRole='button'
-        style={styles.greenBtn}
+      <CtaButton
+        label={advertiseLabel}
         onPress={onPressAdvertise}
         testID={advertiseTestID}
-      >
-        <SvgXml xml={boltSvg} width={16} height={16} />
-        <Typography variant='body' weight='semibold' style={styles.greenBtnText}>
-          {advertiseLabel}
-        </Typography>
-      </TouchableOpacity>
+        variant='successSolid'
+        size='s'
+        leftSlot={<SvgXml xml={boltSvg} width={16} height={16} />}
+      />
       <TouchableOpacity
         accessibilityRole='button'
         style={styles.dotsBtn}

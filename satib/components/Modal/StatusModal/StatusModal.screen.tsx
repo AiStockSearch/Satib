@@ -2,7 +2,7 @@ import React from 'react';
 import { Linking, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
-import { ModalButton } from '@/components/Molecules/Modal';
+import { CtaButton } from '@/components/Molecules/CtaButton';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { ms } from '@/utils/scale';
@@ -122,11 +122,11 @@ export function StatusModalScreen({
             })
           ) : null}
         </Typography>
-        <ModalButton
+        <CtaButton
           label={buttonLabel}
           onPress={onClose}
           variant='primary'
-          size='sm'
+          size='s'
           testID={`${testIDPrefix}-button`}
         />
       </View>

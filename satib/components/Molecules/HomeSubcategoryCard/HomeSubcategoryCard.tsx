@@ -15,69 +15,70 @@ export const HomeSubcategoryCard = memo(function HomeSubcategoryCard({
   cardWidth,
   onPress,
 }: HomeSubcategoryCardProps) {
-  const faceStyle = [styles.cardFace, { backgroundColor }];
+  const faceStyle = [
+    styles.cardFace,
+    { width: cardWidth, backgroundColor },
+  ];
 
   return (
     <Pressable
       accessibilityRole='button'
       testID={`home-subcategory-${id}`}
       onPress={onPress}
-      style={({ pressed }) => [
-        styles.pressable,
-        {
-          width: cardWidth,
-          backgroundColor: '#fff',
-          margin: ms(4),
-          minHeight: ms(115),
-          opacity: pressed ? 0.9 : 1,
-        },
-      ]}
+      style={({ pressed }) => [styles.pressable, pressed && styles.pressed]}
     >
-      {image ? (
-        <AppImageBackground source={image} style={faceStyle} contentFit='cover'>
-          <View style={styles.labelSlot}>
-            <Typography variant='span' weight='semibold' style={styles.label} numberOfLines={2}>
-              {label}
-            </Typography>
-          </View>
-        </AppImageBackground>
-      ) : (
-        <View style={faceStyle}>
-          <View style={styles.labelSlot}>
-            <Typography variant='span' weight='semibold' style={styles.label} numberOfLines={2}>
-              {label}
-            </Typography>
-          </View>
-        </View>
-      )}
+      <View style={faceStyle}>
+        <Typography
+          variant='span'
+          weight='semibold'
+          style={styles.label}
+          numberOfLines={1}
+        >
+          {label}
+        </Typography>
+        {image ? (
+          <AppImageBackground
+            source={image}
+            style={styles.image}
+            imageStyle={styles.image}
+            contentFit='cover'
+          />
+        ) : null}
+      </View>
     </Pressable>
   );
 });
 
 const styles = StyleSheet.create({
   pressable: {
-    borderRadius: ms(8),
-    overflow: 'hidden',
+    borderRadius: ms(6),
+  },
+  pressed: {
+    opacity: 0.9,
   },
   cardFace: {
-    flex: 1,
+    height: ms(97),
     position: 'relative',
-    borderRadius: ms(8),
     overflow: 'hidden',
-  },
-  labelSlot: {
-    position: 'absolute',
-    left: 12,
-    top: 12,
-    zIndex: 1,
+    borderRadius: ms(6),
   },
   label: {
-    textAlign: 'left',
-    color: '#0F1724',
+    position: 'absolute',
+    left: ms(13),
+    top: ms(13),
+    color: '#232325',
     fontSize: ms(12),
-    lineHeight: ms(14),
+    lineHeight: ms(16),
     fontWeight: '600',
     fontFamily: 'Inter',
-    textTransform: 'uppercase',
+    textAlign: 'left',
+  },
+  image: {
+    position: 'absolute',
+    left: 0,
+    top: ms(27),
+    width: '100%',
+    height: ms(70),
+    overflow: 'hidden',
   },
 });

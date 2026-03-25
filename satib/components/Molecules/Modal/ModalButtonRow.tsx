@@ -3,7 +3,8 @@ import { StyleSheet, View } from 'react-native';
 
 import { vs } from '@/utils/scale';
 
-import { ModalButton } from './ModalButton';
+import { CtaButton } from '../CtaButton';
+import type { CtaButtonProps, CtaButtonSize, CtaButtonVariant } from '../CtaButton';
 import type { ModalButtonProps } from './types';
 
 type ModalButtonRowProps = {
@@ -11,13 +12,27 @@ type ModalButtonRowProps = {
   secondary?: ModalButtonProps;
 };
 
+function mapModalButtonToCtaButtonProps(btn: ModalButtonProps): CtaButtonProps {
+  const size: CtaButtonSize | undefined = btn.size === 'sm' ? 's' : btn.size === 'md' ? 'm' : undefined;
+  const variant: CtaButtonVariant | undefined = btn.variant as CtaButtonVariant | undefined;
+
+  return {
+    label: btn.label,
+    onPress: btn.onPress,
+    testID: btn.testID,
+    disabled: btn.disabled,
+    size,
+    variant,
+  };
+}
+
 export function ModalButtonRow({ primary, secondary }: ModalButtonRowProps) {
   if (!primary && !secondary) return null;
 
   return (
     <View style={styles.container}>
-      {primary ? <ModalButton {...primary} /> : null}
-      {secondary ? <ModalButton {...secondary} /> : null}
+      {primary ? <CtaButton {...mapModalButtonToCtaButtonProps(primary)} /> : null}
+      {secondary ? <CtaButton {...mapModalButtonToCtaButtonProps(secondary)} /> : null}
     </View>
   );
 }

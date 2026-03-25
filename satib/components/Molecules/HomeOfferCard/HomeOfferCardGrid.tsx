@@ -35,7 +35,7 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
 
   return (
     <Pressable accessibilityRole='button' testID={testID} onPress={onPress}>
-      <View style={[styles.cardGrid, { backgroundColor: colors.homeOfferGridSurface }]}>
+      <View style={[styles.cardGrid]}>
         {image ? (
           <View style={[styles.imageFrame, frameStyle]}>
             <AppImage
@@ -49,18 +49,18 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
 
         <View style={styles.content}>
           <View style={styles.priceClamp}>
-            <Typography variant='caption' weight='medium' style={styles.priceText} numberOfLines={1}>
+            <Typography  weight='bold' style={styles.priceText} numberOfLines={1}>
               {item.priceText || '0.00'} {item.currencyCode || 'сум'}
             </Typography>
           </View>
           <View style={styles.titleClamp}>
-            <Typography variant='caption' weight='medium' style={styles.titleText} numberOfLines={2}>
+            <Typography  weight='medium' style={styles.titleText} numberOfLines={2}>
               {item.title}
             </Typography>
           </View>
           <View style={styles.subtitleClamp}>
             <Typography
-              variant='caption'
+              weight='medium'
               numberOfLines={1}
               style={[styles.subtitleText, { color: colors.foregroundSubdued }]}
             >
@@ -99,14 +99,19 @@ const styles = StyleSheet.create({
   },
   priceText: {
     flex: 1,
+    fontSize: 16,
+    lineHeight: vs(16),
   },
   titleClamp: {
     height: vs(28),
     overflow: 'hidden',
+    fontSize: 13,
+    lineHeight: vs(13),
   },
   titleText: {
     flex: 1,
-    lineHeight: vs(12),
+    fontSize: 13,
+    lineHeight: vs(13),
   },
   subtitleClamp: {
     height: vs(14),
@@ -115,5 +120,7 @@ const styles = StyleSheet.create({
   },
   subtitleText: {
     flex: 1,
+    fontSize: 12,
+    lineHeight: vs(12),
   },
 });

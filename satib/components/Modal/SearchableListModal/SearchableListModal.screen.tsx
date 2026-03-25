@@ -2,7 +2,8 @@ import React from 'react';
 import { ActivityIndicator, Dimensions, FlatList, Keyboard, TextInput, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
-import { ModalAppHeader, ModalButton, ModalOptionRow, ModalState } from '@/components/Molecules/Modal';
+import { ModalAppHeader, ModalOptionRow, ModalState } from '@/components/Molecules/Modal';
+import { CtaButton } from '@/components/Molecules/CtaButton';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { ms } from '@/utils/scale';
@@ -206,7 +207,7 @@ export function SearchableListModalScreen({
         ) : null}
 
         {mode === 'multi' ? (
-          <ModalButton
+          <CtaButton
             testID={submitButtonTestID}
             label={submitLabel}
             onPress={() => {
@@ -216,7 +217,7 @@ export function SearchableListModalScreen({
               }
               onSubmit();
             }}
-            size='md'
+            size='m'
             variant='primary'
           />
         ) : null}

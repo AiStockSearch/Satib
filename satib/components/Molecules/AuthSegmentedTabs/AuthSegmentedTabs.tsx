@@ -48,14 +48,14 @@ export const AuthSegmentedTabs = memo(function AuthSegmentedTabs({
       <CtaButton
         label={leftLabel}
         onPress={() => onChange('login')}
-        variant={activeId !== 'login'?'secondary':'primarySubtle'}
+        variant={activeId !== 'login'?'secondary':'whiteSolid'}
         size='m'
       />
 
       <CtaButton
         label={rightLabel}
         onPress={() => onChange('register')}
-        variant={activeId === 'login'?'secondary':'primarySubtle'}
+        variant={activeId === 'login'?'secondary':'whiteSolid'}
         size='m'
       />
     </View>

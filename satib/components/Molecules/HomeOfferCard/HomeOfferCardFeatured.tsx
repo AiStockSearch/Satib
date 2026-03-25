@@ -1,5 +1,5 @@
 import React, { memo, useMemo } from 'react';
-import { View, Pressable, StyleSheet, Dimensions } from 'react-native';
+import { View, Pressable, StyleSheet } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
 import { AppImageBackground } from '@/components/Molecules/AppImage';
@@ -23,23 +23,19 @@ export const HomeOfferCardFeatured = memo(function HomeOfferCardFeatured({
 }: HomeOfferCardFeaturedProps) {
   const { colors } = useTheme<AppRestyleTheme>();
   const image = require('@/assets/images/downloadImage.png');
-  const badgeText = item.badge ?? 'Для бизнеса';
+  const priceText = item.badge ?? '278 878 сум';
+  const descriptionText = item.title;
+  const locationText = item.subtitle ?? 'Ташкент, Алмазарский р-н';
 
   const dynamic = useMemo(
     () => ({
-      surface: { backgroundColor: colors.homeOfferFeaturedSurface },
-      badge: {
-        backgroundColor: colors.homeOfferFeaturedBadgeBg,
-        borderColor: colors.homeOfferFeaturedBadgeBorder,
-      },
-      badgeText: { color: colors.homeOfferFeaturedBadgeText },
-      title: { color: colors.homeOfferFeaturedHeadline },
-      subtitle: { color: colors.homeOfferFeaturedSubtitle },
-      cta: {
-        backgroundColor: colors.homeOfferFeaturedCtaBg,
-        borderColor: colors.homeOfferFeaturedCtaBorder,
-      },
-      ctaText: { color: colors.homeOfferFeaturedCtaText },
+      surface: { backgroundColor: 'transparent', borderWidth: 1, borderColor: colors.advertisementListItemHintBorder },
+      price: { color: colors.figmaTextPrimary },
+      description: { color: colors.figmaTextPrimary },
+      location: { color: colors.figmaTextTertiary },
+      pagerDot: { backgroundColor: 'rgba(255, 255, 255, 0.6)' },
+      pagerDotActive: { backgroundColor: colors.backgroundRegular },
+      iconStroke: { borderColor: colors.figmaTextTertiary },
     }),
     [colors]
   );
@@ -51,124 +47,127 @@ export const HomeOfferCardFeatured = memo(function HomeOfferCardFeatured({
       testID={testID}
       onPress={onPress}
       style={({ pressed }) => [
-        styles.featuredPressable,
+        styles.card,
         dynamic.surface,
-        pressed && styles.featuredPressed,
+        pressed && styles.pressed,
       ]}
     >
-      <AppImageBackground
-        source={image}
-        style={styles.imageFill}
-        imageStyle={styles.imageFill}
-        contentFit='cover'
-      >
-        <View style={styles.row}>
-          <View style={styles.centerContent}>
-            <View style={[styles.badge, dynamic.badge]}>
-              <Typography variant='caption' weight='regular' style={[styles.badgeText, dynamic.badgeText]}>
-                {badgeText}
-              </Typography>
-            </View>
-
-            <View style={styles.titleBlock}>
-              <View style={styles.titleContainer}>
-                <Typography variant='span' numberOfLines={2} weight='bold' style={[styles.title, dynamic.title]}>
-                  {item.title}
-                </Typography>
-              </View>
-              {item.subtitle ? (
-                <View style={styles.subtitleContainer}>
-                  <Typography
-                    variant='span'
-                    numberOfLines={2}
-                    weight='regular'
-                    style={[styles.subtitle, dynamic.subtitle]}
-                  >
-                    {item.subtitle}
-                  </Typography>
-                </View>
-              ) : null}
-            </View>
-            <View style={[styles.cta, dynamic.cta]} pointerEvents='none'>
-              <Typography variant='button' weight='semibold' style={[styles.ctaText, dynamic.ctaText]}>
-                {ctaLabel}
-              </Typography>
-            </View>
+      <View style={styles.imageFrame}>
+        <AppImageBackground
+          source={image}
+          style={styles.imageFrame}
+          imageStyle={styles.imageAsset}
+          contentFit='cover'
+        >
+          <View style={styles.pager} pointerEvents='none'>
+            <View style={[styles.pagerActive, dynamic.pagerDotActive]} />
+            <View style={[styles.pagerDot, dynamic.pagerDot]} />
+            <View style={[styles.pagerDot, dynamic.pagerDot]} />
+            <View style={[styles.pagerDot, dynamic.pagerDot]} />
+            <View style={[styles.pagerDot, dynamic.pagerDot]} />
           </View>
+        </AppImageBackground>
+      </View>
+
+      <View style={styles.metaRow}>
+        <Typography variant='span' weight='bold' style={[styles.price, dynamic.price]} numberOfLines={1}>
+          {priceText}
+        </Typography>
+        <View style={styles.iconBox} pointerEvents='none'>
+          <View style={[styles.iconStroke, dynamic.iconStroke]} />
         </View>
-      </AppImageBackground>
+      </View>
+
+      <Typography
+        weight='medium'
+        style={[styles.description, dynamic.description]}
+        numberOfLines={2}
+      >
+        {descriptionText}
+      </Typography>
+
+      <Typography variant='span' weight='regular' style={[styles.location, dynamic.location]} numberOfLines={1}>
+        {locationText}
+      </Typography>
     </Pressable>
   );
 });
 
 const styles = StyleSheet.create({
-  featuredPressable: {
-    width: '100%',
-    flex: 1,
-    borderRadius: s(18),
-    overflow: 'hidden',
+  card: {
+    width: s(166),
+    height: vs(275),
+    position: 'relative',
   },
-  featuredPressed: {
+  pressed: {
     opacity: 0.92,
   },
-  imageFill: {
-    flex: 1,
+  imageFrame: {
+    width: s(166),
+    height: vs(190),
+    borderRadius: s(5),
+    overflow: 'hidden',
   },
-  row: {
+  imageAsset: {
     position: 'absolute',
+    width: s(297),
+    height: vs(222),
+    left: -s(65),
     top: 0,
-    bottom: 0,
-    left: s(10),
-    width: Dimensions.get('window').width / 2 - s(10),
-    justifyContent: 'center',
   },
-  centerContent: {
+  pager: {
+    position: 'absolute',
+    bottom: vs(6),
+    left: 0,
+    right: 0,
+    flexDirection: 'row',
+    justifyContent: 'center',
     alignItems: 'center',
-    justifyContent: 'center',
+    gap: s(3),
   },
-  titleBlock: {
-    marginBottom: vs(10),
-    marginTop: vs(4),
-  },
-  badge: {
+  pagerDot: {
+    width: s(5),
+    height: s(5),
     borderRadius: s(999),
-    paddingHorizontal: s(10),
-    paddingVertical: vs(1),
-    borderWidth: 1,
   },
-  badgeText: {
-    textAlign: 'center',
-    fontSize: 10,
+  pagerActive: {
+    width: s(10),
+    height: s(5),
+    borderRadius: s(5),
   },
-  titleContainer: {
-    minHeight: vs(20),
-    marginTop: vs(8),
-    overflow: 'hidden',
-  },
-  title: {
-    fontSize: 16,
-    textAlign: 'center',
-    lineHeight: vs(16),
-  },
-  subtitleContainer: {
-    minHeight: vs(42),
-    overflow: 'hidden',
-  },
-  subtitle: {
+  metaRow: {
     marginTop: vs(6),
-    fontSize: 14,
-    textAlign: 'center',
-    lineHeight: vs(14),
-  },
-  cta: {
+    flexDirection: 'row',
     alignItems: 'center',
-    borderRadius: s(12),
-    height: vs(34),
-    width: s(140),
-    justifyContent: 'center',
-    borderWidth: 1,
+    justifyContent: 'space-between',
+    height: vs(18),
   },
-  ctaText: {
-    textAlign: 'center',
+  iconBox: {
+    width: s(18),
+    height: s(18),
+    overflow: 'hidden',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  iconStroke: {
+    width: s(13.5),
+    height: vs(11.52),
+    borderWidth: 1.13,
+    borderRadius: s(2),
+  },
+  price: {
+    fontSize: 16,
+    lineHeight: vs(18),
+  },
+  description: {
+    marginTop: vs(4),
+    fontSize: 14,
+    lineHeight: vs(14),
+    width: s(166),
+  },
+  location: {
+    marginTop: vs(2),
+    fontSize: 14,
+    lineHeight: vs(14),
   },
 });

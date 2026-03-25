@@ -1,7 +1,7 @@
 import React from 'react';
-import { StyleSheet, View,Dimensions } from 'react-native';
+import { Dimensions, StyleSheet, View } from 'react-native';
 
-import { PrimaryCtaButton } from '@/components/Molecules/PrimaryCtaButton/PrimaryCtaButton';
+import { CtaButton } from '@/components/Molecules/CtaButton';
 import { LegalFooter } from '@/components/Organisms/LegalFooter/LegalFooter';
 import { Typography } from '@/components/Typography';
 import { ms, s, vs } from '@/utils/scale';
@@ -22,11 +22,17 @@ export type NotFoundContentProps = {
 };
 
 export function NotFoundContent(props: NotFoundContentProps) {
-  const insets=useSafeAreaInsets();
+  const insets = useSafeAreaInsets();
   return (
-    <View style={[styles.page,{
-      paddingTop:insets.top,
-    }]} accessibilityLabel='not-found-screen'>
+    <View
+      style={[
+        styles.page,
+        {
+          paddingTop: insets.top,
+        },
+      ]}
+      accessibilityLabel='not-found-screen'
+    >
       <NotFoundHeader
         searchPlaceholder={props.searchPlaceholder}
         onPressMenu={props.onPressMenu}
@@ -34,25 +40,27 @@ export function NotFoundContent(props: NotFoundContentProps) {
       />
       <View style={styles.main}>
         <NotFoundIllustration />
-        <View style={{top:-vs(30)}}>
-        <Typography variant='h1' weight='semibold' family='inter' style={styles.title}>
-          {props.title}
-        </Typography>
-
-        <Typography variant='body' weight='regular' family='inter' style={styles.subtitle}>
-          {props.subtitle}
-        </Typography>
-
-        {props.errorMessage && (
-          <Typography variant='caption' weight='regular' family='inter' style={styles.subtitle}>
-            {props.errorMessage}
+        <View style={{ top: -vs(30) }}>
+          <Typography variant='h1' weight='semibold' family='inter' style={styles.title}>
+            {props.title}
           </Typography>
-        )}
+
+          <Typography variant='body' weight='regular' family='inter' style={styles.subtitle}>
+            {props.subtitle}
+          </Typography>
+
+          {props.errorMessage && (
+            <Typography variant='caption' weight='regular' family='inter' style={styles.subtitle}>
+              {props.errorMessage}
+            </Typography>
+          )}
         </View>
-        <PrimaryCtaButton
+        <CtaButton
           label={props.ctaLabel}
           onPress={props.onPressGoHome}
           testID='not-found-go-home-button'
+          variant='primarySolid'
+          size='m'
         />
       </View>
 
@@ -61,7 +69,7 @@ export function NotFoundContent(props: NotFoundContentProps) {
   );
 }
 
-const HEIGHT=Dimensions.get('window').height;
+const HEIGHT = Dimensions.get('window').height;
 
 const styles = StyleSheet.create({
   page: {

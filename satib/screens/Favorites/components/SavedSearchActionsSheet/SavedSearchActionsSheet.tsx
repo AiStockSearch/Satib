@@ -1,7 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 
-import { ModalButton } from '@/components/Molecules/Modal';
+import { CtaButton } from '@/components/Molecules/CtaButton';
 import { Typography } from '@/components/Typography';
 import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
 
@@ -31,19 +31,19 @@ export function SavedSearchActionsSheet({
           </Typography>
         ) : null}
 
-        <ModalButton
+        <CtaButton
           label={applyLabel}
           onPress={onApply}
           testID={`${testIDPrefix}-apply`}
-          size='sm'
+          size='s'
           variant='primary'
         />
 
-        <ModalButton
+        <CtaButton
           label={editLabel}
           onPress={onEdit}
           testID={`${testIDPrefix}-edit`}
-          size='sm'
+          size='s'
           variant='secondary'
         />
       </View>

@@ -1,10 +1,11 @@
 import React from 'react';
 import { View } from 'react-native';
 
-import { ModalAppHeader, ModalButton } from '@/components/Molecules/Modal';
+import { ModalAppHeader } from '@/components/Molecules/Modal';
 import { ModalTextField } from '@/components/Molecules/ModalTextField';
 import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
 
+import { CtaButton } from '@/components/Molecules/CtaButton';
 import { reviewReplyModalStyles as styles } from './ReviewReplyModal.styles';
 import type { ReviewReplyModalScreenProps } from './ReviewReplyModal.types';
 
@@ -41,13 +42,13 @@ export function ReviewReplyModalScreen({
           maxLength={1000}
           testID='review-reply-input'
         />
-        <ModalButton
+        <CtaButton
           label={submitLabel}
           onPress={onSubmit}
           disabled={!canSubmit}
           testID='review-reply-submit'
-          size='sm'
-          variant='primary'
+          size='s'
+          variant='primarySolid'
         />
       </View>
     </ModalWrapper>

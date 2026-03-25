@@ -2,7 +2,7 @@ import React, { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AppHeader } from '@/wrapper/AppHeader';
-import { PrimaryCtaButton } from '@/components/Molecules/PrimaryCtaButton';
+import { CtaButton } from '@/components/Molecules/CtaButton';
 import { SettingsFormSelectRow } from '@/components/Molecules/SettingsFormSelectRow';
 import { SettingsFormTextField } from '@/components/Molecules/SettingsFormTextField';
 import { s, vs } from '@/utils/scale';
@@ -59,7 +59,13 @@ export const EditContactsView = memo(function EditContactsView({
           inputTextColor='rgba(0,0,0,0.65)'
         />
 
-        <PrimaryCtaButton label={saveLabel} onPress={onPressSave} testID='edit-contacts-save' />
+        <CtaButton
+          testID='edit-contacts-save'
+          label={saveLabel}
+          onPress={onPressSave}
+          variant='primarySolid'
+          size='m'
+        />
       </View>
     </View>
   );

@@ -60,7 +60,7 @@ function buildOptionStyles(colors: AppRestyleTheme['colors']) {
       gap: s(8),
     },
     trailingText: {
-      color: colors.modalLinkText,
+      color: colors.figmaTextTertiary,
       fontSize: ms(14),
       lineHeight: ms(20),
     },

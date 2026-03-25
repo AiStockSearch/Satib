@@ -1,14 +1,17 @@
-/* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
 import { act, render } from '@testing-library/react-native';
 
+import { QueryClientProvider } from '@tanstack/react-query';
+import { createAppQueryClient } from '@/api/reactQuery/queryClient';
+import { EventBus } from '@/core/events/EventBus';
+import { AppCoreProvider } from '@/core/react/AppCoreProvider';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { AppRestyleProvider } from '@/theme';
 
 import { NotificationsScreen } from './Notifications.connected';
 
 let capturedProps: any;
-let capturedStatusModalProps: any;
+let capturedActionModalProps: any;
 
 jest.mock('./Notifications.screen', () => ({
   NotificationsView: (props: any) => {
@@ -16,9 +19,9 @@ jest.mock('./Notifications.screen', () => ({
     return null;
   },
 }));
-jest.mock('@/components/Modal/StatusModal', () => ({
-  StatusModal: (props: any) => {
-    capturedStatusModalProps = props;
+jest.mock('@/components/Modal/ActionModal', () => ({
+  ActionModal: (props: any) => {
+    capturedActionModalProps = props;
     return null;
   },
 }));
@@ -39,12 +42,32 @@ jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, right: 0, bottom: 7, left: 0 }),
 }));
 
+const mockUseNotificationFeedQuery = jest.fn();
+const mockUseMarkRead = jest.fn();
+const mockUseDismiss = jest.fn();
+const mockUseReadAll = jest.fn();
+
+jest.mock('@/api/notification', () => ({
+  useNotificationFeedQuery: (...args: any[]) => mockUseNotificationFeedQuery(...args),
+  useMarkNotificationReadMutation: (...args: any[]) => mockUseMarkRead(...args),
+  useDismissNotificationMutation: (...args: any[]) => mockUseDismiss(...args),
+  useReadAllNotificationsMutation: (...args: any[]) => mockUseReadAll(...args),
+  notificationFeedQueryKey: () => ['notification', 'feed'],
+  notificationUnreadCountQueryKey: () => ['notification', 'unreadCount'],
+}));
+
 function renderNotifications() {
+  const eventBus = new EventBus();
+  const queryClient = createAppQueryClient();
   return render(
     <AppRestyleProvider forcedScheme='light'>
-      <LinguiProvider>
-        <NotificationsScreen />
-      </LinguiProvider>
+      <QueryClientProvider client={queryClient}>
+        <LinguiProvider>
+          <AppCoreProvider eventBus={eventBus}>
+            <NotificationsScreen />
+          </AppCoreProvider>
+        </LinguiProvider>
+      </QueryClientProvider>
     </AppRestyleProvider>
   );
 }
@@ -53,7 +76,35 @@ describe('Notifications.connected', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     capturedProps = undefined;
-    capturedStatusModalProps = undefined;
+    capturedActionModalProps = undefined;
+
+    mockUseNotificationFeedQuery.mockReturnValue({
+      data: {
+        pages: [
+          {
+            items: [
+              {
+                id: 'n1',
+                createdAt: '2026-03-25T09:00:00.000Z',
+                readAt: null,
+                dismissedAt: null,
+                ui: { title: 'T1', message: 'M1', level: 'INFO' },
+              },
+            ],
+            nextCursor: null,
+          },
+        ],
+      },
+      hasNextPage: false,
+      isFetchingNextPage: false,
+      fetchNextPage: jest.fn(),
+      isRefetching: false,
+      refetch: jest.fn(),
+    });
+
+    mockUseMarkRead.mockReturnValue({ mutate: jest.fn() });
+    mockUseDismiss.mockReturnValue({ mutate: jest.fn() });
+    mockUseReadAll.mockReturnValue({ mutate: jest.fn() });
   });
 
   it('goBack when canGoBack=true', () => {
@@ -85,30 +136,23 @@ describe('Notifications.connected', () => {
 
     expect(capturedProps.headerTitle).toBe('Уведомления');
     expect(Array.isArray(capturedProps.sections)).toBe(true);
-    expect(capturedProps.sections).toHaveLength(2);
+    expect(capturedProps.sections).toHaveLength(1);
     expect(capturedProps.sections[0].title).toBe('Сегодня');
-    expect(capturedProps.sections[0].data).toHaveLength(2);
-    expect(capturedProps.sections[1].title).toBe('Вчера');
-    expect(capturedProps.sections[1].data).toHaveLength(6);
+    expect(capturedProps.sections[0].data).toHaveLength(1);
   });
 
-  it('opens status modal only for activated notification', () => {
+  it('opens action modal for tapped notification', () => {
     mockCanGoBack.mockReturnValue(false);
 
     renderNotifications();
 
-    expect(capturedStatusModalProps.visible).toBe(false);
+    expect(capturedActionModalProps.visible).toBe(false);
 
     act(() => {
-      capturedProps.onPressNotification('saved-item');
+      capturedProps.onPressNotification(capturedProps.sections[0].data[0]);
     });
-    expect(capturedStatusModalProps.visible).toBe(false);
-
-    act(() => {
-      capturedProps.onPressNotification('activated');
-    });
-    expect(capturedStatusModalProps.visible).toBe(true);
-    expect(capturedStatusModalProps.testIDPrefix).toBe('notifications-enabled-modal');
+    expect(capturedActionModalProps.visible).toBe(true);
+    expect(capturedActionModalProps.testIDPrefix).toBe('notification-details-modal');
   });
 });
 

@@ -4,7 +4,7 @@ import { useTheme } from '@shopify/restyle';
 
 import { AppHeader } from '@/wrapper/AppHeader';
 import { Typography } from '@/components/Typography';
-import { PrimaryCtaButton } from '@/components/Molecules/PrimaryCtaButton';
+import { CtaButton } from '@/components/Molecules/CtaButton';
 import { SettingsFormCheckboxRow } from '@/components/Molecules/SettingsFormCheckboxRow';
 import { SettingsFormSelectRow } from '@/components/Molecules/SettingsFormSelectRow';
 import { SettingsFormTextField } from '@/components/Molecules/SettingsFormTextField';
@@ -205,7 +205,13 @@ export const RequisitesSettingsView = memo(function RequisitesSettingsView({
       </ScrollView>
 
       <View style={styles.bottomBar}>
-        <PrimaryCtaButton label={saveLabel} onPress={onPressSave} testID='requisites-save' />
+        <CtaButton
+          testID='requisites-save'
+          label={saveLabel}
+          onPress={onPressSave}
+          variant='primarySolid'
+          size='m'
+        />
       </View>
     </View>
   );

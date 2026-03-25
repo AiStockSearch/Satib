@@ -6,6 +6,9 @@ import { t } from '@lingui/macro';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import type { AppStackParamList } from '@/navigation/types';
 import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
+import { useNotificationUnreadCountQuery, notificationUnreadCountQueryKey } from '@/api/notification';
+import { useEventBusListener } from '@/core/react/AppCoreProvider';
+import { useQueryClient } from '@tanstack/react-query';
 
 import { HomeView } from './Home.screen';
 import type { HomeCategory, HomeSectionItem, HomeViewModel } from './Home.types';
@@ -14,6 +17,8 @@ type Props = NativeStackScreenProps<AppStackParamList, 'Home'>;
 
 export function HomeScreen({ navigation }: Props) {
   const { i18n } = useLingui();
+  const qc = useQueryClient();
+  const unreadQuery = useNotificationUnreadCountQuery();
 
   const vm = useMemo<HomeViewModel>(() => {
     const imgRealEstate = require('@/assets/images/values/image.png');
@@ -166,6 +171,10 @@ export function HomeScreen({ navigation }: Props) {
     navigation.navigate(APP_ROUTER.Notifications);
   }, [navigation]);
 
+  useEventBusListener('notifications:invalidate', () => {
+    void qc.invalidateQueries({ queryKey: notificationUnreadCountQueryKey() });
+  });
+
   const appHeaderRightActions = useMemo(
     (): AppHeaderAction[] => [
       {
@@ -174,10 +183,10 @@ export function HomeScreen({ navigation }: Props) {
         accessibilityLabel: i18n._(t`Уведомления`),
         icon: { ios: 'bell', android: 'notifications', web: 'notifications' } as const,
         onPress: onPressNotifications,
-        badge: 'dot',
+        badge: (unreadQuery.data?.count ?? 0) > 0 ? 'dot' : undefined,
       },
     ],
-    [i18n, onPressNotifications]
+    [i18n, onPressNotifications, unreadQuery.data?.count]
   );
 
   return (

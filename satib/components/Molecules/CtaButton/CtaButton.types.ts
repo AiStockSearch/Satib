@@ -14,12 +14,14 @@ export type CtaButtonVariant =
   | 'secondary'
   | 'ghost'
   | 'destructive'
+  | 'whiteSolid'
   | 'success';
 
 export type CtaButtonSize = 's' | 'm' | 'l' | 'xl';
 
 export type CtaButtonProps = {
   label: string;
+  flex?: boolean;
   onPress: () => void;
   testID?: string;
   disabled?: boolean;

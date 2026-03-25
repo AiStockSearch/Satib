@@ -24,6 +24,16 @@ export function getCtaButtonColors(
   if (variant === 'ghost') variant = 'linkPrimary';
 
   switch (variant) {
+    case 'whiteSolid':
+      return {
+        bg: 'white',
+        bgPressed: colors.figmaTextInverse,
+        disabledOpacity: 0.5,
+        label: colors.figmaLoaderTrackOnSolidNeutral,
+        labelPressed: colors.figmaLoaderTrackOnSolidNeutral,
+        labelDisabled: colors.figmaLoaderTrackOnSolidNeutral,
+        loaderTrack: colors.figmaLoaderTrackOnSolidNeutral,
+      };
     case 'primarySolid':
       return {
         bg: colors.figmaBasePrimary,

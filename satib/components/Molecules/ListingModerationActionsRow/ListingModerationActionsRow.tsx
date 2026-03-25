@@ -9,6 +9,7 @@ import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 
 import type { ListingModerationActionsRowProps } from './ListingModerationActionsRow.types';
+import { CtaButton } from '../CtaButton';
 
 const GLYPH = '{{GLYPH}}';
 
@@ -22,25 +23,13 @@ const EDIT_PEN_TEMPLATE = `<svg width="18" height="18" viewBox="0 0 18 18" fill=
 function createListingModerationStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
     root: { marginTop: vs(10), flexDirection: 'row', gap: s(2) },
-    editBtn: {
-      backgroundColor: colors.listingModerationActionTrayBg,
-      flex: 1,
-      flexDirection: 'row',
-      height: vs(35),
-      borderRadius: 10,
-      gap: s(4),
-      alignItems: 'center',
-      justifyContent: 'center',
-      marginRight: s(10),
-    },
-    editBtnText: { color: colors.advertisementListStatusIconStroke, fontSize: s(14) },
     trashBtn: {
-      backgroundColor: colors.listingModerationActionTrayBg,
-      width: s(35),
-      height: vs(35),
-      borderRadius: 10,
-      alignItems: 'center',
-      justifyContent: 'center',
+        width: s(35),
+        height: vs(35),
+        borderRadius: 10,
+        backgroundColor: colors.ctaGhostBgPressed,
+        alignItems: 'center',
+        justifyContent: 'center',
     },
   });
 }
@@ -59,12 +48,14 @@ export const ListingModerationActionsRow = memo(function ListingModerationAction
 
   return (
     <View style={styles.root}>
-      <TouchableOpacity accessibilityRole='button' style={styles.editBtn} onPress={onPressEdit} testID={editTestID}>
-        <SvgXml xml={penSvg} width={16} height={16} />
-        <Typography variant='body' weight='medium' style={styles.editBtnText}>
-          {editLabel}
-        </Typography>
-      </TouchableOpacity>
+      <CtaButton
+        label={editLabel}
+        onPress={onPressEdit}
+        testID={editTestID}
+        variant='tertiarySolid'
+        size='s'
+        leftSlot={<SvgXml xml={penSvg} width={16} height={16} />}
+      />
       <TouchableOpacity
         accessibilityRole='button'
         style={styles.trashBtn}

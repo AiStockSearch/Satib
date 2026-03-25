@@ -1,8 +1,9 @@
 import React, { memo, useMemo } from 'react';
-import { ActivityIndicator, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
 import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
+import { CtaButton } from '@/components/Molecules/CtaButton';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
@@ -40,18 +41,8 @@ function createWalletTopUpFooterStyles(colors: AppRestyleTheme['colors']) {
       fontSize: ms(14),
       lineHeight: vs(14),
     },
-    topUpButton: {
+    topUpButtonWrap: {
       marginTop: vs(12),
-      borderRadius: ms(8),
-      height: vs(36),
-      backgroundColor: colors.walletTopUpPrimaryCtaBg,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    topUpButtonLabel: {
-      color: colors.walletTopUpPrimaryCtaLabel,
-      fontSize: s(14),
-      lineHeight: vs(14),
     },
     bonusHintWrap: {
       borderRadius: ms(8),
@@ -75,14 +66,6 @@ function createWalletTopUpFooterStyles(colors: AppRestyleTheme['colors']) {
     footerLoading: {
       opacity: 0.75,
     },
-    topUpButtonDisabled: {
-      opacity: 0.6,
-    },
-    loadingRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: s(8),
-    },
   });
 }
 
@@ -96,7 +79,6 @@ export const WalletTopUpFooter = memo(function WalletTopUpFooter({
 }: WalletTopUpFooterProps) {
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(() => createWalletTopUpFooterStyles(theme.colors), [theme.colors]);
-  const ctaSpinnerColor = theme.colors.walletTopUpPrimaryCtaLabel;
 
   return (
     <View style={[styles.footer, isLoading && styles.footerLoading]}>
@@ -107,25 +89,16 @@ export const WalletTopUpFooter = memo(function WalletTopUpFooter({
         </Typography>
       </View>
 
-      <TouchableOpacity
-        style={[styles.topUpButton, isLoading && styles.topUpButtonDisabled]}
-        onPress={onPressTopUp}
-        disabled={isLoading}
-        testID='my-wallet-top-up-button'
-      >
-        {isLoading ? (
-          <View style={styles.loadingRow}>
-            <ActivityIndicator size='small' color={ctaSpinnerColor} />
-            <Typography weight='semibold' style={styles.topUpButtonLabel}>
-              Загрузка...
-            </Typography>
-          </View>
-        ) : (
-          <Typography weight='semibold' style={styles.topUpButtonLabel}>
-            {topUpButtonLabel}
-          </Typography>
-        )}
-      </TouchableOpacity>
+      <View style={styles.topUpButtonWrap}>
+        <CtaButton
+          testID='my-wallet-top-up-button'
+          label={isLoading ? 'Загрузка...' : topUpButtonLabel}
+          onPress={onPressTopUp}
+          loading={isLoading}
+          variant='successSolid'
+          size='m'
+        />
+      </View>
 
       <View style={styles.bonusHintWrap}>
         <Typography style={styles.giftEmoji}>🎁</Typography>

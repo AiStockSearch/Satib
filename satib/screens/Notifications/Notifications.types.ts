@@ -16,6 +16,9 @@ export type NotificationsItemModel = {
   iconBadgeColor?: string;
   iconBadgeBackground?: string;
   unread?: boolean;
+  actionLabel?: string;
+  actionUrl?: string;
+  meta?: Record<string, unknown>;
 };
 
 export type NotificationsSectionModel = {
@@ -30,6 +33,12 @@ export type NotificationsViewProps = {
   sections: NotificationsSectionModel[];
   onPressBack: () => void;
   bottomInset: number;
-  onPressNotification?: (id: string) => void;
+  onPressNotification?: (item: NotificationsItemModel) => void;
+  onEndReached?: () => void;
+  isRefreshing?: boolean;
+  onRefresh?: () => void;
+  emptyTitle?: string;
+  readAllLabel?: string;
+  onReadAll?: () => void;
 };
 

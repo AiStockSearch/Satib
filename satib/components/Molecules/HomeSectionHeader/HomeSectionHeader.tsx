@@ -1,8 +1,7 @@
 import React, { memo } from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet,View } from 'react-native';
 
 import { Typography } from '@/components/Typography';
-import { View } from '@/components/Themed';
 
 export type HomeSectionHeaderProps = {
   title: string;
@@ -10,7 +9,7 @@ export type HomeSectionHeaderProps = {
 
 export const HomeSectionHeader = memo(function HomeSectionHeader({ title }: HomeSectionHeaderProps) {
   return (
-    <View style={styles.wrap} testID='home-section-header' lightColor='white' darkColor='hsla(0, 0%, 100%, 0.06)'>
+    <View style={styles.wrap} testID='home-section-header' >
       <Typography variant='t' weight='semibold'>
         {title}
       </Typography>

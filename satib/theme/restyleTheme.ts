@@ -250,6 +250,64 @@ function buildAppRestyleTheme(slice: PolarisThemeSlice, scheme: 'light' | 'dark'
       /** Auth / stub screens (SignIn, CreateListing) */
       authStubCtaBg: c['color-bg-fill-info'],
       authStubCtaLabel: c['color-text-inverse'],
+
+      /** UI Kit — CTA buttons (semantic) */
+      ctaPrimaryBg: c['color-bg-fill-info'],
+      ctaPrimaryBgPressed: c['color-bg-fill-info-secondary'],
+      ctaPrimaryBgDisabled: c['color-bg-fill-secondary'],
+      ctaPrimaryLabel: c['color-text-info-on-bg-fill'],
+      ctaPrimaryLabelDisabled: c['color-text-disabled'],
+
+      ctaSecondaryBg: c['color-bg-fill-secondary'],
+      ctaSecondaryBgPressed: c['color-bg-fill-tertiary'],
+      ctaSecondaryBgDisabled: c['color-bg-fill-secondary'],
+      ctaSecondaryLabel: c['color-text'],
+      ctaSecondaryLabelDisabled: c['color-text-disabled'],
+
+      ctaGhostBg: 'transparent',
+      ctaGhostBgPressed: c['color-bg-fill-transparent-secondary'],
+      ctaGhostBgDisabled: 'transparent',
+      ctaGhostLabel: c['color-text-link'],
+      ctaGhostLabelDisabled: c['color-text-disabled'],
+
+      ctaDestructiveBg: c['color-bg-fill-critical'],
+      ctaDestructiveBgPressed: c['color-bg-fill-critical-secondary'],
+      ctaDestructiveBgDisabled: c['color-bg-fill-secondary'],
+      ctaDestructiveLabel: c['color-text-critical-on-bg-fill'],
+      ctaDestructiveLabelDisabled: c['color-text-disabled'],
+
+      ctaSuccessBg: c['color-bg-fill-success'],
+      ctaSuccessBgPressed: c['color-bg-fill-success-secondary'],
+      ctaSuccessBgDisabled: c['color-bg-fill-secondary'],
+      ctaSuccessLabel: c['color-text-success-on-bg-fill'],
+      ctaSuccessLabelDisabled: c['color-text-disabled'],
+
+      /**
+       * UI Kit — Button palette (Figma reference).
+       * Эти значения нужны, чтобы покрыть все существующие кнопки из дизайн-листа одним каталогом.
+       * Держим их в теме, чтобы в компонентах не было hex/rgba.
+       */
+      figmaBasePrimary: '#4CB1F3',
+      figmaBasePrimaryPressed: '#027BD5',
+      figmaSystemSuccess: '#6EC684',
+      figmaSystemSuccessPressed: '#2CAE4C',
+      figmaSystemError: '#DA354D',
+      figmaSystemDangerPressedBg: '#B42539',
+      figmaTextPrimary: '#232325',
+      figmaTextSecondary: '#45484B',
+      figmaTextTertiary: '#969DA3',
+      figmaTextInverse: '#FFFFFF',
+      figmaBgTertiary: '#F4F4F4',
+      figmaSystemNeutralPressedBg: '#E4E4E4',
+      figmaPrimarySubtleBg: 'rgba(76, 177, 243, 0.10)',
+      figmaPrimarySubtlePressedBg: 'rgba(2, 123, 213, 0.10)',
+      figmaDangerSubtleBg: 'rgba(218, 53, 77, 0.05)',
+      figmaDangerSubtlePressedBg: 'rgba(218, 53, 77, 0.10)',
+      figmaNeutralSolidDisabledBg: 'rgba(69, 72, 75, 0.30)',
+      figmaLoaderTrackOnSolidInverse: 'rgba(255, 255, 255, 0.40)',
+      figmaLoaderTrackOnSolidNeutral: 'rgba(69, 72, 75, 0.30)',
+      figmaLoaderTrackOnSubtlePrimary: 'rgba(76, 177, 243, 0.40)',
+      figmaLoaderTrackOnSubtleDanger: 'rgba(218, 53, 77, 0.30)',
       /** Demo modal separator */
       demoModalSeparatorLine: c['color-border-secondary'],
       /** Advertisement hub / listing cards (E4) */

@@ -11,7 +11,7 @@ import { NotificationFeedItemVisual } from './NotificationFeedItemVisual';
 
 type NotificationFeedItemProps = {
   item: NotificationsItemModel;
-  onPress?: (id: string) => void;
+  onPress?: (item: NotificationsItemModel) => void;
 };
 
 function createNotificationItemStyles(colors: AppRestyleTheme['colors']) {
@@ -74,7 +74,7 @@ export const NotificationFeedItem = memo(function NotificationFeedItem({
       accessibilityRole='button'
       style={({ pressed }) => [styles.card, pressed ? styles.cardPressed : null]}
       testID={`notifications-item-${item.id}`}
-      onPress={onPress ? () => onPress(item.id) : undefined}
+      onPress={onPress ? () => onPress(item) : undefined}
       disabled={!onPress}
     >
       <NotificationFeedItemVisual item={item} />

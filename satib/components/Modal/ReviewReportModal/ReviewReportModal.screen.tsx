@@ -2,7 +2,7 @@ import React from 'react';
 import { View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
-import { ModalAppHeader, ModalButton } from '@/components/Molecules/Modal';
+import { ModalAppHeader } from '@/components/Molecules/Modal';
 import { ModalTextField } from '@/components/Molecules/ModalTextField';
 import { SettingsFormCheckboxRow } from '@/components/Molecules/SettingsFormCheckboxRow/SettingsFormCheckboxRow';
 import { Typography } from '@/components/Typography';
@@ -11,6 +11,7 @@ import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
 
 import { createReviewReportModalStyles } from './ReviewReportModal.styles';
 import type { ReviewReportModalScreenProps } from './ReviewReportModal.types';
+import { CtaButton } from '@/components/Molecules/CtaButton';
 
 export function ReviewReportModalScreen({
   visible,
@@ -62,12 +63,11 @@ export function ReviewReportModalScreen({
         </View>
 
         <View style={styles.commentWrap}>
+          <Typography weight='medium' style={styles.sectionTitle}>
+            {commentLabel}
+          </Typography>
           <ModalTextField
-            label={
-              <Typography  weight='medium' style={styles.sectionTitle}>
-              {commentLabel}
-              </Typography>
-            }
+            label={commentLabel}
             value={comment}
             placeholder={commentPlaceholder}
             onChangeText={onChangeComment}
@@ -78,16 +78,22 @@ export function ReviewReportModalScreen({
           />
         </View>
 
-        <ModalButton
+        <CtaButton
           label={submitLabel}
           onPress={onSubmit}
           disabled={!canSubmit}
           testID='review-report-submit'
-          size='sm'
-          variant='primary'
+          size='s'
+          variant='primarySolid'
         />
         <View style={styles.cancelButtonWrap}>
-          <ModalButton label={cancelLabel} onPress={onCancel} testID='review-report-cancel' size='sm' variant='secondary' />
+          <CtaButton
+            label={cancelLabel}
+            onPress={onCancel}
+            testID='review-report-cancel'
+            size='s'
+            variant='destructive'
+          />
         </View>
       </View>
     </ModalWrapper>

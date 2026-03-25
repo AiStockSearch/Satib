@@ -67,7 +67,6 @@ function createBaseStyles() {
       alignItems: 'center',
       justifyContent: 'center',
       marginTop: vs(2),
-      flex:1
     },
     content: {
       flexDirection: 'row',
@@ -79,6 +78,7 @@ function createBaseStyles() {
 
 export function CtaButton({
   label,
+  flex = false,
   onPress,
   testID = DEFAULT_TEST_ID,
   disabled = false,
@@ -143,6 +143,7 @@ export function CtaButton({
       onPress={onPress}
       style={({ pressed }) => [
         baseStyles.buttonBase,
+        flex ? { flex: 1 } : undefined,
         pressed && !isDisabled ? stateStyles.buttonPressed : stateStyles.button,
         isDisabled ? stateStyles.disabledOpacity : undefined,
       ]}
