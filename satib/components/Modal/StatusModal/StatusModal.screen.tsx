@@ -123,9 +123,10 @@ export function StatusModalScreen({
           ) : null}
         </Typography>
         <CtaButton
+          flex={true}
           label={buttonLabel}
           onPress={onClose}
-          variant='primary'
+          variant='successSolid'
           size='s'
           testID={`${testIDPrefix}-button`}
         />

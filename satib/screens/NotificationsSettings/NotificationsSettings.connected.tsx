@@ -6,12 +6,22 @@ import { useTheme } from '@shopify/restyle';
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
+import { StatusModal } from '@/components/Modal/StatusModal';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import type { AppRestyleTheme } from '@/theme';
 import type { NotificationToggleItemModel } from '@/screens/Notifications/components/NotificationToggleItem/NotificationToggleItem';
+import { parseApiError } from '@/api/http/httpError';
+import { useModalVisible } from '@/wrapper/Modal/action.modal';
 
 import { NotificationsSettingsView } from './NotificationsSettings.screen';
 import type { NotificationsSettingsViewProps } from './NotificationsSettings.types';
+
+/**
+ * Explicit scope (RFC users-service-profile-stack-2026-03-26, M4.6): granular toggles are local mock-only.
+ * Do not send PUT /users/me/settings until notification-service / UpdateSettingsDto contract exists.
+ */
+const NOTIFICATIONS_SETTINGS_SCOPE = 'mock-local-only' as const;
+void NOTIFICATIONS_SETTINGS_SCOPE;
 
 const initialItems: NotificationToggleItemModel[] = [
   { id: 'saved-searches', title: 'Сохраненные поиски', subtitle: 'Подборки объявлений по вашим сохранённым поискам', enabled: false },
@@ -31,8 +41,11 @@ export const NotificationsSettingsScreen = memo(function NotificationsSettingsSc
   const { colors } = useTheme<AppRestyleTheme>();
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
+  const { visible: errorVisible, show: showErrorModal, hide: hideErrorModal } = useModalVisible();
 
   const [items, setItems] = useState<NotificationToggleItemModel[]>(initialItems);
+  const toggleFallbackError = i18n._(t`Не удалось изменить настройку уведомлений.`);
+  const [toggleErrorMessage, setToggleErrorMessage] = useState(toggleFallbackError);
 
   const onPressBack = useCallback(() => {
     if (navigation.canGoBack()) {
@@ -44,8 +57,14 @@ export const NotificationsSettingsScreen = memo(function NotificationsSettingsSc
   }, [navigation]);
 
   const onToggle = useCallback((id: string) => {
-    setItems((prev) => prev.map((item) => (item.id === id ? { ...item, enabled: !item.enabled } : item)));
-  }, []);
+    try {
+      setItems((prev) => prev.map((item) => (item.id === id ? { ...item, enabled: !item.enabled } : item)));
+    } catch (error) {
+      const parsed = parseApiError(error, toggleFallbackError);
+      setToggleErrorMessage(parsed.message);
+      showErrorModal();
+    }
+  }, [showErrorModal, toggleFallbackError]);
 
   const viewProps = useMemo<NotificationsSettingsViewProps>(
     () => ({
@@ -60,5 +79,17 @@ export const NotificationsSettingsScreen = memo(function NotificationsSettingsSc
     [colors.settingsScreenCanvas, i18n, insets.bottom, items, onPressBack, onToggle]
   );
 
-  return <NotificationsSettingsView {...viewProps} />;
+  return (
+    <>
+      <NotificationsSettingsView {...viewProps} />
+      <StatusModal
+        visible={errorVisible}
+        title={i18n._(t`Ошибка обновления`)}
+        description={toggleErrorMessage}
+        buttonLabel={i18n._(t`Понятно`)}
+        onClose={hideErrorModal}
+        testIDPrefix='notifications-settings-toggle-error'
+      />
+    </>
+  );
 });

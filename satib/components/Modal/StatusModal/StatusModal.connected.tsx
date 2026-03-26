@@ -13,7 +13,7 @@ export function StatusModalConnected({
   ...rest
 }: StatusModalProps) {
   const theme = useTheme<AppRestyleTheme>();
-  const accentColor = accentColorProp ?? theme.colors.foregroundSuccess;
+  const accentColor = accentColorProp ?? theme.colors.figmaSystemSuccess;
 
   return (
     <StatusModalScreen

@@ -75,6 +75,10 @@ jest.mock('react-native-safe-area-context', () => {
 // Used by expo-linking/expo modules; silence babel-preset-expo warning.
 process.env.EXPO_OS = process.env.EXPO_OS ?? 'ios';
 
+// Axios clients (authApi/usersApi) validate this at module load in Jest.
+process.env.EXPO_PUBLIC_SATIB_SERVER_API_URL =
+  process.env.EXPO_PUBLIC_SATIB_SERVER_API_URL ?? 'https://dev.satib.test';
+
 // react-native-mmkv is a native module; mock it for Jest to keep unit tests deterministic.
 jest.mock('react-native-mmkv', () => {
   const mockStore = new Map<string, string>();

@@ -1,10 +1,17 @@
-import React, { memo, useCallback, useMemo, useState } from 'react';
+import React, { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
+import {
+  buildLocationLine,
+  buildProfileDisplayName,
+  useUpdateMeMutation,
+  useUserMeQuery,
+} from '@/api/users';
 import { useColorScheme } from '@/components/useColorScheme';
+import { useAuth } from '@/navigation/auth/AuthContext';
 
 import { EditContactsView } from './EditContacts.screen';
 
@@ -12,6 +19,24 @@ export const EditContactsScreen = memo(function EditContactsScreen() {
   const { i18n } = useLingui();
   const scheme = useColorScheme();
   const navigation = useNavigation();
+  const { isSignedIn } = useAuth();
+  const meQuery = useUserMeQuery({ enabled: isSignedIn });
+  const updateMu = useUpdateMeMutation();
+
+  const [name, setName] = useState('');
+  const [location, setLocation] = useState('');
+  const hydratedUserId = useRef<string | null>(null);
+
+  useEffect(() => {
+    const me = meQuery.data;
+    if (!me?.id) return;
+    if (hydratedUserId.current === me.id) return;
+    hydratedUserId.current = me.id;
+    setName(buildProfileDisplayName(me) || me.name || '');
+    setLocation(buildLocationLine(me));
+  }, [meQuery.data]);
+
+  const phone = meQuery.data?.phone?.trim() ? meQuery.data.phone : '+998';
 
   const screenBg = scheme === 'dark' ? 'rgba(255,255,255,0.03)' : '#F2F3F5';
 
@@ -20,10 +45,6 @@ export const EditContactsScreen = memo(function EditContactsScreen() {
   const locationLabel = i18n._(t`Ваше местоположение`);
   const phoneLabel = i18n._(t`Ваш контактный номер`);
   const saveLabel = i18n._(t`Сохранить`);
-
-  const [name, setName] = useState<string>('Виктор Андреев');
-  const [location, setLocation] = useState<string>('Адижан');
-  const phone = useMemo(() => '+998-71-120-55-00', []);
 
   const onPressBack = useCallback(() => {
     if (navigation.canGoBack()) {
@@ -35,17 +56,17 @@ export const EditContactsScreen = memo(function EditContactsScreen() {
   }, [navigation]);
 
   const onPressLocation = useCallback(() => {
-    // TODO: подключить реальный selector/список локаций.
-    // MVP для верстки: оставляем значение без изменения.
     void location;
   }, [location]);
 
   const onPressSave = useCallback(() => {
-    // TODO: подключить сохранение в backend/форму.
-    void name;
-    void location;
-    void phone;
-  }, [location, name, phone]);
+    if (updateMu.isPending || !isSignedIn) return;
+    const cityVal = location.trim();
+    updateMu.mutate({
+      name: name.trim() || undefined,
+      city: cityVal.length > 0 ? cityVal : null,
+    });
+  }, [isSignedIn, location, name, updateMu]);
 
   return (
     <EditContactsView
@@ -65,4 +86,3 @@ export const EditContactsScreen = memo(function EditContactsScreen() {
     />
   );
 });
-

@@ -16,6 +16,40 @@ export function getCtaButtonColors(
   colors: AppRestyleTheme['colors'],
   variant: CtaButtonVariant
 ): CtaButtonColors {
+  if (variant === 'modalPrimary') {
+    return {
+      bg: colors.modalButtonPrimaryBg,
+      bgPressed: colors.modalButtonPrimaryBg,
+      disabledOpacity: 0.5,
+      label: colors.modalButtonPrimaryLabel,
+      labelPressed: colors.modalButtonPrimaryLabel,
+      labelDisabled: colors.modalButtonPrimaryLabel,
+      loaderTrack: colors.modalButtonPrimaryLabel,
+    };
+  }
+  if (variant === 'modalSecondary') {
+    return {
+      bg: colors.modalButtonSecondaryBg,
+      bgPressed: colors.modalButtonSecondaryBg,
+      disabledOpacity: 0.5,
+      label: colors.modalButtonSecondaryLabel,
+      labelPressed: colors.modalButtonSecondaryLabel,
+      labelDisabled: colors.modalButtonSecondaryLabel,
+      loaderTrack: colors.modalButtonSecondaryLabel,
+    };
+  }
+  if (variant === 'modalDestructive') {
+    return {
+      bg: colors.modalButtonDestructiveBg,
+      bgPressed: colors.modalButtonDestructiveBg,
+      disabledOpacity: 0.5,
+      label: colors.modalButtonDestructiveLabel,
+      labelPressed: colors.modalButtonDestructiveLabel,
+      labelDisabled: colors.modalButtonDestructiveLabel,
+      loaderTrack: colors.modalButtonDestructiveLabel,
+    };
+  }
+
   // Legacy semantic variants (kept for compatibility)
   if (variant === 'primary') variant = 'primarySolid';
   if (variant === 'success') variant = 'successSolid';

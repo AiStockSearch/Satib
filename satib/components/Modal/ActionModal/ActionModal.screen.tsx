@@ -46,7 +46,7 @@ export function ActionModalScreen({
           onPress={onSecondaryPress}
           testID={`${testIDPrefix}-secondary`}
           size='s'
-          variant='secondary'
+          variant='modalSecondary'
         />
       </View>
     </ModalWrapper>

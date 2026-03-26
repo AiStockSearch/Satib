@@ -1,18 +1,75 @@
-import React, { memo, useCallback, useMemo, useState } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
+import {
+  formVmToUpsertRequisitesPayload,
+  isForbiddenError,
+  isNotFoundError,
+  requisitesResponseToFormVm,
+  type RequisitesFormVm,
+  useUpsertRequisitesMutation,
+  useUserMeQuery,
+  useUserRequisitesQuery,
+} from '@/api/users';
 import { StatusModal } from '@/components/Modal/StatusModal';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
+import { useAuth } from '@/navigation/auth/AuthContext';
 
 import { RequisitesSettingsView } from './RequisitesSettings.screen';
+
+function emptyRequisitesForm(phone: string): RequisitesFormVm {
+  return {
+    companyName: '',
+    legalAddress: '',
+    index: '',
+    region: '',
+    egghul: '',
+    vatPayerChecked: false,
+    inn: '',
+    contactPerson: '',
+    phone,
+    email: '',
+  };
+}
 
 export const RequisitesSettingsScreen = memo(function RequisitesSettingsScreen() {
   const { i18n } = useLingui();
   const navigation = useNavigation();
   const { visible, show, hide } = useModalVisible();
+  const {
+    visible: forbiddenVisible,
+    show: showForbidden,
+    hide: hideForbidden,
+  } = useModalVisible();
+  const { isSignedIn } = useAuth();
+  const meQuery = useUserMeQuery({ enabled: isSignedIn });
+  const rq = useUserRequisitesQuery({ enabled: isSignedIn });
+  const upsert = useUpsertRequisitesMutation();
+
+  const basePhone = meQuery.data?.phone ?? '';
+
+  const derivedForm = useMemo(() => {
+    if (rq.data) return requisitesResponseToFormVm(rq.data);
+    if (rq.isError && isNotFoundError(rq.error)) return emptyRequisitesForm(basePhone);
+    return emptyRequisitesForm(basePhone);
+  }, [basePhone, rq.data, rq.error, rq.isError]);
+
+  const [form, setForm] = useState<RequisitesFormVm>(() => emptyRequisitesForm(''));
+
+  useEffect(() => {
+    setForm(derivedForm);
+  }, [derivedForm]);
+
+  useEffect(() => {
+    if (rq.isFetched && rq.isError && isForbiddenError(rq.error)) {
+      showForbidden();
+    }
+  }, [rq.error, rq.isError, rq.isFetched, showForbidden]);
+
+  const loadForbidden = rq.isError && isForbiddenError(rq.error);
 
   const title = i18n._(t`Реквизиты`);
   const companyNameLabel = i18n._(t`Юридическое название компании`);
@@ -25,8 +82,7 @@ export const RequisitesSettingsScreen = memo(function RequisitesSettingsScreen()
   const indexPlaceholder = i18n._(t`Введите индекс компании`);
 
   const cityRegionLabel = i18n._(t`Город, область`);
-  const cityRegionValue = i18n._(t`Местоположение компании`);
-  const cityRegionPlaceholder = cityRegionValue;
+  const cityRegionPlaceholder = i18n._(t`Местоположение компании`);
 
   const egghulLabel = i18n._(t`Егрул`);
   const egghulPlaceholder = i18n._(t`Введите ЕГРЮЛ компании`);
@@ -39,30 +95,35 @@ export const RequisitesSettingsScreen = memo(function RequisitesSettingsScreen()
   const contactPersonPlaceholder = i18n._(t`Введите ФИО контактного лица`);
 
   const phoneLabel = i18n._(t`Номер телефона`);
-  const phoneValue = i18n._(t`+998 (XX) XXX-XX-XX`);
-
   const emailLabel = i18n._(t`Email-адрес`);
   const emailPlaceholder = i18n._(t`Введите email`);
 
   const saveLabel = i18n._(t`Сохранить`);
 
-  const [companyName, setCompanyName] = useState<string>('');
-  const [legalAddress, setLegalAddress] = useState<string>('');
-  const [index, setIndex] = useState<string>('');
-  const [egghul, setEgghul] = useState<string>('');
-  const [vatPayerChecked, setVatPayerChecked] = useState<boolean>(false);
-  const [inn, setInn] = useState<string>('');
-  const [contactPerson, setContactPerson] = useState<string>('');
-  const [email, setEmail] = useState<string>('');
-
-  const onChangeCompanyName = useCallback((value: string) => setCompanyName(value), []);
-  const onChangeLegalAddress = useCallback((value: string) => setLegalAddress(value), []);
-  const onChangeIndex = useCallback((value: string) => setIndex(value), []);
-  const onChangeEgghul = useCallback((value: string) => setEgghul(value), []);
-  const onToggleVatPayer = useCallback(() => setVatPayerChecked((x) => !x), []);
-  const onChangeInn = useCallback((value: string) => setInn(value), []);
-  const onChangeContactPerson = useCallback((value: string) => setContactPerson(value), []);
-  const onChangeEmail = useCallback((value: string) => setEmail(value), []);
+  const onChangeCompanyName = useCallback((value: string) => {
+    setForm((s) => ({ ...s, companyName: value }));
+  }, []);
+  const onChangeLegalAddress = useCallback((value: string) => {
+    setForm((s) => ({ ...s, legalAddress: value }));
+  }, []);
+  const onChangeIndex = useCallback((value: string) => {
+    setForm((s) => ({ ...s, index: value }));
+  }, []);
+  const onChangeEgghul = useCallback((value: string) => {
+    setForm((s) => ({ ...s, egghul: value }));
+  }, []);
+  const onToggleVatPayer = useCallback(() => {
+    setForm((s) => ({ ...s, vatPayerChecked: !s.vatPayerChecked }));
+  }, []);
+  const onChangeInn = useCallback((value: string) => {
+    setForm((s) => ({ ...s, inn: value }));
+  }, []);
+  const onChangeContactPerson = useCallback((value: string) => {
+    setForm((s) => ({ ...s, contactPerson: value }));
+  }, []);
+  const onChangeEmail = useCallback((value: string) => {
+    setForm((s) => ({ ...s, email: value }));
+  }, []);
 
   const onPressBack = useCallback(() => {
     if (navigation.canGoBack()) {
@@ -74,14 +135,17 @@ export const RequisitesSettingsScreen = memo(function RequisitesSettingsScreen()
   }, [navigation]);
 
   const onPressCityRegion = useCallback(() => {
-    // TODO: подключить actual picker/select.
-  }, []);
+    void form.region;
+  }, [form.region]);
 
   const onPressSave = useCallback(() => {
-    show();
-  }, [show, companyName, legalAddress, index, egghul, vatPayerChecked, inn, contactPerson, email]);
-
-  const cityRegionFinalValue = useMemo(() => cityRegionValue, [cityRegionValue]);
+    if (loadForbidden || upsert.isPending) return;
+    upsert.mutate(formVmToUpsertRequisitesPayload(form), {
+      onSuccess: () => {
+        show();
+      },
+    });
+  }, [form, loadForbidden, show, upsert]);
 
   return (
     <>
@@ -89,43 +153,42 @@ export const RequisitesSettingsScreen = memo(function RequisitesSettingsScreen()
         title={title}
         onPressBack={onPressBack}
         companyNameLabel={companyNameLabel}
-        companyNameValue={companyName}
+        companyNameValue={form.companyName}
         companyNamePlaceholder={companyNamePlaceholder}
         onChangeCompanyName={onChangeCompanyName}
         legalAddressLabel={legalAddressLabel}
-        legalAddressValue={legalAddress}
+        legalAddressValue={form.legalAddress}
         legalAddressPlaceholder={legalAddressPlaceholder}
         onChangeLegalAddress={onChangeLegalAddress}
         indexLabel={indexLabel}
-        indexValue={index}
+        indexValue={form.index}
         indexPlaceholder={indexPlaceholder}
         onChangeIndex={onChangeIndex}
         cityRegionLabel={cityRegionLabel}
-        cityRegionValue={cityRegionFinalValue}
+        cityRegionValue={form.region}
         cityRegionPlaceholder={cityRegionPlaceholder}
         onPressCityRegion={onPressCityRegion}
         egghulLabel={egghulLabel}
-        egghulValue={egghul}
+        egghulValue={form.egghul}
         egghulPlaceholder={egghulPlaceholder}
         onChangeEgghul={onChangeEgghul}
         vatPayerLabel={vatPayerLabel}
-        vatPayerChecked={vatPayerChecked}
+        vatPayerChecked={form.vatPayerChecked}
         onToggleVatPayer={onToggleVatPayer}
         innLabel={innLabel}
-        innValue={inn}
+        innValue={form.inn}
         innPlaceholder={innPlaceholder}
         onChangeInn={onChangeInn}
         contactPersonLabel={contactPersonLabel}
-        contactPersonValue={contactPerson}
+        contactPersonValue={form.contactPerson}
         contactPersonPlaceholder={contactPersonPlaceholder}
         onChangeContactPerson={onChangeContactPerson}
         phoneLabel={phoneLabel}
-        phoneValue={phoneValue}
+        phoneValue={form.phone}
         emailLabel={emailLabel}
-        emailValue={email}
+        emailValue={form.email}
         emailPlaceholder={emailPlaceholder}
         onChangeEmail={onChangeEmail}
-
         saveLabel={saveLabel}
         onPressSave={onPressSave}
       />
@@ -136,6 +199,14 @@ export const RequisitesSettingsScreen = memo(function RequisitesSettingsScreen()
         buttonLabel={i18n._(t`Готово`)}
         onClose={hide}
         testIDPrefix='requisites-saved-modal'
+      />
+      <StatusModal
+        visible={forbiddenVisible}
+        title={i18n._(t`Недостаточно прав`)}
+        description={i18n._(t`Реквизиты доступны для бизнес-аккаунтов`)}
+        buttonLabel={i18n._(t`Понятно`)}
+        onClose={hideForbidden}
+        testIDPrefix='requisites-forbidden-modal'
       />
     </>
   );

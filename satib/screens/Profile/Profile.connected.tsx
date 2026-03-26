@@ -8,6 +8,11 @@ import { useLingui } from '@lingui/react';
 
 import { ActionModal } from '@/components/Modal/ActionModal';
 import type { SettingsActionRowModel } from '@/components/Molecules/SettingsActionRow';
+import {
+  buildProfileDisplayName,
+  parseAverageRating,
+  useUserMeQuery,
+} from '@/api/users';
 import { useWallet } from '@/core/react/contexts/WalletContext';
 import {
   PROFILE_ACTION_ROW_TEMPLATES,
@@ -20,14 +25,16 @@ import { useModalVisible } from '@/wrapper/Modal/action.modal';
 
 import { ProfileView } from './Profile.screen';
 import type { ProfileViewProps } from './Profile.types';
+import { AppRestyleTheme } from '@/theme';
 
 export const ProfileScreen = memo(function ProfileScreen() {
   const { i18n } = useLingui();
   const { colors } = useTheme<AppRestyleTheme>();
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
-  const { signOut } = useAuth();
-  const { walletBalance, bonusBalance } = useWallet();
+  const { signOut, isSignedIn } = useAuth();
+  const meQuery = useUserMeQuery({ enabled: isSignedIn });
+  const { walletBalance, bonusBalance, isBalanceError, isBalancePending } = useWallet();
   const { visible: logoutModalVisible, show: showLogoutModal, hide: hideLogoutModal } = useModalVisible();
 
   const screenBg = colors.settingsScreenCanvas;
@@ -51,14 +58,41 @@ export const ProfileScreen = memo(function ProfileScreen() {
     [i18n]
   );
 
-  const values = useMemo(
-    () => ({
+  const values = useMemo(() => {
+    const packageLeft = i18n._(t`5 объявлений`);
+    if (isBalanceError) {
+      return { balance: '—', bonuses: '—', packageLeft };
+    }
+    if (isSignedIn && isBalancePending) {
+      return {
+        balance: '…',
+        bonuses: '…',
+        packageLeft,
+      };
+    }
+    return {
       balance: `${new Intl.NumberFormat('ru-RU').format(walletBalance)} ${i18n._(t`сум`)}`,
       bonuses: `${new Intl.NumberFormat('ru-RU').format(bonusBalance)} ${i18n._(t`бонусов`)}`,
-      packageLeft: i18n._(t`5 объявлений`),
-    }),
-    [bonusBalance, i18n, walletBalance]
-  );
+      packageLeft,
+    };
+  }, [bonusBalance, i18n, isBalanceError, isBalancePending, isSignedIn, walletBalance]);
+
+  const displayName = useMemo(() => {
+    const built = buildProfileDisplayName(meQuery.data);
+    if (built) return built;
+    if (meQuery.isError) return '—';
+    return PROFILE_HEADER_DEFAULTS.fullName;
+  }, [meQuery.data, meQuery.isError]);
+
+  const displayRating = useMemo(() => {
+    if (meQuery.data?.averageRating != null) {
+      return parseAverageRating(meQuery.data.averageRating);
+    }
+    if (meQuery.isError) return 0;
+    return Number.parseFloat(PROFILE_HEADER_DEFAULTS.rating);
+  }, [meQuery.data, meQuery.isError]);
+
+  const displayReviewsCount = meQuery.data?.totalReviews ?? PROFILE_HEADER_DEFAULTS.reviewsCount;
 
   const financeRows = useMemo<SettingsActionRowModel[]>(
     () =>
@@ -116,9 +150,9 @@ export const ProfileScreen = memo(function ProfileScreen() {
   const viewProps = useMemo<ProfileViewProps>(
     () => ({
       screenBg,
-      name: PROFILE_HEADER_DEFAULTS.fullName,
-      rating: Number.parseFloat(PROFILE_HEADER_DEFAULTS.rating),
-      reviewsCount: PROFILE_HEADER_DEFAULTS.reviewsCount,
+      name: displayName,
+      rating: displayRating,
+      reviewsCount: displayReviewsCount,
       financeRows,
       actionRows,
       logoutRows,
@@ -126,7 +160,18 @@ export const ProfileScreen = memo(function ProfileScreen() {
       bottomInset: insets.bottom,
       topInset: insets.top,
     }),
-    [screenBg, financeRows, actionRows, logoutRows, separatorColor, insets.bottom, insets.top]
+    [
+      screenBg,
+      displayName,
+      displayRating,
+      displayReviewsCount,
+      financeRows,
+      actionRows,
+      logoutRows,
+      separatorColor,
+      insets.bottom,
+      insets.top,
+    ]
   );
 
   return (

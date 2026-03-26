@@ -1,7 +1,9 @@
 import React, { memo, useCallback, useMemo, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
+import { useQueryClient } from '@tanstack/react-query';
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
+import { invalidateUserBalanceQueries } from '@/api/users';
 import { renderPaymentMethodIcon } from '@/assets/icons/payment';
 import { ActionModal } from '@/components/Modal/ActionModal';
 import { useWallet } from '@/core/react/contexts/WalletContext';
@@ -30,12 +32,15 @@ function formatAmount(value: number): string {
 export const MyWalletScreen = memo(function MyWalletScreen() {
   const { i18n } = useLingui();
   const navigation = useNavigation();
+  const queryClient = useQueryClient();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccessModalVisible, setIsSuccessModalVisible] = useState(false);
   const [isErrorModalVisible, setIsErrorModalVisible] = useState(false);
   const {
     walletBalance,
     bonusBalance,
+    isBalanceError,
+    isBalancePending,
     topUpAmount,
     selectedMethodId,
     estimatedTopUpBonus,
@@ -45,7 +50,8 @@ export const MyWalletScreen = memo(function MyWalletScreen() {
   const handleBrowserReturn = useCallback(() => {
     setIsSubmitting(false);
     setIsSuccessModalVisible(true);
-  }, []);
+    void invalidateUserBalanceQueries(queryClient);
+  }, [queryClient]);
   const handleBrowserFailure = useCallback(() => {
     setIsSubmitting(false);
     setIsErrorModalVisible(true);
@@ -110,6 +116,18 @@ export const MyWalletScreen = memo(function MyWalletScreen() {
     [i18n, topUpAmount]
   );
 
+  const balanceLine = useMemo(() => {
+    if (isBalanceError) return '—';
+    if (isBalancePending) return '…';
+    return `${new Intl.NumberFormat('ru-RU').format(walletBalance)} ${i18n._(t`сум`)}`;
+  }, [i18n, isBalanceError, isBalancePending, walletBalance]);
+
+  const bonusLine = useMemo(() => {
+    if (isBalanceError) return '—';
+    if (isBalancePending) return '…';
+    return `${new Intl.NumberFormat('ru-RU').format(bonusBalance)} ${i18n._(t`бонусов`)}`;
+  }, [bonusBalance, i18n, isBalanceError, isBalancePending]);
+
   const viewProps = useMemo<MyWalletViewProps>(
     () => ({
       headerTitle: i18n._(t`Мой кошелёк`),
@@ -118,8 +136,8 @@ export const MyWalletScreen = memo(function MyWalletScreen() {
       amountValue: amountText,
       amountSuffix: i18n._(t`сум`),
       balanceLabel: i18n._(t`Баланс`),
-      balanceValue: `${new Intl.NumberFormat('ru-RU').format(walletBalance)} ${i18n._(t`сум`)}`,
-      bonusPillLabel: i18n._(t`${new Intl.NumberFormat('ru-RU').format(bonusBalance)} бонусов`),
+      balanceValue: balanceLine,
+      bonusPillLabel: bonusLine,
       chipAmounts: [...amountChips],
       methods: paymentMethods,
       selectedMethodId,
@@ -150,7 +168,8 @@ export const MyWalletScreen = memo(function MyWalletScreen() {
       selectedMethodId,
       setSelectedMethodId,
       totalValue,
-      walletBalance,
+      balanceLine,
+      bonusLine,
     ]
   );
 

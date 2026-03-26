@@ -18,7 +18,6 @@ import { PolicyScreen } from '@/screens/Policy/Policy.connected';
 import { EditContactsScreen } from '@/screens/EditContacts';
 import { EditEmailScreen } from '@/screens/EditEmail';
 import { RequisitesSettingsScreen } from '@/screens/RequisitesSettings';
-import { DeleteAccountScreen } from '@/screens/DeleteAccount';
 import { NotificationsScreen } from '@/screens/Notifications';
 import { NotificationsSettingsScreen } from '@/screens/NotificationsSettings';
 import { AdvertisementScreen } from '@/screens/advertisement-screen';
@@ -40,7 +39,7 @@ const SettingsStack = () => {
       <ProfileStack.Screen name={APP_ROUTER.Settings} component={SettingsScreen} options={options} />
       <ProfileStack.Screen name={APP_ROUTER.EditContacts} component={EditContactsScreen} options={options} />
       <ProfileStack.Screen name={APP_ROUTER.EditEmail} component={EditEmailScreen} options={options} />
-      <Stack.Screen name={APP_ROUTER.HowToOrder} component={HowToOrderScreen} options={options} />
+      <ProfileStack.Screen name={APP_ROUTER.HowToOrder} component={HowToOrderScreen} options={options} />
       <ProfileStack.Screen
         name={APP_ROUTER.RequisitesSettings}
         component={RequisitesSettingsScreen}
@@ -51,11 +50,10 @@ const SettingsStack = () => {
         component={NotificationsSettingsScreen}
         options={options}
       />
-      <ProfileStack.Screen name={APP_ROUTER.DeleteAccount} component={DeleteAccountScreen} options={options} />
-      <Stack.Screen name={APP_ROUTER.Advertisement} component={AdvertisementScreen} options={options} />
-      <Stack.Screen name={APP_ROUTER.Reviews} component={ReviewsScreen} options={options} />
-      <Stack.Screen name={APP_ROUTER.Payments} component={PaymentsScreen} options={options} />
-      <Stack.Screen name={APP_ROUTER.MyWallet} component={MyWalletScreen} options={options} />
+      <ProfileStack.Screen name={APP_ROUTER.Advertisement} component={AdvertisementScreen} options={options} />
+      <ProfileStack.Screen name={APP_ROUTER.Reviews} component={ReviewsScreen} options={options} />
+      <ProfileStack.Screen name={APP_ROUTER.Payments} component={PaymentsScreen} options={options} />
+      <ProfileStack.Screen name={APP_ROUTER.MyWallet} component={MyWalletScreen} options={options} />
     </ProfileStack.Navigator>
   );
 };
@@ -97,7 +95,7 @@ const HomeRouteStack = () => {
 export function AppNavigator() {
   return (
     <Stack.Navigator>
-      <Stack.Screen name={APP_ROUTER.Home} component={HomeRouteStack} options={options} />
+      {/* <Stack.Screen name={APP_ROUTER.Home} component={HomeRouteStack} options={options} /> */}
       <Stack.Screen name={APP_ROUTER.Profile} component={SettingsStack} options={options} />
       <Stack.Screen name={APP_ROUTER.Chats} component={ChatRouteStack} options={options} />
       <Stack.Screen name={APP_ROUTER.Details} component={DetailsScreen} options={options} />

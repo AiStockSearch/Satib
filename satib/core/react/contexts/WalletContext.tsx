@@ -1,4 +1,8 @@
 import React, { createContext, useMemo, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+
+import { invalidateUserBalanceQueries, mapBalanceDtoToWalletDisplay, useUserMeBalanceQuery } from '@/api/users';
+import { useAuth } from '@/navigation/auth/AuthContext';
 
 export type WalletTopUpMethodId = 'paynet' | 'click' | 'payme';
 export type WalletPaymentMethodId = 'wallet' | WalletTopUpMethodId;
@@ -9,6 +13,7 @@ type WalletActions = {
   setSelectedMethodId: (methodId: WalletTopUpMethodId) => void;
   applyTopUpPayment: (payload: { methodId: string | null; payAmount: number }) => void;
   applyPromotionPayment: (payload: { methodId: string | null; payAmount: number; bonusEnabled: boolean }) => void;
+  refreshServerBalances: () => void;
 };
 
 export type WalletContextValue = {
@@ -17,6 +22,8 @@ export type WalletContextValue = {
   topUpAmount: number;
   selectedMethodId: WalletTopUpMethodId;
   estimatedTopUpBonus: number;
+  isBalanceError: boolean;
+  isBalancePending: boolean;
   actions: WalletActions;
 };
 
@@ -43,20 +50,37 @@ const fallbackValue: WalletContextValue = {
   topUpAmount: DEFAULT_TOP_UP_AMOUNT,
   selectedMethodId: DEFAULT_METHOD_ID,
   estimatedTopUpBonus: Math.floor(DEFAULT_TOP_UP_AMOUNT * TOP_UP_BONUS_MULTIPLIER),
+  isBalanceError: false,
+  isBalancePending: false,
   actions: {
     setTopUpAmountFromInput: () => undefined,
     setTopUpAmount: () => undefined,
     setSelectedMethodId: () => undefined,
+    applyTopUpPayment: () => undefined,
+    applyPromotionPayment: () => undefined,
+    refreshServerBalances: () => undefined,
   },
 };
 
 const WalletContext = createContext<WalletContextValue>(fallbackValue);
 
 export function WalletProvider({ children }: { children: React.ReactNode }) {
-  const [walletBalance, setWalletBalance] = useState<number>(DEFAULT_WALLET_BALANCE);
-  const [bonusBalance, setBonusBalance] = useState<number>(DEFAULT_BONUS_BALANCE);
+  const { isSignedIn } = useAuth();
+  const queryClient = useQueryClient();
+  const balanceQuery = useUserMeBalanceQuery({ select: 'all' }, { enabled: isSignedIn });
+
   const [topUpAmount, setTopUpAmountState] = useState<number>(DEFAULT_TOP_UP_AMOUNT);
   const [selectedMethodId, setSelectedMethodId] = useState<WalletTopUpMethodId>(DEFAULT_METHOD_ID);
+
+  const { walletBalance, bonusBalance } = useMemo(() => {
+    if (!isSignedIn) {
+      return { walletBalance: DEFAULT_WALLET_BALANCE, bonusBalance: DEFAULT_BONUS_BALANCE };
+    }
+    return mapBalanceDtoToWalletDisplay(balanceQuery.data);
+  }, [balanceQuery.data, isSignedIn]);
+
+  const isBalanceError = Boolean(isSignedIn && balanceQuery.isError);
+  const isBalancePending = Boolean(isSignedIn && balanceQuery.isPending);
 
   const actions: WalletActions = useMemo(
     () => ({
@@ -67,36 +91,18 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
         setTopUpAmountState(normalizePositiveInt(value));
       },
       setSelectedMethodId,
-      applyTopUpPayment: ({ methodId, payAmount }) => {
-        const amount = normalizePositiveInt(payAmount);
-        if (amount <= 0) return;
-        // Пополнение кошелька поддерживаем только внешними методами.
-        if (methodId === 'wallet') return;
-        setWalletBalance((prev) => prev + amount);
-        setBonusBalance((prev) => prev + Math.floor(amount * TOP_UP_BONUS_MULTIPLIER));
+      applyTopUpPayment: () => {
+        if (!isSignedIn) return;
       },
-      applyPromotionPayment: ({ methodId, payAmount, bonusEnabled }) => {
-        const amount = normalizePositiveInt(payAmount);
-        if (amount <= 0) return;
-        // Внешние методы не списывают локальный баланс кошелька.
-        if (methodId !== 'wallet') return;
-
-        if (!bonusEnabled) {
-          setWalletBalance((prev) => Math.max(0, prev - amount));
-          return;
-        }
-
-        setBonusBalance((prevBonus) => {
-          const usedBonus = Math.min(prevBonus, amount);
-          const rest = amount - usedBonus;
-          if (rest > 0) {
-            setWalletBalance((prevWallet) => Math.max(0, prevWallet - rest));
-          }
-          return prevBonus - usedBonus;
-        });
+      applyPromotionPayment: () => {
+        if (!isSignedIn) return;
+        void invalidateUserBalanceQueries(queryClient);
+      },
+      refreshServerBalances: () => {
+        void invalidateUserBalanceQueries(queryClient);
       },
     }),
-    []
+    [isSignedIn, queryClient]
   );
 
   const value: WalletContextValue = useMemo(
@@ -106,9 +112,11 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
       topUpAmount,
       selectedMethodId,
       estimatedTopUpBonus: Math.floor(topUpAmount * TOP_UP_BONUS_MULTIPLIER),
+      isBalanceError,
+      isBalancePending,
       actions,
     }),
-    [actions, bonusBalance, selectedMethodId, topUpAmount, walletBalance]
+    [actions, bonusBalance, isBalanceError, isBalancePending, selectedMethodId, topUpAmount, walletBalance]
   );
 
   return <WalletContext.Provider value={value}>{children}</WalletContext.Provider>;

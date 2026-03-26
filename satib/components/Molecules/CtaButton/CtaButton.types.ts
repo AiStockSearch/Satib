@@ -14,6 +14,9 @@ export type CtaButtonVariant =
   | 'secondary'
   | 'ghost'
   | 'destructive'
+  | 'modalPrimary'
+  | 'modalSecondary'
+  | 'modalDestructive'
   | 'whiteSolid'
   | 'success';
 

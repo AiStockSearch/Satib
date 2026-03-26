@@ -29,7 +29,7 @@ export const NotificationsSettingsView = memo(function NotificationsSettingsView
   return (
     <View style={[styles.screen, { backgroundColor: screenBg }]}>
       <AppHeader title={headerTitle} canGoBack onPressBack={onPressBack} variant='listing' />
-      <Typography variant='body' weight='regular' style={styles.description}>
+      <Typography  weight='light' style={styles.description}>
         {description}
       </Typography>
       <FlatList
@@ -50,7 +50,8 @@ const styles = StyleSheet.create({
   },
   description: {
     color: 'rgba(0,0,0,0.65)',
-    marginTop: vs(14),
+    fontSize: s(14),
+    lineHeight: vs(16),
     marginBottom: vs(16),
     marginHorizontal: s(16),
   },
@@ -58,7 +59,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: s(16),
   },
   itemGap: {
-    height: vs(8),
+    height: vs(4),
   },
 });
 

@@ -14,7 +14,6 @@ export const APP_ROUTER = {
   EditContacts: 'EditContacts',
   EditEmail: 'EditEmail',
   RequisitesSettings: 'RequisitesSettings',
-  DeleteAccount: 'DeleteAccount',
   CreateListing: 'CreateListing',
   Details: 'Details',
   Notifications: 'Notifications',

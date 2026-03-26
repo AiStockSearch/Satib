@@ -143,7 +143,7 @@ export function CtaButton({
       onPress={onPress}
       style={({ pressed }) => [
         baseStyles.buttonBase,
-        flex ? { flex: 1 } : undefined,
+        flex ? { width:'100%' } : undefined,
         pressed && !isDisabled ? stateStyles.buttonPressed : stateStyles.button,
         isDisabled ? stateStyles.disabledOpacity : undefined,
       ]}

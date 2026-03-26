@@ -1,12 +1,46 @@
 /* eslint-disable lingui/no-unlocalized-strings */
-import React from 'react';
+import React, { useMemo } from 'react';
 import { render } from '@testing-library/react-native';
+import { QueryClientProvider } from '@tanstack/react-query';
 
+import { createAppQueryClient } from '@/api/reactQuery/queryClient';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { AuthProvider } from '@/navigation/auth/AuthContext';
 import { WalletProvider } from '@/core/react/contexts/WalletContext';
 import { AppRestyleProvider } from '@/theme';
 
 import { ProfileScreen } from './Profile.connected';
+
+jest.mock('@/api/users', () => {
+  const profileDisplay = jest.requireActual('@/api/users/profileDisplay') as typeof import('@/api/users/profileDisplay');
+  const mapBalance = jest.requireActual('@/api/users/mapBalanceDtoToWalletDisplay') as typeof import('@/api/users/mapBalanceDtoToWalletDisplay');
+
+  return {
+    useUserMeQuery: () => ({
+      data: {
+        id: '1',
+        phone: '+998',
+        name: 'Виктор',
+        surname: 'Андреев',
+        role: 'USER',
+        lang: 'ru',
+        totalReviews: 75,
+        averageRating: '4.9',
+      },
+      isError: false,
+      isPending: false,
+    }),
+    useUserMeBalanceQuery: () => ({
+      data: { balance: 120_000, bonus: 350 },
+      isError: false,
+      isPending: false,
+    }),
+    buildProfileDisplayName: profileDisplay.buildProfileDisplayName,
+    parseAverageRating: profileDisplay.parseAverageRating,
+    mapBalanceDtoToWalletDisplay: mapBalance.mapBalanceDtoToWalletDisplay,
+    invalidateUserBalanceQueries: jest.fn(),
+  };
+});
 
 let capturedProps: any;
 
@@ -21,11 +55,16 @@ jest.mock('@/components/Modal/ActionModal', () => ({
   ActionModal: () => null,
 }));
 
-jest.mock('@/navigation/auth/AuthContext', () => ({
-  useAuth: () => ({
-    signOut: jest.fn(),
-  }),
-}));
+jest.mock('@/navigation/auth/AuthContext', () => {
+  const actual = jest.requireActual('@/navigation/auth/AuthContext') as typeof import('@/navigation/auth/AuthContext');
+  return {
+    ...actual,
+    useAuth: () => ({
+      signOut: jest.fn(),
+      isSignedIn: true,
+    }),
+  };
+});
 
 const mockNavigate = jest.fn();
 
@@ -39,15 +78,26 @@ jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, right: 0, bottom: 8, left: 0 }),
 }));
 
+function ProfileTestProviders({ children }: { children: React.ReactNode }) {
+  const client = useMemo(() => createAppQueryClient(), []);
+  return (
+    <QueryClientProvider client={client}>
+      <AppRestyleProvider forcedScheme='light'>
+        <AuthProvider>
+          <WalletProvider>
+            <LinguiProvider>{children}</LinguiProvider>
+          </WalletProvider>
+        </AuthProvider>
+      </AppRestyleProvider>
+    </QueryClientProvider>
+  );
+}
+
 function renderProfile() {
   return render(
-    <AppRestyleProvider forcedScheme='light'>
-      <WalletProvider>
-        <LinguiProvider>
-          <ProfileScreen />
-        </LinguiProvider>
-      </WalletProvider>
-    </AppRestyleProvider>
+    <ProfileTestProviders>
+      <ProfileScreen />
+    </ProfileTestProviders>
   );
 }
 
@@ -77,4 +127,3 @@ describe('Profile.connected', () => {
     expect(mockNavigate).toHaveBeenCalledWith('Advertisement');
   });
 });
-

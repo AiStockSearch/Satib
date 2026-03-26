@@ -9,6 +9,9 @@ import { SettingsScreen } from './Settings.connected';
 
 let capturedProps: any;
 let capturedActionModalProps: any;
+let mockCapturedStatusModalPropsById: Record<string, any>;
+let mockSignOut: jest.Mock;
+let mockDeleteAccount: jest.Mock;
 
 jest.mock('./Settings.screen', () => ({
   SettingsScreenView: (props: any) => {
@@ -22,6 +25,28 @@ jest.mock('@/components/Modal/ActionModal', () => ({
     capturedActionModalProps = props;
     return null;
   },
+}));
+
+jest.mock('@/components/Modal/StatusModal', () => ({
+  StatusModal: (props: any) => {
+    if (!mockCapturedStatusModalPropsById) {
+      mockCapturedStatusModalPropsById = {};
+    }
+    mockCapturedStatusModalPropsById[props.testIDPrefix] = props;
+    return null;
+  },
+}));
+
+const mockUseAuth = jest.fn();
+jest.mock('@/navigation/auth/AuthContext', () => ({
+  useAuth: () => mockUseAuth(),
+}));
+
+const mockUseUserMeQuery = jest.fn();
+const mockUseDeleteAccountMutation = jest.fn();
+jest.mock('@/api/users', () => ({
+  useUserMeQuery: (...args: unknown[]) => mockUseUserMeQuery(...args),
+  useDeleteAccountMutation: () => mockUseDeleteAccountMutation(),
 }));
 
 const mockCanGoBack = jest.fn();
@@ -55,6 +80,12 @@ describe('Settings.connected', () => {
     jest.clearAllMocks();
     capturedProps = undefined;
     capturedActionModalProps = undefined;
+    mockCapturedStatusModalPropsById = {};
+    mockSignOut = jest.fn();
+    mockDeleteAccount = jest.fn(async () => undefined);
+    mockUseAuth.mockReturnValue({ signOut: mockSignOut, isSignedIn: true });
+    mockUseUserMeQuery.mockReturnValue({ data: { id: 'user-1' } });
+    mockUseDeleteAccountMutation.mockReturnValue({ isPending: false, mutateAsync: mockDeleteAccount });
   });
 
   it('wires row actions and opens delete modal', () => {
@@ -93,6 +124,62 @@ describe('Settings.connected', () => {
 
     expect(capturedActionModalProps.visible).toBe(true);
     expect(capturedActionModalProps.testIDPrefix).toBe('delete-account-modal');
+  });
+
+  it('shows auth-required modal when userId is missing', () => {
+    mockCanGoBack.mockReturnValue(false);
+    mockUseUserMeQuery.mockReturnValue({ data: null });
+
+    renderSettings();
+    const rows = capturedProps.blocks[0].rows;
+    const deleteAccount = rows.find((r: any) => r.id === 'delete-account');
+
+    act(() => {
+      deleteAccount.onPress();
+    });
+
+    expect(mockCapturedStatusModalPropsById['delete-account-auth-required'].visible).toBe(true);
+    expect(capturedActionModalProps.visible).toBe(false);
+  });
+
+  it('runs delete-account happy path from confirm modal', async () => {
+    mockCanGoBack.mockReturnValue(false);
+
+    renderSettings();
+    const rows = capturedProps.blocks[0].rows;
+    const deleteAccount = rows.find((r: any) => r.id === 'delete-account');
+
+    act(() => {
+      deleteAccount.onPress();
+    });
+
+    await act(async () => {
+      await capturedActionModalProps.onPrimaryPress();
+    });
+
+    expect(mockDeleteAccount).toHaveBeenCalledWith('user-1');
+    expect(mockSignOut).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows delete-error modal when delete fails', async () => {
+    mockCanGoBack.mockReturnValue(false);
+    mockDeleteAccount.mockRejectedValueOnce(new Error('delete failed'));
+
+    renderSettings();
+    const rows = capturedProps.blocks[0].rows;
+    const deleteAccount = rows.find((r: any) => r.id === 'delete-account');
+
+    act(() => {
+      deleteAccount.onPress();
+    });
+
+    await act(async () => {
+      await capturedActionModalProps.onPrimaryPress();
+    });
+
+    expect(mockCapturedStatusModalPropsById['delete-account-error'].visible).toBe(true);
+    expect(mockCapturedStatusModalPropsById['delete-account-error'].description).toBe('delete failed');
+    expect(mockSignOut).not.toHaveBeenCalled();
   });
 
   it('goBack button navigates Home when canGoBack=false', () => {

@@ -45,6 +45,29 @@ export function parseRetryAfterSecondsFromMessage(message: string): number | nul
   return Number.isFinite(n) && n > 0 ? n : null;
 }
 
+export type ParsedApiError = {
+  status: number | null;
+  message: string;
+};
+
+export function parseApiError(err: unknown, fallbackMessage: string): ParsedApiError {
+  const dto = getHttpErrorDto(err);
+  const nestedStatus =
+    typeof (err as { response?: { status?: unknown } })?.response?.status === 'number'
+      ? ((err as { response?: { status?: number } }).response?.status ?? null)
+      : null;
+  const status = dto?.statusCode ?? nestedStatus ?? null;
+
+  const dtoMessage = joinHttpErrorMessage(dto?.message);
+  const runtimeMessage = err instanceof Error ? err.message : null;
+  const message = (dtoMessage ?? runtimeMessage ?? fallbackMessage).trim() || fallbackMessage;
+
+  return {
+    status,
+    message,
+  };
+}
+
 export type AuthUiErrorKey =
   | 'PHONE_REQUIRED'
   | 'PHONE_AND_CODE_REQUIRED'

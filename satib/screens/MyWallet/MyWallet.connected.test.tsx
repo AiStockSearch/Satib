@@ -1,8 +1,10 @@
 /* eslint-disable lingui/no-unlocalized-strings */
-import React from 'react';
+import React, { useMemo } from 'react';
 import { act, render } from '@testing-library/react-native';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { Linking } from 'react-native';
 
+import { createAppQueryClient } from '@/api/reactQuery/queryClient';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 
 import { MyWalletScreen } from './MyWallet.connected';
@@ -59,6 +61,11 @@ jest.mock('@/wrapper/Modal/action.modal', () => ({
   }),
 }));
 
+function TestProviders({ children }: { children: React.ReactNode }) {
+  const client = useMemo(() => createAppQueryClient(), []);
+  return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
+}
+
 jest.mock('@/core/react/contexts/WalletContext', () => ({
   useWallet: () => ({
     walletBalance: 120000,
@@ -66,11 +73,15 @@ jest.mock('@/core/react/contexts/WalletContext', () => ({
     topUpAmount: 3000,
     selectedMethodId: 'paynet',
     estimatedTopUpBonus: 150,
+    isBalanceError: false,
+    isBalancePending: false,
     actions: {
       setTopUpAmountFromInput: mockSetTopUpAmountFromInput,
       setTopUpAmount: mockSetTopUpAmount,
       setSelectedMethodId: mockSetSelectedMethodId,
       applyTopUpPayment: mockApplyTopUpPayment,
+      applyPromotionPayment: jest.fn(),
+      refreshServerBalances: jest.fn(),
     },
   }),
 }));
@@ -82,14 +93,16 @@ describe('MyWallet.connected', () => {
     capturedModalProps = undefined;
     mockCanGoBack.mockReturnValue(true);
     jest.spyOn(Linking, 'canOpenURL').mockResolvedValue(true);
-    jest.spyOn(Linking, 'openURL').mockResolvedValue();
+    jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined as unknown as void);
   });
 
   it('opens payment modal from top-up action', () => {
     render(
-      <LinguiProvider>
-        <MyWalletScreen />
-      </LinguiProvider>
+      <TestProviders>
+        <LinguiProvider>
+          <MyWalletScreen />
+        </LinguiProvider>
+      </TestProviders>
     );
 
     act(() => {
@@ -101,9 +114,11 @@ describe('MyWallet.connected', () => {
 
   it('submits payment payload and closes modal', async () => {
     render(
-      <LinguiProvider>
-        <MyWalletScreen />
-      </LinguiProvider>
+      <TestProviders>
+        <LinguiProvider>
+          <MyWalletScreen />
+        </LinguiProvider>
+      </TestProviders>
     );
 
     await act(async () => {

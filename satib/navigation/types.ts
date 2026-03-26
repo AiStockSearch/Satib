@@ -72,7 +72,6 @@ export type AppStackParamList = {
   EditContacts: undefined;
   EditEmail: undefined;
   RequisitesSettings: undefined;
-  DeleteAccount: undefined;
   CreateListing: undefined;
   Details: { itemId: string; title?: string; mapPickerBrowseResult?: MapPickerBrowseResult };
   Notifications: undefined;
