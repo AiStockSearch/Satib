@@ -1,0 +1,248 @@
+import { useTheme } from '@shopify/restyle';
+import React, { forwardRef, memo, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import { StyleSheet, TextInput, View } from 'react-native';
+
+import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
+import { ms, s, vs } from '@/utils/scale';
+
+import { SvgXml } from 'react-native-svg';
+import type { AppTextFieldHandle, AppTextFieldProps } from './AppTextField.types';
+
+const DEFAULT_TEST_ID = 'app-text-field';
+
+const svg=[`
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_2102_75263)">
+<path d="M7.63576 15.7205C7.09031 16.266 6.60546 16.3266 6.12061 15.7205C5.63576 14.266 4.60546 12.2054 3.39334 10.6296C2.9691 10.0235 3.69637 9.35687 5.0297 10.7508C5.75698 11.5387 6.36304 12.3872 6.84789 13.2357C8.84789 9.96293 12.363 6.20535 15.6358 4.14474C16.5449 3.59929 16.6661 3.84171 16.7873 4.14474C12.9691 7.05384 9.51455 11.4175 7.63576 15.7205Z" fill="#6EC684"/>
+</g>
+<defs>
+<clipPath id="clip0_2102_75263">
+<rect width="20" height="20" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+`,
+`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_2102_75227)">
+<path d="M6.5 8C6.5 8.27614 6.27614 8.5 6 8.5C5.72386 8.5 5.5 8.27614 5.5 8C5.5 7.72386 5.72386 7.5 6 7.5C6.27614 7.5 6.5 7.72386 6.5 8Z" fill="#DA354D"/>
+<path d="M6 3.5V6.5M11 6C11 8.76142 8.76142 11 6 11C3.23858 11 1 8.76142 1 6C1 3.23858 3.23858 1 6 1C8.76142 1 11 3.23858 11 6Z" stroke="#DA354D" stroke-width="0.874991" stroke-linecap="round"/>
+</g>
+<defs>
+<clipPath id="clip0_2102_75227">
+<rect width="12" height="12" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+`]
+
+function createBaseStyles() {
+  return StyleSheet.create({
+    root: {
+      width: '100%',
+    },
+    field: {
+      gap: vs(8),
+    },
+    inputRow: {
+      height: vs(38),
+      borderRadius: ms(8),
+      paddingLeft: s(15),
+      paddingRight: s(12),
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: s(10),
+    },
+    input: {
+      flex: 1,
+      paddingVertical: 0,
+      margin: 0,
+      padding:0,
+      fontSize: ms(14),
+      lineHeight: ms(16),
+    },
+    rightIconWrap: {
+      width: s(20),
+      height: s(20),
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    helperRow: {
+      top:-vs(2),
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: s(4),
+      paddingLeft: s(0),
+    },
+    helperIconWrap: {
+      width: s(12),
+      height: s(12),
+      top:-vs(1),
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+  });
+}
+
+const AppTextFieldInner = forwardRef(function AppTextFieldInner(
+{
+  label,
+  value,
+  placeholder = '',
+  onChangeText,
+  testID = DEFAULT_TEST_ID,
+  editable = true,
+  status = 'default',
+  errorText,
+  autoFocus,
+  onSubmitEditing,
+  onFocus: onFocusProp,
+  onBlur: onBlurProp,
+  inputProps,
+}: AppTextFieldProps,
+ref: React.ForwardedRef<AppTextFieldHandle>,
+) {
+  const theme = useTheme<AppRestyleTheme>();
+  const base = useMemo(() => createBaseStyles(), []);
+  const inputRef = useRef<TextInput>(null);
+  const [isFocused, setIsFocused] = useState(false);
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      focus: () => inputRef.current?.focus(),
+      blur: () => inputRef.current?.blur(),
+    }),
+    [],
+  );
+
+  const onFocus = useCallback((e: any) => {
+    setIsFocused(true);
+    onFocusProp?.(e);
+  }, [onFocusProp]);
+
+  const onBlur = useCallback((e: any) => {
+    setIsFocused(false);
+    onBlurProp?.(e);
+  }, [onBlurProp]);
+
+  const isDisabled = !editable;
+  const isError = status === 'error';
+  const isSuccess = status === 'success';
+
+  const colors = theme.colors;
+
+  const themed = useMemo(() => {
+    const borderColor = isDisabled
+      ? 'transparent'
+      : isError
+        ? colors.figmaSystemError
+        : isSuccess
+          ? colors.figmaSystemSuccess
+          : isFocused
+            ? colors.figmaBasePrimary
+            : 'transparent';
+
+    const backgroundColor = isDisabled ? colors.figmaBgTertiary : colors.backgroundSurface;
+
+    const labelColor = isDisabled ? colors.highlightPrimaryDisabled : colors.figmaTextPrimary;
+    const inputTextColor = isDisabled ? colors.highlightPrimaryDisabled : colors.figmaTextPrimary;
+    const placeholderColor = isDisabled ? colors.highlightPrimaryDisabled : colors.figmaTextTertiary;
+
+    return StyleSheet.create({
+      label: {
+        color: labelColor,
+        fontSize: ms(14),
+        lineHeight: ms(16),
+        bottom:-s(4)
+      },
+      inputRow: {
+        backgroundColor,
+        borderWidth: 1,
+        borderColor,
+      },
+      input: {
+        color: inputTextColor,
+      },
+      placeholder: {
+        color: placeholderColor,
+      },
+      successIcon: {
+        tintColor: colors.figmaSystemSuccess,
+      },
+      errorHelperText: {
+        color: colors.figmaSystemError,
+        fontSize: ms(12),
+        lineHeight: ms(13),
+      },
+      errorHelperIcon: {
+        tintColor: colors.figmaSystemError,
+      },
+    });
+  }, [
+    colors.backgroundSurface,
+    colors.figmaBasePrimary,
+    colors.figmaBgTertiary,
+    colors.figmaSystemError,
+    colors.figmaSystemSuccess,
+    colors.figmaTextPrimary,
+    colors.figmaTextTertiary,
+    colors.highlightPrimaryDisabled,
+    isDisabled,
+    isError,
+    isFocused,
+    isSuccess,
+  ]);
+
+  const rightIconName = isSuccess ? ('checkmark.circle.fill' as any) : undefined;
+
+  return (
+    <View style={base.root} testID={testID}>
+      <View style={base.field}>
+        <Typography style={themed.label}>{label}</Typography>
+
+        <View
+        onTouchStart={() => {
+          inputRef.current?.focus();
+        }}
+        style={[base.inputRow, themed.inputRow]} testID={`${testID}.inputRow`}>
+          <TextInput
+            ref={inputRef}
+            testID={`${testID}.input`}
+            value={value}
+            onChangeText={onChangeText}
+            placeholder={placeholder}
+            placeholderTextColor={themed.placeholder.color}
+            editable={!isDisabled}
+            autoCorrect={false}
+            autoFocus={autoFocus}
+            onSubmitEditing={onSubmitEditing}
+            onFocus={onFocus}
+            onBlur={onBlur}
+            style={[base.input, themed.input]}
+            {...inputProps}
+          />
+
+          {rightIconName ? (
+            <View style={base.rightIconWrap} testID={`${testID}.rightIcon`}>
+              <SvgXml xml={svg[0]} width={20} height={20} />
+            </View>
+          ) : null}
+        </View>
+
+        {isError && errorText ? (
+          <View style={base.helperRow} testID={`${testID}.error`}>
+            <View style={base.helperIconWrap}>
+            <SvgXml xml={svg[1]} width={14} height={14} />
+            </View>
+            <Typography style={themed.errorHelperText}>{errorText}</Typography>
+          </View>
+        ) : null}
+      </View>
+    </View>
+  );
+});
+
+export const AppTextField = memo(AppTextFieldInner);
+
