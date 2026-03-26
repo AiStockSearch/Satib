@@ -65,11 +65,12 @@ jest.mock('./useRequisitesSettingsFlow', () => ({
     modals: {
       saved: { visible: false, show: jest.fn(), hide: jest.fn() },
       forbidden: { visible: false, show: jest.fn(), hide: jest.fn() },
+      saveError: { visible: false, show: jest.fn(), hide: jest.fn() },
       location: { visible: false, show: jest.fn(), hide: jest.fn() },
       phoneFlag: { visible: false, onClose: jest.fn(), onSelect: jest.fn() },
     },
     form: { region: '' },
-    handlers: { onSelectLocation: jest.fn() },
+    handlers: { onSelectLocation: jest.fn(), saveErrorMessage: '' },
   }),
 }));
 

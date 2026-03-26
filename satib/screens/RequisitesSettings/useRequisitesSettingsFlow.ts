@@ -1,5 +1,6 @@
 import { t } from '@lingui/macro';
 import type { I18n } from '@lingui/core';
+import axios from 'axios';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -122,6 +123,113 @@ function splitLastSavedPhoneForPlaceholder(phone: string): { digits: string } {
   return { digits: digitsOnly(normalized).slice(0, fallback.nationalNumberLength) };
 }
 
+function normalizeRequisitesFieldKey(raw: string): keyof RequisitesFormVm | undefined {
+  const key = raw.trim().toLowerCase();
+  const aliases: Record<string, keyof RequisitesFormVm> = {
+    companyname: 'companyName',
+    legaladdress: 'legalAddress',
+    postalcode: 'index',
+    index: 'index',
+    region: 'region',
+    ogrn: 'egghul',
+    egghul: 'egghul',
+    inn: 'inn',
+    contactperson: 'contactPerson',
+    phone: 'phone',
+    email: 'email',
+    vatpayer: 'vatPayerChecked',
+  };
+  return aliases[key];
+}
+
+function extractServerFieldErrors(error: unknown): Partial<Record<keyof RequisitesFormVm, string>> {
+  if (!axios.isAxiosError(error)) return {};
+  const status = error.response?.status;
+  if (status !== 400 && status !== 422) return {};
+
+  const data = error.response?.data as any;
+  if (!data || typeof data !== 'object') return {};
+
+  const result: Partial<Record<keyof RequisitesFormVm, string>> = {};
+  const assign = (rawField: unknown, rawMessage: unknown) => {
+    if (typeof rawField !== 'string') return;
+    const field = normalizeRequisitesFieldKey(rawField);
+    if (!field) return;
+    if (typeof rawMessage !== 'string' || rawMessage.trim().length === 0) return;
+    result[field] = rawMessage.trim();
+  };
+
+  if (Array.isArray(data.errors)) {
+    for (const row of data.errors) {
+      if (!row || typeof row !== 'object') continue;
+      assign((row as any).field ?? (row as any).path ?? (row as any).property, (row as any).message ?? (row as any).msg);
+    }
+  } else if (data.errors && typeof data.errors === 'object') {
+    for (const [rawField, rawValue] of Object.entries(data.errors as Record<string, unknown>)) {
+      if (typeof rawValue === 'string') assign(rawField, rawValue);
+      if (Array.isArray(rawValue) && typeof rawValue[0] === 'string') assign(rawField, rawValue[0]);
+    }
+  }
+
+  return result;
+}
+
+function mapServerValidationMessage(i18n: I18n, rawMessage: string): string {
+  const key = rawMessage.trim().toLowerCase();
+  switch (key) {
+    case 'company_name_required':
+    case 'companyname_required':
+      return i18n._(t`Укажите название компании`);
+    case 'company_name_invalid':
+    case 'companyname_invalid':
+      return i18n._(t`Введите корректное название компании`);
+    case 'legal_address_required':
+    case 'legaladdress_required':
+      return i18n._(t`Укажите юридический адрес`);
+    case 'legal_address_invalid':
+    case 'legaladdress_invalid':
+      return i18n._(t`Введите корректный юридический адрес`);
+    case 'postal_code_required':
+    case 'postalcode_required':
+    case 'index_required':
+      return i18n._(t`Укажите индекс`);
+    case 'postal_code_invalid':
+    case 'postalcode_invalid':
+    case 'index_invalid':
+      return i18n._(t`Индекс должен содержать 6 цифр`);
+    case 'region_required':
+      return i18n._(t`Выберите местоположение`);
+    case 'region_invalid':
+      return i18n._(t`Введите корректное местоположение`);
+    case 'ogrn_required':
+    case 'egghul_required':
+      return i18n._(t`Укажите номер ЕГРЮЛ`);
+    case 'ogrn_invalid':
+    case 'egghul_invalid':
+      return i18n._(t`Введите корректный номер (10–15 цифр)`);
+    case 'inn_required':
+      return i18n._(t`Укажите ИНН`);
+    case 'inn_invalid':
+      return i18n._(t`ИНН должен содержать 9–12 цифр`);
+    case 'contact_person_required':
+    case 'contactperson_required':
+      return i18n._(t`Укажите контактное лицо`);
+    case 'contact_person_invalid':
+    case 'contactperson_invalid':
+      return i18n._(t`Введите корректное имя контактного лица`);
+    case 'phone_required':
+      return i18n._(t`Укажите номер телефона`);
+    case 'phone_invalid':
+      return i18n._(t`Введите корректный номер телефона`);
+    case 'email_required':
+      return i18n._(t`Укажите email`);
+    case 'email_invalid':
+      return i18n._(t`Введите корректный email`);
+    default:
+      return rawMessage;
+  }
+}
+
 export function useRequisitesSettingsFlow(args: {
   i18n: I18n;
   navigation: NativeStackNavigationProp<AppStackParamList>;
@@ -130,6 +238,7 @@ export function useRequisitesSettingsFlow(args: {
 
   const savedModal = useModalVisible();
   const forbiddenModal = useModalVisible();
+  const saveErrorModal = useModalVisible();
   const locationModal = useModalVisible();
 
   const { isSignedIn } = useAuth();
@@ -154,6 +263,7 @@ export function useRequisitesSettingsFlow(args: {
     useState<keyof RequisitesFormVm | undefined>(undefined);
   const [lastSaved, setLastSaved] = useState<RequisitesFormVm | null>(() => loadRequisitesSettingsLastSaved());
   const [isSaving, setIsSaving] = useState(false);
+  const [saveErrorMessage, setSaveErrorMessage] = useState('');
 
   const phoneModel = useRequisitesPhoneModel({ defaultCountryId: 'uz', maxCountries: ['uz', 'ru', 'kz'] });
   const [phoneFlagModalVisible, setPhoneFlagModalVisible] = useState(false);
@@ -309,12 +419,53 @@ export function useRequisitesSettingsFlow(args: {
       .catch((err) => {
         if (isForbiddenError(err)) {
           forbiddenModal.show();
+          return;
         }
+        const serverFieldErrors = extractServerFieldErrors(err);
+        const serverErrorKeys = Object.keys(serverFieldErrors) as (keyof RequisitesFormVm)[];
+        if (serverErrorKeys.length > 0) {
+          const localizedFieldErrors: Partial<Record<keyof RequisitesFormVm, string>> = {};
+          for (const k of serverErrorKeys) {
+            const value = serverFieldErrors[k];
+            if (!value) continue;
+            localizedFieldErrors[k] = mapServerValidationMessage(i18n, value);
+          }
+          setFieldErrors((prev) => ({ ...prev, ...localizedFieldErrors }));
+          const ordered: (keyof RequisitesFormVm)[] = [
+            'companyName',
+            'legalAddress',
+            'index',
+            'region',
+            'egghul',
+            'inn',
+            'contactPerson',
+            'phone',
+            'email',
+          ];
+          const firstInvalid = ordered.find((k) => Boolean(localizedFieldErrors[k]));
+          setSubmitFirstInvalidField(firstInvalid);
+          setSubmitAttemptId((x) => x + 1);
+          return;
+        }
+        const fallback = i18n._(t`Не удалось сохранить реквизиты. Попробуйте снова.`);
+        if (axios.isAxiosError(err)) {
+          const apiMessage =
+            typeof err.response?.data === 'object' &&
+            err.response?.data &&
+            'message' in err.response.data &&
+            typeof (err.response.data as any).message === 'string'
+              ? (err.response.data as any).message.trim()
+              : '';
+          setSaveErrorMessage(apiMessage.length > 0 ? apiMessage : fallback);
+        } else {
+          setSaveErrorMessage(fallback);
+        }
+        saveErrorModal.show();
       })
       .finally(() => {
         setIsSaving(false);
       });
-  }, [forbiddenModal, form, isSaving, loadForbidden, savedModal, upsertMutation]);
+  }, [forbiddenModal, form, i18n, isSaving, loadForbidden, saveErrorModal, savedModal, upsertMutation]);
 
   const canSubmit = useMemo(() => {
     if (loadForbidden) return false;
@@ -486,6 +637,13 @@ export function useRequisitesSettingsFlow(args: {
     modals: {
       saved: { ...savedModal, hide: resetFormAfterSaved },
       forbidden: forbiddenModal,
+      saveError: {
+        ...saveErrorModal,
+        hide: () => {
+          setSaveErrorMessage('');
+          saveErrorModal.hide();
+        },
+      },
       location: locationModal,
       phoneFlag: {
         visible: phoneFlagModalVisible,
@@ -498,6 +656,7 @@ export function useRequisitesSettingsFlow(args: {
       onSelectLocation,
       shareRequisites,
       requisitesPreviewText,
+      saveErrorMessage,
     },
   };
 }

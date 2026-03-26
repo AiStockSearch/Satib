@@ -16,6 +16,7 @@ const mockRequisitesQueryResult = {
   isError: true,
   error: mockRequisitesQueryError,
 };
+const mockMutateAsync = jest.fn(async (payload: any) => payload);
 
 jest.mock('@/navigation/auth/AuthContext', () => ({
   useAuth: () => ({ isSignedIn: true }),
@@ -38,7 +39,7 @@ jest.mock('@/api/users', () => ({
   formVmToUpsertRequisitesPayload: (vm: any) => vm,
   requisitesResponseToFormVm: jest.fn(),
   useUpsertRequisitesMutation: () => ({
-    mutateAsync: jest.fn(async (payload: any) => payload),
+    mutateAsync: mockMutateAsync,
   }),
   useUserMeQuery: () => mockMeQueryResult,
   useUserRequisitesQuery: () => mockRequisitesQueryResult,
@@ -47,6 +48,8 @@ jest.mock('@/api/users', () => ({
 describe('useRequisitesSettingsFlow', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    mockMutateAsync.mockReset();
+    mockMutateAsync.mockImplementation(async (payload: any) => payload);
     mockRequisitesQueryResult.error = mockRequisitesQueryError;
     (mockRequisitesQueryResult as any).isError = true;
     (mockRequisitesQueryResult as any).isFetched = true;
@@ -128,6 +131,54 @@ describe('useRequisitesSettingsFlow', () => {
     });
 
     expect(result.current.modals.location.visible).toBe(false);
+  });
+
+  it('maps backend validation error to localized field message', async () => {
+    (mockRequisitesQueryResult as any).isError = false;
+    (mockRequisitesQueryResult as any).isFetched = true;
+    mockRequisitesQueryResult.error = undefined as any;
+    mockMutateAsync.mockRejectedValueOnce({
+      isAxiosError: true,
+      response: {
+        status: 400,
+        data: {
+          errors: [{ field: 'inn', message: 'inn_invalid' }],
+        },
+      },
+    });
+
+    const navigation = {
+      navigate: mockNavigate,
+      goBack: mockGoBack,
+      canGoBack: mockCanGoBack,
+    } as any;
+
+    const { result } = renderHook(() => useRequisitesSettingsFlow({ i18n, navigation }));
+
+    act(() => {
+      result.current.viewProps.onChangeField('companyName', 'Test LLC');
+      result.current.viewProps.onChangeField('legalAddress', 'Tashkent, Main st');
+      result.current.viewProps.onChangeField('index', '100000');
+      result.current.handlers.onSelectLocation('Tashkent');
+      result.current.viewProps.onChangeField('egghul', '1234567890');
+      result.current.viewProps.onChangeField('inn', '123456789');
+      result.current.viewProps.onChangeField('contactPerson', 'Ivan Petrov');
+      result.current.viewProps.onChangePhoneDigits('901234567');
+      result.current.viewProps.onChangeField('email', 'test@example.com');
+    });
+
+    await waitFor(() => {
+      expect(result.current.viewProps.values.companyName).toBe('Test LLC');
+    });
+
+    act(() => {
+      result.current.viewProps.onPressSave();
+    });
+
+    await waitFor(() => {
+      expect(result.current.viewProps.errors?.inn).toBe('ИНН должен содержать 9–12 цифр');
+    });
+    expect(result.current.modals.saveError.visible).toBe(false);
   });
 });
 

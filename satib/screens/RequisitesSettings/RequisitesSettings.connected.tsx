@@ -61,6 +61,14 @@ export const RequisitesSettingsScreen = memo(function RequisitesSettingsScreen()
         onClose={flow.modals.forbidden.hide}
         testIDPrefix='requisites-forbidden-modal'
       />
+      <StatusModal
+        visible={flow.modals.saveError.visible}
+        title={i18n._(t`Не удалось сохранить`)}
+        description={flow.handlers.saveErrorMessage || i18n._(t`Попробуйте снова через несколько секунд`)}
+        buttonLabel={i18n._(t`Понятно`)}
+        onClose={flow.modals.saveError.hide}
+        testIDPrefix='requisites-save-error-modal'
+      />
     </>
   );
 });

@@ -22,6 +22,26 @@
   - Базовый хук для форм: `useZodTextFieldForm` (`satib/components/Molecules/AppTextField/useZodTextFieldForm.ts`).
   - Демо и эталонные сценарии: Cosmos fixtures в `satib/components/Molecules/AppTextField/AppTextField.fixture.tsx`.
 
+- **Состав финальной волны adoption (profile forms)**
+  - `EditEmail`:
+    - миграция на `AppTextField`;
+    - Zod-валидация email + loading/error/success UX;
+    - бизнес-логика вынесена в `satib/screens/EditEmail/useEditEmailFlow.ts`.
+  - `EditContacts`:
+    - миграция текстовых полей на `AppTextField`;
+    - `PhoneField` оставлен специализированным (editable) + country picker;
+    - location picker + success/error/loading modals;
+    - `phone` отправляется в `PUT /users/me`;
+    - бизнес-логика вынесена в `satib/screens/EditContacts/useEditContactsFlow.ts`.
+  - `RequisitesSettings`:
+    - подключён в ту же стратегию form-стека (`AppTextField` + validation patterns).
+  - Cleanup:
+    - удалены legacy `SettingsFormTextField` и `SettingsFormTextFieldWithRightIcon`.
+  - Cosmos:
+    - fixtures/smoke tests: `EditEmail`, `EditContacts`, `RequisitesSettings`.
+  - Archive:
+    - `memory-bank/archive/2026-03-27T0100-app-text-field-adoption/`
+
 ## DeleteAccount (2026-03-26)
 
 - **Новый формат фичи**
