@@ -1,5 +1,27 @@
 # Agenda / Change Notes
 
+## AppTextField (Global Input) (2026-03-26)
+
+- **Единый глобальный input**
+  - Новый стандартный компонент: `satib/components/Molecules/AppTextField/AppTextField.tsx`.
+  - Состояния (Figma): placeholder/value, focus (active), blur (inactive), success, error (с текстом), disabled.
+  - **Правило**: для новых экранов/форм **не использовать** `TextInput` напрямую и не создавать локальные “SettingsFormTextField*”-аналоги. Использовать только `AppTextField`.
+
+- **Refs / keyboard flow**
+  - `AppTextField` поддерживает `ref`-управление: `focus()` / `blur()` (`AppTextFieldHandle`).
+  - Поддержаны `autoFocus`, `onSubmitEditing`, `onFocus`, `onBlur`.
+  - Для цепочки фокуса: `useTextFieldFocusChain(...)` (`satib/components/Molecules/AppTextField/useTextFieldFocusChain.ts`).
+
+- **Скролл к активному полю (long forms)**
+  - Универсальный хук `useTextFieldAutoScroll` с режимом:
+    - `sectionList | flatList | scrollView | none`
+  - Реализация: `satib/components/Molecules/AppTextField/useTextFieldAutoScroll.ts`.
+
+- **Валидация форм**
+  - Добавлена Zod-валидация (`zod` dependency).
+  - Базовый хук для форм: `useZodTextFieldForm` (`satib/components/Molecules/AppTextField/useZodTextFieldForm.ts`).
+  - Демо и эталонные сценарии: Cosmos fixtures в `satib/components/Molecules/AppTextField/AppTextField.fixture.tsx`.
+
 ## DeleteAccount (2026-03-26)
 
 - **Новый формат фичи**
@@ -76,6 +98,44 @@
   - `satib/screens/Settings/Settings.integration.fixture.tsx` расширен сценариями:
     - `DeleteFlowConfirmOpened`
     - `DeleteFlowErrorStatus`
+
+## NotificationsSettings (local category toggles) (2026-03-26)
+
+- **Persist гранулярных toggles (категории)**
+  - Storage key: `notificationsSettings.categoryToggles.v1` (через `core/storage/SyncStorage`, MMKV).
+  - Defaults вынесены в `satib/screens/NotificationsSettings/NotificationsSettings.constants.ts`.
+  - Важно: `id` — persisted key, **менять нельзя** (есть тест на уникальность id).
+
+- **UX / perf**
+  - Сохранение с debounce ~300ms + flush на unmount (last-write-wins).
+  - Убран хардкод `rgba(...)` для description — цвет приходит через `descriptionColor` (токен темы).
+  - Интегрирован глобальный `SmoothToggleSwitch` в `NotificationToggleItem`.
+
+- **Бизнес-логика**
+  - Основная логика вынесена в кастомный хук:
+    - `satib/screens/NotificationsSettings/hooks/useNotificationsSettingsToggles.ts`
+
+- **Глобальное чтение `true/false` на любой странице**
+  - Sync getters:
+    - `getNotificationCategoryToggleValue(id)`
+    - `getNotificationCategoryToggleMap()`
+  - Read-only hook:
+    - `useNotificationCategoryToggleValue(id)`
+
+- **Live-обновления без Context/Redux**
+  - Событие: `notifications:settings:category_toggles_changed` (через `uiEventBus`).
+  - Emit выполняется в storage (`saveToggles/clear`), подписка — в read-only hook.
+
+- **Логирование**
+  - Добавлены debug-события:
+    - `notifications_settings.storage.load/save/clear`
+    - `notifications_settings.toggle` (+ error)
+
+- **Cosmos**
+  - Fixture: `satib/screens/NotificationsSettings/NotificationsSettings.fixture.tsx` (Default/SomeEnabled) + smoke test.
+
+- **Тесты (Jest)**
+  - Unit: helpers/constants/getters/hooks (включая debounce + unsubscribe на unmount).
 
 ## Home Marketing / Offer Cards (2026-03-26)
 

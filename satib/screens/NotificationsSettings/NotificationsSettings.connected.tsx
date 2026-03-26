@@ -9,12 +9,15 @@ import { useLingui } from '@lingui/react';
 import { StatusModal } from '@/components/Modal/StatusModal';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import type { AppRestyleTheme } from '@/theme';
-import type { NotificationToggleItemModel } from '@/screens/Notifications/components/NotificationToggleItem/NotificationToggleItem';
 import { parseApiError } from '@/api/http/httpError';
+import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
 
 import { NotificationsSettingsView } from './NotificationsSettings.screen';
 import type { NotificationsSettingsViewProps } from './NotificationsSettings.types';
+import { NOTIFICATIONS_SETTINGS_INITIAL_ITEMS } from './NotificationsSettings.constants';
+import { notificationsSettingsStorage } from './utils/notificationsSettingsStorage';
+import { useNotificationsSettingsToggles } from './hooks/useNotificationsSettingsToggles';
 
 /**
  * Explicit scope (RFC users-service-profile-stack-2026-03-26, M4.6): granular toggles are local mock-only.
@@ -23,18 +26,10 @@ import type { NotificationsSettingsViewProps } from './NotificationsSettings.typ
 const NOTIFICATIONS_SETTINGS_SCOPE = 'mock-local-only' as const;
 void NOTIFICATIONS_SETTINGS_SCOPE;
 
-const initialItems: NotificationToggleItemModel[] = [
-  { id: 'saved-searches', title: 'Сохраненные поиски', subtitle: 'Подборки объявлений по вашим сохранённым поискам', enabled: false },
-  { id: 'paid-services', title: 'Платные услуги', subtitle: 'Изменения статусов подключённых услуг', enabled: false },
-  { id: 'personal-selections', title: 'Персональные подборки', subtitle: 'Подборки интересующих объявлений и категорий', enabled: false },
-  { id: 'partner-promotions', title: 'Акции от Satib и наших партнёров', subtitle: 'Скидки и специальные предложения', enabled: false },
-  { id: 'seller-discounts', title: 'Скидки от продавцов', subtitle: 'Акции и персональные предложения', enabled: true },
-  { id: 'news', title: 'Новости', subtitle: 'Информация о компании и новых функциях Satib', enabled: false },
-  { id: 'tips', title: 'Советы от Satib', subtitle: 'Рекомендации по эффективной работе с сайтом', enabled: false },
-  { id: 'messages', title: 'Сообщения', subtitle: 'Уведомления о новых сообщениях в мессенджере', enabled: true },
-  { id: 'reviews', title: 'Отзывы', subtitle: 'Новые отзывы о вас, предложения оценить других пользователей и решения об обжалованиях', enabled: false },
-  { id: 'delivery', title: 'Доставка Satib', subtitle: 'Уведомления о статусах заказов', enabled: true },
-];
+const logger = new ConsoleLogger({
+  debugEnabled: Boolean((globalThis as any).__DEV__) && !process.env.JEST_WORKER_ID,
+  prefix: '[NotificationsSettings]',
+});
 
 export const NotificationsSettingsScreen = memo(function NotificationsSettingsScreen() {
   const { i18n } = useLingui();
@@ -43,9 +38,20 @@ export const NotificationsSettingsScreen = memo(function NotificationsSettingsSc
   const insets = useSafeAreaInsets();
   const { visible: errorVisible, show: showErrorModal, hide: hideErrorModal } = useModalVisible();
 
-  const [items, setItems] = useState<NotificationToggleItemModel[]>(initialItems);
   const toggleFallbackError = i18n._(t`Не удалось изменить настройку уведомлений.`);
   const [toggleErrorMessage, setToggleErrorMessage] = useState(toggleFallbackError);
+
+  const { items, onToggle } = useNotificationsSettingsToggles({
+    initialItems: NOTIFICATIONS_SETTINGS_INITIAL_ITEMS,
+    storage: notificationsSettingsStorage,
+    debounceMs: 300,
+    logger,
+    onError: (error) => {
+      const parsed = parseApiError(error, toggleFallbackError);
+      setToggleErrorMessage(parsed.message);
+      showErrorModal();
+    },
+  });
 
   const onPressBack = useCallback(() => {
     if (navigation.canGoBack()) {
@@ -56,19 +62,9 @@ export const NotificationsSettingsScreen = memo(function NotificationsSettingsSc
     navigation.navigate(APP_ROUTER.Home as never);
   }, [navigation]);
 
-  const onToggle = useCallback((id: string) => {
-    try {
-      setItems((prev) => prev.map((item) => (item.id === id ? { ...item, enabled: !item.enabled } : item)));
-    } catch (error) {
-      const parsed = parseApiError(error, toggleFallbackError);
-      setToggleErrorMessage(parsed.message);
-      showErrorModal();
-    }
-  }, [showErrorModal, toggleFallbackError]);
-
   const viewProps = useMemo<NotificationsSettingsViewProps>(
     () => ({
-      screenBg: colors.settingsScreenCanvas,
+      descriptionColor: colors.notificationMeta,
       headerTitle: i18n._(t`Настройки уведомлений`),
       description: i18n._(t`Настройте email-уведомления, чтобы получать только то, что важно именно вам!`),
       items,
@@ -76,7 +72,7 @@ export const NotificationsSettingsScreen = memo(function NotificationsSettingsSc
       onPressBack,
       onToggle,
     }),
-    [colors.settingsScreenCanvas, i18n, insets.bottom, items, onPressBack, onToggle]
+    [colors.notificationMeta, i18n, insets.bottom, items, onPressBack, onToggle]
   );
 
   return (

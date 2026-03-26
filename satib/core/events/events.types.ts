@@ -18,4 +18,5 @@ export type AppEventMap = {
   'ws:channel_switch': { slot: number; url: string } | undefined;
   'ui:bottom-tabs:hide': undefined;
   'ui:bottom-tabs:show': undefined;
+  'notifications:settings:category_toggles_changed': { source: 'storage' | 'ui' } | undefined;
 };

@@ -1,7 +1,7 @@
 import type { NotificationToggleItemModel } from '@/screens/Notifications/components/NotificationToggleItem/NotificationToggleItem';
 
 export type NotificationsSettingsViewProps = {
-  screenBg: string;
+  descriptionColor: string;
   headerTitle: string;
   description: string;
   items: NotificationToggleItemModel[];

@@ -1,4 +1,4 @@
-import React, { memo, useCallback } from 'react';
+import React, { memo, useCallback, useMemo } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 
 import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
@@ -13,7 +13,7 @@ import {
 import type { NotificationsSettingsViewProps } from './NotificationsSettings.types';
 
 export const NotificationsSettingsView = memo(function NotificationsSettingsView({
-  screenBg,
+  descriptionColor,
   headerTitle,
   description,
   items,
@@ -21,15 +21,25 @@ export const NotificationsSettingsView = memo(function NotificationsSettingsView
   onPressBack,
   onToggle,
 }: NotificationsSettingsViewProps) {
+  const themedStyles = useMemo(
+    () =>
+      StyleSheet.create({
+        description: {
+          color: descriptionColor,
+        },
+      }),
+    [descriptionColor]
+  );
+
   const renderItem = useCallback(
     ({ item }: { item: NotificationToggleItemModel }) => <NotificationToggleItem item={item} onToggle={onToggle} />,
     [onToggle]
   );
 
   return (
-    <View style={[styles.screen, { backgroundColor: screenBg }]}>
+    <View style={styles.screen}>
       <AppHeader title={headerTitle} canGoBack onPressBack={onPressBack} variant='listing' />
-      <Typography  weight='light' style={styles.description}>
+      <Typography weight='light' style={[styles.description, themedStyles.description]}>
         {description}
       </Typography>
       <FlatList
@@ -49,7 +59,6 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   description: {
-    color: 'rgba(0,0,0,0.65)',
     fontSize: s(14),
     lineHeight: vs(16),
     marginBottom: vs(16),

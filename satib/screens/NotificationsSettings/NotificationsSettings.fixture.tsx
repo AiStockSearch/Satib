@@ -1,0 +1,48 @@
+/* eslint-disable lingui/no-unlocalized-strings */
+import React from 'react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+import { LinguiProvider } from '@/i18n/LinguiProvider';
+
+import { NOTIFICATIONS_SETTINGS_INITIAL_ITEMS } from './NotificationsSettings.constants';
+import { NotificationsSettingsView } from './NotificationsSettings.screen';
+
+function WithProviders({ children }: React.PropsWithChildren) {
+  return (
+    <SafeAreaProvider>
+      <LinguiProvider>{children}</LinguiProvider>
+    </SafeAreaProvider>
+  );
+}
+
+export default {
+  Default: () => (
+    <WithProviders>
+      <NotificationsSettingsView
+        descriptionColor="black"
+        headerTitle="Настройки уведомлений"
+        description="Настройте уведомления, чтобы получать только то, что важно именно вам!"
+        items={NOTIFICATIONS_SETTINGS_INITIAL_ITEMS}
+        bottomInset={0}
+        onPressBack={() => undefined}
+        onToggle={() => undefined}
+      />
+    </WithProviders>
+  ),
+  SomeEnabled: () => (
+    <WithProviders>
+      <NotificationsSettingsView
+        descriptionColor="black"
+        headerTitle="Настройки уведомлений"
+        description="Настройте уведомления, чтобы получать только то, что важно именно вам!"
+        items={NOTIFICATIONS_SETTINGS_INITIAL_ITEMS.map((x) =>
+          ['news', 'delivery', 'messages'].includes(x.id) ? { ...x, enabled: true } : x
+        )}
+        bottomInset={0}
+        onPressBack={() => undefined}
+        onToggle={() => undefined}
+      />
+    </WithProviders>
+  ),
+};
+
