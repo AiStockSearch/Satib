@@ -17,6 +17,7 @@ export const PhoneField = memo(function PhoneField({
   testIDPrefix = 'phone-field',
   errorMessage,
   placeholderOverride,
+  editable = true,
   inputRef,
   onFocusInput,
   onBlurInput,
@@ -29,6 +30,7 @@ export const PhoneField = memo(function PhoneField({
     [country, placeholderOverride],
   );
   const isIncomplete = digits.length > 0 && digits.length < country.nationalNumberLength;
+  const isDisabled = !editable;
 
   const styles = useMemo(
     () =>
@@ -48,6 +50,7 @@ export const PhoneField = memo(function PhoneField({
           height: vs(38),
           gap: s(10),
           width: '100%',
+          opacity: isDisabled ? 0.9 : 1,
         },
         rowIncomplete: {
           backgroundColor: colors.settingsCardSurface,
@@ -83,7 +86,7 @@ export const PhoneField = memo(function PhoneField({
           width: '100%',
         },
       }),
-    [colors]
+    [colors, isDisabled]
   );
 
   const handleChangeText = useCallback(
@@ -105,6 +108,7 @@ export const PhoneField = memo(function PhoneField({
           testID={`${testIDPrefix}.countryButton`}
           accessibilityRole='button'
           style={styles.countryButton}
+          disabled={isDisabled}
           onPress={onPressCountry}
         >
           <Typography variant='span' style={styles.flag}>
@@ -130,6 +134,7 @@ export const PhoneField = memo(function PhoneField({
           onSubmitEditing={onSubmitEditing}
           returnKeyType={returnKeyType}
           blurOnSubmit={false}
+          editable={!isDisabled}
           style={styles.input}
         />
       </View>

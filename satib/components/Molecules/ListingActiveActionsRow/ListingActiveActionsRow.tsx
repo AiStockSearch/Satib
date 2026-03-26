@@ -19,7 +19,7 @@ const BOLT_SVG_TEMPLATE = `<svg width="18" height="18" viewBox="0 0 18 18" fill=
 
 function createListingActiveStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
-    root: {  flexDirection: 'row', gap: s(8) },
+    root: {  flexDirection: 'row', gap: s(8), flex:1 },
     dotsBtn: {
       width: s(35),
       height: vs(35),
@@ -47,6 +47,7 @@ export const ListingActiveActionsRow = memo(function ListingActiveActionsRow({
   return (
     <View style={styles.root}>
       <CtaButton
+      flex
         label={advertiseLabel}
         onPress={onPressAdvertise}
         testID={advertiseTestID}

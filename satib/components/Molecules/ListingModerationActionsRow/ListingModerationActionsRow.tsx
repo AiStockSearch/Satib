@@ -50,6 +50,7 @@ export const ListingModerationActionsRow = memo(function ListingModerationAction
     <View style={styles.root}>
       <CtaButton
         label={editLabel}
+        flex={true}
         onPress={onPressEdit}
         testID={editTestID}
         variant='tertiarySolid'

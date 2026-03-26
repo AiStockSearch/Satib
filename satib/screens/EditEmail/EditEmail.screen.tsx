@@ -1,44 +1,50 @@
 import React, { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
 import { AppHeader } from '@/wrapper/AppHeader';
 import { CtaButton } from '@/components/Molecules/CtaButton';
-import { SettingsFormTextFieldWithRightIcon } from '@/components/Molecules/SettingsFormTextFieldWithRightIcon';
+import { AppTextField } from '@/components/Molecules/AppTextField';
 import { s, vs } from '@/utils/scale';
+import type { AppRestyleTheme } from '@/theme';
 
 import type { EditEmailViewProps } from './EditEmail.types';
 
 export const EditEmailView = memo(function EditEmailView({
-  screenBg,
   title,
   onPressBack,
   emailLabel,
   emailValue,
+  emailPlaceholder,
   onChangeEmail,
+  emailEditable,
+  emailStatus,
+  emailErrorText,
   saveLabel,
   onPressSave,
+  saveDisabled,
+  saveLoading,
 }: EditEmailViewProps) {
+  const theme = useTheme<AppRestyleTheme>();
+
   return (
-    <View style={[styles.screen, { backgroundColor: screenBg }]}>
+    <View style={[styles.screen, { backgroundColor: theme.colors.backgroundSubdued }]}>
       <AppHeader title={title} canGoBack onPressBack={onPressBack} />
 
       <View style={styles.content} testID='edit-email-form'>
-        <SettingsFormTextFieldWithRightIcon
+        <AppTextField
+          testID="edit-email"
           label={emailLabel}
           value={emailValue}
           onChangeText={onChangeEmail}
-          placeholder=''
-          autoCorrect={false}
-          autoCapitalize='none'
-          inputTestID='edit-email-input'
-          inputBackgroundColor='#FFFFFF'
-          inputTextColor='#232325'
-          labelToRowGap={vs(12)}
-          rightIcon={{
-            testID: 'edit-email-check',
-            name: 'checkmark.square.fill',
-            size: s(18),
-            tintColor: '#6EC684',
+          placeholder={emailPlaceholder}
+          editable={emailEditable}
+          status={emailStatus}
+          errorText={emailErrorText}
+          inputProps={{
+            autoCorrect: false,
+            autoCapitalize: 'none',
+            keyboardType: 'email-address',
           }}
         />
 
@@ -48,6 +54,8 @@ export const EditEmailView = memo(function EditEmailView({
           onPress={onPressSave}
           variant='primarySolid'
           size='m'
+          disabled={saveDisabled}
+          loading={saveLoading}
         />
       </View>
     </View>

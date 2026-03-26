@@ -85,6 +85,7 @@ export function CtaButton({
   loading = false,
   variant = 'primarySolid',
   size = 'm',
+  fullWidth = false,
   leftSlot,
   rightSlot,
 }: CtaButtonProps) {
@@ -143,7 +144,8 @@ export function CtaButton({
       onPress={onPress}
       style={({ pressed }) => [
         baseStyles.buttonBase,
-        flex ? { width:'100%' } : undefined,
+        flex ? { flex:1 } : undefined,
+        fullWidth ? { width:'100%' } : undefined,
         pressed && !isDisabled ? stateStyles.buttonPressed : stateStyles.button,
         isDisabled ? stateStyles.disabledOpacity : undefined,
       ]}

@@ -1,0 +1,90 @@
+/* eslint-disable lingui/no-unlocalized-strings */
+import React from 'react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { AppRestyleProvider } from '@/theme';
+
+import { EditContactsView } from './EditContacts.screen';
+
+function WithProviders({ children }: React.PropsWithChildren) {
+  return (
+    <SafeAreaProvider>
+      <AppRestyleProvider forcedScheme='light'>
+        <LinguiProvider>{children}</LinguiProvider>
+      </AppRestyleProvider>
+    </SafeAreaProvider>
+  );
+}
+
+const baseProps = {
+  screenBg: '#F2F3F5',
+  title: 'Контактные данные',
+  onPressBack: () => undefined,
+  nameLabel: 'Имя',
+  nameValue: '',
+  namePlaceholder: 'Введите имя',
+  onChangeName: () => undefined,
+  nameStatus: 'default' as const,
+  nameErrorText: undefined,
+  locationLabel: 'Ваше местоположение',
+  locationValue: '',
+  locationPlaceholder: 'Выберите местоположение',
+  onPressLocation: () => undefined,
+  locationStatus: 'default' as const,
+  locationErrorText: undefined,
+  phoneLabel: 'Ваш контактный номер',
+  phoneCountryId: 'uz',
+  phoneDigits: '',
+  onChangePhoneDigits: () => undefined,
+  onPressPhoneCountry: () => undefined,
+  phoneEditable: true,
+  onPressSave: () => undefined,
+  saveLabel: 'Сохранить',
+  saveDisabled: false,
+  saveLoading: false,
+};
+
+export default {
+  Default: () => (
+    <WithProviders>
+      <EditContactsView {...baseProps} />
+    </WithProviders>
+  ),
+  Filled: () => (
+    <WithProviders>
+      <EditContactsView
+        {...baseProps}
+        nameValue='Виктор Андреев'
+        nameStatus='success'
+        locationValue='Ташкент'
+        locationStatus='success'
+        phoneDigits='901234567'
+      />
+    </WithProviders>
+  ),
+  WithErrors: () => (
+    <WithProviders>
+      <EditContactsView
+        {...baseProps}
+        nameStatus='error'
+        nameErrorText='Заполните имя или местоположение'
+        locationStatus='error'
+        locationErrorText='Заполните имя или местоположение'
+        saveDisabled
+      />
+    </WithProviders>
+  ),
+  Saving: () => (
+    <WithProviders>
+      <EditContactsView
+        {...baseProps}
+        nameValue='Виктор Андреев'
+        nameStatus='success'
+        phoneDigits='901234567'
+        saveLoading
+      />
+    </WithProviders>
+  ),
+};
+

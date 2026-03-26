@@ -136,8 +136,8 @@ export function StatusModalScreen({
           </Typography>
         ) : null}
         <CtaButton
-          flex={true}
           label={buttonLabel}
+          fullWidth={true}
           onPress={onClose}
           variant='successSolid'
           size='s'
@@ -145,8 +145,8 @@ export function StatusModalScreen({
         />
         {secondaryButtonLabel && onSecondaryPress ? (
           <CtaButton
-            flex={true}
             label={secondaryButtonLabel}
+            fullWidth={true}
             onPress={onSecondaryPress}
             variant='modalSecondary'
             size='s'

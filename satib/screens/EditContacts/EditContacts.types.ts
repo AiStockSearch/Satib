@@ -5,16 +5,28 @@ export type EditContactsViewProps = {
 
   nameLabel: string;
   nameValue: string;
+  namePlaceholder: string;
   onChangeName: (value: string) => void;
+  nameStatus: 'default' | 'success' | 'error';
+  nameErrorText?: string;
 
   locationLabel: string;
   locationValue: string;
+  locationPlaceholder: string;
   onPressLocation: () => void;
+  locationStatus: 'default' | 'success' | 'error';
+  locationErrorText?: string;
 
   phoneLabel: string;
-  phoneValue: string;
+  phoneCountryId: string;
+  phoneDigits: string;
+  onChangePhoneDigits: (value: string) => void;
+  onPressPhoneCountry: () => void;
+  phoneEditable: boolean;
 
   onPressSave: () => void;
   saveLabel: string;
+  saveDisabled: boolean;
+  saveLoading: boolean;
 };
 

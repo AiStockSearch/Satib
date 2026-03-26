@@ -72,6 +72,7 @@ export type UpdateUserPayload = Partial<{
   surname: string;
   patronymic: string | null;
   email: string | null;
+  phone: string | null;
   country: string | null;
   street: string | null;
   city: string | null;

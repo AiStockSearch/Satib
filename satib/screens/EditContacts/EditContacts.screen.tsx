@@ -3,8 +3,9 @@ import { StyleSheet, View } from 'react-native';
 
 import { AppHeader } from '@/wrapper/AppHeader';
 import { CtaButton } from '@/components/Molecules/CtaButton';
-import { SettingsFormSelectRow } from '@/components/Molecules/SettingsFormSelectRow';
-import { SettingsFormTextField } from '@/components/Molecules/SettingsFormTextField';
+import { AppTextField } from '@/components/Molecules/AppTextField';
+import { PhoneField } from '@/components/Molecules/PhoneField';
+import { getPhoneCountry } from '@/utils/phone';
 import { s, vs } from '@/utils/scale';
 
 import type { EditContactsViewProps } from './EditContacts.types';
@@ -15,48 +16,64 @@ export const EditContactsView = memo(function EditContactsView({
   onPressBack,
   nameLabel,
   nameValue,
+  namePlaceholder,
   onChangeName,
+  nameStatus,
+  nameErrorText,
   locationLabel,
   locationValue,
+  locationPlaceholder,
   onPressLocation,
+  locationStatus,
+  locationErrorText,
   phoneLabel,
-  phoneValue,
+  phoneCountryId,
+  phoneDigits,
+  onChangePhoneDigits,
+  onPressPhoneCountry,
+  phoneEditable,
   onPressSave,
   saveLabel,
+  saveDisabled,
+  saveLoading,
 }: EditContactsViewProps) {
+  const country = getPhoneCountry(phoneCountryId as any);
   return (
     <View style={[styles.screen, { backgroundColor: screenBg }]}>
       <AppHeader title={title} canGoBack onPressBack={onPressBack} />
 
       <View style={styles.content} testID='edit-contacts-form'>
-        <SettingsFormTextField
+        <AppTextField
+          testID="edit-contacts.name"
           label={nameLabel}
           value={nameValue}
           onChangeText={onChangeName}
-          placeholder=''
-          inputBackgroundColor='#FFFFFF'
-          autoCapitalize='words'
+          placeholder={namePlaceholder}
+          status={nameStatus}
+          errorText={nameErrorText}
+          inputProps={{ autoCapitalize: 'words' }}
         />
 
-        <SettingsFormSelectRow
+        <AppTextField
+          testID="edit-contacts.location"
           label={locationLabel}
           value={locationValue}
-          placeholder=''
+          placeholder={locationPlaceholder}
+          onChangeText={() => undefined}
+          status={locationStatus}
+          errorText={locationErrorText}
+          mode="picker"
           onPress={onPressLocation}
-          testID='edit-contacts-location'
-          containerBackgroundColor='#FFFFFF'
-          valueTextColor='rgba(0,0,0,0.65)'
-          chevronRotateDeg='90deg'
         />
 
-        <SettingsFormTextField
+        <PhoneField
           label={phoneLabel}
-          value={phoneValue}
-          onChangeText={() => undefined}
-          placeholder=''
-          editable={false}
-          inputBackgroundColor='#FFFFFF'
-          inputTextColor='rgba(0,0,0,0.65)'
+          country={country}
+          digits={phoneDigits}
+          onChangeDigits={onChangePhoneDigits}
+          onPressCountry={onPressPhoneCountry}
+          editable={phoneEditable}
+          testIDPrefix="edit-contacts-phone"
         />
 
         <CtaButton
@@ -65,6 +82,8 @@ export const EditContactsView = memo(function EditContactsView({
           onPress={onPressSave}
           variant='primarySolid'
           size='m'
+          disabled={saveDisabled}
+          loading={saveLoading}
         />
       </View>
     </View>

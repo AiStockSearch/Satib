@@ -11,6 +11,7 @@ export type PhoneFieldProps = {
   testIDPrefix?: string;
   errorMessage?: string | null;
   placeholderOverride?: string;
+  editable?: boolean;
   inputRef?: React.Ref<TextInput>;
   onFocusInput?: TextInputProps['onFocus'];
   onBlurInput?: TextInputProps['onBlur'];

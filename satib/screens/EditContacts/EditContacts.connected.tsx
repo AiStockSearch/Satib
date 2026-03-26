@@ -1,88 +1,73 @@
-import React, { memo, useCallback, useEffect, useRef, useState } from 'react';
+import React, { memo } from 'react';
 import { useNavigation } from '@react-navigation/native';
-
-import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
-
-import {
-  buildLocationLine,
-  buildProfileDisplayName,
-  useUpdateMeMutation,
-  useUserMeQuery,
-} from '@/api/users';
 import { useColorScheme } from '@/components/useColorScheme';
-import { useAuth } from '@/navigation/auth/AuthContext';
+import { StatusModal } from '@/components/Modal/StatusModal';
+import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
+import { ModalState } from '@/components/Molecules/Modal/ModalState';
+import { AuthFlagSelectModal, type AuthCountryOption } from '@/components/Molecules/AuthFlagSelectModal';
 
 import { EditContactsView } from './EditContacts.screen';
+import { useEditContactsFlow } from './useEditContactsFlow';
+import { RequisitesLocationModal } from '../RequisitesSettings/RequisitesLocationModal';
 
 export const EditContactsScreen = memo(function EditContactsScreen() {
   const { i18n } = useLingui();
   const scheme = useColorScheme();
   const navigation = useNavigation();
-  const { isSignedIn } = useAuth();
-  const meQuery = useUserMeQuery({ enabled: isSignedIn });
-  const updateMu = useUpdateMeMutation();
-
-  const [name, setName] = useState('');
-  const [location, setLocation] = useState('');
-  const hydratedUserId = useRef<string | null>(null);
-
-  useEffect(() => {
-    const me = meQuery.data;
-    if (!me?.id) return;
-    if (hydratedUserId.current === me.id) return;
-    hydratedUserId.current = me.id;
-    setName(buildProfileDisplayName(me) || me.name || '');
-    setLocation(buildLocationLine(me));
-  }, [meQuery.data]);
-
-  const phone = meQuery.data?.phone?.trim() ? meQuery.data.phone : '+998';
-
   const screenBg = scheme === 'dark' ? 'rgba(255,255,255,0.03)' : '#F2F3F5';
-
-  const title = i18n._(t`Контактные данные`);
-  const nameLabel = i18n._(t`Имя`);
-  const locationLabel = i18n._(t`Ваше местоположение`);
-  const phoneLabel = i18n._(t`Ваш контактный номер`);
-  const saveLabel = i18n._(t`Сохранить`);
-
-  const onPressBack = useCallback(() => {
-    if (navigation.canGoBack()) {
-      navigation.goBack();
-      return;
-    }
-
-    navigation.navigate('Home' as never);
-  }, [navigation]);
-
-  const onPressLocation = useCallback(() => {
-    void location;
-  }, [location]);
-
-  const onPressSave = useCallback(() => {
-    if (updateMu.isPending || !isSignedIn) return;
-    const cityVal = location.trim();
-    updateMu.mutate({
-      name: name.trim() || undefined,
-      city: cityVal.length > 0 ? cityVal : null,
-    });
-  }, [isSignedIn, location, name, updateMu]);
+  const flow = useEditContactsFlow({ i18n, navigation, screenBg });
 
   return (
-    <EditContactsView
-      screenBg={screenBg}
-      title={title}
-      nameLabel={nameLabel}
-      nameValue={name}
-      onChangeName={setName}
-      locationLabel={locationLabel}
-      locationValue={location}
-      onPressLocation={onPressLocation}
-      phoneLabel={phoneLabel}
-      phoneValue={phone}
-      onPressSave={onPressSave}
-      saveLabel={saveLabel}
-      onPressBack={onPressBack}
-    />
+    <>
+      <EditContactsView {...flow.viewProps} />
+      <RequisitesLocationModal
+        visible={flow.locationModal.visible}
+        onClose={flow.locationModal.hide}
+        title={flow.texts.locationTitle}
+        searchPlaceholder={flow.texts.locationSearchPlaceholder}
+        currentValue={flow.currentLocation}
+        onSelectValue={flow.onSelectLocation}
+        testIDPrefix="edit-contacts-location-modal"
+      />
+      <AuthFlagSelectModal
+        visible={flow.phoneFlagVisible}
+        selectedId={flow.viewProps.phoneCountryId as AuthCountryOption['id']}
+        onClose={() => flow.setPhoneFlagVisible(false)}
+        onSelect={flow.onSelectPhoneCountry}
+        testIDPrefix="edit-contacts-phone-country"
+      />
+      <StatusModal
+        visible={flow.savedVisible}
+        title={flow.texts.savedTitle}
+        description={flow.texts.savedDescription}
+        buttonLabel={flow.texts.doneLabel}
+        onClose={() => flow.setSavedVisible(false)}
+        testIDPrefix="edit-contacts-saved-modal"
+      />
+      <ModalWrapper
+        visible={flow.savingVisible}
+        onClose={() => {}}
+        withCenter
+        backgroundColor="transparent"
+      >
+        <ModalState kind="loading" title={flow.texts.savingTitle} testIDPrefix="edit-contacts-saving" />
+      </ModalWrapper>
+      <ModalWrapper
+        visible={flow.saveErrorVisible}
+        onClose={() => flow.setSaveErrorVisible(false)}
+        withCenter
+        backgroundColor="transparent"
+      >
+        <ModalState
+          kind="error"
+          title={flow.texts.saveErrorTitle}
+          description={flow.texts.saveErrorDescription}
+          retryLabel={flow.texts.retryLabel}
+          onRetry={flow.onRetrySave}
+          testIDPrefix="edit-contacts-save-error"
+        />
+      </ModalWrapper>
+    </>
   );
 });

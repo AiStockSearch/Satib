@@ -27,6 +27,7 @@ export type CtaButtonProps = {
   flex?: boolean;
   onPress: () => void;
   testID?: string;
+  fullWidth?: boolean;
   disabled?: boolean;
   loading?: boolean;
   variant?: CtaButtonVariant;

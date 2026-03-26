@@ -1,88 +1,54 @@
-import React, { memo, useCallback, useEffect, useRef, useState } from 'react';
+import React, { memo } from 'react';
 import { useNavigation } from '@react-navigation/native';
-
-import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
-import { useUpdateMeMutation, useUserMeQuery } from '@/api/users';
-import { useColorScheme } from '@/components/useColorScheme';
-import { useModalVisible } from '@/wrapper/Modal/action.modal';
-import { useAuth } from '@/navigation/auth/AuthContext';
-
 import { StatusModal } from '@/components/Modal/StatusModal';
+import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
+import { ModalState } from '@/components/Molecules/Modal/ModalState';
 
 import { EditEmailView } from './EditEmail.screen';
+import { useEditEmailFlow } from './useEditEmailFlow';
 
 export const EditEmailScreen = memo(function EditEmailScreen() {
   const { i18n } = useLingui();
-  const scheme = useColorScheme();
   const navigation = useNavigation();
-  const { visible, show, hide } = useModalVisible();
-  const { isSignedIn } = useAuth();
-  const meQuery = useUserMeQuery({ enabled: isSignedIn });
-  const updateMu = useUpdateMeMutation();
-
-  const [email, setEmail] = useState('');
-  const hydratedUserId = useRef<string | null>(null);
-
-  useEffect(() => {
-    const me = meQuery.data;
-    if (!me?.id) return;
-    if (hydratedUserId.current === me.id) return;
-    hydratedUserId.current = me.id;
-    setEmail(me.email ?? '');
-  }, [meQuery.data]);
-
-  const screenBg = scheme === 'dark' ? 'rgba(255,255,255,0.03)' : '#F2F3F5';
-
-  const title = i18n._(t`Изменить email-адрес`);
-  const emailLabel = i18n._(t`Email-адрес`);
-  const saveLabel = i18n._(t`Сохранить`);
-
-  const onPressBack = useCallback(() => {
-    if (navigation.canGoBack()) {
-      navigation.goBack();
-      return;
-    }
-
-    navigation.navigate('Home' as never);
-  }, [navigation]);
-
-  const onPressSave = useCallback(() => {
-    if (updateMu.isPending || !isSignedIn) return;
-    const next = email.trim();
-    updateMu.mutate(
-      { email: next.length > 0 ? next : null },
-      {
-        onSuccess: () => {
-          show();
-        },
-      }
-    );
-  }, [email, isSignedIn, show, updateMu]);
+  const flow = useEditEmailFlow({ i18n, navigation });
 
   return (
     <>
-      <EditEmailView
-        screenBg={screenBg}
-        title={title}
-        onPressBack={onPressBack}
-        emailLabel={emailLabel}
-        emailValue={email}
-        onChangeEmail={setEmail}
-        onPressSave={onPressSave}
-        saveLabel={saveLabel}
-      />
+      <EditEmailView {...flow.viewProps} />
       <StatusModal
-        visible={visible}
+        visible={flow.savedModal.visible}
         iconType='mail'
-        title={i18n._(t`Подтвердите свою почту!`)}
-        description={`${i18n._(t`На ваш электронный адрес `)}${email.trim()}${i18n._(t` отправлена инструкция для подтверждения почты. Перейдите по указанной ссылке`)}`}
-        buttonLabel={i18n._(t`Готово`)}
-        onClose={hide}
-        accentColor='#6EC684'
+        title={flow.texts.confirmTitle}
+        description={`${flow.texts.confirmPrefix}${flow.email.trim()}${flow.texts.confirmSuffix}`}
+        buttonLabel={flow.texts.doneLabel}
+        onClose={flow.savedModal.hide}
         testIDPrefix='confirm-email-modal'
       />
+      <ModalWrapper
+        visible={flow.savingVisible}
+        onClose={() => {}}
+        withCenter
+        backgroundColor="transparent"
+      >
+        <ModalState kind="loading" title={flow.texts.savingTitle} testIDPrefix="edit-email-saving" />
+      </ModalWrapper>
+      <ModalWrapper
+        visible={flow.saveErrorVisible}
+        onClose={() => flow.setSaveErrorVisible(false)}
+        withCenter
+        backgroundColor="transparent"
+      >
+        <ModalState
+          kind="error"
+          title={flow.texts.saveErrorTitle}
+          description={flow.texts.saveErrorDescription}
+          retryLabel={flow.texts.retryLabel}
+          onRetry={flow.onRetrySave}
+          testIDPrefix="edit-email-save-error"
+        />
+      </ModalWrapper>
     </>
   );
 });
