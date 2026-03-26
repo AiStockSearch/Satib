@@ -1,6 +1,6 @@
 import { useTheme } from '@shopify/restyle';
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
@@ -33,6 +33,10 @@ const svg=[`
 <rect width="12" height="12" fill="white"/>
 </clipPath>
 </defs>
+</svg>
+`,
+`<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 12L10 8L6 4" stroke="#8C8C8C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 `]
 
@@ -93,6 +97,8 @@ const AppTextFieldInner = forwardRef(function AppTextFieldInner(
   onChangeText,
   testID = DEFAULT_TEST_ID,
   editable = true,
+  mode = 'default',
+  onPress,
   status = 'default',
   errorText,
   autoFocus,
@@ -162,6 +168,9 @@ ref: React.ForwardedRef<AppTextFieldHandle>,
         borderWidth: 1,
         borderColor,
       },
+      inputRowActive: {
+        borderColor: colors.figmaBasePrimary,
+      },
       input: {
         color: inputTextColor,
       },
@@ -172,19 +181,19 @@ ref: React.ForwardedRef<AppTextFieldHandle>,
         tintColor: colors.figmaSystemSuccess,
       },
       errorHelperText: {
-        color: colors.figmaSystemError,
+        color: colors.errorPrimary,
         fontSize: ms(12),
         lineHeight: ms(13),
       },
       errorHelperIcon: {
-        tintColor: colors.figmaSystemError,
+        tintColor: colors.errorPrimary,
       },
     });
   }, [
     colors.backgroundSurface,
+    colors.errorPrimary,
     colors.figmaBasePrimary,
     colors.figmaBgTertiary,
-    colors.figmaSystemError,
     colors.figmaSystemSuccess,
     colors.figmaTextPrimary,
     colors.figmaTextTertiary,
@@ -196,17 +205,30 @@ ref: React.ForwardedRef<AppTextFieldHandle>,
   ]);
 
   const rightIconName = isSuccess ? ('checkmark.circle.fill' as any) : undefined;
+  const isPicker = mode === 'picker' || typeof onPress === 'function';
+  const showChevron = mode === 'picker';
 
   return (
     <View style={base.root} testID={testID}>
       <View style={base.field}>
         <Typography style={themed.label}>{label}</Typography>
 
-        <View
-        onTouchStart={() => {
-          inputRef.current?.focus();
-        }}
-        style={[base.inputRow, themed.inputRow]} testID={`${testID}.inputRow`}>
+        <Pressable
+          testID={`${testID}.inputRow`}
+          accessibilityRole={isPicker ? 'button' : undefined}
+          accessibilityState={isPicker ? { disabled: !editable } : undefined}
+          disabled={!editable}
+          onPress={onPress}
+          onTouchStart={() => {
+            if (isPicker) return;
+            inputRef.current?.focus();
+          }}
+          style={({ pressed }) => [
+            base.inputRow,
+            themed.inputRow,
+            pressed && !isDisabled ? themed.inputRowActive : undefined,
+          ]}
+        >
           <TextInput
             ref={inputRef}
             testID={`${testID}.input`}
@@ -214,7 +236,9 @@ ref: React.ForwardedRef<AppTextFieldHandle>,
             onChangeText={onChangeText}
             placeholder={placeholder}
             placeholderTextColor={themed.placeholder.color}
-            editable={!isDisabled}
+            editable={!isDisabled && !isPicker}
+            pointerEvents={isPicker ? 'none' : 'auto'}
+            selectTextOnFocus={!isPicker}
             autoCorrect={false}
             autoFocus={autoFocus}
             onSubmitEditing={onSubmitEditing}
@@ -228,8 +252,12 @@ ref: React.ForwardedRef<AppTextFieldHandle>,
             <View style={base.rightIconWrap} testID={`${testID}.rightIcon`}>
               <SvgXml xml={svg[0]} width={20} height={20} />
             </View>
+          ) : showChevron ? (
+            <View style={base.rightIconWrap} testID={`${testID}.chevron`}>
+              <SvgXml xml={svg[2]} width={16} height={16} />
+            </View>
           ) : null}
-        </View>
+        </Pressable>
 
         {isError && errorText ? (
           <View style={base.helperRow} testID={`${testID}.error`}>

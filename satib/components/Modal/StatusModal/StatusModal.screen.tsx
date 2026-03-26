@@ -94,8 +94,11 @@ export function StatusModalScreen({
   visible,
   title,
   description,
+  detailsText,
   buttonLabel,
   onClose,
+  secondaryButtonLabel,
+  onSecondaryPress,
   iconType,
   accentColor,
   testIDPrefix,
@@ -122,6 +125,16 @@ export function StatusModalScreen({
             })
           ) : null}
         </Typography>
+        {detailsText ? (
+          <Typography
+            variant='caption'
+            weight='light'
+            style={[styles.description, { marginTop: ms(10), opacity: 0.9 }]}
+            testID={`${testIDPrefix}-details`}
+          >
+            {detailsText}
+          </Typography>
+        ) : null}
         <CtaButton
           flex={true}
           label={buttonLabel}
@@ -130,6 +143,16 @@ export function StatusModalScreen({
           size='s'
           testID={`${testIDPrefix}-button`}
         />
+        {secondaryButtonLabel && onSecondaryPress ? (
+          <CtaButton
+            flex={true}
+            label={secondaryButtonLabel}
+            onPress={onSecondaryPress}
+            variant='modalSecondary'
+            size='s'
+            testID={`${testIDPrefix}-secondary-button`}
+          />
+        ) : null}
       </View>
     </ModalWrapper>
   );

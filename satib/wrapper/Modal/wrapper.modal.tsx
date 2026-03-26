@@ -18,6 +18,7 @@ export const ModalWrapper = ({
   children,
   onClose,
   visible,
+  onShow,
   withCenter = false,
   backgroundColor: backgroundColorProp,
   bottomSheet = false,
@@ -26,6 +27,11 @@ export const ModalWrapper = ({
   children: React.ReactNode;
   onClose: () => void;
   visible: boolean;
+  /**
+   * Вызывается один раз на mount модалки (когда `visible=true`).
+   * Удобно для сценариев "смонтировали → стартанули async/лоадер/аналитику".
+   */
+  onShow?: () => void;
   /** По умолчанию — `modalSheetCanvasBg` из Crystal-темы. */
   backgroundColor?: string;
   withCenter?: boolean;
@@ -65,6 +71,11 @@ export const ModalWrapper = ({
       showBottomTabs();
     };
   }, [hideBottomTabs, showBottomTabs, visible]);
+
+  React.useEffect(() => {
+    if (!visible) return;
+    onShow?.();
+  }, [onShow, visible]);
 
   if (!visible) return null;
   /**

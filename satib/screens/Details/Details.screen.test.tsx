@@ -63,6 +63,22 @@ function renderDetails(ui: React.ReactElement) {
 }
 
 describe('DetailsView', () => {
+  const originalFetch = globalThis.fetch;
+
+  beforeEach(() => {
+    // `ListingDetailsHeroSection` probes image URLs via fetch(HEAD/GET).
+    // In Jest we block unexpected network, so provide a local stub.
+    globalThis.fetch = jest.fn().mockResolvedValue(({
+      ok: true,
+      status: 200,
+      headers: { get: () => 'image/png' },
+    } as unknown as Response)) as unknown as typeof fetch;
+  });
+
+  afterEach(() => {
+    globalThis.fetch = originalFetch;
+  });
+
   it('renders without theme context error', () => {
     const { getByTestId } = renderDetails(
       <DetailsView

@@ -109,3 +109,15 @@ jest.mock('@react-native-cookies/cookies', () => ({
     clearAll: jest.fn(async () => true),
   },
 }));
+
+// Fail-fast on any unexpected network access in unit/integration tests.
+// Tests that intentionally use fetch should override `global.fetch` locally.
+global.fetch = jest.fn(async (...args: unknown[]) => {
+  const url = args[0];
+  const init = args[1] as { method?: string } | undefined;
+  const method = init?.method ?? 'GET';
+  throw new Error(
+    `Unexpected network request in Jest via fetch: ${String(method)} ${String(url)}. ` +
+      `Mock fetch/axios (or inject authenticatedFetch) in the test.`,
+  );
+}) as unknown as typeof fetch;

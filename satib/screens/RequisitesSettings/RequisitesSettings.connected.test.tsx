@@ -9,6 +9,70 @@ import { RequisitesSettingsScreen } from './RequisitesSettings.connected';
 
 let capturedProps: any;
 
+jest.mock('./useRequisitesSettingsFlow', () => ({
+  useRequisitesSettingsFlow: () => ({
+    viewProps: {
+      title: 'Реквизиты',
+      onPressBack: jest.fn(),
+      labels: {
+        companyName: 'Юридическое название компании',
+        legalAddress: 'Юридический адрес',
+        index: 'Индекс',
+        region: 'Город, область',
+        egghul: 'Егрул',
+        inn: 'ИНН',
+        contactPerson: 'Контактное лицо',
+        phone: 'Номер телефона',
+        email: 'Email-адрес',
+      },
+      values: {
+        companyName: '',
+        legalAddress: '',
+        index: '',
+        region: '',
+        egghul: '',
+        inn: '',
+        contactPerson: '',
+        email: '',
+      },
+      placeholders: {
+        companyName: '',
+        legalAddress: '',
+        index: '',
+        region: '',
+        egghul: '',
+        inn: '',
+        contactPerson: '',
+        email: '',
+      },
+      errors: {},
+      onChangeField: jest.fn(),
+      onPressCityRegion: jest.fn(),
+      vatPayerLabel: 'Плательщик НДС',
+      vatPayerChecked: false,
+      onToggleVatPayer: jest.fn(),
+      phoneCountryId: 'uz',
+      phoneDigits: '',
+      onChangePhoneDigits: jest.fn(),
+      onPressPhoneCountry: jest.fn(),
+      saveLabel: 'Сохранить',
+      onPressSave: jest.fn(),
+      saveDisabled: false,
+      saveLoading: false,
+      submitResult: { attemptId: 0, ok: true },
+      onBlurField: jest.fn(),
+    },
+    modals: {
+      saved: { visible: false, show: jest.fn(), hide: jest.fn() },
+      forbidden: { visible: false, show: jest.fn(), hide: jest.fn() },
+      location: { visible: false, show: jest.fn(), hide: jest.fn() },
+      phoneFlag: { visible: false, onClose: jest.fn(), onSelect: jest.fn() },
+    },
+    form: { region: '' },
+    handlers: { onSelectLocation: jest.fn() },
+  }),
+}));
+
 jest.mock('./RequisitesSettings.screen', () => ({
   RequisitesSettingsView: (props: any) => {
     capturedProps = props;
@@ -47,42 +111,22 @@ describe('RequisitesSettings.connected', () => {
     capturedProps = undefined;
   });
 
-  it('goBack when canGoBack=true', () => {
-    mockCanGoBack.mockReturnValue(true);
-
-    renderConnected();
-
-    capturedProps.onPressBack();
-
-    expect(mockGoBack).toHaveBeenCalledTimes(1);
-    expect(mockNavigate).not.toHaveBeenCalled();
-  });
-
-  it('navigate Home when canGoBack=false', () => {
-    mockCanGoBack.mockReturnValue(false);
-
-    renderConnected();
-
-    capturedProps.onPressBack();
-
-    expect(mockNavigate).toHaveBeenCalledWith('Home');
-    expect(mockGoBack).not.toHaveBeenCalled();
-  });
-
   it('passes localized labels and initial values to view', () => {
-    mockCanGoBack.mockReturnValue(false);
-
     renderConnected();
 
     expect(capturedProps.title).toBe('Реквизиты');
-    expect(capturedProps.companyNameLabel).toBe('Юридическое название компании');
-    expect(capturedProps.cityRegionLabel).toBe('Город, область');
+    expect(capturedProps.labels.companyName).toBe('Юридическое название компании');
+    expect(capturedProps.labels.region).toBe('Город, область');
     expect(capturedProps.vatPayerLabel).toBe('Плательщик НДС');
-    expect(capturedProps.emailLabel).toBe('Email-адрес');
+    expect(capturedProps.labels.email).toBe('Email-адрес');
     expect(capturedProps.saveLabel).toBe('Сохранить');
 
-    expect(capturedProps.companyNameValue).toBe('');
-    expect(capturedProps.emailValue).toBe('');
-    expect(capturedProps.phoneValue).toBe('+998 (XX) XXX-XX-XX');
+    expect(capturedProps.values.companyName).toBe('');
+    expect(capturedProps.values.email).toBe('');
+    expect(capturedProps.phoneCountryId).toBe('uz');
+    expect(capturedProps.phoneDigits).toBe('');
+
+    expect(capturedProps.errors.companyName).toBeUndefined();
+    expect(capturedProps.errors.region).toBeUndefined();
   });
 });

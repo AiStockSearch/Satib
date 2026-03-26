@@ -104,6 +104,7 @@
     "jest-expo": "^55.0.10",
     "lint-staged": "^16.4.0",
     "prettier": "^3",
+    "reactotron-react-native": "^5.1.13",
     "react-cosmos": "^7.2.0",
     "react-cosmos-core": "^7.2.0",
     "react-cosmos-native": "^7.2.0",

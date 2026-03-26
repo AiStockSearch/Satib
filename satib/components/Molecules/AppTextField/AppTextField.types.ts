@@ -14,6 +14,16 @@ export type AppTextFieldProps = {
   onChangeText: (text: string) => void;
   testID?: string;
   editable?: boolean;
+  /**
+   * Convenience preset for read-only picker fields.
+   * When set to 'picker' it behaves like a button (no text editing) and shows a chevron.
+   */
+  mode?: 'default' | 'picker';
+  /**
+   * Если задано — поле становится "read-only picker": по нажатию вызывает onPress,
+   * не пытается фокусировать TextInput.
+   */
+  onPress?: () => void;
   status?: AppTextFieldStatus;
   /**
    * Сообщение под полем (показывается только при status='error').

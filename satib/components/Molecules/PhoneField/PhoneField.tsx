@@ -16,9 +16,18 @@ export const PhoneField = memo(function PhoneField({
   onPressCountry,
   testIDPrefix = 'phone-field',
   errorMessage,
+  placeholderOverride,
+  inputRef,
+  onFocusInput,
+  onBlurInput,
+  onSubmitEditing,
+  returnKeyType = 'next',
 }: PhoneFieldProps) {
   const { colors } = useTheme<AppRestyleTheme>();
-  const placeholder = useMemo(() => getNationalPlaceholder(country), [country]);
+  const placeholder = useMemo(
+    () => (placeholderOverride && placeholderOverride.trim().length > 0 ? placeholderOverride : getNationalPlaceholder(country)),
+    [country, placeholderOverride],
+  );
   const isIncomplete = digits.length > 0 && digits.length < country.nationalNumberLength;
 
   const styles = useMemo(
@@ -105,6 +114,7 @@ export const PhoneField = memo(function PhoneField({
         </Pressable>
 
         <TextInput
+          ref={inputRef}
           testID={`${testIDPrefix}.input`}
           value={digits}
           onChangeText={handleChangeText}
@@ -115,6 +125,11 @@ export const PhoneField = memo(function PhoneField({
           autoComplete='tel'
           textContentType='telephoneNumber'
           importantForAutofill='yes'
+          onFocus={onFocusInput}
+          onBlur={onBlurInput}
+          onSubmitEditing={onSubmitEditing}
+          returnKeyType={returnKeyType}
+          blurOnSubmit={false}
           style={styles.input}
         />
       </View>
