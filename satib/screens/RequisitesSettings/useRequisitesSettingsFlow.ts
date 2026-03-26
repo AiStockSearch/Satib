@@ -9,8 +9,10 @@ import { Keyboard, Share } from 'react-native';
 import {
   isForbiddenError,
   isNotFoundError,
+  formVmToUpsertRequisitesPayload,
   requisitesResponseToFormVm,
   type RequisitesFormVm,
+  useUpsertRequisitesMutation,
   useUserMeQuery,
   useUserRequisitesQuery,
 } from '@/api/users';
@@ -133,6 +135,7 @@ export function useRequisitesSettingsFlow(args: {
   const { isSignedIn } = useAuth();
   const meQuery = useUserMeQuery({ enabled: isSignedIn });
   const rq = useUserRequisitesQuery({ enabled: isSignedIn });
+  const upsertMutation = useUpsertRequisitesMutation();
 
   const basePhone = meQuery.data?.phone ?? '';
 
@@ -159,6 +162,13 @@ export function useRequisitesSettingsFlow(args: {
     setForm(derivedForm);
     phoneModel.setFromE164Like(derivedForm.phone || basePhone);
   }, [basePhone, derivedForm]);
+
+  useEffect(() => {
+    if (!rq.data) return;
+    const savedFromApi = requisitesResponseToFormVm(rq.data);
+    setLastSaved(savedFromApi);
+    saveRequisitesSettingsLastSaved(savedFromApi);
+  }, [rq.data]);
 
   useEffect(() => {
     return () => {
@@ -286,15 +296,25 @@ export function useRequisitesSettingsFlow(args: {
     setSubmitFirstInvalidField(undefined);
     setSubmitAttemptId((x) => x + 1);
     setIsSaving(true);
-    // Симуляция API: "отправили" → "получили ответ" → показали модалку.
-    setTimeout(() => {
-      saveRequisitesSettingsLastSaved(form);
-      setLastSaved(form);
-      clearRequisitesSettingsDraft();
-      setIsSaving(false);
-      savedModal.show();
-    }, 400);
-  }, [form, isSaving, loadForbidden, savedModal]);
+    const payload = formVmToUpsertRequisitesPayload(form);
+    upsertMutation
+      .mutateAsync(payload)
+      .then((savedRow) => {
+        const savedVm = requisitesResponseToFormVm(savedRow);
+        saveRequisitesSettingsLastSaved(savedVm);
+        setLastSaved(savedVm);
+        clearRequisitesSettingsDraft();
+        savedModal.show();
+      })
+      .catch((err) => {
+        if (isForbiddenError(err)) {
+          forbiddenModal.show();
+        }
+      })
+      .finally(() => {
+        setIsSaving(false);
+      });
+  }, [forbiddenModal, form, isSaving, loadForbidden, savedModal, upsertMutation]);
 
   const canSubmit = useMemo(() => {
     if (loadForbidden) return false;

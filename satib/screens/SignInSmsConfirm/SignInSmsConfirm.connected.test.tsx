@@ -53,7 +53,7 @@ describe('SignInSmsConfirmConnected', () => {
       }
     );
 
-    const { getByTestId, queryByTestId } = renderWithRestyle(
+    const { getByTestId } = renderWithRestyle(
       // NativeStackScreenProps shape is big; component uses only route.params.
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       <LinguiProvider>
@@ -61,7 +61,8 @@ describe('SignInSmsConfirmConnected', () => {
       </LinguiProvider>
     );
 
-    expect(queryByTestId('signInSmsConfirm.resendButton')).toBeNull();
+    // New UX keeps resend button mounted while cooldown is active.
+    expect(getByTestId('signInSmsConfirm.resendButton')).toBeTruthy();
 
     act(() => {
       jest.advanceTimersByTime(59000);
@@ -73,8 +74,8 @@ describe('SignInSmsConfirmConnected', () => {
 
     const timerChip = getByTestId('signInSmsConfirm.timerChip');
     expect(timerChip).toBeTruthy();
-    // after press, button should be hidden again (timer restarted)
-    expect(queryByTestId('signInSmsConfirm.resendButton')).toBeNull();
+    // after press, button remains mounted in DOM (cooldown state is visual/disabled).
+    expect(getByTestId('signInSmsConfirm.resendButton')).toBeTruthy();
   });
 
   it('applies retry-after seconds on resend rate-limit', () => {
@@ -82,7 +83,7 @@ describe('SignInSmsConfirmConnected', () => {
       opts?.onError?.({ response: { data: { message: 'Слишком часто. Повторите через 5 сек.' } } });
     });
 
-    const { getByTestId, getByText, queryByTestId } = renderWithRestyle(
+    const { getByTestId, getByText } = renderWithRestyle(
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       <LinguiProvider>
         <SignInSmsConfirmConnected route={{ params: { phone: '+998901234567', mode: 'login' } } as any} navigation={{} as any} />
@@ -96,11 +97,11 @@ describe('SignInSmsConfirmConnected', () => {
     fireEvent.press(getByTestId('signInSmsConfirm.resendButton'));
     expect(mocks.startSms.mutate).toHaveBeenCalledTimes(1);
 
-    // on resend error: toast shown, timer set to retry-after => resend hidden again
+    // on resend error: toast shown, timer set to retry-after while resend button stays mounted
     expect(mockToastSpy).toHaveBeenCalledWith('Слишком часто. Повторите через 5 сек.');
     expect(getByTestId('signInSmsConfirm.timerChip')).toBeTruthy();
     expect(getByText('00:05')).toBeTruthy();
-    expect(queryByTestId('signInSmsConfirm.resendButton')).toBeNull();
+    expect(getByTestId('signInSmsConfirm.resendButton')).toBeTruthy();
   });
 
   it('submits confirm via confirmRegisterSms mutation when mode=register', () => {

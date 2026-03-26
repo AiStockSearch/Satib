@@ -46,6 +46,7 @@ export const AuthSegmentedTabs = memo(function AuthSegmentedTabs({
   return (
     <View style={styles.row} testID={`${testIDPrefix}.root`}>
       <CtaButton
+        testID={`${testIDPrefix}.login`}
         label={leftLabel}
         onPress={() => onChange('login')}
         variant={activeId !== 'login'?'secondary':'whiteSolid'}
@@ -53,6 +54,7 @@ export const AuthSegmentedTabs = memo(function AuthSegmentedTabs({
       />
 
       <CtaButton
+        testID={`${testIDPrefix}.register`}
         label={rightLabel}
         onPress={() => onChange('register')}
         variant={activeId === 'login'?'secondary':'whiteSolid'}

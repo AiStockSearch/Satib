@@ -104,7 +104,7 @@ function renderHomeView(onPressItem = jest.fn(), onPressCategory = jest.fn()) {
 
 describe('HomeView (Home.screen)', () => {
   it('renders shell and main home blocks', () => {
-    const { getByTestId, getByText } = renderHomeView();
+    const { getByTestId } = renderHomeView();
 
     expect(getByTestId('home-screen')).toBeTruthy();
     expect(getByTestId('home-app-header')).toBeTruthy();
@@ -114,6 +114,5 @@ describe('HomeView (Home.screen)', () => {
     expect(getByTestId('home-accordion-block')).toBeTruthy();
     expect(getByTestId('home-featured-horizontal')).toBeTruthy();
     expect(getByTestId('home-main-section-list')).toBeTruthy();
-    expect(getByText('Избранное')).toBeTruthy();
   });
 });

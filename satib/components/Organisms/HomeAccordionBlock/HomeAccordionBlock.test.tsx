@@ -51,12 +51,12 @@ describe('HomeAccordionBlock', () => {
     expect(queryByTestId('home-accordion-block')).toBeNull();
   });
 
-  it('renders only section header when items empty but title is set', () => {
+  it('renders container without section header when only title is provided', () => {
     const { getByTestId, queryByTestId } = render(
       <HomeAccordionBlock title='Только заголовок' items={[]} onPressItem={() => undefined} />
     );
     expect(getByTestId('home-accordion-block')).toBeTruthy();
-    expect(getByTestId('home-section-header')).toBeTruthy();
+    expect(queryByTestId('home-section-header')).toBeNull();
     expect(queryByTestId('home-accordion-parallax-carousel')).toBeNull();
   });
 
@@ -71,11 +71,13 @@ describe('HomeAccordionBlock', () => {
     expect(getByTestId('home-accordion-item-t2')).toBeTruthy();
   });
 
-  it('renders optional title via HomeSectionHeader', () => {
-    const { getByText } = render(
+  it('ignores title and still renders carousel items', () => {
+    const { getByTestId, queryByTestId } = render(
       <HomeAccordionBlock title='Заголовок секции' items={items} onPressItem={() => undefined} />
     );
-    expect(getByText('Заголовок секции')).toBeTruthy();
+    expect(getByTestId('home-accordion-block')).toBeTruthy();
+    expect(getByTestId('home-accordion-carousel-mock')).toBeTruthy();
+    expect(queryByTestId('home-section-header')).toBeNull();
   });
 
   it('renders children below carousel', () => {

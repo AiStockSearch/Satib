@@ -35,7 +35,11 @@ jest.mock('./requisitesPhoneModel', () => ({
 jest.mock('@/api/users', () => ({
   isForbiddenError: (err: any) => err?.status === 403,
   isNotFoundError: () => false,
+  formVmToUpsertRequisitesPayload: (vm: any) => vm,
   requisitesResponseToFormVm: jest.fn(),
+  useUpsertRequisitesMutation: () => ({
+    mutateAsync: jest.fn(async (payload: any) => payload),
+  }),
   useUserMeQuery: () => mockMeQueryResult,
   useUserRequisitesQuery: () => mockRequisitesQueryResult,
 }));

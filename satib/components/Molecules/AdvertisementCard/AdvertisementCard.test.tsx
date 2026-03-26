@@ -42,7 +42,7 @@ describe('AdvertisementCard', () => {
     expect(getByText('Рекламировать')).toBeTruthy();
 
     fireEvent.press(getByTestId('advertisement-more-ad-100'));
-    fireEvent.press(getByTestId('advertisement-advertise-ad-100'));
+    fireEvent.press(getByText('Рекламировать'));
     expect(onPressMore).toHaveBeenCalledWith('ad-100');
     expect(onPressAdvertise).toHaveBeenCalledWith('ad-100');
   });
@@ -50,7 +50,7 @@ describe('AdvertisementCard', () => {
   it('renders moderation actions and calls edit/delete', () => {
     const onPressEdit = jest.fn();
     const onPressDelete = jest.fn();
-    const { getByTestId, queryByTestId, getByText } = renderCard(
+    const { getByTestId, queryByText, getByText } = renderCard(
       <AdvertisementCard
         item={{ ...baseItem, id: 'ad-200', status: 'moderation' }}
         onPressAdvertise={() => undefined}
@@ -61,10 +61,10 @@ describe('AdvertisementCard', () => {
     );
 
     expect(getByText('На модерации')).toBeTruthy();
-    expect(queryByTestId('advertisement-advertise-ad-200')).toBeNull();
+    expect(queryByText('Рекламировать')).toBeNull();
 
-    fireEvent.press(getByTestId('advertisement-edit-ad-200'));
-    fireEvent.press(getByTestId('advertisement-delete-ad-200'));
+    fireEvent.press(getByText('Редактировать'));
+    fireEvent.press(getByTestId('advertisement-more-ad-200'));
     expect(onPressEdit).toHaveBeenCalledWith('ad-200');
     expect(onPressDelete).toHaveBeenCalledWith('ad-200');
   });

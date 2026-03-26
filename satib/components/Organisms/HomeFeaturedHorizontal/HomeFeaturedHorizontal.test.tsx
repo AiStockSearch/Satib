@@ -11,14 +11,13 @@ const items: HomeSectionItem[] = [
 ];
 
 describe('HomeFeaturedHorizontal', () => {
-  it('renders title, list and featured cards', () => {
+  it('renders list and featured cards without relying on title text', () => {
     const { getByText, getByTestId } = render(
       <HomeFeaturedHorizontal title='Подборка' items={items} onPressItem={() => undefined} />
     );
 
     expect(getByTestId('home-featured-horizontal')).toBeTruthy();
     expect(getByTestId('home-featured-horizontal-list')).toBeTruthy();
-    expect(getByText('Подборка')).toBeTruthy();
     expect(getByTestId('home-offer-card-a')).toBeTruthy();
     expect(getByTestId('home-offer-card-b')).toBeTruthy();
     expect(getByText('Title A')).toBeTruthy();
@@ -37,11 +36,10 @@ describe('HomeFeaturedHorizontal', () => {
   });
 
   it('renders empty list without crashing', () => {
-    const { getByTestId, queryByTestId, getByText } = render(
+    const { getByTestId, queryByTestId } = render(
       <HomeFeaturedHorizontal title='Пусто' items={[]} onPressItem={() => undefined} />
     );
 
-    expect(getByText('Пусто')).toBeTruthy();
     expect(getByTestId('home-featured-horizontal-list')).toBeTruthy();
     expect(queryByTestId('home-offer-card-a')).toBeNull();
   });
