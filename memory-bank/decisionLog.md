@@ -1,8 +1,14 @@
 # Decision Log
 
-**Updated**: 2026-03-24  
+**Updated**: 2026-03-26  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### Sync RFC (2026-03-26)
+
+- **`/sync_rfc` (users-service ↔ Profile stack):** canonical `memory-bank/rfc/rfc-users-service-profile-stack-2026-03-26.md` — § Sync patch; **микротаски M0.1–M6.2** перенесены в **`memory-bank/tasks.md`** под активную задачу `users-service-profile-stack-2026-03-26`.
+- **ADR:** `memory-bank/decisions/adr-20260326-users-service-profile-stack.md` — axios `/users/...`, React Query, баланс только из `GET /users/me/balance`, DELETE аккаунта, границы NotificationsSettings; **amend** к `adr-20260326-wallet-context-promotions-flow.md` по источнику отображаемых балансов.
+- **Индекс:** `memory-bank/rfc.md` — запись `users-service-profile-stack-2026-03-26` (актуализирована ранее при generate_rfc).
 
 ### Debrief (2026-03-24)
 
@@ -17,12 +23,18 @@
 ### ADR (2026-03-25)
 
 - [ADR-20260325](decisions/adr-20260325-shopify-restyle-not-default.md) — ~~Shopify Restyle не принимается~~ → **Superseded** см. ADR-20260326.
+- [ADR-20260325-auth-cookie](decisions/adr-20260325-auth-cookie-transport.md) — Auth transport: `bearer|cookie` (httpOnly session) + единый runtime `401->refresh->retry once` (2026-03-25)
+- [ADR-20260325-cta-buttons](decisions/adr-20260325-cta-button-ui-kit.md) — CTA buttons UI-kit: `CtaButton` + catalog-driven variants + legacy adapter `PrimaryCtaButton` (2026-03-25)
+- [ADR-20260325-notifications](decisions/adr-20260325-notifications-backend-integration.md) — Notifications: axios+React Query, ACK read/dismiss, invalidate via EventBus (2026-03-25)
 
 ### ADR (2026-03-26)
 
+- [ADR-20260326-users-profile](decisions/adr-20260326-users-service-profile-stack.md) — users-service: профиль + баланс с `GET /users/me/balance`, RQ, amend wallet ADR по отображаемым суммам (`/sync_rfc` 2026-03-26)
 - [ADR-20260326](decisions/adr-20260326-restyle-polaris-default.md) — **базовая тема: Restyle + Polaris tokens** (внутреннее имя стека: «React Native Crystal»); supersede ADR-20260325.
 - [ADR-20260326-map-picker](decisions/adr-20260326-category-filters-map-picker-yandex-google-fallback.md) — **CategoryFiltersMapPicker:** Яндекс.Карты при наличии ключа, **Google Maps (react-native-maps)** как fallback без ключа; iOS MapKit через Expo config plugin (`withYandexMaps.js`).
 - [ADR-20260326-wallet](decisions/adr-20260326-wallet-context-promotions-flow.md) — **WalletContext:** согласованные балансы/модалки; `applyTopUpPayment` / `applyPromotionPayment`; flow продвижений и автопродления на экране объявлений.
+- [ADR-20260326-cta-replacements](decisions/adr-20260326-cta-button-replacements-approach-b.md) — CTA replace-only migration (Approach B) + `CtaButton` size `xl` (2026-03-26)
+- [ADR-20260326-cosmos](decisions/adr-20260326-cosmos-fixtures-and-test-hardening.md) — Cosmos fixtures baseline + Jest hardening (reanimated) + auth screen split hygiene (2026-03-26)
 
 ### Sync RFC (2026-03-24)
 

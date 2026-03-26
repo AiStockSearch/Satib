@@ -1,3 +1,229 @@
+## Docs / RFC Sync (2026-03-26, users-service Profile stack)
+
+- **`/sync_rfc`:** микротаски **M0.1–M6.2** синхронизированы с `memory-bank/tasks.md`; ADR `decisions/adr-20260326-users-service-profile-stack.md`; RFC `rfc/rfc-users-service-profile-stack-2026-03-26.md` § Sync patch.
+- **Следующий шаг реализации:** `/build` по фазам M0→M6 (без отдельного `/microtasks` — чеклист уже в tasks).
+
+## Reflect / Docs Update (2026-03-26, CTA buttons UI-kit)
+
+- Зафиксирован standalone `/reflect` по UI-kit CTA-кнопок:
+  - Reflection: `memory-bank/reflection/reflection-cta-button-ui-kit-2026-03-26.md`
+  - ADR: `memory-bank/decisions/adr-20260325-cta-button-ui-kit.md`
+  - R&D: `memory-bank/creative/rnd-cta-button-ui-kit.md`
+- Результат реализации (код): `satib/components/Molecules/CtaButton/*`, compat wrapper `PrimaryCtaButton`, семантические `figma*` токены в `satib/theme/restyleTheme.ts`, Cosmos fixture-матрица.
+- Archive: `memory-bank/archive/2026-03-26T2000-cta-button-ui-kit/`
+
+## Build Update (2026-03-26, CTA buttons replacements — Approach B)
+
+- RFC: `memory-bank/rfc/rfc-cta-button-replacements-2026-03-26.md`
+- Phase 1 progress:
+  - `satib/screens/SignInSmsStart/SignInSmsStart.screen.tsx`: `PrimaryCtaButton` → `CtaButton` (`variant='primarySolid'`, `size='m'`) с сохранением `testID/onPress/loading/disabled`.
+  - `satib/screens/SignInSmsConfirm/SignInSmsConfirm.screen.tsx`: `PrimaryCtaButton` → `CtaButton` для resend (`variant='neutralSolid'`) и submit (`variant='primarySolid'`), `size='m'`, сохранены `testID` и семантика disabled/loading.
+  - `satib/screens/EditEmail/EditEmail.screen.tsx`: CTA сохранён по `testID`, переведен на `CtaButton` (`variant='primarySolid'`, `size='m'`).
+  - `satib/screens/EditContacts/EditContacts.screen.tsx`: CTA сохранён по `testID`, переведен на `CtaButton` (`variant='primarySolid'`, `size='m'`).
+  - `satib/screens/RequisitesSettings/RequisitesSettings.screen.tsx`: CTA сохранён по `testID`, переведен на `CtaButton` (`variant='primarySolid'`, `size='m'`).
+  - `satib/screens/NotFound/components/NotFoundContent.tsx`: CTA сохранён по `testID`, переведен на `CtaButton` (`variant='primarySolid'`, `size='m'`).
+  - `satib/components/Molecules/MarketingContactsButton/MarketingContactsButton.tsx`: CTA переведен на `CtaButton` (`variant='primarySolid'`, `size='xl'`) + `leftSlot` (SVG 34×34); убраны hex-цвета из компонента.
+  - `satib/components/Organisms/WalletTopUpFooter/WalletTopUpFooter.tsx`: CTA заменён на `CtaButton` (`variant='successSolid'`, `size='m'`), сохранён `testID='my-wallet-top-up-button'`; loading показывает spinner + label `Загрузка...`.
+- Verification:
+  - `pnpm --dir satib test -- --runTestsByPath components/Molecules/PrimaryCtaButton/PrimaryCtaButton.test.tsx components/Molecules/CtaButton/CtaButton.test.tsx cosmos/cosmos-scenarios-home-marketing-wrappers.fixture.test.tsx components/Organisms/Marketing/MarketingContactsBlock/MarketingContactsBlock.test.tsx` ✅
+
+## Reflect / Cleanup (2026-03-25, CTA buttons — remove ModalButton/PrimaryCtaButton)
+
+- Унификация кнопок на `CtaButton`:
+  - `ModalButton` заменён на `CtaButton` в: `StatusModal`, `SearchableListModal`, `SavedSearchActionsSheet`, `components/Molecules/Modal/Modal.fixture.tsx`.
+  - `ModalButtonRow`: добавлен явный маппинг `ModalButtonProps -> CtaButtonProps` (фикс несовместимости `size`).
+  - `PrimaryCtaButton` удалён (component/fixture/test/index) + очищены ссылки в Memory Bank.
+- Reflection:
+  - `memory-bank/reflection/reflection-cta-button-cleanup-2026-03-25.md`
+
+## Archive Update (2026-03-25, cta-button-cleanup)
+
+- Архив создан: `memory-bank/archive/2026-03-25T2300-cta-button-cleanup/`
+
+## Reflect / Docs Update (2026-03-26, cosmos fixtures + test hardening)
+
+- UI kit: закрыта базовая матрица React Cosmos fixtures для `components/Molecules/*` и `components/Organisms/*` (минимальные 2–4 варианта на компонент).
+- Jest infra: добавлен централизованный мок `react-native-reanimated` в `satib/jest.setup.ts` для стабильности модалок/анимаций.
+- Auth: усилены тесты и UX для rate-limit/resend (cooldown + retry-after), `SignInSmsConfirm` приведён к корректному split (no `useNavigation()` в `.screen.tsx`).
+- Cosmos scenarios: добавлен smoke suite `cosmos-scenarios-auth-wallet-map.fixture.test.tsx` (auth/wallet/map markers).
+
+## Reflect / Docs Update (2026-03-26, CTA buttons replacements — Approach B)
+
+- Reflection: `memory-bank/reflection/reflection-cta-button-replacements-2026-03-26.md`
+- ADR: `memory-bank/decisions/adr-20260326-cta-button-replacements-approach-b.md`
+- R&D: `memory-bank/creative/rnd-cta-button-replacements-approach-b.md`
+- Archive: `memory-bank/archive/2026-03-26T2100-cta-button-replacements/`
+
+## Build Update (2026-03-25, Crystal Phase E — residual cleanup pass #2: Payments + Favorites)
+
+- Убраны `hex/rgba` в батче:
+  - `satib/screens/Payments/Payments.connected.tsx`
+  - `satib/screens/Payments/Payments.screen.tsx`
+  - `satib/screens/Payments/components/PaymentHistoryCard/PaymentHistoryCard.tsx`
+  - `satib/screens/Favorites/components/FavoritesTabs.tsx`
+  - `satib/screens/Favorites/components/FavoriteCard.tsx`
+  - `satib/screens/Favorites/components/FavoritesEmptyState.tsx`
+  - `satib/screens/Favorites/components/SavedSearchCard.tsx`
+- Верификация:
+  - `rg '#[0-9A-Fa-f]{3,8}|rgba\(' satib/screens/Payments --glob '*.tsx'` → 0
+  - `rg '#[0-9A-Fa-f]{3,8}|rgba\(' satib/screens/Favorites/components --glob '*.tsx'` → 0
+  - `ReadLints` по затронутым файлам → без новых ошибок.
+  - `pnpm test -- --runTestsByPath screens/Favorites/components/FavoritesContent.test.tsx screens/Favorites/components/SavedSearchCard.test.tsx` ✅
+
+## Build Update (2026-03-25, Crystal Phase E — residual cleanup pass #3: shared molecules)
+
+- Убраны `hex/rgba` в:
+  - `satib/components/Molecules/SettingsDescriptionText/SettingsDescriptionText.tsx`
+  - `satib/components/Molecules/NumericRangeInputs/NumericRangeInputs.tsx`
+  - `satib/components/Molecules/FilterSelectField/FilterSelectField.tsx`
+  - `satib/components/Molecules/AdvertisementCountsRow/AdvertisementCountsRow.tsx`
+- Верификация:
+  - `rg '#[0-9A-Fa-f]{3,8}|rgba\('` по каждому файлу → 0
+  - `ReadLints` по файлам → без новых ошибок.
+
+## Build Update (2026-03-25, Crystal Phase E — residual cleanup pass #4: AppImage)
+
+- Убраны `hex/rgba` в `satib/components/Molecules/AppImage/AppImage.tsx` (дефолтные цвета + status label overlay).
+- Верификация:
+  - `rg '#[0-9A-Fa-f]{3,8}|rgba\(' satib/components/Molecules/AppImage/AppImage.tsx` → 0
+  - `ReadLints` → без новых ошибок.
+  - `pnpm test -- --runTestsByPath components/Molecules/AppImage/AppImage.test.tsx` ✅ (6/6).
+
+## Build Update (2026-03-25, Crystal Phase E — residual cleanup pass #5: Home shell + carousels)
+
+- Убраны `hex/rgba` в:
+  - `satib/screens/Home/Home.screen.tsx`
+  - `satib/components/Organisms/HomeHeroCarousel/HomeHeroCarousel.tsx`
+  - `satib/components/Organisms/HomeCategoriesHorizontal/HomeCategoriesHorizontal.tsx`
+  - `satib/screens/HomeScreen.tsx` (legacy screen shim)
+- Верификация:
+  - `rg '#[0-9A-Fa-f]{3,8}|rgba\('` по файлам → 0
+  - `ReadLints` по файлам → без новых ошибок.
+  - `pnpm test -- --runTestsByPath screens/Home/Home.screen.test.tsx` ✅ (warning-only логи от Expo env и duplicate keys — pre-existing).
+
+## Build Update (2026-03-25, Crystal Phase E — residual cleanup pass #6: Home header + subcategories + menu button)
+
+- Убраны `hex/rgba` в:
+  - `satib/components/Organisms/HomeSearchFakeHeader/HomeSearchFakeHeader.tsx`
+  - `satib/components/Molecules/HomeSectionHeader/HomeSectionHeader.tsx`
+  - `satib/components/Organisms/HomeSubcategoriesHorizontalGridCarousel/HomeSubcategoriesHorizontalGridCarousel.tsx`
+  - `satib/components/Molecules/SymbolCornerMenuButton/SymbolCornerMenuButton.tsx`
+- Верификация:
+  - `rg '#[0-9A-Fa-f]{3,8}|rgba\('` по файлам → 0
+  - `ReadLints` по файлам → без новых ошибок.
+
+## Build Update (2026-03-25, Crystal Phase E — residual cleanup pass #7: Reviews)
+
+- Убраны `hex/rgba` в:
+  - `satib/screens/Reviews/Reviews.connected.tsx`
+  - `satib/screens/Reviews/components/ReviewsSummaryCard.tsx`
+  - `satib/screens/Reviews/components/ReviewItemCard.tsx`
+- Тесты:
+  - `screens/Reviews/Reviews.connected.test.tsx` ✅ (поправлен мок `@react-navigation/native`: добавлен `useRoute`).
+- Верификация:
+  - `ReadLints` по затронутым файлам → без новых ошибок.
+
+## Build Update (2026-03-25, ChatContextActionsModal — fix missing icons)
+
+- Причина: `getModalIcon(iconName)` возвращал `FallbackIcon` (точка), т.к. `ModalIconName` не включал SF-symbol-like строки (`trash`, `bookmark`, `pin`, `text.bubble`, etc.).
+- Исправление:
+  - расширен `ModalIconName` и `modalIcons` в `satib/components/Modal/assets/index.ts`;
+  - добавлены SVG-иконки в `satib/components/Modal/assets/icons/*`:
+    - `TextBubbleIcon`, `UserBlockIcon`, `EllipsisMessageIcon`, `BookmarkIcon`, `PinIcon`, `TrashIcon`.
+- Верификация:
+  - `ReadLints` по новым файлам → без новых ошибок.
+  - `pnpm test -- --runTestsByPath components/Modal/ChatContextActionsModal/ChatContextActionsModal.fixture.test.tsx` ✅.
+
+## Build Update (2026-03-25, ListingActionsModal — replace fallback dots with real icons)
+
+- Причина: `ModalIconName` (`edit/autorenew/promotion/deactivate/flag/chat/warning`) был замаплен на `FallbackIcon`, из-за чего в `ListingActionsModal` слева показывались точки.
+- Исправление:
+  - `satib/components/Modal/assets/index.ts` теперь содержит SVG-иконки для `edit/autorenew/promotion/deactivate/flag/chat/warning` (встроенные XML + `SvgXml`), и `modalIcons` маппит их на реальные иконки.
+  - Сохранили совместимость с chat-context набором (`trash/bookmark/pin/...`) и fallback.
+- Верификация:
+  - `ReadLints` по `assets/index.ts` ✅
+  - `pnpm test -- --runTestsByPath components/Modal/ListingActionsModal/ListingActionsModal.fixture.test.tsx` ✅
+
+## Build Update (2026-03-25, ReviewActionsModal — add report icon mapping)
+
+- Исправление: добавлен маппинг `exclamationmark.shield` → `WarningIcon` в `satib/components/Modal/assets/index.ts` (иначе показывался fallback).
+- Верификация:
+  - `pnpm test -- --runTestsByPath components/Modal/ReviewActionsModal/ReviewActionsModal.fixture.test.tsx` ✅
+
+## Build Update (2026-03-25, Crystal Phase E — residual cleanup pass #1)
+
+- Удалены оставшиеся `hex/rgba` в:
+  - `satib/components/Organisms/SettingsActionBlock/SettingsActionBlock.tsx`
+  - `satib/components/Molecules/SettingsActionRow/SettingsActionRow.tsx`
+  - `satib/components/Molecules/BriefHintToast/briefHintToast.ts`
+- Проверка `ReadLints` по трём файлам: ✅ без новых ошибок.
+- Контрольный `rg '#[0-9A-Fa-f]{3,8}|rgba\(' satib --glob '*.ts' --glob '*.tsx'`:
+  - `*.ts` остаток: только `theme/restyleTheme.ts` (токены/шаблонные значения темы).
+  - `*.tsx` остаток: остаются legacy-хвосты в home/payments/favorites/reviews/settings/filter blocks и ряде connected/screen слоёв.
+
+## Build Update (2026-03-24, Crystal Phase E — wave E9: tests/fixtures cleanup)
+
+- Убраны `hex`/`rgba` в test/fixture слое:
+  - `AvatarUpload.view.test.tsx`
+  - `SettingsActionRow.test.tsx`
+  - `SettingsActionBlock.test.tsx`
+  - `SettingsActionRow.fixture.tsx`
+  - `ImageCornerBadge.fixture.tsx`
+  - `ActivePromotionsModal.fixture.tsx`
+  - `ScrollPaginatedFlatList.fixture.tsx`
+  - `SettingsActionBlock.fixture.tsx`
+  - `RoundedThumbnail.fixture.tsx`
+  - `Favorites.integration.fixture.tsx`
+  - `IllustratedEmptyState.fixture.tsx`
+- Глобальная верификация:
+  - `rg '#[0-9A-Fa-f]{3,8}|rgba\(' satib --glob '*.test.tsx'` → 0
+  - `rg '#[0-9A-Fa-f]{3,8}|rgba\(' satib --glob '*.fixture.tsx'` → 0
+  - `rg '#[0-9A-Fa-f]{3,8}|rgba\(' satib --glob '*.integration.fixture.tsx'` → 0
+- Тесты: таргетные suites по изменённым фикстурам/интеграциям — зелёные.
+
+## Build Update (2026-03-24, Crystal Phase E — wave E7 complete: Marketing assets)
+
+- Закрыт хвост E7 в `Marketing*.assets.ts`: заменены hex/rgba на `rgb/hsla` в SVG/palette (`MarketingValuesBlock.assets.ts`, `MarketingContactsBlock.assets.ts`, `MarketingDownloadBlock.assets.ts`, `MarketingMapBlock.assets.ts`).
+- Контрольные зоны `Marketing`, `HomeOfferCard`, `HomeSubcategoryCard`, `LegalFooter`: `rg '#[0-9A-Fa-f]{3,8}|rgba\('` → 0.
+- Тесты после обновления ассетов: `MarketingMapBlock`, `MarketingValuesBlock`, `MarketingContactsBlock`, `MarketingDownloadBlock` — зелёные.
+
+## Build Update (2026-03-24, Crystal Phase E — wave E7 partial: Marketing TSX)
+
+- Расширена тема `restyleTheme.ts` ключами `marketing*` (about/map/download/requisites/values).
+- Миграция на `useTheme<AppRestyleTheme>()` выполнена в:
+  - `MarketingAboutBlock.tsx`
+  - `MarketingContactsBlock.tsx`
+  - `MarketingDownloadBlock.tsx`
+  - `MarketingMapBlock.tsx`
+  - `MarketingMapCaption.tsx`
+  - `MarketingRequisitesBlock.tsx`
+  - `MarketingValuesBlock.tsx`
+- `rg '#[0-9A-Fa-f]{3,8}|rgba\(' satib/components/Organisms/Marketing` показывает остаток только в `*.assets.ts` (brand SVG/palette), TSX-слой очищен.
+- Тесты: `MarketingAboutBlock`, `MarketingDownloadBlock`, `MarketingMapBlock`, `MarketingValuesBlock`, `MarketingRequisitesBlock`, `MarketingContactsBlock` — зелёные.
+
+## Build Update (2026-03-24, Crystal Phase E — wave E6: CategoryFiltersMapPicker styles)
+
+- `CategoryFiltersMapPicker/*`: убраны hex/rgba из style-файлов (`TopBar`, `MapCanvas`, `ExploreSheet`, `LocationModal`, `PickPointMarker`, screen styles).
+- Добавлены токены `mapPicker*` в `satib/theme/restyleTheme.ts`; компоненты переведены на `useTheme<AppRestyleTheme>()` + `useMemo(StyleSheet.create)` для цветовых слоёв.
+- `CategoryFiltersMapPickerExploreSheet`: `placeholderTextColor` теперь из темы.
+- Верификация: `rg '#[0-9A-Fa-f]{3,8}|rgba\(' satib/screens/CategoryFiltersMapPicker` → 0 совпадений.
+- Тесты: `CategoryFiltersMapPicker.fixture.test.tsx` + `CategoryFilters.fixture.test.tsx` зелёные.
+
+## Build Update (2026-03-24, Crystal Phase E — wave E5: Requisites + AvatarUpload + settings form molecules)
+
+- Тема: `settingsPhoneAccentBar`, `avatarUploadOverlayCircle` / `Stroke` / `Icon`, `avatarUploadPicker*`, `avatarUploadImageLoadingScrim`.
+- Экран `RequisitesSettings`: фон `settingsScreenCanvas`, поля через общие молекулы с токенами; connected без `useColorScheme`.
+- `AvatarUpload`: динамический SVG overlay из темы, модалка выбора источника на токенах; удалён `AvatarUpload.colors.ts`; публичный API — `buildAvatarUploadOverlaySvg`.
+- `SettingsFormTextField` / `SettingsFormSelectRow`: убраны hex-дефолты, `useTheme` + optional overrides.
+- Jest: `RequisitesSettings.connected`, `AvatarUpload.view`, `SettingsFormTextField`, `SettingsFormSelectRow`, `ProfileSummary` — зелёные с `AppRestyleProvider`.
+
+## Build Update (2026-03-25, Crystal Phase E — partial wave E1–E3 + E8 shim)
+
+- Расширен `satib/theme/restyleTheme.ts` семантикой модалок/кошелька/чатов/legal footer/таб CTA glyph; `constants/Colors.ts` переведён на значения из `appRestyleThemeLight/Dark` (без hex в файле).
+- Миграции с hex на `useTheme` + фабрики стилей: wallet cluster, `MyWallet.screen`, `ChatListItem`, `ChatDialog`/`Chats`/`ChatSupportCard`, `LegalFooter`, `ComponentPressableSocialIcon`, `AppBottomTabs.styles` (shadow `black` / outer CTA `white`), ряд модалок/полей из сессии; `useAdvertisementActions.test` — моки на 7 вызовов `useModalVisible`.
+- Документация: `memory-bank/systemPatterns.md` (Phase E), RFC §Phase E, этот файл; **чеклист верификации:** `rg '@shopify/polaris-tokens'` в `satib` → только `theme/restyleTheme.ts`; `rg '#[0-9A-Fa-f]{3,8}\\b' satib --glob '*.{ts,tsx}'` — ещё не ноль (остаток E4–E9).
+- `pnpm test`: часть сьютов падает по причинам вне этой волны (напр. `Reviews.connected` / `useRoute`, `HomeAccordionBlock` / `priceText`, Worklets в `Advertisement.screen.test`, дубли ключей в `HomeSubcategoriesHorizontalGridCarousel.test`); целевые чат/legal/footer/wallet/useAdvertisementActions — зелёные.
+
 ## Debrief snapshot (2026-03-24)
 
 - **Сводка:** закрыты backlog-пункт и долги по тестам: `remTokenToPx`, `probeImageUrl` (+ исходник в VCS), `savedSearchQueries` (+ helper в VCS), RNTL `AppImage`. Crystal **RFC phases B–D** и foundation — **[x]** в `tasks.md` (см. более ранние Build Update).
@@ -1272,6 +1498,48 @@ Moving into requirements gathering phase.
   - `pnpm --dir satib test -- --runTestsByPath screens/MyWallet/MyWallet.connected.test.tsx components/Modal/PaymentMethodModal/PaymentMethodModal.integration.test.tsx components/Modal/PaymentMethodModal/PaymentMethodModal.fixture.test.tsx` ✅
   - `ReadLints` по измененным `MyWallet/*` и wallet component файлам ✅
 
+## Build Update (2026-03-25, Auth SMS flow + cookie transport + Jest stabilization)
+
+- Auth transport:
+  - добавлен `EXPO_PUBLIC_AUTH_TRANSPORT` (`bearer | cookie`) и условная логика для cookie-сессии (httpOnly).
+  - внедрен `CookieSessionManager` (native cookie store) и persist `Set-Cookie` на auth/refresh.
+- Runtime поведение:
+  - `401 -> refresh -> retry once` в cookie-mode без бесконечных ретраев.
+  - `logout` в cookie-mode чистит cookies в `finally` (сессия гарантированно инвалидируется).
+  - logout из модалки профиля: UI `signOut()` сразу, сетевой `authApi.logout()` — в фоне.
+- Качество/тесты:
+  - стабилизирован Jest runtime (`TextEncoder`, cookies-native mock, safe-area mock, worklets/reanimated mocks).
+  - обновлены тесты под 4-значный OTP и текущие контракты UI.
+- Validation:
+  - `cd satib && pnpm test --runInBand` ✅
+
+## Build Update (2026-03-25, notifications backend integration — Phase 1–4)
+
+- Подключён `notification-service` к mobile слою (axios + React Query):
+  - добавлен сервис `satib/api/notification/*` (types + api + queries + mutations);
+  - `useInfiniteQuery` для `/notification/feed` (cursor pagination) + `useQuery` для `/notification/unread-count`;
+  - мутации `read/dismiss/read-all` обновляют unreadCount из ответа и инвалидают feed.
+- Экран `satib/screens/Notifications` переведён с моков на backend feed:
+  - секции “Сегодня/Вчера/Ранее” строятся через pure helper `notificationFeedVm.ts`;
+  - tap по уведомлению открывает модалку (MVP) и квитирует `read` для unread;
+  - “Прочитать всё” добавлено в rightActions хедера.
+- Badge “колокольчика” на Home теперь зависит от `unreadCount` (dot если `count>0`), с invalidate от push `notifications:invalidate`.
+- Тесты:
+  - unit: `screens/Notifications/utils/notificationFeedVm.test.ts` ✅
+  - connected: `screens/Notifications/Notifications.connected.test.tsx` ✅
+- Targeted validation:
+  - `pnpm test -- --runTestsByPath screens/Notifications/utils/notificationFeedVm.test.ts screens/Notifications/Notifications.connected.test.tsx` ✅
+
+## Archive Update (2026-03-25, notifications-backend-integration)
+
+- Архив создан: `memory-bank/archive/2026-03-25T2130-notifications-backend-integration/`
+- Артефакты: README + snapshot’ы RFC/reflection/ADR/R&D/proposal + tasks/progress фрагменты.
+
+## Archive Update (2026-03-25, auth-cookie-transport)
+
+- Архив создан: `memory-bank/archive/2026-03-25T1900-auth-cookie-transport/`
+- Артефакты: README + snapshot’ы reflection/ADR/R&D/RFC/tasks/progress.
+
 ## Reflect Update (2026-03-25, mywallet browser-return flow)
 
 - Выполнен `/reflect` по задаче `mywallet-topup-browser-return`.
@@ -1284,3 +1552,19 @@ Moving into requirements gathering phase.
   - backend-confirmed payment status перед success modal;
   - shared hook `useExternalFlowReturn`;
   - analytics events для top-up browser lifecycle.
+
+## Build Update (2026-03-25, Crystal Phase E — волна E4 advertisement)
+
+- Исправлена опечатка в `restyleTheme.ts`: `advertisementListStatusIconStroke` (`c['color-text-secondary']`).
+- Расширена семантика темы: `advertisementScreenCanvas`, листинг/хедер/фильтр, wash для промо; без дублирования `advertisementFilterSurface`.
+- Миграция с hex на `useTheme` / Polaris: `useAdvertisementActions`, `Advertisement.connected` (фон экрана), `AdvertisementCard`, `AdvertisementScreenListItem` (SVG через плейсхолдер + stroke из темы), `AdvertisementScreenFilterBar`, `AdvertisementHeader`, `AdvertisementFilterRow`, `AdvertisementListingCountsRow`, `SymbolStatInline`, `ImageCornerBadge`, `ListingActiveActionsRow`, `ListingModerationActionsRow` (`listingModerationActionTrayBg`).
+- Тесты/фикстуры: `AppRestyleProvider` / `appRestyleThemeLight.colors.*` где нужно; `Advertisement.screen.test` по-прежнему может падать на Worklets (известный блокер импорта цепочки).
+- Validation: `jest useAdvertisementActions.test.tsx`, `Advertisement.connected.test.tsx`, `AdvertisementCard/Header/FilterRow` — зелёные.
+
+## Reflect / Docs Update (2026-03-26, HomeOfferCardFeatured + mock accordion images)
+
+- Обновлены стили: `satib/components/Molecules/HomeOfferCard/HomeOfferCardFeatured.tsx` вынесены в `HomeOfferCardFeatured.styles.ts`.
+- Обновлены mock ассеты: `satib/screens/Home/hooks/HomeSectionListMockBuilder.ts` + `useHomeMockViewModel.ts` (добавлен `accordionStrip` на 5 картинок).
+- Validation:
+  - `pnpm exec jest components/Molecules/HomeOfferCard/HomeOfferCard.test.tsx` ✅
+  - `ReadLints` по затронутым файлам — без новых ошибок.

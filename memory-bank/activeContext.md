@@ -1,57 +1,28 @@
 # Active Context
 
-**Current Session**: 2026-03-24  
-**Last Updated**: 2026-03-24 (`/debrief`: синхронизация контекста после волны opportunistic `/build` — тесты `remTokenToPx`, `probeImageUrl`, `savedSearchQueries`, RNTL `AppImage`; Crystal RFC B–D закрыт ранее; см. `progress.md` + `decisionLog.md`.)  
-**Previous**: 2026-03-26 (`/reflect`: **CategoryFiltersMapPicker UX follow-up** — валюта, JS-кластеры, YaMap vs ClusteredYamap, полигон снят; см. `reflection-category-filters-map-picker-ux-followup-2026-03-26.md` + ADR `adr-20260326-category-filters-map-picker-markers-currency-yamap-clustering.md`.)  
-**Earlier**: 2026-03-26 (`/archive`: wallet-context-promotions-autorenew → `memory-bank/archive/2026-03-26T1545-wallet-context-promotions-autorenew/`); до этого 2026-03-24 — `/sync_rfc` Crystal **RFC B–D** в `tasks.md`, индекс `memory-bank/rfc.md` → `restyle-polaris-theme`.  
-**User**: developer-name
+**Status**: RFC synced — готов `/build` (users-service-profile-stack)  
+**Last Updated**: 2026-03-26 (`/sync_rfc`)
 
----
+## Note (2026-03-25)
 
-## Current Feature / Work Item
+- Archived quick cleanup: `memory-bank/archive/2026-03-25T2300-cta-button-cleanup/`
 
-**Feature Name**: Ready for next task intake  
-**Status**: ✅ Archive complete (searchable-list-modal follow-up; wallet-context-promotions-autorenew); open follow-ups в Backlog  
-**Complexity Level**: Level 3  
-**Phase**: IDEA
+## Recently done
 
-### Current Focus (Now)
+- Archive: `memory-bank/archive/2026-03-25T1900-auth-cookie-transport/`
+- Archive: `memory-bank/archive/2026-03-26T2000-cta-button-ui-kit/` (UI Kit — CTA buttons)
+- Reflect: `memory-bank/reflection/reflection-cta-button-replacements-2026-03-26.md` (CTA buttons replacements)
+- Archive: `memory-bank/archive/2026-03-26T2100-cta-button-replacements/` (CTA buttons replacements — Approach B)
+- Reflect: `memory-bank/reflection/reflection-cosmos-fixtures-and-test-hardening-2026-03-26.md` (Cosmos fixtures + Jest hardening + auth resend UX)
+- Reflect: обновление стилей `HomeOfferCardFeatured` и mock-картинок аккордеона в `HomeSectionListMockBuilder`
 
-- **Debrief (2026-03-24):** активные микротаски Crystal / modal-unification / map-picker core в `tasks.md` помечены выполненными; последняя работа — **качество и VCS**: unit-тесты для `theme/remTokenToPx`, `ListingDetailsContent/utils/probeImageUrl` (+ коммит `probeImageUrl.ts` и export), `utils/savedSearchQueries` (+ модуль в репозитории), RNTL для `AppImage` (стабильный сценарий `showStatusLabel` на ошибке). Новых ADR в этой волне нет. Следующий шаг: **`/van`** или пункт из **Backlog** в `tasks.md`.
-- Reflect **wallet-context-promotions-autorenew** (2026-03-26) + **архив**:
-  - `memory-bank/reflection/reflection-wallet-context-promotions-autorenew-2026-03-26.md`
-  - ADR: `memory-bank/decisions/adr-20260326-wallet-context-promotions-flow.md`
-  - R&D: `memory-bank/creative/rnd-wallet-context-financial-state-mobile.md`
-  - Proposal: `memory-bank/reflection/cursor-update-proposal-wallet-context-promotions-2026-03-26.md`
-  - Archive: `memory-bank/archive/2026-03-26T1545-wallet-context-promotions-autorenew/README.md`
-  - Follow-up в `tasks.md` → Backlog (API per-listing, UI sync, PaymentMethodModal guard, RNTL хука).
-- Архив (ранее): `memory-bank/archive/2026-03-24T2253-searchable-list-modal-followup/`
-- Открытые продолжения вынесены в `tasks.md -> Backlog`:
-  - `M7` callback-contract hardening,
-  - shared keyboard viewport helper,
-  - device-level smoke checklist для searchable modal.
-- Контекст готов к запуску новой задачи через `/van`.
-- Hotfix sync (2026-03-24): устранена runtime-regression `Unable to resolve module ./WalletPaymentIcon` после консолидации payment icons:
-  - единый source-of-truth для рендера: `satib/assets/icons/payment/paymentMethodIcons.tsx` (`renderPaymentMethodIcon`);
-  - удалены битые component exports из `satib/assets/icons/payment/index.ts`;
-  - `PaymentMethodModal.connected` и `MyWallet.connected` выровнены на единый icon renderer.
-- Build + sync (2026-03-25): реализован flow пополнения `MyWallet`:
-  - submit -> open browser (Chrome приоритет, web fallback);
-  - возврат в app -> success `StatusModal`;
-  - fail/timeout -> `ActionModal` retry/cancel;
-  - loading lock на интерактивных элементах (input/chips/method/button) с сохраненным scroll.
-- Reflect (2026-03-25): оформлены артефакты по `mywallet-topup-browser-return`:
-  - reflection: `memory-bank/reflection/reflection-mywallet-topup-browser-return-2026-03-25.md`
-  - ADR: `memory-bank/decisions/adr-20260325-mywallet-topup-browser-return-flow.md`
-  - R&D: `memory-bank/creative/rnd-mywallet-topup-browser-return-flow.md`
-  - cursor update proposal: `memory-bank/reflection/cursor-update-proposal-mywallet-topup-browser-return-2026-03-25.md`
-  - в backlog добавлены follow-up пункты по backend-confirmed success, shared external-flow hook и analytics lifecycle.
-- Новый RFC синхронизирован для search/filter направления:
-  - `memory-bank/rfc/rfc-category-filters-search-provider-2026-03-24.md`
-  - Фокус: разделение `SearchProvider` и `FamousProvider`, prefill `CategoryFilters`, map source modal (`list|geolocation|yandex|webview`).
-  - Sync status: execution plan steps M10-M16 отражены в `tasks.md`, follow-ups вынесены в Backlog.
-  - Актуализация 2026-03-24: в RFC зафиксированы **`diagonal: string[]`** + `normalizeDiagonals` (legacy string), аккордеоны диагонали/рейтинга, мультивыбор диагонали чекбоксами, `SmoothToggleSwitch` для обмена; индекс: `memory-bank/rfc.md` → `category-filters-search-provider`.
-  - `/sync_rfc` (2026-03-23): полный **индекс RFC** (15 записей: sorting modal, modal system/batch, payment modal, universal search, github automation и др.); в **category-filters RFC** добавлены абзацы про **глобальные Molecules/Organisms** фильтров и **Cosmos** (`cosmos.imports`, fixture-тесты).
+## Next
+
+- **Активная задача:** `users-service-profile-stack-2026-03-26` — микротаски **M0.1–M6.2** в `memory-bank/tasks.md`; RFC + § Sync patch; **ADR** `memory-bank/decisions/adr-20260326-users-service-profile-stack.md`.
+- **Следующий шаг:** **`/build`** по фазам M0→M6.
+- Технический долг: `AppNavigator.tsx` → `SettingsStack`: `Stack.Screen` внутри `ProfileStack.Navigator` — исправление в RFC execution plan.
+
+- Start a new task with `/van` (or pick from `memory-bank/tasks.md` → Backlog).
 
 - Инициализирован VAN для унификации модальных окон в `satib/components/Modal`.
 - Зафиксирована задача в `memory-bank/tasks.md` с microtasks M1-M9:

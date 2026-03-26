@@ -1,11 +1,105 @@
 # Tasks & Backlog
 
 **Status**: 🟡 In Progress  
-**Updated**: 2026-03-24 (`/debrief`: `activeContext.md`, `decisionLog.md`, `progress.md` — снимок волны тестов + готовность к `/van` / Backlog)
+**Updated**: 2026-03-26 (`/sync_rfc`: users-service-profile-stack → `tasks.md` microtasks + ADR)
+
+### Crystal Phase E — full hex elimination (inventory)
+
+- **Инвентаризация:** поиск `#[0-9A-Fa-f]{3,8}` в `satib/**/*.{ts,tsx}` → десятки файлов (фильтры, маркетинг, платежи, fixtures, map picker и т.д.); сгруппировано по волнам **E1–E9** в RFC `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md` §Phase E.
+- **Сделано в коде (сессия):** расширение `satib/theme/restyleTheme.ts` (`modalTextField*`, `wallet*`, `chat*`, `chatDialog*`, `chatsHub*`, `chatSupport*`, `legalFooter*`, `tabCtaGlyph`); миграции: `StatusModal`, `ReviewActionsModal`, `FallbackIcon`, `ModalTextField`, `ListingActionsModal` + `destructive` / `useAdvertisementActions`, wallet organisms, `MyWallet`, `ChatListItem`, `ChatDialog`/`Chats`/`ChatSupportCard`, `LegalFooter`, `ExternalLink` social, `AppBottomTabs.styles` (именованные `black`/`white` для shadow), `constants/Colors.ts` как shim от темы; тесты: `renderWithRestyle` / правки моков `AppHeader`, `useAdvertisementActions` (7× `useModalVisible`), `SortingModal.integration`.
+- **Сессия 2026-03-24 (`/build` E5+):** `restyleTheme` — `settingsPhoneAccentBar`, семантика модалки выбора источника аватара, SVG overlay через `buildAvatarUploadOverlaySvg`; `RequisitesSettings` на `useTheme` (без `useColorScheme` в connected); `AvatarUpload.view` + overlay; `SettingsFormTextField` / `SettingsFormSelectRow` — дефолты из темы; удалён неиспользуемый `AvatarUpload.colors.ts`; тесты с `AppRestyleProvider`.
+- **Сессия 2026-03-24 (`/build` E6):** `CategoryFiltersMapPicker` — миграция `*.styles.ts` на `useTheme`/токены `mapPicker*`; hex/rgba в `satib/screens/CategoryFiltersMapPicker` сведены к 0; fixture-тесты `CategoryFiltersMapPicker` и `CategoryFilters` зелёные.
+- **Сессия 2026-03-24 (`/build` E7 complete):** `Marketing*Block.tsx` + `Marketing*.assets.ts` (About/Contacts/Download/Map/MapCaption/Requisites/Values) мигрированы; hex/rgba в `Marketing`, `HomeOfferCard`, `HomeSubcategoryCard`, `LegalFooter` сведены к 0; маркетинг-тесты зелёные.
+- **Сессия 2026-03-24 (`/build` E9):** очищены `*.test.tsx` / `*.fixture.tsx` / `*.integration.fixture.tsx` от `hex`/`rgba`; затронуты `AvatarUpload`, `SettingsAction*`, `ImageCornerBadge.fixture`, `ActivePromotionsModal.fixture`, `ScrollPaginatedFlatList.fixture`, `RoundedThumbnail.fixture`, `Favorites.integration.fixture`, `IllustratedEmptyState.fixture`.
+- **Сессия 2026-03-25 (`/build` residual pass):** очищены `Payments` + `Favorites/components` (`Payments.connected/screen/PaymentHistoryCard`, `FavoritesTabs/FavoriteCard/FavoritesEmptyState/SavedSearchCard`) от `hex/rgba`; таргетные Favorite tests + lints зелёные.
+- **Остаток:** точечные хвосты **E4 / post-E9 residual** в legacy `*.tsx` (home/payments/favorites/reviews/settings/filter blocks). Контроль: `rg '@shopify/polaris-tokens'` только `restyleTheme.ts`; `rg '#[0-9A-Fa-f]{3,8}|rgba\\(' satib --glob '*.tsx'` — в работе до 0 по app-layer.
 
 ---
 
 ## Active Tasks (This Sprint)
+
+- [ ] **Mobile: Profile stack ↔ users-service (OpenAPI)** [task_id: `users-service-profile-stack-2026-03-26`; discovered-by: van 2026-03-26]
+  - **Goal:** согласовать экраны ветки профиля (`satib/navigation/AppNavigator.tsx` → `SettingsStack` / `ProfileStack.Navigator`) с контрактом **users-service**: `GET/PUT /serverApi/users/me`, `GET/PUT /serverApi/users/me/settings`, `GET/POST /serverApi/users/requisites`, `GET /serverApi/users/me/balance`, и др. по мере необходимости для текущих UI-flow.
+  - **RFC:** `memory-bank/rfc/rfc-users-service-profile-stack-2026-03-26.md` — § Business Requirements + **продуктовые решения 2026-03-26** (весь стек ветки профиля; баланс/бонусы только из `GET /me/balance`).
+  - **Swagger (canonical):** `https://dev.satib.uz/serverApi/users/docs/swagger.json` (UI-витрина: `https://dev.satib.uz/serverApi/docs/?urls.primaryName=users-service`)
+  - **Tech note (навигация):** внутри `ProfileStack.Navigator` часть маршрутов объявлена как `Stack.Screen`, а не `ProfileStack.Screen` — вероятная ошибка композиции React Navigation; унификация — в scope задачи или отдельный Level‑1 fix после решения по RFC.
+  - **Связь с backlog:** уведомления настроек остаются на **notification-service** (`NotificationsSettings — GET/PATCH /notification/settings`); users-service даёт профиль/реквизиты/настройки пользователя — явно развести домены в RFC.
+  - **Step1 + stakeholder** [discovered-by: step1_business, user 2026-03-26]:
+    - **Scope:** интегрировать **весь текущий стек** экранов ветки профиля в `AppNavigator` (не усечённый MVP).
+    - **Баланс/бонусы:** **единственный источник — `GET /serverApi/users/me/balance`**; `WalletContext` и экраны с суммами привести к этому контракту (детали маппинга — `/step3_data`).
+    - **Разделение доменов:** notification channels — notification-service; пересечение с `UpdateSettingsDto` — `/step3_data`.
+  - **Step2 scan** [discovered-by: step2_scan, 2026-03-26] — детали в RFC § Scope & Impact:
+    - Новый API-слой `satib/api/users/*` по образцу `api/notification`; пути axios: **`/users/...`**, не дублировать `/serverApi` (baseURL уже содержит префикс).
+    - **WalletContext** сейчас полностью локальный — конфликт с продуктовым решением; затронуть `Profile`, `MyWallet`, `PaymentMethodModal`, `useAdvertisementActions`.
+    - **Навигация:** заменить ошибочные `Stack.Screen` на `ProfileStack.Screen` в `AppNavigator` `SettingsStack`.
+    - **Swagger gaps:** пустые `UpdateUserDto` / `UpdateSettingsDto` / `DeleteByPhoneDto`; пустое тело ответа `GET /me/balance` в документе — нужны реальные контракты или пробный вызов.
+    - **Реквизиты:** маппинг UI `egghul` → API `ogrn`; 403 «Only business users» — edge-case.
+  - **Step3 data** [discovered-by: step3_data, 2026-03-26] — RFC § **Data Contracts & Types**:
+    - React Query keys: `['users','me']`, `['users','me','balance', params]`, `['users','requisites']`; инвалидация после мутаций и после top-up return.
+    - **Черновик типов:** `UpdateUserPayload`, `UserMeBalanceResponseDto` (с пометкой верификации по live JSON), `mapBalanceDtoToWalletDisplay` — после ответа API.
+    - **WalletContext:** отображаемые балансы только с сервера; локально — суммы top-up / выбор метода / estimated bonus; после оплат — invalidate, не накапливать «фейковый» баланс.
+    - **Уведомления:** три флага из `GET /me` vs гранулярный список vs notification-service — явный продуктовый/backend выбор.
+    - **Delete account:** приоритет `DELETE /users/{id}` с `id` из `GET /me`.
+  - **Step4 edge** [discovered-by: step4_edge, 2026-03-26] — RFC § **Edge Cases & Acceptance Criteria**:
+    - Сеть: offline/timeout, 401/403/404/422/5xx с безопасным UI и redacted логами.
+    - Гонки: двойной save, unmount во время мутации, порядок invalidate после PUT.
+    - Баланс: независимые query me/balance; ошибка только balance не блокирует профиль; по умолчанию без optimistic баланса; top-up return → invalidate.
+    - Delete: guard без `id`; успех → signOut + сброс RQ.
+    - Тест-план: unit мапперы + RNTL connected + опционально Maestro.
+  - **RFC финализирован** (`/generate_rfc` 2026-03-26): `memory-bank/rfc/rfc-users-service-profile-stack-2026-03-26.md` — § **Execution Plan (Microtasks)** M0.1–M6.2, § **Architecture Decisions**, § **Definition of Done**.
+  - **Синхронизация** (`/sync_rfc` 2026-03-26): индекс `memory-bank/rfc.md`, **ADR** `memory-bank/decisions/adr-20260326-users-service-profile-stack.md`, `decisionLog.md` / `progress.md` / `activeContext.md`; RFC § **Sync patch**.
+  - ### Microtasks (synced from RFC Execution Plan)
+  - Phase 0 — навигация и контракт
+  - [ ] **M0.1** Исправить `AppNavigator` `SettingsStack`: все экраны — `ProfileStack.Screen` (scope: mobile, DoD: нет `Stack.Screen` внутри `ProfileStack.Navigator`)
+  - [ ] **M0.2** Верифицировать живым вызовом тело `GET /users/me/balance` и при необходимости `UpdateUserDto` (scope: mobile | shared, DoD: `users.types.ts` совпадает с API)
+  - Phase 1 — API users-service
+  - [ ] **M1.1** `satib/api/users/users.types.ts` (scope: mobile, depends: M0.2)
+  - [ ] **M1.2** `satib/api/users/usersApi.ts` — getMe, updateMe, getMyBalance, getRequisites, upsertRequisites, delete (scope: mobile, depends: M1.1)
+  - [ ] **M1.3** `satib/api/users/index.ts` (scope: mobile, depends: M1.2)
+  - Phase 2 — React Query + мапперы
+  - [ ] **M2.1** `mapBalanceDtoToWalletDisplay` + unit-тесты (scope: mobile, depends: M1.1)
+  - [ ] **M2.2** маппинг реквизитов UI ↔ DTO + unit-тесты (scope: mobile, depends: M1.1)
+  - [ ] **M2.3** hooks/queries/mutations users (scope: mobile, depends: M1.2, M2.1)
+  - Phase 3 — WalletContext
+  - [ ] **M3.1** `WalletProvider`: балансы из `useUserMeBalanceQuery` / sync с RQ (scope: mobile, depends: M2.3)
+  - [ ] **M3.2** Убрать локальный «источник истины» в applyTopUp/Promotion; invalidate balance (scope: mobile, depends: M3.1)
+  - [ ] **M3.3** Invalidate balance в success path `useExternalBrowserFlow` / MyWallet (scope: mobile, depends: M3.1)
+  - Phase 4 — Connected экраны
+  - [ ] **M4.1** `Profile.connected` — данные из me + balance (scope: mobile, depends: M2.3)
+  - [ ] **M4.2** `EditContacts.connected` — prefill + updateMe + guard (scope: mobile, depends: M2.3)
+  - [ ] **M4.3** `EditEmail.connected` — prefill + updateMe (scope: mobile, depends: M2.3)
+  - [ ] **M4.4** `RequisitesSettings.connected` — GET/POST requisites (scope: mobile, depends: M2.2, M2.3)
+  - [ ] **M4.5** Delete account + Settings — DELETE + signOut (scope: mobile, depends: M2.3)
+  - [ ] **M4.6** `NotificationsSettings` — explicit scope без ложного PUT (scope: mobile)
+  - Phase 5 — регрессия баланса
+  - [ ] **M5.1** `useAdvertisementActions` — баланс с сервера/RQ (scope: mobile, depends: M3.1)
+  - [ ] **M5.2** `PaymentMethodModal.connected` — суммы с сервера (scope: mobile, depends: M3.1)
+  - Phase 6 — качество
+  - [ ] **M6.1** Тесты: Profile, Settings, Edit*, Requisites, DeleteAccount, MyWallet (scope: tests, depends: M4*, M5*)
+  - [ ] **M6.2** ReadLints / type-check по scope (scope: mobile, depends: M6.1)
+  - **Next:** `/build` по фазам M0→M6.
+
+- [x] **Mobile: Notifications — интеграция notification-service (feed + ACK + unread-count)** [task_id: `notifications-backend-integration-2026-03-25`; discovered-by: van 2026-03-25] — подключить бэкенд-ленту уведомлений на `satib/screens/Notifications`, добавить ACK (read+dismiss), read-all, и актуальный unread-count для badge “колокольчика”; `actionUrl` в MVP открывает модалку (без deep-link).
+  - Swagger: `https://dev.satib.uz/serverApi/notification/docs/swagger.json`
+  - RFC: `memory-bank/rfc/rfc-notifications-backend-integration-2026-03-25.md`
+  - Archive: `memory-bank/archive/2026-03-25T2130-notifications-backend-integration/`
+  - ### Microtasks (synced from RFC Execution Plan)
+  - Phase 1 — API слой (notification-service)
+  - [x] M1. Создать DTO типы `api/notification/notification.types.ts` (scope: mobile, depends on: none, DoD: типы отражают feed/unread-count/mutations и query params без `any`)
+  - [x] M2. Реализовать `api/notification/notificationApi.ts` на `createAuthenticatedAxiosClient` (scope: mobile, depends on: M1, DoD: функции `getFeed/getUnreadCount/markRead/dismiss/readAll` существуют и компилируются)
+  - [x] M3. Добавить `useNotificationFeedQuery` как `useInfiniteQuery` (scope: mobile, depends on: M2, DoD: пагинация по `nextCursor`, queryKey стабилен)
+  - [x] M4. Добавить `useNotificationUnreadCountQuery` (scope: mobile, depends on: M2, DoD: queryKey `['notification','unreadCount']`, корректный fetch)
+  - [x] M5. Добавить мутации read/dismiss/read-all + cache update/invalidate (scope: mobile, depends on: M3,M4, DoD: после мутаций feed/unread-count обновляются, используется `unreadCount` из ответа)
+  - Phase 2 — VM mapping + экран Notifications
+  - [x] M6. Вынести pure VM-маппинг DTO→sections (`notificationFeedVm.ts`) + формат времени (scope: mobile, depends on: M1, DoD: helper не зависит от React, покрываемый unit-тестами)
+  - [x] M7. Обновить `satib/screens/Notifications` types/connected: загрузка feed, handlers read/dismiss/read-all, подписка на `notifications:invalidate` (scope: mobile, depends on: M3,M5,M6, DoD: мок удалён, экран работает на данных query; invalidate вызывает refetch)
+  - [x] M8. Обновить view (`Notifications.screen.tsx`) под load-more/empty/error + UI “Прочитать всё” + модалку “прочитать/посмотреть” (scope: mobile, depends on: M7, DoD: UX MVP соответствует RFC, без deep-link по actionUrl)
+  - [x] M9. Доработать `NotificationFeedItem` под новые поля/действия (scope: mobile, depends on: M8, DoD: read/unread/dismiss отображаются корректно, testID стабильны)
+  - Phase 3 — badge unread в хедерах
+  - [x] M10. Подключить unread-count к bell badge (минимум `Home.connected.tsx`) + invalidate от push (scope: mobile, depends on: M4,M5, DoD: dot/none отражает count>0; при invalidate обновляется)
+  - Phase 4 — тесты
+  - [x] M11. Unit-тесты на VM-маппинг (`notificationFeedVm.test.ts`) (scope: tests, depends on: M6, DoD: кейсы unread/read, группировка, level mapping, формат времени)
+  - [x] M12. Расширить RNTL/integration тесты `Notifications.connected.test.tsx` под API wired сценарии (scope: tests, depends on: M7,M8, DoD: tests green, покрывают read/dismiss/read-all)
 
 - [x] **Mobile: «React Native Crystal» — Restyle + Polaris tokens** [discovered-by: product 2026-03-26, /microtasks] — `/build` 2026-03-26: foundation + smoke test; импорт `createTheme` как named export для Jest
   - ADR: `memory-bank/decisions/adr-20260326-restyle-polaris-default.md`
@@ -178,6 +272,40 @@
 
 ## Previous Tasks (Archived)
 
+- [x] CTA buttons cleanup: remove `ModalButton`/`PrimaryCtaButton` → unify on `CtaButton` (archived)
+  - Archive: `memory-bank/archive/2026-03-25T2300-cta-button-cleanup/`
+  - Reflection: `memory-bank/reflection/reflection-cta-button-cleanup-2026-03-25.md`
+
+- [x] Mobile: Notifications — backend integration (archived)
+  - Archive: `memory-bank/archive/2026-03-25T2130-notifications-backend-integration/`
+  - Reflection: `memory-bank/reflection/reflection-notifications-backend-integration-2026-03-25.md`
+  - ADR: `memory-bank/decisions/adr-20260325-notifications-backend-integration.md`
+  - R&D: `memory-bank/creative/rnd-notifications-backend-integration.md`
+
+- [x] Mobile: UI Kit — CTA buttons (catalog-driven `CtaButton`) (archived)
+  - Archive: `memory-bank/archive/2026-03-26T2000-cta-button-ui-kit/`
+  - Reflection: `memory-bank/reflection/reflection-cta-button-ui-kit-2026-03-26.md`
+  - ADR: `memory-bank/decisions/adr-20260325-cta-button-ui-kit.md`
+  - R&D: `memory-bank/creative/rnd-cta-button-ui-kit.md`
+
+- [x] Mobile: CTA buttons — replace-only migration to `CtaButton` (Approach B) (archived)
+  - Archive: `memory-bank/archive/2026-03-26T2100-cta-button-replacements/`
+  - RFC: `memory-bank/rfc/rfc-cta-button-replacements-2026-03-26.md`
+  - Reflection: `memory-bank/reflection/reflection-cta-button-replacements-2026-03-26.md`
+  - ADR: `memory-bank/decisions/adr-20260326-cta-button-replacements-approach-b.md`
+  - R&D: `memory-bank/creative/rnd-cta-button-replacements-approach-b.md`
+
+- [x] Auth: cookie transport (httpOnly session) + Jest stabilization (archived)
+  - Archive: `memory-bank/archive/2026-03-25T1900-auth-cookie-transport/`
+  - Reflection: `memory-bank/reflection/reflection-auth-cookie-transport-2026-03-25.md`
+  - ADR: `memory-bank/decisions/adr-20260325-auth-cookie-transport.md`
+  - R&D: `memory-bank/creative/rnd-auth-cookie-transport-rn.md`
+
+- [x] Tests/Cosmos: UI kit fixtures baseline + Jest hardening (checkpoint)
+  - Reflection: `memory-bank/reflection/reflection-cosmos-fixtures-and-test-hardening-2026-03-26.md`
+  - ADR: `memory-bank/decisions/adr-20260326-cosmos-fixtures-and-test-hardening.md`
+  - R&D: `memory-bank/creative/rnd-cosmos-fixtures-and-test-hardening.md`
+
 - [x] SearchableListModal follow-up: keyboard viewport + multi-select regrouping (checkpoint archived)
   - Archive: `memory-bank/archive/2026-03-24T2253-searchable-list-modal-followup/`
   - Reflection: `memory-bank/reflection/reflection-searchable-list-modal-followup-2026-03-24.md`
@@ -280,8 +408,6 @@
     - `satib/components/Organisms/Marketing/MarketingContactsBlock/MarketingContactsBlock.test.tsx`
     - `satib/components/Organisms/LegalFooter/LegalFooter.fixture.tsx`
     - `satib/components/Organisms/LegalFooter/LegalFooter.test.tsx`
-    - `satib/components/Molecules/PrimaryCtaButton/PrimaryCtaButton.fixture.tsx`
-    - `satib/components/Molecules/PrimaryCtaButton/PrimaryCtaButton.test.tsx`
     - `satib/screens/NotFound/components/NotFoundContent.test.tsx`
     - `satib/screens/HowToOrder/components/HowToOrderContent.test.tsx`
     - `satib/screens/Home/Home.screen.test.tsx`
@@ -293,6 +419,7 @@
 
   - [x] Доведение composition-слоя Home: локальные `Home*Block`/карточки вынесены в global `components/Organisms/*` и `components/Molecules/*`
   - [x] Cleanup: `HomeOfferCardFeatured` без inline styles (перенос в `StyleSheet.create`), без изменений разметки
+  - [x] Mock: обновлены картинки в `HomeSectionListMockBuilder` (аккордеон “Популярные предложения”) с локальными ассетами
 
 - [x] Favorites: интеграция состояний `Избранное` / `Сохраненные поиски` + empty-state
   - RFC: `memory-bank/rfc/rfc-favorites-saved-searches.md`
@@ -347,6 +474,20 @@
 
 - [x] Auth/Security: реализовать управление access/refresh токенами (TokenManager) [discovered-by: van]
   - RFC: `memory-bank/rfc/rfc-token-management.md`
+  - [x] Addendum: поддержка **cookie transport** (httpOnly session) для auth runtime + logout из модалки профиля (scope: mobile, priority: high) [discovered-by: user]
+    - Done in:
+      - `satib/core/auth/CookieSessionManager.ts`
+      - `satib/api/config.ts` (`EXPO_PUBLIC_AUTH_TRANSPORT`)
+      - `satib/api/auth/authApi.ts` (persist `Set-Cookie`, cookie refresh/logout)
+      - `satib/api/http/axiosClient.ts` (401→refresh→retry once, cookie-mode)
+      - `satib/screens/Profile/Profile.connected.tsx` (logout из модалки: UI signOut + background server logout)
+    - Tests:
+      - `cd satib && pnpm test --runInBand` ✅ (после стабилизации `jest.setup.ts`)
+    - Docs:
+      - RFC addendum: `memory-bank/rfc/rfc-token-management.md` (cookie transport + API/testing playbook)
+      - Reflection: `memory-bank/reflection/reflection-auth-cookie-transport-2026-03-25.md`
+      - ADR: `memory-bank/decisions/adr-20260325-auth-cookie-transport.md`
+      - R&D: `memory-bank/creative/rnd-auth-cookie-transport-rn.md`
   - [x] M1. `expo-secure-store`: адаптер `SecureStorageAdapter` + storage keys (depends on none)
     - Done in: `satib/core/storage/SecureStorageAdapter.ts`
   - [x] M2. `TokenManager` (singleton): in-memory cache + single-flight refresh + idempotent clear/unauthorized (depends on M1)
@@ -402,6 +543,18 @@
 ---
 
 ## Backlog (Future Sprints)
+
+- [ ] **Mobile: NotificationsSettings — подключить `GET/PATCH /notification/settings`** (email/sms/inApp) (scope: mobile, priority: high) [discovered-by: archive]
+- [ ] **Mobile: Notifications — deep-link навигация по `ui.actionUrl`** (router-mapping + guard/fallback) (scope: mobile, priority: medium) [discovered-by: archive]
+- [ ] **UI Kit (CTA buttons):** добавить отдельную “catalog page” в Cosmos (группировка по `variant/size/state`) как дизайн-regression стенд (scope: tests | docs, priority: low) [discovered-by: archive]
+- [ ] **UI Kit (CTA buttons):** нормализовать API `variant` через модель `intent + appearance` (derived variant), если начнёт разрастаться список вариантов (scope: mobile, priority: low) [discovered-by: archive]
+- [ ] **UI Kit (CTA buttons):** допокрыть оставшиеся кнопки из полного `Untitled-1` (после строки 377) и сверить с актуальной Figma при доступном лимите (scope: mobile, priority: low) [discovered-by: archive]
+
+- [ ] **Mobile (auth):** единый signOut при провале refresh в `cookie`-режиме (аналог `auth:unauthorized` в bearer) (scope: mobile, priority: high) [discovered-by: archive]
+
+- [ ] **Mobile (auth):** OTP autofill из push payload (`code`) + deep-link в экран подтверждения (scope: mobile, priority: medium) [discovered-by: user]
+  - Goal: при получении push в foreground/background извлекать `payload.code` (контракт может меняться) и автозаполнять OTP на экране `SignInSmsConfirm`; поддержать кейс “тап по пушу → открыть confirm с предзаполнением”.
+  - Notes: не логировать код; не сохранять на диск; предусмотреть fallback-парсер из текста, если поле `code` исчезнет.
 
 - [ ] **Mobile + docs:** задокументировать и настроить **Google Maps API keys** (Android/iOS / EAS secrets) для fallback-ветки `react-native-maps`, когда `EXPO_PUBLIC_YANDEX_MAPKIT_API_KEY` не задан (scope: mobile | docs, priority: medium) [discovered-by: reflect]
 - [ ] **Product/analytics (optional):** добавить в `pickedMap` или в telemetry явный признак `mapEngine: 'yandex' | 'google'` при сохранении точки с map picker (scope: mobile, priority: low) [discovered-by: reflect]
