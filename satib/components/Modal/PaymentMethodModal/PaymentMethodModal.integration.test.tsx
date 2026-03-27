@@ -52,7 +52,7 @@ jest.mock('@/components/Molecules/SmoothToggleSwitch', () => {
 });
 
 describe('PaymentMethodModalConnected integration', () => {
-  it('calls onSubmit with selected method and toggled bonus', () => {
+  it('submits with wallet and toggled bonus (external methods disabled)', () => {
     const onClose = jest.fn();
     const onSubmit = jest.fn();
     const onMethodChange = jest.fn();
@@ -77,10 +77,10 @@ describe('PaymentMethodModalConnected integration', () => {
     fireEvent.press(getByTestId('payment-method-bonus-toggle'));
     fireEvent.press(getByTestId('payment-method-submit-button'));
 
-    expect(onMethodChange).toHaveBeenCalledWith('click');
+    expect(onMethodChange).not.toHaveBeenCalled();
     expect(onBonusChange).toHaveBeenCalledWith(false);
     expect(onSubmit).toHaveBeenCalledWith({
-      methodId: 'click',
+      methodId: 'wallet',
       bonusEnabled: false,
       payAmount: 5820,
     });
@@ -111,6 +111,35 @@ describe('PaymentMethodModalConnected integration', () => {
 
     fireEvent.press(getByTestId('payment-method-close-button'));
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('returns null method when wallet is insufficient (all externals disabled)', () => {
+    const onClose = jest.fn();
+    const onSubmit = jest.fn();
+
+    const { getByTestId } = render(
+      <LinguiProvider>
+        <PaymentMethodModalConnected
+          visible
+          onClose={onClose}
+          walletAmount={100}
+          bonusAmount={0}
+          payAmount={5820}
+          onSubmit={onSubmit}
+        />
+      </LinguiProvider>,
+    );
+
+    // Pressable is disabled, so selection should not change to wallet.
+    fireEvent.press(getByTestId('payment-method-option-wallet'));
+    fireEvent.press(getByTestId('payment-method-submit-button'));
+
+    expect(onSubmit).toHaveBeenCalledWith(
+      expect.objectContaining({
+        methodId: null,
+        payAmount: 5820,
+      }),
+    );
   });
 });
 

@@ -61,8 +61,13 @@ export function sortAdvertisements(
       });
     case 'with-photo':
       return copy.sort((a, b) => {
-        const left = a.hasPhoto ? 1 : 0;
-        const right = b.hasPhoto ? 1 : 0;
+        // Backend отдает `photos[]`, но UI-модель может заполняться не полностью:
+        // приоритет: `hasPhoto`, затем `thumbnailUrl`, затем `photoUrls.length`.
+        const aHasPhoto = Boolean(a.hasPhoto ?? a.thumbnailUrl ?? a.photoUrls?.length);
+        const bHasPhoto = Boolean(b.hasPhoto ?? b.thumbnailUrl ?? b.photoUrls?.length);
+
+        const left = aHasPhoto ? 1 : 0;
+        const right = bHasPhoto ? 1 : 0;
         if (right === left) return byIdAsc(a, b);
         return right - left;
       });

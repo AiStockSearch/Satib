@@ -49,6 +49,11 @@ function createListItemStyles(colors: AppRestyleTheme['colors']) {
     card: {
       borderRadius: 12,
       paddingBottom: vs(15),
+      backgroundColor: colors.advertisementCardSurface,
+      borderBottomWidth: 1,
+      borderColor: colors.figmaBgTertiary,
+      marginTop: vs(4),
+      marginBottom: vs(6),
     },
     row: { flexDirection: 'row', gap: s(10) },
     meta: { flex: 1, paddingRight: s(5), justifyContent: 'space-between' },
@@ -119,12 +124,22 @@ export const AdvertisementScreenListItem = memo(function AdvertisementScreenList
         deleteTestID={`advertisement-delete-${item.id}`}
       />
     ),
+    archive: <View />,
+    unpublished: <View />,
     default: <View />,
-  };
+  } as const;
+
+  const thumbnailSource =
+    item.thumbnailUrl && typeof item.thumbnailUrl === 'string'
+      ? ({ uri: item.thumbnailUrl } as const)
+      : IMAGE;
 
   const statusCornerByStatus: Record<string, ReactNode | null> = {
-    moderation: <ImageCornerBadge label='На модерации' color={colors.advertisementThumbCornerModeration} />,
-    active: <ImageCornerBadge label='Активный' color={colors.advertisementThumbBadgeActive} />,
+    moderation: <ImageCornerBadge label='На модерации' color={colors.figmaBasePrimary} />,
+    active: <ImageCornerBadge label='Активный' color={colors.figmaSystemSuccess} />,
+    unpublished: <ImageCornerBadge label='Неопубликованный' color={colors.promotionStatusMuted} />,
+    archive: <ImageCornerBadge label='Архивный' color={colors.figmaSystemDangerPressedBg} />,
+
   };
 
   const itemStatusHint: Record<string, ReactNode | null> = {
@@ -133,12 +148,14 @@ export const AdvertisementScreenListItem = memo(function AdvertisementScreenList
         <View style={styles.statusHintRow}>
           <SvgXml xml={svgs[0]} width={18} height={18} />
           <Typography numberOfLines={2} weight='medium' family='inter' style={styles.statusHint}>
-            Проверяется модератором
+            {item.statusText}
           </Typography>
         </View>
-        <Typography numberOfLines={2} weight='light' family='inter' style={styles.statusHint}>
-          Обычно это занимает до 24 часов
-        </Typography>
+        {item.statusHint ? (
+          <Typography numberOfLines={2} weight='light' family='inter' style={styles.statusHint}>
+            {item.statusHint}
+          </Typography>
+        ) : null}
       </View>
     ),
     active: (
@@ -146,7 +163,7 @@ export const AdvertisementScreenListItem = memo(function AdvertisementScreenList
         <View style={styles.statusHintRow}>
           <SvgXml xml={svgs[1]} width={18} height={18} />
           <Typography numberOfLines={2} weight='medium' family='inter' style={styles.statusHint}>
-            Активно еще 13 дней
+            {item.statusText}
           </Typography>
         </View>
       </View>
@@ -157,10 +174,15 @@ export const AdvertisementScreenListItem = memo(function AdvertisementScreenList
     navigation.navigate('Details', { itemId: item.id });
   };
 
+  const actionsNode =
+    // `AdvertisementStatus` шире чем ключи в `ComponentGenerative`, поэтому приводим к ключу безопасно.
+    (ComponentGenerative as Record<string, ReactNode | undefined>)[item?.status ?? 'default'] ??
+    ComponentGenerative.default;
+
   return (
     <View style={styles.card} testID={`advertisement-card-${item.id}`}>
       <View style={styles.row}>
-        <RoundedThumbnail source={IMAGE} width={s(98)} height={s(98)} borderRadius={10}>
+        <RoundedThumbnail source={thumbnailSource} width={s(98)} height={s(98)} borderRadius={10}>
           {item.status ? statusCornerByStatus[item.status] ?? null : null}
         </RoundedThumbnail>
 
@@ -186,7 +208,7 @@ export const AdvertisementScreenListItem = memo(function AdvertisementScreenList
         </View>
       </View>
       {item.status ? itemStatusHint[item.status] ?? null : null}
-      {ComponentGenerative[item?.status || 'default']}
+      {actionsNode}
     </View>
   );
 });

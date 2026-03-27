@@ -1,5 +1,5 @@
 import React, { memo, useMemo } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Keyboard, Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { SymbolView } from 'expo-symbols';
 
@@ -18,6 +18,7 @@ function createAdvertisementScreenFilterBarStyles(colors: AppRestyleTheme['color
       borderColor: colors.advertisementFilterHairlineBorder,
       borderRadius: s(12),
       position: 'relative',
+      minWidth: 0,
     },
     row: {
       flexDirection: 'row',
@@ -25,14 +26,39 @@ function createAdvertisementScreenFilterBarStyles(colors: AppRestyleTheme['color
       paddingHorizontal: s(16),
       marginTop: vs(8),
       marginBottom: vs(10),
-    },
+    },    
     searchBtn: {
       width: s(42),
       height: s(42),
-      borderRadius: 10,
-      backgroundColor: colors.advertisementFilterSurface,
       alignItems: 'center',
       justifyContent: 'center',
+      backgroundColor: colors.advertisementFilterSurface,
+      borderColor: colors.advertisementFilterHairlineBorder,
+      borderWidth: 1,
+      borderRadius: s(12),
+    },
+    
+    searchButton: {
+      flex: 1,
+      borderWidth: 1,
+      borderRadius: s(12),
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: colors.advertisementFilterSurface,
+      borderColor: colors.advertisementFilterHairlineBorder,
+      minHeight: vs(48),
+    },
+    searchHint: {
+      position: 'absolute',
+      bottom: vs(4),
+      left: 0,
+      right: 0,
+      alignItems: 'center',
+    },
+    searchHintText: {
+      fontSize: 10,
+      color: colors.advertisementHeaderIconSecondary,
+      maxWidth: s(46),
     },
   });
 }
@@ -43,11 +69,11 @@ export const AdvertisementScreenFilterBar = memo(function AdvertisementScreenFil
   sortOptions,
   selectedSortId,
   onSelectSorting,
-  onPressSearch,
+  onPressOpenTitleSearch,
 }: AdvertisementScreenFilterBarProps) {
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(() => createAdvertisementScreenFilterBarStyles(theme.colors), [theme.colors]);
-  const searchIconColor = theme.colors.advertisementHeaderIconSecondary;
+  const iconMuted = theme.colors.advertisementHeaderIconSecondary;
 
   return (
     <View style={styles.row}>
@@ -62,8 +88,11 @@ export const AdvertisementScreenFilterBar = memo(function AdvertisementScreenFil
         />
       </View>
 
-      <Pressable style={styles.searchBtn} onPress={onPressSearch} testID='advertisement-search'>
-        <SymbolView name='magnifyingglass' size={18} tintColor={searchIconColor} />
+      <Pressable style={styles.searchBtn} onPress={()=>{
+        Keyboard.dismiss();
+        onPressOpenTitleSearch();
+      }} testID='advertisement-search'>
+        <SymbolView name='magnifyingglass' size={18} tintColor={iconMuted} />
       </Pressable>
     </View>
   );

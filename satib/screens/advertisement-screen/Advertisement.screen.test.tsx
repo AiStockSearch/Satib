@@ -17,6 +17,10 @@ jest.mock('expo-symbols', () => {
   };
 });
 
+jest.mock('@/screens/advertisement-screen/components/AdvertisementTitleSearchModal', () => ({
+  AdvertisementTitleSearchModal: () => null,
+}));
+
 jest.mock('@/wrapper/AppHeader', () => {
   const React = require('react');
   const { View, Pressable, Text } = require('react-native');
@@ -157,10 +161,14 @@ function buildProps(overrides: Partial<AdvertisementViewProps> = {}): Advertisem
       { id: 'old', label: 'Старые' },
     ],
     selectedSortId: 'new',
+    titleSearchValue: '',
+    onTitleSearchChange: jest.fn(),
+    titleSearchModalVisible: false,
+    onOpenTitleSearchModal: jest.fn(),
+    onCloseTitleSearchModal: jest.fn(),
     items,
     onPressBack: jest.fn(),
     onSelectSorting: jest.fn(),
-    onPressSearch: jest.fn(),
     onPressAdvertise: jest.fn(),
     onPressEdit: jest.fn(),
     onPressDelete: jest.fn(),
@@ -182,13 +190,13 @@ describe('AdvertisementScreenView', () => {
     expect(getByText('Test ad')).toBeTruthy();
   });
 
-  it('invokes onSelectSorting and onPressSearch from filter bar', () => {
+  it('invokes onSelectSorting and onOpenTitleSearchModal from filter bar', () => {
     const onSelectSorting = jest.fn();
-    const onPressSearch = jest.fn();
+    const onOpenTitleSearchModal = jest.fn();
 
     const { getByTestId } = render(
       <LinguiProvider>
-        <AdvertisementScreenView {...buildProps({ onSelectSorting, onPressSearch })} />
+        <AdvertisementScreenView {...buildProps({ onSelectSorting, onOpenTitleSearchModal })} />
       </LinguiProvider>
     );
 
@@ -196,7 +204,7 @@ describe('AdvertisementScreenView', () => {
     fireEvent.press(getByTestId('advertisement-search'));
 
     expect(onSelectSorting).toHaveBeenCalledWith('old');
-    expect(onPressSearch).toHaveBeenCalledTimes(1);
+    expect(onOpenTitleSearchModal).toHaveBeenCalledTimes(1);
   });
 
   it('invokes onPressBack from header', () => {
@@ -212,27 +220,4 @@ describe('AdvertisementScreenView', () => {
     expect(onPressBack).toHaveBeenCalledTimes(1);
   });
 
-  it('wires search modal callbacks', () => {
-    const onCloseSearchModal = jest.fn();
-    const onSearchModalSelect = jest.fn();
-
-    const { getByTestId } = render(
-      <LinguiProvider>
-        <AdvertisementScreenView
-          {...buildProps({
-            searchModalVisible: true,
-            onCloseSearchModal,
-            onSearchModalSelect,
-            searchModalItems: [{ id: 'brand-1', label: 'Apple' }],
-          })}
-        />
-      </LinguiProvider>
-    );
-
-    expect(getByTestId('search-modal-mock')).toBeTruthy();
-    fireEvent.press(getByTestId('search-modal-mock-close'));
-    fireEvent.press(getByTestId('search-modal-mock-select-apple'));
-    expect(onCloseSearchModal).toHaveBeenCalledTimes(1);
-    expect(onSearchModalSelect).toHaveBeenCalledWith(['brand-1']);
-  });
 });

@@ -7,6 +7,10 @@ export type PromotionItem = {
   iconName?: string;
   iconColor: string;
   iconBg: string;
+  disabled?: boolean;
+  disabledOpacity?: number;
+  dangerOutline?: boolean;
+  disabledReason?: string;
 };
 
 export type ActivePromotionsModalScreenProps = {

@@ -55,9 +55,13 @@ export function ActivePromotionsModalScreen({
             {items.map((item) => (
               <Pressable
                 key={item.id}
-                style={styles.itemCard}
+                style={[
+                  styles.itemCard,
+                  item.dangerOutline ? styles.itemCardDanger : null,
+                  item.disabled ? [styles.itemCardDisabled, item.disabledOpacity ? { opacity: item.disabledOpacity } : null] : null,
+                ]}
                 onPress={() => onSelectItem?.(item.id)}
-                disabled={!onSelectItem}
+                disabled={!onSelectItem || item.disabled}
                 testID={`active-promotions-item-${item.id}`}
               >
                 <View style={[styles.itemIconWrap, { backgroundColor: item.iconBg }]}>
@@ -79,6 +83,11 @@ export function ActivePromotionsModalScreen({
                   >
                     {item.statusText}
                   </Typography>
+                  {item.disabledReason ? (
+                    <Typography variant='body' weight='light' style={styles.itemStatus}>
+                      {item.disabledReason}
+                    </Typography>
+                  ) : null}
                 </View>
               </Pressable>
             ))}

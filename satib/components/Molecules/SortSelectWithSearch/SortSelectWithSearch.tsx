@@ -1,5 +1,5 @@
 import React, { memo, useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { Keyboard, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import { SvgXml } from 'react-native-svg';
@@ -38,7 +38,10 @@ export const SortSelectWithSearch = memo(function SortSelectWithSearch({
   return (
     <View style={styles.container}>
       <Pressable
-        onPress={() => setExpanded((v) => !v)}
+        onPress={() => {
+          Keyboard.dismiss();
+          setExpanded((v) => !v);
+        }}
         style={styles.button}
         testID={testIDPrefix}
         accessibilityRole='button'
@@ -72,6 +75,7 @@ export const SortSelectWithSearch = memo(function SortSelectWithSearch({
                 <Pressable
                   key={option.id}
                   onPress={() => {
+                    Keyboard.dismiss();
                     onSelect(option.id);
                     setExpanded(false);
                     setQuery('');

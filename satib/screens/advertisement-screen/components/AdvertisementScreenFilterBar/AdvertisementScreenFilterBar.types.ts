@@ -6,5 +6,8 @@ export type AdvertisementScreenFilterBarProps = {
   sortOptions: SortSelectOption[];
   selectedSortId: string;
   onSelectSorting: (id: string) => void;
-  onPressSearch: () => void;
+  /** Текущий запрос (показываем кратко у иконки). */
+  titleSearchValue: string;
+  /** Открыть модалку поиска по названию. */
+  onPressOpenTitleSearch: () => void;
 };

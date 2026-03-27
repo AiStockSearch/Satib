@@ -94,6 +94,26 @@ describe('Advertisement.connected', () => {
     expect(capturedProps.items[0].id).toBe('ad-1');
   });
 
+  it('reset clears search, status and restores default sort label', () => {
+    mockCanGoBack.mockReturnValue(true);
+
+    renderConnected();
+
+    act(() => {
+      capturedProps.onTitleSearchChange('iphone');
+      capturedProps.onSelectSorting('old');
+    });
+    expect(capturedProps.filterDescription).toBe('Старые');
+    expect(capturedProps.titleSearchValue).toBe('iphone');
+
+    act(() => {
+      capturedProps.onSelectSorting('reset');
+    });
+
+    expect(capturedProps.filterDescription).toBe('Новые');
+    expect(capturedProps.titleSearchValue).toBe('');
+  });
+
   it('goBack when canGoBack=true', () => {
     mockCanGoBack.mockReturnValue(true);
 
@@ -113,76 +133,5 @@ describe('Advertisement.connected', () => {
     expect(mockNavigate).toHaveBeenCalledWith('Profile');
   });
 
-  it('opens remote search modal and tracks analytics', () => {
-    jest.useFakeTimers();
-    mockCanGoBack.mockReturnValue(true);
-
-    renderConnected();
-
-    act(() => {
-      capturedProps.onPressSearch();
-      jest.runAllTimers();
-    });
-
-    expect(capturedProps.searchModalVisible).toBe(true);
-    expect(trackSearchModalOpen).toHaveBeenCalledWith({
-      modalId: 'advertisement-brand-search',
-      mode: 'single',
-      source: 'remote',
-    });
-    expect(capturedProps.searchModalItems.length).toBeGreaterThan(0);
-    jest.useRealTimers();
-  });
-
-  it('latest-only guard ignores stale responses for search query', () => {
-    jest.useFakeTimers();
-    mockCanGoBack.mockReturnValue(true);
-
-    renderConnected();
-
-    act(() => {
-      capturedProps.onSearchModalQueryChange('ap');
-      capturedProps.onSearchModalQueryChange('xi');
-      jest.runAllTimers();
-    });
-
-    expect(capturedProps.searchModalQuery).toBe('xi');
-    expect(
-      capturedProps.searchModalItems.every((x: { label: string }) => String(x.label).toLowerCase().includes('xi'))
-    ).toBe(true);
-    expect(trackSearchModalQueryChange).toHaveBeenCalledWith({
-      modalId: 'advertisement-brand-search',
-      queryLength: 2,
-      source: 'remote',
-    });
-    jest.useRealTimers();
-  });
-
-  it('tracks select/load-more/close analytics for search modal', () => {
-    jest.useFakeTimers();
-    mockCanGoBack.mockReturnValue(true);
-
-    renderConnected();
-
-    act(() => {
-      capturedProps.onPressSearch();
-      jest.runAllTimers();
-      capturedProps.onSearchModalLoadMore();
-      capturedProps.onSearchModalSelect(['brand-1']);
-      capturedProps.onCloseSearchModal();
-    });
-
-    expect(trackSearchModalLoadMore).toHaveBeenCalled();
-    expect(trackSearchModalSelect).toHaveBeenCalledWith({
-      modalId: 'advertisement-brand-search',
-      itemId: 'brand-1',
-      mode: 'single',
-      selectedCount: 1,
-    });
-    expect(trackSearchModalClose).toHaveBeenCalledWith({
-      modalId: 'advertisement-brand-search',
-      reason: 'single_select',
-    });
-    jest.useRealTimers();
-  });
+  // Brand SearchableListModal удалена: поиск теперь по названию через text field в filter bar.
 });

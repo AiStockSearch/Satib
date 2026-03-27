@@ -4,8 +4,9 @@ import type { AdvertisementStatusStatItem, ListingActionItem, PromotionItem } fr
 import type { SortSelectOption } from '@/components/Molecules/SortSelectWithSearch';
 
 import type { ScrollPaginatedFlatListHandle } from '@/wrapper/ScrollPaginatedFlatList';
+import type { PaymentMethodModalProps } from '@/components/Modal/PaymentMethodModal/PaymentMethodModal.types';
 
-export type AdvertisementStatus = 'active' | 'moderation';
+export type AdvertisementStatus = 'active' | 'moderation' | 'archive' | 'unpublished';
 export type AdvertisementSortKey = 'new' | 'old' | 'positive' | 'negative' | 'with-photo';
 
 export type AdvertisementCountsModel = {
@@ -23,6 +24,15 @@ export type AdvertisementItemModel = {
   createdAt?: string;
   score?: number;
   hasPhoto?: boolean;
+  /** Raw backend paid status (for promotions modal mapping). */
+  paidStatusCodes?: string[];
+  /**
+   * Полный список ссылок на фото объявления (в порядке, заданном backend).
+   * Пока UI использует только превью (первое фото).
+   */
+  photoUrls?: string[];
+  /** Превью-ссылка для карточки (обычно это первый element из `photoUrls`). */
+  thumbnailUrl?: string;
   status: AdvertisementStatus;
   statusText: string;
   statusHint?: string;
@@ -37,11 +47,20 @@ export type AdvertisementViewProps = {
   filterDescription: string;
   sortOptions: SortSelectOption[];
   selectedSortId: string;
+  /** Поиск по названию объявления (server-side query param `search`). */
+  titleSearchValue?: string;
+  onTitleSearchChange?: (value: string) => void;
+  /** Модалка поиска по названию (открывается с иконки в filter bar). */
+  titleSearchModalVisible?: boolean;
+  onOpenTitleSearchModal?: () => void;
+  onCloseTitleSearchModal?: () => void;
   items: AdvertisementItemModel[];
+  isListLoading?: boolean;
+  listErrorText?: string | null;
+  onRetryList?: () => void;
 
   onPressBack: () => void;
   onSelectSorting: (id: string) => void;
-  onPressSearch: () => void;
   onPressAdvertise: (id: string) => void;
   onPressEdit: (id: string) => void;
   onPressDelete: (id: string) => void;
@@ -66,6 +85,7 @@ export type AdvertisementViewProps = {
   onCloseListingActionsModal?: () => void;
   onSelectListingAction?: (id: string) => void;
   listingActionItems?: ListingActionItem[];
+  listingActionsModalLoading?: boolean;
   deactivateModalVisible?: boolean;
   onConfirmDeactivate?: () => void;
   onCloseDeactivateModal?: () => void;
@@ -77,6 +97,7 @@ export type AdvertisementViewProps = {
   onClosePaymentMethodModal?: () => void;
   advertisePayAmount?: number;
   onPayAdvertise?: (payload: { methodId: string | null; bonusEnabled: boolean; payAmount: number }) => void;
+  paymentMethodModalGuard?: PaymentMethodModalProps['guard'];
   autoRenewSuccessModalVisible?: boolean;
   onCloseAutoRenewSuccessModal?: () => void;
   autoRenewSuccessTitle?: string;
@@ -84,6 +105,11 @@ export type AdvertisementViewProps = {
   autoRenewFailModalVisible?: boolean;
   onCloseAutoRenewFailModal?: () => void;
   onRetryAutoRenew?: () => void;
+
+  inDevelopmentModalVisible?: boolean;
+  inDevelopmentTitle?: string;
+  inDevelopmentDescription?: string;
+  onCloseInDevelopmentModal?: () => void;
 
   /** Пагинация: ref на ScrollPaginatedFlatList — `appendItems` после ответа API. */
   listRef?: RefObject<ScrollPaginatedFlatListHandle<AdvertisementItemModel> | null>;

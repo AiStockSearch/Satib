@@ -23,6 +23,13 @@ export function createActivePromotionsModalStyles(colors: AppRestyleTheme['color
       gap: s(12),
       marginVertical: vs(2),
     },
+    itemCardDanger: {
+      borderWidth: 1,
+      borderColor: '#D63232',
+    },
+    itemCardDisabled: {
+      opacity: 0.45,
+    },
     itemIconWrap: {
       width: s(26),
       height: s(26),

@@ -5,29 +5,80 @@ import { useModalVisible } from '@/wrapper/Modal/action.modal';
 import type { AdvertisementStatusStatItem, ListingActionItem, PaymentMethodSubmitPayload } from '@/components/Modal';
 import { useWallet } from '@/core/react/contexts/WalletContext';
 import type { AppRestyleTheme } from '@/theme';
+import { adsApi } from '@/api/ads';
+import { parseApiError } from '@/api/http/httpError';
+import { PROMOTION_CATALOG, PROMOTION_IDS, type PromotionId } from '../Advertisement.promotions.catalog';
+import {
+  handleBackendNotReady,
+  hasOnlyKnownPaidStatusCodes,
+  openInDevelopment,
+  runWithCommandLock,
+  withSelectedAdGuard,
+} from './useAdvertisementActions.guards';
 
-const PROMOTION_PRICE_BY_ID: Record<string, number> = {
-  top: 3000,
-  price: 10000,
-  color: 50000,
-  urgent: 15000,
-  reels: 7000,
-  autorenew: 12000,
-};
+function generateIdempotencyKey(): string {
+  // RFC: backend expects uuid, but for client-side idempotency a v4-like key is enough.
+  // Use Math.random here to avoid extra deps; collisions are extremely unlikely for UI submits.
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+    const r = Math.floor(Math.random() * 16);
+    const v = c === 'x' ? r : (r & 0x3) | 0x8;
+    return v.toString(16);
+  });
+}
 
 function formatSum(value: number): string {
   return `${new Intl.NumberFormat('ru-RU').format(value)} сум`;
 }
 
-export function useAdvertisementActions() {
+function getPromotionColorMeta(
+  promotionId: PromotionId,
+  colors: AppRestyleTheme['colors'],
+): [string, string] {
+  switch (promotionId) {
+    case 'top':
+      return [colors.promotionIconTop, colors.promotionWashTop];
+    case 'price':
+      return [colors.promotionIconPrice, colors.promotionWashPrice];
+    case 'color':
+      return [colors.promotionIconHighlight, colors.promotionWashColor];
+    case 'urgent':
+      return [colors.promotionIconUrgent, colors.promotionWashUrgent];
+    case 'reels':
+      return [colors.promotionIconReels, colors.promotionWashReels];
+    case 'autorenew':
+    default:
+      return [colors.promotionIconAutorenew, colors.promotionWashAutorenew];
+  }
+}
+
+type UseAdvertisementActionsDeps = {
+  onSelectStatusListItem?: (id: string) => void;
+  onOpenInDevelopment?: (payload: { title: string; description: string }) => void;
+  onDidMutateList?: () => void;
+  resolvePaidStatusCodesByAdId?: (adId: string) => string[] | null;
+  /** i18n-ready label list for status modal (prepared in connected). */
+  statusListItems?: AdvertisementStatusStatItem[];
+};
+
+export function useAdvertisementActions(deps: UseAdvertisementActionsDeps = {}) {
+  const {
+    onSelectStatusListItem: onSelectStatusListItemFromDeps,
+    onOpenInDevelopment,
+    onDidMutateList,
+    resolvePaidStatusCodesByAdId,
+    statusListItems: statusListItemsFromDeps,
+  } = deps;
   const { colors } = useTheme<AppRestyleTheme>();
   const {
     walletBalance,
     actions: { applyPromotionPayment },
   } = useWallet();
-  const [selectedPromotionId, setSelectedPromotionId] = useState<keyof typeof PROMOTION_PRICE_BY_ID>('top');
+  const [selectedPromotionId, setSelectedPromotionId] = useState<PromotionId>('top');
   const [isAutoRenewEnabled, setIsAutoRenewEnabled] = useState(false);
   const [lastAutoRenewAction, setLastAutoRenewAction] = useState<'enable' | 'disable'>('enable');
+  const [selectedAdId, setSelectedAdId] = useState<string | null>(null);
+  const [isCommandInProgress, setIsCommandInProgress] = useState(false);
+ 
   const {
     visible: activePromotionsModalVisible,
     show: showActivePromotionsModal,
@@ -64,89 +115,70 @@ export function useAdvertisementActions() {
     hide: hideAutoRenewFailModal,
   } = useModalVisible();
 
-  const onPressDelete = useCallback((_id: string) => {
+  const onPressDelete = useCallback((id: string) => {
+    setSelectedAdId(id);
     showDeactivateModal();
   }, [showDeactivateModal]);
-  const onPressMore = useCallback((_id: string) => {
+  const onPressMore = useCallback((id: string) => {
+    setSelectedAdId(id);
     showListingActionsModal();
   }, [showListingActionsModal]);
   const onPressHeaderStatus = useCallback(() => {
     showStatusListModal();
   }, [showStatusListModal]);
 
-  const activePromotionsItems = useMemo(
-    () => [
-      {
-        id: 'top',
-        title: 'Поднятие в топ',
-        amountText: `Пакет: ${formatSum(PROMOTION_PRICE_BY_ID.top)}`,
-        statusText: 'Осталось: 30 дней',
-        statusColor:
-          walletBalance < PROMOTION_PRICE_BY_ID.top ? colors.promotionStatusInsufficient : undefined,
-        iconName: 'chart.bar.fill',
-        iconColor: colors.promotionIconTop,
-        iconBg: colors.promotionWashTop,
-      },
-      {
-        id: 'price',
-        title: 'Выделение цены',
-        amountText: `Пакет: ${formatSum(PROMOTION_PRICE_BY_ID.price)}`,
-        statusText: 'Осталось: 1 день',
-        statusColor: colors.promotionStatusInsufficient,
-        iconName: 'tag.fill',
-        iconColor: colors.promotionIconPrice,
-        iconBg: colors.promotionWashPrice,
-      },
-      {
-        id: 'color',
-        title: 'Выделение цветом',
-        amountText: `Пакет: ${formatSum(PROMOTION_PRICE_BY_ID.color)}`,
-        statusText: 'Осталось: 3 дня',
-        statusColor:
-          walletBalance < PROMOTION_PRICE_BY_ID.color
-            ? colors.promotionStatusInsufficient
-            : colors.promotionStatusCaution,
-        iconName: 'pencil.and.outline',
-        iconColor: colors.promotionIconHighlight,
-        iconBg: colors.promotionWashColor,
-      },
-      {
-        id: 'urgent',
-        title: 'Срочное',
-        amountText: `Пакет: ${formatSum(PROMOTION_PRICE_BY_ID.urgent)}`,
-        statusText: 'Осталось: 30 дней',
-        statusColor:
-          walletBalance < PROMOTION_PRICE_BY_ID.urgent ? colors.promotionStatusInsufficient : undefined,
-        iconName: 'bolt.fill',
-        iconColor: colors.promotionIconUrgent,
-        iconBg: colors.promotionWashUrgent,
-      },
-      {
-        id: 'reels',
-        title: 'Reels',
-        amountText: `Пакет: ${formatSum(PROMOTION_PRICE_BY_ID.reels)}`,
-        statusText: 'Срок истек',
-        statusColor: colors.promotionStatusInsufficient,
-        iconName: 'play.rectangle.fill',
-        iconColor: colors.promotionIconReels,
-        iconBg: colors.promotionWashReels,
-      },
-      {
-        id: 'autorenew',
-        title: 'Автопродление',
-        amountText: `Пакет: ${formatSum(PROMOTION_PRICE_BY_ID.autorenew)}`,
-        statusText: 'Включено',
-        statusColor:
-          walletBalance < PROMOTION_PRICE_BY_ID.autorenew
-            ? colors.promotionStatusInsufficient
-            : colors.promotionStatusMuted,
-        iconName: 'arrow.triangle.2.circlepath',
-        iconColor: colors.promotionIconAutorenew,
-        iconBg: colors.promotionWashAutorenew,
-      },
-    ],
-    [colors, walletBalance],
+  const getPaidStatusInfo = useCallback(
+    (adId: string | null) => {
+      if (!adId) return { raw: null, known: false };
+      const codes = resolvePaidStatusCodesByAdId?.(adId) ?? null;
+      const normalized = (codes ?? []).map((x) => String(x).trim()).filter(Boolean);
+      if (!normalized.length) return { raw: null, known: false };
+      const known = hasOnlyKnownPaidStatusCodes(normalized);
+      return { raw: normalized.join(','), known };
+    },
+    [resolvePaidStatusCodesByAdId],
   );
+
+  const activePromotionsItems = useMemo(() => {
+    const codes = selectedAdId ? (resolvePaidStatusCodesByAdId?.(selectedAdId) ?? []) : [];
+    const codeSet = new Set(codes.map((x) => String(x).trim()).filter(Boolean));
+
+    const isActive = (promotionId: string) => {
+      if (promotionId === 'top') return codeSet.has('TOP');
+      if (promotionId === 'price') return codeSet.has('PRICE_HIGHLIGHT');
+      if (promotionId === 'color') return codeSet.has('AD_HIGHLIGHT');
+      if (promotionId === 'urgent') return codeSet.has('URGENT');
+      if (promotionId === 'autorenew') return codeSet.has('AUTO_RENEW');
+      return false;
+    };
+
+    const statusTextFor = (promotionId: string) => {
+      if (codeSet.size === 0) return 'Не подключено';
+      if (isActive(promotionId)) return 'Активно';
+      return 'Не активно';
+    };
+
+    return PROMOTION_IDS.map((promotionId) => {
+      const catalog = PROMOTION_CATALOG[promotionId];
+      const price = catalog.price;
+      const promotionColorMeta = getPromotionColorMeta(promotionId, colors);
+
+      return {
+        id: promotionId,
+        title: catalog.title,
+        amountText: `Пакет: ${formatSum(price)}${catalog.durationDays ? ` · ${catalog.durationDays} дн.` : ''}`,
+        disabled: !catalog.isAvailable,
+        disabledOpacity: catalog.isAvailable ? undefined : 0.45,
+        dangerOutline: Boolean(catalog.dangerOutline),
+        disabledReason: catalog.unavailableReason,
+        statusText: statusTextFor(promotionId),
+        statusColor: walletBalance < price ? colors.promotionStatusInsufficient : undefined,
+        iconName: catalog.iconName,
+        iconColor: promotionColorMeta[0],
+        iconBg: promotionColorMeta[1],
+      };
+    });
+  }, [colors, resolvePaidStatusCodesByAdId, selectedAdId, walletBalance]);
   const listingActionItems = useMemo<ListingActionItem[]>(
     () => [
       { id: 'edit', label: 'Редактировать', iconName: 'pencil.and.outline' },
@@ -161,46 +193,74 @@ export function useAdvertisementActions() {
     [isAutoRenewEnabled],
   );
   const statusListItems = useMemo<AdvertisementStatusStatItem[]>(
-    () => [
-      { id: 'all', label: 'Все объявления', count: 2 },
-      { id: 'active', label: 'Активные', count: 1 },
-      { id: 'inactive', label: 'Неактивные', count: 0 },
-      { id: 'moderation', label: 'На модерации', count: 1 },
-      { id: 'archive', label: 'Архив', count: 0 },
-    ],
-    [],
+    () =>
+      statusListItemsFromDeps ?? [
+        { id: 'all', label: 'Все объявления', count: 2 },
+        { id: 'active', label: 'Активные', count: 1 },
+        { id: 'unpublished', label: 'Неопубликованные', count: 0 },
+        { id: 'moderation', label: 'На модерации', count: 1 },
+        { id: 'archive', label: 'Архив', count: 0 },
+      ],
+    [statusListItemsFromDeps],
   );
-  const onSelectStatusListItem = useCallback((_id: string) => {
-    hideStatusListModal();
-  }, [hideStatusListModal]);
+  const onSelectStatusListItem = useCallback(
+    (_id: string) => {
+      // В первую очередь закрываем модалку, а затем уведомляем connected слой о выборе.
+      hideStatusListModal();
+      onSelectStatusListItemFromDeps?.(_id);
+    },
+    [hideStatusListModal, onSelectStatusListItemFromDeps]
+  );
 
   const defaultAdvertiseAmount = useMemo(() => {
-    const candidate = PROMOTION_PRICE_BY_ID.top;
+    const candidate = PROMOTION_CATALOG.top.price;
     return Number.isFinite(candidate) ? candidate : 0;
   }, []);
 
   const advertisePayAmount = useMemo(() => {
-    return PROMOTION_PRICE_BY_ID[selectedPromotionId] ?? defaultAdvertiseAmount;
+    return PROMOTION_CATALOG[selectedPromotionId]?.price ?? defaultAdvertiseAmount;
   }, [defaultAdvertiseAmount, selectedPromotionId]);
 
-  const onPressAdvertise = useCallback((_id: string) => {
-    showActivePromotionsModal();
-  }, [showActivePromotionsModal]);
-  const runAutoRenew = useCallback(() => {
-    hideAutoRenewFailModal();
-    if (isAutoRenewEnabled) {
-      setIsAutoRenewEnabled(false);
-      setLastAutoRenewAction('disable');
-      showAutoRenewSuccessModal();
+  const onPressAdvertise = useCallback((id: string) => {
+    setSelectedAdId(id);
+    const paidInfo = getPaidStatusInfo(id);
+    if (paidInfo.raw && !paidInfo.known) {
+      openInDevelopment(onOpenInDevelopment, `Неизвестный paidStatus из backend: ${paidInfo.raw}. Нужен маппинг paidStatus → UI-пакеты.`);
       return;
     }
-    const payAmount = PROMOTION_PRICE_BY_ID.autorenew;
+    showActivePromotionsModal();
+  }, [getPaidStatusInfo, onOpenInDevelopment, showActivePromotionsModal]);
+  const runAutoRenew = useCallback(async () => {
+    hideAutoRenewFailModal();
+
+    const guardedAdId = withSelectedAdGuard(selectedAdId, onOpenInDevelopment, (adId) => adId);
+    if (!guardedAdId) return;
+
+    if (isAutoRenewEnabled) {
+      // Пока backend контракт toggle-off не уточнён — не делаем сетевой вызов.
+      openInDevelopment(onOpenInDevelopment, 'Отключение автопродления требует уточнения backend-контракта (toggle-off).');
+      return;
+    }
+    const payAmount = PROMOTION_CATALOG.autorenew.price;
     const isSuccess = walletBalance >= payAmount;
     if (isSuccess) {
-      applyPromotionPayment({ methodId: 'wallet', payAmount, bonusEnabled: false });
-      setIsAutoRenewEnabled(true);
-      setLastAutoRenewAction('enable');
-      showAutoRenewSuccessModal();
+      await runWithCommandLock(setIsCommandInProgress, async () => {
+        try {
+          await adsApi.bumpFree(guardedAdId);
+          applyPromotionPayment({ methodId: 'wallet', payAmount, bonusEnabled: false });
+          setIsAutoRenewEnabled(true);
+          setLastAutoRenewAction('enable');
+          showAutoRenewSuccessModal();
+          onDidMutateList?.();
+        } catch (err) {
+          const parsed = parseApiError(err, 'Не удалось включить автопродление');
+          // UX: используем существующую fail-модалку; подробности пока не выводим в UI.
+          if (handleBackendNotReady(parsed, onOpenInDevelopment, 'Функция автопродления будет доступна после обновления сервера.')) {
+            return;
+          }
+          showAutoRenewFailModal();
+        }
+      });
       return;
     }
     showAutoRenewFailModal();
@@ -208,6 +268,9 @@ export function useAdvertisementActions() {
     applyPromotionPayment,
     hideAutoRenewFailModal,
     isAutoRenewEnabled,
+    onDidMutateList,
+    onOpenInDevelopment,
+    selectedAdId,
     showAutoRenewFailModal,
     showAutoRenewSuccessModal,
     walletBalance,
@@ -215,17 +278,36 @@ export function useAdvertisementActions() {
 
   const onSelectActivePromotion = useCallback(
     (promotionId: string) => {
-      if (!(promotionId in PROMOTION_PRICE_BY_ID)) return;
-      setSelectedPromotionId(promotionId as keyof typeof PROMOTION_PRICE_BY_ID);
+      if (promotionId === 'reels' || !PROMOTION_CATALOG[promotionId as PromotionId]?.isAvailable) {
+        hideActivePromotionsModal();
+        openInDevelopment(onOpenInDevelopment, PROMOTION_CATALOG.reels.unavailableReason ?? 'Тариф Reels пока недоступен.');
+        return;
+      }
+      if (!(promotionId in PROMOTION_CATALOG)) return;
+      setSelectedPromotionId(promotionId as PromotionId);
       hideActivePromotionsModal();
       showPaymentMethodModal();
     },
-    [hideActivePromotionsModal, showPaymentMethodModal]
+    [hideActivePromotionsModal, onOpenInDevelopment, showPaymentMethodModal]
   );
   const onSelectListingAction = useCallback(
     (id: string) => {
+      if (id === 'edit') {
+        hideListingActionsModal();
+        onOpenInDevelopment?.({
+          title: 'В разработке',
+          description:
+            'Редактирование объявлений будет подключено позже. Сейчас сохраняются только базовые действия (рекламирование/автопродление/архив).',
+        });
+        return;
+      }
       if (id === 'promotions') {
         hideListingActionsModal();
+        const paidInfo = getPaidStatusInfo(selectedAdId);
+        if (paidInfo.raw && !paidInfo.known) {
+          openInDevelopment(onOpenInDevelopment, `Неизвестный paidStatus из backend: ${paidInfo.raw}. Нужен маппинг paidStatus → UI-пакеты.`);
+          return;
+        }
         showActivePromotionsModal();
         return;
       }
@@ -236,22 +318,91 @@ export function useAdvertisementActions() {
       }
       if (id === 'autorenew') {
         hideListingActionsModal();
-        runAutoRenew();
+        void runAutoRenew();
         return;
       }
       hideListingActionsModal();
     },
-    [hideListingActionsModal, runAutoRenew, showActivePromotionsModal, showDeactivateModal],
+    [getPaidStatusInfo, hideListingActionsModal, onOpenInDevelopment, runAutoRenew, selectedAdId, showActivePromotionsModal, showDeactivateModal],
   );
-  const onConfirmDeactivate = useCallback(() => {
+  const onConfirmDeactivate = useCallback(async () => {
     hideDeactivateModal();
-  }, [hideDeactivateModal]);
+
+    const guardedAdId = withSelectedAdGuard(selectedAdId, onOpenInDevelopment, (adId) => adId);
+    if (!guardedAdId) return;
+
+    await runWithCommandLock(setIsCommandInProgress, async () => {
+      try {
+        await adsApi.archiveAd(guardedAdId);
+        onDidMutateList?.();
+      } catch (err) {
+        const parsed = parseApiError(err, 'Не удалось деактивировать объявление');
+        if (handleBackendNotReady(parsed, onOpenInDevelopment, 'Функция деактивации будет доступна после обновления сервера.')) {
+          return;
+        }
+        onOpenInDevelopment?.({
+          title: 'Ошибка',
+          description: parsed.message,
+        });
+      }
+    });
+  }, [hideDeactivateModal, onDidMutateList, onOpenInDevelopment, selectedAdId]);
   const onPayAdvertise = useCallback(
-    (payload: PaymentMethodSubmitPayload) => {
-      applyPromotionPayment(payload);
-      hidePaymentMethodModal();
+    async (payload: PaymentMethodSubmitPayload) => {
+      const guardedAdId = withSelectedAdGuard(selectedAdId, onOpenInDevelopment, (adId) => adId);
+      if (!guardedAdId) return;
+
+      const promotionId = String(selectedPromotionId) as PromotionId;
+      const promotion = PROMOTION_CATALOG[promotionId];
+      if (!promotion?.isAvailable || !promotion?.serviceCode || !promotion?.durationDays) {
+        hidePaymentMethodModal();
+        openInDevelopment(onOpenInDevelopment, promotion?.unavailableReason ?? 'Тариф недоступен.');
+        return;
+      }
+      const promotionServiceCode = promotion.serviceCode;
+      const promotionDurationDays = promotion.durationDays;
+
+      // Product rule: пока используем только внутренний кошелёк.
+      if (payload.methodId !== 'wallet') {
+        hidePaymentMethodModal();
+        openInDevelopment(onOpenInDevelopment, 'Сейчас для продвижения доступна только оплата из кошелька.');
+        return;
+      }
+
+      await runWithCommandLock(setIsCommandInProgress, async () => {
+        try {
+          await adsApi.promoteAd(guardedAdId, {
+            method: 'INTERNAL',
+            services: [{ code: promotionServiceCode, durationDays: promotionDurationDays }],
+            idempotencyKey: generateIdempotencyKey(),
+            preferredCurrency: null,
+          });
+
+          // Wallet model: списываем только при оплате кошельком.
+          if (payload.methodId === 'wallet') {
+            applyPromotionPayment(payload);
+          }
+
+          hidePaymentMethodModal();
+          onDidMutateList?.();
+        } catch (err) {
+          const parsed = parseApiError(err, 'Не удалось оплатить продвижение');
+          if (handleBackendNotReady(parsed, onOpenInDevelopment, 'Оплата продвижения будет доступна после обновления сервера.')) {
+            hidePaymentMethodModal();
+            return;
+          }
+          onOpenInDevelopment?.({ title: 'Ошибка', description: parsed.message });
+        }
+      });
     },
-    [applyPromotionPayment, hidePaymentMethodModal]
+    [
+      applyPromotionPayment,
+      hidePaymentMethodModal,
+      onDidMutateList,
+      onOpenInDevelopment,
+      selectedAdId,
+      selectedPromotionId,
+    ]
   );
 
   return {
@@ -289,5 +440,7 @@ export function useAdvertisementActions() {
     onConfirmDeactivate,
     advertisePayAmount,
     onPayAdvertise,
+    isCommandInProgress,
+    paymentGuard: isCommandInProgress ? () => ({ ok: false, reason: 'command-in-progress' }) : undefined,
   };
 }

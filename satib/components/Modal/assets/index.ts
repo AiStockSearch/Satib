@@ -16,6 +16,10 @@ export type ModalIconName =
   | 'pencil.and.outline'
   | 'arrow.triangle.2.circlepath'
   | 'bolt'
+  | 'chart.bar.fill'
+  | 'tag.fill'
+  | 'bolt.fill'
+  | 'play.rectangle.fill'
   // ReviewActionsModal icon names.
   | 'exclamationmark.shield'
   // ChatContextActionsModal icon names (legacy SF-symbol-like ids).
@@ -80,6 +84,55 @@ const PromotionIcon = memo(function PromotionIcon({ size = 20, color = 'black' }
     () =>
       `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M12 3.8L14.2 9.1L19.9 9.5L15.5 13.2L16.9 18.8L12 15.8L7.1 18.8L8.5 13.2L4.1 9.5L9.8 9.1L12 3.8Z" stroke="\${stroke}" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>`,
+    []
+  );
+  return renderXmlIcon(xml, size, color);
+});
+
+const ChartBarIcon = memo(function ChartBarIcon({ size = 20, color = 'black' }: ModalIconProps) {
+  const xml = useMemo(
+    () =>
+      `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.5 19H18.5" stroke="\${stroke}" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M8.2 19V11.8" stroke="\${stroke}" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M12 19V8.5" stroke="\${stroke}" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M15.8 19V5.2" stroke="\${stroke}" stroke-width="1.8" stroke-linecap="round"/>
+</svg>`,
+    []
+  );
+  return renderXmlIcon(xml, size, color);
+});
+
+const TagIcon = memo(function TagIcon({ size = 20, color = 'black' }: ModalIconProps) {
+  const xml = useMemo(
+    () =>
+      `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M4.8 12.2V7.1C4.8 6 5.7 5.1 6.8 5.1H11.9L19.2 12.4C20 13.2 20 14.5 19.2 15.3L14.9 19.6C14.1 20.4 12.8 20.4 12 19.6L4.8 12.4C4.8 12.3 4.8 12.3 4.8 12.2Z" stroke="\${stroke}" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M9 8.8H9.01" stroke="\${stroke}" stroke-width="2.8" stroke-linecap="round"/>
+</svg>`,
+    []
+  );
+  return renderXmlIcon(xml, size, color);
+});
+
+const BoltIcon = memo(function BoltIcon({ size = 20, color = 'black' }: ModalIconProps) {
+  const xml = useMemo(
+    () =>
+      `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.5 3.8L7.5 12H12L10.8 20.2L16.8 12H12.3L13.5 3.8Z" stroke="\${stroke}" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>`,
+    []
+  );
+  return renderXmlIcon(xml, size, color);
+});
+
+const PlayRectangleIcon = memo(function PlayRectangleIcon({ size = 20, color = 'black' }: ModalIconProps) {
+  const xml = useMemo(
+    () =>
+      `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.6 6.2H18.4C19.3 6.2 20 6.9 20 7.8V16.2C20 17.1 19.3 17.8 18.4 17.8H5.6C4.7 17.8 4 17.1 4 16.2V7.8C4 6.9 4.7 6.2 5.6 6.2Z" stroke="\${stroke}" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M10 9.8L15 12L10 14.2V9.8Z" stroke="\${stroke}" stroke-width="1.8" stroke-linejoin="round"/>
 </svg>`,
     []
   );
@@ -218,6 +271,10 @@ export const modalIcons: Record<ModalIconName, ComponentType<ModalIconProps>> = 
   'pencil.and.outline': EditIcon,
   'arrow.triangle.2.circlepath': AutorenewIcon,
   bolt: PromotionIcon,
+  'chart.bar.fill': ChartBarIcon,
+  'tag.fill': TagIcon,
+  'bolt.fill': BoltIcon,
+  'play.rectangle.fill': PlayRectangleIcon,
   'exclamationmark.shield': WarningIcon,
   'text.bubble': TextBubbleIcon,
   'person.crop.circle.badge.xmark': UserBlockIcon,

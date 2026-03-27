@@ -9,13 +9,14 @@ import { ActivePromotionsModal } from '@/components/Modal/ActivePromotionsModal'
 import { AdvertisementStatusesModal } from '@/components/Modal/AdvertisementStatusesModal';
 import { ListingActionsModal } from '@/components/Modal/ListingActionsModal';
 import { PaymentMethodModal } from '@/components/Modal/PaymentMethodModal';
-import { SearchableListModal } from '@/components/Modal/SearchableListModal';
 import { StatusModal } from '@/components/Modal/StatusModal';
 import { s, vs } from '@/utils/scale';
 
 import { AdvertisementScreenFilterBar } from '@/screens/advertisement-screen/components/AdvertisementScreenFilterBar';
 import { AdvertisementScreenListItem } from '@/screens/advertisement-screen/components/AdvertisementScreenListItem';
 import { AdvertisementScreenListSeparator } from '@/screens/advertisement-screen/components/AdvertisementScreenListSeparator';
+import { AdvertisementMyAdsListEmptyState } from '@/screens/advertisement-screen/components/AdvertisementMyAdsListEmptyState';
+import { AdvertisementTitleSearchModal } from '@/screens/advertisement-screen/components/AdvertisementTitleSearchModal';
 import type { AdvertisementItemModel, AdvertisementViewProps } from '@/types/advertisementScreen.types';
 
 const noop = () => undefined;
@@ -29,26 +30,22 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
   filterDescription,
   sortOptions,
   selectedSortId,
+  titleSearchValue = '',
+  onTitleSearchChange,
+  titleSearchModalVisible = false,
+  onOpenTitleSearchModal,
+  onCloseTitleSearchModal,
   items,
+  isListLoading = false,
+  listErrorText = null,
+  onRetryList,
   onPressBack,
   onSelectSorting,
-  onPressSearch,
   onPressAdvertise,
   onPressEdit,
   onPressDelete,
   onPressMore,
   onPressHeaderStatus,
-  searchModalVisible = false,
-  onCloseSearchModal,
-  searchModalItems = [],
-  searchModalLoading = false,
-  searchModalErrorText,
-  searchModalHasMore = false,
-  searchModalQuery = '',
-  onSearchModalQueryChange,
-  onSearchModalLoadMore,
-  onSearchModalRetry,
-  onSearchModalSelect,
   activePromotionsModalVisible = false,
   onCloseActivePromotionsModal,
   activePromotionsItems = [],
@@ -57,6 +54,7 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
   onCloseListingActionsModal,
   onSelectListingAction,
   listingActionItems = [],
+  listingActionsModalLoading = false,
   deactivateModalVisible = false,
   onConfirmDeactivate,
   onCloseDeactivateModal,
@@ -68,6 +66,7 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
   onClosePaymentMethodModal,
   advertisePayAmount = 0,
   onPayAdvertise,
+  paymentMethodModalGuard,
   autoRenewSuccessModalVisible = false,
   onCloseAutoRenewSuccessModal,
   autoRenewSuccessTitle = 'Автопродление включено',
@@ -75,6 +74,10 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
   autoRenewFailModalVisible = false,
   onCloseAutoRenewFailModal,
   onRetryAutoRenew,
+  inDevelopmentModalVisible = false,
+  inDevelopmentTitle = '',
+  inDevelopmentDescription = '',
+  onCloseInDevelopmentModal,
   listRef,
   listHasMore,
   onListLoadMore,
@@ -93,7 +96,7 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
   );
 
   return (
-    <View style={[styles.screen, { backgroundColor: screenBg }]}>
+    <View style={[styles.screen, { backgroundColor: '#fff' }]}>
       <AppHeader
         variant='listing'
         title={headerTitle}
@@ -116,7 +119,15 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
         sortOptions={sortOptions}
         selectedSortId={selectedSortId}
         onSelectSorting={onSelectSorting}
-        onPressSearch={onPressSearch}
+        titleSearchValue={titleSearchValue}
+        onPressOpenTitleSearch={onOpenTitleSearchModal ?? noop}
+      />
+
+      <AdvertisementTitleSearchModal
+        visible={titleSearchModalVisible}
+        value={titleSearchValue}
+        onClose={onCloseTitleSearchModal ?? noop}
+        onApply={(v) => onTitleSearchChange?.(v)}
       />
 
       <ScrollPaginatedFlatList<AdvertisementItemModel>
@@ -126,8 +137,17 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
         renderItem={renderItem}
         contentContainerStyle={styles.listContent}
         ItemSeparatorComponent={AdvertisementScreenListSeparator}
+        ListEmptyComponent={
+          <AdvertisementMyAdsListEmptyState
+            isLoading={isListLoading}
+            errorText={listErrorText}
+            onRetry={onRetryList ?? noop}
+          />
+        }
         onLoadMore={onListLoadMore}
         hasMore={listHasMore}
+        keyboardDismissMode='on-drag'
+        keyboardShouldPersistTaps='handled'
         loadMoreDistanceFromBottomPx={200}
         renderListFooter={({ itemCount }) => (
           <Typography variant='caption' weight='regular' style={styles.footerText}>
@@ -136,22 +156,6 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
         )}
       />
 
-      <SearchableListModal
-        visible={searchModalVisible}
-        onClose={onCloseSearchModal ?? noop}
-        title="Поиск по брендам"
-        mode="single"
-        items={searchModalItems}
-        loading={searchModalLoading}
-        errorText={searchModalErrorText}
-        hasMore={searchModalHasMore}
-        searchValue={searchModalQuery}
-        onSearchChange={onSearchModalQueryChange}
-        onLoadMore={onSearchModalLoadMore}
-        onRetry={onSearchModalRetry}
-        onChangeSelection={onSearchModalSelect}
-        optionTestIDPrefix="advertisement-search-option"
-      />
       <ActivePromotionsModal
         visible={activePromotionsModalVisible}
         title="Активные продвижения"
@@ -164,6 +168,7 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
         visible={listingActionsModalVisible}
         onClose={onCloseListingActionsModal ?? noop}
         items={listingActionItems}
+        isLoading={listingActionsModalLoading}
         onSelect={onSelectListingAction ?? noopWithId}
       />
       <AdvertisementStatusesModal
@@ -186,6 +191,7 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
         visible={paymentMethodModalVisible}
         onClose={onClosePaymentMethodModal ?? noop}
         payAmount={advertisePayAmount}
+        guard={paymentMethodModalGuard}
         onPay={onPayAdvertise}
       />
       <StatusModal
@@ -205,6 +211,16 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
         onPrimaryPress={onRetryAutoRenew ?? noop}
         onSecondaryPress={onCloseAutoRenewFailModal ?? noop}
         testIDPrefix="advertisement-autorenew-fail"
+      />
+      <ActionModal
+        visible={inDevelopmentModalVisible}
+        title={inDevelopmentTitle}
+        description={inDevelopmentDescription}
+        primaryLabel="Понятно"
+        secondaryLabel="Закрыть"
+        onPrimaryPress={onCloseInDevelopmentModal ?? noop}
+        onSecondaryPress={onCloseInDevelopmentModal ?? noop}
+        testIDPrefix="advertisement-in-development"
       />
     </View>
   );

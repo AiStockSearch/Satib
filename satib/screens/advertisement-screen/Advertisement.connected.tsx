@@ -12,17 +12,16 @@ import type { AppStackParamList } from '@/navigation/types';
 
 import { AdvertisementScreenView } from '@/screens/advertisement-screen/Advertisement.screen';
 import type { AdvertisementItemModel, AdvertisementSortKey, AdvertisementViewProps } from '@/types/advertisementScreen.types';
-import { useAdvertisementSearchModal } from './hooks/useAdvertisementSearchModal';
-import { useAdvertisementListPagination } from './hooks/useAdvertisementListPagination';
+import { useAdvertisementMyAdsPagination } from './hooks/useAdvertisementMyAdsPagination';
 import { useAdvertisementActions } from './hooks/useAdvertisementActions';
 import type { AppRestyleTheme } from '@/theme';
+import type { AdvertisementStatusStatItem } from '@/components/Modal';
 
 const TOTAL_ITEMS = 45;
+/** Фиксированный набор сортировок в UI (без «ранга»/просмотров — см. backend `RANK_*` при необходимости отдельной задачей). */
 const SORTING_OPTION_TO_KEY: Record<string, AdvertisementSortKey> = {
   new: 'new',
   old: 'old',
-  positive: 'positive',
-  negative: 'negative',
   'with-photo': 'with-photo',
 };
 const DEFAULT_SORT_KEY: AdvertisementSortKey = 'new';
@@ -31,23 +30,27 @@ function AdvertisementScreenInner(): ReactElement {
   const { i18n } = useLingui();
   const { colors } = useTheme<AppRestyleTheme>();
   const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
-  const { visible: searchModalVisible, show: showSearchModal, hide: hideSearchModal } = useModalVisible();
+  const { visible: inDevelopmentModalVisible, show: showInDevelopmentModal, hide: hideInDevelopmentModal, context: inDevelopmentContext } =
+    useModalVisible();
+  const inDevelopmentTitle = typeof inDevelopmentContext?.title === 'string' ? inDevelopmentContext?.title : '';
+  const inDevelopmentDescription =
+    typeof inDevelopmentContext?.description === 'string' ? inDevelopmentContext?.description : '';
 
   const screenBg = colors.advertisementScreenCanvas;
   const headerTitle = i18n._(t`Мои объявления`);
   const [selectedSortKey, setSelectedSortKey] = useState<AdvertisementSortKey>(DEFAULT_SORT_KEY);
+  const [selectedStatusId, setSelectedStatusId] = useState<
+    'all' | 'active' | 'unpublished' | 'moderation' | 'archive'
+  >('all');
+  const [titleSearchValue, setTitleSearchValue] = useState('');
+  const [titleSearchModalVisible, setTitleSearchModalVisible] = useState(false);
   const selectedSortLabel = useMemo(() => {
     switch (selectedSortKey) {
-      case 'new':
-        return i18n._(t`Новые`);
       case 'old':
         return i18n._(t`Старые`);
-      case 'positive':
-        return i18n._(t`Положительные`);
-      case 'negative':
-        return i18n._(t`Отрицательные`);
       case 'with-photo':
         return i18n._(t`С фото`);
+      case 'new':
       default:
         return i18n._(t`Новые`);
     }
@@ -60,9 +63,8 @@ function AdvertisementScreenInner(): ReactElement {
     () => [
       { id: 'new', label: i18n._(t`Новые`) },
       { id: 'old', label: i18n._(t`Старые`) },
-      { id: 'positive', label: i18n._(t`Положительные`) },
-      { id: 'negative', label: i18n._(t`Отрицательные`) },
       { id: 'with-photo', label: i18n._(t`С фото`) },
+      { id: 'reset', label: i18n._(t`Сбросить всё`) },
     ],
     [i18n]
   );
@@ -74,56 +76,6 @@ function AdvertisementScreenInner(): ReactElement {
     }
     navigation.navigate('Profile');
   }, [navigation]);
-
-  const {
-    activePromotionsModalVisible,
-    hideActivePromotionsModal,
-    listingActionsModalVisible,
-    hideListingActionsModal,
-    deactivateModalVisible,
-    hideDeactivateModal,
-    statusListModalVisible,
-    hideStatusListModal,
-    paymentMethodModalVisible,
-    hidePaymentMethodModal,
-    autoRenewSuccessModalVisible,
-    hideAutoRenewSuccessModal,
-    autoRenewSuccessTitle,
-    autoRenewSuccessDescription,
-    autoRenewFailModalVisible,
-    hideAutoRenewFailModal,
-    runAutoRenew,
-    onPressDelete,
-    onPressAdvertise,
-    onPressMore,
-    onPressHeaderStatus,
-    activePromotionsItems,
-    onSelectActivePromotion,
-    listingActionItems,
-    statusListItems,
-    onSelectStatusListItem,
-    onSelectListingAction,
-    onConfirmDeactivate,
-    advertisePayAmount,
-    onPayAdvertise,
-  } = useAdvertisementActions();
-
-  const {
-    searchQuery,
-    searchModalItems,
-    searchModalLoading,
-    searchModalErrorText,
-    searchModalHasMore,
-    onPressSearch,
-    onSearchModalQueryChange,
-    onSearchModalLoadMore,
-    onSearchModalRetry,
-    onSearchModalSelect,
-    onCloseSearchModal,
-    cleanupSearchTimers,
-  } = useAdvertisementSearchModal({ showSearchModal, hideSearchModal });
-
-  const onPressEdit = useCallback((_id: string) => undefined, []);
 
   const fullCatalog = useMemo<AdvertisementItemModel[]>(() => {
     const out: AdvertisementItemModel[] = [];
@@ -146,22 +98,134 @@ function AdvertisementScreenInner(): ReactElement {
     return out;
   }, []);
 
-  const { items, listRef, listHasMore, onListLoadMore } = useAdvertisementListPagination({
-    fullCatalog,
+  const {
+    items,
+    loadedItems,
+    listRef,
+    listHasMore,
+    onListLoadMore,
+    reload,
+    isListLoading,
+    errorText,
+    retry,
+  } = useAdvertisementMyAdsPagination({
+    fullCatalogFallback: fullCatalog,
     selectedSortKey,
+    selectedStatusId,
+    searchQuery: titleSearchValue,
   });
 
-  const onSelectSorting = useCallback((id: string) => {
-    const next = SORTING_OPTION_TO_KEY[id];
-    if (!next) return;
-    setSelectedSortKey(next);
+  const statusListItems = useMemo<AdvertisementStatusStatItem[]>(
+    () => {
+      const byStatus = loadedItems.reduce(
+        (acc, x) => {
+          acc.all += 1;
+          if (x.status === 'active') acc.active += 1;
+          else if (x.status === 'moderation') acc.moderation += 1;
+          else if (x.status === 'archive') acc.archive += 1;
+          else if (x.status === 'unpublished') acc.unpublished += 1;
+          return acc;
+        },
+        { all: 0, active: 0, unpublished: 0, moderation: 0, archive: 0 },
+      );
+
+      return [
+        { id: 'all', label: i18n._(t`Все объявления`), count: byStatus.all },
+        { id: 'active', label: i18n._(t`Активные`), count: byStatus.active },
+        { id: 'unpublished', label: i18n._(t`Неопубликованные`), count: byStatus.unpublished },
+        { id: 'moderation', label: i18n._(t`На модерации`), count: byStatus.moderation },
+        { id: 'archive', label: i18n._(t`Архив`), count: byStatus.archive },
+      ];
+    },
+    [i18n, loadedItems],
+  );
+
+  const {
+    activePromotionsModalVisible,
+    hideActivePromotionsModal,
+    listingActionsModalVisible,
+    hideListingActionsModal,
+    deactivateModalVisible,
+    hideDeactivateModal,
+    statusListModalVisible,
+    hideStatusListModal,
+    paymentMethodModalVisible,
+    hidePaymentMethodModal,
+    autoRenewSuccessModalVisible,
+    hideAutoRenewSuccessModal,
+    autoRenewSuccessTitle,
+    autoRenewSuccessDescription,
+    autoRenewFailModalVisible,
+    hideAutoRenewFailModal,
+    runAutoRenew,
+    onPressDelete,
+    onPressAdvertise,
+    onPressMore,
+    onPressHeaderStatus,
+    activePromotionsItems,
+    onSelectActivePromotion,
+    listingActionItems,
+    onSelectStatusListItem,
+    onSelectListingAction,
+    onConfirmDeactivate,
+    advertisePayAmount,
+    onPayAdvertise,
+    isCommandInProgress,
+    paymentGuard,
+  } = useAdvertisementActions({
+    onSelectStatusListItem: (id) => {
+      if (id === 'unpublished') {
+        showInDevelopmentModal({
+          title: 'В разработке',
+          description:
+            'Фильтр «Неопубликованные» требует уточнения бизнес-семантики и маппинга backend-статусов.',
+        });
+        setSelectedStatusId('all');
+        return;
+      }
+      setSelectedStatusId(id as any);
+    },
+    onOpenInDevelopment: ({ title, description }) => {
+      showInDevelopmentModal({ title, description });
+    },
+    onDidMutateList: () => reload(),
+    resolvePaidStatusCodesByAdId: (adId: string) => loadedItems.find((x) => x.id === adId)?.paidStatusCodes ?? null,
+    statusListItems,
+  });
+
+  const onPressEdit = useCallback(
+    (_id: string) => {
+      showInDevelopmentModal({
+        title: 'В разработке',
+        description: 'Экран редактирования объявления будет добавлен позже.',
+      });
+    },
+    [showInDevelopmentModal]
+  );
+
+  const onOpenTitleSearchModal = useCallback(() => {
+    setTitleSearchModalVisible(true);
   }, []);
 
-  React.useEffect(
-    () => () => {
-      cleanupSearchTimers();
+  const onCloseTitleSearchModal = useCallback(() => {
+    setTitleSearchModalVisible(false);
+  }, []);
+
+  const onSelectSorting = useCallback(
+    (id: string) => {
+      if (id === 'reset') {
+        setSelectedSortKey(DEFAULT_SORT_KEY);
+        setTitleSearchValue('');
+        setSelectedStatusId('all');
+        setTitleSearchModalVisible(false);
+        reload();
+        return;
+      }
+      const next = SORTING_OPTION_TO_KEY[id];
+      if (!next) return;
+      setSelectedSortKey(next);
     },
-    [cleanupSearchTimers]
+    [reload]
   );
 
   const viewProps = useMemo<AdvertisementViewProps>(() => {
@@ -173,29 +237,25 @@ function AdvertisementScreenInner(): ReactElement {
       filterDescription: selectedSortLabel,
       sortOptions,
       selectedSortId: selectedSortKey,
+      titleSearchValue,
+      onTitleSearchChange: setTitleSearchValue,
+      titleSearchModalVisible,
+      onOpenTitleSearchModal,
+      onCloseTitleSearchModal,
       items,
+      isListLoading,
+      listErrorText: errorText,
+      onRetryList: retry,
       listRef,
       listHasMore,
       onListLoadMore,
       onPressBack,
       onSelectSorting,
-      onPressSearch,
       onPressAdvertise,
       onPressEdit,
       onPressDelete,
       onPressMore,
       onPressHeaderStatus,
-      searchModalVisible,
-      onCloseSearchModal,
-      searchModalItems,
-      searchModalLoading,
-      searchModalErrorText,
-      searchModalHasMore,
-      searchModalQuery: searchQuery,
-      onSearchModalQueryChange,
-      onSearchModalLoadMore,
-      onSearchModalRetry,
-      onSearchModalSelect,
       activePromotionsModalVisible,
       onCloseActivePromotionsModal: hideActivePromotionsModal,
       activePromotionsItems,
@@ -204,6 +264,7 @@ function AdvertisementScreenInner(): ReactElement {
       onCloseListingActionsModal: hideListingActionsModal,
       onSelectListingAction,
       listingActionItems,
+      listingActionsModalLoading: isCommandInProgress,
       deactivateModalVisible,
       onConfirmDeactivate,
       onCloseDeactivateModal: hideDeactivateModal,
@@ -215,6 +276,7 @@ function AdvertisementScreenInner(): ReactElement {
       onClosePaymentMethodModal: hidePaymentMethodModal,
       advertisePayAmount,
       onPayAdvertise,
+      paymentMethodModalGuard: paymentGuard,
       autoRenewSuccessModalVisible,
       onCloseAutoRenewSuccessModal: hideAutoRenewSuccessModal,
       autoRenewSuccessTitle,
@@ -222,54 +284,58 @@ function AdvertisementScreenInner(): ReactElement {
       autoRenewFailModalVisible,
       onCloseAutoRenewFailModal: hideAutoRenewFailModal,
       onRetryAutoRenew: runAutoRenew,
+
+      inDevelopmentModalVisible,
+      inDevelopmentTitle,
+      inDevelopmentDescription,
+      onCloseInDevelopmentModal: hideInDevelopmentModal,
     };
   }, [
-    filterLabel,
+    screenBg,
     headerTitle,
-    items,
-    listHasMore,
-    onListLoadMore,
-    onPressAdvertise,
-    onPressBack,
-    onPressDelete,
-    onPressEdit,
-    onPressHeaderStatus,
-    onPressMore,
-    onPressSearch,
-    onSearchModalLoadMore,
-    onSearchModalQueryChange,
-    onSearchModalRetry,
-    onSearchModalSelect,
-    onSelectSorting,
-    selectedSortKey,
+    filterLabel,
     selectedSortLabel,
     sortOptions,
-    activePromotionsItems,
+    selectedSortKey,
+    titleSearchValue,
+    titleSearchModalVisible,
+    onOpenTitleSearchModal,
+    onCloseTitleSearchModal,
+    items,
+    isListLoading,
+    errorText,
+    retry,
+    listRef,
+    listHasMore,
+    onListLoadMore,
+    onPressBack,
+    onSelectSorting,
+    onPressAdvertise,
+    onPressEdit,
+    onPressDelete,
+    onPressMore,
+    onPressHeaderStatus,
     activePromotionsModalVisible,
-    onSelectActivePromotion,
-    deactivateModalVisible,
     hideActivePromotionsModal,
-    hideDeactivateModal,
-    hideListingActionsModal,
-    hideStatusListModal,
-    listingActionItems,
+    activePromotionsItems,
+    onSelectActivePromotion,
     listingActionsModalVisible,
-    onConfirmDeactivate,
-    onCloseSearchModal,
+    hideListingActionsModal,
     onSelectListingAction,
-    onSelectStatusListItem,
-    searchModalErrorText,
-    searchModalHasMore,
-    searchModalItems,
-    searchModalLoading,
-    searchModalVisible,
-    searchQuery,
-    statusListItems,
+    listingActionItems,
+    isCommandInProgress,
+    deactivateModalVisible,
+    onConfirmDeactivate,
+    hideDeactivateModal,
     statusListModalVisible,
+    hideStatusListModal,
+    onSelectStatusListItem,
+    statusListItems,
     paymentMethodModalVisible,
     hidePaymentMethodModal,
     advertisePayAmount,
     onPayAdvertise,
+    paymentGuard,
     autoRenewSuccessModalVisible,
     hideAutoRenewSuccessModal,
     autoRenewSuccessTitle,
@@ -277,7 +343,10 @@ function AdvertisementScreenInner(): ReactElement {
     autoRenewFailModalVisible,
     hideAutoRenewFailModal,
     runAutoRenew,
-    screenBg,
+    inDevelopmentModalVisible,
+    inDevelopmentTitle,
+    inDevelopmentDescription,
+    hideInDevelopmentModal,
   ]);
 
   return (

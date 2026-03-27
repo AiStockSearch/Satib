@@ -51,33 +51,39 @@ function PaymentMethodModalConnectedInner(
   const walletAmount = walletAmountProp ?? walletBalance;
   const bonusAmount = bonusAmountProp ?? bonusBalance;
   const payAmount = payAmountProp ?? topUpAmount;
+  const isWalletInsufficient = walletAmount < payAmount;
   const defaultMethods = React.useMemo<PaymentMethodItem[]>(
     () => [
       {
         id: 'wallet',
         title: i18n._(t`Мой кошелёк`),
-        description: buildWalletAmountLabel(i18n, walletAmount),
-        disabled: false,
+        description: isWalletInsufficient
+          ? `${buildWalletAmountLabel(i18n, walletAmount)} • ${i18n._(t`Недостаточно средств`)}`
+          : buildWalletAmountLabel(i18n, walletAmount),
+        disabled: isWalletInsufficient,
         icon: renderPaymentMethodIcon('wallet'),
       },
       {
         id: 'paynet',
         title: 'PAYNET',
         icon: renderPaymentMethodIcon('paynet'),
-        disabled: false,
+        description: i18n._(t`Скоро будет доступно`),
+        disabled: true,
       },
       {
         id: 'click',
         title: 'ClickUZ',
         icon: renderPaymentMethodIcon('click'),
-        disabled: false,
+        description: i18n._(t`Скоро будет доступно`),
+        disabled: true,
       },
       {
         id: 'payme', title: 'Payme', icon: renderPaymentMethodIcon('payme'),
-        disabled: false,
+        description: i18n._(t`Скоро будет доступно`),
+        disabled: true,
       },
     ],
-    [i18n, walletAmount],
+    [i18n, isWalletInsufficient, payAmount, walletAmount],
   );
   const resolvedMethods = methods ?? defaultMethods;
   const resolvedTitle = title ?? i18n._(t`Выберите способ оплаты`);
