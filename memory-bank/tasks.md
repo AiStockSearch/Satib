@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
-**Status**: 🟡 In Progress  
-**Updated**: 2026-03-26 (`/sync_rfc`: users-service-profile-stack → `tasks.md` microtasks + ADR)
+**Status**: 🟢 Archive: `home-feed-composition-2026-03-26` → `memory-bank/archive/2026-03-26T1032-home-feed-composition/`  
+**Updated**: 2026-03-26 (`/archive` home-feed-composition)
 
 ### Crystal Phase E — full hex elimination (inventory)
 
@@ -16,68 +16,88 @@
 
 ---
 
+## Reflect complete (2026-03-26)
+
+- [x] **Home feed composition refactor + grid constants fix** [task_id: `home-feed-composition-2026-03-26`]
+  - **Archive:** `memory-bank/archive/2026-03-26T1032-home-feed-composition/`
+  - Reflection: `memory-bank/reflection/reflection-home-feed-composition-2026-03-26.md`
+  - ADR: `memory-bank/decisions/adr-20260326-home-feed-composition-and-grid-constants.md`
+  - R&D: `memory-bank/creative/rnd-home-feed-cross-layer-constants.md`
+  - Cursor proposal: `memory-bank/reflection/cursor-update-proposal-home-feed-composition-2026-03-26.md`
+  - Код (ключевые зоны): `HomeSubcategoriesHorizontalGridCarousel` (connected/view/utils), `Home` hooks + `HomeSectionListMockBuilder`, `HomeAccordionBlock` + `HomeAccordionParallaxCarousel`, `HomeOfferCardFeatured`, `satib/constants/homeSubcategoriesGrid.ts`
+
+- [x] **Mobile: Profile stack ↔ users-service (OpenAPI)** [task_id: `users-service-profile-stack-2026-03-26`]
+  - **Archive:** `memory-bank/archive/2026-03-26T2230-users-service-profile-stack/`
+  - RFC: `memory-bank/rfc/rfc-users-service-profile-stack-2026-03-26.md`
+  - ADR: `memory-bank/decisions/adr-20260326-users-service-profile-stack.md`
+  - Reflection: `memory-bank/reflection/reflection-users-service-profile-stack-2026-03-26.md`
+  - R&D: `memory-bank/creative/rnd-users-service-profile-stack-2026-03-26.md`
+  - Cursor proposal: `memory-bank/reflection/cursor-update-proposal-users-service-profile-stack-2026-03-26.md`
+  - Ключевой код: `satib/api/users/*`, `WalletContext`, `AppNavigator` (`ProfileStack.Screen`), connected: Profile, EditContacts, EditEmail, RequisitesSettings, DeleteAccount, MyWallet; NotificationsSettings — mock-scope
+  - Полный чеклист M0.1–M6.2: снапшот `memory-bank/archive/2026-03-26T2230-users-service-profile-stack/tasks-2026-03-26-users-service-profile-stack-snapshot.md`
+
+- [x] **Mobile: RequisitesSettings — form hardening (AppTextField + Zod + draft/lastSaved + share)** [task_id: `requisites-settings-2026-03-26`]
+  - Reflection: `memory-bank/reflection/reflection-requisites-settings-2026-03-26.md`
+  - ADR: `memory-bank/decisions/adr-20260326-requisites-settings-local-draft-and-validation.md`
+  - R&D: `memory-bank/creative/rnd-requisites-settings-form-architecture.md`
+  - Код (ключевые зоны): `satib/screens/RequisitesSettings/*`, `satib/components/Molecules/AppTextField/*`, `satib/components/Modal/StatusModal/*`, `satib/wrapper/Modal/wrapper.modal.tsx`
+
+- [x] **Mobile: My Ads ads-service full actions (без bulk)** [task_id: `my-ads-ads-service-full-actions-2026-03-27`]
+  - **Archive:** `memory-bank/archive/2026-03-27T1300-my-ads-ads-service-full-actions/`
+  - RFC: `memory-bank/rfc/rfc-my-ads-ads-service-full-actions-2026-03-27.md`
+  - Reflection: `memory-bank/reflection/reflection-my-ads-ads-service-full-actions-2026-03-27.md`
+  - ADR: `memory-bank/decisions/adr-20260327-my-ads-runtime-cache-overlay-and-status-mapping.md`
+  - R&D: `memory-bank/creative/rnd-my-ads-runtime-cache-and-status-mapping.md`
+  - Cursor proposal: `memory-bank/reflection/cursor-update-proposal-my-ads-ads-service-full-actions-2026-03-27.md`
+
+---
+
 ## Active Tasks (This Sprint)
 
-- [ ] **Mobile: Profile stack ↔ users-service (OpenAPI)** [task_id: `users-service-profile-stack-2026-03-26`; discovered-by: van 2026-03-26]
-  - **Goal:** согласовать экраны ветки профиля (`satib/navigation/AppNavigator.tsx` → `SettingsStack` / `ProfileStack.Navigator`) с контрактом **users-service**: `GET/PUT /serverApi/users/me`, `GET/PUT /serverApi/users/me/settings`, `GET/POST /serverApi/users/requisites`, `GET /serverApi/users/me/balance`, и др. по мере необходимости для текущих UI-flow.
-  - **RFC:** `memory-bank/rfc/rfc-users-service-profile-stack-2026-03-26.md` — § Business Requirements + **продуктовые решения 2026-03-26** (весь стек ветки профиля; баланс/бонусы только из `GET /me/balance`).
-  - **Swagger (canonical):** `https://dev.satib.uz/serverApi/users/docs/swagger.json` (UI-витрина: `https://dev.satib.uz/serverApi/docs/?urls.primaryName=users-service`)
-  - **Tech note (навигация):** внутри `ProfileStack.Navigator` часть маршрутов объявлена как `Stack.Screen`, а не `ProfileStack.Screen` — вероятная ошибка композиции React Navigation; унификация — в scope задачи или отдельный Level‑1 fix после решения по RFC.
-  - **Связь с backlog:** уведомления настроек остаются на **notification-service** (`NotificationsSettings — GET/PATCH /notification/settings`); users-service даёт профиль/реквизиты/настройки пользователя — явно развести домены в RFC.
-  - **Step1 + stakeholder** [discovered-by: step1_business, user 2026-03-26]:
-    - **Scope:** интегрировать **весь текущий стек** экранов ветки профиля в `AppNavigator` (не усечённый MVP).
-    - **Баланс/бонусы:** **единственный источник — `GET /serverApi/users/me/balance`**; `WalletContext` и экраны с суммами привести к этому контракту (детали маппинга — `/step3_data`).
-    - **Разделение доменов:** notification channels — notification-service; пересечение с `UpdateSettingsDto` — `/step3_data`.
-  - **Step2 scan** [discovered-by: step2_scan, 2026-03-26] — детали в RFC § Scope & Impact:
-    - Новый API-слой `satib/api/users/*` по образцу `api/notification`; пути axios: **`/users/...`**, не дублировать `/serverApi` (baseURL уже содержит префикс).
-    - **WalletContext** сейчас полностью локальный — конфликт с продуктовым решением; затронуть `Profile`, `MyWallet`, `PaymentMethodModal`, `useAdvertisementActions`.
-    - **Навигация:** заменить ошибочные `Stack.Screen` на `ProfileStack.Screen` в `AppNavigator` `SettingsStack`.
-    - **Swagger gaps:** пустые `UpdateUserDto` / `UpdateSettingsDto` / `DeleteByPhoneDto`; пустое тело ответа `GET /me/balance` в документе — нужны реальные контракты или пробный вызов.
-    - **Реквизиты:** маппинг UI `egghul` → API `ogrn`; 403 «Only business users» — edge-case.
-  - **Step3 data** [discovered-by: step3_data, 2026-03-26] — RFC § **Data Contracts & Types**:
-    - React Query keys: `['users','me']`, `['users','me','balance', params]`, `['users','requisites']`; инвалидация после мутаций и после top-up return.
-    - **Черновик типов:** `UpdateUserPayload`, `UserMeBalanceResponseDto` (с пометкой верификации по live JSON), `mapBalanceDtoToWalletDisplay` — после ответа API.
-    - **WalletContext:** отображаемые балансы только с сервера; локально — суммы top-up / выбор метода / estimated bonus; после оплат — invalidate, не накапливать «фейковый» баланс.
-    - **Уведомления:** три флага из `GET /me` vs гранулярный список vs notification-service — явный продуктовый/backend выбор.
-    - **Delete account:** приоритет `DELETE /users/{id}` с `id` из `GET /me`.
-  - **Step4 edge** [discovered-by: step4_edge, 2026-03-26] — RFC § **Edge Cases & Acceptance Criteria**:
-    - Сеть: offline/timeout, 401/403/404/422/5xx с безопасным UI и redacted логами.
-    - Гонки: двойной save, unmount во время мутации, порядок invalidate после PUT.
-    - Баланс: независимые query me/balance; ошибка только balance не блокирует профиль; по умолчанию без optimistic баланса; top-up return → invalidate.
-    - Delete: guard без `id`; успех → signOut + сброс RQ.
-    - Тест-план: unit мапперы + RNTL connected + опционально Maestro.
-  - **RFC финализирован** (`/generate_rfc` 2026-03-26): `memory-bank/rfc/rfc-users-service-profile-stack-2026-03-26.md` — § **Execution Plan (Microtasks)** M0.1–M6.2, § **Architecture Decisions**, § **Definition of Done**.
-  - **Синхронизация** (`/sync_rfc` 2026-03-26): индекс `memory-bank/rfc.md`, **ADR** `memory-bank/decisions/adr-20260326-users-service-profile-stack.md`, `decisionLog.md` / `progress.md` / `activeContext.md`; RFC § **Sync patch**.
-  - ### Microtasks (synced from RFC Execution Plan)
-  - Phase 0 — навигация и контракт
-  - [ ] **M0.1** Исправить `AppNavigator` `SettingsStack`: все экраны — `ProfileStack.Screen` (scope: mobile, DoD: нет `Stack.Screen` внутри `ProfileStack.Navigator`)
-  - [ ] **M0.2** Верифицировать живым вызовом тело `GET /users/me/balance` и при необходимости `UpdateUserDto` (scope: mobile | shared, DoD: `users.types.ts` совпадает с API)
-  - Phase 1 — API users-service
-  - [ ] **M1.1** `satib/api/users/users.types.ts` (scope: mobile, depends: M0.2)
-  - [ ] **M1.2** `satib/api/users/usersApi.ts` — getMe, updateMe, getMyBalance, getRequisites, upsertRequisites, delete (scope: mobile, depends: M1.1)
-  - [ ] **M1.3** `satib/api/users/index.ts` (scope: mobile, depends: M1.2)
-  - Phase 2 — React Query + мапперы
-  - [ ] **M2.1** `mapBalanceDtoToWalletDisplay` + unit-тесты (scope: mobile, depends: M1.1)
-  - [ ] **M2.2** маппинг реквизитов UI ↔ DTO + unit-тесты (scope: mobile, depends: M1.1)
-  - [ ] **M2.3** hooks/queries/mutations users (scope: mobile, depends: M1.2, M2.1)
-  - Phase 3 — WalletContext
-  - [ ] **M3.1** `WalletProvider`: балансы из `useUserMeBalanceQuery` / sync с RQ (scope: mobile, depends: M2.3)
-  - [ ] **M3.2** Убрать локальный «источник истины» в applyTopUp/Promotion; invalidate balance (scope: mobile, depends: M3.1)
-  - [ ] **M3.3** Invalidate balance в success path `useExternalBrowserFlow` / MyWallet (scope: mobile, depends: M3.1)
-  - Phase 4 — Connected экраны
-  - [ ] **M4.1** `Profile.connected` — данные из me + balance (scope: mobile, depends: M2.3)
-  - [ ] **M4.2** `EditContacts.connected` — prefill + updateMe + guard (scope: mobile, depends: M2.3)
-  - [ ] **M4.3** `EditEmail.connected` — prefill + updateMe (scope: mobile, depends: M2.3)
-  - [ ] **M4.4** `RequisitesSettings.connected` — GET/POST requisites (scope: mobile, depends: M2.2, M2.3)
-  - [ ] **M4.5** Delete account + Settings — DELETE + signOut (scope: mobile, depends: M2.3)
-  - [ ] **M4.6** `NotificationsSettings` — explicit scope без ложного PUT (scope: mobile)
-  - Phase 5 — регрессия баланса
-  - [ ] **M5.1** `useAdvertisementActions` — баланс с сервера/RQ (scope: mobile, depends: M3.1)
-  - [ ] **M5.2** `PaymentMethodModal.connected` — суммы с сервера (scope: mobile, depends: M3.1)
-  - Phase 6 — качество
-  - [ ] **M6.1** Тесты: Profile, Settings, Edit*, Requisites, DeleteAccount, MyWallet (scope: tests, depends: M4*, M5*)
-  - [ ] **M6.2** ReadLints / type-check по scope (scope: mobile, depends: M6.1)
-  - **Next:** `/build` по фазам M0→M6.
+- [ ] **Mobile: Home — backend feed integration (ads + categories)** [task_id: `home-backend-feed-integration-2026-03-27`; discovered-by: plan-creative 2026-03-27]
+  - Creative: `memory-bank/creative/creative-home-backend-feed-integration-2026-03-27.md`
+  - RFC: `memory-bank/rfc/rfc-home-backend-feed-integration-2026-03-27.md` (to create via `/generate_rfc`)
+  - Goal:
+    - подключить `Home` к `GET /serverApi/ads/recommended`, `GET /serverApi/ads`, `GET /serverApi/categories/tree`, `GET /serverApi/categories/{id}`;
+    - сохранить текущую `HomeViewModel` и composition-UI;
+    - ограничить “Для вас” и “Рекомендации для вас” до 120 элементов.
+  - ### Microtasks
+  - [ ] M1. Ads API: добавить `getAds` и `getRecommendedAds` + типы cursor/list response (scope: mobile, depends on none, DoD: методы доступны и типизированы)
+  - [ ] M2. Categories API: добавить client для `tree` и `category by id` (scope: mobile, depends on none, DoD: методы доступны и типизированы)
+  - [ ] M3. Реализовать `useHomeBackendViewModel` (DTO -> `HomeViewModel`) с fallback на `HomeSectionListMockBuilder` (scope: mobile, depends on M1,M2, DoD: пустые/ошибочные ответы не ломают Home)
+  - [ ] M4. Подключить `useHomeBackendViewModel` в `Home.connected.tsx` (scope: mobile, depends on M3, DoD: экран рендерит backend-данные через текущие организмы)
+  - [ ] M5. Лимиты: `featured/recommendations` max 120; accordion/cats согласно текущей разметке (scope: mobile, depends on M3, DoD: соблюдён cap 120 без UI регрессии)
+  - [ ] M6. Validation: `ReadLints` + таргетный тест `Home.screen.test.tsx`, sync docs (`activeContext`, `decisionLog`) (scope: tests/docs, depends on M4,M5, DoD: проверки зелёные, docs синхронизированы)
+
+- [x] **Mobile: AppTextField — adoption/migration (replace TextInput & legacy text fields)** [task_id: `app-text-field-adoption-2026-03-26`; discovered-by: van 2026-03-26]
+  - RFC: `memory-bank/rfc/rfc-app-text-field-global-input-2026-03-26.md`
+  - Archive: `memory-bank/archive/2026-03-27T0100-app-text-field-adoption/`
+  - Goal: постепенно перевести формы на единый `AppTextField`, убрать разрастание локальных инпутов и обеспечить единые focus/scroll/validation паттерны.
+  - Guardrails:
+    - сохранить `testID` контракт (или добавить alias testID на время миграции);
+    - не менять UX/тексты/навигацию, только подмена поля;
+    - не добавлять hex/rgba, использовать токены темы;
+    - длинные формы: использовать `useTextFieldFocusChain` + `useTextFieldAutoScroll` + `useZodTextFieldForm` при необходимости.
+  - ### Microtasks (migration waves)
+  - Phase 0 — inventory
+  - [ ] M0. Поиск и инвентаризация: все прямые `TextInput` (кроме OTP/phone/money) и `SettingsFormTextField*` usages; список файлов + приоритет (scope: mobile, DoD: список путей готов, выделены исключения)
+  - Phase 1 — settings/profile forms (safe-first)
+  - [x] M1. Мигрировать `satib/screens/RequisitesSettings/RequisitesSettings.screen.tsx` текстовые поля на `AppTextField` (scope: mobile, DoD: визуально ок, `pnpm test` таргетно зелёный)
+  - [x] M2. Мигрировать `satib/screens/EditEmail/EditEmail.screen.tsx` на `AppTextField` (scope: mobile, DoD: `testID` сохранён, tests зелёные)
+  - [x] M3. Мигрировать `satib/screens/EditContacts/EditContacts.screen.tsx` на `AppTextField` (scope: mobile, DoD: tests зелёные)
+  - [x] M3.1. Удалить legacy молекулы `SettingsFormTextField` и `SettingsFormTextFieldWithRightIcon` после миграции (scope: mobile, DoD: `rg SettingsFormTextField` = 0, таргетные tests зелёные)
+  - [x] M3.2. `EditContacts`: подключить editable `PhoneField` + country picker + `phone` в `PUT /users/me`; добавить success/error/loading модалки и тест payload на updated phone (scope: mobile, DoD: контактный номер редактируется, запрос уходит с новым phone, tests зелёные)
+  - Phase 2 — modal text fields (where applicable)
+  - [ ] M4. Определить стратегию `ModalTextField`:
+    - либо оставить как специализированную молекулу (textarea/counter),
+    - либо адаптировать на базе `AppTextField` без регрессии counter semantics
+    (scope: mobile, DoD: решение зафиксировано в ADR или в RFC patch + 1 migrated usage)
+  - Phase 3 — long forms patterns
+  - [ ] M5. Выделить shared helper для “форма в списке” (SectionList/FlatList/ScrollView/none) и применить минимум в 1 реальном экране (scope: mobile, DoD: нет дублирования скролл-логики, tests зелёные)
+  - Phase 4 — verification
+  - [x] M6. Таргетный прогон тестов затронутых экранов + Cosmos проверка `AppTextField.fixture` (scope: tests, DoD: зелёно, визуально без регрессии)
+  - [x] M6.1. Добавить/подключить Cosmos fixtures для форм `EditEmail`, `EditContacts`, `RequisitesSettings` + fixture smoke tests (scope: tests, DoD: все 3 fixture suites green)
+  - [x] M6.2. Декомпозировать fat connected в flow hooks: `useEditContactsFlow` и `useEditEmailFlow` (scope: mobile, DoD: connected слои thin, tests зелёные)
 
 - [x] **Mobile: Notifications — интеграция notification-service (feed + ACK + unread-count)** [task_id: `notifications-backend-integration-2026-03-25`; discovered-by: van 2026-03-25] — подключить бэкенд-ленту уведомлений на `satib/screens/Notifications`, добавить ACK (read+dismiss), read-all, и актуальный unread-count для badge “колокольчика”; `actionUrl` в MVP открывает модалку (без deep-link).
   - Swagger: `https://dev.satib.uz/serverApi/notification/docs/swagger.json`
@@ -271,6 +291,26 @@
 ---
 
 ## Previous Tasks (Archived)
+
+- [x] Mobile: NotificationsSettings — local category toggles (storage-only) (archived)
+  - Archive: `memory-bank/archive/2026-03-26T2355-notifications-settings-local-toggle-storage/`
+  - RFC: `memory-bank/rfc/rfc-notifications-settings-local-toggle-storage-2026-03-26.md`
+  - Reflection: `memory-bank/reflection/reflection-notifications-settings-local-toggle-storage-2026-03-26.md`
+  - ADR: `memory-bank/decisions/adr-20260326-notifications-settings-local-toggle-storage.md`
+  - R&D: `memory-bank/creative/rnd-notifications-settings-local-toggle-storage.md`
+
+- [x] DeleteAccount: modal-only migration (remove dedicated screen route) (archived)
+  - Archive: `memory-bank/archive/2026-03-26T2359-delete-account-modal-only/`
+  - Reflection: `memory-bank/reflection/reflection-delete-account-modal-only-2026-03-26.md`
+  - ADR: `memory-bank/decisions/adr-20260326-delete-account-modal-only.md`
+  - R&D: `memory-bank/creative/rnd-delete-account-modal-only.md`
+  - Cursor proposal: `memory-bank/reflection/cursor-update-proposal-delete-account-modal-only-2026-03-26.md`
+
+- [x] Home feed composition refactor + grid constants fix (archived)
+  - Archive: `memory-bank/archive/2026-03-26T1032-home-feed-composition/`
+  - Reflection: `memory-bank/reflection/reflection-home-feed-composition-2026-03-26.md`
+  - ADR: `memory-bank/decisions/adr-20260326-home-feed-composition-and-grid-constants.md`
+  - R&D: `memory-bank/creative/rnd-home-feed-cross-layer-constants.md`
 
 - [x] CTA buttons cleanup: remove `ModalButton`/`PrimaryCtaButton` → unify on `CtaButton` (archived)
   - Archive: `memory-bank/archive/2026-03-25T2300-cta-button-cleanup/`
@@ -544,7 +584,48 @@
 
 ## Backlog (Future Sprints)
 
+- **Moved to Previous Tasks:** `app-text-field-adoption-2026-03-26` → `memory-bank/archive/2026-03-27T0100-app-text-field-adoption/`
+
+- [ ] **Mobile: AppTextField adoption — стратегия для `ModalTextField`** (оставить специализированным textarea/counter или адаптировать на базе `AppTextField` без регрессии semantics) (scope: mobile, priority: medium) [discovered-by: archive, task: app-text-field-adoption-2026-03-26]
+- [ ] **Shared forms: helper для long forms (`SectionList|FlatList|ScrollView|none`)** и пилот минимум на 1 экране (scope: mobile | tests, priority: medium) [discovered-by: archive, task: app-text-field-adoption-2026-03-26]
+
+- **Moved to Previous Tasks:** `requisites-settings-2026-03-26` → `memory-bank/archive/2026-03-26T1809-requisites-settings-2026-03-26/`
+
+- [ ] **Mobile: RequisitesSettings — Location picker: подключить реальный справочник/поиск** (scope: mobile, priority: low) [discovered-by: archive, task: requisites-settings-2026-03-26]
+- [ ] **Tests: RequisitesSettings — расширить покрытие `useRequisitesSettingsFlow`** (happy-path save + blur validation + focus-first-error) (scope: tests, priority: low) [discovered-by: archive, task: requisites-settings-2026-03-26]
+
+- [x] **Mobile: DeleteAccount session cleanup hardening (cookie/bearer parity)** (scope: mobile | tests | security, priority: high) [discovered-by: microtasks]
+  - Context: modal-only flow уже внедрён в `Settings`, но есть gap по cookie session shutdown и end-to-end проверкам полного delete/logout пути.
+  - ### Microtasks
+  - [x] D1. **Cookie transport: явный server/session cleanup** (scope: security, depends on: none, DoD: при delete-flow в `cookie` режиме выполняется явный cleanup серверной сессии/куков через auth runtime (`logout` + `CookieManager.clearAll` гарантированно))
+  - [x] D2. **Integration tests: cookie cleanup assertion** (scope: tests, depends on: D1, DoD: `useDeleteAccountAction.integration.test.tsx` проверяет, что при cookie transport вызван session cleanup, а не только axios delete)
+  - [x] D3. **Integration tests: bearer cleanup assertion** (scope: tests, depends on: none, DoD: интеграционный тест подтверждает последовательность `delete -> signOut -> tokenStore.clearTokens` и что secure token store очищен)
+  - [x] D4. **Connected RNTL full happy-path** (scope: tests, depends on: D1,D3, DoD: тест `Settings.connected` покрывает open delete -> confirm -> успешный flow с верификацией вызовов в правильной последовательности)
+  - [x] D5. **Delete error UX with retry** (scope: mobile, depends on: none, DoD: при ошибке удаления пользователь видит явный status/toast и может повторить действие)
+  - [x] D6. **Logger instantiation stabilization** (scope: mobile, depends on: none, DoD: `ConsoleLogger` в `Settings.connected` не создаётся на каждый рендер (module singleton или `useMemo`))
+
+- [x] **Mobile: DeleteAccount hardening (Restyle + UX + tests)** (scope: mobile | tests, priority: medium) [discovered-by: microtasks]
+  - Context: flow удаления переведён в `satib/screens/Settings` (modal-only); добить UX/модалку/connected UI-тестами и palette cleanup.
+  - ### Microtasks
+  - [x] M1. **Restyle tokens для destructive UI в `ActionModal`** (scope: mobile, depends on: none, DoD: `ActionModal` не содержит hex/rgba для destructive/primary/secondary цветов; использует `theme.colors.modalButton*`)
+  - [x] M1.1 **DeleteAccount: guard “нет userId” → требуется авторизация** (scope: mobile, depends on: none, DoD: если `me.id` отсутствует, модалка удаления не открывается; показывается статус “Нужна авторизация” без silent no-op)
+  - [x] M2. **DeleteAccount: error UX** — показывать `StatusModal`/toast на ошибке удаления + retry (scope: mobile, depends on: M1 optional, DoD: при ошибке удаления пользователь видит понятное сообщение и может повторить; модалка подтверждения закрывается детерминированно)
+  - [x] M3. **RNTL/integration test для `Settings.connected` delete-account flow** (scope: tests, depends on: M2, DoD: тест покрывает open confirm modal → confirm → успешный путь вызывает mutation+signOut; error путь показывает статус/тост)
+  - [x] M4. **Cosmos: сценарий “confirm modal opened”** (scope: tests, depends on: M1, DoD: fixture/fixture-host рендерит состояние с открытой confirm-модалкой без missing providers)
+  - [x] M5. **API error parsing helper (shared)** — axios error → `{ status, message }` (scope: shared, depends on: none, DoD: helper используется минимум в DeleteAccount и ещё одном connected-экране; нет `any`, есть типы)
+
+- [ ] **Navigation cleanup:** убрать/подключить неиспользуемый `HomeRouteStack` в `AppNavigator.tsx` (scope: mobile, priority: low) [discovered-by: archive]
+
+- [ ] **Mobile | shared:** верифицировать **живой JSON** `GET /users/me/balance` (имена полей, типы string/number), при необходимости сузить `UserMeBalanceResponseDto` и `mapBalanceDtoToWalletDisplay` (scope: mobile | shared, priority: medium) [discovered-by: reflect, task: users-service-profile-stack-2026-03-26]
+- [ ] **Tests:** RNTL для `EditContacts.connected` / `RequisitesSettings.connected` / `Settings.connected`(delete-account modal flow) — двойной save, guard DELETE без `id`, 403 реквизитов (scope: tests, priority: medium) [discovered-by: reflect, task: users-service-profile-stack-2026-03-26]
+- [ ] **Tests | infra:** при желании убрать `console.warn` **EXPO_OS** в Jest — выставить `process.env.EXPO_OS` в `jest.setup.ts` до импортов expo-modules (scope: tests, priority: low) [discovered-by: reflect, task: users-service-profile-stack-2026-03-26]
+- [ ] **Product | mobile:** аудит всех продуктовых путей «удалить аккаунт» — везде flow с реальным `DELETE /users/{id}` (нет параллельных модалок без API) (scope: mobile, priority: medium) [discovered-by: archive, task: users-service-profile-stack-2026-03-26]
+- [ ] **Observability:** расширить структурированные логи в `satib/api/users` (стабильные event-id, redaction) по RFC наблюдаемости эпика (scope: mobile, priority: low) [discovered-by: archive, task: users-service-profile-stack-2026-03-26]
+- [ ] **Shared | docs:** опубликовать в OpenAPI/Swagger **схему ответа** `GET /users/me/balance` и наполнить **`UpdateUserDto`** (сверка с клиентскими типами) (scope: shared, priority: medium) [discovered-by: archive, task: users-service-profile-stack-2026-03-26]
+- [ ] **Architecture:** ограничить импорты `Molecules → Organisms` (eslint `import/no-restricted-paths`, dependency-cruiser или аналог) чтобы shared layout-числа жили в `constants/`, а не тянулись из `Organisms/*/utils` (scope: mobile | tests, priority: low) [discovered-by: reflect, task: home-feed-composition-2026-03-26]
+- [ ] **Tests infra (Home):** вынести единый `renderWithProviders` (Restyle + Query + EventBus) для `Home.connected`/связанных connected-тестов, чтобы убрать дубли моков окружения (scope: tests, priority: low) [discovered-by: archive, task: home-feed-composition-2026-03-26]
 - [ ] **Mobile: NotificationsSettings — подключить `GET/PATCH /notification/settings`** (email/sms/inApp) (scope: mobile, priority: high) [discovered-by: archive]
+- **Moved to Previous Tasks:** `notifications-settings-local-toggle-storage-2026-03-26` → `memory-bank/archive/2026-03-26T2355-notifications-settings-local-toggle-storage/`
 - [ ] **Mobile: Notifications — deep-link навигация по `ui.actionUrl`** (router-mapping + guard/fallback) (scope: mobile, priority: medium) [discovered-by: archive]
 - [ ] **UI Kit (CTA buttons):** добавить отдельную “catalog page” в Cosmos (группировка по `variant/size/state`) как дизайн-regression стенд (scope: tests | docs, priority: low) [discovered-by: archive]
 - [ ] **UI Kit (CTA buttons):** нормализовать API `variant` через модель `intent + appearance` (derived variant), если начнёт разрастаться список вариантов (scope: mobile, priority: low) [discovered-by: archive]
@@ -570,13 +651,55 @@
 - [ ] **Shared (optional):** строгий union ключей `colors` / codegen от Polaris — RFC Open Q2 (scope: shared, priority: low) [discovered-by: microtasks]
 
 - [ ] Chat modal parity: подключить `ChatContextActionsModal` и `ChatCategoriesModal` в реальный `ChatDialog` flow (вместо fallback/legacy сценариев), добавить integration tests на action/callback chain (scope: mobile, priority: medium) [discovered-by: microtasks]
-- [ ] Advertisement modal flows: привязать `ListingActionsModal` к реальным handlers (`edit/autorenew/deactivate`) на уровне connected screen (scope: mobile, priority: medium) [discovered-by: microtasks]
-- [ ] Advertisement autorenew: привязать флаг включения к `listingId` и API вместо локального state в `useAdvertisementActions` (scope: shared, priority: high) [discovered-by: reflect]
-- [ ] Advertisement promotions: синхронизировать строку «Автопродление» в `ActivePromotionsModal` с флагом меню «Включить/Отключить автопродление» (scope: mobile, priority: medium) [discovered-by: reflect]
+- [x] Advertisement modal flows: привязать `ListingActionsModal` к реальным handlers (`edit/autorenew/deactivate`) на уровне connected screen (scope: mobile, priority: medium) [discovered-by: microtasks]
+  - [ ] M0. Убедиться, что connected-слой не “толстый”: вынести VM/VM-builder в hook (например `useAdvertisementScreenVm`) и оставить `Advertisement.connected.tsx` pass-through (DoD: connected не содержит большой логики/веток по фильтрам/статусам)
+  - [x] M1. Добавить обязательный selected ad context в VM (`selectedAdId`, опционально `selectedPaidStatus`), чтобы модалки/сheets вызывали backend с реальным id объявления (DoD: `archive/bump-free/promote` используют adId не из заглушек)
+  - [x] M2. Ввести loader/model-стейт для UI: `isListLoading`, `isFetchingMore`, `errorText`, `isCommandInProgress` (DoD: все CTA в модалках/листе блокируются при выполнении команды)
+  - [x] M3. В “В разработке” модалке указывать причину и конкретный gap: edit flow / reels mapping / неожиданные paidStatus codes (DoD: тестID `advertisement-in-development` открывается на соответствующих сценариях)
+  - [ ] M4. Если в проекте принят паттерн `IndexViewConnector/IndexConnectorView` — проверить и при необходимости перенести advertisement-screen на него (DoD: connected остаётся thin, а VM/handlers доступны из единого слоя)
+- [x] Advertisement autorenew: привязать флаг включения к `listingId` и API вместо локального state в `useAdvertisementActions` (scope: shared, priority: high) [discovered-by: reflect]
+  - [x] M0. При toggle автопродления вызывать `POST /serverApi/ads/{id}/bump-free` и синхронно обновлять карточку/label по результату (DoD: карточки не расходятся с сервером после повторного открытия экрана)
+  - [x] M1. Во время мутации блокировать повторные тапы/CTA (`isCommandInProgress`) (DoD: нет второй мутации, UI остаётся в одном state до ответа)
+- [x] Advertisement promotions: синхронизировать строку «Автопродление» в `ActivePromotionsModal` с флагом меню «Включить/Отключить автопродление» (scope: mobile, priority: medium) [discovered-by: reflect]
+  - [x] M0. Привести mapping promotionId/serviceCode и убедиться, что `paynet/wallet/click/payme` корректно маппятся в `DirectPromoteAdDto.method` (DoD: unit-test маппера + корректный payload в promote mutation)
+  - [x] M1. Для promotionId, у которых нет точного backend mapping (например `reels`), открывать модалку «В разработке» с причиной (DoD: `advertisement-in-development` появляется и повторно открывается корректно)
 - [ ] PaymentMethodModal: блокировать submit при выборе кошелька и недостаточном балансе; опционально CTA «Пополнить» (scope: mobile, priority: medium) [discovered-by: reflect]
-- [ ] Tests: RNTL для `useAdvertisementActions` — выбор типа продвижения, `advertisePayAmount`, автопродление success/fail модалки (scope: tests, priority: medium) [discovered-by: reflect]
-- [ ] Advertisement statuses modal: подключить выбор статуса к реальной фильтрации списка (all/active/inactive/moderation/archive) вместо close-only поведения (scope: mobile, priority: medium) [discovered-by: microtasks]
-- [ ] Advertisement statuses counts: считать значения из фактического source списка/API вместо hardcoded значений (scope: shared, priority: medium) [discovered-by: microtasks]
+  - [x] M0. Добавить проверку баланса на стороне UX/connected и отключить submit (DoD: при недостатке кнопка не активна и нет сетевого запроса)
+- [x] Tests: RNTL для `useAdvertisementActions` — выбор типа продвижения, `advertisePayAmount`, автопродление success/fail модалки (scope: tests, priority: medium) [discovered-by: reflect]
+  - [x] M0. Тестировать сценарии блокировки double-submit при `isCommandInProgress` и переходы по результатам promote/bump-free (DoD: tests проверяют появление success/fail модалок)
+  - [x] M1. Connected wiring tests: выбор действия на карточке сохраняет `selectedAdId` и вызывает нужную мутацию с правильным `adId` (DoD: `Advertisement.connected.test.tsx` покрывает `promote/bump-free/archive` happy-path через mocks)
+- [ ] Advertisement statuses modal: подключить выбор статуса к реальной фильтрации списка (all/active/unpublished/moderation/archive) вместо close-only поведения; переименовать неоднозначный `inactive` ключ в `unpublished` и синхронизировать тексты/переводы (scope: mobile, priority: medium) [discovered-by: microtasks]
+  - [x] M0. Синхронизировать ключ статуса `unpublished` по UI/fixtures/types/перемычкам; убрать `inactive` из названий
+  - [x] M0.1. В `Lingui` завести/использовать сообщения для всех label’ов статусов и описаний “В разработке” (акцент: `unpublished` -> “Неопубликованные”) (DoD: нет “Неактивные/муковые” старых сообщений; сборка переводов проходит)
+  - [ ] M1. Доработать backend mapping для `unpublished` и выбрать стратегию фильтрации (multi-request merge vs in-development fallback)
+  - [ ] M2. Протянуть `unpublished` в `GET /serverApi/ads/my` и проверить, что пагинация/сортировка корректны на сквозном тесте
+- [x] Advertisement statuses counts: считать значения из фактического source списка/API вместо hardcoded значений (scope: shared, priority: medium) [discovered-by: microtasks]
+
+- [x] **My Ads list production-ready (ads-service):** довести список до прод‑поведения: поиск по названию, фильтры статуса, “С фото” как фильтр, стабильная пагинация, UX ошибок offline/401/5xx (scope: mobile, priority: high) [discovered-by: plan-creative]
+  - Archive: `memory-bank/archive/2026-03-27T1300-my-ads-ads-service-full-actions/`
+  - [x] M0. Синхронизировать DTO под Swagger: `AdListItemDto` (в т.ч. `previewUrl`, `paidStatus: AdPaidStatusDto[]`) + tolerant parsing `/ads/my` (schema `data`, но пример `items`) (DoD: нет `any`, маппинг покрыт unit-тестом) — завершено частично, оставшиеся улучшения перенесены в backlog.
+  - [x] M1. `useAdvertisementMyAdsPagination`: добавить `isListLoading/isFetchingMore/errorText/retry`, корректный `hasMore` по `total`, и `appendItems()` в `ScrollPaginatedFlatList` на load-more (DoD: список реально растёт при скролле)
+  - [x] M2. Поиск: заменить “поиск по брендам” на **поиск по названию объявления** (input → query `search`) (DoD: ввод меняет список, debounce не спамит API)
+  - [x] M3. Статусы: реальная фильтрация по `status` из Swagger (`ACTIVE/PENDING_MODERATION/ARCHIVED/...`), `unpublished` оставить как “В разработке” до решения union-статусов (DoD: остальные статусы работают end-to-end)
+  - [x] M4. “С фото” как filter (не только sort): post-filter `photos.length>0 || previewUrl` + autofill страниц (если страница пустая) (DoD: включение фильтра не даёт пустой список при наличии фото дальше)
+  - [x] M5. Ошибки/unauthorized/offline: показывать понятный empty/error state (offline, 401 “нужно войти”, 5xx) с retry; текст через `parseApiError` (DoD: ошибка не “глотается” в catch)
+  - [x] M6. Tests: hook/connected tests на query params (search/status/page/limit) + error UX (offline/401) (DoD: таргетный jest прогон зелёный)
+  - [x] M7. Reflect artifacts: зафиксировать решения и риски (reflection + ADR + R&D + cursor proposal) (DoD: документы созданы и добавлены в `decisionLog.md`)
+
+- [ ] Advertisement filter/UX: фильтр «С фото» привести к единой семантике с list/pagination (backend-параметр при наличии; иначе описать компромисс post-filter на странице: будет ли `listHasMore` соответствовать реальным данным) (scope: mobile, priority: medium) [discovered-by: microtasks]
+- [ ] Advertisement error model: описать маппинг `401/403` (sign-out/нет доступа), `400` (validation), `404/501` (“скоро после обновления сервера”) и решить где показываем (ActionModal/ModalState/toast) (scope: mobile, priority: medium) [discovered-by: microtasks]
+- [ ] Advertisement status countdown: при необходимости добавить периодический soft-refresh/tick для `activeUntil` на длинной сессии, чтобы текст “Активно еще N дней” не устаревал без перезахода (scope: mobile, priority: low) [discovered-by: reflect]
+- [ ] Promotions icon registry guard: добавить unit-test, который валидирует что все `iconName` из `Advertisement.promotions.catalog.ts` зарегистрированы в `components/Modal/assets` (scope: tests, priority: low) [discovered-by: reflect]
+- [ ] Advertisement address formatter: выделить единый helper форматирования адреса (`addressRaw/address/city_name/region_name`) для переиспользования в карточках/списках (scope: shared, priority: low) [discovered-by: archive]
+
+- [x] Advertisement actions API (ads-service): реализовать мутации без `bulk` — `POST /serverApi/ads/{id}/promote`, `POST /serverApi/ads/{id}/bump-free`, `PATCH /serverApi/ads/{id}/archive` (scope: mobile, priority: high) [discovered-by: microtasks]
+  - [x] M0. Добавить API-методы в `satib/api/ads/*` + типы payload/response по Swagger (DoD: методы доступны из `adsApi` и покрыты минимальными unit-тестами маппинга)
+  - [x] M1. Подключить мутации в `useAdvertisementActions` (или отдельные hooks) с `isCommandInProgress` и обновлением списка (invalidate/refetch) (DoD: после успеха список отражает новое состояние без ручного перезахода)
+  - [x] M2. Обработать `404/501` как “фича появится после обновления сервера” и показывать понятный текст (DoD: UX соответствует error model задаче выше)
+
+- [x] ActivePromotionsModal: перейти от моков к данным `paidStatus` из `GET /serverApi/ads/my` (scope: mobile, priority: medium) [discovered-by: microtasks]
+  - [x] M0. Замаппить известные `paidStatus`/коды на UI-пакеты (DoD: модалка показывает реальное активное продвижение для карточки)
+  - [x] M1. На неизвестные коды показывать «В разработке» с указанием кода/поля (DoD: модалка содержит причину “нет маппинга paidStatus”)
 
 - [ ] Universal Search Modal: мигрировать остальные существующие модалки выбора на `SearchableListModal` после стабилизации первой интеграции (scope: mobile, priority: low) [discovered-by: microtasks]
 - [ ] Universal Search Modal: вынести remote orchestration (`latest-only`, query/load-more state) в shared hook `useRemoteSearchModal` (scope: mobile, priority: medium) [discovered-by: reflect]

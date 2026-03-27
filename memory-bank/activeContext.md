@@ -1,83 +1,46 @@
 # Active Context
 
-**Status**: RFC synced — готов `/build` (users-service-profile-stack)  
-**Last Updated**: 2026-03-26 (`/sync_rfc`)
+**Active task_id**: `home-backend-feed-integration-2026-03-27`  
+**Status**: PLAN completed (`/plan-creative`), ready for RESULT tracking  
+**Last Updated**: 2026-03-27
 
-## Note (2026-03-25)
+## Current phase
 
-- Archived quick cleanup: `memory-bank/archive/2026-03-25T2300-cta-button-cleanup/`
+### PHASE: PLAN → RESULT
 
-## Recently done
+- Запущен creative-pass для интеграции `Home` с backend (`ads-service` + `categories-service`).
+- Выбран подход: backend orchestration в hook с fallback на mock VM.
+- План и microtasks синхронизированы в `memory-bank/tasks.md`.
 
-- Archive: `memory-bank/archive/2026-03-25T1900-auth-cookie-transport/`
-- Archive: `memory-bank/archive/2026-03-26T2000-cta-button-ui-kit/` (UI Kit — CTA buttons)
-- Reflect: `memory-bank/reflection/reflection-cta-button-replacements-2026-03-26.md` (CTA buttons replacements)
-- Archive: `memory-bank/archive/2026-03-26T2100-cta-button-replacements/` (CTA buttons replacements — Approach B)
-- Reflect: `memory-bank/reflection/reflection-cosmos-fixtures-and-test-hardening-2026-03-26.md` (Cosmos fixtures + Jest hardening + auth resend UX)
-- Reflect: обновление стилей `HomeOfferCardFeatured` и mock-картинок аккордеона в `HomeSectionListMockBuilder`
+## Notes
 
-## Next
+- Creative doc: `memory-bank/creative/creative-home-backend-feed-integration-2026-03-27.md`.
+- Релевантные ADR/R&D переиспользованы, новый ADR не требуется.
+- После кодовой верификации обновить статусы M1–M6 и подготовить RFC-файл задачи.
+# Active Context
 
-- **Активная задача:** `users-service-profile-stack-2026-03-26` — микротаски **M0.1–M6.2** в `memory-bank/tasks.md`; RFC + § Sync patch; **ADR** `memory-bank/decisions/adr-20260326-users-service-profile-stack.md`.
-- **Следующий шаг:** **`/build`** по фазам M0→M6.
-- Технический долг: `AppNavigator.tsx` → `SettingsStack`: `Stack.Screen` внутри `ProfileStack.Navigator` — исправление в RFC execution plan.
+**Active task_id**: `my-ads-ads-service-full-actions-2026-03-27`  
+**Status**: `/reflect` завершен для `satib/screens/advertisement-screen` (экран “Мои объявления”).  
+**Last Updated**: 2026-03-27
 
-- Start a new task with `/van` (or pick from `memory-bank/tasks.md` → Backlog).
+## Goal (Sprint)
 
-- Инициализирован VAN для унификации модальных окон в `satib/components/Modal`.
-- Зафиксирована задача в `memory-bank/tasks.md` с microtasks M1-M9:
-  - shared molecules (`ModalHeader`, варианты option-row),
-  - normalization typography/styles,
-  - refactor пропсов + tests + Cosmos fixtures.
-- Создан RFC-драфт:
-  - `memory-bank/rfc/rfc-modal-system-unification-2026-03-24.md` (Step 1: business requirements, NFR, unknowns).
-- Зафиксированы решения Step 1:
-  - controlled visual cleanup допустим;
-  - единый close contract: `showCloseButton?: boolean`, `closeLabel?: string`;
-  - добавлен mandatory scope на unified `empty/error` state для модалок.
-- Step 2 (scan) выполнен:
-  - определены зоны impact (`satib/components/Modal/*`, `Molecules/Modal/*`, fixtures/tests, modal index exports);
-  - зафиксированы ключевые риски миграции (`testID` stability, callback regressions, typography drift);
-  - findings добавлены в `tasks.md` с тегом `[discovered-by: step2_scan]`.
-- Дополнительные требования пользователя зафиксированы:
-  - единый `ModalButton` contract (size/weight/variants);
-  - отдельный `ModalAppHeader`/`ModalHeader`;
-  - вынос modal utils/assets в dedicated слой;
-  - migration `expo-symbols` -> SVG в модалках.
-- Step 3 (data) выполнен:
-  - зафиксированы новые shared type contracts (`ModalHeader`, `ModalButton`, `ModalState`, `ModalOptionItem`, `ModalIconName`);
-  - описан data flow миграции (connected -> mapper -> shared molecules);
-  - добавлены Step3 findings в `tasks.md` (`F3`, `F4`, `F5`).
-- Step 4 (edge) выполнен:
-  - добавлены edge-cases для close/buttons/options/state/SVG migration;
-  - зафиксированы деградационные сценарии и observability events для modal lifecycle;
-  - добавлены Step4 findings в `tasks.md` (`F6`, `F7`, `F8`).
-- `/sync_rfc` выполнен:
-  - RFC дополнен секциями Architecture Decisions и R&D References;
-  - создан ADR `memory-bank/decisions/adr-20260324-modal-system-unification.md`;
-  - создан R&D `memory-bank/creative/rnd-modal-system-unification.md`;
-  - задача в `tasks.md` синхронизирована с RFC/ADR/R&D ссылками.
-- `/microtasks` выполнен:
-  - восстановлен canonical RFC `memory-bank/rfc/rfc-modal-system-unification-2026-03-24.md` с `Execution Plan (Microtasks)`;
-  - активная задача в `tasks.md` разложена в 13 атомарных microtasks по фазам (contracts -> migration -> quality gates);
-  - у каждого microtask явно заданы scope, dependencies и DoD.
-- `/sync_rfc` (повторно, с каноничным контентом) выполнен:
-  - RFC обновлен полным содержимым (sections Step1-Step4 + Execution Plan + Test Plan);
-  - ADR файл восстановлен из пустого состояния;
-  - R&D файл восстановлен и привязан к активной задаче.
-- `/microtasks` (повторно) выполнен:
-  - проверено соответствие `tasks.md` блоку `Step-by-step Execution Plan` в RFC;
-  - структура микротасков уже консистентна (13 атомарных шагов, scope/depends on/DoD присутствуют);
-  - новые backlog пункты не выявлены.
-- Следующий рекомендуемый шаг: `/build` для реализации.
+Подключить “полный набор” действий экрана **«Мои объявления»**:
 
-### Recently Archived
+- список (`GET /serverApi/ads/my`) + фильтры/поиск + пагинация;
+- рекламирование (`POST /serverApi/ads/{id}/promote`);
+- автопродление (`POST /serverApi/ads/{id}/bump-free`);
+- деактивация/архив (`PATCH /serverApi/ads/{id}/archive`);
+- **без `bulk`**.
 
-- `home-marketing-organisms`:
-  - Archive: `memory-bank/archive/2026-03-19T1525-home-marketing-organisms/`
-  - Reflection: `memory-bank/reflection/reflection-home-marketing-organisms-2026-03-19.md`
-  - RFC: `memory-bank/rfc/rfc-home-marketing-organisms.md`
-  - Post-reflect sync: test coverage and open items updated
+Всё, что сейчас неясно/не закрыто контрактом (редактирование, `reels`, несостыковки DTO/метрик, неизвестные `paidStatus`) — показывать через модалку **«В разработке»** с причиной.
+
+## Current phase
+
+### PHASE: RESULT → DOCS
+
+- Результаты реализации и reflect-артефакты зафиксированы в `memory-bank/reflection/`, `memory-bank/decisions/`, `memory-bank/creative/`.
+- Следующий шаг: выполнить `/archive` для immutable snapshot задачи `my-ads-ads-service-full-actions-2026-03-27`.
 
 ---
 

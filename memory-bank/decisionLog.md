@@ -1,14 +1,93 @@
 # Decision Log
 
-**Updated**: 2026-03-26  
+**Updated**: 2026-03-27  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### Plan-Creative (2026-03-27) — home-backend-feed-integration-2026-03-27
+
+- **Creative:** `memory-bank/creative/creative-home-backend-feed-integration-2026-03-27.md`
+- **ADR:** нового файла нет (используются существующие решения):
+  - `memory-bank/decisions/adr-20260326-home-feed-composition-and-grid-constants.md`
+  - `memory-bank/decisions/adr-20260327-my-ads-runtime-cache-overlay-and-status-mapping.md`
+  - `memory-bank/decisions/adr-20260325-notifications-backend-integration.md`
+- **R&D:** нового файла нет; reused:
+  - `memory-bank/creative/rnd-home-feed-cross-layer-constants.md`
+  - `memory-bank/creative/rnd-my-ads-runtime-cache-and-status-mapping.md`
+
+### Reflect (2026-03-26) — users-service-profile-stack
+
+- **Reflection:** `memory-bank/reflection/reflection-users-service-profile-stack-2026-03-26.md`
+- **R&D:** `memory-bank/creative/rnd-users-service-profile-stack-2026-03-26.md` (RQ + WalletProvider vs альтернативы)
+- **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-users-service-profile-stack-2026-03-26.md`
+- **Cursor proposal (DeleteAccount / backend integration):** `memory-bank/reflection/cursor-update-proposal-delete-account-backend-integration-2026-03-26.md`
+- **ADR:** без нового файла; решения эпика в [ADR-20260326-users-profile](decisions/adr-20260326-users-service-profile-stack.md)
+
+### Reflect (2026-03-26) — delete-account-modal-only-2026-03-26
+
+- **Reflection:** `memory-bank/reflection/reflection-delete-account-modal-only-2026-03-26.md`
+- **R&D:** `memory-bank/creative/rnd-delete-account-modal-only.md`
+- **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-delete-account-modal-only-2026-03-26.md`
+- **ADR:** [ADR-20260326-delete-account-modal-only](decisions/adr-20260326-delete-account-modal-only.md) — удаление route-экрана `DeleteAccount` и переход на modal-only flow в `Settings`.
+
+### Reflect (2026-03-27) — delete-account hardening
+
+- **Reflection:** `memory-bank/reflection/reflection-delete-account-hardening-2026-03-27.md`
+- **R&D:** `memory-bank/creative/rnd-20260327-api-error-parsing-and-modal-cta-variants.md`
+- **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-delete-account-hardening-2026-03-27.md`
+- **ADR:** [ADR-20260327-delete-account-hardening](decisions/adr-20260327-delete-account-hardening-ui-error-and-modal-tokens.md) — error parsing через `parseApiError` в connected-слое + modal CTA variants на `theme.colors.modalButton*`.
+
+### Reflect (2026-03-27) — my-ads-ads-service-full-actions-2026-03-27
+
+- **Reflection:** `memory-bank/reflection/reflection-my-ads-ads-service-full-actions-2026-03-27.md`
+- **R&D:** `memory-bank/creative/rnd-my-ads-runtime-cache-and-status-mapping.md`
+- **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-my-ads-ads-service-full-actions-2026-03-27.md`
+- **ADR:** [ADR-20260327-my-ads-runtime](decisions/adr-20260327-my-ads-runtime-cache-overlay-and-status-mapping.md) — cache-first list runtime (LRU + overlay policy), tolerant `/ads/my` parsing, dynamic active status from `paidStatus.activeUntil`, и icon-registry compatibility rule для promotions modal.
+
+### Archive (2026-03-27) — my-ads-ads-service-full-actions-2026-03-27
+
+- **Immutable snapshot:** `memory-bank/archive/2026-03-27T1300-my-ads-ads-service-full-actions/` (README + snapshots RFC/ADR/R&D/reflection/proposal/tasks/progress)
+
+### Reflect (2026-03-26) — requisites-settings-2026-03-26
+
+- **Reflection:** `memory-bank/reflection/reflection-requisites-settings-2026-03-26.md`
+- **R&D:** `memory-bank/creative/rnd-requisites-settings-form-architecture.md`
+- **ADR:** [ADR-20260326-requisites-settings-local-draft](decisions/adr-20260326-requisites-settings-local-draft-and-validation.md) — RequisitesSettings: Zod validation + local draft/lastSaved + picker inputs + StatusModal share/preview.
+- **Archive:** `memory-bank/archive/2026-03-26T1809-requisites-settings-2026-03-26/`
+
+### Reflect (2026-03-26) — app-text-field-adoption-2026-03-26
+
+- **Reflection:** `memory-bank/reflection/reflection-app-text-field-adoption-2026-03-26.md`
+- **R&D:** `memory-bank/creative/rnd-app-text-field-standardization.md`
+- **ADR:** [ADR-20260326-app-text-field-standardization](decisions/adr-20260326-app-text-field-standardization.md) — стандартизируем формы на `AppTextField`, legacy `SettingsFormTextField*` удаляем после миграции первых экранов; для `EditContacts` phone остаётся специализированным editable `PhoneField` с country picker и `phone` в update payload; профильные connected-экраны декомпозируем через `use<Screen>Flow`.
+
+### Archive (2026-03-27) — app-text-field-adoption-2026-03-26
+
+- **Immutable snapshot:** `memory-bank/archive/2026-03-27T0100-app-text-field-adoption/` (README + snapshots reflection/ADR/R&D/RFC/tasks/progress)
+
+### Archive (2026-03-26) — users-service-profile-stack
+
+- **Immutable snapshot:** `memory-bank/archive/2026-03-26T2230-users-service-profile-stack/` (README + снапшоты tasks/progress, RFC, ADR, R&D, reflection, cursor proposal)
+- **ADR (оригинал):** `memory-bank/decisions/adr-20260326-users-service-profile-stack.md`
+
+### Archive (2026-03-26) — delete-account-modal-only-2026-03-26
+
+- **Immutable snapshot:** `memory-bank/archive/2026-03-26T2359-delete-account-modal-only/` (README + snapshots reflection/ADR/R&D/proposal/tasks/progress)
+- **ADR (оригинал):** `memory-bank/decisions/adr-20260326-delete-account-modal-only.md`
 
 ### Sync RFC (2026-03-26)
 
 - **`/sync_rfc` (users-service ↔ Profile stack):** canonical `memory-bank/rfc/rfc-users-service-profile-stack-2026-03-26.md` — § Sync patch; **микротаски M0.1–M6.2** перенесены в **`memory-bank/tasks.md`** под активную задачу `users-service-profile-stack-2026-03-26`.
 - **ADR:** `memory-bank/decisions/adr-20260326-users-service-profile-stack.md` — axios `/users/...`, React Query, баланс только из `GET /users/me/balance`, DELETE аккаунта, границы NotificationsSettings; **amend** к `adr-20260326-wallet-context-promotions-flow.md` по источнику отображаемых балансов.
 - **Индекс:** `memory-bank/rfc.md` — запись `users-service-profile-stack-2026-03-26` (актуализирована ранее при generate_rfc).
+- **`/sync_rfc` (NotificationsSettings local toggles):** `memory-bank/rfc/rfc-notifications-settings-local-toggle-storage-2026-03-26.md` — storage-only persist гранулярных toggles (без backend), **SyncStorage/MMKV**; микротаски M1–M4 добавлены в `memory-bank/tasks.md`, индекс `memory-bank/rfc.md` обновлён.
+- **`/sync_rfc` (AppTextField global input):** `memory-bank/rfc/rfc-app-text-field-global-input-2026-03-26.md` — канонический `AppTextField` (states, ref focus/blur), focus-chain + auto-scroll modes (`sectionList|flatList|scrollView|none`), Zod form validation + Jest/Cosmos coverage; индекс `memory-bank/rfc.md` обновлён.
+
+### Reflect (2026-03-26) — notifications-settings-local-toggle-storage
+
+- **Reflection:** `memory-bank/reflection/reflection-notifications-settings-local-toggle-storage-2026-03-26.md`
+- **R&D:** `memory-bank/creative/rnd-notifications-settings-local-toggle-storage.md`
+- **ADR:** [ADR-20260326-notifications-settings-local-toggle-storage](decisions/adr-20260326-notifications-settings-local-toggle-storage.md) — persisted toggles + live invalidation через `uiEventBus`.
 
 ### Debrief (2026-03-24)
 
@@ -29,6 +108,7 @@
 
 ### ADR (2026-03-26)
 
+- [ADR-20260326-home-feed](decisions/adr-20260326-home-feed-composition-and-grid-constants.md) — Home feed: connected/view для карусели подкатегорий, выделение parallax-организма, mock builder + hooks; shared grid constants в `constants/homeSubcategoriesGrid.ts` (2026-03-26)
 - [ADR-20260326-users-profile](decisions/adr-20260326-users-service-profile-stack.md) — users-service: профиль + баланс с `GET /users/me/balance`, RQ, amend wallet ADR по отображаемым суммам (`/sync_rfc` 2026-03-26)
 - [ADR-20260326](decisions/adr-20260326-restyle-polaris-default.md) — **базовая тема: Restyle + Polaris tokens** (внутреннее имя стека: «React Native Crystal»); supersede ADR-20260325.
 - [ADR-20260326-map-picker](decisions/adr-20260326-category-filters-map-picker-yandex-google-fallback.md) — **CategoryFiltersMapPicker:** Яндекс.Карты при наличии ключа, **Google Maps (react-native-maps)** как fallback без ключа; iOS MapKit через Expo config plugin (`withYandexMaps.js`).
