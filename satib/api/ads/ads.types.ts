@@ -52,6 +52,12 @@ export type AdListResponseDto = {
   total: number;
 };
 
+export type AdsCursorPaginationResponseDto = {
+  data: AdListItemDto[];
+  nextCursor?: string | null;
+  hasMore?: boolean;
+};
+
 export type PromoteAdMethodDto = 'INTERNAL' | 'CLICK' | 'PAYME';
 
 export type PromoteAdServiceCodeDto =

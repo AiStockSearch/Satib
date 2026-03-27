@@ -5,6 +5,7 @@ import { redactFields } from '@/core/logger/Logger';
 import type {
   AdListItemDto,
   AdListResponseDto,
+  AdsCursorPaginationResponseDto,
   ArchiveAdResponseDto,
   BumpFreeResponseDto,
   DirectPromoteAdDto,
@@ -28,6 +29,13 @@ export type GetMyAdsParams = {
   sort?: 'date_desc' | 'date_asc' | 'views_desc' | 'RANK_DESC' | 'RANK_ASC';
   expires_in?: 'soon' | 'expired';
   page?: number;
+  limit?: number;
+};
+
+export type GetAdsParams = {
+  categoryId?: string;
+  userId?: string;
+  cursor?: string;
   limit?: number;
 };
 
@@ -74,6 +82,37 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
     return normalizeMyAdsResponse(resp.data);
   }
 
+  function normalizeCursorAdsResponse(input: unknown): AdsCursorPaginationResponseDto {
+    if (!input || typeof input !== 'object') {
+      return { data: [], nextCursor: null, hasMore: false };
+    }
+    const x = input as any;
+    const data = Array.isArray(x.data) ? x.data : Array.isArray(x.items) ? x.items : [];
+    const nextCursor = typeof x.nextCursor === 'string' ? x.nextCursor : null;
+    const hasMore = typeof x.hasMore === 'boolean' ? x.hasMore : Boolean(nextCursor);
+    return { data, nextCursor, hasMore };
+  }
+
+  async function getAds(params: GetAdsParams = {}): Promise<AdsCursorPaginationResponseDto> {
+    const query = {
+      categoryId: params.categoryId,
+      userId: params.userId,
+      cursor: params.cursor,
+      limit: params.limit,
+    };
+    if (shouldLog) logger.info('ads.list.request', redactFields({ queryKeys: Object.keys(query) }));
+    const resp = await http.get('/ads', { params: query });
+    if (shouldLog) logger.info('ads.list.response', redactFields({ status: resp.status, hasItems: Boolean(resp.data?.data?.length) }));
+    return normalizeCursorAdsResponse(resp.data);
+  }
+
+  async function getRecommendedAds(): Promise<AdListResponseDto> {
+    if (shouldLog) logger.info('ads.recommended.request', redactFields({}));
+    const resp = await http.get('/ads/recommended');
+    if (shouldLog) logger.info('ads.recommended.response', redactFields({ status: resp.status, hasItems: Boolean(resp.data?.data?.length) }));
+    return normalizeMyAdsResponse(resp.data);
+  }
+
   async function promoteAd(adId: string, payload: DirectPromoteAdDto): Promise<PromoteAdResponseDto> {
     if (shouldLog) {
       logger.info('ads.promote.request', redactFields({ adId, method: payload?.method, servicesCount: payload?.services?.length ?? 0 }));
@@ -98,6 +137,8 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
   }
 
   return {
+    getAds,
+    getRecommendedAds,
     getMyAds,
     promoteAd,
     bumpFree,

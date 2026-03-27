@@ -7,7 +7,7 @@ import { useEventBusListener } from '@/core/react/AppCoreProvider';
 import { useQueryClient } from '@tanstack/react-query';
 
 import { HomeView } from './Home.screen';
-import { useHomeHeaderActions, useHomeMockViewModel, useHomeNavigationHandlers } from './hooks';
+import { useHomeBackendViewModel, useHomeHeaderActions, useHomeNavigationHandlers } from './hooks';
 
 type Props = NativeStackScreenProps<AppStackParamList, 'Home'>;
 
@@ -15,7 +15,7 @@ export function HomeScreen({ navigation }: Props) {
   const qc = useQueryClient();
   // запрос на количество непрочитанных уведомлений
   const unreadQuery = useNotificationUnreadCountQuery();
-  const vm = useHomeMockViewModel();
+  const vm = useHomeBackendViewModel();
   // хендлеры нажатий
   const { onPressItem, onPressCategory, onPressNotifications } = useHomeNavigationHandlers(
     navigation.navigate as (screen: string, params?: unknown) => void
