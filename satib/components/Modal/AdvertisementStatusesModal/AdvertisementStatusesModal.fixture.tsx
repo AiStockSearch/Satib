@@ -8,7 +8,7 @@ export default {
       items={[
         { id: 'all', label: 'Все объявления', count: 2 },
         { id: 'active', label: 'Активные', count: 1 },
-        { id: 'inactive', label: 'Неактивные', count: 0 },
+        { id: 'unpublished', label: 'Неопубликованные', count: 0 },
         { id: 'moderation', label: 'На модерации', count: 1 },
         { id: 'archive', label: 'Архив', count: 0 },
       ]}
@@ -30,7 +30,7 @@ export default {
       items={[
         { id: 'all', label: 'Все объявления', count: 128 },
         { id: 'active', label: 'Активные', count: 64 },
-        { id: 'inactive', label: 'Неактивные', count: 21 },
+        { id: 'unpublished', label: 'Неопубликованные', count: 21 },
         { id: 'moderation', label: 'На модерации', count: 18 },
         { id: 'archive', label: 'Архив', count: 25 },
       ]}

@@ -3,8 +3,6 @@ import React, { memo, useMemo } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { SvgXml } from 'react-native-svg';
-
-import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 
@@ -27,7 +25,7 @@ function createListingModerationStyles(colors: AppRestyleTheme['colors']) {
         width: s(35),
         height: vs(35),
         borderRadius: 10,
-        backgroundColor: colors.ctaGhostBgPressed,
+        backgroundColor: colors.figmaBgTertiary,
         alignItems: 'center',
         justifyContent: 'center',
     },

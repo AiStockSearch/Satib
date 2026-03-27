@@ -24,7 +24,7 @@ function createListingActiveStyles(colors: AppRestyleTheme['colors']) {
       width: s(35),
       height: vs(35),
       borderRadius: 10,
-      backgroundColor: colors.ctaGhostBgPressed,
+      backgroundColor: colors.figmaBgTertiary,
       alignItems: 'center',
       justifyContent: 'center',
     },
