@@ -1,11 +1,13 @@
 import React, { memo, useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
+import { SvgXml } from 'react-native-svg';
 
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
 import { Typography } from '@/components/Typography';
+import { getPhoneFlagSvg } from '@/utils/phone';
 import type { AuthCountryOption, AuthFlagSelectModalProps } from './AuthFlagSelectModal.types';
 
 export const AUTH_COUNTRY_OPTIONS: AuthCountryOption[] = [
@@ -50,7 +52,14 @@ export const AuthFlagSelectModal = memo(function AuthFlagSelectModal({
           borderColor: colors.authStubCtaBg,
         },
         left: { flexDirection: 'row', alignItems: 'center', gap: s(10), flex: 1 },
-        emoji: { fontSize: ms(18) },
+        emoji: {
+          width: s(30),
+          height: vs(20),
+          borderRadius: ms(6),
+          borderWidth: ms(1),
+          borderColor: colors.settingsCardBorder,
+          overflow: 'hidden',
+        },
         right: { opacity: 0.7 },
         textPrimary: { color: colors.foregroundRegular },
         textSecondary: { color: colors.foregroundRegular, opacity: 0.7 },
@@ -79,12 +88,10 @@ export const AuthFlagSelectModal = memo(function AuthFlagSelectModal({
               }}
             >
               <View style={styles.left}>
-                <Typography variant='span' style={[styles.textPrimary, styles.emoji]}>
-                  {opt.flagEmoji}
-                </Typography>
-                  <Typography variant='span' weight='medium' style={styles.textPrimary} numberOfLines={1}>
+                <SvgXml xml={getPhoneFlagSvg(opt.id)} width={s(30)} height={vs(20)} style={styles.emoji} />
+                <Typography variant='span' weight='medium' style={styles.textPrimary} numberOfLines={1}>
                   {opt.dialCode} {opt.title}
-                  </Typography>
+                </Typography>
               </View>
 
               <Typography variant='caption' style={styles.right}>

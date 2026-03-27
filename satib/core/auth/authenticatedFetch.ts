@@ -4,6 +4,12 @@ export type RefreshableTokenManager = {
 };
 
 type FetchLike = typeof fetch;
+let fetchRequestSeq = 0;
+
+function nextFetchRequestId(): number {
+  fetchRequestSeq += 1;
+  return fetchRequestSeq;
+}
 
 function normalizeHeaders(initHeaders: RequestInit['headers'] | undefined): Record<string, string> {
   if (!initHeaders) return {};
@@ -37,6 +43,19 @@ export function createAuthenticatedFetch(deps: {
     input: RequestInfo | URL,
     init?: RequestInit
   ): Promise<Response> {
+    const requestId = nextFetchRequestId();
+    const startedAt = Date.now();
+    const method = (init?.method ?? 'GET').toUpperCase();
+    const url = typeof input === 'string' ? input : input instanceof URL ? input.toString() : String(input);
+
+    console.log('[fetch]', {
+      event: 'request.pending',
+      requestId,
+      method,
+      url,
+      pending: true,
+    });
+
     const doRequest = async (didRetry: boolean): Promise<Response> => {
       const accessToken = tokenManager.getAccessToken();
       const baseHeaders = normalizeHeaders(init?.headers);
@@ -46,9 +65,37 @@ export function createAuthenticatedFetch(deps: {
         ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
       };
 
-      const res = await fetchFn(input, {
-        ...init,
-        headers,
+      let res: Response;
+      try {
+        res = await fetchFn(input, {
+          ...init,
+          headers,
+        });
+      } catch (error) {
+        const durationMs = Date.now() - startedAt;
+        console.log('[fetch]', {
+          event: 'request.error',
+          requestId,
+          method,
+          url,
+          status: null,
+          durationMs,
+          pending: false,
+          message: error instanceof Error ? error.message : 'Unknown fetch error',
+        });
+        throw error;
+      }
+
+      const durationMs = Date.now() - startedAt;
+      console.log('[fetch]', {
+        event: 'request.response',
+        requestId,
+        method,
+        url,
+        status: res.status,
+        durationMs,
+        pending: false,
+        didRetry,
       });
 
       if (res.status !== 401) return res;

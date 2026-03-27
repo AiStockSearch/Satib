@@ -8,7 +8,108 @@ type CreateAxiosDeps = {
   tokenManager?: { getAccessToken(): string | null; refreshAccessToken(): Promise<string> };
 };
 
-type RetriableRequestConfig = InternalAxiosRequestConfig & { _didRetry?: boolean };
+type TraceableRequestConfig = InternalAxiosRequestConfig & {
+  _didRetry?: boolean;
+  _traceStartedAt?: number;
+  _traceRequestId?: number;
+};
+
+let requestSeq = 0;
+
+function nextRequestId(): number {
+  requestSeq += 1;
+  return requestSeq;
+}
+
+function traceRequestStart(config: TraceableRequestConfig, scope: 'auth' | 'public'): void {
+  const requestId = nextRequestId();
+  const startedAt = Date.now();
+  const method = (config.method ?? 'GET').toUpperCase();
+  const baseUrl = config.baseURL ?? '';
+  const url = config.url ?? '';
+  const fullUrl = `${baseUrl}${url}`;
+
+  config._traceRequestId = requestId;
+  config._traceStartedAt = startedAt;
+
+  console.log('[http]', {
+    event: 'request.pending',
+    scope,
+    requestId,
+    method,
+    url,
+    fullUrl,
+    pending: true,
+  });
+}
+
+function traceRequestSuccess(config: TraceableRequestConfig, status: number, scope: 'auth' | 'public'): void {
+  const endedAt = Date.now();
+  const startedAt = config._traceStartedAt ?? endedAt;
+  const durationMs = endedAt - startedAt;
+  const method = (config.method ?? 'GET').toUpperCase();
+  const baseUrl = config.baseURL ?? '';
+  const url = config.url ?? '';
+  const fullUrl = `${baseUrl}${url}`;
+
+  console.log('[http]', {
+    event: 'request.success',
+    scope,
+    requestId: config._traceRequestId ?? null,
+    method,
+    url,
+    fullUrl,
+    status,
+    durationMs,
+    pending: false,
+  });
+}
+
+function traceRequestError(error: unknown, scope: 'auth' | 'public'): void {
+  if (!axios.isAxiosError(error)) {
+    console.log('[http]', {
+      event: 'request.error',
+      scope,
+      requestId: null,
+      status: null,
+      durationMs: null,
+      message: 'Unknown non-axios error',
+      pending: false,
+    });
+    return;
+  }
+
+  const config = error.config as TraceableRequestConfig | undefined;
+  const endedAt = Date.now();
+  const startedAt = config?._traceStartedAt ?? endedAt;
+  const durationMs = endedAt - startedAt;
+  const method = (config?.method ?? 'GET').toUpperCase();
+  const baseUrl = config?.baseURL ?? '';
+  const url = config?.url ?? '';
+  const fullUrl = `${baseUrl}${url}`;
+  const status = error.response?.status ?? null;
+
+  console.log('[http]', {
+    event: 'request.error',
+    scope,
+    requestId: config?._traceRequestId ?? null,
+    method,
+    url,
+    fullUrl,
+    status,
+    code: error.code ?? null,
+    message: error.message,
+    durationMs,
+    pending: false,
+  });
+}
+
+function installHttpTracing(client: AxiosInstance, scope: 'auth' | 'public'): void {
+  client.interceptors.request.use((config: InternalAxiosRequestConfig) => {
+    traceRequestStart(config as TraceableRequestConfig, scope);
+    return config;
+  });
+}
 
 function isAxiosErrorWithStatus(error: unknown, status: number): error is AxiosError {
   return axios.isAxiosError(error) && error.response?.status === status;
@@ -33,8 +134,9 @@ export function createAuthenticatedAxiosClient(deps: CreateAxiosDeps = {}): Axio
     headers: { Accept: 'application/json' },
     withCredentials: authTransport === 'cookie',
   });
+  installHttpTracing(client, 'auth');
 
-  client.interceptors.request.use((config: RetriableRequestConfig) => {
+  client.interceptors.request.use((config: TraceableRequestConfig) => {
     if (authTransport === 'cookie') return config;
     const accessToken = tm.getAccessToken();
     if (!accessToken) return config;
@@ -44,11 +146,15 @@ export function createAuthenticatedAxiosClient(deps: CreateAxiosDeps = {}): Axio
   });
 
   client.interceptors.response.use(
-    (response) => response,
+    (response) => {
+      traceRequestSuccess(response.config as TraceableRequestConfig, response.status, 'auth');
+      return response;
+    },
     async (error: unknown) => {
+      traceRequestError(error, 'auth');
       if (!isAxiosErrorWithStatus(error, 401)) throw error;
       if (authTransport === 'cookie') {
-        const config = (error as AxiosError).config as RetriableRequestConfig | undefined;
+        const config = (error as AxiosError).config as TraceableRequestConfig | undefined;
         if (!config) throw error;
         if (config._didRetry) throw error;
         config._didRetry = true;
@@ -63,7 +169,7 @@ export function createAuthenticatedAxiosClient(deps: CreateAxiosDeps = {}): Axio
         }
       }
 
-      const config = (error as AxiosError).config as RetriableRequestConfig | undefined;
+      const config = (error as AxiosError).config as TraceableRequestConfig | undefined;
       if (!config) throw error;
       if (config._didRetry) throw error;
 
@@ -95,10 +201,22 @@ export function createPublicAxiosClient(deps: Omit<CreateAxiosDeps, 'tokenManage
   }
 
   const authTransport = getAuthTransport();
-  return axios.create({
+  const client = axios.create({
     baseURL: buildServerApiUrl(baseUrl),
     headers: { Accept: 'application/json' },
     withCredentials: authTransport === 'cookie',
   });
+  installHttpTracing(client, 'public');
+  client.interceptors.response.use(
+    (response) => {
+      traceRequestSuccess(response.config as TraceableRequestConfig, response.status, 'public');
+      return response;
+    },
+    (error: unknown) => {
+      traceRequestError(error, 'public');
+      return Promise.reject(error);
+    }
+  );
+  return client;
 }
 

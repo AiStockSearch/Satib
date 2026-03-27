@@ -17,20 +17,58 @@ import { Toasts } from '@backpackapp-io/react-native-toast';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { createAppQueryClient } from '@/api/reactQuery/queryClient';
 import { authApi } from '@/api/auth/authApi';
-import { getAuthTransport } from '@/api/config';
+import { getAuthTransport, getSatibServerBaseUrl } from '@/api/config';
+import { cookieSessionManager } from '@/core/auth/CookieSessionManager';
 
 import { AppRestyleProvider } from '@/theme';
 
 function AppAuthRuntime({ eventBus }: { eventBus: EventBus }): null {
-  const { signOut } = useAuth();
+  const { signIn, signOut } = useAuth();
 
   useEffect(() => {
     if (getAuthTransport() === 'cookie') {
+      let disposed = false;
+
+      const bootstrapCookieSession = async () => {
+        const baseUrl = getSatibServerBaseUrl();
+        if (!baseUrl) return;
+
+        try {
+          const snapshot = await cookieSessionManager.getAuthSnapshot(baseUrl);
+          if (disposed) return;
+
+          console.log('[auth.cookie]', {
+            event: 'cookie.session.bootstrap',
+            baseUrl,
+            isAuthorized: snapshot.isAuthorized,
+            matchedCookieNames: snapshot.matchedCookieNames,
+            allCookieNamesCount: snapshot.allCookieNames.length,
+          });
+
+          if (snapshot.isAuthorized) {
+            signIn();
+          } else {
+            signOut();
+          }
+        } catch (error) {
+          if (disposed) return;
+          console.log('[auth.cookie]', {
+            event: 'cookie.session.bootstrap.error',
+            baseUrl,
+            message: error instanceof Error ? error.message : 'Failed to read cookie jar',
+          });
+          signOut();
+        }
+      };
+
+      void bootstrapCookieSession();
+
       // Cookie mode: TokenManager refresh/hydration is not used.
       const unsubscribe = eventBus.on('auth:unauthorized', () => {
         signOut();
       });
       return () => {
+        disposed = true;
         unsubscribe();
       };
     }
@@ -55,7 +93,7 @@ function AppAuthRuntime({ eventBus }: { eventBus: EventBus }): null {
     return () => {
       unsubscribe();
     };
-  }, [eventBus, signOut]);
+  }, [eventBus, signIn, signOut]);
 
   return null;
 }

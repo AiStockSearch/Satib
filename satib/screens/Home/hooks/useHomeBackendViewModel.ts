@@ -16,11 +16,11 @@ const imgAccordionKitchen = require('@/assets/images/home-mock/accordion-03-kitc
 const imgAccordionLifestyle = require('@/assets/images/home-mock/accordion-04-lifestyle.png');
 const imgAccordionDeskTech = require('@/assets/images/home-mock/accordion-05-desk-tech.png');
 
-const HOME_MARKET = 'UZ';
-const HOME_ADS_LIMIT = 120;
+const HOME_MARKET = 'uz';
+const HOME_ADS_LIMIT = 50;
 const HOME_CATEGORY_LIMIT = 8;
-const HOME_FEATURED_LIMIT = 120;
-const HOME_RECOMMENDATIONS_LIMIT = 120;
+const HOME_FEATURED_LIMIT = 50;
+const HOME_RECOMMENDATIONS_LIMIT = 50;
 const HOME_ACCORDION_LIMIT = 18;
 
 type CategoryTreeNode = {
@@ -36,6 +36,25 @@ type HomeDataPayload = {
   recommendationsItems: HomeSectionItem[];
   accordionItems: HomeSectionItem[];
 };
+
+function toErrorMessage(error: unknown): string {
+  if (!error) return 'unknown_error';
+  if (error instanceof Error) return error.message;
+  try {
+    return JSON.stringify(error);
+  } catch {
+    return String(error);
+  }
+}
+
+function debugHome(message: string, payload?: Record<string, unknown>) {
+  if (!__DEV__) return;
+  if (payload) {
+    console.info(`[home.vm] ${message}`, payload);
+    return;
+  }
+  console.info(`[home.vm] ${message}`);
+}
 
 function formatPrice(value?: number): string {
   if (typeof value !== 'number' || Number.isNaN(value)) return '';
@@ -60,6 +79,7 @@ function resolveAdSubtitle(ad: AdListItemDto): string {
 }
 
 function mapAdToHomeItem(ad: AdListItemDto, idx: number): HomeSectionItem {
+  const urgency = ad as AdListItemDto & { isUrgent?: boolean; isHighlighted?: boolean };
   return {
     id: String(ad.id ?? `home-ad-${idx}`),
     title: ad.title?.trim() || 'Объявление',
@@ -67,7 +87,7 @@ function mapAdToHomeItem(ad: AdListItemDto, idx: number): HomeSectionItem {
     priceText: formatPrice(ad.price),
     currencyCode: ad.currency ?? 'сум',
     image: resolveAdImage(ad),
-    badge: ad.isUrgent ? 'Срочно' : ad.isHighlighted ? 'Топ' : undefined,
+    badge: urgency.isUrgent ? 'Срочно' : urgency.isHighlighted ? 'Топ' : undefined,
   };
 }
 
@@ -101,24 +121,44 @@ function flattenTopLevelCategories(root: CategoryTreeNode): CategoryTreeNode[] {
 }
 
 async function buildHomeData(locale: string): Promise<HomeDataPayload> {
-  const [tree, recommended, adsList] = await Promise.all([
+  debugHome('fetch.start', { locale, market: HOME_MARKET, adsLimit: HOME_ADS_LIMIT });
+  const [treeResult, recommendedResult, adsListResult] = await Promise.allSettled([
     categoriesApi.getCategoriesTree({ market: HOME_MARKET, locale }),
     adsApi.getRecommendedAds(),
     adsApi.getAds({ limit: HOME_ADS_LIMIT }),
   ]);
 
-  const recommendedItems = (recommended.data ?? [])
-    .slice(0, HOME_FEATURED_LIMIT)
-    .map(mapAdToHomeItem);
-  const allAdsItems = (adsList.data ?? []).map(mapAdToHomeItem);
+  debugHome('fetch.primary', {
+    categoriesTree: treeResult.status,
+    recommendedAds: recommendedResult.status,
+    adsList: adsListResult.status,
+    categoriesTreeError:
+      treeResult.status === 'rejected' ? toErrorMessage(treeResult.reason) : undefined,
+    recommendedAdsError:
+      recommendedResult.status === 'rejected' ? toErrorMessage(recommendedResult.reason) : undefined,
+    adsListError:
+      adsListResult.status === 'rejected' ? toErrorMessage(adsListResult.reason) : undefined,
+  });
+
+  const recommendedItems =
+    recommendedResult.status === 'fulfilled'
+      ? (recommendedResult.value.data ?? []).slice(0, HOME_FEATURED_LIMIT).map(mapAdToHomeItem)
+      : [];
+  const allAdsItems =
+    adsListResult.status === 'fulfilled'
+      ? (adsListResult.value.data ?? []).map(mapAdToHomeItem)
+      : [];
 
   const accordionItems = allAdsItems.slice(0, HOME_ACCORDION_LIMIT);
   const recommendationsItems = allAdsItems.slice(0, HOME_RECOMMENDATIONS_LIMIT);
 
-  const topCategories = flattenTopLevelCategories(tree.root as CategoryTreeNode).slice(0, HOME_CATEGORY_LIMIT);
+  const topCategories =
+    treeResult.status === 'fulfilled'
+      ? flattenTopLevelCategories(treeResult.value.root as CategoryTreeNode).slice(0, HOME_CATEGORY_LIMIT)
+      : [];
   const categoryItems = await Promise.all(
     topCategories.map(async (category, idx) => {
-      const [categoryCard, categoryAds] = await Promise.all([
+      const [categoryCardResult, categoryAdsResult] = await Promise.allSettled([
         categoriesApi.getCategoryById({
           id: category.id,
           market: HOME_MARKET,
@@ -126,8 +166,22 @@ async function buildHomeData(locale: string): Promise<HomeDataPayload> {
         }),
         adsApi.getAds({ categoryId: category.id, limit: 1 }),
       ]);
-      const ad = categoryAds.data[0];
-      const categoryTitle = categoryCard.title?.trim() || category.title?.trim() || category.slug || '';
+      const ad = categoryAdsResult.status === 'fulfilled' ? categoryAdsResult.value.data[0] : undefined;
+      debugHome('fetch.category', {
+        categoryId: category.id,
+        categorySlug: category.slug ?? null,
+        categoryCard: categoryCardResult.status,
+        categoryAds: categoryAdsResult.status,
+        categoryCardError:
+          categoryCardResult.status === 'rejected' ? toErrorMessage(categoryCardResult.reason) : undefined,
+        categoryAdsError:
+          categoryAdsResult.status === 'rejected' ? toErrorMessage(categoryAdsResult.reason) : undefined,
+      });
+      const categoryTitle =
+        (categoryCardResult.status === 'fulfilled' ? categoryCardResult.value.title?.trim() : '') ||
+        category.title?.trim() ||
+        category.slug ||
+        '';
       const fallbackOffer: HomeSectionItem = {
         id: `cat-offer-${category.id}`,
         title: categoryTitle || 'Категория',
@@ -176,10 +230,26 @@ export function useHomeBackendViewModel(): HomeViewModel {
   const { data } = useQuery({
     queryKey: ['home', 'vm', i18n.locale],
     queryFn: () => buildHomeData(i18n.locale || 'ru'),
+    retry: 1,
   });
 
   return useMemo<HomeViewModel>(() => {
-    if (!data) return fallbackVm;
+    if (!data) {
+      debugHome('vm.fallback.used', {
+        reason: 'no_backend_data',
+        fallbackCategories: fallbackVm.categories.length,
+        fallbackFeatured: fallbackVm.featuredItems.length,
+        fallbackRecommendations: fallbackVm.recommendationsItems.length,
+        fallbackAccordion: fallbackVm.accordionItems.length,
+      });
+      return fallbackVm;
+    }
+    debugHome('vm.backend.ready', {
+      categories: data.categories.length,
+      featuredItems: data.featuredItems.length,
+      recommendationsItems: data.recommendationsItems.length,
+      accordionItems: data.accordionItems.length,
+    });
     return {
       ...fallbackVm,
       categories: data.categories.length > 0 ? data.categories : fallbackVm.categories,

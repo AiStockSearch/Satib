@@ -1,11 +1,12 @@
 import React, { memo, useCallback, useMemo } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
+import { SvgXml } from 'react-native-svg';
 
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 import { Typography } from '@/components/Typography';
-import { digitsOnly, getNationalPlaceholder } from '@/utils/phone';
+import { digitsOnly, getNationalPlaceholder, getPhoneFlagSvg } from '@/utils/phone';
 import type { PhoneFieldProps } from './PhoneField.types';
 
 export const PhoneField = memo(function PhoneField({
@@ -61,16 +62,24 @@ export const PhoneField = memo(function PhoneField({
         countryButton: {
           flexDirection: 'row',
           alignItems: 'center',
-          // width: vs(38),
+          gap: s(6),
+          paddingLeft: s(10),
           height: vs(36),
           justifyContent: 'center',
         },
-        flag: { 
-          top:2.5,
-          paddingLeft:10,
+        flag: {
+          width: s(25),
+          height: vs(15),
+          borderRadius: ms(4),
+          borderWidth: ms(1),
+          borderColor: colors.settingsCardBorder,
+          overflow: 'hidden',
+        },
+        dialCode: {
+          color: colors.foregroundRegular,
           fontSize: ms(14),
           lineHeight: ms(16),
-         },
+        },
         input: {
           flex: 1,
           color: colors.foregroundRegular,
@@ -111,8 +120,8 @@ export const PhoneField = memo(function PhoneField({
           disabled={isDisabled}
           onPress={onPressCountry}
         >
-          <Typography variant='span' style={styles.flag}>
-            {country.flagEmoji}
+          <SvgXml xml={getPhoneFlagSvg(country.id)} width={s(25)} height={vs(15)} style={styles.flag} />
+          <Typography variant='span' style={styles.dialCode}>
             {country.dialCode}
           </Typography>
         </Pressable>

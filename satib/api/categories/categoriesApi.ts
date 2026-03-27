@@ -1,4 +1,4 @@
-import { createAuthenticatedAxiosClient } from '@/api/http/axiosClient';
+import { createPublicAxiosClient } from '@/api/http/axiosClient';
 
 type CategoriesApiDeps = {
   baseUrl?: string | null;
@@ -88,7 +88,7 @@ function normalizeCategoryCardResponse(id: string, input: unknown): CategoryCard
 }
 
 export function createCategoriesApi(deps: CategoriesApiDeps = {}) {
-  const http = createAuthenticatedAxiosClient({ baseUrl: deps.baseUrl });
+  const http = createPublicAxiosClient({ baseUrl: deps.baseUrl });
 
   async function getCategoriesTree(params: GetCategoriesTreeParams): Promise<CategoriesTreeResponseDto> {
     const resp = await http.get('/categories/tree', {

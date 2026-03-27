@@ -70,7 +70,7 @@ export function RootNavigator() {
         onStateChange={handleStateChange}
       >
         <RootStack.Navigator>
-          {!isSignedIn ? (
+          {isSignedIn ? (
             <RootStack.Screen
               name='App'
               component={AppNavigator}
@@ -92,7 +92,7 @@ export function RootNavigator() {
         </RootStack.Navigator>
       </NavigationContainer>
 
-      {!isSignedIn ? (
+      {isSignedIn ? (
         <AppBottomTabs
           ref={appBottomTabsRef}
           activeTab={getActiveAppTabFromRootState()}

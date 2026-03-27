@@ -1,4 +1,4 @@
-import { createAuthenticatedAxiosClient } from '@/api/http/axiosClient';
+import { createAuthenticatedAxiosClient, createPublicAxiosClient } from '@/api/http/axiosClient';
 import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
 import { redactFields } from '@/core/logger/Logger';
 
@@ -41,6 +41,7 @@ export type GetAdsParams = {
 
 export function createAdsApi(deps: AdsApiDeps = {}) {
   const http = createAuthenticatedAxiosClient({ baseUrl: deps.baseUrl });
+  const publicHttp = createPublicAxiosClient({ baseUrl: deps.baseUrl });
   const logger = new ConsoleLogger({ debugEnabled: false, prefix: '[adsApi]' });
 
   // In tests we don't want noisy console output; keep request logging for runtime only.
@@ -101,14 +102,14 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
       limit: params.limit,
     };
     if (shouldLog) logger.info('ads.list.request', redactFields({ queryKeys: Object.keys(query) }));
-    const resp = await http.get('/ads', { params: query });
+    const resp = await publicHttp.get('/ads', { params: query });
     if (shouldLog) logger.info('ads.list.response', redactFields({ status: resp.status, hasItems: Boolean(resp.data?.data?.length) }));
     return normalizeCursorAdsResponse(resp.data);
   }
 
   async function getRecommendedAds(): Promise<AdListResponseDto> {
     if (shouldLog) logger.info('ads.recommended.request', redactFields({}));
-    const resp = await http.get('/ads/recommended');
+    const resp = await publicHttp.get('/ads/recommended');
     if (shouldLog) logger.info('ads.recommended.response', redactFields({ status: resp.status, hasItems: Boolean(resp.data?.data?.length) }));
     return normalizeMyAdsResponse(resp.data);
   }
@@ -118,7 +119,7 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
       logger.info('ads.promote.request', redactFields({ adId, method: payload?.method, servicesCount: payload?.services?.length ?? 0 }));
     }
     const resp = await http.post<PromoteAdResponseDto>(`/ads/${adId}/promote`, payload);
-    if (shouldLog) logger.info('ads.promote.response', redactFields({ status: resp.status, paidStatus: resp.data?.paidStatus }));
+    if (shouldLog) logger.info('ads.promote.response', redactFields({ status: resp.status, resultStatus: resp.data?.status }));
     return resp.data;
   }
 

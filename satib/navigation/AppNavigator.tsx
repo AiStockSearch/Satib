@@ -95,7 +95,7 @@ const HomeRouteStack = () => {
 export function AppNavigator() {
   return (
     <Stack.Navigator>
-      {/* <Stack.Screen name={APP_ROUTER.Home} component={HomeRouteStack} options={options} /> */}
+      <Stack.Screen name={APP_ROUTER.Home} component={HomeRouteStack} options={options} />
       <Stack.Screen name={APP_ROUTER.Profile} component={SettingsStack} options={options} />
       <Stack.Screen name={APP_ROUTER.Chats} component={ChatRouteStack} options={options} />
       <Stack.Screen name={APP_ROUTER.Details} component={DetailsScreen} options={options} />
