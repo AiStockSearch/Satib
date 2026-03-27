@@ -1,7 +1,89 @@
+## Archive / users-service Profile stack (2026-03-26T2230)
+
+- **Docs / RFC Sync (2026-03-26, NotificationsSettings local toggles):**
+  - RFC: `memory-bank/rfc/rfc-notifications-settings-local-toggle-storage-2026-03-26.md`
+  - Decision: storage-only persist гранулярных toggles (без backend), через `core/storage/SyncStorage` (MMKV + safe fallback).
+  - Следующие шаги: `/microtasks` (уже синхронизированы в `tasks.md`) → `/build` (реализация + Jest/RNTL).
+
+- **Build (2026-03-26, NotificationsSettings local toggles):**
+  - Storage: `satib/screens/NotificationsSettings/utils/notificationsSettingsStorage.ts` (ключ `notificationsSettings.categoryToggles.v1`)
+  - Helpers: `notificationsSettingsToggleHelpers.ts` + unit tests
+  - Connected: load+merge на init, save-per-toggle на `onToggle`
+  - Tests: `pnpm --dir satib test -- --runTestsByPath screens/NotificationsSettings/NotificationsSettings.connected.test.tsx screens/NotificationsSettings/utils/notificationsSettingsToggleHelpers.test.ts` ✅
+
+- **Build follow-up (2026-03-26, NotificationsSettings F1–F4):**
+  - Constants: `NotificationsSettings.constants.ts` + test на уникальность id
+  - Theme: description color без `rgba`, через `descriptionColor` из `theme.colors.notificationMeta`
+  - Perf: debounce save (300ms) + flush on unmount; connected test на timers
+  - Cosmos: `NotificationsSettings.fixture.tsx` + fixture smoke test
+
+- **Reflect (2026-03-26, NotificationsSettings local toggles):**
+  - Reflection: `memory-bank/reflection/reflection-notifications-settings-local-toggle-storage-2026-03-26.md`
+  - ADR: `memory-bank/decisions/adr-20260326-notifications-settings-local-toggle-storage.md`
+  - R&D: `memory-bank/creative/rnd-notifications-settings-local-toggle-storage.md`
+  - Archive: `memory-bank/archive/2026-03-26T2355-notifications-settings-local-toggle-storage/`
+
+## Docs / RFC Sync (2026-03-26, AppTextField global input)
+
+- RFC: `memory-bank/rfc/rfc-app-text-field-global-input-2026-03-26.md`
+- Code: `satib/components/Molecules/AppTextField/*` (ref focus/blur, focus-chain, auto-scroll modes, Zod validation, demos/fixtures/tests)
+- **Build (2026-03-26, AppTextField adoption wave — profile forms):**
+  - `satib/screens/EditEmail/EditEmail.screen.tsx`: migrated to `AppTextField` (statuses + errorText driven by connected).
+  - `satib/screens/EditContacts/EditContacts.screen.tsx`: migrated to `AppTextField` (readonly phone via `editable={false}`).
+  - Cleanup: удалены legacy `components/Molecules/SettingsFormTextField/*` и `components/Molecules/SettingsFormTextFieldWithRightIcon/*`.
+  - UX hardening (EditEmail): корректный enable/disable “Сохранить” (без `hasChanges` гейта), loading-lock на `updateMe`, error modal с retry.
+  - Tests: таргетные `EditEmail.connected.test.tsx`, `EditContacts.connected.test.tsx`, `AppTextField.test.tsx` — green.
+  - **Follow-up (EditContacts):** phone сделан editable через `PhoneField` + `AuthFlagSelectModal`, location picker подключен через `RequisitesLocationModal`, `phone` добавлен в `UpdateUserPayload` и отправляется в `PUT /users/me`; тесты дополнены кейсами open/select location и payload-assert на обновлённый phone.
+  - **Follow-up (decomposition + Cosmos forms):** `EditContacts.connected` и `EditEmail.connected` порезаны через `useEditContactsFlow`/`useEditEmailFlow`; добавлены Cosmos fixtures + fixture smoke tests для `EditContacts` и `EditEmail`; `RequisitesSettings` fixture прогнан в том же пакете.
+- **Reflect (2026-03-26, RequisitesSettings form hardening):**
+  - Reflection: `memory-bank/reflection/reflection-requisites-settings-2026-03-26.md`
+  - ADR: `memory-bank/decisions/adr-20260326-requisites-settings-local-draft-and-validation.md`
+  - R&D: `memory-bank/creative/rnd-requisites-settings-form-architecture.md`
+  - Итог: `RequisitesSettings` переведён на `AppTextField`/`PhoneField`, добавлены Zod-валидация (blur+submit), автоскролл+focus-chain, picker-поле “Город, область” с модалкой, локальные `draft/lastSaved`, и action в `StatusModal` (“Поделиться” + превью).
+  - **Build follow-up:** заменён `validationAttempt` → `submitResult { attemptId, ok, firstInvalidField }` (меньше связности flow→view, детерминированный фокус первого ошибочного поля). Tests: `pnpm --dir satib test -- --runTestsByPath screens/RequisitesSettings/RequisitesSettings.connected.test.tsx` ✅
+  - **Build follow-up:** внедрён typed registry props: `labels/values/placeholders/errors` + `onChangeField` вместо десятков однотипных props. Tests: `pnpm --dir satib test -- --runTestsByPath screens/RequisitesSettings/RequisitesSettings.connected.test.tsx` ✅
+  - **Build follow-up:** phone sub-model вынесен в отдельный модуль (`requisitesPhoneModel.ts`), `useRequisitesSettingsFlow` больше не держит phone-парсинг/цифры/страны напрямую. Tests: `pnpm --dir satib test -- --runTestsByPath screens/RequisitesSettings/RequisitesSettings.connected.test.tsx` ✅
+  - **Build follow-up:** draft storage hardening: debounce (300ms) + `flushRequisitesSettingsDraft()` (blur/unmount) + draft key v2 с fallback на v1. Tests: `pnpm --dir satib test -- --runTestsByPath screens/RequisitesSettings/requisitesSettingsStorage.test.ts screens/RequisitesSettings/RequisitesSettings.connected.test.tsx` ✅
+  - **Build follow-up:** validation error model: `RequisitesSettings.validation` возвращает `errorKey`, а строки формируются в `useRequisitesSettingsFlow` через Lingui. Tests: `pnpm --dir satib test -- --runTestsByPath screens/RequisitesSettings/RequisitesSettings.validation.test.ts screens/RequisitesSettings/RequisitesSettings.connected.test.tsx` ✅
+  - **Build follow-up:** pure helpers extraction: `buildRequisitesPreviewText/buildRequisitesShareMessage/applyLocationToForm/computeSaveDisabled` вынесены в `requisitesSettingsHelpers.ts` + unit tests. Tests: `pnpm --dir satib test -- --runTestsByPath screens/RequisitesSettings/requisitesSettingsHelpers.test.ts screens/RequisitesSettings/RequisitesSettings.connected.test.tsx` ✅
+  - **Build follow-up:** `AppTextField` picker preset: добавлен `mode='picker'` (read-only button + chevron + a11y) и применён к полю “Город, область”. Tests: `pnpm --dir satib test -- --runTestsByPath screens/RequisitesSettings/RequisitesSettings.connected.test.tsx` ✅
+  - **Archive (2026-03-26):** `memory-bank/archive/2026-03-26T1809-requisites-settings-2026-03-26/` (README + snapshots reflection/ADR/R&D + excerpts progress/tasks)
+
+- **Закрыто:** эпик `users-service-profile-stack-2026-03-26` — immutable snapshot: `memory-bank/archive/2026-03-26T2230-users-service-profile-stack/` (`README.md`, снапшоты tasks/progress, RFC, ADR, R&D, reflection, cursor proposal).
+- **Тесты на момент архива:** `pnpm --dir satib test -- Profile.connected mapBalance requisitesMapping MyWallet.connected useAdvertisementActions` — green (см. README архива).
+- **Хвосты:** live JSON balance, RNTL для EditContacts/Requisites/DeleteAccount, плюс пункты Backlog с `[discovered-by: archive]` в `memory-bank/tasks.md`.
+
+## Archive / home-feed-composition (2026-03-26)
+
+- Архив задачи создан: `memory-bank/archive/2026-03-26T1032-home-feed-composition/`.
+- В архив сохранены immutable snapshot-копии: reflection, ADR, R&D, cursor-update-proposal, а также `tasks.md` и `progress.md` на момент архивирования.
+- Итог задачи: Home-фид декомпозирован (connected/view/molecules/hooks/builder), аккордеонная карусель выделена в отдельный организм, shared grid-константы вынесены в `satib/constants/homeSubcategoriesGrid.ts`, устранены runtime/regression проблемы (`testID`, cross-layer import, syntax/runtime issue).
+
+## Archive / app-text-field-adoption (2026-03-27)
+
+- Архив задачи создан: `memory-bank/archive/2026-03-27T0100-app-text-field-adoption/`.
+- В архив сохранены immutable snapshot-копии: `README`, `reflection`, `ADR`, `R&D`, `RFC`, а также snapshots `tasks/progress`.
+- Финальный скоуп: migration profile forms (`EditEmail`, `EditContacts`, `RequisitesSettings`) на `AppTextField`, cleanup legacy `SettingsFormTextField*`, follow-up по editable phone/location modals и декомпозиции connected в `useEditEmailFlow`/`useEditContactsFlow`, плюс Cosmos fixture coverage по формам.
+- Next по процессу: активировать следующую задачу через `/van` либо продолжить backlog-пункт по архитектурному ограничению импортов `Molecules -> Organisms`.
+
+## Build / users-service Profile stack (2026-03-26)
+
+- **M0–M6:** `AppNavigator` — только `ProfileStack.Screen` внутри ветки профиля; новый модуль `satib/api/users/*` (types, `usersApi`, RQ hooks, `mapBalanceDtoToWalletDisplay`, `requisitesMapping`); `WalletProvider` читает баланс из `useUserMeBalanceQuery` при `isSignedIn`, без локального «докручивания» баланса в top-up; `MyWallet` — `invalidateUserBalanceQueries` после возврата из браузера; connected: `Profile`, `EditContacts`, `EditEmail`, `RequisitesSettings`, `DeleteAccount`; `NotificationsSettings` — явный scope `mock-local-only`.
+- **Тесты:** unit на мапперы; обновлены `Profile.connected.test.tsx`, `MyWallet.connected.test.tsx`; `jest.setup` — дефолт `EXPO_PUBLIC_SATIB_SERVER_API_URL` для загрузки API-модулей в Jest.
+- **Проверка:** `pnpm --dir satib test -- Profile.connected mapBalance requisitesMapping MyWallet.connected useAdvertisementActions` — green.
+- **`/build` повторный запуск (verify-only):** те же таргетные тесты — green; новых коммитов кода не требовалось; обновлены `activeContext.md` / «Next» в блоке эпика в `tasks.md`.
+- **`/reflect` (2026-03-26):** `reflection/reflection-users-service-profile-stack-2026-03-26.md`, `creative/rnd-users-service-profile-stack-2026-03-26.md`, `reflection/cursor-update-proposal-users-service-profile-stack-2026-03-26.md`; новый ADR не создавался (канон `decisions/adr-20260326-users-service-profile-stack.md`); в `tasks.md` → Backlog добавлены пункты live balance / RNTL хвосты / опционально EXPO_OS в Jest.
+
+## Reflect / Docs (2026-03-26, home-feed-composition)
+
+- Зафиксирована рефлексия рефакторинга Home-фида: connected/view для `HomeSubcategoriesHorizontalGridCarousel`, молекулы страницы/точек, хуки + `HomeSectionListMockBuilder`, `HomeAccordionParallaxCarousel`, правки `HomeOfferCardFeatured`, нейтральный модуль `satib/constants/homeSubcategoriesGrid.ts` (устранение molecule→organism coupling).
+- Артефакты: `memory-bank/reflection/reflection-home-feed-composition-2026-03-26.md`, `memory-bank/decisions/adr-20260326-home-feed-composition-and-grid-constants.md`, `memory-bank/creative/rnd-home-feed-cross-layer-constants.md`, `memory-bank/reflection/cursor-update-proposal-home-feed-composition-2026-03-26.md`; `tasks.md` / `decisionLog.md` / `activeContext.md` синхронизированы.
+- Следующий шаг по процессу Memory Bank: при необходимости **`/archive`** для снапшота `home-feed-composition-2026-03-26`.
+
 ## Docs / RFC Sync (2026-03-26, users-service Profile stack)
 
 - **`/sync_rfc`:** микротаски **M0.1–M6.2** синхронизированы с `memory-bank/tasks.md`; ADR `decisions/adr-20260326-users-service-profile-stack.md`; RFC `rfc/rfc-users-service-profile-stack-2026-03-26.md` § Sync patch.
-- **Следующий шаг реализации:** `/build` по фазам M0→M6 (без отдельного `/microtasks` — чеклист уже в tasks).
+- **Статус реализации:** M0→M6 выполнены в коде; следующий шаг пайплайна — `/reflect` / archive (см. выше § Build / users-service Profile stack).
 
 ## Reflect / Docs Update (2026-03-26, CTA buttons UI-kit)
 
@@ -1568,3 +1650,260 @@ Moving into requirements gathering phase.
 - Validation:
   - `pnpm exec jest components/Molecules/HomeOfferCard/HomeOfferCard.test.tsx` ✅
   - `ReadLints` по затронутым файлам — без новых ошибок.
+
+## Build Update (2026-03-26, DeleteAccount modal-only migration)
+
+- Удалён отдельный `DeleteAccountScreen`; флоу удаления аккаунта перенесён в модалку `Settings`.
+- Вынесена бизнес-логика удаления в `satib/screens/Settings/hooks/useDeleteAccountAction.ts`:
+  - `DELETE /users/:id` → `signOut` → `tokenManager.clearTokens('delete-account')` в bearer transport.
+  - structured logs: `attempt/blocked/success/error`.
+- В `Settings.connected` добавлены:
+  - guard на отсутствие `userId`/неавторизованное состояние;
+  - `StatusModal` “Нужна авторизация” вместо silent no-op;
+  - `ActionModal` подтверждения с реальным `onPrimaryPress={onConfirmDelete}`.
+- Навигация очищена от `DeleteAccount` route:
+  - `satib/navigation/AppNavigator.tsx`
+  - `satib/navigation/types.ts`
+  - `satib/constants/ROUTER.tsx`
+- Удалены файлы `satib/screens/DeleteAccount/*` (экран, хук, тесты, fixture).
+- Тесты:
+  - `pnpm test -- --runTestsByPath screens/Settings/hooks/useDeleteAccountAction.test.tsx screens/Settings/Settings.connected.test.tsx` ✅
+  - `ReadLints` по затронутым файлам — без новых ошибок (кроме pre-existing warning в `AppNavigator` про неиспользуемый `HomeRouteStack`).
+
+## Reflect Update (2026-03-26, delete-account-modal-only-2026-03-26)
+
+- Выполнен `/reflect` для modal-only миграции удаления аккаунта.
+- Созданы артефакты:
+  - `memory-bank/reflection/reflection-delete-account-modal-only-2026-03-26.md`
+  - `memory-bank/decisions/adr-20260326-delete-account-modal-only.md`
+  - `memory-bank/creative/rnd-delete-account-modal-only.md`
+  - `memory-bank/reflection/cursor-update-proposal-delete-account-modal-only-2026-03-26.md`
+- Синхронизированы ссылки и backlog-формулировки в `tasks.md` под новый target (`Settings.connected`, route-less delete flow).
+
+## Archive Update (2026-03-26, delete-account-modal-only-2026-03-26)
+
+- Архив создан: `memory-bank/archive/2026-03-26T2359-delete-account-modal-only/`
+- Добавлены snapshot-артефакты: README, reflection/ADR/R&D/proposal snapshots, tasks/progress snapshots.
+- В `tasks.md` задача перенесена в `Previous Tasks (Archived)`.
+- Из архива в backlog добавлен follow-up: cleanup `HomeRouteStack` warning в `AppNavigator`.
+
+## Build Update (2026-03-27, DeleteAccount session cleanup hardening D1-D2)
+
+- `useDeleteAccountAction` усилен для cookie transport:
+  - добавлен явный `cookieSessionCleanup` шаг в delete-flow;
+  - дефолтный runtime cleanup вызывает `authApi.logout()` через lazy import (без import-side effects в unit tests).
+- Расширен integration test `useDeleteAccountAction.integration.test.tsx`:
+  - cookie-кейс теперь проверяет не только `DELETE /users/:id`, но и cleanup последовательность (`POST /auth/logout` + clear cookie jar callback).
+- Validation:
+  - `pnpm test -- --runTestsByPath screens/Settings/hooks/useDeleteAccountAction.test.tsx screens/Settings/hooks/useDeleteAccountAction.integration.test.tsx screens/Settings/Settings.connected.test.tsx` ✅
+  - `ReadLints` по изменённым файлам ✅
+
+## Build Update (2026-03-27, DeleteAccount session cleanup hardening D3-D4-D6)
+
+- Закрыт D6: в `satib/screens/Settings/Settings.connected.tsx` создание `ConsoleLogger` стабилизировано через `useMemo`, чтобы избежать нового инстанса на каждый рендер.
+- Закрыт D4: расширен `satib/screens/Settings/Settings.connected.test.tsx` сценарием full happy-path (open delete modal -> confirm -> вызовы delete mutation + signOut).
+- D3 зафиксирован как выполненный по integration coverage bearer cleanup в `satib/screens/Settings/hooks/useDeleteAccountAction.integration.test.tsx`.
+- Validation:
+  - `pnpm jest screens/Settings/Settings.connected.test.tsx screens/Settings/hooks/useDeleteAccountAction.integration.test.tsx` ✅
+  - `ReadLints` по изменённым файлам ✅
+
+## Build Update (2026-03-27, DeleteAccount session cleanup hardening D5)
+
+- Реализован явный error UX для delete-flow:
+  - в `useDeleteAccountAction` добавлен `onDeleteError` callback, вызываемый в `catch` после закрытия confirm modal;
+  - в `Settings.connected` добавлен отдельный `StatusModal` (`testIDPrefix='delete-account-error'`) с текстом ошибки и CTA `Повторить`.
+- Обновлены тесты:
+  - `Settings.connected.test.tsx`: новый сценарий `shows delete-error modal when delete fails`;
+  - `useDeleteAccountAction.test.tsx`: проверка `onDeleteError` при rejected delete.
+- Validation:
+  - `pnpm jest screens/Settings/Settings.connected.test.tsx screens/Settings/hooks/useDeleteAccountAction.test.tsx screens/Settings/hooks/useDeleteAccountAction.integration.test.tsx` ✅
+  - `ReadLints` по изменённым файлам ✅
+
+## Build Update (2026-03-27, DeleteAccount hardening M2-M4 sync)
+
+- Синхронизирован backlog после выполненного D-блока:
+  - `M2` и `M3` отмечены как выполненные (error UX + connected happy/error tests уже реализованы в `Settings.connected` и тестах).
+- Закрыт `M4`:
+  - обновлён `satib/screens/Settings/Settings.integration.fixture.tsx`;
+  - добавлены сценарии `DeleteFlowConfirmOpened` и `DeleteFlowErrorStatus`;
+  - fixture приведён к `StyleSheet.create` (без inline style).
+- Validation:
+  - `pnpm jest screens/Settings/Settings.connected.test.tsx screens/Settings/hooks/useDeleteAccountAction.test.tsx` ✅
+  - `ReadLints` по изменённым файлам ✅
+
+## Build Update (2026-03-27, DeleteAccount hardening M1)
+
+- Закрыт `M1` по Restyle tokens для `ActionModal`:
+  - в `CtaButton` добавлены modal-варианты (`modalPrimary`, `modalSecondary`, `modalDestructive`);
+  - `ctaButtonCatalog` для этих вариантов использует `theme.colors.modalButton*`;
+  - `ActionModal.screen.tsx` переведён с `destructive/secondary` на `modalDestructive/modalSecondary`.
+- Validation:
+  - `pnpm jest components/Modal/ActionModal/ActionModal.fixture.test.tsx components/Molecules/CtaButton/CtaButton.test.tsx screens/Settings/Settings.connected.test.tsx` ✅
+  - `ReadLints` по изменённым файлам ✅
+
+## Build Update (2026-03-27, DeleteAccount hardening M5)
+
+- Добавлен shared helper `parseApiError(err, fallback)` в `satib/api/http/httpError.ts`:
+  - нормализует ошибку к `{ status, message }`;
+  - покрыт тестами в `satib/api/http/httpError.test.ts`.
+- Интеграция helper:
+  - `satib/screens/Settings/Settings.connected.tsx` — delete error modal теперь показывает parsed message вместо фиксированной строки.
+  - `satib/screens/NotificationsSettings/NotificationsSettings.connected.tsx` — добавлен runtime fallback для toggle-ошибок с `StatusModal` и сообщением через `parseApiError`.
+- `useDeleteAccountAction` расширен: `onDeleteError` принимает исходный `error` (`unknown`), чтобы connected-слой мог отрисовать корректное сообщение.
+- Validation:
+  - `pnpm jest api/http/httpError.test.ts screens/Settings/Settings.connected.test.tsx screens/Settings/hooks/useDeleteAccountAction.test.tsx` ✅
+  - `ReadLints` по изменённым файлам ✅
+
+## Build Update (2026-03-27, Follow-up: test for NotificationsSettings error modal)
+
+- Добавлен smoke-тест `satib/screens/NotificationsSettings/NotificationsSettings.connected.test.tsx`:
+  - проверяет, что connected-экран отдаёт базовые viewProps;
+  - и что error `StatusModal` (`notifications-settings-toggle-error`) по умолчанию скрыт.
+- Validation:
+  - `pnpm jest screens/NotificationsSettings/NotificationsSettings.connected.test.tsx api/http/httpError.test.ts screens/Settings/Settings.connected.test.tsx` ✅
+  - `ReadLints` по новому тесту ✅
+
+## Build Update (2026-03-27, my-ads-ads-service-full-actions-2026-03-27 — Phase 1-2)
+
+- Task: `my-ads-ads-service-full-actions-2026-03-27`
+- Phase 1 (API layer):
+  - `satib/api/ads/ads.types.ts` расширен DTO для actions: `DirectPromoteAdDto`, `SelectedTariffDto`, `PromoteAdMethodDto`, response DTO + `paidStatus` в `AdListItemDto`.
+  - `satib/api/ads/adsApi.ts`: добавлены методы:
+    - `promoteAd(adId, payload)` → `POST /ads/{id}/promote`
+    - `bumpFree(adId)` → `POST /ads/{id}/bump-free`
+    - `archiveAd(adId)` → `PATCH /ads/{id}/archive`
+    - логирование подавлено в `test` окружении.
+  - Tests:
+    - `satib/api/ads/adsApi.test.ts` ✅
+    - `pnpm --dir satib exec jest api/ads/adsApi.test.ts --runInBand` ✅
+- Phase 2 (wiring + disable):
+  - `useAdvertisementActions` теперь хранит `selectedAdId` и `isCommandInProgress`;
+  - `ListingActionsModal` получает `isLoading` во время выполнения команд;
+  - `PaymentMethodModal` получает `guard` для блокировки submit при `isCommandInProgress`;
+  - `archive/promote/bump-free` дергают `adsApi.*` и показывают fallback (“В разработке” / “Ошибка”) через existing modal.
+  - Tests:
+    - `pnpm --dir satib exec jest screens/advertisement-screen/hooks/useAdvertisementActions.test.tsx --runInBand` ✅
+    - `pnpm --dir satib exec jest screens/advertisement-screen/Advertisement.connected.test.tsx screens/advertisement-screen/Advertisement.screen.test.tsx --runInBand` ✅
+
+## Build Update (2026-03-27, my-ads-ads-service-full-actions-2026-03-27 — Phase 3)
+
+- Phase 3 (post-mutation list reload + paidStatus plumbing):
+  - `AdvertisementItemModel` расширен: `paidStatus?: string` (для источника `ActivePromotionsModal`).
+  - `useAdvertisementMyAdsPagination`:
+    - маппит `dto.paidStatus` в UI item;
+    - добавлен `reload()` (nonce-trigger) для refetch первой страницы с текущими `status/search/sort`.
+  - `Advertisement.connected.tsx`:
+    - `useAdvertisementActions` получает `onDidMutateList: reload` и `resolvePaidStatusByAdId` (из текущего `items`).
+  - `useAdvertisementActions`:
+    - `ActivePromotionsModal` теперь использует `paidStatus` выбранного объявления (минимальный mapping v1; unknown/empty → “Не подключено”).
+  - Tests:
+    - `pnpm --dir satib exec jest screens/advertisement-screen/Advertisement.connected.test.tsx screens/advertisement-screen/hooks/useAdvertisementActions.test.tsx --runInBand` ✅
+
+## Build Update (2026-03-27, my-ads-ads-service-full-actions-2026-03-27 — Phase 4)
+
+- Phase 4 (ActivePromotions unknown paidStatus + final test gate):
+  - `useAdvertisementActions`:
+    - если для выбранного объявления backend вернул `paidStatus`, который **не маппится** на известные UI-пакеты — открываем «В разработке» с указанием `paidStatus` (как reason/debug info);
+    - `ActivePromotionsModal` остаётся доступной для известных/пустых значений.
+  - Validation (target suite):
+    - `pnpm --dir satib exec jest api/ads/adsApi.test.ts screens/advertisement-screen/Advertisement.connected.test.tsx screens/advertisement-screen/Advertisement.screen.test.tsx screens/advertisement-screen/hooks/useAdvertisementActions.test.tsx --runInBand` ✅
+
+## Build Update (2026-03-27, my-ads-ads-service-full-actions-2026-03-27 — Phase 5: prod list UX)
+
+- `useAdvertisementMyAdsPagination`:
+  - добавлены явные состояния `isListLoading/isFetchingMore/errorText/retry`;
+  - load-more теперь добавляет элементы через `ScrollPaginatedFlatList` `appendItems()` (и хранит `loadedItems` для resolver’ов);
+  - ошибки 401/прочие маппятся через `parseApiError` в user-friendly текст.
+- UI:
+  - добавлен `AdvertisementMyAdsListEmptyState` (loading/error/empty + retry);
+  - “поиск по брендам” удалён: поиск теперь через `AppTextField` в `AdvertisementScreenFilterBar` (query → `search`).
+- Validation:
+  - `pnpm --dir satib exec jest screens/advertisement-screen/Advertisement.connected.test.tsx screens/advertisement-screen/Advertisement.screen.test.tsx --runInBand` ✅
+
+## Build Update (2026-03-27, my-ads-ads-service-full-actions-2026-03-27 — Phase 6: list query tests)
+
+- Tests:
+  - добавлен `satib/screens/advertisement-screen/hooks/useAdvertisementMyAdsPagination.test.tsx`:
+    - проверка query params (`status/search/page/limit`);
+    - appendItems на load-more;
+    - 401 → user-friendly error text;
+    - “С фото” как filter + autofill следующей страницы.
+  - `pnpm --dir satib exec jest screens/advertisement-screen/hooks/useAdvertisementMyAdsPagination.test.tsx --runInBand` ✅
+
+## Build Update (2026-03-27, my-ads-ads-service-full-actions-2026-03-27 — Phase 7: status filter)
+
+- Status filtering:
+  - `AdvertisementStatusesModal` уже выдаёт `id: all|active|moderation|archive` (и `unpublished` остаётся “В разработке”);
+  - `useAdvertisementMyAdsPagination` маппит выбранный статус в `GET /ads/my` `status=ACTIVE|PENDING_MODERATION|ARCHIVED`;
+  - тестом зафиксировано, что смена `selectedStatusId` меняет query params (см. `useAdvertisementMyAdsPagination.test.tsx`).
+
+## Build Update (2026-03-27, my-ads-ads-service-full-actions-2026-03-27 — Phase 8: promote payment mapping)
+
+- Promote method mapping:
+  - `wallet` → `INTERNAL`, `click` → `CLICK`, `payme` → `PAYME`;
+  - `paynet` больше **не маппится молча** в `INTERNAL` — вместо этого показываем «В разработке» (нет backend контракта в `PromoteAdMethodDto`).
+- Tests:
+  - `useAdvertisementActions.test.tsx` расширен: проверка mapping методов + блокировка paynet.
+  - `pnpm --dir satib exec jest screens/advertisement-screen --runInBand` ✅
+
+## Build Update (2026-03-27, my-ads-ads-service-full-actions-2026-03-27 — Phase 9: status labels i18n)
+
+- i18n:
+  - лейблы `AdvertisementStatusesModal` теперь готовятся в `Advertisement.connected.tsx` через Lingui (`t`), а не хардкодятся в `useAdvertisementActions`.
+- Validation:
+  - `pnpm --dir satib exec jest screens/advertisement-screen --runInBand` ✅
+
+## Build Update (2026-03-27, my-ads-ads-service-full-actions-2026-03-27 — Phase 10: wallet insufficient + status counts)
+
+- PaymentMethodModal:
+  - метод `wallet` становится disabled, если `walletAmount < payAmount` (и не выбирается, submit не уходит “в кошелёк”);
+  - добавлено описание “Недостаточно средств”.
+  - тест: `components/Modal/PaymentMethodModal/PaymentMethodModal.integration.test.tsx` ✅
+- Advertisement statuses counts:
+  - счётчики в `AdvertisementStatusesModal` теперь считаются из `loadedItems` (вместо hardcoded).
+  - тест: `screens/advertisement-screen/Advertisement.connected.test.tsx` ✅
+
+## Reflect Update (2026-03-27, delete-account-hardening-2026-03-27)
+
+- Созданы артефакты `/reflect`:
+  - `memory-bank/reflection/reflection-delete-account-hardening-2026-03-27.md`
+  - `memory-bank/decisions/adr-20260327-delete-account-hardening-ui-error-and-modal-tokens.md`
+  - `memory-bank/creative/rnd-20260327-api-error-parsing-and-modal-cta-variants.md`
+  - `memory-bank/reflection/cursor-update-proposal-delete-account-hardening-2026-03-27.md`
+- `memory-bank/decisionLog.md` обновлён ссылками на артефакты.
+- `memory-bank/activeContext.md` обновлён: следующий шаг `/archive`.
+
+## Archive Update (2026-03-27, delete-account-hardening-2026-03-27)
+
+- Архив создан: `memory-bank/archive/2026-03-27T1200-delete-account-hardening/`
+- Добавлены snapshot-артефакты: README, reflection/ADR/R&D/proposal snapshots, tasks/progress snapshots.
+
+## Reflect Update (2026-03-27, my-ads-ads-service-full-actions-2026-03-27)
+
+- Созданы артефакты `/reflect`:
+  - `memory-bank/reflection/reflection-my-ads-ads-service-full-actions-2026-03-27.md`
+  - `memory-bank/decisions/adr-20260327-my-ads-runtime-cache-overlay-and-status-mapping.md`
+  - `memory-bank/creative/rnd-my-ads-runtime-cache-and-status-mapping.md`
+  - `memory-bank/reflection/cursor-update-proposal-my-ads-ads-service-full-actions-2026-03-27.md`
+- `memory-bank/decisionLog.md` обновлен ссылками на новые артефакты.
+- В `tasks.md` добавлены follow-up пункты из reflection (`status countdown refresh`, `promotion icon registry guard test`).
+
+## Archive Update (2026-03-27, my-ads-ads-service-full-actions-2026-03-27)
+
+- Архив создан: `memory-bank/archive/2026-03-27T1300-my-ads-ads-service-full-actions/`
+- Добавлены snapshot-артефакты: README, snapshots RFC/ADR/R&D/reflection/cursor proposal, а также snapshots tasks/progress.
+- Активная задача в `tasks.md` переведена в завершенные с ссылкой на архив; дальнейшие улучшения оставлены в `## Backlog`.
+
+## Build Update (2026-03-27, home-backend-feed-integration-2026-03-27)
+
+- Контекст `/build` восстановлен: `activeContext`, `tasks`, `progress`, RFC/ADR/R&D/creative документы.
+- Добавлен RFC: `memory-bank/rfc/rfc-home-backend-feed-integration-2026-03-27.md`.
+- Реализация выполнена:
+  - `satib/api/ads/*`: добавлены `getAds`, `getRecommendedAds`, тип `AdsCursorPaginationResponseDto`.
+  - `satib/api/categories/*`: добавлен categories client (`tree`, `category by id`).
+  - `satib/screens/Home/hooks/useHomeBackendViewModel.ts`: backend orchestration + fallback на mock VM.
+  - `satib/screens/Home/Home.connected.tsx`: переключен на `useHomeBackendViewModel`.
+- Лимиты применены: `featured/recommendations` ограничены до `120`.
+- Валидация:
+  - `ReadLints` по измененным файлам — без ошибок.
+  - `pnpm test -- screens/Home/Home.screen.test.tsx --runInBand` — passed.

@@ -1,22 +1,23 @@
 # Active Context
 
 **Active task_id**: `home-backend-feed-integration-2026-03-27`  
-**Status**: PLAN completed (`/plan-creative`), ready for RESULT tracking  
+**Status**: RESULT completed (`/build`) for Home backend integration; ready for `/reflect`  
 **Last Updated**: 2026-03-27
 
 ## Current phase
 
-### PHASE: PLAN → RESULT
+### PHASE: RESULT → DOCS
 
-- Запущен creative-pass для интеграции `Home` с backend (`ads-service` + `categories-service`).
-- Выбран подход: backend orchestration в hook с fallback на mock VM.
-- План и microtasks синхронизированы в `memory-bank/tasks.md`.
+- Реализация интеграции `Home` с backend завершена (`ads-service` + `categories-service`).
+- `Home.connected` переведен на backend VM hook; fallback на mock сохранен.
+- Следующий шаг по 4-phase: `/reflect` и затем `/archive`.
 
 ## Notes
 
 - Creative doc: `memory-bank/creative/creative-home-backend-feed-integration-2026-03-27.md`.
 - Релевантные ADR/R&D переиспользованы, новый ADR не требуется.
-- После кодовой верификации обновить статусы M1–M6 и подготовить RFC-файл задачи.
+- RFC задачи создан: `memory-bank/rfc/rfc-home-backend-feed-integration-2026-03-27.md`.
+- M1–M6 отмечены как выполненные в `memory-bank/tasks.md`.
 # Active Context
 
 **Active task_id**: `my-ads-ads-service-full-actions-2026-03-27`  

@@ -54,20 +54,23 @@
 
 ## Active Tasks (This Sprint)
 
-- [ ] **Mobile: Home — backend feed integration (ads + categories)** [task_id: `home-backend-feed-integration-2026-03-27`; discovered-by: plan-creative 2026-03-27]
+- [x] **Mobile: Home — backend feed integration (ads + categories)** [task_id: `home-backend-feed-integration-2026-03-27`; discovered-by: plan-creative 2026-03-27]
   - Creative: `memory-bank/creative/creative-home-backend-feed-integration-2026-03-27.md`
-  - RFC: `memory-bank/rfc/rfc-home-backend-feed-integration-2026-03-27.md` (to create via `/generate_rfc`)
+  - RFC: `memory-bank/rfc/rfc-home-backend-feed-integration-2026-03-27.md`
   - Goal:
     - подключить `Home` к `GET /serverApi/ads/recommended`, `GET /serverApi/ads`, `GET /serverApi/categories/tree`, `GET /serverApi/categories/{id}`;
     - сохранить текущую `HomeViewModel` и composition-UI;
     - ограничить “Для вас” и “Рекомендации для вас” до 120 элементов.
   - ### Microtasks
-  - [ ] M1. Ads API: добавить `getAds` и `getRecommendedAds` + типы cursor/list response (scope: mobile, depends on none, DoD: методы доступны и типизированы)
-  - [ ] M2. Categories API: добавить client для `tree` и `category by id` (scope: mobile, depends on none, DoD: методы доступны и типизированы)
-  - [ ] M3. Реализовать `useHomeBackendViewModel` (DTO -> `HomeViewModel`) с fallback на `HomeSectionListMockBuilder` (scope: mobile, depends on M1,M2, DoD: пустые/ошибочные ответы не ломают Home)
-  - [ ] M4. Подключить `useHomeBackendViewModel` в `Home.connected.tsx` (scope: mobile, depends on M3, DoD: экран рендерит backend-данные через текущие организмы)
-  - [ ] M5. Лимиты: `featured/recommendations` max 120; accordion/cats согласно текущей разметке (scope: mobile, depends on M3, DoD: соблюдён cap 120 без UI регрессии)
-  - [ ] M6. Validation: `ReadLints` + таргетный тест `Home.screen.test.tsx`, sync docs (`activeContext`, `decisionLog`) (scope: tests/docs, depends on M4,M5, DoD: проверки зелёные, docs синхронизированы)
+  - [x] M1. Ads API: добавить `getAds` и `getRecommendedAds` + типы cursor/list response (scope: mobile, depends on none, DoD: методы доступны и типизированы)
+  - [x] M2. Categories API: добавить client для `tree` и `category by id` (scope: mobile, depends on none, DoD: методы доступны и типизированы)
+  - [x] M3. Реализовать `useHomeBackendViewModel` (DTO -> `HomeViewModel`) с fallback на `HomeSectionListMockBuilder` (scope: mobile, depends on M1,M2, DoD: пустые/ошибочные ответы не ломают Home)
+  - [x] M4. Подключить `useHomeBackendViewModel` в `Home.connected.tsx` (scope: mobile, depends on M3, DoD: экран рендерит backend-данные через текущие организмы)
+  - [x] M5. Лимиты: `featured/recommendations` max 120; accordion/cats согласно текущей разметке (scope: mobile, depends on M3, DoD: соблюдён cap 120 без UI регрессии)
+  - [x] M6. Validation: `ReadLints` + таргетный тест `Home.screen.test.tsx`, sync docs (`activeContext`, `decisionLog`) (scope: tests/docs, depends on M4,M5, DoD: проверки зелёные, docs синхронизированы)
+  - Validation:
+    - `ReadLints` по измененным файлам API/Home: без ошибок.
+    - `pnpm test -- screens/Home/Home.screen.test.tsx --runInBand`: green.
 
 - [x] **Mobile: AppTextField — adoption/migration (replace TextInput & legacy text fields)** [task_id: `app-text-field-adoption-2026-03-26`; discovered-by: van 2026-03-26]
   - RFC: `memory-bank/rfc/rfc-app-text-field-global-input-2026-03-26.md`
