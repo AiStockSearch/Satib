@@ -7,7 +7,7 @@ import type { AppStackParamList } from '@/navigation/types';
 import { useNotificationUnreadCountQuery, notificationUnreadCountQueryKey } from '@/api/notification';
 import { useEventBusListener } from '@/core/react/AppCoreProvider';
 import { useQueryClient } from '@tanstack/react-query';
-
+import { APP_ROUTER } from '@/constants/ROUTER';
 import { HomeView } from './Home.screen';
 import { useHomeBackendViewModel, useHomeHeaderActions, useHomeNavigationHandlers } from './hooks';
 
@@ -51,6 +51,8 @@ export function HomeScreen({ navigation }: Props) {
         initialLoadingSubtitle: i18n._(
           t`Не надо печалиться, мы уже работаем над этим делом и готовим списки для отображения`
         ),
+        emptyTitle: i18n._(t`Добавьте объявление`),
+        emptySubtitle: i18n._(t`Новые объявления появятся позже в этом разделе после модерации и утверждения`),
       }}
       isInitialLoading={isInitialLoading}
       isRefreshing={!isInitialLoading && isFetching}
@@ -62,6 +64,8 @@ export function HomeScreen({ navigation }: Props) {
       onPressItem={onPressItem}
       onPressCategory={onPressCategory}
       appHeaderRightActions={appHeaderRightActions}
+      onPressNotifications={onPressNotifications}
+      onPressSearchMenu={() => navigation.navigate(APP_ROUTER.CategoryFilters as never)}
     />
   );
 }

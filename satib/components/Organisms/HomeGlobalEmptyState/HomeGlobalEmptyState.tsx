@@ -8,9 +8,11 @@ import { uiLogInfo } from '@/core/logger/uiLog';
   
 type HomeGlobalEmptyStateProps = {
   onRetry?: () => void;
+  title: string;
+  subtitle: string;
 };
 
-export function HomeGlobalEmptyState({ onRetry }: HomeGlobalEmptyStateProps) {
+export function HomeGlobalEmptyState({ onRetry, title, subtitle }: HomeGlobalEmptyStateProps) {
   React.useEffect(() => {
     uiLogInfo('lee.screen.state', { state: 'empty', screen: 'home', reason: 'all_blocks_empty' });
   }, []);
@@ -23,8 +25,8 @@ export function HomeGlobalEmptyState({ onRetry }: HomeGlobalEmptyStateProps) {
   return (
     <View style={styles.wrap} testID='home-global-empty-state'>
       <IllustratedEmptyState
-        title={'Добавьте объявление'}
-        subtitle={'Новые объявления появятся позже в этом разделе после модерации и утверждения'}
+        title={title}
+        subtitle={subtitle}
         testID='home-empty-illustration'
       />
       <View style={styles.retryWrap}>

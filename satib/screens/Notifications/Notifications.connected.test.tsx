@@ -78,6 +78,9 @@ describe('Notifications.connected', () => {
     capturedProps = undefined;
     capturedActionModalProps = undefined;
 
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date('2026-03-25T10:00:00.000Z'));
+
     mockUseNotificationFeedQuery.mockReturnValue({
       data: {
         pages: [
@@ -105,6 +108,10 @@ describe('Notifications.connected', () => {
     mockUseMarkRead.mockReturnValue({ mutate: jest.fn() });
     mockUseDismiss.mockReturnValue({ mutate: jest.fn() });
     mockUseReadAll.mockReturnValue({ mutate: jest.fn() });
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
   });
 
   it('goBack when canGoBack=true', () => {

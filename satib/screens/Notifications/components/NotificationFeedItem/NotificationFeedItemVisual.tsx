@@ -47,7 +47,7 @@ function createNotificationVisualStyles(colors: AppRestyleTheme['colors']) {
       width: s(6),
       height: s(6),
       borderRadius: ms(999),
-      backgroundColor: colors.notificationUnreadDot,
+      backgroundColor: colors.ctaSuccessBg,
     },
   });
 }
@@ -57,8 +57,8 @@ export const NotificationFeedItemVisual = memo(function NotificationFeedItemVisu
 }: NotificationFeedItemVisualProps) {
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(() => createNotificationVisualStyles(theme.colors), [theme.colors]);
-  const badgeBg = item.iconBadgeBackground ?? theme.colors.notificationFeedBadgeBg;
-  const badgeGlyph = item.iconBadgeColor ?? theme.colors.notificationFeedBadgeGlyph;
+  const badgeBg =  theme.colors.ctaSuccessBg;
+  const badgeGlyph =  theme.colors.ctaSuccessLabel;
 
   return (
     <View style={[styles.iconWrap, { backgroundColor: item.iconBackground }]}>

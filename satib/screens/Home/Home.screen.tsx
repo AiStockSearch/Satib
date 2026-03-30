@@ -20,17 +20,20 @@ import { HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT } from '@/components/Organisms/Hom
 import type { HomeCategory, HomeSectionItem, HomeViewModel } from './Home.types';
 import { HOME_ACCORDION_PARALLAX_CAROUSEL_MIN_HEIGHT } from '@/components/Organisms/HomeAccordionParallaxCarousel/HomeAccordionParallaxCarousel';
 
-const HOME_HEADER_CHROME_BG = '#F2F6F9';
-const HOME_HEADER_CHROME_FG = '#969DA3';
+export const HOME_HEADER_CHROME_BG = '#F2F6F9';
+export const HOME_HEADER_CHROME_FG = '#969DA3';
 
 type HomeCopy = {
   initialLoadingTitle: string;
   initialLoadingSubtitle: string;
+  emptyTitle: string;
+  emptySubtitle: string;
 };
 
 export type HomeViewProps = {
   vm: HomeViewModel;
   copy: HomeCopy;
+  onPressSearchMenu?: () => void;
   isInitialLoading?: boolean;
   isRefreshing?: boolean;
   isAllEmpty?: boolean;
@@ -46,6 +49,7 @@ export type HomeViewProps = {
   onPressItem: (item: HomeSectionItem) => void;
   onPressCategory: (category: HomeCategory) => void;
   appHeaderRightActions: AppHeaderAction[];
+  onPressNotifications: () => void;
 };
 
 type HomeBlockKind = 'subcategories' | 'accordion' | 'featured' | 'recommendations';
@@ -80,7 +84,12 @@ export const ConditionalWrapper = ({
   if (isAllEmpty) {
     return (
       <WrapperChildren>
-        <HomeGlobalEmptyState onRetry={onRetryAll} />
+        <HomeGlobalEmptyState
+        
+        onRetry={onRetryAll}
+        title={copy?.emptyTitle}
+        subtitle={copy?.emptySubtitle}
+        />
       </WrapperChildren>
     )
   }
@@ -116,9 +125,10 @@ export function HomeView({
   onLoadMoreRecommendations,
   onRetryAll,
   status,
+  onPressSearchMenu,
   onPressItem,
   onPressCategory,
-  appHeaderRightActions,
+  onPressNotifications,
 }: HomeViewProps) {
   const insets = useSafeAreaInsets();
   const [searchQuery, setSearchQuery] = React.useState('');
@@ -250,7 +260,7 @@ export function HomeView({
           searchPlaceholder='Поиск...'
           searchInputTestID='home-search-input'
           searchMenuButtonTestID='home-search-menu'
-          onPressSearchMenu={() => undefined}
+          onPressSearchMenu={onPressSearchMenu}
           rightActions={[
             {
               key: 'bell',
@@ -258,7 +268,7 @@ export function HomeView({
               accessibilityLabel: 'Уведомления',
               icon: { ios: 'bell', android: 'notifications', web: 'notifications' } as const,
               badge: 'dot',
-              onPress: () => undefined,
+              onPress: onPressNotifications,
             },
           ]}
         />
@@ -300,6 +310,7 @@ export function HomeView({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: HOME_HEADER_CHROME_BG,
   },
   content: {
     flex: 1,
@@ -314,9 +325,9 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: '#fff',
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: HOME_HEADER_CHROME_BG,
   },
 });
 

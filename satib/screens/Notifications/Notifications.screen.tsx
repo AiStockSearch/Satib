@@ -1,13 +1,13 @@
+import { useTheme } from '@shopify/restyle';
 import React, { memo, useCallback, useMemo } from 'react';
 import { SectionList, StyleSheet, View } from 'react-native';
-import { useTheme } from '@shopify/restyle';
 
 import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
-import { AppHeader } from '@/wrapper/AppHeader';
 import { s, vs } from '@/utils/scale';
-
+import { AppHeader } from '@/wrapper/AppHeader';
+import { ConditionalWrapper, HOME_HEADER_CHROME_BG } from '../Home/Home.screen';
 import { NotificationFeedItem } from './components/NotificationFeedItem/NotificationFeedItem';
 import type { NotificationsItemModel, NotificationsSectionModel, NotificationsViewProps } from './Notifications.types';
 
@@ -16,14 +16,19 @@ function createNotificationsScreenStyles(colors: AppRestyleTheme['colors']) {
     screen: {
       flex: 1,
     },
+    chrome: {
+      flex: 1,
+      position: 'relative',
+      overflow: 'hidden',
+    },
     content: {
       paddingHorizontal: s(16),
       paddingTop: vs(10),
     },
     sectionTitle: {
       color: colors.notificationSectionLabel,
-      fontSize: s(14),
-      lineHeight: vs(14),
+      fontSize: s(10),
+      lineHeight: vs(11),
     },
     itemGap: {
       height: vs(7),
@@ -34,49 +39,61 @@ function createNotificationsScreenStyles(colors: AppRestyleTheme['colors']) {
   });
 }
 
-export const NotificationsView = memo(function NotificationsView({
-  screenBg,
-  headerTitle,
-  sections,
-  onPressBack,
-  bottomInset,
-  onPressNotification,
-  onEndReached,
-  isRefreshing,
-  onRefresh,
-  emptyTitle,
-  readAllLabel,
-  onReadAll,
-}: NotificationsViewProps) {
+export const NotificationsView = memo(function NotificationsView(props: NotificationsViewProps) {
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(() => createNotificationsScreenStyles(theme.colors), [theme.colors]);
-
+  const {
+    sections,
+    headerTitle,
+    bottomInset,
+    onPressBack,
+    onPressNotification,
+    onEndReached,
+    isRefreshing,
+    onRefresh,
+    copy,
+    emptyTitle = '',
+    emptySubtitle = '',
+    initialLoadingTitle = '',
+    initialLoadingSubtitle = '',
+    readAllLabel = '',
+    onReadAll,
+  } = props;
   const renderItem = useCallback(
     ({ item }: { item: NotificationsItemModel }) => <NotificationFeedItem item={item} onPress={onPressNotification} />,
     [onPressNotification]
   );
 
+  const allItems = sections.flatMap((section) => section.data);
+  const isAllEmpty = allItems?.length === 0;
+  const isInitialLoading = false;
+  const unreadCount = allItems.filter((item) => item.unread).length;
+  const canReadAll = unreadCount > 0 && Boolean(onReadAll);
+  const effectiveReadAllLabel = readAllLabel || copy.readAllLabel;
+
   return (
-    <View style={[styles.screen, { backgroundColor: screenBg }]}>
+    <View style={styles.screen}>
       <AppHeader
         title={headerTitle}
         canGoBack
         onPressBack={onPressBack}
-        variant='listing'
+        variant='light'
+        backgroundColor={theme.colors.settingsScreenCanvas}
         rightActions={
-          onReadAll && readAllLabel
+          canReadAll
             ? [
-                {
-                  key: 'read-all',
-                  accessibilityLabel: readAllLabel,
-                  icon: { ios: 'checkmark.circle', android: 'done_all', web: 'done_all' } as const,
-                  onPress: onReadAll,
-                  testID: 'notifications-read-all',
-                },
-              ]
+              {
+                key: 'read-all',
+                accessibilityLabel: effectiveReadAllLabel,
+                icon: { ios: 'checkmark.circle', android: 'done_all', web: 'done_all' } as const,
+                onPress: onReadAll as () => void,
+                testID: 'notifications-read-all',
+              },
+            ]
             : []
         }
       />
+      <View style={styles.chrome}>
       <SectionList
         sections={sections}
         keyExtractor={(item) => item.id}
@@ -95,14 +112,20 @@ export const NotificationsView = memo(function NotificationsView({
         onEndReachedThreshold={0.4}
         refreshing={Boolean(isRefreshing)}
         onRefresh={onRefresh}
-        ListEmptyComponent={
-          emptyTitle ? (
-            <Typography variant='body' weight='regular' style={styles.sectionTitle}>
-              {emptyTitle}
-            </Typography>
-          ) : null
-        }
       />
+      <ConditionalWrapper
+          isAllEmpty={isAllEmpty}
+          isInitialLoading={isInitialLoading}
+          isRefreshing={Boolean(isRefreshing)}
+          onRetryAll={onRefresh}
+          copy={{
+            emptyTitle,
+            emptySubtitle,
+            initialLoadingTitle,
+            initialLoadingSubtitle,
+          }}
+        />
+      </View>
     </View>
   );
 });
