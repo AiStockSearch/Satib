@@ -51,6 +51,5 @@ export const HomeAccordionBlock = memo(function HomeAccordionBlock({
 const styles = StyleSheet.create({
   wrap: {
     marginTop: vs(30),
-    backgroundColor: 'blue',
   },
 });

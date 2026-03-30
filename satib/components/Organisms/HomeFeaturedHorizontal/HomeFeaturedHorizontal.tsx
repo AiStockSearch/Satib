@@ -62,7 +62,6 @@ export const HomeFeaturedHorizontal = memo(function HomeFeaturedHorizontal({
 const styles = StyleSheet.create({
   wrap: {
     marginTop: vs(40),
-    backgroundColor: 'green',
   },
   separator: {
     width: s(11),

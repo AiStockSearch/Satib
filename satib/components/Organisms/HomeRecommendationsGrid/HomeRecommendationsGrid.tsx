@@ -19,6 +19,8 @@ export type HomeRecommendationsGridProps = {
   emptyDescription?: string;
 };
 
+export const HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT = vs(275);
+
 export const HomeRecommendationsGrid = memo(function HomeRecommendationsGrid({
   title,
   items,
@@ -85,7 +87,6 @@ const styles = StyleSheet.create({
   },
   wrap: {
     marginTop: vs(18),
-    backgroundColor: 'yellow',
   },
   gridContent: {
     paddingBottom: vs(24),

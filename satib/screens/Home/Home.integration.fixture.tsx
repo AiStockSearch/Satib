@@ -398,6 +398,32 @@ export default {
       />
     </WithProviders>
   ),
+  BlockSilentAccordionEmpty: () => (
+    <WithProviders>
+      <HomeView
+        vm={homeIntegrationMinimalVm}
+        copy={homeCopyStub}
+        status={{ ...baseStatus, accordion: { isLoading: false, isError: false, isEmpty: true } }}
+        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
+        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
+        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
+        appHeaderRightActions={homeHeaderRightActionsStub}
+      />
+    </WithProviders>
+  ),
+  BlockSilentAccordionError: () => (
+    <WithProviders>
+      <HomeView
+        vm={homeIntegrationMinimalVm}
+        copy={homeCopyStub}
+        status={{ ...baseStatus, accordion: { isLoading: false, isError: true, isEmpty: false } }}
+        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
+        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
+        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
+        appHeaderRightActions={homeHeaderRightActionsStub}
+      />
+    </WithProviders>
+  ),
   BlockLoadingFeatured: () => (
     <WithProviders>
       <HomeView
@@ -411,12 +437,64 @@ export default {
       />
     </WithProviders>
   ),
+  BlockSilentFeaturedEmpty: () => (
+    <WithProviders>
+      <HomeView
+        vm={homeIntegrationMinimalVm}
+        copy={homeCopyStub}
+        status={{ ...baseStatus, featured: { isLoading: false, isError: false, isEmpty: true } }}
+        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
+        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
+        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
+        appHeaderRightActions={homeHeaderRightActionsStub}
+      />
+    </WithProviders>
+  ),
+  BlockSilentFeaturedError: () => (
+    <WithProviders>
+      <HomeView
+        vm={homeIntegrationMinimalVm}
+        copy={homeCopyStub}
+        status={{ ...baseStatus, featured: { isLoading: false, isError: true, isEmpty: false } }}
+        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
+        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
+        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
+        appHeaderRightActions={homeHeaderRightActionsStub}
+      />
+    </WithProviders>
+  ),
   BlockLoadingRecommendationsInitial: () => (
     <WithProviders>
       <HomeView
         vm={{ ...homeIntegrationMinimalVm, recommendationsItems: [] }}
         copy={homeCopyStub}
         status={{ ...baseStatus, recommendations: { isLoading: true, isError: false, isEmpty: false } }}
+        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
+        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
+        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
+        appHeaderRightActions={homeHeaderRightActionsStub}
+      />
+    </WithProviders>
+  ),
+  BlockSilentRecommendationsEmpty: () => (
+    <WithProviders>
+      <HomeView
+        vm={{ ...homeIntegrationMinimalVm, recommendationsItems: [] }}
+        copy={homeCopyStub}
+        status={{ ...baseStatus, recommendations: { isLoading: false, isError: false, isEmpty: true } }}
+        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
+        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
+        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
+        appHeaderRightActions={homeHeaderRightActionsStub}
+      />
+    </WithProviders>
+  ),
+  BlockSilentRecommendationsError: () => (
+    <WithProviders>
+      <HomeView
+        vm={{ ...homeIntegrationMinimalVm, recommendationsItems: [] }}
+        copy={homeCopyStub}
+        status={{ ...baseStatus, recommendations: { isLoading: false, isError: true, isEmpty: false } }}
         onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
         onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
         onPressCategory={(category) => stubNavigate(`category:${category.id}`)}

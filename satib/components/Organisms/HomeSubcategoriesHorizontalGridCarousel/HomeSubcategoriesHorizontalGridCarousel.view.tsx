@@ -5,7 +5,6 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { HomeSubcategoriesCarouselDots } from '@/components/Molecules/HomeSubcategoriesCarouselDots';
 import { HomeSubcategoriesCarouselPage } from '@/components/Molecules/HomeSubcategoriesCarouselPage';
 import type { HomeCategory } from '@/screens/Home/Home.types';
-import { vs } from '@/utils/scale';
 
 export type HomeSubcategoriesHorizontalGridCarouselViewProps = {
   pages: HomeCategory[][];
@@ -51,7 +50,6 @@ const styles = StyleSheet.create({
     // marginTop вынесен наружу, чтобы Home мог анимировать схлопывание в 0
   },
   pagesContent: {
-    // flexGrow: 1,
     paddingBottom: 2,
   },
 });

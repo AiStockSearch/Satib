@@ -7,7 +7,9 @@ import type { HomeCategory } from '@/screens/Home/Home.types';
 import {
   SUBCATEGORIES_CAROUSEL_MIN_HEIGHT,
   SUBCATEGORIES_CAROUSEL_SINGLE_HEIGHT,
+  SUBCATEGORIES_CAROUSEL_DOTS_HEIGHT,
   SUBCATEGORIES_CAROUSEL_TOP_SPACING,
+  SUBCATEGORIES_ITEMS_PER_PAGE,
 } from '@/components/Organisms/HomeSubcategoriesHorizontalGridCarousel/HomeSubcategoriesHorizontalGridCarousel.utils';
 
 export type HomeSubcategoriesAnimatedBlockStatus = {
@@ -40,7 +42,9 @@ export function HomeSubcategoriesAnimatedBlock({
     }
 
     const count = categories.length;
-    const height = count <= 2 ? SUBCATEGORIES_CAROUSEL_SINGLE_HEIGHT : SUBCATEGORIES_CAROUSEL_MIN_HEIGHT;
+    const baseHeight = count <= 2 ? SUBCATEGORIES_CAROUSEL_SINGLE_HEIGHT : SUBCATEGORIES_CAROUSEL_MIN_HEIGHT;
+    const dotsHeight = count > SUBCATEGORIES_ITEMS_PER_PAGE ? SUBCATEGORIES_CAROUSEL_DOTS_HEIGHT : 0;
+    const height = baseHeight + dotsHeight;
     return { height, marginTop: SUBCATEGORIES_CAROUSEL_TOP_SPACING };
   }, [categories.length, status.isEmpty, status.isError, status.isLoading]);
 

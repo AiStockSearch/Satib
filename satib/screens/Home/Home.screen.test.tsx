@@ -168,6 +168,40 @@ describe('HomeView (Home.screen)', () => {
     expect(queryByTestId('home-featured-horizontal')).toBeNull();
   });
 
+  it('shows accordion loader while accordion is loading', () => {
+    const { getByTestId, queryByTestId } = renderHomeView({
+      status: {
+        ...baseStatus,
+        accordion: { isLoading: true, isError: false, isEmpty: false },
+      },
+    });
+
+    expect(getByTestId('home-block-accordion-loading')).toBeTruthy();
+    expect(queryByTestId('home-accordion-block')).toBeNull();
+  });
+
+  it('hides accordion block when accordion is empty', () => {
+    const { queryByTestId } = renderHomeView({
+      status: {
+        ...baseStatus,
+        accordion: { isLoading: false, isError: false, isEmpty: true },
+      },
+    });
+
+    expect(queryByTestId('home-accordion-block')).toBeNull();
+  });
+
+  it('hides accordion block when accordion has error', () => {
+    const { queryByTestId } = renderHomeView({
+      status: {
+        ...baseStatus,
+        accordion: { isLoading: false, isError: true, isEmpty: false },
+      },
+    });
+
+    expect(queryByTestId('home-accordion-block')).toBeNull();
+  });
+
   it('renders and handles recommendations load more action', () => {
     const onLoadMoreRecommendations = jest.fn();
     const { getByTestId } = renderHomeView({

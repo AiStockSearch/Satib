@@ -17,6 +17,8 @@ export type HomeAccordionParallaxCarouselProps = {
   testID?: string;
 };
 
+export const HOME_ACCORDION_PARALLAX_CAROUSEL_MIN_HEIGHT = vs(205);
+
 export const HomeAccordionParallaxCarousel = memo(function HomeAccordionParallaxCarousel({
   items,
   onPressItem,

@@ -15,6 +15,10 @@ export const SUBCATEGORIES_CAROUSEL_TOP_SPACING = vs(10);
 // В view задан как "2" без scale, сохраняем численное значение.
 export const SUBCATEGORIES_CAROUSEL_SCROLL_BOTTOM_PADDING = 2;
 
+// `HomeSubcategoriesCarouselDots`: marginTop + dot height.
+// Нужен для корректной фиксированной высоты блока, когда появляется 2+ страниц.
+export const SUBCATEGORIES_CAROUSEL_DOTS_HEIGHT = s(4) + s(5);
+
 const SUBCATEGORIES_GRID_DOUBLE_ROWS_HEIGHT =
   SUBCATEGORIES_GRID_ROWS * SUBCATEGORIES_CARD_HEIGHT + SUBCATEGORIES_GRID_ROWS * SUBCATEGORIES_ROW_MARGIN_BOTTOM;
 const SUBCATEGORIES_GRID_SINGLE_ROW_HEIGHT = SUBCATEGORIES_CARD_HEIGHT + SUBCATEGORIES_ROW_MARGIN_BOTTOM;

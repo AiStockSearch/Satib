@@ -9,6 +9,7 @@ import type { HomeSectionItem } from '@/screens/Home/Home.types';
 import type { AppRestyleTheme } from '@/theme';
 import { formatPriceDisplay } from '@/utils/formatPrice';
 import { s, vs } from '@/utils/scale';
+import { HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT } from '@/components/Organisms/HomeRecommendationsGrid/HomeRecommendationsGrid';
 
 export type HomeOfferCardGridProps = {
   item: HomeSectionItem;
@@ -87,7 +88,7 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
 const styles = StyleSheet.create({
   cardGrid: {
     overflow: 'hidden',
-    minHeight: vs(275),
+    minHeight: HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT,
     borderRadius: s(5),
     width: '50%',
   },
