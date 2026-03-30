@@ -7,7 +7,7 @@ export type HomeSectionItem = {
   currencyCode?: string;
   subtitle: string;
   badge?: string;
-  image?: ImageSourcePropType;
+  image?: ImageSourcePropType | ImageSourcePropType[];
 };
 
 export type HomeCategory = {
@@ -18,6 +18,8 @@ export type HomeCategory = {
   tileBackgroundColor?: string;
   offer: HomeSectionItem;
 };
+
+
 
 export type HomeViewModel = {
   title: string;

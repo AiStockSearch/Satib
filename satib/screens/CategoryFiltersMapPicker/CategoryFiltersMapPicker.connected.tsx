@@ -32,6 +32,7 @@ import {
 } from './data/mapPickerMockListings';
 import { centerOfLatLngBounds, type MapLatLngBounds } from './utils/mapBoundsUtils';
 import { formatMapPickerPriceForDisplay } from './utils/mapPickerPriceDisplay';
+import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
 
 type Props = NativeStackScreenProps<AppStackParamList, 'CategoryFiltersMapPicker'>;
 let isYandexMapInitialized = false;
@@ -42,6 +43,10 @@ const DEFAULT_MAP_PICKER_PARAMS: CategoryFiltersMapPickerRouteParams = {
 };
 
 const VIEWPORT_DEBOUNCE_MS = 420;
+const mapPickerLogger = new ConsoleLogger({
+  debugEnabled: __DEV__,
+  prefix: '[CategoryFiltersMapPicker]',
+});
 
 export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
   const { i18n } = useLingui();
@@ -105,8 +110,7 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
 
   useEffect(() => {
     if (!__DEV__) return;
-    // eslint-disable-next-line no-console
-    console.log('[CategoryFiltersMapPicker] map engine', {
+    mapPickerLogger.info('map.engine', {
       requestedSource: params.source,
       useYandexMap,
     });
@@ -372,8 +376,7 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
         if (browseOnly) {
           if (params.browseReturnItemId) {
             if (__DEV__) {
-              // eslint-disable-next-line no-console
-              console.log('[CategoryFiltersMapPicker] browseOnly return to Details', {
+              mapPickerLogger.info('browse.return_to_details', {
                 itemId: params.browseReturnItemId,
               });
             }

@@ -2,6 +2,7 @@ import axios, { type AxiosError, type AxiosInstance, type InternalAxiosRequestCo
 import { buildServerApiUrl, getAuthTransport, getSatibServerBaseUrl } from '@/api/config';
 import { tokenManager } from '@/core/auth/TokenManager';
 import { authApi } from '@/api/auth/authApi';
+import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
 
 type CreateAxiosDeps = {
   baseUrl?: string | null;
@@ -15,6 +16,10 @@ type TraceableRequestConfig = InternalAxiosRequestConfig & {
 };
 
 let requestSeq = 0;
+const httpTraceLogger = new ConsoleLogger({
+  debugEnabled: __DEV__,
+  prefix: '[http]',
+});
 
 function nextRequestId(): number {
   requestSeq += 1;
@@ -32,8 +37,7 @@ function traceRequestStart(config: TraceableRequestConfig, scope: 'auth' | 'publ
   config._traceRequestId = requestId;
   config._traceStartedAt = startedAt;
 
-  console.log('[http]', {
-    event: 'request.pending',
+  httpTraceLogger.info('request.pending', {
     scope,
     requestId,
     method,
@@ -52,8 +56,7 @@ function traceRequestSuccess(config: TraceableRequestConfig, status: number, sco
   const url = config.url ?? '';
   const fullUrl = `${baseUrl}${url}`;
 
-  console.log('[http]', {
-    event: 'request.success',
+  httpTraceLogger.info('request.success', {
     scope,
     requestId: config._traceRequestId ?? null,
     method,
@@ -67,8 +70,7 @@ function traceRequestSuccess(config: TraceableRequestConfig, status: number, sco
 
 function traceRequestError(error: unknown, scope: 'auth' | 'public'): void {
   if (!axios.isAxiosError(error)) {
-    console.log('[http]', {
-      event: 'request.error',
+    httpTraceLogger.error('request.error', {
       scope,
       requestId: null,
       status: null,
@@ -89,8 +91,7 @@ function traceRequestError(error: unknown, scope: 'auth' | 'public'): void {
   const fullUrl = `${baseUrl}${url}`;
   const status = error.response?.status ?? null;
 
-  console.log('[http]', {
-    event: 'request.error',
+  httpTraceLogger.error('request.error', {
     scope,
     requestId: config?._traceRequestId ?? null,
     method,
@@ -109,6 +110,26 @@ function installHttpTracing(client: AxiosInstance, scope: 'auth' | 'public'): vo
     traceRequestStart(config as TraceableRequestConfig, scope);
     return config;
   });
+}
+
+function traceRefreshRequest(fields: Record<string, unknown>): void {
+  httpTraceLogger.info('refresh.request', fields);
+}
+
+function traceRefreshResponse(fields: Record<string, unknown>): void {
+  httpTraceLogger.info('refresh.response', fields);
+}
+
+function traceRefreshError(fields: Record<string, unknown>): void {
+  httpTraceLogger.error('refresh.error', fields);
+}
+
+function traceRefreshSkipped(fields: Record<string, unknown>): void {
+  httpTraceLogger.info('refresh.skipped', fields);
+}
+
+function traceRequestSummary(fields: Record<string, unknown>): void {
+  httpTraceLogger.info('request.summary', fields);
 }
 
 function isAxiosErrorWithStatus(error: unknown, status: number): error is AxiosError {
@@ -147,40 +168,200 @@ export function createAuthenticatedAxiosClient(deps: CreateAxiosDeps = {}): Axio
 
   client.interceptors.response.use(
     (response) => {
-      traceRequestSuccess(response.config as TraceableRequestConfig, response.status, 'auth');
+      const traceableConfig = response.config as TraceableRequestConfig;
+      traceRequestSuccess(traceableConfig, response.status, 'auth');
+      traceRequestSummary({
+        scope: 'auth',
+        requestId: traceableConfig._traceRequestId ?? null,
+        method: (traceableConfig.method ?? 'GET').toUpperCase(),
+        url: traceableConfig.url ?? '',
+        status: response.status,
+        outcome: 'ok',
+        didRetry: Boolean(traceableConfig._didRetry),
+      });
       return response;
     },
     async (error: unknown) => {
       traceRequestError(error, 'auth');
-      if (!isAxiosErrorWithStatus(error, 401)) throw error;
+      const rawConfig = axios.isAxiosError(error) ? (error.config as TraceableRequestConfig | undefined) : undefined;
+      const requestId = rawConfig?._traceRequestId ?? null;
+      const status = axios.isAxiosError(error) ? error.response?.status ?? null : null;
+      if (!isAxiosErrorWithStatus(error, 401)) {
+        const reason =
+          axios.isAxiosError(error) && (error.code === 'ECONNABORTED' || error.message.toLowerCase().includes('timeout'))
+            ? 'timeout_or_network'
+            : 'not_401';
+        traceRefreshSkipped({
+          scope: 'auth',
+          requestId,
+          status,
+          reason,
+          code: axios.isAxiosError(error) ? error.code ?? null : null,
+        });
+        traceRequestSummary({
+          scope: 'auth',
+          requestId,
+          method: rawConfig?.method ? String(rawConfig.method).toUpperCase() : 'GET',
+          url: rawConfig?.url ?? '',
+          status,
+          outcome: 'error',
+          refresh: 'skipped',
+          reason,
+        });
+        throw error;
+      }
       if (authTransport === 'cookie') {
         const config = (error as AxiosError).config as TraceableRequestConfig | undefined;
-        if (!config) throw error;
-        if (config._didRetry) throw error;
+        if (!config) {
+          traceRefreshSkipped({
+            scope: 'auth',
+            requestId,
+            status,
+            reason: 'missing_original_request_config',
+          });
+          traceRequestSummary({
+            scope: 'auth',
+            requestId,
+            method: 'GET',
+            url: '',
+            status,
+            outcome: 'error',
+            refresh: 'skipped',
+            reason: 'missing_original_request_config',
+          });
+          throw error;
+        }
+        if (config._didRetry) {
+          traceRefreshSkipped({
+            scope: 'auth',
+            requestId: config._traceRequestId ?? requestId,
+            status,
+            reason: 'already_retried_once',
+          });
+          traceRequestSummary({
+            scope: 'auth',
+            requestId: config._traceRequestId ?? requestId,
+            method: (config.method ?? 'GET').toUpperCase(),
+            url: config.url ?? '',
+            status,
+            outcome: 'error',
+            refresh: 'skipped',
+            reason: 'already_retried_once',
+          });
+          throw error;
+        }
         config._didRetry = true;
 
         try {
+          traceRefreshRequest({
+            transport: 'cookie',
+            originalRequestId: config._traceRequestId ?? requestId,
+            endpoint: '/auth/refresh',
+          });
           // Cookie-based refresh: server reads refresh cookie, sets new cookies.
           await authApi.refreshTokens({ refreshToken: '' });
+          traceRefreshResponse({
+            transport: 'cookie',
+            originalRequestId: config._traceRequestId ?? requestId,
+            endpoint: '/auth/refresh',
+            result: 'ok',
+          });
           return client.request(config);
-        } catch {
+        } catch (refreshError) {
+          traceRefreshError({
+            transport: 'cookie',
+            originalRequestId: config._traceRequestId ?? requestId,
+            endpoint: '/auth/refresh',
+            message: refreshError instanceof Error ? refreshError.message : 'refresh_failed',
+          });
+          traceRequestSummary({
+            scope: 'auth',
+            requestId: config._traceRequestId ?? requestId,
+            method: (config.method ?? 'GET').toUpperCase(),
+            url: config.url ?? '',
+            status,
+            outcome: 'error',
+            refresh: 'failed',
+          });
           // Refresh failed -> bubble up 401 to let UI/runtime sign out
           throw error;
         }
       }
 
       const config = (error as AxiosError).config as TraceableRequestConfig | undefined;
-      if (!config) throw error;
-      if (config._didRetry) throw error;
+      if (!config) {
+        traceRefreshSkipped({
+          scope: 'auth',
+          requestId,
+          status,
+          reason: 'missing_original_request_config',
+        });
+        traceRequestSummary({
+          scope: 'auth',
+          requestId,
+          method: 'GET',
+          url: '',
+          status,
+          outcome: 'error',
+          refresh: 'skipped',
+          reason: 'missing_original_request_config',
+        });
+        throw error;
+      }
+      if (config._didRetry) {
+        traceRefreshSkipped({
+          scope: 'auth',
+          requestId: config._traceRequestId ?? requestId,
+          status,
+          reason: 'already_retried_once',
+        });
+        traceRequestSummary({
+          scope: 'auth',
+          requestId: config._traceRequestId ?? requestId,
+          method: (config.method ?? 'GET').toUpperCase(),
+          url: config.url ?? '',
+          status,
+          outcome: 'error',
+          refresh: 'skipped',
+          reason: 'already_retried_once',
+        });
+        throw error;
+      }
 
       config._didRetry = true;
 
       try {
+        traceRefreshRequest({
+          transport: 'bearer',
+          originalRequestId: config._traceRequestId ?? requestId,
+          endpoint: 'tokenManager.refreshAccessToken',
+        });
         const nextAccessToken = await tm.refreshAccessToken();
+        traceRefreshResponse({
+          transport: 'bearer',
+          originalRequestId: config._traceRequestId ?? requestId,
+          endpoint: 'tokenManager.refreshAccessToken',
+          result: 'ok',
+        });
         config.headers = config.headers ?? {};
         config.headers.Authorization = `Bearer ${nextAccessToken}`;
         return client.request(config);
-      } catch {
+      } catch (refreshError) {
+        traceRefreshError({
+          transport: 'bearer',
+          originalRequestId: config._traceRequestId ?? requestId,
+          endpoint: 'tokenManager.refreshAccessToken',
+          message: refreshError instanceof Error ? refreshError.message : 'refresh_failed',
+        });
+        traceRequestSummary({
+          scope: 'auth',
+          requestId: config._traceRequestId ?? requestId,
+          method: (config.method ?? 'GET').toUpperCase(),
+          url: config.url ?? '',
+          status,
+          outcome: 'error',
+          refresh: 'failed',
+        });
         // TokenManager сам делает clearTokens + onUnauthorized
         throw error;
       }
@@ -209,11 +390,29 @@ export function createPublicAxiosClient(deps: Omit<CreateAxiosDeps, 'tokenManage
   installHttpTracing(client, 'public');
   client.interceptors.response.use(
     (response) => {
-      traceRequestSuccess(response.config as TraceableRequestConfig, response.status, 'public');
+      const traceableConfig = response.config as TraceableRequestConfig;
+      traceRequestSuccess(traceableConfig, response.status, 'public');
+      traceRequestSummary({
+        scope: 'public',
+        requestId: traceableConfig._traceRequestId ?? null,
+        method: (traceableConfig.method ?? 'GET').toUpperCase(),
+        url: traceableConfig.url ?? '',
+        status: response.status,
+        outcome: 'ok',
+      });
       return response;
     },
     (error: unknown) => {
       traceRequestError(error, 'public');
+      const cfg = axios.isAxiosError(error) ? (error.config as TraceableRequestConfig | undefined) : undefined;
+      traceRequestSummary({
+        scope: 'public',
+        requestId: cfg?._traceRequestId ?? null,
+        method: cfg?.method ? String(cfg.method).toUpperCase() : 'GET',
+        url: cfg?.url ?? '',
+        status: axios.isAxiosError(error) ? error.response?.status ?? null : null,
+        outcome: 'error',
+      });
       return Promise.reject(error);
     }
   );

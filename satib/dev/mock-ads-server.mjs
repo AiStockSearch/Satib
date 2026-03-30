@@ -21,6 +21,17 @@ import http from 'node:http';
 import { URL } from 'node:url';
 
 const PORT = Number(process.env.MOCK_ADS_PORT || 8787);
+class MockAdsLogger {
+  constructor(prefix = '[mock-ads]') {
+    this.prefix = prefix;
+  }
+
+  info(event, fields = undefined) {
+    console.info(this.prefix, { event, ...(fields ?? {}) });
+  }
+}
+
+const logger = new MockAdsLogger();
 
 /** Тестовые объявления в формате, близком к AdListItemDto. */
 function makeCatalog() {
@@ -86,9 +97,11 @@ const server = http.createServer((req, res) => {
   const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
   const path = url.pathname;
 
-  // Логи для отладки «не тех» query/ответов
-  // eslint-disable-next-line no-console
-  console.log(`[mock-ads] ${req.method} ${path}${url.search || ''}`);
+  logger.info('request', {
+    method: req.method,
+    path,
+    search: url.search || '',
+  });
 
   if (req.method === 'GET' && path === '/serverApi/ads/my') {
     const page = Math.max(1, Number(url.searchParams.get('page') || 1) || 1);
@@ -120,6 +133,8 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, '0.0.0.0', () => {
-  // eslint-disable-next-line no-console
-  console.log(`[mock-ads] listening on http://127.0.0.1:${PORT} (serverApi/ads/my)`);
+  logger.info('server.started', {
+    url: `http://127.0.0.1:${PORT}`,
+    route: 'serverApi/ads/my',
+  });
 });

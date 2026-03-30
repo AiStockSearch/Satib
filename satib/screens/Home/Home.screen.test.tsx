@@ -1,5 +1,5 @@
 import React from 'react';
-import { render } from '@testing-library/react-native';
+import { fireEvent, render } from '@testing-library/react-native';
 
 jest.mock('react-native-reanimated', () => {
   const { View } = require('react-native');
@@ -51,6 +51,7 @@ import { LinguiProvider } from '@/i18n/LinguiProvider';
 import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
 
 import { HomeView } from './Home.screen';
+import type { HomeViewProps } from './Home.screen';
 import type { HomeViewModel } from './Home.types';
 
 jest.mock('expo-symbols', () => {
@@ -89,11 +90,29 @@ const defaultHeaderActions: AppHeaderAction[] = [
   },
 ];
 
-function renderHomeView(onPressItem = jest.fn(), onPressCategory = jest.fn()) {
+const baseStatus: HomeViewProps['status'] = {
+  categories: { isLoading: false, isError: false, isEmpty: false },
+  accordion: { isLoading: false, isError: false, isEmpty: false },
+  featured: { isLoading: false, isError: false, isEmpty: false },
+  recommendations: { isLoading: false, isError: false, isEmpty: false },
+};
+
+function renderHomeView(
+  overrides: Partial<Omit<HomeViewProps, 'vm' | 'onPressItem' | 'onPressCategory' | 'appHeaderRightActions'>> = {},
+  onPressItem = jest.fn(),
+  onPressCategory = jest.fn()
+) {
   return render(
     <LinguiProvider>
       <HomeView
         vm={minimalVm}
+        isInitialLoading={overrides.isInitialLoading ?? false}
+        isRefreshing={overrides.isRefreshing ?? false}
+        isAllEmpty={overrides.isAllEmpty ?? false}
+        canLoadMoreRecommendations={overrides.canLoadMoreRecommendations ?? false}
+        onLoadMoreRecommendations={overrides.onLoadMoreRecommendations ?? jest.fn()}
+        onRetryAll={overrides.onRetryAll ?? jest.fn()}
+        status={overrides.status ?? baseStatus}
         onPressItem={onPressItem}
         onPressCategory={onPressCategory}
         appHeaderRightActions={defaultHeaderActions}
@@ -114,5 +133,43 @@ describe('HomeView (Home.screen)', () => {
     expect(getByTestId('home-accordion-block')).toBeTruthy();
     expect(getByTestId('home-featured-horizontal')).toBeTruthy();
     expect(getByTestId('home-main-section-list')).toBeTruthy();
+  });
+
+  it('shows fullscreen loader during initial loading', () => {
+    const { getByTestId, queryByTestId } = renderHomeView({ isInitialLoading: true });
+    expect(getByTestId('home-loading-state')).toBeTruthy();
+    expect(queryByTestId('home-main-section-list')).toBeTruthy();
+  });
+
+  it('shows global empty state when all blocks are empty', () => {
+    const { getByTestId, queryByTestId } = renderHomeView({ isAllEmpty: true });
+    expect(getByTestId('home-global-empty-state')).toBeTruthy();
+    expect(queryByTestId('home-main-section-list')).toBeTruthy();
+  });
+
+  it('shows refresh overlay while incremental fetching', () => {
+    const { getByTestId } = renderHomeView({ isRefreshing: true });
+    expect(getByTestId('home-refresh-overlay')).toBeTruthy();
+  });
+
+  it('hides featured block when featured is empty', () => {
+    const { queryByTestId } = renderHomeView({
+      status: {
+        ...baseStatus,
+        featured: { isLoading: false, isError: false, isEmpty: true },
+      },
+    });
+    expect(queryByTestId('home-featured-horizontal')).toBeNull();
+  });
+
+  it('renders and handles recommendations load more action', () => {
+    const onLoadMoreRecommendations = jest.fn();
+    const { getByTestId } = renderHomeView({
+      canLoadMoreRecommendations: true,
+      onLoadMoreRecommendations,
+    });
+    const button = getByTestId('home-recommendations-load-more');
+    fireEvent.press(button);
+    expect(onLoadMoreRecommendations).toHaveBeenCalledTimes(1);
   });
 });

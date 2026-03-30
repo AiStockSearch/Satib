@@ -1,12 +1,13 @@
 import React, { memo } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 
-import { HomeOfferCard, HomeOfferCardGrid } from '@/components/Molecules/HomeOfferCard';
+import { HomeOfferCardGrid } from '@/components/Molecules/HomeOfferCard';
 import { HomeSectionHeader } from '@/components/Molecules/HomeSectionHeader';
 
 import type { HomeSectionItem } from '@/screens/Home/Home.types';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { s, vs } from '@/utils/scale';
+import { Typography } from '@/components/Typography';
 
 export type HomeRecommendationsGridProps = {
   title: string;
@@ -14,15 +15,20 @@ export type HomeRecommendationsGridProps = {
   onPressItem: (item: HomeSectionItem) => void;
   /** Нужен для совместимости на других экранах. */
   titlePresentation?: 'appHeader' | 'sectionHeader';
+  emptyText?: string;
+  emptyDescription?: string;
 };
 
 export const HomeRecommendationsGrid = memo(function HomeRecommendationsGrid({
   title,
   items,
   onPressItem,
+  emptyText = 'У вас пока нет избранных',
+  emptyDescription = 'Здесь будут отображаться объявления, которые вам могут понравиться',
   titlePresentation = 'sectionHeader',
 }: HomeRecommendationsGridProps) {
   const showTitle = title.length > 0;
+
 
   return (
     <View style={styles.wrap} testID='home-recommendations-grid'>
@@ -41,17 +47,49 @@ export const HomeRecommendationsGrid = memo(function HomeRecommendationsGrid({
           <HomeOfferCardGrid item={item} onPress={() => onPressItem(item)} testID={`home-offer-card-${item.id}`} />
         )}
       />
+      {items.length === 0 && (
+        <View style={styles.empty}>
+          <Typography weight='semibold' style={styles.emptyTitleText}>
+            {emptyText}
+          </Typography>
+          <Typography weight='regular' style={styles.emptyDescriptionText}>
+            {emptyDescription}
+          </Typography>
+        </View>
+      )}
     </View>
   );
 });
 
 const styles = StyleSheet.create({
+  emptyTitleText: {
+    fontSize: s(16),
+    lineHeight: vs(16),
+    color: '#000000',
+    textAlign: 'center',
+
+  },
+  emptyDescriptionText: {
+    marginTop: vs(14),
+    marginHorizontal: s(24),
+    fontSize: s(12),
+    lineHeight: vs(12),
+    color: '#4B5563',
+    textAlign: 'center',
+  },
+  empty: {
+    paddingHorizontal: 16,
+    paddingTop: vs(8),
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
   wrap: {
     marginTop: vs(18),
   },
   gridContent: {
     paddingBottom: vs(24),
     gap: vs(18),
+    paddingHorizontal: s(12),
   },
   columnWrapper: {
     justifyContent: 'space-between',

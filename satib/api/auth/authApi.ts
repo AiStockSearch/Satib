@@ -217,26 +217,55 @@ export function createAuthApi(deps: AuthApiDeps = {}) {
 
   async function refreshTokens(input: { refreshToken: string }): Promise<RefreshTokensResponseDto> {
     if (authTransport === 'cookie') {
+      logRequest('auth.refresh.request', {
+        endpoint: '/auth/refresh',
+        transport: 'cookie',
+      });
       // Cookie-mode refresh: refreshToken is stored in httpOnly cookie.
-      const resp = await http.post<RefreshTokensResponseDto>('/auth/refresh', {});
-      await persistSetCookieIfNeeded(resp);
+      try {
+        const resp = await http.post<RefreshTokensResponseDto>('/auth/refresh', {});
+        await persistSetCookieIfNeeded(resp);
+        logResponse('auth.refresh.response', {
+          endpoint: '/auth/refresh',
+          transport: 'cookie',
+          status: resp.status,
+          setCookiePresent: hasSetCookieHeader(resp),
+          bodyKeys: resp.data && typeof resp.data === 'object' ? Object.keys(resp.data as any) : null,
+        });
+        return resp.data;
+      } catch (err) {
+        logResponse('auth.refresh.error', {
+          endpoint: '/auth/refresh',
+          transport: 'cookie',
+          error: getAxiosErrorMeta(err),
+        });
+        throw err;
+      }
+    }
+
+    logRequest('auth.refresh.request', {
+      endpoint: '/auth/refresh',
+      transport: 'bearer',
+      hasRefreshToken: Boolean(input.refreshToken),
+    });
+    try {
+      const resp = await http.post<RefreshTokensResponseDto>('/auth/refresh', input);
       logResponse('auth.refresh.response', {
         endpoint: '/auth/refresh',
+        transport: 'bearer',
         status: resp.status,
         setCookiePresent: hasSetCookieHeader(resp),
         bodyKeys: resp.data && typeof resp.data === 'object' ? Object.keys(resp.data as any) : null,
       });
       return resp.data;
+    } catch (err) {
+      logResponse('auth.refresh.error', {
+        endpoint: '/auth/refresh',
+        transport: 'bearer',
+        error: getAxiosErrorMeta(err),
+      });
+      throw err;
     }
-
-    const resp = await http.post<RefreshTokensResponseDto>('/auth/refresh', input);
-    logResponse('auth.refresh.response', {
-      endpoint: '/auth/refresh',
-      status: resp.status,
-      setCookiePresent: hasSetCookieHeader(resp),
-      bodyKeys: resp.data && typeof resp.data === 'object' ? Object.keys(resp.data as any) : null,
-    });
-    return resp.data;
   }
 
   async function logout(): Promise<void> {

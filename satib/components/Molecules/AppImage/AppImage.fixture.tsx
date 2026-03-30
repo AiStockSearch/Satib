@@ -30,6 +30,22 @@ function Demo() {
 
 export default {
   Interactive: () => <Demo />,
+  Carousel: () => (
+    <View style={{ padding: 16 }}>
+      <View style={{ width: 220, height: 140 }}>
+        <AppImage
+          source={[
+            { uri: 'https://picsum.photos/seed/app-image-carousel-1/440/280' },
+            { uri: 'https://picsum.photos/seed/app-image-carousel-2/440/280' },
+            { uri: 'https://picsum.photos/seed/app-image-carousel-3/440/280' },
+          ]}
+          borderRadius={12}
+          showStatusLabel
+          transition={250}
+        />
+      </View>
+    </View>
+  ),
   WithStatusLabel: () => (
     <View style={{ padding: 16 }}>
       <View style={{ width: 220, height: 140 }}>

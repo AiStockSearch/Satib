@@ -15,7 +15,16 @@ export function HomeScreen({ navigation }: Props) {
   const qc = useQueryClient();
   // запрос на количество непрочитанных уведомлений
   const unreadQuery = useNotificationUnreadCountQuery();
-  const vm = useHomeBackendViewModel();
+  const {
+    vm,
+    isInitialLoading,
+    isFetching,
+    isAllEmpty,
+    status,
+    canLoadMoreRecommendations,
+    onLoadMoreRecommendations,
+    onRetryAll,
+  } = useHomeBackendViewModel();
   // хендлеры нажатий
   const { onPressItem, onPressCategory, onPressNotifications } = useHomeNavigationHandlers(
     navigation.navigate as (screen: string, params?: unknown) => void
@@ -34,6 +43,13 @@ export function HomeScreen({ navigation }: Props) {
   return (
     <HomeView
       vm={vm}
+      isInitialLoading={isInitialLoading}
+      isRefreshing={!isInitialLoading && isFetching}
+      isAllEmpty={isAllEmpty}
+      status={status}
+      canLoadMoreRecommendations={canLoadMoreRecommendations}
+      onLoadMoreRecommendations={onLoadMoreRecommendations}
+      onRetryAll={onRetryAll}
       onPressItem={onPressItem}
       onPressCategory={onPressCategory}
       appHeaderRightActions={appHeaderRightActions}

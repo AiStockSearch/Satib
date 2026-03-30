@@ -1,13 +1,15 @@
-import React, { forwardRef, useCallback, useMemo, useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import React, { forwardRef, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ActivityIndicator, Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Image as ExpoImage } from 'expo-image';
 import type { ImageProps as ExpoImageProps } from 'expo-image';
 import type { ImageSourcePropType, StyleProp, ViewStyle } from 'react-native';
+import { AppRestyleTheme } from '@/theme';
+import { useTheme } from '@shopify/restyle';
 
 type AppImageStatus = 'loading' | 'success' | 'error';
 
 export type AppImageProps = Omit<ExpoImageProps, 'source' | 'style'> & {
-  source?: ImageSourcePropType;
+  source?: ImageSourcePropType | ImageSourcePropType[];
   fallbackSource?: ImageSourcePropType;
   containerStyle?: StyleProp<ViewStyle>;
   imageStyle?: ExpoImageProps['style'];
@@ -21,12 +23,6 @@ export type AppImageProps = Omit<ExpoImageProps, 'source' | 'style'> & {
   renderError?: () => React.ReactNode;
   renderFallback?: () => React.ReactNode;
   onStatusChange?: (status: AppImageStatus) => void;
-};
-
-const DEFAULT_STATUS_LABEL_MAP: Record<AppImageStatus, string> = {
-  loading: 'Загрузка...',
-  success: '',
-  error: 'Не удалось загрузить изображение',
 };
 
 export const AppImage = forwardRef<React.ElementRef<typeof ExpoImage>, AppImageProps>(function AppImage(
@@ -54,10 +50,29 @@ export const AppImage = forwardRef<React.ElementRef<typeof ExpoImage>, AppImageP
 ) {
   const [status, setStatus] = useState<AppImageStatus>('loading');
   const [useFallback, setUseFallback] = useState(false);
-  const resolvedStatusLabelMap = useMemo(
-    () => ({ ...DEFAULT_STATUS_LABEL_MAP, ...(statusLabelMap ?? {}) }),
-    [statusLabelMap]
-  );
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const fade = useRef(new Animated.Value(1)).current;
+  const { colors } = useTheme<AppRestyleTheme>();
+  
+  backgroundColor = colors.homeOfferGridImagePlaceholderBg;
+
+  const normalizedSources = useMemo(() => {
+    if (Array.isArray(source)) {
+      const filtered = source.filter(Boolean);
+      return filtered;
+    }
+    return source ? [source] : [];
+  }, [source]);
+  const hasCarousel = normalizedSources.length > 1;
+
+  useEffect(() => {
+    setCurrentIndex(0);
+    setUseFallback(false);
+  }, [source]);
+
+  useEffect(() => {
+    setUseFallback(false);
+  }, [currentIndex]);
 
   const updateStatus = useCallback(
     (nextStatus: AppImageStatus) => {
@@ -68,36 +83,60 @@ export const AppImage = forwardRef<React.ElementRef<typeof ExpoImage>, AppImageP
   );
 
   const resolvedSource = useMemo(() => {
+    const activeSource = normalizedSources[currentIndex];
+    if (!activeSource) return undefined;
     if (useFallback && fallbackSource) return fallbackSource;
-    return source;
-  }, [fallbackSource, source, useFallback]);
+    return activeSource;
+  }, [currentIndex, fallbackSource, normalizedSources, useFallback]);
+
+  const onPressNext = useCallback(() => {
+    if (!hasCarousel) return;
+    Animated.timing(fade, {
+      toValue: 0,
+      duration: 120,
+      useNativeDriver: true,
+    }).start(() => {
+      setCurrentIndex((prev) => (prev + 1) % normalizedSources.length);
+      Animated.timing(fade, {
+        toValue: 1,
+        duration: 180,
+        useNativeDriver: true,
+      }).start();
+    });
+  }, [fade, hasCarousel, normalizedSources.length]);
 
   return (
-    <View style={[styles.container, { backgroundColor, borderRadius }, containerStyle]}>
+    <Pressable
+      onPress={hasCarousel ? onPressNext : undefined}
+      disabled={!hasCarousel}
+      style={[styles.container, { backgroundColor, borderRadius,borderWidth: 1,borderColor: colors.homeOfferGridImageBorder }, containerStyle]}
+    >
       {resolvedSource ? (
-        <ExpoImage
-          ref={ref}
-          source={resolvedSource}
-          style={[styles.image, { borderRadius }, imageStyle]}
-          onLoadStart={() => {
-            updateStatus('loading');
-            onLoadStart?.();
-          }}
-          onLoad={(event) => {
-            updateStatus('success');
-            onLoad?.(event);
-          }}
-          onError={(event) => {
-            if (!useFallback && fallbackSource) {
-              setUseFallback(true);
+        <Animated.View style={[styles.imageWrap, { opacity: fade }]}>
+          <ExpoImage
+            ref={ref}
+            source={resolvedSource}
+            style={[styles.image, { borderRadius }, imageStyle]}
+            onLoadStart={() => {
               updateStatus('loading');
-            } else {
-              updateStatus('error');
-            }
-            onError?.(event);
-          }}
-          {...rest}
-        />
+              onLoadStart?.();
+            }}
+            onLoad={(event) => {
+              updateStatus('success');
+              onLoad?.(event);
+            }}
+            onError={(event) => {
+              if (!useFallback && fallbackSource) {
+                setUseFallback(true);
+                updateStatus('loading');
+              } else {
+                updateStatus('error');
+              }
+              onError?.(event);
+            }}
+            {...rest}
+          />
+        </Animated.View>
       ) : null}
 
       {status === 'loading' ? (
@@ -122,14 +161,14 @@ export const AppImage = forwardRef<React.ElementRef<typeof ExpoImage>, AppImageP
         )
       ) : null}
 
-      {showStatusLabel && resolvedStatusLabelMap[status] ? (
-        <View style={styles.statusLabelWrap}>
-          <View style={styles.statusLabelBg}>
-            <Text style={styles.statusLabelText}>{resolvedStatusLabelMap[status]}</Text>
-          </View>
+      {hasCarousel ? (
+        <View style={styles.dotsRow}>
+          {normalizedSources.map((_, idx) => (
+            <View key={`dot-${idx}`} style={[styles.dot, idx === currentIndex ? styles.dotActive : null]} />
+          ))}
         </View>
       ) : null}
-    </View>
+    </Pressable>
   );
 });
 
@@ -138,6 +177,10 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   image: {
+    width: '100%',
+    height: '100%',
+  },
+  imageWrap: {
     width: '100%',
     height: '100%',
   },
@@ -166,5 +209,25 @@ const styles = StyleSheet.create({
   statusLabelText: {
     fontSize: 11,
     color: 'white',
+  },
+  dotsRow: {
+    position: 'absolute',
+    bottom: 8,
+    alignSelf: 'center',
+    flexDirection: 'row',
+    gap: 5,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 12,
+    backgroundColor: 'rgba(0, 0, 0, 0.22)',
+  },
+  dot: {
+    width: 6,
+    height: 6,
+    borderRadius: 999,
+    backgroundColor: 'rgba(200, 200, 200, 0.8)',
+  },
+  dotActive: {
+    backgroundColor: '#FFFFFF',
   },
 });

@@ -1,14 +1,12 @@
 import { SymbolView } from 'expo-symbols';
-import { useLingui } from '@lingui/react';
-import { t } from '@lingui/macro';
 import React, { memo } from 'react';
-import { Pressable, StyleSheet, TextInput } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { AppTextField } from '@/components/Molecules/AppTextField';
 import { useColorScheme } from '@/components/useColorScheme';
 import Colors from '@/constants/Colors';
 import { ms, s, vs } from '@/utils/scale';
-import { Typography } from '@/components/Typography';
 import { View } from '@/components/Themed';
 
 export type HomeSearchFakeHeaderProps = {
@@ -20,80 +18,66 @@ export type HomeSearchFakeHeaderProps = {
 };
 
 export const HomeSearchFakeHeader = memo(function HomeSearchFakeHeader({
-  title,
-  searchPlaceholder,
   onPressMenu,
   onPressNotifications,
+  searchPlaceholder='Поиск...',
   onPressSearch,
 }: HomeSearchFakeHeaderProps) {
-  const { i18n } = useLingui();
   const insets = useSafeAreaInsets();
   const scheme = useColorScheme();
-  const placeholder = searchPlaceholder ?? i18n._(t`Поиск...`);
 
-  const bg = Colors[scheme].background;
   const text = Colors[scheme].text;
-  const inputBg = scheme === 'dark' ? 'hsla(0, 0%, 100%, 0.08)' : 'rgb(242,246,249)';
-  const border = scheme === 'dark' ? 'hsla(0, 0%, 100%, 0.08)' : 'hsla(0, 0%, 0%, 0.08)';
-  const placeholderColor = scheme === 'dark' ? 'hsla(0, 0%, 100%, 0.55)' : 'hsla(0, 0%, 0%, 0.45)';
+  const actionBg = '#fff';
 
   return (
-    <View style={[styles.wrap, { backgroundColor: bg, paddingTop: insets.top }]} testID='home-search-fake-header'>
-      <Typography variant='heading2' weight='semibold' style={styles.title}>
-        {title}
-      </Typography>
-
+    <View style={[styles.wrap, { paddingTop: insets.top }]} testID='home-search-fake-header'>
       <View style={styles.row}>
-        <Pressable
-          accessibilityRole='button'
-          onPress={onPressSearch}
-          style={({ pressed }) => [styles.search, { backgroundColor: inputBg, borderColor: border, opacity: pressed ? 0.85 : 1 }]}
-          hitSlop={ms(6)}
+        <View
+          style={styles.search}
           testID='home-search-fake'
         >
-          <View style={styles.searchInner}>
-            <SymbolView
-              name={{ ios: 'magnifyingglass', android: 'search', web: 'search' }}
-              size={s(16)}
-              tintColor={placeholderColor}
-            />
-            <TextInput
-              value=''
-              editable={false}
-              placeholder={placeholder}
-              placeholderTextColor={placeholderColor}
-              style={[styles.searchInput, { color: text }]}
-            />
+          <View style={{ flex: 1, flexDirection: 'row' }}>
+              <AppTextField
+                label=''
+                value=''
+                placeholder={searchPlaceholder}
+                fakePlaceholder
+                mode='picker'
+                onChangeText={() => undefined}
+                onPress={onPressSearch}
+                testID='home-search-fake-field'
+              />
+            <Pressable
+              accessibilityRole='button'
+              testID='home-menu-button'
+              onPress={onPressMenu}
+              style={({ pressed }) => [styles.actionBtn, { position: 'absolute', right: 0, zIndex: 100, backgroundColor: actionBg, opacity: pressed ? 0.85 : 1 }]}
+              hitSlop={ms(6)}
+            >
+              <SymbolView
+                name={{ ios: 'line.3.horizontal', android: 'menu', web: 'menu' }}
+                size={s(18)}
+                tintColor={text}
+              />
+            </Pressable>
           </View>
-        </Pressable>
 
-        <Pressable
-          accessibilityRole='button'
-          testID='home-menu-button'
-          onPress={onPressMenu}
-          style={({ pressed }) => [styles.actionBtn, { backgroundColor: inputBg, opacity: pressed ? 0.85 : 1 }]}
-          hitSlop={ms(6)}
-        >
-          <SymbolView
-            name={{ ios: 'line.3.horizontal', android: 'menu', web: 'menu' }}
-            size={s(18)}
-            tintColor={text}
-          />
-        </Pressable>
 
-        <Pressable
-          accessibilityRole='button'
-          testID='home-notifications-button'
-          onPress={onPressNotifications}
-          style={({ pressed }) => [styles.bellBtn, { backgroundColor: inputBg, opacity: pressed ? 0.85 : 1 }]}
-          hitSlop={ms(6)}
-        >
-          <SymbolView
-            name={{ ios: 'bell', android: 'notifications', web: 'notifications' }}
-            size={s(18)}
-            tintColor={text}
-          />
-        </Pressable>
+          <Pressable
+            accessibilityRole='button'
+            testID='home-notifications-button'
+            onPress={onPressNotifications}
+            style={({ pressed }) => [styles.bellBtn, { backgroundColor: actionBg, opacity: pressed ? 0.85 : 1 }]}
+            hitSlop={ms(6)}
+          >
+            <SymbolView
+              name={{ ios: 'bell', android: 'notifications', web: 'notifications' }}
+              size={s(18)}
+              tintColor={text}
+            />
+          </Pressable>
+        </View>
+
       </View>
     </View>
   );
@@ -117,36 +101,21 @@ const styles = StyleSheet.create({
   },
   search: {
     flex: 1,
-    height: vs(44),
-    borderRadius: ms(12),
-    borderWidth: StyleSheet.hairlineWidth,
-  },
-  searchInner: {
-    flex: 1,
     flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: s(12),
-    gap: s(10),
-  },
-  searchInput: {
-    flex: 1,
-    height: '100%',
-    fontSize: ms(14),
-    fontWeight: '500',
-    paddingVertical: 0,
-    margin: 0,
+    minHeight: vs(44),
+    gap: s(8),
   },
   actionBtn: {
-    width: s(44),
-    height: s(44),
-    borderRadius: ms(12),
+    width: s(38),
+    height: vs(38),
+    borderRadius: ms(8),
     alignItems: 'center',
     justifyContent: 'center',
   },
   bellBtn: {
-    width: s(44),
-    height: s(44),
-    borderRadius: 999,
+    width: s(38),
+    height: vs(38),
+    borderRadius: ms(8),
     alignItems: 'center',
     justifyContent: 'center',
   },

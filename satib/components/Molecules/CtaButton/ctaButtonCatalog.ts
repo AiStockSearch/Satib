@@ -113,10 +113,10 @@ export function getCtaButtonColors(
         bg: colors.figmaBgTertiary,
         bgPressed: colors.figmaSystemNeutralPressedBg,
         disabledOpacity: 0.5,
-        label: colors.figmaTextPrimary,
+        label: colors.figmaTextSecondary,
         labelPressed: colors.figmaTextPrimary,
         labelDisabled: colors.figmaTextTertiary,
-        loaderTrack: colors.figmaLoaderTrackOnSolidNeutral,
+        loaderTrack: colors.figmaTextTertiary,
       };
     case 'primarySubtle':
       return {

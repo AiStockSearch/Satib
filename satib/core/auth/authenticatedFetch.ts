@@ -1,3 +1,5 @@
+import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
+
 export type RefreshableTokenManager = {
   getAccessToken(): string | null;
   refreshAccessToken(): Promise<string>;
@@ -5,6 +7,10 @@ export type RefreshableTokenManager = {
 
 type FetchLike = typeof fetch;
 let fetchRequestSeq = 0;
+const fetchTraceLogger = new ConsoleLogger({
+  debugEnabled: __DEV__,
+  prefix: '[fetch]',
+});
 
 function nextFetchRequestId(): number {
   fetchRequestSeq += 1;
@@ -48,8 +54,7 @@ export function createAuthenticatedFetch(deps: {
     const method = (init?.method ?? 'GET').toUpperCase();
     const url = typeof input === 'string' ? input : input instanceof URL ? input.toString() : String(input);
 
-    console.log('[fetch]', {
-      event: 'request.pending',
+    fetchTraceLogger.info('request.pending', {
       requestId,
       method,
       url,
@@ -73,8 +78,7 @@ export function createAuthenticatedFetch(deps: {
         });
       } catch (error) {
         const durationMs = Date.now() - startedAt;
-        console.log('[fetch]', {
-          event: 'request.error',
+        fetchTraceLogger.error('request.error', {
           requestId,
           method,
           url,
@@ -87,8 +91,7 @@ export function createAuthenticatedFetch(deps: {
       }
 
       const durationMs = Date.now() - startedAt;
-      console.log('[fetch]', {
-        event: 'request.response',
+      fetchTraceLogger.info('request.response', {
         requestId,
         method,
         url,

@@ -8,7 +8,8 @@ export type AppTextFieldHandle = {
 };
 
 export type AppTextFieldProps = {
-  label: string;
+  label?: string;
+  fakePlaceholder?: boolean;
   value: string;
   placeholder?: string;
   onChangeText: (text: string) => void;

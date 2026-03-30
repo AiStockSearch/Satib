@@ -91,8 +91,6 @@ function createAdvertisementCardStyles(colors: AppRestyleTheme['colors']) {
       marginTop: 12,
       gap: 8,
       width: '100%',
-      borderWidth:1,
-      backgroundColor:'red',
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
@@ -206,7 +204,7 @@ export const AdvertisementCard = memo(function AdvertisementCard({
             <View style={styles.advertiseRow}>
               <CtaButton
                 label='Рекламировать'
-                flex
+                
                 leftSlot={<SvgXml xml={svgPromoteGlyph} width={18} height={18} />}
                 onPress={() => onPressAdvertise(item.id)}
                 variant='successSolid'

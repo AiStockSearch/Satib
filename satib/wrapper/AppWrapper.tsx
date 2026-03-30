@@ -19,11 +19,20 @@ import { createAppQueryClient } from '@/api/reactQuery/queryClient';
 import { authApi } from '@/api/auth/authApi';
 import { getAuthTransport, getSatibServerBaseUrl } from '@/api/config';
 import { cookieSessionManager } from '@/core/auth/CookieSessionManager';
+import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
 
 import { AppRestyleProvider } from '@/theme';
 
 function AppAuthRuntime({ eventBus }: { eventBus: EventBus }): null {
   const { signIn, signOut } = useAuth();
+  const logger = useMemo(
+    () =>
+      new ConsoleLogger({
+        debugEnabled: __DEV__,
+        prefix: '[auth.cookie]',
+      }),
+    []
+  );
 
   useEffect(() => {
     if (getAuthTransport() === 'cookie') {
@@ -37,8 +46,7 @@ function AppAuthRuntime({ eventBus }: { eventBus: EventBus }): null {
           const snapshot = await cookieSessionManager.getAuthSnapshot(baseUrl);
           if (disposed) return;
 
-          console.log('[auth.cookie]', {
-            event: 'cookie.session.bootstrap',
+          logger.info('cookie.session.bootstrap', {
             baseUrl,
             isAuthorized: snapshot.isAuthorized,
             matchedCookieNames: snapshot.matchedCookieNames,
@@ -52,8 +60,7 @@ function AppAuthRuntime({ eventBus }: { eventBus: EventBus }): null {
           }
         } catch (error) {
           if (disposed) return;
-          console.log('[auth.cookie]', {
-            event: 'cookie.session.bootstrap.error',
+          logger.error('cookie.session.bootstrap.error', {
             baseUrl,
             message: error instanceof Error ? error.message : 'Failed to read cookie jar',
           });
@@ -93,7 +100,7 @@ function AppAuthRuntime({ eventBus }: { eventBus: EventBus }): null {
     return () => {
       unsubscribe();
     };
-  }, [eventBus, signIn, signOut]);
+  }, [eventBus, logger, signIn, signOut]);
 
   return null;
 }

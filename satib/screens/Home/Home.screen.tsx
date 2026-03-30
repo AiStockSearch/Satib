@@ -1,26 +1,40 @@
 import React from 'react';
-import { SectionList, StyleSheet } from 'react-native';
+import { SectionList, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { vs } from 'react-native-size-matters';
 
-import { View } from '@/components/Themed';
-
+import type { HomeAccordionCardItem } from '@/components/Molecules/HomeAccordionCard';
+import { HomeAccordionBlock } from '@/components/Organisms/HomeAccordionBlock';
+import { HomeBlockLoadingState } from '@/components/Organisms/HomeBlockLoadingState';
+import { HomeFeaturedHorizontal } from '@/components/Organisms/HomeFeaturedHorizontal';
+import { HomeGlobalEmptyState } from '@/components/Organisms/HomeGlobalEmptyState';
+import { HomeInitialLoadingState } from '@/components/Organisms/HomeInitialLoadingState';
+import { HomeRecommendationsGrid } from '@/components/Organisms/HomeRecommendationsGrid';
+import { HomeRecommendationsLoadMore } from '@/components/Organisms/HomeRecommendationsLoadMore';
+import { HomeRefreshOverlay } from '@/components/Organisms/HomeRefreshOverlay';
 import { HomeSubcategoriesHorizontalGridCarousel } from '@/components/Organisms/HomeSubcategoriesHorizontalGridCarousel';
 import { AppHeader } from '@/wrapper/AppHeader';
 import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { vs } from 'react-native-size-matters';
-import type { HomeCategory, HomeSectionItem, HomeViewModel } from './Home.types';
-import { HomeAccordionBlock } from '@/components/Organisms/HomeAccordionBlock';
-import type { HomeAccordionCardItem } from '@/components/Molecules/HomeAccordionCard';
-import { HomeFeaturedHorizontal } from '@/components/Organisms/HomeFeaturedHorizontal';
-import { HomeRecommendationsGrid } from '@/components/Organisms/HomeRecommendationsGrid';
 
-/** `--color-bg-subtle` / макет главной. */
+import type { HomeCategory, HomeSectionItem, HomeViewModel } from './Home.types';
+
 const HOME_HEADER_CHROME_BG = '#F2F6F9';
-/** `--color-text-tertiary`: иконки поиска / меню и placeholder. */
 const HOME_HEADER_CHROME_FG = '#969DA3';
 
 export type HomeViewProps = {
   vm: HomeViewModel;
+  isInitialLoading?: boolean;
+  isRefreshing?: boolean;
+  isAllEmpty?: boolean;
+  canLoadMoreRecommendations?: boolean;
+  onLoadMoreRecommendations?: () => void;
+  onRetryAll?: () => void;
+  status: {
+    categories: { isLoading: boolean; isError: boolean; isEmpty: boolean };
+    accordion: { isLoading: boolean; isError: boolean; isEmpty: boolean };
+    featured: { isLoading: boolean; isError: boolean; isEmpty: boolean };
+    recommendations: { isLoading: boolean; isError: boolean; isEmpty: boolean };
+  };
   onPressItem: (item: HomeSectionItem) => void;
   onPressCategory: (category: HomeCategory) => void;
   appHeaderRightActions: AppHeaderAction[];
@@ -33,8 +47,67 @@ type HomeBlock = {
   kind: HomeBlockKind;
 };
 
-export function HomeView({ vm, onPressItem, onPressCategory, appHeaderRightActions }: HomeViewProps) {
+
+export const WrapperChildren = ({ children }: { children: React.ReactNode }) => {
+  return (
+    <View style={{ flex: 1, position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: '#fff', justifyContent: 'center', alignItems: 'center' }}>
+      {children}
+    </View>
+  );
+};
+
+export const ConditionalWrapper = ({
+  isAllEmpty,
+  isInitialLoading,
+  isRefreshing,
+  onRetryAll,
+}: {
+  isAllEmpty: boolean;
+  isInitialLoading: boolean;
+  isRefreshing: boolean;
+  onRetryAll?: () => void;
+}) => {
+  if (isAllEmpty) {
+    return (
+      <WrapperChildren>
+        <HomeGlobalEmptyState onRetry={onRetryAll} />
+      </WrapperChildren>
+    )
+  }
+  if (isInitialLoading) {
+    return (
+      <WrapperChildren>
+        <HomeInitialLoadingState color={HOME_HEADER_CHROME_FG} />
+      </WrapperChildren>
+    )
+  }
+  if (isRefreshing) {
+    return (
+      <WrapperChildren>
+        <HomeRefreshOverlay color={HOME_HEADER_CHROME_FG} />
+      </WrapperChildren>
+    )
+  }
+  return null;
+}
+
+
+export function HomeView({
+  vm,
+  isInitialLoading = false,
+  isRefreshing = false,
+  isAllEmpty = false,
+  canLoadMoreRecommendations = false,
+  onLoadMoreRecommendations,
+  onRetryAll,
+  status,
+  onPressItem,
+  onPressCategory,
+  appHeaderRightActions,
+}: HomeViewProps) {
   const insets = useSafeAreaInsets();
+  const [searchQuery, setSearchQuery] = React.useState('');
+
   const sections = React.useMemo(
     (): Array<{ title: string; data: HomeBlock[] }> => [
       { title: '', data: [{ id: 'home-block-subcategories', kind: 'subcategories' }] },
@@ -49,9 +122,62 @@ export function HomeView({ vm, onPressItem, onPressCategory, appHeaderRightActio
     () => ({
       height: insets.bottom + vs(30),
     }),
-    [insets.bottom],
+    [insets.bottom]
   );
-  const [searchQuery, setSearchQuery] = React.useState('');
+
+  const renderItem = React.useCallback(({ item }: { item: HomeBlock }) => {
+    switch (item.kind) {
+      case 'subcategories':
+        if (status.categories.isLoading) {
+          return <HomeBlockLoadingState testID='home-block-categories-loading' color={HOME_HEADER_CHROME_FG} />;
+        }
+        if (status.categories.isError || status.categories.isEmpty) return null;
+        return (
+          <HomeSubcategoriesHorizontalGridCarousel categories={vm.categories} onPressCategory={onPressCategory} />
+        );
+
+      case 'accordion':
+        if (status.accordion.isLoading) {
+          return <HomeBlockLoadingState testID='home-block-accordion-loading' color={HOME_HEADER_CHROME_FG} />;
+        }
+        if (status.accordion.isError || vm.accordionItems.length === 0) return null;
+        return (
+          <HomeAccordionBlock
+            title={vm.accordionTitle}
+            items={vm.accordionItems}
+            onPressItem={(card: HomeAccordionCardItem) => onPressItem({ ...card, priceText: '' })}
+          />
+        );
+
+      case 'featured':
+        if (status.featured.isLoading) {
+          return <HomeBlockLoadingState testID='home-block-featured-loading' color={HOME_HEADER_CHROME_FG} />;
+        }
+        if (status.featured.isError || status.featured.isEmpty) return null;
+        return <HomeFeaturedHorizontal items={vm.featuredItems} onPressItem={onPressItem} />;
+
+      case 'recommendations':
+        if (status.recommendations.isLoading && vm.recommendationsItems.length === 0) {
+          return (
+            <HomeBlockLoadingState
+              testID='home-block-recommendations-loading'
+              color={HOME_HEADER_CHROME_FG}
+            />
+          );
+        }
+        if (status.recommendations.isError || status.recommendations.isEmpty) return null;
+        return (
+          <HomeRecommendationsGrid
+            title={vm.recommendationsTitle}
+            items={vm.recommendationsItems}
+            onPressItem={onPressItem}
+          />
+        );
+
+      default:
+        return null;
+    }
+  }, [vm.categories, vm.accordionItems, vm.accordionTitle, onPressItem, onPressCategory]);
 
   return (
     <View style={styles.container} testID='home-screen'>
@@ -70,56 +196,36 @@ export function HomeView({ vm, onPressItem, onPressCategory, appHeaderRightActio
         searchRightActionTileBackgroundColor={HOME_HEADER_CHROME_BG}
         rightActions={appHeaderRightActions}
       />
-      <SectionList
-        testID='home-main-section-list'
-        sections={sections}
-        keyExtractor={(item) => item.id}
-        contentContainerStyle={styles.listContent}
-        stickySectionHeadersEnabled={false}
-        showsVerticalScrollIndicator={false}
-        initialNumToRender={8}
-        windowSize={5}
-        renderSectionHeader={() => null}
-        renderItem={({ item }) => {
-          switch (item.kind) {
-            case 'subcategories':
-              return (
-                <HomeSubcategoriesHorizontalGridCarousel categories={vm.categories} onPressCategory={onPressCategory} />
-              );
-            case 'accordion':
-              if (vm.accordionItems.length === 0) {
-                return null;
-              }
-              return (
-                <HomeAccordionBlock
-                  title={vm.accordionTitle}
-                  items={vm.accordionItems}
-                  onPressItem={(item: HomeAccordionCardItem) =>
-                    onPressItem({ ...item, priceText: '' })
-                  }
-                />
-              );
-            case 'featured':
-              return (
-                <HomeFeaturedHorizontal
-                  items={vm.featuredItems}
-                  onPressItem={(item: HomeSectionItem) => onPressItem(item)} />
-              );
-            case 'recommendations':
-              return (
-                <HomeRecommendationsGrid
-                  title={vm.recommendationsTitle}
-                  items={vm.recommendationsItems}
-                  onPressItem={onPressItem}
-                />
-              );
-            default:
-              return null;
+      <View style={{ flex: 1 }}>
+        <SectionList
+          testID='home-main-section-list'
+          sections={sections}
+          keyExtractor={(item) => item.id}
+          contentContainerStyle={styles.listContent}
+          stickySectionHeadersEnabled={false}
+          showsVerticalScrollIndicator={false}
+          initialNumToRender={8}
+          windowSize={5}
+          renderSectionHeader={() => null}
+          renderItem={renderItem}
+          ItemSeparatorComponent={null}
+          ListFooterComponent={
+            <WrapperChildren>
+              <HomeRecommendationsLoadMore
+                visible={canLoadMoreRecommendations && !status.recommendations.isError && !status.recommendations.isEmpty}
+                onPress={onLoadMoreRecommendations}
+              />
+              <View style={footerStyles} />
+            </WrapperChildren>
           }
-        }}
-        ItemSeparatorComponent={null}
-        ListFooterComponent={<View style={footerStyles} />}
-      />
+        />
+        <ConditionalWrapper
+          isAllEmpty={isAllEmpty}
+          isInitialLoading={isInitialLoading}
+          isRefreshing={isRefreshing}
+          onRetryAll={onRetryAll}
+        />
+      </View>
     </View>
   );
 }

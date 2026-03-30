@@ -8,7 +8,16 @@ type CategoryTreeNodeDto = {
   id: string;
   slug?: string | null;
   title?: string | null;
+  photo_url?: string | null;
+  showOnMap?: boolean;
+  requiresGeo?: boolean;
+  hasVideo?: boolean;
+  ads_count?: number;
   children?: CategoryTreeNodeDto[];
+  breadcrumbs?: Array<{ id: string; slug?: string | null; title?: string | null }>;
+  hasChildren?: boolean;
+  rootType?: string | null;
+  color?: string | null;
 };
 
 type CategoriesTreeResponseDto = {
@@ -46,11 +55,30 @@ function normalizeCategoryTreeNode(input: unknown): CategoryTreeNodeDto {
   }
   const x = input as any;
   const children = Array.isArray(x.children) ? x.children.map(normalizeCategoryTreeNode) : [];
+  const breadcrumbs = Array.isArray(x.breadcrumbs)
+    ? x.breadcrumbs
+        .filter((b: any) => b && typeof b === 'object')
+        .map((b: any) => ({
+          id: typeof b.id === 'string' ? b.id : '',
+          slug: typeof b.slug === 'string' ? b.slug : null,
+          title: typeof b.title === 'string' ? b.title : null,
+        }))
+        .filter((b: any) => Boolean(b.id))
+    : [];
   return {
     id: typeof x.id === 'string' ? x.id : 'root',
     slug: typeof x.slug === 'string' ? x.slug : null,
     title: typeof x.title === 'string' ? x.title : null,
+    photo_url: typeof x.photo_url === 'string' ? x.photo_url : x.photo_url === null ? null : undefined,
+    showOnMap: typeof x.showOnMap === 'boolean' ? x.showOnMap : undefined,
+    requiresGeo: typeof x.requiresGeo === 'boolean' ? x.requiresGeo : undefined,
+    hasVideo: typeof x.hasVideo === 'boolean' ? x.hasVideo : undefined,
+    ads_count: typeof x.ads_count === 'number' ? x.ads_count : undefined,
     children,
+    breadcrumbs: breadcrumbs.length > 0 ? breadcrumbs : undefined,
+    hasChildren: typeof x.hasChildren === 'boolean' ? x.hasChildren : undefined,
+    rootType: typeof x.rootType === 'string' ? x.rootType : x.rootType === null ? null : undefined,
+    color: typeof x.color === 'string' ? x.color : x.color === null ? null : undefined,
   };
 }
 
@@ -59,11 +87,12 @@ function normalizeCategoriesTreeResponse(input: unknown): CategoriesTreeResponse
     return { market: 'UZ', version: 0, locale: 'ru', root: normalizeCategoryTreeNode(null) };
   }
   const x = input as any;
+  const rawTreeRoot = x.tree?.root ?? x.root ?? null;
   return {
     market: typeof x.market === 'string' ? x.market : 'UZ',
     version: typeof x.version === 'number' ? x.version : 0,
     locale: typeof x.locale === 'string' ? x.locale : 'ru',
-    root: normalizeCategoryTreeNode(x.root),
+    root: normalizeCategoryTreeNode(rawTreeRoot),
   };
 }
 

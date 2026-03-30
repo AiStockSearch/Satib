@@ -1,6 +1,8 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo, useState } from 'react';
+import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { HomeOfferCardFeatured } from '@/components/Molecules/HomeOfferCard/HomeOfferCardFeatured';
+import { HomeSubcategoriesCarouselDots } from '@/components/Molecules/HomeSubcategoriesCarouselDots';
 import type { HomeSectionItem } from '@/screens/Home/Home.types';
 import { s, vs } from '@/utils/scale';
 
@@ -13,6 +15,26 @@ export const HomeFeaturedHorizontal = memo(function HomeFeaturedHorizontal({
   items,
   onPressItem,
 }: HomeFeaturedHorizontalProps) {
+  const [activePage, setActivePage] = useState(0);
+
+  const onMomentumScrollEnd = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const x = e.nativeEvent.contentOffset.x;
+    const pageWidth = Math.max(1, e.nativeEvent.layoutMeasurement.width);
+    const next = Math.round(x / pageWidth);
+    setActivePage(Math.max(0, Math.min(next, Math.max(0, items.length - 1))));
+  };
+
+  const dots = useMemo(
+    () => (
+      <HomeSubcategoriesCarouselDots
+        pagesCount={items.length}
+        activePage={activePage}
+        testIdPrefix='home-featured-carousel'
+      />
+    ),
+    [activePage, items.length]
+  );
+
   return (
     <View style={styles.wrap} testID='home-featured-horizontal'>
       <FlatList
@@ -22,6 +44,7 @@ export const HomeFeaturedHorizontal = memo(function HomeFeaturedHorizontal({
         keyExtractor={(x) => x.id}
         horizontal
         showsHorizontalScrollIndicator={false}
+        onMomentumScrollEnd={onMomentumScrollEnd}
         renderItem={({ item }) => (
           <HomeOfferCardFeatured
             item={item}
@@ -31,6 +54,7 @@ export const HomeFeaturedHorizontal = memo(function HomeFeaturedHorizontal({
           />
         )}
       />
+      {dots}
     </View>
   );
 });

@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react';
-import { useQuery } from '@tanstack/react-query';
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import type { ImageSourcePropType } from 'react-native';
 
@@ -7,8 +7,9 @@ import { adsApi } from '@/api/ads';
 import type { AdListItemDto } from '@/api/ads';
 import { categoriesApi } from '@/api/categories';
 
+import { formatPriceAmount } from '@/utils/formatPrice';
+
 import type { HomeCategory, HomeSectionItem, HomeViewModel } from '../Home.types';
-import { HomeSectionListMockBuilder } from './HomeSectionListMockBuilder';
 
 const imgAccordionInteriorCloset = require('@/assets/images/home-mock/accordion-01-interior-closet.png');
 const imgAccordionPhone = require('@/assets/images/home-mock/accordion-02-phone.png');
@@ -16,25 +17,18 @@ const imgAccordionKitchen = require('@/assets/images/home-mock/accordion-03-kitc
 const imgAccordionLifestyle = require('@/assets/images/home-mock/accordion-04-lifestyle.png');
 const imgAccordionDeskTech = require('@/assets/images/home-mock/accordion-05-desk-tech.png');
 
-const HOME_MARKET = 'uz';
-const HOME_ADS_LIMIT = 50;
-const HOME_CATEGORY_LIMIT = 8;
-const HOME_FEATURED_LIMIT = 50;
-const HOME_RECOMMENDATIONS_LIMIT = 50;
-const HOME_ACCORDION_LIMIT = 18;
+const HOME_MARKET = 'UZ';
+const HOME_ADS_LIMIT = 8;
+const HOME_CATEGORY_LIMIT = 28;
+const HOME_FEATURED_LIMIT = 4;
+const HOME_RECOMMENDATIONS_LIMIT = 4;
+const HOME_ACCORDION_LIMIT = 10;
 
 type CategoryTreeNode = {
   id: string;
   slug?: string | null;
   title?: string | null;
   children?: CategoryTreeNode[];
-};
-
-type HomeDataPayload = {
-  categories: HomeCategory[];
-  featuredItems: HomeSectionItem[];
-  recommendationsItems: HomeSectionItem[];
-  accordionItems: HomeSectionItem[];
 };
 
 function toErrorMessage(error: unknown): string {
@@ -47,18 +41,9 @@ function toErrorMessage(error: unknown): string {
   }
 }
 
-function debugHome(message: string, payload?: Record<string, unknown>) {
-  if (!__DEV__) return;
-  if (payload) {
-    console.info(`[home.vm] ${message}`, payload);
-    return;
-  }
-  console.info(`[home.vm] ${message}`);
-}
 
-function formatPrice(value?: number): string {
-  if (typeof value !== 'number' || Number.isNaN(value)) return '';
-  return new Intl.NumberFormat('ru-RU').format(value);
+function safeText(value: string | null | undefined): string {
+  return (value ?? '').trim();
 }
 
 function resolveAdImage(ad: AdListItemDto): ImageSourcePropType | undefined {
@@ -69,11 +54,11 @@ function resolveAdImage(ad: AdListItemDto): ImageSourcePropType | undefined {
 
 function resolveAdSubtitle(ad: AdListItemDto): string {
   return (
-    ad.addressRaw ??
-    ad.address ??
-    ad.city_name ??
-    ad.region_name ??
-    ad.region ??
+    safeText(ad.addressRaw) ||
+    safeText(ad.address) ||
+    safeText(ad.city_name) ||
+    safeText(ad.region_name) ||
+    safeText(ad.region) ||
     ''
   );
 }
@@ -84,7 +69,7 @@ function mapAdToHomeItem(ad: AdListItemDto, idx: number): HomeSectionItem {
     id: String(ad.id ?? `home-ad-${idx}`),
     title: ad.title?.trim() || 'Объявление',
     subtitle: resolveAdSubtitle(ad),
-    priceText: formatPrice(ad.price),
+    priceText: formatPriceAmount(ad.price),
     currencyCode: ad.currency ?? 'сум',
     image: resolveAdImage(ad),
     badge: urgency.isUrgent ? 'Срочно' : urgency.isHighlighted ? 'Топ' : undefined,
@@ -120,146 +105,225 @@ function flattenTopLevelCategories(root: CategoryTreeNode): CategoryTreeNode[] {
   return [];
 }
 
-async function buildHomeData(locale: string): Promise<HomeDataPayload> {
-  debugHome('fetch.start', { locale, market: HOME_MARKET, adsLimit: HOME_ADS_LIMIT });
-  const [treeResult, recommendedResult, adsListResult] = await Promise.allSettled([
-    categoriesApi.getCategoriesTree({ market: HOME_MARKET, locale }),
-    adsApi.getRecommendedAds(),
-    adsApi.getAds({ limit: HOME_ADS_LIMIT }),
-  ]);
+function resolveCategoryLabel(category: CategoryTreeNode, fallbackIndex: number, backendTitle?: string | null): string {
+  const resolved =
+    safeText(backendTitle) ||
+    safeText(category.title) ||
+    safeText(category.slug);
+  return resolved || `Категория ${fallbackIndex + 1}`;
+}
 
-  debugHome('fetch.primary', {
-    categoriesTree: treeResult.status,
-    recommendedAds: recommendedResult.status,
-    adsList: adsListResult.status,
-    categoriesTreeError:
-      treeResult.status === 'rejected' ? toErrorMessage(treeResult.reason) : undefined,
-    recommendedAdsError:
-      recommendedResult.status === 'rejected' ? toErrorMessage(recommendedResult.reason) : undefined,
-    adsListError:
-      adsListResult.status === 'rejected' ? toErrorMessage(adsListResult.reason) : undefined,
-  });
+type HomeBlockStatus = {
+  isLoading: boolean;
+  isError: boolean;
+  isEmpty: boolean;
+};
 
-  const recommendedItems =
-    recommendedResult.status === 'fulfilled'
-      ? (recommendedResult.value.data ?? []).slice(0, HOME_FEATURED_LIMIT).map(mapAdToHomeItem)
-      : [];
-  const allAdsItems =
-    adsListResult.status === 'fulfilled'
-      ? (adsListResult.value.data ?? []).map(mapAdToHomeItem)
-      : [];
-
-  const accordionItems = allAdsItems.slice(0, HOME_ACCORDION_LIMIT);
-  const recommendationsItems = allAdsItems.slice(0, HOME_RECOMMENDATIONS_LIMIT);
-
-  const topCategories =
-    treeResult.status === 'fulfilled'
-      ? flattenTopLevelCategories(treeResult.value.root as CategoryTreeNode).slice(0, HOME_CATEGORY_LIMIT)
-      : [];
-  const categoryItems = await Promise.all(
-    topCategories.map(async (category, idx) => {
-      const [categoryCardResult, categoryAdsResult] = await Promise.allSettled([
-        categoriesApi.getCategoryById({
-          id: category.id,
-          market: HOME_MARKET,
-          locale,
-        }),
-        adsApi.getAds({ categoryId: category.id, limit: 1 }),
-      ]);
-      const ad = categoryAdsResult.status === 'fulfilled' ? categoryAdsResult.value.data[0] : undefined;
-      debugHome('fetch.category', {
-        categoryId: category.id,
-        categorySlug: category.slug ?? null,
-        categoryCard: categoryCardResult.status,
-        categoryAds: categoryAdsResult.status,
-        categoryCardError:
-          categoryCardResult.status === 'rejected' ? toErrorMessage(categoryCardResult.reason) : undefined,
-        categoryAdsError:
-          categoryAdsResult.status === 'rejected' ? toErrorMessage(categoryAdsResult.reason) : undefined,
-      });
-      const categoryTitle =
-        (categoryCardResult.status === 'fulfilled' ? categoryCardResult.value.title?.trim() : '') ||
-        category.title?.trim() ||
-        category.slug ||
-        '';
-      const fallbackOffer: HomeSectionItem = {
-        id: `cat-offer-${category.id}`,
-        title: categoryTitle || 'Категория',
-        subtitle: '',
-        priceText: '',
-      };
-      return {
-        id: category.id,
-        label: categoryTitle || `Категория ${idx + 1}`,
-        image: pickCategoryImage(category.slug),
-        tileBackgroundColor: pickCategoryTileColor(idx),
-        offer: ad ? mapAdToHomeItem(ad, idx) : fallbackOffer,
-      } as HomeCategory;
-    })
-  );
-
-  return {
-    categories: categoryItems,
-    featuredItems: recommendedItems,
-    recommendationsItems,
-    accordionItems,
+export type HomeBackendViewModelResult = {
+  vm: HomeViewModel;
+  isInitialLoading: boolean;
+  isFetching: boolean;
+  isAllEmpty: boolean;
+  canLoadMoreRecommendations: boolean;
+  onLoadMoreRecommendations: () => void;
+  onRetryAll: () => void;
+  status: {
+    categories: HomeBlockStatus;
+    featured: HomeBlockStatus;
+    accordion: HomeBlockStatus;
+    recommendations: HomeBlockStatus;
   };
-}
+};
 
-function buildFallbackVm(t: (message: string) => string): HomeViewModel {
-  const builder = new HomeSectionListMockBuilder(t, {
-    realEstate: imgAccordionInteriorCloset,
-    transport: imgAccordionPhone,
-    building: imgAccordionKitchen,
-    recommendation: imgAccordionDeskTech,
-    accordionStrip: [
-      imgAccordionInteriorCloset,
-      imgAccordionPhone,
-      imgAccordionKitchen,
-      imgAccordionLifestyle,
-      imgAccordionDeskTech,
-    ],
-  });
-  return builder.build();
-}
-
-export function useHomeBackendViewModel(): HomeViewModel {
+export function useHomeBackendViewModel(): HomeBackendViewModelResult {
   const { i18n } = useLingui();
-  const fallbackVm = useMemo(() => buildFallbackVm((message) => i18n._(message)), [i18n]);
+  const locale = i18n.locale || 'ru';
 
-  const { data } = useQuery({
-    queryKey: ['home', 'vm', i18n.locale],
-    queryFn: () => buildHomeData(i18n.locale || 'ru'),
+  const categoriesTreeQuery = useQuery({
+    queryKey: ['home', 'categories-tree', locale],
+    queryFn: () => categoriesApi.getCategoriesTree({ market: HOME_MARKET, locale }),
     retry: 1,
+    staleTime: 2 * 60 * 60 * 1000,
+    gcTime: 0 * 60 * 60 * 1000,
   });
 
-  return useMemo<HomeViewModel>(() => {
-    if (!data) {
-      debugHome('vm.fallback.used', {
-        reason: 'no_backend_data',
-        fallbackCategories: fallbackVm.categories.length,
-        fallbackFeatured: fallbackVm.featuredItems.length,
-        fallbackRecommendations: fallbackVm.recommendationsItems.length,
-        fallbackAccordion: fallbackVm.accordionItems.length,
-      });
-      return fallbackVm;
-    }
-    debugHome('vm.backend.ready', {
-      categories: data.categories.length,
-      featuredItems: data.featuredItems.length,
-      recommendationsItems: data.recommendationsItems.length,
-      accordionItems: data.accordionItems.length,
-    });
+  const featuredQuery = useQuery({
+    queryKey: ['home', 'featured', locale],
+    queryFn: () => adsApi.getRecommendedAds(),
+    retry: 1,
+    staleTime: 60_000,
+    gcTime: 30 * 60_000,
+  });
+
+  const adsFeedQuery = useInfiniteQuery({
+    queryKey: ['home', 'ads-feed', locale],
+    initialPageParam: undefined as string | undefined,
+    queryFn: ({ pageParam }) => adsApi.getAds({ limit: HOME_ADS_LIMIT, cursor: pageParam }),
+    getNextPageParam: (lastPage) => {
+      if (lastPage.hasMore === false) return undefined;
+      return lastPage.nextCursor ?? undefined;
+    },
+    retry: 1,
+    staleTime: 60_000,
+    gcTime: 30 * 60_000,
+  });
+
+  const topCategories = useMemo(() => {
+    if (!categoriesTreeQuery.data?.root) return [];
+    return flattenTopLevelCategories(categoriesTreeQuery.data.root as CategoryTreeNode).slice(0, HOME_CATEGORY_LIMIT);
+  }, [categoriesTreeQuery.data?.root]);
+
+  const categoriesDetailsQuery = useQuery({
+    queryKey: ['home', 'categories-details', locale, topCategories.map((x) => x.id).join('|')],
+    enabled: topCategories.length > 0,
+    queryFn: async () => {
+      return Promise.all(
+        topCategories.map(async (category, idx) => {
+          const [categoryCardResult, categoryAdsResult] = await Promise.allSettled([
+            categoriesApi.getCategoryById({
+              id: category.id,
+              market: HOME_MARKET,
+              locale,
+            }),
+            adsApi.getAds({ categoryId: category.id, limit: 1 }),
+          ]);
+          const ad =
+            categoryAdsResult.status === 'fulfilled' && categoryAdsResult.value.data.length > 0
+              ? categoryAdsResult.value.data[0]
+              : undefined;
+          const categoryTitle =
+            categoryCardResult.status === 'fulfilled'
+              ? safeText(categoryCardResult.value.title)
+              : '';
+          const resolvedLabel = resolveCategoryLabel(category, idx, categoryTitle);
+          const fallbackOffer: HomeSectionItem = {
+            id: `cat-offer-${category.id}`,
+            title: resolvedLabel,
+            subtitle: '',
+            priceText: '',
+          };
+          return {
+            id: category.id,
+            label: resolvedLabel,
+            image: pickCategoryImage(category.slug),
+            tileBackgroundColor: pickCategoryTileColor(idx),
+            offer: ad ? mapAdToHomeItem(ad, idx) : fallbackOffer,
+          } as HomeCategory;
+        })
+      );
+    },
+    retry: 1,
+    staleTime: 60_000,
+    gcTime: 30 * 60_000,
+  });
+
+  const featuredItems = useMemo(
+    () => (featuredQuery.data?.data ?? []).slice(0, HOME_FEATURED_LIMIT).map(mapAdToHomeItem),
+    [featuredQuery.data?.data]
+  );
+  const adsItems = useMemo(
+    () => (adsFeedQuery.data?.pages ?? []).flatMap((p) => p.data ?? []).map(mapAdToHomeItem),
+    [adsFeedQuery.data?.pages]
+  );
+  const recommendationsItems = useMemo(
+    () => adsItems.slice(0, HOME_RECOMMENDATIONS_LIMIT),
+    [adsItems]
+  );
+  const primaryFeedItems = adsItems.length > 0 ? adsItems : featuredItems;
+  const categories = categoriesDetailsQuery.data ?? [];
+
+  const vm = useMemo<HomeViewModel>(() => {
     return {
-      ...fallbackVm,
-      categories: data.categories.length > 0 ? data.categories : fallbackVm.categories,
-      accordionItems: data.accordionItems.length > 0 ? data.accordionItems : fallbackVm.accordionItems,
-      featuredItems: data.featuredItems.length > 0 ? data.featuredItems : fallbackVm.featuredItems,
-      recommendationsItems:
-        data.recommendationsItems.length > 0 ? data.recommendationsItems : fallbackVm.recommendationsItems,
-      featuredTitle: i18n._('Для вас'),
-      recommendationsTitle: i18n._('Рекомендации для вас'),
+      title: i18n._('Главная'),
+      subtitle: i18n._('Подборки по категориям и рекомендации'),
+      categories,
       accordionTitle: i18n._('Популярные предложения'),
+      accordionItems: primaryFeedItems.slice(0, HOME_ACCORDION_LIMIT),
+      featuredTitle: i18n._('Для вас'),
+      featuredItems,
+      recommendationsTitle: i18n._('Рекомендации для вас'),
+      recommendationsItems,
     };
-  }, [data, fallbackVm, i18n]);
+  }, [categories, featuredItems, i18n, primaryFeedItems, recommendationsItems]);
+
+  const categoriesLoading = categoriesTreeQuery.isLoading || categoriesDetailsQuery.isLoading;
+  const categoriesError = categoriesTreeQuery.isError || categoriesDetailsQuery.isError;
+  const featuredLoading = featuredQuery.isLoading;
+  const featuredError = featuredQuery.isError;
+  const adsLoading = adsFeedQuery.isLoading;
+  const adsError = adsFeedQuery.isError;
+
+  const isInitialLoading = categoriesLoading || featuredLoading || adsLoading;
+  const isFetching =
+    categoriesTreeQuery.isFetching ||
+    categoriesDetailsQuery.isFetching ||
+    featuredQuery.isFetching ||
+    adsFeedQuery.isFetching;
+
+  const isAllEmpty =
+    !isInitialLoading &&
+    vm.categories.length === 0 &&
+    vm.featuredItems.length === 0 &&
+    vm.recommendationsItems.length === 0 &&
+    vm.accordionItems.length === 0;
+
+  const onLoadMoreRecommendations = () => {
+    if (adsFeedQuery.hasNextPage && !adsFeedQuery.isFetchingNextPage) {
+      void adsFeedQuery.fetchNextPage();
+    }
+  };
+
+  const onRetryAll = () => {
+    void categoriesTreeQuery.refetch();
+    void categoriesDetailsQuery.refetch();
+    void featuredQuery.refetch();
+    void adsFeedQuery.refetch();
+  };
+
+  return useMemo(
+    () => ({
+      vm,
+      isInitialLoading,
+      isFetching,
+      isAllEmpty,
+      canLoadMoreRecommendations: Boolean(adsFeedQuery.hasNextPage),
+      onLoadMoreRecommendations,
+      onRetryAll,
+      status: {
+        categories: {
+          isLoading: categoriesLoading,
+          isError: categoriesError,
+          isEmpty: !categoriesLoading && vm.categories.length === 0,
+        },
+        featured: {
+          isLoading: featuredLoading,
+          isError: featuredError,
+          isEmpty: !featuredLoading && vm.featuredItems.length === 0,
+        },
+        accordion: {
+          isLoading: adsLoading,
+          isError: adsError,
+          isEmpty: !adsLoading && vm.accordionItems.length === 0,
+        },
+        recommendations: {
+          isLoading: adsLoading || adsFeedQuery.isFetchingNextPage,
+          isError: adsError,
+          isEmpty: !adsLoading && vm.recommendationsItems.length === 0,
+        },
+      },
+    }),
+    [
+      adsError,
+      adsFeedQuery.hasNextPage,
+      adsFeedQuery.isFetchingNextPage,
+      categoriesError,
+      categoriesLoading,
+      featuredError,
+      featuredLoading,
+      isAllEmpty,
+      isFetching,
+      isInitialLoading,
+      vm,
+    ]
+  );
 }

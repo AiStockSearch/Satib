@@ -7,7 +7,6 @@ import { s } from '@/utils/scale';
 import {
   getCardBg,
   splitPageIntoRows,
-  SUBCATEGORIES_CARD_WIDTH,
   SUBCATEGORIES_GRID_COLS,
 } from '@/components/Organisms/HomeSubcategoriesHorizontalGridCarousel/HomeSubcategoriesHorizontalGridCarousel.utils';
 
@@ -26,27 +25,26 @@ export const HomeSubcategoriesCarouselPage = memo(function HomeSubcategoriesCaro
 }: HomeSubcategoriesCarouselPageProps) {
   const [row0, row1] = splitPageIntoRows(pageItems);
   const rows: HomeCategory[][] = [row0, row1];
+  const cardWidth = s(140);
 
   return (
-    <View style={[styles.page, { width: pageWidth }]}>
+    <View style={[styles.page]}>
       {rows.map((rowItems, rowIndex) => (
-        <View key={`page-${pageIdx}-row-${rowIndex}`} style={styles.row}>
+        <View
+          key={`page-${pageIdx}-row-${rowIndex}`}
+          style={[styles.row]}
+        >
           {rowItems.map((cat) => (
             <HomeSubcategoryCard
               key={`page-${pageIdx}-row-${rowIndex}-${cat.id}`}
               id={cat.id}
               label={cat.label}
               image={cat.image}
-              backgroundColor={cat.tileBackgroundColor ?? getCardBg(cat.id)}
-              cardWidth={SUBCATEGORIES_CARD_WIDTH}
+              backgroundColor={getCardBg(cat.id, cat.label)}
+              cardWidth={cardWidth}
               onPress={() => onPressCategory(cat)}
             />
           ))}
-          {rowItems.length < SUBCATEGORIES_GRID_COLS
-            ? Array.from({ length: SUBCATEGORIES_GRID_COLS - rowItems.length }).map((_, i) => (
-              <View key={`page-${pageIdx}-row-${rowIndex}-empty-${i}`} style={styles.emptyCell} />
-            ))
-            : null}
         </View>
       ))}
     </View>
@@ -60,10 +58,11 @@ const styles = StyleSheet.create({
   },
   row: {
     flexDirection: 'row',
-    gap: s(8),
+    justifyContent: 'space-between',
+    gap: s(10),
     marginBottom: s(8),
   },
-  emptyCell: {
-    width: SUBCATEGORIES_CARD_WIDTH,
+  rowSingle: {
+    justifyContent: 'center',
   },
 });

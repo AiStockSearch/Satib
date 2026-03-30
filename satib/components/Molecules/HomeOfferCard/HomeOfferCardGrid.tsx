@@ -1,12 +1,13 @@
 import React, { memo, useMemo } from 'react';
 import type { ImageSourcePropType } from 'react-native';
-import { Dimensions, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
 import { AppImage } from '@/components/Molecules/AppImage';
 import { Typography } from '@/components/Typography';
 import type { HomeSectionItem } from '@/screens/Home/Home.types';
 import type { AppRestyleTheme } from '@/theme';
+import { formatPriceDisplay } from '@/utils/formatPrice';
 import { s, vs } from '@/utils/scale';
 
 export type HomeOfferCardGridProps = {
@@ -23,7 +24,7 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
   testID,
 }: HomeOfferCardGridProps) {
   const { colors } = useTheme<AppRestyleTheme>();
-  const image = item.image as ImageSourcePropType | undefined;
+  const imageSource = (item.image as ImageSourcePropType | ImageSourcePropType[] | undefined) ?? fallbackImage;
 
   const frameStyle = useMemo(
     () => ({
@@ -32,51 +33,54 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
     }),
     [colors]
   );
-  const priceText = item.priceText?.trim() ? item.priceText : '278 878';
-  const currencyCode = item.currencyCode ?? 'сум';
+  const priceLine = formatPriceDisplay({
+    priceText: item.priceText?.trim() ? item.priceText : '278 878',
+    currencyCode: item.currencyCode ?? 'сум',
+  });
 
   return (
-    <Pressable accessibilityRole='button' testID={testID} onPress={onPress} style={styles.cardGrid}>
-      <View style={{ marginHorizontal: s(5), marginBottom: vs(10), 
+    <View style={styles.cardGrid}>
+      <View style={{
+        marginHorizontal: s(5), marginBottom: vs(10),
         overflow: 'hidden',
         borderTopLeftRadius: s(8), borderTopRightRadius: s(8)
-        }}>
+      }}>
 
         <View style={{ height: vs(190) }} />
-        {image ? (
-          <View style={[styles.imageFrame, frameStyle]}>
-            <AppImage
-              source={image ?? fallbackImage}
-              containerStyle={{ flex: 1 }}
-              imageStyle={{ flex: 1 }}
-              contentFit='cover'
-            />
-          </View>
-        ) : null}
-
-        <View style={styles.content}>
-          <View style={styles.priceClamp}>
-            <Typography weight='bold' style={styles.priceText} numberOfLines={1}>
-              {priceText} {currencyCode}
-            </Typography>
-          </View>
-          <View style={styles.titleClamp}>
-            <Typography weight='medium' style={styles.titleText} numberOfLines={2}>
-              {item.title}
-            </Typography>
-          </View>
-          <View style={styles.subtitleClamp}>
-            <Typography
-              weight='medium'
-              numberOfLines={1}
-              style={[styles.subtitleText, { color: colors.foregroundSubdued }]}
-            >
-              {item.subtitle}
-            </Typography>
-          </View>
+        <View style={[styles.imageFrame, frameStyle]}>
+          <AppImage
+            source={imageSource}
+            containerStyle={{ flex: 1,backgroundColor: colors.homeOfferGridImagePlaceholderBg }}
+            imageStyle={{ flex: 1 }}
+            contentFit='cover'
+          />
         </View>
+
+        <Pressable accessibilityRole='button' testID={testID} onPress={onPress}>
+          <View style={styles.content}>
+            <View style={styles.priceClamp}>
+              <Typography weight='bold' style={styles.priceText} numberOfLines={1}>
+                {priceLine}
+              </Typography>
+            </View>
+            <View style={styles.titleClamp}>
+              <Typography weight='medium' style={styles.titleText} numberOfLines={2}>
+                {item.title}
+              </Typography>
+            </View>
+            <View style={styles.subtitleClamp}>
+              <Typography
+                weight='medium'
+                numberOfLines={1}
+                style={[styles.subtitleText, { color: colors.foregroundSubdued }]}
+              >
+                {item.subtitle}
+              </Typography>
+            </View>
+          </View>
+        </Pressable>
       </View>
-    </Pressable>
+    </View>
   );
 });
 
@@ -85,13 +89,13 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     minHeight: vs(275),
     borderRadius: s(5),
-    width: (Dimensions.get('window').width) / 2,
+    width: '50%',
   },
   imageFrame: {
     borderRadius: s(5),
-    zIndex: -1,
     height: vs(190),
     position: 'absolute',
+    zIndex: 100,
     top: 0,
     left: 0,
     right: 0,

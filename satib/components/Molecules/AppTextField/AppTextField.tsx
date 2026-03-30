@@ -11,7 +11,7 @@ import type { AppTextFieldHandle, AppTextFieldProps } from './AppTextField.types
 
 const DEFAULT_TEST_ID = 'app-text-field';
 
-const svg=[`
+const svg = [`
 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_2102_75263)">
 <path d="M7.63576 15.7205C7.09031 16.266 6.60546 16.3266 6.12061 15.7205C5.63576 14.266 4.60546 12.2054 3.39334 10.6296C2.9691 10.0235 3.69637 9.35687 5.0297 10.7508C5.75698 11.5387 6.36304 12.3872 6.84789 13.2357C8.84789 9.96293 12.363 6.20535 15.6358 4.14474C16.5449 3.59929 16.6661 3.84171 16.7873 4.14474C12.9691 7.05384 9.51455 11.4175 7.63576 15.7205Z" fill="#6EC684"/>
@@ -23,7 +23,7 @@ const svg=[`
 </defs>
 </svg>
 `,
-`<svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+  `<svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_2102_75227)">
 <path d="M6.5 8C6.5 8.27614 6.27614 8.5 6 8.5C5.72386 8.5 5.5 8.27614 5.5 8C5.5 7.72386 5.72386 7.5 6 7.5C6.27614 7.5 6.5 7.72386 6.5 8Z" fill="#DA354D"/>
 <path d="M6 3.5V6.5M11 6C11 8.76142 8.76142 11 6 11C3.23858 11 1 8.76142 1 6C1 3.23858 3.23858 1 6 1C8.76142 1 11 3.23858 11 6Z" stroke="#DA354D" stroke-width="0.874991" stroke-linecap="round"/>
@@ -35,7 +35,7 @@ const svg=[`
 </defs>
 </svg>
 `,
-`<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+  `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M6 12L10 8L6 4" stroke="#8C8C8C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 `]
@@ -62,7 +62,7 @@ function createBaseStyles() {
       flex: 1,
       paddingVertical: 0,
       margin: 0,
-      padding:0,
+      padding: 0,
       fontSize: ms(14),
       lineHeight: ms(16),
     },
@@ -73,7 +73,7 @@ function createBaseStyles() {
       justifyContent: 'center',
     },
     helperRow: {
-      top:-vs(2),
+      top: -vs(2),
       flexDirection: 'row',
       alignItems: 'center',
       gap: s(4),
@@ -82,7 +82,7 @@ function createBaseStyles() {
     helperIconWrap: {
       width: s(12),
       height: s(12),
-      top:-vs(1),
+      top: -vs(1),
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -90,24 +90,25 @@ function createBaseStyles() {
 }
 
 const AppTextFieldInner = forwardRef(function AppTextFieldInner(
-{
-  label,
-  value,
-  placeholder = '',
-  onChangeText,
-  testID = DEFAULT_TEST_ID,
-  editable = true,
-  mode = 'default',
-  onPress,
-  status = 'default',
-  errorText,
-  autoFocus,
-  onSubmitEditing,
-  onFocus: onFocusProp,
-  onBlur: onBlurProp,
-  inputProps,
-}: AppTextFieldProps,
-ref: React.ForwardedRef<AppTextFieldHandle>,
+  {
+    label,
+    value,
+    placeholder = '',
+    onChangeText,
+    testID = DEFAULT_TEST_ID,
+    editable = true,
+    mode = 'default',
+    onPress,
+    status = 'default',
+    errorText,
+    fakePlaceholder,
+    autoFocus,
+    onSubmitEditing,
+    onFocus: onFocusProp,
+    onBlur: onBlurProp,
+    inputProps,
+  }: AppTextFieldProps,
+  ref: React.ForwardedRef<AppTextFieldHandle>,
 ) {
   const theme = useTheme<AppRestyleTheme>();
   const base = useMemo(() => createBaseStyles(), []);
@@ -161,7 +162,7 @@ ref: React.ForwardedRef<AppTextFieldHandle>,
         color: labelColor,
         fontSize: ms(14),
         lineHeight: ms(16),
-        bottom:-s(4)
+        bottom: -s(4)
       },
       inputRow: {
         backgroundColor,
@@ -208,10 +209,16 @@ ref: React.ForwardedRef<AppTextFieldHandle>,
   const isPicker = mode === 'picker' || typeof onPress === 'function';
   const showChevron = mode === 'picker';
 
+  const pressableStyle=(pressed:boolean)=>{
+    if(fakePlaceholder)return {};
+    if(pressed && !isDisabled)return themed.inputRowActive;
+    return {}
+  }
+
   return (
     <View style={base.root} testID={testID}>
       <View style={base.field}>
-        <Typography style={themed.label}>{label}</Typography>
+        {!fakePlaceholder && <Typography style={themed.label}>{label}</Typography>}
 
         <Pressable
           testID={`${testID}.inputRow`}
@@ -226,7 +233,7 @@ ref: React.ForwardedRef<AppTextFieldHandle>,
           style={({ pressed }) => [
             base.inputRow,
             themed.inputRow,
-            pressed && !isDisabled ? themed.inputRowActive : undefined,
+            pressableStyle(pressed),
           ]}
         >
           <TextInput
@@ -262,7 +269,7 @@ ref: React.ForwardedRef<AppTextFieldHandle>,
         {isError && errorText ? (
           <View style={base.helperRow} testID={`${testID}.error`}>
             <View style={base.helperIconWrap}>
-            <SvgXml xml={svg[1]} width={14} height={14} />
+              <SvgXml xml={svg[1]} width={14} height={14} />
             </View>
             <Typography style={themed.errorHelperText}>{errorText}</Typography>
           </View>
