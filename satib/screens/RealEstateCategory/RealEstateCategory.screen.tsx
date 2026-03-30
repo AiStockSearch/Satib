@@ -1,29 +1,31 @@
 import React, { memo, useMemo } from 'react';
-import { Pressable, SectionList, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { SymbolView } from 'expo-symbols';
 import { vs } from 'react-native-size-matters';
 
 import type { SortSelectOption } from '@/components/Molecules/SortSelectWithSearch';
-import { HomeAccordionBlock } from '@/components/Organisms/HomeAccordionBlock';
-import { HomeRecommendationsGrid } from '@/components/Organisms/HomeRecommendationsGrid';
-import { HomeSubcategoriesHorizontalGridCarousel } from '@/components/Organisms/HomeSubcategoriesHorizontalGridCarousel';
 import { SortSelectWithSearch } from '@/components/Molecules/SortSelectWithSearch';
 import { Typography } from '@/components/Typography';
-import { View as ThemedView } from '@/components/Themed';
+import { FiltersActionButton } from '@/components/Molecules/FiltersActionButton';
 import type { HomeCategory, HomeSectionItem } from '@/screens/Home/Home.types';
 import { AppHeader } from '@/wrapper/AppHeader';
 import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
 import { s } from '@/utils/scale';
+import { BlocksSectionList } from '@/components/Organisms/BlocksSectionList';
 
 import type { RealEstateCategoryViewModel } from './RealEstateCategory.types';
+import { createRealEstateBlocksRenderers } from './components/RealEstateBlocksRenderers';
+import type { BlocksStatusMap } from '@/components/Organisms/ResilientBlockShell';
+import {
+  REAL_ESTATE_BLOCK_IDS,
+  REAL_ESTATE_BLOCK_KINDS,
+  type RealEstateBlockKind,
+} from '@/screens/RealEstateCategory/realEstateBlocksConfig';
 
 const HEADER_CHROME_BG = '#F0F2F5';
 const HEADER_CHROME_FG = 'rgba(0,0,0,0.45)';
 const FILTER_BTN_BG = '#3A3A3C';
 const TOOLBAR_BTN_HEIGHT = s(38);
-
-type RealEstateBlockKind = 'subcategories' | 'sortFilter' | 'accordion' | 'recommendations';
 
 type RealEstateBlock = {
   id: string;
@@ -45,6 +47,7 @@ export type RealEstateCategoryViewProps = {
   sortDescription: string;
   sortOptions: SortSelectOption[];
   onSelectSort: (sortId: string) => void;
+  status: BlocksStatusMap<RealEstateBlockKind>;
 };
 
 function RealEstateSortFilterToolbar({
@@ -78,28 +81,12 @@ function RealEstateSortFilterToolbar({
           testIDPrefix='real-estate-category-sort'
         />
       </View>
-      <Pressable
-        accessibilityRole='button'
+      <FiltersActionButton
         testID='real-estate-category-filters'
+        label={filtersLabel}
+        activeCount={activeFiltersCount}
         onPress={onPressFilters}
-        style={toolbarStyles.filterBtn}
-      >
-        <SymbolView
-          name={{ ios: 'slider.horizontal.3', android: 'tune', web: 'tune' }}
-          size={s(16)}
-          tintColor='#fff'
-        />
-        <Typography variant='t' weight='semibold' style={toolbarStyles.filterLabel}>
-          {filtersLabel}
-        </Typography>
-        {activeFiltersCount > 0 ? (
-          <View style={toolbarStyles.filterBadge} accessibilityElementsHidden>
-            <Typography variant='span' weight='bold' style={toolbarStyles.filterBadgeText}>
-              {String(activeFiltersCount)}
-            </Typography>
-          </View>
-        ) : null}
-      </Pressable>
+      />
     </View>
   );
 }
@@ -119,16 +106,12 @@ export const RealEstateCategoryView = memo(function RealEstateCategoryView({
   sortDescription,
   sortOptions,
   onSelectSort,
+  status,
 }: RealEstateCategoryViewProps) {
   const insets = useSafeAreaInsets();
 
-  const sections = useMemo(
-    (): Array<{ title: string; data: RealEstateBlock[] }> => [
-      { title: '', data: [{ id: 're-block-subcategories', kind: 'subcategories' }] },
-      { title: '', data: [{ id: 're-block-sort-filter', kind: 'sortFilter' }] },
-      { title: '', data: [{ id: 're-block-accordion', kind: 'accordion' }] },
-      { title: '', data: [{ id: 're-block-recommendations', kind: 'recommendations' }] },
-    ],
+  const blocks = useMemo(
+    () => REAL_ESTATE_BLOCK_KINDS.map((kind) => ({ kind, id: REAL_ESTATE_BLOCK_IDS[kind] })) as RealEstateBlock[],
     []
   );
 
@@ -143,14 +126,32 @@ export const RealEstateCategoryView = memo(function RealEstateCategoryView({
 
   const footerStyles = { height: insets.bottom + vs(30) };
 
+  const renderers = useMemo(
+    () =>
+      createRealEstateBlocksRenderers({
+        vm,
+        sort: {
+          sortDescription,
+          sortOptions,
+          selectedSortId,
+          onSelectSort,
+          onPressFilters,
+        },
+        status,
+        onPressSubcategory,
+        onPressItem,
+        RealEstateSortFilterToolbar,
+      }),
+    [onPressFilters, onPressItem, onPressSubcategory, onSelectSort, selectedSortId, sortDescription, sortOptions, status, vm]
+  );
+
   return (
-    <ThemedView style={styles.screen} testID='real-estate-category-screen' lightColor='#fff' darkColor='#000'>
+    <>
       <AppHeader
         testID='real-estate-category-header'
         title=''
         mode='search'
-        goBack
-        canGoBack={canGoBack}
+        goBack={canGoBack}
         onPressBack={onPressBack}
         searchQuery={searchQuery}
         onChangeSearchQuery={onChangeSearchQuery}
@@ -162,63 +163,19 @@ export const RealEstateCategoryView = memo(function RealEstateCategoryView({
         rightActions={rightActions}
       />
 
-      <SectionList
+      <BlocksSectionList
         testID='real-estate-category-section-list'
-        sections={sections}
-        keyExtractor={(item) => item.id}
-        ListHeaderComponent={listHeader}
+        blocks={blocks}
+        listHeader={listHeader}
         contentContainerStyle={styles.listContent}
         stickySectionHeadersEnabled={false}
         showsVerticalScrollIndicator={false}
         initialNumToRender={6}
         windowSize={5}
-        renderSectionHeader={() => null}
-        renderItem={({ item }) => {
-          switch (item.kind) {
-            case 'subcategories':
-              return (
-                <HomeSubcategoriesHorizontalGridCarousel
-                  categories={vm.subcategories}
-                  onPressCategory={onPressSubcategory}
-                />
-              );
-            case 'sortFilter':
-              return (
-                <RealEstateSortFilterToolbar
-                  sortLabel={vm.sortLabel}
-                  sortDescription={sortDescription}
-                  sortOptions={sortOptions}
-                  selectedSortId={selectedSortId}
-                  filtersLabel={vm.filtersLabel}
-                  activeFiltersCount={vm.activeFiltersCount}
-                  onSelectSort={onSelectSort}
-                  onPressFilters={onPressFilters}
-                />
-              );
-            case 'accordion':
-              if (vm.accordionItems.length === 0) {
-                return null;
-              }
-              return (
-                <HomeAccordionBlock title={vm.accordionTitle} items={vm.accordionItems} onPressItem={onPressItem} />
-              );
-            case 'recommendations':
-              return (
-                <HomeRecommendationsGrid
-                  title={vm.recommendationsTitle}
-                  items={vm.recommendationsItems}
-                  onPressItem={onPressItem}
-                  titlePresentation='sectionHeader'
-                />
-              );
-            default:
-              return null;
-          }
-        }}
-        ItemSeparatorComponent={null}
-        ListFooterComponent={<View style={footerStyles} />}
+        renderers={renderers}
+        listFooter={<View style={footerStyles} />}
       />
-    </ThemedView>
+    </>
   );
 });
 

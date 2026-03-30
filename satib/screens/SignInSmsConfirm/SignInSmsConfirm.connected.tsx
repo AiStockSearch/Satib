@@ -28,7 +28,7 @@ export function SignInSmsConfirmConnected({ route, navigation }: Props) {
   const flow = useSignInSmsConfirmFlow({
     i18n,
     phone,
-    mode: route.params.mode,
+    mode: route.params?.mode,
     signIn,
     goBack: () => navigation.goBack(),
     confirmLogin: confirmSms,
@@ -40,8 +40,8 @@ export function SignInSmsConfirmConnected({ route, navigation }: Props) {
   return (
     <SignInSmsConfirmScreen
       vm={flow.vm}
-      codeValue={flow.codeValue}
-      handlers={flow.handlers}
+      codeValue={flow?.codeValue ?? ''}
+      handlers={flow?.handlers}
     />
   );
 }

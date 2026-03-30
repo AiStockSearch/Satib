@@ -12,6 +12,8 @@ jest.mock('react-native-reanimated', () => {
     Extrapolation: { CLAMP: 'clamp' },
     FadeInDown: { duration: () => ({}) },
     FadeOutUp: { duration: () => ({}) },
+    FadeIn: { duration: () => ({}) },
+    FadeOut: { duration: () => ({}) },
   };
 });
 
@@ -91,7 +93,7 @@ const defaultHeaderActions: AppHeaderAction[] = [
 ];
 
 const baseStatus: HomeViewProps['status'] = {
-  categories: { isLoading: false, isError: false, isEmpty: false },
+  subcategories: { isLoading: false, isError: false, isEmpty: false },
   accordion: { isLoading: false, isError: false, isEmpty: false },
   featured: { isLoading: false, isError: false, isEmpty: false },
   recommendations: { isLoading: false, isError: false, isEmpty: false },
@@ -100,6 +102,8 @@ const baseStatus: HomeViewProps['status'] = {
 const baseCopy: HomeViewProps['copy'] = {
   initialLoadingTitle: 'Загрузка...',
   initialLoadingSubtitle: 'Не надо печалиться, мы уже работаем над этим делом и готовим списки для отображения',
+  emptyTitle: 'Пусто',
+  emptySubtitle: 'Пока ничего нет',
 };
 
 function renderHomeView(

@@ -4,4 +4,5 @@ export type {
   ResilientBlockShellProps,
   ResilientBlockShellStatus,
 } from './ResilientBlockShell';
+export type { BlocksStatusMap } from './blockStatusMap';
 

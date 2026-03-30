@@ -64,7 +64,6 @@ export function HomeScreen({ navigation }: Props) {
       onPressItem={onPressItem}
       onPressCategory={onPressCategory}
       appHeaderRightActions={appHeaderRightActions}
-      onPressNotifications={onPressNotifications}
       onPressSearchMenu={() => navigation.navigate(APP_ROUTER.CategoryFilters as never)}
     />
   );

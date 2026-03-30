@@ -26,7 +26,7 @@ import { ReviewsScreen } from '@/screens/Reviews';
 import { ChatDialogScreen } from '@/screens/ChatDialog/ChatDialog.connected';
 import { PaymentsScreen } from '@/screens/Payments';
 import { MyWalletScreen } from '@/screens/MyWallet';
-
+import { HOME_HEADER_CHROME_BG } from '../screens/Home/Home.screen';
 const options = { headerShown: false };
 
 const Stack = createNativeStackNavigator<AppStackParamList>();
@@ -71,7 +71,11 @@ const ChatRouteStack = () => {
 const HomeStack = createNativeStackNavigator<AppStackParamList>();
 const HomeRouteStack = () => {
   return (
-    <HomeStack.Navigator>
+    <HomeStack.Navigator
+    screenOptions={{
+      contentStyle: { backgroundColor: HOME_HEADER_CHROME_BG }
+    }}
+    >
       <HomeStack.Screen name={APP_ROUTER.Home} component={HomeScreen} options={options} />
       <HomeStack.Screen
         name={APP_ROUTER.RealEstateCategory}
@@ -94,7 +98,9 @@ const HomeRouteStack = () => {
 
 export function AppNavigator() {
   return (
-    <Stack.Navigator>
+    <Stack.Navigator screenOptions={{
+      contentStyle: { backgroundColor: HOME_HEADER_CHROME_BG }
+    }}>
       <Stack.Screen name={APP_ROUTER.Home} component={HomeRouteStack} options={options} />
       <Stack.Screen name={APP_ROUTER.Profile} component={SettingsStack} options={options} />
       <Stack.Screen name={APP_ROUTER.Chats} component={ChatRouteStack} options={options} />

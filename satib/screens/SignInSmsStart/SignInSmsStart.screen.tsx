@@ -9,6 +9,7 @@ import { AuthSegmentedTabs } from '@/components/Molecules/AuthSegmentedTabs';
 import { PhoneField } from '@/components/Molecules/PhoneField';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { PhoneCountry } from '@/utils/phone';
+import { HOME_HEADER_CHROME_BG } from '../Home/Home.screen';
 
 function createStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
@@ -17,7 +18,6 @@ function createStyles(colors: AppRestyleTheme['colors']) {
       paddingHorizontal: s(24),
       paddingTop: vs(28),
       justifyContent: 'flex-start',
-      backgroundColor: colors.backgroundSurface,
     },
     ctaWrap: { marginTop: vs(18) },
   });

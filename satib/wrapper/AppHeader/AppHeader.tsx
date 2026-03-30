@@ -16,13 +16,14 @@ import { AppHeaderShell } from '@/wrapper/AppHeader/parts/AppHeaderShell';
 import { AppHeaderTitleDefaultCenter, AppHeaderTitleDefaultLeft } from '@/wrapper/AppHeader/parts/AppHeaderTitleDefaultCenter';
 import { AppHeaderTitleListingCenter } from '@/wrapper/AppHeader/parts/AppHeaderTitleListingCenter';
 import { s, vs } from '@/utils/scale';
+import { HOME_HEADER_CHROME_BG } from '@/screens/Home/Home.screen';
 
 const useThemeColor=(variant: AppHeaderVariant)=>{
   const { colors } = useTheme<AppRestyleTheme>();
   switch(variant){
     case 'light':
       return {
-        backgroundColor: 'transparent',
+        backgroundColor: HOME_HEADER_CHROME_BG,
         textColor: colors.ctaSecondaryLabel,
         buttonBorderColor: '#ededed',
         buttonTint: '#232323',
@@ -31,7 +32,7 @@ const useThemeColor=(variant: AppHeaderVariant)=>{
       }
     case 'transparent':
       return {
-        backgroundColor: 'transparent',
+        backgroundColor: HOME_HEADER_CHROME_BG,
         textColor: colors.ctaSecondaryLabel,
         buttonBorderColor: '#969DA3',
         buttonTint: '#232323',
@@ -40,7 +41,7 @@ const useThemeColor=(variant: AppHeaderVariant)=>{
       }
     default:
       return {
-        backgroundColor: colors.headerDefaultShellBg,
+        backgroundColor: 'transparent',
         textColor: colors.foregroundRegular,
         buttonColor: colors.headerChromeGlyphOnPill,
         buttonTint: colors.headerChromeGlyphOnPill,
@@ -118,8 +119,9 @@ export const AppHeader = memo(function AppHeader({
             styles.row,
             styles.rowSearch,
             isHomeSearchChrome && styles.rowSearchHome,
-            { height: searchRowHeight,
-             },
+            {
+              height: searchRowHeight,
+            },
           ]}
         >
           {goBack && <AppHeaderLeftBack

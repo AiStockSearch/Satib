@@ -195,6 +195,12 @@ export function RealEstateCategoryScreen({ navigation }: Props) {
       sortDescription={selectedSortLabel}
       sortOptions={sortOptions}
       onSelectSort={onSelectSort}
+      status={{
+        subcategories: { isLoading: false, isError: false, isEmpty: vm.subcategories.length === 0 },
+        sortFilter: { isLoading: false, isError: false, isEmpty: false },
+        accordion: { isLoading: false, isError: false, isEmpty: vm.accordionItems.length === 0 },
+        recommendations: { isLoading: false, isError: false, isEmpty: vm.recommendationsItems.length === 0 },
+      }}
     />
   );
 }

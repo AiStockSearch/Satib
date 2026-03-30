@@ -7,6 +7,58 @@ import { LinguiProvider } from '../../i18n/LinguiProvider';
 
 import { HomeScreen } from './Home.connected';
 
+jest.mock('./hooks', () => ({
+  useHomeBackendViewModel: () => ({
+    vm: {
+      title: 'Главная',
+      subtitle: 'Подзаголовок',
+      categories: [
+        { id: 'cat-transport', label: 'Транспорт', offer: { id: 'transport-1', title: 'О1', subtitle: 'описание', priceText: '' } },
+        { id: 'cat-real-estate', label: 'Недвижимость', offer: { id: 'real-estate-1', title: 'О2', subtitle: 'описание', priceText: '' } },
+      ],
+      accordionTitle: 'Аккордеон',
+      accordionItems: [{ id: 'a1', title: 'Карта 1', subtitle: 'текст', priceText: '' }],
+      featuredTitle: 'Избранное',
+      featuredItems: [{ id: 'f1', title: 'Ф1', subtitle: 'ф', priceText: '' }],
+      recommendationsTitle: 'Рекомендации',
+      recommendationsItems: [{ id: 'r1', title: 'Р1', subtitle: 'р', priceText: '' }],
+    },
+    isInitialLoading: false,
+    isFetching: false,
+    isAllEmpty: false,
+    status: {
+      subcategories: { isLoading: false, isError: false, isEmpty: false },
+      accordion: { isLoading: false, isError: false, isEmpty: false },
+      featured: { isLoading: false, isError: false, isEmpty: false },
+      recommendations: { isLoading: false, isError: false, isEmpty: false },
+    },
+    canLoadMoreRecommendations: false,
+    onLoadMoreRecommendations: () => undefined,
+    onRetryAll: () => undefined,
+  }),
+  useHomeNavigationHandlers: (navigate: (screen: string, params?: unknown) => void) => ({
+    onPressItem: (item: any) => navigate('Details', { itemId: item.id }),
+    onPressCategory: (category: any) => {
+      if (category.id === 'cat-real-estate') {
+        navigate('RealEstateCategory');
+        return;
+      }
+      navigate('Details', { itemId: category.offer.id });
+    },
+    onPressNotifications: () => navigate('Notifications'),
+  }),
+  useHomeHeaderActions: (params: { onPressNotifications: () => void }) => [
+    {
+      key: 'notifications',
+      testID: 'home-notifications-button',
+      accessibilityLabel: 'Уведомления',
+      icon: { ios: 'bell', android: 'notifications', web: 'notifications' } as const,
+      onPress: params.onPressNotifications,
+      badge: 'dot',
+    },
+  ],
+}));
+
 jest.mock('@/api/notification', () => ({
   useNotificationUnreadCountQuery: () => ({ data: { count: 0 } }),
   notificationUnreadCountQueryKey: () => ['notifications', 'unread-count'],
@@ -66,6 +118,12 @@ jest.mock('@/wrapper/AppHeader/parts/AppHeaderShell', () => {
     AppHeaderShell: ({ children, testID, style }: { children: React.ReactNode; testID?: string; style?: unknown }) =>
       React.createElement(View, { testID, style }, children),
   };
+});
+
+jest.mock('expo-symbols', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+  return { SymbolView: () => React.createElement(View) };
 });
 
 describe('HomeScreen (Home.connected)', () => {

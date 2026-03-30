@@ -18,7 +18,6 @@ function createStyles(colors: AppRestyleTheme['colors'], insetTop: number) {
       flex: 1,
       paddingHorizontal: s(24),
       paddingTop: vs(28) + insetTop,
-      backgroundColor: colors.backgroundSurface,
     },
     headerTextWrap: {
       marginHorizontal: s(24),

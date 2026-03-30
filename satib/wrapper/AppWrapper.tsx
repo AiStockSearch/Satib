@@ -22,7 +22,7 @@ import { cookieSessionManager } from '@/core/auth/CookieSessionManager';
 import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
 
 import { AppRestyleProvider } from '@/theme';
-
+import { HOME_HEADER_CHROME_BG } from '../screens/Home/Home.screen';
 function AppAuthRuntime({ eventBus }: { eventBus: EventBus }): null {
   const { signIn, signOut } = useAuth();
   const logger = useMemo(
@@ -159,5 +159,5 @@ export const AppWrapper = ({
 };
 
 const styles = StyleSheet.create({
-  gestureRoot: { flex: 1 },
+  gestureRoot: { flex: 1,backgroundColor: HOME_HEADER_CHROME_BG },
 });

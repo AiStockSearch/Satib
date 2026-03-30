@@ -23,6 +23,7 @@ import { rootNavigationRef } from './navigationRef';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { trackCtaPress, trackTabLongPress, trackTabPress } from '@/utils/bottomTabsAnalytics';
 import { uiEventBus } from '@/core/events/uiEventBus';
+import { HOME_HEADER_CHROME_BG } from '../screens/Home/Home.screen';
 
 const RootStack = createStackNavigator<RootStackParamList>();
 
@@ -92,7 +93,7 @@ export function RootNavigator() {
         </RootStack.Navigator>
       </NavigationContainer>
 
-      {!isSignedIn ? (
+      {isSignedIn ? (
         <AppBottomTabs
           ref={appBottomTabsRef}
           activeTab={getActiveAppTabFromRootState()}
@@ -138,5 +139,6 @@ export function RootNavigator() {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
+    backgroundColor: HOME_HEADER_CHROME_BG,
   },
 });

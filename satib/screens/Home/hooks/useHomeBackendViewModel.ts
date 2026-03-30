@@ -31,17 +31,6 @@ type CategoryTreeNode = {
   children?: CategoryTreeNode[];
 };
 
-function toErrorMessage(error: unknown): string {
-  if (!error) return 'unknown_error';
-  if (error instanceof Error) return error.message;
-  try {
-    return JSON.stringify(error);
-  } catch {
-    return String(error);
-  }
-}
-
-
 function safeText(value: string | null | undefined): string {
   return (value ?? '').trim();
 }
@@ -128,7 +117,7 @@ export type HomeBackendViewModelResult = {
   onLoadMoreRecommendations: () => void;
   onRetryAll: () => void;
   status: {
-    categories: HomeBlockStatus;
+    subcategories: HomeBlockStatus;
     featured: HomeBlockStatus;
     accordion: HomeBlockStatus;
     recommendations: HomeBlockStatus;
@@ -290,7 +279,7 @@ export function useHomeBackendViewModel(): HomeBackendViewModelResult {
       onLoadMoreRecommendations,
       onRetryAll,
       status: {
-        categories: {
+        subcategories: {
           isLoading: categoriesLoading,
           isError: categoriesError,
           isEmpty: !categoriesLoading && vm.categories.length === 0,

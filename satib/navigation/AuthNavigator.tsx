@@ -6,12 +6,14 @@ import { SignInSmsStartScreen } from '@/screens/SignInSmsStart';
 
 import type { AuthStackParamList } from './types';
 import { AUTH_ROUTER } from '@/constants/ROUTER';
-
+import { HOME_HEADER_CHROME_BG } from '../screens/Home/Home.screen';
 const Stack = createNativeStackNavigator<AuthStackParamList>();
 
 export function AuthNavigator() {
   return (
-    <Stack.Navigator>
+    <Stack.Navigator screenOptions={{ headerShown: false,
+      contentStyle: { backgroundColor: HOME_HEADER_CHROME_BG }
+    }}>
       <Stack.Screen
         name={AUTH_ROUTER.SignInSmsStart}
         component={SignInSmsStartScreen}

@@ -1,0 +1,46 @@
+/* eslint-disable lingui/no-unlocalized-strings */
+import React from 'react';
+import { render } from '@testing-library/react-native';
+
+import { LinguiProvider } from '@/i18n/LinguiProvider';
+
+import { createHomeBlocksRenderers } from './HomeBlocksRenderers';
+
+describe('createHomeBlocksRenderers', () => {
+  it('returns all expected kinds', () => {
+    const vm: any = {
+      categories: [],
+      accordionTitle: 'A',
+      accordionItems: [],
+      featuredItems: [],
+      recommendationsTitle: 'R',
+      recommendationsItems: [],
+    };
+    const status: any = {
+      categories: { isLoading: false, isError: false, isEmpty: true },
+      accordion: { isLoading: false, isError: false, isEmpty: true },
+      featured: { isLoading: false, isError: false, isEmpty: true },
+      recommendations: { isLoading: false, isError: false, isEmpty: true },
+    };
+
+    const renderers = createHomeBlocksRenderers({
+      vm,
+      status,
+      onPressCategory: () => undefined,
+      onPressItem: () => undefined,
+    });
+
+    expect(Object.keys(renderers).sort()).toEqual(['accordion', 'featured', 'recommendations', 'subcategories'].sort());
+
+    // Smoke render a couple blocks to ensure no crash.
+    render(
+      <LinguiProvider>
+        <>
+          {renderers.subcategories()}
+          {renderers.recommendations()}
+        </>
+      </LinguiProvider>
+    );
+  });
+});
+
