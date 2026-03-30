@@ -2,8 +2,8 @@ import { SymbolView } from 'expo-symbols';
 import React, { memo } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
-import { getPressedIconStyle } from '../AppHeader.utils';
 import { ms, s, vs } from '@/utils/scale';
+import { getPressedIconStyle } from '../AppHeader.utils';
 
 const MENU_HIT_SLOP = ms(8);
 
@@ -20,6 +20,10 @@ export type AppHeaderSearchCenterProps = {
   menuAccessibilityLabel?: string;
   searchInputTestID?: string;
   searchMenuButtonTestID?: string;
+  buttonBorderColor: string;
+  borderWidth: number;
+  onFocus?: () => void;
+  onBlur?: () => void;
   /** `home` — размеры/радиусы как в макете главной. */
   chromeLayout?: 'default' | 'home';
 };
@@ -34,31 +38,50 @@ export const AppHeaderSearchCenter = memo(function AppHeaderSearchCenter({
   placeholderColor,
   elevateOnListing,
   onPressMenu,
+  onFocus,
+  onBlur,
   menuAccessibilityLabel,
   searchInputTestID,
   searchMenuButtonTestID,
+  buttonBorderColor,
+  borderWidth,
   chromeLayout = 'default',
 }: AppHeaderSearchCenterProps) {
   const showMenu = typeof onPressMenu === 'function';
   const isHome = chromeLayout === 'home';
+  const ref=React.useRef<TextInput>(null);
 
   return (
     <View style={[styles.searchWrap, elevateOnListing && styles.searchOnTop]}>
       <View
+   
         style={[
           styles.search,
           isHome && styles.searchHome,
-          { backgroundColor: fieldBackgroundColor },
+          { backgroundColor: fieldBackgroundColor,borderColor: buttonBorderColor,borderWidth},
         ]}
       >
+        <View
+             onTouchStart={() => {
+              ref.current?.focus();
+            }}
+            style={{flex:1,flexDirection:'row',alignItems:'center',justifyContent:'center',gap:s(8)}}
+        >
+
         <SymbolView
           name={{ ios: 'magnifyingglass', android: 'search', web: 'search' }}
           size={isHome ? 16 : 18}
           tintColor={placeholderColor}
         />
         <TextInput
+        ref={ref}
           testID={searchInputTestID}
           value={searchQuery}
+          onFocus={() => {
+            onFocus?.();
+            ref.current?.focus();
+          }}
+          onBlur={onBlur}
           onChangeText={onChangeSearchQuery}
           placeholder={placeholder}
           placeholderTextColor={placeholderColor}
@@ -71,14 +94,21 @@ export const AppHeaderSearchCenter = memo(function AppHeaderSearchCenter({
           ]}
           accessibilityLabel={searchAccessibilityLabel}
         />
+        </View>
+
         {showMenu ? (
           <Pressable
             testID={searchMenuButtonTestID}
             accessibilityRole='button'
             accessibilityLabel={menuAccessibilityLabel}
-            onPress={onPressMenu}
+            onPress={()=>{
+              onPressMenu?.();
+              ref.current?.blur();
+            }}
             hitSlop={MENU_HIT_SLOP}
-            style={styles.menuHit}
+            style={[styles.menuHit,{
+              backgroundColor: fieldBackgroundColor,
+            }]}
           >
             {({ pressed }) => (
               <SymbolView
@@ -99,45 +129,42 @@ const styles = StyleSheet.create({
   searchWrap: {
     flex: 1,
     justifyContent: 'center',
+    position:'relative',
+    overflow:'hidden',
   },
   searchOnTop: {
     zIndex: 2,
     flex: 1,
   },
   search: {
-    height: vs(34),
+    height:vs(34),
     borderRadius: ms(12),
     paddingHorizontal: s(12),
-    flexDirection: 'row',
-    alignItems: 'center',
     gap: s(8),
-    backgroundColor: '#ededed',
-    borderWidth: 1,
-    borderColor: '#ededed',
+    position:'relative',
+    overflow:'hidden',
   },
   searchHome: {
-    height: vs(40),
     borderRadius: ms(5),
-    paddingHorizontal: s(12),
-    gap: s(8),
-    borderWidth: 0,
   },
   searchInput: {
     flex: 1,
-    height: vs(40),
     fontSize: ms(14),
-    fontWeight: '500',
+    lineHeight:ms(16),
+    fontWeight: '600',
   },
   searchInputHome: {
-    fontWeight: '400',
-    lineHeight: vs(22),
-    paddingVertical: 0,
-    margin: 0,
-    height: vs(40),
+    paddingLeft: s(4),
   },
   menuHit: {
     alignItems: 'center',
     justifyContent: 'center',
-    paddingLeft: s(4),
+    zIndex:100,
+    position:'absolute',
+    right:0,
+    top:0,
+    bottom:0,
+    width: s(34),
+    backgroundColor: 'transparent',
   },
 });

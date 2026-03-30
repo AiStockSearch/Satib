@@ -18,6 +18,8 @@ export type AppHeaderRightActionsProps = {
   actionTileBackgroundColor?: string;
   /** `home` — плитка 40×40, r=5, иконка 24 (макет главной). */
   chromeLayout?: 'default' | 'home';
+  buttonBorderColor: string;
+  borderWidth: number;
 };
 
 export const AppHeaderRightActions = memo(function AppHeaderRightActions({
@@ -27,6 +29,8 @@ export const AppHeaderRightActions = memo(function AppHeaderRightActions({
   pinTrailing,
   actionTileBackgroundColor,
   chromeLayout = 'default',
+  buttonBorderColor,
+  borderWidth,
 }: AppHeaderRightActionsProps) {
   const isHome = chromeLayout === 'home';
 
@@ -50,6 +54,7 @@ export const AppHeaderRightActions = memo(function AppHeaderRightActions({
             style={[
               styles.iconButton,
               isHome && styles.iconButtonHome,
+              {borderColor: buttonBorderColor,borderWidth},
               actionTileBackgroundColor != null ? { backgroundColor: actionTileBackgroundColor } : null,
             ]}
           >

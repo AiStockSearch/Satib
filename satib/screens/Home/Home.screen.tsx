@@ -241,20 +241,27 @@ export function HomeView({
   return (
     <View style={styles.container} testID='home-screen'>
       <AppHeader
-        testID='home-app-header'
-        title={vm.title}
-        mode='search'
-        searchChromeLayout='home'
-        searchInputTestID='home-search-input'
-        searchMenuButtonTestID='home-search-menu'
-        onPressSearchMenu={() => undefined}
-        searchQuery={searchQuery}
-        onChangeSearchQuery={setSearchQuery}
-        searchFieldBackgroundColor={HOME_HEADER_CHROME_BG}
-        searchChromeColor={HOME_HEADER_CHROME_FG}
-        searchRightActionTileBackgroundColor={HOME_HEADER_CHROME_BG}
-        rightActions={appHeaderRightActions}
-      />
+          mode='search'
+          variant='light'
+          title='Поиск'
+          testID='home-search-header'
+          searchQuery={searchQuery}
+          onChangeSearchQuery={(value: string) => setSearchQuery(value)}
+          searchPlaceholder='Поиск...'
+          searchInputTestID='home-search-input'
+          searchMenuButtonTestID='home-search-menu'
+          onPressSearchMenu={() => undefined}
+          rightActions={[
+            {
+              key: 'bell',
+              testID: 'home-notifications-button',
+              accessibilityLabel: 'Уведомления',
+              icon: { ios: 'bell', android: 'notifications', web: 'notifications' } as const,
+              badge: 'dot',
+              onPress: () => undefined,
+            },
+          ]}
+        />
       <View style={styles.content}>
         <SectionList
           testID='home-main-section-list'

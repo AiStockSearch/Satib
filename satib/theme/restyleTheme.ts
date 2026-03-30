@@ -46,6 +46,11 @@ function buildAppRestyleTheme(slice: PolarisThemeSlice, scheme: 'light' | 'dark'
       headerListingBackPlate:
         scheme === 'light' ? c['color-bg-surface'] : c['color-bg-surface-secondary-active'],
       headerChromeGlyphOnPill: polarisLightMobileText,
+      /** App header action badge (dot/count) */
+      headerActionBadgeBg: c['color-bg-fill-critical'],
+      headerActionBadgeText: c['color-text-critical-on-bg-fill'],
+      /** Border ring for small dot badge on light surfaces */
+      headerActionBadgeDotBorder: c['color-border-secondary'],
       /** Bottom tabs bar */
       tabBarCanvasBg: scheme === 'light' ? c['color-bg-surface'] : c['color-bg'],
       tabIconActive: scheme === 'light' ? c['color-text-link'] : c['color-text'],

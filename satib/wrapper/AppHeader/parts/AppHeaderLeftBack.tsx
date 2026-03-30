@@ -9,10 +9,11 @@ export type AppHeaderLeftBackProps = {
   canGoBack: boolean;
   onPressBack?: () => void;
   backAccessibilityLabel: string;
-  useListingBackStyle: boolean;
-  listingBackBg: string;
   chevronTint: string;
   elevateOnListing: boolean;
+  backgroundColor: string;
+  buttonBorderColor: string;
+  borderWidth: number;
 };
 export function buildBackChevronXml(strokeColor: string) {
   return `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -26,6 +27,9 @@ export const AppHeaderLeftBack = memo(function AppHeaderLeftBack({
   backAccessibilityLabel,
   chevronTint,
   elevateOnListing,
+  backgroundColor,
+  buttonBorderColor,
+  borderWidth
 }: AppHeaderLeftBackProps) {
   return (
     <View style={[styles.left, elevateOnListing && styles.sideOnTop]}>
@@ -37,8 +41,11 @@ export const AppHeaderLeftBack = memo(function AppHeaderLeftBack({
           hitSlop={ms(10)}
           style={[
             styles.iconButton,
-            // !useListingBackStyle ? { backgroundColor: listingBackBg } : null,
-            // !useListingBackStyle ? styles.listingBackElevated : null,
+            { backgroundColor,
+              borderWidth,
+              borderColor: buttonBorderColor,
+
+            },
           ]}
         >
             <SvgXml xml={buildBackChevronXml(chevronTint)} />

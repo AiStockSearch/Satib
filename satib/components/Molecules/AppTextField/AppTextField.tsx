@@ -66,9 +66,21 @@ function createBaseStyles() {
       fontSize: ms(14),
       lineHeight: ms(16),
     },
+    leftAccessoryWrap: {
+      minWidth: s(16),
+      minHeight: vs(16),
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
     rightIconWrap: {
       width: s(20),
       height: s(20),
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    rightAccessoryWrap: {
+      minWidth: s(20),
+      minHeight: vs(20),
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -94,8 +106,10 @@ const AppTextFieldInner = forwardRef(function AppTextFieldInner(
     label,
     value,
     placeholder = '',
+    placeholderTextColor,
     onChangeText,
     testID = DEFAULT_TEST_ID,
+    inputTestID,
     editable = true,
     mode = 'default',
     onPress,
@@ -106,6 +120,10 @@ const AppTextFieldInner = forwardRef(function AppTextFieldInner(
     onSubmitEditing,
     onFocus: onFocusProp,
     onBlur: onBlurProp,
+    leftAccessory,
+    rightAccessory,
+    inputRowStyle,
+    inputStyle,
     inputProps,
   }: AppTextFieldProps,
   ref: React.ForwardedRef<AppTextFieldHandle>,
@@ -234,15 +252,17 @@ const AppTextFieldInner = forwardRef(function AppTextFieldInner(
             base.inputRow,
             themed.inputRow,
             pressableStyle(pressed),
+            inputRowStyle,
           ]}
         >
+          {leftAccessory ? <View style={base.leftAccessoryWrap}>{leftAccessory}</View> : null}
           <TextInput
             ref={inputRef}
-            testID={`${testID}.input`}
+            testID={inputTestID ?? `${testID}.input`}
             value={value}
             onChangeText={onChangeText}
             placeholder={placeholder}
-            placeholderTextColor={themed.placeholder.color}
+            placeholderTextColor={placeholderTextColor ?? themed.placeholder.color}
             editable={!isDisabled && !isPicker}
             pointerEvents={isPicker ? 'none' : 'auto'}
             selectTextOnFocus={!isPicker}
@@ -251,11 +271,15 @@ const AppTextFieldInner = forwardRef(function AppTextFieldInner(
             onSubmitEditing={onSubmitEditing}
             onFocus={onFocus}
             onBlur={onBlur}
-            style={[base.input, themed.input]}
+            style={[base.input, themed.input, inputStyle]}
             {...inputProps}
           />
 
-          {rightIconName ? (
+          {rightAccessory ? (
+            <View style={base.rightAccessoryWrap} testID={`${testID}.rightAccessory`}>
+              {rightAccessory}
+            </View>
+          ) : rightIconName ? (
             <View style={base.rightIconWrap} testID={`${testID}.rightIcon`}>
               <SvgXml xml={svg[0]} width={20} height={20} />
             </View>

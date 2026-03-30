@@ -17,7 +17,7 @@ export type AppHeaderAction = {
 export type AppHeaderMode = 'title' | 'search';
 
 /** `listing` — кнопка «назад» на сером сквиркле с акцентной стрелкой, заголовок по центру экрана. */
-export type AppHeaderVariant = 'default' | 'listing';
+export type AppHeaderVariant = 'transparent' | 'light' | 'dark';
 
 export type AppHeaderProps = {
   mode?: AppHeaderMode;

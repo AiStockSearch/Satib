@@ -7,19 +7,20 @@ import { APP_HEADER_LISTING_DETAIL_TEST_IDS, APP_HEADER_SEARCH_TEST_IDS } from '
 export default {
   Title: () => (
     <SafeAreaProvider>
-      <AppHeader title='Избранное' />
+      <AppHeader title='Избранное' backgroundColor='transparent' />
     </SafeAreaProvider>
   ),
   WithBack: () => (
     <SafeAreaProvider>
-      <AppHeader title='Детали' canGoBack onPressBack={() => undefined} />
+      <AppHeader title='Детали' backgroundColor='transparent' canGoBack onPressBack={() => undefined} />
     </SafeAreaProvider>
   ),
   /** Назад + центр заголовка + поделиться и избранное (как карточка объекта). */
   DetailShareFavorite: () => (
     <SafeAreaProvider>
       <AppHeader
-        variant='listing'
+        backgroundColor='transparent'
+        variant='transparent'
         title='Объявление'
         testID={APP_HEADER_LISTING_DETAIL_TEST_IDS.root}
         canGoBack
@@ -47,6 +48,8 @@ export default {
     <SafeAreaProvider>
       <AppHeader
         title='Главная'
+        variant='light'
+        goBack={true}
         rightActions={[
           {
             key: 'bell',
@@ -73,7 +76,7 @@ export default {
       <SafeAreaProvider>
         <AppHeader
           mode='search'
-          variant='listing'
+          variant='light'
           title='Поиск'
           testID={APP_HEADER_SEARCH_TEST_IDS.root}
           searchQuery={q}
@@ -100,7 +103,7 @@ export default {
   ListingPromotion: () => (
     <SafeAreaProvider>
       <AppHeader
-        variant='listing'
+        variant='light'
         title='Продвижение'
         canGoBack
         onPressBack={() => undefined}
@@ -110,7 +113,7 @@ export default {
   Listing: () => (
     <SafeAreaProvider>
       <AppHeader
-        variant='listing'
+        variant='light'
         title='Мои объявления'
         canGoBack
         onPressBack={() => undefined}

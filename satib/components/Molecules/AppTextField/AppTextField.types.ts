@@ -1,4 +1,6 @@
 import type { TextInputProps } from 'react-native';
+import type React from 'react';
+import type { StyleProp, TextStyle, ViewStyle } from 'react-native';
 
 export type AppTextFieldStatus = 'default' | 'success' | 'error';
 
@@ -12,8 +14,11 @@ export type AppTextFieldProps = {
   fakePlaceholder?: boolean;
   value: string;
   placeholder?: string;
+  placeholderTextColor?: string;
   onChangeText: (text: string) => void;
   testID?: string;
+  /** Overrides `TextInput` testID (default: `${testID}.input`). */
+  inputTestID?: string;
   editable?: boolean;
   /**
    * Convenience preset for read-only picker fields.
@@ -34,12 +39,26 @@ export type AppTextFieldProps = {
   onSubmitEditing?: TextInputProps['onSubmitEditing'];
   onFocus?: TextInputProps['onFocus'];
   onBlur?: TextInputProps['onBlur'];
+  leftAccessory?: React.ReactNode;
+  rightAccessory?: React.ReactNode;
+  /** Style overrides for the pressable row container. */
+  inputRowStyle?: StyleProp<ViewStyle>;
+  /** Style overrides for the internal TextInput. */
+  inputStyle?: StyleProp<TextStyle>;
   /**
    * Доп. props для TextInput (кроме value/onChangeText/editable/placeholder).
    */
   inputProps?: Omit<
     TextInputProps,
-    'value' | 'onChangeText' | 'editable' | 'placeholder' | 'autoFocus' | 'onSubmitEditing' | 'onFocus' | 'onBlur'
+    | 'value'
+    | 'onChangeText'
+    | 'editable'
+    | 'placeholder'
+    | 'placeholderTextColor'
+    | 'autoFocus'
+    | 'onSubmitEditing'
+    | 'onFocus'
+    | 'onBlur'
   >;
 };
 

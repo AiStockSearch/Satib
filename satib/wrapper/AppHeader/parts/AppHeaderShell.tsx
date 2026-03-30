@@ -7,17 +7,21 @@ import { ms } from '@/utils/scale';
 export type AppHeaderShellProps = {
   children: React.ReactNode;
   paddingTop: number;
-  borderBottomColor: string;
-  backgroundColor?: string;
   testID?: string;
+  borderWidth?: number;
+  borderColor?: string;
+  borderStyle?: 'solid' | 'dashed' | 'dotted';
+  backgroundColor?: string;
 };
 
 export const AppHeaderShell = memo(function AppHeaderShell({
   children,
   paddingTop,
-  borderBottomColor,
-  backgroundColor,
   testID,
+  borderWidth = 0,
+  borderColor = 'transparent',
+  borderStyle = 'solid',
+  backgroundColor = 'transparent',
 }: AppHeaderShellProps) {
   return (
     <Animated.View
@@ -27,8 +31,10 @@ export const AppHeaderShell = memo(function AppHeaderShell({
         styles.root,
         {
           paddingTop,
-          borderBottomColor,
-          ...(backgroundColor != null ? { backgroundColor } : null),
+          borderWidth,
+          borderColor,
+          borderStyle,
+          backgroundColor,
         },
       ]}
       testID={testID}
