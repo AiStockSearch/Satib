@@ -1,5 +1,7 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React from 'react';
+import { t } from '@lingui/macro';
+import { useLingui } from '@lingui/react';
 
 import type { AppStackParamList } from '@/navigation/types';
 import { useNotificationUnreadCountQuery, notificationUnreadCountQueryKey } from '@/api/notification';
@@ -12,6 +14,7 @@ import { useHomeBackendViewModel, useHomeHeaderActions, useHomeNavigationHandler
 type Props = NativeStackScreenProps<AppStackParamList, 'Home'>;
 
 export function HomeScreen({ navigation }: Props) {
+  const { i18n } = useLingui();
   const qc = useQueryClient();
   // запрос на количество непрочитанных уведомлений
   const unreadQuery = useNotificationUnreadCountQuery();
@@ -43,6 +46,12 @@ export function HomeScreen({ navigation }: Props) {
   return (
     <HomeView
       vm={vm}
+      copy={{
+        initialLoadingTitle: i18n._(t`Загрузка...`),
+        initialLoadingSubtitle: i18n._(
+          t`Не надо печалиться, мы уже работаем над этим делом и готовим списки для отображения`
+        ),
+      }}
       isInitialLoading={isInitialLoading}
       isRefreshing={!isInitialLoading && isFetching}
       isAllEmpty={isAllEmpty}

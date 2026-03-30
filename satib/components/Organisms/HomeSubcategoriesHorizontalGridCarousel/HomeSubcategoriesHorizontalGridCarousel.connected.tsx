@@ -3,6 +3,7 @@ import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import { useWindowDimensions } from 'react-native';
 
 import type { HomeCategory } from '@/screens/Home/Home.types';
+import { uiLogInfo } from '@/core/logger/uiLog';
 
 import { chunk, SUBCATEGORIES_ITEMS_PER_PAGE } from './HomeSubcategoriesHorizontalGridCarousel.utils';
 import { HomeSubcategoriesHorizontalGridCarouselView } from './HomeSubcategoriesHorizontalGridCarousel.view';
@@ -29,7 +30,16 @@ export const HomeSubcategoriesHorizontalGridCarousel = memo(function HomeSubcate
   const onMomentumScrollEnd = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const x = e.nativeEvent.contentOffset.x;
     const next = Math.round(x / Math.max(1, pageWidth));
-    setActivePage(Math.max(0, Math.min(next, Math.max(0, pages.length - 1))));
+    const clamped = Math.max(0, Math.min(next, Math.max(0, pages.length - 1)));
+    if (clamped !== activePage) {
+      uiLogInfo('home.subcategories.action', {
+        action: 'scroll_page',
+        fromPage: activePage,
+        toPage: clamped,
+        pagesCount: pages.length,
+      });
+    }
+    setActivePage(clamped);
   };
 
   return (

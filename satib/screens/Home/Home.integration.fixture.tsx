@@ -1,12 +1,21 @@
 import React from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 
 import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
 
 import { HomeView } from './Home.screen';
+import type { HomeViewProps } from './Home.screen';
 import type { HomeViewModel } from './Home.types';
+import { HomeSubcategoriesAnimatedBlockController } from '@/components/Organisms/HomeSubcategoriesAnimatedBlock';
+import type { HomeSubcategoriesAnimatedBlockControllerHandle } from '@/components/Organisms/HomeSubcategoriesAnimatedBlock';
+
+const homeCopyStub: HomeViewProps['copy'] = {
+  initialLoadingTitle: 'Загрузка...',
+  initialLoadingSubtitle: 'Не надо печалиться, мы уже работаем над этим делом и готовим списки для отображения',
+};
 
 const homeHeaderRightActionsStub: AppHeaderAction[] = [
   {
@@ -37,6 +46,13 @@ export const homeIntegrationMinimalVm: HomeViewModel = {
   recommendationsItems: [{ id: 'r1', title: 'Реко 1', subtitle: 'р', priceText: '' }],
 };
 
+const baseStatus: HomeViewProps['status'] = {
+  categories: { isLoading: false, isError: false, isEmpty: false },
+  accordion: { isLoading: false, isError: false, isEmpty: false },
+  featured: { isLoading: false, isError: false, isEmpty: false },
+  recommendations: { isLoading: false, isError: false, isEmpty: false },
+};
+
 function WithProviders({ children }: React.PropsWithChildren) {
   return (
     <SafeAreaProvider>
@@ -45,15 +61,431 @@ function WithProviders({ children }: React.PropsWithChildren) {
   );
 }
 
+function stubNavigate(target: string) {
+  Alert.alert('Home fixture', `Переход: ${target}`);
+}
+
+function StatefulLoadMoreDemo() {
+  const [vm, setVm] = React.useState<HomeViewModel>(homeIntegrationMinimalVm);
+  const [status, setStatus] = React.useState<HomeViewProps['status']>(baseStatus);
+
+  const onLoadMoreRecommendations = React.useCallback(() => {
+    setStatus((s) => ({
+      ...s,
+      recommendations: { ...s.recommendations, isLoading: true },
+    }));
+
+    setTimeout(() => {
+      setVm((prev) => ({
+        ...prev,
+        recommendationsItems: [
+          ...prev.recommendationsItems,
+          { id: `r-${prev.recommendationsItems.length + 1}`, title: 'Новая рекомендация', subtitle: 'добавлено', priceText: '' },
+        ],
+      }));
+      setStatus((s) => ({
+        ...s,
+        recommendations: { ...s.recommendations, isLoading: false },
+      }));
+    }, 800);
+  }, []);
+
+  return (
+    <HomeView
+      vm={vm}
+      copy={homeCopyStub}
+      status={status}
+      canLoadMoreRecommendations
+      onLoadMoreRecommendations={onLoadMoreRecommendations}
+      onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
+      onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
+      onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
+      appHeaderRightActions={homeHeaderRightActionsStub}
+    />
+  );
+}
+
+const mkCategory = (n: number): HomeViewModel['categories'][number] => ({
+  id: `cat-${n}`,
+  label: `Категория ${n}`,
+  offer: { id: `offer-${n}`, title: `Оффер ${n}`, subtitle: 'описание', priceText: '' },
+});
+
+function StatefulSubcategoriesHeightDemo() {
+  const [autoPlay, setAutoPlay] = React.useState(false);
+  const [autoSpeedMs, setAutoSpeedMs] = React.useState(900);
+  const autoIndexRef = React.useRef(0);
+  const ctrlRef = React.useRef<HomeSubcategoriesAnimatedBlockControllerHandle | null>(null);
+
+  const categoriesPool = React.useMemo(() => Array.from({ length: 12 }, (_, i) => mkCategory(i + 1)), []);
+
+  const [vm, setVm] = React.useState<HomeViewModel>(() => ({
+    ...homeIntegrationMinimalVm,
+    categories: categoriesPool.slice(0, 3),
+  }));
+
+  const [categoriesStatus, setCategoriesStatus] = React.useState<HomeViewProps['status']['categories']>({
+    isLoading: false,
+    isError: false,
+    isEmpty: false,
+  });
+  const status: HomeViewProps['status'] = React.useMemo(() => ({ ...baseStatus, categories: categoriesStatus }), [categoriesStatus]);
+
+  const setScenario = React.useCallback(
+    (next: { count: number; loading?: boolean; empty?: boolean; error?: boolean }) => {
+      setAutoPlay(false);
+      const visibleCount = Math.max(0, next.count);
+      setVm((prev) => ({ ...prev, categories: categoriesPool.slice(0, visibleCount) }));
+      setCategoriesStatus({
+        isLoading: Boolean(next.loading),
+        isEmpty: Boolean(next.empty),
+        isError: Boolean(next.error),
+      });
+
+      ctrlRef.current?.setScenario({
+        visibleCount,
+        isLoading: Boolean(next.loading),
+        isEmpty: Boolean(next.empty),
+        isError: Boolean(next.error),
+      });
+    },
+    [categoriesPool]
+  );
+
+  const applyScenarioSilent = React.useCallback(
+    (next: { count: number; loading?: boolean; empty?: boolean; error?: boolean }) => {
+      const visibleCount = Math.max(0, next.count);
+      setVm((prev) => ({ ...prev, categories: categoriesPool.slice(0, visibleCount) }));
+      setCategoriesStatus({
+        isLoading: Boolean(next.loading),
+        isEmpty: Boolean(next.empty),
+        isError: Boolean(next.error),
+      });
+      ctrlRef.current?.setScenario({
+        visibleCount,
+        isLoading: Boolean(next.loading),
+        isEmpty: Boolean(next.empty),
+        isError: Boolean(next.error),
+      });
+    },
+    [categoriesPool]
+  );
+
+  const autoScenarios = React.useMemo(
+    () => [
+      { count: 0, loading: true, empty: false, error: false },  // Loading
+      { count: 2, loading: true, empty: false, error: false },  // Loading + 2
+      { count: 1, loading: false, empty: false, error: false }, // 1
+      { count: 2, loading: false, empty: false, error: false }, // 2
+      { count: 3, loading: false, empty: false, error: false }, // 3
+      { count: 7, loading: false, empty: false, error: false }, // 7
+      { count: 0, loading: false, empty: true, error: false },  // Empty(0)
+      { count: 0, loading: false, empty: false, error: true },  // Error
+    ],
+    []
+  );
+
+  React.useEffect(() => {
+    if (!autoPlay) return;
+
+    // Начинаем прогон с первого сценария сразу.
+    applyScenarioSilent(autoScenarios[autoIndexRef.current % autoScenarios.length] ?? autoScenarios[0]);
+
+    const id = setInterval(() => {
+      autoIndexRef.current = (autoIndexRef.current + 1) % autoScenarios.length;
+      applyScenarioSilent(autoScenarios[autoIndexRef.current] ?? autoScenarios[0]);
+    }, Math.max(250, autoSpeedMs));
+
+    return () => clearInterval(id);
+  }, [autoPlay, autoSpeedMs, autoScenarios, applyScenarioSilent]);
+
+  return (
+    <View style={styles.debugWrap}>
+      <View style={styles.debugButtonsRow}>
+        <Pressable
+          onPress={() => setAutoPlay((v) => !v)}
+          style={[styles.debugButton, autoPlay ? styles.debugButtonActive : undefined]}
+        >
+          <Text style={[styles.debugButtonText, autoPlay ? styles.debugButtonTextActive : undefined]}>
+            {autoPlay ? 'Stop' : 'Auto'}
+          </Text>
+        </Pressable>
+        <Pressable
+          onPress={() => setAutoSpeedMs(600)}
+          style={[styles.debugButton, autoSpeedMs === 600 ? styles.debugButtonActive : undefined]}
+        >
+          <Text style={[styles.debugButtonText, autoSpeedMs === 600 ? styles.debugButtonTextActive : undefined]}>0.6s</Text>
+        </Pressable>
+        <Pressable
+          onPress={() => setAutoSpeedMs(900)}
+          style={[styles.debugButton, autoSpeedMs === 900 ? styles.debugButtonActive : undefined]}
+        >
+          <Text style={[styles.debugButtonText, autoSpeedMs === 900 ? styles.debugButtonTextActive : undefined]}>0.9s</Text>
+        </Pressable>
+        <Pressable
+          onPress={() => setAutoSpeedMs(1200)}
+          style={[styles.debugButton, autoSpeedMs === 1200 ? styles.debugButtonActive : undefined]}
+        >
+          <Text style={[styles.debugButtonText, autoSpeedMs === 1200 ? styles.debugButtonTextActive : undefined]}>1.2s</Text>
+        </Pressable>
+
+        <Pressable
+          onPress={() => setScenario({ count: 0, loading: true, empty: false, error: false })}
+          style={styles.debugButton}
+        >
+          <Text style={styles.debugButtonText}>Loading</Text>
+        </Pressable>
+        <Pressable
+          onPress={() => setScenario({ count: 2, loading: true, empty: false, error: false })}
+          style={styles.debugButton}
+        >
+          <Text style={styles.debugButtonText}>Loading + 2</Text>
+        </Pressable>
+        <Pressable
+          onPress={() => setScenario({ count: 0, loading: false, empty: true, error: false })}
+          style={styles.debugButton}
+        >
+          <Text style={styles.debugButtonText}>Empty(0)</Text>
+        </Pressable>
+        <Pressable
+          onPress={() => setScenario({ count: 0, loading: false, empty: false, error: true })}
+          style={styles.debugButton}
+        >
+          <Text style={styles.debugButtonText}>Error</Text>
+        </Pressable>
+      </View>
+
+      <View style={styles.debugButtonsRow}>
+        <Pressable
+          onPress={() => setScenario({ count: 1, loading: false, empty: false, error: false })}
+          style={styles.debugButton}
+        >
+          <Text style={styles.debugButtonText}>1</Text>
+        </Pressable>
+        <Pressable
+          onPress={() => setScenario({ count: 2, loading: false, empty: false, error: false })}
+          style={styles.debugButton}
+        >
+          <Text style={styles.debugButtonText}>2</Text>
+        </Pressable>
+        <Pressable
+          onPress={() => setScenario({ count: 3, loading: false, empty: false, error: false })}
+          style={styles.debugButton}
+        >
+          <Text style={styles.debugButtonText}>3</Text>
+        </Pressable>
+        <Pressable
+          onPress={() => setScenario({ count: 7, loading: false, empty: false, error: false })}
+          style={styles.debugButton}
+        >
+          <Text style={styles.debugButtonText}>7</Text>
+        </Pressable>
+      </View>
+
+      <Text style={styles.debugHint}>
+        Сценарии: Loading → высота 2 рядов; 1–2 → 1 ряд; 3+ → 2 ряда; Empty/Error → схлопывание в 0.
+      </Text>
+
+      <View style={styles.debugPreviewWrap}>
+        <Text style={styles.debugPreviewTitle}>Preview: Subcategories block only</Text>
+        <HomeSubcategoriesAnimatedBlockController
+          ref={ctrlRef}
+          categories={categoriesPool}
+          loaderColor='#969DA3'
+          onPressCategory={() => undefined}
+          initialVisibleCount={vm.categories.length}
+          initialStatus={categoriesStatus}
+        />
+      </View>
+
+      <HomeView
+        vm={vm}
+        copy={homeCopyStub}
+        status={status}
+        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
+        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
+        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
+        appHeaderRightActions={homeHeaderRightActionsStub}
+      />
+    </View>
+  );
+}
+
 export default {
   MinimalView: () => (
     <WithProviders>
       <HomeView
         vm={homeIntegrationMinimalVm}
-        onPressItem={() => undefined}
-        onPressCategory={() => undefined}
+        copy={homeCopyStub}
+        status={baseStatus}
+        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
+        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
+        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
         appHeaderRightActions={homeHeaderRightActionsStub}
       />
     </WithProviders>
   ),
+  FullscreenInitialLoading: () => (
+    <WithProviders>
+      <HomeView
+        vm={homeIntegrationMinimalVm}
+        copy={homeCopyStub}
+        status={baseStatus}
+        isInitialLoading
+        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
+        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
+        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
+        appHeaderRightActions={homeHeaderRightActionsStub}
+      />
+    </WithProviders>
+  ),
+  FullscreenRefreshingOverlay: () => (
+    <WithProviders>
+      <HomeView
+        vm={homeIntegrationMinimalVm}
+        copy={homeCopyStub}
+        status={baseStatus}
+        isRefreshing
+        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
+        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
+        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
+        appHeaderRightActions={homeHeaderRightActionsStub}
+      />
+    </WithProviders>
+  ),
+  GlobalEmptyState: () => (
+    <WithProviders>
+      <HomeView
+        vm={homeIntegrationMinimalVm}
+        copy={homeCopyStub}
+        status={{
+          categories: { isLoading: false, isError: false, isEmpty: true },
+          accordion: { isLoading: false, isError: false, isEmpty: true },
+          featured: { isLoading: false, isError: false, isEmpty: true },
+          recommendations: { isLoading: false, isError: false, isEmpty: true },
+        }}
+        isAllEmpty
+        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
+        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
+        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
+        appHeaderRightActions={homeHeaderRightActionsStub}
+      />
+    </WithProviders>
+  ),
+  BlockLoadingCategories: () => (
+    <WithProviders>
+      <HomeView
+        vm={homeIntegrationMinimalVm}
+        copy={homeCopyStub}
+        status={{ ...baseStatus, categories: { isLoading: true, isError: false, isEmpty: false } }}
+        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
+        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
+        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
+        appHeaderRightActions={homeHeaderRightActionsStub}
+      />
+    </WithProviders>
+  ),
+  BlockLoadingAccordion: () => (
+    <WithProviders>
+      <HomeView
+        vm={homeIntegrationMinimalVm}
+        copy={homeCopyStub}
+        status={{ ...baseStatus, accordion: { isLoading: true, isError: false, isEmpty: false } }}
+        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
+        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
+        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
+        appHeaderRightActions={homeHeaderRightActionsStub}
+      />
+    </WithProviders>
+  ),
+  BlockLoadingFeatured: () => (
+    <WithProviders>
+      <HomeView
+        vm={homeIntegrationMinimalVm}
+        copy={homeCopyStub}
+        status={{ ...baseStatus, featured: { isLoading: true, isError: false, isEmpty: false } }}
+        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
+        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
+        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
+        appHeaderRightActions={homeHeaderRightActionsStub}
+      />
+    </WithProviders>
+  ),
+  BlockLoadingRecommendationsInitial: () => (
+    <WithProviders>
+      <HomeView
+        vm={{ ...homeIntegrationMinimalVm, recommendationsItems: [] }}
+        copy={homeCopyStub}
+        status={{ ...baseStatus, recommendations: { isLoading: true, isError: false, isEmpty: false } }}
+        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
+        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
+        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
+        appHeaderRightActions={homeHeaderRightActionsStub}
+      />
+    </WithProviders>
+  ),
+  WithLoadMoreAndAddingItems: () => (
+    <WithProviders>
+      <StatefulLoadMoreDemo />
+    </WithProviders>
+  ),
+  SubcategoriesHeightDebug: () => (
+    <WithProviders>
+      <StatefulSubcategoriesHeightDemo />
+    </WithProviders>
+  ),
 };
+
+const styles = StyleSheet.create({
+  debugWrap: {
+    flex: 1,
+  },
+  debugButtonsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    paddingHorizontal: 12,
+    paddingTop: 8,
+  },
+  debugButton: {
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#D8D8D8',
+    backgroundColor: '#F8F8F8',
+  },
+  debugButtonActive: {
+    backgroundColor: '#1E1E1E',
+    borderColor: '#1E1E1E',
+  },
+  debugButtonText: {
+    fontSize: 12,
+    color: '#1E1E1E',
+  },
+  debugButtonTextActive: {
+    color: '#FFFFFF',
+  },
+  debugHint: {
+    paddingHorizontal: 12,
+    paddingTop: 8,
+    paddingBottom: 4,
+    fontSize: 12,
+    color: '#666',
+  },
+  debugPreviewWrap: {
+    marginHorizontal: 12,
+    marginTop: 10,
+    marginBottom: 6,
+    padding: 10,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#E6E6E6',
+    backgroundColor: '#FFFFFF',
+  },
+  debugPreviewTitle: {
+    fontSize: 12,
+    color: '#666',
+    marginBottom: 6,
+  },
+});

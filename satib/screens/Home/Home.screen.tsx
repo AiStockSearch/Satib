@@ -12,7 +12,7 @@ import { HomeInitialLoadingState } from '@/components/Organisms/HomeInitialLoadi
 import { HomeRecommendationsGrid } from '@/components/Organisms/HomeRecommendationsGrid';
 import { HomeRecommendationsLoadMore } from '@/components/Organisms/HomeRecommendationsLoadMore';
 import { HomeRefreshOverlay } from '@/components/Organisms/HomeRefreshOverlay';
-import { HomeSubcategoriesHorizontalGridCarousel } from '@/components/Organisms/HomeSubcategoriesHorizontalGridCarousel';
+import { HomeSubcategoriesAnimatedBlockConnected } from '@/components/Organisms/HomeSubcategoriesAnimatedBlock';
 import { AppHeader } from '@/wrapper/AppHeader';
 import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
 
@@ -21,8 +21,14 @@ import type { HomeCategory, HomeSectionItem, HomeViewModel } from './Home.types'
 const HOME_HEADER_CHROME_BG = '#F2F6F9';
 const HOME_HEADER_CHROME_FG = '#969DA3';
 
+type HomeCopy = {
+  initialLoadingTitle: string;
+  initialLoadingSubtitle: string;
+};
+
 export type HomeViewProps = {
   vm: HomeViewModel;
+  copy: HomeCopy;
   isInitialLoading?: boolean;
   isRefreshing?: boolean;
   isAllEmpty?: boolean;
@@ -47,10 +53,9 @@ type HomeBlock = {
   kind: HomeBlockKind;
 };
 
-
 export const WrapperChildren = ({ children }: { children: React.ReactNode }) => {
   return (
-    <View style={{ flex: 1, position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: '#fff', justifyContent: 'center', alignItems: 'center' }}>
+    <View style={styles.fullscreenOverlay}>
       {children}
     </View>
   );
@@ -61,12 +66,15 @@ export const ConditionalWrapper = ({
   isInitialLoading,
   isRefreshing,
   onRetryAll,
+  copy,
 }: {
   isAllEmpty: boolean;
   isInitialLoading: boolean;
   isRefreshing: boolean;
   onRetryAll?: () => void;
+  copy: HomeCopy;
 }) => {
+
   if (isAllEmpty) {
     return (
       <WrapperChildren>
@@ -77,14 +85,18 @@ export const ConditionalWrapper = ({
   if (isInitialLoading) {
     return (
       <WrapperChildren>
-        <HomeInitialLoadingState color={HOME_HEADER_CHROME_FG} />
+        <HomeInitialLoadingState
+          title={copy.initialLoadingTitle}
+          subtitle={copy.initialLoadingSubtitle}
+          subtitleColor={HOME_HEADER_CHROME_FG}
+        />
       </WrapperChildren>
     )
   }
   if (isRefreshing) {
     return (
       <WrapperChildren>
-        <HomeRefreshOverlay color={HOME_HEADER_CHROME_FG} />
+        <HomeRefreshOverlay />
       </WrapperChildren>
     )
   }
@@ -94,6 +106,7 @@ export const ConditionalWrapper = ({
 
 export function HomeView({
   vm,
+  copy,
   isInitialLoading = false,
   isRefreshing = false,
   isAllEmpty = false,
@@ -128,12 +141,13 @@ export function HomeView({
   const renderItem = React.useCallback(({ item }: { item: HomeBlock }) => {
     switch (item.kind) {
       case 'subcategories':
-        if (status.categories.isLoading) {
-          return <HomeBlockLoadingState testID='home-block-categories-loading' color={HOME_HEADER_CHROME_FG} />;
-        }
-        if (status.categories.isError || status.categories.isEmpty) return null;
         return (
-          <HomeSubcategoriesHorizontalGridCarousel categories={vm.categories} onPressCategory={onPressCategory} />
+          <HomeSubcategoriesAnimatedBlockConnected
+            categories={vm.categories}
+            status={status.categories}
+            onPressCategory={onPressCategory}
+            loaderColor={HOME_HEADER_CHROME_FG}
+          />
         );
 
       case 'accordion':
@@ -141,10 +155,16 @@ export function HomeView({
           return <HomeBlockLoadingState testID='home-block-accordion-loading' color={HOME_HEADER_CHROME_FG} />;
         }
         if (status.accordion.isError || vm.accordionItems.length === 0) return null;
+
+        const accordionItems: HomeAccordionCardItem[] = vm.accordionItems.map((item) => ({
+          ...item,
+          image: Array.isArray(item.image) ? item.image[0] : item.image,
+        }));
+
         return (
           <HomeAccordionBlock
             title={vm.accordionTitle}
-            items={vm.accordionItems}
+            items={accordionItems}
             onPressItem={(card: HomeAccordionCardItem) => onPressItem({ ...card, priceText: '' })}
           />
         );
@@ -177,7 +197,16 @@ export function HomeView({
       default:
         return null;
     }
-  }, [vm.categories, vm.accordionItems, vm.accordionTitle, onPressItem, onPressCategory]);
+  }, [
+    vm.categories,
+    vm.accordionItems,
+    vm.accordionTitle,
+    onPressItem,
+    onPressCategory,
+    status.categories.isError,
+    status.categories.isEmpty,
+    status.categories.isLoading,
+  ]);
 
   return (
     <View style={styles.container} testID='home-screen'>
@@ -196,7 +225,7 @@ export function HomeView({
         searchRightActionTileBackgroundColor={HOME_HEADER_CHROME_BG}
         rightActions={appHeaderRightActions}
       />
-      <View style={{ flex: 1 }}>
+      <View style={styles.content}>
         <SectionList
           testID='home-main-section-list'
           sections={sections}
@@ -224,6 +253,7 @@ export function HomeView({
           isInitialLoading={isInitialLoading}
           isRefreshing={isRefreshing}
           onRetryAll={onRetryAll}
+          copy={copy}
         />
       </View>
     </View>
@@ -235,8 +265,22 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: 'white',
   },
+  content: {
+    flex: 1,
+  },
   listContent: {
     paddingBottom: 28,
+  },
+  fullscreenOverlay: {
+    flex: 1,
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: '#fff',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });
 

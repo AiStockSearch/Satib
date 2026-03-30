@@ -5,7 +5,6 @@ import { Typography } from '@/components/Typography';
 import { useColorScheme } from '@/components/useColorScheme';
 import Colors from '@/constants/Colors';
 import { ms, s, vs } from '@/utils/scale';
-
 import type { IllustratedEmptyStateProps } from './IllustratedEmptyState.types';
 
 /**
@@ -23,9 +22,8 @@ export const IllustratedEmptyState = memo(function IllustratedEmptyState({
   const text = Colors[scheme].text;
   const mutedSubtitle = scheme === 'dark' ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.45)';
   const iconBg = scheme === 'dark' ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.05)';
-
   return (
-    <View style={styles.wrap} accessibilityRole='summary' testID={testID}>
+    <View style={[styles.wrap]} accessibilityRole='summary' testID={testID}>
       {illustration != null ? (
         illustrationBackdrop ? (
           <View style={[styles.illustrationBackdrop, { backgroundColor: iconBg }]}>{illustration}</View>
@@ -47,9 +45,9 @@ export const IllustratedEmptyState = memo(function IllustratedEmptyState({
 const styles = StyleSheet.create({
   wrap: {
     alignItems: 'center',
-    paddingVertical: vs(24),
+    paddingVertical: vs(14),
     paddingHorizontal: s(8),
-    minHeight: vs(160),
+    minHeight: vs(50),
   },
   illustrationBackdrop: {
     width: s(72),

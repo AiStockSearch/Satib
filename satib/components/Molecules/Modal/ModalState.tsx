@@ -5,6 +5,7 @@ import { useTheme } from '@shopify/restyle';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
+import { uiLogInfo } from '@/core/logger/uiLog';
 
 import type { ModalStateProps } from './types';
 
@@ -21,6 +22,7 @@ export function ModalState({
   retryLabel = 'Повторить',
   onRetry,
   testIDPrefix,
+  logContext,
 }: ModalStateProps) {
   const theme = useTheme<AppRestyleTheme>();
   const styles = React.useMemo(
@@ -63,6 +65,26 @@ export function ModalState({
 
   const resolvedTitle = title ?? TITLE_BY_KIND[kind];
 
+  React.useEffect(() => {
+    uiLogInfo('lee.screen.state', {
+      state: kind,
+      screen: logContext?.screen ?? 'modal',
+      reason: logContext?.reason,
+      testIDPrefix,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [kind]);
+
+  const onRetryWithLog = React.useCallback(() => {
+    uiLogInfo('lee.screen.action', {
+      action: 'retry',
+      screen: logContext?.screen ?? 'modal',
+      reason: logContext?.reason,
+      testIDPrefix,
+    });
+    onRetry?.();
+  }, [logContext?.reason, logContext?.screen, onRetry, testIDPrefix]);
+
   return (
     <View style={styles.container}>
       {kind === 'loading' ? <ActivityIndicator testID={testIDPrefix ? `${testIDPrefix}-loading` : undefined} /> : null}
@@ -71,7 +93,7 @@ export function ModalState({
       {kind === 'error' && onRetry ? (
         <Pressable
           style={styles.retryButton}
-          onPress={onRetry}
+          onPress={onRetryWithLog}
           testID={testIDPrefix ? `${testIDPrefix}-retry` : undefined}
         >
           <Typography style={styles.retryText}>{retryLabel}</Typography>

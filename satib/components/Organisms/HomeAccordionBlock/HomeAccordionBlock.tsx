@@ -25,9 +25,24 @@ export const HomeAccordionBlock = memo(function HomeAccordionBlock({
     return null;
   }
 
+  const generateItems = () => {
+    switch (items.length <= 5) {
+      case true:
+        return Array.from({ length: 5 }, (_v, repeatIndex) =>
+          items.map((item) => ({
+            ...item,
+            id: `${item.id}-${repeatIndex + 1}`,
+            image: item.image ? item.image : require('@/assets/images/downloadImage.png'),
+          }))
+        ).flat();
+      default:
+        return items;
+    }
+  };
+
   return (
     <View style={styles.wrap} testID='home-accordion-block'>
-      {showCarousel ? <HomeAccordionParallaxCarousel items={items} onPressItem={onPressItem} /> : null}
+      {showCarousel ? <HomeAccordionParallaxCarousel items={generateItems()} onPressItem={onPressItem} /> : null}
       {children}
     </View>
   );
@@ -36,5 +51,6 @@ export const HomeAccordionBlock = memo(function HomeAccordionBlock({
 const styles = StyleSheet.create({
   wrap: {
     marginTop: vs(30),
+    backgroundColor: 'blue',
   },
 });

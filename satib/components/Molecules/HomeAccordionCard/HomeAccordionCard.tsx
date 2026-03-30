@@ -36,17 +36,26 @@ export const HomeAccordionCard = memo(function HomeAccordionCard({ item, onPress
       accessibilityRole='button'
       testID={`home-accordion-item-${item.id}`}
       onPress={() => onPressItem(item)}
-      style={[styles.cardPressable,{backgroundColor:surfaceColor,borderWidth:1, borderColor: surfaceColor}]}
+      style={[styles.cardPressable, { backgroundColor: surfaceColor, borderWidth: 1, borderColor: surfaceColor }]}
     >
-      <View style={{position:'absolute', top:-10, left:-10, right:-10, bottom:-10}}>
+      <View style={{
+        position: 'absolute', 
+        top: -10, 
+        left: -10, 
+        right: -10, 
+        bottom: -10,
+        backgroundColor: colors.ctaSecondaryBg,
+        borderRadius: 15,
+        borderWidth: 1,
+        borderColor: colors.ctaSecondaryBgPressed,
+      }}>
         {item.image ? (
-          <AppImage source={item.image} containerStyle={styles.cardImage} imageStyle={styles.cardImage} />
+          <AppImage source={item.image} containerStyle={styles.cardImage} imageStyle={[styles.cardImage, { backgroundColor: 'blue' }]} />
         ) : null}
-        </View>
+      </View>
     </Pressable>
   );
 });
-
 const styles = StyleSheet.create({
   cardPressable: {
     flex: 1,

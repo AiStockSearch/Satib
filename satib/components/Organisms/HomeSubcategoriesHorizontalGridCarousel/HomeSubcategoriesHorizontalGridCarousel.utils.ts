@@ -1,10 +1,27 @@
 import type { HomeCategory } from '@/screens/Home/Home.types';
-import { s } from '@/utils/scale';
+import { s, vs } from '@/utils/scale';
 
 export const SUBCATEGORIES_GRID_COLS = 2;
 export const SUBCATEGORIES_GRID_ROWS = 2;
 export const SUBCATEGORIES_ITEMS_PER_PAGE = SUBCATEGORIES_GRID_COLS * SUBCATEGORIES_GRID_ROWS;
 export const SUBCATEGORIES_CARD_HEIGHT = s(96);
+// В `HomeSubcategoriesCarouselPage` у каждой строки есть `marginBottom: s(8)` (в т.ч. у последней).
+export const SUBCATEGORIES_ROW_MARGIN_BOTTOM = s(8);
+
+// Верхний отступ карусели (был marginTop в view, но нужен для коллапса блока в Home.screen).
+export const SUBCATEGORIES_CAROUSEL_TOP_SPACING = vs(10);
+
+// Дополнительный paddingBottom внутри ScrollView.
+// В view задан как "2" без scale, сохраняем численное значение.
+export const SUBCATEGORIES_CAROUSEL_SCROLL_BOTTOM_PADDING = 2;
+
+const SUBCATEGORIES_GRID_DOUBLE_ROWS_HEIGHT =
+  SUBCATEGORIES_GRID_ROWS * SUBCATEGORIES_CARD_HEIGHT + SUBCATEGORIES_GRID_ROWS * SUBCATEGORIES_ROW_MARGIN_BOTTOM;
+const SUBCATEGORIES_GRID_SINGLE_ROW_HEIGHT = SUBCATEGORIES_CARD_HEIGHT + SUBCATEGORIES_ROW_MARGIN_BOTTOM;
+
+// Высоты для 1/2 "роста" (актуально для сценариев до появления пагинации/точек).
+export const SUBCATEGORIES_CAROUSEL_SINGLE_HEIGHT = SUBCATEGORIES_GRID_SINGLE_ROW_HEIGHT + SUBCATEGORIES_CAROUSEL_SCROLL_BOTTOM_PADDING;
+export const SUBCATEGORIES_CAROUSEL_MIN_HEIGHT = SUBCATEGORIES_GRID_DOUBLE_ROWS_HEIGHT + SUBCATEGORIES_CAROUSEL_SCROLL_BOTTOM_PADDING;
 
 export function chunk<T>(arr: T[], size: number): T[][] {
   const pages: T[][] = [];
@@ -12,11 +29,14 @@ export function chunk<T>(arr: T[], size: number): T[][] {
   return pages;
 }
 
-/** Две строки: четные индексы страницы -> первый ряд, нечетные -> второй. */
+/**
+ * Разбивка на 2 строки: заполняем первый ряд до `SUBCATEGORIES_GRID_COLS`,
+ * затем остаток во второй.
+ */
 export function splitPageIntoRows(page: HomeCategory[]): [HomeCategory[], HomeCategory[]] {
-  const even = page.filter((_, index) => index % 2 === 0);
-  const odd = page.filter((_, index) => index % 2 !== 0);
-  return [even, odd];
+  const row0 = page.slice(0, SUBCATEGORIES_GRID_COLS);
+  const row1 = page.slice(SUBCATEGORIES_GRID_COLS, SUBCATEGORIES_GRID_COLS * SUBCATEGORIES_GRID_ROWS);
+  return [row0, row1];
 }
 
 const cardBgPoolRgb = [

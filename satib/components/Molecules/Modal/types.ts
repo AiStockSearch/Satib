@@ -32,6 +32,14 @@ export type ModalStateProps = {
   retryLabel?: string;
   onRetry?: () => void;
   testIDPrefix?: string;
+  /**
+   * Необязательный контекст для dev-only UI логов (см. `core/logger/uiLog`).
+   * Используется для диагностики паттерна loading/error/empty в модалках.
+   */
+  logContext?: {
+    screen?: string;
+    reason?: string;
+  };
 };
 
 export type ModalOptionLeadingType = 'none' | 'icon' | 'avatar' | 'image';

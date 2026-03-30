@@ -1,15 +1,17 @@
 import React from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
-import { vs } from 'react-native-size-matters';
+import { vs } from '@/utils/scale';
+import { useTheme } from '@shopify/restyle';
+import { AppRestyleTheme } from '@/theme';
 
-type HomeRefreshOverlayProps = {
-  color: string;
-};
-
-export function HomeRefreshOverlay({ color }: HomeRefreshOverlayProps) {
+export function HomeRefreshOverlay() {
+  const { colors } = useTheme<AppRestyleTheme>();
   return (
-    <View style={styles.overlay} pointerEvents='none' testID='home-refresh-overlay'>
-      <ActivityIndicator size='small' color={color} />
+    <View style={[styles.overlay,{backgroundColor: colors.backgroundRegular,
+    borderWidth: 1,
+    borderColor: colors.backgroundSubdued
+     }]} pointerEvents='none' testID='home-refresh-overlay'>
+      <ActivityIndicator size='small' color={colors.foregroundRegular} />
     </View>
   );
 }
@@ -18,12 +20,10 @@ const styles = StyleSheet.create({
   overlay: {
     position: 'absolute',
     top: vs(64),
-    right: 16,
     width: vs(28),
     height: vs(28),
     borderRadius: vs(14),
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(255,255,255,0.92)',
   },
 });

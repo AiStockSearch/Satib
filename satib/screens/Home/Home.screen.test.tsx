@@ -97,6 +97,11 @@ const baseStatus: HomeViewProps['status'] = {
   recommendations: { isLoading: false, isError: false, isEmpty: false },
 };
 
+const baseCopy: HomeViewProps['copy'] = {
+  initialLoadingTitle: 'Загрузка...',
+  initialLoadingSubtitle: 'Не надо печалиться, мы уже работаем над этим делом и готовим списки для отображения',
+};
+
 function renderHomeView(
   overrides: Partial<Omit<HomeViewProps, 'vm' | 'onPressItem' | 'onPressCategory' | 'appHeaderRightActions'>> = {},
   onPressItem = jest.fn(),
@@ -106,6 +111,7 @@ function renderHomeView(
     <LinguiProvider>
       <HomeView
         vm={minimalVm}
+        copy={overrides.copy ?? baseCopy}
         isInitialLoading={overrides.isInitialLoading ?? false}
         isRefreshing={overrides.isRefreshing ?? false}
         isAllEmpty={overrides.isAllEmpty ?? false}

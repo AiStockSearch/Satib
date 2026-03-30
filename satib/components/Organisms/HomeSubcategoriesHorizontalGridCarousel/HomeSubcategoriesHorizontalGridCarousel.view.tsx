@@ -48,7 +48,7 @@ export const HomeSubcategoriesHorizontalGridCarouselView = memo(function HomeSub
 
 const styles = StyleSheet.create({
   wrap: {
-    marginTop: vs(10),
+    // marginTop вынесен наружу, чтобы Home мог анимировать схлопывание в 0
   },
   pagesContent: {
     // flexGrow: 1,

@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { IllustratedEmptyState } from '@/components/Organisms/IllustratedEmptyState';
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import { s, vs } from '@/utils/scale';
+import { uiLogInfo } from '@/core/logger/uiLog';
 
 import type { AdvertisementMyAdsListEmptyStateProps } from './AdvertisementMyAdsListEmptyState.types';
 
@@ -12,6 +13,18 @@ export const AdvertisementMyAdsListEmptyState = memo(function AdvertisementMyAds
   errorText,
   onRetry,
 }: AdvertisementMyAdsListEmptyStateProps) {
+  React.useEffect(() => {
+    if (isLoading) {
+      uiLogInfo('lee.screen.state', { state: 'loading', screen: 'my_ads' });
+      return;
+    }
+    if (errorText) {
+      uiLogInfo('lee.screen.state', { state: 'error', screen: 'my_ads', reason: 'load_failed' });
+      return;
+    }
+    uiLogInfo('lee.screen.state', { state: 'empty', screen: 'my_ads' });
+  }, [errorText, isLoading]);
+
   if (isLoading) {
     return (
       <View style={styles.wrap} testID="advertisement-my-ads-loading">
@@ -25,7 +38,14 @@ export const AdvertisementMyAdsListEmptyState = memo(function AdvertisementMyAds
       <View style={styles.wrap} testID="advertisement-my-ads-error">
         <IllustratedEmptyState title="Не удалось загрузить" subtitle={errorText} />
         <View style={styles.ctaRow}>
-          <CtaButton label="Повторить" onPress={onRetry} size="m" />
+          <CtaButton
+            label="Повторить"
+            onPress={() => {
+              uiLogInfo('lee.screen.action', { action: 'retry', screen: 'my_ads' });
+              onRetry();
+            }}
+            size="m"
+          />
         </View>
       </View>
     );

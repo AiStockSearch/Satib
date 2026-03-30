@@ -85,6 +85,7 @@ const styles = StyleSheet.create({
   },
   wrap: {
     marginTop: vs(18),
+    backgroundColor: 'yellow',
   },
   gridContent: {
     paddingBottom: vs(24),
