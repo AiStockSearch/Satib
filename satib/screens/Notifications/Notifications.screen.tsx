@@ -3,13 +3,28 @@ import React, { memo, useCallback, useMemo } from 'react';
 import { SectionList, StyleSheet, View } from 'react-native';
 
 import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
+import { ScreenOverlayState, type ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 import { AppHeader } from '@/wrapper/AppHeader';
-import { ConditionalWrapper, HOME_HEADER_CHROME_BG } from '../Home/Home.screen';
 import { NotificationFeedItem } from './components/NotificationFeedItem/NotificationFeedItem';
 import type { NotificationsItemModel, NotificationsSectionModel, NotificationsViewProps } from './Notifications.types';
+
+function buildNotificationsOverlayMode({
+  isAllEmpty,
+  isInitialLoading,
+  isRefreshing,
+}: {
+  isAllEmpty: boolean;
+  isInitialLoading: boolean;
+  isRefreshing: boolean;
+}): ScreenOverlayMode {
+  if (isRefreshing) return 'refreshing';
+  if (isInitialLoading) return 'initialLoading';
+  if (isAllEmpty) return 'empty';
+  return 'none';
+}
 
 function createNotificationsScreenStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
@@ -51,6 +66,7 @@ export const NotificationsView = memo(function NotificationsView(props: Notifica
     onEndReached,
     isRefreshing,
     onRefresh,
+    isInitialLoading,
     copy,
     emptyTitle = '',
     emptySubtitle = '',
@@ -66,10 +82,14 @@ export const NotificationsView = memo(function NotificationsView(props: Notifica
 
   const allItems = sections.flatMap((section) => section.data);
   const isAllEmpty = allItems?.length === 0;
-  const isInitialLoading = false;
   const unreadCount = allItems.filter((item) => item.unread).length;
   const canReadAll = unreadCount > 0 && Boolean(onReadAll);
   const effectiveReadAllLabel = readAllLabel || copy.readAllLabel;
+  const overlayMode = buildNotificationsOverlayMode({
+    isAllEmpty,
+    isInitialLoading: Boolean(isInitialLoading),
+    isRefreshing: Boolean(isRefreshing),
+  });
 
   return (
     <View style={styles.screen}>
@@ -94,37 +114,36 @@ export const NotificationsView = memo(function NotificationsView(props: Notifica
         }
       />
       <View style={styles.chrome}>
-      <SectionList
-        sections={sections}
-        keyExtractor={(item) => item.id}
-        renderItem={renderItem}
-        renderSectionHeader={({ section }: { section: NotificationsSectionModel }) => (
-          <Typography variant='caption' weight='regular' style={styles.sectionTitle}>
-            {section.title}
-          </Typography>
-        )}
-        showsVerticalScrollIndicator={false}
-        stickySectionHeadersEnabled={false}
-        contentContainerStyle={[styles.content, { paddingBottom: TAB_BAR_HEIGHT + bottomInset + vs(20) }]}
-        ItemSeparatorComponent={() => <View style={styles.itemGap} />}
-        SectionSeparatorComponent={() => <View style={styles.sectionGap} />}
-        onEndReached={onEndReached}
-        onEndReachedThreshold={0.4}
-        refreshing={Boolean(isRefreshing)}
-        onRefresh={onRefresh}
-      />
-      <ConditionalWrapper
-          isAllEmpty={isAllEmpty}
-          isInitialLoading={isInitialLoading}
-          isRefreshing={Boolean(isRefreshing)}
-          onRetryAll={onRefresh}
+        <ScreenOverlayState
+          mode={overlayMode}
+          onRetry={onRefresh}
           copy={{
             emptyTitle,
             emptySubtitle,
             initialLoadingTitle,
             initialLoadingSubtitle,
           }}
-        />
+        >
+          <SectionList
+            sections={sections}
+            keyExtractor={(item) => item.id}
+            renderItem={renderItem}
+            renderSectionHeader={({ section }: { section: NotificationsSectionModel }) => (
+              <Typography variant='caption' weight='regular' style={styles.sectionTitle}>
+                {section.title}
+              </Typography>
+            )}
+            showsVerticalScrollIndicator={false}
+            stickySectionHeadersEnabled={false}
+            contentContainerStyle={[styles.content, { paddingBottom: TAB_BAR_HEIGHT + bottomInset + vs(20) }]}
+            ItemSeparatorComponent={() => <View style={styles.itemGap} />}
+            SectionSeparatorComponent={() => <View style={styles.sectionGap} />}
+            onEndReached={onEndReached}
+            onEndReachedThreshold={0.4}
+            refreshing={Boolean(isRefreshing)}
+            onRefresh={onRefresh}
+          />
+        </ScreenOverlayState>
       </View>
     </View>
   );

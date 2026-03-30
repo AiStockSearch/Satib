@@ -61,6 +61,7 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
   const hasNextPage = feedQuery.hasNextPage;
   const isFetchingNextPage = feedQuery.isFetchingNextPage;
   const isRefreshing = feedQuery.isRefetching;
+  const isInitialLoading = feedQuery.isLoading && !feedQuery.data;
 
   const sections = useNotificationsFeedSections({
     pages: feedQuery.data?.pages,
@@ -118,6 +119,7 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
       bottomInset: insets.bottom,
       onPressNotification,
       onEndReached,
+      isInitialLoading,
       isRefreshing,
       onRefresh,
       copy,
@@ -131,6 +133,7 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
       insets.bottom,
       onPressNotification,
       onEndReached,
+      isInitialLoading,
       isRefreshing,
       onRefresh,
       onReadAll,
