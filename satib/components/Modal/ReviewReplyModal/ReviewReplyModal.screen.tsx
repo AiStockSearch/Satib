@@ -17,11 +17,12 @@ export function ReviewReplyModalScreen({
   inputPlaceholder,
   submitLabel,
   value,
+  submitLoading,
   onClose,
   onChangeValue,
   onSubmit,
 }: ReviewReplyModalScreenProps) {
-  const canSubmit = value.trim().length > 0;
+  const canSubmit = value.trim().length > 0 && !submitLoading;
 
   return (
     <ModalWrapper visible={visible} onClose={onClose} bottomSheet backgroundColor='transparent'>
@@ -46,6 +47,7 @@ export function ReviewReplyModalScreen({
           label={submitLabel}
           onPress={onSubmit}
           disabled={!canSubmit}
+          loading={submitLoading}
           testID='review-reply-submit'
           size='s'
           variant='primarySolid'

@@ -38,6 +38,12 @@ export type ListingMetaModel = {
   views: number;
 };
 
+/** Опции отправки вопроса продавцу (экран Details). */
+export type AskSellerSubmitOptions = {
+  /** После успешной отправки сразу открыть чат (готовые фразы с чипов). */
+  openChatAfterSend?: boolean;
+};
+
 export type ListingDetailsContentProps = {
   statusTags: string[];
   title: string;
@@ -57,7 +63,7 @@ export type ListingDetailsContentProps = {
   onPressSellerReviews: () => void;
   questionTitle: string;
   quickQuestions: string[];
-  onSubmitQuestion: (message: string) => void;
+  onSubmitQuestion: (message: string, options?: AskSellerSubmitOptions) => void | Promise<void>;
   listingMeta: ListingMetaModel;
   onPressReport: () => void;
   similarTitle: string;

@@ -1,5 +1,5 @@
 import React, { memo, useMemo } from 'react';
-import { FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { SymbolView } from 'expo-symbols';
 
@@ -78,6 +78,14 @@ function createChatDialogStyles(colors: AppRestyleTheme['colors'], listFooterHei
       flex: 1,
       color: colors.chatDialogInputPlaceholder,
     },
+    input: {
+      flex: 1,
+      color: colors.chatDialogMessageText,
+      fontSize: s(14),
+      lineHeight: vs(18),
+      paddingVertical: 0,
+      paddingHorizontal: 0,
+    },
     sendBtn: {
       width: s(30),
       height: s(30),
@@ -92,8 +100,11 @@ export const ChatDialogView = memo(function ChatDialogView({
   screenBg,
   title,
   messages,
+  draftMessage,
   onPressBack,
   onPressMenu,
+  onChangeDraftMessage,
+  onPressSend,
 }: ChatDialogViewProps) {
   const theme = useTheme<AppRestyleTheme>();
   const listFooterHeight = TAB_BAR_HEIGHT + vs(16);
@@ -163,10 +174,18 @@ export const ChatDialogView = memo(function ChatDialogView({
           <Pressable style={styles.iconBtn} accessibilityRole='button' testID='chat-attach-file'>
             <SymbolView name='paperclip' size={18} tintColor={toolbarIcon} />
           </Pressable>
-          <Typography variant='body' weight='regular' style={styles.placeholder} numberOfLines={1}>
-            Написать сообщение...
-          </Typography>
-          <Pressable style={styles.sendBtn} accessibilityRole='button' testID='chat-send'>
+          <TextInput
+            testID='chat-input'
+            value={draftMessage}
+            onChangeText={onChangeDraftMessage}
+            placeholder='Написать сообщение...'
+            placeholderTextColor={theme.colors.chatDialogInputPlaceholder}
+            style={styles.input}
+            multiline={false}
+            returnKeyType='send'
+            onSubmitEditing={onPressSend}
+          />
+          <Pressable style={styles.sendBtn} accessibilityRole='button' testID='chat-send' onPress={onPressSend}>
             <SymbolView name='paperplane.fill' size={18} tintColor={sendTint} />
           </Pressable>
         </View>

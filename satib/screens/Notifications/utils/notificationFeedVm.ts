@@ -100,6 +100,9 @@ export function buildNotificationSections(params: {
   const earlierItems: NotificationsItemModel[] = [];
 
   params.items.forEach((dto) => {
+    if (dto.dismissedAt != null) {
+      return;
+    }
     const created = safeDate(dto.createdAt);
     const diffDays = created ? dayDiff(now, created) : 999;
     const ui = dto.ui;

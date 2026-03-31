@@ -65,5 +65,9 @@ function formatPublishedAt(publishedAtIso: string, nowDate: Date = new Date()): 
 }
 
 export function formatListingMeta(input: ListingMetaInput, nowDate?: Date): string {
-  return `№ ${input.listingNumber} • ${formatPublishedAt(input.publishedAt, nowDate)} • ${formatViews(input.views)}`;
+  const num = input.listingNumber.trim();
+  const numPart = num.length > 0 ? `№ ${num}` : '';
+  const timePart = formatPublishedAt(input.publishedAt, nowDate);
+  const viewsPart = formatViews(input.views);
+  return [numPart, timePart, viewsPart].filter((p) => p.length > 0).join(' • ');
 }

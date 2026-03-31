@@ -23,7 +23,11 @@ function buildProps(overrides: Partial<ChatDialogViewProps> = {}): ChatDialogVie
     screenBg: '#DCEAF5',
     title: 'Чат с продавцом',
     messages: mixedMessages,
+    draftMessage: '',
     onPressBack: () => undefined,
+    onPressMenu: () => undefined,
+    onChangeDraftMessage: () => undefined,
+    onPressSend: () => undefined,
     ...overrides,
   };
 }

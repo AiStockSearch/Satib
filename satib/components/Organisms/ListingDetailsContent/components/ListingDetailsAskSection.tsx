@@ -7,14 +7,14 @@ import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 
-import type { ListingMetaModel } from '../ListingDetailsContent.types';
+import type { AskSellerSubmitOptions, ListingMetaModel } from '../ListingDetailsContent.types';
 import { formatListingMeta } from '../utils';
 import { useListingDetailsSharedStyles } from './useListingDetailsSharedStyles';
 
 type Props = {
   questionTitle: string;
   quickQuestions: string[];
-  onSubmitQuestion: (message: string) => void;
+  onSubmitQuestion: (message: string, options?: AskSellerSubmitOptions) => void | Promise<void>;
   listingMeta: ListingMetaModel;
   onPressReport: () => void;
 };
@@ -76,12 +76,25 @@ export const ListingDetailsAskSection = memo(function ListingDetailsAskSection({
   const [questionInputValue, setQuestionInputValue] = useState('');
   const hasMessage = questionInputValue.trim().length > 0;
 
-  const handleSubmitQuestion = useCallback(() => {
+  const handleSubmitQuestion = useCallback(async () => {
     if (!hasMessage) return;
     const payload = questionInputValue.trim();
-    setQuestionInputValue('');
-    onSubmitQuestion(payload);
+    try {
+      await Promise.resolve(onSubmitQuestion(payload));
+      setQuestionInputValue('');
+    } catch {
+      // Ошибку показывает connected-слой; текст остаётся в поле.
+    }
   }, [hasMessage, onSubmitQuestion, questionInputValue]);
+
+  const handleQuickQuestion = useCallback(
+    async (text: string) => {
+      const payload = text.trim();
+      if (!payload) return;
+      setQuestionInputValue(payload);
+    },
+    [onSubmitQuestion]
+  );
 
   return (
     <View style={shared.section}>
@@ -103,8 +116,13 @@ export const ListingDetailsAskSection = memo(function ListingDetailsAskSection({
         </Pressable>
       </View>
       <View style={styles.quickQuestionsRow}>
-        {quickQuestions.map((item) => (
-          <Pressable key={item} style={styles.quickQuestionChip} onPress={() => setQuestionInputValue(item)}>
+        {quickQuestions.map((item, index) => (
+          <Pressable
+            key={`quick-q-${index}-${item}`}
+            style={styles.quickQuestionChip}
+            onPress={() => void handleQuickQuestion(item)}
+            testID={`listing-quick-question-${index}`}
+          >
             <Typography variant='caption' style={styles.quickQuestionText}>{item}</Typography>
           </Pressable>
         ))}

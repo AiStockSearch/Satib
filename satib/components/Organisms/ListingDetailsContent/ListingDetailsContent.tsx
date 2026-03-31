@@ -52,7 +52,6 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
     () =>
       StyleSheet.create({
         container: {
-          backgroundColor: theme.colors.listingDetailsSurface,
           flex: 1,
         },
         sectionListContent: {

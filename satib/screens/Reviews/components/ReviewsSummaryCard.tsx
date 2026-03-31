@@ -9,6 +9,8 @@ import type { ReviewsDistributionItem } from '../Reviews.types';
 type ReviewsSummaryCardProps = {
   averageRatingText: string;
   summarySubtitle: string;
+  /** Подпись под средним баллом: число отзывов (из API или мока). */
+  reviewsCountLabel: string;
   summaryHint: string;
   distribution: ReviewsDistributionItem[];
 };
@@ -16,6 +18,7 @@ type ReviewsSummaryCardProps = {
 export const ReviewsSummaryCard = memo(function ReviewsSummaryCard({
   averageRatingText,
   summarySubtitle,
+  reviewsCountLabel,
   summaryHint,
   distribution,
 }: ReviewsSummaryCardProps) {
@@ -31,7 +34,7 @@ export const ReviewsSummaryCard = memo(function ReviewsSummaryCard({
             {averageRatingText}
           </Typography>
           <Typography variant='caption' weight='regular' style={styles.muted}>
-            75 отзывов
+            {reviewsCountLabel}
           </Typography>
         </View>
 

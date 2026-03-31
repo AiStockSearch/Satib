@@ -8,7 +8,8 @@ import { useLingui } from '@lingui/react';
 import { useTheme } from '@shopify/restyle';
 
 import type { AppRestyleTheme } from '@/theme';
-import type { AppStackParamList } from '@/navigation/types';
+import { APP_ROUTER } from '@/constants/ROUTER';
+import type { AppStackParamList, ChatStackParamList } from '@/navigation/types';
 
 import { ChatsView } from './Chats.screen';
 import type { ChatItemModel, ChatsViewProps } from './Chats.types';
@@ -64,19 +65,20 @@ const chatsMock: ChatItemModel[] = [
 export const ChatsScreen = memo(function ChatsScreen() {
   const { i18n } = useLingui();
   const theme = useTheme<AppRestyleTheme>();
-  const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
+  const navigation = useNavigation<NativeStackNavigationProp<ChatStackParamList>>();
 
   const onPressBack = useCallback(() => {
     if (navigation.canGoBack()) {
       navigation.goBack();
       return;
     }
-    navigation.navigate('Home');
+    const parent = navigation.getParent<NativeStackNavigationProp<AppStackParamList>>();
+    parent?.navigate(APP_ROUTER.Home, { screen: APP_ROUTER.Home });
   }, [navigation]);
 
   const onPressChat = useCallback(
     (item: ChatItemModel) => {
-      return navigation.navigate('ChatDialog', { chatId: item.id, title: item.title });
+      return navigation.navigate(APP_ROUTER.ChatDialog, { chatId: item.id, title: item.title });
     },
     [navigation]
   );

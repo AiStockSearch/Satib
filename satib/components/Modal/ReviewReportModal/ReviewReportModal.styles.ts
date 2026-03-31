@@ -18,6 +18,10 @@ export function createReviewReportModalStyles(colors: AppRestyleTheme['colors'])
     reasonsWrap: {
       gap: vs(2),
     },
+    validationHint: {
+      marginTop: vs(6),
+      color: colors.modalPromoSubline,
+    },
     commentWrap: {
       marginTop: vs(8),
       marginBottom: vs(8),

@@ -72,12 +72,26 @@ export const ListingDetailsSimilarSection = memo(function ListingDetailsSimilarS
           marginTop: vs(10),
           gap: s(8),
         },
-        similarCard: {
-          width: '48.5%',
-          backgroundColor: theme.colors.listingDetailsSurface,
+        emptyState: {
+          marginTop: vs(10),
+          paddingVertical: vs(14),
+          paddingHorizontal: s(12),
           borderRadius: s(12),
           borderWidth: s(1),
           borderColor: theme.colors.listingDetailsBorderFaint,
+          backgroundColor: theme.colors.listingDetailsSurface,
+        },
+        emptyStateText: {
+          color: theme.colors.listingDetailsTextSecondary,
+          fontSize: s(14),
+          lineHeight: vs(18),
+        },
+        similarCard: {
+          width: '48.6%',
+          // backgroundColor: theme.colors.listingDetailsSurface,
+          borderRadius: s(12),
+          // borderWidth: s(1),
+          // borderColor: theme.colors.listingDetailsBorderFaint,
           paddingBottom: vs(8),
           overflow: 'hidden',
         },
@@ -86,13 +100,20 @@ export const ListingDetailsSimilarSection = memo(function ListingDetailsSimilarS
           height: vs(128),
           backgroundColor: theme.colors.listingDetailsSimilarImagePlaceholder,
         },
-        similarPrice: { marginTop: vs(8), marginHorizontal: s(8), fontSize: 16 },
-        similarTitle: { marginTop: vs(4), marginHorizontal: s(8), fontSize: 14 },
+        similarPrice: { marginTop: vs(8), 
+          // marginHorizontal: s(8), 
+          lineHeight: vs(16),
+          fontSize: s(16) },
+        similarTitle: { marginTop: vs(4),
+          lineHeight: vs(14),
+          //  marginHorizontal: s(8),
+            fontSize: 14 },
         similarLocation: {
           marginTop: vs(4),
-          marginHorizontal: s(8),
+          lineHeight: vs(12),
+          // marginHorizontal: s(8),
           color: theme.colors.listingDetailsTextSecondary,
-          fontSize: 12,
+          fontSize: s(12),
         },
       }),
     [theme]
@@ -105,15 +126,18 @@ export const ListingDetailsSimilarSection = memo(function ListingDetailsSimilarS
     similarTitle: styles.similarTitle,
     similarLocation: styles.similarLocation,
   };
+  if(similarItems.length === 0){
+    return null;
+  }
 
   return (
     <View style={shared.section}>
       <Typography variant='title' weight='bold'>{similarTitle}</Typography>
-      <View style={styles.similarGrid}>
-        {similarItems.map((item) => (
-          <SimilarCard key={item.id} item={item} onPress={onPressSimilarItem} sx={cardSx} />
-        ))}
-      </View>
+        <View style={styles.similarGrid}>
+          {similarItems.map((item) => (
+            <SimilarCard key={item.id} item={item} onPress={onPressSimilarItem} sx={cardSx} />
+          ))}
+        </View>
     </View>
   );
 });

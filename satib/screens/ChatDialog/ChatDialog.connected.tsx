@@ -1,22 +1,24 @@
-import React, { memo, useCallback, useMemo } from 'react';
+import React, { memo, useCallback, useMemo, useState } from 'react';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RouteProp } from '@react-navigation/native';
 
 import { useTheme } from '@shopify/restyle';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import type { AppRestyleTheme } from '@/theme';
 import { ActionModal } from '@/components/Modal/ActionModal';
 import { SearchableListModal } from '@/components/Modal/SearchableListModal';
 import { StatusModal } from '@/components/Modal/StatusModal';
-import type { AppStackParamList } from '@/navigation/types';
+import type { ChatStackParamList } from '@/navigation/types';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
+import { chatsApi, type MessageDto } from '@/api/chats';
 
 import { ChatDialogView } from './ChatDialog.screen';
 import type { ChatDialogMessageModel, ChatDialogViewProps } from './ChatDialog.types';
 
-type AppNavigation = NativeStackNavigationProp<AppStackParamList>;
-type ChatDialogRoute = RouteProp<AppStackParamList, 'ChatDialog'>;
+type ChatDialogNavigation = NativeStackNavigationProp<ChatStackParamList, 'ChatDialog'>;
+type ChatDialogRoute = RouteProp<ChatStackParamList, 'ChatDialog'>;
 
 const messagesMock: ChatDialogMessageModel[] = [
   {
@@ -39,14 +41,51 @@ const messagesMock: ChatDialogMessageModel[] = [
   },
 ];
 
+function formatTimeHHmm(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  return `${hh}:${mm}`;
+}
+
+function mapMessageToVm(dto: MessageDto): ChatDialogMessageModel {
+  return {
+    id: dto.id,
+    text: dto.content ?? '',
+    timeText: formatTimeHHmm(dto.createdAt),
+    // В моках пока нет текущего userId: используем senderId сравнение позже, сейчас эвристика.
+    isMine: false,
+  };
+}
+
 export const ChatDialogScreen = memo(function ChatDialogScreen() {
-  const navigation = useNavigation<AppNavigation>();
+  const navigation = useNavigation<ChatDialogNavigation>();
   const route = useRoute<ChatDialogRoute>();
   const theme = useTheme<AppRestyleTheme>();
+  const qc = useQueryClient();
   const { visible: menuVisible, show: showMenu, hide: hideMenu } = useModalVisible();
   const { visible: blockConfirmVisible, show: showBlockConfirm, hide: hideBlockConfirm } = useModalVisible();
   const { visible: blockedVisible, show: showBlockedSuccess, hide: hideBlockedSuccess } = useModalVisible();
   const { visible: deleteChatVisible, show: showDeleteChat, hide: hideDeleteChat } = useModalVisible();
+  const [draftMessage, setDraftMessage] = useState('');
+
+  const chatId = route.params?.chatId ?? '';
+
+  const messagesQuery = useQuery({
+    queryKey: ['chats', 'messages', chatId],
+    enabled: chatId.length > 0,
+    queryFn: () => chatsApi.getMessages(chatId),
+    retry: 1,
+    staleTime: 10_000,
+  });
+
+  const sendMutation = useMutation({
+    mutationFn: (content: string) => chatsApi.sendMessage(chatId, content),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ['chats', 'messages', chatId] });
+    },
+  });
 
   const onPressBack = useCallback(() => {
     if (navigation.canGoBack()) {
@@ -76,11 +115,19 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
     () => ({
       screenBg: theme.colors.chatDialogScreenCanvas,
       title: route.params?.title ?? 'Чат',
-      messages: messagesMock,
+      messages: (messagesQuery.data ?? []).map(mapMessageToVm).length ? (messagesQuery.data ?? []).map(mapMessageToVm) : messagesMock,
+      draftMessage,
       onPressBack,
       onPressMenu,
+      onChangeDraftMessage: setDraftMessage,
+      onPressSend: () => {
+        const text = draftMessage.trim();
+        if (!text || !chatId) return;
+        setDraftMessage('');
+        sendMutation.mutate(text);
+      },
     }),
-    [onPressBack, onPressMenu, route.params?.title, theme.colors.chatDialogScreenCanvas]
+    [chatId, draftMessage, messagesQuery.data, onPressBack, onPressMenu, route.params?.title, sendMutation, theme.colors.chatDialogScreenCanvas]
   );
 
   return (

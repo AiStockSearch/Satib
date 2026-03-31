@@ -9,6 +9,8 @@ import type { AppRestyleTheme } from '@/theme';
 
 export type HomeAccordionCardItem = {
   id: string;
+  /** См. `HomeSectionItem.listRowKey` — уникальный ключ при дублях `id` в карусели. */
+  listRowKey?: string;
   title: string;
   subtitle: string;
   image?: ImageSourcePropType;
@@ -34,7 +36,7 @@ export const HomeAccordionCard = memo(function HomeAccordionCard({ item, onPress
   return (
     <Pressable
       accessibilityRole='button'
-      testID={`home-accordion-item-${item.id}`}
+      testID={`home-accordion-item-${item.listRowKey ?? item.id}`}
       onPress={() => onPressItem(item)}
       style={[styles.cardPressable, { backgroundColor: surfaceColor, borderWidth: 1, borderColor: surfaceColor }]}
     >

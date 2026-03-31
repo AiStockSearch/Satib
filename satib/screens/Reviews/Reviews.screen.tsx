@@ -3,7 +3,9 @@ import { FlatList, StyleSheet, View } from 'react-native';
 
 import { AppHeader } from '@/wrapper/AppHeader';
 import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
+import { CtaButton } from '@/components/Molecules/CtaButton';
 import { ReviewActionsModal } from '@/components/Modal/ReviewActionsModal';
+import { CreateReviewModal } from '@/components/Modal/CreateReviewModal';
 import { ReviewReplyModal } from '@/components/Modal/ReviewReplyModal';
 import { ReviewReportModal } from '@/components/Modal/ReviewReportModal';
 import { s, vs } from '@/utils/scale';
@@ -17,6 +19,7 @@ export const ReviewsView = memo(function ReviewsView({
   title,
   averageRatingText,
   summarySubtitle,
+  summaryReviewsCountLabel,
   summaryHint,
   distribution,
   reviews,
@@ -35,11 +38,25 @@ export const ReviewsView = memo(function ReviewsView({
   onChangeReviewReportComment,
   onSubmitReviewReport,
   onCancelReviewReport,
+  reviewReportSubmitting = false,
   reviewReplyModalVisible,
   reviewReplyText,
+  reviewReplySubmitting = false,
   onCloseReviewReplyModal,
   onChangeReviewReplyText,
   onSubmitReviewReply,
+  showCreateReviewCta = false,
+  createReviewCtaLabel = '',
+  onPressCreateReview,
+  createReviewModalVisible = false,
+  createReviewSubtitle,
+  createReviewRating = 5,
+  createReviewComment = '',
+  createReviewSubmitting = false,
+  onCloseCreateReviewModal,
+  onChangeCreateReviewRating,
+  onChangeCreateReviewComment,
+  onSubmitCreateReview,
 }: ReviewsViewProps) {
   const renderItem = useCallback(
     ({ item }: { item: ReviewItemModel }) => (
@@ -65,9 +82,23 @@ export const ReviewsView = memo(function ReviewsView({
         contentContainerStyle={styles.content}
         ListHeaderComponent={
           <View style={styles.headerSummary}>
+            {showCreateReviewCta && onPressCreateReview ? (
+              <>
+                <CtaButton
+                  label={createReviewCtaLabel}
+                  onPress={onPressCreateReview}
+                  variant='successSolid'
+                  size='m'
+                  fullWidth
+                  testID='reviews-create-open'
+                />
+                <View style={styles.ctaGap} />
+              </>
+            ) : null}
             <ReviewsSummaryCard
               averageRatingText={averageRatingText}
               summarySubtitle={summarySubtitle}
+              reviewsCountLabel={summaryReviewsCountLabel}
               summaryHint={summaryHint}
               distribution={distribution}
             />
@@ -99,14 +130,29 @@ export const ReviewsView = memo(function ReviewsView({
         onChangeComment={onChangeReviewReportComment}
         onSubmit={onSubmitReviewReport}
         onCancel={onCancelReviewReport}
+        submitLoading={reviewReportSubmitting}
       />
       <ReviewReplyModal
         visible={reviewReplyModalVisible}
         value={reviewReplyText}
+        submitLoading={reviewReplySubmitting}
         onClose={onCloseReviewReplyModal}
         onChangeValue={onChangeReviewReplyText}
         onSubmit={onSubmitReviewReply}
       />
+      {onCloseCreateReviewModal && onChangeCreateReviewRating && onChangeCreateReviewComment && onSubmitCreateReview ? (
+        <CreateReviewModal
+          visible={createReviewModalVisible}
+          subtitle={createReviewSubtitle}
+          rating={createReviewRating}
+          comment={createReviewComment}
+          submitLoading={createReviewSubmitting}
+          onClose={onCloseCreateReviewModal}
+          onChangeRating={onChangeCreateReviewRating}
+          onChangeComment={onChangeCreateReviewComment}
+          onSubmit={onSubmitCreateReview}
+        />
+      ) : null}
     </View>
   );
 });
@@ -121,6 +167,9 @@ const styles = StyleSheet.create({
   },
   headerSummary: {
     marginBottom: vs(2),
+  },
+  ctaGap: {
+    height: vs(10),
   },
   sectionGap: {
     height: vs(8),

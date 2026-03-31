@@ -1,10 +1,13 @@
 import type {
+  AskSellerSubmitOptions,
   ListingCharacteristicModel,
   ListingImageModel,
   ListingMetaModel,
   ListingSellerModel,
   SimilarListingModel,
 } from '@/components/Organisms/ListingDetailsContent';
+
+export type { AskSellerSubmitOptions };
 
 export type DetailsViewModel = {
   id: string;
@@ -42,6 +45,6 @@ export type DetailsViewProps = {
   onPressAllCharacteristics: () => void;
   onPressReport: () => void;
   onPressSimilarItem: (id: string) => void;
-  onSubmitQuestion: (message: string) => void;
+  onSubmitQuestion: (message: string, options?: AskSellerSubmitOptions) => void | Promise<void>;
   onActiveImageChange: (index: number) => void;
 };

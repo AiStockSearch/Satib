@@ -1,6 +1,7 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
 import { render } from '@testing-library/react-native';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import { ChatDialogScreen } from './ChatDialog.connected';
 
@@ -42,6 +43,13 @@ jest.mock('@/components/useColorScheme', () => ({
 }));
 
 describe('ChatDialog.connected', () => {
+  const wrapper = ({ children }: { children: React.ReactNode }) => {
+    const qc = new QueryClient({
+      defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+    });
+    return <QueryClientProvider client={qc}>{children}</QueryClientProvider>;
+  };
+
   beforeEach(() => {
     jest.clearAllMocks();
     capturedProps = undefined;
@@ -51,7 +59,7 @@ describe('ChatDialog.connected', () => {
   it('uses title from route params and passes mock messages', () => {
     mockCanGoBack.mockReturnValue(true);
 
-    render(<ChatDialogScreen />);
+    render(<ChatDialogScreen />, { wrapper });
 
     expect(capturedProps.title).toBe('Диалог из маршрута');
     expect(capturedProps.messages).toHaveLength(3);
@@ -61,7 +69,7 @@ describe('ChatDialog.connected', () => {
     mockCanGoBack.mockReturnValue(true);
     mockRoute.params = {};
 
-    render(<ChatDialogScreen />);
+    render(<ChatDialogScreen />, { wrapper });
 
     expect(capturedProps.title).toBe('Чат');
   });
@@ -70,7 +78,7 @@ describe('ChatDialog.connected', () => {
     mockCanGoBack.mockReturnValue(true);
     mockRoute.params = { title: 'T' };
 
-    render(<ChatDialogScreen />);
+    render(<ChatDialogScreen />, { wrapper });
 
     capturedProps.onPressBack();
     expect(mockGoBack).toHaveBeenCalledTimes(1);
@@ -80,7 +88,7 @@ describe('ChatDialog.connected', () => {
     mockCanGoBack.mockReturnValue(false);
     mockRoute.params = { title: 'T' };
 
-    render(<ChatDialogScreen />);
+    render(<ChatDialogScreen />, { wrapper });
 
     capturedProps.onPressBack();
     expect(mockNavigate).toHaveBeenCalledWith('Chats');

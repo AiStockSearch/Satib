@@ -9,6 +9,7 @@ export { AdvertisementStatusesModal } from './AdvertisementStatusesModal';
 export { ReviewActionsModal } from './ReviewActionsModal';
 export { ReviewReportModal } from './ReviewReportModal';
 export { ReviewReplyModal } from './ReviewReplyModal';
+export { CreateReviewModal } from './CreateReviewModal';
 export { ChatContextActionsModal } from './ChatContextActionsModal';
 export { ChatCategoriesModal } from './ChatCategoriesModal';
 export type {
@@ -35,5 +36,6 @@ export type { AdvertisementStatusesModalProps, AdvertisementStatusStatItem } fro
 export type { ReviewActionsModalProps, ReviewActionItem } from './ReviewActionsModal';
 export type { ReviewReportModalProps, ReviewReportModalScreenProps, ReviewReportReasonItem, ReviewReportPayload } from './ReviewReportModal';
 export type { ReviewReplyModalProps, ReviewReplyModalScreenProps } from './ReviewReplyModal';
+export type { CreateReviewModalProps, CreateReviewModalScreenProps } from './CreateReviewModal';
 export type { ChatContextActionItem, ChatContextActionsModalProps, ChatContextActionsModalScreenProps } from './ChatContextActionsModal';
 export type { ChatCategoriesModalProps, ChatCategoriesModalScreenProps, ChatCategoryItem } from './ChatCategoriesModal';

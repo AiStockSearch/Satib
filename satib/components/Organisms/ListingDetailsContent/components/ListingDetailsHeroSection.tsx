@@ -2,7 +2,8 @@ import React, { memo, useMemo } from 'react';
 import { FlatList, StyleSheet, View, type ImageStyle, type ViewStyle } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { AppImage } from '@/components/Molecules/AppImage';
-
+import { Typography } from '@/components/Typography';
+import { HOME_HEADER_CHROME_BG } from '@/screens/Home/Home.screen';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 
@@ -83,6 +84,17 @@ export const ListingDetailsHeroSection = memo(function ListingDetailsHeroSection
           borderWidth: 1,
           borderColor: theme.colors.listingDetailsHeroImageBorder,
         },
+        heroEmpty: {
+          height: vs(128),
+          alignItems: 'center',
+          justifyContent: 'center',
+        },
+        heroEmptyText: {
+          fontSize: s(14),
+          lineHeight: vs(18),
+          color: theme.colors.listingDetailsTextSecondary,
+          textAlign: 'center',
+        },
         heroImageFill: {
           width: '100%',
           height: '100%',
@@ -106,6 +118,16 @@ export const ListingDetailsHeroSection = memo(function ListingDetailsHeroSection
       }),
     [theme]
   );
+
+  if (images.length === 0) {
+    return (
+      <View style={styles.heroEmpty}>
+        <Typography weight='medium' style={styles.heroEmptyText}>
+          Медиафайлы отсутствуют
+        </Typography>
+      </View>
+    );
+  }
 
   return (
     <>

@@ -34,6 +34,7 @@ function buildProps(overrides: Partial<ReviewsViewProps> = {}): ReviewsViewProps
     title: 'Мои отзывы',
     averageRatingText: '4.9',
     summarySubtitle: 'У вас много хороших отзывов',
+    summaryReviewsCountLabel: '1 отзыв',
     summaryHint: 'Хотите улучшить свой рейтинг?',
     distribution,
     reviews,

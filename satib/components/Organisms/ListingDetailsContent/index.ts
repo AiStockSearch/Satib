@@ -1,5 +1,6 @@
 export { ListingDetailsContent } from './ListingDetailsContent';
 export type {
+  AskSellerSubmitOptions,
   ListingDetailsContentProps,
   ListingCharacteristicModel,
   ListingImageModel,

@@ -2,6 +2,8 @@ import type { ImageSourcePropType } from 'react-native';
 
 export type HomeSectionItem = {
   id: string;
+  /** Уникальный ключ строки списка при дублях `id` (пагинация, статические моки). Навигация использует `id`. */
+  listRowKey?: string;
   title: string;
   priceText: string;
   currencyCode?: string;
@@ -9,6 +11,10 @@ export type HomeSectionItem = {
   badge?: string;
   image?: ImageSourcePropType | ImageSourcePropType[];
 };
+
+export function homeSectionRowKey(item: HomeSectionItem): string {
+  return item.listRowKey ?? item.id;
+}
 
 export type HomeCategory = {
   id: string;

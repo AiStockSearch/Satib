@@ -1,0 +1,127 @@
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useCallback } from 'react';
+import { Alert, Linking } from 'react-native';
+
+import { APP_ROUTER } from '@/constants/ROUTER';
+import type { AppStackParamList } from '@/navigation/types';
+import { navigateToNestedChatDialog } from '@/navigation/navigateToNestedChatDialog';
+import { chatsApi } from '@/api/chats';
+
+import type { DetailsViewModel } from '../Details.types';
+
+type ShareListing = (args: { title: string; url: string }) => void | Promise<void>;
+
+type Params = {
+  navigation: NativeStackNavigationProp<AppStackParamList, 'Details'>;
+  itemId: string;
+  vm: DetailsViewModel;
+  sellerPhone: string | undefined;
+  shareListing: ShareListing;
+  onPressReport: () => void;
+  toggleAllCharacteristics: () => void;
+};
+
+export function useDetailsListingHandlers({
+  navigation,
+  itemId,
+  vm,
+  sellerPhone,
+  shareListing,
+  onPressReport,
+  toggleAllCharacteristics,
+}: Params) {
+
+  const onPressBack = useCallback(() => {
+    if (navigation.canGoBack()) {
+      navigation.goBack();
+      return;
+    }
+    navigation.navigate(APP_ROUTER.Home, { screen: APP_ROUTER.Home });
+  }, [navigation]);
+
+  const onPressShare = useCallback(() => {
+    void shareListing({
+      title: vm.title,
+      url: `https://satib.uz/listing/${vm.id}`,
+    });
+  }, [shareListing, vm.id, vm.title]);
+
+  const onPressCall = useCallback(() => {
+    const phone = (sellerPhone ?? '').trim();
+    if (!phone) {
+      Alert.alert('Телефон недоступен', 'В ответе бэкенда нет номера телефона продавца.');
+      return;
+    }
+    void Linking.openURL(`tel:${phone}`);
+  }, [sellerPhone]);
+
+  const onPressChat = useCallback(() => {
+    void chatsApi
+      .createChat(itemId)
+      .then((resp) => {
+        const chatId = String(resp.chatId ?? resp.id ?? '').trim();
+        if (!chatId) {
+          Alert.alert('Ошибка', 'Не удалось открыть чат. Попробуйте ещё раз.');
+          return;
+        }
+        navigateToNestedChatDialog(navigation, { chatId, title: vm.seller.name });
+      })
+      .catch(() => {
+        Alert.alert('Ошибка', 'Не удалось открыть чат. Попробуйте ещё раз.');
+      });
+  }, [itemId, navigation, vm.seller.name]);
+
+  const onPressOpenMap = useCallback(() => {
+    const initialAddress = [vm.locationTitle, vm.locationSubtitle].filter(Boolean).join(', ');
+    navigation.navigate(APP_ROUTER.Home, {
+      screen: APP_ROUTER.CategoryFiltersMapPicker,
+      params: {
+        source: 'yandex',
+        initialLat: vm.latitude,
+        initialLng: vm.longitude,
+        initialAddress: initialAddress.length > 0 ? initialAddress : undefined,
+        browseOnly: true,
+        browseReturnItemId: vm.id,
+        browseReturnTitle: vm.title,
+        hideCoordinateFields: true,
+      },
+    });
+  }, [navigation, vm.id, vm.latitude, vm.longitude, vm.locationSubtitle, vm.locationTitle, vm.title]);
+
+  const onPressSeller = useCallback(() => {
+    Alert.alert('Профиль продавца', 'Переход на страницу продавца будет подключен отдельным экраном.');
+  }, []);
+
+  const onPressSellerReviews = useCallback(() => {
+    navigation.navigate(APP_ROUTER.Profile, {
+      screen: APP_ROUTER.Reviews,
+      params: {
+        mode: 'seller',
+        sellerId: vm.seller.id,
+        sellerName: vm.seller.name,
+        adId: itemId,
+        adTitle: vm.title,
+      },
+    } as never);
+  }, [itemId, navigation, vm.seller.id, vm.seller.name, vm.title]);
+
+  const onPressSimilarItem = useCallback(
+    (id: string) => {
+      navigation.push(APP_ROUTER.Details, { itemId: id });
+    },
+    [navigation]
+  );
+
+  return {
+    onPressBack,
+    onPressShare,
+    onPressCall,
+    onPressChat,
+    onPressOpenMap,
+    onPressSeller,
+    onPressSellerReviews,
+    onPressAllCharacteristics: toggleAllCharacteristics,
+    onPressReport,
+    onPressSimilarItem,
+  };
+}

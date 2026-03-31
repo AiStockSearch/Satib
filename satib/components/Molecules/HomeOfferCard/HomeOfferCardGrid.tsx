@@ -51,6 +51,7 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
         <View style={[styles.imageFrame, frameStyle]}>
           <AppImage
             source={imageSource}
+            fallbackSource={fallbackImage}
             containerStyle={{ flex: 1,backgroundColor: colors.homeOfferGridImagePlaceholderBg }}
             imageStyle={{ flex: 1 }}
             contentFit='cover'

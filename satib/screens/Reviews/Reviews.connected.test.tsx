@@ -1,7 +1,9 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
 import { render } from '@testing-library/react-native';
+import { QueryClientProvider } from '@tanstack/react-query';
 
+import { createAppQueryClient } from '@/api/reactQuery/queryClient';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 
 import { ReviewsScreen } from './Reviews.connected';
@@ -34,6 +36,21 @@ jest.mock('@/components/useColorScheme', () => ({
   useColorScheme: () => 'light',
 }));
 
+jest.mock('@/api/users', () => ({
+  useUserMeQuery: () => ({ data: undefined, isSuccess: false }),
+}));
+
+function renderReviews() {
+  const queryClient = createAppQueryClient();
+  return render(
+    <QueryClientProvider client={queryClient}>
+      <LinguiProvider>
+        <ReviewsScreen />
+      </LinguiProvider>
+    </QueryClientProvider>
+  );
+}
+
 describe('Reviews.connected', () => {
   beforeEach(() => {
     jest.clearAllMocks();
@@ -43,11 +60,7 @@ describe('Reviews.connected', () => {
   it('passes view data', () => {
     mockCanGoBack.mockReturnValue(true);
 
-    render(
-      <LinguiProvider>
-        <ReviewsScreen />
-      </LinguiProvider>
-    );
+    renderReviews();
 
     expect(capturedProps.title).toBe('Мои отзывы');
     expect(capturedProps.averageRatingText).toBe('4.9');
@@ -57,11 +70,7 @@ describe('Reviews.connected', () => {
   it('goBack when canGoBack=true', () => {
     mockCanGoBack.mockReturnValue(true);
 
-    render(
-      <LinguiProvider>
-        <ReviewsScreen />
-      </LinguiProvider>
-    );
+    renderReviews();
 
     capturedProps.onPressBack();
     expect(mockGoBack).toHaveBeenCalledTimes(1);
@@ -70,11 +79,7 @@ describe('Reviews.connected', () => {
   it('navigates Profile when back unavailable', () => {
     mockCanGoBack.mockReturnValue(false);
 
-    render(
-      <LinguiProvider>
-        <ReviewsScreen />
-      </LinguiProvider>
-    );
+    renderReviews();
 
     capturedProps.onPressBack();
     expect(mockNavigate).toHaveBeenCalledWith('Profile');

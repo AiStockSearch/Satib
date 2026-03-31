@@ -6,6 +6,7 @@ import { ListingDetailsContent } from '@/components/Organisms/ListingDetailsCont
 import { LegalFooter } from '@/components/Organisms/LegalFooter';
 import type { AppRestyleTheme } from '@/theme';
 import { AppHeader } from '@/wrapper/AppHeader';
+import { HOME_HEADER_CHROME_BG } from '@/screens/Home/Home.screen';
 
 import type { DetailsViewProps } from './Details.types';
 
@@ -34,7 +35,7 @@ export const DetailsView = memo(function DetailsView({
   const screenStyles = useMemo(
     () =>
       StyleSheet.create({
-        screen: { flex: 1, backgroundColor: theme.colors.listingDetailsScreenCanvas },
+        screen: { flex: 1,backgroundColor:HOME_HEADER_CHROME_BG},
       }),
     [theme]
   );
@@ -42,8 +43,8 @@ export const DetailsView = memo(function DetailsView({
   return (
     <View style={screenStyles.screen}>
       <AppHeader
-        variant='listing'
-        title={``}
+        variant='light'
+        title={''}
         canGoBack
         onPressBack={onPressBack}
         backgroundColor={theme.colors.listingDetailsSurface}
@@ -94,7 +95,6 @@ export const DetailsView = memo(function DetailsView({
         activeImageIndex={activeImageIndex}
         footerComponent={<LegalFooter />}
       />
-      {/* success modal for ask flow is owned by connected layer */}
     </View>
   );
 });

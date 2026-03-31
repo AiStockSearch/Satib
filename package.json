@@ -1,0 +1,9 @@
+{
+  "name": "eeecscsss",
+  "private": true,
+  "scripts": {
+    "openapi:mock-rebuild-all": "pnpm --dir satib openapi:mock-rebuild-all",
+    "mock:openapi-docker": "pnpm --dir satib mock:openapi-docker",
+    "mock:openapi-docker:detach": "pnpm --dir satib mock:openapi-docker:detach"
+  }
+}

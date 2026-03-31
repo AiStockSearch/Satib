@@ -19,10 +19,12 @@ export function ReviewReportModalScreen({
   showCloseButton = true,
   title,
   reasonsTitle,
+  reasonsEmptyHint,
   commentLabel,
   commentPlaceholder,
   submitLabel,
   cancelLabel,
+  submitLoading = false,
   selectedReasonIds,
   comment,
   reasons,
@@ -34,7 +36,12 @@ export function ReviewReportModalScreen({
 }: ReviewReportModalScreenProps) {
   const theme = useTheme<AppRestyleTheme>();
   const styles = React.useMemo(() => createReviewReportModalStyles(theme.colors), [theme.colors]);
-  const canSubmit = selectedReasonIds.length > 0;
+  const canSubmit = selectedReasonIds.length > 0 && !submitLoading;
+
+  const handleSubmit = React.useCallback(() => {
+    if (!canSubmit) return;
+    onSubmit({ reasons: [...selectedReasonIds], comment });
+  }, [canSubmit, comment, onSubmit, selectedReasonIds]);
 
   return (
     <ModalWrapper visible={visible} bottomSheet onClose={onClose} backgroundColor='transparent'>
@@ -47,7 +54,7 @@ export function ReviewReportModalScreen({
           testIDPrefix='review-report'
         />
 
-        <Typography  weight='medium' style={styles.sectionTitle}>
+        <Typography weight='medium' style={styles.sectionTitle}>
           {reasonsTitle}
         </Typography>
         <View style={styles.reasonsWrap}>
@@ -61,11 +68,13 @@ export function ReviewReportModalScreen({
             />
           ))}
         </View>
+        {selectedReasonIds.length === 0 && reasonsEmptyHint ? (
+          <Typography variant='caption' style={styles.validationHint}>
+            {reasonsEmptyHint}
+          </Typography>
+        ) : null}
 
         <View style={styles.commentWrap}>
-          <Typography weight='medium' style={styles.sectionTitle}>
-            {commentLabel}
-          </Typography>
           <ModalTextField
             label={commentLabel}
             value={comment}
@@ -80,8 +89,9 @@ export function ReviewReportModalScreen({
 
         <CtaButton
           label={submitLabel}
-          onPress={onSubmit}
+          onPress={handleSubmit}
           disabled={!canSubmit}
+          loading={submitLoading}
           testID='review-report-submit'
           size='s'
           variant='primarySolid'

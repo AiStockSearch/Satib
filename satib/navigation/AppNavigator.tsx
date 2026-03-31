@@ -10,7 +10,7 @@ import { HomeScreen } from '@/screens/Home/Home.connected';
 import { CategoryFiltersScreen } from '@/screens/CategoryFilters';
 import { CategoryFiltersMapPickerScreen } from '@/screens/CategoryFiltersMapPicker';
 import { RealEstateCategoryScreen } from '@/screens/RealEstateCategory';
-import type { AppStackParamList } from './types';
+import type { AppStackParamList, ChatStackParamList } from './types';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { ProfileScreen } from '@/screens/ProfileScreen';
 import { ContactsScreen } from '@/screens/Contacts/Contacts.connected';
@@ -58,7 +58,7 @@ const SettingsStack = () => {
   );
 };
 
-const ChatStack = createNativeStackNavigator<AppStackParamList>();
+const ChatStack = createNativeStackNavigator<ChatStackParamList>();
 const ChatRouteStack = () => {
   return (
     <ChatStack.Navigator>

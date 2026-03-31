@@ -57,8 +57,11 @@ describe('ChatDialogView', () => {
         screenBg='transparent'
         title='Сделка #1'
         messages={messages}
+        draftMessage=''
         onPressBack={() => undefined}
         onPressMenu={() => undefined}
+        onChangeDraftMessage={() => undefined}
+        onPressSend={() => undefined}
       />,
     );
 
@@ -74,8 +77,11 @@ describe('ChatDialogView', () => {
         screenBg='transparent'
         title='Чат'
         messages={messages}
+        draftMessage=''
         onPressBack={onPressBack}
         onPressMenu={() => undefined}
+        onChangeDraftMessage={() => undefined}
+        onPressSend={() => undefined}
       />,
     );
 
@@ -89,8 +95,11 @@ describe('ChatDialogView', () => {
         screenBg='transparent'
         title='Чат'
         messages={messages}
+        draftMessage=''
         onPressBack={() => undefined}
         onPressMenu={() => undefined}
+        onChangeDraftMessage={() => undefined}
+        onPressSend={() => undefined}
       />,
     );
 

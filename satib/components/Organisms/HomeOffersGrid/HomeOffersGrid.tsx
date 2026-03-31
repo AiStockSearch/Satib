@@ -5,7 +5,7 @@ import { Typography } from '@/components/Typography';
 import { View } from '@/components/Themed';
 import { HomeOfferCard } from '@/components/Molecules/HomeOfferCard';
 
-import type { HomeSectionItem } from '@/screens/Home/Home.types';
+import { homeSectionRowKey, type HomeSectionItem } from '@/screens/Home/Home.types';
 
 export type HomeOffersGridProps = {
   title: string;
@@ -25,7 +25,7 @@ export const HomeOffersGrid = memo(function HomeOffersGrid({ title, items, onPre
       <FlatList
         testID='home-offers-grid-list'
         data={items}
-        keyExtractor={(x) => x.id}
+        keyExtractor={(x) => homeSectionRowKey(x)}
         numColumns={2}
         scrollEnabled={false}
         showsVerticalScrollIndicator={false}

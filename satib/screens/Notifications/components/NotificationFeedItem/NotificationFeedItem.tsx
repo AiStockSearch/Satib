@@ -1,5 +1,5 @@
 import React, { memo, useMemo } from 'react';
-import { Pressable, StyleSheet, View, Alert } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
 import { Typography } from '@/components/Typography';
@@ -68,34 +68,16 @@ export const NotificationFeedItem = memo(function NotificationFeedItem({
 }: NotificationFeedItemProps) {
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(() => createNotificationItemStyles(theme.colors), [theme.colors]);
-  const [state, setState] = React.useState(false)
-
-  const handlePress = () => {
-    setState(true)
-    onPress?.(item)
-  }
-const itemMemo = React.useMemo(() => {
-  if (item.unread && state) {
-    item.unread = false
-  }
-  console.log('itemMemo', item)
-  return {
-    ...item,
-    unread: item.unread,
-  }
-}, [item, state])
-
-
 
   return (
     <Pressable
       accessibilityRole='button'
       style={({ pressed }) => [styles.card, pressed ? styles.cardPressed : null]}
       testID={`notifications-item-${item.id}`}
-      onPress={handlePress}
+      onPress={() => onPress?.(item)}
       disabled={!onPress}
     >
-      <NotificationFeedItemVisual item={itemMemo} />
+      <NotificationFeedItemVisual item={item} />
 
       <View style={styles.content}>
         <View style={styles.titleRow}>

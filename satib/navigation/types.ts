@@ -58,14 +58,19 @@ export type HomeStackParamList = {
   CategoryFiltersMapPicker: CategoryFiltersMapPickerRouteParams;
 };
 
+/** Вложенный стек вкладки «Чаты» (список + диалог). */
+export type ChatStackParamList = {
+  Chats: undefined;
+  ChatDialog: { chatId: string; title: string };
+};
+
 export type AppStackParamList = {
   Home: NavigatorScreenParams<HomeStackParamList>;
   Profile: undefined;
   Settings: undefined;
   About: undefined;
   Favorites: undefined;
-  Chats: undefined;
-  ChatDialog: { chatId: string; title: string };
+  Chats: NavigatorScreenParams<ChatStackParamList>;
   OurCompany: undefined;
   Contacts: undefined;
   Policy: undefined;
@@ -82,6 +87,9 @@ export type AppStackParamList = {
         mode?: 'my' | 'seller';
         sellerId?: string;
         sellerName?: string;
+        /** Объявление, по которому покупатель оставляет отзыв (с экрана Details). */
+        adId?: string;
+        adTitle?: string;
       }
     | undefined;
   Payments: undefined;

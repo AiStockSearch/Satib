@@ -1,0 +1,49 @@
+import type { AdDetailsResponseDto } from '@/api/ads';
+
+import type { DetailsViewModel } from '../Details.types';
+
+export function toDetailsViewModel(dto: AdDetailsResponseDto): DetailsViewModel {
+  return {
+    ...dto,
+    seller: {
+      id: dto.seller.id,
+      name: dto.seller.name,
+      avatarUri: dto.seller.avatarUrl ? { uri: dto.seller.avatarUrl } : undefined,
+      ratingText: dto.seller.ratingText,
+      reviewsText: dto.seller.reviewsText,
+      reviewsUrl: dto.seller.reviewsUrl ?? undefined,
+      lastSeenText: dto.seller.lastSeenText,
+      replySpeedText: dto.seller.replySpeedText,
+    },
+    images: dto.images.map((x) => ({ id: x.id, uri: x.uri })),
+  };
+}
+
+export function emptyDetailsFallback(itemId: string, title: string | undefined): DetailsViewModel {
+  return {
+    id: itemId,
+    title: title ?? '',
+    priceText: '',
+    statusTags: [],
+    locationTitle: '',
+    locationSubtitle: '',
+    latitude: 0,
+    longitude: 0,
+    description: '',
+    characteristics: [],
+    seller: {
+      id: '',
+      avatarUri: undefined,
+      name: '',
+      ratingText: '',
+      reviewsText: '',
+      reviewsUrl: undefined,
+      lastSeenText: '',
+      replySpeedText: '',
+    },
+    quickQuestions: [],
+    listingMeta: { listingNumber: '', publishedAt: '', views: 0 },
+    similarItems: [],
+    images: [],
+  };
+}

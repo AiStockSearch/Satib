@@ -11,10 +11,12 @@ export function ReviewReportModalConnected({
   showCloseButton = true,
   title,
   reasonsTitle,
+  reasonsEmptyHint,
   commentLabel,
   commentPlaceholder,
   submitLabel,
   cancelLabel,
+  submitLoading,
   selectedReasonIds,
   comment,
   reasons,
@@ -33,10 +35,12 @@ export function ReviewReportModalConnected({
       showCloseButton={showCloseButton}
       title={title ?? i18n._(t`Пожаловаться на отзыв`)}
       reasonsTitle={reasonsTitle ?? i18n._(t`Причина жалобы`)}
+      reasonsEmptyHint={reasonsEmptyHint ?? i18n._(t`Выберите хотя бы одну причину`)}
       commentLabel={commentLabel ?? i18n._(t`Комментарий`)}
       commentPlaceholder={commentPlaceholder ?? i18n._(t`Опишите причину жалобы`)}
       submitLabel={submitLabel ?? i18n._(t`Отправить жалобу`)}
       cancelLabel={cancelLabel ?? i18n._(t`Отмена`)}
+      submitLoading={submitLoading}
       selectedReasonIds={selectedReasonIds}
       comment={comment}
       reasons={reasons}

@@ -46,5 +46,21 @@ describe('notificationFeedVm', () => {
     expect(sections[1].data[0].unread).toBe(false);
     expect(sections[2].id).toBe('earlier');
   });
+
+  it('omits dismissed notifications from sections', () => {
+    const now = new Date('2026-03-25T10:00:00.000Z');
+    const sections = buildNotificationSections({
+      now,
+      colors,
+      labels: { today: 'Сегодня', yesterday: 'Вчера', earlier: 'Ранее' },
+      items: [
+        { id: 'a', createdAt: '2026-03-25T09:00:00.000Z', readAt: null, dismissedAt: null, ui: { title: 'Keep', message: 'M', level: 'INFO' } },
+        { id: 'b', createdAt: '2026-03-25T08:00:00.000Z', readAt: null, dismissedAt: '2026-03-25T09:30:00.000Z', ui: { title: 'Gone', message: 'M', level: 'INFO' } },
+      ] as any,
+    });
+
+    expect(sections).toHaveLength(1);
+    expect(sections[0].data.map((x) => x.id)).toEqual(['a']);
+  });
 });
 

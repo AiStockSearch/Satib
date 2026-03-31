@@ -1,5 +1,10 @@
 import type { AppStackParamList, AuthStackParamList } from '@/navigation/types';
 
+/** Маршруты App + вложенный `ChatDialog` (ключ стека чатов, не корня App). */
+type AppRouterMap = {
+  [K in keyof AppStackParamList]: K;
+} & { ChatDialog: 'ChatDialog' };
+
 export const APP_ROUTER = {
   Home: 'Home',
   Settings: 'Settings',
@@ -27,7 +32,7 @@ export const APP_ROUTER = {
   RealEstateCategory: 'RealEstateCategory',
   CategoryFilters: 'CategoryFilters',
   CategoryFiltersMapPicker: 'CategoryFiltersMapPicker',
-} as const satisfies Record<keyof AppStackParamList, keyof AppStackParamList>;
+} as const satisfies AppRouterMap;
 
 export const AUTH_ROUTER = {
   SignInSmsStart: 'SignInSmsStart',

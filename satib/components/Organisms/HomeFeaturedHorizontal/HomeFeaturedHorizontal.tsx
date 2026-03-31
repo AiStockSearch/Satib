@@ -3,7 +3,7 @@ import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { HomeOfferCardFeatured } from '@/components/Molecules/HomeOfferCard/HomeOfferCardFeatured';
 import { HomeSubcategoriesCarouselDots } from '@/components/Molecules/HomeSubcategoriesCarouselDots';
-import type { HomeSectionItem } from '@/screens/Home/Home.types';
+import { homeSectionRowKey, type HomeSectionItem } from '@/screens/Home/Home.types';
 import { s, vs } from '@/utils/scale';
 
 export type HomeFeaturedHorizontalProps = {
@@ -41,7 +41,7 @@ export const HomeFeaturedHorizontal = memo(function HomeFeaturedHorizontal({
         testID='home-featured-horizontal-list'
         data={items}
         pagingEnabled
-        keyExtractor={(x) => x.id}
+        keyExtractor={(x) => homeSectionRowKey(x)}
         horizontal
         showsHorizontalScrollIndicator={false}
         onMomentumScrollEnd={onMomentumScrollEnd}
@@ -49,7 +49,7 @@ export const HomeFeaturedHorizontal = memo(function HomeFeaturedHorizontal({
           <HomeOfferCardFeatured
             item={item}
             onPress={() => onPressItem(item)}
-            testID={`home-offer-card-${item.id}`} 
+            testID={`home-offer-card-${homeSectionRowKey(item)}`} 
             ctaLabel={'Подать заявку'}
           />
         )}

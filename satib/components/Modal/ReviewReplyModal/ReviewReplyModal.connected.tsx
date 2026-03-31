@@ -13,6 +13,7 @@ export function ReviewReplyModalConnected({
   inputPlaceholder,
   submitLabel,
   value,
+  submitLoading = false,
   onClose,
   onChangeValue,
   onSubmit,
@@ -28,6 +29,7 @@ export function ReviewReplyModalConnected({
       inputPlaceholder={inputPlaceholder ?? i18n._(t`Добавьте ответ`)}
       submitLabel={submitLabel ?? i18n._(t`Отправить`)}
       value={value}
+      submitLoading={submitLoading}
       onClose={onClose}
       onChangeValue={onChangeValue}
       onSubmit={onSubmit}

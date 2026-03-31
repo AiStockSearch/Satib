@@ -10,6 +10,7 @@ import { s, vs } from '@/utils/scale';
 
 import type { ListingSellerModel } from '../ListingDetailsContent.types';
 import { useListingDetailsSharedStyles } from './useListingDetailsSharedStyles';
+import { parseRatingStars } from '../utils/parseRatingStars';
 import { SvgXml } from 'react-native-svg';
 
 type Props = {
@@ -42,9 +43,10 @@ export const ListingDetailsSellerSection = memo(function ListingDetailsSellerSec
   const styles = useMemo(
     () =>
       StyleSheet.create({
-        container: { gap: vs(6) },
-        headerRow: { flexDirection: 'row', alignItems: 'center', gap: vs(8), marginVertical: vs(8) },
-        headerInfo: { gap: vs(6), justifyContent: 'center' },
+        container: { gap: vs(6),position:'relative' },
+        headerRow: { flexDirection: 'row', alignItems: 'center', gap: vs(8), marginVertical: vs(8), flex: 1, position: 'relative' },
+        headerInfo: { gap: vs(6), justifyContent: 'center', flex: 1, flexShrink: 1 },
+        sellerNamePressable: { flexShrink: 1 },
         metaRow: { gap: vs(4), flexDirection: 'row', alignItems: 'center' },
         sellerTitle: { fontSize: s(16), lineHeight: vs(16), color: theme.colors.listingDetailsTextPrimary },
         avatarImage: {
@@ -66,7 +68,7 @@ export const ListingDetailsSellerSection = memo(function ListingDetailsSellerSec
           lineHeight: vs(16),
           color: theme.colors.listingDetailsAvatarFallbackText,
         },
-        ratingRow: { flexDirection: 'row', alignItems: 'center', gap: vs(6) },
+        ratingRow: { flexDirection: 'row', alignItems: 'flex-start', gap: vs(6) },
         starsRow: { flexDirection: 'row', alignItems: 'center', gap: s(2) },
         reviewsLink: {
           fontSize: s(14),
@@ -83,37 +85,58 @@ export const ListingDetailsSellerSection = memo(function ListingDetailsSellerSec
 
   const sellerInitial = seller.name.trim().charAt(0).toUpperCase() || 'A';
   const strokeColor = theme.colors.listingDetailsDecorativeIconStroke;
+  const filledStars = parseRatingStars(seller.ratingText);
+  const hasRating = seller.ratingText.trim().length > 0 && filledStars > 0;
+  const ratingLabel = hasRating ? seller.ratingText : 'Рейтинг отсутствует';
 
   return (
-    <Pressable style={[shared.section, styles.container]} onPress={onPressSeller}>
-      <Typography weight='bold' style={styles.sellerTitle}>Продавец</Typography>
+    <View style={[shared.section, styles.container]}>
+      <Typography weight='bold' numberOfLines={1} ellipsizeMode='tail' style={styles.sellerTitle}>Продавец</Typography>
 
-      <View style={styles.headerRow}>
-        {seller.avatarUri ? (
-          <AppImage source={seller.avatarUri} containerStyle={styles.avatarImage} imageStyle={styles.avatarImage} contentFit='cover' />
-        ) : (
-          <View style={styles.avatarFallback}>
-            <Typography weight='bold' style={styles.avatarFallbackText}>{sellerInitial}</Typography>
-          </View>
-        )}
+      <View style={[styles.headerRow,{alignItems:'flex-start'}]}>
+        <Pressable onPress={onPressSeller} accessibilityRole='button'>
+          {seller.avatarUri ? (
+            <AppImage source={seller.avatarUri} containerStyle={styles.avatarImage} imageStyle={styles.avatarImage} contentFit='cover' />
+          ) : (
+            <View style={styles.avatarFallback}>
+              <Typography weight='bold' numberOfLines={1} ellipsizeMode='tail' style={styles.avatarFallbackText}>{sellerInitial}</Typography>
+            </View>
+          )}
+        </Pressable>
         <View style={styles.headerInfo}>
-          <Typography weight='semibold' style={styles.spaceTop8}>{seller.name}</Typography>
+          <Pressable onPress={onPressSeller} accessibilityRole='button' style={styles.sellerNamePressable}>
+            <Typography
+              weight='semibold'
+              numberOfLines={1}
+              ellipsizeMode='tail'
+              style={styles.spaceTop8}
+            >
+              {seller.name}
+            </Typography>
+          </Pressable>
           <View style={styles.ratingRow}>
-            <Typography weight='light' style={styles.spaceTop4}>{seller.ratingText}</Typography>
+            <Typography
+            weight='light'
+            numberOfLines={1}
+            ellipsizeMode='tail'
+            style={styles.spaceTop4}
+            >
+              {ratingLabel}
+            </Typography>
             <View style={styles.starsRow}>
               {[0, 1, 2, 3, 4].map((index) => (
                 <SymbolView
                   key={index}
-                  name={'star.fill' as any}
+                  name={(hasRating ? 'star.fill' : 'star') as any}
                   size={16}
-                  tintColor={index < 4 ? theme.colors.listingDetailsStarOn : theme.colors.listingDetailsStarOff}
+                  tintColor={index < filledStars ? theme.colors.listingDetailsStarOn : theme.colors.listingDetailsStarOff}
                 />
               ))}
             </View>
-            <Pressable onPress={onPressReviews}>
+          </View>
+            <Pressable onPress={onPressReviews} accessibilityRole='link'>
               <Typography weight='medium' style={styles.reviewsLink}>{seller.reviewsText}</Typography>
             </Pressable>
-          </View>
         </View>
       </View>
       {svg.map((item:{key:'lastSeenText' | 'replySpeedText',svg:string},index:number)=>(
@@ -122,6 +145,6 @@ export const ListingDetailsSellerSection = memo(function ListingDetailsSellerSec
           <Typography weight='light' style={styles.spaceTop2}>{seller[item.key]}</Typography>
         </View>
       ))}
-    </Pressable>
+    </View>
   );
 });

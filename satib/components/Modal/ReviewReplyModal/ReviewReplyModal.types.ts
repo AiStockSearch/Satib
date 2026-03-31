@@ -6,6 +6,7 @@ export type ReviewReplyModalProps = {
   inputPlaceholder?: string;
   submitLabel?: string;
   value: string;
+  submitLoading?: boolean;
   onClose: () => void;
   onChangeValue: (value: string) => void;
   onSubmit: () => void;
@@ -19,6 +20,7 @@ export type ReviewReplyModalScreenProps = {
   inputPlaceholder: string;
   submitLabel: string;
   value: string;
+  submitLoading: boolean;
   onClose: () => void;
   onChangeValue: (value: string) => void;
   onSubmit: () => void;

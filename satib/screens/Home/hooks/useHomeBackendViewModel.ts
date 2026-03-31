@@ -18,11 +18,14 @@ const imgAccordionLifestyle = require('@/assets/images/home-mock/accordion-04-li
 const imgAccordionDeskTech = require('@/assets/images/home-mock/accordion-05-desk-tech.png');
 
 const HOME_MARKET = 'UZ';
-const HOME_ADS_LIMIT = 8;
-const HOME_CATEGORY_LIMIT = 28;
-const HOME_FEATURED_LIMIT = 4;
-const HOME_RECOMMENDATIONS_LIMIT = 4;
-const HOME_ACCORDION_LIMIT = 10;
+/** Запрос ленты на главной (страница infinite query). */
+const HOME_ADS_LIMIT = 32;
+/** Сколько плиток категорий в карусели (после дерева). */
+const HOME_CATEGORY_LIMIT = 56;
+/** Блок «Для вас» из /ads/recommended. */
+const HOME_FEATURED_LIMIT = 16;
+/** Аккордеон «Популярные предложения» — минимум видимых карточек; верхняя граница растёт с подгрузкой ленты. */
+const HOME_ACCORDION_LIMIT = 40;
 
 type CategoryTreeNode = {
   id: string;
@@ -52,9 +55,9 @@ function resolveAdSubtitle(ad: AdListItemDto): string {
   );
 }
 
-function mapAdToHomeItem(ad: AdListItemDto, idx: number): HomeSectionItem {
+function mapAdToHomeItem(ad: AdListItemDto, idx: number, opts?: { listRowKey?: string }): HomeSectionItem {
   const urgency = ad as AdListItemDto & { isUrgent?: boolean; isHighlighted?: boolean };
-  return {
+  const item: HomeSectionItem = {
     id: String(ad.id ?? `home-ad-${idx}`),
     title: ad.title?.trim() || 'Объявление',
     subtitle: resolveAdSubtitle(ad),
@@ -63,6 +66,10 @@ function mapAdToHomeItem(ad: AdListItemDto, idx: number): HomeSectionItem {
     image: resolveAdImage(ad),
     badge: urgency.isUrgent ? 'Срочно' : urgency.isHighlighted ? 'Топ' : undefined,
   };
+  if (opts?.listRowKey) {
+    item.listRowKey = opts.listRowKey;
+  }
+  return item;
 }
 
 function pickCategoryTileColor(index: number): string {
@@ -196,7 +203,9 @@ export function useHomeBackendViewModel(): HomeBackendViewModelResult {
             label: resolvedLabel,
             image: pickCategoryImage(category.slug),
             tileBackgroundColor: pickCategoryTileColor(idx),
-            offer: ad ? mapAdToHomeItem(ad, idx) : fallbackOffer,
+            offer: ad
+              ? mapAdToHomeItem(ad, idx, { listRowKey: `home-cat-offer-${category.id}` })
+              : fallbackOffer,
           } as HomeCategory;
         })
       );
@@ -207,19 +216,34 @@ export function useHomeBackendViewModel(): HomeBackendViewModelResult {
   });
 
   const featuredItems = useMemo(
-    () => (featuredQuery.data?.data ?? []).slice(0, HOME_FEATURED_LIMIT).map(mapAdToHomeItem),
+    () =>
+      (featuredQuery.data?.data ?? [])
+        .slice(0, HOME_FEATURED_LIMIT)
+        .map((ad, i) =>
+          mapAdToHomeItem(ad, i, { listRowKey: `home-featured-${i}-${String(ad.id ?? i)}` })
+        ),
     [featuredQuery.data?.data]
   );
   const adsItems = useMemo(
-    () => (adsFeedQuery.data?.pages ?? []).flatMap((p) => p.data ?? []).map(mapAdToHomeItem),
+    () =>
+      (adsFeedQuery.data?.pages ?? []).flatMap((p, pageIndex) =>
+        (p.data ?? []).map((ad, rowIndex) =>
+          mapAdToHomeItem(ad, pageIndex * 1_000_000 + rowIndex, {
+            listRowKey: `home-feed-${pageIndex}-${rowIndex}-${String(ad.id ?? rowIndex)}`,
+          })
+        )
+      ),
     [adsFeedQuery.data?.pages]
   );
-  const recommendationsItems = useMemo(
-    () => adsItems.slice(0, HOME_RECOMMENDATIONS_LIMIT),
-    [adsItems]
-  );
+  /** Все подгруженные страницы ленты — иначе «Показать ещё» не увеличивает сетку (раньше были только первые N). */
+  const recommendationsItems = useMemo(() => adsItems, [adsItems]);
   const primaryFeedItems = adsItems.length > 0 ? adsItems : featuredItems;
   const categories = categoriesDetailsQuery.data ?? [];
+
+  const accordionVisibleCap = useMemo(
+    () => Math.max(HOME_ACCORDION_LIMIT, adsItems.length),
+    [adsItems.length]
+  );
 
   const vm = useMemo<HomeViewModel>(() => {
     return {
@@ -227,13 +251,13 @@ export function useHomeBackendViewModel(): HomeBackendViewModelResult {
       subtitle: i18n._('Подборки по категориям и рекомендации'),
       categories,
       accordionTitle: i18n._('Популярные предложения'),
-      accordionItems: primaryFeedItems.slice(0, HOME_ACCORDION_LIMIT),
+      accordionItems: primaryFeedItems.slice(0, accordionVisibleCap),
       featuredTitle: i18n._('Для вас'),
       featuredItems,
       recommendationsTitle: i18n._('Рекомендации для вас'),
       recommendationsItems,
     };
-  }, [categories, featuredItems, i18n, primaryFeedItems, recommendationsItems]);
+  }, [accordionVisibleCap, categories, featuredItems, i18n, primaryFeedItems, recommendationsItems]);
 
   const categoriesLoading = categoriesTreeQuery.isLoading || categoriesDetailsQuery.isLoading;
   const categoriesError = categoriesTreeQuery.isError || categoriesDetailsQuery.isError;
@@ -312,6 +336,8 @@ export function useHomeBackendViewModel(): HomeBackendViewModelResult {
       isAllEmpty,
       isFetching,
       isInitialLoading,
+      onLoadMoreRecommendations,
+      onRetryAll,
       vm,
     ]
   );

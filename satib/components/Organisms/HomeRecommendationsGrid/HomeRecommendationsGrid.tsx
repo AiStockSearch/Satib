@@ -4,7 +4,7 @@ import { FlatList, StyleSheet, View } from 'react-native';
 import { HomeOfferCardGrid } from '@/components/Molecules/HomeOfferCard';
 import { HomeSectionHeader } from '@/components/Molecules/HomeSectionHeader';
 
-import type { HomeSectionItem } from '@/screens/Home/Home.types';
+import { homeSectionRowKey, type HomeSectionItem } from '@/screens/Home/Home.types';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { s, vs } from '@/utils/scale';
 import { Typography } from '@/components/Typography';
@@ -39,14 +39,18 @@ export const HomeRecommendationsGrid = memo(function HomeRecommendationsGrid({
       <FlatList
         testID='home-recommendations-grid-list'
         data={items}
-        keyExtractor={(x) => x.id}
+        keyExtractor={(x) => homeSectionRowKey(x)}
         numColumns={2}
         scrollEnabled={false}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.gridContent}
         columnWrapperStyle={styles.columnWrapper}
         renderItem={({ item }) => (
-          <HomeOfferCardGrid item={item} onPress={() => onPressItem(item)} testID={`home-offer-card-${item.id}`} />
+          <HomeOfferCardGrid
+            item={item}
+            onPress={() => onPressItem(item)}
+            testID={`home-offer-card-${homeSectionRowKey(item)}`}
+          />
         )}
       />
       {items.length === 0 && (
