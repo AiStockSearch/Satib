@@ -148,6 +148,7 @@ export const RealEstateCategoryView = memo(function RealEstateCategoryView({
   return (
     <>
       <AppHeader
+      variant='light'
         testID='real-estate-category-header'
         title=''
         mode='search'

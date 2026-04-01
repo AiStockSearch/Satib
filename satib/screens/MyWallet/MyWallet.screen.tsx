@@ -73,7 +73,9 @@ export const MyWalletView = memo(function MyWalletView({
 
   return (
     <View style={styles.screen} testID='my-wallet-screen'>
-      <AppHeader title={headerTitle} canGoBack onPressBack={onPressBack} />
+      <AppHeader
+      variant='light'
+      title={headerTitle} canGoBack onPressBack={onPressBack} />
 
       <View style={styles.body}>
         <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>

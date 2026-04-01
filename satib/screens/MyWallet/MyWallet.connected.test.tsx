@@ -22,6 +22,10 @@ const mockApplyTopUpPayment = jest.fn();
 const mockSetTopUpAmountFromInput = jest.fn();
 const mockSetTopUpAmount = jest.fn();
 const mockSetSelectedMethodId = jest.fn();
+const mockPaymentsTopUpMutateAsync = jest.fn(async () => ({ redirectUrl: 'https://pay.test/redirect', idempotencyKey: 'k' }));
+const mockStartWaiting = jest.fn();
+const mockFailFlow = jest.fn();
+const mockOpenExternalUrls = jest.fn(async () => true);
 
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({
@@ -61,6 +65,24 @@ jest.mock('@/wrapper/Modal/action.modal', () => ({
   }),
 }));
 
+jest.mock('@/api/payments', () => ({
+  usePaymentsTopUpMutation: () => ({
+    mutateAsync: mockPaymentsTopUpMutateAsync,
+  }),
+}));
+
+jest.mock('@/utils/idempotencyKey', () => ({
+  generateIdempotencyKey: () => '00000000-0000-4000-8000-000000000000',
+}));
+
+jest.mock('@/hooks/useExternalBrowserFlow', () => ({
+  useExternalBrowserFlow: () => ({
+    startWaiting: mockStartWaiting,
+    failFlow: mockFailFlow,
+    openExternalUrls: mockOpenExternalUrls,
+  }),
+}));
+
 function TestProviders({ children }: { children: React.ReactNode }) {
   const client = useMemo(() => createAppQueryClient(), []);
   return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
@@ -71,7 +93,7 @@ jest.mock('@/core/react/contexts/WalletContext', () => ({
     walletBalance: 120000,
     bonusBalance: 5400,
     topUpAmount: 3000,
-    selectedMethodId: 'paynet',
+    selectedMethodId: 'payme',
     estimatedTopUpBonus: 150,
     isBalanceError: false,
     isBalancePending: false,
@@ -123,17 +145,23 @@ describe('MyWallet.connected', () => {
 
     await act(async () => {
       await capturedModalProps.onSubmit({
-        methodId: 'click',
+        methodId: 'payme',
         bonusEnabled: true,
         payAmount: 3000,
       });
     });
 
     expect(mockApplyTopUpPayment).toHaveBeenCalledWith({
-      methodId: 'click',
+      methodId: 'payme',
       bonusEnabled: true,
       payAmount: 3000,
     });
     expect(mockHidePaymentModal).toHaveBeenCalledTimes(1);
+    expect(mockPaymentsTopUpMutateAsync).toHaveBeenCalledWith({
+      amount: 3000,
+      method: 'PAYME',
+      idempotencyKey: '00000000-0000-4000-8000-000000000000',
+    });
+    expect(mockOpenExternalUrls).toHaveBeenCalledWith(['https://pay.test/redirect']);
   });
 });

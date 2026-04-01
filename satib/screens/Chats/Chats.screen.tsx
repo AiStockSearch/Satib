@@ -90,6 +90,7 @@ export const ChatsView = memo(function ChatsView({
   return (
     <View style={[styles.screen, { backgroundColor: screenBg }]}>
       <AppHeader
+        variant='light'
         title={title}
         canGoBack
         onPressBack={onPressBack}

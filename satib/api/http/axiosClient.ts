@@ -1,8 +1,8 @@
 import axios, { type AxiosError, type AxiosInstance, type InternalAxiosRequestConfig } from 'axios';
 import { buildServerApiUrl, getAuthTransport, getSatibServerBaseUrl } from '@/api/config';
 import { tokenManager } from '@/core/auth/TokenManager';
-import { authApi } from '@/api/auth/authApi';
 import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
+import { cookieSessionManager } from '@/core/auth/CookieSessionManager';
 
 type CreateAxiosDeps = {
   baseUrl?: string | null;
@@ -20,6 +20,15 @@ const httpTraceLogger = new ConsoleLogger({
   debugEnabled: __DEV__,
   prefix: '[http]',
 });
+
+function isLocalPrismBaseUrl(baseUrl: string): boolean {
+  // Prism mock runs locally (iOS sim: 127.0.0.1, Android emulator: 10.0.2.2).
+  return (
+    baseUrl.startsWith('http://127.0.0.1:4010') ||
+    baseUrl.startsWith('http://localhost:4010') ||
+    baseUrl.startsWith('http://10.0.2.2:4010')
+  );
+}
 
 function nextRequestId(): number {
   requestSeq += 1;
@@ -136,6 +145,29 @@ function isAxiosErrorWithStatus(error: unknown, status: number): error is AxiosE
   return axios.isAxiosError(error) && error.response?.status === status;
 }
 
+function hasSetCookieHeader(resp: { headers?: unknown }): boolean {
+  const headers = resp.headers && typeof resp.headers === 'object' ? (resp.headers as Record<string, unknown>) : null;
+  if (!headers) return false;
+  const v = headers['set-cookie'];
+  if (Array.isArray(v)) return v.length > 0;
+  return typeof v === 'string' ? v.length > 0 : false;
+}
+
+async function refreshCookieSession(baseUrl: string): Promise<void> {
+  const client = axios.create({
+    baseURL: buildServerApiUrl(baseUrl),
+    headers: { Accept: 'application/json' },
+    withCredentials: true,
+  });
+  const resp = await client.post('/auth/refresh', {});
+  if (hasSetCookieHeader(resp)) {
+    const setCookie = (resp.headers as any)?.['set-cookie'];
+    if (setCookie) {
+      await cookieSessionManager.setFromSetCookieHeader(client.defaults.baseURL ?? buildServerApiUrl(baseUrl), setCookie);
+    }
+  }
+}
+
 /**
  * Authenticated axios client:
  * - adds Bearer access token (from TokenManager RAM cache)
@@ -153,16 +185,23 @@ export function createAuthenticatedAxiosClient(deps: CreateAxiosDeps = {}): Axio
   const client = axios.create({
     baseURL: buildServerApiUrl(baseUrl),
     headers: { Accept: 'application/json' },
-    withCredentials: authTransport === 'cookie',
+    withCredentials: authTransport === 'cookie' || authTransport === 'hybrid',
   });
   installHttpTracing(client, 'auth');
 
   client.interceptors.request.use((config: TraceableRequestConfig) => {
     if (authTransport === 'cookie') return config;
     const accessToken = tm.getAccessToken();
-    if (!accessToken) return config;
     config.headers = config.headers ?? {};
-    config.headers.Authorization = `Bearer ${accessToken}`;
+    if (accessToken) {
+      config.headers.Authorization = `Bearer ${accessToken}`;
+      return config;
+    }
+    // Dev-only: Prism mock enforces bearer presence for secured routes.
+    // When running against local Prism, send a dummy token so mocks work without login.
+    if (__DEV__ && isLocalPrismBaseUrl(baseUrl) && !config.headers.Authorization) {
+      config.headers.Authorization = 'Bearer prism-mock';
+    }
     return config;
   });
 
@@ -259,7 +298,8 @@ export function createAuthenticatedAxiosClient(deps: CreateAxiosDeps = {}): Axio
             endpoint: '/auth/refresh',
           });
           // Cookie-based refresh: server reads refresh cookie, sets new cookies.
-          await authApi.refreshTokens({ refreshToken: '' });
+          // IMPORTANT: keep axiosClient independent of authApi to avoid require cycles.
+          await refreshCookieSession(baseUrl);
           traceRefreshResponse({
             transport: 'cookie',
             originalRequestId: config._traceRequestId ?? requestId,
@@ -285,6 +325,61 @@ export function createAuthenticatedAxiosClient(deps: CreateAxiosDeps = {}): Axio
           });
           // Refresh failed -> bubble up 401 to let UI/runtime sign out
           throw error;
+        }
+      }
+      if (authTransport === 'hybrid') {
+        const config = (error as AxiosError).config as TraceableRequestConfig | undefined;
+        if (!config) throw error;
+        if (config._didRetry) throw error;
+        config._didRetry = true;
+
+        // Prefer Bearer refresh (mobile-friendly), fallback to cookie refresh if tokens are missing.
+        try {
+          traceRefreshRequest({
+            transport: 'hybrid',
+            originalRequestId: config._traceRequestId ?? requestId,
+            endpoint: 'tokenManager.refreshAccessToken',
+          });
+          const nextAccessToken = await tm.refreshAccessToken();
+          traceRefreshResponse({
+            transport: 'hybrid',
+            originalRequestId: config._traceRequestId ?? requestId,
+            endpoint: 'tokenManager.refreshAccessToken',
+            result: 'ok',
+          });
+          config.headers = config.headers ?? {};
+          config.headers.Authorization = `Bearer ${nextAccessToken}`;
+          return client.request(config);
+        } catch (bearerRefreshError) {
+          traceRefreshError({
+            transport: 'hybrid',
+            originalRequestId: config._traceRequestId ?? requestId,
+            endpoint: 'tokenManager.refreshAccessToken',
+            message: bearerRefreshError instanceof Error ? bearerRefreshError.message : 'refresh_failed',
+          });
+          try {
+            traceRefreshRequest({
+              transport: 'hybrid',
+              originalRequestId: config._traceRequestId ?? requestId,
+              endpoint: '/auth/refresh',
+            });
+            await refreshCookieSession(baseUrl);
+            traceRefreshResponse({
+              transport: 'hybrid',
+              originalRequestId: config._traceRequestId ?? requestId,
+              endpoint: '/auth/refresh',
+              result: 'ok',
+            });
+            return client.request(config);
+          } catch (cookieRefreshError) {
+            traceRefreshError({
+              transport: 'hybrid',
+              originalRequestId: config._traceRequestId ?? requestId,
+              endpoint: '/auth/refresh',
+              message: cookieRefreshError instanceof Error ? cookieRefreshError.message : 'refresh_failed',
+            });
+            throw error;
+          }
         }
       }
 
@@ -385,7 +480,7 @@ export function createPublicAxiosClient(deps: Omit<CreateAxiosDeps, 'tokenManage
   const client = axios.create({
     baseURL: buildServerApiUrl(baseUrl),
     headers: { Accept: 'application/json' },
-    withCredentials: authTransport === 'cookie',
+    withCredentials: authTransport === 'cookie' || authTransport === 'hybrid',
   });
   installHttpTracing(client, 'public');
   client.interceptors.response.use(

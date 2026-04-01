@@ -30,6 +30,7 @@ export const ReviewsView = memo(function ReviewsView({
   reviewActionsModalVisible,
   onCloseReviewActionsModal,
   onSelectReviewAction,
+  reviewActions,
   reviewReportModalVisible,
   reviewReportReasonIds,
   reviewReportComment,
@@ -72,7 +73,9 @@ export const ReviewsView = memo(function ReviewsView({
 
   return (
     <View style={[styles.screen, { backgroundColor: screenBg }]}>
-      <AppHeader title={title} canGoBack onPressBack={onPressBack} />
+      <AppHeader 
+      variant='light'
+      title={title} canGoBack onPressBack={onPressBack} />
 
       <FlatList
         data={reviews}
@@ -113,6 +116,7 @@ export const ReviewsView = memo(function ReviewsView({
         visible={reviewActionsModalVisible}
         onClose={onCloseReviewActionsModal}
         onSelectAction={onSelectReviewAction}
+        actions={reviewActions}
       />
       <ReviewReportModal
         visible={reviewReportModalVisible}

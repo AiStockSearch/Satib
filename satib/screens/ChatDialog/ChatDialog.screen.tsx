@@ -11,6 +11,29 @@ import { s, vs } from '@/utils/scale';
 
 import type { ChatDialogMessageModel, ChatDialogViewProps } from './ChatDialog.types';
 
+function normalizeQuery(query: string): string {
+  return query.trim().toLocaleLowerCase();
+}
+
+function splitByQuery(text: string, query: string): Array<{ text: string; highlight: boolean }> {
+  const q = normalizeQuery(query);
+  if (!q) return [{ text, highlight: false }];
+  const lower = text.toLocaleLowerCase();
+  const parts: Array<{ text: string; highlight: boolean }> = [];
+  let i = 0;
+  while (i < text.length) {
+    const idx = lower.indexOf(q, i);
+    if (idx === -1) {
+      parts.push({ text: text.slice(i), highlight: false });
+      break;
+    }
+    if (idx > i) parts.push({ text: text.slice(i, idx), highlight: false });
+    parts.push({ text: text.slice(idx, idx + q.length), highlight: true });
+    i = idx + q.length;
+  }
+  return parts.filter((p) => p.text.length > 0);
+}
+
 function createChatDialogStyles(colors: AppRestyleTheme['colors'], listFooterHeight: number) {
   return StyleSheet.create({
     screen: { flex: 1 },
@@ -50,8 +73,20 @@ function createChatDialogStyles(colors: AppRestyleTheme['colors'], listFooterHei
       gap: s(4),
     },
     timeText: { color: colors.chatDialogMetaTime },
+    messageHighlight: { fontWeight: '600' },
     messageGap: { height: vs(8) },
     listFooter: { height: listFooterHeight },
+    loadMoreWrap: {
+      alignSelf: 'center',
+      marginTop: vs(10),
+      marginBottom: vs(10),
+      paddingHorizontal: s(14),
+      minHeight: vs(32),
+      borderRadius: 12,
+      backgroundColor: colors.chatDialogDayChipBg,
+      justifyContent: 'center',
+    },
+    loadMoreText: { color: colors.chatDialogDayChipText },
     inputBarWrap: {
       position: 'absolute',
       left: 0,
@@ -100,6 +135,10 @@ export const ChatDialogView = memo(function ChatDialogView({
   screenBg,
   title,
   messages,
+  messagesSearchQuery,
+  canLoadMore,
+  isLoadingMore,
+  onLoadMore,
   draftMessage,
   onPressBack,
   onPressMenu,
@@ -116,10 +155,12 @@ export const ChatDialogView = memo(function ChatDialogView({
   const toolbarIcon = theme.colors.chatDialogToolbarIcon;
   const sendTint = theme.colors.chatDialogSendIconTint;
   const receiptTint = theme.colors.chatDialogReceiptIconTint;
+  const q = messagesSearchQuery ?? '';
 
   return (
     <View style={[styles.screen, { backgroundColor: screenBg }]}>
       <AppHeader
+        variant='light'
         title={title}
         canGoBack
         onPressBack={onPressBack}
@@ -139,17 +180,42 @@ export const ChatDialogView = memo(function ChatDialogView({
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.content}
         ListHeaderComponent={
-          <View style={styles.dayChip}>
-            <Typography variant='caption' weight='regular' style={styles.dayText}>
-              Сегодня
-            </Typography>
+          <View>
+            {canLoadMore ? (
+              <Pressable
+                accessibilityRole='button'
+                onPress={onLoadMore}
+                style={styles.loadMoreWrap}
+                testID='chat-load-more'
+                disabled={Boolean(isLoadingMore)}
+              >
+                <Typography variant='caption' weight='regular' style={styles.loadMoreText}>
+                  {isLoadingMore ? 'Загрузка...' : 'Загрузить ещё'}
+                </Typography>
+              </Pressable>
+            ) : null}
+            <View style={styles.dayChip}>
+              <Typography variant='caption' weight='regular' style={styles.dayText}>
+                Сегодня
+              </Typography>
+            </View>
           </View>
         }
         renderItem={({ item }: { item: ChatDialogMessageModel }) => (
           <View style={[styles.row, item.isMine ? styles.rowMine : styles.rowOther]}>
             <View style={[styles.bubble, item.isMine ? styles.mineBubble : styles.otherBubble]}>
               <Typography variant='body' weight='regular' style={styles.messageText}>
-                {item.text}
+                {splitByQuery(item.text, q).map((p, idx) =>
+                  p.highlight ? (
+                    <Typography key={String(idx)} variant='body' weight='semibold' style={styles.messageHighlight}>
+                      {p.text}
+                    </Typography>
+                  ) : (
+                    <Typography key={String(idx)} variant='body' weight='regular'>
+                      {p.text}
+                    </Typography>
+                  )
+                )}
               </Typography>
               <View style={styles.metaRow}>
                 <Typography variant='caption' weight='regular' style={styles.timeText}>

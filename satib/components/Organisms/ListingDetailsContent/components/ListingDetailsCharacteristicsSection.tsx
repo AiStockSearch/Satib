@@ -20,6 +20,7 @@ export const ListingDetailsCharacteristicsSection = memo(function ListingDetails
   isExpanded,
   onPressAllCharacteristics,
 }: Props) {
+  const safeCharacteristics = characteristics ?? [];
   const theme = useTheme<AppRestyleTheme>();
   const shared = useListingDetailsSharedStyles();
   const styles = useMemo(
@@ -47,8 +48,8 @@ export const ListingDetailsCharacteristicsSection = memo(function ListingDetails
     [theme]
   );
 
-  const visibleCharacteristics = isExpanded ? characteristics : characteristics.slice(0, 6);
-  const hasHiddenCharacteristics = characteristics.length > 6;
+  const visibleCharacteristics = isExpanded ? safeCharacteristics : safeCharacteristics.slice(0, 6);
+  const hasHiddenCharacteristics = safeCharacteristics.length > 6;
 
   return (
     <View style={shared.section}>

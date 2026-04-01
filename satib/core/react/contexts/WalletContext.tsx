@@ -30,7 +30,7 @@ export type WalletContextValue = {
 const DEFAULT_WALLET_BALANCE = 120_000;
 const DEFAULT_BONUS_BALANCE = 350;
 const DEFAULT_TOP_UP_AMOUNT = 3_000;
-const DEFAULT_METHOD_ID: WalletTopUpMethodId = 'paynet';
+const DEFAULT_METHOD_ID: WalletTopUpMethodId = 'payme';
 const TOP_UP_BONUS_MULTIPLIER = 0.1;
 
 function normalizePositiveInt(value: number): number {

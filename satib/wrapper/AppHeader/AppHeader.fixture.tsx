@@ -7,12 +7,12 @@ import { APP_HEADER_LISTING_DETAIL_TEST_IDS, APP_HEADER_SEARCH_TEST_IDS } from '
 export default {
   Title: () => (
     <SafeAreaProvider>
-      <AppHeader title='Избранное' backgroundColor='transparent' />
+      <AppHeader variant='light' title='Избранное' backgroundColor='transparent' />
     </SafeAreaProvider>
   ),
   WithBack: () => (
     <SafeAreaProvider>
-      <AppHeader title='Детали' backgroundColor='transparent' canGoBack onPressBack={() => undefined} />
+      <AppHeader variant='light' title='Детали' backgroundColor='transparent' canGoBack onPressBack={() => undefined} />
     </SafeAreaProvider>
   ),
   /** Назад + центр заголовка + поделиться и избранное (как карточка объекта). */

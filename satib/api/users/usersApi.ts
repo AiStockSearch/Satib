@@ -82,8 +82,17 @@ export function createUsersApi(deps: UsersApiDeps = {}) {
     logger.info('users.delete.response', redactFields({ endpoint: '/users/:id' }));
   }
 
+  /** GET /users/:id — публичный профиль (тот же DTO, что /me; нужен Bearer по спеке). */
+  async function getUserById(id: string): Promise<UserMeFullResponseDto> {
+    logger.info('users.byId.request', redactFields({ userId: id }));
+    const resp = await http.get<UserMeFullResponseDto>(`/users/${encodeURIComponent(id)}`);
+    logger.info('users.byId.response', redactFields({ userId: id, status: resp.status, hasId: Boolean(resp.data?.id) }));
+    return resp.data;
+  }
+
   return {
     getMe,
+    getUserById,
     updateMe,
     getMyBalance,
     getRequisites,

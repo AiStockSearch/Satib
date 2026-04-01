@@ -1,4 +1,5 @@
 import type { ReviewReportPayload } from '@/components/Modal';
+import type { ReviewActionItem } from '@/components/Modal/ReviewActionsModal';
 
 export type ReviewsDistributionItem = {
   stars: 1 | 2 | 3 | 4 | 5;
@@ -38,6 +39,7 @@ export type ReviewsViewProps = {
   reviewActionsModalVisible: boolean;
   onCloseReviewActionsModal: () => void;
   onSelectReviewAction: (actionId: string) => void;
+  reviewActions?: ReviewActionItem[];
   reviewReportModalVisible: boolean;
   reviewReportReasonIds: string[];
   reviewReportComment: string;

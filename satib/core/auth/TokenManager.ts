@@ -72,7 +72,9 @@ export class TokenManager implements ITokenManager {
     this.refreshToken = tokens.refreshToken;
     this.didTriggerUnauthorized = false;
 
-    await Promise.all([
+    // Важно: не ломаем UX логина, если SecureStore временно недоступен/сломался.
+    // Токены остаются в RAM, а persist в SecureStore делаем best-effort.
+    await Promise.allSettled([
       this.secureStorage.setItem(SECURE_STORAGE_KEYS.accessToken, tokens.accessToken),
       this.secureStorage.setItem(SECURE_STORAGE_KEYS.refreshToken, tokens.refreshToken),
     ]);

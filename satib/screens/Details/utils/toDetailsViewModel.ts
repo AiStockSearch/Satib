@@ -5,6 +5,9 @@ import type { DetailsViewModel } from '../Details.types';
 export function toDetailsViewModel(dto: AdDetailsResponseDto): DetailsViewModel {
   return {
     ...dto,
+    characteristics: dto.characteristics ?? [],
+    quickQuestions: dto.quickQuestions ?? [],
+    similarItems: dto.similarItems ?? [],
     seller: {
       id: dto.seller.id,
       name: dto.seller.name,
@@ -15,7 +18,7 @@ export function toDetailsViewModel(dto: AdDetailsResponseDto): DetailsViewModel 
       lastSeenText: dto.seller.lastSeenText,
       replySpeedText: dto.seller.replySpeedText,
     },
-    images: dto.images.map((x) => ({ id: x.id, uri: x.uri })),
+    images: (dto.images ?? []).map((x) => ({ id: x.id, uri: x.uri })),
   };
 }
 

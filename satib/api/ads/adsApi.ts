@@ -6,6 +6,8 @@ import type {
   AdListItemDto,
   AdListResponseDto,
   AdsCursorPaginationResponseDto,
+  AdDetailsResponseDto,
+  AdDetailsSellerDto,
   ArchiveAdResponseDto,
   BumpFreeResponseDto,
   DirectPromoteAdDto,
@@ -15,6 +17,89 @@ import type {
 type AdsApiDeps = {
   baseUrl?: string | null;
 };
+
+/**
+ * Дополняет DTO деталей из плоских/legacy полей ответа (моки, промежуточные версии API).
+ */
+function mergeAdDetailsResponse(data: AdDetailsResponseDto, requestedId: string): AdDetailsResponseDto {
+  const x = data as AdDetailsResponseDto & {
+    publishedAt?: string;
+    createdAt?: string;
+    views?: number;
+    publicListingNumber?: string;
+    photos?: Array<{ id: string; url: string }> | null;
+    user?: { user?: { id?: string; name?: string | null; phone?: string | null; totalReviews?: number | null; rating?: number | null } | null; avatarUrl?: string | null } | null;
+    price?: number | null;
+    currency?: string | null;
+    region_name?: string | null;
+    city_name?: string | null;
+  };
+  const lm = data.listingMeta;
+  const listingNumber =
+    (lm?.listingNumber != null && String(lm.listingNumber).trim().length > 0 && String(lm.listingNumber)) ||
+    (typeof x.publicListingNumber === 'string' && x.publicListingNumber.trim().length > 0 ? x.publicListingNumber : '') ||
+    requestedId;
+  const publishedAtRaw =
+    (lm?.publishedAt != null && String(lm.publishedAt).trim().length > 0 && String(lm.publishedAt)) ||
+    (typeof x.publishedAt === 'string' && x.publishedAt.length > 0 ? x.publishedAt : '') ||
+    (typeof x.createdAt === 'string' && x.createdAt.length > 0 ? x.createdAt : '');
+  let views = 0;
+  if (typeof lm?.views === 'number' && Number.isFinite(lm.views)) {
+    views = Math.max(0, Math.floor(lm.views));
+  } else if (typeof x.views === 'number' && Number.isFinite(x.views)) {
+    views = Math.max(0, Math.floor(x.views));
+  }
+
+  const s = data.seller as AdDetailsSellerDto | undefined;
+  const legacyUser = x.user?.user ?? null;
+  const legacyUserName = legacyUser?.name ?? '';
+  const legacyRating = typeof legacyUser?.rating === 'number' ? legacyUser.rating : 0;
+  const legacyTotalReviews = typeof legacyUser?.totalReviews === 'number' ? legacyUser.totalReviews : 0;
+  const seller: AdDetailsSellerDto = {
+    id: s?.id ?? legacyUser?.id ?? '',
+    name: s?.name ?? legacyUserName,
+    avatarUrl: s?.avatarUrl ?? x.user?.avatarUrl ?? null,
+    ratingText: s?.ratingText ?? (legacyRating ? `${legacyRating.toFixed(1)}` : ''),
+    reviewsText: s?.reviewsText ?? (legacyTotalReviews ? `${legacyTotalReviews}` : ''),
+    reviewsUrl: s?.reviewsUrl ?? null,
+    lastSeenText: s?.lastSeenText ?? '',
+    replySpeedText: s?.replySpeedText ?? '',
+    phone: s?.phone ?? null,
+  };
+
+  const images =
+    Array.isArray(data.images) && data.images.length > 0
+      ? data.images
+      : Array.isArray(x.photos)
+        ? x.photos.map((p) => ({ id: p.id, uri: p.url }))
+        : [];
+
+  const quickQuestions =
+    Array.isArray(data.quickQuestions) && data.quickQuestions.length > 0
+      ? data.quickQuestions
+      : ['Здравствуйте! Актуально?', 'Можно фото/видео?', 'Какой торг возможен?', 'Где можно посмотреть?'];
+
+  const characteristics =
+    Array.isArray(data.characteristics) && data.characteristics.length > 0
+      ? data.characteristics
+      : [
+          ...(x.price != null && x.currency ? [{ id: 'price', label: 'Цена', value: `${x.price} ${x.currency}` }] : []),
+          ...((x.city_name || x.region_name) ? [{ id: 'location', label: 'Локация', value: [x.city_name, x.region_name].filter(Boolean).join(', ') }] : []),
+        ];
+
+  return {
+    ...data,
+    listingMeta: {
+      listingNumber,
+      publishedAt: publishedAtRaw,
+      views,
+    },
+    seller,
+    images,
+    quickQuestions,
+    characteristics,
+  };
+}
 
 export type GetMyAdsParams = {
   search?: string;
@@ -114,6 +199,13 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
     return normalizeMyAdsResponse(resp.data);
   }
 
+  async function getAdDetails(id: string): Promise<AdDetailsResponseDto> {
+    if (shouldLog) logger.info('ads.details.request', redactFields({ id }));
+    const resp = await http.get<AdDetailsResponseDto>(`/ads/${encodeURIComponent(id)}`);
+    if (shouldLog) logger.info('ads.details.response', redactFields({ status: resp.status, id }));
+    return mergeAdDetailsResponse(resp.data, id);
+  }
+
   async function promoteAd(adId: string, payload: DirectPromoteAdDto): Promise<PromoteAdResponseDto> {
     if (shouldLog) {
       logger.info('ads.promote.request', redactFields({ adId, method: payload?.method, servicesCount: payload?.services?.length ?? 0 }));
@@ -140,6 +232,7 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
   return {
     getAds,
     getRecommendedAds,
+    getAdDetails,
     getMyAds,
     promoteAd,
     bumpFree,
@@ -149,5 +242,5 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
 
 export const adsApi = createAdsApi();
 
-export type { AdListItemDto, AdListResponseDto };
+export type { AdListItemDto, AdListResponseDto, AdDetailsResponseDto };
 

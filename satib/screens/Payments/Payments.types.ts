@@ -11,6 +11,12 @@ export type PaymentItemModel = {
   validUntilText?: string;
   orderNumberText: string;
   dateText: string;
+  /** Для операций продвижения: открыть соответствующее объявление (Details.itemId). */
+  targetAdId?: string;
+  /** Опционально для передачи в Details.title. */
+  targetAdTitle?: string;
+  /** Для локальной сортировки (в абсолюте, без форматирования). */
+  amountValue?: number;
 };
 
 export type PaymentsViewProps = {
@@ -21,8 +27,17 @@ export type PaymentsViewProps = {
   sortOptions: SortSelectOption[];
   selectedSortId: string;
   items: PaymentItemModel[];
+  searchValue: string;
+  searchModalVisible: boolean;
+  isRefreshing: boolean;
+  isLoadingMore: boolean;
   onPressBack: () => void;
   onSelectSorting: (id: string) => void;
   onPressSearch: () => void;
+  onCloseSearchModal: () => void;
+  onApplySearch: (value: string) => void;
+  onPressItem: (item: PaymentItemModel) => void;
+  onRefresh: () => void;
+  onLoadMore: () => void;
 };
 

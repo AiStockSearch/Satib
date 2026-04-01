@@ -29,7 +29,9 @@ export const EditEmailView = memo(function EditEmailView({
 
   return (
     <View style={[styles.screen, { backgroundColor: theme.colors.backgroundSubdued }]}>
-      <AppHeader title={title} canGoBack onPressBack={onPressBack} />
+      <AppHeader 
+      variant='light'
+      title={title} canGoBack onPressBack={onPressBack} />
 
       <View style={styles.content} testID='edit-email-form'>
         <AppTextField

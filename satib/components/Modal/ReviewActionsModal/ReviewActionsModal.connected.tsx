@@ -5,7 +5,10 @@ import { useLingui } from '@lingui/react';
 import { ReviewActionsModalScreen } from './ReviewActionsModal.screen';
 import type { ReviewActionItem, ReviewActionsModalProps } from './ReviewActionsModal.types';
 
-const DEFAULT_ACTIONS: ReviewActionItem[] = [{ id: 'report', label: 'Пожаловаться', iconName: 'exclamationmark.shield' }];
+const DEFAULT_ACTIONS: ReviewActionItem[] = [
+  { id: 'report', label: 'Пожаловаться', iconName: 'exclamationmark.shield' },
+  { id: 'close', label: 'Закрыть', iconName: 'xmark' },
+];
 
 export function ReviewActionsModalConnected({
   visible,

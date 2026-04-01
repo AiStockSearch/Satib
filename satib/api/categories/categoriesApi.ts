@@ -101,18 +101,20 @@ function normalizeCategoryCardResponse(id: string, input: unknown): CategoryCard
     return { id, slug: '', title: '', path: '', children: [], breadcrumbs: [] };
   }
   const x = input as any;
+  /** Бэк часто отдаёт `CategoryCardResponseDto` с вложенным `category`. */
+  const inner = x.category && typeof x.category === 'object' ? x.category : x;
   const normalizeLeaf = (leaf: any) => ({
     id: typeof leaf?.id === 'string' ? leaf.id : '',
     slug: typeof leaf?.slug === 'string' ? leaf.slug : '',
     title: typeof leaf?.title === 'string' ? leaf.title : '',
   });
   return {
-    id: typeof x.id === 'string' ? x.id : id,
-    slug: typeof x.slug === 'string' ? x.slug : '',
-    title: typeof x.title === 'string' ? x.title : '',
-    path: typeof x.path === 'string' ? x.path : '',
-    children: Array.isArray(x.children) ? x.children.map(normalizeLeaf) : [],
-    breadcrumbs: Array.isArray(x.breadcrumbs) ? x.breadcrumbs.map(normalizeLeaf) : [],
+    id: typeof inner.id === 'string' ? inner.id : id,
+    slug: typeof inner.slug === 'string' ? inner.slug : '',
+    title: typeof inner.title === 'string' ? inner.title : '',
+    path: typeof inner.path === 'string' ? inner.path : '',
+    children: Array.isArray(inner.children) ? inner.children.map(normalizeLeaf) : [],
+    breadcrumbs: Array.isArray(inner.breadcrumbs) ? inner.breadcrumbs.map(normalizeLeaf) : [],
   };
 }
 

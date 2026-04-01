@@ -26,6 +26,7 @@ export const ListingDetailsAskSection = memo(function ListingDetailsAskSection({
   listingMeta,
   onPressReport,
 }: Props) {
+  const safeQuickQuestions = quickQuestions ?? [];
   const theme = useTheme<AppRestyleTheme>();
   const shared = useListingDetailsSharedStyles();
   const styles = useMemo(
@@ -116,7 +117,7 @@ export const ListingDetailsAskSection = memo(function ListingDetailsAskSection({
         </Pressable>
       </View>
       <View style={styles.quickQuestionsRow}>
-        {quickQuestions.map((item, index) => (
+        {safeQuickQuestions.map((item, index) => (
           <Pressable
             key={`quick-q-${index}-${item}`}
             style={styles.quickQuestionChip}

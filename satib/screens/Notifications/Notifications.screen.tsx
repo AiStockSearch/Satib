@@ -94,10 +94,10 @@ export const NotificationsView = memo(function NotificationsView(props: Notifica
   return (
     <View style={styles.screen}>
       <AppHeader
+      variant='light'
         title={headerTitle}
         canGoBack
         onPressBack={onPressBack}
-        variant='light'
         backgroundColor={theme.colors.settingsScreenCanvas}
         rightActions={
           canReadAll

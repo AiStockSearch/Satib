@@ -1,5 +1,5 @@
 import React, { memo, useCallback } from 'react';
-import { FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, StyleSheet, View } from 'react-native';
 
 import { SymbolView } from 'expo-symbols';
 
@@ -10,6 +10,7 @@ import { s, vs } from '@/utils/scale';
 
 import type { PaymentItemModel, PaymentsViewProps } from './Payments.types';
 import { PaymentHistoryCard } from './components/PaymentHistoryCard';
+import { PaymentsSearchModal } from './components/PaymentsSearchModal';
 
 export const PaymentsView = memo(function PaymentsView({
   screenBg,
@@ -19,18 +20,31 @@ export const PaymentsView = memo(function PaymentsView({
   sortOptions,
   selectedSortId,
   items,
+  searchValue,
+  searchModalVisible,
+  isRefreshing,
+  isLoadingMore,
   onPressBack,
   onSelectSorting,
   onPressSearch,
+  onCloseSearchModal,
+  onApplySearch,
+  onPressItem,
+  onRefresh,
+  onLoadMore,
 }: PaymentsViewProps) {
   const renderItem = useCallback(
-    ({ item }: { item: PaymentItemModel }) => <PaymentHistoryCard item={item} />,
-    []
+    ({ item }: { item: PaymentItemModel }) => (
+      <PaymentHistoryCard item={item} onPress={() => onPressItem(item)} />
+    ),
+    [onPressItem]
   );
 
   return (
     <View style={[styles.screen, { backgroundColor: screenBg }]} testID='payments-screen'>
-      <AppHeader title={headerTitle} canGoBack onPressBack={onPressBack} />
+      <AppHeader 
+      variant='light'
+      title={headerTitle} canGoBack onPressBack={onPressBack} />
 
       <View style={styles.filterRow}>
         <View style={styles.filterBtn}>
@@ -55,11 +69,26 @@ export const PaymentsView = memo(function PaymentsView({
         keyExtractor={(item) => item.id}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
+        refreshing={isRefreshing}
+        onRefresh={onRefresh}
+        onEndReached={onLoadMore}
+        onEndReachedThreshold={0.6}
         ItemSeparatorComponent={() => <View style={styles.separator} />}
         contentContainerStyle={styles.listContent}
-        ListFooterComponent={<View style={{ height: TAB_BAR_HEIGHT + vs(20) }} />}
+        ListFooterComponent={
+          <View style={styles.listFooter}>
+            {isLoadingMore ? <ActivityIndicator size='small' color='hsla(0, 0%, 0%, 0.35)' /> : null}
+            <View style={styles.footerSpacer} />
+          </View>
+        }
       />
 
+      <PaymentsSearchModal
+        visible={searchModalVisible}
+        value={searchValue}
+        onClose={onCloseSearchModal}
+        onApply={onApplySearch}
+      />
     </View>
   );
 });
@@ -94,6 +123,12 @@ const styles = StyleSheet.create({
   listContent: {
     paddingHorizontal: s(16),
     paddingBottom: vs(12),
+  },
+  listFooter: {
+    alignItems: 'center',
+  },
+  footerSpacer: {
+    height: TAB_BAR_HEIGHT + vs(20),
   },
   separator: { height: vs(8) },
 });

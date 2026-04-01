@@ -98,7 +98,7 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
   return (
     <View style={[styles.screen, { backgroundColor: '#fff' }]}>
       <AppHeader
-        variant='listing'
+        variant='light'
         title={headerTitle}
         canGoBack
         onPressBack={onPressBack}

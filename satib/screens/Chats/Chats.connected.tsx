@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useMemo } from 'react';
+import React, { memo, useCallback, useMemo, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
@@ -6,66 +6,77 @@ import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
 import { useTheme } from '@shopify/restyle';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 import type { AppRestyleTheme } from '@/theme';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import type { AppStackParamList, ChatStackParamList } from '@/navigation/types';
+import { chatsApi, type ChatListItemDto } from '@/api/chats';
+import { getSatibServerBaseUrl } from '@/api/config';
+import { startChatsRealtime } from '@/api/chats/chatsRealtime';
+import { SearchableListModal } from '@/components/Modal/SearchableListModal';
+import type { SearchSubmitPayload } from '@/components/Modal/SearchableListModal';
+import { useModalVisible } from '@/wrapper/Modal/action.modal';
 
 import { ChatsView } from './Chats.screen';
 import type { ChatItemModel, ChatsViewProps } from './Chats.types';
 
-const chatsMock: ChatItemModel[] = [
-  {
-    id: '1',
-    avatarLetter: 'A',
+function formatTimeHHmm(iso: string | null): string {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  return `${hh}:${mm}`;
+}
+
+function mapChatToVm(dto: ChatListItemDto): ChatItemModel {
+  const title = dto.companionId || 'Чат';
+  const adTitle = dto.ad?.title ?? 'Объявление недоступно';
+  const priceText =
+    dto.ad?.price?.value != null && dto.ad?.price?.currency ? `${dto.ad.price.value} ${dto.ad.price.currency}` : '';
+  const productText = priceText ? `${adTitle} · ${priceText}` : adTitle;
+
+  return {
+    id: dto.chatId,
+    avatarLetter: title.slice(0, 1).toUpperCase(),
     avatarVariant: 'default',
-    title: 'Павлюк Александр',
-    productText: 'Dell Latitude 7490/FUL... · 250 000 сум',
-    previewText: 'Добрый день, подскажите какая...',
-    timeText: '18:30',
-    unreadCount: 2,
-    isPinned: true,
-    hasProductThumb: true,
-  },
-  {
-    id: '2',
-    avatarLetter: 'A',
-    avatarVariant: 'default',
-    title: 'Павлюк Александр',
-    productText: 'Dell Latitude 7490/FUL... · 250 000 сум',
-    previewText: 'Добрый день, подскажите какая...',
-    timeText: '18:30',
-    unreadCount: 2,
-    isPinned: true,
-    isRead: true,
-    hasProductThumb: true,
-  },
-  {
-    id: '3',
-    avatarVariant: 'female',
-    title: 'Пользователь удалён',
-    productText: 'Объявление недоступно',
-    previewText: 'Добрый день, подскажите какая операция...',
-    timeText: '18:30',
-    hasProductThumb: false,
-  },
-  {
-    id: '4',
-    avatarLetter: 'A',
-    avatarVariant: 'default',
-    title: 'Павлюк Александр',
-    productText: 'Dell Latitude 7490/FUL... · 250 000 сум',
-    previewText: 'Добрый день, подскажите какая операция...',
-    timeText: '18:30',
-    isRead: true,
-    hasProductThumb: true,
-  },
-];
+    title,
+    productText,
+    previewText: dto.lastMessagePreview ?? '',
+    timeText: formatTimeHHmm(dto.lastMessageAt ?? dto.lastActivityAt),
+    unreadCount: dto.isUnread ? 1 : 0,
+    isPinned: Boolean(dto.pinnedAt),
+    isRead: !dto.isUnread,
+    hasProductThumb: Boolean(dto.ad?.id),
+  };
+}
 
 export const ChatsScreen = memo(function ChatsScreen() {
   const { i18n } = useLingui();
   const theme = useTheme<AppRestyleTheme>();
   const navigation = useNavigation<NativeStackNavigationProp<ChatStackParamList>>();
+  const qc = useQueryClient();
+  const { visible: filterVisible, show: showFilter, hide: hideFilter } = useModalVisible();
+  const { visible: searchVisible, show: showSearch, hide: hideSearch } = useModalVisible();
+
+  const [filter, setFilter] = useState<'all' | 'archived' | 'unread' | 'important'>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+
+  // Optional realtime (Socket.io): enables fast invalidation, HTTP remains source of truth.
+  React.useEffect(() => {
+    const enabled = String(process.env.EXPO_PUBLIC_SATIB_CHAT_REALTIME ?? '').trim() === '1';
+    const baseUrl = getSatibServerBaseUrl();
+    const stop = startChatsRealtime({ enabled, serverUrl: baseUrl, queryClient: qc });
+    return () => stop?.();
+  }, [qc]);
+
+  const chatsQuery = useQuery({
+    queryKey: ['chats', 'list', { filter, search: searchQuery }],
+    queryFn: () => chatsApi.getChats({ filter, search: searchQuery }),
+    retry: 1,
+    staleTime: 10_000,
+  });
 
   const onPressBack = useCallback(() => {
     if (navigation.canGoBack()) {
@@ -83,22 +94,105 @@ export const ChatsScreen = memo(function ChatsScreen() {
     [navigation]
   );
 
+  const filterLabel = useMemo(() => {
+    if (filter === 'archived') return i18n._(t`Архив`);
+    if (filter === 'unread') return i18n._(t`Непрочитанные`);
+    if (filter === 'important') return i18n._(t`Важные`);
+    return i18n._(t`Все сообщения`);
+  }, [filter, i18n]);
+
+  const filterItems = useMemo(
+    () => [
+      { id: 'all', label: i18n._(t`Все сообщения`) },
+      { id: 'unread', label: i18n._(t`Непрочитанные`) },
+      { id: 'important', label: i18n._(t`Важные`) },
+      { id: 'archived', label: i18n._(t`Архив`) },
+    ],
+    [i18n]
+  );
+
+  const onFilterSelect = useCallback(
+    (ids: string[]) => {
+      const next = (ids[0] ?? 'all') as any;
+      if (next === 'all' || next === 'archived' || next === 'unread' || next === 'important') {
+        setFilter(next);
+      }
+    },
+    []
+  );
+
+  const searchItems = useMemo(() => {
+    return (chatsQuery.data ?? []).map(mapChatToVm).map((x) => ({
+      id: x.id,
+      label: x.title,
+      subtitle: x.previewText || x.productText,
+      keywords: [x.productText, x.previewText].filter(Boolean),
+    }));
+  }, [chatsQuery.data]);
+
+  const onSubmitSearchSelection = useCallback(
+    (payload: SearchSubmitPayload) => {
+      const id = payload.selectedIds[0];
+      if (id === '__clear__') {
+        setSearchQuery('');
+        return;
+      }
+      if (!id) return;
+      const chat = (chatsQuery.data ?? []).find((x) => x.chatId === id);
+      const title = chat?.companionId ?? 'Чат';
+      navigation.navigate(APP_ROUTER.ChatDialog, { chatId: id, title });
+    },
+    [chatsQuery.data, navigation]
+  );
+
   const viewProps = useMemo<ChatsViewProps>(
     () => ({
       screenBg: theme.colors.chatListScreenCanvas,
       title: i18n._(t`Мои сообщения`),
-      filterLabel: i18n._(t`Все сообщения`),
+      filterLabel,
       supportTitle: i18n._(t`Чат-поддержка`),
       supportSubtitle: i18n._(t`Мы готовы Вам помочь 24/7`),
-      chats: chatsMock,
+      chats: (chatsQuery.data ?? []).map(mapChatToVm),
       onPressBack,
       onPressChat,
-      onPressFilter: () => undefined,
-      onPressSearch: () => undefined,
+      onPressFilter: showFilter,
+      onPressSearch: showSearch,
     }),
-    [i18n, onPressBack, onPressChat, theme.colors.chatListScreenCanvas]
+    [chatsQuery.data, filterLabel, i18n, onPressBack, onPressChat, showFilter, showSearch, theme.colors.chatListScreenCanvas]
   );
 
-  return <ChatsView {...viewProps} />;
+  return (
+    <>
+      <ChatsView {...viewProps} />
+      <SearchableListModal
+        visible={filterVisible}
+        title={i18n._(t`Фильтр чатов`)}
+        closeLabel={i18n._(t`Закрыть`)}
+        searchEnabled={false}
+        mode='single'
+        items={filterItems}
+        selectedIds={[filter]}
+        onClose={hideFilter}
+        onChangeSelection={onFilterSelect}
+      />
+      <SearchableListModal
+        visible={searchVisible}
+        title={i18n._(t`Поиск по чатам`)}
+        closeLabel={i18n._(t`Закрыть`)}
+        submitLabel={i18n._(t`Открыть`)}
+        searchEnabled
+        searchValue={searchQuery}
+        onSearchChange={setSearchQuery}
+        mode='single'
+        items={searchQuery.trim().length ? [{ id: '__clear__', label: i18n._(t`Очистить поиск`) }, ...searchItems] : searchItems}
+        selectedIds={[]}
+        onClose={hideSearch}
+        onSubmitSelection={onSubmitSearchSelection}
+        loading={Boolean(chatsQuery.isFetching)}
+        errorText={chatsQuery.isError ? i18n._(t`Не удалось загрузить чаты`) : null}
+        hasMore={false}
+      />
+    </>
+  );
 });
 

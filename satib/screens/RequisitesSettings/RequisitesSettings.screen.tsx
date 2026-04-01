@@ -52,7 +52,9 @@ export const RequisitesSettingsView = memo(function RequisitesSettingsView({
 
   return (
     <View style={screenThemed.root}>
-      <AppHeader title={title} canGoBack onPressBack={onPressBack} />
+      <AppHeader 
+      variant='light'
+      title={title} canGoBack onPressBack={onPressBack} />
 
       <KeyboardAvoidingView
         style={styles.flex}

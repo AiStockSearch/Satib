@@ -1,6 +1,6 @@
 import React, { memo, useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import type { ImageStyle, ViewStyle } from 'react-native';
+import type { ImageStyle, TextStyle, ViewStyle } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { AppImage } from '@/components/Molecules/AppImage';
 
@@ -14,9 +14,9 @@ import { useListingDetailsSharedStyles } from './useListingDetailsSharedStyles';
 type SimilarCardStyles = {
   similarCard: ViewStyle;
   similarImage: ImageStyle;
-  similarPrice: { marginTop: number; marginHorizontal: number; fontSize: number };
-  similarTitle: { marginTop: number; marginHorizontal: number; fontSize: number };
-  similarLocation: { marginTop: number; marginHorizontal: number; color: string; fontSize: number };
+  similarPrice: TextStyle;
+  similarTitle: TextStyle;
+  similarLocation: TextStyle;
 };
 
 const SimilarCard = memo(function SimilarCard({
@@ -60,6 +60,7 @@ export const ListingDetailsSimilarSection = memo(function ListingDetailsSimilarS
   similarItems,
   onPressSimilarItem,
 }: Props) {
+  const safeSimilarItems = similarItems ?? [];
   const theme = useTheme<AppRestyleTheme>();
   const shared = useListingDetailsSharedStyles();
   const styles = useMemo(
@@ -126,7 +127,7 @@ export const ListingDetailsSimilarSection = memo(function ListingDetailsSimilarS
     similarTitle: styles.similarTitle,
     similarLocation: styles.similarLocation,
   };
-  if(similarItems.length === 0){
+  if (safeSimilarItems.length === 0) {
     return null;
   }
 
@@ -134,7 +135,7 @@ export const ListingDetailsSimilarSection = memo(function ListingDetailsSimilarS
     <View style={shared.section}>
       <Typography variant='title' weight='bold'>{similarTitle}</Typography>
         <View style={styles.similarGrid}>
-          {similarItems.map((item) => (
+          {safeSimilarItems.map((item) => (
             <SimilarCard key={item.id} item={item} onPress={onPressSimilarItem} sx={cardSx} />
           ))}
         </View>

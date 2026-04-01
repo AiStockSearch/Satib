@@ -40,7 +40,12 @@ export const EditContactsView = memo(function EditContactsView({
   const country = getPhoneCountry(phoneCountryId as any);
   return (
     <View style={[styles.screen, { backgroundColor: screenBg }]}>
-      <AppHeader title={title} canGoBack onPressBack={onPressBack} />
+      <AppHeader 
+      
+      variant='light'
+      title={title}
+      canGoBack
+      onPressBack={onPressBack} />
 
       <View style={styles.content} testID='edit-contacts-form'>
         <AppTextField

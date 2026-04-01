@@ -47,6 +47,7 @@ export type NotificationsViewProps = {
   bottomInset: number;
   onPressNotification?: (item: NotificationsItemModel) => void;
   onEndReached?: () => void;
+  isInitialLoading?: boolean;
   isRefreshing?: boolean;
   onRefresh?: () => void;
   readAllLabel?: string;

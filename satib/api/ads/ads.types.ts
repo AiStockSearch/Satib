@@ -95,3 +95,60 @@ export type ArchiveAdResponseDto = {
   status?: AdsServiceAdStatus | string;
 };
 
+// ===== Details (витрина) =====
+export type AdDetailsCharacteristicDto = {
+  id: string;
+  label: string;
+  value: string;
+};
+
+export type AdDetailsSellerDto = {
+  id: string;
+  name: string;
+  avatarUrl?: string | null;
+  ratingText: string;
+  reviewsText: string;
+  reviewsUrl?: string | null;
+  lastSeenText: string;
+  replySpeedText: string;
+  phone?: string | null;
+};
+
+export type AdDetailsListingMetaDto = {
+  listingNumber: string;
+  publishedAt: string;
+  views: number;
+};
+
+export type AdDetailsSimilarItemDto = {
+  id: string;
+  title: string;
+  priceText: string;
+  locationText: string;
+  imageUri: string;
+};
+
+export type AdDetailsImageDto = {
+  id: string;
+  uri: string;
+};
+
+export type AdDetailsResponseDto = {
+  id: string;
+  title: string;
+  priceText: string;
+  statusTags: string[];
+  locationTitle: string;
+  locationSubtitle: string;
+  latitude: number;
+  longitude: number;
+  description: string;
+  characteristics: AdDetailsCharacteristicDto[];
+  seller: AdDetailsSellerDto;
+  quickQuestions: string[];
+  listingMeta: AdDetailsListingMetaDto;
+  similarItems: AdDetailsSimilarItemDto[];
+  images: AdDetailsImageDto[];
+  isFavorite: boolean;
+};
+

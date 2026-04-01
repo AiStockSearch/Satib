@@ -118,7 +118,9 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgb(120,200,140)',
   },
   distPercent: {
-    width: s(28),
+    // 100% must fit in one line; otherwise it wraps and breaks alignment.
+    width: s(40),
+    flexShrink: 0,
     textAlign: 'right',
     color: 'hsla(0, 0%, 0%, 0.55)',
   },

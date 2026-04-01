@@ -17,6 +17,8 @@ import { useModalVisible } from '@/wrapper/Modal/action.modal';
 
 import { ReviewsView } from './Reviews.screen';
 import type { ReviewItemModel, ReviewsDistributionItem, ReviewsViewProps } from './Reviews.types';
+import type { ReviewActionItem } from '@/components/Modal/ReviewActionsModal/ReviewActionsModal.types';
+import type { ReviewPublicDto } from '@/api/reviews/reviews.types';
 import { buildReviewReportReason } from './utils/buildReviewReportReason';
 import { formatReviewsCountLabel } from './utils/formatReviewsCountLabel';
 import {
@@ -95,7 +97,7 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
     adTitleFromRoute.length > 0 ? `${i18n._(t`Товар`)}: ${adTitleFromRoute}` : undefined;
 
   const { data: me, isSuccess: meSuccess } = useUserMeQuery({
-    enabled: !isSellerMode,
+    enabled: true,
   });
 
   const effectiveSellerId = useMemo(() => {
@@ -221,23 +223,127 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
 
   const onPressReviewReply = useCallback(
     (reviewId: string) => {
-      if (isSellerMode) return;
       setSelectedReviewId(reviewId);
       showReviewReplyModal();
     },
-    [isSellerMode, showReviewReplyModal]
+    [showReviewReplyModal]
   );
+
+  const selectedReviewDto = useMemo<ReviewPublicDto | null>(() => {
+    const id = selectedReviewId;
+    if (!hasLiveReviews || !id) return null;
+    return reviewsQuery.data.items.find((x) => x.id === id) ?? null;
+  }, [hasLiveReviews, selectedReviewId, reviewsQuery.data]);
+
+  const isMyBuyerReview = Boolean(selectedReviewDto && me?.id && selectedReviewDto.buyerId === me.id);
+  const isMySellerContext = Boolean(selectedReviewDto && me?.id && selectedReviewDto.sellerId === me.id);
+  const canDeleteMyReply = Boolean(selectedReviewDto && selectedReviewDto.reply?.seller?.id && me?.id && selectedReviewDto.reply.seller.id === me.id);
+
+  const deleteReviewMutation = useMutation({
+    mutationFn: async (reviewId: string) => {
+      await reviewsApi.deleteReview(reviewId);
+    },
+    onSuccess: async () => {
+      hideReviewActionsModal();
+      setSelectedReviewId(null);
+      await queryClient.invalidateQueries({ queryKey: ['reviews', 'bySeller', effectiveSellerId] as const });
+    },
+    onError: () => {
+      Alert.alert(i18n._(t`Ошибка`), i18n._(t`Не удалось удалить отзыв.`));
+    },
+  });
+
+  const deleteReplyMutation = useMutation({
+    mutationFn: async (reviewId: string) => {
+      await reviewsApi.deleteSellerReply(reviewId);
+    },
+    onSuccess: async () => {
+      hideReviewActionsModal();
+      setSelectedReviewId(null);
+      await queryClient.invalidateQueries({ queryKey: ['reviews', 'bySeller', effectiveSellerId] as const });
+    },
+    onError: () => {
+      Alert.alert(i18n._(t`Ошибка`), i18n._(t`Не удалось удалить комментарий.`));
+    },
+  });
+
+  const reviewActions = useMemo<ReviewActionItem[]>(() => {
+    const actions: ReviewActionItem[] = [];
+
+    if (isMySellerContext && selectedReviewDto) {
+      if (selectedReviewDto.reply) {
+        if (canDeleteMyReply) actions.push({ id: 'delete-reply', label: i18n._(t`Удалить комментарий`), iconName: 'trash' });
+      } else {
+        actions.push({ id: 'reply', label: i18n._(t`Ответить`), iconName: 'square.and.pencil' });
+      }
+      actions.push({ id: 'close', label: i18n._(t`Закрыть`), iconName: 'xmark' });
+      return actions;
+    }
+
+    if (isMyBuyerReview) {
+      actions.push({ id: 'delete-review', label: i18n._(t`Удалить отзыв`), iconName: 'trash' });
+      actions.push({ id: 'close', label: i18n._(t`Закрыть`), iconName: 'xmark' });
+      return actions;
+    }
+
+    // fallback for non-owned reviews
+    actions.push({ id: 'report', label: i18n._(t`Пожаловаться`), iconName: 'exclamationmark.shield' });
+    actions.push({ id: 'close', label: i18n._(t`Закрыть`), iconName: 'xmark' });
+    return actions;
+  }, [i18n, isMySellerContext, isMyBuyerReview, selectedReviewDto, canDeleteMyReply]);
 
   const onSelectReviewAction = useCallback(
     (actionId: string) => {
-      if (actionId !== 'report') {
+      const id = selectedReviewId;
+      if (actionId === 'close') {
         hideReviewActionsModal();
         return;
       }
+      if (actionId === 'reply') {
+        hideReviewActionsModal();
+        showReviewReplyModal();
+        return;
+      }
+      if (actionId === 'report') {
+        hideReviewActionsModal();
+        showReviewReportModal();
+        return;
+      }
+      if (actionId === 'delete-review' && id && isMyBuyerReview) {
+        Alert.alert(
+          i18n._(t`Удалить отзыв?`),
+          i18n._(t`Отзыв будет удалён без возможности восстановления.`),
+          [
+            { text: i18n._(t`Отмена`), style: 'cancel' },
+            { text: i18n._(t`Удалить`), style: 'destructive', onPress: () => deleteReviewMutation.mutate(id) },
+          ]
+        );
+        return;
+      }
+      if (actionId === 'delete-reply' && id && canDeleteMyReply) {
+        Alert.alert(
+          i18n._(t`Удалить комментарий?`),
+          i18n._(t`Комментарий будет удалён без возможности восстановления.`),
+          [
+            { text: i18n._(t`Отмена`), style: 'cancel' },
+            { text: i18n._(t`Удалить`), style: 'destructive', onPress: () => deleteReplyMutation.mutate(id) },
+          ]
+        );
+        return;
+      }
       hideReviewActionsModal();
-      showReviewReportModal();
     },
-    [hideReviewActionsModal, showReviewReportModal]
+    [
+      selectedReviewId,
+      hideReviewActionsModal,
+      showReviewReplyModal,
+      showReviewReportModal,
+      i18n,
+      isMyBuyerReview,
+      canDeleteMyReply,
+      deleteReviewMutation,
+      deleteReplyMutation,
+    ]
   );
 
   const onToggleReviewReportReason = useCallback((reasonId: string) => {
@@ -266,14 +372,14 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
   const onSubmitReviewReply = useCallback(() => {
     const id = selectedReviewId;
     const text = reviewReplyText.trim();
-    if (hasLiveReviews && id && text.length > 0 && !isSellerMode) {
+    if (hasLiveReviews && id && text.length > 0 && isMySellerContext) {
       replyMutation.mutate({ reviewId: id, text });
       return;
     }
     hideReviewReplyModal();
     setReviewReplyText('');
     setSelectedReviewId(null);
-  }, [hasLiveReviews, selectedReviewId, reviewReplyText, isSellerMode, replyMutation, hideReviewReplyModal]);
+  }, [hasLiveReviews, selectedReviewId, reviewReplyText, isMySellerContext, replyMutation, hideReviewReplyModal]);
 
   const onPressCreateReview = useCallback(() => {
     showCreateReviewModal();
@@ -312,8 +418,9 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
       onPressBack,
       onPressReviewMore,
       onPressReviewReply,
-      canReplyToReviews: !isSellerMode,
+      canReplyToReviews: isMySellerContext,
       reviewActionsModalVisible,
+      reviewActions,
       onCloseReviewActionsModal: hideReviewActionsModal,
       onSelectReviewAction,
       reviewReportModalVisible,
@@ -357,6 +464,7 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
       onPressReviewMore,
       onPressReviewReply,
       reviewActionsModalVisible,
+      reviewActions,
       hideReviewActionsModal,
       onSelectReviewAction,
       reviewReportModalVisible,

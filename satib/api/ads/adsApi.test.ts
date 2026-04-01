@@ -13,6 +13,12 @@ jest.mock('@/api/http/axiosClient', () => {
       };
       return http as AxiosInstance;
     }),
+    createPublicAxiosClient: jest.fn(() => {
+      const http: Partial<AxiosInstance> = {
+        get: jest.fn(async () => ({ status: 200, data: { data: [], nextCursor: null, hasMore: false } })),
+      };
+      return http as AxiosInstance;
+    }),
   };
 });
 

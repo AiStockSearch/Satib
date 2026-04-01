@@ -4,7 +4,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RouteProp } from '@react-navigation/native';
 
 import { useTheme } from '@shopify/restyle';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 
 import type { AppRestyleTheme } from '@/theme';
 import { ActionModal } from '@/components/Modal/ActionModal';
@@ -13,33 +13,14 @@ import { StatusModal } from '@/components/Modal/StatusModal';
 import type { ChatStackParamList } from '@/navigation/types';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
 import { chatsApi, type MessageDto } from '@/api/chats';
+import { getSatibServerBaseUrl } from '@/api/config';
+import { startChatsRealtime } from '@/api/chats/chatsRealtime';
 
 import { ChatDialogView } from './ChatDialog.screen';
 import type { ChatDialogMessageModel, ChatDialogViewProps } from './ChatDialog.types';
 
 type ChatDialogNavigation = NativeStackNavigationProp<ChatStackParamList, 'ChatDialog'>;
 type ChatDialogRoute = RouteProp<ChatStackParamList, 'ChatDialog'>;
-
-const messagesMock: ChatDialogMessageModel[] = [
-  {
-    id: '1',
-    text: 'Здравствуйте! А какая модель колонки?',
-    timeText: '18:12',
-    isMine: false,
-  },
-  {
-    id: '2',
-    text: 'Добрый день!',
-    timeText: '18:16',
-    isMine: true,
-  },
-  {
-    id: '3',
-    text: 'JBL PartyBox 310, обладают мощным звуком и хорошей функциональностью.',
-    timeText: '18:16',
-    isMine: true,
-  },
-];
 
 function formatTimeHHmm(iso: string): string {
   const d = new Date(iso);
@@ -68,22 +49,53 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
   const { visible: blockConfirmVisible, show: showBlockConfirm, hide: hideBlockConfirm } = useModalVisible();
   const { visible: blockedVisible, show: showBlockedSuccess, hide: hideBlockedSuccess } = useModalVisible();
   const { visible: deleteChatVisible, show: showDeleteChat, hide: hideDeleteChat } = useModalVisible();
+  const { visible: searchVisible, show: showSearch, hide: hideSearch } = useModalVisible();
   const [draftMessage, setDraftMessage] = useState('');
+  const [messagesSearch, setMessagesSearch] = useState('');
+  const LIMIT = 50;
 
   const chatId = route.params?.chatId ?? '';
 
-  const messagesQuery = useQuery({
-    queryKey: ['chats', 'messages', chatId],
+  React.useEffect(() => {
+    const enabled = String(process.env.EXPO_PUBLIC_SATIB_CHAT_REALTIME ?? '').trim() === '1';
+    const baseUrl = getSatibServerBaseUrl();
+    const stop = startChatsRealtime({ enabled, serverUrl: baseUrl, queryClient: qc });
+    return () => stop?.();
+  }, [qc]);
+
+  const messagesQuery = useInfiniteQuery({
+    queryKey: ['chats', 'messages', chatId, { search: messagesSearch }],
     enabled: chatId.length > 0,
-    queryFn: () => chatsApi.getMessages(chatId),
+    initialPageParam: '' as string,
+    queryFn: ({ pageParam }) =>
+      chatsApi.getMessages(chatId, {
+        order: 'desc',
+        limit: LIMIT,
+        cursor: pageParam || undefined,
+        search: messagesSearch || undefined,
+      }),
+    getNextPageParam: (lastPage) => {
+      if (lastPage.length < LIMIT) return undefined;
+      const oldest = lastPage[lastPage.length - 1];
+      return oldest?.createdAt ?? undefined;
+    },
     retry: 1,
     staleTime: 10_000,
   });
+
+  const flatMessages = useMemo(() => {
+    const pages = messagesQuery.data?.pages ?? [];
+    // We fetch desc pages; merge and present asc.
+    const mergedDesc = pages.flat();
+    const asc = [...mergedDesc].sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
+    return asc;
+  }, [messagesQuery.data]);
 
   const sendMutation = useMutation({
     mutationFn: (content: string) => chatsApi.sendMessage(chatId, content),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ['chats', 'messages', chatId] });
+      void qc.invalidateQueries({ queryKey: ['chats', 'list'] });
     },
   });
 
@@ -102,6 +114,10 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
   const onMenuSelect = useCallback((selectedIds: string[]) => {
     const selected = selectedIds[0];
     hideMenu();
+    if (selected === 'search-messages') {
+      showSearch();
+      return;
+    }
     if (selected === 'block-user') {
       showBlockConfirm();
       return;
@@ -109,13 +125,20 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
     if (selected === 'delete-chat') {
       showDeleteChat();
     }
-  }, [hideMenu, showBlockConfirm, showDeleteChat]);
+  }, [hideMenu, showBlockConfirm, showDeleteChat, showSearch]);
 
   const viewProps = useMemo<ChatDialogViewProps>(
     () => ({
       screenBg: theme.colors.chatDialogScreenCanvas,
       title: route.params?.title ?? 'Чат',
-      messages: (messagesQuery.data ?? []).map(mapMessageToVm).length ? (messagesQuery.data ?? []).map(mapMessageToVm) : messagesMock,
+      messages: flatMessages.map(mapMessageToVm),
+      messagesSearchQuery: messagesSearch,
+      canLoadMore: Boolean(messagesQuery.hasNextPage),
+      isLoadingMore: Boolean(messagesQuery.isFetchingNextPage),
+      onLoadMore: () => {
+        if (!messagesQuery.hasNextPage || messagesQuery.isFetchingNextPage) return;
+        void messagesQuery.fetchNextPage();
+      },
       draftMessage,
       onPressBack,
       onPressMenu,
@@ -127,7 +150,20 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
         sendMutation.mutate(text);
       },
     }),
-    [chatId, draftMessage, messagesQuery.data, onPressBack, onPressMenu, route.params?.title, sendMutation, theme.colors.chatDialogScreenCanvas]
+    [
+      chatId,
+      draftMessage,
+      flatMessages,
+      messagesQuery.fetchNextPage,
+      messagesQuery.hasNextPage,
+      messagesQuery.isFetchingNextPage,
+      messagesSearch,
+      onPressBack,
+      onPressMenu,
+      route.params?.title,
+      sendMutation,
+      theme.colors.chatDialogScreenCanvas,
+    ]
   );
 
   return (
@@ -140,11 +176,29 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
         mode='single'
         searchEnabled={false}
         items={[
+          { id: 'search-messages', label: 'Поиск по сообщениям' },
           { id: 'block-user', label: 'Заблокировать пользователя' },
           { id: 'delete-chat', label: 'Удалить чат' },
         ]}
         onClose={hideMenu}
         onChangeSelection={onMenuSelect}
+      />
+      <SearchableListModal
+        visible={searchVisible}
+        title='Поиск по сообщениям'
+        closeLabel='Закрыть'
+        submitLabel='Применить'
+        mode='single'
+        searchEnabled
+        items={messagesSearch.trim().length ? [{ id: '__clear__', label: 'Очистить поиск' }] : []}
+        selectedIds={[]}
+        searchValue={messagesSearch}
+        onSearchChange={setMessagesSearch}
+        onClose={hideSearch}
+        onSubmitSelection={(payload) => {
+          if (payload.selectedIds[0] === '__clear__') setMessagesSearch('');
+          hideSearch();
+        }}
       />
       <ActionModal
         visible={blockConfirmVisible}

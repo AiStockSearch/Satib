@@ -5,6 +5,11 @@
 
 export type UserMeLang = 'uz' | 'ru' | 'en';
 
+export type UserAvatarDto = {
+  url: string;
+  position: number;
+};
+
 /** Subset of UserMeFullResponseDto — arrays optional for tolerant parsing. */
 export type UserMeFullResponseDto = {
   id: string;
@@ -24,6 +29,7 @@ export type UserMeFullResponseDto = {
   totalReviews?: number;
   averageRating?: string | null;
   ratingSum?: number;
+  avatars?: UserAvatarDto[];
   NotificationSettings?: NotificationSettingsDto | null;
   Requisites?: UserRequisitesDto | null;
 };

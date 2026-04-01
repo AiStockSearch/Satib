@@ -38,7 +38,9 @@ export const NotificationsSettingsView = memo(function NotificationsSettingsView
 
   return (
     <View style={styles.screen}>
-      <AppHeader title={headerTitle} canGoBack onPressBack={onPressBack} variant='listing' />
+      <AppHeader 
+      variant='light'
+      title={headerTitle} canGoBack onPressBack={onPressBack} />
       <Typography weight='light' style={[styles.description, themedStyles.description]}>
         {description}
       </Typography>

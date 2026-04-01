@@ -93,7 +93,7 @@ export function createAuthApi(deps: AuthApiDeps = {}) {
   };
 
   async function persistSetCookieIfNeeded(resp: Pick<AxiosResponse, 'headers'> & { config?: { baseURL?: string } }): Promise<void> {
-    if (authTransport !== 'cookie') return;
+    if (authTransport === 'bearer') return;
     const headers = resp.headers as Record<string, unknown> | undefined;
     if (!headers) return;
     const setCookie = headers['set-cookie'];
@@ -237,6 +237,65 @@ export function createAuthApi(deps: AuthApiDeps = {}) {
         logResponse('auth.refresh.error', {
           endpoint: '/auth/refresh',
           transport: 'cookie',
+          error: getAxiosErrorMeta(err),
+        });
+        throw err;
+      }
+    }
+    if (authTransport === 'hybrid') {
+      // Hybrid: prefer refresh by refreshToken (Bearer), but allow cookie refresh fallback for web-like sessions.
+      if (input.refreshToken?.trim()) {
+        logRequest('auth.refresh.request', {
+          endpoint: '/auth/refresh',
+          transport: 'hybrid',
+          mode: 'bearer',
+          hasRefreshToken: true,
+        });
+        try {
+          const resp = await http.post<RefreshTokensResponseDto>('/auth/refresh', input);
+          await persistSetCookieIfNeeded(resp);
+          logResponse('auth.refresh.response', {
+            endpoint: '/auth/refresh',
+            transport: 'hybrid',
+            mode: 'bearer',
+            status: resp.status,
+            setCookiePresent: hasSetCookieHeader(resp),
+            bodyKeys: resp.data && typeof resp.data === 'object' ? Object.keys(resp.data as any) : null,
+          });
+          return resp.data;
+        } catch (err) {
+          logResponse('auth.refresh.error', {
+            endpoint: '/auth/refresh',
+            transport: 'hybrid',
+            mode: 'bearer',
+            error: getAxiosErrorMeta(err),
+          });
+          throw err;
+        }
+      }
+
+      logRequest('auth.refresh.request', {
+        endpoint: '/auth/refresh',
+        transport: 'hybrid',
+        mode: 'cookie',
+      });
+      try {
+        const resp = await http.post<RefreshTokensResponseDto>('/auth/refresh', {});
+        await persistSetCookieIfNeeded(resp);
+        logResponse('auth.refresh.response', {
+          endpoint: '/auth/refresh',
+          transport: 'hybrid',
+          mode: 'cookie',
+          status: resp.status,
+          setCookiePresent: hasSetCookieHeader(resp),
+          bodyKeys: resp.data && typeof resp.data === 'object' ? Object.keys(resp.data as any) : null,
+        });
+        return resp.data;
+      } catch (err) {
+        logResponse('auth.refresh.error', {
+          endpoint: '/auth/refresh',
+          transport: 'hybrid',
+          mode: 'cookie',
           error: getAxiosErrorMeta(err),
         });
         throw err;

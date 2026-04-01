@@ -1,5 +1,5 @@
 import React, { memo } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Typography } from '@/components/Typography';
 import { s, vs } from '@/utils/scale';
@@ -8,11 +8,18 @@ import type { PaymentItemModel } from '../../Payments.types';
 
 type PaymentHistoryCardProps = {
   item: PaymentItemModel;
+  onPress?: () => void;
 };
 
-export const PaymentHistoryCard = memo(function PaymentHistoryCard({ item }: PaymentHistoryCardProps) {
+export const PaymentHistoryCard = memo(function PaymentHistoryCard({ item, onPress }: PaymentHistoryCardProps) {
   return (
-    <View style={styles.card} testID={`payment-card-${item.id}`}>
+    <Pressable
+      onPress={onPress}
+      disabled={!onPress}
+      style={[styles.card, onPress ? styles.cardInteractive : null]}
+      testID={`payment-card-${item.id}`}
+      accessibilityRole={onPress ? 'button' : undefined}
+    >
       <View style={styles.topRow}>
         <Typography weight='regular' style={styles.title}>
           {item.title}
@@ -48,7 +55,7 @@ export const PaymentHistoryCard = memo(function PaymentHistoryCard({ item }: Pay
           {item.dateText}
         </Typography>
       </View>
-    </View>
+    </Pressable>
   );
 });
 
@@ -66,6 +73,11 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     paddingHorizontal: s(14),
     paddingVertical: vs(12),
+  },
+  cardInteractive: {
+    // small affordance that it is tappable
+    borderWidth: 1,
+    borderColor: 'hsla(0, 0%, 0%, 0.06)',
   },
   topRow: {
     flexDirection: 'row',

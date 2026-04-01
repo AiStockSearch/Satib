@@ -22,8 +22,7 @@ import type { NotificationsViewProps } from './Notifications.types';
 import { getNotificationsInvalidateHandler } from './hooks/notificationsInvalidate';
 import { useNotificationsFeedSections } from './hooks/useNotificationsFeedSections';
 import { useNotificationsSelection } from './hooks/useNotificationsSelection';
-import { View } from 'react-native';
-import { HOME_HEADER_CHROME_BG } from '../Home/Home.screen';
+import { StyleSheet, View } from 'react-native';
 
 export const NotificationsScreen = memo(function NotificationsScreen() {
   const { i18n } = useLingui();
@@ -141,7 +140,7 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
   );
 
   return (
-    <View style={{ flex: 1, backgroundColor: HOME_HEADER_CHROME_BG }}>
+    <View style={[styles.container, { backgroundColor: screenBg }]}>
       <NotificationsView {...viewProps} />
       <ActionModal
         visible={modalVisible}
@@ -155,4 +154,10 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
       />
     </View>
   );
+});
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
 });

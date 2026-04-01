@@ -61,7 +61,7 @@ export const SettingsFlatListScreen = memo(function SettingsFlatListScreen({
 
   return (
     <View style={[styles.screen, { backgroundColor: screenBg }]}>
-      <AppHeader title={headerTitle} canGoBack onPressBack={onPressBack} />
+      <AppHeader variant='light' title={headerTitle} canGoBack onPressBack={onPressBack} />
 
       <FlatList
         data={data}

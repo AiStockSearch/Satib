@@ -1,7 +1,9 @@
 export { adsApi, createAdsApi } from './adsApi';
+export { favoritesApi, createFavoritesApi } from './favoritesApi';
 export type {
   AdListItemDto,
   AdListResponseDto,
+  AdDetailsResponseDto,
   AdsCursorPaginationResponseDto,
   AdsServiceAdStatus,
   ArchiveAdResponseDto,

@@ -4,6 +4,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import { invalidateUserBalanceQueries } from '@/api/users';
+import { usePaymentsTopUpMutation, type PaymentsTopUpMethodDto } from '@/api/payments';
 import { renderPaymentMethodIcon } from '@/assets/icons/payment';
 import { ActionModal } from '@/components/Modal/ActionModal';
 import { useWallet } from '@/core/react/contexts/WalletContext';
@@ -12,6 +13,7 @@ import { StatusModal } from '@/components/Modal/StatusModal';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
 import type { PaymentMethodItem, PaymentMethodSubmitPayload } from '@/components/Modal';
 import { useExternalBrowserFlow } from '@/hooks/useExternalBrowserFlow';
+import { generateIdempotencyKey } from '@/utils/idempotencyKey';
 
 import { MyWalletView } from './MyWallet.screen';
 import type { MyWalletViewProps, WalletTopUpMethod } from './MyWallet.types';
@@ -19,10 +21,16 @@ import type { MyWalletViewProps, WalletTopUpMethod } from './MyWallet.types';
 const amountChips = ['3 000', '10 000', '50 000'] as const;
 
 const paymentMethods: WalletTopUpMethod[] = [
-  { id: 'paynet', title: 'PAYNET' },
   { id: 'click', title: 'ClickUZ' },
   { id: 'payme', title: 'Payme' },
 ];
+
+function mapTopUpMethodId(methodId: string | null): PaymentsTopUpMethodDto | null {
+  if (methodId === 'payme') return 'PAYME';
+  if (methodId === 'click') return 'CLICK';
+  // 'paynet' is currently not supported as a top-up method in Payments API.
+  return null;
+}
 
 function formatAmount(value: number): string {
   const safe = Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0;
@@ -36,6 +44,7 @@ export const MyWalletScreen = memo(function MyWalletScreen() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccessModalVisible, setIsSuccessModalVisible] = useState(false);
   const [isErrorModalVisible, setIsErrorModalVisible] = useState(false);
+  const topUpMutation = usePaymentsTopUpMutation();
   const {
     walletBalance,
     bonusBalance,
@@ -86,28 +95,51 @@ export const MyWalletScreen = memo(function MyWalletScreen() {
 
   const modalMethods = useMemo<PaymentMethodItem[]>(
     () => [
-      { id: 'paynet', title: 'PAYNET', icon: renderPaymentMethodIcon('paynet') },
+      { id: 'paynet', title: 'PAYNET', icon: renderPaymentMethodIcon('paynet'), disabled: true, description: i18n._(t`Скоро будет доступно`) },
       { id: 'click', title: 'ClickUZ', icon: renderPaymentMethodIcon('click') },
       { id: 'payme', title: 'Payme', icon: renderPaymentMethodIcon('payme') },
     ],
-    []
+    [i18n]
   );
 
   const onSubmitTopUp = useCallback(
     async (payload: PaymentMethodSubmitPayload) => {
       if (isSubmitting) return;
+      const method = mapTopUpMethodId(payload.methodId);
+      if (!method) {
+        setIsErrorModalVisible(true);
+        hidePaymentModal();
+        return;
+      }
+
       setIsSubmitting(true);
       applyTopUpPayment(payload);
       hidePaymentModal();
-      startWaiting();
 
-      const paymentUrl = `https://payments.google.com/?method=${payload.methodId ?? 'unknown'}&amount=${payload.payAmount}`;
-      const chromeUrl = `googlechrome://payments.google.com/?method=${payload.methodId ?? 'unknown'}&amount=${payload.payAmount}`;
-      const opened = await openExternalUrls([chromeUrl, paymentUrl]);
-      if (opened) return;
-      failFlow();
+      try {
+        const result = await topUpMutation.mutateAsync({
+          amount: payload.payAmount,
+          method,
+          idempotencyKey: generateIdempotencyKey(),
+        });
+        startWaiting();
+        const opened = await openExternalUrls([result.redirectUrl]);
+        if (opened) return;
+        failFlow();
+      } catch {
+        setIsSubmitting(false);
+        setIsErrorModalVisible(true);
+      }
     },
-    [applyTopUpPayment, failFlow, hidePaymentModal, isSubmitting, openExternalUrls, startWaiting]
+    [
+      applyTopUpPayment,
+      failFlow,
+      hidePaymentModal,
+      isSubmitting,
+      openExternalUrls,
+      startWaiting,
+      topUpMutation,
+    ]
   );
 
   const amountText = useMemo(() => formatAmount(topUpAmount), [topUpAmount]);
@@ -151,6 +183,7 @@ export const MyWalletScreen = memo(function MyWalletScreen() {
       onChangeAmount,
       onSelectMethod: (methodId) => {
         if (isSubmitting) return;
+        if (methodId === 'paynet') return;
         setSelectedMethodId(methodId);
       },
       onPressTopUp,

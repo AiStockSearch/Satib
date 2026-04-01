@@ -1,8 +1,10 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
-import { render } from '@testing-library/react-native';
+import { render, waitFor } from '@testing-library/react-native';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import type { ChatListItemDto } from '@/api/chats';
 
 import { ChatsScreen } from './Chats.connected';
 
@@ -31,35 +33,93 @@ jest.mock('@/components/useColorScheme', () => ({
   useColorScheme: () => 'light',
 }));
 
+const mockGetChats = jest.fn<Promise<ChatListItemDto[]>, [any]>();
+jest.mock('@/api/chats', () => {
+  const actual = jest.requireActual('@/api/chats');
+  return {
+    ...actual,
+    chatsApi: { ...actual.chatsApi, getChats: (...args: any[]) => mockGetChats(...args) },
+  };
+});
+
 describe('Chats.connected', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     capturedProps = undefined;
+    mockGetChats.mockResolvedValue([
+      {
+        id: '1',
+        chatId: '1',
+        companionId: 'Alex',
+        isSeller: false,
+        pinnedAt: null,
+        isArchived: false,
+        important: false,
+        manualUnread: false,
+        lastReadAt: null,
+        lastActivityAt: '2026-03-31T00:00:00.000Z',
+        isUnread: true,
+        lastMessageAt: '2026-03-31T00:00:00.000Z',
+        lastMessagePreview: 'hi',
+        lastMessageSenderId: 'u2',
+        ad: null,
+      },
+      {
+        id: '2',
+        chatId: '2',
+        companionId: 'Bob',
+        isSeller: false,
+        pinnedAt: null,
+        isArchived: false,
+        important: false,
+        manualUnread: false,
+        lastReadAt: null,
+        lastActivityAt: '2026-03-31T00:00:00.000Z',
+        isUnread: false,
+        lastMessageAt: null,
+        lastMessagePreview: null,
+        lastMessageSenderId: null,
+        ad: null,
+      },
+    ]);
   });
 
   it('passes localized title and list data', () => {
     mockCanGoBack.mockReturnValue(true);
 
+    const qc = new QueryClient({
+      defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+    });
     render(
-      <LinguiProvider>
-        <ChatsScreen />
-      </LinguiProvider>
+      <QueryClientProvider client={qc}>
+        <LinguiProvider>
+          <ChatsScreen />
+        </LinguiProvider>
+      </QueryClientProvider>
     );
 
-    expect(capturedProps.title).toBe('Мои сообщения');
-    expect(capturedProps.filterLabel).toBe('Все сообщения');
-    expect(capturedProps.chats).toHaveLength(4);
+    return waitFor(() => {
+      expect(capturedProps.title).toBe('Мои сообщения');
+      expect(capturedProps.filterLabel).toBe('Все сообщения');
+      expect(capturedProps.chats).toHaveLength(2);
+    });
   });
 
-  it('goBack when canGoBack=true', () => {
+  it('goBack when canGoBack=true', async () => {
     mockCanGoBack.mockReturnValue(true);
 
+    const qc = new QueryClient({
+      defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+    });
     render(
-      <LinguiProvider>
-        <ChatsScreen />
-      </LinguiProvider>
+      <QueryClientProvider client={qc}>
+        <LinguiProvider>
+          <ChatsScreen />
+        </LinguiProvider>
+      </QueryClientProvider>
     );
 
+    await waitFor(() => expect(capturedProps).toBeTruthy());
     capturedProps.onPressBack();
     expect(mockGoBack).toHaveBeenCalledTimes(1);
   });

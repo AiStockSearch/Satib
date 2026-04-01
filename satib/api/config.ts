@@ -21,10 +21,12 @@ export function buildServerApiUrl(baseUrl: string): string {
   return `${normalized}/serverApi`;
 }
 
-export type AuthTransport = 'bearer' | 'cookie';
+export type AuthTransport = 'bearer' | 'cookie' | 'hybrid';
 
 export function getAuthTransport(value?: string | null): AuthTransport {
   const raw = (value ?? getEnvString(process.env.EXPO_PUBLIC_AUTH_TRANSPORT) ?? 'bearer').toLowerCase();
-  return raw === 'cookie' ? 'cookie' : 'bearer';
+  if (raw === 'cookie') return 'cookie';
+  if (raw === 'hybrid' || raw === 'bearer+cookie' || raw === 'bearer_cookie') return 'hybrid';
+  return 'bearer';
 }
 

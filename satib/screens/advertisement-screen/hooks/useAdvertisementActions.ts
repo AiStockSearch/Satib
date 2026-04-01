@@ -7,6 +7,7 @@ import { useWallet } from '@/core/react/contexts/WalletContext';
 import type { AppRestyleTheme } from '@/theme';
 import { adsApi } from '@/api/ads';
 import { parseApiError } from '@/api/http/httpError';
+import { generateIdempotencyKey } from '@/utils/idempotencyKey';
 import { PROMOTION_CATALOG, PROMOTION_IDS, type PromotionId } from '../Advertisement.promotions.catalog';
 import {
   handleBackendNotReady,
@@ -15,16 +16,6 @@ import {
   runWithCommandLock,
   withSelectedAdGuard,
 } from './useAdvertisementActions.guards';
-
-function generateIdempotencyKey(): string {
-  // RFC: backend expects uuid, but for client-side idempotency a v4-like key is enough.
-  // Use Math.random here to avoid extra deps; collisions are extremely unlikely for UI submits.
-  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
-    const r = Math.floor(Math.random() * 16);
-    const v = c === 'x' ? r : (r & 0x3) | 0x8;
-    return v.toString(16);
-  });
-}
 
 function formatSum(value: number): string {
   return `${new Intl.NumberFormat('ru-RU').format(value)} сум`;
