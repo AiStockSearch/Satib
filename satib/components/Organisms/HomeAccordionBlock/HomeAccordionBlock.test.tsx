@@ -67,8 +67,8 @@ describe('HomeAccordionBlock', () => {
 
     expect(getByTestId('home-accordion-block')).toBeTruthy();
     expect(getByTestId('home-accordion-carousel-mock')).toBeTruthy();
-    expect(getByTestId('home-accordion-item-t1')).toBeTruthy();
-    expect(getByTestId('home-accordion-item-t2')).toBeTruthy();
+    expect(getByTestId('home-accordion-item-t1-1')).toBeTruthy();
+    expect(getByTestId('home-accordion-item-t2-1')).toBeTruthy();
   });
 
   it('ignores title and still renders carousel items', () => {
@@ -93,8 +93,8 @@ describe('HomeAccordionBlock', () => {
     const onPressItem = jest.fn();
     const { getByTestId } = render(<HomeAccordionBlock items={items} onPressItem={onPressItem} />);
 
-    fireEvent.press(getByTestId('home-accordion-item-t2'));
+    fireEvent.press(getByTestId('home-accordion-item-t2-1'));
     expect(onPressItem).toHaveBeenCalledTimes(1);
-    expect(onPressItem).toHaveBeenCalledWith(items[1]);
+    expect(onPressItem).toHaveBeenCalledWith(expect.objectContaining({ title: 'B', subtitle: 'b' }));
   });
 });

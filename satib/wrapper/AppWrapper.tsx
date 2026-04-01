@@ -20,6 +20,7 @@ import { authApi } from '@/api/auth/authApi';
 import { getAuthTransport, getSatibServerBaseUrl } from '@/api/config';
 import { cookieSessionManager } from '@/core/auth/CookieSessionManager';
 import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
+import { PushNotificationsRuntime } from '@/core/notifications';
 
 import { AppRestyleProvider } from '@/theme';
 import { HOME_HEADER_CHROME_BG } from '../screens/Home/Home.screen';
@@ -130,6 +131,7 @@ export const AppWrapper = ({
             <AuthProvider>
               <LanguageProvider>
                 <LinguiProvider>
+                  <PushNotificationsRuntime />
                   {disableCoreProvider ? (
                     <>
                       {children}

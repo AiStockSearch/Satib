@@ -56,6 +56,17 @@ export const AppImage = forwardRef<React.ElementRef<typeof ExpoImage>, AppImageP
   
   backgroundColor = colors.homeOfferGridImagePlaceholderBg;
 
+  const statusLabel = useMemo(() => {
+    if (!showStatusLabel) return null;
+    const defaults: Record<AppImageStatus, string> = {
+      loading: 'Загрузка...',
+      success: '',
+      error: 'Не удалось загрузить изображение',
+    };
+    const value = statusLabelMap?.[status] ?? defaults[status];
+    return value || null;
+  }, [showStatusLabel, status, statusLabelMap]);
+
   const normalizedSources = useMemo(() => {
     if (Array.isArray(source)) {
       const filtered = source.filter(Boolean);
@@ -89,6 +100,15 @@ export const AppImage = forwardRef<React.ElementRef<typeof ExpoImage>, AppImageP
     return activeSource;
   }, [currentIndex, fallbackSource, normalizedSources, useFallback]);
 
+  const resolvedSourceKey = useMemo(() => {
+    if (!resolvedSource) return 'none';
+    if (typeof resolvedSource === 'number') return `${useFallback ? 'fallback' : 'primary'}:${resolvedSource}`;
+    if (Array.isArray(resolvedSource)) return `${useFallback ? 'fallback' : 'primary'}:array:${currentIndex}`;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const uri = (resolvedSource as any)?.uri;
+    return `${useFallback ? 'fallback' : 'primary'}:${String(uri ?? currentIndex)}`;
+  }, [currentIndex, resolvedSource, useFallback]);
+
   const onPressNext = useCallback(() => {
     if (!hasCarousel) return;
     Animated.timing(fade, {
@@ -115,6 +135,7 @@ export const AppImage = forwardRef<React.ElementRef<typeof ExpoImage>, AppImageP
         <Animated.View style={[styles.imageWrap, { opacity: fade }]}>
           <ExpoImage
             ref={ref}
+            key={resolvedSourceKey}
             source={resolvedSource}
             style={[styles.image, { borderRadius }, imageStyle]}
             onLoadStart={() => {
@@ -166,6 +187,14 @@ export const AppImage = forwardRef<React.ElementRef<typeof ExpoImage>, AppImageP
           {normalizedSources.map((_, idx) => (
             <View key={`dot-${idx}`} style={[styles.dot, idx === currentIndex ? styles.dotActive : null]} />
           ))}
+        </View>
+      ) : null}
+
+      {statusLabel ? (
+        <View style={styles.statusLabelWrap} pointerEvents='none'>
+          <View style={styles.statusLabelBg}>
+            <Text style={styles.statusLabelText}>{statusLabel}</Text>
+          </View>
         </View>
       ) : null}
     </Pressable>

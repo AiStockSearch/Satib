@@ -7,7 +7,7 @@ import { AppTextField } from '@/components/Molecules/AppTextField';
 import { useColorScheme } from '@/components/useColorScheme';
 import Colors from '@/constants/Colors';
 import { ms, s, vs } from '@/utils/scale';
-import { View } from '@/components/Themed';
+import { Text, View } from '@/components/Themed';
 
 export type HomeSearchFakeHeaderProps = {
   title: string;
@@ -18,6 +18,7 @@ export type HomeSearchFakeHeaderProps = {
 };
 
 export const HomeSearchFakeHeader = memo(function HomeSearchFakeHeader({
+  title,
   onPressMenu,
   onPressNotifications,
   searchPlaceholder='Поиск...',
@@ -31,11 +32,11 @@ export const HomeSearchFakeHeader = memo(function HomeSearchFakeHeader({
 
   return (
     <View style={[styles.wrap, { paddingTop: insets.top }]} testID='home-search-fake-header'>
+      <View style={styles.title}>
+        <Text>{title}</Text>
+      </View>
       <View style={styles.row}>
-        <View
-          style={styles.search}
-          testID='home-search-fake'
-        >
+        <Pressable style={styles.search} testID='home-search-fake' onPress={onPressSearch}>
           <View style={{ flex: 1, flexDirection: 'row' }}>
               <AppTextField
                 label=''
@@ -76,7 +77,7 @@ export const HomeSearchFakeHeader = memo(function HomeSearchFakeHeader({
               tintColor={text}
             />
           </Pressable>
-        </View>
+        </Pressable>
 
       </View>
     </View>

@@ -6,6 +6,8 @@ import type {
   MutationResultDto,
   NotificationFeedQuery,
   NotificationFeedResponseDto,
+  RegisterPushTokenDto,
+  RegisterPushTokenResultDto,
   UnreadCountDto,
 } from './notification.types';
 
@@ -60,12 +62,27 @@ export function createNotificationApi(deps: NotificationApiDeps = {}) {
     return resp.data;
   }
 
+  async function registerPushToken(input: RegisterPushTokenDto): Promise<RegisterPushTokenResultDto> {
+    logger.info(
+      'notification.push_token.register.request',
+      redactFields({ endpoint: '/notification/push-token', platform: input.platform }),
+    );
+
+    const resp = await http.post<RegisterPushTokenResultDto>('/notification/push-token', input);
+    logger.info(
+      'notification.push_token.register.response',
+      redactFields({ endpoint: '/notification/push-token', status: resp.status, success: resp.data?.success }),
+    );
+    return resp.data;
+  }
+
   return {
     getFeed,
     getUnreadCount,
     markRead,
     dismiss,
     readAll,
+    registerPushToken,
   };
 }
 

@@ -42,3 +42,16 @@ export type MutationResultDto = {
   unreadCount: number;
 };
 
+export type PushPlatform = 'ios' | 'android';
+
+export type RegisterPushTokenDto = {
+  token: string;
+  platform: PushPlatform;
+  /** Optional: for debugging / routing. Keep stable, no PII. */
+  deviceId?: string;
+};
+
+export type RegisterPushTokenResultDto = {
+  success: boolean;
+};
+

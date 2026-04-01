@@ -37,6 +37,32 @@ jest.mock('react-native-reanimated/src/Animated', () => {
   return require('react-native-reanimated/mock');
 });
 
+// react-native-reanimated-carousel uses native/reanimated internals; mock it for Jest.
+jest.mock('react-native-reanimated-carousel', () => {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const React = require('react');
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const { View } = require('react-native');
+
+  function MockCarousel({
+    data,
+    renderItem,
+  }: {
+    data: unknown[];
+    renderItem?: (args: { item: unknown; index: number }) => React.ReactNode;
+  }) {
+    return React.createElement(
+      View,
+      { testID: 'reanimated-carousel-mock' },
+      Array.isArray(data) && typeof renderItem === 'function'
+        ? data.map((item, index) => React.createElement(View, { key: String(index) }, renderItem({ item, index })))
+        : null,
+    );
+  }
+
+  return { __esModule: true, default: MockCarousel };
+});
+
 jest.mock('expo-notifications/build/NotificationsHandler', () => ({
   setNotificationHandler: jest.fn(),
 }));
@@ -109,6 +135,25 @@ jest.mock('@react-native-cookies/cookies', () => ({
     clearAll: jest.fn(async () => true),
   },
 }));
+
+// RNFirebase is native-only; mock it for Jest.
+jest.mock('@react-native-firebase/app', () => ({}));
+
+jest.mock('@react-native-firebase/crashlytics', () => {
+  const mock = {
+    isCrashlyticsCollectionEnabled: true,
+    setCrashlyticsCollectionEnabled: jest.fn(async () => undefined),
+    log: jest.fn(() => undefined),
+    recordError: jest.fn(() => undefined),
+    setUserId: jest.fn(async () => undefined),
+    setAttributes: jest.fn(async () => undefined),
+  };
+  return {
+    __esModule: true,
+    default: () => mock,
+    crashlytics: () => mock,
+  };
+});
 
 // Fail-fast on any unexpected network access in unit/integration tests.
 // Tests that intentionally use fetch should override `global.fetch` locally.

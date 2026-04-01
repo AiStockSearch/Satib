@@ -15,7 +15,7 @@
     "ios": {
       "supportsTablet": true,
       "buildReactNativeFromSource": true,
-      "bundleIdentifier": "com.slavagood.satib",
+      "bundleIdentifier": "com.satib.app",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSPhotoLibraryUsageDescription": "Нужен доступ к фото, чтобы загружать и обновлять аватар.",
@@ -24,7 +24,7 @@
       }
     },
     "android": {
-      "package": "com.slavagood.satib",
+      "package": "com.satib.app",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -47,6 +47,8 @@
     "plugins": [
       "expo-secure-store",
       "expo-notifications",
+      "@react-native-firebase/app",
+      "@react-native-firebase/crashlytics",
       [
         "expo-location",
         {
