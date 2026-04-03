@@ -3,7 +3,7 @@
 **Task ID:** `profile-stack-balance-rntl-notifications-deeplink-2026-04-04`  
 **Date created:** 2026-04-04  
 **Last synced:** 2026-04-04 (`/sync_rfc`)  
-**Status:** approved (канон для `/build`; открытые вопросы — § Open Questions)  
+**Status:** approved; **Reflect ✅ 2026-04-04** (см. `memory-bank/reflection/reflection-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md`)  
 **Complexity:** Level 2–3  
 **Owner:** mobile (satib)  
 
@@ -12,7 +12,8 @@
 - **task_id:** `profile-stack-balance-rntl-notifications-deeplink-2026-04-04`
 - **RFC file:** `memory-bank/rfc/rfc-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md` (this file)
 - **Related ADR:** `memory-bank/decisions/adr-20260326-users-service-profile-stack.md`, `memory-bank/decisions/adr-20260325-notifications-backend-integration.md`, **`memory-bank/decisions/adr-20260404-notifications-action-url-deeplink.md`** (whitelist `actionUrl` + лента + push)
-- **R&D:** `memory-bank/creative/rnd-users-service-profile-stack-2026-03-26.md` — контекст users-service / баланс; новый R&D по deep-link **опционально** при `/build` B3
+- **R&D:** `memory-bank/creative/rnd-users-service-profile-stack-2026-03-26.md` (баланс); **`memory-bank/creative/rnd-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md`** (deep-link resolver vs linking-only)
+- **Reflection:** `memory-bank/reflection/reflection-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md` | **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md`
 - **Backend / contracts:** `memory-bank/backend-handoff-users-service-openapi-gaps-2026-04-04.md` (запрос схем **GET /users/me/balance**, **UpdateUserDto**); `memory-bank/rfc/rfc-users-service-profile-stack-2026-03-26.md` § Data Contracts (balance)
 - **Related RFC (notifications):** `memory-bank/rfc/rfc-notifications-backend-integration-2026-03-25.md`, `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md` (EC-08)
 - **Feature hub:** `memory-bank/features/profile-stack-balance-rntl-notifications-deeplink-2026-04-04/README.md`
@@ -28,7 +29,7 @@
 
 ## Summary
 
-Практический эпик из трёх **параллелизуемых** веток (B1 ∥ B2; B3 после ответов § Open Questions):
+Практический эпик из трёх веток (B1 ∥ B2; B3 с interim ответами Q1–Q2 в RFC + ADR-20260404):
 
 1. **Balance:** сверить фактический JSON `GET /users/me/balance` с `UserMeBalanceResponseDto` и `mapBalanceDtoToWalletDisplay`; закрепить контракт комментарием + unit-тестами.
 2. **RNTL:** расширить сценарии для `EditContacts`, `RequisitesSettings`, `Settings` (connected / flow-hooks) без дублирования уже закрытых путей delete-account.

@@ -1,3 +1,11 @@
+## Reflect — `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` (2026-04-04)
+
+- **Reflection:** `memory-bank/reflection/reflection-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md` — итог B1–B3, риски, interim Q1–Q2, next `/archive`.
+- **R&D:** `memory-bank/creative/rnd-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md` — сравнение linking-only vs pure resolver + apply vs remote registry; выбор B.
+- **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md` — fixtures для `ScreenCopy`, modal→navigate, skill notifications.
+- **ADR:** новый файл не создавался — канон B3 уже в `adr-20260404-notifications-action-url-deeplink.md`.
+- **Backlog [discovered-by: reflect]:** полный `tsc` satib; унификация whitelist с `linking` — в `tasks.md` § Backlog.
+
 ## /build — `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` (2026-04-04, B3 M7–M11)
 
 - **B3:** `resolveNotificationActionUrl` + `applyNotificationActionResolution` (`satib/core/notifications/`); whitelist `satib:` / paths / HTTPS-хосты; `PushNotificationsRuntime` и модалка ленты через общий резолвер; tertiary «Перейти» в `ActionModal`; тесты `resolveNotificationActionUrl.test.ts`, расширены `useNotificationsSelection`, `Notifications.connected.test`.

@@ -4,6 +4,13 @@
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
+### Reflect (2026-04-04) — `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` (Level 2–3)
+
+- **Reflection:** [reflection-profile-stack-balance-rntl-notifications-deeplink-2026-04-04](reflection/reflection-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md)
+- **R&D:** [rnd-profile-stack-balance-rntl-notifications-deeplink-2026-04-04](creative/rnd-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md) — resolver+apply vs linking-only vs remote registry
+- **Cursor proposal:** [cursor-update-proposal-profile-stack-balance-rntl-notifications-deeplink-2026-04-04](reflection/cursor-update-proposal-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md)
+- **ADR:** без нового файла; SoT B3 — [ADR-20260404-notifications-action-url-deeplink](decisions/adr-20260404-notifications-action-url-deeplink.md)
+
 ### Build (2026-04-04) — `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` (B3, M7–M11)
 
 - **Deep-link `ui.actionUrl`:** единый pure-резолвер + `applyNotificationActionResolution`; whitelist v1 (см. код и [ADR-20260404-notifications-action-url-deeplink](decisions/adr-20260404-notifications-action-url-deeplink.md)); лента (модалка + tertiary) и push используют один путь; неизвестные URL → `none`.

@@ -109,12 +109,13 @@
 
 ## Active Tasks (This Sprint)
 
-- [x] **Bundle: баланс `/users/me/balance` + RNTL профильных экранов + deep-link `ui.actionUrl`** [task_id: `profile-stack-balance-rntl-notifications-deeplink-2026-04-04`; **VAN 2026-04-04**] — **Build ✅ 2026-04-04** (M1–M11)
+- [x] **Bundle: баланс `/users/me/balance` + RNTL профильных экранов + deep-link `ui.actionUrl`** [task_id: `profile-stack-balance-rntl-notifications-deeplink-2026-04-04`; **VAN 2026-04-04**] — **Build ✅ 2026-04-04** (M1–M11) | **Reflect ✅ 2026-04-04**
   - **RFC (канон):** `memory-bank/rfc/rfc-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md` — Q1–Q2 закрыты interim v1; ADR `memory-bank/decisions/adr-20260404-notifications-action-url-deeplink.md`.
   - **Feature hub:** `memory-bank/features/profile-stack-balance-rntl-notifications-deeplink-2026-04-04/README.md`
   - **Сложность:** Level 2–3; базовые RFC/ADR: `rfc-users-service-profile-stack-2026-03-26`, `rfc-notifications-backend-integration-2026-03-25`, `rfc-notifications-global-state-push-ux-2026-04-03`.
   - **Параллель:** B1 ∥ B2; B3 — whitelist + лента + push (реализовано).
-  - **Следующий шаг:** `/reflect` / архив по процессу при необходимости.
+  - **Reflection:** `memory-bank/reflection/reflection-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md` | **R&D:** `memory-bank/creative/rnd-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md` | **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md`
+  - **Следующий шаг:** **`/archive`** (снимок задачи).
   - **Planning:** ✅ 2026-04-04 (`/plan`)
 
   ### Implementation plan (Level 2–3)
@@ -749,6 +750,10 @@
 ---
 
 ## Backlog (Future Sprints)
+
+- [ ] [low] [discovered-by: reflect] **Satib `pnpm run type-check`:** полный `tsc --noEmit` в `satib` падает на legacy fixtures/tests вне эпика `profile-stack-balance-rntl-notifications-deeplink-2026-04-04`; модули уведомлений после B3 точечно чисты — отдельный tech-debt спринт или поэтапное исправление. Scope: mobile | tests.
+
+- [ ] [medium] [discovered-by: reflect] **Notifications `actionUrl` + linking:** свести whitelist `resolveNotificationActionUrl` и React Navigation `linking` config в один источник правды (shared map / codegen), чтобы не расходились пути и схемы. Scope: mobile.
 
 - [x] [medium] [discovered-by: step4_edge] **Notifications epic QA:** матрица приёмки RFC § EC/RC/TC-F зафиксирована со статусами (auto / manual / partial / defer) в `memory-bank/flows/notifications-epic-acceptance-qa.md`. SoT RFC: `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md`. Оставшиеся **manual** пункты — чеклист для релизного прогона, не блокер merge при зелёных auto-тестах.
 
