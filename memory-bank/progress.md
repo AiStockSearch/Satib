@@ -1,3 +1,9 @@
+## /build — `details-reviews-product-polish-2026-04-06` — DR-M1 (2026-04-06)
+
+- **ADR Accepted — вариант A:** copy chrome для `ListingDetailsContent` из `Details.connected` (`ListingDetailsUiCopy` / сегменты в **DR-M5**); RFC и tasks обновлены; DR-M1 [x].
+- **Тесты:** не применимы (только docs).
+- **Дальше:** DR-M2 (Details.connected Lingui).
+
 ## /microtasks — `details-reviews-product-polish-2026-04-06` (2026-04-06)
 
 - **tasks.md:** **DR-M1…DR-M12** в Active Tasks (5 фаз); Backlog — Cosmos/I18n при варианте B; Reviews hub duplicate → **DR-M8**.

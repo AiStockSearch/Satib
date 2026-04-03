@@ -2,7 +2,7 @@
 
 **Task ID:** `details-reviews-product-polish-2026-04-06`  
 **Date created:** 2026-04-06  
-**Last synced:** 2026-04-06 (`/sync_rfc`, `/microtasks`)  
+**Last synced:** 2026-04-06 (`/sync_rfc`, `/microtasks`, `/build` DR-M1)  
 **Status:** approved  
 **Complexity:** Level 2  
 
@@ -10,7 +10,7 @@
 
 - **task_id:** `details-reviews-product-polish-2026-04-06`
 - **RFC file:** `memory-bank/rfc/rfc-details-reviews-product-polish-2026-04-06.md` (this file)
-- **Related ADR:** `memory-bank/decisions/adr-20260406-listing-details-i18n-boundary-options.md` (варианты A/B; финальный выбор — microtask **D1**); `memory-bank/decisions/adr-20260406-reviews-hub-dual-list-infinite-overlay.md` (смежный Reviews)
+- **Related ADR:** `memory-bank/decisions/adr-20260406-listing-details-i18n-boundary-options.md` (**Accepted** — вариант **A**, copy из connected); `memory-bank/decisions/adr-20260406-reviews-hub-dual-list-infinite-overlay.md` (смежный Reviews)
 - **R&D:** `memory-bank/creative/rnd-reviews-hub-2026-04-05.md` (контекст Reviews hub)
 - **Backend / contracts:** OpenAPI ads details (`similarItems`); при fallback — handoff / `categoryId` / `GET …/similar`; `GET /reviews/by-buyer` — **вне scope** (отдельный backlog)
 - **Feature hub:** `memory-bank/features/details-reviews-product-polish-2026-04-06/README.md`
@@ -105,8 +105,8 @@
 ### Lingui
 
 - Каталоги: стандартный pipeline **Lingui** в `satib`.
-- **Вариант A (строгий playbook):** тип `ListingDetailsContentCopy` (или сегменты по секциям) собирается в `Details.connected`, передаётся в `DetailsView` → `ListingDetailsContent`.
-- **Вариант B:** `useLingui()` внутри организмов `ListingDetailsContent` — меньше пропсов, отклонение от «все строки в connected»; **выбрать один вариант** в **D1** и зафиксировать в ADR.
+- **Канон (ADR Accepted):** UI chrome `ListingDetailsContent` — тип **`ListingDetailsUiCopy`** (или сегменты по секциям) собирается в `Details.connected`, передаётся в `DetailsView` → `ListingDetailsContent` (**не** `useLingui` внутри секций для chrome).
+- **Отклонённый вариант:** `useLingui()` внутри организмов этого дерева для chrome — см. ADR; исключения только вне `ListingDetailsContent`, если уже есть локальный паттерн.
 - Причины жалобы: в domain хранить **`id`**; **`label`** для UI — из connected через `t` по `id` / `labelKey`.
 - `formatListingMeta`: расширить зависимостью от локали (`i18n` или параметр), если уходим от жёстко русских шаблонов.
 
@@ -149,7 +149,7 @@
 
 | ID | Scope | Описание | DoD | Status |
 |----|--------|----------|-----|--------|
-| **D1** | decision | Зафиксировать **Lingui strategy** для `ListingDetailsContent`: copy-props vs `useLingui` в организмах; обновить ADR до Accepted. | ADR + RFC согласованы | [ ] |
+| **D1** | decision | Зафиксировать **Lingui strategy** для `ListingDetailsContent`: copy-props vs `useLingui` в организмах; обновить ADR до Accepted. | ADR + RFC согласованы | [x] |
 | **D2** | mobile | Lingui: `Details.connected` + хуки Details (Alert, модалки, overlay copy). | extract/compile, тесты по затронутым connected | [ ] |
 | **D3** | mobile | Lingui: `Details.screen` + пропсы в `ListingDetailsContent` **или** проход по организмам по стратегии D1. | Нет голого RU в целевых файлах | [ ] |
 | **D4** | mobile | `listingReportComplaint` + `ReviewReportModal`: labels по `id` из connected; при необходимости `formatListingMeta` + locale. | RNTL/ручная проверка жалобы | [ ] |
@@ -165,7 +165,7 @@
 
 ## Architecture Decisions
 
-- **Граница Lingui в `ListingDetailsContent`:** варианты A/B задокументированы в `memory-bank/decisions/adr-20260406-listing-details-i18n-boundary-options.md`; финальный выбор — **D1**.
+- **Граница Lingui в `ListingDetailsContent`:** **вариант A (Accepted)** — см. `memory-bank/decisions/adr-20260406-listing-details-i18n-boundary-options.md`; copy из `Details.connected`, сгруппированный проп (реализация — **DR-M5**).
 - **Reviews hub (dual list, overlay):** `memory-bank/decisions/adr-20260406-reviews-hub-dual-list-infinite-overlay.md`.
 - **Playbook:** `.cursor/skills/satib-home-screen-playbook/SKILL.md` (тонкий connected, навигационные хендлеры).
 
@@ -179,7 +179,7 @@
 ## Open Questions
 
 1. Бэкенд гарантирует непустой `similarItems` для типичных объявлений или нужен явный второй endpoint?
-2. Для Lingui на Details: финальный выбор **copy object** vs **useLingui в организмах** (влияет на Cosmos-фикстуры и провайдеры) — закрывается в **D1**.
+2. ~~Lingui в организмах vs copy~~ **Закрыто (/build DR-M1, 2026-04-06):** принят **вариант A** — сгруппированный **copy** из `Details.connected` → `ListingDetailsContent`; организмы без `useLingui` для chrome.
 
 ---
 
@@ -191,7 +191,7 @@
 - [x] step4_edge → § Edge Cases & Acceptance
 - [x] Document links (шапка) заполнены
 - [x] ADR с вариантами i18n — `adr-20260406-listing-details-i18n-boundary-options.md`
-- [ ] Финальный выбор A/B — **D1** → обновить ADR статусом **Accepted**
+- [x] Финальный выбор A/B — **DR-M1** → ADR **Accepted** (вариант A)
 - [x] Микротаски вынесены в `memory-bank/tasks.md` § Active Tasks (**DR-M1…DR-M12**, маппинг к D1–D7)
 
 ---

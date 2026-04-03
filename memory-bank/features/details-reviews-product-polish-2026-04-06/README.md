@@ -5,7 +5,7 @@
 | Артефакт | Путь |
 |----------|------|
 | RFC | `memory-bank/rfc/rfc-details-reviews-product-polish-2026-04-06.md` |
-| ADR (i18n граница A/B, до D1) | `memory-bank/decisions/adr-20260406-listing-details-i18n-boundary-options.md` |
+| ADR (i18n граница) | `memory-bank/decisions/adr-20260406-listing-details-i18n-boundary-options.md` — **Accepted**, вариант **A** (copy из connected, `/build` DR-M1) |
 | Active Tasks (DR-M1–DR-M12 → RFC D1–D7) | `memory-bank/tasks.md` § Active Tasks → пункт с этим `task_id` |
 | Backlog (детальный intake) | `memory-bank/tasks.md` § Backlog → пункт с этим `task_id` |
 | Reviews (смежный ADR/R&D) | `memory-bank/decisions/adr-20260406-reviews-hub-dual-list-infinite-overlay.md`, `memory-bank/creative/rnd-reviews-hub-2026-04-05.md` |

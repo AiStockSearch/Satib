@@ -4,6 +4,12 @@
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
+### Build (2026-04-06) — `details-reviews-product-polish-2026-04-06` — **DR-M1**
+
+- **Решение:** вариант **A** — `ListingDetailsUiCopy` (или сегменты) из `Details.connected`; ADR `adr-20260406-listing-details-i18n-boundary-options.md` → **Accepted**; RFC Open Q2 закрыт, таблица D1 [x], Data Contracts § Lingui уточнён.
+- **Код:** не менялся (только документация и Memory Bank).
+- **Дальше:** DR-M2 → DR-M7 (Lingui в connected/hooks/screen + пропсы организмов).
+
 ### Microtasks (2026-04-06) — `details-reviews-product-polish-2026-04-06`
 
 - **tasks.md:** эпик в Active Tasks — **12** атомарных шагов **DR-M1…DR-M12** (фазы 1–5, scope/depends/DoD); RFC **D1–D7** сохранены как сводная таблица.

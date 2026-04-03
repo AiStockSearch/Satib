@@ -148,7 +148,7 @@
   - [ ] **E-M6.** **Docs:** обновить таблицу статусов вольн **E1–E9** в RFC §Phase E и одну строку в `memory-bank/progress.md` (scope: **docs**, depends: **E-M5**, DoD: RFC и progress согласованы с фактом `rg`).
 
 - [ ] **Пакет: Details (Lingui) + оркестрация Reviews + похожие** [task_id: `details-reviews-product-polish-2026-04-06`; **`/sync_rfc` 2026-04-06**]
-  - **SoT:** `memory-bank/rfc/rfc-details-reviews-product-polish-2026-04-06.md` (**Status: approved**); **ADR (варианты i18n):** `memory-bank/decisions/adr-20260406-listing-details-i18n-boundary-options.md` → после **DR-M1** статус **Accepted**.
+  - **SoT:** `memory-bank/rfc/rfc-details-reviews-product-polish-2026-04-06.md` (**Status: approved**); **ADR i18n:** `memory-bank/decisions/adr-20260406-listing-details-i18n-boundary-options.md` — **Accepted**, вариант **A** (copy из connected). ✅ **DR-M1** 2026-04-06.
   - **Сложность:** Level 2. **Координация:** с Crystal Phase E (E-M3/E-M5 в зоне Reviews/фикстур) — не смешивать лишние правки в одном PR без нужды.
   - **Детальный intake (step2–step4):** `memory-bank/tasks.md` § Backlog — тот же `task_id`.
 
@@ -158,7 +158,7 @@
 
   #### Phase 1 — Decision (**RFC D1**)
 
-  - [ ] **DR-M1.** `docs` — Стратегия Lingui для `ListingDetailsContent` (**A** copy-props / **B** `useLingui`); `adr-20260406-listing-details-i18n-boundary-options.md` → **Accepted**; RFC Open Q2 — одна строка-резолюция. **depends:** — · **DoD:** ADR Accepted + правка RFC.
+  - [x] **DR-M1.** `docs` — Стратегия Lingui для `ListingDetailsContent` (**A** copy-props / **B** `useLingui`); `adr-20260406-listing-details-i18n-boundary-options.md` → **Accepted**; RFC Open Q2 — одна строка-резолюция. **depends:** — · **DoD:** ADR Accepted + правка RFC. ✅ **`/build` 2026-04-06** — принят **вариант A** (`ListingDetailsUiCopy` / сегменты из `Details.connected`).
 
   #### Phase 2 — Details i18n (**RFC D2–D4**)
 
@@ -830,7 +830,7 @@
 
 - [ ] [medium] [discovered-by: reflect] **Reviews hub:** вынести часть логики модалок/мутаций из `satib/screens/Reviews/Reviews.connected.tsx` в отдельный хук (`useReviewsHubFlow` или аналог) для читаемости и изоляции тестов. Scope: mobile. *Tracks as **DR-M8** (RFC D5) в Active Tasks `details-reviews-product-polish-2026-04-06`; дубликат снять при закрытии DR-M8.*
 
-- [ ] [low] [discovered-by: microtasks] **ListingDetailsContent + Cosmos:** если в **DR-M1** выбран вариант **B** (`useLingui` в организмах) — проверить фикстуры организма в React Cosmos: при необходимости добавить/уточнить `I18nProvider` в `App.cosmos.tsx` или обёртку фикстуры. Scope: tests | dx.
+- [ ] [low] [discovered-by: microtasks] **ListingDetailsContent + Cosmos:** если когда-либо перейти на вариант **B** (`useLingui` в организмах) — проверить фикстуры в React Cosmos / `I18nProvider` в `App.cosmos.tsx`. *При текущем **DR-M1 → A** не требуется.* Scope: tests | dx.
 
 - [ ] [low] [discovered-by: archive] **Reviews API logging:** при следующем касании `satib/api/reviews` убедиться, что в info-логах нет полного текста отзывов/жалоб (достаточно длин/id); см. `cursor-update-proposal-reviews-hub-2026-04-05.md`. Scope: mobile | security-hygiene.
 

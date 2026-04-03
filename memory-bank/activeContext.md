@@ -17,7 +17,7 @@
 
 ## Notes
 
-- **Продуктовый пакет (подтверждено пользователем 2026-04-06):** Lingui на **Details** + **оркестрация Reviews** + **похожие объявления** — **RFC:** `memory-bank/rfc/rfc-details-reviews-product-polish-2026-04-06.md` (synced, **approved**), **ADR i18n A/B:** `memory-bank/decisions/adr-20260406-listing-details-i18n-boundary-options.md`, **hub:** `memory-bank/features/details-reviews-product-polish-2026-04-06/README.md`; **исполнение:** `memory-bank/tasks.md` § **Active Tasks** — **DR-M1…DR-M12** (маппинг к RFC **D1–D7**); детальный intake — § Backlog.
+- **Продуктовый пакет:** Lingui на **Details** + **оркестрация Reviews** + **похожие** — **RFC** approved; **ADR i18n — Accepted вариант A** (copy → `ListingDetailsContent`, без `useLingui` в секциях для chrome). ✅ **DR-M1** закрыт **`/build` 2026-04-06**; **следующий шаг:** **DR-M2** (и далее M3–M7 Details i18n).
 - **VAN 2026-04-04 (Reviews vs `satib-home-screen-playbook`, сравнение с `Details`):** см. ответ ассистента — блокер исходящей ленты `GET /reviews/by-buyer`; Reviews уже на Triple Split + `data/` + `buildReviewsOverlayMode` + `ScreenOverlayState`; до эталона Home не хватает вынесенного оркестратора/навигационных хендлеров (толстый `Reviews.connected`). `Details` — хороший пример разбиения на `hooks/*`, но есть хардкод строк в модалках/хедере вместо Lingui.
 - **Auth transport (as-is):** в `satib` сейчас **только Bearer**; пункты про cookie-session в Backlog не тянуть до появления реального cookie-клиента.
 - Handoff notification settings: `memory-bank/backend-handoff-notification-channel-settings-2026-04-03.md`.

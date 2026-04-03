@@ -1,8 +1,9 @@
 # ADR: ListingDetailsContent — граница Lingui (copy-props vs useLingui)
 
-**Status:** Proposed (финальное решение — microtask **D1** эпика `details-reviews-product-polish-2026-04-06`)  
+**Status:** Accepted  
 **Date:** 2026-04-06  
-**RFC:** `memory-bank/rfc/rfc-details-reviews-product-polish-2026-04-06.md`
+**RFC:** `memory-bank/rfc/rfc-details-reviews-product-polish-2026-04-06.md`  
+**Closed by:** `/build` microtask **DR-M1** (2026-04-06)
 
 ## Context
 
@@ -28,8 +29,17 @@
 
 ## Decision
 
-**Pending.** Выбрать **один** вариант в **D1**; затем обновить этот ADR: **Status → Accepted**, кратко зафиксировать последствия для `App.cosmos.tsx` и тестов.
+**Принят вариант A.** Все **UI chrome** строки секций `ListingDetailsContent` (заголовки блоков, CTA «Позвонить»/«Написать», плейсхолдеры пустых состояний, подписи карты и т.д.) собираются в **`Details.connected`** через Lingui (`t` / `Trans` / готовые строки), передаются вниз **одним сгруппированным пропом** (рабочее имя: `ListingDetailsUiCopy` или несколько сегментов по секциям — на усмотрение **DR-M5**, без смешения с доменными данными объявления).
+
+**Обоснование:** уже существуют пропы `questionTitle`, `similarTitle` и др. снаружи; organism остаётся презентационным; фикстуры Cosmos продолжают подставлять **готовый русский/английский текст** без обязательного `I18nProvider` в дереве фикстуры.
 
 ## Consequences
 
-- После Accepted: все новые строки Details следуют выбранной границе; смежные PR (Crystal E fixtures) не дублируют противоречащие подходы.
+- **DR-M2–M7:** Lingui в хуках/connected; **DR-M5:** расширить типы `ListingDetailsContent` + проброс copy; секции **не** вызывают `useLingui()` для chrome.
+- **Cosmos:** отдельный `I18nProvider` для этого организма **не обязателен** (в отличие от варианта B).
+- Пункт Backlog «ListingDetailsContent + Cosmos / I18nProvider при B» — **не актуален** при соблюдении A; оставить в Backlog как напоминание только если позже откатим стратегию (новый ADR).
+
+## Rationale snapshot
+
+- Согласование с `satib-home-screen-playbook` / Triple Split.
+- Меньше скрытых зависимостей от контекста i18n в UI Kit organism.
