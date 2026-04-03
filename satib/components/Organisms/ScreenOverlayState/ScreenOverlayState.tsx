@@ -4,7 +4,7 @@ import { StyleSheet } from 'react-native';
 import { HomeGlobalEmptyState } from '@/components/Organisms/HomeGlobalEmptyState';
 import { HomeInitialLoadingState } from '@/components/Organisms/HomeInitialLoadingState';
 import { HomeRefreshOverlay } from '@/components/Organisms/HomeRefreshOverlay';
-import { HOME_HEADER_CHROME_BG, HOME_HEADER_CHROME_FG } from '@/screens/Home/constants/homeChrome';
+import { HOME_HEADER_CHROME_BG, HOME_HEADER_CHROME_FG } from '@/constants/homeHeaderChrome';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
 export type ScreenOverlayCopy = {

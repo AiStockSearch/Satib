@@ -25,7 +25,7 @@ import { authApi } from '@/api/auth/authApi';
 import { PushNotificationsRuntime } from '@/core/notifications';
 
 import { AppRestyleProvider } from '@/theme';
-import { HOME_HEADER_CHROME_BG } from '../screens/Home/constants/homeChrome';
+import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
 
 const authBootstrapLogger = new ConsoleLogger({
   debugEnabled: __DEV__,

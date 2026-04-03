@@ -6,7 +6,7 @@ import { SignInSmsStartScreen } from '@/screens/SignInSmsStart';
 
 import type { AuthStackParamList } from './types';
 import { AUTH_ROUTER } from '@/constants/ROUTER';
-import { HOME_HEADER_CHROME_BG } from '../screens/Home/constants/homeChrome';
+import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
 const Stack = createNativeStackNavigator<AuthStackParamList>();
 
 export function AuthNavigator() {

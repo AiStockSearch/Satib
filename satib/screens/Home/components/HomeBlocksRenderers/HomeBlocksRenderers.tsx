@@ -13,7 +13,7 @@ import type { HomeCategory, HomeSectionItem, HomeViewModel } from '@/screens/Hom
 import { createResilientShellRenderer } from '@/screens/_shared/createResilientShellRenderer';
 
 import type { BlocksSectionListRenderers } from '@/components/Organisms/BlocksSectionList';
-import { HOME_HEADER_CHROME_FG } from '@/screens/Home/constants/homeChrome';
+import { HOME_HEADER_CHROME_FG } from '@/constants/homeHeaderChrome';
 import type { HomeBlocksStatusMap } from '@/screens/Home/Home.types';
 
 import type { HomeBlockKind } from '@/screens/Home/homeBlocksConfig';

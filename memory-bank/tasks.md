@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
-**Status**: 🟢 Archive: `home-feed-composition-2026-03-26` → `memory-bank/archive/2026-03-26T1032-home-feed-composition/`  
-**Updated**: 2026-03-26 (`/archive` home-feed-composition)
+**Status**: ✅ `/build` done — `home-require-cycle-hygiene-2026-04-04` (канон `satib/constants/homeHeaderChrome.ts`); последний архив: `home-tech-debt-resilience-2026-04-03`  
+**Updated**: 2026-04-04
 
 ### Crystal Phase E — full hex elimination (inventory)
 
@@ -60,68 +60,51 @@
   - Cursor proposal: `memory-bank/reflection/cursor-update-proposal-home-requests-integration-2026-04-03.md`
   - Microtasks M1–M9: закрыты; follow-up см. Backlog (Home require-cycles, nested route names, RFC resilient).
 
----
-
-## Active task (VAN 2026-04-03)
-
-- [x] **Satib Home: техдолг — require-cycles, имена маршрутов, resilient UX, perf** — `home-tech-debt-resilience-2026-04-03`
-  - **Phase:** `VAN ✓` → **`/plan ✓`** → **`/build` complete (M1–M6, 2026-04-03)**
-  - **Complexity:** `Level 3`
-  - **Scope:** `satib/screens/Home/**`, `satib/components/Organisms/ScreenOverlayState`, `satib/components/Organisms/HomeGlobalEmptyState`, `satib/wrapper/AppHeader/**`, `satib/screens/Home/components/HomeBlocksRenderers`, `satib/navigation/*`, `satib/constants/ROUTER.tsx`
-  - **RFC (UX / loading):** `memory-bank/rfc/rfc-home-resilient-loading-block-states-2026-03-27.md`
-  - **Связь:** пункты Backlog [discovered-by: reflect] по Home сведены в этот эпик (кроме Maestro E2E — отдельно).
-
-  ### Анализ кода (plan 2026-04-03)
-
-  **Require-cycle (подтверждено по импортам):**
-
-  1. `HomeGlobalEmptyState.tsx` импортирует `HOME_HEADER_CHROME_BG` из `Home.screen.tsx` → цикл: `Home.screen` → `ScreenOverlayState` → `HomeGlobalEmptyState` → `Home.screen`.
-  2. `HomeBlocksRenderers.tsx` импортирует `HomeViewProps` и `HOME_HEADER_CHROME_FG` из `Home.screen.tsx` → цикл: `Home.screen` → `createHomeBlocksRenderers` → `Home.screen`.
-
-  **Разрыв циклов (стратегия):**
-
-  - Вынести хром-константы (`HOME_HEADER_CHROME_BG`, `HOME_HEADER_CHROME_FG`) в **отдельный модуль без зависимостей от экрана**, напр. `satib/screens/Home/constants/homeChrome.ts` (или `satib/constants/homeChrome.ts`), и обновить импорты в `Home.screen`, `HomeGlobalEmptyState`, `AppNavigator`, `RootNavigator`, `AuthNavigator` и др. (все потребители `HOME_HEADER_*` из `Home.screen`).
-  - В `HomeBlocksRenderers`: **не импортировать `HomeViewProps` из `Home.screen`** — тип `status` описать через уже существующий `BlocksStatusMap<HomeBlockKind>` / дублирующий alias в `Home.types.ts` или рядом с `homeBlocksConfig`, чтобы factory зависел только от domain-типов.
-
-  **Навигация (дублирование имён):**
-
-  - В корневом `App` stack и во вложенном `HomeStack` первый экран оба раза называются `APP_ROUTER.Home` (`'Home'`) → в логах React Navigation: `App > Home > Home`.
-  - Переименовать **внутренний** экран стека Home (первый экран `HomeRouteStack`) в уникальное имя, напр. `HomeFeed` или `HomeMain`; **внешняя** вкладка/маршрут приложения остаётся `Home`.
-  - Обновить: `HomeStackParamList`, `APP_ROUTER` (+ новый ключ), `AppNavigator` (`HomeStack.Screen name=...`), `Home.connected` (`NativeStackScreenProps<..., 'HomeFeed'>`), все nested `navigate(APP_ROUTER.Home, { screen: ... })` (Chats, Details, Favorites, RequisitesSettings и grep по репо), тесты (`RootNavigator.bottomTabs.test.tsx` и др.).
-
-  **Resilient UX (сверка с RFC):**
-
-  - `isAllEmpty` в `useHomeBackendViewModel` уже завязан на `!isInitialLoading` — глобальный empty не должен перекрывать initial loader; зафиксировать это **RNTL-тестами** из RFC (initial loader, global empty, partial blocks).
-  - Убедиться, что `buildHomeOverlayMode` и порядок веток согласованы с RFC (при расширении логики — `initialLoading` приоритетнее empty, если когда-либо появится окно без `!isInitialLoading` в `isAllEmpty`).
-  - Опционально: короткий патч в RFC — секция «Import boundaries» (ссылка на `homeChrome` + отказ от импорта экрана из организмов).
-
-  **Perf (low):**
-
-  - После стабилизации загрузок: `useHomeAdsData` / `useHomeCategoriesData` — `enabled` по этапам, `staleTime`, или отложенный mount нижних секций через условный рендер в `HomeView` (без нарушения SectionList — осторожно с индексами блоков).
-
-  ### Microtasks (`/build`)
-
-  - [x] **M1.** `satib/screens/Home/constants/homeChrome.ts` — `HOME_HEADER_CHROME_BG/FG`; импорты обновлены (в т.ч. `ScreenOverlayState`, `HomeGlobalEmptyState`, навигаторы, `AppHeader`, `AppWrapper`, Details, RealEstate…); из `Home.screen` константы убраны.
-  - [x] **M2.** `HomeBlocksStatusMap` в `Home.types.ts`; `HomeBlocksRenderers` больше не импортирует `Home.screen`.
-  - [x] **M3.** Циклы `Home.screen` ↔ overlay/renderers устранены по графу импортов; ручная проверка Metro — при следующем старте bundler.
-  - [x] **M4.** Внутренний экран стека: `HomeFeed` (`HomeStackParamList`, `APP_ROUTER.HomeFeed`, nested `navigate`, `Home.connected`, тесты RequisitesSettings / `Home.connected.test` routeNames).
-  - [x] **M5.** `buildHomeOverlayMode`: сначала `initialLoading`, затем empty (RFC); RNTL: тест «loader wins over empty when both flags true»; остальное покрыто существующими `Home.screen.test`.
-  - [x] **M6.** Perf: `useHomeAdsData` включается после `categoriesTreeQuery.isFetched` (`categoriesTreeReady`); `isInitialLoading` учитывает `!categoriesTreeReady`; интеграционный тест порядка вызовов API.
-
-  ### Definition of Done (эпик)
-
-  - Metro / bundler: нет предупреждений require-cycle по перечисленным цепочкам.
-  - Логи навигации: нет дубля `Home > Home` для разных уровней (уникальные имена).
-  - RFC resilient: чеклист acceptance + тест-план из RFC покрыт или явно отмечен defer.
-  - `yarn test` (или `pnpm test`) зелёный по затронутым сьюитам.
-
-  ### Следующий шаг
-
-  - Код готов. Рекомендуется **`/reflect`** + при необходимости ADR (`homeChrome`, defer ads) и **archive** по workflow; Maestro E2E Home — отдельный backlog, не часть эпика.
+- [x] **Satib Home: техдолг — require-cycles, имена маршрутов, resilient UX, perf** [task_id: `home-tech-debt-resilience-2026-04-03`]
+  - **Archive:** `memory-bank/archive/2026-04-04T1500-home-tech-debt-resilience-2026-04-03/`
+  - Reflection: `memory-bank/reflection/reflection-home-tech-debt-resilience-2026-04-03.md`
+  - ADR: `memory-bank/decisions/adr-20260403-home-chrome-homefeed-deferred-ads.md`
+  - R&D: `memory-bank/creative/rnd-home-cold-start-query-ordering-2026-04-03.md`
+  - Cursor proposal: `memory-bank/reflection/cursor-update-proposal-home-tech-debt-resilience-2026-04-03.md`
+  - RFC (UX): `memory-bank/rfc/rfc-home-resilient-loading-block-states-2026-03-27.md`
+  - Microtasks M1–M6: закрыты.
 
 ---
 
 ## Active Tasks (This Sprint)
+
+- [x] **Satib Home: убрать require-cycle вокруг Home (Metro) — `ScreenOverlayState` / `HomeGlobalEmptyState`, `AppHeader` ↔ `homeChrome` + блоки** [task_id: `home-require-cycle-hygiene-2026-04-04`; discovered-by: van 2026-04-04]
+  - **Context:** `satib-home-screen-playbook` §Triple Split / checklist — типы и организмы не должны тянуть `Home.screen`; глобальные UI (`ScreenOverlayState`, `AppHeader`) сейчас импортируют `HOME_HEADER_CHROME_*` из `satib/screens/Home/constants/homeChrome` → логический/Metro-цикл с фиче-папкой Home.
+  - **Цель:** вынести chrome-токены в нейтральный слой (`satib/constants/`), обновить импорты, прогнать таргетные тесты; убедиться, что предупреждения Metro исчезли.
+  - **Не в scope:** рефактор `Profile` / `Settings`; перенос hex в `restyleTheme` (Crystal Phase E) — отдельный follow-up, здесь только смена модуля-владельца констант.
+  - **Сложность:** Level 2.
+  - **Planning:** ✅ 2026-04-04 | **Build:** ✅ 2026-04-04
+  - **Результат:** `satib/constants/homeHeaderChrome.ts` (канон); `screens/Home/constants/homeChrome.ts` — re-export; 11 модулей на `@/constants/homeHeaderChrome`; ADR + skill обновлены. Тесты: `Home.screen.test`, `Home.connected.test`, `HomeBlocksRenderers.test` — green. `pnpm type-check` в репо — существующие ошибки вне этой задачи.
+
+  ### Implementation plan (Level 2)
+
+  **Идея:** канонический модуль — `satib/constants/homeHeaderChrome.ts` с `HOME_HEADER_CHROME_BG` / `HOME_HEADER_CHROME_FG` (те же значения `#F2F6F9` / `#969DA3`). Файл `satib/screens/Home/constants/homeChrome.ts` оставить **тонким re-export** на канон (`export { … } from '@/constants/homeHeaderChrome'`), чтобы не ломать исторические ссылки в ADR/архиве и не спорить с путём в playbook; **все импорты вне Home** и **глобальные органы** перевести на `@/constants/homeHeaderChrome`, чтобы граф не заходил в `screens/Home` ради цветов.
+
+  **Инвентарь импортов из `screens/Home/constants/homeChrome` (11 файлов кода):**
+  | Зона | Файл |
+  |------|------|
+  | Navigation | `satib/navigation/AppNavigator.tsx`, `AuthNavigator.tsx`, `RootNavigator.tsx` |
+  | Wrapper | `satib/wrapper/AppWrapper.tsx`, `satib/wrapper/AppHeader/AppHeader.tsx` |
+  | Organisms | `ScreenOverlayState/ScreenOverlayState.tsx`, `HomeGlobalEmptyState/HomeGlobalEmptyState.tsx`, `ListingDetailsContent/.../ListingDetailsHeroSection.tsx` |
+  | Screens | `satib/screens/Details/Details.screen.tsx`, `RealEstateCategory/.../RealEstateBlocksRenderers.tsx`, `Home/.../HomeBlocksRenderers.tsx` |
+
+  ### Microtasks
+
+  - [x] **M1.** Создать `satib/constants/homeHeaderChrome.ts`: комментарий (app shell / tab chrome, без импортов экранов), экспорт двух констант. (scope: mobile, DoD: `rg` по старому пути в новых импортах не нужен до M2.)
+  - [x] **M2.** Заменить тело `satib/screens/Home/constants/homeChrome.ts` на re-export из `@/constants/homeHeaderChrome`. (scope: mobile, DoD: один модуль-источник правды.)
+  - [x] **M3.** Обновить импорты во всех 11 файлах таблицы выше на `@/constants/homeHeaderChrome` (навигация — единый стиль alias `@/`). (scope: mobile, DoD: `rg 'screens/Home/constants/homeChrome' satib --glob '*.{ts,tsx}'` → только строка в `homeChrome.ts` re-export или 0, если убрать shim позже; после M3 ожидаем **0** потребителей старого пути кроме shim.)
+  - [x] **M4.** Проверки: `ReadLints` по изменённым файлам; тесты `pnpm test` таргетно — минимум `satib/screens/Home/Home.screen.test.tsx`, `Home.connected.test.tsx`, при наличии — тесты `ScreenOverlayState` / `AppHeader` / `HomeBlocksRenderers`. Запуск Metro / `expo start` — визуально отсутствие новых require-cycle warnings. (scope: tests/QA, DoD: зелёно, в логе Metro нет цикла Home↔organisms.)
+  - [x] **M5.** Документация: патч **одной строки** в `memory-bank/decisions/adr-20260403-home-chrome-homefeed-deferred-ads.md` (канон: `satib/constants/homeHeaderChrome.ts`, shim: `screens/Home/constants/homeChrome.ts`); опционально одна строка в `.cursor/skills/satib-home-screen-playbook/SKILL.md` (путь к chrome). Backlog RFC `Import boundaries` — по желанию, не блокер. (scope: docs, DoD: ADR не врёт о единственном пути.)
+
+  ### Риски и ограничения
+
+  - **Jest/Cosmos:** если есть моки путей с `homeChrome`, обновить на новый модуль или оставить shim — проверить в M4.
+  - **Crystal:** перенос hex в `restyleTheme` — отдельная задача (E-phase), здесь не смешивать.
 
 - [x] **Mobile: Home — backend feed integration (ads + categories)** [task_id: `home-backend-feed-integration-2026-03-27`; discovered-by: plan-creative 2026-03-27]
   - Creative: `memory-bank/creative/creative-home-backend-feed-integration-2026-03-27.md`
@@ -363,6 +346,12 @@
 ---
 
 ## Previous Tasks (Archived)
+
+- [x] **Satib Home: техдолг — require-cycles, имена маршрутов, resilient UX, perf** (archived) [task_id: `home-tech-debt-resilience-2026-04-03`]
+  - Archive: `memory-bank/archive/2026-04-04T1500-home-tech-debt-resilience-2026-04-03/`
+  - Reflection: `memory-bank/reflection/reflection-home-tech-debt-resilience-2026-04-03.md`
+  - ADR: `memory-bank/decisions/adr-20260403-home-chrome-homefeed-deferred-ads.md`
+  - R&D: `memory-bank/creative/rnd-home-cold-start-query-ordering-2026-04-03.md`
 
 - [x] Mobile: NotificationsSettings — local category toggles (storage-only) (archived)
   - Archive: `memory-bank/archive/2026-03-26T2355-notifications-settings-local-toggle-storage/`
@@ -658,15 +647,19 @@
 
 - [ ] [medium] [discovered-by: archive] Добавить минимальный smoke-набор контрактных тестов для `satib/dev/mock-server` (v1 chats endpoints: list/messages pagination/search/edit/delete/chat patch/idempotency) и закрепить в CI-проверке mock-server.
 
-- [x] [high] [discovered-by: reflect] **Home:** устранить require-cycle предупреждения Metro → **в работе** эпик `home-tech-debt-resilience-2026-04-03` (VAN 2026-04-03).
+- [x] [high] [discovered-by: reflect] **Home:** устранить require-cycle предупреждения Metro → **закрыто** эпиком `home-tech-debt-resilience-2026-04-03` (reflect 2026-04-03).
 
-- [x] [medium] [discovered-by: reflect] **Home / navigation:** уникальные имена экранов → **в работе** эпик `home-tech-debt-resilience-2026-04-03`.
+- [x] [medium] [discovered-by: reflect] **Home / navigation:** уникальные имена экранов → **закрыто** эпиком `home-tech-debt-resilience-2026-04-03`.
 
-- [x] [medium] [discovered-by: reflect] **Home UX:** сверка с RFC resilient → **в работе** эпик `home-tech-debt-resilience-2026-04-03`.
+- [x] [medium] [discovered-by: reflect] **Home UX:** сверка с RFC resilient → **закрыто** эпиком `home-tech-debt-resilience-2026-04-03`.
 
-- [x] [low] [discovered-by: reflect] **Home perf:** fan-out / lazy → **в работе** эпик `home-tech-debt-resilience-2026-04-03`.
+- [x] [low] [discovered-by: reflect] **Home perf:** fan-out / lazy → **частично:** M6 (defer ads до дерева); lazy mount секций — отдельный backlog при метриках.
 
 - [ ] [low] [discovered-by: reflect] **Home E2E:** Maestro-сценарии для ленты / load-more / плохая сеть (после стабилизации UI). Scope: `tests`.
+
+- [ ] [low] [discovered-by: reflect] **Docs:** патч `rfc-home-resilient-loading-block-states-2026-03-27.md` — секция **Import boundaries** (`homeChrome`, запрет импорта `Home.screen` из организмов). Scope: `docs`.
+
+- [ ] [low] [discovered-by: archive] **Docs:** `satib/docs/navigation.md` — выровнять с `AppNavigator` / `HomeFeed` (устарели TabOne/Details). Scope: `docs`.
 
 - **Moved to Previous Tasks:** `app-text-field-adoption-2026-03-26` → `memory-bank/archive/2026-03-27T0100-app-text-field-adoption/`
 

@@ -3,7 +3,7 @@ import { FlatList, StyleSheet, View, type ImageStyle, type ViewStyle } from 'rea
 import { useTheme } from '@shopify/restyle';
 import { AppImage } from '@/components/Molecules/AppImage';
 import { Typography } from '@/components/Typography';
-import { HOME_HEADER_CHROME_BG } from '@/screens/Home/constants/homeChrome';
+import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 

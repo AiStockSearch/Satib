@@ -27,7 +27,7 @@ import { ReviewsScreen } from '@/screens/Reviews';
 import { ChatDialogScreen } from '@/screens/ChatDialog/ChatDialog.connected';
 import { PaymentsScreen } from '@/screens/Payments';
 import { MyWalletScreen } from '@/screens/MyWallet';
-import { HOME_HEADER_CHROME_BG } from '../screens/Home/constants/homeChrome';
+import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
 const options = { headerShown: false };
 
 const Stack = createNativeStackNavigator<AppStackParamList>();

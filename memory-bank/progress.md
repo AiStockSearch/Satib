@@ -1,3 +1,38 @@
+## Build — `home-require-cycle-hygiene-2026-04-04` (2026-04-04)
+
+- **Код:** `satib/constants/homeHeaderChrome.ts` (канон `HOME_HEADER_CHROME_BG/FG`); `satib/screens/Home/constants/homeChrome.ts` — re-export; навигация, `AppWrapper`, `AppHeader`, `ScreenOverlayState`, `HomeGlobalEmptyState`, Details, Listing hero, RealEstate renderers, `HomeBlocksRenderers` — импорт `@/constants/homeHeaderChrome`.
+- **Доки:** ADR `adr-20260403-home-chrome-homefeed-deferred-ads.md` + skill `satib-home-screen-playbook`.
+- **Тесты:** `Home.screen.test`, `Home.connected.test`, `HomeBlocksRenderers.test` — green. Полный `pnpm type-check` — прежние ошибки вне scope задачи.
+
+## Security audit — `/agent audit` (2026-04-04)
+
+- **Отчёты:** обновлён **`AGENT.md`** (аудит 2026-04-04); копия **`memory-bank/audit/audit-20260404.md`**.
+- **Итог:** `satib/.env` не в git index + в `.gitignore`; статика без критичных паттернов; **37** npm advisories (преимущественно dev). **activeContext** — фокус обновлён.
+
+## Archive — `home-tech-debt-resilience-2026-04-03` (2026-04-04)
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-04T1500-home-tech-debt-resilience-2026-04-03/` (README + snapshots: reflection, ADR, R&D, RFC resilient, audit-20260404, tasks, progress).
+- **Итог:** эпик Level 3 закрыт; `tasks.md` / `activeContext.md` синхронизированы; в Backlog добавлен пункт [discovered-by: archive] по `satib/docs/navigation.md`.
+
+## Agent mode — `/agent init` (2026-04-03)
+
+- Создан **`.agentignore`**; **`AGENT.md`** — раздел Initialization; сканирование сигнатур без ложных срабатываний в исходниках; детали в `activeContext.md`.
+
+## Security audit — `/agent audit` (2026-04-03)
+
+- **Отчёты:** `AGENT.md` (таблицы high/medium/low), копия `memory-bank/audit/audit-20260403.md`.
+- **Итог:** 1 операционный блокер SCM (`satib/.env` tracked); десятки advisories в **dev**-зависимостях (`satib/` `pnpm audit`, преимущественно `eas-cli`); статический анализ прикладного кода — без критичных anti-pattern в выборке.
+- **activeContext:** добавлен раздел «Текущий фокус — audit».
+
+## Reflect / Debrief — `home-tech-debt-resilience-2026-04-03` (2026-04-03)
+
+- **Task:** Level 3 — техдолг Home (cycles, `HomeFeed`, resilient overlay, defer ads).
+- **Reflection:** `memory-bank/reflection/reflection-home-tech-debt-resilience-2026-04-03.md`
+- **ADR:** `memory-bank/decisions/adr-20260403-home-chrome-homefeed-deferred-ads.md`
+- **R&D:** `memory-bank/creative/rnd-home-cold-start-query-ordering-2026-04-03.md`
+- **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-home-tech-debt-resilience-2026-04-03.md`
+- **Итог:** артефакты reflect записаны; `decisionLog` / `tasks` / `activeContext` синхронизированы; **следующий шаг:** `/archive`.
+
 ## Build — `home-tech-debt-resilience-2026-04-03` (2026-04-03)
 
 - **Повторный `/build` (idle):** эпик уже закрыт; таргетная проверка Jest (`useHomeBackendViewModel.integration`, `Home.screen`) — green.
@@ -5,7 +40,6 @@
 - **Код:** `satib/screens/Home/constants/homeChrome.ts`; тип `HomeBlocksStatusMap`; маршрут вложенного стека `HomeFeed` (вместо дубля `Home`); `buildHomeOverlayMode` — приоритет initial loader над empty; правки nested `navigate` и AuthSegmentedTabs/SignInSmsStart (убраны мёртвые импорты хрома).
 - **M6 (follow-up сессия):** `useHomeCategoriesData` → `categoriesTreeReady` (`categoriesTreeQuery.isFetched`); `useHomeAdsData(settings, { enabled })`; `useHomeBackendViewModel` — ads-запросы после дерева; `isInitialLoading` включает `!categoriesTreeReady`; интеграционный тест «ads не дергаются до resolve дерева».
 - **Тесты:** Home + integration + RequisitesSettings + RootNavigator bottom tabs — green.
-- **Следующий шаг:** `/reflect` по эпику; опционально ADR по `homeChrome` / defer ads.
 
 ## Reflect / Debrief — Satib Home requests integration (2026-04-03)
 

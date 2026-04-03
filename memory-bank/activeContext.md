@@ -1,14 +1,19 @@
 # Active Context
 
-**Active task_id:** `home-tech-debt-resilience-2026-04-03`  
-**Status:** `/build` complete (M1–M6); следующий шаг — **`/reflect`** при необходимости  
-**Last Updated:** 2026-04-03
+**Active task_id:** *(none — закрыто: `home-require-cycle-hygiene-2026-04-04`)*  
+**Status:** готов к **`/van`** / следующей задаче  
+**Last Updated:** 2026-04-04
 
-## Итог эпика
+## Последняя закрытая задача
 
-- Require-cycles, `HomeFeed`, resilient overlay, **M6:** отложенный fan-out ads до `categoriesTreeReady` + интеграционный тест.
+- **`home-require-cycle-hygiene-2026-04-04`:** канон `satib/constants/homeHeaderChrome.ts`, shim `screens/Home/constants/homeChrome.ts`, ADR + skill обновлены; см. `memory-bank/progress.md`.
+
+## Последний закрытый эпик
+
+- **Archive:** `memory-bank/archive/2026-04-04T1500-home-tech-debt-resilience-2026-04-03/`
+- Home: `homeChrome`, `HomeFeed`, resilient overlay, defer ads (M1–M6), reflection + ADR + R&D заархивированы.
 
 ## Ссылки
 
-- Задача: `memory-bank/tasks.md`
-- RFC resilient: `memory-bank/rfc/rfc-home-resilient-loading-block-states-2026-03-27.md`
+- Задачи и backlog: `memory-bank/tasks.md`
+- Прогресс: `memory-bank/progress.md`
