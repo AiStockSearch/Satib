@@ -5,12 +5,12 @@ import { rootNavigationRef } from '@/navigation/navigationRef';
 import { useAuth } from '@/navigation/auth/AuthContext';
 import { crashlytics } from '@/core/crashlytics';
 import * as Linking from 'expo-linking';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Platform } from 'react-native';
 
 import { normalizeExpoPushToPushReceivedMeta } from './expoPushNormalize';
 import { addNotificationListeners, getPushToken } from './pushNotifications';
-import { clearPushStagingStore, recordPushStagingFromDelivery } from './pushNotificationStaging';
+import { extractPushNotificationId, recordPushStagingFromDelivery } from './pushNotificationStaging';
 
 function getActionUrlFromNotificationData(data: unknown): string | null {
   if (!data || typeof data !== 'object') return null;
@@ -22,17 +22,9 @@ function getActionUrlFromNotificationData(data: unknown): string | null {
 export function PushNotificationsRuntime({ eventBus }: { eventBus: EventBus }): null {
   const { isSignedIn } = useAuth();
   const logger = useMemo(
-    () => new ConsoleLogger({ debugEnabled: __DEV__, prefix: '[push]' }),
+    () => new ConsoleLogger({ debugEnabled: __DEV__, prefix: '[notification.bridge]' }),
     []
   );
-  const wasSignedInRef = useRef(false);
-
-  useEffect(() => {
-    if (wasSignedInRef.current && !isSignedIn) {
-      clearPushStagingStore();
-    }
-    wasSignedInRef.current = isSignedIn;
-  }, [isSignedIn]);
 
   useEffect(() => {
     const removeListeners = addNotificationListeners({
@@ -41,11 +33,22 @@ export function PushNotificationsRuntime({ eventBus }: { eventBus: EventBus }): 
         if (meta?.type === 'notification') {
           recordPushStagingFromDelivery({ meta, notification, isSignedIn });
         }
+        if (meta) {
+          const hasNotificationId = extractPushNotificationId(meta) != null;
+          logger.info('notification.bridge.received', {
+            event: 'notification.bridge',
+            reason: 'foreground',
+            type: meta.type,
+            hasNotificationId,
+          });
+        } else {
+          logger.info('notification.bridge.skipped', {
+            event: 'notification.bridge',
+            reason: 'foreground',
+            detail: 'no_meta',
+          });
+        }
         if (!isSignedIn || !meta) return;
-        logger.debug('push.notification.received.normalized', {
-          type: meta.type,
-          hasEventId: meta.eventId != null,
-        });
         eventBus.emit('push:received', meta);
       },
       onNotificationResponse: (response) => {

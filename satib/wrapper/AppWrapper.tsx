@@ -22,7 +22,7 @@ import { Toasts } from '@backpackapp-io/react-native-toast';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { createAppQueryClient } from '@/api/reactQuery/queryClient';
 import { authApi } from '@/api/auth/authApi';
-import { PushNotificationsRuntime } from '@/core/notifications';
+import { NotificationSessionCleanup, PushNotificationsRuntime } from '@/core/notifications';
 
 import { AppRestyleProvider } from '@/theme';
 import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
@@ -137,6 +137,7 @@ export const AppWrapper = ({
             <AuthProvider>
               <LanguageProvider>
                 <LinguiProvider>
+                  <NotificationSessionCleanup />
                   <PushNotificationsRuntime eventBus={eventBus} />
                   {disableCoreProvider ? (
                     <>

@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
-**Status**: 🔄 **Active:** `notifications-global-state-push-ux-2026-04-03` (микротаски A1–C4 в чеклисте ниже), `notifications-settings-api-2026-04-03` (settings API); предыдущий done: `home-require-cycle-hygiene-2026-04-04`  
-**Updated**: 2026-04-03 (`/microtasks`)
+**Status**: 🔄 **Active:** `notifications-settings-api-2026-04-03` (settings API); **код эпика уведомлений (A–C) — готов к reflect/archive:** `notifications-global-state-push-ux-2026-04-03`; предыдущий done: `home-require-cycle-hygiene-2026-04-04`  
+**Updated**: 2026-04-03 (`/build` Phase C)
 
 ### Crystal Phase E — full hex elimination (inventory)
 
@@ -73,10 +73,10 @@
 
 ## Active Tasks (This Sprint)
 
-- [ ] **Mobile: Notifications — push bridge + глобальное состояние (эпик)** [task_id: `notifications-global-state-push-ux-2026-04-03`; **`/sync_rfc` 2026-04-03**]
+- [x] **Mobile: Notifications — push bridge + глобальное состояние (эпик)** [task_id: `notifications-global-state-push-ux-2026-04-03`; **`/sync_rfc` 2026-04-03**]
   - **RFC (SoT):** `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md` — § Implementation Plan = источник нумерации A/B/C.
   - **Reflection (IDEA/PLAN):** `memory-bank/reflection/reflection-notifications-global-state-push-ux-2026-04-03.md` — **сводка дыр и порядок работ:** `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03-status-and-gaps.md`
-  - **Перед `/build`:** аппрув RFC (`Status: draft`); **продукт:** roadmap 1→2→3 зафиксирован в RFC § **Roadmap продукта** (2026-04-03); бэк § Открытые вопросы — для Phase B/C по мере блокеров.
+  - **Код A–C:** закрыт 2026-04-03 (включ. Phase C: handoff, ADR, session cleanup, логи моста). **Следующий шаг:** второй reflection + `/archive`; матрица EC/TC — backlog `step4_edge`.
   - **Не смешивать:** с `notifications-settings-api` в одном PR без декомпозиции.
 
   ### Microtasks
@@ -131,18 +131,22 @@
     - **Done (2026-04-03):** `removeStagingItemById` / `replaceStagingItems`; `pushStagingReconcile` (`collectNotificationIdsFromFeedPages`, `filterStagingItemsAgainstLoadedFeed` при `!hasNextPage`); хук — карусель (primary «Далее» пока в очереди >1, затем «Перейти»), прогресс «k из n», 404 → снятие id (EC-07); `ActionModal.primaryLoading`; тесты staging/reconcile/hook.
 
   **Phase C — контракты, гигиена, наблюдаемость**
-  - [ ] **C1.** Документ backend-handoff: таблица полей FCM/APNs `data` (+ опц. `GET` по id).  
+  - [x] **C1.** Документ backend-handoff: таблица полей FCM/APNs `data` (+ опц. `GET` по id).  
     - **scope:** docs / backend | **depends:** — (можно параллельно A)  
     - **DoD:** закрыт backlog `step3_data` или явная ссылка на согласованный внешний документ.
-  - [ ] **C2.** ADR: мост пуша (prop vs `EventBusContext`); опционально `chatId?` в `AppEventMap`.  
+    - **Done (2026-04-03):** `memory-bank/backend-handoff-notifications-push-2026-04-03.md`.
+  - [x] **C2.** ADR: мост пуша (prop vs `EventBusContext`); опционально `chatId?` в `AppEventMap`.  
     - **scope:** docs | **depends:** A7  
     - **DoD:** файл в `memory-bank/decisions/adr-*-notifications-expo-push-bridge.md`.
-  - [ ] **C3.** Logout / смена сессии: `removeQueries` по префиксу `notification` + очистка intent/MMKV-очереди.  
+    - **Done (2026-04-03):** `memory-bank/decisions/adr-20260403-notifications-expo-push-bridge.md`.
+  - [x] **C3.** Logout / смена сессии: `removeQueries` по префиксу `notification` + очистка intent/MMKV-очереди.  
     - **scope:** mobile | **depends:** B1 (очередь), минимально — усилить после Phase A если intent пустой  
     - **DoD:** TC-F4; не утекает кэш прошлой сессии.
-  - [ ] **C4.** Логи моста по RFC § Edge «Наблюдаемость» (без title/body/token в полях).  
+    - **Done (2026-04-03):** `NotificationSessionCleanup` + `NOTIFICATION_QUERY_ROOT` в `AppWrapper`; дублирующий clear в `PushNotificationsRuntime` снят (очистка MMKV в одном месте с RQ).
+  - [x] **C4.** Логи моста по RFC § Edge «Наблюдаемость» (без title/body/token в полях).  
     - **scope:** mobile | **depends:** A3  
     - **DoD:** ревью логов / структура событий согласована.
+    - **Done (2026-04-03):** `PushNotificationsRuntime` — `notification.bridge.received` / `skipped` с полями `event`, `reason`, `type`, `hasNotificationId` (без PII).
 
 - [ ] **Mobile: NotificationsSettings — `GET/PATCH /notification/settings`** (email / sms / inApp) [task_id: `notifications-settings-api-2026-04-03`; **VAN 2026-04-03**]
   - **Сложность:** Level 2 (api + React Query + connected; гранулярные toggles остаются local-only по ADR локальных toggles).
@@ -724,7 +728,7 @@
 
 - [ ] [medium] [discovered-by: step4_edge] **Notifications epic QA:** после bridge + intent закрыть приёмочные пункты RFC § **Edge Cases & Acceptance Criteria** (EC-01–EC-10, RC-01–RC-04, TC-F1–TC-F4) или явно defer в backlog с причиной. Файл: `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md`.
 
-- [ ] [medium] [discovered-by: step3_data] **Backend-handoff (notifications push):** зафиксировать обязательные поля **FCM/APNs `data`** для inbox и контракт **`GET /notification/{id}`** (или эквивалент) **или** явный клиент-only fallback для **превью при загрузке** (продукт подтвердил 2026-04-03). SoT: `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md` § Data Contracts, § Открытые вопросы п.2.
+- [x] [medium] [discovered-by: step3_data] **Backend-handoff (notifications push):** зафиксировано 2026-04-03 — `memory-bank/backend-handoff-notifications-push-2026-04-03.md` (таблица `data`, опц. GET по id). SoT: RFC § Data Contracts.
 
 - [x] [high] [discovered-by: step2_scan] **Notifications bridge** — **сверено с `/sync_rfc` 2026-04-03:** работа ведётся как **Phase A A1–A3** в Active Tasks (`notifications-global-state-push-ux-2026-04-03`); дублирующая формулировка закрыта. Исходный контекст: § Scope RFC.
 
@@ -732,7 +736,7 @@
 
 - [ ] [low] [discovered-by: microtasks] **Notifications (MMKV queue):** задать **max записей** и/или **TTL** для локальной очереди пушей, чтобы SyncStorage не раздувался при долгой сессии. Scope: mobile/domain. SoT: RFC § модель очереди.
 
-- [ ] [low] [discovered-by: microtasks] **Notifications:** после **A1** оценить **EventBus через React Context** для `PushNotificationsRuntime` vs prop-drilling — зафиксировать в **ADR C2**, не менять код до решения.
+- [x] [low] [discovered-by: microtasks] **Notifications:** EventBus prop vs Context — **закрыто 2026-04-03** в `memory-bank/decisions/adr-20260403-notifications-expo-push-bridge.md` (решение: prop из `AppWrapper`).
 
 - [ ] [low] [discovered-by: microtasks] **Notifications:** badge «колокольчик» на экране **Chats** (и др.) подключить к `useNotificationUnreadCountQuery` — **только при отдельном продуктовом запросе** (RFC § Scope «Счётчик только на Home»).
 

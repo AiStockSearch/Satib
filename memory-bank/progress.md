@@ -1,3 +1,10 @@
+## Build — `notifications-global-state-push-ux-2026-04-03` Phase C (2026-04-03)
+
+- **C1:** `memory-bank/backend-handoff-notifications-push-2026-04-03.md`.
+- **C2:** `memory-bank/decisions/adr-20260403-notifications-expo-push-bridge.md`.
+- **C3:** `NotificationSessionCleanup` + `NOTIFICATION_QUERY_ROOT`, `AppWrapper`; MMKV clear объединён с RQ (убран дубль из `PushNotificationsRuntime`); тест `NotificationSessionCleanup.test.tsx`.
+- **C4:** структурные логи `notification.bridge.*` в `PushNotificationsRuntime` (без title/body/token).
+
 ## Build — `notifications-global-state-push-ux-2026-04-03` Phase B4 (2026-04-03)
 
 - **Код:** карусель в `useHomeNotificationPushPrompt` (очередь MMKV, primary «Далее» / «Перейти», прогресс, 404 → `removeStagingItemById`); сверка с feed при `!hasNextPage` через `pushStagingReconcile` + `replaceStagingItems`; `ActionModal` — `primaryLoading`.
