@@ -127,15 +127,6 @@ jest.mock('react-native-mmkv', () => {
   };
 });
 
-// Native cookie manager isn't available in Jest; mock it.
-jest.mock('@react-native-cookies/cookies', () => ({
-  __esModule: true,
-  default: {
-    setFromResponse: jest.fn(async () => undefined),
-    clearAll: jest.fn(async () => true),
-  },
-}));
-
 // RNFirebase is native-only; mock it for Jest.
 jest.mock('@react-native-firebase/app', () => ({}));
 

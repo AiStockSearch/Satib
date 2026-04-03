@@ -29,6 +29,7 @@ export function SignInSmsConfirmConnected({ route, navigation }: Props) {
     i18n,
     phone,
     mode: route.params?.mode,
+    initialCode: route.params?.initialCode,
     signIn,
     goBack: () => navigation.goBack(),
     confirmLogin: confirmSms,

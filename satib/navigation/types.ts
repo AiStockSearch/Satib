@@ -8,7 +8,7 @@ export type RootStackParamList = {
 
 export type AuthStackParamList = {
   SignInSmsStart: { initialMode?: 'login' | 'register' } | undefined;
-  SignInSmsConfirm: { phone: string; mode: 'login' | 'register' };
+  SignInSmsConfirm: { phone: string; mode: 'login' | 'register'; initialCode?: string };
 };
 
 export type CategoryFiltersRouteParams =

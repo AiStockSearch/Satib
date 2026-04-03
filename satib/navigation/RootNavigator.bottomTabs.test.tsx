@@ -22,6 +22,7 @@ jest.mock('@/components/useColorScheme', () => ({
 jest.mock('@/navigation/auth/AuthContext', () => ({
   useAuth: () => ({
     isSignedIn: true,
+    isAuthResolved: true,
     signIn: jest.fn(),
     signOut: jest.fn(),
   }),

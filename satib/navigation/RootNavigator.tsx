@@ -42,7 +42,7 @@ function getActiveAppTabFromRootState(): 'Home' | 'Favorites' | 'Chats' | 'Profi
 
 export function RootNavigator() {
   const colorScheme = useColorScheme();
-  const { isSignedIn } = useAuth();
+  const { isSignedIn, isAuthResolved } = useAuth();
   const [, forceRerender] = useState(0);
 
   const handleStateChange = useCallback(() => {
@@ -62,6 +62,10 @@ export function RootNavigator() {
       unsubShow();
     };
   }, []);
+
+  if (!isAuthResolved) {
+    return <View style={styles.root} />;
+  }
 
   return (
     <View style={styles.root}>

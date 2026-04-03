@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { authApi } from '@/api/auth/authApi';
 import type { LoginByPasswordDto, LoginBySmsDto, RegisterSmsConfirmDto, RegDto, StartSmsLoginDto } from '@/api/auth/auth.types';
-import { tokenManager } from '@/core';
+import { tokenManager } from '@/core/auth';
 
 export function useStartSmsLoginMutation() {
   return useMutation({
