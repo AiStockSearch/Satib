@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: 🔄 **Active:** `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` (`/sync_rfc` 2026-04-04); **последний /archive:** `home-require-cycle-hygiene-2026-04-04` → `archive/2026-04-04T1800-home-require-cycle-hygiene-2026-04-04/`  
-**Updated**: 2026-04-04 (`/sync_rfc` profile-stack bundle)
+**Updated**: 2026-04-04 (`/plan` profile-stack bundle)
 
 ### Crystal Phase E — full hex elimination (inventory)
 
@@ -114,7 +114,42 @@
   - **Feature hub:** `memory-bank/features/profile-stack-balance-rntl-notifications-deeplink-2026-04-04/README.md`
   - **Сложность:** Level 2–3; базовые RFC/ADR: `rfc-users-service-profile-stack-2026-03-26`, `rfc-notifications-backend-integration-2026-03-25`, `rfc-notifications-global-state-push-ux-2026-04-03`.
   - **Параллель:** ветка B1 (M1–M3) и B2 (M4–M6) независимы; B3 (M7–M11) после ответов Q1–Q2 в RFC.
-  - **Следующий шаг:** `/build` по чеклисту ниже (или частями PR: сначала M1–M6, затем M7–M11).
+  - **Следующий шаг:** `/build` по плану ниже.
+  - **Planning:** ✅ 2026-04-04 (`/plan`)
+
+  ### Implementation plan (Level 2–3)
+
+  **Цель:** (1) зафиксировать реальный контракт баланса и маппер; (2) усилить регрессию профильных форм RNTL; (3) безопасный deep-link по `ui.actionUrl` с whitelist и общим резолвером для ленты + push.
+
+  **PR-стратегия:** **PR-A** — M1–M3 + M4–M6 (можно одним merge или два: API/tests отдельно от RNTL). **PR-B** — M7–M11 только после закрытия RFC Open Questions Q1–Q2 (или временный dev-only whitelist по согласованию с mobile lead).
+
+  **`aggregated-issues.md`:** файла нет — ориентир по приёмке: RFC § Edge Cases + `memory-bank/flows/notifications-epic-acceptance-qa.md` для зоны уведомлений.
+
+  #### Ветка B1 — Balance (M1–M3)
+
+  1. **M1:** Снять эталонный JSON: стендовый вызов `GET /users/me/balance` (с валидным Bearer) или экспорт из бэка. Записать **имена полей и типы** в `mapBalanceDtoToWalletDisplay.test.ts` (fixture-объект как `LIVE_BALANCE_DTO_EXAMPLE` с комментарием «источник: staging YYYY-MM-DD») и/или блок-комментарий у `UserMeBalanceResponseDto` в `users.types.ts`. Handoff для бэка уже есть: `memory-bank/backend-handoff-users-service-openapi-gaps-2026-04-04.md`.
+  2. **M2:** Сверить DTO: убрать лишние фантомные поля только если уверенность 100%; иначе **оставить optional + расширить алиасы** в маппере. Обновить `mapBalanceDtoToWalletDisplay.test.ts` (новые кейсы под live). Не ломать `WalletContext` — только данные из `useUserMeBalanceQuery`.
+  3. **M3:** Одна запись в `decisionLog.md` (факт сверки + дата); при изменении контракта — ссылка на закрытие shared backlog OpenAPI в `tasks.md`.
+
+  #### Ветка B2 — RNTL (M4–M6)
+
+  - **Паттерн:** те же провайдеры/моки, что в существующих `*.connected.test.tsx`; без `useFocusEffect` синхронных ловушек; стабильные `testID`.
+  - **M4 (`EditContacts`):** прочитать `useEditContactsFlow` / connected: добавить сценарий **двойного submit** (кнопка disabled или второй вызов не уходит), **ошибка API** (StatusModal/toast), при наличии guard **без `userId`/me** — ожидаемое поведение.
+  - **M5 (`RequisitesSettings`):** мок `upsert` → **403** или validation error; **повторное сохранение** после успеха (если применимо к flow); при отдельном hook-тесте — не дублировать весь экран без необходимости.
+  - **M6 (`Settings`):** не дублировать полный delete-account happy-path; добавить **guard** (нет `me.id` / не открывается delete) или **ошибка списка/секции**, если есть в connected.
+
+  #### Ветка B3 — Notifications deep-link (M7–M11)
+
+  - **Блокер:** RFC **Q1** (формат URL), **Q2** (whitelist v1). До ответа — зафиксировать в RFC чекбоксы или продуктовый ответ в чате → патч RFC.
+  - **M7:** Константа маршрутов (например `NOTIFICATION_ALLOWED_ACTION_PREFIXES` / таблица `path → { route, paramsParser }`) в `satib/core/notifications/` или `satib/navigation/` — **без** произвольного `navigate(dynamicString)`.
+  - **M8:** `resolveNotificationActionUrl(input: string): NotificationActionResolution` — pure; `resolveNotificationActionUrl.test.ts` table-driven (пустая строка, unknown, 1–2 разрешённых шаблона).
+  - **M9:** `useNotificationsSelection` + `NotificationsItemModel`: передавать `actionUrl`/`actionLabel` в state модалки; `Notifications.connected` / screen: CTA «Перейти» **или** продуктовое решение «тап сразу ведёт внутрь» — **один** primary outcome (EC-08); закрыть модалку перед `navigate`.
+  - **M10:** `PushNotificationsRuntime`: перед `Linking.openURL` прогнать тот же резолвер; если `navigate` — `rootNavigationRef.navigate` при `isReady()`; иначе fallback как сейчас.
+  - **M11:** ADR: amend `adr-20260325-notifications-backend-integration.md` § actionUrl **или** новый `adr-*-notifications-action-url-deeplink.md`; ссылка в RFC Document links.
+
+  **Creative / продукт (при необходимости до M9):** если не решено «тап по строке vs кнопка в модалке» — короткое решение в чате + строка в RFC User Flows; иначе `/plan creative` не требуется.
+
+  **Валидация после `/build`:** `pnpm test` — таргетные файлы из плана + при затронутом Lingui `pnpm exec lingui extract` / compile по конвенции репо; `ReadLints` на изменённых ts/tsx.
 
   ### Microtasks (синхрон с RFC § Execution Plan)
 

@@ -1,10 +1,10 @@
 # Active Context
 
-**Updated:** 2026-04-04 (`/sync_rfc` profile-stack bundle)
+**Updated:** 2026-04-04 (`/plan` profile-stack bundle)
 
 ## Current Focus
 
-- **Активная задача:** `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` — RFC **синхронизирован** (`/sync_rfc` 2026-04-04): `memory-bank/rfc/rfc-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md` (Status **approved**; Open Questions Q1–Q2 для B3). Hub: `memory-bank/features/profile-stack-balance-rntl-notifications-deeplink-2026-04-04/README.md`. Микротаски M1–M11 — в `memory-bank/tasks.md`.
+- **Активная задача:** `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` — RFC + **детальный план** (`/sync_rfc` + **`/plan` 2026-04-04**): `memory-bank/rfc/rfc-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md`. Реализация: `memory-bank/tasks.md` → **Implementation plan** + M1–M11. Open Questions Q1–Q2 блокируют только M7–M11.
 - Базовые RFC эпиков: `memory-bank/rfc/rfc-users-service-profile-stack-2026-03-26.md`; уведомления — `memory-bank/rfc/rfc-notifications-backend-integration-2026-03-25.md`, `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md` (EC-08).
 - Последний архив: **`home-require-cycle-hygiene-2026-04-04`** → `memory-bank/archive/2026-04-04T1800-home-require-cycle-hygiene-2026-04-04/`.
 
