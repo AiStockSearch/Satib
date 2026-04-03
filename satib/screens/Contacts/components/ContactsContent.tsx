@@ -1,14 +1,14 @@
 /* eslint-disable lingui/no-unlocalized-strings */
+import { useTheme } from '@shopify/restyle';
 import { SymbolView } from 'expo-symbols';
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { LegalFooter } from '@/components/Organisms/LegalFooter';
 import { MarketingContactsBlock } from '@/components/Organisms/Marketing/MarketingContactsBlock';
 import { MarketingMapBlock } from '@/components/Organisms/Marketing/MarketingMapBlock';
-import { useColorScheme } from '@/components/useColorScheme';
-import Colors from '@/constants/Colors';
+import type { AppRestyleTheme } from '@/theme/restyleTheme';
 import { s, vs } from '@/utils/scale';
 
 import type { ContactsHandlers, ContactsViewModel } from '../Contacts.types';
@@ -23,15 +23,21 @@ export const ContactsContent = memo(function ContactsContent({
   onPressContactCta,
   onPressContactRow,
 }: ContactsContentProps) {
-  const colorScheme = useColorScheme();
+  const { colors } = useTheme<AppRestyleTheme>();
   const insets = useSafeAreaInsets();
-  const backgroundColor = Colors[colorScheme].background;
-  const iconColor = Colors[colorScheme].text;
+  const themed = useMemo(
+    () =>
+      StyleSheet.create({
+        scrollCanvas: { backgroundColor: colors.backgroundRegular },
+        backButton: { backgroundColor: colors.staticInfoBackButtonBg },
+      }),
+    [colors]
+  );
 
   return (
     <ScrollView
       bounces={false}
-      contentContainerStyle={[styles.contentContainer, { paddingTop: insets.top, backgroundColor }]}
+      contentContainerStyle={[styles.contentContainer, themed.scrollCanvas, { paddingTop: insets.top }]}
       showsVerticalScrollIndicator={false}
     >
       <View style={styles.headerRow}>
@@ -39,13 +45,13 @@ export const ContactsContent = memo(function ContactsContent({
           accessibilityRole='button'
           hitSlop={10}
           onPress={onPressBack}
-          style={styles.backButton}
+          style={[styles.backButton, themed.backButton]}
           testID='contacts-back'
         >
           <SymbolView
             name={{ ios: 'chevron.left', android: 'arrow_back', web: 'arrow_back' }}
             size={20}
-            tintColor={iconColor}
+            tintColor={colors.foregroundRegular}
           />
         </Pressable>
       </View>
@@ -82,7 +88,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: s(8),
-    backgroundColor: '#F2F3F5',
   },
   mapWrap: {
     paddingHorizontal: s(16),

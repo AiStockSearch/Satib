@@ -1,11 +1,11 @@
 # Active Context
 
-**Updated:** 2026-04-06 (`/microtasks` → **DR-M1…DR-M12** для `details-reviews-product-polish-2026-04-06`)
+**Updated:** 2026-04-06 (**/build** Crystal **E-M2** + **E-M3** production)
 
 ## Current Focus
 
-- **Активная задача (sprint):** **`crystal-phase-e-residual-2026-04-06`** — закрытие **Crystal Phase E** (остаточный hex), микротаски **E-M0–E-M6** в `memory-bank/tasks.md` § Active Tasks; SoT RFC `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md` §Phase E.
-- **/build 2026-04-06:** ✅ **E-M0**, ✅ **E-M4**, ✅ **E-M1** (production paths Details/Listing/Sort/Home header/Recommendations grid / ActivePromotions border); дальше **E-M5** (fixtures/tests) → **E-M2/E-M3** хвосты → **E-M6**.
+- **Активная задача (sprint):** **`crystal-phase-e-residual-2026-04-06`** — закрытие **Crystal Phase E**, микротаски **E-M0–E-M6** в `memory-bank/tasks.md` § Active Tasks; SoT RFC `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md` §Phase E.
+- **/build 2026-04-06:** ✅ **E-M0**, ✅ **E-M1** (prod), ✅ **E-M2** (prod screens N/S/P), ✅ **E-M3** (prod `satib/screens` + Organisms без test/fixture), ✅ **E-M4**; дальше **E-M5** (fixtures/tests hex) → **E-M6** (RFC-таблица + progress).
 - **Архив (последний):** `reviews-hub-2026-04-05` → `memory-bank/archive/2026-04-06T1200-reviews-hub-2026-04-05/README.md` (также: profile bundle `…2100-profile-stack-balance-rntl-notifications-deeplink-2026-04-04/`).
 - **Reviews:** эпик **закрыт** (build + reflect + archive); блокер «Мои оценки» — **бэкенд `GET /reviews/by-buyer`** (Backlog).
 

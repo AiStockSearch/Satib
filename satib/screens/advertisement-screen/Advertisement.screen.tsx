@@ -1,5 +1,8 @@
-import React, { memo, useCallback } from 'react';
+import { useTheme } from '@shopify/restyle';
+import React, { memo, useCallback, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
+
+import type { AppRestyleTheme } from '@/theme/restyleTheme';
 
 import { AppHeader } from '@/wrapper/AppHeader';
 import { ScrollPaginatedFlatList } from '@/wrapper/ScrollPaginatedFlatList';
@@ -82,6 +85,15 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
   listHasMore,
   onListLoadMore,
 }: AdvertisementViewProps) {
+  const { colors } = useTheme<AppRestyleTheme>();
+  const screenThemed = useMemo(
+    () => StyleSheet.create({ root: { backgroundColor: screenBg } }),
+    [screenBg]
+  );
+  const footerThemed = useMemo(
+    () => StyleSheet.create({ text: { color: colors.advertisementSecondaryBarText } }),
+    [colors.advertisementSecondaryBarText]
+  );
   const renderItem = useCallback(
     ({ item }: { item: AdvertisementItemModel }) => (
       <AdvertisementScreenListItem
@@ -96,7 +108,7 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
   );
 
   return (
-    <View style={[styles.screen, { backgroundColor: '#fff' }]}>
+    <View style={[styles.screen, screenThemed.root]}>
       <AppHeader
         variant='light'
         title={headerTitle}
@@ -150,7 +162,7 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView({
         keyboardShouldPersistTaps='handled'
         loadMoreDistanceFromBottomPx={200}
         renderListFooter={({ itemCount }) => (
-          <Typography variant='caption' weight='regular' style={styles.footerText}>
+          <Typography variant='caption' weight='regular' style={[styles.footerText, footerThemed.text]}>
             Всего объявлений: {itemCount}
           </Typography>
         )}
@@ -234,7 +246,6 @@ const styles = StyleSheet.create({
   },
   footerText: {
     marginTop: vs(14),
-    color: 'rgba(0,0,0,0.35)',
     paddingHorizontal: s(2),
   },
 });

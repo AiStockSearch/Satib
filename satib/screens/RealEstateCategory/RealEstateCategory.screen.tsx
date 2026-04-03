@@ -1,3 +1,4 @@
+import { useTheme } from '@shopify/restyle';
 import React, { memo, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -21,10 +22,8 @@ import {
   REAL_ESTATE_BLOCK_KINDS,
   type RealEstateBlockKind,
 } from '@/screens/RealEstateCategory/realEstateBlocksConfig';
+import type { AppRestyleTheme } from '@/theme/restyleTheme';
 
-const HEADER_CHROME_BG = '#F0F2F5';
-const HEADER_CHROME_FG = 'rgba(0,0,0,0.45)';
-const FILTER_BTN_BG = '#3A3A3C';
 const TOOLBAR_BTN_HEIGHT = s(38);
 
 type RealEstateBlock = {
@@ -69,9 +68,25 @@ function RealEstateSortFilterToolbar({
   onSelectSort: (sortId: string) => void;
   onPressFilters: () => void;
 }) {
+  const { colors } = useTheme<AppRestyleTheme>();
+  const sortWrap = useMemo(
+    () =>
+      StyleSheet.create({
+        sortBtn: {
+          flex: 1,
+          borderWidth: 1,
+          backgroundColor: colors.realEstateToolbarSortSurface,
+          borderColor: colors.realEstateToolbarSortBorder,
+          borderRadius: s(12),
+          position: 'relative',
+          minHeight: TOOLBAR_BTN_HEIGHT,
+        },
+      }),
+    [colors]
+  );
   return (
     <View style={toolbarStyles.toolbar} testID='real-estate-category-sort-filter-toolbar'>
-      <View style={toolbarStyles.sortBtn}>
+      <View style={sortWrap.sortBtn}>
         <SortSelectWithSearch
           title={sortLabel}
           value={sortDescription}
@@ -108,6 +123,7 @@ export const RealEstateCategoryView = memo(function RealEstateCategoryView({
   onSelectSort,
   status,
 }: RealEstateCategoryViewProps) {
+  const { colors } = useTheme<AppRestyleTheme>();
   const insets = useSafeAreaInsets();
 
   const blocks = useMemo(
@@ -159,8 +175,8 @@ export const RealEstateCategoryView = memo(function RealEstateCategoryView({
         searchInputTestID='real-estate-category-search-input'
         searchMenuButtonTestID='real-estate-category-search-menu'
         onPressSearchMenu={onPressSearchMenu}
-        searchFieldBackgroundColor={HEADER_CHROME_BG}
-        searchChromeColor={HEADER_CHROME_FG}
+        searchFieldBackgroundColor={colors.realEstateHeaderSearchCanvas}
+        searchChromeColor={colors.realEstateHeaderSearchGlyph}
         rightActions={rightActions}
       />
 
@@ -203,48 +219,5 @@ const toolbarStyles = StyleSheet.create({
     marginTop: s(4),
     marginBottom: s(8),
     gap: s(10),
-  },
-  sortBtn: {
-    flex: 1,
-    borderWidth: 1,
-    backgroundColor: '#fff',
-    borderColor: 'rgba(0,0,0,0.08)',
-    borderRadius: s(12),
-    position: 'relative',
-    minHeight: TOOLBAR_BTN_HEIGHT,
-  },
-  filterBtn: {
-    flex: 0.4,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: s(6),
-    height: TOOLBAR_BTN_HEIGHT,
-    paddingHorizontal: s(12),
-    backgroundColor: FILTER_BTN_BG,
-    borderRadius: s(12),
-    position: 'relative',
-  },
-  filterLabel: {
-    color: '#fff',
-    fontSize: s(14),
-    fontWeight: '600',
-    lineHeight: s(16),
-  },
-  filterBadge: {
-    position: 'absolute',
-    top: -5,
-    right: -4,
-    minWidth: s(18),
-    height: s(18),
-    borderRadius: s(999),
-    backgroundColor: '#FF3B30',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: s(4),
-  },
-  filterBadgeText: {
-    color: '#fff',
-    fontSize: s(10),
   },
 });

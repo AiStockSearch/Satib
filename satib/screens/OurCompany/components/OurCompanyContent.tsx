@@ -1,14 +1,14 @@
 /* eslint-disable lingui/no-unlocalized-strings */
+import { useTheme } from '@shopify/restyle';
 import { SymbolView } from 'expo-symbols';
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { LegalFooter } from '@/components/Organisms/LegalFooter';
 import { MarketingMapBlock } from '@/components/Organisms/Marketing/MarketingMapBlock';
 import { MarketingRequisitesBlock } from '@/components/Organisms/Marketing/MarketingRequisitesBlock';
-import { useColorScheme } from '@/components/useColorScheme';
-import Colors from '@/constants/Colors';
+import type { AppRestyleTheme } from '@/theme/restyleTheme';
 import { s, vs } from '@/utils/scale';
 
 import type { OurCompanyHandlers, OurCompanyViewModel } from '../OurCompany.types';
@@ -21,15 +21,21 @@ export const OurCompanyContent = memo(function OurCompanyContent({
   vm,
   onPressBack,
 }: OurCompanyContentProps) {
-  const colorScheme = useColorScheme();
+  const { colors } = useTheme<AppRestyleTheme>();
   const insets = useSafeAreaInsets();
-  const backgroundColor = Colors[colorScheme].background;
-  const iconColor = Colors[colorScheme].text;
+  const themed = useMemo(
+    () =>
+      StyleSheet.create({
+        scrollCanvas: { backgroundColor: colors.backgroundRegular },
+        backButton: { backgroundColor: colors.staticInfoBackButtonBg },
+      }),
+    [colors]
+  );
 
   return (
     <ScrollView
       bounces={false}
-      contentContainerStyle={[styles.contentContainer, { paddingTop: insets.top, backgroundColor }]}
+      contentContainerStyle={[styles.contentContainer, themed.scrollCanvas, { paddingTop: insets.top }]}
       showsVerticalScrollIndicator={false}
     >
       <View style={styles.headerRow} testID='our-company-header'>
@@ -39,12 +45,12 @@ export const OurCompanyContent = memo(function OurCompanyContent({
           accessibilityLabel='Назад'
           hitSlop={10}
           onPress={onPressBack}
-          style={styles.backButton}
+          style={[styles.backButton, themed.backButton]}
         >
           <SymbolView
             name={{ ios: 'chevron.left', android: 'arrow_back', web: 'arrow_back' }}
             size={20}
-            tintColor={iconColor}
+            tintColor={colors.foregroundRegular}
           />
         </Pressable>
       </View>
@@ -76,7 +82,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: s(8),
-    backgroundColor: '#F2F3F5',
   },
   mapWrap: {
     paddingHorizontal: s(16),

@@ -1,5 +1,8 @@
-import React from 'react';
+import { useTheme } from '@shopify/restyle';
+import React, { useMemo } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
+
+import type { AppRestyleTheme } from '@/theme/restyleTheme';
 import { LegalFooter } from '@/components/Organisms/LegalFooter/LegalFooter';
 import { vs } from '@/utils/scale';
 
@@ -19,8 +22,13 @@ type HowToOrderContentProps = {
 export type { HowToOrderContentProps };
 
 export function HowToOrderContent(props: HowToOrderContentProps) {
+  const { colors } = useTheme<AppRestyleTheme>();
+  const themed = useMemo(
+    () => StyleSheet.create({ page: { backgroundColor: colors.staticInfoScreenCanvas } }),
+    [colors.staticInfoScreenCanvas]
+  );
   return (
-    <ScrollView style={styles.page} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+    <ScrollView style={[styles.page, themed.page]} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       <HowToOrderHeader title={props.title} onPressBack={props.onPressBack} />
 
       <InfoNote text='На нашем сайте нет корзины и автоматической системы оформления заказа. Чтобы приобрести товар, вам нужно связаться с продавцом напрямую и договориться обо всех деталях. Ниже мы подробно объясним, как это сделать.' />
@@ -43,7 +51,6 @@ export function HowToOrderContent(props: HowToOrderContentProps) {
 const styles = StyleSheet.create({
   page: {
     flex: 1,
-    backgroundColor: '#ffffff',
   },
   content: {
     paddingTop: vs(44),

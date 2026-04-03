@@ -1,7 +1,9 @@
 import React, { memo } from 'react';
+import { useTheme } from '@shopify/restyle';
 import { useNavigation } from '@react-navigation/native';
 import { useLingui } from '@lingui/react';
-import { useColorScheme } from '@/components/useColorScheme';
+
+import type { AppRestyleTheme } from '@/theme/restyleTheme';
 import { StatusModal } from '@/components/Modal/StatusModal';
 import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
 import { ModalState } from '@/components/Molecules/Modal/ModalState';
@@ -13,9 +15,9 @@ import { RequisitesLocationModal } from '../RequisitesSettings/RequisitesLocatio
 
 export const EditContactsScreen = memo(function EditContactsScreen() {
   const { i18n } = useLingui();
-  const scheme = useColorScheme();
+  const { colors } = useTheme<AppRestyleTheme>();
   const navigation = useNavigation();
-  const screenBg = scheme === 'dark' ? 'rgba(255,255,255,0.03)' : '#F2F3F5';
+  const screenBg = colors.settingsScreenCanvas;
   const flow = useEditContactsFlow({ i18n, navigation, screenBg });
 
   return (

@@ -1,5 +1,8 @@
-import React from 'react';
+import { useTheme } from '@shopify/restyle';
+import React, { useMemo } from 'react';
 import { Dimensions, StyleSheet, View } from 'react-native';
+
+import type { AppRestyleTheme } from '@/theme/restyleTheme';
 
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import { LegalFooter } from '@/components/Organisms/LegalFooter/LegalFooter';
@@ -22,17 +25,19 @@ export type NotFoundContentProps = {
 };
 
 export function NotFoundContent(props: NotFoundContentProps) {
+  const { colors } = useTheme<AppRestyleTheme>();
   const insets = useSafeAreaInsets();
+  const themed = useMemo(
+    () =>
+      StyleSheet.create({
+        page: { backgroundColor: colors.staticInfoScreenCanvas },
+        title: { color: colors.staticInfoTextPrimary },
+        subtitle: { color: colors.staticInfoTextMuted },
+      }),
+    [colors]
+  );
   return (
-    <View
-      style={[
-        styles.page,
-        {
-          paddingTop: insets.top,
-        },
-      ]}
-      accessibilityLabel='not-found-screen'
-    >
+    <View style={[styles.page, themed.page, { paddingTop: insets.top }]} accessibilityLabel='not-found-screen'>
       <NotFoundHeader
         searchPlaceholder={props.searchPlaceholder}
         onPressMenu={props.onPressMenu}
@@ -41,16 +46,16 @@ export function NotFoundContent(props: NotFoundContentProps) {
       <View style={styles.main}>
         <NotFoundIllustration />
         <View style={{ top: -vs(30) }}>
-          <Typography variant='h1' weight='semibold' family='inter' style={styles.title}>
+          <Typography variant='h1' weight='semibold' family='inter' style={[styles.title, themed.title]}>
             {props.title}
           </Typography>
 
-          <Typography variant='body' weight='regular' family='inter' style={styles.subtitle}>
+          <Typography variant='body' weight='regular' family='inter' style={[styles.subtitle, themed.subtitle]}>
             {props.subtitle}
           </Typography>
 
           {props.errorMessage && (
-            <Typography variant='caption' weight='regular' family='inter' style={styles.subtitle}>
+            <Typography variant='caption' weight='regular' family='inter' style={[styles.subtitle, themed.subtitle]}>
               {props.errorMessage}
             </Typography>
           )}
@@ -74,7 +79,6 @@ const HEIGHT = Dimensions.get('window').height;
 const styles = StyleSheet.create({
   page: {
     flex: 1,
-    backgroundColor: '#fff',
   },
   main: {
     flex: 1,
@@ -84,12 +88,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: s(16),
   },
   title: {
-    color: '#232325',
     textAlign: 'center',
     marginBottom: vs(8),
   },
   subtitle: {
-    color: '#969da3',
     textAlign: 'center',
     lineHeight: vs(22),
     fontSize: ms(14),

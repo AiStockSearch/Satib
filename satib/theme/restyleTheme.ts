@@ -466,6 +466,23 @@ function buildAppRestyleTheme(slice: PolarisThemeSlice, scheme: 'light' | 'dark'
       marketingValuesSubtitle: c['color-text-secondary'],
       marketingValuesSymbolTint: c['color-icon-secondary'],
       marketingValuesDescription: c['color-text'],
+      /** Static info / legal adjacent screens (Crystal E-M3) */
+      staticInfoScreenCanvas: c['color-bg-surface'],
+      staticInfoTextPrimary: c['color-text'],
+      staticInfoTextSecondary: c['color-text-secondary'],
+      staticInfoTextMuted: c['color-text-secondary'],
+      staticInfoBackButtonBg: c['color-bg-fill-secondary'],
+      staticInfoLink: c['color-text-link'],
+      howToOrderInfoNoteWash: c['color-bg-fill-success-secondary'],
+      howToOrderInfoNoteAccent: c['color-bg-fill-success'],
+      howToOrderInfoNoteText: c['color-text-success'],
+      howToOrderSupportCardWash: c['color-bg-fill-info-secondary'],
+      /** Real estate category — header search chrome + sort row */
+      realEstateHeaderSearchCanvas:
+        scheme === 'light' ? c['color-bg-surface-secondary'] : c['color-bg'],
+      realEstateHeaderSearchGlyph: c['color-text-secondary'],
+      realEstateToolbarSortSurface: c['color-bg-surface'],
+      realEstateToolbarSortBorder: c['color-border-secondary'],
     },
     spacing: {
       none: remTokenToPx(s['space-0']),

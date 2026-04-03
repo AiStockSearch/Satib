@@ -1,7 +1,9 @@
-import React from 'react';
+import { useTheme } from '@shopify/restyle';
+import React, { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme/restyleTheme';
 import { s, vs } from '@/utils/scale';
 
 type InfoNoteProps = {
@@ -9,10 +11,20 @@ type InfoNoteProps = {
 };
 
 export function InfoNote({ text }: InfoNoteProps) {
+  const { colors } = useTheme<AppRestyleTheme>();
+  const themed = useMemo(
+    () =>
+      StyleSheet.create({
+        container: { backgroundColor: colors.howToOrderInfoNoteWash },
+        accent: { backgroundColor: colors.howToOrderInfoNoteAccent },
+        text: { color: colors.howToOrderInfoNoteText },
+      }),
+    [colors]
+  );
   return (
-    <View style={styles.noteContainer}>
-      <View style={styles.noteAccent} />
-      <Typography variant='caption' family='inter' weight='regular' italic style={styles.noteText}>
+    <View style={[styles.noteContainer, themed.container]}>
+      <View style={[styles.noteAccent, themed.accent]} />
+      <Typography variant='caption' family='inter' weight='regular' italic style={[styles.noteText, themed.text]}>
         {text}
       </Typography>
     </View>
@@ -23,19 +35,16 @@ const styles = StyleSheet.create({
   noteContainer: {
     marginTop: vs(20),
     marginHorizontal: s(16),
-    backgroundColor: 'rgba(110, 198, 132, 0.05)',
     flexDirection: 'row',
     paddingVertical: vs(15),
     paddingRight: s(15),
   },
   noteAccent: {
     width: s(2),
-    backgroundColor: '#6ec684',
     marginRight: s(13),
   },
   noteText: {
     flex: 1,
-    color: '#579867',
     lineHeight: vs(16),
   },
 });

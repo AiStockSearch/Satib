@@ -1,9 +1,11 @@
+import { useTheme } from '@shopify/restyle';
 import React, { ComponentType, JSXElementConstructor, memo, ReactElement, useMemo } from 'react';
 import { FlatList, FlatListProps, StyleSheet, View } from 'react-native';
 
 import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { SettingsDescriptionText } from '@/components/Molecules/SettingsDescriptionText';
+import type { AppRestyleTheme } from '@/theme/restyleTheme';
 import { s, vs } from '@/utils/scale';
 
 import type { SettingsFlatListScreenProps } from './SettingsFlatListScreen.types';
@@ -31,13 +33,14 @@ export const SettingsFlatListScreen = memo(function SettingsFlatListScreen({
   extraBottomPadding,
   listHeaderComponent,
 }: SettingsFlatListScreenProps) {
+  const { colors } = useTheme<AppRestyleTheme>();
   const contentBottomPadding = useMemo(() => {
     const paddingExtra = extraBottomPadding ?? vs(24);
     return TAB_BAR_HEIGHT + paddingExtra + bottomInset;
   }, [bottomInset, extraBottomPadding]);
 
   const resolvedDescriptionColor =
-    typeof descriptionColor === 'string' ? descriptionColor : 'rgba(0,0,0,0.45)';
+    typeof descriptionColor === 'string' ? descriptionColor : colors.foregroundSubdued;
 
   const defaultListHeader = useMemo(() => {
     if (!description && !headerTopSpacerHeight) return undefined;

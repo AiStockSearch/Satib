@@ -1,3 +1,12 @@
+## /build — Crystal Phase E — E-M2 + E-M3 production (2026-04-06)
+
+- **`restyleTheme.ts`:** семантика `staticInfo*`, `howToOrder*`, `realEstateHeaderSearch*`, `realEstateToolbarSort*`.
+- **Экраны:** `Advertisement.screen` (canvas/footer из темы), `EditContacts.connected` → `settingsScreenCanvas`, HowToOrder (InfoNote / StepSection / Content / SupportCard), Policy/Contacts/OurCompany (back + canvas через Restyle), NotFound + `WrapperNotFoundScreen` overlay, `RealEstateCategory.screen` (header chrome + sort wrap; удалены мёртвые стили filterBtn).
+- **Organisms:** `IllustratedEmptyState`, `SettingsFlatListScreen` (default description color).
+- **Контроль:** `rg '#|rgba' satib/screens/**/*.tsx` и `…/components/Organisms/**/*.tsx` без test/fixture/integration → **0**.
+- **Jest:** suites по `Advertisement|EditContacts|Policy|HowToOrder|NotFound|RealEstateCategory`, плюс `IllustratedEmptyState`, `SettingsFlatListScreen` — green.
+- **Дальше:** **E-M5** (фикстуры/тесты), **E-M6** (RFC §Phase E таблица + progress).
+
 ## /build — `details-reviews-product-polish-2026-04-06` — DR-M12 (2026-04-06)
 
 - **Docs / close-out:** **`progress.md`**, **`activeContext.md`**, RFC (таблица **D2–D4**, **D7**, DoD Details/Lingui, footer); **`tasks.md`** — пакет эпика **[x]**, **DR-M12 [x]**; опциональный **DR-M11** остаётся открытым.

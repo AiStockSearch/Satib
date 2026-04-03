@@ -1,9 +1,9 @@
-import React, { memo } from 'react';
+import { useTheme } from '@shopify/restyle';
+import React, { memo, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Typography } from '@/components/Typography';
-import { useColorScheme } from '@/components/useColorScheme';
-import Colors from '@/constants/Colors';
+import type { AppRestyleTheme } from '@/theme/restyleTheme';
 import { ms, s, vs } from '@/utils/scale';
 import type { IllustratedEmptyStateProps } from './IllustratedEmptyState.types';
 
@@ -18,24 +18,30 @@ export const IllustratedEmptyState = memo(function IllustratedEmptyState({
   illustration,
   illustrationBackdrop = true,
 }: IllustratedEmptyStateProps) {
-  const scheme = useColorScheme();
-  const text = Colors[scheme].text;
-  const mutedSubtitle = scheme === 'dark' ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.45)';
-  const iconBg = scheme === 'dark' ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.05)';
+  const { colors } = useTheme<AppRestyleTheme>();
+  const themed = useMemo(
+    () =>
+      StyleSheet.create({
+        illustrationBackdrop: { backgroundColor: colors.modalInlineSurface },
+        title: { color: colors.foregroundRegular },
+        subtitle: { color: colors.foregroundSubdued },
+      }),
+    [colors]
+  );
   return (
     <View style={[styles.wrap]} accessibilityRole='summary' testID={testID}>
       {illustration != null ? (
         illustrationBackdrop ? (
-          <View style={[styles.illustrationBackdrop, { backgroundColor: iconBg }]}>{illustration}</View>
+          <View style={[styles.illustrationBackdrop, themed.illustrationBackdrop]}>{illustration}</View>
         ) : (
           <View style={styles.illustrationSlot}>{illustration}</View>
         )
       ) : null}
 
-      <Typography variant='t' weight='bold' style={[styles.title, { color: text }]}>
+      <Typography variant='t' weight='bold' style={[styles.title, themed.title]}>
         {title}
       </Typography>
-      <Typography variant='caption' weight='regular' style={[styles.subtitle, { color: mutedSubtitle }]}>
+      <Typography variant='caption' weight='regular' style={[styles.subtitle, themed.subtitle]}>
         {subtitle}
       </Typography>
     </View>

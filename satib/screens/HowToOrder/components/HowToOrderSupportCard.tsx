@@ -1,5 +1,8 @@
-import React from 'react';
+import { useTheme } from '@shopify/restyle';
+import React, { useMemo } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
+
+import type { AppRestyleTheme } from '@/theme/restyleTheme';
 import { AppImageBackground } from '@/components/Molecules/AppImage';
 
 import { Typography } from '@/components/Typography';
@@ -14,23 +17,35 @@ type HowToOrderSupportCardProps = {
 };
 
 export function HowToOrderSupportCard({ title, description, buttonLabel }: HowToOrderSupportCardProps) {
+  const { colors } = useTheme<AppRestyleTheme>();
+  const themed = useMemo(
+    () =>
+      StyleSheet.create({
+        card: { backgroundColor: colors.howToOrderSupportCardWash },
+        title: { color: colors.staticInfoTextPrimary },
+        description: { color: colors.staticInfoTextSecondary },
+        button: { backgroundColor: colors.staticInfoScreenCanvas },
+        buttonLabel: { color: colors.staticInfoTextSecondary },
+      }),
+    [colors]
+  );
   return (
     <AppImageBackground
       source={{ uri: supportImageUri }}
-      style={styles.supportCard}
+      style={[styles.supportCard, themed.card]}
       imageStyle={styles.supportCardImage}
       contentFit='cover'
     >
-      <Typography variant='h1' family='inter' weight='semibold' style={styles.supportTitle}>
+      <Typography variant='h1' family='inter' weight='semibold' style={[styles.supportTitle, themed.title]}>
         {title}
       </Typography>
 
-      <Typography variant='button' family='inter' weight='regular' style={styles.supportDescription}>
+      <Typography variant='button' family='inter' weight='regular' style={[styles.supportDescription, themed.description]}>
         {description}
       </Typography>
 
-      <Pressable accessibilityRole='button' style={styles.supportButton} testID='how-to-order-support-button'>
-        <Typography variant='button' family='inter' weight='medium' style={styles.supportButtonLabel}>
+      <Pressable accessibilityRole='button' style={[styles.supportButton, themed.button]} testID='how-to-order-support-button'>
+        <Typography variant='button' family='inter' weight='medium' style={themed.buttonLabel}>
           {buttonLabel}
         </Typography>
       </Pressable>
@@ -46,19 +61,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: s(16),
     paddingVertical: vs(24),
     alignItems: 'center',
-    backgroundColor: '#e7f0f7',
   },
   supportCardImage: {
     borderRadius: ms(10),
     opacity: 0.16,
   },
   supportTitle: {
-    color: '#232325',
     textAlign: 'center',
     marginBottom: vs(10),
   },
   supportDescription: {
-    color: '#45484b',
     textAlign: 'center',
     lineHeight: vs(22),
     marginBottom: vs(14),
@@ -67,12 +79,8 @@ const styles = StyleSheet.create({
     minWidth: s(200),
     height: vs(40),
     borderRadius: ms(8),
-    backgroundColor: '#ffffff',
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: s(16),
-  },
-  supportButtonLabel: {
-    color: '#45484b',
   },
 });

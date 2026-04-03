@@ -1,13 +1,13 @@
 /* eslint-disable lingui/no-unlocalized-strings */
+import { useTheme } from '@shopify/restyle';
 import { SymbolView } from 'expo-symbols';
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Typography } from '@/components/Typography';
 import { LegalFooter } from '@/components/Organisms/LegalFooter';
-import { useColorScheme } from '@/components/useColorScheme';
-import Colors from '@/constants/Colors';
+import type { AppRestyleTheme } from '@/theme/restyleTheme';
 import { s, vs } from '@/utils/scale';
 
 import type { PolicyHandlers, PolicyViewModel } from '../Policy.types';
@@ -57,19 +57,23 @@ export const PolicyContent = memo(function PolicyContent({
   vm,
   onPressBack,
 }: PolicyContentProps) {
-  const colorScheme = useColorScheme();
-  const backgroundColor = Colors[colorScheme].background;
-  const iconColor = Colors[colorScheme].text;
+  const { colors } = useTheme<AppRestyleTheme>();
   const insets = useSafeAreaInsets();
+  const themed = useMemo(
+    () =>
+      StyleSheet.create({
+        scrollCanvas: { backgroundColor: colors.backgroundRegular },
+        backButton: { backgroundColor: colors.staticInfoBackButtonBg },
+        contactLink: { color: colors.staticInfoLink },
+      }),
+    [colors]
+  );
 
   return (
     <ScrollView
       bounces={false}
       showsVerticalScrollIndicator={false}
-      contentContainerStyle={[
-        styles.contentContainer,
-        { paddingTop: insets.top, backgroundColor },
-      ]}
+      contentContainerStyle={[styles.contentContainer, themed.scrollCanvas, { paddingTop: insets.top }]}
     >
       <View style={styles.headerRow}>
         <Pressable
@@ -77,12 +81,12 @@ export const PolicyContent = memo(function PolicyContent({
           testID='policy-back-button'
           hitSlop={10}
           onPress={onPressBack}
-          style={styles.backButton}
+          style={[styles.backButton, themed.backButton]}
         >
           <SymbolView
             name={{ ios: 'chevron.left', android: 'arrow_back', web: 'arrow_back' }}
             size={20}
-            tintColor={iconColor}
+            tintColor={colors.foregroundRegular}
           />
         </Pressable>
       </View>
@@ -111,7 +115,7 @@ export const PolicyContent = memo(function PolicyContent({
               onPress={() => Linking.openURL(`mailto:${vm.contactEmail}`)}
               variant='body'
               weight='semibold'
-              style={styles.contact}
+              style={themed.contactLink}
             >
               {vm.contactEmailLabel} {vm.contactEmail}
             </Typography>
@@ -121,7 +125,7 @@ export const PolicyContent = memo(function PolicyContent({
               onPress={() => Linking.openURL(`mailto:${vm.contactEmail}`)}
               variant='body'
               weight='semibold'
-              style={styles.contact}
+              style={themed.contactLink}
             >
               {vm.contactEmail}
             </Typography>
@@ -148,7 +152,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: s(8),
-    backgroundColor: '#F2F3F5',
   },
   body: {
     paddingHorizontal: s(16),
@@ -180,11 +183,6 @@ const styles = StyleSheet.create({
   },
   bulletText: {
     flex: 1,
-  },
-  contact: {
-    color: 'rgba(76, 177, 243, 0.9)',
-
-    opacity: 0.9,
   },
   contactWrap: {
     marginBottom: vs(60),
