@@ -81,7 +81,7 @@
   - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-reviews-hub-2026-04-05.md`
   - **Hub:** `memory-bank/features/reviews-hub-2026-04-05/README.md`
   - **Код:** `satib/screens/Reviews/*`, `satib/api/reviews/*`, `ReviewReplyModal`, `Reviews.integration.fixture.tsx`
-  - **Backlog (не закрыто в эпике):** `GET /reviews/by-buyer` на бэкенде; интеграционный тест report-chain; refactor `useReviewsHubFlow`; см. § Backlog + снимок `tasks-2026-04-06-reviews-hub-snapshot.md` в архиве
+  - **Backlog (не закрыто в эпике):** `GET /reviews/by-buyer` на бэкенде; интеграционный тест report-chain; ~~refactor `useReviewsHubFlow`~~ → закрыто в **`details-reviews-product-polish-2026-04-06` (DR-M8)**; см. § Backlog + снимок `tasks-2026-04-06-reviews-hub-snapshot.md` в архиве
 
 ## Reflect complete (2026-04-03)
 
