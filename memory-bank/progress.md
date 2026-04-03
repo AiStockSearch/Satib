@@ -1,3 +1,10 @@
+## /build — `details-reviews-product-polish-2026-04-06` — DR-M7 (2026-04-06)
+
+- **`lingui extract` + `compile`** в `satib`; каталог **532** msgid, **402** missing в `en` — накопленный долг по приложению, не блок эпика Details.
+- **Проверка scope Details:** скриптом по `en.po` — **нет** записей с `#: screens/Details/` и пустым `msgstr` (организм `ListingDetailsContent` без собственных `t\`` — copy из connected по ADR A).
+- **Jest:** `pnpm test -- 'Details|listingReportComplaint|formatListingMetaLine|mergeListingSeller'` — **6** suites, **23** tests green.
+- **Дальше:** **DR-M8** (`useReviewsHubFlow` / урезание `Reviews.connected`).
+
 ## /build — `details-reviews-product-polish-2026-04-06` — DR-M6 (2026-04-06)
 
 - **Жалоба на объявление:** причины только по **`id`** (`LISTING_REPORT_REASON_IDS`); **`label`** через **`buildLocalizedListingReportReasonCatalog(i18n)`** в connected → **`ReviewReportModal`**.

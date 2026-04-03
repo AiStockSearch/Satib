@@ -2,7 +2,7 @@
 
 **Task ID:** `details-reviews-product-polish-2026-04-06`  
 **Date created:** 2026-04-06  
-**Last synced:** 2026-04-06 (`/sync_rfc`, `/microtasks`, `/build` DR-M1)  
+**Last synced:** 2026-04-06 (`/sync_rfc`, `/microtasks`, `/build` DR-M1–DR-M7 Phase 2 close-out)  
 **Status:** approved  
 **Complexity:** Level 2  
 
