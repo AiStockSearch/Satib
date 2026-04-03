@@ -132,10 +132,9 @@ function normalizeCategoryCardResponse(id: string, input: unknown): CategoryCard
 export function createCategoriesApi(deps: CategoriesApiDeps = {}) {
   // Для категорий требуется Bearer-авторизация, иначе backend может отдавать 401.
   const http = createAuthenticatedAxiosClient({ baseUrl: deps.baseUrl });
-
   async function getCategoriesTree(params: GetCategoriesTreeParams): Promise<CategoriesTreeResponseDto> {
     const resp = await http.get(getCategoriesTreePath(), {
-      params: { market: params.market, locale: params.locale, version: params.version },
+      params: { market: params.market, locale: params.locale, version: Number(params.version) },
     });
     const maxDepth = typeof params.normalizeDepth === 'number' ? params.normalizeDepth : Infinity;
     return normalizeCategoriesTreeResponse(resp.data, maxDepth);

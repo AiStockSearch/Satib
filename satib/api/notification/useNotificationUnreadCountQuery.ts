@@ -9,6 +9,7 @@ export function useNotificationUnreadCountQuery() {
     queryKey: notificationUnreadCountQueryKey(),
     queryFn: () => notificationApi.getUnreadCount(),
     retry: 1,
+    staleTime: 30_000,
   });
 }
 

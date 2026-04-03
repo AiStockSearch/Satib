@@ -6,6 +6,7 @@ import {
   getUserRequisitesPath,
 } from '@/api/users/usersEndpoints';
 import { ConsoleLogger, redactFields } from '@/core/logger';
+import axios from 'axios';
 
 import type {
   UpdateUserPayload,
@@ -58,14 +59,26 @@ export function createUsersApi(deps: UsersApiDeps = {}) {
     return resp.data;
   }
 
-  async function getRequisites(): Promise<UserRequisitesResponseDto> {
+  /** GET /users/requisites — при отсутствии строки бэкенд отдаёт 404 + message "Requisites not found" (как в live API). */
+  async function getRequisites(): Promise<UserRequisitesResponseDto | null> {
     logger.info('users.requisites.request', redactFields({ endpoint: getUserRequisitesPath() }));
-    const resp = await http.get<UserRequisitesResponseDto>(getUserRequisitesPath());
-    logger.info(
-      'users.requisites.response',
-      redactFields({ endpoint: getUserRequisitesPath(), status: resp.status })
-    );
-    return resp.data;
+    try {
+      const resp = await http.get<UserRequisitesResponseDto>(getUserRequisitesPath());
+      logger.info(
+        'users.requisites.response',
+        redactFields({ endpoint: getUserRequisitesPath(), status: resp.status })
+      );
+      return resp.data;
+    } catch (err) {
+      if (axios.isAxiosError(err) && err.response?.status === 404) {
+        logger.info(
+          'users.requisites.empty',
+          redactFields({ endpoint: getUserRequisitesPath(), status: 404 })
+        );
+        return null;
+      }
+      throw err;
+    }
   }
 
   async function upsertRequisites(body: UpsertUserRequisitesDto): Promise<UserRequisitesResponseDto> {
