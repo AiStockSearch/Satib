@@ -85,6 +85,20 @@ Apply when user asks to:
   - `core/push/PushRouter.test.ts`
   - `core/ws/WebSocketManager.test.ts`
 
+### Flow-test coverage add-on (mandatory for auth changes)
+- If touched files include `core/auth/*`, `wrapper/AppWrapper.tsx`, `navigation/RootNavigator.tsx`, or SignIn screens:
+  - run and keep green:
+    - `core/auth/TokenManager.test.ts`
+    - `core/auth/authenticatedFetch.test.ts`
+    - `wrapper/authRuntime.integration.test.tsx`
+    - `screens/SignInSmsStart/SignInSmsStart.integration.test.tsx`
+    - `screens/SignInSmsConfirm/SignInSmsConfirm.connected.test.tsx`
+  - verify matrix:
+    - token persistence + reload bootstrap
+    - transient timeout does not force logout
+    - terminal refresh failure forces logout
+    - register/login tab autoswitch and retry-after cooldowns
+
 ## Definition of done
 - `satib/core` has stable public facades.
 - Runtime singleton no longer leaks from domain implementation.

@@ -105,6 +105,12 @@ Phases execute in strict order. No skipping phases. No backtracking to earlier p
 ### Phase 3 Rules
 - **ADR/R&D cannot be bypassed**: Open choices (TBD in RFC/ADR) stop implementation
 - **Tests first**: Jest/RNTL tests written before implementation code
+- **Flow-test mandatory for auth-like features**: for authentication/registration/recovery flows add end-to-end flow matrix:
+  - happy-path + invalid input + retry/cooldown
+  - cold-start bootstrap (`hydrate -> hasToken -> signIn/signOut`)
+  - transient network timeout path (must not force logout)
+  - terminal auth path (must force logout)
+  - storage persistence path (save, reload, clear)
 - **Triple-Split enforced**: Component files follow `index.ts`, `connected.ts`, `screen.tsx` pattern
 - **RFC updates concurrent**: As code deviates from RFC Execution Plan, update RFC
 - **Backlog tracking**: New discoveries tagged with `[discovered-by: build]`
@@ -113,6 +119,7 @@ Phases execute in strict order. No skipping phases. No backtracking to earlier p
 ### Phase 3 Exit Criteria
 ✅ All microtasks completed and committed  
 ✅ Test coverage meets acceptance criteria  
+✅ Flow tests cover critical user journeys (auth/registration when applicable)  
 ✅ Feature-structure document exists (maps RFC → code)  
 ✅ RFC updated with actual implementation details  
 ✅ ADR finalized (no TBD choices remaining)  
