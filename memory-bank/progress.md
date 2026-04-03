@@ -1,3 +1,7 @@
+## /build idle (2026-04-04)
+
+- Повторный вызов **`/build`** без подкоманды: **`activeContext`** — нет активной задачи; последняя закрытая — `home-require-cycle-hygiene-2026-04-04`. Реализация не требуется. Следующий шаг: **`/van`** или взять пункт из **`memory-bank/tasks.md` → Backlog**.
+
 ## Build — `home-require-cycle-hygiene-2026-04-04` (2026-04-04)
 
 - **Код:** `satib/constants/homeHeaderChrome.ts` (канон `HOME_HEADER_CHROME_BG/FG`); `satib/screens/Home/constants/homeChrome.ts` — re-export; навигация, `AppWrapper`, `AppHeader`, `ScreenOverlayState`, `HomeGlobalEmptyState`, Details, Listing hero, RealEstate renderers, `HomeBlocksRenderers` — импорт `@/constants/homeHeaderChrome`.
