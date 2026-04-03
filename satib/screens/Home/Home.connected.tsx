@@ -5,10 +5,8 @@ import { useLingui } from '@lingui/react';
 import { StyleSheet, View } from 'react-native';
 
 import type { HomeStackParamList } from '@/navigation/types';
-import { useNotificationUnreadCountQuery, notificationUnreadCountQueryKey } from '@/api/notification';
+import { useNotificationUnreadCountQuery } from '@/api/notification';
 import { PushNotificationPromptModal } from '@/screens/Home/components/PushNotificationPromptModal';
-import { useEventBusListener } from '@/core/react/AppCoreProvider';
-import { useQueryClient } from '@tanstack/react-query';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { HomeView } from './Home.screen';
 import {
@@ -22,7 +20,6 @@ type Props = NativeStackScreenProps<HomeStackParamList, 'HomeFeed'>;
 
 export function HomeScreen({ navigation }: Props) {
   const { i18n } = useLingui();
-  const qc = useQueryClient();
   // запрос на количество непрочитанных уведомлений
   const unreadQuery = useNotificationUnreadCountQuery();
   const {
@@ -45,21 +42,13 @@ export function HomeScreen({ navigation }: Props) {
     onPressNotifications,
   });
 
-  // чтобы обновлять количество непрочитанных уведомлений
-  useEventBusListener('notifications:invalidate', () => {
-    const state = qc.getQueryState?.(notificationUnreadCountQueryKey());
-    // Защита от refetch-loop/лишнего invalidate: если запрос уже в полёте — не дергаем ещё раз.
-    if (state?.fetchStatus === 'fetching') return;
-    void qc.invalidateQueries({ queryKey: notificationUnreadCountQueryKey() });
-  });
-
   const pushPromptCopy = React.useMemo(
     () => ({
       fallbackTitle: i18n._(t`Новое уведомление`),
       fallbackDescription: i18n._(t`Откройте список уведомлений, чтобы увидеть детали.`),
       loadingTitle: i18n._(t`Загрузка…`),
       loadingDescription: i18n._(t`Получаем текст уведомления…`),
-      primaryGoToMessage: i18n._(t`Перейти к сообщению`),
+      primaryGoToFeed: i18n._(t`Перейти в ленту`),
       secondaryLabel: i18n._(t`Закрыть`),
     }),
     [i18n]
@@ -112,6 +101,8 @@ export function HomeScreen({ navigation }: Props) {
         body={pushPrompt.modalBody}
         queueCurrent={pushPrompt.queueCurrent}
         queueTotal={pushPrompt.queueTotal}
+        pagerDots={pushPrompt.pagerDots ?? undefined}
+        bodyPreviewSeen={pushPrompt.bodyPreviewSeen}
         onQueuePrev={pushPrompt.onQueuePrev}
         onQueueNext={pushPrompt.onQueueNext}
         primaryLabel={pushPrompt.primaryLabel}

@@ -1,3 +1,28 @@
+## Build — `notifications-invalidate-debounce-2026-04-03` (2026-04-03)
+
+- **Код:** `notificationQueriesInvalidate.ts` — `invalidateNotificationListQueries`; `useDebouncedNotificationQueryInvalidation` (400ms debounce на `notifications:invalidate`); `NotificationQueryInvalidationBridge` в `AppWrapper` после `AppAuthRuntime`.
+- **Удалены** per-screen слушатели invalidate из `Home.connected`, `Chats.connected`, `Notifications.connected`; `notificationsInvalidate.ts` → общий helper.
+- **Тесты (green):** `notificationQueriesInvalidate.test.ts`, `useDebouncedNotificationQueryInvalidation.test.tsx`, `notificationsInvalidate.test.ts`, обновлены `Home.connected.test.tsx`, `Chats.connected.test.tsx`.
+- **Компромисс:** без `AppCoreProvider` (Cosmos/tests без core) событие шины не триггерит инвалидацию — ожидаемо.
+
+## Build — `notification-settings-wire-normalize-2026-04-03` (2026-04-03)
+
+- **Код:** `notificationChannelSettingsNormalize.ts` — `normalizeNotificationChannelSettingsDto` (camel + snake), `isEmptySettingsResponseBody`; `notificationApi.getSettings` / `patchSettings` всегда отдают `NotificationChannelSettingsDto`; при пустом теле PATCH — `getSettings()`.
+- **Тесты:** `notificationChannelSettingsNormalize.test.ts`; расширен `notificationApi.settings.test.ts` (snake GET, 204+refetch).
+- **Доки:** патч `memory-bank/backend-handoff-notification-channel-settings-2026-04-03.md`.
+
+## Build — `chats-header-notification-bell-2026-04-03` (2026-04-03)
+
+- **Код:** `Chats.connected` — `useNotificationUnreadCountQuery`, `onPressNotifications` → `getParent<AppStackParamList>()?.navigate(Notifications)` (инвалидация по шине — см. **`notifications-invalidate-debounce-2026-04-03`** в `AppWrapper`, не в Chats).
+- **View:** `ChatsView` — пропсы `notificationUnreadCount`, `notificationsAccessibilityLabel`, `onPressNotifications`; иконка без `as any`; `testID` `chats-notifications-button`; бейдж `dot` при `count > 0`.
+- **Тесты:** `Chats.connected.test.tsx` — мок notification API; сценарий навигации на Notifications.
+
+## Archive — `notifications-global-state-push-ux-2026-04-03` (2026-04-03)
+
+- **Папка:** `memory-bank/archive/2026-04-03T2200-notifications-global-state-push-ux-2026-04-03/` (README + снимки RFC, reflection IDEA/RESULT, ADR, handoff push, status-and-gaps, матрица приёмки).
+- **RFC** обновлён: `status: archived`, блок **Archive (when done)** заполнен.
+- **tasks.md:** эпик перенесён в **Reflect complete**; в Active остаётся только микрочеклист settings и прочие задачи.
+
 ## Build — `notifications-settings-api-2026-04-03` (2026-04-03)
 
 - **API:** `GET/PATCH /notification/settings` — `notificationEndpoints`, `NotificationChannelSettingsDto` / `Patch`, `notificationApi.getSettings` / `patchSettings`; тест `notificationApi.settings.test.ts`.

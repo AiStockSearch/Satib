@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
-**Status**: 🔄 **Active:** нет блокирующей задачи; **последний /build:** `notifications-settings-api-2026-04-03` (2026-04-03); **эпик уведомлений (A–C) — готов к reflect/archive:** `notifications-global-state-push-ux-2026-04-03`; предыдущий done: `home-require-cycle-hygiene-2026-04-04`  
-**Updated**: 2026-04-03 (`/build` notifications-settings-api)
+**Status**: 🔄 **Active:** нет блокирующей задачи; **последний /build:** `notifications-invalidate-debounce-2026-04-03` (A5: централизованный debounce `notifications:invalidate` + `invalidateNotificationListQueries` в `AppWrapper`); **эпик push (A–C) заархивирован:** `notifications-global-state-push-ux-2026-04-03` → `memory-bank/archive/2026-04-03T2200-notifications-global-state-push-ux-2026-04-03/`; **A5 (backlog эпика):** ✅ закрыт в коде  
+**Updated**: 2026-04-03 (`/build` notifications invalidate debounce A5)
 
 ### Crystal Phase E — full hex elimination (inventory)
 
@@ -69,84 +69,18 @@
   - RFC (UX): `memory-bank/rfc/rfc-home-resilient-loading-block-states-2026-03-27.md`
   - Microtasks M1–M6: закрыты.
 
+- [x] **Mobile: Notifications — push bridge + глобальное состояние (эпик)** [task_id: `notifications-global-state-push-ux-2026-04-03`]
+  - **Archive:** `memory-bank/archive/2026-04-03T2200-notifications-global-state-push-ux-2026-04-03/`
+  - RFC: `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md`
+  - Reflection (IDEA): `memory-bank/reflection/reflection-notifications-global-state-push-ux-2026-04-03.md` | **RESULT:** `memory-bank/reflection/reflection-notifications-global-state-push-ux-2026-04-03-result.md`
+  - Статус/дыры (спутник): `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03-status-and-gaps.md`
+  - ADR: `memory-bank/decisions/adr-20260403-notifications-expo-push-bridge.md` | Handoff push: `memory-bank/backend-handoff-notifications-push-2026-04-03.md`
+  - Приёмка: `memory-bank/flows/notifications-epic-acceptance-qa.md`
+  - **A5 (debounce invalidate):** ✅ **/build 2026-04-03** — `invalidateNotificationListQueries`, `useDebouncedNotificationQueryInvalidation`, мост в `AppWrapper`; дубли слушателей убраны из `Home` / `Chats` / `Notifications.connected`; Jest: `notificationQueriesInvalidate.test.ts`, `useDebouncedNotificationQueryInvalidation.test.tsx`, правки `Home.connected.test` / `Chats.connected.test`. Полный чеклист A1–C4 — в **снимке RFC** в архиве и в `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md`.
+
 ---
 
 ## Active Tasks (This Sprint)
-
-- [x] **Mobile: Notifications — push bridge + глобальное состояние (эпик)** [task_id: `notifications-global-state-push-ux-2026-04-03`; **`/sync_rfc` 2026-04-03**]
-  - **RFC (SoT):** `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md` — § Implementation Plan = источник нумерации A/B/C.
-  - **Reflection (IDEA/PLAN):** `memory-bank/reflection/reflection-notifications-global-state-push-ux-2026-04-03.md` — **сводка дыр и порядок работ:** `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03-status-and-gaps.md`
-  - **Код A–C:** закрыт 2026-04-03 (включ. Phase C: handoff, ADR, session cleanup, логи моста). **Следующий шаг:** второй reflection + `/archive`; матрица EC/TC — backlog `step4_edge`.
-  - **Не смешивать:** с `notifications-settings-api` в одном PR без декомпозиции.
-
-  ### Microtasks
-
-  **Источник:** `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md` § Implementation Plan.  
-  **Нормализация:** `/microtasks` 2026-04-03 — добавлены **depends / DoD**; RFC **A6** = **A6a + A6b**.
-
-  **Граф Phase A:** `A1 → A2 → A4 → A3 → (A5 опц.)`; **A6a** после **A2**, **A6b** после **A3**; **A7** после **A3** + **A6a** + **A6b**.
-
-  **Phase A — MVP (пуш → invalidate → RQ)**
-  - [x] **A1.** Прокинуть тот же `EventBus`, что у `AppCoreProvider`, в push-runtime (`AppWrapper.tsx`, `PushNotificationsRuntime.tsx`).  
-    - **scope:** mobile | **depends:** —  
-    - **DoD:** из `PushNotificationsRuntime` вызывается `emit` на том же инстансе, что слушает `AppCoreProvider` / `PushRouter` (нет «тихого» второго `EventBus`).
-  - [x] **A2.** Чистая функция `normalizeExpoPushToPushReceivedMeta` (или финальное имя) + colocated table-driven тесты.  
-    - **scope:** mobile | **depends:** — (логика независима от A1; порядок в спринте после A1 по графу)  
-    - **DoD:** пустой/non-object/garbage/notification/chat → `null` или валидный `AppEventMap['push:received']` без throw; логи без PII.
-  - [x] **A4.** Константа **sentinel `chatId`** для non-chat пушей (одно значение в коде + комментарий со ссылкой на RFC § Data Contracts).  
-    - **scope:** mobile | **depends:** A2  
-    - **DoD:** нормализатор и эмиттер используют константу, магические строки не размножены.
-  - [x] **A3.** `addNotificationListeners({ onNotificationReceived })` → нормализация → `eventBus.emit('push:received', …)` (только signed-in / auth-aware по правилам RFC).  
-    - **scope:** mobile | **depends:** A1, A2, A4  
-    - **DoD:** в dev с моком пуша цепочка доходит до `PushRouter` → `notifications:invalidate` (или unit с мок `EventBus`).
-  - [ ] **A5.** (Опц.) Debounce/collapse частых invalidate для unread.  
-    - **scope:** mobile | **depends:** A3  
-    - **DoD:** порог/поведение задокументировано в коде или RFC § Edge; нет шторма запросов при спаме (EC-04).
-  - [x] **A6a.** Тесты **нормализатора** (`expoPushNormalize.test.ts` или аналог).  
-    - **scope:** tests | **depends:** A2  
-    - **DoD:** таргетный `pnpm test` зелёный.
-  - [x] **A6b.** Расширить **`PushRouter.test`** (ветка notification + контракт `push:received` при необходимости).  
-    - **scope:** tests | **depends:** A3  
-    - **DoD:** таргетный `pnpm test` зелёный.
-  - [x] **A7.** Smoke: эмит `push:received` с прод-подобным meta → срабатывает инвалидация / подписчик **`notifications:invalidate`** (тест или документированный ручной чеклист).  
-    - **scope:** tests | **depends:** A3, A6a, A6b  
-    - **DoD:** зафиксирован артефакт (файл теста или строка в PR) — сквозная доставка события.
-
-  **Phase B — этап 2 roadmap** (после **A7**; волна **B1→B2→B3**, без **B4**)
-  - [x] **B1.** Очередь/лог пушей **SyncStorage/MMKV**: запись из моста; дедуп по `id`; **clear при маунте/фокусе `Notifications`**; **POST .../read** при переходе с модалки; гость без персистентного title/body.  
-    - **scope:** mobile | **depends:** A7  
-    - **DoD:** TC-B3; RFC § модель п.4; фасад `clear` один для всех входов в ленту (расширение позже).  
-    - **Done (2026-04-03):** `pushNotificationStaging` + запись из `PushNotificationsRuntime` (в т.ч. гость без title/body); `clear` на фокусе `Notifications` + при sign-out (`true→false`); **POST read при переходе с Home-модалки** — в **B3**.
-  - [x] **B2.** Post-login восстановление pending (intent / `AuthContext` или отдельный хук).  
-    - **scope:** mobile | **depends:** B1  
-    - **DoD:** D2 — не показывать приватный контент до `isSignedIn`.
-    - **Done (2026-04-03):** `promptPending` в MMKV; `useHomeNotificationPushPrompt` + `useFocusEffect` / `notifications:invalidate` — модалка только при `isSignedIn && promptPending && items[0]`.
-  - [x] **B3.** Home: CTA/модалка + превью/скелетон (C1b) + навигация в `Notifications`.  
-    - **scope:** mobile | **depends:** B1, B2  
-    - **DoD:** C1–C2, TC-C1b; чтение превью из MMKV + RQ при наличии.
-    - **Done (2026-04-03):** `Home.connected` + `ActionModal`; превью из feed RQ (enabled при видимой модалке) или staging title/body + loading/fallback; primary → `markRead` + `acknowledgeNotificationPrompt` + `navigate(Notifications)`; secondary → acknowledge; тип навигации — `NativeStackScreenProps<HomeStackParamList,'HomeFeed'>['navigation']`.
-  - [x] **B4.** Карусель «next» + reconciliation — **этап 3**, после B1–B3 и стабильного push-payload.  
-    - **scope:** mobile | **depends:** B3  
-    - **DoD:** E2, TC-E1.
-    - **Done (2026-04-03):** `removeStagingItemById` / `replaceStagingItems`; `pushStagingReconcile` (`collectNotificationIdsFromFeedPages`, `filterStagingItemsAgainstLoadedFeed` при `!hasNextPage`); хук — карусель (primary «Далее» пока в очереди >1, затем «Перейти»), прогресс «k из n», 404 → снятие id (EC-07); `ActionModal.primaryLoading`; тесты staging/reconcile/hook.
-
-  **Phase C — контракты, гигиена, наблюдаемость**
-  - [x] **C1.** Документ backend-handoff: таблица полей FCM/APNs `data` (+ опц. `GET` по id).  
-    - **scope:** docs / backend | **depends:** — (можно параллельно A)  
-    - **DoD:** закрыт backlog `step3_data` или явная ссылка на согласованный внешний документ.
-    - **Done (2026-04-03):** `memory-bank/backend-handoff-notifications-push-2026-04-03.md`.
-  - [x] **C2.** ADR: мост пуша (prop vs `EventBusContext`); опционально `chatId?` в `AppEventMap`.  
-    - **scope:** docs | **depends:** A7  
-    - **DoD:** файл в `memory-bank/decisions/adr-*-notifications-expo-push-bridge.md`.
-    - **Done (2026-04-03):** `memory-bank/decisions/adr-20260403-notifications-expo-push-bridge.md`.
-  - [x] **C3.** Logout / смена сессии: `removeQueries` по префиксу `notification` + очистка intent/MMKV-очереди.  
-    - **scope:** mobile | **depends:** B1 (очередь), минимально — усилить после Phase A если intent пустой  
-    - **DoD:** TC-F4; не утекает кэш прошлой сессии.
-    - **Done (2026-04-03):** `NotificationSessionCleanup` + `NOTIFICATION_QUERY_ROOT` в `AppWrapper`; дублирующий clear в `PushNotificationsRuntime` снят (очистка MMKV в одном месте с RQ).
-  - [x] **C4.** Логи моста по RFC § Edge «Наблюдаемость» (без title/body/token в полях).  
-    - **scope:** mobile | **depends:** A3  
-    - **DoD:** ревью логов / структура событий согласована.
-    - **Done (2026-04-03):** `PushNotificationsRuntime` — `notification.bridge.received` / `skipped` с полями `event`, `reason`, `type`, `hasNotificationId` (без PII).
 
 - [x] **Mobile: NotificationsSettings — `GET/PATCH /notification/settings`** (email / sms / inApp) [task_id: `notifications-settings-api-2026-04-03`; **VAN 2026-04-03**]
   - **Сложность:** Level 2 (api + React Query + connected; гранулярные toggles остаются local-only по ADR локальных toggles).
@@ -185,9 +119,13 @@
   - Путаница с `NotificationSettingsDto` в `users.types.ts` / `GET /me` — не переиспользовать как источник каналов inbox; только notification-service.
   - Если бэк отдаёт 404 до релиза — feature-flag или fallback «настройки появятся после обновления сервера» (паттерн как в playbook § auth endpoints 404/501).
 
+  ### Follow-up wire (закрыт 2026-04-03)
+
+  - [x] **snake_case / пустой PATCH:** `notificationChannelSettingsNormalize.ts` + `getSettings`/`patchSettings` в `notificationApi`; тесты `notificationChannelSettingsNormalize.test.ts`, расширен `notificationApi.settings.test.ts`.
+
   ### Связанный follow-up (отдельный PR / низкий приоритет)
 
-  - **Chats AppHeader — колокольчик:** сейчас заглушка в `Chats.screen.tsx` (`onPress` no-op, фиктивный `badge: 'dot'`). План: в `Chats.connected` добавить `useNotificationUnreadCountQuery`, `useEventBusListener('notifications:invalidate')` с guard как на Home, пропсы `notificationUnreadCount` + `onPressNotifications` → `APP_ROUTER.Notifications`; a11y через Lingui (`t\`Уведомления\``); убрать `as any` у icon. Продуктовое включение — см. backlog RFC «Счётчик только на Home». DoD: тест навигации по тапу (опционально), `testID` согласован с Maestro при появлении сценария.
+  - [x] **Chats AppHeader — колокольчик** [task_id: `chats-header-notification-bell-2026-04-03`] — **/build 2026-04-03:** `Chats.connected` — `useNotificationUnreadCountQuery`; `getParent().navigate(Notifications)`; `ChatsView` — пропсы `notificationUnreadCount`, `notificationsAccessibilityLabel`, `onPressNotifications`; `testID` `chats-notifications-button`. **Follow-up A5:** инвалидация по `notifications:invalidate` — только глобальный мост в `AppWrapper` (debounce), не в `Chats.connected`; тесты `Chats.connected.test` — навигация на Notifications.
 
 - [x] **Satib Home: убрать require-cycle вокруг Home (Metro) — `ScreenOverlayState` / `HomeGlobalEmptyState`, `AppHeader` ↔ `homeChrome` + блоки** [task_id: `home-require-cycle-hygiene-2026-04-04`; discovered-by: van 2026-04-04]
   - **Context:** `satib-home-screen-playbook` §Triple Split / checklist — типы и организмы не должны тянуть `Home.screen`; глобальные UI (`ScreenOverlayState`, `AppHeader`) сейчас импортируют `HOME_HEADER_CHROME_*` из `satib/screens/Home/constants/homeChrome` → логический/Metro-цикл с фиче-папкой Home.

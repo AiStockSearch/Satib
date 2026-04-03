@@ -18,9 +18,11 @@ jest.mock('./hooks', () => ({
     modalBody: '',
     queueCurrent: 1,
     queueTotal: 1,
+    pagerDots: null,
+    bodyPreviewSeen: false,
     onQueuePrev: () => undefined,
     onQueueNext: () => undefined,
-    primaryLabel: 'Перейти к сообщению',
+    primaryLabel: 'Перейти в ленту',
     secondaryLabel: 'Закрыть',
     onPrimaryPress: () => undefined,
     onSecondaryPress: () => undefined,
@@ -75,26 +77,6 @@ jest.mock('./hooks', () => ({
 
 jest.mock('@/api/notification', () => ({
   useNotificationUnreadCountQuery: () => ({ data: { count: 0 } }),
-  notificationUnreadCountQueryKey: () => ['notifications', 'unread-count'],
-}));
-
-let lastInvalidateHandler: (() => void) | null = null;
-jest.mock('@/core/react/AppCoreProvider', () => ({
-  useEventBusListener: (event: string, handler: () => void) => {
-    if (event === 'notifications:invalidate') {
-      lastInvalidateHandler = handler;
-    }
-    return undefined;
-  },
-}));
-
-const mockQueryClient = {
-  invalidateQueries: jest.fn(),
-  getQueryState: jest.fn(),
-};
-
-jest.mock('@tanstack/react-query', () => ({
-  useQueryClient: () => mockQueryClient,
 }));
 
 jest.mock('expo-symbols', () => {
@@ -141,12 +123,6 @@ jest.mock('@/wrapper/AppHeader/parts/AppHeaderShell', () => {
     AppHeaderShell: ({ children, testID, style }: { children: React.ReactNode; testID?: string; style?: unknown }) =>
       React.createElement(View, { testID, style }, children),
   };
-});
-
-jest.mock('expo-symbols', () => {
-  const React = require('react');
-  const { View } = require('react-native');
-  return { SymbolView: () => React.createElement(View) };
 });
 
 describe('HomeScreen (Home.connected)', () => {
@@ -226,42 +202,5 @@ describe('HomeScreen (Home.connected)', () => {
     fireEvent.press(getByTestId('home-search-menu'));
 
     expect(navigate).toHaveBeenCalledWith('Search');
-  });
-
-  it('invalidates unread-count on notifications:invalidate event', () => {
-    const navigate = jest.fn();
-    mockQueryClient.invalidateQueries.mockClear();
-    mockQueryClient.getQueryState.mockReset();
-
-    render(
-      <LinguiProvider>
-        <HomeScreen navigation={{ navigate } as any} route={{} as any} />
-      </LinguiProvider>
-    );
-
-    expect(typeof lastInvalidateHandler).toBe('function');
-    mockQueryClient.getQueryState.mockReturnValue({ fetchStatus: 'idle' });
-
-    lastInvalidateHandler?.();
-
-    expect(mockQueryClient.invalidateQueries).toHaveBeenCalledWith({ queryKey: ['notifications', 'unread-count'] });
-  });
-
-  it('does not invalidate unread-count if query is already fetching', () => {
-    const navigate = jest.fn();
-    mockQueryClient.invalidateQueries.mockClear();
-    mockQueryClient.getQueryState.mockReset();
-
-    render(
-      <LinguiProvider>
-        <HomeScreen navigation={{ navigate } as any} route={{} as any} />
-      </LinguiProvider>
-    );
-
-    mockQueryClient.getQueryState.mockReturnValue({ fetchStatus: 'fetching' });
-
-    lastInvalidateHandler?.();
-
-    expect(mockQueryClient.invalidateQueries).not.toHaveBeenCalled();
   });
 });

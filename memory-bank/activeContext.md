@@ -1,18 +1,15 @@
 # Active Context
 
-**Updated:** 2026-04-03 (`/build` notifications-settings-api)
+**Updated:** 2026-04-03 (`/build` notifications-invalidate-debounce A5)
 ## Current Focus
 
-- **Эпик:** `notifications-global-state-push-ux-2026-04-03` — **Phase A–C** по чеклисту закрыты; далее **reflection + /archive** при готовности.
-- **Сводка:** `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03-status-and-gaps.md`
-- **Закрыто в коде:** `notifications-settings-api-2026-04-03` — каналы `GET/PATCH /notification/settings`, UI секции, тесты, handoff `memory-bank/backend-handoff-notification-channel-settings-2026-04-03.md`.
+- **Последний /build (A5):** централизованный debounce **`notifications:invalidate`** — `useDebouncedNotificationQueryInvalidation` + `invalidateNotificationListQueries` (`feed` prefix + `unreadCount`); мост в **`AppWrapper`** внутри `AppCoreProvider`; дубли на Home/Chats/Notifications убраны.
+- **Ранее:** нормализация **GET/PATCH /notification/settings** (`notificationChannelSettingsNormalize.ts`); **Chats** — колокольчик; **эпик push** — заархивирован.
 
 ## Next Steps
 
-1. По эпику push: **`/reflect`** и при необходимости **`/archive`**; EC/TC — `memory-bank/flows/notifications-epic-acceptance-qa.md`.
-2. Опционально: колокольчик **Chats** — follow-up в `memory-bank/tasks.md` (§ закрытой задачи settings-api).
-3. Если бэкенд отдаёт **snake_case** для settings — добавить нормализацию в `notificationApi` (см. handoff).
+1. **`/van`** — следующая фича из backlog (или `/reflect` по A5 при необходимости зафиксировать в reflection).
 
 ## Notes
 
-- Полный RFC остаётся SoT: `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md`.
+- Handoff: `memory-bank/backend-handoff-notification-channel-settings-2026-04-03.md` обновлён под нормализатор.

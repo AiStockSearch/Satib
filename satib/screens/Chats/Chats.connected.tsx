@@ -11,6 +11,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import type { AppRestyleTheme } from '@/theme';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import type { AppStackParamList, ChatStackParamList } from '@/navigation/types';
+import { useNotificationUnreadCountQuery } from '@/api/notification';
 import { chatsApi, type ChatListItemDto } from '@/api/chats';
 import { getSatibServerBaseUrl } from '@/api/config';
 import { startChatsRealtime } from '@/api/chats/chatsRealtime';
@@ -57,6 +58,7 @@ export const ChatsScreen = memo(function ChatsScreen() {
   const theme = useTheme<AppRestyleTheme>();
   const navigation = useNavigation<NativeStackNavigationProp<ChatStackParamList>>();
   const qc = useQueryClient();
+  const unreadQuery = useNotificationUnreadCountQuery();
   const { visible: filterVisible, show: showFilter, hide: hideFilter } = useModalVisible();
   const { visible: searchVisible, show: showSearch, hide: hideSearch } = useModalVisible();
 
@@ -85,6 +87,11 @@ export const ChatsScreen = memo(function ChatsScreen() {
     }
     const parent = navigation.getParent<NativeStackNavigationProp<AppStackParamList>>();
     parent?.navigate(APP_ROUTER.Home, { screen: APP_ROUTER.HomeFeed });
+  }, [navigation]);
+
+  const onPressNotifications = useCallback(() => {
+    const parent = navigation.getParent<NativeStackNavigationProp<AppStackParamList>>();
+    parent?.navigate(APP_ROUTER.Notifications);
   }, [navigation]);
 
   const onPressChat = useCallback(
@@ -157,8 +164,22 @@ export const ChatsScreen = memo(function ChatsScreen() {
       onPressChat,
       onPressFilter: showFilter,
       onPressSearch: showSearch,
+      notificationUnreadCount: unreadQuery.data?.count ?? 0,
+      notificationsAccessibilityLabel: i18n._(t`Уведомления`),
+      onPressNotifications,
     }),
-    [chatsQuery.data, filterLabel, i18n, onPressBack, onPressChat, showFilter, showSearch, theme.colors.chatListScreenCanvas]
+    [
+      chatsQuery.data,
+      filterLabel,
+      i18n,
+      onPressBack,
+      onPressChat,
+      onPressNotifications,
+      showFilter,
+      showSearch,
+      theme.colors.chatListScreenCanvas,
+      unreadQuery.data?.count,
+    ]
   );
 
   return (

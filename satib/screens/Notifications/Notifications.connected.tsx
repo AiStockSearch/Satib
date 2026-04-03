@@ -15,12 +15,9 @@ import {
 import { ActionModal } from '@/components/Modal/ActionModal';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { clearPushStagingStore } from '@/core/notifications/pushNotificationStaging';
-import { useEventBusListener } from '@/core/react/AppCoreProvider';
 import type { AppRestyleTheme } from '@/theme';
-import { useQueryClient } from '@tanstack/react-query';
 import { NotificationsView } from './Notifications.screen';
 import type { NotificationsViewProps } from './Notifications.types';
-import { getNotificationsInvalidateHandler } from './hooks/notificationsInvalidate';
 import { useNotificationsFeedSections } from './hooks/useNotificationsFeedSections';
 import { useNotificationsSelection } from './hooks/useNotificationsSelection';
 import { StyleSheet, View } from 'react-native';
@@ -30,7 +27,6 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
   const { colors } = useTheme<AppRestyleTheme>();
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
-  const qc = useQueryClient();
 
   const screenBg = colors.settingsScreenCanvas;
 
@@ -99,15 +95,6 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
   }, [fetchNextPage, hasNextPage, isFetchingNextPage]);
 
   const onRefresh = useCallback(() => void refetch(), [refetch]);
-
-  useEventBusListener(
-    'notifications:invalidate',
-    getNotificationsInvalidateHandler({
-      invalidateQueries: qc.invalidateQueries.bind(qc),
-      onlyUnread: false,
-      limit: 20,
-    })
-  );
 
   useFocusEffect(
     useCallback(() => {

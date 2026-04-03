@@ -1,14 +1,14 @@
-export function getNotificationsInvalidateHandler(params: {
-  invalidateQueries: (args: { queryKey: unknown[] }) => Promise<unknown> | unknown;
-  onlyUnread: boolean;
-  limit: number;
-}) {
-  return () => {
-    // Локально описываем keys, чтобы не тянуть весь api/notification граф зависимостей в unit-тесты.
-    void params.invalidateQueries({
-      queryKey: ['notification', 'feed', { onlyUnread: params.onlyUnread, limit: params.limit }],
-    });
-    void params.invalidateQueries({ queryKey: ['notification', 'unreadCount'] });
-  };
-}
+import type { QueryClient } from '@tanstack/react-query';
 
+import { invalidateNotificationListQueries } from '@/api/notification/notificationQueriesInvalidate';
+
+/**
+ * Фабрика хендлера для тестов / точечных вызовов.
+ * В рантайме инвалидация по `notifications:invalidate` идёт через
+ * `useDebouncedNotificationQueryInvalidation` в `AppWrapper`.
+ */
+export function getNotificationsInvalidateHandler(params: {
+  invalidateQueries: QueryClient['invalidateQueries'];
+}) {
+  return () => invalidateNotificationListQueries({ invalidateQueries: params.invalidateQueries });
+}

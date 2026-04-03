@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import type { ChatListItemDto } from '@/api/chats';
+import { APP_ROUTER } from '@/constants/ROUTER';
 
 import { ChatsScreen } from './Chats.connected';
 
@@ -20,13 +21,19 @@ jest.mock('./Chats.screen', () => ({
 const mockCanGoBack = jest.fn();
 const mockGoBack = jest.fn();
 const mockNavigate = jest.fn();
+const mockParentNavigate = jest.fn();
 
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({
     canGoBack: mockCanGoBack,
     goBack: mockGoBack,
     navigate: mockNavigate,
+    getParent: () => ({ navigate: mockParentNavigate }),
   }),
+}));
+
+jest.mock('@/api/notification', () => ({
+  useNotificationUnreadCountQuery: () => ({ data: { count: 2 } }),
 }));
 
 jest.mock('@/components/useColorScheme', () => ({
@@ -102,6 +109,8 @@ describe('Chats.connected', () => {
       expect(capturedProps.title).toBe('Мои сообщения');
       expect(capturedProps.filterLabel).toBe('Все сообщения');
       expect(capturedProps.chats).toHaveLength(2);
+      expect(capturedProps.notificationUnreadCount).toBe(2);
+      expect(capturedProps.notificationsAccessibilityLabel).toBe('Уведомления');
     });
   });
 
@@ -122,6 +131,25 @@ describe('Chats.connected', () => {
     await waitFor(() => expect(capturedProps).toBeTruthy());
     capturedProps.onPressBack();
     expect(mockGoBack).toHaveBeenCalledTimes(1);
+  });
+
+  it('navigates to Notifications via parent stack when bell pressed', async () => {
+    mockCanGoBack.mockReturnValue(true);
+
+    const qc = new QueryClient({
+      defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+    });
+    render(
+      <QueryClientProvider client={qc}>
+        <LinguiProvider>
+          <ChatsScreen />
+        </LinguiProvider>
+      </QueryClientProvider>
+    );
+
+    await waitFor(() => expect(capturedProps?.onPressNotifications).toBeTruthy());
+    capturedProps.onPressNotifications();
+    expect(mockParentNavigate).toHaveBeenCalledWith(APP_ROUTER.Notifications);
   });
 });
 
