@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: 🔄 **Active:** нет блокирующей задачи; **последний /build:** `profile-menu-badges-live-2026-04-03` (убраны мок-бейджи «5» в `profileMenu`; `Profile.connected` — чаты unread + `useNotificationUnreadCountQuery({ enabled })`); **последний /reflect:** тот же task_id + skill `satib-notifications`  
-**Updated**: 2026-04-03 (`/reflect` profile-menu-badges-live)
+**Updated**: 2026-04-03 (`/archive` profile-menu-badges-live → `archive/2026-04-03T2315-profile-menu-badges-live-2026-04-03/`)
 
 ### Crystal Phase E — full hex elimination (inventory)
 
@@ -61,7 +61,8 @@
   - **RFC:** канон обновлён § as-is / переиспользуемые модули; эпик `notifications-global-state-push-ux-2026-04-03` — строка Status (A5 ✅).
   - **Follow-up в коде:** `notifications-screen-copy-types` (типы `NotificationsScreenCopy`, deps `useMemo` в `Notifications.connected`).
 
-- [x] **Profile: живые бейджи «Сообщения» / «Уведомления»** [task_id: `profile-menu-badges-live-2026-04-03`; Level 1]
+- [x] **Profile: живые бейджи «Сообщения» / «Уведомления»** *(ARCHIVED — см. `memory-bank/archive/2026-04-03T2315-profile-menu-badges-live-2026-04-03/`)* [task_id: `profile-menu-badges-live-2026-04-03`; Level 1]
+  - **Archive:** `memory-bank/archive/2026-04-03T2315-profile-menu-badges-live-2026-04-03/README.md`
   - **Reflection:** `memory-bank/reflection/reflection-profile-menu-badges-live-2026-04-03.md`
   - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-profile-menu-badges-live-2026-04-03.md`
   - **Skill:** `.cursor/skills/satib-notifications/SKILL.md` (инсайды по шине, RQ, Profile)
@@ -740,6 +741,8 @@
 - [x] [low] [discovered-by: reflect] **Home perf:** fan-out / lazy → **частично:** M6 (defer ads до дерева); lazy mount секций — отдельный backlog при метриках.
 
 - [ ] [low] [discovered-by: reflect] **Profile:** опционально показать состояние загрузки для бейджа «Сообщения», пока `getChats` не завершился (избежать «пусто → число» без пояснения). Scope: mobile | UX.
+
+- [ ] [low] [discovered-by: archive] **Chats/Profile:** при появлении третьего+ потребителя счётчика непрочитанных чатов вынести логику в общий хук (например `useChatsUnreadTotalQuery`) с тем же `queryKey`, что у Chats hub. Scope: mobile | shared.
 
 - [ ] [low] [discovered-by: reflect] **Home E2E:** Maestro-сценарии для ленты / load-more / плохая сеть (после стабилизации UI). Scope: `tests`.
 

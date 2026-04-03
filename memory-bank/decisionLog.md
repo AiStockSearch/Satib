@@ -11,6 +11,10 @@
 - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-profile-menu-badges-live-2026-04-03.md`
 - **Skill:** `.cursor/skills/satib-notifications/SKILL.md`
 
+### Archive (2026-04-03) — `profile-menu-badges-live-2026-04-03`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-03T2315-profile-menu-badges-live-2026-04-03/` (README + reflection/cursor proposal снимки + tasks/progress/activeContext snapshots).
+
 ### Reflect (2026-04-03) — `notifications-invalidate-debounce-2026-04-03` (A5)
 
 - **Reflection:** `memory-bank/reflection/reflection-notifications-invalidate-debounce-2026-04-03.md`

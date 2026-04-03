@@ -1,3 +1,9 @@
+## Archive — `profile-menu-badges-live-2026-04-03` (2026-04-03)
+
+- **Папка:** `memory-bank/archive/2026-04-03T2315-profile-menu-badges-live-2026-04-03/` — README, снимки `tasks` / `progress` / `activeContext`, копии reflection + cursor proposal.
+- **Тесты:** `Profile.connected.test.tsx` — green перед архивацией.
+- **Backlog [discovered-by: archive]:** общий хук для unread чатов при нескольких потребителях (`tasks.md`).
+
 ## Reflect — `profile-menu-badges-live-2026-04-03` (2026-04-03)
 
 - **Контекст:** одинаковые бейджи «5» у «Сообщения» и «Уведомления» на Profile — из **`badgeCount` в константах**, не из RQ invalidate.
