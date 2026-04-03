@@ -180,7 +180,7 @@ describe('HomeScreen (Home.connected)', () => {
 
   it('navigates to CategoryFilters when user taps search menu (fallback)', () => {
     const navigate = jest.fn();
-    const getState = () => ({ routeNames: ['Home', 'HomeSubcategories', 'CategoryFilters'] });
+    const getState = () => ({ routeNames: ['HomeFeed', 'HomeSubcategories', 'CategoryFilters'] });
 
     const { getByTestId } = render(
       <LinguiProvider>

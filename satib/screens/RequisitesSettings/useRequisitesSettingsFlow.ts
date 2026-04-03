@@ -328,7 +328,7 @@ export function useRequisitesSettingsFlow(args: {
       navigation.goBack();
       return;
     }
-    navigation.navigate('Home', { screen: 'Home' });
+    navigation.navigate('Home', { screen: 'HomeFeed' });
   }, [navigation]);
 
   const onPressCityRegion = useCallback(() => {

@@ -11,7 +11,7 @@ import { APP_ROUTER } from '@/constants/ROUTER';
 import { HomeView } from './Home.screen';
 import { useHomeBackendViewModel, useHomeHeaderActions, useHomeNavigationHandlers } from './hooks';
 
-type Props = NativeStackScreenProps<HomeStackParamList, 'Home'>;
+type Props = NativeStackScreenProps<HomeStackParamList, 'HomeFeed'>;
 
 export function HomeScreen({ navigation }: Props) {
   const { i18n } = useLingui();

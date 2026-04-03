@@ -11,11 +11,9 @@ import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
 import type { HomeCategory, HomeSectionItem, HomeViewModel } from './Home.types';
 import { buildHomeOverlayMode } from '@/screens/Home/hooks/buildHomeOverlayMode';
 import { createHomeBlocksRenderers } from './components/HomeBlocksRenderers';
-import type { BlocksStatusMap } from '@/components/Organisms/ResilientBlockShell';
 import { HOME_BLOCK_IDS, HOME_BLOCK_KINDS, type HomeBlockKind } from '@/screens/Home/homeBlocksConfig';
 
-export const HOME_HEADER_CHROME_BG = '#F2F6F9';
-export const HOME_HEADER_CHROME_FG = '#969DA3';
+import type { HomeBlocksStatusMap } from './Home.types';
 
 type HomeCopy = {
   initialLoadingTitle: string;
@@ -34,7 +32,7 @@ export type HomeViewProps = {
   canLoadMoreRecommendations?: boolean;
   onLoadMoreRecommendations?: () => void;
   onRetryAll?: () => void;
-  status: BlocksStatusMap<HomeBlockKind>;
+  status: HomeBlocksStatusMap;
   onPressItem: (item: HomeSectionItem) => void;
   onPressCategory: (category: HomeCategory) => void;
   appHeaderRightActions: AppHeaderAction[];

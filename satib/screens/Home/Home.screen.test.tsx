@@ -54,7 +54,7 @@ import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
 
 import { HomeView } from './Home.screen';
 import type { HomeViewProps } from './Home.screen';
-import type { HomeViewModel } from './Home.types';
+import type { HomeBlocksStatusMap, HomeViewModel } from './Home.types';
 
 jest.mock('expo-symbols', () => {
   const React = require('react');
@@ -92,7 +92,7 @@ const defaultHeaderActions: AppHeaderAction[] = [
   },
 ];
 
-const baseStatus: HomeViewProps['status'] = {
+const baseStatus: HomeBlocksStatusMap = {
   subcategories: { isLoading: false, isError: false, isEmpty: false },
   accordion: { isLoading: false, isError: false, isEmpty: false },
   featured: { isLoading: false, isError: false, isEmpty: false },
@@ -155,6 +155,15 @@ describe('HomeView (Home.screen)', () => {
     const { getByTestId, queryByTestId } = renderHomeView({ isAllEmpty: true });
     expect(getByTestId('home-global-empty-state')).toBeTruthy();
     expect(queryByTestId('home-main-section-list')).toBeTruthy();
+  });
+
+  it('shows initial loader when both isInitialLoading and isAllEmpty could be true (defensive)', () => {
+    const { getByTestId, queryByTestId } = renderHomeView({
+      isInitialLoading: true,
+      isAllEmpty: true,
+    });
+    expect(getByTestId('home-loading-state')).toBeTruthy();
+    expect(queryByTestId('home-global-empty-state')).toBeNull();
   });
 
   it('calls onRetryAll when user taps global empty retry button', () => {

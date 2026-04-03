@@ -6,7 +6,7 @@ import { ListingDetailsContent } from '@/components/Organisms/ListingDetailsCont
 import { LegalFooter } from '@/components/Organisms/LegalFooter';
 import type { AppRestyleTheme } from '@/theme';
 import { AppHeader } from '@/wrapper/AppHeader';
-import { HOME_HEADER_CHROME_BG } from '@/screens/Home/Home.screen';
+import { HOME_HEADER_CHROME_BG } from '@/screens/Home/constants/homeChrome';
 
 import type { DetailsViewProps } from './Details.types';
 

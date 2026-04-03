@@ -36,7 +36,7 @@ export function useDetailsListingHandlers({
       navigation.goBack();
       return;
     }
-    navigation.navigate(APP_ROUTER.Home, { screen: APP_ROUTER.Home });
+    navigation.navigate(APP_ROUTER.Home, { screen: APP_ROUTER.HomeFeed });
   }, [navigation]);
 
   const onPressShare = useCallback(() => {

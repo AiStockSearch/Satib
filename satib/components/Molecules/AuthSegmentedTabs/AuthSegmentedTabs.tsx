@@ -1,12 +1,9 @@
-import { useTheme } from '@shopify/restyle';
 import React, { memo, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import type { AppRestyleTheme } from '@/theme';
-import { ms, s, vs } from '@/utils/scale';
+import { vs } from '@/utils/scale';
 import { CtaButton } from '../CtaButton';
 import type { AuthSegmentedTabsProps } from './AuthSegmentedTabs.types';
-import { HOME_HEADER_CHROME_BG } from '@/screens/Home/Home.screen';
 
 export const AuthSegmentedTabs = memo(function AuthSegmentedTabs({
   activeId,
@@ -15,8 +12,6 @@ export const AuthSegmentedTabs = memo(function AuthSegmentedTabs({
   onChange,
   testIDPrefix = 'auth-tabs',
 }: AuthSegmentedTabsProps) {
-  const { colors } = useTheme<AppRestyleTheme>();
-
   const styles = useMemo(
     () =>
       StyleSheet.create({
@@ -27,7 +22,7 @@ export const AuthSegmentedTabs = memo(function AuthSegmentedTabs({
           width: '100%',
         },
       }),
-    [colors]
+    []
   );
 
   return (

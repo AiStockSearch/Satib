@@ -5,8 +5,9 @@ export function buildHomeOverlayMode(params: {
   isInitialLoading: boolean;
   isRefreshing: boolean;
 }): ScreenOverlayMode {
-  if (params.isAllEmpty) return 'empty';
+  // Initial batch must win over empty (RFC: do not drop global loader too early).
   if (params.isInitialLoading) return 'initialLoading';
+  if (params.isAllEmpty) return 'empty';
   if (params.isRefreshing) return 'refreshing';
   return 'none';
 }

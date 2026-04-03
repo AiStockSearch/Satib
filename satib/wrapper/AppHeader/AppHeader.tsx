@@ -16,7 +16,7 @@ import { AppHeaderShell } from '@/wrapper/AppHeader/parts/AppHeaderShell';
 import { AppHeaderTitleDefaultCenter, AppHeaderTitleDefaultLeft } from '@/wrapper/AppHeader/parts/AppHeaderTitleDefaultCenter';
 import { AppHeaderTitleListingCenter } from '@/wrapper/AppHeader/parts/AppHeaderTitleListingCenter';
 import { s, vs } from '@/utils/scale';
-import { HOME_HEADER_CHROME_BG } from '@/screens/Home/Home.screen';
+import { HOME_HEADER_CHROME_BG } from '@/screens/Home/constants/homeChrome';
 
 const useThemeColor=(variant: AppHeaderVariant)=>{
   const { colors } = useTheme<AppRestyleTheme>();

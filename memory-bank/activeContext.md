@@ -1,7 +1,7 @@
 # Active Context
 
 **Active task_id:** `home-tech-debt-resilience-2026-04-03`  
-**Status:** `/plan` complete → ожидается `/build`  
+**Status:** `/build` M1–M5 выполнены (2026-04-03); M6 perf — backlog  
 **Last Updated:** 2026-04-03
 
 ## Текущий фокус

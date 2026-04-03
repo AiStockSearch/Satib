@@ -175,7 +175,7 @@ export function FavoritesScreen() {
     }
     setSavedSearchSheetKey(null);
     activateSavedSearchQuery(found, searchActions);
-    navigation.navigate(APP_ROUTER.Home, { screen: APP_ROUTER.Home });
+    navigation.navigate(APP_ROUTER.Home, { screen: APP_ROUTER.HomeFeed });
   }, [navigation, savedSearchSheetKey, searchActions, searchQueries]);
 
   const onClearSavedSearches = useCallback(() => {

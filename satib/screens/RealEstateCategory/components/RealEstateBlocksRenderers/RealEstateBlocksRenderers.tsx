@@ -7,7 +7,7 @@ import { HomeRecommendationsGrid } from '@/components/Organisms/HomeRecommendati
 import { HomeSubcategoriesHorizontalGridCarousel } from '@/components/Organisms/HomeSubcategoriesHorizontalGridCarousel';
 import type { HomeCategory, HomeSectionItem } from '@/screens/Home/Home.types';
 import type { BlocksSectionListRenderers } from '@/components/Organisms/BlocksSectionList';
-import { HOME_HEADER_CHROME_FG } from '@/screens/Home/Home.screen';
+import { HOME_HEADER_CHROME_FG } from '@/screens/Home/constants/homeChrome';
 import { HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT } from '@/components/Organisms/HomeRecommendationsGrid/HomeRecommendationsGrid';
 import { createResilientShellRenderer } from '@/screens/_shared/createResilientShellRenderer';
 import type { RealEstateCategoryViewModel } from '../../RealEstateCategory.types';

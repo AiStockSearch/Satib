@@ -1,3 +1,9 @@
+## Build — `home-tech-debt-resilience-2026-04-03` (2026-04-03)
+
+- **Код:** `satib/screens/Home/constants/homeChrome.ts`; тип `HomeBlocksStatusMap`; маршрут вложенного стека `HomeFeed` (вместо дубля `Home`); `buildHomeOverlayMode` — приоритет initial loader над empty; правки nested `navigate` и AuthSegmentedTabs/SignInSmsStart (убраны мёртвые импорты хрома).
+- **Тесты:** `Home.screen.test`, `Home.connected.test`, `HomeBlocksRenderers.test`, `useRequisitesSettingsFlow.test`, `RootNavigator.bottomTabs.test` — green.
+- **Осталось:** M6 perf (lazy/priorities) — в Backlog эпика; закрытие эпика после `/reflect` + при желании ADR по `homeChrome`.
+
 ## Reflect / Debrief — Satib Home requests integration (2026-04-03)
 
 - **Task:** `home-requests-integration-2026-04-03` (Level 3)

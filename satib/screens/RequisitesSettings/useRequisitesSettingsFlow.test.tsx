@@ -114,7 +114,7 @@ describe('useRequisitesSettingsFlow', () => {
     const { result } = renderHook(() => useRequisitesSettingsFlow({ i18n, navigation }));
     result.current.viewProps.onPressBack();
 
-    expect(mockNavigate).toHaveBeenCalledWith('Home', { screen: 'Home' });
+    expect(mockNavigate).toHaveBeenCalledWith('Home', { screen: 'HomeFeed' });
   });
 
   it('onPressCityRegion is blocked when forbidden (does not dismiss keyboard, does not open modal)', () => {

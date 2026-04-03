@@ -54,7 +54,8 @@ export type CategoryFiltersMapPickerRouteParams = {
 
 /** Экраны стека «Дом» (HomeRouteStack): фильтры и map picker живут только здесь. */
 export type HomeStackParamList = {
-  Home: undefined;
+  /** Лента главной (имя отличается от вкладки `App` → `Home`, чтобы в логах навигации не было `Home > Home`). */
+  HomeFeed: undefined;
   HomeSubcategories: { categoryId: string; title?: string } | undefined;
   RealEstateCategory: undefined;
   CategoryFilters: CategoryFiltersRouteParams;

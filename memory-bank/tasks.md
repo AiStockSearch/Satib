@@ -65,7 +65,7 @@
 ## Active task (VAN 2026-04-03)
 
 - [ ] **Satib Home: техдолг — require-cycles, имена маршрутов, resilient UX, perf** — `home-tech-debt-resilience-2026-04-03`
-  - **Phase:** `VAN ✓` → **`/plan ✓`** → `/build`
+  - **Phase:** `VAN ✓` → **`/plan ✓`** → **`/build` (M1–M5 done 2026-04-03; M6 backlog)**
   - **Complexity:** `Level 3`
   - **Scope:** `satib/screens/Home/**`, `satib/components/Organisms/ScreenOverlayState`, `satib/components/Organisms/HomeGlobalEmptyState`, `satib/wrapper/AppHeader/**`, `satib/screens/Home/components/HomeBlocksRenderers`, `satib/navigation/*`, `satib/constants/ROUTER.tsx`
   - **RFC (UX / loading):** `memory-bank/rfc/rfc-home-resilient-loading-block-states-2026-03-27.md`
@@ -101,12 +101,12 @@
 
   ### Microtasks (`/build`)
 
-  - [ ] **M1.** Создать `homeChrome.ts` (или эквивалент), перенести `HOME_HEADER_CHROME_BG/FG`; обновить все импорты; **не** экспортировать константы из `Home.screen` (или оставить re-export для совместимости на один релиз — лучше сразу убрать дубли).
-  - [ ] **M2.** Убрать импорт `HomeViewProps` из `HomeBlocksRenderers`: ввести тип статусов блоков рядом с `Home.types` / `homeBlocksConfig`; прогнать тесты `HomeBlocksRenderers.test.tsx`.
-  - [ ] **M3.** Проверить Metro: `npx react-native start` / лог — отсутствие require-cycle по цепочкам Home (при необходимости `madge`/`depcruise` точечно).
-  - [ ] **M4.** Переименовать внутренний route Home stack → `HomeFeed` (или выбранное имя); синхронизировать `types.ts`, `ROUTER.tsx`, `AppNavigator`, nested navigates, `Home.connected`; обновить тесты навигации.
-  - [ ] **M5.** RNTL по RFC resilient: initial loading, global empty, partial content — минимальный набор в `Home.screen.test` / `Home.connected.test` / интеграционный тест при наличии фикстур.
-  - [ ] **M6 (optional).** Perf: приоритет запросов (waterfall верхних блоков) или lazy-нижних блоков; замер без регрессии списка.
+  - [x] **M1.** `satib/screens/Home/constants/homeChrome.ts` — `HOME_HEADER_CHROME_BG/FG`; импорты обновлены (в т.ч. `ScreenOverlayState`, `HomeGlobalEmptyState`, навигаторы, `AppHeader`, `AppWrapper`, Details, RealEstate…); из `Home.screen` константы убраны.
+  - [x] **M2.** `HomeBlocksStatusMap` в `Home.types.ts`; `HomeBlocksRenderers` больше не импортирует `Home.screen`.
+  - [x] **M3.** Циклы `Home.screen` ↔ overlay/renderers устранены по графу импортов; ручная проверка Metro — при следующем старте bundler.
+  - [x] **M4.** Внутренний экран стека: `HomeFeed` (`HomeStackParamList`, `APP_ROUTER.HomeFeed`, nested `navigate`, `Home.connected`, тесты RequisitesSettings / `Home.connected.test` routeNames).
+  - [x] **M5.** `buildHomeOverlayMode`: сначала `initialLoading`, затем empty (RFC); RNTL: тест «loader wins over empty when both flags true»; остальное покрыто существующими `Home.screen.test`.
+  - [ ] **M6 (optional / backlog).** Perf: приоритет запросов или lazy нижних блоков.
 
   ### Definition of Done (эпик)
 

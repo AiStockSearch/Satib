@@ -9,9 +9,8 @@ import { AuthSegmentedTabs } from '@/components/Molecules/AuthSegmentedTabs';
 import { PhoneField } from '@/components/Molecules/PhoneField';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { PhoneCountry } from '@/utils/phone';
-import { HOME_HEADER_CHROME_BG } from '../Home/Home.screen';
 
-function createStyles(colors: AppRestyleTheme['colors']) {
+function createStyles(_colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
     container: {
       flex: 1,

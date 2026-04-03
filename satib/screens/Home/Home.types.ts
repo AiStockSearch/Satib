@@ -1,5 +1,12 @@
 import type { ImageSourcePropType } from 'react-native';
 
+import type { BlocksStatusMap } from '@/components/Organisms/ResilientBlockShell';
+
+import type { HomeBlockKind } from './homeBlocksConfig';
+
+/** Per-block loading/error/empty flags for Home section list (no import from `Home.screen`). */
+export type HomeBlocksStatusMap = BlocksStatusMap<HomeBlockKind>;
+
 export type HomeSectionItem = {
   id: string;
   /** Уникальный ключ строки списка при дублях `id` (пагинация, статические моки). Навигация использует `id`. */

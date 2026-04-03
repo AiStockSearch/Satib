@@ -84,7 +84,7 @@ export const ChatsScreen = memo(function ChatsScreen() {
       return;
     }
     const parent = navigation.getParent<NativeStackNavigationProp<AppStackParamList>>();
-    parent?.navigate(APP_ROUTER.Home, { screen: APP_ROUTER.Home });
+    parent?.navigate(APP_ROUTER.Home, { screen: APP_ROUTER.HomeFeed });
   }, [navigation]);
 
   const onPressChat = useCallback(

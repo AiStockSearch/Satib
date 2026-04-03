@@ -13,14 +13,14 @@ import type { HomeCategory, HomeSectionItem, HomeViewModel } from '@/screens/Hom
 import { createResilientShellRenderer } from '@/screens/_shared/createResilientShellRenderer';
 
 import type { BlocksSectionListRenderers } from '@/components/Organisms/BlocksSectionList';
-import type { HomeViewProps } from '../../Home.screen';
-import { HOME_HEADER_CHROME_FG } from '../../Home.screen';
+import { HOME_HEADER_CHROME_FG } from '@/screens/Home/constants/homeChrome';
+import type { HomeBlocksStatusMap } from '@/screens/Home/Home.types';
 
 import type { HomeBlockKind } from '@/screens/Home/homeBlocksConfig';
 
 export type CreateHomeBlocksRenderersParams = {
   vm: HomeViewModel;
-  status: HomeViewProps['status'];
+  status: HomeBlocksStatusMap;
   onPressCategory: (category: HomeCategory) => void;
   onPressItem: (item: HomeSectionItem) => void;
 };

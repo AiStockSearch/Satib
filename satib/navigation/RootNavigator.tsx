@@ -23,7 +23,7 @@ import { rootNavigationRef } from './navigationRef';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { trackCtaPress, trackTabLongPress, trackTabPress } from '@/utils/bottomTabsAnalytics';
 import { uiEventBus } from '@/core/events';
-import { HOME_HEADER_CHROME_BG } from '../screens/Home/Home.screen';
+import { HOME_HEADER_CHROME_BG } from '../screens/Home/constants/homeChrome';
 
 const RootStack = createStackNavigator<RootStackParamList>();
 
