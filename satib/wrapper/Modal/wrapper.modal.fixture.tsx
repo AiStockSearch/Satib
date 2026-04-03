@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { Typography } from '@/components/Typography';
 
@@ -20,19 +20,24 @@ export default {
     </ModalWrapper>
   ),
   CenteredLongScrollable: () => (
-    <ModalWrapper visible withCenter useScrollView onClose={() => {}}>
+    <ModalWrapper visible withCenter  useScrollView onClose={() => {}}>
       <View style={styles.longContent}>
-        {Array.from({ length: 20 }).map((_, index) => (
+        <ScrollView contentContainerStyle={styles.longContentContainer}>
+        {Array.from({ length: 200 }).map((_, index) => (
           <Typography key={`centered-line-${index}`} weight='regular'>
             {`Длинный centered контент — строка ${index + 1}`}
           </Typography>
         ))}
+        </ScrollView>
       </View>
     </ModalWrapper>
   ),
 };
 
 const styles = StyleSheet.create({
+  longContentContainer: {
+    gap: 8,
+  },
   compactCard: {
     width: '100%',
     gap: 12,
