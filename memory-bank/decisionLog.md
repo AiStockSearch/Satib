@@ -4,6 +4,12 @@
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
+### Microtasks (2026-04-06) — `details-reviews-product-polish-2026-04-06`
+
+- **tasks.md:** эпик в Active Tasks — **12** атомарных шагов **DR-M1…DR-M12** (фазы 1–5, scope/depends/DoD); RFC **D1–D7** сохранены как сводная таблица.
+- **RFC / hub / activeContext:** ссылка на DR-M#; маппинг D↔DR в тексте RFC.
+- **Backlog [discovered-by: microtasks]:** Cosmos + `I18nProvider` при варианте B (DR-M1); пункт «Reviews hub» → track **DR-M8**.
+
 ### Sync RFC (2026-04-06) — `details-reviews-product-polish-2026-04-06`
 
 - **RFC:** `memory-bank/rfc/rfc-details-reviews-product-polish-2026-04-06.md` — **Last synced**, **Status: approved**, шапка **Document links**, § **User Flows**, § **Coverage Checklist**, таблица Execution Plan + колонка **Status**.

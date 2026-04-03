@@ -2,7 +2,7 @@
 
 **Task ID:** `details-reviews-product-polish-2026-04-06`  
 **Date created:** 2026-04-06  
-**Last synced:** 2026-04-06 (`/sync_rfc`)  
+**Last synced:** 2026-04-06 (`/sync_rfc`, `/microtasks`)  
 **Status:** approved  
 **Complexity:** Level 2  
 
@@ -15,7 +15,7 @@
 - **Backend / contracts:** OpenAPI ads details (`similarItems`); при fallback — handoff / `categoryId` / `GET …/similar`; `GET /reviews/by-buyer` — **вне scope** (отдельный backlog)
 - **Feature hub:** `memory-bank/features/details-reviews-product-polish-2026-04-06/README.md`
 - **Product brief:** —
-- **Impact map:** § Scope & Impact; детальный intake — `memory-bank/tasks.md` § Backlog (тот же `task_id`); микротаски — § Active Tasks
+- **Impact map:** § Scope & Impact; детальный intake — `memory-bank/tasks.md` § Backlog (тот же `task_id`); исполнение — § Active Tasks (**DR-M1…DR-M12**)
 - **Test matrix:** § Edge Cases & Acceptance; `Details.*.test`, `Reviews.*.test`, integration fixtures
 - **Runbook:** —
 - **Engineering changelog:** `memory-bank/decisionLog.md`, `memory-bank/progress.md`
@@ -157,6 +157,8 @@
 | **D6** | data / backend | Похожие: проверить прод/стейдж ответ `getAdDetails`; при пустом — handoff или DTO `categoryId` / новый endpoint; клиентский query при согласовании. | Документ контракта + реализация | [ ] |
 | **D7** | docs | Обновить `memory-bank/progress.md` / `activeContext` после merge крупной части; при закрытии — `/archive` снапшот. | Согласовано с фактом кода | [ ] |
 
+**Атомарный чеклист:** **DR-M1…DR-M12** (фазы, scope, depends, DoD) — `memory-bank/tasks.md` § **Active Tasks** → этот `task_id` (`/microtasks` 2026-04-06). Маппинг: D1→DR-M1; D2–D4→DR-M2–M7; D5→DR-M8–M9; D6→DR-M10–M11; D7→DR-M12.
+
 Порядок рекомендуемый: **D1 → D2+D3+D4** (Details i18n) параллельно планированию **D6** с бэком; **D5** можно начинать после D1 или параллельно D2 при разных ветках; **D7** в конце.
 
 ---
@@ -190,7 +192,7 @@
 - [x] Document links (шапка) заполнены
 - [x] ADR с вариантами i18n — `adr-20260406-listing-details-i18n-boundary-options.md`
 - [ ] Финальный выбор A/B — **D1** → обновить ADR статусом **Accepted**
-- [x] Микротаски D1–D7 вынесены в `memory-bank/tasks.md` § Active Tasks
+- [x] Микротаски вынесены в `memory-bank/tasks.md` § Active Tasks (**DR-M1…DR-M12**, маппинг к D1–D7)
 
 ---
 

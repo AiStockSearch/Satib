@@ -1,3 +1,8 @@
+## /microtasks — `details-reviews-product-polish-2026-04-06` (2026-04-06)
+
+- **tasks.md:** **DR-M1…DR-M12** в Active Tasks (5 фаз); Backlog — Cosmos/I18n при варианте B; Reviews hub duplicate → **DR-M8**.
+- **RFC** — блок ссылок на атомарный чеклист и маппинг D↔DR.
+
 ## /sync_rfc — `details-reviews-product-polish-2026-04-06` (2026-04-06)
 
 - **RFC** обновлён: approved, Document links, User Flows, Coverage Checklist, Execution Plan + Status.
