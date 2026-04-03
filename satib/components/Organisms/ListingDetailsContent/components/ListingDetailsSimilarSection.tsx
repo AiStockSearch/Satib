@@ -51,12 +51,14 @@ const SimilarCard = memo(function SimilarCard({
 
 type Props = {
   similarTitle: string;
+  emptyMessage: string;
   similarItems: SimilarListingModel[];
   onPressSimilarItem: (id: string) => void;
 };
 
 export const ListingDetailsSimilarSection = memo(function ListingDetailsSimilarSection({
   similarTitle,
+  emptyMessage,
   similarItems,
   onPressSimilarItem,
 }: Props) {
@@ -127,18 +129,20 @@ export const ListingDetailsSimilarSection = memo(function ListingDetailsSimilarS
     similarTitle: styles.similarTitle,
     similarLocation: styles.similarLocation,
   };
-  if (safeSimilarItems.length === 0) {
-    return null;
-  }
-
   return (
     <View style={shared.section}>
       <Typography variant='title' weight='bold'>{similarTitle}</Typography>
+      {safeSimilarItems.length === 0 ? (
+        <View style={styles.emptyState}>
+          <Typography style={styles.emptyStateText}>{emptyMessage}</Typography>
+        </View>
+      ) : (
         <View style={styles.similarGrid}>
           {safeSimilarItems.map((item) => (
             <SimilarCard key={item.id} item={item} onPress={onPressSimilarItem} sx={cardSx} />
           ))}
         </View>
+      )}
     </View>
   );
 });

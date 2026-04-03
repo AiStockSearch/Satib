@@ -38,6 +38,37 @@ export type ListingMetaModel = {
   views: number;
 };
 
+/**
+ * UI chrome для секций объявления (источник строк — Details.connected + Lingui, ADR A).
+ * Организмы не вызывают useLingui для этих подписей.
+ */
+export type ListingDetailsUiCopy = {
+  mainCallLabel: string;
+  mainChatLabel: string;
+  locationSectionTitle: string;
+  locationAddressPlaceholder: string;
+  locationHintNoAddressButCoords: string;
+  locationHintDefault: string;
+  locationOpenMap: string;
+  locationMapUnavailable: string;
+  descriptionSectionTitle: string;
+  descriptionEmpty: string;
+  descriptionExpand: string;
+  descriptionCollapse: string;
+  characteristicsSectionTitle: string;
+  characteristicsShowAll: string;
+  characteristicsCollapse: string;
+  sellerSectionTitle: string;
+  sellerRatingMissing: string;
+  sellerReviewsDefault: string;
+  sellerLastSeenMissing: string;
+  sellerReplyMissing: string;
+  heroNoMedia: string;
+  askInputPlaceholder: string;
+  askReportLabel: string;
+  similarEmptyMessage: string;
+};
+
 /** Опции отправки вопроса продавцу (экран Details). */
 export type AskSellerSubmitOptions = {
   /** После успешной отправки сразу открыть чат (готовые фразы с чипов). */
@@ -45,10 +76,14 @@ export type AskSellerSubmitOptions = {
 };
 
 export type ListingDetailsContentProps = {
+  listingDetailsUiCopy: ListingDetailsUiCopy;
   statusTags: string[];
   title: string;
   priceText: string;
-  locationTitle: string;
+  /** Текст адреса с бэка; пустая строка → блок покажет плейсхолдер. */
+  locationAddressLine: string;
+  /** Есть валидные координаты для открытия карты. */
+  hasListingCoordinates: boolean;
   onPressCall: () => void;
   onPressChat: () => void;
   onPressOpenMap: () => void;
@@ -64,7 +99,8 @@ export type ListingDetailsContentProps = {
   questionTitle: string;
   quickQuestions: string[];
   onSubmitQuestion: (message: string, options?: AskSellerSubmitOptions) => void | Promise<void>;
-  listingMeta: ListingMetaModel;
+  /** Готовая строка «№ … • дата • просмотры» из connected (Lingui + locale). */
+  listingMetaLine: string;
   onPressReport: () => void;
   similarTitle: string;
   similarItems: SimilarListingModel[];

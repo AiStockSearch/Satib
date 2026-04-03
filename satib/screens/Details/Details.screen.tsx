@@ -15,6 +15,8 @@ export const DetailsView = memo(function DetailsView({
   isFavorite,
   vm,
   listingChrome,
+  listingDetailsUiCopy,
+  listingMetaLine,
   detailsOverlayMode,
   detailsOverlayCopy,
   onDetailsOverlayRetry,
@@ -78,6 +80,7 @@ export const DetailsView = memo(function DetailsView({
       <View style={screenStyles.body}>
         <ScreenOverlayState mode={detailsOverlayMode} copy={detailsOverlayCopy} onRetry={onDetailsOverlayRetry}>
           <ListingDetailsContent
+        listingDetailsUiCopy={listingDetailsUiCopy}
         statusTags={vm.statusTags}
         title={vm.title}
         priceText={vm.priceText}
@@ -98,7 +101,7 @@ export const DetailsView = memo(function DetailsView({
         questionTitle={listingChrome.questionTitle}
         quickQuestions={vm.quickQuestions}
         onSubmitQuestion={onSubmitQuestion}
-        listingMeta={vm.listingMeta}
+        listingMetaLine={listingMetaLine}
         onPressReport={onPressReport}
         similarTitle={listingChrome.similarTitle}
         similarItems={vm.similarItems}

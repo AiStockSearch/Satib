@@ -14,6 +14,11 @@ import { parseRatingStars } from '../utils/parseRatingStars';
 import { SvgXml } from 'react-native-svg';
 
 type Props = {
+  sectionTitle: string;
+  ratingMissing: string;
+  reviewsDefault: string;
+  lastSeenMissing: string;
+  replyMissing: string;
   seller: ListingSellerModel;
   onPressSeller: () => void;
   onPressReviews: () => void;
@@ -43,6 +48,11 @@ const svg = [
 ] as const satisfies ReadonlyArray<{ key: 'lastSeenText' | 'replySpeedText'; svg: string }>;
 
 export const ListingDetailsSellerSection = memo(function ListingDetailsSellerSection({
+  sectionTitle,
+  ratingMissing,
+  reviewsDefault,
+  lastSeenMissing,
+  replyMissing,
   seller,
   onPressSeller,
   onPressReviews,
@@ -96,11 +106,16 @@ export const ListingDetailsSellerSection = memo(function ListingDetailsSellerSec
   const strokeColor = theme.colors.listingDetailsDecorativeIconStroke;
   const filledStars = parseRatingStars(seller.ratingText);
   const hasRating = seller.ratingText.trim().length > 0 && filledStars > 0;
-  const ratingLabel = hasRating ? seller.ratingText : 'Рейтинг отсутствует';
+  const ratingLabel = hasRating ? seller.ratingText : ratingMissing;
+  const reviewsLinkLabel = seller.reviewsText.trim().length > 0 ? seller.reviewsText : reviewsDefault;
+  const metaLastSeen = seller.lastSeenText.trim().length > 0 ? seller.lastSeenText : lastSeenMissing;
+  const metaReply = seller.replySpeedText.trim().length > 0 ? seller.replySpeedText : replyMissing;
 
   return (
     <View style={[shared.section, styles.container]}>
-      <Typography weight='bold' numberOfLines={1} ellipsizeMode='tail' style={styles.sellerTitle}>Продавец</Typography>
+      <Typography weight='bold' numberOfLines={1} ellipsizeMode='tail' style={styles.sellerTitle}>
+        {sectionTitle}
+      </Typography>
 
       <View style={[styles.headerRow,{alignItems:'flex-start'}]}>
         <Pressable onPress={onPressSeller} accessibilityRole='button'>
@@ -144,16 +159,18 @@ export const ListingDetailsSellerSection = memo(function ListingDetailsSellerSec
             </View>
           </View>
             <Pressable onPress={onPressReviews} accessibilityRole='link'>
-              <Typography weight='medium' style={styles.reviewsLink}>{seller.reviewsText}</Typography>
+              <Typography weight='medium' style={styles.reviewsLink}>{reviewsLinkLabel}</Typography>
             </Pressable>
         </View>
       </View>
-      {svg.map((item:{key:'lastSeenText' | 'replySpeedText',svg:string},index:number)=>(
-        <View key={index} style={styles.metaRow}>
-          <SvgXml xml={item.svg.replace(new RegExp(LDS_SVG_STROKE_TOKEN, 'g'), strokeColor)} />
-          <Typography weight='light' style={styles.spaceTop2}>{seller[item.key]}</Typography>
-        </View>
-      ))}
+      <View style={styles.metaRow}>
+        <SvgXml xml={svg[0].svg.replace(new RegExp(LDS_SVG_STROKE_TOKEN, 'g'), strokeColor)} />
+        <Typography weight='light' style={styles.spaceTop2}>{metaLastSeen}</Typography>
+      </View>
+      <View style={styles.metaRow}>
+        <SvgXml xml={svg[1].svg.replace(new RegExp(LDS_SVG_STROKE_TOKEN, 'g'), strokeColor)} />
+        <Typography weight='light' style={styles.spaceTop2}>{metaReply}</Typography>
+      </View>
     </View>
   );
 });

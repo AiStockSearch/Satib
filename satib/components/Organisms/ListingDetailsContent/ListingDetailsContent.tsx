@@ -18,10 +18,12 @@ import {
 } from './components';
 
 export const ListingDetailsContent = memo(function ListingDetailsContent({
+  listingDetailsUiCopy: u,
   statusTags,
   title,
   priceText,
-  locationTitle,
+  locationAddressLine,
+  hasListingCoordinates,
   onPressCall,
   onPressChat,
   onPressOpenMap,
@@ -37,7 +39,7 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
   questionTitle,
   quickQuestions,
   onSubmitQuestion,
-  listingMeta,
+  listingMetaLine,
   onPressReport,
   similarTitle,
   similarItems,
@@ -86,6 +88,7 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
         if (section.key === 'hero') {
           return (
             <ListingDetailsHeroSection
+              noMediaLabel={u.heroNoMedia}
               images={images}
               activeImageIndex={activeImageIndex}
               onActiveImageChange={onActiveImageChange}
@@ -95,6 +98,8 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
         if (section.key === 'main') {
           return (
             <ListingDetailsMainSection
+              callLabel={u.mainCallLabel}
+              chatLabel={u.mainChatLabel}
               statusTags={statusTags}
               title={title}
               priceText={priceText}
@@ -106,7 +111,14 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
         if (section.key === 'location') {
           return (
             <ListingDetailsLocationSection
-              locationTitle={locationTitle}
+              sectionTitle={u.locationSectionTitle}
+              addressPlaceholder={u.locationAddressPlaceholder}
+              hintNoAddressButCoords={u.locationHintNoAddressButCoords}
+              hintDefault={u.locationHintDefault}
+              openMapLabel={u.locationOpenMap}
+              mapUnavailableLabel={u.locationMapUnavailable}
+              addressLine={locationAddressLine}
+              hasCoordinates={hasListingCoordinates}
               onPressOpenMap={onPressOpenMap}
             />
           );
@@ -114,6 +126,10 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
         if (section.key === 'description') {
           return (
             <ListingDetailsDescriptionSection
+              sectionTitle={u.descriptionSectionTitle}
+              emptyDescription={u.descriptionEmpty}
+              expandLabel={u.descriptionExpand}
+              collapseLabel={u.descriptionCollapse}
               description={description}
               isDescriptionExpanded={isDescriptionExpanded}
               onToggleDescription={onToggleDescription}
@@ -123,6 +139,9 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
         if (section.key === 'characteristics') {
           return (
             <ListingDetailsCharacteristicsSection
+              sectionTitle={u.characteristicsSectionTitle}
+              showAllLabel={u.characteristicsShowAll}
+              collapseLabel={u.characteristicsCollapse}
               characteristics={characteristics}
               isExpanded={isAllCharacteristicsExpanded}
               onPressAllCharacteristics={onPressAllCharacteristics}
@@ -132,6 +151,11 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
         if (section.key === 'seller') {
           return (
             <ListingDetailsSellerSection
+              sectionTitle={u.sellerSectionTitle}
+              ratingMissing={u.sellerRatingMissing}
+              reviewsDefault={u.sellerReviewsDefault}
+              lastSeenMissing={u.sellerLastSeenMissing}
+              replyMissing={u.sellerReplyMissing}
               seller={seller}
               onPressSeller={onPressSeller}
               onPressReviews={onPressSellerReviews}
@@ -142,9 +166,11 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
           return (
             <ListingDetailsAskSection
               questionTitle={questionTitle}
+              inputPlaceholder={u.askInputPlaceholder}
+              reportLabel={u.askReportLabel}
               quickQuestions={quickQuestions}
               onSubmitQuestion={onSubmitQuestion}
-              listingMeta={listingMeta}
+              listingMetaLine={listingMetaLine}
               onPressReport={onPressReport}
             />
           );
@@ -152,6 +178,7 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
         return (
           <ListingDetailsSimilarSection
             similarTitle={similarTitle}
+            emptyMessage={u.similarEmptyMessage}
             similarItems={similarItems}
             onPressSimilarItem={onPressSimilarItem}
           />

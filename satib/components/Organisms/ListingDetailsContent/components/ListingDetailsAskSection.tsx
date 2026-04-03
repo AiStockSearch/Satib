@@ -7,23 +7,26 @@ import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 
-import type { AskSellerSubmitOptions, ListingMetaModel } from '../ListingDetailsContent.types';
-import { formatListingMeta } from '../utils';
+import type { AskSellerSubmitOptions } from '../ListingDetailsContent.types';
 import { useListingDetailsSharedStyles } from './useListingDetailsSharedStyles';
 
 type Props = {
   questionTitle: string;
+  inputPlaceholder: string;
+  reportLabel: string;
   quickQuestions: string[];
   onSubmitQuestion: (message: string, options?: AskSellerSubmitOptions) => void | Promise<void>;
-  listingMeta: ListingMetaModel;
+  listingMetaLine: string;
   onPressReport: () => void;
 };
 
 export const ListingDetailsAskSection = memo(function ListingDetailsAskSection({
   questionTitle,
+  inputPlaceholder,
+  reportLabel,
   quickQuestions,
   onSubmitQuestion,
-  listingMeta,
+  listingMetaLine,
   onPressReport,
 }: Props) {
   const safeQuickQuestions = quickQuestions ?? [];
@@ -93,6 +96,12 @@ export const ListingDetailsAskSection = memo(function ListingDetailsAskSection({
       const payload = text.trim();
       if (!payload) return;
       setQuestionInputValue(payload);
+      try {
+        await Promise.resolve(onSubmitQuestion(payload));
+        setQuestionInputValue('');
+      } catch {
+        // Ошибку показывает connected (Alert); текст остаётся в поле.
+      }
     },
     [onSubmitQuestion]
   );
@@ -105,7 +114,7 @@ export const ListingDetailsAskSection = memo(function ListingDetailsAskSection({
           style={styles.askInput}
           value={questionInputValue}
           onChangeText={setQuestionInputValue}
-          placeholder='Здравствуйте!'
+          placeholder={inputPlaceholder}
           placeholderTextColor={theme.colors.listingDetailsPlaceholder}
         />
         <Pressable onPress={handleSubmitQuestion} style={[styles.sendButton, !hasMessage ? styles.sendButtonDisabled : undefined]}>
@@ -128,11 +137,11 @@ export const ListingDetailsAskSection = memo(function ListingDetailsAskSection({
           </Pressable>
         ))}
       </View>
-      <Typography variant='caption' style={styles.listingMeta}>{formatListingMeta(listingMeta)}</Typography>
+      <Typography variant='caption' style={styles.listingMeta}>{listingMetaLine}</Typography>
       <Pressable style={styles.reportButton} onPress={onPressReport}>
         <View style={styles.reportContent}>
           <SymbolView name={'exclamationmark.shield' as any} size={18} tintColor={theme.colors.listingDetailsReportIcon} />
-          <Typography variant='body' weight='medium' style={styles.reportLabel}>Пожаловаться</Typography>
+          <Typography variant='body' weight='medium' style={styles.reportLabel}>{reportLabel}</Typography>
         </View>
       </Pressable>
     </View>

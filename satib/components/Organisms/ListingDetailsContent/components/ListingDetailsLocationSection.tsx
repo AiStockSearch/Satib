@@ -9,12 +9,28 @@ import { s, vs } from '@/utils/scale';
 import { useListingDetailsSharedStyles } from './useListingDetailsSharedStyles';
 
 type Props = {
-  locationTitle: string;
+  sectionTitle: string;
+  addressPlaceholder: string;
+  hintNoAddressButCoords: string;
+  hintDefault: string;
+  openMapLabel: string;
+  mapUnavailableLabel: string;
+  /** Строка адреса (уже с плейсхолдером, если с бэка пусто). */
+  addressLine: string;
+  /** Есть координаты для карты (даже без текста адреса). */
+  hasCoordinates: boolean;
   onPressOpenMap: () => void;
 };
 
 export const ListingDetailsLocationSection = memo(function ListingDetailsLocationSection({
-  locationTitle,
+  sectionTitle,
+  addressPlaceholder,
+  hintNoAddressButCoords,
+  hintDefault,
+  openMapLabel,
+  mapUnavailableLabel,
+  addressLine,
+  hasCoordinates,
   onPressOpenMap,
 }: Props) {
   const theme = useTheme<AppRestyleTheme>();
@@ -25,19 +41,43 @@ export const ListingDetailsLocationSection = memo(function ListingDetailsLocatio
         locationTitle: { fontSize: s(16), lineHeight: vs(16), color: theme.colors.listingDetailsTextPrimary },
         locationBody: {
           fontSize: s(14),
-          lineHeight: vs(14),
+          lineHeight: vs(20),
           color: theme.colors.listingDetailsTextPrimary,
+        },
+        hint: {
+          fontSize: s(13),
+          lineHeight: vs(18),
+          color: theme.colors.listingDetailsTextSecondary,
+        },
+        linkDisabled: {
+          opacity: 0.45,
         },
       }),
     [theme]
   );
 
+  const addressEmpty = addressLine.trim().length === 0;
+
   return (
-    <View style={[shared.section, { gap: vs(6) }]}>
-      <Typography weight='bold' style={styles.locationTitle}>Расположение</Typography>
-      <Typography weight='light' style={styles.locationBody}>{locationTitle}</Typography>
-      <Pressable onPress={onPressOpenMap}>
-        <Typography style={shared.linkText}>Показать на карте</Typography>
+    <View style={[shared.section, { gap: vs(8) }]}>
+      <Typography weight='bold' style={styles.locationTitle}>{sectionTitle}</Typography>
+      <Typography weight='light' style={styles.locationBody}>
+        {addressEmpty ? addressPlaceholder : addressLine}
+      </Typography>
+      {addressEmpty && hasCoordinates ? (
+        <Typography weight='light' style={styles.hint}>{hintNoAddressButCoords}</Typography>
+      ) : (
+        <Typography weight='light' style={styles.hint}>{hintDefault}</Typography>
+      )}
+      <Pressable
+        onPress={onPressOpenMap}
+        accessibilityRole='link'
+        disabled={!hasCoordinates}
+        accessibilityState={{ disabled: !hasCoordinates }}
+      >
+        <Typography style={[shared.linkText, !hasCoordinates ? styles.linkDisabled : undefined]}>
+          {hasCoordinates ? openMapLabel : mapUnavailableLabel}
+        </Typography>
       </Pressable>
     </View>
   );

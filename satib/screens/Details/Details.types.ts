@@ -1,6 +1,7 @@
 import type {
   AskSellerSubmitOptions,
   ListingCharacteristicModel,
+  ListingDetailsUiCopy,
   ListingImageModel,
   ListingMetaModel,
   ListingSellerModel,
@@ -41,6 +42,8 @@ export type DetailsViewProps = {
   isFavorite: boolean;
   vm: DetailsViewModel;
   listingChrome: DetailsListingChromeCopy;
+  listingDetailsUiCopy: ListingDetailsUiCopy;
+  listingMetaLine: string;
   detailsOverlayMode: ScreenOverlayMode;
   detailsOverlayCopy: ScreenOverlayCopy;
   onDetailsOverlayRetry: () => void;

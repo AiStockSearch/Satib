@@ -1,3 +1,12 @@
+## /build — `details-reviews-product-polish-2026-04-06` — DR-M5 (2026-04-06)
+
+- **`ListingDetailsUiCopy`** + пропы секций без user-facing RU в `ListingDetailsContent/components/*`; **`listingMetaLine`** из **`formatListingMetaLine(meta, i18n)`** в connected.
+- Удалён **`ListingDetailsContent/utils/formatListingMeta.ts`** (экспорт из `utils/index.ts`); логика мета-строки в **`satib/screens/Details/utils/formatListingMetaLine.ts`** + Jest.
+- **`Details.connected`:** `useMemo` для полного ui-copy; **`DetailsView`** пробрасывает **`listingDetailsUiCopy`** и **`listingMetaLine`**.
+- **Локали:** `lingui extract` / правки **`en.po`** для новых msgid / `compile`.
+- **Тесты:** `pnpm test -- 'Details\.screen|formatListingMetaLine'` — green.
+- **Дальше:** DR-M6 (жалоба: причины по id → labels; при необходимости донастройка meta), DR-M7 (полный extract-прогон по эпику).
+
 ## /build — `details-reviews-product-polish-2026-04-06` — DR-M4 (2026-04-06)
 
 - **`DetailsListingChromeCopy`** в `Details.types.ts`; проп **`listingChrome`** в `DetailsView`; экран без RU-литералов для chrome (share/favorite a11y, заголовки «Спросите…» / «Похожие…»).

@@ -1,6 +1,37 @@
 import React, { useState } from 'react';
 
 import { ListingDetailsContent } from './ListingDetailsContent';
+import type { ListingDetailsUiCopy } from './ListingDetailsContent.types';
+
+const fixtureListingDetailsUiCopy: ListingDetailsUiCopy = {
+  mainCallLabel: 'Позвонить',
+  mainChatLabel: 'Написать',
+  locationSectionTitle: 'Расположение',
+  locationAddressPlaceholder: 'Адрес не указан',
+  locationHintNoAddressButCoords:
+    'Точка на карте соответствует объявлению. Откройте карту ниже, чтобы посмотреть расположение.',
+  locationHintDefault:
+    'На карте отмечено место объявления. Нажмите «Показать на карте», чтобы приблизить и посмотреть точку.',
+  locationOpenMap: 'Показать на карте',
+  locationMapUnavailable: 'Карта недоступна',
+  descriptionSectionTitle: 'Описание',
+  descriptionEmpty: 'Описание не указано.',
+  descriptionExpand: 'Читать полностью',
+  descriptionCollapse: 'Свернуть',
+  characteristicsSectionTitle: 'Характеристики',
+  characteristicsShowAll: 'Все характеристики',
+  characteristicsCollapse: 'Свернуть характеристики',
+  sellerSectionTitle: 'Продавец',
+  sellerRatingMissing: 'Рейтинг отсутствует',
+  sellerReviewsDefault: 'Отзывы о продавце',
+  sellerLastSeenMissing: 'Активность не указана',
+  sellerReplyMissing: 'Скорость ответа не указана',
+  heroNoMedia: 'Медиафайлы отсутствуют',
+  askInputPlaceholder: 'Здравствуйте!',
+  askReportLabel: 'Пожаловаться',
+  similarEmptyMessage:
+    'Похожих объявлений пока нет — блок заполняется, когда бэкенд отдаёт список в ответе карточки.',
+};
 
 export default {
   Default: () => {
@@ -10,10 +41,12 @@ export default {
 
     return (
       <ListingDetailsContent
+        listingDetailsUiCopy={fixtureListingDetailsUiCopy}
         statusTags={['Срочно', 'Торг']}
         title='iPhone 15 Pro Max 256GB'
         priceText='12 500 000 сум'
-        locationTitle='Ташкент, Юнусабад'
+        locationAddressLine='Ташкент, Юнусабад'
+        hasListingCoordinates
         onPressCall={() => undefined}
         onPressChat={() => undefined}
         onPressOpenMap={() => undefined}
@@ -42,7 +75,7 @@ export default {
         questionTitle='Задать вопрос'
         quickQuestions={['Актуально?', 'Можно скидку?', 'Где посмотреть?']}
         onSubmitQuestion={() => undefined}
-        listingMeta={{ listingNumber: '№ 123456', publishedAt: 'Сегодня', views: 321 }}
+        listingMetaLine='№ 123456 • Сегодня • 321 просмотра'
         onPressReport={() => undefined}
         similarTitle='Похожие объявления'
         similarItems={[

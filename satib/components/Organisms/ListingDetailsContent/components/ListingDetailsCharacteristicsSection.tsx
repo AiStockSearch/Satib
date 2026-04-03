@@ -10,12 +10,18 @@ import type { ListingCharacteristicModel } from '../ListingDetailsContent.types'
 import { useListingDetailsSharedStyles } from './useListingDetailsSharedStyles';
 
 type Props = {
+  sectionTitle: string;
+  showAllLabel: string;
+  collapseLabel: string;
   characteristics: ListingCharacteristicModel[];
   isExpanded: boolean;
   onPressAllCharacteristics: () => void;
 };
 
 export const ListingDetailsCharacteristicsSection = memo(function ListingDetailsCharacteristicsSection({
+  sectionTitle,
+  showAllLabel,
+  collapseLabel,
   characteristics,
   isExpanded,
   onPressAllCharacteristics,
@@ -53,7 +59,7 @@ export const ListingDetailsCharacteristicsSection = memo(function ListingDetails
 
   return (
     <View style={shared.section}>
-      <Typography weight='bold' style={styles.characteristicsTitle}>Характеристики</Typography>
+      <Typography weight='bold' style={styles.characteristicsTitle}>{sectionTitle}</Typography>
       <View style={styles.characteristicsTable}>
         {visibleCharacteristics.map((item) => (
           <View key={item.id} style={styles.characteristicsRow}>
@@ -65,7 +71,7 @@ export const ListingDetailsCharacteristicsSection = memo(function ListingDetails
       {hasHiddenCharacteristics || isExpanded ? (
         <Pressable onPress={onPressAllCharacteristics}>
           <Typography variant='caption' style={shared.linkText}>
-            {isExpanded ? 'Свернуть характеристики' : 'Все характеристики'}
+            {isExpanded ? collapseLabel : showAllLabel}
           </Typography>
         </Pressable>
       ) : null}

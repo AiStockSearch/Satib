@@ -46,6 +46,33 @@ const listingChrome = {
   similarTitle: 'Similar listings',
 };
 
+const listingDetailsUiCopy = {
+  mainCallLabel: 'Call',
+  mainChatLabel: 'Message',
+  locationSectionTitle: 'Location',
+  locationAddressPlaceholder: 'No address',
+  locationHintNoAddressButCoords: 'Hint coords',
+  locationHintDefault: 'Hint default',
+  locationOpenMap: 'Open map',
+  locationMapUnavailable: 'Map unavailable',
+  descriptionSectionTitle: 'Description',
+  descriptionEmpty: 'No description.',
+  descriptionExpand: 'Read more',
+  descriptionCollapse: 'Collapse',
+  characteristicsSectionTitle: 'Specs',
+  characteristicsShowAll: 'All specs',
+  characteristicsCollapse: 'Collapse specs',
+  sellerSectionTitle: 'Seller',
+  sellerRatingMissing: 'No rating',
+  sellerReviewsDefault: 'Seller reviews',
+  sellerLastSeenMissing: 'Activity unknown',
+  sellerReplyMissing: 'Reply speed unknown',
+  heroNoMedia: 'No media',
+  askInputPlaceholder: 'Hi!',
+  askReportLabel: 'Report',
+  similarEmptyMessage: 'No similar listings.',
+};
+
 const minimalVm: DetailsViewModel = {
   id: 't1',
   title: 'Test',
@@ -100,6 +127,8 @@ describe('DetailsView', () => {
         isFavorite={false}
         vm={minimalVm}
         listingChrome={listingChrome}
+        listingDetailsUiCopy={listingDetailsUiCopy}
+        listingMetaLine='No. 1 • today • 1 view'
         detailsOverlayMode='none'
         detailsOverlayCopy={overlayCopy}
         onDetailsOverlayRetry={() => undefined}

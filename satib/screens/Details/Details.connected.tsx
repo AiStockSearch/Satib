@@ -10,6 +10,7 @@ import type { AppStackParamList } from '@/navigation/types';
 
 import { DetailsView } from './Details.screen';
 import { buildDetailsOverlayMode } from './hooks/buildDetailsOverlayMode';
+import { formatListingMetaLine } from './utils/formatListingMetaLine';
 import {
   useDetailsAskSellerFlow,
   useDetailsListingHandlers,
@@ -126,6 +127,47 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
     [i18n]
   );
 
+  const listingDetailsUiCopy = useMemo(
+    () => ({
+      mainCallLabel: i18n._(t`Позвонить`),
+      mainChatLabel: i18n._(t`Написать`),
+      locationSectionTitle: i18n._(t`Расположение`),
+      locationAddressPlaceholder: i18n._(t`Адрес не указан`),
+      locationHintNoAddressButCoords: i18n._(
+        t`Точка на карте соответствует объявлению. Откройте карту ниже, чтобы посмотреть расположение.`
+      ),
+      locationHintDefault: i18n._(
+        t`На карте отмечено место объявления. Нажмите «Показать на карте», чтобы приблизить и посмотреть точку.`
+      ),
+      locationOpenMap: i18n._(t`Показать на карте`),
+      locationMapUnavailable: i18n._(t`Карта недоступна`),
+      descriptionSectionTitle: i18n._(t`Описание`),
+      descriptionEmpty: i18n._(t`Описание не указано.`),
+      descriptionExpand: i18n._(t`Читать полностью`),
+      descriptionCollapse: i18n._(t`Свернуть`),
+      characteristicsSectionTitle: i18n._(t`Характеристики`),
+      characteristicsShowAll: i18n._(t`Все характеристики`),
+      characteristicsCollapse: i18n._(t`Свернуть характеристики`),
+      sellerSectionTitle: i18n._(t`Продавец`),
+      sellerRatingMissing: i18n._(t`Рейтинг отсутствует`),
+      sellerReviewsDefault: i18n._(t`Отзывы о продавце`),
+      sellerLastSeenMissing: i18n._(t`Активность не указана`),
+      sellerReplyMissing: i18n._(t`Скорость ответа не указана`),
+      heroNoMedia: i18n._(t`Медиафайлы отсутствуют`),
+      askInputPlaceholder: i18n._(t`Здравствуйте!`),
+      askReportLabel: i18n._(t`Пожаловаться`),
+      similarEmptyMessage: i18n._(
+        t`Похожих объявлений пока нет — блок заполняется, когда бэкенд отдаёт список в ответе карточки.`
+      ),
+    }),
+    [i18n]
+  );
+
+  const listingMetaLine = useMemo(
+    () => formatListingMetaLine(vmForView.listingMeta, i18n),
+    [vmForView.listingMeta, i18n]
+  );
+
   const onDetailsOverlayRetry = useCallback(() => {
     void detailsQuery.refetch();
   }, [detailsQuery]);
@@ -144,6 +186,8 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
         isFavorite={isFavorite}
         vm={vmForView}
         listingChrome={listingChrome}
+        listingDetailsUiCopy={listingDetailsUiCopy}
+        listingMetaLine={listingMetaLine}
         detailsOverlayMode={detailsOverlayMode}
         detailsOverlayCopy={detailsOverlayCopy}
         onDetailsOverlayRetry={onDetailsOverlayRetry}

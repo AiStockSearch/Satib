@@ -9,6 +9,8 @@ import { s, vs } from '@/utils/scale';
 import { useListingDetailsSharedStyles } from './useListingDetailsSharedStyles';
 
 type Props = {
+  callLabel: string;
+  chatLabel: string;
   statusTags: string[];
   title: string;
   priceText: string;
@@ -17,6 +19,8 @@ type Props = {
 };
 
 export const ListingDetailsMainSection = memo(function ListingDetailsMainSection({
+  callLabel,
+  chatLabel,
   statusTags,
   title,
   priceText,
@@ -93,12 +97,12 @@ export const ListingDetailsMainSection = memo(function ListingDetailsMainSection
       <View style={styles.actionRow}>
         <Pressable style={[styles.actionButton, styles.callButton]} onPress={onPressCall}>
           <Typography variant='body' weight='bold' style={styles.actionButtonLabelCall}>
-            Позвонить
+            {callLabel}
           </Typography>
         </Pressable>
         <Pressable style={[styles.actionButton, styles.chatButton]} onPress={onPressChat}>
           <Typography variant='body' weight='bold' style={styles.actionButtonLabelChat}>
-            Написать
+            {chatLabel}
           </Typography>
         </Pressable>
       </View>
