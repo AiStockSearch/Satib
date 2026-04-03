@@ -1,11 +1,14 @@
 import React, { memo, useCallback, useMemo } from 'react';
 import { useNavigation } from '@react-navigation/native';
+import { useQuery } from '@tanstack/react-query';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@shopify/restyle';
 
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
+import { chatsApi } from '@/api/chats';
+import { useNotificationUnreadCountQuery } from '@/api/notification';
 import { ActionModal } from '@/components/Modal/ActionModal';
 import type { SettingsActionRowModel } from '@/components/Molecules/SettingsActionRow';
 import {
@@ -36,6 +39,14 @@ export const ProfileScreen = memo(function ProfileScreen() {
   const meQuery = useUserMeQuery({ enabled: isSignedIn });
   const { walletBalance, bonusBalance, isBalanceError, isBalancePending } = useWallet();
   const { visible: logoutModalVisible, show: showLogoutModal, hide: hideLogoutModal } = useModalVisible();
+  const notificationUnreadQuery = useNotificationUnreadCountQuery({ enabled: isSignedIn });
+  const chatsListQuery = useQuery({
+    queryKey: ['chats', 'list', { filter: 'all', search: '' }] as const,
+    queryFn: () => chatsApi.getChats({ filter: 'all', search: '' }),
+    enabled: isSignedIn,
+    staleTime: 10_000,
+    retry: 1,
+  });
 
   const screenBg = colors.settingsScreenCanvas;
   const separatorColor = colors.settingsRowSeparator;
@@ -105,14 +116,38 @@ export const ProfileScreen = memo(function ProfileScreen() {
     [labels, navigation, values]
   );
 
+  const messagesBadgeCount = useMemo(() => {
+    if (!isSignedIn) return undefined;
+    const list = chatsListQuery.data;
+    if (list == null) return undefined;
+    const n = list.filter((c) => c.isUnread).length;
+    return n > 0 ? n : undefined;
+  }, [chatsListQuery.data, isSignedIn]);
+
+  const notificationsBadgeCount = useMemo(() => {
+    if (!isSignedIn) return undefined;
+    const c = notificationUnreadQuery.data?.count;
+    if (c == null) return undefined;
+    return c > 0 ? c : undefined;
+  }, [isSignedIn, notificationUnreadQuery.data?.count]);
+
   const actionRows = useMemo<SettingsActionRowModel[]>(
     () =>
-      PROFILE_ACTION_ROW_TEMPLATES.map((row) => ({
-        ...row,
-        label: labels[row.labelKey],
-        onPress: row.navigateTo ? () => navigation.navigate(row.navigateTo as never) : undefined,
-      })),
-    [labels, navigation]
+      PROFILE_ACTION_ROW_TEMPLATES.map((row) => {
+        const base: SettingsActionRowModel = {
+          ...row,
+          label: labels[row.labelKey],
+          onPress: row.navigateTo ? () => navigation.navigate(row.navigateTo as never) : undefined,
+        };
+        if (row.id === 'messages') {
+          return { ...base, badgeCount: messagesBadgeCount };
+        }
+        if (row.id === 'notifications') {
+          return { ...base, badgeCount: notificationsBadgeCount };
+        }
+        return base;
+      }),
+    [labels, messagesBadgeCount, navigation, notificationsBadgeCount]
   );
 
   const logoutRows = useMemo<SettingsActionRowModel[]>(

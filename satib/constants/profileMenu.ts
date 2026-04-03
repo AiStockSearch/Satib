@@ -56,14 +56,12 @@ export const PROFILE_ACTION_ROW_TEMPLATES: ProfileRowTemplate[] = [
   {
     id: 'messages',
     labelKey: 'messages',
-    badgeCount: 5,
     leftIcon: { ios: 'bubble.left', android: 'chat', web: 'chat' } as any,
     navigateTo: 'Chats',
   },
   {
     id: 'notifications',
     labelKey: 'notifications',
-    badgeCount: 5,
     leftIcon: { ios: 'bell', android: 'notifications', web: 'notifications' } as any,
     navigateTo: 'Notifications',
   },

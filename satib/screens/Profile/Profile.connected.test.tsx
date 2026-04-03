@@ -1,6 +1,6 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React, { useMemo } from 'react';
-import { render } from '@testing-library/react-native';
+import { render, waitFor } from '@testing-library/react-native';
 import { QueryClientProvider } from '@tanstack/react-query';
 
 import { createAppQueryClient } from '@/api/reactQuery/queryClient';
@@ -10,6 +10,22 @@ import { WalletProvider } from '@/core/react/contexts/WalletContext';
 import { AppRestyleProvider } from '@/theme';
 
 import { ProfileScreen } from './Profile.connected';
+
+jest.mock('@/api/notification', () => ({
+  useNotificationUnreadCountQuery: () => ({ data: { count: 7 } }),
+}));
+
+const mockGetChats = jest.fn().mockResolvedValue([
+  { id: '1', chatId: '1', companionId: 'A', isSeller: false, pinnedAt: null, isArchived: false, important: false, manualUnread: false, lastReadAt: null, lastActivityAt: '2026-01-01T00:00:00.000Z', isUnread: true, lastMessageAt: null, lastMessagePreview: null, lastMessageSenderId: null, ad: null },
+  { id: '2', chatId: '2', companionId: 'B', isSeller: false, pinnedAt: null, isArchived: false, important: false, manualUnread: false, lastReadAt: null, lastActivityAt: '2026-01-01T00:00:00.000Z', isUnread: true, lastMessageAt: null, lastMessagePreview: null, lastMessageSenderId: null, ad: null },
+  { id: '3', chatId: '3', companionId: 'C', isSeller: false, pinnedAt: null, isArchived: false, important: false, manualUnread: false, lastReadAt: null, lastActivityAt: '2026-01-01T00:00:00.000Z', isUnread: false, lastMessageAt: null, lastMessagePreview: null, lastMessageSenderId: null, ad: null },
+]);
+
+jest.mock('@/api/chats', () => ({
+  chatsApi: {
+    getChats: (...args: unknown[]) => mockGetChats(...args),
+  },
+}));
 
 jest.mock('@/api/users', () => {
   const profileDisplay = jest.requireActual('@/api/users/profileDisplay') as typeof import('@/api/users/profileDisplay');
@@ -107,7 +123,7 @@ describe('Profile.connected', () => {
     capturedProps = undefined;
   });
 
-  it('passes localized profile texts', () => {
+  it('passes localized profile texts', async () => {
     renderProfile();
 
     expect(capturedProps.name).toBe('Виктор Андреев');
@@ -116,6 +132,13 @@ describe('Profile.connected', () => {
     expect(capturedProps.financeRows).toHaveLength(3);
     expect(capturedProps.actionRows).toHaveLength(8);
     expect(capturedProps.logoutRows).toHaveLength(1);
+
+    await waitFor(() => {
+      const messages = capturedProps.actionRows.find((x: { id: string }) => x.id === 'messages');
+      const notifications = capturedProps.actionRows.find((x: { id: string }) => x.id === 'notifications');
+      expect(messages?.badgeCount).toBe(2);
+      expect(notifications?.badgeCount).toBe(7);
+    });
   });
 
   it('navigates to Advertisement from row action', () => {
