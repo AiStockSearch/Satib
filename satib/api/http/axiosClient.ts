@@ -1,7 +1,7 @@
 import axios, { type AxiosInstance } from 'axios';
 import { buildServerApiUrl, getSatibServerBaseUrl } from '@/api/config';
 import { installHttpTracing } from '@/api/http/tracing';
-import { tokenManager } from '@/core/auth/TokenManager';
+import { tokenManager } from '@/core';
 import {
   installAuthRequestInterceptor,
   installAuthResponseInterceptor,

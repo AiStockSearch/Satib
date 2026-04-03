@@ -3,7 +3,7 @@ import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import { useWindowDimensions } from 'react-native';
 
 import type { HomeCategory } from '@/screens/Home/Home.types';
-import { uiLogInfo } from '@/core/logger/uiLog';
+import { uiLogInfo } from '@/core/logger';
 
 import { chunk, SUBCATEGORIES_ITEMS_PER_PAGE } from './HomeSubcategoriesHorizontalGridCarousel.utils';
 import { HomeSubcategoriesHorizontalGridCarouselView } from './HomeSubcategoriesHorizontalGridCarousel.view';

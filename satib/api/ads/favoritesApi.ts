@@ -1,7 +1,6 @@
 import { createAuthenticatedAxiosClient } from '@/api/http/axiosClient';
 import { getCheckFavoritePath, getFavoritePath } from '@/api/ads/adsEndpoints';
-import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
-import { redactFields } from '@/core/logger/Logger';
+import { ConsoleLogger, redactFields } from '@/core/logger';
 
 export type CheckFavoriteResponseDto = { isFavorite: boolean };
 export type AddFavoriteResponseDto = { added: boolean; favoriteId?: string; alreadyInFavorites?: boolean };

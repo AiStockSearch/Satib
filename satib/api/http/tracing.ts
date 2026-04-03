@@ -1,5 +1,5 @@
 import axios, { type AxiosInstance, type InternalAxiosRequestConfig } from 'axios';
-import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
+import { ConsoleLogger } from '@/core/logger';
 
 export type TraceableRequestConfig = InternalAxiosRequestConfig & {
   _didRetry?: boolean;

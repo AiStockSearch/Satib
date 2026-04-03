@@ -2,7 +2,7 @@ import React from 'react';
 import { render } from '@testing-library/react-native';
 
 import { useBottomTabsVisibility } from './useBottomTabsVisibility';
-import { uiEventBus } from '@/core/events/uiEventBus';
+import { uiEventBus } from '@/core/events';
 
 function Probe() {
   const { hideBottomTabs, showBottomTabs } = useBottomTabsVisibility();

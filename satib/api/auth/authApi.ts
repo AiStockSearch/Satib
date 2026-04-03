@@ -9,8 +9,7 @@ import {
   authStartSmsLoginPath,
 } from '@/api/auth/authEndpoints';
 import { createPublicAxiosClient } from '@/api/http/axiosClient';
-import { redactFields } from '@/core/logger/Logger';
-import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
+import { ConsoleLogger, redactFields } from '@/core/logger';
 import type {
   AdminLoginDto,
   LoginByPasswordDto,

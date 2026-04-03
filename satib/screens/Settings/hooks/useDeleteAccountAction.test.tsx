@@ -2,7 +2,7 @@
 import { act, renderHook } from '@testing-library/react-native';
 
 import { getAuthTransport } from '@/api/config';
-import { tokenManager } from '@/core/auth/TokenManager';
+import { tokenManager } from '@/core';
 
 import { useDeleteAccountAction } from './useDeleteAccountAction';
 
@@ -10,7 +10,7 @@ jest.mock('@/api/config', () => ({
   getAuthTransport: jest.fn(),
 }));
 
-jest.mock('@/core/auth/TokenManager', () => ({
+jest.mock('@/core', () => ({
   tokenManager: { clearTokens: jest.fn(async () => undefined) },
 }));
 

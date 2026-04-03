@@ -1,4 +1,4 @@
-import { createAuthenticatedFetch } from '@/core/auth/authenticatedFetch';
+import { createAuthenticatedFetch } from '@/core/auth';
 import type { NormalizedSearchQuery } from '@/utils/searchFilters';
 
 type AuthenticatedFetch = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
@@ -35,7 +35,7 @@ export function createCategoryFiltersApi(deps: CategoryFiltersApiDeps = {}) {
     createAuthenticatedFetch({
       // Lazy require avoids pulling SecureStore-dependent runtime during tests
       // when authenticatedFetch is injected by the test.
-      tokenManager: require('@/core/auth/TokenManager').tokenManager,
+      tokenManager: require('@/core').tokenManager,
     });
 
   async function loadLatest(): Promise<NormalizedSearchQuery | null> {

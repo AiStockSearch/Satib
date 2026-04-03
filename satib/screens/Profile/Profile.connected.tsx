@@ -134,11 +134,11 @@ export const ProfileScreen = memo(function ProfileScreen() {
       const [{ authApi }, { getAuthTransport }, { tokenManager }] = await Promise.all([
         import('@/api/auth/authApi'),
         import('@/api/config'),
-        import('@/core/auth/TokenManager'),
+        import('@/core'),
       ]);
 
       try {
-        await authApi.logout();
+        await authApi.logout(tokenManager.getAuthSessionRealm());
       } finally {
         if (getAuthTransport() === 'bearer') {
           await tokenManager.clearTokens('logout');

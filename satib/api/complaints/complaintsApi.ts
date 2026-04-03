@@ -1,7 +1,6 @@
 import { createAuthenticatedAxiosClient } from '@/api/http/axiosClient';
 import { getComplaintsCreatePath } from '@/api/complaints/complaintsEndpoints';
-import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
-import { redactFields } from '@/core/logger/Logger';
+import { ConsoleLogger, redactFields } from '@/core/logger';
 
 export type ComplaintTypeDto = 'AD' | 'USER' | 'REVIEW';
 

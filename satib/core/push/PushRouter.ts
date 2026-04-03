@@ -1,4 +1,4 @@
-import type { EventBus } from '@/core/events/EventBus';
+import type { EventBus } from '@/core/events';
 import type { AppEventMap } from '@/core/events/events.types';
 
 export type PushMeta = AppEventMap['push:received'];

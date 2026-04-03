@@ -1,4 +1,4 @@
-export type { AuthSessionRealm } from '@/core/auth/authSessionRealm';
+export type { AuthSessionRealm } from '@/core/auth';
 
 export type HttpErrorDto = {
   statusCode: number;

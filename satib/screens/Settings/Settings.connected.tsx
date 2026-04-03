@@ -11,7 +11,7 @@ import { StatusModal } from '@/components/Modal/StatusModal';
 import { useDeleteAccountMutation, useUserMeQuery } from '@/api/users';
 import type { SettingsActionRowModel } from '@/components/Molecules/SettingsActionRow';
 import { APP_ROUTER } from '@/constants/ROUTER';
-import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
+import { ConsoleLogger } from '@/core/logger';
 import { useAuth } from '@/navigation/auth/AuthContext';
 import type { AppRestyleTheme } from '@/theme';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';

@@ -2,7 +2,7 @@ import React, { act, useEffect } from 'react';
 import { Text } from 'react-native';
 import { render, waitFor } from '@testing-library/react-native';
 
-import { EventBus } from '@/core/events/EventBus';
+import { EventBus } from '@/core/events';
 import { AppCoreProvider } from '@/core/react/AppCoreProvider';
 import { SearchProvider, useSearch } from './SearchContext';
 import type { SearchContextValue } from './SearchContext';

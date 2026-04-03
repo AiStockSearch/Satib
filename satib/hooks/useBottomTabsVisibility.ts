@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { uiEventBus } from '@/core/events/uiEventBus';
+import { uiEventBus } from '@/core/events';
 
 export function useBottomTabsVisibility() {
   const hideBottomTabs = useCallback(() => {

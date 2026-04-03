@@ -1,4 +1,4 @@
-import type { AuthSessionRealm } from '@/core/auth/authSessionRealm';
+import type { AuthSessionRealm } from '@/core/auth';
 
 /**
  * Пути из OpenAPI Auth Service (dev.satib.uz/serverApi/auth/docs/swagger.json).

@@ -4,14 +4,14 @@ import { render, waitFor } from '@testing-library/react-native';
 
 import { AuthProvider, useAuth } from '../navigation/auth/AuthContext';
 
-import { EventBus } from '@/core/events/EventBus';
-import { createAuthenticatedFetch } from '@/core/auth/authenticatedFetch';
+import { EventBus } from '@/core/events';
 import {
+  createAuthenticatedFetch,
   createTokenManager,
   type RefreshTokensFn,
   type TokenManager,
-} from '@/core/auth/TokenManager';
-import { type ISecureStorageAdapter } from '@/core/storage/SecureStorageAdapter';
+} from '@/core/auth';
+import { type ISecureStorageAdapter } from '@/core/storage';
 
 function AuthStateProbe({ signInOnMount }: { signInOnMount: boolean }) {
   const { isSignedIn, signIn } = useAuth();

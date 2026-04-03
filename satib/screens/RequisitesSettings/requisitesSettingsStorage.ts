@@ -1,4 +1,4 @@
-import { createSyncStorage } from '@/core/storage/SyncStorage';
+import { createSyncStorage } from '@/core/storage';
 import type { RequisitesFormVm } from '@/api/users';
 
 const storage = createSyncStorage({ id: 'requisitesSettings' });

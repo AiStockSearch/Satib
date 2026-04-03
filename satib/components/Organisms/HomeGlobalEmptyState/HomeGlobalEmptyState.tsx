@@ -4,7 +4,7 @@ import { vs } from 'react-native-size-matters';
 
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import { IllustratedEmptyState } from '@/components/Organisms/IllustratedEmptyState';
-import { uiLogInfo } from '@/core/logger/uiLog';
+import { uiLogInfo } from '@/core/logger';
 import { HOME_HEADER_CHROME_BG } from '@/screens/Home/Home.screen';
   
 type HomeGlobalEmptyStateProps = {

@@ -2,7 +2,7 @@ import type { PhoneCountry } from '@/utils/phone';
 import { digitsOnly, getPhoneCountry, isPhoneComplete } from '@/utils/phone';
 import { mapAuthErrorToUi } from '@/api/http/httpError';
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast';
-import { authUiLog } from '@/core/logger/authUiLog';
+import { authUiLog } from '@/core/logger';
 import { t } from '@lingui/macro';
 import type { I18n } from '@lingui/core';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -12,7 +12,7 @@ export type SmsStartMode = 'login' | 'register';
 
 export type SmsStartDeps = {
   i18n: I18n;
-  navigateToConfirm: (params: { phone: string; mode: SmsStartMode }) => void;
+  navigateToConfirm: (params: { phone: string; mode: SmsStartMode; initialCode?: string }) => void;
   startSmsLogin: { mutate(input: { phone: string }, opts: MutationOptions<unknown, unknown, unknown>): void; isPending: boolean; error: unknown };
   startSmsRegister: {
     mutate(
@@ -23,6 +23,23 @@ export type SmsStartDeps = {
     error: unknown;
   };
 };
+
+function extractDevLoginCode(data: unknown): string | undefined {
+  // На dev окружении `POST /auth/login/sms` может возвращать "Код для логина: 5253" (text/html),
+  // а в production ожидается JSON.
+  if (typeof data === 'string') {
+    const m = data.match(/(\d{4})/);
+    return m?.[1];
+  }
+  if (data && typeof data === 'object') {
+    const maybeMessage = (data as any).message;
+    if (typeof maybeMessage === 'string') {
+      const m = maybeMessage.match(/(\d{4})/);
+      return m?.[1];
+    }
+  }
+  return undefined;
+}
 
 export function useSignInSmsStartFlow(deps: SmsStartDeps) {
   const [mode, setMode] = useState<SmsStartMode>('login');
@@ -53,9 +70,9 @@ export function useSignInSmsStartFlow(deps: SmsStartDeps) {
 
     const handleResult = {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      onSuccess: (_data: any) => {
+      onSuccess: (data: any) => {
         authUiLog('smsStart.submit.success', { mode, phone });
-        deps.navigateToConfirm({ phone, mode });
+        deps.navigateToConfirm({ phone, mode, initialCode: extractDevLoginCode(data) });
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       onError: (err: any) => {
@@ -72,9 +89,9 @@ export function useSignInSmsStartFlow(deps: SmsStartDeps) {
             deps.startSmsRegister.mutate(
               { phone, lang: country.lang },
               {
-                onSuccess: () => {
+                onSuccess: (data: any) => {
                   authUiLog('smsStart.autoSwitch.success', { mode: 'register', phone });
-                  deps.navigateToConfirm({ phone, mode: 'register' });
+                  deps.navigateToConfirm({ phone, mode: 'register', initialCode: extractDevLoginCode(data) });
                 },
                 onError: () => {
                   // Ошибку регистрации покажем как field-error через registerSms.error (react-query state)
@@ -96,9 +113,9 @@ export function useSignInSmsStartFlow(deps: SmsStartDeps) {
             deps.startSmsLogin.mutate(
               { phone },
               {
-                onSuccess: () => {
+                onSuccess: (data: any) => {
                   authUiLog('smsStart.autoSwitch.success', { mode: 'login', phone });
-                  deps.navigateToConfirm({ phone, mode: 'login' });
+                  deps.navigateToConfirm({ phone, mode: 'login', initialCode: extractDevLoginCode(data) });
                 },
                 onError: () => {
                   // Ошибку логина покажем как field-error через startSms.error (react-query state)

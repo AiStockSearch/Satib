@@ -1,7 +1,7 @@
 import React, { memo } from 'react';
 
 import type { HomeCategory } from '@/screens/Home/Home.types';
-import { uiLogInfo } from '@/core/logger/uiLog';
+import { uiLogInfo } from '@/core/logger';
 
 import { HomeSubcategoriesAnimatedBlockController } from './HomeSubcategoriesAnimatedBlock.controller';
 import type {

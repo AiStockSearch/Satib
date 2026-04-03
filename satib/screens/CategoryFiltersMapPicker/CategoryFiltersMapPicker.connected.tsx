@@ -32,7 +32,7 @@ import {
 } from './data/mapPickerMockListings';
 import { centerOfLatLngBounds, type MapLatLngBounds } from './utils/mapBoundsUtils';
 import { formatMapPickerPriceForDisplay } from './utils/mapPickerPriceDisplay';
-import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
+import { ConsoleLogger } from '@/core/logger';
 
 type Props = NativeStackScreenProps<AppStackParamList, 'CategoryFiltersMapPicker'>;
 let isYandexMapInitialized = false;

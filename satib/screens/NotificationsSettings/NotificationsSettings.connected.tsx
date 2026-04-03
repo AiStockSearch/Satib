@@ -10,7 +10,7 @@ import { StatusModal } from '@/components/Modal/StatusModal';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import type { AppRestyleTheme } from '@/theme';
 import { parseApiError } from '@/api/http/httpError';
-import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
+import { ConsoleLogger } from '@/core/logger';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
 
 import { NotificationsSettingsView } from './NotificationsSettings.screen';

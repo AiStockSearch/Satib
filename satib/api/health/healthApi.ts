@@ -1,6 +1,5 @@
 import { createPublicAxiosClient } from '@/api/http/axiosClient';
-import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
-import { redactFields } from '@/core/logger/Logger';
+import { ConsoleLogger, redactFields } from '@/core/logger';
 import { getHealthPath } from './healthEndpoints';
 
 export type HealthOk = {

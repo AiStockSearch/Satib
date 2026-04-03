@@ -1,4 +1,4 @@
-import { EventBus } from '@/core/events/EventBus';
+import { EventBus } from '@/core/events';
 import { PushRouter } from './PushRouter';
 
 describe('PushRouter (MVP)', () => {

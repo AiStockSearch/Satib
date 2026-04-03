@@ -9,7 +9,7 @@ jest.mock('@react-navigation/native', () => {
   };
 });
 
-import { EventBus } from '@/core/events/EventBus';
+import { EventBus } from '@/core/events';
 import { AppCoreProvider } from '@/core/react/AppCoreProvider';
 import { useFamous } from '@/core/react/contexts/FamousContext';
 import { FamousProvider } from '@/core/react/contexts/FamousContext';

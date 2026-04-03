@@ -3,8 +3,8 @@ import axios from 'axios';
 import MockAdapter from 'axios-mock-adapter';
 import { act, renderHook } from '@testing-library/react-native';
 
-import { createTokenManager } from '@/core/auth/TokenManager';
-import type { ISecureStorageAdapter } from '@/core/storage/SecureStorageAdapter';
+import { createTokenManager } from '@/core/auth';
+import type { ISecureStorageAdapter } from '@/core/storage';
 
 import { useDeleteAccountAction } from './useDeleteAccountAction';
 
@@ -26,6 +26,7 @@ describe('useDeleteAccountAction integration', () => {
     const http = axios.create();
     const mock = new MockAdapter(http);
     mock.onDelete('/users/user-1').reply(200);
+    mock.onPost('/auth/site/logout').reply(200);
 
     const secureStorage = createInMemorySecureStorage();
     const tm = createTokenManager({ secureStorage });
@@ -34,6 +35,9 @@ describe('useDeleteAccountAction integration', () => {
 
     const deleteAccount = async (userId: string) => {
       await http.delete(`/users/${encodeURIComponent(userId)}`);
+    };
+    const logoutAction = async () => {
+      await http.post('/auth/site/logout');
     };
     const signOut = jest.fn();
     const onCloseConfirm = jest.fn();
@@ -45,8 +49,8 @@ describe('useDeleteAccountAction integration', () => {
         deleteAccount,
         signOut,
         onCloseConfirm,
-        transportResolver: () => 'bearer',
         tokenStore: tm,
+        logoutAction,
       })
     );
 
@@ -61,27 +65,25 @@ describe('useDeleteAccountAction integration', () => {
     expect(mock.history.delete[0].url).toBe('/users/user-1');
   });
 
-  it('cookie: deletes user and does not clear token store in this hook', async () => {
+  it('always performs logout request and clears tokens', async () => {
     const http = axios.create();
     const mock = new MockAdapter(http);
     mock.onDelete('/users/user-1').reply(200);
-    mock.onPost('/auth/logout').reply(200);
+    mock.onPost('/auth/site/logout').reply(200);
 
     const secureStorage = createInMemorySecureStorage();
     const tm = createTokenManager({ secureStorage });
-    await tm.setTokens({ accessToken: 'access-cookie', refreshToken: 'refresh-cookie' });
-    expect(tm.getAccessToken()).toBe('access-cookie');
+    await tm.setTokens({ accessToken: 'access-2', refreshToken: 'refresh-2' });
+    expect(tm.getAccessToken()).toBe('access-2');
 
     const deleteAccount = async (userId: string) => {
       await http.delete(`/users/${encodeURIComponent(userId)}`);
     };
+    const logoutAction = async () => {
+      await http.post('/auth/site/logout');
+    };
     const signOut = jest.fn();
     const onCloseConfirm = jest.fn();
-    const clearCookieJar = jest.fn(async () => undefined);
-    const cookieSessionCleanup = async () => {
-      await http.post('/auth/logout');
-      await clearCookieJar();
-    };
 
     const { result } = renderHook(() =>
       useDeleteAccountAction({
@@ -90,9 +92,8 @@ describe('useDeleteAccountAction integration', () => {
         deleteAccount,
         signOut,
         onCloseConfirm,
-        transportResolver: () => 'cookie',
         tokenStore: tm,
-        cookieSessionCleanup,
+        logoutAction,
       })
     );
 
@@ -102,12 +103,11 @@ describe('useDeleteAccountAction integration', () => {
 
     expect(signOut).toHaveBeenCalledTimes(1);
     expect(onCloseConfirm).toHaveBeenCalledTimes(1);
-    expect(mock.history.post).toHaveLength(1);
-    expect(mock.history.post[0].url).toBe('/auth/logout');
-    expect(clearCookieJar).toHaveBeenCalledTimes(1);
-    expect(tm.getAccessToken()).toBe('access-cookie');
+    expect(tm.getAccessToken()).toBeNull();
     expect(mock.history.delete).toHaveLength(1);
     expect(mock.history.delete[0].url).toBe('/users/user-1');
+    expect(mock.history.post).toHaveLength(1);
+    expect(mock.history.post[0].url).toBe('/auth/site/logout');
   });
 });
 

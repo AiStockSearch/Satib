@@ -1,6 +1,6 @@
 import { mapAuthErrorToUi } from '@/api/http/httpError';
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast';
-import { authUiLog } from '@/core/logger/authUiLog';
+import { authUiLog } from '@/core/logger';
 import { t } from '@lingui/macro';
 import type { I18n } from '@lingui/core';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -13,6 +13,7 @@ export type SmsConfirmDeps = {
   i18n: I18n;
   phone: string;
   mode: SmsConfirmMode;
+  initialCode?: string;
   signIn: () => void;
   goBack: () => void;
   confirmLogin: { mutate(input: { phone: string; code: string }, opts: { onSuccess?: () => void; onError?: (e: unknown) => void }): void; isPending: boolean };
@@ -25,6 +26,14 @@ export function useSignInSmsConfirmFlow(deps: SmsConfirmDeps) {
   const [code, setCode] = useState('');
   const [inlineError, setInlineError] = useState<string | null>(null);
   const [resendLeft, setResendLeft] = useState(59);
+
+  // Dev-хелпер: если backend вернул код в ответе на startSmsLogin,
+  // можно сразу подставить его в OTP-инпут.
+  useEffect(() => {
+    if (!deps.initialCode) return;
+    const normalized = String(deps.initialCode).replace(/\D/g, '').slice(0, 4);
+    if (normalized.length === 4) setCode(normalized);
+  }, [deps.initialCode]);
 
   const otpListener = useOtpListener({
     onOtpReceived: (otp) => {

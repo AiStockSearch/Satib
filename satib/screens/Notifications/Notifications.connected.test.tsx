@@ -3,7 +3,7 @@ import { act, render } from '@testing-library/react-native';
 
 import { QueryClientProvider } from '@tanstack/react-query';
 import { createAppQueryClient } from '@/api/reactQuery/queryClient';
-import { EventBus } from '@/core/events/EventBus';
+import { EventBus } from '@/core/events';
 import { AppCoreProvider } from '@/core/react/AppCoreProvider';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { AppRestyleProvider } from '@/theme';

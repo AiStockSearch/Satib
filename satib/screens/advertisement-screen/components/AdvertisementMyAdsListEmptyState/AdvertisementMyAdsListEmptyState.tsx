@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { IllustratedEmptyState } from '@/components/Organisms/IllustratedEmptyState';
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import { s, vs } from '@/utils/scale';
-import { uiLogInfo } from '@/core/logger/uiLog';
+import { uiLogInfo } from '@/core/logger';
 
 import type { AdvertisementMyAdsListEmptyStateProps } from './AdvertisementMyAdsListEmptyState.types';
 

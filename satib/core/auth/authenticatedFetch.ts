@@ -1,7 +1,4 @@
-import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
-import { getAuthTransport, getSatibServerBaseUrl } from '@/api/config';
-import { cookieSessionManager } from '@/core/auth/CookieSessionManager';
-import { createPublicAxiosClient } from '@/api/http/axiosClient';
+import { ConsoleLogger } from '@/core/logger';
 
 export type RefreshableTokenManager = {
   getAccessToken(): string | null;
@@ -48,8 +45,7 @@ export function createAuthenticatedFetch(deps: {
 }) {
   const fetchFn = deps.fetchFn ?? fetch;
   const { tokenManager } = deps;
-  const authTransport = getAuthTransport();
-  const satibBaseUrl = getSatibServerBaseUrl(deps.baseUrl);
+  void deps.baseUrl;
 
   return async function authenticatedFetch(
     input: RequestInfo | URL,
@@ -73,7 +69,7 @@ export function createAuthenticatedFetch(deps: {
 
       const headers: Record<string, string> = {
         ...baseHeaders,
-        ...(authTransport !== 'cookie' && accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+        ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
       };
 
       let res: Response;
@@ -81,7 +77,6 @@ export function createAuthenticatedFetch(deps: {
         res = await fetchFn(input, {
           ...init,
           headers,
-          ...(authTransport !== 'bearer' ? { credentials: 'include' as const } : {}),
         });
       } catch (error) {
         const durationMs = Date.now() - startedAt;
@@ -112,40 +107,11 @@ export function createAuthenticatedFetch(deps: {
       if (didRetry) return res;
 
       const tryRefresh = async (): Promise<boolean> => {
-        if (authTransport === 'cookie') {
-          if (!satibBaseUrl) return false;
-          try {
-            const http = createPublicAxiosClient({ baseUrl: satibBaseUrl });
-            const resp = await http.post('/auth/refresh', {});
-            const headers = (resp.headers ?? {}) as Record<string, unknown>;
-            const setCookie = headers['set-cookie'];
-            if (setCookie) {
-              await cookieSessionManager.setFromSetCookieHeader(http.defaults.baseURL ?? `${satibBaseUrl}/serverApi`, setCookie as any);
-            }
-            return true;
-          } catch {
-            return false;
-          }
-        }
-
         try {
           await tokenManager.refreshAccessToken();
           return true;
         } catch {
-          if (authTransport !== 'hybrid' || !satibBaseUrl) return false;
-          // hybrid fallback: try cookie refresh once
-          try {
-            const http = createPublicAxiosClient({ baseUrl: satibBaseUrl });
-            const resp = await http.post('/auth/refresh', {});
-            const headers = (resp.headers ?? {}) as Record<string, unknown>;
-            const setCookie = headers['set-cookie'];
-            if (setCookie) {
-              await cookieSessionManager.setFromSetCookieHeader(http.defaults.baseURL ?? `${satibBaseUrl}/serverApi`, setCookie as any);
-            }
-            return true;
-          } catch {
-            return false;
-          }
+          return false;
         }
       };
 

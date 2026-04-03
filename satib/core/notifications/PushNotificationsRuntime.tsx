@@ -1,5 +1,5 @@
 import { notificationApi } from '@/api/notification';
-import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
+import { ConsoleLogger } from '@/core/logger';
 import { rootNavigationRef } from '@/navigation/navigationRef';
 import { useAuth } from '@/navigation/auth/AuthContext';
 import { crashlytics } from '@/core/crashlytics';

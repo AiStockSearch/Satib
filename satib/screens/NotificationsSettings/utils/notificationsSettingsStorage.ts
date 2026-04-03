@@ -1,6 +1,6 @@
-import { createSyncStorage } from '@/core/storage/SyncStorage';
-import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
-import { uiEventBus } from '@/core/events/uiEventBus';
+import { ConsoleLogger } from '@/core/logger';
+import { createSyncStorage } from '@/core/storage';
+import { uiEventBus } from '@/core/events';
 
 export type NotificationCategoryToggleMap = Record<string, boolean>;
 

@@ -1,7 +1,7 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import { act, renderHook } from '@testing-library/react-native';
 
-import { uiEventBus } from '@/core/events/uiEventBus';
+import { uiEventBus } from '@/core/events';
 
 import { notificationsSettingsStorage } from '../utils/notificationsSettingsStorage';
 import { useNotificationCategoryToggleValue } from './useNotificationCategoryToggleValue';

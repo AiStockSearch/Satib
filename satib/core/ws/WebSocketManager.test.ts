@@ -1,5 +1,5 @@
-import type { ILogger } from '@/core/logger/Logger';
-import { EventBus } from '@/core/events/EventBus';
+import type { ILogger } from '@/core/logger';
+import { EventBus } from '@/core/events';
 import { WebSocketManager } from './WebSocketManager';
 
 function createTestLogger(): ILogger {

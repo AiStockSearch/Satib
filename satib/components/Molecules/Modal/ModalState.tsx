@@ -5,7 +5,7 @@ import { useTheme } from '@shopify/restyle';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
-import { uiLogInfo } from '@/core/logger/uiLog';
+import { uiLogInfo } from '@/core/logger';
 
 import type { ModalStateProps } from './types';
 

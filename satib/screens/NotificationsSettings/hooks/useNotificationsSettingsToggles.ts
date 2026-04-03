@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import type { ILogger } from '@/core/logger/Logger';
+import type { ILogger } from '@/core/logger';
 import type { NotificationToggleItemModel } from '@/screens/Notifications/components/NotificationToggleItem/NotificationToggleItem';
 
 import type { NotificationCategoryToggleMap } from '../utils/notificationsSettingsStorage';

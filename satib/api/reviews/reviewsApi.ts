@@ -10,8 +10,7 @@ import {
   getReviewsByAdPath,
   getReviewsBySellerPath,
 } from '@/api/reviews/reviewsEndpoints';
-import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
-import { redactFields } from '@/core/logger/Logger';
+import { ConsoleLogger, redactFields } from '@/core/logger';
 
 import type {
   CreateReviewDto,

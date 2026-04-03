@@ -8,8 +8,7 @@ import {
   getPromoteAdPath,
   getRecommendedAdsPath,
 } from '@/api/ads/adsEndpoints';
-import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
-import { redactFields } from '@/core/logger/Logger';
+import { ConsoleLogger, redactFields } from '@/core/logger';
 
 import type {
   AdListItemDto,

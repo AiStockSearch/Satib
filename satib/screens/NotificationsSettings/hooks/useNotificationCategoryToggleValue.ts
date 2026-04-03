@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
 import { getNotificationCategoryToggleValue } from '../utils/notificationCategoryToggleRead';
-import { uiEventBus } from '@/core/events/uiEventBus';
+import { uiEventBus } from '@/core/events';
 
 /**
  * Read-only хук: возвращает текущее persisted значение.

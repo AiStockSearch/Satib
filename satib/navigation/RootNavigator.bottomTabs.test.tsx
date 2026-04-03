@@ -2,7 +2,7 @@ import React, { act } from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
 import { RootNavigator } from './RootNavigator';
-import { uiEventBus } from '@/core/events/uiEventBus';
+import { uiEventBus } from '@/core/events';
 
 import { rootNavigationRef } from './navigationRef';
 import { CommonActions } from '@react-navigation/native';

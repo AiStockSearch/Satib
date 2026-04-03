@@ -1,6 +1,6 @@
-import type { EventBus } from '@/core/events/EventBus';
-import type { ILogger } from '@/core/logger/Logger';
-import { safeExecute } from '@/core/logger/Logger';
+import type { EventBus } from '@/core/events';
+import type { ILogger } from '@/core/logger';
+import { safeExecute } from '@/core/logger';
 
 export type WebSocketLike = {
   close: () => void;

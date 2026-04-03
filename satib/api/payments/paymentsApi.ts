@@ -5,8 +5,7 @@ import {
   getPaymentsStatusPath,
   getPaymentsTopUpPath,
 } from '@/api/payments/paymentsEndpoints';
-import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
-import { redactFields } from '@/core/logger/Logger';
+import { ConsoleLogger, redactFields } from '@/core/logger';
 
 import type { PaymentStatusDto, ServiceWithVariantsDto, TopUpDto, TopUpResponseDto } from './payments.types';
 
