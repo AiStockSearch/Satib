@@ -13,7 +13,7 @@
 - **RFC file:** `memory-bank/rfc/rfc-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md` (this file)
 - **Related ADR:** `memory-bank/decisions/adr-20260326-users-service-profile-stack.md`, `memory-bank/decisions/adr-20260325-notifications-backend-integration.md` (MVP: `actionUrl` → модалка; **после B3 — amend или** `adr-20260404-notifications-action-url-deeplink.md`)
 - **R&D:** `memory-bank/creative/rnd-users-service-profile-stack-2026-03-26.md` — контекст users-service / баланс; новый R&D по deep-link **опционально** при `/build` B3
-- **Backend / contracts:** `memory-bank/rfc/rfc-users-service-profile-stack-2026-03-26.md` § Data Contracts (balance); shared backlog: схема OpenAPI `GET /users/me/balance`
+- **Backend / contracts:** `memory-bank/backend-handoff-users-service-openapi-gaps-2026-04-04.md` (запрос схем **GET /users/me/balance**, **UpdateUserDto**); `memory-bank/rfc/rfc-users-service-profile-stack-2026-03-26.md` § Data Contracts (balance)
 - **Related RFC (notifications):** `memory-bank/rfc/rfc-notifications-backend-integration-2026-03-25.md`, `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md` (EC-08)
 - **Feature hub:** `memory-bank/features/profile-stack-balance-rntl-notifications-deeplink-2026-04-04/README.md`
 - **Product brief:** —

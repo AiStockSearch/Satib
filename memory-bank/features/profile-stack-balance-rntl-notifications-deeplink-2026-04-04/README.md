@@ -5,6 +5,7 @@
 | Артефакт | Путь |
 |----------|------|
 | **RFC** | `memory-bank/rfc/rfc-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md` |
+| **Backend handoff (OpenAPI gaps)** | `memory-bank/backend-handoff-users-service-openapi-gaps-2026-04-04.md` |
 | **Tasks / микротаски** | `memory-bank/tasks.md` → Active Tasks (this sprint) |
 | **Users-service (база)** | `memory-bank/rfc/rfc-users-service-profile-stack-2026-03-26.md`, `memory-bank/decisions/adr-20260326-users-service-profile-stack.md` |
 | **Notifications MVP** | `memory-bank/rfc/rfc-notifications-backend-integration-2026-03-25.md`, `memory-bank/decisions/adr-20260325-notifications-backend-integration.md` |
