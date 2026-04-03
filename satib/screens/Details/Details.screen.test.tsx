@@ -31,6 +31,21 @@ jest.mock('@/components/Organisms/LegalFooter', () => {
 
 import type { DetailsViewModel } from './Details.types';
 
+const overlayCopy = {
+  emptyTitle: 'e',
+  emptySubtitle: 'es',
+  initialLoadingTitle: 'l',
+  initialLoadingSubtitle: 'ls',
+};
+
+const listingChrome = {
+  shareAccessibilityLabel: 'Share',
+  addFavoriteAccessibilityLabel: 'Add to favorites',
+  removeFavoriteAccessibilityLabel: 'Remove from favorites',
+  questionTitle: 'Ask seller',
+  similarTitle: 'Similar listings',
+};
+
 const minimalVm: DetailsViewModel = {
   id: 't1',
   title: 'Test',
@@ -84,6 +99,12 @@ describe('DetailsView', () => {
       <DetailsView
         isFavorite={false}
         vm={minimalVm}
+        listingChrome={listingChrome}
+        detailsOverlayMode='none'
+        detailsOverlayCopy={overlayCopy}
+        onDetailsOverlayRetry={() => undefined}
+        locationAddressLine='Loc'
+        hasListingCoordinates
         activeImageIndex={0}
         isDescriptionExpanded={false}
         isAllCharacteristicsExpanded={false}

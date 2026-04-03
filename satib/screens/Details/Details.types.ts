@@ -6,8 +6,18 @@ import type {
   ListingSellerModel,
   SimilarListingModel,
 } from '@/components/Organisms/ListingDetailsContent';
+import type { ScreenOverlayCopy, ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState';
 
 export type { AskSellerSubmitOptions };
+
+/** Chrome copy for Details header a11y + ListingDetailsContent section titles (from connected, Lingui). */
+export type DetailsListingChromeCopy = {
+  shareAccessibilityLabel: string;
+  addFavoriteAccessibilityLabel: string;
+  removeFavoriteAccessibilityLabel: string;
+  questionTitle: string;
+  similarTitle: string;
+};
 
 export type DetailsViewModel = {
   id: string;
@@ -30,6 +40,12 @@ export type DetailsViewModel = {
 export type DetailsViewProps = {
   isFavorite: boolean;
   vm: DetailsViewModel;
+  listingChrome: DetailsListingChromeCopy;
+  detailsOverlayMode: ScreenOverlayMode;
+  detailsOverlayCopy: ScreenOverlayCopy;
+  onDetailsOverlayRetry: () => void;
+  locationAddressLine: string;
+  hasListingCoordinates: boolean;
   activeImageIndex: number;
   isDescriptionExpanded: boolean;
   isAllCharacteristicsExpanded: boolean;

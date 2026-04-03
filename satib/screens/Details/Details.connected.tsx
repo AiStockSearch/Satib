@@ -115,6 +115,17 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
     [i18n]
   );
 
+  const listingChrome = useMemo(
+    () => ({
+      shareAccessibilityLabel: i18n._(t`Поделиться`),
+      addFavoriteAccessibilityLabel: i18n._(t`Добавить в избранное`),
+      removeFavoriteAccessibilityLabel: i18n._(t`Убрать из избранного`),
+      questionTitle: i18n._(t`Спросите у продавца`),
+      similarTitle: i18n._(t`Похожие объявления`),
+    }),
+    [i18n]
+  );
+
   const onDetailsOverlayRetry = useCallback(() => {
     void detailsQuery.refetch();
   }, [detailsQuery]);
@@ -132,6 +143,7 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
       <DetailsView
         isFavorite={isFavorite}
         vm={vmForView}
+        listingChrome={listingChrome}
         detailsOverlayMode={detailsOverlayMode}
         detailsOverlayCopy={detailsOverlayCopy}
         onDetailsOverlayRetry={onDetailsOverlayRetry}

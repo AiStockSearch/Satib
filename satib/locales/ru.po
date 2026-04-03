@@ -637,6 +637,10 @@ msgstr "Действует до"
 msgid "Для объявления не указано расположение на карте."
 msgstr "Для объявления не указано расположение на карте."
 
+#: screens/Details/Details.connected.tsx:121
+msgid "Добавить в избранное"
+msgstr "Добавить в избранное"
+
 #: screens/Home/Home.connected.tsx:83
 msgid "Добавьте объявление"
 msgstr "Добавьте объявление"
@@ -1508,6 +1512,10 @@ msgstr "Пн–Пт с 9:30 до 18:00"
 msgid "Повторить"
 msgstr "Повторить"
 
+#: screens/Details/Details.connected.tsx:120
+msgid "Поделиться"
+msgstr "Поделиться"
+
 #: screens/RequisitesSettings/RequisitesSettings.connected.tsx:49
 msgid "Поделиться реквизитами"
 msgstr "Поделиться реквизитами"
@@ -1654,6 +1662,10 @@ msgstr "После удаления все ваши данные, объявле
 #: components/Modal/PaymentMethodModal/PaymentMethodModal.utils.ts:25
 msgid "Потратить {bonusCountLabel}"
 msgstr "Потратить {bonusCountLabel}"
+
+#: screens/Details/Details.connected.tsx:124
+msgid "Похожие объявления"
+msgstr "Похожие объявления"
 
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:133
 msgid "Приблизить карту"
@@ -1916,6 +1928,10 @@ msgstr "Спам или реклама"
 msgid "Спасибо! Мы получили вашу жалобу и проверим объявление в ближайшее время"
 msgstr "Спасибо! Мы получили вашу жалобу и проверим объявление в ближайшее время"
 
+#: screens/Details/Details.connected.tsx:123
+msgid "Спросите у продавца"
+msgstr "Спросите у продавца"
+
 #: components/Modal/SortingModal/SortingModal.connected.tsx:30
 #: screens/advertisement-screen/Advertisement.connected.tsx:50
 #: screens/advertisement-screen/Advertisement.connected.tsx:65
@@ -1998,6 +2014,10 @@ msgstr "У вас пока нет избранных"
 #: screens/Favorites/Favorites.connected.tsx:276
 msgid "У вас пока нет сохранённых поисков"
 msgstr "У вас пока нет сохранённых поисков"
+
+#: screens/Details/Details.connected.tsx:122
+msgid "Убрать из избранного"
+msgstr "Убрать из избранного"
 
 #: screens/Chats/Chats.connected.tsx:168
 #: screens/Home/hooks/useHomeHeaderActions.ts:23

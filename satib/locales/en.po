@@ -626,6 +626,10 @@ msgstr ""
 msgid "Для объявления не указано расположение на карте."
 msgstr "No map location is set for this listing."
 
+#: screens/Details/Details.connected.tsx:121
+msgid "Добавить в избранное"
+msgstr "Add to favorites"
+
 #: screens/Home/Home.connected.tsx:83
 msgid "Добавьте объявление"
 msgstr ""
@@ -1495,6 +1499,10 @@ msgstr ""
 msgid "Повторить"
 msgstr "Retry"
 
+#: screens/Details/Details.connected.tsx:120
+msgid "Поделиться"
+msgstr "Share"
+
 #: screens/RequisitesSettings/RequisitesSettings.connected.tsx:49
 msgid "Поделиться реквизитами"
 msgstr ""
@@ -1641,6 +1649,10 @@ msgstr ""
 #: components/Modal/PaymentMethodModal/PaymentMethodModal.utils.ts:25
 msgid "Потратить {bonusCountLabel}"
 msgstr ""
+
+#: screens/Details/Details.connected.tsx:124
+msgid "Похожие объявления"
+msgstr "Similar listings"
 
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:133
 msgid "Приблизить карту"
@@ -1903,6 +1915,10 @@ msgstr ""
 msgid "Спасибо! Мы получили вашу жалобу и проверим объявление в ближайшее время"
 msgstr "Thank you! We received your report and will review the listing soon."
 
+#: screens/Details/Details.connected.tsx:123
+msgid "Спросите у продавца"
+msgstr "Ask the seller"
+
 #: components/Modal/SortingModal/SortingModal.connected.tsx:30
 #: screens/advertisement-screen/Advertisement.connected.tsx:50
 #: screens/advertisement-screen/Advertisement.connected.tsx:65
@@ -1985,6 +2001,10 @@ msgstr ""
 #: screens/Favorites/Favorites.connected.tsx:276
 msgid "У вас пока нет сохранённых поисков"
 msgstr ""
+
+#: screens/Details/Details.connected.tsx:122
+msgid "Убрать из избранного"
+msgstr "Remove from favorites"
 
 #: screens/Chats/Chats.connected.tsx:168
 #: screens/Home/hooks/useHomeHeaderActions.ts:23

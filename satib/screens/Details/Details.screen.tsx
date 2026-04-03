@@ -4,6 +4,7 @@ import { useTheme } from '@shopify/restyle';
 
 import { ListingDetailsContent } from '@/components/Organisms/ListingDetailsContent';
 import { LegalFooter } from '@/components/Organisms/LegalFooter';
+import { ScreenOverlayState } from '@/components/Organisms/ScreenOverlayState';
 import type { AppRestyleTheme } from '@/theme';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
@@ -13,6 +14,12 @@ import type { DetailsViewProps } from './Details.types';
 export const DetailsView = memo(function DetailsView({
   isFavorite,
   vm,
+  listingChrome,
+  detailsOverlayMode,
+  detailsOverlayCopy,
+  onDetailsOverlayRetry,
+  locationAddressLine,
+  hasListingCoordinates,
   activeImageIndex,
   isDescriptionExpanded,
   isAllCharacteristicsExpanded,
@@ -35,7 +42,8 @@ export const DetailsView = memo(function DetailsView({
   const screenStyles = useMemo(
     () =>
       StyleSheet.create({
-        screen: { flex: 1,backgroundColor:HOME_HEADER_CHROME_BG},
+        screen: { flex: 1, backgroundColor: HOME_HEADER_CHROME_BG },
+        body: { flex: 1, position: 'relative' as const },
       }),
     [theme]
   );
@@ -51,25 +59,30 @@ export const DetailsView = memo(function DetailsView({
         rightActions={[
           {
             key: 'share',
-            accessibilityLabel: 'Поделиться',
+            accessibilityLabel: listingChrome.shareAccessibilityLabel,
             icon: 'square.and.arrow.up',
             onPress: onPressShare,
             testID: 'details-share-button',
           },
           {
             key: 'favorite',
-            accessibilityLabel: 'Добавить в избранное',
+            accessibilityLabel: isFavorite
+              ? listingChrome.removeFavoriteAccessibilityLabel
+              : listingChrome.addFavoriteAccessibilityLabel,
             icon: isFavorite ? 'heart.fill' : 'heart',
             onPress: onPressFavorite,
             testID: 'details-favorite-button',
           },
         ]}
       />
-      <ListingDetailsContent
+      <View style={screenStyles.body}>
+        <ScreenOverlayState mode={detailsOverlayMode} copy={detailsOverlayCopy} onRetry={onDetailsOverlayRetry}>
+          <ListingDetailsContent
         statusTags={vm.statusTags}
         title={vm.title}
         priceText={vm.priceText}
-        locationTitle={vm.locationTitle}
+        locationAddressLine={locationAddressLine}
+        hasListingCoordinates={hasListingCoordinates}
         onPressCall={onPressCall}
         onPressChat={onPressChat}
         onPressOpenMap={onPressOpenMap}
@@ -82,19 +95,21 @@ export const DetailsView = memo(function DetailsView({
         seller={vm.seller}
         onPressSeller={onPressSeller}
         onPressSellerReviews={onPressSellerReviews}
-        questionTitle='Спросите у продавца'
+        questionTitle={listingChrome.questionTitle}
         quickQuestions={vm.quickQuestions}
         onSubmitQuestion={onSubmitQuestion}
         listingMeta={vm.listingMeta}
         onPressReport={onPressReport}
-        similarTitle='Похожие объявления'
+        similarTitle={listingChrome.similarTitle}
         similarItems={vm.similarItems}
         onPressSimilarItem={onPressSimilarItem}
         images={vm.images}
         onActiveImageChange={onActiveImageChange}
         activeImageIndex={activeImageIndex}
         footerComponent={<LegalFooter />}
-      />
+          />
+        </ScreenOverlayState>
+      </View>
     </View>
   );
 });

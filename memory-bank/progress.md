@@ -1,3 +1,11 @@
+## /build — `details-reviews-product-polish-2026-04-06` — DR-M4 (2026-04-06)
+
+- **`DetailsListingChromeCopy`** в `Details.types.ts`; проп **`listingChrome`** в `DetailsView`; экран без RU-литералов для chrome (share/favorite a11y, заголовки «Спросите…» / «Похожие…»).
+- **`Details.connected`:** `useMemo` + Lingui для пяти строк; избранное: отдельные подписи **добавить** / **убрать**.
+- **Локали:** `en.po` (msgstr для затронутых msgid), `lingui compile` (`en.js` / `ru.js` / каталоги).
+- **Тесты:** `pnpm test -- Details.screen` — green.
+- **Дальше:** DR-M5 (`ListingDetailsContent/**` chrome по ADR A).
+
 ## /build — `details-reviews-product-polish-2026-04-06` — DR-M3 (2026-04-06)
 
 - **Хуки Details:** `useDetailsListingHandlers`, `useDetailsAskSellerFlow`, `useDetailsScreenData`, `useDetailsReportComplaintFlow` — `Alert` / fallback тексты через `i18n._(t\`…\`)`; тело ошибок API без перевода.
