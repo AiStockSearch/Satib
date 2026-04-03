@@ -1,8 +1,5 @@
-import {
-  SECURE_STORAGE_KEYS,
-  SecureStorageAdapter,
-  type ISecureStorageAdapter,
-} from '@/core/storage/SecureStorageAdapter';
+import type { AuthSessionRealm } from '@/core/auth/authSessionRealm';
+import { SECURE_STORAGE_KEYS, type ISecureStorageAdapter } from '@/core/storage/secure';
 
 export type TokenPair = {
   accessToken: string;
@@ -25,7 +22,9 @@ export type OnUnauthorizedFn = (payload: OnUnauthorizedPayload) => void;
 export interface ITokenManager {
   hydrateFromSecureStore(): Promise<void>;
   getAccessToken(): string | null;
+  getAuthSessionRealm(): AuthSessionRealm;
   setTokens(tokens: TokenPair): Promise<void>;
+  setAuthSessionRealm(realm: AuthSessionRealm): Promise<void>;
   clearTokens(reason: string): Promise<void>;
   setOnUnauthorized(fn: OnUnauthorizedFn): void;
   setRefreshTokensFn(fn: RefreshTokensFn): void;
@@ -42,6 +41,7 @@ export interface ITokenManager {
 export class TokenManager implements ITokenManager {
   private accessToken: string | null = null;
   private refreshToken: string | null = null;
+  private authSessionRealm: AuthSessionRealm = 'site';
 
   private refreshInFlightPromise: Promise<string> | null = null;
 
@@ -53,18 +53,24 @@ export class TokenManager implements ITokenManager {
   constructor(private readonly secureStorage: ISecureStorageAdapter) {}
 
   async hydrateFromSecureStore(): Promise<void> {
-    const [accessToken, refreshToken] = await Promise.all([
+    const [accessToken, refreshToken, realmRaw] = await Promise.all([
       this.secureStorage.getItem(SECURE_STORAGE_KEYS.accessToken),
       this.secureStorage.getItem(SECURE_STORAGE_KEYS.refreshToken),
+      this.secureStorage.getItem(SECURE_STORAGE_KEYS.authSessionRealm),
     ]);
 
     this.accessToken = accessToken;
     this.refreshToken = refreshToken;
+    this.authSessionRealm = realmRaw === 'admin' ? 'admin' : 'site';
     this.didTriggerUnauthorized = false;
   }
 
   getAccessToken(): string | null {
     return this.accessToken;
+  }
+
+  getAuthSessionRealm(): AuthSessionRealm {
+    return this.authSessionRealm;
   }
 
   async setTokens(tokens: TokenPair): Promise<void> {
@@ -80,13 +86,20 @@ export class TokenManager implements ITokenManager {
     ]);
   }
 
+  async setAuthSessionRealm(realm: AuthSessionRealm): Promise<void> {
+    this.authSessionRealm = realm;
+    await Promise.allSettled([this.secureStorage.setItem(SECURE_STORAGE_KEYS.authSessionRealm, realm)]);
+  }
+
   async clearTokens(reason: string): Promise<void> {
     this.accessToken = null;
     this.refreshToken = null;
+    this.authSessionRealm = 'site';
 
     await Promise.allSettled([
       this.secureStorage.removeItem(SECURE_STORAGE_KEYS.accessToken),
       this.secureStorage.removeItem(SECURE_STORAGE_KEYS.refreshToken),
+      this.secureStorage.removeItem(SECURE_STORAGE_KEYS.authSessionRealm),
     ]);
 
     if (this.didTriggerUnauthorized) return;
@@ -149,6 +162,3 @@ export class TokenManager implements ITokenManager {
 export function createTokenManager(deps: { secureStorage: ISecureStorageAdapter }): TokenManager {
   return new TokenManager(deps.secureStorage);
 }
-
-// Default singleton for runtime wiring (TokenManager singleton per RFC).
-export const tokenManager = new TokenManager(new SecureStorageAdapter());

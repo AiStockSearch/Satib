@@ -1,16 +1,10 @@
 import React, { useEffect, useMemo, useReducer } from 'react';
-import type { EventBus } from '../events/EventBus';
-import { ConsoleLogger } from '../logger/ConsoleLogger';
-import type { ILogger } from '../logger/Logger';
-import type { IDataStore } from '../datastore/DataStore';
-import { createDataStore } from '../datastore/DataStore';
-import { createSyncStorage } from '../storage/SyncStorage';
+import type { EventBus } from '@/core/events';
+import type { ILogger } from '@/core/logger';
+import type { IDataStore } from '@/core/datastore/DataStore';
 import type { AppState } from '../datastore/types';
 import type { AppEventMap } from '../events/events.types';
-import { PushRouter } from '../push/PushRouter';
-import { safeExecute } from '../logger/Logger';
-import { authForceLogout, chatMessageReceived } from '../datastore/actions';
-import { WebSocketManager } from '../ws/WebSocketManager';
+import { createAppCoreRuntime } from '@/core/application';
 
 type AppCore = {
   logger: ILogger;
@@ -27,76 +21,22 @@ export function AppCoreProvider({
   children: React.ReactNode;
   eventBus: EventBus;
 }) {
-  const logger = useMemo(
-    () =>
-      new ConsoleLogger({
-        // debug отключаем по умолчанию: секреты и токены должны оставаться скрытыми.
-        debugEnabled: false,
-      }),
-    []
-  );
-
-  const syncStorage = useMemo(() => createSyncStorage({ id: 'syncStorage.core' }), []);
-
-  const dataStore = useMemo(
-    () =>
-      createDataStore({
-        logger,
-        syncStorage,
-        storageKey: '@carelink/datastore/snapshot',
-      }),
-    [logger, syncStorage]
-  );
+  const runtime = useMemo(() => createAppCoreRuntime({ eventBus }), [eventBus]);
 
   useEffect(() => {
-    void dataStore.hydrate();
-  }, [dataStore]);
-
-  useEffect(() => {
-    const pushRouter = new PushRouter({ eventBus });
-    const wsManager = new WebSocketManager({ logger, eventBus });
-
-    const unsubPush = eventBus.on('push:received', (meta) => {
-      void safeExecute(
-        logger,
-        async () => {
-          pushRouter.route(meta);
-        },
-        {
-          event: 'push.route',
-          fields: { type: meta.type, chatId: meta.chatId, eventId: meta.eventId },
-        }
-      );
-    });
-
-    const unsubChat = eventBus.on('chat:message_received', (payload) => {
-      dataStore.dispatch(
-        chatMessageReceived({
-          chatId: payload.chatId,
-          messageId: payload.messageId,
-        })
-      );
-    });
-
-    const unsubUnauthorized = eventBus.on('auth:unauthorized', () => {
-      dataStore.dispatch(authForceLogout());
-    });
-
+    runtime.start();
     return () => {
-      unsubPush();
-      unsubChat();
-      unsubUnauthorized();
-      wsManager.dispose();
+      runtime.dispose();
     };
-  }, [eventBus, dataStore, logger]);
+  }, [runtime]);
 
   const value: AppCore = useMemo(
     () => ({
-      logger,
+      logger: runtime.logger,
       eventBus,
-      dataStore,
+      dataStore: runtime.dataStore,
     }),
-    [logger, eventBus, dataStore]
+    [runtime, eventBus]
   );
 
   return <AppCoreContext.Provider value={value}>{children}</AppCoreContext.Provider>;
