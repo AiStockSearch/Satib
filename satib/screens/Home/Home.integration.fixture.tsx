@@ -11,6 +11,9 @@ import type { HomeViewProps } from './Home.screen';
 import type { HomeViewModel } from './Home.types';
 import { HomeSubcategoriesAnimatedBlockController } from '@/components/Organisms/HomeSubcategoriesAnimatedBlock';
 import type { HomeSubcategoriesAnimatedBlockControllerHandle } from '@/components/Organisms/HomeSubcategoriesAnimatedBlock';
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
+
+const L = appRestyleThemeLight.colors;
 
 const homeCopyStub: HomeViewProps['copy'] = {
   initialLoadingTitle: 'Загрузка...',
@@ -291,7 +294,7 @@ function StatefulSubcategoriesHeightDemo() {
         <HomeSubcategoriesAnimatedBlockController
           ref={ctrlRef}
           categories={categoriesPool}
-          loaderColor='#969DA3'
+          loaderColor={L.figmaTextTertiary}
           onPressCategory={() => undefined}
           initialVisibleCount={vm.categories.length}
           initialStatus={categoriesStatus}
@@ -530,26 +533,26 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#D8D8D8',
-    backgroundColor: '#F8F8F8',
+    borderColor: L.settingsCardBorder,
+    backgroundColor: L.notificationFeedTrayNeutral,
   },
   debugButtonActive: {
-    backgroundColor: '#1E1E1E',
-    borderColor: '#1E1E1E',
+    backgroundColor: L.listingDetailsQuickChipBg,
+    borderColor: L.listingDetailsQuickChipBg,
   },
   debugButtonText: {
     fontSize: 12,
-    color: '#1E1E1E',
+    color: L.notificationTitle,
   },
   debugButtonTextActive: {
-    color: '#FFFFFF',
+    color: L.listingDetailsQuickChipLabel,
   },
   debugHint: {
     paddingHorizontal: 12,
     paddingTop: 8,
     paddingBottom: 4,
     fontSize: 12,
-    color: '#666',
+    color: L.notificationMeta,
   },
   debugPreviewWrap: {
     marginHorizontal: 12,
@@ -558,12 +561,12 @@ const styles = StyleSheet.create({
     padding: 10,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#E6E6E6',
-    backgroundColor: '#FFFFFF',
+    borderColor: L.settingsRowSeparator,
+    backgroundColor: L.notificationCardSurface,
   },
   debugPreviewTitle: {
     fontSize: 12,
-    color: '#666',
+    color: L.notificationMeta,
     marginBottom: 6,
   },
 });

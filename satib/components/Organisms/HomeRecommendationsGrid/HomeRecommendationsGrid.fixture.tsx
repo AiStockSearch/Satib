@@ -4,6 +4,9 @@ import { StyleSheet, Text, View } from 'react-native';
 import { HomeRecommendationsGrid } from './HomeRecommendationsGrid';
 
 import type { HomeSectionItem } from '@/screens/Home/Home.types';
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
+
+const L = appRestyleThemeLight.colors;
 
 const items: HomeSectionItem[] = [
   { id: 'r1', title: 'Рекомендация 1', subtitle: 'Описание', priceText: '' },
@@ -107,7 +110,7 @@ const styles = StyleSheet.create({
   },
   caption: {
     fontSize: 12,
-    color: '#4B5563',
+    color: L.listingDetailsTextSecondary,
     paddingHorizontal: 8,
   },
 });

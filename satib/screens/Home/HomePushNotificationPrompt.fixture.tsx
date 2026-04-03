@@ -6,6 +6,9 @@ import {
   activeDotSlot,
   slotFullyPreviewSeen,
 } from '@/screens/Home/components/PushNotificationPromptModal/pushQueuePagerDots';
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
+
+const L = appRestyleThemeLight.colors;
 
 /**
  * Cosmos: поток пуш → staging → Home без MMKV/RTK.
@@ -273,13 +276,13 @@ const styles = StyleSheet.create({
   flowTitle: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#1E1E1E',
+    color: L.notificationTitle,
     marginBottom: 10,
   },
   flowLine: {
     fontSize: 13,
     lineHeight: 20,
-    color: '#333',
+    color: L.figmaTextSecondary,
     marginBottom: 8,
   },
   diagramBox: {
@@ -287,19 +290,19 @@ const styles = StyleSheet.create({
     padding: 12,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#E6E6E6',
-    backgroundColor: '#FAFAFA',
+    borderColor: L.settingsRowSeparator,
+    backgroundColor: L.figmaBgTertiary,
   },
   diagramTitle: {
     fontSize: 12,
-    color: '#666',
+    color: L.notificationMeta,
     marginBottom: 8,
   },
   diagramMono: {
     fontSize: 11,
     lineHeight: 16,
     fontFamily: 'monospace',
-    color: '#1E1E1E',
+    color: L.notificationTitle,
   },
   modalHost: {
     flex: 1,
@@ -309,7 +312,7 @@ const styles = StyleSheet.create({
   },
   interactiveHint: {
     fontSize: 12,
-    color: '#666',
+    color: L.notificationMeta,
     paddingHorizontal: 16,
     paddingTop: 8,
     paddingBottom: 6,
@@ -322,10 +325,10 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#D8D8D8',
+    borderColor: L.settingsCardBorder,
   },
   resetBtnText: {
     fontSize: 12,
-    color: '#1E1E1E',
+    color: L.notificationTitle,
   },
 });

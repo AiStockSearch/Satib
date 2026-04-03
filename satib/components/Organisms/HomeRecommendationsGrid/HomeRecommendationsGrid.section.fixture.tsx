@@ -3,9 +3,11 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import type { HomeSectionItem } from '@/screens/Home/Home.types';
 import { ResilientBlockShell } from '@/components/Organisms/ResilientBlockShell';
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
 
 import { HomeRecommendationsGrid, HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT } from './HomeRecommendationsGrid';
 
+const L = appRestyleThemeLight.colors;
 
 const items: HomeSectionItem[] = [
   { id: 'r1', title: 'Рекомендация 1', subtitle: 'Описание', priceText: '' },
@@ -24,7 +26,7 @@ export default {
   Content: () => (
     <ResilientBlockShell
       blockId='home-block-recommendations'
-      loaderColor='#999'
+      loaderColor={L.figmaTextTertiary}
       status={{ isLoading: false, isError: false, isEmpty: false }}
       loadingMinHeight={HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT}
       renderContent={() => (
@@ -39,7 +41,7 @@ export default {
   InitialLoadingEmptyItems: () => (
     <ResilientBlockShell
       blockId='home-block-recommendations'
-      loaderColor='#999'
+      loaderColor={L.figmaTextTertiary}
       status={{ isLoading: true, isError: false, isEmpty: false }}
       loadingMinHeight={HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT}
       renderContent={() => (
@@ -53,7 +55,7 @@ export default {
   EmptySilent: () => (
     <ResilientBlockShell
       blockId='home-block-recommendations'
-      loaderColor='#999'
+      loaderColor={L.figmaTextTertiary}
       emptyPolicy='hide'
       status={{ isLoading: false, isError: false, isEmpty: true }}
       loadingMinHeight={HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT}
@@ -67,7 +69,7 @@ export default {
   ErrorSilent: () => (
     <ResilientBlockShell
       blockId='home-block-recommendations'
-      loaderColor='#999'
+      loaderColor={L.figmaTextTertiary}
       errorPolicy='hide'
       loadingMinHeight={HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT}
       status={{ isLoading: false, isError: true, isEmpty: false }}
@@ -81,7 +83,7 @@ export default {
   EmptyRendered: () => (
     <ResilientBlockShell
       blockId='home-block-recommendations'
-      loaderColor='#999'
+      loaderColor={L.figmaTextTertiary}
       emptyPolicy='render'
       status={{ isLoading: false, isError: false, isEmpty: true }}
       renderContent={() => (
@@ -94,7 +96,7 @@ export default {
   ErrorRendered: () => (
     <ResilientBlockShell
       blockId='home-block-recommendations'
-      loaderColor='#999'
+      loaderColor={L.figmaTextTertiary}
       errorPolicy='render'
       status={{ isLoading: false, isError: true, isEmpty: false }}
       renderContent={() => (
@@ -112,12 +114,12 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#E2E2E2',
-    backgroundColor: '#FAFAFA',
+    borderColor: L.settingsCardBorder,
+    backgroundColor: L.notificationFeedTrayNeutral,
   },
   stateText: {
     fontSize: 13,
-    color: '#1E1E1E',
+    color: L.notificationTitle,
   },
 });
 

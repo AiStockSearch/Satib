@@ -7,10 +7,13 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { ActionModal } from '@/components/Modal/ActionModal';
 import type { AppRestyleTheme } from '@/theme';
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
 
 import { NotificationsView } from './Notifications.screen';
 import type { NotificationsSectionModel } from './Notifications.types';
 import { buildNotificationSections } from './utils/notificationFeedVm';
+
+const L = appRestyleThemeLight.colors;
 
 function WithProviders({ children }: React.PropsWithChildren) {
   return (
@@ -31,12 +34,12 @@ const sectionsStub: NotificationsSectionModel[] = [
         message: 'Пользователь оставил комментарий к вашему объявлению.',
         time: '12:07',
         iconName: 'message',
-        iconColor: '#111827',
-        iconBackground: '#E5E7EB',
+        iconColor: L.notificationTitle,
+        iconBackground: L.notificationFeedTrayNeutral,
         unread: true,
         iconBadgeName: 'checkmark.circle',
-        iconBadgeBackground: '#111827',
-        iconBadgeColor: '#FFFFFF',
+        iconBadgeBackground: L.notificationTitle,
+        iconBadgeColor: L.figmaTextInverse,
       },
       {
         id: 'n-2',
@@ -44,8 +47,8 @@ const sectionsStub: NotificationsSectionModel[] = [
         message: 'Платёж прошёл, доступ активирован.',
         time: '09:14',
         iconName: 'checkmark.circle',
-        iconColor: '#065F46',
-        iconBackground: '#D1FAE5',
+        iconColor: L.notificationFeedSuccessIcon,
+        iconBackground: L.notificationFeedSuccessWash,
         unread: false,
       },
     ],
@@ -60,8 +63,8 @@ const sectionsStub: NotificationsSectionModel[] = [
         message: 'Курьер забрал заказ и едет к вам.',
         time: 'вчера',
         iconName: 'truck.box',
-        iconColor: '#1D4ED8',
-        iconBackground: '#DBEAFE',
+        iconColor: L.notificationFeedInfoIcon,
+        iconBackground: L.notificationFeedInfoWash,
         unread: false,
       },
       {
@@ -70,12 +73,12 @@ const sectionsStub: NotificationsSectionModel[] = [
         message: 'Проверьте настройки безопасности в профиле.',
         time: '2 дня назад',
         iconName: 'bell',
-        iconColor: '#92400E',
-        iconBackground: '#FEF3C7',
+        iconColor: L.notificationFeedCautionIcon,
+        iconBackground: L.notificationFeedCautionWash,
         unread: true,
         iconBadgeName: 'exclamationmark.triangle',
-        iconBadgeBackground: '#111827',
-        iconBadgeColor: '#FFFFFF',
+        iconBadgeBackground: L.notificationTitle,
+        iconBadgeColor: L.figmaTextInverse,
       },
     ],
   },
@@ -248,7 +251,7 @@ function StatefulActionsDemo() {
       </View>
 
       <NotificationsView
-        screenBg="#FFFFFF"
+        screenBg={theme.colors.settingsScreenCanvas}
         headerTitle={copyStub.headerTitle}
         copy={copyStub}
         sections={sections as unknown as NotificationsSectionModel[]}
@@ -284,7 +287,7 @@ export default {
   Empty: () => (
     <WithProviders>
       <NotificationsView
-        screenBg="#FFFFFF"
+        screenBg={L.settingsScreenCanvas}
         headerTitle="Уведомления"
         copy={copyStub}
         sections={[]}
@@ -307,7 +310,7 @@ export default {
   WithItems: () => (
     <WithProviders>
       <NotificationsView
-        screenBg="#FFFFFF"
+        screenBg={L.settingsScreenCanvas}
         headerTitle="Уведомления"
         copy={copyStub}
         sections={sectionsStub}
@@ -326,7 +329,7 @@ export default {
   RefreshingOverlay: () => (
     <WithProviders>
       <NotificationsView
-        screenBg="#FFFFFF"
+        screenBg={L.settingsScreenCanvas}
         headerTitle="Уведомления"
         copy={copyStub}
         sections={sectionsStub}
@@ -344,7 +347,7 @@ export default {
   WithoutReadAllAction: () => (
     <WithProviders>
       <NotificationsView
-        screenBg="#FFFFFF"
+        screenBg={L.settingsScreenCanvas}
         headerTitle="Уведомления"
         copy={copyStub}
         sections={sectionsStub}
@@ -360,7 +363,7 @@ export default {
   WithAvatar: () => (
     <WithProviders>
       <NotificationsView
-        screenBg="#FFFFFF"
+        screenBg={L.settingsScreenCanvas}
         headerTitle="Уведомления"
         copy={copyStub}
         sections={[
@@ -374,8 +377,8 @@ export default {
                 message: 'Вам написали в чате.',
                 time: 'сейчас',
                 iconName: 'message',
-                iconColor: '#111827',
-                iconBackground: '#E5E7EB',
+                iconColor: L.notificationTitle,
+                iconBackground: L.notificationFeedTrayNeutral,
                 avatarUri: 'https://picsum.photos/64',
                 unread: true,
               },
@@ -412,12 +415,12 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#D8D8D8',
-    backgroundColor: '#F8F8F8',
+    borderColor: L.settingsCardBorder,
+    backgroundColor: L.notificationFeedTrayNeutral,
   },
   demoBtnText: {
     fontSize: 12,
-    color: '#1E1E1E',
+    color: L.notificationTitle,
   },
 });
 

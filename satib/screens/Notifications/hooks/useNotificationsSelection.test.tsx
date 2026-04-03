@@ -1,7 +1,11 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import { act, renderHook } from '@testing-library/react-native';
 
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
+
 import { useNotificationsSelection } from './useNotificationsSelection';
+
+const L = appRestyleThemeLight.colors;
 
 describe('useNotificationsSelection', () => {
   it('opens modal and calls markRead only for unread item', () => {
@@ -19,8 +23,8 @@ describe('useNotificationsSelection', () => {
             message: 'M1',
             time: 't',
             iconName: 'bell',
-            iconColor: '#000',
-            iconBackground: '#fff',
+            iconColor: L.notificationTitle,
+            iconBackground: L.notificationCardSurface,
             unread: true,
           },
           {
@@ -29,8 +33,8 @@ describe('useNotificationsSelection', () => {
             message: 'M2',
             time: 't',
             iconName: 'bell',
-            iconColor: '#000',
-            iconBackground: '#fff',
+            iconColor: L.notificationTitle,
+            iconBackground: L.notificationCardSurface,
             unread: false,
           },
         ],
@@ -80,8 +84,8 @@ describe('useNotificationsSelection', () => {
             message: 'M1',
             time: 't',
             iconName: 'bell',
-            iconColor: '#000',
-            iconBackground: '#fff',
+            iconColor: L.notificationTitle,
+            iconBackground: L.notificationCardSurface,
             unread: false,
           },
         ],
@@ -120,8 +124,8 @@ describe('useNotificationsSelection', () => {
             message: 'M1',
             time: 't',
             iconName: 'bell',
-            iconColor: '#000',
-            iconBackground: '#fff',
+            iconColor: L.notificationTitle,
+            iconBackground: L.notificationCardSurface,
             unread: false,
             actionUrl: 'satib://chats',
             actionLabel: 'Go',

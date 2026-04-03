@@ -3,7 +3,11 @@ import React from 'react';
 import { Alert } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
+
 import { NotificationFeedItem } from './NotificationFeedItem';
+
+const L = appRestyleThemeLight.colors;
 
 function WithProviders({ children }: React.PropsWithChildren) {
   return <SafeAreaProvider>{children}</SafeAreaProvider>;
@@ -19,8 +23,8 @@ export default {
           message: 'Пользователь оставил комментарий к вашему объявлению.',
           time: '12:07',
           iconName: 'message',
-          iconColor: '#111827',
-          iconBackground: '#E5E7EB',
+          iconColor: L.notificationTitle,
+          iconBackground: L.notificationFeedTrayNeutral,
           unread: true,
         }}
         onPress={(item) => Alert.alert('NotificationFeedItem fixture', `Open: ${item.id}`)}
@@ -36,8 +40,8 @@ export default {
           message: 'Платёж прошёл, доступ активирован.',
           time: '09:14',
           iconName: 'checkmark.circle',
-          iconColor: '#065F46',
-          iconBackground: '#D1FAE5',
+          iconColor: L.notificationFeedSuccessIcon,
+          iconBackground: L.notificationFeedSuccessWash,
           unread: false,
         }}
         onPress={(item) => Alert.alert('NotificationFeedItem fixture', `Open: ${item.id}`)}
@@ -53,12 +57,12 @@ export default {
           message: 'Проверьте настройки безопасности в профиле.',
           time: '2 дня назад',
           iconName: 'bell',
-          iconColor: '#92400E',
-          iconBackground: '#FEF3C7',
+          iconColor: L.notificationFeedCautionIcon,
+          iconBackground: L.notificationFeedCautionWash,
           unread: true,
           iconBadgeName: 'exclamationmark.triangle',
-          iconBadgeBackground: '#111827',
-          iconBadgeColor: '#FFFFFF',
+          iconBadgeBackground: L.notificationTitle,
+          iconBadgeColor: L.figmaTextInverse,
         }}
         onPress={(item) => Alert.alert('NotificationFeedItem fixture', `Open: ${item.id}`)}
       />
@@ -73,8 +77,8 @@ export default {
           message: 'Вам написали в чате.',
           time: 'сейчас',
           iconName: 'message',
-          iconColor: '#111827',
-          iconBackground: '#E5E7EB',
+          iconColor: L.notificationTitle,
+          iconBackground: L.notificationFeedTrayNeutral,
           avatarUri: 'https://picsum.photos/96',
           unread: true,
         }}
@@ -92,8 +96,8 @@ export default {
             'Очень длинный текст сообщения, чтобы проверить numberOfLines=2 и перенос. Тут ещё немного текста, чтобы точно ушло на вторую строку.',
           time: '12 ч назад',
           iconName: 'info.circle',
-          iconColor: '#1D4ED8',
-          iconBackground: '#DBEAFE',
+          iconColor: L.notificationFeedInfoIcon,
+          iconBackground: L.notificationFeedInfoWash,
           unread: false,
         }}
         onPress={(item) => Alert.alert('NotificationFeedItem fixture', `Open: ${item.id}`)}
@@ -109,8 +113,8 @@ export default {
           message: 'Так выглядит карточка, когда обработчик не передан.',
           time: 'вчера',
           iconName: 'bell',
-          iconColor: '#111827',
-          iconBackground: '#E5E7EB',
+          iconColor: L.notificationTitle,
+          iconBackground: L.notificationFeedTrayNeutral,
           unread: true,
         }}
       />

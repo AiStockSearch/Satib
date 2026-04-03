@@ -1,15 +1,8 @@
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
+
 import { buildNotificationSections, formatNotificationTime, mapLevelToPalette } from './notificationFeedVm';
 
-const colors = {
-  notificationFeedSuccessIcon: '#0f0',
-  notificationFeedSuccessWash: '#efe',
-  notificationFeedWarningIcon: '#ff0',
-  notificationFeedWarningWash: '#ffe',
-  notificationFeedHeartIcon: '#f00',
-  notificationFeedCriticalWash: '#fee',
-  notificationFeedInfoIcon: '#00f',
-  notificationFeedInfoWash: '#eef',
-} as any;
+const colors = appRestyleThemeLight.colors;
 
 describe('notificationFeedVm', () => {
   it('formats relative minutes/hours and falls back to date', () => {

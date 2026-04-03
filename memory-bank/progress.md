@@ -1,3 +1,9 @@
+## /build — Crystal Phase E residual (`crystal-phase-e-residual-2026-04-06`) — E-M5 partial (fixtures/tests, 2026-04-06)
+
+- **E-M5 (partial):** hex → `appRestyleThemeLight.colors` в `HomeRecommendationsGrid.fixture.tsx` / `HomeRecommendationsGrid.section.fixture.tsx`, `Home.integration.fixture.tsx`, `HomePushNotificationPrompt.fixture.tsx`, `Notifications.fixture.tsx` (+ `screenBg` из `settingsScreenCanvas` / `theme.colors` в Stateful demo), `NotificationFeedItem.fixture.tsx`, тесты `notificationFeedVm.test.ts`, `useNotificationsSelection.test.tsx`, `useNotificationsFeedSections.test.tsx`.
+- **Тесты:** `pnpm exec jest` (satib) — `notificationFeedVm`, `useNotificationsSelection`, `useNotificationsFeedSections`, `HomeRecommendationsGrid.test` — green.
+- **Дальше:** полный `rg` по glob `*.fixture.tsx` / `*.test.tsx` / `*.integration.fixture.tsx` в `satib` до DoD E-M5; затем E-M6 (RFC §Phase E table).
+
 ## /build — Crystal Phase E residual (`crystal-phase-e-residual-2026-04-06`) — E-M1 production (2026-04-06)
 
 - **E-M1 (prod):** Restyle/`useTheme` — `SortSelectWithSearch`, `HomeRecommendationsGrid`, `HomeSearchFakeHeader`; `ActivePromotionsModal.styles` border на `promotionStatusInsufficient`; `ListingDetailsSellerSection` — SVG stroke через плейсхолдер + `listingDetailsDecorativeIconStroke`.

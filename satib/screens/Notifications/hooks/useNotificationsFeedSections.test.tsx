@@ -1,20 +1,13 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import { renderHook } from '@testing-library/react-native';
 
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
+
 import { useNotificationsFeedSections } from './useNotificationsFeedSections';
 
 describe('useNotificationsFeedSections', () => {
   it('builds sections from pages and respects "now" for bucketing', () => {
-    const colors = {
-      notificationFeedSuccessIcon: '#0f0',
-      notificationFeedSuccessWash: '#efe',
-      notificationFeedWarningIcon: '#ff0',
-      notificationFeedWarningWash: '#ffe',
-      notificationFeedHeartIcon: '#f00',
-      notificationFeedCriticalWash: '#fee',
-      notificationFeedInfoIcon: '#00f',
-      notificationFeedInfoWash: '#eef',
-    } as any;
+    const colors = appRestyleThemeLight.colors;
 
     const now = new Date('2026-03-25T10:00:00.000Z');
     const pages = [
