@@ -4,6 +4,13 @@
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
+### Reflect (2026-04-03) — `profile-menu-badges-live-2026-04-03` (Level 1)
+
+- **Reflection:** `memory-bank/reflection/reflection-profile-menu-badges-live-2026-04-03.md`
+- **Решение (без отдельного ADR):** бейджи в меню Profile не из констант (`badgeCount: 5`), а из **React Query** — unread по чатам (тот же `queryKey`, что у Chats) + `useNotificationUnreadCountQuery({ enabled: isSignedIn })`; бейдж только при `count > 0`.
+- **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-profile-menu-badges-live-2026-04-03.md`
+- **Skill:** `.cursor/skills/satib-notifications/SKILL.md`
+
 ### Reflect (2026-04-03) — `notifications-invalidate-debounce-2026-04-03` (A5)
 
 - **Reflection:** `memory-bank/reflection/reflection-notifications-invalidate-debounce-2026-04-03.md`

@@ -1,3 +1,11 @@
+## Reflect — `profile-menu-badges-live-2026-04-03` (2026-04-03)
+
+- **Контекст:** одинаковые бейджи «5» у «Сообщения» и «Уведомления» на Profile — из **`badgeCount` в константах**, не из RQ invalidate.
+- **Код:** `profileMenu.ts` без мок-счётчиков; `Profile.connected` — `useQuery` чатов (`filter: 'all'`) + подсчёт unread, `useNotificationUnreadCountQuery({ enabled: isSignedIn })`; хук расширен `enabled`.
+- **Тесты:** `Profile.connected.test.tsx` (моки + `waitFor`).
+- **Доки:** `reflection-profile-menu-badges-live-2026-04-03.md`, `cursor-update-proposal-profile-menu-badges-live-2026-04-03.md`, skill `.cursor/skills/satib-notifications/SKILL.md`.
+- **Backlog:** optional loading UX для бейджа сообщений (`tasks.md`).
+
 ## Reflect — `notifications-invalidate-debounce-2026-04-03` (2026-04-03)
 
 - **ADR:** `adr-20260403-notifications-query-invalidate-debounce.md` (центральный debounce 400 ms, `invalidateNotificationListQueries`, без settings).

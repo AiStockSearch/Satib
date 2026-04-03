@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
-**Status**: 🔄 **Active:** нет блокирующей задачи; **последний /build:** `notifications-invalidate-debounce-2026-04-03` (A5: централизованный debounce `notifications:invalidate` + `invalidateNotificationListQueries` в `AppWrapper`); **эпик push (A–C) заархивирован:** `notifications-global-state-push-ux-2026-04-03` → `memory-bank/archive/2026-04-03T2200-notifications-global-state-push-ux-2026-04-03/`; **A5 (backlog эпика):** ✅ закрыт в коде  
-**Updated**: 2026-04-03 (`/reflect` notifications-invalidate-debounce A5)
+**Status**: 🔄 **Active:** нет блокирующей задачи; **последний /build:** `profile-menu-badges-live-2026-04-03` (убраны мок-бейджи «5» в `profileMenu`; `Profile.connected` — чаты unread + `useNotificationUnreadCountQuery({ enabled })`); **последний /reflect:** тот же task_id + skill `satib-notifications`  
+**Updated**: 2026-04-03 (`/reflect` profile-menu-badges-live)
 
 ### Crystal Phase E — full hex elimination (inventory)
 
@@ -60,6 +60,13 @@
   - **Hub:** `memory-bank/features/notifications-invalidate-debounce-2026-04-03/README.md`
   - **RFC:** канон обновлён § as-is / переиспользуемые модули; эпик `notifications-global-state-push-ux-2026-04-03` — строка Status (A5 ✅).
   - **Follow-up в коде:** `notifications-screen-copy-types` (типы `NotificationsScreenCopy`, deps `useMemo` в `Notifications.connected`).
+
+- [x] **Profile: живые бейджи «Сообщения» / «Уведомления»** [task_id: `profile-menu-badges-live-2026-04-03`; Level 1]
+  - **Reflection:** `memory-bank/reflection/reflection-profile-menu-badges-live-2026-04-03.md`
+  - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-profile-menu-badges-live-2026-04-03.md`
+  - **Skill:** `.cursor/skills/satib-notifications/SKILL.md` (инсайды по шине, RQ, Profile)
+  - **Код:** `satib/constants/profileMenu.ts`, `satib/screens/Profile/Profile.connected.tsx`, `satib/api/notification/useNotificationUnreadCountQuery.ts`, `Profile.connected.test.tsx`
+  - **ADR/R&D:** не требуются (Level 1); решение зафиксировано в reflection + `decisionLog.md`.
 
 - [x] **Satib Home: интеграция backend-запросов и drill-down** [task_id: `home-requests-integration-2026-04-03`]
   - RFC: `memory-bank/rfc/rfc-home-requests-integration-2026-04-03.md`
@@ -731,6 +738,8 @@
 - [x] [medium] [discovered-by: reflect] **Home UX:** сверка с RFC resilient → **закрыто** эпиком `home-tech-debt-resilience-2026-04-03`.
 
 - [x] [low] [discovered-by: reflect] **Home perf:** fan-out / lazy → **частично:** M6 (defer ads до дерева); lazy mount секций — отдельный backlog при метриках.
+
+- [ ] [low] [discovered-by: reflect] **Profile:** опционально показать состояние загрузки для бейджа «Сообщения», пока `getChats` не завершился (избежать «пусто → число» без пояснения). Scope: mobile | UX.
 
 - [ ] [low] [discovered-by: reflect] **Home E2E:** Maestro-сценарии для ленты / load-more / плохая сеть (после стабилизации UI). Scope: `tests`.
 
