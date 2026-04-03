@@ -3,6 +3,7 @@
 import React from 'react';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 import { QueryClientProvider } from '@tanstack/react-query';
+import { AxiosError } from 'axios';
 
 import { createAppQueryClient } from '@/api/reactQuery/queryClient';
 import { EventBus } from '@/core/events';
@@ -41,6 +42,8 @@ jest.mock('@react-navigation/native', () => {
   };
 });
 
+const mockMarkRead = jest.fn();
+
 jest.mock('@/api/notification/notificationApi', () => ({
   notificationApi: {
     getFeed: jest.fn().mockResolvedValue({
@@ -52,10 +55,17 @@ jest.mock('@/api/notification/notificationApi', () => ({
           dismissedAt: null,
           ui: { title: 'Feed T', message: 'Feed M' },
         },
+        {
+          id: 'n2',
+          createdAt: '2026-01-01T00:00:00.000Z',
+          readAt: null,
+          dismissedAt: null,
+          ui: { title: 'Second', message: 'Body2' },
+        },
       ],
       nextCursor: null,
     }),
-    markRead: jest.fn().mockResolvedValue({ success: true, unreadCount: 0 }),
+    markRead: (...args: unknown[]) => mockMarkRead(...args),
   },
 }));
 
@@ -71,8 +81,10 @@ const copy = {
   fallbackDescription: 'FD',
   loadingTitle: 'LT',
   loadingDescription: 'LD',
-  primaryLabel: 'Go',
+  primaryGoToList: 'Go',
+  primaryReadNext: 'Next',
   secondaryLabel: 'Close',
+  formatQueueProgress: (c: number, t: number) => `${c}/${t}`,
 };
 
 function wrapper({ children }: { children: React.ReactNode }) {
@@ -92,6 +104,7 @@ describe('useHomeNotificationPushPrompt', () => {
     __resetPushNotificationStagingStorageForTests();
     mockAuthState.isSignedIn = true;
     jest.clearAllMocks();
+    mockMarkRead.mockResolvedValue({ success: true, unreadCount: 0 });
   });
 
   it('shows modal and merges title from feed when promptPending (TC-D2 path)', async () => {
@@ -111,7 +124,7 @@ describe('useHomeNotificationPushPrompt', () => {
     await waitFor(() => {
       expect(result.current.modalTitle).toBe('Feed T');
     });
-    expect(result.current.modalDescription).toBe('Feed M');
+    expect(result.current.modalDescription).toContain('Feed M');
   });
 
   it('does not show modal when signed out (TC-D1)', () => {
@@ -128,7 +141,7 @@ describe('useHomeNotificationPushPrompt', () => {
     expect(result.current.modalVisible).toBe(false);
   });
 
-  it('primary triggers markRead and navigates to Notifications', async () => {
+  it('primary on single item triggers markRead and navigates to Notifications', async () => {
     recordPushStagingFromDelivery({
       meta: { type: 'notification', chatId: PUSH_NON_CHAT_CHAT_ID, eventId: 'n1' },
       notification: notifMinimal(),
@@ -146,9 +159,99 @@ describe('useHomeNotificationPushPrompt', () => {
       result.current.onPrimaryPress();
     });
 
-    expect(nav.navigate).toHaveBeenCalledWith('Notifications');
+    await waitFor(() => {
+      expect(nav.navigate).toHaveBeenCalledWith('Notifications');
+    });
 
-    const { notificationApi } = require('@/api/notification/notificationApi');
-    expect(notificationApi.markRead).toHaveBeenCalledWith('n1');
+    expect(mockMarkRead).toHaveBeenCalledWith('n1');
+  });
+
+  it('carousel (E2): two items — first primary does not navigate; second navigates', async () => {
+    recordPushStagingFromDelivery({
+      meta: { type: 'notification', chatId: PUSH_NON_CHAT_CHAT_ID, eventId: 'n1' },
+      notification: notifMinimal(),
+      isSignedIn: true,
+    });
+    recordPushStagingFromDelivery({
+      meta: { type: 'notification', chatId: PUSH_NON_CHAT_CHAT_ID, eventId: 'n2' },
+      notification: notifMinimal(),
+      isSignedIn: true,
+    });
+
+    const nav = { navigate: jest.fn() } as any;
+    const { result } = renderHook(() => useHomeNotificationPushPrompt(nav, copy), { wrapper });
+
+    await waitFor(() => {
+      expect(result.current.modalVisible).toBe(true);
+    });
+    expect(result.current.primaryLabel).toBe('Next');
+
+    await act(async () => {
+      result.current.onPrimaryPress();
+    });
+
+    await waitFor(() => {
+      expect(mockMarkRead).toHaveBeenCalledWith('n2');
+    });
+    expect(nav.navigate).not.toHaveBeenCalled();
+
+    await waitFor(() => {
+      expect(result.current.modalTitle).toBe('Feed T');
+    });
+
+    await act(async () => {
+      result.current.onPrimaryPress();
+    });
+
+    await waitFor(() => {
+      expect(nav.navigate).toHaveBeenCalledWith('Notifications');
+    });
+    expect(mockMarkRead).toHaveBeenCalledWith('n1');
+  });
+
+  it('404 on markRead removes id without navigating when more remain (EC-07)', async () => {
+    recordPushStagingFromDelivery({
+      meta: { type: 'notification', chatId: PUSH_NON_CHAT_CHAT_ID, eventId: 'n1' },
+      notification: notifMinimal(),
+      isSignedIn: true,
+    });
+    recordPushStagingFromDelivery({
+      meta: { type: 'notification', chatId: PUSH_NON_CHAT_CHAT_ID, eventId: 'gone' },
+      notification: notifMinimal(),
+      isSignedIn: true,
+    });
+
+    const err404 = new AxiosError('gone', '404', undefined, undefined, {
+      status: 404,
+      statusText: 'Not Found',
+      data: {},
+      headers: {},
+      config: {} as any,
+    });
+
+    mockMarkRead.mockImplementation((id: string) => {
+      if (id === 'gone') return Promise.reject(err404);
+      return Promise.resolve({ success: true, unreadCount: 0 });
+    });
+
+    const nav = { navigate: jest.fn() } as any;
+    const { result } = renderHook(() => useHomeNotificationPushPrompt(nav, copy), { wrapper });
+
+    await waitFor(() => {
+      expect(result.current.modalVisible).toBe(true);
+    });
+
+    await act(async () => {
+      result.current.onPrimaryPress();
+    });
+
+    await waitFor(() => {
+      expect(mockMarkRead).toHaveBeenCalledWith('gone');
+    });
+    expect(nav.navigate).not.toHaveBeenCalled();
+
+    await waitFor(() => {
+      expect(result.current.modalTitle).toBe('Feed T');
+    });
   });
 });

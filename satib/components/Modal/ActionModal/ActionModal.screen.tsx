@@ -19,6 +19,7 @@ export function ActionModalScreen({
   onPrimaryPress,
   onSecondaryPress,
   testIDPrefix,
+  primaryLoading = false,
 }: ActionModalScreenProps) {
   const theme = useTheme<AppRestyleTheme>();
   const styles = React.useMemo(() => createActionModalStyles(theme.colors), [theme.colors]);
@@ -39,6 +40,7 @@ export function ActionModalScreen({
           testID={`${testIDPrefix}-primary`}
           size='s'
           variant='destructive'
+          loading={primaryLoading}
         />
 
         <CtaButton

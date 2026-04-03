@@ -125,9 +125,10 @@
     - **scope:** mobile | **depends:** B1, B2  
     - **DoD:** C1–C2, TC-C1b; чтение превью из MMKV + RQ при наличии.
     - **Done (2026-04-03):** `Home.connected` + `ActionModal`; превью из feed RQ (enabled при видимой модалке) или staging title/body + loading/fallback; primary → `markRead` + `acknowledgeNotificationPrompt` + `navigate(Notifications)`; secondary → acknowledge; тип навигации — `NativeStackScreenProps<HomeStackParamList,'HomeFeed'>['navigation']`.
-  - [ ] **B4.** Карусель «next» + reconciliation — **этап 3**, после B1–B3 и стабильного push-payload.  
+  - [x] **B4.** Карусель «next» + reconciliation — **этап 3**, после B1–B3 и стабильного push-payload.  
     - **scope:** mobile | **depends:** B3  
     - **DoD:** E2, TC-E1.
+    - **Done (2026-04-03):** `removeStagingItemById` / `replaceStagingItems`; `pushStagingReconcile` (`collectNotificationIdsFromFeedPages`, `filterStagingItemsAgainstLoadedFeed` при `!hasNextPage`); хук — карусель (primary «Далее» пока в очереди >1, затем «Перейти»), прогресс «k из n», 404 → снятие id (EC-07); `ActionModal.primaryLoading`; тесты staging/reconcile/hook.
 
   **Phase C — контракты, гигиена, наблюдаемость**
   - [ ] **C1.** Документ backend-handoff: таблица полей FCM/APNs `data` (+ опц. `GET` по id).  

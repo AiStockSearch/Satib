@@ -94,6 +94,39 @@ export function clearPushStagingStore(storage?: ISyncStorageAdapter): void {
   s.removeItem(PUSH_NOTIFICATION_STAGING_JSON_KEY);
 }
 
+/** Удалить одну запись по id (EC-07 / карусель). Если список пуст — полный clear blob. */
+export function removeStagingItemById(id: string, storage?: ISyncStorageAdapter): void {
+  const s = storage ?? getPushNotificationStagingStorage();
+  const state = readPushStagingState(s);
+  if (!state) return;
+  const next = state.items.filter((x) => x.id !== id);
+  if (next.length === 0) {
+    clearPushStagingStore(s);
+    return;
+  }
+  s.setJson<PushStagingState>(PUSH_NOTIFICATION_STAGING_JSON_KEY, {
+    ...state,
+    items: next,
+    promptPending: true,
+  });
+}
+
+/** Заменить список (например после reconciliation); пустой — clear blob. */
+export function replaceStagingItems(items: PushStagingItem[], storage?: ISyncStorageAdapter): void {
+  const s = storage ?? getPushNotificationStagingStorage();
+  if (items.length === 0) {
+    clearPushStagingStore(s);
+    return;
+  }
+  const prev = readPushStagingState(s);
+  s.setJson<PushStagingState>(PUSH_NOTIFICATION_STAGING_JSON_KEY, {
+    schemaVersion: SCHEMA_VERSION,
+    items,
+    lastPushReceivedAt: prev?.lastPushReceivedAt,
+    promptPending: prev?.promptPending ?? true,
+  });
+}
+
 /**
  * B1 staging: product inbox pushes only (`type === 'notification'`).
  * Guest: id + timestamps only — no title/body (EC-01).

@@ -1,14 +1,21 @@
 import { useFocusEffect } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { useCallback, useMemo, useState } from 'react';
+import axios from 'axios';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { useMarkNotificationReadMutation, useNotificationFeedQuery } from '@/api/notification';
 import type { NotificationDto, NotificationFeedResponseDto } from '@/api/notification/notification.types';
 import {
   acknowledgeNotificationPrompt,
   readPushStagingState,
+  removeStagingItemById,
+  replaceStagingItems,
   type PushStagingItem,
 } from '@/core/notifications/pushNotificationStaging';
+import {
+  collectNotificationIdsFromFeedPages,
+  filterStagingItemsAgainstLoadedFeed,
+} from '@/core/notifications/pushStagingReconcile';
 import { useEventBusListener } from '@/core/react/AppCoreProvider';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { useAuth } from '@/navigation/auth/AuthContext';
@@ -21,8 +28,12 @@ export type HomeNotificationPushPromptCopy = {
   fallbackDescription: string;
   loadingTitle: string;
   loadingDescription: string;
-  primaryLabel: string;
+  /** Один элемент в очереди: прочитать и перейти в ленту. */
+  primaryGoToList: string;
+  /** Несколько: прочитать текущее и показать следующее (E2). */
+  primaryReadNext: string;
   secondaryLabel: string;
+  formatQueueProgress: (current: number, total: number) => string;
 };
 
 function findInPages(pages: NotificationFeedResponseDto[] | undefined, id: string): NotificationDto | undefined {
@@ -38,6 +49,7 @@ export function useHomeNotificationPushPrompt(navigation: HomeFeedNavigation, co
   const { isSignedIn } = useAuth();
   const [visible, setVisible] = useState(false);
   const [head, setHead] = useState<PushStagingItem | null>(null);
+  const batchTotalRef = useRef(0);
 
   const feedQuery = useNotificationFeedQuery({ limit: 20, onlyUnread: false }, { enabled: isSignedIn && visible });
 
@@ -71,10 +83,38 @@ export function useHomeNotificationPushPrompt(navigation: HomeFeedNavigation, co
     }
   });
 
+  useEffect(() => {
+    if (!visible) {
+      batchTotalRef.current = 0;
+      return;
+    }
+    if (head && batchTotalRef.current === 0) {
+      const n = readPushStagingState()?.items.length ?? 0;
+      if (n > 0) batchTotalRef.current = n;
+    }
+  }, [visible, head]);
+
+  /** RC-04 / TC-E1: после полной загрузки feed убрать id, которых нет в снимке страниц. */
+  useEffect(() => {
+    if (!visible || !isSignedIn) return;
+    if (!feedQuery.isSuccess || !feedQuery.data?.pages) return;
+    const st = readPushStagingState();
+    if (!st?.items.length) return;
+    const feedIds = collectNotificationIdsFromFeedPages(feedQuery.data.pages);
+    const filtered = filterStagingItemsAgainstLoadedFeed(st.items, feedIds, Boolean(feedQuery.hasNextPage));
+    if (filtered.length === st.items.length) return;
+    replaceStagingItems(filtered);
+    queueMicrotask(refresh);
+  }, [visible, isSignedIn, feedQuery.isSuccess, feedQuery.data?.pages, feedQuery.hasNextPage, refresh]);
+
   const feedMatch = useMemo(() => {
     if (!head) return undefined;
     return findInPages(feedQuery.data?.pages, head.id);
   }, [feedQuery.data?.pages, head]);
+
+  const queueLen = readPushStagingState()?.items.length ?? 0;
+  const batchTotal = batchTotalRef.current || queueLen;
+  const progressK = batchTotal > 0 && queueLen > 0 ? batchTotal - queueLen + 1 : 1;
 
   const modalTitle = useMemo(() => {
     if (!head) return '';
@@ -86,11 +126,27 @@ export function useHomeNotificationPushPrompt(navigation: HomeFeedNavigation, co
 
   const modalDescription = useMemo(() => {
     if (!head) return '';
-    if (feedMatch?.ui?.message) return feedMatch.ui.message;
-    if (head.body) return head.body;
-    if (feedQuery.isFetching) return copy.loadingDescription;
-    return copy.fallbackDescription;
-  }, [copy.fallbackDescription, copy.loadingDescription, feedMatch?.ui?.message, feedQuery.isFetching, head]);
+    let base = '';
+    if (feedMatch?.ui?.message) base = feedMatch.ui.message;
+    else if (head.body) base = head.body;
+    else if (feedQuery.isFetching) base = copy.loadingDescription;
+    else base = copy.fallbackDescription;
+    if (batchTotal > 1) {
+      return `${base}\n\n${copy.formatQueueProgress(progressK, batchTotal)}`;
+    }
+    return base;
+  }, [
+    batchTotal,
+    copy.fallbackDescription,
+    copy.formatQueueProgress,
+    copy.loadingDescription,
+    feedMatch?.ui?.message,
+    feedQuery.isFetching,
+    head,
+    progressK,
+  ]);
+
+  const primaryLabel = queueLen > 1 ? copy.primaryReadNext : copy.primaryGoToList;
 
   const closePrompt = useCallback(() => {
     acknowledgeNotificationPrompt();
@@ -98,15 +154,31 @@ export function useHomeNotificationPushPrompt(navigation: HomeFeedNavigation, co
     setHead(null);
   }, []);
 
+  const finalizeNavigate = useCallback(() => {
+    setVisible(false);
+    setHead(null);
+    navigation.navigate(APP_ROUTER.Notifications as never);
+  }, [navigation]);
+
   const onPrimaryPress = useCallback(() => {
-    if (!head) return;
-    markRead.mutate(head.id, {
-      onSettled: () => {
-        closePrompt();
-        navigation.navigate(APP_ROUTER.Notifications as never);
+    if (!head || markRead.isPending) return;
+    const id = head.id;
+    markRead.mutate(id, {
+      onSettled: (_data, err) => {
+        const is404 = axios.isAxiosError(err) && err.response?.status === 404;
+        if (err && !is404) return;
+
+        removeStagingItemById(id);
+        const after = readPushStagingState();
+        if (!after?.items.length) {
+          acknowledgeNotificationPrompt();
+          finalizeNavigate();
+          return;
+        }
+        refresh();
       },
     });
-  }, [closePrompt, head, markRead, navigation]);
+  }, [finalizeNavigate, head, markRead, refresh]);
 
   const onSecondaryPress = useCallback(() => {
     closePrompt();
@@ -116,9 +188,10 @@ export function useHomeNotificationPushPrompt(navigation: HomeFeedNavigation, co
     modalVisible: visible && !!head,
     modalTitle,
     modalDescription,
-    primaryLabel: copy.primaryLabel,
+    primaryLabel,
     secondaryLabel: copy.secondaryLabel,
     onPrimaryPress,
     onSecondaryPress,
+    primaryLoading: markRead.isPending,
   };
 }

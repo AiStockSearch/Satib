@@ -1,3 +1,9 @@
+## Build — `notifications-global-state-push-ux-2026-04-03` Phase B4 (2026-04-03)
+
+- **Код:** карусель в `useHomeNotificationPushPrompt` (очередь MMKV, primary «Далее» / «Перейти», прогресс, 404 → `removeStagingItemById`); сверка с feed при `!hasNextPage` через `pushStagingReconcile` + `replaceStagingItems`; `ActionModal` — `primaryLoading`.
+- **Тесты:** `pushStagingReconcile.test.ts`, расширены staging/hook tests; Jest green по затронутым suite.
+- **Memory bank:** `tasks.md` — B4 done.
+
 ## Build — `notifications-global-state-push-ux-2026-04-03` Phase B2+B3 (2026-04-03)
 
 - **Код:** `pushNotificationStaging` — `promptPending`, `acknowledgeNotificationPrompt`; `useNotificationFeedQuery` — опция `enabled`; хук `useHomeNotificationPushPrompt` (фокус Home, RQ превью, primary → POST read + навигация); `Home.connected` — `ActionModal` + Lingui; экспорт фасада в `core/notifications/index`.

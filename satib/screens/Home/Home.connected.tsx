@@ -59,8 +59,10 @@ export function HomeScreen({ navigation }: Props) {
       fallbackDescription: i18n._(t`Откройте список уведомлений, чтобы увидеть детали.`),
       loadingTitle: i18n._(t`Загрузка…`),
       loadingDescription: i18n._(t`Получаем текст уведомления…`),
-      primaryLabel: i18n._(t`Перейти`),
+      primaryGoToList: i18n._(t`Перейти`),
+      primaryReadNext: i18n._(t`Далее`),
       secondaryLabel: i18n._(t`Закрыть`),
+      formatQueueProgress: (current: number, total: number) => i18n._(t`${current} из ${total}`),
     }),
     [i18n]
   );
@@ -114,6 +116,7 @@ export function HomeScreen({ navigation }: Props) {
         secondaryLabel={pushPrompt.secondaryLabel}
         onPrimaryPress={pushPrompt.onPrimaryPress}
         onSecondaryPress={pushPrompt.onSecondaryPress}
+        primaryLoading={pushPrompt.primaryLoading}
         testIDPrefix='home-push-notification-prompt'
       />
     </View>

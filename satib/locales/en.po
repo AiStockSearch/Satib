@@ -176,6 +176,10 @@ msgstr ""
 msgid "{0} бонусов за это пополнение!"
 msgstr ""
 
+#: screens/Home/Home.connected.tsx:65
+msgid "{current} из {total}"
+msgstr ""
+
 #: components/Organisms/LegalFooter/LegalFooter.tsx:71
 msgid "© Satib, 2026. Все права защищены."
 msgstr ""
@@ -576,6 +580,10 @@ msgstr ""
 msgid "Готово"
 msgstr ""
 
+#: screens/Home/Home.connected.tsx:63
+msgid "Далее"
+msgstr ""
+
 #: screens/Payments/Payments.connected.tsx:115
 msgid "Действует до"
 msgstr ""
@@ -584,7 +592,7 @@ msgstr ""
 #~ msgid "Детали"
 #~ msgstr "Details"
 
-#: screens/Home/Home.connected.tsx:94
+#: screens/Home/Home.connected.tsx:96
 msgid "Добавьте объявление"
 msgstr ""
 
@@ -638,7 +646,7 @@ msgstr ""
 msgid "За городом, охраняемый посёлок"
 msgstr ""
 
-#: screens/Home/Home.connected.tsx:90
+#: screens/Home/Home.connected.tsx:92
 #: screens/Notifications/Notifications.connected.tsx:44
 msgid "Загрузка..."
 msgstr ""
@@ -663,7 +671,7 @@ msgstr ""
 #: screens/Chats/Chats.connected.tsx:170
 #: screens/Chats/Chats.connected.tsx:181
 #: screens/CreateListingScreen.tsx:67
-#: screens/Home/Home.connected.tsx:63
+#: screens/Home/Home.connected.tsx:64
 #: screens/Notifications/Notifications.connected.tsx:48
 #: screens/Payments/components/PaymentsSearchModal/PaymentsSearchModal.tsx:59
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:145
@@ -951,7 +959,7 @@ msgstr ""
 msgid "Наши ценности"
 msgstr ""
 
-#: screens/Home/Home.connected.tsx:92
+#: screens/Home/Home.connected.tsx:94
 #: screens/Notifications/Notifications.connected.tsx:45
 msgid "Не надо печалиться, мы уже работаем над этим делом и готовим списки для отображения"
 msgstr ""
@@ -1066,7 +1074,7 @@ msgstr ""
 msgid "Новые объявления не найдены"
 msgstr ""
 
-#: screens/Home/Home.connected.tsx:95
+#: screens/Home/Home.connected.tsx:97
 msgid "Новые объявления появятся позже в этом разделе после модерации и утверждения"
 msgstr ""
 

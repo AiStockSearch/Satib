@@ -11,6 +11,7 @@ import {
   PUSH_NOTIFICATION_STAGING_JSON_KEY,
   readPushStagingState,
   recordPushStagingFromDelivery,
+  removeStagingItemById,
 } from './pushNotificationStaging';
 
 function notif(overrides: Partial<Notifications.Notification> & { title?: string; body?: string }): Notifications.Notification {
@@ -144,6 +145,27 @@ describe('pushNotificationStaging', () => {
     });
     expect(readPushStagingState(storage)).not.toBeNull();
     clearPushStagingStore(storage);
+    expect(readPushStagingState(storage)).toBeNull();
+  });
+
+  it('removeStagingItemById drops one id and clears when empty', () => {
+    const storage = createSyncStorage({ id: 'test-push-staging-remove' });
+    recordPushStagingFromDelivery({
+      storage,
+      meta: { type: 'notification', chatId: PUSH_NON_CHAT_CHAT_ID, eventId: 'a' },
+      notification: notif({}),
+      isSignedIn: true,
+    });
+    recordPushStagingFromDelivery({
+      storage,
+      meta: { type: 'notification', chatId: PUSH_NON_CHAT_CHAT_ID, eventId: 'b' },
+      notification: notif({}),
+      isSignedIn: true,
+    });
+    expect(readPushStagingState(storage)?.items.map((x) => x.id)).toEqual(['b', 'a']);
+    removeStagingItemById('b', storage);
+    expect(readPushStagingState(storage)?.items.map((x) => x.id)).toEqual(['a']);
+    removeStagingItemById('a', storage);
     expect(readPushStagingState(storage)).toBeNull();
   });
 

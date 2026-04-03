@@ -20,6 +20,7 @@ jest.mock('./hooks', () => ({
     secondaryLabel: 'Закрыть',
     onPrimaryPress: () => undefined,
     onSecondaryPress: () => undefined,
+    primaryLoading: false,
   }),
   useHomeBackendViewModel: () => ({
     vm: {
