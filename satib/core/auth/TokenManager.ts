@@ -52,12 +52,37 @@ export class TokenManager implements ITokenManager {
 
   constructor(private readonly secureStorage: ISecureStorageAdapter) {}
 
+  private async delay(ms: number): Promise<void> {
+    await new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
   async hydrateFromSecureStore(): Promise<void> {
-    const [accessToken, refreshToken, realmRaw] = await Promise.all([
-      this.secureStorage.getItem(SECURE_STORAGE_KEYS.accessToken),
-      this.secureStorage.getItem(SECURE_STORAGE_KEYS.refreshToken),
-      this.secureStorage.getItem(SECURE_STORAGE_KEYS.authSessionRealm),
-    ]);
+    const maxAttempts = 3;
+    let lastError: unknown = null;
+    let accessToken: string | null = null;
+    let refreshToken: string | null = null;
+    let realmRaw: string | null = null;
+
+    for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+      try {
+        [accessToken, refreshToken, realmRaw] = await Promise.all([
+          this.secureStorage.getItem(SECURE_STORAGE_KEYS.accessToken),
+          this.secureStorage.getItem(SECURE_STORAGE_KEYS.refreshToken),
+          this.secureStorage.getItem(SECURE_STORAGE_KEYS.authSessionRealm),
+        ]);
+        lastError = null;
+        break;
+      } catch (error) {
+        lastError = error;
+        if (attempt < maxAttempts) {
+          await this.delay(120);
+        }
+      }
+    }
+
+    if (lastError) {
+      throw lastError;
+    }
 
     this.accessToken = accessToken;
     this.refreshToken = refreshToken;
@@ -118,6 +143,25 @@ export class TokenManager implements ITokenManager {
     this.refreshTokensFn = fn;
   }
 
+  private isTransientRefreshError(error: unknown): boolean {
+    if (!error || typeof error !== 'object') return false;
+    const maybeCode = 'code' in error ? (error as { code?: unknown }).code : undefined;
+    const maybeIsAxiosError =
+      'isAxiosError' in error ? (error as { isAxiosError?: unknown }).isAxiosError : undefined;
+    const maybeResponse = 'response' in error ? (error as { response?: { status?: unknown } }).response : undefined;
+    const maybeMessage = 'message' in error ? (error as { message?: unknown }).message : undefined;
+
+    const code = typeof maybeCode === 'string' ? maybeCode : null;
+    const isAxiosError = maybeIsAxiosError === true;
+    const hasResponse = !!maybeResponse;
+    const message = typeof maybeMessage === 'string' ? maybeMessage.toLowerCase() : '';
+
+    if (code === 'ECONNABORTED' || code === 'ERR_NETWORK' || code === 'ETIMEDOUT') return true;
+    if (isAxiosError && !hasResponse) return true;
+    if (message.includes('network error') || message.includes('timeout')) return true;
+    return false;
+  }
+
   async refreshAccessToken(): Promise<string> {
     if (this.refreshInFlightPromise) return this.refreshInFlightPromise;
 
@@ -147,6 +191,9 @@ export class TokenManager implements ITokenManager {
 
         return result.accessToken;
       } catch (e) {
+        if (this.isTransientRefreshError(e)) {
+          throw e;
+        }
         await this.clearTokens('refresh_failed');
         throw e;
       } finally {
