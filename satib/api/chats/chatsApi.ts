@@ -2,6 +2,15 @@ import { createAuthenticatedAxiosClient } from '@/api/http/axiosClient';
 import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
 import { redactFields } from '@/core/logger/Logger';
 import { generateIdempotencyKey } from '@/utils/idempotencyKey';
+import {
+  getChatMessageDeletePath,
+  getChatMessageEditPath,
+  getChatMessageReadPath,
+  getChatMessagesPath,
+  getCreateChatPath,
+  getSendChatMessagePath,
+  getChatsPath,
+} from './chatsEndpoints';
 
 export type CreateChatDto = { adId: string };
 export type CreateChatResponseDto = {
@@ -73,7 +82,7 @@ export function createChatsApi(deps: ChatsApiDeps = {}) {
 
   async function getChats(params: GetChatsParams = {}): Promise<ChatListItemDto[]> {
     if (shouldLog) logger.info('chats.list.request', redactFields({ params }));
-    const resp = await http.get<ChatListItemDto[]>('/chats', { params });
+    const resp = await http.get<ChatListItemDto[]>(getChatsPath(), { params });
     if (shouldLog)
       logger.info(
         'chats.list.response',
@@ -85,14 +94,14 @@ export function createChatsApi(deps: ChatsApiDeps = {}) {
   async function createChat(adId: string): Promise<CreateChatResponseDto> {
     const payload: CreateChatDto = { adId };
     if (shouldLog) logger.info('chats.create.request', redactFields({ adId }));
-    const resp = await http.post<CreateChatResponseDto>('/chats', payload);
+    const resp = await http.post<CreateChatResponseDto>(getCreateChatPath(), payload);
     if (shouldLog) logger.info('chats.create.response', redactFields({ status: resp.status, chatId: resp.data?.chatId, adId }));
     return resp.data;
   }
 
   async function getMessages(chatId: string, params: GetMessagesParams = {}): Promise<MessageDto[]> {
     if (shouldLog) logger.info('chats.messages.list.request', redactFields({ chatId, params }));
-    const resp = await http.get<MessageDto[]>(`/chats/${encodeURIComponent(chatId)}/messages`, { params });
+    const resp = await http.get<MessageDto[]>(getChatMessagesPath(chatId), { params });
     if (shouldLog) logger.info('chats.messages.list.response', redactFields({ chatId, status: resp.status, count: Array.isArray(resp.data) ? resp.data.length : null }));
     return resp.data;
   }
@@ -101,7 +110,7 @@ export function createChatsApi(deps: ChatsApiDeps = {}) {
     const payload: CreateMessageDto = { content };
     const idempotencyKey = generateIdempotencyKey();
     if (shouldLog) logger.info('chats.messages.send.request', redactFields({ chatId, contentLength: content.length, idempotencyKey }));
-    const resp = await http.post<MessageDto>(`/chats/${encodeURIComponent(chatId)}/messages`, payload, {
+    const resp = await http.post<MessageDto>(getSendChatMessagePath(chatId), payload, {
       headers: { 'Idempotency-Key': idempotencyKey },
     });
     if (shouldLog) logger.info('chats.messages.send.response', redactFields({ chatId, status: resp.status, messageId: resp.data?.id }));
@@ -110,21 +119,21 @@ export function createChatsApi(deps: ChatsApiDeps = {}) {
 
   async function markMessageRead(messageId: string): Promise<MarkMessageReadResponseDto> {
     if (shouldLog) logger.info('chats.messages.read.request', redactFields({ messageId }));
-    const resp = await http.patch<MarkMessageReadResponseDto>(`/messages/${encodeURIComponent(messageId)}/read`);
+    const resp = await http.patch<MarkMessageReadResponseDto>(getChatMessageReadPath(messageId));
     if (shouldLog) logger.info('chats.messages.read.response', redactFields({ messageId, status: resp.status, ok: resp.data?.ok }));
     return resp.data;
   }
 
   async function deleteMessage(messageId: string): Promise<{ ok: true; messageId: string }> {
     if (shouldLog) logger.info('chats.messages.delete.request', redactFields({ messageId }));
-    const resp = await http.delete<{ ok: true; messageId: string }>(`/messages/${encodeURIComponent(messageId)}`);
+    const resp = await http.delete<{ ok: true; messageId: string }>(getChatMessageDeletePath(messageId));
     if (shouldLog) logger.info('chats.messages.delete.response', redactFields({ messageId, status: resp.status, ok: resp.data?.ok }));
     return resp.data;
   }
 
   async function editMessage(messageId: string, content: string): Promise<MessageDto> {
     if (shouldLog) logger.info('chats.messages.edit.request', redactFields({ messageId, contentLength: content.length }));
-    const resp = await http.patch<MessageDto>(`/messages/${encodeURIComponent(messageId)}`, { content });
+    const resp = await http.patch<MessageDto>(getChatMessageEditPath(messageId), { content });
     if (shouldLog) logger.info('chats.messages.edit.response', redactFields({ messageId, status: resp.status }));
     return resp.data;
   }

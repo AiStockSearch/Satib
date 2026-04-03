@@ -1,4 +1,15 @@
 import { createAuthenticatedAxiosClient } from '@/api/http/axiosClient';
+import {
+  getCreateReviewPath,
+  getCreateSellerReplyPath,
+  getDeleteReviewPath,
+  getDeleteSellerReplyPath,
+  getListReviewReportsPath,
+  getReportReviewPath,
+  getReviewByIdPath,
+  getReviewsByAdPath,
+  getReviewsBySellerPath,
+} from '@/api/reviews/reviewsEndpoints';
 import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
 import { redactFields } from '@/core/logger/Logger';
 
@@ -40,7 +51,7 @@ export function createReviewsApi(deps: ReviewsApiDeps = {}) {
     if (shouldLog) {
       logger.info('reviews.bySeller.request', redactFields({ sellerId, ...query }));
     }
-    const resp = await http.get<CursorPaginatedReviewsResponseDto>(`/reviews/by-seller/${encodeURIComponent(sellerId)}`, {
+    const resp = await http.get<CursorPaginatedReviewsResponseDto>(getReviewsBySellerPath(sellerId), {
       params: compactQuery(query),
     });
     if (shouldLog) {
@@ -54,7 +65,7 @@ export function createReviewsApi(deps: ReviewsApiDeps = {}) {
     if (shouldLog) {
       logger.info('reviews.byAd.request', redactFields({ adId, ...query }));
     }
-    const resp = await http.get<CursorPaginatedReviewsResponseDto>(`/reviews/by-ad/${encodeURIComponent(adId)}`, {
+    const resp = await http.get<CursorPaginatedReviewsResponseDto>(getReviewsByAdPath(adId), {
       params: compactQuery(query),
     });
     if (shouldLog) {
@@ -66,7 +77,7 @@ export function createReviewsApi(deps: ReviewsApiDeps = {}) {
   /** GET /reviews/:id — один отзыв. */
   async function getReviewById(reviewId: string): Promise<ReviewPublicDto> {
     if (shouldLog) logger.info('reviews.getOne.request', redactFields({ reviewId }));
-    const resp = await http.get<ReviewPublicDto>(`/reviews/${encodeURIComponent(reviewId)}`);
+    const resp = await http.get<ReviewPublicDto>(getReviewByIdPath(reviewId));
     if (shouldLog) logger.info('reviews.getOne.response', redactFields({ reviewId, status: resp.status }));
     return resp.data;
   }
@@ -76,7 +87,7 @@ export function createReviewsApi(deps: ReviewsApiDeps = {}) {
     if (shouldLog) {
       logger.info('reviews.create.request', redactFields({ adId: body.adId, rating: body.rating, commentLen: body.comment.length }));
     }
-    const resp = await http.post<ReviewDto>('/reviews', body);
+    const resp = await http.post<ReviewDto>(getCreateReviewPath(), body);
     if (shouldLog) {
       logger.info('reviews.create.response', redactFields({ status: resp.status, id: resp.data?.id }));
     }
@@ -86,7 +97,7 @@ export function createReviewsApi(deps: ReviewsApiDeps = {}) {
   /** DELETE /reviews/:id — удаление (роль/права по бэкенду). */
   async function deleteReview(reviewId: string): Promise<void> {
     if (shouldLog) logger.info('reviews.delete.request', redactFields({ reviewId }));
-    await http.delete(`/reviews/${encodeURIComponent(reviewId)}`);
+    await http.delete(getDeleteReviewPath(reviewId));
     if (shouldLog) logger.info('reviews.delete.response', redactFields({ reviewId, ok: true }));
   }
 
@@ -95,7 +106,7 @@ export function createReviewsApi(deps: ReviewsApiDeps = {}) {
     if (shouldLog) {
       logger.info('reviews.reply.create.request', redactFields({ reviewId, textLen: body.text.length }));
     }
-    const resp = await http.post<ReviewReplyDto>(`/reviews/${encodeURIComponent(reviewId)}/reply`, body);
+    const resp = await http.post<ReviewReplyDto>(getCreateSellerReplyPath(reviewId), body);
     if (shouldLog) {
       logger.info('reviews.reply.create.response', redactFields({ reviewId, status: resp.status, id: resp.data?.id }));
     }
@@ -105,7 +116,7 @@ export function createReviewsApi(deps: ReviewsApiDeps = {}) {
   /** DELETE /reviews/:reviewId/reply — удалить ответ продавца. */
   async function deleteSellerReply(reviewId: string): Promise<void> {
     if (shouldLog) logger.info('reviews.reply.delete.request', redactFields({ reviewId }));
-    await http.delete(`/reviews/${encodeURIComponent(reviewId)}/reply`);
+    await http.delete(getDeleteSellerReplyPath(reviewId));
     if (shouldLog) logger.info('reviews.reply.delete.response', redactFields({ reviewId, ok: true }));
   }
 
@@ -114,7 +125,7 @@ export function createReviewsApi(deps: ReviewsApiDeps = {}) {
     if (shouldLog) {
       logger.info('reviews.report.create.request', redactFields({ reviewId, reasonLen: body.reason.length }));
     }
-    const resp = await http.post<ReviewReportDto>(`/reviews/${encodeURIComponent(reviewId)}/report`, body);
+    const resp = await http.post<ReviewReportDto>(getReportReviewPath(reviewId), body);
     if (shouldLog) {
       logger.info('reviews.report.create.response', redactFields({ reviewId, status: resp.status, id: resp.data?.id }));
     }
@@ -124,7 +135,7 @@ export function createReviewsApi(deps: ReviewsApiDeps = {}) {
   /** GET /reviews/:reviewId/reports — список жалоб по отзыву (права по бэкенду). */
   async function listReviewReports(reviewId: string): Promise<ReviewReportsListDto> {
     if (shouldLog) logger.info('reviews.reports.list.request', redactFields({ reviewId }));
-    const resp = await http.get<ReviewReportsListDto>(`/reviews/${encodeURIComponent(reviewId)}/reports`);
+    const resp = await http.get<ReviewReportsListDto>(getListReviewReportsPath(reviewId));
     if (shouldLog) {
       logger.info('reviews.reports.list.response', redactFields({ reviewId, status: resp.status, count: resp.data?.items?.length }));
     }

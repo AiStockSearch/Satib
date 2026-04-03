@@ -1,4 +1,5 @@
 import { createAuthenticatedAxiosClient } from '@/api/http/axiosClient';
+import { getComplaintsCreatePath } from '@/api/complaints/complaintsEndpoints';
 import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
 import { redactFields } from '@/core/logger/Logger';
 
@@ -35,7 +36,7 @@ export function createComplaintsApi(deps: ComplaintsApiDeps = {}) {
     if (shouldLog) {
       logger.info('complaints.create.request', redactFields({ type: body.type, objectId: body.objectId, reasonLen: body.reason?.length, textLen: body.text?.length }));
     }
-    const resp = await http.post<ComplaintDto>('/complaints', body);
+    const resp = await http.post<ComplaintDto>(getComplaintsCreatePath(), body);
     if (shouldLog) {
       logger.info('complaints.create.response', redactFields({ status: resp.status, id: resp.data?.id }));
     }

@@ -1,4 +1,5 @@
 export * from './notification.types';
+export * from './notificationEndpoints';
 export * from './notificationApi';
 export * from './useNotificationFeedQuery';
 export * from './useNotificationUnreadCountQuery';

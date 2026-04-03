@@ -11,3 +11,5 @@ export type {
   GetMessagesParams,
 } from './chatsApi';
 
+export * from './chatsEndpoints';
+

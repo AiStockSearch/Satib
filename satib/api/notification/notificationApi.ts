@@ -1,4 +1,14 @@
 import { createAuthenticatedAxiosClient } from '@/api/http/axiosClient';
+import {
+  getNotificationDismissLogPath,
+  getNotificationDismissPath,
+  getNotificationFeedPath,
+  getNotificationPushTokenPath,
+  getNotificationReadAllPath,
+  getNotificationReadLogPath,
+  getNotificationReadPath,
+  getNotificationUnreadCountPath,
+} from '@/api/notification/notificationEndpoints';
 import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
 import { redactFields } from '@/core/logger/Logger';
 
@@ -28,50 +38,66 @@ export function createNotificationApi(deps: NotificationApiDeps = {}) {
       cursor: query.cursor,
     };
 
-    logger.info('notification.feed.request', redactFields({ endpoint: '/notification/feed', params: { ...params, cursor: params.cursor ? '<cursor>' : null } }));
-    const resp = await http.get<NotificationFeedResponseDto>('/notification/feed', { params });
-    logger.info('notification.feed.response', redactFields({ endpoint: '/notification/feed', status: resp.status, itemsCount: Array.isArray(resp.data?.items) ? resp.data.items.length : null, hasNextCursor: Boolean(resp.data?.nextCursor) }));
+    logger.info('notification.feed.request', redactFields({ endpoint: getNotificationFeedPath(), params: { ...params, cursor: params.cursor ? '<cursor>' : null } }));
+    const resp = await http.get<NotificationFeedResponseDto>(getNotificationFeedPath(), { params });
+    logger.info('notification.feed.response', redactFields({ endpoint: getNotificationFeedPath(), status: resp.status, itemsCount: Array.isArray(resp.data?.items) ? resp.data.items.length : null, hasNextCursor: Boolean(resp.data?.nextCursor) }));
     return resp.data;
   }
 
   async function getUnreadCount(): Promise<UnreadCountDto> {
-    logger.info('notification.unread_count.request', redactFields({ endpoint: '/notification/unread-count' }));
-    const resp = await http.get<UnreadCountDto>('/notification/unread-count');
-    logger.info('notification.unread_count.response', redactFields({ endpoint: '/notification/unread-count', status: resp.status, count: (resp.data as any)?.count }));
+    logger.info('notification.unread_count.request', redactFields({ endpoint: getNotificationUnreadCountPath() }));
+    const resp = await http.get<UnreadCountDto>(getNotificationUnreadCountPath());
+    logger.info('notification.unread_count.response', redactFields({ endpoint: getNotificationUnreadCountPath(), status: resp.status, count: (resp.data as any)?.count }));
     return resp.data;
   }
 
   async function markRead(id: string): Promise<MutationResultDto> {
-    logger.info('notification.read.request', redactFields({ endpoint: '/notification/{id}/read' }));
-    const resp = await http.post<MutationResultDto>(`/notification/${encodeURIComponent(id)}/read`);
-    logger.info('notification.read.response', redactFields({ endpoint: '/notification/{id}/read', status: resp.status, success: resp.data?.success, unreadCount: resp.data?.unreadCount }));
+    logger.info('notification.read.request', redactFields({ endpoint: getNotificationReadLogPath() }));
+    const resp = await http.post<MutationResultDto>(getNotificationReadPath(id));
+    logger.info(
+      'notification.read.response',
+      redactFields({
+        endpoint: getNotificationReadLogPath(),
+        status: resp.status,
+        success: resp.data?.success,
+        unreadCount: resp.data?.unreadCount,
+      })
+    );
     return resp.data;
   }
 
   async function dismiss(id: string): Promise<MutationResultDto> {
-    logger.info('notification.dismiss.request', redactFields({ endpoint: '/notification/{id}/dismiss' }));
-    const resp = await http.post<MutationResultDto>(`/notification/${encodeURIComponent(id)}/dismiss`);
-    logger.info('notification.dismiss.response', redactFields({ endpoint: '/notification/{id}/dismiss', status: resp.status, success: resp.data?.success, unreadCount: resp.data?.unreadCount }));
+    logger.info('notification.dismiss.request', redactFields({ endpoint: getNotificationDismissLogPath() }));
+    const resp = await http.post<MutationResultDto>(getNotificationDismissPath(id));
+    logger.info(
+      'notification.dismiss.response',
+      redactFields({
+        endpoint: getNotificationDismissLogPath(),
+        status: resp.status,
+        success: resp.data?.success,
+        unreadCount: resp.data?.unreadCount,
+      })
+    );
     return resp.data;
   }
 
   async function readAll(): Promise<MutationResultDto> {
-    logger.info('notification.read_all.request', redactFields({ endpoint: '/notification/read-all' }));
-    const resp = await http.post<MutationResultDto>('/notification/read-all');
-    logger.info('notification.read_all.response', redactFields({ endpoint: '/notification/read-all', status: resp.status, success: resp.data?.success, unreadCount: resp.data?.unreadCount }));
+    logger.info('notification.read_all.request', redactFields({ endpoint: getNotificationReadAllPath() }));
+    const resp = await http.post<MutationResultDto>(getNotificationReadAllPath());
+    logger.info('notification.read_all.response', redactFields({ endpoint: getNotificationReadAllPath(), status: resp.status, success: resp.data?.success, unreadCount: resp.data?.unreadCount }));
     return resp.data;
   }
 
   async function registerPushToken(input: RegisterPushTokenDto): Promise<RegisterPushTokenResultDto> {
     logger.info(
       'notification.push_token.register.request',
-      redactFields({ endpoint: '/notification/push-token', platform: input.platform }),
+      redactFields({ endpoint: getNotificationPushTokenPath(), platform: input.platform }),
     );
 
-    const resp = await http.post<RegisterPushTokenResultDto>('/notification/push-token', input);
+    const resp = await http.post<RegisterPushTokenResultDto>(getNotificationPushTokenPath(), input);
     logger.info(
       'notification.push_token.register.response',
-      redactFields({ endpoint: '/notification/push-token', status: resp.status, success: resp.data?.success }),
+      redactFields({ endpoint: getNotificationPushTokenPath(), status: resp.status, success: resp.data?.success }),
     );
     return resp.data;
   }

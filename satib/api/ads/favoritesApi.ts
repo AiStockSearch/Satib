@@ -1,4 +1,5 @@
 import { createAuthenticatedAxiosClient } from '@/api/http/axiosClient';
+import { getCheckFavoritePath, getFavoritePath } from '@/api/ads/adsEndpoints';
 import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
 import { redactFields } from '@/core/logger/Logger';
 
@@ -17,21 +18,21 @@ export function createFavoritesApi(deps: FavoritesApiDeps = {}) {
 
   async function check(adId: string): Promise<CheckFavoriteResponseDto> {
     if (shouldLog) logger.info('favorites.check.request', redactFields({ adId }));
-    const resp = await http.get<CheckFavoriteResponseDto>(`/ads/favorites/check/${encodeURIComponent(adId)}`);
+    const resp = await http.get<CheckFavoriteResponseDto>(getCheckFavoritePath(adId));
     if (shouldLog) logger.info('favorites.check.response', redactFields({ adId, status: resp.status, isFavorite: resp.data?.isFavorite }));
     return resp.data;
   }
 
   async function add(adId: string): Promise<AddFavoriteResponseDto> {
     if (shouldLog) logger.info('favorites.add.request', redactFields({ adId }));
-    const resp = await http.post<AddFavoriteResponseDto>(`/ads/favorites/${encodeURIComponent(adId)}`, {});
+    const resp = await http.post<AddFavoriteResponseDto>(getFavoritePath(adId), {});
     if (shouldLog) logger.info('favorites.add.response', redactFields({ adId, status: resp.status, added: resp.data?.added, alreadyInFavorites: resp.data?.alreadyInFavorites }));
     return resp.data;
   }
 
   async function remove(adId: string): Promise<RemoveFavoriteResponseDto> {
     if (shouldLog) logger.info('favorites.remove.request', redactFields({ adId }));
-    const resp = await http.delete<RemoveFavoriteResponseDto>(`/ads/favorites/${encodeURIComponent(adId)}`);
+    const resp = await http.delete<RemoveFavoriteResponseDto>(getFavoritePath(adId));
     if (shouldLog) logger.info('favorites.remove.response', redactFields({ adId, status: resp.status, removed: resp.data?.removed }));
     return resp.data;
   }

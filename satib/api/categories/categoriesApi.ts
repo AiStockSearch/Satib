@@ -1,4 +1,5 @@
-import { createPublicAxiosClient } from '@/api/http/axiosClient';
+import { createAuthenticatedAxiosClient } from '@/api/http/axiosClient';
+import { getCategoryByIdPath, getCategoriesTreePath } from '@/api/categories/categoriesEndpoints';
 
 type CategoriesApiDeps = {
   baseUrl?: string | null;
@@ -40,6 +41,15 @@ export type GetCategoriesTreeParams = {
   market: string;
   locale: string;
   version?: string;
+  /**
+   * Ограничивает глубину нормализации `children`.
+   * `root` имеет глубину 0.
+   *
+   * Пример: `normalizeDepth=1` значит:
+   * - нормализуем `root.children`
+   * - но не рекурсивно идём дальше по вложенным `children`
+   */
+  normalizeDepth?: number;
 };
 
 export type GetCategoryByIdParams = {
@@ -49,12 +59,13 @@ export type GetCategoryByIdParams = {
   version?: number;
 };
 
-function normalizeCategoryTreeNode(input: unknown): CategoryTreeNodeDto {
+function normalizeCategoryTreeNode(input: unknown, depth: number, maxDepth: number): CategoryTreeNodeDto {
   if (!input || typeof input !== 'object') {
     return { id: 'root', slug: null, title: null, children: [] };
   }
   const x = input as any;
-  const children = Array.isArray(x.children) ? x.children.map(normalizeCategoryTreeNode) : [];
+  const children =
+    depth < maxDepth && Array.isArray(x.children) ? x.children.map((c: unknown) => normalizeCategoryTreeNode(c, depth + 1, maxDepth)) : [];
   const breadcrumbs = Array.isArray(x.breadcrumbs)
     ? x.breadcrumbs
         .filter((b: any) => b && typeof b === 'object')
@@ -82,9 +93,9 @@ function normalizeCategoryTreeNode(input: unknown): CategoryTreeNodeDto {
   };
 }
 
-function normalizeCategoriesTreeResponse(input: unknown): CategoriesTreeResponseDto {
+function normalizeCategoriesTreeResponse(input: unknown, maxDepth: number): CategoriesTreeResponseDto {
   if (!input || typeof input !== 'object') {
-    return { market: 'UZ', version: 0, locale: 'ru', root: normalizeCategoryTreeNode(null) };
+    return { market: 'UZ', version: 0, locale: 'ru', root: normalizeCategoryTreeNode(null, 0, maxDepth) };
   }
   const x = input as any;
   const rawTreeRoot = x.tree?.root ?? x.root ?? null;
@@ -92,7 +103,7 @@ function normalizeCategoriesTreeResponse(input: unknown): CategoriesTreeResponse
     market: typeof x.market === 'string' ? x.market : 'UZ',
     version: typeof x.version === 'number' ? x.version : 0,
     locale: typeof x.locale === 'string' ? x.locale : 'ru',
-    root: normalizeCategoryTreeNode(rawTreeRoot),
+    root: normalizeCategoryTreeNode(rawTreeRoot, 0, maxDepth),
   };
 }
 
@@ -119,17 +130,19 @@ function normalizeCategoryCardResponse(id: string, input: unknown): CategoryCard
 }
 
 export function createCategoriesApi(deps: CategoriesApiDeps = {}) {
-  const http = createPublicAxiosClient({ baseUrl: deps.baseUrl });
+  // Для категорий требуется Bearer-авторизация, иначе backend может отдавать 401.
+  const http = createAuthenticatedAxiosClient({ baseUrl: deps.baseUrl });
 
   async function getCategoriesTree(params: GetCategoriesTreeParams): Promise<CategoriesTreeResponseDto> {
-    const resp = await http.get('/categories/tree', {
+    const resp = await http.get(getCategoriesTreePath(), {
       params: { market: params.market, locale: params.locale, version: params.version },
     });
-    return normalizeCategoriesTreeResponse(resp.data);
+    const maxDepth = typeof params.normalizeDepth === 'number' ? params.normalizeDepth : Infinity;
+    return normalizeCategoriesTreeResponse(resp.data, maxDepth);
   }
 
   async function getCategoryById(params: GetCategoryByIdParams): Promise<CategoryCardDto> {
-    const resp = await http.get(`/categories/${params.id}`, {
+    const resp = await http.get(getCategoryByIdPath(params.id), {
       params: { market: params.market, locale: params.locale, version: params.version },
     });
     return normalizeCategoryCardResponse(params.id, resp.data);

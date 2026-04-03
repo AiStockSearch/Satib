@@ -1,4 +1,13 @@
 import { createAuthenticatedAxiosClient, createPublicAxiosClient } from '@/api/http/axiosClient';
+import {
+  getAdDetailsPath,
+  getAdsPath,
+  getArchiveAdPath,
+  getBumpFreeAdPath,
+  getMyAdsPath,
+  getPromoteAdPath,
+  getRecommendedAdsPath,
+} from '@/api/ads/adsEndpoints';
 import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
 import { redactFields } from '@/core/logger/Logger';
 
@@ -163,7 +172,7 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
     };
 
     if (shouldLog) logger.info('ads.my.request', redactFields({ queryKeys: Object.keys(query) }));
-    const resp = await http.get('/ads/my', { params: query });
+    const resp = await http.get(getMyAdsPath(), { params: query });
     if (shouldLog) logger.info('ads.my.response', redactFields({ status: resp.status, hasItems: Boolean(resp.data?.data?.length) }));
     return normalizeMyAdsResponse(resp.data);
   }
@@ -187,21 +196,22 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
       limit: params.limit,
     };
     if (shouldLog) logger.info('ads.list.request', redactFields({ queryKeys: Object.keys(query) }));
-    const resp = await publicHttp.get('/ads', { params: query });
+    const resp = await publicHttp.get(getAdsPath(), { params: query });
     if (shouldLog) logger.info('ads.list.response', redactFields({ status: resp.status, hasItems: Boolean(resp.data?.data?.length) }));
     return normalizeCursorAdsResponse(resp.data);
   }
 
   async function getRecommendedAds(): Promise<AdListResponseDto> {
     if (shouldLog) logger.info('ads.recommended.request', redactFields({}));
-    const resp = await publicHttp.get('/ads/recommended');
+    // /ads/recommended требует Bearer JWT (см. swagger.security: bearer).
+    const resp = await http.get(getRecommendedAdsPath());
     if (shouldLog) logger.info('ads.recommended.response', redactFields({ status: resp.status, hasItems: Boolean(resp.data?.data?.length) }));
     return normalizeMyAdsResponse(resp.data);
   }
 
   async function getAdDetails(id: string): Promise<AdDetailsResponseDto> {
     if (shouldLog) logger.info('ads.details.request', redactFields({ id }));
-    const resp = await http.get<AdDetailsResponseDto>(`/ads/${encodeURIComponent(id)}`);
+    const resp = await http.get<AdDetailsResponseDto>(getAdDetailsPath(id));
     if (shouldLog) logger.info('ads.details.response', redactFields({ status: resp.status, id }));
     return mergeAdDetailsResponse(resp.data, id);
   }
@@ -210,21 +220,21 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
     if (shouldLog) {
       logger.info('ads.promote.request', redactFields({ adId, method: payload?.method, servicesCount: payload?.services?.length ?? 0 }));
     }
-    const resp = await http.post<PromoteAdResponseDto>(`/ads/${adId}/promote`, payload);
+    const resp = await http.post<PromoteAdResponseDto>(getPromoteAdPath(adId), payload);
     if (shouldLog) logger.info('ads.promote.response', redactFields({ status: resp.status, resultStatus: resp.data?.status }));
     return resp.data;
   }
 
   async function bumpFree(adId: string): Promise<BumpFreeResponseDto> {
     if (shouldLog) logger.info('ads.bumpFree.request', redactFields({ adId }));
-    const resp = await http.post<BumpFreeResponseDto>(`/ads/${adId}/bump-free`, {});
+    const resp = await http.post<BumpFreeResponseDto>(getBumpFreeAdPath(adId), {});
     if (shouldLog) logger.info('ads.bumpFree.response', redactFields({ status: resp.status, autoBump: resp.data?.autoBump }));
     return resp.data;
   }
 
   async function archiveAd(adId: string): Promise<ArchiveAdResponseDto> {
     if (shouldLog) logger.info('ads.archive.request', redactFields({ adId }));
-    const resp = await http.patch<ArchiveAdResponseDto>(`/ads/${adId}/archive`, {});
+    const resp = await http.patch<ArchiveAdResponseDto>(getArchiveAdPath(adId), {});
     if (shouldLog) logger.info('ads.archive.response', redactFields({ status: resp.status, nextStatus: resp.data?.status }));
     return resp.data;
   }

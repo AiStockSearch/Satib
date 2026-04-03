@@ -1,4 +1,10 @@
 import { createAuthenticatedAxiosClient } from '@/api/http/axiosClient';
+import {
+  getUserByIdPath,
+  getUserMeBalancePath,
+  getUserMePath,
+  getUserRequisitesPath,
+} from '@/api/users/usersEndpoints';
 import { ConsoleLogger } from '@/core/logger/ConsoleLogger';
 import { redactFields } from '@/core/logger/Logger';
 
@@ -20,19 +26,19 @@ export function createUsersApi(deps: UsersApiDeps = {}) {
   const logger = new ConsoleLogger({ debugEnabled: false, prefix: '[usersApi]' });
 
   async function getMe(): Promise<UserMeFullResponseDto> {
-    logger.info('users.me.request', redactFields({ endpoint: '/users/me' }));
-    const resp = await http.get<UserMeFullResponseDto>('/users/me');
+    logger.info('users.me.request', redactFields({ endpoint: getUserMePath() }));
+    const resp = await http.get<UserMeFullResponseDto>(getUserMePath());
     logger.info(
       'users.me.response',
-      redactFields({ endpoint: '/users/me', status: resp.status, hasId: Boolean(resp.data?.id) })
+      redactFields({ endpoint: getUserMePath(), status: resp.status, hasId: Boolean(resp.data?.id) })
     );
     return resp.data;
   }
 
   async function updateMe(payload: UpdateUserPayload): Promise<void> {
-    logger.info('users.me.update.request', redactFields({ endpoint: '/users/me', keys: Object.keys(payload) }));
-    await http.put('/users/me', payload);
-    logger.info('users.me.update.response', redactFields({ endpoint: '/users/me' }));
+    logger.info('users.me.update.request', redactFields({ endpoint: getUserMePath(), keys: Object.keys(payload) }));
+    await http.put(getUserMePath(), payload);
+    logger.info('users.me.update.response', redactFields({ endpoint: getUserMePath() }));
   }
 
   async function getMyBalance(params: UserMeBalanceQueryParams = {}): Promise<UserMeBalanceResponseDto> {
@@ -44,21 +50,21 @@ export function createUsersApi(deps: UsersApiDeps = {}) {
       types: params.types,
       order: params.order,
     };
-    logger.info('users.balance.request', redactFields({ endpoint: '/users/me/balance', select: q.select }));
-    const resp = await http.get<UserMeBalanceResponseDto>('/users/me/balance', { params: q });
+    logger.info('users.balance.request', redactFields({ endpoint: getUserMeBalancePath(), select: q.select }));
+    const resp = await http.get<UserMeBalanceResponseDto>(getUserMeBalancePath(), { params: q });
     logger.info(
       'users.balance.response',
-      redactFields({ endpoint: '/users/me/balance', status: resp.status })
+      redactFields({ endpoint: getUserMeBalancePath(), status: resp.status })
     );
     return resp.data;
   }
 
   async function getRequisites(): Promise<UserRequisitesResponseDto> {
-    logger.info('users.requisites.request', redactFields({ endpoint: '/users/requisites' }));
-    const resp = await http.get<UserRequisitesResponseDto>('/users/requisites');
+    logger.info('users.requisites.request', redactFields({ endpoint: getUserRequisitesPath() }));
+    const resp = await http.get<UserRequisitesResponseDto>(getUserRequisitesPath());
     logger.info(
       'users.requisites.response',
-      redactFields({ endpoint: '/users/requisites', status: resp.status })
+      redactFields({ endpoint: getUserRequisitesPath(), status: resp.status })
     );
     return resp.data;
   }
@@ -66,26 +72,26 @@ export function createUsersApi(deps: UsersApiDeps = {}) {
   async function upsertRequisites(body: UpsertUserRequisitesDto): Promise<UserRequisitesResponseDto> {
     logger.info(
       'users.requisites.upsert.request',
-      redactFields({ endpoint: '/users/requisites', keys: Object.keys(body) })
+      redactFields({ endpoint: getUserRequisitesPath(), keys: Object.keys(body) })
     );
-    const resp = await http.post<UserRequisitesResponseDto>('/users/requisites', body);
+    const resp = await http.post<UserRequisitesResponseDto>(getUserRequisitesPath(), body);
     logger.info(
       'users.requisites.upsert.response',
-      redactFields({ endpoint: '/users/requisites', status: resp.status })
+      redactFields({ endpoint: getUserRequisitesPath(), status: resp.status })
     );
     return resp.data;
   }
 
   async function deleteUser(id: string): Promise<void> {
-    logger.info('users.delete.request', redactFields({ endpoint: '/users/:id', hasId: Boolean(id) }));
-    await http.delete(`/users/${encodeURIComponent(id)}`);
-    logger.info('users.delete.response', redactFields({ endpoint: '/users/:id' }));
+    logger.info('users.delete.request', redactFields({ endpoint: getUserByIdPath(id), hasId: Boolean(id) }));
+    await http.delete(getUserByIdPath(id));
+    logger.info('users.delete.response', redactFields({ endpoint: getUserByIdPath(id) }));
   }
 
   /** GET /users/:id — публичный профиль (тот же DTO, что /me; нужен Bearer по спеке). */
   async function getUserById(id: string): Promise<UserMeFullResponseDto> {
     logger.info('users.byId.request', redactFields({ userId: id }));
-    const resp = await http.get<UserMeFullResponseDto>(`/users/${encodeURIComponent(id)}`);
+    const resp = await http.get<UserMeFullResponseDto>(getUserByIdPath(id));
     logger.info('users.byId.response', redactFields({ userId: id, status: resp.status, hasId: Boolean(resp.data?.id) }));
     return resp.data;
   }

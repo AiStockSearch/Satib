@@ -1,4 +1,5 @@
 export * from './users.types';
+export * from './usersEndpoints';
 export * from './usersApi';
 export * from './mapBalanceDtoToWalletDisplay';
 export * from './requisitesMapping';
