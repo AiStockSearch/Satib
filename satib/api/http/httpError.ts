@@ -1,4 +1,5 @@
 import type { HttpErrorDto } from '@/api/auth/auth.types';
+import axios from 'axios';
 
 export type HttpErrorLike = {
   statusCode?: number;
@@ -114,6 +115,23 @@ export function mapAuthErrorToUi(
   err: unknown,
   deps: { fallbackMessage: string; presentation: AuthUiErrorPresentation }
 ): { message: string; key: AuthUiErrorKey; retryAfterSeconds: number | null } {
+  if (axios.isAxiosError(err)) {
+    if (err.code === 'ERR_NETWORK') {
+      return {
+        message: 'Нет сети или сервер недоступен. Проверьте подключение и повторите.',
+        key: 'UNKNOWN',
+        retryAfterSeconds: null,
+      };
+    }
+    if (err.code === 'ECONNABORTED') {
+      return {
+        message: 'Превышено время ожидания ответа сервера. Повторите попытку.',
+        key: 'UNKNOWN',
+        retryAfterSeconds: null,
+      };
+    }
+  }
+
   const dto = getHttpErrorDto(err);
   const raw = joinHttpErrorMessage(dto?.message) ?? (err instanceof Error ? err.message : null) ?? deps.fallbackMessage;
 

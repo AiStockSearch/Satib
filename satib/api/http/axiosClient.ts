@@ -29,6 +29,7 @@ export function createAuthenticatedAxiosClient(deps: CreateAxiosDeps = {}): Axio
   const client = axios.create({
     baseURL: buildServerApiUrl(baseUrl),
     headers: { Accept: 'application/json' },
+    timeout: 60_000,
   });
   installHttpTracing(client, 'auth');
   installAuthRequestInterceptor(client, { tokenManager: tm });
@@ -50,6 +51,8 @@ export function createPublicAxiosClient(deps: Omit<CreateAxiosDeps, 'tokenManage
   const client = axios.create({
     baseURL: buildServerApiUrl(baseUrl),
     headers: { Accept: 'application/json' },
+    // Иначе «зависшие» запросы (в т.ч. SMS) не дают ни success, ни error в логах.
+    timeout: 60_000,
   });
   installHttpTracing(client, 'public');
   installPublicResponseInterceptor(client);
