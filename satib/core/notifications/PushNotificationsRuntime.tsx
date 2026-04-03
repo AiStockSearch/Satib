@@ -1,4 +1,5 @@
 import { notificationApi } from '@/api/notification';
+import type { EventBus } from '@/core/events';
 import { ConsoleLogger } from '@/core/logger';
 import { rootNavigationRef } from '@/navigation/navigationRef';
 import { useAuth } from '@/navigation/auth/AuthContext';
@@ -7,6 +8,7 @@ import * as Linking from 'expo-linking';
 import { useEffect, useMemo } from 'react';
 import { Platform } from 'react-native';
 
+import { normalizeExpoPushToPushReceivedMeta } from './expoPushNormalize';
 import { addNotificationListeners, getPushToken } from './pushNotifications';
 
 function getActionUrlFromNotificationData(data: unknown): string | null {
@@ -16,7 +18,7 @@ function getActionUrlFromNotificationData(data: unknown): string | null {
   return typeof url === 'string' && url.trim().length > 0 ? url.trim() : null;
 }
 
-export function PushNotificationsRuntime(): null {
+export function PushNotificationsRuntime({ eventBus }: { eventBus: EventBus }): null {
   const { isSignedIn } = useAuth();
   const logger = useMemo(
     () => new ConsoleLogger({ debugEnabled: __DEV__, prefix: '[push]' }),
@@ -57,6 +59,15 @@ export function PushNotificationsRuntime(): null {
     void boot();
 
     const removeListeners = addNotificationListeners({
+      onNotificationReceived: (notification) => {
+        const meta = normalizeExpoPushToPushReceivedMeta(notification);
+        if (!meta) return;
+        logger.debug('push.notification.received.normalized', {
+          type: meta.type,
+          hasEventId: meta.eventId != null,
+        });
+        eventBus.emit('push:received', meta);
+      },
       onNotificationResponse: (response) => {
         const data = response.notification.request.content.data;
         const url = getActionUrlFromNotificationData(data);
@@ -76,7 +87,7 @@ export function PushNotificationsRuntime(): null {
       disposed = true;
       removeListeners();
     };
-  }, [isSignedIn, logger]);
+  }, [eventBus, isSignedIn, logger]);
 
   return null;
 }

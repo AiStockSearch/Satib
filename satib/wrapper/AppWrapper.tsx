@@ -137,7 +137,7 @@ export const AppWrapper = ({
             <AuthProvider>
               <LanguageProvider>
                 <LinguiProvider>
-                  <PushNotificationsRuntime />
+                  <PushNotificationsRuntime eventBus={eventBus} />
                   {disableCoreProvider ? (
                     <>
                       {children}

@@ -3,6 +3,7 @@ import { Text } from 'react-native';
 import { render, waitFor } from '@testing-library/react-native';
 
 import { EventBus } from '@/core/events';
+import { PUSH_NON_CHAT_CHAT_ID } from '@/core/notifications/pushNotificationConstants';
 import { AppCoreProvider, useAppCore } from '@/core/react/AppCoreProvider';
 
 function SnapshotProbe() {
@@ -38,6 +39,30 @@ describe('AppCoreProvider reactors', () => {
 
     await waitFor(() => {
       expect(getByTestId('chat-unread').props.children).toBe('1');
+    });
+  });
+
+  it('push:received(notification) routes to notifications:invalidate via core runtime', async () => {
+    const eventBus = new EventBus();
+    const handler = jest.fn();
+    eventBus.on('notifications:invalidate', handler);
+
+    render(
+      <AppCoreProvider eventBus={eventBus}>
+        <Text testID='probe'>ok</Text>
+      </AppCoreProvider>,
+    );
+
+    act(() => {
+      eventBus.emit('push:received', {
+        type: 'notification',
+        chatId: PUSH_NON_CHAT_CHAT_ID,
+        eventId: 'n1',
+      });
+    });
+
+    await waitFor(() => {
+      expect(handler).toHaveBeenCalledWith(undefined);
     });
   });
 });

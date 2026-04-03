@@ -36,6 +36,18 @@ describe('PushRouter (MVP)', () => {
     expect(handler).toHaveBeenCalledWith(undefined);
   });
 
+  it('routes search_update to search:invalidate', () => {
+    const eventBus = new EventBus();
+    const router = new PushRouter({ eventBus });
+
+    const handler = jest.fn();
+    eventBus.on('search:invalidate', handler);
+
+    router.route({ type: 'search_update', chatId: '__global__' });
+
+    expect(handler).toHaveBeenCalledWith(undefined);
+  });
+
   it('routes unknown type to settings:invalidate', () => {
     const eventBus = new EventBus();
     const router = new PushRouter({ eventBus });

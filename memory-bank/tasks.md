@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: 🔄 **Active:** `notifications-global-state-push-ux-2026-04-03` (микротаски A1–C4 в чеклисте ниже), `notifications-settings-api-2026-04-03` (settings API); предыдущий done: `home-require-cycle-hygiene-2026-04-04`  
-**Updated**: 2026-04-03 (`/sync_rfc`)
+**Updated**: 2026-04-03 (`/microtasks`)
 
 ### Crystal Phase E — full hex elimination (inventory)
 
@@ -75,31 +75,70 @@
 
 - [ ] **Mobile: Notifications — push bridge + глобальное состояние (эпик)** [task_id: `notifications-global-state-push-ux-2026-04-03`; **`/sync_rfc` 2026-04-03**]
   - **RFC (SoT):** `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md` — § Implementation Plan = источник нумерации A/B/C.
-  - **Перед `/build`:** аппрув RFC (`Status: draft`); продукт § Q1/Q2; бэк § Открытые вопросы — для Phase B/C по мере блокеров.
+  - **Reflection (IDEA/PLAN):** `memory-bank/reflection/reflection-notifications-global-state-push-ux-2026-04-03.md` — **сводка дыр и порядок работ:** `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03-status-and-gaps.md`
+  - **Перед `/build`:** аппрув RFC (`Status: draft`); **продукт:** roadmap 1→2→3 зафиксирован в RFC § **Roadmap продукта** (2026-04-03); бэк § Открытые вопросы — для Phase B/C по мере блокеров.
   - **Не смешивать:** с `notifications-settings-api` в одном PR без декомпозиции.
 
-  ### Microtasks (синхронизировано из RFC)
+  ### Microtasks
+
+  **Источник:** `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md` § Implementation Plan.  
+  **Нормализация:** `/microtasks` 2026-04-03 — добавлены **depends / DoD**; RFC **A6** = **A6a + A6b**.
+
+  **Граф Phase A:** `A1 → A2 → A4 → A3 → (A5 опц.)`; **A6a** после **A2**, **A6b** после **A3**; **A7** после **A3** + **A6a** + **A6b**.
 
   **Phase A — MVP (пуш → invalidate → RQ)**
-  - [ ] **A1.** Прокинуть тот же `EventBus`, что у `AppCoreProvider`, в push-runtime (`AppWrapper.tsx`, `PushNotificationsRuntime.tsx`). [scope: mobile/core]
-  - [ ] **A2.** `normalizeExpoPushToPushReceivedMeta` + colocated `*.test.ts` (table-driven). [scope: mobile/core]
-  - [ ] **A3.** `onNotificationReceived` → нормализация → `eventBus.emit('push:received', …)`. [scope: mobile/core]
-  - [ ] **A4.** Константа sentinel `chatId` для non-chat пушей. [scope: mobile/core]
-  - [ ] **A5.** (Опц.) debounce/collapse для частых invalidate. [scope: mobile/core]
-  - [ ] **A6.** Тесты: `PushRouter`, нормализатор. [scope: tests]
-  - [ ] **A7.** Smoke: сквозная доставка до `notifications:invalidate`. [scope: tests]
+  - [x] **A1.** Прокинуть тот же `EventBus`, что у `AppCoreProvider`, в push-runtime (`AppWrapper.tsx`, `PushNotificationsRuntime.tsx`).  
+    - **scope:** mobile | **depends:** —  
+    - **DoD:** из `PushNotificationsRuntime` вызывается `emit` на том же инстансе, что слушает `AppCoreProvider` / `PushRouter` (нет «тихого» второго `EventBus`).
+  - [x] **A2.** Чистая функция `normalizeExpoPushToPushReceivedMeta` (или финальное имя) + colocated table-driven тесты.  
+    - **scope:** mobile | **depends:** — (логика независима от A1; порядок в спринте после A1 по графу)  
+    - **DoD:** пустой/non-object/garbage/notification/chat → `null` или валидный `AppEventMap['push:received']` без throw; логи без PII.
+  - [x] **A4.** Константа **sentinel `chatId`** для non-chat пушей (одно значение в коде + комментарий со ссылкой на RFC § Data Contracts).  
+    - **scope:** mobile | **depends:** A2  
+    - **DoD:** нормализатор и эмиттер используют константу, магические строки не размножены.
+  - [x] **A3.** `addNotificationListeners({ onNotificationReceived })` → нормализация → `eventBus.emit('push:received', …)` (только signed-in / auth-aware по правилам RFC).  
+    - **scope:** mobile | **depends:** A1, A2, A4  
+    - **DoD:** в dev с моком пуша цепочка доходит до `PushRouter` → `notifications:invalidate` (или unit с мок `EventBus`).
+  - [ ] **A5.** (Опц.) Debounce/collapse частых invalidate для unread.  
+    - **scope:** mobile | **depends:** A3  
+    - **DoD:** порог/поведение задокументировано в коде или RFC § Edge; нет шторма запросов при спаме (EC-04).
+  - [x] **A6a.** Тесты **нормализатора** (`expoPushNormalize.test.ts` или аналог).  
+    - **scope:** tests | **depends:** A2  
+    - **DoD:** таргетный `pnpm test` зелёный.
+  - [x] **A6b.** Расширить **`PushRouter.test`** (ветка notification + контракт `push:received` при необходимости).  
+    - **scope:** tests | **depends:** A3  
+    - **DoD:** таргетный `pnpm test` зелёный.
+  - [x] **A7.** Smoke: эмит `push:received` с прод-подобным meta → срабатывает инвалидация / подписчик **`notifications:invalidate`** (тест или документированный ручной чеклист).  
+    - **scope:** tests | **depends:** A3, A6a, A6b  
+    - **DoD:** зафиксирован артефакт (файл теста или строка в PR) — сквозная доставка события.
 
-  **Phase B — продукт / post-MVP** (после Q1/Q2 и стабильного payload)
-  - [ ] **B1.** Intent-store (только id), ключ storage. [scope: mobile]
-  - [ ] **B2.** Post-login восстановление pending. [scope: mobile]
-  - [ ] **B3.** Home CTA/модалка «перейти к уведомлению». [scope: mobile]
-  - [ ] **B4.** Карусель «next» + domain reconciliation. [scope: mobile]
+  **Phase B — этап 2 roadmap** (после **A7**; волна **B1→B2→B3**, без **B4**)
+  - [ ] **B1.** Очередь/лог пушей **SyncStorage/MMKV**: запись из моста; дедуп по `id`; **clear при маунте/фокусе `Notifications`**; **POST .../read** при переходе с модалки; гость без персистентного title/body.  
+    - **scope:** mobile | **depends:** A7  
+    - **DoD:** TC-B3; RFC § модель п.4; фасад `clear` один для всех входов в ленту (расширение позже).
+  - [ ] **B2.** Post-login восстановление pending (intent / `AuthContext` или отдельный хук).  
+    - **scope:** mobile | **depends:** B1  
+    - **DoD:** D2 — не показывать приватный контент до `isSignedIn`.
+  - [ ] **B3.** Home: CTA/модалка + превью/скелетон (C1b) + навигация в `Notifications`.  
+    - **scope:** mobile | **depends:** B1, B2  
+    - **DoD:** C1–C2, TC-C1b; чтение превью из MMKV + RQ при наличии.
+  - [ ] **B4.** Карусель «next» + reconciliation — **этап 3**, после B1–B3 и стабильного push-payload.  
+    - **scope:** mobile | **depends:** B3  
+    - **DoD:** E2, TC-E1.
 
-  **Phase C — контракты и гигиена**
-  - [ ] **C1.** Backend-handoff doc: поля FCM/APNs `data`. [scope: docs/backend]
-  - [ ] **C2.** ADR: мост пуша (prop vs EventBusContext). [scope: docs]
-  - [ ] **C3.** Logout: `removeQueries` notification + очистка intent. [scope: mobile]
-  - [ ] **C4.** Логи моста по § Edge «Наблюдаемость». [scope: mobile]
+  **Phase C — контракты, гигиена, наблюдаемость**
+  - [ ] **C1.** Документ backend-handoff: таблица полей FCM/APNs `data` (+ опц. `GET` по id).  
+    - **scope:** docs / backend | **depends:** — (можно параллельно A)  
+    - **DoD:** закрыт backlog `step3_data` или явная ссылка на согласованный внешний документ.
+  - [ ] **C2.** ADR: мост пуша (prop vs `EventBusContext`); опционально `chatId?` в `AppEventMap`.  
+    - **scope:** docs | **depends:** A7  
+    - **DoD:** файл в `memory-bank/decisions/adr-*-notifications-expo-push-bridge.md`.
+  - [ ] **C3.** Logout / смена сессии: `removeQueries` по префиксу `notification` + очистка intent/MMKV-очереди.  
+    - **scope:** mobile | **depends:** B1 (очередь), минимально — усилить после Phase A если intent пустой  
+    - **DoD:** TC-F4; не утекает кэш прошлой сессии.
+  - [ ] **C4.** Логи моста по RFC § Edge «Наблюдаемость» (без title/body/token в полях).  
+    - **scope:** mobile | **depends:** A3  
+    - **DoD:** ревью логов / структура событий согласована.
 
 - [ ] **Mobile: NotificationsSettings — `GET/PATCH /notification/settings`** (email / sms / inApp) [task_id: `notifications-settings-api-2026-04-03`; **VAN 2026-04-03**]
   - **Сложность:** Level 2 (api + React Query + connected; гранулярные toggles остаются local-only по ADR локальных toggles).
@@ -681,11 +720,17 @@
 
 - [ ] [medium] [discovered-by: step4_edge] **Notifications epic QA:** после bridge + intent закрыть приёмочные пункты RFC § **Edge Cases & Acceptance Criteria** (EC-01–EC-10, RC-01–RC-04, TC-F1–TC-F4) или явно defer в backlog с причиной. Файл: `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md`.
 
-- [ ] [medium] [discovered-by: step3_data] **Backend-handoff (notifications push):** зафиксировать в контракте обязательные поля **FCM/APNs `data`** для inbox и решение по **`GET /notification/{id}`** (нужен ли для модалки без полной ленты). См. `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md` § Data Contracts & Data Flow, § Открытые вопросы.
+- [ ] [medium] [discovered-by: step3_data] **Backend-handoff (notifications push):** зафиксировать обязательные поля **FCM/APNs `data`** для inbox и контракт **`GET /notification/{id}`** (или эквивалент) **или** явный клиент-only fallback для **превью при загрузке** (продукт подтвердил 2026-04-03). SoT: `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md` § Data Contracts, § Открытые вопросы п.2.
 
 - [x] [high] [discovered-by: step2_scan] **Notifications bridge** — **сверено с `/sync_rfc` 2026-04-03:** работа ведётся как **Phase A A1–A3** в Active Tasks (`notifications-global-state-push-ux-2026-04-03`); дублирующая формулировка закрыта. Исходный контекст: § Scope RFC.
 
-- [ ] [high] [discovered-by: step1_business] **Notifications** (`memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03` § Business Requirements): получить от продукта ответы на **два** вопроса — (1) объём MVP: только sync+auth gate или сразу модалка Home + pending intent после логина; (2) карусель «next» по очереди id — в первой версии или позже. Scope: product → блокирует Phase B.
+- [x] [high] [discovered-by: step1_business] **Notifications — продукт roadmap** — **закрыто 2026-04-03:** (1) MVP = надёжная синхронизация + auth gate, без модалки/карусели; (2) затем модалка Home + «перейти к сообщению» + pending intent после логина (B1–B3); (3) карусель — позже (B4). SoT: RFC § **Roadmap продукта**.
+
+- [ ] [low] [discovered-by: microtasks] **Notifications (MMKV queue):** задать **max записей** и/или **TTL** для локальной очереди пушей, чтобы SyncStorage не раздувался при долгой сессии. Scope: mobile/domain. SoT: RFC § модель очереди.
+
+- [ ] [low] [discovered-by: microtasks] **Notifications:** после **A1** оценить **EventBus через React Context** для `PushNotificationsRuntime` vs prop-drilling — зафиксировать в **ADR C2**, не менять код до решения.
+
+- [ ] [low] [discovered-by: microtasks] **Notifications:** badge «колокольчик» на экране **Chats** (и др.) подключить к `useNotificationUnreadCountQuery` — **только при отдельном продуктовом запросе** (RFC § Scope «Счётчик только на Home»).
 
 - [ ] [medium] [discovered-by: archive] Добавить минимальный smoke-набор контрактных тестов для `satib/dev/mock-server` (v1 chats endpoints: list/messages pagination/search/edit/delete/chat patch/idempotency) и закрепить в CI-проверке mock-server.
 

@@ -2251,3 +2251,10 @@ Moving into requirements gathering phase.
   - `version=24` вынесен в `satib/api/config.ts` (`SATIB_API_VERSION_TREE`, `SATIB_API_VERSION_BY_ID`), Home больше не хардкодит.
 - Tests:
   - `pnpm -C satib test -- useHomeBackendViewModel.integration.test.tsx` ✅
+
+## Build Update (2026-04-03, notifications-global-state-push-ux-2026-04-03 — Phase A)
+
+- Мост Expo → тот же `EventBus`: `AppWrapper` передаёт `eventBus` в `PushNotificationsRuntime`; foreground `onNotificationReceived` → `normalizeExpoPushToPushReceivedMeta` → `emit('push:received', meta)` (при `isSignedIn`, как и регистрация токена).
+- Нормализатор: в allowlist добавлен **`messageId`** (совместимость с `PushRouter` для chat-пушей).
+- Тесты: `expoPushNormalize.test.ts`, расширен `PushRouter.test.ts` (`search_update`), smoke `AppCoreProvider.reactors.test.tsx` (`push:received` notification → `notifications:invalidate`).
+- Validation: `pnpm exec jest core/notifications/expoPushNormalize.test.ts core/push/PushRouter.test.ts core/react/AppCoreProvider.reactors.test.tsx` (satib) ✅
