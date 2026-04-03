@@ -7,6 +7,7 @@ import { tokenManager } from '@/core';
 import { useDeleteAccountAction } from './useDeleteAccountAction';
 
 jest.mock('@/api/config', () => ({
+  ...jest.requireActual<typeof import('@/api/config')>('@/api/config'),
   getAuthTransport: jest.fn(),
 }));
 

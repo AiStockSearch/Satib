@@ -153,12 +153,12 @@
 
   ### Microtasks (синхрон с RFC § Execution Plan)
 
-  - [ ] **M1** — B1.1 Live JSON `GET /users/me/balance` или акт бэка; зафиксировать ключи в репо (scope: mobile | shared)
-  - [ ] **M2** — B1.2 `UserMeBalanceResponseDto` / `mapBalanceDtoToWalletDisplay` + тесты (depends: M1)
-  - [ ] **M3** — B1.3 `decisionLog` / ссылка на OpenAPI backlog при необходимости (depends: M2)
-  - [ ] **M4** — B2.1 `EditContacts` RNTL расширения (parallel M1)
-  - [ ] **M5** — B2.2 `RequisitesSettings` RNTL (parallel M1)
-  - [ ] **M6** — B2.3 `Settings` RNTL guard / errors (parallel M1)
+  - [x] **M1** — B1.1 Live JSON `GET /users/me/balance` или акт бэка; зафиксировать ключи в репо (scope: mobile | shared) — `LIVE_BALANCE_DTO_EXAMPLE` + комментарий handoff в `mapBalanceDtoToWalletDisplay.test.ts`
+  - [x] **M2** — B1.2 `UserMeBalanceResponseDto` / `mapBalanceDtoToWalletDisplay` + тесты (depends: M1) — алиас `bonuses`, комментарий в `users.types.ts`
+  - [x] **M3** — B1.3 `decisionLog` / ссылка на OpenAPI backlog при необходимости (depends: M2)
+  - [x] **M4** — B2.1 `EditContacts` RNTL расширения (parallel M1) — `useEditContactsFlow.test.tsx` (pending / mutate / onError / onSuccess)
+  - [x] **M5** — B2.2 `RequisitesSettings` RNTL (parallel M1) — второй save → второй `mutateAsync` в `useRequisitesSettingsFlow.test.tsx`
+  - [x] **M6** — B2.3 `Settings` RNTL guard / errors (parallel M1) — guard `me` без `id`; стабилизация моков navigation/core/authApi + happy-path delete
   - [ ] **M7** — B3.1 Whitelist маршрутов / константа (depends: ответы RFC Open Questions Q1–Q2)
   - [ ] **M8** — B3.2 `resolveNotificationActionUrl` + Jest (depends: M7)
   - [ ] **M9** — B3.3 Notifications UI CTA / поведение (depends: M8)

@@ -17,6 +17,7 @@ const mockRequisitesQueryResult = {
   error: mockRequisitesQueryError,
 };
 const mockMutateAsync = jest.fn(async (payload: any) => payload);
+const mockRequisitesResponseToFormVm = jest.fn((row: any) => row);
 
 jest.mock('@/navigation/auth/AuthContext', () => ({
   useAuth: () => ({ isSignedIn: true }),
@@ -36,7 +37,7 @@ jest.mock('./requisitesPhoneModel', () => ({
 jest.mock('@/api/users', () => ({
   isForbiddenError: (err: any) => err?.status === 403,
   formVmToUpsertRequisitesPayload: (vm: any) => vm,
-  requisitesResponseToFormVm: jest.fn(),
+  requisitesResponseToFormVm: (row: any) => mockRequisitesResponseToFormVm(row),
   useUpsertRequisitesMutation: () => ({
     mutateAsync: mockMutateAsync,
   }),
@@ -49,6 +50,8 @@ describe('useRequisitesSettingsFlow', () => {
     jest.clearAllMocks();
     mockMutateAsync.mockReset();
     mockMutateAsync.mockImplementation(async (payload: any) => payload);
+    mockRequisitesResponseToFormVm.mockReset();
+    mockRequisitesResponseToFormVm.mockImplementation((row: any) => row);
     mockRequisitesQueryResult.error = mockRequisitesQueryError;
     (mockRequisitesQueryResult as any).isError = true;
     (mockRequisitesQueryResult as any).isFetched = true;
@@ -178,6 +181,57 @@ describe('useRequisitesSettingsFlow', () => {
       expect(result.current.viewProps.errors?.inn).toBe('ИНН должен содержать 9–12 цифр');
     });
     expect(result.current.modals.saveError.visible).toBe(false);
+  });
+
+  it('calls mutateAsync again on second save after first success', async () => {
+    (mockRequisitesQueryResult as any).isError = false;
+    (mockRequisitesQueryResult as any).isFetched = true;
+    mockRequisitesQueryResult.error = undefined as any;
+    mockMutateAsync.mockImplementation(async (payload: any) => payload);
+
+    const navigation = {
+      navigate: mockNavigate,
+      goBack: mockGoBack,
+      canGoBack: mockCanGoBack,
+    } as any;
+
+    const { result } = renderHook(() => useRequisitesSettingsFlow({ i18n, navigation }));
+
+    const fillValidForm = () => {
+      act(() => {
+        result.current.viewProps.onChangeField('companyName', 'Test LLC');
+        result.current.viewProps.onChangeField('legalAddress', 'Tashkent, Main st');
+        result.current.viewProps.onChangeField('index', '100000');
+        result.current.handlers.onSelectLocation('Tashkent');
+        result.current.viewProps.onChangeField('egghul', '1234567890');
+        result.current.viewProps.onChangeField('inn', '123456789');
+        result.current.viewProps.onChangeField('contactPerson', 'Ivan Petrov');
+        result.current.viewProps.onChangePhoneDigits('901234567');
+        result.current.viewProps.onChangeField('email', 'test@example.com');
+      });
+    };
+
+    fillValidForm();
+
+    await waitFor(() => {
+      expect(result.current.viewProps.values.companyName).toBe('Test LLC');
+    });
+
+    await act(async () => {
+      result.current.viewProps.onPressSave();
+    });
+
+    await waitFor(() => {
+      expect(mockMutateAsync).toHaveBeenCalledTimes(1);
+    });
+
+    await act(async () => {
+      result.current.viewProps.onPressSave();
+    });
+
+    await waitFor(() => {
+      expect(mockMutateAsync).toHaveBeenCalledTimes(2);
+    });
   });
 });
 

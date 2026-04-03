@@ -1,8 +1,16 @@
+## /build — `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` (2026-04-04, M1–M6)
+
+- **B1:** `LIVE_BALANCE_DTO_EXAMPLE` + тесты (`bonuses`, live shape), комментарий DTO → handoff OpenAPI gaps.
+- **B2:** `useEditContactsFlow.test.tsx`; `useRequisitesSettingsFlow.test.tsx` — второй save; `Settings.connected.test.tsx` — guard без `me.id`, исправлены моки (`@react-navigation/native` partial, `@/core` tokenManager, `authApi`).
+- **Код:** `useDeleteAccountAction` — статический `import { authApi }` (Jest/моки); `useDeleteAccountAction.test.tsx` — `requireActual` для `@/api/config`.
+- **Тесты (таргет):** `mapBalanceDtoToWalletDisplay.test.ts`, `useEditContactsFlow.test.tsx`, `useRequisitesSettingsFlow.test.tsx`, `Settings.connected.test.tsx`, `useDeleteAccountAction*.test.tsx` — green.
+- **Следующий шаг:** B3 M7–M11 после RFC Q1–Q2; родительский чеклист в `tasks.md` — M7+ открыты.
+
 ## Sync RFC — `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` (2026-04-04)
 
 - **RFC** синхронизирован с `sync_rfc_improved`: статус approved, таблица микротасков M1–M11, Open Questions Q1–Q2 для whitelist `actionUrl`.
 - **Hub:** `memory-bank/features/profile-stack-balance-rntl-notifications-deeplink-2026-04-04/README.md`; **tasks.md** — чеклист M1–M11.
-- **Следующий шаг:** `/build` (M1–M6 параллельно; B3 после ответов на Q1–Q2).
+- **Следующий шаг:** B3 (M7–M11) после ответов на Q1–Q2; при необходимости закрыть родительский bundle-чекбокс после M11.
 
 ## Archive — `profile-menu-badges-live-2026-04-03` (2026-04-03)
 

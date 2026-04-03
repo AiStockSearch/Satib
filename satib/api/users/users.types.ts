@@ -99,8 +99,9 @@ export type UserMeBalanceQueryParams = {
 };
 
 /**
- * Balance response: OpenAPI `GET /users/me/balance` 200 has no schema (2026-03-26).
- * Verify live JSON and extend aliases in `mapBalanceDtoToWalletDisplay` if needed.
+ * Balance response: OpenAPI `GET /users/me/balance` 200 schema still TBD.
+ * Live shape / handoff: `memory-bank/backend-handoff-users-service-openapi-gaps-2026-04-04.md` (2026-04-04).
+ * Extend aliases in `mapBalanceDtoToWalletDisplay` when backend fields diverge.
  */
 export type UserMeBalanceResponseDto = {
   balance?: string | number;

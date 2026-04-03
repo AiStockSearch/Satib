@@ -5,6 +5,22 @@ import { act, render } from '@testing-library/react-native';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { AppRestyleProvider } from '@/theme';
 
+const mockTokenClearTokens = jest.fn(async (_reason: string) => undefined);
+const mockTokenGetAuthSessionRealm = jest.fn(() => 'site' as const);
+
+jest.mock('@/core', () => ({
+  tokenManager: {
+    getAuthSessionRealm: () => mockTokenGetAuthSessionRealm(),
+    clearTokens: (reason: string) => mockTokenClearTokens(reason),
+  },
+}));
+
+jest.mock('@/api/auth/authApi', () => ({
+  authApi: {
+    logout: jest.fn().mockResolvedValue(undefined),
+  },
+}));
+
 import { SettingsScreen } from './Settings.connected';
 
 let capturedProps: any;
@@ -53,13 +69,17 @@ const mockCanGoBack = jest.fn();
 const mockGoBack = jest.fn();
 const mockNavigate = jest.fn();
 
-jest.mock('@react-navigation/native', () => ({
-  useNavigation: () => ({
-    canGoBack: mockCanGoBack,
-    goBack: mockGoBack,
-    navigate: mockNavigate,
-  }),
-}));
+jest.mock('@react-navigation/native', () => {
+  const actual = jest.requireActual<typeof import('@react-navigation/native')>('@react-navigation/native');
+  return {
+    ...actual,
+    useNavigation: () => ({
+      canGoBack: mockCanGoBack,
+      goBack: mockGoBack,
+      navigate: mockNavigate,
+    }),
+  };
+});
 
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, right: 0, bottom: 10, left: 0 }),
@@ -78,6 +98,8 @@ function renderSettings() {
 describe('Settings.connected', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    mockTokenClearTokens.mockClear();
+    mockTokenGetAuthSessionRealm.mockReturnValue('site');
     capturedProps = undefined;
     capturedActionModalProps = undefined;
     mockCapturedStatusModalPropsById = {};
@@ -129,6 +151,22 @@ describe('Settings.connected', () => {
   it('shows auth-required modal when userId is missing', () => {
     mockCanGoBack.mockReturnValue(false);
     mockUseUserMeQuery.mockReturnValue({ data: null });
+
+    renderSettings();
+    const rows = capturedProps.blocks[0].rows;
+    const deleteAccount = rows.find((r: any) => r.id === 'delete-account');
+
+    act(() => {
+      deleteAccount.onPress();
+    });
+
+    expect(mockCapturedStatusModalPropsById['delete-account-auth-required'].visible).toBe(true);
+    expect(capturedActionModalProps.visible).toBe(false);
+  });
+
+  it('shows auth-required modal when me data exists but id is missing', () => {
+    mockCanGoBack.mockReturnValue(false);
+    mockUseUserMeQuery.mockReturnValue({ data: { phone: '+998901234567' } });
 
     renderSettings();
     const rows = capturedProps.blocks[0].rows;

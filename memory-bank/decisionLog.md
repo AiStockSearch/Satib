@@ -4,6 +4,12 @@
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
+### Build (2026-04-04) — `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` (B1 + B2, M1–M6)
+
+- **Balance:** зафиксирован эталонный объект `LIVE_BALANCE_DTO_EXAMPLE` в `satib/api/users/mapBalanceDtoToWalletDisplay.test.ts` (строковые `balance`/`bonus`, floor major units); комментарий в `UserMeBalanceResponseDto` указывает на `memory-bank/backend-handoff-users-service-openapi-gaps-2026-04-04.md`. Добавлен явный тест алиаса `bonuses`.
+- **Delete account flow:** `useDeleteAccountAction` переведён на **статический** импорт `authApi` (вместо динамического `import()`), чтобы Jest-моки `authApi` и предсказуемый logout в тестах работали; `useDeleteAccountAction.test.tsx` — `jest.requireActual('@/api/config')` для `getSatibServerBaseUrl` после появления зависимости от `authApi` при загрузке модуля.
+- **RNTL:** `useEditContactsFlow.test.tsx`; повторный save в `useRequisitesSettingsFlow.test.tsx`; `Settings.connected.test.tsx` — guard без `id`, `useNavigation` через `requireActual`, моки `tokenManager` + `authApi` для happy-path.
+
 ### Sync RFC (2026-04-04) — `profile-stack-balance-rntl-notifications-deeplink-2026-04-04`
 
 - **RFC:** `memory-bank/rfc/rfc-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md` — приведён к шаблону `/sync_rfc` (Document links, API table, Execution Plan M1–M11, Open Questions, Coverage Checklist).

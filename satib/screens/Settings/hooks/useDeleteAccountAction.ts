@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 
+import { authApi } from '@/api/auth/authApi';
 import { tokenManager, type ITokenManager } from '@/core';
 import type { ILogger } from '@/core/logger';
 
@@ -21,7 +22,6 @@ export function useDeleteAccountAction(deps: UseDeleteAccountActionDeps) {
   const logoutAction =
     deps.logoutAction ??
     (async (realm) => {
-      const { authApi } = await import('@/api/auth/authApi');
       await authApi.logout(realm);
     });
 
