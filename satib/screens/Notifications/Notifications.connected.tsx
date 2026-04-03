@@ -1,4 +1,4 @@
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useTheme } from '@shopify/restyle';
 import React, { memo, useCallback, useMemo } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -14,6 +14,7 @@ import {
 } from '@/api/notification';
 import { ActionModal } from '@/components/Modal/ActionModal';
 import { APP_ROUTER } from '@/constants/ROUTER';
+import { clearPushStagingStore } from '@/core/notifications/pushNotificationStaging';
 import { useEventBusListener } from '@/core/react/AppCoreProvider';
 import type { AppRestyleTheme } from '@/theme';
 import { useQueryClient } from '@tanstack/react-query';
@@ -108,7 +109,11 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
     })
   );
 
-  
+  useFocusEffect(
+    useCallback(() => {
+      clearPushStagingStore();
+    }, [])
+  );
 
   const viewProps = useMemo<NotificationsViewProps>(
     () => ({

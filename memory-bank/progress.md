@@ -2258,3 +2258,12 @@ Moving into requirements gathering phase.
 - Нормализатор: в allowlist добавлен **`messageId`** (совместимость с `PushRouter` для chat-пушей).
 - Тесты: `expoPushNormalize.test.ts`, расширен `PushRouter.test.ts` (`search_update`), smoke `AppCoreProvider.reactors.test.tsx` (`push:received` notification → `notifications:invalidate`).
 - Validation: `pnpm exec jest core/notifications/expoPushNormalize.test.ts core/push/PushRouter.test.ts core/react/AppCoreProvider.reactors.test.tsx` (satib) ✅
+
+## Build Update (2026-04-03, notifications-global-state-push-ux-2026-04-03 — Phase B1)
+
+- **MMKV staging:** `satib/core/notifications/pushNotificationStaging.ts` — очередь продуктовых пушей (`type === 'notification'`), дедуп по id, лимит 50; гость — только id/время без title/body (EC-01); очистка при **logout** (EC-10).
+- **Мост:** `PushNotificationsRuntime` — слушатель доставки **всегда** (не только signed-in); запись в staging; `push:received` в шину — по-прежнему только при `isSignedIn`; регистрация токена — отдельный effect при signed-in.
+- **Inbox:** `Notifications.connected` — `useFocusEffect` → `clearPushStagingStore` (TC-B3).
+- **Тесты:** `pushNotificationStaging.test.ts`, мок `useFocusEffect` + кейс TC-B3 в `Notifications.connected.test.tsx`.
+- **Импорт:** экран тянет `clearPushStagingStore` из `pushNotificationStaging.ts` напрямую (избежать side-effect барабана `index` → `PushNotificationsRuntime` в Jest).
+- **Отложено в B3:** `POST .../read` при навигации с **Home**-модалки (см. tasks B1 пометку).

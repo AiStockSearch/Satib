@@ -113,9 +113,10 @@
     - **DoD:** зафиксирован артефакт (файл теста или строка в PR) — сквозная доставка события.
 
   **Phase B — этап 2 roadmap** (после **A7**; волна **B1→B2→B3**, без **B4**)
-  - [ ] **B1.** Очередь/лог пушей **SyncStorage/MMKV**: запись из моста; дедуп по `id`; **clear при маунте/фокусе `Notifications`**; **POST .../read** при переходе с модалки; гость без персистентного title/body.  
+  - [x] **B1.** Очередь/лог пушей **SyncStorage/MMKV**: запись из моста; дедуп по `id`; **clear при маунте/фокусе `Notifications`**; **POST .../read** при переходе с модалки; гость без персистентного title/body.  
     - **scope:** mobile | **depends:** A7  
-    - **DoD:** TC-B3; RFC § модель п.4; фасад `clear` один для всех входов в ленту (расширение позже).
+    - **DoD:** TC-B3; RFC § модель п.4; фасад `clear` один для всех входов в ленту (расширение позже).  
+    - **Done (2026-04-03):** `pushNotificationStaging` + запись из `PushNotificationsRuntime` (в т.ч. гость без title/body); `clear` на фокусе `Notifications` + при sign-out (`true→false`); **POST read при переходе с Home-модалки** — в **B3**.
   - [ ] **B2.** Post-login восстановление pending (intent / `AuthContext` или отдельный хук).  
     - **scope:** mobile | **depends:** B1  
     - **DoD:** D2 — не показывать приватный контент до `isSignedIn`.

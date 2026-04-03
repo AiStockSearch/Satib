@@ -5,11 +5,12 @@ import { rootNavigationRef } from '@/navigation/navigationRef';
 import { useAuth } from '@/navigation/auth/AuthContext';
 import { crashlytics } from '@/core/crashlytics';
 import * as Linking from 'expo-linking';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { Platform } from 'react-native';
 
 import { normalizeExpoPushToPushReceivedMeta } from './expoPushNormalize';
 import { addNotificationListeners, getPushToken } from './pushNotifications';
+import { clearPushStagingStore, recordPushStagingFromDelivery } from './pushNotificationStaging';
 
 function getActionUrlFromNotificationData(data: unknown): string | null {
   if (!data || typeof data !== 'object') return null;
@@ -24,6 +25,48 @@ export function PushNotificationsRuntime({ eventBus }: { eventBus: EventBus }): 
     () => new ConsoleLogger({ debugEnabled: __DEV__, prefix: '[push]' }),
     []
   );
+  const wasSignedInRef = useRef(false);
+
+  useEffect(() => {
+    if (wasSignedInRef.current && !isSignedIn) {
+      clearPushStagingStore();
+    }
+    wasSignedInRef.current = isSignedIn;
+  }, [isSignedIn]);
+
+  useEffect(() => {
+    const removeListeners = addNotificationListeners({
+      onNotificationReceived: (notification) => {
+        const meta = normalizeExpoPushToPushReceivedMeta(notification);
+        if (meta?.type === 'notification') {
+          recordPushStagingFromDelivery({ meta, notification, isSignedIn });
+        }
+        if (!isSignedIn || !meta) return;
+        logger.debug('push.notification.received.normalized', {
+          type: meta.type,
+          hasEventId: meta.eventId != null,
+        });
+        eventBus.emit('push:received', meta);
+      },
+      onNotificationResponse: (response) => {
+        const data = response.notification.request.content.data;
+        const url = getActionUrlFromNotificationData(data);
+        if (!url) return;
+
+        // Prefer navigation if it's an internal route; fall back to Linking.
+        if (rootNavigationRef.isReady()) {
+          // Minimal safe strategy: open via Linking to reuse app routing rules.
+          void Linking.openURL(url).catch(() => undefined);
+          return;
+        }
+        void Linking.openURL(url).catch(() => undefined);
+      },
+    });
+
+    return () => {
+      removeListeners();
+    };
+  }, [eventBus, isSignedIn, logger]);
 
   useEffect(() => {
     if (!isSignedIn) return;
@@ -58,36 +101,10 @@ export function PushNotificationsRuntime({ eventBus }: { eventBus: EventBus }): 
 
     void boot();
 
-    const removeListeners = addNotificationListeners({
-      onNotificationReceived: (notification) => {
-        const meta = normalizeExpoPushToPushReceivedMeta(notification);
-        if (!meta) return;
-        logger.debug('push.notification.received.normalized', {
-          type: meta.type,
-          hasEventId: meta.eventId != null,
-        });
-        eventBus.emit('push:received', meta);
-      },
-      onNotificationResponse: (response) => {
-        const data = response.notification.request.content.data;
-        const url = getActionUrlFromNotificationData(data);
-        if (!url) return;
-
-        // Prefer navigation if it's an internal route; fall back to Linking.
-        if (rootNavigationRef.isReady()) {
-          // Minimal safe strategy: open via Linking to reuse app routing rules.
-          void Linking.openURL(url).catch(() => undefined);
-          return;
-        }
-        void Linking.openURL(url).catch(() => undefined);
-      },
-    });
-
     return () => {
       disposed = true;
-      removeListeners();
     };
-  }, [eventBus, isSignedIn, logger]);
+  }, [isSignedIn, logger]);
 
   return null;
 }

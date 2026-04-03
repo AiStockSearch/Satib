@@ -1,4 +1,13 @@
 export { PushNotificationsRuntime } from './PushNotificationsRuntime';
 export { getPushToken, ensureAndroidNotificationChannel, addNotificationListeners } from './pushNotifications';
 export type { PushTokenResult } from './pushNotifications';
+export {
+  clearPushStagingStore,
+  extractPushNotificationId,
+  getPushNotificationStagingStorage,
+  readPushStagingState,
+  recordPushStagingFromDelivery,
+} from './pushNotificationStaging';
+export type { PushStagingItem, PushStagingState } from './pushNotificationStaging';
+export { PUSH_NOTIFICATION_STAGING_JSON_KEY, PUSH_NOTIFICATION_STAGING_STORAGE_ID } from './pushNotificationStaging';
 

@@ -4,6 +4,7 @@ import { act, render } from '@testing-library/react-native';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { createAppQueryClient } from '@/api/reactQuery/queryClient';
 import { EventBus } from '@/core/events';
+import * as pushStaging from '@/core/notifications/pushNotificationStaging';
 import { AppCoreProvider } from '@/core/react/AppCoreProvider';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { AppRestyleProvider } from '@/theme';
@@ -30,13 +31,21 @@ const mockCanGoBack = jest.fn();
 const mockGoBack = jest.fn();
 const mockNavigate = jest.fn();
 
-jest.mock('@react-navigation/native', () => ({
-  useNavigation: () => ({
-    canGoBack: mockCanGoBack,
-    goBack: mockGoBack,
-    navigate: mockNavigate,
-  }),
-}));
+jest.mock('@react-navigation/native', () => {
+  const React = require('react');
+  return {
+    useNavigation: () => ({
+      canGoBack: mockCanGoBack,
+      goBack: mockGoBack,
+      navigate: mockNavigate,
+    }),
+    useFocusEffect: (cb: () => void | (() => void)) => {
+      React.useEffect(() => {
+        return cb();
+      }, []);
+    },
+  };
+});
 
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, right: 0, bottom: 7, left: 0 }),
@@ -112,6 +121,14 @@ describe('Notifications.connected', () => {
 
   afterEach(() => {
     jest.useRealTimers();
+  });
+
+  it('clears push staging on mount (TC-B3)', () => {
+    mockCanGoBack.mockReturnValue(true);
+    const spy = jest.spyOn(pushStaging, 'clearPushStagingStore').mockImplementation(() => {});
+    renderNotifications();
+    expect(spy).toHaveBeenCalledTimes(1);
+    spy.mockRestore();
   });
 
   it('goBack when canGoBack=true', () => {
