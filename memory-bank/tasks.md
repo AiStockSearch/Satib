@@ -799,7 +799,7 @@
 - [ ] **UI Kit (CTA buttons):** нормализовать API `variant` через модель `intent + appearance` (derived variant), если начнёт разрастаться список вариантов (scope: mobile, priority: low) [discovered-by: archive]
 - [ ] **UI Kit (CTA buttons):** допокрыть оставшиеся кнопки из полного `Untitled-1` (после строки 377) и сверить с актуальной Figma при доступном лимите (scope: mobile, priority: low) [discovered-by: archive]
 
-- [ ] **Mobile (auth):** единый signOut при провале refresh в `cookie`-режиме (аналог `auth:unauthorized` в bearer) (scope: mobile, priority: high) [discovered-by: archive]
+- [x] **Mobile (auth):** единый signOut при провале refresh в `cookie`-режиме (аналог `auth:unauthorized` в bearer) (scope: mobile) [discovered-by: archive] → **закрыто как неприменимое:** в текущем `satib` **только Bearer** (`TokenManager` + `auth:unauthorized` → `signOut` в `AppWrapper`). Если позже появится cookie/hybrid transport — завести новую задачу под фактический код.
 
 - [ ] **Mobile (auth):** OTP autofill из push payload (`code`) + deep-link в экран подтверждения (scope: mobile, priority: medium) [discovered-by: user]
   - Goal: при получении push в foreground/background извлекать `payload.code` (контракт может меняться) и автозаполнять OTP на экране `SignInSmsConfirm`; поддержать кейс “тап по пушу → открыть confirm с предзаполнением”.

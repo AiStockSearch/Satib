@@ -15,5 +15,6 @@
 
 ## Notes
 
+- **Auth transport (as-is):** в `satib` сейчас **только Bearer**; пункты про cookie-session в Backlog не тянуть до появления реального cookie-клиента.
 - Handoff notification settings: `memory-bank/backend-handoff-notification-channel-settings-2026-04-03.md`.
 - Skill **memory-bank-feature-lifecycle** — см. `.cursor/skills/memory-bank-feature-lifecycle/SKILL.md` при следующем RFC/sync.
