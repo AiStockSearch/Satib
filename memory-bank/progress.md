@@ -1,3 +1,26 @@
+## /sync_rfc — `details-reviews-product-polish-2026-04-06` (2026-04-06)
+
+- **RFC** обновлён: approved, Document links, User Flows, Coverage Checklist, Execution Plan + Status.
+- **ADR:** `adr-20260406-listing-details-i18n-boundary-options.md` (Proposed до D1).
+- **tasks.md:** Active Tasks — эпик + D1–D7; Backlog — перекрёстная ссылка; Reviews hub backlog → track D5.
+- **Дальше:** `/build` с **D1**; по выбору A/B — ADR → Accepted.
+
+## Archive — `reviews-hub-2026-04-05` (2026-04-06)
+
+- **Папка:** `memory-bank/archive/2026-04-06T1200-reviews-hub-2026-04-05/` — README, снимки reflection / ADR / R&D / cursor proposal / фрагменты tasks & progress.
+- **Канон:** живые файлы остаются в `memory-bank/reflection/`, `decisions/`, `creative/`; hub обновлён § Archive.
+- **Follow-up:** Backlog — `GET /reviews/by-buyer`, `useReviewsHubFlow`, report-chain test, reviews API logging hygiene (`[discovered-by: archive]`).
+
+## /reflect — Reviews hub (`reviews-hub-2026-04-05`) (2026-04-06)
+
+- **Reflection:** `memory-bank/reflection/reflection-reviews-hub-2026-04-05.md`
+- **ADR:** `memory-bank/decisions/adr-20260406-reviews-hub-dual-list-infinite-overlay.md` — два `useInfiniteQuery`, `buildReviewsOverlayMode`, клиент `by-buyer`, тело жалобы `reason` из UI.
+- **R&D:** `memory-bank/creative/rnd-reviews-hub-2026-04-05.md`
+- **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-reviews-hub-2026-04-05.md`
+- **Hub:** `memory-bank/features/reviews-hub-2026-04-05/README.md`
+- **decisionLog:** Reflect + Archive (2026-04-06).
+- **Дальше (после архива):** закрытие Backlog `GET /reviews/by-buyer` на бэкенде; Crystal E-M3 в зоне Reviews.
+
 ## /build — Crystal Phase E residual (`crystal-phase-e-residual-2026-04-06`) — E-M5 partial (fixtures/tests, 2026-04-06)
 
 - **E-M5 (partial):** hex → `appRestyleThemeLight.colors` в `HomeRecommendationsGrid.fixture.tsx` / `HomeRecommendationsGrid.section.fixture.tsx`, `Home.integration.fixture.tsx`, `HomePushNotificationPrompt.fixture.tsx`, `Notifications.fixture.tsx` (+ `screenBg` из `settingsScreenCanvas` / `theme.colors` в Stateful demo), `NotificationFeedItem.fixture.tsx`, тесты `notificationFeedVm.test.ts`, `useNotificationsSelection.test.tsx`, `useNotificationsFeedSections.test.tsx`.

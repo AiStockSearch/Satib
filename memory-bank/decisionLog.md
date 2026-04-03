@@ -1,8 +1,27 @@
 # Decision Log
 
-**Updated**: 2026-04-04  
+**Updated**: 2026-04-06  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### Sync RFC (2026-04-06) — `details-reviews-product-polish-2026-04-06`
+
+- **RFC:** `memory-bank/rfc/rfc-details-reviews-product-polish-2026-04-06.md` — **Last synced**, **Status: approved**, шапка **Document links**, § **User Flows**, § **Coverage Checklist**, таблица Execution Plan + колонка **Status**.
+- **ADR (новый):** `memory-bank/decisions/adr-20260406-listing-details-i18n-boundary-options.md` — варианты A/B Lingui для `ListingDetailsContent`; финальный выбор — microtask **D1**.
+- **tasks.md:** микротаски **D1–D7** в § **Active Tasks**; Backlog — ссылка на Active; пункт Backlog «Reviews hub» помечен как track **D5**.
+- **Hub:** `memory-bank/features/details-reviews-product-polish-2026-04-06/README.md` — строки ADR + Active Tasks.
+
+### Reflect (2026-04-06) — `reviews-hub-2026-04-05` (Level 2)
+
+- **Reflection:** [reflection-reviews-hub-2026-04-05](reflection/reflection-reviews-hub-2026-04-05.md)
+- **R&D:** [rnd-reviews-hub-2026-04-05](creative/rnd-reviews-hub-2026-04-05.md)
+- **Cursor proposal:** [cursor-update-proposal-reviews-hub-2026-04-05](reflection/cursor-update-proposal-reviews-hub-2026-04-05.md)
+- **ADR:** [ADR-20260406-reviews-hub-dual-list-infinite-overlay](decisions/adr-20260406-reviews-hub-dual-list-infinite-overlay.md) — две ленты infinite query, overlay как Home, `by-buyer`, жалоба `reason` из UI
+
+### Archive (2026-04-06) — `reviews-hub-2026-04-05`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-06T1200-reviews-hub-2026-04-05/` (README + снимки reflection, ADR, R&D, cursor proposal, tasks/progress fragments).
+- **ADR / R&D / reflection:** канон в `memory-bank/decisions/`, `creative/`, `reflection/`; hub `memory-bank/features/reviews-hub-2026-04-05/README.md` — строка Archive → путь README архива.
 
 ### Archive (2026-04-04) — `profile-stack-balance-rntl-notifications-deeplink-2026-04-04`
 

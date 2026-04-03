@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
-**Status**: 🔄 **Crystal Phase E** (inventory → **active close-out:** `crystal-phase-e-residual-2026-04-06`); **последний /archive:** `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` → `archive/2026-04-04T2100-profile-stack-balance-rntl-notifications-deeplink-2026-04-04/`  
-**Updated**: 2026-04-06 (`/build` crystal-phase-e E-M0 + E-M4 + E-M1 prod + E-M5 partial)
+**Status**: 🔄 **Crystal Phase E** (inventory → **active close-out:** `crystal-phase-e-residual-2026-04-06`); **последний /archive:** `reviews-hub-2026-04-05` → `archive/2026-04-06T1200-reviews-hub-2026-04-05/`  
+**Updated**: 2026-04-06 (`/archive` **reviews-hub-2026-04-05**; Crystal E E-M0 + E-M4 + E-M1 prod + E-M5 partial)
 
 ### Crystal Phase E — full hex elimination (inventory)
 
@@ -71,6 +71,18 @@
   - **Код (ключевые):** `mapBalanceDtoToWalletDisplay*`, `useEditContactsFlow.test`, `useRequisitesSettingsFlow.test`, `Settings.connected.test`, `satib/core/notifications/resolveNotificationActionUrl.ts`, `applyNotificationActionResolution.ts`, `PushNotificationsRuntime.tsx`, `Notifications.connected.tsx`, `ActionModal` tertiary
   - **Снимок чеклиста M1–M11:** `memory-bank/archive/2026-04-04T2100-profile-stack-balance-rntl-notifications-deeplink-2026-04-04/tasks-2026-04-04-profile-stack-bundle-snapshot.md`
 
+## Reflect complete (2026-04-06)
+
+- [x] **Reviews hub — overlay, infinite scroll, вкладки, API `by-buyer`, модалки** *(ARCHIVED)* [task_id: `reviews-hub-2026-04-05`; Level 2]
+  - **Archive:** `memory-bank/archive/2026-04-06T1200-reviews-hub-2026-04-05/README.md`
+  - **Reflection:** `memory-bank/reflection/reflection-reviews-hub-2026-04-05.md`
+  - **ADR:** `memory-bank/decisions/adr-20260406-reviews-hub-dual-list-infinite-overlay.md`
+  - **R&D:** `memory-bank/creative/rnd-reviews-hub-2026-04-05.md`
+  - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-reviews-hub-2026-04-05.md`
+  - **Hub:** `memory-bank/features/reviews-hub-2026-04-05/README.md`
+  - **Код:** `satib/screens/Reviews/*`, `satib/api/reviews/*`, `ReviewReplyModal`, `Reviews.integration.fixture.tsx`
+  - **Backlog (не закрыто в эпике):** `GET /reviews/by-buyer` на бэкенде; интеграционный тест report-chain; refactor `useReviewsHubFlow`; см. § Backlog + снимок `tasks-2026-04-06-reviews-hub-snapshot.md` в архиве
+
 ## Reflect complete (2026-04-03)
 
 - [x] **Notifications: A5 debounce `notifications:invalidate` (React Query)** [task_id: `notifications-invalidate-debounce-2026-04-03`]
@@ -135,10 +147,20 @@
   - [ ] **E-M5.** Волна **E9:** `*.test.tsx`, `*.fixture.tsx`, `*.integration.fixture.tsx` — без произвольного hex/rgba (кроме явного allowlist в теме/ADR) (scope: **tests**, depends: **E-M1–E-M4** желательно до; можно параллелить с E-M0, DoD: `rg` по glob тестов/фикстур = 0). *Partial /build 2026-04-06:* `HomeRecommendationsGrid*.fixture.tsx`, `Home.integration.fixture.tsx`, `HomePushNotificationPrompt.fixture.tsx`; Notifications — `Notifications.fixture.tsx`, `NotificationFeedItem.fixture.tsx`, `notificationFeedVm.test.ts`, `useNotificationsSelection.test.tsx`, `useNotificationsFeedSections.test.tsx` на `appRestyleThemeLight.colors`; Jest по перечисленным suites — green.*
   - [ ] **E-M6.** **Docs:** обновить таблицу статусов вольн **E1–E9** в RFC §Phase E и одну строку в `memory-bank/progress.md` (scope: **docs**, depends: **E-M5**, DoD: RFC и progress согласованы с фактом `rg`).
 
-- [x] **Reviews hub — overlay, infinite scroll, вкладки «Обо мне»/«Мои оценки», Restyle, Lingui, клиент `by-buyer`** [task_id: `reviews-hub-2026-04-05`; **/build 2026-04-05**]
-  - **Код:** `satib/screens/Reviews/*`, `satib/api/reviews` (`listReviewsByBuyer`, path `/reviews/by-buyer/:id`), `ReviewReplyModal` (длинный ответ), Cosmos `Reviews.integration.fixture.tsx`.
-  - **Тесты:** `pnpm test -- "screens/Reviews|api/reviews/reviewsApi"` — green.
-  - **Follow-up:** бэкенд `GET /reviews/by-buyer` → **Backlog**; при закрытии эпика — `/reflect` + проверить Crystal E хвост `reviews` в tasks шапке.
+- [ ] **Пакет: Details (Lingui) + оркестрация Reviews + похожие** [task_id: `details-reviews-product-polish-2026-04-06`; **`/sync_rfc` 2026-04-06**]
+  - **SoT:** `memory-bank/rfc/rfc-details-reviews-product-polish-2026-04-06.md` (**Status: approved**); **ADR (варианты i18n):** `memory-bank/decisions/adr-20260406-listing-details-i18n-boundary-options.md` → после **D1** статус **Accepted**.
+  - **Сложность:** Level 2. **Координация:** с Crystal Phase E (E-M3/E-M5 в зоне Reviews/фикстур) — не смешивать лишние правки в одном PR без нужды.
+  - **Детальный intake (step2–step4):** `memory-bank/tasks.md` § Backlog — тот же `task_id`.
+
+  ### Microtasks (RFC § Execution Plan)
+
+  - [ ] **D1.** Граница Lingui `ListingDetailsContent`: copy-props vs `useLingui`; обновить ADR (depends: —).
+  - [ ] **D2.** Lingui: `Details.connected` + хуки Details (Alert, модалки, overlay) (depends: **D1** желательно).
+  - [ ] **D3.** Lingui: `Details.screen` + организмы по стратегии D1 (depends: **D1**).
+  - [ ] **D4.** `listingReportComplaint` + `ReviewReportModal`; при необходимости `formatListingMeta` + locale (depends: **D2** частично).
+  - [ ] **D5.** `useReviewsHubFlow`; урезать `Reviews.connected` (depends: **D1** или параллельно D2).
+  - [ ] **D6.** Похожие: бэк / fallback + контракт (depends: согласование с бэком).
+  - [ ] **D7.** Docs: `progress` / `activeContext`; при закрытии — `/archive` (depends: крупные merge эпика).
 
 - [x] **Mobile: NotificationsSettings — `GET/PATCH /notification/settings`** (email / sms / inApp) [task_id: `notifications-settings-api-2026-04-03`; **VAN 2026-04-03**]
   - **Сложность:** Level 2 (api + React Query + connected; гранулярные toggles остаются local-only по ADR локальных toggles).
@@ -726,7 +748,68 @@
 
 ## Backlog (Future Sprints)
 
+- [ ] [high] [discovered-by: user 2026-04-06] **Пакет: Details (Lingui) + оркестрация Reviews + похожие объявления** [task_id: `details-reviews-product-polish-2026-04-06`] — **RFC:** `memory-bank/rfc/rfc-details-reviews-product-polish-2026-04-06.md` · **Hub:** `memory-bank/features/details-reviews-product-polish-2026-04-06/README.md` · **Микротаски D1–D7:** `memory-bank/tasks.md` § **Active Tasks** (тот же спринт).
+  - **1) Lingui на Details и связанных блоках:** хардкод в `Details.connected` / `Details.screen` / организмах `ListingDetailsContent/*` (в т.ч. секции героя, локации, описания, продавец, похожие, ask/report copy где ещё строки не через `t`/`Trans`); выровнять с playbook (строки в connected, готовые пропсы во view). DoD: `pnpm extract` + `compile`, критичные id без пустого `en`.
+  - **2) Reviews — оркестрация:** разгрузить `Reviews.connected` → хук(и) уровня `useReviewsHubFlow` / разделение mutations+modals+list VM (паттерн как `useHomeBackendViewModel` + тонкий connected); пересечение с пунктом ниже «Reviews hub: вынести…» — закрыть одним PR или явно развести подзадачи.
+  - **3) Похожие объявления на Details:** в DTO уже есть `similarItems` (`AdDetailsResponseDto`); проверить, что бэкенд реально заполняет поле. Если нет — **handoff** отдельный endpoint или расширение `GET` деталей; на клиенте — при необходимости вторичный запрос + query key + skeleton/error. UX empty-state уже есть.
+  - **4) Прочие дырки по тому же экрану:** см. `activeContext` / недавние правки Details (чат, карта, избранное) — добить i18n и любые оставшиеся Alert-тексты в хендлерах при желании единообразия с модалками.
+  - **step2_scan (2026-04-06) — Impact / файлы:**
+    - **Details Lingui (зоны):** `Details.connected.tsx` (оверлей copy, `ActionModal`/`ReviewReportModal`/`StatusModal` строки); `Details.screen.tsx` (`accessibilityLabel`, `questionTitle`, `similarTitle`); `hooks/useDetailsListingHandlers.ts`, `useDetailsAskSellerFlow.ts`, `useDetailsScreenData.ts`, `useDetailsReportComplaintFlow.ts` (Alert + дефолтные сообщения); `utils/listingReportComplaint.ts` (причины жалобы); `utils/mergeListingSellerWithUserProfile.ts` (плюрализация отзывов — вынести в i18n или оставить pure с `i18n._` снаружи); **организмы** `ListingDetailsContent/components/*` — `ListingDetailsHeroSection`, `ListingDetailsMainSection` («Позвонить»/«Написать»), `ListingDetailsDescriptionSection`, `ListingDetailsCharacteristicsSection`, `ListingDetailsLocationSection`, `ListingDetailsSellerSection`, `ListingDetailsAskSection` (placeholder), `ListingDetailsSimilarSection` (empty copy); `utils/formatListingMeta.ts` (русские форматы дат/просмотров — либо Lingui + `i18n.date`, либо явный `locale` параметр).
+    - **Риск Lingui:** `ListingDetailsContent` используется из `Details.screen` — строки либо прокидывать **все** из connected (много пропсов), либо `useLingui()` внутри организмов (отклонение от строгого playbook, но приемлемо для shared organism); зафиксировать выбранный вариант в ADR или в RFC § Scope.
+    - **Reviews оркестрация:** `Reviews.connected.tsx` **~616 строк**; уже есть `data/useReviewsInfiniteQueries`, `hooks/buildReviewsOverlayMode`, utils; нет `useReviewsNavigationHandlers`; мутации (reply/report/create/delete) + 4× `useModalVisible` + сборка `ReviewsViewProps` — кандидаты на `hooks/useReviewsHubFlow.ts` (+ опционально `useReviewsMutations.ts`). Тесты: `Reviews.connected.test.tsx`, `Reviews.integration.fixture.tsx` — обновить после разреза.
+    - **Похожие:** `toDetailsViewModel` пробрасывает `dto.similarItems`; `mergeAdDetailsResponse` **не** синтезирует `similarItems` из legacy-полей (в отличие от `quickQuestions`/`characteristics`). Если бэкенд не шлёт массив — остаётся пусто до отдельного API; опция клиента: `useQuery` `getRecommendedAds`/`getAds` с `categoryId` из деталей (нужен `categoryId` в DTO — проверить OpenAPI).
+    - **Конфликты / порядок:** Lingui трогает те же файлы, что недавний UX-пасс Details — мержить аккуратно с веткой `feature/bearer-auth`; Crystal E (E-M3/E-M5) может затронуть `ListingDetails*` fixtures — не дублировать hex-чистку с i18n в одном коммите без нужды.
+  - **step3_data (2026-04-06) — Data contracts & flows:**
+    - **Lingui (данные = строки в рантайме):**
+      - Источник: каталоги `satib/locales/*/messages.po` (или принятый в репо путь); команды `pnpm exec lingui extract` / `compile` из корня satib (как в других экранах).
+      - Контракт для UI: либо **`ListingDetailsContentCopy`** (объект с полями под каждый блок: `sectionDescription`, `callCta`, `chatCta`, `locationTitle`, `mapShow`, `mapUnavailable`, `similarTitle`, `similarEmpty`, `heroNoMedia`, плюс плейсхолдеры продавца/описания) передаётся из `Details.connected` → `DetailsView` → `ListingDetailsContent`, либо организмы вызывают `useLingui()` (тогда тип контракта = набор `MessageDescriptor` / ключей — зафиксировать один стиль).
+      - **Alert / модалки Details:** все литералы → `i18n._(t\`…\`)` в хуках или connected; параметризуемые строки (ошибка API) остаются динамическими подстановками в `description` без перевода raw server HTML.
+      - **`formatListingMeta`:** ввод `ListingMetaInput` без изменений; вывод — либо оставить русскую логику до введения `i18n.locale`, либо принимать `(input, i18n)` / `formatOptions` из connected (чистая функция + `i18n.date` / кастомные plural rules через Lingui `plural`).
+      - **`listingReportComplaint`:** `LISTING_REPORT_REASONS` — `label` как `MessageDescriptor` невозможно в константе без макроса; практично: массив `{ id }` в domain, **`label`** собирать в connected через `t` по `id`, либо хранить `labelKey` и маппить в `ReviewReportModal`.
+    - **Reviews оркестратор (состояние и потоки):**
+      - **React Query (без смены ключей):** `['reviews','bySeller', sellerId, 'paged']`, `['reviews','byBuyer', buyerId, 'paged']`, инвалидация `['reviews']` после мутаций — сохранить.
+      - **Предлагаемый контракт `useReviewsHubFlow(params)`:** входы `meId`, `route` (`Reviews` params), `sellerIdFromRoute`, `isSellerMode`, `myTab`, `setMyTab`, `i18n`, `queryClient`, `navigation`; выходы — всё необходимое для `ReviewsView` + стабильные `useCallback` для модалок и мутаций. Внутри: те же `useMutation`, что сейчас в connected, плюс derived `reviews`, `overlayMode`, `overlayCopy`, `activeQuery`.
+      - **Граница:** навигация `onPressBack` может остаться в connected или войти в `useReviewsNavigationHandlers` (как Home) — вход `Navigate`, выход колбэки.
+      - **Побочные эффекты:** порядок `onSuccess` модалок не менять; `invalidateQueries` после успеха — как сейчас.
+    - **Похожие объявления (данные):**
+      - **Первичный источник:** `GET` деталей → `AdDetailsResponseDto.similarItems: AdDetailsSimilarItemDto[]` — после `mergeAdDetailsResponse` поле **прозрачно** из ответа (merge не заполняет из legacy).
+      - **Пробел в DTO:** в `AdDetailsResponseDto` **нет** `categoryId` / `category_id` — клиент **не может** типобезопасно вызвать `getAds({ categoryId })` без расширения контракта или отдельного эндпоинта.
+      - **Варианты fallback (выбрать в step4 / RFC):** (a) бэкенд всегда наполняет `similarItems`; (b) расширить OpenAPI деталей опциональным `categoryId` + клиентский `useQuery` `getAds` с `limit` и маппинг `AdListItemDto` → `SimilarListingModel` (нужен адаптер: `previewUrl`→`imageUri`, цена→`priceText`, адрес→`locationText`); (c) новый путь `GET /ads/:id/similar` в handoff.
+      - **Кэш:** вторичный запрос — ключ вида `['ads','similar', itemId]` или `['ads','byCategory', categoryId, 'detailsFallback']`; `enabled: detailsSuccess && similarItems.length === 0 && Boolean(categoryId)` (после появления id в DTO).
+    - **Производительность / параллелизм:** детали уже одним запросом; доп. запрос «похожие» не гонять на cold start до успеха деталей; не дублировать `getAdDetails` при фокусе экрана (уже `staleTime` в `useDetailsScreenData`).
+    - **Зависимости:** backend для `similarItems` или `categoryId`; для Reviews исходящей ленты — по-прежнему **`GET /reviews/by-buyer`** (отдельный backlog).
+  - **step4_edge (2026-04-06) — Edge cases, ошибки, приёмка:**
+    - **Lingui / Details:**
+      - **Пустой или устаревший каталог:** при отсутствии перевода для `en` — не падать; критичные строки с msgid без пустого `en` (DoD extract).
+      - **Смена локали на лету:** экран Details уже открыт — `useLingui` перерисует; убедиться, что **динамические** строки (дата в `formatListingMeta`, если переведены) обновляются при смене `i18n.locale`.
+      - **Длинные строки / переносы:** модалки и `Alert` с телом ошибки с бэка — обрезка не ломает layout; не вставлять raw HTML.
+      - **a11y:** после замены литералов — `accessibilityLabel` остаётся осмысленным на активной локали.
+    - **Reviews оркестратор:**
+      - **Двойной тап** на submit модалок (reply/report/create) — `isPending` блокирует повтор; после вынесения в хук сохранить ту же семантику.
+      - **Смена вкладки** incoming/outgoing во время fetch — активный query меняется; нет смешения `activeFlat` / `selectedReviewId` от предыдущей вкладки (сброс выбора при смене таба или явная изоляция).
+      - **Уход со экрана** во время мутации — модалка закрывается, не обязательно отменять запрос, но **не** вызывать `setState` на размонтированном connected (cleanup в хуках / флаг mounted).
+      - **`by-buyer` 404/501:** уже классифицируется в UI — сохранить сообщение пользователю без краша; оркестратор не должен предполагать успех outgoing.
+      - **Навигация `goBack` vs fallback Profile** — без регрессии после рефактора.
+    - **Похожие объявления:**
+      - **`similarItems` пустой** — показывается empty copy; нет лишнего запроса, пока нет контракта fallback.
+      - **После введения fallback:** исключить текущий `itemId` из списка; при **дубликатах id** в выдаче — стабильный `keyExtractor`.
+      - **Битый `imageUri`** — поведение как у `AppImage` onError (уже есть в карточках); не блокировать сетку.
+      - **Race:** быстрый `push` другой Details — вторичный query по старому `itemId` не должен затирать новый список (`enabled` + `itemId` в queryKey + отмена при смене id).
+    - **Регрессии интеграции:** `Details.connected.test` / RNTL по избранному и оверлею; `Reviews.connected.test` + integration fixture; при добавлении `getAds` similar — минимальный **mock** ответа.
+    - **Наблюдаемость:** новые сетевые ветки (similar fallback) — логи с `redactFields`, без PII в clear text; мутации Reviews — как сейчас, без логирования текста отзыва/жалобы в info.
+
+    - **Acceptance criteria (чеклист DoD):**
+      - [ ] Details: нет критичных русских литералов в production-путях без `t`/`Trans` (кроме осознанного исключения в ADR).
+      - [ ] `pnpm extract` + `compile` зелёные; `en` без пустых новых id.
+      - [ ] Reviews: connected «тонкий»; мутации/модалки в именованном хуке; тесты зелёные.
+      - [ ] Похожие: либо заполнение с бэка подтверждено, либо задокументирован fallback + ключи кэша + исключение текущего id.
+      - [ ] Нет утечек `setState after unmount` в сценариях модалок Reviews.
+
 - [ ] [high] [discovered-by: build] **Reviews service:** реализовать и задокументировать в OpenAPI **`GET /reviews/by-buyer/:buyerId`** (курсорная пагинация как у `by-seller`), иначе вкладка «Мои оценки» в приложении отдаёт ошибку. Scope: backend | handoff. Клиент: `satib/api/reviews/reviewsApi.ts` → `listReviewsByBuyer`.
+
+- [ ] [medium] [discovered-by: reflect] **Reviews hub:** вынести часть логики модалок/мутаций из `satib/screens/Reviews/Reviews.connected.tsx` в отдельный хук (`useReviewsHubFlow` или аналог) для читаемости и изоляции тестов. Scope: mobile. *Tracks as **D5** в Active Tasks `details-reviews-product-polish-2026-04-06`; дубликат снять при закрытии D5.*
+
+- [ ] [low] [discovered-by: archive] **Reviews API logging:** при следующем касании `satib/api/reviews` убедиться, что в info-логах нет полного текста отзывов/жалоб (достаточно длин/id); см. `cursor-update-proposal-reviews-hub-2026-04-05.md`. Scope: mobile | security-hygiene.
 
 - [ ] [low] [discovered-by: reflect] **Satib `pnpm run type-check`:** полный `tsc --noEmit` в `satib` падает на legacy fixtures/tests вне эпика `profile-stack-balance-rntl-notifications-deeplink-2026-04-04`; модули уведомлений после B3 точечно чисты — отдельный tech-debt спринт или поэтапное исправление. Scope: mobile | tests.
 
