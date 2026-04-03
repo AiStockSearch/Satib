@@ -18,6 +18,9 @@ export function installAuthResponseInterceptor(
   }
 ): void {
   const { tokenManager: tm } = deps;
+  // Aggregate refresh telemetry for 401 bursts:
+  // only the first ("leader") request logs refresh request/result.
+  let refreshTelemetryInFlight = false;
 
   client.interceptors.response.use(
     (response) => {
@@ -115,22 +118,28 @@ export function installAuthResponseInterceptor(
       }
 
       config._didRetry = true;
+      const isTelemetryLeader = !refreshTelemetryInFlight;
 
       try {
-        traceRefreshRequest({
-          transport: 'bearer',
-          originalRequestId: config._traceRequestId ?? requestId,
-          endpoint: 'tokenManager.refreshAccessToken',
-        });
+        if (isTelemetryLeader) {
+          refreshTelemetryInFlight = true;
+          traceRefreshRequest({
+            transport: 'bearer',
+            originalRequestId: config._traceRequestId ?? requestId,
+            endpoint: 'tokenManager.refreshAccessToken',
+          });
+        }
 
         const nextAccessToken = await tm.refreshAccessToken();
 
-        traceRefreshResponse({
-          transport: 'bearer',
-          originalRequestId: config._traceRequestId ?? requestId,
-          endpoint: 'tokenManager.refreshAccessToken',
-          result: 'ok',
-        });
+        if (isTelemetryLeader) {
+          traceRefreshResponse({
+            transport: 'bearer',
+            originalRequestId: config._traceRequestId ?? requestId,
+            endpoint: 'tokenManager.refreshAccessToken',
+            result: 'ok',
+          });
+        }
 
         config.headers = config.headers ?? {};
         config.headers.Authorization = `Bearer ${nextAccessToken}`;
@@ -142,14 +151,14 @@ export function installAuthResponseInterceptor(
             ? refreshError.response.status
             : null;
 
-        if (refreshStatus === 401) {
+        if (isTelemetryLeader && refreshStatus === 401) {
           traceRefreshSkipped({
             scope: 'auth',
             requestId: config._traceRequestId ?? requestId,
             status,
             reason: 'refresh_rejected_401',
           });
-        } else {
+        } else if (isTelemetryLeader) {
           traceRefreshError({
             transport: 'bearer',
             originalRequestId: config._traceRequestId ?? requestId,
@@ -170,6 +179,11 @@ export function installAuthResponseInterceptor(
 
         // TokenManager сам делает clearTokens + onUnauthorized
         throw error;
+      } finally {
+        if (isTelemetryLeader) {
+          // Reset the telemetry gate when the leader refresh cycle ends.
+          refreshTelemetryInFlight = false;
+        }
       }
     }
   );
