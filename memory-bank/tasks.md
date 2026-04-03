@@ -147,7 +147,7 @@
   - [ ] **E-M5.** Волна **E9:** `*.test.tsx`, `*.fixture.tsx`, `*.integration.fixture.tsx` — без произвольного hex/rgba (кроме явного allowlist в теме/ADR) (scope: **tests**, depends: **E-M1–E-M4** желательно до; можно параллелить с E-M0, DoD: `rg` по glob тестов/фикстур = 0). *Partial /build 2026-04-06:* `HomeRecommendationsGrid*.fixture.tsx`, `Home.integration.fixture.tsx`, `HomePushNotificationPrompt.fixture.tsx`; Notifications — `Notifications.fixture.tsx`, `NotificationFeedItem.fixture.tsx`, `notificationFeedVm.test.ts`, `useNotificationsSelection.test.tsx`, `useNotificationsFeedSections.test.tsx` на `appRestyleThemeLight.colors`; Jest по перечисленным suites — green.*
   - [ ] **E-M6.** **Docs:** обновить таблицу статусов вольн **E1–E9** в RFC §Phase E и одну строку в `memory-bank/progress.md` (scope: **docs**, depends: **E-M5**, DoD: RFC и progress согласованы с фактом `rg`).
 
-- [ ] **Пакет: Details (Lingui) + оркестрация Reviews + похожие** [task_id: `details-reviews-product-polish-2026-04-06`; **`/sync_rfc` 2026-04-06**]
+- [x] **Пакет: Details (Lingui) + оркестрация Reviews + похожие** [task_id: `details-reviews-product-polish-2026-04-06`; **`/sync_rfc` 2026-04-06**] — **закрыт по запланированному scope** (без опционального **DR-M11**). Иммутабельный снимок: **`/reflect` → `/archive`**.
   - **SoT:** `memory-bank/rfc/rfc-details-reviews-product-polish-2026-04-06.md` (**Status: approved**); **ADR i18n:** `memory-bank/decisions/adr-20260406-listing-details-i18n-boundary-options.md` — **Accepted**, вариант **A** (copy из connected). ✅ **DR-M1** 2026-04-06.
   - **Сложность:** Level 2. **Координация:** с Crystal Phase E (E-M3/E-M5 в зоне Reviews/фикстур) — не смешивать лишние правки в одном PR без нужды.
   - **Детальный intake (step2–step4):** `memory-bank/tasks.md` § Backlog — тот же `task_id`.
@@ -181,7 +181,7 @@
 
   #### Phase 5 — Docs & close (**RFC D7**)
 
-  - [ ] **DR-M12.** `docs` — После крупных merge: `progress.md`, `activeContext.md`; при финале эпика — `/archive`. **depends:** DR-M7, DR-M9, DR-M10 (+ DR-M11 если делали) · **DoD:** записи согласованы с кодом.
+  - [x] **DR-M12.** `docs` — После крупных merge: `progress.md`, `activeContext.md`; при финале эпика — `/archive`. **depends:** DR-M7, DR-M9, DR-M10 (+ DR-M11 если делали) · **DoD:** записи согласованы с кодом. ✅ **`/build` 2026-04-06** — синхронизированы **`progress.md`**, **`activeContext.md`**, RFC (**D7**, DoD, таблица D2–D4), **`decisionLog.md`**; **DR-M11** не требуется для закрытия; **`/archive`** — следующий шаг после **`/reflect`**.
 
 - [x] **Mobile: NotificationsSettings — `GET/PATCH /notification/settings`** (email / sms / inApp) [task_id: `notifications-settings-api-2026-04-03`; **VAN 2026-04-03**]
   - **Сложность:** Level 2 (api + React Query + connected; гранулярные toggles остаются local-only по ADR локальных toggles).

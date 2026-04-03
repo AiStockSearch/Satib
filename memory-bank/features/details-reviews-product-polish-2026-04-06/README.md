@@ -11,4 +11,4 @@
 | Reviews (смежный ADR/R&D) | `memory-bank/decisions/adr-20260406-reviews-hub-dual-list-infinite-overlay.md`, `memory-bank/creative/rnd-reviews-hub-2026-04-05.md` |
 | Backend handoff — похожие на Details (`similarItems`) | `memory-bank/backend-handoff-ads-details-similar-items-2026-04-06.md` (**DR-M10**) |
 | Playbook | `.cursor/skills/satib-home-screen-playbook/SKILL.md` |
-| Archive | — (после `/archive`) |
+| Archive | После **`/reflect`** → **`/archive`** (снапшот в `memory-bank/archive/<timestamp>-details-reviews-product-polish-2026-04-06/`); эпик в `tasks.md` помечен **[x]** при закрытии scope без **DR-M11** (2026-04-06) |

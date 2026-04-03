@@ -1,3 +1,9 @@
+## /build — `details-reviews-product-polish-2026-04-06` — DR-M12 (2026-04-06)
+
+- **Docs / close-out:** **`progress.md`**, **`activeContext.md`**, RFC (таблица **D2–D4**, **D7**, DoD Details/Lingui, footer); **`tasks.md`** — пакет эпика **[x]**, **DR-M12 [x]**; опциональный **DR-M11** остаётся открытым.
+- **`decisionLog.md`:** запись о закрытии scope эпика (без DR-M11).
+- **Иммутабельный архив:** не создавался в этой сессии — следующий шаг **`/reflect`** → **`/archive`**.
+
 ## /build — `details-reviews-product-polish-2026-04-06` — DR-M10 (2026-04-06)
 
 - **Handoff:** `memory-bank/backend-handoff-ads-details-similar-items-2026-04-06.md` — `GET /ads/:id`, поле **`similarItems`**, цепочка клиента (`mergeAdDetailsResponse` → `toDetailsViewModel` → `ListingDetailsSimilarSection`), чеклист ручной проверки на стейдже/проде, резолюция RFC **Open Q1** (fallback только после решения → **DR-M11**).

@@ -4,6 +4,12 @@
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
+### Build (2026-04-06) — `details-reviews-product-polish-2026-04-06` — **DR-M12** (close-out)
+
+- **Статус:** эпик **закрыт по запланированному scope** в `memory-bank/tasks.md` (**[x]** на пакете); выполнены **DR-M1–M10**, **DR-M12**. **DR-M11** (клиентский fallback «похожие») — **не входит** в закрытие; остаётся follow-up после QA по **`backend-handoff-ads-details-similar-items-2026-04-06.md`**.
+- **Документы:** `progress.md`, `activeContext.md`, RFC (D2–D4, D7, DoD), hub README § Archive.
+- **Дальше:** **`/reflect`** → **`/archive`** для иммутабельного снапшота.
+
 ### Build (2026-04-06) — `details-reviews-product-polish-2026-04-06` — **DR-M3**
 
 - **Код:** четыре хука в `satib/screens/Details/hooks/*` — Lingui для всех user-facing `Alert` и дефолта `onError` жалобы; `i18n` в deps колбэков.

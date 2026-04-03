@@ -2,7 +2,7 @@
 
 **Task ID:** `details-reviews-product-polish-2026-04-06`  
 **Date created:** 2026-04-06  
-**Last synced:** 2026-04-06 (`/build` DR-M1–M10: + handoff `similarItems`, Open Q1)  
+**Last synced:** 2026-04-06 (`/build` DR-M12: docs sync; эпик scope закрыт без DR-M11)  
 **Status:** approved  
 **Complexity:** Level 2  
 
@@ -137,8 +137,8 @@
 
 **Definition of Done (эпик):**
 
-- [ ] Details: нет критичных русских литералов в production-путях без `t`/`Trans` (кроме исключений в ADR).
-- [ ] `pnpm extract` + `compile` зелёные; новые id с заполненным `en`.
+- [x] Details: нет критичных русских литералов в production-путях без `t`/`Trans` (кроме исключений в ADR) — **DR-M2–M7**.
+- [x] `pnpm extract` + `compile` зелёные; новые id по зоне `screens/Details/` с заполненным `en` (**DR-M7**); глобальный долг `en` вне Details — отдельный tech-debt.
 - [x] Reviews: тонкий connected; оркестрация в именованном хуке; тесты зелёные.
 - [x] Похожие: задокументирован контракт + handoff и чеклист верификации (**DR-M10**); подтверждение наполнения на стейдже — вне репо; fallback — только после решения (**DR-M11**).
 - [ ] Нет утечек состояния после ухода с экрана (Reviews модалки).
@@ -150,12 +150,12 @@
 | ID | Scope | Описание | DoD | Status |
 |----|--------|----------|-----|--------|
 | **D1** | decision | Зафиксировать **Lingui strategy** для `ListingDetailsContent`: copy-props vs `useLingui` в организмах; обновить ADR до Accepted. | ADR + RFC согласованы | [x] |
-| **D2** | mobile | Lingui: `Details.connected` + хуки Details (Alert, модалки, overlay copy). | extract/compile, тесты по затронутым connected | [ ] |
-| **D3** | mobile | Lingui: `Details.screen` + пропсы в `ListingDetailsContent` **или** проход по организмам по стратегии D1. | Нет голого RU в целевых файлах | [ ] |
-| **D4** | mobile | `listingReportComplaint` + `ReviewReportModal`: labels по `id` из connected; при необходимости `formatListingMeta` + locale. | RNTL/ручная проверка жалобы | [ ] |
+| **D2** | mobile | Lingui: `Details.connected` + хуки Details (Alert, модалки, overlay copy). | extract/compile, тесты по затронутым connected | [x] |
+| **D3** | mobile | Lingui: `Details.screen` + пропсы в `ListingDetailsContent` **или** проход по организмам по стратегии D1. | Нет голого RU в целевых файлах | [x] |
+| **D4** | mobile | `listingReportComplaint` + `ReviewReportModal`: labels по `id` из connected; при необходимости `formatListingMeta` + locale. | RNTL/ручная проверка жалобы | [x] |
 | **D5** | mobile | `useReviewsHubFlow` (+ опц. `useReviewsNavigationHandlers`); урезать `Reviews.connected`. | `Reviews.connected.test` + integration fixture green | [x] |
 | **D6** | data / backend | Похожие: проверить прод/стейдж ответ `getAdDetails`; при пустом — handoff или DTO `categoryId` / новый endpoint; клиентский query при согласовании. | Handoff **`backend-handoff-ads-details-similar-items-2026-04-06.md`** + чеклист QA (**DR-M10**); клиентский fallback — **DR-M11** при согласовании | [x] |
-| **D7** | docs | Обновить `memory-bank/progress.md` / `activeContext` после merge крупной части; при закрытии — `/archive` снапшот. | Согласовано с фактом кода | [ ] |
+| **D7** | docs | Обновить `memory-bank/progress.md` / `activeContext` после merge крупной части; при закрытии — `/archive` снапшот. | Согласовано с фактом кода (**DR-M12**) | [x] |
 
 **Атомарный чеклист:** **DR-M1…DR-M12** (фазы, scope, depends, DoD) — `memory-bank/tasks.md` § **Active Tasks** → этот `task_id` (`/microtasks` 2026-04-06). Маппинг: D1→DR-M1; D2–D4→DR-M2–M7; D5→DR-M8–M9; D6→DR-M10–M11; D7→DR-M12.
 
@@ -196,4 +196,4 @@
 
 ---
 
-*Следующие команды:* `/build` по D1…D7, при закрытии — `/archive`.
+*Следующие команды:* **`/reflect`** → **`/archive`** (снапшот эпика); опционально **`/build` DR-M11** после решения по fallback похожих.
