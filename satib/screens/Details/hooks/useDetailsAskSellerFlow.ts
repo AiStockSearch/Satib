@@ -1,5 +1,7 @@
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useCallback, useRef, useState } from 'react';
+import { t } from '@lingui/macro';
+import { useLingui } from '@lingui/react';
 import { Alert } from 'react-native';
 
 import type { AppStackParamList } from '@/navigation/types';
@@ -15,6 +17,7 @@ type Params = {
 };
 
 export function useDetailsAskSellerFlow({ itemId, sellerName, navigation }: Params) {
+  const { i18n } = useLingui();
   const [askSuccessModalVisible, setAskSuccessModalVisible] = useState(false);
   const [askFlowChatId, setAskFlowChatId] = useState<string | null>(null);
   const askSubmitInFlightRef = useRef(false);
@@ -29,12 +32,15 @@ export function useDetailsAskSellerFlow({ itemId, sellerName, navigation }: Para
   const onOpenQuestionThread = useCallback(() => {
     const chatId = askFlowChatId;
     if (!chatId) {
-      Alert.alert('Чат недоступен', 'Не удалось определить чат. Откройте чат через кнопку «Написать».');
+      Alert.alert(
+        i18n._(t`Чат недоступен`),
+        i18n._(t`Не удалось определить чат. Откройте чат через кнопку «Написать».`)
+      );
       return;
     }
     navigateToChat(chatId);
     setAskFlowChatId(null);
-  }, [askFlowChatId, navigateToChat]);
+  }, [askFlowChatId, i18n, navigateToChat]);
 
   const onSubmitQuestion = useCallback(
     async (message: string, options?: AskSellerSubmitOptions) => {
@@ -55,13 +61,16 @@ export function useDetailsAskSellerFlow({ itemId, sellerName, navigation }: Para
         setAskFlowChatId(chatId);
         setAskSuccessModalVisible(true);
       } catch {
-        Alert.alert('Ошибка', 'Не удалось отправить сообщение. Попробуйте ещё раз.');
+        Alert.alert(
+          i18n._(t`Ошибка`),
+          i18n._(t`Не удалось отправить сообщение. Попробуйте ещё раз.`)
+        );
         throw new Error('ask-seller-submit-failed');
       } finally {
         askSubmitInFlightRef.current = false;
       }
     },
-    [itemId, navigateToChat]
+    [i18n, itemId, navigateToChat]
   );
 
   return {

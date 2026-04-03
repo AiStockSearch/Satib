@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Alert } from 'react-native';
+import axios from 'axios';
+import { t } from '@lingui/macro';
+import { useLingui } from '@lingui/react';
 import { useMutation } from '@tanstack/react-query';
 
 import type { ReviewReportPayload } from '@/components/Modal';
@@ -10,9 +12,12 @@ import { LISTING_REPORT_REASONS, buildListingComplaintBody } from '../utils/list
 const MODAL_TRANSITION_DELAY_MS = 180;
 
 export function useDetailsReportComplaintFlow(itemId: string) {
+  const { i18n } = useLingui();
   const [reportModalVisible, setReportModalVisible] = useState(false);
   const [reportFormVisible, setReportFormVisible] = useState(false);
   const [reportSuccessVisible, setReportSuccessVisible] = useState(false);
+  const [reportErrorVisible, setReportErrorVisible] = useState(false);
+  const [reportErrorMessage, setReportErrorMessage] = useState('');
   const [reportReasonIds, setReportReasonIds] = useState<string[]>([]);
   const [reportComment, setReportComment] = useState('');
   const modalTransitionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -49,8 +54,21 @@ export function useDetailsReportComplaintFlow(itemId: string) {
       setReportComment('');
       queueNextModal(() => setReportSuccessVisible(true));
     },
-    onError: () => {
-      Alert.alert('Ошибка', 'Не удалось отправить жалобу. Попробуйте ещё раз.');
+    onError: (err: unknown) => {
+      setReportFormVisible(false);
+      let message = i18n._(t`Не удалось отправить жалобу. Попробуйте ещё раз.`);
+      if (axios.isAxiosError(err)) {
+        const data = err.response?.data as { message?: string } | undefined;
+        if (data && typeof data.message === 'string' && data.message.trim().length > 0) {
+          message = data.message.trim();
+        } else if (typeof err.message === 'string' && err.message.length > 0 && !err.message.startsWith('Request failed')) {
+          message = err.message;
+        }
+      } else if (err instanceof Error && err.message.length > 0) {
+        message = err.message;
+      }
+      setReportErrorMessage(message);
+      setReportErrorVisible(true);
     },
   });
 
@@ -66,6 +84,10 @@ export function useDetailsReportComplaintFlow(itemId: string) {
     setReportFormVisible,
     reportSuccessVisible,
     setReportSuccessVisible,
+    reportErrorVisible,
+    setReportErrorVisible,
+    reportErrorMessage,
+    setReportErrorMessage,
     reportReasonIds,
     setReportReasonIds,
     reportComment,

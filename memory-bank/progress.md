@@ -1,3 +1,10 @@
+## /build — `details-reviews-product-polish-2026-04-06` — DR-M3 (2026-04-06)
+
+- **Хуки Details:** `useDetailsListingHandlers`, `useDetailsAskSellerFlow`, `useDetailsScreenData`, `useDetailsReportComplaintFlow` — `Alert` / fallback тексты через `i18n._(t\`…\`)`; тело ошибок API без перевода.
+- **Локали:** новые msgid в `en.po`, `lingui compile`; **«Ошибка»** (Details + Reviews) → EN **Error**.
+- **Тесты:** `pnpm test -- 'Details\\.screen|mergeListingSeller'` — green.
+- **Дальше:** DR-M4 (`Details.screen`), DR-M5 (`ListingDetailsContent` copy).
+
 ## /build — `details-reviews-product-polish-2026-04-06` — DR-M2 (2026-04-06)
 
 - **`Details.connected.tsx`:** overlay copy + все модалки (ask success, report intro/form/success/error) через `i18n._(t\`…\`)`; зависимость `detailsOverlayCopy` от `[i18n]`.

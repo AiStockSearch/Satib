@@ -1,9 +1,12 @@
 import type { RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { t } from '@lingui/macro';
+import { useLingui } from '@lingui/react';
 import { Alert } from 'react-native';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 
+import type { AdDetailsResponseDto } from '@/api/ads';
 import { adsApi, favoritesApi } from '@/api/ads';
 import { usersApi } from '@/api/users';
 import { userByIdQueryKey } from '@/api/users/userQueryKeys';
@@ -22,6 +25,8 @@ type Params = {
 };
 
 export function useDetailsScreenData({ itemId, title, route, navigation }: Params) {
+  const { i18n } = useLingui();
+  const queryClient = useQueryClient();
   const [mapBrowseResult, setMapBrowseResult] = useState<MapPickerBrowseResult | null>(null);
   const [favoriteOptimistic, setFavoriteOptimistic] = useState<boolean | null>(null);
   const { resolveAddressByCoordinates } = useOpenStreetMap();
@@ -100,13 +105,19 @@ export function useDetailsScreenData({ itemId, title, route, navigation }: Param
     void action(itemId)
       .then(() => {
         setFavoriteOptimistic(null);
-        void favoriteQuery.refetch();
+        queryClient.setQueryData<{ isFavorite: boolean }>(['ads', 'favorites', 'check', itemId], { isFavorite: next });
+        queryClient.setQueryData<AdDetailsResponseDto>(['ads', 'details', itemId], (prev) =>
+          prev ? { ...prev, isFavorite: next } : prev
+        );
       })
       .catch(() => {
         setFavoriteOptimistic(null);
-        Alert.alert('Ошибка', 'Не удалось обновить избранное. Попробуйте ещё раз.');
+        Alert.alert(
+          i18n._(t`Ошибка`),
+          i18n._(t`Не удалось обновить избранное. Попробуйте ещё раз.`)
+        );
       });
-  }, [favoriteQuery, isFavorite, itemId]);
+  }, [i18n, isFavorite, itemId, queryClient]);
 
   return {
     detailsQuery,

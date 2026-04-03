@@ -351,6 +351,10 @@ msgstr "бонусов"
 msgid "Бонусы"
 msgstr "Бонусы"
 
+#: screens/Details/hooks/useDetailsListingHandlers.ts:58
+msgid "В ответе бэкенда нет номера телефона продавца."
+msgstr "В ответе бэкенда нет номера телефона продавца."
+
 #: screens/Profile/Profile.connected.tsx:58
 msgid "В пакете осталось"
 msgstr "В пакете осталось"
@@ -629,6 +633,10 @@ msgstr "Действует до"
 #~ msgid "Детали"
 #~ msgstr "Детали"
 
+#: screens/Details/hooks/useDetailsListingHandlers.ts:99
+msgid "Для объявления не указано расположение на карте."
+msgstr "Для объявления не указано расположение на карте."
+
 #: screens/Home/Home.connected.tsx:83
 msgid "Добавьте объявление"
 msgstr "Добавьте объявление"
@@ -828,6 +836,10 @@ msgstr "Каналы доставки"
 #: screens/NotificationsSettings/NotificationsSettings.connected.tsx:190
 msgid "Каналы доставки синхронизируются с сервером. Категории ниже хранятся только на этом устройстве."
 msgstr "Каналы доставки синхронизируются с сервером. Категории ниже хранятся только на этом устройстве."
+
+#: screens/Details/hooks/useDetailsListingHandlers.ts:98
+msgid "Карта недоступна"
+msgstr "Карта недоступна"
 
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:154
 msgid "Карта: Apple MapKit (react-native-maps)"
@@ -1094,13 +1106,26 @@ msgstr "Не удалось загрузить чаты"
 msgid "Не удалось изменить настройку уведомлений."
 msgstr "Не удалось изменить настройку уведомлений."
 
+#: screens/Details/hooks/useDetailsScreenData.ts:117
+msgid "Не удалось обновить избранное. Попробуйте ещё раз."
+msgstr "Не удалось обновить избранное. Попробуйте ещё раз."
+
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:277
 msgid "Не удалось определить координаты. Попробуйте ещё раз."
 msgstr "Не удалось определить координаты. Попробуйте ещё раз."
 
+#: screens/Details/hooks/useDetailsAskSellerFlow.ts:37
+msgid "Не удалось определить чат. Откройте чат через кнопку «Написать»."
+msgstr "Не удалось определить чат. Откройте чат через кнопку «Написать»."
+
 #: screens/MyWallet/MyWallet.connected.tsx:234
 msgid "Не удалось открыть оплату"
 msgstr "Не удалось открыть оплату"
+
+#: screens/Details/hooks/useDetailsListingHandlers.ts:73
+#: screens/Details/hooks/useDetailsListingHandlers.ts:80
+msgid "Не удалось открыть чат. Попробуйте ещё раз."
+msgstr "Не удалось открыть чат. Попробуйте ещё раз."
 
 #: screens/Details/Details.connected.tsx:111
 msgid "Не удалось отправить жалобу"
@@ -1110,6 +1135,10 @@ msgstr "Не удалось отправить жалобу"
 msgid "Не удалось отправить жалобу."
 msgstr "Не удалось отправить жалобу."
 
+#: screens/Details/hooks/useDetailsReportComplaintFlow.ts:59
+msgid "Не удалось отправить жалобу. Попробуйте ещё раз."
+msgstr "Не удалось отправить жалобу. Попробуйте ещё раз."
+
 #: screens/Reviews/Reviews.connected.tsx:224
 msgid "Не удалось отправить ответ."
 msgstr "Не удалось отправить ответ."
@@ -1117,6 +1146,10 @@ msgstr "Не удалось отправить ответ."
 #: screens/Reviews/Reviews.connected.tsx:257
 msgid "Не удалось отправить отзыв."
 msgstr "Не удалось отправить отзыв."
+
+#: screens/Details/hooks/useDetailsAskSellerFlow.ts:66
+msgid "Не удалось отправить сообщение. Попробуйте ещё раз."
+msgstr "Не удалось отправить сообщение. Попробуйте ещё раз."
 
 #: screens/EditContacts/useEditContactsFlow.ts:226
 #: screens/EditEmail/useEditEmailFlow.ts:108
@@ -1397,6 +1430,10 @@ msgstr "Очистить параметры поиска"
 msgid "Очистить поиск"
 msgstr "Очистить поиск"
 
+#: screens/Details/hooks/useDetailsAskSellerFlow.ts:65
+#: screens/Details/hooks/useDetailsListingHandlers.ts:72
+#: screens/Details/hooks/useDetailsListingHandlers.ts:87
+#: screens/Details/hooks/useDetailsScreenData.ts:116
 #: screens/Reviews/Reviews.connected.tsx:224
 #: screens/Reviews/Reviews.connected.tsx:238
 #: screens/Reviews/Reviews.connected.tsx:257
@@ -1440,6 +1477,10 @@ msgstr "Перейти в чат"
 #: screens/ProfileScreen.tsx:15
 #~ msgid "Переключить язык"
 #~ msgstr "Переключить язык"
+
+#: screens/Details/hooks/useDetailsListingHandlers.ts:122
+msgid "Переход на страницу продавца будет подключен отдельным экраном."
+msgstr "Переход на страницу продавца будет подключен отдельным экраном."
 
 #: screens/Payments/Payments.connected.tsx:282
 #: screens/Profile/Profile.connected.tsx:65
@@ -1667,6 +1708,10 @@ msgstr "Простота и удобство"
 #: screens/About/About.connected.tsx:100
 msgid "Профессиональная поддержка"
 msgstr "Профессиональная поддержка"
+
+#: screens/Details/hooks/useDetailsListingHandlers.ts:121
+msgid "Профиль продавца"
+msgstr "Профиль продавца"
 
 #: screens/Home/Home.connected.tsx:65
 #~ msgid "Прочитано"
@@ -1929,6 +1974,10 @@ msgstr "Ташкент, Юнусабад"
 msgid "Телефон"
 msgstr "Телефон"
 
+#: screens/Details/hooks/useDetailsListingHandlers.ts:57
+msgid "Телефон недоступен"
+msgstr "Телефон недоступен"
+
 #: screens/Reviews/Reviews.connected.tsx:60
 #: screens/Reviews/Reviews.connected.tsx:515
 msgid "Товар"
@@ -2081,6 +2130,10 @@ msgstr "Фильтры"
 #: screens/Reviews/Reviews.connected.tsx:415
 #~ msgid "Хотите улучшить свой рейтинг?"
 #~ msgstr "Хотите улучшить свой рейтинг?"
+
+#: screens/Details/hooks/useDetailsAskSellerFlow.ts:36
+msgid "Чат недоступен"
+msgstr "Чат недоступен"
 
 #: screens/Chats/Chats.connected.tsx:160
 msgid "Чат-поддержка"

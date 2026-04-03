@@ -4,6 +4,12 @@
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
+### Build (2026-04-06) — `details-reviews-product-polish-2026-04-06` — **DR-M3**
+
+- **Код:** четыре хука в `satib/screens/Details/hooks/*` — Lingui для всех user-facing `Alert` и дефолта `onError` жалобы; `i18n` в deps колбэков.
+- **Локали:** `en.po` + compile; **Ошибка** → **Error** (shared с Reviews).
+- **tasks:** DR-M3 [x].
+
 ### Build (2026-04-06) — `details-reviews-product-polish-2026-04-06` — **DR-M2**
 
 - **Код:** `satib/screens/Details/Details.connected.tsx` — Lingui для overlay + ActionModal / ReviewReportModal / StatusModal; `detailsOverlayCopy` зависит от `i18n`.

@@ -1,5 +1,8 @@
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useCallback } from 'react';
+import axios from 'axios';
+import { t } from '@lingui/macro';
+import { useLingui } from '@lingui/react';
 import { Alert, Linking } from 'react-native';
 
 import { APP_ROUTER } from '@/constants/ROUTER';
@@ -30,6 +33,7 @@ export function useDetailsListingHandlers({
   onPressReport,
   toggleAllCharacteristics,
 }: Params) {
+  const { i18n } = useLingui();
 
   const onPressBack = useCallback(() => {
     if (navigation.canGoBack()) {
@@ -49,11 +53,14 @@ export function useDetailsListingHandlers({
   const onPressCall = useCallback(() => {
     const phone = (sellerPhone ?? '').trim();
     if (!phone) {
-      Alert.alert('Телефон недоступен', 'В ответе бэкенда нет номера телефона продавца.');
+      Alert.alert(
+        i18n._(t`Телефон недоступен`),
+        i18n._(t`В ответе бэкенда нет номера телефона продавца.`)
+      );
       return;
     }
     void Linking.openURL(`tel:${phone}`);
-  }, [sellerPhone]);
+  }, [i18n, sellerPhone]);
 
   const onPressChat = useCallback(() => {
     void chatsApi
@@ -61,17 +68,38 @@ export function useDetailsListingHandlers({
       .then((resp) => {
         const chatId = String(resp.chatId ?? resp.id ?? '').trim();
         if (!chatId) {
-          Alert.alert('Ошибка', 'Не удалось открыть чат. Попробуйте ещё раз.');
+          Alert.alert(
+            i18n._(t`Ошибка`),
+            i18n._(t`Не удалось открыть чат. Попробуйте ещё раз.`)
+          );
           return;
         }
         navigateToNestedChatDialog(navigation, { chatId, title: vm.seller.name });
       })
-      .catch(() => {
-        Alert.alert('Ошибка', 'Не удалось открыть чат. Попробуйте ещё раз.');
+      .catch((err: unknown) => {
+        let message = i18n._(t`Не удалось открыть чат. Попробуйте ещё раз.`);
+        if (axios.isAxiosError(err)) {
+          const data = err.response?.data as { message?: string } | undefined;
+          if (data && typeof data.message === 'string' && data.message.trim().length > 0) {
+            message = data.message.trim();
+          }
+        }
+        Alert.alert(i18n._(t`Ошибка`), message);
       });
-  }, [itemId, navigation, vm.seller.name]);
+  }, [i18n, itemId, navigation, vm.seller.name]);
 
   const onPressOpenMap = useCallback(() => {
+    const hasCoords =
+      Number.isFinite(vm.latitude) &&
+      Number.isFinite(vm.longitude) &&
+      !(vm.latitude === 0 && vm.longitude === 0);
+    if (!hasCoords) {
+      Alert.alert(
+        i18n._(t`Карта недоступна`),
+        i18n._(t`Для объявления не указано расположение на карте.`)
+      );
+      return;
+    }
     const initialAddress = [vm.locationTitle, vm.locationSubtitle].filter(Boolean).join(', ');
     navigation.navigate(APP_ROUTER.Home, {
       screen: APP_ROUTER.CategoryFiltersMapPicker,
@@ -86,11 +114,14 @@ export function useDetailsListingHandlers({
         hideCoordinateFields: true,
       },
     });
-  }, [navigation, vm.id, vm.latitude, vm.longitude, vm.locationSubtitle, vm.locationTitle, vm.title]);
+  }, [i18n, navigation, vm.id, vm.latitude, vm.longitude, vm.locationSubtitle, vm.locationTitle, vm.title]);
 
   const onPressSeller = useCallback(() => {
-    Alert.alert('Профиль продавца', 'Переход на страницу продавца будет подключен отдельным экраном.');
-  }, []);
+    Alert.alert(
+      i18n._(t`Профиль продавца`),
+      i18n._(t`Переход на страницу продавца будет подключен отдельным экраном.`)
+    );
+  }, [i18n]);
 
   const onPressSellerReviews = useCallback(() => {
     navigation.navigate(APP_ROUTER.Profile, {

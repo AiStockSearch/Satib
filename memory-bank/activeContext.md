@@ -17,7 +17,7 @@
 
 ## Notes
 
-- **Продуктовый пакет:** **RFC** approved; **ADR A**. ✅ **DR-M1**, ✅ **DR-M2** (`Details.connected` — overlay + модалки, `en.po` + compile). **Следующий шаг:** **DR-M3** (хуки Details / Alert).
+- **Продуктовый пакет:** **RFC** approved; **ADR A**. ✅ **DR-M1–M3** (connected + хуки Details / Alert + жалоба default message). **Следующий шаг:** **DR-M4** / **DR-M5**.
 - **VAN 2026-04-04 (Reviews vs `satib-home-screen-playbook`, сравнение с `Details`):** см. ответ ассистента — блокер исходящей ленты `GET /reviews/by-buyer`; Reviews уже на Triple Split + `data/` + `buildReviewsOverlayMode` + `ScreenOverlayState`; до эталона Home не хватает вынесенного оркестратора/навигационных хендлеров (толстый `Reviews.connected`). `Details` — хороший пример разбиения на `hooks/*`, но есть хардкод строк в модалках/хедере вместо Lingui.
 - **Auth transport (as-is):** в `satib` сейчас **только Bearer**; пункты про cookie-session в Backlog не тянуть до появления реального cookie-клиента.
 - Handoff notification settings: `memory-bank/backend-handoff-notification-channel-settings-2026-04-03.md`.
