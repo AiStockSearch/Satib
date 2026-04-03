@@ -3,12 +3,17 @@
 **Task ID:** `notifications-global-state-push-ux-2026-04-03`  
 **Date created:** 2026-04-03  
 **Last synced:** 2026-04-03 (`/sync_rfc`)  
-**Status:** `draft` (ожидается явный аппрув перед `/build`)  
+**Status:** `archived` (Phase A–C закрыты в коде; **A5** debounce — ✅ закрыт отдельным `/build` + ADR `adr-20260403-notifications-query-invalidate-debounce`)  
 **Complexity:** Level 3 (эпик: core + API + UX; несколько фаз)  
-**Phase:** RFC синхронизирован с `memory-bank/tasks.md` — микротаски **A1–C4** в Active Tasks.  
+**Phase:** Implementation Plan A/B/C выполнен; см. **Archive** ниже.  
 **Owner:** mobile (satib)  
-**Last updated:** 2026-04-03 (`/sync_rfc`)  
+**Last updated:** 2026-04-03 (`/reflect` A5: debounce invalidate + sync as-is таблицы)  
+**Archive (when done):** `memory-bank/archive/2026-04-03T2200-notifications-global-state-push-ux-2026-04-03/`  
 **Связанные документы:**  
+- **A5 (debounce invalidate):** `memory-bank/decisions/adr-20260403-notifications-query-invalidate-debounce.md`, `memory-bank/reflection/reflection-notifications-invalidate-debounce-2026-04-03.md`, `memory-bank/features/notifications-invalidate-debounce-2026-04-03/README.md`  
+- **`memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03-status-and-gaps.md`** — кратко **как работает**, **дыры**, **что доделать** (спутник RFC)  
+- **`memory-bank/reflection/reflection-notifications-global-state-push-ux-2026-04-03.md`** — reflection после **IDEA/PLAN**  
+- **`memory-bank/reflection/reflection-notifications-global-state-push-ux-2026-04-03-result.md`** — reflection после **RESULT** (закрытие эпика)  
 - `memory-bank/rfc/rfc-notifications-backend-integration-2026-03-25.md` (feed, unread-count, invalidate)  
 - `memory-bank/rfc/rfc-core-infra-event-bus.md`  
 - ADR локальных toggles: `memory-bank/decisions/adr-20260326-notifications-settings-local-toggle-storage.md`
@@ -47,12 +52,19 @@
 
 - **Поля пуша** — см. § Data Contracts → «Мост Expo»; финальный контракт — **backend-handoff** (обязательные ключи в `data`).
 - **batch/sync по id** — по умолчанию **не нужен**, если достаточно `GET /notification/feed` + `unread-count` + инвалидация; отдельный endpoint — только при требовании продукт/бэк.
-- Политика для **гостя** и **MVP UI** — остаются продуктовыми (§ вопросы ниже).
+- **Гость / MVP UI:** на **этапе 1** действует NFR (не показывать персонализированный контент до входа, auth gate). Детали модалок и post-login intent — **этап 2** (см. roadmap ниже).
 
-### Вопросы к продукту (не более двух)
+### Roadmap продукта (закрыто)
 
-1. **MVP:** в первой поставке делаем только **надёжную синхронизацию** (фасад + RQ + invalidate + auth gate без карусели), или сразу **модалку на Home** с «перейти к сообщению» и **pending intent после логина**?
-2. **Карусель «следующее»** по нескольким непрочитанным из локальной очереди — это **must-have первой версии** или откладываем до тех пор, пока не будет стабильного пуш-payload и метрик?
+**Источник:** ответ стейкхолдера, 2026-04-03. Три поставки **по порядку**, не «всё сразу в MVP».
+
+| # | Поставка | Содержание | Связь с планом |
+|---|----------|------------|----------------|
+| **1** | **MVP** | **Надёжная синхронизация:** фасад + React Query + `invalidate` + **auth gate**, **без** модалки Home / pending intent / **карусели** | **Phase A** (A1–A7) |
+| **2** | **Следом** | **Модалка на Home** + CTA **«перейти в ленту»** (список уведомлений) + **pending intent после логина** | **Phase B:** **B1–B3** (intent-store, post-login, Home CTA/модалка) |
+| **3** | **Позже** | **Карусель** «следующее» по очереди id | **Phase B:** **B4** — после этапов 1–2 и **стабильного** пуш-payload (как в исходной формулировке RFC) |
+
+*(Исходные вопросы Q1/Q2 сняты этим roadmap.)*
 
 ---
 
@@ -84,9 +96,9 @@
 | Expo → приложение | `satib/core/notifications/PushNotificationsRuntime.tsx`, `pushNotifications.ts`, `utils/notificationsBootstrap.ts` | Регистрация foreground handler (баннеры). **Push token** регистрируется на бэк **только при `isSignedIn`**. Слушатель **tap** (`onNotificationResponse`): извлекает `actionUrl`/`url`/`deeplink` из data → `Linking.openURL`. **Нет** `onNotificationReceived` → **нет** эмита в шину при доставке в foreground. |
 | Ядро + маршрут пуша | `satib/core/application/createAppCoreRuntime.ts`, `satib/core/push/PushRouter.ts` | На `push:received` вызывается `PushRouter.route`; ветка `notification` эмитит **`notifications:invalidate`**. Покрыто `PushRouter.test.ts`. |
 | Шина событий | `satib/core/events/events.types.ts`, `AppCoreProvider.tsx` | `push:received`, `notifications:invalidate` типизированы; `useEventBusListener` жрёт **тот же** `eventBus`, что передан в `AppCoreProvider`. |
-| Порядок провайдеров | `satib/wrapper/AppWrapper.tsx` | `eventBus` создаётся в `AppWrapper` и передаётся в `AppCoreProvider`. **`PushNotificationsRuntime` рендерится до `AppCoreProvider` и не получает `eventBus` пропом** — снаружи нет общего контекста EventBus для Expo listeners. |
-| Home | `satib/screens/Home/Home.connected.tsx` | `useNotificationUnreadCountQuery`, `useEventBusListener('notifications:invalidate')` + guard по `getQueryState` (`fetching`). |
-| Inbox | `satib/screens/Notifications/Notifications.connected.tsx`, `hooks/notificationsInvalidate.ts` | Инвалидация feed + unread через явные ключи, согласованные с `useNotificationFeedQuery` / `useNotificationUnreadCountQuery`. |
+| Порядок провайдеров | `satib/wrapper/AppWrapper.tsx` | `eventBus` создаётся в `AppWrapper` и передаётся в `AppCoreProvider`. **`PushNotificationsRuntime` рендерится до `AppCoreProvider` и не получает `eventBus` пропом** — снаружи нет общего контекста EventBus для Expo listeners. **A5:** внутри `AppCoreProvider` монтируется мост **`useDebouncedNotificationQueryInvalidation`** (debounce 400 ms) → `invalidateNotificationListQueries`. |
+| Home | `satib/screens/Home/Home.connected.tsx` | `useNotificationUnreadCountQuery` для бейджа; **инвалидация по `notifications:invalidate`** — не на экране, а через глобальный мост в `AppWrapper`. |
+| Inbox | `satib/screens/Notifications/Notifications.connected.tsx`, `hooks/notificationsInvalidate.ts` | Ручной invalidate ленты через **`invalidateNotificationListQueries`** / `getNotificationsInvalidateHandler`; **подписка на шину для RQ** — глобальный мост (A5), не дублировать в connected. |
 | API слой | `satib/api/notification/*` | Feed, unread, read/dismiss/read-all, push-token. Эндпоинты **settings** — вне этого скана (отдельная задача). |
 | Локальные настройки категорий | `satib/screens/NotificationsSettings/*`, `uiEventBus` | Канал `notifications:settings:category_toggles_changed`; **не** путать с `notifications:invalidate`. |
 
@@ -100,10 +112,10 @@
 
 ### Переиспользуемые модули (не дублировать)
 
-- `getNotificationsInvalidateHandler` + ключи query — единая точка инвалидации feed/unread.
+- **`invalidateNotificationListQueries`** (`notificationQueriesInvalidate.ts`) + при необходимости **`getNotificationsInvalidateHandler`** (`notificationsInvalidate.ts`) — единая точка инвалидации feed/unread.
 - `PushRouter` — расширять типы/meta, а не плодить второй роутер.
 - `notificationUnreadCountQueryKey` / `notificationFeedQueryKey` — импорт из `@/api/notification`, не дублировать строковые ключи в фасаде.
-- `useEventBusListener` — подписка на экранах; глобальные реакции на пуш лучше **одна** в composition-слое фасада, чтобы не умножать подписки.
+- `useEventBusListener('notifications:invalidate', …)` для **инвалидации RQ** — **одна** подписка в composition-слое (`AppWrapper` / A5); на экранах не дублировать для той же цели.
 
 ### Конфликты / техдолг, всплывшие при скане
 
@@ -182,12 +194,26 @@
 
 **Чувствительные данные:** не персистить **title/body** из пуша для гостя; хранить максимум **id** и флаги. Текст превью — только после загрузки с API при `isSignedIn`.
 
+### Модель «очередь пушей в синхронном хранилище + read при переходе» (продукт, 2026-04-03)
+
+**Идея:** опираться не на **один** сетевой запрос при открытии модалки, а на то, что **в фоне** приходят пуши — их нужно **нормализовать и записывать** в **синхронное** локальное хранилище (в satib — паттерн **`SyncStorage` / MMKV**, как для других фич; не «сырой» AsyncStorage без адаптера).
+
+1. **При доставке пуша (в т.ч. background):** из `data` извлекаем минимум **`notificationId`** (и при необходимости безопасные поля для превью **после** `isSignedIn`); пишем/мерджим запись в **локальную очередь или лог** (дедуп по `id`, лимит размера — решение domain, см. риски).
+2. **Превью в модалке:** читаем из **локального хранилища** (и при необходимости дополняем из **RQ/feed**, если элемент уже подтянулся с сервера) — отсюда **превьюшка «пока грузится»** без обязательного `GET /notification/{id}` как единственного пути.
+3. **Переход с модалки на целевой экран / в ленту по `id`:** при этом переходе уведомление **должно стать прочитанным на сервере** — т.е. вызываем **`POST /notification/{id}/read`** (уже есть в API) в момент **навигации** (или сразу после подтверждения перехода), а не оставляем unread до ручного открытия в списке. Клиентский кэш (`unread-count`, feed) обновляем по ответу мутации / invalidate, как сейчас.
+4. **Очистка хранилища при входе на экран ленты (продукт, 2026-04-03):** при **заходе пользователя на экран уведомлений** (`Notifications` — основной entry-point) нужно **очищать** локальное хранилище, в которое **складировались записи о пришедших пушах** (очередь/лог MMKV), чтобы не копить устаревшие дубликаты и не расходиться с сервером после того, как пользователь увидел официальную ленту. Источник правды после входа на экран — **RQ/feed + бэкенд**; локальный лог — только **стейджинг** до этого момента. *(Если позже появятся другие «главные» входы в инбокс — тот же вызов `clear` из одного фасада.)*
+
+**Связь с бэком:** обязательный контракт по полям **FCM/APNs `data`** всё равно нужен, чтобы локальные записи были **стабильно** заполняемы в background; отдельный **`GET /notification/{id}`** становится **опциональным** усилением (тонкая догрузка), а не обязательным для MVP модалки, если в пуш-пейлоаде и локальной записи достаточно для превью.
+
+**Тесты:** «запись в MMKV при emit моста → чтение в модалке → navigate → вызван `read`»; **«фокус/маунт `Notifications` → хранилище очереди пушей очищено»**; гость не получает персистентный title/body.
+
 ### Потоки данных (кратко)
 
 1. **Cold start / foreground:** `tokenManager` hydrate → при `isSignedIn` RQ может запросить unread + feed по месту использования; кэш живёт в `QueryClient`.
 2. **Пуш доставлен (после моста):** `emit('push:received', meta)` → `PushRouter` → `notifications:invalidate` → подписчики инвалидируют unread/feed; Home guard от лишнего параллельного refetch.
 3. **Мутации read/dismiss/read-all:** ответы с `unreadCount` могут обновить кэш счётчика (уже в мутациях — проверить при рефакторе фасада).
-4. **Logout:** сброс session + `queryClient.removeQueries` / `invalidate` по префиксу `notification` + очистка локального intent (один хук/реактор, чтобы не размазать).
+4. **Logout:** сброс session + `queryClient.removeQueries` / `invalidate` по префиксу `notification` + очистка локального intent и **той же** очереди пушей (один хук/реактор, чтобы не размазать).
+5. **Маунт/фокус экрана `Notifications`:** очистка **локальной очереди записей о пушах** (см. п.4 модели выше), до/после запроса feed — порядок зафиксировать в реализации (избегать гонки с modal на Home: если модалка открыта и пользователь ушёл в ленту — clear на ленте всё равно корректен после перехода).
 
 ### Разделение доменов данных
 
@@ -204,7 +230,7 @@
 ### Остаётся на бэкенд-handoff
 
 - Обязательный минимум полей в **FCM/APNs data** для типа inbox.
-- Нужен ли **GET по одному `notificationId`** для модалки без полной ленты (если продукт требует).
+- **Превью при загрузке (продукт, 2026-04-03):** превью из **локальной записи пуша (MMKV)** и/или RQ; при необходимости — skeleton. **`GET /notification/{id}`** — опционально. Без утечки PII для гостя (см. NFR).
 
 ---
 
@@ -295,6 +321,7 @@
 ### C. Главный экран и модалка «перейти к сообщению»
 
 - **C1.** На Home показывается превью/кнопка; тап ведёт на экран уведомлений / к конкретному id (когда появится маршрут).
+- **C1b.** **Загрузка:** пока запрос(ы) за полным контентом в полёте — **обязательна превью-слой** (скелетон, усечённый текст из API по id, или иной согласованный паттерн) — см. § Data Contracts «Остаётся на бэкенд-handoff».
 - **C2.** Модалка не перекрывает критичную навигацию; закрытие не теряет данные в ленте.
 
 ### D. Авторизация
@@ -319,6 +346,8 @@
 | TC-A2 | RQ unread в `fetching` | Повторный invalidate | Нет второго запроса (guard) |
 | TC-B1 | Signed in | Navigate Notifications | Feed query выполняется, секции отображаются |
 | TC-B2 | После invalidate | Открыть Notifications | Данные актуальны |
+| TC-B3 | В MMKV есть записи очереди пушей | Маунт/фокус экрана **Notifications** | Локальное хранилище очереди пушей **очищено** (или сброшено по контракту фасада) |
+| TC-C1b | Signed in, модалка/intent открыта | Запрос за полным контентом в `pending` | Видна **превью-слой** (скелетон или данные по id / из кэша), нет «пустого» состояния |
 | TC-D1 | Signed out | Push / intent | Нет модалки с приватным текстом; intent сохраняется опционально |
 | TC-D2 | Signed out → login success | — | Pending intent открывает модалку (когда реализовано) |
 | TC-E1 | Локальная очередь id ≠ сервер | Открыть feed | Сверка: лишние id удалены, новые подтянуты |
@@ -383,8 +412,8 @@
 ## Открытые вопросы (бэкенд / продукт — после `/step3_data`)
 
 1. **Пуш data:** закрепить обязательные ключи для inbox (`notificationId`, `type`, …) — см. § Data Contracts.
-2. **Один элемент без ленты:** нужен ли **`GET /notification/{id}`** (или эквивалент) для модалки превью.
-3. **Гость:** только политика UX (см. § Business Requirements — вопросы к продукту).
+2. **Превью при загрузке:** **продукт подтвердил (2026-04-03)** — превью + **локальная очередь пушей в MMKV/SyncStorage** (см. § выше): основной источник для модалки — **локальная запись** + RQ/feed; **`GET /notification/{id}`** — **опционально**, если нужна догрузка полей, которых нет в `data` пуша. До контракта полей `data` — не блокирует Phase A; этап 2 (B1/B3) требует схемы хранилища и правил **read при переходе**.
+3. **Гость:** этап 1 — NFR + auth gate; этап 2 — UX модалок/intent (см. § **Roadmap продукта**).
 
 ---
 
@@ -393,7 +422,7 @@
 **Сгенерировано:** `/generate_rfc`, 2026-04-03.  
 **Блокер на весь эпик:** явное **одобрение** этого плана стейкхолдерами (mobile lead + при необходимости продукт/бэк). До аппрува **продакшен-код по эпику не вливаем** (workflow VAN/RFC).
 
-**Принцип разбиения:** **Phase A** закрывает критичный пробел § Scope (мост пуша → `push:received`). **Phase B** зависит от ответов в § Business Requirements (Q1/Q2) и § Открытые вопросы. **Phase C** — контракты, ADR, logout/hygiene.
+**Принцип разбиения:** **Phase A** — **этап 1** roadmap (мост пуша → `push:received` + синхронизация). **Phase B:** **B1–B3** = **этап 2**; **B4** (карусель) = **этап 3**, после стабильного payload. **Phase B/C** также зависят от § **Открытые вопросы** (бэкенд: поля пуша; **GET по id** или клиентский fallback для **превью при загрузке**). **Phase C** — контракты, ADR, logout/hygiene.
 
 ### Мermaid — зависимости фаз
 
@@ -422,16 +451,20 @@ flowchart LR
 | **A6** | Тесты: расширить **`PushRouter.test`**, покрыть нормализатор | `PushRouter.test.ts`, `expoPushNormalize.test.ts` | `pnpm test` таргетно зелёный. |
 | **A7** | Smoke: «эмит `push:received` с тем же контрактом, что прод» → слушатель **`notifications:invalidate`** (уже есть на Home/Notifications) | при необходимости интеграция в `AppCoreProvider.reactors` или отдельный тест | Доказана сквозная доставка события. |
 
+**Исполнение в `tasks.md`:** команда `/microtasks` разбивает **A6** на атомарные **A6a** (только нормализатор) и **A6b** (PushRouter); добавлены **depends / DoD** для A1–C4.
+
 **Out of Phase A:** UI-модалка Home, карусель, persist intent — перенос в Phase B.
 
-### Phase B — Продукт / post-MVP (после Q1/Q2 и стабильного payload)
+### Phase B — Этапы 2–3 roadmap (после Phase A)
+
+**Этап 2 (ранний Phase B):** B1 → B2 → B3. **Этап 3 (отложенно):** B4 — только после этапов 1–2 и **стабильного** пуш-payload.
 
 | ID | Задача | Файлы (ориентир) | DoD |
 |----|--------|-------------------|-----|
-| **B1** | Адаптер **intent-store** (только id + метаданные, без body) + ключ storage | `satib/core/notifications/intentStorage.ts` или `features/notifications/data` | EC-01, EC-10; перезапуск не теряет очередь id без утечки PII. |
+| **B1** | **Очередь/лог пушей** в **SyncStorage/MMKV** (запись из моста/background listener); дедуп по `id`; превью читает отсюда; **read** — при переходе; **`clear` при маунте/фокусе `Notifications`** (см. § п.4 модели) | `satib/core/notifications/…` + `SyncStorage` | EC-01, EC-10; гость — без персистентного title/body; лента не видит «вечный» локальный мусор. |
 | **B2** | **Post-login** восстановление pending: композиция в `AuthContext` или отдельный `useNotificationAuthReconciliation` | `navigation/auth` / фасад | D2; не показывать контент до `isSignedIn`. |
-| **B3** | **Home:** CTA/модалка «перейти к уведомлению» | `Home.connected`, организмы | C1–C2; навигация в `Notifications` (+ опц. param id при расширении `RootStackParamList`). |
-| **B4** | **Карусель «next»** + domain reconciliation | `features/notifications/domain/*` | E2, TC-E1; 404 вычищает очередь. |
+| **B3** | **Home:** CTA/модалка «перейти к уведомлению» | `Home.connected`, организмы | C1–C2 + **C1b:** превью/скелетон **пока грузится** полный контент; навигация в `Notifications` (+ опц. param id при расширении `RootStackParamList`). |
+| **B4** | **Карусель «next»** + domain reconciliation (**этап 3**, не в одной поставке с B1–B3) | `features/notifications/domain/*` | E2, TC-E1; 404 вычищает очередь. |
 
 ### Phase C — Контракты, гигиена, наблюдаемость
 
@@ -483,8 +516,10 @@ flowchart LR
 - [x] **step4_edge** — § Edge Cases & Acceptance Criteria  
 - [x] **generate_rfc** — § Implementation Plan (Phase A/B/C)  
 - [x] **microtasks** — дублированы в `memory-bank/tasks.md` Active Tasks (чекбоксы A1–C4)  
+- [x] **продукт roadmap (Q1/Q2)** — § **Roadmap продукта**, 2026-04-03 (этапы 1→2→3)  
 - [ ] **stakeholder approval** — перед мержем кода  
 - [ ] **ADR после реализации** — Phase C2  
+- [x] **reflection (после планирования)** — `memory-bank/reflection/reflection-notifications-global-state-push-ux-2026-04-03.md`; спутник **status-and-gaps** — `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03-status-and-gaps.md`  
 
 ---
 

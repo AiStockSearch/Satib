@@ -1,3 +1,12 @@
+## Reflect — `notifications-invalidate-debounce-2026-04-03` (2026-04-03)
+
+- **ADR:** `adr-20260403-notifications-query-invalidate-debounce.md` (центральный debounce 400 ms, `invalidateNotificationListQueries`, без settings).
+- **R&D:** `creative/rnd-notifications-invalidate-debounce-2026-04-03.md`.
+- **Reflection + cursor proposal:** `reflection/reflection-notifications-invalidate-debounce-2026-04-03.md`, `reflection/cursor-update-proposal-notifications-invalidate-debounce-2026-04-03.md`.
+- **Hub:** `features/notifications-invalidate-debounce-2026-04-03/README.md`.
+- **RFC:** `rfc-notifications-global-state-push-ux-2026-04-03.md` — Status A5 ✅, таблица as-is / переиспользуемые модули обновлены.
+- **decisionLog / tasks / activeContext** синхронизированы.
+
 ## /build idle + hygiene — `notifications-screen-copy-types-2026-04-03` (2026-04-03)
 
 - **Контекст:** в `tasks.md` / `activeContext` нет активной задачи; точечный `/build` по открытому `Notifications.connected`.

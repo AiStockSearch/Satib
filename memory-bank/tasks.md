@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: 🔄 **Active:** нет блокирующей задачи; **последний /build:** `notifications-invalidate-debounce-2026-04-03` (A5: централизованный debounce `notifications:invalidate` + `invalidateNotificationListQueries` в `AppWrapper`); **эпик push (A–C) заархивирован:** `notifications-global-state-push-ux-2026-04-03` → `memory-bank/archive/2026-04-03T2200-notifications-global-state-push-ux-2026-04-03/`; **A5 (backlog эпика):** ✅ закрыт в коде  
-**Updated**: 2026-04-03 (`/build` idle: notifications screen copy types + useMemo deps)
+**Updated**: 2026-04-03 (`/reflect` notifications-invalidate-debounce A5)
 
 ### Crystal Phase E — full hex elimination (inventory)
 
@@ -51,6 +51,15 @@
   - Cursor proposal: `memory-bank/reflection/cursor-update-proposal-my-ads-ads-service-full-actions-2026-03-27.md`
 
 ## Reflect complete (2026-04-03)
+
+- [x] **Notifications: A5 debounce `notifications:invalidate` (React Query)** [task_id: `notifications-invalidate-debounce-2026-04-03`]
+  - **ADR:** `memory-bank/decisions/adr-20260403-notifications-query-invalidate-debounce.md`
+  - **R&D:** `memory-bank/creative/rnd-notifications-invalidate-debounce-2026-04-03.md`
+  - **Reflection:** `memory-bank/reflection/reflection-notifications-invalidate-debounce-2026-04-03.md`
+  - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-notifications-invalidate-debounce-2026-04-03.md`
+  - **Hub:** `memory-bank/features/notifications-invalidate-debounce-2026-04-03/README.md`
+  - **RFC:** канон обновлён § as-is / переиспользуемые модули; эпик `notifications-global-state-push-ux-2026-04-03` — строка Status (A5 ✅).
+  - **Follow-up в коде:** `notifications-screen-copy-types` (типы `NotificationsScreenCopy`, deps `useMemo` в `Notifications.connected`).
 
 - [x] **Satib Home: интеграция backend-запросов и drill-down** [task_id: `home-requests-integration-2026-04-03`]
   - RFC: `memory-bank/rfc/rfc-home-requests-integration-2026-04-03.md`

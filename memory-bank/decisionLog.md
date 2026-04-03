@@ -1,8 +1,21 @@
 # Decision Log
 
-**Updated**: 2026-04-04  
+**Updated**: 2026-04-03  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### Reflect (2026-04-03) — `notifications-invalidate-debounce-2026-04-03` (A5)
+
+- **Reflection:** `memory-bank/reflection/reflection-notifications-invalidate-debounce-2026-04-03.md`
+- **ADR:** [ADR-20260403-notifications-query-invalidate-debounce](decisions/adr-20260403-notifications-query-invalidate-debounce.md) — централизованный debounce (400 ms) `notifications:invalidate` → `invalidateNotificationListQueries` в `AppWrapper`; без инвалидации `notification/settings`.
+- **R&D:** `memory-bank/creative/rnd-notifications-invalidate-debounce-2026-04-03.md`
+- **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-notifications-invalidate-debounce-2026-04-03.md`
+- **Feature hub:** `memory-bank/features/notifications-invalidate-debounce-2026-04-03/README.md`
+
+### Archive (2026-04-03) — notifications-global-state-push-ux-2026-04-03
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-03T2200-notifications-global-state-push-ux-2026-04-03/` (README + снимки RFC, reflection IDEA/RESULT, ADR моста, handoff push, status-and-gaps, матрица приёмки).
+- **Backlog A5** (debounce/collapse `notifications:invalidate`): ✅ закрыт отдельным build + `/reflect` 2026-04-03 (см. блок **Reflect** выше).
 
 ### Archive (2026-04-04) — home-tech-debt-resilience-2026-04-03
 
@@ -11,6 +24,27 @@
 ### Sync (2026-04-03) — `notifications-global-state-push-ux-2026-04-03` (RFC)
 
 - **RFC:** `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md` — команда `/sync_rfc`: метаданные (**Last synced**, **Status:** `draft`, **Complexity:** Level 3), **Coverage Checklist**, таблица **Architecture Decisions**, блок **R&D / смежные RFC**; микротаски **A1–C4** продублированы в `memory-bank/tasks.md` (Active Tasks); backlog «bridge / step2_scan» помечен как свёрнутый в Phase A.
+
+### Продукт (2026-04-03) — `notifications-global-state-push-ux` roadmap
+
+- **Решение:** три поставки по порядку: **(1)** MVP = надёжная синхронизация (фасад + RQ + invalidate + auth gate), без модалки и карусели → **Phase A**; **(2)** модалка Home + «перейти к сообщению» + pending intent после логина → **B1–B3**; **(3)** карусель «next» → **B4** после этапов 1–2 и стабильного push-payload. Зафиксировано в RFC § **Roadmap продукта**; backlog `step1_business` в `tasks.md` — `[x]`.
+
+### Продукт (2026-04-03) — превью при загрузке (уведомления)
+
+- **Решение:** пока идёт загрузка полных данных — **обязательна превью-слой**. RFC: § **C1b**, § **Открытые вопросы** п.2, backend-handoff (`GET /notification/{id}` или skeleton + feed/кэш). Тест **TC-C1b**; микротаска **B3** и backlog **Backend-handoff** в `tasks.md` обновлены.
+
+### Продукт (2026-04-03) — очередь пушей в MMKV + read при переходе
+
+- **Решение:** пуши в background пишем в **синхронное** хранилище (**SyncStorage/MMKV**); превью модалки из локальной записи (+ RQ при наличии); при **переходе** с модалки — **`POST /notification/{id}/read`**, чтобы на целевом экране элемент уже был прочитан на сервере. `GET` по одному id — опционально. RFC: новый § **«Модель очередь пушей…»**; **B1** в `tasks.md` уточнён.
+
+### Продукт (2026-04-03) — очистка MMKV при входе на ленту уведомлений
+
+- **Решение:** при **заходе на экран `Notifications`** очищать хранилище, куда писались **входящие пуши** (очередь/лог), чтобы не копить устаревшие записи; дальше SoT — feed/RQ. RFC: § модель п.4, поток **5**, тест **TC-B3**, DoD **B1**.
+
+### Reflect (2026-04-03) — `notifications-global-state-push-ux-2026-04-03` (IDEA/PLAN)
+
+- **Reflection:** `memory-bank/reflection/reflection-notifications-global-state-push-ux-2026-04-03.md` — закрытие фазы планирования; **код Phase A+ не вмержен**.
+- **Сводка:** `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03-status-and-gaps.md` — целевая модель, таблица дыр (G-*), порядок доработок; индекс в `memory-bank/rfc.md`.
 
 ### Reflect (2026-04-03) — home-tech-debt-resilience-2026-04-03
 
