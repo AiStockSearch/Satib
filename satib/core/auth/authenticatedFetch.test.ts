@@ -81,27 +81,20 @@ describe('authenticatedFetch', () => {
     expect(tokenManager.refreshAccessToken).toHaveBeenCalledTimes(1);
   });
 
-  it('в cookie-режиме не добавляет Authorization header', async () => {
-    const prev = process.env.EXPO_PUBLIC_AUTH_TRANSPORT;
-    process.env.EXPO_PUBLIC_AUTH_TRANSPORT = 'cookie';
-    try {
-      const fetchFn = jest.fn().mockResolvedValueOnce({ status: 200 } as Response);
-      const tokenManager: RefreshableTokenManager = {
-        getAccessToken: () => 'should_not_be_used',
-        refreshAccessToken: jest.fn(async () => 'never'),
-      };
-
-      const authFetch = createAuthenticatedFetch({
-        tokenManager,
-        fetchFn: fetchFn as unknown as typeof fetch,
-      });
-      const res = await authFetch('https://example.com', { method: 'GET' });
-      expect(res.status).toBe(200);
-      const init = fetchFn.mock.calls[0][1] as RequestInit;
-      expect((init.headers as Record<string, string>).Authorization).toBeUndefined();
-    } finally {
-      process.env.EXPO_PUBLIC_AUTH_TRANSPORT = prev;
-    }
+  it('если токена нет, запрос уходит без Authorization', async () => {
+    const fetchFn = jest.fn().mockResolvedValueOnce({ status: 200 } as Response);
+    const tokenManager: RefreshableTokenManager = {
+      getAccessToken: () => null,
+      refreshAccessToken: jest.fn(async () => 'never'),
+    };
+    const authFetch = createAuthenticatedFetch({
+      tokenManager,
+      fetchFn: fetchFn as unknown as typeof fetch,
+    });
+    const res = await authFetch('https://example.com', { method: 'GET' });
+    expect(res.status).toBe(200);
+    const init = fetchFn.mock.calls[0][1] as RequestInit;
+    expect((init.headers as Record<string, string>).Authorization).toBeUndefined();
   });
 });
 

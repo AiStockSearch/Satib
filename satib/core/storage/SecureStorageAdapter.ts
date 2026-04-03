@@ -9,6 +9,8 @@ export const SECURE_STORAGE_KEYS = {
   // Namespace предотвращает коллизии ключей при росте списка секретов.
   accessToken: '@carelink/secure/accessToken',
   refreshToken: '@carelink/secure/refreshToken',
+  /** 'site' | 'admin' — какой refresh/logout использовать (см. authEndpoints). */
+  authSessionRealm: '@carelink/secure/authSessionRealm',
 } as const;
 
 export type SecureStorageKey = (typeof SECURE_STORAGE_KEYS)[keyof typeof SECURE_STORAGE_KEYS];
