@@ -3,7 +3,7 @@
 **Task ID:** `profile-stack-balance-rntl-notifications-deeplink-2026-04-04`  
 **Date created:** 2026-04-04  
 **Last synced:** 2026-04-04 (`/sync_rfc`)  
-**Status:** approved; **Reflect ✅ 2026-04-04** (см. `memory-bank/reflection/reflection-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md`)  
+**Status:** archived (**2026-04-04**); канонический снимок и чеклист — `memory-bank/archive/2026-04-04T2100-profile-stack-balance-rntl-notifications-deeplink-2026-04-04/`  
 **Complexity:** Level 2–3  
 **Owner:** mobile (satib)  
 
@@ -23,7 +23,7 @@
 - **Runbook:** —
 - **Engineering changelog:** `memory-bank/decisionLog.md`, `memory-bank/progress.md`
 - **PR / commits:** —
-- **Archive (when done):** `memory-bank/archive/<ISO>-profile-stack-balance-rntl-notifications-deeplink-2026-04-04/`
+- **Archive:** `memory-bank/archive/2026-04-04T2100-profile-stack-balance-rntl-notifications-deeplink-2026-04-04/README.md`
 
 ---
 

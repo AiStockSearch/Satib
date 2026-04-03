@@ -4,6 +4,11 @@
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
+### Archive (2026-04-04) — `profile-stack-balance-rntl-notifications-deeplink-2026-04-04`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-04T2100-profile-stack-balance-rntl-notifications-deeplink-2026-04-04/` (README + снимки RFC, ADR B3, R&D, reflection, cursor proposal, tasks-фрагмент, progress).
+- **RFC** помечен **archived**; живой файл остаётся в `memory-bank/rfc/` как ссылочный канон с путём к архиву.
+
 ### Reflect (2026-04-04) — `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` (Level 2–3)
 
 - **Reflection:** [reflection-profile-stack-balance-rntl-notifications-deeplink-2026-04-04](reflection/reflection-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md)

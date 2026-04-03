@@ -1,17 +1,16 @@
 # Active Context
 
-**Updated:** 2026-04-04 (`/reflect` profile-stack bundle)
+**Updated:** 2026-04-04 (`/archive` profile-stack bundle)
 
 ## Current Focus
 
-- **Задача (reflect done):** `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` — reflection + R&D + cursor proposal записаны; ADR B3: `adr-20260404-notifications-action-url-deeplink.md`.
-- Базовые RFC эпиков: `memory-bank/rfc/rfc-users-service-profile-stack-2026-03-26.md`; уведомления — `memory-bank/rfc/rfc-notifications-backend-integration-2026-03-25.md`, `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md` (EC-08).
-- Последний архив: **`home-require-cycle-hygiene-2026-04-04`** → `memory-bank/archive/2026-04-04T1800-home-require-cycle-hygiene-2026-04-04/`.
+- **Нет активной задачи в sprint-блоке** после архивации `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` → `memory-bank/archive/2026-04-04T2100-profile-stack-balance-rntl-notifications-deeplink-2026-04-04/`.
+- **Параллельный контекст:** Crystal Phase E (inventory) — см. `memory-bank/tasks.md` шапка; RFC `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md`.
 
 ## Next Steps
 
-1. **`/archive`** для `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` (снимок tasks/progress/RFC hub + reflection reference).
-2. Опционально: **`/change-cursor`** по `cursor-update-proposal-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md` или `cursor-update-proposal-home-require-cycle-hygiene-2026-04-04.md`.
+1. **`/van`** — выбрать следующую задачу из Backlog или Crystal E.
+2. Опционально: **`/change-cursor`** по `cursor-update-proposal-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md`.
 
 ## Notes
 

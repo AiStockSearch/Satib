@@ -1,0 +1,2398 @@
+## Reflect — `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` (2026-04-04)
+
+- **Reflection:** `memory-bank/reflection/reflection-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md` — итог B1–B3, риски, interim Q1–Q2, next `/archive`.
+- **R&D:** `memory-bank/creative/rnd-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md` — сравнение linking-only vs pure resolver + apply vs remote registry; выбор B.
+- **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md` — fixtures для `ScreenCopy`, modal→navigate, skill notifications.
+- **ADR:** новый файл не создавался — канон B3 уже в `adr-20260404-notifications-action-url-deeplink.md`.
+- **Backlog [discovered-by: reflect]:** полный `tsc` satib; унификация whitelist с `linking` — в `tasks.md` § Backlog.
+
+## /build — `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` (2026-04-04, B3 M7–M11)
+
+- **B3:** `resolveNotificationActionUrl` + `applyNotificationActionResolution` (`satib/core/notifications/`); whitelist `satib:` / paths / HTTPS-хосты; `PushNotificationsRuntime` и модалка ленты через общий резолвер; tertiary «Перейти» в `ActionModal`; тесты `resolveNotificationActionUrl.test.ts`, расширены `useNotificationsSelection`, `Notifications.connected.test`.
+- **ADR:** `memory-bank/decisions/adr-20260404-notifications-action-url-deeplink.md`; RFC Q1–Q2 закрыты interim v1.
+- **Lingui:** `en.po` msgstr для «Перейти» → `Go`; `pnpm exec lingui extract` + `compile`.
+- **Cosmos:** `Notifications.fixture.tsx` — `goActionLabel` в `copyStub`; тест — `_id` в моке `dismiss` (`useNotificationsSelection.test.tsx`).
+- **tasks.md:** bundle и M7–M11 отмечены выполненными; следующий шаг — `/reflect` / архив.
+- **type-check:** полный `tsc` в `satib` по-прежнему падает на сторонних файлах; по зоне уведомлений после правок — без ошибок.
+
+## /build — `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` (2026-04-04, M1–M6)
+
+- **B1:** `LIVE_BALANCE_DTO_EXAMPLE` + тесты (`bonuses`, live shape), комментарий DTO → handoff OpenAPI gaps.
+- **B2:** `useEditContactsFlow.test.tsx`; `useRequisitesSettingsFlow.test.tsx` — второй save; `Settings.connected.test.tsx` — guard без `me.id`, исправлены моки (`@react-navigation/native` partial, `@/core` tokenManager, `authApi`).
+- **Код:** `useDeleteAccountAction` — статический `import { authApi }` (Jest/моки); `useDeleteAccountAction.test.tsx` — `requireActual` для `@/api/config`.
+- **Тесты (таргет):** `mapBalanceDtoToWalletDisplay.test.ts`, `useEditContactsFlow.test.tsx`, `useRequisitesSettingsFlow.test.tsx`, `Settings.connected.test.tsx`, `useDeleteAccountAction*.test.tsx` — green.
+- **Следующий шаг:** B3 M7–M11 после RFC Q1–Q2; родительский чеклист в `tasks.md` — M7+ открыты.
+
+## Sync RFC — `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` (2026-04-04)
+
+- **RFC** синхронизирован с `sync_rfc_improved`: статус approved, таблица микротасков M1–M11, Open Questions Q1–Q2 для whitelist `actionUrl`.
+- **Hub:** `memory-bank/features/profile-stack-balance-rntl-notifications-deeplink-2026-04-04/README.md`; **tasks.md** — чеклист M1–M11.
+- **Следующий шаг:** B3 (M7–M11) после ответов на Q1–Q2; при необходимости закрыть родительский bundle-чекбокс после M11.
+
+## Archive — `profile-menu-badges-live-2026-04-03` (2026-04-03)
+
+- **Папка:** `memory-bank/archive/2026-04-03T2315-profile-menu-badges-live-2026-04-03/` — README, снимки `tasks` / `progress` / `activeContext`, копии reflection + cursor proposal.
+- **Тесты:** `Profile.connected.test.tsx` — green перед архивацией.
+- **Backlog [discovered-by: archive]:** общий хук для unread чатов при нескольких потребителях (`tasks.md`).
+
+## Archive — `home-require-cycle-hygiene-2026-04-04` (2026-04-04)
+
+- **Папка:** `memory-bank/archive/2026-04-04T1800-home-require-cycle-hygiene-2026-04-04/` (README + снимки reflection, ADR, R&D, cursor proposal, tasks, progress).
+- **RFC:** в `rfc-home-resilient-loading-block-states-2026-03-27.md` добавлена секция **Related engineering archives** со ссылкой на этот архив.
+- **tasks.md:** детальный блок задачи свёрнут; активная ссылка — архив + одна строка в Active Tasks.
+- **Следующий шаг:** `/van`.
+
+## Reflect — `home-require-cycle-hygiene-2026-04-04` (2026-04-04)
+
+- **Контекст:** Level 2 hygiene после `/build` — вынос `HOME_HEADER_CHROME_*` в `satib/constants/homeHeaderChrome.ts`, 11 импортов на `@/constants/homeHeaderChrome`, shim `homeChrome.ts`.
+- **Доки:** `reflection-home-require-cycle-hygiene-2026-04-04.md`, ADR `adr-20260404-metro-import-boundary-home-chrome.md`, R&D `rnd-home-require-cycle-hygiene-2026-04-04.md`, cursor proposal.
+- **Следующий шаг:** опционально `/archive` для снимка или сразу `/van`; ESLint restricted-imports — по желанию из cursor proposal.
+
+## Reflect — `profile-menu-badges-live-2026-04-03` (2026-04-03)
+
+- **Контекст:** одинаковые бейджи «5» у «Сообщения» и «Уведомления» на Profile — из **`badgeCount` в константах**, не из RQ invalidate.
+- **Код:** `profileMenu.ts` без мок-счётчиков; `Profile.connected` — `useQuery` чатов (`filter: 'all'`) + подсчёт unread, `useNotificationUnreadCountQuery({ enabled: isSignedIn })`; хук расширен `enabled`.
+- **Тесты:** `Profile.connected.test.tsx` (моки + `waitFor`).
+- **Доки:** `reflection-profile-menu-badges-live-2026-04-03.md`, `cursor-update-proposal-profile-menu-badges-live-2026-04-03.md`, skill `.cursor/skills/satib-notifications/SKILL.md`.
+- **Backlog:** optional loading UX для бейджа сообщений (`tasks.md`).
+
+## Reflect — `notifications-invalidate-debounce-2026-04-03` (2026-04-03)
+
+- **ADR:** `adr-20260403-notifications-query-invalidate-debounce.md` (центральный debounce 400 ms, `invalidateNotificationListQueries`, без settings).
+- **R&D:** `creative/rnd-notifications-invalidate-debounce-2026-04-03.md`.
+- **Reflection + cursor proposal:** `reflection/reflection-notifications-invalidate-debounce-2026-04-03.md`, `reflection/cursor-update-proposal-notifications-invalidate-debounce-2026-04-03.md`.
+- **Hub:** `features/notifications-invalidate-debounce-2026-04-03/README.md`.
+- **RFC:** `rfc-notifications-global-state-push-ux-2026-04-03.md` — Status A5 ✅, таблица as-is / переиспользуемые модули обновлены.
+- **decisionLog / tasks / activeContext** синхронизированы.
+
+## /build idle + hygiene — `notifications-screen-copy-types-2026-04-03` (2026-04-03)
+
+- **Контекст:** в `tasks.md` / `activeContext` нет активной задачи; точечный `/build` по открытому `Notifications.connected`.
+- **Типы:** убран битый импорт `HomeCopy` из `Home.types`; введены `NotificationsSectionLabels`, `NotificationsScreenCopy` (`sectionLabels` + базовый `NotificationsCopy`); `NotificationsViewProps.copy` типизирован явно.
+- **Connected:** `useMemo(viewProps)` — в deps добавлен `copy` (корректное обновление при смене локали); убраны лишние пустые строки.
+- **Fixture:** `copyStub` с `sectionLabels`, без `as any`.
+- **Jest:** `Notifications.connected.test.tsx` — green.
+
+## Build — `notifications-invalidate-debounce-2026-04-03` (2026-04-03)
+
+- **Код:** `notificationQueriesInvalidate.ts` — `invalidateNotificationListQueries`; `useDebouncedNotificationQueryInvalidation` (400ms debounce на `notifications:invalidate`); `NotificationQueryInvalidationBridge` в `AppWrapper` после `AppAuthRuntime`.
+- **Удалены** per-screen слушатели invalidate из `Home.connected`, `Chats.connected`, `Notifications.connected`; `notificationsInvalidate.ts` → общий helper.
+- **Тесты (green):** `notificationQueriesInvalidate.test.ts`, `useDebouncedNotificationQueryInvalidation.test.tsx`, `notificationsInvalidate.test.ts`, обновлены `Home.connected.test.tsx`, `Chats.connected.test.tsx`.
+- **Компромисс:** без `AppCoreProvider` (Cosmos/tests без core) событие шины не триггерит инвалидацию — ожидаемо.
+
+## Build — `notification-settings-wire-normalize-2026-04-03` (2026-04-03)
+
+- **Код:** `notificationChannelSettingsNormalize.ts` — `normalizeNotificationChannelSettingsDto` (camel + snake), `isEmptySettingsResponseBody`; `notificationApi.getSettings` / `patchSettings` всегда отдают `NotificationChannelSettingsDto`; при пустом теле PATCH — `getSettings()`.
+- **Тесты:** `notificationChannelSettingsNormalize.test.ts`; расширен `notificationApi.settings.test.ts` (snake GET, 204+refetch).
+- **Доки:** патч `memory-bank/backend-handoff-notification-channel-settings-2026-04-03.md`.
+
+## Build — `chats-header-notification-bell-2026-04-03` (2026-04-03)
+
+- **Код:** `Chats.connected` — `useNotificationUnreadCountQuery`, `onPressNotifications` → `getParent<AppStackParamList>()?.navigate(Notifications)` (инвалидация по шине — см. **`notifications-invalidate-debounce-2026-04-03`** в `AppWrapper`, не в Chats).
+- **View:** `ChatsView` — пропсы `notificationUnreadCount`, `notificationsAccessibilityLabel`, `onPressNotifications`; иконка без `as any`; `testID` `chats-notifications-button`; бейдж `dot` при `count > 0`.
+- **Тесты:** `Chats.connected.test.tsx` — мок notification API; сценарий навигации на Notifications.
+
+## Archive — `notifications-global-state-push-ux-2026-04-03` (2026-04-03)
+
+- **Папка:** `memory-bank/archive/2026-04-03T2200-notifications-global-state-push-ux-2026-04-03/` (README + снимки RFC, reflection IDEA/RESULT, ADR, handoff push, status-and-gaps, матрица приёмки).
+- **RFC** обновлён: `status: archived`, блок **Archive (when done)** заполнен.
+- **tasks.md:** эпик перенесён в **Reflect complete**; в Active остаётся только микрочеклист settings и прочие задачи.
+
+## Build — `notifications-settings-api-2026-04-03` (2026-04-03)
+
+- **API:** `GET/PATCH /notification/settings` — `notificationEndpoints`, `NotificationChannelSettingsDto` / `Patch`, `notificationApi.getSettings` / `patchSettings`; тест `notificationApi.settings.test.ts`.
+- **RQ:** `useNotificationSettingsQuery` (`enabled: isSignedIn`), `usePatchNotificationSettingsMutation` + `setQueryData`; тест `usePatchNotificationSettingsMutation.test.tsx`.
+- **UI:** `NotificationsSettings` — rows (секции + info + toggles), id каналов `channel-email|sms|push`; `NotificationToggleItem.switchDisabled`; второй `StatusModal` для PATCH; fixture на `rows`.
+- **Доки:** `memory-bank/backend-handoff-notification-channel-settings-2026-04-03.md`.
+- **i18n:** Lingui extract/compile; EN для новых строк экрана.
+- **Jest:** connected test + моки auth/query/mutation; fixture test без duplicate key.
+
+## Build — `notifications-global-state-push-ux-2026-04-03` Phase C (2026-04-03)
+
+- **C1:** `memory-bank/backend-handoff-notifications-push-2026-04-03.md`.
+- **C2:** `memory-bank/decisions/adr-20260403-notifications-expo-push-bridge.md`.
+- **C3:** `NotificationSessionCleanup` + `NOTIFICATION_QUERY_ROOT`, `AppWrapper`; MMKV clear объединён с RQ (убран дубль из `PushNotificationsRuntime`); тест `NotificationSessionCleanup.test.tsx`.
+- **C4:** структурные логи `notification.bridge.*` в `PushNotificationsRuntime` (без title/body/token).
+
+## Build — `notifications-global-state-push-ux-2026-04-03` Phase B4 (2026-04-03)
+
+- **Код:** карусель в `useHomeNotificationPushPrompt` (очередь MMKV, primary «Далее» / «Перейти», прогресс, 404 → `removeStagingItemById`); сверка с feed при `!hasNextPage` через `pushStagingReconcile` + `replaceStagingItems`; `ActionModal` — `primaryLoading`.
+- **Тесты:** `pushStagingReconcile.test.ts`, расширены staging/hook tests; Jest green по затронутым suite.
+- **Memory bank:** `tasks.md` — B4 done.
+
+## Build — `notifications-global-state-push-ux-2026-04-03` Phase B2+B3 (2026-04-03)
+
+- **Код:** `pushNotificationStaging` — `promptPending`, `acknowledgeNotificationPrompt`; `useNotificationFeedQuery` — опция `enabled`; хук `useHomeNotificationPushPrompt` (фокус Home, RQ превью, primary → POST read + навигация); `Home.connected` — `ActionModal` + Lingui; экспорт фасада в `core/notifications/index`.
+- **Типизация:** параметр навигации хука — `NativeStackScreenProps<HomeStackParamList, 'HomeFeed'>['navigation']` (совпадает с `HomeScreen`).
+- **Тесты (green):** `pushNotificationStaging.test.ts`, `useHomeNotificationPushPrompt.test.tsx`, `Home.connected.test.tsx`.
+- **Memory bank:** `tasks.md` — B2/B3 отмечены done; `activeContext` — следующий шаг B4.
+
+## /build idle (2026-04-04)
+
+- Повторный вызов **`/build`** без подкоманды: **`activeContext`** — нет активной задачи; последняя закрытая — `home-require-cycle-hygiene-2026-04-04`. Реализация не требуется. Следующий шаг: **`/van`** или взять пункт из **`memory-bank/tasks.md` → Backlog**.
+
+## Build — `home-require-cycle-hygiene-2026-04-04` (2026-04-04)
+
+- **Код:** `satib/constants/homeHeaderChrome.ts` (канон `HOME_HEADER_CHROME_BG/FG`); `satib/screens/Home/constants/homeChrome.ts` — re-export; навигация, `AppWrapper`, `AppHeader`, `ScreenOverlayState`, `HomeGlobalEmptyState`, Details, Listing hero, RealEstate renderers, `HomeBlocksRenderers` — импорт `@/constants/homeHeaderChrome`.
+- **Доки:** ADR `adr-20260403-home-chrome-homefeed-deferred-ads.md` + skill `satib-home-screen-playbook`.
+- **Тесты:** `Home.screen.test`, `Home.connected.test`, `HomeBlocksRenderers.test` — green. Полный `pnpm type-check` — прежние ошибки вне scope задачи.
+
+## Security audit — `/agent audit` (2026-04-04)
+
+- **Отчёты:** обновлён **`AGENT.md`** (аудит 2026-04-04); копия **`memory-bank/audit/audit-20260404.md`**.
+- **Итог:** `satib/.env` не в git index + в `.gitignore`; статика без критичных паттернов; **37** npm advisories (преимущественно dev). **activeContext** — фокус обновлён.
+
+## Archive — `home-tech-debt-resilience-2026-04-03` (2026-04-04)
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-04T1500-home-tech-debt-resilience-2026-04-03/` (README + snapshots: reflection, ADR, R&D, RFC resilient, audit-20260404, tasks, progress).
+- **Итог:** эпик Level 3 закрыт; `tasks.md` / `activeContext.md` синхронизированы; в Backlog добавлен пункт [discovered-by: archive] по `satib/docs/navigation.md`.
+
+## Agent mode — `/agent init` (2026-04-03)
+
+- Создан **`.agentignore`**; **`AGENT.md`** — раздел Initialization; сканирование сигнатур без ложных срабатываний в исходниках; детали в `activeContext.md`.
+
+## Security audit — `/agent audit` (2026-04-03)
+
+- **Отчёты:** `AGENT.md` (таблицы high/medium/low), копия `memory-bank/audit/audit-20260403.md`.
+- **Итог:** 1 операционный блокер SCM (`satib/.env` tracked); десятки advisories в **dev**-зависимостях (`satib/` `pnpm audit`, преимущественно `eas-cli`); статический анализ прикладного кода — без критичных anti-pattern в выборке.
+- **activeContext:** добавлен раздел «Текущий фокус — audit».
+
+## Reflect / Debrief — `home-tech-debt-resilience-2026-04-03` (2026-04-03)
+
+- **Task:** Level 3 — техдолг Home (cycles, `HomeFeed`, resilient overlay, defer ads).
+- **Reflection:** `memory-bank/reflection/reflection-home-tech-debt-resilience-2026-04-03.md`
+- **ADR:** `memory-bank/decisions/adr-20260403-home-chrome-homefeed-deferred-ads.md`
+- **R&D:** `memory-bank/creative/rnd-home-cold-start-query-ordering-2026-04-03.md`
+- **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-home-tech-debt-resilience-2026-04-03.md`
+- **Итог:** артефакты reflect записаны; `decisionLog` / `tasks` / `activeContext` синхронизированы; **следующий шаг:** `/archive`.
+
+## Build — `home-tech-debt-resilience-2026-04-03` (2026-04-03)
+
+- **Повторный `/build` (idle):** эпик уже закрыт; таргетная проверка Jest (`useHomeBackendViewModel.integration`, `Home.screen`) — green.
+
+- **Код:** `satib/screens/Home/constants/homeChrome.ts`; тип `HomeBlocksStatusMap`; маршрут вложенного стека `HomeFeed` (вместо дубля `Home`); `buildHomeOverlayMode` — приоритет initial loader над empty; правки nested `navigate` и AuthSegmentedTabs/SignInSmsStart (убраны мёртвые импорты хрома).
+- **M6 (follow-up сессия):** `useHomeCategoriesData` → `categoriesTreeReady` (`categoriesTreeQuery.isFetched`); `useHomeAdsData(settings, { enabled })`; `useHomeBackendViewModel` — ads-запросы после дерева; `isInitialLoading` включает `!categoriesTreeReady`; интеграционный тест «ads не дергаются до resolve дерева».
+- **Тесты:** Home + integration + RequisitesSettings + RootNavigator bottom tabs — green.
+
+## Reflect / Debrief — Satib Home requests integration (2026-04-03)
+
+- **Task:** `home-requests-integration-2026-04-03` (Level 3)
+- **Reflection:** `memory-bank/reflection/reflection-home-requests-integration-2026-04-03.md`
+- **ADR:** `memory-bank/decisions/adr-20260403-home-backend-viewmodel-layering.md`
+- **R&D:** `memory-bank/creative/rnd-home-react-query-decomposition-2026-04-03.md`
+- **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-home-requests-integration-2026-04-03.md`
+- **Итог:** Home на backend-данных с декомпозицией view-model, `HomeSubcategories`, тестами; микротаски M1–M9 закрыты. В Backlog вынесены follow-up: require-cycles, уникальные имена экранов, сверка с RFC resilient, perf, Maestro.
+
+## Debrief — Satib auth transport (2026-03-30)
+
+- **Reflect:** `memory-bank/reflection/reflection-satib-auth-bearer-mode-2026-03-30.md` (task_id: `satib-auth-bearer-mode-2026-03-30`)
+- **Сделано:** в `satib/.env` выставлено `EXPO_PUBLIC_AUTH_TRANSPORT=bearer` (вместо `cookie`), чтобы рантайм использовал цепочку `TokenManager` + `Authorization: Bearer` + `POST /auth/refresh` с телом `{ refreshToken }`.
+- **Примечание:** после смены env нужен перезапуск Metro/нативной сборки; при mismatch контракта (только cookies без токенов в JSON) см. новый пункт Backlog в `memory-bank/tasks.md` [discovered-by: reflect].
+
+## Docs / RFC Sync (2026-03-31, Chats prod-like mock-server)
+
+- RFC: `memory-bank/rfc/rfc-chats-prod-mock-server-2026-03-31.md`
+- Цель: подключить SQL-backed mock-server (Docker) к `Chats`/`ChatDialog` + расширить контракт до prod-like (search/sort/pagination, message ops, idempotency).
+- Следующий шаг: реализация по microtasks M1–M8 в `memory-bank/tasks.md` (PLAN → RESULT).
+
+## Build (2026-03-31, Chats prod-like mock-server — phase M1–M8)
+
+- Mock-server:
+  - `GET /serverApi/chats` (filter/search/sorting + derived lastMessage/isUnread): `satib/dev/mock-server/src/routes/chats.mjs`
+  - Messages: pagination/search через `cursor/limit/search/order` на `GET /serverApi/chats/:id/messages`
+  - Mutations: `PATCH /serverApi/messages/:id/read`, `DELETE /serverApi/messages/:id`, `PATCH /serverApi/messages/:id`
+  - Idempotency: `message_idempotency` + `Idempotency-Key` для `POST /serverApi/chats/:id/messages`
+  - DB schema: `messages.editedAt/deletedAt` + `message_idempotency` (best-effort ALTER для существующих db)
+- Mobile:
+  - `satib/api/chats/chatsApi.ts`: добавлены `getChats`, `getMessages(params)`, `markMessageRead`, `deleteMessage`, `editMessage`, idempotency header на send
+  - `satib/screens/Chats/Chats.connected.tsx`: подключен серверный список (React Query)
+  - `satib/screens/ChatDialog/ChatDialog.connected.tsx`: запрос сообщений с params + invalidate списка чатов после send; убран fallback на messagesMock
+- Tests:
+  - Обновлены connected-тесты `Chats.connected.test.tsx`, `ChatDialog.connected.test.tsx` под React Query и серверные данные (green).
+
+## Docs / RFC Sync (2026-04-03, Satib Home requests integration)
+
+- RFC: `memory-bank/rfc/rfc-home-requests-integration-2026-04-03.md`
+- Цель: Home работает на backend-данных (ads/categories/notification), поддерживает drill-down категорий, search CTA, runtime settings (`version=24`, `market/locale` из настроек) и покрыт интеграционными тестами.
+- Следующий шаг: `/build` по microtasks M1–M9 из `memory-bank/tasks.md`.
+
+## Build (2026-03-31, Chats prod-like mock-server — optional M9 realtime)
+
+- Mock-server:
+  - Добавлен Socket.io сервер (feature-flag `MOCK_REALTIME=1`): `satib/dev/mock-server/src/server.mjs`, `satib/dev/mock-server/src/config.mjs`
+  - Эмиссия событий: `message.created|updated|deleted`, `chat.updated` в `satib/dev/mock-server/src/routes/chats.mjs`
+- Mobile:
+  - Добавлен realtime-адаптер `satib/api/chats/chatsRealtime.ts` (socket.io-client) → делает invalidate кэша, HTTP остаётся source of truth
+  - Подключено в `Chats.connected.tsx` и `ChatDialog.connected.tsx` под флагом `EXPO_PUBLIC_SATIB_CHAT_REALTIME=1`
+
+## Archive / users-service Profile stack (2026-03-26T2230)
+
+- **Docs / RFC Sync (2026-03-26, NotificationsSettings local toggles):**
+  - RFC: `memory-bank/rfc/rfc-notifications-settings-local-toggle-storage-2026-03-26.md`
+  - Decision: storage-only persist гранулярных toggles (без backend), через `core/storage/SyncStorage` (MMKV + safe fallback).
+  - Следующие шаги: `/microtasks` (уже синхронизированы в `tasks.md`) → `/build` (реализация + Jest/RNTL).
+
+- **Build (2026-03-26, NotificationsSettings local toggles):**
+  - Storage: `satib/screens/NotificationsSettings/utils/notificationsSettingsStorage.ts` (ключ `notificationsSettings.categoryToggles.v1`)
+  - Helpers: `notificationsSettingsToggleHelpers.ts` + unit tests
+  - Connected: load+merge на init, save-per-toggle на `onToggle`
+  - Tests: `pnpm --dir satib test -- --runTestsByPath screens/NotificationsSettings/NotificationsSettings.connected.test.tsx screens/NotificationsSettings/utils/notificationsSettingsToggleHelpers.test.ts` ✅
+
+- **Build follow-up (2026-03-26, NotificationsSettings F1–F4):**
+  - Constants: `NotificationsSettings.constants.ts` + test на уникальность id
+  - Theme: description color без `rgba`, через `descriptionColor` из `theme.colors.notificationMeta`
+  - Perf: debounce save (300ms) + flush on unmount; connected test на timers
+  - Cosmos: `NotificationsSettings.fixture.tsx` + fixture smoke test
+
+- **Reflect (2026-03-26, NotificationsSettings local toggles):**
+  - Reflection: `memory-bank/reflection/reflection-notifications-settings-local-toggle-storage-2026-03-26.md`
+  - ADR: `memory-bank/decisions/adr-20260326-notifications-settings-local-toggle-storage.md`
+  - R&D: `memory-bank/creative/rnd-notifications-settings-local-toggle-storage.md`
+  - Archive: `memory-bank/archive/2026-03-26T2355-notifications-settings-local-toggle-storage/`
+
+## Docs / RFC Sync (2026-03-26, AppTextField global input)
+
+- RFC: `memory-bank/rfc/rfc-app-text-field-global-input-2026-03-26.md`
+- Code: `satib/components/Molecules/AppTextField/*` (ref focus/blur, focus-chain, auto-scroll modes, Zod validation, demos/fixtures/tests)
+- **Build (2026-03-26, AppTextField adoption wave — profile forms):**
+  - `satib/screens/EditEmail/EditEmail.screen.tsx`: migrated to `AppTextField` (statuses + errorText driven by connected).
+  - `satib/screens/EditContacts/EditContacts.screen.tsx`: migrated to `AppTextField` (readonly phone via `editable={false}`).
+  - Cleanup: удалены legacy `components/Molecules/SettingsFormTextField/*` и `components/Molecules/SettingsFormTextFieldWithRightIcon/*`.
+  - UX hardening (EditEmail): корректный enable/disable “Сохранить” (без `hasChanges` гейта), loading-lock на `updateMe`, error modal с retry.
+  - Tests: таргетные `EditEmail.connected.test.tsx`, `EditContacts.connected.test.tsx`, `AppTextField.test.tsx` — green.
+  - **Follow-up (EditContacts):** phone сделан editable через `PhoneField` + `AuthFlagSelectModal`, location picker подключен через `RequisitesLocationModal`, `phone` добавлен в `UpdateUserPayload` и отправляется в `PUT /users/me`; тесты дополнены кейсами open/select location и payload-assert на обновлённый phone.
+  - **Follow-up (decomposition + Cosmos forms):** `EditContacts.connected` и `EditEmail.connected` порезаны через `useEditContactsFlow`/`useEditEmailFlow`; добавлены Cosmos fixtures + fixture smoke tests для `EditContacts` и `EditEmail`; `RequisitesSettings` fixture прогнан в том же пакете.
+- **Reflect (2026-03-26, RequisitesSettings form hardening):**
+  - Reflection: `memory-bank/reflection/reflection-requisites-settings-2026-03-26.md`
+  - ADR: `memory-bank/decisions/adr-20260326-requisites-settings-local-draft-and-validation.md`
+  - R&D: `memory-bank/creative/rnd-requisites-settings-form-architecture.md`
+  - Итог: `RequisitesSettings` переведён на `AppTextField`/`PhoneField`, добавлены Zod-валидация (blur+submit), автоскролл+focus-chain, picker-поле “Город, область” с модалкой, локальные `draft/lastSaved`, и action в `StatusModal` (“Поделиться” + превью).
+  - **Build follow-up:** заменён `validationAttempt` → `submitResult { attemptId, ok, firstInvalidField }` (меньше связности flow→view, детерминированный фокус первого ошибочного поля). Tests: `pnpm --dir satib test -- --runTestsByPath screens/RequisitesSettings/RequisitesSettings.connected.test.tsx` ✅
+  - **Build follow-up:** внедрён typed registry props: `labels/values/placeholders/errors` + `onChangeField` вместо десятков однотипных props. Tests: `pnpm --dir satib test -- --runTestsByPath screens/RequisitesSettings/RequisitesSettings.connected.test.tsx` ✅
+  - **Build follow-up:** phone sub-model вынесен в отдельный модуль (`requisitesPhoneModel.ts`), `useRequisitesSettingsFlow` больше не держит phone-парсинг/цифры/страны напрямую. Tests: `pnpm --dir satib test -- --runTestsByPath screens/RequisitesSettings/RequisitesSettings.connected.test.tsx` ✅
+  - **Build follow-up:** draft storage hardening: debounce (300ms) + `flushRequisitesSettingsDraft()` (blur/unmount) + draft key v2 с fallback на v1. Tests: `pnpm --dir satib test -- --runTestsByPath screens/RequisitesSettings/requisitesSettingsStorage.test.ts screens/RequisitesSettings/RequisitesSettings.connected.test.tsx` ✅
+  - **Build follow-up:** validation error model: `RequisitesSettings.validation` возвращает `errorKey`, а строки формируются в `useRequisitesSettingsFlow` через Lingui. Tests: `pnpm --dir satib test -- --runTestsByPath screens/RequisitesSettings/RequisitesSettings.validation.test.ts screens/RequisitesSettings/RequisitesSettings.connected.test.tsx` ✅
+  - **Build follow-up:** pure helpers extraction: `buildRequisitesPreviewText/buildRequisitesShareMessage/applyLocationToForm/computeSaveDisabled` вынесены в `requisitesSettingsHelpers.ts` + unit tests. Tests: `pnpm --dir satib test -- --runTestsByPath screens/RequisitesSettings/requisitesSettingsHelpers.test.ts screens/RequisitesSettings/RequisitesSettings.connected.test.tsx` ✅
+  - **Build follow-up:** `AppTextField` picker preset: добавлен `mode='picker'` (read-only button + chevron + a11y) и применён к полю “Город, область”. Tests: `pnpm --dir satib test -- --runTestsByPath screens/RequisitesSettings/RequisitesSettings.connected.test.tsx` ✅
+  - **Archive (2026-03-26):** `memory-bank/archive/2026-03-26T1809-requisites-settings-2026-03-26/` (README + snapshots reflection/ADR/R&D + excerpts progress/tasks)
+
+- **Закрыто:** эпик `users-service-profile-stack-2026-03-26` — immutable snapshot: `memory-bank/archive/2026-03-26T2230-users-service-profile-stack/` (`README.md`, снапшоты tasks/progress, RFC, ADR, R&D, reflection, cursor proposal).
+- **Тесты на момент архива:** `pnpm --dir satib test -- Profile.connected mapBalance requisitesMapping MyWallet.connected useAdvertisementActions` — green (см. README архива).
+- **Хвосты:** live JSON balance, RNTL для EditContacts/Requisites/DeleteAccount, плюс пункты Backlog с `[discovered-by: archive]` в `memory-bank/tasks.md`.
+
+## Archive / home-feed-composition (2026-03-26)
+
+- Архив задачи создан: `memory-bank/archive/2026-03-26T1032-home-feed-composition/`.
+- В архив сохранены immutable snapshot-копии: reflection, ADR, R&D, cursor-update-proposal, а также `tasks.md` и `progress.md` на момент архивирования.
+- Итог задачи: Home-фид декомпозирован (connected/view/molecules/hooks/builder), аккордеонная карусель выделена в отдельный организм, shared grid-константы вынесены в `satib/constants/homeSubcategoriesGrid.ts`, устранены runtime/regression проблемы (`testID`, cross-layer import, syntax/runtime issue).
+
+## Archive / app-text-field-adoption (2026-03-27)
+
+- Архив задачи создан: `memory-bank/archive/2026-03-27T0100-app-text-field-adoption/`.
+- В архив сохранены immutable snapshot-копии: `README`, `reflection`, `ADR`, `R&D`, `RFC`, а также snapshots `tasks/progress`.
+- Финальный скоуп: migration profile forms (`EditEmail`, `EditContacts`, `RequisitesSettings`) на `AppTextField`, cleanup legacy `SettingsFormTextField*`, follow-up по editable phone/location modals и декомпозиции connected в `useEditEmailFlow`/`useEditContactsFlow`, плюс Cosmos fixture coverage по формам.
+- Next по процессу: активировать следующую задачу через `/van` либо продолжить backlog-пункт по архитектурному ограничению импортов `Molecules -> Organisms`.
+
+## Build / users-service Profile stack (2026-03-26)
+
+- **M0–M6:** `AppNavigator` — только `ProfileStack.Screen` внутри ветки профиля; новый модуль `satib/api/users/*` (types, `usersApi`, RQ hooks, `mapBalanceDtoToWalletDisplay`, `requisitesMapping`); `WalletProvider` читает баланс из `useUserMeBalanceQuery` при `isSignedIn`, без локального «докручивания» баланса в top-up; `MyWallet` — `invalidateUserBalanceQueries` после возврата из браузера; connected: `Profile`, `EditContacts`, `EditEmail`, `RequisitesSettings`, `DeleteAccount`; `NotificationsSettings` — явный scope `mock-local-only`.
+- **Тесты:** unit на мапперы; обновлены `Profile.connected.test.tsx`, `MyWallet.connected.test.tsx`; `jest.setup` — дефолт `EXPO_PUBLIC_SATIB_SERVER_API_URL` для загрузки API-модулей в Jest.
+- **Проверка:** `pnpm --dir satib test -- Profile.connected mapBalance requisitesMapping MyWallet.connected useAdvertisementActions` — green.
+- **`/build` повторный запуск (verify-only):** те же таргетные тесты — green; новых коммитов кода не требовалось; обновлены `activeContext.md` / «Next» в блоке эпика в `tasks.md`.
+- **`/reflect` (2026-03-26):** `reflection/reflection-users-service-profile-stack-2026-03-26.md`, `creative/rnd-users-service-profile-stack-2026-03-26.md`, `reflection/cursor-update-proposal-users-service-profile-stack-2026-03-26.md`; новый ADR не создавался (канон `decisions/adr-20260326-users-service-profile-stack.md`); в `tasks.md` → Backlog добавлены пункты live balance / RNTL хвосты / опционально EXPO_OS в Jest.
+
+## Reflect / Docs (2026-03-26, home-feed-composition)
+
+- Зафиксирована рефлексия рефакторинга Home-фида: connected/view для `HomeSubcategoriesHorizontalGridCarousel`, молекулы страницы/точек, хуки + `HomeSectionListMockBuilder`, `HomeAccordionParallaxCarousel`, правки `HomeOfferCardFeatured`, нейтральный модуль `satib/constants/homeSubcategoriesGrid.ts` (устранение molecule→organism coupling).
+- Артефакты: `memory-bank/reflection/reflection-home-feed-composition-2026-03-26.md`, `memory-bank/decisions/adr-20260326-home-feed-composition-and-grid-constants.md`, `memory-bank/creative/rnd-home-feed-cross-layer-constants.md`, `memory-bank/reflection/cursor-update-proposal-home-feed-composition-2026-03-26.md`; `tasks.md` / `decisionLog.md` / `activeContext.md` синхронизированы.
+- Следующий шаг по процессу Memory Bank: при необходимости **`/archive`** для снапшота `home-feed-composition-2026-03-26`.
+
+## Docs / RFC Sync (2026-03-26, users-service Profile stack)
+
+- **`/sync_rfc`:** микротаски **M0.1–M6.2** синхронизированы с `memory-bank/tasks.md`; ADR `decisions/adr-20260326-users-service-profile-stack.md`; RFC `rfc/rfc-users-service-profile-stack-2026-03-26.md` § Sync patch.
+- **Статус реализации:** M0→M6 выполнены в коде; следующий шаг пайплайна — `/reflect` / archive (см. выше § Build / users-service Profile stack).
+
+## Reflect / Docs Update (2026-03-26, CTA buttons UI-kit)
+
+- Зафиксирован standalone `/reflect` по UI-kit CTA-кнопок:
+  - Reflection: `memory-bank/reflection/reflection-cta-button-ui-kit-2026-03-26.md`
+  - ADR: `memory-bank/decisions/adr-20260325-cta-button-ui-kit.md`
+  - R&D: `memory-bank/creative/rnd-cta-button-ui-kit.md`
+- Результат реализации (код): `satib/components/Molecules/CtaButton/*`, compat wrapper `PrimaryCtaButton`, семантические `figma*` токены в `satib/theme/restyleTheme.ts`, Cosmos fixture-матрица.
+- Archive: `memory-bank/archive/2026-03-26T2000-cta-button-ui-kit/`
+
+## Build Update (2026-03-26, CTA buttons replacements — Approach B)
+
+- RFC: `memory-bank/rfc/rfc-cta-button-replacements-2026-03-26.md`
+- Phase 1 progress:
+  - `satib/screens/SignInSmsStart/SignInSmsStart.screen.tsx`: `PrimaryCtaButton` → `CtaButton` (`variant='primarySolid'`, `size='m'`) с сохранением `testID/onPress/loading/disabled`.
+  - `satib/screens/SignInSmsConfirm/SignInSmsConfirm.screen.tsx`: `PrimaryCtaButton` → `CtaButton` для resend (`variant='neutralSolid'`) и submit (`variant='primarySolid'`), `size='m'`, сохранены `testID` и семантика disabled/loading.
+  - `satib/screens/EditEmail/EditEmail.screen.tsx`: CTA сохранён по `testID`, переведен на `CtaButton` (`variant='primarySolid'`, `size='m'`).
+  - `satib/screens/EditContacts/EditContacts.screen.tsx`: CTA сохранён по `testID`, переведен на `CtaButton` (`variant='primarySolid'`, `size='m'`).
+  - `satib/screens/RequisitesSettings/RequisitesSettings.screen.tsx`: CTA сохранён по `testID`, переведен на `CtaButton` (`variant='primarySolid'`, `size='m'`).
+  - `satib/screens/NotFound/components/NotFoundContent.tsx`: CTA сохранён по `testID`, переведен на `CtaButton` (`variant='primarySolid'`, `size='m'`).
+  - `satib/components/Molecules/MarketingContactsButton/MarketingContactsButton.tsx`: CTA переведен на `CtaButton` (`variant='primarySolid'`, `size='xl'`) + `leftSlot` (SVG 34×34); убраны hex-цвета из компонента.
+  - `satib/components/Organisms/WalletTopUpFooter/WalletTopUpFooter.tsx`: CTA заменён на `CtaButton` (`variant='successSolid'`, `size='m'`), сохранён `testID='my-wallet-top-up-button'`; loading показывает spinner + label `Загрузка...`.
+- Verification:
+  - `pnpm --dir satib test -- --runTestsByPath components/Molecules/PrimaryCtaButton/PrimaryCtaButton.test.tsx components/Molecules/CtaButton/CtaButton.test.tsx cosmos/cosmos-scenarios-home-marketing-wrappers.fixture.test.tsx components/Organisms/Marketing/MarketingContactsBlock/MarketingContactsBlock.test.tsx` ✅
+
+## Reflect / Cleanup (2026-03-25, CTA buttons — remove ModalButton/PrimaryCtaButton)
+
+- Унификация кнопок на `CtaButton`:
+  - `ModalButton` заменён на `CtaButton` в: `StatusModal`, `SearchableListModal`, `SavedSearchActionsSheet`, `components/Molecules/Modal/Modal.fixture.tsx`.
+  - `ModalButtonRow`: добавлен явный маппинг `ModalButtonProps -> CtaButtonProps` (фикс несовместимости `size`).
+  - `PrimaryCtaButton` удалён (component/fixture/test/index) + очищены ссылки в Memory Bank.
+- Reflection:
+  - `memory-bank/reflection/reflection-cta-button-cleanup-2026-03-25.md`
+
+## Archive Update (2026-03-25, cta-button-cleanup)
+
+- Архив создан: `memory-bank/archive/2026-03-25T2300-cta-button-cleanup/`
+
+## Reflect / Docs Update (2026-03-26, cosmos fixtures + test hardening)
+
+- UI kit: закрыта базовая матрица React Cosmos fixtures для `components/Molecules/*` и `components/Organisms/*` (минимальные 2–4 варианта на компонент).
+- Jest infra: добавлен централизованный мок `react-native-reanimated` в `satib/jest.setup.ts` для стабильности модалок/анимаций.
+- Auth: усилены тесты и UX для rate-limit/resend (cooldown + retry-after), `SignInSmsConfirm` приведён к корректному split (no `useNavigation()` в `.screen.tsx`).
+- Cosmos scenarios: добавлен smoke suite `cosmos-scenarios-auth-wallet-map.fixture.test.tsx` (auth/wallet/map markers).
+
+## Reflect / Docs Update (2026-03-26, CTA buttons replacements — Approach B)
+
+- Reflection: `memory-bank/reflection/reflection-cta-button-replacements-2026-03-26.md`
+- ADR: `memory-bank/decisions/adr-20260326-cta-button-replacements-approach-b.md`
+- R&D: `memory-bank/creative/rnd-cta-button-replacements-approach-b.md`
+- Archive: `memory-bank/archive/2026-03-26T2100-cta-button-replacements/`
+
+## Build Update (2026-03-25, Crystal Phase E — residual cleanup pass #2: Payments + Favorites)
+
+- Убраны `hex/rgba` в батче:
+  - `satib/screens/Payments/Payments.connected.tsx`
+  - `satib/screens/Payments/Payments.screen.tsx`
+  - `satib/screens/Payments/components/PaymentHistoryCard/PaymentHistoryCard.tsx`
+  - `satib/screens/Favorites/components/FavoritesTabs.tsx`
+  - `satib/screens/Favorites/components/FavoriteCard.tsx`
+  - `satib/screens/Favorites/components/FavoritesEmptyState.tsx`
+  - `satib/screens/Favorites/components/SavedSearchCard.tsx`
+- Верификация:
+  - `rg '#[0-9A-Fa-f]{3,8}|rgba\(' satib/screens/Payments --glob '*.tsx'` → 0
+  - `rg '#[0-9A-Fa-f]{3,8}|rgba\(' satib/screens/Favorites/components --glob '*.tsx'` → 0
+  - `ReadLints` по затронутым файлам → без новых ошибок.
+  - `pnpm test -- --runTestsByPath screens/Favorites/components/FavoritesContent.test.tsx screens/Favorites/components/SavedSearchCard.test.tsx` ✅
+
+## Build Update (2026-03-25, Crystal Phase E — residual cleanup pass #3: shared molecules)
+
+- Убраны `hex/rgba` в:
+  - `satib/components/Molecules/SettingsDescriptionText/SettingsDescriptionText.tsx`
+  - `satib/components/Molecules/NumericRangeInputs/NumericRangeInputs.tsx`
+  - `satib/components/Molecules/FilterSelectField/FilterSelectField.tsx`
+  - `satib/components/Molecules/AdvertisementCountsRow/AdvertisementCountsRow.tsx`
+- Верификация:
+  - `rg '#[0-9A-Fa-f]{3,8}|rgba\('` по каждому файлу → 0
+  - `ReadLints` по файлам → без новых ошибок.
+
+## Build Update (2026-03-25, Crystal Phase E — residual cleanup pass #4: AppImage)
+
+- Убраны `hex/rgba` в `satib/components/Molecules/AppImage/AppImage.tsx` (дефолтные цвета + status label overlay).
+- Верификация:
+  - `rg '#[0-9A-Fa-f]{3,8}|rgba\(' satib/components/Molecules/AppImage/AppImage.tsx` → 0
+  - `ReadLints` → без новых ошибок.
+  - `pnpm test -- --runTestsByPath components/Molecules/AppImage/AppImage.test.tsx` ✅ (6/6).
+
+## Build Update (2026-03-25, Crystal Phase E — residual cleanup pass #5: Home shell + carousels)
+
+- Убраны `hex/rgba` в:
+  - `satib/screens/Home/Home.screen.tsx`
+  - `satib/components/Organisms/HomeHeroCarousel/HomeHeroCarousel.tsx`
+  - `satib/components/Organisms/HomeCategoriesHorizontal/HomeCategoriesHorizontal.tsx`
+  - `satib/screens/HomeScreen.tsx` (legacy screen shim)
+- Верификация:
+  - `rg '#[0-9A-Fa-f]{3,8}|rgba\('` по файлам → 0
+  - `ReadLints` по файлам → без новых ошибок.
+  - `pnpm test -- --runTestsByPath screens/Home/Home.screen.test.tsx` ✅ (warning-only логи от Expo env и duplicate keys — pre-existing).
+
+## Build Update (2026-03-25, Crystal Phase E — residual cleanup pass #6: Home header + subcategories + menu button)
+
+- Убраны `hex/rgba` в:
+  - `satib/components/Organisms/HomeSearchFakeHeader/HomeSearchFakeHeader.tsx`
+  - `satib/components/Molecules/HomeSectionHeader/HomeSectionHeader.tsx`
+  - `satib/components/Organisms/HomeSubcategoriesHorizontalGridCarousel/HomeSubcategoriesHorizontalGridCarousel.tsx`
+  - `satib/components/Molecules/SymbolCornerMenuButton/SymbolCornerMenuButton.tsx`
+- Верификация:
+  - `rg '#[0-9A-Fa-f]{3,8}|rgba\('` по файлам → 0
+  - `ReadLints` по файлам → без новых ошибок.
+
+## Build Update (2026-03-25, Crystal Phase E — residual cleanup pass #7: Reviews)
+
+- Убраны `hex/rgba` в:
+  - `satib/screens/Reviews/Reviews.connected.tsx`
+  - `satib/screens/Reviews/components/ReviewsSummaryCard.tsx`
+  - `satib/screens/Reviews/components/ReviewItemCard.tsx`
+- Тесты:
+  - `screens/Reviews/Reviews.connected.test.tsx` ✅ (поправлен мок `@react-navigation/native`: добавлен `useRoute`).
+- Верификация:
+  - `ReadLints` по затронутым файлам → без новых ошибок.
+
+## Build Update (2026-03-25, ChatContextActionsModal — fix missing icons)
+
+- Причина: `getModalIcon(iconName)` возвращал `FallbackIcon` (точка), т.к. `ModalIconName` не включал SF-symbol-like строки (`trash`, `bookmark`, `pin`, `text.bubble`, etc.).
+- Исправление:
+  - расширен `ModalIconName` и `modalIcons` в `satib/components/Modal/assets/index.ts`;
+  - добавлены SVG-иконки в `satib/components/Modal/assets/icons/*`:
+    - `TextBubbleIcon`, `UserBlockIcon`, `EllipsisMessageIcon`, `BookmarkIcon`, `PinIcon`, `TrashIcon`.
+- Верификация:
+  - `ReadLints` по новым файлам → без новых ошибок.
+  - `pnpm test -- --runTestsByPath components/Modal/ChatContextActionsModal/ChatContextActionsModal.fixture.test.tsx` ✅.
+
+## Build Update (2026-03-25, ListingActionsModal — replace fallback dots with real icons)
+
+- Причина: `ModalIconName` (`edit/autorenew/promotion/deactivate/flag/chat/warning`) был замаплен на `FallbackIcon`, из-за чего в `ListingActionsModal` слева показывались точки.
+- Исправление:
+  - `satib/components/Modal/assets/index.ts` теперь содержит SVG-иконки для `edit/autorenew/promotion/deactivate/flag/chat/warning` (встроенные XML + `SvgXml`), и `modalIcons` маппит их на реальные иконки.
+  - Сохранили совместимость с chat-context набором (`trash/bookmark/pin/...`) и fallback.
+- Верификация:
+  - `ReadLints` по `assets/index.ts` ✅
+  - `pnpm test -- --runTestsByPath components/Modal/ListingActionsModal/ListingActionsModal.fixture.test.tsx` ✅
+
+## Build Update (2026-03-25, ReviewActionsModal — add report icon mapping)
+
+- Исправление: добавлен маппинг `exclamationmark.shield` → `WarningIcon` в `satib/components/Modal/assets/index.ts` (иначе показывался fallback).
+- Верификация:
+  - `pnpm test -- --runTestsByPath components/Modal/ReviewActionsModal/ReviewActionsModal.fixture.test.tsx` ✅
+
+## Build Update (2026-03-25, Crystal Phase E — residual cleanup pass #1)
+
+- Удалены оставшиеся `hex/rgba` в:
+  - `satib/components/Organisms/SettingsActionBlock/SettingsActionBlock.tsx`
+  - `satib/components/Molecules/SettingsActionRow/SettingsActionRow.tsx`
+  - `satib/components/Molecules/BriefHintToast/briefHintToast.ts`
+- Проверка `ReadLints` по трём файлам: ✅ без новых ошибок.
+- Контрольный `rg '#[0-9A-Fa-f]{3,8}|rgba\(' satib --glob '*.ts' --glob '*.tsx'`:
+  - `*.ts` остаток: только `theme/restyleTheme.ts` (токены/шаблонные значения темы).
+  - `*.tsx` остаток: остаются legacy-хвосты в home/payments/favorites/reviews/settings/filter blocks и ряде connected/screen слоёв.
+
+## Build Update (2026-03-24, Crystal Phase E — wave E9: tests/fixtures cleanup)
+
+- Убраны `hex`/`rgba` в test/fixture слое:
+  - `AvatarUpload.view.test.tsx`
+  - `SettingsActionRow.test.tsx`
+  - `SettingsActionBlock.test.tsx`
+  - `SettingsActionRow.fixture.tsx`
+  - `ImageCornerBadge.fixture.tsx`
+  - `ActivePromotionsModal.fixture.tsx`
+  - `ScrollPaginatedFlatList.fixture.tsx`
+  - `SettingsActionBlock.fixture.tsx`
+  - `RoundedThumbnail.fixture.tsx`
+  - `Favorites.integration.fixture.tsx`
+  - `IllustratedEmptyState.fixture.tsx`
+- Глобальная верификация:
+  - `rg '#[0-9A-Fa-f]{3,8}|rgba\(' satib --glob '*.test.tsx'` → 0
+  - `rg '#[0-9A-Fa-f]{3,8}|rgba\(' satib --glob '*.fixture.tsx'` → 0
+  - `rg '#[0-9A-Fa-f]{3,8}|rgba\(' satib --glob '*.integration.fixture.tsx'` → 0
+- Тесты: таргетные suites по изменённым фикстурам/интеграциям — зелёные.
+
+## Build Update (2026-03-24, Crystal Phase E — wave E7 complete: Marketing assets)
+
+- Закрыт хвост E7 в `Marketing*.assets.ts`: заменены hex/rgba на `rgb/hsla` в SVG/palette (`MarketingValuesBlock.assets.ts`, `MarketingContactsBlock.assets.ts`, `MarketingDownloadBlock.assets.ts`, `MarketingMapBlock.assets.ts`).
+- Контрольные зоны `Marketing`, `HomeOfferCard`, `HomeSubcategoryCard`, `LegalFooter`: `rg '#[0-9A-Fa-f]{3,8}|rgba\('` → 0.
+- Тесты после обновления ассетов: `MarketingMapBlock`, `MarketingValuesBlock`, `MarketingContactsBlock`, `MarketingDownloadBlock` — зелёные.
+
+## Build Update (2026-03-24, Crystal Phase E — wave E7 partial: Marketing TSX)
+
+- Расширена тема `restyleTheme.ts` ключами `marketing*` (about/map/download/requisites/values).
+- Миграция на `useTheme<AppRestyleTheme>()` выполнена в:
+  - `MarketingAboutBlock.tsx`
+  - `MarketingContactsBlock.tsx`
+  - `MarketingDownloadBlock.tsx`
+  - `MarketingMapBlock.tsx`
+  - `MarketingMapCaption.tsx`
+  - `MarketingRequisitesBlock.tsx`
+  - `MarketingValuesBlock.tsx`
+- `rg '#[0-9A-Fa-f]{3,8}|rgba\(' satib/components/Organisms/Marketing` показывает остаток только в `*.assets.ts` (brand SVG/palette), TSX-слой очищен.
+- Тесты: `MarketingAboutBlock`, `MarketingDownloadBlock`, `MarketingMapBlock`, `MarketingValuesBlock`, `MarketingRequisitesBlock`, `MarketingContactsBlock` — зелёные.
+
+## Build Update (2026-03-24, Crystal Phase E — wave E6: CategoryFiltersMapPicker styles)
+
+- `CategoryFiltersMapPicker/*`: убраны hex/rgba из style-файлов (`TopBar`, `MapCanvas`, `ExploreSheet`, `LocationModal`, `PickPointMarker`, screen styles).
+- Добавлены токены `mapPicker*` в `satib/theme/restyleTheme.ts`; компоненты переведены на `useTheme<AppRestyleTheme>()` + `useMemo(StyleSheet.create)` для цветовых слоёв.
+- `CategoryFiltersMapPickerExploreSheet`: `placeholderTextColor` теперь из темы.
+- Верификация: `rg '#[0-9A-Fa-f]{3,8}|rgba\(' satib/screens/CategoryFiltersMapPicker` → 0 совпадений.
+- Тесты: `CategoryFiltersMapPicker.fixture.test.tsx` + `CategoryFilters.fixture.test.tsx` зелёные.
+
+## Build Update (2026-03-24, Crystal Phase E — wave E5: Requisites + AvatarUpload + settings form molecules)
+
+- Тема: `settingsPhoneAccentBar`, `avatarUploadOverlayCircle` / `Stroke` / `Icon`, `avatarUploadPicker*`, `avatarUploadImageLoadingScrim`.
+- Экран `RequisitesSettings`: фон `settingsScreenCanvas`, поля через общие молекулы с токенами; connected без `useColorScheme`.
+- `AvatarUpload`: динамический SVG overlay из темы, модалка выбора источника на токенах; удалён `AvatarUpload.colors.ts`; публичный API — `buildAvatarUploadOverlaySvg`.
+- `SettingsFormTextField` / `SettingsFormSelectRow`: убраны hex-дефолты, `useTheme` + optional overrides.
+- Jest: `RequisitesSettings.connected`, `AvatarUpload.view`, `SettingsFormTextField`, `SettingsFormSelectRow`, `ProfileSummary` — зелёные с `AppRestyleProvider`.
+
+## Build Update (2026-03-25, Crystal Phase E — partial wave E1–E3 + E8 shim)
+
+- Расширен `satib/theme/restyleTheme.ts` семантикой модалок/кошелька/чатов/legal footer/таб CTA glyph; `constants/Colors.ts` переведён на значения из `appRestyleThemeLight/Dark` (без hex в файле).
+- Миграции с hex на `useTheme` + фабрики стилей: wallet cluster, `MyWallet.screen`, `ChatListItem`, `ChatDialog`/`Chats`/`ChatSupportCard`, `LegalFooter`, `ComponentPressableSocialIcon`, `AppBottomTabs.styles` (shadow `black` / outer CTA `white`), ряд модалок/полей из сессии; `useAdvertisementActions.test` — моки на 7 вызовов `useModalVisible`.
+- Документация: `memory-bank/systemPatterns.md` (Phase E), RFC §Phase E, этот файл; **чеклист верификации:** `rg '@shopify/polaris-tokens'` в `satib` → только `theme/restyleTheme.ts`; `rg '#[0-9A-Fa-f]{3,8}\\b' satib --glob '*.{ts,tsx}'` — ещё не ноль (остаток E4–E9).
+- `pnpm test`: часть сьютов падает по причинам вне этой волны (напр. `Reviews.connected` / `useRoute`, `HomeAccordionBlock` / `priceText`, Worklets в `Advertisement.screen.test`, дубли ключей в `HomeSubcategoriesHorizontalGridCarousel.test`); целевые чат/legal/footer/wallet/useAdvertisementActions — зелёные.
+
+## Debrief snapshot (2026-03-24)
+
+- **Сводка:** закрыты backlog-пункт и долги по тестам: `remTokenToPx`, `probeImageUrl` (+ исходник в VCS), `savedSearchQueries` (+ helper в VCS), RNTL `AppImage`. Crystal **RFC phases B–D** и foundation — **[x]** в `tasks.md` (см. более ранние Build Update).
+- **Состояние спринта:** открытых блокирующих микротасков в шапке Active Tasks нет; приоритизация — **Backlog** в `tasks.md` или новый intake **`/van`**.
+- **Документы:** обновлены `activeContext.md`, `decisionLog.md`, этот файл; отдельный reflection-файл под волну тестов не создавался (инкремент без смены продуктового scope). Коммит только MB: сообщение `docs(mb): debrief — sync activeContext, decisionLog, progress, tasks` (перед `git commit` при «грязном» индексе: `git restore --staged .`, затем точечный `git add`).
+
+## Build Update (2026-03-24, savedSearchQueries unit tests)
+
+- Добавлен **`satib/utils/savedSearchQueries.test.ts`**: `getSavedSearchQueryKey` — trim строк, `JSON.stringify` для object, различие ключей при разном порядке полей в литерале.
+- `pnpm test -- utils/savedSearchQueries.test.ts` ✅.
+
+## Build Update (2026-03-24, probeImageUrl unit tests)
+
+- Добавлен **`satib/components/Organisms/ListingDetailsContent/utils/probeImageUrl.test.ts`**: мок `global.fetch`, сценарии HEAD-only success, HEAD без `content-type`, fallback GET при non-image / !ok, оба провала → приоритет ошибки HEAD, сеть на HEAD + успех GET, оба throw → сообщение HEAD.
+- `pnpm test -- components/Organisms/ListingDetailsContent/utils/probeImageUrl.test.ts` ✅.
+- В VCS добавлены ранее локальные **`probeImageUrl.ts`** + export в `utils/index.ts` (коммит **`139f4d4`**), чтобы CI видел импорты тестов.
+
+## Build Update (2026-03-24, remTokenToPx unit tests)
+
+- Вынесена pure-функция **`remTokenToPx`** в `satib/theme/remTokenToPx.ts`; `restyleTheme.ts` импортирует её.
+- Добавлен **`satib/theme/remTokenToPx.test.ts`**: happy-path `*rem`, пустая строка / whitespace / нечисло / `rem` / строка `"NaN"`, `parseFloat` для `1.2.3rem`, документированное поведение для строк без суффикса `rem` и для `10px`.
+- `pnpm test -- theme/remTokenToPx.test.ts` и смоук с `theme/AppRestyleProvider.test.tsx` ✅.
+- Backlog в `tasks.md`: пункт про `remTokenToPx` → **[x]**.
+
+## Build Update (2026-03-26, AppImage RNTL)
+
+- Добавлен `satib/components/Molecules/AppImage/AppImage.test.tsx`: мок `expo-image` (URI с `__error__` → `onError`), кейсы success / error / `fallbackSource` / `showStatusLabel` на ошибке, smoke `AppImageBackground` + children.
+- `pnpm test -- components/Molecules/AppImage/AppImage.test.tsx` ✅.
+
+## Build Update (2026-03-26, Crystal RFC B–D — closure / RF-C1 + RF-C2)
+
+- **RF-C1:** контрольный `rg '@shopify/polaris-tokens'` по `satib` → единственное вхождение в `theme/restyleTheme.ts`.
+- **RF-C2:** дубликатов `createBox`/`createText` в коде нет — извлечение примитива не выполнялось; правило триггера добавлено в `memory-bank/systemPatterns.md`.
+- Родительская задача **Crystal — RFC phases B–D** в `tasks.md` отмечена **[x]**.
+- Смоук: `AppRestyleProvider.test.tsx`, `renderWithRestyle.test.tsx`, `cosmos-scenarios-home-marketing-wrappers.fixture.test.tsx` ✅.
+
+## Build Update (2026-03-26, Crystal RF-D1 + RF-D2 — playbook + RNTL helper)
+
+- **RF-D1:** в `carelink-playbook.mdc` добавлены ссылка в master checklist (п.5) и **§5.1 Crystal** (Restyle, `AppRestyleTheme`, запрет сырых Polaris вне `restyleTheme.ts`, согласование с `StyleSheet`, ADR-20260326).
+- **RF-D2:** `satib/test-utils/renderWithRestyle.tsx` (wrapper `AppRestyleProvider` + `forcedScheme`), smoke `renderWithRestyle.test.tsx`; строка в `memory-bank/systemPatterns.md` про изолированный RNTL.
+- Рефактор тестов: `HomeOfferCard.test`, `HomeAccordionCard.test`, `Details.screen.test`, `CategoryFiltersMapPicker.fixture.test` — `renderWithRestyle` вместо дублирующих обёрток. Тесты таргетно ✅.
+
+## Reflect / Debrief (2026-03-26, CategoryFiltersMapPicker — UX follow-up)
+
+- Завершена рефлексия по доработке экрана выбора точки на карте: **символ валюты** (`mapPickerPriceDisplay`), **JS-кластеризация** и `MapClusterBubbleMarker`, маркер **«Я»**, эксперимент с полигоном границ (закраска) и **удаление** полигона по продуктовому решению.
+- Зафиксировано ограничение **`ClusteredYamap`** (подмена `children` только маркерами кластера) — для кастомной композиции с оверлеями используется **`YaMap`** на этой ветке.
+- Артефакты: `reflection-category-filters-map-picker-ux-followup-2026-03-26.md`, ADR `adr-20260326-category-filters-map-picker-markers-currency-yamap-clustering.md`, R&D `rnd-category-filters-map-picker-map-overlays-vs-clustered-yamap.md`, proposal `cursor-update-proposal-category-filters-map-picker-ux-2026-03-26.md`.
+- В `tasks.md` → **Backlog** добавлены: опциональный возврат `ClusteredYamap` при нагрузке, GeoJSON границ, явная копирайт-семантика «в кадре» vs «в городе».
+
+## Build Update (2026-03-26, Crystal RF-C3c — listing Details)
+
+- Расширен `satib/theme/restyleTheme.ts` семантикой **`listingDetails*`** (канвас экрана, поверхности, текст, CTA, hero/pager, чипы, продавец, звёзды).
+- `Details.screen`: фон экрана и шапки из темы; `ListingDetailsContent` + секции `ListingDetailsContent/components/*` на `useTheme` + `useMemo(StyleSheet.create)`; общие отступы/ссылки — **`useListingDetailsSharedStyles`** (вместо удалённого `ListingDetailsShared.styles.ts`).
+- SVG-иконки мета-строк продавца: подстановка цвета обводки из темы (`#45484B` → `listingDetailsDecorativeIconStroke`).
+- Тесты: `screens/Details/Details.screen.test.tsx` ✅ (`AppRestyleProvider`, моки `AppHeader`/`LegalFooter`); `rg '@shopify/polaris-tokens'` в `screens/Details` и `ListingDetailsContent` = 0.
+
+## Build Update (2026-03-26, Crystal RF-C3b — home feed molecules)
+
+- Расширен `satib/theme/restyleTheme.ts` семантикой featured/grid/accordion для `HomeOfferCard` и `HomeAccordionCard`; миграция с HEX/`ThemedView` на `useTheme<AppRestyleTheme>()` / токены.
+- `HomeOfferCardGrid`: корректный приоритет изображения `image ?? fallbackImage`.
+- Тесты: `HomeOfferCard.test.tsx`, `HomeAccordionCard.test.tsx`, `cosmos-scenarios-home-marketing-wrappers.fixture.test.tsx` ✅; `ReadLints` по затронутым путям ✅; `rg '@shopify/polaris-tokens'` в `HomeOfferCard`/`HomeAccordionCard` = 0.
+
+## Build Update (2026-03-26, Crystal RF-C3a — оболочка)
+
+- Расширен `satib/theme/restyleTheme.ts` (scheme `light|dark` + семантика шапки/таббара); `useAppHeaderTheme` на `useTheme<AppRestyleTheme>`; `AppHeader` без локальных HEX для shell/tiles.
+- `AppBottomTabs`: палитра из Restyle, бейдж/CTA inner из токенов; `withAppProviders` в cosmos fixture test обёрнут в `AppRestyleProvider`.
+- Тесты: `theme/AppRestyleProvider.test.tsx`, `cosmos/cosmos-scenarios-home-marketing-wrappers.fixture.test.tsx` ✅.
+- Infra follow-up: **`dc99cdc`** (остаток deps + lock после RF-B1).
+
+## Build Update (2026-03-26, Crystal RF-B1 — deps в VCS)
+
+- Закоммичены только **`@shopify/restyle`** + **`@shopify/polaris-tokens`** и согласованный **`pnpm-lock.yaml`**: коммит **`280d322`**.
+- Локально восстановлен полный `package.json` (map-picker и др.); дифф **`package.json` / lock** снова незакоммичен — пункт в **`tasks.md` → Backlog** (infra, high).
+- Проверка: `pnpm test -- --runTestsByPath theme/AppRestyleProvider.test.tsx` ✅ на lock после RF-B1.
+
+## Microtasks (2026-03-26, Crystal / Restyle + Polaris)
+
+- Нормализована активная задача **Crystal RFC B–D** в `tasks.md`: **RF-B1**, **RF-C1**, **RF-C2**, **RF-C3a–c**, **RF-D1**, **RF-D2** с тегами scope и зависимостями; **Backlog** +3 пункта (`remTokenToPx`, wave 4+, codegen optional). RFC revision обновлён.
+
+## Archive (2026-03-26, wallet-context-promotions-autorenew)
+
+- Создана папка архива со snapshot-копиями и README: `memory-bank/archive/2026-03-26T1545-wallet-context-promotions-autorenew/`.
+- В `memory-bank/tasks.md` у checkpoint reflect добавлена ссылка на archive.
+
+## Build Update (2026-03-26, React Native Crystal — Restyle + Polaris)
+
+- Исправлен импорт **`createTheme`**: named export `import { createTheme } from '@shopify/restyle'` (default в Jest давал `(0, _restyle.default) is not a function`).
+- Проверка: `pnpm --dir satib test -- --runTestsByPath theme/AppRestyleProvider.test.tsx` ✅.
+- Документация: добавлен `memory-bank/systemPatterns.md` (раздел Theme Crystal + ссылка на ADR-20260326); в `tasks.md` закрыты M1–M8 по Crystal.
+- Коммит: `0af1d67` (в коммит не включены `satib/package.json` / `pnpm-lock.yaml` — в рабочем дереве смешаны другие зависимости; зафиксируйте `@shopify/restyle` + `@shopify/polaris-tokens` и lock отдельно при готовности).
+
+## Sync RFC (2026-03-24, Crystal / Restyle + Polaris)
+
+- Выровнено с ADR-20260326: **`memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md`** (revision history), индекс **`memory-bank/rfc.md`** → `restyle-polaris-theme`.
+- **`memory-bank/tasks.md`**: активная задача **Crystal — RFC phases B–D** с микротасками `RF-B1`…`RF-D2`; foundation M1–M8 без изменений (`[x]`).
+- **Backlog**: убраны дубли по Crystal; добавлен опциональный Maestro (RFC Open Questions).
+- Следующий шаг по процессу: при необходимости **`/microtasks`** для разбиения `RF-C3`; реализация — **`/build`**.
+
+## Reflect / Debrief (2026-03-26, CategoryFiltersMapPicker dual maps)
+
+- Зафиксирована рефлексия по интеграции карт на экране выбора точки:
+  - **Яндекс** (`react-native-yamap` + `EXPO_PUBLIC_YANDEX_MAPKIT_API_KEY` + `YaMap.init`) как основной режим.
+  - **Google** (`react-native-maps`, `PROVIDER_GOOGLE`) как fallback, если ключа Яндекса нет.
+  - **Expo:** `satib/app.config.ts`, плагин `satib/plugins/withYandexMaps.js` для iOS `AppDelegate` (YMKMapKit).
+- Артефакты: `reflection-category-filters-map-picker-yandex-google-2026-03-26.md`, ADR `adr-20260326-category-filters-map-picker-yandex-google-fallback.md`, R&D `rnd-category-filters-map-picker-map-providers.md`, cursor proposal `cursor-update-proposal-category-filters-map-picker-dual-maps-2026-03-26.md`.
+- В `tasks.md` → Backlog добавлены пункты: Google API keys / документация, опционально `mapEngine` в payload, Maestro smoke для обеих веток.
+
+## Reflect / Debrief (2026-03-26, wallet-context-promotions-autorenew)
+
+- Выполнен `/reflect` по связке: `WalletContext`, экран `MyWallet`, профиль, `PaymentMethodModal`, экран «Мои объявления» (выбор продвижения, оплата, автопродление с модалками успеха/ошибки и переключатель вкл/выкл).
+- Созданы артефакты:
+  - `memory-bank/reflection/reflection-wallet-context-promotions-autorenew-2026-03-26.md`
+  - `memory-bank/decisions/adr-20260326-wallet-context-promotions-flow.md`
+  - `memory-bank/creative/rnd-wallet-context-financial-state-mobile.md`
+  - `memory-bank/reflection/cursor-update-proposal-wallet-context-promotions-2026-03-26.md`
+- В `memory-bank/tasks.md` добавлена отметка о завершённой рефлексии и в **Backlog** вынесены follow-up: per-listing autorenew + API, синхронизация UI модалок, guard баланса в `PaymentMethodModal`, RNTL на `useAdvertisementActions`.
+- В `memory-bank/decisionLog.md` добавлена ссылка на ADR-20260326.
+
+## Build Update (2026-03-24, category-filters composition/perf verification re-run #5)
+
+- Повторный verification pass по `CategoryFilters` выполнен:
+  - `pnpm --dir satib test -- --runTestsByPath screens/CategoryFilters/CategoryFilters.fixture.test.tsx screens/CategoryFilters/CategoryFilters.sections.test.ts screens/CategoryFilters/components/Organisms/PriceFilterBlock/priceSliderMath.test.ts screens/CategoryFilters/utils/categoryFiltersVm.test.ts screens/CategoryFilters/utils/categoryFiltersSourceResolver.test.ts screens/CategoryFilters/utils/categoryFiltersWrapperSelectors.test.ts` ✅
+  - Результат: `6/6` suites, `14/14` tests green.
+  - `ReadLints` по `satib/screens/CategoryFilters` ✅.
+- Новых изменений по коду/архитектуре и backlog-items не выявлено.
+
+## Build Update (2026-03-24, category-filters composition/perf verification re-run #4)
+
+- Контрольный `/build` прогон по `CategoryFilters`:
+  - `pnpm --dir satib test -- --runTestsByPath screens/CategoryFilters/CategoryFilters.fixture.test.tsx screens/CategoryFilters/CategoryFilters.sections.test.ts screens/CategoryFilters/components/Organisms/PriceFilterBlock/priceSliderMath.test.ts screens/CategoryFilters/utils/categoryFiltersVm.test.ts screens/CategoryFilters/utils/categoryFiltersSourceResolver.test.ts screens/CategoryFilters/utils/categoryFiltersWrapperSelectors.test.ts` ✅
+  - Результат: `6/6` suites, `14/14` tests green.
+  - `ReadLints` по `satib/screens/CategoryFilters` ✅.
+- Дополнительных изменений по коду и backlog не требуется.
+
+## Build Update (2026-03-24, category-filters composition/perf verification re-run #3)
+
+- Повторный контрольный `/build` прогон для `CategoryFilters`:
+  - `pnpm --dir satib test -- --runTestsByPath screens/CategoryFilters/CategoryFilters.fixture.test.tsx screens/CategoryFilters/CategoryFilters.sections.test.ts screens/CategoryFilters/components/Organisms/PriceFilterBlock/priceSliderMath.test.ts screens/CategoryFilters/utils/categoryFiltersVm.test.ts screens/CategoryFilters/utils/categoryFiltersSourceResolver.test.ts screens/CategoryFilters/utils/categoryFiltersWrapperSelectors.test.ts` ✅
+  - Результат: `6/6` suites, `14/14` tests green.
+  - `ReadLints` по `satib/screens/CategoryFilters` ✅.
+- Дополнительных изменений в коде и backlog не требуется.
+
+## Build Update (2026-03-24, category-filters composition/perf verification re-run #2)
+
+- Выполнен еще один повторный verification pass для `CategoryFilters` composition/perf блока:
+  - `pnpm --dir satib test -- --runTestsByPath screens/CategoryFilters/CategoryFilters.fixture.test.tsx screens/CategoryFilters/CategoryFilters.sections.test.ts screens/CategoryFilters/components/Organisms/PriceFilterBlock/priceSliderMath.test.ts screens/CategoryFilters/utils/categoryFiltersVm.test.ts screens/CategoryFilters/utils/categoryFiltersSourceResolver.test.ts screens/CategoryFilters/utils/categoryFiltersWrapperSelectors.test.ts` ✅
+  - Результат: `6/6` suites, `14/14` tests green.
+  - `ReadLints` по `satib/screens/CategoryFilters` ✅.
+- Итог: кодовых изменений и новых backlog-пунктов не требуется.
+
+## Build Update (2026-03-24, category-filters composition/perf verification re-run)
+
+- Выполнен повторный verification pass после закрытия follow-up `M1-M7`:
+  - `pnpm --dir satib test -- --runTestsByPath screens/CategoryFilters/CategoryFilters.fixture.test.tsx screens/CategoryFilters/CategoryFilters.sections.test.ts screens/CategoryFilters/components/Organisms/PriceFilterBlock/priceSliderMath.test.ts screens/CategoryFilters/utils/categoryFiltersVm.test.ts screens/CategoryFilters/utils/categoryFiltersSourceResolver.test.ts screens/CategoryFilters/utils/categoryFiltersWrapperSelectors.test.ts` ✅
+  - Результат: `6/6` suites, `14/14` tests green.
+  - `ReadLints` по `satib/screens/CategoryFilters` ✅ (без новых lint/type регрессий).
+- Итог: изменений в коде и новых backlog items в этом повторном прогоне не требуется.
+
+## Build Update (2026-03-24, category-filters composition/perf follow-up M1-M7)
+
+- Выполнен composition/perf follow-up для `CategoryFilters` без изменения бизнес-логики:
+  - вынесен typed sections config в `CategoryFilters.sections.ts`;
+  - вынесен item renderer registry в `CategoryFilters.itemRenderers.tsx` (экран больше не содержит длинный `switch/if` по item id);
+  - header композиция вынесена в отдельную молекулу `CategoryFiltersHeader`;
+  - runtime guard для slider-math вынесен в helper `priceSliderMath.ts` и покрыт unit tests.
+- Обновлены/добавлены тесты:
+  - `screens/CategoryFilters/CategoryFilters.sections.test.ts`
+  - `screens/CategoryFilters/components/Organisms/PriceFilterBlock/priceSliderMath.test.ts`
+  - регрессия по существующим `CategoryFilters` и `utils` тестам.
+- Validation:
+  - `pnpm --dir satib test -- --runTestsByPath screens/CategoryFilters/CategoryFilters.fixture.test.tsx screens/CategoryFilters/CategoryFilters.sections.test.ts screens/CategoryFilters/components/Organisms/PriceFilterBlock/priceSliderMath.test.ts screens/CategoryFilters/utils/categoryFiltersVm.test.ts screens/CategoryFilters/utils/categoryFiltersSourceResolver.test.ts screens/CategoryFilters/utils/categoryFiltersWrapperSelectors.test.ts` ✅ (6/6 suites, 14 tests)
+  - `ReadLints` по `satib/screens/CategoryFilters` ✅
+- Итог:
+  - follow-up microtasks `M1-M7` закрыты;
+  - новых backlog items в этом проходе не выявлено.
+
+## Build Update (2026-03-24, category-filters follow-up verification re-run)
+
+- Выполнен повторный `/build` verification pass для `CategoryFilters` follow-up (idempotent check после завершения M1-M7).
+- Проверки:
+  - `pnpm --dir satib test -- --runTestsByPath screens/CategoryFilters/utils/categoryFiltersVm.test.ts screens/CategoryFilters/utils/categoryFiltersSourceResolver.test.ts screens/CategoryFilters/utils/categoryFiltersWrapperSelectors.test.ts screens/CategoryFilters/hooks/useCategoryFiltersState.test.ts screens/CategoryFilters/utils/categoryFiltersViewUtils.test.ts screens/CategoryFilters/CategoryFilters.fixture.test.tsx screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.fixture.test.tsx` ✅
+  - Результат: `7/7` suites, `19/19` tests green.
+  - `ReadLints` по `satib/screens/CategoryFilters` ✅ (без новых lint/type ошибок).
+- Итог:
+  - дополнительных code изменений и новых backlog пунктов не требуется;
+  - задача по follow-up microtasks остается в состоянии completed.
+
+## Build Update (2026-03-24, category-filters follow-up isolation microtasks M1-M7)
+
+- Завершены follow-up microtasks `M1-M7` для post-refactor isolation `CategoryFilters`:
+  - вынесен VM builder в `buildCategoryFiltersVm(i18n)` и подключен в `CategoryFilters.connected`;
+  - вынесена map-source orchestration в `resolveMapSourceSelection`;
+  - вынесены option constants в `CategoryFilters.constants.ts` (`CATEGORY/LOCATION/PROCESSOR/DIAGONAL`);
+  - добавлены wrapper-level selectors `getSelectedIdsByLabel` и `getLocationSourceItems`;
+  - `CategoryFilters.wrapper` упрощен: меньше inline-ветвлений и inline-коллекций.
+- Добавлены unit tests:
+  - `screens/CategoryFilters/utils/categoryFiltersVm.test.ts`
+  - `screens/CategoryFilters/utils/categoryFiltersSourceResolver.test.ts`
+  - `screens/CategoryFilters/utils/categoryFiltersWrapperSelectors.test.ts`
+- Regression validation:
+  - `pnpm --dir satib test -- --runTestsByPath screens/CategoryFilters/utils/categoryFiltersVm.test.ts screens/CategoryFilters/utils/categoryFiltersSourceResolver.test.ts screens/CategoryFilters/utils/categoryFiltersWrapperSelectors.test.ts screens/CategoryFilters/hooks/useCategoryFiltersState.test.ts screens/CategoryFilters/utils/categoryFiltersViewUtils.test.ts screens/CategoryFilters/CategoryFilters.fixture.test.tsx screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.fixture.test.tsx` ✅ (7/7 suites, 19 tests)
+  - `ReadLints` по измененным `screens/CategoryFilters/*` путям ✅ (после фикса readonly-типов в constants)
+
+## Build Update (2026-03-24, category-filters map picker yandex/webview)
+
+- Выполнен `/build` для backlog-пункта map picker в `CategoryFilters`.
+- Что реализовано:
+  - добавлен отдельный modal-stack экран `CategoryFiltersMapPicker` с контрактом `source: yandex|webview`;
+  - реализован возврат `lat/lng/address` в `CategoryFilters` через route params;
+  - в `CategoryFilters` добавлена интеграция открытия map picker из source-modal и включение `mapPoint` в apply payload;
+  - расширены shared filter-типы (`SearchFilterPayload`, `CategoryFiltersInitialValues`) для `mapPoint` и prefill полей координат/адреса.
+- Validation:
+  - `ReadLints` по измененным файлам: ✅ без новых ошибок;
+  - `pnpm --dir satib test --runTestsByPath screens/Favorites/Favorites.integration.test.tsx`: ✅;
+  - `pnpm --dir satib type-check`: ⚠️ содержит pre-existing ошибки вне scope изменений.
+
+## Build Update (2026-03-24, category-filters search analytics contract)
+
+- Выполнен backlog-пункт по observability для `CategoryFilters`.
+- Что реализовано:
+  - добавлен runtime-safe analytics adapter `satib/utils/categoryFiltersAnalytics.ts` (no-op contract);
+  - подключены события:
+    - `category_filters_open` при открытии экрана;
+    - `category_filters_apply` при apply;
+    - `category_filters_map_source_selected` при выборе source (`list|geolocation|yandex|webview`).
+- Validation:
+  - `ReadLints` по измененным путям: ✅;
+  - `pnpm --dir satib test --runTestsByPath screens/Favorites/Favorites.integration.test.tsx core/react/contexts/SearchContext.test.tsx`: ✅.
+
+## Build Update (2026-03-24, category-filters map flow hardening + tests)
+
+- Выполнен доп. hardening после map picker интеграции:
+  - удален лишний `goBack()` в `CategoryFiltersMapPicker` после `navigate(...)`, чтобы избежать потенциального двойного перехода в стеке;
+  - добавлены unit-тесты `satib/utils/searchFilters.test.ts` для `mapPoint` normalize/prefill.
+- Validation:
+  - `ReadLints` по измененным файлам: ✅;
+  - `pnpm --dir satib test --runTestsByPath utils/searchFilters.test.ts`: ✅ (3/3).
+
+## Build Update (2026-03-24, searchable-list-modal M7 callback hardening)
+
+- Закрыт backlog-пункт M7 для `SearchableListModal` (callback contract hardening).
+- Что реализовано:
+  - в `SearchableListModal.connected` добавлены runtime refs для `selectedIds` и `query`, чтобы `onSubmitSelection` использовал **последнее пользовательское состояние** даже в controlled-режиме до parent re-render;
+  - single-select submit теперь также использует актуальный query из ref;
+  - добавлены edge-case integration tests на payload parity для controlled `selectedIds` и controlled `searchValue`.
+- Validation:
+  - `ReadLints` по измененным файлам: ✅;
+  - `pnpm --dir satib test --runTestsByPath components/Modal/SearchableListModal/SearchableListModal.integration.test.tsx components/Modal/SearchableListModal/SearchableListModal.fixture.test.tsx components/Modal/SearchableListModal/SearchableListModal.screen.test.tsx`: ✅ (13/13).
+
+## Build Update (2026-03-24, category-filters API persistence with fallback)
+
+- Закрыт backlog-пункт по API persistence для `CategoryFilters`.
+- Что реализовано:
+  - добавлен API adapter `satib/utils/categoryFiltersApi.ts` с контрактом:
+    - env base URL: `EXPO_PUBLIC_SATIB_FILTERS_API_URL`;
+    - endpoint: `/api/v1/search/filters/latest`;
+    - `loadLatest()` (`GET`) и `saveLatest(query)` (`POST`) через authenticated fetch;
+  - интеграция в `CategoryFilters.connected.tsx`:
+    - при открытии экрана пробуем загрузить последний remote query и использовать его для prefill;
+    - при apply сохраняем normalized query в backend (non-blocking), сохраняя локальный flow как source of truth при ошибках.
+  - graceful fallback:
+    - если URL не задан / сеть недоступна / ответ некорректен — экран работает как прежде через local `useSearch` без runtime-ошибок.
+- Validation:
+  - `ReadLints` по измененным файлам: ✅;
+  - `pnpm --dir satib test --runTestsByPath utils/categoryFiltersApi.test.ts utils/searchFilters.test.ts`: ✅ (6/6).
+
+## Build Update (2026-03-24, category-filters API persistence stabilization)
+
+- Выполнен post-implementation stabilization для `categoryFiltersApi`:
+  - lazy-resolve `tokenManager` внутри `resolveAuthFetch`, чтобы unit tests с injected fetch не тянули `SecureStore` runtime.
+- Validation:
+  - `ReadLints` по `satib/utils/categoryFiltersApi.ts`: ✅;
+  - `pnpm --dir satib test --runTestsByPath utils/categoryFiltersApi.test.ts`: ✅ (3/3).
+
+## Build Update (2026-03-24, final regression + RFC sync)
+
+- Выполнен финальный regression pass по всем затронутым зонам:
+  - SearchProvider / Favorites integration;
+  - CategoryFilters helpers + API persistence adapter;
+  - SearchableListModal callback contract hardening.
+- Validation:
+  - `pnpm --dir satib test --runTestsByPath utils/searchFilters.test.ts utils/categoryFiltersApi.test.ts core/react/contexts/SearchContext.test.tsx screens/Favorites/Favorites.integration.test.tsx components/Modal/SearchableListModal/SearchableListModal.integration.test.tsx components/Modal/SearchableListModal/SearchableListModal.fixture.test.tsx components/Modal/SearchableListModal/SearchableListModal.screen.test.tsx` ✅ (21/21).
+- Документация:
+  - RFC `rfc-category-filters-search-provider-2026-03-24.md` синхронизирован с фактической реализацией follow-up (map picker, analytics, API persistence, callback hardening).
+
+## Build Update (2026-03-24, cosmos fixtures for category filters)
+
+- Добавлена Cosmos интеграция для новых экранов фильтров:
+  - `screens/CategoryFilters/CategoryFilters.fixture.tsx` (`Default`, `WithPickedMap`);
+  - `screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.fixture.tsx` (`Yandex`, `WebView`).
+- Добавлены fixture smoke-тесты:
+  - `screens/CategoryFilters/CategoryFilters.fixture.test.tsx`;
+  - `screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.fixture.test.tsx`.
+- Validation:
+  - `pnpm --dir satib test --runTestsByPath screens/CategoryFilters/CategoryFilters.fixture.test.tsx screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.fixture.test.tsx` ✅ (6/6).
+
+## Build Update (2026-03-24, category-filters useReducer state hook)
+
+- Проведен архитектурный рефактор `CategoryFilters`:
+  - screen-level `useState` заменен на custom hook `useCategoryFiltersState` на базе `useReducer`;
+  - state transitions вынесены в reducer (`patch/reset/applyPickedMap`) для изолированного тестирования и безопасного расширения параметров фильтра.
+- Добавлены unit tests для reducer:
+  - `screens/CategoryFilters/hooks/useCategoryFiltersState.test.ts` (patch/reset/applyPickedMap).
+- Validation:
+  - `pnpm --dir satib test --runTestsByPath screens/CategoryFilters/hooks/useCategoryFiltersState.test.ts screens/CategoryFilters/CategoryFilters.fixture.test.tsx screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.fixture.test.tsx` ✅ (9/9);
+  - `ReadLints` по измененным файлам ✅.
+
+## Build Update (2026-03-24, category-filters wrapper orchestration split)
+
+- Проведен архитектурный split согласно playbook:
+  - `CategoryFilters.screen.tsx` теперь чистый view (отрисовка + callbacks);
+  - `CategoryFilters.wrapper.tsx` управляет draft-state + modal orchestration + mapping выбора модалок в значения;
+  - `CategoryFilters.connected.tsx` снова отвечает за сборку apply payload и интеграцию runtime (analytics/search/api).
+- Validation:
+  - `pnpm --dir satib test --runTestsByPath screens/CategoryFilters/hooks/useCategoryFiltersState.test.ts screens/CategoryFilters/utils/categoryFiltersViewUtils.test.ts screens/CategoryFilters/CategoryFilters.fixture.test.tsx` ✅ (9/9);
+  - `ReadLints` по `screens/CategoryFilters` ✅.
+
+# Session Progress
+
+**Session Date**: 2026-03-23  
+**Total Duration**: — minutes  
+**Feature**: GitHub issues log automation + command workflow updates  
+**Status**: 🟢 Debrief synced
+
+## Debrief Update (2026-03-23)
+
+## Sync RFC Update (2026-03-24, category filters + search provider)
+
+- Создан и синхронизирован RFC:
+  - `memory-bank/rfc/rfc-category-filters-search-provider-2026-03-24.md`
+- Зафиксированы решения:
+  - search-flow отделен от favorites через `SearchProvider`;
+  - `CategoryFilters` сохраняет normalized payload и поддерживает prefill из последнего saved query;
+  - смоделирован map source modal (`list|geolocation|yandex|webview`) без Google provider.
+- Связанные артефакты:
+  - ADR: `memory-bank/decisions/adr-20260324-category-filters-map-provider-yandex-webview.md`
+  - R&D: `memory-bank/creative/rnd-category-filters-map-provider-yandex-webview.md`
+  - Task sync: `memory-bank/tasks.md` (`Core infra` M9).
+
+## Sync RFC Update (2026-03-24, follow-up sync)
+
+- RFC `rfc-category-filters-search-provider-2026-03-24.md` повторно синхронизирован после `/microtasks`.
+- Execution Plan отмечен по статусам:
+  - шаги 1-6 закрыты;
+  - шаг 7 вынесен в backlog как отдельный infra migration.
+- `tasks.md` обновлен блоком M10-M16 (`Core infra`) + backlog extraction:
+  - search state migration,
+  - full map picker,
+  - API persistence,
+  - search analytics.
+
+## Build Update (2026-03-24)
+
+- Build `/build`: universal-search-modal (M1-M8 complete, M9 pending)
+  - Added new reusable modal module:
+    - `satib/components/Modal/SearchableListModal/SearchableListModal.types.ts`
+    - `satib/components/Modal/SearchableListModal/SearchableListModal.styles.ts`
+    - `satib/components/Modal/SearchableListModal/SearchableListModal.screen.tsx`
+    - `satib/components/Modal/SearchableListModal/SearchableListModal.connected.tsx`
+    - `satib/components/Modal/SearchableListModal/index.ts`
+  - Added fixtures/tests:
+    - `satib/components/Modal/SearchableListModal/SearchableListModal.fixture.tsx`
+    - `satib/components/Modal/SearchableListModal/SearchableListModal.integration.test.tsx`
+  - Compatibility migration:
+    - `satib/components/Modal/SortingModal/SortingModal.connected.tsx` moved to compat adapter on top of `SearchableListModal`
+    - `satib/components/Modal/index.ts` exported new `SearchableListModal*` API
+  - Validation:
+    - `pnpm test -- --runTestsByPath components/Modal/SearchableListModal/SearchableListModal.integration.test.tsx components/Modal/SortingModal/SortingModal.integration.test.tsx screens/advertisement-screen/Advertisement.screen.test.tsx` ✅
+    - `ReadLints` for changed modal files ✅
+  - Remaining:
+    - `M9` pending: first remote integration with latest-only race guard + analytics events.
+
+- Build `/build` continuation: universal-search-modal (M9 complete)
+  - First remote integration wired in:
+    - `satib/screens/advertisement-screen/Advertisement.connected.tsx`
+    - `satib/screens/advertisement-screen/Advertisement.screen.tsx`
+    - `satib/types/advertisementScreen.types.ts`
+  - Added search analytics adapter (no-op contract):
+    - `satib/utils/searchModalAnalytics.ts`
+  - Implemented:
+    - remote search modal open/close flow from `onPressSearch`;
+    - latest-only guard for query responses via request id check;
+    - remote load-more callback path;
+    - analytics hooks: `open/query/select/load_more/close`.
+  - Tests:
+    - `pnpm test -- --runTestsByPath screens/advertisement-screen/Advertisement.connected.test.tsx screens/advertisement-screen/Advertisement.screen.test.tsx components/Modal/SearchableListModal/SearchableListModal.integration.test.tsx components/Modal/SortingModal/SortingModal.integration.test.tsx` ✅
+  - Lints:
+    - `ReadLints` for changed files ✅
+
+## Reflect Update (2026-03-24)
+
+- Completed `/reflect` for `universal-search-modal`.
+- Created reflection:
+  - `memory-bank/reflection/reflection-universal-search-modal-2026-03-24.md`
+- Created ADR (runtime integration decisions):
+  - `memory-bank/decisions/adr-20260324-universal-search-modal-runtime-integration.md`
+- Created R&D (runtime trade-offs):
+  - `memory-bank/creative/rnd-universal-search-modal-runtime-tradeoffs.md`
+- Created Cursor update proposal:
+  - `memory-bank/reflection/cursor-update-proposal-universal-search-modal.md`
+- Added backlog items `[discovered-by: reflect]`:
+  - extract `useRemoteSearchModal`,
+  - add explicit `backdrop` close reason tracking,
+  - shared debounce util/hook for search inputs.
+
+## Archive Update (2026-03-24)
+
+- Task `universal-search-modal` archived:
+  - `memory-bank/archive/2026-03-24T0215-universal-search-modal/`
+- Added archive artifacts:
+  - README
+  - tasks/progress snapshots
+  - RFC snapshot
+  - ADR snapshots (architecture + runtime integration)
+  - R&D snapshots
+  - reflection snapshot
+  - cursor update proposal snapshot
+- Backlog extraction from archive confirmed:
+  - `useRemoteSearchModal` extraction
+  - `backdrop` close reason tracking
+  - shared debounce util/hook
+
+## Build Update (2026-03-24, runtime follow-up)
+
+- Fixed runtime warning: `Require cycle: FavoritesContent -> WrapperFlatList -> FavoritesContent`.
+- Refactor:
+  - extracted shared styles to `satib/screens/Favorites/components/FavoritesContent.styles.ts`;
+  - updated imports in `FavoritesContent.tsx` and `WrapperFlatList.tsx`.
+- Validation:
+  - `pnpm test -- --runTestsByPath screens/Favorites/components/FavoritesContent.test.tsx screens/Favorites/components/WrapperFlatList.test.tsx` ✅
+  - `ReadLints` on changed files ✅
+
+## Reflect Update (2026-03-24, runtime follow-up)
+
+- Reflection created for quick L1 runtime fix:
+  - `memory-bank/reflection/reflection-runtime-hygiene-favorites-require-cycle-2026-03-24.md`
+- ADR/R&D skipped intentionally (L1 task, localized structural fix).
+
+## Archive Update (2026-03-24, runtime follow-up)
+
+- Task `runtime-hygiene-favorites-require-cycle` archived:
+  - `memory-bank/archive/2026-03-24T0225-runtime-hygiene-favorites-require-cycle/`
+- Added archive artifacts:
+  - README
+  - tasks/progress snapshots
+  - reflection snapshot
+- No additional backlog items extracted from this archive.
+
+## Sync RFC Update (2026-03-24)
+
+- Re-synced `rfc-universal-search-modal-2026-03-24.md` with final implementation state:
+  - marked M1-M9 as completed/archived context,
+  - added note about `ModalWrapper.useScrollView` + `SearchableListModal` non-ScrollView mode for VirtualizedList safety,
+  - linked runtime hygiene follow-up archive.
+
+- Archive `/archive`: advertisement-sorting-modal (checkpoint)
+  - Archive folder:
+    - `memory-bank/archive/2026-03-23T2359-advertisement-sorting-modal/`
+  - Added snapshots:
+    - `README.md`
+    - `tasks-2026-03-23-advertisement-sorting-modal.md`
+    - `progress-2026-03-23-advertisement-sorting-modal.md`
+    - `rfc-advertisement-sorting-modal-snapshot.md`
+    - `adr-20260323-advertisement-sorting-modal-client-runtime-snapshot.md`
+    - `rnd-advertisement-sorting-modal-snapshot.md`
+    - `reflection-advertisement-sorting-modal-snapshot.md`
+    - `cursor-update-proposal-advertisement-sorting-modal-snapshot.md`
+  - Archive extraction to backlog `[discovered-by: archive]`:
+    - manual QA (`M7`) + follow-up items from reflection/proposal.
+
+- Reflect `/reflect`: advertisement-sorting-modal (intermediate, M7 pending)
+  - Created reflection:
+    - `memory-bank/reflection/reflection-advertisement-sorting-modal-2026-03-23.md`
+  - Created ADR:
+    - `memory-bank/decisions/adr-20260323-advertisement-sorting-modal-client-runtime.md`
+  - Created R&D:
+    - `memory-bank/creative/rnd-advertisement-sorting-modal.md`
+  - Created Cursor update proposal:
+    - `memory-bank/reflection/cursor-update-proposal-advertisement-sorting-modal.md`
+  - Added follow-up backlog items `[discovered-by: reflect]`:
+    - sortKey persistence, sorting analytics events, maestro testID sync, server-side sorting migration path.
+
+- Build `/build`: advertisement sorting test-integration artifacts
+  - Added artifacts:
+    - `satib/components/Modal/SortingModal/SortingModal.fixture.tsx` (Cosmos states)
+    - `satib/maestro/advertisement_sorting_primary_flow.yaml` (primary sorting flow)
+  - Expanded tests:
+    - `satib/components/Modal/SortingModal/SortingModal.integration.test.tsx` (all sort options + hidden state)
+    - `satib/screens/advertisement-screen/Advertisement.screen.test.tsx` (SortingModal wiring/callbacks)
+  - Test run:
+    - `pnpm test -- --runTestsByPath components/Modal/SortingModal/SortingModal.integration.test.tsx screens/advertisement-screen/Advertisement.connected.test.tsx screens/advertisement-screen/Advertisement.screen.test.tsx screens/advertisement-screen/Advertisement.sorting.utils.test.ts` ✅
+  - Blocker / remaining:
+    - `M7` still pending: manual QA on iOS/Android device runtime required.
+
+- Sync `/sync_rfc`: Advertisement sorting behavior (M1-M6)
+  - Updated implementation:
+    - `satib/types/advertisementScreen.types.ts` (`AdvertisementSortKey`, optional sortable fields)
+    - `satib/screens/advertisement-screen/Advertisement.sorting.utils.ts`
+    - `satib/screens/advertisement-screen/Advertisement.connected.tsx` (selected sort state, derived sorted list, label update)
+    - `satib/screens/advertisement-screen/Advertisement.connected.test.tsx`
+    - `satib/screens/advertisement-screen/Advertisement.sorting.utils.test.ts`
+  - Validation:
+    - `pnpm test -- --runTestsByPath screens/advertisement-screen/Advertisement.connected.test.tsx screens/advertisement-screen/Advertisement.sorting.utils.test.ts components/Modal/SortingModal/SortingModal.integration.test.tsx` ✅
+    - `ReadLints` for touched files ✅
+  - Remaining:
+    - M7 manual QA iOS/Android pending.
+
+- Sync `/sync_rfc`: Advertisement SortingModal
+  - RFC created and synced:
+    - `memory-bank/rfc/rfc-advertisement-sorting-modal-2026-03-23.md`
+  - Implementation synced with RFC:
+    - `satib/components/Modal/SortingModal/*`
+    - `satib/screens/advertisement-screen/Advertisement.connected.tsx`
+    - `satib/screens/advertisement-screen/Advertisement.screen.tsx`
+    - `satib/types/advertisementScreen.types.ts`
+  - Validation:
+    - `pnpm test -- screens/advertisement-screen/Advertisement.connected.test.tsx components/Modal/SortingModal/SortingModal.integration.test.tsx` ✅
+    - `ReadLints` for touched files ✅
+
+- Archive `/archive`: payment-method-modal follow-up (`M5` + `M8` cleanup slice)
+  - Archive folder:
+    - `memory-bank/archive/2026-03-24T0015-payment-method-modal-followup-m5-m8/`
+  - Added follow-up snapshots:
+    - README, tasks/progress snapshots, RFC snapshot, reflection reference
+  - Remaining item intentionally kept in backlog:
+    - manual iOS verification for `M8`
+
+- Build `/build`: M8 technical cleanup slice (Home)
+  - `satib/screens/Home/Home.screen.tsx`:
+    - memoized dynamic footer spacer style for stable render path.
+    - style formatting cleanup (`backgroundColor` formatting, removed unused `footerSpacer` style).
+  - `satib/screens/Home/Home.connected.tsx`:
+    - removed temporary explanatory inline comment in accordion fixture generation.
+  - Validation:
+    - `pnpm test -- Home.screen.test.tsx Home.connected.test.tsx` ✅
+    - `ReadLints` for touched files ✅
+  - Note:
+    - manual iOS verification remains pending to fully close `M8`.
+
+- Build `/build`: PaymentMethodModal visual polish follow-up (`M5`)
+  - UI polish:
+    - `PaymentMethodModal.styles.ts`: card narrowed (`92%`, `maxWidth`), spacing/top paddings adjusted for closer match to fixture reference.
+    - `PaymentMethodModal.screen.tsx`: icon rendering normalized (`xml string` and `ReactNode` compatible path).
+    - `PaymentMethodModal.connected.tsx`: removed debug `Alert` side-effect on submit.
+  - Regression fix:
+    - `click` payment method made selectable in default methods for expected integration behavior.
+  - Validation:
+    - `pnpm test -- PaymentMethodModal.integration.test.tsx PaymentMethodModal.fixture.test.tsx` ✅
+    - `ReadLints` for touched files ✅
+  - Note:
+    - `M8` (manual iOS verification + cleanup) remains pending as manual QA step.
+
+- Archive `/archive`: payment-method-modal-smooth-toggle (checkpoint)
+  - Archive folder created:
+    - `memory-bank/archive/2026-03-23T2340-payment-method-modal-smooth-toggle/`
+  - Added archive README + snapshots:
+    - RFC / reflection / ADRs / R&D / creative / cursor proposal
+    - tasks/progress task-scoped snapshots
+  - Follow-up items extracted to backlog `[discovered-by: archive]`:
+    - pixel-perfect visual pass (`M5`)
+    - manual iOS verification + cleanup (`M8`)
+
+- Reflect `/reflect`: payment-method-modal-smooth-toggle (intermediate)
+  - Создан reflection:
+    - `memory-bank/reflection/reflection-payment-method-modal-smooth-toggle-2026-03-23.md`
+  - Создан ADR:
+    - `memory-bank/decisions/adr-20260323-bottom-sheet-gesture-thresholds.md`
+  - Создан R&D:
+    - `memory-bank/creative/rnd-payment-method-modal-interactions.md`
+  - Создан proposal для `.cursor`:
+    - `memory-bank/reflection/cursor-update-proposal-payment-method-modal-smooth-toggle.md`
+  - В backlog добавлены follow-up пункты `[discovered-by: reflect]` по modal gestures/guard hint/tests.
+
+- Build `/build`: interaction fix for `PaymentMethodModal` submit tap
+  - Причина: в `bottomSheet` pan gesture мог перехватывать короткие тапы по CTA.
+  - Исправление:
+    - `satib/wrapper/Modal/wrapper.gesture.tsx`:
+      - добавлены `activeOffsetY([-12, 12])`
+      - добавлены `failOffsetX([-20, 20])`
+  - Fixture clarity:
+    - `satib/components/Modal/PaymentMethodModal/PaymentMethodModal.fixture.tsx`
+    - в `GuardBlocked` сценарии добавлен явный `status='blocked'` при guard-fail.
+  - Проверки:
+    - `pnpm test -- PaymentMethodModal.fixture.test.tsx PaymentMethodModal.integration.test.tsx` ✅
+    - `ReadLints` по измененным файлам ✅
+
+- Build `/build`: React Cosmos modal fixture matrix (M22-M25)
+  - `PaymentMethodModal.fixture.tsx` расширен до сценариев:
+    - `Default`
+    - `WithoutBonus`
+    - `GuardBlocked` (с визуальным status label)
+    - `PreselectedMethod`
+    - `LargeAmounts`
+  - В `PaymentMethodModal.screen.tsx` добавлены стабильные `testID`:
+    - `payment-method-close-button`
+    - `payment-method-submit-button`
+    - `payment-method-option-{id}`
+  - Добавлен smoke test fixtures:
+    - `satib/components/Modal/PaymentMethodModal/PaymentMethodModal.fixture.test.tsx`
+    - проверка набора fixture keys + guard-blocked status change.
+  - Обновлены integration tests под `testID`:
+    - `PaymentMethodModal.integration.test.tsx`
+  - Проверки:
+    - `pnpm test -- PaymentMethodModal.integration.test.tsx PaymentMethodModal.fixture.test.tsx` ✅
+    - `ReadLints` по измененным файлам ✅
+
+- Build `/build`: ModalDraftWrapper forwardRef + guard (M17-M21)
+  - Добавлен generic wrapper:
+    - `satib/wrapper/Modal/draft.modal.tsx`
+    - экспорт в `satib/wrapper/Modal/index.tsx`
+  - Зафиксирован public contract:
+    - `ModalDraftHandle<TDraft>`, `ModalGuardResult`
+    - submit/close semantics (`close != submit`)
+  - `PaymentMethodModalConnected` переведен на `React.forwardRef` + `ModalDraftWrapper`:
+    - guard blocking submit,
+    - payload submission через `onSubmit` (и backward-compatible `onPay`).
+  - Screen-layer aggregation:
+    - `satib/screens/Home/Home.connected.tsx` агрегирует modal draft callbacks и обрабатывает submit на уровне screen.
+  - Tests:
+    - `satib/wrapper/Modal/draft.modal.test.tsx` (handle methods + close/submit + guard fail)
+    - `satib/components/Modal/PaymentMethodModal/PaymentMethodModal.integration.test.tsx` (submit semantics + guard path)
+    - run: `pnpm test -- wrapper/Modal/draft.modal.test.tsx PaymentMethodModal.integration.test.tsx` ✅
+  - Docs:
+    - `satib/docs/modal-patterns.md` дополнен разделом draft orchestration + migration checklist.
+
+- Build `/build` follow-up: docs + runtime stabilization
+  - Исправлен импорт SVG-компонентов на named imports (`{ Svg, ... }`) в payment icons, чтобы убрать iOS runtime ошибку `prototype of undefined`.
+  - Закрыты документационные задачи:
+    - `A1`: обновлен `satib/docs/modal-patterns.md` (assets/utils/helpers конвенция)
+    - `A3`: добавлен review checklist в `satib/docs/modal-patterns.md`
+    - добавлен `satib/docs/style-guide-appendix.md`
+  - Повторная проверка тестов:
+    - `pnpm test -- PaymentMethodModal.integration.test.tsx RootNavigator.bottomTabs.test.tsx useBottomTabsVisibility.test.tsx` ✅
+
+- Build `/build`: payment-method-modal-smooth-toggle (M9-M16, частично A2)
+  - `PaymentMethodModal` переведен на SVG contract (`icon: ReactNode`) + централизованные icons assets (`satib/assets/icons/payment/*`, `satib/assets/icons/index.ts`).
+  - Контракт пропсов расширен: `walletAmount`, `bonusAmount`, `payAmount`; callback contract: `onMethodChange`, `onBonusChange`, `onPay(payload)`.
+  - Добавлена pluralization/formatting утилита для label-ов через Lingui `plural` и `i18n.number`:
+    - `satib/components/Modal/PaymentMethodModal/PaymentMethodModal.utils.ts`
+  - Реализован глобальный hide/show нижнего таббара:
+    - события `ui:bottom-tabs:hide|show` в `core/events/events.types.ts`
+    - singleton `uiEventBus`
+    - hook `useBottomTabsVisibility`
+    - подписка в `RootNavigator`
+    - автоматическое hide/show в `ModalWrapper` (cleanup-safe)
+  - Тесты:
+    - `pnpm test -- PaymentMethodModal.integration.test.tsx RootNavigator.bottomTabs.test.tsx useBottomTabsVisibility.test.tsx` ✅
+  - Проверка линтера для измененных файлов: `ReadLints` ✅
+  - `pnpm type-check` содержит множественные pre-existing ошибки по проекту (не блокер этой фазы; без новых ошибок в измененных файлах).
+
+- Добавлена кастомная команда `/.issues-log`:
+  - `.cursor/commands/issues-log.mdс`
+  - обновлен `.cursor/commands/README.md`
+- Подготовлен и структурирован GitHub-ready лог выполненных задач:
+  - `memory-bank/github-issues-completed-work-2026-03-23.md`
+- Добавлен state baseline для инкрементального режима:
+  - `memory-bank/.issues-log-state.json`
+- Зафиксирована поддержка режимов:
+  - `/issues-log state:save`
+  - `/issues-log since:last`
+  - `/issues-log full`
+  - `/issues-log gh:prepare`
+
+## Debrief Update (2026-03-19)
+
+- Подготовлен `/reflect` по задаче `home-marketing-organisms`.
+- Созданы артефакты:
+  - `memory-bank/reflection/reflection-home-marketing-organisms-2026-03-19.md`
+  - `memory-bank/decisions/adr-20260319-home-marketing-import-boundary.md`
+  - `memory-bank/creative/rnd-home-marketing-organisms.md`
+- В `tasks.md` добавлены follow-up задачи по:
+  - удалению зависимости `HomeContent -> NotFoundFooter`,
+  - расширению integration/e2e покрытия (`HomeContent`, `.maestro`),
+  - до-покрытию `MarketingContactsBlock` тестами/фикстурами.
+
+## Archive Update (2026-03-19)
+
+- Задача `home-marketing-organisms` заархивирована:
+  - `memory-bank/archive/2026-03-19T1525-home-marketing-organisms/`
+- В архив добавлены snapshot-копии:
+  - RFC, Reflection, ADR, R&D
+  - `tasks/progress/activeContext/decisionLog` состояния на момент архивации
+- Незавершенные пункты выделены в backlog с приоритетами и тегами `[discovered-by: reflect, archive]`.
+
+## Reflect Update (2026-03-19)
+
+- Выполнен повторный `/reflect` по `home-marketing-organisms` после доработок.
+- В reflection синхронизированы:
+  - закрытие зависимости `HomeContent -> NotFoundFooter`,
+  - добавленное тестовое покрытие (`MarketingContactsBlock`, `LegalFooter`, `PrimaryCtaButton`, `NotFound/HowToOrder/Home/Favorites`),
+  - актуальные открытые пункты (`.maestro` и `flow-check`).
+
+## Reflect Update (2026-03-20)
+
+- Выполнен `/reflect` по AvatarUpload/useImagePicker/Settings/ProfileSummary/SettingsActionBlock.
+- Созданы/обновлены артефакты:
+  - `satib/hooks/useImagePicker.test.tsx`
+  - `satib/components/Molecules/AvatarUpload/AvatarUpload.view.test.tsx`
+  - `satib/components/Molecules/AvatarUpload/AvatarUpload.hook.test.tsx`
+  - `satib/components/Molecules/ProfileSummary/ProfileSummary.fixture.tsx`
+  - `satib/components/Molecules/ProfileSummary/ProfileSummary.test.tsx`
+  - `satib/components/Molecules/SettingsActionRow/SettingsActionRow.test.tsx`
+  - `satib/components/Organisms/SettingsActionBlock/SettingsActionBlock.test.tsx`
+  - Triple Split и атомизация `Settings` / `SettingsActionBlock` (Row вынесен в Molecules, Block остался в Organisms)
+- Устранены iOS TCC падения через ключи приватности в `app.json` и последующий `expo prebuild --platform ios --clean` для регенерации `Info.plist`.
+
+---
+
+## Time Tracking
+
+| Time Block | Phase | Task | Duration | Notes |
+|-----------|-------|------|----------|-------|
+| 10:00-10:30 | IDEA | `/van` intake | 30 min | Quick feature sizing |
+| — | — | — | — | — |
+
+---
+
+## Commits
+
+*Work persisted to git during session:*
+
+| Commit | Time | Phase | Files | Message |
+|--------|------|-------|-------|---------|
+| — | — | — | — | — |
+
+---
+
+## Summary by Phase
+
+### PHASE 1: IDEA
+- ⏱️ **Time Spent**: 30 min (target: 30-60 min for L1)
+- **Status**: Started
+- **Completed**: `/van`, `/step1`, `/generate_rfc`
+- **Next**: Continue `/step2-4` (оставшиеся требования) и затем зафиксировать задачи в PHASE 2
+
+### PHASE 2: PLAN
+- ⏱️ **Time Spent**: 0 min
+- **Status**: Not started
+- **Completed**: —
+- **Next**: Waiting for PHASE 1 complete
+
+### PHASE 3: RESULT
+- ⏱️ **Time Spent**: — minutes
+- **Status**: Started
+- **Completed**:
+  - SecureStore adapter + TokenManager + authenticatedFetch + runtime wiring + tests (Auth/Security M1–M5)
+  - Core infra: SyncStorage (MMKV) + Logger + EventBus + DataStore + AppCoreProvider + FamousContext + PushRouter + WebSocketManager (M1–M8)
+- **Build check**:
+  - `cd satib && pnpm type-check` ✅
+  - `cd satib && pnpm test` ✅ (warnings only)
+  - `cd satib && pnpm lint` ✅ (warnings only)
+- **Next**: PHASE 4 (DOCS) — reflection/archive/commit (по запросу)
+
+### PHASE 4: DOCS
+- ⏱️ **Time Spent**: — minutes
+- **Status**: Started
+- **Completed**: `/reflect` (reflection-bottom-tab-bar-2026-03-18)
+- **Next**: `/archive` (snapshot) и затем git commit (если требуется)
+
+---
+
+## Blockers / Challenges
+
+- 🚧 **Blocker 1**: Description → impact on timeline
+- 🚧 **Blocker 2**: Description → impact on timeline
+
+---
+
+## Decisions Made This Session
+
+- ✅ Decision 1: Description → Result: X
+- ✅ Decision 2: Description → Result: Y
+
+---
+
+## Discoveries (Off-Roadmap Work)
+
+*New work found during implementation or planning:*
+
+- 🔍 Discovery: Typography system + fonts integration for Cosmos → **Action: implemented now**
+
+---
+
+## Learnings / Insights
+
+- 💡 Insight 1: What surprised you or taught you something?
+- 💡 Insight 2: What went better/worse than expected?
+
+---
+
+## Code Stats
+
+- **Files Modified**: X
+- **Lines Added/Removed**: +Y, -Z
+- **Test Coverage**: X%
+- **Build Time**: X ms (avg)
+
+---
+
+## Next Session TODO
+
+*Pick up from here next time:*
+
+- [ ] Continue `/step2-4` to gather full requirements
+- [ ] Create RFC via `/generate_rfc`
+- [ ] Link to tech decision that might need ADR
+- [ ] Full phase checklist: See `activeContext.md`
+
+---
+
+## Session Notes
+
+*Free-form notes about this session:*
+
+```
+Session started with fresh context.
+Completed initial feature intake via `/van` command.
+Sized as L2 complexity (4-8 hours).
+Moving into requirements gathering phase.
+```
+
+---
+
+## Reference
+
+- **Active Context**: `./activeContext.md` (current phase details)
+- **Tasks**: `./tasks.md` (microtasks + backlog)
+- **RFC**: `./rfc.md` (feature spec)
+- **Reflection**: `./reflection-<date>.md` (learning capture at session end)
+
+---
+
+## Estimated Total Time
+
+- **Time Spent This Session**: — minutes
+- **Estimated Total Time**: L1 (2-4 hrs) / L2 (4-8 hrs) / L3 (1-3 days) / L4 (3+ days)
+- **Time Remaining**: — minutes/hours
+- **Burn Rate**: — (on schedule / ahead / behind)
+
+---
+
+## Build Update (2026-03-24, runtime hygiene follow-up)
+
+- Выполнен `/build` цикл для runtime-предупреждений из iOS terminal logs.
+- В `satib/wrapper/Modal/wrapper.modal.tsx` закреплен safe-default:
+  - `shouldUseScrollView = useScrollView ?? !bottomSheet`
+  - для `bottomSheet` по умолчанию отключен внутренний `ScrollView`, чтобы не провоцировать nested `VirtualizedList`.
+- Проверены таргетные тесты:
+  - `components/Modal/SearchableListModal/SearchableListModal.integration.test.tsx` ✅
+  - `components/Modal/SortingModal/SortingModal.integration.test.tsx` ✅
+  - `screens/Favorites/components/FavoritesContent.test.tsx` ✅
+  - `screens/Favorites/components/WrapperFlatList.test.tsx` ✅
+- По `Require cycle` в `Favorites`: прямой цикл в текущем коде не воспроизводится (shared styles вынесены); предупреждение в runtime-логе вероятно связано с Metro/HMR stale cache. Рекомендован чистый restart bundler (`expo start -c`) и повторная проверка.
+
+## Build Update (2026-03-24, modal windows batch)
+
+- Реализованы новые reusable модалки в `satib/components/Modal`:
+  - `ActionModal` (confirm/cancel),
+  - `StatusModal` (success/mail),
+  - `ActivePromotionsModal` (list modal).
+- Выполнена интеграция в экраны:
+  - `DeleteAccount` — confirm удаления аккаунта;
+  - `EditEmail` — modal подтверждения почты;
+  - `RequisitesSettings` — success modal сохранения;
+  - `Notifications` — success modal "Уведомления включены";
+  - `ChatDialog` — action menu + block/delete confirm flows;
+  - `Advertisement` — modal "Активные продвижения".
+- Для test stability:
+  - заменены импорты модалок на direct imports в экранах;
+  - обновлены mocks в тестах connected/screen слоев.
+- Validation:
+  - `pnpm test -- --runTestsByPath screens/DeleteAccount/DeleteAccount.connected.test.tsx screens/EditEmail/EditEmail.connected.test.tsx screens/RequisitesSettings/RequisitesSettings.connected.test.tsx screens/Notifications/Notifications.connected.test.tsx screens/ChatDialog/ChatDialog.connected.test.tsx screens/advertisement-screen/Advertisement.connected.test.tsx screens/advertisement-screen/Advertisement.screen.test.tsx` ✅
+  - `ReadLints` по touched modal/screen/type файлам ✅
+
+## Build Update (2026-03-24, modal windows batch re-check)
+
+- Выполнен повторный `/build` как resume-верификация без новых code changes.
+- Повторно подтвержден зеленый таргетный regression suite по интеграции новых модалок:
+  - `pnpm test -- --runTestsByPath screens/DeleteAccount/DeleteAccount.connected.test.tsx screens/EditEmail/EditEmail.connected.test.tsx screens/RequisitesSettings/RequisitesSettings.connected.test.tsx screens/Notifications/Notifications.connected.test.tsx screens/ChatDialog/ChatDialog.connected.test.tsx screens/advertisement-screen/Advertisement.connected.test.tsx screens/advertisement-screen/Advertisement.screen.test.tsx` ✅
+- Статус задачи `modal-windows-batch`: остается `done`, блокеров не обнаружено.
+
+## Sync RFC Update (2026-03-24, modal windows batch follow-up sync)
+
+- Выполнен `/sync_rfc` после доп. интеграции модалок в `Advertisement` flow.
+- RFC обновлен:
+  - `memory-bank/rfc/rfc-modal-windows-batch-2026-03-24.md`
+- Зафиксированы новые модули:
+  - `satib/components/Modal/ListingActionsModal/*`
+  - `satib/components/Modal/AdvertisementStatusesModal/*`
+- Зафиксирована chain-интеграция:
+  - `ListingActionsModal` -> (`ActivePromotionsModal` | `ActionModal` deactivate confirm)
+  - header action -> `AdvertisementStatusesModal`
+- Синхронизирован follow-up execution plan (M1-M6) по `ModalWrapper` centered content-fit.
+- Текущее состояние:
+  - active task в `tasks.md`: `ModalWrapper centered content-fit tuning (follow-up)` (in progress),
+  - out-of-scope пункты по advertisement modal flows добавлены в backlog `[discovered-by: microtasks]`.
+
+## Sync RFC Update (2026-03-24, modal windows batch)
+
+- Создан и синхронизирован task-specific RFC:
+  - `memory-bank/rfc/rfc-modal-windows-batch-2026-03-24.md`
+- В RFC зафиксированы:
+  - scope/impact по новым modal modules и экранным интеграциям,
+  - data contracts (`ActionModal`, `StatusModal`, `ActivePromotionsModal`),
+  - acceptance criteria + test/lint validation,
+  - execution plan и follow-ups.
+- Обновлен `tasks.md`:
+  - `Modal windows batch` теперь с primary RFC ссылкой,
+  - в backlog добавлен follow-up по `ModalWrapper` content-fit высоте center-модалок.
+
+## Reflect Update (2026-03-24, modal windows batch)
+
+- Выполнен `/reflect` по задаче `modal-windows-batch`.
+- Созданы артефакты:
+  - `memory-bank/reflection/reflection-modal-windows-batch-2026-03-24.md`
+  - `memory-bank/decisions/adr-20260324-modal-windows-batch-architecture.md`
+  - `memory-bank/creative/rnd-modal-windows-batch.md`
+  - `memory-bank/reflection/cursor-update-proposal-modal-windows-batch.md`
+- Синхронизирован `tasks.md`:
+  - добавлены ссылки reflection/ADR/R&D/proposal к задаче;
+  - добавлены follow-up backlog пункты `[discovered-by: reflect]`:
+    - integration tests callback behavior для новых модалок,
+    - единый analytics contract для modal lifecycle.
+
+## Archive Update (2026-03-24, modal windows batch)
+
+- Task `modal-windows-batch` archived:
+  - `memory-bank/archive/2026-03-24T0315-modal-windows-batch/`
+- Added archive artifacts:
+  - `README.md`
+  - `tasks-2026-03-24-modal-windows-batch.md`
+  - `progress-2026-03-24-modal-windows-batch.md`
+  - `rfc-modal-windows-batch-2026-03-24-snapshot.md`
+  - `adr-20260324-modal-windows-batch-architecture-snapshot.md`
+  - `rnd-modal-windows-batch-snapshot.md`
+  - `reflection-modal-windows-batch-2026-03-24-snapshot.md`
+  - `cursor-update-proposal-modal-windows-batch-snapshot.md`
+- Backlog extraction from archive docs added `[discovered-by: archive]`:
+  - aggregated modal fixtures smoke-runner,
+  - chat fixtures local asset migration,
+  - reviews callback-chain integration coverage,
+  - advertisement modal runtime handlers/counters follow-up.
+- Verification in archive phase:
+  - `pnpm test -- --runTestsByPath components/Modal/modal-fixtures.smoke.test.tsx` ✅
+  - note: known non-blocking warning `VirtualizedList ... not wrapped in act(...)` remains tracked in backlog.
+
+## Build Update (2026-03-24, modal wrapper centered content-fit follow-up)
+
+- Закрыт follow-up `ModalWrapper centered content-fit tuning (M1-M6)`.
+- Реализован centered contract в `ModalWrapper`:
+  - для `withCenter=true` и `bottomSheet=false` по умолчанию `useScrollView=false` (content-fit без растяжения);
+  - для длинного centered контента поддержан явный opt-in: `useScrollView={true}`.
+- Обновлены файлы:
+  - `satib/wrapper/Modal/wrapper.modal.tsx`
+  - `satib/wrapper/Modal/styles.tsx`
+  - `satib/docs/modal-patterns.md`
+- Добавлены regression/fixture артефакты:
+  - `satib/wrapper/Modal/wrapper.modal.test.tsx`
+  - `satib/wrapper/Modal/wrapper.modal.fixture.tsx`
+  - `satib/wrapper/Modal/wrapper.modal.fixture.test.tsx`
+- Validation:
+  - `pnpm test -- --runTestsByPath wrapper/Modal/wrapper.modal.test.tsx wrapper/Modal/wrapper.modal.fixture.test.tsx` ✅
+  - `ReadLints` по измененным файлам ✅
+
+## Reflect Update (2026-03-24, modal wrapper centered content-fit follow-up)
+
+- Выполнен `/reflect` по завершенному follow-up `ModalWrapper centered content-fit tuning`.
+- Созданы артефакты:
+  - `memory-bank/reflection/reflection-modal-windows-batch-centered-content-fit-2026-03-24.md`
+  - `memory-bank/decisions/adr-20260324-modalwrapper-centered-content-fit.md`
+  - `memory-bank/creative/rnd-modalwrapper-centered-content-fit.md`
+  - `memory-bank/reflection/cursor-update-proposal-modal-windows-batch-centered-content-fit.md`
+- Синхронизирован `tasks.md`:
+  - follow-up M1-M6 подтвержден как закрытый;
+  - backlog item по centered content-fit помечен как реализованный;
+  - добавлены новые `[discovered-by: reflect]` пункты по visual regression и shared modal test helper.
+
+## Reflect Update (2026-03-24, modal windows batch follow-up)
+
+- Выполнен `/reflect` по follow-up пакету (chat/review модалки + Cosmos fixture coverage + input counter semantics).
+- Созданы артефакты:
+  - `memory-bank/reflection/reflection-modal-windows-batch-followup-2026-03-24.md`
+  - `memory-bank/decisions/adr-20260324-modal-followup-chat-review-cosmos.md`
+  - `memory-bank/creative/rnd-modal-followup-chat-review-cosmos.md`
+- Синхронизирован `tasks.md`:
+  - добавлены backlog-пункты `[discovered-by: reflect]`:
+    - агрегированный modal fixtures smoke-runner,
+    - миграция chat fixture image URIs на локальные mock-assets,
+    - integration test callback-chain для review report flow.
+
+## Sync RFC Update (2026-03-24, modal windows batch follow-up)
+
+- Выполнен `/sync_rfc` после follow-up `/reflect`.
+- Обновлен RFC:
+  - `memory-bank/rfc/rfc-modal-windows-batch-2026-03-24.md`
+- Синхронизировано в RFC:
+  - статус задачи (`follow-up docs synced`);
+  - ссылки на follow-up reflection/ADR/R&D;
+  - расширенный follow-up список (aggregated smoke-runner, local mock-assets для chat fixtures, review callback-chain integration test).
+
+## Build Update (2026-03-24, modal fixtures aggregated smoke)
+
+- Выполнен `/build` follow-up по backlog пункту `Modal fixtures`.
+- Добавлен единый smoke-runner:
+  - `satib/components/Modal/modal-fixtures.smoke.test.tsx`
+- Покрытие smoke:
+  - агрегирует все `*.fixture.tsx` в `satib/components/Modal/*`;
+  - рендерит каждый fixture-сценарий в `LinguiProvider`;
+  - использует test-runtime mocks для `ModalWrapper`/`ModalDraftWrapper`, `expo-symbols`, `SmoothToggleSwitch`.
+- Validation:
+  - `pnpm test -- --runTestsByPath components/Modal/modal-fixtures.smoke.test.tsx` ✅
+  - `ReadLints` по `modal-fixtures.smoke.test.tsx` ✅
+- Note:
+  - в тест-логе остаются `VirtualizedList ... not wrapped in act(...)` warnings (не blocking, suite green).
+
+## Reflect Update (2026-03-24, modal fixtures smoke runner)
+
+- Выполнен `/reflect` по задаче `modal-fixtures-smoke-runner`.
+- Созданы артефакты:
+  - `memory-bank/reflection/reflection-modal-fixtures-smoke-runner-2026-03-24.md`
+  - `memory-bank/decisions/adr-20260324-modal-fixtures-smoke-runner.md`
+  - `memory-bank/creative/rnd-modal-fixtures-smoke-runner.md`
+  - `memory-bank/reflection/cursor-update-proposal-modal-fixtures-smoke-runner.md`
+- Синхронизирован `tasks.md`:
+  - добавлены ссылки reflection/ADR/R&D к выполненному backlog пункту про aggregated smoke-runner;
+  - добавлен follow-up пункт `[discovered-by: reflect]` на warning hygiene (`VirtualizedList ... not wrapped in act(...)`).
+
+## Archive Update (2026-03-24, modal fixtures smoke runner)
+
+- Задача `modal-fixtures-smoke-runner` заархивирована:
+  - `memory-bank/archive/2026-03-24T0345-modal-fixtures-smoke-runner/`
+- Добавлены snapshot-артефакты:
+  - `README.md`
+  - `tasks-2026-03-24-modal-fixtures-smoke-runner.md`
+  - `progress-2026-03-24-modal-fixtures-smoke-runner.md`
+  - `reflection-modal-fixtures-smoke-runner-2026-03-24-snapshot.md`
+  - `adr-20260324-modal-fixtures-smoke-runner-snapshot.md`
+  - `rnd-modal-fixtures-smoke-runner-snapshot.md`
+  - `rfc-modal-windows-batch-snapshot.md`
+- Backlog extraction:
+  - подтвержден открытый follow-up: warning hygiene для `VirtualizedList ... not wrapped in act(...)`.
+
+## Archive Update (2026-03-24, modal fixtures smoke runner re-check)
+
+- Выполнен повторный `/archive` check (idempotent) для `modal-fixtures-smoke-runner`.
+- Подтверждено:
+  - архивная папка и snapshot-артефакты уже существуют и валидны;
+  - pre-archive checklist соблюден (reflection + ADR + R&D + tests references);
+  - `decisionLog` дополнен ADR ссылкой `adr-20260324-modalwrapper-centered-content-fit.md`.
+- Текущее состояние: контекст готов к старту новой задачи через `/van`.
+
+## Build Update (2026-03-24, modal-system-unification, Batch B)
+
+- Продолжен `/build` по задаче `modal-system-unification`.
+- Выполнена миграция Batch B:
+  - `satib/components/Modal/ListingActionsModal/*`
+  - `satib/components/Modal/AdvertisementStatusesModal/*`
+  - `satib/components/Modal/ChatContextActionsModal/*`
+- Что сделано:
+  - модалки переведены на shared molecules (`ModalAppHeader`, `ModalOptionRow`);
+  - добавлен unified close-contract (`closeLabel`, `showCloseButton`);
+  - удален `expo-symbols` из production screen-файлов Batch B; иконки идут через `components/Modal/assets` с fallback.
+- Проверки:
+  - `ReadLints` по затронутым файлам: без новых ошибок;
+  - `pnpm test -- --runTestsByPath` для fixture-тестов Batch B: 3/3 suite green.
+
+## Build Update (2026-03-24, modal-system-unification, Batch C + icon migration)
+
+- Выполнен Batch C:
+  - `ReviewActionsModal`, `ReviewReportModal`, `ReviewReplyModal`, `ActionModal`, `StatusModal`, `ActivePromotionsModal`.
+- Что сделано:
+  - production screens переведены с `expo-symbols` на shared modal assets / glyph fallback;
+  - применены shared contracts (`ModalAppHeader`, `ModalOptionRow`, `ModalButton`) в модалках Batch C;
+  - выровнены close semantics через `showCloseButton`/`closeLabel` в модалках с header-close.
+- Проверки:
+  - `rg` по `*.screen.tsx` в `components/Modal`: `SymbolView|expo-symbols` не найдено;
+  - `ReadLints` по Batch C путям: без новых ошибок;
+  - `pnpm test -- --runTestsByPath` (6 fixture suites Batch C): 6/6 suites green.
+
+## Build Update (2026-03-24, modal-system-unification, API normalization + quality gates)
+
+- Выполнены M10-M13:
+  - нормализован API `ReviewActionsModal`: добавлен `onSelect` с backward-compatible alias `onSelectAction`;
+  - добавлены тесты shared molecules:
+    - `components/Molecules/Modal/ModalAppHeader.test.tsx`
+    - `components/Molecules/Modal/ModalButton.test.tsx`
+    - `components/Molecules/Modal/ModalOptionRow.test.tsx`
+    - `components/Molecules/Modal/ModalState.test.tsx`
+  - добавлена fixture-матрица molecules:
+    - `components/Molecules/Modal/Modal.fixture.tsx`
+    - `components/Molecules/Modal/Modal.fixture.test.tsx`
+  - обновлен aggregated smoke:
+    - `components/Modal/modal-fixtures.smoke.test.tsx` (добавлен набор `ModalMolecules`).
+- Validation:
+  - `ReadLints` по измененным modal/molecules путям: ✅ без новых ошибок;
+  - `pnpm test -- --runTestsByPath` для molecules + modal smoke + ReviewActions fixture: ✅ 7/7 suite green.
+- Note:
+  - в `modal-fixtures.smoke.test.tsx` остаются неблокирующие warnings `VirtualizedList ... not wrapped in act(...)` (как и ранее).
+
+## Build Update (2026-03-24, modal-system-unification, final verification re-run)
+
+- Выполнен повторный финальный прогон quality gates (idempotent check):
+  - `pnpm test -- --runTestsByPath` для `modal-fixtures.smoke` + всех test/fixture файлов shared molecules;
+  - `ReadLints` по `components/Modal` и `components/Molecules/Modal`;
+  - `rg` по `components/Modal/*.screen.tsx` на `SymbolView|expo-symbols`.
+- Результат:
+  - тесты: ✅ 6/6 suites green;
+  - линтер: ✅ без новых ошибок;
+  - `expo-symbols` в production modal screens: ✅ отсутствует.
+- Задача `modal-system-unification` помечена completed в `tasks.md`.
+
+## Build Update (2026-03-24, searchable-list follow-up: keyboard + multi regroup)
+
+- Реализованы follow-up изменения для `SearchableListModal`:
+  - keyboard viewport hardening: ограничен keyboard-lift в `wrapper.gesture` (safe-area clamp), чтобы header/close не уходили под notch/dynamic-island;
+  - list viewport: `FlatList` остается единственной scrollable областью с адаптивной `maxHeight` для keyboard/mode;
+  - multi regrouping UX: выбранные элементы поднимаются вверх, добавлены секции `Выбрано` / `Не выбрано`.
+- Тесты и валидация:
+  - `SearchableListModal.fixture.test.tsx` ✅ (добавлены сценарии/проверки для keyboard + grouped labels)
+  - `wrapper.modal.test.tsx` ✅
+  - `modal-fixtures.smoke.test.tsx` ✅
+  - `ReadLints` по измененным файлам ✅
+- Status:
+  - в follow-up microtasks закрыты M1, M2, M3, M4, M5, M6, M8, M9;
+  - M7 (`callbacks/contracts edge-cases`) оставлен pending до отдельного callback-focused прохода.
+
+## Reflect Update (2026-03-24, searchable-list-modal follow-up)
+
+- Выполнен `/reflect` по follow-up задаче keyboard viewport + multi regrouping.
+- Созданы артефакты:
+  - `memory-bank/reflection/reflection-searchable-list-modal-followup-2026-03-24.md`
+  - `memory-bank/decisions/adr-20260324-searchable-list-modal-keyboard-viewport.md`
+  - `memory-bank/creative/rnd-searchable-list-modal-keyboard-behavior.md`
+  - `memory-bank/reflection/cursor-update-proposal-searchable-list-modal-followup-2026-03-24.md`
+- Синхронизирован `tasks.md`:
+  - добавлены ссылки на reflection/ADR/R&D/proposal к follow-up задаче;
+  - в backlog добавлены пункты `[discovered-by: reflect]` по M7 hardening, shared keyboard policy helper и device-level QA checklist.
+
+## Archive Update (2026-03-24, searchable-list-modal follow-up)
+
+- Задача `searchable-list-modal-followup` заархивирована как checkpoint:
+  - `memory-bank/archive/2026-03-24T2253-searchable-list-modal-followup/`
+- Добавлены snapshot-артефакты:
+  - `README.md`
+  - `tasks-2026-03-24-searchable-list-modal-followup.md`
+  - `progress-2026-03-24-searchable-list-modal-followup.md`
+  - `rfc-modal-system-unification-searchable-list-followup-snapshot.md`
+  - `reflection-searchable-list-modal-followup-2026-03-24-snapshot.md`
+  - `adr-20260324-searchable-list-modal-keyboard-viewport-snapshot.md`
+  - `rnd-searchable-list-modal-keyboard-behavior-snapshot.md`
+  - `cursor-update-proposal-searchable-list-modal-followup-2026-03-24-snapshot.md`
+- Backlog extraction:
+  - `M7` callback-contract hardening сохранен как отдельный high-priority пункт;
+  - добавлены пункты `[discovered-by: archive]` для shared keyboard helper и device-level QA checklist.
+
+## Build Update (2026-03-24, advertisement-connected optimization hardening)
+
+- Выполнен `/build`-проход по `satib/screens/advertisement-screen/Advertisement.connected.tsx` с фокусом на runtime-stability и упрощение данных:
+  - вынесен константный список брендов в `BRAND_LABELS` (убрано дублирование inline-массива);
+  - добавлен lifecycle-safe контроль таймеров:
+    - `searchRequestTimerRef` для remote search page simulation;
+    - `listLoadTimerRef` для list load-more simulation;
+    - `clearTimeout` перед каждым новым запросом и cleanup на unmount.
+- Поведение экрана/UX не изменено; изменения только в safety/perf hygiene.
+- Validation:
+  - `pnpm exec jest screens/advertisement-screen/Advertisement.connected.test.tsx` ✅
+  - `ReadLints` по `Advertisement.connected.tsx` ✅
+
+## Build Update (2026-03-24, advertisement-connected split: search orchestration hook)
+
+- Выполнен первый шаг декомпозиции `Advertisement.connected.tsx`:
+  - вынесена search-modal orchestration логика в `satib/screens/advertisement-screen/hooks/useAdvertisementSearchModal.ts`;
+  - `Advertisement.connected.tsx` переведен на hook API (state + analytics handlers + retry/load-more + cleanup timers);
+  - сохранено текущее runtime-поведение и тестовый контракт.
+- Validation:
+  - `pnpm exec jest screens/advertisement-screen/Advertisement.connected.test.tsx` ✅
+  - `ReadLints` по `Advertisement.connected.tsx` и `hooks/useAdvertisementSearchModal.ts` ✅
+
+## Build Update (2026-03-24, advertisement-connected split: list pagination hook)
+
+- Выполнен второй шаг декомпозиции `Advertisement.connected.tsx`:
+  - добавлен `satib/screens/advertisement-screen/hooks/useAdvertisementListPagination.ts`;
+  - в hook вынесены сортировка + initial slice + `onListLoadMore` + `listHasMore` + timer-cleanup;
+  - `Advertisement.connected.tsx` упрощен: удалены локальные refs/timer/pagination-ветки, оставлена компоновка через hook.
+- Runtime-поведение экрана сохранено, контракт `AdvertisementScreenView` не изменен.
+- Validation:
+  - `pnpm --dir satib exec jest screens/advertisement-screen/Advertisement.connected.test.tsx` ✅
+  - `ReadLints` по `Advertisement.connected.tsx` и `hooks/useAdvertisementListPagination.ts` ✅
+
+## Build Update (2026-03-24, advertisement-connected split: actions hook)
+
+- Выполнен финальный шаг декомпозиции `Advertisement.connected.tsx`:
+  - добавлен `satib/screens/advertisement-screen/hooks/useAdvertisementActions.ts`;
+  - в hook вынесены modal visibility orchestration + handlers (`onPressDelete`, `onPressMore`, `onPressHeaderStatus`, `onSelectListingAction`, `onConfirmDeactivate`) и данные модалок;
+  - `Advertisement.connected.tsx` очищен от action/modal-веток, оставлена сборка view-props.
+- Итого split завершен: `useAdvertisementSearchModal` + `useAdvertisementListPagination` + `useAdvertisementActions`.
+- Validation:
+  - `pnpm --dir satib exec jest screens/advertisement-screen/Advertisement.connected.test.tsx` ✅
+  - `ReadLints` по `Advertisement.connected.tsx` и `hooks/useAdvertisementActions.ts` ✅
+
+## Build Update (2026-03-24, advertisement hooks test hardening)
+
+- Добавлены таргетные unit-тесты для новых hooks:
+  - `satib/screens/advertisement-screen/hooks/useAdvertisementListPagination.test.tsx`
+  - `satib/screens/advertisement-screen/hooks/useAdvertisementActions.test.tsx`
+- Покрыты ключевые сценарии:
+  - pagination: initial page, append next page, exhausted load-more/cancel;
+  - actions: open handlers, `promotions`/`deactivate` route branches, confirm deactivate close.
+- Validation:
+  - `pnpm --dir satib exec jest screens/advertisement-screen/Advertisement.connected.test.tsx screens/advertisement-screen/hooks/useAdvertisementListPagination.test.tsx screens/advertisement-screen/hooks/useAdvertisementActions.test.tsx` ✅
+  - `ReadLints` по новым test-файлам ✅
+
+## Build Update (2026-03-24, advertisement hooks edge-case pass)
+
+- Добавлен дополнительный edge-case coverage для хуков:
+  - `useAdvertisementListPagination`: cleanup pending timer на unmount;
+  - `useAdvertisementActions`: `onSelectStatusListItem -> hide status modal`, `onSelectListingAction('edit')` закрывает только actions modal.
+- Validation:
+  - `pnpm --dir satib exec jest screens/advertisement-screen/hooks/useAdvertisementListPagination.test.tsx screens/advertisement-screen/hooks/useAdvertisementActions.test.tsx screens/advertisement-screen/Advertisement.connected.test.tsx` ✅
+  - `ReadLints` по обновленным test-файлам ✅
+
+## Build Update (2026-03-24, advertisement final regression pass)
+
+- Выполнен финальный regression-pass по advertisement screen module после декомпозиции connected/hook слоев.
+- Validation:
+  - `pnpm --dir satib exec jest screens/advertisement-screen/Advertisement.connected.test.tsx screens/advertisement-screen/Advertisement.screen.test.tsx screens/advertisement-screen/Advertisement.sorting.utils.test.ts screens/advertisement-screen/hooks/useAdvertisementListPagination.test.tsx screens/advertisement-screen/hooks/useAdvertisementActions.test.tsx` ✅
+  - `ReadLints` по `satib/screens/advertisement-screen` ✅
+- Итог: модуль advertisement прошел полный таргетный тестовый срез (27 tests, 5 suites), новых блокеров не обнаружено.
+
+## Build Update (2026-03-24, settings delete-account modal flow)
+
+- Выполнен целевой UX фикс в `Settings`:
+  - действие `Удалить учётную запись` больше не ведет на отдельный экран;
+  - вместо этого открывается `ActionModal` непосредственно на `Settings` экране через `useModalVisible`.
+- Обновлены тесты connected-слоя:
+  - проверяется отсутствие навигации на `DeleteAccount`;
+  - проверяется открытие `ActionModal` (`visible=true`, `testIDPrefix='delete-account-modal'`).
+- Validation:
+  - `pnpm test -- --runTestsByPath screens/Settings/Settings.connected.test.tsx` ✅
+  - `ReadLints` по `satib/screens/Settings/Settings.connected.tsx` и `satib/screens/Settings/Settings.connected.test.tsx` ✅
+
+## Build Update (2026-03-24, notifications status-modal test coverage)
+
+- Выполнен targeted quality-pass для `Notifications.connected`:
+  - добавлен тест на modal trigger contract: только `onPressNotification('activated')` открывает `StatusModal`, остальные id не открывают;
+  - добавлен `act(...)` wrapper для state-updating handlers в тесте.
+- Validation:
+  - `pnpm --dir satib exec jest screens/Notifications/Notifications.connected.test.tsx` ✅
+  - `ReadLints` по `satib/screens/Notifications/Notifications.connected.test.tsx` ✅
+
+## Build Update (2026-03-24, mywallet top-up flow test hardening)
+
+- Выполнен targeted hardening для wallet/payment flow:
+  - добавлен `satib/screens/MyWallet/MyWallet.connected.test.tsx` с кейсами:
+    - `onPressTopUp` открывает `PaymentMethodModal`;
+    - `PaymentMethodModal.onSubmit` вызывает `applyTopUpPayment(payload)` и закрывает modal (`hide`).
+  - в `WalletTopUpFooter` убран неиспользуемый импорт `Pressable`.
+- Validation:
+  - `pnpm --dir satib exec jest screens/MyWallet/MyWallet.connected.test.tsx components/Modal/PaymentMethodModal/PaymentMethodModal.integration.test.tsx components/Modal/PaymentMethodModal/PaymentMethodModal.fixture.test.tsx` ✅
+  - `ReadLints` по `MyWallet.connected.test.tsx` и `WalletTopUpFooter.tsx` ✅
+
+## Build Update (2026-03-25, mywallet browser-return flow + loading/error UX)
+
+- Выполнен `/build` по user-scenario пополнения кошелька:
+  - `MyWallet.connected`: submit flow открывает браузер (`googlechrome://` с fallback на `https://`), отслеживает возврат через `AppState`, показывает `StatusModal` success после возврата;
+  - добавлен fail-safe: если URL не открылся/таймаут возврата (90s), показывается `ActionModal` ошибки (`Повторить/Отмена`);
+  - добавлен loading-lock contract: блокируются input/chips/method-select/top-up button, при этом scroll экрана сохраняется;
+  - `WalletTopUpFooter`: spinner + `Загрузка...` на CTA в loading-состоянии.
+- Обновлены связанные wallet view contracts:
+  - `MyWallet.types` + `MyWallet.screen` + wallet molecules/organisms для `isLoading`.
+- Validation:
+  - `pnpm --dir satib test -- --runTestsByPath screens/MyWallet/MyWallet.connected.test.tsx components/Modal/PaymentMethodModal/PaymentMethodModal.integration.test.tsx components/Modal/PaymentMethodModal/PaymentMethodModal.fixture.test.tsx` ✅
+  - `ReadLints` по измененным `MyWallet/*` и wallet component файлам ✅
+
+## Build Update (2026-03-25, Auth SMS flow + cookie transport + Jest stabilization)
+
+- Auth transport:
+  - добавлен `EXPO_PUBLIC_AUTH_TRANSPORT` (`bearer | cookie`) и условная логика для cookie-сессии (httpOnly).
+  - внедрен `CookieSessionManager` (native cookie store) и persist `Set-Cookie` на auth/refresh.
+- Runtime поведение:
+  - `401 -> refresh -> retry once` в cookie-mode без бесконечных ретраев.
+  - `logout` в cookie-mode чистит cookies в `finally` (сессия гарантированно инвалидируется).
+  - logout из модалки профиля: UI `signOut()` сразу, сетевой `authApi.logout()` — в фоне.
+- Качество/тесты:
+  - стабилизирован Jest runtime (`TextEncoder`, cookies-native mock, safe-area mock, worklets/reanimated mocks).
+  - обновлены тесты под 4-значный OTP и текущие контракты UI.
+- Validation:
+  - `cd satib && pnpm test --runInBand` ✅
+
+## Build Update (2026-03-25, notifications backend integration — Phase 1–4)
+
+- Подключён `notification-service` к mobile слою (axios + React Query):
+  - добавлен сервис `satib/api/notification/*` (types + api + queries + mutations);
+  - `useInfiniteQuery` для `/notification/feed` (cursor pagination) + `useQuery` для `/notification/unread-count`;
+  - мутации `read/dismiss/read-all` обновляют unreadCount из ответа и инвалидают feed.
+- Экран `satib/screens/Notifications` переведён с моков на backend feed:
+  - секции “Сегодня/Вчера/Ранее” строятся через pure helper `notificationFeedVm.ts`;
+  - tap по уведомлению открывает модалку (MVP) и квитирует `read` для unread;
+  - “Прочитать всё” добавлено в rightActions хедера.
+- Badge “колокольчика” на Home теперь зависит от `unreadCount` (dot если `count>0`), с invalidate от push `notifications:invalidate`.
+- Тесты:
+  - unit: `screens/Notifications/utils/notificationFeedVm.test.ts` ✅
+  - connected: `screens/Notifications/Notifications.connected.test.tsx` ✅
+- Targeted validation:
+  - `pnpm test -- --runTestsByPath screens/Notifications/utils/notificationFeedVm.test.ts screens/Notifications/Notifications.connected.test.tsx` ✅
+
+## Archive Update (2026-03-25, notifications-backend-integration)
+
+- Архив создан: `memory-bank/archive/2026-03-25T2130-notifications-backend-integration/`
+- Артефакты: README + snapshot’ы RFC/reflection/ADR/R&D/proposal + tasks/progress фрагменты.
+
+## Archive Update (2026-03-25, auth-cookie-transport)
+
+- Архив создан: `memory-bank/archive/2026-03-25T1900-auth-cookie-transport/`
+- Артефакты: README + snapshot’ы reflection/ADR/R&D/RFC/tasks/progress.
+
+## Reflect Update (2026-03-25, mywallet browser-return flow)
+
+- Выполнен `/reflect` по задаче `mywallet-topup-browser-return`.
+- Созданы артефакты:
+  - `memory-bank/reflection/reflection-mywallet-topup-browser-return-2026-03-25.md`
+  - `memory-bank/decisions/adr-20260325-mywallet-topup-browser-return-flow.md`
+  - `memory-bank/creative/rnd-mywallet-topup-browser-return-flow.md`
+  - `memory-bank/reflection/cursor-update-proposal-mywallet-topup-browser-return-2026-03-25.md`
+- В `tasks.md` добавлены follow-up backlog пункты `[discovered-by: reflect]`:
+  - backend-confirmed payment status перед success modal;
+  - shared hook `useExternalFlowReturn`;
+  - analytics events для top-up browser lifecycle.
+
+## Build Update (2026-03-25, Crystal Phase E — волна E4 advertisement)
+
+- Исправлена опечатка в `restyleTheme.ts`: `advertisementListStatusIconStroke` (`c['color-text-secondary']`).
+- Расширена семантика темы: `advertisementScreenCanvas`, листинг/хедер/фильтр, wash для промо; без дублирования `advertisementFilterSurface`.
+- Миграция с hex на `useTheme` / Polaris: `useAdvertisementActions`, `Advertisement.connected` (фон экрана), `AdvertisementCard`, `AdvertisementScreenListItem` (SVG через плейсхолдер + stroke из темы), `AdvertisementScreenFilterBar`, `AdvertisementHeader`, `AdvertisementFilterRow`, `AdvertisementListingCountsRow`, `SymbolStatInline`, `ImageCornerBadge`, `ListingActiveActionsRow`, `ListingModerationActionsRow` (`listingModerationActionTrayBg`).
+- Тесты/фикстуры: `AppRestyleProvider` / `appRestyleThemeLight.colors.*` где нужно; `Advertisement.screen.test` по-прежнему может падать на Worklets (известный блокер импорта цепочки).
+- Validation: `jest useAdvertisementActions.test.tsx`, `Advertisement.connected.test.tsx`, `AdvertisementCard/Header/FilterRow` — зелёные.
+
+## Reflect / Docs Update (2026-03-26, HomeOfferCardFeatured + mock accordion images)
+
+- Обновлены стили: `satib/components/Molecules/HomeOfferCard/HomeOfferCardFeatured.tsx` вынесены в `HomeOfferCardFeatured.styles.ts`.
+- Обновлены mock ассеты: `satib/screens/Home/hooks/HomeSectionListMockBuilder.ts` + `useHomeMockViewModel.ts` (добавлен `accordionStrip` на 5 картинок).
+- Validation:
+  - `pnpm exec jest components/Molecules/HomeOfferCard/HomeOfferCard.test.tsx` ✅
+  - `ReadLints` по затронутым файлам — без новых ошибок.
+
+## Build Update (2026-03-26, DeleteAccount modal-only migration)
+
+- Удалён отдельный `DeleteAccountScreen`; флоу удаления аккаунта перенесён в модалку `Settings`.
+- Вынесена бизнес-логика удаления в `satib/screens/Settings/hooks/useDeleteAccountAction.ts`:
+  - `DELETE /users/:id` → `signOut` → `tokenManager.clearTokens('delete-account')` в bearer transport.
+  - structured logs: `attempt/blocked/success/error`.
+- В `Settings.connected` добавлены:
+  - guard на отсутствие `userId`/неавторизованное состояние;
+  - `StatusModal` “Нужна авторизация” вместо silent no-op;
+  - `ActionModal` подтверждения с реальным `onPrimaryPress={onConfirmDelete}`.
+- Навигация очищена от `DeleteAccount` route:
+  - `satib/navigation/AppNavigator.tsx`
+  - `satib/navigation/types.ts`
+  - `satib/constants/ROUTER.tsx`
+- Удалены файлы `satib/screens/DeleteAccount/*` (экран, хук, тесты, fixture).
+- Тесты:
+  - `pnpm test -- --runTestsByPath screens/Settings/hooks/useDeleteAccountAction.test.tsx screens/Settings/Settings.connected.test.tsx` ✅
+  - `ReadLints` по затронутым файлам — без новых ошибок (кроме pre-existing warning в `AppNavigator` про неиспользуемый `HomeRouteStack`).
+
+## Reflect Update (2026-03-26, delete-account-modal-only-2026-03-26)
+
+- Выполнен `/reflect` для modal-only миграции удаления аккаунта.
+- Созданы артефакты:
+  - `memory-bank/reflection/reflection-delete-account-modal-only-2026-03-26.md`
+  - `memory-bank/decisions/adr-20260326-delete-account-modal-only.md`
+  - `memory-bank/creative/rnd-delete-account-modal-only.md`
+  - `memory-bank/reflection/cursor-update-proposal-delete-account-modal-only-2026-03-26.md`
+- Синхронизированы ссылки и backlog-формулировки в `tasks.md` под новый target (`Settings.connected`, route-less delete flow).
+
+## Archive Update (2026-03-26, delete-account-modal-only-2026-03-26)
+
+- Архив создан: `memory-bank/archive/2026-03-26T2359-delete-account-modal-only/`
+- Добавлены snapshot-артефакты: README, reflection/ADR/R&D/proposal snapshots, tasks/progress snapshots.
+- В `tasks.md` задача перенесена в `Previous Tasks (Archived)`.
+- Из архива в backlog добавлен follow-up: cleanup `HomeRouteStack` warning в `AppNavigator`.
+
+## Build Update (2026-03-27, DeleteAccount session cleanup hardening D1-D2)
+
+- `useDeleteAccountAction` усилен для cookie transport:
+  - добавлен явный `cookieSessionCleanup` шаг в delete-flow;
+  - дефолтный runtime cleanup вызывает `authApi.logout()` через lazy import (без import-side effects в unit tests).
+- Расширен integration test `useDeleteAccountAction.integration.test.tsx`:
+  - cookie-кейс теперь проверяет не только `DELETE /users/:id`, но и cleanup последовательность (`POST /auth/logout` + clear cookie jar callback).
+- Validation:
+  - `pnpm test -- --runTestsByPath screens/Settings/hooks/useDeleteAccountAction.test.tsx screens/Settings/hooks/useDeleteAccountAction.integration.test.tsx screens/Settings/Settings.connected.test.tsx` ✅
+  - `ReadLints` по изменённым файлам ✅
+
+## Build Update (2026-03-27, DeleteAccount session cleanup hardening D3-D4-D6)
+
+- Закрыт D6: в `satib/screens/Settings/Settings.connected.tsx` создание `ConsoleLogger` стабилизировано через `useMemo`, чтобы избежать нового инстанса на каждый рендер.
+- Закрыт D4: расширен `satib/screens/Settings/Settings.connected.test.tsx` сценарием full happy-path (open delete modal -> confirm -> вызовы delete mutation + signOut).
+- D3 зафиксирован как выполненный по integration coverage bearer cleanup в `satib/screens/Settings/hooks/useDeleteAccountAction.integration.test.tsx`.
+- Validation:
+  - `pnpm jest screens/Settings/Settings.connected.test.tsx screens/Settings/hooks/useDeleteAccountAction.integration.test.tsx` ✅
+  - `ReadLints` по изменённым файлам ✅
+
+## Build Update (2026-03-27, DeleteAccount session cleanup hardening D5)
+
+- Реализован явный error UX для delete-flow:
+  - в `useDeleteAccountAction` добавлен `onDeleteError` callback, вызываемый в `catch` после закрытия confirm modal;
+  - в `Settings.connected` добавлен отдельный `StatusModal` (`testIDPrefix='delete-account-error'`) с текстом ошибки и CTA `Повторить`.
+- Обновлены тесты:
+  - `Settings.connected.test.tsx`: новый сценарий `shows delete-error modal when delete fails`;
+  - `useDeleteAccountAction.test.tsx`: проверка `onDeleteError` при rejected delete.
+- Validation:
+  - `pnpm jest screens/Settings/Settings.connected.test.tsx screens/Settings/hooks/useDeleteAccountAction.test.tsx screens/Settings/hooks/useDeleteAccountAction.integration.test.tsx` ✅
+  - `ReadLints` по изменённым файлам ✅
+
+## Build Update (2026-03-27, DeleteAccount hardening M2-M4 sync)
+
+- Синхронизирован backlog после выполненного D-блока:
+  - `M2` и `M3` отмечены как выполненные (error UX + connected happy/error tests уже реализованы в `Settings.connected` и тестах).
+- Закрыт `M4`:
+  - обновлён `satib/screens/Settings/Settings.integration.fixture.tsx`;
+  - добавлены сценарии `DeleteFlowConfirmOpened` и `DeleteFlowErrorStatus`;
+  - fixture приведён к `StyleSheet.create` (без inline style).
+- Validation:
+  - `pnpm jest screens/Settings/Settings.connected.test.tsx screens/Settings/hooks/useDeleteAccountAction.test.tsx` ✅
+  - `ReadLints` по изменённым файлам ✅
+
+## Build Update (2026-03-27, DeleteAccount hardening M1)
+
+- Закрыт `M1` по Restyle tokens для `ActionModal`:
+  - в `CtaButton` добавлены modal-варианты (`modalPrimary`, `modalSecondary`, `modalDestructive`);
+  - `ctaButtonCatalog` для этих вариантов использует `theme.colors.modalButton*`;
+  - `ActionModal.screen.tsx` переведён с `destructive/secondary` на `modalDestructive/modalSecondary`.
+- Validation:
+  - `pnpm jest components/Modal/ActionModal/ActionModal.fixture.test.tsx components/Molecules/CtaButton/CtaButton.test.tsx screens/Settings/Settings.connected.test.tsx` ✅
+  - `ReadLints` по изменённым файлам ✅
+
+## Build Update (2026-03-27, DeleteAccount hardening M5)
+
+- Добавлен shared helper `parseApiError(err, fallback)` в `satib/api/http/httpError.ts`:
+  - нормализует ошибку к `{ status, message }`;
+  - покрыт тестами в `satib/api/http/httpError.test.ts`.
+- Интеграция helper:
+  - `satib/screens/Settings/Settings.connected.tsx` — delete error modal теперь показывает parsed message вместо фиксированной строки.
+  - `satib/screens/NotificationsSettings/NotificationsSettings.connected.tsx` — добавлен runtime fallback для toggle-ошибок с `StatusModal` и сообщением через `parseApiError`.
+- `useDeleteAccountAction` расширен: `onDeleteError` принимает исходный `error` (`unknown`), чтобы connected-слой мог отрисовать корректное сообщение.
+- Validation:
+  - `pnpm jest api/http/httpError.test.ts screens/Settings/Settings.connected.test.tsx screens/Settings/hooks/useDeleteAccountAction.test.tsx` ✅
+  - `ReadLints` по изменённым файлам ✅
+
+## Build Update (2026-03-27, Follow-up: test for NotificationsSettings error modal)
+
+- Добавлен smoke-тест `satib/screens/NotificationsSettings/NotificationsSettings.connected.test.tsx`:
+  - проверяет, что connected-экран отдаёт базовые viewProps;
+  - и что error `StatusModal` (`notifications-settings-toggle-error`) по умолчанию скрыт.
+- Validation:
+  - `pnpm jest screens/NotificationsSettings/NotificationsSettings.connected.test.tsx api/http/httpError.test.ts screens/Settings/Settings.connected.test.tsx` ✅
+  - `ReadLints` по новому тесту ✅
+
+## Build Update (2026-03-27, my-ads-ads-service-full-actions-2026-03-27 — Phase 1-2)
+
+- Task: `my-ads-ads-service-full-actions-2026-03-27`
+- Phase 1 (API layer):
+  - `satib/api/ads/ads.types.ts` расширен DTO для actions: `DirectPromoteAdDto`, `SelectedTariffDto`, `PromoteAdMethodDto`, response DTO + `paidStatus` в `AdListItemDto`.
+  - `satib/api/ads/adsApi.ts`: добавлены методы:
+    - `promoteAd(adId, payload)` → `POST /ads/{id}/promote`
+    - `bumpFree(adId)` → `POST /ads/{id}/bump-free`
+    - `archiveAd(adId)` → `PATCH /ads/{id}/archive`
+    - логирование подавлено в `test` окружении.
+  - Tests:
+    - `satib/api/ads/adsApi.test.ts` ✅
+    - `pnpm --dir satib exec jest api/ads/adsApi.test.ts --runInBand` ✅
+- Phase 2 (wiring + disable):
+  - `useAdvertisementActions` теперь хранит `selectedAdId` и `isCommandInProgress`;
+  - `ListingActionsModal` получает `isLoading` во время выполнения команд;
+  - `PaymentMethodModal` получает `guard` для блокировки submit при `isCommandInProgress`;
+  - `archive/promote/bump-free` дергают `adsApi.*` и показывают fallback (“В разработке” / “Ошибка”) через existing modal.
+  - Tests:
+    - `pnpm --dir satib exec jest screens/advertisement-screen/hooks/useAdvertisementActions.test.tsx --runInBand` ✅
+    - `pnpm --dir satib exec jest screens/advertisement-screen/Advertisement.connected.test.tsx screens/advertisement-screen/Advertisement.screen.test.tsx --runInBand` ✅
+
+## Build Update (2026-03-27, my-ads-ads-service-full-actions-2026-03-27 — Phase 3)
+
+- Phase 3 (post-mutation list reload + paidStatus plumbing):
+  - `AdvertisementItemModel` расширен: `paidStatus?: string` (для источника `ActivePromotionsModal`).
+  - `useAdvertisementMyAdsPagination`:
+    - маппит `dto.paidStatus` в UI item;
+    - добавлен `reload()` (nonce-trigger) для refetch первой страницы с текущими `status/search/sort`.
+  - `Advertisement.connected.tsx`:
+    - `useAdvertisementActions` получает `onDidMutateList: reload` и `resolvePaidStatusByAdId` (из текущего `items`).
+  - `useAdvertisementActions`:
+    - `ActivePromotionsModal` теперь использует `paidStatus` выбранного объявления (минимальный mapping v1; unknown/empty → “Не подключено”).
+  - Tests:
+    - `pnpm --dir satib exec jest screens/advertisement-screen/Advertisement.connected.test.tsx screens/advertisement-screen/hooks/useAdvertisementActions.test.tsx --runInBand` ✅
+
+## Build Update (2026-03-27, my-ads-ads-service-full-actions-2026-03-27 — Phase 4)
+
+- Phase 4 (ActivePromotions unknown paidStatus + final test gate):
+  - `useAdvertisementActions`:
+    - если для выбранного объявления backend вернул `paidStatus`, который **не маппится** на известные UI-пакеты — открываем «В разработке» с указанием `paidStatus` (как reason/debug info);
+    - `ActivePromotionsModal` остаётся доступной для известных/пустых значений.
+  - Validation (target suite):
+    - `pnpm --dir satib exec jest api/ads/adsApi.test.ts screens/advertisement-screen/Advertisement.connected.test.tsx screens/advertisement-screen/Advertisement.screen.test.tsx screens/advertisement-screen/hooks/useAdvertisementActions.test.tsx --runInBand` ✅
+
+## Build Update (2026-03-27, my-ads-ads-service-full-actions-2026-03-27 — Phase 5: prod list UX)
+
+- `useAdvertisementMyAdsPagination`:
+  - добавлены явные состояния `isListLoading/isFetchingMore/errorText/retry`;
+  - load-more теперь добавляет элементы через `ScrollPaginatedFlatList` `appendItems()` (и хранит `loadedItems` для resolver’ов);
+  - ошибки 401/прочие маппятся через `parseApiError` в user-friendly текст.
+- UI:
+  - добавлен `AdvertisementMyAdsListEmptyState` (loading/error/empty + retry);
+  - “поиск по брендам” удалён: поиск теперь через `AppTextField` в `AdvertisementScreenFilterBar` (query → `search`).
+- Validation:
+  - `pnpm --dir satib exec jest screens/advertisement-screen/Advertisement.connected.test.tsx screens/advertisement-screen/Advertisement.screen.test.tsx --runInBand` ✅
+
+## Build Update (2026-03-27, my-ads-ads-service-full-actions-2026-03-27 — Phase 6: list query tests)
+
+- Tests:
+  - добавлен `satib/screens/advertisement-screen/hooks/useAdvertisementMyAdsPagination.test.tsx`:
+    - проверка query params (`status/search/page/limit`);
+    - appendItems на load-more;
+    - 401 → user-friendly error text;
+    - “С фото” как filter + autofill следующей страницы.
+  - `pnpm --dir satib exec jest screens/advertisement-screen/hooks/useAdvertisementMyAdsPagination.test.tsx --runInBand` ✅
+
+## Build Update (2026-03-27, my-ads-ads-service-full-actions-2026-03-27 — Phase 7: status filter)
+
+- Status filtering:
+  - `AdvertisementStatusesModal` уже выдаёт `id: all|active|moderation|archive` (и `unpublished` остаётся “В разработке”);
+  - `useAdvertisementMyAdsPagination` маппит выбранный статус в `GET /ads/my` `status=ACTIVE|PENDING_MODERATION|ARCHIVED`;
+  - тестом зафиксировано, что смена `selectedStatusId` меняет query params (см. `useAdvertisementMyAdsPagination.test.tsx`).
+
+## Build Update (2026-03-27, my-ads-ads-service-full-actions-2026-03-27 — Phase 8: promote payment mapping)
+
+- Promote method mapping:
+  - `wallet` → `INTERNAL`, `click` → `CLICK`, `payme` → `PAYME`;
+  - `paynet` больше **не маппится молча** в `INTERNAL` — вместо этого показываем «В разработке» (нет backend контракта в `PromoteAdMethodDto`).
+- Tests:
+  - `useAdvertisementActions.test.tsx` расширен: проверка mapping методов + блокировка paynet.
+  - `pnpm --dir satib exec jest screens/advertisement-screen --runInBand` ✅
+
+## Build Update (2026-03-27, my-ads-ads-service-full-actions-2026-03-27 — Phase 9: status labels i18n)
+
+- i18n:
+  - лейблы `AdvertisementStatusesModal` теперь готовятся в `Advertisement.connected.tsx` через Lingui (`t`), а не хардкодятся в `useAdvertisementActions`.
+- Validation:
+  - `pnpm --dir satib exec jest screens/advertisement-screen --runInBand` ✅
+
+## Build Update (2026-03-27, my-ads-ads-service-full-actions-2026-03-27 — Phase 10: wallet insufficient + status counts)
+
+- PaymentMethodModal:
+  - метод `wallet` становится disabled, если `walletAmount < payAmount` (и не выбирается, submit не уходит “в кошелёк”);
+  - добавлено описание “Недостаточно средств”.
+  - тест: `components/Modal/PaymentMethodModal/PaymentMethodModal.integration.test.tsx` ✅
+- Advertisement statuses counts:
+  - счётчики в `AdvertisementStatusesModal` теперь считаются из `loadedItems` (вместо hardcoded).
+  - тест: `screens/advertisement-screen/Advertisement.connected.test.tsx` ✅
+
+## Reflect Update (2026-03-27, delete-account-hardening-2026-03-27)
+
+- Созданы артефакты `/reflect`:
+  - `memory-bank/reflection/reflection-delete-account-hardening-2026-03-27.md`
+  - `memory-bank/decisions/adr-20260327-delete-account-hardening-ui-error-and-modal-tokens.md`
+  - `memory-bank/creative/rnd-20260327-api-error-parsing-and-modal-cta-variants.md`
+  - `memory-bank/reflection/cursor-update-proposal-delete-account-hardening-2026-03-27.md`
+- `memory-bank/decisionLog.md` обновлён ссылками на артефакты.
+- `memory-bank/activeContext.md` обновлён: следующий шаг `/archive`.
+
+## Archive Update (2026-03-27, delete-account-hardening-2026-03-27)
+
+- Архив создан: `memory-bank/archive/2026-03-27T1200-delete-account-hardening/`
+- Добавлены snapshot-артефакты: README, reflection/ADR/R&D/proposal snapshots, tasks/progress snapshots.
+
+## Reflect Update (2026-03-27, my-ads-ads-service-full-actions-2026-03-27)
+
+- Созданы артефакты `/reflect`:
+  - `memory-bank/reflection/reflection-my-ads-ads-service-full-actions-2026-03-27.md`
+  - `memory-bank/decisions/adr-20260327-my-ads-runtime-cache-overlay-and-status-mapping.md`
+  - `memory-bank/creative/rnd-my-ads-runtime-cache-and-status-mapping.md`
+  - `memory-bank/reflection/cursor-update-proposal-my-ads-ads-service-full-actions-2026-03-27.md`
+- `memory-bank/decisionLog.md` обновлен ссылками на новые артефакты.
+- В `tasks.md` добавлены follow-up пункты из reflection (`status countdown refresh`, `promotion icon registry guard test`).
+
+## Archive Update (2026-03-27, my-ads-ads-service-full-actions-2026-03-27)
+
+- Архив создан: `memory-bank/archive/2026-03-27T1300-my-ads-ads-service-full-actions/`
+- Добавлены snapshot-артефакты: README, snapshots RFC/ADR/R&D/reflection/cursor proposal, а также snapshots tasks/progress.
+- Активная задача в `tasks.md` переведена в завершенные с ссылкой на архив; дальнейшие улучшения оставлены в `## Backlog`.
+
+## Build Update (2026-03-27, home-backend-feed-integration-2026-03-27)
+
+- Контекст `/build` восстановлен: `activeContext`, `tasks`, `progress`, RFC/ADR/R&D/creative документы.
+- Добавлен RFC: `memory-bank/rfc/rfc-home-backend-feed-integration-2026-03-27.md`.
+- Реализация выполнена:
+  - `satib/api/ads/*`: добавлены `getAds`, `getRecommendedAds`, тип `AdsCursorPaginationResponseDto`.
+  - `satib/api/categories/*`: добавлен categories client (`tree`, `category by id`).
+  - `satib/screens/Home/hooks/useHomeBackendViewModel.ts`: backend orchestration + fallback на mock VM.
+  - `satib/screens/Home/Home.connected.tsx`: переключен на `useHomeBackendViewModel`.
+- Лимиты применены: `featured/recommendations` ограничены до `120`.
+- Валидация:
+  - `ReadLints` по измененным файлам — без ошибок.
+  - `pnpm test -- screens/Home/Home.screen.test.tsx --runInBand` — passed.
+
+## Build Update (2026-03-27, home-resilient-loading-block-states-2026-03-27)
+
+- Контекст `/build` восстановлен: `activeContext`, `tasks`, `progress`, ADR/R&D/creative, добавлен RFC для нового task_id.
+- Добавлен RFC: `memory-bank/rfc/rfc-home-resilient-loading-block-states-2026-03-27.md`.
+- Реализация (Phase 1/2 + pagination baseline):
+  - `satib/screens/Home/hooks/useHomeBackendViewModel.ts`: block-level state модель (`status.*`, `isInitialLoading`, `isAllEmpty`, `isFetching`), split initial/incremental, cursor load-more callbacks.
+  - `satib/screens/Home/Home.connected.tsx`: проброс resilient-state props в view.
+  - `satib/screens/Home/Home.screen.tsx`: initial fullscreen loader, refresh overlay, per-block loading/empty/error hide rules, global empty state, retry CTA, recommendations load-more button.
+  - `satib/screens/Home/Home.screen.test.tsx`: обновлен рендер с новым props contract.
+- Data-source cleanup:
+  - runtime fallback через `HomeSectionListMockBuilder` удален из `useHomeBackendViewModel`.
+- Валидация:
+  - `ReadLints` по измененным Home-файлам — без ошибок.
+  - `pnpm test -- screens/Home/Home.screen.test.tsx --runInBand` — passed.
+- Осталось в рамках task_id: M6/M7 (mapping hardening), M9 (policy по `/ads/recommended` page-based), M10 (расширить test-matrix под partial/global empty/load-more).
+
+## Build Update (2026-03-27, home-resilient-loading-block-states-2026-03-27, completion pass)
+
+- Завершены оставшиеся пункты: M6, M7, M9, M10.
+- `M6`/`M7`:
+  - подтверждена backend-first runtime модель Home (без runtime fallback на `HomeSectionListMockBuilder`);
+  - в `useHomeBackendViewModel` добавлен hardening маппинга (`safeText`, `resolveCategoryLabel`, устойчивые fallback values для category label/offer/subtitle).
+- `M9`:
+  - обновлен RFC `memory-bank/rfc/rfc-home-resilient-loading-block-states-2026-03-27.md` с явной pagination policy:
+    - `/ads` = cursor load-more feed;
+    - `/ads/recommended` = curated capped list (cap 120), без отдельной page-based догрузки в текущем UX.
+- `M10`:
+  - расширен `satib/screens/Home/Home.screen.test.tsx`:
+    - initial loader;
+    - global empty;
+    - refresh overlay;
+    - partial success (featured hidden on empty);
+    - load-more action visibility/callback.
+- UX fix:
+  - load-more CTA перенесен в `SectionList` footer, чтобы path догрузки был стабильно доступен при virtualized rendering.
+- Валидация:
+  - `ReadLints` по затронутым Home-файлам — без ошибок.
+  - `pnpm test -- screens/Home/Home.screen.test.tsx --runInBand` — passed (6 tests).
+
+## Build Update (2026-03-27, home-resilient-loading-block-states-2026-03-27, UI polish + Cosmos contracts)
+
+- UI polish: Home категории (subcategories carousel)
+  - сетка приведена к 2×2, ширина карточки рассчитывается от `pageWidth` (без больших пустых отступов);
+  - убраны пустые плейсхолдеры на последней странице (без “лишней карточки”), одинарный ряд центрируется;
+  - фон карточки категории детерминирован по `label` (электроника/услуги/транспорт/недвижимость) + fallback;
+  - фоновые изображения сделаны полупрозрачными, чтобы цвет читался; border — “посочнее” в тон фону.
+  - dots индикатор: windowing (показываем ограниченное окно точек + edge/ellipsis), чтобы прогресс читался на 50+ страницах.
+- UI polish: Home featured cards
+  - добавлен индикатор страниц (тот же dots компонент) для `HomeFeaturedHorizontal` с отдельным `testIdPrefix`.
+- Data source split (по уточнению):
+  - `featuredItems` ← `/serverApi/ads/recommended`
+  - `recommendationsItems` ← `/serverApi/ads` (cursor feed) + load-more от `/ads`
+- React Cosmos:
+  - добавлен интерактивный fixture `HomeFeaturedHorizontal.RecommendedFromApiInteractive`:
+    - маппинг payload `/ads/recommended` → `HomeSectionItem[]`
+    - `onPressItem` сохраняет выбранный элемент в state и показывает “что нажали”.
+- Валидация:
+  - `ReadLints` по затронутым файлам — без ошибок.
+  - таргетные тесты: `Home.screen.test.tsx`, `HomeSubcategoriesHorizontalGridCarousel.test.tsx`, `HomeFeaturedHorizontal.test.tsx` — passed.
+
+## Debrief Update (2026-03-30, home-resilient-loading-block-states-2026-03-27, subcategories height animation + ref control)
+
+- Subcategories block:
+  - добавлен организм `HomeSubcategoriesAnimatedBlock` (анимационное изменение высоты: loading → 2 ряда, 1–2 элемента → 1 ряд, 3+ → 2 ряда, empty/error → схлопывание в 0);
+  - вынесена логика в отдельный слой + добавлен `forwardRef` controller (`setVisibleCount/setScenario`) и connected wrapper.
+- React Cosmos:
+  - добавлен `SubcategoriesHeightDebug` (кнопки сценариев + autoplay) для проверки в рантайме.
+- Dev deps:
+  - TypeScript обновлён и выровнен под Expo peer: `typescript ~5.9.3` (lockfile обновлён).
+- Validation:
+  - таргетные тесты Home (`Home.screen.test.tsx`) — passed.
+  - `pnpm -C satib type-check` падает на большом числе legacy TS-ошибок (вне текущего scope).
+
+## Build Update (2026-03-30, home-loading-logger-2026-03-30)
+
+- Добавлен dev-only UI logger:
+  - `satib/core/logger/uiLog.ts` (`[ui]` prefix, поля редактируются через `Logger.redactFields` в `ConsoleLogger`).
+- Home subcategories:
+  - `home.subcategories.state`: transitions по `status`/`count`/`visibleCount` (без дублей);
+  - `home.subcategories.action`: `tap_category`, `scroll_page`, `set_visible_count`.
+- Loading/Error/Empty паттерн:
+  - `HomeGlobalEmptyState` пишет `lee.screen.state` и `lee.screen.action: retry`.
+  - `AdvertisementMyAdsListEmptyState` пишет `lee.screen.state` (loading/error/empty) и `lee.screen.action: retry`.
+- RFC:
+  - `memory-bank/rfc/rfc-home-loading-logger-2026-03-30.md`.
+- Validation:
+  - `pnpm -C satib test Home.screen.test.tsx` ✅
+  - `pnpm -C satib test Advertisement.connected.test.tsx` ✅
+
+- Canonical L/E/E component:
+  - `satib/components/Molecules/Modal/ModalState.tsx` расширен dev-only логированием `lee.screen.state` и `lee.screen.action: retry` (через `uiLogInfo`), опционально через `logContext`.
+  - Это даёт единый слой логирования для большинства modal-екранов/листов, использующих `ModalState`.
+
+## Build Update (2026-03-30, Home RBS microtask)
+
+- Home screen:
+  - добавлен минимальный helper паттерна **Resilient Block Shell (RBS)** в `satib/screens/Home/Home.screen.tsx` и применён к `accordion` (loading → loader, error/empty → hidden);
+  - исправлены зависимости `renderItem` (`useCallback`) чтобы убрать риск stale render при изменениях `status.*`/`vm.*`.
+- Tests:
+  - `pnpm -C satib test Home.screen.test.tsx --runInBand` ✅ (добавлены проверки accordion: loading/empty/error).
+
+## Build Update (2026-03-30, BlockShell standardization)
+
+- Добавлен общий компонент-оболочка для блоков:
+  - `satib/components/Organisms/ResilientBlockShell/ResilientBlockShell.tsx` (policies для empty/error + loader height/minHeight).
+- Home screen:
+  - `accordion/featured/recommendations` переведены на `ResilientBlockShell` вместо локальных `if`.
+- Validation:
+  - `pnpm -C satib test Home.screen.test.tsx --runInBand` ✅
+
+## Build Update (2026-03-30, Cosmos section fixtures for BlockShell)
+
+- Cosmos: добавлены “секционные” fixtures для визуальной проверки `ResilientBlockShell + блок` без целого `HomeView`:
+  - `satib/components/Organisms/HomeFeaturedHorizontal/HomeFeaturedHorizontal.section.fixture.tsx`
+  - `satib/components/Organisms/HomeRecommendationsGrid/HomeRecommendationsGrid.section.fixture.tsx`
+  - `satib/components/Organisms/ResilientBlockShell/ResilientBlockShell.fixture.tsx` (policy coverage: hide/render + empty/error/loading/content)
+- Validation:
+  - `ReadLints` по новым fixture-файлам ✅
+  - таргетные тесты: `Home.screen.test.tsx`, `ResilientBlockShell.test.tsx` ✅
+
+## Debrief Update (2026-03-31, blocks-registry-simplification-2026-03-31)
+
+- Упрощены `Home` и `RealEstateCategory`: удалён слой registry/build для blocks, статус-ключи унифицированы с `kind`, kinds/ids вынесены в конфиги, дедуплицированы `*BlockKind` типы между screen/renderers.
+- Validation:
+  - `pnpm -C satib test -- screens/Home screens/RealEstateCategory` ✅
+- Docs:
+  - Reflection: `memory-bank/reflection/reflection-blocks-registry-simplification-2026-03-31.md`
+  - ADR: `memory-bank/decisions/adr-20260331-blocks-registry-simplification.md`
+  - R&D: `memory-bank/creative/rnd-blocks-registry-vs-tuple-config-2026-03-31.md`
+- Archive:
+  - `memory-bank/archive/2026-03-31T2300-blocks-registry-simplification/`
+
+## Debrief Update (2026-03-31, notifications-render-error)
+
+- Fix: устранён iOS RN креш `Element type is invalid ... got: undefined` на экране `Notifications`.
+  - Root cause: импорт `ConditionalWrapper` из `Home.screen.tsx` (не экспортировался) → в рантайме `undefined`.
+  - Решение: заменено на общий `ScreenOverlayState`, убраны кросс‑импорты `Notifications ↔ Home`, добавлен `isInitialLoading` в `NotificationsViewProps`.
+- Docs:
+  - Reflection: `memory-bank/reflection/reflection-notifications-render-error-2026-03-31.md`
+  - Archive: `memory-bank/archive/2026-03-31T2154-notifications-render-error/`
+
+## Debrief Update (2026-03-31, satib-auth-hybrid-transport-2026-03-31)
+
+- Auth transport:
+  - добавлен режим `hybrid` (`bearer|cookie|hybrid`) в `satib/api/config.ts`;
+  - `axiosClient`: `withCredentials` для cookie/hybrid, `401→refresh→retry once`, hybrid refresh fallback (bearer → cookie);
+  - `authenticatedFetch`: `credentials: include` для cookie/hybrid + refresh через `/auth/refresh`.
+- Auth API:
+  - `authApi` сохраняет `Set-Cookie` не только в cookie, но и в hybrid.
+- UX hardening:
+  - `TokenManager.setTokens` переведён на best-effort persist (`Promise.allSettled`), чтобы side-effect SecureStore не ломал успешный логин.
+- Tests:
+  - таргетные unit-тесты: `authenticatedFetch.test.ts`, `TokenManager.test.ts` — passed.
+- Docs:
+  - Reflection: `memory-bank/reflection/reflection-satib-auth-hybrid-transport-2026-03-31.md`
+  - ADR: `memory-bank/decisions/adr-20260331-auth-transport-hybrid.md`
+  - R&D: `memory-bank/creative/rnd-satib-auth-transport-hybrid-2026-03-31.md`
+
+## Reflect Update (2026-03-31, chats-prod-mock-server-2026-03-31)
+
+- Docs:
+  - Reflection: `memory-bank/reflection/reflection-chats-prod-mock-server-2026-03-31.md`
+  - ADR: `memory-bank/decisions/adr-20260331-chats-prod-mock-server.md`
+  - R&D: `memory-bank/creative/rnd-chats-prod-mock-server-2026-03-31.md`
+- Next: `/archive` для immutable snapshot артефактов задачи.
+
+## Archive Update (2026-04-03, chats-prod-mock-server-2026-03-31)
+
+- Проверен pre-archive checklist: Reflection/ADR/R&D/RFC присутствуют и связаны с task_id.
+- Подтверждены тесты перед архивацией:
+  - `pnpm -C satib exec jest satib/screens/Chats/Chats.connected.test.tsx satib/screens/ChatDialog/ChatDialog.connected.test.tsx --runInBand` ✅
+- Архивная папка и snapshot-артефакты зафиксированы:
+  - `memory-bank/archive/2026-03-31T2359-chats-prod-mock-server/`
+- `memory-bank/tasks.md` синхронизирован:
+  - задача перенесена в `Previous tasks` с ссылкой на архив;
+  - в `Backlog` добавлен follow-up `[discovered-by: archive]` по smoke-контрактным тестам mock-server v1.
+- `memory-bank/activeContext.md` сброшен в состояние готовности к следующей задаче.
+
+## Build Update (2026-04-03, home-requests-integration-2026-04-03 — M3 decomposition)
+
+- Home VM refactor: `useHomeBackendViewModel` декомпозирован на подхуки:
+  - `satib/screens/Home/hooks/useHomeRuntimeSettings.ts` (market/locale + version defaults)
+  - `satib/screens/Home/hooks/useHomeCategoriesData.ts` (categories tree + details)
+  - `satib/screens/Home/hooks/useHomeAdsData.ts` (featured + ads feed + loadMore)
+- Контракт агрегатора сохранён: `HomeBackendViewModelResult` (vm/status/retry/loadMore).
+- Validation (targeted tests):
+  - `pnpm -C satib test -- Home.connected.test.tsx HomeSubcategories.connected.test.tsx` ✅
+
+## Build Update (2026-04-03, home-requests-integration-2026-04-03 — M3.1 retry/refetch policy)
+
+- Retry/refetch policy: добавлены guards против параллельных refetch для Home data hooks:
+  - `satib/screens/Home/hooks/useHomeAdsData.ts` (не рефетчим, если уже `isFetching`/`isFetchingNextPage`)
+  - `satib/screens/Home/hooks/useHomeCategoriesData.ts` (не рефетчим, если уже `isFetching`)
+- Validation (targeted tests):
+  - `pnpm -C satib test -- Home.connected.test.tsx HomeSubcategories.connected.test.tsx` ✅
+
+## Build Update (2026-04-03, home-requests-integration-2026-04-03 — M5 search CTA navigation)
+
+- Home search CTA: `home-search-menu` теперь пытается перейти на выделенный route `Search` (если он зарегистрирован в стеке), иначе делает fallback на `APP_ROUTER.CategoryFilters`.
+  - Код: `satib/screens/Home/Home.connected.tsx`
+- Tests:
+  - `satib/screens/Home/Home.connected.test.tsx` — добавлены кейсы: fallback на `CategoryFilters` и переход на `Search` при наличии route. ✅
+  - `pnpm -C satib test -- Home.connected.test.tsx` ✅
+
+## Build Update (2026-04-03, home-requests-integration-2026-04-03 — M6 unread-count invalidate + no-loop)
+
+- Unread-count query:
+  - добавлен `staleTime: 30_000` в `useNotificationUnreadCountQuery` для снижения лишних refetch.
+- EventBus invalidate:
+  - `Home.connected` теперь делает `invalidateQueries(notificationUnreadCountQueryKey())` только если query не в `fetchStatus: 'fetching'` (guard от лишних invalidate / refetch-loop).
+- Tests:
+  - `satib/screens/Home/Home.connected.test.tsx` — добавлены кейсы на invalidate + guard. ✅
+  - `pnpm -C satib test -- Home.connected.test.tsx` ✅
+
+## Build Update (2026-04-03, home-requests-integration-2026-04-03 — M7 mock-first removal)
+
+- Home использует backend VM как primary путь (`Home.connected` → `useHomeBackendViewModel`), явного mock-first / скрытого fallback на mock не обнаружено.
+
+## Build Update (2026-04-03, home-requests-integration-2026-04-03 — M8 Home integration tests matrix)
+
+- Добавлены интеграционные тесты для backend VM + расширены UI-level тесты:
+  - `satib/screens/Home/hooks/useHomeBackendViewModel.integration.test.tsx`:
+    - happy-path (ads+categories)
+    - settings switch: locale change (`ru` → `en`) влияет на запросы (locale участвует в query key/params)
+  - `satib/screens/Home/Home.screen.test.tsx`:
+    - retry с глобального empty-state (`home-empty-retry-button` → `onRetryAll`)
+    - partial failure: featured error не ломает остальные блоки
+- Validation:
+  - `pnpm -C satib test -- Home.screen.test.tsx useHomeBackendViewModel.integration.test.tsx Home.connected.test.tsx` ✅
+
+## Build Update (2026-04-03, home-requests-integration-2026-04-03 — M9 verify)
+
+- Targeted verification:
+  - `pnpm -C satib test -- Home.connected.test.tsx Home.screen.test.tsx useHomeBackendViewModel.integration.test.tsx HomeSubcategories.connected.test.tsx` ✅
+
+## Build Update (2026-04-03, home-requests-integration-2026-04-03 — M1/M2/M2.1 closeout)
+
+- Docs (M1): RFC обновлён — зафиксированы источники truth для `market/locale/version` и подтверждён in-scope API inventory.
+- Runtime settings (M2):
+  - `market` из `MarketContext` участвует в query params/keys и покрыт тестом.
+  - `locale` из Lingui `i18n.locale` участвует в query params/keys и покрыт тестом.
+- API version (M2.1):
+  - `version=24` вынесен в `satib/api/config.ts` (`SATIB_API_VERSION_TREE`, `SATIB_API_VERSION_BY_ID`), Home больше не хардкодит.
+- Tests:
+  - `pnpm -C satib test -- useHomeBackendViewModel.integration.test.tsx` ✅
+
+## Build Update (2026-04-03, notifications-global-state-push-ux-2026-04-03 — Phase A)
+
+- Мост Expo → тот же `EventBus`: `AppWrapper` передаёт `eventBus` в `PushNotificationsRuntime`; foreground `onNotificationReceived` → `normalizeExpoPushToPushReceivedMeta` → `emit('push:received', meta)` (при `isSignedIn`, как и регистрация токена).
+- Нормализатор: в allowlist добавлен **`messageId`** (совместимость с `PushRouter` для chat-пушей).
+- Тесты: `expoPushNormalize.test.ts`, расширен `PushRouter.test.ts` (`search_update`), smoke `AppCoreProvider.reactors.test.tsx` (`push:received` notification → `notifications:invalidate`).
+- Validation: `pnpm exec jest core/notifications/expoPushNormalize.test.ts core/push/PushRouter.test.ts core/react/AppCoreProvider.reactors.test.tsx` (satib) ✅
+
+## Build Update (2026-04-03, notifications-global-state-push-ux-2026-04-03 — Phase B1)
+
+- **MMKV staging:** `satib/core/notifications/pushNotificationStaging.ts` — очередь продуктовых пушей (`type === 'notification'`), дедуп по id, лимит 50; гость — только id/время без title/body (EC-01); очистка при **logout** (EC-10).
+- **Мост:** `PushNotificationsRuntime` — слушатель доставки **всегда** (не только signed-in); запись в staging; `push:received` в шину — по-прежнему только при `isSignedIn`; регистрация токена — отдельный effect при signed-in.
+- **Inbox:** `Notifications.connected` — `useFocusEffect` → `clearPushStagingStore` (TC-B3).
+- **Тесты:** `pushNotificationStaging.test.ts`, мок `useFocusEffect` + кейс TC-B3 в `Notifications.connected.test.tsx`.
+- **Импорт:** экран тянет `clearPushStagingStore` из `pushNotificationStaging.ts` напрямую (избежать side-effect барабана `index` → `PushNotificationsRuntime` в Jest).
+- **Отложено в B3:** `POST .../read` при навигации с **Home**-модалки (см. tasks B1 пометку).

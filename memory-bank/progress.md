@@ -1,3 +1,10 @@
+## Archive — `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` (2026-04-04)
+
+- **Папка:** `memory-bank/archive/2026-04-04T2100-profile-stack-balance-rntl-notifications-deeplink-2026-04-04/` — README, снимки RFC / ADR / R&D / reflection / cursor proposal / tasks-фрагмент / полный `progress.md` на момент архива.
+- **RFC / hub:** статус archived; Document links → archive path; feature hub — строка Archive + снимок tasks.
+- **tasks.md:** эпик перенесён в **Reflect complete (2026-04-04)**; активный детальный план удалён (сохранён в snapshot).
+- **Backlog [discovered-by: archive]:** Maestro e2e tap по push с `actionUrl`.
+
 ## Reflect — `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` (2026-04-04)
 
 - **Reflection:** `memory-bank/reflection/reflection-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md` — итог B1–B3, риски, interim Q1–Q2, next `/archive`.

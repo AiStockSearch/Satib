@@ -6,7 +6,7 @@
 |----------|------|
 | **RFC** | `memory-bank/rfc/rfc-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md` |
 | **Backend handoff (OpenAPI gaps)** | `memory-bank/backend-handoff-users-service-openapi-gaps-2026-04-04.md` |
-| **Tasks / микротаски** | `memory-bank/tasks.md` → Active Tasks (this sprint) |
+| **Tasks / микротаски (снимок)** | `memory-bank/archive/2026-04-04T2100-profile-stack-balance-rntl-notifications-deeplink-2026-04-04/tasks-2026-04-04-profile-stack-bundle-snapshot.md` |
 | **Users-service (база)** | `memory-bank/rfc/rfc-users-service-profile-stack-2026-03-26.md`, `memory-bank/decisions/adr-20260326-users-service-profile-stack.md` |
 | **Notifications MVP** | `memory-bank/rfc/rfc-notifications-backend-integration-2026-03-25.md`, `memory-bank/decisions/adr-20260325-notifications-backend-integration.md` |
 | **Deep-link `actionUrl` (B3)** | `memory-bank/decisions/adr-20260404-notifications-action-url-deeplink.md` |
@@ -15,6 +15,6 @@
 | **Cursor proposal** | `memory-bank/reflection/cursor-update-proposal-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md` |
 | **Push / EC-08** | `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md` |
 | **R&D (users)** | `memory-bank/creative/rnd-users-service-profile-stack-2026-03-26.md` |
-| **Archive (после /archive)** | `memory-bank/archive/<ISO>-profile-stack-balance-rntl-notifications-deeplink-2026-04-04/` — когда появится |
+| **Archive** | `memory-bank/archive/2026-04-04T2100-profile-stack-balance-rntl-notifications-deeplink-2026-04-04/README.md` |
 
 **Опционально позже:** `brief.md`, `contracts.md`, `test-matrix.md` — по playbook `memory-bank/features/README.md`.
