@@ -1,8 +1,10 @@
+import { useTheme } from '@shopify/restyle';
 import React, { memo, useMemo, useRef, useState } from 'react';
 import { PanResponder, StyleSheet, View } from 'react-native';
 import { Typography } from '@/components/Typography';
 import { NumericRangeInputs } from '@/components/Molecules/NumericRangeInputs/NumericRangeInputs';
 import { PriceRangeSlider } from '@/components/Molecules/PriceRangeSlider/PriceRangeSlider';
+import type { AppRestyleTheme } from '@/theme';
 import { s } from '@/utils/scale';
 import {
   PRICE_MAX_LIMIT,
@@ -28,6 +30,15 @@ export const PriceFilterBlock = memo(function PriceFilterBlock({
   onSetMinPrice,
   onSetMaxPrice,
 }: PriceFilterBlockProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = useMemo(
+    () =>
+      StyleSheet.create({
+        container: { gap: s(8) },
+        label: { color: theme.colors.categoryFilterPrimaryText, fontSize: 16, lineHeight: 18 },
+      }),
+    [theme.colors]
+  );
   const [priceTrackWidth, setPriceTrackWidth] = useState(0);
   const minStartPercentRef = useRef(0);
   const maxStartPercentRef = useRef(100);
@@ -165,10 +176,5 @@ export const PriceFilterBlock = memo(function PriceFilterBlock({
       />
     </View>
   );
-});
-
-const styles = StyleSheet.create({
-  container: { gap: s(8) },
-  label: { color: '#242424',fontSize: 16,lineHeight: 18 },
 });
 

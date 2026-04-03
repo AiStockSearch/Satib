@@ -1,3 +1,18 @@
+## /build — Crystal Phase E residual (`crystal-phase-e-residual-2026-04-06`) — E-M0 + E-M4 (2026-04-06)
+
+- **E-M0 (RF-C1):** `rg '@shopify/polaris-tokens'` в `satib` — только `satib/theme/restyleTheme.ts`.
+- **E-M4:** семантика **`categoryFilterSectionBorder`**, **`categoryFilterPrimaryText`**, **`categoryFilterSecondaryText`**, **`categoryFilterChevronTint`**, **`categoryFilterFieldSurface`** в `restyleTheme.ts`; миграция `CategoryFilters.screen` (Restyle canvas/footer/CTA вместо ThemedView+hex), `FilterAccordionBlock`, `ProcessorAccordionBlock`, `PriceFilterBlock`, `CategoryFilters.itemRenderers` (цвет подписи exchange).
+- **Тесты:** `pnpm test -- CategoryFilters` — 13 suites, 48 tests green.
+- **Дальше:** E-M1 (компоненты listing/home organisms + fixtures), E-M2/E-M3/E-M5 (остаточные hex в tests/fixtures и организмах), E-M6 (RFC таблица после E-M5).
+
+## /build — Reviews hub (overlay + infinite + tabs + API client) (2026-04-05)
+
+- **Контекст:** в Memory Bank не было отдельного RFC на эпик; реализация по запросу продукта (см. сессию в репо): экран отзывов как у Home/Notifications — `ScreenOverlayState`, pull-to-refresh, `onEndReached` + `useInfiniteQuery`, вкладки «Обо мне» / «Мои оценки», клиент `listReviewsByBuyer` → `GET /reviews/by-buyer/:buyerId` (контракт зеркален `by-seller`).
+- **Код:** `satib/screens/Reviews/` (`data/useReviewsInfiniteQueries`, `hooks/buildReviewsOverlayMode`, `Reviews.connected/screen/types`, `ReviewsHubTabs`, Restyle в карточках/сводке), `satib/api/reviews/reviewsEndpoints.ts` + `reviewsApi.ts`, `ReviewReplyModal` — до 4000 символов / 10 строк.
+- **i18n:** `pnpm exec lingui extract` (каталоги обновлены; полный EN — отдельный проход).
+- **Тесты:** `pnpm test -- "screens/Reviews|api/reviews/reviewsApi"` — 6 suites, 25 tests green (известные act-предупреждения RQ/модалок в connected test).
+- **Backlog:** зафиксировано в `tasks.md` — бэкенд должен реально отдавать `by-buyer`; опционально `pnpm run compile` перед релизом; интеграционный тест цепочки report — уже был в backlog.
+
 ## Archive — `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` (2026-04-04)
 
 - **Папка:** `memory-bank/archive/2026-04-04T2100-profile-stack-balance-rntl-notifications-deeplink-2026-04-04/` — README, снимки RFC / ADR / R&D / reflection / cursor proposal / tasks-фрагмент / полный `progress.md` на момент архива.

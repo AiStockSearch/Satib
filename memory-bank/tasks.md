@@ -1,10 +1,11 @@
 # Tasks & Backlog
 
-**Status**: 🔄 **Crystal Phase E** (inventory); **последний /archive:** `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` → `archive/2026-04-04T2100-profile-stack-balance-rntl-notifications-deeplink-2026-04-04/`  
-**Updated**: 2026-04-04 (`/archive` profile-stack bundle)
+**Status**: 🔄 **Crystal Phase E** (inventory → **active close-out:** `crystal-phase-e-residual-2026-04-06`); **последний /archive:** `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` → `archive/2026-04-04T2100-profile-stack-balance-rntl-notifications-deeplink-2026-04-04/`  
+**Updated**: 2026-04-06 (`/build` crystal-phase-e E-M0 + E-M4)
 
 ### Crystal Phase E — full hex elimination (inventory)
 
+- **Активный чеклист закрытия:** § **Active Tasks** → задача **`crystal-phase-e-residual-2026-04-06`** (микротаски **E-M0–E-M6**).
 - **Инвентаризация:** поиск `#[0-9A-Fa-f]{3,8}` в `satib/**/*.{ts,tsx}` → десятки файлов (фильтры, маркетинг, платежи, fixtures, map picker и т.д.); сгруппировано по волнам **E1–E9** в RFC `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md` §Phase E.
 - **Сделано в коде (сессия):** расширение `satib/theme/restyleTheme.ts` (`modalTextField*`, `wallet*`, `chat*`, `chatDialog*`, `chatsHub*`, `chatSupport*`, `legalFooter*`, `tabCtaGlyph`); миграции: `StatusModal`, `ReviewActionsModal`, `FallbackIcon`, `ModalTextField`, `ListingActionsModal` + `destructive` / `useAdvertisementActions`, wallet organisms, `MyWallet`, `ChatListItem`, `ChatDialog`/`Chats`/`ChatSupportCard`, `LegalFooter`, `ExternalLink` social, `AppBottomTabs.styles` (именованные `black`/`white` для shadow), `constants/Colors.ts` как shim от темы; тесты: `renderWithRestyle` / правки моков `AppHeader`, `useAdvertisementActions` (7× `useModalVisible`), `SortingModal.integration`.
 - **Сессия 2026-03-24 (`/build` E5+):** `restyleTheme` — `settingsPhoneAccentBar`, семантика модалки выбора источника аватара, SVG overlay через `buildAvatarUploadOverlaySvg`; `RequisitesSettings` на `useTheme` (без `useColorScheme` в connected); `AvatarUpload.view` + overlay; `SettingsFormTextField` / `SettingsFormSelectRow` — дефолты из темы; удалён неиспользуемый `AvatarUpload.colors.ts`; тесты с `AppRestyleProvider`.
@@ -118,6 +119,26 @@
 ---
 
 ## Active Tasks (This Sprint)
+
+- [ ] **Crystal Phase E — residual hex elimination (close-out)** [task_id: `crystal-phase-e-residual-2026-04-06`; **/microtasks 2026-04-06**]
+  - **SoT:** `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md` §**Phase E** (волны E1–E9), §**4.2** Acceptance criteria миграции.
+  - **Цель:** довести app-layer `satib` до контрольных `rg` (Polaris только в `restyleTheme.ts`; hex/rgba → 0 в целевых зонах); синхронизировать статус вольн в RFC-таблице после прохода.
+  - **Не в scope:** Open Q1 Maestro темы (уже в Backlog); Open Q2 codegen union (Backlog).
+
+  ### Microtasks
+
+  - [x] **E-M0.** Верификация **RF-C1:** `rg '@shopify/polaris-tokens' satib --glob '*.{ts,tsx}'` — вхождения **только** в `satib/theme/restyleTheme.ts` (scope: **mobile**, depends: —, DoD: 0 совпадений вне файла темы). ✅ **/build 2026-04-06**
+  - [ ] **E-M1.** Волна **E4** (listing / advertisement / Details): убрать остаточный `#hex` / `rgba(` в компонентах и fixtures зоны объявлений/деталей (scope: **mobile**, depends: **E-M0**, DoD: `rg '#[0-9A-Fa-f]{3,8}\\b|rgba\\(' satib --glob '*.{ts,tsx}'` по путям `screens/Details`, `screens/Advertisement`, `components/**/Listing*`, `components/**/Home*Card*` и смежным — 0 **или** явный список остатков в комментарии PR). *Снимок 2026-04-06:* `screens/Details` + `screens/Advertisement` — 0; **остаток** — `components` (Listing*, Home*Grid*, fixtures, SortSelectWithSearch, …).*
+  - [ ] **E-M2.** Волна **E5** (Notifications / Settings / Profile): остаточный hex → семантика `AppRestyleTheme` (scope: **mobile**, depends: **E-M0**, DoD: `rg` по `screens/Notifications`, `screens/Settings`, `screens/Profile` + связанным organisms из inventory = 0). *Снимок 2026-04-06:* в **`.tsx` экранов** Settings/Profile — 0; **остаток** — Notifications `*.fixture.tsx` / `*.test.tsx` / hooks tests (пойдёт в E-M5).*
+  - [ ] **E-M3.** Хвост **Reviews + home / payments / favorites / filter blocks** (см. шапка Crystal): точечная зачистка per-path `rg` (scope: **mobile**, depends: **E-M0**, DoD: зоны `screens/Reviews`, `screens/Home`, `screens/Favorites`, `screens/Payments`, блоки фильтров из §Phase E — 0 hex в `.tsx` стилях). *Фильтры (экран + организмы) закрыты в E-M4; остаток — fixtures/tests Home/Favorites/Payments и `components/Organisms/*` вне CategoryFilters.*
+  - [x] **E-M4.** Волна **E6** (`CategoryFilters*`, map picker): остатки в `satib/screens/CategoryFilters*` и `*.styles.ts` карты (scope: **mobile**, depends: **E-M0**, DoD: `rg` по зоне = 0). ✅ **/build 2026-04-06** — токены `categoryFilter*` в `restyleTheme.ts`; `CategoryFilters.screen`, `FilterAccordionBlock`, `ProcessorAccordionBlock`, `PriceFilterBlock`, `itemRenderers`; `rg` по `screens/CategoryFilters*` + `CategoryFiltersMapPicker` `*.{ts,tsx}` = 0; Jest `pnpm test -- CategoryFilters` green.
+  - [ ] **E-M5.** Волна **E9:** `*.test.tsx`, `*.fixture.tsx`, `*.integration.fixture.tsx` — без произвольного hex/rgba (кроме явного allowlist в теме/ADR) (scope: **tests**, depends: **E-M1–E-M4** желательно до; можно параллелить с E-M0, DoD: `rg` по glob тестов/фикстур = 0).
+  - [ ] **E-M6.** **Docs:** обновить таблицу статусов вольн **E1–E9** в RFC §Phase E и одну строку в `memory-bank/progress.md` (scope: **docs**, depends: **E-M5**, DoD: RFC и progress согласованы с фактом `rg`).
+
+- [x] **Reviews hub — overlay, infinite scroll, вкладки «Обо мне»/«Мои оценки», Restyle, Lingui, клиент `by-buyer`** [task_id: `reviews-hub-2026-04-05`; **/build 2026-04-05**]
+  - **Код:** `satib/screens/Reviews/*`, `satib/api/reviews` (`listReviewsByBuyer`, path `/reviews/by-buyer/:id`), `ReviewReplyModal` (длинный ответ), Cosmos `Reviews.integration.fixture.tsx`.
+  - **Тесты:** `pnpm test -- "screens/Reviews|api/reviews/reviewsApi"` — green.
+  - **Follow-up:** бэкенд `GET /reviews/by-buyer` → **Backlog**; при закрытии эпика — `/reflect` + проверить Crystal E хвост `reviews` в tasks шапке.
 
 - [x] **Mobile: NotificationsSettings — `GET/PATCH /notification/settings`** (email / sms / inApp) [task_id: `notifications-settings-api-2026-04-03`; **VAN 2026-04-03**]
   - **Сложность:** Level 2 (api + React Query + connected; гранулярные toggles остаются local-only по ADR локальных toggles).
@@ -705,6 +726,8 @@
 
 ## Backlog (Future Sprints)
 
+- [ ] [high] [discovered-by: build] **Reviews service:** реализовать и задокументировать в OpenAPI **`GET /reviews/by-buyer/:buyerId`** (курсорная пагинация как у `by-seller`), иначе вкладка «Мои оценки» в приложении отдаёт ошибку. Scope: backend | handoff. Клиент: `satib/api/reviews/reviewsApi.ts` → `listReviewsByBuyer`.
+
 - [ ] [low] [discovered-by: reflect] **Satib `pnpm run type-check`:** полный `tsc --noEmit` в `satib` падает на legacy fixtures/tests вне эпика `profile-stack-balance-rntl-notifications-deeplink-2026-04-04`; модули уведомлений после B3 точечно чисты — отдельный tech-debt спринт или поэтапное исправление. Scope: mobile | tests.
 
 - [ ] [medium] [discovered-by: reflect] **Notifications `actionUrl` + linking:** свести whitelist `resolveNotificationActionUrl` и React Navigation `linking` config в один источник правды (shared map / codegen), чтобы не расходились пути и схемы. Scope: mobile.
@@ -810,7 +833,7 @@
 
 - [ ] **Crystal (optional):** Maestro smoke на смену системной темы (когда будет эталонный экран + стабильные `testID`) — см. RFC Open Questions (scope: tests, priority: low) [discovered-by: sync_rfc]
 - [x] **Tests:** unit tests для `remTokenToPx` (NaN, пустая строка, не-`rem`) — вынести pure-функцию из `restyleTheme.ts` при необходимости (scope: tests, priority: low) [discovered-by: microtasks] — **`satib/theme/remTokenToPx.ts`** + **`remTokenToPx.test.ts`**; `restyleTheme` импортирует helper; `pnpm test -- theme/remTokenToPx.test.ts` ✅
-- [ ] **Mobile:** Crystal **wave 4+**: чаты, профиль, категории/фильтры, прочие модалки — инвентаризация hex после закрытия RF-C3c (scope: mobile, priority: medium) [discovered-by: microtasks]
+- [ ] **Mobile:** Crystal **wave 4+** — выполнять через **Active Tasks → `crystal-phase-e-residual-2026-04-06` (E-M1–E-M4)**; этот пункт — legacy-якорь на чаты/профиль/фильтры/модалки (scope: mobile, priority: medium) [discovered-by: microtasks]
 - [ ] **Shared (optional):** строгий union ключей `colors` / codegen от Polaris — RFC Open Q2 (scope: shared, priority: low) [discovered-by: microtasks]
 
 - [ ] Chat modal parity: подключить `ChatContextActionsModal` и `ChatCategoriesModal` в реальный `ChatDialog` flow (вместо fallback/legacy сценариев), добавить integration tests на action/callback chain (scope: mobile, priority: medium) [discovered-by: microtasks]

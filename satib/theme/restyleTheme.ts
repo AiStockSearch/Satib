@@ -365,6 +365,12 @@ function buildAppRestyleTheme(slice: PolarisThemeSlice, scheme: 'light' | 'dark'
       advertisementHeaderCartBadgeBg: c['color-bg-fill-critical'],
       advertisementHeaderCartBadgeLabel: c['color-text-critical-on-bg-fill'],
       advertisementFilterHairlineBorder: c['color-border'],
+      /** CategoryFilters — accordion / processor / price rows (Crystal E6 residual) */
+      categoryFilterSectionBorder: c['color-border-secondary'],
+      categoryFilterPrimaryText: c['color-text'],
+      categoryFilterSecondaryText: c['color-text-secondary'],
+      categoryFilterChevronTint: c['color-icon-secondary'],
+      categoryFilterFieldSurface: c['color-bg-surface'],
       advertisementCardMediaOverlay: c['color-bg-fill-transparent-secondary'],
       /** Listing action rows (advertisement list item) */
       listingModerationActionTrayBg: c['color-bg-fill-secondary'],

@@ -27,6 +27,7 @@ type RenderContext = {
   isModelExpanded: boolean;
   manufacturerSummary: string;
   modelSummary: string;
+  categoryFilterPrimaryTextColor: string;
   onOpenCategoryModal: () => void;
   onOpenLocationSourceModal: () => void;
   onSetMinPrice: (value: string) => void;
@@ -59,6 +60,7 @@ export function createCategoryFiltersItemRenderers(ctx: RenderContext): Renderer
     isModelExpanded,
     manufacturerSummary,
     modelSummary,
+    categoryFilterPrimaryTextColor,
     onOpenCategoryModal,
     onOpenLocationSourceModal,
     onSetMinPrice,
@@ -219,7 +221,10 @@ export function createCategoryFiltersItemRenderers(ctx: RenderContext): Renderer
     exchange: () => (
       <View style={styles.rowBlock}>
         <View style={styles.switchRow}>
-          <Typography weight='light' style={styles.label}>
+          <Typography
+            weight='light'
+            style={[styles.label, { color: categoryFilterPrimaryTextColor }]}
+          >
             {vm.exchangeLabel}
           </Typography>
           <SmoothToggleSwitch
@@ -235,7 +240,7 @@ export function createCategoryFiltersItemRenderers(ctx: RenderContext): Renderer
 
 const styles = StyleSheet.create({
   rowBlock: { paddingTop: s(20), gap: s(8) },
-  label: { color: '#242424',fontSize: 16,lineHeight: 18 },
+  label: { fontSize: 16, lineHeight: 18 },
   diagonalCheckboxList: { gap: s(4), paddingTop: s(2),paddingLeft: s(12) },
   switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
 });
