@@ -6,7 +6,7 @@ import { StyleSheet, View } from 'react-native';
 
 import type { HomeStackParamList } from '@/navigation/types';
 import { useNotificationUnreadCountQuery, notificationUnreadCountQueryKey } from '@/api/notification';
-import { ActionModal } from '@/components/Modal/ActionModal';
+import { PushNotificationPromptModal } from '@/screens/Home/components/PushNotificationPromptModal';
 import { useEventBusListener } from '@/core/react/AppCoreProvider';
 import { useQueryClient } from '@tanstack/react-query';
 import { APP_ROUTER } from '@/constants/ROUTER';
@@ -59,10 +59,8 @@ export function HomeScreen({ navigation }: Props) {
       fallbackDescription: i18n._(t`Откройте список уведомлений, чтобы увидеть детали.`),
       loadingTitle: i18n._(t`Загрузка…`),
       loadingDescription: i18n._(t`Получаем текст уведомления…`),
-      primaryGoToList: i18n._(t`Перейти`),
-      primaryReadNext: i18n._(t`Далее`),
+      primaryGoToMessage: i18n._(t`Перейти к сообщению`),
       secondaryLabel: i18n._(t`Закрыть`),
-      formatQueueProgress: (current: number, total: number) => i18n._(t`${current} из ${total}`),
     }),
     [i18n]
   );
@@ -108,10 +106,14 @@ export function HomeScreen({ navigation }: Props) {
         appHeaderRightActions={appHeaderRightActions}
         onPressSearchMenu={onPressSearchMenu}
       />
-      <ActionModal
+      <PushNotificationPromptModal
         visible={pushPrompt.modalVisible}
         title={pushPrompt.modalTitle}
-        description={pushPrompt.modalDescription}
+        body={pushPrompt.modalBody}
+        queueCurrent={pushPrompt.queueCurrent}
+        queueTotal={pushPrompt.queueTotal}
+        onQueuePrev={pushPrompt.onQueuePrev}
+        onQueueNext={pushPrompt.onQueueNext}
         primaryLabel={pushPrompt.primaryLabel}
         secondaryLabel={pushPrompt.secondaryLabel}
         onPrimaryPress={pushPrompt.onPrimaryPress}

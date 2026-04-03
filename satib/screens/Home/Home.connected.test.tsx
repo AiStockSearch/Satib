@@ -7,16 +7,20 @@ import { LinguiProvider } from '../../i18n/LinguiProvider';
 
 import { HomeScreen } from './Home.connected';
 
-jest.mock('@/components/Modal/ActionModal', () => ({
-  ActionModal: () => null,
+jest.mock('@/screens/Home/components/PushNotificationPromptModal', () => ({
+  PushNotificationPromptModal: () => null,
 }));
 
 jest.mock('./hooks', () => ({
   useHomeNotificationPushPrompt: () => ({
     modalVisible: false,
     modalTitle: '',
-    modalDescription: '',
-    primaryLabel: 'Перейти',
+    modalBody: '',
+    queueCurrent: 1,
+    queueTotal: 1,
+    onQueuePrev: () => undefined,
+    onQueueNext: () => undefined,
+    primaryLabel: 'Перейти к сообщению',
     secondaryLabel: 'Закрыть',
     onPrimaryPress: () => undefined,
     onSecondaryPress: () => undefined,

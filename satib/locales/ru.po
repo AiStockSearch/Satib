@@ -177,8 +177,8 @@ msgid "{0} бонусов за это пополнение!"
 msgstr "{0} бонусов за это пополнение!"
 
 #: screens/Home/Home.connected.tsx:65
-msgid "{current} из {total}"
-msgstr "{current} из {total}"
+#~ msgid "{current} из {total}"
+#~ msgstr "{current} из {total}"
 
 #: components/Organisms/LegalFooter/LegalFooter.tsx:71
 msgid "© Satib, 2026. Все права защищены."
@@ -592,8 +592,8 @@ msgid "Готово"
 msgstr "Готово"
 
 #: screens/Home/Home.connected.tsx:63
-msgid "Далее"
-msgstr "Далее"
+#~ msgid "Далее"
+#~ msgstr "Далее"
 
 #: screens/Payments/Payments.connected.tsx:115
 msgid "Действует до"
@@ -603,7 +603,7 @@ msgstr "Действует до"
 #~ msgid "Детали"
 #~ msgstr "Детали"
 
-#: screens/Home/Home.connected.tsx:96
+#: screens/Home/Home.connected.tsx:94
 msgid "Добавьте объявление"
 msgstr "Добавьте объявление"
 
@@ -659,7 +659,7 @@ msgstr "Если у вас есть вопросы или предложения
 msgid "За городом, охраняемый посёлок"
 msgstr "За городом, охраняемый посёлок"
 
-#: screens/Home/Home.connected.tsx:92
+#: screens/Home/Home.connected.tsx:90
 #: screens/Notifications/Notifications.connected.tsx:44
 msgid "Загрузка..."
 msgstr "Загрузка..."
@@ -684,7 +684,7 @@ msgstr "Загрузка…"
 #: screens/Chats/Chats.connected.tsx:170
 #: screens/Chats/Chats.connected.tsx:181
 #: screens/CreateListingScreen.tsx:67
-#: screens/Home/Home.connected.tsx:64
+#: screens/Home/Home.connected.tsx:63
 #: screens/Notifications/Notifications.connected.tsx:48
 #: screens/Payments/components/PaymentsSearchModal/PaymentsSearchModal.tsx:59
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:145
@@ -972,7 +972,7 @@ msgstr "Наша команда поддержки всегда готова п�
 msgid "Наши ценности"
 msgstr "Наши ценности"
 
-#: screens/Home/Home.connected.tsx:94
+#: screens/Home/Home.connected.tsx:92
 #: screens/Notifications/Notifications.connected.tsx:45
 msgid "Не надо печалиться, мы уже работаем над этим делом и готовим списки для отображения"
 msgstr "Не надо печалиться, мы уже работаем над этим делом и готовим списки для отображения"
@@ -1087,7 +1087,7 @@ msgstr "Новые"
 msgid "Новые объявления не найдены"
 msgstr "Новые объявления не найдены"
 
-#: screens/Home/Home.connected.tsx:97
+#: screens/Home/Home.connected.tsx:95
 msgid "Новые объявления появятся позже в этом разделе после модерации и утверждения"
 msgstr "Новые объявления появятся позже в этом разделе после модерации и утверждения"
 
@@ -1275,12 +1275,16 @@ msgid "Пароль"
 msgstr "Пароль"
 
 #: screens/Home/Home.connected.tsx:62
-msgid "Перейти"
-msgstr "Перейти"
+#~ msgid "Перейти"
+#~ msgstr "Перейти"
 
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:128
 msgid "Перейти в центр города"
 msgstr "Перейти в центр города"
+
+#: screens/Home/Home.connected.tsx:62
+msgid "Перейти к сообщению"
+msgstr "Перейти к сообщению"
 
 #: screens/ProfileScreen.tsx:15
 #~ msgid "Переключить язык"
@@ -1374,6 +1378,10 @@ msgstr "Положительные"
 #: screens/Home/Home.connected.tsx:61
 msgid "Получаем текст уведомления…"
 msgstr "Получаем текст уведомления…"
+
+#: screens/Home/Home.connected.tsx:64
+#~ msgid "Получено"
+#~ msgstr "Получено"
 
 #: screens/SignInSmsStart/useSignInSmsStartFlow.ts:150
 #: screens/SignInSmsStart/useSignInSmsStartFlow.ts:150
@@ -1475,6 +1483,10 @@ msgstr "Простота и удобство"
 #: screens/About/About.connected.tsx:100
 msgid "Профессиональная поддержка"
 msgstr "Профессиональная поддержка"
+
+#: screens/Home/Home.connected.tsx:65
+#~ msgid "Прочитано"
+#~ msgstr "Прочитано"
 
 #: screens/Notifications/Notifications.connected.tsx:46
 msgid "Прочитать всё"

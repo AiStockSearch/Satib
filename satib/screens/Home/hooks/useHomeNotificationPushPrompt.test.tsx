@@ -81,10 +81,8 @@ const copy = {
   fallbackDescription: 'FD',
   loadingTitle: 'LT',
   loadingDescription: 'LD',
-  primaryGoToList: 'Go',
-  primaryReadNext: 'Next',
+  primaryGoToMessage: 'GoMsg',
   secondaryLabel: 'Close',
-  formatQueueProgress: (c: number, t: number) => `${c}/${t}`,
 };
 
 function wrapper({ children }: { children: React.ReactNode }) {
@@ -124,7 +122,7 @@ describe('useHomeNotificationPushPrompt', () => {
     await waitFor(() => {
       expect(result.current.modalTitle).toBe('Feed T');
     });
-    expect(result.current.modalDescription).toContain('Feed M');
+    expect(result.current.modalBody).toContain('Feed M');
   });
 
   it('does not show modal when signed out (TC-D1)', () => {
@@ -166,6 +164,41 @@ describe('useHomeNotificationPushPrompt', () => {
     expect(mockMarkRead).toHaveBeenCalledWith('n1');
   });
 
+  it('queue pager switches preview without markRead (E2 peek)', async () => {
+    recordPushStagingFromDelivery({
+      meta: { type: 'notification', chatId: PUSH_NON_CHAT_CHAT_ID, eventId: 'n1' },
+      notification: notifMinimal(),
+      isSignedIn: true,
+    });
+    recordPushStagingFromDelivery({
+      meta: { type: 'notification', chatId: PUSH_NON_CHAT_CHAT_ID, eventId: 'n2' },
+      notification: notifMinimal(),
+      isSignedIn: true,
+    });
+
+    const nav = { navigate: jest.fn() } as any;
+    const { result } = renderHook(() => useHomeNotificationPushPrompt(nav, copy), { wrapper });
+
+    await waitFor(() => {
+      expect(result.current.modalVisible).toBe(true);
+    });
+    expect(result.current.queueTotal).toBe(2);
+    await waitFor(() => {
+      // После подстановки из feed: n2 → Second (новее в начале очереди).
+      expect(result.current.modalTitle).toBe('Second');
+    });
+
+    await act(async () => {
+      result.current.onQueueNext();
+    });
+
+    expect(mockMarkRead).not.toHaveBeenCalled();
+    await waitFor(() => {
+      expect(result.current.modalTitle).toBe('Feed T');
+    });
+    expect(result.current.queueCurrent).toBe(2);
+  });
+
   it('carousel (E2): two items — first primary does not navigate; second navigates', async () => {
     recordPushStagingFromDelivery({
       meta: { type: 'notification', chatId: PUSH_NON_CHAT_CHAT_ID, eventId: 'n1' },
@@ -184,7 +217,7 @@ describe('useHomeNotificationPushPrompt', () => {
     await waitFor(() => {
       expect(result.current.modalVisible).toBe(true);
     });
-    expect(result.current.primaryLabel).toBe('Next');
+    expect(result.current.primaryLabel).toBe('GoMsg');
 
     await act(async () => {
       result.current.onPrimaryPress();
