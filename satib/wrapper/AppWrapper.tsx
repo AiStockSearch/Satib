@@ -6,13 +6,17 @@ import { LanguageProvider } from '../i18n/LanguageContext';
 import { LinguiProvider } from '../i18n/LinguiProvider';
 import { AuthProvider } from '../navigation/auth/AuthContext';
 import React, { useEffect, useMemo } from 'react';
+import { t } from '@lingui/macro';
+import { useLingui } from '@lingui/react';
 import { EventBus } from '@/core/events';
 import { tokenManager } from '@/core/auth';
 import { useAuth } from '../navigation/auth/AuthContext';
+import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
 import { AppCoreProvider } from '@/core/react/AppCoreProvider';
 import { FamousProvider } from '@/core/react/contexts/FamousContext';
 import { SearchProvider } from '@/core/react/contexts/SearchContext';
 import { WalletProvider } from '@/core/react/contexts/WalletContext';
+import { MarketProvider } from '@/core/react/contexts/MarketContext';
 import { ConsoleLogger } from '@/core/logger';
 import { Toasts } from '@backpackapp-io/react-native-toast';
 import { QueryClientProvider } from '@tanstack/react-query';
@@ -29,12 +33,14 @@ const authBootstrapLogger = new ConsoleLogger({
 });
 
 function AppAuthRuntime({ eventBus }: { eventBus: EventBus }): null {
+  const { i18n } = useLingui();
   const { signIn, signOut } = useAuth();
 
   useEffect(() => {
     let cancelled = false;
     const unsubscribe = eventBus.on('auth:unauthorized', () => {
       authBootstrapLogger.debug('unauthorized.event.received');
+      showBriefHintToast(i18n._(t`Сессия недействительна. Войдите снова.`));
       signOut();
     });
 
@@ -101,7 +107,7 @@ function AppAuthRuntime({ eventBus }: { eventBus: EventBus }): null {
       cancelled = true;
       unsubscribe();
     };
-  }, [eventBus, signIn, signOut]);
+  }, [eventBus, i18n, signIn, signOut]);
 
   return null;
 }
@@ -141,12 +147,14 @@ export const AppWrapper = ({
                     <AppCoreProvider eventBus={eventBus}>
                       <AppAuthRuntime eventBus={eventBus} />
                       <WalletProvider>
-                        <SearchProvider>
-                          <FamousProvider>
-                            {children}
-                            <Toasts extraInsets={{ bottom: 4 }} />
-                          </FamousProvider>
-                        </SearchProvider>
+                        <MarketProvider>
+                          <SearchProvider>
+                            <FamousProvider>
+                              {children}
+                              <Toasts extraInsets={{ bottom: 4 }} />
+                            </FamousProvider>
+                          </SearchProvider>
+                        </MarketProvider>
                       </WalletProvider>
                     </AppCoreProvider>
                   )}

@@ -182,14 +182,24 @@ export class TokenManager implements ITokenManager {
     this.refreshInFlightPromise = (async () => {
       try {
         const result = await refreshTokensFn({ refreshToken });
-        const nextRefreshToken = result.refreshToken ?? refreshToken;
+        const access = typeof result.accessToken === 'string' ? result.accessToken.trim() : '';
+        if (!access) {
+          await this.clearTokens('refresh_missing_access_token');
+          throw new Error('Refresh response missing accessToken');
+        }
+        const nextRefreshRaw = result.refreshToken?.trim();
+        const nextRefreshToken = nextRefreshRaw && nextRefreshRaw.length > 0 ? nextRefreshRaw : refreshToken;
+        if (!nextRefreshToken.trim()) {
+          await this.clearTokens('refresh_missing_refresh_token');
+          throw new Error('Refresh response missing refreshToken');
+        }
 
         await this.setTokens({
-          accessToken: result.accessToken,
-          refreshToken: nextRefreshToken,
+          accessToken: access,
+          refreshToken: nextRefreshToken.trim(),
         });
 
-        return result.accessToken;
+        return access;
       } catch (e) {
         if (this.isTransientRefreshError(e)) {
           throw e;
