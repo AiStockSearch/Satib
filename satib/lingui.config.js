@@ -11,6 +11,7 @@ module.exports = {
         './hooks/**/*.{ts,tsx}',
         './utils/**/*.{ts,tsx}',
         './i18n/**/*.{ts,tsx}',
+        './wrapper/**/*.{ts,tsx}',
       ],
     },
   ],
