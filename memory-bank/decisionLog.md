@@ -1,8 +1,47 @@
 # Decision Log
 
-**Updated**: 2026-03-27  
+**Updated**: 2026-04-03  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### Reflect (2026-04-03) — home-requests-integration-2026-04-03
+
+- **Reflection:** `memory-bank/reflection/reflection-home-requests-integration-2026-04-03.md`
+- **ADR:** [ADR-20260403-home-backend-viewmodel-layering](decisions/adr-20260403-home-backend-viewmodel-layering.md) — декомпозиция Home view-model, границы data/domain, runtime keys (`market`/`locale`/`version`), отдельный экран drill-down.
+- **R&D:** `memory-bank/creative/rnd-home-react-query-decomposition-2026-04-03.md`
+
+### Reflect (2026-03-30) — satib-auth-bearer-mode-2026-03-30
+
+- **Reflection:** `memory-bank/reflection/reflection-satib-auth-bearer-mode-2026-03-30.md`
+- **ADR:** нового файла нет (Level 1); архитектура bearer vs cookie описана в [ADR-20260325-auth-cookie-transport](decisions/adr-20260325-auth-cookie-transport.md)
+- **Итог:** локально активирован bearer-транспорт через `EXPO_PUBLIC_AUTH_TRANSPORT=bearer` в `satib/.env`
+
+### Reflect (2026-03-31) — blocks-registry-simplification-2026-03-31
+
+- **Reflection:** `memory-bank/reflection/reflection-blocks-registry-simplification-2026-03-31.md`
+- **ADR:** [ADR-20260331-blocks-registry-simplification](decisions/adr-20260331-blocks-registry-simplification.md) — конфигурация блоков как tuple `kinds` + `ids`, статус-ключи = `kind`, дедуп типов между screen/renderers.
+- **R&D:** `memory-bank/creative/rnd-blocks-registry-vs-tuple-config-2026-03-31.md`
+
+### Reflect (2026-03-31) — satib-auth-hybrid-transport-2026-03-31
+
+- **Reflection:** `memory-bank/reflection/reflection-satib-auth-hybrid-transport-2026-03-31.md`
+- **ADR:** [ADR-20260331-auth-transport-hybrid](decisions/adr-20260331-auth-transport-hybrid.md) — добавлен режим `hybrid` (bearer+cookie), `401→refresh→retry once` с fallback, hardening `TokenManager.setTokens` (best-effort persist).
+- **R&D:** `memory-bank/creative/rnd-satib-auth-transport-hybrid-2026-03-31.md`
+
+### Reflect (2026-03-31) — chats-prod-mock-server-2026-03-31
+
+- **Reflection:** `memory-bank/reflection/reflection-chats-prod-mock-server-2026-03-31.md`
+- **ADR:** [ADR-20260331-chats-prod-mock-server](decisions/adr-20260331-chats-prod-mock-server.md) — Swagger/OpenAPI-first + SQL-backed mock-server, extensions v1 для pagination/search/edit/delete/chat patch/idempotency.
+- **R&D:** `memory-bank/creative/rnd-chats-prod-mock-server-2026-03-31.md`
+
+### Archive (2026-04-03) — chats-prod-mock-server-2026-03-31
+
+- **Immutable snapshot:** `memory-bank/archive/2026-03-31T2359-chats-prod-mock-server/` (README + snapshots RFC/ADR/R&D/reflection/tasks/activeContext/progress)
+
+### Sync RFC (2026-04-03) — home-requests-integration-2026-04-03
+
+- **RFC:** `memory-bank/rfc/rfc-home-requests-integration-2026-04-03.md` — Home: in-scope API inventory (ads/categories/notification), drill-down категорий, search CTA, runtime settings (`version=24`, `market/locale`), edge cases + integration test matrix.
+- **Tasks:** microtasks M1–M9 перенесены в `memory-bank/tasks.md` под активную задачу `home-requests-integration-2026-04-03`.
 
 ### Plan-Creative (2026-03-27) — home-backend-feed-integration-2026-03-27
 
@@ -124,6 +163,12 @@
 
 - **`/sync_rfc`**: индекс `memory-bank/rfc.md` дополнен **всеми 15** файлами из `memory-bank/rfc/` (включая `modal-system-unification`, `universal-search-modal`, `payment-method-modal-and-smooth-toggle`, `github-issues-log-automation` и др.).
 - **`rfc-category-filters-search-provider-2026-03-24.md`**: зафиксированы глобальные пути UI-kit для блоков фильтров (`satib/components/Molecules|Organisms`) и документация по React Cosmos / `cosmos.imports.ts`.
+
+### Sync RFC (2026-03-31) — chats-prod-mock-server-2026-03-31
+
+- **RFC:** `memory-bank/rfc/rfc-chats-prod-mock-server-2026-03-31.md` — Swagger/OpenAPI-first + SQL-backed mock-server + dynamic chats/messages; extensions v1 (pagination/search/delete/edit/chat patch/idempotency); optional Socket.io v2.
+- **Tasks:** microtasks M1–M9 добавлены в `memory-bank/tasks.md` под активную задачу `chats-prod-mock-server-2026-03-31`.
+- **Index:** `memory-bank/rfc.md` обновлён (добавлена ссылка на RFC).
 
 ### Reflect (2026-03-25)
 

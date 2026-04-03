@@ -1,3 +1,54 @@
+## Reflect / Debrief — Satib Home requests integration (2026-04-03)
+
+- **Task:** `home-requests-integration-2026-04-03` (Level 3)
+- **Reflection:** `memory-bank/reflection/reflection-home-requests-integration-2026-04-03.md`
+- **ADR:** `memory-bank/decisions/adr-20260403-home-backend-viewmodel-layering.md`
+- **R&D:** `memory-bank/creative/rnd-home-react-query-decomposition-2026-04-03.md`
+- **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-home-requests-integration-2026-04-03.md`
+- **Итог:** Home на backend-данных с декомпозицией view-model, `HomeSubcategories`, тестами; микротаски M1–M9 закрыты. В Backlog вынесены follow-up: require-cycles, уникальные имена экранов, сверка с RFC resilient, perf, Maestro.
+
+## Debrief — Satib auth transport (2026-03-30)
+
+- **Reflect:** `memory-bank/reflection/reflection-satib-auth-bearer-mode-2026-03-30.md` (task_id: `satib-auth-bearer-mode-2026-03-30`)
+- **Сделано:** в `satib/.env` выставлено `EXPO_PUBLIC_AUTH_TRANSPORT=bearer` (вместо `cookie`), чтобы рантайм использовал цепочку `TokenManager` + `Authorization: Bearer` + `POST /auth/refresh` с телом `{ refreshToken }`.
+- **Примечание:** после смены env нужен перезапуск Metro/нативной сборки; при mismatch контракта (только cookies без токенов в JSON) см. новый пункт Backlog в `memory-bank/tasks.md` [discovered-by: reflect].
+
+## Docs / RFC Sync (2026-03-31, Chats prod-like mock-server)
+
+- RFC: `memory-bank/rfc/rfc-chats-prod-mock-server-2026-03-31.md`
+- Цель: подключить SQL-backed mock-server (Docker) к `Chats`/`ChatDialog` + расширить контракт до prod-like (search/sort/pagination, message ops, idempotency).
+- Следующий шаг: реализация по microtasks M1–M8 в `memory-bank/tasks.md` (PLAN → RESULT).
+
+## Build (2026-03-31, Chats prod-like mock-server — phase M1–M8)
+
+- Mock-server:
+  - `GET /serverApi/chats` (filter/search/sorting + derived lastMessage/isUnread): `satib/dev/mock-server/src/routes/chats.mjs`
+  - Messages: pagination/search через `cursor/limit/search/order` на `GET /serverApi/chats/:id/messages`
+  - Mutations: `PATCH /serverApi/messages/:id/read`, `DELETE /serverApi/messages/:id`, `PATCH /serverApi/messages/:id`
+  - Idempotency: `message_idempotency` + `Idempotency-Key` для `POST /serverApi/chats/:id/messages`
+  - DB schema: `messages.editedAt/deletedAt` + `message_idempotency` (best-effort ALTER для существующих db)
+- Mobile:
+  - `satib/api/chats/chatsApi.ts`: добавлены `getChats`, `getMessages(params)`, `markMessageRead`, `deleteMessage`, `editMessage`, idempotency header на send
+  - `satib/screens/Chats/Chats.connected.tsx`: подключен серверный список (React Query)
+  - `satib/screens/ChatDialog/ChatDialog.connected.tsx`: запрос сообщений с params + invalidate списка чатов после send; убран fallback на messagesMock
+- Tests:
+  - Обновлены connected-тесты `Chats.connected.test.tsx`, `ChatDialog.connected.test.tsx` под React Query и серверные данные (green).
+
+## Docs / RFC Sync (2026-04-03, Satib Home requests integration)
+
+- RFC: `memory-bank/rfc/rfc-home-requests-integration-2026-04-03.md`
+- Цель: Home работает на backend-данных (ads/categories/notification), поддерживает drill-down категорий, search CTA, runtime settings (`version=24`, `market/locale` из настроек) и покрыт интеграционными тестами.
+- Следующий шаг: `/build` по microtasks M1–M9 из `memory-bank/tasks.md`.
+
+## Build (2026-03-31, Chats prod-like mock-server — optional M9 realtime)
+
+- Mock-server:
+  - Добавлен Socket.io сервер (feature-flag `MOCK_REALTIME=1`): `satib/dev/mock-server/src/server.mjs`, `satib/dev/mock-server/src/config.mjs`
+  - Эмиссия событий: `message.created|updated|deleted`, `chat.updated` в `satib/dev/mock-server/src/routes/chats.mjs`
+- Mobile:
+  - Добавлен realtime-адаптер `satib/api/chats/chatsRealtime.ts` (socket.io-client) → делает invalidate кэша, HTTP остаётся source of truth
+  - Подключено в `Chats.connected.tsx` и `ChatDialog.connected.tsx` под флагом `EXPO_PUBLIC_SATIB_CHAT_REALTIME=1`
+
 ## Archive / users-service Profile stack (2026-03-26T2230)
 
 - **Docs / RFC Sync (2026-03-26, NotificationsSettings local toggles):**
@@ -1907,3 +1958,249 @@ Moving into requirements gathering phase.
 - Валидация:
   - `ReadLints` по измененным файлам — без ошибок.
   - `pnpm test -- screens/Home/Home.screen.test.tsx --runInBand` — passed.
+
+## Build Update (2026-03-27, home-resilient-loading-block-states-2026-03-27)
+
+- Контекст `/build` восстановлен: `activeContext`, `tasks`, `progress`, ADR/R&D/creative, добавлен RFC для нового task_id.
+- Добавлен RFC: `memory-bank/rfc/rfc-home-resilient-loading-block-states-2026-03-27.md`.
+- Реализация (Phase 1/2 + pagination baseline):
+  - `satib/screens/Home/hooks/useHomeBackendViewModel.ts`: block-level state модель (`status.*`, `isInitialLoading`, `isAllEmpty`, `isFetching`), split initial/incremental, cursor load-more callbacks.
+  - `satib/screens/Home/Home.connected.tsx`: проброс resilient-state props в view.
+  - `satib/screens/Home/Home.screen.tsx`: initial fullscreen loader, refresh overlay, per-block loading/empty/error hide rules, global empty state, retry CTA, recommendations load-more button.
+  - `satib/screens/Home/Home.screen.test.tsx`: обновлен рендер с новым props contract.
+- Data-source cleanup:
+  - runtime fallback через `HomeSectionListMockBuilder` удален из `useHomeBackendViewModel`.
+- Валидация:
+  - `ReadLints` по измененным Home-файлам — без ошибок.
+  - `pnpm test -- screens/Home/Home.screen.test.tsx --runInBand` — passed.
+- Осталось в рамках task_id: M6/M7 (mapping hardening), M9 (policy по `/ads/recommended` page-based), M10 (расширить test-matrix под partial/global empty/load-more).
+
+## Build Update (2026-03-27, home-resilient-loading-block-states-2026-03-27, completion pass)
+
+- Завершены оставшиеся пункты: M6, M7, M9, M10.
+- `M6`/`M7`:
+  - подтверждена backend-first runtime модель Home (без runtime fallback на `HomeSectionListMockBuilder`);
+  - в `useHomeBackendViewModel` добавлен hardening маппинга (`safeText`, `resolveCategoryLabel`, устойчивые fallback values для category label/offer/subtitle).
+- `M9`:
+  - обновлен RFC `memory-bank/rfc/rfc-home-resilient-loading-block-states-2026-03-27.md` с явной pagination policy:
+    - `/ads` = cursor load-more feed;
+    - `/ads/recommended` = curated capped list (cap 120), без отдельной page-based догрузки в текущем UX.
+- `M10`:
+  - расширен `satib/screens/Home/Home.screen.test.tsx`:
+    - initial loader;
+    - global empty;
+    - refresh overlay;
+    - partial success (featured hidden on empty);
+    - load-more action visibility/callback.
+- UX fix:
+  - load-more CTA перенесен в `SectionList` footer, чтобы path догрузки был стабильно доступен при virtualized rendering.
+- Валидация:
+  - `ReadLints` по затронутым Home-файлам — без ошибок.
+  - `pnpm test -- screens/Home/Home.screen.test.tsx --runInBand` — passed (6 tests).
+
+## Build Update (2026-03-27, home-resilient-loading-block-states-2026-03-27, UI polish + Cosmos contracts)
+
+- UI polish: Home категории (subcategories carousel)
+  - сетка приведена к 2×2, ширина карточки рассчитывается от `pageWidth` (без больших пустых отступов);
+  - убраны пустые плейсхолдеры на последней странице (без “лишней карточки”), одинарный ряд центрируется;
+  - фон карточки категории детерминирован по `label` (электроника/услуги/транспорт/недвижимость) + fallback;
+  - фоновые изображения сделаны полупрозрачными, чтобы цвет читался; border — “посочнее” в тон фону.
+  - dots индикатор: windowing (показываем ограниченное окно точек + edge/ellipsis), чтобы прогресс читался на 50+ страницах.
+- UI polish: Home featured cards
+  - добавлен индикатор страниц (тот же dots компонент) для `HomeFeaturedHorizontal` с отдельным `testIdPrefix`.
+- Data source split (по уточнению):
+  - `featuredItems` ← `/serverApi/ads/recommended`
+  - `recommendationsItems` ← `/serverApi/ads` (cursor feed) + load-more от `/ads`
+- React Cosmos:
+  - добавлен интерактивный fixture `HomeFeaturedHorizontal.RecommendedFromApiInteractive`:
+    - маппинг payload `/ads/recommended` → `HomeSectionItem[]`
+    - `onPressItem` сохраняет выбранный элемент в state и показывает “что нажали”.
+- Валидация:
+  - `ReadLints` по затронутым файлам — без ошибок.
+  - таргетные тесты: `Home.screen.test.tsx`, `HomeSubcategoriesHorizontalGridCarousel.test.tsx`, `HomeFeaturedHorizontal.test.tsx` — passed.
+
+## Debrief Update (2026-03-30, home-resilient-loading-block-states-2026-03-27, subcategories height animation + ref control)
+
+- Subcategories block:
+  - добавлен организм `HomeSubcategoriesAnimatedBlock` (анимационное изменение высоты: loading → 2 ряда, 1–2 элемента → 1 ряд, 3+ → 2 ряда, empty/error → схлопывание в 0);
+  - вынесена логика в отдельный слой + добавлен `forwardRef` controller (`setVisibleCount/setScenario`) и connected wrapper.
+- React Cosmos:
+  - добавлен `SubcategoriesHeightDebug` (кнопки сценариев + autoplay) для проверки в рантайме.
+- Dev deps:
+  - TypeScript обновлён и выровнен под Expo peer: `typescript ~5.9.3` (lockfile обновлён).
+- Validation:
+  - таргетные тесты Home (`Home.screen.test.tsx`) — passed.
+  - `pnpm -C satib type-check` падает на большом числе legacy TS-ошибок (вне текущего scope).
+
+## Build Update (2026-03-30, home-loading-logger-2026-03-30)
+
+- Добавлен dev-only UI logger:
+  - `satib/core/logger/uiLog.ts` (`[ui]` prefix, поля редактируются через `Logger.redactFields` в `ConsoleLogger`).
+- Home subcategories:
+  - `home.subcategories.state`: transitions по `status`/`count`/`visibleCount` (без дублей);
+  - `home.subcategories.action`: `tap_category`, `scroll_page`, `set_visible_count`.
+- Loading/Error/Empty паттерн:
+  - `HomeGlobalEmptyState` пишет `lee.screen.state` и `lee.screen.action: retry`.
+  - `AdvertisementMyAdsListEmptyState` пишет `lee.screen.state` (loading/error/empty) и `lee.screen.action: retry`.
+- RFC:
+  - `memory-bank/rfc/rfc-home-loading-logger-2026-03-30.md`.
+- Validation:
+  - `pnpm -C satib test Home.screen.test.tsx` ✅
+  - `pnpm -C satib test Advertisement.connected.test.tsx` ✅
+
+- Canonical L/E/E component:
+  - `satib/components/Molecules/Modal/ModalState.tsx` расширен dev-only логированием `lee.screen.state` и `lee.screen.action: retry` (через `uiLogInfo`), опционально через `logContext`.
+  - Это даёт единый слой логирования для большинства modal-екранов/листов, использующих `ModalState`.
+
+## Build Update (2026-03-30, Home RBS microtask)
+
+- Home screen:
+  - добавлен минимальный helper паттерна **Resilient Block Shell (RBS)** в `satib/screens/Home/Home.screen.tsx` и применён к `accordion` (loading → loader, error/empty → hidden);
+  - исправлены зависимости `renderItem` (`useCallback`) чтобы убрать риск stale render при изменениях `status.*`/`vm.*`.
+- Tests:
+  - `pnpm -C satib test Home.screen.test.tsx --runInBand` ✅ (добавлены проверки accordion: loading/empty/error).
+
+## Build Update (2026-03-30, BlockShell standardization)
+
+- Добавлен общий компонент-оболочка для блоков:
+  - `satib/components/Organisms/ResilientBlockShell/ResilientBlockShell.tsx` (policies для empty/error + loader height/minHeight).
+- Home screen:
+  - `accordion/featured/recommendations` переведены на `ResilientBlockShell` вместо локальных `if`.
+- Validation:
+  - `pnpm -C satib test Home.screen.test.tsx --runInBand` ✅
+
+## Build Update (2026-03-30, Cosmos section fixtures for BlockShell)
+
+- Cosmos: добавлены “секционные” fixtures для визуальной проверки `ResilientBlockShell + блок` без целого `HomeView`:
+  - `satib/components/Organisms/HomeFeaturedHorizontal/HomeFeaturedHorizontal.section.fixture.tsx`
+  - `satib/components/Organisms/HomeRecommendationsGrid/HomeRecommendationsGrid.section.fixture.tsx`
+  - `satib/components/Organisms/ResilientBlockShell/ResilientBlockShell.fixture.tsx` (policy coverage: hide/render + empty/error/loading/content)
+- Validation:
+  - `ReadLints` по новым fixture-файлам ✅
+  - таргетные тесты: `Home.screen.test.tsx`, `ResilientBlockShell.test.tsx` ✅
+
+## Debrief Update (2026-03-31, blocks-registry-simplification-2026-03-31)
+
+- Упрощены `Home` и `RealEstateCategory`: удалён слой registry/build для blocks, статус-ключи унифицированы с `kind`, kinds/ids вынесены в конфиги, дедуплицированы `*BlockKind` типы между screen/renderers.
+- Validation:
+  - `pnpm -C satib test -- screens/Home screens/RealEstateCategory` ✅
+- Docs:
+  - Reflection: `memory-bank/reflection/reflection-blocks-registry-simplification-2026-03-31.md`
+  - ADR: `memory-bank/decisions/adr-20260331-blocks-registry-simplification.md`
+  - R&D: `memory-bank/creative/rnd-blocks-registry-vs-tuple-config-2026-03-31.md`
+- Archive:
+  - `memory-bank/archive/2026-03-31T2300-blocks-registry-simplification/`
+
+## Debrief Update (2026-03-31, notifications-render-error)
+
+- Fix: устранён iOS RN креш `Element type is invalid ... got: undefined` на экране `Notifications`.
+  - Root cause: импорт `ConditionalWrapper` из `Home.screen.tsx` (не экспортировался) → в рантайме `undefined`.
+  - Решение: заменено на общий `ScreenOverlayState`, убраны кросс‑импорты `Notifications ↔ Home`, добавлен `isInitialLoading` в `NotificationsViewProps`.
+- Docs:
+  - Reflection: `memory-bank/reflection/reflection-notifications-render-error-2026-03-31.md`
+  - Archive: `memory-bank/archive/2026-03-31T2154-notifications-render-error/`
+
+## Debrief Update (2026-03-31, satib-auth-hybrid-transport-2026-03-31)
+
+- Auth transport:
+  - добавлен режим `hybrid` (`bearer|cookie|hybrid`) в `satib/api/config.ts`;
+  - `axiosClient`: `withCredentials` для cookie/hybrid, `401→refresh→retry once`, hybrid refresh fallback (bearer → cookie);
+  - `authenticatedFetch`: `credentials: include` для cookie/hybrid + refresh через `/auth/refresh`.
+- Auth API:
+  - `authApi` сохраняет `Set-Cookie` не только в cookie, но и в hybrid.
+- UX hardening:
+  - `TokenManager.setTokens` переведён на best-effort persist (`Promise.allSettled`), чтобы side-effect SecureStore не ломал успешный логин.
+- Tests:
+  - таргетные unit-тесты: `authenticatedFetch.test.ts`, `TokenManager.test.ts` — passed.
+- Docs:
+  - Reflection: `memory-bank/reflection/reflection-satib-auth-hybrid-transport-2026-03-31.md`
+  - ADR: `memory-bank/decisions/adr-20260331-auth-transport-hybrid.md`
+  - R&D: `memory-bank/creative/rnd-satib-auth-transport-hybrid-2026-03-31.md`
+
+## Reflect Update (2026-03-31, chats-prod-mock-server-2026-03-31)
+
+- Docs:
+  - Reflection: `memory-bank/reflection/reflection-chats-prod-mock-server-2026-03-31.md`
+  - ADR: `memory-bank/decisions/adr-20260331-chats-prod-mock-server.md`
+  - R&D: `memory-bank/creative/rnd-chats-prod-mock-server-2026-03-31.md`
+- Next: `/archive` для immutable snapshot артефактов задачи.
+
+## Archive Update (2026-04-03, chats-prod-mock-server-2026-03-31)
+
+- Проверен pre-archive checklist: Reflection/ADR/R&D/RFC присутствуют и связаны с task_id.
+- Подтверждены тесты перед архивацией:
+  - `pnpm -C satib exec jest satib/screens/Chats/Chats.connected.test.tsx satib/screens/ChatDialog/ChatDialog.connected.test.tsx --runInBand` ✅
+- Архивная папка и snapshot-артефакты зафиксированы:
+  - `memory-bank/archive/2026-03-31T2359-chats-prod-mock-server/`
+- `memory-bank/tasks.md` синхронизирован:
+  - задача перенесена в `Previous tasks` с ссылкой на архив;
+  - в `Backlog` добавлен follow-up `[discovered-by: archive]` по smoke-контрактным тестам mock-server v1.
+- `memory-bank/activeContext.md` сброшен в состояние готовности к следующей задаче.
+
+## Build Update (2026-04-03, home-requests-integration-2026-04-03 — M3 decomposition)
+
+- Home VM refactor: `useHomeBackendViewModel` декомпозирован на подхуки:
+  - `satib/screens/Home/hooks/useHomeRuntimeSettings.ts` (market/locale + version defaults)
+  - `satib/screens/Home/hooks/useHomeCategoriesData.ts` (categories tree + details)
+  - `satib/screens/Home/hooks/useHomeAdsData.ts` (featured + ads feed + loadMore)
+- Контракт агрегатора сохранён: `HomeBackendViewModelResult` (vm/status/retry/loadMore).
+- Validation (targeted tests):
+  - `pnpm -C satib test -- Home.connected.test.tsx HomeSubcategories.connected.test.tsx` ✅
+
+## Build Update (2026-04-03, home-requests-integration-2026-04-03 — M3.1 retry/refetch policy)
+
+- Retry/refetch policy: добавлены guards против параллельных refetch для Home data hooks:
+  - `satib/screens/Home/hooks/useHomeAdsData.ts` (не рефетчим, если уже `isFetching`/`isFetchingNextPage`)
+  - `satib/screens/Home/hooks/useHomeCategoriesData.ts` (не рефетчим, если уже `isFetching`)
+- Validation (targeted tests):
+  - `pnpm -C satib test -- Home.connected.test.tsx HomeSubcategories.connected.test.tsx` ✅
+
+## Build Update (2026-04-03, home-requests-integration-2026-04-03 — M5 search CTA navigation)
+
+- Home search CTA: `home-search-menu` теперь пытается перейти на выделенный route `Search` (если он зарегистрирован в стеке), иначе делает fallback на `APP_ROUTER.CategoryFilters`.
+  - Код: `satib/screens/Home/Home.connected.tsx`
+- Tests:
+  - `satib/screens/Home/Home.connected.test.tsx` — добавлены кейсы: fallback на `CategoryFilters` и переход на `Search` при наличии route. ✅
+  - `pnpm -C satib test -- Home.connected.test.tsx` ✅
+
+## Build Update (2026-04-03, home-requests-integration-2026-04-03 — M6 unread-count invalidate + no-loop)
+
+- Unread-count query:
+  - добавлен `staleTime: 30_000` в `useNotificationUnreadCountQuery` для снижения лишних refetch.
+- EventBus invalidate:
+  - `Home.connected` теперь делает `invalidateQueries(notificationUnreadCountQueryKey())` только если query не в `fetchStatus: 'fetching'` (guard от лишних invalidate / refetch-loop).
+- Tests:
+  - `satib/screens/Home/Home.connected.test.tsx` — добавлены кейсы на invalidate + guard. ✅
+  - `pnpm -C satib test -- Home.connected.test.tsx` ✅
+
+## Build Update (2026-04-03, home-requests-integration-2026-04-03 — M7 mock-first removal)
+
+- Home использует backend VM как primary путь (`Home.connected` → `useHomeBackendViewModel`), явного mock-first / скрытого fallback на mock не обнаружено.
+
+## Build Update (2026-04-03, home-requests-integration-2026-04-03 — M8 Home integration tests matrix)
+
+- Добавлены интеграционные тесты для backend VM + расширены UI-level тесты:
+  - `satib/screens/Home/hooks/useHomeBackendViewModel.integration.test.tsx`:
+    - happy-path (ads+categories)
+    - settings switch: locale change (`ru` → `en`) влияет на запросы (locale участвует в query key/params)
+  - `satib/screens/Home/Home.screen.test.tsx`:
+    - retry с глобального empty-state (`home-empty-retry-button` → `onRetryAll`)
+    - partial failure: featured error не ломает остальные блоки
+- Validation:
+  - `pnpm -C satib test -- Home.screen.test.tsx useHomeBackendViewModel.integration.test.tsx Home.connected.test.tsx` ✅
+
+## Build Update (2026-04-03, home-requests-integration-2026-04-03 — M9 verify)
+
+- Targeted verification:
+  - `pnpm -C satib test -- Home.connected.test.tsx Home.screen.test.tsx useHomeBackendViewModel.integration.test.tsx HomeSubcategories.connected.test.tsx` ✅
+
+## Build Update (2026-04-03, home-requests-integration-2026-04-03 — M1/M2/M2.1 closeout)
+
+- Docs (M1): RFC обновлён — зафиксированы источники truth для `market/locale/version` и подтверждён in-scope API inventory.
+- Runtime settings (M2):
+  - `market` из `MarketContext` участвует в query params/keys и покрыт тестом.
+  - `locale` из Lingui `i18n.locale` участвует в query params/keys и покрыт тестом.
+- API version (M2.1):
+  - `version=24` вынесен в `satib/api/config.ts` (`SATIB_API_VERSION_TREE`, `SATIB_API_VERSION_BY_ID`), Home больше не хардкодит.
+- Tests:
+  - `pnpm -C satib test -- useHomeBackendViewModel.integration.test.tsx` ✅

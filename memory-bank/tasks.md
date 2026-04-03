@@ -50,6 +50,16 @@
   - R&D: `memory-bank/creative/rnd-my-ads-runtime-cache-and-status-mapping.md`
   - Cursor proposal: `memory-bank/reflection/cursor-update-proposal-my-ads-ads-service-full-actions-2026-03-27.md`
 
+## Reflect complete (2026-04-03)
+
+- [x] **Satib Home: интеграция backend-запросов и drill-down** [task_id: `home-requests-integration-2026-04-03`]
+  - RFC: `memory-bank/rfc/rfc-home-requests-integration-2026-04-03.md`
+  - Reflection: `memory-bank/reflection/reflection-home-requests-integration-2026-04-03.md`
+  - ADR: `memory-bank/decisions/adr-20260403-home-backend-viewmodel-layering.md`
+  - R&D: `memory-bank/creative/rnd-home-react-query-decomposition-2026-04-03.md`
+  - Cursor proposal: `memory-bank/reflection/cursor-update-proposal-home-requests-integration-2026-04-03.md`
+  - Microtasks M1–M9: закрыты; follow-up см. Backlog (Home require-cycles, nested route names, RFC resilient).
+
 ---
 
 ## Active Tasks (This Sprint)
@@ -586,6 +596,18 @@
 ---
 
 ## Backlog (Future Sprints)
+
+- [ ] [medium] [discovered-by: archive] Добавить минимальный smoke-набор контрактных тестов для `satib/dev/mock-server` (v1 chats endpoints: list/messages pagination/search/edit/delete/chat patch/idempotency) и закрепить в CI-проверке mock-server.
+
+- [ ] [high] [discovered-by: reflect] **Home:** устранить require-cycle предупреждения Metro (цепочки `Home.screen` ↔ `ScreenOverlayState` / `HomeGlobalEmptyState`, `AppHeader` ↔ `HomeBlocksRenderers`). Scope: `mobile` — `satib/screens/Home`, `satib/components/Organisms/ScreenOverlayState`, `wrapper/AppHeader`.
+
+- [ ] [medium] [discovered-by: reflect] **Home / navigation:** уникальные имена экранов во вложенном стеке (сейчас `App > Home > Home` дублирует имя). Scope: `mobile` — `satib/navigation`.
+
+- [ ] [medium] [discovered-by: reflect] **Home UX:** сверка с RFC `rfc-home-resilient-loading-block-states-2026-03-27.md` — initial batch vs splash, независимые per-block loading/error, отсутствие «раннего» снятия глобального лоадера. Scope: `mobile` — `satib/screens/Home`.
+
+- [ ] [low] [discovered-by: reflect] **Home perf:** приоритизация или lazy-загрузка нижних блоков при fan-out запросов на cold start. Scope: `mobile`.
+
+- [ ] [low] [discovered-by: reflect] **Home E2E:** Maestro-сценарии для ленты / load-more / плохая сеть (после стабилизации UI). Scope: `tests`.
 
 - **Moved to Previous Tasks:** `app-text-field-adoption-2026-03-26` → `memory-bank/archive/2026-03-27T0100-app-text-field-adoption/`
 
