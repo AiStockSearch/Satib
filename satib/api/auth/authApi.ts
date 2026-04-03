@@ -8,8 +8,10 @@ import {
   authRegisterPath,
   authStartSmsLoginPath,
 } from '@/api/auth/authEndpoints';
+import { parseRefreshTokensFromAxiosResponse } from '@/api/auth/refreshTokensParser';
 import { createPublicAxiosClient } from '@/api/http/axiosClient';
 import { ConsoleLogger, redactFields } from '@/core/logger';
+import axios from 'axios';
 import type {
   AdminLoginDto,
   LoginByPasswordDto,
@@ -34,7 +36,26 @@ type AuthApiDeps = {
 function getAxiosErrorMeta(err: unknown): {
   status?: number;
   message?: string | string[];
+  code?: string;
 } {
+  if (axios.isAxiosError(err)) {
+    const status = typeof err.response?.status === 'number' ? err.response.status : undefined;
+    const data = err.response?.data;
+    const messageFromDto =
+      data && typeof data === 'object' && data !== null && 'message' in (data as any)
+        ? ((data as any).message as unknown)
+        : undefined;
+    const messageFromDtoNorm =
+      typeof messageFromDto === 'string' || (Array.isArray(messageFromDto) && messageFromDto.every((x) => typeof x === 'string'))
+        ? (messageFromDto as any)
+        : undefined;
+
+    return {
+      status,
+      code: err.code ?? undefined,
+      message: messageFromDtoNorm ?? (typeof err.message === 'string' ? err.message : undefined),
+    };
+  }
   if (!err || typeof err !== 'object') return {};
   const resp = (err as { response?: unknown }).response as { status?: unknown; data?: unknown } | undefined;
   if (!resp || typeof resp !== 'object') return {};
@@ -51,6 +72,46 @@ function getAxiosErrorMeta(err: unknown): {
         ? (message as any)
         : undefined,
   };
+}
+
+/** Плоские поля для логов: вложенный `error` иногда сериализуется как `{}`. */
+function formatAuthApiErrorForLog(err: unknown): Record<string, unknown> {
+  const meta = getAxiosErrorMeta(err);
+  const msg = meta.message;
+  const errMessage =
+    typeof msg === 'string'
+      ? msg
+      : Array.isArray(msg)
+        ? msg.join(', ')
+        : null;
+  return {
+    errKind: axios.isAxiosError(err) ? 'axios' : err instanceof Error ? 'error' : 'unknown',
+    errCode: meta.code ?? null,
+    errMessage,
+    httpStatus: meta.status ?? null,
+  };
+}
+
+/**
+ * Dev может отдавать HTML/текст вместо JSON; при неверном Content-Type axios падает на JSON.parse.
+ * Читаем тело как текст и сами разбираем JSON или считаем успехом (код в тексте подхватит `extractDevLoginCode`).
+ */
+function parseStartSmsLoginBody(raw: string): StartSmsOkDto {
+  const t = raw.trim();
+  if (t.startsWith('{') || t.startsWith('[')) {
+    try {
+      const parsed = JSON.parse(t) as unknown;
+      if (parsed && typeof parsed === 'object' && 'ok' in (parsed as object)) {
+        return parsed as StartSmsOkDto;
+      }
+      return { ok: true };
+    } catch {
+      const hint = t.slice(0, 2000);
+      return { ok: true, message: hint };
+    }
+  }
+  const hint = t.slice(0, 2000);
+  return { ok: true, message: hint.length > 0 ? hint : undefined };
 }
 
 function requireTokenPair(payload: { accessToken?: string; refreshToken?: string }): {
@@ -87,14 +148,25 @@ export function createAuthApi(deps: AuthApiDeps = {}) {
     const endpoint = authStartSmsLoginPath();
     logRequest('auth.start_sms_login.request', { endpoint, input });
     try {
-      const resp = await http.post<StartSmsOkDto>(endpoint, input);
+      const resp = await http.post<string>(endpoint, input, {
+        responseType: 'text',
+        transformResponse: [(data) => data],
+      });
+      const text = typeof resp.data === 'string' ? resp.data : String(resp.data ?? '');
+      const body = parseStartSmsLoginBody(text);
+      const contentType =
+        resp.headers && typeof (resp.headers as { 'content-type'?: string })['content-type'] === 'string'
+          ? (resp.headers as { 'content-type'?: string })['content-type']
+          : null;
       logResponse('auth.start_sms_login.response', {
         endpoint,
         status: resp.status,
+        contentType,
+        dataKind: text.trim().startsWith('{') ? 'json' : 'text_or_html',
       });
-      return resp.data;
+      return body;
     } catch (err) {
-      logResponse('auth.start_sms_login.error', { endpoint, error: getAxiosErrorMeta(err) });
+      logResponse('auth.start_sms_login.error', { endpoint, ...formatAuthApiErrorForLog(err) });
       throw err;
     }
   }
@@ -111,7 +183,7 @@ export function createAuthApi(deps: AuthApiDeps = {}) {
       });
       return { ...resp.data, tokens: requireTokenPair(resp.data) };
     } catch (err) {
-      logResponse('auth.confirm_sms_login.error', { endpoint, error: getAxiosErrorMeta(err) });
+      logResponse('auth.confirm_sms_login.error', { endpoint, ...formatAuthApiErrorForLog(err) });
       throw err;
     }
   }
@@ -128,7 +200,7 @@ export function createAuthApi(deps: AuthApiDeps = {}) {
       });
       return { tokens: requireTokenPair(resp.data) };
     } catch (err) {
-      logResponse('auth.login_by_password.error', { endpoint, error: getAxiosErrorMeta(err) });
+      logResponse('auth.login_by_password.error', { endpoint, ...formatAuthApiErrorForLog(err) });
       throw err;
     }
   }
@@ -145,7 +217,7 @@ export function createAuthApi(deps: AuthApiDeps = {}) {
       });
       return { user: resp.data.user, tokens: requireTokenPair(resp.data) };
     } catch (err) {
-      logResponse('auth.admin_login.error', { endpoint, error: getAxiosErrorMeta(err) });
+      logResponse('auth.admin_login.error', { endpoint, ...formatAuthApiErrorForLog(err) });
       throw err;
     }
   }
@@ -162,7 +234,7 @@ export function createAuthApi(deps: AuthApiDeps = {}) {
       });
       return resp.data;
     } catch (err) {
-      logResponse('auth.register.error', { endpoint, error: getAxiosErrorMeta(err) });
+      logResponse('auth.register.error', { endpoint, ...formatAuthApiErrorForLog(err) });
       throw err;
     }
   }
@@ -181,7 +253,7 @@ export function createAuthApi(deps: AuthApiDeps = {}) {
       });
       return { ...resp.data, tokens: requireTokenPair(resp.data) };
     } catch (err) {
-      logResponse('auth.confirm_register_sms.error', { endpoint, error: getAxiosErrorMeta(err) });
+      logResponse('auth.confirm_register_sms.error', { endpoint, ...formatAuthApiErrorForLog(err) });
       throw err;
     }
   }
@@ -194,19 +266,23 @@ export function createAuthApi(deps: AuthApiDeps = {}) {
       hasRefreshToken: Boolean(input.refreshToken),
     });
     try {
-      const resp = await http.post<RefreshTokensResponseDto>(path, input);
+      const resp = await http.post<unknown>(path, input);
+      const parsed = parseRefreshTokensFromAxiosResponse(resp);
       logResponse('auth.refresh.response', {
         endpoint: path,
         transport: 'bearer',
         status: resp.status,
         bodyKeys: resp.data && typeof resp.data === 'object' ? Object.keys(resp.data as any) : null,
+        hasAccessToken: true,
       });
-      return resp.data;
+      return parsed;
     } catch (err) {
       logResponse('auth.refresh.error', {
         endpoint: path,
         transport: 'bearer',
-        error: getAxiosErrorMeta(err),
+        ...(err instanceof Error && err.message.startsWith('AUTH_')
+          ? { authParseError: err.message }
+          : formatAuthApiErrorForLog(err)),
       });
       throw err;
     }

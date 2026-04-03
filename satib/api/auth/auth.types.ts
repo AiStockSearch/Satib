@@ -13,6 +13,8 @@ export type StartSmsLoginDto = {
 
 export type StartSmsOkDto = {
   ok: boolean;
+  /** Текст/HTML от dev или сообщение бэка — для `extractDevLoginCode` на экране подтверждения */
+  message?: string;
 };
 
 export type LoginBySmsDto = {

@@ -1,8 +1,8 @@
 import type { AuthSessionRealm } from '@/core/auth';
 
 /**
- * Пути из OpenAPI Auth Service (dev.satib.uz/serverApi/auth/docs/swagger.json).
- * Устаревшие /auth/refresh и /auth/logout на бэкенде отсутствуют (404).
+ * Пути из OpenAPI Auth Service (см. снимок: `dev/openapi/vendor/auth-swagger.json`).
+ * Устаревшие `/auth/refresh` без realm на бэкенде отсутствуют (404).
  */
 export function authRefreshPath(realm: AuthSessionRealm): string {
   return realm === 'admin' ? '/auth/admin/refresh' : '/auth/site/refresh';
