@@ -7,10 +7,11 @@ import { AboutScreen } from '@/screens/About/About.connected';
 import { HowToOrderScreen } from '@/screens/HowToOrder/HowToOrder.connected';
 import { OurCompanyScreen } from '@/screens/OurCompany/OurCompany.connected';
 import { HomeScreen } from '@/screens/Home/Home.connected';
+import { HomeSubcategoriesScreen } from '@/screens/HomeSubcategories';
 import { CategoryFiltersScreen } from '@/screens/CategoryFilters';
 import { CategoryFiltersMapPickerScreen } from '@/screens/CategoryFiltersMapPicker';
 import { RealEstateCategoryScreen } from '@/screens/RealEstateCategory';
-import type { AppStackParamList, ChatStackParamList } from './types';
+import type { AppStackParamList, ChatStackParamList, HomeStackParamList } from './types';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { ProfileScreen } from '@/screens/ProfileScreen';
 import { ContactsScreen } from '@/screens/Contacts/Contacts.connected';
@@ -68,7 +69,7 @@ const ChatRouteStack = () => {
   );
 };
 
-const HomeStack = createNativeStackNavigator<AppStackParamList>();
+const HomeStack = createNativeStackNavigator<HomeStackParamList>();
 const HomeRouteStack = () => {
   return (
     <HomeStack.Navigator
@@ -77,6 +78,7 @@ const HomeRouteStack = () => {
     }}
     >
       <HomeStack.Screen name={APP_ROUTER.Home} component={HomeScreen} options={options} />
+      <HomeStack.Screen name={APP_ROUTER.HomeSubcategories} component={HomeSubcategoriesScreen} options={options} />
       <HomeStack.Screen
         name={APP_ROUTER.RealEstateCategory}
         component={RealEstateCategoryScreen}

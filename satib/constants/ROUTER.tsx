@@ -1,12 +1,17 @@
-import type { AppStackParamList, AuthStackParamList } from '@/navigation/types';
+import type { AppStackParamList, AuthStackParamList, HomeStackParamList } from '@/navigation/types';
 
 /** Маршруты App + вложенный `ChatDialog` (ключ стека чатов, не корня App). */
 type AppRouterMap = {
   [K in keyof AppStackParamList]: K;
-} & { ChatDialog: 'ChatDialog' };
+} & {
+  ChatDialog: 'ChatDialog';
+  /** Nested Home stack routes (not top-level App routes). */
+  HomeSubcategories: keyof HomeStackParamList & 'HomeSubcategories';
+};
 
 export const APP_ROUTER = {
   Home: 'Home',
+  HomeSubcategories: 'HomeSubcategories',
   Settings: 'Settings',
   About: 'About',
   Favorites: 'Favorites',

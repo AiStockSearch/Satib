@@ -21,6 +21,8 @@ export type CategoryFiltersRouteParams =
       };
       /** Ключ сохранённого поиска (`getSavedSearchQueryKey`) — форма префиллится только этим запросом. */
       focusSavedSearchKey?: string;
+      /** Prefill категории (drill-down с Home). */
+      initialCategoryLabel?: string;
     }
   | undefined;
 
@@ -53,6 +55,7 @@ export type CategoryFiltersMapPickerRouteParams = {
 /** Экраны стека «Дом» (HomeRouteStack): фильтры и map picker живут только здесь. */
 export type HomeStackParamList = {
   Home: undefined;
+  HomeSubcategories: { categoryId: string; title?: string } | undefined;
   RealEstateCategory: undefined;
   CategoryFilters: CategoryFiltersRouteParams;
   CategoryFiltersMapPicker: CategoryFiltersMapPickerRouteParams;
