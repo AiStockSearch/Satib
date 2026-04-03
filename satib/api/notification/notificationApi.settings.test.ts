@@ -37,4 +37,25 @@ describe('notificationApi settings', () => {
     expect(mockPatch).toHaveBeenCalledWith('/notification/settings', { emailEnabled: false });
     expect(out).toEqual(next);
   });
+
+  it('getSettings normalizes snake_case response', async () => {
+    mockGet.mockResolvedValue({
+      status: 200,
+      data: { email_enabled: true, sms_enabled: false, push_enabled: true },
+    });
+    const api = createNotificationApi({ baseUrl: 'https://example.com' });
+    const out = await api.getSettings();
+    expect(out).toEqual({ emailEnabled: true, smsEnabled: false, pushEnabled: true });
+  });
+
+  it('patchSettings refetches via GET when PATCH body empty (e.g. 204)', async () => {
+    const fromGet = { emailEnabled: true, smsEnabled: true, pushEnabled: false };
+    mockPatch.mockResolvedValue({ status: 204, data: undefined });
+    mockGet.mockResolvedValue({ status: 200, data: fromGet });
+    const api = createNotificationApi({ baseUrl: 'https://example.com' });
+    const out = await api.patchSettings({ pushEnabled: false });
+    expect(mockPatch).toHaveBeenCalledWith('/notification/settings', { pushEnabled: false });
+    expect(mockGet).toHaveBeenCalledWith('/notification/settings');
+    expect(out).toEqual(fromGet);
+  });
 });

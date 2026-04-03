@@ -48,15 +48,39 @@ export function createPushNotificationPromptModalStyles(colors: AppRestyleTheme[
       borderRadius: ms(3),
       backgroundColor: colors.modalSectionSeparatorBg,
     },
+    /** Пустой слот (например середина при 2 элементах) — точка не «ведёт» на элементы. */
+    dotPlaceholder: {
+      width: ms(5),
+      height: ms(5),
+      borderRadius: ms(3),
+      backgroundColor: colors.modalSectionSeparatorBg,
+      opacity: 0.45,
+    },
+    dotVisited: {
+      backgroundColor: colors.modalStatusIconPositive,
+      opacity: 0.5,
+    },
     dotActive: {
-      backgroundColor: colors.modalTitleText,
+      width: ms(8),
+      height: ms(8),
+      borderRadius: ms(4),
+      backgroundColor: colors.modalStatusIconPositive,
+      opacity: 1,
+    },
+    bodyWrap: {
+      marginBottom: vs(14),
+    },
+    bodyWrapSeen: {
+      borderLeftWidth: ms(3),
+      borderLeftColor: colors.modalStatusIconPositive,
+      paddingLeft: ms(10),
+      borderRadius: ms(4),
     },
     body: {
       textAlign: 'left',
       color: colors.modalMetaMuted,
       fontSize: ms(14),
       lineHeight: ms(18),
-      marginBottom: vs(14),
     },
   });
 }

@@ -29,7 +29,7 @@ export type PushStagingState = {
   items: PushStagingItem[];
   lastPushReceivedAt?: string;
   /**
-   * Когда true — Home (после `isSignedIn`) может показать модалку «перейти к уведомлению».
+   * Когда true — Home (после `isSignedIn`) может показать модалку с переходом в ленту уведомлений.
    * Guest-пуши выставляют флаг без title/body; UI не показывает приватный текст до входа (TC-D1).
    */
   promptPending?: boolean;

@@ -12,6 +12,10 @@ import {
 } from '@/api/notification/notificationEndpoints';
 import { ConsoleLogger, redactFields } from '@/core/logger';
 
+import {
+  isEmptySettingsResponseBody,
+  normalizeNotificationChannelSettingsDto,
+} from './notificationChannelSettingsNormalize';
 import type {
   MutationResultDto,
   NotificationChannelSettingsDto,
@@ -93,7 +97,8 @@ export function createNotificationApi(deps: NotificationApiDeps = {}) {
   async function getSettings(): Promise<NotificationChannelSettingsDto> {
     const path = getNotificationSettingsPath();
     logger.info('notification.settings.get.request', redactFields({ endpoint: path }));
-    const resp = await http.get<NotificationChannelSettingsDto>(path);
+    const resp = await http.get<unknown>(path);
+    const normalized = normalizeNotificationChannelSettingsDto(resp.data);
     logger.info(
       'notification.settings.get.response',
       redactFields({
@@ -102,7 +107,7 @@ export function createNotificationApi(deps: NotificationApiDeps = {}) {
         keys: resp.data && typeof resp.data === 'object' ? Object.keys(resp.data as object) : [],
       }),
     );
-    return resp.data;
+    return normalized;
   }
 
   async function patchSettings(patch: NotificationChannelSettingsPatchDto): Promise<NotificationChannelSettingsDto> {
@@ -111,7 +116,7 @@ export function createNotificationApi(deps: NotificationApiDeps = {}) {
       'notification.settings.patch.request',
       redactFields({ endpoint: path, patchKeys: Object.keys(patch) }),
     );
-    const resp = await http.patch<NotificationChannelSettingsDto>(path, patch);
+    const resp = await http.patch<unknown>(path, patch);
     logger.info(
       'notification.settings.patch.response',
       redactFields({
@@ -120,7 +125,10 @@ export function createNotificationApi(deps: NotificationApiDeps = {}) {
         keys: resp.data && typeof resp.data === 'object' ? Object.keys(resp.data as object) : [],
       }),
     );
-    return resp.data;
+    if (isEmptySettingsResponseBody(resp.data)) {
+      return getSettings();
+    }
+    return normalizeNotificationChannelSettingsDto(resp.data);
   }
 
   async function registerPushToken(input: RegisterPushTokenDto): Promise<RegisterPushTokenResultDto> {

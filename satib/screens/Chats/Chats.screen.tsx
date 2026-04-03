@@ -73,6 +73,9 @@ export const ChatsView = memo(function ChatsView({
   onPressChat,
   onPressFilter,
   onPressSearch,
+  notificationUnreadCount,
+  notificationsAccessibilityLabel,
+  onPressNotifications,
 }: ChatsViewProps) {
   const theme = useTheme<AppRestyleTheme>();
   const listFooterHeight = TAB_BAR_HEIGHT + vs(20);
@@ -96,11 +99,12 @@ export const ChatsView = memo(function ChatsView({
         onPressBack={onPressBack}
         rightActions={[
           {
-            key: 'chats-alert',
-            accessibilityLabel: 'alerts',
-            icon: { ios: 'bell', android: 'notifications', web: 'notifications' } as any,
-            onPress: () => undefined,
-            badge: 'dot',
+            key: 'chats-notifications',
+            testID: 'chats-notifications-button',
+            accessibilityLabel: notificationsAccessibilityLabel,
+            icon: { ios: 'bell', android: 'notifications', web: 'notifications' } as const,
+            onPress: onPressNotifications,
+            badge: notificationUnreadCount > 0 ? 'dot' : undefined,
           },
         ]}
       />

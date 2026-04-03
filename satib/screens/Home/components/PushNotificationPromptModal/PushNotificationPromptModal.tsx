@@ -10,6 +10,7 @@ import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
 
 import { createPushNotificationPromptModalStyles } from './PushNotificationPromptModal.styles';
 import type { PushNotificationPromptModalProps } from './PushNotificationPromptModal.types';
+import { PAGER_DOT_SLOT_COUNT, segmentIndicesForSlot, type PagerDotSlot } from './pushQueuePagerDots';
 
 const CHEVRON_LEFT = { ios: 'chevron.left', android: 'chevron_left', web: 'chevron_left' } as const;
 const CHEVRON_RIGHT = { ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' } as const;
@@ -20,6 +21,8 @@ export function PushNotificationPromptModal({
   body,
   queueCurrent,
   queueTotal,
+  pagerDots,
+  bodyPreviewSeen,
   onQueuePrev,
   onQueueNext,
   primaryLabel,
@@ -56,9 +59,25 @@ export function PushNotificationPromptModal({
                 <SymbolView name={CHEVRON_LEFT} size={14} tintColor={theme.colors.modalIconDefault} />
               </Pressable>
               <View style={styles.dotsRow}>
-                {Array.from({ length: queueTotal }, (_, i) => (
-                  <View key={i} style={[styles.dot, i === queueCurrent - 1 ? styles.dotActive : undefined]} />
-                ))}
+                {pagerDots
+                  ? (Array.from({ length: PAGER_DOT_SLOT_COUNT }, (_, s) => s) as PagerDotSlot[]).map((slot) => {
+                      const hasSegment = segmentIndicesForSlot(slot, queueTotal).length > 0;
+                      if (!hasSegment) {
+                        return <View key={slot} style={styles.dotPlaceholder} />;
+                      }
+                      const isActive = pagerDots.activeSlot === slot;
+                      const seen = pagerDots.slotFullySeen[slot];
+                      return (
+                        <View
+                          key={slot}
+                          style={[
+                            styles.dot,
+                            isActive ? styles.dotActive : seen ? styles.dotVisited : undefined,
+                          ]}
+                        />
+                      );
+                    })
+                  : null}
               </View>
               <Pressable
                 accessibilityRole='button'
@@ -74,9 +93,11 @@ export function PushNotificationPromptModal({
           ) : null}
         </View>
 
-        <Typography variant='body' weight='light' style={styles.body}>
-          {body}
-        </Typography>
+        <View style={[styles.bodyWrap, bodyPreviewSeen ? styles.bodyWrapSeen : undefined]}>
+          <Typography variant='body' weight='light' style={styles.body}>
+            {body}
+          </Typography>
+        </View>
 
         <CtaButton
           label={primaryLabel}

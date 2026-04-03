@@ -37,7 +37,6 @@ export const ScreenOverlayState = memo(function ScreenOverlayState({ mode, copy,
           left: 0,
           right: 0,
           bottom: 0,
-          backgroundColor: HOME_HEADER_CHROME_BG,
         }]}>
           <HomeRefreshOverlay />
         </Animated.View>

@@ -2,6 +2,10 @@ import React from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { PushNotificationPromptModal } from '@/screens/Home/components/PushNotificationPromptModal';
+import {
+  activeDotSlot,
+  slotFullyPreviewSeen,
+} from '@/screens/Home/components/PushNotificationPromptModal/pushQueuePagerDots';
 
 /**
  * Cosmos: поток пуш → staging → Home без MMKV/RTK.
@@ -9,7 +13,7 @@ import { PushNotificationPromptModal } from '@/screens/Home/components/PushNotif
  */
 
 const DEMO = {
-  primary: 'Перейти к сообщению',
+  primary: 'Перейти в ленту',
   secondary: 'Закрыть',
 } as const;
 
@@ -17,8 +21,8 @@ const FLOW_STEPS = [
   '1. Пуш → staging (MMKV), очередь с unshift (новее — ближе к голове).',
   '2. На фокусе Home показываем модалку, если promptPending.',
   '3. Заголовок/текст — из feed при совпадении id; иначе из payload / fallback.',
-  '4. В шапке справа: пейджер (‹ ••• ›) — листать очередь без mark-read.',
-  '5. Primary: «Перейти к сообщению» — mark read → снять id → пусто: в ленту уведомлений.',
+  '4. Пейджер: ровно три точки; длинная очередь → три слота. Просмотр id зеленит сегмент; текущий слот ярче; у текста — зелёная полоса слева.',
+  '5. Primary: «Перейти в ленту» — mark read → снять id → пусто: экран списка уведомлений.',
   '6. Закрыть — acknowledge без навигации; reconcile чистит id по feed.',
 ] as const;
 
@@ -34,7 +38,7 @@ function FlowOverview() {
       <View style={styles.diagramBox}>
         <Text style={styles.diagramTitle}>Схема</Text>
         <Text style={styles.diagramMono}>
-          {`Push → MMKV queue\n  → Home focus\n  → modal: title + pager (1/N)\n  → primary → markRead → pop id → navigate | refresh`}
+          {`Push → MMKV queue\n  → Home focus\n  → modal: 3 dots + previewSeen ids\n  → primary → markRead → navigate | refresh`}
         </Text>
       </View>
     </ScrollView>
@@ -52,6 +56,7 @@ function ModalSingle() {
         queueTotal={1}
         onQueuePrev={() => {}}
         onQueueNext={() => {}}
+        bodyPreviewSeen
         primaryLabel={DEMO.primary}
         secondaryLabel={DEMO.secondary}
         onPrimaryPress={() => {}}
@@ -63,14 +68,28 @@ function ModalSingle() {
 }
 
 function ModalQueueMiddle() {
+  const total = 3;
+  const itemIds = ['qa', 'qb', 'qc'];
+  const previewSeen: Record<string, true> = { qa: true, qb: true };
+  const activeSlot = activeDotSlot(1, total);
+  const pagerDots = {
+    activeSlot,
+    slotFullySeen: [
+      slotFullyPreviewSeen(0, total, itemIds, previewSeen),
+      slotFullyPreviewSeen(1, total, itemIds, previewSeen),
+      slotFullyPreviewSeen(2, total, itemIds, previewSeen),
+    ] as [boolean, boolean, boolean],
+  };
   return (
     <View style={styles.modalHost}>
       <PushNotificationPromptModal
         visible
         title='Новый отзыв'
-        body='Текст уведомления без строки «N из M» — счётчик только в пейджере справа.'
+        body='Текст уведомления без строки «N из M» — три точки справа.'
         queueCurrent={2}
-        queueTotal={3}
+        queueTotal={total}
+        pagerDots={pagerDots}
+        bodyPreviewSeen={Boolean(previewSeen.qb)}
         onQueuePrev={() => {}}
         onQueueNext={() => {}}
         primaryLabel={DEMO.primary}
@@ -94,6 +113,7 @@ function ModalLoading() {
         queueTotal={1}
         onQueuePrev={() => {}}
         onQueueNext={() => {}}
+        bodyPreviewSeen={false}
         primaryLabel={DEMO.primary}
         secondaryLabel={DEMO.secondary}
         onPrimaryPress={() => {}}
@@ -115,6 +135,7 @@ function ModalPrimaryLoading() {
         queueTotal={1}
         onQueuePrev={() => {}}
         onQueueNext={() => {}}
+        bodyPreviewSeen={false}
         primaryLabel={DEMO.primary}
         secondaryLabel={DEMO.secondary}
         primaryLoading
@@ -127,15 +148,32 @@ function ModalPrimaryLoading() {
 }
 
 const QUEUE = [
-  { title: 'Сообщение в чате', body: 'Первое в очереди (новее).' },
-  { title: 'Отзыв к объявлению', body: 'Второе.' },
-  { title: 'Модерация', body: 'Последнее — primary открывает ленту после mark-read.' },
+  { id: 'q0', title: 'Сообщение в чате', body: 'Первое в очереди (новее).' },
+  { id: 'q1', title: 'Отзыв к объявлению', body: 'Второе.' },
+  { id: 'q2', title: 'Модерация', body: 'Последнее — primary открывает ленту после mark-read.' },
 ] as const;
 
 function InteractiveQueue() {
   const [index, setIndex] = React.useState(0);
+  const [previewSeenIds, setPreviewSeenIds] = React.useState<Record<string, true>>({});
   const total = QUEUE.length;
   const head = QUEUE[index];
+  const itemIds = QUEUE.map((x) => x.id);
+
+  React.useLayoutEffect(() => {
+    const id = head.id;
+    setPreviewSeenIds((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
+  }, [head.id]);
+
+  const activeSlot = activeDotSlot(index, total);
+  const pagerDots = {
+    activeSlot,
+    slotFullySeen: [
+      slotFullyPreviewSeen(0, total, itemIds, previewSeenIds),
+      slotFullyPreviewSeen(1, total, itemIds, previewSeenIds),
+      slotFullyPreviewSeen(2, total, itemIds, previewSeenIds),
+    ] as [boolean, boolean, boolean],
+  };
 
   const onPrimary = () => {
     Alert.alert('Cosmos', 'В проде: mark read → снять id; если очередь пуста — экран уведомлений.');
@@ -144,9 +182,15 @@ function InteractiveQueue() {
   return (
     <View style={styles.interactiveWrap}>
       <Text style={styles.interactiveHint}>
-        ‹ › и точки справа сверху листают превью; primary всегда «Перейти к сообщению».
+        Три точки; зелёный слот — все элементы сегмента открывали; текущий — крупнее. Листайте ‹ ›.
       </Text>
-      <Pressable style={styles.resetBtn} onPress={() => setIndex(0)}>
+      <Pressable
+        style={styles.resetBtn}
+        onPress={() => {
+          setIndex(0);
+          setPreviewSeenIds({});
+        }}
+      >
         <Text style={styles.resetBtnText}>Сброс на 1-е</Text>
       </Pressable>
       <PushNotificationPromptModal
@@ -155,6 +199,8 @@ function InteractiveQueue() {
         body={head.body}
         queueCurrent={index + 1}
         queueTotal={total}
+        pagerDots={pagerDots}
+        bodyPreviewSeen={Boolean(previewSeenIds[head.id])}
         onQueuePrev={() => setIndex((i) => Math.max(0, i - 1))}
         onQueueNext={() => setIndex((i) => Math.min(total - 1, i + 1))}
         primaryLabel={DEMO.primary}
@@ -167,10 +213,49 @@ function InteractiveQueue() {
   );
 }
 
+function ModalFifteenLongQueue() {
+  const total = 15;
+  const itemIds = Array.from({ length: total }, (_, i) => `long-${i}`);
+  const previewSeen: Record<string, true> = {};
+  for (let i = 0; i < 5; i += 1) previewSeen[itemIds[i]!] = true;
+  previewSeen[itemIds[7]!] = true;
+  const currentIndex = 7;
+  const activeSlot = activeDotSlot(currentIndex, total);
+  const pagerDots = {
+    activeSlot,
+    slotFullySeen: [
+      slotFullyPreviewSeen(0, total, itemIds, previewSeen),
+      slotFullyPreviewSeen(1, total, itemIds, previewSeen),
+      slotFullyPreviewSeen(2, total, itemIds, previewSeen),
+    ] as [boolean, boolean, boolean],
+  };
+  return (
+    <View style={styles.modalHost}>
+      <PushNotificationPromptModal
+        visible
+        title='15 элементов в очереди'
+        body='Точек всего три: левый сегмент полностью «просмотрен», активен средний слот (8/15).'
+        queueCurrent={currentIndex + 1}
+        queueTotal={total}
+        pagerDots={pagerDots}
+        bodyPreviewSeen={Boolean(previewSeen[itemIds[currentIndex]!])}
+        onQueuePrev={() => {}}
+        onQueueNext={() => {}}
+        primaryLabel={DEMO.primary}
+        secondaryLabel={DEMO.secondary}
+        onPrimaryPress={() => {}}
+        onSecondaryPress={() => {}}
+        testIDPrefix='fixture-push-prompt-fifteen'
+      />
+    </View>
+  );
+}
+
 export default {
   FlowOverview: () => <FlowOverview />,
   ModalSingle: () => <ModalSingle />,
   ModalQueueMiddle: () => <ModalQueueMiddle />,
+  ModalFifteenLongQueue: () => <ModalFifteenLongQueue />,
   ModalLoading: () => <ModalLoading />,
   ModalPrimaryLoading: () => <ModalPrimaryLoading />,
   InteractiveQueue: () => <InteractiveQueue />,

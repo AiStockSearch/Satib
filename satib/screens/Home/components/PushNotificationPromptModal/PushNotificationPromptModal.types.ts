@@ -1,3 +1,5 @@
+import type { PagerDotSlot } from './pushQueuePagerDots';
+
 export type PushNotificationPromptModalProps = {
   visible: boolean;
   /** Заголовок (из feed или payload; без дублирования «N из M»). */
@@ -7,6 +9,16 @@ export type PushNotificationPromptModalProps = {
   /** Очередь: 1-based текущий и всего (по текущему снимку staging). */
   queueCurrent: number;
   queueTotal: number;
+  /**
+   * Ровно три точки: активный слот и какие сегменты полностью «просмотрены» в пейджере.
+   * Если `queueTotal <= 1` — не передаётся.
+   */
+  pagerDots?: {
+    activeSlot: PagerDotSlot;
+    slotFullySeen: [boolean, boolean, boolean];
+  };
+  /** Зелёная акцентная подсветка текста: id текущего элемента уже открывали в модалке. */
+  bodyPreviewSeen: boolean;
   onQueuePrev: () => void;
   onQueueNext: () => void;
   primaryLabel: string;

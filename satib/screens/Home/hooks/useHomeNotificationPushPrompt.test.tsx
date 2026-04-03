@@ -81,7 +81,7 @@ const copy = {
   fallbackDescription: 'FD',
   loadingTitle: 'LT',
   loadingDescription: 'LD',
-  primaryGoToMessage: 'GoMsg',
+  primaryGoToFeed: 'GoFeed',
   secondaryLabel: 'Close',
 };
 
@@ -217,7 +217,7 @@ describe('useHomeNotificationPushPrompt', () => {
     await waitFor(() => {
       expect(result.current.modalVisible).toBe(true);
     });
-    expect(result.current.primaryLabel).toBe('GoMsg');
+    expect(result.current.primaryLabel).toBe('GoFeed');
 
     await act(async () => {
       result.current.onPrimaryPress();
