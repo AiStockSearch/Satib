@@ -9,7 +9,6 @@ import type { AuthCountryOption } from '@/components/Molecules/AuthFlagSelectMod
 import { Keyboard, Share } from 'react-native';
 import {
   isForbiddenError,
-  isNotFoundError,
   formVmToUpsertRequisitesPayload,
   requisitesResponseToFormVm,
   type RequisitesFormVm,
@@ -252,9 +251,8 @@ export function useRequisitesSettingsFlow(args: {
     if (rq.data) return requisitesResponseToFormVm(rq.data);
     const draft = loadRequisitesSettingsDraft();
     if (draft) return draft;
-    if (rq.isError && isNotFoundError(rq.error)) return emptyRequisitesForm(basePhone);
     return emptyRequisitesForm(basePhone);
-  }, [basePhone, rq.data, rq.error, rq.isError]);
+  }, [basePhone, rq.data]);
 
   const [form, setForm] = useState<RequisitesFormVm>(() => emptyRequisitesForm(''));
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof RequisitesFormVm, string>>>({});
