@@ -18,6 +18,8 @@ const L = appRestyleThemeLight.colors;
 const homeCopyStub: HomeViewProps['copy'] = {
   initialLoadingTitle: 'Загрузка...',
   initialLoadingSubtitle: 'Не надо печалиться, мы уже работаем над этим делом и готовим списки для отображения',
+  emptyTitle: 'Пока пусто',
+  emptySubtitle: 'Попробуйте обновить или зайти позже — списки появятся здесь',
 };
 
 const homeHeaderRightActionsStub: AppHeaderAction[] = [
@@ -50,7 +52,7 @@ export const homeIntegrationMinimalVm: HomeViewModel = {
 };
 
 const baseStatus: HomeViewProps['status'] = {
-  categories: { isLoading: false, isError: false, isEmpty: false },
+  subcategories: { isLoading: false, isError: false, isEmpty: false },
   accordion: { isLoading: false, isError: false, isEmpty: false },
   featured: { isLoading: false, isError: false, isEmpty: false },
   recommendations: { isLoading: false, isError: false, isEmpty: false },
@@ -127,19 +129,22 @@ function StatefulSubcategoriesHeightDemo() {
     categories: categoriesPool.slice(0, 3),
   }));
 
-  const [categoriesStatus, setCategoriesStatus] = React.useState<HomeViewProps['status']['categories']>({
+  const [subcategoriesStatus, setSubcategoriesStatus] = React.useState<HomeViewProps['status']['subcategories']>({
     isLoading: false,
     isError: false,
     isEmpty: false,
   });
-  const status: HomeViewProps['status'] = React.useMemo(() => ({ ...baseStatus, categories: categoriesStatus }), [categoriesStatus]);
+  const status: HomeViewProps['status'] = React.useMemo(
+    () => ({ ...baseStatus, subcategories: subcategoriesStatus }),
+    [subcategoriesStatus],
+  );
 
   const setScenario = React.useCallback(
     (next: { count: number; loading?: boolean; empty?: boolean; error?: boolean }) => {
       setAutoPlay(false);
       const visibleCount = Math.max(0, next.count);
       setVm((prev) => ({ ...prev, categories: categoriesPool.slice(0, visibleCount) }));
-      setCategoriesStatus({
+      setSubcategoriesStatus({
         isLoading: Boolean(next.loading),
         isEmpty: Boolean(next.empty),
         isError: Boolean(next.error),
@@ -159,7 +164,7 @@ function StatefulSubcategoriesHeightDemo() {
     (next: { count: number; loading?: boolean; empty?: boolean; error?: boolean }) => {
       const visibleCount = Math.max(0, next.count);
       setVm((prev) => ({ ...prev, categories: categoriesPool.slice(0, visibleCount) }));
-      setCategoriesStatus({
+      setSubcategoriesStatus({
         isLoading: Boolean(next.loading),
         isEmpty: Boolean(next.empty),
         isError: Boolean(next.error),
@@ -297,7 +302,7 @@ function StatefulSubcategoriesHeightDemo() {
           loaderColor={L.figmaTextTertiary}
           onPressCategory={() => undefined}
           initialVisibleCount={vm.categories.length}
-          initialStatus={categoriesStatus}
+          initialStatus={subcategoriesStatus}
         />
       </View>
 
@@ -362,7 +367,7 @@ export default {
         vm={homeIntegrationMinimalVm}
         copy={homeCopyStub}
         status={{
-          categories: { isLoading: false, isError: false, isEmpty: true },
+          subcategories: { isLoading: false, isError: false, isEmpty: true },
           accordion: { isLoading: false, isError: false, isEmpty: true },
           featured: { isLoading: false, isError: false, isEmpty: true },
           recommendations: { isLoading: false, isError: false, isEmpty: true },
@@ -380,7 +385,7 @@ export default {
       <HomeView
         vm={homeIntegrationMinimalVm}
         copy={homeCopyStub}
-        status={{ ...baseStatus, categories: { isLoading: true, isError: false, isEmpty: false } }}
+        status={{ ...baseStatus, subcategories: { isLoading: true, isError: false, isEmpty: false } }}
         onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
         onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
         onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
