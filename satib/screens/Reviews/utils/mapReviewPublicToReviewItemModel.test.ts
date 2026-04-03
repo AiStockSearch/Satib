@@ -3,6 +3,7 @@ import type { ReviewPublicDto } from '@/api/reviews';
 import {
   computeRatingDistributionFromReviews,
   formatAverageRatingFromReviews,
+  mapBuyerWrittenReviewToItemModel,
   mapReviewPublicToReviewItemModel,
 } from './mapReviewPublicToReviewItemModel';
 
@@ -33,6 +34,13 @@ describe('mapReviewPublicToReviewItemModel', () => {
     expect(vm.authorName).toBe('Иван П.');
     expect(vm.productText).toBe('Телефон');
     expect(vm.rating).toBe(5);
+    expect(vm.listKind).toBe('incoming');
+  });
+
+  it('mapBuyerWrittenReviewToItemModel sets you label', () => {
+    const vm = mapBuyerWrittenReviewToItemModel(baseDto(), 'Аноним', 'Вы');
+    expect(vm.authorName).toBe('Вы');
+    expect(vm.listKind).toBe('outgoing');
   });
 
   it('computeRatingDistributionFromReviews', () => {

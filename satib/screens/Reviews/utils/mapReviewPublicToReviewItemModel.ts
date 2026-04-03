@@ -47,6 +47,21 @@ export function mapReviewPublicToReviewItemModel(dto: ReviewPublicDto, anonymous
     rating: Math.min(5, Math.max(1, Math.round(Number(dto.rating)))),
     text,
     reply,
+    listKind: 'incoming',
+  };
+}
+
+/** Список «мои оценки продавцам»: в шапке карточки — «Вы», не имя из userBlock. */
+export function mapBuyerWrittenReviewToItemModel(
+  dto: ReviewPublicDto,
+  anonymousFallback: string,
+  youLabel: string
+): ReviewItemModel {
+  const base = mapReviewPublicToReviewItemModel(dto, anonymousFallback);
+  return {
+    ...base,
+    authorName: youLabel,
+    listKind: 'outgoing',
   };
 }
 
