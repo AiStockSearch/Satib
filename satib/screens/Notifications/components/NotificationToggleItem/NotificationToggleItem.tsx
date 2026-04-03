@@ -12,6 +12,8 @@ export type NotificationToggleItemModel = {
   title: string;
   subtitle: string;
   enabled: boolean;
+  /** Блокировка свитча (например PATCH каналов в полёте). */
+  switchDisabled?: boolean;
 };
 
 export type NotificationToggleItemProps = {
@@ -81,6 +83,7 @@ export const NotificationToggleItem = memo(function NotificationToggleItem({ ite
               <SmoothToggleSwitch
                 value={item.enabled}
                 onValueChange={() => onToggle(item.id)}
+                disabled={Boolean(item.switchDisabled)}
                 testID={`notifications-switch-${item.id}`}
               />
             </View>

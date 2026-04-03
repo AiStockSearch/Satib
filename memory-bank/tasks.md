@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
-**Status**: 🔄 **Active:** `notifications-settings-api-2026-04-03` (settings API); **код эпика уведомлений (A–C) — готов к reflect/archive:** `notifications-global-state-push-ux-2026-04-03`; предыдущий done: `home-require-cycle-hygiene-2026-04-04`  
-**Updated**: 2026-04-03 (`/build` Phase C)
+**Status**: 🔄 **Active:** нет блокирующей задачи; **последний /build:** `notifications-settings-api-2026-04-03` (2026-04-03); **эпик уведомлений (A–C) — готов к reflect/archive:** `notifications-global-state-push-ux-2026-04-03`; предыдущий done: `home-require-cycle-hygiene-2026-04-04`  
+**Updated**: 2026-04-03 (`/build` notifications-settings-api)
 
 ### Crystal Phase E — full hex elimination (inventory)
 
@@ -148,11 +148,46 @@
     - **DoD:** ревью логов / структура событий согласована.
     - **Done (2026-04-03):** `PushNotificationsRuntime` — `notification.bridge.received` / `skipped` с полями `event`, `reason`, `type`, `hasNotificationId` (без PII).
 
-- [ ] **Mobile: NotificationsSettings — `GET/PATCH /notification/settings`** (email / sms / inApp) [task_id: `notifications-settings-api-2026-04-03`; **VAN 2026-04-03**]
+- [x] **Mobile: NotificationsSettings — `GET/PATCH /notification/settings`** (email / sms / inApp) [task_id: `notifications-settings-api-2026-04-03`; **VAN 2026-04-03**]
   - **Сложность:** Level 2 (api + React Query + connected; гранулярные toggles остаются local-only по ADR локальных toggles).
-  - **Контракт:** зафиксировать поля запроса/ответа по OpenAPI notification-service (`swagger.json` из RFC notifications-backend-integration); расширить `satib/api/notification/` (endpoints + types + `notificationApi`), хуки query/mutation, инвалидация при необходимости.
-  - **UI:** отдельный блок «каналы» (или секция) на экране, не смешивать с гранулярными id из `NotificationsSettings.constants` без бэкенд-мэппинга.
-  - **Следующий шаг:** `/plan` (микрошаги) → `/build`; тесты: api/unit + расширение `NotificationsSettings.connected.test.tsx` при появлении сетевого state.
+  - **Контракт:** DTO в `notification.types.ts` + handoff `memory-bank/backend-handoff-notification-channel-settings-2026-04-03.md`; клиент: `getSettings` / `patchSettings`, хуки `useNotificationSettingsQuery` / `usePatchNotificationSettingsMutation`.
+  - **UI:** секции «Каналы доставки» (сервер, signed-in) и «Категории на устройстве» (локальные id без изменений); loading/error + retry; отдельный `StatusModal` на ошибку PATCH.
+  - **Build:** ✅ 2026-04-03 — Jest: `notificationApi.settings.test.ts`, `usePatchNotificationSettingsMutation.test.tsx`, расширен `NotificationsSettings.connected.test.tsx`; Lingui EN для новых строк.
+  - **Planning:** ✅ 2026-04-03 (`/plan`)
+
+  ### Implementation plan (Level 2)
+
+  **Цель:** каналы доставки (email / sms / push или in-app — как в OpenAPI) читаются с бэка и сохраняются через PATCH; **категорийные переключатели** из `NOTIFICATIONS_SETTINGS_INITIAL_ITEMS` остаются **локальными** (`adr-20260326-notifications-settings-local-toggle-storage`) до отдельного контракта — в UI явно две зоны: «Каналы (сервер)» и «Категории (на устройстве)» или эквивалентные подзаголовки.
+
+  **Зависимости:** не смешивать в одном PR с крупным рефактором эпика push (`notifications-global-state-push-ux`); после merge — обновить `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md` § Scope «settings inbox-каналов» при необходимости одной строкой.
+
+  **Шаги по слоям**
+
+  1. **Контракт (SoT):** выписать из merged OpenAPI (или `openapi:notifications-fragment`) точные пути, методы, DTO для settings (например `GET /notification/settings`, `PATCH /notification/settings`). Зафиксировать в `memory-bank/backend-handoff-*` или комментарий в `notification.types.ts` с датой, если handoff уже есть — только дополнение секции settings.
+  2. **Endpoints:** `notificationEndpoints.ts` — `getNotificationSettingsPath()`, `patchNotificationSettingsPath()` (или один path для GET+PATCH).
+  3. **Types:** `notification.types.ts` — request/response DTO (с узким парсингом/валидацией опциональных полей, без «any» в публичном API).
+  4. **API:** `createNotificationApi` — `getSettings()`, `updateSettings(body)`; логи с `redactFields` (без email/телефона в clear text).
+  5. **React Query:** `useNotificationSettingsQuery` + `useUpdateNotificationSettingsMutation` (или одно имя по конвенции репо); ключ `['notification', 'settings']`; после успешного PATCH — `invalidateQueries` при необходимости или `setQueryData` от ответа.
+  6. **UI (`NotificationsSettings.connected`):** при `enabled: isSignedIn` подгрузить серверные каналы; маппинг DTO → строки для `NotificationsSettingsView` / отдельный vm; loading/error через существующий `StatusModal` или inline; optimistic UI — только если просто, иначе pending + disable toggle на время мутации.
+  7. **Тесты:** `notificationApi` или colocated `*.test.ts` — success 200 + error 4xx; `NotificationsSettings.connected.test.tsx` — мок query/mutation, сценарий «данные с сервера отображаются», «PATCH вызывается»; при необходимости MSW/axios-mock как в других api-тестах.
+
+  ### Microtasks
+
+  - [x] **N1.** Верификация OpenAPI: пути + схемы DTO для notification settings (scope: docs/api, DoD: таблица в handoff или комментарий в types с ссылкой на swagger operationId).
+  - [x] **N2.** `notificationEndpoints` + типы + методы в `notificationApi` + barrel `satib/api/notification/index.ts` (scope: mobile, DoD: экспорт без deep-import наружу пакета).
+  - [x] **N3.** `useNotificationSettingsQuery` + mutation hook, ключи в `notificationQueryKeys` при необходимости (scope: mobile, DoD: signed-out → query disabled).
+  - [x] **N4.** `NotificationsSettings.connected`: секция серверных каналов + маппинг; локальные toggles без изменения storage-контракта (scope: mobile, DoD: экран не ломается офлайн — error state понятен).
+  - [x] **N5.** Jest: API или hooks + расширение connected test (scope: tests, DoD: `pnpm test` таргетно green).
+  - [x] **N6.** Lingui: новые строки секций/ошибок — extract + compile; EN msgstr для новых msgid (scope: i18n, DoD: нет пустых критичных строк в en для новых id).
+
+  ### Риски
+
+  - Путаница с `NotificationSettingsDto` в `users.types.ts` / `GET /me` — не переиспользовать как источник каналов inbox; только notification-service.
+  - Если бэк отдаёт 404 до релиза — feature-flag или fallback «настройки появятся после обновления сервера» (паттерн как в playbook § auth endpoints 404/501).
+
+  ### Связанный follow-up (отдельный PR / низкий приоритет)
+
+  - **Chats AppHeader — колокольчик:** сейчас заглушка в `Chats.screen.tsx` (`onPress` no-op, фиктивный `badge: 'dot'`). План: в `Chats.connected` добавить `useNotificationUnreadCountQuery`, `useEventBusListener('notifications:invalidate')` с guard как на Home, пропсы `notificationUnreadCount` + `onPressNotifications` → `APP_ROUTER.Notifications`; a11y через Lingui (`t\`Уведомления\``); убрать `as any` у icon. Продуктовое включение — см. backlog RFC «Счётчик только на Home». DoD: тест навигации по тапу (опционально), `testID` согласован с Maestro при появлении сценария.
 
 - [x] **Satib Home: убрать require-cycle вокруг Home (Metro) — `ScreenOverlayState` / `HomeGlobalEmptyState`, `AppHeader` ↔ `homeChrome` + блоки** [task_id: `home-require-cycle-hygiene-2026-04-04`; discovered-by: van 2026-04-04]
   - **Context:** `satib-home-screen-playbook` §Triple Split / checklist — типы и организмы не должны тянуть `Home.screen`; глобальные UI (`ScreenOverlayState`, `AppHeader`) сейчас импортируют `HOME_HEADER_CHROME_*` из `satib/screens/Home/constants/homeChrome` → логический/Metro-цикл с фиче-папкой Home.
@@ -726,13 +761,13 @@
 
 ## Backlog (Future Sprints)
 
-- [ ] [medium] [discovered-by: step4_edge] **Notifications epic QA:** после bridge + intent закрыть приёмочные пункты RFC § **Edge Cases & Acceptance Criteria** (EC-01–EC-10, RC-01–RC-04, TC-F1–TC-F4) или явно defer в backlog с причиной. Файл: `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md`.
+- [x] [medium] [discovered-by: step4_edge] **Notifications epic QA:** матрица приёмки RFC § EC/RC/TC-F зафиксирована со статусами (auto / manual / partial / defer) в `memory-bank/flows/notifications-epic-acceptance-qa.md`. SoT RFC: `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md`. Оставшиеся **manual** пункты — чеклист для релизного прогона, не блокер merge при зелёных auto-тестах.
 
 - [x] [medium] [discovered-by: step3_data] **Backend-handoff (notifications push):** зафиксировано 2026-04-03 — `memory-bank/backend-handoff-notifications-push-2026-04-03.md` (таблица `data`, опц. GET по id). SoT: RFC § Data Contracts.
 
 - [x] [high] [discovered-by: step2_scan] **Notifications bridge** — **сверено с `/sync_rfc` 2026-04-03:** работа ведётся как **Phase A A1–A3** в Active Tasks (`notifications-global-state-push-ux-2026-04-03`); дублирующая формулировка закрыта. Исходный контекст: § Scope RFC.
 
-- [x] [high] [discovered-by: step1_business] **Notifications — продукт roadmap** — **закрыто 2026-04-03:** (1) MVP = надёжная синхронизация + auth gate, без модалки/карусели; (2) затем модалка Home + «перейти к сообщению» + pending intent после логина (B1–B3); (3) карусель — позже (B4). SoT: RFC § **Roadmap продукта**.
+- [x] [high] [discovered-by: step1_business] **Notifications — продукт roadmap** — **закрыто 2026-04-03:** (1) MVP = надёжная синхронизация + auth gate, без модалки/карусели; (2) затем модалка Home + CTA в ленту уведомлений + pending intent после логина (B1–B3); (3) карусель — позже (B4). SoT: RFC § **Roadmap продукта**.
 
 - [ ] [low] [discovered-by: microtasks] **Notifications (MMKV queue):** задать **max записей** и/или **TTL** для локальной очереди пушей, чтобы SyncStorage не раздувался при долгой сессии. Scope: mobile/domain. SoT: RFC § модель очереди.
 
@@ -796,7 +831,7 @@
 - [ ] **Shared | docs:** опубликовать в OpenAPI/Swagger **схему ответа** `GET /users/me/balance` и наполнить **`UpdateUserDto`** (сверка с клиентскими типами) (scope: shared, priority: medium) [discovered-by: archive, task: users-service-profile-stack-2026-03-26]
 - [ ] **Architecture:** ограничить импорты `Molecules → Organisms` (eslint `import/no-restricted-paths`, dependency-cruiser или аналог) чтобы shared layout-числа жили в `constants/`, а не тянулись из `Organisms/*/utils` (scope: mobile | tests, priority: low) [discovered-by: reflect, task: home-feed-composition-2026-03-26]
 - [ ] **Tests infra (Home):** вынести единый `renderWithProviders` (Restyle + Query + EventBus) для `Home.connected`/связанных connected-тестов, чтобы убрать дубли моков окружения (scope: tests, priority: low) [discovered-by: archive, task: home-feed-composition-2026-03-26]
-- [x] **Mobile: NotificationsSettings — подключить `GET/PATCH /notification/settings`** (email/sms/inApp) → **в работе** `notifications-settings-api-2026-04-03` (VAN 2026-04-03) [discovered-by: archive]
+- [x] **Mobile: NotificationsSettings — подключить `GET/PATCH /notification/settings`** (email/sms/inApp) → **закрыто** `notifications-settings-api-2026-04-03` (build 2026-04-03) [discovered-by: archive]
 - **Moved to Previous Tasks:** `notifications-settings-local-toggle-storage-2026-03-26` → `memory-bank/archive/2026-03-26T2355-notifications-settings-local-toggle-storage/`
 - [ ] **Mobile: Notifications — deep-link навигация по `ui.actionUrl`** (router-mapping + guard/fallback) (scope: mobile, priority: medium) [discovered-by: archive]
 - [ ] **UI Kit (CTA buttons):** добавить отдельную “catalog page” в Cosmos (группировка по `variant/size/state`) как дизайн-regression стенд (scope: tests | docs, priority: low) [discovered-by: archive]

@@ -1,3 +1,12 @@
+## Build — `notifications-settings-api-2026-04-03` (2026-04-03)
+
+- **API:** `GET/PATCH /notification/settings` — `notificationEndpoints`, `NotificationChannelSettingsDto` / `Patch`, `notificationApi.getSettings` / `patchSettings`; тест `notificationApi.settings.test.ts`.
+- **RQ:** `useNotificationSettingsQuery` (`enabled: isSignedIn`), `usePatchNotificationSettingsMutation` + `setQueryData`; тест `usePatchNotificationSettingsMutation.test.tsx`.
+- **UI:** `NotificationsSettings` — rows (секции + info + toggles), id каналов `channel-email|sms|push`; `NotificationToggleItem.switchDisabled`; второй `StatusModal` для PATCH; fixture на `rows`.
+- **Доки:** `memory-bank/backend-handoff-notification-channel-settings-2026-04-03.md`.
+- **i18n:** Lingui extract/compile; EN для новых строк экрана.
+- **Jest:** connected test + моки auth/query/mutation; fixture test без duplicate key.
+
 ## Build — `notifications-global-state-push-ux-2026-04-03` Phase C (2026-04-03)
 
 - **C1:** `memory-bank/backend-handoff-notifications-push-2026-04-03.md`.

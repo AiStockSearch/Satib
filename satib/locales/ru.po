@@ -227,6 +227,10 @@ msgstr "92 м² • 5 этаж • Ташкент"
 msgid "App Store"
 msgstr "App Store"
 
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:144
+msgid "Email"
+msgstr "Email"
+
 #: screens/EditEmail/useEditEmailFlow.ts:85
 #: screens/RequisitesSettings/useRequisitesSettingsFlow.ts:521
 msgid "Email-адрес"
@@ -257,6 +261,10 @@ msgstr "Modal"
 msgid "MVP экран-заглушка для центральной CTA."
 msgstr "MVP экран-заглушка для центральной CTA."
 
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:164
+msgid "Push"
+msgstr "Push"
+
 #: components/Organisms/LegalFooter/LegalFooter.tsx:68
 msgid "Satib — онлайн-платформа объявлений."
 msgstr "Satib — онлайн-платформа объявлений."
@@ -284,6 +292,10 @@ msgstr "Satib использует рекомендательные технол
 #: screens/DetailsScreen.tsx:52
 #~ msgid "setParams: обновить title"
 #~ msgstr "setParams: обновить title"
+
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:154
+msgid "SMS"
+msgstr "SMS"
 
 #: screens/About/About.connected.tsx:136
 msgid "Telegram"
@@ -635,6 +647,10 @@ msgstr "Дома"
 msgid "Дома и дачи"
 msgstr "Дома и дачи"
 
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:145
+msgid "Дублирование важных уведомлений на почту"
+msgstr "Дублирование важных уведомлений на почту"
+
 #: screens/RequisitesSettings/useRequisitesSettingsFlow.ts:517
 msgid "Егрул"
 msgstr "Егрул"
@@ -658,6 +674,10 @@ msgstr "Если у вас есть вопросы или предложения
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:131
 msgid "За городом, охраняемый посёлок"
 msgstr "За городом, охраняемый посёлок"
+
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:124
+msgid "Загрузка каналов…"
+msgstr "Загрузка каналов…"
 
 #: screens/Home/Home.connected.tsx:90
 #: screens/Notifications/Notifications.connected.tsx:44
@@ -765,9 +785,21 @@ msgstr "К покупкам"
 msgid "Как сделать заказ"
 msgstr "Как сделать заказ"
 
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:118
+msgid "Каналы доставки"
+msgstr "Каналы доставки"
+
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:190
+msgid "Каналы доставки синхронизируются с сервером. Категории ниже хранятся только на этом устройстве."
+msgstr "Каналы доставки синхронизируются с сервером. Категории ниже хранятся только на этом устройстве."
+
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:154
 msgid "Карта: Apple MapKit (react-native-maps)"
 msgstr "Карта: Apple MapKit (react-native-maps)"
+
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:177
+msgid "Категории на устройстве"
+msgstr "Категории на устройстве"
 
 #: screens/Favorites/Favorites.connected.tsx:242
 msgid "Категория:"
@@ -820,6 +852,10 @@ msgstr "Контактные данные обновлены"
 #: screens/Contacts/Contacts.connected.tsx:34
 msgid "Контакты"
 msgstr "Контакты"
+
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:155
+msgid "Короткие текстовые уведомления на телефон"
+msgstr "Короткие текстовые уведомления на телефон"
 
 #: components/AppBottomTabs/AppBottomTabs.tabs.ts:41
 msgid "Личный кабинет"
@@ -951,14 +987,14 @@ msgstr "Населённый пункт"
 msgid "Настройки профиля"
 msgstr "Настройки профиля"
 
-#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:68
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:188
 #: screens/Settings/Settings.connected.tsx:117
 msgid "Настройки уведомлений"
 msgstr "Настройки уведомлений"
 
 #: screens/NotificationsSettings/NotificationsSettings.connected.tsx:69
-msgid "Настройте email-уведомления, чтобы получать только то, что важно именно вам!"
-msgstr "Настройте email-уведомления, чтобы получать только то, что важно именно вам!"
+#~ msgid "Настройте email-уведомления, чтобы получать только то, что важно именно вам!"
+#~ msgstr "Настройте email-уведомления, чтобы получать только то, что важно именно вам!"
 
 #: screens/About/About.connected.tsx:109
 msgid "Находите лучшие предложения и размещайте свои объявления без лишних хлопот"
@@ -981,11 +1017,15 @@ msgstr "Не надо печалиться, мы уже работаем над 
 msgid "Не нашли ответ?"
 msgstr "Не нашли ответ?"
 
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:130
+msgid "Не удалось загрузить каналы. Проверьте сеть и попробуйте снова."
+msgstr "Не удалось загрузить каналы. Проверьте сеть и попробуйте снова."
+
 #: screens/Chats/Chats.connected.tsx:192
 msgid "Не удалось загрузить чаты"
 msgstr "Не удалось загрузить чаты"
 
-#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:41
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:48
 msgid "Не удалось изменить настройку уведомлений."
 msgstr "Не удалось изменить настройку уведомлений."
 
@@ -1014,6 +1054,10 @@ msgstr "Не удалось отправить отзыв."
 #: screens/RequisitesSettings/RequisitesSettings.connected.tsx:66
 msgid "Не удалось сохранить"
 msgstr "Не удалось сохранить"
+
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:213
+msgid "Не удалось сохранить канал"
+msgstr "Не удалось сохранить канал"
 
 #: screens/RequisitesSettings/useRequisitesSettingsFlow.ts:448
 msgid "Не удалось сохранить реквизиты. Попробуйте снова."
@@ -1258,7 +1302,7 @@ msgstr "Очистить поиск"
 msgid "Ошибка"
 msgstr "Ошибка"
 
-#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:83
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:205
 msgid "Ошибка обновления"
 msgstr "Ошибка обновления"
 
@@ -1278,13 +1322,13 @@ msgstr "Пароль"
 #~ msgid "Перейти"
 #~ msgstr "Перейти"
 
+#: screens/Home/Home.connected.tsx:62
+msgid "Перейти в ленту"
+msgstr "Перейти в ленту"
+
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:128
 msgid "Перейти в центр города"
 msgstr "Перейти в центр города"
-
-#: screens/Home/Home.connected.tsx:62
-msgid "Перейти к сообщению"
-msgstr "Перейти к сообщению"
 
 #: screens/ProfileScreen.tsx:15
 #~ msgid "Переключить язык"
@@ -1311,6 +1355,7 @@ msgstr "Пн–Пт с 9:30 до 18:00"
 #: screens/EditContacts/useEditContactsFlow.ts:228
 #: screens/EditEmail/useEditEmailFlow.ts:110
 #: screens/MyWallet/MyWallet.connected.tsx:236
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:131
 #: screens/Settings/Settings.connected.tsx:49
 msgid "Повторить"
 msgstr "Повторить"
@@ -1397,7 +1442,8 @@ msgid "Помощь"
 msgstr "Помощь"
 
 #: screens/MyWallet/MyWallet.connected.tsx:227
-#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:85
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:207
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:215
 #: screens/RequisitesSettings/RequisitesSettings.connected.tsx:60
 #: screens/RequisitesSettings/RequisitesSettings.connected.tsx:68
 #: screens/Settings/Settings.connected.tsx:46
@@ -1751,6 +1797,10 @@ msgstr "У вас пока нет сохранённых поисков"
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:171
 msgid "Уведомления"
 msgstr "Уведомления"
+
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:165
+msgid "Уведомления в приложении"
+msgstr "Уведомления в приложении"
 
 #: screens/Notifications/Notifications.connected.tsx:43
 msgid "Уведомления появятся здесь после их прочтения"

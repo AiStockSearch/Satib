@@ -6,6 +6,16 @@ import { LinguiProvider } from '@/i18n/LinguiProvider';
 
 import { NOTIFICATIONS_SETTINGS_INITIAL_ITEMS } from './NotificationsSettings.constants';
 import { NotificationsSettingsView } from './NotificationsSettings.screen';
+import type { NotificationsSettingsRow } from './NotificationsSettings.types';
+
+function rowsFromItems(
+  items: typeof NOTIFICATIONS_SETTINGS_INITIAL_ITEMS
+): NotificationsSettingsRow[] {
+  return [
+    { kind: 'sectionHeader', id: 'section-local', title: 'Категории на устройстве' },
+    ...items.map((item) => ({ kind: 'toggle' as const, item })),
+  ];
+}
 
 function WithProviders({ children }: React.PropsWithChildren) {
   return (
@@ -22,7 +32,7 @@ export default {
         descriptionColor="black"
         headerTitle="Настройки уведомлений"
         description="Настройте уведомления, чтобы получать только то, что важно именно вам!"
-        items={NOTIFICATIONS_SETTINGS_INITIAL_ITEMS}
+        rows={rowsFromItems(NOTIFICATIONS_SETTINGS_INITIAL_ITEMS)}
         bottomInset={0}
         onPressBack={() => undefined}
         onToggle={() => undefined}
@@ -35,8 +45,10 @@ export default {
         descriptionColor="black"
         headerTitle="Настройки уведомлений"
         description="Настройте уведомления, чтобы получать только то, что важно именно вам!"
-        items={NOTIFICATIONS_SETTINGS_INITIAL_ITEMS.map((x) =>
-          ['news', 'delivery', 'messages'].includes(x.id) ? { ...x, enabled: true } : x
+        rows={rowsFromItems(
+          NOTIFICATIONS_SETTINGS_INITIAL_ITEMS.map((x) =>
+            ['news', 'delivery', 'messages'].includes(x.id) ? { ...x, enabled: true } : x
+          )
         )}
         bottomInset={0}
         onPressBack={() => undefined}

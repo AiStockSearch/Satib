@@ -55,3 +55,16 @@ export type RegisterPushTokenResultDto = {
   success: boolean;
 };
 
+/**
+ * Каналы доставки уведомлений (inbox) — **notification-service**.
+ * Пути: `GET/PATCH /notification/settings` (`getNotificationSettingsPath`).
+ * Не путать с `NotificationSettingsDto` в `users.types.ts` / `GET /me`.
+ */
+export type NotificationChannelSettingsDto = {
+  emailEnabled: boolean;
+  smsEnabled: boolean;
+  pushEnabled: boolean;
+};
+
+export type NotificationChannelSettingsPatchDto = Partial<NotificationChannelSettingsDto>;
+

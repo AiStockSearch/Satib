@@ -30,3 +30,8 @@ export function getNotificationPushTokenPath(): string {
   return '/notification/push-token';
 }
 
+/** GET + PATCH — каналы доставки inbox (notification-service), не users `/me`. */
+export function getNotificationSettingsPath(): string {
+  return '/notification/settings';
+}
+

@@ -225,6 +225,10 @@ msgstr ""
 msgid "App Store"
 msgstr ""
 
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:144
+msgid "Email"
+msgstr "Email"
+
 #: screens/EditEmail/useEditEmailFlow.ts:85
 #: screens/RequisitesSettings/useRequisitesSettingsFlow.ts:521
 msgid "Email-адрес"
@@ -255,6 +259,10 @@ msgstr "Modal"
 msgid "MVP экран-заглушка для центральной CTA."
 msgstr "MVP placeholder screen for the central CTA."
 
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:164
+msgid "Push"
+msgstr "Push"
+
 #: components/Organisms/LegalFooter/LegalFooter.tsx:68
 msgid "Satib — онлайн-платформа объявлений."
 msgstr ""
@@ -276,6 +284,10 @@ msgstr ""
 #: screens/DetailsScreen.tsx:52
 #~ msgid "setParams: обновить title"
 #~ msgstr "setParams: update title"
+
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:154
+msgid "SMS"
+msgstr "SMS"
 
 #: screens/About/About.connected.tsx:136
 msgid "Telegram"
@@ -624,6 +636,10 @@ msgstr ""
 msgid "Дома и дачи"
 msgstr ""
 
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:145
+msgid "Дублирование важных уведомлений на почту"
+msgstr "Important notifications also sent to your email"
+
 #: screens/RequisitesSettings/useRequisitesSettingsFlow.ts:517
 msgid "Егрул"
 msgstr ""
@@ -645,6 +661,10 @@ msgstr ""
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:131
 msgid "За городом, охраняемый посёлок"
 msgstr ""
+
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:124
+msgid "Загрузка каналов…"
+msgstr "Loading channels…"
 
 #: screens/Home/Home.connected.tsx:90
 #: screens/Notifications/Notifications.connected.tsx:44
@@ -752,9 +772,21 @@ msgstr ""
 msgid "Как сделать заказ"
 msgstr ""
 
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:118
+msgid "Каналы доставки"
+msgstr "Delivery channels"
+
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:190
+msgid "Каналы доставки синхронизируются с сервером. Категории ниже хранятся только на этом устройстве."
+msgstr "Delivery channels sync with the server. Categories below are stored only on this device."
+
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:154
 msgid "Карта: Apple MapKit (react-native-maps)"
 msgstr ""
+
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:177
+msgid "Категории на устройстве"
+msgstr "Categories on this device"
 
 #: screens/Favorites/Favorites.connected.tsx:242
 msgid "Категория:"
@@ -807,6 +839,10 @@ msgstr ""
 #: screens/Contacts/Contacts.connected.tsx:34
 msgid "Контакты"
 msgstr ""
+
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:155
+msgid "Короткие текстовые уведомления на телефон"
+msgstr "Short SMS alerts to your phone"
 
 #: components/AppBottomTabs/AppBottomTabs.tabs.ts:41
 msgid "Личный кабинет"
@@ -938,14 +974,14 @@ msgstr ""
 msgid "Настройки профиля"
 msgstr ""
 
-#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:68
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:188
 #: screens/Settings/Settings.connected.tsx:117
 msgid "Настройки уведомлений"
 msgstr ""
 
 #: screens/NotificationsSettings/NotificationsSettings.connected.tsx:69
-msgid "Настройте email-уведомления, чтобы получать только то, что важно именно вам!"
-msgstr ""
+#~ msgid "Настройте email-уведомления, чтобы получать только то, что важно именно вам!"
+#~ msgstr ""
 
 #: screens/About/About.connected.tsx:109
 msgid "Находите лучшие предложения и размещайте свои объявления без лишних хлопот"
@@ -968,11 +1004,15 @@ msgstr ""
 msgid "Не нашли ответ?"
 msgstr ""
 
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:130
+msgid "Не удалось загрузить каналы. Проверьте сеть и попробуйте снова."
+msgstr "Could not load channels. Check your network and try again."
+
 #: screens/Chats/Chats.connected.tsx:192
 msgid "Не удалось загрузить чаты"
 msgstr ""
 
-#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:41
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:48
 msgid "Не удалось изменить настройку уведомлений."
 msgstr ""
 
@@ -1001,6 +1041,10 @@ msgstr ""
 #: screens/RequisitesSettings/RequisitesSettings.connected.tsx:66
 msgid "Не удалось сохранить"
 msgstr ""
+
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:213
+msgid "Не удалось сохранить канал"
+msgstr "Could not save channel"
 
 #: screens/RequisitesSettings/useRequisitesSettingsFlow.ts:448
 msgid "Не удалось сохранить реквизиты. Попробуйте снова."
@@ -1245,7 +1289,7 @@ msgstr ""
 msgid "Ошибка"
 msgstr ""
 
-#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:83
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:205
 msgid "Ошибка обновления"
 msgstr ""
 
@@ -1265,12 +1309,12 @@ msgstr ""
 #~ msgid "Перейти"
 #~ msgstr ""
 
+#: screens/Home/Home.connected.tsx:62
+msgid "Перейти в ленту"
+msgstr "Go to notification feed"
+
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:128
 msgid "Перейти в центр города"
-msgstr ""
-
-#: screens/Home/Home.connected.tsx:62
-msgid "Перейти к сообщению"
 msgstr ""
 
 #: screens/ProfileScreen.tsx:15
@@ -1298,9 +1342,10 @@ msgstr ""
 #: screens/EditContacts/useEditContactsFlow.ts:228
 #: screens/EditEmail/useEditEmailFlow.ts:110
 #: screens/MyWallet/MyWallet.connected.tsx:236
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:131
 #: screens/Settings/Settings.connected.tsx:49
 msgid "Повторить"
-msgstr ""
+msgstr "Retry"
 
 #: screens/RequisitesSettings/RequisitesSettings.connected.tsx:49
 msgid "Поделиться реквизитами"
@@ -1384,7 +1429,8 @@ msgid "Помощь"
 msgstr ""
 
 #: screens/MyWallet/MyWallet.connected.tsx:227
-#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:85
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:207
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:215
 #: screens/RequisitesSettings/RequisitesSettings.connected.tsx:60
 #: screens/RequisitesSettings/RequisitesSettings.connected.tsx:68
 #: screens/Settings/Settings.connected.tsx:46
@@ -1738,6 +1784,10 @@ msgstr ""
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:171
 msgid "Уведомления"
 msgstr ""
+
+#: screens/NotificationsSettings/NotificationsSettings.connected.tsx:165
+msgid "Уведомления в приложении"
+msgstr "In-app notifications"
 
 #: screens/Notifications/Notifications.connected.tsx:43
 msgid "Уведомления появятся здесь после их прочтения"

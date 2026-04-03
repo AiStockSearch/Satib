@@ -4,5 +4,7 @@ export * from './notificationEndpoints';
 export * from './notificationApi';
 export * from './useNotificationFeedQuery';
 export * from './useNotificationUnreadCountQuery';
+export * from './useNotificationSettingsQuery';
+export * from './usePatchNotificationSettingsMutation';
 export * from './useNotificationMutations';
 

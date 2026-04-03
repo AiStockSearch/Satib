@@ -8,6 +8,21 @@ import { AppRestyleProvider } from '@/theme';
 
 import { NotificationsSettingsScreen } from './NotificationsSettings.connected';
 
+const mockUseNotificationSettingsQuery = jest.fn();
+const mockUsePatchNotificationSettingsMutation = jest.fn();
+
+jest.mock('@/api/notification', () => ({
+  ...jest.requireActual('@/api/notification'),
+  useNotificationSettingsQuery: () => mockUseNotificationSettingsQuery(),
+  usePatchNotificationSettingsMutation: () => mockUsePatchNotificationSettingsMutation(),
+}));
+
+const mockIsSignedIn = jest.fn(() => false);
+
+jest.mock('@/navigation/auth/AuthContext', () => ({
+  useAuth: () => ({ isSignedIn: mockIsSignedIn() }),
+}));
+
 let capturedProps: any;
 let mockCapturedStatusModalPropsById: Record<string, any>;
 const mockLoadToggles = jest.fn();
@@ -71,6 +86,17 @@ describe('NotificationsSettings.connected', () => {
     capturedProps = undefined;
     mockCapturedStatusModalPropsById = {};
     mockLoadToggles.mockReturnValue(null);
+    mockUseNotificationSettingsQuery.mockReturnValue({
+      data: undefined,
+      isPending: false,
+      isError: false,
+      refetch: jest.fn(),
+    });
+    mockUsePatchNotificationSettingsMutation.mockReturnValue({
+      mutate: jest.fn(),
+      isPending: false,
+    });
+    mockIsSignedIn.mockReturnValue(false);
   });
 
   afterEach(() => {
@@ -83,10 +109,11 @@ describe('NotificationsSettings.connected', () => {
     renderConnected();
 
     expect(capturedProps.headerTitle).toBe('Настройки уведомлений');
-    expect(capturedProps.items).toBeTruthy();
-    expect(Array.isArray(capturedProps.items)).toBe(true);
+    expect(capturedProps.rows).toBeTruthy();
+    expect(Array.isArray(capturedProps.rows)).toBe(true);
 
     expect(mockCapturedStatusModalPropsById['notifications-settings-toggle-error'].visible).toBe(false);
+    expect(mockCapturedStatusModalPropsById['notifications-settings-patch-error'].visible).toBe(false);
   });
 
   it('initializes items by merging stored toggles map', () => {
@@ -94,7 +121,8 @@ describe('NotificationsSettings.connected', () => {
 
     renderConnected();
 
-    const byId = Object.fromEntries(capturedProps.items.map((x: any) => [x.id, x.enabled]));
+    const toggles = capturedProps.rows.filter((r: any) => r.kind === 'toggle').map((r: any) => r.item);
+    const byId = Object.fromEntries(toggles.map((x: any) => [x.id, x.enabled]));
     expect(byId.news).toBe(true);
     expect(byId.delivery).toBe(false);
   });
@@ -102,7 +130,8 @@ describe('NotificationsSettings.connected', () => {
   it('persists toggles on change', () => {
     renderConnected();
 
-    const before = capturedProps.items.find((x: any) => x.id === 'news')?.enabled;
+    const toggles = capturedProps.rows.filter((r: any) => r.kind === 'toggle').map((r: any) => r.item);
+    const before = toggles.find((x: any) => x.id === 'news')?.enabled;
     expect(typeof before).toBe('boolean');
 
     act(() => {
@@ -116,6 +145,25 @@ describe('NotificationsSettings.connected', () => {
     expect(mockSaveToggles).toHaveBeenCalledTimes(1);
     const savedMap = mockSaveToggles.mock.calls[0][0];
     expect(savedMap).toEqual(expect.objectContaining({ news: !before }));
+  });
+
+  it('when signed in and settings loaded, includes server channel toggles', () => {
+    mockIsSignedIn.mockReturnValue(true);
+    mockUseNotificationSettingsQuery.mockReturnValue({
+      data: { emailEnabled: true, smsEnabled: false, pushEnabled: true },
+      isPending: false,
+      isError: false,
+      refetch: jest.fn(),
+    });
+
+    renderConnected();
+
+    const ids = capturedProps.rows
+      .filter((r: any) => r.kind === 'toggle')
+      .map((r: any) => r.item.id);
+    expect(ids).toEqual(
+      expect.arrayContaining(['channel-email', 'channel-sms', 'channel-push'])
+    );
   });
 });
 

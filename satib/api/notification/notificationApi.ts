@@ -7,12 +7,15 @@ import {
   getNotificationReadAllPath,
   getNotificationReadLogPath,
   getNotificationReadPath,
+  getNotificationSettingsPath,
   getNotificationUnreadCountPath,
 } from '@/api/notification/notificationEndpoints';
 import { ConsoleLogger, redactFields } from '@/core/logger';
 
 import type {
   MutationResultDto,
+  NotificationChannelSettingsDto,
+  NotificationChannelSettingsPatchDto,
   NotificationFeedQuery,
   NotificationFeedResponseDto,
   RegisterPushTokenDto,
@@ -87,6 +90,39 @@ export function createNotificationApi(deps: NotificationApiDeps = {}) {
     return resp.data;
   }
 
+  async function getSettings(): Promise<NotificationChannelSettingsDto> {
+    const path = getNotificationSettingsPath();
+    logger.info('notification.settings.get.request', redactFields({ endpoint: path }));
+    const resp = await http.get<NotificationChannelSettingsDto>(path);
+    logger.info(
+      'notification.settings.get.response',
+      redactFields({
+        endpoint: path,
+        status: resp.status,
+        keys: resp.data && typeof resp.data === 'object' ? Object.keys(resp.data as object) : [],
+      }),
+    );
+    return resp.data;
+  }
+
+  async function patchSettings(patch: NotificationChannelSettingsPatchDto): Promise<NotificationChannelSettingsDto> {
+    const path = getNotificationSettingsPath();
+    logger.info(
+      'notification.settings.patch.request',
+      redactFields({ endpoint: path, patchKeys: Object.keys(patch) }),
+    );
+    const resp = await http.patch<NotificationChannelSettingsDto>(path, patch);
+    logger.info(
+      'notification.settings.patch.response',
+      redactFields({
+        endpoint: path,
+        status: resp.status,
+        keys: resp.data && typeof resp.data === 'object' ? Object.keys(resp.data as object) : [],
+      }),
+    );
+    return resp.data;
+  }
+
   async function registerPushToken(input: RegisterPushTokenDto): Promise<RegisterPushTokenResultDto> {
     logger.info(
       'notification.push_token.register.request',
@@ -104,6 +140,8 @@ export function createNotificationApi(deps: NotificationApiDeps = {}) {
   return {
     getFeed,
     getUnreadCount,
+    getSettings,
+    patchSettings,
     markRead,
     dismiss,
     readAll,
