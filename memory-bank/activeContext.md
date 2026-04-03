@@ -1,14 +1,14 @@
 # Active Context
 
-**Updated:** 2026-04-03 (`/build` notifications-invalidate-debounce A5)
+**Updated:** 2026-04-03 (`/build` idle + notifications-screen-copy-types)
 ## Current Focus
 
-- **Последний /build (A5):** централизованный debounce **`notifications:invalidate`** — `useDebouncedNotificationQueryInvalidation` + `invalidateNotificationListQueries` (`feed` prefix + `unreadCount`); мост в **`AppWrapper`** внутри `AppCoreProvider`; дубли на Home/Chats/Notifications убраны.
-- **Ранее:** нормализация **GET/PATCH /notification/settings** (`notificationChannelSettingsNormalize.ts`); **Chats** — колокольчик; **эпик push** — заархивирован.
+- **Последний /build:** при отсутствии активной задачи — гигиена экрана уведомлений: **`NotificationsScreenCopy`** / `sectionLabels` вместо несуществующего `HomeCopy`; **`copy` в deps `viewProps` `useMemo`** в `Notifications.connected`.
+- **Ранее (A5):** debounce **`notifications:invalidate`** в `AppWrapper`; нормализация settings API; эпик push — заархивирован.
 
 ## Next Steps
 
-1. **`/van`** — следующая фича из backlog (или `/reflect` по A5 при необходимости зафиксировать в reflection).
+1. **`/van`** — следующая фича из backlog.
 
 ## Notes
 

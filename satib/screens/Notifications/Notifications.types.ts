@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react';
 import type { SymbolView } from 'expo-symbols';
-import type { HomeCopy } from '../Home/Home.types';
+
 export type NotificationsIconName = ComponentProps<typeof SymbolView>['name'];
 
 export type NotificationsItemModel = {
@@ -39,6 +39,17 @@ export type NotificationsCopy = {
   closeLabel: string;
 };
 
+/** Лейблы секций ленты (connected передаёт в `useNotificationsFeedSections`). */
+export type NotificationsSectionLabels = {
+  today: string;
+  yesterday: string;
+  earlier: string;
+};
+
+export type NotificationsScreenCopy = NotificationsCopy & {
+  sectionLabels: NotificationsSectionLabels;
+};
+
 export type NotificationsViewProps = {
   screenBg: string;
   headerTitle: string;
@@ -56,6 +67,6 @@ export type NotificationsViewProps = {
   emptySubtitle?: string;
   initialLoadingTitle?: string;
   initialLoadingSubtitle?: string;
-  copy:NotificationsCopy & HomeCopy;
+  copy: NotificationsScreenCopy;
 };
 

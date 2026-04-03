@@ -30,8 +30,6 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
 
   const screenBg = colors.settingsScreenCanvas;
 
-
-
   const copy = useMemo(
     () => ({
       headerTitle: i18n._(t`Уведомления`),
@@ -118,6 +116,7 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
       ...copy
     }),
     [
+      copy,
       screenBg,
       sections,
       onPressBack,

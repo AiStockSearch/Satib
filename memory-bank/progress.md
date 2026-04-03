@@ -1,3 +1,11 @@
+## /build idle + hygiene — `notifications-screen-copy-types-2026-04-03` (2026-04-03)
+
+- **Контекст:** в `tasks.md` / `activeContext` нет активной задачи; точечный `/build` по открытому `Notifications.connected`.
+- **Типы:** убран битый импорт `HomeCopy` из `Home.types`; введены `NotificationsSectionLabels`, `NotificationsScreenCopy` (`sectionLabels` + базовый `NotificationsCopy`); `NotificationsViewProps.copy` типизирован явно.
+- **Connected:** `useMemo(viewProps)` — в deps добавлен `copy` (корректное обновление при смене локали); убраны лишние пустые строки.
+- **Fixture:** `copyStub` с `sectionLabels`, без `as any`.
+- **Jest:** `Notifications.connected.test.tsx` — green.
+
 ## Build — `notifications-invalidate-debounce-2026-04-03` (2026-04-03)
 
 - **Код:** `notificationQueriesInvalidate.ts` — `invalidateNotificationListQueries`; `useDebouncedNotificationQueryInvalidation` (400ms debounce на `notifications:invalidate`); `NotificationQueryInvalidationBridge` в `AppWrapper` после `AppAuthRuntime`.

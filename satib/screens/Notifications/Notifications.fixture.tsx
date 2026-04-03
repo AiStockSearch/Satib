@@ -90,11 +90,8 @@ const copyStub = {
   readAllLabel: 'Прочитать всё',
   hideLabel: 'Скрыть',
   closeLabel: 'Закрыть',
-
-  // HomeCopy часть (используется ConditionalWrapper внутри)
-  initialLoadingTitleShort: 'Загрузка...',
-  initialLoadingSubtitleShort: 'Подготавливаем уведомления для отображения',
-} as any;
+  sectionLabels: { today: 'Сегодня', yesterday: 'Вчера', earlier: 'Ранее' },
+};
 
 type FeedItemStub = {
   id: string;

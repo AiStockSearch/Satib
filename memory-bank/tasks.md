@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: 🔄 **Active:** нет блокирующей задачи; **последний /build:** `notifications-invalidate-debounce-2026-04-03` (A5: централизованный debounce `notifications:invalidate` + `invalidateNotificationListQueries` в `AppWrapper`); **эпик push (A–C) заархивирован:** `notifications-global-state-push-ux-2026-04-03` → `memory-bank/archive/2026-04-03T2200-notifications-global-state-push-ux-2026-04-03/`; **A5 (backlog эпика):** ✅ закрыт в коде  
-**Updated**: 2026-04-03 (`/build` notifications invalidate debounce A5)
+**Updated**: 2026-04-03 (`/build` idle: notifications screen copy types + useMemo deps)
 
 ### Crystal Phase E — full hex elimination (inventory)
 
