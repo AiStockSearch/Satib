@@ -162,7 +162,7 @@
 
   #### Phase 2 — Details i18n (**RFC D2–D4**)
 
-  - [ ] **DR-M2.** `mobile` — `Details.connected.tsx`: overlay, `ActionModal` / `StatusModal` / `ReviewReportModal` — Lingui. **depends:** DR-M1 · **DoD:** нет user-facing RU литералов в целевых строках файла.
+  - [x] **DR-M2.** `mobile` — `Details.connected.tsx`: overlay, `ActionModal` / `StatusModal` / `ReviewReportModal` — Lingui. **depends:** DR-M1 · **DoD:** нет user-facing RU литералов в целевых строках файла. ✅ **`/build` 2026-04-06** — `useLingui` + `useMemo` copy; `en.po` + compile.
   - [ ] **DR-M3.** `mobile` — Хуки `useDetailsListingHandlers`, `useDetailsAskSellerFlow`, `useDetailsScreenData`, `useDetailsReportComplaintFlow`: `Alert` и дефолтные сообщения через i18n. **depends:** DR-M1 · **DoD:** нет голого RU в user-facing ветках.
   - [ ] **DR-M4.** `mobile` — `Details.screen.tsx`: подписи, `accessibilityLabel` — Lingui или copy с connected (по DR-M1). **depends:** DR-M1 · **DoD:** сборка экрана без регрессии пропсов/типов.
   - [ ] **DR-M5.** `mobile` — `ListingDetailsContent/**` (секции из Backlog step2_scan): chrome по стратегии DR-M1. **depends:** DR-M1 · **DoD:** RFC DoD по RU chrome в целевых файлах.

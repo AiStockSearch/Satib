@@ -1,11 +1,15 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import React, { memo } from 'react';
+import React, { memo, useCallback, useMemo } from 'react';
+import { t } from '@lingui/macro';
+import { useLingui } from '@lingui/react';
 
 import { ActionModal, ReviewReportModal, StatusModal } from '@/components/Modal';
+import type { ScreenOverlayCopy } from '@/components/Organisms/ScreenOverlayState';
 import { useListingShare } from '@/hooks/useListingShare';
 import type { AppStackParamList } from '@/navigation/types';
 
 import { DetailsView } from './Details.screen';
+import { buildDetailsOverlayMode } from './hooks/buildDetailsOverlayMode';
 import {
   useDetailsAskSellerFlow,
   useDetailsListingHandlers,
@@ -17,6 +21,7 @@ import {
 type Props = NativeStackScreenProps<AppStackParamList, 'Details'>;
 
 export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: Props) {
+  const { i18n } = useLingui();
   const { itemId, title } = route.params;
   const { shareListing } = useListingShare();
 
@@ -43,11 +48,95 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
     toggleAllCharacteristics: ui.toggleAllCharacteristics,
   });
 
+  const detailsOverlayMode = useMemo(() => buildDetailsOverlayMode(detailsQuery), [detailsQuery]);
+
+  const detailsOverlayCopy = useMemo<ScreenOverlayCopy>(
+    () => ({
+      emptyTitle: i18n._(t`Не удалось загрузить объявление`),
+      emptySubtitle: i18n._(t`Проверьте сеть и нажмите «Обновить».`),
+      initialLoadingTitle: i18n._(t`Загружаем объявление…`),
+      initialLoadingSubtitle: i18n._(t`Это займёт несколько секунд`),
+    }),
+    [i18n]
+  );
+
+  const askSuccessModalCopy = useMemo(
+    () => ({
+      title: i18n._(t`Сообщение отправлено`),
+      description: i18n._(
+        t`Ваше сообщение отправлено продавцу. Хотите перейти в чат и посмотреть ответ?`
+      ),
+      primaryLabel: i18n._(t`Перейти в чат`),
+      secondaryLabel: i18n._(t`Позже`),
+    }),
+    [i18n]
+  );
+
+  const reportIntroModalCopy = useMemo(
+    () => ({
+      title: i18n._(t`Пожаловаться на объявление?`),
+      description: i18n._(t`Мы проверим жалобу и примем меры при нарушении правил сервиса.`),
+      primaryLabel: i18n._(t`Отправить жалобу`),
+      secondaryLabel: i18n._(t`Отмена`),
+    }),
+    [i18n]
+  );
+
+  const reportFormModalCopy = useMemo(
+    () => ({
+      title: i18n._(t`Пожаловаться на объявление`),
+      reasonsTitle: i18n._(t`Причина жалобы`),
+      reasonsEmptyHint: i18n._(t`Выберите хотя бы одну причину`),
+      commentLabel: i18n._(t`Комментарий`),
+      commentPlaceholder: i18n._(t`Опишите причину жалобы`),
+      submitLabel: i18n._(t`Отправить жалобу`),
+      cancelLabel: i18n._(t`Отмена`),
+    }),
+    [i18n]
+  );
+
+  const reportSuccessModalCopy = useMemo(
+    () => ({
+      title: i18n._(t`Жалоба отправлена`),
+      description: i18n._(
+        t`Спасибо! Мы получили вашу жалобу и проверим объявление в ближайшее время`
+      ),
+      buttonLabel: i18n._(t`Готово`),
+    }),
+    [i18n]
+  );
+
+  const reportErrorModalCopy = useMemo(
+    () => ({
+      title: i18n._(t`Не удалось отправить жалобу`),
+      primaryLabel: i18n._(t`Понятно`),
+      secondaryLabel: i18n._(t`Закрыть`),
+    }),
+    [i18n]
+  );
+
+  const onDetailsOverlayRetry = useCallback(() => {
+    void detailsQuery.refetch();
+  }, [detailsQuery]);
+
+  const hasListingCoordinates = useMemo(() => {
+    const lat = vm.latitude;
+    const lng = vm.longitude;
+    return Number.isFinite(lat) && Number.isFinite(lng) && !(lat === 0 && lng === 0);
+  }, [vm.latitude, vm.longitude]);
+
+  const locationAddressLine = vmForView.locationTitle.trim();
+
   return (
     <>
       <DetailsView
         isFavorite={isFavorite}
         vm={vmForView}
+        detailsOverlayMode={detailsOverlayMode}
+        detailsOverlayCopy={detailsOverlayCopy}
+        onDetailsOverlayRetry={onDetailsOverlayRetry}
+        locationAddressLine={locationAddressLine}
+        hasListingCoordinates={hasListingCoordinates}
         activeImageIndex={ui.activeImageIndex}
         isDescriptionExpanded={ui.isDescriptionExpanded}
         isAllCharacteristicsExpanded={ui.isAllCharacteristicsExpanded}
@@ -68,10 +157,10 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
       />
       <ActionModal
         visible={askSeller.askSuccessModalVisible}
-        title='Сообщение отправлено'
-        description='Ваше сообщение отправлено продавцу. Хотите перейти в чат и посмотреть ответ?'
-        primaryLabel='Перейти в чат'
-        secondaryLabel='Позже'
+        title={askSuccessModalCopy.title}
+        description={askSuccessModalCopy.description}
+        primaryLabel={askSuccessModalCopy.primaryLabel}
+        secondaryLabel={askSuccessModalCopy.secondaryLabel}
         onPrimaryPress={() => {
           askSeller.setAskSuccessModalVisible(false);
           askSeller.onOpenQuestionThread();
@@ -84,10 +173,10 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
       />
       <ActionModal
         visible={report.reportModalVisible}
-        title='Пожаловаться на объявление?'
-        description='Мы проверим жалобу и примем меры при нарушении правил сервиса.'
-        primaryLabel='Отправить жалобу'
-        secondaryLabel='Отмена'
+        title={reportIntroModalCopy.title}
+        description={reportIntroModalCopy.description}
+        primaryLabel={reportIntroModalCopy.primaryLabel}
+        secondaryLabel={reportIntroModalCopy.secondaryLabel}
         onPrimaryPress={() => {
           report.setReportModalVisible(false);
           report.queueNextModal(() => report.setReportFormVisible(true));
@@ -97,13 +186,13 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
       />
       <ReviewReportModal
         visible={report.reportFormVisible}
-        title='Пожаловаться на объявление'
-        reasonsTitle='Причина жалобы'
-        reasonsEmptyHint='Выберите хотя бы одну причину'
-        commentLabel='Комментарий'
-        commentPlaceholder='Опишите причину жалобы'
-        submitLabel='Отправить жалобу'
-        cancelLabel='Отмена'
+        title={reportFormModalCopy.title}
+        reasonsTitle={reportFormModalCopy.reasonsTitle}
+        reasonsEmptyHint={reportFormModalCopy.reasonsEmptyHint}
+        commentLabel={reportFormModalCopy.commentLabel}
+        commentPlaceholder={reportFormModalCopy.commentPlaceholder}
+        submitLabel={reportFormModalCopy.submitLabel}
+        cancelLabel={reportFormModalCopy.cancelLabel}
         reasons={report.LISTING_REPORT_REASONS}
         submitLoading={report.reportComplaintMutation.isPending}
         selectedReasonIds={report.reportReasonIds}
@@ -122,12 +211,28 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
       />
       <StatusModal
         visible={report.reportSuccessVisible}
-        title='Жалоба отправлена'
-        description='Спасибо! Мы получили вашу жалобу и проверим объявление в ближайшее время'
-        buttonLabel='Готово'
+        title={reportSuccessModalCopy.title}
+        description={reportSuccessModalCopy.description}
+        buttonLabel={reportSuccessModalCopy.buttonLabel}
         iconType='success'
         onClose={() => report.setReportSuccessVisible(false)}
         testIDPrefix='listing-report-success'
+      />
+      <ActionModal
+        visible={report.reportErrorVisible}
+        title={reportErrorModalCopy.title}
+        description={report.reportErrorMessage}
+        primaryLabel={reportErrorModalCopy.primaryLabel}
+        secondaryLabel={reportErrorModalCopy.secondaryLabel}
+        onPrimaryPress={() => {
+          report.setReportErrorVisible(false);
+          report.setReportErrorMessage('');
+        }}
+        onSecondaryPress={() => {
+          report.setReportErrorVisible(false);
+          report.setReportErrorMessage('');
+        }}
+        testIDPrefix='listing-report-error'
       />
     </>
   );

@@ -159,7 +159,7 @@ msgstr "Моноблоки"
 msgid "Ташкент, Мирабадский р-н"
 msgstr "Ташкент, Мирабадский р-н"
 
-#: components/Organisms/LegalFooter/LegalFooter.tsx:91
+#: components/Organisms/LegalFooter/LegalFooter.tsx:94
 msgid " и "
 msgstr " и "
 
@@ -180,7 +180,7 @@ msgstr "{0} бонусов за это пополнение!"
 #~ msgid "{current} из {total}"
 #~ msgstr "{current} из {total}"
 
-#: components/Organisms/LegalFooter/LegalFooter.tsx:71
+#: components/Organisms/LegalFooter/LegalFooter.tsx:74
 msgid "© Satib, 2026. Все права защищены."
 msgstr "© Satib, 2026. Все права защищены."
 
@@ -265,7 +265,7 @@ msgstr "MVP экран-заглушка для центральной CTA."
 msgid "Push"
 msgstr "Push"
 
-#: components/Organisms/LegalFooter/LegalFooter.tsx:68
+#: components/Organisms/LegalFooter/LegalFooter.tsx:71
 msgid "Satib — онлайн-платформа объявлений."
 msgstr "Satib — онлайн-платформа объявлений."
 
@@ -285,7 +285,7 @@ msgstr ""
 "\n"
 "Satib использует рекомендательные технологии для улучшения качества сервиса"
 
-#: components/Organisms/LegalFooter/LegalFooter.tsx:119
+#: components/Organisms/LegalFooter/LegalFooter.tsx:122
 msgid "Satib использует рекомендательные технологии для улучшения качества сервиса"
 msgstr "Satib использует рекомендательные технологии для улучшения качества сервиса"
 
@@ -381,6 +381,10 @@ msgstr ""
 #: screens/EditContacts/useEditContactsFlow.ts:191
 msgid "Ваше местоположение"
 msgstr "Ваше местоположение"
+
+#: screens/Details/Details.connected.tsx:67
+msgid "Ваше сообщение отправлено продавцу. Хотите перейти в чат и посмотреть ответ?"
+msgstr "Ваше сообщение отправлено продавцу. Хотите перейти в чат и посмотреть ответ?"
 
 #: screens/SignInSmsConfirm/useSignInSmsConfirmFlow.ts:145
 msgid "Введите 4 цифры"
@@ -570,6 +574,7 @@ msgid "Выберите способ пополнения"
 msgstr "Выберите способ пополнения"
 
 #: components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx:38
+#: screens/Details/Details.connected.tsx:89
 msgid "Выберите хотя бы одну причину"
 msgstr "Выберите хотя бы одну причину"
 
@@ -604,6 +609,7 @@ msgid "Город, область"
 msgstr "Город, область"
 
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:131
+#: screens/Details/Details.connected.tsx:104
 #: screens/EditContacts/useEditContactsFlow.ts:225
 #: screens/EditEmail/useEditEmailFlow.ts:114
 #: screens/RequisitesSettings/RequisitesSettings.connected.tsx:48
@@ -683,9 +689,17 @@ msgstr ""
 msgid "Если у вас есть вопросы или предложения, пожалуйста, свяжитесь с нами"
 msgstr "Если у вас есть вопросы или предложения, пожалуйста, свяжитесь с нами"
 
+#: screens/Details/Details.connected.tsx:100
+msgid "Жалоба отправлена"
+msgstr "Жалоба отправлена"
+
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:131
 msgid "За городом, охраняемый посёлок"
 msgstr "За городом, охраняемый посёлок"
+
+#: screens/Details/Details.connected.tsx:57
+msgid "Загружаем объявление…"
+msgstr "Загружаем объявление…"
 
 #: screens/Reviews/Reviews.connected.tsx:178
 #: screens/Reviews/Reviews.connected.tsx:196
@@ -721,6 +735,7 @@ msgstr "Загрузка…"
 #: screens/Chats/Chats.connected.tsx:191
 #: screens/Chats/Chats.connected.tsx:202
 #: screens/CreateListingScreen.tsx:67
+#: screens/Details/Details.connected.tsx:113
 #: screens/Home/Home.connected.tsx:52
 #: screens/Notifications/Notifications.connected.tsx:44
 #: screens/Payments/components/PaymentsSearchModal/PaymentsSearchModal.tsx:59
@@ -794,7 +809,7 @@ msgstr "ИНН должен содержать 9–12 цифр"
 msgid "Интуитивный интерфейс"
 msgstr "Интуитивный интерфейс"
 
-#: components/Organisms/LegalFooter/LegalFooter.tsx:81
+#: components/Organisms/LegalFooter/LegalFooter.tsx:84
 msgid "Используя сервис Satib, вы принимаете условия "
 msgstr "Используя сервис Satib, вы принимаете условия "
 
@@ -845,6 +860,7 @@ msgstr "Код отправлен"
 
 #: components/Modal/CreateReviewModal/CreateReviewModal.connected.tsx:36
 #: components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx:39
+#: screens/Details/Details.connected.tsx:90
 msgid "Комментарий"
 msgstr "Комментарий"
 
@@ -953,6 +969,10 @@ msgstr "Мы делаем всё возможное, чтобы процесс �
 msgid "Мы обеспечиваем высокий уровень защиты личных данных и предлагаем инструменты для безопасных сделок"
 msgstr "Мы обеспечиваем высокий уровень защиты личных данных и предлагаем инструменты для безопасных сделок"
 
+#: screens/Details/Details.connected.tsx:78
+msgid "Мы проверим жалобу и примем меры при нарушении правил сервиса."
+msgstr "Мы проверим жалобу и примем меры при нарушении правил сервиса."
+
 #: screens/About/About.connected.tsx:54
 msgid "Мы стремимся сделать процесс покупки и продажи удобным, безопасным и приятным для каждого пользователя. Satib — это место, где вы можете найти все, что вам нужно, и предложить свои товары и услуги другим"
 msgstr "Мы стремимся сделать процесс покупки и продажи удобным, безопасным и приятным для каждого пользователя. Satib — это место, где вы можете найти все, что вам нужно, и предложить свои товары и услуги другим"
@@ -1058,6 +1078,10 @@ msgstr "Не нашли ответ?"
 msgid "Не удалось загрузить каналы. Проверьте сеть и попробуйте снова."
 msgstr "Не удалось загрузить каналы. Проверьте сеть и попробуйте снова."
 
+#: screens/Details/Details.connected.tsx:55
+msgid "Не удалось загрузить объявление"
+msgstr "Не удалось загрузить объявление"
+
 #: screens/Reviews/Reviews.connected.tsx:149
 msgid "Не удалось загрузить отзывы"
 msgstr "Не удалось загрузить отзывы"
@@ -1077,6 +1101,10 @@ msgstr "Не удалось определить координаты. Попр�
 #: screens/MyWallet/MyWallet.connected.tsx:234
 msgid "Не удалось открыть оплату"
 msgstr "Не удалось открыть оплату"
+
+#: screens/Details/Details.connected.tsx:111
+msgid "Не удалось отправить жалобу"
+msgstr "Не удалось отправить жалобу"
 
 #: screens/Reviews/Reviews.connected.tsx:238
 msgid "Не удалось отправить жалобу."
@@ -1226,6 +1254,7 @@ msgid "Ознакомьтесь с отзывами перед покупкой"
 msgstr "Ознакомьтесь с отзывами перед покупкой"
 
 #: components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx:40
+#: screens/Details/Details.connected.tsx:91
 msgid "Опишите причину жалобы"
 msgstr "Опишите причину жалобы"
 
@@ -1306,6 +1335,8 @@ msgstr "Открыть Details"
 #: components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx:42
 #: screens/advertisement-screen/components/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:90
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:132
+#: screens/Details/Details.connected.tsx:80
+#: screens/Details/Details.connected.tsx:93
 #: screens/Favorites/Favorites.connected.tsx:200
 #: screens/MyWallet/MyWallet.connected.tsx:237
 #: screens/Profile/Profile.connected.tsx:220
@@ -1320,6 +1351,8 @@ msgid "Отправить"
 msgstr "Отправить"
 
 #: components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx:41
+#: screens/Details/Details.connected.tsx:79
+#: screens/Details/Details.connected.tsx:92
 msgid "Отправить жалобу"
 msgstr "Отправить жалобу"
 
@@ -1400,6 +1433,10 @@ msgstr "Перейти в ленту"
 msgid "Перейти в центр города"
 msgstr "Перейти в центр города"
 
+#: screens/Details/Details.connected.tsx:69
+msgid "Перейти в чат"
+msgstr "Перейти в чат"
+
 #: screens/ProfileScreen.tsx:15
 #~ msgid "Переключить язык"
 #~ msgstr "Переключить язык"
@@ -1446,9 +1483,21 @@ msgstr "Подтверждение"
 msgid "Пожаловаться"
 msgstr "Пожаловаться"
 
+#: screens/Details/Details.connected.tsx:87
+msgid "Пожаловаться на объявление"
+msgstr "Пожаловаться на объявление"
+
+#: screens/Details/Details.connected.tsx:77
+msgid "Пожаловаться на объявление?"
+msgstr "Пожаловаться на объявление?"
+
 #: components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx:36
 msgid "Пожаловаться на отзыв"
 msgstr "Пожаловаться на отзыв"
+
+#: screens/Details/Details.connected.tsx:70
+msgid "Позже"
+msgstr "Позже"
 
 #: wrapper/AppHeader/AppHeader.tsx:81
 msgid "Поиск"
@@ -1489,7 +1538,7 @@ msgstr "Покупатели ещё не оставили оценок."
 msgid "Покупатель"
 msgstr "Покупатель"
 
-#: components/Organisms/LegalFooter/LegalFooter.tsx:99
+#: components/Organisms/LegalFooter/LegalFooter.tsx:102
 msgid "Политики конфиденциальности."
 msgstr "Политики конфиденциальности."
 
@@ -1511,7 +1560,7 @@ msgstr "Получаем текст уведомления…"
 msgid "Получить смс"
 msgstr "Получить смс"
 
-#: components/Organisms/LegalFooter/LegalFooter.tsx:89
+#: components/Organisms/LegalFooter/LegalFooter.tsx:92
 msgid "Пользовательского соглашения"
 msgstr "Пользовательского соглашения"
 
@@ -1519,6 +1568,7 @@ msgstr "Пользовательского соглашения"
 msgid "Помощь"
 msgstr "Помощь"
 
+#: screens/Details/Details.connected.tsx:112
 #: screens/MyWallet/MyWallet.connected.tsx:227
 #: screens/NotificationsSettings/NotificationsSettings.connected.tsx:207
 #: screens/NotificationsSettings/NotificationsSettings.connected.tsx:215
@@ -1576,6 +1626,7 @@ msgid "Применить"
 msgstr "Применить"
 
 #: components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx:37
+#: screens/Details/Details.connected.tsx:88
 msgid "Причина жалобы"
 msgstr "Причина жалобы"
 
@@ -1596,6 +1647,7 @@ msgstr "Проверьте подключение к интернету и на�
 msgid "Проверьте подключение к интернету и повторите попытку"
 msgstr "Проверьте подключение к интернету и повторите попытку"
 
+#: screens/Details/Details.connected.tsx:56
 #: screens/Reviews/Reviews.connected.tsx:150
 msgid "Проверьте сеть и нажмите «Обновить»."
 msgstr "Проверьте сеть и нажмите «Обновить»."
@@ -1629,7 +1681,7 @@ msgstr "Прочитать всё"
 msgid "Разместить объявление"
 msgstr "Разместить объявление"
 
-#: components/Organisms/LegalFooter/LegalFooter.tsx:104
+#: components/Organisms/LegalFooter/LegalFooter.tsx:107
 msgid "Размещая объявления и оплачивая услуги на платформе Satib, пользователь принимает "
 msgstr "Размещая объявления и оплачивая услуги на платформе Satib, пользователь принимает "
 
@@ -1761,6 +1813,10 @@ msgstr "Служба поддержки"
 msgid "Сообщать о новых объявлениях по email"
 msgstr "Сообщать о новых объявлениях по email"
 
+#: screens/Details/Details.connected.tsx:65
+msgid "Сообщение отправлено"
+msgstr "Сообщение отправлено"
+
 #: screens/Profile/Profile.connected.tsx:60
 msgid "Сообщения"
 msgstr "Сообщения"
@@ -1810,6 +1866,10 @@ msgstr "Сохранить точку"
 #: screens/Reviews/Reviews.connected.tsx:415
 msgid "Спам или реклама"
 msgstr "Спам или реклама"
+
+#: screens/Details/Details.connected.tsx:102
+msgid "Спасибо! Мы получили вашу жалобу и проверим объявление в ближайшее время"
+msgstr "Спасибо! Мы получили вашу жалобу и проверим объявление в ближайшее время"
 
 #: components/Modal/SortingModal/SortingModal.connected.tsx:30
 #: screens/advertisement-screen/Advertisement.connected.tsx:50
@@ -1996,7 +2056,7 @@ msgstr "Укажите номер телефона"
 msgid "Укажите юридический адрес"
 msgstr "Укажите юридический адрес"
 
-#: components/Organisms/LegalFooter/LegalFooter.tsx:114
+#: components/Organisms/LegalFooter/LegalFooter.tsx:117
 msgid "условия публичной оферты."
 msgstr "условия публичной оферты."
 
@@ -2063,6 +2123,7 @@ msgstr "Электронный адрес"
 msgid "Это заглушка Auth-экрана. Нажми кнопку — попадёшь в App-стек."
 msgstr "Это заглушка Auth-экрана. Нажми кнопку — попадёшь в App-стек."
 
+#: screens/Details/Details.connected.tsx:58
 #: screens/Reviews/Reviews.connected.tsx:179
 #: screens/Reviews/Reviews.connected.tsx:197
 msgid "Это займёт несколько секунд"

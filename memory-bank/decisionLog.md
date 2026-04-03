@@ -4,6 +4,12 @@
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
+### Build (2026-04-06) — `details-reviews-product-polish-2026-04-06` — **DR-M2**
+
+- **Код:** `satib/screens/Details/Details.connected.tsx` — Lingui для overlay + ActionModal / ReviewReportModal / StatusModal; `detailsOverlayCopy` зависит от `i18n`.
+- **Локали:** `satib/locales/en.po` (+ общие msgid), `lingui compile` → `en.js`/`ru.js`.
+- **Тесты:** `pnpm test -- Details.screen` green; **tasks** — DR-M2 [x].
+
 ### Build (2026-04-06) — `details-reviews-product-polish-2026-04-06` — **DR-M1**
 
 - **Решение:** вариант **A** — `ListingDetailsUiCopy` (или сегменты) из `Details.connected`; ADR `adr-20260406-listing-details-i18n-boundary-options.md` → **Accepted**; RFC Open Q2 закрыт, таблица D1 [x], Data Contracts § Lingui уточнён.

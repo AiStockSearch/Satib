@@ -1,3 +1,10 @@
+## /build — `details-reviews-product-polish-2026-04-06` — DR-M2 (2026-04-06)
+
+- **`Details.connected.tsx`:** overlay copy + все модалки (ask success, report intro/form/success/error) через `i18n._(t\`…\`)`; зависимость `detailsOverlayCopy` от `[i18n]`.
+- **Локали:** `satib/locales/en.po` — EN для новых/затронутых msgid (в т.ч. общие «Отмена», «Готово», «Понятно»); `lingui compile`.
+- **Тесты:** `pnpm test -- Details.screen` — green.
+- **Дальше:** DR-M3 (хуки Details), DR-M4–M5, затем DR-M7 (полный extract-прогон по эпику).
+
 ## /build — `details-reviews-product-polish-2026-04-06` — DR-M1 (2026-04-06)
 
 - **ADR Accepted — вариант A:** copy chrome для `ListingDetailsContent` из `Details.connected` (`ListingDetailsUiCopy` / сегменты в **DR-M5**); RFC и tasks обновлены; DR-M1 [x].
