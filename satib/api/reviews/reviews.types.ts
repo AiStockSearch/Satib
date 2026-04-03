@@ -117,6 +117,7 @@ export type CreateReviewReplyBody = {
   text: string;
 };
 
+/** Тело POST /reviews/:reviewId/report — OpenAPI: только `reason` (string, minLength 1). */
 export type CreateReviewReportBody = {
   reason: string;
 };

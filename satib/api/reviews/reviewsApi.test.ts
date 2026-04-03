@@ -61,6 +61,21 @@ describe('reviewsApi', () => {
     });
   });
 
+  it('listReviewsByBuyer uses path and cursor', async () => {
+    const api = createReviewsApi({ baseUrl: 'https://example.com' });
+    const http = lastMockHttp();
+
+    await api.listReviewsByBuyer('22222222-2222-2222-2222-222222222222', {
+      limit: 15,
+      cursor: 'abc',
+      sort: 'oldest',
+    });
+
+    expect(http.get).toHaveBeenCalledWith('/reviews/by-buyer/22222222-2222-2222-2222-222222222222', {
+      params: { limit: 15, cursor: 'abc', sort: 'oldest' },
+    });
+  });
+
   it('listReviewsByAd encodes ad id', async () => {
     const api = createReviewsApi({ baseUrl: 'https://example.com' });
     const http = lastMockHttp();
@@ -81,12 +96,14 @@ describe('reviewsApi', () => {
     expect(http.post).toHaveBeenCalledWith('/reviews/rev-1/reply', { text: 'Спасибо' });
   });
 
-  it('reportReview posts reason', async () => {
+  it('reportReview posts OpenAPI body { reason }', async () => {
     const api = createReviewsApi({ baseUrl: 'https://example.com' });
     const http = lastMockHttp();
 
-    await api.reportReview('rev-2', { reason: 'spam' });
+    await api.reportReview('rev-2', { reason: 'Спам; Оскорбления\n\nКомментарий пользователя' });
 
-    expect(http.post).toHaveBeenCalledWith('/reviews/rev-2/report', { reason: 'spam' });
+    expect(http.post).toHaveBeenCalledWith('/reviews/rev-2/report', {
+      reason: 'Спам; Оскорбления\n\nКомментарий пользователя',
+    });
   });
 });

@@ -2,6 +2,11 @@ export function getReviewsBySellerPath(sellerId: string): string {
   return `/reviews/by-seller/${encodeURIComponent(sellerId)}`;
 }
 
+/** GET /reviews/by-buyer/:buyerId — отзывы, оставленные покупателем (курсорная пагинация). Контракт зеркален by-seller. */
+export function getReviewsByBuyerPath(buyerId: string): string {
+  return `/reviews/by-buyer/${encodeURIComponent(buyerId)}`;
+}
+
 export function getReviewsByAdPath(adId: string): string {
   return `/reviews/by-ad/${encodeURIComponent(adId)}`;
 }

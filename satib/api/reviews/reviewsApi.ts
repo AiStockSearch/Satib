@@ -8,6 +8,7 @@ import {
   getReportReviewPath,
   getReviewByIdPath,
   getReviewsByAdPath,
+  getReviewsByBuyerPath,
   getReviewsBySellerPath,
 } from '@/api/reviews/reviewsEndpoints';
 import { ConsoleLogger, redactFields } from '@/core/logger';
@@ -55,6 +56,20 @@ export function createReviewsApi(deps: ReviewsApiDeps = {}) {
     });
     if (shouldLog) {
       logger.info('reviews.bySeller.response', redactFields({ sellerId, status: resp.status, count: resp.data?.items?.length }));
+    }
+    return resp.data;
+  }
+
+  /** GET /reviews/by-buyer/:buyerId — отзывы, оставленные покупателем. */
+  async function listReviewsByBuyer(buyerId: string, query?: ListReviewsQuery): Promise<CursorPaginatedReviewsResponseDto> {
+    if (shouldLog) {
+      logger.info('reviews.byBuyer.request', redactFields({ buyerId, ...query }));
+    }
+    const resp = await http.get<CursorPaginatedReviewsResponseDto>(getReviewsByBuyerPath(buyerId), {
+      params: compactQuery(query),
+    });
+    if (shouldLog) {
+      logger.info('reviews.byBuyer.response', redactFields({ buyerId, status: resp.status, count: resp.data?.items?.length }));
     }
     return resp.data;
   }
@@ -119,7 +134,7 @@ export function createReviewsApi(deps: ReviewsApiDeps = {}) {
     if (shouldLog) logger.info('reviews.reply.delete.response', redactFields({ reviewId, ok: true }));
   }
 
-  /** POST /reviews/:reviewId/report — жалоба на отзыв. */
+  /** POST /reviews/:reviewId/report — жалоба на отзыв (тело: { reason } по OpenAPI). */
   async function reportReview(reviewId: string, body: CreateReviewReportBody): Promise<ReviewReportDto> {
     if (shouldLog) {
       logger.info('reviews.report.create.request', redactFields({ reviewId, reasonLen: body.reason.length }));
@@ -143,6 +158,7 @@ export function createReviewsApi(deps: ReviewsApiDeps = {}) {
 
   return {
     listReviewsBySeller,
+    listReviewsByBuyer,
     listReviewsByAd,
     getReviewById,
     createReview,
