@@ -1,3 +1,5 @@
+export type { AuthSessionRealm } from '@/core/auth/authSessionRealm';
+
 export type HttpErrorDto = {
   statusCode: number;
   message: string | string[];

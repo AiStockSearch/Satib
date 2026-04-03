@@ -141,8 +141,7 @@ export function mapAuthErrorToUi(
       return { message: raw, key, retryAfterSeconds };
     case 'TOKENS_MISSING':
       return {
-        message:
-          'Сервер не вернул accessToken/refreshToken в ответе. Сейчас мобильное приложение работает по Bearer-токенам в body (cookie-only flow не поддержан).',
+        message: 'Сервер не вернул accessToken/refreshToken в ответе. Мобильное приложение работает по Bearer-токенам в body.',
         key,
         retryAfterSeconds,
       };
