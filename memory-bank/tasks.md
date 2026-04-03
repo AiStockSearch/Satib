@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: 🔄 **Crystal Phase E** (inventory → **active close-out:** `crystal-phase-e-residual-2026-04-06`); **последний /archive:** `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` → `archive/2026-04-04T2100-profile-stack-balance-rntl-notifications-deeplink-2026-04-04/`  
-**Updated**: 2026-04-06 (`/build` crystal-phase-e E-M0 + E-M4)
+**Updated**: 2026-04-06 (`/build` crystal-phase-e E-M0 + E-M4 + E-M1 prod)
 
 ### Crystal Phase E — full hex elimination (inventory)
 
@@ -128,7 +128,7 @@
   ### Microtasks
 
   - [x] **E-M0.** Верификация **RF-C1:** `rg '@shopify/polaris-tokens' satib --glob '*.{ts,tsx}'` — вхождения **только** в `satib/theme/restyleTheme.ts` (scope: **mobile**, depends: —, DoD: 0 совпадений вне файла темы). ✅ **/build 2026-04-06**
-  - [ ] **E-M1.** Волна **E4** (listing / advertisement / Details): убрать остаточный `#hex` / `rgba(` в компонентах и fixtures зоны объявлений/деталей (scope: **mobile**, depends: **E-M0**, DoD: `rg '#[0-9A-Fa-f]{3,8}\\b|rgba\\(' satib --glob '*.{ts,tsx}'` по путям `screens/Details`, `screens/Advertisement`, `components/**/Listing*`, `components/**/Home*Card*` и смежным — 0 **или** явный список остатков в комментарии PR). *Снимок 2026-04-06:* `screens/Details` + `screens/Advertisement` — 0; **остаток** — `components` (Listing*, Home*Grid*, fixtures, SortSelectWithSearch, …).*
+  - [x] **E-M1.** Волна **E4** (listing / advertisement / Details): убрать остаточный `#hex` / `rgba(` в компонентах и fixtures зоны объявлений/деталей (scope: **mobile**, depends: **E-M0**, DoD: `rg` по production `*.{ts,tsx}` в scope — 0 **или** явный список остатков). ✅ **/build 2026-04-06 (prod):** `SortSelectWithSearch`, `ListingDetailsSellerSection` (SVG-токены без hex в исходнике), `HomeRecommendationsGrid.tsx`, `HomeSearchFakeHeader`, `ActivePromotionsModal.styles` (`promotionStatusInsufficient` border); `rg` по `screens/Details`, `screens/Advertisement`, `ListingDetailsContent`, `SortSelectWithSearch`, `HomeOfferCard`/`HomeAccordionCard` (без fixture/test) = 0. **Остаток → E-M5:** `HomeRecommendationsGrid*.fixture.tsx`, др. фикстуры.*
   - [ ] **E-M2.** Волна **E5** (Notifications / Settings / Profile): остаточный hex → семантика `AppRestyleTheme` (scope: **mobile**, depends: **E-M0**, DoD: `rg` по `screens/Notifications`, `screens/Settings`, `screens/Profile` + связанным organisms из inventory = 0). *Снимок 2026-04-06:* в **`.tsx` экранов** Settings/Profile — 0; **остаток** — Notifications `*.fixture.tsx` / `*.test.tsx` / hooks tests (пойдёт в E-M5).*
   - [ ] **E-M3.** Хвост **Reviews + home / payments / favorites / filter blocks** (см. шапка Crystal): точечная зачистка per-path `rg` (scope: **mobile**, depends: **E-M0**, DoD: зоны `screens/Reviews`, `screens/Home`, `screens/Favorites`, `screens/Payments`, блоки фильтров из §Phase E — 0 hex в `.tsx` стилях). *Фильтры (экран + организмы) закрыты в E-M4; остаток — fixtures/tests Home/Favorites/Payments и `components/Organisms/*` вне CategoryFilters.*
   - [x] **E-M4.** Волна **E6** (`CategoryFilters*`, map picker): остатки в `satib/screens/CategoryFilters*` и `*.styles.ts` карты (scope: **mobile**, depends: **E-M0**, DoD: `rg` по зоне = 0). ✅ **/build 2026-04-06** — токены `categoryFilter*` в `restyleTheme.ts`; `CategoryFilters.screen`, `FilterAccordionBlock`, `ProcessorAccordionBlock`, `PriceFilterBlock`, `itemRenderers`; `rg` по `screens/CategoryFilters*` + `CategoryFiltersMapPicker` `*.{ts,tsx}` = 0; Jest `pnpm test -- CategoryFilters` green.

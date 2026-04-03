@@ -1,11 +1,11 @@
+import { useTheme } from '@shopify/restyle';
 import { SymbolView } from 'expo-symbols';
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppTextField } from '@/components/Molecules/AppTextField';
-import { useColorScheme } from '@/components/useColorScheme';
-import Colors from '@/constants/Colors';
+import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 import { Text, View } from '@/components/Themed';
 
@@ -25,13 +25,20 @@ export const HomeSearchFakeHeader = memo(function HomeSearchFakeHeader({
   onPressSearch,
 }: HomeSearchFakeHeaderProps) {
   const insets = useSafeAreaInsets();
-  const scheme = useColorScheme();
+  const theme = useTheme<AppRestyleTheme>();
+  const actionBg = theme.colors.settingsCardSurface;
+  const iconTint = theme.colors.body;
 
-  const text = Colors[scheme].text;
-  const actionBg = '#fff';
+  const wrapStyle = useMemo(
+    () => [
+      styles.wrap,
+      { paddingTop: insets.top, borderBottomColor: theme.colors.settingsRowSeparator },
+    ],
+    [insets.top, theme.colors.settingsRowSeparator]
+  );
 
   return (
-    <View style={[styles.wrap, { paddingTop: insets.top }]} testID='home-search-fake-header'>
+    <View style={wrapStyle} testID='home-search-fake-header'>
       <View style={styles.title}>
         <Text>{title}</Text>
       </View>
@@ -58,7 +65,7 @@ export const HomeSearchFakeHeader = memo(function HomeSearchFakeHeader({
               <SymbolView
                 name={{ ios: 'line.3.horizontal', android: 'menu', web: 'menu' }}
                 size={s(18)}
-                tintColor={text}
+                tintColor={iconTint}
               />
             </Pressable>
           </View>
@@ -74,7 +81,7 @@ export const HomeSearchFakeHeader = memo(function HomeSearchFakeHeader({
             <SymbolView
               name={{ ios: 'bell', android: 'notifications', web: 'notifications' }}
               size={s(18)}
-              tintColor={text}
+              tintColor={iconTint}
             />
           </Pressable>
         </Pressable>
@@ -89,7 +96,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingBottom: 10,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: 'hsla(0, 0%, 0%, 0.08)',
   },
   title: {
     paddingTop: vs(4),

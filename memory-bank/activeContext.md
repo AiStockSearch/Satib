@@ -5,7 +5,7 @@
 ## Current Focus
 
 - **Активная задача (sprint):** **`crystal-phase-e-residual-2026-04-06`** — закрытие **Crystal Phase E** (остаточный hex), микротаски **E-M0–E-M6** в `memory-bank/tasks.md` § Active Tasks; SoT RFC `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md` §Phase E.
-- **/build 2026-04-06:** ✅ **E-M0** (Polaris только в `restyleTheme.ts`), ✅ **E-M4** (CategoryFilters + организмы + `categoryFilter*` токены); дальше **E-M1** → **E-M5** → **E-M6**.
+- **/build 2026-04-06:** ✅ **E-M0**, ✅ **E-M4**, ✅ **E-M1** (production paths Details/Listing/Sort/Home header/Recommendations grid / ActivePromotions border); дальше **E-M5** (fixtures/tests) → **E-M2/E-M3** хвосты → **E-M6**.
 - **Архив:** `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` → `memory-bank/archive/2026-04-04T2100-profile-stack-balance-rntl-notifications-deeplink-2026-04-04/`.
 - **Reviews (2026-04-05):** `reviews-hub-2026-04-05` закрыт в коде; блокер «Мои оценки» — **бэкенд `GET /reviews/by-buyer`** (Backlog).
 

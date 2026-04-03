@@ -19,19 +19,28 @@ type Props = {
   onPressReviews: () => void;
 };
 
-const svg=[
-  {key: 'lastSeenText',svg:`<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<circle cx="8.00065" cy="8.00065" r="6.66667" stroke="#45484B"/>
-<path d="M8 5.33398V7.82226C8 7.93371 8.0557 8.03778 8.14843 8.09961L10 9.33398" stroke="#45484B" stroke-linecap="round"/>
+/** Placeholder подставляется в рантайме цветом из темы (`listingDetailsDecorativeIconStroke`). */
+const LDS_SVG_STROKE_TOKEN = '__LDS_ICON_STROKE__';
+
+const svg = [
+  {
+    key: 'lastSeenText' as const,
+    svg: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="8.00065" cy="8.00065" r="6.66667" stroke="${LDS_SVG_STROKE_TOKEN}"/>
+<path d="M8 5.33398V7.82226C8 7.93371 8.0557 8.03778 8.14843 8.09961L10 9.33398" stroke="${LDS_SVG_STROKE_TOKEN}" stroke-linecap="round"/>
 </svg>
-`},
-{key: 'replySpeedText',svg:`<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M8 10H6V8L12 2L14 4L8 10Z" stroke="#45484B" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.5 3.5L12.5 5.5" stroke="#45484B" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M13.5 7.5V13C13.5 13.1326 13.4473 13.2598 13.3536 13.3536C13.2598 13.4473 13.1326 13.5 13 13.5H3C2.86739 13.5 2.74021 13.4473 2.64645 13.3536C2.55268 13.2598 2.5 13.1326 2.5 13V3C2.5 2.86739 2.55268 2.74021 2.64645 2.64645C2.74021 2.55268 2.86739 2.5 3 2.5H8.5" stroke="#45484B" stroke-linecap="round" stroke-linejoin="round"/>
+`,
+  },
+  {
+    key: 'replySpeedText' as const,
+    svg: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 10H6V8L12 2L14 4L8 10Z" stroke="${LDS_SVG_STROKE_TOKEN}" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.5 3.5L12.5 5.5" stroke="${LDS_SVG_STROKE_TOKEN}" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.5 7.5V13C13.5 13.1326 13.4473 13.2598 13.3536 13.3536C13.2598 13.4473 13.1326 13.5 13 13.5H3C2.86739 13.5 2.74021 13.4473 2.64645 13.3536C2.55268 13.2598 2.5 13.1326 2.5 13V3C2.5 2.86739 2.55268 2.74021 2.64645 2.64645C2.74021 2.55268 2.86739 2.5 3 2.5H8.5" stroke="${LDS_SVG_STROKE_TOKEN}" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
-`}
-] as {key:'lastSeenText' | 'replySpeedText',svg:string}[];
+`,
+  },
+] as const satisfies ReadonlyArray<{ key: 'lastSeenText' | 'replySpeedText'; svg: string }>;
 
 export const ListingDetailsSellerSection = memo(function ListingDetailsSellerSection({
   seller,
@@ -141,7 +150,7 @@ export const ListingDetailsSellerSection = memo(function ListingDetailsSellerSec
       </View>
       {svg.map((item:{key:'lastSeenText' | 'replySpeedText',svg:string},index:number)=>(
         <View key={index} style={styles.metaRow}>
-          <SvgXml xml={item.svg.replace(/#45484B/g, strokeColor)} />
+          <SvgXml xml={item.svg.replace(new RegExp(LDS_SVG_STROKE_TOKEN, 'g'), strokeColor)} />
           <Typography weight='light' style={styles.spaceTop2}>{seller[item.key]}</Typography>
         </View>
       ))}

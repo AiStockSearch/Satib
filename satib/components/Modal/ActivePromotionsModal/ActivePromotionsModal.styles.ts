@@ -25,7 +25,7 @@ export function createActivePromotionsModalStyles(colors: AppRestyleTheme['color
     },
     itemCardDanger: {
       borderWidth: 1,
-      borderColor: '#D63232',
+      borderColor: colors.promotionStatusInsufficient,
     },
     itemCardDisabled: {
       opacity: 0.45,

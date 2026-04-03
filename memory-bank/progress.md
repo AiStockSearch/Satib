@@ -1,3 +1,9 @@
+## /build — Crystal Phase E residual (`crystal-phase-e-residual-2026-04-06`) — E-M1 production (2026-04-06)
+
+- **E-M1 (prod):** Restyle/`useTheme` — `SortSelectWithSearch`, `HomeRecommendationsGrid`, `HomeSearchFakeHeader`; `ActivePromotionsModal.styles` border на `promotionStatusInsufficient`; `ListingDetailsSellerSection` — SVG stroke через плейсхолдер + `listingDetailsDecorativeIconStroke`.
+- **Тесты:** `pnpm test -- "SortSelectWithSearch|HomeRecommendationsGrid|ListingDetailsSeller|HomeSearchFake|ActivePromotionsModal|Details.screen"` — green.
+- **Дальше:** E-M5 (fixtures/tests hex), E-M2 остаток Notifications fixtures, E-M3 Home/Favorites/Payments fixtures, E-M6.
+
 ## /build — Crystal Phase E residual (`crystal-phase-e-residual-2026-04-06`) — E-M0 + E-M4 (2026-04-06)
 
 - **E-M0 (RF-C1):** `rg '@shopify/polaris-tokens'` в `satib` — только `satib/theme/restyleTheme.ts`.
