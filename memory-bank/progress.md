@@ -1,5 +1,7 @@
 ## Build — `home-tech-debt-resilience-2026-04-03` (2026-04-03)
 
+- **Повторный `/build` (idle):** эпик уже закрыт; таргетная проверка Jest (`useHomeBackendViewModel.integration`, `Home.screen`) — green.
+
 - **Код:** `satib/screens/Home/constants/homeChrome.ts`; тип `HomeBlocksStatusMap`; маршрут вложенного стека `HomeFeed` (вместо дубля `Home`); `buildHomeOverlayMode` — приоритет initial loader над empty; правки nested `navigate` и AuthSegmentedTabs/SignInSmsStart (убраны мёртвые импорты хрома).
 - **M6 (follow-up сессия):** `useHomeCategoriesData` → `categoriesTreeReady` (`categoriesTreeQuery.isFetched`); `useHomeAdsData(settings, { enabled })`; `useHomeBackendViewModel` — ads-запросы после дерева; `isInitialLoading` включает `!categoriesTreeReady`; интеграционный тест «ads не дергаются до resolve дерева».
 - **Тесты:** Home + integration + RequisitesSettings + RootNavigator bottom tabs — green.
