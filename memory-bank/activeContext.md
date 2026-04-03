@@ -1,21 +1,23 @@
 # Active Context
 
 **Active task_id:** `home-tech-debt-resilience-2026-04-03`  
-**Status:** VAN complete → ожидается `/plan`  
+**Status:** `/plan` complete → ожидается `/build`  
 **Last Updated:** 2026-04-03
 
 ## Текущий фокус
 
-Эпик **Home техдолг**: убрать require-cycles вокруг Home, развести имена маршрутов в стеке, привести UX загрузки к `rfc-home-resilient-loading-block-states-2026-03-27.md`, опционально — приоритет/lazy для fan-out на cold start.
+Эпик **Home техдолг**: разрыв require-cycles (`homeChrome` + типы для `HomeBlocksRenderers`), уникальное имя внутреннего маршрута (`HomeFeed` и т.п.), RNTL по RFC resilient, опционально perf.
+
+## План (кратко)
+
+Детали и микротаски M1–M6: `memory-bank/tasks.md` → секция **Active task**, подзаголовки **Анализ кода** и **Microtasks**.
 
 ## Следующий шаг
 
-1. **`/plan`** — микротаски и порядок изменений (рекомендуемый порядок: граф импортов → `AppNavigator` / `types` → resilient loading → perf).
-2. Затем **`/build`** по чеклисту.
-3. RFC для resilient уже есть; при существенных открытиях по import-graph — патч секции в том же RFC или ADR-набросок.
+1. **`/build`** — M1→M4 (импорты + навигация), M5 (тесты RFC), M6 по возможности.
+2. После merge — при необходимости ADR «home chrome constants module» + патч RFC resilient (import boundaries).
 
 ## Ссылки
 
-- Задача: `memory-bank/tasks.md` → секция **Active task (VAN 2026-04-03)**
+- Задача: `memory-bank/tasks.md`
 - RFC resilient: `memory-bank/rfc/rfc-home-resilient-loading-block-states-2026-03-27.md`
-- Предыдущий эпик Home: `memory-bank/reflection/reflection-home-requests-integration-2026-04-03.md`

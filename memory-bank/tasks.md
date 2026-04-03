@@ -65,23 +65,59 @@
 ## Active task (VAN 2026-04-03)
 
 - [ ] **Satib Home: техдолг — require-cycles, имена маршрутов, resilient UX, perf** — `home-tech-debt-resilience-2026-04-03`
-  - **Phase:** `VAN → /plan` → `/build`
-  - **Complexity:** `Level 3` (несколько подсистем: граф импортов, навигация, UX-состояния, опционально perf)
-  - **Scope:** `satib/screens/Home/**`, `satib/components/Organisms/ScreenOverlayState`, `satib/components/Organisms/HomeGlobalEmptyState`, `satib/wrapper/AppHeader/**`, `satib/screens/Home/components/HomeBlocksRenderers`, `satib/navigation/*`
+  - **Phase:** `VAN ✓` → **`/plan ✓`** → `/build`
+  - **Complexity:** `Level 3`
+  - **Scope:** `satib/screens/Home/**`, `satib/components/Organisms/ScreenOverlayState`, `satib/components/Organisms/HomeGlobalEmptyState`, `satib/wrapper/AppHeader/**`, `satib/screens/Home/components/HomeBlocksRenderers`, `satib/navigation/*`, `satib/constants/ROUTER.tsx`
   - **RFC (UX / loading):** `memory-bank/rfc/rfc-home-resilient-loading-block-states-2026-03-27.md`
   - **Связь:** пункты Backlog [discovered-by: reflect] по Home сведены в этот эпик (кроме Maestro E2E — отдельно).
 
-  ### Workstreams (приоритет)
+  ### Анализ кода (plan 2026-04-03)
 
-  1. **[high]** Убрать **require-cycle** Metro: `Home.screen` ↔ `ScreenOverlayState` / `HomeGlobalEmptyState`; `AppHeader` ↔ `HomeBlocksRenderers` (вынести типы/пустые состояния, разорвать обратные импорты экрана).
-  2. **[medium]** **Навигация:** уникальные `name` для вложенных экранов (убрать `App > Home > Home` в логах RN).
-  3. **[medium]** **UX:** сверка с RFC resilient — единый initial batch, независимые loading/error по блокам, глобальный лоадер не снимать преждевременно.
-  4. **[low]** **Perf:** при fan-out на cold start — приоритет запросов или lazy-монтаж нижних блоков.
+  **Require-cycle (подтверждено по импортам):**
 
-  ### Следующий шаг (не код в VAN)
+  1. `HomeGlobalEmptyState.tsx` импортирует `HOME_HEADER_CHROME_BG` из `Home.screen.tsx` → цикл: `Home.screen` → `ScreenOverlayState` → `HomeGlobalEmptyState` → `Home.screen`.
+  2. `HomeBlocksRenderers.tsx` импортирует `HomeViewProps` и `HOME_HEADER_CHROME_FG` из `Home.screen.tsx` → цикл: `Home.screen` → `createHomeBlocksRenderers` → `Home.screen`.
 
-  - **`/plan`** — порядок PR/микротасков (рекомендация: сначала cycles → navigation → resilient → perf).
-  - При необходимости дополнить RFC resilient секцией «import boundaries» (или отдельный короткий RFC-patch в том же файле).
+  **Разрыв циклов (стратегия):**
+
+  - Вынести хром-константы (`HOME_HEADER_CHROME_BG`, `HOME_HEADER_CHROME_FG`) в **отдельный модуль без зависимостей от экрана**, напр. `satib/screens/Home/constants/homeChrome.ts` (или `satib/constants/homeChrome.ts`), и обновить импорты в `Home.screen`, `HomeGlobalEmptyState`, `AppNavigator`, `RootNavigator`, `AuthNavigator` и др. (все потребители `HOME_HEADER_*` из `Home.screen`).
+  - В `HomeBlocksRenderers`: **не импортировать `HomeViewProps` из `Home.screen`** — тип `status` описать через уже существующий `BlocksStatusMap<HomeBlockKind>` / дублирующий alias в `Home.types.ts` или рядом с `homeBlocksConfig`, чтобы factory зависел только от domain-типов.
+
+  **Навигация (дублирование имён):**
+
+  - В корневом `App` stack и во вложенном `HomeStack` первый экран оба раза называются `APP_ROUTER.Home` (`'Home'`) → в логах React Navigation: `App > Home > Home`.
+  - Переименовать **внутренний** экран стека Home (первый экран `HomeRouteStack`) в уникальное имя, напр. `HomeFeed` или `HomeMain`; **внешняя** вкладка/маршрут приложения остаётся `Home`.
+  - Обновить: `HomeStackParamList`, `APP_ROUTER` (+ новый ключ), `AppNavigator` (`HomeStack.Screen name=...`), `Home.connected` (`NativeStackScreenProps<..., 'HomeFeed'>`), все nested `navigate(APP_ROUTER.Home, { screen: ... })` (Chats, Details, Favorites, RequisitesSettings и grep по репо), тесты (`RootNavigator.bottomTabs.test.tsx` и др.).
+
+  **Resilient UX (сверка с RFC):**
+
+  - `isAllEmpty` в `useHomeBackendViewModel` уже завязан на `!isInitialLoading` — глобальный empty не должен перекрывать initial loader; зафиксировать это **RNTL-тестами** из RFC (initial loader, global empty, partial blocks).
+  - Убедиться, что `buildHomeOverlayMode` и порядок веток согласованы с RFC (при расширении логики — `initialLoading` приоритетнее empty, если когда-либо появится окно без `!isInitialLoading` в `isAllEmpty`).
+  - Опционально: короткий патч в RFC — секция «Import boundaries» (ссылка на `homeChrome` + отказ от импорта экрана из организмов).
+
+  **Perf (low):**
+
+  - После стабилизации загрузок: `useHomeAdsData` / `useHomeCategoriesData` — `enabled` по этапам, `staleTime`, или отложенный mount нижних секций через условный рендер в `HomeView` (без нарушения SectionList — осторожно с индексами блоков).
+
+  ### Microtasks (`/build`)
+
+  - [ ] **M1.** Создать `homeChrome.ts` (или эквивалент), перенести `HOME_HEADER_CHROME_BG/FG`; обновить все импорты; **не** экспортировать константы из `Home.screen` (или оставить re-export для совместимости на один релиз — лучше сразу убрать дубли).
+  - [ ] **M2.** Убрать импорт `HomeViewProps` из `HomeBlocksRenderers`: ввести тип статусов блоков рядом с `Home.types` / `homeBlocksConfig`; прогнать тесты `HomeBlocksRenderers.test.tsx`.
+  - [ ] **M3.** Проверить Metro: `npx react-native start` / лог — отсутствие require-cycle по цепочкам Home (при необходимости `madge`/`depcruise` точечно).
+  - [ ] **M4.** Переименовать внутренний route Home stack → `HomeFeed` (или выбранное имя); синхронизировать `types.ts`, `ROUTER.tsx`, `AppNavigator`, nested navigates, `Home.connected`; обновить тесты навигации.
+  - [ ] **M5.** RNTL по RFC resilient: initial loading, global empty, partial content — минимальный набор в `Home.screen.test` / `Home.connected.test` / интеграционный тест при наличии фикстур.
+  - [ ] **M6 (optional).** Perf: приоритет запросов (waterfall верхних блоков) или lazy-нижних блоков; замер без регрессии списка.
+
+  ### Definition of Done (эпик)
+
+  - Metro / bundler: нет предупреждений require-cycle по перечисленным цепочкам.
+  - Логи навигации: нет дубля `Home > Home` для разных уровней (уникальные имена).
+  - RFC resilient: чеклист acceptance + тест-план из RFC покрыт или явно отмечен defer.
+  - `yarn test` (или `pnpm test`) зелёный по затронутым сьюитам.
+
+  ### Следующий шаг
+
+  - **`/build`** — выполнить M1→M4 (обязательно), M5 (обязательно по RFC), M6 по времени.
 
 ---
 
