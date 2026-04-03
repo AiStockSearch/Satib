@@ -90,6 +90,7 @@ const copyStub = {
   readAllLabel: 'Прочитать всё',
   hideLabel: 'Скрыть',
   closeLabel: 'Закрыть',
+  goActionLabel: 'Перейти',
   sectionLabels: { today: 'Сегодня', yesterday: 'Вчера', earlier: 'Ранее' },
 };
 

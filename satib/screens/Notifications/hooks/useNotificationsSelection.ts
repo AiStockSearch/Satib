@@ -6,13 +6,21 @@ type NotificationDetails = {
   title: string;
   message: string;
   unread?: boolean;
+  actionLabel?: string;
+  actionUrl?: string;
 };
 
 function buildItemById(sections: NotificationsSectionModel[]): Map<string, NotificationDetails> {
   const map = new Map<string, NotificationDetails>();
   sections.forEach((s) => {
     s.data.forEach((item) => {
-      map.set(item.id, { title: item.title, message: item.message, unread: item.unread });
+      map.set(item.id, {
+        title: item.title,
+        message: item.message,
+        unread: item.unread,
+        actionLabel: item.actionLabel,
+        actionUrl: item.actionUrl,
+      });
     });
   });
   return map;

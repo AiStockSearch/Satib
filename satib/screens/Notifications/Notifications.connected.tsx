@@ -14,7 +14,9 @@ import {
 } from '@/api/notification';
 import { ActionModal } from '@/components/Modal/ActionModal';
 import { APP_ROUTER } from '@/constants/ROUTER';
+import { applyNotificationActionResolution } from '@/core/notifications/applyNotificationActionResolution';
 import { clearPushStagingStore } from '@/core/notifications/pushNotificationStaging';
+import { resolveNotificationActionUrl } from '@/core/notifications/resolveNotificationActionUrl';
 import type { AppRestyleTheme } from '@/theme';
 import { NotificationsView } from './Notifications.screen';
 import type { NotificationsViewProps } from './Notifications.types';
@@ -40,6 +42,7 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
       readAllLabel: i18n._(t`Прочитать всё`),
       hideLabel: i18n._(t`Скрыть`),
       closeLabel: i18n._(t`Закрыть`),
+      goActionLabel: i18n._(t`Перейти`),
       sectionLabels: {
         today: i18n._(t`Сегодня`),
         yesterday: i18n._(t`Вчера`),
@@ -85,6 +88,27 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
   const onReadAll = useCallback(() => {
     readAllMutation.mutate();
   }, [readAllMutation]);
+
+  const selectedActionResolution = useMemo(
+    () =>
+      selected?.actionUrl?.trim()
+        ? resolveNotificationActionUrl(selected.actionUrl)
+        : { kind: 'none' as const },
+    [selected?.actionUrl],
+  );
+
+  const onPressResolvedActionUrl = useCallback(() => {
+    const url = selected?.actionUrl?.trim();
+    if (!url) return;
+    const resolution = resolveNotificationActionUrl(url);
+    hideModal();
+    applyNotificationActionResolution(resolution);
+  }, [hideModal, selected?.actionUrl]);
+
+  const actionTertiaryLabel =
+    selectedActionResolution.kind !== 'none'
+      ? (selected?.actionLabel?.trim() || copy.goActionLabel)
+      : undefined;
 
   const onEndReached = useCallback(() => {
     if (hasNextPage && !isFetchingNextPage) {
@@ -141,6 +165,8 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
         secondaryLabel={copy.closeLabel}
         onPrimaryPress={onDismissSelected}
         onSecondaryPress={hideModal}
+        tertiaryLabel={actionTertiaryLabel}
+        onTertiaryPress={actionTertiaryLabel ? onPressResolvedActionUrl : undefined}
         testIDPrefix='notification-details-modal'
       />
     </View>

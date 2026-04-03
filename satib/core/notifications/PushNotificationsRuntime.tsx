@@ -1,14 +1,14 @@
 import { notificationApi } from '@/api/notification';
 import type { EventBus } from '@/core/events';
 import { ConsoleLogger } from '@/core/logger';
-import { rootNavigationRef } from '@/navigation/navigationRef';
 import { useAuth } from '@/navigation/auth/AuthContext';
 import { crashlytics } from '@/core/crashlytics';
-import * as Linking from 'expo-linking';
 import { useEffect, useMemo } from 'react';
 import { Platform } from 'react-native';
 
+import { applyNotificationActionResolution } from './applyNotificationActionResolution';
 import { normalizeExpoPushToPushReceivedMeta } from './expoPushNormalize';
+import { resolveNotificationActionUrl } from './resolveNotificationActionUrl';
 import { addNotificationListeners, getPushToken } from './pushNotifications';
 import { extractPushNotificationId, recordPushStagingFromDelivery } from './pushNotificationStaging';
 
@@ -56,13 +56,8 @@ export function PushNotificationsRuntime({ eventBus }: { eventBus: EventBus }): 
         const url = getActionUrlFromNotificationData(data);
         if (!url) return;
 
-        // Prefer navigation if it's an internal route; fall back to Linking.
-        if (rootNavigationRef.isReady()) {
-          // Minimal safe strategy: open via Linking to reuse app routing rules.
-          void Linking.openURL(url).catch(() => undefined);
-          return;
-        }
-        void Linking.openURL(url).catch(() => undefined);
+        const resolution = resolveNotificationActionUrl(url);
+        applyNotificationActionResolution(resolution);
       },
     });
 

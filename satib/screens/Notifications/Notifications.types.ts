@@ -48,6 +48,8 @@ export type NotificationsSectionLabels = {
 
 export type NotificationsScreenCopy = NotificationsCopy & {
   sectionLabels: NotificationsSectionLabels;
+  /** Лейбл CTA для whitelist deep-link из `ui.actionUrl` (если нет `actionLabel` с бэка). */
+  goActionLabel: string;
 };
 
 export type NotificationsViewProps = {

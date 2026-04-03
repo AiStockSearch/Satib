@@ -4,6 +4,11 @@
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
+### Build (2026-04-04) — `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` (B3, M7–M11)
+
+- **Deep-link `ui.actionUrl`:** единый pure-резолвер + `applyNotificationActionResolution`; whitelist v1 (см. код и [ADR-20260404-notifications-action-url-deeplink](decisions/adr-20260404-notifications-action-url-deeplink.md)); лента (модалка + tertiary) и push используют один путь; неизвестные URL → `none`.
+- **RFC:** Open Questions Q1–Q2 закрыты interim v1 в тексте RFC.
+
 ### Build (2026-04-04) — `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` (B1 + B2, M1–M6)
 
 - **Balance:** зафиксирован эталонный объект `LIVE_BALANCE_DTO_EXAMPLE` в `satib/api/users/mapBalanceDtoToWalletDisplay.test.ts` (строковые `balance`/`bonus`, floor major units); комментарий в `UserMeBalanceResponseDto` указывает на `memory-bank/backend-handoff-users-service-openapi-gaps-2026-04-04.md`. Добавлен явный тест алиаса `bonuses`.
@@ -14,7 +19,7 @@
 
 - **RFC:** `memory-bank/rfc/rfc-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md` — приведён к шаблону `/sync_rfc` (Document links, API table, Execution Plan M1–M11, Open Questions, Coverage Checklist).
 - **tasks.md:** микротаски M1–M11 в активной задаче; **hub:** `memory-bank/features/profile-stack-balance-rntl-notifications-deeplink-2026-04-04/README.md`.
-- **ADR по deep-link:** отложен до M11 (amend `adr-20260325-notifications-backend-integration.md` или новый `adr-20260404-notifications-action-url-deeplink.md`).
+- **ADR по deep-link:** принят отдельный `adr-20260404-notifications-action-url-deeplink.md` (M11).
 
 ### Archive (2026-04-04) — `home-require-cycle-hygiene-2026-04-04`
 

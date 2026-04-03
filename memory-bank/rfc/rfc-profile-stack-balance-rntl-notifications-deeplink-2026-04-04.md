@@ -11,7 +11,7 @@
 
 - **task_id:** `profile-stack-balance-rntl-notifications-deeplink-2026-04-04`
 - **RFC file:** `memory-bank/rfc/rfc-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md` (this file)
-- **Related ADR:** `memory-bank/decisions/adr-20260326-users-service-profile-stack.md`, `memory-bank/decisions/adr-20260325-notifications-backend-integration.md` (MVP: `actionUrl` → модалка; **после B3 — amend или** `adr-20260404-notifications-action-url-deeplink.md`)
+- **Related ADR:** `memory-bank/decisions/adr-20260326-users-service-profile-stack.md`, `memory-bank/decisions/adr-20260325-notifications-backend-integration.md`, **`memory-bank/decisions/adr-20260404-notifications-action-url-deeplink.md`** (whitelist `actionUrl` + лента + push)
 - **R&D:** `memory-bank/creative/rnd-users-service-profile-stack-2026-03-26.md` — контекст users-service / баланс; новый R&D по deep-link **опционально** при `/build` B3
 - **Backend / contracts:** `memory-bank/backend-handoff-users-service-openapi-gaps-2026-04-04.md` (запрос схем **GET /users/me/balance**, **UpdateUserDto**); `memory-bank/rfc/rfc-users-service-profile-stack-2026-03-26.md` § Data Contracts (balance)
 - **Related RFC (notifications):** `memory-bank/rfc/rfc-notifications-backend-integration-2026-03-25.md`, `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md` (EC-08)
@@ -177,8 +177,10 @@
 
 ## Open Questions
 
-- [ ] **Q1:** Канонический формат `ui.actionUrl` (custom scheme vs https universal vs относительные пути)?
-- [ ] **Q2:** Обязательный набор целей whitelist v1 (экраны/параметры)?
+- [x] **Q1:** Канонический формат `ui.actionUrl` (custom scheme vs https universal vs относительные пути)?  
+  **Interim v1 (2026-04-04):** приоритет **`satib:`** + относительные пути `/…`; HTTPS только с хостов из `NOTIFICATION_ACTION_URL_ALLOWED_HTTPS_HOSTS` — см. ADR-20260404.
+- [x] **Q2:** Обязательный набор целей whitelist v1 (экраны/параметры)?  
+  **Interim v1:** см. `resolveNotificationActionUrl.ts` + ADR-20260404 (notifications, chats, home/feed, profile, favorites, details+itemId, chat+chatId, settings, wallet, notificationssettings).
 
 ---
 
@@ -190,7 +192,7 @@
 - [x] Edge cases в Acceptance
 - [x] Document links заполнены (— где нет артефакта)
 - [x] Feature hub создан
-- [ ] ADR deep-link — после реализации B3 (M11)
+- [x] ADR deep-link — `adr-20260404-notifications-action-url-deeplink.md` (M11)
 
 ---
 

@@ -1,5 +1,8 @@
+export { applyNotificationActionResolution } from './applyNotificationActionResolution';
+export type { NotificationActionResolution } from './notificationActionUrl.types';
 export { NotificationSessionCleanup } from './NotificationSessionCleanup';
 export { PushNotificationsRuntime } from './PushNotificationsRuntime';
+export { resolveNotificationActionUrl, NOTIFICATION_ACTION_URL_ALLOWED_HTTPS_HOSTS } from './resolveNotificationActionUrl';
 export { getPushToken, ensureAndroidNotificationChannel, addNotificationListeners } from './pushNotifications';
 export type { PushTokenResult } from './pushNotifications';
 export {

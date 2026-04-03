@@ -20,6 +20,8 @@ export function ActionModalScreen({
   onSecondaryPress,
   testIDPrefix,
   primaryLoading = false,
+  tertiaryLabel,
+  onTertiaryPress,
 }: ActionModalScreenProps) {
   const theme = useTheme<AppRestyleTheme>();
   const styles = React.useMemo(() => createActionModalStyles(theme.colors), [theme.colors]);
@@ -33,6 +35,16 @@ export function ActionModalScreen({
         <Typography variant='body' weight='light' style={styles.description}>
           {description}
         </Typography>
+
+        {tertiaryLabel && onTertiaryPress ? (
+          <CtaButton
+            label={tertiaryLabel}
+            onPress={onTertiaryPress}
+            testID={`${testIDPrefix}-tertiary`}
+            size='s'
+            variant='primary'
+          />
+        ) : null}
 
         <CtaButton
           label={primaryLabel}

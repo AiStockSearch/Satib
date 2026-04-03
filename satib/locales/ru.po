@@ -210,7 +210,7 @@ msgstr "120 м² • Центр"
 msgid "3-комнатная квартира, 75 м²"
 msgstr "3-комнатная квартира, 75 м²"
 
-#: screens/Profile/Profile.connected.tsx:62
+#: screens/Profile/Profile.connected.tsx:73
 msgid "5 объявлений"
 msgstr "5 объявлений"
 
@@ -328,13 +328,13 @@ msgid "Аренда"
 msgstr "Аренда"
 
 #: screens/advertisement-screen/Advertisement.connected.tsx:137
-#: screens/Chats/Chats.connected.tsx:115
-#: screens/Chats/Chats.connected.tsx:126
+#: screens/Chats/Chats.connected.tsx:105
+#: screens/Chats/Chats.connected.tsx:116
 msgid "Архив"
 msgstr "Архив"
 
 #: screens/MyWallet/MyWallet.connected.tsx:170
-#: screens/Profile/Profile.connected.tsx:45
+#: screens/Profile/Profile.connected.tsx:56
 msgid "Баланс"
 msgstr "Баланс"
 
@@ -343,20 +343,20 @@ msgid "Безопасность"
 msgstr "Безопасность"
 
 #: screens/MyWallet/MyWallet.connected.tsx:160
-#: screens/Profile/Profile.connected.tsx:75
+#: screens/Profile/Profile.connected.tsx:86
 msgid "бонусов"
 msgstr "бонусов"
 
-#: screens/Profile/Profile.connected.tsx:46
+#: screens/Profile/Profile.connected.tsx:57
 msgid "Бонусы"
 msgstr "Бонусы"
 
-#: screens/Profile/Profile.connected.tsx:47
+#: screens/Profile/Profile.connected.tsx:58
 msgid "В пакете осталось"
 msgstr "В пакете осталось"
 
-#: screens/Chats/Chats.connected.tsx:117
-#: screens/Chats/Chats.connected.tsx:125
+#: screens/Chats/Chats.connected.tsx:107
+#: screens/Chats/Chats.connected.tsx:115
 msgid "Важные"
 msgstr "Важные"
 
@@ -509,8 +509,8 @@ msgstr "Время работы"
 msgid "Все объявления"
 msgstr "Все объявления"
 
-#: screens/Chats/Chats.connected.tsx:118
-#: screens/Chats/Chats.connected.tsx:123
+#: screens/Chats/Chats.connected.tsx:108
+#: screens/Chats/Chats.connected.tsx:113
 msgid "Все сообщения"
 msgstr "Все сообщения"
 
@@ -526,11 +526,11 @@ msgstr "Все, что нужно для удобной и эффективно�
 msgid "Вход"
 msgstr "Вход"
 
-#: screens/Notifications/Notifications.connected.tsx:51
+#: screens/Notifications/Notifications.connected.tsx:48
 msgid "Вчера"
 msgstr "Вчера"
 
-#: screens/Profile/Profile.connected.tsx:183
+#: screens/Profile/Profile.connected.tsx:218
 msgid "Вы действительно хотите завершить текущую сессию?"
 msgstr "Вы действительно хотите завершить текущую сессию?"
 
@@ -569,15 +569,15 @@ msgstr "Выберите хотя бы одну причину"
 msgid "Выбранная точка на карте"
 msgstr "Выбранная точка на карте"
 
-#: screens/Profile/Profile.connected.tsx:184
+#: screens/Profile/Profile.connected.tsx:219
 msgid "Выйти"
 msgstr "Выйти"
 
-#: screens/Profile/Profile.connected.tsx:56
+#: screens/Profile/Profile.connected.tsx:67
 msgid "Выйти из аккаунта"
 msgstr "Выйти из аккаунта"
 
-#: screens/Profile/Profile.connected.tsx:182
+#: screens/Profile/Profile.connected.tsx:217
 msgid "Выйти из аккаунта?"
 msgstr "Выйти из аккаунта?"
 
@@ -615,7 +615,7 @@ msgstr "Действует до"
 #~ msgid "Детали"
 #~ msgstr "Детали"
 
-#: screens/Home/Home.connected.tsx:94
+#: screens/Home/Home.connected.tsx:83
 msgid "Добавьте объявление"
 msgstr "Добавьте объявление"
 
@@ -679,12 +679,12 @@ msgstr "За городом, охраняемый посёлок"
 msgid "Загрузка каналов…"
 msgstr "Загрузка каналов…"
 
-#: screens/Home/Home.connected.tsx:90
-#: screens/Notifications/Notifications.connected.tsx:44
+#: screens/Home/Home.connected.tsx:79
+#: screens/Notifications/Notifications.connected.tsx:40
 msgid "Загрузка..."
 msgstr "Загрузка..."
 
-#: screens/Home/Home.connected.tsx:60
+#: screens/Home/Home.connected.tsx:49
 msgid "Загрузка…"
 msgstr "Загрузка…"
 
@@ -701,11 +701,11 @@ msgstr "Загрузка…"
 #: components/Modal/SortingModal/SortingModal.connected.tsx:42
 #: screens/advertisement-screen/components/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:71
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:140
-#: screens/Chats/Chats.connected.tsx:201
-#: screens/Chats/Chats.connected.tsx:212
+#: screens/Chats/Chats.connected.tsx:191
+#: screens/Chats/Chats.connected.tsx:202
 #: screens/CreateListingScreen.tsx:67
-#: screens/Home/Home.connected.tsx:63
-#: screens/Notifications/Notifications.connected.tsx:48
+#: screens/Home/Home.connected.tsx:52
+#: screens/Notifications/Notifications.connected.tsx:44
 #: screens/Payments/components/PaymentsSearchModal/PaymentsSearchModal.tsx:59
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:145
 #: screens/Reviews/Reviews.connected.tsx:279
@@ -885,16 +885,16 @@ msgid "Моё местоположение"
 msgstr "Моё местоположение"
 
 #: screens/advertisement-screen/Advertisement.connected.tsx:40
-#: screens/Profile/Profile.connected.tsx:48
+#: screens/Profile/Profile.connected.tsx:59
 msgid "Мои объявления"
 msgstr "Мои объявления"
 
-#: screens/Profile/Profile.connected.tsx:53
+#: screens/Profile/Profile.connected.tsx:64
 #: screens/Reviews/Reviews.connected.tsx:407
 msgid "Мои отзывы"
 msgstr "Мои отзывы"
 
-#: screens/Chats/Chats.connected.tsx:168
+#: screens/Chats/Chats.connected.tsx:158
 msgid "Мои сообщения"
 msgstr "Мои сообщения"
 
@@ -908,7 +908,7 @@ msgstr "Мой кошелёк"
 msgid "Москва • Россия"
 msgstr "Москва • Россия"
 
-#: screens/Chats/Chats.connected.tsx:171
+#: screens/Chats/Chats.connected.tsx:161
 msgid "Мы готовы Вам помочь 24/7"
 msgstr "Мы готовы Вам помочь 24/7"
 
@@ -982,7 +982,7 @@ msgstr "Например, +998901234567"
 msgid "Населённый пункт"
 msgstr "Населённый пункт"
 
-#: screens/Profile/Profile.connected.tsx:52
+#: screens/Profile/Profile.connected.tsx:63
 #: screens/Settings/Settings.connected.tsx:43
 msgid "Настройки профиля"
 msgstr "Настройки профиля"
@@ -1008,8 +1008,8 @@ msgstr "Наша команда поддержки всегда готова п�
 msgid "Наши ценности"
 msgstr "Наши ценности"
 
-#: screens/Home/Home.connected.tsx:92
-#: screens/Notifications/Notifications.connected.tsx:45
+#: screens/Home/Home.connected.tsx:81
+#: screens/Notifications/Notifications.connected.tsx:41
 msgid "Не надо печалиться, мы уже работаем над этим делом и готовим списки для отображения"
 msgstr "Не надо печалиться, мы уже работаем над этим делом и готовим списки для отображения"
 
@@ -1021,7 +1021,7 @@ msgstr "Не нашли ответ?"
 msgid "Не удалось загрузить каналы. Проверьте сеть и попробуйте снова."
 msgstr "Не удалось загрузить каналы. Проверьте сеть и попробуйте снова."
 
-#: screens/Chats/Chats.connected.tsx:223
+#: screens/Chats/Chats.connected.tsx:213
 msgid "Не удалось загрузить чаты"
 msgstr "Не удалось загрузить чаты"
 
@@ -1091,8 +1091,8 @@ msgstr "Недостаточно средств"
 msgid "Неопубликованные"
 msgstr "Неопубликованные"
 
-#: screens/Chats/Chats.connected.tsx:116
-#: screens/Chats/Chats.connected.tsx:124
+#: screens/Chats/Chats.connected.tsx:106
+#: screens/Chats/Chats.connected.tsx:114
 msgid "Непрочитанные"
 msgstr "Непрочитанные"
 
@@ -1108,7 +1108,7 @@ msgstr "Ничего не найдено"
 msgid "Новое"
 msgstr "Новое"
 
-#: screens/Home/Home.connected.tsx:58
+#: screens/Home/Home.connected.tsx:47
 msgid "Новое уведомление"
 msgstr "Новое уведомление"
 
@@ -1131,7 +1131,7 @@ msgstr "Новые"
 msgid "Новые объявления не найдены"
 msgstr "Новые объявления не найдены"
 
-#: screens/Home/Home.connected.tsx:95
+#: screens/Home/Home.connected.tsx:84
 msgid "Новые объявления появятся позже в этом разделе после модерации и утверждения"
 msgstr "Новые объявления появятся позже в этом разделе после модерации и утверждения"
 
@@ -1225,11 +1225,11 @@ msgstr "Отзывы продавца"
 msgid "Откройте код этого экрана:"
 msgstr "Откройте код этого экрана:"
 
-#: screens/Home/Home.connected.tsx:59
+#: screens/Home/Home.connected.tsx:48
 msgid "Откройте список уведомлений, чтобы увидеть детали."
 msgstr "Откройте список уведомлений, чтобы увидеть детали."
 
-#: screens/Chats/Chats.connected.tsx:213
+#: screens/Chats/Chats.connected.tsx:203
 msgid "Открыть"
 msgstr "Открыть"
 
@@ -1242,7 +1242,7 @@ msgstr "Открыть Details"
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:132
 #: screens/Favorites/Favorites.connected.tsx:200
 #: screens/MyWallet/MyWallet.connected.tsx:237
-#: screens/Profile/Profile.connected.tsx:185
+#: screens/Profile/Profile.connected.tsx:220
 #: screens/Reviews/Reviews.connected.tsx:317
 #: screens/Reviews/Reviews.connected.tsx:328
 #: screens/Settings/Settings.connected.tsx:148
@@ -1290,7 +1290,7 @@ msgstr "Очистить все сохранённые поиски?"
 msgid "Очистить параметры поиска"
 msgstr "Очистить параметры поиска"
 
-#: screens/Chats/Chats.connected.tsx:218
+#: screens/Chats/Chats.connected.tsx:208
 msgid "Очистить поиск"
 msgstr "Очистить поиск"
 
@@ -1318,11 +1318,11 @@ msgstr "Ошибка. Попробуйте ещё раз."
 msgid "Пароль"
 msgstr "Пароль"
 
-#: screens/Home/Home.connected.tsx:62
-#~ msgid "Перейти"
-#~ msgstr "Перейти"
+#: screens/Notifications/Notifications.connected.tsx:45
+msgid "Перейти"
+msgstr "Перейти"
 
-#: screens/Home/Home.connected.tsx:62
+#: screens/Home/Home.connected.tsx:51
 msgid "Перейти в ленту"
 msgstr "Перейти в ленту"
 
@@ -1335,7 +1335,7 @@ msgstr "Перейти в центр города"
 #~ msgstr "Переключить язык"
 
 #: screens/Payments/Payments.connected.tsx:282
-#: screens/Profile/Profile.connected.tsx:54
+#: screens/Profile/Profile.connected.tsx:65
 msgid "Платежи"
 msgstr "Платежи"
 
@@ -1343,7 +1343,7 @@ msgstr "Платежи"
 msgid "Плательщик НДС"
 msgstr "Плательщик НДС"
 
-#: screens/Profile/Profile.connected.tsx:51
+#: screens/Profile/Profile.connected.tsx:62
 msgid "Платные услуги"
 msgstr "Платные услуги"
 
@@ -1396,7 +1396,7 @@ msgstr "Поиск по объявлениям"
 msgid "Поиск по платежам"
 msgstr "Поиск по платежам"
 
-#: screens/Chats/Chats.connected.tsx:211
+#: screens/Chats/Chats.connected.tsx:201
 msgid "Поиск по чатам"
 msgstr "Поиск по чатам"
 
@@ -1420,7 +1420,7 @@ msgstr "Политики конфиденциальности."
 msgid "Положительные"
 msgstr "Положительные"
 
-#: screens/Home/Home.connected.tsx:61
+#: screens/Home/Home.connected.tsx:50
 msgid "Получаем текст уведомления…"
 msgstr "Получаем текст уведомления…"
 
@@ -1437,7 +1437,7 @@ msgstr "Получить смс"
 msgid "Пользовательского соглашения"
 msgstr "Пользовательского соглашения"
 
-#: screens/Profile/Profile.connected.tsx:55
+#: screens/Profile/Profile.connected.tsx:66
 msgid "Помощь"
 msgstr "Помощь"
 
@@ -1534,7 +1534,7 @@ msgstr "Профессиональная поддержка"
 #~ msgid "Прочитано"
 #~ msgstr "Прочитано"
 
-#: screens/Notifications/Notifications.connected.tsx:46
+#: screens/Notifications/Notifications.connected.tsx:42
 msgid "Прочитать всё"
 msgstr "Прочитать всё"
 
@@ -1556,7 +1556,7 @@ msgstr "Разрешите доступ к геолокации в настро�
 msgid "Район"
 msgstr "Район"
 
-#: screens/Notifications/Notifications.connected.tsx:52
+#: screens/Notifications/Notifications.connected.tsx:49
 msgid "Ранее"
 msgstr "Ранее"
 
@@ -1616,11 +1616,11 @@ msgstr "Сбросить"
 msgid "Сбросить всё"
 msgstr "Сбросить всё"
 
-#: screens/Notifications/Notifications.connected.tsx:50
+#: screens/Notifications/Notifications.connected.tsx:47
 msgid "Сегодня"
 msgstr "Сегодня"
 
-#: wrapper/AppWrapper.tsx:43
+#: wrapper/AppWrapper.tsx:44
 msgid "Сессия недействительна. Войдите снова."
 msgstr "Сессия недействительна. Войдите снова."
 
@@ -1639,7 +1639,7 @@ msgstr "Скидка"
 msgid "Скоро будет доступно"
 msgstr "Скоро будет доступно"
 
-#: screens/Notifications/Notifications.connected.tsx:47
+#: screens/Notifications/Notifications.connected.tsx:43
 msgid "Скрыть"
 msgstr "Скрыть"
 
@@ -1667,7 +1667,7 @@ msgstr "Служба поддержки"
 msgid "Сообщать о новых объявлениях по email"
 msgstr "Сообщать о новых объявлениях по email"
 
-#: screens/Profile/Profile.connected.tsx:49
+#: screens/Profile/Profile.connected.tsx:60
 msgid "Сообщения"
 msgstr "Сообщения"
 
@@ -1736,7 +1736,7 @@ msgstr "Студия у метро"
 #: screens/MyWallet/MyWallet.connected.tsx:169
 #: screens/Payments/Payments.connected.tsx:87
 #: screens/Payments/Payments.connected.tsx:126
-#: screens/Profile/Profile.connected.tsx:74
+#: screens/Profile/Profile.connected.tsx:85
 msgid "сум"
 msgstr "сум"
 
@@ -1791,10 +1791,10 @@ msgstr "У вас пока нет избранных"
 msgid "У вас пока нет сохранённых поисков"
 msgstr "У вас пока нет сохранённых поисков"
 
-#: screens/Chats/Chats.connected.tsx:178
+#: screens/Chats/Chats.connected.tsx:168
 #: screens/Home/hooks/useHomeHeaderActions.ts:23
-#: screens/Notifications/Notifications.connected.tsx:41
-#: screens/Profile/Profile.connected.tsx:50
+#: screens/Notifications/Notifications.connected.tsx:37
+#: screens/Profile/Profile.connected.tsx:61
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:171
 msgid "Уведомления"
 msgstr "Уведомления"
@@ -1803,11 +1803,11 @@ msgstr "Уведомления"
 msgid "Уведомления в приложении"
 msgstr "Уведомления в приложении"
 
-#: screens/Notifications/Notifications.connected.tsx:43
+#: screens/Notifications/Notifications.connected.tsx:39
 msgid "Уведомления появятся здесь после их прочтения"
 msgstr "Уведомления появятся здесь после их прочтения"
 
-#: screens/Notifications/Notifications.connected.tsx:42
+#: screens/Notifications/Notifications.connected.tsx:38
 msgid "Уведомления пусты"
 msgstr "Уведомления пусты"
 
@@ -1910,7 +1910,7 @@ msgstr "Участки"
 msgid "Участок ИЖС"
 msgstr "Участок ИЖС"
 
-#: screens/Chats/Chats.connected.tsx:200
+#: screens/Chats/Chats.connected.tsx:190
 msgid "Фильтр чатов"
 msgstr "Фильтр чатов"
 
@@ -1923,7 +1923,7 @@ msgstr "Фильтры"
 msgid "Хотите улучшить свой рейтинг?"
 msgstr "Хотите улучшить свой рейтинг?"
 
-#: screens/Chats/Chats.connected.tsx:170
+#: screens/Chats/Chats.connected.tsx:160
 msgid "Чат-поддержка"
 msgstr "Чат-поддержка"
 

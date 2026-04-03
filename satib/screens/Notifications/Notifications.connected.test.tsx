@@ -1,6 +1,12 @@
 import React from 'react';
 import { act, render } from '@testing-library/react-native';
 
+const mockApplyNotificationActionResolution = jest.fn();
+
+jest.mock('@/core/notifications/applyNotificationActionResolution', () => ({
+  applyNotificationActionResolution: (...args: unknown[]) => mockApplyNotificationActionResolution(...args),
+}));
+
 import { QueryClientProvider } from '@tanstack/react-query';
 import { createAppQueryClient } from '@/api/reactQuery/queryClient';
 import { EventBus } from '@/core/events';
@@ -84,6 +90,7 @@ function renderNotifications() {
 describe('Notifications.connected', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    mockApplyNotificationActionResolution.mockClear();
     capturedProps = undefined;
     capturedActionModalProps = undefined;
 
@@ -177,6 +184,56 @@ describe('Notifications.connected', () => {
     });
     expect(capturedActionModalProps.visible).toBe(true);
     expect(capturedActionModalProps.testIDPrefix).toBe('notification-details-modal');
+  });
+
+  it('shows tertiary CTA when actionUrl resolves and applies resolution on press', () => {
+    mockCanGoBack.mockReturnValue(false);
+    mockUseNotificationFeedQuery.mockReturnValue({
+      data: {
+        pages: [
+          {
+            items: [
+              {
+                id: 'n1',
+                createdAt: '2026-03-25T09:00:00.000Z',
+                readAt: null,
+                dismissedAt: null,
+                ui: {
+                  title: 'T1',
+                  message: 'M1',
+                  level: 'INFO',
+                  actionUrl: 'satib://notifications',
+                  actionLabel: 'Open inbox',
+                },
+              },
+            ],
+            nextCursor: null,
+          },
+        ],
+      },
+      hasNextPage: false,
+      isFetchingNextPage: false,
+      fetchNextPage: jest.fn(),
+      isRefetching: false,
+      refetch: jest.fn(),
+    });
+
+    renderNotifications();
+
+    act(() => {
+      capturedProps.onPressNotification(capturedProps.sections[0].data[0]);
+    });
+
+    expect(capturedActionModalProps.tertiaryLabel).toBe('Open inbox');
+    expect(typeof capturedActionModalProps.onTertiaryPress).toBe('function');
+
+    act(() => {
+      capturedActionModalProps.onTertiaryPress();
+    });
+
+    expect(mockApplyNotificationActionResolution).toHaveBeenCalledWith(
+      expect.objectContaining({ kind: 'navigate', payload: expect.objectContaining({ screen: 'Notifications' }) }),
+    );
   });
 });
 

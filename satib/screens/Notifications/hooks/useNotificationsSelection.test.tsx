@@ -67,7 +67,7 @@ describe('useNotificationsSelection', () => {
 
   it('dismisses selected and closes modal on settled', () => {
     const markRead = jest.fn();
-    const dismiss = jest.fn((id: string, onSettled?: () => void) => onSettled?.());
+    const dismiss = jest.fn((_id: string, onSettled?: () => void) => onSettled?.());
 
     const sections = [
       {
@@ -103,6 +103,41 @@ describe('useNotificationsSelection', () => {
     expect(dismiss).toHaveBeenCalledTimes(1);
     expect(dismiss.mock.calls[0][0]).toBe('n1');
     expect(result.current.modalVisible).toBe(false);
+  });
+
+  it('keeps actionUrl and actionLabel on selected details', () => {
+    const markRead = jest.fn();
+    const dismiss = jest.fn();
+
+    const sections = [
+      {
+        id: 'today',
+        title: 'Сегодня',
+        data: [
+          {
+            id: 'n1',
+            title: 'T1',
+            message: 'M1',
+            time: 't',
+            iconName: 'bell',
+            iconColor: '#000',
+            iconBackground: '#fff',
+            unread: false,
+            actionUrl: 'satib://chats',
+            actionLabel: 'Go',
+          },
+        ],
+      },
+    ] as any;
+
+    const { result } = renderHook(() => useNotificationsSelection({ sections, markRead, dismiss }));
+
+    act(() => {
+      result.current.onPressNotification({ id: 'n1', unread: false } as any);
+    });
+
+    expect(result.current.selected?.actionUrl).toBe('satib://chats');
+    expect(result.current.selected?.actionLabel).toBe('Go');
   });
 });
 

@@ -109,19 +109,19 @@
 
 ## Active Tasks (This Sprint)
 
-- [ ] **Bundle: баланс `/users/me/balance` + RNTL профильных экранов + deep-link `ui.actionUrl`** [task_id: `profile-stack-balance-rntl-notifications-deeplink-2026-04-04`; **VAN 2026-04-04**]
-  - **RFC (канон):** `memory-bank/rfc/rfc-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md` — `/generate_rfc` + **`/sync_rfc` 2026-04-04** (Status approved, Open Questions § RFC).
+- [x] **Bundle: баланс `/users/me/balance` + RNTL профильных экранов + deep-link `ui.actionUrl`** [task_id: `profile-stack-balance-rntl-notifications-deeplink-2026-04-04`; **VAN 2026-04-04**] — **Build ✅ 2026-04-04** (M1–M11)
+  - **RFC (канон):** `memory-bank/rfc/rfc-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md` — Q1–Q2 закрыты interim v1; ADR `memory-bank/decisions/adr-20260404-notifications-action-url-deeplink.md`.
   - **Feature hub:** `memory-bank/features/profile-stack-balance-rntl-notifications-deeplink-2026-04-04/README.md`
   - **Сложность:** Level 2–3; базовые RFC/ADR: `rfc-users-service-profile-stack-2026-03-26`, `rfc-notifications-backend-integration-2026-03-25`, `rfc-notifications-global-state-push-ux-2026-04-03`.
-  - **Параллель:** ветка B1 (M1–M3) и B2 (M4–M6) независимы; B3 (M7–M11) после ответов Q1–Q2 в RFC.
-  - **Следующий шаг:** `/build` по плану ниже.
+  - **Параллель:** B1 ∥ B2; B3 — whitelist + лента + push (реализовано).
+  - **Следующий шаг:** `/reflect` / архив по процессу при необходимости.
   - **Planning:** ✅ 2026-04-04 (`/plan`)
 
   ### Implementation plan (Level 2–3)
 
   **Цель:** (1) зафиксировать реальный контракт баланса и маппер; (2) усилить регрессию профильных форм RNTL; (3) безопасный deep-link по `ui.actionUrl` с whitelist и общим резолвером для ленты + push.
 
-  **PR-стратегия:** **PR-A** — M1–M3 + M4–M6 (можно одним merge или два: API/tests отдельно от RNTL). **PR-B** — M7–M11 только после закрытия RFC Open Questions Q1–Q2 (или временный dev-only whitelist по согласованию с mobile lead).
+  **PR-стратегия:** **PR-A** — M1–M6. **PR-B** — M7–M11 с interim v1 по Q1–Q2 (ADR-20260404).
 
   **`aggregated-issues.md`:** файла нет — ориентир по приёмке: RFC § Edge Cases + `memory-bank/flows/notifications-epic-acceptance-qa.md` для зоны уведомлений.
 
@@ -138,14 +138,13 @@
   - **M5 (`RequisitesSettings`):** мок `upsert` → **403** или validation error; **повторное сохранение** после успеха (если применимо к flow); при отдельном hook-тесте — не дублировать весь экран без необходимости.
   - **M6 (`Settings`):** не дублировать полный delete-account happy-path; добавить **guard** (нет `me.id` / не открывается delete) или **ошибка списка/секции**, если есть в connected.
 
-  #### Ветка B3 — Notifications deep-link (M7–M11)
+  #### Ветка B3 — Notifications deep-link (M7–M11) — ✅ /build 2026-04-04
 
-  - **Блокер:** RFC **Q1** (формат URL), **Q2** (whitelist v1). До ответа — зафиксировать в RFC чекбоксы или продуктовый ответ в чате → патч RFC.
-  - **M7:** Константа маршрутов (например `NOTIFICATION_ALLOWED_ACTION_PREFIXES` / таблица `path → { route, paramsParser }`) в `satib/core/notifications/` или `satib/navigation/` — **без** произвольного `navigate(dynamicString)`.
-  - **M8:** `resolveNotificationActionUrl(input: string): NotificationActionResolution` — pure; `resolveNotificationActionUrl.test.ts` table-driven (пустая строка, unknown, 1–2 разрешённых шаблона).
-  - **M9:** `useNotificationsSelection` + `NotificationsItemModel`: передавать `actionUrl`/`actionLabel` в state модалки; `Notifications.connected` / screen: CTA «Перейти» **или** продуктовое решение «тап сразу ведёт внутрь» — **один** primary outcome (EC-08); закрыть модалку перед `navigate`.
-  - **M10:** `PushNotificationsRuntime`: перед `Linking.openURL` прогнать тот же резолвер; если `navigate` — `rootNavigationRef.navigate` при `isReady()`; иначе fallback как сейчас.
-  - **M11:** ADR: amend `adr-20260325-notifications-backend-integration.md` § actionUrl **или** новый `adr-*-notifications-action-url-deeplink.md`; ссылка в RFC Document links.
+  - **Q1–Q2:** interim v1 в RFC + `adr-20260404-notifications-action-url-deeplink.md`.
+  - **M7–M8:** `resolveNotificationActionUrl`, `NOTIFICATION_ACTION_URL_ALLOWED_HTTPS_HOSTS`, `resolveNotificationActionUrl.test.ts`, `applyNotificationActionResolution`.
+  - **M9:** `useNotificationsSelection` + модалка + tertiary «Перейти»; `hideModal` затем `apply`.
+  - **M10:** `PushNotificationsRuntime` — тот же резолвер + `apply`.
+  - **M11:** `adr-20260404-notifications-action-url-deeplink.md`; RFC Document links обновлён.
 
   **Creative / продукт (при необходимости до M9):** если не решено «тап по строке vs кнопка в модалке» — короткое решение в чате + строка в RFC User Flows; иначе `/plan creative` не требуется.
 
@@ -159,11 +158,11 @@
   - [x] **M4** — B2.1 `EditContacts` RNTL расширения (parallel M1) — `useEditContactsFlow.test.tsx` (pending / mutate / onError / onSuccess)
   - [x] **M5** — B2.2 `RequisitesSettings` RNTL (parallel M1) — второй save → второй `mutateAsync` в `useRequisitesSettingsFlow.test.tsx`
   - [x] **M6** — B2.3 `Settings` RNTL guard / errors (parallel M1) — guard `me` без `id`; стабилизация моков navigation/core/authApi + happy-path delete
-  - [ ] **M7** — B3.1 Whitelist маршрутов / константа (depends: ответы RFC Open Questions Q1–Q2)
-  - [ ] **M8** — B3.2 `resolveNotificationActionUrl` + Jest (depends: M7)
-  - [ ] **M9** — B3.3 Notifications UI CTA / поведение (depends: M8)
-  - [ ] **M10** — B3.4 `PushNotificationsRuntime` → общий резолвер (depends: M8)
-  - [ ] **M11** — B3.5 ADR amend или `adr-20260404-notifications-action-url-deeplink.md` (depends: M9, M10)
+  - [x] **M7** — B3.1 Whitelist маршрутов / константа — `resolveNotificationActionUrl.ts`, хосты HTTPS
+  - [x] **M8** — B3.2 `resolveNotificationActionUrl` + Jest — `resolveNotificationActionUrl.test.ts`
+  - [x] **M9** — B3.3 Notifications UI CTA — tertiary в `ActionModal`, `Notifications.connected.test.tsx`
+  - [x] **M10** — B3.4 `PushNotificationsRuntime` → общий резолвер + `apply`
+  - [x] **M11** — B3.5 ADR — `adr-20260404-notifications-action-url-deeplink.md`
 
 - [x] **Mobile: NotificationsSettings — `GET/PATCH /notification/settings`** (email / sms / inApp) [task_id: `notifications-settings-api-2026-04-03`; **VAN 2026-04-03**]
   - **Сложность:** Level 2 (api + React Query + connected; гранулярные toggles остаются local-only по ADR локальных toggles).

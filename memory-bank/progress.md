@@ -1,3 +1,12 @@
+## /build — `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` (2026-04-04, B3 M7–M11)
+
+- **B3:** `resolveNotificationActionUrl` + `applyNotificationActionResolution` (`satib/core/notifications/`); whitelist `satib:` / paths / HTTPS-хосты; `PushNotificationsRuntime` и модалка ленты через общий резолвер; tertiary «Перейти» в `ActionModal`; тесты `resolveNotificationActionUrl.test.ts`, расширены `useNotificationsSelection`, `Notifications.connected.test`.
+- **ADR:** `memory-bank/decisions/adr-20260404-notifications-action-url-deeplink.md`; RFC Q1–Q2 закрыты interim v1.
+- **Lingui:** `en.po` msgstr для «Перейти» → `Go`; `pnpm exec lingui extract` + `compile`.
+- **Cosmos:** `Notifications.fixture.tsx` — `goActionLabel` в `copyStub`; тест — `_id` в моке `dismiss` (`useNotificationsSelection.test.tsx`).
+- **tasks.md:** bundle и M7–M11 отмечены выполненными; следующий шаг — `/reflect` / архив.
+- **type-check:** полный `tsc` в `satib` по-прежнему падает на сторонних файлах; по зоне уведомлений после правок — без ошибок.
+
 ## /build — `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` (2026-04-04, M1–M6)
 
 - **B1:** `LIVE_BALANCE_DTO_EXAMPLE` + тесты (`bonuses`, live shape), комментарий DTO → handoff OpenAPI gaps.

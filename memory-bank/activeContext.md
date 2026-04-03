@@ -1,16 +1,16 @@
 # Active Context
 
-**Updated:** 2026-04-04 (`/plan` profile-stack bundle)
+**Updated:** 2026-04-04 (`/build` profile-stack bundle — закрыт M1–M11)
 
 ## Current Focus
 
-- **Активная задача:** `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` — RFC + **детальный план** (`/sync_rfc` + **`/plan` 2026-04-04**): `memory-bank/rfc/rfc-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md`. Реализация: `memory-bank/tasks.md` → **Implementation plan** + M1–M11. Open Questions Q1–Q2 блокируют только M7–M11.
+- **Задача (build done):** `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` — M1–M11 в `tasks.md`; B3: `resolveNotificationActionUrl`, ADR `adr-20260404-notifications-action-url-deeplink.md`, RFC Q1–Q2 interim v1.
 - Базовые RFC эпиков: `memory-bank/rfc/rfc-users-service-profile-stack-2026-03-26.md`; уведомления — `memory-bank/rfc/rfc-notifications-backend-integration-2026-03-25.md`, `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md` (EC-08).
 - Последний архив: **`home-require-cycle-hygiene-2026-04-04`** → `memory-bank/archive/2026-04-04T1800-home-require-cycle-hygiene-2026-04-04/`.
 
 ## Next Steps
 
-1. **`/build`** — M1–M6 можно сразу; M7–M11 после ответов Q1–Q2 в RFC (или зафиксировать ответы в чате и обновить RFC). Skill: `.cursor/skills/satib-notifications/SKILL.md` для B3.
+1. **`/reflect`** и при необходимости **`/archive`** для `profile-stack-balance-rntl-notifications-deeplink-2026-04-04`.
 2. Опционально: **`/change-cursor`** по `cursor-update-proposal-home-require-cycle-hygiene-2026-04-04.md` (отдельно от этой задачи).
 
 ## Notes
