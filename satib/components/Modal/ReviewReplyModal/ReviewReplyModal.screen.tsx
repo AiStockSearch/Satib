@@ -15,6 +15,7 @@ export function ReviewReplyModalScreen({
   showCloseButton = true,
   title,
   inputPlaceholder,
+  inputMaxLength = 4000,
   submitLabel,
   value,
   submitLoading,
@@ -39,8 +40,8 @@ export function ReviewReplyModalScreen({
           placeholder={inputPlaceholder}
           onChangeText={onChangeValue}
           multiline
-          numberOfLines={5}
-          maxLength={1000}
+          numberOfLines={10}
+          maxLength={inputMaxLength}
           testID='review-reply-input'
         />
         <CtaButton

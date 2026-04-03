@@ -11,6 +11,7 @@ export function ReviewReplyModalConnected({
   showCloseButton = true,
   title,
   inputPlaceholder,
+  inputMaxLength = 4000,
   submitLabel,
   value,
   submitLoading = false,
@@ -27,6 +28,7 @@ export function ReviewReplyModalConnected({
       showCloseButton={showCloseButton}
       title={title ?? i18n._(t`Ваш ответ`)}
       inputPlaceholder={inputPlaceholder ?? i18n._(t`Добавьте ответ`)}
+      inputMaxLength={inputMaxLength}
       submitLabel={submitLabel ?? i18n._(t`Отправить`)}
       value={value}
       submitLoading={submitLoading}

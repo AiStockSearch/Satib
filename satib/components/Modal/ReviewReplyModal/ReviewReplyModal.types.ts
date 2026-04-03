@@ -4,6 +4,7 @@ export type ReviewReplyModalProps = {
   showCloseButton?: boolean;
   title?: string;
   inputPlaceholder?: string;
+  inputMaxLength?: number;
   submitLabel?: string;
   value: string;
   submitLoading?: boolean;
@@ -18,6 +19,7 @@ export type ReviewReplyModalScreenProps = {
   showCloseButton?: boolean;
   title: string;
   inputPlaceholder: string;
+  inputMaxLength?: number;
   submitLabel: string;
   value: string;
   submitLoading: boolean;
