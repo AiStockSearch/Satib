@@ -28,6 +28,11 @@ export type PushStagingState = {
   schemaVersion: typeof SCHEMA_VERSION;
   items: PushStagingItem[];
   lastPushReceivedAt?: string;
+  /**
+   * Когда true — Home (после `isSignedIn`) может показать модалку «перейти к уведомлению».
+   * Guest-пуши выставляют флаг без title/body; UI не показывает приватный текст до входа (TC-D1).
+   */
+  promptPending?: boolean;
 };
 
 let defaultAdapter: ISyncStorageAdapter | null = null;
@@ -67,7 +72,21 @@ export function readPushStagingState(storage?: ISyncStorageAdapter): PushStaging
   const s = storage ?? getPushNotificationStagingStorage();
   const raw = s.getJson<PushStagingState>(PUSH_NOTIFICATION_STAGING_JSON_KEY);
   if (!raw || raw.schemaVersion !== SCHEMA_VERSION || !Array.isArray(raw.items)) return null;
-  return raw;
+  return {
+    ...raw,
+    promptPending: raw.promptPending === true,
+  };
+}
+
+/** Скрыть промпт на Home без очистки очереди (после «Закрыть»). Экран Notifications по-прежнему делает полный `clearPushStagingStore`. */
+export function acknowledgeNotificationPrompt(storage?: ISyncStorageAdapter): void {
+  const s = storage ?? getPushNotificationStagingStorage();
+  const state = readPushStagingState(s);
+  if (!state) return;
+  s.setJson<PushStagingState>(PUSH_NOTIFICATION_STAGING_JSON_KEY, {
+    ...state,
+    promptPending: false,
+  });
 }
 
 export function clearPushStagingStore(storage?: ISyncStorageAdapter): void {
@@ -92,7 +111,7 @@ export function recordPushStagingFromDelivery(deps: {
 
   const storage = deps.storage ?? getPushNotificationStagingStorage();
   const prev = readPushStagingState(storage);
-  const base: PushStagingState = prev ?? { schemaVersion: SCHEMA_VERSION, items: [] };
+  const base: PushStagingState = prev ?? { schemaVersion: SCHEMA_VERSION, items: [], promptPending: false };
 
   const receivedAt = new Date().toISOString();
   const title = deps.isSignedIn ? pickNonEmptyString(deps.notification.request?.content?.title) : undefined;
@@ -113,5 +132,6 @@ export function recordPushStagingFromDelivery(deps: {
     ...base,
     items: capped,
     lastPushReceivedAt: receivedAt,
+    promptPending: true,
   });
 }

@@ -5,6 +5,7 @@ import { createSyncStorage } from '@/core/storage';
 import { PUSH_NON_CHAT_CHAT_ID } from './pushNotificationConstants';
 import {
   __resetPushNotificationStagingStorageForTests,
+  acknowledgeNotificationPrompt,
   clearPushStagingStore,
   extractPushNotificationId,
   PUSH_NOTIFICATION_STAGING_JSON_KEY,
@@ -115,6 +116,22 @@ describe('pushNotificationStaging', () => {
     expect(state?.items[0].id).toBe('g1');
     expect(state?.items[0].title).toBeUndefined();
     expect(state?.items[0].body).toBeUndefined();
+    expect(state?.promptPending).toBe(true);
+  });
+
+  it('acknowledgeNotificationPrompt clears promptPending but keeps items', () => {
+    const storage = createSyncStorage({ id: 'test-push-staging-ack' });
+    recordPushStagingFromDelivery({
+      storage,
+      meta: { type: 'notification', chatId: PUSH_NON_CHAT_CHAT_ID, eventId: 'a1' },
+      notification: notif({}),
+      isSignedIn: true,
+    });
+    expect(readPushStagingState(storage)?.promptPending).toBe(true);
+    acknowledgeNotificationPrompt(storage);
+    const after = readPushStagingState(storage);
+    expect(after?.promptPending).toBe(false);
+    expect(after?.items[0]?.id).toBe('a1');
   });
 
   it('clearPushStagingStore removes blob', () => {

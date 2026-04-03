@@ -7,7 +7,20 @@ import { LinguiProvider } from '../../i18n/LinguiProvider';
 
 import { HomeScreen } from './Home.connected';
 
+jest.mock('@/components/Modal/ActionModal', () => ({
+  ActionModal: () => null,
+}));
+
 jest.mock('./hooks', () => ({
+  useHomeNotificationPushPrompt: () => ({
+    modalVisible: false,
+    modalTitle: '',
+    modalDescription: '',
+    primaryLabel: 'Перейти',
+    secondaryLabel: 'Закрыть',
+    onPrimaryPress: () => undefined,
+    onSecondaryPress: () => undefined,
+  }),
   useHomeBackendViewModel: () => ({
     vm: {
       title: 'Главная',
@@ -60,10 +73,12 @@ jest.mock('@/api/notification', () => ({
   notificationUnreadCountQueryKey: () => ['notifications', 'unread-count'],
 }));
 
-let lastEventBusHandler: (() => void) | null = null;
+let lastInvalidateHandler: (() => void) | null = null;
 jest.mock('@/core/react/AppCoreProvider', () => ({
-  useEventBusListener: (_event: string, handler: () => void) => {
-    lastEventBusHandler = handler;
+  useEventBusListener: (event: string, handler: () => void) => {
+    if (event === 'notifications:invalidate') {
+      lastInvalidateHandler = handler;
+    }
     return undefined;
   },
 }));
@@ -219,10 +234,10 @@ describe('HomeScreen (Home.connected)', () => {
       </LinguiProvider>
     );
 
-    expect(typeof lastEventBusHandler).toBe('function');
+    expect(typeof lastInvalidateHandler).toBe('function');
     mockQueryClient.getQueryState.mockReturnValue({ fetchStatus: 'idle' });
 
-    lastEventBusHandler?.();
+    lastInvalidateHandler?.();
 
     expect(mockQueryClient.invalidateQueries).toHaveBeenCalledWith({ queryKey: ['notifications', 'unread-count'] });
   });
@@ -240,7 +255,7 @@ describe('HomeScreen (Home.connected)', () => {
 
     mockQueryClient.getQueryState.mockReturnValue({ fetchStatus: 'fetching' });
 
-    lastEventBusHandler?.();
+    lastInvalidateHandler?.();
 
     expect(mockQueryClient.invalidateQueries).not.toHaveBeenCalled();
   });

@@ -117,12 +117,14 @@
     - **scope:** mobile | **depends:** A7  
     - **DoD:** TC-B3; RFC § модель п.4; фасад `clear` один для всех входов в ленту (расширение позже).  
     - **Done (2026-04-03):** `pushNotificationStaging` + запись из `PushNotificationsRuntime` (в т.ч. гость без title/body); `clear` на фокусе `Notifications` + при sign-out (`true→false`); **POST read при переходе с Home-модалки** — в **B3**.
-  - [ ] **B2.** Post-login восстановление pending (intent / `AuthContext` или отдельный хук).  
+  - [x] **B2.** Post-login восстановление pending (intent / `AuthContext` или отдельный хук).  
     - **scope:** mobile | **depends:** B1  
     - **DoD:** D2 — не показывать приватный контент до `isSignedIn`.
-  - [ ] **B3.** Home: CTA/модалка + превью/скелетон (C1b) + навигация в `Notifications`.  
+    - **Done (2026-04-03):** `promptPending` в MMKV; `useHomeNotificationPushPrompt` + `useFocusEffect` / `notifications:invalidate` — модалка только при `isSignedIn && promptPending && items[0]`.
+  - [x] **B3.** Home: CTA/модалка + превью/скелетон (C1b) + навигация в `Notifications`.  
     - **scope:** mobile | **depends:** B1, B2  
     - **DoD:** C1–C2, TC-C1b; чтение превью из MMKV + RQ при наличии.
+    - **Done (2026-04-03):** `Home.connected` + `ActionModal`; превью из feed RQ (enabled при видимой модалке) или staging title/body + loading/fallback; primary → `markRead` + `acknowledgeNotificationPrompt` + `navigate(Notifications)`; secondary → acknowledge; тип навигации — `NativeStackScreenProps<HomeStackParamList,'HomeFeed'>['navigation']`.
   - [ ] **B4.** Карусель «next» + reconciliation — **этап 3**, после B1–B3 и стабильного push-payload.  
     - **scope:** mobile | **depends:** B3  
     - **DoD:** E2, TC-E1.

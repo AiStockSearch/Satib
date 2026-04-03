@@ -1,3 +1,10 @@
+## Build — `notifications-global-state-push-ux-2026-04-03` Phase B2+B3 (2026-04-03)
+
+- **Код:** `pushNotificationStaging` — `promptPending`, `acknowledgeNotificationPrompt`; `useNotificationFeedQuery` — опция `enabled`; хук `useHomeNotificationPushPrompt` (фокус Home, RQ превью, primary → POST read + навигация); `Home.connected` — `ActionModal` + Lingui; экспорт фасада в `core/notifications/index`.
+- **Типизация:** параметр навигации хука — `NativeStackScreenProps<HomeStackParamList, 'HomeFeed'>['navigation']` (совпадает с `HomeScreen`).
+- **Тесты (green):** `pushNotificationStaging.test.ts`, `useHomeNotificationPushPrompt.test.tsx`, `Home.connected.test.tsx`.
+- **Memory bank:** `tasks.md` — B2/B3 отмечены done; `activeContext` — следующий шаг B4.
+
 ## /build idle (2026-04-04)
 
 - Повторный вызов **`/build`** без подкоманды: **`activeContext`** — нет активной задачи; последняя закрытая — `home-require-cycle-hygiene-2026-04-04`. Реализация не требуется. Следующий шаг: **`/van`** или взять пункт из **`memory-bank/tasks.md` → Backlog**.
