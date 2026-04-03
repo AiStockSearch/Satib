@@ -8,6 +8,10 @@ disable-model-invocation: false
 
 # Carelink 4-Phase Development Workflow
 
+## Related skill
+
+- **memory-bank-feature-lifecycle** — узкий слой «граф ссылок» в Memory Bank (обособлен от фаз): `SKILL.md` + подробности в `link-graph-playbook.md` в той же папке. Используйте при `/sync_rfc`, `/adr`, `/archive`, `/rfc-check` и при фиксации артефактов.
+
 ## Project Context
 - **App**: Carelink Mobile (React Native + Expo)
 - **Architecture**: Clean Architecture + Atomic Design (Triple-Split pattern)

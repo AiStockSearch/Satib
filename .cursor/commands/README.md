@@ -428,6 +428,13 @@ tasks    2-4     3-4      1-4      1-4       1-4
 - **testify / proto / dockerize:** Use `/build testify`, `/build proto`, `/build dockerize`; each updates `memory-bank/progress.md`.
 - **Debrief:** Runs automatically at the end of `/reflect` and before completion of `/archive` (progress, activeContext, decisionLog).
 
+## Cursor skill: Memory Bank feature lifecycle
+
+- **Path:** `.cursor/skills/memory-bank-feature-lifecycle/SKILL.md` (контракт) + **`link-graph-playbook.md`** в той же папке (полная «история»: слои L1–L3, команды, non-goals, анти-паттерны).
+- **Purpose:** обособленный слой — граф ссылок в RFC (**Document links**), product **brief**, **contracts**, **impact map**, **test matrix**, **runbook**, инженерный **changelog** (decisionLog/progress); опциональные файлы в `memory-bank/features/[task_id]/` (см. `memory-bank/features/README.md`). Порядок фаз — в carelink-4phase-workflow.
+- **Подключается из команд:** `/sync_rfc` (spec: `sync_rfc_improved.md`), `/adr`, `/archive`, `/rfc-check`, `/plan`, `/microtasks`, `/reflect`. Явный вызов в чате: skill **memory-bank-feature-lifecycle**.
+- **Сочетание с фазами:** см. `.cursor/skills/carelink-4phase-workflow/SKILL.md` (порядок IDEA → PLAN → RESULT → DOCS); feature-lifecycle отвечает за **форму артефактов и перекрёстные ссылки**.
+
 ## Memory Bank Files
 
 - **tasks.md** – Source of truth; may include `type:` for current task (e.g. `architecture-decision`, `research-spike`)
@@ -440,6 +447,7 @@ tasks    2-4     3-4      1-4      1-4       1-4
 - **reflection/** – Reflection documents
 - **archive/** – Archive documents
 - **flows/** – flow-check reports, **aggregated-issues.md**
+- **features/** (optional) – `features/[task_id]/README.md` link hubs; см. skill **memory-bank-feature-lifecycle**
 
 **Канонические ссылки (зафиксированы в .cursor):** `plan-and-plan-creative-sync.md`, `style-guide.md`, `systemPatterns.md`, `flows/aggregated-issues.md`, `decisions/adr-workflow-improvements-20260301.md`, `creative/rnd-workflow-commands-improvement.md` — см. `.cursor/rules/.../Core/memory-bank-paths.mdc`.
 
