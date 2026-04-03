@@ -1,7 +1,7 @@
 import React, { memo, useCallback, useMemo, useState } from 'react';
 import { Alert } from 'react-native';
 import axios from 'axios';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import type { RouteProp } from '@react-navigation/native';
 
@@ -10,67 +10,30 @@ import { useLingui } from '@lingui/react';
 
 import { reviewsApi } from '@/api/reviews';
 import { useUserMeQuery } from '@/api/users';
-import { useColorScheme } from '@/components/useColorScheme';
 import type { ReviewReportPayload } from '@/components/Modal';
 import type { AppStackParamList } from '@/navigation/types';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
 
+import { flattenReviewPages, useIncomingReviewsInfinite, useOutgoingReviewsInfinite } from './data/useReviewsInfiniteQueries';
+import { buildReviewsOverlayMode } from './hooks/buildReviewsOverlayMode';
 import { ReviewsView } from './Reviews.screen';
-import type { ReviewItemModel, ReviewsDistributionItem, ReviewsViewProps } from './Reviews.types';
+import type { ReviewItemModel, ReviewsMyTabId, ReviewsViewProps } from './Reviews.types';
 import type { ReviewActionItem } from '@/components/Modal/ReviewActionsModal/ReviewActionsModal.types';
-import type { ReviewPublicDto } from '@/api/reviews/reviews.types';
-import { buildReviewReportReason } from './utils/buildReviewReportReason';
+import type { CreateReviewReportBody, ReviewPublicDto } from '@/api/reviews/reviews.types';
+import { buildReviewReportRequestBody } from './utils/buildReviewReportReason';
+import { classifyReviewsListQueryError } from './utils/classifyReviewsListQueryError';
+import { canSellerReplyToReviewsList } from './utils/canSellerReplyToReviewsList';
 import { formatReviewsCountLabel } from './utils/formatReviewsCountLabel';
 import {
   computeRatingDistributionFromReviews,
   formatAverageRatingFromProfile,
   formatAverageRatingFromReviews,
+  mapBuyerWrittenReviewToItemModel,
   mapReviewPublicToReviewItemModel,
 } from './utils/mapReviewPublicToReviewItemModel';
 
-const fallbackDistribution: ReviewsDistributionItem[] = [
-  { stars: 5, percent: 73 },
-  { stars: 4, percent: 16 },
-  { stars: 3, percent: 4 },
-  { stars: 2, percent: 4 },
-  { stars: 1, percent: 4 },
-];
-
-const reviewsMock: ReviewItemModel[] = [
-  {
-    id: 'r1',
-    authorName: 'Сергей Е.',
-    dateText: '24 мая 2024',
-    productText: 'Samsung Galaxy S24 12/256',
-    rating: 5,
-    text: 'Заказывал телефон у данного продавца и остался очень доволен покупкой. Связались быстро, отправили в тот же день.',
-  },
-  {
-    id: 'r2',
-    authorName: 'Александр',
-    dateText: '24 мая 2024',
-    productText: 'Samsung Galaxy A52',
-    rating: 5,
-    text: 'Телефон, который соответствует описанию. Отличный дизайн и аккуратная упаковка.',
-    reply: {
-      authorName: 'Виктор Андреев',
-      dateText: '24 мая 2024',
-      text: 'Спасибо большое за отзыв! Очень рады, что вы полностью довольны.',
-    },
-  },
-  {
-    id: 'r3',
-    authorName: 'Владимир',
-    dateText: '24 мая 2024',
-    productText: 'iPhone 13 128GB',
-    rating: 5,
-    text: 'Отличный продавец. Всё прошло быстро и без проблем, полностью соответствует описанию.',
-  },
-];
-
 export const ReviewsScreen = memo(function ReviewsScreen() {
   const { i18n } = useLingui();
-  const scheme = useColorScheme();
   const navigation = useNavigation();
   const route = useRoute<RouteProp<AppStackParamList, 'Reviews'>>();
   const queryClient = useQueryClient();
@@ -84,8 +47,8 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
   const [selectedReviewId, setSelectedReviewId] = useState<string | null>(null);
   const [createReviewRating, setCreateReviewRating] = useState(5);
   const [createReviewComment, setCreateReviewComment] = useState('');
+  const [myTab, setMyTab] = useState<ReviewsMyTabId>('incoming');
 
-  const screenBg = scheme === 'dark' ? 'hsla(0, 0%, 100%, 0.03)' : 'rgb(242,243,245)';
   const reviewMode = route.params?.mode ?? 'my';
   const isSellerMode = reviewMode === 'seller';
   const sellerName = route.params?.sellerName ?? i18n._(t`Продавец`);
@@ -96,68 +59,158 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
   const createReviewSubtitle =
     adTitleFromRoute.length > 0 ? `${i18n._(t`Товар`)}: ${adTitleFromRoute}` : undefined;
 
-  const { data: me, isSuccess: meSuccess } = useUserMeQuery({
-    enabled: true,
-  });
+  const { data: me, isSuccess: meSuccess } = useUserMeQuery({ enabled: true });
+  const meId = (me?.id ?? '').trim();
 
-  const effectiveSellerId = useMemo(() => {
+  const incomingSellerId = useMemo(() => {
     if (isSellerMode) return sellerIdFromRoute;
-    return (me?.id ?? '').trim();
-  }, [isSellerMode, sellerIdFromRoute, me?.id]);
+    return meId;
+  }, [isSellerMode, sellerIdFromRoute, meId]);
 
-  const reviewsQueryEnabled = effectiveSellerId.length > 0 && (isSellerMode || meSuccess);
+  const incomingEnabled =
+    isSellerMode ? sellerIdFromRoute.length > 0 : myTab === 'incoming' && meSuccess && meId.length > 0;
+  const outgoingEnabled = !isSellerMode && myTab === 'outgoing' && meSuccess && meId.length > 0;
 
-  const reviewsQuery = useQuery({
-    queryKey: ['reviews', 'bySeller', effectiveSellerId] as const,
-    queryFn: () => reviewsApi.listReviewsBySeller(effectiveSellerId, { limit: 100, sort: 'newest' }),
-    enabled: reviewsQueryEnabled,
-    retry: 1,
-  });
+  const incomingQuery = useIncomingReviewsInfinite(incomingSellerId, incomingEnabled);
+  const outgoingQuery = useOutgoingReviewsInfinite(meId, outgoingEnabled);
 
-  const hasLiveReviews =
-    reviewsQuery.isSuccess && !reviewsQuery.isError && effectiveSellerId.length > 0 && Boolean(reviewsQuery.data);
+  const incomingFlat = useMemo(() => flattenReviewPages(incomingQuery.data?.pages), [incomingQuery.data?.pages]);
+  const outgoingFlat = useMemo(() => flattenReviewPages(outgoingQuery.data?.pages), [outgoingQuery.data?.pages]);
+
+  const activeQuery = isSellerMode || myTab === 'incoming' ? incomingQuery : outgoingQuery;
+  const activeFlat = isSellerMode || myTab === 'incoming' ? incomingFlat : outgoingFlat;
+
+  const awaitingMe = !isSellerMode && !meSuccess;
+  const invalidSellerRoute = isSellerMode && sellerIdFromRoute.length === 0;
 
   const anonymousLabel = i18n._(t`Покупатель`);
+  const youLabel = i18n._(t`Вы`);
 
-  const mappedReviews = useMemo(() => {
-    if (!hasLiveReviews || !reviewsQuery.data) return null;
-    return reviewsQuery.data.items.map((dto) => mapReviewPublicToReviewItemModel(dto, anonymousLabel));
-  }, [hasLiveReviews, reviewsQuery.data, anonymousLabel]);
-
-  const reviews = mappedReviews ?? reviewsMock;
+  const reviews: ReviewItemModel[] = useMemo(() => {
+    if (!activeQuery.isSuccess || activeQuery.isError) return [];
+    if (isSellerMode || myTab === 'incoming') {
+      return activeFlat.map((d) => mapReviewPublicToReviewItemModel(d, anonymousLabel));
+    }
+    return activeFlat.map((d) => mapBuyerWrittenReviewToItemModel(d, anonymousLabel, youLabel));
+  }, [activeFlat, activeQuery.isError, activeQuery.isSuccess, anonymousLabel, isSellerMode, myTab, youLabel]);
 
   const distribution = useMemo(() => {
-    if (!hasLiveReviews || !reviewsQuery.data) return fallbackDistribution;
-    return computeRatingDistributionFromReviews(reviewsQuery.data.items);
-  }, [hasLiveReviews, reviewsQuery.data]);
+    if (!activeQuery.isSuccess || activeFlat.length === 0) {
+      return computeRatingDistributionFromReviews([]);
+    }
+    return computeRatingDistributionFromReviews(activeFlat);
+  }, [activeFlat, activeQuery.isSuccess]);
 
   const averageRatingText = useMemo(() => {
-    if (!hasLiveReviews || !reviewsQuery.data) return '4.9';
-    const items = reviewsQuery.data.items;
-    if (items.length === 0) return '—';
-    if (!isSellerMode) {
+    if (!activeQuery.isSuccess || activeFlat.length === 0) return '—';
+    if (!isSellerMode && myTab === 'outgoing') {
+      return formatAverageRatingFromReviews(activeFlat);
+    }
+    if (!isSellerMode && myTab === 'incoming') {
       const fromProfile = formatAverageRatingFromProfile(me?.averageRating ?? null);
       if (fromProfile) return fromProfile;
     }
-    return formatAverageRatingFromReviews(items);
-  }, [hasLiveReviews, reviewsQuery.data, isSellerMode, me?.averageRating]);
+    return formatAverageRatingFromReviews(activeFlat);
+  }, [activeFlat, activeQuery.isSuccess, isSellerMode, me?.averageRating, myTab]);
+
+  const lastMeta = activeQuery.data?.pages?.[activeQuery.data.pages.length - 1]?.meta;
+  const hasMoreInMeta = Boolean(lastMeta?.hasMore);
 
   const summaryReviewsCountLabel = useMemo(() => {
     const n = reviews.length;
-    const hasMore = Boolean(hasLiveReviews && reviewsQuery.data?.meta.hasMore);
-    return formatReviewsCountLabel(n, hasMore, {
+    return formatReviewsCountLabel(n, hasMoreInMeta, {
       zero: i18n._(t`Нет отзывов`),
       one: i18n._(t`отзыв`),
       few: i18n._(t`отзыва`),
       many: i18n._(t`отзывов`),
     });
-  }, [reviews.length, hasLiveReviews, reviewsQuery.data?.meta.hasMore, i18n]);
+  }, [reviews.length, hasMoreInMeta, i18n]);
 
-  const invalidateSellerReviews = useCallback(() => {
-    if (effectiveSellerId.length > 0) {
-      void queryClient.invalidateQueries({ queryKey: ['reviews', 'bySeller', effectiveSellerId] });
+  const isInitialLoading =
+    awaitingMe ||
+    (!invalidSellerRoute &&
+      activeQuery.isPending &&
+      activeFlat.length === 0 &&
+      (incomingEnabled || outgoingEnabled || (isSellerMode && sellerIdFromRoute.length > 0)));
+
+  const isErrorState =
+    invalidSellerRoute || (activeQuery.isError && activeFlat.length === 0 && !awaitingMe && !isInitialLoading);
+  const isListEmpty = activeFlat.length === 0 && !isInitialLoading;
+  const isRefreshing =
+    activeQuery.isFetching && !activeQuery.isPending && !activeQuery.isFetchingNextPage && activeFlat.length > 0;
+
+  const overlayMode = buildReviewsOverlayMode({
+    isListEmpty,
+    isInitialLoading,
+    isRefreshing,
+  });
+
+  const overlayCopy = useMemo(() => {
+    const errorTitle = i18n._(t`Не удалось загрузить отзывы`);
+    const errorSubtitle = i18n._(t`Проверьте сеть и нажмите «Обновить».`);
+    const gatewayTitle = i18n._(t`Сервер не ответил вовремя`);
+    const gatewaySubtitle = i18n._(
+      t`Сервис не успел ответить (таймаут шлюза). Нажмите «Обновить» или повторите позже.`,
+    );
+    const networkSubtitle = i18n._(t`Проверьте подключение к интернету и нажмите «Обновить».`);
+    const emptyIncoming = i18n._(t`Пока нет отзывов о вас`);
+    const emptyIncomingSub = i18n._(t`Когда покупатели оставят оценки, они появятся здесь.`);
+    const emptyOutgoing = i18n._(t`Вы ещё не оставляли отзывы`);
+    const emptyOutgoingSub = i18n._(t`Отзывы к продавцам после покупки отображаются в этом списке.`);
+    const emptySeller = i18n._(t`Нет отзывов об этом продавце`);
+    const emptySellerSub = i18n._(t`Покупатели ещё не оставили оценок.`);
+
+    if (isErrorState) {
+      let emptyTitle = errorTitle;
+      let emptySubtitle = errorSubtitle;
+      if (activeQuery.isError) {
+        const kind = classifyReviewsListQueryError(activeQuery.error);
+        if (kind === 'gatewayOrTimeout') {
+          emptyTitle = gatewayTitle;
+          emptySubtitle = gatewaySubtitle;
+        } else if (kind === 'network') {
+          emptySubtitle = networkSubtitle;
+        }
+      }
+      return {
+        emptyTitle,
+        emptySubtitle,
+        initialLoadingTitle: i18n._(t`Загружаем отзывы…`),
+        initialLoadingSubtitle: i18n._(t`Это займёт несколько секунд`),
+      };
     }
-  }, [queryClient, effectiveSellerId]);
+
+    let emptyTitle = emptyIncoming;
+    let emptySubtitle = emptyIncomingSub;
+    if (isSellerMode) {
+      emptyTitle = emptySeller;
+      emptySubtitle = emptySellerSub;
+    } else if (myTab === 'outgoing') {
+      emptyTitle = emptyOutgoing;
+      emptySubtitle = emptyOutgoingSub;
+    }
+
+    return {
+      emptyTitle,
+      emptySubtitle,
+      initialLoadingTitle: i18n._(t`Загружаем отзывы…`),
+      initialLoadingSubtitle: i18n._(t`Это займёт несколько секунд`),
+    };
+  }, [activeQuery.error, activeQuery.isError, i18n, isErrorState, isSellerMode, myTab]);
+
+  const onEndReached = useCallback(() => {
+    if (activeQuery.hasNextPage && !activeQuery.isFetchingNextPage) {
+      void activeQuery.fetchNextPage();
+    }
+  }, [activeQuery]);
+
+  const onRefresh = useCallback(() => {
+    void activeQuery.refetch();
+  }, [activeQuery]);
+
+  const invalidateAllReviewLists = useCallback(() => {
+    void queryClient.invalidateQueries({ queryKey: ['reviews'] });
+  }, [queryClient]);
 
   const replyMutation = useMutation({
     mutationFn: (args: { reviewId: string; text: string }) => reviewsApi.createSellerReply(args.reviewId, { text: args.text }),
@@ -165,7 +218,7 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
       hideReviewReplyModal();
       setReviewReplyText('');
       setSelectedReviewId(null);
-      invalidateSellerReviews();
+      invalidateAllReviewLists();
     },
     onError: () => {
       Alert.alert(i18n._(t`Ошибка`), i18n._(t`Не удалось отправить ответ.`));
@@ -173,13 +226,13 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
   });
 
   const reportMutation = useMutation({
-    mutationFn: (args: { reviewId: string; reason: string }) => reviewsApi.reportReview(args.reviewId, { reason: args.reason }),
+    mutationFn: (args: { reviewId: string; body: CreateReviewReportBody }) => reviewsApi.reportReview(args.reviewId, args.body),
     onSuccess: () => {
       hideReviewReportModal();
       setReviewReportReasonIds([]);
       setReviewReportComment('');
       setSelectedReviewId(null);
-      invalidateSellerReviews();
+      invalidateAllReviewLists();
     },
     onError: () => {
       Alert.alert(i18n._(t`Ошибка`), i18n._(t`Не удалось отправить жалобу.`));
@@ -193,7 +246,7 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
       hideCreateReviewModal();
       setCreateReviewComment('');
       setCreateReviewRating(5);
-      invalidateSellerReviews();
+      invalidateAllReviewLists();
       Alert.alert(i18n._(t`Готово`), i18n._(t`Отзыв отправлен.`));
     },
     onError: (err: unknown) => {
@@ -231,13 +284,23 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
 
   const selectedReviewDto = useMemo<ReviewPublicDto | null>(() => {
     const id = selectedReviewId;
-    if (!hasLiveReviews || !id) return null;
-    return reviewsQuery.data.items.find((x) => x.id === id) ?? null;
-  }, [hasLiveReviews, selectedReviewId, reviewsQuery.data]);
+    if (!id) return null;
+    return activeFlat.find((x) => x.id === id) ?? null;
+  }, [activeFlat, selectedReviewId]);
+
+  const hasLiveListData = activeQuery.isSuccess && !activeQuery.isError;
 
   const isMyBuyerReview = Boolean(selectedReviewDto && me?.id && selectedReviewDto.buyerId === me.id);
   const isMySellerContext = Boolean(selectedReviewDto && me?.id && selectedReviewDto.sellerId === me.id);
-  const canDeleteMyReply = Boolean(selectedReviewDto && selectedReviewDto.reply?.seller?.id && me?.id && selectedReviewDto.reply.seller.id === me.id);
+  const canDeleteMyReply = Boolean(
+    selectedReviewDto && selectedReviewDto.reply?.seller?.id && me?.id && selectedReviewDto.reply.seller.id === me.id
+  );
+
+  const canReplyToReviews = useMemo(() => {
+    if (!isSellerMode && myTab === 'outgoing') return false;
+    const sliceSellerId = isSellerMode ? sellerIdFromRoute : meId;
+    return canSellerReplyToReviewsList(me?.id, sliceSellerId);
+  }, [isSellerMode, me?.id, meId, myTab, sellerIdFromRoute]);
 
   const deleteReviewMutation = useMutation({
     mutationFn: async (reviewId: string) => {
@@ -246,7 +309,7 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
     onSuccess: async () => {
       hideReviewActionsModal();
       setSelectedReviewId(null);
-      await queryClient.invalidateQueries({ queryKey: ['reviews', 'bySeller', effectiveSellerId] as const });
+      invalidateAllReviewLists();
     },
     onError: () => {
       Alert.alert(i18n._(t`Ошибка`), i18n._(t`Не удалось удалить отзыв.`));
@@ -260,7 +323,7 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
     onSuccess: async () => {
       hideReviewActionsModal();
       setSelectedReviewId(null);
-      await queryClient.invalidateQueries({ queryKey: ['reviews', 'bySeller', effectiveSellerId] as const });
+      invalidateAllReviewLists();
     },
     onError: () => {
       Alert.alert(i18n._(t`Ошибка`), i18n._(t`Не удалось удалить комментарий.`));
@@ -286,7 +349,6 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
       return actions;
     }
 
-    // fallback for non-owned reviews
     actions.push({ id: 'report', label: i18n._(t`Пожаловаться`), iconName: 'exclamationmark.shield' });
     actions.push({ id: 'close', label: i18n._(t`Закрыть`), iconName: 'xmark' });
     return actions;
@@ -346,15 +408,26 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
     ]
   );
 
+  const reportReasons = useMemo(
+    () => [
+      { id: 'offensive', label: i18n._(t`Отзыв содержит оскорбления или грубость`) },
+      { id: 'false', label: i18n._(t`Ложная информация`) },
+      { id: 'spam', label: i18n._(t`Спам или реклама`) },
+      { id: 'rules', label: i18n._(t`Нарушает правила платформы`) },
+      { id: 'other', label: i18n._(t`Другое`) },
+    ],
+    [i18n]
+  );
+
   const onToggleReviewReportReason = useCallback((reasonId: string) => {
-    setReviewReportReasonIds((prev) => (prev.includes(reasonId) ? prev.filter((id) => id !== reasonId) : [...prev, reasonId]));
+    setReviewReportReasonIds((prev) => (prev.includes(reasonId) ? prev.filter((rid) => rid !== reasonId) : [...prev, reasonId]));
   }, []);
 
   const onSubmitReviewReport = useCallback(
     (payload: ReviewReportPayload) => {
       const id = selectedReviewId;
-      if (hasLiveReviews && id) {
-        reportMutation.mutate({ reviewId: id, reason: buildReviewReportReason(payload) });
+      if (hasLiveListData && id) {
+        reportMutation.mutate({ reviewId: id, body: buildReviewReportRequestBody(payload, reportReasons) });
         return;
       }
       hideReviewReportModal();
@@ -362,7 +435,7 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
       setReviewReportComment('');
       setSelectedReviewId(null);
     },
-    [hasLiveReviews, selectedReviewId, reportMutation, hideReviewReportModal]
+    [hasLiveListData, selectedReviewId, reportMutation, hideReviewReportModal, reportReasons]
   );
 
   const onCancelReviewReport = useCallback(() => {
@@ -372,14 +445,14 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
   const onSubmitReviewReply = useCallback(() => {
     const id = selectedReviewId;
     const text = reviewReplyText.trim();
-    if (hasLiveReviews && id && text.length > 0 && isMySellerContext) {
+    if (hasLiveListData && id && text.length > 0 && isMySellerContext) {
       replyMutation.mutate({ reviewId: id, text });
       return;
     }
     hideReviewReplyModal();
     setReviewReplyText('');
     setSelectedReviewId(null);
-  }, [hasLiveReviews, selectedReviewId, reviewReplyText, isMySellerContext, replyMutation, hideReviewReplyModal]);
+  }, [hasLiveListData, selectedReviewId, reviewReplyText, isMySellerContext, replyMutation, hideReviewReplyModal]);
 
   const onPressCreateReview = useCallback(() => {
     showCreateReviewModal();
@@ -401,24 +474,58 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
     });
   }, [adIdFromRoute, createReviewComment, createReviewRating, createReviewMutation]);
 
+  const onChangeMyTab = useCallback(
+    (tab: ReviewsMyTabId) => {
+      setMyTab(tab);
+      setSelectedReviewId(null);
+      hideReviewActionsModal();
+      hideReviewReportModal();
+      hideReviewReplyModal();
+    },
+    [hideReviewActionsModal, hideReviewReportModal, hideReviewReplyModal]
+  );
+
+  const title = isSellerMode ? i18n._(t`Отзывы продавца`) : i18n._(t`Мои отзывы`);
+
+  const summarySubtitle = useMemo(() => {
+    if (isSellerMode) return i18n._(t`Рейтинг продавца ${sellerName}`);
+    if (myTab === 'outgoing') return i18n._(t`Оценки, которые вы ставите продавцам`);
+    return i18n._(t`Отзывы покупателей о вас`);
+  }, [i18n, isSellerMode, myTab, sellerName]);
+
+  const summaryHint = useMemo(() => {
+    if (isSellerMode) return i18n._(t`Ознакомьтесь с отзывами перед покупкой`);
+    if (myTab === 'outgoing') return i18n._(t`Здесь видны только ваши отзывы к продавцам`);
+    return i18n._(t`Отвечайте на отзывы, чтобы повысить доверие`);
+  }, [i18n, isSellerMode, myTab]);
+
   const viewProps = useMemo<ReviewsViewProps>(
     () => ({
-      screenBg,
-      title: isSellerMode ? i18n._(t`Отзывы продавца`) : i18n._(t`Мои отзывы`),
+      title,
       averageRatingText,
-      summarySubtitle: isSellerMode
-        ? i18n._(t`Рейтинг продавца ${sellerName}`)
-        : i18n._(t`У вас много хороших отзывов`),
+      summarySubtitle,
       summaryReviewsCountLabel,
-      summaryHint: isSellerMode
-        ? i18n._(t`Ознакомьтесь с отзывами перед покупкой`)
-        : i18n._(t`Хотите улучшить свой рейтинг?`),
+      summaryHint,
       distribution,
       reviews,
       onPressBack,
       onPressReviewMore,
       onPressReviewReply,
-      canReplyToReviews: isMySellerContext,
+      canReplyToReviews,
+      productLinePrefix: i18n._(t`Товар`),
+      replyCtaLabel: i18n._(t`Ответить`),
+      overlayMode,
+      overlayCopy,
+      onOverlayRetry: overlayMode === 'empty' ? onRefresh : undefined,
+      onEndReached,
+      onRefresh,
+      listRefreshing: isRefreshing,
+      listLoadingMore: activeQuery.isFetchingNextPage,
+      showMyTabs: !isSellerMode && meSuccess,
+      myActiveTab: myTab,
+      onChangeMyTab,
+      incomingTabLabel: i18n._(t`Обо мне`),
+      outgoingTabLabel: i18n._(t`Мои оценки`),
       reviewActionsModalVisible,
       reviewActions,
       onCloseReviewActionsModal: hideReviewActionsModal,
@@ -438,6 +545,7 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
       onCloseReviewReplyModal: hideReviewReplyModal,
       onChangeReviewReplyText: setReviewReplyText,
       onSubmitReviewReply,
+      reportReasons,
       showCreateReviewCta,
       createReviewCtaLabel: i18n._(t`Оставить отзыв`),
       onPressCreateReview,
@@ -452,17 +560,28 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
       onSubmitCreateReview,
     }),
     [
-      screenBg,
-      i18n,
-      isSellerMode,
+      title,
       averageRatingText,
-      sellerName,
+      summarySubtitle,
       summaryReviewsCountLabel,
+      summaryHint,
       distribution,
       reviews,
       onPressBack,
       onPressReviewMore,
       onPressReviewReply,
+      canReplyToReviews,
+      i18n,
+      overlayMode,
+      overlayCopy,
+      onRefresh,
+      onEndReached,
+      isRefreshing,
+      activeQuery.isFetchingNextPage,
+      isSellerMode,
+      meSuccess,
+      myTab,
+      onChangeMyTab,
       reviewActionsModalVisible,
       reviewActions,
       hideReviewActionsModal,
@@ -480,8 +599,8 @@ export const ReviewsScreen = memo(function ReviewsScreen() {
       replyMutation.isPending,
       hideReviewReplyModal,
       onSubmitReviewReply,
+      reportReasons,
       showCreateReviewCta,
-      i18n,
       onPressCreateReview,
       createReviewModalVisible,
       createReviewSubtitle,

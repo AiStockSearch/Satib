@@ -1,6 +1,6 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
-import { render } from '@testing-library/react-native';
+import { render, waitFor } from '@testing-library/react-native';
 import { QueryClientProvider } from '@tanstack/react-query';
 
 import { createAppQueryClient } from '@/api/reactQuery/queryClient';
@@ -21,6 +21,8 @@ const mockCanGoBack = jest.fn();
 const mockGoBack = jest.fn();
 const mockNavigate = jest.fn();
 
+let mockRouteParams: Record<string, unknown> | undefined;
+
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({
     canGoBack: mockCanGoBack,
@@ -28,16 +30,34 @@ jest.mock('@react-navigation/native', () => ({
     navigate: mockNavigate,
   }),
   useRoute: () => ({
-    params: undefined,
+    get params() {
+      return mockRouteParams;
+    },
   }),
 }));
 
-jest.mock('@/components/useColorScheme', () => ({
-  useColorScheme: () => 'light',
-}));
+let mockUserMe: { data?: { id?: string; averageRating?: number | null }; isSuccess: boolean };
 
 jest.mock('@/api/users', () => ({
-  useUserMeQuery: () => ({ data: undefined, isSuccess: false }),
+  useUserMeQuery: () => mockUserMe,
+}));
+
+jest.mock('@/api/reviews', () => ({
+  reviewsApi: {
+    listReviewsBySeller: jest.fn().mockResolvedValue({
+      items: [],
+      meta: { limit: 20, hasMore: false },
+    }),
+    listReviewsByBuyer: jest.fn().mockResolvedValue({
+      items: [],
+      meta: { limit: 20, hasMore: false },
+    }),
+    createSellerReply: jest.fn(),
+    reportReview: jest.fn(),
+    createReview: jest.fn(),
+    deleteReview: jest.fn(),
+    deleteSellerReply: jest.fn(),
+  },
 }));
 
 function renderReviews() {
@@ -55,34 +75,82 @@ describe('Reviews.connected', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     capturedProps = undefined;
+    mockRouteParams = undefined;
+    mockUserMe = { data: undefined, isSuccess: false };
   });
 
-  it('passes view data', () => {
+  it('passes view data', async () => {
     mockCanGoBack.mockReturnValue(true);
 
     renderReviews();
 
-    expect(capturedProps.title).toBe('Мои отзывы');
-    expect(capturedProps.averageRatingText).toBe('4.9');
-    expect(capturedProps.reviews).toHaveLength(3);
+    await waitFor(() => {
+      expect(capturedProps.title).toBe('Мои отзывы');
+    });
+
+    expect(capturedProps.averageRatingText).toBe('—');
+    expect(capturedProps.reviews).toHaveLength(0);
+    expect(capturedProps.overlayMode).toBeDefined();
   });
 
-  it('goBack when canGoBack=true', () => {
+  it('goBack when canGoBack=true', async () => {
     mockCanGoBack.mockReturnValue(true);
 
     renderReviews();
+
+    await waitFor(() => expect(capturedProps).toBeDefined());
 
     capturedProps.onPressBack();
     expect(mockGoBack).toHaveBeenCalledTimes(1);
   });
 
-  it('navigates Profile when back unavailable', () => {
+  it('navigates Profile when back unavailable', async () => {
     mockCanGoBack.mockReturnValue(false);
 
     renderReviews();
 
+    await waitFor(() => expect(capturedProps).toBeDefined());
+
     capturedProps.onPressBack();
     expect(mockNavigate).toHaveBeenCalledWith('Profile');
   });
-});
 
+  it('canReplyToReviews when me is seller for loaded slice (my reviews)', async () => {
+    mockCanGoBack.mockReturnValue(true);
+    mockUserMe = { data: { id: 'seller-1', averageRating: 4.8 }, isSuccess: true };
+
+    renderReviews();
+
+    await waitFor(() => {
+      expect(capturedProps.canReplyToReviews).toBe(true);
+    });
+  });
+
+  it('canReplyToReviews false when viewing another seller', async () => {
+    mockCanGoBack.mockReturnValue(true);
+    mockUserMe = { data: { id: 'buyer-1' }, isSuccess: true };
+    mockRouteParams = { mode: 'seller', sellerId: 'seller-99', sellerName: 'Чужой' };
+
+    renderReviews();
+
+    await waitFor(() => {
+      expect(capturedProps.canReplyToReviews).toBe(false);
+    });
+  });
+
+  it('canReplyToReviews false on outgoing tab', async () => {
+    mockCanGoBack.mockReturnValue(true);
+    mockUserMe = { data: { id: 'seller-1' }, isSuccess: true };
+
+    renderReviews();
+
+    await waitFor(() => expect(capturedProps.showMyTabs).toBe(true));
+
+    capturedProps.onChangeMyTab('outgoing');
+
+    await waitFor(() => {
+      expect(capturedProps.myActiveTab).toBe('outgoing');
+      expect(capturedProps.canReplyToReviews).toBe(false);
+    });
+  });
+});

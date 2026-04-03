@@ -1,5 +1,8 @@
 import type { ReviewReportPayload } from '@/components/Modal';
 import type { ReviewActionItem } from '@/components/Modal/ReviewActionsModal';
+import type { ScreenOverlayCopy, ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState';
+
+export type ReviewsMyTabId = 'incoming' | 'outgoing';
 
 export type ReviewsDistributionItem = {
   stars: 1 | 2 | 3 | 4 | 5;
@@ -14,20 +17,20 @@ export type ReviewReplyModel = {
 
 export type ReviewItemModel = {
   id: string;
+  /** Для «входящих» — имя автора отзыва; для «исходящих» — подпись «Вы». */
   authorName: string;
   dateText: string;
   productText: string;
   text: string;
   rating: number;
   reply?: ReviewReplyModel;
+  listKind?: 'incoming' | 'outgoing';
 };
 
 export type ReviewsViewProps = {
-  screenBg: string;
   title: string;
   averageRatingText: string;
   summarySubtitle: string;
-  /** Число отзывов под рейтингом (строка уже сформатирована в Connected). */
   summaryReviewsCountLabel: string;
   summaryHint: string;
   distribution: ReviewsDistributionItem[];
@@ -36,6 +39,20 @@ export type ReviewsViewProps = {
   onPressReviewMore: (reviewId: string) => void;
   onPressReviewReply: (reviewId: string) => void;
   canReplyToReviews?: boolean;
+  productLinePrefix: string;
+  replyCtaLabel: string;
+  overlayMode: ScreenOverlayMode;
+  overlayCopy: ScreenOverlayCopy;
+  onOverlayRetry?: () => void;
+  onEndReached: () => void;
+  onRefresh: () => void;
+  listRefreshing: boolean;
+  listLoadingMore: boolean;
+  showMyTabs: boolean;
+  myActiveTab: ReviewsMyTabId;
+  onChangeMyTab: (tab: ReviewsMyTabId) => void;
+  incomingTabLabel: string;
+  outgoingTabLabel: string;
   reviewActionsModalVisible: boolean;
   onCloseReviewActionsModal: () => void;
   onSelectReviewAction: (actionId: string) => void;
@@ -55,8 +72,7 @@ export type ReviewsViewProps = {
   onChangeReviewReplyText: (value: string) => void;
   onSubmitReviewReply: () => void;
   reviewReportSubmitting?: boolean;
-
-  /** Форма нового отзыва (покупатель), если в params передан adId. */
+  reportReasons: { id: string; label: string }[];
   showCreateReviewCta?: boolean;
   createReviewCtaLabel?: string;
   onPressCreateReview?: () => void;
@@ -70,4 +86,3 @@ export type ReviewsViewProps = {
   onChangeCreateReviewComment?: (value: string) => void;
   onSubmitCreateReview?: () => void;
 };
-

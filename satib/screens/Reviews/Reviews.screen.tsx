@@ -1,21 +1,64 @@
-import React, { memo, useCallback } from 'react';
-import { FlatList, StyleSheet, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
+import React, { memo, useCallback, useMemo } from 'react';
+import { ActivityIndicator, FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 
-import { AppHeader } from '@/wrapper/AppHeader';
 import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import { ReviewActionsModal } from '@/components/Modal/ReviewActionsModal';
 import { CreateReviewModal } from '@/components/Modal/CreateReviewModal';
 import { ReviewReplyModal } from '@/components/Modal/ReviewReplyModal';
 import { ReviewReportModal } from '@/components/Modal/ReviewReportModal';
+import { ScreenOverlayState } from '@/components/Organisms/ScreenOverlayState';
+import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
+import { AppHeader } from '@/wrapper/AppHeader';
 
 import { ReviewItemCard } from './components/ReviewItemCard';
+import { ReviewsHubTabs } from './components/ReviewsHubTabs';
 import { ReviewsSummaryCard } from './components/ReviewsSummaryCard';
 import type { ReviewItemModel, ReviewsViewProps } from './Reviews.types';
 
+const REVIEW_REPLY_MAX_LEN = 4000;
+
+function createScreenStyles(colors: AppRestyleTheme['colors']) {
+  return StyleSheet.create({
+    screen: {
+      flex: 1,
+      backgroundColor: colors.settingsScreenCanvas,
+    },
+    chrome: {
+      flex: 1,
+      position: 'relative',
+      overflow: 'hidden',
+    },
+    content: {
+      paddingHorizontal: s(12),
+      paddingTop: vs(12),
+    },
+    headerSummary: {
+      marginBottom: vs(2),
+    },
+    ctaGap: {
+      height: vs(10),
+    },
+    sectionGap: {
+      height: vs(8),
+    },
+    itemGap: {
+      height: vs(8),
+    },
+    footerInset: {
+      height: TAB_BAR_HEIGHT + vs(20),
+    },
+    footerLoader: {
+      paddingVertical: vs(16),
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+  });
+}
+
 export const ReviewsView = memo(function ReviewsView({
-  screenBg,
   title,
   averageRatingText,
   summarySubtitle,
@@ -27,6 +70,20 @@ export const ReviewsView = memo(function ReviewsView({
   onPressReviewMore,
   onPressReviewReply,
   canReplyToReviews = true,
+  productLinePrefix,
+  replyCtaLabel,
+  overlayMode,
+  overlayCopy,
+  onOverlayRetry,
+  onEndReached,
+  onRefresh,
+  listRefreshing,
+  listLoadingMore,
+  showMyTabs,
+  myActiveTab,
+  onChangeMyTab,
+  incomingTabLabel,
+  outgoingTabLabel,
   reviewActionsModalVisible,
   onCloseReviewActionsModal,
   onSelectReviewAction,
@@ -46,6 +103,7 @@ export const ReviewsView = memo(function ReviewsView({
   onCloseReviewReplyModal,
   onChangeReviewReplyText,
   onSubmitReviewReply,
+  reportReasons,
   showCreateReviewCta = false,
   createReviewCtaLabel = '',
   onPressCreateReview,
@@ -59,58 +117,95 @@ export const ReviewsView = memo(function ReviewsView({
   onChangeCreateReviewComment,
   onSubmitCreateReview,
 }: ReviewsViewProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = useMemo(() => createScreenStyles(theme.colors), [theme.colors]);
+
   const renderItem = useCallback(
     ({ item }: { item: ReviewItemModel }) => (
       <ReviewItemCard
         item={item}
+        productLinePrefix={productLinePrefix}
+        replyCtaLabel={replyCtaLabel}
         onPressMore={onPressReviewMore}
         onPressReply={onPressReviewReply}
         canReply={canReplyToReviews}
       />
     ),
-    [canReplyToReviews, onPressReviewMore, onPressReviewReply]
+    [canReplyToReviews, onPressReviewMore, onPressReviewReply, productLinePrefix, replyCtaLabel]
+  );
+
+  const refreshEl = useMemo(
+    () => (
+      <RefreshControl
+        refreshing={listRefreshing}
+        onRefresh={onRefresh}
+        tintColor={theme.colors.profileRatingStarFilled}
+      />
+    ),
+    [listRefreshing, onRefresh, theme.colors.profileRatingStarFilled]
   );
 
   return (
-    <View style={[styles.screen, { backgroundColor: screenBg }]}>
-      <AppHeader 
-      variant='light'
-      title={title} canGoBack onPressBack={onPressBack} />
+    <View style={styles.screen}>
+      <AppHeader variant='light' title={title} canGoBack onPressBack={onPressBack} backgroundColor={theme.colors.settingsScreenCanvas} />
 
-      <FlatList
-        data={reviews}
-        keyExtractor={(x) => x.id}
-        renderItem={renderItem}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.content}
-        ListHeaderComponent={
-          <View style={styles.headerSummary}>
-            {showCreateReviewCta && onPressCreateReview ? (
-              <>
-                <CtaButton
-                  label={createReviewCtaLabel}
-                  onPress={onPressCreateReview}
-                  variant='successSolid'
-                  size='m'
-                  fullWidth
-                  testID='reviews-create-open'
+      <View style={styles.chrome}>
+        <ScreenOverlayState mode={overlayMode} copy={overlayCopy} onRetry={onOverlayRetry}>
+          <FlatList
+            data={reviews}
+            keyExtractor={(x) => x.id}
+            renderItem={renderItem}
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={styles.content}
+            refreshControl={refreshEl}
+            onEndReached={onEndReached}
+            onEndReachedThreshold={0.35}
+            ListHeaderComponent={
+              <View style={styles.headerSummary}>
+                {showMyTabs ? (
+                  <ReviewsHubTabs
+                    active={myActiveTab}
+                    incomingLabel={incomingTabLabel}
+                    outgoingLabel={outgoingTabLabel}
+                    onChange={onChangeMyTab}
+                  />
+                ) : null}
+                {showCreateReviewCta && onPressCreateReview ? (
+                  <>
+                    <CtaButton
+                      label={createReviewCtaLabel}
+                      onPress={onPressCreateReview}
+                      variant='successSolid'
+                      size='m'
+                      fullWidth
+                      testID='reviews-create-open'
+                    />
+                    <View style={styles.ctaGap} />
+                  </>
+                ) : null}
+                <ReviewsSummaryCard
+                  averageRatingText={averageRatingText}
+                  summarySubtitle={summarySubtitle}
+                  reviewsCountLabel={summaryReviewsCountLabel}
+                  summaryHint={summaryHint}
+                  distribution={distribution}
                 />
-                <View style={styles.ctaGap} />
-              </>
-            ) : null}
-            <ReviewsSummaryCard
-              averageRatingText={averageRatingText}
-              summarySubtitle={summarySubtitle}
-              reviewsCountLabel={summaryReviewsCountLabel}
-              summaryHint={summaryHint}
-              distribution={distribution}
-            />
-            <View style={styles.sectionGap} />
-          </View>
-        }
-        ItemSeparatorComponent={() => <View style={styles.itemGap} />}
-        ListFooterComponent={<View style={{ height: TAB_BAR_HEIGHT + vs(20) }} />}
-      />
+                <View style={styles.sectionGap} />
+              </View>
+            }
+            ItemSeparatorComponent={() => <View style={styles.itemGap} />}
+            ListFooterComponent={
+              listLoadingMore ? (
+                <View style={styles.footerLoader}>
+                  <ActivityIndicator color={theme.colors.profileRatingStarFilled} />
+                </View>
+              ) : (
+                <View style={styles.footerInset} />
+              )
+            }
+          />
+        </ScreenOverlayState>
+      </View>
 
       <ReviewActionsModal
         visible={reviewActionsModalVisible}
@@ -120,13 +215,7 @@ export const ReviewsView = memo(function ReviewsView({
       />
       <ReviewReportModal
         visible={reviewReportModalVisible}
-        reasons={[
-          { id: 'offensive', label: 'Отзыв содержит оскорбления или грубость' },
-          { id: 'false', label: 'Ложная информация' },
-          { id: 'spam', label: 'Спам или реклама' },
-          { id: 'rules', label: 'Нарушает правила платформы' },
-          { id: 'other', label: 'Другое' },
-        ]}
+        reasons={reportReasons}
         selectedReasonIds={reviewReportReasonIds}
         comment={reviewReportComment}
         onClose={onCloseReviewReportModal}
@@ -140,6 +229,7 @@ export const ReviewsView = memo(function ReviewsView({
         visible={reviewReplyModalVisible}
         value={reviewReplyText}
         submitLoading={reviewReplySubmitting}
+        inputMaxLength={REVIEW_REPLY_MAX_LEN}
         onClose={onCloseReviewReplyModal}
         onChangeValue={onChangeReviewReplyText}
         onSubmit={onSubmitReviewReply}
@@ -160,26 +250,3 @@ export const ReviewsView = memo(function ReviewsView({
     </View>
   );
 });
-
-const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-  },
-  content: {
-    paddingHorizontal: s(12),
-    paddingTop: vs(12),
-  },
-  headerSummary: {
-    marginBottom: vs(2),
-  },
-  ctaGap: {
-    height: vs(10),
-  },
-  sectionGap: {
-    height: vs(8),
-  },
-  itemGap: {
-    height: vs(8),
-  },
-});
-
