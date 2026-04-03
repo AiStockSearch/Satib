@@ -39,11 +39,7 @@ jest.mock('./hooks', () => ({
   useHomeNavigationHandlers: (navigate: (screen: string, params?: unknown) => void) => ({
     onPressItem: (item: any) => navigate('Details', { itemId: item.id }),
     onPressCategory: (category: any) => {
-      if (category.id === 'cat-real-estate') {
-        navigate('RealEstateCategory');
-        return;
-      }
-      navigate('Details', { itemId: category.offer.id });
+      navigate('HomeSubcategories', { categoryId: category.id, title: category.label });
     },
     onPressNotifications: () => navigate('Notifications'),
   }),
@@ -64,14 +60,21 @@ jest.mock('@/api/notification', () => ({
   notificationUnreadCountQueryKey: () => ['notifications', 'unread-count'],
 }));
 
+let lastEventBusHandler: (() => void) | null = null;
 jest.mock('@/core/react/AppCoreProvider', () => ({
-  useEventBusListener: () => undefined,
+  useEventBusListener: (_event: string, handler: () => void) => {
+    lastEventBusHandler = handler;
+    return undefined;
+  },
 }));
 
+const mockQueryClient = {
+  invalidateQueries: jest.fn(),
+  getQueryState: jest.fn(),
+};
+
 jest.mock('@tanstack/react-query', () => ({
-  useQueryClient: () => ({
-    invalidateQueries: jest.fn(),
-  }),
+  useQueryClient: () => mockQueryClient,
 }));
 
 jest.mock('expo-symbols', () => {
@@ -141,7 +144,7 @@ describe('HomeScreen (Home.connected)', () => {
     expect(navigate).toHaveBeenCalledWith('Notifications');
   });
 
-  it('navigates to Details when user taps a non-real-estate category chip', () => {
+  it('navigates to HomeSubcategories when user taps a category chip', () => {
     const navigate = jest.fn();
 
     const { getByTestId } = render(
@@ -152,15 +155,13 @@ describe('HomeScreen (Home.connected)', () => {
 
     fireEvent.press(getByTestId('home-subcategory-cat-transport'));
 
-    expect(navigate).toHaveBeenCalledWith(
-      'Details',
-      expect.objectContaining({
-        itemId: 'transport-1',
-      })
-    );
+    expect(navigate).toHaveBeenCalledWith('HomeSubcategories', {
+      categoryId: 'cat-transport',
+      title: 'Транспорт',
+    });
   });
 
-  it('navigates to RealEstateCategory when user taps the real estate category chip', () => {
+  it('navigates to HomeSubcategories when user taps the real estate category chip', () => {
     const navigate = jest.fn();
 
     const { getAllByTestId } = render(
@@ -171,6 +172,76 @@ describe('HomeScreen (Home.connected)', () => {
 
     fireEvent.press(getAllByTestId('home-subcategory-cat-real-estate')[0]);
 
-    expect(navigate).toHaveBeenCalledWith('RealEstateCategory');
+    expect(navigate).toHaveBeenCalledWith('HomeSubcategories', {
+      categoryId: 'cat-real-estate',
+      title: 'Недвижимость',
+    });
+  });
+
+  it('navigates to CategoryFilters when user taps search menu (fallback)', () => {
+    const navigate = jest.fn();
+    const getState = () => ({ routeNames: ['Home', 'HomeSubcategories', 'CategoryFilters'] });
+
+    const { getByTestId } = render(
+      <LinguiProvider>
+        <HomeScreen navigation={{ navigate, getState } as any} route={{} as any} />
+      </LinguiProvider>
+    );
+
+    fireEvent.press(getByTestId('home-search-menu'));
+
+    expect(navigate).toHaveBeenCalledWith('CategoryFilters');
+  });
+
+  it('navigates to Search when search route exists', () => {
+    const navigate = jest.fn();
+    const getState = () => ({ routeNames: ['Home', 'Search', 'CategoryFilters'] });
+
+    const { getByTestId } = render(
+      <LinguiProvider>
+        <HomeScreen navigation={{ navigate, getState } as any} route={{} as any} />
+      </LinguiProvider>
+    );
+
+    fireEvent.press(getByTestId('home-search-menu'));
+
+    expect(navigate).toHaveBeenCalledWith('Search');
+  });
+
+  it('invalidates unread-count on notifications:invalidate event', () => {
+    const navigate = jest.fn();
+    mockQueryClient.invalidateQueries.mockClear();
+    mockQueryClient.getQueryState.mockReset();
+
+    render(
+      <LinguiProvider>
+        <HomeScreen navigation={{ navigate } as any} route={{} as any} />
+      </LinguiProvider>
+    );
+
+    expect(typeof lastEventBusHandler).toBe('function');
+    mockQueryClient.getQueryState.mockReturnValue({ fetchStatus: 'idle' });
+
+    lastEventBusHandler?.();
+
+    expect(mockQueryClient.invalidateQueries).toHaveBeenCalledWith({ queryKey: ['notifications', 'unread-count'] });
+  });
+
+  it('does not invalidate unread-count if query is already fetching', () => {
+    const navigate = jest.fn();
+    mockQueryClient.invalidateQueries.mockClear();
+    mockQueryClient.getQueryState.mockReset();
+
+    render(
+      <LinguiProvider>
+        <HomeScreen navigation={{ navigate } as any} route={{} as any} />
+      </LinguiProvider>
+    );
+
+    mockQueryClient.getQueryState.mockReturnValue({ fetchStatus: 'fetching' });
+
+    lastEventBusHandler?.();
+
+    expect(mockQueryClient.invalidateQueries).not.toHaveBeenCalled();
   });
 });

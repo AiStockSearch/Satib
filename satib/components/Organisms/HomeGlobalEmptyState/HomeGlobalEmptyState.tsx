@@ -31,7 +31,7 @@ export function HomeGlobalEmptyState({ onRetry, title, subtitle }: HomeGlobalEmp
         testID='home-empty-illustration'
       />
       <View style={styles.retryWrap}>
-        <CtaButton label='Обновить' onPress={onRetryWithLog} />
+        <CtaButton testID='home-empty-retry-button' label='Обновить' onPress={onRetryWithLog} />
       </View>
     </View>
   );

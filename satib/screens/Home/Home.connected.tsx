@@ -3,7 +3,7 @@ import React from 'react';
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
-import type { AppStackParamList } from '@/navigation/types';
+import type { HomeStackParamList } from '@/navigation/types';
 import { useNotificationUnreadCountQuery, notificationUnreadCountQueryKey } from '@/api/notification';
 import { useEventBusListener } from '@/core/react/AppCoreProvider';
 import { useQueryClient } from '@tanstack/react-query';
@@ -11,7 +11,7 @@ import { APP_ROUTER } from '@/constants/ROUTER';
 import { HomeView } from './Home.screen';
 import { useHomeBackendViewModel, useHomeHeaderActions, useHomeNavigationHandlers } from './hooks';
 
-type Props = NativeStackScreenProps<AppStackParamList, 'Home'>;
+type Props = NativeStackScreenProps<HomeStackParamList, 'Home'>;
 
 export function HomeScreen({ navigation }: Props) {
   const { i18n } = useLingui();
@@ -40,8 +40,26 @@ export function HomeScreen({ navigation }: Props) {
 
   // чтобы обновлять количество непрочитанных уведомлений
   useEventBusListener('notifications:invalidate', () => {
+    const state = qc.getQueryState?.(notificationUnreadCountQueryKey());
+    // Защита от refetch-loop/лишнего invalidate: если запрос уже в полёте — не дергаем ещё раз.
+    if (state?.fetchStatus === 'fetching') return;
     void qc.invalidateQueries({ queryKey: notificationUnreadCountQueryKey() });
   });
+
+  const onPressSearchMenu = React.useCallback(() => {
+    // Preferred route (when/if появляется выделенный экран поиска в Home-стеке).
+    // Пока — безопасная деградация на фильтры.
+    const state = (navigation as any)?.getState?.() as { routeNames?: string[] } | undefined;
+    const routeNames = Array.isArray(state?.routeNames) ? state?.routeNames : [];
+    const preferredSearchRoute = 'Search';
+
+    if (routeNames.includes(preferredSearchRoute)) {
+      navigation.navigate(preferredSearchRoute as never);
+      return;
+    }
+
+    navigation.navigate(APP_ROUTER.CategoryFilters as never);
+  }, [navigation]);
 
   return (
     <HomeView
@@ -64,7 +82,7 @@ export function HomeScreen({ navigation }: Props) {
       onPressItem={onPressItem}
       onPressCategory={onPressCategory}
       appHeaderRightActions={appHeaderRightActions}
-      onPressSearchMenu={() => navigation.navigate(APP_ROUTER.CategoryFilters as never)}
+      onPressSearchMenu={onPressSearchMenu}
     />
   );
 }

@@ -157,6 +157,14 @@ describe('HomeView (Home.screen)', () => {
     expect(queryByTestId('home-main-section-list')).toBeTruthy();
   });
 
+  it('calls onRetryAll when user taps global empty retry button', () => {
+    const onRetryAll = jest.fn();
+    const { getByTestId } = renderHomeView({ isAllEmpty: true, onRetryAll });
+
+    fireEvent.press(getByTestId('home-empty-retry-button'));
+    expect(onRetryAll).toHaveBeenCalledTimes(1);
+  });
+
   it('shows refresh overlay while incremental fetching', () => {
     const { getByTestId } = renderHomeView({ isRefreshing: true });
     expect(getByTestId('home-refresh-overlay')).toBeTruthy();
@@ -170,6 +178,21 @@ describe('HomeView (Home.screen)', () => {
       },
     });
     expect(queryByTestId('home-featured-horizontal')).toBeNull();
+  });
+
+  it('keeps other blocks visible on partial failure (featured error)', () => {
+    const { getByTestId, queryByTestId } = renderHomeView({
+      status: {
+        ...baseStatus,
+        featured: { isLoading: false, isError: true, isEmpty: false },
+      },
+    });
+
+    // featured should be hidden by shell policy
+    expect(queryByTestId('home-featured-horizontal')).toBeNull();
+    // other blocks should remain
+    expect(getByTestId('home-accordion-block')).toBeTruthy();
+    expect(getByTestId('home-main-section-list')).toBeTruthy();
   });
 
   it('shows accordion loader while accordion is loading', () => {

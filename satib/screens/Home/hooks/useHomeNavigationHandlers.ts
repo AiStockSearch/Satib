@@ -19,14 +19,9 @@ export function useHomeNavigationHandlers(navigate: Navigate) {
 
   const onPressCategory = useCallback(
     (category: HomeCategory) => {
-      if (category.id === 'cat-real-estate') {
-        navigate(APP_ROUTER.RealEstateCategory);
-        return;
-      }
-
-      navigate(APP_ROUTER.Details, {
-        itemId: category.offer.id,
-        title: category.offer.title,
+      navigate(APP_ROUTER.HomeSubcategories, {
+        categoryId: category.id,
+        title: category.label,
       });
     },
     [navigate]
