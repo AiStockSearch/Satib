@@ -1,0 +1,15 @@
+# Feature hub: `profile-stack-balance-rntl-notifications-deeplink-2026-04-04`
+
+Индекс артефактов эпика (канон спецификации — **RFC**).
+
+| Артефакт | Путь |
+|----------|------|
+| **RFC** | `memory-bank/rfc/rfc-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md` |
+| **Tasks / микротаски** | `memory-bank/tasks.md` → Active Tasks (this sprint) |
+| **Users-service (база)** | `memory-bank/rfc/rfc-users-service-profile-stack-2026-03-26.md`, `memory-bank/decisions/adr-20260326-users-service-profile-stack.md` |
+| **Notifications MVP** | `memory-bank/rfc/rfc-notifications-backend-integration-2026-03-25.md`, `memory-bank/decisions/adr-20260325-notifications-backend-integration.md` |
+| **Push / EC-08** | `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md` |
+| **R&D (users)** | `memory-bank/creative/rnd-users-service-profile-stack-2026-03-26.md` |
+| **Archive (после /archive)** | `memory-bank/archive/<ISO>-profile-stack-balance-rntl-notifications-deeplink-2026-04-04/` — когда появится |
+
+**Опционально позже:** `brief.md`, `contracts.md`, `test-matrix.md` — по playbook `memory-bank/features/README.md`.

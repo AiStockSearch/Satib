@@ -1,8 +1,28 @@
 # Decision Log
 
-**Updated**: 2026-04-03  
+**Updated**: 2026-04-04  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### Sync RFC (2026-04-04) — `profile-stack-balance-rntl-notifications-deeplink-2026-04-04`
+
+- **RFC:** `memory-bank/rfc/rfc-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md` — приведён к шаблону `/sync_rfc` (Document links, API table, Execution Plan M1–M11, Open Questions, Coverage Checklist).
+- **tasks.md:** микротаски M1–M11 в активной задаче; **hub:** `memory-bank/features/profile-stack-balance-rntl-notifications-deeplink-2026-04-04/README.md`.
+- **ADR по deep-link:** отложен до M11 (amend `adr-20260325-notifications-backend-integration.md` или новый `adr-20260404-notifications-action-url-deeplink.md`).
+
+### Archive (2026-04-04) — `home-require-cycle-hygiene-2026-04-04`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-04T1800-home-require-cycle-hygiene-2026-04-04/` (README + снимки reflection, ADR-20260404, R&D, cursor proposal, tasks, progress).
+- **ADR:** `adr-20260404-metro-import-boundary-home-chrome.md` (канон в `constants/`, shim в Home).
+- **RFC:** ссылка из архива добавлена в `rfc-home-resilient-loading-block-states-2026-03-27.md` § Related engineering archives.
+
+### Reflect (2026-04-04) — `home-require-cycle-hygiene-2026-04-04` (Level 2)
+
+- **Reflection:** `memory-bank/reflection/reflection-home-require-cycle-hygiene-2026-04-04.md`
+- **ADR:** [ADR-20260404-metro-import-boundary-home-chrome](decisions/adr-20260404-metro-import-boundary-home-chrome.md) — канон `satib/constants/homeHeaderChrome.ts`, shim `screens/Home/constants/homeChrome.ts`, импорты shell только из `@/constants/homeHeaderChrome`.
+- **Связь:** дополняет [ADR-20260403-home-chrome-homefeed-deferred-ads](decisions/adr-20260403-home-chrome-homefeed-deferred-ads.md) § Decision 1.
+- **R&D:** `memory-bank/creative/rnd-home-require-cycle-hygiene-2026-04-04.md`
+- **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-home-require-cycle-hygiene-2026-04-04.md`
 
 ### Reflect (2026-04-03) — `profile-menu-badges-live-2026-04-03` (Level 1)
 

@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
-**Status**: 🔄 **Active:** нет блокирующей задачи; **последний /build:** `profile-menu-badges-live-2026-04-03` (убраны мок-бейджи «5» в `profileMenu`; `Profile.connected` — чаты unread + `useNotificationUnreadCountQuery({ enabled })`); **последний /reflect:** тот же task_id + skill `satib-notifications`  
-**Updated**: 2026-04-03 (`/archive` profile-menu-badges-live → `archive/2026-04-03T2315-profile-menu-badges-live-2026-04-03/`)
+**Status**: 🔄 **Active:** `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` (`/sync_rfc` 2026-04-04); **последний /archive:** `home-require-cycle-hygiene-2026-04-04` → `archive/2026-04-04T1800-home-require-cycle-hygiene-2026-04-04/`  
+**Updated**: 2026-04-04 (`/sync_rfc` profile-stack bundle)
 
 ### Crystal Phase E — full hex elimination (inventory)
 
@@ -49,6 +49,16 @@
   - ADR: `memory-bank/decisions/adr-20260327-my-ads-runtime-cache-overlay-and-status-mapping.md`
   - R&D: `memory-bank/creative/rnd-my-ads-runtime-cache-and-status-mapping.md`
   - Cursor proposal: `memory-bank/reflection/cursor-update-proposal-my-ads-ads-service-full-actions-2026-03-27.md`
+
+## Reflect complete (2026-04-04)
+
+- [x] **Satib Home: require-cycle hygiene — chrome в `constants/`, shim `homeChrome`** *(ARCHIVED)* [task_id: `home-require-cycle-hygiene-2026-04-04`]
+  - **Archive:** `memory-bank/archive/2026-04-04T1800-home-require-cycle-hygiene-2026-04-04/README.md`
+  - **Reflection:** `memory-bank/reflection/reflection-home-require-cycle-hygiene-2026-04-04.md`
+  - **ADR:** `memory-bank/decisions/adr-20260404-metro-import-boundary-home-chrome.md` (дополняет `adr-20260403-home-chrome-homefeed-deferred-ads.md`)
+  - **R&D:** `memory-bank/creative/rnd-home-require-cycle-hygiene-2026-04-04.md`
+  - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-home-require-cycle-hygiene-2026-04-04.md`
+  - **Код:** `satib/constants/homeHeaderChrome.ts`, импорты в навигаторах / `AppHeader` / `ScreenOverlayState` / `HomeGlobalEmptyState` / др.
 
 ## Reflect complete (2026-04-03)
 
@@ -99,6 +109,27 @@
 
 ## Active Tasks (This Sprint)
 
+- [ ] **Bundle: баланс `/users/me/balance` + RNTL профильных экранов + deep-link `ui.actionUrl`** [task_id: `profile-stack-balance-rntl-notifications-deeplink-2026-04-04`; **VAN 2026-04-04**]
+  - **RFC (канон):** `memory-bank/rfc/rfc-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md` — `/generate_rfc` + **`/sync_rfc` 2026-04-04** (Status approved, Open Questions § RFC).
+  - **Feature hub:** `memory-bank/features/profile-stack-balance-rntl-notifications-deeplink-2026-04-04/README.md`
+  - **Сложность:** Level 2–3; базовые RFC/ADR: `rfc-users-service-profile-stack-2026-03-26`, `rfc-notifications-backend-integration-2026-03-25`, `rfc-notifications-global-state-push-ux-2026-04-03`.
+  - **Параллель:** ветка B1 (M1–M3) и B2 (M4–M6) независимы; B3 (M7–M11) после ответов Q1–Q2 в RFC.
+  - **Следующий шаг:** `/build` по чеклисту ниже (или частями PR: сначала M1–M6, затем M7–M11).
+
+  ### Microtasks (синхрон с RFC § Execution Plan)
+
+  - [ ] **M1** — B1.1 Live JSON `GET /users/me/balance` или акт бэка; зафиксировать ключи в репо (scope: mobile | shared)
+  - [ ] **M2** — B1.2 `UserMeBalanceResponseDto` / `mapBalanceDtoToWalletDisplay` + тесты (depends: M1)
+  - [ ] **M3** — B1.3 `decisionLog` / ссылка на OpenAPI backlog при необходимости (depends: M2)
+  - [ ] **M4** — B2.1 `EditContacts` RNTL расширения (parallel M1)
+  - [ ] **M5** — B2.2 `RequisitesSettings` RNTL (parallel M1)
+  - [ ] **M6** — B2.3 `Settings` RNTL guard / errors (parallel M1)
+  - [ ] **M7** — B3.1 Whitelist маршрутов / константа (depends: ответы RFC Open Questions Q1–Q2)
+  - [ ] **M8** — B3.2 `resolveNotificationActionUrl` + Jest (depends: M7)
+  - [ ] **M9** — B3.3 Notifications UI CTA / поведение (depends: M8)
+  - [ ] **M10** — B3.4 `PushNotificationsRuntime` → общий резолвер (depends: M8)
+  - [ ] **M11** — B3.5 ADR amend или `adr-20260404-notifications-action-url-deeplink.md` (depends: M9, M10)
+
 - [x] **Mobile: NotificationsSettings — `GET/PATCH /notification/settings`** (email / sms / inApp) [task_id: `notifications-settings-api-2026-04-03`; **VAN 2026-04-03**]
   - **Сложность:** Level 2 (api + React Query + connected; гранулярные toggles остаются local-only по ADR локальных toggles).
   - **Контракт:** DTO в `notification.types.ts` + handoff `memory-bank/backend-handoff-notification-channel-settings-2026-04-03.md`; клиент: `getSettings` / `patchSettings`, хуки `useNotificationSettingsQuery` / `usePatchNotificationSettingsMutation`.
@@ -144,38 +175,7 @@
 
   - [x] **Chats AppHeader — колокольчик** [task_id: `chats-header-notification-bell-2026-04-03`] — **/build 2026-04-03:** `Chats.connected` — `useNotificationUnreadCountQuery`; `getParent().navigate(Notifications)`; `ChatsView` — пропсы `notificationUnreadCount`, `notificationsAccessibilityLabel`, `onPressNotifications`; `testID` `chats-notifications-button`. **Follow-up A5:** инвалидация по `notifications:invalidate` — только глобальный мост в `AppWrapper` (debounce), не в `Chats.connected`; тесты `Chats.connected.test` — навигация на Notifications.
 
-- [x] **Satib Home: убрать require-cycle вокруг Home (Metro) — `ScreenOverlayState` / `HomeGlobalEmptyState`, `AppHeader` ↔ `homeChrome` + блоки** [task_id: `home-require-cycle-hygiene-2026-04-04`; discovered-by: van 2026-04-04]
-  - **Context:** `satib-home-screen-playbook` §Triple Split / checklist — типы и организмы не должны тянуть `Home.screen`; глобальные UI (`ScreenOverlayState`, `AppHeader`) сейчас импортируют `HOME_HEADER_CHROME_*` из `satib/screens/Home/constants/homeChrome` → логический/Metro-цикл с фиче-папкой Home.
-  - **Цель:** вынести chrome-токены в нейтральный слой (`satib/constants/`), обновить импорты, прогнать таргетные тесты; убедиться, что предупреждения Metro исчезли.
-  - **Не в scope:** рефактор `Profile` / `Settings`; перенос hex в `restyleTheme` (Crystal Phase E) — отдельный follow-up, здесь только смена модуля-владельца констант.
-  - **Сложность:** Level 2.
-  - **Planning:** ✅ 2026-04-04 | **Build:** ✅ 2026-04-04
-  - **Результат:** `satib/constants/homeHeaderChrome.ts` (канон); `screens/Home/constants/homeChrome.ts` — re-export; 11 модулей на `@/constants/homeHeaderChrome`; ADR + skill обновлены. Тесты: `Home.screen.test`, `Home.connected.test`, `HomeBlocksRenderers.test` — green. `pnpm type-check` в репо — существующие ошибки вне этой задачи.
-
-  ### Implementation plan (Level 2)
-
-  **Идея:** канонический модуль — `satib/constants/homeHeaderChrome.ts` с `HOME_HEADER_CHROME_BG` / `HOME_HEADER_CHROME_FG` (те же значения `#F2F6F9` / `#969DA3`). Файл `satib/screens/Home/constants/homeChrome.ts` оставить **тонким re-export** на канон (`export { … } from '@/constants/homeHeaderChrome'`), чтобы не ломать исторические ссылки в ADR/архиве и не спорить с путём в playbook; **все импорты вне Home** и **глобальные органы** перевести на `@/constants/homeHeaderChrome`, чтобы граф не заходил в `screens/Home` ради цветов.
-
-  **Инвентарь импортов из `screens/Home/constants/homeChrome` (11 файлов кода):**
-  | Зона | Файл |
-  |------|------|
-  | Navigation | `satib/navigation/AppNavigator.tsx`, `AuthNavigator.tsx`, `RootNavigator.tsx` |
-  | Wrapper | `satib/wrapper/AppWrapper.tsx`, `satib/wrapper/AppHeader/AppHeader.tsx` |
-  | Organisms | `ScreenOverlayState/ScreenOverlayState.tsx`, `HomeGlobalEmptyState/HomeGlobalEmptyState.tsx`, `ListingDetailsContent/.../ListingDetailsHeroSection.tsx` |
-  | Screens | `satib/screens/Details/Details.screen.tsx`, `RealEstateCategory/.../RealEstateBlocksRenderers.tsx`, `Home/.../HomeBlocksRenderers.tsx` |
-
-  ### Microtasks
-
-  - [x] **M1.** Создать `satib/constants/homeHeaderChrome.ts`: комментарий (app shell / tab chrome, без импортов экранов), экспорт двух констант. (scope: mobile, DoD: `rg` по старому пути в новых импортах не нужен до M2.)
-  - [x] **M2.** Заменить тело `satib/screens/Home/constants/homeChrome.ts` на re-export из `@/constants/homeHeaderChrome`. (scope: mobile, DoD: один модуль-источник правды.)
-  - [x] **M3.** Обновить импорты во всех 11 файлах таблицы выше на `@/constants/homeHeaderChrome` (навигация — единый стиль alias `@/`). (scope: mobile, DoD: `rg 'screens/Home/constants/homeChrome' satib --glob '*.{ts,tsx}'` → только строка в `homeChrome.ts` re-export или 0, если убрать shim позже; после M3 ожидаем **0** потребителей старого пути кроме shim.)
-  - [x] **M4.** Проверки: `ReadLints` по изменённым файлам; тесты `pnpm test` таргетно — минимум `satib/screens/Home/Home.screen.test.tsx`, `Home.connected.test.tsx`, при наличии — тесты `ScreenOverlayState` / `AppHeader` / `HomeBlocksRenderers`. Запуск Metro / `expo start` — визуально отсутствие новых require-cycle warnings. (scope: tests/QA, DoD: зелёно, в логе Metro нет цикла Home↔organisms.)
-  - [x] **M5.** Документация: патч **одной строки** в `memory-bank/decisions/adr-20260403-home-chrome-homefeed-deferred-ads.md` (канон: `satib/constants/homeHeaderChrome.ts`, shim: `screens/Home/constants/homeChrome.ts`); опционально одна строка в `.cursor/skills/satib-home-screen-playbook/SKILL.md` (путь к chrome). Backlog RFC `Import boundaries` — по желанию, не блокер. (scope: docs, DoD: ADR не врёт о единственном пути.)
-
-  ### Риски и ограничения
-
-  - **Jest/Cosmos:** если есть моки путей с `homeChrome`, обновить на новый модуль или оставить shim — проверить в M4.
-  - **Crystal:** перенос hex в `restyleTheme` — отдельная задача (E-phase), здесь не смешивать.
+- [x] **Satib Home: require-cycle hygiene (`homeHeaderChrome`)** — детали и микротаски → **`memory-bank/archive/2026-04-04T1800-home-require-cycle-hygiene-2026-04-04/`** (снимок `tasks-*.md` внутри). [task_id: `home-require-cycle-hygiene-2026-04-04`]
 
 - [x] **Mobile: Home — backend feed integration (ads + categories)** [task_id: `home-backend-feed-integration-2026-03-27`; discovered-by: plan-creative 2026-03-27]
   - Creative: `memory-bank/creative/creative-home-backend-feed-integration-2026-03-27.md`
@@ -748,6 +748,8 @@
 
 - [ ] [low] [discovered-by: reflect] **Docs:** патч `rfc-home-resilient-loading-block-states-2026-03-27.md` — секция **Import boundaries** (`homeChrome`, запрет импорта `Home.screen` из организмов). Scope: `docs`.
 
+- [ ] [low] [discovered-by: archive] **Lint:** ESLint `no-restricted-imports` — запрет импорта `screens/Home/constants/homeChrome` для файлов вне `satib/screens/Home/**` (исключение: shim `homeChrome.ts`). Proposal: `memory-bank/reflection/cursor-update-proposal-home-require-cycle-hygiene-2026-04-04.md`. Scope: `dx`.
+
 - [ ] [low] [discovered-by: archive] **Docs:** `satib/docs/navigation.md` — выровнять с `AppNavigator` / `HomeFeed` (устарели TabOne/Details). Scope: `docs`.
 
 - **Moved to Previous Tasks:** `app-text-field-adoption-2026-03-26` → `memory-bank/archive/2026-03-27T0100-app-text-field-adoption/`
@@ -782,8 +784,8 @@
 
 - [ ] **Navigation cleanup:** убрать/подключить неиспользуемый `HomeRouteStack` в `AppNavigator.tsx` (scope: mobile, priority: low) [discovered-by: archive]
 
-- [ ] **Mobile | shared:** верифицировать **живой JSON** `GET /users/me/balance` (имена полей, типы string/number), при необходимости сузить `UserMeBalanceResponseDto` и `mapBalanceDtoToWalletDisplay` (scope: mobile | shared, priority: medium) [discovered-by: reflect, task: users-service-profile-stack-2026-03-26]
-- [ ] **Tests:** RNTL для `EditContacts.connected` / `RequisitesSettings.connected` / `Settings.connected`(delete-account modal flow) — двойной save, guard DELETE без `id`, 403 реквизитов (scope: tests, priority: medium) [discovered-by: reflect, task: users-service-profile-stack-2026-03-26]
+- [x] **Mobile | shared:** верифицировать **живой JSON** `GET /users/me/balance` (имена полей, типы string/number), при необходимости сузить `UserMeBalanceResponseDto` и `mapBalanceDtoToWalletDisplay` (scope: mobile | shared, priority: medium) [discovered-by: reflect, task: users-service-profile-stack-2026-03-26] → **взято в работу VAN 2026-04-04** (`profile-stack-balance-rntl-notifications-deeplink-2026-04-04`, ветка Balance)
+- [x] **Tests:** RNTL для `EditContacts.connected` / `RequisitesSettings.connected` / `Settings.connected`(delete-account modal flow) — двойной save, guard DELETE без `id`, 403 реквизитов (scope: tests, priority: medium) [discovered-by: reflect, task: users-service-profile-stack-2026-03-26] → **взято в работу VAN 2026-04-04** (`profile-stack-balance-rntl-notifications-deeplink-2026-04-04`, ветка RNTL)
 - [ ] **Tests | infra:** при желании убрать `console.warn` **EXPO_OS** в Jest — выставить `process.env.EXPO_OS` в `jest.setup.ts` до импортов expo-modules (scope: tests, priority: low) [discovered-by: reflect, task: users-service-profile-stack-2026-03-26]
 - [ ] **Product | mobile:** аудит всех продуктовых путей «удалить аккаунт» — везде flow с реальным `DELETE /users/{id}` (нет параллельных модалок без API) (scope: mobile, priority: medium) [discovered-by: archive, task: users-service-profile-stack-2026-03-26]
 - [ ] **Observability:** расширить структурированные логи в `satib/api/users` (стабильные event-id, redaction) по RFC наблюдаемости эпика (scope: mobile, priority: low) [discovered-by: archive, task: users-service-profile-stack-2026-03-26]
@@ -792,7 +794,7 @@
 - [ ] **Tests infra (Home):** вынести единый `renderWithProviders` (Restyle + Query + EventBus) для `Home.connected`/связанных connected-тестов, чтобы убрать дубли моков окружения (scope: tests, priority: low) [discovered-by: archive, task: home-feed-composition-2026-03-26]
 - [x] **Mobile: NotificationsSettings — подключить `GET/PATCH /notification/settings`** (email/sms/inApp) → **закрыто** `notifications-settings-api-2026-04-03` (build 2026-04-03) [discovered-by: archive]
 - **Moved to Previous Tasks:** `notifications-settings-local-toggle-storage-2026-03-26` → `memory-bank/archive/2026-03-26T2355-notifications-settings-local-toggle-storage/`
-- [ ] **Mobile: Notifications — deep-link навигация по `ui.actionUrl`** (router-mapping + guard/fallback) (scope: mobile, priority: medium) [discovered-by: archive]
+- [x] **Mobile: Notifications — deep-link навигация по `ui.actionUrl`** (router-mapping + guard/fallback) (scope: mobile, priority: medium) [discovered-by: archive] → **взято в работу VAN 2026-04-04** (`profile-stack-balance-rntl-notifications-deeplink-2026-04-04`, ветка Notifications)
 - [ ] **UI Kit (CTA buttons):** добавить отдельную “catalog page” в Cosmos (группировка по `variant/size/state`) как дизайн-regression стенд (scope: tests | docs, priority: low) [discovered-by: archive]
 - [ ] **UI Kit (CTA buttons):** нормализовать API `variant` через модель `intent + appearance` (derived variant), если начнёт разрастаться список вариантов (scope: mobile, priority: low) [discovered-by: archive]
 - [ ] **UI Kit (CTA buttons):** допокрыть оставшиеся кнопки из полного `Untitled-1` (после строки 377) и сверить с актуальной Figma при доступном лимите (scope: mobile, priority: low) [discovered-by: archive]

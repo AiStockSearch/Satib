@@ -1,8 +1,27 @@
+## Sync RFC — `profile-stack-balance-rntl-notifications-deeplink-2026-04-04` (2026-04-04)
+
+- **RFC** синхронизирован с `sync_rfc_improved`: статус approved, таблица микротасков M1–M11, Open Questions Q1–Q2 для whitelist `actionUrl`.
+- **Hub:** `memory-bank/features/profile-stack-balance-rntl-notifications-deeplink-2026-04-04/README.md`; **tasks.md** — чеклист M1–M11.
+- **Следующий шаг:** `/build` (M1–M6 параллельно; B3 после ответов на Q1–Q2).
+
 ## Archive — `profile-menu-badges-live-2026-04-03` (2026-04-03)
 
 - **Папка:** `memory-bank/archive/2026-04-03T2315-profile-menu-badges-live-2026-04-03/` — README, снимки `tasks` / `progress` / `activeContext`, копии reflection + cursor proposal.
 - **Тесты:** `Profile.connected.test.tsx` — green перед архивацией.
 - **Backlog [discovered-by: archive]:** общий хук для unread чатов при нескольких потребителях (`tasks.md`).
+
+## Archive — `home-require-cycle-hygiene-2026-04-04` (2026-04-04)
+
+- **Папка:** `memory-bank/archive/2026-04-04T1800-home-require-cycle-hygiene-2026-04-04/` (README + снимки reflection, ADR, R&D, cursor proposal, tasks, progress).
+- **RFC:** в `rfc-home-resilient-loading-block-states-2026-03-27.md` добавлена секция **Related engineering archives** со ссылкой на этот архив.
+- **tasks.md:** детальный блок задачи свёрнут; активная ссылка — архив + одна строка в Active Tasks.
+- **Следующий шаг:** `/van`.
+
+## Reflect — `home-require-cycle-hygiene-2026-04-04` (2026-04-04)
+
+- **Контекст:** Level 2 hygiene после `/build` — вынос `HOME_HEADER_CHROME_*` в `satib/constants/homeHeaderChrome.ts`, 11 импортов на `@/constants/homeHeaderChrome`, shim `homeChrome.ts`.
+- **Доки:** `reflection-home-require-cycle-hygiene-2026-04-04.md`, ADR `adr-20260404-metro-import-boundary-home-chrome.md`, R&D `rnd-home-require-cycle-hygiene-2026-04-04.md`, cursor proposal.
+- **Следующий шаг:** опционально `/archive` для снимка или сразу `/van`; ESLint restricted-imports — по желанию из cursor proposal.
 
 ## Reflect — `profile-menu-badges-live-2026-04-03` (2026-04-03)
 
