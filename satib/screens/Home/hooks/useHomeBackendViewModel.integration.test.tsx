@@ -102,6 +102,57 @@ describe('useHomeBackendViewModel (integration)', () => {
     });
   });
 
+  it('does not fetch ads until categories tree has settled (M6 cold-start ordering)', async () => {
+    act(() => {
+      i18n.activate('ru');
+    });
+    const { categoriesApi } = require('@/api/categories');
+    const { adsApi } = require('@/api/ads');
+
+    let resolveTree: (value: unknown) => void;
+    const treePromise = new Promise<unknown>((resolve) => {
+      resolveTree = resolve;
+    });
+    (categoriesApi.getCategoriesTree as jest.Mock).mockReturnValue(treePromise);
+    (adsApi.getRecommendedAds as jest.Mock).mockResolvedValue({
+      data: [{ id: 'ad-f-1', title: 'Featured 1', price: 10, currency: 'сум', photos: [] }],
+    });
+    (adsApi.getAds as jest.Mock).mockResolvedValue({
+      data: [{ id: 'ad-1', title: 'Ad 1', price: 20, currency: 'сум', photos: [] }],
+      nextCursor: undefined,
+      hasMore: false,
+    });
+
+    const { useHomeBackendViewModel } = require('./useHomeBackendViewModel');
+
+    function Harness() {
+      useHomeBackendViewModel();
+      return null;
+    }
+
+    const qc = createTestQueryClient();
+    render(
+      <QueryClientProvider client={qc}>
+        <LinguiProvider>
+          <Harness />
+        </LinguiProvider>
+      </QueryClientProvider>
+    );
+
+    await waitFor(() => expect(categoriesApi.getCategoriesTree).toHaveBeenCalled());
+    expect(adsApi.getRecommendedAds).not.toHaveBeenCalled();
+    expect(adsApi.getAds).not.toHaveBeenCalled();
+
+    await act(async () => {
+      resolveTree!({ root: { id: 'root', children: [] } });
+    });
+
+    await waitFor(() => {
+      expect(adsApi.getRecommendedAds).toHaveBeenCalled();
+      expect(adsApi.getAds).toHaveBeenCalled();
+    });
+  });
+
   it('reacts to locale switch (query keys include locale)', async () => {
     const { categoriesApi } = require('@/api/categories');
     const { adsApi } = require('@/api/ads');

@@ -33,7 +33,7 @@ export function useHomeBackendViewModel(): HomeBackendViewModelResult {
   const { i18n } = useLingui();
   const settings = useHomeRuntimeSettings();
   const categoriesData = useHomeCategoriesData(settings);
-  const adsData = useHomeAdsData(settings);
+  const adsData = useHomeAdsData(settings, { enabled: categoriesData.categoriesTreeReady });
 
   const accordionVisibleCap = useMemo(
     () => Math.max(HOME_ACCORDION_LIMIT, adsData.feedItems.length),
@@ -60,7 +60,8 @@ export function useHomeBackendViewModel(): HomeBackendViewModelResult {
     i18n,
   ]);
 
-  const isInitialLoading = categoriesData.isLoadingAny || adsData.isLoadingAny;
+  const isInitialLoading =
+    categoriesData.isLoadingAny || !categoriesData.categoriesTreeReady || adsData.isLoadingAny;
   const isFetching = categoriesData.isFetchingAny || adsData.isFetchingAny;
 
   const isAllEmpty =

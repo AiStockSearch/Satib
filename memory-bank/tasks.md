@@ -64,8 +64,8 @@
 
 ## Active task (VAN 2026-04-03)
 
-- [ ] **Satib Home: техдолг — require-cycles, имена маршрутов, resilient UX, perf** — `home-tech-debt-resilience-2026-04-03`
-  - **Phase:** `VAN ✓` → **`/plan ✓`** → **`/build` (M1–M5 done 2026-04-03; M6 backlog)**
+- [x] **Satib Home: техдолг — require-cycles, имена маршрутов, resilient UX, perf** — `home-tech-debt-resilience-2026-04-03`
+  - **Phase:** `VAN ✓` → **`/plan ✓`** → **`/build` complete (M1–M6, 2026-04-03)**
   - **Complexity:** `Level 3`
   - **Scope:** `satib/screens/Home/**`, `satib/components/Organisms/ScreenOverlayState`, `satib/components/Organisms/HomeGlobalEmptyState`, `satib/wrapper/AppHeader/**`, `satib/screens/Home/components/HomeBlocksRenderers`, `satib/navigation/*`, `satib/constants/ROUTER.tsx`
   - **RFC (UX / loading):** `memory-bank/rfc/rfc-home-resilient-loading-block-states-2026-03-27.md`
@@ -106,7 +106,7 @@
   - [x] **M3.** Циклы `Home.screen` ↔ overlay/renderers устранены по графу импортов; ручная проверка Metro — при следующем старте bundler.
   - [x] **M4.** Внутренний экран стека: `HomeFeed` (`HomeStackParamList`, `APP_ROUTER.HomeFeed`, nested `navigate`, `Home.connected`, тесты RequisitesSettings / `Home.connected.test` routeNames).
   - [x] **M5.** `buildHomeOverlayMode`: сначала `initialLoading`, затем empty (RFC); RNTL: тест «loader wins over empty when both flags true»; остальное покрыто существующими `Home.screen.test`.
-  - [ ] **M6 (optional / backlog).** Perf: приоритет запросов или lazy нижних блоков.
+  - [x] **M6.** Perf: `useHomeAdsData` включается после `categoriesTreeQuery.isFetched` (`categoriesTreeReady`); `isInitialLoading` учитывает `!categoriesTreeReady`; интеграционный тест порядка вызовов API.
 
   ### Definition of Done (эпик)
 

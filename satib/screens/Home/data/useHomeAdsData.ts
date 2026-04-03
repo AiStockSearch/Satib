@@ -8,6 +8,11 @@ import { HOME_ACCORDION_LIMIT, HOME_ADS_LIMIT, HOME_FEATURED_LIMIT } from '../co
 import { mapAdToHomeItem } from '../domain';
 import type { HomeRuntimeSettings } from './useHomeRuntimeSettings';
 
+export type UseHomeAdsDataOptions = {
+  /** When false, featured + feed queries do not run (e.g. until categories tree settled). */
+  enabled?: boolean;
+};
+
 export type HomeAdsData = {
   featuredItems: HomeSectionItem[];
   feedItems: HomeSectionItem[];
@@ -25,10 +30,13 @@ export type HomeAdsData = {
   onRetry: () => void;
 };
 
-export function useHomeAdsData(settings: HomeRuntimeSettings): HomeAdsData {
+export function useHomeAdsData(settings: HomeRuntimeSettings, options?: UseHomeAdsDataOptions): HomeAdsData {
+  const adsEnabled = options?.enabled !== false;
+
   const featuredQuery = useQuery({
     queryKey: ['home', 'featured', settings.market, settings.locale],
     queryFn: () => adsApi.getRecommendedAds(),
+    enabled: adsEnabled,
     retry: 1,
     staleTime: 60_000,
     gcTime: 30 * 60_000,
@@ -42,6 +50,7 @@ export function useHomeAdsData(settings: HomeRuntimeSettings): HomeAdsData {
       if (lastPage.hasMore === false) return undefined;
       return lastPage.nextCursor ?? undefined;
     },
+    enabled: adsEnabled,
     retry: 1,
     staleTime: 60_000,
     gcTime: 30 * 60_000,

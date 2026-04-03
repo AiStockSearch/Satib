@@ -11,6 +11,8 @@ import type { HomeRuntimeSettings } from './useHomeRuntimeSettings';
 
 export type HomeCategoriesData = {
   categories: HomeCategory[];
+  /** Tree query settled at least once (success/error). Used to defer Home ads fan-out until after first tree response (M6 cold start). */
+  categoriesTreeReady: boolean;
   status: { isLoading: boolean; isError: boolean; isEmpty: boolean };
   isLoadingAny: boolean;
   isFetchingAny: boolean;
@@ -75,8 +77,11 @@ export function useHomeCategoriesData(settings: HomeRuntimeSettings): HomeCatego
     }
   };
 
+  const categoriesTreeReady = categoriesTreeQuery.isFetched;
+
   return {
     categories,
+    categoriesTreeReady,
     status: {
       isLoading: categoriesTreeQuery.isLoading || categoriesOffersQuery.isFetching,
       isError: isErrorAny,

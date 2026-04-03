@@ -1,21 +1,12 @@
 # Active Context
 
 **Active task_id:** `home-tech-debt-resilience-2026-04-03`  
-**Status:** `/build` M1–M5 выполнены (2026-04-03); M6 perf — backlog  
+**Status:** `/build` complete (M1–M6); следующий шаг — **`/reflect`** при необходимости  
 **Last Updated:** 2026-04-03
 
-## Текущий фокус
+## Итог эпика
 
-Эпик **Home техдолг**: разрыв require-cycles (`homeChrome` + типы для `HomeBlocksRenderers`), уникальное имя внутреннего маршрута (`HomeFeed` и т.п.), RNTL по RFC resilient, опционально perf.
-
-## План (кратко)
-
-Детали и микротаски M1–M6: `memory-bank/tasks.md` → секция **Active task**, подзаголовки **Анализ кода** и **Microtasks**.
-
-## Следующий шаг
-
-1. **`/build`** — M1→M4 (импорты + навигация), M5 (тесты RFC), M6 по возможности.
-2. После merge — при необходимости ADR «home chrome constants module» + патч RFC resilient (import boundaries).
+- Require-cycles, `HomeFeed`, resilient overlay, **M6:** отложенный fan-out ads до `categoriesTreeReady` + интеграционный тест.
 
 ## Ссылки
 
