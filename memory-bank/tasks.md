@@ -171,8 +171,8 @@
 
   #### Phase 3 — Reviews orchestration (**RFC D5**)
 
-  - [ ] **DR-M8.** `mobile` — `hooks/useReviewsHubFlow.ts` (+ опц. `useReviewsNavigationHandlers`); урезать `Reviews.connected.tsx`; ключи RQ / инвалидация без изменений. **depends:** DR-M1 *или* параллельно Phase 2 (отдельная ветка) · **DoD:** connected заметно короче, поведение без регрессии.
-  - [ ] **DR-M9.** `tests` — `Reviews.connected.test.tsx`, `Reviews.integration.fixture.tsx` — green после DR-M8. **depends:** DR-M8 · **DoD:** таргетный `pnpm test --` green.
+  - [x] **DR-M8.** `mobile` — `hooks/useReviewsHubFlow.ts` (+ опц. `useReviewsNavigationHandlers`); урезать `Reviews.connected.tsx`; ключи RQ / инвалидация без изменений. **depends:** DR-M1 *или* параллельно Phase 2 (отдельная ветка) · **DoD:** connected заметно короче, поведение без регрессии. ✅ **`/build` 2026-04-06** — **`useReviewsHubFlow`** (`i18n`, `navigation`, `route`, `queryClient`); внутри — модалки, RQ, мутации, `ReviewsViewProps`; **`Reviews.connected`** ~25 строк; `navigate('Profile')` типизирован.
+  - [x] **DR-M9.** `tests` — `Reviews.connected.test.tsx`, `Reviews.integration.fixture.tsx` — green после DR-M8. **depends:** DR-M8 · **DoD:** таргетный `pnpm test --` green. ✅ **`/build` 2026-04-06** — **`pnpm test -- Reviews`** (8 suites / 37 tests) green; **`Reviews.integration.fixture.tsx`** — Cosmos-фикстура, отдельного Jest нет.
 
   #### Phase 4 — Similar listings (**RFC D6**)
 
@@ -822,13 +822,13 @@
     - **Acceptance criteria (чеклист DoD):**
       - [ ] Details: нет критичных русских литералов в production-путях без `t`/`Trans` (кроме осознанного исключения в ADR).
       - [ ] `pnpm extract` + `compile` зелёные; `en` без пустых новых id.
-      - [ ] Reviews: connected «тонкий»; мутации/модалки в именованном хуке; тесты зелёные.
+      - [x] Reviews: connected «тонкий»; мутации/модалки в именованном хуке; тесты зелёные. ✅ **DR-M8–M9** (`useReviewsHubFlow`, `pnpm test -- Reviews`).
       - [ ] Похожие: либо заполнение с бэка подтверждено, либо задокументирован fallback + ключи кэша + исключение текущего id.
       - [ ] Нет утечек `setState after unmount` в сценариях модалок Reviews.
 
 - [ ] [high] [discovered-by: build] **Reviews service:** реализовать и задокументировать в OpenAPI **`GET /reviews/by-buyer/:buyerId`** (курсорная пагинация как у `by-seller`), иначе вкладка «Мои оценки» в приложении отдаёт ошибку. Scope: backend | handoff. Клиент: `satib/api/reviews/reviewsApi.ts` → `listReviewsByBuyer`.
 
-- [ ] [medium] [discovered-by: reflect] **Reviews hub:** вынести часть логики модалок/мутаций из `satib/screens/Reviews/Reviews.connected.tsx` в отдельный хук (`useReviewsHubFlow` или аналог) для читаемости и изоляции тестов. Scope: mobile. *Tracks as **DR-M8** (RFC D5) в Active Tasks `details-reviews-product-polish-2026-04-06`; дубликат снять при закрытии DR-M8.*
+- [x] [medium] [discovered-by: reflect] **Reviews hub:** вынести часть логики модалок/мутаций из `Reviews.connected` в **`useReviewsHubFlow`** — сделано (**DR-M8**, 2026-04-06). Scope: mobile.
 
 - [ ] [low] [discovered-by: microtasks] **ListingDetailsContent + Cosmos:** если когда-либо перейти на вариант **B** (`useLingui` в организмах) — проверить фикстуры в React Cosmos / `I18nProvider` в `App.cosmos.tsx`. *При текущем **DR-M1 → A** не требуется.* Scope: tests | dx.
 

@@ -2,7 +2,7 @@
 
 **Task ID:** `details-reviews-product-polish-2026-04-06`  
 **Date created:** 2026-04-06  
-**Last synced:** 2026-04-06 (`/sync_rfc`, `/microtasks`, `/build` DR-M1–DR-M7 Phase 2 close-out)  
+**Last synced:** 2026-04-06 (`/build` DR-M1–M9: Details Phase 2 + Reviews `useReviewsHubFlow`)  
 **Status:** approved  
 **Complexity:** Level 2  
 
@@ -139,7 +139,7 @@
 
 - [ ] Details: нет критичных русских литералов в production-путях без `t`/`Trans` (кроме исключений в ADR).
 - [ ] `pnpm extract` + `compile` зелёные; новые id с заполненным `en`.
-- [ ] Reviews: тонкий connected; оркестрация в именованном хуке; тесты зелёные.
+- [x] Reviews: тонкий connected; оркестрация в именованном хуке; тесты зелёные.
 - [ ] Похожие: подтверждён бэкенд **или** задокументирован и реализован fallback.
 - [ ] Нет утечек состояния после ухода с экрана (Reviews модалки).
 
@@ -153,7 +153,7 @@
 | **D2** | mobile | Lingui: `Details.connected` + хуки Details (Alert, модалки, overlay copy). | extract/compile, тесты по затронутым connected | [ ] |
 | **D3** | mobile | Lingui: `Details.screen` + пропсы в `ListingDetailsContent` **или** проход по организмам по стратегии D1. | Нет голого RU в целевых файлах | [ ] |
 | **D4** | mobile | `listingReportComplaint` + `ReviewReportModal`: labels по `id` из connected; при необходимости `formatListingMeta` + locale. | RNTL/ручная проверка жалобы | [ ] |
-| **D5** | mobile | `useReviewsHubFlow` (+ опц. `useReviewsNavigationHandlers`); урезать `Reviews.connected`. | `Reviews.connected.test` + integration fixture green | [ ] |
+| **D5** | mobile | `useReviewsHubFlow` (+ опц. `useReviewsNavigationHandlers`); урезать `Reviews.connected`. | `Reviews.connected.test` + integration fixture green | [x] |
 | **D6** | data / backend | Похожие: проверить прод/стейдж ответ `getAdDetails`; при пустом — handoff или DTO `categoryId` / новый endpoint; клиентский query при согласовании. | Документ контракта + реализация | [ ] |
 | **D7** | docs | Обновить `memory-bank/progress.md` / `activeContext` после merge крупной части; при закрытии — `/archive` снапшот. | Согласовано с фактом кода | [ ] |
 

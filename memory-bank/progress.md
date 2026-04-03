@@ -1,3 +1,10 @@
+## /build — `details-reviews-product-polish-2026-04-06` — DR-M8 + DR-M9 (2026-04-06)
+
+- **`useReviewsHubFlow`** (`satib/screens/Reviews/hooks/useReviewsHubFlow.ts`): вся оркестрация лент, overlay copy, мутации (reply / report / create / delete), модалки `useModalVisible` ×4; экспорт **`UseReviewsHubFlowArgs`**.
+- **`Reviews.connected.tsx`:** `useLingui` + `useNavigation<NativeStackNavigationProp<AppStackParamList>>` + `useRoute` + `useQueryClient` → **`useReviewsHubFlow`** → **`ReviewsView`**.
+- **Тесты:** `pnpm test -- Reviews` — **8** suites, **37** tests green.
+- **Дальше:** **DR-M10** / **DR-M11** (similar listings) или **DR-M12** (docs при финале эпика).
+
 ## /build — `details-reviews-product-polish-2026-04-06` — DR-M7 (2026-04-06)
 
 - **`lingui extract` + `compile`** в `satib`; каталог **532** msgid, **402** missing в `en` — накопленный долг по приложению, не блок эпика Details.
