@@ -17,7 +17,7 @@
 
 ## Notes
 
-- **Продуктовый пакет:** **RFC** approved; **ADR A**. ✅ **DR-M1–M9** (Details Phase 2 + **Reviews hub оркестрация** `useReviewsHubFlow`). **Следующий шаг:** **DR-M10** (похожие объявления / контракт `similarItems`) или Crystal E по приоритету.
+- **Продуктовый пакет:** **RFC** approved; **ADR A**. ✅ **DR-M1–M10** (+ handoff **`backend-handoff-ads-details-similar-items-2026-04-06.md`**). **Следующий шаг:** **DR-M11** только после решения по fallback **или** **DR-M12** / `/archive` при закрытии эпика **или** Crystal E.
 - **VAN 2026-04-04 (Reviews vs `satib-home-screen-playbook`, сравнение с `Details`):** см. ответ ассистента — блокер исходящей ленты `GET /reviews/by-buyer`; Reviews уже на Triple Split + `data/` + `buildReviewsOverlayMode` + `ScreenOverlayState`; до эталона Home не хватает вынесенного оркестратора/навигационных хендлеров (толстый `Reviews.connected`). `Details` — хороший пример разбиения на `hooks/*`, но есть хардкод строк в модалках/хедере вместо Lingui.
 - **Auth transport (as-is):** в `satib` сейчас **только Bearer**; пункты про cookie-session в Backlog не тянуть до появления реального cookie-клиента.
 - Handoff notification settings: `memory-bank/backend-handoff-notification-channel-settings-2026-04-03.md`.

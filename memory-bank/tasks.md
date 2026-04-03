@@ -176,8 +176,8 @@
 
   #### Phase 4 — Similar listings (**RFC D6**)
 
-  - [ ] **DR-M10.** `docs` + verify — `getAdDetails` / `similarItems` на стейдже или проде; итог в handoff и/или комментарий DTO + RFC Open Q1. **depends:** — · **DoD:** явная запись источника данных / необходимости fallback.
-  - [ ] **DR-M11.** `mobile` — Клиентский fallback (если согласован): вторичный query, queryKey, `enabled`, исключить текущий `itemId`, защита от race. **depends:** DR-M10 (решение «нужен fallback») · **DoD:** код + минимальный тест/mock.
+  - [x] **DR-M10.** `docs` + verify — `getAdDetails` / `similarItems` на стейдже или проде; итог в handoff и/или комментарий DTO + RFC Open Q1. **depends:** — · **DoD:** явная запись источника данных / необходимости fallback. ✅ **`/build` 2026-04-06** — **`memory-bank/backend-handoff-ads-details-similar-items-2026-04-06.md`**: контракт `GET /ads/:id` + `similarItems`, цепочка `mergeAdDetailsResponse` → `toDetailsViewModel` → UI, чеклист QA для стейджа/прода (выполнение вручную вне агента); RFC **Open Q1** и **D6** обновлены; **DR-M11** не блокируется кодом.
+  - [ ] **DR-M11.** `mobile` — Клиентский fallback (если согласован): вторичный query, queryKey, `enabled`, исключить текущий `itemId`, защита от race. **depends:** DR-M10 (решение «нужен fallback» после QA по handoff) · **DoD:** код + минимальный тест/mock. *Ожидает решения бэкенд/продукт по handoff §3–4.*
 
   #### Phase 5 — Docs & close (**RFC D7**)
 
@@ -823,7 +823,7 @@
       - [ ] Details: нет критичных русских литералов в production-путях без `t`/`Trans` (кроме осознанного исключения в ADR).
       - [ ] `pnpm extract` + `compile` зелёные; `en` без пустых новых id.
       - [x] Reviews: connected «тонкий»; мутации/модалки в именованном хуке; тесты зелёные. ✅ **DR-M8–M9** (`useReviewsHubFlow`, `pnpm test -- Reviews`).
-      - [ ] Похожие: либо заполнение с бэка подтверждено, либо задокументирован fallback + ключи кэша + исключение текущего id.
+      - [x] Похожие: handoff + чеклист QA (**DR-M10**); заполнение с бэка / fallback (**DR-M11**) — после решения по `backend-handoff-ads-details-similar-items-2026-04-06.md`.
       - [ ] Нет утечек `setState after unmount` в сценариях модалок Reviews.
 
 - [ ] [high] [discovered-by: build] **Reviews service:** реализовать и задокументировать в OpenAPI **`GET /reviews/by-buyer/:buyerId`** (курсорная пагинация как у `by-seller`), иначе вкладка «Мои оценки» в приложении отдаёт ошибку. Scope: backend | handoff. Клиент: `satib/api/reviews/reviewsApi.ts` → `listReviewsByBuyer`.

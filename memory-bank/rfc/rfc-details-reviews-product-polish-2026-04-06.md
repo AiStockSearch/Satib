@@ -2,7 +2,7 @@
 
 **Task ID:** `details-reviews-product-polish-2026-04-06`  
 **Date created:** 2026-04-06  
-**Last synced:** 2026-04-06 (`/build` DR-M1–M9: Details Phase 2 + Reviews `useReviewsHubFlow`)  
+**Last synced:** 2026-04-06 (`/build` DR-M1–M10: + handoff `similarItems`, Open Q1)  
 **Status:** approved  
 **Complexity:** Level 2  
 
@@ -12,7 +12,7 @@
 - **RFC file:** `memory-bank/rfc/rfc-details-reviews-product-polish-2026-04-06.md` (this file)
 - **Related ADR:** `memory-bank/decisions/adr-20260406-listing-details-i18n-boundary-options.md` (**Accepted** — вариант **A**, copy из connected); `memory-bank/decisions/adr-20260406-reviews-hub-dual-list-infinite-overlay.md` (смежный Reviews)
 - **R&D:** `memory-bank/creative/rnd-reviews-hub-2026-04-05.md` (контекст Reviews hub)
-- **Backend / contracts:** OpenAPI ads details (`similarItems`); при fallback — handoff / `categoryId` / `GET …/similar`; `GET /reviews/by-buyer` — **вне scope** (отдельный backlog)
+- **Backend / contracts:** **`memory-bank/backend-handoff-ads-details-similar-items-2026-04-06.md`** (`similarItems` в `GET /ads/:id`); при fallback — `categoryId` / `GET …/similar` (**DR-M11**); `GET /reviews/by-buyer` — **вне scope** (отдельный backlog)
 - **Feature hub:** `memory-bank/features/details-reviews-product-polish-2026-04-06/README.md`
 - **Product brief:** —
 - **Impact map:** § Scope & Impact; детальный intake — `memory-bank/tasks.md` § Backlog (тот же `task_id`); исполнение — § Active Tasks (**DR-M1…DR-M12**)
@@ -140,7 +140,7 @@
 - [ ] Details: нет критичных русских литералов в production-путях без `t`/`Trans` (кроме исключений в ADR).
 - [ ] `pnpm extract` + `compile` зелёные; новые id с заполненным `en`.
 - [x] Reviews: тонкий connected; оркестрация в именованном хуке; тесты зелёные.
-- [ ] Похожие: подтверждён бэкенд **или** задокументирован и реализован fallback.
+- [x] Похожие: задокументирован контракт + handoff и чеклист верификации (**DR-M10**); подтверждение наполнения на стейдже — вне репо; fallback — только после решения (**DR-M11**).
 - [ ] Нет утечек состояния после ухода с экрана (Reviews модалки).
 
 ---
@@ -154,7 +154,7 @@
 | **D3** | mobile | Lingui: `Details.screen` + пропсы в `ListingDetailsContent` **или** проход по организмам по стратегии D1. | Нет голого RU в целевых файлах | [ ] |
 | **D4** | mobile | `listingReportComplaint` + `ReviewReportModal`: labels по `id` из connected; при необходимости `formatListingMeta` + locale. | RNTL/ручная проверка жалобы | [ ] |
 | **D5** | mobile | `useReviewsHubFlow` (+ опц. `useReviewsNavigationHandlers`); урезать `Reviews.connected`. | `Reviews.connected.test` + integration fixture green | [x] |
-| **D6** | data / backend | Похожие: проверить прод/стейдж ответ `getAdDetails`; при пустом — handoff или DTO `categoryId` / новый endpoint; клиентский query при согласовании. | Документ контракта + реализация | [ ] |
+| **D6** | data / backend | Похожие: проверить прод/стейдж ответ `getAdDetails`; при пустом — handoff или DTO `categoryId` / новый endpoint; клиентский query при согласовании. | Handoff **`backend-handoff-ads-details-similar-items-2026-04-06.md`** + чеклист QA (**DR-M10**); клиентский fallback — **DR-M11** при согласовании | [x] |
 | **D7** | docs | Обновить `memory-bank/progress.md` / `activeContext` после merge крупной части; при закрытии — `/archive` снапшот. | Согласовано с фактом кода | [ ] |
 
 **Атомарный чеклист:** **DR-M1…DR-M12** (фазы, scope, depends, DoD) — `memory-bank/tasks.md` § **Active Tasks** → этот `task_id` (`/microtasks` 2026-04-06). Маппинг: D1→DR-M1; D2–D4→DR-M2–M7; D5→DR-M8–M9; D6→DR-M10–M11; D7→DR-M12.
@@ -178,7 +178,7 @@
 
 ## Open Questions
 
-1. Бэкенд гарантирует непустой `similarItems` для типичных объявлений или нужен явный второй endpoint?
+1. ~~Бэкенд гарантирует непустой `similarItems`…~~ **Резолюция (DR-M10, 2026-04-06):** клиент не требует непустого массива; наполнение и выбор **(a)/(b)/(c)** — после ручной проверки API (чеклист в **`memory-bank/backend-handoff-ads-details-similar-items-2026-04-06.md`**). **DR-M11** не стартовать без решения бэкенд/продукт.
 2. ~~Lingui в организмах vs copy~~ **Закрыто (/build DR-M1, 2026-04-06):** принят **вариант A** — сгруппированный **copy** из `Details.connected` → `ListingDetailsContent`; организмы без `useLingui` для chrome.
 
 ---

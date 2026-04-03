@@ -1,3 +1,9 @@
+## /build — `details-reviews-product-polish-2026-04-06` — DR-M10 (2026-04-06)
+
+- **Handoff:** `memory-bank/backend-handoff-ads-details-similar-items-2026-04-06.md` — `GET /ads/:id`, поле **`similarItems`**, цепочка клиента (`mergeAdDetailsResponse` → `toDetailsViewModel` → `ListingDetailsSimilarSection`), чеклист ручной проверки на стейдже/проде, резолюция RFC **Open Q1** (fallback только после решения → **DR-M11**).
+- **Код:** без изменений (as-built задокументирован).
+- **Дальше:** **DR-M11** при согласовании fallback **или** **DR-M12** при финале эпика.
+
 ## /build — `details-reviews-product-polish-2026-04-06` — DR-M8 + DR-M9 (2026-04-06)
 
 - **`useReviewsHubFlow`** (`satib/screens/Reviews/hooks/useReviewsHubFlow.ts`): вся оркестрация лент, overlay copy, мутации (reply / report / create / delete), модалки `useModalVisible` ×4; экспорт **`UseReviewsHubFlowArgs`**.

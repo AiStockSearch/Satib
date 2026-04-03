@@ -9,5 +9,6 @@
 | Active Tasks (DR-M1–DR-M12 → RFC D1–D7) | `memory-bank/tasks.md` § Active Tasks → пункт с этим `task_id` |
 | Backlog (детальный intake) | `memory-bank/tasks.md` § Backlog → пункт с этим `task_id` |
 | Reviews (смежный ADR/R&D) | `memory-bank/decisions/adr-20260406-reviews-hub-dual-list-infinite-overlay.md`, `memory-bank/creative/rnd-reviews-hub-2026-04-05.md` |
+| Backend handoff — похожие на Details (`similarItems`) | `memory-bank/backend-handoff-ads-details-similar-items-2026-04-06.md` (**DR-M10**) |
 | Playbook | `.cursor/skills/satib-home-screen-playbook/SKILL.md` |
 | Archive | — (после `/archive`) |
