@@ -11,6 +11,7 @@ import type { AppStackParamList } from '@/navigation/types';
 import { DetailsView } from './Details.screen';
 import { buildDetailsOverlayMode } from './hooks/buildDetailsOverlayMode';
 import { formatListingMetaLine } from './utils/formatListingMetaLine';
+import { buildLocalizedListingReportReasonCatalog } from './utils/listingReportComplaint';
 import {
   useDetailsAskSellerFlow,
   useDetailsListingHandlers,
@@ -31,7 +32,12 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
 
   const ui = useDetailsListingUiState();
 
-  const report = useDetailsReportComplaintFlow(itemId);
+  const listingReportReasonCatalog = useMemo(
+    () => buildLocalizedListingReportReasonCatalog(i18n),
+    [i18n]
+  );
+
+  const report = useDetailsReportComplaintFlow(itemId, listingReportReasonCatalog);
 
   const askSeller = useDetailsAskSellerFlow({
     itemId,
@@ -249,7 +255,7 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
         commentPlaceholder={reportFormModalCopy.commentPlaceholder}
         submitLabel={reportFormModalCopy.submitLabel}
         cancelLabel={reportFormModalCopy.cancelLabel}
-        reasons={report.LISTING_REPORT_REASONS}
+        reasons={report.listingReportReasons}
         submitLoading={report.reportComplaintMutation.isPending}
         selectedReasonIds={report.reportReasonIds}
         comment={report.reportComment}

@@ -4,15 +4,20 @@ import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import { useMutation } from '@tanstack/react-query';
 
-import type { ReviewReportPayload } from '@/components/Modal';
+import type { ReviewReportPayload, ReviewReportReasonItem } from '@/components/Modal';
 import { complaintsApi } from '@/api/complaints';
 
-import { LISTING_REPORT_REASONS, buildListingComplaintBody } from '../utils/listingReportComplaint';
+import { buildListingComplaintBody } from '../utils/listingReportComplaint';
 
 const MODAL_TRANSITION_DELAY_MS = 180;
 
-export function useDetailsReportComplaintFlow(itemId: string) {
+export function useDetailsReportComplaintFlow(itemId: string, listingReportReasons: ReviewReportReasonItem[]) {
   const { i18n } = useLingui();
+  const reasonsRef = useRef(listingReportReasons);
+  reasonsRef.current = listingReportReasons;
+  const i18nRef = useRef(i18n);
+  i18nRef.current = i18n;
+
   const [reportModalVisible, setReportModalVisible] = useState(false);
   const [reportFormVisible, setReportFormVisible] = useState(false);
   const [reportSuccessVisible, setReportSuccessVisible] = useState(false);
@@ -46,7 +51,9 @@ export function useDetailsReportComplaintFlow(itemId: string) {
       if (payload.reasons.length === 0) {
         return Promise.reject(new Error('report-no-reasons'));
       }
-      return complaintsApi.createComplaint(buildListingComplaintBody(itemId, payload, LISTING_REPORT_REASONS));
+      return complaintsApi.createComplaint(
+        buildListingComplaintBody(itemId, payload, reasonsRef.current, i18nRef.current)
+      );
     },
     onSuccess: () => {
       setReportFormVisible(false);
@@ -56,7 +63,8 @@ export function useDetailsReportComplaintFlow(itemId: string) {
     },
     onError: (err: unknown) => {
       setReportFormVisible(false);
-      let message = i18n._(t`Не удалось отправить жалобу. Попробуйте ещё раз.`);
+      const i18nNow = i18nRef.current;
+      let message = i18nNow._(t`Не удалось отправить жалобу. Попробуйте ещё раз.`);
       if (axios.isAxiosError(err)) {
         const data = err.response?.data as { message?: string } | undefined;
         if (data && typeof data.message === 'string' && data.message.trim().length > 0) {
@@ -77,7 +85,7 @@ export function useDetailsReportComplaintFlow(itemId: string) {
   }, []);
 
   return {
-    LISTING_REPORT_REASONS,
+    listingReportReasons,
     reportModalVisible,
     setReportModalVisible,
     reportFormVisible,

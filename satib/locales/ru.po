@@ -338,11 +338,11 @@ msgstr "Адрес"
 msgid "Адрес компании"
 msgstr "Адрес компании"
 
-#: screens/Details/Details.connected.tsx:135
+#: screens/Details/Details.connected.tsx:141
 msgid "Адрес не указан"
 msgstr "Адрес не указан"
 
-#: screens/Details/Details.connected.tsx:154
+#: screens/Details/Details.connected.tsx:160
 msgid "Активность не указана"
 msgstr "Активность не указана"
 
@@ -414,7 +414,7 @@ msgstr ""
 msgid "Ваше местоположение"
 msgstr "Ваше местоположение"
 
-#: screens/Details/Details.connected.tsx:68
+#: screens/Details/Details.connected.tsx:74
 msgid "Ваше сообщение отправлено продавцу. Хотите перейти в чат и посмотреть ответ?"
 msgstr "Ваше сообщение отправлено продавцу. Хотите перейти в чат и посмотреть ответ?"
 
@@ -554,7 +554,7 @@ msgstr "Все сообщения"
 msgid "Все сохранённые поиски будут удалены."
 msgstr "Все сохранённые поиски будут удалены."
 
-#: screens/Details/Details.connected.tsx:149
+#: screens/Details/Details.connected.tsx:155
 msgid "Все характеристики"
 msgstr "Все характеристики"
 
@@ -614,7 +614,7 @@ msgid "Выберите способ пополнения"
 msgstr "Выберите способ пополнения"
 
 #: components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx:38
-#: screens/Details/Details.connected.tsx:90
+#: screens/Details/Details.connected.tsx:96
 msgid "Выберите хотя бы одну причину"
 msgstr "Выберите хотя бы одну причину"
 
@@ -649,7 +649,7 @@ msgid "Город, область"
 msgstr "Город, область"
 
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:131
-#: screens/Details/Details.connected.tsx:105
+#: screens/Details/Details.connected.tsx:111
 #: screens/EditContacts/useEditContactsFlow.ts:225
 #: screens/EditEmail/useEditEmailFlow.ts:114
 #: screens/RequisitesSettings/RequisitesSettings.connected.tsx:48
@@ -689,7 +689,7 @@ msgstr "дней"
 msgid "дня"
 msgstr "дня"
 
-#: screens/Details/Details.connected.tsx:122
+#: screens/Details/Details.connected.tsx:128
 msgid "Добавить в избранное"
 msgstr "Добавить в избранное"
 
@@ -725,9 +725,14 @@ msgstr "Дома"
 msgid "Дома и дачи"
 msgstr "Дома и дачи"
 
+#: screens/Details/utils/listingReportComplaint.ts:34
 #: screens/Reviews/Reviews.connected.tsx:417
 msgid "Другое"
 msgstr "Другое"
+
+#: screens/Details/utils/listingReportComplaint.ts:30
+msgid "Дубликат объявления"
+msgstr "Дубликат объявления"
 
 #: screens/NotificationsSettings/NotificationsSettings.connected.tsx:145
 msgid "Дублирование важных уведомлений на почту"
@@ -753,7 +758,7 @@ msgstr ""
 msgid "Если у вас есть вопросы или предложения, пожалуйста, свяжитесь с нами"
 msgstr "Если у вас есть вопросы или предложения, пожалуйста, свяжитесь с нами"
 
-#: screens/Details/Details.connected.tsx:101
+#: screens/Details/Details.connected.tsx:107
 msgid "Жалоба отправлена"
 msgstr "Жалоба отправлена"
 
@@ -761,7 +766,7 @@ msgstr "Жалоба отправлена"
 msgid "За городом, охраняемый посёлок"
 msgstr "За городом, охраняемый посёлок"
 
-#: screens/Details/Details.connected.tsx:58
+#: screens/Details/Details.connected.tsx:64
 msgid "Загружаем объявление…"
 msgstr "Загружаем объявление…"
 
@@ -799,7 +804,7 @@ msgstr "Загрузка…"
 #: screens/Chats/Chats.connected.tsx:191
 #: screens/Chats/Chats.connected.tsx:202
 #: screens/CreateListingScreen.tsx:67
-#: screens/Details/Details.connected.tsx:114
+#: screens/Details/Details.connected.tsx:120
 #: screens/Home/Home.connected.tsx:52
 #: screens/Notifications/Notifications.connected.tsx:44
 #: screens/Payments/components/PaymentsSearchModal/PaymentsSearchModal.tsx:59
@@ -818,7 +823,7 @@ msgstr "Заполните имя или местоположение"
 msgid "Здесь видны только ваши отзывы к продавцам"
 msgstr "Здесь видны только ваши отзывы к продавцам"
 
-#: screens/Details/Details.connected.tsx:157
+#: screens/Details/Details.connected.tsx:163
 msgid "Здравствуйте!"
 msgstr "Здравствуйте!"
 
@@ -897,7 +902,7 @@ msgstr "Каналы доставки"
 msgid "Каналы доставки синхронизируются с сервером. Категории ниже хранятся только на этом устройстве."
 msgstr "Каналы доставки синхронизируются с сервером. Категории ниже хранятся только на этом устройстве."
 
-#: screens/Details/Details.connected.tsx:143
+#: screens/Details/Details.connected.tsx:149
 #: screens/Details/hooks/useDetailsListingHandlers.ts:98
 msgid "Карта недоступна"
 msgstr "Карта недоступна"
@@ -933,7 +938,7 @@ msgstr "Код отправлен"
 
 #: components/Modal/CreateReviewModal/CreateReviewModal.connected.tsx:36
 #: components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx:39
-#: screens/Details/Details.connected.tsx:91
+#: screens/Details/Details.connected.tsx:97
 msgid "Комментарий"
 msgstr "Комментарий"
 
@@ -975,11 +980,12 @@ msgstr "Короткие текстовые уведомления на теле
 msgid "Личный кабинет"
 msgstr "Личный кабинет"
 
+#: screens/Details/utils/listingReportComplaint.ts:26
 #: screens/Reviews/Reviews.connected.tsx:414
 msgid "Ложная информация"
 msgstr "Ложная информация"
 
-#: screens/Details/Details.connected.tsx:156
+#: screens/Details/Details.connected.tsx:162
 msgid "Медиафайлы отсутствуют"
 msgstr "Медиафайлы отсутствуют"
 
@@ -1046,7 +1052,7 @@ msgstr "Мы делаем всё возможное, чтобы процесс �
 msgid "Мы обеспечиваем высокий уровень защиты личных данных и предлагаем инструменты для безопасных сделок"
 msgstr "Мы обеспечиваем высокий уровень защиты личных данных и предлагаем инструменты для безопасных сделок"
 
-#: screens/Details/Details.connected.tsx:79
+#: screens/Details/Details.connected.tsx:85
 msgid "Мы проверим жалобу и примем меры при нарушении правил сервиса."
 msgstr "Мы проверим жалобу и примем меры при нарушении правил сервиса."
 
@@ -1070,7 +1076,7 @@ msgstr "На ваш электронный адрес "
 msgid "На карте в области"
 msgstr "На карте в области"
 
-#: screens/Details/Details.connected.tsx:140
+#: screens/Details/Details.connected.tsx:146
 msgid "На карте отмечено место объявления. Нажмите «Показать на карте», чтобы приблизить и посмотреть точку."
 msgstr "На карте отмечено место объявления. Нажмите «Показать на карте», чтобы приблизить и посмотреть точку."
 
@@ -1103,7 +1109,7 @@ msgstr "Назад"
 msgid "Название, № заказа или объявление"
 msgstr "Название, № заказа или объявление"
 
-#: screens/Details/Details.connected.tsx:133
+#: screens/Details/Details.connected.tsx:139
 msgid "Написать"
 msgstr "Написать"
 
@@ -1163,7 +1169,7 @@ msgstr "Не нашли ответ?"
 msgid "Не удалось загрузить каналы. Проверьте сеть и попробуйте снова."
 msgstr "Не удалось загрузить каналы. Проверьте сеть и попробуйте снова."
 
-#: screens/Details/Details.connected.tsx:56
+#: screens/Details/Details.connected.tsx:62
 msgid "Не удалось загрузить объявление"
 msgstr "Не удалось загрузить объявление"
 
@@ -1200,7 +1206,7 @@ msgstr "Не удалось открыть оплату"
 msgid "Не удалось открыть чат. Попробуйте ещё раз."
 msgstr "Не удалось открыть чат. Попробуйте ещё раз."
 
-#: screens/Details/Details.connected.tsx:112
+#: screens/Details/Details.connected.tsx:118
 msgid "Не удалось отправить жалобу"
 msgstr "Не удалось отправить жалобу"
 
@@ -1208,7 +1214,7 @@ msgstr "Не удалось отправить жалобу"
 msgid "Не удалось отправить жалобу."
 msgstr "Не удалось отправить жалобу."
 
-#: screens/Details/hooks/useDetailsReportComplaintFlow.ts:59
+#: screens/Details/hooks/useDetailsReportComplaintFlow.ts:67
 msgid "Не удалось отправить жалобу. Попробуйте ещё раз."
 msgstr "Не удалось отправить жалобу. Попробуйте ещё раз."
 
@@ -1250,9 +1256,17 @@ msgstr "Не удалось удалить комментарий."
 msgid "Не удалось удалить отзыв."
 msgstr "Не удалось удалить отзыв."
 
+#: screens/Details/utils/listingReportComplaint.ts:22
+msgid "Неверная категория"
+msgstr "Неверная категория"
+
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:135
 msgid "Недвижимость"
 msgstr "Недвижимость"
+
+#: screens/Details/utils/listingReportComplaint.ts:28
+msgid "Недопустимый контент"
+msgstr "Недопустимый контент"
 
 #: screens/RequisitesSettings/RequisitesSettings.connected.tsx:58
 msgid "Недостаточно прав"
@@ -1359,16 +1373,16 @@ msgstr "Объявления"
 msgid "Ознакомьтесь с отзывами перед покупкой"
 msgstr "Ознакомьтесь с отзывами перед покупкой"
 
-#: screens/Details/Details.connected.tsx:144
+#: screens/Details/Details.connected.tsx:150
 msgid "Описание"
 msgstr "Описание"
 
-#: screens/Details/Details.connected.tsx:145
+#: screens/Details/Details.connected.tsx:151
 msgid "Описание не указано."
 msgstr "Описание не указано."
 
 #: components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx:40
-#: screens/Details/Details.connected.tsx:92
+#: screens/Details/Details.connected.tsx:98
 msgid "Опишите причину жалобы"
 msgstr "Опишите причину жалобы"
 
@@ -1422,7 +1436,7 @@ msgstr "отзывов"
 msgid "Отзывы к продавцам после покупки отображаются в этом списке."
 msgstr "Отзывы к продавцам после покупки отображаются в этом списке."
 
-#: screens/Details/Details.connected.tsx:153
+#: screens/Details/Details.connected.tsx:159
 msgid "Отзывы о продавце"
 msgstr "Отзывы о продавце"
 
@@ -1453,8 +1467,8 @@ msgstr "Открыть Details"
 #: components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx:42
 #: screens/advertisement-screen/components/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:90
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:132
-#: screens/Details/Details.connected.tsx:81
-#: screens/Details/Details.connected.tsx:94
+#: screens/Details/Details.connected.tsx:87
+#: screens/Details/Details.connected.tsx:100
 #: screens/Favorites/Favorites.connected.tsx:200
 #: screens/MyWallet/MyWallet.connected.tsx:237
 #: screens/Profile/Profile.connected.tsx:220
@@ -1469,8 +1483,8 @@ msgid "Отправить"
 msgstr "Отправить"
 
 #: components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx:41
-#: screens/Details/Details.connected.tsx:80
-#: screens/Details/Details.connected.tsx:93
+#: screens/Details/Details.connected.tsx:86
+#: screens/Details/Details.connected.tsx:99
 msgid "Отправить жалобу"
 msgstr "Отправить жалобу"
 
@@ -1555,7 +1569,7 @@ msgstr "Перейти в ленту"
 msgid "Перейти в центр города"
 msgstr "Перейти в центр города"
 
-#: screens/Details/Details.connected.tsx:70
+#: screens/Details/Details.connected.tsx:76
 msgid "Перейти в чат"
 msgstr "Перейти в чат"
 
@@ -1593,13 +1607,17 @@ msgstr "Пн–Пт с 9:30 до 18:00"
 msgid "Повторить"
 msgstr "Повторить"
 
-#: screens/Details/Details.connected.tsx:121
+#: screens/Details/Details.connected.tsx:127
 msgid "Поделиться"
 msgstr "Поделиться"
 
 #: screens/RequisitesSettings/RequisitesSettings.connected.tsx:49
 msgid "Поделиться реквизитами"
 msgstr "Поделиться реквизитами"
+
+#: screens/Details/utils/listingReportComplaint.ts:24
+msgid "Подозрение на мошенничество"
+msgstr "Подозрение на мошенничество"
 
 #: screens/EditEmail/useEditEmailFlow.ts:111
 msgid "Подтвердите свою почту!"
@@ -1609,16 +1627,16 @@ msgstr "Подтвердите свою почту!"
 msgid "Подтверждение"
 msgstr "Подтверждение"
 
-#: screens/Details/Details.connected.tsx:158
+#: screens/Details/Details.connected.tsx:164
 #: screens/Reviews/Reviews.connected.tsx:352
 msgid "Пожаловаться"
 msgstr "Пожаловаться"
 
-#: screens/Details/Details.connected.tsx:88
+#: screens/Details/Details.connected.tsx:94
 msgid "Пожаловаться на объявление"
 msgstr "Пожаловаться на объявление"
 
-#: screens/Details/Details.connected.tsx:78
+#: screens/Details/Details.connected.tsx:84
 msgid "Пожаловаться на объявление?"
 msgstr "Пожаловаться на объявление?"
 
@@ -1626,11 +1644,11 @@ msgstr "Пожаловаться на объявление?"
 msgid "Пожаловаться на отзыв"
 msgstr "Пожаловаться на отзыв"
 
-#: screens/Details/Details.connected.tsx:132
+#: screens/Details/Details.connected.tsx:138
 msgid "Позвонить"
 msgstr "Позвонить"
 
-#: screens/Details/Details.connected.tsx:71
+#: screens/Details/Details.connected.tsx:77
 msgid "Позже"
 msgstr "Позже"
 
@@ -1665,7 +1683,7 @@ msgstr "Поиск..."
 msgid "Пока нет отзывов о вас"
 msgstr "Пока нет отзывов о вас"
 
-#: screens/Details/Details.connected.tsx:142
+#: screens/Details/Details.connected.tsx:148
 msgid "Показать на карте"
 msgstr "Показать на карте"
 
@@ -1707,7 +1725,7 @@ msgstr "Пользовательского соглашения"
 msgid "Помощь"
 msgstr "Помощь"
 
-#: screens/Details/Details.connected.tsx:113
+#: screens/Details/Details.connected.tsx:119
 #: screens/MyWallet/MyWallet.connected.tsx:227
 #: screens/NotificationsSettings/NotificationsSettings.connected.tsx:207
 #: screens/NotificationsSettings/NotificationsSettings.connected.tsx:215
@@ -1753,11 +1771,11 @@ msgstr "После удаления все ваши данные, объявле
 msgid "Потратить {bonusCountLabel}"
 msgstr "Потратить {bonusCountLabel}"
 
-#: screens/Details/Details.connected.tsx:125
+#: screens/Details/Details.connected.tsx:131
 msgid "Похожие объявления"
 msgstr "Похожие объявления"
 
-#: screens/Details/Details.connected.tsx:160
+#: screens/Details/Details.connected.tsx:166
 msgid "Похожих объявлений пока нет — блок заполняется, когда бэкенд отдаёт список в ответе карточки."
 msgstr "Похожих объявлений пока нет — блок заполняется, когда бэкенд отдаёт список в ответе карточки."
 
@@ -1773,9 +1791,17 @@ msgid "Применить"
 msgstr "Применить"
 
 #: components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx:37
-#: screens/Details/Details.connected.tsx:89
+#: screens/Details/Details.connected.tsx:95
 msgid "Причина жалобы"
 msgstr "Причина жалобы"
+
+#: screens/Details/utils/listingReportComplaint.ts:54
+msgid "Причины:"
+msgstr "Причины:"
+
+#: screens/Details/utils/listingReportComplaint.ts:55
+#~ msgid "Причины: {reasonList}"
+#~ msgstr "Причины: {reasonList}"
 
 #: screens/MyWallet/MyWallet.connected.tsx:226
 msgid "Проверьте баланс"
@@ -1794,12 +1820,12 @@ msgstr "Проверьте подключение к интернету и на�
 msgid "Проверьте подключение к интернету и повторите попытку"
 msgstr "Проверьте подключение к интернету и повторите попытку"
 
-#: screens/Details/Details.connected.tsx:57
+#: screens/Details/Details.connected.tsx:63
 #: screens/Reviews/Reviews.connected.tsx:150
 msgid "Проверьте сеть и нажмите «Обновить»."
 msgstr "Проверьте сеть и нажмите «Обновить»."
 
-#: screens/Details/Details.connected.tsx:151
+#: screens/Details/Details.connected.tsx:157
 #: screens/Reviews/Reviews.connected.tsx:54
 msgid "Продавец"
 msgstr "Продавец"
@@ -1862,7 +1888,7 @@ msgstr "Район"
 msgid "Ранее"
 msgstr "Ранее"
 
-#: screens/Details/Details.connected.tsx:134
+#: screens/Details/Details.connected.tsx:140
 msgid "Расположение"
 msgstr "Расположение"
 
@@ -1882,7 +1908,7 @@ msgstr "Редактировать"
 #~ msgid "Результат фильтра"
 #~ msgstr "Результат фильтра"
 
-#: screens/Details/Details.connected.tsx:152
+#: screens/Details/Details.connected.tsx:158
 msgid "Рейтинг отсутствует"
 msgstr "Рейтинг отсутствует"
 
@@ -1926,11 +1952,11 @@ msgstr "Сбросить"
 msgid "Сбросить всё"
 msgstr "Сбросить всё"
 
-#: screens/Details/Details.connected.tsx:147
+#: screens/Details/Details.connected.tsx:153
 msgid "Свернуть"
 msgstr "Свернуть"
 
-#: screens/Details/Details.connected.tsx:150
+#: screens/Details/Details.connected.tsx:156
 msgid "Свернуть характеристики"
 msgstr "Свернуть характеристики"
 
@@ -1969,7 +1995,7 @@ msgstr "Скидка"
 msgid "Скоро будет доступно"
 msgstr "Скоро будет доступно"
 
-#: screens/Details/Details.connected.tsx:155
+#: screens/Details/Details.connected.tsx:161
 msgid "Скорость ответа не указана"
 msgstr "Скорость ответа не указана"
 
@@ -2001,7 +2027,7 @@ msgstr "Служба поддержки"
 msgid "Сообщать о новых объявлениях по email"
 msgstr "Сообщать о новых объявлениях по email"
 
-#: screens/Details/Details.connected.tsx:66
+#: screens/Details/Details.connected.tsx:72
 msgid "Сообщение отправлено"
 msgstr "Сообщение отправлено"
 
@@ -2055,11 +2081,11 @@ msgstr "Сохранить точку"
 msgid "Спам или реклама"
 msgstr "Спам или реклама"
 
-#: screens/Details/Details.connected.tsx:103
+#: screens/Details/Details.connected.tsx:109
 msgid "Спасибо! Мы получили вашу жалобу и проверим объявление в ближайшее время"
 msgstr "Спасибо! Мы получили вашу жалобу и проверим объявление в ближайшее время"
 
-#: screens/Details/Details.connected.tsx:124
+#: screens/Details/Details.connected.tsx:130
 msgid "Спросите у продавца"
 msgstr "Спросите у продавца"
 
@@ -2130,7 +2156,11 @@ msgstr "Телефон недоступен"
 msgid "Товар"
 msgstr "Товар"
 
-#: screens/Details/Details.connected.tsx:137
+#: screens/Details/utils/listingReportComplaint.ts:32
+msgid "Товар недоступен"
+msgstr "Товар недоступен"
+
+#: screens/Details/Details.connected.tsx:143
 msgid "Точка на карте соответствует объявлению. Откройте карту ниже, чтобы посмотреть расположение."
 msgstr "Точка на карте соответствует объявлению. Откройте карту ниже, чтобы посмотреть расположение."
 
@@ -2150,7 +2180,7 @@ msgstr "У вас пока нет избранных"
 msgid "У вас пока нет сохранённых поисков"
 msgstr "У вас пока нет сохранённых поисков"
 
-#: screens/Details/Details.connected.tsx:123
+#: screens/Details/Details.connected.tsx:129
 msgid "Убрать из избранного"
 msgstr "Убрать из избранного"
 
@@ -2282,7 +2312,7 @@ msgstr "Фильтр чатов"
 msgid "Фильтры"
 msgstr "Фильтры"
 
-#: screens/Details/Details.connected.tsx:148
+#: screens/Details/Details.connected.tsx:154
 msgid "Характеристики"
 msgstr "Характеристики"
 
@@ -2310,7 +2340,7 @@ msgstr "Чаты, новые сообщения"
 msgid "Чирчик, 6 соток"
 msgstr "Чирчик, 6 соток"
 
-#: screens/Details/Details.connected.tsx:146
+#: screens/Details/Details.connected.tsx:152
 msgid "Читать полностью"
 msgstr "Читать полностью"
 
@@ -2339,7 +2369,7 @@ msgstr "Электронный адрес"
 msgid "Это заглушка Auth-экрана. Нажми кнопку — попадёшь в App-стек."
 msgstr "Это заглушка Auth-экрана. Нажми кнопку — попадёшь в App-стек."
 
-#: screens/Details/Details.connected.tsx:59
+#: screens/Details/Details.connected.tsx:65
 #: screens/Reviews/Reviews.connected.tsx:179
 #: screens/Reviews/Reviews.connected.tsx:197
 msgid "Это займёт несколько секунд"

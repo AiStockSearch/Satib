@@ -17,7 +17,7 @@
 
 ## Notes
 
-- **Продуктовый пакет:** **RFC** approved; **ADR A**. ✅ **DR-M1–M5** (Details chrome + **`ListingDetailsUiCopy`** + **`formatListingMetaLine`**). **Следующий шаг:** **DR-M6** / **DR-M7**.
+- **Продуктовый пакет:** **RFC** approved; **ADR A**. ✅ **DR-M1–M6** (Details i18n + жалоба: причины по id + Lingui labels). **Следующий шаг:** **DR-M7** (extract/тесты по эпику).
 - **VAN 2026-04-04 (Reviews vs `satib-home-screen-playbook`, сравнение с `Details`):** см. ответ ассистента — блокер исходящей ленты `GET /reviews/by-buyer`; Reviews уже на Triple Split + `data/` + `buildReviewsOverlayMode` + `ScreenOverlayState`; до эталона Home не хватает вынесенного оркестратора/навигационных хендлеров (толстый `Reviews.connected`). `Details` — хороший пример разбиения на `hooks/*`, но есть хардкод строк в модалках/хедере вместо Lingui.
 - **Auth transport (as-is):** в `satib` сейчас **только Bearer**; пункты про cookie-session в Backlog не тянуть до появления реального cookie-клиента.
 - Handoff notification settings: `memory-bank/backend-handoff-notification-channel-settings-2026-04-03.md`.

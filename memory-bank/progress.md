@@ -1,3 +1,11 @@
+## /build — `details-reviews-product-polish-2026-04-06` — DR-M6 (2026-04-06)
+
+- **Жалоба на объявление:** причины только по **`id`** (`LISTING_REPORT_REASON_IDS`); **`label`** через **`buildLocalizedListingReportReasonCatalog(i18n)`** в connected → **`ReviewReportModal`**.
+- **`buildListingComplaintBody`:** локализованные подписи в `text` + префикс **`Причины:`** / EN **`Reasons:`**; мутация читает актуальный каталог/`i18n` через **refs**.
+- **Тесты:** `listingReportComplaint.test.ts`; таргетный Jest с **`Details.screen`** — green.
+- **Локали:** новые msgid в **`en.po`**, `lingui compile`.
+- **Дальше:** DR-M7 (полный extract/зелёные suites по эпику).
+
 ## /build — `details-reviews-product-polish-2026-04-06` — DR-M5 (2026-04-06)
 
 - **`ListingDetailsUiCopy`** + пропы секций без user-facing RU в `ListingDetailsContent/components/*`; **`listingMetaLine`** из **`formatListingMetaLine(meta, i18n)`** в connected.
