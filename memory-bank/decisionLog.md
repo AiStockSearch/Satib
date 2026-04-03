@@ -1,8 +1,22 @@
 # Decision Log
 
-**Updated**: 2026-04-03  
+**Updated**: 2026-04-04  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### Archive (2026-04-04) — home-tech-debt-resilience-2026-04-03
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-04T1500-home-tech-debt-resilience-2026-04-03/` (README + копии reflection/ADR/R&D/RFC/audit/tasks/progress)
+
+### Sync (2026-04-03) — `notifications-global-state-push-ux-2026-04-03` (RFC)
+
+- **RFC:** `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md` — команда `/sync_rfc`: метаданные (**Last synced**, **Status:** `draft`, **Complexity:** Level 3), **Coverage Checklist**, таблица **Architecture Decisions**, блок **R&D / смежные RFC**; микротаски **A1–C4** продублированы в `memory-bank/tasks.md` (Active Tasks); backlog «bridge / step2_scan» помечен как свёрнутый в Phase A.
+
+### Reflect (2026-04-03) — home-tech-debt-resilience-2026-04-03
+
+- **Reflection:** `memory-bank/reflection/reflection-home-tech-debt-resilience-2026-04-03.md`
+- **ADR:** [ADR-20260403-home-chrome-homefeed-deferred-ads](decisions/adr-20260403-home-chrome-homefeed-deferred-ads.md) — `homeChrome`, маршрут `HomeFeed`, отложенные ads на cold start, приоритет overlay `initialLoading` над `empty`.
+- **R&D:** `memory-bank/creative/rnd-home-cold-start-query-ordering-2026-04-03.md`
 
 ### Reflect (2026-04-03) — home-requests-integration-2026-04-03
 

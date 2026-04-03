@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
-**Status**: ✅ `/build` done — `home-require-cycle-hygiene-2026-04-04` (канон `satib/constants/homeHeaderChrome.ts`); последний архив: `home-tech-debt-resilience-2026-04-03`  
-**Updated**: 2026-04-04
+**Status**: 🔄 **Active:** `notifications-global-state-push-ux-2026-04-03` (микротаски A1–C4 в чеклисте ниже), `notifications-settings-api-2026-04-03` (settings API); предыдущий done: `home-require-cycle-hygiene-2026-04-04`  
+**Updated**: 2026-04-03 (`/sync_rfc`)
 
 ### Crystal Phase E — full hex elimination (inventory)
 
@@ -72,6 +72,40 @@
 ---
 
 ## Active Tasks (This Sprint)
+
+- [ ] **Mobile: Notifications — push bridge + глобальное состояние (эпик)** [task_id: `notifications-global-state-push-ux-2026-04-03`; **`/sync_rfc` 2026-04-03**]
+  - **RFC (SoT):** `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md` — § Implementation Plan = источник нумерации A/B/C.
+  - **Перед `/build`:** аппрув RFC (`Status: draft`); продукт § Q1/Q2; бэк § Открытые вопросы — для Phase B/C по мере блокеров.
+  - **Не смешивать:** с `notifications-settings-api` в одном PR без декомпозиции.
+
+  ### Microtasks (синхронизировано из RFC)
+
+  **Phase A — MVP (пуш → invalidate → RQ)**
+  - [ ] **A1.** Прокинуть тот же `EventBus`, что у `AppCoreProvider`, в push-runtime (`AppWrapper.tsx`, `PushNotificationsRuntime.tsx`). [scope: mobile/core]
+  - [ ] **A2.** `normalizeExpoPushToPushReceivedMeta` + colocated `*.test.ts` (table-driven). [scope: mobile/core]
+  - [ ] **A3.** `onNotificationReceived` → нормализация → `eventBus.emit('push:received', …)`. [scope: mobile/core]
+  - [ ] **A4.** Константа sentinel `chatId` для non-chat пушей. [scope: mobile/core]
+  - [ ] **A5.** (Опц.) debounce/collapse для частых invalidate. [scope: mobile/core]
+  - [ ] **A6.** Тесты: `PushRouter`, нормализатор. [scope: tests]
+  - [ ] **A7.** Smoke: сквозная доставка до `notifications:invalidate`. [scope: tests]
+
+  **Phase B — продукт / post-MVP** (после Q1/Q2 и стабильного payload)
+  - [ ] **B1.** Intent-store (только id), ключ storage. [scope: mobile]
+  - [ ] **B2.** Post-login восстановление pending. [scope: mobile]
+  - [ ] **B3.** Home CTA/модалка «перейти к уведомлению». [scope: mobile]
+  - [ ] **B4.** Карусель «next» + domain reconciliation. [scope: mobile]
+
+  **Phase C — контракты и гигиена**
+  - [ ] **C1.** Backend-handoff doc: поля FCM/APNs `data`. [scope: docs/backend]
+  - [ ] **C2.** ADR: мост пуша (prop vs EventBusContext). [scope: docs]
+  - [ ] **C3.** Logout: `removeQueries` notification + очистка intent. [scope: mobile]
+  - [ ] **C4.** Логи моста по § Edge «Наблюдаемость». [scope: mobile]
+
+- [ ] **Mobile: NotificationsSettings — `GET/PATCH /notification/settings`** (email / sms / inApp) [task_id: `notifications-settings-api-2026-04-03`; **VAN 2026-04-03**]
+  - **Сложность:** Level 2 (api + React Query + connected; гранулярные toggles остаются local-only по ADR локальных toggles).
+  - **Контракт:** зафиксировать поля запроса/ответа по OpenAPI notification-service (`swagger.json` из RFC notifications-backend-integration); расширить `satib/api/notification/` (endpoints + types + `notificationApi`), хуки query/mutation, инвалидация при необходимости.
+  - **UI:** отдельный блок «каналы» (или секция) на экране, не смешивать с гранулярными id из `NotificationsSettings.constants` без бэкенд-мэппинга.
+  - **Следующий шаг:** `/plan` (микрошаги) → `/build`; тесты: api/unit + расширение `NotificationsSettings.connected.test.tsx` при появлении сетевого state.
 
 - [x] **Satib Home: убрать require-cycle вокруг Home (Metro) — `ScreenOverlayState` / `HomeGlobalEmptyState`, `AppHeader` ↔ `homeChrome` + блоки** [task_id: `home-require-cycle-hygiene-2026-04-04`; discovered-by: van 2026-04-04]
   - **Context:** `satib-home-screen-playbook` §Triple Split / checklist — типы и организмы не должны тянуть `Home.screen`; глобальные UI (`ScreenOverlayState`, `AppHeader`) сейчас импортируют `HOME_HEADER_CHROME_*` из `satib/screens/Home/constants/homeChrome` → логический/Metro-цикл с фиче-папкой Home.
@@ -645,6 +679,14 @@
 
 ## Backlog (Future Sprints)
 
+- [ ] [medium] [discovered-by: step4_edge] **Notifications epic QA:** после bridge + intent закрыть приёмочные пункты RFC § **Edge Cases & Acceptance Criteria** (EC-01–EC-10, RC-01–RC-04, TC-F1–TC-F4) или явно defer в backlog с причиной. Файл: `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md`.
+
+- [ ] [medium] [discovered-by: step3_data] **Backend-handoff (notifications push):** зафиксировать в контракте обязательные поля **FCM/APNs `data`** для inbox и решение по **`GET /notification/{id}`** (нужен ли для модалки без полной ленты). См. `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md` § Data Contracts & Data Flow, § Открытые вопросы.
+
+- [x] [high] [discovered-by: step2_scan] **Notifications bridge** — **сверено с `/sync_rfc` 2026-04-03:** работа ведётся как **Phase A A1–A3** в Active Tasks (`notifications-global-state-push-ux-2026-04-03`); дублирующая формулировка закрыта. Исходный контекст: § Scope RFC.
+
+- [ ] [high] [discovered-by: step1_business] **Notifications** (`memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03` § Business Requirements): получить от продукта ответы на **два** вопроса — (1) объём MVP: только sync+auth gate или сразу модалка Home + pending intent после логина; (2) карусель «next» по очереди id — в первой версии или позже. Scope: product → блокирует Phase B.
+
 - [ ] [medium] [discovered-by: archive] Добавить минимальный smoke-набор контрактных тестов для `satib/dev/mock-server` (v1 chats endpoints: list/messages pagination/search/edit/delete/chat patch/idempotency) и закрепить в CI-проверке mock-server.
 
 - [x] [high] [discovered-by: reflect] **Home:** устранить require-cycle предупреждения Metro → **закрыто** эпиком `home-tech-debt-resilience-2026-04-03` (reflect 2026-04-03).
@@ -701,7 +743,7 @@
 - [ ] **Shared | docs:** опубликовать в OpenAPI/Swagger **схему ответа** `GET /users/me/balance` и наполнить **`UpdateUserDto`** (сверка с клиентскими типами) (scope: shared, priority: medium) [discovered-by: archive, task: users-service-profile-stack-2026-03-26]
 - [ ] **Architecture:** ограничить импорты `Molecules → Organisms` (eslint `import/no-restricted-paths`, dependency-cruiser или аналог) чтобы shared layout-числа жили в `constants/`, а не тянулись из `Organisms/*/utils` (scope: mobile | tests, priority: low) [discovered-by: reflect, task: home-feed-composition-2026-03-26]
 - [ ] **Tests infra (Home):** вынести единый `renderWithProviders` (Restyle + Query + EventBus) для `Home.connected`/связанных connected-тестов, чтобы убрать дубли моков окружения (scope: tests, priority: low) [discovered-by: archive, task: home-feed-composition-2026-03-26]
-- [ ] **Mobile: NotificationsSettings — подключить `GET/PATCH /notification/settings`** (email/sms/inApp) (scope: mobile, priority: high) [discovered-by: archive]
+- [x] **Mobile: NotificationsSettings — подключить `GET/PATCH /notification/settings`** (email/sms/inApp) → **в работе** `notifications-settings-api-2026-04-03` (VAN 2026-04-03) [discovered-by: archive]
 - **Moved to Previous Tasks:** `notifications-settings-local-toggle-storage-2026-03-26` → `memory-bank/archive/2026-03-26T2355-notifications-settings-local-toggle-storage/`
 - [ ] **Mobile: Notifications — deep-link навигация по `ui.actionUrl`** (router-mapping + guard/fallback) (scope: mobile, priority: medium) [discovered-by: archive]
 - [ ] **UI Kit (CTA buttons):** добавить отдельную “catalog page” в Cosmos (группировка по `variant/size/state`) как дизайн-regression стенд (scope: tests | docs, priority: low) [discovered-by: archive]
