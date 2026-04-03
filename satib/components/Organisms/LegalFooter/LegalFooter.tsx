@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { Trans } from '@lingui/react/macro';
-import { Alert, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@shopify/restyle';
@@ -54,10 +54,10 @@ export function LegalFooter() {
     navigation.navigate(APP_ROUTER.Policy as never);
   };
   const onPressUserAgreement = () => {
-    Alert.alert('Пользовательского соглашения');
+    // TODO: отдельный экран или WebView пользовательского соглашения
   };
   const onPressPublicOffer = () => {
-    Alert.alert('Условия публичной оферты');
+    // TODO: отдельный экран или WebView публичной оферты
   };
 
   return (

@@ -1,6 +1,5 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useEffect, useMemo, useState } from 'react';
-import { Alert } from 'react-native';
 import { useLingui } from '@lingui/react';
 import { t } from '@lingui/macro';
 import { useSearch } from '@/core/react/contexts/SearchContext';
@@ -34,6 +33,7 @@ export function CategoryFiltersScreen({ navigation, route }: Props) {
   const diagonalOptions = DIAGONAL_OPTIONS;
 
   const focusSavedSearchKey = route.params?.focusSavedSearchKey;
+  const initialCategoryLabel = route.params?.initialCategoryLabel;
 
   const queriesForInitial = useMemo(() => {
     const merged = remoteLatestQuery ? [...searchQueries, remoteLatestQuery] : searchQueries;
@@ -56,7 +56,7 @@ export function CategoryFiltersScreen({ navigation, route }: Props) {
   const initialValues = useMemo(
     () =>
       getInitialValuesFromSearchQueries(queriesForInitial, {
-        category: vm.selectedCategory,
+        category: initialCategoryLabel ?? vm.selectedCategory,
         location: vm.selectedLocation,
         minPrice: '',
         maxPrice: '',
@@ -72,7 +72,7 @@ export function CategoryFiltersScreen({ navigation, route }: Props) {
         mapLng: '',
         mapAddress: '',
       }),
-    [diagonalOptions, queriesForInitial, vm.selectedCategory, vm.selectedLocation]
+    [diagonalOptions, initialCategoryLabel, queriesForInitial, vm.selectedCategory, vm.selectedLocation]
   );
 
   useEffect(() => {
@@ -115,9 +115,9 @@ export function CategoryFiltersScreen({ navigation, route }: Props) {
         const normalized = normalizeFilterPayload(payload, i18n._(t`Фильтры`));
         actions.addSearchQuery(normalized);
         void categoryFiltersApi.saveLatest(normalized);
-        if (__DEV__) {
-          Alert.alert(i18n._(t`Результат фильтра`), JSON.stringify(normalized, null, 2));
-        }
+        // if (__DEV__) {
+        //   Alert.alert(i18n._(t`Результат фильтра`), JSON.stringify(normalized, null, 2));
+        // }
         navigation.goBack();
       }}
     />

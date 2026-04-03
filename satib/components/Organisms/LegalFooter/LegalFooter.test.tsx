@@ -1,5 +1,4 @@
 import React from 'react';
-import { Alert } from 'react-native';
 import { fireEvent, render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
@@ -20,8 +19,6 @@ jest.mock('react-native-safe-area-context', () => {
   };
 });
 
-jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
-
 jest.mock('@/components/ExternalLink', () => {
   const React = require('react');
   const { View } = require('react-native');
@@ -41,7 +38,20 @@ describe('LegalFooter', () => {
     expect(getByText('© Satib, 2026. Все права защищены.')).toBeTruthy();
   });
 
-  it('opens alerts for legal link taps', () => {
+  it('navigates to Policy for privacy link', () => {
+    const { getByText } = render(
+      <LinguiProvider>
+        <LegalFooter />
+      </LinguiProvider>
+    );
+
+    fireEvent.press(getByText('Политики конфиденциальности.'));
+    expect(mockNavigate).toHaveBeenCalledWith('Policy');
+    expect(mockNavigate).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not navigate for user agreement and public offer stubs', () => {
+    mockNavigate.mockClear();
     const { getByText } = render(
       <LinguiProvider>
         <LegalFooter />
@@ -49,10 +59,7 @@ describe('LegalFooter', () => {
     );
 
     fireEvent.press(getByText('Пользовательского соглашения'));
-    fireEvent.press(getByText('Политики конфиденциальности.'));
     fireEvent.press(getByText('условия публичной оферты.'));
-
-    expect(mockNavigate).toHaveBeenCalledWith('Policy');
-    expect(Alert.alert).toHaveBeenCalledTimes(2);
+    expect(mockNavigate).not.toHaveBeenCalled();
   });
 });
