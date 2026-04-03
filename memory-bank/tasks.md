@@ -62,6 +62,29 @@
 
 ---
 
+## Active task (VAN 2026-04-03)
+
+- [ ] **Satib Home: техдолг — require-cycles, имена маршрутов, resilient UX, perf** — `home-tech-debt-resilience-2026-04-03`
+  - **Phase:** `VAN → /plan` → `/build`
+  - **Complexity:** `Level 3` (несколько подсистем: граф импортов, навигация, UX-состояния, опционально perf)
+  - **Scope:** `satib/screens/Home/**`, `satib/components/Organisms/ScreenOverlayState`, `satib/components/Organisms/HomeGlobalEmptyState`, `satib/wrapper/AppHeader/**`, `satib/screens/Home/components/HomeBlocksRenderers`, `satib/navigation/*`
+  - **RFC (UX / loading):** `memory-bank/rfc/rfc-home-resilient-loading-block-states-2026-03-27.md`
+  - **Связь:** пункты Backlog [discovered-by: reflect] по Home сведены в этот эпик (кроме Maestro E2E — отдельно).
+
+  ### Workstreams (приоритет)
+
+  1. **[high]** Убрать **require-cycle** Metro: `Home.screen` ↔ `ScreenOverlayState` / `HomeGlobalEmptyState`; `AppHeader` ↔ `HomeBlocksRenderers` (вынести типы/пустые состояния, разорвать обратные импорты экрана).
+  2. **[medium]** **Навигация:** уникальные `name` для вложенных экранов (убрать `App > Home > Home` в логах RN).
+  3. **[medium]** **UX:** сверка с RFC resilient — единый initial batch, независимые loading/error по блокам, глобальный лоадер не снимать преждевременно.
+  4. **[low]** **Perf:** при fan-out на cold start — приоритет запросов или lazy-монтаж нижних блоков.
+
+  ### Следующий шаг (не код в VAN)
+
+  - **`/plan`** — порядок PR/микротасков (рекомендация: сначала cycles → navigation → resilient → perf).
+  - При необходимости дополнить RFC resilient секцией «import boundaries» (или отдельный короткий RFC-patch в том же файле).
+
+---
+
 ## Active Tasks (This Sprint)
 
 - [x] **Mobile: Home — backend feed integration (ads + categories)** [task_id: `home-backend-feed-integration-2026-03-27`; discovered-by: plan-creative 2026-03-27]
@@ -599,13 +622,13 @@
 
 - [ ] [medium] [discovered-by: archive] Добавить минимальный smoke-набор контрактных тестов для `satib/dev/mock-server` (v1 chats endpoints: list/messages pagination/search/edit/delete/chat patch/idempotency) и закрепить в CI-проверке mock-server.
 
-- [ ] [high] [discovered-by: reflect] **Home:** устранить require-cycle предупреждения Metro (цепочки `Home.screen` ↔ `ScreenOverlayState` / `HomeGlobalEmptyState`, `AppHeader` ↔ `HomeBlocksRenderers`). Scope: `mobile` — `satib/screens/Home`, `satib/components/Organisms/ScreenOverlayState`, `wrapper/AppHeader`.
+- [x] [high] [discovered-by: reflect] **Home:** устранить require-cycle предупреждения Metro → **в работе** эпик `home-tech-debt-resilience-2026-04-03` (VAN 2026-04-03).
 
-- [ ] [medium] [discovered-by: reflect] **Home / navigation:** уникальные имена экранов во вложенном стеке (сейчас `App > Home > Home` дублирует имя). Scope: `mobile` — `satib/navigation`.
+- [x] [medium] [discovered-by: reflect] **Home / navigation:** уникальные имена экранов → **в работе** эпик `home-tech-debt-resilience-2026-04-03`.
 
-- [ ] [medium] [discovered-by: reflect] **Home UX:** сверка с RFC `rfc-home-resilient-loading-block-states-2026-03-27.md` — initial batch vs splash, независимые per-block loading/error, отсутствие «раннего» снятия глобального лоадера. Scope: `mobile` — `satib/screens/Home`.
+- [x] [medium] [discovered-by: reflect] **Home UX:** сверка с RFC resilient → **в работе** эпик `home-tech-debt-resilience-2026-04-03`.
 
-- [ ] [low] [discovered-by: reflect] **Home perf:** приоритизация или lazy-загрузка нижних блоков при fan-out запросов на cold start. Scope: `mobile`.
+- [x] [low] [discovered-by: reflect] **Home perf:** fan-out / lazy → **в работе** эпик `home-tech-debt-resilience-2026-04-03`.
 
 - [ ] [low] [discovered-by: reflect] **Home E2E:** Maestro-сценарии для ленты / load-more / плохая сеть (после стабилизации UI). Scope: `tests`.
 

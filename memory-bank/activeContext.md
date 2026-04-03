@@ -1,20 +1,21 @@
 # Active Context
 
-**Active task_id:** _(нет)_  
+**Active task_id:** `home-tech-debt-resilience-2026-04-03`  
+**Status:** VAN complete → ожидается `/plan`  
 **Last Updated:** 2026-04-03
 
-## Завершено недавно
+## Текущий фокус
 
-- **`home-requests-integration-2026-04-03`:** интеграция Home с backend, drill-down, тесты, рефлексия и ADR/R&D — см. `memory-bank/reflection/reflection-home-requests-integration-2026-04-03.md`.
+Эпик **Home техдолг**: убрать require-cycles вокруг Home, развести имена маршрутов в стеке, привести UX загрузки к `rfc-home-resilient-loading-block-states-2026-03-27.md`, опционально — приоритет/lazy для fan-out на cold start.
 
-## Следующий фокус (рекомендация)
+## Следующий шаг
 
-1. **Техдолг Home:** убрать require-cycles и дубли имён маршрутов `Home` (см. `memory-bank/tasks.md` → Backlog).
-2. **Продуктовый UX:** пройти чеклист `rfc-home-resilient-loading-block-states-2026-03-27.md` и при необходимости завести отдельную задачу `/build`.
-3. Опционально: **`/archive`** для задачи Home — после решения, архивировать снапшот в `memory-bank/archive/`.
+1. **`/plan`** — микротаски и порядок изменений (рекомендуемый порядок: граф импортов → `AppNavigator` / `types` → resilient loading → perf).
+2. Затем **`/build`** по чеклисту.
+3. RFC для resilient уже есть; при существенных открытиях по import-graph — патч секции в том же RFC или ADR-набросок.
 
 ## Ссылки
 
-- RFC Home: `memory-bank/rfc/rfc-home-requests-integration-2026-04-03.md`
+- Задача: `memory-bank/tasks.md` → секция **Active task (VAN 2026-04-03)**
 - RFC resilient: `memory-bank/rfc/rfc-home-resilient-loading-block-states-2026-03-27.md`
-- ADR: `memory-bank/decisions/adr-20260403-home-backend-viewmodel-layering.md`
+- Предыдущий эпик Home: `memory-bank/reflection/reflection-home-requests-integration-2026-04-03.md`
