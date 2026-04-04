@@ -232,7 +232,7 @@ export const ChatsScreen = memo(function ChatsScreen() {
         selectedIds={[]}
         onClose={hideSearch}
         onSubmitSelection={onSubmitSearchSelection}
-        loading={Boolean(chatsQuery.isFetching)}
+        loading={Boolean(chatsQuery.isFetching && !chatsQuery.isError)}
         errorText={chatsQuery.isError ? i18n._(t`Не удалось загрузить чаты`) : null}
         hasMore={false}
       />

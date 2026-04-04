@@ -196,7 +196,7 @@
 
   - [x] **CH-M12.** `mobile` — `tailMessageId` + `scrollToEnd` при смене хвоста (подгрузка старых не меняет хвост). **depends:** — · **DoD:** реализация + progress. ✅ **`/build` 2026-04-06**
   - [x] **CH-M13.** `mobile` — Кнопки вложений `disabled` + `modalIconDisabled`, `attachmentActionsEnabled: false` из connected до API. **depends:** — · **DoD:** RNTL `ChatDialog.screen`. ✅ **`/build` 2026-04-06**
-  - [ ] **CH-M14.** `tests` — Прогон матрицы § Edge Cases RFC — минимум тестов из step4. **depends:** по смыслу после ключевых mobile-задач эпика · **DoD:** `pnpm test` green по затронутым suites.
+  - [x] **CH-M14.** `tests` — Прогон матрицы § Edge Cases RFC — минимум тестов из step4. **depends:** по смыслу после ключевых mobile-задач эпика · **DoD:** `pnpm test` green по затронутым suites. ✅ **`/build` 2026-04-04** — `Chats.connected.test.tsx`: ошибка `getChats` → модалка поиска «Не удалось загрузить чаты»; мок `ModalWrapper`; `focusManager.setFocused(true)` + `waitFor` timeout (RQ retry + focus в Jest); `Chats.connected` — `loading={isFetching && !isError}` для модалки поиска.
   - [ ] **CH-M15.** — **Отложено (вне v1 эпика):** MMKV-кэш чатов — отдельный RFC/ADR. **depends:** — · **DoD:** — *(не блокирует закрытие CH-M1–M14)*
 
 - [x] **Пакет: Details (Lingui) + оркестрация Reviews + похожие** [task_id: `details-reviews-product-polish-2026-04-06`; **`/sync_rfc` 2026-04-06**] — **закрыт по запланированному scope** (без опционального **DR-M11**). Иммутабельный снимок: **`/reflect` → `/archive`**.

@@ -1,7 +1,7 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
 import { render, waitFor } from '@testing-library/react-native';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { focusManager, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import type { ChatListItemDto } from '@/api/chats';
@@ -21,6 +21,15 @@ jest.mock('./Chats.screen', () => ({
     return null;
   },
 }));
+
+jest.mock('@/wrapper/Modal', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+  return {
+    ModalWrapper: ({ visible, children }: { visible: boolean; children: React.ReactNode }) =>
+      visible ? React.createElement(View, { testID: 'modal-wrapper-mock' }, children) : null,
+  };
+});
 
 const mockCanGoBack = jest.fn();
 const mockGoBack = jest.fn();
@@ -55,6 +64,7 @@ jest.mock('@/api/chats', () => {
 
 describe('Chats.connected', () => {
   beforeEach(() => {
+    focusManager.setFocused(true);
     jest.clearAllMocks();
     capturedProps = undefined;
     jest.spyOn(usersApi, 'getUserById').mockImplementation(async (id: string) => ({
@@ -149,6 +159,40 @@ describe('Chats.connected', () => {
     await waitFor(() => expect(capturedProps).toBeTruthy());
     capturedProps.onPressBack();
     expect(mockGoBack).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows load error in search modal when getChats fails (RFC test matrix)', async () => {
+    mockGetChats.mockRejectedValue(new Error('network'));
+    mockCanGoBack.mockReturnValue(true);
+
+    const qc = new QueryClient({
+      defaultOptions: {
+        queries: {
+          retry: false,
+          refetchOnMount: false,
+          refetchOnWindowFocus: false,
+          refetchOnReconnect: false,
+        },
+        mutations: { retry: false },
+      },
+    });
+    const { getByText } = render(
+      <QueryClientProvider client={qc}>
+        <LinguiProvider>
+          <ChatsScreen />
+        </LinguiProvider>
+      </QueryClientProvider>
+    );
+
+    await waitFor(() => expect(capturedProps?.onPressSearch).toBeTruthy());
+    capturedProps.onPressSearch();
+
+    await waitFor(
+      () => {
+        expect(getByText('Не удалось загрузить чаты')).toBeTruthy();
+      },
+      { timeout: 5000 }
+    );
   });
 
   it('navigates to Notifications via parent stack when bell pressed', async () => {
