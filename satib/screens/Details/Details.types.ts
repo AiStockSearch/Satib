@@ -1,6 +1,7 @@
 import type {
   AskSellerSubmitOptions,
   ListingCharacteristicModel,
+  ListingDetailsAskExistingChatPreview,
   ListingDetailsUiCopy,
   ListingImageModel,
   ListingMetaModel,
@@ -17,6 +18,8 @@ export type DetailsListingChromeCopy = {
   addFavoriteAccessibilityLabel: string;
   removeFavoriteAccessibilityLabel: string;
   questionTitle: string;
+  existingChatSectionTitle: string;
+  openExistingChatLabel: string;
   similarTitle: string;
 };
 
@@ -65,8 +68,10 @@ export type DetailsViewProps = {
   onCloseDescriptionImagePreview: () => void;
   onPressDescriptionImage: (uri: string) => void;
   onPressAllCharacteristics: () => void;
-  onPressReport: () => void;
+  onPressLeaveReview: () => void;
   onPressSimilarItem: (id: string) => void;
   onSubmitQuestion: (message: string, options?: AskSellerSubmitOptions) => void | Promise<void>;
   onActiveImageChange: (index: number) => void;
+  existingChatPreview: ListingDetailsAskExistingChatPreview | null;
+  onPressOpenExistingChat: () => void;
 };

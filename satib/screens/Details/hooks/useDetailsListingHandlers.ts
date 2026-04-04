@@ -9,6 +9,7 @@ import { APP_ROUTER } from '@/constants/ROUTER';
 import type { AppStackParamList } from '@/navigation/types';
 import { navigateToNestedChatDialog } from '@/navigation/navigateToNestedChatDialog';
 import { chatsApi } from '@/api/chats';
+import { getHttpErrorDto, joinHttpErrorMessage } from '@/api/http/httpError';
 
 import type { DetailsViewModel } from '../Details.types';
 
@@ -20,8 +21,9 @@ type Params = {
   vm: DetailsViewModel;
   sellerPhone: string | undefined;
   shareListing: ShareListing;
-  onPressReport: () => void;
   toggleAllCharacteristics: () => void;
+  /** Уже есть чат по объявлению — «Написать» открывает диалог без createChat. */
+  existingChatId?: string | null;
 };
 
 export function useDetailsListingHandlers({
@@ -30,8 +32,8 @@ export function useDetailsListingHandlers({
   vm,
   sellerPhone,
   shareListing,
-  onPressReport,
   toggleAllCharacteristics,
+  existingChatId = null,
 }: Params) {
   const { i18n } = useLingui();
 
@@ -63,6 +65,11 @@ export function useDetailsListingHandlers({
   }, [i18n, sellerPhone]);
 
   const onPressChat = useCallback(() => {
+    const existing = (existingChatId ?? '').trim();
+    if (existing) {
+      navigateToNestedChatDialog(navigation, { chatId: existing, title: vm.seller.name });
+      return;
+    }
     void chatsApi
       .createChat(itemId)
       .then((resp) => {
@@ -79,14 +86,12 @@ export function useDetailsListingHandlers({
       .catch((err: unknown) => {
         let message = i18n._(t`Не удалось открыть чат. Попробуйте ещё раз.`);
         if (axios.isAxiosError(err)) {
-          const data = err.response?.data as { message?: string } | undefined;
-          if (data && typeof data.message === 'string' && data.message.trim().length > 0) {
-            message = data.message.trim();
-          }
+          const fromDto = joinHttpErrorMessage(getHttpErrorDto(err)?.message);
+          if (fromDto) message = fromDto;
         }
         Alert.alert(i18n._(t`Ошибка`), message);
       });
-  }, [i18n, itemId, navigation, vm.seller.name]);
+  }, [existingChatId, i18n, itemId, navigation, vm.seller.name]);
 
   const onPressOpenMap = useCallback(() => {
     const hasCoords =
@@ -136,6 +141,20 @@ export function useDetailsListingHandlers({
     } as never);
   }, [itemId, navigation, vm.seller.id, vm.seller.name, vm.title]);
 
+  const onPressLeaveReview = useCallback(() => {
+    navigation.navigate(APP_ROUTER.Profile, {
+      screen: APP_ROUTER.Reviews,
+      params: {
+        mode: 'seller',
+        sellerId: vm.seller.id,
+        sellerName: vm.seller.name,
+        adId: itemId,
+        adTitle: vm.title,
+        openCreateReview: true,
+      },
+    } as never);
+  }, [itemId, navigation, vm.seller.id, vm.seller.name, vm.title]);
+
   const onPressSimilarItem = useCallback(
     (id: string) => {
       navigation.push(APP_ROUTER.Details, { itemId: id });
@@ -152,7 +171,7 @@ export function useDetailsListingHandlers({
     onPressSeller,
     onPressSellerReviews,
     onPressAllCharacteristics: toggleAllCharacteristics,
-    onPressReport,
+    onPressLeaveReview,
     onPressSimilarItem,
   };
 }

@@ -43,6 +43,8 @@ const listingChrome = {
   addFavoriteAccessibilityLabel: 'Add to favorites',
   removeFavoriteAccessibilityLabel: 'Remove from favorites',
   questionTitle: 'Ask seller',
+  existingChatSectionTitle: 'Chat with seller',
+  openExistingChatLabel: 'Open chat',
   similarTitle: 'Similar listings',
 };
 
@@ -71,7 +73,15 @@ const listingDetailsUiCopy = {
   sellerReplyMissing: 'Reply speed unknown',
   heroNoMedia: 'No media',
   askInputPlaceholder: 'Hi!',
-  askReportLabel: 'Report',
+  askExistingChatEmptyPreview: 'No messages yet',
+  askChatYouShortLabel: 'You',
+  askChatSellerShortLabel: 'Seller',
+  askChatBuyerShortLabel: 'Buyer',
+  askChatOutgoingReadStatus: 'Read',
+  askChatOutgoingSentStatus: 'Sent',
+  askChatIncomingUnreadStatus: 'Unread',
+  askChatIncomingReadStatus: 'Read',
+  askLeaveReviewLabel: 'Leave review',
   similarEmptyMessage: 'No similar listings.',
 };
 
@@ -152,10 +162,12 @@ describe('DetailsView', () => {
         onCloseDescriptionImagePreview={() => undefined}
         onPressDescriptionImage={() => undefined}
         onPressAllCharacteristics={() => undefined}
-        onPressReport={() => undefined}
+        onPressLeaveReview={() => undefined}
         onPressSimilarItem={() => undefined}
         onSubmitQuestion={() => undefined}
         onActiveImageChange={() => undefined}
+        existingChatPreview={null}
+        onPressOpenExistingChat={() => undefined}
       />
     );
     expect(getByTestId('details-share-button')).toBeTruthy();

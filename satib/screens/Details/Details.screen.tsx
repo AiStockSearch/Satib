@@ -39,10 +39,12 @@ export const DetailsView = memo(function DetailsView({
   onCloseDescriptionImagePreview,
   onPressDescriptionImage,
   onPressAllCharacteristics,
-  onPressReport,
+  onPressLeaveReview,
   onPressSimilarItem,
   onSubmitQuestion,
   onActiveImageChange,
+  existingChatPreview,
+  onPressOpenExistingChat,
 }: DetailsViewProps) {
   const theme = useTheme<AppRestyleTheme>();
   const screenStyles = useMemo(
@@ -105,10 +107,14 @@ export const DetailsView = memo(function DetailsView({
         onPressSeller={onPressSeller}
         onPressSellerReviews={onPressSellerReviews}
         questionTitle={listingChrome.questionTitle}
+        existingChatSectionTitle={listingChrome.existingChatSectionTitle}
+        openExistingChatLabel={listingChrome.openExistingChatLabel}
+        existingChatPreview={existingChatPreview}
+        onPressOpenExistingChat={onPressOpenExistingChat}
         quickQuestions={vm.quickQuestions}
         onSubmitQuestion={onSubmitQuestion}
         listingMetaLine={listingMetaLine}
-        onPressReport={onPressReport}
+        onPressLeaveReview={onPressLeaveReview}
         similarTitle={listingChrome.similarTitle}
         similarItems={vm.similarItems}
         onPressSimilarItem={onPressSimilarItem}

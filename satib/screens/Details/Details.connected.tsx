@@ -3,20 +3,19 @@ import React, { memo, useCallback, useMemo } from 'react';
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
-import { ActionModal, ReviewReportModal, StatusModal } from '@/components/Modal';
 import type { ScreenOverlayCopy } from '@/components/Organisms/ScreenOverlayState';
 import { useListingShare } from '@/hooks/useListingShare';
 import type { AppStackParamList } from '@/navigation/types';
+import { navigateToNestedChatDialog } from '@/navigation/navigateToNestedChatDialog';
 
 import { DetailsView } from './Details.screen';
 import { buildDetailsOverlayMode } from './hooks/buildDetailsOverlayMode';
 import { formatListingMetaLine } from './utils/formatListingMetaLine';
-import { buildLocalizedListingReportReasonCatalog } from './utils/listingReportComplaint';
 import {
   useDetailsAskSellerFlow,
+  useDetailsExistingChatForAd,
   useDetailsListingHandlers,
   useDetailsListingUiState,
-  useDetailsReportComplaintFlow,
   useDetailsScreenData,
 } from './hooks';
 
@@ -32,18 +31,13 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
 
   const ui = useDetailsListingUiState();
 
-  const listingReportReasonCatalog = useMemo(
-    () => buildLocalizedListingReportReasonCatalog(i18n),
-    [i18n]
-  );
-
-  const report = useDetailsReportComplaintFlow(itemId, listingReportReasonCatalog);
-
   const askSeller = useDetailsAskSellerFlow({
     itemId,
     sellerName: vm.seller.name,
     navigation,
   });
+
+  const existingChat = useDetailsExistingChatForAd(itemId);
 
   const handlers = useDetailsListingHandlers({
     navigation,
@@ -51,8 +45,8 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
     vm,
     sellerPhone: detailsQuery.data?.seller.phone ?? undefined,
     shareListing,
-    onPressReport: report.onPressReport,
     toggleAllCharacteristics: ui.toggleAllCharacteristics,
+    existingChatId: existingChat.existingChatId,
   });
 
   const detailsOverlayMode = useMemo(() => buildDetailsOverlayMode(detailsQuery), [detailsQuery]);
@@ -67,67 +61,14 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
     [i18n]
   );
 
-  const askSuccessModalCopy = useMemo(
-    () => ({
-      title: i18n._(t`Сообщение отправлено`),
-      description: i18n._(
-        t`Ваше сообщение отправлено продавцу. Хотите перейти в чат и посмотреть ответ?`
-      ),
-      primaryLabel: i18n._(t`Перейти в чат`),
-      secondaryLabel: i18n._(t`Позже`),
-    }),
-    [i18n]
-  );
-
-  const reportIntroModalCopy = useMemo(
-    () => ({
-      title: i18n._(t`Пожаловаться на объявление?`),
-      description: i18n._(t`Мы проверим жалобу и примем меры при нарушении правил сервиса.`),
-      primaryLabel: i18n._(t`Отправить жалобу`),
-      secondaryLabel: i18n._(t`Отмена`),
-    }),
-    [i18n]
-  );
-
-  const reportFormModalCopy = useMemo(
-    () => ({
-      title: i18n._(t`Пожаловаться на объявление`),
-      reasonsTitle: i18n._(t`Причина жалобы`),
-      reasonsEmptyHint: i18n._(t`Выберите хотя бы одну причину`),
-      commentLabel: i18n._(t`Комментарий`),
-      commentPlaceholder: i18n._(t`Опишите причину жалобы`),
-      submitLabel: i18n._(t`Отправить жалобу`),
-      cancelLabel: i18n._(t`Отмена`),
-    }),
-    [i18n]
-  );
-
-  const reportSuccessModalCopy = useMemo(
-    () => ({
-      title: i18n._(t`Жалоба отправлена`),
-      description: i18n._(
-        t`Спасибо! Мы получили вашу жалобу и проверим объявление в ближайшее время`
-      ),
-      buttonLabel: i18n._(t`Готово`),
-    }),
-    [i18n]
-  );
-
-  const reportErrorModalCopy = useMemo(
-    () => ({
-      title: i18n._(t`Не удалось отправить жалобу`),
-      primaryLabel: i18n._(t`Понятно`),
-      secondaryLabel: i18n._(t`Закрыть`),
-    }),
-    [i18n]
-  );
-
   const listingChrome = useMemo(
     () => ({
       shareAccessibilityLabel: i18n._(t`Поделиться`),
       addFavoriteAccessibilityLabel: i18n._(t`Добавить в избранное`),
       removeFavoriteAccessibilityLabel: i18n._(t`Убрать из избранного`),
       questionTitle: i18n._(t`Спросите у продавца`),
+      existingChatSectionTitle: i18n._(t`Переписка с продавцом`),
+      openExistingChatLabel: i18n._(t`Открыть чат`),
       similarTitle: i18n._(t`Похожие объявления`),
     }),
     [i18n]
@@ -163,7 +104,15 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
       sellerReplyMissing: i18n._(t`Скорость ответа не указана`),
       heroNoMedia: i18n._(t`Медиафайлы отсутствуют`),
       askInputPlaceholder: i18n._(t`Здравствуйте!`),
-      askReportLabel: i18n._(t`Пожаловаться`),
+      askExistingChatEmptyPreview: i18n._(t`Сообщений пока нет`),
+      askChatYouShortLabel: i18n._(t`Вы`),
+      askChatSellerShortLabel: i18n._(t`Продавец`),
+      askChatBuyerShortLabel: i18n._(t`Покупатель`),
+      askChatOutgoingReadStatus: i18n._(t`Прочитано`),
+      askChatOutgoingSentStatus: i18n._(t`Доставлено`),
+      askChatIncomingUnreadStatus: i18n._(t`Не прочитано`),
+      askChatIncomingReadStatus: i18n._(t`Прочитано`),
+      askLeaveReviewLabel: i18n._(t`Оставить отзыв`),
       similarEmptyMessage: i18n._(
         t`Похожих объявлений пока нет — блок заполняется, когда бэкенд отдаёт список в ответе карточки.`
       ),
@@ -187,6 +136,27 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
   }, [vm.latitude, vm.longitude]);
 
   const locationAddressLine = (vmForView.locationTitle ?? '').trim();
+
+  const existingChatPreview = useMemo(() => {
+    if (!existingChat.existingChatId) return null;
+    return {
+      chatId: existingChat.existingChatId,
+      viewerIsSeller: existingChat.viewerIsSeller,
+      lines: existingChat.previewLines,
+      isLoading: existingChat.isPreviewBodyLoading,
+    };
+  }, [
+    existingChat.existingChatId,
+    existingChat.isPreviewBodyLoading,
+    existingChat.previewLines,
+    existingChat.viewerIsSeller,
+  ]);
+
+  const onPressOpenExistingChat = useCallback(() => {
+    const id = existingChat.existingChatId;
+    if (!id) return;
+    navigateToNestedChatDialog(navigation, { chatId: id, title: vm.seller.name });
+  }, [existingChat.existingChatId, navigation, vm.seller.name]);
 
   return (
     <>
@@ -217,89 +187,12 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
         onCloseDescriptionImagePreview={ui.onCloseDescriptionImagePreview}
         onPressDescriptionImage={ui.onPressDescriptionImage}
         onPressAllCharacteristics={handlers.onPressAllCharacteristics}
-        onPressReport={handlers.onPressReport}
+        onPressLeaveReview={handlers.onPressLeaveReview}
         onPressSimilarItem={handlers.onPressSimilarItem}
         onSubmitQuestion={askSeller.onSubmitQuestion}
         onActiveImageChange={ui.setActiveImageIndex}
-      />
-      <ActionModal
-        visible={askSeller.askSuccessModalVisible}
-        title={askSuccessModalCopy.title}
-        description={askSuccessModalCopy.description}
-        primaryLabel={askSuccessModalCopy.primaryLabel}
-        secondaryLabel={askSuccessModalCopy.secondaryLabel}
-        onPrimaryPress={() => {
-          askSeller.setAskSuccessModalVisible(false);
-          askSeller.onOpenQuestionThread();
-        }}
-        onSecondaryPress={() => {
-          askSeller.setAskSuccessModalVisible(false);
-          askSeller.setAskFlowChatId(null);
-        }}
-        testIDPrefix='listing-ask-seller-success'
-      />
-      <ActionModal
-        visible={report.reportModalVisible}
-        title={reportIntroModalCopy.title}
-        description={reportIntroModalCopy.description}
-        primaryLabel={reportIntroModalCopy.primaryLabel}
-        secondaryLabel={reportIntroModalCopy.secondaryLabel}
-        onPrimaryPress={() => {
-          report.setReportModalVisible(false);
-          report.queueNextModal(() => report.setReportFormVisible(true));
-        }}
-        onSecondaryPress={() => report.setReportModalVisible(false)}
-        testIDPrefix='listing-report'
-      />
-      <ReviewReportModal
-        visible={report.reportFormVisible}
-        title={reportFormModalCopy.title}
-        reasonsTitle={reportFormModalCopy.reasonsTitle}
-        reasonsEmptyHint={reportFormModalCopy.reasonsEmptyHint}
-        commentLabel={reportFormModalCopy.commentLabel}
-        commentPlaceholder={reportFormModalCopy.commentPlaceholder}
-        submitLabel={reportFormModalCopy.submitLabel}
-        cancelLabel={reportFormModalCopy.cancelLabel}
-        reasons={report.listingReportReasons}
-        submitLoading={report.reportComplaintMutation.isPending}
-        selectedReasonIds={report.reportReasonIds}
-        comment={report.reportComment}
-        onClose={() => report.setReportFormVisible(false)}
-        onToggleReason={(reasonId) => {
-          report.setReportReasonIds((prev) => (
-            prev.includes(reasonId) ? prev.filter((id) => id !== reasonId) : [...prev, reasonId]
-          ));
-        }}
-        onChangeComment={report.setReportComment}
-        onSubmit={(payload) => {
-          report.reportComplaintMutation.mutate(payload);
-        }}
-        onCancel={() => report.setReportFormVisible(false)}
-      />
-      <StatusModal
-        visible={report.reportSuccessVisible}
-        title={reportSuccessModalCopy.title}
-        description={reportSuccessModalCopy.description}
-        buttonLabel={reportSuccessModalCopy.buttonLabel}
-        iconType='success'
-        onClose={() => report.setReportSuccessVisible(false)}
-        testIDPrefix='listing-report-success'
-      />
-      <ActionModal
-        visible={report.reportErrorVisible}
-        title={reportErrorModalCopy.title}
-        description={report.reportErrorMessage}
-        primaryLabel={reportErrorModalCopy.primaryLabel}
-        secondaryLabel={reportErrorModalCopy.secondaryLabel}
-        onPrimaryPress={() => {
-          report.setReportErrorVisible(false);
-          report.setReportErrorMessage('');
-        }}
-        onSecondaryPress={() => {
-          report.setReportErrorVisible(false);
-          report.setReportErrorMessage('');
-        }}
-        testIDPrefix='listing-report-error'
+        existingChatPreview={existingChatPreview}
+        onPressOpenExistingChat={onPressOpenExistingChat}
       />
     </>
   );
