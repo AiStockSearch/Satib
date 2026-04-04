@@ -1,3 +1,10 @@
+## /sync_rfc — `satib-chats-ux-sync-epic-2026-04-04` (2026-04-04)
+
+- **RFC:** `memory-bank/rfc/rfc-satib-chats-ux-sync-epic-2026-04-04.md` — шапка (Date created, Last synced, Complexity), **Document links** (playbook), **Status: approved for implementation**, § R&D / Open Questions / **Coverage Checklist**; § Architecture decisions → ADR.
+- **ADR:** `memory-bank/decisions/adr-20260404-satib-chats-client-badges-rq-archive-semantics.md` · **R&D:** `memory-bank/creative/rnd-satib-chats-ux-sync-epic-2026-04-04.md` · **Handoff:** `memory-bank/backend-handoff-chat-service-mobile-2026-04-04.md` · **Hub:** `memory-bank/features/satib-chats-ux-sync-epic-2026-04-04/README.md`
+- **Memory Bank:** `decisionLog.md`, `tasks.md` (эпик Chats), `activeContext.md`.
+- **Дальше:** `/microtasks` → `/build` (**CH-M1–M15**, старт **CH-M1–M2**).
+
 ## /archive — `details-existing-chat-preview-2026-04-06` (2026-04-06)
 
 - **Архив:** `memory-bank/archive/2026-04-06T1730-details-existing-chat-preview-2026-04-06/` — README + снимки reflection / ADR / R&D / cursor proposal + excerpt `tasks` / `progress`.

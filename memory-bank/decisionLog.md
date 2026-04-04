@@ -1,8 +1,17 @@
 # Decision Log
 
-**Updated**: 2026-04-06  
+**Updated**: 2026-04-04  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### Sync RFC (2026-04-04) — `satib-chats-ux-sync-epic-2026-04-04`
+
+- **RFC:** `memory-bank/rfc/rfc-satib-chats-ux-sync-epic-2026-04-04.md` — **Last synced** 2026-04-04, **Status: approved for implementation**, расширенный блок **Document links**, § **R&D References**, § **Open Questions**, § **Coverage Checklist**; **CH-M5** указывает на `backend-handoff-chat-service-mobile-2026-04-04.md`.
+- **ADR (новый):** `memory-bank/decisions/adr-20260404-satib-chats-client-badges-rq-archive-semantics.md` — RQ/`isUnread` для бейджей, вариант A DataStore, «удалить» = archive, `isMine`, MMKV вне v1.
+- **R&D:** `memory-bank/creative/rnd-satib-chats-ux-sync-epic-2026-04-04.md` — матрица realtime (push / WS / Socket.IO).
+- **Handoff:** `memory-bank/backend-handoff-chat-service-mobile-2026-04-04.md` — TBD unread schema + WS.
+- **Hub:** `memory-bank/features/satib-chats-ux-sync-epic-2026-04-04/README.md`.
+- **Дальше:** **`/microtasks`** → перенос **CH-M1–CH-M15** в Active Tasks → **`/build`**.
 
 ### Reflect (2026-04-06) — `details-existing-chat-preview-2026-04-06`
 

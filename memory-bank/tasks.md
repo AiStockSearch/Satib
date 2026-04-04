@@ -777,6 +777,21 @@
 
 ## Backlog (Future Sprints)
 
+- [ ] [high] [discovered-by: van 2026-04-04] **Эпик: Chats — контракт Swagger, WS, бейджи, поиск, локальный слой (MMKV), UX диалога** [task_id: `satib-chats-ux-sync-epic-2026-04-04`; **Level 3–4**]
+  - **RFC:** `memory-bank/rfc/rfc-satib-chats-ux-sync-epic-2026-04-04.md` — ✅ **`/sync_rfc` 2026-04-04:** Document links, **Status: approved for implementation**, ADR + R&D + handoff + **hub** `memory-bank/features/satib-chats-ux-sync-epic-2026-04-04/README.md`.
+  - **ADR:** `memory-bank/decisions/adr-20260404-satib-chats-client-badges-rq-archive-semantics.md` · **Handoff:** `memory-bank/backend-handoff-chat-service-mobile-2026-04-04.md`
+  - **Микротаски (SoT):** RFC § Execution Plan **CH-M1–CH-M15** → перенос в § **Active Tasks** через **`/microtasks`**.
+  - **Следующий шаг:** **`/microtasks`** → **`/build`**; быстрый slice: **CH-M1–CH-M2**.
+  - **SoT API:** [Chat Service swagger.json](https://dev.satib.uz/serverApi/chats/docs/swagger.json).
+  - **Краткий gap (код vs OpenAPI):** в `satib/api/chats` **нет** `GET /chats/{id}` (чат+messages одним ответом), `PATCH /chats/{id}/state`, `POST /chats/bulk/state`, `POST|DELETE /chats/{id}/block`, `GET /chats/messages/unread`; UI «заблокировать / удалить чат» в `ChatDialog.connected` — **без реальных мутаций**; `chatsRealtime` слушает `chat.updated` / `message.*` — сверить с серверными именами (в swagger упоминается `chat:stateUpdated`).
+  - **Уже есть:** `getChats` (+ filter/search), `createChat`, `getMessages` (cursor/order/search), send/read/delete/edit message, React Query + инвалидация по WS (флаг `EXPO_PUBLIC_SATIB_CHAT_REALTIME=1`).
+  - **Профиль:** бейдж «Сообщения» = **число непрочитанных чатов** (`isUnread`), не число сообщений — см. `Profile.connected` `messagesBadgeCount`.
+
+- [ ] [medium] [discovered-by: step2_scan] **Чаты: единая модель бейджа таба** — сейчас `RootNavigator` передаёт `unreadChats` как boolean JSX short-form (**всегда true** при signed-in); параллельно `DataStore` копит `chat.unreadCountByChatId` от `chat:message_received`, но **UI таба это не читает**; профиль использует RQ `getChats`. Нужно: одно SoT (RQ count / DataStore / гибрид) + сброс при открытии чата. [scope: mobile | satib/core]
+- [ ] [low] [discovered-by: step3_data] **Chat service:** задокументировать тело ответа **`GET /chats/messages/unread`** (в swagger 200 schema пустая) в `memory-bank/` backend-handoff или обновить OpenAPI — иначе тип `UnreadMessagesCountDto` на клиенте остаётся временным. [scope: backend-handoff | mobile]
+
+- [ ] [medium] [discovered-by: step2_scan] **Чаты: матрица realtime-транспортов** — задокументировать и согласовать с бэкендом: `WebSocketManager` (`chat_message` → шина), Push (`chat:message_received`), Socket.IO `chatsRealtime` (`chat.updated`, `message.*`) vs возможные `chat:stateUpdated` из OpenAPI; избежать дублирующих или противоречивых инвалидаций. [scope: mobile | docs | backend-handoff]
+
 - [ ] [medium] [discovered-by: reflect] **Сузить инвалидацию `details-preview` при фокусе Details** — сейчас predicate бьёт по всем превью-запросам; оптимизация: после известного `chatId` инвалидировать только `['chats','messages', chatId]` или включить `itemId` в query key. [scope: mobile | tests]
 - [ ] [low] [discovered-by: reflect] **RNTL smoke для `useDetailsExistingChatForAd`** с моком `QueryClient` + `useFocusEffect` (опционально, если pure-модели недостаточно для регрессий wiring). [scope: tests]
 - [ ] [low] [discovered-by: reflect] **Документ: feature hub или ссылка в RFC Details** на сценарий ask-seller preview + push sync (для онбординга и QA). [scope: docs | product]
