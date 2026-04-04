@@ -175,7 +175,7 @@
   #### Phase P1 — API-слой (OpenAPI)
 
   - [x] **CH-M4.** `mobile` — `chatsEndpoints.ts` + `chatsApi`: `patchChatState`, `bulkChatState`, `blockUser`, `unblockUser`; `isChatActionNotSupportedHttpStatus`. **depends:** — · **DoD:** Jest `chatsApi.stateBlock.test.ts`. ✅ **`/build` 2026-04-06**
-  - [x] **CH-M5.** `docs` — Handoff: блок клиента CH-M4/M6; полная схема **`GET /chats/messages/unread`** + таблица WS — **TBD** (**CH-M11**). **depends:** — · **DoD:** handoff обновлён. ✅ **partial `/build` 2026-04-06**
+  - [x] **CH-M5.** `docs` — Handoff: клиент + **матрица realtime** (**CH-M11**); схема **`GET /chats/messages/unread`** 200 — **TBD** в OpenAPI. **depends:** — · **DoD:** handoff. ✅ **partial `/build` 2026-04-06** *(unread schema ждёт swagger)*
 
   #### Phase P2 — Действия в диалоге
 
@@ -190,7 +190,7 @@
 
   #### Phase P4 — Realtime
 
-  - [ ] **CH-M11.** `mobile` + `docs` — Матрица: нативный WS / Push / Socket.IO — события ↔ инвалидация RQ; правки `chatsRealtime.ts` под прод; документ в handoff. **depends:** — *(желательно после CH-M5)* · **DoD:** нет двойных коннектов без причины.
+  - [x] **CH-M11.** `mobile` + `docs` — Матрица в handoff; `chatsRealtimePayload` + `chat:stateUpdated` / алиасы; `attachChatsRealtimeSocketHandlers`; Jest. **depends:** — · **DoD:** правило opt-in Socket.IO в доке + тесты. ✅ **`/build` 2026-04-06**
 
   #### Phase P5 — Полировка и v2
 

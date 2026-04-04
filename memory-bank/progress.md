@@ -1,3 +1,7 @@
+## /build — `satib-chats-ux-sync-epic-2026-04-04` Sprint C **CH-M11** (2026-04-06)
+
+- **CH-M11:** `chatsRealtimePayload` (`extractChatIdFromSocketPayload`, `CHAT_REALTIME_INVALIDATE_EVENT_NAMES` с `chat:stateUpdated`); `attachChatsRealtimeSocketHandlers` + корректный `off` при cleanup; handoff § «Матрица realtime»; комментарий `useChatsQuerySyncOnChatEvents`; Jest `chatsRealtimePayload` / `chatsRealtime`.
+
 ## /build — `satib-chats-ux-sync-epic-2026-04-04` Sprint C **CH-M8** (2026-04-06)
 
 - **CH-M8:** резолв имён в списке чатов — `useChatCompanionTitles` (`useQueries` + `usersApi.getUserById`, `staleTime` 5 min, ключи `userByIdQueryKey`); `chatListTitleResolve` (UUID → усечение, ошибка → «Пользователь»); `Chats.connected` / поиск / навигация в диалог используют те же заголовки; Lingui `extract`+`compile`; Jest.

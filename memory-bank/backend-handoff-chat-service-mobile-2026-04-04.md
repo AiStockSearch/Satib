@@ -40,3 +40,28 @@ UI `ChatDialog`: «Удалить чат» → **`patchChatState(..., { archive:
 Авто-пометка прочитанного при открытии (**CH-M7**): `markMessageRead` для **последнего входящего** сообщения (относительно `useUserMeQuery`), без вызова в render; при ошибке — повтор возможен после смены id.
 
 Список чатов (**CH-M8**): для каждого уникального `companionId` в текущей выдаче `GET /chats` — параллельный **`GET /users/{id}`** через React Query (`userByIdQueryKey`, `staleTime` 5 min, общий кэш с Details и др.). Заголовок строки — `buildProfileDisplayName` профиля; до загрузки UUID показывается усечённый id; при ошибке запроса — локализованное «Пользователь».
+
+---
+
+## Матрица realtime → инвалидация React Query (**CH-M11**, 2026-04-06)
+
+Источник правды по данным чатов — **HTTP** (`GET /chats`, сообщения). Каналы ниже только **подталкивают** refetch через `invalidateChatsOnRemoteUpdate` / префиксы `['chats','list']` и `['chats','messages', chatId, …]`.
+
+| Канал | Где в клиенте | Событие / триггер | Действие |
+|--------|----------------|-------------------|----------|
+| **FCM / push** | `PushRouter` (meta `type: chat_message`) | Шина **`chat:message_received`** `{ chatId, messageId, createdAt? }` | `useChatsQuerySyncOnChatEvents` → `invalidateChatsOnRemoteUpdate(qc, chatId)` |
+| **Нативный WebSocket** | `WebSocketManager` | JSON `{ type: 'chat_message', chatId, messageId, … }` | Та же шина **`chat:message_received`** → тот же хук |
+| **Socket.IO** (опционально) | `startChatsRealtime` в `Chats.connected`, только если **`EXPO_PUBLIC_SATIB_CHAT_REALTIME=1`** | См. `CHAT_REALTIME_INVALIDATE_EVENT_NAMES` в `chatsRealtimePayload.ts`: `chat.updated`, `chat:stateUpdated`, `message.created` / `updated` / `deleted`, … | Прямой вызов **`invalidateChatsOnRemoteUpdate`** (шину не использует) |
+
+**Payload Socket.IO:** клиент читает `chatId` или `chat_id` (строка). Имена событий на проде нужно **подтвердить** с бэкендом; список расширять в одном месте — `CHAT_REALTIME_INVALIDATE_EVENT_NAMES`.
+
+### Правило «без лишних соединений»
+
+1. **Socket.IO** по умолчанию **выключен** (нет env → нет второго клиента к API-origin).  
+2. **Не включать** `EXPO_PUBLIC_SATIB_CHAT_REALTIME=1`, если тот же сервер уже пушит все обновления через **FCM** и/или отдельный **native WS** с тем же смыслом — иначе возможны **двойные** инвалидации (допустимо по RFC, но лишняя нагрузка).  
+3. **Native WS** и **Socket.IO** — разные стеки; не считаются одним «дублем», пока не открывают **два** канала к **одному** URL с **одинаковой** семантикой без необходимости.
+
+### Открыто (как в § TBD выше)
+
+- Каноничный транспорт для прода: **только push**, **только WS**, **только Socket.IO** или комбинация — зафиксировать в ответе бэкенда.  
+- Тело **`GET /chats/messages/unread`** — по-прежнему TBD в OpenAPI.

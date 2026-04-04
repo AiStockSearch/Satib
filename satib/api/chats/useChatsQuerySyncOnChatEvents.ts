@@ -5,8 +5,8 @@ import { useEventBusListener } from '@/core/react/AppCoreProvider';
 import { invalidateChatsOnRemoteUpdate } from './chatsQueriesInvalidate';
 
 /**
- * Синхронизация React Query с push (`PushRouter` → `chat:message_received`) и WS (`WebSocketManager`).
- * Redux по-прежнему получает событие в `createAppCoreRuntime`; здесь — догрузка превью/списка чатов.
+ * Синхронизация React Query с шиной `chat:message_received` (FCM → `PushRouter`, нативный JSON WS → `WebSocketManager`).
+ * Опциональный Socket.IO (`startChatsRealtime`) инвалидирует кэш напрямую, минуя шину — см. handoff «Матрица realtime».
  */
 export function useChatsQuerySyncOnChatEvents(): void {
   const queryClient = useQueryClient();
