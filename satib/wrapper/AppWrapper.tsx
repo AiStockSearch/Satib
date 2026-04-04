@@ -21,6 +21,7 @@ import { ConsoleLogger } from '@/core/logger';
 import { Toasts } from '@backpackapp-io/react-native-toast';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { useDebouncedNotificationQueryInvalidation } from '@/api/notification/useDebouncedNotificationQueryInvalidation';
+import { useChatsQuerySyncOnChatEvents } from '@/api/chats';
 import { createAppQueryClient } from '@/api/reactQuery/queryClient';
 import { authApi } from '@/api/auth/authApi';
 import { NotificationSessionCleanup, PushNotificationsRuntime } from '@/core/notifications';
@@ -118,6 +119,11 @@ function NotificationQueryInvalidationBridge(): null {
   return null;
 }
 
+function ChatsQuerySyncBridge(): null {
+  useChatsQuerySyncOnChatEvents();
+  return null;
+}
+
 export const AppWrapper = ({
   children,
   disableCoreProvider = false,
@@ -154,6 +160,7 @@ export const AppWrapper = ({
                     <AppCoreProvider eventBus={eventBus}>
                       <AppAuthRuntime eventBus={eventBus} />
                       <NotificationQueryInvalidationBridge />
+                      <ChatsQuerySyncBridge />
                       <WalletProvider>
                         <MarketProvider>
                           <SearchProvider>

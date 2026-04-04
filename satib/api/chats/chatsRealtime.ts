@@ -1,6 +1,8 @@
 import { io, type Socket } from 'socket.io-client';
 import type { QueryClient } from '@tanstack/react-query';
 
+import { invalidateChatsOnRemoteUpdate } from './chatsQueriesInvalidate';
+
 type ChatsRealtimeDeps = {
   enabled: boolean;
   serverUrl: string | null;
@@ -22,27 +24,19 @@ export function startChatsRealtime({ enabled, serverUrl, queryClient }: ChatsRea
     return null;
   }
 
-  const invalidateList = () => void queryClient.invalidateQueries({ queryKey: ['chats', 'list'] });
-  const invalidateChatMessages = (chatId?: string) => {
-    if (!chatId) return;
-    void queryClient.invalidateQueries({ queryKey: ['chats', 'messages', chatId] });
-  };
+  const bump = (chatId?: string) => invalidateChatsOnRemoteUpdate(queryClient, chatId);
 
   socket.on('chat.updated', (p: { chatId?: string }) => {
-    invalidateList();
-    invalidateChatMessages(p?.chatId);
+    bump(p?.chatId);
   });
   socket.on('message.created', (p: { chatId?: string }) => {
-    invalidateList();
-    invalidateChatMessages(p?.chatId);
+    bump(p?.chatId);
   });
   socket.on('message.updated', (p: { chatId?: string }) => {
-    invalidateList();
-    invalidateChatMessages(p?.chatId);
+    bump(p?.chatId);
   });
   socket.on('message.deleted', (p: { chatId?: string }) => {
-    invalidateList();
-    invalidateChatMessages(p?.chatId);
+    bump(p?.chatId);
   });
 
   return () => {

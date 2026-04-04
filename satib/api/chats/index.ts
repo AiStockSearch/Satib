@@ -1,4 +1,11 @@
-export { chatsApi, createChatsApi, extractChatIdFromCreateChatPayload, mergeCreateChatResponse } from './chatsApi';
+export {
+  buildChatsListQueryParams,
+  buildChatsMessagesQueryParams,
+  chatsApi,
+  createChatsApi,
+  extractChatIdFromCreateChatPayload,
+  mergeCreateChatResponse,
+} from './chatsApi';
 export type {
   ChatAdSnapshotDto,
   ChatListItemDto,
@@ -12,4 +19,13 @@ export type {
 } from './chatsApi';
 
 export * from './chatsEndpoints';
+
+export { DETAILS_CHATS_LIST_QUERY_KEY } from './chatsQueryKeys';
+export {
+  invalidateChatsListQueries,
+  invalidateChatsMessagesForChat,
+  invalidateChatsOnRemoteUpdate,
+  invalidateDetailsAskSellerCaches,
+} from './chatsQueriesInvalidate';
+export { useChatsQuerySyncOnChatEvents } from './useChatsQuerySyncOnChatEvents';
 
