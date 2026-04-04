@@ -1,3 +1,10 @@
+## /build — Jest **EXPO_OS** для expo-modules (2026-04-04)
+
+- **`satib/jest.env.cjs`** — `process.env.EXPO_OS = 'ios'`; подключён **первым** в `setupFiles` через spread `jest-expo/jest-preset` (иначе merge пресета ставит user-файл **после** `jest-expo/setup.js` и предупреждение остаётся).
+- **`jest.config.cjs`** — `...expoPreset` + явный порядок `setupFiles`; `moduleNameMapper` / `transform` сохранены из пресета с прежними оверрайдами.
+- **Backlog:** пункт «Tests | infra EXPO_OS» → **[x]** в `tasks.md`.
+- **Проверка:** `pnpm --dir satib test -- ActivePromotionsModal.fixture.test` — без `console.warn` EXPO_OS.
+
 ## /build — Crystal Phase E **E-M5 + E-M6** complete (2026-04-04)
 
 - **E-M5 (E9):** все `satib/**/*.test.tsx`, `*.test.ts`, `*.fixture.tsx`, `*.integration.fixture.tsx` — без литералов `#[hex]` и `rgb(`/`rgba(` по контрольному `rg`; фикстуры на `appRestyleThemeLight.colors` (в т.ч. `ActivePromotionsModal`, `BlocksSectionList`, `ResilientBlockShell`, Home featured, `ImageCornerBadge`, `SymbolStatInline`, `ChatDialog`/`Payments` integration fixtures, `AppHeader` комментарий); **`briefHintToast.ts`** — pressable/text/border из темы + **`briefHintToast.test.ts`**.
