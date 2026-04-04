@@ -1,4 +1,5 @@
 import type { AdDetailsResponseDto } from '@/api/ads';
+import { formatListingPriceText } from '@/utils/formatPrice';
 
 import type { DetailsViewModel } from '../Details.types';
 
@@ -22,6 +23,10 @@ export function toDetailsViewModel(dto: AdDetailsResponseDto): DetailsViewModel 
       replySpeedText: dto.seller.replySpeedText,
     },
     images: (dto.images ?? []).map((x) => ({ id: x.id, uri: x.uri })),
+    similarItems: (dto.similarItems ?? []).map((item) => ({
+      ...item,
+      priceText: formatListingPriceText(item.priceText ?? ''),
+    })),
   };
 }
 

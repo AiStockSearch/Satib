@@ -1,4 +1,4 @@
-import { formatPriceAmount, formatPriceDisplay } from './formatPrice';
+import { formatListingPriceText, formatPriceAmount, formatPriceDisplay } from './formatPrice';
 
 describe('formatPriceAmount', () => {
   it('formats with thousands grouping and two fraction digits (dot)', () => {
@@ -26,5 +26,27 @@ describe('formatPriceDisplay', () => {
   it('handles missing parts', () => {
     expect(formatPriceDisplay({ priceText: '', currencyCode: 'USD' })).toBe('USD');
     expect(formatPriceDisplay({ priceText: '100', currencyCode: '' })).toBe('100.00');
+  });
+
+  it('parses amount and currency in one string when currencyCode empty', () => {
+    expect(formatPriceDisplay({ priceText: '5500000000 UZS', currencyCode: '' })).toMatch(
+      /^5[\s\u00a0\u202f]500[\s\u00a0\u202f]000[\s\u00a0\u202f]000\.00 UZS$/,
+    );
+  });
+});
+
+describe('formatListingPriceText', () => {
+  it('groups integer amount and keeps currency suffix', () => {
+    expect(formatListingPriceText('5500000000 UZS')).toMatch(
+      /^5[\s\u00a0\u202f]500[\s\u00a0\u202f]000[\s\u00a0\u202f]000 UZS$/,
+    );
+  });
+
+  it('returns non-numeric labels unchanged', () => {
+    expect(formatListingPriceText('Договорная')).toBe('Договорная');
+  });
+
+  it('uses fraction formatting when decimal present', () => {
+    expect(formatListingPriceText('278878,50 сум')).toMatch(/^278[\s\u00a0\u202f]878\.50 сум$/);
   });
 });

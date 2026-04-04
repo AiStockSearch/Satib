@@ -74,7 +74,7 @@ describe('mergeAdDetailsResponse', () => {
     raw.price = 1_250_000;
     raw.currency = 'сум';
     const out = mergeAdDetailsResponse(raw, 'ad-1');
-    expect(out.priceText).toBe('1250000 сум');
+    expect(out.priceText).toMatch(/^1[\s\u00a0\u202f]250[\s\u00a0\u202f]000 сум$/);
   });
 
   it('fills locationTitle from city_name and region_name when locationTitle empty', () => {

@@ -9,6 +9,7 @@ import {
   getRecommendedAdsPath,
 } from '@/api/ads/adsEndpoints';
 import { ConsoleLogger, redactFields } from '@/core/logger';
+import { formatListingPriceText } from '@/utils/formatPrice';
 
 import type {
   AdListItemDto,
@@ -92,7 +93,9 @@ export function mergeAdDetailsResponse(data: AdDetailsResponseDto, requestedId: 
     Array.isArray(data.characteristics) && data.characteristics.length > 0
       ? data.characteristics
       : [
-          ...(x.price != null && x.currency ? [{ id: 'price', label: 'Цена', value: `${x.price} ${x.currency}` }] : []),
+          ...(x.price != null && x.currency
+            ? [{ id: 'price', label: 'Цена', value: formatListingPriceText(`${x.price} ${x.currency}`) }]
+            : []),
           ...((x.city_name || x.region_name) ? [{ id: 'location', label: 'Локация', value: [x.city_name, x.region_name].filter(Boolean).join(', ') }] : []),
         ];
 
@@ -116,7 +119,7 @@ export function mergeAdDetailsResponse(data: AdDetailsResponseDto, requestedId: 
 
   return {
     ...data,
-    priceText: mergedPriceText,
+    priceText: formatListingPriceText(mergedPriceText),
     locationTitle: mergedLocationTitle,
     statusTags: Array.isArray(data.statusTags) ? data.statusTags : [],
     listingMeta: {
