@@ -1,4 +1,4 @@
-import React, { memo, useMemo } from 'react';
+import React, { memo, useEffect, useMemo, useRef } from 'react';
 import { FlatList, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { SymbolView } from 'expo-symbols';
@@ -135,24 +135,36 @@ export const ChatDialogView = memo(function ChatDialogView({
   screenBg,
   title,
   messages,
+  tailMessageId,
   messagesSearchQuery,
   canLoadMore,
   isLoadingMore,
   onLoadMore,
   draftMessage,
+  attachmentActionsEnabled = false,
   onPressBack,
   onPressMenu,
   onChangeDraftMessage,
   onPressSend,
 }: ChatDialogViewProps) {
   const theme = useTheme<AppRestyleTheme>();
+  const listRef = useRef<FlatList<ChatDialogMessageModel>>(null);
   const listFooterHeight = TAB_BAR_HEIGHT + vs(16);
   const styles = useMemo(
     () => createChatDialogStyles(theme.colors, listFooterHeight),
     [theme.colors, listFooterHeight],
   );
 
+  useEffect(() => {
+    if (!tailMessageId) return;
+    const raf = requestAnimationFrame(() => {
+      listRef.current?.scrollToEnd({ animated: true });
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [tailMessageId]);
+
   const toolbarIcon = theme.colors.chatDialogToolbarIcon;
+  const attachmentIconTint = attachmentActionsEnabled ? toolbarIcon : theme.colors.modalIconDisabled;
   const sendTint = theme.colors.chatDialogSendIconTint;
   const receiptTint = theme.colors.chatDialogReceiptIconTint;
   const q = messagesSearchQuery ?? '';
@@ -175,6 +187,7 @@ export const ChatDialogView = memo(function ChatDialogView({
       />
 
       <FlatList
+        ref={listRef}
         data={messages}
         keyExtractor={(item) => item.id}
         showsVerticalScrollIndicator={false}
@@ -234,11 +247,23 @@ export const ChatDialogView = memo(function ChatDialogView({
 
       <View style={styles.inputBarWrap}>
         <View style={styles.inputBar}>
-          <Pressable style={styles.iconBtn} accessibilityRole='button' testID='chat-attach-image'>
-            <SymbolView name='photo' size={20} tintColor={toolbarIcon} />
+          <Pressable
+            style={styles.iconBtn}
+            accessibilityRole='button'
+            accessibilityState={{ disabled: !attachmentActionsEnabled }}
+            disabled={!attachmentActionsEnabled}
+            testID='chat-attach-image'
+          >
+            <SymbolView name='photo' size={20} tintColor={attachmentIconTint} />
           </Pressable>
-          <Pressable style={styles.iconBtn} accessibilityRole='button' testID='chat-attach-file'>
-            <SymbolView name='paperclip' size={18} tintColor={toolbarIcon} />
+          <Pressable
+            style={styles.iconBtn}
+            accessibilityRole='button'
+            accessibilityState={{ disabled: !attachmentActionsEnabled }}
+            disabled={!attachmentActionsEnabled}
+            testID='chat-attach-file'
+          >
+            <SymbolView name='paperclip' size={18} tintColor={attachmentIconTint} />
           </Pressable>
           <TextInput
             testID='chat-input'

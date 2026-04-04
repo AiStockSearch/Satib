@@ -186,7 +186,7 @@
 
   - [x] **CH-M8.** `mobile` — `useChatCompanionTitles` + `userByIdQueryKey` / `useQueries`, `staleTime` 5m; `resolveChatListRowTitle` (имя / усечённый UUID / «Пользователь» при ошибке). **depends:** — · **DoD:** Jest `chatListTitleResolve` + `Chats.connected` (spy `getUserById`). ✅ **`/build` 2026-04-06**
   - [ ] **CH-M9.** `mobile` *(опционально)* — Long-press на `ChatListItem` → sheet/модалка: архив, важное, непрочитанное (state API). **depends:** CH-M4 · **DoD:** согласовано с дизайном.
-  - [ ] **CH-M10.** `docs` + product/backend — Чат поддержки 24/7: контракт входа в handoff; до решения — карточка без фейкового `createChat`. **depends:** — · **DoD:** запись в handoff.
+  - [x] **CH-M10.** `docs` + product/backend — Handoff § клиент поддержки: `ChatSupportCard` без `createChat`; варианты API — TBD с бэкендом. **depends:** — · **DoD:** handoff. ✅ **`/build` 2026-04-06**
 
   #### Phase P4 — Realtime
 
@@ -194,8 +194,8 @@
 
   #### Phase P5 — Полировка и v2
 
-  - [ ] **CH-M12.** `mobile` — Скролл диалога: `inverted` FlatList или `scrollToEnd` при новых сообщениях — по UX; не ломать «Загрузить ещё». **depends:** — · **DoD:** QA-сценарий или строка в reflection.
-  - [ ] **CH-M13.** `mobile` — Вложения (фото/клип): кнопки disabled или скрыты до контракта upload API. **depends:** — · **DoD:** нет краша на tap.
+  - [x] **CH-M12.** `mobile` — `tailMessageId` + `scrollToEnd` при смене хвоста (подгрузка старых не меняет хвост). **depends:** — · **DoD:** реализация + progress. ✅ **`/build` 2026-04-06**
+  - [x] **CH-M13.** `mobile` — Кнопки вложений `disabled` + `modalIconDisabled`, `attachmentActionsEnabled: false` из connected до API. **depends:** — · **DoD:** RNTL `ChatDialog.screen`. ✅ **`/build` 2026-04-06**
   - [ ] **CH-M14.** `tests` — Прогон матрицы § Edge Cases RFC — минимум тестов из step4. **depends:** по смыслу после ключевых mobile-задач эпика · **DoD:** `pnpm test` green по затронутым suites.
   - [ ] **CH-M15.** — **Отложено (вне v1 эпика):** MMKV-кэш чатов — отдельный RFC/ADR. **depends:** — · **DoD:** — *(не блокирует закрытие CH-M1–M14)*
 

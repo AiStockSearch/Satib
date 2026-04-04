@@ -197,11 +197,15 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
     [i18n]
   );
 
+  const tailMessageId = flatMessages.length ? flatMessages[flatMessages.length - 1]?.id : undefined;
+
   const viewProps = useMemo<ChatDialogViewProps>(
     () => ({
       screenBg: theme.colors.chatDialogScreenCanvas,
       title: route.params?.title ?? i18n._(t`Чат`),
       messages: flatMessages.map((dto) => mapMessageDtoToDialogVm(dto, myUserId)),
+      tailMessageId,
+      attachmentActionsEnabled: false,
       messagesSearchQuery: messagesSearch,
       canLoadMore: Boolean(messagesQuery.hasNextPage),
       isLoadingMore: Boolean(messagesQuery.isFetchingNextPage),
@@ -224,6 +228,7 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
       chatId,
       draftMessage,
       flatMessages,
+      tailMessageId,
       myUserId,
       messagesQuery.fetchNextPage,
       messagesQuery.hasNextPage,

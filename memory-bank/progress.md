@@ -1,3 +1,9 @@
+## /build — `satib-chats-ux-sync-epic-2026-04-04` Sprint D **CH-M10, CH-M12, CH-M13** (2026-04-06)
+
+- **CH-M10:** handoff — поведение `ChatSupportCard`, без фейкового `createChat`, варианты API TBD.
+- **CH-M12:** `ChatDialog` — `tailMessageId` → `scrollToEnd` на смену последнего сообщения (не при «Загрузить ещё»).
+- **CH-M13:** `attachmentActionsEnabled` (пока `false`), disabled + a11y на фото/клип.
+
 ## /build — `satib-chats-ux-sync-epic-2026-04-04` Sprint C **CH-M11** (2026-04-06)
 
 - **CH-M11:** `chatsRealtimePayload` (`extractChatIdFromSocketPayload`, `CHAT_REALTIME_INVALIDATE_EVENT_NAMES` с `chat:stateUpdated`); `attachChatsRealtimeSocketHandlers` + корректный `off` при cleanup; handoff § «Матрица realtime»; комментарий `useChatsQuerySyncOnChatEvents`; Jest `chatsRealtimePayload` / `chatsRealtime`.

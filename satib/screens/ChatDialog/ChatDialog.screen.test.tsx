@@ -106,4 +106,40 @@ describe('ChatDialogView', () => {
     expect(getByTestId('chat-attach-image')).toBeTruthy();
     expect(getByTestId('chat-send')).toBeTruthy();
   });
+
+  it('disables attachment buttons by default (CH-M13)', () => {
+    const { getByTestId } = renderChat(
+      <ChatDialogView
+        screenBg='transparent'
+        title='Чат'
+        messages={messages}
+        draftMessage=''
+        onPressBack={() => undefined}
+        onPressMenu={() => undefined}
+        onChangeDraftMessage={() => undefined}
+        onPressSend={() => undefined}
+      />,
+    );
+
+    expect(getByTestId('chat-attach-image').props.accessibilityState?.disabled).toBe(true);
+    expect(getByTestId('chat-attach-file').props.accessibilityState?.disabled).toBe(true);
+  });
+
+  it('enables attachment buttons when attachmentActionsEnabled', () => {
+    const { getByTestId } = renderChat(
+      <ChatDialogView
+        screenBg='transparent'
+        title='Чат'
+        messages={messages}
+        attachmentActionsEnabled
+        draftMessage=''
+        onPressBack={() => undefined}
+        onPressMenu={() => undefined}
+        onChangeDraftMessage={() => undefined}
+        onPressSend={() => undefined}
+      />,
+    );
+
+    expect(getByTestId('chat-attach-image').props.accessibilityState?.disabled).toBe(false);
+  });
 });
