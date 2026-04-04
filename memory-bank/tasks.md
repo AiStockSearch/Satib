@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
-**Status**: 🔄 **Crystal Phase E** (inventory → **active close-out:** `crystal-phase-e-residual-2026-04-06`); **последний /archive:** `reviews-hub-2026-04-05` → `archive/2026-04-06T1200-reviews-hub-2026-04-05/`  
-**Updated**: 2026-04-06 (**/build** Crystal E-M2 prod + **E-M3** prod screens + Organisms хвост; **E-M5** / **E-M6** — дальше)
+**Status**: 🔄 **Crystal Phase E** (inventory → **active close-out:** `crystal-phase-e-residual-2026-04-06`); **последний /archive:** `details-existing-chat-preview-2026-04-06` → `archive/2026-04-06T1730-details-existing-chat-preview-2026-04-06/`  
+**Updated**: 2026-04-06 (**/archive** chat preview; **/build** Crystal E-M5 / **E-M6** — дальше)
 
 ### Crystal Phase E — full hex elimination (inventory)
 
@@ -83,13 +83,13 @@
   - **Код:** `satib/screens/Reviews/*`, `satib/api/reviews/*`, `ReviewReplyModal`, `Reviews.integration.fixture.tsx`
   - **Backlog (не закрыто в эпике):** `GET /reviews/by-buyer` на бэкенде; интеграционный тест report-chain; ~~refactor `useReviewsHubFlow`~~ → закрыто в **`details-reviews-product-polish-2026-04-06` (DR-M8)**; см. § Backlog + снимок `tasks-2026-04-06-reviews-hub-snapshot.md` в архиве
 
-- [x] **Details: превью чата с продавцом + React Query sync (focus / push / WS)** [task_id: `details-existing-chat-preview-2026-04-06`; Level 2]
+- [x] **Details: превью чата с продавцом + React Query sync (focus / push / WS)** *(ARCHIVED)* [task_id: `details-existing-chat-preview-2026-04-06`; Level 2]
+  - **Archive:** `memory-bank/archive/2026-04-06T1730-details-existing-chat-preview-2026-04-06/README.md`
   - **Reflection:** `memory-bank/reflection/reflection-details-existing-chat-preview-2026-04-06.md`
   - **ADR:** `memory-bank/decisions/adr-20260406-details-chat-preview-react-query-sync.md`
   - **R&D:** `memory-bank/creative/rnd-details-chat-preview-invalidation-2026-04-06.md`
   - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-details-existing-chat-preview-2026-04-06.md`
   - **Код:** `useDetailsExistingChatForAd`, `detailsChatPreviewModel`, `chatsQueriesInvalidate`, `useChatsQuerySyncOnChatEvents`, `AppWrapper`, `ListingDetailsAskSection/*`, `chatsRealtime`
-  - **Следующий шаг:** `/archive` → `memory-bank/archive/…-details-existing-chat-preview-2026-04-06/` (при готовности ветки)
 
 ## Reflect complete (2026-04-03)
 
@@ -780,6 +780,9 @@
 - [ ] [medium] [discovered-by: reflect] **Сузить инвалидацию `details-preview` при фокусе Details** — сейчас predicate бьёт по всем превью-запросам; оптимизация: после известного `chatId` инвалидировать только `['chats','messages', chatId]` или включить `itemId` в query key. [scope: mobile | tests]
 - [ ] [low] [discovered-by: reflect] **RNTL smoke для `useDetailsExistingChatForAd`** с моком `QueryClient` + `useFocusEffect` (опционально, если pure-модели недостаточно для регрессий wiring). [scope: tests]
 - [ ] [low] [discovered-by: reflect] **Документ: feature hub или ссылка в RFC Details** на сценарий ask-seller preview + push sync (для онбординга и QA). [scope: docs | product]
+- [ ] [medium] [discovered-by: archive] **Оптимистичное обновление превью чата на Details** после `sendMessage` до завершения refetch (согласовать с `detailsChatPreviewModel` / ключами RQ). [scope: mobile | ux]
+- [ ] [low] [discovered-by: archive] **Продуктовые метрики:** доля открытий чата из блока превью vs из основной CTA «Написать» на Details. [scope: product | analytics]
+- [ ] [low] [discovered-by: archive] **Maestro / e2e:** сценарий push по чату → обновление превью на Details (стенд + корректный payload `chat:message_received`). [scope: tests]
 
 - [x] [high] [discovered-by: user 2026-04-06] **Пакет: Details (Lingui) + оркестрация Reviews + похожие объявления** [task_id: `details-reviews-product-polish-2026-04-06`] — **RFC:** `memory-bank/rfc/rfc-details-reviews-product-polish-2026-04-06.md` · **Hub:** `memory-bank/features/details-reviews-product-polish-2026-04-06/README.md` · Закрыто в § **Active Tasks** (**DR-M1–M10**, **DR-M12**; **DR-M11** — опционально). Ниже — **архивный** intake (2026-04-06).
   - **1) Lingui на Details и связанных блоках:** хардкод в `Details.connected` / `Details.screen` / организмах `ListingDetailsContent/*` (в т.ч. секции героя, локации, описания, продавец, похожие, ask/report copy где ещё строки не через `t`/`Trans`); выровнять с playbook (строки в connected, готовые пропсы во view). DoD: `pnpm extract` + `compile`, критичные id без пустого `en`.

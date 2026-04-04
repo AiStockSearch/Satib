@@ -10,7 +10,7 @@
 
 - **task_id:** `details-reviews-product-polish-2026-04-06`
 - **RFC file:** `memory-bank/rfc/rfc-details-reviews-product-polish-2026-04-06.md` (this file)
-- **Related ADR:** `memory-bank/decisions/adr-20260406-listing-details-i18n-boundary-options.md` (**Accepted** — вариант **A**, copy из connected); `memory-bank/decisions/adr-20260406-reviews-hub-dual-list-infinite-overlay.md` (смежный Reviews)
+- **Related ADR:** `memory-bank/decisions/adr-20260406-listing-details-i18n-boundary-options.md` (**Accepted** — вариант **A**, copy из connected); `memory-bank/decisions/adr-20260406-reviews-hub-dual-list-infinite-overlay.md` (смежный Reviews); **`memory-bank/decisions/adr-20260406-details-chat-preview-react-query-sync.md`** (превью чата на Details + RQ sync — отдельный `task_id`, см. архив ниже)
 - **R&D:** `memory-bank/creative/rnd-reviews-hub-2026-04-05.md` (контекст Reviews hub)
 - **Backend / contracts:** **`memory-bank/backend-handoff-ads-details-similar-items-2026-04-06.md`** (`similarItems` в `GET /ads/:id`); при fallback — `categoryId` / `GET …/similar` (**DR-M11**); `GET /reviews/by-buyer` — **вне scope** (отдельный backlog)
 - **Feature hub:** `memory-bank/features/details-reviews-product-polish-2026-04-06/README.md`
@@ -21,6 +21,7 @@
 - **Engineering changelog:** `memory-bank/decisionLog.md`, `memory-bank/progress.md`
 - **PR / commits:** —
 - **Archive (when done):** `memory-bank/archive/<timestamp>-details-reviews-product-polish-2026-04-06/`
+- **Смежный архив (ask / chat preview, другой task_id):** `memory-bank/archive/2026-04-06T1730-details-existing-chat-preview-2026-04-06/README.md` (`details-existing-chat-preview-2026-04-06`)
 
 **Non-goals:** не менять контракт `GET /reviews/by-buyer` (отдельный backlog); не смешивать с закрытием Crystal Phase E без явного приоритета.
 
