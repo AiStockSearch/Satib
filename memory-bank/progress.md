@@ -1,3 +1,9 @@
+## /build — RNTL smoke **`useDetailsExistingChatForAd`** (2026-04-06)
+
+- **`satib/screens/Details/hooks/useDetailsExistingChatForAd.test.tsx`** — signed-out / пустой `itemId` без fetch; нет строки по `ad.id`; happy path: `getChats` → `getMessages`, `existingChatId`, `viewerIsSeller`, `previewLines`; fallback `lastMessagePreview`.
+- **Backlog** (reflect): пункт RNTL smoke → **[x]** в `tasks.md`.
+- **Проверка:** `pnpm --dir satib test -- useDetailsExistingChatForAd.test` — green (возможен известный `act` warning от async RQ в jsdom).
+
 ## /build — Jest **EXPO_OS** для expo-modules (2026-04-04)
 
 - **`satib/jest.env.cjs`** — `process.env.EXPO_OS = 'ios'`; подключён **первым** в `setupFiles` через spread `jest-expo/jest-preset` (иначе merge пресета ставит user-файл **после** `jest-expo/setup.js` и предупреждение остаётся).

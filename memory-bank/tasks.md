@@ -836,7 +836,7 @@
 - [ ] [medium] [discovered-by: step2_scan] **Чаты: матрица realtime-транспортов** — *основная работа:* **CH-M5** + **CH-M11** в § Active Tasks эпика чатов. Исторический контекст: `WebSocketManager`, Push, Socket.IO vs `chat:stateUpdated` в OpenAPI.
 
 - [ ] [medium] [discovered-by: reflect] **Сузить инвалидацию `details-preview` при фокусе Details** — сейчас predicate бьёт по всем превью-запросам; оптимизация: после известного `chatId` инвалидировать только `['chats','messages', chatId]` или включить `itemId` в query key. [scope: mobile | tests]
-- [ ] [low] [discovered-by: reflect] **RNTL smoke для `useDetailsExistingChatForAd`** с моком `QueryClient` + `useFocusEffect` (опционально, если pure-модели недостаточно для регрессий wiring). [scope: tests]
+- [x] [low] [discovered-by: reflect] **RNTL smoke для `useDetailsExistingChatForAd`** — `useDetailsExistingChatForAd.test.tsx`: `QueryClientProvider`, мок `useAuth` + `chatsApi.getChats`/`getMessages`, `useFocusEffect` → `useEffect`. [scope: tests] — **`/build` 2026-04-06**
 - [ ] [low] [discovered-by: reflect] **Документ: feature hub или ссылка в RFC Details** на сценарий ask-seller preview + push sync (для онбординга и QA). [scope: docs | product]
 - [ ] [medium] [discovered-by: archive] **Оптимистичное обновление превью чата на Details** после `sendMessage` до завершения refetch (согласовать с `detailsChatPreviewModel` / ключами RQ). [scope: mobile | ux]
 - [ ] [low] [discovered-by: archive] **Продуктовые метрики:** доля открытий чата из блока превью vs из основной CTA «Написать» на Details. [scope: product | analytics]

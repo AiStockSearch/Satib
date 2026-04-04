@@ -6,7 +6,7 @@
 
 - **Задача `details-existing-chat-preview-2026-04-06`:** ✅ **ARCHIVED** — `memory-bank/archive/2026-04-06T1730-details-existing-chat-preview-2026-04-06/README.md` (reflection / ADR / R&D / cursor proposal остаются в канонических путях `memory-bank/`).
 - **Задача `crystal-phase-e-residual-2026-04-06`:** ✅ **закрыта** — **E-M0–E-M6** выполнены; волна **E9** (тесты + фикстуры) и строка RFC §Phase E обновлены (`/build` 2026-04-04).
-- **Следующий фокус sprint:** взять следующий незакрытый пункт из `memory-bank/tasks.md` § **Active Tasks** или Backlog; недавно закрыт backlog **Jest EXPO_OS** (`jest.env.cjs` + порядок `setupFiles`).
+- **Следующий фокус sprint:** взять следующий незакрытый пункт из `memory-bank/tasks.md` § **Active Tasks** или Backlog; недавно: **Jest EXPO_OS**; RNTL smoke **`useDetailsExistingChatForAd`** (`/build` 2026-04-06).
 - **Архив (последний):** `details-existing-chat-preview-2026-04-06` → `memory-bank/archive/2026-04-06T1730-details-existing-chat-preview-2026-04-06/README.md` (ранее: reviews-hub `…1200-reviews-hub-2026-04-05/`).
 - **Reviews:** эпик **закрыт** (build + reflect + archive); блокер «Мои оценки» — **бэкенд `GET /reviews/by-buyer`** (Backlog).
 
