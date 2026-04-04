@@ -5,6 +5,8 @@ import type { DetailsViewModel } from '../Details.types';
 export function toDetailsViewModel(dto: AdDetailsResponseDto): DetailsViewModel {
   return {
     ...dto,
+    locationTitle: typeof dto.locationTitle === 'string' ? dto.locationTitle : '',
+    locationSubtitle: typeof dto.locationSubtitle === 'string' ? dto.locationSubtitle : '',
     characteristics: dto.characteristics ?? [],
     quickQuestions: dto.quickQuestions ?? [],
     similarItems: dto.similarItems ?? [],

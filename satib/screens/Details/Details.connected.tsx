@@ -184,7 +184,7 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
     return Number.isFinite(lat) && Number.isFinite(lng) && !(lat === 0 && lng === 0);
   }, [vm.latitude, vm.longitude]);
 
-  const locationAddressLine = vmForView.locationTitle.trim();
+  const locationAddressLine = (vmForView.locationTitle ?? '').trim();
 
   return (
     <>
