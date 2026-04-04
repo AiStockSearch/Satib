@@ -83,6 +83,16 @@ export function traceRequestError(error: unknown, scope: 'auth' | 'public'): voi
   const fullUrl = `${baseUrl}${url}`;
   const status = error.response?.status ?? null;
 
+  const responseData = error.response?.data;
+  const devApiHint =
+    __DEV__ && responseData != null && typeof responseData === 'object'
+      ? {
+          statusCode: (responseData as { statusCode?: unknown }).statusCode ?? null,
+          error: (responseData as { error?: unknown }).error ?? null,
+          message: (responseData as { message?: unknown }).message ?? null,
+        }
+      : null;
+
   httpTraceLogger.error('request.error', {
     scope,
     requestId: config?._traceRequestId ?? null,
@@ -94,6 +104,7 @@ export function traceRequestError(error: unknown, scope: 'auth' | 'public'): voi
     message: error.message,
     durationMs,
     pending: false,
+    ...(devApiHint ? { apiError: devApiHint } : {}),
   });
 }
 
