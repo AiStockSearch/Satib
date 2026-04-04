@@ -28,8 +28,9 @@ type AdsApiDeps = {
 
 /**
  * Дополняет DTO деталей из плоских/legacy полей ответа (моки, промежуточные версии API).
+ * Экспорт для unit-тестов нормализации полей.
  */
-function mergeAdDetailsResponse(data: AdDetailsResponseDto, requestedId: string): AdDetailsResponseDto {
+export function mergeAdDetailsResponse(data: AdDetailsResponseDto, requestedId: string): AdDetailsResponseDto {
   const x = data as AdDetailsResponseDto & {
     publishedAt?: string;
     createdAt?: string;
@@ -95,8 +96,28 @@ function mergeAdDetailsResponse(data: AdDetailsResponseDto, requestedId: string)
           ...((x.city_name || x.region_name) ? [{ id: 'location', label: 'Локация', value: [x.city_name, x.region_name].filter(Boolean).join(', ') }] : []),
         ];
 
+  const legacyPriceText =
+    x.price != null && Number.isFinite(Number(x.price))
+      ? `${x.price}${typeof x.currency === 'string' && x.currency.trim().length > 0 ? ` ${x.currency.trim()}` : ''}`
+      : '';
+  const mergedPriceText =
+    typeof data.priceText === 'string' && data.priceText.trim().length > 0
+      ? data.priceText.trim()
+      : legacyPriceText;
+
+  const legacyLocationTitle = [x.city_name, x.region_name]
+    .filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+    .map((v) => v.trim())
+    .join(', ');
+  const mergedLocationTitle =
+    typeof data.locationTitle === 'string' && data.locationTitle.trim().length > 0
+      ? data.locationTitle.trim()
+      : legacyLocationTitle;
+
   return {
     ...data,
+    priceText: mergedPriceText,
+    locationTitle: mergedLocationTitle,
     listingMeta: {
       listingNumber,
       publishedAt: publishedAtRaw,

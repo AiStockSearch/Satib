@@ -1,7 +1,7 @@
 import type { AxiosInstance } from 'axios';
 
-import { createAdsApi } from './adsApi';
-import type { DirectPromoteAdDto } from './ads.types';
+import { createAdsApi, mergeAdDetailsResponse } from './adsApi';
+import type { AdDetailsResponseDto, DirectPromoteAdDto } from './ads.types';
 
 jest.mock('@/api/http/axiosClient', () => {
   return {
@@ -36,6 +36,69 @@ jest.mock('@/api/http/axiosClient', () => {
       return http as AxiosInstance;
     }),
   };
+});
+
+const minimalDetails = (over: Partial<AdDetailsResponseDto> = {}): AdDetailsResponseDto => ({
+  id: 'ad-1',
+  title: 'Title',
+  priceText: '',
+  statusTags: [],
+  locationTitle: '',
+  locationSubtitle: '',
+  latitude: 0,
+  longitude: 0,
+  description: '',
+  characteristics: [],
+  seller: {
+    id: 's1',
+    name: 'Seller',
+    avatarUrl: null,
+    ratingText: '',
+    reviewsText: '',
+    reviewsUrl: null,
+    lastSeenText: '',
+    replySpeedText: '',
+    phone: null,
+  },
+  quickQuestions: [],
+  listingMeta: { listingNumber: 'ad-1', publishedAt: '', views: 0 },
+  similarItems: [],
+  images: [],
+  isFavorite: false,
+  ...over,
+});
+
+describe('mergeAdDetailsResponse', () => {
+  it('fills priceText from legacy price and currency when priceText empty', () => {
+    const raw = minimalDetails({ priceText: '' }) as AdDetailsResponseDto & { price: number; currency: string };
+    raw.price = 1_250_000;
+    raw.currency = 'сум';
+    const out = mergeAdDetailsResponse(raw, 'ad-1');
+    expect(out.priceText).toBe('1250000 сум');
+  });
+
+  it('fills locationTitle from city_name and region_name when locationTitle empty', () => {
+    const raw = minimalDetails({ locationTitle: '' }) as AdDetailsResponseDto & {
+      city_name: string;
+      region_name: string;
+    };
+    raw.city_name = 'Ташкент';
+    raw.region_name = 'Ташкентская область';
+    const out = mergeAdDetailsResponse(raw, 'ad-1');
+    expect(out.locationTitle).toBe('Ташкент, Ташкентская область');
+  });
+
+  it('keeps explicit priceText and locationTitle when present', () => {
+    const out = mergeAdDetailsResponse(
+      minimalDetails({ priceText: '99 €', locationTitle: 'Center' }) as AdDetailsResponseDto & {
+        price: number;
+        city_name: string;
+      },
+      'ad-1'
+    );
+    expect(out.priceText).toBe('99 €');
+    expect(out.locationTitle).toBe('Center');
+  });
 });
 
 describe('adsApi', () => {

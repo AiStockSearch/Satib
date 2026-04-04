@@ -29,6 +29,7 @@ export const ListingDetailsMainSection = memo(function ListingDetailsMainSection
 }: Props) {
   const theme = useTheme<AppRestyleTheme>();
   const shared = useListingDetailsSharedStyles();
+  const showPrice = priceText.trim().length > 0;
   const styles = useMemo(
     () =>
       StyleSheet.create({
@@ -74,26 +75,30 @@ export const ListingDetailsMainSection = memo(function ListingDetailsMainSection
 
   return (
     <View style={shared.section}>
-      <FlatList
-        horizontal
-        data={statusTags}
-        keyExtractor={(x) => x}
-        showsHorizontalScrollIndicator={false}
-        renderItem={({ item }) => (
-          <View style={styles.tagPill}>
-            <Typography weight='regular' style={styles.tagText}>
-              {item}
-            </Typography>
-          </View>
-        )}
-        contentContainerStyle={styles.tagsRow}
-      />
+      {statusTags.length > 0 ? (
+        <FlatList
+          horizontal
+          data={statusTags}
+          keyExtractor={(x) => x}
+          showsHorizontalScrollIndicator={false}
+          renderItem={({ item }) => (
+            <View style={styles.tagPill}>
+              <Typography weight='regular' style={styles.tagText}>
+                {item}
+              </Typography>
+            </View>
+          )}
+          contentContainerStyle={styles.tagsRow}
+        />
+      ) : null}
       <Typography variant='h1' weight='regular' style={styles.title}>
         {title}
       </Typography>
-      <Typography variant='title' weight='bold' style={styles.price}>
-        {priceText}
-      </Typography>
+      {showPrice ? (
+        <Typography variant='title' weight='bold' style={styles.price}>
+          {priceText}
+        </Typography>
+      ) : null}
       <View style={styles.actionRow}>
         <Pressable style={[styles.actionButton, styles.callButton]} onPress={onPressCall}>
           <Typography variant='body' weight='bold' style={styles.actionButtonLabelCall}>
