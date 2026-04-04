@@ -2,8 +2,11 @@
 import { act, renderHook } from '@testing-library/react-native';
 
 import { i18n } from '@/i18n/i18nInstance';
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
 
 import { useEditContactsFlow } from './useEditContactsFlow';
+
+const SCREEN_BG = appRestyleThemeLight.colors.settingsCardSurface;
 
 jest.mock('@/navigation/auth/AuthContext', () => ({
   useAuth: () => ({ isSignedIn: true }),
@@ -56,7 +59,7 @@ describe('useEditContactsFlow', () => {
     mockUpdateMeMutationState.isPending = true;
 
     const { result } = renderHook(() =>
-      useEditContactsFlow({ i18n, navigation: navigation as any, screenBg: '#fff' }),
+      useEditContactsFlow({ i18n, navigation: navigation as any, screenBg: SCREEN_BG }),
     );
 
     act(() => {
@@ -68,7 +71,7 @@ describe('useEditContactsFlow', () => {
 
   it('calls mutate with phone and trimmed name/city when form is valid', () => {
     const { result } = renderHook(() =>
-      useEditContactsFlow({ i18n, navigation: navigation as any, screenBg: '#fff' }),
+      useEditContactsFlow({ i18n, navigation: navigation as any, screenBg: SCREEN_BG }),
     );
 
     act(() => {
@@ -92,7 +95,7 @@ describe('useEditContactsFlow', () => {
     });
 
     const { result } = renderHook(() =>
-      useEditContactsFlow({ i18n, navigation: navigation as any, screenBg: '#fff' }),
+      useEditContactsFlow({ i18n, navigation: navigation as any, screenBg: SCREEN_BG }),
     );
 
     act(() => {
@@ -108,7 +111,7 @@ describe('useEditContactsFlow', () => {
     });
 
     const { result } = renderHook(() =>
-      useEditContactsFlow({ i18n, navigation: navigation as any, screenBg: '#fff' }),
+      useEditContactsFlow({ i18n, navigation: navigation as any, screenBg: SCREEN_BG }),
     );
 
     act(() => {

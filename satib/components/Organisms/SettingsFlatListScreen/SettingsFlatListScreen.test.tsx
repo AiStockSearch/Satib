@@ -3,7 +3,11 @@ import React from 'react';
 import { Text, View } from 'react-native';
 import { fireEvent, render } from '@testing-library/react-native';
 
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
+
 import { SettingsFlatListScreen } from './SettingsFlatListScreen';
+
+const SCREEN_BG = appRestyleThemeLight.colors.settingsCardSurface;
 
 const appHeaderCalls: unknown[] = [];
 const settingsDescriptionCalls: unknown[] = [];
@@ -36,7 +40,7 @@ describe('SettingsFlatListScreen', () => {
     const onPressBack = jest.fn();
     const { getByTestId } = render(
       <SettingsFlatListScreen
-        screenBg='#fff'
+        screenBg={SCREEN_BG}
         headerTitle='Title'
         onPressBack={onPressBack}
         data={data}
@@ -58,7 +62,7 @@ describe('SettingsFlatListScreen', () => {
   it('renders default description header when description is provided', () => {
     render(
       <SettingsFlatListScreen
-        screenBg='#fff'
+        screenBg={SCREEN_BG}
         headerTitle='Title'
         onPressBack={() => undefined}
         data={data}
@@ -76,7 +80,7 @@ describe('SettingsFlatListScreen', () => {
   it('uses custom listHeaderComponent instead of default description header', () => {
     const { getByTestId, queryByTestId } = render(
       <SettingsFlatListScreen
-        screenBg='#fff'
+        screenBg={SCREEN_BG}
         headerTitle='Title'
         onPressBack={() => undefined}
         data={data}
@@ -96,7 +100,7 @@ describe('SettingsFlatListScreen', () => {
     const onPressItem = jest.fn();
     const { getByTestId } = render(
       <SettingsFlatListScreen
-        screenBg='#fff'
+        screenBg={SCREEN_BG}
         headerTitle='Title'
         onPressBack={() => undefined}
         data={data}
@@ -117,7 +121,7 @@ describe('SettingsFlatListScreen', () => {
   it('renders separator and footer spacers when configured', () => {
     const { UNSAFE_getAllByType } = render(
       <SettingsFlatListScreen
-        screenBg='#fff'
+        screenBg={SCREEN_BG}
         headerTitle='Title'
         onPressBack={() => undefined}
         data={data}

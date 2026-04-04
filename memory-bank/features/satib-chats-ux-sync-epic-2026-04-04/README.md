@@ -9,8 +9,9 @@
 | **ADR (превью Details)** | `memory-bank/decisions/adr-20260406-details-chat-preview-react-query-sync.md` |
 | **R&D (realtime)** | `memory-bank/creative/rnd-satib-chats-ux-sync-epic-2026-04-04.md` |
 | **Backend handoff** | `memory-bank/backend-handoff-chat-service-mobile-2026-04-04.md` |
-| **Tasks** | `memory-bank/tasks.md` § Backlog — эпик Chats |
+| **Tasks** | `memory-bank/tasks.md` § **Active Tasks** — `satib-chats-ux-sync-epic-2026-04-04`: **v1 ✅** (CH-M1–M14); **CH-M9** опц.; **CH-M15** отложено; § Backlog — дублирующий intake |
 | **OpenAPI** | https://dev.satib.uz/serverApi/chats/docs/swagger.json |
+| **Playbook (cross-cutting UI)** | `.cursor/skills/satib-home-screen-playbook/SKILL.md` — бейджи/side-queries, шина + invalidate, Triple Split; § в RFC |
 | **Archive (после закрытия)** | `memory-bank/archive/<timestamp>-satib-chats-ux-sync-epic-2026-04-04/` |
 
 Опционально позже: `brief.md`, `contracts.md`, `test-matrix.md`, `runbook.md` — по `link-graph-playbook.md`.

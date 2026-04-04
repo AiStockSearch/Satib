@@ -2,6 +2,8 @@
 import React from 'react';
 import { render } from '@testing-library/react-native';
 
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
+
 import { SettingsDescriptionText } from './SettingsDescriptionText';
 
 describe('SettingsDescriptionText', () => {
@@ -16,7 +18,12 @@ describe('SettingsDescriptionText', () => {
 
   it('applies custom variant, weight and color safely', () => {
     const { getByText } = render(
-      <SettingsDescriptionText text='Кастом' variant='span' weight='medium' color='#111' />
+      <SettingsDescriptionText
+        text='Кастом'
+        variant='span'
+        weight='medium'
+        color={appRestyleThemeLight.colors.body}
+      />
     );
 
     expect(getByText('Кастом')).toBeTruthy();

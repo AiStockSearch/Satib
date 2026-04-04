@@ -1,3 +1,11 @@
+## /build — Crystal **E-M5** partial: `satib/**/*.test.tsx` hex/rgba (2026-04-04)
+
+- **E-M5 (tests only):** замена хардкода на `appRestyleThemeLight.colors` в `useEditContactsFlow.test`, `SettingsFlatListScreen.test`, `Payments.screen.test`, `SettingsDescriptionText.test`; `Favorites.integration.test` — label `Listing #151` → `\u0023` чтобы не ловить ложное совпадение `rg` на hex. **DoD-чек:** `rg '#[0-9A-Fa-f]{3,8}|rgba?\\(' satib --glob '*.test.tsx'` → пусто. **Остаётся:** `*.fixture.tsx`, `*.integration.fixture.tsx`.
+
+## /build — `satib-chats-ux-sync-epic-2026-04-04` **epic v1 close** + CH-M14 (2026-04-04)
+
+- **Эпик (v1):** в `tasks.md` родительский пункт **Satib Chats** отмечен **[x]** при закрытых CH-M1–M14; CH-M9/CH-M15 — в описании как неблокирующие.
+
 ## /build — `satib-chats-ux-sync-epic-2026-04-04` **CH-M14** (2026-04-04)
 
 - **CH-M14:** матрица RFC (step4) — RNTL `Chats.connected.test.tsx`: при падении `getChats` в модалке поиска показывается «Не удалось загрузить чаты»; `jest.mock('@/wrapper/Modal')`; в `beforeEach` — `focusManager.setFocused(true)` (иначе RQ retry зависает на `pause` без фокуса в Jest); `waitFor` до 5s из‑за `retryDelay`; продукт: `Chats.connected` — `loading={chatsQuery.isFetching && !chatsQuery.isError}` чтобы не перекрывать ошибку спиннером при `isError`.

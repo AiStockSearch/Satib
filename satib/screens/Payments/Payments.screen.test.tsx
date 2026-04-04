@@ -4,8 +4,11 @@ import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
 
 import { PaymentsView } from './Payments.screen';
+
+const L = appRestyleThemeLight.colors;
 import type { PaymentItemModel, PaymentsViewProps } from './Payments.types';
 
 jest.mock('expo-symbols', () => {
@@ -70,7 +73,7 @@ function buildProps(overrides: Partial<PaymentsViewProps> = {}): PaymentsViewPro
       id: '1',
       title: 'Оплата',
       amountText: '-100 сум',
-      amountColor: '#B46B78',
+      amountColor: L.errorPrimary,
       balanceText: '0 сум',
       orderNumberText: '№ 1',
       dateText: '01.01.2025',
@@ -78,7 +81,7 @@ function buildProps(overrides: Partial<PaymentsViewProps> = {}): PaymentsViewPro
   ];
 
   return {
-    screenBg: '#F3F4F6',
+    screenBg: L.walletTopUpScreenCanvas,
     headerTitle: 'Платежи',
     filterLabel: 'Сортировать по',
     filterDescription: 'Новые',

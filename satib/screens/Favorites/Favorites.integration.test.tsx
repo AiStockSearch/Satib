@@ -95,7 +95,7 @@ function FamousIntegrationHarness() {
           testID='scenario-add-150'
           onPress={() => {
             actions.mergePaymos(buildPaymos(150));
-            actions.mergePaymos([{ id: 'pay-151', label: 'Listing #151' }]);
+            actions.mergePaymos([{ id: 'pay-151', label: 'Listing \u0023151' }]);
           }}
         >
           <Text>Add 151 paymos</Text>
