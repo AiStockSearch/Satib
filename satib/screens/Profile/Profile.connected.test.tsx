@@ -21,11 +21,16 @@ const mockGetChats = jest.fn().mockResolvedValue([
   { id: '3', chatId: '3', companionId: 'C', isSeller: false, pinnedAt: null, isArchived: false, important: false, manualUnread: false, lastReadAt: null, lastActivityAt: '2026-01-01T00:00:00.000Z', isUnread: false, lastMessageAt: null, lastMessagePreview: null, lastMessageSenderId: null, ad: null },
 ]);
 
-jest.mock('@/api/chats', () => ({
-  chatsApi: {
-    getChats: (...args: unknown[]) => mockGetChats(...args),
-  },
-}));
+jest.mock('@/api/chats', () => {
+  const actual = jest.requireActual('@/api/chats') as typeof import('@/api/chats');
+  return {
+    ...actual,
+    chatsApi: {
+      ...actual.chatsApi,
+      getChats: (...args: unknown[]) => mockGetChats(...args),
+    },
+  };
+});
 
 jest.mock('@/api/users', () => {
   const profileDisplay = jest.requireActual('@/api/users/profileDisplay') as typeof import('@/api/users/profileDisplay');

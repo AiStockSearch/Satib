@@ -1,6 +1,14 @@
 import React, { act } from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
+jest.mock('@/api/chats', () => {
+  const actual = jest.requireActual('@/api/chats') as typeof import('@/api/chats');
+  return {
+    ...actual,
+    useChatsTabUnreadIndicator: () => false,
+  };
+});
+
 import { RootNavigator } from './RootNavigator';
 import { uiEventBus } from '@/core/events';
 

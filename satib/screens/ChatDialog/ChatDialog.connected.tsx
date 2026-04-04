@@ -12,39 +12,27 @@ import { SearchableListModal } from '@/components/Modal/SearchableListModal';
 import { StatusModal } from '@/components/Modal/StatusModal';
 import type { ChatStackParamList } from '@/navigation/types';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
-import { chatsApi, type MessageDto } from '@/api/chats';
+import { chatsApi } from '@/api/chats';
 import { getSatibServerBaseUrl } from '@/api/config';
 import { startChatsRealtime } from '@/api/chats/chatsRealtime';
+import { useUserMeQuery } from '@/api/users';
+import { useAuth } from '@/navigation/auth/AuthContext';
 
 import { ChatDialogView } from './ChatDialog.screen';
-import type { ChatDialogMessageModel, ChatDialogViewProps } from './ChatDialog.types';
+import type { ChatDialogViewProps } from './ChatDialog.types';
+import { mapMessageDtoToDialogVm } from './mapMessageToVm';
 
 type ChatDialogNavigation = NativeStackNavigationProp<ChatStackParamList, 'ChatDialog'>;
 type ChatDialogRoute = RouteProp<ChatStackParamList, 'ChatDialog'>;
-
-function formatTimeHHmm(iso: string): string {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '';
-  const hh = String(d.getHours()).padStart(2, '0');
-  const mm = String(d.getMinutes()).padStart(2, '0');
-  return `${hh}:${mm}`;
-}
-
-function mapMessageToVm(dto: MessageDto): ChatDialogMessageModel {
-  return {
-    id: dto.id,
-    text: dto.content ?? '',
-    timeText: formatTimeHHmm(dto.createdAt),
-    // В моках пока нет текущего userId: используем senderId сравнение позже, сейчас эвристика.
-    isMine: false,
-  };
-}
 
 export const ChatDialogScreen = memo(function ChatDialogScreen() {
   const navigation = useNavigation<ChatDialogNavigation>();
   const route = useRoute<ChatDialogRoute>();
   const theme = useTheme<AppRestyleTheme>();
   const qc = useQueryClient();
+  const { isSignedIn } = useAuth();
+  const meQuery = useUserMeQuery({ enabled: isSignedIn });
+  const myUserId = meQuery.data?.id;
   const { visible: menuVisible, show: showMenu, hide: hideMenu } = useModalVisible();
   const { visible: blockConfirmVisible, show: showBlockConfirm, hide: hideBlockConfirm } = useModalVisible();
   const { visible: blockedVisible, show: showBlockedSuccess, hide: hideBlockedSuccess } = useModalVisible();
@@ -131,7 +119,7 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
     () => ({
       screenBg: theme.colors.chatDialogScreenCanvas,
       title: route.params?.title ?? 'Чат',
-      messages: flatMessages.map(mapMessageToVm),
+      messages: flatMessages.map((dto) => mapMessageDtoToDialogVm(dto, myUserId)),
       messagesSearchQuery: messagesSearch,
       canLoadMore: Boolean(messagesQuery.hasNextPage),
       isLoadingMore: Boolean(messagesQuery.isFetchingNextPage),
@@ -154,6 +142,7 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
       chatId,
       draftMessage,
       flatMessages,
+      myUserId,
       messagesQuery.fetchNextPage,
       messagesQuery.hasNextPage,
       messagesQuery.isFetchingNextPage,

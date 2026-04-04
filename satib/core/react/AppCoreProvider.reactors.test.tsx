@@ -20,8 +20,11 @@ function SnapshotProbe() {
 }
 
 describe('AppCoreProvider reactors', () => {
-  it('push:received(chat_message) eventually dispatches chat/messageReceived', async () => {
+  it('push:received(chat_message) emits chat:message_received but does not bump DataStore unread (RQ SoT, ADR variant A)', async () => {
     const eventBus = new EventBus();
+    const onChatMsg = jest.fn();
+    eventBus.on('chat:message_received', onChatMsg);
+
     const { getByTestId } = render(
       <AppCoreProvider eventBus={eventBus}>
         <SnapshotProbe />
@@ -38,8 +41,11 @@ describe('AppCoreProvider reactors', () => {
     });
 
     await waitFor(() => {
-      expect(getByTestId('chat-unread').props.children).toBe('1');
+      expect(onChatMsg).toHaveBeenCalledWith(
+        expect.objectContaining({ chatId: 'c1', messageId: 'm1' }),
+      );
     });
+    expect(getByTestId('chat-unread').props.children).toBe('0');
   });
 
   it('push:received(notification) routes to notifications:invalidate via core runtime', async () => {

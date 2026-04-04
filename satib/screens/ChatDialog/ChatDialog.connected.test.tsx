@@ -45,6 +45,14 @@ jest.mock('@/components/useColorScheme', () => ({
   useColorScheme: () => 'light',
 }));
 
+jest.mock('@/navigation/auth/AuthContext', () => ({
+  useAuth: () => ({ isSignedIn: true }),
+}));
+
+jest.mock('@/api/users/useUserMeQuery', () => ({
+  useUserMeQuery: () => ({ data: { id: 'me' }, isLoading: false, isError: false }),
+}));
+
 const mockGetMessages = jest.fn<Promise<MessageDto[]>, [string, any?]>();
 jest.mock('@/api/chats', () => {
   const actual = jest.requireActual('@/api/chats');
@@ -90,6 +98,7 @@ describe('ChatDialog.connected', () => {
       expect(capturedProps.messages).toHaveLength(1);
     });
     expect(capturedProps.messages[0].text).toBe('Привет');
+    expect(capturedProps.messages[0].isMine).toBe(true);
   });
 
   it('falls back to default title when params missing', () => {

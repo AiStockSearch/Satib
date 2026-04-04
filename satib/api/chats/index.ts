@@ -28,4 +28,5 @@ export {
   invalidateDetailsAskSellerCaches,
 } from './chatsQueriesInvalidate';
 export { useChatsQuerySyncOnChatEvents } from './useChatsQuerySyncOnChatEvents';
+export { useChatsTabUnreadIndicator } from './useChatsTabUnreadIndicator';
 

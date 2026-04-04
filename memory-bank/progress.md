@@ -1,8 +1,19 @@
-## /sync_rfc — `satib-chats-ux-sync-epic-2026-04-04` (2026-04-04)
+## /build — `satib-chats-ux-sync-epic-2026-04-04` Sprint A **CH-M1–CH-M3** (2026-04-06)
 
-- **RFC:** `memory-bank/rfc/rfc-satib-chats-ux-sync-epic-2026-04-04.md` — шапка (Date created, Last synced, Complexity), **Document links** (playbook), **Status: approved for implementation**, § R&D / Open Questions / **Coverage Checklist**; § Architecture decisions → ADR.
-- **ADR:** `memory-bank/decisions/adr-20260404-satib-chats-client-badges-rq-archive-semantics.md` · **R&D:** `memory-bank/creative/rnd-satib-chats-ux-sync-epic-2026-04-04.md` · **Handoff:** `memory-bank/backend-handoff-chat-service-mobile-2026-04-04.md` · **Hub:** `memory-bank/features/satib-chats-ux-sync-epic-2026-04-04/README.md`
-- **Memory Bank:** `decisionLog.md`, `tasks.md` (эпик Chats), `activeContext.md`.
+- **CH-M1:** `satib/screens/ChatDialog/mapMessageToVm.ts` (`mapMessageDtoToDialogVm`), `ChatDialog.connected` — `useUserMeQuery` + `useAuth`; Jest `mapMessageToVm.test.ts`; RNTL — `isMine` для `senderId === me.id`.
+- **CH-M2:** `satib/api/chats/useChatsTabUnreadIndicator.ts` (экспорт из `api/chats/index.ts`), `RootNavigator` — `unreadChats={useChatsTabUnreadIndicator(isSignedIn)}`; Jest `useChatsTabUnreadIndicator.test.tsx`; мок в `RootNavigator.bottomTabs.test.tsx`; `Profile.connected` — `DETAILS_CHATS_LIST_QUERY_KEY` для одного кэша с табом.
+- **CH-M3:** `createAppCoreRuntime` — удалена подписка `chat:message_received` → `chatMessageReceived` в DataStore (ADR A); `AppCoreProvider.reactors.test.tsx` — push chat_message эмитит шину, бейдж DataStore остаётся 0.
+
+## /microtasks — `satib-chats-ux-sync-epic-2026-04-04` (2026-04-06)
+
+- **`memory-bank/tasks.md`:** § **Active Tasks** — родительский пункт эпика + **15** чекбоксов **CH-M1–CH-M15** (P0–P5, scope/depends/DoD); Backlog — синхронизация с CH-M2/M3/M5/M11 + 1 пункт `[discovered-by: microtasks]`.
+- **RFC + hub + `activeContext` + `decisionLog`:** ссылки на Active Tasks; Coverage `/microtasks` [x].
+
+## /sync_rfc — `satib-chats-ux-sync-epic-2026-04-04` (2026-04-04, + satib-home-screen-playbook)
+
+- **RFC:** `memory-bank/rfc/rfc-satib-chats-ux-sync-epic-2026-04-04.md` — **Last synced** с явной отсылкой к `.cursor/skills/satib-home-screen-playbook/SKILL.md`; **Document links** — строка playbook; новая § **Связь с Home screen playbook** (CH-M2 side-query, event bus + invalidate guard, Triple Split, Metro `adr-20260404-metro-import-boundary-home-chrome`); **R&D References**, **Architecture decisions**, **Coverage Checklist** обновлены.
+- **ADR:** `memory-bank/decisions/adr-20260404-satib-chats-client-badges-rq-archive-semantics.md` · **R&D:** `memory-bank/creative/rnd-satib-chats-ux-sync-epic-2026-04-04.md` · **Handoff:** `memory-bank/backend-handoff-chat-service-mobile-2026-04-04.md` · **Hub:** `memory-bank/features/satib-chats-ux-sync-epic-2026-04-04/README.md` (строка playbook)
+- **Memory Bank:** `decisionLog.md` (follow-up запись), `activeContext.md` (Notes).
 - **Дальше:** `/microtasks` → `/build` (**CH-M1–M15**, старт **CH-M1–M2**).
 
 ## /archive — `details-existing-chat-preview-2026-04-06` (2026-04-06)

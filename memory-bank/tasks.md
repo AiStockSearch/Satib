@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: 🔄 **Crystal Phase E** (inventory → **active close-out:** `crystal-phase-e-residual-2026-04-06`); **последний /archive:** `details-existing-chat-preview-2026-04-06` → `archive/2026-04-06T1730-details-existing-chat-preview-2026-04-06/`  
-**Updated**: 2026-04-06 (**/archive** chat preview; **/build** Crystal E-M5 / **E-M6** — дальше)
+**Updated**: 2026-04-06 (**/microtasks** `satib-chats-ux-sync-epic-2026-04-04`; Crystal E-M5 / **E-M6** — дальше)
 
 ### Crystal Phase E — full hex elimination (inventory)
 
@@ -154,6 +154,50 @@
   - [x] **E-M4.** Волна **E6** (`CategoryFilters*`, map picker): остатки в `satib/screens/CategoryFilters*` и `*.styles.ts` карты (scope: **mobile**, depends: **E-M0**, DoD: `rg` по зоне = 0). ✅ **/build 2026-04-06** — токены `categoryFilter*` в `restyleTheme.ts`; `CategoryFilters.screen`, `FilterAccordionBlock`, `ProcessorAccordionBlock`, `PriceFilterBlock`, `itemRenderers`; `rg` по `screens/CategoryFilters*` + `CategoryFiltersMapPicker` `*.{ts,tsx}` = 0; Jest `pnpm test -- CategoryFilters` green.
   - [ ] **E-M5.** Волна **E9:** `*.test.tsx`, `*.fixture.tsx`, `*.integration.fixture.tsx` — без произвольного hex/rgba (кроме явного allowlist в теме/ADR) (scope: **tests**, depends: **E-M1–E-M4** желательно до; можно параллелить с E-M0, DoD: `rg` по glob тестов/фикстур = 0). *Partial /build 2026-04-06:* `HomeRecommendationsGrid*.fixture.tsx`, `Home.integration.fixture.tsx`, `HomePushNotificationPrompt.fixture.tsx`; Notifications — `Notifications.fixture.tsx`, `NotificationFeedItem.fixture.tsx`, `notificationFeedVm.test.ts`, `useNotificationsSelection.test.tsx`, `useNotificationsFeedSections.test.tsx` на `appRestyleThemeLight.colors`; Jest по перечисленным suites — green.*
   - [ ] **E-M6.** **Docs:** обновить таблицу статусов вольн **E1–E9** в RFC §Phase E и одну строку в `memory-bank/progress.md` (scope: **docs**, depends: **E-M5**, DoD: RFC и progress согласованы с фактом `rg`).
+
+- [ ] **Satib Chats — UX, синхронизация, бейджи, поиск, архив/state API (RFC эпик)** [task_id: `satib-chats-ux-sync-epic-2026-04-04`; **`/microtasks` 2026-04-06**; Level 3–4]
+  - **SoT:** `memory-bank/rfc/rfc-satib-chats-ux-sync-epic-2026-04-04.md` § **Execution Plan** (**CH-M1–CH-M15**)
+  - **Hub:** `memory-bank/features/satib-chats-ux-sync-epic-2026-04-04/README.md`
+  - **ADR:** `memory-bank/decisions/adr-20260404-satib-chats-client-badges-rq-archive-semantics.md` · **Details preview (смежно):** `memory-bank/decisions/adr-20260406-details-chat-preview-react-query-sync.md`
+  - **Handoff:** `memory-bank/backend-handoff-chat-service-mobile-2026-04-04.md` · **R&D (realtime):** `memory-bank/creative/rnd-satib-chats-ux-sync-epic-2026-04-04.md`
+  - **Playbook (CH-M2 / бейдж):** `.cursor/skills/satib-home-screen-playbook/SKILL.md`
+  - **OpenAPI:** https://dev.satib.uz/serverApi/chats/docs/swagger.json
+  - **Порядок RFC:** Sprint **A** CH-M1→M2→M3 → **B** M4→M6→M7 → **C** M8→M11 → **D** M9, M12–M14; **CH-M5** / **CH-M10** параллельно с бэкендом.
+
+  ### Microtasks (RFC § Execution Plan)
+
+  #### Phase P0 — Sprint A (регрессии UX)
+
+  - [x] **CH-M1.** `mobile` — `ChatDialog.connected`: `useUserMeQuery` → `mapMessageDtoToDialogVm(dto, myUserId)`; loading/error не ломают список. **depends:** — · **DoD:** RNTL или юнит на два пузыря (входящий / исходящий). ✅ **`/build` 2026-04-06** — `mapMessageToVm.ts` + Jest; RNTL `ChatDialog.connected` (`isMine` при `me.id`).
+  - [x] **CH-M2.** `mobile` — `RootNavigator`: убрать boolean short-form `unreadChats`; `useChatsTabUnreadIndicator(isSignedIn)` + `DETAILS_CHATS_LIST_QUERY_KEY`. **depends:** — *(рекомендовано после CH-M1)* · **DoD:** тест хука + мок в `RootNavigator.bottomTabs.test`. ✅ **`/build` 2026-04-06** — `useChatsTabUnreadIndicator.ts`; `Profile.connected` на тот же `queryKey`.
+  - [x] **CH-M3.** `core` — **вариант A:** убран dispatch `chatMessageReceived` из `createAppCoreRuntime` (RQ invalidate через `useChatsQuerySyncOnChatEvents`). **depends:** CH-M2 · **DoD:** реактор-тест не растит DataStore при push. ✅ **`/build` 2026-04-06** — `AppCoreProvider.reactors.test.tsx` обновлён.
+
+  #### Phase P1 — API-слой (OpenAPI)
+
+  - [ ] **CH-M4.** `mobile` — `chatsEndpoints.ts` + `chatsApi`: `patchChatState`, `bulkChatState`, `blockUser`, `unblockUser`; типы из swagger; парсинг ошибок axios. **depends:** — · **DoD:** Jest по мокам HTTP (паттерн `satib-api-module`).
+  - [ ] **CH-M5.** `docs` — Расширить `memory-bank/backend-handoff-chat-service-mobile-2026-04-04.md`: схема **`GET /chats/messages/unread`** + таблица Socket.IO/WS ↔ клиент. **depends:** — · **DoD:** handoff и hub согласованы; закрывает open questions RFC где возможно.
+
+  #### Phase P2 — Действия в диалоге
+
+  - [ ] **CH-M6.** `mobile` — Меню `ChatDialog`: блокировка `POST/DELETE .../block`; «удалить» → `PATCH .../state` `{ archive: true }`; success/error — toast/StatusModal; Lingui; 404/501 — дружелюбный текст. **depends:** CH-M4 · **DoD:** RNTL happy-path или ручная проверка.
+  - [ ] **CH-M7.** `mobile` — Пометка прочитанного при открытии диалога: `markMessageRead` по политике из handoff (последний входящий и т.д.). **depends:** CH-M4 · **DoD:** нет лишних вызовов в цикле рендера.
+
+  #### Phase P3 — Список чатов и продукт
+
+  - [ ] **CH-M8.** `mobile` — Заголовок строки списка: резолв имени через `usersApi.getUserById(companionId)` + `useQueries` / `staleTime`; fallback «Пользователь» + обрезка UUID. **depends:** — · **DoD:** нет N+1 на каждый keystroke поиска; список стабилен при scroll.
+  - [ ] **CH-M9.** `mobile` *(опционально)* — Long-press на `ChatListItem` → sheet/модалка: архив, важное, непрочитанное (state API). **depends:** CH-M4 · **DoD:** согласовано с дизайном.
+  - [ ] **CH-M10.** `docs` + product/backend — Чат поддержки 24/7: контракт входа в handoff; до решения — карточка без фейкового `createChat`. **depends:** — · **DoD:** запись в handoff.
+
+  #### Phase P4 — Realtime
+
+  - [ ] **CH-M11.** `mobile` + `docs` — Матрица: нативный WS / Push / Socket.IO — события ↔ инвалидация RQ; правки `chatsRealtime.ts` под прод; документ в handoff. **depends:** — *(желательно после CH-M5)* · **DoD:** нет двойных коннектов без причины.
+
+  #### Phase P5 — Полировка и v2
+
+  - [ ] **CH-M12.** `mobile` — Скролл диалога: `inverted` FlatList или `scrollToEnd` при новых сообщениях — по UX; не ломать «Загрузить ещё». **depends:** — · **DoD:** QA-сценарий или строка в reflection.
+  - [ ] **CH-M13.** `mobile` — Вложения (фото/клип): кнопки disabled или скрыты до контракта upload API. **depends:** — · **DoD:** нет краша на tap.
+  - [ ] **CH-M14.** `tests` — Прогон матрицы § Edge Cases RFC — минимум тестов из step4. **depends:** по смыслу после ключевых mobile-задач эпика · **DoD:** `pnpm test` green по затронутым suites.
+  - [ ] **CH-M15.** — **Отложено (вне v1 эпика):** MMKV-кэш чатов — отдельный RFC/ADR. **depends:** — · **DoD:** — *(не блокирует закрытие CH-M1–M14)*
 
 - [x] **Пакет: Details (Lingui) + оркестрация Reviews + похожие** [task_id: `details-reviews-product-polish-2026-04-06`; **`/sync_rfc` 2026-04-06**] — **закрыт по запланированному scope** (без опционального **DR-M11**). Иммутабельный снимок: **`/reflect` → `/archive`**.
   - **SoT:** `memory-bank/rfc/rfc-details-reviews-product-polish-2026-04-06.md` (**Status: approved**); **ADR i18n:** `memory-bank/decisions/adr-20260406-listing-details-i18n-boundary-options.md` — **Accepted**, вариант **A** (copy из connected). ✅ **DR-M1** 2026-04-06.
@@ -778,19 +822,18 @@
 ## Backlog (Future Sprints)
 
 - [ ] [high] [discovered-by: van 2026-04-04] **Эпик: Chats — контракт Swagger, WS, бейджи, поиск, локальный слой (MMKV), UX диалога** [task_id: `satib-chats-ux-sync-epic-2026-04-04`; **Level 3–4**]
-  - **RFC:** `memory-bank/rfc/rfc-satib-chats-ux-sync-epic-2026-04-04.md` — ✅ **`/sync_rfc` 2026-04-04:** Document links, **Status: approved for implementation**, ADR + R&D + handoff + **hub** `memory-bank/features/satib-chats-ux-sync-epic-2026-04-04/README.md`.
+  - **RFC:** `memory-bank/rfc/rfc-satib-chats-ux-sync-epic-2026-04-04.md` — ✅ **`/sync_rfc` 2026-04-04** + ✅ **`/microtasks` 2026-04-06:** чеклист **CH-M1–CH-M15** в § **Active Tasks** (родительский пункт с микротасками).
   - **ADR:** `memory-bank/decisions/adr-20260404-satib-chats-client-badges-rq-archive-semantics.md` · **Handoff:** `memory-bank/backend-handoff-chat-service-mobile-2026-04-04.md`
-  - **Микротаски (SoT):** RFC § Execution Plan **CH-M1–CH-M15** → перенос в § **Active Tasks** через **`/microtasks`**.
-  - **Следующий шаг:** **`/microtasks`** → **`/build`**; быстрый slice: **CH-M1–CH-M2**.
+  - **Следующий шаг:** **`/build`** — старт **Sprint A: CH-M1 → CH-M2 → CH-M3**.
   - **SoT API:** [Chat Service swagger.json](https://dev.satib.uz/serverApi/chats/docs/swagger.json).
   - **Краткий gap (код vs OpenAPI):** в `satib/api/chats` **нет** `GET /chats/{id}` (чат+messages одним ответом), `PATCH /chats/{id}/state`, `POST /chats/bulk/state`, `POST|DELETE /chats/{id}/block`, `GET /chats/messages/unread`; UI «заблокировать / удалить чат» в `ChatDialog.connected` — **без реальных мутаций**; `chatsRealtime` слушает `chat.updated` / `message.*` — сверить с серверными именами (в swagger упоминается `chat:stateUpdated`).
   - **Уже есть:** `getChats` (+ filter/search), `createChat`, `getMessages` (cursor/order/search), send/read/delete/edit message, React Query + инвалидация по WS (флаг `EXPO_PUBLIC_SATIB_CHAT_REALTIME=1`).
   - **Профиль:** бейдж «Сообщения» = **число непрочитанных чатов** (`isUnread`), не число сообщений — см. `Profile.connected` `messagesBadgeCount`.
 
-- [ ] [medium] [discovered-by: step2_scan] **Чаты: единая модель бейджа таба** — сейчас `RootNavigator` передаёт `unreadChats` как boolean JSX short-form (**всегда true** при signed-in); параллельно `DataStore` копит `chat.unreadCountByChatId` от `chat:message_received`, но **UI таба это не читает**; профиль использует RQ `getChats`. Нужно: одно SoT (RQ count / DataStore / гибрид) + сброс при открытии чата. [scope: mobile | satib/core]
+- [ ] [medium] [discovered-by: step2_scan] **Чаты: единая модель бейджа таба** — *покрыто эпиком:* **CH-M2** + **CH-M3** в § Active Tasks `satib-chats-ux-sync-epic-2026-04-04` (SoT RQ + вариант A DataStore). Исторический контекст: `RootNavigator` short-form **true**; `DataStore.unreadCountByChatId` не связан с табом; профиль уже на RQ.
 - [ ] [low] [discovered-by: step3_data] **Chat service:** задокументировать тело ответа **`GET /chats/messages/unread`** (в swagger 200 schema пустая) в `memory-bank/` backend-handoff или обновить OpenAPI — иначе тип `UnreadMessagesCountDto` на клиенте остаётся временным. [scope: backend-handoff | mobile]
 
-- [ ] [medium] [discovered-by: step2_scan] **Чаты: матрица realtime-транспортов** — задокументировать и согласовать с бэкендом: `WebSocketManager` (`chat_message` → шина), Push (`chat:message_received`), Socket.IO `chatsRealtime` (`chat.updated`, `message.*`) vs возможные `chat:stateUpdated` из OpenAPI; избежать дублирующих или противоречивых инвалидаций. [scope: mobile | docs | backend-handoff]
+- [ ] [medium] [discovered-by: step2_scan] **Чаты: матрица realtime-транспортов** — *основная работа:* **CH-M5** + **CH-M11** в § Active Tasks эпика чатов. Исторический контекст: `WebSocketManager`, Push, Socket.IO vs `chat:stateUpdated` в OpenAPI.
 
 - [ ] [medium] [discovered-by: reflect] **Сузить инвалидацию `details-preview` при фокусе Details** — сейчас predicate бьёт по всем превью-запросам; оптимизация: после известного `chatId` инвалидировать только `['chats','messages', chatId]` или включить `itemId` в query key. [scope: mobile | tests]
 - [ ] [low] [discovered-by: reflect] **RNTL smoke для `useDetailsExistingChatForAd`** с моком `QueryClient` + `useFocusEffect` (опционально, если pure-модели недостаточно для регрессий wiring). [scope: tests]
@@ -798,6 +841,8 @@
 - [ ] [medium] [discovered-by: archive] **Оптимистичное обновление превью чата на Details** после `sendMessage` до завершения refetch (согласовать с `detailsChatPreviewModel` / ключами RQ). [scope: mobile | ux]
 - [ ] [low] [discovered-by: archive] **Продуктовые метрики:** доля открытий чата из блока превью vs из основной CTA «Написать» на Details. [scope: product | analytics]
 - [ ] [low] [discovered-by: archive] **Maestro / e2e:** сценарий push по чату → обновление превью на Details (стенд + корректный payload `chat:message_received`). [scope: tests]
+
+- [ ] [low] [discovered-by: microtasks] **Чаты: общий хук бейджа/инвалидации** — вынести паттерн «RQ unread для таба + guard на `invalidate` по шине» в `hooks/` или `core/` **только после** появления **второго** потребителя кроме `RootNavigator` (см. RFC § связь с Home playbook; не переносить в `AppWrapper` преждевременно). [scope: mobile]
 
 - [x] [high] [discovered-by: user 2026-04-06] **Пакет: Details (Lingui) + оркестрация Reviews + похожие объявления** [task_id: `details-reviews-product-polish-2026-04-06`] — **RFC:** `memory-bank/rfc/rfc-details-reviews-product-polish-2026-04-06.md` · **Hub:** `memory-bank/features/details-reviews-product-polish-2026-04-06/README.md` · Закрыто в § **Active Tasks** (**DR-M1–M10**, **DR-M12**; **DR-M11** — опционально). Ниже — **архивный** intake (2026-04-06).
   - **1) Lingui на Details и связанных блоках:** хардкод в `Details.connected` / `Details.screen` / организмах `ListingDetailsContent/*` (в т.ч. секции героя, локации, описания, продавец, похожие, ask/report copy где ещё строки не через `t`/`Trans`); выровнять с playbook (строки в connected, готовые пропсы во view). DoD: `pnpm extract` + `compile`, критичные id без пустого `en`.

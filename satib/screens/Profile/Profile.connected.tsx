@@ -7,7 +7,7 @@ import { useTheme } from '@shopify/restyle';
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
-import { chatsApi } from '@/api/chats';
+import { chatsApi, DETAILS_CHATS_LIST_QUERY_KEY } from '@/api/chats';
 import { useNotificationUnreadCountQuery } from '@/api/notification';
 import { ActionModal } from '@/components/Modal/ActionModal';
 import type { SettingsActionRowModel } from '@/components/Molecules/SettingsActionRow';
@@ -41,7 +41,7 @@ export const ProfileScreen = memo(function ProfileScreen() {
   const { visible: logoutModalVisible, show: showLogoutModal, hide: hideLogoutModal } = useModalVisible();
   const notificationUnreadQuery = useNotificationUnreadCountQuery({ enabled: isSignedIn });
   const chatsListQuery = useQuery({
-    queryKey: ['chats', 'list', { filter: 'all', search: '' }] as const,
+    queryKey: DETAILS_CHATS_LIST_QUERY_KEY,
     queryFn: () => chatsApi.getChats({ filter: 'all', search: '' }),
     enabled: isSignedIn,
     staleTime: 10_000,

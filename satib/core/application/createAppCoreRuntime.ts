@@ -1,5 +1,5 @@
 import type { EventBus } from '@/core/events';
-import { chatMessageReceived, authForceLogout } from '@/core/datastore/actions';
+import { authForceLogout } from '@/core/datastore/actions';
 import { createDataStore, type IDataStore } from '@/core/datastore/DataStore';
 import { PushRouter } from '@/core/push/PushRouter';
 import { createSyncStorage, type ISyncStorageAdapter } from '@/core/storage';
@@ -66,16 +66,7 @@ export function createAppCoreRuntime(deps: AppCoreRuntimeDeps): AppCoreRuntime {
       })
     );
 
-    unsubs.push(
-      deps.eventBus.on('chat:message_received', (payload) => {
-        dataStore.dispatch(
-          chatMessageReceived({
-            chatId: payload.chatId,
-            messageId: payload.messageId,
-          })
-        );
-      })
-    );
+    // chat:message_received: RQ invalidation only (useChatsQuerySyncOnChatEvents); DataStore unread — ADR вариант A.
 
     unsubs.push(
       deps.eventBus.on('auth:unauthorized', () => {

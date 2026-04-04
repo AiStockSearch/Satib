@@ -9,6 +9,7 @@ import 'react-native-gesture-handler';
 import 'react-native-reanimated';
 import { StyleSheet, View } from 'react-native';
 
+import { useChatsTabUnreadIndicator } from '@/api/chats';
 import { AppBottomTabs } from '@/components/AppBottomTabs';
 import { useColorScheme } from '@/components/useColorScheme';
 import { useAuth } from '@/navigation/auth/AuthContext';
@@ -43,6 +44,7 @@ function getActiveAppTabFromRootState(): 'Home' | 'Favorites' | 'Chats' | 'Profi
 export function RootNavigator() {
   const colorScheme = useColorScheme();
   const { isSignedIn, isAuthResolved } = useAuth();
+  const unreadChats = useChatsTabUnreadIndicator(isSignedIn);
   const [, forceRerender] = useState(0);
 
   const handleStateChange = useCallback(() => {
@@ -101,7 +103,7 @@ export function RootNavigator() {
         <AppBottomTabs
           ref={appBottomTabsRef}
           activeTab={getActiveAppTabFromRootState()}
-          unreadChats
+          unreadChats={unreadChats}
           onCtaPress={() => {
             if (!rootNavigationRef.isReady()) return;
             trackCtaPress();
