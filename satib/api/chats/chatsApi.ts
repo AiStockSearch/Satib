@@ -20,6 +20,57 @@ export type CreateChatResponseDto = {
   sellerId?: string;
 };
 
+function coerceChatIdValue(v: unknown): string {
+  if (typeof v === 'string' && v.trim().length > 0) return v.trim();
+  if (typeof v === 'number' && Number.isFinite(v)) return String(Math.trunc(v));
+  return '';
+}
+
+function pickChatIdFromRecord(obj: Record<string, unknown>): string {
+  for (const key of ['chatId', 'id', 'chat_id']) {
+    const id = coerceChatIdValue(obj[key]);
+    if (id) return id;
+  }
+  return '';
+}
+
+/** Разные бэкенды отдают id чата в корне, в `data`, или только как `chat_id`. */
+export function extractChatIdFromCreateChatPayload(body: unknown): string {
+  if (!body || typeof body !== 'object') return '';
+  const o = body as Record<string, unknown>;
+  const direct = pickChatIdFromRecord(o);
+  if (direct) return direct;
+  const inner = o.data;
+  if (inner && typeof inner === 'object') return pickChatIdFromRecord(inner as Record<string, unknown>);
+  return '';
+}
+
+export function mergeCreateChatResponse(body: unknown, requestAdId: string): CreateChatResponseDto {
+  const chatId = extractChatIdFromCreateChatPayload(body);
+  let adId = requestAdId.trim();
+  if (body && typeof body === 'object') {
+    const o = body as Record<string, unknown>;
+    if (typeof o.adId === 'string' && o.adId.trim()) adId = o.adId.trim();
+    const inner = o.data;
+    if (inner && typeof inner === 'object') {
+      const d = inner as Record<string, unknown>;
+      if (typeof d.adId === 'string' && d.adId.trim()) adId = d.adId.trim();
+    }
+  }
+  const rest =
+    body && typeof body === 'object' && body !== null ? (body as Partial<CreateChatResponseDto>) : {};
+  const fallbackChatId =
+    chatId ||
+    coerceChatIdValue(rest.chatId) ||
+    coerceChatIdValue(rest.id) ||
+    '';
+  return {
+    ...(rest as CreateChatResponseDto),
+    chatId: fallbackChatId,
+    adId,
+  };
+}
+
 export type ChatAdSnapshotDto = {
   id: string;
   title: string | null;
@@ -93,9 +144,14 @@ export function createChatsApi(deps: ChatsApiDeps = {}) {
   async function createChat(adId: string): Promise<CreateChatResponseDto> {
     const payload: CreateChatDto = { adId };
     if (shouldLog) logger.info('chats.create.request', redactFields({ adId }));
-    const resp = await http.post<CreateChatResponseDto>(getCreateChatPath(), payload);
-    if (shouldLog) logger.info('chats.create.response', redactFields({ status: resp.status, chatId: resp.data?.chatId, adId }));
-    return resp.data;
+    const resp = await http.post<unknown>(getCreateChatPath(), payload);
+    const merged = mergeCreateChatResponse(resp.data, adId);
+    if (shouldLog)
+      logger.info(
+        'chats.create.response',
+        redactFields({ status: resp.status, chatId: merged.chatId, adId: merged.adId })
+      );
+    return merged;
   }
 
   async function getMessages(chatId: string, params: GetMessagesParams = {}): Promise<MessageDto[]> {

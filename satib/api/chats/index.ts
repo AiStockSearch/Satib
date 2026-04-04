@@ -1,4 +1,4 @@
-export { chatsApi, createChatsApi } from './chatsApi';
+export { chatsApi, createChatsApi, extractChatIdFromCreateChatPayload, mergeCreateChatResponse } from './chatsApi';
 export type {
   ChatAdSnapshotDto,
   ChatListItemDto,
