@@ -1,9 +1,10 @@
 # Active Context
 
-**Updated:** 2026-04-06 (**/build** Crystal **E-M2** + **E-M3** production)
+**Updated:** 2026-04-06 (**/reflect** `details-existing-chat-preview-2026-04-06`)
 
 ## Current Focus
 
+- **Завершена рефлексия:** **`details-existing-chat-preview-2026-04-06`** — артефакты в `reflection/`, `decisions/adr-20260406-details-chat-preview-react-query-sync.md`, `creative/rnd-details-chat-preview-invalidation-2026-04-06.md`, cursor proposal; следующий шаг по задаче: **`/archive`**.
 - **Активная задача (sprint):** **`crystal-phase-e-residual-2026-04-06`** — закрытие **Crystal Phase E**, микротаски **E-M0–E-M6** в `memory-bank/tasks.md` § Active Tasks; SoT RFC `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md` §Phase E.
 - **/build 2026-04-06:** ✅ **E-M0**, ✅ **E-M1** (prod), ✅ **E-M2** (prod screens N/S/P), ✅ **E-M3** (prod `satib/screens` + Organisms без test/fixture), ✅ **E-M4**; дальше **E-M5** (fixtures/tests hex) → **E-M6** (RFC-таблица + progress).
 - **Архив (последний):** `reviews-hub-2026-04-05` → `memory-bank/archive/2026-04-06T1200-reviews-hub-2026-04-05/README.md` (также: profile bundle `…2100-profile-stack-balance-rntl-notifications-deeplink-2026-04-04/`).
@@ -11,9 +12,9 @@
 
 ## Next Steps
 
-1. **`/build`** по чеклисту **E-M0 → E-M6** (или выбрать первый незакрытый M).
-2. Опционально: **`/van`** — другая задача, если Crystal E не приоритет.
-3. Опционально: **`/change-cursor`** по `cursor-update-proposal-reviews-hub-2026-04-05.md` или `cursor-update-proposal-profile-stack-balance-rntl-notifications-deeplink-2026-04-04.md`.
+1. **`/archive`** для **`details-existing-chat-preview-2026-04-06`** (снапшот memory-bank + ссылка на коммиты в ветке).
+2. **`/build`** по чеклисту **E-M0 → E-M6** (или выбрать первый незакрытый M).
+3. Опционально: **`/change-cursor`** по `cursor-update-proposal-details-existing-chat-preview-2026-04-06.md`, `cursor-update-proposal-reviews-hub-2026-04-05.md`, или profile bundle proposal.
 
 ## Notes
 

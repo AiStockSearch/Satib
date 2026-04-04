@@ -83,6 +83,14 @@
   - **Код:** `satib/screens/Reviews/*`, `satib/api/reviews/*`, `ReviewReplyModal`, `Reviews.integration.fixture.tsx`
   - **Backlog (не закрыто в эпике):** `GET /reviews/by-buyer` на бэкенде; интеграционный тест report-chain; ~~refactor `useReviewsHubFlow`~~ → закрыто в **`details-reviews-product-polish-2026-04-06` (DR-M8)**; см. § Backlog + снимок `tasks-2026-04-06-reviews-hub-snapshot.md` в архиве
 
+- [x] **Details: превью чата с продавцом + React Query sync (focus / push / WS)** [task_id: `details-existing-chat-preview-2026-04-06`; Level 2]
+  - **Reflection:** `memory-bank/reflection/reflection-details-existing-chat-preview-2026-04-06.md`
+  - **ADR:** `memory-bank/decisions/adr-20260406-details-chat-preview-react-query-sync.md`
+  - **R&D:** `memory-bank/creative/rnd-details-chat-preview-invalidation-2026-04-06.md`
+  - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-details-existing-chat-preview-2026-04-06.md`
+  - **Код:** `useDetailsExistingChatForAd`, `detailsChatPreviewModel`, `chatsQueriesInvalidate`, `useChatsQuerySyncOnChatEvents`, `AppWrapper`, `ListingDetailsAskSection/*`, `chatsRealtime`
+  - **Следующий шаг:** `/archive` → `memory-bank/archive/…-details-existing-chat-preview-2026-04-06/` (при готовности ветки)
+
 ## Reflect complete (2026-04-03)
 
 - [x] **Notifications: A5 debounce `notifications:invalidate` (React Query)** [task_id: `notifications-invalidate-debounce-2026-04-03`]
@@ -768,6 +776,10 @@
 ---
 
 ## Backlog (Future Sprints)
+
+- [ ] [medium] [discovered-by: reflect] **Сузить инвалидацию `details-preview` при фокусе Details** — сейчас predicate бьёт по всем превью-запросам; оптимизация: после известного `chatId` инвалидировать только `['chats','messages', chatId]` или включить `itemId` в query key. [scope: mobile | tests]
+- [ ] [low] [discovered-by: reflect] **RNTL smoke для `useDetailsExistingChatForAd`** с моком `QueryClient` + `useFocusEffect` (опционально, если pure-модели недостаточно для регрессий wiring). [scope: tests]
+- [ ] [low] [discovered-by: reflect] **Документ: feature hub или ссылка в RFC Details** на сценарий ask-seller preview + push sync (для онбординга и QA). [scope: docs | product]
 
 - [x] [high] [discovered-by: user 2026-04-06] **Пакет: Details (Lingui) + оркестрация Reviews + похожие объявления** [task_id: `details-reviews-product-polish-2026-04-06`] — **RFC:** `memory-bank/rfc/rfc-details-reviews-product-polish-2026-04-06.md` · **Hub:** `memory-bank/features/details-reviews-product-polish-2026-04-06/README.md` · Закрыто в § **Active Tasks** (**DR-M1–M10**, **DR-M12**; **DR-M11** — опционально). Ниже — **архивный** intake (2026-04-06).
   - **1) Lingui на Details и связанных блоках:** хардкод в `Details.connected` / `Details.screen` / организмах `ListingDetailsContent/*` (в т.ч. секции героя, локации, описания, продавец, похожие, ask/report copy где ещё строки не через `t`/`Trans`); выровнять с playbook (строки в connected, готовые пропсы во view). DoD: `pnpm extract` + `compile`, критичные id без пустого `en`.

@@ -4,6 +4,10 @@
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
+### Reflect (2026-04-06) — `details-existing-chat-preview-2026-04-06`
+
+- [ADR-20260406-details-chat-preview](decisions/adr-20260406-details-chat-preview-react-query-sync.md) — React Query sync для превью чата на Details: глобальный мост `chat:message_received`, focus invalidate, общий helper с WS; pure model для строк превью (2026-04-06)
+
 ### Build (2026-04-06) — `details-reviews-product-polish-2026-04-06` — **DR-M12** (close-out)
 
 - **Статус:** эпик **закрыт по запланированному scope** в `memory-bank/tasks.md` (**[x]** на пакете); выполнены **DR-M1–M10**, **DR-M12**. **DR-M11** (клиентский fallback «похожие») — **не входит** в закрытие; остаётся follow-up после QA по **`backend-handoff-ads-details-similar-items-2026-04-06.md`**.
