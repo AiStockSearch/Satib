@@ -330,11 +330,11 @@ msgstr ""
 msgid "Адрес компании"
 msgstr ""
 
-#: screens/Details/Details.connected.tsx:141
+#: screens/Details/Details.connected.tsx:82
 msgid "Адрес не указан"
 msgstr "Address not specified"
 
-#: screens/Details/Details.connected.tsx:160
+#: screens/Details/Details.connected.tsx:103
 msgid "Активность не указана"
 msgstr "Activity not specified"
 
@@ -371,7 +371,7 @@ msgstr ""
 msgid "Бонусы"
 msgstr ""
 
-#: screens/Details/hooks/useDetailsListingHandlers.ts:58
+#: screens/Details/hooks/useDetailsListingHandlers.ts:60
 msgid "В ответе бэкенда нет номера телефона продавца."
 msgstr "The seller phone number is missing from the server response."
 
@@ -404,8 +404,8 @@ msgid "Ваше местоположение"
 msgstr ""
 
 #: screens/Details/Details.connected.tsx:74
-msgid "Ваше сообщение отправлено продавцу. Хотите перейти в чат и посмотреть ответ?"
-msgstr "Your message was sent to the seller. Open chat to see the reply?"
+#~ msgid "Ваше сообщение отправлено продавцу. Хотите перейти в чат и посмотреть ответ?"
+#~ msgstr "Your message was sent to the seller. Open chat to see the reply?"
 
 #: screens/SignInSmsConfirm/useSignInSmsConfirmFlow.ts:145
 msgid "Введите 4 цифры"
@@ -543,7 +543,7 @@ msgstr ""
 msgid "Все сохранённые поиски будут удалены."
 msgstr ""
 
-#: screens/Details/Details.connected.tsx:155
+#: screens/Details/Details.connected.tsx:98
 msgid "Все характеристики"
 msgstr "All specifications"
 
@@ -563,7 +563,8 @@ msgstr ""
 msgid "вчера в {time}"
 msgstr "Yesterday at {time}"
 
-#: screens/Reviews/Reviews.connected.tsx:87
+#: screens/Details/Details.connected.tsx:108
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:106
 msgid "Вы"
 msgstr ""
 
@@ -571,11 +572,11 @@ msgstr ""
 msgid "Вы действительно хотите завершить текущую сессию?"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:158
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:177
 msgid "Вы ещё не оставляли отзывы"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:254
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:310
 msgid "Вы уже оставляли отзыв к этому объявлению."
 msgstr ""
 
@@ -603,7 +604,6 @@ msgid "Выберите способ пополнения"
 msgstr ""
 
 #: components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx:38
-#: screens/Details/Details.connected.tsx:96
 msgid "Выберите хотя бы одну причину"
 msgstr "Select at least one reason"
 
@@ -638,11 +638,10 @@ msgid "Город, область"
 msgstr ""
 
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:131
-#: screens/Details/Details.connected.tsx:111
 #: screens/EditContacts/useEditContactsFlow.ts:225
 #: screens/EditEmail/useEditEmailFlow.ts:114
 #: screens/RequisitesSettings/RequisitesSettings.connected.tsx:48
-#: screens/Reviews/Reviews.connected.tsx:250
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:300
 msgid "Готово"
 msgstr "Done"
 
@@ -666,7 +665,7 @@ msgstr "day"
 #~ msgid "Детали"
 #~ msgstr "Details"
 
-#: screens/Details/hooks/useDetailsListingHandlers.ts:99
+#: screens/Details/hooks/useDetailsListingHandlers.ts:104
 msgid "Для объявления не указано расположение на карте."
 msgstr "No map location is set for this listing."
 
@@ -678,7 +677,7 @@ msgstr "days"
 msgid "дня"
 msgstr "days"
 
-#: screens/Details/Details.connected.tsx:128
+#: screens/Details/Details.connected.tsx:67
 msgid "Добавить в избранное"
 msgstr "Add to favorites"
 
@@ -714,8 +713,12 @@ msgstr ""
 msgid "Дома и дачи"
 msgstr ""
 
+#: screens/Details/Details.connected.tsx:112
+msgid "Доставлено"
+msgstr ""
+
 #: screens/Details/utils/listingReportComplaint.ts:34
-#: screens/Reviews/Reviews.connected.tsx:417
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:503
 msgid "Другое"
 msgstr "Other"
 
@@ -746,19 +749,19 @@ msgid "Если у вас есть вопросы или предложения,
 msgstr ""
 
 #: screens/Details/Details.connected.tsx:107
-msgid "Жалоба отправлена"
-msgstr "Report submitted"
+#~ msgid "Жалоба отправлена"
+#~ msgstr "Report submitted"
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:131
 msgid "За городом, охраняемый посёлок"
 msgstr ""
 
-#: screens/Details/Details.connected.tsx:64
+#: screens/Details/Details.connected.tsx:58
 msgid "Загружаем объявление…"
 msgstr "Loading listing…"
 
-#: screens/Reviews/Reviews.connected.tsx:178
-#: screens/Reviews/Reviews.connected.tsx:196
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:197
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:224
 msgid "Загружаем отзывы…"
 msgstr ""
 
@@ -781,7 +784,7 @@ msgstr ""
 #: components/Modal/CreateReviewModal/CreateReviewModal.connected.tsx:31
 #: components/Modal/ListingActionsModal/ListingActionsModal.connected.tsx:21
 #: components/Modal/PaymentMethodModal/PaymentMethodModal.connected.tsx:90
-#: components/Modal/ReviewActionsModal/ReviewActionsModal.connected.tsx:38
+#: components/Modal/ReviewActionsModal/ReviewActionsModal.connected.tsx:36
 #: components/Modal/ReviewReplyModal/ReviewReplyModal.connected.tsx:27
 #: components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx:34
 #: components/Modal/SearchableListModal/SearchableListModal.connected.tsx:132
@@ -791,14 +794,11 @@ msgstr ""
 #: screens/Chats/Chats.connected.tsx:191
 #: screens/Chats/Chats.connected.tsx:202
 #: screens/CreateListingScreen.tsx:67
-#: screens/Details/Details.connected.tsx:120
+#: screens/Details/Details.connected.tsx:95
 #: screens/Home/Home.connected.tsx:52
 #: screens/Notifications/Notifications.connected.tsx:44
 #: screens/Payments/components/PaymentsSearchModal/PaymentsSearchModal.tsx:59
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:145
-#: screens/Reviews/Reviews.connected.tsx:342
-#: screens/Reviews/Reviews.connected.tsx:348
-#: screens/Reviews/Reviews.connected.tsx:353
 msgid "Закрыть"
 msgstr "Close"
 
@@ -806,11 +806,11 @@ msgstr "Close"
 msgid "Заполните имя или местоположение"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:498
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:584
 msgid "Здесь видны только ваши отзывы к продавцам"
 msgstr ""
 
-#: screens/Details/Details.connected.tsx:163
+#: screens/Details/Details.connected.tsx:106
 msgid "Здравствуйте!"
 msgstr "Hello!"
 
@@ -889,8 +889,8 @@ msgstr "Delivery channels"
 msgid "Каналы доставки синхронизируются с сервером. Категории ниже хранятся только на этом устройстве."
 msgstr "Delivery channels sync with the server. Categories below are stored only on this device."
 
-#: screens/Details/Details.connected.tsx:149
-#: screens/Details/hooks/useDetailsListingHandlers.ts:98
+#: screens/Details/Details.connected.tsx:90
+#: screens/Details/hooks/useDetailsListingHandlers.ts:103
 msgid "Карта недоступна"
 msgstr "Map unavailable"
 
@@ -915,7 +915,7 @@ msgstr ""
 msgid "Квартиры"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:157
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:176
 msgid "Когда покупатели оставят оценки, они появятся здесь."
 msgstr ""
 
@@ -925,11 +925,10 @@ msgstr ""
 
 #: components/Modal/CreateReviewModal/CreateReviewModal.connected.tsx:36
 #: components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx:39
-#: screens/Details/Details.connected.tsx:97
 msgid "Комментарий"
 msgstr "Comment"
 
-#: screens/Reviews/Reviews.connected.tsx:388
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:429
 msgid "Комментарий будет удалён без возможности восстановления."
 msgstr ""
 
@@ -968,11 +967,11 @@ msgid "Личный кабинет"
 msgstr "Profile"
 
 #: screens/Details/utils/listingReportComplaint.ts:26
-#: screens/Reviews/Reviews.connected.tsx:414
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:500
 msgid "Ложная информация"
 msgstr "False information"
 
-#: screens/Details/Details.connected.tsx:162
+#: screens/Details/Details.connected.tsx:105
 msgid "Медиафайлы отсутствуют"
 msgstr "No media files"
 
@@ -1005,11 +1004,11 @@ msgid "Мои объявления"
 msgstr ""
 
 #: screens/Profile/Profile.connected.tsx:64
-#: screens/Reviews/Reviews.connected.tsx:488
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:574
 msgid "Мои отзывы"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:528
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:619
 msgid "Мои оценки"
 msgstr ""
 
@@ -1040,8 +1039,12 @@ msgid "Мы обеспечиваем высокий уровень защиты 
 msgstr ""
 
 #: screens/Details/Details.connected.tsx:85
-msgid "Мы проверим жалобу и примем меры при нарушении правил сервиса."
-msgstr "We will review the report and take action if the rules were violated."
+#~ msgid "Мы проверим жалобу и примем меры при нарушении правил сервиса."
+#~ msgstr "We will review the report and take action if the rules were violated."
+
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:293
+msgid "Мы проверим текст и опубликуем отзыв после проверки."
+msgstr ""
 
 #: screens/About/About.connected.tsx:54
 msgid "Мы стремимся сделать процесс покупки и продажи удобным, безопасным и приятным для каждого пользователя. Satib — это место, где вы можете найти все, что вам нужно, и предложить свои товары и услуги другим"
@@ -1063,7 +1066,7 @@ msgstr ""
 msgid "На карте в области"
 msgstr ""
 
-#: screens/Details/Details.connected.tsx:146
+#: screens/Details/Details.connected.tsx:87
 msgid "На карте отмечено место объявления. Нажмите «Показать на карте», чтобы приблизить и посмотреть точку."
 msgstr "The listing location is marked on the map. Tap “Show on map” to zoom in and view the pin."
 
@@ -1096,7 +1099,7 @@ msgstr "Back"
 msgid "Название, № заказа или объявление"
 msgstr ""
 
-#: screens/Details/Details.connected.tsx:139
+#: screens/Details/Details.connected.tsx:80
 msgid "Написать"
 msgstr "Message"
 
@@ -1109,7 +1112,7 @@ msgstr ""
 msgid "Например, +998901234567"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:416
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:502
 msgid "Нарушает правила платформы"
 msgstr ""
 
@@ -1152,15 +1155,19 @@ msgstr ""
 msgid "Не нашли ответ?"
 msgstr ""
 
+#: screens/Details/Details.connected.tsx:113
+msgid "Не прочитано"
+msgstr ""
+
 #: screens/NotificationsSettings/NotificationsSettings.connected.tsx:130
 msgid "Не удалось загрузить каналы. Проверьте сеть и попробуйте снова."
 msgstr "Could not load channels. Check your network and try again."
 
-#: screens/Details/Details.connected.tsx:62
+#: screens/Details/Details.connected.tsx:56
 msgid "Не удалось загрузить объявление"
 msgstr "Could not load listing"
 
-#: screens/Reviews/Reviews.connected.tsx:149
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:168
 msgid "Не удалось загрузить отзывы"
 msgstr ""
 
@@ -1181,23 +1188,23 @@ msgid "Не удалось определить координаты. Попро
 msgstr ""
 
 #: screens/Details/hooks/useDetailsAskSellerFlow.ts:37
-msgid "Не удалось определить чат. Откройте чат через кнопку «Написать»."
-msgstr "Could not resolve the chat. Open it using the \"Message\" button."
+#~ msgid "Не удалось определить чат. Откройте чат через кнопку «Написать»."
+#~ msgstr "Could not resolve the chat. Open it using the \"Message\" button."
 
 #: screens/MyWallet/MyWallet.connected.tsx:234
 msgid "Не удалось открыть оплату"
 msgstr ""
 
-#: screens/Details/hooks/useDetailsListingHandlers.ts:73
 #: screens/Details/hooks/useDetailsListingHandlers.ts:80
+#: screens/Details/hooks/useDetailsListingHandlers.ts:87
 msgid "Не удалось открыть чат. Попробуйте ещё раз."
 msgstr "Could not open chat. Please try again."
 
 #: screens/Details/Details.connected.tsx:118
-msgid "Не удалось отправить жалобу"
-msgstr "Could not submit report"
+#~ msgid "Не удалось отправить жалобу"
+#~ msgstr "Could not submit report"
 
-#: screens/Reviews/Reviews.connected.tsx:238
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:275
 msgid "Не удалось отправить жалобу."
 msgstr ""
 
@@ -1205,15 +1212,19 @@ msgstr ""
 msgid "Не удалось отправить жалобу. Попробуйте ещё раз."
 msgstr "Could not submit report. Please try again."
 
-#: screens/Reviews/Reviews.connected.tsx:224
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:256
 msgid "Не удалось отправить ответ."
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:257
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:318
 msgid "Не удалось отправить отзыв."
 msgstr ""
 
-#: screens/Details/hooks/useDetailsAskSellerFlow.ts:66
+#: screens/Details/hooks/useDetailsAskSellerFlow.ts:39
+msgid "Не удалось отправить сообщение или открыть чат. Проверьте, что вы не автор объявления, и повторите позже."
+msgstr ""
+
+#: screens/Details/hooks/useDetailsAskSellerFlow.ts:26
 msgid "Не удалось отправить сообщение. Попробуйте ещё раз."
 msgstr "Could not send message. Please try again."
 
@@ -1235,11 +1246,11 @@ msgstr ""
 msgid "Не удалось удалить аккаунт"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:329
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:400
 msgid "Не удалось удалить комментарий."
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:315
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:381
 msgid "Не удалось удалить отзыв."
 msgstr ""
 
@@ -1272,11 +1283,11 @@ msgstr ""
 msgid "Непрочитанные"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:122
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:141
 msgid "Нет отзывов"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:160
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:179
 msgid "Нет отзывов об этом продавце"
 msgstr ""
 
@@ -1344,7 +1355,7 @@ msgstr ""
 #~ msgid "Обновлено в"
 #~ msgstr "Updated at"
 
-#: screens/Reviews/Reviews.connected.tsx:527
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:618
 msgid "Обо мне"
 msgstr ""
 
@@ -1356,20 +1367,19 @@ msgstr ""
 msgid "Объявления"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:497
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:583
 msgid "Ознакомьтесь с отзывами перед покупкой"
 msgstr ""
 
-#: screens/Details/Details.connected.tsx:150
+#: screens/Details/Details.connected.tsx:91
 msgid "Описание"
 msgstr "Description"
 
-#: screens/Details/Details.connected.tsx:151
+#: screens/Details/Details.connected.tsx:92
 msgid "Описание не указано."
 msgstr "No description provided."
 
 #: components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx:40
-#: screens/Details/Details.connected.tsx:98
 msgid "Опишите причину жалобы"
 msgstr "Describe the issue"
 
@@ -1378,16 +1388,18 @@ msgstr "Describe the issue"
 msgid "Оплатить {0}"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:550
+#: screens/Details/Details.connected.tsx:115
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:205
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:641
 msgid "Оставить отзыв"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:340
-#: screens/Reviews/Reviews.connected.tsx:516
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:442
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:602
 msgid "Ответить"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:499
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:585
 msgid "Отвечайте на отзывы, чтобы повысить доверие"
 msgstr ""
 
@@ -1395,43 +1407,47 @@ msgstr ""
 msgid "Отдалить карту"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:123
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:142
 msgid "отзыв"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:377
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:422
 msgid "Отзыв будет удалён без возможности восстановления."
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:250
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:292
+msgid "Отзыв на модерации"
+msgstr ""
+
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:301
 msgid "Отзыв отправлен."
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:413
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:499
 msgid "Отзыв содержит оскорбления или грубость"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:124
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:143
 msgid "отзыва"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:125
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:144
 msgid "отзывов"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:159
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:178
 msgid "Отзывы к продавцам после покупки отображаются в этом списке."
 msgstr ""
 
-#: screens/Details/Details.connected.tsx:159
+#: screens/Details/Details.connected.tsx:102
 msgid "Отзывы о продавце"
 msgstr "Seller reviews"
 
-#: screens/Reviews/Reviews.connected.tsx:493
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:579
 msgid "Отзывы покупателей о вас"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:488
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:574
 msgid "Отзывы продавца"
 msgstr ""
 
@@ -1451,16 +1467,22 @@ msgstr ""
 msgid "Открыть Details"
 msgstr "Open Details"
 
+#: screens/Details/Details.connected.tsx:96
+msgid "Открыть изображение во весь экран"
+msgstr ""
+
+#: screens/Details/Details.connected.tsx:71
+msgid "Открыть чат"
+msgstr ""
+
 #: components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx:42
 #: screens/advertisement-screen/components/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:90
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:132
-#: screens/Details/Details.connected.tsx:87
-#: screens/Details/Details.connected.tsx:100
 #: screens/Favorites/Favorites.connected.tsx:200
 #: screens/MyWallet/MyWallet.connected.tsx:237
 #: screens/Profile/Profile.connected.tsx:220
-#: screens/Reviews/Reviews.connected.tsx:379
-#: screens/Reviews/Reviews.connected.tsx:390
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:424
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:431
 #: screens/Settings/Settings.connected.tsx:148
 msgid "Отмена"
 msgstr "Cancel"
@@ -1470,8 +1492,6 @@ msgid "Отправить"
 msgstr ""
 
 #: components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx:41
-#: screens/Details/Details.connected.tsx:86
-#: screens/Details/Details.connected.tsx:99
 msgid "Отправить жалобу"
 msgstr "Submit report"
 
@@ -1496,7 +1516,7 @@ msgstr ""
 msgid "Оценка"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:492
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:578
 msgid "Оценки, которые вы ставите продавцам"
 msgstr ""
 
@@ -1516,15 +1536,15 @@ msgstr ""
 msgid "Очистить поиск"
 msgstr ""
 
-#: screens/Details/hooks/useDetailsAskSellerFlow.ts:65
-#: screens/Details/hooks/useDetailsListingHandlers.ts:72
-#: screens/Details/hooks/useDetailsListingHandlers.ts:87
+#: screens/Details/hooks/useDetailsAskSellerFlow.ts:77
+#: screens/Details/hooks/useDetailsListingHandlers.ts:79
+#: screens/Details/hooks/useDetailsListingHandlers.ts:92
 #: screens/Details/hooks/useDetailsScreenData.ts:116
-#: screens/Reviews/Reviews.connected.tsx:224
-#: screens/Reviews/Reviews.connected.tsx:238
-#: screens/Reviews/Reviews.connected.tsx:257
-#: screens/Reviews/Reviews.connected.tsx:315
-#: screens/Reviews/Reviews.connected.tsx:329
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:255
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:274
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:317
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:380
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:399
 msgid "Ошибка"
 msgstr "Error"
 
@@ -1557,14 +1577,18 @@ msgid "Перейти в центр города"
 msgstr ""
 
 #: screens/Details/Details.connected.tsx:76
-msgid "Перейти в чат"
-msgstr "Go to chat"
+#~ msgid "Перейти в чат"
+#~ msgstr "Go to chat"
 
 #: screens/ProfileScreen.tsx:15
 #~ msgid "Переключить язык"
 #~ msgstr "Switch language"
 
-#: screens/Details/hooks/useDetailsListingHandlers.ts:122
+#: screens/Details/Details.connected.tsx:70
+msgid "Переписка с продавцом"
+msgstr ""
+
+#: screens/Details/hooks/useDetailsListingHandlers.ts:127
 msgid "Переход на страницу продавца будет подключен отдельным экраном."
 msgstr "The seller profile screen will be added in a future update."
 
@@ -1594,7 +1618,7 @@ msgstr ""
 msgid "Повторить"
 msgstr "Retry"
 
-#: screens/Details/Details.connected.tsx:127
+#: screens/Details/Details.connected.tsx:66
 msgid "Поделиться"
 msgstr "Share"
 
@@ -1614,30 +1638,30 @@ msgstr ""
 msgid "Подтверждение"
 msgstr ""
 
-#: screens/Details/Details.connected.tsx:164
-#: screens/Reviews/Reviews.connected.tsx:352
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:444
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:453
 msgid "Пожаловаться"
 msgstr "Report"
 
 #: screens/Details/Details.connected.tsx:94
-msgid "Пожаловаться на объявление"
-msgstr "Report listing"
+#~ msgid "Пожаловаться на объявление"
+#~ msgstr "Report listing"
 
 #: screens/Details/Details.connected.tsx:84
-msgid "Пожаловаться на объявление?"
-msgstr "Report this listing?"
+#~ msgid "Пожаловаться на объявление?"
+#~ msgstr "Report this listing?"
 
 #: components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx:36
 msgid "Пожаловаться на отзыв"
 msgstr ""
 
-#: screens/Details/Details.connected.tsx:138
+#: screens/Details/Details.connected.tsx:79
 msgid "Позвонить"
 msgstr "Call"
 
 #: screens/Details/Details.connected.tsx:77
-msgid "Позже"
-msgstr "Later"
+#~ msgid "Позже"
+#~ msgstr "Later"
 
 #: wrapper/AppHeader/AppHeader.tsx:81
 msgid "Поиск"
@@ -1666,19 +1690,20 @@ msgstr ""
 msgid "Поиск..."
 msgstr "Search..."
 
-#: screens/Reviews/Reviews.connected.tsx:156
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:175
 msgid "Пока нет отзывов о вас"
 msgstr ""
 
-#: screens/Details/Details.connected.tsx:148
+#: screens/Details/Details.connected.tsx:89
 msgid "Показать на карте"
 msgstr "Show on map"
 
-#: screens/Reviews/Reviews.connected.tsx:161
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:180
 msgid "Покупатели ещё не оставили оценок."
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:86
+#: screens/Details/Details.connected.tsx:110
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:105
 msgid "Покупатель"
 msgstr ""
 
@@ -1712,12 +1737,19 @@ msgstr ""
 msgid "Помощь"
 msgstr ""
 
-#: screens/Details/Details.connected.tsx:119
 #: screens/MyWallet/MyWallet.connected.tsx:227
 #: screens/NotificationsSettings/NotificationsSettings.connected.tsx:207
 #: screens/NotificationsSettings/NotificationsSettings.connected.tsx:215
 #: screens/RequisitesSettings/RequisitesSettings.connected.tsx:60
 #: screens/RequisitesSettings/RequisitesSettings.connected.tsx:68
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:257
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:276
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:294
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:302
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:311
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:319
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:382
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:401
 #: screens/Settings/Settings.connected.tsx:46
 msgid "Понятно"
 msgstr "OK"
@@ -1758,11 +1790,11 @@ msgstr ""
 msgid "Потратить {bonusCountLabel}"
 msgstr ""
 
-#: screens/Details/Details.connected.tsx:131
+#: screens/Details/Details.connected.tsx:72
 msgid "Похожие объявления"
 msgstr "Similar listings"
 
-#: screens/Details/Details.connected.tsx:166
+#: screens/Details/Details.connected.tsx:117
 msgid "Похожих объявлений пока нет — блок заполняется, когда бэкенд отдаёт список в ответе карточки."
 msgstr "No similar listings yet — this block fills when the API returns a list on the listing response."
 
@@ -1778,7 +1810,6 @@ msgid "Применить"
 msgstr ""
 
 #: components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx:37
-#: screens/Details/Details.connected.tsx:95
 msgid "Причина жалобы"
 msgstr "Reason for report"
 
@@ -1799,7 +1830,7 @@ msgstr ""
 msgid "Проверьте интернет-соединение и попробуйте ещё раз"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:155
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:174
 msgid "Проверьте подключение к интернету и нажмите «Обновить»."
 msgstr ""
 
@@ -1807,13 +1838,14 @@ msgstr ""
 msgid "Проверьте подключение к интернету и повторите попытку"
 msgstr ""
 
-#: screens/Details/Details.connected.tsx:63
-#: screens/Reviews/Reviews.connected.tsx:150
+#: screens/Details/Details.connected.tsx:57
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:169
 msgid "Проверьте сеть и нажмите «Обновить»."
 msgstr "Check your network and tap \"Refresh\"."
 
-#: screens/Details/Details.connected.tsx:157
-#: screens/Reviews/Reviews.connected.tsx:54
+#: screens/Details/Details.connected.tsx:100
+#: screens/Details/Details.connected.tsx:109
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:66
 msgid "Продавец"
 msgstr "Seller"
 
@@ -1841,13 +1873,14 @@ msgstr ""
 msgid "Профессиональная поддержка"
 msgstr ""
 
-#: screens/Details/hooks/useDetailsListingHandlers.ts:121
+#: screens/Details/hooks/useDetailsListingHandlers.ts:126
 msgid "Профиль продавца"
 msgstr "Seller profile"
 
-#: screens/Home/Home.connected.tsx:65
-#~ msgid "Прочитано"
-#~ msgstr ""
+#: screens/Details/Details.connected.tsx:111
+#: screens/Details/Details.connected.tsx:114
+msgid "Прочитано"
+msgstr ""
 
 #: screens/Notifications/Notifications.connected.tsx:42
 msgid "Прочитать всё"
@@ -1875,7 +1908,7 @@ msgstr ""
 msgid "Ранее"
 msgstr ""
 
-#: screens/Details/Details.connected.tsx:140
+#: screens/Details/Details.connected.tsx:81
 msgid "Расположение"
 msgstr "Location"
 
@@ -1895,11 +1928,11 @@ msgstr ""
 #~ msgid "Результат фильтра"
 #~ msgstr ""
 
-#: screens/Details/Details.connected.tsx:158
+#: screens/Details/Details.connected.tsx:101
 msgid "Рейтинг отсутствует"
 msgstr "No rating"
 
-#: screens/Reviews/Reviews.connected.tsx:491
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:577
 msgid "Рейтинг продавца {sellerName}"
 msgstr ""
 
@@ -1939,11 +1972,11 @@ msgstr ""
 msgid "Сбросить всё"
 msgstr ""
 
-#: screens/Details/Details.connected.tsx:153
+#: screens/Details/Details.connected.tsx:94
 msgid "Свернуть"
 msgstr "Show less"
 
-#: screens/Details/Details.connected.tsx:156
+#: screens/Details/Details.connected.tsx:99
 msgid "Свернуть характеристики"
 msgstr "Collapse specifications"
 
@@ -1955,11 +1988,15 @@ msgstr ""
 msgid "сегодня в {time}"
 msgstr "Today at {time}"
 
-#: screens/Reviews/Reviews.connected.tsx:151
+#: screens/Details/hooks/useDetailsAskSellerFlow.ts:29
+msgid "Сервер не вернул идентификатор чата. Обновите приложение или повторите попытку позже."
+msgstr ""
+
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:170
 msgid "Сервер не ответил вовремя"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:153
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:172
 msgid "Сервис не успел ответить (таймаут шлюза). Нажмите «Обновить» или повторите позже."
 msgstr ""
 
@@ -1982,7 +2019,7 @@ msgstr ""
 msgid "Скоро будет доступно"
 msgstr ""
 
-#: screens/Details/Details.connected.tsx:161
+#: screens/Details/Details.connected.tsx:104
 msgid "Скорость ответа не указана"
 msgstr "Response speed not specified"
 
@@ -2015,8 +2052,12 @@ msgid "Сообщать о новых объявлениях по email"
 msgstr ""
 
 #: screens/Details/Details.connected.tsx:72
-msgid "Сообщение отправлено"
-msgstr "Message sent"
+#~ msgid "Сообщение отправлено"
+#~ msgstr "Message sent"
+
+#: screens/Details/Details.connected.tsx:107
+msgid "Сообщений пока нет"
+msgstr ""
 
 #: screens/Profile/Profile.connected.tsx:60
 msgid "Сообщения"
@@ -2064,15 +2105,15 @@ msgstr ""
 msgid "Сохранить точку"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:415
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:501
 msgid "Спам или реклама"
 msgstr ""
 
 #: screens/Details/Details.connected.tsx:109
-msgid "Спасибо! Мы получили вашу жалобу и проверим объявление в ближайшее время"
-msgstr "Thank you! We received your report and will review the listing soon."
+#~ msgid "Спасибо! Мы получили вашу жалобу и проверим объявление в ближайшее время"
+#~ msgstr "Thank you! We received your report and will review the listing soon."
 
-#: screens/Details/Details.connected.tsx:130
+#: screens/Details/Details.connected.tsx:69
 msgid "Спросите у продавца"
 msgstr "Ask the seller"
 
@@ -2134,12 +2175,12 @@ msgstr ""
 msgid "Телефон"
 msgstr ""
 
-#: screens/Details/hooks/useDetailsListingHandlers.ts:57
+#: screens/Details/hooks/useDetailsListingHandlers.ts:59
 msgid "Телефон недоступен"
 msgstr "Phone unavailable"
 
-#: screens/Reviews/Reviews.connected.tsx:60
-#: screens/Reviews/Reviews.connected.tsx:515
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:73
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:601
 msgid "Товар"
 msgstr ""
 
@@ -2147,7 +2188,7 @@ msgstr ""
 msgid "Товар недоступен"
 msgstr "Item unavailable"
 
-#: screens/Details/Details.connected.tsx:143
+#: screens/Details/Details.connected.tsx:84
 msgid "Точка на карте соответствует объявлению. Откройте карту ниже, чтобы посмотреть расположение."
 msgstr "The map pin matches this listing. Open the map below to see the location."
 
@@ -2167,7 +2208,7 @@ msgstr ""
 msgid "У вас пока нет сохранённых поисков"
 msgstr ""
 
-#: screens/Details/Details.connected.tsx:129
+#: screens/Details/Details.connected.tsx:68
 msgid "Убрать из избранного"
 msgstr "Remove from favorites"
 
@@ -2192,8 +2233,8 @@ msgid "Уведомления пусты"
 msgstr ""
 
 #: screens/Favorites/Favorites.connected.tsx:217
-#: screens/Reviews/Reviews.connected.tsx:380
-#: screens/Reviews/Reviews.connected.tsx:391
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:423
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:430
 msgid "Удалить"
 msgstr ""
 
@@ -2201,11 +2242,11 @@ msgstr ""
 msgid "Удалить аккаунт?"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:338
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:440
 msgid "Удалить комментарий"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:387
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:428
 msgid "Удалить комментарий?"
 msgstr ""
 
@@ -2213,11 +2254,11 @@ msgstr ""
 msgid "Удалить навсегда"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:347
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:449
 msgid "Удалить отзыв"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:376
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:421
 msgid "Удалить отзыв?"
 msgstr ""
 
@@ -2233,7 +2274,7 @@ msgstr ""
 msgid "Удобный дизайн сайта позволяет быстро находить и размещать объявления"
 msgstr ""
 
-#: screens/Reviews/Reviews.connected.tsx:254
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:309
 msgid "Уже есть отзыв"
 msgstr ""
 
@@ -2299,7 +2340,7 @@ msgstr ""
 msgid "Фильтры"
 msgstr ""
 
-#: screens/Details/Details.connected.tsx:154
+#: screens/Details/Details.connected.tsx:97
 msgid "Характеристики"
 msgstr "Specifications"
 
@@ -2308,8 +2349,12 @@ msgstr "Specifications"
 #~ msgstr ""
 
 #: screens/Details/hooks/useDetailsAskSellerFlow.ts:36
-msgid "Чат недоступен"
-msgstr "Chat unavailable"
+#~ msgid "Чат недоступен"
+#~ msgstr "Chat unavailable"
+
+#: screens/Details/hooks/useDetailsAskSellerFlow.ts:43
+msgid "Чат недоступен (ограничение доступа или блокировка)."
+msgstr ""
 
 #: screens/Chats/Chats.connected.tsx:160
 msgid "Чат-поддержка"
@@ -2327,7 +2372,7 @@ msgstr ""
 msgid "Чирчик, 6 соток"
 msgstr ""
 
-#: screens/Details/Details.connected.tsx:152
+#: screens/Details/Details.connected.tsx:93
 msgid "Читать полностью"
 msgstr "Read full description"
 
@@ -2356,9 +2401,9 @@ msgstr ""
 msgid "Это заглушка Auth-экрана. Нажми кнопку — попадёшь в App-стек."
 msgstr "This is a placeholder Auth screen. Press the button and you will get to the App stack."
 
-#: screens/Details/Details.connected.tsx:65
-#: screens/Reviews/Reviews.connected.tsx:179
-#: screens/Reviews/Reviews.connected.tsx:197
+#: screens/Details/Details.connected.tsx:59
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:198
+#: screens/Reviews/hooks/useReviewsHubFlow.ts:225
 msgid "Это займёт несколько секунд"
 msgstr "This will take a few seconds"
 
