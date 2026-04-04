@@ -20,6 +20,16 @@ function buildAppRestyleTheme(slice: PolarisThemeSlice, scheme: 'light' | 'dark'
   const c = slice.color;
   const s = slice.space;
 
+  /** Figma CTA palette — один источник для `figma*` и для барных CTA на деталях объявления (RF-C3c). */
+  const figmaCta = {
+    basePrimary: '#4CB1F3',
+    basePrimaryPressed: '#027BD5',
+    systemSuccess: '#6EC684',
+    systemSuccessPressed: '#2CAE4C',
+    textPrimary: '#232325',
+    textInverse: '#FFFFFF',
+  } as const;
+
   return createTheme({
     colors: {
       body: c['color-text'],
@@ -98,10 +108,12 @@ function buildAppRestyleTheme(slice: PolarisThemeSlice, scheme: 'light' | 'dark'
       listingDetailsPagerDotActive: c['color-text-secondary'],
       listingDetailsTagPillBg: c['color-bg-fill-tertiary'],
       listingDetailsTagPillText: c['color-text-secondary'],
-      listingDetailsCtaCallBg: c['color-bg-fill-success'],
-      listingDetailsCtaCallLabel: c['color-text-success-on-bg-fill'],
-      listingDetailsCtaChatBg: c['color-bg-fill-info'],
-      listingDetailsCtaChatLabel: c['color-text-info-on-bg-fill'],
+      listingDetailsCtaCallBg: figmaCta.systemSuccess,
+      listingDetailsCtaCallBgPressed: figmaCta.systemSuccessPressed,
+      listingDetailsCtaCallLabel: figmaCta.textInverse,
+      listingDetailsCtaChatBg: figmaCta.basePrimary,
+      listingDetailsCtaChatBgPressed: figmaCta.basePrimaryPressed,
+      listingDetailsCtaChatLabel: figmaCta.textPrimary,
       listingDetailsInputSurface: c['color-bg-fill-secondary'],
       listingDetailsQuickChipBg: c['color-bg-fill-inverse'],
       listingDetailsQuickChipLabel: c['color-text-inverse'],
@@ -292,16 +304,16 @@ function buildAppRestyleTheme(slice: PolarisThemeSlice, scheme: 'light' | 'dark'
        * Эти значения нужны, чтобы покрыть все существующие кнопки из дизайн-листа одним каталогом.
        * Держим их в теме, чтобы в компонентах не было hex/rgba.
        */
-      figmaBasePrimary: '#4CB1F3',
-      figmaBasePrimaryPressed: '#027BD5',
-      figmaSystemSuccess: '#6EC684',
-      figmaSystemSuccessPressed: '#2CAE4C',
+      figmaBasePrimary: figmaCta.basePrimary,
+      figmaBasePrimaryPressed: figmaCta.basePrimaryPressed,
+      figmaSystemSuccess: figmaCta.systemSuccess,
+      figmaSystemSuccessPressed: figmaCta.systemSuccessPressed,
       figmaSystemError: '#DA354D',
       figmaSystemDangerPressedBg: '#B42539',
-      figmaTextPrimary: '#232325',
+      figmaTextPrimary: figmaCta.textPrimary,
       figmaTextSecondary: '#45484B',
       figmaTextTertiary: '#969DA3',
-      figmaTextInverse: '#FFFFFF',
+      figmaTextInverse: figmaCta.textInverse,
       figmaBgTertiary: '#F4F4F4',
       figmaSystemNeutralPressedBg: '#E4E4E4',
       figmaPrimarySubtleBg: 'rgba(76, 177, 243, 0.10)',
