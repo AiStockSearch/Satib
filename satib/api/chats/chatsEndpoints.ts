@@ -26,3 +26,15 @@ export function getChatMessageEditPath(messageId: string): string {
   return `/messages/${encodeURIComponent(messageId)}`;
 }
 
+export function getChatStatePath(chatId: string): string {
+  return `/chats/${encodeURIComponent(chatId)}/state`;
+}
+
+export function getChatsBulkStatePath(): string {
+  return '/chats/bulk/state';
+}
+
+export function getChatBlockPath(chatId: string): string {
+  return `/chats/${encodeURIComponent(chatId)}/block`;
+}
+

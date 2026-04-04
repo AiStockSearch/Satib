@@ -1,22 +1,29 @@
-import React, { memo, useCallback, useMemo, useState } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RouteProp } from '@react-navigation/native';
 
+import { t } from '@lingui/macro';
+import { useLingui } from '@lingui/react';
 import { useTheme } from '@shopify/restyle';
 import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 
 import type { AppRestyleTheme } from '@/theme';
+import {
+  chatsApi,
+  invalidateChatsOnRemoteUpdate,
+  isChatActionNotSupportedHttpStatus,
+} from '@/api/chats';
+import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
 import { ActionModal } from '@/components/Modal/ActionModal';
 import { SearchableListModal } from '@/components/Modal/SearchableListModal';
 import { StatusModal } from '@/components/Modal/StatusModal';
-import type { ChatStackParamList } from '@/navigation/types';
-import { useModalVisible } from '@/wrapper/Modal/action.modal';
-import { chatsApi } from '@/api/chats';
 import { getSatibServerBaseUrl } from '@/api/config';
 import { startChatsRealtime } from '@/api/chats/chatsRealtime';
-import { useUserMeQuery } from '@/api/users';
+import type { ChatStackParamList } from '@/navigation/types';
 import { useAuth } from '@/navigation/auth/AuthContext';
+import { useUserMeQuery } from '@/api/users';
+import { useModalVisible } from '@/wrapper/Modal/action.modal';
 
 import { ChatDialogView } from './ChatDialog.screen';
 import type { ChatDialogViewProps } from './ChatDialog.types';
@@ -26,6 +33,7 @@ type ChatDialogNavigation = NativeStackNavigationProp<ChatStackParamList, 'ChatD
 type ChatDialogRoute = RouteProp<ChatStackParamList, 'ChatDialog'>;
 
 export const ChatDialogScreen = memo(function ChatDialogScreen() {
+  const { i18n } = useLingui();
   const navigation = useNavigation<ChatDialogNavigation>();
   const route = useRoute<ChatDialogRoute>();
   const theme = useTheme<AppRestyleTheme>();
@@ -33,6 +41,7 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
   const { isSignedIn } = useAuth();
   const meQuery = useUserMeQuery({ enabled: isSignedIn });
   const myUserId = meQuery.data?.id;
+  const lastAutoReadMessageIdRef = useRef<string | null>(null);
   const { visible: menuVisible, show: showMenu, hide: hideMenu } = useModalVisible();
   const { visible: blockConfirmVisible, show: showBlockConfirm, hide: hideBlockConfirm } = useModalVisible();
   const { visible: blockedVisible, show: showBlockedSuccess, hide: hideBlockedSuccess } = useModalVisible();
@@ -79,6 +88,36 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
     return asc;
   }, [messagesQuery.data]);
 
+  useEffect(() => {
+    lastAutoReadMessageIdRef.current = null;
+  }, [chatId]);
+
+  const newestIncomingMessageId = useMemo(() => {
+    if (!myUserId) return null;
+    for (let i = flatMessages.length - 1; i >= 0; i -= 1) {
+      if (flatMessages[i].senderId !== myUserId) return flatMessages[i].id;
+    }
+    return null;
+  }, [flatMessages, myUserId]);
+
+  useEffect(() => {
+    if (!chatId || !newestIncomingMessageId || !messagesQuery.isSuccess) return;
+    if (lastAutoReadMessageIdRef.current === newestIncomingMessageId) return;
+    lastAutoReadMessageIdRef.current = newestIncomingMessageId;
+    let cancelled = false;
+    void chatsApi
+      .markMessageRead(newestIncomingMessageId)
+      .then(() => {
+        if (!cancelled) invalidateChatsOnRemoteUpdate(qc, chatId);
+      })
+      .catch(() => {
+        lastAutoReadMessageIdRef.current = null;
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [chatId, newestIncomingMessageId, messagesQuery.isSuccess, qc]);
+
   const sendMutation = useMutation({
     mutationFn: (content: string) => chatsApi.sendMessage(chatId, content),
     onSuccess: () => {
@@ -94,6 +133,40 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
     }
     navigation.navigate('Chats');
   }, [navigation]);
+
+  const blockMutation = useMutation({
+    mutationFn: () => chatsApi.blockUser(chatId),
+    onSuccess: () => {
+      hideBlockConfirm();
+      showBlockedSuccess();
+      invalidateChatsOnRemoteUpdate(qc, chatId);
+    },
+    onError: (err) => {
+      hideBlockConfirm();
+      if (isChatActionNotSupportedHttpStatus(err)) {
+        showBriefHintToast(i18n._(t`Функция будет доступна после обновления сервера`));
+      } else {
+        showBriefHintToast(i18n._(t`Не удалось заблокировать пользователя. Попробуйте снова`));
+      }
+    },
+  });
+
+  const archiveChatMutation = useMutation({
+    mutationFn: () => chatsApi.patchChatState(chatId, { archive: true }),
+    onSuccess: () => {
+      hideDeleteChat();
+      invalidateChatsOnRemoteUpdate(qc, chatId);
+      onPressBack();
+    },
+    onError: (err) => {
+      hideDeleteChat();
+      if (isChatActionNotSupportedHttpStatus(err)) {
+        showBriefHintToast(i18n._(t`Функция будет доступна после обновления сервера`));
+      } else {
+        showBriefHintToast(i18n._(t`Не удалось архивировать чат. Попробуйте снова`));
+      }
+    },
+  });
 
   const onPressMenu = useCallback(() => {
     showMenu();
@@ -115,10 +188,19 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
     }
   }, [hideMenu, showBlockConfirm, showDeleteChat, showSearch]);
 
+  const chatMenuItems = useMemo(
+    () => [
+      { id: 'search-messages', label: i18n._(t`Поиск по сообщениям`) },
+      { id: 'block-user', label: i18n._(t`Заблокировать пользователя`) },
+      { id: 'delete-chat', label: i18n._(t`Удалить чат`) },
+    ],
+    [i18n]
+  );
+
   const viewProps = useMemo<ChatDialogViewProps>(
     () => ({
       screenBg: theme.colors.chatDialogScreenCanvas,
-      title: route.params?.title ?? 'Чат',
+      title: route.params?.title ?? i18n._(t`Чат`),
       messages: flatMessages.map((dto) => mapMessageDtoToDialogVm(dto, myUserId)),
       messagesSearchQuery: messagesSearch,
       canLoadMore: Boolean(messagesQuery.hasNextPage),
@@ -149,6 +231,7 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
       messagesSearch,
       onPressBack,
       onPressMenu,
+      i18n,
       route.params?.title,
       sendMutation,
       theme.colors.chatDialogScreenCanvas,
@@ -160,26 +243,26 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
       <ChatDialogView {...viewProps} />
       <SearchableListModal
         visible={menuVisible}
-        title='Действия с чатом'
-        closeLabel='Закрыть'
+        title={i18n._(t`Действия с чатом`)}
+        closeLabel={i18n._(t`Закрыть`)}
         mode='single'
         searchEnabled={false}
-        items={[
-          { id: 'search-messages', label: 'Поиск по сообщениям' },
-          { id: 'block-user', label: 'Заблокировать пользователя' },
-          { id: 'delete-chat', label: 'Удалить чат' },
-        ]}
+        items={chatMenuItems}
         onClose={hideMenu}
         onChangeSelection={onMenuSelect}
       />
       <SearchableListModal
         visible={searchVisible}
-        title='Поиск по сообщениям'
-        closeLabel='Закрыть'
-        submitLabel='Применить'
+        title={i18n._(t`Поиск по сообщениям`)}
+        closeLabel={i18n._(t`Закрыть`)}
+        submitLabel={i18n._(t`Применить`)}
         mode='single'
         searchEnabled
-        items={messagesSearch.trim().length ? [{ id: '__clear__', label: 'Очистить поиск' }] : []}
+        items={
+          messagesSearch.trim().length
+            ? [{ id: '__clear__', label: i18n._(t`Очистить поиск`) }]
+            : []
+        }
         selectedIds={[]}
         searchValue={messagesSearch}
         onSearchChange={setMessagesSearch}
@@ -191,34 +274,38 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
       />
       <ActionModal
         visible={blockConfirmVisible}
-        title='Заблокировать пользователя?'
-        description='После блокировки вы больше не сможете получать сообщения от этого пользователя'
-        primaryLabel='Заблокировать'
-        secondaryLabel='Отмена'
+        title={i18n._(t`Заблокировать пользователя?`)}
+        description={i18n._(
+          t`После блокировки вы больше не сможете получать сообщения от этого пользователя`
+        )}
+        primaryLabel={i18n._(t`Заблокировать`)}
+        secondaryLabel={i18n._(t`Отмена`)}
+        primaryLoading={blockMutation.isPending}
         onPrimaryPress={() => {
-          hideBlockConfirm();
-          showBlockedSuccess();
+          if (!chatId.trim()) return;
+          blockMutation.mutate();
         }}
         onSecondaryPress={hideBlockConfirm}
         testIDPrefix='chat-block-user-modal'
       />
       <StatusModal
         visible={blockedVisible}
-        title='Пользователь заблокирован'
-        description='Вы всегда можете разблокировать его в настройках чата'
-        buttonLabel='Готово'
+        title={i18n._(t`Пользователь заблокирован`)}
+        description={i18n._(t`Вы всегда можете разблокировать его в настройках чата`)}
+        buttonLabel={i18n._(t`Готово`)}
         onClose={hideBlockedSuccess}
         testIDPrefix='chat-block-user-success-modal'
       />
       <ActionModal
         visible={deleteChatVisible}
-        title='Удалить чат?'
-        description='После удаления вы не сможете восстановить переписку'
-        primaryLabel='Удалить'
-        secondaryLabel='Отмена'
+        title={i18n._(t`Удалить чат?`)}
+        description={i18n._(t`Чат будет скрыт (архив). Восстановление — через список чатов, если поддерживает сервер.`)}
+        primaryLabel={i18n._(t`Удалить`)}
+        secondaryLabel={i18n._(t`Отмена`)}
+        primaryLoading={archiveChatMutation.isPending}
         onPrimaryPress={() => {
-          hideDeleteChat();
-          onPressBack();
+          if (!chatId.trim()) return;
+          archiveChatMutation.mutate();
         }}
         onSecondaryPress={hideDeleteChat}
         testIDPrefix='chat-delete-modal'

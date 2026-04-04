@@ -568,6 +568,10 @@ msgstr "Yesterday at {time}"
 msgid "Вы"
 msgstr ""
 
+#: screens/ChatDialog/ChatDialog.connected.tsx:294
+msgid "Вы всегда можете разблокировать его в настройках чата"
+msgstr ""
+
 #: screens/Profile/Profile.connected.tsx:218
 msgid "Вы действительно хотите завершить текущую сессию?"
 msgstr ""
@@ -638,6 +642,7 @@ msgid "Город, область"
 msgstr ""
 
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:131
+#: screens/ChatDialog/ChatDialog.connected.tsx:295
 #: screens/EditContacts/useEditContactsFlow.ts:225
 #: screens/EditEmail/useEditEmailFlow.ts:114
 #: screens/RequisitesSettings/RequisitesSettings.connected.tsx:48
@@ -652,6 +657,10 @@ msgstr "Done"
 #: screens/Details/utils/formatListingMetaLine.ts:53
 msgid "дата не указана"
 msgstr "Date not specified"
+
+#: screens/ChatDialog/ChatDialog.connected.tsx:246
+msgid "Действия с чатом"
+msgstr ""
 
 #: screens/Payments/Payments.connected.tsx:115
 msgid "Действует до"
@@ -756,6 +765,18 @@ msgstr ""
 msgid "За городом, охраняемый посёлок"
 msgstr ""
 
+#: screens/ChatDialog/ChatDialog.connected.tsx:281
+msgid "Заблокировать"
+msgstr ""
+
+#: screens/ChatDialog/ChatDialog.connected.tsx:194
+msgid "Заблокировать пользователя"
+msgstr ""
+
+#: screens/ChatDialog/ChatDialog.connected.tsx:277
+msgid "Заблокировать пользователя?"
+msgstr ""
+
 #: screens/Details/Details.connected.tsx:58
 msgid "Загружаем объявление…"
 msgstr "Loading listing…"
@@ -791,6 +812,8 @@ msgstr ""
 #: components/Modal/SortingModal/SortingModal.connected.tsx:42
 #: screens/advertisement-screen/components/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:71
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:140
+#: screens/ChatDialog/ChatDialog.connected.tsx:247
+#: screens/ChatDialog/ChatDialog.connected.tsx:257
 #: screens/Chats/Chats.connected.tsx:191
 #: screens/Chats/Chats.connected.tsx:202
 #: screens/CreateListingScreen.tsx:67
@@ -1159,6 +1182,14 @@ msgstr ""
 msgid "Не прочитано"
 msgstr ""
 
+#: screens/ChatDialog/ChatDialog.connected.tsx:166
+msgid "Не удалось архивировать чат. Попробуйте снова"
+msgstr ""
+
+#: screens/ChatDialog/ChatDialog.connected.tsx:149
+msgid "Не удалось заблокировать пользователя. Попробуйте снова"
+msgstr ""
+
 #: screens/NotificationsSettings/NotificationsSettings.connected.tsx:130
 msgid "Не удалось загрузить каналы. Проверьте сеть и попробуйте снова."
 msgstr "Could not load channels. Check your network and try again."
@@ -1478,6 +1509,8 @@ msgstr ""
 #: components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx:42
 #: screens/advertisement-screen/components/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:90
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:132
+#: screens/ChatDialog/ChatDialog.connected.tsx:282
+#: screens/ChatDialog/ChatDialog.connected.tsx:304
 #: screens/Favorites/Favorites.connected.tsx:200
 #: screens/MyWallet/MyWallet.connected.tsx:237
 #: screens/Profile/Profile.connected.tsx:220
@@ -1532,6 +1565,7 @@ msgstr ""
 msgid "Очистить параметры поиска"
 msgstr ""
 
+#: screens/ChatDialog/ChatDialog.connected.tsx:263
 #: screens/Chats/Chats.connected.tsx:208
 msgid "Очистить поиск"
 msgstr ""
@@ -1679,6 +1713,11 @@ msgstr ""
 msgid "Поиск по платежам"
 msgstr ""
 
+#: screens/ChatDialog/ChatDialog.connected.tsx:193
+#: screens/ChatDialog/ChatDialog.connected.tsx:256
+msgid "Поиск по сообщениям"
+msgstr ""
+
 #: screens/Chats/Chats.connected.tsx:201
 msgid "Поиск по чатам"
 msgstr ""
@@ -1727,6 +1766,10 @@ msgstr ""
 #: screens/SignInSmsStart/useSignInSmsStartFlow.ts:150
 #: screens/SignInSmsStart/useSignInSmsStartFlow.ts:150
 msgid "Получить смс"
+msgstr ""
+
+#: screens/ChatDialog/ChatDialog.connected.tsx:293
+msgid "Пользователь заблокирован"
 msgstr ""
 
 #: components/Organisms/LegalFooter/LegalFooter.tsx:92
@@ -1782,6 +1825,10 @@ msgstr ""
 msgid "Посёлок • охрана"
 msgstr ""
 
+#: screens/ChatDialog/ChatDialog.connected.tsx:279
+msgid "После блокировки вы больше не сможете получать сообщения от этого пользователя"
+msgstr ""
+
 #: screens/Settings/Settings.connected.tsx:146
 msgid "После удаления все ваши данные, объявления и сообщения будут безвозвратно удалены"
 msgstr ""
@@ -1804,6 +1851,7 @@ msgstr ""
 
 #: components/Modal/SearchableListModal/SearchableListModal.connected.tsx:135
 #: screens/advertisement-screen/components/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:84
+#: screens/ChatDialog/ChatDialog.connected.tsx:258
 #: screens/Favorites/Favorites.connected.tsx:307
 #: screens/Payments/components/PaymentsSearchModal/PaymentsSearchModal.tsx:72
 msgid "Применить"
@@ -2000,7 +2048,7 @@ msgstr ""
 msgid "Сервис не успел ответить (таймаут шлюза). Нажмите «Обновить» или повторите позже."
 msgstr ""
 
-#: wrapper/AppWrapper.tsx:44
+#: wrapper/AppWrapper.tsx:45
 msgid "Сессия недействительна. Войдите снова."
 msgstr "Your session is invalid. Please sign in again."
 
@@ -2232,6 +2280,7 @@ msgstr ""
 msgid "Уведомления пусты"
 msgstr ""
 
+#: screens/ChatDialog/ChatDialog.connected.tsx:303
 #: screens/Favorites/Favorites.connected.tsx:217
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:423
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:430
@@ -2268,6 +2317,14 @@ msgstr ""
 
 #: screens/Settings/Settings.connected.tsx:122
 msgid "Удалить учётную запись"
+msgstr ""
+
+#: screens/ChatDialog/ChatDialog.connected.tsx:195
+msgid "Удалить чат"
+msgstr ""
+
+#: screens/ChatDialog/ChatDialog.connected.tsx:301
+msgid "Удалить чат?"
 msgstr ""
 
 #: screens/About/About.connected.tsx:90
@@ -2340,6 +2397,11 @@ msgstr ""
 msgid "Фильтры"
 msgstr ""
 
+#: screens/ChatDialog/ChatDialog.connected.tsx:147
+#: screens/ChatDialog/ChatDialog.connected.tsx:164
+msgid "Функция будет доступна после обновления сервера"
+msgstr ""
+
 #: screens/Details/Details.connected.tsx:97
 msgid "Характеристики"
 msgstr "Specifications"
@@ -2347,6 +2409,14 @@ msgstr "Specifications"
 #: screens/Reviews/Reviews.connected.tsx:415
 #~ msgid "Хотите улучшить свой рейтинг?"
 #~ msgstr ""
+
+#: screens/ChatDialog/ChatDialog.connected.tsx:203
+msgid "Чат"
+msgstr ""
+
+#: screens/ChatDialog/ChatDialog.connected.tsx:302
+msgid "Чат будет скрыт (архив). Восстановление — через список чатов, если поддерживает сервер."
+msgstr ""
 
 #: screens/Details/hooks/useDetailsAskSellerFlow.ts:36
 #~ msgid "Чат недоступен"

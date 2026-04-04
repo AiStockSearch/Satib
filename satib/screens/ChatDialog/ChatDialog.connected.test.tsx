@@ -4,6 +4,8 @@ import { render, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import type { MessageDto } from '@/api/chats';
+import { LinguiProvider } from '@/i18n/LinguiProvider';
+
 import { ChatDialogScreen } from './ChatDialog.connected';
 
 let capturedProps: any;
@@ -45,6 +47,10 @@ jest.mock('@/components/useColorScheme', () => ({
   useColorScheme: () => 'light',
 }));
 
+jest.mock('@/components/Molecules/BriefHintToast/briefHintToast', () => ({
+  showBriefHintToast: jest.fn(),
+}));
+
 jest.mock('@/navigation/auth/AuthContext', () => ({
   useAuth: () => ({ isSignedIn: true }),
 }));
@@ -58,7 +64,15 @@ jest.mock('@/api/chats', () => {
   const actual = jest.requireActual('@/api/chats');
   return {
     ...actual,
-    chatsApi: { ...actual.chatsApi, getMessages: (...args: any[]) => mockGetMessages(...args) },
+    chatsApi: {
+      ...actual.chatsApi,
+      getMessages: (...args: any[]) => mockGetMessages(...args),
+      markMessageRead: jest.fn().mockResolvedValue({ ok: true, messageId: 'm1' }),
+      patchChatState: jest.fn().mockResolvedValue({}),
+      blockUser: jest.fn().mockResolvedValue({}),
+      unblockUser: jest.fn().mockResolvedValue({}),
+      bulkChatState: jest.fn().mockResolvedValue({}),
+    },
   };
 });
 
@@ -67,7 +81,11 @@ describe('ChatDialog.connected', () => {
     const qc = new QueryClient({
       defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
     });
-    return <QueryClientProvider client={qc}>{children}</QueryClientProvider>;
+    return (
+      <QueryClientProvider client={qc}>
+        <LinguiProvider>{children}</LinguiProvider>
+      </QueryClientProvider>
+    );
   };
 
   beforeEach(() => {
@@ -107,7 +125,7 @@ describe('ChatDialog.connected', () => {
 
     render(<ChatDialogScreen />, { wrapper });
 
-    expect(capturedProps.title).toBe('Чат');
+    expect(capturedProps.title).toMatch(/Чат|Chat/i);
   });
 
   it('goBack when canGoBack=true', () => {

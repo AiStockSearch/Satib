@@ -1,6 +1,6 @@
 # Active Context
 
-**Updated:** 2026-04-04 (**VAN** intake `satib-chats-ux-sync-epic-2026-04-04`; предыдущий фокус — archive Details chat preview 2026-04-06)
+**Updated:** 2026-04-06 (**/microtasks** `satib-chats-ux-sync-epic-2026-04-04`; предыдущий фокус — Crystal Phase E)
 
 ## Current Focus
 
@@ -18,7 +18,7 @@
 
 ## Notes
 
-- **Чаты (`satib-chats-ux-sync-epic-2026-04-04`):** ✅ **`/sync_rfc` 2026-04-04** — RFC **approved for implementation**, hub + ADR `adr-20260404-satib-chats-client-badges-rq-archive-semantics.md` + handoff + R&D. Дальше **`/microtasks`** → **`/build`** (старт **CH-M1–M2**).
+- **Чаты (`satib-chats-ux-sync-epic-2026-04-04`):** ✅ **`/sync_rfc`** + ✅ **`/microtasks` 2026-04-06**; ✅ **Sprint B `/build` 2026-04-06** — **CH-M4–CH-M7** (код + тесты), **CH-M5** частично (handoff). Дальше **`/build` Sprint C**: **CH-M8**, **CH-M11**, … (см. RFC).
 - **Продуктовый пакет `details-reviews-product-polish-2026-04-06`:** ✅ **DR-M1–M10**, **DR-M12**; эпик отмечен **[x]** в `tasks.md` (scope без опционального **DR-M11**). Иммутабельный снапшот эпика — по **`/reflect`** → **`/archive`** при необходимости; опционально **DR-M11** после QA по handoff похожих.
 - **Reviews hub:** оркестрация вынесена в **`useReviewsHubFlow`** (**DR-M8**); блокер исходящей ленты — **`GET /reviews/by-buyer`** на бэкенде (Backlog).
 - **Auth transport (as-is):** в `satib` сейчас **только Bearer**; пункты про cookie-session в Backlog не тянуть до появления реального cookie-клиента.

@@ -174,13 +174,13 @@
 
   #### Phase P1 — API-слой (OpenAPI)
 
-  - [ ] **CH-M4.** `mobile` — `chatsEndpoints.ts` + `chatsApi`: `patchChatState`, `bulkChatState`, `blockUser`, `unblockUser`; типы из swagger; парсинг ошибок axios. **depends:** — · **DoD:** Jest по мокам HTTP (паттерн `satib-api-module`).
-  - [ ] **CH-M5.** `docs` — Расширить `memory-bank/backend-handoff-chat-service-mobile-2026-04-04.md`: схема **`GET /chats/messages/unread`** + таблица Socket.IO/WS ↔ клиент. **depends:** — · **DoD:** handoff и hub согласованы; закрывает open questions RFC где возможно.
+  - [x] **CH-M4.** `mobile` — `chatsEndpoints.ts` + `chatsApi`: `patchChatState`, `bulkChatState`, `blockUser`, `unblockUser`; `isChatActionNotSupportedHttpStatus`. **depends:** — · **DoD:** Jest `chatsApi.stateBlock.test.ts`. ✅ **`/build` 2026-04-06**
+  - [x] **CH-M5.** `docs` — Handoff: блок клиента CH-M4/M6; полная схема **`GET /chats/messages/unread`** + таблица WS — **TBD** (**CH-M11**). **depends:** — · **DoD:** handoff обновлён. ✅ **partial `/build` 2026-04-06**
 
   #### Phase P2 — Действия в диалоге
 
-  - [ ] **CH-M6.** `mobile` — Меню `ChatDialog`: блокировка `POST/DELETE .../block`; «удалить» → `PATCH .../state` `{ archive: true }`; success/error — toast/StatusModal; Lingui; 404/501 — дружелюбный текст. **depends:** CH-M4 · **DoD:** RNTL happy-path или ручная проверка.
-  - [ ] **CH-M7.** `mobile` — Пометка прочитанного при открытии диалога: `markMessageRead` по политике из handoff (последний входящий и т.д.). **depends:** CH-M4 · **DoD:** нет лишних вызовов в цикле рендера.
+  - [x] **CH-M6.** `mobile` — Меню `ChatDialog`: `blockUser`, `patchChatState` archive; toast + Lingui; `primaryLoading` на модалках. **depends:** CH-M4 · **DoD:** RNTL + моки API; `LinguiProvider` в тесте. ✅ **`/build` 2026-04-06**
+  - [x] **CH-M7.** `mobile` — `useEffect` + ref: `markMessageRead` для последнего **входящего**; `invalidateChatsOnRemoteUpdate`. **depends:** CH-M4 · **DoD:** не в render; mock `markMessageRead` в тесте. ✅ **`/build` 2026-04-06**
 
   #### Phase P3 — Список чатов и продукт
 

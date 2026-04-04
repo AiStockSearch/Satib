@@ -4,11 +4,14 @@ export {
   chatsApi,
   createChatsApi,
   extractChatIdFromCreateChatPayload,
+  isChatActionNotSupportedHttpStatus,
   mergeCreateChatResponse,
 } from './chatsApi';
 export type {
+  BulkChatStateRequestDto,
   ChatAdSnapshotDto,
   ChatListItemDto,
+  ChatPerUserStatePatchDto,
   CreateChatResponseDto,
   CreateChatDto,
   MessageDto,

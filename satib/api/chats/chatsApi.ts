@@ -2,10 +2,13 @@ import { createAuthenticatedAxiosClient } from '@/api/http/axiosClient';
 import { ConsoleLogger, redactFields } from '@/core/logger';
 import { generateIdempotencyKey } from '@/utils/idempotencyKey';
 import {
+  getChatBlockPath,
   getChatMessageDeletePath,
   getChatMessageEditPath,
   getChatMessageReadPath,
   getChatMessagesPath,
+  getChatStatePath,
+  getChatsBulkStatePath,
   getCreateChatPath,
   getSendChatMessagePath,
   getChatsPath,
@@ -216,6 +219,23 @@ export type GetMessagesParams = {
   order?: 'asc' | 'desc';
 };
 
+/** PATCH /chats/{id}/state — per-user flags (OpenAPI chat-service). */
+export type ChatPerUserStatePatchDto = {
+  archive?: boolean;
+  pin?: boolean;
+  important?: boolean;
+  markUnread?: boolean;
+};
+
+export type BulkChatStateRequestDto = {
+  chatIds: string[];
+} & Partial<Pick<ChatPerUserStatePatchDto, 'archive' | 'pin' | 'important' | 'markUnread'>>;
+
+export function isChatActionNotSupportedHttpStatus(error: unknown): boolean {
+  const status = (error as { response?: { status?: number } })?.response?.status;
+  return status === 404 || status === 501;
+}
+
 /** Не кладём пустой `search` в query — часто ломает NestJS-валидацию (`search=` → 400 на GET /chats). */
 export function buildChatsListQueryParams(params: GetChatsParams): Record<string, string> | undefined {
   const q: Record<string, string> = {};
@@ -314,7 +334,51 @@ export function createChatsApi(deps: ChatsApiDeps = {}) {
     return resp.data;
   }
 
-  return { getChats, createChat, getMessages, sendMessage, markMessageRead, deleteMessage, editMessage };
+  async function patchChatState(chatId: string, body: ChatPerUserStatePatchDto): Promise<unknown> {
+    const id = chatId.trim();
+    if (shouldLog) logger.info('chats.state.patch.request', redactFields({ chatId: id, bodyKeys: Object.keys(body) }));
+    const resp = await http.patch(getChatStatePath(id), body);
+    if (shouldLog) logger.info('chats.state.patch.response', redactFields({ chatId: id, status: resp.status }));
+    return resp.data;
+  }
+
+  async function bulkChatState(body: BulkChatStateRequestDto): Promise<unknown> {
+    if (shouldLog)
+      logger.info('chats.state.bulk.request', redactFields({ count: body.chatIds?.length ?? 0, bodyKeys: Object.keys(body) }));
+    const resp = await http.post(getChatsBulkStatePath(), body);
+    if (shouldLog) logger.info('chats.state.bulk.response', redactFields({ status: resp.status }));
+    return resp.data;
+  }
+
+  async function blockUser(chatId: string): Promise<unknown> {
+    const id = chatId.trim();
+    if (shouldLog) logger.info('chats.block.post.request', redactFields({ chatId: id }));
+    const resp = await http.post(getChatBlockPath(id), {});
+    if (shouldLog) logger.info('chats.block.post.response', redactFields({ chatId: id, status: resp.status }));
+    return resp.data;
+  }
+
+  async function unblockUser(chatId: string): Promise<unknown> {
+    const id = chatId.trim();
+    if (shouldLog) logger.info('chats.block.delete.request', redactFields({ chatId: id }));
+    const resp = await http.delete(getChatBlockPath(id));
+    if (shouldLog) logger.info('chats.block.delete.response', redactFields({ chatId: id, status: resp.status }));
+    return resp.data;
+  }
+
+  return {
+    getChats,
+    createChat,
+    getMessages,
+    sendMessage,
+    markMessageRead,
+    deleteMessage,
+    editMessage,
+    patchChatState,
+    bulkChatState,
+    blockUser,
+    unblockUser,
+  };
 }
 
 export const chatsApi = createChatsApi();

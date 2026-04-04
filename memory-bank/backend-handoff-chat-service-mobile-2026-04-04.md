@@ -25,3 +25,16 @@
 - API-модуль: `satib/api/chats/*`
 - Инвалидация: `satib/api/chats/chatsQueriesInvalidate.ts`
 - Мост push/RQ: `satib/api/chats/useChatsQuerySyncOnChatEvents.ts`
+
+### Клиент (обновление 2026-04-06, CH-M4 / CH-M6)
+
+В `chatsApi` добавлены вызовы (пути как в OpenAPI выше):
+
+- `patchChatState(chatId, { archive?, pin?, important?, markUnread? })` → `PATCH /chats/{id}/state`
+- `bulkChatState({ chatIds, ...flags })` → `POST /chats/bulk/state`
+- `blockUser(chatId)` → `POST /chats/{id}/block` (тело `{}`)
+- `unblockUser(chatId)` → `DELETE /chats/{id}/block`
+
+UI `ChatDialog`: «Удалить чат» → **`patchChatState(..., { archive: true })`** + инвалидация RQ + назад; «Заблокировать» → **`blockUser`**. Хелпер **`isChatActionNotSupportedHttpStatus`** — `404`/`501` → дружелюбный текст пользователю.
+
+Авто-пометка прочитанного при открытии (**CH-M7**): `markMessageRead` для **последнего входящего** сообщения (относительно `useUserMeQuery`), без вызова в render; при ошибке — повтор возможен после смены id.

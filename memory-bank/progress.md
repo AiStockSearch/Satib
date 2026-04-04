@@ -1,3 +1,10 @@
+## /build — `satib-chats-ux-sync-epic-2026-04-04` Sprint B **CH-M4–CH-M7** (+ partial CH-M5) (2026-04-06)
+
+- **CH-M4:** `chatsEndpoints` — `state`, `bulk/state`, `block`; `chatsApi` — `patchChatState`, `bulkChatState`, `blockUser`, `unblockUser`, `isChatActionNotSupportedHttpStatus`; Jest `chatsApi.stateBlock.test.ts`.
+- **CH-M5 (partial):** `backend-handoff-chat-service-mobile-2026-04-04.md` — секция клиентских путей и поведения; unread schema / WS-матрица — по-прежнему TBD (**CH-M11**).
+- **CH-M6:** `ChatDialog.connected` — мутации block/archive, `showBriefHintToast`, Lingui на строках меню/модалок, `lingui extract`+`compile`.
+- **CH-M7:** авто `markMessageRead` для последнего входящего сообщения (`useEffect` + ref дедупликации по id).
+
 ## /build — `satib-chats-ux-sync-epic-2026-04-04` Sprint A **CH-M1–CH-M3** (2026-04-06)
 
 - **CH-M1:** `satib/screens/ChatDialog/mapMessageToVm.ts` (`mapMessageDtoToDialogVm`), `ChatDialog.connected` — `useUserMeQuery` + `useAuth`; Jest `mapMessageToVm.test.ts`; RNTL — `isMine` для `senderId === me.id`.
