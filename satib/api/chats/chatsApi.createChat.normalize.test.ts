@@ -13,6 +13,22 @@ describe('extractChatIdFromCreateChatPayload', () => {
     expect(extractChatIdFromCreateChatPayload({ chat_id: 'c3' })).toBe('c3');
   });
 
+  it('reads _id (mongo-like root)', () => {
+    expect(extractChatIdFromCreateChatPayload({ _id: 'mongo-chat-1', adId: 'ad-1' })).toBe('mongo-chat-1');
+  });
+
+  it('reads conversationId', () => {
+    expect(extractChatIdFromCreateChatPayload({ conversationId: 'conv-1' })).toBe('conv-1');
+  });
+
+  it('reads conversation_id in deep branch', () => {
+    expect(
+      extractChatIdFromCreateChatPayload({
+        meta: { nested: { conversation_id: 'deep-conv' } },
+      })
+    ).toBe('deep-conv');
+  });
+
   it('prefers chatId over id', () => {
     expect(extractChatIdFromCreateChatPayload({ chatId: 'x', id: 'y' })).toBe('x');
   });
@@ -23,6 +39,30 @@ describe('extractChatIdFromCreateChatPayload', () => {
 
   it('reads chatId from nested data', () => {
     expect(extractChatIdFromCreateChatPayload({ data: { chatId: 'nested-2' } })).toBe('nested-2');
+  });
+
+  it('reads chatId from result / payload envelope', () => {
+    expect(extractChatIdFromCreateChatPayload({ result: { chatId: 'env-r' } })).toBe('env-r');
+    expect(extractChatIdFromCreateChatPayload({ payload: { id: 'env-p' } })).toBe('env-p');
+  });
+
+  it('reads chatId from JSON string in data', () => {
+    expect(
+      extractChatIdFromCreateChatPayload({
+        data: '{"chatId":"from-string-json","adId":"ad-1"}',
+      })
+    ).toBe('from-string-json');
+  });
+
+  it('reads deep chatId without mistaking ad.id', () => {
+    expect(
+      extractChatIdFromCreateChatPayload({
+        data: {
+          ad: { id: 'ad-uuid-should-not-be-used' },
+          chatId: 'real-chat',
+        },
+      })
+    ).toBe('real-chat');
   });
 
   it('returns empty for empty object', () => {
