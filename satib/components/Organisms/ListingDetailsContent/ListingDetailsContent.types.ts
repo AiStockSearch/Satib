@@ -69,14 +69,56 @@ export type ListingDetailsUiCopy = {
   sellerReplyMissing: string;
   heroNoMedia: string;
   askInputPlaceholder: string;
-  askReportLabel: string;
+  askLeaveReviewLabel: string;
+  /** Текст, если чат по объявлению есть, но история пуста. */
+  askExistingChatEmptyPreview: string;
+  /** Подпись рядом со своим пузырьком в превью чата. */
+  askChatYouShortLabel: string;
+  askChatSellerShortLabel: string;
+  askChatBuyerShortLabel: string;
+  askChatOutgoingReadStatus: string;
+  askChatOutgoingSentStatus: string;
+  askChatIncomingUnreadStatus: string;
+  askChatIncomingReadStatus: string;
   similarEmptyMessage: string;
 };
 
-/** Опции отправки вопроса продавцу (экран Details). */
+/** Опции отправки вопроса продавцу (экран Details). Сейчас не используются — чат открывается сразу после успешной отправки. */
 export type AskSellerSubmitOptions = {
-  /** После успешной отправки сразу открыть чат (готовые фразы с чипов). */
   openChatAfterSend?: boolean;
+};
+
+/** Подписи для превью чата в секции «переписка» (Lingui из Details.connected). */
+export type ListingAskChatPreviewLabels = {
+  youShortLabel: string;
+  sellerShortLabel: string;
+  buyerShortLabel: string;
+  outgoingReadStatus: string;
+  outgoingSentStatus: string;
+  incomingUnreadStatus: string;
+  incomingReadStatus: string;
+};
+
+export type ListingDetailsAskChatPreviewLine = {
+  id: string;
+  text: string;
+  timeText: string;
+  /** Сообщение текущего пользователя (покупатель или продавец — справа). */
+  isMine: boolean;
+  /** Исходящее: прочитано собеседником. */
+  outgoingReadByPeer: boolean;
+  /** Входящее: вы ещё не дочитали переписку до этого сообщения. */
+  incomingUnreadForMe: boolean;
+};
+
+/** Есть чат по объявлению — вместо поля ввода показываем превью и переход в диалог. */
+export type ListingDetailsAskExistingChatPreview = {
+  chatId: string;
+  /** Текущий пользователь в этом чате — продавец (роль собеседника в подписи — покупатель). */
+  viewerIsSeller: boolean;
+  lines: ListingDetailsAskChatPreviewLine[];
+  /** История ещё грузится и нет fallback-текста из списка чатов */
+  isLoading?: boolean;
 };
 
 export type ListingDetailsContentProps = {
@@ -102,11 +144,18 @@ export type ListingDetailsContentProps = {
   onPressSeller: () => void;
   onPressSellerReviews: () => void;
   questionTitle: string;
+  /** Заголовок секции, когда чат по объявлению уже есть (превью переписки). */
+  existingChatSectionTitle: string;
+  /** Подпись кнопки перехода в существующий чат. */
+  openExistingChatLabel: string;
+  /** null — режим «Спросите у продавца» (инпут + чипы). */
+  existingChatPreview: ListingDetailsAskExistingChatPreview | null;
+  onPressOpenExistingChat: () => void;
   quickQuestions: string[];
   onSubmitQuestion: (message: string, options?: AskSellerSubmitOptions) => void | Promise<void>;
   /** Готовая строка «№ … • дата • просмотры» из connected (Lingui + locale). */
   listingMetaLine: string;
-  onPressReport: () => void;
+  onPressLeaveReview: () => void;
   similarTitle: string;
   similarItems: SimilarListingModel[];
   onPressSimilarItem: (id: string) => void;

@@ -30,7 +30,15 @@ const fixtureListingDetailsUiCopy: ListingDetailsUiCopy = {
   sellerReplyMissing: 'Скорость ответа не указана',
   heroNoMedia: 'Медиафайлы отсутствуют',
   askInputPlaceholder: 'Здравствуйте!',
-  askReportLabel: 'Пожаловаться',
+  askExistingChatEmptyPreview: 'Сообщений пока нет',
+  askChatYouShortLabel: 'Вы',
+  askChatSellerShortLabel: 'Продавец',
+  askChatBuyerShortLabel: 'Покупатель',
+  askChatOutgoingReadStatus: 'Прочитано',
+  askChatOutgoingSentStatus: 'Доставлено',
+  askChatIncomingUnreadStatus: 'Не прочитано',
+  askChatIncomingReadStatus: 'Прочитано',
+  askLeaveReviewLabel: 'Оставить отзыв',
   similarEmptyMessage:
     'Похожих объявлений пока нет — блок заполняется, когда бэкенд отдаёт список в ответе карточки.',
 };
@@ -76,10 +84,14 @@ export default {
         onPressSeller={() => undefined}
         onPressSellerReviews={() => undefined}
         questionTitle='Задать вопрос'
+        existingChatSectionTitle='Переписка с продавцом'
+        openExistingChatLabel='Открыть чат'
+        existingChatPreview={null}
+        onPressOpenExistingChat={() => undefined}
         quickQuestions={['Актуально?', 'Можно скидку?', 'Где посмотреть?']}
         onSubmitQuestion={() => undefined}
         listingMetaLine='№ 123456 • Сегодня • 321 просмотра'
-        onPressReport={() => undefined}
+        onPressLeaveReview={() => undefined}
         similarTitle='Похожие объявления'
         similarItems={[
           {
@@ -103,6 +115,78 @@ export default {
           { id: 'img2', uri: 'https://picsum.photos/seed/listing2/800/600' },
           { id: 'img3', uri: 'https://picsum.photos/seed/listing3/800/600' },
         ]}
+        activeImageIndex={activeImageIndex}
+        onActiveImageChange={setActiveImageIndex}
+      />
+    );
+  },
+  WithExistingChat: () => {
+    const [activeImageIndex, setActiveImageIndex] = useState(0);
+    const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false);
+    const [isAllCharacteristicsExpanded, setIsAllCharacteristicsExpanded] = useState(false);
+
+    return (
+      <ListingDetailsContent
+        listingDetailsUiCopy={fixtureListingDetailsUiCopy}
+        statusTags={['Срочно']}
+        title='MacBook Pro 14'
+        priceText='18 000 000 сум'
+        locationAddressLine='Ташкент'
+        hasListingCoordinates
+        onPressCall={() => undefined}
+        onPressChat={() => undefined}
+        onPressOpenMap={() => undefined}
+        description='В отличном состоянии.'
+        isDescriptionExpanded={isDescriptionExpanded}
+        onToggleDescription={() => setIsDescriptionExpanded((v) => !v)}
+        onPressDescriptionImage={() => undefined}
+        characteristics={[{ id: 'c1', label: 'Год', value: '2023' }]}
+        isAllCharacteristicsExpanded={isAllCharacteristicsExpanded}
+        onPressAllCharacteristics={() => setIsAllCharacteristicsExpanded((v) => !v)}
+        seller={{
+          id: 'seller-2',
+          name: 'Дилшод',
+          ratingText: '5.0',
+          reviewsText: '10 отзывов',
+          lastSeenText: 'В сети',
+          replySpeedText: 'Быстро',
+        }}
+        onPressSeller={() => undefined}
+        onPressSellerReviews={() => undefined}
+        questionTitle='Спросите у продавца'
+        existingChatSectionTitle='Переписка с продавцом'
+        openExistingChatLabel='Открыть чат'
+        existingChatPreview={{
+          chatId: 'chat-fixture-1',
+          viewerIsSeller: false,
+          lines: [
+            {
+              id: 'm1',
+              timeText: '10:12',
+              text: 'Здравствуйте! Актуально?',
+              isMine: true,
+              outgoingReadByPeer: true,
+              incomingUnreadForMe: false,
+            },
+            {
+              id: 'm2',
+              timeText: '10:15',
+              text: 'Да, можете приезжать посмотреть.',
+              isMine: false,
+              outgoingReadByPeer: false,
+              incomingUnreadForMe: false,
+            },
+          ],
+        }}
+        onPressOpenExistingChat={() => undefined}
+        quickQuestions={[]}
+        onSubmitQuestion={() => undefined}
+        listingMetaLine='№ 99 • Вчера • 12 просмотров'
+        onPressLeaveReview={() => undefined}
+        similarTitle='Похожие'
+        similarItems={[]}
+        onPressSimilarItem={() => undefined}
+        images={[{ id: 'img1', uri: 'https://picsum.photos/seed/mb/800/600' }]}
         activeImageIndex={activeImageIndex}
         onActiveImageChange={setActiveImageIndex}
       />

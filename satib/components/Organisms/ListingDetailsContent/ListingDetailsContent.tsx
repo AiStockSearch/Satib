@@ -38,10 +38,14 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
   onPressSeller,
   onPressSellerReviews,
   questionTitle,
+  existingChatSectionTitle,
+  openExistingChatLabel,
+  existingChatPreview,
+  onPressOpenExistingChat,
   quickQuestions,
   onSubmitQuestion,
   listingMetaLine,
-  onPressReport,
+  onPressLeaveReview,
   similarTitle,
   similarItems,
   onPressSimilarItem,
@@ -83,6 +87,8 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
       keyExtractor={(item) => item}
       stickySectionHeadersEnabled={false}
       showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps='handled'
+      keyboardDismissMode='on-drag'
       contentContainerStyle={listStyles.sectionListContent}
       renderSectionHeader={() => null}
       renderItem={({ section }) => {
@@ -171,12 +177,26 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
           return (
             <ListingDetailsAskSection
               questionTitle={questionTitle}
+              existingChatSectionTitle={existingChatSectionTitle}
+              openExistingChatLabel={openExistingChatLabel}
+              existingChatPreview={existingChatPreview}
+              onPressOpenExistingChat={onPressOpenExistingChat}
+              askChatPreviewLabels={{
+                youShortLabel: u.askChatYouShortLabel,
+                sellerShortLabel: u.askChatSellerShortLabel,
+                buyerShortLabel: u.askChatBuyerShortLabel,
+                outgoingReadStatus: u.askChatOutgoingReadStatus,
+                outgoingSentStatus: u.askChatOutgoingSentStatus,
+                incomingUnreadStatus: u.askChatIncomingUnreadStatus,
+                incomingReadStatus: u.askChatIncomingReadStatus,
+              }}
               inputPlaceholder={u.askInputPlaceholder}
-              reportLabel={u.askReportLabel}
+              existingChatEmptyPreview={u.askExistingChatEmptyPreview}
+              leaveReviewLabel={u.askLeaveReviewLabel}
               quickQuestions={quickQuestions}
               onSubmitQuestion={onSubmitQuestion}
               listingMetaLine={listingMetaLine}
-              onPressReport={onPressReport}
+              onPressLeaveReview={onPressLeaveReview}
             />
           );
         }

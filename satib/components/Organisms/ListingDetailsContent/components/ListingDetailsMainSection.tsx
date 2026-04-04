@@ -66,10 +66,8 @@ export const ListingDetailsMainSection = memo(function ListingDetailsMainSection
           alignItems: 'center',
           justifyContent: 'center',
         },
-        callButton: { backgroundColor: theme.colors.listingDetailsCtaCallBg },
-        chatButton: { backgroundColor: theme.colors.listingDetailsCtaChatBg },
-        actionButtonLabelCall: { color: theme.colors.listingDetailsCtaCallLabel, fontSize: 16 },
-        actionButtonLabelChat: { color: theme.colors.listingDetailsCtaChatLabel, fontSize: 16 },
+        actionButtonLabelCall: { color: theme.colors.listingDetailsCtaCallLabel, fontSize: 14 },
+        actionButtonLabelChat: { color: theme.colors.listingDetailsCtaCallLabel, fontSize: 14 },
       }),
     [theme]
   );
@@ -101,12 +99,36 @@ export const ListingDetailsMainSection = memo(function ListingDetailsMainSection
         </Typography>
       ) : null}
       <View style={styles.actionRow}>
-        <Pressable style={[styles.actionButton, styles.callButton]} onPress={onPressCall}>
+        <Pressable
+          accessibilityRole='button'
+          accessibilityLabel={callLabel}
+          onPress={onPressCall}
+          style={({ pressed }) => [
+            styles.actionButton,
+            {
+              backgroundColor: pressed
+                ? theme.colors.listingDetailsCtaCallBgPressed
+                : theme.colors.listingDetailsCtaCallBg,
+            },
+          ]}
+        >
           <Typography variant='body' weight='bold' style={styles.actionButtonLabelCall}>
             {callLabel}
           </Typography>
         </Pressable>
-        <Pressable style={[styles.actionButton, styles.chatButton]} onPress={onPressChat}>
+        <Pressable
+          accessibilityRole='button'
+          accessibilityLabel={chatLabel}
+          onPress={onPressChat}
+          style={({ pressed }) => [
+            styles.actionButton,
+            {
+              backgroundColor: pressed
+                ? theme.colors.listingDetailsCtaChatBgPressed
+                : theme.colors.listingDetailsCtaChatBg,
+            },
+          ]}
+        >
           <Typography variant='body' weight='bold' style={styles.actionButtonLabelChat}>
             {chatLabel}
           </Typography>
