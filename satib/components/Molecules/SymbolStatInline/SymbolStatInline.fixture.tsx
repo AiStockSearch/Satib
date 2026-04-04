@@ -1,14 +1,18 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
 
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
+
 import { SymbolStatInline } from './SymbolStatInline';
 
+const L = appRestyleThemeLight.colors;
+
 const icon = `<svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
-<circle cx="9" cy="9" r="7" stroke="#969DA3" stroke-width="1.25" fill="none"/>
+<circle cx="9" cy="9" r="7" stroke="${L.chatAvatarGlyphMuted}" stroke-width="1.25" fill="none"/>
 </svg>`;
 
 const iconFilled = `<svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
-<rect x="2" y="2" width="14" height="14" rx="3" fill="#6EC684"/>
+<rect x="2" y="2" width="14" height="14" rx="3" fill="${L.foregroundSuccess}"/>
 </svg>`;
 
 export default {

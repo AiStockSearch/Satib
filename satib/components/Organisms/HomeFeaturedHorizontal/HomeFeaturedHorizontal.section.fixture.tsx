@@ -7,6 +7,10 @@ import { ResilientBlockShell } from '@/components/Organisms/ResilientBlockShell'
 import { HomeFeaturedHorizontal } from './HomeFeaturedHorizontal';
 import { vs } from '@/utils/scale';
 import { HOME_OFFER_CARD_FEATURED_DESIGN_H } from '@/components/Molecules/HomeOfferCard/HomeOfferCardFeatured.styles';
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
+
+const L = appRestyleThemeLight.colors;
+const LOADER = L.chatAvatarGlyphMuted;
 
 const sampleItems: HomeSectionItem[] = [
   { id: 'f1', title: 'Избранное 1', subtitle: 'Короткое описание', priceText: '' },
@@ -25,7 +29,7 @@ export default {
   Content: () => (
     <ResilientBlockShell
       blockId='home-block-featured'
-      loaderColor='#999'
+      loaderColor={LOADER}
       loadingMinHeight={vs(HOME_OFFER_CARD_FEATURED_DESIGN_H)}
       status={{ isLoading: false, isError: false, isEmpty: false }}
       renderContent={() => <HomeFeaturedHorizontal items={sampleItems} onPressItem={() => undefined} />}
@@ -35,7 +39,7 @@ export default {
   Loading: () => (
     <ResilientBlockShell
       blockId='home-block-featured'
-      loaderColor='#999'
+      loaderColor={LOADER}
       loadingMinHeight={vs(HOME_OFFER_CARD_FEATURED_DESIGN_H)}
       status={{ isLoading: true, isError: false, isEmpty: false }}
       renderContent={() => <HomeFeaturedHorizontal items={sampleItems} onPressItem={() => undefined} />}
@@ -45,7 +49,7 @@ export default {
   EmptySilent: () => (
     <ResilientBlockShell
       blockId='home-block-featured'
-      loaderColor='#999'
+      loaderColor={LOADER}
       emptyPolicy='hide'
       loadingMinHeight={vs(HOME_OFFER_CARD_FEATURED_DESIGN_H)}
       status={{ isLoading: false, isError: false, isEmpty: true }}
@@ -57,7 +61,7 @@ export default {
   ErrorSilent: () => (
     <ResilientBlockShell
       blockId='home-block-featured'
-      loaderColor='#999'
+      loaderColor={LOADER}
       errorPolicy='hide'
       status={{ isLoading: false, isError: true, isEmpty: false }}
       renderContent={() => <HomeFeaturedHorizontal items={sampleItems} onPressItem={() => undefined} />}
@@ -68,7 +72,7 @@ export default {
   EmptyRendered: () => (
     <ResilientBlockShell
       blockId='home-block-featured'
-      loaderColor='#999'
+      loaderColor={LOADER}
       emptyPolicy='render'
       status={{ isLoading: false, isError: false, isEmpty: true }}
       renderContent={() => <HomeFeaturedHorizontal items={sampleItems} onPressItem={() => undefined} />}
@@ -79,7 +83,7 @@ export default {
   ErrorRendered: () => (
     <ResilientBlockShell
       blockId='home-block-featured'
-      loaderColor='#999'
+      loaderColor={LOADER}
       errorPolicy='render'
       status={{ isLoading: false, isError: true, isEmpty: false }}
       renderContent={() => <HomeFeaturedHorizontal items={sampleItems} onPressItem={() => undefined} />}
@@ -95,12 +99,12 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#ededed',
-    backgroundColor: '#FAFAFA',
+    borderColor: L.settingsRowSeparator,
+    backgroundColor: L.walletTopUpBonusHintBg,
   },
   stateText: {
     fontSize: 13,
-    color: '#1E1E1E',
+    color: L.body,
   },
 });
 

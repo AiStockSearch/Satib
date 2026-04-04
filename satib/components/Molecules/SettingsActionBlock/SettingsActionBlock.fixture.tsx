@@ -1,6 +1,8 @@
 import React from 'react';
 import { View } from 'react-native';
 
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
+
 import { SettingsActionBlock } from './SettingsActionBlock';
 
 export default {
@@ -32,7 +34,7 @@ export default {
         ]}
         backgroundColor='transparent'
         borderColor='transparent'
-        separatorColor='rgba(0,0,0,0.08)'
+        separatorColor={appRestyleThemeLight.colors.settingsRowSeparator}
       />
     </View>
   ),

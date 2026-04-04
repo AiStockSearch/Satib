@@ -1,7 +1,12 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
+
 import { ResilientBlockShell } from './ResilientBlockShell';
+
+const L = appRestyleThemeLight.colors;
+const LOADER = L.chatAvatarGlyphMuted;
 
 function Card({ label, testID }: { label: string; testID: string }) {
   return (
@@ -15,7 +20,7 @@ export default {
   Content: () => (
     <ResilientBlockShell
       blockId='cosmos-rbs'
-      loaderColor='#999'
+      loaderColor={LOADER}
       status={{ isLoading: false, isError: false, isEmpty: false }}
       renderContent={() => <Card testID='rbs-content' label='Content (renderContent)' />}
     />
@@ -24,7 +29,7 @@ export default {
   LoadingFixedHeight: () => (
     <ResilientBlockShell
       blockId='cosmos-rbs'
-      loaderColor='#999'
+      loaderColor={LOADER}
       loadingHeight={120}
       status={{ isLoading: true, isError: false, isEmpty: false }}
       renderContent={() => <Card testID='rbs-content' label='Content (hidden by loading)' />}
@@ -34,7 +39,7 @@ export default {
   EmptyHidden: () => (
     <ResilientBlockShell
       blockId='cosmos-rbs'
-      loaderColor='#999'
+      loaderColor={LOADER}
       emptyPolicy='hide'
       status={{ isLoading: false, isError: false, isEmpty: true }}
       renderContent={() => <Card testID='rbs-content' label='Content (hidden by empty)' />}
@@ -45,7 +50,7 @@ export default {
   EmptyRendered: () => (
     <ResilientBlockShell
       blockId='cosmos-rbs'
-      loaderColor='#999'
+      loaderColor={LOADER}
       emptyPolicy='render'
       status={{ isLoading: false, isError: false, isEmpty: true }}
       renderContent={() => <Card testID='rbs-content' label='Content (hidden by empty)' />}
@@ -56,7 +61,7 @@ export default {
   ErrorHidden: () => (
     <ResilientBlockShell
       blockId='cosmos-rbs'
-      loaderColor='#999'
+      loaderColor={LOADER}
       errorPolicy='hide'
       status={{ isLoading: false, isError: true, isEmpty: false }}
       renderContent={() => <Card testID='rbs-content' label='Content (hidden by error)' />}
@@ -67,7 +72,7 @@ export default {
   ErrorRendered: () => (
     <ResilientBlockShell
       blockId='cosmos-rbs'
-      loaderColor='#999'
+      loaderColor={LOADER}
       errorPolicy='render'
       status={{ isLoading: false, isError: true, isEmpty: false }}
       renderContent={() => <Card testID='rbs-content' label='Content (hidden by error)' />}
@@ -78,7 +83,7 @@ export default {
   ErrorRenderedFallbackToEmpty: () => (
     <ResilientBlockShell
       blockId='cosmos-rbs'
-      loaderColor='#999'
+      loaderColor={LOADER}
       errorPolicy='render'
       status={{ isLoading: false, isError: true, isEmpty: false }}
       renderContent={() => <Card testID='rbs-content' label='Content (hidden by error)' />}
@@ -90,8 +95,8 @@ export default {
 const styles = StyleSheet.create({
   card: {
     borderWidth: 1,
-    borderColor: '#E2E2E2',
-    backgroundColor: '#FAFAFA',
+    borderColor: L.settingsRowSeparator,
+    backgroundColor: L.walletTopUpBonusHintBg,
     paddingHorizontal: 12,
     paddingVertical: 10,
     borderRadius: 12,
@@ -100,7 +105,7 @@ const styles = StyleSheet.create({
   },
   cardText: {
     fontSize: 14,
-    color: '#1E1E1E',
+    color: L.body,
   },
 });
 

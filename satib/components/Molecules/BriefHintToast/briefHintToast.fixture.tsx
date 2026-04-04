@@ -3,9 +3,12 @@ import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Typography } from '@/components/Typography';
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
 import { s, vs } from '@/utils/scale';
 
 import { showBriefHintToast } from './briefHintToast';
+
+const L = appRestyleThemeLight.colors;
 
 function DemoButton({ label, onPress }: { label: string; onPress: () => void }) {
   return (
@@ -57,12 +60,12 @@ const styles = StyleSheet.create({
   },
   button: {
     borderRadius: s(10),
-    backgroundColor: '#111827',
+    backgroundColor: L.notificationCardShadow,
     paddingVertical: vs(10),
     paddingHorizontal: s(14),
     alignSelf: 'flex-start',
   },
   buttonText: {
-    color: '#FFFFFF',
+    color: L.authStubCtaLabel,
   },
 });

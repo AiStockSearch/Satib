@@ -2,7 +2,11 @@
 import React from 'react';
 import { SymbolView } from 'expo-symbols';
 
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
+
 import { IllustratedEmptyState } from './IllustratedEmptyState';
+
+const L = appRestyleThemeLight.colors;
 
 export default {
   Default: () => (
@@ -34,7 +38,7 @@ export default {
         <SymbolView
           name={{ ios: 'heart', android: 'favorite', web: 'favorite' }}
           size={30}
-          tintColor='rgb(139,92,246)'
+          tintColor={L.highlightPrimary}
         />
       }
       illustrationBackdrop={false}

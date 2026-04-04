@@ -2,14 +2,18 @@
 import React from 'react';
 import { Text } from 'react-native';
 
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
+
 import { SettingsFlatListScreen } from './SettingsFlatListScreen';
+
+const SCREEN_BG = appRestyleThemeLight.colors.settingsCardSurface;
 
 const data = [{ id: '1', title: 'One' }, { id: '2', title: 'Two' }];
 
 export default {
   Default: () => (
     <SettingsFlatListScreen
-      screenBg='#fff'
+      screenBg={SCREEN_BG}
       headerTitle='Настройки'
       onPressBack={() => undefined}
       data={data}
@@ -23,7 +27,7 @@ export default {
   ),
   WithCustomHeader: () => (
     <SettingsFlatListScreen
-      screenBg='#fff'
+      screenBg={SCREEN_BG}
       headerTitle='Настройки'
       onPressBack={() => undefined}
       data={data}

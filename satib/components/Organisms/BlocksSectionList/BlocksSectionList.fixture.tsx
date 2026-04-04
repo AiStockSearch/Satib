@@ -3,14 +3,16 @@ import React from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
+
 import { BlocksSectionList } from './BlocksSectionList';
 
-type Kind = 'a' | 'b';
+const L = appRestyleThemeLight.colors;
 
 const styles = StyleSheet.create({
   page: {
     flex: 1,
-    backgroundColor: '#F7F7F7',
+    backgroundColor: L.settingsScreenCanvas,
   },
   slot: {
     paddingHorizontal: 12,
@@ -18,20 +20,20 @@ const styles = StyleSheet.create({
   },
   slotText: {
     fontSize: 12,
-    color: '#666',
+    color: L.foregroundSubdued,
   },
   block: {
     marginHorizontal: 12,
     marginVertical: 8,
     padding: 12,
     borderRadius: 12,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: L.settingsCardSurface,
     borderWidth: 1,
-    borderColor: '#E6E6E6',
+    borderColor: L.settingsRowSeparator,
   },
   blockText: {
     fontSize: 14,
-    color: '#111',
+    color: L.body,
   },
 });
 

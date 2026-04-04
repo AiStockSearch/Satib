@@ -1,7 +1,10 @@
 import { StyleSheet } from 'react-native';
 import { toast, ToastPosition, type ToastOptions } from '@backpackapp-io/react-native-toast';
 
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
 import { ms, s, vs } from '@/utils/scale';
+
+const L = appRestyleThemeLight.colors;
 
 /**
  * Базовые опции компактного тоста снизу по центру (blank, без полоски success).
@@ -18,10 +21,10 @@ export const DEFAULT_BRIEF_HINT_TOAST_OPTIONS: ToastOptions = {
   disableShadow: false,
   styles: {
     pressable: {
-      backgroundColor: 'white',
+      backgroundColor: L.settingsCardSurface,
       borderRadius: ms(8),
       borderWidth: StyleSheet.hairlineWidth,
-      borderColor: 'hsla(0, 0%, 0%, 0.08)',
+      borderColor: L.settingsRowSeparator,
     },
     view: {
       paddingVertical: vs(2),
@@ -31,7 +34,7 @@ export const DEFAULT_BRIEF_HINT_TOAST_OPTIONS: ToastOptions = {
     text: {
       fontSize: ms(10),
       lineHeight: vs(12),
-      color: 'rgb(26,26,26)',
+      color: L.body,
       padding: 0,
       textAlign: 'center',
       flex: 0,

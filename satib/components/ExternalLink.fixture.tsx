@@ -1,9 +1,13 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { ExternalLink } from './ExternalLink';
 import { Typography } from '@/components/Typography';
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
 import { ms, s, vs } from '@/utils/scale';
+
+import { ExternalLink } from './ExternalLink';
+
+const L = appRestyleThemeLight.colors;
 
 export default {
   Default: () => (
@@ -28,9 +32,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: s(14),
     paddingVertical: vs(10),
     borderRadius: ms(12),
-    backgroundColor: '#111827',
+    backgroundColor: L.notificationCardShadow,
   },
   text: {
-    color: '#FFFFFF',
+    color: L.authStubCtaLabel,
   },
 });

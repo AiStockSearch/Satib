@@ -143,9 +143,29 @@ Backend-контракты не меняются. На клиенте важны
 ## 5. Memory Bank Updates (предложения)
 
 - **`memory-bank/systemPatterns.md`** — уже содержит секцию Crystal; при смене политики миграции — обновить.
-- **`memory-bank/tasks.md`** — ссылка на этот RFC в задаче Crystal; follow-up микротаски через `/sync_rfc` / `/microtasks`.
+- **`memory-bank/tasks.md`** — ссылка на этот RFC в задаче Crystal; **активное закрытие Phase E:** task_id **`crystal-phase-e-residual-2026-04-06`**, микротаски **E-M0–E-M6** (обновлено `/microtasks` 2026-04-06); follow-up также через `/sync_rfc` / `/microtasks`.
 - **`memory-bank/decisionLog.md`** — при крупных отклонениях от ADR — новая запись или superseding ADR.
 - **Playbook:** если правило «только StyleSheet» конфликтует с Restyle-примитивами, добавить явное исключение и отсылку к ADR-20260326.
+
+---
+
+## Phase E — Full hex elimination (epic, 2026-03-25+)
+
+Цель: в `satib` не оставлять произвольного hex в UI, тестах и fixtures (кроме явного allowlist в теме/ADR), с сохранением **RF-C1** (Polaris только в `restyleTheme.ts`).
+
+| Волна | Зона | Статус (снимок) |
+|-------|------|-----------------|
+| E1 | Общие модалки, `Molecules/Modal`, `wrapper/Modal`, shared modal styles | В работе / частично закрыта в кодовой базе |
+| E2 | Wallet / платежи | Частично: кластер `Wallet*`, `MyWallet.screen`, ключи `wallet*` в теме |
+| E3 | `ChatDialog`, `Chats`, `ChatListItem`, support card | Частично: экраны + connected на токены `chat*` |
+| E4 | `advertisement-screen`, listing molecules | Остались hex в компонентах/fixtures |
+| E5 | Notifications, Settings, Profile | Остались hex |
+| E6 | `CategoryFilters*`, map picker `*.styles.ts` | Остались hex |
+| E7 | Marketing, Home organisms, `*.assets.ts` | Остались hex |
+| E8 | AppHeader (часть), shell, `constants/Colors.ts` | `Colors.ts` → shim от `appRestyleThemeLight/Dark`; таббар/legal footer без hex в стилях |
+| E9 | Оставшиеся `*.test.tsx` / `*.test.ts` / `*.fixture.tsx` / `*.integration.fixture.tsx` | ✅ **E-M5 закрыт** (`/build` 2026-04-04): `rg` по hex и `rgb(`/`rgba(` на globs тестов и фикстур в `satib/` → 0; токены `appRestyleThemeLight.colors`; `briefHintToast` defaults на семантику темы. |
+
+**Верификация:** `rg '@shopify/polaris-tokens'` вне `satib/theme/restyleTheme.ts` = 0; по мере волн — `rg '#[0-9A-Fa-f]{3,8}\\b' satib --glob '*.{ts,tsx}'` → сходимость к нулю.
 
 ---
 
@@ -163,3 +183,6 @@ Backend-контракты не меняются. На клиенте важны
 | 2026-03-26 | Первичная генерация `/generate_rfc`: foundation задокументирован как as-built, дальнейшие фазы — миграция и CI. |
 | 2026-03-24 | `/sync_rfc`: микротаски Phase B–D перенесены в `memory-bank/tasks.md` (активная задача Crystal RFC follow-up); индекс `memory-bank/rfc.md` обновлён; дубликаты в Backlog по этому RFC убраны. |
 | 2026-03-26 | `/microtasks`: RF-C3 разбит на **RF-C3a–c** (оболочка, home molecules, Details); уточнены **scope / depends on / DoD** для всех RF-*; Backlog пополнен (`remTokenToPx` tests, wave 4+, optional codegen). |
+| 2026-03-25 | Добавлена **Phase E — Full hex elimination** (волны E1–E9, инвентаризация и DoD); статус волн — живой снимок в таблице §Phase E. |
+| 2026-04-06 | `/microtasks`: чеклист закрытия Phase E в `memory-bank/tasks.md` (E-M0–E-M6, task_id `crystal-phase-e-residual-2026-04-06`); §5 — ссылка на активные микротаски. |
+| 2026-04-04 | `/build`: **E-M5** — волна E9 (тесты + фикстуры + `briefHintToast`); **E-M6** — обновление таблицы §Phase E и `progress.md`. |

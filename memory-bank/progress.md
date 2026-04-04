@@ -1,6 +1,8 @@
-## /build — Crystal **E-M5** partial: `satib/**/*.test.tsx` hex/rgba (2026-04-04)
+## /build — Crystal Phase E **E-M5 + E-M6** complete (2026-04-04)
 
-- **E-M5 (tests only):** замена хардкода на `appRestyleThemeLight.colors` в `useEditContactsFlow.test`, `SettingsFlatListScreen.test`, `Payments.screen.test`, `SettingsDescriptionText.test`; `Favorites.integration.test` — label `Listing #151` → `\u0023` чтобы не ловить ложное совпадение `rg` на hex. **DoD-чек:** `rg '#[0-9A-Fa-f]{3,8}|rgba?\\(' satib --glob '*.test.tsx'` → пусто. **Остаётся:** `*.fixture.tsx`, `*.integration.fixture.tsx`.
+- **E-M5 (E9):** все `satib/**/*.test.tsx`, `*.test.ts`, `*.fixture.tsx`, `*.integration.fixture.tsx` — без литералов `#[hex]` и `rgb(`/`rgba(` по контрольному `rg`; фикстуры на `appRestyleThemeLight.colors` (в т.ч. `ActivePromotionsModal`, `BlocksSectionList`, `ResilientBlockShell`, Home featured, `ImageCornerBadge`, `SymbolStatInline`, `ChatDialog`/`Payments` integration fixtures, `AppHeader` комментарий); **`briefHintToast.ts`** — pressable/text/border из темы + **`briefHintToast.test.ts`**.
+- **E-M6:** таблица §Phase E в `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md` (строка E9); **`tasks.md`** — родительский Crystal Phase E **[x]**; микротаски E-M5/E-M6 **[x]**.
+- **Верификация:** `pnpm test` — `modal-fixtures.smoke`, `ActivePromotionsModal.fixture.test`, `briefHintToast.test` — green.
 
 ## /build — `satib-chats-ux-sync-epic-2026-04-04` **epic v1 close** + CH-M14 (2026-04-04)
 

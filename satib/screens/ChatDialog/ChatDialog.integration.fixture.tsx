@@ -4,6 +4,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
+
 import { ChatDialogView } from './ChatDialog.screen';
 import type { ChatDialogMessageModel, ChatDialogViewProps } from './ChatDialog.types';
 
@@ -20,7 +22,7 @@ const mixedMessages: ChatDialogMessageModel[] = [
 
 function buildProps(overrides: Partial<ChatDialogViewProps> = {}): ChatDialogViewProps {
   return {
-    screenBg: '#DCEAF5',
+    screenBg: appRestyleThemeLight.colors.chatDialogScreenCanvas,
     title: 'Чат с продавцом',
     messages: mixedMessages,
     draftMessage: '',

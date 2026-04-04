@@ -1,6 +1,8 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
 
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
+
 import { SettingsDescriptionText } from './SettingsDescriptionText';
 
 export default {
@@ -11,7 +13,7 @@ export default {
     <SettingsDescriptionText
       text='Кастомное описание'
       testID='settings-description-custom'
-      color='#333333'
+      color={appRestyleThemeLight.colors.foregroundSubdued}
       variant='span'
       weight='medium'
     />

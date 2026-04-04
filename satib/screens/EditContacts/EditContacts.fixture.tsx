@@ -4,6 +4,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { AppRestyleProvider } from '@/theme';
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
 
 import { EditContactsView } from './EditContacts.screen';
 
@@ -18,7 +19,7 @@ function WithProviders({ children }: React.PropsWithChildren) {
 }
 
 const baseProps = {
-  screenBg: '#F2F3F5',
+  screenBg: appRestyleThemeLight.colors.settingsScreenCanvas,
   title: 'Контактные данные',
   onPressBack: () => undefined,
   nameLabel: 'Имя',

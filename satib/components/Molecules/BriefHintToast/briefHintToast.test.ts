@@ -13,10 +13,14 @@ jest.mock('@backpackapp-io/react-native-toast', () => {
   };
 });
 
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
+
 import {
   DEFAULT_BRIEF_HINT_TOAST_OPTIONS,
   showBriefHintToast,
 } from './briefHintToast';
+
+const bodyColor = appRestyleThemeLight.colors.body;
 
 describe('showBriefHintToast', () => {
   beforeEach(() => {
@@ -49,7 +53,7 @@ describe('showBriefHintToast', () => {
         styles: expect.objectContaining({
           text: expect.objectContaining({
             fontSize: 20,
-            color: 'rgb(26,26,26)',
+            color: bodyColor,
           }),
         }),
       })
@@ -65,7 +69,7 @@ describe('showBriefHintToast', () => {
         position: DEFAULT_BRIEF_HINT_TOAST_OPTIONS.position,
         styles: expect.objectContaining({
           text: expect.objectContaining({
-            color: 'rgb(26,26,26)',
+            color: bodyColor,
           }),
         }),
       })

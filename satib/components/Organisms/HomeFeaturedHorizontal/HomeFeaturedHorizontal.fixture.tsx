@@ -4,6 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { HomeFeaturedHorizontal } from './HomeFeaturedHorizontal';
 
 import type { HomeSectionItem } from '@/screens/Home/Home.types';
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
 
 const sampleItems: HomeSectionItem[] = [
   { id: 'f1', title: 'Избранное предложение 1', subtitle: 'Короткое описание', priceText: '' },
@@ -110,7 +111,7 @@ const styles = StyleSheet.create({
   },
   caption: {
     fontSize: 12,
-    color: '#4B5563',
+    color: appRestyleThemeLight.colors.foregroundSubdued,
     paddingHorizontal: 8,
   },
 });

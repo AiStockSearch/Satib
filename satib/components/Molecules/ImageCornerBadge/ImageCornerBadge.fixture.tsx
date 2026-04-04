@@ -1,7 +1,12 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
 import { View } from 'react-native';
+
+import { appRestyleThemeLight } from '@/theme/restyleTheme';
+
 import { ImageCornerBadge } from './ImageCornerBadge';
+
+const L = appRestyleThemeLight.colors;
 
 const Wrapper=({children}:{children:React.ReactNode})=>{
   return (
@@ -14,9 +19,29 @@ const Wrapper=({children}:{children:React.ReactNode})=>{
 }
 
 export default {
-  NewGreen: () => <Wrapper><ImageCornerBadge label='NEW' color='rgb(110,198,132)' /></Wrapper>,
-  SaleRed: () => <Wrapper><ImageCornerBadge label='SALE' color='rgb(226,85,85)' /></Wrapper>,
-  TopBlue: () => <Wrapper><ImageCornerBadge label='TOP' color='rgb(75,174,234)' /></Wrapper>,
-  LongLabel: () => <Wrapper><ImageCornerBadge label='Предзаказ' color='hsla(240, 3%, 11%, 0.75)' /></Wrapper>,
-  Short: () => <Wrapper><ImageCornerBadge label='−30%' color='rgb(69,72,75)' /></Wrapper>,
+  NewGreen: () => (
+    <Wrapper>
+      <ImageCornerBadge label='NEW' color={L.foregroundSuccess} />
+    </Wrapper>
+  ),
+  SaleRed: () => (
+    <Wrapper>
+      <ImageCornerBadge label='SALE' color={L.errorPrimary} />
+    </Wrapper>
+  ),
+  TopBlue: () => (
+    <Wrapper>
+      <ImageCornerBadge label='TOP' color={L.highlightPrimary} />
+    </Wrapper>
+  ),
+  LongLabel: () => (
+    <Wrapper>
+      <ImageCornerBadge label='Предзаказ' color={L.foregroundRegular} />
+    </Wrapper>
+  ),
+  Short: () => (
+    <Wrapper>
+      <ImageCornerBadge label='−30%' color={L.foregroundRegular} />
+    </Wrapper>
+  ),
 };

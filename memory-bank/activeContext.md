@@ -5,14 +5,14 @@
 ## Current Focus
 
 - **Задача `details-existing-chat-preview-2026-04-06`:** ✅ **ARCHIVED** — `memory-bank/archive/2026-04-06T1730-details-existing-chat-preview-2026-04-06/README.md` (reflection / ADR / R&D / cursor proposal остаются в канонических путях `memory-bank/`).
-- **Активная задача (sprint):** **`crystal-phase-e-residual-2026-04-06`** — закрытие **Crystal Phase E**, микротаски **E-M0–E-M6** в `memory-bank/tasks.md` § Active Tasks; SoT RFC `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md` §Phase E.
-- **/build 2026-04-06:** ✅ **E-M0**, ✅ **E-M1** (prod), ✅ **E-M2** (prod screens N/S/P), ✅ **E-M3** (prod `satib/screens` + Organisms без test/fixture), ✅ **E-M4**; дальше **E-M5** (fixtures/tests hex) → **E-M6** (RFC-таблица + progress).
+- **Задача `crystal-phase-e-residual-2026-04-06`:** ✅ **закрыта** — **E-M0–E-M6** выполнены; волна **E9** (тесты + фикстуры) и строка RFC §Phase E обновлены (`/build` 2026-04-04).
+- **Следующий фокус sprint:** взять следующий незакрытый пункт из `memory-bank/tasks.md` § **Active Tasks** или Backlog (Crystal E не блокирует).
 - **Архив (последний):** `details-existing-chat-preview-2026-04-06` → `memory-bank/archive/2026-04-06T1730-details-existing-chat-preview-2026-04-06/README.md` (ранее: reviews-hub `…1200-reviews-hub-2026-04-05/`).
 - **Reviews:** эпик **закрыт** (build + reflect + archive); блокер «Мои оценки» — **бэкенд `GET /reviews/by-buyer`** (Backlog).
 
 ## Next Steps
 
-1. **`/build`** по чеклисту **Crystal Phase E** — **E-M5** → **E-M6** (или первый незакрытый M).
+1. **`/build`** / **`/plan`** — следующий приоритет из § **Active Tasks** (Crystal Phase E close-out завершён).
 2. Опционально: **`/change-cursor`** по `cursor-update-proposal-details-existing-chat-preview-2026-04-06.md`, `cursor-update-proposal-reviews-hub-2026-04-05.md`, или profile bundle proposal.
 3. Backlog по чат-превью: см. `tasks.md` § Backlog (`[discovered-by: reflect|archive]`).
 
