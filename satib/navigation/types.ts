@@ -77,7 +77,7 @@ export type AppStackParamList = {
   Chats: NavigatorScreenParams<ChatStackParamList>;
   OurCompany: undefined;
   Contacts: undefined;
-  Policy: undefined;
+  Policy: { variant?: 'privacy' | 'terms' | 'offer' } | undefined;
   EditContacts: undefined;
   EditEmail: undefined;
   RequisitesSettings: undefined;
@@ -94,6 +94,8 @@ export type AppStackParamList = {
         /** Объявление, по которому покупатель оставляет отзыв (с экрана Details). */
         adId?: string;
         adTitle?: string;
+        /** Один раз открыть модалку создания отзыва после перехода с карточки объявления. */
+        openCreateReview?: boolean;
       }
     | undefined;
   Payments: undefined;
