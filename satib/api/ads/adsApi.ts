@@ -118,6 +118,7 @@ export function mergeAdDetailsResponse(data: AdDetailsResponseDto, requestedId: 
     ...data,
     priceText: mergedPriceText,
     locationTitle: mergedLocationTitle,
+    statusTags: Array.isArray(data.statusTags) ? data.statusTags : [],
     listingMeta: {
       listingNumber,
       publishedAt: publishedAtRaw,

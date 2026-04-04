@@ -7,6 +7,7 @@ export function toDetailsViewModel(dto: AdDetailsResponseDto): DetailsViewModel 
     ...dto,
     locationTitle: typeof dto.locationTitle === 'string' ? dto.locationTitle : '',
     locationSubtitle: typeof dto.locationSubtitle === 'string' ? dto.locationSubtitle : '',
+    statusTags: Array.isArray(dto.statusTags) ? dto.statusTags : [],
     characteristics: dto.characteristics ?? [],
     quickQuestions: dto.quickQuestions ?? [],
     similarItems: dto.similarItems ?? [],

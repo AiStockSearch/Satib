@@ -99,6 +99,12 @@ describe('mergeAdDetailsResponse', () => {
     expect(out.priceText).toBe('99 €');
     expect(out.locationTitle).toBe('Center');
   });
+
+  it('normalizes undefined statusTags to empty array', () => {
+    const raw = { ...minimalDetails(), statusTags: undefined } as unknown as AdDetailsResponseDto;
+    const out = mergeAdDetailsResponse(raw, 'ad-1');
+    expect(out.statusTags).toEqual([]);
+  });
 });
 
 describe('adsApi', () => {

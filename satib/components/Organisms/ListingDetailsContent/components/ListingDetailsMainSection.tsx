@@ -29,6 +29,7 @@ export const ListingDetailsMainSection = memo(function ListingDetailsMainSection
 }: Props) {
   const theme = useTheme<AppRestyleTheme>();
   const shared = useListingDetailsSharedStyles();
+  const tags = Array.isArray(statusTags) ? statusTags : [];
   const showPrice = priceText.trim().length > 0;
   const styles = useMemo(
     () =>
@@ -75,10 +76,10 @@ export const ListingDetailsMainSection = memo(function ListingDetailsMainSection
 
   return (
     <View style={shared.section}>
-      {statusTags.length > 0 ? (
+      {tags.length > 0 ? (
         <FlatList
           horizontal
-          data={statusTags}
+          data={tags}
           keyExtractor={(x) => x}
           showsHorizontalScrollIndicator={false}
           renderItem={({ item }) => (
