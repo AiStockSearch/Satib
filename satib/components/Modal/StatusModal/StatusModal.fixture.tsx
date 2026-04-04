@@ -71,4 +71,26 @@ export default {
       testIDPrefix='fixture-status-success-highlighted'
     />
   ),
+  ErrorDuplicateReview: () => (
+    <StatusModal
+      visible
+      iconType='info'
+      title='Уже есть отзыв'
+      description='Вы уже оставляли отзыв к этому объявлению.'
+      buttonLabel='Понятно'
+      onClose={() => {}}
+      testIDPrefix='fixture-status-review-dup'
+    />
+  ),
+  CautionModeration: () => (
+    <StatusModal
+      visible
+      iconType='caution'
+      title='Отзыв на модерации'
+      description='Мы проверим текст и опубликуем отзыв после проверки.'
+      buttonLabel='Понятно'
+      onClose={() => {}}
+      testIDPrefix='fixture-status-review-moderation'
+    />
+  ),
 };

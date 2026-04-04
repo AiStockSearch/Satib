@@ -1,11 +1,15 @@
 import type { ImageSourcePropType } from 'react-native';
 import type { ReactNode } from 'react';
 
+export type ModalCloseButtonVariant = 'label' | 'icon';
+
 export type ModalHeaderProps = {
   title: string;
   subtitle?: string;
   showCloseButton?: boolean;
   closeLabel?: string;
+  /** По умолчанию текст «Закрыть»; `icon` — крестик (expo-symbols), для bottom sheet «Действия». */
+  closeButtonVariant?: ModalCloseButtonVariant;
   onClose?: () => void;
   testIDPrefix?: string;
 };

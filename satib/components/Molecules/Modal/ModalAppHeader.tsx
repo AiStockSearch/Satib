@@ -1,5 +1,6 @@
 import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
+import { SymbolView } from 'expo-symbols';
 import { useTheme } from '@shopify/restyle';
 
 import { Typography } from '@/components/Typography';
@@ -15,6 +16,7 @@ export function ModalAppHeader({
   subtitle,
   showCloseButton = true,
   closeLabel = DEFAULT_CLOSE_LABEL,
+  closeButtonVariant = 'label',
   onClose,
   testIDPrefix,
 }: ModalHeaderProps) {
@@ -42,6 +44,10 @@ export function ModalAppHeader({
           color: theme.colors.modalLinkText,
           fontSize: ms(12),
         },
+        closeIconWrap: {
+          paddingHorizontal: s(4),
+          paddingVertical: vs(4),
+        },
         title: {
           color: theme.colors.modalTitleText,
           fontSize: ms(18),
@@ -68,12 +74,17 @@ export function ModalAppHeader({
           <Pressable
             testID={testIDPrefix ? `${testIDPrefix}-close-button` : undefined}
             hitSlop={12}
-            style={styles.closeButton}
+            style={closeButtonVariant === 'icon' ? styles.closeIconWrap : styles.closeButton}
             onPress={onClose}
+            accessibilityLabel={closeButtonVariant === 'icon' ? closeLabel : undefined}
           >
-            <Typography variant='body' weight='semibold' style={styles.closeText}>
-              {closeLabel}
-            </Typography>
+            {closeButtonVariant === 'icon' ? (
+              <SymbolView name={'xmark' as any} size={18} tintColor={theme.colors.modalTitleText} />
+            ) : (
+              <Typography variant='body' weight='semibold' style={styles.closeText}>
+                {closeLabel}
+              </Typography>
+            )}
           </Pressable>
         ) : null}
       </View>

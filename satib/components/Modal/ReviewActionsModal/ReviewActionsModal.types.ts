@@ -1,3 +1,5 @@
+import type { ModalCloseButtonVariant } from '@/components/Molecules/Modal/types';
+
 export type ReviewActionItem = {
   id: string;
   label: string;
@@ -8,6 +10,7 @@ export type ReviewActionsModalProps = {
   visible: boolean;
   closeLabel?: string;
   showCloseButton?: boolean;
+  closeButtonVariant?: ModalCloseButtonVariant;
   actions?: ReviewActionItem[];
   isLoading?: boolean;
   errorText?: string;
@@ -24,6 +27,7 @@ export type ReviewActionsModalScreenProps = {
   visible: boolean;
   closeLabel: string;
   showCloseButton?: boolean;
+  closeButtonVariant?: ModalCloseButtonVariant;
   actions: ReviewActionItem[];
   isLoading?: boolean;
   errorText?: string;

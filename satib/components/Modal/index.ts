@@ -29,7 +29,7 @@ export type {
 } from './SearchableListModal';
 export type { SortingModalProps, SortingModalScreenProps, SortingOptionItem } from './SortingModal';
 export type { ActionModalProps } from './ActionModal';
-export type { StatusModalProps } from './StatusModal';
+export type { StatusModalProps, StatusModalIconType } from './StatusModal';
 export type { ActivePromotionsModalProps, PromotionItem } from './ActivePromotionsModal';
 export type { ListingActionsModalProps, ListingActionItem } from './ListingActionsModal';
 export type { AdvertisementStatusesModalProps, AdvertisementStatusStatItem } from './AdvertisementStatusesModal';

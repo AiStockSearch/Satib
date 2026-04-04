@@ -60,6 +60,28 @@ function renderTextWithEmailLinks(
   });
 }
 
+function CircleGlyphIcon({
+  accentColor,
+  styles,
+  glyph,
+  glyphStyle,
+}: {
+  accentColor: string;
+  styles: ReturnType<typeof createStatusModalStyles>;
+  glyph: string;
+  glyphStyle?: object;
+}) {
+  return (
+    <View style={[styles.successOuter, { backgroundColor: `${accentColor}33` }]}>
+      <View style={[styles.successInner, { backgroundColor: accentColor }]}>
+        <Typography weight='bold' style={[styles.successGlyph, glyphStyle]}>
+          {glyph}
+        </Typography>
+      </View>
+    </View>
+  );
+}
+
 function StatusIcon({
   iconType,
   accentColor,
@@ -79,14 +101,20 @@ function StatusIcon({
     );
   }
 
+  if (iconType === 'error') {
+    return <CircleGlyphIcon accentColor={accentColor} styles={styles} glyph='!' />;
+  }
+
+  if (iconType === 'caution') {
+    return <CircleGlyphIcon accentColor={accentColor} styles={styles} glyph='⏳' glyphStyle={{ fontSize: ms(28), lineHeight: ms(34) }} />;
+  }
+
+  if (iconType === 'info') {
+    return <CircleGlyphIcon accentColor={accentColor} styles={styles} glyph='i' glyphStyle={{ fontSize: ms(30), lineHeight: ms(34) }} />;
+  }
+
   return (
-    <View style={[styles.successOuter, { backgroundColor: `${accentColor}33` }]}>
-      <View style={[styles.successInner, { backgroundColor: accentColor }]}>
-        <Typography weight='bold' style={styles.successGlyph}>
-          ✓
-        </Typography>
-      </View>
-    </View>
+    <CircleGlyphIcon accentColor={accentColor} styles={styles} glyph='✓' />
   );
 }
 
@@ -103,6 +131,7 @@ export function StatusModalScreen({
   accentColor,
   testIDPrefix,
   highlightedText,
+  primaryButtonVariant = 'successSolid',
 }: StatusModalScreenProps) {
   const theme = useTheme<AppRestyleTheme>();
   const styles = React.useMemo(() => createStatusModalStyles(theme.colors), [theme.colors]);
@@ -139,7 +168,7 @@ export function StatusModalScreen({
           label={buttonLabel}
           fullWidth={true}
           onPress={onClose}
-          variant='successSolid'
+          variant={primaryButtonVariant}
           size='s'
           testID={`${testIDPrefix}-button`}
         />

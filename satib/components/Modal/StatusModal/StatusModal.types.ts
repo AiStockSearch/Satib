@@ -1,4 +1,6 @@
-export type StatusModalIconType = 'success' | 'mail';
+import type { CtaButtonVariant } from '@/components/Molecules/CtaButton/CtaButton.types';
+
+export type StatusModalIconType = 'success' | 'mail' | 'error' | 'caution' | 'info';
 
 export type StatusModalScreenProps = {
   visible: boolean;
@@ -13,6 +15,8 @@ export type StatusModalScreenProps = {
   accentColor: string;
   testIDPrefix: string;
   highlightedText?: string;
+  /** По умолчанию подбирается в `StatusModalConnected` от `iconType`. */
+  primaryButtonVariant?: CtaButtonVariant;
 };
 
 export type StatusModalProps = {
@@ -28,4 +32,5 @@ export type StatusModalProps = {
   accentColor?: string;
   testIDPrefix?: string;
   highlightedText?: string;
+  primaryButtonVariant?: CtaButtonVariant;
 };

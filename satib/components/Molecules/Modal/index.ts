@@ -4,6 +4,7 @@ export { ModalOptionRow } from './ModalOptionRow';
 export { ModalState } from './ModalState';
 
 export type {
+  ModalCloseButtonVariant,
   ModalHeaderProps,
   ModalOptionItem,
   ModalOptionLeading,

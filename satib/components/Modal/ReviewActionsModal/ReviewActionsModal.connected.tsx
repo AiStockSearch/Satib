@@ -5,15 +5,13 @@ import { useLingui } from '@lingui/react';
 import { ReviewActionsModalScreen } from './ReviewActionsModal.screen';
 import type { ReviewActionItem, ReviewActionsModalProps } from './ReviewActionsModal.types';
 
-const DEFAULT_ACTIONS: ReviewActionItem[] = [
-  { id: 'report', label: 'Пожаловаться', iconName: 'exclamationmark.shield' },
-  { id: 'close', label: 'Закрыть', iconName: 'xmark' },
-];
+const DEFAULT_ACTIONS: ReviewActionItem[] = [{ id: 'report', label: 'Пожаловаться', iconName: 'exclamationmark.shield' }];
 
 export function ReviewActionsModalConnected({
   visible,
   closeLabel,
   showCloseButton = true,
+  closeButtonVariant = 'icon',
   actions = DEFAULT_ACTIONS,
   isLoading,
   errorText,
@@ -37,6 +35,7 @@ export function ReviewActionsModalConnected({
       visible={visible}
       closeLabel={closeLabel ?? i18n._(t`Закрыть`)}
       showCloseButton={showCloseButton}
+      closeButtonVariant={closeButtonVariant}
       actions={actions}
       isLoading={isLoading}
       errorText={errorText}

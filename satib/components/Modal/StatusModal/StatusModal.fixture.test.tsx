@@ -25,7 +25,14 @@ jest.mock('expo-symbols', () => {
 describe('StatusModal fixtures', () => {
   it('exports expected fixture scenarios', () => {
     expect(Object.keys(fixtures)).toEqual(
-      expect.arrayContaining(['ConfirmEmail', 'RequisitesUpdated', 'NotificationsEnabled', 'UserBlocked']),
+      expect.arrayContaining([
+        'ConfirmEmail',
+        'RequisitesUpdated',
+        'NotificationsEnabled',
+        'UserBlocked',
+        'ErrorDuplicateReview',
+        'CautionModeration',
+      ]),
     );
   });
 

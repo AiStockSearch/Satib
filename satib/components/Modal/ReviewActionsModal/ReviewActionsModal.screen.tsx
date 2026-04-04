@@ -14,6 +14,7 @@ export function ReviewActionsModalScreen({
   visible,
   closeLabel,
   showCloseButton = true,
+  closeButtonVariant = 'label',
   actions,
   isLoading = false,
   errorText,
@@ -35,6 +36,7 @@ export function ReviewActionsModalScreen({
           title='Действия'
           closeLabel={closeLabel}
           showCloseButton={showCloseButton}
+          closeButtonVariant={closeButtonVariant}
           onClose={onClose}
           testIDPrefix='review-actions'
         />
