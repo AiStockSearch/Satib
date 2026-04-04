@@ -7,6 +7,9 @@ import { useTheme } from '@shopify/restyle';
 
 import { ComponentPressableSocialIcon } from '@/components/ExternalLink';
 import { Typography } from '@/components/Typography';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { AppStackParamList } from '@/navigation/types';
+
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { NOT_FOUND_FOOTER_LINKS } from '@/constants/NotFoundFooterLinks';
 import type { AppRestyleTheme } from '@/theme';
@@ -43,7 +46,7 @@ function createLegalFooterStyles(colors: AppRestyleTheme['colors']) {
 }
 
 export function LegalFooter() {
-  const navigation = useNavigation();
+  const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
   const insets = useSafeAreaInsets();
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(() => createLegalFooterStyles(theme.colors), [theme.colors]);
@@ -51,13 +54,13 @@ export function LegalFooter() {
   const instagramItem = NOT_FOUND_FOOTER_LINKS.find((x) => x.key === 'instagram');
 
   const onPressPrivacyPolicy = () => {
-    navigation.navigate(APP_ROUTER.Policy as never);
+    navigation.navigate(APP_ROUTER.Policy, { variant: 'privacy' });
   };
   const onPressUserAgreement = () => {
-    // TODO: отдельный экран или WebView пользовательского соглашения
+    navigation.navigate(APP_ROUTER.Policy, { variant: 'terms' });
   };
   const onPressPublicOffer = () => {
-    // TODO: отдельный экран или WebView публичной оферты
+    navigation.navigate(APP_ROUTER.Policy, { variant: 'offer' });
   };
 
   return (

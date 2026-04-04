@@ -4,6 +4,7 @@ import { StyleSheet } from 'react-native';
 import { HomeGlobalEmptyState } from '@/components/Organisms/HomeGlobalEmptyState';
 import { HomeInitialLoadingState } from '@/components/Organisms/HomeInitialLoadingState';
 import { HomeRefreshOverlay } from '@/components/Organisms/HomeRefreshOverlay';
+import type { CtaButtonVariant } from '@/components/Molecules/CtaButton/CtaButton.types';
 import { HOME_HEADER_CHROME_BG, HOME_HEADER_CHROME_FG } from '@/constants/homeHeaderChrome';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
@@ -12,6 +13,10 @@ export type ScreenOverlayCopy = {
   emptySubtitle: string;
   initialLoadingTitle: string;
   initialLoadingSubtitle: string;
+  /** Подпись основной кнопки на пустом оверлее (по умолчанию в HomeGlobalEmptyState — «Обновить»). */
+  emptyActionLabel?: string;
+  emptyActionVariant?: CtaButtonVariant;
+  emptyActionTestID?: string;
 };
 
 export type ScreenOverlayMode = 'none' | 'empty' | 'initialLoading' | 'refreshing';
@@ -81,7 +86,14 @@ export const ScreenOverlayState = memo(function ScreenOverlayState({ mode, copy,
         bottom: 0,
         backgroundColor: HOME_HEADER_CHROME_BG,
       }]}>
-        <HomeGlobalEmptyState onRetry={onRetry} title={copy.emptyTitle} subtitle={copy.emptySubtitle} />
+        <HomeGlobalEmptyState
+          onRetry={onRetry}
+          title={copy.emptyTitle}
+          subtitle={copy.emptySubtitle}
+          actionLabel={copy.emptyActionLabel}
+          actionVariant={copy.emptyActionVariant}
+          actionTestID={copy.emptyActionTestID}
+        />
       </Animated.View>
     </>
   );

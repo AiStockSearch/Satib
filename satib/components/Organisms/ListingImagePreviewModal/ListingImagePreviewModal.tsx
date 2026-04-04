@@ -4,13 +4,12 @@ import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-g
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@shopify/restyle';
 import { Image } from 'expo-image';
+import { SymbolView } from 'expo-symbols';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
   withSpring,
 } from 'react-native-reanimated';
-
-import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 
@@ -148,17 +147,14 @@ export const ListingImagePreviewModal = memo(function ListingImagePreviewModal({
         },
         closeBtn: {
           position: 'absolute',
-          right: s(12) + insets.right,
-          top: vs(8) + insets.top,
+          right: s(8) + insets.right,
+          top: vs(6) + insets.top,
           zIndex: 2,
-          paddingHorizontal: s(14),
-          paddingVertical: vs(8),
-          borderRadius: s(12),
-          backgroundColor: 'rgba(255,255,255,0.14)',
-        },
-        closeLabel: {
-          color: theme.colors.modalButtonPrimaryLabel,
-          fontSize: s(15),
+          width: s(44),
+          height: s(44),
+          borderRadius: s(22),
+          justifyContent: 'center',
+          alignItems: 'center',
         },
         gestureBox: {
           width: winW,
@@ -176,7 +172,7 @@ export const ListingImagePreviewModal = memo(function ListingImagePreviewModal({
           height: '100%',
         },
       }),
-    [insets.right, insets.top, theme.colors.modalButtonPrimaryLabel, winH, winW]
+    [insets.right, insets.top, winH, winW]
   );
 
   if (!imageUri) return null;
@@ -198,9 +194,11 @@ export const ListingImagePreviewModal = memo(function ListingImagePreviewModal({
           accessibilityLabel={closeLabel}
           testID='listing-image-preview-close'
         >
-          <Typography weight='semibold' style={styles.closeLabel}>
-            {closeLabel}
-          </Typography>
+          <SymbolView
+            name={{ ios: 'xmark', android: 'close', web: 'close' }}
+            size={s(12)}
+            tintColor={theme.colors.modalButtonPrimaryLabel}
+          />
         </Pressable>
         <GestureDetector gesture={composed}>
           <Animated.View style={[styles.gestureBox, imageBoxStyle]}>

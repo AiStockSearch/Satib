@@ -3,17 +3,28 @@ import { StyleSheet, View } from 'react-native';
 import { vs } from 'react-native-size-matters';
 
 import { CtaButton } from '@/components/Molecules/CtaButton';
+import type { CtaButtonVariant } from '@/components/Molecules/CtaButton/CtaButton.types';
 import { IllustratedEmptyState } from '@/components/Organisms/IllustratedEmptyState';
 import { uiLogInfo } from '@/core/logger';
 import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
-  
+
 type HomeGlobalEmptyStateProps = {
   onRetry?: () => void;
   title: string;
   subtitle: string;
+  actionLabel?: string;
+  actionVariant?: CtaButtonVariant;
+  actionTestID?: string;
 };
 
-export function HomeGlobalEmptyState({ onRetry, title, subtitle }: HomeGlobalEmptyStateProps) {
+export function HomeGlobalEmptyState({
+  onRetry,
+  title,
+  subtitle,
+  actionLabel = 'Обновить',
+  actionVariant = 'primarySolid',
+  actionTestID = 'home-empty-retry-button',
+}: HomeGlobalEmptyStateProps) {
   React.useEffect(() => {
     uiLogInfo('lee.screen.state', { state: 'empty', screen: 'home', reason: 'all_blocks_empty' });
   }, []);
@@ -31,7 +42,7 @@ export function HomeGlobalEmptyState({ onRetry, title, subtitle }: HomeGlobalEmp
         testID='home-empty-illustration'
       />
       <View style={styles.retryWrap}>
-        <CtaButton testID='home-empty-retry-button' label='Обновить' onPress={onRetryWithLog} />
+        <CtaButton testID={actionTestID} label={actionLabel} onPress={onRetryWithLog} variant={actionVariant} fullWidth />
       </View>
     </View>
   );
