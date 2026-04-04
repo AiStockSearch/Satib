@@ -21,6 +21,7 @@ import { useModalVisible } from '@/wrapper/Modal/action.modal';
 
 import { ChatsView } from './Chats.screen';
 import type { ChatItemModel, ChatsViewProps } from './Chats.types';
+import { useChatCompanionTitles } from './hooks/useChatCompanionTitles';
 
 function formatTimeHHmm(iso: string | null): string {
   if (!iso) return '';
@@ -31,8 +32,8 @@ function formatTimeHHmm(iso: string | null): string {
   return `${hh}:${mm}`;
 }
 
-function mapChatToVm(dto: ChatListItemDto): ChatItemModel {
-  const title = dto.companionId || 'Чат';
+function mapChatToVm(dto: ChatListItemDto, rowTitle: string): ChatItemModel {
+  const letterSource = rowTitle.trim() || '?';
   const adTitle = dto.ad?.title ?? 'Объявление недоступно';
   const priceText =
     dto.ad?.price?.value != null && dto.ad?.price?.currency ? `${dto.ad.price.value} ${dto.ad.price.currency}` : '';
@@ -40,9 +41,9 @@ function mapChatToVm(dto: ChatListItemDto): ChatItemModel {
 
   return {
     id: dto.chatId,
-    avatarLetter: title.slice(0, 1).toUpperCase(),
+    avatarLetter: letterSource.slice(0, 1).toUpperCase(),
     avatarVariant: 'default',
-    title,
+    title: rowTitle,
     productText,
     previewText: dto.lastMessagePreview ?? '',
     timeText: formatTimeHHmm(dto.lastMessageAt ?? dto.lastActivityAt),
@@ -79,6 +80,26 @@ export const ChatsScreen = memo(function ChatsScreen() {
     retry: 1,
     staleTime: 10_000,
   });
+
+  const companionIds = useMemo(() => (chatsQuery.data ?? []).map((c) => c.companionId), [chatsQuery.data]);
+
+  const titleLabels = useMemo(
+    () => ({
+      fallbackUser: i18n._(t`Пользователь`),
+      fallbackChat: i18n._(t`Чат`),
+    }),
+    [i18n]
+  );
+
+  const titleByCompanionId = useChatCompanionTitles(companionIds, titleLabels);
+
+  const chatItems = useMemo(
+    () =>
+      (chatsQuery.data ?? []).map((dto) =>
+        mapChatToVm(dto, titleByCompanionId[dto.companionId] ?? titleLabels.fallbackChat)
+      ),
+    [chatsQuery.data, titleByCompanionId, titleLabels.fallbackChat]
+  );
 
   const onPressBack = useCallback(() => {
     if (navigation.canGoBack()) {
@@ -129,13 +150,13 @@ export const ChatsScreen = memo(function ChatsScreen() {
   );
 
   const searchItems = useMemo(() => {
-    return (chatsQuery.data ?? []).map(mapChatToVm).map((x) => ({
+    return chatItems.map((x) => ({
       id: x.id,
       label: x.title,
       subtitle: x.previewText || x.productText,
       keywords: [x.productText, x.previewText].filter(Boolean),
     }));
-  }, [chatsQuery.data]);
+  }, [chatItems]);
 
   const onSubmitSearchSelection = useCallback(
     (payload: SearchSubmitPayload) => {
@@ -146,10 +167,12 @@ export const ChatsScreen = memo(function ChatsScreen() {
       }
       if (!id) return;
       const chat = (chatsQuery.data ?? []).find((x) => x.chatId === id);
-      const title = chat?.companionId ?? 'Чат';
+      const title = chat
+        ? titleByCompanionId[chat.companionId] ?? titleLabels.fallbackChat
+        : titleLabels.fallbackChat;
       navigation.navigate(APP_ROUTER.ChatDialog, { chatId: id, title });
     },
-    [chatsQuery.data, navigation]
+    [chatsQuery.data, navigation, titleByCompanionId, titleLabels.fallbackChat]
   );
 
   const viewProps = useMemo<ChatsViewProps>(
@@ -159,7 +182,7 @@ export const ChatsScreen = memo(function ChatsScreen() {
       filterLabel,
       supportTitle: i18n._(t`Чат-поддержка`),
       supportSubtitle: i18n._(t`Мы готовы Вам помочь 24/7`),
-      chats: (chatsQuery.data ?? []).map(mapChatToVm),
+      chats: chatItems,
       onPressBack,
       onPressChat,
       onPressFilter: showFilter,
@@ -169,7 +192,7 @@ export const ChatsScreen = memo(function ChatsScreen() {
       onPressNotifications,
     }),
     [
-      chatsQuery.data,
+      chatItems,
       filterLabel,
       i18n,
       onPressBack,

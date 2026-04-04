@@ -38,3 +38,5 @@
 UI `ChatDialog`: «Удалить чат» → **`patchChatState(..., { archive: true })`** + инвалидация RQ + назад; «Заблокировать» → **`blockUser`**. Хелпер **`isChatActionNotSupportedHttpStatus`** — `404`/`501` → дружелюбный текст пользователю.
 
 Авто-пометка прочитанного при открытии (**CH-M7**): `markMessageRead` для **последнего входящего** сообщения (относительно `useUserMeQuery`), без вызова в render; при ошибке — повтор возможен после смены id.
+
+Список чатов (**CH-M8**): для каждого уникального `companionId` в текущей выдаче `GET /chats` — параллельный **`GET /users/{id}`** через React Query (`userByIdQueryKey`, `staleTime` 5 min, общий кэш с Details и др.). Заголовок строки — `buildProfileDisplayName` профиля; до загрузки UUID показывается усечённый id; при ошибке запроса — локализованное «Пользователь».

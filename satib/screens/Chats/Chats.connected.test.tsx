@@ -5,9 +5,13 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import type { ChatListItemDto } from '@/api/chats';
+import { usersApi } from '@/api/users';
 import { APP_ROUTER } from '@/constants/ROUTER';
 
 import { ChatsScreen } from './Chats.connected';
+
+const UUID_A = 'aaaaaaaa-bbbb-4aaa-8aaa-aaaaaaaaaaaa';
+const UUID_B = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
 
 let capturedProps: any;
 
@@ -53,11 +57,19 @@ describe('Chats.connected', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     capturedProps = undefined;
+    jest.spyOn(usersApi, 'getUserById').mockImplementation(async (id: string) => ({
+      id,
+      phone: '+998',
+      role: 'user',
+      lang: 'ru',
+      name: id === UUID_A ? 'Алиса' : 'Боб',
+      surname: '',
+    }));
     mockGetChats.mockResolvedValue([
       {
         id: '1',
         chatId: '1',
-        companionId: 'Alex',
+        companionId: UUID_A,
         isSeller: false,
         pinnedAt: null,
         isArchived: false,
@@ -74,7 +86,7 @@ describe('Chats.connected', () => {
       {
         id: '2',
         chatId: '2',
-        companionId: 'Bob',
+        companionId: UUID_B,
         isSeller: false,
         pinnedAt: null,
         isArchived: false,
@@ -89,6 +101,10 @@ describe('Chats.connected', () => {
         ad: null,
       },
     ]);
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
   });
 
   it('passes localized title and list data', () => {
@@ -109,6 +125,8 @@ describe('Chats.connected', () => {
       expect(capturedProps.title).toBe('Мои сообщения');
       expect(capturedProps.filterLabel).toBe('Все сообщения');
       expect(capturedProps.chats).toHaveLength(2);
+      expect(capturedProps.chats[0].title).toBe('Алиса');
+      expect(capturedProps.chats[1].title).toBe('Боб');
       expect(capturedProps.notificationUnreadCount).toBe(2);
       expect(capturedProps.notificationsAccessibilityLabel).toBe('Уведомления');
     });

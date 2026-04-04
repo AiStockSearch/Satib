@@ -184,7 +184,7 @@
 
   #### Phase P3 — Список чатов и продукт
 
-  - [ ] **CH-M8.** `mobile` — Заголовок строки списка: резолв имени через `usersApi.getUserById(companionId)` + `useQueries` / `staleTime`; fallback «Пользователь» + обрезка UUID. **depends:** — · **DoD:** нет N+1 на каждый keystroke поиска; список стабилен при scroll.
+  - [x] **CH-M8.** `mobile` — `useChatCompanionTitles` + `userByIdQueryKey` / `useQueries`, `staleTime` 5m; `resolveChatListRowTitle` (имя / усечённый UUID / «Пользователь» при ошибке). **depends:** — · **DoD:** Jest `chatListTitleResolve` + `Chats.connected` (spy `getUserById`). ✅ **`/build` 2026-04-06**
   - [ ] **CH-M9.** `mobile` *(опционально)* — Long-press на `ChatListItem` → sheet/модалка: архив, важное, непрочитанное (state API). **depends:** CH-M4 · **DoD:** согласовано с дизайном.
   - [ ] **CH-M10.** `docs` + product/backend — Чат поддержки 24/7: контракт входа в handoff; до решения — карточка без фейкового `createChat`. **depends:** — · **DoD:** запись в handoff.
 

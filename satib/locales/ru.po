@@ -356,8 +356,8 @@ msgid "Аренда"
 msgstr "Аренда"
 
 #: screens/advertisement-screen/Advertisement.connected.tsx:137
-#: screens/Chats/Chats.connected.tsx:105
-#: screens/Chats/Chats.connected.tsx:116
+#: screens/Chats/Chats.connected.tsx:126
+#: screens/Chats/Chats.connected.tsx:137
 msgid "Архив"
 msgstr "Архив"
 
@@ -387,8 +387,8 @@ msgstr "В ответе бэкенда нет номера телефона пр
 msgid "В пакете осталось"
 msgstr "В пакете осталось"
 
-#: screens/Chats/Chats.connected.tsx:107
-#: screens/Chats/Chats.connected.tsx:115
+#: screens/Chats/Chats.connected.tsx:128
+#: screens/Chats/Chats.connected.tsx:136
 msgid "Важные"
 msgstr "Важные"
 
@@ -545,8 +545,8 @@ msgstr "Время работы"
 msgid "Все объявления"
 msgstr "Все объявления"
 
-#: screens/Chats/Chats.connected.tsx:108
-#: screens/Chats/Chats.connected.tsx:113
+#: screens/Chats/Chats.connected.tsx:129
+#: screens/Chats/Chats.connected.tsx:134
 msgid "Все сообщения"
 msgstr "Все сообщения"
 
@@ -827,8 +827,8 @@ msgstr "Загрузка…"
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:140
 #: screens/ChatDialog/ChatDialog.connected.tsx:247
 #: screens/ChatDialog/ChatDialog.connected.tsx:257
-#: screens/Chats/Chats.connected.tsx:191
-#: screens/Chats/Chats.connected.tsx:202
+#: screens/Chats/Chats.connected.tsx:214
+#: screens/Chats/Chats.connected.tsx:225
 #: screens/CreateListingScreen.tsx:67
 #: screens/Details/Details.connected.tsx:95
 #: screens/Home/Home.connected.tsx:52
@@ -1048,7 +1048,7 @@ msgstr "Мои отзывы"
 msgid "Мои оценки"
 msgstr "Мои оценки"
 
-#: screens/Chats/Chats.connected.tsx:158
+#: screens/Chats/Chats.connected.tsx:181
 msgid "Мои сообщения"
 msgstr "Мои сообщения"
 
@@ -1062,7 +1062,7 @@ msgstr "Мой кошелёк"
 msgid "Москва • Россия"
 msgstr "Москва • Россия"
 
-#: screens/Chats/Chats.connected.tsx:161
+#: screens/Chats/Chats.connected.tsx:184
 msgid "Мы готовы Вам помочь 24/7"
 msgstr "Мы готовы Вам помочь 24/7"
 
@@ -1215,7 +1215,7 @@ msgstr "Не удалось загрузить объявление"
 msgid "Не удалось загрузить отзывы"
 msgstr "Не удалось загрузить отзывы"
 
-#: screens/Chats/Chats.connected.tsx:213
+#: screens/Chats/Chats.connected.tsx:236
 msgid "Не удалось загрузить чаты"
 msgstr "Не удалось загрузить чаты"
 
@@ -1322,8 +1322,8 @@ msgstr "Недостаточно средств"
 msgid "Неопубликованные"
 msgstr "Неопубликованные"
 
-#: screens/Chats/Chats.connected.tsx:106
-#: screens/Chats/Chats.connected.tsx:114
+#: screens/Chats/Chats.connected.tsx:127
+#: screens/Chats/Chats.connected.tsx:135
 msgid "Непрочитанные"
 msgstr "Непрочитанные"
 
@@ -1503,7 +1503,7 @@ msgstr "Откройте код этого экрана:"
 msgid "Откройте список уведомлений, чтобы увидеть детали."
 msgstr "Откройте список уведомлений, чтобы увидеть детали."
 
-#: screens/Chats/Chats.connected.tsx:203
+#: screens/Chats/Chats.connected.tsx:226
 msgid "Открыть"
 msgstr "Открыть"
 
@@ -1579,7 +1579,7 @@ msgid "Очистить параметры поиска"
 msgstr "Очистить параметры поиска"
 
 #: screens/ChatDialog/ChatDialog.connected.tsx:263
-#: screens/Chats/Chats.connected.tsx:208
+#: screens/Chats/Chats.connected.tsx:231
 msgid "Очистить поиск"
 msgstr "Очистить поиск"
 
@@ -1731,7 +1731,7 @@ msgstr "Поиск по платежам"
 msgid "Поиск по сообщениям"
 msgstr "Поиск по сообщениям"
 
-#: screens/Chats/Chats.connected.tsx:201
+#: screens/Chats/Chats.connected.tsx:224
 msgid "Поиск по чатам"
 msgstr "Поиск по чатам"
 
@@ -1780,6 +1780,10 @@ msgstr "Получаем текст уведомления…"
 #: screens/SignInSmsStart/useSignInSmsStartFlow.ts:150
 msgid "Получить смс"
 msgstr "Получить смс"
+
+#: screens/Chats/Chats.connected.tsx:88
+msgid "Пользователь"
+msgstr "Пользователь"
 
 #: screens/ChatDialog/ChatDialog.connected.tsx:293
 msgid "Пользователь заблокирован"
@@ -2273,7 +2277,7 @@ msgstr "У вас пока нет сохранённых поисков"
 msgid "Убрать из избранного"
 msgstr "Убрать из избранного"
 
-#: screens/Chats/Chats.connected.tsx:168
+#: screens/Chats/Chats.connected.tsx:191
 #: screens/Home/hooks/useHomeHeaderActions.ts:23
 #: screens/Notifications/Notifications.connected.tsx:37
 #: screens/Profile/Profile.connected.tsx:61
@@ -2401,7 +2405,7 @@ msgstr "Участки"
 msgid "Участок ИЖС"
 msgstr "Участок ИЖС"
 
-#: screens/Chats/Chats.connected.tsx:190
+#: screens/Chats/Chats.connected.tsx:213
 msgid "Фильтр чатов"
 msgstr "Фильтр чатов"
 
@@ -2424,6 +2428,7 @@ msgstr "Характеристики"
 #~ msgstr "Хотите улучшить свой рейтинг?"
 
 #: screens/ChatDialog/ChatDialog.connected.tsx:203
+#: screens/Chats/Chats.connected.tsx:89
 msgid "Чат"
 msgstr "Чат"
 
@@ -2439,7 +2444,7 @@ msgstr "Чат будет скрыт (архив). Восстановление 
 msgid "Чат недоступен (ограничение доступа или блокировка)."
 msgstr "Чат недоступен (ограничение доступа или блокировка)."
 
-#: screens/Chats/Chats.connected.tsx:160
+#: screens/Chats/Chats.connected.tsx:183
 msgid "Чат-поддержка"
 msgstr "Чат-поддержка"
 

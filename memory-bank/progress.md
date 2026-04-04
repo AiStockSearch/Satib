@@ -1,3 +1,7 @@
+## /build — `satib-chats-ux-sync-epic-2026-04-04` Sprint C **CH-M8** (2026-04-06)
+
+- **CH-M8:** резолв имён в списке чатов — `useChatCompanionTitles` (`useQueries` + `usersApi.getUserById`, `staleTime` 5 min, ключи `userByIdQueryKey`); `chatListTitleResolve` (UUID → усечение, ошибка → «Пользователь»); `Chats.connected` / поиск / навигация в диалог используют те же заголовки; Lingui `extract`+`compile`; Jest.
+
 ## /build — `satib-chats-ux-sync-epic-2026-04-04` Sprint B **CH-M4–CH-M7** (+ partial CH-M5) (2026-04-06)
 
 - **CH-M4:** `chatsEndpoints` — `state`, `bulk/state`, `block`; `chatsApi` — `patchChatState`, `bulkChatState`, `blockUser`, `unblockUser`, `isChatActionNotSupportedHttpStatus`; Jest `chatsApi.stateBlock.test.ts`.

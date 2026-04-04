@@ -18,7 +18,7 @@
 
 ## Notes
 
-- **Чаты (`satib-chats-ux-sync-epic-2026-04-04`):** ✅ **`/sync_rfc`** + ✅ **`/microtasks` 2026-04-06**; ✅ **Sprint B `/build` 2026-04-06** — **CH-M4–CH-M7** (код + тесты), **CH-M5** частично (handoff). Дальше **`/build` Sprint C**: **CH-M8**, **CH-M11**, … (см. RFC).
+- **Чаты (`satib-chats-ux-sync-epic-2026-04-04`):** ✅ Sprint B **CH-M4–CH-M7**; ✅ Sprint C **`/build` CH-M8** 2026-04-06 (имена в списке через `getUserById` + RQ). Дальше **`/build`**: **CH-M11**, **CH-M9** (опц.), …
 - **Продуктовый пакет `details-reviews-product-polish-2026-04-06`:** ✅ **DR-M1–M10**, **DR-M12**; эпик отмечен **[x]** в `tasks.md` (scope без опционального **DR-M11**). Иммутабельный снапшот эпика — по **`/reflect`** → **`/archive`** при необходимости; опционально **DR-M11** после QA по handoff похожих.
 - **Reviews hub:** оркестрация вынесена в **`useReviewsHubFlow`** (**DR-M8**); блокер исходящей ленты — **`GET /reviews/by-buyer`** на бэкенде (Backlog).
 - **Auth transport (as-is):** в `satib` сейчас **только Bearer**; пункты про cookie-session в Backlog не тянуть до появления реального cookie-клиента.

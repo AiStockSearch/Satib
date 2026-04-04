@@ -348,8 +348,8 @@ msgid "Аренда"
 msgstr ""
 
 #: screens/advertisement-screen/Advertisement.connected.tsx:137
-#: screens/Chats/Chats.connected.tsx:105
-#: screens/Chats/Chats.connected.tsx:116
+#: screens/Chats/Chats.connected.tsx:126
+#: screens/Chats/Chats.connected.tsx:137
 msgid "Архив"
 msgstr ""
 
@@ -379,8 +379,8 @@ msgstr "The seller phone number is missing from the server response."
 msgid "В пакете осталось"
 msgstr ""
 
-#: screens/Chats/Chats.connected.tsx:107
-#: screens/Chats/Chats.connected.tsx:115
+#: screens/Chats/Chats.connected.tsx:128
+#: screens/Chats/Chats.connected.tsx:136
 msgid "Важные"
 msgstr ""
 
@@ -534,8 +534,8 @@ msgstr ""
 msgid "Все объявления"
 msgstr ""
 
-#: screens/Chats/Chats.connected.tsx:108
-#: screens/Chats/Chats.connected.tsx:113
+#: screens/Chats/Chats.connected.tsx:129
+#: screens/Chats/Chats.connected.tsx:134
 msgid "Все сообщения"
 msgstr ""
 
@@ -814,8 +814,8 @@ msgstr ""
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:140
 #: screens/ChatDialog/ChatDialog.connected.tsx:247
 #: screens/ChatDialog/ChatDialog.connected.tsx:257
-#: screens/Chats/Chats.connected.tsx:191
-#: screens/Chats/Chats.connected.tsx:202
+#: screens/Chats/Chats.connected.tsx:214
+#: screens/Chats/Chats.connected.tsx:225
 #: screens/CreateListingScreen.tsx:67
 #: screens/Details/Details.connected.tsx:95
 #: screens/Home/Home.connected.tsx:52
@@ -1035,7 +1035,7 @@ msgstr ""
 msgid "Мои оценки"
 msgstr ""
 
-#: screens/Chats/Chats.connected.tsx:158
+#: screens/Chats/Chats.connected.tsx:181
 msgid "Мои сообщения"
 msgstr ""
 
@@ -1049,7 +1049,7 @@ msgstr ""
 msgid "Москва • Россия"
 msgstr ""
 
-#: screens/Chats/Chats.connected.tsx:161
+#: screens/Chats/Chats.connected.tsx:184
 msgid "Мы готовы Вам помочь 24/7"
 msgstr ""
 
@@ -1202,7 +1202,7 @@ msgstr "Could not load listing"
 msgid "Не удалось загрузить отзывы"
 msgstr ""
 
-#: screens/Chats/Chats.connected.tsx:213
+#: screens/Chats/Chats.connected.tsx:236
 msgid "Не удалось загрузить чаты"
 msgstr ""
 
@@ -1309,8 +1309,8 @@ msgstr ""
 msgid "Неопубликованные"
 msgstr ""
 
-#: screens/Chats/Chats.connected.tsx:106
-#: screens/Chats/Chats.connected.tsx:114
+#: screens/Chats/Chats.connected.tsx:127
+#: screens/Chats/Chats.connected.tsx:135
 msgid "Непрочитанные"
 msgstr ""
 
@@ -1490,7 +1490,7 @@ msgstr "Open up the code for this screen:"
 msgid "Откройте список уведомлений, чтобы увидеть детали."
 msgstr ""
 
-#: screens/Chats/Chats.connected.tsx:203
+#: screens/Chats/Chats.connected.tsx:226
 msgid "Открыть"
 msgstr ""
 
@@ -1566,7 +1566,7 @@ msgid "Очистить параметры поиска"
 msgstr ""
 
 #: screens/ChatDialog/ChatDialog.connected.tsx:263
-#: screens/Chats/Chats.connected.tsx:208
+#: screens/Chats/Chats.connected.tsx:231
 msgid "Очистить поиск"
 msgstr ""
 
@@ -1718,7 +1718,7 @@ msgstr ""
 msgid "Поиск по сообщениям"
 msgstr ""
 
-#: screens/Chats/Chats.connected.tsx:201
+#: screens/Chats/Chats.connected.tsx:224
 msgid "Поиск по чатам"
 msgstr ""
 
@@ -1766,6 +1766,10 @@ msgstr ""
 #: screens/SignInSmsStart/useSignInSmsStartFlow.ts:150
 #: screens/SignInSmsStart/useSignInSmsStartFlow.ts:150
 msgid "Получить смс"
+msgstr ""
+
+#: screens/Chats/Chats.connected.tsx:88
+msgid "Пользователь"
 msgstr ""
 
 #: screens/ChatDialog/ChatDialog.connected.tsx:293
@@ -2260,7 +2264,7 @@ msgstr ""
 msgid "Убрать из избранного"
 msgstr "Remove from favorites"
 
-#: screens/Chats/Chats.connected.tsx:168
+#: screens/Chats/Chats.connected.tsx:191
 #: screens/Home/hooks/useHomeHeaderActions.ts:23
 #: screens/Notifications/Notifications.connected.tsx:37
 #: screens/Profile/Profile.connected.tsx:61
@@ -2388,7 +2392,7 @@ msgstr ""
 msgid "Участок ИЖС"
 msgstr ""
 
-#: screens/Chats/Chats.connected.tsx:190
+#: screens/Chats/Chats.connected.tsx:213
 msgid "Фильтр чатов"
 msgstr ""
 
@@ -2411,6 +2415,7 @@ msgstr "Specifications"
 #~ msgstr ""
 
 #: screens/ChatDialog/ChatDialog.connected.tsx:203
+#: screens/Chats/Chats.connected.tsx:89
 msgid "Чат"
 msgstr ""
 
@@ -2426,7 +2431,7 @@ msgstr ""
 msgid "Чат недоступен (ограничение доступа или блокировка)."
 msgstr ""
 
-#: screens/Chats/Chats.connected.tsx:160
+#: screens/Chats/Chats.connected.tsx:183
 msgid "Чат-поддержка"
 msgstr ""
 
