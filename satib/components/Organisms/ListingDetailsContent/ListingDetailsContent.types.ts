@@ -55,6 +55,10 @@ export type ListingDetailsUiCopy = {
   descriptionEmpty: string;
   descriptionExpand: string;
   descriptionCollapse: string;
+  /** Кнопка закрытия полноэкранного просмотра картинки из описания. */
+  descriptionImagePreviewCloseLabel: string;
+  /** a11y: открыть превью вложенного в описание изображения. */
+  descriptionImageOpenPreviewA11yLabel: string;
   characteristicsSectionTitle: string;
   characteristicsShowAll: string;
   characteristicsCollapse: string;
@@ -90,6 +94,7 @@ export type ListingDetailsContentProps = {
   description: string;
   isDescriptionExpanded: boolean;
   onToggleDescription: () => void;
+  onPressDescriptionImage: (uri: string) => void;
   characteristics: ListingCharacteristicModel[];
   isAllCharacteristicsExpanded: boolean;
   onPressAllCharacteristics: () => void;

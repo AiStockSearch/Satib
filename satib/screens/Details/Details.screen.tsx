@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
 import { ListingDetailsContent } from '@/components/Organisms/ListingDetailsContent';
+import { ListingImagePreviewModal } from '@/components/Organisms/ListingImagePreviewModal';
 import { LegalFooter } from '@/components/Organisms/LegalFooter';
 import { ScreenOverlayState } from '@/components/Organisms/ScreenOverlayState';
 import type { AppRestyleTheme } from '@/theme';
@@ -34,6 +35,9 @@ export const DetailsView = memo(function DetailsView({
   onPressSeller,
   onPressSellerReviews,
   onToggleDescription,
+  descriptionImagePreviewUri,
+  onCloseDescriptionImagePreview,
+  onPressDescriptionImage,
   onPressAllCharacteristics,
   onPressReport,
   onPressSimilarItem,
@@ -51,6 +55,7 @@ export const DetailsView = memo(function DetailsView({
   );
 
   return (
+    <>
     <View style={screenStyles.screen}>
       <AppHeader
         variant='light'
@@ -92,6 +97,7 @@ export const DetailsView = memo(function DetailsView({
         description={vm.description}
         isDescriptionExpanded={isDescriptionExpanded}
         onToggleDescription={onToggleDescription}
+        onPressDescriptionImage={onPressDescriptionImage}
         characteristics={vm.characteristics}
         isAllCharacteristicsExpanded={isAllCharacteristicsExpanded}
         onPressAllCharacteristics={onPressAllCharacteristics}
@@ -114,5 +120,11 @@ export const DetailsView = memo(function DetailsView({
         </ScreenOverlayState>
       </View>
     </View>
+    <ListingImagePreviewModal
+      imageUri={descriptionImagePreviewUri}
+      onRequestClose={onCloseDescriptionImagePreview}
+      closeLabel={listingDetailsUiCopy.descriptionImagePreviewCloseLabel}
+    />
+    </>
   );
 });

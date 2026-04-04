@@ -61,6 +61,9 @@ export type DetailsViewProps = {
   onPressSeller: () => void;
   onPressSellerReviews: () => void;
   onToggleDescription: () => void;
+  descriptionImagePreviewUri: string | null;
+  onCloseDescriptionImagePreview: () => void;
+  onPressDescriptionImage: (uri: string) => void;
   onPressAllCharacteristics: () => void;
   onPressReport: () => void;
   onPressSimilarItem: (id: string) => void;

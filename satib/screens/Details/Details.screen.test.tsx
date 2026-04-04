@@ -59,6 +59,8 @@ const listingDetailsUiCopy = {
   descriptionEmpty: 'No description.',
   descriptionExpand: 'Read more',
   descriptionCollapse: 'Collapse',
+  descriptionImagePreviewCloseLabel: 'Close',
+  descriptionImageOpenPreviewA11yLabel: 'Open image fullscreen',
   characteristicsSectionTitle: 'Specs',
   characteristicsShowAll: 'All specs',
   characteristicsCollapse: 'Collapse specs',
@@ -146,6 +148,9 @@ describe('DetailsView', () => {
         onPressSeller={() => undefined}
         onPressSellerReviews={() => undefined}
         onToggleDescription={() => undefined}
+        descriptionImagePreviewUri={null}
+        onCloseDescriptionImagePreview={() => undefined}
+        onPressDescriptionImage={() => undefined}
         onPressAllCharacteristics={() => undefined}
         onPressReport={() => undefined}
         onPressSimilarItem={() => undefined}

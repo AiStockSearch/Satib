@@ -2,23 +2,20 @@ import React, { memo, useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
+import { AppImage } from '@/components/Molecules/AppImage';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
+import { parseDescriptionSegments, truncateDescriptionSegments } from '@/utils/parseDescriptionSegments';
 import { s, vs } from '@/utils/scale';
 
 import { useListingDetailsSharedStyles } from './useListingDetailsSharedStyles';
 
-/** Порог «длинного» описания: ниже — без «Читать полностью». */
-const DESCRIPTION_COLLAPSE_MIN_CHARS = 280;
-
-function formatDescription(description: string, expanded: boolean): string {
-  if (expanded) return description;
-  if (description.length <= DESCRIPTION_COLLAPSE_MIN_CHARS) return description;
-  return `${description.slice(0, DESCRIPTION_COLLAPSE_MIN_CHARS)}…`;
-}
-
 function needsExpandToggle(description: string): boolean {
-  return description.trim().length > DESCRIPTION_COLLAPSE_MIN_CHARS;
+  const t = description.trim();
+  if (!t) return false;
+  const full = parseDescriptionSegments(description);
+  const truncated = truncateDescriptionSegments(full, false);
+  return JSON.stringify(truncated) !== JSON.stringify(full);
 }
 
 type Props = {
@@ -29,6 +26,8 @@ type Props = {
   description: string;
   isDescriptionExpanded: boolean;
   onToggleDescription: () => void;
+  onPressDescriptionImage: (uri: string) => void;
+  descriptionImageOpenPreviewA11yLabel: string;
 };
 
 export const ListingDetailsDescriptionSection = memo(function ListingDetailsDescriptionSection({
@@ -39,6 +38,8 @@ export const ListingDetailsDescriptionSection = memo(function ListingDetailsDesc
   description,
   isDescriptionExpanded,
   onToggleDescription,
+  onPressDescriptionImage,
+  descriptionImageOpenPreviewA11yLabel,
 }: Props) {
   const theme = useTheme<AppRestyleTheme>();
   const shared = useListingDetailsSharedStyles();
@@ -58,12 +59,30 @@ export const ListingDetailsDescriptionSection = memo(function ListingDetailsDesc
           color: theme.colors.listingDetailsTextSecondary,
           fontStyle: 'italic',
         },
+        descImageOuter: {
+          marginTop: vs(8),
+          borderRadius: s(10),
+          overflow: 'hidden',
+          height: vs(200),
+          borderWidth: StyleSheet.hairlineWidth,
+          borderColor: theme.colors.listingDetailsBorderHairline,
+        },
+        descImageFill: {
+          width: '100%',
+          height: '100%',
+        },
       }),
     [theme]
   );
 
   const trimmed = description.trim();
-  const showToggle = needsExpandToggle(trimmed);
+  const showToggle = needsExpandToggle(description);
+
+  const displaySegments = useMemo(() => {
+    if (!trimmed) return [];
+    const full = parseDescriptionSegments(description);
+    return truncateDescriptionSegments(full, isDescriptionExpanded);
+  }, [description, isDescriptionExpanded, trimmed]);
 
   return (
     <View style={[shared.section, { gap: vs(6) }]}>
@@ -71,9 +90,34 @@ export const ListingDetailsDescriptionSection = memo(function ListingDetailsDesc
       {trimmed.length === 0 ? (
         <Typography weight='light' style={styles.emptyHint}>{emptyDescription}</Typography>
       ) : (
-        <Typography weight='light' style={styles.description}>
-          {formatDescription(trimmed, isDescriptionExpanded)}
-        </Typography>
+        <View style={{ gap: vs(4) }}>
+          {displaySegments.map((seg, index) => {
+            if (seg.type === 'image') {
+              return (
+                <Pressable
+                  key={`desc-img-${seg.uri}-${index}`}
+                  onPress={() => onPressDescriptionImage(seg.uri)}
+                  accessibilityRole='button'
+                  accessibilityLabel={descriptionImageOpenPreviewA11yLabel}
+                >
+                  <AppImage
+                    source={{ uri: seg.uri, headers: { Accept: 'image/*' } }}
+                    containerStyle={styles.descImageOuter}
+                    imageStyle={styles.descImageFill}
+                    contentFit='cover'
+                    cachePolicy='memory-disk'
+                  />
+                </Pressable>
+              );
+            }
+            if (!seg.text) return null;
+            return (
+              <Typography key={`desc-txt-${index}`} weight='light' style={styles.description}>
+                {seg.text}
+              </Typography>
+            );
+          })}
+        </View>
       )}
       {trimmed.length > 0 && showToggle ? (
         <Pressable onPress={onToggleDescription} accessibilityRole='button'>

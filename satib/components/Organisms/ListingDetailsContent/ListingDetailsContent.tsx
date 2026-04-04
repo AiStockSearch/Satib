@@ -30,6 +30,7 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
   description,
   isDescriptionExpanded,
   onToggleDescription,
+  onPressDescriptionImage,
   characteristics,
   isAllCharacteristicsExpanded,
   onPressAllCharacteristics,
@@ -133,6 +134,8 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
               description={description}
               isDescriptionExpanded={isDescriptionExpanded}
               onToggleDescription={onToggleDescription}
+              onPressDescriptionImage={onPressDescriptionImage}
+              descriptionImageOpenPreviewA11yLabel={u.descriptionImageOpenPreviewA11yLabel}
             />
           );
         }

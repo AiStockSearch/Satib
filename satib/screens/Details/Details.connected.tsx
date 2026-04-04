@@ -151,6 +151,8 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
       descriptionEmpty: i18n._(t`Описание не указано.`),
       descriptionExpand: i18n._(t`Читать полностью`),
       descriptionCollapse: i18n._(t`Свернуть`),
+      descriptionImagePreviewCloseLabel: i18n._(t`Закрыть`),
+      descriptionImageOpenPreviewA11yLabel: i18n._(t`Открыть изображение во весь экран`),
       characteristicsSectionTitle: i18n._(t`Характеристики`),
       characteristicsShowAll: i18n._(t`Все характеристики`),
       characteristicsCollapse: i18n._(t`Свернуть характеристики`),
@@ -211,6 +213,9 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
         onPressSeller={handlers.onPressSeller}
         onPressSellerReviews={handlers.onPressSellerReviews}
         onToggleDescription={ui.toggleDescription}
+        descriptionImagePreviewUri={ui.descriptionImagePreviewUri}
+        onCloseDescriptionImagePreview={ui.onCloseDescriptionImagePreview}
+        onPressDescriptionImage={ui.onPressDescriptionImage}
         onPressAllCharacteristics={handlers.onPressAllCharacteristics}
         onPressReport={handlers.onPressReport}
         onPressSimilarItem={handlers.onPressSimilarItem}

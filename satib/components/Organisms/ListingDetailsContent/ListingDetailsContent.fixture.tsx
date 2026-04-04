@@ -18,6 +18,8 @@ const fixtureListingDetailsUiCopy: ListingDetailsUiCopy = {
   descriptionEmpty: 'Описание не указано.',
   descriptionExpand: 'Читать полностью',
   descriptionCollapse: 'Свернуть',
+  descriptionImagePreviewCloseLabel: 'Закрыть',
+  descriptionImageOpenPreviewA11yLabel: 'Открыть изображение во весь экран',
   characteristicsSectionTitle: 'Характеристики',
   characteristicsShowAll: 'Все характеристики',
   characteristicsCollapse: 'Свернуть характеристики',
@@ -53,6 +55,7 @@ export default {
         description='Отличное состояние, полный комплект. Возможен торг при встрече.'
         isDescriptionExpanded={isDescriptionExpanded}
         onToggleDescription={() => setIsDescriptionExpanded((v) => !v)}
+        onPressDescriptionImage={() => undefined}
         characteristics={[
           { id: 'c1', label: 'Состояние', value: 'Б/у' },
           { id: 'c2', label: 'Память', value: '256 GB' },
