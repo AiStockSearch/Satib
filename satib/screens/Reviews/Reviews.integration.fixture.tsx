@@ -116,6 +116,13 @@ function buildProps(overrides: Partial<ReviewsViewProps> = {}): ReviewsViewProps
       { id: 'offensive', label: 'Оскорбления' },
       { id: 'spam', label: 'Спам' },
     ],
+    reviewsFeedbackModal: null,
+    onCloseReviewsFeedbackModal: noop,
+    reviewsDeleteConfirmVisible: false,
+    reviewsDeleteConfirmCopy: null,
+    onConfirmReviewsDelete: noop,
+    onCloseReviewsDeleteConfirm: noop,
+    reviewsDeleteConfirmLoading: false,
     ...overrides,
   };
 }

@@ -133,7 +133,7 @@ export const ReviewItemCard = memo(function ReviewItemCard({
         {item.text}
       </Typography>
 
-      {canReply ? (
+      {canReply && !item.reply ? (
         <Pressable accessibilityRole='button' style={styles.replyBtn} onPress={() => onPressReply(item.id)} testID={`review-reply-${item.id}`}>
           <Typography variant='caption' weight='medium' style={styles.replyBtnText}>
             {replyCtaLabel}

@@ -138,6 +138,27 @@ describe('Reviews.connected', () => {
     });
   });
 
+  it('seller empty list with adId shows leave-review empty overlay action', async () => {
+    mockCanGoBack.mockReturnValue(true);
+    mockUserMe = { data: { id: 'buyer-1' }, isSuccess: true };
+    mockRouteParams = {
+      mode: 'seller',
+      sellerId: 'seller-99',
+      sellerName: 'Продавец',
+      adId: 'ad-1',
+      adTitle: 'Товар',
+    };
+
+    renderReviews();
+
+    await waitFor(() => {
+      expect(capturedProps.overlayMode).toBe('empty');
+      expect(capturedProps.overlayCopy.emptyActionLabel).toBe('Оставить отзыв');
+      expect(capturedProps.overlayCopy.emptyActionVariant).toBe('successSolid');
+      expect(capturedProps.showCreateReviewCta).toBe(true);
+    });
+  });
+
   it('canReplyToReviews false on outgoing tab', async () => {
     mockCanGoBack.mockReturnValue(true);
     mockUserMe = { data: { id: 'seller-1' }, isSuccess: true };

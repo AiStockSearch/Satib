@@ -1,4 +1,5 @@
-import type { ReviewReportPayload } from '@/components/Modal';
+import type { CtaButtonVariant } from '@/components/Molecules/CtaButton/CtaButton.types';
+import type { ReviewReportPayload, StatusModalIconType } from '@/components/Modal';
 import type { ReviewActionItem } from '@/components/Modal/ReviewActionsModal';
 import type { ScreenOverlayCopy, ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState';
 
@@ -13,6 +14,21 @@ export type ReviewReplyModel = {
   authorName: string;
   dateText: string;
   text: string;
+};
+
+export type ReviewsFeedbackModalVM = {
+  iconType: StatusModalIconType;
+  title: string;
+  description: string;
+  buttonLabel: string;
+  primaryButtonVariant?: CtaButtonVariant;
+};
+
+export type ReviewsDeleteConfirmCopyVM = {
+  title: string;
+  description: string;
+  primaryLabel: string;
+  secondaryLabel: string;
 };
 
 export type ReviewItemModel = {
@@ -85,4 +101,11 @@ export type ReviewsViewProps = {
   onChangeCreateReviewRating?: (rating: number) => void;
   onChangeCreateReviewComment?: (value: string) => void;
   onSubmitCreateReview?: () => void;
+  reviewsFeedbackModal: ReviewsFeedbackModalVM | null;
+  onCloseReviewsFeedbackModal: () => void;
+  reviewsDeleteConfirmVisible: boolean;
+  reviewsDeleteConfirmCopy: ReviewsDeleteConfirmCopyVM | null;
+  onConfirmReviewsDelete: () => void;
+  onCloseReviewsDeleteConfirm: () => void;
+  reviewsDeleteConfirmLoading: boolean;
 };

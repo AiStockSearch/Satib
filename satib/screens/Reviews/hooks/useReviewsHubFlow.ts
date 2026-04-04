@@ -1,5 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
-import { Alert } from 'react-native';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
 import { useMutation, type QueryClient } from '@tanstack/react-query';
 import type { RouteProp } from '@react-navigation/native';
@@ -9,7 +8,7 @@ import { t } from '@lingui/macro';
 
 import { reviewsApi } from '@/api/reviews';
 import { useUserMeQuery } from '@/api/users';
-import type { CreateReviewReportBody, ReviewPublicDto } from '@/api/reviews/reviews.types';
+import type { CreateReviewReportBody, ReviewDto, ReviewPublicDto } from '@/api/reviews/reviews.types';
 import type { ReviewReportPayload } from '@/components/Modal';
 import type { ReviewActionItem } from '@/components/Modal/ReviewActionsModal/ReviewActionsModal.types';
 import type { AppStackParamList } from '@/navigation/types';
@@ -17,11 +16,12 @@ import { useModalVisible } from '@/wrapper/Modal/action.modal';
 
 import { flattenReviewPages, useIncomingReviewsInfinite, useOutgoingReviewsInfinite } from '../data/useReviewsInfiniteQueries';
 import { buildReviewsOverlayMode } from './buildReviewsOverlayMode';
-import type { ReviewItemModel, ReviewsMyTabId, ReviewsViewProps } from '../Reviews.types';
+import type { ReviewItemModel, ReviewsFeedbackModalVM, ReviewsMyTabId, ReviewsViewProps } from '../Reviews.types';
 import { buildReviewReportRequestBody } from '../utils/buildReviewReportReason';
 import { classifyReviewsListQueryError } from '../utils/classifyReviewsListQueryError';
 import { canSellerReplyToReviewsList } from '../utils/canSellerReplyToReviewsList';
 import { formatReviewsCountLabel } from '../utils/formatReviewsCountLabel';
+import { isReviewAwaitingModeration } from '../utils/isReviewAwaitingModeration';
 import {
   computeRatingDistributionFromReviews,
   formatAverageRatingFromProfile,
@@ -54,6 +54,12 @@ export function useReviewsHubFlow({
   const [createReviewRating, setCreateReviewRating] = useState(5);
   const [createReviewComment, setCreateReviewComment] = useState('');
   const [myTab, setMyTab] = useState<ReviewsMyTabId>('incoming');
+  const [feedbackModal, setFeedbackModal] = useState<ReviewsFeedbackModalVM | null>(null);
+  const [deleteConfirm, setDeleteConfirm] = useState<{ kind: 'review' | 'reply'; id: string } | null>(null);
+
+  const hideFeedbackModal = useCallback(() => setFeedbackModal(null), []);
+
+  const closeDeleteConfirm = useCallback(() => setDeleteConfirm(null), []);
 
   const reviewMode = route.params?.mode ?? 'my';
   const isSellerMode = reviewMode === 'seller';
@@ -61,9 +67,16 @@ export function useReviewsHubFlow({
   const sellerIdFromRoute = (route.params?.sellerId ?? '').trim();
   const adIdFromRoute = (route.params?.adId ?? '').trim();
   const adTitleFromRoute = (route.params?.adTitle ?? '').trim();
+  const openCreateReviewFromRoute = route.params?.openCreateReview === true;
   const showCreateReviewCta = isSellerMode && adIdFromRoute.length > 0;
   const createReviewSubtitle =
     adTitleFromRoute.length > 0 ? `${i18n._(t`Товар`)}: ${adTitleFromRoute}` : undefined;
+
+  useEffect(() => {
+    if (!openCreateReviewFromRoute || adIdFromRoute.length === 0) return;
+    showCreateReviewModal();
+    navigation.setParams({ openCreateReview: false });
+  }, [adIdFromRoute, navigation, openCreateReviewFromRoute, showCreateReviewModal]);
 
   const { data: me, isSuccess: meSuccess } = useUserMeQuery({ enabled: true });
   const meId = (me?.id ?? '').trim();
@@ -186,6 +199,15 @@ export function useReviewsHubFlow({
       };
     }
 
+    const leaveReviewOnEmptyOverlay =
+      isSellerMode && adIdFromRoute.length > 0
+        ? {
+            emptyActionLabel: i18n._(t`Оставить отзыв`),
+            emptyActionVariant: 'successSolid' as const,
+            emptyActionTestID: 'reviews-empty-leave-review',
+          }
+        : {};
+
     let emptyTitle = emptyIncoming;
     let emptySubtitle = emptyIncomingSub;
     if (isSellerMode) {
@@ -201,8 +223,9 @@ export function useReviewsHubFlow({
       emptySubtitle,
       initialLoadingTitle: i18n._(t`Загружаем отзывы…`),
       initialLoadingSubtitle: i18n._(t`Это займёт несколько секунд`),
+      ...leaveReviewOnEmptyOverlay,
     };
-  }, [activeQuery.error, activeQuery.isError, i18n, isErrorState, isSellerMode, myTab]);
+  }, [activeQuery.error, activeQuery.isError, adIdFromRoute, i18n, isErrorState, isSellerMode, myTab]);
 
   const onEndReached = useCallback(() => {
     if (activeQuery.hasNextPage && !activeQuery.isFetchingNextPage) {
@@ -227,7 +250,12 @@ export function useReviewsHubFlow({
       invalidateAllReviewLists();
     },
     onError: () => {
-      Alert.alert(i18n._(t`Ошибка`), i18n._(t`Не удалось отправить ответ.`));
+      setFeedbackModal({
+        iconType: 'error',
+        title: i18n._(t`Ошибка`),
+        description: i18n._(t`Не удалось отправить ответ.`),
+        buttonLabel: i18n._(t`Понятно`),
+      });
     },
   });
 
@@ -241,26 +269,55 @@ export function useReviewsHubFlow({
       invalidateAllReviewLists();
     },
     onError: () => {
-      Alert.alert(i18n._(t`Ошибка`), i18n._(t`Не удалось отправить жалобу.`));
+      setFeedbackModal({
+        iconType: 'error',
+        title: i18n._(t`Ошибка`),
+        description: i18n._(t`Не удалось отправить жалобу.`),
+        buttonLabel: i18n._(t`Понятно`),
+      });
     },
   });
 
   const createReviewMutation = useMutation({
     mutationFn: (args: { adId: string; rating: number; comment: string }) =>
       reviewsApi.createReview({ adId: args.adId, rating: args.rating, comment: args.comment }),
-    onSuccess: () => {
+    onSuccess: (data: ReviewDto) => {
       hideCreateReviewModal();
       setCreateReviewComment('');
       setCreateReviewRating(5);
       invalidateAllReviewLists();
-      Alert.alert(i18n._(t`Готово`), i18n._(t`Отзыв отправлен.`));
+      if (isReviewAwaitingModeration(data.status)) {
+        setFeedbackModal({
+          iconType: 'caution',
+          title: i18n._(t`Отзыв на модерации`),
+          description: i18n._(t`Мы проверим текст и опубликуем отзыв после проверки.`),
+          buttonLabel: i18n._(t`Понятно`),
+        });
+        return;
+      }
+      setFeedbackModal({
+        iconType: 'success',
+        title: i18n._(t`Готово`),
+        description: i18n._(t`Отзыв отправлен.`),
+        buttonLabel: i18n._(t`Понятно`),
+      });
     },
     onError: (err: unknown) => {
       if (axios.isAxiosError(err) && err.response?.status === 409) {
-        Alert.alert(i18n._(t`Уже есть отзыв`), i18n._(t`Вы уже оставляли отзыв к этому объявлению.`));
+        setFeedbackModal({
+          iconType: 'info',
+          title: i18n._(t`Уже есть отзыв`),
+          description: i18n._(t`Вы уже оставляли отзыв к этому объявлению.`),
+          buttonLabel: i18n._(t`Понятно`),
+        });
         return;
       }
-      Alert.alert(i18n._(t`Ошибка`), i18n._(t`Не удалось отправить отзыв.`));
+      setFeedbackModal({
+        iconType: 'error',
+        title: i18n._(t`Ошибка`),
+        description: i18n._(t`Не удалось отправить отзыв.`),
+        buttonLabel: i18n._(t`Понятно`),
+      });
     },
   });
 
@@ -318,7 +375,12 @@ export function useReviewsHubFlow({
       invalidateAllReviewLists();
     },
     onError: () => {
-      Alert.alert(i18n._(t`Ошибка`), i18n._(t`Не удалось удалить отзыв.`));
+      setFeedbackModal({
+        iconType: 'error',
+        title: i18n._(t`Ошибка`),
+        description: i18n._(t`Не удалось удалить отзыв.`),
+        buttonLabel: i18n._(t`Понятно`),
+      });
     },
   });
 
@@ -332,9 +394,43 @@ export function useReviewsHubFlow({
       invalidateAllReviewLists();
     },
     onError: () => {
-      Alert.alert(i18n._(t`Ошибка`), i18n._(t`Не удалось удалить комментарий.`));
+      setFeedbackModal({
+        iconType: 'error',
+        title: i18n._(t`Ошибка`),
+        description: i18n._(t`Не удалось удалить комментарий.`),
+        buttonLabel: i18n._(t`Понятно`),
+      });
     },
   });
+
+  const confirmDeleteReviewOrReply = useCallback(() => {
+    if (!deleteConfirm) return;
+    const { kind, id } = deleteConfirm;
+    closeDeleteConfirm();
+    if (kind === 'review') {
+      deleteReviewMutation.mutate(id);
+      return;
+    }
+    deleteReplyMutation.mutate(id);
+  }, [closeDeleteConfirm, deleteConfirm, deleteReviewMutation, deleteReplyMutation]);
+
+  const deleteConfirmCopy = useMemo(() => {
+    if (!deleteConfirm) return null;
+    if (deleteConfirm.kind === 'review') {
+      return {
+        title: i18n._(t`Удалить отзыв?`),
+        description: i18n._(t`Отзыв будет удалён без возможности восстановления.`),
+        primaryLabel: i18n._(t`Удалить`),
+        secondaryLabel: i18n._(t`Отмена`),
+      };
+    }
+    return {
+      title: i18n._(t`Удалить комментарий?`),
+      description: i18n._(t`Комментарий будет удалён без возможности восстановления.`),
+      primaryLabel: i18n._(t`Удалить`),
+      secondaryLabel: i18n._(t`Отмена`),
+    };
+  }, [deleteConfirm, i18n]);
 
   const reviewActions = useMemo<ReviewActionItem[]>(() => {
     const actions: ReviewActionItem[] = [];
@@ -345,18 +441,16 @@ export function useReviewsHubFlow({
       } else {
         actions.push({ id: 'reply', label: i18n._(t`Ответить`), iconName: 'square.and.pencil' });
       }
-      actions.push({ id: 'close', label: i18n._(t`Закрыть`), iconName: 'xmark' });
+      actions.push({ id: 'report', label: i18n._(t`Пожаловаться`), iconName: 'exclamationmark.shield' });
       return actions;
     }
 
     if (isMyBuyerReview) {
       actions.push({ id: 'delete-review', label: i18n._(t`Удалить отзыв`), iconName: 'trash' });
-      actions.push({ id: 'close', label: i18n._(t`Закрыть`), iconName: 'xmark' });
       return actions;
     }
 
     actions.push({ id: 'report', label: i18n._(t`Пожаловаться`), iconName: 'exclamationmark.shield' });
-    actions.push({ id: 'close', label: i18n._(t`Закрыть`), iconName: 'xmark' });
     return actions;
   }, [i18n, isMySellerContext, isMyBuyerReview, selectedReviewDto, canDeleteMyReply]);
 
@@ -378,25 +472,13 @@ export function useReviewsHubFlow({
         return;
       }
       if (actionId === 'delete-review' && id && isMyBuyerReview) {
-        Alert.alert(
-          i18n._(t`Удалить отзыв?`),
-          i18n._(t`Отзыв будет удалён без возможности восстановления.`),
-          [
-            { text: i18n._(t`Отмена`), style: 'cancel' },
-            { text: i18n._(t`Удалить`), style: 'destructive', onPress: () => deleteReviewMutation.mutate(id) },
-          ]
-        );
+        hideReviewActionsModal();
+        setDeleteConfirm({ kind: 'review', id });
         return;
       }
       if (actionId === 'delete-reply' && id && canDeleteMyReply) {
-        Alert.alert(
-          i18n._(t`Удалить комментарий?`),
-          i18n._(t`Комментарий будет удалён без возможности восстановления.`),
-          [
-            { text: i18n._(t`Отмена`), style: 'cancel' },
-            { text: i18n._(t`Удалить`), style: 'destructive', onPress: () => deleteReplyMutation.mutate(id) },
-          ]
-        );
+        hideReviewActionsModal();
+        setDeleteConfirm({ kind: 'reply', id });
         return;
       }
       hideReviewActionsModal();
@@ -409,8 +491,6 @@ export function useReviewsHubFlow({
       i18n,
       isMyBuyerReview,
       canDeleteMyReply,
-      deleteReviewMutation,
-      deleteReplyMutation,
     ]
   );
 
@@ -522,7 +602,12 @@ export function useReviewsHubFlow({
       replyCtaLabel: i18n._(t`Ответить`),
       overlayMode,
       overlayCopy,
-      onOverlayRetry: overlayMode === 'empty' ? onRefresh : undefined,
+      onOverlayRetry:
+        overlayMode === 'empty'
+          ? isErrorState || !showCreateReviewCta
+            ? onRefresh
+            : onPressCreateReview
+          : undefined,
       onEndReached,
       onRefresh,
       listRefreshing: isRefreshing,
@@ -564,6 +649,13 @@ export function useReviewsHubFlow({
       onChangeCreateReviewRating: setCreateReviewRating,
       onChangeCreateReviewComment: setCreateReviewComment,
       onSubmitCreateReview,
+      reviewsFeedbackModal: feedbackModal,
+      onCloseReviewsFeedbackModal: hideFeedbackModal,
+      reviewsDeleteConfirmVisible: deleteConfirm !== null,
+      reviewsDeleteConfirmCopy: deleteConfirmCopy,
+      onConfirmReviewsDelete: confirmDeleteReviewOrReply,
+      onCloseReviewsDeleteConfirm: closeDeleteConfirm,
+      reviewsDeleteConfirmLoading: deleteReviewMutation.isPending || deleteReplyMutation.isPending,
     }),
     [
       title,
@@ -580,6 +672,9 @@ export function useReviewsHubFlow({
       i18n,
       overlayMode,
       overlayCopy,
+      isErrorState,
+      showCreateReviewCta,
+      onPressCreateReview,
       onRefresh,
       onEndReached,
       isRefreshing,
@@ -606,8 +701,6 @@ export function useReviewsHubFlow({
       hideReviewReplyModal,
       onSubmitReviewReply,
       reportReasons,
-      showCreateReviewCta,
-      onPressCreateReview,
       createReviewModalVisible,
       createReviewSubtitle,
       createReviewRating,
@@ -615,6 +708,14 @@ export function useReviewsHubFlow({
       createReviewMutation.isPending,
       onCloseCreateReviewModal,
       onSubmitCreateReview,
+      feedbackModal,
+      hideFeedbackModal,
+      deleteConfirm,
+      deleteConfirmCopy,
+      confirmDeleteReviewOrReply,
+      closeDeleteConfirm,
+      deleteReviewMutation.isPending,
+      deleteReplyMutation.isPending,
     ]
   );
 

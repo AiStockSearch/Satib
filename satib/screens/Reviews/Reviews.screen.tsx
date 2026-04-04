@@ -4,6 +4,8 @@ import { ActivityIndicator, FlatList, RefreshControl, StyleSheet, View } from 'r
 
 import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
 import { CtaButton } from '@/components/Molecules/CtaButton';
+import { ActionModal } from '@/components/Modal/ActionModal';
+import { StatusModal } from '@/components/Modal/StatusModal';
 import { ReviewActionsModal } from '@/components/Modal/ReviewActionsModal';
 import { CreateReviewModal } from '@/components/Modal/CreateReviewModal';
 import { ReviewReplyModal } from '@/components/Modal/ReviewReplyModal';
@@ -116,6 +118,13 @@ export const ReviewsView = memo(function ReviewsView({
   onChangeCreateReviewRating,
   onChangeCreateReviewComment,
   onSubmitCreateReview,
+  reviewsFeedbackModal,
+  onCloseReviewsFeedbackModal,
+  reviewsDeleteConfirmVisible,
+  reviewsDeleteConfirmCopy,
+  onConfirmReviewsDelete,
+  onCloseReviewsDeleteConfirm,
+  reviewsDeleteConfirmLoading,
 }: ReviewsViewProps) {
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(() => createScreenStyles(theme.colors), [theme.colors]);
@@ -247,6 +256,29 @@ export const ReviewsView = memo(function ReviewsView({
           onSubmit={onSubmitCreateReview}
         />
       ) : null}
+
+      <StatusModal
+        visible={reviewsFeedbackModal !== null}
+        iconType={reviewsFeedbackModal?.iconType}
+        title={reviewsFeedbackModal?.title ?? ''}
+        description={reviewsFeedbackModal?.description ?? ''}
+        buttonLabel={reviewsFeedbackModal?.buttonLabel ?? ''}
+        primaryButtonVariant={reviewsFeedbackModal?.primaryButtonVariant}
+        onClose={onCloseReviewsFeedbackModal}
+        testIDPrefix='reviews-feedback'
+      />
+
+      <ActionModal
+        visible={reviewsDeleteConfirmVisible}
+        title={reviewsDeleteConfirmCopy?.title ?? ''}
+        description={reviewsDeleteConfirmCopy?.description ?? ''}
+        primaryLabel={reviewsDeleteConfirmCopy?.primaryLabel ?? ''}
+        secondaryLabel={reviewsDeleteConfirmCopy?.secondaryLabel ?? ''}
+        onPrimaryPress={onConfirmReviewsDelete}
+        onSecondaryPress={onCloseReviewsDeleteConfirm}
+        primaryLoading={reviewsDeleteConfirmLoading}
+        testIDPrefix='reviews-delete-confirm'
+      />
     </View>
   );
 });
