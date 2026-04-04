@@ -1,5 +1,5 @@
 import React, { memo, useMemo } from 'react';
-import { FlatList, StyleSheet, View, useWindowDimensions, type ImageStyle, type ViewStyle } from 'react-native';
+import { FlatList, Pressable, StyleSheet, View, useWindowDimensions, type ImageStyle, type ViewStyle } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { AppImage } from '@/components/Molecules/AppImage';
 import { Typography } from '@/components/Typography';
@@ -15,6 +15,9 @@ type Props = {
   images: ListingImageModel[];
   activeImageIndex: number;
   onActiveImageChange: (index: number) => void;
+  /** Открыть полноэкранное превью (pinch/pan) по нажатию на снимок с URL. */
+  onPressHeroImage?: (uri: string) => void;
+  heroImageOpenPreviewA11yLabel?: string;
 };
 
 const COMPACT_MAX_COUNT = 2;
@@ -26,10 +29,14 @@ const HeroImageItem = memo(function HeroImageItem({
   item,
   heroImageStyle,
   heroImageFillStyle,
+  onPressHeroImage,
+  heroImageOpenPreviewA11yLabel,
 }: {
   item: ListingImageModel;
   heroImageStyle: ViewStyle;
   heroImageFillStyle: ImageStyle;
+  onPressHeroImage?: (uri: string) => void;
+  heroImageOpenPreviewA11yLabel?: string;
 }) {
   const resolvedSource = item.uri
     ? {
@@ -54,10 +61,10 @@ const HeroImageItem = memo(function HeroImageItem({
     };
   }, [item.id, item.uri]);
 
-  return (
+  const imageEl = (
     <AppImage
       source={resolvedSource}
-      containerStyle={heroImageStyle}
+      containerStyle={item.uri && onPressHeroImage ? { flex: 1 } : heroImageStyle}
       imageStyle={heroImageFillStyle}
       contentFit='cover'
       cachePolicy='memory-disk'
@@ -71,6 +78,22 @@ const HeroImageItem = memo(function HeroImageItem({
       }}
     />
   );
+
+  if (item.uri && onPressHeroImage) {
+    return (
+      <Pressable
+        style={heroImageStyle}
+        onPress={() => onPressHeroImage(item.uri!)}
+        accessibilityRole='button'
+        accessibilityLabel={heroImageOpenPreviewA11yLabel}
+        testID={`listing-hero-image-${item.id}`}
+      >
+        {imageEl}
+      </Pressable>
+    );
+  }
+
+  return imageEl;
 });
 
 export const ListingDetailsHeroSection = memo(function ListingDetailsHeroSection({
@@ -78,6 +101,8 @@ export const ListingDetailsHeroSection = memo(function ListingDetailsHeroSection
   images,
   activeImageIndex,
   onActiveImageChange,
+  onPressHeroImage,
+  heroImageOpenPreviewA11yLabel,
 }: Props) {
   const theme = useTheme<AppRestyleTheme>();
   const { width: windowWidth } = useWindowDimensions();
@@ -125,6 +150,10 @@ export const ListingDetailsHeroSection = memo(function ListingDetailsHeroSection
           gap: s(6),
           marginTop: vs(8),
           marginBottom: vs(4),
+          position: 'absolute',
+          bottom: 0,
+          left: 0,
+          right: 0,
         },
         dot: {
           width: s(8),
@@ -178,7 +207,13 @@ export const ListingDetailsHeroSection = memo(function ListingDetailsHeroSection
         snapToAlignment={compact ? 'start' : undefined}
         contentContainerStyle={compact ? undefined : styles.carouselContent}
         renderItem={({ item }) => (
-          <HeroImageItem item={item} heroImageStyle={heroStyle} heroImageFillStyle={styles.heroImageFill} />
+          <HeroImageItem
+            item={item}
+            heroImageStyle={heroStyle}
+            heroImageFillStyle={styles.heroImageFill}
+            onPressHeroImage={onPressHeroImage}
+            heroImageOpenPreviewA11yLabel={heroImageOpenPreviewA11yLabel}
+          />
         )}
         onMomentumScrollEnd={onMomentumScrollEnd}
       />

@@ -93,6 +93,8 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
               images={images}
               activeImageIndex={activeImageIndex}
               onActiveImageChange={onActiveImageChange}
+              onPressHeroImage={onPressDescriptionImage}
+              heroImageOpenPreviewA11yLabel={u.descriptionImageOpenPreviewA11yLabel}
             />
           );
         }
