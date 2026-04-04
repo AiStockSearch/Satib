@@ -1,3 +1,6 @@
+import { Platform } from 'react-native';
+import Constants, { AppOwnership } from 'expo-constants';
+
 type JsonTtlWrapper = {
   t: 'ttl';
   expAt: number; // epoch ms
@@ -36,9 +39,22 @@ function createInMemoryStorage(): MinimalStorage {
   };
 }
 
+/**
+ * MMKV v4 тянет NitroModules; в Expo Go кастомный native-код недоступен — `require('react-native-mmkv')`
+ * падает ещё на этапе загрузки зависимостей (до надёжного catch). На web MMKV тоже не используем.
+ */
+function shouldUseInMemoryStorageInsteadOfMmkv(): boolean {
+  if (Platform.OS === 'web') return true;
+  return Constants.appOwnership === AppOwnership.Expo;
+}
+
 function createNativeStorage(id: string): MinimalStorage {
+  if (shouldUseInMemoryStorageInsteadOfMmkv()) {
+    return createInMemoryStorage();
+  }
+
   try {
-    // Важно: lazy-require, чтобы app не падал в Expo Go/без NitroModules.
+    // Lazy-require: dev-client / bare без пересборки native может не иметь Nitro — fallback в память.
     const mmkvModule = require('react-native-mmkv') as {
       createMMKV: (opts: { id: string }) => {
         getString: (key: string) => string | undefined;
