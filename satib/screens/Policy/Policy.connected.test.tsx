@@ -20,7 +20,7 @@ describe('Policy.connected', () => {
       navigate: jest.fn(),
     } as any;
 
-    render(<PolicyScreen navigation={navigation} route={{}} as any />);
+    render(<PolicyScreen navigation={navigation} route={{ key: 'Policy', name: 'Policy', params: undefined } as never} />);
 
     capturedProps.onPressBack();
 
@@ -35,7 +35,7 @@ describe('Policy.connected', () => {
       navigate: jest.fn(),
     } as any;
 
-    render(<PolicyScreen navigation={navigation} route={{}} as any />);
+    render(<PolicyScreen navigation={navigation} route={{ key: 'Policy', name: 'Policy', params: undefined } as never} />);
 
     capturedProps.onPressBack();
 
