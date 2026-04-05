@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
-**Status**: ▶ **`react-cosmos-coverage-max-2026-04-06`** (**CC-W1.1–W1.4** ✅ → следующая волна **CC-W2.x**) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8  
-**Updated**: 2026-04-05 (`/build` → **CC-W1** ✅: 10 фикстур + `satib/cosmos/cc-w1-wave1.fixture.test.tsx`; hub **102** / **70**; gate `tsc` + полный `pnpm test` — **242** suite / **943** test)
+**Status**: ▶ **`react-cosmos-coverage-max-2026-04-06`** (**CC-W1** ✅ **CC-W2** ✅ → **CC-W3.x** / **CC-Z**) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8  
+**Updated**: 2026-04-05 (`/build` → **CC-W2** ✅: +10 фикстур + `cc-w2-wave2.fixture.test.tsx`; hub **112** / **60**; `pnpm test` — **243** suite / **954** test)
 
 ## Reflect complete (2026-04-05)
 
@@ -175,6 +175,16 @@
   - [x] **CC-W1.3** `tests` — **Волна 1:** Jest — колокированный `*.fixture.test.tsx` **или** агрегатор в `satib/cosmos/`; монтирование вариантов по RFC § Edge Cases (`jestMount` all/subset в таблице). **depends:** CC-W1.2 · **DoD:** тесты волны 1 green; `pnpm test` не регрессирует. — **`/build` 2026-04-05:** `satib/cosmos/cc-w1-wave1.fixture.test.tsx` + мок `expo-symbols`.
 
   - [x] **CC-W1.4** `docs` + `tests` — **Волна 1:** gate **`pnpm exec tsc --noEmit`** + полный **`pnpm test`**; обновить таблицу (волна 1 done); строка в **`memory-bank/progress.md`** (или README changelog). **depends:** CC-W1.3 · **DoD:** `tsc` + `pnpm test` exit **0**; статус волны 1 зафиксирован. — **`/build` 2026-04-05:** сводка в hub (102/70) + `progress.md`.
+
+  #### Phase 1..N — волна 2 (CC-W2.1–W2.4)
+
+  - [x] **CC-W2.1** `docs` + `mobile` — **Волна 2:** выбрать **8–15** компонентов без фикстуры, `wave=2`, `priority`, строки в hub. **depends:** CC-W1.4 · **DoD:** таблица обновлена. — **`/build` 2026-04-05:** **10** путей **P1** / **wave 2** / **CC-W2**.
+
+  - [x] **CC-W2.2** `mobile` — колокированные `*.fixture.tsx` для волны 2. **depends:** CC-W2.1 · **DoD:** `export default { … }`; ручной Cosmos по чеклисту. — **`/build` 2026-04-05:** фикстуры для ModalState, HomeRefreshOverlay, Favorites*, NotificationToggleItem, MyAds empty/separator, Reviews*.
+
+  - [x] **CC-W2.3** `tests` — Jest-агрегатор или колокированные `*.fixture.test.tsx`. **depends:** CC-W2.2 · **DoD:** green. — **`/build` 2026-04-05:** `satib/cosmos/cc-w2-wave2.fixture.test.tsx`.
+
+  - [x] **CC-W2.4** `docs` + `tests` — `tsc` + полный `pnpm test`; hub + `progress.md`. **depends:** CC-W2.3 · **DoD:** exit 0. — **`/build` 2026-04-05:** hub **112**/**60** + секция в `progress.md`.
 
   #### Phase Z — закрытие эпика (RFC Z.1–Z.2)
 

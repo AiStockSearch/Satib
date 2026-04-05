@@ -10,6 +10,12 @@
 - **Gate:** `pnpm exec tsc --noEmit` + полный **`pnpm test`** в `satib/` — **`/build` 2026-04-05:** exit **0**, **242** suite / **943** test.
 - **Cosmos:** ручной `pnpm cosmos` на новых фикстурах — по DoD **CC-W1.2** перед merge.
 
+## /build — **`react-cosmos-coverage-max-2026-04-06`** **CC-W2.1–W2.4** (волна 2, 2026-04-05)
+
+- **Hub:** **10** строк — `ModalState`, `HomeRefreshOverlay`, `FavoritesEmptyState` / `FavoritesHeader` / `FavoritesTabs`, `NotificationToggleItem`, `AdvertisementMyAdsListEmptyState`, `AdvertisementScreenListSeparator`, `ReviewsSummaryCard`, `ReviewItemCard`; `hasFixture=yes`, **P1**, **wave=2**, **CC-W2**; сводка **112** / **60**.
+- **Jest:** `satib/cosmos/cc-w2-wave2.fixture.test.tsx` (мок `expo-symbols`).
+- **Gate:** полный **`pnpm test`** — **`/build` 2026-04-05:** exit **0**, **243** suite / **954** test.
+
 ## /build — **`react-cosmos-coverage-max-2026-04-06`** **CC-M0.1–M0.4** (2026-04-05)
 
 - **Hub:** `memory-bank/features/react-cosmos-coverage-max/README.md` — **единственный канон** очереди (якорь `#queue`); инвентаризация: **172** кандидата, **92** с колокированной `*.fixture.tsx`, **80** без; allowlist **v0** пусто; **CC-M0.4** — defer на `sc-m6-screen-decomposition.fixture.test.tsx` / `renderWithRestyle`.
