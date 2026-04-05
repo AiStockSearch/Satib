@@ -24,7 +24,7 @@
 - **Test matrix:** § **Test plan**
 - **Runbook:** —
 - **Engineering changelog:** `memory-bank/progress.md`, `memory-bank/decisionLog.md` (по мере `/build`)
-- **Microtasks (PLAN):** `memory-bank/tasks.md` — каркас **LW-M1–M8** (§ Reflect complete / закрытый `/build`); milestone **LW-S0** — **Backlog** (`[discovered-by: van|step2|step4_edge]`) + § **Implementation Plan (`/generate_rfc`)** ниже; после **`/sync_rfc`** граф ссылок = этот блок.
+- **Microtasks (PLAN):** `memory-bank/tasks.md` § **Active Tasks** — **`LW-S0-O1`…`LW-S0-O12`** (`/microtasks`, зеркало таблицы **O1–O12** ниже); каркас **LW-M1–M8** — родительский пункт `[x]` / § Reflect complete; продуктовый контекст **LW-S0** дополнительно в **Backlog** (`[discovered-by: van|step2|step4_edge]`).
 - **PR / commits:** —
 - **Archive (when done):** `memory-bank/archive/<timestamp>-listing-wizard-2026-04-05/`
 - **Model (code):** `satib/features/listing-wizard/`
@@ -553,3 +553,4 @@ staleTime: согласовать с Home (например 2h) или чуть 
 - **2026-04-06** — **`/step4_edge`:** подсекции Edge — **каркас** vs **шаг 0 (LW-S0)**; строки **E1-S0**, **E12–E24**; race; **Acceptance A-S0-1…6**; расширены **Success criteria** и **Test plan** под LW-S0; уточнён **E3** под `categoryPath`.
 - **2026-04-06** — **`/generate_rfc`:** секция **Implementation Plan (LW-S0)** — goal/non-goals, архитектурный снимок, таблица **O1–O12**, ссылки на Edge/DoD, **Open points**, **Definition of Done**, **Approval gate**; Document links → LW-S0; актуализация «Конфликты» в `/step2_scan`.
 - **2026-04-05** — **`/sync_rfc`:** **Last synced**; **Document links** — канон **`satib/screens/CreateListing/`**, legacy `CreateListingScreen.tsx`; **contracts** → **—** (TBD в hub); **Microtasks** — уточнение: LW-M1–M8 закрыты в tasks, **LW-S0** в Backlog + § Implementation Plan; **Coverage checklist** дополнен проверкой путей.
+- **2026-04-11** — **`/microtasks`:** в **`tasks.md`** § **Active Tasks** — блок **LW-S0** с фазами A–E и чекбоксами **`LW-S0-O1`…`O12`**; **Document links** обновлены; Backlog +1 (**Cosmos** fixture шага 0, `[discovered-by: microtasks]`).
