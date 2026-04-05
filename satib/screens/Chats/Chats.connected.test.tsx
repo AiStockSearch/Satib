@@ -58,7 +58,7 @@ jest.mock('@/api/chats', () => {
   const actual = jest.requireActual('@/api/chats');
   return {
     ...actual,
-    chatsApi: { ...actual.chatsApi, getChats: (...args: any[]) => mockGetChats(...args) },
+    chatsApi: { ...actual.chatsApi, getChats: (params?: unknown) => mockGetChats(params) },
   };
 });
 
@@ -91,7 +91,12 @@ describe('Chats.connected', () => {
         lastMessageAt: '2026-03-31T00:00:00.000Z',
         lastMessagePreview: 'hi',
         lastMessageSenderId: 'u2',
-        ad: null,
+        ad: {
+          id: 'listing-ad-1',
+          title: 'Квартира в центре',
+          price: null,
+          imageUrl: 'https://example.com/ad-thumb.webp',
+        },
       },
       {
         id: '2',
@@ -136,7 +141,13 @@ describe('Chats.connected', () => {
       expect(capturedProps.filterLabel).toBe('Все сообщения');
       expect(capturedProps.chats).toHaveLength(2);
       expect(capturedProps.chats[0].title).toBe('Алиса');
+      expect(capturedProps.chats[0].dialogHeaderTitle).toBe('Квартира в центре');
+      expect(capturedProps.chats[0].listingId).toBe('listing-ad-1');
+      expect(capturedProps.chats[0].productThumbUri).toBe('https://example.com/ad-thumb.webp');
       expect(capturedProps.chats[1].title).toBe('Боб');
+      expect(capturedProps.chats[1].dialogHeaderTitle).toBe('Боб');
+      expect(capturedProps.chats[1].listingId).toBeUndefined();
+      expect(capturedProps.chats[1].productThumbUri).toBeUndefined();
       expect(capturedProps.notificationUnreadCount).toBe(2);
       expect(capturedProps.notificationsAccessibilityLabel).toBe('Уведомления');
     });

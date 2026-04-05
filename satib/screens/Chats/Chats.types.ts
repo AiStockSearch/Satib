@@ -3,6 +3,12 @@ export type ChatItemModel = {
   avatarLetter?: string;
   avatarVariant?: 'default' | 'person' | 'female';
   title: string;
+  /** Заголовок в шапке ChatDialog: объявление, если есть, иначе как в списке (собеседник). */
+  dialogHeaderTitle: string;
+  /** Id объявления для навигации на Details из шапки чата. */
+  listingId?: string;
+  /** Обложка объявления в строке списка (не аватар собеседника). */
+  productThumbUri?: string;
   productText: string;
   previewText: string;
   timeText: string;

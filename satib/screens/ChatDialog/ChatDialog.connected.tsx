@@ -1,5 +1,5 @@
-import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigation, useRoute } from '@react-navigation/native';
+import React, { memo, useCallback, useEffect, useMemo, useState } from 'react';
+import { useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RouteProp } from '@react-navigation/native';
 
@@ -20,14 +20,21 @@ import { SearchableListModal } from '@/components/Modal/SearchableListModal';
 import { StatusModal } from '@/components/Modal/StatusModal';
 import { getSatibServerBaseUrl } from '@/api/config';
 import { startChatsRealtime } from '@/api/chats/chatsRealtime';
-import type { ChatStackParamList } from '@/navigation/types';
+import { APP_ROUTER } from '@/constants/ROUTER';
+import type { AppStackParamList, ChatStackParamList } from '@/navigation/types';
 import { useAuth } from '@/navigation/auth/AuthContext';
 import { useUserMeQuery } from '@/api/users';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
+import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
 
 import { ChatDialogView } from './ChatDialog.screen';
 import type { ChatDialogViewProps } from './ChatDialog.types';
 import { mapMessageDtoToDialogVm } from './mapMessageToVm';
+
+function normalizeChatUserId(id: string | null | undefined): string | null {
+  const s = id != null ? String(id).trim() : '';
+  return s.length > 0 ? s : null;
+}
 
 type ChatDialogNavigation = NativeStackNavigationProp<ChatStackParamList, 'ChatDialog'>;
 type ChatDialogRoute = RouteProp<ChatStackParamList, 'ChatDialog'>;
@@ -41,7 +48,7 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
   const { isSignedIn } = useAuth();
   const meQuery = useUserMeQuery({ enabled: isSignedIn });
   const myUserId = meQuery.data?.id;
-  const lastAutoReadMessageIdRef = useRef<string | null>(null);
+  const [readSyncNonce, setReadSyncNonce] = useState(0);
   const { visible: menuVisible, show: showMenu, hide: hideMenu } = useModalVisible();
   const { visible: blockConfirmVisible, show: showBlockConfirm, hide: hideBlockConfirm } = useModalVisible();
   const { visible: blockedVisible, show: showBlockedSuccess, hide: hideBlockedSuccess } = useModalVisible();
@@ -51,7 +58,17 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
   const [messagesSearch, setMessagesSearch] = useState('');
   const LIMIT = 50;
 
+  const { hideBottomTabs, showBottomTabs } = useBottomTabsVisibility();
+  useFocusEffect(
+    useCallback(() => {
+      hideBottomTabs();
+      setReadSyncNonce((n) => n + 1);
+      return () => showBottomTabs();
+    }, [hideBottomTabs, showBottomTabs])
+  );
+
   const chatId = route.params?.chatId ?? '';
+  const listingId = (route.params?.listingId ?? '').trim();
 
   React.useEffect(() => {
     const enabled = String(process.env.EXPO_PUBLIC_SATIB_CHAT_REALTIME ?? '').trim() === '1';
@@ -88,35 +105,34 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
     return asc;
   }, [messagesQuery.data]);
 
-  useEffect(() => {
-    lastAutoReadMessageIdRef.current = null;
-  }, [chatId]);
-
-  const newestIncomingMessageId = useMemo(() => {
-    if (!myUserId) return null;
-    for (let i = flatMessages.length - 1; i >= 0; i -= 1) {
-      if (flatMessages[i].senderId !== myUserId) return flatMessages[i].id;
-    }
-    return null;
+  const incomingMessageIds = useMemo(() => {
+    const mine = normalizeChatUserId(myUserId);
+    if (!mine) return [] as string[];
+    return flatMessages
+      .filter((m) => normalizeChatUserId(m.senderId) !== mine)
+      .map((m) => m.id);
   }, [flatMessages, myUserId]);
 
+  const incomingMessagesKey = useMemo(
+    () => `${chatId}:${incomingMessageIds.join('|')}`,
+    [chatId, incomingMessageIds]
+  );
+
   useEffect(() => {
-    if (!chatId || !newestIncomingMessageId || !messagesQuery.isSuccess) return;
-    if (lastAutoReadMessageIdRef.current === newestIncomingMessageId) return;
-    lastAutoReadMessageIdRef.current = newestIncomingMessageId;
+    if (!chatId || !normalizeChatUserId(myUserId) || !messagesQuery.isSuccess || incomingMessageIds.length === 0) {
+      return;
+    }
     let cancelled = false;
-    void chatsApi
-      .markMessageRead(newestIncomingMessageId)
-      .then(() => {
-        if (!cancelled) invalidateChatsOnRemoteUpdate(qc, chatId);
-      })
-      .catch(() => {
-        lastAutoReadMessageIdRef.current = null;
-      });
+    void (async () => {
+      await Promise.allSettled(incomingMessageIds.map((id) => chatsApi.markMessageRead(id)));
+      if (!cancelled) {
+        invalidateChatsOnRemoteUpdate(qc, chatId);
+      }
+    })();
     return () => {
       cancelled = true;
     };
-  }, [chatId, newestIncomingMessageId, messagesQuery.isSuccess, qc]);
+  }, [chatId, myUserId, messagesQuery.isSuccess, incomingMessagesKey, readSyncNonce, qc, incomingMessageIds]);
 
   const sendMutation = useMutation({
     mutationFn: (content: string) => chatsApi.sendMessage(chatId, content),
@@ -133,6 +149,15 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
     }
     navigation.navigate('Chats');
   }, [navigation]);
+
+  const onPressListingTitle = useCallback(() => {
+    if (!listingId) return;
+    const parent = navigation.getParent<NativeStackNavigationProp<AppStackParamList>>();
+    parent?.navigate(APP_ROUTER.Details, {
+      itemId: listingId,
+      title: route.params?.title,
+    });
+  }, [listingId, navigation, route.params?.title]);
 
   const blockMutation = useMutation({
     mutationFn: () => chatsApi.blockUser(chatId),
@@ -216,6 +241,9 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
       draftMessage,
       onPressBack,
       onPressMenu,
+      onPressTitle: listingId ? onPressListingTitle : undefined,
+      titlePressAccessibilityLabel: listingId ? i18n._(t`Открыть объявление`) : undefined,
+      titlePressTestID: listingId ? 'chat-dialog-listing-title' : undefined,
       onChangeDraftMessage: setDraftMessage,
       onPressSend: () => {
         const text = draftMessage.trim();
@@ -226,6 +254,8 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
     }),
     [
       chatId,
+      listingId,
+      onPressListingTitle,
       draftMessage,
       flatMessages,
       tailMessageId,

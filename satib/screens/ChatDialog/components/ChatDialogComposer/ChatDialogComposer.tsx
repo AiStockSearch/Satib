@@ -13,9 +13,6 @@ export type ChatDialogComposerProps = {
   draftMessage: string;
   onChangeDraftMessage: (text: string) => void;
   onPressSend: () => void;
-  attachmentActionsEnabled?: boolean;
-  onPressAttachImage?: () => void;
-  onPressAttachFile?: () => void;
   onInputFocus: () => void;
 };
 
@@ -23,9 +20,6 @@ export const ChatDialogComposer = memo(function ChatDialogComposer({
   draftMessage,
   onChangeDraftMessage,
   onPressSend,
-  attachmentActionsEnabled = false,
-  onPressAttachImage,
-  onPressAttachFile,
   onInputFocus,
 }: ChatDialogComposerProps) {
   const theme = useTheme<AppRestyleTheme>();
@@ -33,8 +27,6 @@ export const ChatDialogComposer = memo(function ChatDialogComposer({
   const styles = useMemo(() => createChatDialogComposerStyles(theme.colors), [theme.colors]);
   const composerBottomPad = Math.max(insets.bottom, vs(10)) + vs(8);
   const sendTint = theme.colors.chatDialogSendIconTint;
-  const attachTint = theme.colors.chatDialogToolbarIcon;
-  const attachDisabled = !attachmentActionsEnabled;
 
   return (
     <KeyboardAvoidingView
@@ -44,26 +36,6 @@ export const ChatDialogComposer = memo(function ChatDialogComposer({
     >
       <View style={[styles.inputBarWrap, { paddingBottom: composerBottomPad }]}>
         <View style={styles.inputBar}>
-          <Pressable
-            style={styles.attachBtn}
-            accessibilityRole='button'
-            accessibilityState={{ disabled: attachDisabled }}
-            testID='chat-attach-image'
-            disabled={attachDisabled}
-            onPress={() => onPressAttachImage?.()}
-          >
-            <SymbolView name='photo' size={18} tintColor={attachTint} />
-          </Pressable>
-          <Pressable
-            style={styles.attachBtn}
-            accessibilityRole='button'
-            accessibilityState={{ disabled: attachDisabled }}
-            testID='chat-attach-file'
-            disabled={attachDisabled}
-            onPress={() => onPressAttachFile?.()}
-          >
-            <SymbolView name='doc' size={18} tintColor={attachTint} />
-          </Pressable>
           <TextInput
             testID='chat-input'
             value={draftMessage}

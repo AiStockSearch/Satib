@@ -2,6 +2,10 @@ import type { MessageDto } from '@/api/chats';
 
 import type { ChatDialogMessageModel } from './ChatDialog.types';
 
+function normalizeUserId(id: string | null | undefined): string {
+  return id != null ? String(id).trim() : '';
+}
+
 function formatTimeHHmm(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '';
@@ -17,8 +21,9 @@ export function mapMessageDtoToDialogVm(
   dto: MessageDto,
   myUserId: string | null | undefined
 ): ChatDialogMessageModel {
-  const isMine =
-    myUserId != null && myUserId.length > 0 && dto.senderId != null && dto.senderId === myUserId;
+  const mine = normalizeUserId(myUserId);
+  const sender = normalizeUserId(dto.senderId);
+  const isMine = mine.length > 0 && sender.length > 0 && sender === mine;
   return {
     id: dto.id,
     text: dto.content ?? '',

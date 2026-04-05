@@ -1,0 +1,101 @@
+import React, { forwardRef, memo, useCallback, useMemo } from 'react';
+import { FlatList, Pressable, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
+
+import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
+
+import type { ChatDialogMessageModel } from '../../ChatDialog.types';
+import { ChatDialogMessageRow } from '../ChatDialogMessageRow';
+import { createChatDialogMessagesListStyles } from './ChatDialogMessagesList.styles';
+
+export type ChatDialogMessagesListProps = {
+  messages: ChatDialogMessageModel[];
+  messagesSearchQuery?: string;
+  canLoadMore?: boolean;
+  isLoadingMore?: boolean;
+  onLoadMore?: () => void;
+  receiptTint: string;
+};
+
+function ChatDialogListHeader({
+  canLoadMore,
+  isLoadingMore,
+  onLoadMore,
+  styles,
+}: {
+  canLoadMore?: boolean;
+  isLoadingMore?: boolean;
+  onLoadMore?: () => void;
+  styles: ReturnType<typeof createChatDialogMessagesListStyles>;
+}) {
+  return (
+    <View>
+      {canLoadMore ? (
+        <Pressable
+          accessibilityRole='button'
+          onPress={onLoadMore}
+          style={styles.loadMoreWrap}
+          testID='chat-load-more'
+          disabled={Boolean(isLoadingMore)}
+        >
+          <Typography variant='caption' weight='regular' style={styles.loadMoreText}>
+            {isLoadingMore ? 'Загрузка...' : 'Загрузить ещё'}
+          </Typography>
+        </Pressable>
+      ) : null}
+      <View style={styles.dayChip}>
+        <Typography variant='caption' weight='regular' style={styles.dayText}>
+          Сегодня
+        </Typography>
+      </View>
+    </View>
+  );
+}
+
+export const ChatDialogMessagesList = memo(
+  forwardRef<FlatList<ChatDialogMessageModel>, ChatDialogMessagesListProps>(function ChatDialogMessagesList(
+    { messages, messagesSearchQuery, canLoadMore, isLoadingMore, onLoadMore, receiptTint },
+    ref
+  ) {
+    const theme = useTheme<AppRestyleTheme>();
+    const styles = useMemo(() => createChatDialogMessagesListStyles(theme.colors), [theme.colors]);
+    const q = messagesSearchQuery ?? '';
+
+    const renderItem = useCallback(
+      ({ item }: { item: ChatDialogMessageModel }) => (
+        <ChatDialogMessageRow item={item} searchQuery={q} receiptTint={receiptTint} />
+      ),
+      [q, receiptTint]
+    );
+
+    const ListHeader = useMemo(
+      () => (
+        <ChatDialogListHeader
+          canLoadMore={canLoadMore}
+          isLoadingMore={isLoadingMore}
+          onLoadMore={onLoadMore}
+          styles={styles}
+        />
+      ),
+      [canLoadMore, isLoadingMore, onLoadMore, styles]
+    );
+
+    const ItemSeparator = useCallback(() => <View style={styles.messageGap} />, [styles.messageGap]);
+
+    return (
+      <FlatList
+        ref={ref}
+        style={styles.list}
+        data={messages}
+        keyExtractor={(item) => item.id}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps='handled'
+        contentContainerStyle={styles.content}
+        ListHeaderComponent={ListHeader}
+        renderItem={renderItem}
+        ItemSeparatorComponent={ItemSeparator}
+      />
+    );
+  })
+);

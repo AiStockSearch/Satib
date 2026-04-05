@@ -27,7 +27,10 @@ describe('attachChatsRealtimeSocketHandlers', () => {
     const bump = jest.fn();
     const socket = createMockSocket();
 
-    const detach = attachChatsRealtimeSocketHandlers(socket, bump);
+    const detach = attachChatsRealtimeSocketHandlers(
+      socket as unknown as Parameters<typeof attachChatsRealtimeSocketHandlers>[0],
+      bump
+    );
 
     for (const ev of CHAT_REALTIME_INVALIDATE_EVENT_NAMES) {
       socket.trigger(ev, { chatId: 'c-1' });
@@ -41,7 +44,10 @@ describe('attachChatsRealtimeSocketHandlers', () => {
   it('passes chat_id snake_case to bump', () => {
     const bump = jest.fn();
     const socket = createMockSocket();
-    attachChatsRealtimeSocketHandlers(socket, bump);
+    attachChatsRealtimeSocketHandlers(
+      socket as unknown as Parameters<typeof attachChatsRealtimeSocketHandlers>[0],
+      bump
+    );
     socket.trigger('chat:stateUpdated', { chat_id: 'state-2' });
     expect(bump).toHaveBeenCalledWith('state-2');
   });

@@ -169,6 +169,8 @@ export type ChatAdSnapshotDto = {
   id: string;
   title: string | null;
   price: { value: number | null; currency: string | null } | null;
+  /** Превью объявления в списке чатов (если бэкенд отдаёт). */
+  imageUrl?: string | null;
 };
 
 export type ChatListItemDto = {

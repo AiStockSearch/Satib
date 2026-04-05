@@ -4,6 +4,7 @@ import { render, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import type { MessageDto } from '@/api/chats';
+import { APP_ROUTER } from '@/constants/ROUTER';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 
 import { ChatDialogScreen } from './ChatDialog.connected';
@@ -29,18 +30,36 @@ jest.mock('@/components/Modal/SearchableListModal', () => ({
 const mockCanGoBack = jest.fn();
 const mockGoBack = jest.fn();
 const mockNavigate = jest.fn();
+const mockParentNavigate = jest.fn();
 
-const mockRoute: { params: { title?: string; chatId?: string } } = {
+const mockRoute: { params: { title?: string; chatId?: string; listingId?: string } } = {
   params: { title: 'Диалог из маршрута', chatId: 'c1' },
 };
 
-jest.mock('@react-navigation/native', () => ({
-  useNavigation: () => ({
-    canGoBack: mockCanGoBack,
-    goBack: mockGoBack,
-    navigate: mockNavigate,
+jest.mock('@react-navigation/native', () => {
+  const React = require('react');
+  return {
+    useNavigation: () => ({
+      canGoBack: mockCanGoBack,
+      goBack: mockGoBack,
+      navigate: mockNavigate,
+      getParent: () => ({ navigate: mockParentNavigate }),
+    }),
+    useRoute: () => mockRoute,
+    useFocusEffect: (cb: () => void | (() => void)) => {
+      React.useEffect(() => {
+        const cleanup = cb();
+        return typeof cleanup === 'function' ? cleanup : undefined;
+      }, []);
+    },
+  };
+});
+
+jest.mock('@/hooks/useBottomTabsVisibility', () => ({
+  useBottomTabsVisibility: () => ({
+    hideBottomTabs: jest.fn(),
+    showBottomTabs: jest.fn(),
   }),
-  useRoute: () => mockRoute,
 }));
 
 jest.mock('@/components/useColorScheme', () => ({
@@ -59,15 +78,22 @@ jest.mock('@/api/users/useUserMeQuery', () => ({
   useUserMeQuery: () => ({ data: { id: 'me' }, isLoading: false, isError: false }),
 }));
 
-const mockGetMessages = jest.fn<Promise<MessageDto[]>, [string, any?]>();
+// `var` is hoisted so the jest.mock factory can assign before first use (jest hoists mock calls).
+// eslint-disable-next-line no-var
+var mockGetMessages: jest.Mock<Promise<MessageDto[]>, [string, any?]>;
+// eslint-disable-next-line no-var
+var mockMarkMessageRead: jest.Mock;
+
 jest.mock('@/api/chats', () => {
   const actual = jest.requireActual('@/api/chats');
+  mockGetMessages = jest.fn();
+  mockMarkMessageRead = jest.fn().mockResolvedValue({ ok: true, messageId: 'm1' });
   return {
     ...actual,
     chatsApi: {
       ...actual.chatsApi,
-      getMessages: (...args: any[]) => mockGetMessages(...args),
-      markMessageRead: jest.fn().mockResolvedValue({ ok: true, messageId: 'm1' }),
+      getMessages: (chatId: string, opts?: unknown) => mockGetMessages(chatId, opts),
+      markMessageRead: (messageId: string) => mockMarkMessageRead(messageId),
       patchChatState: jest.fn().mockResolvedValue({}),
       blockUser: jest.fn().mockResolvedValue({}),
       unblockUser: jest.fn().mockResolvedValue({}),
@@ -92,6 +118,7 @@ describe('ChatDialog.connected', () => {
     jest.clearAllMocks();
     capturedProps = undefined;
     mockRoute.params = { title: 'Диалог из маршрута', chatId: 'c1' };
+    mockParentNavigate.mockClear();
     mockGetMessages.mockResolvedValue([
       {
         id: 'm1',
@@ -117,6 +144,44 @@ describe('ChatDialog.connected', () => {
     });
     expect(capturedProps.messages[0].text).toBe('Привет');
     expect(capturedProps.messages[0].isMine).toBe(true);
+    await waitFor(() => expect(mockMarkMessageRead).not.toHaveBeenCalled());
+  });
+
+  it('marks all incoming messages as read when opening dialog', async () => {
+    mockCanGoBack.mockReturnValue(true);
+    mockGetMessages.mockResolvedValue([
+      {
+        id: 'm-them-1',
+        chatId: 'c1',
+        senderId: 'seller',
+        content: 'Здравствуйте',
+        createdAt: '2026-03-31T09:00:00.000Z',
+        attachmentUrl: null,
+      } as MessageDto,
+      {
+        id: 'm-me-1',
+        chatId: 'c1',
+        senderId: 'me',
+        content: 'Да',
+        createdAt: '2026-03-31T09:05:00.000Z',
+        attachmentUrl: null,
+      } as MessageDto,
+      {
+        id: 'm-them-2',
+        chatId: 'c1',
+        senderId: 'seller',
+        content: 'Актуально?',
+        createdAt: '2026-03-31T09:10:00.000Z',
+        attachmentUrl: null,
+      } as MessageDto,
+    ]);
+
+    render(<ChatDialogScreen />, { wrapper });
+
+    await waitFor(() => expect(capturedProps.messages).toHaveLength(3));
+    await waitFor(() => expect(mockMarkMessageRead).toHaveBeenCalledTimes(2));
+    expect(mockMarkMessageRead).toHaveBeenCalledWith('m-them-1');
+    expect(mockMarkMessageRead).toHaveBeenCalledWith('m-them-2');
   });
 
   it('falls back to default title when params missing', () => {
@@ -146,5 +211,29 @@ describe('ChatDialog.connected', () => {
 
     capturedProps.onPressBack();
     expect(mockNavigate).toHaveBeenCalledWith('Chats');
+  });
+
+  it('opens Details from header when listingId is set', async () => {
+    mockCanGoBack.mockReturnValue(true);
+    mockRoute.params = { title: 'Заголовок объявления', chatId: 'c1', listingId: 'ad-99' };
+
+    render(<ChatDialogScreen />, { wrapper });
+
+    await waitFor(() => expect(capturedProps?.onPressTitle).toBeTruthy());
+    capturedProps.onPressTitle();
+    expect(mockParentNavigate).toHaveBeenCalledWith(APP_ROUTER.Details, {
+      itemId: 'ad-99',
+      title: 'Заголовок объявления',
+    });
+  });
+
+  it('does not set onPressTitle without listingId', async () => {
+    mockCanGoBack.mockReturnValue(true);
+    mockRoute.params = { title: 'T', chatId: 'c1' };
+
+    render(<ChatDialogScreen />, { wrapper });
+
+    await waitFor(() => expect(capturedProps).toBeTruthy());
+    expect(capturedProps.onPressTitle).toBeUndefined();
   });
 });

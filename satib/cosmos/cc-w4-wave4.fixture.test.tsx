@@ -57,6 +57,7 @@ describe('CC-W4 wave 4 Cosmos fixtures', () => {
     ['MapPickerPickPointMarker.Default', mapPickerMarkerFixtures.Default],
     ['HowToOrderSupportCard.Default', howToOrderSupportFixtures.Default],
     ['ChatListItem.WithLetterUnread', chatListItemFixtures.WithLetterUnread],
+    ['ChatListItem.WithProductThumb', chatListItemFixtures.WithProductThumb],
     ['ListingDetailsCharacteristicsSection.Collapsed', listingCharsFixtures.Collapsed],
     ['ListingDetailsLocationSection.WithAddress', listingLocationFixtures.WithAddress],
     ['ListingDetailsMainSection.Default', listingMainFixtures.Default],

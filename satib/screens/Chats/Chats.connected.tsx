@@ -38,12 +38,21 @@ function mapChatToVm(dto: ChatListItemDto, rowTitle: string): ChatItemModel {
   const priceText =
     dto.ad?.price?.value != null && dto.ad?.price?.currency ? `${dto.ad.price.value} ${dto.ad.price.currency}` : '';
   const productText = priceText ? `${adTitle} · ${priceText}` : adTitle;
+  const adHeadline = (dto.ad?.title ?? '').trim();
+  const dialogHeaderTitle = adHeadline || rowTitle.trim() || letterSource;
+  const listingRaw = dto.ad?.id != null ? String(dto.ad.id).trim() : '';
+  const listingId = listingRaw.length > 0 ? listingRaw : undefined;
+  const thumbRaw = dto.ad?.imageUrl != null ? String(dto.ad.imageUrl).trim() : '';
+  const productThumbUri = thumbRaw.length > 0 ? thumbRaw : undefined;
 
   return {
     id: dto.chatId,
     avatarLetter: letterSource.slice(0, 1).toUpperCase(),
     avatarVariant: 'default',
     title: rowTitle,
+    dialogHeaderTitle,
+    listingId,
+    productThumbUri,
     productText,
     previewText: dto.lastMessagePreview ?? '',
     timeText: formatTimeHHmm(dto.lastMessageAt ?? dto.lastActivityAt),
@@ -117,7 +126,11 @@ export const ChatsScreen = memo(function ChatsScreen() {
 
   const onPressChat = useCallback(
     (item: ChatItemModel) => {
-      return navigation.navigate(APP_ROUTER.ChatDialog, { chatId: item.id, title: item.title });
+      return navigation.navigate(APP_ROUTER.ChatDialog, {
+        chatId: item.id,
+        title: item.dialogHeaderTitle,
+        ...(item.listingId ? { listingId: item.listingId } : {}),
+      });
     },
     [navigation]
   );
@@ -167,10 +180,18 @@ export const ChatsScreen = memo(function ChatsScreen() {
       }
       if (!id) return;
       const chat = (chatsQuery.data ?? []).find((x) => x.chatId === id);
-      const title = chat
+      const rowTitle = chat
         ? titleByCompanionId[chat.companionId] ?? titleLabels.fallbackChat
         : titleLabels.fallbackChat;
-      navigation.navigate(APP_ROUTER.ChatDialog, { chatId: id, title });
+      const adHeadline = chat ? (chat.ad?.title ?? '').trim() : '';
+      const title = adHeadline || rowTitle;
+      const listingRaw = chat?.ad?.id != null ? String(chat.ad.id).trim() : '';
+      const listingId = listingRaw.length > 0 ? listingRaw : undefined;
+      navigation.navigate(APP_ROUTER.ChatDialog, {
+        chatId: id,
+        title,
+        ...(listingId ? { listingId } : {}),
+      });
     },
     [chatsQuery.data, navigation, titleByCompanionId, titleLabels.fallbackChat]
   );
