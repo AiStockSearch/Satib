@@ -9,6 +9,8 @@ import type { AppStackParamList } from './types';
 export type OpenChatDialogParams = {
   chatId: string;
   title: string;
+  /** Id объявления для перехода из шапки диалога на Details. */
+  listingId?: string;
 };
 
 /**

@@ -7,6 +7,9 @@ export type RootStackParamList = {
 };
 
 export type AuthStackParamList = {
+  /** Заглушка входа (dev / fallback). */
+  SignIn: undefined;
+  SignInPassword: undefined;
   SignInSmsStart: { initialMode?: 'login' | 'register' } | undefined;
   SignInSmsConfirm: { phone: string; mode: 'login' | 'register'; initialCode?: string };
 };
@@ -65,7 +68,7 @@ export type HomeStackParamList = {
 /** Вложенный стек вкладки «Чаты» (список + диалог). */
 export type ChatStackParamList = {
   Chats: undefined;
-  ChatDialog: { chatId: string; title: string };
+  ChatDialog: { chatId: string; title: string; listingId?: string };
 };
 
 export type AppStackParamList = {
