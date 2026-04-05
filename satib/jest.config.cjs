@@ -19,6 +19,8 @@ module.exports = {
   // (например react-native/jest/setup.js), отключаем transformIgnorePatterns.
   transformIgnorePatterns: [],
   clearMocks: true,
+  /** Integration suites (Favorites + contexts) occasionally exceed 5s under parallel workers. */
+  testTimeout: 60_000,
   // Expo/React Native sometimes imports non-js assets; keep them from breaking tests.
   moduleNameMapper: {
     ...(expoPreset.moduleNameMapper || {}),

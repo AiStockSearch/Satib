@@ -5,9 +5,9 @@ import 'react-native-gesture-handler/jestSetup';
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { TextEncoder, TextDecoder } = require('util');
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-global.TextEncoder = global.TextEncoder ?? (TextEncoder as any);
+globalThis.TextEncoder = globalThis.TextEncoder ?? (TextEncoder as any);
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-global.TextDecoder = global.TextDecoder ?? (TextDecoder as any);
+globalThis.TextDecoder = globalThis.TextDecoder ?? (TextDecoder as any);
 
 // Prevent react-native-worklets native init in Jest.
 // Reanimated mock expects some helpers to exist.
@@ -90,10 +90,9 @@ jest.mock('expo-notifications', () => ({
 
 // Safe area is provided by native runtime; mock for Jest.
 jest.mock('react-native-safe-area-context', () => {
-  const React = require('react');
   return {
-    SafeAreaProvider: ({ children }: { children: React.ReactNode }) => children,
-    SafeAreaView: ({ children }: { children: React.ReactNode }) => children,
+    SafeAreaProvider: ({ children }: { children: import('react').ReactNode }) => children,
+    SafeAreaView: ({ children }: { children: import('react').ReactNode }) => children,
     useSafeAreaInsets: () => ({ top: 0, right: 0, bottom: 0, left: 0 }),
   };
 });
@@ -147,8 +146,8 @@ jest.mock('@react-native-firebase/crashlytics', () => {
 });
 
 // Fail-fast on any unexpected network access in unit/integration tests.
-// Tests that intentionally use fetch should override `global.fetch` locally.
-global.fetch = jest.fn(async (...args: unknown[]) => {
+// Tests that intentionally use fetch should override `globalThis.fetch` locally.
+globalThis.fetch = jest.fn(async (...args: unknown[]) => {
   const url = args[0];
   const init = args[1] as { method?: string } | undefined;
   const method = init?.method ?? 'GET';
