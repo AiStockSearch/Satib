@@ -2,7 +2,7 @@
 
 **Task ID:** `my-ads-screen-followup-2026-04-05`  
 **Date created:** 2026-04-05  
-**Last synced:** 2026-04-06 (`/build` MA-FU-M7.0 + **MA-FU-M7.1**; `/microtasks` — фазы A–D, M1.Q*; `/sync_rfc` — семантика бейджа)  
+**Last synced:** 2026-04-06 (`/build` MA-FU-M7.0–**M7.2**; `/microtasks` — фазы A–D, M1.Q*; `/sync_rfc` — семантика бейджа)  
 **Phase:** IDEA → PLAN (сбор контекста и вопросов к бэкенду/продукту)  
 **Status:** draft (ожидает ответов по открытым вопросам)  
 **Complexity:** Level 2
@@ -274,6 +274,7 @@ flowchart LR
 | MA-FU-M6 | Lingui в actions/guards/модалках (Q10) | продуктовые тексты | mobile + i18n | [ ] |
 | MA-FU-M7.0 | Jest: `useMyAdsRemoteInvalidateSubscription` (`my-ads:invalidate` → `reload`) | — | tests | [x] |
 | MA-FU-M7.1 | Jest: `mapSortToBackend` / `mapMyAdsStatusFilterToBackend` (снимок клиента) | — | tests | [x] |
+| MA-FU-M7.2 | Jest: `buildMyAdsQueryKey` (кэш-ключ пагинации) | — | tests | [x] |
 | MA-FU-M7 | Тесты: остаток (сверка с OpenAPI после M1/M2–M5, Maestro) | M2–M5 | tests | [ ] |
 
 ---
@@ -309,6 +310,7 @@ flowchart LR
 
 ## Changelog
 
+- **2026-04-06 (7):** `/build` **MA-FU-M7.2** — Jest `myAdsPaginationReducer.queryKey.test.ts` (`buildMyAdsQueryKey`); `tasks.md` Phase D; § Execution plan.
 - **2026-04-06 (6):** `/build` **MA-FU-M7.1** — Jest `advertisementMyAdsMapping.test.ts` (`mapSortToBackend`, `mapMyAdsStatusFilterToBackend`, page size); `tasks.md` Phase D; § Execution plan.
 - **2026-04-06 (5):** `/build` **MA-FU-M7.0** — Jest `useMyAdsRemoteInvalidateSubscription.test.tsx`; `tasks.md` Phase D; § Execution plan — **MA-FU-M7.0** / уточнён **MA-FU-M7**; `progress.md`.
 - **2026-04-06 (4):** `/microtasks` — `tasks.md`: **MA-FU-M0** (done), Phase A–D, атомарные **M1.Q1–Q9** + **M1.Q11**; Backlog: пятая строка статуса, дробление `Advertisement.screen.tsx`; § Execution plan — строка **MA-FU-M0** в таблице.
