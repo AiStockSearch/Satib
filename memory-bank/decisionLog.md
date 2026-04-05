@@ -7,7 +7,10 @@
 ### Reflect / close-out (2026-04-05) — `react-cosmos-coverage-max-2026-04-06` **v1**
 
 - **Reflection:** `memory-bank/reflection/reflection-react-cosmos-coverage-max-2026-04-06.md` (**CC-Z.2**)
-- **RFC:** `memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md` — **done (v1)** с отсылкой к reflection; **CC-Z.1** (defer) + **CC-Z.2** завершены
+- [ADR-20260405-react-cosmos-queue-waves-jest-defer](decisions/adr-20260405-react-cosmos-queue-waves-jest-defer.md) — очередь в hub, волны 8–15, Jest-агрегаторы, `defer` остатка, точечные моки для smoke (2026-04-05)
+- **R&D:** `memory-bank/creative/rnd-react-cosmos-fixture-jest-mounting-2026-04-05.md`
+- **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-react-cosmos-coverage-max-2026-04-06.md`
+- **RFC:** `memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md` — **done (v1)**; **Document links** → ADR / R&D / reflection / cursor proposal; **CC-Z.1** (defer) + **CC-Z.2** завершены
 - **tasks.md / activeContext / progress.md / hub README:** обновлены; отдельный **archive/** каталог для эпика не заводился
 
 ### Sync RFC (2026-04-06) — `react-cosmos-coverage-max-2026-04-06`

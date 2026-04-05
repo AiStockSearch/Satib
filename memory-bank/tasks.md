@@ -159,6 +159,9 @@
   - **RFC:** `memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md` § **Execution Plan** (**Status:** **done (v1)**; follow-up: волны **W5+** по defer в hub)
   - **Hub / очередь:** `memory-bank/features/react-cosmos-coverage-max/README.md`
   - **Reflection (CC-Z.2):** `memory-bank/reflection/reflection-react-cosmos-coverage-max-2026-04-06.md`
+  - **ADR:** `memory-bank/decisions/adr-20260405-react-cosmos-queue-waves-jest-defer.md`
+  - **R&D:** `memory-bank/creative/rnd-react-cosmos-fixture-jest-mounting-2026-04-05.md`
+  - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-react-cosmos-coverage-max-2026-04-06.md`
   - **SoT:** вариант C — инвентаризация → приоритетная очередь → волны **8–15**; **Cosmos + Jest** на волну; CI Cosmos v1 — non-goal.
 
   ### Microtasks
@@ -217,7 +220,7 @@
 
   - [x] **CC-Z.1** `docs` — Очередь **пуста** или остатки помечены **deferred** в README / обновлён **Status** RFC. **depends:** все запланированные волны (после **CC-Wn.4** последней волны) · **DoD:** нет «висящих» строк без статуса или явного defer. — **`/build` 2026-04-05:** **40** строк → `hasFixture=defer`, § **Остаток (CC-Z.1)** в hub; RFC → **done (v1)**.
 
-  - [x] **CC-Z.2** `docs` — **`/reflect`** + при необходимости **`/archive`** по Memory Bank playbook. **depends:** CC-Z.1 · **DoD:** reflection (и архив при закрытии) оформлены. — **`/build` 2026-04-05:** `memory-bank/reflection/reflection-react-cosmos-coverage-max-2026-04-06.md`; **archive** не требовался (процессный эпик, SoT — hub + progress).
+  - [x] **CC-Z.2** `docs` — **`/reflect`** + при необходимости **`/archive`** по Memory Bank playbook. **depends:** CC-Z.1 · **DoD:** reflection (и архив при закрытии) оформлены. — **`/reflect` 2026-04-05:** reflection + **ADR** + **R&D** + **cursor-update-proposal**; **archive** не требовался (процессный эпик, SoT — hub + progress).
 
   - **Волны 2+:** после закрытия **CC-W1.1–W1.4** добавить в эту же задачу блок **CC-W2.1–W2.4** … **CC-Wn.4** (копия шаблона с номером волны) **или** повторный **`/microtasks react-cosmos-coverage-max-2026-04-06`** — см. § Backlog `[discovered-by: microtasks]`.
 
@@ -951,9 +954,13 @@
 
 - [ ] [medium] [discovered-by: microtasks] **QG residual (`satib-quality-gates-2026-04-06`):** после QG-M1–M7 полный `pnpm exec tsc --noEmit`; любые оставшиеся `error TS` вне путей из QG-M1–M6 — отдельный список или follow-up задача. Scope: mobile | tests.
 
-- [x] [medium] [discovered-by: user] **React Cosmos — максимальное покрытие (после SC-M6):** **v1 закрыт** — `react-cosmos-coverage-max-2026-04-06`: **CC-M0**, **CC-W1–W4**, **CC-Z.1**; **CC-Z.2** — `/reflect`. **RFC:** `memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md` · **Hub:** `memory-bank/features/react-cosmos-coverage-max/README.md`.
+- [x] [medium] [discovered-by: user] **React Cosmos — максимальное покрытие (после SC-M6):** **v1 закрыт** — `react-cosmos-coverage-max-2026-04-06`: **CC-M0**, **CC-W1–W4**, **CC-Z.1**; **CC-Z.2** — `/reflect` ✅ (ADR + R&D + cursor proposal). **RFC:** `memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md` · **Hub:** `memory-bank/features/react-cosmos-coverage-max/README.md`.
 
 - [x] [low] [discovered-by: microtasks] **`react-cosmos-coverage-max-2026-04-06` — волны 2+:** зеркальные блоки **CC-W2…W4** добавлены и закрыты; follow-up — **CC-W5+** из **defer** в hub **или** новый эпик. Scope: docs | tests | mobile.
+
+- [ ] [low] [discovered-by: reflect] **Jest (Cosmos smoke):** рассмотреть глобальный полифилл `setImmediate` / `clearImmediate` в `satib/jest.setup.ts` (или эквивалент для RN/Jest) для монтирования цепочек с `StatusBar`, чтобы не плодить моки `ModalWrapper` в волновых тестах. Scope: tests | dx.
+
+- [ ] [low] [discovered-by: reflect] **Cosmos hub:** при переименовании/переносе компонентов в scope RFC синхронизировать пути в `memory-bank/features/react-cosmos-coverage-max/README.md` (строки **yes** и **defer**). Scope: docs | mobile.
 
 - [ ] [low] [discovered-by: microtasks] **`react-cosmos-coverage-max-2026-04-06` — толстые `*.screen.tsx` при инвентаризации:** в **CC-M0.2** по желанию помечать экраны с большим LOC / тяжёлым `renderItem` как **отдельный** follow-up (Triple Split / SC-M7), не блокировать фикстуры по молекулам/организмам. Scope: mobile | docs.
 

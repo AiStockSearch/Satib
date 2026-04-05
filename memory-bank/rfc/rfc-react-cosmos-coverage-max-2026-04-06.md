@@ -14,13 +14,15 @@
 | **RFC file** | `memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md` (this file) |
 | **Feature hub** | `memory-bank/features/react-cosmos-coverage-max/README.md` |
 | **Queue (канон)** | таблица очереди в feature hub README; до первого PR волны — допустима секция в `memory-bank/progress.md` |
-| **Related ADR** | — none (процесс DX); см. **SC-M7** / `memory-bank/progress.md` § SC-M7; тема: `adr-20260326-restyle-polaris-default.md` |
-| **R&D** | — |
+| **Related ADR** | `memory-bank/decisions/adr-20260405-react-cosmos-queue-waves-jest-defer.md` (очередь hub, волны, Jest-smoke, defer); см. также **SC-M7** / `memory-bank/progress.md` § SC-M7; `adr-20260326-cosmos-fixtures-and-test-hardening.md` |
+| **R&D** | `memory-bank/creative/rnd-react-cosmos-fixture-jest-mounting-2026-04-05.md` |
+| **Reflection** | `memory-bank/reflection/reflection-react-cosmos-coverage-max-2026-04-06.md` |
+| **Cursor proposal** | `memory-bank/reflection/cursor-update-proposal-react-cosmos-coverage-max-2026-04-06.md` |
 | **Backend / contracts** | — |
 | **Product brief** | — |
 | **Test matrix** | § Edge Cases & Acceptance Criteria ниже |
 | **Engineering changelog** | `memory-bank/progress.md` (IDEA `/step4`, записи `/sync_rfc` / волны) |
-| **Microtasks** | `memory-bank/tasks.md` § **Active Tasks** → `react-cosmos-coverage-max-2026-04-06` → **`### Microtasks`** (**CC-M0.1–M0.4**, **CC-W1–W4**, **CC-Z.1** ✅; **CC-Z.2** — `/reflect`) |
+| **Microtasks** | `memory-bank/tasks.md` § **Active Tasks** → `react-cosmos-coverage-max-2026-04-06` → **`### Microtasks`** (**CC-M0.1–M0.4**, **CC-W1–W4**, **CC-Z.1**, **CC-Z.2** ✅) |
 
 ---
 

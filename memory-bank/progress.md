@@ -11,7 +11,9 @@
 ## /build — **`react-cosmos-coverage-max-2026-04-06`** **CC-Z.2** (reflection, 2026-04-05)
 
 - **Reflection:** `memory-bank/reflection/reflection-react-cosmos-coverage-max-2026-04-06.md`
-- **tasks.md / activeContext / RFC revision history:** синхронизированы; **archive** эпика не создавался.
+- **Formal `/reflect` (Level 2):** `adr-20260405-react-cosmos-queue-waves-jest-defer.md`, `rnd-react-cosmos-fixture-jest-mounting-2026-04-05.md`, `cursor-update-proposal-react-cosmos-coverage-max-2026-04-06.md`; **RFC** § **Document links** обновлён.
+- **tasks.md / activeContext / RFC revision history / decisionLog:** синхронизированы; **archive** эпика не создавался.
+- **Gate:** `satib/` — **`pnpm exec tsc --noEmit`** + полный **`pnpm test`** — exit **0**, **245** suite / **976** test.
 
 ## /build — **`react-cosmos-coverage-max-2026-04-06`** **CC-W1.1–W1.4** (волна 1, 2026-04-05)
 
