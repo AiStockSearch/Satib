@@ -172,6 +172,58 @@
 
 ## Active Tasks (This Sprint)
 
+- [ ] **Listing wizard — шаг 1 «Адрес на карте»** [task_id: `listing-wizard-address-map-2026-04-05`; **`/sync_rfc` 2026-04-05**; **`/microtasks` 2026-04-05**; Level 3]
+  - **RFC:** `memory-bank/rfc/rfc-listing-wizard-address-map-2026-04-05.md` § **RFC body** + § **Execution Plan** (зеркало таблицы ниже)
+  - **Hub:** `memory-bank/features/listing-wizard-address-map-2026-04-05/README.md`
+  - **ADR (карты):** `memory-bank/decisions/adr-20260326-category-filters-map-picker-yandex-google-fallback.md`
+  - **DoD:** RFC § **Edge cases** п.3 (Acceptance checklist) + `pnpm exec tsc --noEmit` + `pnpm test` по затронутым путям в `satib/`
+
+  ### Microtasks (LW-ADDR — `/microtasks` 2026-04-05)
+
+  #### Phase A — `AddressSearchPort` + доменная валидация
+
+  - [ ] **LW-ADDR-A1** `mobile` — Типы **`AddressComponentKind`**, **`AddressSearchSuggestion`**, **`ReverseGeocodeResult`**, порт **`AddressSearchPort`** (RFC § Data Contracts); модуль в `satib/features/listing-wizard/data/` (или `domain/`) + **re-export** из `features/listing-wizard/index.ts` при необходимости. **depends:** — · **DoD:** типы импортируются UI без циклов; без реализации HTTP в этом пункте.
+
+  - [ ] **LW-ADDR-A2** `tests` — **`createMockAddressSearchPort`** (или эквивалент): детерминированные `searchSuggestions` / `reverseGeocode`; Jest: контракт порта (возврат массива, `AbortSignal` не ломает). **depends:** A1 · **DoD:** мок используется в RNTL шага 1 (E2).
+
+  - [ ] **LW-ADDR-A3** `mobile` + `tests` — **`isListingWizardStep1Valid(location)`** (pure, рядом с domain); Jest: границы `addressLabel` / `null` coords / finite numbers (RFC § Data 3). **depends:** — *(параллельно с A1)* · **DoD:** единственный boolean-источник для guard «Далее» на шаге 1.
+
+  #### Phase B — UI-каркас шага 1
+
+  - [ ] **LW-ADDR-B1** `mobile` + `i18n` — Папка **`ListingWizardStep1/`** (colocation): view + types + styles; поле поиска + контейнер списка подсказок + слот карты (без тяжёлой логики сети). **depends:** A1 · **DoD:** компонент рендерится из `CreateListing.screen` при `item === 1` без краша.
+
+  - [ ] **LW-ADDR-B2** `mobile` — **`CreateListing.screen.tsx`** / **`CreateListing.types.ts`**: заменить placeholder на шаг 1; заголовок шага через Lingui (как шаг 0). **depends:** B1 · **DoD:** горизонтальный пейджер без регрессий шага 0.
+
+  - [ ] **LW-ADDR-B3** `mobile` — Стабильные **`testID`**: поле поиска, список/элемент подсказки, кнопка «Я», контейнер карты (RFC § Edge / a11y). **depends:** B1 · **DoD:** тесты E2 могут находить узлы без `getByText` хрупких строк.
+
+  #### Phase C — pick-only карта
+
+  - [ ] **LW-ADDR-C1** `mobile` — Вынести или сузить **карту одной точки** от `CategoryFiltersMapPicker` (новый organism или пропсы `pickOnly` / без листингов); не ломать существующий MapPicker. **depends:** B1 · **DoD:** карта монтируется в слоте шага 1.
+
+  - [ ] **LW-ADDR-C2** `mobile` — **`YaMap.init`** по паттерну MapPicker + **`MapPickerPickPointMarker`** (глиф «Я»); центр/зум из `draft.location` при re-entry. **depends:** C1 · **DoD:** маркер совпадает с координатами draft после выбора.
+
+  - [ ] **LW-ADDR-C3** `mobile` — **Fallback** карты по ADR при отсутствии ключа / ошибке инициализации; понятный empty/error state (RFC § Edge). **depends:** C2 · **DoD:** нет белого экрана на симуляторе без ключа (как минимум сообщение).
+
+  #### Phase D — поиск, гео, `DRAFT_SET_LOCATION`
+
+  - [ ] **LW-ADDR-D1** `mobile` — Debounce **300–500 ms** + **`AbortController`** / монотонный **`requestId`** на серию `searchSuggestions`; пустой query не дергает порт. **depends:** A2, B1 · **DoD:** быстрый ввод не даёт «прыгающей» выдачи (RFC § Data 6).
+
+  - [ ] **LW-ADDR-D2** `mobile` — **`FlatList`** подсказок, сортировка/`sortRank` + `kind`; **`onSelect`** → **`dispatch({ type: 'DRAFT_SET_LOCATION', … })`** (`formattedLabel` + position). **depends:** D1 · **DoD:** выбор строки обновляет `draft.location` (редьюсер-тест или RNTL).
+
+  - [ ] **LW-ADDR-D3** `mobile` — Тап по карте → **`reverseGeocode`**; кнопка «Я» → **`requestUserGeolocation`** → coords → reverse; ошибки/отказ — RFC § Edge (toast, сброс loading). **depends:** A2, C2, B3 · **DoD:** happy path гео обновляет адрес и точку.
+
+  #### Phase E — guards, тесты, i18n
+
+  - [ ] **LW-ADDR-E1** `mobile` — **`CreateListing.connected.tsx`**: при **`stepIndex === 1`** не dispatch **`WIZARD_NEXT`**, если `!isListingWizardStep1Valid` (toast); опционально guard свайпа как шаг 0. **depends:** A3, D2 · **DoD:** «Далее» заблокировано при пустом адресе.
+
+  - [ ] **LW-ADDR-E2** `tests` + `mobile` — RNTL: happy path (мок порта); отказ геолокации; «Далее» при невалидном шаге 1. **depends:** E1, D3 · **DoD:** целевые тесты green.
+
+  - [ ] **LW-ADDR-E3** `i18n` — Lingui: новые строки шага 1 + **`pnpm run extract`/`compile`** (или скрипты проекта) для `en`/`ru`. **depends:** B2, D3 · **DoD:** нет сырых пользовательских строк вне каталога.
+
+  #### Сводная карта зависимостей (верхний уровень RFC)
+
+  - **LW-ADDR-A** (план RFC) = **A1 + A2 + A3** · **B** = **B1 → B2 → B3** · **C** = **C1 → C2 → C3** · **D** = **D1 → D2** + **D3** · **E** = **E1 → E2 → E3**
+
 - [ ] **Satib: «Мои объявления» — follow-up (контракты, edit/republish, push, Lingui)** [task_id: `my-ads-screen-followup-2026-04-05`; **`/sync_rfc` 2026-04-06**; **`/microtasks` 2026-04-06**; Level 2]
   - **RFC:** `memory-bank/rfc/rfc-my-ads-screen-followup-2026-04-05.md` (Q1–Q11, § Execution plan)
   - **Hub:** `memory-bank/features/my-ads-screen-followup-2026-04-05/README.md`
@@ -1064,12 +1116,7 @@
 
 ## Backlog (Future Sprints)
 
-- [ ] [high] [discovered-by: van 2026-04-05] [sync_rfc 2026-04-05] [step1_business 2026-04-05] [step2_scan 2026-04-05] [step3_data 2026-04-05] [step4_edge 2026-04-05] [generate_rfc 2026-04-06] **Listing wizard — шаг 1 «Адрес на карте» (Yandex + поиск + геолокация «Я»):** сейчас в UI — `ListingWizardStepPlaceholder`; черновик уже содержит `draft.location` (`latitude` / `longitude` / `addressLabel`). Нужно: **карта** (приоритет **react-native-yamap**, fallback как в `CategoryFiltersMapPicker` — см. ADR `adr-20260326-category-filters-map-picker-yandex-google-fallback.md`, R&D `memory-bank/creative/rnd-category-filters-map-picker-map-providers.md`); **поле поиска сверху** с иерархией **страна → город → адрес → дом**; режим карты и HTTP vs backend — **Open questions** в RFC. Синхронизация **Назад/Вперёд:** `listingWizardReducer` + `draft.location`; шаг 1 — компонент/Triple Split, `CreateListing.screen.tsx` для `item === 1`. **RFC:** `memory-bank/rfc/rfc-listing-wizard-address-map-2026-04-05.md` (**Status:** `synced`, **§ Execution Plan**). **Hub:** `memory-bank/features/listing-wizard-address-map-2026-04-05/README.md`. Scope: `mobile` | `tests` | `i18n` | `docs` · task_id: **`listing-wizard-address-map-2026-04-05`** · **Next:** **`/build`** по **LW-ADDR-A** → **E** (опционально **`/microtasks`** для дробления).
-  - [ ] **LW-ADDR-A.** Типы `AddressSearchPort` + mock/stub + unit-тесты (depends: —)
-  - [ ] **LW-ADDR-B.** Каркас UI шага 1 + `testID` + стили (depends: A)
-  - [ ] **LW-ADDR-C.** Pick-only карта + YaMap.init + маркер «Я» + fallback ADR (depends: B)
-  - [ ] **LW-ADDR-D.** Поиск: debounce, abort/requestId, `DRAFT_SET_LOCATION`, reverse на тап/гео (depends: A, C)
-  - [ ] **LW-ADDR-E.** `isListingWizardStep1Valid` + guard «Далее»/свайп + RNTL + Lingui (depends: D)
+- [ ] [high] [discovered-by: van 2026-04-05] [microtasks 2026-04-05] [sync_rfc 2026-04-05] [step1_business 2026-04-05] [step2_scan 2026-04-05] [step3_data 2026-04-05] [step4_edge 2026-04-05] [generate_rfc 2026-04-06] **Listing wizard — шаг 1 «Адрес на карте»:** карта Yandex + fallback, поиск адреса, геолокация «Я», `draft.location`. **Канон микротасок:** § **Active Tasks** → **LW-ADDR-A1…E3**. **RFC** `memory-bank/rfc/rfc-listing-wizard-address-map-2026-04-05.md` · **Hub** `memory-bank/features/listing-wizard-address-map-2026-04-05/README.md` · task_id **`listing-wizard-address-map-2026-04-05`** · **Next:** **`/build`** по фазам A→E.
 
 - [x] [medium] [discovered-by: adr-20260405-listing-wizard] **Мастер «Разместить объявление» (7 шагов)** — перенесено в § **Active Tasks** → **`listing-wizard-2026-04-05`** (**LW-M1–M8**) после **`/sync_rfc` 2026-04-06**. Scope: `mobile`.
 
@@ -1078,6 +1125,10 @@
 - [x] [low] [discovered-by: microtasks] **LW-S0 — React Cosmos:** колокированный **`ListingWizardStep0.fixture.tsx`** (варианты loading / error / пустой черновик / короткий title / выбранный путь) — **`/build` 2026-04-05.** Scope: `dx` | `tests` · task_id `listing-wizard-2026-04-05`.
 
 - [ ] [low] [discovered-by: microtasks] **Listing wizard — Maestro smoke:** после стабильных `testID` на CTA шага и «Опубликовать» — один сценарий «открыть визард → два шага вперёд → назад». Scope: `tests` | `product` · task_id `listing-wizard-2026-04-05`.
+
+- [ ] [low] [discovered-by: microtasks] **LW-ADDR — React Cosmos:** `ListingWizardStep1.fixture.tsx` (состояния: пустой draft, выбранный адрес, ошибка поиска / гео) после стабилизации props шага 1. Scope: `dx` | `tests` · task_id **`listing-wizard-address-map-2026-04-05`**.
+
+- [ ] [medium] [discovered-by: microtasks] **LW-ADDR — production `AddressSearchPort`:** реальный HTTP (Yandex Geocoder/Suggest) или **`satib/api/*`** прокси бэкенда — после ответа на **Open question §2** в RFC; не блокирует A1–E3 на моке. Scope: `mobile` | `security` | `docs` · task_id **`listing-wizard-address-map-2026-04-05`** · **depends:** продукт/бэкенд.
 
 - [ ] [high] [discovered-by: van 2026-04-06] **Listing wizard — шаг 0 (продуктовый UI):** заголовок шага = **выбор категории** (макеты: `image-504329d7-d89f-41c8-9197-ca93a88062c5.png`, `simulator_screenshot_DB7BAE25-…png` в `.cursor/projects/Users-jsnanodegree-Desktop-EEECCSSS/assets/`); **название** — стандартный **multiline** input (playbook **App TextField**), **max 80** символов, placeholder «Укажите название. Это заголовок вашего объявления.» (+ счётчик **x/80**); **категории** — последовательные **модалки** по **дереву** (родитель → дочерний уровень → … до листа), `dispatch` в **`DRAFT_SET_CATEGORY` / `DRAFT_SET_SUBCATEGORY`** (при глубине >2 — путь/breadcrumbs + leaf `categoryId`; см. RFC § Business Requirements). **Источник дерева (закрыто `/step1` 2026-04-06):** [Category Service swagger](https://dev.satib.uz/serverApi/categories/docs/swagger.json) — primary **`GET /serverApi/categories/tree`** (+ опционально **`/version`**, **`/categories/dictionary`**). **План внедрения:** RFC § **Implementation Plan** + § **Active Tasks** — чеклист **`LW-S0-O1`…`O12`** (`/microtasks`). **Next:** аппрув → **`/build`** по фазам A→E. Шаги 1–6 визарда — отдельные задачи. Scope: `mobile` | `i18n` | `tests` · task_id **`listing-wizard-2026-04-05`**.
 

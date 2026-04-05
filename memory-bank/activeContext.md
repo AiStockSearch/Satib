@@ -4,7 +4,7 @@
 
 ## Current Focus
 
-- **RFC шаг 1 мастера (адрес):** **`memory-bank/rfc/rfc-listing-wizard-address-map-2026-04-05.md`** — **`/sync_rfc`** ✅ (**Last synced** 2026-04-05); hub **`memory-bank/features/listing-wizard-address-map-2026-04-05/README.md`**; микротаски **LW-ADDR-A…E** в **`tasks.md`** § Backlog. **Следующий шаг:** **`/build`** (A→E); опционально **`/microtasks`** для дробления пунктов.
+- **RFC шаг 1 мастера (адрес):** **`memory-bank/rfc/rfc-listing-wizard-address-map-2026-04-05.md`** — **`/microtasks`** ✅ 2026-04-05: чеклист **LW-ADDR-A1…E3** в **`tasks.md`** § **Active Tasks**; hub **`memory-bank/features/listing-wizard-address-map-2026-04-05/README.md`**. **Следующий шаг:** **`/build`** по фазам A→E.
 - **VAN 2026-04-05 (ранее):** унификация **трёх модалок категорий** мастера с **`SearchableListModal`** — в `tasks.md` § **Backlog** (`[discovered-by: van 2026-04-05]`). **Следующий шаг:** **`/plan`** → **`/build`**, если scope остаётся узким.
 - **`listing-wizard-2026-04-05` — шаг 0:** **`/generate_rfc`** ✅ + **`/sync_rfc`** ✅ + **`/microtasks`** ✅ — в `tasks.md` § **Active Tasks** чеклист **`LW-S0-O1`…`O12`** (зеркало RFC **O1–O12**). **Дальше:** аппрув **Approval gate** → **`/build`** по фазам A→E.
 - **Закрыто (`/build` 2026-04-06):** **`listing-wizard-2026-04-05`** — LW-M1–M8 + **`lingui extract`/`compile`**, англ. переводы шагов мастера в `satib/locales/en.po`; эпик перенесён в `memory-bank/tasks.md` § **Reflect complete (2026-04-06)**. Дальше: опционально **`/reflect`** → **`/archive`**; Post-v1 — RFC P9 (contracts + submit).

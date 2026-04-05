@@ -3,8 +3,8 @@
 **Task ID:** `listing-wizard-address-map-2026-04-05`  
 **Date created:** 2026-04-05  
 **Last generated:** 2026-04-06 (`/generate_rfc`)  
-**Last synced:** 2026-04-05 (`/sync_rfc`)  
-**Phase:** intake + **`/generate_rfc`** ✅ + **`/sync_rfc`** ✅ → **`/microtasks`** (опц.) → **`/build`**  
+**Last synced:** 2026-04-05 (`/sync_rfc`; микротаски **`/microtasks` 2026-04-05**)  
+**Phase:** **`/microtasks`** ✅ → **`/build`** (LW-ADDR-A1…E3)  
 **Status:** `synced` (продуктовые **Open questions** не блокируют mock `AddressSearchPort` и UI-скелет)  
 **Complexity:** Level 3 (карта + сеть + геолокация + валидация шага)  
 **Parent epic:** `listing-wizard-2026-04-05` — `memory-bank/rfc/rfc-listing-wizard-2026-04-05.md`
@@ -26,7 +26,8 @@
 - **Engineering changelog:** `memory-bank/progress.md` / `memory-bank/decisionLog.md` — по тегу задачи при значимых PR (или —)
 - **PR / commits:** —
 - **Archive (when done):** —
-- **Backlog:** `memory-bank/tasks.md` § **Backlog** — **`listing-wizard-address-map-2026-04-05`** + микротаски **LW-ADDR-A…E**
+- **Active Tasks:** `memory-bank/tasks.md` § **Active Tasks** — **`listing-wizard-address-map-2026-04-05`** (**LW-ADDR-A1…E3**)
+- **Backlog:** `memory-bank/tasks.md` § **Backlog** — краткая ссылка на эту задачу + follow-up (Cosmos, production adapter)
 - **Код — состояние:** `satib/features/listing-wizard/model/listingWizardState.ts` — `ListingWizardLocation`, `draft.location`
 - **Код — UI сейчас:** `satib/screens/CreateListing/CreateListing.screen.tsx` — шаг 1 = `ListingWizardStepPlaceholder`
 - **Реюз карт:** `satib/screens/CategoryFiltersMapPicker/` — `CategoryFiltersMapPickerMapCanvas`, Yamap + fallback
@@ -397,13 +398,37 @@ flowchart LR
 
 ## Execution Plan (Microtasks) — зеркало `tasks.md`
 
-| # | ID | Microtask | Depends on | Status |
-|---|-----|-----------|------------|--------|
-| 1 | **LW-ADDR-A** | Типы порта `AddressSearchPort`, `AddressSearchSuggestion`, `ReverseGeocodeResult` + **mock/stub** + unit-тесты валидации/маппинга | — | [ ] |
-| 2 | **LW-ADDR-B** | Каркас UI шага 1 (Triple Split или презентационный блок + props из connected): поиск + область карты + `testID`, стили из темы | A | [ ] |
-| 3 | **LW-ADDR-C** | Встраивание **pick-only** карты (реюз/вынос из `CategoryFiltersMapPicker`), `YaMap.init`, маркер **«Я»**, fallback по ADR | B | [ ] |
-| 4 | **LW-ADDR-D** | Список подсказок + debounce + `AbortSignal`/`requestId` + вызов порта + `DRAFT_SET_LOCATION` на выбор; reverse на тап/гео | A, C | [ ] |
-| 5 | **LW-ADDR-E** | `isListingWizardStep1Valid` + guard «Далее»/свайп в `CreateListing.connected` (паттерн шага 0) + RNTL + Lingui extract/compile | D | [ ] |
+**Канон чекбоксов:** `memory-bank/tasks.md` § **Active Tasks** → задача **`listing-wizard-address-map-2026-04-05`** (`/microtasks` 2026-04-05).
+
+### Верхний уровень (фазы)
+
+| # | ID | Содержание | Depends | Status |
+|---|-----|------------|---------|--------|
+| 1 | **A** | Порт + мок + `isListingWizardStep1Valid` (**A1–A3**) | — | [ ] |
+| 2 | **B** | UI-каркас шага 1 (**B1–B3**) | A1 | [ ] |
+| 3 | **C** | Pick-only карта + «Я» + fallback (**C1–C3**) | B1 | [ ] |
+| 4 | **D** | Поиск, debounce/abort, dispatch, гео/reverse (**D1–D3**) | A2, B1, C2 | [ ] |
+| 5 | **E** | Guard «Далее», RNTL, Lingui (**E1–E3**) | A3, D2, D3 | [ ] |
+
+### Атомарные шаги (сводка)
+
+| ID | Scope | Кратко | depends |
+|----|-------|--------|---------|
+| **LW-ADDR-A1** | mobile | Типы + `AddressSearchPort` | — |
+| **LW-ADDR-A2** | tests | Mock порта + Jest контракта | A1 |
+| **LW-ADDR-A3** | mobile + tests | `isListingWizardStep1Valid` + Jest | — |
+| **LW-ADDR-B1** | mobile + i18n | `ListingWizardStep1/` view + слоты | A1 |
+| **LW-ADDR-B2** | mobile | `CreateListing.screen` `item === 1` | B1 |
+| **LW-ADDR-B3** | mobile | `testID` матрица | B1 |
+| **LW-ADDR-C1** | mobile | Pick-only карта / вынос из MapPicker | B1 |
+| **LW-ADDR-C2** | mobile | YaMap.init + маркер «Я» | C1 |
+| **LW-ADDR-C3** | mobile | Fallback ADR + error state | C2 |
+| **LW-ADDR-D1** | mobile | Debounce + abort/requestId | A2, B1 |
+| **LW-ADDR-D2** | mobile | Список подсказок → `DRAFT_SET_LOCATION` | D1 |
+| **LW-ADDR-D3** | mobile | Тап/гео → reverse → draft | A2, C2, B3 |
+| **LW-ADDR-E1** | mobile | Guard `WIZARD_NEXT` шаг 1 | A3, D2 |
+| **LW-ADDR-E2** | tests + mobile | RNTL матрица | E1, D3 |
+| **LW-ADDR-E3** | i18n | Lingui extract/compile | B2, D3 |
 
 ---
 
@@ -441,7 +466,7 @@ flowchart LR
 - [x] step4_edge: edge + DoD в § Edge cases & Acceptance
 - [x] `/generate_rfc`: сводка в § RFC body
 - [x] Document links: hub, ADR, R&D, опциональные поля помечены «—»
-- [x] Execution Plan: таблица **LW-ADDR-A…E** + зеркало в `tasks.md`
+- [x] Execution Plan: фазы **A–E** + атомарные **LW-ADDR-A1…E3** в `tasks.md` § **Active Tasks** (`/microtasks` 2026-04-05)
 - [ ] Отдельный ADR на транспорт геокодера — после ответа Open question §2
 
 ---
@@ -453,5 +478,5 @@ flowchart LR
 3. ~~**`/step4_edge`**~~ — § **Edge cases & Acceptance**
 4. ~~**`/generate_rfc`**~~ — § **RFC body (сводка)** выше
 5. ~~**`/sync_rfc`**~~ — hub **`features/listing-wizard-address-map-2026-04-05/README.md`**, **Last synced**, микротаски
-6. **`/microtasks`** — уточнить/разбить **LW-ADDR-*** при необходимости
-7. **`/build`** — **LW-ADDR-A** → **E**
+6. ~~**`/microtasks`**~~ — § **Execution Plan** + `tasks.md` § **Active Tasks** (**LW-ADDR-A1…E3**)
+7. **`/build`** — по фазам A→E (чеклист в **Active Tasks**)
