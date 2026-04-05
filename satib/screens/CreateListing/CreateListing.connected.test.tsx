@@ -108,6 +108,7 @@ describe('CreateListing.connected', () => {
 
   it('header back goes back from step 0', () => {
     renderScreen();
+    expect(capturedProps?.showSecondaryCta).toBe(false);
     act(() => {
       (capturedProps?.onPressHeaderBack as () => void)();
     });
@@ -120,8 +121,22 @@ describe('CreateListing.connected', () => {
       (capturedProps?.onPressPrimaryCta as () => void)();
     });
     expect(capturedProps?.stepIndex).toBe(1);
+    expect(capturedProps?.showSecondaryCta).toBe(true);
     act(() => {
       (capturedProps?.onPressHeaderBack as () => void)();
+    });
+    expect(capturedProps?.stepIndex).toBe(0);
+    expect(mockGoBack).not.toHaveBeenCalled();
+  });
+
+  it('footer secondary CTA dispatches WIZARD_BACK', () => {
+    renderScreen();
+    act(() => {
+      (capturedProps?.onPressPrimaryCta as () => void)();
+    });
+    expect(capturedProps?.stepIndex).toBe(1);
+    act(() => {
+      (capturedProps?.onPressSecondaryCta as () => void)();
     });
     expect(capturedProps?.stepIndex).toBe(0);
     expect(mockGoBack).not.toHaveBeenCalled();

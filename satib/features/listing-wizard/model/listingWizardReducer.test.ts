@@ -84,4 +84,30 @@ describe('listingWizardReducer', () => {
     expect(s.draft.title).toBe('Hydrated');
     expect(s.draft.photoUris).toEqual(['u1']);
   });
+
+  it('WIZARD_BACK at step 0 stays at 0', () => {
+    const s = listingWizardReducer(initialListingWizardState, { type: 'WIZARD_BACK' });
+    expect(s.stepIndex).toBe(0);
+  });
+
+  it('DRAFT_CLEAR_CHARACTERISTICS clears map', () => {
+    const s = reduce([{ type: 'DRAFT_SET_CHARACTERISTIC', key: 'k', value: 'v' }, { type: 'DRAFT_CLEAR_CHARACTERISTICS' }]);
+    expect(s.draft.characteristics).toEqual({});
+  });
+
+  it('DRAFT_REMOVE_PHOTO and DRAFT_SET_PHOTOS', () => {
+    let s = reduce([
+      { type: 'DRAFT_ADD_PHOTO', uri: 'a' },
+      { type: 'DRAFT_ADD_PHOTO', uri: 'b' },
+      { type: 'DRAFT_REMOVE_PHOTO', index: 0 },
+    ]);
+    expect(s.draft.photoUris).toEqual(['b']);
+    s = listingWizardReducer(s, { type: 'DRAFT_SET_PHOTOS', uris: ['x', 'y'] });
+    expect(s.draft.photoUris).toEqual(['x', 'y']);
+  });
+
+  it('WIZARD_GO_STEP clamps negative index to 0', () => {
+    const s = listingWizardReducer(initialListingWizardState, { type: 'WIZARD_GO_STEP', index: -3 });
+    expect(s.stepIndex).toBe(0);
+  });
 });
