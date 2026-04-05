@@ -1,3 +1,9 @@
+## `/build` — **listing-wizard-2026-04-05** — footer secondary CTA + reducer edge cases (2026-04-06)
+
+- **`CreateListing.connected.test.tsx`:** `showSecondaryCta` на шаге 0 — `false`, на шаге 1 — `true`; **`onPressSecondaryCta`** → шаг 0 без `navigation.goBack`.
+- **`listingWizardReducer.test.ts`:** `WIZARD_BACK` при шаге 0; `DRAFT_CLEAR_CHARACTERISTICS`; `DRAFT_REMOVE_PHOTO` + `DRAFT_SET_PHOTOS`; `WIZARD_GO_STEP` с отрицательным индексом → clamp к 0.
+- **Проверка:** `pnpm exec jest --testPathPattern='CreateListing.connected|listingWizardReducer'` в `satib/` — **18** tests, exit **0**.
+
 ## `/build` — **listing-wizard-2026-04-05** — BackHandler RNTL (2026-04-06)
 
 - **`CreateListing.connected.test.tsx`:** вложенный `describe` **hardware back (BackHandler)** — шаг 0 → `navigation.goBack`, шаг \> 0 → `WIZARD_BACK` без `goBack`; `latestHardwareHandler()` берёт последний `hardwareBackPress` после смены `stepIndex` (переподписка effect).
