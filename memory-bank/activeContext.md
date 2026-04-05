@@ -1,9 +1,10 @@
 # Active Context
 
-**Updated:** 2026-04-06 (`/build` security-check **satib** + fix **`tsc`** в **`CreateListing.connected.test`**; ранее integration RNTL / **my-ads** contracts)
+**Updated:** 2026-04-05 (**`/sync_rfc`** — RFC Document links ↔ `CreateListing/`, contracts TBD, hub + decisionLog)
 
 ## Current Focus
 
+- **`listing-wizard-2026-04-05` — шаг 0:** **`/generate_rfc`** ✅ + **`/sync_rfc` 2026-04-05** ✅ — RFC **Document links** и hub выровнены с кодом (`CreateListing/`, **contracts** —); **Implementation Plan (LW-S0)** — **O1–O12**, **Approval gate**, **Q-UX1 / COPY-1 / UI-1**. **Дальше:** аппрув → **`/build` (LW-S0)** (опц. **`/rfc-check`**, **`/microtasks`** для дробления O*).
 - **Закрыто (`/build` 2026-04-06):** **`listing-wizard-2026-04-05`** — LW-M1–M8 + **`lingui extract`/`compile`**, англ. переводы шагов мастера в `satib/locales/en.po`; эпик перенесён в `memory-bank/tasks.md` § **Reflect complete (2026-04-06)**. Дальше: опционально **`/reflect`** → **`/archive`**; Post-v1 — RFC P9 (contracts + submit).
 - **RFC / PLAN:** `my-ads-screen-followup-2026-04-05` — `memory-bank/rfc/rfc-my-ads-screen-followup-2026-04-05.md`; hub `memory-bank/features/my-ads-screen-followup-2026-04-05/README.md`; **`contracts.md`** — добавлен **As-is client behavior** (`/build` 2026-04-06), Q1–Q11 в таблицах всё ещё TBD. **`/microtasks` 2026-04-06:** **MA-FU-M0** ✅, **MA-FU-M7.0–M7.9** ✅; **MA-FU-M1** не закрыт; фазы B–D — после ответов бэка/продукта.
 - **Интеграционная поставка `satib/`:** ✅ **ARCHIVED** — `memory-bank/archive/2026-04-06T1830-satib-integrated-ship-2026-04-06/README.md`; далее: merge/rebase ветки + полный **`tsc` + `pnpm test`** в `satib/`, пункты Backlog (`openapi` scripts, CI gate, опц. эвристика коммитов).

@@ -1,8 +1,24 @@
 # Decision Log
 
-**Updated**: 2026-04-06  
+**Updated**: 2026-04-05  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### Sync RFC (2026-04-05) — `listing-wizard-2026-04-05` (повторное выравнивание)
+
+- **RFC:** `memory-bank/rfc/rfc-listing-wizard-2026-04-05.md` — **Last synced** 2026-04-05; **Document links:** канон экрана **`satib/screens/CreateListing/`**, legacy `CreateListingScreen.tsx`; **Backend / contracts** → **—** до создания `contracts.md`; **Microtasks** в links уточнены: **LW-M1–M8** закрыты, **LW-S0** = Backlog + § Implementation Plan.
+- **Hub:** `memory-bank/features/listing-wizard-2026-04-05/README.md` — обновлён блок Links.
+- **Дальше:** аппрув **Approval gate (LW-S0)** → **`/build` (O1–O12)**.
+
+### Sync RFC (2026-04-06) — `listing-wizard-2026-04-05`
+
+- **RFC:** `memory-bank/rfc/rfc-listing-wizard-2026-04-05.md` — **Last synced** (исторически) 2026-04-06; **Coverage checklist**; **Document links** → микротаски **`LW-M1–M8`** в `memory-bank/tasks.md` § **Active Tasks**.
+- **`/microtasks` 2026-04-06:** Phase 0–3, **depends/DoD** на каждом LW-M\*; RFC § **Execution Plan (Microtasks)** — таблица P↔LW-M; Backlog +2 (`[discovered-by: microtasks]`).
+- **ADR:** `memory-bank/decisions/adr-20260405-satib-listing-wizard-seven-step-architecture.md`
+- **Hub:** `memory-bank/features/listing-wizard-2026-04-05/README.md`
+- **Индекс:** `memory-bank/rfc.md` — строка `listing-wizard-2026-04-05`
+- **Model (код):** `satib/features/listing-wizard/`
+- **Дальше:** **`/build`** — **LW-M1** (навигация) → … → **LW-M8** (RNTL); **P9** после контрактов бэкенда.
 
 ### Sync RFC (2026-04-06) — `my-ads-screen-followup-2026-04-05`
 
