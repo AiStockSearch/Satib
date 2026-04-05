@@ -1,3 +1,8 @@
+## `/build` — **listing-wizard-2026-04-05** — scroll rAF cleanup on unmount (2026-04-06)
+
+- **`CreateListing.connected.test.tsx`:** **`cancels scroll requestAnimationFrame on unmount`** — мок **`requestAnimationFrame` → 42**, после **`unmount`** ожидается **`cancelAnimationFrame(42)`** (очистка эффекта синхронизации шага). Попытка кейса **`pageWidth === 0`** откатана: **`jest.spyOn(useWindowDimensions)`** не переопределяет хук в уже загруженном модуле connected (фиксированный импорт / 750 из пресета).
+- **Проверка:** `pnpm exec jest screens/CreateListing/CreateListing.connected.test.tsx` в `satib/` — **10** tests, exit **0**.
+
 ## `/build` — **listing-wizard-2026-04-05** — `onScrollToIndexFailed` RNTL (2026-04-06)
 
 - **`CreateListing.connected.test.tsx`:** кейс **`onScrollToIndexFailed`** — очередь **`requestAnimationFrame`** сбрасывается до подстановки мока **`FlatList.scrollToIndex`**, затем **`jest.advanceTimersByTime(120)`** → вызов **`{ index: 4, animated: false }`**.
