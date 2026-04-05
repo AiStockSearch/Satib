@@ -12,7 +12,8 @@ export type HomeSectionItem = {
   /** Уникальный ключ строки списка при дублях `id` (пагинация, статические моки). Навигация использует `id`. */
   listRowKey?: string;
   title: string;
-  priceText: string;
+  /** Пустая строка / отсутствие — строка цены не показывается (фикстуры Cosmos могут опускать поле). */
+  priceText?: string;
   currencyCode?: string;
   subtitle: string;
   badge?: string;

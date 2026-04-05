@@ -34,6 +34,7 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
   const askSeller = useDetailsAskSellerFlow({
     itemId,
     sellerName: vm.seller.name,
+    listingTitle: vm.title,
     navigation,
   });
 
@@ -155,8 +156,9 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
   const onPressOpenExistingChat = useCallback(() => {
     const id = existingChat.existingChatId;
     if (!id) return;
-    navigateToNestedChatDialog(navigation, { chatId: id, title: vm.seller.name });
-  }, [existingChat.existingChatId, navigation, vm.seller.name]);
+    const title = (vm.title ?? '').trim() || vm.seller.name;
+    navigateToNestedChatDialog(navigation, { chatId: id, title, listingId: itemId });
+  }, [existingChat.existingChatId, navigation, vm.seller.name, vm.title]);
 
   return (
     <>

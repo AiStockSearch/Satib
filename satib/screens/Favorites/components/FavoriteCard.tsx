@@ -1,12 +1,12 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
+import { useTheme } from '@shopify/restyle';
 import { Pressable, StyleSheet } from 'react-native';
 import { SymbolView } from 'expo-symbols';
-import { AppImage } from '@/components/Molecules/AppImage';
 
+import { AppImage } from '@/components/Molecules/AppImage';
 import { Typography } from '@/components/Typography';
 import { View } from '@/components/Themed';
-import { useColorScheme } from '@/components/useColorScheme';
-import Colors from '@/constants/Colors';
+import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
 import type { FavoriteCardVM } from '../Favorites.types';
@@ -18,9 +18,10 @@ export const FavoriteCard = memo(function FavoriteCard({
   item: FavoriteCardVM;
   onToggleLike: (id: string) => void;
 }) {
-  const scheme = useColorScheme();
-  const text = Colors[scheme].text;
-  const secondary = scheme === 'dark' ? 'hsla(0, 0%, 100%, 0.55)' : 'hsla(0, 0%, 0%, 0.45)';
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = useMemo(() => createStyles(), []);
+  const textColor = theme.colors.foregroundRegular;
+  const secondary = theme.colors.favoriteMetaSecondary;
 
   return (
     <View style={styles.card} testID={`favorite-card-${item.id}`}>
@@ -30,7 +31,7 @@ export const FavoriteCard = memo(function FavoriteCard({
 
       <View style={styles.meta}>
         <View style={styles.priceRow}>
-          <Typography variant='caption' weight='semibold' style={{ color: text }}>
+          <Typography variant='caption' weight='semibold' style={{ color: textColor }}>
             {item.priceText}
           </Typography>
           <Pressable
@@ -47,7 +48,7 @@ export const FavoriteCard = memo(function FavoriteCard({
                   web: item.isLiked ? 'favorite' : 'favorite_border',
                 }}
                 size={s(16)}
-                tintColor={item.isLiked ? 'rgb(255,59,48)' : secondary}
+                tintColor={item.isLiked ? theme.colors.favoriteHeartLiked : secondary}
                 style={{ opacity: pressed ? 0.65 : 1 }}
               />
             )}
@@ -58,7 +59,7 @@ export const FavoriteCard = memo(function FavoriteCard({
           variant='caption'
           weight='semibold'
           numberOfLines={2}
-          style={[styles.title, { color: text }]}
+          style={[styles.title, { color: textColor }]}
         >
           {item.title}
         </Typography>
@@ -73,31 +74,31 @@ export const FavoriteCard = memo(function FavoriteCard({
 
 const CARD_RADIUS = ms(12);
 
-const styles = StyleSheet.create({
-  card: {
-    flex: 1,
-  },
-  imageWrap: {
-    borderRadius: CARD_RADIUS,
-    overflow: 'hidden',
-    aspectRatio: 1,
-    backgroundColor: 'hsla(0, 0%, 0%, 0.06)',
-  },
-  image: {
-    width: '100%',
-    height: '100%',
-  },
-  meta: {
-    paddingTop: vs(8),
-  },
-  priceRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: vs(4),
-  },
-  title: {
-    marginBottom: vs(2),
-  },
-});
-
+function createStyles() {
+  return StyleSheet.create({
+    card: {
+      flex: 1,
+    },
+    imageWrap: {
+      borderRadius: CARD_RADIUS,
+      overflow: 'hidden',
+      marginBottom: vs(8),
+    },
+    image: {
+      width: '100%',
+      aspectRatio: 1,
+      borderRadius: CARD_RADIUS,
+    },
+    meta: {
+      gap: vs(4),
+    },
+    priceRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+    },
+    title: {
+      marginTop: vs(2),
+    },
+  });
+}

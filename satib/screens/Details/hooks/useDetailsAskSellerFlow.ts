@@ -17,6 +17,8 @@ import type { AskSellerSubmitOptions } from '../Details.types';
 type Params = {
   itemId: string;
   sellerName: string;
+  /** Заголовок объявления для шапки чата (приоритетнее имени продавца). */
+  listingTitle: string;
   navigation: NativeStackNavigationProp<AppStackParamList, 'Details'>;
 };
 
@@ -45,16 +47,17 @@ function pickAskSellerErrorMessage(err: unknown, i18n: I18n): string {
   return fallback;
 }
 
-export function useDetailsAskSellerFlow({ itemId, sellerName, navigation }: Params) {
+export function useDetailsAskSellerFlow({ itemId, sellerName, listingTitle, navigation }: Params) {
   const { i18n } = useLingui();
   const queryClient = useQueryClient();
   const askSubmitInFlightRef = useRef(false);
 
   const navigateToChat = useCallback(
     (chatId: string) => {
-      navigateToNestedChatDialog(navigation, { chatId, title: sellerName });
+      const header = listingTitle.trim() || sellerName;
+      navigateToNestedChatDialog(navigation, { chatId, title: header, listingId: itemId });
     },
-    [navigation, sellerName]
+    [itemId, listingTitle, navigation, sellerName]
   );
 
   const onSubmitQuestion = useCallback(

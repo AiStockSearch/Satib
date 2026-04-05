@@ -64,10 +64,16 @@ export function useDetailsListingHandlers({
     void Linking.openURL(`tel:${phone}`);
   }, [i18n, sellerPhone]);
 
+  const chatDialogTitle = (vm.title ?? '').trim() || vm.seller.name;
+
   const onPressChat = useCallback(() => {
     const existing = (existingChatId ?? '').trim();
     if (existing) {
-      navigateToNestedChatDialog(navigation, { chatId: existing, title: vm.seller.name });
+      navigateToNestedChatDialog(navigation, {
+        chatId: existing,
+        title: chatDialogTitle,
+        listingId: itemId,
+      });
       return;
     }
     void chatsApi
@@ -81,7 +87,11 @@ export function useDetailsListingHandlers({
           );
           return;
         }
-        navigateToNestedChatDialog(navigation, { chatId, title: vm.seller.name });
+        navigateToNestedChatDialog(navigation, {
+          chatId,
+          title: chatDialogTitle,
+          listingId: itemId,
+        });
       })
       .catch((err: unknown) => {
         let message = i18n._(t`Не удалось открыть чат. Попробуйте ещё раз.`);
@@ -91,7 +101,7 @@ export function useDetailsListingHandlers({
         }
         Alert.alert(i18n._(t`Ошибка`), message);
       });
-  }, [existingChatId, i18n, itemId, navigation, vm.seller.name]);
+  }, [chatDialogTitle, existingChatId, i18n, itemId, navigation]);
 
   const onPressOpenMap = useCallback(() => {
     const hasCoords =

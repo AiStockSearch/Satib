@@ -11,6 +11,8 @@ import { HowToOrderHeader } from '@/wrapper/AppHeader';
 import { HowToOrderStepSection } from './HowToOrderStepSection';
 import { HowToOrderSupportCard } from './HowToOrderSupportCard';
 import { InfoNote } from './InfoNote';
+import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
+import { AppHeader } from '@/wrapper/AppHeader/AppHeader';
 
 type HowToOrderContentProps = {
   title: string;
@@ -24,13 +26,29 @@ export type { HowToOrderContentProps };
 export function HowToOrderContent(props: HowToOrderContentProps) {
   const { colors } = useTheme<AppRestyleTheme>();
   const themed = useMemo(
-    () => StyleSheet.create({ page: { backgroundColor: colors.staticInfoScreenCanvas } }),
+    () => StyleSheet.create({ page: { backgroundColor: HOME_HEADER_CHROME_BG } }),
     [colors.staticInfoScreenCanvas]
   );
   return (
+    <>
+    <AppHeader
+      title=""
+      canGoBack={true}
+      onPressBack={props.onPressBack}
+      variant='light'
+      mode='title'
+      withoutInsets={true}
+      rightActions={[
+        {
+          key: 'support',
+          testID: 'how-to-order-support-button',
+          accessibilityLabel: 'Служба поддержки',
+          icon: { ios: 'questionmark.circle', android: 'help', web: 'help' } as const,
+          onPress: () => undefined,
+        },
+      ]}
+    />
     <ScrollView style={[styles.page, themed.page]} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-      <HowToOrderHeader title={props.title} onPressBack={props.onPressBack} />
-
       <InfoNote text='На нашем сайте нет корзины и автоматической системы оформления заказа. Чтобы приобрести товар, вам нужно связаться с продавцом напрямую и договориться обо всех деталях. Ниже мы подробно объясним, как это сделать.' />
 
       {STEP_CARDS.map((card) => (
@@ -41,10 +59,12 @@ export function HowToOrderContent(props: HowToOrderContentProps) {
 
       <InfoNote text='Свяжитесь с продавцом, уточните все детали и только после этого совершайте покупку. Это поможет избежать недоразумений и получить товар в лучшем виде.' />
 
-      <HowToOrderSupportCard title={props.supportTitle} description={props.supportDescription} buttonLabel={props.supportButtonLabel} />
+      {/* <HowToOrderSupportCard title={props.supportTitle} description={props.supportDescription} buttonLabel={props.supportButtonLabel} /> */}
 
       <LegalFooter />
     </ScrollView>
+    </>
+
   );
 }
 

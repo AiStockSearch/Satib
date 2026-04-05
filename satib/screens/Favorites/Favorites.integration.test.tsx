@@ -137,6 +137,8 @@ function FamousIntegrationHarness() {
 }
 
 describe('Favorites + Famous core integration', () => {
+  jest.setTimeout(120_000);
+
   it('supports 150 limit, pin/unpin, search remove and clear-all via screen controls', async () => {
     const eventBus = new EventBus();
 

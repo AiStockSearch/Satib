@@ -24,7 +24,7 @@ describe('requisitesSettingsStorage', () => {
   });
 
   it('debounces draft saves (flush writes last value once)', () => {
-    let mod: typeof import('./requisitesSettingsStorage');
+    let mod!: typeof import('./requisitesSettingsStorage');
     jest.isolateModules(() => {
       // eslint-disable-next-line @typescript-eslint/no-var-requires
       mod = require('./requisitesSettingsStorage');
@@ -43,7 +43,7 @@ describe('requisitesSettingsStorage', () => {
   });
 
   it('flushRequisitesSettingsDraft writes immediately', () => {
-    let mod: typeof import('./requisitesSettingsStorage');
+    let mod!: typeof import('./requisitesSettingsStorage');
     jest.isolateModules(() => {
       // eslint-disable-next-line @typescript-eslint/no-var-requires
       mod = require('./requisitesSettingsStorage');

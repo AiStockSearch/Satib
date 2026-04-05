@@ -16,7 +16,7 @@ export function OurCompanyScreen({ navigation }: Props) {
       return;
     }
 
-    navigation.navigate('Home');
+    navigation.navigate('Home' as never);
   }, [navigation]);
 
   const vm = useMemo<OurCompanyViewModel>(() => {

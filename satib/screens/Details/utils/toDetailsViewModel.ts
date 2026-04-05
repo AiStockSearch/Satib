@@ -4,14 +4,14 @@ import { formatListingPriceText } from '@/utils/formatPrice';
 import type { DetailsViewModel } from '../Details.types';
 
 export function toDetailsViewModel(dto: AdDetailsResponseDto): DetailsViewModel {
+  const { similarItems: _similarFromDto, images: _imagesFromDto, ...dtoRest } = dto;
   return {
-    ...dto,
+    ...dtoRest,
     locationTitle: typeof dto.locationTitle === 'string' ? dto.locationTitle : '',
     locationSubtitle: typeof dto.locationSubtitle === 'string' ? dto.locationSubtitle : '',
     statusTags: Array.isArray(dto.statusTags) ? dto.statusTags : [],
     characteristics: dto.characteristics ?? [],
     quickQuestions: dto.quickQuestions ?? [],
-    similarItems: dto.similarItems ?? [],
     seller: {
       id: dto.seller.id,
       name: dto.seller.name,

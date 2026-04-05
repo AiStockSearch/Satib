@@ -33,14 +33,14 @@ function createStyles(colors: AppRestyleTheme['colors']) {
       borderRadius: ms(10),
       paddingHorizontal: s(14),
       paddingVertical: vs(12),
-      backgroundColor: colors.inputBg,
+      backgroundColor: colors.modalTextFieldInputBg,
       borderWidth: ms(1),
-      borderColor: colors.inputBorder,
+      borderColor: colors.borderSubtle,
       color: colors.foregroundRegular,
       marginBottom: vs(12),
     },
     error: {
-      color: colors.critical,
+      color: colors.errorPrimary,
       marginBottom: vs(12),
     },
     button: {
@@ -65,7 +65,7 @@ function createStyles(colors: AppRestyleTheme['colors']) {
       alignItems: 'center',
       marginTop: vs(10),
       borderWidth: ms(1),
-      borderColor: colors.rowDivider,
+      borderColor: colors.settingsRowSeparator,
     },
     secondaryButtonText: {
       color: colors.foregroundRegular,
@@ -99,7 +99,7 @@ export function SignInPasswordScreen({
         value={phoneValue}
         onChangeText={handlers.onChangePhone}
         placeholder={vm.phonePlaceholder}
-        placeholderTextColor={theme.colors.inputPlaceholder}
+        placeholderTextColor={theme.colors.modalTextFieldPlaceholder}
         keyboardType='phone-pad'
         autoCapitalize='none'
         style={styles.input}
@@ -111,7 +111,7 @@ export function SignInPasswordScreen({
         value={passwordValue}
         onChangeText={handlers.onChangePassword}
         placeholder={vm.passwordPlaceholder}
-        placeholderTextColor={theme.colors.inputPlaceholder}
+        placeholderTextColor={theme.colors.modalTextFieldPlaceholder}
         secureTextEntry
         autoCapitalize='none'
         style={styles.input}

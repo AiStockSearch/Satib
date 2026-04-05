@@ -1,6 +1,6 @@
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
-import { Linking, View } from 'react-native';
+import { Linking } from 'react-native';
 
 import type { PolicyViewModel } from '../Policy.types';
 import { PolicyContent } from './PolicyContent';
@@ -51,12 +51,7 @@ describe('PolicyContent', () => {
     const onPressBack = jest.fn();
 
     const { getByTestId, getByText } = render(
-      <PolicyContent
-        vm={vm}
-        onPressBack={onPressBack}
-        onPressContactCta={() => undefined}
-        onPressContactRow={() => undefined}
-      />
+      <PolicyContent vm={vm} onPressBack={onPressBack} />
     );
 
     expect(getByTestId('policy-title')).toBeTruthy();
@@ -69,12 +64,7 @@ describe('PolicyContent', () => {
     const onPressBack = jest.fn();
 
     const { getByText } = render(
-      <PolicyContent
-        vm={vm}
-        onPressBack={onPressBack}
-        onPressContactCta={() => undefined}
-        onPressContactRow={() => undefined}
-      />
+      <PolicyContent vm={vm} onPressBack={onPressBack} />
     );
 
     expect(getByText('имя, телефон, email')).toBeTruthy();
@@ -92,12 +82,7 @@ describe('PolicyContent', () => {
     };
 
     const { getByTestId } = render(
-      <PolicyContent
-        vm={vmWithLabel}
-        onPressBack={onPressBack}
-        onPressContactCta={() => undefined}
-        onPressContactRow={() => undefined}
-      />
+      <PolicyContent vm={vmWithLabel} onPressBack={onPressBack} />
     );
 
     fireEvent.press(getByTestId('policy-email-link'));
@@ -108,12 +93,7 @@ describe('PolicyContent', () => {
     const onPressBack = jest.fn();
 
     const { getByTestId } = render(
-      <PolicyContent
-        vm={vm}
-        onPressBack={onPressBack}
-        onPressContactCta={() => undefined}
-        onPressContactRow={() => undefined}
-      />
+      <PolicyContent vm={vm} onPressBack={onPressBack} />
     );
 
     fireEvent.press(getByTestId('policy-back-button'));
@@ -125,12 +105,7 @@ describe('PolicyContent', () => {
     const openURLSpy = jest.spyOn(Linking, 'openURL').mockResolvedValue(true as never);
 
     const { getByTestId } = render(
-      <PolicyContent
-        vm={vm}
-        onPressBack={onPressBack}
-        onPressContactCta={() => undefined}
-        onPressContactRow={() => undefined}
-      />
+      <PolicyContent vm={vm} onPressBack={onPressBack} />
     );
 
     fireEvent.press(getByTestId('policy-email-link'));

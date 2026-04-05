@@ -22,9 +22,9 @@ export function HowToOrderScreen() {
     <HowToOrderView
       title={i18n._(t`Как сделать заказ`)}
       onPressBack={onPressBack}
-      supportTitle={i18n._(t`Не нашли ответ?`)}
+      supportTitle={i18n._(t`Чат-поддержка`)}
       supportDescription={i18n._(
-        t`Если вы не нашли ответа на свой вопрос в чат-боте, обратитесь за помощью в Службу поддержки`
+        t`Мы готовы Вам помочь 24/7`
       )}
       supportButtonLabel={i18n._(t`Служба поддержки`)}
     />

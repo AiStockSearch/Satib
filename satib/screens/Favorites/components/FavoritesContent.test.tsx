@@ -1,6 +1,7 @@
 import React from 'react';
 import { render } from '@testing-library/react-native';
 
+import type { FavoritesViewModel } from '../Favorites.types';
 import { FavoritesContent } from './FavoritesContent';
 
 jest.mock('react-native-safe-area-context', () => {
@@ -31,7 +32,7 @@ jest.mock('./WrapperFlatList', () => {
 
 describe('FavoritesContent', () => {
   it('renders header, tabs and content list wrapper', () => {
-    const vm = {
+    const vm: FavoritesViewModel = {
       headerTitle: 'Избранное',
       tabs: [
         { key: 'favorites', label: 'Избранное', count: 0 },

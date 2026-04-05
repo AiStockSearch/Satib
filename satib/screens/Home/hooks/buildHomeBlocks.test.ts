@@ -1,8 +1,10 @@
 import { buildHomeOverlayMode } from './buildHomeOverlayMode';
 
 describe('buildHomeOverlayMode', () => {
-  it('prefers empty over initial loading and refreshing', () => {
-    expect(buildHomeOverlayMode({ isAllEmpty: true, isInitialLoading: true, isRefreshing: true })).toBe('empty');
+  it('prefers initialLoading over empty while the first batch is in flight (global loader)', () => {
+    expect(buildHomeOverlayMode({ isAllEmpty: true, isInitialLoading: true, isRefreshing: true })).toBe(
+      'initialLoading',
+    );
   });
 
   it('returns initialLoading when set and not empty', () => {
