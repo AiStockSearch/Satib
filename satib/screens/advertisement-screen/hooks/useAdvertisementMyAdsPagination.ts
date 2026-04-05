@@ -3,12 +3,17 @@ import React, { useCallback, useEffect, useMemo, useReducer, useRef, useState } 
 import type { ScrollPaginatedFlatListHandle } from '@/wrapper/ScrollPaginatedFlatList';
 
 import { adsApi } from '@/api/ads';
-import type { GetMyAdsParams } from '@/api/ads/adsApi';
-import type { AdListItemDto } from '@/api/ads/ads.types';
 import { parseApiError } from '@/api/http/httpError';
 
 import type { AdvertisementItemModel, AdvertisementSortKey } from '@/types/advertisementScreen.types';
 import { sortAdvertisements } from '../Advertisement.sorting.utils';
+import {
+  mapBackendToUiItem,
+  mapMyAdsStatusFilterToBackend,
+  mapSortToBackend,
+  MY_ADS_PAGE_SIZE,
+} from './myAds/advertisementMyAdsMapping';
+import { useMyAdsDebouncedSearch } from './myAds/useMyAdsDebouncedSearch';
 import {
   buildMyAdsQueryKey,
   createInitialMyAdsCacheState,
@@ -16,7 +21,7 @@ import {
   type MyAdsQueryKeyParts,
 } from './myAdsPaginationReducer';
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = MY_ADS_PAGE_SIZE;
 const MIN_OVERLAY_MS = 300;
 
 type UseAdvertisementMyAdsPaginationParams = {
@@ -51,116 +56,6 @@ export type UseAdvertisementMyAdsPaginationResult = {
   onRetryOverlay: () => void;
 };
 
-function mapSortToBackend(sortKey: AdvertisementSortKey): NonNullable<GetMyAdsParams['sort']> {
-  switch (sortKey) {
-    case 'new':
-      return 'date_desc';
-    case 'old':
-      return 'date_asc';
-    case 'positive':
-      return 'RANK_DESC';
-    case 'negative':
-      return 'RANK_ASC';
-    case 'with-photo':
-      // Backend не поддерживает сортировку по наличию фото.
-      // Мы делаем сортировку по date_desc, а приоритет фото — клиентом в `sortAdvertisements`.
-      return 'date_desc';
-    default:
-      return 'date_desc';
-  }
-}
-
-function formatPriceText(price: number, _currency?: string): string {
-  // UI сейчас фиксированно показывает "сум" — поэтому currency пока игнорируем.
-  // Если backend начнёт отдавать другую валюту — поправим единым маппингом.
-  return `${new Intl.NumberFormat('ru-RU').format(price)} сум`;
-}
-
-function readOptionalStringField(obj: unknown, field: string): string | null {
-  if (!obj || typeof obj !== 'object') return null;
-  const v = (obj as Record<string, unknown>)[field];
-  if (typeof v !== 'string') return null;
-  const s = v.trim();
-  return s ? s : null;
-}
-
-function formatDayWord(days: number): string {
-  const mod10 = days % 10;
-  const mod100 = days % 100;
-  if (mod10 === 1 && mod100 !== 11) return 'день';
-  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'дня';
-  return 'дней';
-}
-
-function resolveActiveStatusText(dto: AdListItemDto): string {
-  const paidStatusArr = Array.isArray(dto.paidStatus) ? dto.paidStatus : [];
-  const now = Date.now();
-  const maxActiveUntilTs = paidStatusArr.reduce<number | null>((acc, item) => {
-    const ts = Date.parse(String(item?.activeUntil ?? ''));
-    if (Number.isNaN(ts)) return acc;
-    return acc == null || ts > acc ? ts : acc;
-  }, null);
-
-  if (maxActiveUntilTs == null) return 'Активно';
-
-  const daysLeft = Math.max(0, Math.ceil((maxActiveUntilTs - now) / (24 * 60 * 60 * 1000)));
-  if (daysLeft <= 0) return 'Активно до конца дня';
-  return `Активно еще ${daysLeft} ${formatDayWord(daysLeft)}`;
-}
-
-function mapBackendToUiItem(dto: AdListItemDto, _sortKey: AdvertisementSortKey): AdvertisementItemModel {
-  const backendStatus = String(dto.status ?? '');
-  const uiStatus =
-    backendStatus === 'PENDING_MODERATION'
-      ? 'moderation'
-      : backendStatus === 'ARCHIVED'
-        ? 'archive'
-        : backendStatus === 'ACTIVE'
-          ? 'active'
-          : 'unpublished';
-
-  const photos = Array.isArray(dto.photos) ? dto.photos : [];
-  const sortedPhotos = [...photos].sort((a, b) => Number(a?.position ?? 0) - Number(b?.position ?? 0));
-  const photoUrls = sortedPhotos.map((p) => String(p?.url ?? '')).filter(Boolean);
-  const previewUrl = typeof dto.previewUrl === 'string' ? dto.previewUrl : undefined;
-  const thumbnailUrl = previewUrl || photoUrls[0];
-
-  const createdAt = typeof dto.createdAt === 'string' ? dto.createdAt : undefined;
-  const views = typeof dto.views === 'number' ? dto.views : 0;
-  const paidStatusArr = Array.isArray(dto.paidStatus) ? dto.paidStatus : [];
-  const paidStatusCodes = paidStatusArr
-    .map((x) => (typeof x?.code === 'string' ? x.code.trim() : ''))
-    .filter(Boolean);
-
-  return {
-    id: String(dto.id ?? ''),
-    title: String(dto.title ?? ''),
-    priceText: typeof dto.price === 'number' ? formatPriceText(dto.price, dto.currency) : '—',
-    locationText:
-      String(readOptionalStringField(dto, 'addressRaw') ?? readOptionalStringField(dto, 'address') ?? '')
-        .trim()
-        .replace(/\s+/g, ' ') ||
-      [readOptionalStringField(dto, 'city_name'), readOptionalStringField(dto, 'region_name')].filter(Boolean).join(', '),
-    createdAt,
-    score: views,
-    hasPhoto: Boolean(thumbnailUrl),
-    paidStatusCodes,
-    photoUrls,
-    thumbnailUrl,
-    status: uiStatus,
-    statusText:
-      uiStatus === 'moderation'
-        ? 'Проверяется модератором'
-        : uiStatus === 'archive'
-          ? 'В архиве'
-          : uiStatus === 'unpublished'
-            ? 'Неопубликованные'
-            : resolveActiveStatusText(dto),
-    statusHint: uiStatus === 'moderation' ? 'Обычно это занимает до 24 часов' : undefined,
-    counts: { views, likes: 0, calls: 0, messages: 0 },
-  };
-}
-
 export function useAdvertisementMyAdsPagination({
   selectedSortKey,
   fullCatalogFallback,
@@ -170,35 +65,7 @@ export function useAdvertisementMyAdsPagination({
   const listRef = useRef<ScrollPaginatedFlatListHandle<AdvertisementItemModel>>(null);
   const withPhotoFilterEnabled = selectedSortKey === 'with-photo';
 
-  const [debouncedSearchQuery, setDebouncedSearchQuery] = useState(searchQuery);
-  useEffect(() => {
-    if (process.env.NODE_ENV === 'test') {
-      setDebouncedSearchQuery(searchQuery);
-      return;
-    }
-    // Пустая строка — сразу (сброс фильтра / «Сбросить всё» без лишней задержки).
-    if (searchQuery.trim() === '') {
-      setDebouncedSearchQuery('');
-      return;
-    }
-    const t = setTimeout(() => setDebouncedSearchQuery(searchQuery), 250);
-    return () => clearTimeout(t);
-  }, [searchQuery]);
-
-  function mapStatusIdToBackend(statusId: UseAdvertisementMyAdsPaginationParams['selectedStatusId']) {
-    switch (statusId) {
-      case 'active':
-        return 'ACTIVE' as const;
-      case 'moderation':
-        return 'PENDING_MODERATION' as const;
-      case 'archive':
-        return 'ARCHIVED' as const;
-      case 'all':
-      case 'unpublished':
-      default:
-        return undefined;
-    }
-  }
+  const debouncedSearchQuery = useMyAdsDebouncedSearch(searchQuery);
 
   const [cacheState, dispatchCache] = useReducer(
     myAdsCacheReducer,
@@ -211,7 +78,7 @@ export function useAdvertisementMyAdsPagination({
     () => ({
       search: debouncedSearchQuery,
       statusId: selectedStatusId,
-      sortId: mapSortToBackend(selectedSortKey),
+      sortId: selectedSortKey,
       withPhotoFilterEnabled,
     }),
     [debouncedSearchQuery, selectedSortKey, selectedStatusId, withPhotoFilterEnabled]
@@ -226,16 +93,18 @@ export function useAdvertisementMyAdsPagination({
     if (selectedStatusId !== 'all') {
       out =
         selectedStatusId === 'active'
-          ? out.filter((x) => x.status === 'active')
+          ? out.filter((x) => x.status === 'active' || x.status === 'advertised')
           : selectedStatusId === 'moderation'
             ? out.filter((x) => x.status === 'moderation')
             : selectedStatusId === 'archive'
-              ? out.filter((x) => x.status === 'archive')
-              : out.filter((x) => x.status === 'unpublished');
+              ? out.filter((x) => x.status === 'withdrawn')
+              : out.filter((x) => x.status === 'inactive');
     }
 
     if (q.length > 0) {
-      out = out.filter((x) => x.title.toLowerCase().includes(q));
+      out = out.filter(
+        (x) => x.title.toLowerCase().includes(q) || x.locationText.toLowerCase().includes(q),
+      );
     }
 
     return out;
@@ -283,13 +152,13 @@ export function useAdvertisementMyAdsPagination({
   const fetchPage = useCallback(
     async (params: { key: string; page: number; requestId: number; replaceAllPages: boolean }) => {
       const sort = mapSortToBackend(selectedSortKey);
-      const status = mapStatusIdToBackend(selectedStatusId);
+      const status = mapMyAdsStatusFilterToBackend(selectedStatusId);
       const search = debouncedSearchQuery.trim().length > 0 ? debouncedSearchQuery : undefined;
 
       const resp = await adsApi.getMyAds({
         page: params.page,
         limit: PAGE_SIZE,
-        sort,
+        ...(sort != null ? { sort } : {}),
         status,
         search,
       });
@@ -308,7 +177,7 @@ export function useAdvertisementMyAdsPagination({
         const resp2 = await adsApi.getMyAds({
           page: params.page + 1,
           limit: PAGE_SIZE,
-          sort,
+          ...(sort != null ? { sort } : {}),
           status,
           search,
         });

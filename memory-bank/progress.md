@@ -1,3 +1,11 @@
+## /build — **`my-ads-screen-followup-2026-04-05`** **MA-FU-M7.0** (2026-04-06)
+
+- **RFC:** `memory-bank/rfc/rfc-my-ads-screen-followup-2026-04-05.md` § **Test plan** — инвалидация списка после `my-ads:invalidate` (дополняет `PushRouter.test.ts`).
+- **Код:** `satib/screens/advertisement-screen/hooks/useMyAdsRemoteInvalidateSubscription.test.tsx` — emit шины → вызов `reload`; после смены пропа `reload` срабатывает актуальный колбэк (паттерн `reloadRef`).
+- **Jest:** `pnpm test -- screens/advertisement-screen/hooks/useMyAdsRemoteInvalidateSubscription.test.tsx` — exit **0** (2 test).
+- **Примечание:** полный `pnpm exec tsc --noEmit` в `satib/` на момент сессии сообщает ошибки в других модулях (fixtures SettingsActionRow, ChatDialogComposer props и др.) — вне диффа MA-FU-M7.0.
+- **Следующий шаг эпика:** ответы по **MA-FU-M1** (Q1–Q9); затем **MA-FU-M2–M5** и остаток **MA-FU-M7**.
+
 ## /archive — **`satib-integrated-ship-2026-04-06`** (2026-04-06)
 
 - **Archive:** `memory-bank/archive/2026-04-06T1830-satib-integrated-ship-2026-04-06/README.md` — снимки reflection / ADR / R&D / cursor proposal / фрагменты `tasks` & `progress`

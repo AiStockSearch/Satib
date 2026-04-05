@@ -7,38 +7,31 @@ import { appRestyleThemeLight } from '@/theme/restyleTheme';
 import type { AdvertisementItemModel, AdvertisementViewProps } from '@/types/advertisementScreen.types';
 
 import { AdvertisementScreenView } from './Advertisement.screen';
+import { ADVERTISEMENT_CARD_SPEC_SAMPLES } from './advertisementCardStatusSpec';
 
 const noop = () => undefined;
 const noopId = (_id: string) => undefined;
+const noopStr = (_: string) => undefined;
 
+/** Две карточки для компактного экрана; полный набор из пяти статусов — в `AdvertisementScreenListItem.fixture`. */
 const sampleItems: AdvertisementItemModel[] = [
-  {
-    id: 'ad-1',
-    title: 'HP Pavilion 15, 2021 года выпуска...',
-    priceText: '278 878 сум',
-    locationText: 'Ташкент, Алмазарский р-н',
-    status: 'active',
-    statusText: 'Активно еще 13 дней',
-    counts: { views: 15, likes: 15, calls: 15, messages: 15 },
-  },
-  {
-    id: 'ad-2',
-    title: 'HP Pavilion 15, 2021 года выпуска...',
-    priceText: '278 878 сум',
-    locationText: 'Ташкент, Алмазарский р-н',
-    status: 'moderation',
-    statusText: 'Проверяется модератором',
-    statusHint: 'Обычно это занимает до 24 часов',
-    counts: { views: 0, likes: 0, calls: 0, messages: 0 },
-  },
+  ADVERTISEMENT_CARD_SPEC_SAMPLES[0]!,
+  { ...ADVERTISEMENT_CARD_SPEC_SAMPLES[2]!, id: 'ad-moderation-demo' },
 ];
 
 function buildProps(overrides: Partial<AdvertisementViewProps> = {}): AdvertisementViewProps {
   return {
     screenBg: appRestyleThemeLight.colors.advertisementScreenCanvas,
     headerTitle: 'Мои объявления',
-    cartCount: 5,
+    cartCount: 0,
     filterLabel: 'Сортировать по',
+    adListSearchPlaceholder: 'Название или город',
+    sortModalVisible: false,
+    onOpenSortModal: noop,
+    onCloseSortModal: noop,
+    titleSearchValue: '',
+    onTitleSearchChange: noopStr,
+    onCloseTitleSearchModal: noop,
     filterDescription: 'Новые',
     sortOptions: [
       { id: 'new', label: 'Новые' },
@@ -84,7 +77,7 @@ export default {
   SingleItem: () => (
     <WithProviders>
       <View style={{ flex: 1 }}>
-        <AdvertisementScreenView {...buildProps({ items: [sampleItems[0]!] })} />
+        <AdvertisementScreenView {...buildProps({ items: [sampleItems[0]!], cartCount: 0 })} />
       </View>
     </WithProviders>
   ),

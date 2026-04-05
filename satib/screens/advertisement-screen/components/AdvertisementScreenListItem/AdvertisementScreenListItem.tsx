@@ -6,54 +6,31 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import type { AppStackParamList } from '@/navigation/types';
-import { SvgXml } from 'react-native-svg';
 
 import { AdvertisementListingCountsRow } from '@/components/Molecules/AdvertisementListingCountsRow';
 import { ImageCornerBadge } from '@/components/Molecules/ImageCornerBadge';
 import { ListingActiveActionsRow } from '@/components/Molecules/ListingActiveActionsRow';
 import { ListingModerationActionsRow } from '@/components/Molecules/ListingModerationActionsRow';
+import { ListingRepublishActionsRow } from '@/components/Molecules/ListingRepublishActionsRow';
 import { RoundedThumbnail } from '@/components/Molecules/RoundedThumbnail';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
+import { ADVERTISEMENT_STATUS_BADGE_LABEL } from '../../advertisementCardStatusSpec';
+import { AdvertisementCardStatusSection } from './AdvertisementCardStatusSection';
 import type { AdvertisementScreenListItemProps } from './AdvertisementScreenListItem.types';
 
 const IMAGE = require('@/assets/images/downloadImage.png');
-
-const GLYPH = '{{GLYPH}}';
-
-const SVG_TEMPLATE_A = `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M15.5625 9.9375C15.5625 13.56 12.6225 16.5 9 16.5C5.3775 16.5 2.4375 13.56 2.4375 9.9375C2.4375 6.315 5.3775 3.375 9 3.375C12.6225 3.375 15.5625 6.315 15.5625 9.9375Z" stroke="${GLYPH}" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M9 6V9.75" stroke="${GLYPH}" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M6.75 1.5H11.25" stroke="${GLYPH}" stroke-width="1.125" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-`;
-
-const SVG_TEMPLATE_B = `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M6 1.5V3.75" stroke="${GLYPH}" stroke-width="1.125" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M12 1.5V3.75" stroke="${GLYPH}" stroke-width="1.125" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M2.625 6.81641H15.375" stroke="${GLYPH}" stroke-width="1.125" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M15.75 6.375V12.75C15.75 15 14.625 16.5 12 16.5H6C3.375 16.5 2.25 15 2.25 12.75V6.375C2.25 4.125 3.375 2.625 6 2.625H12C14.625 2.625 15.75 4.125 15.75 6.375Z" stroke="${GLYPH}" stroke-width="1.125" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M11.7703 10.2734H11.777" stroke="${GLYPH}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M11.7703 12.5234H11.777" stroke="${GLYPH}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M8.99588 10.2734H9.00262" stroke="${GLYPH}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M8.99588 12.5234H9.00262" stroke="${GLYPH}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M6.22147 10.2734H6.2282" stroke="${GLYPH}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M6.22147 12.5234H6.2282" stroke="${GLYPH}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-`;
 
 function createListItemStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
     card: {
       borderRadius: 12,
-      paddingBottom: vs(15),
+      paddingHorizontal: s(12),
+      paddingVertical: vs(6),
       backgroundColor: colors.advertisementCardSurface,
-      borderBottomWidth: 1,
-      borderColor: colors.figmaBgTertiary,
-      marginTop: vs(4),
-      marginBottom: vs(6),
+      marginBottom: vs(8),
     },
     row: { flexDirection: 'row', gap: s(10) },
     meta: { flex: 1, paddingRight: s(5), justifyContent: 'space-between' },
@@ -66,26 +43,17 @@ function createListItemStyles(colors: AppRestyleTheme['colors']) {
     },
     price: { marginVertical: vs(4), color: colors.advertisementListItemPrice, lineHeight: vs(16) },
     secondary: { marginTop: vs(2), color: colors.advertisementListItemSecondary, lineHeight: vs(10) },
-    statusHint: { marginTop: vs(2), color: colors.advertisementListItemStatusCopy, fontSize: s(12), lineHeight: vs(14) },
-    statusHintBox: {
-      marginTop: vs(12),
-      paddingVertical: vs(4),
-      paddingHorizontal: vs(8),
-      borderRadius: vs(4),
-      borderLeftWidth: 2,
-      borderLeftColor: colors.advertisementStatusHintLeftBorder,
-    },
-    statusHintBoxActive: {
-      borderLeftWidth: 2,
-      borderLeftColor: colors.advertisementStatusHintLeftBorder,
-      marginTop: vs(12),
-      paddingVertical: vs(4),
-      paddingHorizontal: vs(8),
-      borderRadius: vs(4),
-    },
-    statusHintRow: { flexDirection: 'row', alignItems: 'center', gap: s(4) },
     metaColumn: { flexDirection: 'column', gap: vs(3) },
   });
+}
+
+function badgeForStatus(colors: AppRestyleTheme['colors'], status: string): ReactNode {
+  const label = ADVERTISEMENT_STATUS_BADGE_LABEL[status as keyof typeof ADVERTISEMENT_STATUS_BADGE_LABEL];
+  if (!label) return null;
+  if (status === 'advertised') {
+    return <ImageCornerBadge label={label} color={colors.advertisementThumbBadgeActive} />;
+  }
+  return <ImageCornerBadge label={label} color={colors.advertisementModerationBadgeBg} />;
 }
 
 export const AdvertisementScreenListItem = memo(function AdvertisementScreenListItem({
@@ -94,25 +62,34 @@ export const AdvertisementScreenListItem = memo(function AdvertisementScreenList
   onPressEdit,
   onPressDelete,
   onPressMore,
+  onPressRepublish,
 }: AdvertisementScreenListItemProps) {
   const theme = useTheme<AppRestyleTheme>();
   const { colors } = theme;
   const styles = useMemo(() => createListItemStyles(colors), [colors]);
-  const statusSvgStroke = colors.advertisementListStatusIconStroke;
-  const svgs = useMemo(
-    () => [SVG_TEMPLATE_A, SVG_TEMPLATE_B].map((t) => t.split(GLYPH).join(statusSvgStroke)),
-    [statusSvgStroke],
-  );
 
   const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
 
-  const ComponentGenerative = {
+  const thumbnailSource =
+    item.thumbnailUrl && typeof item.thumbnailUrl === 'string'
+      ? ({ uri: item.thumbnailUrl } as const)
+      : IMAGE;
+
+  const actionsByStatus: Record<string, ReactNode> = {
     active: (
       <ListingActiveActionsRow
         advertiseLabel='Рекламировать'
         onPressAdvertise={() => onPressAdvertise(item.id)}
         onPressMore={() => onPressMore(item.id)}
         advertiseTestID={`advertisement-advertise-${item.id}`}
+      />
+    ),
+    advertised: (
+      <ListingActiveActionsRow
+        advertiseLabel='Продлить рекламу'
+        onPressAdvertise={() => onPressAdvertise(item.id)}
+        onPressMore={() => onPressMore(item.id)}
+        advertiseTestID={`advertisement-extend-promo-${item.id}`}
       />
     ),
     moderation: (
@@ -124,66 +101,39 @@ export const AdvertisementScreenListItem = memo(function AdvertisementScreenList
         deleteTestID={`advertisement-delete-${item.id}`}
       />
     ),
-    archive: <View />,
-    unpublished: <View />,
-    default: <View />,
-  } as const;
-
-  const thumbnailSource =
-    item.thumbnailUrl && typeof item.thumbnailUrl === 'string'
-      ? ({ uri: item.thumbnailUrl } as const)
-      : IMAGE;
-
-  const statusCornerByStatus: Record<string, ReactNode | null> = {
-    moderation: <ImageCornerBadge label='На модерации' color={colors.figmaBasePrimary} />,
-    active: <ImageCornerBadge label='Активный' color={colors.figmaSystemSuccess} />,
-    unpublished: <ImageCornerBadge label='Неопубликованный' color={colors.promotionStatusMuted} />,
-    archive: <ImageCornerBadge label='Архивный' color={colors.figmaSystemDangerPressedBg} />,
-
-  };
-
-  const itemStatusHint: Record<string, ReactNode | null> = {
-    moderation: (
-      <View style={styles.statusHintBox}>
-        <View style={styles.statusHintRow}>
-          <SvgXml xml={svgs[0]} width={18} height={18} />
-          <Typography numberOfLines={2} weight='medium' family='inter' style={styles.statusHint}>
-            {item.statusText}
-          </Typography>
-        </View>
-        {item.statusHint ? (
-          <Typography numberOfLines={2} weight='light' family='inter' style={styles.statusHint}>
-            {item.statusHint}
-          </Typography>
-        ) : null}
-      </View>
+    inactive: (
+      <ListingRepublishActionsRow
+        republishLabel='Опубликовать повторно'
+        onPressRepublish={() => (onPressRepublish ?? onPressAdvertise)(item.id)}
+        onPressDelete={() => onPressDelete(item.id)}
+        republishTestID={`advertisement-republish-${item.id}`}
+        deleteTestID={`advertisement-delete-${item.id}`}
+      />
     ),
-    active: (
-      <View style={styles.statusHintBoxActive}>
-        <View style={styles.statusHintRow}>
-          <SvgXml xml={svgs[1]} width={18} height={18} />
-          <Typography numberOfLines={2} weight='medium' family='inter' style={styles.statusHint}>
-            {item.statusText}
-          </Typography>
-        </View>
-      </View>
+    withdrawn: (
+      <ListingRepublishActionsRow
+        republishLabel='Опубликовать повторно'
+        onPressRepublish={() => (onPressRepublish ?? onPressAdvertise)(item.id)}
+        onPressDelete={() => onPressDelete(item.id)}
+        republishTestID={`advertisement-republish-${item.id}`}
+        deleteTestID={`advertisement-delete-${item.id}`}
+      />
     ),
   };
+
+  const actionsNode = actionsByStatus[item.status] ?? null;
+
+  const countsLayout = item.status === 'inactive' ? 'inactiveNoCalls' : 'default';
 
   const handleOnPressProduct = () => {
     navigation.navigate('Details', { itemId: item.id });
   };
 
-  const actionsNode =
-    // `AdvertisementStatus` шире чем ключи в `ComponentGenerative`, поэтому приводим к ключу безопасно.
-    (ComponentGenerative as Record<string, ReactNode | undefined>)[item?.status ?? 'default'] ??
-    ComponentGenerative.default;
-
   return (
     <View style={styles.card} testID={`advertisement-card-${item.id}`}>
       <View style={styles.row}>
         <RoundedThumbnail source={thumbnailSource} width={s(98)} height={s(98)} borderRadius={10}>
-          {item.status ? statusCornerByStatus[item.status] ?? null : null}
+          {badgeForStatus(colors, item.status)}
         </RoundedThumbnail>
 
         <View style={styles.meta}>
@@ -203,11 +153,11 @@ export const AdvertisementScreenListItem = memo(function AdvertisementScreenList
             <Typography variant='caption' weight='regular' style={styles.secondary}>
               {item.locationText}
             </Typography>
-            <AdvertisementListingCountsRow counts={item.counts} />
+            <AdvertisementListingCountsRow counts={item.counts} layout={countsLayout} />
           </View>
         </View>
       </View>
-      {item.status ? itemStatusHint[item.status] ?? null : null}
+      <AdvertisementCardStatusSection item={item} />
       {actionsNode}
     </View>
   );

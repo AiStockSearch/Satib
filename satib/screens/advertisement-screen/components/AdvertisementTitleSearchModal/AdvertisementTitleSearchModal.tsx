@@ -66,14 +66,14 @@ export const AdvertisementTitleSearchModal = memo(function AdvertisementTitleSea
   return (
     <ModalWrapper visible={visible} bottomSheet onClose={handleClose} backgroundColor={theme.colors.modalSheetCanvasBg}>
         <ModalAppHeader
-          title={i18n._(t`Поиск по названию`)}
+          title={i18n._(t`Поиск по объявлению`)}
           closeLabel={i18n._(t`Закрыть`)}
           onClose={handleClose}
         />
         <AppTextField
-          label={i18n._(t`Введите часть названия`)}
+          label={i18n._(t`Название или город`)}
           value={draft}
-          placeholder={i18n._(t`Введите часть названия`)}
+          placeholder={i18n._(t`Название или город`)}
           onChangeText={setDraft}
           testID='advertisement-title-search-modal-input'
         />

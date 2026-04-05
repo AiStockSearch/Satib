@@ -58,4 +58,12 @@ describe('sortAdvertisements', () => {
   it('returns empty for empty input', () => {
     expect(sortAdvertisements([], 'new')).toEqual([]);
   });
+
+  it('default keeps input order', () => {
+    const input = [
+      item({ id: '1', createdAt: '2026-03-20T10:00:00.000Z' }),
+      item({ id: '2', createdAt: '2026-03-22T10:00:00.000Z' }),
+    ];
+    expect(sortAdvertisements(input, 'default').map((x) => x.id)).toEqual(['1', '2']);
+  });
 });

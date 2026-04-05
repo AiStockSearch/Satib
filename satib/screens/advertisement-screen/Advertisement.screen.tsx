@@ -8,12 +8,14 @@ import type { AdvertisementViewProps } from '@/types/advertisementScreen.types';
 import { AppHeader } from '@/wrapper/AppHeader';
 
 import { AdvertisementScreenFilterBar } from '@/screens/advertisement-screen/components/AdvertisementScreenFilterBar';
+import { AdvertisementSortModal } from '@/screens/advertisement-screen/components/AdvertisementSortModal';
 import { AdvertisementTitleSearchModal } from '@/screens/advertisement-screen/components/AdvertisementTitleSearchModal';
 import { AdvertisementMyAdsPaginatedList } from './components/AdvertisementMyAdsPaginatedList';
 import { pickAdvertisementScreenModalsProps, AdvertisementScreenModals } from './components/AdvertisementScreenModals';
 import { advertisementScreenStyles } from './Advertisement.screen.styles';
 
 const noop = () => undefined;
+const noopStr = (_: string) => undefined;
 
 export const AdvertisementScreenView = memo(function AdvertisementScreenView(props: AdvertisementViewProps) {
   const { colors } = useTheme<AppRestyleTheme>();
@@ -41,13 +43,22 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView(pro
       />
 
       <AdvertisementScreenFilterBar
-        filterLabel={props.filterLabel}
-        filterDescription={props.filterDescription}
-        sortOptions={props.sortOptions}
-        selectedSortId={props.selectedSortId}
-        onSelectSorting={props.onSelectSorting}
-        titleSearchValue={props.titleSearchValue ?? ''}
-        onPressOpenTitleSearch={props.onOpenTitleSearchModal ?? noop}
+        sortSectionTitle={props.filterLabel}
+        sortCurrentLabel={props.filterDescription}
+        onPressOpenSortModal={props.onOpenSortModal ?? noop}
+        searchValue={props.titleSearchValue ?? ''}
+        onSearchChange={props.onTitleSearchChange ?? noopStr}
+        searchPlaceholder={props.adListSearchPlaceholder ?? ''}
+        hasActiveSearch={Boolean((props.titleSearchValue ?? '').trim())}
+        onPressExpandSearchModal={props.onOpenTitleSearchModal ?? noop}
+      />
+
+      <AdvertisementSortModal
+        visible={props.sortModalVisible ?? false}
+        options={props.sortOptions}
+        selectedId={props.selectedSortId}
+        onSelect={props.onSelectSorting}
+        onClose={props.onCloseSortModal ?? noop}
       />
 
       <AdvertisementTitleSearchModal
@@ -68,6 +79,7 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView(pro
         listErrorText={props.listErrorText}
         onRetryList={props.onRetryList}
         onPressAdvertise={props.onPressAdvertise}
+        onPressRepublish={props.onPressRepublish}
         onPressEdit={props.onPressEdit}
         onPressDelete={props.onPressDelete}
         onPressMore={props.onPressMore}

@@ -2,6 +2,8 @@
 import React from 'react';
 import { act, render } from '@testing-library/react-native';
 
+import { EventBus } from '@/core/events';
+import { AppCoreProvider } from '@/core/react/AppCoreProvider';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { AppRestyleProvider } from '@/theme';
 import { appRestyleThemeLight } from '@/theme/restyleTheme';
@@ -38,10 +40,13 @@ jest.mock('@/utils/searchModalAnalytics', () => ({
 }));
 
 function renderConnected() {
+  const eventBus = new EventBus();
   return render(
     <AppRestyleProvider forcedScheme='light'>
       <LinguiProvider>
-        <AdvertisementScreen />
+        <AppCoreProvider eventBus={eventBus}>
+          <AdvertisementScreen />
+        </AppCoreProvider>
       </LinguiProvider>
     </AppRestyleProvider>
   );
@@ -66,8 +71,22 @@ describe('Advertisement.connected', () => {
     expect(capturedProps.listHasMore).toBe(true);
     expect(capturedProps.listRef).toBeDefined();
     expect(typeof capturedProps.onListLoadMore).toBe('function');
-    expect(capturedProps.cartCount).toBe(5);
+    expect(capturedProps.cartCount).toBe(0);
     expect(capturedProps.screenBg).toBe(appRestyleThemeLight.colors.advertisementScreenCanvas);
+  });
+
+  it('header badge reflects active status filter: 0 for «Все», 1 for a concrete status', () => {
+    mockCanGoBack.mockReturnValue(true);
+    renderConnected();
+    expect(capturedProps.cartCount).toBe(0);
+    act(() => {
+      capturedProps.onSelectStatusListItem?.('active');
+    });
+    expect(capturedProps.cartCount).toBe(1);
+    act(() => {
+      capturedProps.onSelectStatusListItem?.('all');
+    });
+    expect(capturedProps.cartCount).toBe(0);
   });
 
   it('updates sort key and filter label after selecting sorting option', () => {
@@ -87,7 +106,7 @@ describe('Advertisement.connected', () => {
     expect(capturedProps.items[0].id).toBe('ad-1');
   });
 
-  it('reset clears search, status and restores default sort label', () => {
+  it('reset clears search, status and sets relevant sort (no API sort param)', () => {
     mockCanGoBack.mockReturnValue(true);
 
     renderConnected();
@@ -103,7 +122,7 @@ describe('Advertisement.connected', () => {
       capturedProps.onSelectSorting('reset');
     });
 
-    expect(capturedProps.filterDescription).toBe('Новые');
+    expect(capturedProps.filterDescription).toBe('Релевантные');
     expect(capturedProps.titleSearchValue).toBe('');
   });
 

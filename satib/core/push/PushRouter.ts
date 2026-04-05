@@ -35,6 +35,11 @@ export class PushRouter {
       return;
     }
 
+    if (meta.type === 'my_ads_update') {
+      this.deps.eventBus.emit('my-ads:invalidate', undefined);
+      return;
+    }
+
     // Unknown/other → for MVP invalidate settings as a safe fallback.
     this.deps.eventBus.emit('settings:invalidate', undefined);
   }

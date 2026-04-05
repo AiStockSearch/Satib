@@ -48,6 +48,18 @@ describe('PushRouter (MVP)', () => {
     expect(handler).toHaveBeenCalledWith(undefined);
   });
 
+  it('routes my_ads_update to my-ads:invalidate', () => {
+    const eventBus = new EventBus();
+    const router = new PushRouter({ eventBus });
+
+    const handler = jest.fn();
+    eventBus.on('my-ads:invalidate', handler);
+
+    router.route({ type: 'my_ads_update', chatId: '__global__' });
+
+    expect(handler).toHaveBeenCalledWith(undefined);
+  });
+
   it('routes unknown type to settings:invalidate', () => {
     const eventBus = new EventBus();
     const router = new PushRouter({ eventBus });

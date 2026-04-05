@@ -15,6 +15,8 @@ export type AppEventMap = {
   'settings:invalidate': { keys?: string[] } | undefined;
   'notifications:invalidate': undefined;
   'search:invalidate': undefined;
+  /** Инвалидация списка «Мои объявления» (push / WS / ручной emit). */
+  'my-ads:invalidate': undefined;
   'ws:channel_switch': { slot: number; url: string } | undefined;
   'ui:bottom-tabs:hide': undefined;
   'ui:bottom-tabs:show': undefined;

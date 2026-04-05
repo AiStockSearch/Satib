@@ -1,9 +1,9 @@
-import type { AdvertisementItemModel } from '@/types/advertisementScreen.types';
+import type { AdvertisementItemModel, AdvertisementSortKey } from '@/types/advertisementScreen.types';
 
 export type MyAdsQueryKeyParts = {
   search: string;
   statusId: 'all' | 'active' | 'unpublished' | 'moderation' | 'archive';
-  sortId: string;
+  sortId: AdvertisementSortKey;
   withPhotoFilterEnabled: boolean;
 };
 

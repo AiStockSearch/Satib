@@ -3,21 +3,29 @@ import React from 'react';
 
 import { AdvertisementScreenFilterBar } from './AdvertisementScreenFilterBar';
 
-const SORT_OPTIONS = [
-  { id: 'new', label: 'Сначала новые' },
-  { id: 'cheap', label: 'Дешевле' },
-];
-
 export default {
   Default: () => (
     <AdvertisementScreenFilterBar
-      filterLabel='Сортировка'
-      filterDescription='Сначала новые'
-      sortOptions={SORT_OPTIONS}
-      selectedSortId='new'
-      titleSearchValue=''
-      onSelectSorting={() => undefined}
-      onPressOpenTitleSearch={() => undefined}
+      sortSectionTitle='Сортировать по'
+      sortCurrentLabel='Новые'
+      onPressOpenSortModal={() => undefined}
+      searchValue=''
+      onSearchChange={() => undefined}
+      searchPlaceholder='Название или город'
+      hasActiveSearch={false}
+      onPressExpandSearchModal={() => undefined}
+    />
+  ),
+  SearchActive: () => (
+    <AdvertisementScreenFilterBar
+      sortSectionTitle='Сортировать по'
+      sortCurrentLabel='Релевантные'
+      onPressOpenSortModal={() => undefined}
+      searchValue='Алматы'
+      onSearchChange={() => undefined}
+      searchPlaceholder='Название или город'
+      hasActiveSearch
+      onPressExpandSearchModal={() => undefined}
     />
   ),
 };

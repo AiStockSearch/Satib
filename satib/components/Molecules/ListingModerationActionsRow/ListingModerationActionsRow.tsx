@@ -20,7 +20,7 @@ const EDIT_PEN_TEMPLATE = `<svg width="18" height="18" viewBox="0 0 18 18" fill=
 
 function createListingModerationStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
-    root: { marginTop: vs(10), flexDirection: 'row', gap: s(2) },
+    root: { marginTop: vs(10), flexDirection: 'row', alignItems: 'center', gap: s(8), alignSelf: 'stretch' },
     trashBtn: {
         width: s(35),
         height: vs(35),

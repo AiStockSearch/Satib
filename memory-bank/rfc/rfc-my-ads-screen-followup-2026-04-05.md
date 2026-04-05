@@ -2,7 +2,7 @@
 
 **Task ID:** `my-ads-screen-followup-2026-04-05`  
 **Date created:** 2026-04-05  
-**Last synced:** 2026-04-06 (`/sync_rfc` — блок Open questions: трассировка Q↔M↔contracts)  
+**Last synced:** 2026-04-06 (`/build` MA-FU-M7.0; `/microtasks` — фазы A–D, M1.Q*; `/sync_rfc` — семантика бейджа)  
 **Phase:** IDEA → PLAN (сбор контекста и вопросов к бэкенду/продукту)  
 **Status:** draft (ожидает ответов по открытым вопросам)  
 **Complexity:** Level 2
@@ -30,7 +30,7 @@
 
 ## Summary
 
-На экране «Мои объявления» уже есть: пагинация `GET /serverApi/ads/my`, фильтр статусов, сортировки (в т.ч. «релевантные» без `sort` в query), дебаунс поиска, клиентский fallback-каталог, мутации из предыдущего RFC (promote / bump-free / archive), бейдж в хедере по счётчику «Все» из модалки статусов, подписка на **`my-ads:invalidate`** при push **`my_ads_update`**.
+На экране «Мои объявления» уже есть: пагинация `GET /serverApi/ads/my`, фильтр статусов, сортировки (в т.ч. «релевантные» без `sort` в query), дебаунс поиска, клиентский fallback-каталог, мутации из предыдущего RFC (promote / bump-free / archive), бейдж в хедере по **числу активных статус-фильтров** (0/1, не count объявлений), подписка на **`my-ads:invalidate`** при push **`my_ads_update`**.
 
 Этот RFC собирает **остаточный контекст** и **явные вопросы**, без которых нельзя честно закрыть продуктовые обещания в UI (поиск, republish, редактирование, автопродление «выкл», серверная семантика фильтров).
 
@@ -38,6 +38,9 @@
 
 ## Business requirements
 
+- **Модалка «Статусы объявлений»** — это **фильтр по статусу**, а не «просто счётчики». Строка **«Все объявления»** = **фильтр не применён** (снят выбор конкретного статуса). Любой из остальных пунктов (**Активные**, **Неопубликованные**, **На модерации**, **Архив** и т.д. по продукту) = **выбран ровно один** статусный фильтр.
+- **Бейдж на иконке фильтра в хедере** (`AdvertisementViewProps.cartCount` → `AppHeader` badge): отображать **сколько активных статус-фильтров** — **`0`**, если выбрано «Все объявления»; **`1`**, если выбран любой конкретный статус. **Не** подставлять сюда число объявлений и не число из строки «Все объявления». Информативные счётчики по категориям остаются **только** в списке модалки (`statusListItems[].count` по текущей выборке `loadedItems`).
+- В приложении сейчас **4 именованных статуса** в модалке + «Все» (см. `useAdvertisementStatusListItems`); объединение **active + advertised** в «Активные». Если продукт требует **пятую отдельную строку** (например отдельно «Рекламируется») — отдельная задача: маппинг API + UI.
 - Семантика поиска и фильтров на `GET /ads/my` должна совпадать с копирайтом в приложении (или копирайт скорректирован под контракт).
 - Пользователь получает актуальный список после серверных изменений (push `my_ads_update` → клиентская инвалидация уже есть; уточнить частоту и payload).
 - Действия «Редактировать», «Опубликовать снова» и выключение автопродления не остаются вечными заглушками «В разработке» без согласованного API/UX.
@@ -67,7 +70,7 @@
 
 | Область | Где в коде | Заметки |
 |--------|------------|---------|
-| VM экрана | `satib/screens/advertisement-screen/hooks/useAdvertisementScreenViewModel.ts` | Собирает список, сортировку, поиск, модалки, `cartCount` = count «Все» |
+| VM экрана | `satib/screens/advertisement-screen/hooks/useAdvertisementScreenViewModel.ts` | Собирает список, сортировку, поиск, модалки; `cartCount` = **0 \| 1** по активному статус-фильтру (не число объявлений) |
 | Пагинация + кэш | `useAdvertisementMyAdsPagination.ts`, `myAdsPaginationReducer.ts`, `advertisementMyAdsMapping.ts` | Ключ кэша: search, status, sort, with-photo |
 | Действия по объявлению | `useAdvertisementActions.ts`, `useAdvertisementActions.guards.ts` | edit → «В разработке»; неизвестный paidStatus → «В разработке» |
 | Пуш → шина | `satib/core/push/PushRouter.ts` | `my_ads_update` → `eventBus.emit('my-ads:invalidate')` |
@@ -258,17 +261,19 @@ flowchart LR
 
 ## Execution plan (Microtasks)
 
-Синхронизировано с `memory-bank/tasks.md` § **Active Tasks** (`my-ads-screen-followup-2026-04-05`).
+Синхронизировано с `memory-bank/tasks.md` § **Active Tasks** (`my-ads-screen-followup-2026-04-05`; `/microtasks` 2026-04-06 — фазы A–D, атомарные **M1.Q1–Q9**, **M1.Q11**, **MA-FU-M0** done).
 
 | # | Microtask | Depends on | Owner | Status |
 |---|-----------|------------|-------|--------|
+| MA-FU-M0 | Бейдж фильтра статусов 0/1 (не count «Все»); тест connected | — | mobile | [x] |
 | MA-FU-M1 | Заполнить `contracts.md` / handoff по ответам **Q1–Q9** (и **Q11** при гайде аналитики) | — | backend + mobile | [ ] |
 | MA-FU-M2 | Копирайт + fallback поиска / «с фото» (Q1, Q4) | M1 (частично параллельно) | mobile | [ ] |
 | MA-FU-M3 | Edit flow (Q6) | M1 | mobile | [ ] |
 | MA-FU-M4 | Republish + единый контракт с меню (Q7) | M1 | mobile | [ ] |
 | MA-FU-M5 | Autorenew off + i18n ошибок (Q8) | M1 | mobile | [ ] |
 | MA-FU-M6 | Lingui в actions/guards/модалках (Q10) | продуктовые тексты | mobile + i18n | [ ] |
-| MA-FU-M7 | Тесты: инвалидация, query mapping, регрессия | M2–M5 | tests | [ ] |
+| MA-FU-M7.0 | Jest: `useMyAdsRemoteInvalidateSubscription` (`my-ads:invalidate` → `reload`) | — | tests | [x] |
+| MA-FU-M7 | Тесты: остаток (query mapping после Swagger/M2–M5, Maestro) | M2–M5 | tests | [ ] |
 
 ---
 
@@ -303,6 +308,8 @@ flowchart LR
 
 ## Changelog
 
+- **2026-04-06 (4):** `/microtasks` — `tasks.md`: **MA-FU-M0** (done), Phase A–D, атомарные **M1.Q1–Q9** + **M1.Q11**; Backlog: пятая строка статуса, дробление `Advertisement.screen.tsx`; § Execution plan — строка **MA-FU-M0** в таблице.
+- **2026-04-06 (3):** Продуктовая семантика: бейдж хедера = **активные статус-фильтры** (0/1), не count «Все»; § Business requirements + Scope; код: `useAdvertisementScreenViewModel`, JSDoc `AdvertisementViewProps.cartCount`, фикстура/тест.
 - **2026-04-06 (2):** `/sync_rfc` @ Open questions — матрица Q↔MA-FU-M*↔`contracts.md`, строки **Связь** в Q1–Q11, исправлена формулировка Q10, Decision log **D1–D11**.
 - **2026-04-06:** `/sync_rfc` — метаданные, Scope/Data contracts/Edge cases, Architecture/R&D, таблица microtasks, Coverage checklist, обновление Document links → hub + `contracts.md`.
 - **2026-04-05:** черновик RFC: контекст экрана, связь с RFC 2026-03-27, список открытых вопросов и план работ.

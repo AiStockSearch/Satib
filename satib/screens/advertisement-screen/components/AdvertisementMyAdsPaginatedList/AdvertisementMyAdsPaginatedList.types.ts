@@ -16,6 +16,7 @@ export type AdvertisementMyAdsPaginatedListProps = {
   listErrorText?: string | null;
   onRetryList?: () => void;
   onPressAdvertise: (id: string) => void;
+  onPressRepublish?: (id: string) => void;
   onPressEdit: (id: string) => void;
   onPressDelete: (id: string) => void;
   onPressMore: (id: string) => void;

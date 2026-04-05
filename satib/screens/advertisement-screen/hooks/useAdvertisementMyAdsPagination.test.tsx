@@ -117,6 +117,34 @@ describe('useAdvertisementMyAdsPagination (remote)', () => {
     );
   });
 
+  it('does not send sort when selectedSortKey is default (server default order)', async () => {
+    mockGetMyAds.mockResolvedValueOnce({
+      data: [buildDto('1')],
+      page: 1,
+      perPage: 10,
+      total: 1,
+    });
+
+    renderHook(() =>
+      useAdvertisementMyAdsPagination({
+        fullCatalogFallback: [],
+        selectedSortKey: 'default',
+        selectedStatusId: 'all',
+        searchQuery: '',
+      })
+    );
+
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    const payload = mockGetMyAds.mock.calls[0]?.[0] as Record<string, unknown> | undefined;
+    expect(payload).toBeDefined();
+    expect(payload?.sort).toBeUndefined();
+    expect(payload).toMatchObject({ page: 1, limit: 10 });
+  });
+
   it('loads next page into list state on load more (cancelLoadMore ends spinner)', async () => {
     mockGetMyAds.mockImplementation(async (params: { page?: number }) => {
       const page = params.page ?? 1;

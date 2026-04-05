@@ -1,99 +1,207 @@
-import React, { memo, useMemo } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Keyboard, Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { SymbolView } from 'expo-symbols';
 
-import { SortSelectWithSearch } from '@/components/Molecules/SortSelectWithSearch';
+import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
-import { s, vs } from '@/utils/scale';
+import { ms, s, vs } from '@/utils/scale';
 
 import type { AdvertisementScreenFilterBarProps } from './AdvertisementScreenFilterBar.types';
+import { AppTextField } from '@/components/Molecules/AppTextField';
 
-function createAdvertisementScreenFilterBarStyles(colors: AppRestyleTheme['colors']) {
+function createStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
-    filterBtn: {
-      flex: 1,
-      borderWidth: 1,
-      backgroundColor: colors.advertisementFilterSurface,
-      borderColor: colors.advertisementFilterHairlineBorder,
-      borderRadius: s(12),
-      position: 'relative',
-      minWidth: 0,
-    },
     row: {
       flexDirection: 'row',
       gap: s(8),
-      paddingHorizontal: s(16),
-      marginTop: vs(8),
-      marginBottom: vs(10),
-    },    
-    searchBtn: {
-      width: s(42),
-      height: s(42),
-      alignItems: 'center',
-      justifyContent: 'center',
-      backgroundColor: colors.advertisementFilterSurface,
-      borderColor: colors.advertisementFilterHairlineBorder,
-      borderWidth: 1,
-      borderRadius: s(12),
+      paddingHorizontal: s(10),
+      marginTop: vs(4),
+      marginBottom: vs(4),
+      alignItems: 'stretch',
     },
-    
-    searchButton: {
+    sortBtn: {
       flex: 1,
+      height: vs(38),
+      borderRadius: s(8),
       borderWidth: 1,
-      borderRadius: s(12),
-      alignItems: 'center',
-      justifyContent: 'center',
       backgroundColor: colors.advertisementFilterSurface,
       borderColor: colors.advertisementFilterHairlineBorder,
-      minHeight: vs(48),
-    },
-    searchHint: {
-      position: 'absolute',
-      bottom: vs(4),
-      left: 0,
-      right: 0,
+      flexDirection: 'row',
       alignItems: 'center',
+      paddingHorizontal: s(10),
+      gap: s(6),
     },
-    searchHintText: {
-      fontSize: 10,
-      color: colors.advertisementHeaderIconSecondary,
-      maxWidth: s(46),
+    sortTextCol: {
+      flex: 1,
+    },
+    sortTitle: {
+      color: colors.listingDetailsTextSecondary,
+      fontSize: ms(10),
+      lineHeight: vs(14),
+    },
+    sortValue: {
+      color: colors.listingDetailsTextPrimary,
+      fontSize: ms(13),
+      lineHeight: vs(16),
+      marginTop: vs(1),
+    },
+    searchCol: {
+      minWidth: 0,
+      justifyContent: 'center',
+    },
+    searchInputWrap: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      height: vs(38),
+      borderRadius: s(8),
+      borderWidth: 1,
+      borderColor: colors.advertisementFilterHairlineBorder,
+      backgroundColor: colors.advertisementFilterSurface,
+      paddingLeft: s(6),
+      paddingRight: s(6),
+      gap: s(6),
+    },
+    searchInputWrapActive: {
+      borderColor: colors.advertisementListItemTitleAccent,
+    },
+    searchInput: {
+      flex: 1,
+      minWidth: 0,
+      paddingVertical: vs(8),
+      fontSize: ms(14),
+      lineHeight: vs(18),
+      color: colors.listingDetailsTextPrimary,
+    },
+    modalTrigger: {
+      width: s(36),
+      height: s(36),
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: s(8),
     },
   });
 }
 
 export const AdvertisementScreenFilterBar = memo(function AdvertisementScreenFilterBar({
-  filterLabel,
-  filterDescription,
-  sortOptions,
-  selectedSortId,
-  onSelectSorting,
-  onPressOpenTitleSearch,
+  sortSectionTitle,
+  sortCurrentLabel,
+  onPressOpenSortModal,
+  searchValue,
+  onSearchChange,
+  searchPlaceholder,
+  hasActiveSearch,
+  onPressExpandSearchModal,
 }: AdvertisementScreenFilterBarProps) {
   const theme = useTheme<AppRestyleTheme>();
-  const styles = useMemo(() => createAdvertisementScreenFilterBarStyles(theme.colors), [theme.colors]);
+  const styles = useMemo(() => createStyles(theme.colors), [theme.colors]);
   const iconMuted = theme.colors.advertisementHeaderIconSecondary;
+  const [focused, setFocused] = useState(false);
+  /** Отложенный сброс фокуса: иначе при blur + обновлении списка/пропсов родитель не успевает применить последний onChangeText — ветка с инпутом размонтируется при ещё пустом searchValue и текст «сбрасывается». */
+  const blurClearTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const cancelBlurCollapse = useCallback(() => {
+    if (blurClearTimeoutRef.current != null) {
+      clearTimeout(blurClearTimeoutRef.current);
+      blurClearTimeoutRef.current = null;
+    }
+  }, []);
+
+  const onFocus = useCallback(() => {
+    cancelBlurCollapse();
+    setFocused(true);
+  }, [cancelBlurCollapse]);
+
+  const onBlur = useCallback(() => {
+    cancelBlurCollapse();
+    blurClearTimeoutRef.current = setTimeout(() => {
+      blurClearTimeoutRef.current = null;
+      setFocused(false);
+    }, 32);
+  }, [cancelBlurCollapse]);
+
+  useEffect(() => () => cancelBlurCollapse(), [cancelBlurCollapse]);
+
+  if (searchValue.length > 0 || focused) {
+    return (
+      <View style={[styles.row, { gap: s(4), position: 'relative', width: '100%' }]}>
+
+        <View style={{ flex: 1, position: 'relative',  overflow: 'hidden',
+          borderRadius: s(8),
+          borderWidth: 1,
+          borderColor: theme.colors.advertisementFilterHairlineBorder, backgroundColor: theme.colors.advertisementFilterSurface }}>
+          <AppTextField
+            fakePlaceholder
+            value={searchValue}
+            onChangeText={onSearchChange}
+            placeholder={searchPlaceholder}
+            onFocus={onFocus}
+            onBlur={onBlur}
+            leftAccessory={<SymbolView name='magnifyingglass' size={18} tintColor={iconMuted} />}
+            rightAccessory={<Pressable
+              onPress={() => {
+                Keyboard.dismiss();
+                onSearchChange('');
+              }}
+            >
+              <SymbolView name='xmark' size={18} tintColor={iconMuted} />
+            </Pressable>}
+            placeholderTextColor={theme.colors.listingDetailsPlaceholder}
+            testID='advertisement-filter-search-input'
+          />
+        </View>
+        <Pressable
+          style={[styles.sortBtn, { width: 52, flex: 0, justifyContent: 'center', alignItems: 'center',
+            borderRadius: s(8),
+
+           }]}
+          onPress={() => {
+            Keyboard.dismiss();
+            onPressOpenSortModal();
+          }}
+        >
+          <SymbolView name={'arrow.up.arrow.down' as any} size={16} tintColor={iconMuted} />
+        </Pressable>
+      </View>
+    );
+  }
+
 
   return (
     <View style={styles.row}>
-      <View style={styles.filterBtn}>
-        <SortSelectWithSearch
-          title={filterLabel}
-          value={filterDescription}
-          options={sortOptions}
-          selectedId={selectedSortId}
-          onSelect={onSelectSorting}
-          testIDPrefix='advertisement-filter'
-        />
-      </View>
-
-      <Pressable style={styles.searchBtn} onPress={()=>{
-        Keyboard.dismiss();
-        onPressOpenTitleSearch();
-      }} testID='advertisement-search'>
-        <SymbolView name='magnifyingglass' size={18} tintColor={iconMuted} />
+      <Pressable
+        style={styles.sortBtn}
+        onPress={() => {
+          Keyboard.dismiss();
+          onPressOpenSortModal();
+        }}
+        testID='advertisement-sort-open'
+        accessibilityRole='button'
+      >
+        <SymbolView name={'arrow.up.arrow.down' as any} size={16} tintColor={iconMuted} />
+        <View style={styles.sortTextCol}>
+          <Typography weight='light' style={styles.sortTitle} numberOfLines={1}>
+            {sortSectionTitle}
+          </Typography>
+          <Typography weight='medium' style={styles.sortValue} numberOfLines={1}>
+            {sortCurrentLabel}
+          </Typography>
+        </View>
       </Pressable>
+
+      <View style={[styles.searchInputWrap, hasActiveSearch ? styles.searchInputWrapActive : null]}>
+        <Pressable
+          style={styles.modalTrigger}
+          onPress={() => {
+            Keyboard.dismiss();
+            onPressExpandSearchModal();
+          }}
+          testID='advertisement-search-modal-trigger'
+          accessibilityRole='button'
+        >
+          <SymbolView name='magnifyingglass' size={18} tintColor={iconMuted} />
+        </Pressable>
+      </View>
     </View>
   );
 });

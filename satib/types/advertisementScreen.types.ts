@@ -6,8 +6,18 @@ import type { SortSelectOption } from '@/components/Molecules/SortSelectWithSear
 import type { ScrollPaginatedFlatListHandle } from '@/wrapper/ScrollPaginatedFlatList';
 import type { PaymentMethodModalProps } from '@/components/Modal/PaymentMethodModal/PaymentMethodModal.types';
 
-export type AdvertisementStatus = 'active' | 'moderation' | 'archive' | 'unpublished';
-export type AdvertisementSortKey = 'new' | 'old' | 'positive' | 'negative' | 'with-photo';
+/**
+ * Витринные статусы карточки «Мои объявления» (см. `advertisementCardStatusSpec.ts` и фикстуры).
+ * Фильтры модалки статусов по-прежнему используют id `archive` / `unpublished` — они мапятся на `withdrawn` / `inactive` в данных списка.
+ */
+export type AdvertisementStatus =
+  | 'active'
+  | 'advertised'
+  | 'moderation'
+  | 'inactive'
+  | 'withdrawn';
+/** `default` — не передаём `sort` в API (порядок по умолчанию / релевантность на стороне сервера). */
+export type AdvertisementSortKey = 'default' | 'new' | 'old' | 'positive' | 'negative' | 'with-photo';
 
 export type AdvertisementCountsModel = {
   views: number;
@@ -42,18 +52,28 @@ export type AdvertisementItemModel = {
 export type AdvertisementViewProps = {
   screenBg: string;
   headerTitle: string;
+  /**
+   * Бейдж у action «фильтр по статусам» в хедере: **число активных фильтров** (0 = «Все объявления», 1 = выбран один из статусов).
+   * Не путать со счётчиками строк в модалке «Статусы объявлений» (`statusListItems[].count`).
+   */
   cartCount: number;
   filterLabel: string;
   filterDescription: string;
   sortOptions: SortSelectOption[];
   selectedSortId: string;
-  /** Поиск по названию объявления (server-side query param `search`). */
+  /** Поиск (server-side `search`; в Swagger — «по названию», при расширении бэкенда может покрывать и город). */
   titleSearchValue?: string;
   onTitleSearchChange?: (value: string) => void;
   /** Модалка поиска по названию (открывается с иконки в filter bar). */
   titleSearchModalVisible?: boolean;
   onOpenTitleSearchModal?: () => void;
   onCloseTitleSearchModal?: () => void;
+  /** Модалка сортировки (опции перенесены из inline-dropdown). */
+  sortModalVisible?: boolean;
+  onOpenSortModal?: () => void;
+  onCloseSortModal?: () => void;
+  /** Placeholder поля поиска в баре экрана. */
+  adListSearchPlaceholder?: string;
   items: AdvertisementItemModel[];
   isListLoading?: boolean;
   listErrorText?: string | null;
@@ -62,6 +82,8 @@ export type AdvertisementViewProps = {
   onPressBack: () => void;
   onSelectSorting: (id: string) => void;
   onPressAdvertise: (id: string) => void;
+  /** Повторная публикация (неактивно / снято с показа). */
+  onPressRepublish?: (id: string) => void;
   onPressEdit: (id: string) => void;
   onPressDelete: (id: string) => void;
   onPressMore: (id: string) => void;

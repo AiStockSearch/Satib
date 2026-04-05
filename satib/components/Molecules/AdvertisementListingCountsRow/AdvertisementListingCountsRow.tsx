@@ -41,12 +41,23 @@ function buildListingCountSvgs(glyph: string): string[] {
 
 export const AdvertisementListingCountsRow = memo(function AdvertisementListingCountsRow({
   counts,
+  layout = 'default',
 }: AdvertisementListingCountsRowProps) {
   const theme = useTheme<AppRestyleTheme>();
   const svgs = useMemo(
     () => buildListingCountSvgs(theme.colors.advertisementListingStatGlyph),
     [theme.colors.advertisementListingStatGlyph],
   );
+
+  if (layout === 'inactiveNoCalls') {
+    return (
+      <View style={styles.root}>
+        <SymbolStatInline icon={svgs[1]} value={counts.likes} />
+        <SymbolStatInline icon={svgs[0]} value={counts.views} />
+        <SymbolStatInline icon={svgs[3]} value={counts.messages} />
+      </View>
+    );
+  }
 
   return (
     <View style={styles.root}>

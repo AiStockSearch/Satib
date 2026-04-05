@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-06 (`/sync_rfc` **my-ads-screen-followup-2026-04-05**; ранее `/archive` → **satib-integrated-ship** — см. `memory-bank/archive/2026-04-06T1830-satib-integrated-ship-2026-04-06/README.md`)
+**Updated**: 2026-04-06 (`/build` **my-ads-screen-followup-2026-04-05** MA-FU-M7.0; ранее `/microtasks` / `/sync_rfc`; `/archive` → **satib-integrated-ship** — см. `memory-bank/archive/2026-04-06T1830-satib-integrated-ship-2026-04-06/README.md`)
 
 ## Archived (2026-04-06)
 
@@ -165,8 +165,8 @@
 
 ## Active Tasks (This Sprint)
 
-- [ ] **Satib: «Мои объявления» — follow-up (контракты, edit/republish, push, Lingui)** [task_id: `my-ads-screen-followup-2026-04-05`; **`/sync_rfc` 2026-04-06**; Level 2]
-  - **RFC:** `memory-bank/rfc/rfc-my-ads-screen-followup-2026-04-05.md` (Q1–Q11, § Execution Plan)
+- [ ] **Satib: «Мои объявления» — follow-up (контракты, edit/republish, push, Lingui)** [task_id: `my-ads-screen-followup-2026-04-05`; **`/sync_rfc` 2026-04-06**; **`/microtasks` 2026-04-06**; Level 2]
+  - **RFC:** `memory-bank/rfc/rfc-my-ads-screen-followup-2026-04-05.md` (Q1–Q11, § Execution plan)
   - **Hub:** `memory-bank/features/my-ads-screen-followup-2026-04-05/README.md`
   - **Contracts (черновик):** `memory-bank/features/my-ads-screen-followup-2026-04-05/contracts.md`
   - **Precursor RFC / архив:** `memory-bank/rfc/rfc-my-ads-ads-service-full-actions-2026-03-27.md`, `memory-bank/archive/2026-03-27T1300-my-ads-ads-service-full-actions/`
@@ -174,13 +174,39 @@
 
   ### Microtasks
 
-  - [ ] **MA-FU-M1** `docs` — Заполнить `contracts.md` и/или backend-handoff по ответам на **Q1–Q9** (и **Q11** при гайде аналитики). **depends:** — · **DoD:** зафиксированы семантика `search`, `sort`, `unpublished`, `with-photo`, push, edit/republish/autorenew/paidStatus; при наличии гайда — analytics.
-  - [ ] **MA-FU-M2** `mobile` — Копирайт + fallback: placeholder/модалка поиска (Q1); post-filter «с фото» (Q4) по контракту. **depends:** MA-FU-M1 *(допускается частичный параллель с черновиком)* · **DoD:** UI соответствует контракту.
+  #### Поставка до закрытия Q1–Q11 (вне каркаса MA-FU-M1–M7)
+
+  - [x] **MA-FU-M0** `mobile` + `tests` — Фильтр статусов: бейдж хедера = **число активных статус-фильтров** (`0` при «Все», `1` при конкретном статусе); не count объявлений. Код: `useAdvertisementScreenViewModel`, JSDoc `AdvertisementViewProps.cartCount`; регрессия: `Advertisement.connected.test.tsx`. **RFC:** § Business requirements, Changelog 2026-04-06 (3).
+
+  #### Phase A — Контракты и handoff (MA-FU-M1)
+
+  - [ ] **MA-FU-M1** `docs` — Заполнить `contracts.md` и/или `backend-handoff-*` по ответам **Q1–Q9** (и **Q11** при гайде аналитики); синхронно строки **D1–D11** в RFC § Decision log. **depends:** — · **DoD:** все подпункты M1.* ниже отмечены или явно отложены с записью в contracts.
+    - [ ] **M1.Q1** `docs` — § `search` + **D1** (поля, локаль, пустая выдача).
+    - [ ] **M1.Q2** `docs` — § `sort` / релевантность / стабильность пагинации + **D2**.
+    - [ ] **M1.Q3** `docs` — § `status` / `unpublished` ↔ бэкенд + **D3**.
+    - [ ] **M1.Q4** `docs` — § фильтр «с фото» (сервер vs клиент) + **D4**.
+    - [ ] **M1.Q5** `docs` — § Push `my_ads_update` (события, payload, частота) + **D5**.
+    - [ ] **M1.Q6** `docs` — § Edit (UX, endpoints) + **D6**.
+    - [ ] **M1.Q7** `docs` — § Republish + **D7**.
+    - [ ] **M1.Q8** `docs` — § Autorenew off + коды ошибок + **D8**.
+    - [ ] **M1.Q9** `docs` — § `paidStatus` enum ↔ UI + **D9**.
+    - [ ] **M1.Q11** `docs` — § Analytics (при наличии гайда) + **D11**.
+
+  #### Phase B — Клиент после контрактов (MA-FU-M2–M5)
+
+  - [ ] **MA-FU-M2** `mobile` — Копирайт + fallback: placeholder/модалка поиска (Q1); post-filter «с фото» (Q4) по контракту. **depends:** MA-FU-M1 *(допускается частичный параллель с черновиком M1)* · **DoD:** UI соответствует контракту.
   - [ ] **MA-FU-M3** `mobile` — Edit flow по Q6. **depends:** MA-FU-M1 · **DoD:** навигация/API без заглушки «В разработке» для edit.
   - [ ] **MA-FU-M4** `mobile` — Republish: `ListingRepublishActionsRow` + меню — единый контракт (Q7). **depends:** MA-FU-M1 · **DoD:** один источник правды для API и ошибок.
   - [ ] **MA-FU-M5** `mobile` — Autorenew off + i18n ошибок (Q8). **depends:** MA-FU-M1 · **DoD:** тексты через Lingui / ключи ошибок.
-  - [ ] **MA-FU-M6** `mobile` + `i18n` — Lingui в `useAdvertisementActions` / guards / модалки (Q10). **depends:** стабильные тексты с продуктом · **DoD:** нет пользовательских русских строк вне каталога.
-  - [ ] **MA-FU-M7** `tests` — Матрица: инвалидация `my-ads:invalidate` при необходимости; тесты маппинга query при обновлении Swagger. **depends:** MA-FU-M2–M5 · **DoD:** целевые Jest suite green.
+
+  #### Phase C — Локализация (MA-FU-M6)
+
+  - [ ] **MA-FU-M6** `mobile` + `i18n` — Lingui в `useAdvertisementActions` / guards / модалки (Q10); **D10** в RFC при финальных строках. **depends:** стабильные тексты с продуктом · **DoD:** нет пользовательских русских строк вне каталога.
+
+  #### Phase D — Регрессия (MA-FU-M7)
+
+  - [x] **MA-FU-M7.0** `tests` — Jest: `useMyAdsRemoteInvalidateSubscription` — `eventBus.emit('my-ads:invalidate')` вызывает `reload`; смена `reload` через ref без лишней переподписки. **Файл:** `satib/screens/advertisement-screen/hooks/useMyAdsRemoteInvalidateSubscription.test.tsx`. **`/build` 2026-04-06.**
+  - [ ] **MA-FU-M7** `tests` — Остаток матрицы: тесты маппинга query при обновлении Swagger после M2–M5; Maestro/handoff по RFC § Test plan — по готовности. **depends:** MA-FU-M2–M5 · **DoD:** целевые Jest suite green.
 
 - [x] **Satib: React Cosmos — максимальное покрытие (волны + Jest) — v1** [task_id: `react-cosmos-coverage-max-2026-04-06`; **`/sync_rfc` 2026-04-06**; **`/microtasks` 2026-04-06**; Level 2]
   - **RFC:** `memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md` § **Execution Plan** (**Status:** **done (v1)**; follow-up: волны **W5+** по defer в hub)
@@ -978,6 +1004,9 @@
 ---
 
 ## Backlog (Future Sprints)
+
+- [ ] [low] [discovered-by: microtasks] **«Мои объявления» — пятая строка статуса в модалке** (отдельно от «Активные», напр. «Рекламируется»): решение продукта → `useAdvertisementStatusListItems` + query `GET /ads/my` · task_id `my-ads-screen-followup-2026-04-05` · RFC § Business requirements.
+- [ ] [low] [discovered-by: microtasks] **Экран `Advertisement`:** `Advertisement.screen.tsx` — кандидат на дробление (organisms / вынесение списка) при росте scope; не блокирует MA-FU-M1–M7. Scope: `mobile` | `docs`.
 
 - [ ] **Документировать замену удалённых `openapi:*` scripts в `satib/package.json`** (куда перенесены команды или как вызывать фрагменты) — scope: `docs` | `dx` | `[discovered-by: reflect]`
 - [ ] **CI / локально: полный прогон `tsc` + `pnpm test` после merge ветки с мульти-фичевой поставкой** — scope: `tests` | `ci` | `[discovered-by: reflect]` *(если ещё не в обязательном pipeline)*

@@ -25,6 +25,8 @@ export function sortAdvertisements(
   const copy = [...items];
 
   switch (sortKey) {
+    case 'default':
+      return copy;
     case 'new': {
       if (!hasAtLeastOneSortableDate(copy)) return copy;
       return copy.sort((a, b) => {

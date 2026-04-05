@@ -21,6 +21,10 @@ jest.mock('@/screens/advertisement-screen/components/AdvertisementTitleSearchMod
   AdvertisementTitleSearchModal: () => null,
 }));
 
+jest.mock('@/screens/advertisement-screen/components/AdvertisementSortModal', () => ({
+  AdvertisementSortModal: () => null,
+}));
+
 jest.mock('@/wrapper/AppHeader', () => {
   const React = require('react');
   const { View, Pressable, Text } = require('react-native');
@@ -42,26 +46,6 @@ jest.mock('@/wrapper/AppHeader', () => {
         ) : null}
         <Text>{title}</Text>
       </View>
-    ),
-  };
-});
-
-jest.mock('@/components/Molecules/SortSelectWithSearch', () => {
-  const React = require('react');
-  const { Pressable, Text } = require('react-native');
-  return {
-    SortSelectWithSearch: ({
-      onSelect,
-      value,
-      testIDPrefix,
-    }: {
-      onSelect: (id: string) => void;
-      value: string;
-      testIDPrefix?: string;
-    }) => (
-      <Pressable testID={testIDPrefix ?? 'sort-select'} onPress={() => onSelect('old')}>
-        <Text>{value}</Text>
-      </Pressable>
     ),
   };
 });
@@ -166,6 +150,10 @@ function buildProps(overrides: Partial<AdvertisementViewProps> = {}): Advertisem
     titleSearchModalVisible: false,
     onOpenTitleSearchModal: jest.fn(),
     onCloseTitleSearchModal: jest.fn(),
+    sortModalVisible: false,
+    onOpenSortModal: jest.fn(),
+    onCloseSortModal: jest.fn(),
+    adListSearchPlaceholder: 'Название или город',
     items,
     onPressBack: jest.fn(),
     onSelectSorting: jest.fn(),
@@ -190,20 +178,25 @@ describe('AdvertisementScreenView', () => {
     expect(getByText('Test ad')).toBeTruthy();
   });
 
-  it('invokes onSelectSorting and onOpenTitleSearchModal from filter bar', () => {
-    const onSelectSorting = jest.fn();
+  it('invokes onOpenSortModal, search change and onOpenTitleSearchModal from filter bar', () => {
+    const onOpenSortModal = jest.fn();
     const onOpenTitleSearchModal = jest.fn();
+    const onTitleSearchChange = jest.fn();
 
     const { getByTestId } = render(
       <LinguiProvider>
-        <AdvertisementScreenView {...buildProps({ onSelectSorting, onOpenTitleSearchModal })} />
+        <AdvertisementScreenView
+          {...buildProps({ onOpenSortModal, onOpenTitleSearchModal, onTitleSearchChange })}
+        />
       </LinguiProvider>
     );
 
-    fireEvent.press(getByTestId('advertisement-filter'));
-    fireEvent.press(getByTestId('advertisement-search'));
+    fireEvent.press(getByTestId('advertisement-sort-open'));
+    fireEvent.changeText(getByTestId('advertisement-filter-search-input'), 'iphone');
+    fireEvent.press(getByTestId('advertisement-search-modal-trigger'));
 
-    expect(onSelectSorting).toHaveBeenCalledWith('old');
+    expect(onOpenSortModal).toHaveBeenCalledTimes(1);
+    expect(onTitleSearchChange).toHaveBeenCalledWith('iphone');
     expect(onOpenTitleSearchModal).toHaveBeenCalledTimes(1);
   });
 

@@ -25,7 +25,8 @@ const sampleItems: AdvertisementItemModel[] = [
     priceText: '9 000 000 сум',
     locationText: 'Самарканд',
     status: 'moderation',
-    statusText: 'На модерации',
+    statusText: 'Проверяется модератором',
+    statusHint: 'Обычно это занимает до 24 часов',
     counts: { views: 0, likes: 0, calls: 0, messages: 0 },
   },
 ];

@@ -24,6 +24,7 @@ export const AdvertisementMyAdsPaginatedList = memo(function AdvertisementMyAdsP
   listErrorText,
   onRetryList,
   onPressAdvertise,
+  onPressRepublish,
   onPressEdit,
   onPressDelete,
   onPressMore,
@@ -38,12 +39,13 @@ export const AdvertisementMyAdsPaginatedList = memo(function AdvertisementMyAdsP
       <AdvertisementScreenListItem
         item={item}
         onPressAdvertise={onPressAdvertise}
+        onPressRepublish={onPressRepublish}
         onPressEdit={onPressEdit}
         onPressDelete={onPressDelete}
         onPressMore={onPressMore}
       />
     ),
-    [onPressAdvertise, onPressDelete, onPressEdit, onPressMore]
+    [onPressAdvertise, onPressRepublish, onPressDelete, onPressEdit, onPressMore]
   );
 
   return (
