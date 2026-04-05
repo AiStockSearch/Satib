@@ -31,7 +31,7 @@ function createWalletMethodOptionStyles(colors: AppRestyleTheme['colors']) {
       justifyContent: 'space-between',
     },
     methodRowSelected: {
-      borderColor: colors.walletMethodRowBorderSelected,
+      borderColor: colors.ctaSuccessBg,
       backgroundColor: colors.walletMethodRowBgSelected,
     },
     methodLeft: {
@@ -47,19 +47,19 @@ function createWalletMethodOptionStyles(colors: AppRestyleTheme['colors']) {
       height: s(18),
       borderRadius: s(9),
       borderWidth: 1,
-      borderColor: colors.walletRadioOuterBorder,
+      borderColor: colors.ctaSuccessBg,
       alignItems: 'center',
       justifyContent: 'center',
       backgroundColor: colors.walletRadioSurface,
     },
     radioOuterSelected: {
-      borderColor: colors.walletRadioBorderSelected,
+      borderColor: colors.ctaSuccessBg,
     },
     radioInner: {
       width: s(10),
       height: s(10),
       borderRadius: s(5),
-      backgroundColor: colors.walletRadioInnerSelected,
+      backgroundColor: colors.ctaSuccessBg,
     },
     methodRowDisabled: {
       opacity: 0.5,

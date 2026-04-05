@@ -1,8 +1,4 @@
-import type React from 'react';
-
 import type { BlockModel, BlocksSectionListRenderers } from './BlocksSectionList.types';
-
-type AnyRenderer = () => React.ReactElement | null;
 
 export type BlocksRegistry<K extends string> = {
   kinds: readonly K[];

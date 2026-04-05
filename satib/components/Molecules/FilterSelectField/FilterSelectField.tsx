@@ -1,7 +1,10 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
+import { useTheme } from '@shopify/restyle';
 import { Pressable, StyleSheet } from 'react-native';
 import { SymbolView } from 'expo-symbols';
+
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 
 type FilterSelectFieldProps = {
@@ -17,9 +20,12 @@ export const FilterSelectField = memo(function FilterSelectField({
   testID,
   onPress,
 }: FilterSelectFieldProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = useMemo(() => createStyles(theme.colors), [theme.colors]);
+
   return (
     <>
-      <Typography  weight='light' style={styles.label}>
+      <Typography weight='light' style={styles.label}>
         {label}
       </Typography>
       <Pressable testID={testID} style={styles.selectField} onPress={onPress}>
@@ -29,24 +35,25 @@ export const FilterSelectField = memo(function FilterSelectField({
         <SymbolView
           name={{ ios: 'chevron.down', android: 'expand_more', web: 'expand_more' }}
           size={s(12)}
-          tintColor='hsla(0, 0%, 0%, 0.55)'
+          tintColor={theme.colors.categoryFilterSelectChevron}
         />
       </Pressable>
     </>
   );
 });
 
-const styles = StyleSheet.create({
-  label: { color: 'rgb(36,36,36)', fontSize: 16, lineHeight: 18 },
-  selectField: {
-    minHeight: vs(32),
-    backgroundColor: 'white',
-    borderRadius: s(10),
-    paddingHorizontal: s(12),
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  selectValue: { color: 'rgb(31,31,31)', fontSize: 14, lineHeight: 16 },
-});
-
+function createStyles(colors: AppRestyleTheme['colors']) {
+  return StyleSheet.create({
+    label: { color: colors.categoryFilterSelectLabel, fontSize: 16, lineHeight: 18 },
+    selectField: {
+      minHeight: vs(32),
+      backgroundColor: colors.categoryFilterSelectFieldBg,
+      borderRadius: s(10),
+      paddingHorizontal: s(12),
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+    },
+    selectValue: { color: colors.categoryFilterSelectValue, fontSize: 14, lineHeight: 16 },
+  });
+}

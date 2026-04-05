@@ -1,6 +1,6 @@
+import { useTheme } from '@shopify/restyle';
 import React, { memo, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { useTheme } from '@shopify/restyle';
 
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
@@ -39,7 +39,7 @@ function createWalletBalanceCardStyles(colors: AppRestyleTheme['colors']) {
       backgroundColor: colors.walletBonusPillBg,
       flexDirection: 'row',
       alignItems: 'center',
-      gap: s(4),
+      // gap: s(4),
       marginTop: vs(4),
       paddingHorizontal: s(8),
       paddingVertical: vs(4),
@@ -52,6 +52,15 @@ function createWalletBalanceCardStyles(colors: AppRestyleTheme['colors']) {
     giftEmoji: {
       fontSize: ms(14),
       lineHeight: ms(16),
+    },
+
+    bonusPillContainer: {
+      justifyContent:'center',
+      alignItems:'center',
+      backgroundColor: colors.walletBonusPillBg,
+      paddingHorizontal:s(8),
+      paddingVertical:vs(4),
+      borderRadius:ms(999),
     },
   });
 }
@@ -66,18 +75,19 @@ export const WalletBalanceCard = memo(function WalletBalanceCard({
 
   return (
     <View style={styles.balanceCard}>
-      <Typography weight='regular' style={styles.balanceLabel}>
+      <Typography weight='black' style={styles.balanceLabel}>
         {balanceLabel}
       </Typography>
-      <Typography weight='bold' style={styles.balanceValue}>
+      <Typography weight='medium' style={styles.balanceValue}>
         {balanceValue}
       </Typography>
 
-      <View style={styles.bonusPill}>
-        <Typography style={styles.giftEmoji}>🎁</Typography>
-        <Typography weight='medium' style={styles.bonusPillText}>
+<View style={{justifyContent:'center', alignItems:'center'}}>
+      <View style={styles.bonusPillContainer}>
+        <Typography weight='regular' style={styles.bonusPillText}>
           {bonusPillLabel}
         </Typography>
+</View>
       </View>
     </View>
   );

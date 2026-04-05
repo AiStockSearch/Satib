@@ -1,6 +1,9 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
+import { useTheme } from '@shopify/restyle';
 import { Pressable, StyleSheet, View } from 'react-native';
+
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 
 type ConditionValue = 'any' | 'new' | 'used';
@@ -16,6 +19,8 @@ export const ConditionSegmentedControl = memo(function ConditionSegmentedControl
   labels,
   onChange,
 }: ConditionSegmentedControlProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = useMemo(() => createStyles(theme.colors), [theme.colors]);
   const options: Array<{ id: ConditionValue; label: string; testID: string }> = [
     { id: 'any', label: labels.any, testID: 'category-filters-condition-any' },
     { id: 'new', label: labels.new, testID: 'category-filters-condition-new' },
@@ -33,7 +38,9 @@ export const ConditionSegmentedControl = memo(function ConditionSegmentedControl
             onPress={() => onChange(option.id)}
             style={[styles.button, active && styles.buttonActive]}
           >
-            <Typography weight='medium' style={[styles.text, active && styles.textActive]}>{option.label}</Typography>
+            <Typography weight='medium' style={[styles.text, active && styles.textActive]}>
+              {option.label}
+            </Typography>
           </Pressable>
         );
       })}
@@ -41,18 +48,19 @@ export const ConditionSegmentedControl = memo(function ConditionSegmentedControl
   );
 });
 
-const styles = StyleSheet.create({
-  row: { flexDirection: 'row', gap: s(6) },
-  button: {
-    flex: 1,
-    height: vs(32),
-    borderRadius: s(8),
-    backgroundColor: '#ececec',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  buttonActive: { backgroundColor: '#3b3b3b' },
-  text: { color: '#2b2b2b',fontSize: 14,lineHeight: 16 },
-  textActive: { color: '#fff' },
-});
-
+function createStyles(colors: AppRestyleTheme['colors']) {
+  return StyleSheet.create({
+    row: { flexDirection: 'row', gap: s(6) },
+    button: {
+      flex: 1,
+      height: vs(32),
+      borderRadius: s(8),
+      backgroundColor: colors.categoryFilterConditionInactiveBg,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    buttonActive: { backgroundColor: colors.categoryFilterConditionActiveBg },
+    text: { color: colors.categoryFilterConditionText, fontSize: 14, lineHeight: 16,textAlign:'center',paddingHorizontal:s(4) },
+    textActive: { color: colors.categoryFilterConditionTextActive },
+  });
+}

@@ -96,7 +96,7 @@ export const WalletTopUpFooter = memo(function WalletTopUpFooter({
           onPress={onPressTopUp}
           loading={isLoading}
           variant='successSolid'
-          size='m'
+          size='s'
         />
       </View>
 

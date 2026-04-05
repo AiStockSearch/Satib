@@ -2,7 +2,7 @@ import React from 'react';
 import { Text } from 'react-native';
 import { fireEvent, render } from '@testing-library/react-native';
 
-import type { HomeSectionItem } from '@/screens/Home/Home.types';
+import type { HomeAccordionCardItem } from '@/components/Molecules/HomeAccordionCard';
 
 jest.mock('react-native-reanimated', () => ({
   __esModule: true,
@@ -38,7 +38,7 @@ jest.mock('react-native-reanimated-carousel', () => {
 
 import { HomeAccordionBlock } from './HomeAccordionBlock';
 
-const items: HomeSectionItem[] = [
+const items: HomeAccordionCardItem[] = [
   { id: 't1', title: 'A', subtitle: 'a' },
   { id: 't2', title: 'B', subtitle: 'b' },
 ];

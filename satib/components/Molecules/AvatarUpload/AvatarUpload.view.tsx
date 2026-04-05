@@ -70,7 +70,7 @@ export const AvatarUploadView = memo(function AvatarUploadView({
 
   return (
     <>
-      <View style={[styles.wrap, { width: size, height: size }]}>
+      <View style={[styles.wrap, { width: size, height: size, }]}>
         <View style={[styles.circle, { backgroundColor: bg, borderColor: ring, width: size, height: size }]}>
           {uri ? (
             <AppImage source={{ uri }} containerStyle={styles.image} imageStyle={styles.image} contentFit='cover' />

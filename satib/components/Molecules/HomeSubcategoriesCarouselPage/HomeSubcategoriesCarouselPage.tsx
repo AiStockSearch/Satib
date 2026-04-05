@@ -4,11 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { HomeSubcategoryCard } from '@/components/Molecules/HomeSubcategoryCard';
 import type { HomeCategory } from '@/screens/Home/Home.types';
 import { s } from '@/utils/scale';
-import {
-  getCardBg,
-  splitPageIntoRows,
-  SUBCATEGORIES_GRID_COLS,
-} from '@/components/Organisms/HomeSubcategoriesHorizontalGridCarousel/HomeSubcategoriesHorizontalGridCarousel.utils';
+import { getCardBg, splitPageIntoRows } from '@/components/Organisms/HomeSubcategoriesHorizontalGridCarousel/HomeSubcategoriesHorizontalGridCarousel.utils';
 
 export type HomeSubcategoriesCarouselPageProps = {
   pageItems: HomeCategory[];
@@ -20,7 +16,6 @@ export type HomeSubcategoriesCarouselPageProps = {
 export const HomeSubcategoriesCarouselPage = memo(function HomeSubcategoriesCarouselPage({
   pageItems,
   pageIdx,
-  pageWidth,
   onPressCategory,
 }: HomeSubcategoriesCarouselPageProps) {
   const [row0, row1] = splitPageIntoRows(pageItems);

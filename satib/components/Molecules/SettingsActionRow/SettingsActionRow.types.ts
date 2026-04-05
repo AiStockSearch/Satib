@@ -16,6 +16,5 @@ export type SettingsActionRowProps = {
   separatorColor: string;
   showSeparator: boolean;
   iconColor: string;
-  chevronColor: string;
 };
 

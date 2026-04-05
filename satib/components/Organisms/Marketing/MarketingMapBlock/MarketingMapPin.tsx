@@ -2,7 +2,7 @@ import React, { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
-import { ms, s, vs } from '@/utils/scale';
+import { s, vs } from '@/utils/scale';
 
 export type MarketingMapPinLayout = 'mapCenter' | 'inline';
 

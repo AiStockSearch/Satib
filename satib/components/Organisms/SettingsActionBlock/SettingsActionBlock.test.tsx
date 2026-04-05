@@ -11,7 +11,7 @@ jest.mock('@/components/useColorScheme', () => ({
   useColorScheme: () => mockUseColorScheme(),
 }));
 
-const mockSettingsActionRow = jest.fn(() => null);
+const mockSettingsActionRow = jest.fn((_props: unknown) => null);
 
 jest.mock('@/components/Molecules/SettingsActionRow', () => ({
   SettingsActionRow: (props: unknown) => {

@@ -76,13 +76,7 @@ export const ListingDetailsSimilarSection = memo(function ListingDetailsSimilarS
           gap: s(8),
         },
         emptyState: {
-          marginTop: vs(10),
           paddingVertical: vs(14),
-          paddingHorizontal: s(12),
-          borderRadius: s(12),
-          borderWidth: s(1),
-          borderColor: theme.colors.listingDetailsBorderFaint,
-          backgroundColor: theme.colors.listingDetailsSurface,
         },
         emptyStateText: {
           color: theme.colors.listingDetailsTextSecondary,
@@ -91,10 +85,7 @@ export const ListingDetailsSimilarSection = memo(function ListingDetailsSimilarS
         },
         similarCard: {
           width: '48.6%',
-          // backgroundColor: theme.colors.listingDetailsSurface,
           borderRadius: s(12),
-          // borderWidth: s(1),
-          // borderColor: theme.colors.listingDetailsBorderFaint,
           paddingBottom: vs(8),
           overflow: 'hidden',
         },

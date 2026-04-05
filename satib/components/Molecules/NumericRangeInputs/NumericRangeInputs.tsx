@@ -1,5 +1,8 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
+import { useTheme } from '@shopify/restyle';
 import { StyleSheet, TextInput, View } from 'react-native';
+
+import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 
 type NumericRangeInputsProps = {
@@ -23,6 +26,10 @@ export const NumericRangeInputs = memo(function NumericRangeInputs({
   onSetMin,
   onSetMax,
 }: NumericRangeInputsProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = useMemo(() => createStyles(theme.colors), [theme.colors]);
+  const placeholderColor = theme.colors.categoryFilterNumericPlaceholder;
+
   return (
     <View style={styles.row}>
       <TextInput
@@ -31,7 +38,7 @@ export const NumericRangeInputs = memo(function NumericRangeInputs({
         onChangeText={onSetMin}
         keyboardType='numeric'
         placeholder={minPlaceholder}
-        placeholderTextColor='hsla(0, 0%, 0%, 0.35)'
+        placeholderTextColor={placeholderColor}
         style={styles.input}
       />
       <TextInput
@@ -40,25 +47,26 @@ export const NumericRangeInputs = memo(function NumericRangeInputs({
         onChangeText={onSetMax}
         keyboardType='numeric'
         placeholder={maxPlaceholder}
-        placeholderTextColor='hsla(0, 0%, 0%, 0.35)'
+        placeholderTextColor={placeholderColor}
         style={styles.input}
       />
     </View>
   );
 });
 
-const styles = StyleSheet.create({
-  row: { flexDirection: 'row', gap: s(8) },
-  input: {
-    flex: 1,
-    minHeight: vs(32),
-    backgroundColor: 'white',
-    borderRadius: s(10),
-    paddingHorizontal: s(12),
-    fontSize: 14,
-    lineHeight: 16,
-    fontWeight: '600',
-    color: 'rgb(31,31,31)',
-  },
-});
-
+function createStyles(colors: AppRestyleTheme['colors']) {
+  return StyleSheet.create({
+    row: { flexDirection: 'row', gap: s(8) },
+    input: {
+      flex: 1,
+      minHeight: vs(32),
+      backgroundColor: colors.categoryFilterNumericFieldBg,
+      borderRadius: s(10),
+      paddingHorizontal: s(12),
+      fontSize: 14,
+      lineHeight: 16,
+      fontWeight: '600',
+      color: colors.categoryFilterNumericInputText,
+    },
+  });
+}

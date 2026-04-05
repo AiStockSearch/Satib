@@ -52,7 +52,7 @@ export default {
       row={buildRow({
         id: 'messages',
         label: 'Сообщения',
-        leftIcon: 'chat',
+        leftIcon: 'bubble.left.and.bubble.right.fill',
         badgeCount: 5,
         onPress: () => undefined,
       })}

@@ -1,13 +1,13 @@
 import React, { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
-
-import { MarketingContactsButton } from '@/components/Molecules/MarketingContactsButton';
 import { MarketingContactsRow } from '@/components/Molecules/MarketingContactsRow';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 import { MARKETING_CONTACTS_ICONS } from './MarketingContactsBlock.assets';
+import { CtaButton } from '@/components/Molecules/CtaButton';
+import { SvgXml } from 'react-native-svg';
 
 export type MarketingContactsBlockProps = {
   title: string;
@@ -33,14 +33,22 @@ export const MarketingContactsBlock = memo(function MarketingContactsBlock({
 }: MarketingContactsBlockProps) {
   const { colors } = useTheme<AppRestyleTheme>();
   return (
-    <View style={[styles.root, { backgroundColor: colors.backgroundSubdued }]}>
+    <View style={[styles.root]}>
       <Typography variant='heading2' weight='bold' style={styles.title}>
         {title}
       </Typography>
       <Typography variant='body' weight='regular' style={[styles.subtitle, { color: colors.marketingDownloadSubtitle }]}>
         {subtitle}
       </Typography>
-      <MarketingContactsButton label={ctaLabel} onPress={onPressCta} iconXml={MARKETING_CONTACTS_ICONS[0]} />
+      <View style={{marginHorizontal: s(16), marginBottom: vs(30)}}>
+      <CtaButton
+        label={ctaLabel}
+        onPress={onPressCta}
+        leftSlot={<SvgXml xml={MARKETING_CONTACTS_ICONS[0]} width={s(34)} height={s(34)} />}
+        variant='primarySolid'
+        size='l'
+        />
+        </View>
 
       <View style={styles.list}>
         {items.map((it, index) => {

@@ -4,6 +4,7 @@ import { SymbolView } from 'expo-symbols';
 
 import { Typography } from '@/components/Typography';
 import { s } from '@/utils/scale';
+import { CtaButton } from '../CtaButton';
 
 export type FiltersActionButtonProps = {
   label: string;
@@ -19,24 +20,23 @@ export const FiltersActionButton = memo(function FiltersActionButton({
   testID = 'filters-action-button',
 }: FiltersActionButtonProps) {
   return (
-    <Pressable
-      accessibilityRole='button'
-      testID={testID}
-      onPress={onPress}
-      style={styles.button}
-    >
-      <SymbolView name={{ ios: 'slider.horizontal.3', android: 'tune', web: 'tune' }} size={s(16)} tintColor='#fff' />
-      <Typography variant='t' weight='semibold' style={styles.label}>
-        {label}
-      </Typography>
-      {activeCount > 0 ? (
-        <View style={styles.badge} accessibilityElementsHidden>
-          <Typography variant='span' weight='bold' style={styles.badgeText}>
-            {String(activeCount)}
-          </Typography>
-        </View>
-      ) : null}
-    </Pressable>
+    <View style={{ position: 'relative', flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
+      <View>
+        <CtaButton label={label} onPress={onPress}
+          testID={testID}
+          variant='neutralSolid'
+          leftSlot={<SymbolView name={{ ios: 'slider.horizontal.3', android: 'tune', web: 'tune' }} size={s(16)} tintColor='#fff' />}
+          size='m'
+        />
+        {activeCount > 0 ? (
+          <View style={styles.badge} accessibilityElementsHidden>
+            <Typography variant='span' weight='bold' style={styles.badgeText}>
+              {String(activeCount)}
+            </Typography>
+          </View>
+        ) : null}
+      </View>
+    </View>
   );
 });
 

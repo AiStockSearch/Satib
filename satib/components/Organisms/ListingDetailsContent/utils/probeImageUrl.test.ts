@@ -19,10 +19,10 @@ function mockFetchResponse(params: {
 }
 
 describe('probeImageUrl', () => {
-  const originalFetch = global.fetch;
+  const originalFetch = globalThis.fetch;
 
   afterEach(() => {
-    global.fetch = originalFetch;
+    globalThis.fetch = originalFetch;
     jest.restoreAllMocks();
   });
 
@@ -30,7 +30,7 @@ describe('probeImageUrl', () => {
     const fetchMock = jest.fn().mockResolvedValue(
       mockFetchResponse({ ok: true, status: 200, contentType: 'image/jpeg' })
     );
-    global.fetch = fetchMock as unknown as typeof fetch;
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
 
     const result = await probeImageUrl('https://cdn.example.com/a.jpg');
 
@@ -43,7 +43,7 @@ describe('probeImageUrl', () => {
 
   it('skips GET when HEAD succeeds without content-type (treated as ok)', async () => {
     const fetchMock = jest.fn().mockResolvedValue(mockFetchResponse({ ok: true, status: 200, contentType: null }));
-    global.fetch = fetchMock as unknown as typeof fetch;
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
 
     const result = await probeImageUrl('https://example.com/x');
 
@@ -56,7 +56,7 @@ describe('probeImageUrl', () => {
       .fn()
       .mockResolvedValueOnce(mockFetchResponse({ ok: true, status: 200, contentType: 'text/html' }))
       .mockResolvedValueOnce(mockFetchResponse({ ok: true, status: 200, contentType: 'image/png' }));
-    global.fetch = fetchMock as unknown as typeof fetch;
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
 
     const result = await probeImageUrl('https://cdn.example.com/redirect-body');
 
@@ -72,7 +72,7 @@ describe('probeImageUrl', () => {
       .fn()
       .mockResolvedValueOnce(mockFetchResponse({ ok: false, status: 405, contentType: null }))
       .mockResolvedValueOnce(mockFetchResponse({ ok: true, status: 200, contentType: 'image/webp' }));
-    global.fetch = fetchMock as unknown as typeof fetch;
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
 
     const result = await probeImageUrl('https://cdn.example.com/b.webp');
 
@@ -85,7 +85,7 @@ describe('probeImageUrl', () => {
     const head = mockFetchResponse({ ok: false, status: 404, contentType: 'application/json' });
     const get = mockFetchResponse({ ok: false, status: 500, contentType: 'text/plain' });
     const fetchMock = jest.fn().mockResolvedValueOnce(head).mockResolvedValueOnce(get);
-    global.fetch = fetchMock as unknown as typeof fetch;
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
 
     const result = await probeImageUrl('https://cdn.example.com/missing');
 
@@ -99,7 +99,7 @@ describe('probeImageUrl', () => {
       .fn()
       .mockRejectedValueOnce(new Error('Network down'))
       .mockResolvedValueOnce(mockFetchResponse({ ok: true, status: 200, contentType: 'image/gif' }));
-    global.fetch = fetchMock as unknown as typeof fetch;
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
 
     const result = await probeImageUrl('https://cdn.example.com/c.gif');
 
@@ -113,7 +113,7 @@ describe('probeImageUrl', () => {
       .fn()
       .mockRejectedValueOnce(new Error('HEAD failed'))
       .mockRejectedValueOnce(new Error('GET failed'));
-    global.fetch = fetchMock as unknown as typeof fetch;
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
 
     const result = await probeImageUrl('https://cdn.example.com/bad');
 

@@ -53,7 +53,7 @@ export const SettingsFormSelectRow = memo(function SettingsFormSelectRow({
       </Typography>
 
       <Pressable testID={testID} onPress={onPress} accessibilityRole='button' style={[styles.selectRow, { backgroundColor: rowBg }]}>
-        <Typography variant='span' weight='light' style={[styles.valueText, { color: valColor }]} numberOfLines={1}>
+        <Typography variant='span' weight='light' style={[styles.valueText, { color: valColor }]} >
           {value || placeholder}
         </Typography>
 
@@ -70,9 +70,9 @@ const styles = StyleSheet.create({
     gap: vs(8),
   },
   selectRow: {
-    height: vs(50),
-    borderRadius: ms(10),
-    paddingHorizontal: s(14),
+    minHeight: vs(44),
+    borderRadius: ms(8),
+    paddingHorizontal: s(12),
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',

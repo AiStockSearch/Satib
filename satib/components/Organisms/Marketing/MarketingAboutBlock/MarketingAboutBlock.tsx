@@ -56,9 +56,24 @@ export const MarketingAboutBlock = memo(function MarketingAboutBlock({
     return (
       <AppImageBackground
         source={MARKETING_ABOUT_BG}
-        style={[styles.root, { backgroundColor: colors.marketingAboutSurface }]}
-        contentFit='cover'
+        imageStyle={{
+          width: '100%',
+          height: 500,
+          borderRadius: ms(10),
+          backgroundColor: colors.marketingAboutSurface,
+        }}
+        style={[
+          styles.root,
+          {
+            width: '100%',
+            height: 500,
+            borderRadius: ms(10),
+            backgroundColor: colors.marketingAboutSurface,
+          }
+        ]}
       >
+        <View>
+    <View style={{justifyContent:'center',alignItems:'center'}}>
         <TouchableOpacity onPress={handlePressPill} style={[styles.pill, { backgroundColor: colors.marketingAboutPillBg }]}>
           <Typography
             numberOfLines={pillLines === 1 ? 1 : undefined}
@@ -66,6 +81,7 @@ export const MarketingAboutBlock = memo(function MarketingAboutBlock({
             {pill}
           </Typography>
         </TouchableOpacity>
+            </View>
 
         <Typography variant='heading2' weight='bold' style={styles.title}>
           {title}
@@ -81,14 +97,16 @@ export const MarketingAboutBlock = memo(function MarketingAboutBlock({
           backgroundColor={colors.marketingAboutCtaBg}
           textColor={colors.marketingAboutCtaLabel}
         />
+        </View>
+
       </AppImageBackground>
     );
   } catch (error) {
-    pill='О компании';
-    title='Ваша надежная платформа\nдля размещения и поиска\nобъявлений!';
-    description='Satib — это место, где вы можете найти все, что вам нужно, и предложить свои товары и услуги другим.';
-    ctaLabel='К покупкам';
-    onPressCta=()=>undefined;
+    pill = 'О компании';
+    title = 'Ваша надежная платформа\nдля размещения и поиска\nобъявлений!';
+    description = 'Satib — это место, где вы можете найти все, что вам нужно, и предложить свои товары и услуги другим.';
+    ctaLabel = 'К покупкам';
+    onPressCta = () => undefined;
     return (
       <AppImageBackground
         source={MARKETING_ABOUT_BG}
@@ -100,7 +118,7 @@ export const MarketingAboutBlock = memo(function MarketingAboutBlock({
             variant='caption'
             weight='medium'
             style={styles.pillText}
-            >
+          >
             {pill}
           </Typography>
         </TouchableOpacity>
@@ -128,9 +146,11 @@ export const MarketingAboutBlock = memo(function MarketingAboutBlock({
 
 const styles = StyleSheet.create({
   root: {
-    paddingHorizontal: s(25),
-    paddingTop: vs(25),
-    paddingBottom: vs(105),
+    position: 'relative',
+    overflow: 'hidden',
+    // paddingHorizontal: s(25),
+    // paddingTop: vs(25),
+    // paddingBottom: vs(105),
     alignItems: 'center',
   },
   pill: {

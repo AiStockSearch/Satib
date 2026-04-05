@@ -90,6 +90,7 @@ function createAdvertisementCardStyles(colors: AppRestyleTheme['colors']) {
     advertiseRow: {
       marginTop: 12,
       gap: 8,
+      flex:1,
       width: '100%',
       flexDirection: 'row',
       alignItems: 'center',
@@ -115,6 +116,7 @@ function createAdvertisementCardStyles(colors: AppRestyleTheme['colors']) {
     },
     moderationBottomRow: {
       marginTop: 12,
+      flex:1,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
@@ -203,8 +205,8 @@ export const AdvertisementCard = memo(function AdvertisementCard({
           {item.status === 'active' ? (
             <View style={styles.advertiseRow}>
               <CtaButton
+                flex={true}
                 label='Рекламировать'
-                
                 leftSlot={<SvgXml xml={svgPromoteGlyph} width={18} height={18} />}
                 onPress={() => onPressAdvertise(item.id)}
                 variant='successSolid'
@@ -224,8 +226,8 @@ export const AdvertisementCard = memo(function AdvertisementCard({
           {item.status === 'moderation' ? (
             <View style={styles.moderationBottomRow}>
               <CtaButton
+                flex={true}
                 label='Редактировать'
-                flex
                 leftSlot={<SvgXml xml={svgEditGlyph} width={18} height={18} />}
                 onPress={() => onPressEdit(item.id)}
                 variant='secondary'

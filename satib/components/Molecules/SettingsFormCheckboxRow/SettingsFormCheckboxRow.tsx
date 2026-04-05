@@ -48,8 +48,8 @@ export const SettingsFormCheckboxRow = memo(function SettingsFormCheckboxRow({
   borderColor: borderColorProp,
 }: SettingsFormCheckboxRowProps) {
   const theme = useTheme<AppRestyleTheme>();
-  const checkedColor = checkedColorProp ?? theme.colors.advertisementPromoteCtaBg;
-  const borderColor = borderColorProp ?? theme.colors.advertisementFilterHairlineBorder;
+  const checkedColor =checkedColorProp ?? theme.colors.figmaSystemSuccess;
+  const borderColor = borderColorProp ?? theme.colors.settingsRowSeparator;
   const styles = useMemo(() => createCheckboxStyles(theme.colors), [theme.colors]);
   const checkSvg = useMemo(
     // Галочка должна быть контрастной на `checkedColor` (обычно светлая).
@@ -59,7 +59,7 @@ export const SettingsFormCheckboxRow = memo(function SettingsFormCheckboxRow({
 
   const squareDynamic = useMemo(
     () => ({
-      borderColor: checked ? checkedColor : borderColor,
+      borderColor: !checked ? checkedColor : borderColor,
       backgroundColor: checked ? checkedColor : theme.colors.notificationCardSurface,
     }),
     [borderColor, checked, checkedColor, theme.colors.notificationCardSurface]
@@ -73,7 +73,11 @@ export const SettingsFormCheckboxRow = memo(function SettingsFormCheckboxRow({
         ) : null}
       </View>
 
-      <Typography variant='span' weight='light' style={styles.label}>
+      <Typography weight='regular' style={[styles.label,{
+        color: theme.colors.advertisementHeaderTitle,
+        fontSize: ms(14),
+        lineHeight: ms(16),
+      }]}>
         {label}
       </Typography>
     </Pressable>

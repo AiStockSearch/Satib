@@ -16,9 +16,9 @@ const iconFilled = `<svg width="18" height="18" viewBox="0 0 18 18" xmlns="http:
 </svg>`;
 
 export default {
-  Default: () => <SymbolStatInline icon={icon} value='42' />,
-  Zero: () => <SymbolStatInline icon={icon} value='0' />,
-  Thousands: () => <SymbolStatInline icon={icon} value='12.5k' />,
-  Dash: () => <SymbolStatInline icon={icon} value='—' />,
-  LongNumber: () => <SymbolStatInline icon={iconFilled} value='1 048 576' />,
+  Default: () => <SymbolStatInline icon={icon} value={42} />,
+  Zero: () => <SymbolStatInline icon={icon} value={0} />,
+  Thousands: () => <SymbolStatInline icon={icon} value={12500} />,
+  Dash: () => <SymbolStatInline icon={icon} value={0} />,
+  LongNumber: () => <SymbolStatInline icon={iconFilled} value={1048576} />,
 };

@@ -28,17 +28,12 @@ export const GeoPermissionModal = memo(function GeoPermissionModal({
       StyleSheet.create({
         sheet: {
           width: '100%',
-          paddingHorizontal: s(16),
-          paddingTop: vs(10),
-          paddingBottom: vs(12),
         },
         title: { color: colors.foregroundRegular, marginBottom: vs(6) },
         description: { color: colors.foregroundRegular, opacity: 0.75, marginBottom: vs(14) },
         buttonsWrap: { marginTop: vs(6) },
         card: {
           borderRadius: ms(16),
-          backgroundColor: colors.settingsCardSurface,
-          padding: s(14),
         },
       }),
     [colors]

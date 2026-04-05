@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 
 import { AuthFlagSelectModal, AUTH_COUNTRY_OPTIONS } from './AuthFlagSelectModal';
-import type { AuthCountryId } from './AuthFlagSelectModal.types';
+import type { AuthCountryOption } from './AuthFlagSelectModal.types';
 
-function Wrapper({ initialSelectedId }: { initialSelectedId: AuthCountryId }) {
-  const [selectedId, setSelectedId] = useState<AuthCountryId>(initialSelectedId);
+function Wrapper({ initialSelectedId }: { initialSelectedId: AuthCountryOption['id'] }) {
+  const [selectedId, setSelectedId] = useState<AuthCountryOption['id']>(initialSelectedId);
 
   return (
     <AuthFlagSelectModal

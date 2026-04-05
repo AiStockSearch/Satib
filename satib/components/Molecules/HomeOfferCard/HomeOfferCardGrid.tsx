@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     minHeight: HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT,
     borderRadius: s(5),
-    width: '50%',
+    width: '48%',
   },
   imageFrame: {
     borderRadius: s(5),

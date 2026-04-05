@@ -70,8 +70,11 @@ function createBaseStyles() {
     },
     content: {
       flexDirection: 'row',
+      flex:1,
+      // flexWrap: 'wrap',
       alignItems: 'center',
       justifyContent: 'center',
+      gap: s(10),
     },
   });
 }
@@ -167,15 +170,16 @@ export function CtaButton({
                 leftSlot ?? null
               )}
             </View>
-
+            <View style={{minWidth:s(50)}}>
             <Typography
               variant={sizeTokens.labelVariant}
               weight={sizeTokens.labelWeight}
-              style={{ opacity: loading ? 0.9 : 1, color: labelColor }}
-              numberOfLines={1}
-            >
-              {label}
-            </Typography>
+              style={{ opacity: loading ? 0.9 : 1, color: labelColor,lineHeight: vs(14), }}
+              numberOfLines={2}
+              >
+                {label}
+              </Typography>
+            </View>
 
             <View style={stateStyles.sideSlot}>{rightSlot ?? null}</View>
           </View>

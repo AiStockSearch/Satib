@@ -19,7 +19,7 @@ export const AvatarUploadConnected = memo(function AvatarUploadConnected({
   const { bg, ring, overlayBg, overlaySvgXml } = useMemo(
     () => ({
       bg: colors.avatarUploadSlotBg,
-      ring: colors.avatarUploadRing,
+      ring: colors.advertisementCardActionGlyph,
       overlayBg: colors.avatarUploadOverlayWash,
       overlaySvgXml: buildAvatarUploadOverlaySvg({
         circleFill: colors.avatarUploadOverlayCircle,

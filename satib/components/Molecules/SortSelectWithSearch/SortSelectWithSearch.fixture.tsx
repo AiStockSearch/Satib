@@ -2,17 +2,15 @@ import React, { useState } from 'react';
 import { View } from 'react-native';
 
 import { SortSelectWithSearch } from './SortSelectWithSearch';
-import type { SortSelectOptionId } from './SortSelectWithSearch.types';
-
-const OPTIONS: Array<{ id: SortSelectOptionId; label: string }> = [
+const OPTIONS: Array<{ id: string; label: string }> = [
   { id: 'new', label: 'Сначала новые' },
   { id: 'old', label: 'Сначала старые' },
   { id: 'cheap', label: 'Сначала дешёвые' },
   { id: 'expensive', label: 'Сначала дорогие' },
 ];
 
-function Wrapper({ initialSelectedId = 'new' as SortSelectOptionId }: { initialSelectedId?: SortSelectOptionId }) {
-  const [selectedId, setSelectedId] = useState<SortSelectOptionId>(initialSelectedId);
+function Wrapper({ initialSelectedId = 'new' }: { initialSelectedId?: string }) {
+  const [selectedId, setSelectedId] = useState(initialSelectedId);
   const selectedLabel = OPTIONS.find((x) => x.id === selectedId)?.label ?? '—';
 
   return (

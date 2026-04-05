@@ -16,21 +16,21 @@ export default {
   Empty: () => (
     <SafeAreaProvider>
       <View style={{ flex: 1 }}>
-        <ScreenOverlayState mode="empty" copy={copy} onRetry={() => undefined} />
+        <ScreenOverlayState mode="empty" copy={copy} onRetry={() => undefined} children={null} />
       </View>
     </SafeAreaProvider>
   ),
   InitialLoading: () => (
     <SafeAreaProvider>
       <View style={{ flex: 1 }}>
-        <ScreenOverlayState mode="initialLoading" copy={copy} />
+        <ScreenOverlayState mode="initialLoading" copy={copy} children={null} />
       </View>
     </SafeAreaProvider>
   ),
   Refreshing: () => (
     <SafeAreaProvider>
       <View style={{ flex: 1 }}>
-        <ScreenOverlayState mode="refreshing" copy={copy} />
+        <ScreenOverlayState mode="refreshing" copy={copy} children={null} />
       </View>
     </SafeAreaProvider>
   ),

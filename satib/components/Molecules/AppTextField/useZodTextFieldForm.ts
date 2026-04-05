@@ -1,12 +1,12 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { z } from 'zod';
+import { z, type ZodSafeParseResult } from 'zod';
 
 import type { AppTextFieldProps, AppTextFieldStatus } from './AppTextField.types';
 
 type Errors<T> = Partial<Record<keyof T, string>>;
 type Touched<T> = Partial<Record<keyof T, boolean>>;
 
-function zodErrorsToMap<T extends Record<string, unknown>>(result: z.SafeParseReturnType<T, T>): Errors<T> {
+function zodErrorsToMap<T extends Record<string, unknown>>(result: ZodSafeParseResult<T>): Errors<T> {
   if (result.success) return {};
   const out: Errors<T> = {};
   for (const issue of result.error.issues) {

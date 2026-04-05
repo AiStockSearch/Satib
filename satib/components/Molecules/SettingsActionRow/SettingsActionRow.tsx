@@ -4,6 +4,8 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Typography } from '@/components/Typography';
 import { ms, s, vs } from '@/utils/scale';
+import { useTheme } from '@shopify/restyle';
+import { AppRestyleTheme } from '@/theme';
 
 import type { SettingsActionRowProps } from './SettingsActionRow.types';
 
@@ -18,8 +20,8 @@ export const SettingsActionRow = memo(function SettingsActionRow({
   separatorColor,
   showSeparator,
   iconColor,
-  chevronColor,
 }: SettingsActionRowProps) {
+  const { colors } = useTheme<AppRestyleTheme>();
   return (
     <>
       <Pressable
@@ -38,14 +40,16 @@ export const SettingsActionRow = memo(function SettingsActionRow({
         )}
 
         <View style={styles.center}>
-          <Typography variant='span' weight='light' style={styles.label} numberOfLines={1}>
+          <Typography variant='span' weight='regular' style={[styles.label,
+            { color: colors.advertisementHeaderTitle },
+          ]} numberOfLines={1}>
             {row.label}
           </Typography>
         </View>
 
         <View style={styles.right}>
           {row.value ? (
-            <Typography variant='span' weight='medium' style={[styles.valueText, { color: 'black' }]} numberOfLines={1}>
+            <Typography variant='span' weight='medium' style={[styles.valueText, { color: colors.advertisementHeaderTitle }]} numberOfLines={1}>
               {row.value}
             </Typography>
           ) : null}
@@ -63,7 +67,7 @@ export const SettingsActionRow = memo(function SettingsActionRow({
             </View>
           ) : null}
 
-          <SymbolView name={CHEVRON_RIGHT} size={s(16)} tintColor={chevronColor} />
+          <SymbolView name={CHEVRON_RIGHT} size={s(16)} tintColor={colors.advertisementHeaderTitle} />
         </View>
       </Pressable>
 
@@ -102,6 +106,7 @@ const styles = StyleSheet.create({
     fontSize: ms(15),
     lineHeight: ms(18),
     letterSpacing: -0.6,
+    color: 'black',
   },
   right: {
     flexDirection: 'row',

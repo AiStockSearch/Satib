@@ -61,7 +61,11 @@ export const AdvertisementFilterRow = memo(function AdvertisementFilterRow({
       >
         <Text style={styles.filterText}>{filterLabel}</Text>
         <SymbolView
-          name={{ ios: 'chevron.down', android: 'chevron_down', web: 'chevron_down' }}
+          name={
+            { ios: 'chevron.down', android: 'chevron_down', web: 'chevron_down' } as unknown as React.ComponentProps<
+              typeof SymbolView
+            >['name']
+          }
           size={16}
           tintColor={iconMuted}
         />

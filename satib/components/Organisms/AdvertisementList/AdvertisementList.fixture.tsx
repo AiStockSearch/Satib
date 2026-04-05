@@ -63,7 +63,7 @@ export default {
         ...itemBase,
         id: `ad-five-${i}`,
         title: `Объявление ${i + 1}`,
-        status: (i % 2 === 0 ? 'active' : 'moderation') as const,
+        status: i % 2 === 0 ? 'active' : 'moderation',
       }))}
       onPressAdvertise={noop}
       onPressEdit={noop}

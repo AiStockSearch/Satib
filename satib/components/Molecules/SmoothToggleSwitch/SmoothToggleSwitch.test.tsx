@@ -1,10 +1,8 @@
-import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
 import { SmoothToggleSwitch } from './SmoothToggleSwitch';
 
 jest.mock('react-native-reanimated', () => {
-  const React = require('react');
   const { View } = require('react-native');
   return {
     __esModule: true,

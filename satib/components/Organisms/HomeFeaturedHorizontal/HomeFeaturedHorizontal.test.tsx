@@ -13,7 +13,7 @@ const items: HomeSectionItem[] = [
 describe('HomeFeaturedHorizontal', () => {
   it('renders list and featured cards without relying on title text', () => {
     const { getByText, getByTestId } = render(
-      <HomeFeaturedHorizontal title='Подборка' items={items} onPressItem={() => undefined} />
+      <HomeFeaturedHorizontal items={items} onPressItem={() => undefined} />
     );
 
     expect(getByTestId('home-featured-horizontal')).toBeTruthy();
@@ -26,9 +26,7 @@ describe('HomeFeaturedHorizontal', () => {
 
   it('calls onPressItem with tapped item', () => {
     const onPressItem = jest.fn();
-    const { getByTestId } = render(
-      <HomeFeaturedHorizontal title='T' items={items} onPressItem={onPressItem} />
-    );
+    const { getByTestId } = render(<HomeFeaturedHorizontal items={items} onPressItem={onPressItem} />);
 
     fireEvent.press(getByTestId('home-offer-card-b'));
     expect(onPressItem).toHaveBeenCalledTimes(1);
@@ -37,7 +35,7 @@ describe('HomeFeaturedHorizontal', () => {
 
   it('renders empty list without crashing', () => {
     const { getByTestId, queryByTestId } = render(
-      <HomeFeaturedHorizontal title='Пусто' items={[]} onPressItem={() => undefined} />
+      <HomeFeaturedHorizontal items={[]} onPressItem={() => undefined} />
     );
 
     expect(getByTestId('home-featured-horizontal-list')).toBeTruthy();

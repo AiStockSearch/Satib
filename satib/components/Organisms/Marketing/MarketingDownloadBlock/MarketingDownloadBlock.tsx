@@ -6,6 +6,7 @@ import { AppImageBackground } from '@/components/Molecules/AppImage';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
+import { CtaButton } from '@/components/Molecules/CtaButton';
 import { SvgXml } from 'react-native-svg';
 import {
   MARKETING_DOWNLOAD_BG,
@@ -34,7 +35,12 @@ export const MarketingDownloadBlock = memo(function MarketingDownloadBlock({
     <AppImageBackground
       source={MARKETING_DOWNLOAD_BG}
       style={[styles.root, { backgroundColor: colors.marketingDownloadSurface }]}
-      contentFit='cover'
+      imageStyle={{
+        width: '100%',
+        height: 500,
+        borderRadius: ms(10),
+        backgroundColor: colors.marketingDownloadSurface,
+      }}
     >
       <View style={styles.content}>
         <Typography variant='heading2' weight='bold' style={styles.title}>
@@ -45,26 +51,16 @@ export const MarketingDownloadBlock = memo(function MarketingDownloadBlock({
         </Typography>
 
         <View style={styles.buttons}>
-          <Pressable
-            accessibilityRole='button'
-            onPress={onPressAppStore}
-            style={[styles.storeButton, { backgroundColor: colors.marketingDownloadStoreBg }]}
-          >
-            <SvgXml xml={MARKETING_DOWNLOAD_STORE_ICONS[0]} width={s(20)} height={s(24)} />
-            <Typography variant='button' weight='semibold'>
-              {appStoreLabel}
-            </Typography>
-          </Pressable>
-          <Pressable
-            accessibilityRole='button'
-            onPress={onPressGooglePlay}
-            style={[styles.storeButton, { backgroundColor: colors.marketingDownloadStoreBg }]}
-          >
-            <SvgXml xml={MARKETING_DOWNLOAD_STORE_ICONS[1]} width={s(23)} height={s(24)} />
-            <Typography variant='button' weight='semibold'>
-              {googlePlayLabel}
-            </Typography>
-          </Pressable>
+          <CtaButton 
+          variant='secondary'
+          size='m'
+          leftSlot={<SvgXml xml={MARKETING_DOWNLOAD_STORE_ICONS[0]} width={s(20)} height={s(24)} />} 
+          label={appStoreLabel} onPress={onPressAppStore} />
+          <CtaButton 
+          variant='secondary'
+          size='m'
+          leftSlot={<SvgXml xml={MARKETING_DOWNLOAD_STORE_ICONS[1]} width={s(23)} height={s(24)} />} 
+          label={googlePlayLabel} onPress={onPressGooglePlay} />
         </View>
       </View>
     </AppImageBackground>
@@ -76,12 +72,12 @@ const styles = StyleSheet.create({
     marginTop: vs(52),
     borderRadius: ms(16),
     marginHorizontal: s(16),
-    paddingTop: vs(35),
-    paddingBottom: vs(125),
-    paddingHorizontal: s(16),
+    // paddingTop: vs(35),
+    // paddingBottom: vs(125),
+    // paddingHorizontal: s(16),
     overflow: 'hidden',
-    minHeight: vs(400),
-    marginBottom: vs(52),
+    // minHeight: vs(400),
+    // marginBottom: vs(52),
   },
   content: {
     width: s(273),

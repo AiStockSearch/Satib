@@ -17,7 +17,7 @@ export const DEFAULT_BRIEF_HINT_TOAST_OPTIONS: ToastOptions = {
   animationConfig: { duration: 180 },
   isSwipeable: false,
   maxWidth: 280,
-  height: 40,
+  height: vs(20),
   disableShadow: false,
   styles: {
     pressable: {
@@ -29,7 +29,9 @@ export const DEFAULT_BRIEF_HINT_TOAST_OPTIONS: ToastOptions = {
     view: {
       paddingVertical: vs(2),
       paddingHorizontal: s(8),
-      minHeight: vs(20),
+      minHeight: vs(10),
+      justifyContent: 'center',
+      alignItems: 'center',
     },
     text: {
       fontSize: ms(10),
@@ -37,7 +39,7 @@ export const DEFAULT_BRIEF_HINT_TOAST_OPTIONS: ToastOptions = {
       color: L.body,
       padding: 0,
       textAlign: 'center',
-      flex: 0,
+      // flex: 0,
     },
   },
 };

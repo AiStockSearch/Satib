@@ -46,11 +46,11 @@ describe('LegalFooter', () => {
     );
 
     fireEvent.press(getByText('Политики конфиденциальности.'));
-    expect(mockNavigate).toHaveBeenCalledWith('Policy');
+    expect(mockNavigate).toHaveBeenCalledWith('Policy', { variant: 'privacy' });
     expect(mockNavigate).toHaveBeenCalledTimes(1);
   });
 
-  it('does not navigate for user agreement and public offer stubs', () => {
+  it('navigates to Policy with terms and offer variants for the other legal links', () => {
     mockNavigate.mockClear();
     const { getByText } = render(
       <LinguiProvider>
@@ -60,6 +60,8 @@ describe('LegalFooter', () => {
 
     fireEvent.press(getByText('Пользовательского соглашения'));
     fireEvent.press(getByText('условия публичной оферты.'));
-    expect(mockNavigate).not.toHaveBeenCalled();
+    expect(mockNavigate).toHaveBeenCalledTimes(2);
+    expect(mockNavigate).toHaveBeenNthCalledWith(1, 'Policy', { variant: 'terms' });
+    expect(mockNavigate).toHaveBeenNthCalledWith(2, 'Policy', { variant: 'offer' });
   });
 });
