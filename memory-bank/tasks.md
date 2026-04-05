@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-06 (`/build` follow-up: **listing-wizard** Lingui en.po + перенос эпика в § Reflect complete; **my-ads** MA-FU-M1…)
+**Updated**: 2026-04-05 (`/van` — backlog **LW category pickers → SearchableListModal**; ранее 2026-04-06: listing-wizard Lingui, my-ads)
 
 ## Archived (2026-04-06)
 
@@ -1064,6 +1064,13 @@
 
 ## Backlog (Future Sprints)
 
+- [ ] [high] [discovered-by: van 2026-04-05] [sync_rfc 2026-04-05] [step1_business 2026-04-05] [step2_scan 2026-04-05] [step3_data 2026-04-05] [step4_edge 2026-04-05] [generate_rfc 2026-04-06] **Listing wizard — шаг 1 «Адрес на карте» (Yandex + поиск + геолокация «Я»):** сейчас в UI — `ListingWizardStepPlaceholder`; черновик уже содержит `draft.location` (`latitude` / `longitude` / `addressLabel`). Нужно: **карта** (приоритет **react-native-yamap**, fallback как в `CategoryFiltersMapPicker` — см. ADR `adr-20260326-category-filters-map-picker-yandex-google-fallback.md`, R&D `memory-bank/creative/rnd-category-filters-map-picker-map-providers.md`); **поле поиска сверху** с иерархией **страна → город → адрес → дом**; режим карты и HTTP vs backend — **Open questions** в RFC. Синхронизация **Назад/Вперёд:** `listingWizardReducer` + `draft.location`; шаг 1 — компонент/Triple Split, `CreateListing.screen.tsx` для `item === 1`. **RFC:** `memory-bank/rfc/rfc-listing-wizard-address-map-2026-04-05.md` (**Status:** `synced`, **§ Execution Plan**). **Hub:** `memory-bank/features/listing-wizard-address-map-2026-04-05/README.md`. Scope: `mobile` | `tests` | `i18n` | `docs` · task_id: **`listing-wizard-address-map-2026-04-05`** · **Next:** **`/build`** по **LW-ADDR-A** → **E** (опционально **`/microtasks`** для дробления).
+  - [ ] **LW-ADDR-A.** Типы `AddressSearchPort` + mock/stub + unit-тесты (depends: —)
+  - [ ] **LW-ADDR-B.** Каркас UI шага 1 + `testID` + стили (depends: A)
+  - [ ] **LW-ADDR-C.** Pick-only карта + YaMap.init + маркер «Я» + fallback ADR (depends: B)
+  - [ ] **LW-ADDR-D.** Поиск: debounce, abort/requestId, `DRAFT_SET_LOCATION`, reverse на тап/гео (depends: A, C)
+  - [ ] **LW-ADDR-E.** `isListingWizardStep1Valid` + guard «Далее»/свайп + RNTL + Lingui (depends: D)
+
 - [x] [medium] [discovered-by: adr-20260405-listing-wizard] **Мастер «Разместить объявление» (7 шагов)** — перенесено в § **Active Tasks** → **`listing-wizard-2026-04-05`** (**LW-M1–M8**) после **`/sync_rfc` 2026-04-06**. Scope: `mobile`.
 
 - [ ] [low] [discovered-by: microtasks] **Listing wizard:** при росте `CreateListing.screen.tsx` (>~200 LOC или тяжёлый `renderItem`) — вынести шаги в `screens/CreateListing/components/ListingWizardStep*` + colocation (playbook). Scope: `mobile` | `refactor` · task_id `listing-wizard-2026-04-05`.
@@ -1077,6 +1084,8 @@
 - [ ] [medium] [discovered-by: step2_scan] **Listing wizard step 0 — модель черновика под N-уровневое дерево:** спецификация в RFC § **Data Contracts (`/step3_data`)**: `categoryPath` + **`DRAFT_SET_CATEGORY_PATH`**, опционально shim `categoryId`/`subcategoryId`; обобщение **E3**. Реализация = **LW-S0** / **`/build`**. Scope: `satib/features/listing-wizard` | `tests` · task_id **`listing-wizard-2026-04-05`**.
 
 - [ ] [low] [discovered-by: step4_edge] **LW-S0 DoD:** перед merge PR закрыть матрицу **A-S0-1…6** и smoke по **E12–E14**, **E21** из RFC § Edge (шаг 0). Scope: `tests` | `mobile` · task_id **`listing-wizard-2026-04-05`**.
+
+- [ ] [medium] [discovered-by: van 2026-04-05] **Listing wizard — три слота категорий на шаблоне `SearchableListModal`:** слоты **0 / 1 / 2** (`ListingWizardCategoryPickersProvider` → `ListingWizardCategoryPickersModals`) сейчас рендерят **`ListingWizardCategoryDrillModal`** (`ModalWrapper` + `ModalOptionRow`, drill по префиксу). Нужно **выровнять UX/каркас** с **`satib/components/Modal/SearchableListModal`** (поиск, `FlatList`, те же стили карточки/хедера), сохранив поведение: **лист** → `onLeafPath` + закрытие; **не лист** → углубление без закрытия; кнопка закрытия хедера = **назад** по префиксу или выход (как сейчас в drill). Технически: либо **расширение API** `SearchableListModal` (например, режим drill / кастомный `onPressItem`), либо **локальная обёртка** с переиспользованием `SearchableListModal.screen`/стилей без поломки single-select сценариев. Scope: `mobile` | `tests` · task_id **`listing-wizard-2026-04-05`** (post-v1 UX) · см. `ListingWizardCategoryPickersContext.tsx`, `ListingWizardCategoryDrillModal.tsx`.
 
 - [ ] [low] [discovered-by: microtasks] **«Мои объявления» — пятая строка статуса в модалке** (отдельно от «Активные», напр. «Рекламируется»): решение продукта → `useAdvertisementStatusListItems` + query `GET /ads/my` · task_id `my-ads-screen-followup-2026-04-05` · RFC § Business requirements.
 - [ ] [low] [discovered-by: microtasks] **Экран `Advertisement`:** `Advertisement.screen.tsx` — кандидат на дробление (organisms / вынесение списка) при росте scope; не блокирует MA-FU-M1–M7. Scope: `mobile` | `docs`.
