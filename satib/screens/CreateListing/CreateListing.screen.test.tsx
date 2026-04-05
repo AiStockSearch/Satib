@@ -84,4 +84,19 @@ describe('CreateListingView', () => {
     expect(onPressSecondaryCta).toHaveBeenCalledTimes(1);
     expect(onPressPrimaryCta).toHaveBeenCalledTimes(1);
   });
+
+  it('pager FlatList has seven steps, horizontal paging, initial index 0', () => {
+    const { UNSAFE_getByType } = setup();
+    const list = UNSAFE_getByType(FlatList);
+    expect(list.props.data).toEqual([0, 1, 2, 3, 4, 5, 6]);
+    expect(list.props.initialScrollIndex).toBe(0);
+    expect(list.props.pagingEnabled).toBe(true);
+    expect(list.props.horizontal).toBe(true);
+  });
+
+  it('omits getItemLayout when pageWidth is 0', () => {
+    const { UNSAFE_getByType } = setup({ pageWidth: 0 });
+    const list = UNSAFE_getByType(FlatList);
+    expect(list.props.getItemLayout).toBeUndefined();
+  });
 });
