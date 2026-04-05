@@ -1,3 +1,8 @@
+## `/build` — **listing-wizard-2026-04-05** — FlatList matrix (RFC test plan) (2026-04-06)
+
+- **`CreateListing.screen.test.tsx`:** **`UNSAFE_getByType(FlatList)`** — **`data` = 0…6**, **`initialScrollIndex` 0**, **`pagingEnabled`**, **`horizontal`**; при **`pageWidth` 0** — **`getItemLayout`** не передаётся (E2 / layout guard).
+- **Проверка:** `pnpm exec jest screens/CreateListing/CreateListing.screen.test.tsx` в `satib/` — **7** tests, exit **0**.
+
 ## `/build` — **listing-wizard-2026-04-05** — `ListingWizardStepPlaceholder` RNTL (2026-04-06)
 
 - **`ListingWizardStepPlaceholder.test.tsx`:** колокация с компонентом; **`renderWithRestyle`** — **`testID`**, **`accessibilityLabel`**, текст заголовка и **`…`**.
