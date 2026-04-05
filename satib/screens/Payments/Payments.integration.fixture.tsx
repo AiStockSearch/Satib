@@ -47,9 +47,18 @@ function buildProps(overrides: Partial<PaymentsViewProps> = {}): PaymentsViewPro
     ],
     selectedSortId: 'new',
     items: sampleItems,
+    searchValue: '',
+    searchModalVisible: false,
+    isRefreshing: false,
+    isLoadingMore: false,
     onPressBack: () => undefined,
     onSelectSorting: () => undefined,
     onPressSearch: () => undefined,
+    onCloseSearchModal: () => undefined,
+    onApplySearch: () => undefined,
+    onPressItem: () => undefined,
+    onRefresh: () => undefined,
+    onLoadMore: () => undefined,
     ...overrides,
   };
 }

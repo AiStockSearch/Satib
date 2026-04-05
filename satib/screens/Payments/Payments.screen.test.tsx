@@ -62,10 +62,7 @@ jest.mock('@/components/Molecules/SortSelectWithSearch', () => {
   };
 });
 
-jest.mock('./components/PaymentsSearchModal', () => {
-  const React = require('react');
-  return { PaymentsSearchModal: () => null };
-});
+jest.mock('./components/PaymentsSearchModal', () => ({ PaymentsSearchModal: () => null }));
 
 function buildProps(overrides: Partial<PaymentsViewProps> = {}): PaymentsViewProps {
   const items: PaymentItemModel[] = [
@@ -99,6 +96,10 @@ function buildProps(overrides: Partial<PaymentsViewProps> = {}): PaymentsViewPro
     onCloseSearchModal: jest.fn(),
     onApplySearch: jest.fn(),
     onPressItem: jest.fn(),
+    isRefreshing: false,
+    isLoadingMore: false,
+    onRefresh: jest.fn(),
+    onLoadMore: jest.fn(),
     ...overrides,
   };
 }

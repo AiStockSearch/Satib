@@ -1,7 +1,9 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
+import { useTheme } from '@shopify/restyle';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 
 import type { PaymentItemModel } from '../../Payments.types';
@@ -12,6 +14,10 @@ type PaymentHistoryCardProps = {
 };
 
 export const PaymentHistoryCard = memo(function PaymentHistoryCard({ item, onPress }: PaymentHistoryCardProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = useMemo(() => createStyles(theme.colors), [theme.colors]);
+  const detailsTitleColor = item.detailsTitleColor ?? theme.colors.paymentHistoryDetailsLink;
+
   return (
     <Pressable
       onPress={onPress}
@@ -36,7 +42,7 @@ export const PaymentHistoryCard = memo(function PaymentHistoryCard({ item, onPre
 
       <View style={styles.detailsRow}>
         {item.detailsTitle ? (
-          <Typography weight='regular' numberOfLines={2} style={[styles.detailsTitle, { color: item.detailsTitleColor ?? 'rgb(90,154,199)' }]} numberOfLines={1}>
+          <Typography weight='regular' numberOfLines={2} style={[styles.detailsTitle, { color: detailsTitleColor }]}>
             {item.detailsTitle}
           </Typography>
         ) : null}
@@ -59,75 +65,75 @@ export const PaymentHistoryCard = memo(function PaymentHistoryCard({ item, onPre
   );
 });
 
-const styles = StyleSheet.create({
-  detailsRow: {
-    marginTop: vs(10),
-    gap: s(4),
-  },
-  metaRow: {
-    gap: s(2),
-    marginTop: vs(10),
-  },
-  card: {
-    borderRadius: 12,
-    backgroundColor: 'white',
-    paddingHorizontal: s(14),
-    paddingVertical: vs(12),
-  },
-  cardInteractive: {
-    // small affordance that it is tappable
-    borderWidth: 1,
-    borderColor: 'hsla(0, 0%, 0%, 0.06)',
-  },
-  topRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    justifyContent: 'space-between',
-  },
-  title: {
-    color: 'rgb(47,48,50)',
-    fontSize: s(14),
-    fontWeight: '500',
-    lineHeight: s(14),
-    letterSpacing: -s(0.25),
-  },
-  amountWrap: {
-    flexDirection: 'column',
-    gap: s(4),
-  },
-  amount: {
-    color: 'rgb(58,59,61)',
-    fontSize: s(14),
-    textTransform: 'uppercase',
-    textAlign: 'right',
-    fontWeight: '500',
-    lineHeight: s(14),
-  },
-  balance: {
-    color: 'rgb(58,59,61)',
-    fontSize: s(12),
-    textAlign: 'right',
-    fontWeight: '500',
-    lineHeight: s(12),
-  },
-  detailsTitle: {
-    color: 'rgb(76,177,243)',
-    fontSize: s(12),
-    fontWeight: '500',
-    lineHeight: s(12),
-    letterSpacing: -s(0.25),
-  },
-  validUntil: {
-    color: 'hsla(0, 0%, 0%, 0.45)',
-    fontSize: s(12),
-    fontWeight: '400',
-    lineHeight: s(12),
-  },
-  metaText: {
-    color: 'hsla(0, 0%, 0%, 0.35)',
-    fontSize: s(12),
-    fontWeight: '400',
-    lineHeight: s(12),
-  },
-});
-
+function createStyles(colors: AppRestyleTheme['colors']) {
+  return StyleSheet.create({
+    detailsRow: {
+      marginTop: vs(10),
+      gap: s(4),
+    },
+    metaRow: {
+      gap: s(2),
+      marginTop: vs(10),
+    },
+    card: {
+      borderRadius: 12,
+      backgroundColor: colors.paymentHistoryCardSurface,
+      paddingHorizontal: s(14),
+      paddingVertical: vs(12),
+    },
+    cardInteractive: {
+      borderWidth: 1,
+      borderColor: colors.paymentHistoryCardBorderSubtle,
+    },
+    topRow: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      justifyContent: 'space-between',
+    },
+    title: {
+      color: colors.paymentHistoryTitle,
+      fontSize: s(14),
+      fontWeight: '500',
+      lineHeight: s(14),
+      letterSpacing: -s(0.25),
+    },
+    amountWrap: {
+      flexDirection: 'column',
+      gap: s(4),
+    },
+    amount: {
+      color: colors.paymentHistoryAmountDefault,
+      fontSize: s(14),
+      textTransform: 'uppercase',
+      textAlign: 'right',
+      fontWeight: '500',
+      lineHeight: s(14),
+    },
+    balance: {
+      color: colors.paymentHistoryBalance,
+      fontSize: s(12),
+      textAlign: 'right',
+      fontWeight: '500',
+      lineHeight: s(12),
+    },
+    detailsTitle: {
+      color: colors.paymentHistoryDetailsLink,
+      fontSize: s(12),
+      fontWeight: '500',
+      lineHeight: s(12),
+      letterSpacing: -s(0.25),
+    },
+    validUntil: {
+      color: colors.paymentHistoryValidUntil,
+      fontSize: s(12),
+      fontWeight: '400',
+      lineHeight: s(12),
+    },
+    metaText: {
+      color: colors.paymentHistoryMeta,
+      fontSize: s(12),
+      fontWeight: '400',
+      lineHeight: s(12),
+    },
+  });
+}

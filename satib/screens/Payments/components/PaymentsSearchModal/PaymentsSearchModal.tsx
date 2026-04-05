@@ -8,7 +8,7 @@ import { CtaButton } from '@/components/Molecules/CtaButton';
 import { AppTextField } from '@/components/Molecules/AppTextField';
 import { ModalAppHeader } from '@/components/Molecules/Modal';
 import type { AppRestyleTheme } from '@/theme';
-import { s, vs } from '@/utils/scale';
+import { vs } from '@/utils/scale';
 import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
 
 import type { PaymentsSearchModalProps } from './PaymentsSearchModal.types';

@@ -1,13 +1,14 @@
 import React, { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useTheme } from '@shopify/restyle';
 
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
 import type { SortSelectOption } from '@/components/Molecules/SortSelectWithSearch';
-import { useColorScheme } from '@/components/useColorScheme';
 import { useUserMeBalanceQuery, usersApi } from '@/api/users';
+import type { AppRestyleTheme } from '@/theme';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import type { AppStackParamList } from '@/navigation/types';
 
@@ -81,7 +82,14 @@ function computePromotionUi(meta: Record<string, unknown> | null): { title?: str
   return { title };
 }
 
-function mapTxToPaymentItem(i18n: any, tx: BalanceTx, balanceAfter: number): PaymentItemModel {
+type PaymentAmountSemantic = { positive: string; negative: string };
+
+function mapTxToPaymentItem(
+  i18n: any,
+  tx: BalanceTx,
+  balanceAfter: number,
+  amountSemantic: PaymentAmountSemantic
+): PaymentItemModel {
   const amount = typeof tx.amount === 'number' && Number.isFinite(tx.amount) ? tx.amount : 0;
   const isPositive = amount >= 0;
   const amountText = `${isPositive ? '' : '-'}${new Intl.NumberFormat('ru-RU').format(Math.abs(Math.floor(amount)))} ${i18n._(t`сум`)}`;
@@ -122,7 +130,7 @@ function mapTxToPaymentItem(i18n: any, tx: BalanceTx, balanceAfter: number): Pay
     id: tx.id,
     title,
     amountText,
-    amountColor: isPositive ? 'rgb(144,205,168)' : 'rgb(180,107,120)',
+    amountColor: isPositive ? amountSemantic.positive : amountSemantic.negative,
     balanceText: `${new Intl.NumberFormat('ru-RU').format(balanceAfter)} ${i18n._(t`сум`)}`,
     detailsTitle,
     validUntilText,
@@ -135,8 +143,15 @@ function mapTxToPaymentItem(i18n: any, tx: BalanceTx, balanceAfter: number): Pay
 
 export const PaymentsScreen = memo(function PaymentsScreen() {
   const { i18n } = useLingui();
-  const scheme = useColorScheme();
+  const theme = useTheme<AppRestyleTheme>();
   const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
+  const paymentAmountSemantic = useMemo(
+    () => ({
+      positive: theme.colors.paymentsTransactionAmountPositive,
+      negative: theme.colors.paymentsTransactionAmountNegative,
+    }),
+    [theme.colors.paymentsTransactionAmountNegative, theme.colors.paymentsTransactionAmountPositive]
+  );
   const [selectedSortId, setSelectedSortId] = useState('new');
   const order = selectedSortId === 'old' ? 'asc' : 'desc';
   const balanceQuery = useUserMeBalanceQuery({ select: 'transactions', order, limit: 20 });
@@ -179,7 +194,7 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
       let running = startBalance;
       const mapped = txs.map((tx, idx) => {
         running += signedAmounts[idx] ?? 0;
-        const item = mapTxToPaymentItem(i18n, tx, running);
+        const item = mapTxToPaymentItem(i18n, tx, running, paymentAmountSemantic);
         return { ...item, amountValue: signedAmounts[idx] ?? 0 };
       });
       setRawItems(mapped);
@@ -187,14 +202,14 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
       let running = walletBalance;
       const mapped = txs.map((tx, idx) => {
         const amountValue = signedAmounts[idx] ?? 0;
-        const item = mapTxToPaymentItem(i18n, tx, running);
+        const item = mapTxToPaymentItem(i18n, tx, running, paymentAmountSemantic);
         running -= signedAmounts[idx] ?? 0;
         return { ...item, amountValue };
       });
       setRawItems(mapped);
     }
     setNextCursor(typeof data?.nextCursor === 'string' && data.nextCursor.length > 0 ? data.nextCursor : null);
-  }, [balanceQuery.data, i18n, order]);
+  }, [balanceQuery.data, i18n, order, paymentAmountSemantic]);
 
   const onPressBack = useCallback(() => {
     if (navigation.canGoBack()) {
@@ -246,7 +261,7 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
       setRawItems((prev) => [
         ...prev,
         ...txs.map((tx) => {
-          const item = mapTxToPaymentItem(i18n, tx, walletBalance);
+          const item = mapTxToPaymentItem(i18n, tx, walletBalance, paymentAmountSemantic);
           const amountValue = typeof tx.amount === 'number' && Number.isFinite(tx.amount) ? Math.floor(tx.amount) : 0;
           return { ...item, amountValue };
         }),
@@ -255,7 +270,7 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
     } finally {
       setIsLoadingMore(false);
     }
-  }, [i18n, isLoadingMore, nextCursor, order]);
+  }, [i18n, isLoadingMore, nextCursor, order, paymentAmountSemantic]);
 
   const items = useMemo(() => {
     const q = searchValue.trim().toLowerCase();
@@ -278,7 +293,7 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
 
   const viewProps = useMemo<PaymentsViewProps>(
     () => ({
-      screenBg: scheme === 'dark' ? 'hsla(0, 0%, 100%, 0.03)' : 'rgb(243,244,246)',
+      screenBg: theme.colors.paymentsScreenCanvas,
       headerTitle: i18n._(t`Платежи`),
       filterLabel: `${i18n._(t`Сортировать по`)}`,
       filterDescription: selectedSortLabel,
@@ -311,12 +326,12 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
       onLoadMore,
       onPressBack,
       onRefresh,
-      scheme,
       searchModalVisible,
       searchValue,
       selectedSortId,
       selectedSortLabel,
       sortOptions,
+      theme.colors.paymentsScreenCanvas,
     ]
   );
 

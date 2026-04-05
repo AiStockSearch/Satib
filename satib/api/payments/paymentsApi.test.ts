@@ -9,8 +9,8 @@ jest.mock('@/api/http/axiosClient', () => {
   return {
     createAuthenticatedAxiosClient: jest.fn(() => {
       const http: Partial<AxiosInstance> = {
-        post: mockPost,
-        get: mockGet,
+        post: mockPost as AxiosInstance['post'],
+        get: mockGet as AxiosInstance['get'],
       };
       return http as AxiosInstance;
     }),
