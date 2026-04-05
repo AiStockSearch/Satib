@@ -1,6 +1,6 @@
 # Active Context
 
-**Updated:** 2026-04-06 (`/build` **listing-wizard** FlatList 7-step + `getItemLayout` guard RNTL; ранее placeholder / `CreateListingView` / **my-ads** contracts)
+**Updated:** 2026-04-06 (`/build` **listing-wizard** `CreateListing.integration` RNTL (full tree); ранее FlatList matrix / placeholder / **my-ads** contracts)
 
 ## Current Focus
 

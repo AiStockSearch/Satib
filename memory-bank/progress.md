@@ -1,3 +1,8 @@
+## `/build` — **listing-wizard-2026-04-05** — `CreateListing` integration RNTL (2026-04-06)
+
+- **`CreateListing.integration.test.tsx`:** без мока **`CreateListing.screen`** — **`renderWithRestyle`** + **`LinguiProvider`** + реальный **`CreateListingConnected`**; хедер / шаг 0 / **Next**; смена заголовка после **Next**; **`ui:bottom-tabs:hide|show`**; 6× **Next** → **Publish** → **`showBriefHintToast`**.
+- **Проверка:** `pnpm exec jest --testPathPattern='listing-wizard|CreateListing'` в `satib/` — **7** suites / **37** tests, exit **0**.
+
 ## `/build` — **listing-wizard-2026-04-05** — FlatList matrix (RFC test plan) (2026-04-06)
 
 - **`CreateListing.screen.test.tsx`:** **`UNSAFE_getByType(FlatList)`** — **`data` = 0…6**, **`initialScrollIndex` 0**, **`pagingEnabled`**, **`horizontal`**; при **`pageWidth` 0** — **`getItemLayout`** не передаётся (E2 / layout guard).
