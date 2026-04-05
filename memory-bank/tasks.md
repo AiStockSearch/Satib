@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
-**Status**: ▶ **`react-cosmos-coverage-max-2026-04-06`** (Phase 0 закрыт → **CC-W1.1**) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8  
-**Updated**: 2026-04-05 (`/build` → **CC-M0.1–M0.4** ✅; очередь + инвентаризация в hub; следующий шаг: **CC-W1.1**)
+**Status**: ▶ **`react-cosmos-coverage-max-2026-04-06`** (**CC-W1.1–W1.4** ✅ → следующая волна **CC-W2.x**) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8  
+**Updated**: 2026-04-05 (`/build` → **CC-W1** ✅: 10 фикстур + `satib/cosmos/cc-w1-wave1.fixture.test.tsx`; hub **102** / **70**; gate `tsc` + полный `pnpm test` — **242** suite / **943** test)
 
 ## Reflect complete (2026-04-05)
 
@@ -168,13 +168,13 @@
 
   #### Phase 1..N — волна 1 (RFC Wn.1–Wn.4; эталон для волн 2+)
 
-  - [ ] **CC-W1.1** `docs` + `mobile` — **Волна 1:** из таблицы выбрать **8–15** компонентов (по `priority`), проставить `wave=1`, статус «в работе»; пути не пересекаются с allowlist. **depends:** CC-M0.3 · **DoD:** строки таблицы обновлены; список путей волны 1 читается из README.
+  - [x] **CC-W1.1** `docs` + `mobile` — **Волна 1:** из таблицы выбрать **8–15** компонентов (по `priority`), проставить `wave=1`, статус «в работе»; пути не пересекаются с allowlist. **depends:** CC-M0.3 · **DoD:** строки таблицы обновлены; список путей волны 1 читается из README. — **`/build` 2026-04-05:** **10** путей, `priority` **P1**, `wave` **1**, `notes` **CC-W1**.
 
-  - [ ] **CC-W1.2** `mobile` + `tests` — **Волна 1:** для каждого пути — колокированный `*.fixture.tsx`, **`export default { … }`**, минимум **Default**; loading/error по смыслу; при Render Error — `satib/App.cosmos.tsx` или локальный wrapper. **depends:** CC-W1.1 · **DoD:** ручной **`pnpm cosmos`** на новых фикстурах волны 1 без падения.
+  - [x] **CC-W1.2** `mobile` + `tests` — **Волна 1:** для каждого пути — колокированный `*.fixture.tsx`, **`export default { … }`**, минимум **Default**; loading/error по смыслу; при Render Error — `satib/App.cosmos.tsx` или локальный wrapper. **depends:** CC-W1.1 · **DoD:** ручной **`pnpm cosmos`** на новых фикстурах волны 1 без падения. — **`/build` 2026-04-05:** колокированные `*.fixture.tsx` для перечисленных 10; **ручной Cosmos** — по чеклисту перед merge.
 
-  - [ ] **CC-W1.3** `tests` — **Волна 1:** Jest — колокированный `*.fixture.test.tsx` **или** агрегатор в `satib/cosmos/`; монтирование вариантов по RFC § Edge Cases (`jestMount` all/subset в таблице). **depends:** CC-W1.2 · **DoD:** тесты волны 1 green; `pnpm test` не регрессирует.
+  - [x] **CC-W1.3** `tests` — **Волна 1:** Jest — колокированный `*.fixture.test.tsx` **или** агрегатор в `satib/cosmos/`; монтирование вариантов по RFC § Edge Cases (`jestMount` all/subset в таблице). **depends:** CC-W1.2 · **DoD:** тесты волны 1 green; `pnpm test` не регрессирует. — **`/build` 2026-04-05:** `satib/cosmos/cc-w1-wave1.fixture.test.tsx` + мок `expo-symbols`.
 
-  - [ ] **CC-W1.4** `docs` + `tests` — **Волна 1:** gate **`pnpm exec tsc --noEmit`** + полный **`pnpm test`**; обновить таблицу (волна 1 done); строка в **`memory-bank/progress.md`** (или README changelog). **depends:** CC-W1.3 · **DoD:** `tsc` + `pnpm test` exit **0**; статус волны 1 зафиксирован.
+  - [x] **CC-W1.4** `docs` + `tests` — **Волна 1:** gate **`pnpm exec tsc --noEmit`** + полный **`pnpm test`**; обновить таблицу (волна 1 done); строка в **`memory-bank/progress.md`** (или README changelog). **depends:** CC-W1.3 · **DoD:** `tsc` + `pnpm test` exit **0**; статус волны 1 зафиксирован. — **`/build` 2026-04-05:** сводка в hub (102/70) + `progress.md`.
 
   #### Phase Z — закрытие эпика (RFC Z.1–Z.2)
 

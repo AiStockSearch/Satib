@@ -7,7 +7,7 @@
 ## Ссылки
 
 - Политика новых UI-фикстур: `memory-bank/progress.md` § SC-M7  
-- Образец Jest-smoke: `satib/cosmos/sc-m6-screen-decomposition.fixture.test.tsx`  
+- Образец Jest-smoke: `satib/cosmos/sc-m6-screen-decomposition.fixture.test.tsx`, волна 1 эпика: `satib/cosmos/cc-w1-wave1.fixture.test.tsx`  
 - Restyle в тестах: `satib/test-utils/renderWithRestyle.tsx`  
 - Cosmos: `satib/App.cosmos.tsx`, `memory-bank/systemPatterns.md` (React Cosmos)
 
@@ -20,8 +20,8 @@
 | Метрика | Значение |
 |---------|----------|
 | Кандидатов (строк в таблице) | **172** |
-| Уже с колокированной `*.fixture.tsx` | **92** |
-| Без фикстуры (очередь на Cosmos + Jest) | **80** |
+| Уже с колокированной `*.fixture.tsx` | **102** |
+| Без фикстуры (очередь на Cosmos + Jest) | **70** |
 
 Колонки **priority** / **wave** заполняются при планировании волн (**CC-W1.1** и далее). **jestMount:** по умолчанию `all` (RFC § Edge Cases); для будущих тяжёлых фикстур — `subset` + причина в **notes**.
 
@@ -60,7 +60,7 @@
 | `satib/components/Molecules/AuthSegmentedTabs/AuthSegmentedTabs.tsx` | yes | — | — | all | |
 | `satib/components/Molecules/AvatarUpload/AvatarUpload.connected.tsx` | no | — | — | — | |
 | `satib/components/Molecules/AvatarUpload/AvatarUpload.view.tsx` | no | — | — | — | |
-| `satib/components/Molecules/ChatListRowMetaRight/ChatListRowMetaRight.tsx` | no | — | — | — | |
+| `satib/components/Molecules/ChatListRowMetaRight/ChatListRowMetaRight.tsx` | yes | P1 | 1 | all | CC-W1 |
 | `satib/components/Molecules/ConditionSegmentedControl/ConditionSegmentedControl.tsx` | yes | — | — | all | |
 | `satib/components/Molecules/CtaButton/CtaButton.tsx` | yes | — | — | all | |
 | `satib/components/Molecules/FilterSelectField/FilterSelectField.tsx` | yes | — | — | all | |
@@ -82,9 +82,9 @@
 | `satib/components/Molecules/MapPriceBubbleMarker/MapPriceBubbleMarker.tsx` | yes | — | — | all | |
 | `satib/components/Molecules/MarketingContactsButton/MarketingContactsButton.tsx` | yes | — | — | all | |
 | `satib/components/Molecules/MarketingContactsRow/MarketingContactsRow.tsx` | yes | — | — | all | |
-| `satib/components/Molecules/Modal/ModalAppHeader.tsx` | no | — | — | — | |
-| `satib/components/Molecules/Modal/ModalButtonRow.tsx` | no | — | — | — | |
-| `satib/components/Molecules/Modal/ModalOptionRow.tsx` | no | — | — | — | |
+| `satib/components/Molecules/Modal/ModalAppHeader.tsx` | yes | P1 | 1 | all | CC-W1 |
+| `satib/components/Molecules/Modal/ModalButtonRow.tsx` | yes | P1 | 1 | all | CC-W1 |
+| `satib/components/Molecules/Modal/ModalOptionRow.tsx` | yes | P1 | 1 | all | CC-W1 |
 | `satib/components/Molecules/Modal/ModalState.tsx` | no | — | — | — | |
 | `satib/components/Molecules/ModalTextField/ModalTextField.tsx` | yes | — | — | all | |
 | `satib/components/Molecules/NumericRangeInputs/NumericRangeInputs.tsx` | yes | — | — | all | |
@@ -109,11 +109,11 @@
 | `satib/components/Organisms/FilterAccordionBlock/FilterAccordionBlock.tsx` | yes | — | — | all | |
 | `satib/components/Organisms/HomeAccordionBlock/HomeAccordionBlock.tsx` | yes | — | — | all | |
 | `satib/components/Organisms/HomeAccordionParallaxCarousel/HomeAccordionParallaxCarousel.tsx` | no | — | — | — | |
-| `satib/components/Organisms/HomeBlockLoadingState/HomeBlockLoadingState.tsx` | no | — | — | — | |
+| `satib/components/Organisms/HomeBlockLoadingState/HomeBlockLoadingState.tsx` | yes | P1 | 1 | all | CC-W1 |
 | `satib/components/Organisms/HomeFeaturedHorizontal/HomeFeaturedHorizontal.tsx` | yes | — | — | all | |
-| `satib/components/Organisms/HomeGlobalEmptyState/HomeGlobalEmptyState.tsx` | no | — | — | — | |
+| `satib/components/Organisms/HomeGlobalEmptyState/HomeGlobalEmptyState.tsx` | yes | P1 | 1 | all | CC-W1 |
 | `satib/components/Organisms/HomeHeroCarousel/HomeHeroCarousel.tsx` | yes | — | — | all | |
-| `satib/components/Organisms/HomeInitialLoadingState/HomeInitialLoadingState.tsx` | no | — | — | — | |
+| `satib/components/Organisms/HomeInitialLoadingState/HomeInitialLoadingState.tsx` | yes | P1 | 1 | all | CC-W1 |
 | `satib/components/Organisms/HomeOffersGrid/HomeOffersGrid.tsx` | yes | — | — | all | |
 | `satib/components/Organisms/HomeRecommendationsGrid/HomeRecommendationsGrid.tsx` | yes | — | — | all | |
 | `satib/components/Organisms/HomeRecommendationsLoadMore/HomeRecommendationsLoadMore.tsx` | yes | — | — | all | |
@@ -146,8 +146,8 @@
 | `satib/components/Organisms/Marketing/MarketingDownloadBlock/MarketingDownloadBlock.tsx` | yes | — | — | all | |
 | `satib/components/Organisms/Marketing/MarketingFeaturesBlock/MarketingFeaturesBlock.tsx` | yes | — | — | all | |
 | `satib/components/Organisms/Marketing/MarketingMapBlock/MarketingMapBlock.tsx` | yes | — | — | all | |
-| `satib/components/Organisms/Marketing/MarketingMapBlock/MarketingMapCaption.tsx` | no | — | — | — | |
-| `satib/components/Organisms/Marketing/MarketingMapBlock/MarketingMapPin.tsx` | no | — | — | — | |
+| `satib/components/Organisms/Marketing/MarketingMapBlock/MarketingMapCaption.tsx` | yes | P1 | 1 | all | CC-W1 |
+| `satib/components/Organisms/Marketing/MarketingMapBlock/MarketingMapPin.tsx` | yes | P1 | 1 | all | CC-W1 |
 | `satib/components/Organisms/Marketing/MarketingRequisitesBlock/MarketingRequisitesBlock.tsx` | yes | — | — | all | |
 | `satib/components/Organisms/Marketing/MarketingValuesBlock/MarketingValuesBlock.tsx` | yes | — | — | all | |
 | `satib/components/Organisms/PriceFilterBlock/PriceFilterBlock.tsx` | yes | — | — | all | |
@@ -189,7 +189,7 @@
 | `satib/screens/HowToOrder/components/HowToOrderContent.tsx` | no | — | — | — | |
 | `satib/screens/HowToOrder/components/HowToOrderStepSection.tsx` | no | — | — | — | |
 | `satib/screens/HowToOrder/components/HowToOrderSupportCard.tsx` | no | — | — | — | |
-| `satib/screens/HowToOrder/components/InfoNote.tsx` | no | — | — | — | |
+| `satib/screens/HowToOrder/components/InfoNote.tsx` | yes | P1 | 1 | all | CC-W1 |
 | `satib/screens/NotFound/components/NotFoundContent.tsx` | no | — | — | — | |
 | `satib/screens/NotFound/components/NotFoundIllustration.tsx` | yes | — | — | all | |
 | `satib/screens/Notifications/components/NotificationFeedItem/NotificationFeedItem.tsx` | yes | — | — | all | |

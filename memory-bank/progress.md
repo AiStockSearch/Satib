@@ -1,6 +1,14 @@
 ## /build — last verification (rolling)
 
-- **`satib/`:** `pnpm exec tsc --noEmit` + **`pnpm exec jest screens/ChatDialog/ChatDialog.screen.test.tsx`** — exit **0** после **`/build` 2026-04-05** (хотфикс `ChatDialogComposer` + Phase 0 Cosmos). Полный **`pnpm test`** — повторить перед волной **CC-W1.4**.
+- **`satib/`:** `pnpm exec tsc --noEmit` + полный **`pnpm test`** — выполнить после крупных правок; последний зафиксированный прогон см. § **CC-W1** ниже.
+
+## /build — **`react-cosmos-coverage-max-2026-04-06`** **CC-W1.1–W1.4** (волна 1, 2026-04-05)
+
+- **Hub:** `memory-bank/features/react-cosmos-coverage-max/README.md` — сводка **102** с `*.fixture.tsx` / **70** без; **10** строк волны 1: `hasFixture=yes`, `priority=P1`, `wave=1`, `jestMount=all`, `notes=CC-W1`.
+- **Фикстуры:** колокированные `*.fixture.tsx` для `ChatListRowMetaRight`, `ModalButtonRow` / `ModalOptionRow` / `ModalAppHeader`, `HomeBlockLoadingState`, `HomeInitialLoadingState`, `HomeGlobalEmptyState`, `InfoNote`, `MarketingMapCaption`, `MarketingMapPin`.
+- **Jest:** `satib/cosmos/cc-w1-wave1.fixture.test.tsx` (мок `expo-symbols`, `renderWithRestyle` + `LinguiProvider`).
+- **Gate:** `pnpm exec tsc --noEmit` + полный **`pnpm test`** в `satib/` — **`/build` 2026-04-05:** exit **0**, **242** suite / **943** test.
+- **Cosmos:** ручной `pnpm cosmos` на новых фикстурах — по DoD **CC-W1.2** перед merge.
 
 ## /build — **`react-cosmos-coverage-max-2026-04-06`** **CC-M0.1–M0.4** (2026-04-05)
 
