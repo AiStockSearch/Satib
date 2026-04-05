@@ -183,7 +183,7 @@ describe('AdvertisementScreenView', () => {
     const onOpenTitleSearchModal = jest.fn();
     const onTitleSearchChange = jest.fn();
 
-    const { getByTestId } = render(
+    const { getByTestId, rerender } = render(
       <LinguiProvider>
         <AdvertisementScreenView
           {...buildProps({ onOpenSortModal, onOpenTitleSearchModal, onTitleSearchChange })}
@@ -192,12 +192,26 @@ describe('AdvertisementScreenView', () => {
     );
 
     fireEvent.press(getByTestId('advertisement-sort-open'));
-    fireEvent.changeText(getByTestId('advertisement-filter-search-input'), 'iphone');
-    fireEvent.press(getByTestId('advertisement-search-modal-trigger'));
-
     expect(onOpenSortModal).toHaveBeenCalledTimes(1);
-    expect(onTitleSearchChange).toHaveBeenCalledWith('iphone');
+
+    fireEvent.press(getByTestId('advertisement-search-modal-trigger'));
     expect(onOpenTitleSearchModal).toHaveBeenCalledTimes(1);
+
+    rerender(
+      <LinguiProvider>
+        <AdvertisementScreenView
+          {...buildProps({
+            onOpenSortModal,
+            onOpenTitleSearchModal,
+            onTitleSearchChange,
+            titleSearchValue: 'i',
+          })}
+        />
+      </LinguiProvider>
+    );
+
+    fireEvent.changeText(getByTestId('advertisement-filter-search-input'), 'iphone');
+    expect(onTitleSearchChange).toHaveBeenCalledWith('iphone');
   });
 
   it('invokes onPressBack from header', () => {

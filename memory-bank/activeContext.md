@@ -1,6 +1,6 @@
 # Active Context
 
-**Updated:** 2026-04-11 (`/build` **MA-FU-M7.8** + `/sync_rfc` **`my-ads-screen-followup-2026-04-05`**)
+**Updated:** 2026-04-05 (`/build` **MA-FU-M7.9** модалка статусов «Мои объявления» + полный Jest `satib/`; RFC **`my-ads-screen-followup-2026-04-05`**)
 
 ## Current Focus
 

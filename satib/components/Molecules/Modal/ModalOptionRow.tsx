@@ -132,7 +132,7 @@ export function ModalOptionRow({ item, onPress, testID, chevron = true }: ModalO
   const trailingIsNumber = trailingNumber != null && Number.isFinite(trailingNumber);
 
   let disabled = item.disabled;
-  if (trailingIsNumber && trailingNumber === 0) {
+  if (trailingIsNumber && trailingNumber === 0 && !item.suppressZeroCountDisabled) {
     disabled = true;
   }
 
@@ -164,7 +164,7 @@ export function ModalOptionRow({ item, onPress, testID, chevron = true }: ModalO
       <View style={styles.right}>
         {trailingText ? (
           trailingIsNumber ? (
-            trailingNumber > 0 ? (
+            trailingNumber > 0 || item.suppressZeroCountDisabled ? (
               <Typography weight='regular' style={styles.trailingText}>
                 {trailingText}
               </Typography>

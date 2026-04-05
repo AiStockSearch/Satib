@@ -3,11 +3,17 @@ import { render } from '@testing-library/react-native';
 
 import { HowToOrderContent } from './HowToOrderContent';
 
-jest.mock('@/wrapper/AppHeader', () => {
+jest.mock('@/wrapper/AppHeader/AppHeader', () => {
   const React = require('react');
-  const { View } = require('react-native');
+  const { View, Pressable } = require('react-native');
   return {
-    HowToOrderHeader: () => <View testID='how-to-order-header' />,
+    AppHeader: ({ rightActions }: { rightActions?: { key?: string; testID?: string }[] }) => (
+      <View testID='how-to-order-header'>
+        {rightActions?.map((a) => (
+          <Pressable key={a.key ?? a.testID} testID={a.testID} accessibilityRole='button' />
+        ))}
+      </View>
+    ),
   };
 });
 
@@ -16,14 +22,6 @@ jest.mock('./HowToOrderStepSection', () => {
   const { View } = require('react-native');
   return {
     HowToOrderStepSection: () => <View testID='how-to-order-step' />,
-  };
-});
-
-jest.mock('./HowToOrderSupportCard', () => {
-  const React = require('react');
-  const { View } = require('react-native');
-  return {
-    HowToOrderSupportCard: () => <View testID='how-to-order-support' />,
   };
 });
 
@@ -57,7 +55,7 @@ describe('HowToOrderContent', () => {
 
     expect(getByTestId('how-to-order-header')).toBeTruthy();
     expect(getAllByTestId('how-to-order-step').length).toBeGreaterThan(0);
-    expect(getByTestId('how-to-order-support')).toBeTruthy();
+    expect(getByTestId('how-to-order-support-button')).toBeTruthy();
     expect(getByTestId('legal-footer')).toBeTruthy();
   });
 });

@@ -22,4 +22,38 @@ describe('ModalOptionRow', () => {
     fireEvent.press(getByTestId('row'));
     expect(onPress).toHaveBeenCalledWith('x');
   });
+
+  it('with suppressZeroCountDisabled: shows 0 and stays enabled', () => {
+    const onPress = jest.fn();
+    const { getByText, getByTestId } = render(
+      <ModalOptionRow
+        item={{
+          id: 'z',
+          label: 'Zero',
+          trailingText: '0',
+          leading: { type: 'none' },
+          suppressZeroCountDisabled: true,
+        }}
+        onPress={onPress}
+        testID='row'
+      />,
+    );
+    expect(getByText('0')).toBeTruthy();
+    fireEvent.press(getByTestId('row'));
+    expect(onPress).toHaveBeenCalledWith('z');
+  });
+
+  it('without suppressZeroCountDisabled: numeric zero hides trailing and disables press', () => {
+    const onPress = jest.fn();
+    const { queryByText, getByTestId } = render(
+      <ModalOptionRow
+        item={{ id: 'z', label: 'Zero', trailingText: '0', leading: { type: 'none' } }}
+        onPress={onPress}
+        testID='row'
+      />,
+    );
+    expect(queryByText('0')).toBeNull();
+    fireEvent.press(getByTestId('row'));
+    expect(onPress).not.toHaveBeenCalled();
+  });
 });

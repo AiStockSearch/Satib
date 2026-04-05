@@ -60,6 +60,11 @@ export type ModalOptionItem = {
   subtitle?: string;
   trailingText?: string;
   trailingCount?: number;
+  /**
+   * По умолчанию числовой trailing `0` скрывает счётчик и делает строку disabled (см. `ModalOptionRow`).
+   * Для фильтров со счётчиками, где `0` — валидное значение и строка должна быть кликабельна.
+   */
+  suppressZeroCountDisabled?: boolean;
   disabled?: boolean;
   destructive?: boolean;
   leading?: ModalOptionLeading;

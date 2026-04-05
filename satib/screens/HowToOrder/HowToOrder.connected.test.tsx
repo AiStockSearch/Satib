@@ -43,7 +43,7 @@ describe('HowToOrder.connected', () => {
     );
 
     expect(capturedProps.title).toBe('Как сделать заказ');
-    expect(capturedProps.supportTitle).toBe('Не нашли ответ?');
+    expect(capturedProps.supportTitle).toBe('Чат-поддержка');
     expect(capturedProps.supportButtonLabel).toBe('Служба поддержки');
     expect(typeof capturedProps.supportDescription).toBe('string');
   });

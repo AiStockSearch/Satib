@@ -53,8 +53,9 @@ export function AdvertisementStatusesModalScreen({
                   item={{
                     id: item.id,
                     label: item.label,
-                    trailingText: String(item.count),
+                    ...(item.showCount === false ? {} : { trailingText: String(item.count) }),
                     leading: { type: 'none' },
+                    suppressZeroCountDisabled: item.showCount !== false,
                   }}
                   onPress={onSelect}
                   testID={`advertisement-statuses-modal-option-${item.id}`}

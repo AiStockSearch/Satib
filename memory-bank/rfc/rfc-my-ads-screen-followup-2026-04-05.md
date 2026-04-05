@@ -2,7 +2,7 @@
 
 **Task ID:** `my-ads-screen-followup-2026-04-05`  
 **Date created:** 2026-04-05  
-**Last synced:** 2026-04-11 (`/build` MA-FU-M7.0–**M7.8**; `/microtasks` — фазы A–D, M1.Q*; `/sync_rfc` — семантика бейджа)  
+**Last synced:** 2026-04-05 (`/build` MA-FU-M7.0–**M7.9**; `/microtasks` — фазы A–D, M1.Q*; `/sync_rfc` — семантика бейджа)  
 **Phase:** IDEA → PLAN (сбор контекста и вопросов к бэкенду/продукту)  
 **Status:** draft (ожидает ответов по открытым вопросам)  
 **Complexity:** Level 2
@@ -253,7 +253,7 @@ flowchart LR
 ## Test plan (минимум после имплементации ответов)
 
 - Контрактные тесты маппинга query для `GET /ads/my` (search/sort/status) при обновлении Swagger (дополняют **M7.1**).
-- Юнит-тесты клиентского кэша пагинации: `buildMyAdsQueryKey`, `myAdsCacheReducer` (см. **MA-FU-M7.2–M7.3**); спецификация карточек статусов — `advertisementCardStatusSpec` (**MA-FU-M7.4**); счётчики модалки статусов — `countMyAdsStatusBuckets` (**MA-FU-M7.5**); сброс/сортировка модалки — `useAdvertisementSortingAndResetHandler` (**MA-FU-M7.6**); DTO→карточка списка — `mapBackendToUiItem` (**MA-FU-M7.7**); подписи сортировки — `useAdvertisementSortLabels` (**MA-FU-M7.8**).
+- Юнит-тесты клиентского кэша пагинации: `buildMyAdsQueryKey`, `myAdsCacheReducer` (см. **MA-FU-M7.2–M7.3**); спецификация карточек статусов — `advertisementCardStatusSpec` (**MA-FU-M7.4**); счётчики модалки статусов — `countMyAdsStatusBuckets` (**MA-FU-M7.5**); сброс/сортировка модалки — `useAdvertisementSortingAndResetHandler` (**MA-FU-M7.6**); DTO→карточка списка — `mapBackendToUiItem` (**MA-FU-M7.7**); подписи сортировки — `useAdvertisementSortLabels` (**MA-FU-M7.8**); UX модалки статусов (ноль не disabled, «Сбросить» при пустом списке) — **MA-FU-M7.9**.
 - UI: сценарий «после `my-ads:invalidate` список перезапрошен» (уже зависит от `AppCoreProvider` в тестах).
 - PushRouter: `my_ads_update` (уже есть в `PushRouter.test.ts`).
 - Ручной / Maestro: поиск + смена статуса + действие из меню после подключения edit/republish.
@@ -282,6 +282,7 @@ flowchart LR
 | MA-FU-M7.6 | Jest: `useAdvertisementSortingAndResetHandler` (сброс / выбор сортировки) | — | tests | [x] |
 | MA-FU-M7.7 | Jest: `mapBackendToUiItem` (DTO → карточка списка) | — | tests | [x] |
 | MA-FU-M7.8 | Jest: `useAdvertisementSortLabels` (подписи сортировки / опции) | — | tests | [x] |
+| MA-FU-M7.9 | Модалка статусов: счётчики с нулём, «Сбросить»; `ModalOptionRow.suppressZeroCountDisabled`; Jest | — | mobile + tests | [x] |
 | MA-FU-M7 | Тесты: остаток (сверка с OpenAPI после M1/M2–M5, Maestro) | M2–M5 | tests | [ ] |
 
 ---
@@ -317,6 +318,7 @@ flowchart LR
 
 ## Changelog
 
+- **2026-04-05 (14):** `/build` **MA-FU-M7.9** — модалка «Статусы объявлений» (`suppressZeroCountDisabled`, строка «Сбросить», `MY_ADS_STATUS_MODAL_RESET_FILTERS_ID`); Jest `ModalOptionRow` / `useAdvertisementStatusListItems`; правки `Advertisement.screen.test`, `HowToOrder* tests`; `tasks.md` Phase D; § Execution plan / Test plan.
 - **2026-04-11 (13):** `/build` **MA-FU-M7.8** — Jest `useAdvertisementSortLabels.test.tsx`; `tasks.md` Phase D; § Execution plan / Test plan.
 - **2026-04-10 (12):** `/build` **MA-FU-M7.7** — Jest `advertisementMyAdsMapping.backendToUi.test.ts` (`mapBackendToUiItem`); `tasks.md` Phase D; § Execution plan / Test plan.
 - **2026-04-09 (11):** `/build` **MA-FU-M7.6** — Jest `useAdvertisementSortingAndResetHandler.test.tsx`; `tasks.md` Phase D; § Execution plan / Test plan.

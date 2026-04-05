@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-11 (`/build` **my-ads** MA-FU-M7.8 `useAdvertisementSortLabels` tests; ранее M7.7 / … / `/microtasks` / `/sync_rfc`; `/archive` → **satib-integrated-ship** — см. `memory-bank/archive/2026-04-06T1830-satib-integrated-ship-2026-04-06/README.md`)
+**Updated**: 2026-04-05 (`/build` **my-ads** MA-FU-M7.9 модалка статусов + зелёный полный Jest; ранее M7.8 … `/archive` **satib-integrated-ship**)
 
 ## Archived (2026-04-06)
 
@@ -214,6 +214,7 @@
   - [x] **MA-FU-M7.6** `tests` — Jest: `useAdvertisementSortingAndResetHandler` — `reset` → `default` sort, пустой поиск, статус `all`, закрытие модалок, `reload`; опции `new`/`old`/`with-photo`; игнор неизвестного id. **Файл:** `satib/screens/advertisement-screen/hooks/useAdvertisementSortingAndResetHandler.test.tsx`. **`/build` 2026-04-09.**
   - [x] **MA-FU-M7.7** `tests` — Jest: `mapBackendToUiItem` — статусы API→UI, paid promotion, цена/фото/адрес. **Файл:** `satib/screens/advertisement-screen/hooks/myAds/advertisementMyAdsMapping.backendToUi.test.ts`. **`/build` 2026-04-10.**
   - [x] **MA-FU-M7.8** `tests` — Jest: `useAdvertisementSortLabels` — подпись фильтра, `selectedSortLabel` по ключу (вкл. `positive`/`negative` → «Новые»), порядок опций модалки. **Файл:** `satib/screens/advertisement-screen/hooks/useAdvertisementSortLabels.test.tsx`. **`/build` 2026-04-11.**
+  - [x] **MA-FU-M7.9** `mobile` + `tests` — Модалка «Статусы объявлений»: счётчики **включая 0** (строки не disabled); `ModalOptionItem.suppressZeroCountDisabled`; при пустом `loadedItems` — строка **«Сбросить»** (`MY_ADS_STATUS_MODAL_RESET_FILTERS_ID`) → статус `all`, сброс поиска, `reload`. Jest: `ModalOptionRow.test.tsx`, `useAdvertisementStatusListItems.test.tsx`. Починка регрессий полного прогона: `Advertisement.screen.test.tsx` (ветка фильтра collapsed/expanded), `HowToOrder*.test.tsx` (копирайт / мок `AppHeader` / кнопка поддержки в хедере). **`/build` 2026-04-05.**
   - [ ] **MA-FU-M7** `tests` — Остаток матрицы: сверка с OpenAPI после M1/M2–M5; Maestro/handoff по RFC § Test plan — по готовности. **depends:** MA-FU-M2–M5 (и при необходимости M1) · **DoD:** целевые Jest suite green.
 
 - [x] **Satib: React Cosmos — максимальное покрытие (волны + Jest) — v1** [task_id: `react-cosmos-coverage-max-2026-04-06`; **`/sync_rfc` 2026-04-06**; **`/microtasks` 2026-04-06**; Level 2]

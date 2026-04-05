@@ -11,7 +11,7 @@ import type { AppStackParamList } from '@/navigation/types';
 import type { AdvertisementSortKey, AdvertisementViewProps } from '@/types/advertisementScreen.types';
 import type { AppRestyleTheme } from '@/theme';
 
-import type { MyAdsStatusFilterId } from './myAds/advertisementMyAdsMapping';
+import { MY_ADS_STATUS_MODAL_RESET_FILTERS_ID, type MyAdsStatusFilterId } from './myAds/advertisementMyAdsMapping';
 import { useAdvertisementActions } from './useAdvertisementActions';
 import { useAdvertisementFallbackCatalog } from './useAdvertisementFallbackCatalog';
 import { useAdvertisementMyAdsPagination } from './useAdvertisementMyAdsPagination';
@@ -117,6 +117,12 @@ export function useAdvertisementScreenViewModel(): AdvertisementViewProps {
     paymentGuard,
   } = useAdvertisementActions({
     onSelectStatusListItem: (id) => {
+      if (id === MY_ADS_STATUS_MODAL_RESET_FILTERS_ID) {
+        setSelectedStatusId('all');
+        setTitleSearchValue('');
+        reload();
+        return;
+      }
       setSelectedStatusId(id as MyAdsStatusFilterId);
     },
     onOpenInDevelopment: ({ title, description }) => {

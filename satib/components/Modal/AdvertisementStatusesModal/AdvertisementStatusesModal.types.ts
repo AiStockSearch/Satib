@@ -2,6 +2,8 @@ export type AdvertisementStatusStatItem = {
   id: string;
   label: string;
   count: number;
+  /** false — без числа справа (например строка «Сбросить»). */
+  showCount?: boolean;
 };
 
 export type AdvertisementStatusesModalScreenProps = {

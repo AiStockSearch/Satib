@@ -338,7 +338,7 @@ msgstr "Address not specified"
 msgid "Активность не указана"
 msgstr "Activity not specified"
 
-#: screens/advertisement-screen/hooks/useAdvertisementStatusListItems.ts:25
+#: screens/advertisement-screen/hooks/useAdvertisementStatusListItems.ts:18
 msgid "Активные"
 msgstr ""
 
@@ -347,7 +347,7 @@ msgstr ""
 msgid "Аренда"
 msgstr ""
 
-#: screens/advertisement-screen/hooks/useAdvertisementStatusListItems.ts:28
+#: screens/advertisement-screen/hooks/useAdvertisementStatusListItems.ts:21
 #: screens/Chats/Chats.connected.tsx:139
 #: screens/Chats/Chats.connected.tsx:150
 msgid "Архив"
@@ -530,7 +530,7 @@ msgstr ""
 msgid "Время работы"
 msgstr ""
 
-#: screens/advertisement-screen/hooks/useAdvertisementStatusListItems.ts:24
+#: screens/advertisement-screen/hooks/useAdvertisementStatusListItems.ts:17
 msgid "Все объявления"
 msgstr ""
 
@@ -810,7 +810,7 @@ msgstr ""
 #: components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx:34
 #: components/Modal/SearchableListModal/SearchableListModal.connected.tsx:132
 #: components/Modal/SortingModal/SortingModal.connected.tsx:42
-#: screens/advertisement-screen/components/AdvertisementSortModal/AdvertisementSortModal.tsx:64
+#: screens/advertisement-screen/components/AdvertisementSortModal/AdvertisementSortModal.tsx:67
 #: screens/advertisement-screen/components/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:70
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:140
 #: screens/ChatDialog/ChatDialog.connected.tsx:282
@@ -1095,7 +1095,7 @@ msgstr ""
 msgid "На карте отмечено место объявления. Нажмите «Показать на карте», чтобы приблизить и посмотреть точку."
 msgstr "The listing location is marked on the map. Tap “Show on map” to zoom in and view the pin."
 
-#: screens/advertisement-screen/hooks/useAdvertisementStatusListItems.ts:27
+#: screens/advertisement-screen/hooks/useAdvertisementStatusListItems.ts:20
 msgid "На модерации"
 msgstr ""
 
@@ -1313,7 +1313,7 @@ msgstr ""
 msgid "Недостаточно средств"
 msgstr ""
 
-#: screens/advertisement-screen/hooks/useAdvertisementStatusListItems.ts:26
+#: screens/advertisement-screen/hooks/useAdvertisementStatusListItems.ts:19
 msgid "Неопубликованные"
 msgstr ""
 
@@ -2036,9 +2036,10 @@ msgstr ""
 msgid "С фото"
 msgstr ""
 
+#: screens/advertisement-screen/hooks/useAdvertisementStatusListItems.ts:27
 #: screens/Payments/components/PaymentsSearchModal/PaymentsSearchModal.tsx:78
 msgid "Сбросить"
-msgstr ""
+msgstr "Reset"
 
 #: screens/advertisement-screen/hooks/useAdvertisementSortLabels.ts:31
 msgid "Сбросить всё"
@@ -2146,7 +2147,7 @@ msgstr ""
 msgid "Сортировать по"
 msgstr ""
 
-#: screens/advertisement-screen/components/AdvertisementSortModal/AdvertisementSortModal.tsx:63
+#: screens/advertisement-screen/components/AdvertisementSortModal/AdvertisementSortModal.tsx:66
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:144
 msgid "Сортировка"
 msgstr ""

@@ -1,3 +1,11 @@
+## /build — **`my-ads-screen-followup-2026-04-05`** **MA-FU-M7.9** (2026-04-05)
+
+- **Цель:** модалка «Статусы объявлений» — не блокировать строки при count `0`, показывать счётчики; при отсутствии загруженных объявлений — строка «Сбросить» (поиск + статус `all` + `reload`).
+- **Код:** `ModalOptionRow` + `types` (`suppressZeroCountDisabled`); `AdvertisementStatusesModal` (`showCount`); `useAdvertisementStatusListItems`, `advertisementMyAdsMapping` (`MY_ADS_STATUS_MODAL_RESET_FILTERS_ID`), `useAdvertisementScreenViewModel`; Lingui `en.po` / compile; фикстура `AllZeroWithReset`.
+- **Jest:** `ModalOptionRow.test.tsx`, `useAdvertisementStatusListItems.test.tsx`; синхронизация `Advertisement.screen.test.tsx`, `HowToOrder.connected.test.tsx`, `HowToOrderContent.test.tsx` с текущим UI.
+- **Проверка:** `pnpm exec tsc --noEmit` + полный `pnpm test` в `satib/` — **1048** test, exit **0**.
+- **Memory Bank:** `tasks.md` (**MA-FU-M7.9** ✅), RFC Changelog **(14)**.
+
 ## /build — **`my-ads-screen-followup-2026-04-05`** **MA-FU-M7.8** (2026-04-11)
 
 - **Цель:** регрессия подписей сортировки экрана «Мои объявления» (`useAdvertisementSortLabels` + `LinguiProvider`).

@@ -28,6 +28,9 @@ export function mapSortToBackend(sortKey: AdvertisementSortKey): GetMyAdsParams[
 
 export type MyAdsStatusFilterId = 'all' | 'active' | 'unpublished' | 'moderation' | 'archive';
 
+/** Синтетический id строки «Сбросить» в модалке статусов «Мои объявления». */
+export const MY_ADS_STATUS_MODAL_RESET_FILTERS_ID = 'reset-my-ads-filters';
+
 export function mapMyAdsStatusFilterToBackend(
   statusId: MyAdsStatusFilterId,
 ): GetMyAdsParams['status'] {
