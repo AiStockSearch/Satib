@@ -1,3 +1,9 @@
+## `/build` — **my-ads-screen-followup-2026-04-05** — contracts as-is snapshot (2026-04-06)
+
+- **`contracts.md`:** раздел **As-is client behavior** — фактические query-параметры `getMyAds`, `mapSortToBackend` / `mapMyAdsStatusFilterToBackend`, debounce поиска 250 ms, клиентский фильтр «с фото» + догрузка страницы, push `my_ads_update` → шина без разбора payload; таблицы Q* остаются TBD до бэка/продукта.
+- **`tasks.md`:** примечание под **MA-FU-M1** (промежуточный шаг, M1 не закрыт).
+- **Проверка:** `pnpm run type-check` + `pnpm exec jest --testPathPattern='advertisement-screen|PushRouter|CreateListing'` в `satib/` — **18** suites / **105** tests, exit **0** (не использовать лишний `--` после `pnpm test`, иначе паттерн не матчится).
+
 ## `/build` — **listing-wizard-2026-04-05** — Lingui follow-up (2026-04-06)
 
 - **i18n:** `pnpm exec lingui extract` + `compile` в `satib/`; в **`en.po`** заполнены **`msgstr`** для строк **`CreateListing.connected`** (шаги мастера, Next/Publish, toast «Публикация скоро…»); пересобраны **`locales/en.js`**, **`locales/ru.js`**.

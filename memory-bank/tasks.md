@@ -188,6 +188,7 @@
   #### Phase A — Контракты и handoff (MA-FU-M1)
 
   - [ ] **MA-FU-M1** `docs` — Заполнить `contracts.md` и/или `backend-handoff-*` по ответам **Q1–Q9** (и **Q11** при гайде аналитики); синхронно строки **D1–D11** в RFC § Decision log. **depends:** — · **DoD:** все подпункты M1.* ниже отмечены или явно отложены с записью в contracts.
+    - **Промежуточно (`/build` 2026-04-06):** в **`contracts.md`** добавлен раздел **As-is client behavior** (снимок `getMyAds`, маппинги sort/status/search, debounce, клиентский «с фото», push → `my-ads:invalidate`) — **не** закрывает Q1–Q11 и **не** снимает задачу M1.
     - [ ] **M1.Q1** `docs` — § `search` + **D1** (поля, локаль, пустая выдача).
     - [ ] **M1.Q2** `docs` — § `sort` / релевантность / стабильность пагинации + **D2**.
     - [ ] **M1.Q3** `docs` — § `status` / `unpublished` ↔ бэкенд + **D3**.
