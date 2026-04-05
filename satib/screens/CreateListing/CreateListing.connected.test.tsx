@@ -1,0 +1,129 @@
+/* eslint-disable lingui/no-unlocalized-strings */
+import React from 'react';
+import { act, render } from '@testing-library/react-native';
+import * as RN from 'react-native';
+
+import { uiEventBus } from '@/core/events';
+import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
+import { LinguiProvider } from '@/i18n/LinguiProvider';
+
+import { CreateListingConnected } from './CreateListing.connected';
+
+let capturedProps: Record<string, unknown> | undefined;
+
+jest.mock('./CreateListing.screen', () => ({
+  CreateListingView: (props: Record<string, unknown>) => {
+    capturedProps = props;
+    return null;
+  },
+}));
+
+jest.mock('@react-navigation/native', () => {
+  const ReactNav = require('react');
+  return {
+    useFocusEffect: (cb: () => void | (() => void)) => {
+      ReactNav.useEffect(() => {
+        const cleanup = cb();
+        return typeof cleanup === 'function' ? cleanup : undefined;
+      }, []);
+    },
+  };
+});
+
+const mockGoBack = jest.fn();
+
+jest.mock('@/components/Molecules/BriefHintToast/briefHintToast', () => ({
+  showBriefHintToast: jest.fn(),
+}));
+
+describe('CreateListing.connected', () => {
+  let emitSpy: jest.SpiedFunction<typeof uiEventBus.emit>;
+  let dimSpy: jest.SpiedFunction<typeof RN.useWindowDimensions>;
+
+  const wrapper = ({ children }: { children: React.ReactNode }) => (
+    <LinguiProvider>{children}</LinguiProvider>
+  );
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+    capturedProps = undefined;
+    emitSpy = jest.spyOn(uiEventBus, 'emit');
+    dimSpy = jest.spyOn(RN, 'useWindowDimensions').mockReturnValue({
+      width: 400,
+      height: 800,
+      scale: 2,
+      fontScale: 1,
+    });
+  });
+
+  afterEach(() => {
+    dimSpy.mockRestore();
+    emitSpy.mockRestore();
+  });
+
+  function renderScreen() {
+    return render(
+      <CreateListingConnected
+        navigation={{ goBack: mockGoBack } as never}
+        route={{ key: 'cl', name: 'CreateListing' } as never}
+      />,
+      { wrapper },
+    );
+  }
+
+  it('hides bottom tabs on focus and shows on blur (cleanup)', () => {
+    const { unmount } = renderScreen();
+    expect(emitSpy).toHaveBeenCalledWith('ui:bottom-tabs:hide', undefined);
+    unmount();
+    expect(emitSpy).toHaveBeenCalledWith('ui:bottom-tabs:show', undefined);
+  });
+
+  it('advances step on primary CTA until last step, then publish shows toast', () => {
+    renderScreen();
+    expect(capturedProps?.stepIndex).toBe(0);
+
+    for (let i = 0; i < 6; i += 1) {
+      act(() => {
+        (capturedProps?.onPressPrimaryCta as () => void)();
+      });
+      expect(capturedProps?.stepIndex).toBe(i + 1);
+    }
+
+    expect(capturedProps?.stepIndex).toBe(6);
+    act(() => {
+      (capturedProps?.onPressPrimaryCta as () => void)();
+    });
+    expect(jest.mocked(showBriefHintToast)).toHaveBeenCalledTimes(1);
+  });
+
+  it('syncs step from viewability (WIZARD_GO_STEP)', () => {
+    renderScreen();
+    act(() => {
+      (capturedProps?.onViewableItemsChanged as (i: { viewableItems: { index: number | null }[] }) => void)({
+        viewableItems: [{ index: 3 }],
+      });
+    });
+    expect(capturedProps?.stepIndex).toBe(3);
+  });
+
+  it('header back goes back from step 0', () => {
+    renderScreen();
+    act(() => {
+      (capturedProps?.onPressHeaderBack as () => void)();
+    });
+    expect(mockGoBack).toHaveBeenCalledTimes(1);
+  });
+
+  it('header back decrements step when not on first step', () => {
+    renderScreen();
+    act(() => {
+      (capturedProps?.onPressPrimaryCta as () => void)();
+    });
+    expect(capturedProps?.stepIndex).toBe(1);
+    act(() => {
+      (capturedProps?.onPressHeaderBack as () => void)();
+    });
+    expect(capturedProps?.stepIndex).toBe(0);
+    expect(mockGoBack).not.toHaveBeenCalled();
+  });
+});

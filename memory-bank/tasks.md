@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-05 (`/build` **my-ads** MA-FU-M7.9 модалка статусов + зелёный полный Jest; ранее M7.8 … `/archive` **satib-integrated-ship**)
+**Updated**: 2026-04-06 (`/build` **listing-wizard-2026-04-05** LW-M1–M8 ✅; ранее `/microtasks` LW-M1–M8; **my-ads** MA-FU-M7.9 …)
 
 ## Archived (2026-04-06)
 
@@ -164,6 +164,36 @@
 ---
 
 ## Active Tasks (This Sprint)
+
+- [x] **Satib: мастер размещения объявления (7 шагов, Context + FlatList)** [task_id: `listing-wizard-2026-04-05`; **`/sync_rfc` 2026-04-06**; **`/microtasks` 2026-04-06**; **`/build` 2026-04-06**; Level 2–3]
+  - **RFC:** `memory-bank/rfc/rfc-listing-wizard-2026-04-05.md` (§ Execution plan P1–P9, § Execution Plan (Microtasks) — зеркало ниже)
+  - **ADR:** `memory-bank/decisions/adr-20260405-satib-listing-wizard-seven-step-architecture.md`
+  - **Hub:** `memory-bank/features/listing-wizard-2026-04-05/README.md`
+  - **Model:** `satib/features/listing-wizard/` (редьюсер + провайдер + Jest)
+
+  ### Microtasks (LW-M\* ↔ RFC §P1–P8)
+
+  #### Phase 0 — Foundation (`mobile`)
+
+  - [x] **LW-M1** `mobile` — **RFC P1:** зарегистрировать **`CreateListing`** в **`AppNavigator.tsx`**; импорт совпадает с **`APP_ROUTER.CreateListing`** и **`AppStackParamList`**. **depends:** — · **DoD:** CTA из `RootNavigator` открывает экран без краша (даже если тело ещё заглушка).
+
+  #### Phase 1 — Провайдер + Triple Split (`mobile`)
+
+  - [x] **LW-M2** `mobile` — **RFC P2:** обернуть дерево экрана в **`ListingWizardProvider`** (корень — `CreateListing.connected` или `index` re-export). **depends:** LW-M1 · **DoD:** нет вызова `useListingWizard` вне провайдера; `tsc` зелёный.
+  - [x] **LW-M3** `mobile` — **RFC P3:** каталог **`satib/screens/CreateListing/`** — `index.ts`, `CreateListing.connected.tsx`, `CreateListing.screen.tsx`; **`AppNavigator`** импортирует entry из папки; монолит **`CreateListingScreen.tsx`** — re-export из новой папки или удалён после миграции импортов. **depends:** LW-M2 · **DoD:** Triple Split по playbook; один публичный entry для стека.
+
+  #### Phase 2 — Пейджер, табы, CTA, шаги (`mobile`)
+
+  - [x] **LW-M4** `mobile` — **RFC P4:** горизонтальный **`FlatList`**, `pagingEnabled`, **7** `data`/`renderItem`; **`getItemLayout`** или **`onLayout`** + безопасный **`scrollToIndex`** (RFC E2); синхрон **`stepIndex`** ↔ **`onViewableItemsChanged`** (RFC E1/E10; до Q-UX1 — допускается опора на CTA + debounce viewability). **depends:** LW-M3 · **DoD:** программный переход шага и отображаемая страница совпадают после стабилизации layout.
+  - [x] **LW-M5** `mobile` — **RFC P5:** **`useBottomTabsVisibility`** + **`useFocusEffect`**: **`hideBottomTabs`** при focus маршрута, **`showBottomTabs`** при blur и cleanup unmount (RFC E5–E6, ADR). **depends:** LW-M3 · **DoD:** при уходе с экрана табы снова видны; нет глобального «залипания».
+  - [x] **LW-M6** `mobile` — **RFC P6:** нижняя панель **CTA** вне `FlatList` (`StyleSheet`); кнопки **«Назад»** / **«Далее»**; на шаге **6** — **«Опубликовать»** + явная заглушка (toast / modal «в разработке»), не no-op. **depends:** LW-M4 · **DoD:** RFC Success criteria § п.6.
+  - [x] **LW-M7** `mobile` — **RFC P7:** семь презентационных заглушек шагов (отдельные компоненты или inline в `renderItem` только если вынесены в `screens/CreateListing/components/` — без «толстого» screen). **depends:** LW-M4 · **DoD:** у каждого индекса 0…6 виден свой placeholder (заголовок шага / `testID`).
+
+  #### Phase 3 — Quality (`tests`)
+
+  - [x] **LW-M8** `tests` — **RFC P8:** **RNTL** **`CreateListing.connected.test.tsx`**: стартовый **`stepIndex`**, тап **«Далее»** → **`WIZARD_NEXT`**; опционально spy **`uiEventBus.emit`** для hide/show (см. `useBottomTabsVisibility.test.tsx`). **depends:** LW-M3, LW-M5 *(минимум)*; полный happy-path — после LW-M6. · **DoD:** новый тест(ы) зелёные; без flaky таймеров.
+
+  **Post-v1 (RFC P9):** `memory-bank/features/listing-wizard-2026-04-05/contracts.md`, submit, **`draft → DTO`** — отдельный milestone после Q-BE*; не входит в LW-M1–M8.
 
 - [ ] **Satib: «Мои объявления» — follow-up (контракты, edit/republish, push, Lingui)** [task_id: `my-ads-screen-followup-2026-04-05`; **`/sync_rfc` 2026-04-06**; **`/microtasks` 2026-04-06**; Level 2]
   - **RFC:** `memory-bank/rfc/rfc-my-ads-screen-followup-2026-04-05.md` (Q1–Q11, § Execution plan)
@@ -1013,6 +1043,12 @@
 ---
 
 ## Backlog (Future Sprints)
+
+- [x] [medium] [discovered-by: adr-20260405-listing-wizard] **Мастер «Разместить объявление» (7 шагов)** — перенесено в § **Active Tasks** → **`listing-wizard-2026-04-05`** (**LW-M1–M8**) после **`/sync_rfc` 2026-04-06**. Scope: `mobile`.
+
+- [ ] [low] [discovered-by: microtasks] **Listing wizard:** при росте `CreateListing.screen.tsx` (>~200 LOC или тяжёлый `renderItem`) — вынести шаги в `screens/CreateListing/components/ListingWizardStep*` + colocation (playbook). Scope: `mobile` | `refactor` · task_id `listing-wizard-2026-04-05`.
+
+- [ ] [low] [discovered-by: microtasks] **Listing wizard — Maestro smoke:** после стабильных `testID` на CTA шага и «Опубликовать» — один сценарий «открыть визард → два шага вперёд → назад». Scope: `tests` | `product` · task_id `listing-wizard-2026-04-05`.
 
 - [ ] [low] [discovered-by: microtasks] **«Мои объявления» — пятая строка статуса в модалке** (отдельно от «Активные», напр. «Рекламируется»): решение продукта → `useAdvertisementStatusListItems` + query `GET /ads/my` · task_id `my-ads-screen-followup-2026-04-05` · RFC § Business requirements.
 - [ ] [low] [discovered-by: microtasks] **Экран `Advertisement`:** `Advertisement.screen.tsx` — кандидат на дробление (organisms / вынесение списка) при росте scope; не блокирует MA-FU-M1–M7. Scope: `mobile` | `docs`.

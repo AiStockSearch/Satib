@@ -1,3 +1,43 @@
+## `/build` — **listing-wizard-2026-04-05** **LW-M1–M8** (2026-04-06)
+
+- **Код:** `satib/screens/CreateListing/` (Triple Split + `ListingWizardStepPlaceholder`), `CreateListing.connected.tsx` (провайдер, табы hide/show, BackHandler, `scrollToIndex` + `onViewableItemsChanged`), `AppNavigator` — экран `CreateListing`; `CreateListingScreen.tsx` — re-export; `ListingWizardContext.tsx` — импорт типа `ListingWizardState` из `listingWizardState` (fix `tsc`).
+- **Тесты:** `CreateListing.connected.test.tsx` — spy `uiEventBus.emit`, шаги через мок вью, publish → `showBriefHintToast`; **без** полного `jest.mock('react-native')` (ломает DevMenu).
+- **Проверка:** `pnpm run type-check` + `pnpm test -- screens/CreateListing/CreateListing.connected.test.tsx` в `satib/` — зелёные.
+- **Дальше:** `/reflect` по task_id; Lingui `extract/compile` при необходимости перед релизом; Post-v1 — RFC P9.
+
+## `/microtasks` — listing-wizard-2026-04-05 (2026-04-06)
+
+- **tasks.md:** микротаски **LW-M1–M8** разбиты по **Phase 0–3**; у каждого пункта — ссылка **RFC P1–P8**, **`depends:`**, **`DoD:`**, теги `mobile` / `tests`.
+- **RFC:** `rfc-listing-wizard-2026-04-05.md` — подсекция **Execution Plan (Microtasks)** + таблица P↔LW-M.
+- **Backlog:** +2 `[discovered-by: microtasks]` (дробление толстого screen, Maestro smoke).
+- **Дальше:** `/build` **LW-M1**.
+
+## `/sync_rfc` — listing-wizard-2026-04-05 (2026-04-06)
+
+- **RFC:** `memory-bank/rfc/rfc-listing-wizard-2026-04-05.md` — **Last synced**, § **Coverage checklist**, **Document links** → `tasks.md` **LW-M1–M8**.
+- **Индекс:** `memory-bank/rfc.md` — строка `listing-wizard-2026-04-05`.
+- **decisionLog.md** — запись Sync RFC.
+- **tasks.md** — новый верхний пункт § **Active Tasks**; Backlog-дубликат помечен **[x]** с отсылкой к Active Tasks.
+- **Дальше:** `/build` **LW-M1**.
+
+## `/generate_rfc` — listing-wizard-2026-04-05 (2026-04-06)
+
+- **Выход:** полная структура RFC — problem statement, **Architecture**, state machine (Mermaid), **Scope & Impact Analysis**, **Execution plan** P1–P9, объединённые **Success & acceptance**, расширенные **Document links**, IDEA trace (`/step1`–`/step4`).
+- **Файл:** `memory-bank/rfc/rfc-listing-wizard-2026-04-05.md` (`Last synced: 2026-04-06`).
+- **Следующий шаг:** `/sync_rfc` (канон в репо) при необходимости + `/plan` / микротаски из P1–P8.
+
+## `/step4` — listing wizard RFC (edge cases + acceptance) (2026-04-05)
+
+- **Смысл команды:** согласование критериев и рисков до `/build`: edge cases, acceptance, вопросы продукту/бэкенду.
+- **Артефакты:** `memory-bank/rfc/rfc-listing-wizard-2026-04-05.md`, hub `memory-bank/features/listing-wizard-2026-04-05/README.md`; ADR обновлён ссылкой на RFC.
+- **Следующий шаг:** ответы по Q-UX* / Q-BE* → правки § Edge cases; затем **`/sync_rfc`** (если принят канон) и **`/plan`** / **`/build`**.
+
+## `/step3` — listing wizard architecture (2026-04-05)
+
+- **Смысл команды:** архитектурные решения (state, навигация, слои, табы, CTA).
+- **Артефакт:** `memory-bank/decisions/adr-20260405-satib-listing-wizard-seven-step-architecture.md`.
+- **Код-якорь:** `satib/features/listing-wizard/model/*` (Context + reducer + тесты редьюсера).
+
 ## /build — **`my-ads-screen-followup-2026-04-05`** **MA-FU-M7.9** (2026-04-05)
 
 - **Цель:** модалка «Статусы объявлений» — не блокировать строки при count `0`, показывать счётчики; при отсутствии загруженных объявлений — строка «Сбросить» (поиск + статус `all` + `reload`).
