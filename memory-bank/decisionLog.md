@@ -11,6 +11,7 @@
 - **R&D:** `memory-bank/creative/rnd-satib-multi-feature-branch-integration-2026-04-06.md`
 - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-satib-integrated-ship-2026-04-06.md`
 - **Commits:** `feature/bearer-auth` — `a80fcc0`…`b395af8` (`satib/` only, **16** commits)
+- **Archive (`/archive` 2026-04-06):** `memory-bank/archive/2026-04-06T1830-satib-integrated-ship-2026-04-06/README.md`
 
 ### Reflect / close-out (2026-04-05) — `react-cosmos-coverage-max-2026-04-06` **v1**
 

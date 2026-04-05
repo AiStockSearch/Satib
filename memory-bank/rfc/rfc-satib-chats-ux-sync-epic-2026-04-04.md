@@ -26,6 +26,7 @@
 - **Engineering changelog:** `memory-bank/decisionLog.md` (запись Sync RFC 2026-04-04)
 - **PR / commits:** тематическая серия Conventional Commits в `satib/` на ветке `feature/bearer-auth` (**`a80fcc0`…`b395af8`**, 2026-04-06) — см. `memory-bank/reflection/reflection-satib-integrated-ship-2026-04-06.md` и ADR `memory-bank/decisions/adr-20260406-satib-layered-conventional-commits.md`
 - **Archive (when done):** `memory-bank/archive/<timestamp>-satib-chats-ux-sync-epic-2026-04-04/`
+- **Archive (cross-cutting: интеграционная поставка satib / git-история, 2026-04-06):** `memory-bank/archive/2026-04-06T1830-satib-integrated-ship-2026-04-06/README.md`
 - **Mock / dev chats:** `memory-bank/rfc/rfc-chats-prod-mock-server-2026-03-31.md`
 - **Cross-cutting UI playbook (Home / multi-source screens):** `.cursor/skills/satib-home-screen-playbook/SKILL.md` — side-queries и бейджи, event bus + guard на `invalidate`, Triple Split / connected как «пульт», границы Metro (типы без импорта `*.screen`); см. § **Связь с Home screen playbook** ниже.
 

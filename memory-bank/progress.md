@@ -1,3 +1,9 @@
+## /archive — **`satib-integrated-ship-2026-04-06`** (2026-04-06)
+
+- **Archive:** `memory-bank/archive/2026-04-06T1830-satib-integrated-ship-2026-04-06/README.md` — снимки reflection / ADR / R&D / cursor proposal / фрагменты `tasks` & `progress`
+- **Итог:** задача **Level 2** закрыта; канонические артефакты остаются в `memory-bank/`; **immutable** копии — только в каталоге архива
+- **Gate (повторить после merge):** полный **`pnpm exec tsc --noEmit`** + **`pnpm test`** в `satib/`
+
 ## /reflect — **`satib-integrated-ship-2026-04-06`** (2026-04-06)
 
 - **Reflection:** `memory-bank/reflection/reflection-satib-integrated-ship-2026-04-06.md` (**Level 2**)

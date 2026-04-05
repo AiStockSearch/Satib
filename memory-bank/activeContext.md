@@ -1,10 +1,10 @@
 # Active Context
 
-**Updated:** 2026-04-06 (`/reflect` **`satib-integrated-ship-2026-04-06`** — layered commits SoT)
+**Updated:** 2026-04-06 (`/archive` **`satib-integrated-ship-2026-04-06`**)
 
 ## Current Focus
 
-- **Интеграционная поставка `satib/` (2026-04-06):** ✅ **`/reflect` закрыт** — **`satib-integrated-ship-2026-04-06`**: reflection + ADR + R&D + cursor proposal; **16** Conventional Commits на `feature/bearer-auth` (`a80fcc0`…`b395af8`); **RFC** чат-эпика обновлён (**PR / commits**). Следующий шаг: merge/rebase + полный **`tsc` + `pnpm test`** в `satib/`.
+- **Интеграционная поставка `satib/`:** ✅ **ARCHIVED** — `memory-bank/archive/2026-04-06T1830-satib-integrated-ship-2026-04-06/README.md`; далее: merge/rebase ветки + полный **`tsc` + `pnpm test`** в `satib/`, пункты Backlog (`openapi` scripts, CI gate, опц. эвристика коммитов).
 - **Эпик Cosmos max coverage (v1):** ✅ **закрыт** — **`react-cosmos-coverage-max-2026-04-06`**: hub **132** / **40** defer; **reflection + ADR + R&D + cursor proposal** — см. `memory-bank/reflection/reflection-react-cosmos-coverage-max-2026-04-06.md` и **Document links** в RFC. **W5+** — по продуктовому приоритету.
 - **Закрыто ранее (`/microtasks` 2026-04-06):** (1) ✅ **`satib-quality-gates-2026-04-06`** — **QG-M1–M8**. (2) ✅ **`satib-screens-cosmos-crystal-followup-2026-04-06`** — **SC-M1–M10**.
 - **Follow-up чатов (2026-04-05 reflect):** ADR `adr-20260405-chat-dialog-keyboard-read-receipts.md` — композер/KAV + read-all входящих; Backlog: bulk read на бэкенде, **403 на `GET /users/:id`** для CH-M8.
@@ -17,9 +17,9 @@
 
 ## Next Steps
 
-1. После merge/rebase ветки с **satib-integrated-ship:** полный **`pnpm exec tsc --noEmit`** + **`pnpm test`** в `satib/`; при необходимости **`/archive`** для отдельных эпиков.
-2. **`/build`** — следующий приоритет из § **Active Tasks** / **Backlog** (например **CH-M9**, **DR-M11**, **CC-W5+** из defer в hub).
-3. Опционально: **`/change-cursor`** по `cursor-update-proposal-satib-integrated-ship-2026-04-06.md`, `cursor-update-proposal-react-cosmos-coverage-max-2026-04-06.md`, `cursor-update-proposal-details-existing-chat-preview-2026-04-06.md`, `cursor-update-proposal-reviews-hub-2026-04-05.md`, или profile bundle proposal.
+1. **`/van` / `/build`** — следующий приоритет из § **Active Tasks** / **Backlog** (**CH-M9**, **DR-M11**, **CC-W5+**, документация `openapi` scripts и т.д.).
+2. После merge/rebase ветки `feature/bearer-auth` (или эквивалента): полный **`pnpm exec tsc --noEmit`** + **`pnpm test`** в `satib/`.
+3. Опционально: **`/change-cursor`** по `cursor-update-proposal-satib-integrated-ship-2026-04-06.md`, `cursor-update-proposal-react-cosmos-coverage-max-2026-04-06.md`, и др.
 3. Backlog по чат-превью: см. `tasks.md` § Backlog (`[discovered-by: reflect|archive]`).
 
 ## Notes

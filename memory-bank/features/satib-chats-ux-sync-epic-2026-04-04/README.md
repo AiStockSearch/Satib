@@ -16,5 +16,6 @@
 | **OpenAPI** | https://dev.satib.uz/serverApi/chats/docs/swagger.json |
 | **Playbook (cross-cutting UI)** | `.cursor/skills/satib-home-screen-playbook/SKILL.md` — бейджи/side-queries, шина + invalidate, Triple Split; § в RFC |
 | **Archive (после закрытия)** | `memory-bank/archive/<timestamp>-satib-chats-ux-sync-epic-2026-04-04/` |
+| **Archive (интеграционная поставка satib, 2026-04-06)** | `memory-bank/archive/2026-04-06T1830-satib-integrated-ship-2026-04-06/README.md` |
 
 Опционально позже: `brief.md`, `contracts.md`, `test-matrix.md`, `runbook.md` — по `link-graph-playbook.md`.
