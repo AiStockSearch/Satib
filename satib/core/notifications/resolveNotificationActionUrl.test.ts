@@ -89,6 +89,21 @@ describe('resolveNotificationActionUrl', () => {
     });
   });
 
+  it('resolves chat dialog with listingId for header deep link', () => {
+    expect(
+      resolveNotificationActionUrl('satib://chat?chatId=c1&title=Hello&listingId=lst-42')
+    ).toEqual({
+      kind: 'navigate',
+      payload: {
+        screen: APP_ROUTER.Chats,
+        params: {
+          screen: APP_ROUTER.ChatDialog,
+          params: { chatId: 'c1', title: 'Hello', listingId: 'lst-42' },
+        },
+      },
+    });
+  });
+
   it('returns none for chat without chatId', () => {
     expect(resolveNotificationActionUrl('satib://chat').kind).toBe('none');
   });

@@ -96,11 +96,20 @@ function detailsParams(segments: string[], searchParams: URLSearchParams): { ite
   return null;
 }
 
-function chatDialogParams(searchParams: URLSearchParams): { chatId: string; title: string } | null {
+function chatDialogParams(
+  searchParams: URLSearchParams
+): { chatId: string; title: string; listingId?: string } | null {
   const chatId = searchParams.get('chatId') ?? searchParams.get('id');
   if (!chatId?.trim()) return null;
   const title = (searchParams.get('title') ?? '').trim() || 'Chat';
-  return { chatId: chatId.trim(), title };
+  const listingRaw =
+    searchParams.get('listingId') ?? searchParams.get('itemId') ?? searchParams.get('adId');
+  const listingTrim = listingRaw?.trim();
+  return {
+    chatId: chatId.trim(),
+    title,
+    ...(listingTrim ? { listingId: listingTrim } : {}),
+  };
 }
 
 /**
