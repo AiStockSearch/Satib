@@ -2,7 +2,7 @@
 
 **task_id:** `react-cosmos-coverage-max-2026-04-06`  
 **RFC:** [`memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md`](../../rfc/rfc-react-cosmos-coverage-max-2026-04-06.md)  
-**Статус:** **v1 закрыт (CC-Z.1)** — волны **CC-W1–W4** + **40** путей с явным **defer**; очередь без «висящих» `no`. Дальше: **`/reflect`** (**CC-Z.2**) или волны **W5+** по приоритету.
+**Статус:** **v1 закрыт** — **CC-W1–W4**, **CC-Z.1** (defer), **CC-Z.2** (reflection: `memory-bank/reflection/reflection-react-cosmos-coverage-max-2026-04-06.md`). Дальше: волны **W5+** по приоритету.
 
 ## Ссылки
 

@@ -1,9 +1,15 @@
 # Tasks & Backlog
 
-**Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1** (**CC-W1–W4** + **CC-Z.1** ✅ · **CC-Z.2** → `/reflect`) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8  
-**Updated**: 2026-04-05 (`/build` → **CC-Z.1**: остаток **40** → `hasFixture=defer` в hub; RFC **done (v1)**)
+**Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8  
+**Updated**: 2026-04-05 (`/build` → **CC-Z.2** + верификация: `pnpm exec tsc --noEmit` + **`pnpm test`** в `satib/` — **245** / **976** green)
 
 ## Reflect complete (2026-04-05)
+
+- [x] **Satib: React Cosmos — максимальное покрытие (волны + Jest) — v1** [task_id: `react-cosmos-coverage-max-2026-04-06`]
+  - **Reflection:** `memory-bank/reflection/reflection-react-cosmos-coverage-max-2026-04-06.md`
+  - **RFC / hub:** `memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md` (**done (v1)**), `memory-bank/features/react-cosmos-coverage-max/README.md` (**132** yes / **40** defer)
+  - **Jest волны:** `satib/cosmos/cc-w1-wave1` … `cc-w4-wave4.fixture.test.tsx`
+  - **Микротаски:** CC-M0, CC-W1–W4, CC-Z.1–Z.2 — см. § **Active Tasks** (исторический чеклист)
 
 - [x] **ChatDialog: композер + клавиатура (iOS) + read-all для загруженных входящих** [task_id: `chat-dialog-composer-keyboard-read-all-2026-04-05`]
   - **Reflection:** `memory-bank/reflection/reflection-chat-dialog-composer-keyboard-read-all-2026-04-05.md`
@@ -150,8 +156,9 @@
 ## Active Tasks (This Sprint)
 
 - [x] **Satib: React Cosmos — максимальное покрытие (волны + Jest) — v1** [task_id: `react-cosmos-coverage-max-2026-04-06`; **`/sync_rfc` 2026-04-06**; **`/microtasks` 2026-04-06**; Level 2]
-  - **RFC:** `memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md` § **Execution Plan** (**Status:** **done (v1)**; follow-up: **CC-Z.2** `/reflect`, волны **W5+** по defer)
+  - **RFC:** `memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md` § **Execution Plan** (**Status:** **done (v1)**; follow-up: волны **W5+** по defer в hub)
   - **Hub / очередь:** `memory-bank/features/react-cosmos-coverage-max/README.md`
+  - **Reflection (CC-Z.2):** `memory-bank/reflection/reflection-react-cosmos-coverage-max-2026-04-06.md`
   - **SoT:** вариант C — инвентаризация → приоритетная очередь → волны **8–15**; **Cosmos + Jest** на волну; CI Cosmos v1 — non-goal.
 
   ### Microtasks
@@ -210,7 +217,7 @@
 
   - [x] **CC-Z.1** `docs` — Очередь **пуста** или остатки помечены **deferred** в README / обновлён **Status** RFC. **depends:** все запланированные волны (после **CC-Wn.4** последней волны) · **DoD:** нет «висящих» строк без статуса или явного defer. — **`/build` 2026-04-05:** **40** строк → `hasFixture=defer`, § **Остаток (CC-Z.1)** в hub; RFC → **done (v1)**.
 
-  - [ ] **CC-Z.2** `docs` — **`/reflect`** + при необходимости **`/archive`** по Memory Bank playbook. **depends:** CC-Z.1 · **DoD:** reflection (и архив при закрытии) оформлены. — *ожидает явного `/reflect`.*
+  - [x] **CC-Z.2** `docs` — **`/reflect`** + при необходимости **`/archive`** по Memory Bank playbook. **depends:** CC-Z.1 · **DoD:** reflection (и архив при закрытии) оформлены. — **`/build` 2026-04-05:** `memory-bank/reflection/reflection-react-cosmos-coverage-max-2026-04-06.md`; **archive** не требовался (процессный эпик, SoT — hub + progress).
 
   - **Волны 2+:** после закрытия **CC-W1.1–W1.4** добавить в эту же задачу блок **CC-W2.1–W2.4** … **CC-Wn.4** (копия шаблона с номером волны) **или** повторный **`/microtasks react-cosmos-coverage-max-2026-04-06`** — см. § Backlog `[discovered-by: microtasks]`.
 

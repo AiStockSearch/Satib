@@ -1,8 +1,46 @@
 # Decision Log
 
-**Updated**: 2026-04-04  
+**Updated**: 2026-04-05  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### Reflect / close-out (2026-04-05) — `react-cosmos-coverage-max-2026-04-06` **v1**
+
+- **Reflection:** `memory-bank/reflection/reflection-react-cosmos-coverage-max-2026-04-06.md` (**CC-Z.2**)
+- **RFC:** `memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md` — **done (v1)** с отсылкой к reflection; **CC-Z.1** (defer) + **CC-Z.2** завершены
+- **tasks.md / activeContext / progress.md / hub README:** обновлены; отдельный **archive/** каталог для эпика не заводился
+
+### Sync RFC (2026-04-06) — `react-cosmos-coverage-max-2026-04-06`
+
+- **RFC:** `memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md` — **Status: approved**, **Last synced** 2026-04-06; **Document links** → микротаски в `tasks.md` § **Active Tasks** (**CC-M0.1–M0.4**, **CC-W\***).
+- **tasks.md:** родительский пункт Phase 0 + волны; Backlog «React Cosmos макс. покрытие» → **[x]** (продвинут в Active Tasks).
+- **Hub:** `memory-bank/features/react-cosmos-coverage-max/README.md` (канон таблицы очереди).
+- **activeContext.md** / **progress.md:** текущий фокус на эпике; блок **`/sync_rfc`** в `progress.md`.
+- **Индекс:** `memory-bank/rfc.md` — строка `react-cosmos-coverage-max-2026-04-06`.
+- **Дальше:** **`/build` CC-M0.1** … **CC-M0.4** (см. ниже **Microtasks**).
+
+### Microtasks (2026-04-06) — `react-cosmos-coverage-max-2026-04-06`
+
+- **`memory-bank/tasks.md`:** § **Active Tasks** — блок **`### Microtasks`**: **CC-M0.1–M0.4** (RFC P0.1–P0.4), **CC-W1.1–W1.4** (RFC Wn.1–Wn.4 для волны 1), **CC-Z.1–Z.2** (RFC Z.1–Z.2); примечание про волны **2+**.
+- **`memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md`:** **Document links** → уточнение пути к `### Microtasks`; **Revision history**.
+- **Backlog:** `[discovered-by: microtasks]` — волны **2+** (шаблон CC-Wn.*); опционально — толстые `*.screen.tsx` при **CC-M0.2**.
+- **activeContext.md:** следующий шаг **`/build` CC-M0.1**.
+- **Дальше:** **`/build` CC-M0.1**.
+
+### Reflect (2026-04-05) — `chat-dialog-composer-keyboard-read-all-2026-04-05`
+
+- [ADR-20260405-chat-dialog-keyboard-read-receipts](decisions/adr-20260405-chat-dialog-keyboard-read-receipts.md) — ChatDialog: `KeyboardAvoidingView` только на композере; `markMessageRead` для всех загруженных входящих + нормализация user id (2026-04-05)
+
+### Microtasks (2026-04-06) — `satib-chats-ux-sync-epic-2026-04-04`
+
+- **`memory-bank/tasks.md`:** новый блок § **Active Tasks** — эпик с **CH-M1–CH-M15** (фазы P0–P5, depends/DoD); § **Backlog** — обновлён intake эпика + связка пунктов «бейдж таба» / «realtime» с CH-M*; **[discovered-by: microtasks]** — общий хук бейджа только при втором потребителе.
+- **RFC / hub:** `rfc-satib-chats-ux-sync-epic-2026-04-04.md` (Document links, Execution Plan intro, Coverage), `features/satib-chats-ux-sync-epic-2026-04-04/README.md` (Tasks).
+- **`activeContext.md`:** следующий шаг **`/build`** Sprint A **CH-M1→M3**.
+
+### Sync RFC (2026-04-04, follow-up) — `satib-chats-ux-sync-epic-2026-04-04` + **satib-home-screen-playbook**
+
+- **RFC:** `memory-bank/rfc/rfc-satib-chats-ux-sync-epic-2026-04-04.md` — **Document links** дополнен skill `.cursor/skills/satib-home-screen-playbook/SKILL.md`; новая § **Связь с Home screen playbook** (CH-M2 side-query, шина + invalidate guard, Triple Split, Metro boundary `adr-20260404-metro-import-boundary-home-chrome`); **R&D References** + **Architecture decisions** + **Coverage Checklist** обновлены.
+- **Hub:** `memory-bank/features/satib-chats-ux-sync-epic-2026-04-04/README.md` — строка playbook.
 
 ### Sync RFC (2026-04-04) — `satib-chats-ux-sync-epic-2026-04-04`
 

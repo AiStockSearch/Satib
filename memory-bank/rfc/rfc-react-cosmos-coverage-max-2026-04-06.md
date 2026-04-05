@@ -2,8 +2,8 @@
 
 **Task ID:** `react-cosmos-coverage-max-2026-04-06`  
 **Date created:** 2026-04-06  
-**Last synced:** 2026-04-05 (UTC) — **CC-Z.1** (defer остатка)  
-**Status:** **done (v1)** — волны **CC-W1–W4** + **40** путей **`hasFixture=defer`** в hub § [#cc-z-defer](../features/react-cosmos-coverage-max/README.md#cc-z-defer); **CC-Z.2** — `/reflect` (опционально архив).  
+**Last synced:** 2026-04-05 (UTC) — **CC-Z.2** (reflection)  
+**Status:** **done (v1)** — волны **CC-W1–W4** + **CC-Z.1** (**defer**) + **CC-Z.2** (**reflection**); hub § [#cc-z-defer](../features/react-cosmos-coverage-max/README.md#cc-z-defer); reflection: `memory-bank/reflection/reflection-react-cosmos-coverage-max-2026-04-06.md`.  
 **Complexity:** Level 2  
 
 **Document links**
@@ -186,3 +186,4 @@ flowchart LR
 | 2026-04-06 | `/microtasks`: `tasks.md` — блок **`### Microtasks`**; RFC **Document links** → уточнение путей; Backlog — волны **2+**, толстые `*.screen.tsx` при **CC-M0.2** |
 | 2026-04-05 | `/build` **CC-M0.1–M0.4:** hub README — полная таблица (**172** / **92** с фикстурой / **80** без), allowlist v0, defer **CC-M0.4**; `tasks.md` — микротаски Phase 0 закрыты |
 | 2026-04-05 | **`/build` CC-Z.1:** остаток **40** путей → **`hasFixture=defer`** + § **Остаток (CC-Z.1)** в hub; RFC **Status: done (v1)**; без висящих `no` |
+| 2026-04-05 | **`/build` CC-Z.2:** `memory-bank/reflection/reflection-react-cosmos-coverage-max-2026-04-06.md`; архив задачи не создавался (SoT — hub + progress) |
