@@ -1,18 +1,22 @@
 # Active Context
 
-**Updated:** 2026-04-06 (**/microtasks** `satib-chats-ux-sync-epic-2026-04-04`; предыдущий фокус — Crystal Phase E)
+**Updated:** 2026-04-05 (`/build` **`react-cosmos-coverage-max-2026-04-06`** — Phase 0 **CC-M0.1–M0.4** ✅)
 
 ## Current Focus
 
+- **Активная задача:** **`react-cosmos-coverage-max-2026-04-06`** — Phase 0 закрыт (**CC-M0.1–M0.4** ✅): каноническая таблица + инвентаризация **172** / с фикстурой **92** / без **80** в `memory-bank/features/react-cosmos-coverage-max/README.md`. Следующий шаг: **`/build` CC-W1.1** (выбор 8–15, priority/wave).
+- **Закрыто ранее (`/microtasks` 2026-04-06):** (1) ✅ **`satib-quality-gates-2026-04-06`** — **QG-M1–M8**. (2) ✅ **`satib-screens-cosmos-crystal-followup-2026-04-06`** — **SC-M1–M10**.
+- **Follow-up чатов (2026-04-05 reflect):** ADR `adr-20260405-chat-dialog-keyboard-read-receipts.md` — композер/KAV + read-all входящих; Backlog: bulk read на бэкенде, **403 на `GET /users/:id`** для CH-M8.
 - **Задача `details-existing-chat-preview-2026-04-06`:** ✅ **ARCHIVED** — `memory-bank/archive/2026-04-06T1730-details-existing-chat-preview-2026-04-06/README.md` (reflection / ADR / R&D / cursor proposal остаются в канонических путях `memory-bank/`).
 - **Задача `crystal-phase-e-residual-2026-04-06`:** ✅ **закрыта** — **E-M0–E-M6** выполнены; волна **E9** (тесты + фикстуры) и строка RFC §Phase E обновлены (`/build` 2026-04-04).
-- **Следующий фокус sprint:** взять следующий незакрытый пункт из `memory-bank/tasks.md` § **Active Tasks** или Backlog; недавно: **Jest EXPO_OS**; RNTL smoke **`useDetailsExistingChatForAd`** (`/build` 2026-04-06).
+- **Следующий фокус sprint:** исполнение **CC-M0.x** эпика Cosmos max coverage; параллельно — приоритеты из § **Backlog** (чаты, QG residual и т.д.) по продукту.
+- **Верификация:** `/build` 2026-04-06 — полный **`pnpm exec tsc --noEmit`** + **`pnpm test`** в `satib/` (**932** test) зелёный после SC-M8–M10; **2026-04-05** — повторный полный прогон (**932** test) зелёный.
 - **Архив (последний):** `details-existing-chat-preview-2026-04-06` → `memory-bank/archive/2026-04-06T1730-details-existing-chat-preview-2026-04-06/README.md` (ранее: reviews-hub `…1200-reviews-hub-2026-04-05/`).
 - **Reviews:** эпик **закрыт** (build + reflect + archive); блокер «Мои оценки» — **бэкенд `GET /reviews/by-buyer`** (Backlog).
 
 ## Next Steps
 
-1. **`/build`** / **`/plan`** — следующий приоритет из § **Active Tasks** (Crystal Phase E close-out завершён).
+1. **`/build`** — **CC-W1.1** эпика **`react-cosmos-coverage-max-2026-04-06`** (волна 1 из hub-таблицы).
 2. Опционально: **`/change-cursor`** по `cursor-update-proposal-details-existing-chat-preview-2026-04-06.md`, `cursor-update-proposal-reviews-hub-2026-04-05.md`, или profile bundle proposal.
 3. Backlog по чат-превью: см. `tasks.md` § Backlog (`[discovered-by: reflect|archive]`).
 

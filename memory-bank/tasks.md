@@ -1,7 +1,16 @@
 # Tasks & Backlog
 
-**Status**: 🔄 **Crystal Phase E** (inventory → **active close-out:** `crystal-phase-e-residual-2026-04-06`); **последний /archive:** `details-existing-chat-preview-2026-04-06` → `archive/2026-04-06T1730-details-existing-chat-preview-2026-04-06/`  
-**Updated**: 2026-04-06 (**/microtasks** `satib-chats-ux-sync-epic-2026-04-04`; Crystal E-M5 / **E-M6** — дальше)
+**Status**: ▶ **`react-cosmos-coverage-max-2026-04-06`** (Phase 0 закрыт → **CC-W1.1**) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8  
+**Updated**: 2026-04-05 (`/build` → **CC-M0.1–M0.4** ✅; очередь + инвентаризация в hub; следующий шаг: **CC-W1.1**)
+
+## Reflect complete (2026-04-05)
+
+- [x] **ChatDialog: композер + клавиатура (iOS) + read-all для загруженных входящих** [task_id: `chat-dialog-composer-keyboard-read-all-2026-04-05`]
+  - **Reflection:** `memory-bank/reflection/reflection-chat-dialog-composer-keyboard-read-all-2026-04-05.md`
+  - **ADR:** `memory-bank/decisions/adr-20260405-chat-dialog-keyboard-read-receipts.md`
+  - **R&D:** `memory-bank/creative/rnd-chat-dialog-keyboard-read-receipts-2026-04-05.md`
+  - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-chat-dialog-composer-keyboard-read-all-2026-04-05.md`
+  - **Код:** `satib/screens/ChatDialog/ChatDialog.screen.tsx`, `ChatDialog.connected.tsx`, `mapMessageToVm.ts`; тесты `ChatDialog.connected.test.tsx`
 
 ### Crystal Phase E — full hex elimination (inventory)
 
@@ -140,6 +149,81 @@
 
 ## Active Tasks (This Sprint)
 
+- [ ] **Satib: React Cosmos — максимальное покрытие (волны + Jest)** [task_id: `react-cosmos-coverage-max-2026-04-06`; **`/sync_rfc` 2026-04-06**; **`/microtasks` 2026-04-06**; Level 2]
+  - **RFC:** `memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md` § **Execution Plan** (P0.x, Wn.x, Z.x) (**Status:** approved)
+  - **Hub / очередь:** `memory-bank/features/react-cosmos-coverage-max/README.md`
+  - **SoT:** вариант C — инвентаризация → приоритетная очередь → волны **8–15**; **Cosmos + Jest** на волну; CI Cosmos v1 — non-goal.
+
+  ### Microtasks
+
+  #### Phase 0 — подготовка (RFC P0.1–P0.4)
+
+  - [x] **CC-M0.1** `docs` — Hub: **таблица очереди** (колонки `path`, `hasFixture`, `priority`, `wave`, `jestMount`, `notes`); допускается пустая сетка строк до **CC-M0.2**. **depends:** — · **DoD:** в README зафиксировано, что таблица — **единственный канон** очереди (см. RFC Document links). — **`/build` 2026-04-05:** `memory-bank/features/react-cosmos-coverage-max/README.md` § **Источник правды**, якорь `#queue`.
+
+  - [x] **CC-M0.2** `tests` + `dx` — **Инвентаризация** кандидатов в scope RFC: `satib/components/Molecules/**/*.tsx`, `Organisms/**/*.tsx`, `screens/**/components/**/*.tsx`; исключить `*.test.*`, `*.fixture.*`, файлы без JSX, barrel-only; `rg`/скрипт + ручная чистка; все пути — в таблицу, колонка `hasFixture` = yes/no. **depends:** CC-M0.1 · **DoD:** в README — **число** кандидатов, **число** уже с фикстурой, ссылка/якорь на таблицу. — **`/build` 2026-04-05:** **172** кандидата, **92** с `*.fixture.tsx`, **80** без; таблица в hub.
+
+  - [x] **CC-M0.3** `docs` — **Allowlist исключений** v0 (путь + одна строка причины) в README **или** приложение к RFC; согласовать с § Scope RFC. **depends:** CC-M0.2 · **DoD:** любой out-of-scope путь либо в таблице с обоснованием, либо в allowlist. — **`/build` 2026-04-05:** секция **Allowlist v0** (пусто + пояснение).
+
+  - [x] **CC-M0.4** `tests` — (Опционально до **CC-W1.2**) Хелпер **`wrapForFixtureUi`** / расширение `renderWithRestyle` (Lingui / `NavigationContainer` / RQ по необходимости) + минимальный тест **или** использование в первом `*.fixture.test.tsx`. **depends:** — · **DoD:** нет копипаста **~20+** строк обёртки в первых фикстур-тестах **или** в README — явный **defer** с причиной (RFC § Edge Cases). — **`/build` 2026-04-05:** **defer** в hub § **Отложено (CC-M0.4)** → образец `sc-m6-screen-decomposition.fixture.test.tsx`.
+
+  #### Phase 1..N — волна 1 (RFC Wn.1–Wn.4; эталон для волн 2+)
+
+  - [ ] **CC-W1.1** `docs` + `mobile` — **Волна 1:** из таблицы выбрать **8–15** компонентов (по `priority`), проставить `wave=1`, статус «в работе»; пути не пересекаются с allowlist. **depends:** CC-M0.3 · **DoD:** строки таблицы обновлены; список путей волны 1 читается из README.
+
+  - [ ] **CC-W1.2** `mobile` + `tests` — **Волна 1:** для каждого пути — колокированный `*.fixture.tsx`, **`export default { … }`**, минимум **Default**; loading/error по смыслу; при Render Error — `satib/App.cosmos.tsx` или локальный wrapper. **depends:** CC-W1.1 · **DoD:** ручной **`pnpm cosmos`** на новых фикстурах волны 1 без падения.
+
+  - [ ] **CC-W1.3** `tests` — **Волна 1:** Jest — колокированный `*.fixture.test.tsx` **или** агрегатор в `satib/cosmos/`; монтирование вариантов по RFC § Edge Cases (`jestMount` all/subset в таблице). **depends:** CC-W1.2 · **DoD:** тесты волны 1 green; `pnpm test` не регрессирует.
+
+  - [ ] **CC-W1.4** `docs` + `tests` — **Волна 1:** gate **`pnpm exec tsc --noEmit`** + полный **`pnpm test`**; обновить таблицу (волна 1 done); строка в **`memory-bank/progress.md`** (или README changelog). **depends:** CC-W1.3 · **DoD:** `tsc` + `pnpm test` exit **0**; статус волны 1 зафиксирован.
+
+  #### Phase Z — закрытие эпика (RFC Z.1–Z.2)
+
+  - [ ] **CC-Z.1** `docs` — Очередь **пуста** или остатки помечены **deferred** в README / обновлён **Status** RFC. **depends:** все запланированные волны (после **CC-Wn.4** последней волны) · **DoD:** нет «висящих» строк без статуса или явного defer.
+
+  - [ ] **CC-Z.2** `docs` — **`/reflect`** + при необходимости **`/archive`** по Memory Bank playbook. **depends:** CC-Z.1 · **DoD:** reflection (и архив при закрытии) оформлены.
+
+  - **Волны 2+:** после закрытия **CC-W1.1–W1.4** добавить в эту же задачу блок **CC-W2.1–W2.4** … **CC-Wn.4** (копия шаблона с номером волны) **или** повторный **`/microtasks react-cosmos-coverage-max-2026-04-06`** — см. § Backlog `[discovered-by: microtasks]`.
+
+- [x] **Satib: quality gates — `pnpm exec tsc --noEmit` + полный `pnpm test` green** [task_id: `satib-quality-gates-2026-04-06`; **`/microtasks` 2026-04-06**; Level 2]
+  - **SoT:** Backlog (reflect): полный `type-check` в `satib`; фактические падения Jest/tsc в рабочей копии (сводка ревью 2026-04-05/06).
+  - **RFC:** отдельный RFC не обязателен; scope — исполнение техдолга + синхронизация тестов с продуктовой семантикой.
+  - **Hub (опционально):** одна строка в `memory-bank/progress.md` после QG-M6.
+
+  ### Microtasks
+
+  - [x] **QG-M1.** `mobile` — **Auth stack:** выровнять `AuthStackParamList` / `NativeStackScreenProps` для маршрутов `SignIn`, `SignInPassword` (`SignInScreen.tsx`, `SignInPassword.connected.tsx`). **depends:** — · **DoD:** нет `TS2344` по ключам auth-стека. — **`/build` 2026-04-06:** `types.ts` + `AUTH_ROUTER` + `AuthNavigator` (экраны зарегистрированы).
+  - [x] **QG-M2.** `mobile` — **SignInPassword + тема:** либо добавить недостающие семантические ключи в `restyleTheme.ts` + `AppRestyleTheme`, либо заменить обращения в `SignInPassword.screen.tsx` на существующие токены. **depends:** — · **DoD:** нет `TS2339` по `theme.colors.*` в этом экране. — **`/build` 2026-04-06:** маппинг на `modalTextField*`, `borderSubtle`, `errorPrimary`, `settingsRowSeparator`.
+  - [x] **QG-M3.** `tests` — **AppHeader.fixture/tests:** привести вариант шапки к актуальному union `AppHeaderVariant` (замена устаревшего `"listing"`). **depends:** — · **DoD:** `tsc` чистый по `wrapper/AppHeader/AppHeader.test.tsx`. — **`/build` 2026-04-06:** в union добавлен явный `'listing'` (как у `light` в токенах строки), тесты без замены строки `variant`.
+  - [x] **QG-M4.** `tests` — **Modal wrapper tests:** `@types/react-test-renderer` **или** shim `.d.ts`; убрать unused в `action.modal.test.tsx` / `provider.modal.test.tsx`; `wrapper.modal.fixture.test.tsx` — `global` через `globalThis` / типы Jest. **depends:** — · **DoD:** `tsc` чистый по `wrapper/Modal/*.test.tsx`. — **`/build` 2026-04-06:** devDep `@types/react-test-renderer`; `globalThis` + узкий тип для immediate; `tree!` / `_`-префиксы; cast моков axios в `paymentsApi.test.ts`.
+  - [x] **QG-M5.** `tests` — **`api/chats/chatsRealtime.test.ts`:** мок сокета совместим с типом `Pick<Socket, 'on' | 'off'>` (обобщить сигнатуры или `as` с узким cast в тесте). **depends:** — · **DoD:** нет `TS2345` на мок. — **`/build` 2026-04-06:** cast через `Parameters<typeof attachChatsRealtimeSocketHandlers>[0]`.
+  - [x] **QG-M6.** `tests` — **`requisitesSettingsStorage.test.ts`:** инициализация `mod` до использования (dynamic import / `let mod` + присвоение в `beforeEach`). **depends:** — · **DoD:** нет `TS2454`. — **`/build` 2026-04-06:** `let mod!:` definite assignment.
+  - [x] **QG-M7.** `tests` — **Jest семантика:** `buildHomeOverlayMode` — зафиксировать продуктовое правило (empty vs initialLoading) и обновить тест **или** код в `buildHomeBlocks.ts`; `LegalFooter` — ожидания навигации vs факт (обновить тест под ссылки); `ChatDialog.screen.test.tsx` — довести до green. **depends:** QG-M1–M6 желательно · **DoD:** `pnpm test` без падений в этих suite. — **`/build` 2026-04-06:** тест overlay → `initialLoading` при первом батче; LegalFooter → `Policy` + `variant`; `ChatDialogView` — кнопки `chat-attach-image` / `chat-attach-file` (disabled по `attachmentActionsEnabled`).
+  - [x] **QG-M8.** `docs` — **`pnpm exec tsc --noEmit` + `pnpm test`** из `satib/` — полный прогон green; строка в `progress.md` / при необходимости `decisionLog.md`. **depends:** QG-M7 · **DoD:** обе команды exit 0. — **`/build` 2026-04-06:** массовая чистка TS (fixtures/tests: `globalThis`, типы `HomeAccordion`/`Payments`/`Policy`/`Favorites`, barrel `SUBCATEGORIES_CARD_WIDTH`, `useAdvertisementMyAdsPagination`, мок `chatsApi` в `ChatDialog.connected.test` через `var` + factory); **`pnpm exec tsc --noEmit`** и **`pnpm test`** (920 tests) — exit 0.
+
+- [x] **Satib: тонкие `*.screen.tsx` + Cosmos после фич + хвост Crystal Phase E** [task_id: `satib-screens-cosmos-crystal-followup-2026-04-06`; **`/microtasks` 2026-04-06**; Level 2–3] — **`/build` 2026-04-06:** SC-M1–M10 ✅
+  - **SoT:** репо-ревью + skill `.cursor/skills/eeecscsss-repo-workflow-reviewer/SKILL.md` (толстые экраны, DoD Cosmos, без сырого `#RRGGBB`).
+  - **RFC (Crystal):** `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md` §**Phase E** (волны **E4** / **post-E9 residual**; таблица вольн — **SC-M10**).
+  - **Правила:** Triple Split + колокация — `.cursor/rules/isolation_rules/Core/file-structure-component-colocation.mdc`; Cosmos — `memory-bank/systemPatterns.md` (default export object, `App.cosmos.tsx`).
+
+  ### Phase 1 — Толстые экраны (organisms / `renderItem` вне screen)
+
+  - [x] **SC-M1.** `mobile` — `screens/ChatDialog/ChatDialog.screen.tsx` (~307): вынести ленту сообщений, chrome композера, вложения/шапку в `screens/ChatDialog/components/*` и/или `components/Organisms/*`; **`renderItem` / крупные header/footer списка** — не инлайн-функции внутри `.screen.tsx`. **depends:** — · **DoD:** `ChatDialog.screen.tsx` ≤ **200** строк **или** PR с обоснованием и **net** перенос ≥ **80** строк в колокированные компоненты. — **`/build` 2026-04-06:** `ChatDialog.screen.tsx` **~111** строк; вынесены `chatDialogSearchHighlight.ts`, `ChatDialogMessageRow/`, `ChatDialogMessagesList/` (FlatList + header + `renderItem`), `ChatDialogComposer/`; тест `chatDialogSearchHighlight.test.ts`.
+  - [x] **SC-M2.** `mobile` — `screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.screen.tsx` (~299): карта, оверлеи, списки — колокация; список с стабильным `keyExtractor`. **depends:** — · **DoD:** ≤ **200** строк **или** net −**60** + вынесенный `renderItem`. — **`/build` 2026-04-06:** `CategoryFiltersMapPicker.screen.tsx` **199** строк (было ~299); вынесены `CategoryFiltersMapPickerCoordinatePanel/`, `CategoryFiltersMapPickerExploreOpenPill/`, `CategoryFiltersMapPickerScreenFooter/`; пропсы экрана — `CategoryFiltersMapPicker.screen.view-props.ts`; тип merged styles — `CategoryFiltersMapPickerScreenMergedStyles` в `*.screen.theming.ts`; реэкспорт `CategoryFiltersMapPickerViewProps` из `screens/CategoryFiltersMapPicker/index.ts`. `FlatList`/`renderItem` на уровне экрана не было (список в `ExploreSheet`). **`pnpm exec tsc --noEmit`**, **`pnpm test -- CategoryFiltersMapPicker.fixture.test`** — green.
+  - [x] **SC-M3.** `mobile` — `screens/Reviews/Reviews.screen.tsx` (~284): табы, списки, overlay — `screens/Reviews/components/*` / organisms. **depends:** — · **DoD:** ≤ **200** **или** net −**60**. — **`/build` 2026-04-06:** `Reviews.screen.tsx` **63** строки; `Reviews.screen.styles.ts` (`createReviewsScreenStyles`); `ReviewsListHeader/` (табы, CTA, summary); `ReviewsHubScrollBody/` (`ScreenOverlayState` + `FlatList`, стабильный `keyExtractor`, `renderItem` + `ItemSeparatorComponent` вне screen); `ReviewsScreenModals/` + `pickReviewsScreenModalsProps.ts`; тип **`ReviewsScreenModalsProps`** в `Reviews.types.ts`. **`pnpm exec tsc --noEmit`**, **`pnpm test -- Reviews`** — green.
+  - [x] **SC-M4.** `mobile` — `screens/advertisement-screen/Advertisement.screen.tsx` (~251): секции карточки объявления → organisms. **depends:** — · **DoD:** ≤ **200** **или** net −**50**. — **`/build` 2026-04-06:** `Advertisement.screen.tsx` **79** строк; `Advertisement.screen.styles.ts`; `AdvertisementMyAdsPaginatedList/` (`ScrollPaginatedFlatList`, `renderItem`, footer); `AdvertisementScreenModals/` + `pickAdvertisementScreenModalsProps.ts`; тип **`AdvertisementScreenModalsProps`** в `advertisementScreen.types.ts`; дефолты опциональных пропсов (`?? false` / `[]` / строки автопродления) в модалках. **`pnpm exec tsc --noEmit`**, **`pnpm test -- Advertisement`** — green.
+  - [x] **SC-M5.** `mobile` — `screens/RealEstateCategory/RealEstateCategory.screen.tsx` (~223): toolbar + контент списка — вынести. **depends:** — · **DoD:** ≤ **180** **или** net −**40**. — **`/build` 2026-04-06:** `RealEstateCategory.screen.tsx` **117** строк; `RealEstateCategory.screen.styles.ts`; колокированный **`RealEstateSortFilterToolbar/`** (Sort + Filters, themed sort surface); **`RealEstateCategoryViewProps`** перенесён в `RealEstateCategory.types.ts` (реэкспорт из screen); `RealEstateBlocksRenderers` импортирует типы из `types` + `RealEstateSortFilterToolbarProps`. **`pnpm exec tsc --noEmit`**, **`pnpm test -- RealEstateCategory`** — green.
+
+  ### Phase 2 — React Cosmos (ключевые состояния после декомпозиции)
+
+  - [x] **SC-M6.** `tests` — Для **каждого** нового/существенно изменённого публичного блока из **SC-M1–M5**: `*.fixture.tsx` рядом, **`export default { … }`**; минимум варианты **content** + при наличии async — **loading** и/или **error**; при Render Error — провайдеры в `satib/App.cosmos.tsx`. **depends:** SC-M1–M5 *по мере merge* · **DoD:** `pnpm cosmos` без падения на добавленных фикстурах. — **`/build` 2026-04-06:** фикстуры — `RealEstateSortFilterToolbar.fixture.tsx`, `CategoryFiltersMapPickerScreenFooter/ExploreOpenPill/CoordinatePanel.fixture.tsx`, `ChatDialogMessageRow/ChatDialogComposer.fixture.tsx`, `ReviewsListHeader.fixture.tsx`, `AdvertisementMyAdsPaginatedList.fixture.tsx`; smoke Jest — `satib/cosmos/sc-m6-screen-decomposition.fixture.test.tsx` (`renderWithRestyle` + `LinguiProvider` + `NavigationContainer`, мок `expo-symbols`). **`pnpm exec tsc --noEmit`**, **`pnpm exec jest cosmos/sc-m6-screen-decomposition.fixture.test.tsx`** — green. Индекс Cosmos: `satib/cosmos.imports.*` пересобирается при старте `pnpm cosmos` (файл в `.gitignore`).
+  - [x] **SC-M7.** `docs` — Зафиксировать политику в `memory-bank/progress.md` (1–2 предложения) + ссылка на skill **eeecscsss-repo-workflow-reviewer** / **systemPatterns** — «новый заметный UI → фикстура». **depends:** SC-M6 *(хотя бы один проход)* · **DoD:** запись в `progress.md`. — **`/build` 2026-04-06:** см. шапку `memory-bank/progress.md` § SC-M7.
+
+  ### Phase 3 — Crystal Phase E (остаток hex / legacy app-layer)
+
+  - [x] **SC-M8.** `mobile` — Инвентаризация хвоста: `rg '#[0-9A-Fa-f]{3,8}\b|rgba?\(' satib --glob '*.tsx'` по зонам **home / payments / favorites / reviews / settings / filter blocks** (см. шапка § Crystal Phase E inventory); список путей в `progress.md` или подзадаче. **depends:** — · **DoD:** либо **0** совпадений в целевом scope (production `.tsx`), либо **нумерованный** список файлов. — **`/build` 2026-04-06:** в целевых `screens/{Home,Payments,Favorites,Reviews,Settings,CategoryFilters*,CategoryFiltersMapPicker}` + молекулы фильтров (`FilterSelectField`, `ConditionSegmentedControl`, `PriceRangeSlider`, `NumericRangeInputs`) — **0** совпадений после SC-M9; до зачистки зафиксированы: `Payments.connected`, `PaymentHistoryCard`, `SavedSearchCard`, `FavoriteCard`, указанные молекулы.
+  - [x] **SC-M9.** `mobile` — Зачистка: перенос остатков в `restyleTheme.ts` + потребление через `useTheme<AppRestyleTheme>()` (**RF-C1**). **depends:** SC-M8 · **DoD:** для объявленного в SC-M8 списка — `rg` = 0 (или явный allowlist в ADR). — **`/build` 2026-04-06:** новые ключи `payments*`, `paymentHistory*`, `favorites*`, `favorite*`, `categoryFilter*` в `satib/theme/restyleTheme.ts`; правки перечисленных файлов; **`pnpm exec tsc --noEmit`**; Jest: `Payments.screen.test`, `CategoryFilters.components.fixture.test`, `sc-m6-screen-decomposition.fixture.test`, `SavedSearchCard.test` — green.
+  - [x] **SC-M10.** `docs` — Синхронизировать таблицу вольн **E1–E9** в RFC §Phase E с фактом после SC-M9; при необходимости строка в `progress.md`. **depends:** SC-M9 · **DoD:** `rfc-restyle-polaris-theme-2026-03-26.md` обновлён. — **`/build` 2026-04-06:** таблица §Phase E + revision history; `memory-bank/progress.md` § SC-M8–M10.
+
 - [x] **Crystal Phase E — residual hex elimination (close-out)** [task_id: `crystal-phase-e-residual-2026-04-06`; **/microtasks 2026-04-06**] — **E-M0–E-M6 ✅** (`/build` 2026-04-04 финал **E-M5/E-M6**).
   - **SoT:** `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md` §**Phase E** (волны E1–E9), §**4.2** Acceptance criteria миграции.
   - **Цель:** довести app-layer `satib` до контрольных `rg` (Polaris только в `restyleTheme.ts`; hex/rgba → 0 в целевых зонах); синхронизировать статус вольн в RFC-таблице после прохода.
@@ -180,12 +264,19 @@
   #### Phase P2 — Действия в диалоге
 
   - [x] **CH-M6.** `mobile` — Меню `ChatDialog`: `blockUser`, `patchChatState` archive; toast + Lingui; `primaryLoading` на модалках. **depends:** CH-M4 · **DoD:** RNTL + моки API; `LinguiProvider` в тесте. ✅ **`/build` 2026-04-06**
-  - [x] **CH-M7.** `mobile` — `useEffect` + ref: `markMessageRead` для последнего **входящего**; `invalidateChatsOnRemoteUpdate`. **depends:** CH-M4 · **DoD:** не в render; mock `markMessageRead` в тесте. ✅ **`/build` 2026-04-06**
+  - [x] **CH-M7.** `mobile` — авто `markMessageRead` + `invalidateChatsOnRemoteUpdate`. ✅ **`/build` 2026-04-06** · **Follow-up `/reflect` 2026-04-05:** для **всех загруженных входящих** (`Promise.allSettled`) + фокус-sync + `normalizeUserId`; KAV **только на композере** — см. `adr-20260405-chat-dialog-keyboard-read-receipts.md`
 
   #### Phase P3 — Список чатов и продукт
 
   - [x] **CH-M8.** `mobile` — `useChatCompanionTitles` + `userByIdQueryKey` / `useQueries`, `staleTime` 5m; `resolveChatListRowTitle` (имя / усечённый UUID / «Пользователь» при ошибке). **depends:** — · **DoD:** Jest `chatListTitleResolve` + `Chats.connected` (spy `getUserById`). ✅ **`/build` 2026-04-06**
-  - [ ] **CH-M9.** `mobile` *(опционально)* — Long-press на `ChatListItem` → sheet/модалка: архив, важное, непрочитанное (state API). **depends:** CH-M4 · **DoD:** согласовано с дизайном.
+  - [ ] **CH-M9.** `mobile` *(опционально)* — Long-press на `ChatListItem` → sheet/модалка: архив, важное, непрочитанное (state API). **depends:** CH-M4 · **DoD:** согласовано с дизайном. **SoT:** `memory-bank/rfc/rfc-satib-chats-ux-sync-epic-2026-04-04.md` § Execution Plan / таблица **CH-M9**.
+
+    #### Microtasks (CH-M9 — `/microtasks` 2026-04-06)
+
+    - [ ] **CH-M9a.** `docs` | product — Зафиксировать UX: long-press vs overflow menu; список действий (архив / важное / непрочитанное) и копии (Lingui). **depends:** — · **DoD:** короткая запись в RFC § Open Questions или отдельный коммент в `tasks.md` + ссылка на дизайн.
+    - [ ] **CH-M9b.** `mobile` — Обработчик long-press на `ChatListItem` + открытие bottom sheet / модалки (без дублирования логики из `ChatDialog` menu). **depends:** CH-M9a · **DoD:** жест срабатывает, a11y не ломается.
+    - [ ] **CH-M9c.** `mobile` — Вызовы `patchChatState` / существующие API из CH-M4 по выбранному действию; toast + инвалидация списка чатов. **depends:** CH-M9b · **DoD:** состояние строки обновляется после успеха; ошибки — ModalState/toast по паттерну CH-M6.
+    - [ ] **CH-M9d.** `tests` — RNTL: long-press → sheet → выбор действия → spy на API; минимум happy-path. **depends:** CH-M9c · **DoD:** таргетный `pnpm test` green.
   - [x] **CH-M10.** `docs` + product/backend — Handoff § клиент поддержки: `ChatSupportCard` без `createChat`; варианты API — TBD с бэкендом. **depends:** — · **DoD:** handoff. ✅ **`/build` 2026-04-06**
 
   #### Phase P4 — Realtime
@@ -821,6 +912,18 @@
 
 ## Backlog (Future Sprints)
 
+- [ ] [medium] [discovered-by: microtasks] **QG residual (`satib-quality-gates-2026-04-06`):** после QG-M1–M7 полный `pnpm exec tsc --noEmit`; любые оставшиеся `error TS` вне путей из QG-M1–M6 — отдельный список или follow-up задача. Scope: mobile | tests.
+
+- [x] [medium] [discovered-by: user] **React Cosmos — максимальное покрытие (после SC-M6):** **продвинуто в § Active Tasks** — `react-cosmos-coverage-max-2026-04-06` (`/sync_rfc` + `/microtasks` 2026-04-06). Чеклист: **CC-M0.1–M0.4**, **CC-W1.1–W1.4**, **CC-Z.1–Z.2**; **RFC:** `memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md` · **Hub:** `memory-bank/features/react-cosmos-coverage-max/README.md`.
+
+- [ ] [low] [discovered-by: microtasks] **`react-cosmos-coverage-max-2026-04-06` — волны 2+:** после закрытия **CC-W1.1–W1.4** добавить в § **Active Tasks** зеркальный блок **CC-W2.1–W2.4** … **CC-Wn.4** (тот же шаблон RFC Wn.1–Wn.4) **или** снова **`/microtasks react-cosmos-coverage-max-2026-04-06`**. Scope: docs | tests | mobile.
+
+- [ ] [low] [discovered-by: microtasks] **`react-cosmos-coverage-max-2026-04-06` — толстые `*.screen.tsx` при инвентаризации:** в **CC-M0.2** по желанию помечать экраны с большим LOC / тяжёлым `renderItem` как **отдельный** follow-up (Triple Split / SC-M7), не блокировать фикстуры по молекулам/организмам. Scope: mobile | docs.
+
+- [ ] [low] [discovered-by: microtasks] **Maestro / e2e:** после **SC-M1–M5** (`satib-screens-cosmos-crystal-followup-2026-04-06`) — smoke по стабильным `testID` на 1–2 экрана (когда разметка устаканится). Scope: tests | product.
+
+- [ ] [medium] [discovered-by: microtasks] **Декомпозиция экранов:** если при **SC-M1–M5** всплывут **дубли** с другими фичами — вынести в **shared Organism** с `index.ts` (без deep-import). Scope: mobile.
+
 - [ ] [high] [discovered-by: van 2026-04-04] **Эпик: Chats — контракт Swagger, WS, бейджи, поиск, локальный слой (MMKV), UX диалога** [task_id: `satib-chats-ux-sync-epic-2026-04-04`; **Level 3–4**]
   - **RFC:** `memory-bank/rfc/rfc-satib-chats-ux-sync-epic-2026-04-04.md` — ✅ **`/sync_rfc` 2026-04-04** + ✅ **`/microtasks` 2026-04-06:** чеклист **CH-M1–CH-M15** в § **Active Tasks** (родительский пункт с микротасками).
   - **ADR:** `memory-bank/decisions/adr-20260404-satib-chats-client-badges-rq-archive-semantics.md` · **Handoff:** `memory-bank/backend-handoff-chat-service-mobile-2026-04-04.md`
@@ -909,7 +1012,7 @@
 
 - [ ] [low] [discovered-by: archive] **Reviews API logging:** при следующем касании `satib/api/reviews` убедиться, что в info-логах нет полного текста отзывов/жалоб (достаточно длин/id); см. `cursor-update-proposal-reviews-hub-2026-04-05.md`. Scope: mobile | security-hygiene.
 
-- [ ] [low] [discovered-by: reflect] **Satib `pnpm run type-check`:** полный `tsc --noEmit` в `satib` падает на legacy fixtures/tests вне эпика `profile-stack-balance-rntl-notifications-deeplink-2026-04-04`; модули уведомлений после B3 точечно чисты — отдельный tech-debt спринт или поэтапное исправление. Scope: mobile | tests.
+- [ ] [low] [discovered-by: reflect] **Satib `pnpm run type-check`:** полный `tsc --noEmit` в `satib` падает на legacy fixtures/tests вне эпика `profile-stack-balance-rntl-notifications-deeplink-2026-04-04`; модули уведомлений после B3 точечно чисты — отдельный tech-debt спринт или поэтапное исправление. Scope: mobile | tests. **→ поднято в Active Tasks:** **`satib-quality-gates-2026-04-06`** (микротаски **QG-M1–M8**).
 
 - [ ] [medium] [discovered-by: reflect] **Notifications `actionUrl` + linking:** свести whitelist `resolveNotificationActionUrl` и React Navigation `linking` config в один источник правды (shared map / codegen), чтобы не расходились пути и схемы. Scope: mobile.
 
@@ -1334,6 +1437,8 @@
     - `pnpm --dir satib test --runTestsByPath components/Modal/SearchableListModal/SearchableListModal.integration.test.tsx components/Modal/SearchableListModal/SearchableListModal.fixture.test.tsx components/Modal/SearchableListModal/SearchableListModal.screen.test.tsx` ✅
 - [ ] Modal keyboard policy: вынести shared helper для расчета keyboard-aware list viewport (`modalHeightRatio`, `reservedHeights`, `keyboardInset`) и переиспользовать в searchable/select модалках (scope: shared, priority: medium) [discovered-by: reflect, archive]
 - [ ] SearchableListModal QA: добавить device-level smoke checklist (Dynamic Island + small screens + RU/EN keyboard) с фиксацией визуальных артефактов в docs (scope: tests, priority: medium) [discovered-by: reflect, archive]
+- [ ] **Chats:** bulk read или read-cursor на бэкенде (`POST /chats/{id}/read` / read-to-`messageId`) вместо N× `PATCH .../messages/{id}/read` при длинной истории (scope: backend | shared, priority: medium) [discovered-by: reflect]
+- [ ] **Chats CH-M8 / users API:** при **403** на `GET /users/{id}` для чужого профиля — договориться о публичном DTO или имени в ответе **чата**; на клиенте: кэш неуспеха / не спамить запросы (scope: mobile | backend, priority: medium) [discovered-by: reflect]
 
 - [ ] Bottom Tab Bar: бизнес-требования и UX-спека по Figma [discovered-by: van]
   - Source: `VU2YpVZH2OsU3ehg9H7CJN` node `2102:75679`

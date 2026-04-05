@@ -1,3 +1,112 @@
+## /build — last verification (rolling)
+
+- **`satib/`:** `pnpm exec tsc --noEmit` + **`pnpm exec jest screens/ChatDialog/ChatDialog.screen.test.tsx`** — exit **0** после **`/build` 2026-04-05** (хотфикс `ChatDialogComposer` + Phase 0 Cosmos). Полный **`pnpm test`** — повторить перед волной **CC-W1.4**.
+
+## /build — **`react-cosmos-coverage-max-2026-04-06`** **CC-M0.1–M0.4** (2026-04-05)
+
+- **Hub:** `memory-bank/features/react-cosmos-coverage-max/README.md` — **единственный канон** очереди (якорь `#queue`); инвентаризация: **172** кандидата, **92** с колокированной `*.fixture.tsx`, **80** без; allowlist **v0** пусто; **CC-M0.4** — defer на `sc-m6-screen-decomposition.fixture.test.tsx` / `renderWithRestyle`.
+- **Инвентаризация:** скрипт обхода `satib/components/Molecules`, `Organisms`, `satib/screens/*/components/**/*.tsx`; исключения: `*.test.tsx`, `*.fixture.tsx`, `*integration*`, файлы без JSX.
+- **Код (сопутствующий):** `ChatDialogComposer.tsx` — `Pressable` + `testID` `chat-attach-image` / `chat-attach-file`, `accessibilityState.disabled` по `attachmentActionsEnabled` (CH-M13); `pnpm exec tsc --noEmit` + Jest `ChatDialog.screen.test.tsx` green.
+- **`tasks.md`:** **CC-M0.1–M0.4** отмечены **[x]**; следующий микротаск — **CC-W1.1**.
+
+## /build — last verification (historical)
+
+- Ранее: **`satib/`** полный **`pnpm test`** — **932** test на момент закрытия SC-M8–M10; § **Active Tasks** открыт эпик Cosmos max coverage.
+
+## `/sync_rfc` — **`react-cosmos-coverage-max-2026-04-06`** (2026-04-06)
+
+- **RFC:** `memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md` — **Status: approved**; **Last synced** обновлён; **Document links** → микротаски в `memory-bank/tasks.md` § **Active Tasks**.
+- **tasks.md:** родительский пункт + **CC-M0.1–M0.4** и заготовка **CC-W\***; пункт Backlog «React Cosmos макс. покрытие» помечен **[x]** как продвинутый в Active Tasks.
+- **activeContext.md:** текущий фокус переведён на Phase 0 эпика.
+- **Следующий шаг:** **`/build` CC-W1.1** (волна 1) — см. § **`/build` CC-M0.1–M0.4** выше.
+
+## `/microtasks` — **`react-cosmos-coverage-max-2026-04-06`** (2026-04-06)
+
+- **`tasks.md`:** родительский пункт — блок **`### Microtasks`**: **10** чекбоксов (**CC-M0.1–M0.4**, **CC-W1.1–W1.4**, **CC-Z.1–Z.2**) + примечание про волны **2+**.
+- **Backlog:** **+2** пункта `[discovered-by: microtasks]` (волны 2+; толстые `*.screen.tsx` при инвентаризации).
+- **RFC / activeContext / decisionLog:** синхронизированы ссылками и revision history.
+
+## IDEA `/step4` — React Cosmos макс. покрытие (вариант C + `/step3`, 2026-04-06)
+
+- **task_id:** `react-cosmos-coverage-max-2026-04-06` — зафиксирован **`/sync_rfc` 2026-04-06**.
+- **Закрыты вопросы step3:** (1) **Jest:** базово монтировать **все** ключи `export default { … }`; если в фикстуре **>5** вариантов и они визуально тривиальны — в таблице очереди колонка `jestMount` = `all | subset` + причина (подпись волны). (2) **CI Cosmos:** в v1 эпика **не цель** — gate волны = `tsc` + полный `pnpm test` + **ручной** `pnpm cosmos` на новых фикстурах; отдельный CI-проход Cosmos — optional follow-up в Backlog. (3) **Таблица очереди:** канон — `memory-bank/features/react-cosmos-coverage-max/README.md` (заполнение в **CC-M0.1–M0.2**).
+- **Success criteria (эпик):** инвентаризация закрыта; allowlist исключений задокументирован; очередь исчерпана волнами; каждая волна = фикстуры + Jest по правилам выше; `pnpm test` green; ручной Cosmos ок на добавленных фикстурах.
+- **Edge cases:** компонент требует `NavigationContainer` / Lingui / RQ — обёртка через общий хелпер в `satib/test-utils/` (см. `/step3`); фикстура с сайд-эффектом на import — отложить или мок в тесте; barrel-only без JSX — только allowlist.
+- **Pipeline:** ✅ `/generate_rfc` → ✅ `/sync_rfc` → ✅ **`/build` Phase 0** (**CC-M0.1–M0.4**, 2026-04-05) → **`/build` CC-W1.x** (волны).
+
+## /build — sanity (2026-04-05)
+
+- **`satib/`:** `pnpm exec tsc --noEmit` + полный **`pnpm test`** — exit **0** (**241** suite / **932** test). Активных задач в `tasks.md` § Active Tasks нет; эпик `satib-screens-cosmos-crystal-followup-2026-04-06` закрыт (SC-M1–M10).
+- **Повторная проверка (тот же день):** ещё один полный прогон `tsc` + Jest — **932** test, exit **0**.
+- **`/build` (следующая сессия):** снова полный `tsc` + Jest — **241** suite / **932** test, exit **0**.
+
+## /build — **post SC-M8–M10 regression** (2026-04-06)
+
+- **`satib/`:** `pnpm exec tsc --noEmit` + полный **`pnpm test`** — exit **0** (**241** suite / **932** test).
+
+## /build — **`satib-screens-cosmos-crystal-followup-2026-04-06`** **SC-M8–M10** (Crystal Phase E residual в целевом scope, 2026-04-06)
+
+- **SC-M8:** `rg` по `#hex` и `rgb`/`rgba` в production `*.tsx` (без `*.test.tsx`) для `screens/Home|Payments|Favorites|Reviews|Settings|CategoryFilters*|CategoryFiltersMapPicker` + молекулы `FilterSelectField`, `ConditionSegmentedControl`, `PriceRangeSlider`, `NumericRangeInputs` — до SC-M9 зафиксированы совпадения в **Payments** (`Payments.connected`, `PaymentHistoryCard`), **Favorites** (`SavedSearchCard`, `FavoriteCard`), перечисленных молекулах.
+- **SC-M9:** новые семантические ключи в `satib/theme/restyleTheme.ts` — `paymentsScreenCanvas`, `paymentsTransactionAmountPositive|Negative`, `paymentHistory*`, `favorites*`, `favorite*`, `categoryFilter*`; компоненты переведены на `useTheme<AppRestyleTheme>()` + `useMemo` стилей; после правок **0** совпадений `rg` в том же scope.
+- **SC-M10:** обновлены таблица §Phase E и revision history в `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md`.
+- **Проверка:** `pnpm exec tsc --noEmit`; Jest: `Payments.screen.test`, `CategoryFilters.components.fixture.test`, `cosmos/sc-m6-screen-decomposition.fixture.test`, `SavedSearchCard.test` — green.
+
+## /build — **`satib-screens-cosmos-crystal-followup-2026-04-06`** **SC-M7** (политика Cosmos, 2026-04-06)
+
+- **Правило:** заметный новый или существенно изменённый публичный UI-блок (после декомпозиции экрана или в UI-kit) сопровождается колокированным **`*.fixture.tsx`** с **`export default { … }`** (несколько состояний: минимум content; при необходимости loading/error), чтобы React Cosmos и RNTL могли опираться на те же сценарии; провайдеры — по образцу `satib/App.cosmos.tsx` / `AppWrapper`.
+- **Ссылки:** skill `.cursor/skills/eeecscsss-repo-workflow-reviewer/SKILL.md` (DoD экранов и Cosmos); **`memory-bank/systemPatterns.md`** (React Cosmos: default export object, порядок провайдеров); smoke-регрессия декомпозиции — `satib/cosmos/sc-m6-screen-decomposition.fixture.test.tsx` + `satib/test-utils/renderWithRestyle.tsx`.
+
+## /build — **`satib-screens-cosmos-crystal-followup-2026-04-06`** **SC-M6** (2026-04-06)
+
+- **Фикстуры (колокация):** `RealEstateSortFilterToolbar.fixture.tsx`; `CategoryFiltersMapPickerScreenFooter` / `ExploreOpenPill` / `CoordinatePanel` — `*.fixture.tsx`; `ChatDialogMessageRow` / `ChatDialogComposer`; `ReviewsListHeader`; `AdvertisementMyAdsPaginatedList`.
+- **Jest smoke:** `satib/cosmos/sc-m6-screen-decomposition.fixture.test.tsx` — монтирование представительных вариантов под `AppRestyleProvider` + `LinguiProvider` + `NavigationContainer`, мок `expo-symbols`.
+- **Проверка:** `pnpm exec tsc --noEmit`, `pnpm exec jest cosmos/sc-m6-screen-decomposition.fixture.test.tsx` — green. Список фикстур в UI Cosmos подхватывается после перезапуска `pnpm cosmos` (автоген **`cosmos.imports.*`**, в `.gitignore`).
+
+## /build — **`satib-screens-cosmos-crystal-followup-2026-04-06`** **SC-M5** (2026-04-06)
+
+- **`RealEstateCategory.screen.tsx`:** **117** строк (было ~224); `realEstateCategoryScreenStyles`; тулбар сортировки/фильтров — `components/RealEstateSortFilterToolbar/`; пропсы экрана — `RealEstateCategory.types.ts` (`RealEstateCategoryViewProps`).
+- **DoD SC-M5:** ≤ **180** строк и net −**100+**; `testID` тулбара сохранены.
+- **Проверка:** `pnpm exec tsc --noEmit`, `pnpm test -- RealEstateCategory` — green.
+
+## /build — **`satib-screens-cosmos-crystal-followup-2026-04-06`** **SC-M4** (2026-04-06)
+
+- **`Advertisement.screen.tsx`:** **79** строк (было ~252); `advertisementScreenStyles`; `AdvertisementMyAdsPaginatedList` (пагинированный список + `renderItem` + empty/footer); `AdvertisementScreenModals` + `pickAdvertisementScreenModalsProps`; хедер/filter bar/title search остаются композицией в screen.
+- **DoD SC-M4:** ≤ **200** строк и net −**170+**.
+- **Проверка:** `pnpm exec tsc --noEmit`, `pnpm test -- Advertisement` (12 suite / 58 test) — green.
+
+## /build — **`satib-screens-cosmos-crystal-followup-2026-04-06`** **SC-M3** (2026-04-06)
+
+- **`Reviews.screen.tsx`:** **63** строки (было ~285); вынесены стили, шапка списка (`ReviewsListHeader`), тело скролла (`ReviewsHubScrollBody` с overlay + infinite/footer), блок модалок (`ReviewsScreenModals` + `pickReviewsScreenModalsProps`).
+- **DoD SC-M3:** ≤ **200** строк и сильный net −строк; `FlatList`/`renderItem` не инлайнятся в `.screen.tsx`.
+- **Проверка:** `pnpm exec tsc --noEmit`, `pnpm test -- Reviews` — green.
+
+## /build — **`satib-screens-cosmos-crystal-followup-2026-04-06`** **SC-M2** (2026-04-06)
+
+- **`CategoryFiltersMapPicker.screen.tsx`:** **199** строк (было ~299); колокированные блоки `CategoryFiltersMapPickerCoordinatePanel`, `CategoryFiltersMapPickerExploreOpenPill`, `CategoryFiltersMapPickerScreenFooter`; `CategoryFiltersMapPicker.screen.view-props.ts`; `CategoryFiltersMapPickerScreenMergedStyles` экспорт из `CategoryFiltersMapPicker.screen.theming.ts`; публичный тип `CategoryFiltersMapPickerViewProps` — из `screens/CategoryFiltersMapPicker/index.ts`.
+- **DoD SC-M2:** ≤ **200** строк и net **−100** приблизительно; `testID` `category-map-picker-*` сохранены.
+- **Проверка:** `pnpm exec tsc --noEmit`, `pnpm test -- CategoryFiltersMapPicker.fixture.test` — green.
+
+## /build — **`satib-screens-cosmos-crystal-followup-2026-04-06`** **SC-M1** (2026-04-06)
+
+- **ChatDialog.screen.tsx:** декомпозиция в `screens/ChatDialog/components/` — `ChatDialogMessagesList` (forwardRef + header «Загрузить ещё» / «Сегодня» + `ChatDialogMessageRow`), `ChatDialogComposer` (KAV + вложения + ввод + send); утилита `chatDialogSearchHighlight.ts` + unit-тест.
+- **Метрика:** `ChatDialog.screen.tsx` **~111** строк (было ~332); **DoD SC-M1** выполнен.
+- **Проверка:** `pnpm exec tsc --noEmit`, `pnpm test` — green.
+
+## /build — **`satib-quality-gates-2026-04-06`** (закрыто, 2026-04-06)
+
+- **QG-M1–M3, M5–M6 закрыты:** `AuthStackParamList` + `AUTH_ROUTER` + `AuthNavigator` (`SignIn`, `SignInPassword`); `SignInPassword.screen` на токены Crystal; `AppHeaderVariant` включает `'listing'`; `chatsRealtime.test` — узкий cast мока; `requisitesSettingsStorage.test` — `mod!`.
+- **QG-M4 закрыт (продолжение `/build`):** `@types/react-test-renderer`; `wrapper.modal.fixture.test.tsx` — `globalThis` вместо `global`; правки unused/`tree!` в Modal-тестах; `paymentsApi.test.ts` — assert типов для `post`/`get` моков. **`pnpm exec jest wrapper/Modal`** — 6 suite / 22 test green.
+- **Дополнительно (ранее в сессии):** `ChatListItem` / `toDetailsViewModel` / `PaymentHistoryCard` / навигация Contacts·OurCompany / `useZodTextFieldForm` / `AdvertisementFilterRow` / опциональный `priceText` у `HomeSectionItem`.
+- **QG-M7 закрыт:** `buildHomeBlocks.test` / `LegalFooter.test` / `ChatDialog.screen.test` green; в композере чата — стабильные testID для вложений (CH-M13).
+- **`pnpm test` (parallel) green:** `jest.config.cjs` — `testTimeout: 60_000`; `Favorites.integration.test.tsx` — `jest.setTimeout(120_000)` в describe (устранены флейки при maxWorkers).
+- **QG-M8 закрыт `/build` 2026-04-06:** `jest.setup.ts` / тесты — `globalThis` вместо `global`; правки фикстур и типов (в т.ч. `HomeFeaturedHorizontal`, `HomeAccordionBlock`, `PaymentsViewProps`, `PolicyContent`, `RealEstateBlocksRenderers`, `chatsRealtime` double cast); barrel `SUBCATEGORIES_CARD_WIDTH` из `constants/homeSubcategoriesGrid`; `useAdvertisementMyAdsPagination` (`NonNullable<GetMyAdsParams['sort']>`, `_currency`); мок `@/api/chats` в `ChatDialog.connected.test` — `var` + присвоение в factory (hoist-safe). **`pnpm exec tsc --noEmit`** и **`pnpm test`** (920 tests) в `satib/` — exit 0.
+
+## /reflect — **`chat-dialog-composer-keyboard-read-all-2026-04-05`** (2026-04-05)
+
+- **Тема:** `ChatDialog` — iOS клавиатура (KAV только на композере); прочтение **всех** загруженных входящих (`markMessageRead` + `invalidateChatsOnRemoteUpdate`); `normalizeUserId` в `mapMessageToVm` + connected; тест RNTL на два входящих.
+- **Артефакты:** `reflection-chat-dialog-composer-keyboard-read-all-2026-04-05.md`, `adr-20260405-chat-dialog-keyboard-read-receipts.md`, `rnd-chat-dialog-keyboard-read-receipts-2026-04-05.md`, `cursor-update-proposal-chat-dialog-composer-keyboard-read-all-2026-04-05.md`.
+- **Memory Bank:** `tasks.md` — § Reflect complete + follow-up на CH-M7 + Backlog (bulk read, 403 users); `decisionLog.md` — строка ADR; `activeContext.md` — ссылка на follow-up.
+
 ## /build — RNTL smoke **`useDetailsExistingChatForAd`** (2026-04-06)
 
 - **`satib/screens/Details/hooks/useDetailsExistingChatForAd.test.tsx`** — signed-out / пустой `itemId` без fetch; нет строки по `ad.id`; happy path: `getChats` → `getMessages`, `existingChatId`, `viewerIsSeller`, `previewLines`; fallback `lastMessagePreview`.
