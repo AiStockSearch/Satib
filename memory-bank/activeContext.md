@@ -1,6 +1,6 @@
 # Active Context
 
-**Updated:** 2026-04-06 (`/build` **listing-wizard** `CreateListing.integration` RNTL (full tree); ранее FlatList matrix / placeholder / **my-ads** contracts)
+**Updated:** 2026-04-06 (`/build` security-check **satib** + fix **`tsc`** в **`CreateListing.connected.test`**; ранее integration RNTL / **my-ads** contracts)
 
 ## Current Focus
 

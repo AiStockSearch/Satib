@@ -1,3 +1,9 @@
+## `/build` — security-check + **`satib` tsc** — `CreateListing.connected.test` (2026-04-06)
+
+- **Security (playbook):** по **`satib/**/*.ts(x)`** нет **`expo-router`** / **`useRouter(`**.
+- **`CreateListing.connected.test.tsx`:** **`jest.spyOn(globalThis, …)`** вместо **`global`** (strict TS без **`DOM`**-глобала); **`mockImplementation((cb: FrameRequestCallback) => …)`** — убирает **`noImplicitAny`**.
+- **Проверка:** `pnpm run type-check` в `satib/` — exit **0**; Jest **`CreateListing.connected.test.tsx`** — зелёный.
+
 ## `/build` — **listing-wizard-2026-04-05** — `CreateListing` integration RNTL (2026-04-06)
 
 - **`CreateListing.integration.test.tsx`:** без мока **`CreateListing.screen`** — **`renderWithRestyle`** + **`LinguiProvider`** + реальный **`CreateListingConnected`**; хедер / шаг 0 / **Next**; смена заголовка после **Next**; **`ui:bottom-tabs:hide|show`**; 6× **Next** → **Publish** → **`showBriefHintToast`**.

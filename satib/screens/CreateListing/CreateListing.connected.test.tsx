@@ -143,8 +143,8 @@ describe('CreateListing.connected', () => {
   });
 
   it('cancels scroll requestAnimationFrame on unmount', () => {
-    const rafSpy = jest.spyOn(global, 'requestAnimationFrame').mockReturnValue(42 as never);
-    const cancelSpy = jest.spyOn(global, 'cancelAnimationFrame');
+    const rafSpy = jest.spyOn(globalThis, 'requestAnimationFrame').mockReturnValue(42 as never);
+    const cancelSpy = jest.spyOn(globalThis, 'cancelAnimationFrame');
     try {
       const { unmount } = renderScreen();
       unmount();
@@ -158,7 +158,7 @@ describe('CreateListing.connected', () => {
   it('onScrollToIndexFailed retries scrollToIndex after 120ms', () => {
     jest.useFakeTimers();
     const rafQueue: FrameRequestCallback[] = [];
-    const rafSpy = jest.spyOn(global, 'requestAnimationFrame').mockImplementation((cb) => {
+    const rafSpy = jest.spyOn(globalThis, 'requestAnimationFrame').mockImplementation((cb: FrameRequestCallback) => {
       rafQueue.push(cb);
       return 0;
     });
