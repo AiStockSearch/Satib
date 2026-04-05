@@ -2,7 +2,7 @@
 
 **task_id:** `satib-chats-ux-sync-epic-2026-04-04`  
 **Date created:** 2026-04-04  
-**Last synced:** 2026-04-04 (`/sync_rfc`)  
+**Last synced:** 2026-04-06 (`/reflect` **satib-integrated-ship** — Document links **PR / commits**; ранее 2026-04-05: CH-M7 + ChatDialog keyboard)  
 **Status:** **approved for implementation** (§ **Resolutions** могут быть переопределены продуктом до `/build`)  
 **Complexity:** Level 3–4  
 **API SoT:** [Chat Service OpenAPI](https://dev.satib.uz/serverApi/chats/docs/swagger.json)
@@ -13,18 +13,21 @@
 - **RFC file:** `memory-bank/rfc/rfc-satib-chats-ux-sync-epic-2026-04-04.md` (this file)
 - **Feature hub:** `memory-bank/features/satib-chats-ux-sync-epic-2026-04-04/README.md`
 - **Related ADR (эпик):** `memory-bank/decisions/adr-20260404-satib-chats-client-badges-rq-archive-semantics.md`
+- **Related ADR (диалог / клавиатура + read receipt):** `memory-bank/decisions/adr-20260405-chat-dialog-keyboard-read-receipts.md` — follow-up после CH-M7 (`/reflect` `chat-dialog-composer-keyboard-read-all-2026-04-05`)
 - **Related ADR (превью Details):** `memory-bank/decisions/adr-20260406-details-chat-preview-react-query-sync.md`
+- **Related ADR (поставка / git-история + превью объявления в списке):** `memory-bank/decisions/adr-20260406-satib-layered-conventional-commits.md`
 - **R&D:** `memory-bank/creative/rnd-satib-chats-ux-sync-epic-2026-04-04.md`
 - **Backend / contracts:** `memory-bank/backend-handoff-chat-service-mobile-2026-04-04.md`
 - **Product brief:** — (при необходимости `brief.md` в hub)
 - **Impact map:** § **Scope & Impact Analysis** (this RFC)
 - **Test matrix:** § **Edge Cases & Acceptance Criteria** (this RFC)
 - **Runbook:** — (после первого прод-инцидента или CH-M11)
-- **Tasks / backlog:** `memory-bank/tasks.md` § Backlog
+- **Tasks / backlog:** `memory-bank/tasks.md` § **Active Tasks** — эпик `satib-chats-ux-sync-epic-2026-04-04` (**CH-M1–CH-M15**); дублирующий intake — § Backlog
 - **Engineering changelog:** `memory-bank/decisionLog.md` (запись Sync RFC 2026-04-04)
-- **PR / commits:** —
+- **PR / commits:** тематическая серия Conventional Commits в `satib/` на ветке `feature/bearer-auth` (**`a80fcc0`…`b395af8`**, 2026-04-06) — см. `memory-bank/reflection/reflection-satib-integrated-ship-2026-04-06.md` и ADR `memory-bank/decisions/adr-20260406-satib-layered-conventional-commits.md`
 - **Archive (when done):** `memory-bank/archive/<timestamp>-satib-chats-ux-sync-epic-2026-04-04/`
 - **Mock / dev chats:** `memory-bank/rfc/rfc-chats-prod-mock-server-2026-03-31.md`
+- **Cross-cutting UI playbook (Home / multi-source screens):** `.cursor/skills/satib-home-screen-playbook/SKILL.md` — side-queries и бейджи, event bus + guard на `invalidate`, Triple Split / connected как «пульт», границы Metro (типы без импорта `*.screen`); см. § **Связь с Home screen playbook** ниже.
 
 ---
 
@@ -102,6 +105,20 @@
 | Навигация в чат | `satib/navigation/navigateToNestedChatDialog.ts`, `AppNavigator.tsx` (`ChatStack`: `Chats` → `ChatDialog`) | Единая точка открытия диалога из Details / списка. |
 | Превью на Details | `useDetailsExistingChatForAd`, `detailsChatPreviewModel.ts`, `Details.connected` / `useDetailsAskSellerFlow` / `useDetailsListingHandlers` | RQ-ключи `DETAILS_CHATS_LIST_QUERY_KEY`, `['chats','messages', chatId, 'details-preview']`. |
 | MMKV (не чаты) | `satib/core/storage/SyncStorage.ts`, `pushNotificationStaging.ts` | Паттерн MMKV уже есть; **отдельного** чат-кэша нет. |
+
+### Связь с Home screen playbook
+
+Канонический skill: **`.cursor/skills/satib-home-screen-playbook/SKILL.md`**. Эпик чатов не про Home, но **CH-M2** (бейдж таба) и будущие слушатели шины для чатов должны повторять те же **границы ответственности**, что и колокол уведомлений на главной:
+
+| Паттерн из playbook | Как применить к чатам |
+|---------------------|------------------------|
+| **Side-query в connected** | Бейдж таба (`RootNavigator` / обёртка под tabs): отдельный лёгкий `useQuery` или хук `useChatsTabUnreadIndicator()` — **не** смешивать с логикой списка внутри `Chats.connected` и не тащить `QueryClient` в view-слой табов без необходимости. |
+| **Event bus + `invalidateQueries`** | Уже есть `useChatsQuerySyncOnChatEvents`; при расширении (отдельные события `chats:*`) — guard от лишних циклов refetch, **аналогично** `notifications:invalidate` на Home (если `fetchStatus === 'fetching'` — не дублировать invalidate). |
+| **Triple Split / connected = композиция** | `Chats` / `ChatDialog` уже в split; крупные правки — держать i18n и навигацию в `.connected`, списки и разметку в `.screen`. |
+| **Metro / import boundary** | Типы и ключи RQ не должны импортировать `*.screen` из организмов; при выносе хука бейджа — см. чеклист skill и `memory-bank/decisions/adr-20260404-metro-import-boundary-home-chrome.md`. |
+| **Adoption checklist (skill § Adoption)** | Масштаб экрана чатов **не** копировать с Home целиком; для **одного** доминирующего источника (список чатов) достаточно `data` + тонкий connected — оркестратор уровня `useHomeBackendViewModel` нужен только если появится явный multi-block dashboard. |
+
+Связанные документы в skill: ADR home chrome / resilient loading — перекрёстные ссылки для любых global overlay vs per-list состояний, если позже усложнится hub чатов.
 
 ### Файлы с прямым UX/продуктовым воздействием
 
@@ -318,12 +335,13 @@ sequenceDiagram
 - **«Удалить чат»:** `PATCH .../state` с `archive: true`.
 - **Идемпотентность отправки:** `tempId` + `Idempotency-Key` без изменений.
 - **Realtime:** HTTP SoT; каналы событий — только инвалидации (**CH-M11**, см. R&D).
+- **UI composition:** при **CH-M2** и расширении слушателей шины — выравнивание с **satib-home-screen-playbook** (Document links): side-query для бейджа, не раздувать connected списка чатов.
 
 ---
 
 ## Execution Plan (microtasks)
 
-Использовать как чеклист в `memory-bank/tasks.md` (§ Backlog эпика или перенос в **Active Tasks** при старте `/build`). Зависимости: **P0** можно мержить отдельными PR.
+Чеклист перенесён в `memory-bank/tasks.md` § **Active Tasks** — эпик **`satib-chats-ux-sync-epic-2026-04-04`** (`/microtasks`). Зависимости: **P0** можно мержить отдельными PR.
 
 ### Phase P0 — Быстрые победы (регрессии UX)
 
@@ -382,6 +400,7 @@ sequenceDiagram
 ## R&D References
 
 - `memory-bank/creative/rnd-satib-chats-ux-sync-epic-2026-04-04.md` — сравнение push / нативный WS / Socket.IO; вывод: единая инвалидация RQ (**CH-M11**).
+- `.cursor/skills/satib-home-screen-playbook/SKILL.md` — эталон **connected vs view**, side-queries (бейджи), guard на invalidate по шине, adoption checklist для масштаба экрана (**CH-M2**, границы хуков).
 
 ---
 
@@ -400,7 +419,8 @@ sequenceDiagram
 - [x] step3_data → § Data Contracts & Types
 - [x] step4_edge → § Edge Cases & Acceptance Criteria
 - [x] `/generate_rfc` → § Execution Plan (CH-M1–CH-M15)
-- [x] `/sync_rfc` → Document links, ADR, R&D, handoff, feature hub, decisionLog
+- [x] `/sync_rfc` → Document links, ADR, R&D, handoff, feature hub, decisionLog; повторный sync — ссылка **satib-home-screen-playbook** + § связь с Home
+- [x] `/microtasks` → `memory-bank/tasks.md` § Active Tasks (**CH-M1–CH-M15**)
 - [ ] Реализация (`/build`) — микротаски
 - [ ] `/reflect` + `/archive` после закрытия эпика
 

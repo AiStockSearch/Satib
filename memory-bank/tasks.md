@@ -1,7 +1,16 @@
 # Tasks & Backlog
 
-**Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8  
-**Updated**: 2026-04-05 (`/build` → **CC-Z.2** + верификация: `pnpm exec tsc --noEmit` + **`pnpm test`** в `satib/` — **245** / **976** green)
+**Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** (`/reflect`)  
+**Updated**: 2026-04-06 (`/reflect` → **satib-integrated-ship** + layered commits SoT; последняя верификация `satib/`: см. `progress.md`)
+
+## Reflect complete (2026-04-06)
+
+- [x] **Satib: интеграционная поставка — тематические Conventional Commits по слоям** [task_id: `satib-integrated-ship-2026-04-06`; Level 2]
+  - **Reflection:** `memory-bank/reflection/reflection-satib-integrated-ship-2026-04-06.md`
+  - **ADR:** `memory-bank/decisions/adr-20260406-satib-layered-conventional-commits.md`
+  - **R&D:** `memory-bank/creative/rnd-satib-multi-feature-branch-integration-2026-04-06.md`
+  - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-satib-integrated-ship-2026-04-06.md`
+  - **Commits (ветка `feature/bearer-auth`):** `a80fcc0` … `b395af8` — только `satib/` (**16** коммитов: deps → Jest → theme → UI → notifications → navigation → chats → map picker → reviews → real estate → ads → payments → cross-screens → shell → modal tests → i18n)
 
 ## Reflect complete (2026-04-05)
 
@@ -952,6 +961,8 @@
 
 ## Backlog (Future Sprints)
 
+- [ ] **Документировать замену удалённых `openapi:*` scripts в `satib/package.json`** (куда перенесены команды или как вызывать фрагменты) — scope: `docs` | `dx` | `[discovered-by: reflect]`
+- [ ] **CI / локально: полный прогон `tsc` + `pnpm test` после merge ветки с мульти-фичевой поставкой** — scope: `tests` | `ci` | `[discovered-by: reflect]` *(если ещё не в обязательном pipeline)*
 - [ ] [medium] [discovered-by: microtasks] **QG residual (`satib-quality-gates-2026-04-06`):** после QG-M1–M7 полный `pnpm exec tsc --noEmit`; любые оставшиеся `error TS` вне путей из QG-M1–M6 — отдельный список или follow-up задача. Scope: mobile | tests.
 
 - [x] [medium] [discovered-by: user] **React Cosmos — максимальное покрытие (после SC-M6):** **v1 закрыт** — `react-cosmos-coverage-max-2026-04-06`: **CC-M0**, **CC-W1–W4**, **CC-Z.1**; **CC-Z.2** — `/reflect` ✅ (ADR + R&D + cursor proposal). **RFC:** `memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md` · **Hub:** `memory-bank/features/react-cosmos-coverage-max/README.md`.

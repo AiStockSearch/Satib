@@ -1,8 +1,16 @@
 # Decision Log
 
-**Updated**: 2026-04-05  
+**Updated**: 2026-04-06  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### Reflect (2026-04-06) — `satib-integrated-ship-2026-04-06`
+
+- **Reflection:** `memory-bank/reflection/reflection-satib-integrated-ship-2026-04-06.md`
+- [ADR-20260406-satib-layered-conventional-commits](decisions/adr-20260406-satib-layered-conventional-commits.md) — порядок слойных Conventional Commits и превью объявления в чат-листе (2026-04-06)
+- **R&D:** `memory-bank/creative/rnd-satib-multi-feature-branch-integration-2026-04-06.md`
+- **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-satib-integrated-ship-2026-04-06.md`
+- **Commits:** `feature/bearer-auth` — `a80fcc0`…`b395af8` (`satib/` only, **16** commits)
 
 ### Reflect / close-out (2026-04-05) — `react-cosmos-coverage-max-2026-04-06` **v1**
 
