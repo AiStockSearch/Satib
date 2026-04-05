@@ -9,7 +9,7 @@ import { ModalLinePressableText } from './subline.modal';
 describe('ModalLinePressableText', () => {
   it('renders children', () => {
     const onPress = jest.fn();
-    let tree: TestRenderer.ReactTestRenderer;
+    let tree!: TestRenderer.ReactTestRenderer;
     act(() => {
       tree = TestRenderer.create(
         <ModalLinePressableText onPress={onPress}>
@@ -23,7 +23,7 @@ describe('ModalLinePressableText', () => {
 
   it('calls onPress when pressed', () => {
     const onPress = jest.fn();
-    let tree: TestRenderer.ReactTestRenderer;
+    let tree!: TestRenderer.ReactTestRenderer;
     act(() => {
       tree = TestRenderer.create(
         <ModalLinePressableText onPress={onPress}>
@@ -41,7 +41,7 @@ describe('ModalLinePressableText', () => {
 
   it('applies disabled prop to Pressable', () => {
     const onPress = jest.fn();
-    let tree: TestRenderer.ReactTestRenderer;
+    let tree!: TestRenderer.ReactTestRenderer;
     act(() => {
       tree = TestRenderer.create(
         <ModalLinePressableText onPress={onPress} disabled>
@@ -56,7 +56,7 @@ describe('ModalLinePressableText', () => {
 
   it('renders when last is true', () => {
     const onPress = jest.fn();
-    let tree: TestRenderer.ReactTestRenderer;
+    let tree!: TestRenderer.ReactTestRenderer;
     act(() => {
       tree = TestRenderer.create(
         <ModalLinePressableText onPress={onPress} last>

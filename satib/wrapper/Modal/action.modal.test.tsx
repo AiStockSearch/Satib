@@ -12,9 +12,10 @@ import {
   MODAL_CONTEXT_KEY,
 } from './action.modal';
 
-const VisibleEl = ({ value }: { value: boolean }) => React.createElement(React.Fragment, null);
-const ContextEl = ({ value }: { value: string }) => React.createElement(React.Fragment, null);
-const Btn = ({ id, onPress }: { id: string; onPress: () => void }) => React.createElement(React.Fragment, null);
+const VisibleEl = ({ value: _visible }: { value: boolean }) => React.createElement(React.Fragment, null);
+const ContextEl = ({ value: _ctx }: { value: string }) => React.createElement(React.Fragment, null);
+const Btn = ({ id: _id, onPress: _onPress }: { id: string; onPress: () => void }) =>
+  React.createElement(React.Fragment, null);
 
 function TestHost() {
   const { visible, context, show, hide, setContext } = useModalVisible();

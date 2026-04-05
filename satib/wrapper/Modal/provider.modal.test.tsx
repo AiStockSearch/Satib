@@ -6,7 +6,7 @@ import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { ModalScrollContext, useModalScroll } from './provider.modal';
 
-const ConsumerView = ({ value }: { value: string }) => null;
+const ConsumerView = ({ value: _v }: { value: string }) => null;
 function Consumer() {
   const value = useModalScroll();
   return React.createElement(ConsumerView, { value: value ? 'hasValue' : 'null' });
@@ -14,7 +14,7 @@ function Consumer() {
 
 describe('ModalScrollContext', () => {
   it('useModalScroll returns null without provider', () => {
-    let tree: TestRenderer.ReactTestRenderer;
+    let tree!: TestRenderer.ReactTestRenderer;
     act(() => {
       tree = TestRenderer.create(React.createElement(Consumer));
     });
@@ -25,7 +25,7 @@ describe('ModalScrollContext', () => {
 
   it('useModalScroll returns value when provided', () => {
     const scrollToY = jest.fn();
-    let tree: TestRenderer.ReactTestRenderer;
+    let tree!: TestRenderer.ReactTestRenderer;
     act(() => {
       tree = TestRenderer.create(
         React.createElement(

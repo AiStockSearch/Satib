@@ -4,14 +4,19 @@ const { act } = TestRenderer;
 
 import fixtures from './wrapper.modal.fixture';
 
-if (typeof global.clearImmediate !== 'function') {
-  global.clearImmediate = (() => {}) as typeof global.clearImmediate;
+const g = globalThis as typeof globalThis & {
+  clearImmediate?: (handle: unknown) => void;
+  setImmediate?: (fn: (...args: unknown[]) => void, ...args: unknown[]) => unknown;
+};
+
+if (typeof g.clearImmediate !== 'function') {
+  g.clearImmediate = () => {};
 }
-if (typeof global.setImmediate !== 'function') {
-  global.setImmediate = ((fn: (...args: never[]) => void, ...args: never[]) => {
+if (typeof g.setImmediate !== 'function') {
+  g.setImmediate = (fn: (...args: unknown[]) => void, ...args: unknown[]) => {
     fn(...args);
-    return 0 as unknown as NodeJS.Immediate;
-  }) as typeof global.setImmediate;
+    return 0;
+  };
 }
 
 jest.mock('react-native-safe-area-context', () => ({
@@ -32,13 +37,10 @@ jest.mock('react-native-reanimated', () => {
   };
 });
 
-jest.mock('react-native-gesture-handler', () => {
-  const R = require('react');
-  return {
-    Gesture: { Pan: () => ({ onUpdate: () => ({ onEnd: () => ({}) }) }) },
-    GestureDetector: ({ children }: { children: React.ReactNode }) => children,
-  };
-});
+jest.mock('react-native-gesture-handler', () => ({
+  Gesture: { Pan: () => ({ onUpdate: () => ({ onEnd: () => ({}) }) }) },
+  GestureDetector: ({ children }: { children: React.ReactNode }) => children,
+}));
 
 describe('ModalWrapper fixtures', () => {
   it('renders centered compact fixture', () => {
