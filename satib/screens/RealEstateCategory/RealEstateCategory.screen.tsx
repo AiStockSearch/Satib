@@ -1,110 +1,30 @@
 import { useTheme } from '@shopify/restyle';
 import React, { memo, useMemo } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { vs } from 'react-native-size-matters';
 
-import type { SortSelectOption } from '@/components/Molecules/SortSelectWithSearch';
-import { SortSelectWithSearch } from '@/components/Molecules/SortSelectWithSearch';
-import { Typography } from '@/components/Typography';
-import { FiltersActionButton } from '@/components/Molecules/FiltersActionButton';
-import type { HomeCategory, HomeSectionItem } from '@/screens/Home/Home.types';
-import { AppHeader } from '@/wrapper/AppHeader';
-import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
-import { s } from '@/utils/scale';
 import { BlocksSectionList } from '@/components/Organisms/BlocksSectionList';
+import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme/restyleTheme';
+import { AppHeader } from '@/wrapper/AppHeader';
 
-import type { RealEstateCategoryViewModel } from './RealEstateCategory.types';
+import { RealEstateSortFilterToolbar } from './components/RealEstateSortFilterToolbar';
 import { createRealEstateBlocksRenderers } from './components/RealEstateBlocksRenderers';
-import type { BlocksStatusMap } from '@/components/Organisms/ResilientBlockShell';
+import { realEstateCategoryScreenStyles } from './RealEstateCategory.screen.styles';
+import type { RealEstateCategoryViewProps } from './RealEstateCategory.types';
 import {
   REAL_ESTATE_BLOCK_IDS,
   REAL_ESTATE_BLOCK_KINDS,
   type RealEstateBlockKind,
 } from '@/screens/RealEstateCategory/realEstateBlocksConfig';
-import type { AppRestyleTheme } from '@/theme/restyleTheme';
 
-const TOOLBAR_BTN_HEIGHT = s(38);
+export type { RealEstateCategoryViewProps } from './RealEstateCategory.types';
 
 type RealEstateBlock = {
   id: string;
   kind: RealEstateBlockKind;
 };
-
-export type RealEstateCategoryViewProps = {
-  vm: RealEstateCategoryViewModel;
-  searchQuery: string;
-  onChangeSearchQuery: (q: string) => void;
-  canGoBack: boolean;
-  onPressBack: () => void;
-  rightActions: AppHeaderAction[];
-  onPressSearchMenu: () => void;
-  onPressFilters: () => void;
-  onPressSubcategory: (category: HomeCategory) => void;
-  onPressItem: (item: HomeSectionItem) => void;
-  selectedSortId: string;
-  sortDescription: string;
-  sortOptions: SortSelectOption[];
-  onSelectSort: (sortId: string) => void;
-  status: BlocksStatusMap<RealEstateBlockKind>;
-};
-
-function RealEstateSortFilterToolbar({
-  sortLabel,
-  sortDescription,
-  sortOptions,
-  selectedSortId,
-  filtersLabel,
-  activeFiltersCount,
-  onSelectSort,
-  onPressFilters,
-}: {
-  sortLabel: string;
-  sortDescription: string;
-  sortOptions: SortSelectOption[];
-  selectedSortId: string;
-  filtersLabel: string;
-  activeFiltersCount: number;
-  onSelectSort: (sortId: string) => void;
-  onPressFilters: () => void;
-}) {
-  const { colors } = useTheme<AppRestyleTheme>();
-  const sortWrap = useMemo(
-    () =>
-      StyleSheet.create({
-        sortBtn: {
-          flex: 1,
-          borderWidth: 1,
-          backgroundColor: colors.realEstateToolbarSortSurface,
-          borderColor: colors.realEstateToolbarSortBorder,
-          borderRadius: s(12),
-          position: 'relative',
-          minHeight: TOOLBAR_BTN_HEIGHT,
-        },
-      }),
-    [colors]
-  );
-  return (
-    <View style={toolbarStyles.toolbar} testID='real-estate-category-sort-filter-toolbar'>
-      <View style={sortWrap.sortBtn}>
-        <SortSelectWithSearch
-          title={sortLabel}
-          value={sortDescription}
-          options={sortOptions}
-          selectedId={selectedSortId}
-          onSelect={onSelectSort}
-          testIDPrefix='real-estate-category-sort'
-        />
-      </View>
-      <FiltersActionButton
-        testID='real-estate-category-filters'
-        label={filtersLabel}
-        activeCount={activeFiltersCount}
-        onPress={onPressFilters}
-      />
-    </View>
-  );
-}
 
 export const RealEstateCategoryView = memo(function RealEstateCategoryView({
   vm,
@@ -133,7 +53,7 @@ export const RealEstateCategoryView = memo(function RealEstateCategoryView({
 
   const listHeader = useMemo(
     () => (
-      <Typography variant='title' weight='bold' style={styles.pageHeading}>
+      <Typography variant='title' weight='bold' style={realEstateCategoryScreenStyles.pageHeading}>
         {vm.categoryHeading}
       </Typography>
     ),
@@ -164,7 +84,7 @@ export const RealEstateCategoryView = memo(function RealEstateCategoryView({
   return (
     <>
       <AppHeader
-      variant='light'
+        variant='light'
         testID='real-estate-category-header'
         title=''
         mode='search'
@@ -184,7 +104,7 @@ export const RealEstateCategoryView = memo(function RealEstateCategoryView({
         testID='real-estate-category-section-list'
         blocks={blocks}
         listHeader={listHeader}
-        contentContainerStyle={styles.listContent}
+        contentContainerStyle={realEstateCategoryScreenStyles.listContent}
         stickySectionHeadersEnabled={false}
         showsVerticalScrollIndicator={false}
         initialNumToRender={6}
@@ -194,30 +114,4 @@ export const RealEstateCategoryView = memo(function RealEstateCategoryView({
       />
     </>
   );
-});
-
-const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-  },
-  pageHeading: {
-    paddingHorizontal: s(16),
-    paddingTop: s(8),
-    paddingBottom: s(4),
-  },
-  listContent: {
-    paddingBottom: 28,
-  },
-});
-
-const toolbarStyles = StyleSheet.create({
-  toolbar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: s(16),
-    marginTop: s(4),
-    marginBottom: s(8),
-    gap: s(10),
-  },
 });

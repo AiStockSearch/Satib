@@ -34,8 +34,10 @@ describe('createRealEstateBlocksRenderers', () => {
         onPressFilters: () => undefined,
       },
       status: {
+        subcategories: { isLoading: false, isError: false, isEmpty: false },
         accordion: { isLoading: false, isError: false, isEmpty: false },
         recommendations: { isLoading: false, isError: false, isEmpty: false },
+        sortFilter: { isLoading: false, isError: false, isEmpty: false },
       },
       onPressSubcategory: () => undefined,
       onPressItem: () => undefined,

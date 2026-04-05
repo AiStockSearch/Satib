@@ -1,6 +1,5 @@
 import React from 'react';
 
-import type { SortSelectOption } from '@/components/Molecules/SortSelectWithSearch';
 import type { HomeAccordionCardItem } from '@/components/Molecules/HomeAccordionCard';
 import { HomeAccordionBlock } from '@/components/Organisms/HomeAccordionBlock';
 import { HomeRecommendationsGrid } from '@/components/Organisms/HomeRecommendationsGrid';
@@ -10,8 +9,8 @@ import type { BlocksSectionListRenderers } from '@/components/Organisms/BlocksSe
 import { HOME_HEADER_CHROME_FG } from '@/constants/homeHeaderChrome';
 import { HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT } from '@/components/Organisms/HomeRecommendationsGrid/HomeRecommendationsGrid';
 import { createResilientShellRenderer } from '@/screens/_shared/createResilientShellRenderer';
-import type { RealEstateCategoryViewModel } from '../../RealEstateCategory.types';
-import type { RealEstateCategoryViewProps } from '../../RealEstateCategory.screen';
+import type { RealEstateCategoryViewModel, RealEstateCategoryViewProps } from '../../RealEstateCategory.types';
+import type { RealEstateSortFilterToolbarProps } from '../RealEstateSortFilterToolbar';
 import { HOME_ACCORDION_PARALLAX_CAROUSEL_MIN_HEIGHT } from '@/components/Organisms/HomeAccordionParallaxCarousel/HomeAccordionParallaxCarousel';
 
 import type { RealEstateBlockKind } from '@/screens/RealEstateCategory/realEstateBlocksConfig';
@@ -31,16 +30,7 @@ export type CreateRealEstateBlocksRenderersParams = {
   status: RealEstateCategoryViewProps['status'];
   onPressSubcategory: (category: HomeCategory) => void;
   onPressItem: (item: HomeSectionItem) => void;
-  RealEstateSortFilterToolbar: React.ComponentType<{
-    sortLabel: string;
-    sortDescription: string;
-    sortOptions: SortSelectOption[];
-    selectedSortId: string;
-    filtersLabel: string;
-    activeFiltersCount: number;
-    onSelectSort: (sortId: string) => void;
-    onPressFilters: () => void;
-  }>;
+  RealEstateSortFilterToolbar: React.ComponentType<RealEstateSortFilterToolbarProps>;
 };
 
 export function createRealEstateBlocksRenderers({
