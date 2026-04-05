@@ -1,3 +1,10 @@
+## /build — **`my-ads-screen-followup-2026-04-05`** **MA-FU-M7.4** (2026-04-07)
+
+- **Цель:** регрессия спецификации витринных статусов карточки «Мои объявления» (`ADVERTISEMENT_STATUS_BADGE_LABEL`, сэмплы, fallback builder).
+- **Код:** `satib/screens/advertisement-screen/advertisementCardStatusSpec.test.ts` — **6** кейсов.
+- **Проверка:** целевой Jest + `pnpm exec tsc --noEmit` в `satib/` — exit **0**.
+- **Memory Bank:** `tasks.md` (**MA-FU-M7.4** ✅), RFC Changelog **(9)**.
+
 ## /build — **`my-ads-screen-followup-2026-04-05`** **MA-FU-M7.3** (2026-04-06)
 
 - **Цель:** регрессия in-memory кэша пагинации (`myAdsCacheReducer`): страницы, `requestId`, LRU.
