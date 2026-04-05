@@ -11,6 +11,11 @@
 - **Индекс:** `memory-bank/rfc.md` — строки `my-ads-screen-followup-2026-04-05`, `my-ads-ads-service-full-actions-2026-03-27`.
 - **Дальше:** ответы на Q1–Q11 → заполнить `contracts.md` → **`/build`** по MA-FU-M1…
 
+#### Повторный `/sync_rfc` (2026-04-06) — блок Open questions
+
+- **RFC § Open questions:** таблица трассировки **Q → MA-FU-M\* → раздел `contracts.md`**; у каждого Q1–Q11 строка **Связь**; **Decision log D1–D11** вместо заглушки.
+- **contracts.md:** секции **Edit, Republish, Autorenew, paidStatus, Локализация, Analytics** с TBD-полями под D6–D11.
+
 ### Reflect (2026-04-06) — `satib-integrated-ship-2026-04-06`
 
 - **Reflection:** `memory-bank/reflection/reflection-satib-integrated-ship-2026-04-06.md`

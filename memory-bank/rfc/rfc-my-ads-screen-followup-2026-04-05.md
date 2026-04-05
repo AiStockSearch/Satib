@@ -2,7 +2,7 @@
 
 **Task ID:** `my-ads-screen-followup-2026-04-05`  
 **Date created:** 2026-04-05  
-**Last synced:** 2026-04-06 (`/sync_rfc`)  
+**Last synced:** 2026-04-06 (`/sync_rfc` — блок Open questions: трассировка Q↔M↔contracts)  
 **Phase:** IDEA → PLAN (сбор контекста и вопросов к бэкенду/продукту)  
 **Status:** draft (ожидает ответов по открытым вопросам)  
 **Complexity:** Level 2
@@ -132,8 +132,25 @@ flowchart LR
 
 ## Open questions (требуют решения)
 
+Закрытие: ответ зафиксировать в § **Decision log** (строка Dn) и в `memory-bank/features/my-ads-screen-followup-2026-04-05/contracts.md` в указанном разделе.
+
+| Q | Тема | Microtask(s) | Куда писать ответ в contracts.md |
+|---|------|--------------|-----------------------------------|
+| Q1 | Семантика `search` | MA-FU-M1, M2 | § GET /ads/my → `search` |
+| Q2 | `sort` / «релевантные» / стабильность пагинации | MA-FU-M1, M7 | § GET /ads/my → `sort` |
+| Q3 | `unpublished` ↔ backend-статусы | MA-FU-M1 | § GET /ads/my → `status` |
+| Q4 | «С фото»: сервер vs клиент | MA-FU-M1, M2 | § GET /ads/my → фильтр фото |
+| Q5 | Push `my_ads_update` | MA-FU-M1, M7 | § Push |
+| Q6 | Edit flow | MA-FU-M1, M3 | § Edit |
+| Q7 | Republish | MA-FU-M1, M4 | § Republish |
+| Q8 | Autorenew off + ошибки | MA-FU-M1, M5 | § Autorenew / ошибки |
+| Q9 | `paidStatus` enum | MA-FU-M1 | § paidStatus |
+| Q10 | Lingui (техдолг копирайта) | M6 | § Локализация / перечень ключей |
+| Q11 | Analytics | продукт + M7 при внедрении | § Analytics |
+
 ### Q1. Семантика `search` в `GET /ads/my`
 
+- **Связь:** MA-FU-M1, M2 · contracts § `search`.
 - **Вопрос:** по каким полям ищет бэкенд (только название, название + город/`locationText`, описание)?
 - **Вопрос:** регистронезависимость, токенизация, языки?
 - **Вопрос:** при отсутствии результатов — гарантированно пустой список или fallback?
@@ -141,52 +158,62 @@ flowchart LR
 
 ### Q2. Сортировка «релевантные» / отсутствие `sort` в query
 
+- **Связь:** MA-FU-M1, M7 · contract § `sort`.
 - **Вопрос:** подтвердить, что отсутствие параметра `sort` = порядок по релевантности согласно бэкенду (и стабилен ли он при пагинации).
 - **Риск:** рассинхрон страниц при нестабильном порядке — нужен ли серверный `cursor`/`sortKey` в метаданных.
 
 ### Q3. Фильтр «Неопубликованные» (`unpublished`)
 
+- **Связь:** MA-FU-M1 · contract § `status` / unpublished.
 - **Вопрос:** какой набор backend-статусов маппится в `unpublished` (один запрос или union / несколько вызовов)?
 - **См. также:** предыдущий RFC § Open questions — до ответа клиент может оставаться с компромиссом или «В разработке» для части данных.
 
 ### Q4. Сортировка / фильтр «С фото» (`with-photo`)
 
+- **Связь:** MA-FU-M1, M2 · contract § фильтр фото.
 - **Вопрос:** поддерживает ли API фильтр «только с фото»? Если нет — зафиксировать честное ограничение: post-filter только в пределах загруженных страниц (уже заложено в клиенте как компромисс).
 
 ### Q5. Push `my_ads_update`
 
+- **Связь:** MA-FU-M1, M7 · contract § Push.
 - **Вопрос:** в каких бизнес-событиях шлётся (создание, смена статуса, модерация, оплата)?
 - **Вопрос:** достаточно ли глобальной перезагрузки списка или нужна точечная подмена карточки по `adId` из payload?
 - **Вопрос:** нужно ли дедуплировать частые пуши (debounce на клиенте уже может конфликтовать с «мгновенной» свежестью)?
 
 ### Q6. Редактирование объявления
 
+- **Связь:** MA-FU-M1, M3 · contract § Edit.
 - **Вопрос:** целевой UX — отдельный экран, WebView, deep link?
 - **Вопрос:** какой endpoint и метод (например `GET/PATCH` объявления), нужны ли черновики?
 - **Действие клиента:** заменить `onPressEdit` / пункт меню «Редактировать» на навигацию после появления контракта.
 
 ### Q7. Republish (повторная публикация)
 
+- **Связь:** MA-FU-M1, M4 · contract § Republish.
 - **Вопрос:** есть ли отдельный endpoint или это смена статуса через существующий PATCH?
 - **Вопрос:** отличия для «снято с показа» vs «архив»?
 - **Связь с UI:** `ListingRepublishActionsRow`, `onPressRepublish` в VM — сверить с Swagger и единым текстом ошибок.
 
 ### Q8. Автопродление: выключение и ошибки
 
+- **Связь:** MA-FU-M1, M5 · contract § Autorenew.
 - **Вопрос:** симметричен ли «выкл» к `bump-free` или отдельный метод?
 - **Вопрос:** какие коды ошибок и тексты для кошелька / лимитов — чтобы заменить захардкоженные строки в success/fail модалках на Lingui + ключи ошибок.
 
 ### Q9. `paidStatus` / пакеты продвижения
 
+- **Связь:** MA-FU-M1 · contract § paidStatus.
 - **Вопрос:** полный enum кодов с бэкенда и маппинг на UI-каталог (`PROMOTION_CATALOG`).
 - **До ответа:** текущее поведение «неизвестный код → В разработке» остаётся валидным.
 
 ### Q10. Локализация
 
-- **Вопрос:** нет (технический долг): перечень строк в `useAdvertisementActions`, `useAdvertisementActions.guards`, части модалок без `t`/`Trans` — пройтись и вынести в Lingui после стабилизации текстов с продуктом.
+- **Связь:** MA-FU-M6 · contract § Локализация (список модулей/ключей после аудита).
+- **Не вопрос к бэкенду:** техдолг — пройти `useAdvertisementActions`, `useAdvertisementActions.guards`, пользовательские строки в модалках без `t`/`Trans`; вынести в Lingui после согласования формулировок с продуктом.
 
 ### Q11. Наблюдаемость
 
+- **Связь:** продукт / аналитика; имплементация — уточнить в MA-FU-M7 при появлении гайда · contract § Analytics.
 - **Вопрос:** какие analytics-события ожидаются для поиска, смены статуса, republish, ошибок мутаций (если есть гайд — приложить).
 
 **Краткий чеклист (до закрытия реализации):**
@@ -235,7 +262,7 @@ flowchart LR
 
 | # | Microtask | Depends on | Owner | Status |
 |---|-----------|------------|-------|--------|
-| MA-FU-M1 | Заполнить `contracts.md` / handoff по Q1–Q5, Q7–Q9 | — | backend + mobile | [ ] |
+| MA-FU-M1 | Заполнить `contracts.md` / handoff по ответам **Q1–Q9** (и **Q11** при гайде аналитики) | — | backend + mobile | [ ] |
 | MA-FU-M2 | Копирайт + fallback поиска / «с фото» (Q1, Q4) | M1 (частично параллельно) | mobile | [ ] |
 | MA-FU-M3 | Edit flow (Q6) | M1 | mobile | [ ] |
 | MA-FU-M4 | Republish + единый контракт с меню (Q7) | M1 | mobile | [ ] |
@@ -249,9 +276,17 @@ flowchart LR
 
 | ID | Вопрос | Решение | Дата |
 |----|--------|---------|------|
-| D1 | Q1 search | — | — |
-| D2 | Q5 push payload | — | — |
-| … | … | … | … |
+| D1 | Q1 `search` (поля, локаль, пустой результат) | — | — |
+| D2 | Q2 `sort` / релевантность / курсор | — | — |
+| D3 | Q3 `unpublished` ↔ статусы API | — | — |
+| D4 | Q4 «с фото» сервер vs клиент | — | — |
+| D5 | Q5 push `my_ads_update` (события, payload, debounce) | — | — |
+| D6 | Q6 edit (UX, endpoints) | — | — |
+| D7 | Q7 republish (endpoint, withdrawn vs archive) | — | — |
+| D8 | Q8 autorenew off + коды ошибок | — | — |
+| D9 | Q9 `paidStatus` enum ↔ UI | — | — |
+| D10 | Q10 Lingui: финальные строки / ключи | — | — |
+| D11 | Q11 analytics: имена событий / свойства | — | — |
 
 ---
 
@@ -260,7 +295,7 @@ flowchart LR
 - [x] Блок **Document links** заполнен (в т.ч. hub, contracts path, ADR/R&D)
 - [x] **Scope & Impact Analysis** с конкретными путями
 - [x] Контракты: канон `features/.../contracts.md` + § Data contracts
-- [x] Open questions (Q1–Q11) + чеклист
+- [x] Open questions (Q1–Q11): детализация + таблица трассировки Q↔microtask↔`contracts.md` + Decision log D1–D11
 - [x] Execution plan ↔ `tasks.md`
 - [ ] Ответы бэкенда/продукта внесены в Decision log и contracts — *после согласований*
 
@@ -268,5 +303,6 @@ flowchart LR
 
 ## Changelog
 
+- **2026-04-06 (2):** `/sync_rfc` @ Open questions — матрица Q↔MA-FU-M*↔`contracts.md`, строки **Связь** в Q1–Q11, исправлена формулировка Q10, Decision log **D1–D11**.
 - **2026-04-06:** `/sync_rfc` — метаданные, Scope/Data contracts/Edge cases, Architecture/R&D, таблица microtasks, Coverage checklist, обновление Document links → hub + `contracts.md`.
 - **2026-04-05:** черновик RFC: контекст экрана, связь с RFC 2026-03-27, список открытых вопросов и план работ.

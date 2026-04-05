@@ -6,7 +6,7 @@
 
 | Doc | Path |
 |-----|------|
-| RFC (this epic) | `memory-bank/rfc/rfc-my-ads-screen-followup-2026-04-05.md` |
+| RFC (this epic) | `memory-bank/rfc/rfc-my-ads-screen-followup-2026-04-05.md` (§ **Open questions** — Q1–Q11, трассировка на `contracts.md`) |
 | Precursor RFC | `memory-bank/rfc/rfc-my-ads-ads-service-full-actions-2026-03-27.md` |
 | ADR (кэш / статусы) | `memory-bank/decisions/adr-20260327-my-ads-runtime-cache-overlay-and-status-mapping.md` |
 | R&D | `memory-bank/creative/rnd-my-ads-runtime-cache-and-status-mapping.md` |

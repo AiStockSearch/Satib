@@ -174,7 +174,7 @@
 
   ### Microtasks
 
-  - [ ] **MA-FU-M1** `docs` — Заполнить `contracts.md` и/или backend-handoff по ответам на Q1–Q5, Q7–Q9. **depends:** — · **DoD:** зафиксированы семантика `search`, `unpublished`, `with-photo`, push payload, republish/edit endpoints.
+  - [ ] **MA-FU-M1** `docs` — Заполнить `contracts.md` и/или backend-handoff по ответам на **Q1–Q9** (и **Q11** при гайде аналитики). **depends:** — · **DoD:** зафиксированы семантика `search`, `sort`, `unpublished`, `with-photo`, push, edit/republish/autorenew/paidStatus; при наличии гайда — analytics.
   - [ ] **MA-FU-M2** `mobile` — Копирайт + fallback: placeholder/модалка поиска (Q1); post-filter «с фото» (Q4) по контракту. **depends:** MA-FU-M1 *(допускается частичный параллель с черновиком)* · **DoD:** UI соответствует контракту.
   - [ ] **MA-FU-M3** `mobile` — Edit flow по Q6. **depends:** MA-FU-M1 · **DoD:** навигация/API без заглушки «В разработке» для edit.
   - [ ] **MA-FU-M4** `mobile` — Republish: `ListingRepublishActionsRow` + меню — единый контракт (Q7). **depends:** MA-FU-M1 · **DoD:** один источник правды для API и ошибок.
