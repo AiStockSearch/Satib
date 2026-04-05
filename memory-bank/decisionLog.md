@@ -4,6 +4,13 @@
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
+### Sync RFC (2026-04-06) — `my-ads-screen-followup-2026-04-05`
+
+- **RFC:** `memory-bank/rfc/rfc-my-ads-screen-followup-2026-04-05.md` — **Last synced** 2026-04-06; **Document links** → hub `memory-bank/features/my-ads-screen-followup-2026-04-05/README.md`, **contracts** (заготовка) `…/contracts.md`.
+- **tasks.md:** добавлен активный пункт § **Active Tasks** с микротасками **MA-FU-M1–M7**.
+- **Индекс:** `memory-bank/rfc.md` — строки `my-ads-screen-followup-2026-04-05`, `my-ads-ads-service-full-actions-2026-03-27`.
+- **Дальше:** ответы на Q1–Q11 → заполнить `contracts.md` → **`/build`** по MA-FU-M1…
+
 ### Reflect (2026-04-06) — `satib-integrated-ship-2026-04-06`
 
 - **Reflection:** `memory-bank/reflection/reflection-satib-integrated-ship-2026-04-06.md`

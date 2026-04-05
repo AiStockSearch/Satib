@@ -1,6 +1,7 @@
 # RFC (Index)
 
 - `advertisement-sorting-modal`: `memory-bank/rfc/rfc-advertisement-sorting-modal-2026-03-23.md`
+- `app-text-field-global-input-2026-03-26`: `memory-bank/rfc/rfc-app-text-field-global-input-2026-03-26.md`
 - `bottom-tab-bar`: `memory-bank/rfc/rfc-bottom-tab-bar.md`
 - `category-filters-search-provider`: `memory-bank/rfc/rfc-category-filters-search-provider-2026-03-24.md`
 - `cta-button-replacements-2026-03-26`: `memory-bank/rfc/rfc-cta-button-replacements-2026-03-26.md`
@@ -12,10 +13,17 @@
 - `how-to-order-component-decomposition`: `memory-bank/rfc/rfc-how-to-order-component-decomposition.md`
 - `modal-system-unification`: `memory-bank/rfc/rfc-modal-system-unification-2026-03-24.md`
 - `modal-windows-batch`: `memory-bank/rfc/rfc-modal-windows-batch-2026-03-24.md`
+- `my-ads-ads-service-full-actions-2026-03-27`: `memory-bank/rfc/rfc-my-ads-ads-service-full-actions-2026-03-27.md`
+- `my-ads-screen-followup-2026-04-05`: `memory-bank/rfc/rfc-my-ads-screen-followup-2026-04-05.md`
 - `notifications-backend-integration-2026-03-25`: `memory-bank/rfc/rfc-notifications-backend-integration-2026-03-25.md`
+- `notifications-global-state-push-ux-2026-04-03`: `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03.md`
+- `notifications-global-state-push-ux-2026-04-03-status-and-gaps`: `memory-bank/rfc/rfc-notifications-global-state-push-ux-2026-04-03-status-and-gaps.md` (сводка: как работает, дыры, порядок работ)
+- `notifications-settings-local-toggle-storage-2026-03-26`: `memory-bank/rfc/rfc-notifications-settings-local-toggle-storage-2026-03-26.md`
 - `payment-method-modal-and-smooth-toggle`: `memory-bank/rfc/rfc-payment-method-modal-and-smooth-toggle-2026-03-23.md`
 - `profile-requisites-screen`: `memory-bank/rfc/rfc-profile-requisites-screen.md`
+- `react-cosmos-coverage-max-2026-04-06`: `memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md`
 - `restyle-polaris-theme`: `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md`
+- `chats-prod-mock-server-2026-03-31`: `memory-bank/rfc/rfc-chats-prod-mock-server-2026-03-31.md`
 - `token-management`: `memory-bank/rfc/rfc-token-management.md`
 - `typography-system`: `memory-bank/rfc/rfc-typography-system.md`
 - `universal-search-modal`: `memory-bank/rfc/rfc-universal-search-modal-2026-03-24.md`

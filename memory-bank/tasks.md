@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-06 (`/archive` → **satib-integrated-ship**; см. `memory-bank/archive/2026-04-06T1830-satib-integrated-ship-2026-04-06/README.md`)
+**Updated**: 2026-04-06 (`/sync_rfc` **my-ads-screen-followup-2026-04-05**; ранее `/archive` → **satib-integrated-ship** — см. `memory-bank/archive/2026-04-06T1830-satib-integrated-ship-2026-04-06/README.md`)
 
 ## Archived (2026-04-06)
 
@@ -164,6 +164,23 @@
 ---
 
 ## Active Tasks (This Sprint)
+
+- [ ] **Satib: «Мои объявления» — follow-up (контракты, edit/republish, push, Lingui)** [task_id: `my-ads-screen-followup-2026-04-05`; **`/sync_rfc` 2026-04-06**; Level 2]
+  - **RFC:** `memory-bank/rfc/rfc-my-ads-screen-followup-2026-04-05.md` (Q1–Q11, § Execution Plan)
+  - **Hub:** `memory-bank/features/my-ads-screen-followup-2026-04-05/README.md`
+  - **Contracts (черновик):** `memory-bank/features/my-ads-screen-followup-2026-04-05/contracts.md`
+  - **Precursor RFC / архив:** `memory-bank/rfc/rfc-my-ads-ads-service-full-actions-2026-03-27.md`, `memory-bank/archive/2026-03-27T1300-my-ads-ads-service-full-actions/`
+  - **ADR:** `memory-bank/decisions/adr-20260327-my-ads-runtime-cache-overlay-and-status-mapping.md`
+
+  ### Microtasks
+
+  - [ ] **MA-FU-M1** `docs` — Заполнить `contracts.md` и/или backend-handoff по ответам на Q1–Q5, Q7–Q9. **depends:** — · **DoD:** зафиксированы семантика `search`, `unpublished`, `with-photo`, push payload, republish/edit endpoints.
+  - [ ] **MA-FU-M2** `mobile` — Копирайт + fallback: placeholder/модалка поиска (Q1); post-filter «с фото» (Q4) по контракту. **depends:** MA-FU-M1 *(допускается частичный параллель с черновиком)* · **DoD:** UI соответствует контракту.
+  - [ ] **MA-FU-M3** `mobile` — Edit flow по Q6. **depends:** MA-FU-M1 · **DoD:** навигация/API без заглушки «В разработке» для edit.
+  - [ ] **MA-FU-M4** `mobile` — Republish: `ListingRepublishActionsRow` + меню — единый контракт (Q7). **depends:** MA-FU-M1 · **DoD:** один источник правды для API и ошибок.
+  - [ ] **MA-FU-M5** `mobile` — Autorenew off + i18n ошибок (Q8). **depends:** MA-FU-M1 · **DoD:** тексты через Lingui / ключи ошибок.
+  - [ ] **MA-FU-M6** `mobile` + `i18n` — Lingui в `useAdvertisementActions` / guards / модалки (Q10). **depends:** стабильные тексты с продуктом · **DoD:** нет пользовательских русских строк вне каталога.
+  - [ ] **MA-FU-M7** `tests` — Матрица: инвалидация `my-ads:invalidate` при необходимости; тесты маппинга query при обновлении Swagger. **depends:** MA-FU-M2–M5 · **DoD:** целевые Jest suite green.
 
 - [x] **Satib: React Cosmos — максимальное покрытие (волны + Jest) — v1** [task_id: `react-cosmos-coverage-max-2026-04-06`; **`/sync_rfc` 2026-04-06**; **`/microtasks` 2026-04-06**; Level 2]
   - **RFC:** `memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md` § **Execution Plan** (**Status:** **done (v1)**; follow-up: волны **W5+** по defer в hub)
