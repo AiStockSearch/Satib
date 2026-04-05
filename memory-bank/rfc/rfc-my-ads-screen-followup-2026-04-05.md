@@ -308,6 +308,7 @@ flowchart LR
 
 ## Changelog
 
+- **2026-04-06 (5):** `/build` **MA-FU-M7.0** — Jest `useMyAdsRemoteInvalidateSubscription.test.tsx`; `tasks.md` Phase D; § Execution plan — **MA-FU-M7.0** / уточнён **MA-FU-M7**; `progress.md`.
 - **2026-04-06 (4):** `/microtasks` — `tasks.md`: **MA-FU-M0** (done), Phase A–D, атомарные **M1.Q1–Q9** + **M1.Q11**; Backlog: пятая строка статуса, дробление `Advertisement.screen.tsx`; § Execution plan — строка **MA-FU-M0** в таблице.
 - **2026-04-06 (3):** Продуктовая семантика: бейдж хедера = **активные статус-фильтры** (0/1), не count «Все»; § Business requirements + Scope; код: `useAdvertisementScreenViewModel`, JSDoc `AdvertisementViewProps.cartCount`, фикстура/тест.
 - **2026-04-06 (2):** `/sync_rfc` @ Open questions — матрица Q↔MA-FU-M*↔`contracts.md`, строки **Связь** в Q1–Q11, исправлена формулировка Q10, Decision log **D1–D11**.
