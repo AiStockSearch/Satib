@@ -1,3 +1,10 @@
+## /build — **`my-ads-screen-followup-2026-04-05`** **MA-FU-M7.6** (2026-04-09)
+
+- **Цель:** регрессия обработчика «Сбросить всё» и выбора опций сортировки в модалке (`useAdvertisementSortingAndResetHandler`).
+- **Код:** `satib/screens/advertisement-screen/hooks/useAdvertisementSortingAndResetHandler.test.tsx` — **5** кейсов (`renderHook`).
+- **Проверка:** целевой Jest + `pnpm exec tsc --noEmit` в `satib/` — exit **0**.
+- **Memory Bank:** `tasks.md` (**MA-FU-M7.6** ✅), RFC Changelog **(11)**.
+
 ## /build — **`my-ads-screen-followup-2026-04-05`** **MA-FU-M7.5** (2026-04-08)
 
 - **Цель:** вынести подсчёт строк модалки «Статусы объявлений» в чистую функцию и зафиксировать маппинг `active|advertised` / `inactive` / `withdrawn` / `moderation` тестами.

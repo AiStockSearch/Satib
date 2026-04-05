@@ -2,7 +2,7 @@
 
 **Task ID:** `my-ads-screen-followup-2026-04-05`  
 **Date created:** 2026-04-05  
-**Last synced:** 2026-04-08 (`/build` MA-FU-M7.0–**M7.5**; `/microtasks` — фазы A–D, M1.Q*; `/sync_rfc` — семантика бейджа)  
+**Last synced:** 2026-04-09 (`/build` MA-FU-M7.0–**M7.6**; `/microtasks` — фазы A–D, M1.Q*; `/sync_rfc` — семантика бейджа)  
 **Phase:** IDEA → PLAN (сбор контекста и вопросов к бэкенду/продукту)  
 **Status:** draft (ожидает ответов по открытым вопросам)  
 **Complexity:** Level 2
@@ -253,7 +253,7 @@ flowchart LR
 ## Test plan (минимум после имплементации ответов)
 
 - Контрактные тесты маппинга query для `GET /ads/my` (search/sort/status) при обновлении Swagger.
-- Юнит-тесты клиентского кэша пагинации: `buildMyAdsQueryKey`, `myAdsCacheReducer` (см. **MA-FU-M7.2–M7.3**); спецификация карточек статусов — `advertisementCardStatusSpec` (**MA-FU-M7.4**); счётчики модалки статусов — `countMyAdsStatusBuckets` (**MA-FU-M7.5**).
+- Юнит-тесты клиентского кэша пагинации: `buildMyAdsQueryKey`, `myAdsCacheReducer` (см. **MA-FU-M7.2–M7.3**); спецификация карточек статусов — `advertisementCardStatusSpec` (**MA-FU-M7.4**); счётчики модалки статусов — `countMyAdsStatusBuckets` (**MA-FU-M7.5**); сброс/сортировка модалки — `useAdvertisementSortingAndResetHandler` (**MA-FU-M7.6**).
 - UI: сценарий «после `my-ads:invalidate` список перезапрошен» (уже зависит от `AppCoreProvider` в тестах).
 - PushRouter: `my_ads_update` (уже есть в `PushRouter.test.ts`).
 - Ручной / Maestro: поиск + смена статуса + действие из меню после подключения edit/republish.
@@ -279,6 +279,7 @@ flowchart LR
 | MA-FU-M7.3 | Jest: `myAdsCacheReducer` (LRU, страницы, `requestId`) | — | tests | [x] |
 | MA-FU-M7.4 | Jest: `advertisementCardStatusSpec` (бейджи, сэмплы, fallback builder) | — | tests | [x] |
 | MA-FU-M7.5 | `countMyAdsStatusBuckets` + тесты; хук статус-модалки | — | mobile + tests | [x] |
+| MA-FU-M7.6 | Jest: `useAdvertisementSortingAndResetHandler` (сброс / выбор сортировки) | — | tests | [x] |
 | MA-FU-M7 | Тесты: остаток (сверка с OpenAPI после M1/M2–M5, Maestro) | M2–M5 | tests | [ ] |
 
 ---
@@ -314,6 +315,7 @@ flowchart LR
 
 ## Changelog
 
+- **2026-04-09 (11):** `/build` **MA-FU-M7.6** — Jest `useAdvertisementSortingAndResetHandler.test.tsx`; `tasks.md` Phase D; § Execution plan / Test plan.
 - **2026-04-08 (10):** `/build` **MA-FU-M7.5** — `advertisementStatusListCounts.ts`, `advertisementStatusListCounts.test.ts`, рефактор `useAdvertisementStatusListItems`; `tasks.md` Phase D; § Execution plan / Test plan.
 - **2026-04-07 (9):** `/build` **MA-FU-M7.4** — Jest `advertisementCardStatusSpec.test.ts`; `tasks.md` Phase D; § Execution plan / Test plan.
 - **2026-04-06 (8):** `/build` **MA-FU-M7.3** — Jest `myAdsPaginationReducer.cache.test.ts` (`myAdsCacheReducer`); `tasks.md` Phase D; § Execution plan.
