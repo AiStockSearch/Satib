@@ -109,3 +109,44 @@ export type ReviewsViewProps = {
   onCloseReviewsDeleteConfirm: () => void;
   reviewsDeleteConfirmLoading: boolean;
 };
+
+/** Срез пропсов для колокированного блока модалок на экране отзывов. */
+export type ReviewsScreenModalsProps = Pick<
+  ReviewsViewProps,
+  | 'reviewActionsModalVisible'
+  | 'onCloseReviewActionsModal'
+  | 'onSelectReviewAction'
+  | 'reviewActions'
+  | 'reviewReportModalVisible'
+  | 'reviewReportReasonIds'
+  | 'reviewReportComment'
+  | 'onCloseReviewReportModal'
+  | 'onToggleReviewReportReason'
+  | 'onChangeReviewReportComment'
+  | 'onSubmitReviewReport'
+  | 'onCancelReviewReport'
+  | 'reviewReportSubmitting'
+  | 'reportReasons'
+  | 'reviewReplyModalVisible'
+  | 'reviewReplyText'
+  | 'reviewReplySubmitting'
+  | 'onCloseReviewReplyModal'
+  | 'onChangeReviewReplyText'
+  | 'onSubmitReviewReply'
+  | 'createReviewModalVisible'
+  | 'createReviewSubtitle'
+  | 'createReviewRating'
+  | 'createReviewComment'
+  | 'createReviewSubmitting'
+  | 'onCloseCreateReviewModal'
+  | 'onChangeCreateReviewRating'
+  | 'onChangeCreateReviewComment'
+  | 'onSubmitCreateReview'
+  | 'reviewsFeedbackModal'
+  | 'onCloseReviewsFeedbackModal'
+  | 'reviewsDeleteConfirmVisible'
+  | 'reviewsDeleteConfirmCopy'
+  | 'onConfirmReviewsDelete'
+  | 'onCloseReviewsDeleteConfirm'
+  | 'reviewsDeleteConfirmLoading'
+>;
