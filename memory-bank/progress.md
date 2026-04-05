@@ -1,3 +1,9 @@
+## `/build` — **listing-wizard-2026-04-05** — Lingui follow-up (2026-04-06)
+
+- **i18n:** `pnpm exec lingui extract` + `compile` в `satib/`; в **`en.po`** заполнены **`msgstr`** для строк **`CreateListing.connected`** (шаги мастера, Next/Publish, toast «Публикация скоро…»); пересобраны **`locales/en.js`**, **`locales/ru.js`**.
+- **Memory Bank:** эпик из § **Active Tasks** перенесён в § **Reflect complete (2026-04-06)** в `tasks.md`; `activeContext.md` обновлён.
+- **Проверка:** `pnpm run type-check` + Jest `CreateListing.connected.test.tsx` — зелёные.
+
 ## `/build` — **listing-wizard-2026-04-05** **LW-M1–M8** (2026-04-06)
 
 - **Код:** `satib/screens/CreateListing/` (Triple Split + `ListingWizardStepPlaceholder`), `CreateListing.connected.tsx` (провайдер, табы hide/show, BackHandler, `scrollToIndex` + `onViewableItemsChanged`), `AppNavigator` — экран `CreateListing`; `CreateListingScreen.tsx` — re-export; `ListingWizardContext.tsx` — импорт типа `ListingWizardState` из `listingWizardState` (fix `tsc`).

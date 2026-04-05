@@ -1,9 +1,10 @@
 # Active Context
 
-**Updated:** 2026-04-05 (`/build` **MA-FU-M7.9** модалка статусов «Мои объявления» + полный Jest `satib/`; RFC **`my-ads-screen-followup-2026-04-05`**)
+**Updated:** 2026-04-06 (`/build` follow-up **listing-wizard** Lingui + tasks hygiene; ранее LW-M1–M8 ✅)
 
 ## Current Focus
 
+- **Закрыто (`/build` 2026-04-06):** **`listing-wizard-2026-04-05`** — LW-M1–M8 + **`lingui extract`/`compile`**, англ. переводы шагов мастера в `satib/locales/en.po`; эпик перенесён в `memory-bank/tasks.md` § **Reflect complete (2026-04-06)**. Дальше: опционально **`/reflect`** → **`/archive`**; Post-v1 — RFC P9 (contracts + submit).
 - **RFC / PLAN:** `my-ads-screen-followup-2026-04-05` — `memory-bank/rfc/rfc-my-ads-screen-followup-2026-04-05.md`; hub `memory-bank/features/my-ads-screen-followup-2026-04-05/README.md`; **`/microtasks` 2026-04-06:** **MA-FU-M0** ✅, **MA-FU-M7.0–M7.8** ✅, **MA-FU-M1** с атомарными **M1.Q1–Q9** / **M1.Q11**, фазы A–D, **MA-FU-M2–M6** и остаток **MA-FU-M7** — в `memory-bank/tasks.md` § **Active Tasks**. Ожидаются ответы бэкенда/продукта на Q1–Q11.
 - **Интеграционная поставка `satib/`:** ✅ **ARCHIVED** — `memory-bank/archive/2026-04-06T1830-satib-integrated-ship-2026-04-06/README.md`; далее: merge/rebase ветки + полный **`tsc` + `pnpm test`** в `satib/`, пункты Backlog (`openapi` scripts, CI gate, опц. эвристика коммитов).
 - **Эпик Cosmos max coverage (v1):** ✅ **закрыт** — **`react-cosmos-coverage-max-2026-04-06`**: hub **132** / **40** defer; **reflection + ADR + R&D + cursor proposal** — см. `memory-bank/reflection/reflection-react-cosmos-coverage-max-2026-04-06.md` и **Document links** в RFC. **W5+** — по продуктовому приоритету.
