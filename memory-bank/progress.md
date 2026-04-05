@@ -1,3 +1,8 @@
+## `/build` — **listing-wizard-2026-04-05** — BackHandler RNTL (2026-04-06)
+
+- **`CreateListing.connected.test.tsx`:** вложенный `describe` **hardware back (BackHandler)** — шаг 0 → `navigation.goBack`, шаг \> 0 → `WIZARD_BACK` без `goBack`; `latestHardwareHandler()` берёт последний `hardwareBackPress` после смены `stepIndex` (переподписка effect).
+- **Проверка:** `pnpm exec jest screens/CreateListing/CreateListing.connected.test.tsx` — **7** tests, exit **0**.
+
 ## `/build` — **my-ads-screen-followup-2026-04-05** — contracts as-is snapshot (2026-04-06)
 
 - **`contracts.md`:** раздел **As-is client behavior** — фактические query-параметры `getMyAds`, `mapSortToBackend` / `mapMyAdsStatusFilterToBackend`, debounce поиска 250 ms, клиентский фильтр «с фото» + догрузка страницы, push `my_ads_update` → шина без разбора payload; таблицы Q* остаются TBD до бэка/продукта.

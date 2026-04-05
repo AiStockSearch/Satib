@@ -126,4 +126,49 @@ describe('CreateListing.connected', () => {
     expect(capturedProps?.stepIndex).toBe(0);
     expect(mockGoBack).not.toHaveBeenCalled();
   });
+
+  describe('hardware back (BackHandler)', () => {
+    let backSpy: jest.SpiedFunction<typeof RN.BackHandler.addEventListener>;
+
+    function latestHardwareHandler(): () => boolean {
+      const calls = backSpy.mock.calls.filter((c) => c[0] === 'hardwareBackPress');
+      const last = calls[calls.length - 1];
+      if (!last) throw new Error('expected hardwareBackPress listener');
+      return last[1] as () => boolean;
+    }
+
+    beforeEach(() => {
+      backSpy = jest.spyOn(RN.BackHandler, 'addEventListener');
+    });
+
+    afterEach(() => {
+      backSpy.mockRestore();
+    });
+
+    it('on step 0 invokes navigation.goBack and consumes event', () => {
+      renderScreen();
+      let consumed = false;
+      act(() => {
+        consumed = latestHardwareHandler()();
+      });
+      expect(consumed).toBe(true);
+      expect(mockGoBack).toHaveBeenCalledTimes(1);
+    });
+
+    it('on step > 0 dispatches WIZARD_BACK and does not goBack', () => {
+      renderScreen();
+      act(() => {
+        (capturedProps?.onPressPrimaryCta as () => void)();
+      });
+      expect(capturedProps?.stepIndex).toBe(1);
+
+      let consumed = false;
+      act(() => {
+        consumed = latestHardwareHandler()();
+      });
+      expect(consumed).toBe(true);
+      expect(capturedProps?.stepIndex).toBe(0);
+      expect(mockGoBack).not.toHaveBeenCalled();
+    });
+  });
 });

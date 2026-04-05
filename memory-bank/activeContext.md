@@ -1,6 +1,6 @@
 # Active Context
 
-**Updated:** 2026-04-06 (`/build` follow-up **listing-wizard** Lingui + tasks hygiene; ранее LW-M1–M8 ✅)
+**Updated:** 2026-04-06 (`/build` **listing-wizard** BackHandler RNTL; ранее Lingui + **my-ads** contracts as-is)
 
 ## Current Focus
 
