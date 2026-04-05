@@ -9,6 +9,32 @@ globalThis.TextEncoder = globalThis.TextEncoder ?? (TextEncoder as any);
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 globalThis.TextDecoder = globalThis.TextDecoder ?? (TextDecoder as any);
 
+// StatusBar (через Modal) ожидает пару setImmediate/clearImmediate; в части Jest-окружений их нет.
+const g = globalThis as typeof globalThis & {
+  setImmediate?: (cb: () => void) => number;
+  clearImmediate?: (id: number) => void;
+};
+if (typeof g.clearImmediate !== 'function') {
+  const handles = new Map<number, ReturnType<typeof setTimeout>>();
+  let nextId = 1;
+  g.setImmediate = (cb: () => void) => {
+    const id = nextId++;
+    handles.set(
+      id,
+      setTimeout(() => {
+        handles.delete(id);
+        cb();
+      }, 0),
+    );
+    return id;
+  };
+  g.clearImmediate = (id: number) => {
+    const t = handles.get(id);
+    if (t !== undefined) clearTimeout(t);
+    handles.delete(id);
+  };
+}
+
 // Prevent react-native-worklets native init in Jest.
 // Reanimated mock expects some helpers to exist.
 jest.mock('react-native-worklets', () => ({

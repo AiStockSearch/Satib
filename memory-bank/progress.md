@@ -1,3 +1,32 @@
+## `/build` — **LW-S0** jest polyfill + modal «назад» (2026-04-05)
+
+- **`satib/jest.setup.ts`:** глобальный полифилл **`setImmediate`/`clearImmediate`** (Modal/StatusBar в Jest); убран дубль из **`ListingWizardStep0.test.tsx`**.
+- **`ListingWizardStep0.test.tsx`:** кейс **modal close goes back one level** — drill в **cat-a** → **`listing-wizard-category-modal-close-button`** → снова корень списка → лист **`leaf-1`** → **`onCategoryPathChange`**.
+- **Проверка:** `pnpm type-check` + `pnpm test --testPathPattern='listing-wizard|CreateListing|ListingWizardStep0'` в **`satib/`** — **10** suites / **60** tests, exit **0**.
+
+## `/build` — **ListingWizardStep0** RNTL + правки UI (2026-04-05)
+
+- **`ListingWizardStep0.test.tsx`:** loading (`categoryTreeRoot === null` в хелпере без `??`), error+retry, truncate title, hint min length, счётчик символов, блокировка модалки при `treeLoading`, выбор листа в модалке, **`pickerCloseSignal`** закрывает picker; полифилл **`setImmediate`/`clearImmediate`** для **StatusBar** при открытии **ModalWrapper** в Jest (перенесён в **`jest.setup.ts`**, см. блок выше).
+- **`ListingWizardStep0.tsx`:** удалён отладочный **`console.log(copy)`**; **`ActivityIndicator`** — **`testID=listing-wizard-step-0-tree-loading`**; у **`ModalOptionRow`** в списке опций добавлен **`key={node.id}`** (warning React keys).
+- **Security:** **`satib/**/*.ts(x)`** — без **`expo-router`** / **`useRouter(`**.
+- **Проверка:** `pnpm exec tsc --noEmit`; `pnpm test --testPathPattern='listing-wizard|CreateListing|ListingWizardStep0'` — **10** suites / **59** tests, exit **0**.
+
+## `/build` — **LW-S0** Cosmos + integration `act` (2026-04-05)
+
+- **Security:** в **`satib/**/*.ts(x)`** нет **`expo-router`** / **`useRouter(`** — playbook ok.
+- **`ListingWizardStep0.fixture.tsx`:** default export — **Loading**, **TreeError**, **ReadyEmpty**, **TitleBelowMin**, **SelectedLeafPath** (Cosmos colocation).
+- **`CreateListing.integration.test.tsx`:** **`renderTreeAsync`** — `act` + `setTimeout(0)` после монтирования, чтобы сгладить предупреждение **VirtualizedList** / `act`.
+- **Проверка:** `pnpm exec tsc --noEmit`; `pnpm test --testPathPattern='listing-wizard|CreateListing'` в `satib/`.
+- **Backlog:** пункт **LW-S0 — React Cosmos** в `tasks.md` → `[x]`.
+
+## `/build` — **LW-S0** closure — tests, Lingui, **Publish** CTA (2026-04-05)
+
+- **`ListingWizardStep0`:** у picker-полей **`AppTextField`** добавлен обязательный **`onChangeText={() => undefined}`** (типизация).
+- **`CreateListing.screen`:** кнопка **«Опубликовать»** на шаге 6 вызывает **`onPressPrimaryCta`** и **`primaryCtaLabel`** (интеграционный тест тоста).
+- **`CreateListing.connected.test` / `.integration.test`:** мок **`useQuery`** + дерево категорий, мок **`useHomeRuntimeSettings`**, **`testInitialState`** с валидным шагом 0 для happy-path; кейсы: toast при невалидном шаге 0, блокировка **viewability** до валидности шага 0, синхронизация шага при валидном черновике.
+- **Lingui:** `pnpm exec lingui extract` + `compile` в `satib/`.
+- **Проверка:** `pnpm exec tsc --noEmit`; `pnpm test --testPathPattern='listing-wizard|CreateListing'` — **9** suites / **51** tests, exit **0** (в integration возможен **`act`** warning от **VirtualizedList**).
+
 ## `/build` — security-check + **`satib` tsc** — `CreateListing.connected.test` (2026-04-06)
 
 - **Security (playbook):** по **`satib/**/*.ts(x)`** нет **`expo-router`** / **`useRouter(`**.

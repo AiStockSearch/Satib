@@ -225,47 +225,47 @@
   - [x] **MA-FU-M7.9** `mobile` + `tests` — Модалка «Статусы объявлений»: счётчики **включая 0** (строки не disabled); `ModalOptionItem.suppressZeroCountDisabled`; при пустом `loadedItems` — строка **«Сбросить»** (`MY_ADS_STATUS_MODAL_RESET_FILTERS_ID`) → статус `all`, сброс поиска, `reload`. Jest: `ModalOptionRow.test.tsx`, `useAdvertisementStatusListItems.test.tsx`. Починка регрессий полного прогона: `Advertisement.screen.test.tsx` (ветка фильтра collapsed/expanded), `HowToOrder*.test.tsx` (копирайт / мок `AppHeader` / кнопка поддержки в хедере). **`/build` 2026-04-05.**
   - [ ] **MA-FU-M7** `tests` — Остаток матрицы: сверка с OpenAPI после M1/M2–M5; Maestro/handoff по RFC § Test plan — по готовности. **depends:** MA-FU-M2–M5 (и при необходимости M1) · **DoD:** целевые Jest suite green.
 
-- [ ] **Listing wizard — LW-S0 (шаг 0: категория + название)** [task_id: `listing-wizard-2026-04-05`; **`/microtasks`**; milestone **LW-S0**; Level 2]
+- [x] **Listing wizard — LW-S0 (шаг 0: категория + название)** [task_id: `listing-wizard-2026-04-05`; milestone **LW-S0**; Level 2] — **microtasks O1–O12 закрыты `/build` 2026-04-05.**
   - **RFC:** `memory-bank/rfc/rfc-listing-wizard-2026-04-05.md` § **Implementation Plan (`/generate_rfc`)** — таблица **O1–O12** (зеркало ниже **LW-S0-O***)
   - **ADR / каркас:** `memory-bank/decisions/adr-20260405-satib-listing-wizard-seven-step-architecture.md`; **LW-M1–M8** — закрыт (§ выше **Reflect complete** / родительский пункт `[x]`)
-  - **DoD:** RFC § **Definition of Done (LW-S0)**; Backlog **`[discovered-by: step4_edge]`** — матрица **A-S0-1…6**, smoke **E12–E14**, **E21**
-  - **Open (продукт/PR):** **Q-UX1**, **COPY-1**, **UI-1** (RFC § Implementation Plan)
+  - **DoD:** RFC § **Definition of Done (LW-S0)**; прогон **`pnpm type-check`** (или **`pnpm exec tsc --noEmit`**) + **`pnpm test --testPathPattern='listing-wizard|CreateListing|ListingWizardStep0'`** в `satib/` — зелёный (**2026-04-05**). **Доп. RNTL:** `ListingWizardStep0.test.tsx` — loading/error/title/модалка (в т.ч. **close → уровень назад**)/`pickerCloseSignal`; полифилл **`setImmediate`/`clearImmediate`** в **`satib/jest.setup.ts`**. Backlog **`[discovered-by: step4_edge]`** / Maestro / полная матрица — по RFC при необходимости.
+  - **Open (продукт/PR, вне O1–O12):** **Q-UX1**, **COPY-1**, **UI-1** (RFC § Implementation Plan); **Cosmos** `ListingWizardStep0.fixture` — см. Backlog в `tasks.md`.
 
   ### Microtasks (LW-S0 — зеркало RFC O1–O12)
 
   #### Phase A — domain + model
 
-  - [ ] **LW-S0-O1** `mobile` — **`satib/features/listing-wizard/constants.ts`** — min/max длины title (**16** / **80**); экспорт из `features/listing-wizard/index.ts` при необходимости. **depends:** — · **DoD:** константы используются в валидации шага 0. **RFC:** O1.
+  - [x] **LW-S0-O1** `mobile` — **`satib/features/listing-wizard/constants.ts`** — min/max длины title (**16** / **80**); экспорт из `features/listing-wizard/index.ts` при необходимости. **depends:** — · **DoD:** константы используются в валидации шага 0. **RFC:** O1. **`/build` 2026-04-05.**
 
-  - [ ] **LW-S0-O2** `mobile` + `tests` — **`domain/categoryTreeWalk.ts`** — `nodeIsLeaf`, `getChildNodes`, при необходимости `findNodeById`; опционально `*.test.ts`. **depends:** — · **DoD:** pure helpers покрыты или задокументированы edge из **E23**. **RFC:** O2.
+  - [x] **LW-S0-O2** `mobile` + `tests` — **`domain/categoryTreeWalk.ts`** — `nodeIsLeaf`, `getChildNodes`, при необходимости `findNodeById`; опционально `*.test.ts`. **depends:** — · **DoD:** pure helpers покрыты или задокументированы edge из **E23**. **RFC:** O2. **`/build` 2026-04-05.**
 
-  - [ ] **LW-S0-O3** `mobile` — **`listingWizardState.ts`** — тип **`ListingWizardCategorySegment`**, поле **`categoryPath`** в draft, **`initialListingWizardDraft`**. **depends:** O2 (типы/форма сегмента) · **DoD:** draft сериализуем, совместим с UI пути. **RFC:** O3.
+  - [x] **LW-S0-O3** `mobile` — **`listingWizardState.ts`** — тип **`ListingWizardCategorySegment`**, поле **`categoryPath`** в draft, **`initialListingWizardDraft`**. **depends:** O2 (типы/форма сегмента) · **DoD:** draft сериализуем, совместим с UI пути. **RFC:** O3. **`/build` 2026-04-05.**
 
-  - [ ] **LW-S0-O4** `mobile` — **`listingWizardActions.ts`** — action **`DRAFT_SET_CATEGORY_PATH`**, union типов. **depends:** O3 · **DoD:** dispatch типобезопасен. **RFC:** O4.
+  - [x] **LW-S0-O4** `mobile` — **`listingWizardActions.ts`** — action **`DRAFT_SET_CATEGORY_PATH`**, union типов. **depends:** O3 · **DoD:** dispatch типобезопасен. **RFC:** O4. **`/build` 2026-04-05.**
 
-  - [ ] **LW-S0-O5** `mobile` — **`listingWizardReducer.ts`** — обработка path, shim **`categoryId`/`subcategoryId`**, сброс **`characteristics`** (**E3**). **depends:** O4 · **DoD:** Jest существующего редьюсера зелёный + новые кейсы в O11. **RFC:** O5.
+  - [x] **LW-S0-O5** `mobile` — **`listingWizardReducer.ts`** — обработка path, shim **`categoryId`/`subcategoryId`**, сброс **`characteristics`** (**E3**). **depends:** O4 · **DoD:** Jest существующего редьюсера зелёный + новые кейсы в O11. **RFC:** O5. **`/build` 2026-04-05.**
 
-  - [ ] **LW-S0-O6** `mobile` + `tests` — **`isListingWizardStep0Valid(draft)`** (domain или рядом) + Jest на границы title/path/leaf. **depends:** O1, O5 · **DoD:** функция единственный источник boolean для шага 0. **RFC:** O6.
+  - [x] **LW-S0-O6** `mobile` + `tests` — **`isListingWizardStep0Valid(draft)`** (domain или рядом) + Jest на границы title/path/leaf. **depends:** O1, O5 · **DoD:** функция единственный источник boolean для шага 0. **RFC:** O6. **`/build` 2026-04-05.**
 
   #### Phase B — data
 
-  - [ ] **LW-S0-O7** `mobile` — React Query: **`categoriesApi.getCategoriesTree`**, ключ `['listing-wizard','categories-tree', …]`, **`market`/`locale`/`version`** как на Home — в **`CreateListing.connected.tsx`** или **`useListingWizardCategoriesTree.ts`**. **depends:** — *(параллельно с Phase A после контракта типов дерева)* · **DoD:** loading/error/retry без краша (**A-S0-6**, **E12**). **RFC:** O7.
+  - [x] **LW-S0-O7** `mobile` — React Query: **`categoriesApi.getCategoriesTree`**, ключ `['listing-wizard','categories-tree', …]`, **`market`/`locale`/`version`** как на Home — в **`CreateListing.connected.tsx`** или **`useListingWizardCategoriesTree.ts`**. **depends:** — *(параллельно с Phase A после контракта типов дерева)* · **DoD:** loading/error/retry без краша (**A-S0-6**, **E12**). **RFC:** O7. **`/build` 2026-04-05.**
 
   #### Phase C — UI + pager
 
-  - [ ] **LW-S0-O8** `mobile` + `i18n` — **`satib/screens/CreateListing/components/ListingWizardStep0/*`** — multiline title (**App TextField**), счётчик **x/80**, цепочка модалок по уровням дерева до листа; стили colocation. **depends:** O2, O6, O7 · **DoD:** выбор до листа обновляет draft через **`DRAFT_SET_CATEGORY_PATH`**. **RFC:** O8.
+  - [x] **LW-S0-O8** `mobile` + `i18n` — **`satib/screens/CreateListing/components/ListingWizardStep0/*`** — multiline title (**App TextField**), счётчик **x/80**, цепочка модалок по уровням дерева до листа; стили colocation. **depends:** O2, O6, O7 · **DoD:** выбор до листа обновляет draft через **`DRAFT_SET_CATEGORY_PATH`**. **RFC:** O8. **`/build` 2026-04-05.**
 
-  - [ ] **LW-S0-O9** `mobile` — **`CreateListing.screen.tsx`**, **`CreateListing.types.ts`** — шаг **`item === 0`** не плейсхолдер; отдельный заголовок шага (**«Категория товара»** / Lingui). **depends:** O8 · **DoD:** пейджер и каркас **LW-M1–M8** без регрессий. **RFC:** O9.
+  - [x] **LW-S0-O9** `mobile` — **`CreateListing.screen.tsx`**, **`CreateListing.types.ts`** — шаг **`item === 0`** не плейсхолдер; отдельный заголовок шага (**«Категория товара»** / Lingui). **depends:** O8 · **DoD:** пейджер и каркас **LW-M1–M8** без регрессий. **RFC:** O9. **`/build` 2026-04-05.**
 
   #### Phase D — validation + platform
 
-  - [ ] **LW-S0-O10** `mobile` — **`CreateListing.connected.tsx`** — **E1-S0:** не dispatch **`WIZARD_NEXT`** при невалидном шаге 0 (CTA disabled / toast); **Q-UX1** — минимум согласно RFC; **E21** — **BackHandler** при открытых модалках. **depends:** O6, O9 · **DoD:** RNTL из O12 может зафиксировать блокировку Next. **RFC:** O10.
+  - [x] **LW-S0-O10** `mobile` — **`CreateListing.connected.tsx`** — **E1-S0:** не dispatch **`WIZARD_NEXT`** при невалидном шаге 0 (CTA disabled / toast); **Q-UX1** — минимум согласно RFC; **E21** — **BackHandler** при открытых модалках. **depends:** O6, O9 · **DoD:** RNTL из O12 может зафиксировать блокировку Next. **RFC:** O10. **`/build` 2026-04-05.**
 
   #### Phase E — tests
 
-  - [ ] **LW-S0-O11** `tests` — Jest: **`listingWizardReducer.test.ts`** (path, shim, clear characteristics) + тесты **`isListingWizardStep0Valid`**. **depends:** O5, O6 · **DoD:** **A-S0-1…3** покрыты. **RFC:** O11.
+  - [x] **LW-S0-O11** `tests` — Jest: **`listingWizardReducer.test.ts`** (path, shim, clear characteristics) + тесты **`isListingWizardStep0Valid`**. **depends:** O5, O6 · **DoD:** **A-S0-1…3** покрыты. **RFC:** O11. **`/build` 2026-04-05.**
 
-  - [ ] **LW-S0-O12** `tests` + `mobile` — RNTL: **`CreateListing.connected.test.tsx`** — блокировка Next при невалидном шаге 0; happy path с моком дерева (**A-S0-4**, **A-S0-5**); опционально интеграция. **depends:** O7, O10 · **DoD:** **A-S0-4…6** закрыты или помечены defer с тикетом. **RFC:** O12.
+  - [x] **LW-S0-O12** `tests` + `mobile` — RNTL: **`CreateListing.connected.test.tsx`** — блокировка Next при невалидном шаге 0; happy path с моком дерева (**A-S0-4**, **A-S0-5**); опционально интеграция. **depends:** O7, O10 · **DoD:** **A-S0-4…6** закрыты или помечены defer с тикетом. **RFC:** O12. **`/build` 2026-04-05** (интеграция + мок **`useQuery`** / **`testInitialState`**).
 
 - [x] **Satib: React Cosmos — максимальное покрытие (волны + Jest) — v1** [task_id: `react-cosmos-coverage-max-2026-04-06`; **`/sync_rfc` 2026-04-06**; **`/microtasks` 2026-04-06**; Level 2]
   - **RFC:** `memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md` § **Execution Plan** (**Status:** **done (v1)**; follow-up: волны **W5+** по defer в hub)
@@ -1068,7 +1068,7 @@
 
 - [ ] [low] [discovered-by: microtasks] **Listing wizard:** при росте `CreateListing.screen.tsx` (>~200 LOC или тяжёлый `renderItem`) — вынести шаги в `screens/CreateListing/components/ListingWizardStep*` + colocation (playbook). Scope: `mobile` | `refactor` · task_id `listing-wizard-2026-04-05`.
 
-- [ ] [low] [discovered-by: microtasks] **LW-S0 — React Cosmos:** колокированный **`ListingWizardStep0.fixture.tsx`** (варианты loading / tree / выбранный путь) после стабилизации **LW-S0-O8**; не блокирует **LW-S0-O1…O12**. Scope: `dx` | `tests` · task_id `listing-wizard-2026-04-05`.
+- [x] [low] [discovered-by: microtasks] **LW-S0 — React Cosmos:** колокированный **`ListingWizardStep0.fixture.tsx`** (варианты loading / error / пустой черновик / короткий title / выбранный путь) — **`/build` 2026-04-05.** Scope: `dx` | `tests` · task_id `listing-wizard-2026-04-05`.
 
 - [ ] [low] [discovered-by: microtasks] **Listing wizard — Maestro smoke:** после стабильных `testID` на CTA шага и «Опубликовать» — один сценарий «открыть визард → два шага вперёд → назад». Scope: `tests` | `product` · task_id `listing-wizard-2026-04-05`.
 
