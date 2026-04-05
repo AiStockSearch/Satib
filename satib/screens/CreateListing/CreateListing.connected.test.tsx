@@ -142,6 +142,52 @@ describe('CreateListing.connected', () => {
     expect(mockGoBack).not.toHaveBeenCalled();
   });
 
+  it('onScrollToIndexFailed retries scrollToIndex after 120ms', () => {
+    jest.useFakeTimers();
+    const rafQueue: FrameRequestCallback[] = [];
+    const rafSpy = jest.spyOn(global, 'requestAnimationFrame').mockImplementation((cb) => {
+      rafQueue.push(cb);
+      return 0;
+    });
+    try {
+      renderScreen();
+      act(() => {
+        while (rafQueue.length) {
+          const cb = rafQueue.shift();
+          cb?.(0);
+        }
+      });
+
+      const scrollToIndex = jest.fn();
+      const flatListRef = capturedProps?.flatListRef as React.MutableRefObject<{
+        scrollToIndex: typeof scrollToIndex;
+      } | null>;
+      flatListRef.current = { scrollToIndex } as never;
+
+      act(() => {
+        (capturedProps?.onScrollToIndexFailed as (i: { index: number; averageItemLength: number }) => void)({
+          index: 4,
+          averageItemLength: 400,
+        });
+      });
+      expect(scrollToIndex).not.toHaveBeenCalled();
+
+      act(() => {
+        jest.advanceTimersByTime(119);
+      });
+      expect(scrollToIndex).not.toHaveBeenCalled();
+
+      act(() => {
+        jest.advanceTimersByTime(1);
+      });
+      expect(scrollToIndex).toHaveBeenCalledTimes(1);
+      expect(scrollToIndex).toHaveBeenCalledWith({ index: 4, animated: false });
+    } finally {
+      rafSpy.mockRestore();
+      jest.useRealTimers();
+    }
+  });
+
   describe('hardware back (BackHandler)', () => {
     let backSpy: jest.SpiedFunction<typeof RN.BackHandler.addEventListener>;
 

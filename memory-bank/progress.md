@@ -1,3 +1,9 @@
+## `/build` — **listing-wizard-2026-04-05** — `onScrollToIndexFailed` RNTL (2026-04-06)
+
+- **`CreateListing.connected.test.tsx`:** кейс **`onScrollToIndexFailed`** — очередь **`requestAnimationFrame`** сбрасывается до подстановки мока **`FlatList.scrollToIndex`**, затем **`jest.advanceTimersByTime(120)`** → вызов **`{ index: 4, animated: false }`**.
+- **Проверка:** `pnpm exec jest screens/CreateListing/CreateListing.connected.test.tsx` в `satib/` — **9** tests, exit **0**.
+- **Блокер sprint:** **`my-ads-screen-followup`** **MA-FU-M1** (Q1–Q11) — без изменений кода в этой сессии.
+
 ## `/build` — **listing-wizard-2026-04-05** — footer secondary CTA + reducer edge cases (2026-04-06)
 
 - **`CreateListing.connected.test.tsx`:** `showSecondaryCta` на шаге 0 — `false`, на шаге 1 — `true`; **`onPressSecondaryCta`** → шаг 0 без `navigation.goBack`.

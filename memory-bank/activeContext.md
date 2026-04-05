@@ -1,6 +1,6 @@
 # Active Context
 
-**Updated:** 2026-04-06 (`/build` **listing-wizard** BackHandler RNTL; ранее Lingui + **my-ads** contracts as-is)
+**Updated:** 2026-04-06 (`/build` **listing-wizard** `onScrollToIndexFailed` RNTL + rAF; ранее BackHandler / Lingui / **my-ads** contracts)
 
 ## Current Focus
 
