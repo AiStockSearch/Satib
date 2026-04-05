@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-07 (`/build` **my-ads** MA-FU-M7.4 `advertisementCardStatusSpec` tests; ранее M7.3 / M7.2 / M7.1 / M7.0 / `/microtasks` / `/sync_rfc`; `/archive` → **satib-integrated-ship** — см. `memory-bank/archive/2026-04-06T1830-satib-integrated-ship-2026-04-06/README.md`)
+**Updated**: 2026-04-08 (`/build` **my-ads** MA-FU-M7.5 `countMyAdsStatusBuckets` + refactor hook; ранее M7.4 / M7.3 / … / `/microtasks` / `/sync_rfc`; `/archive` → **satib-integrated-ship** — см. `memory-bank/archive/2026-04-06T1830-satib-integrated-ship-2026-04-06/README.md`)
 
 ## Archived (2026-04-06)
 
@@ -210,6 +210,7 @@
   - [x] **MA-FU-M7.2** `tests` — Jest: `buildMyAdsQueryKey` (нормализация `search`, сегменты `st`/`so`/`p`, различимость комбинаций). **Файл:** `satib/screens/advertisement-screen/hooks/myAdsPaginationReducer.queryKey.test.ts`. **`/build` 2026-04-06.**
   - [x] **MA-FU-M7.3** `tests` — Jest: `myAdsCacheReducer` — `resetPages`, слияние страниц / `replaceAllPages`, игнор устаревшего `requestId`, `fetchError`/`clearError`, LRU eviction при `maxEntries`. **Файл:** `satib/screens/advertisement-screen/hooks/myAdsPaginationReducer.cache.test.ts`. **`/build` 2026-04-06.**
   - [x] **MA-FU-M7.4** `tests` — Jest: `advertisementCardStatusSpec` — бейджи по статусу, пять эталонных сэмплов, `buildAdvertisementFallbackCatalogItem` (цикл, id, базовые поля). **Файл:** `satib/screens/advertisement-screen/advertisementCardStatusSpec.test.ts`. **`/build` 2026-04-07.**
+  - [x] **MA-FU-M7.5** `tests` + `mobile` — `countMyAdsStatusBuckets` в `advertisementStatusListCounts.ts`; `useAdvertisementStatusListItems` делегирует подсчёт; Jest: `advertisementStatusListCounts.test.ts` (пустой список, active+advertised, inactive/withdrawn, moderation, неизвестный статус). **`/build` 2026-04-08.**
   - [ ] **MA-FU-M7** `tests` — Остаток матрицы: сверка с OpenAPI после M1/M2–M5; Maestro/handoff по RFC § Test plan — по готовности. **depends:** MA-FU-M2–M5 (и при необходимости M1) · **DoD:** целевые Jest suite green.
 
 - [x] **Satib: React Cosmos — максимальное покрытие (волны + Jest) — v1** [task_id: `react-cosmos-coverage-max-2026-04-06`; **`/sync_rfc` 2026-04-06**; **`/microtasks` 2026-04-06**; Level 2]

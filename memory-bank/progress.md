@@ -1,3 +1,10 @@
+## /build — **`my-ads-screen-followup-2026-04-05`** **MA-FU-M7.5** (2026-04-08)
+
+- **Цель:** вынести подсчёт строк модалки «Статусы объявлений» в чистую функцию и зафиксировать маппинг `active|advertised` / `inactive` / `withdrawn` / `moderation` тестами.
+- **Код:** `advertisementStatusListCounts.ts`, `useAdvertisementStatusListItems.ts` (делегирование), `advertisementStatusListCounts.test.ts` — **5** кейсов.
+- **Проверка:** целевой Jest + `pnpm exec tsc --noEmit` в `satib/` — exit **0**.
+- **Memory Bank:** `tasks.md` (**MA-FU-M7.5** ✅), RFC Changelog **(10)**.
+
 ## /build — **`my-ads-screen-followup-2026-04-05`** **MA-FU-M7.4** (2026-04-07)
 
 - **Цель:** регрессия спецификации витринных статусов карточки «Мои объявления» (`ADVERTISEMENT_STATUS_BADGE_LABEL`, сэмплы, fallback builder).

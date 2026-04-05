@@ -6,19 +6,11 @@ import type { I18n } from '@lingui/core';
 import type { AdvertisementStatusStatItem } from '@/components/Modal';
 import type { AdvertisementItemModel } from '@/types/advertisementScreen.types';
 
+import { countMyAdsStatusBuckets } from './advertisementStatusListCounts';
+
 export function useAdvertisementStatusListItems(i18n: Pick<I18n, '_'>, loadedItems: AdvertisementItemModel[]) {
   return useMemo<AdvertisementStatusStatItem[]>(() => {
-    const byStatus = loadedItems.reduce(
-      (acc, x) => {
-        acc.all += 1;
-        if (x.status === 'active' || x.status === 'advertised') acc.active += 1;
-        else if (x.status === 'moderation') acc.moderation += 1;
-        else if (x.status === 'withdrawn') acc.archive += 1;
-        else if (x.status === 'inactive') acc.unpublished += 1;
-        return acc;
-      },
-      { all: 0, active: 0, unpublished: 0, moderation: 0, archive: 0 },
-    );
+    const byStatus = countMyAdsStatusBuckets(loadedItems);
 
     return [
       { id: 'all', label: i18n._(t`Все объявления`), count: byStatus.all },
