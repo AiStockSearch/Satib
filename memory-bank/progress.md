@@ -1,3 +1,10 @@
+## /build — **`my-ads-screen-followup-2026-04-05`** **MA-FU-M7.7** (2026-04-10)
+
+- **Цель:** регрессия `mapBackendToUiItem` (статусы, paid promotion, цена, фото, адрес).
+- **Код:** `satib/screens/advertisement-screen/hooks/myAds/advertisementMyAdsMapping.backendToUi.test.ts` — **11** кейсов (`jest.setSystemTime`).
+- **Проверка:** целевой Jest + `pnpm exec tsc --noEmit` в `satib/` — exit **0**.
+- **Memory Bank:** `tasks.md` (**MA-FU-M7.7** ✅), RFC Changelog **(12)**.
+
 ## /build — **`my-ads-screen-followup-2026-04-05`** **MA-FU-M7.6** (2026-04-09)
 
 - **Цель:** регрессия обработчика «Сбросить всё» и выбора опций сортировки в модалке (`useAdvertisementSortingAndResetHandler`).
