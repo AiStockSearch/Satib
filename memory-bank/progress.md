@@ -1,3 +1,10 @@
+## /build — **`my-ads-screen-followup-2026-04-05`** **MA-FU-M7.8** (2026-04-11)
+
+- **Цель:** регрессия подписей сортировки экрана «Мои объявления» (`useAdvertisementSortLabels` + `LinguiProvider`).
+- **Код:** `satib/screens/advertisement-screen/hooks/useAdvertisementSortLabels.test.tsx` — **8** кейсов.
+- **Проверка:** целевой Jest + `pnpm exec tsc --noEmit` в `satib/` — exit **0**.
+- **Memory Bank:** `tasks.md` (**MA-FU-M7.8** ✅), RFC Changelog **(13)**.
+
 ## /build — **`my-ads-screen-followup-2026-04-05`** **MA-FU-M7.7** (2026-04-10)
 
 - **Цель:** регрессия `mapBackendToUiItem` (статусы, paid promotion, цена, фото, адрес).

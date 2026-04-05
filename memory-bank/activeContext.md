@@ -1,10 +1,10 @@
 # Active Context
 
-**Updated:** 2026-04-10 (`/build` **MA-FU-M7.7** + `/sync_rfc` **`my-ads-screen-followup-2026-04-05`**)
+**Updated:** 2026-04-11 (`/build` **MA-FU-M7.8** + `/sync_rfc` **`my-ads-screen-followup-2026-04-05`**)
 
 ## Current Focus
 
-- **RFC / PLAN:** `my-ads-screen-followup-2026-04-05` — `memory-bank/rfc/rfc-my-ads-screen-followup-2026-04-05.md`; hub `memory-bank/features/my-ads-screen-followup-2026-04-05/README.md`; **`/microtasks` 2026-04-06:** **MA-FU-M0** ✅, **MA-FU-M7.0–M7.7** ✅ (+ **M7.7** `mapBackendToUiItem`), **MA-FU-M1** с атомарными **M1.Q1–Q9** / **M1.Q11**, фазы A–D, **MA-FU-M2–M6** и остаток **MA-FU-M7** — в `memory-bank/tasks.md` § **Active Tasks**. Ожидаются ответы бэкенда/продукта на Q1–Q11.
+- **RFC / PLAN:** `my-ads-screen-followup-2026-04-05` — `memory-bank/rfc/rfc-my-ads-screen-followup-2026-04-05.md`; hub `memory-bank/features/my-ads-screen-followup-2026-04-05/README.md`; **`/microtasks` 2026-04-06:** **MA-FU-M0** ✅, **MA-FU-M7.0–M7.8** ✅, **MA-FU-M1** с атомарными **M1.Q1–Q9** / **M1.Q11**, фазы A–D, **MA-FU-M2–M6** и остаток **MA-FU-M7** — в `memory-bank/tasks.md` § **Active Tasks**. Ожидаются ответы бэкенда/продукта на Q1–Q11.
 - **Интеграционная поставка `satib/`:** ✅ **ARCHIVED** — `memory-bank/archive/2026-04-06T1830-satib-integrated-ship-2026-04-06/README.md`; далее: merge/rebase ветки + полный **`tsc` + `pnpm test`** в `satib/`, пункты Backlog (`openapi` scripts, CI gate, опц. эвристика коммитов).
 - **Эпик Cosmos max coverage (v1):** ✅ **закрыт** — **`react-cosmos-coverage-max-2026-04-06`**: hub **132** / **40** defer; **reflection + ADR + R&D + cursor proposal** — см. `memory-bank/reflection/reflection-react-cosmos-coverage-max-2026-04-06.md` и **Document links** в RFC. **W5+** — по продуктовому приоритету.
 - **Закрыто ранее (`/microtasks` 2026-04-06):** (1) ✅ **`satib-quality-gates-2026-04-06`** — **QG-M1–M8**. (2) ✅ **`satib-screens-cosmos-crystal-followup-2026-04-06`** — **SC-M1–M10**.
