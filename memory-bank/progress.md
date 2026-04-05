@@ -1,6 +1,12 @@
 ## /build — last verification (rolling)
 
-- **`satib/`:** `pnpm exec tsc --noEmit` + полный **`pnpm test`** — выполнить после крупных правок; последний зафиксированный прогон см. § **CC-W1** ниже.
+- **`satib/`:** `pnpm exec tsc --noEmit` + полный **`pnpm test`** — выполнить после крупных правок; последний зафиксированный прогон см. § **CC-W4** / **CC-Z.1** ниже.
+
+## /build — **`react-cosmos-coverage-max-2026-04-06`** **CC-Z.1** (закрытие v1 очереди, 2026-04-05)
+
+- **Hub:** `memory-bank/features/react-cosmos-coverage-max/README.md` — **40** путей: `hasFixture` **`defer`**, `notes` **CC-Z §остаток**; § **Остаток очереди (CC-Z.1)** с группами причин; строк с **`no`** — **0**.
+- **RFC:** `memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md` — **Status: done (v1)**; **CC-Z.2** — ожидает `/reflect`.
+- **Код:** без изменений; gate предыдущей сессии: **245** suite / **976** test (после CC-W4).
 
 ## /build — **`react-cosmos-coverage-max-2026-04-06`** **CC-W1.1–W1.4** (волна 1, 2026-04-05)
 

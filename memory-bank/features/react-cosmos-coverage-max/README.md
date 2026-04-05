@@ -2,7 +2,7 @@
 
 **task_id:** `react-cosmos-coverage-max-2026-04-06`  
 **RFC:** [`memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md`](../../rfc/rfc-react-cosmos-coverage-max-2026-04-06.md)  
-**Статус:** Phase 0 — очередь = **единственный канон** (см. ниже).
+**Статус:** **v1 закрыт (CC-Z.1)** — волны **CC-W1–W4** + **40** путей с явным **defer**; очередь без «висящих» `no`. Дальше: **`/reflect`** (**CC-Z.2**) или волны **W5+** по приоритету.
 
 ## Ссылки
 
@@ -15,13 +15,16 @@
 
 **Канон эпика:** только таблица в этом README (якорь [#queue](#queue)). Пути в scope RFC: `satib/components/Molecules/**/*.tsx`, `Organisms/**/*.tsx`, `satib/screens/**/components/**/*.tsx` — без `*.test.*` / `*.fixture.*` / `*integration*`, только файлы с JSX.
 
+**Колонка `hasFixture`:** `yes` — есть колокированная `*.fixture.tsx`; **`defer`** — намеренно вне эпика **v1**, см. [#cc-z-defer](#cc-z-defer) (RFC Phase **Z.1**).
+
 ### Сводка инвентаризации (**CC-M0.2**, 2026-04-05)
 
 | Метрика | Значение |
 |---------|----------|
 | Кандидатов (строк в таблице) | **172** |
 | Уже с колокированной `*.fixture.tsx` | **132** |
-| Без фикстуры (очередь на Cosmos + Jest) | **40** |
+| Явно отложено (**defer**, CC-Z.1) | **40** |
+| Строк без статуса (`no`) | **0** |
 
 Колонки **priority** / **wave** заполняются при планировании волн (**CC-W1.1** и далее). **jestMount:** по умолчанию `all` (RFC § Edge Cases); для будущих тяжёлых фикстур — `subset` + причина в **notes**.
 
@@ -32,6 +35,21 @@
 | path | reason |
 |------|--------|
 | — | — |
+
+<a id="cc-z-defer"></a>
+### Остаток очереди — **defer** (**CC-Z.1**, 2026-04-05)
+
+После волн **CC-W1–W4** **40** путей помечены в таблице как **`hasFixture=defer`** (не «висящий» `no`). Группы причин:
+
+1. **Демо / playground** — `AppTextField*Demo` (низкая отдача для прод-Cosmos).
+2. **Connected / controller / upload** — `AvatarUpload.*`, `*connected.tsx`, `*controller.tsx`, home subcategories carousel blocks.
+3. **Тяжёлая композиция home** — `HomeAccordionParallaxCarousel`, `HomeSubcategoriesCarouselPage`.
+4. **Листинг / модалки** — `ListingDetailsHero/Seller/Similar`, `ListingImagePreviewModal`, `listingDetailsAskFixtureShell`.
+5. **Карта (натив / модалки)** — `CategoryFiltersMapPickerExploreSheet`, `LocationModal`, `MapCanvas`, `MapEngine`.
+6. **Крупные shell / renderers / списки экранов** — `*Content.tsx` (About, Contacts, Policy, …), `HomeBlocksRenderers`, `FavoritesContent`, `WrapperFlatList`, `ReviewsHubScrollBody`, `ReviewsScreenModals`, `RealEstateBlocksRenderers`, и т.д.
+7. **Модалки поиска / объявления** — `PaymentsSearchModal`, `SavedSearchActionsSheet`, `AdvertisementScreenListItem`, `AdvertisementScreenModals`, `AdvertisementTitleSearchModal`.
+
+Повторный захват: отдельная волна **CC-W5+** или новый эпик по продуктовому приоритету.
 
 ## Отложено (**CC-M0.4**)
 
@@ -50,16 +68,16 @@
 | `satib/components/Molecules/AppImage/AppImage.tsx` | yes | — | — | all | |
 | `satib/components/Molecules/AppImage/AppImageBackground.tsx` | yes | P1 | 3 | all | CC-W3 |
 | `satib/components/Molecules/AppTextField/AppTextField.tsx` | yes | — | — | all | |
-| `satib/components/Molecules/AppTextField/AppTextFieldFlatListDemo.tsx` | no | — | — | — | |
-| `satib/components/Molecules/AppTextField/AppTextFieldFocusChainDemo.tsx` | no | — | — | — | |
-| `satib/components/Molecules/AppTextField/AppTextFieldScrollViewDemo.tsx` | no | — | — | — | |
-| `satib/components/Molecules/AppTextField/AppTextFieldSectionListDemo.tsx` | no | — | — | — | |
-| `satib/components/Molecules/AppTextField/AppTextFieldZodValidationDemo.tsx` | no | — | — | — | |
+| `satib/components/Molecules/AppTextField/AppTextFieldFlatListDemo.tsx` | defer | P3 | — | — | CC-Z §остаток |
+| `satib/components/Molecules/AppTextField/AppTextFieldFocusChainDemo.tsx` | defer | P3 | — | — | CC-Z §остаток |
+| `satib/components/Molecules/AppTextField/AppTextFieldScrollViewDemo.tsx` | defer | P3 | — | — | CC-Z §остаток |
+| `satib/components/Molecules/AppTextField/AppTextFieldSectionListDemo.tsx` | defer | P3 | — | — | CC-Z §остаток |
+| `satib/components/Molecules/AppTextField/AppTextFieldZodValidationDemo.tsx` | defer | P3 | — | — | CC-Z §остаток |
 | `satib/components/Molecules/AuthFlagSelectModal/AuthFlagSelectModal.tsx` | yes | — | — | all | |
 | `satib/components/Molecules/AuthResendTimerChip/AuthResendTimerChip.tsx` | yes | — | — | all | |
 | `satib/components/Molecules/AuthSegmentedTabs/AuthSegmentedTabs.tsx` | yes | — | — | all | |
-| `satib/components/Molecules/AvatarUpload/AvatarUpload.connected.tsx` | no | — | — | — | |
-| `satib/components/Molecules/AvatarUpload/AvatarUpload.view.tsx` | no | — | — | — | |
+| `satib/components/Molecules/AvatarUpload/AvatarUpload.connected.tsx` | defer | P3 | — | — | CC-Z §остаток |
+| `satib/components/Molecules/AvatarUpload/AvatarUpload.view.tsx` | defer | P3 | — | — | CC-Z §остаток |
 | `satib/components/Molecules/ChatListRowMetaRight/ChatListRowMetaRight.tsx` | yes | P1 | 1 | all | CC-W1 |
 | `satib/components/Molecules/ConditionSegmentedControl/ConditionSegmentedControl.tsx` | yes | — | — | all | |
 | `satib/components/Molecules/CtaButton/CtaButton.tsx` | yes | — | — | all | |
@@ -73,7 +91,7 @@
 | `satib/components/Molecules/HomeOfferRow/HomeOfferRow.tsx` | yes | — | — | all | |
 | `satib/components/Molecules/HomeSectionHeader/HomeSectionHeader.tsx` | yes | — | — | all | |
 | `satib/components/Molecules/HomeSubcategoriesCarouselDots/HomeSubcategoriesCarouselDots.tsx` | yes | P1 | 3 | all | CC-W3 |
-| `satib/components/Molecules/HomeSubcategoriesCarouselPage/HomeSubcategoriesCarouselPage.tsx` | no | — | — | — | |
+| `satib/components/Molecules/HomeSubcategoriesCarouselPage/HomeSubcategoriesCarouselPage.tsx` | defer | P3 | — | — | CC-Z §остаток |
 | `satib/components/Molecules/HomeSubcategoryCard/HomeSubcategoryCard.tsx` | yes | — | — | all | |
 | `satib/components/Molecules/ImageCornerBadge/ImageCornerBadge.tsx` | yes | — | — | all | |
 | `satib/components/Molecules/ListingActiveActionsRow/ListingActiveActionsRow.tsx` | yes | — | — | all | |
@@ -108,7 +126,7 @@
 | `satib/components/Organisms/BlocksSectionList/BlocksSectionList.tsx` | yes | — | — | all | |
 | `satib/components/Organisms/FilterAccordionBlock/FilterAccordionBlock.tsx` | yes | — | — | all | |
 | `satib/components/Organisms/HomeAccordionBlock/HomeAccordionBlock.tsx` | yes | — | — | all | |
-| `satib/components/Organisms/HomeAccordionParallaxCarousel/HomeAccordionParallaxCarousel.tsx` | no | — | — | — | |
+| `satib/components/Organisms/HomeAccordionParallaxCarousel/HomeAccordionParallaxCarousel.tsx` | defer | P3 | — | — | CC-Z §остаток |
 | `satib/components/Organisms/HomeBlockLoadingState/HomeBlockLoadingState.tsx` | yes | P1 | 1 | all | CC-W1 |
 | `satib/components/Organisms/HomeFeaturedHorizontal/HomeFeaturedHorizontal.tsx` | yes | — | — | all | |
 | `satib/components/Organisms/HomeGlobalEmptyState/HomeGlobalEmptyState.tsx` | yes | P1 | 1 | all | CC-W1 |
@@ -119,11 +137,11 @@
 | `satib/components/Organisms/HomeRecommendationsLoadMore/HomeRecommendationsLoadMore.tsx` | yes | — | — | all | |
 | `satib/components/Organisms/HomeRefreshOverlay/HomeRefreshOverlay.tsx` | yes | P1 | 2 | all | CC-W2 |
 | `satib/components/Organisms/HomeSearchFakeHeader/HomeSearchFakeHeader.tsx` | yes | — | — | all | |
-| `satib/components/Organisms/HomeSubcategoriesAnimatedBlock/HomeSubcategoriesAnimatedBlock.connected.tsx` | no | — | — | — | |
-| `satib/components/Organisms/HomeSubcategoriesAnimatedBlock/HomeSubcategoriesAnimatedBlock.controller.tsx` | no | — | — | — | |
-| `satib/components/Organisms/HomeSubcategoriesAnimatedBlock/HomeSubcategoriesAnimatedBlock.tsx` | no | — | — | — | |
-| `satib/components/Organisms/HomeSubcategoriesHorizontalGridCarousel/HomeSubcategoriesHorizontalGridCarousel.connected.tsx` | no | — | — | — | |
-| `satib/components/Organisms/HomeSubcategoriesHorizontalGridCarousel/HomeSubcategoriesHorizontalGridCarousel.view.tsx` | no | — | — | — | |
+| `satib/components/Organisms/HomeSubcategoriesAnimatedBlock/HomeSubcategoriesAnimatedBlock.connected.tsx` | defer | P3 | — | — | CC-Z §остаток |
+| `satib/components/Organisms/HomeSubcategoriesAnimatedBlock/HomeSubcategoriesAnimatedBlock.controller.tsx` | defer | P3 | — | — | CC-Z §остаток |
+| `satib/components/Organisms/HomeSubcategoriesAnimatedBlock/HomeSubcategoriesAnimatedBlock.tsx` | defer | P3 | — | — | CC-Z §остаток |
+| `satib/components/Organisms/HomeSubcategoriesHorizontalGridCarousel/HomeSubcategoriesHorizontalGridCarousel.connected.tsx` | defer | P3 | — | — | CC-Z §остаток |
+| `satib/components/Organisms/HomeSubcategoriesHorizontalGridCarousel/HomeSubcategoriesHorizontalGridCarousel.view.tsx` | defer | P3 | — | — | CC-Z §остаток |
 | `satib/components/Organisms/IllustratedEmptyState/IllustratedEmptyState.tsx` | yes | — | — | all | |
 | `satib/components/Organisms/LegalFooter/LegalFooter.tsx` | yes | — | — | all | |
 | `satib/components/Organisms/ListingDetailsContent/ListingDetailsContent.tsx` | yes | — | — | all | |
@@ -132,15 +150,15 @@
 | `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsAskSection/ListingDetailsAskCompose.tsx` | yes | — | — | all | |
 | `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsAskSection/ListingDetailsAskSection.tsx` | yes | — | — | all | |
 | `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsAskSection/ListingDetailsAskSectionFooter.tsx` | yes | — | — | all | |
-| `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsAskSection/listingDetailsAskFixtureShell.tsx` | no | — | — | — | |
+| `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsAskSection/listingDetailsAskFixtureShell.tsx` | defer | P3 | — | — | CC-Z §остаток |
 | `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsCharacteristicsSection.tsx` | yes | P1 | 4 | all | CC-W4 |
 | `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsDescriptionSection.tsx` | yes | P1 | 3 | all | CC-W3 |
-| `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsHeroSection.tsx` | no | — | — | — | |
+| `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsHeroSection.tsx` | defer | P3 | — | — | CC-Z §остаток |
 | `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsLocationSection.tsx` | yes | P1 | 4 | all | CC-W4 |
 | `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsMainSection.tsx` | yes | P1 | 4 | all | CC-W4 |
-| `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsSellerSection.tsx` | no | — | — | — | |
-| `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsSimilarSection.tsx` | no | — | — | — | |
-| `satib/components/Organisms/ListingImagePreviewModal/ListingImagePreviewModal.tsx` | no | — | — | — | |
+| `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsSellerSection.tsx` | defer | P3 | — | — | CC-Z §остаток |
+| `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsSimilarSection.tsx` | defer | P3 | — | — | CC-Z §остаток |
+| `satib/components/Organisms/ListingImagePreviewModal/ListingImagePreviewModal.tsx` | defer | P3 | — | — | CC-Z §остаток |
 | `satib/components/Organisms/Marketing/MarketingAboutBlock/MarketingAboutBlock.tsx` | yes | — | — | all | |
 | `satib/components/Organisms/Marketing/MarketingContactsBlock/MarketingContactsBlock.tsx` | yes | — | — | all | |
 | `satib/components/Organisms/Marketing/MarketingDownloadBlock/MarketingDownloadBlock.tsx` | yes | — | — | all | |
@@ -160,13 +178,13 @@
 | `satib/components/Organisms/WalletTopUpAmountSection/WalletTopUpAmountSection.tsx` | yes | — | — | all | |
 | `satib/components/Organisms/WalletTopUpFooter/WalletTopUpFooter.tsx` | yes | — | — | all | |
 | `satib/components/Organisms/WalletTopUpMethodSection/WalletTopUpMethodSection.tsx` | yes | — | — | all | |
-| `satib/screens/About/components/AboutContent.tsx` | no | — | — | — | |
+| `satib/screens/About/components/AboutContent.tsx` | defer | P3 | — | — | CC-Z §остаток |
 | `satib/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerCoordinatePanel/CategoryFiltersMapPickerCoordinatePanel.tsx` | yes | — | — | all | |
 | `satib/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerExploreOpenPill/CategoryFiltersMapPickerExploreOpenPill.tsx` | yes | — | — | all | |
-| `satib/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerExploreSheet/CategoryFiltersMapPickerExploreSheet.tsx` | no | — | — | — | |
-| `satib/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerLocationModal/CategoryFiltersMapPickerLocationModal.tsx` | no | — | — | — | |
-| `satib/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerMapCanvas/CategoryFiltersMapPickerMapCanvas.tsx` | no | — | — | — | |
-| `satib/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerMapCanvas/CategoryFiltersMapPickerMapEngine.tsx` | no | — | — | — | |
+| `satib/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerExploreSheet/CategoryFiltersMapPickerExploreSheet.tsx` | defer | P3 | — | — | CC-Z §остаток |
+| `satib/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerLocationModal/CategoryFiltersMapPickerLocationModal.tsx` | defer | P3 | — | — | CC-Z §остаток |
+| `satib/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerMapCanvas/CategoryFiltersMapPickerMapCanvas.tsx` | defer | P3 | — | — | CC-Z §остаток |
+| `satib/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerMapCanvas/CategoryFiltersMapPickerMapEngine.tsx` | defer | P3 | — | — | CC-Z §остаток |
 | `satib/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerScreenFooter/CategoryFiltersMapPickerScreenFooter.tsx` | yes | — | — | all | |
 | `satib/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerTopBar/CategoryFiltersMapPickerTopBar.tsx` | yes | P1 | 4 | all | CC-W4 |
 | `satib/screens/CategoryFiltersMapPicker/components/MapPickerPickPointMarker/MapPickerPickPointMarker.tsx` | yes | P1 | 4 | all | CC-W4 |
@@ -175,42 +193,42 @@
 | `satib/screens/ChatDialog/components/ChatDialogMessagesList/ChatDialogMessagesList.tsx` | yes | P1 | 4 | all | CC-W4 |
 | `satib/screens/Chats/components/ChatListItem.tsx` | yes | P1 | 4 | all | CC-W4 |
 | `satib/screens/Chats/components/ChatSupportCard.tsx` | yes | P1 | 3 | all | CC-W3 |
-| `satib/screens/Contacts/components/ContactsContent.tsx` | no | — | — | — | |
+| `satib/screens/Contacts/components/ContactsContent.tsx` | defer | P3 | — | — | CC-Z §остаток |
 | `satib/screens/Favorites/components/FavoriteCard.tsx` | yes | P1 | 3 | all | CC-W3 |
-| `satib/screens/Favorites/components/FavoritesContent.tsx` | no | — | — | — | |
+| `satib/screens/Favorites/components/FavoritesContent.tsx` | defer | P3 | — | — | CC-Z §остаток |
 | `satib/screens/Favorites/components/FavoritesEmptyState.tsx` | yes | P1 | 2 | all | CC-W2 |
 | `satib/screens/Favorites/components/FavoritesHeader.tsx` | yes | P1 | 2 | all | CC-W2 |
 | `satib/screens/Favorites/components/FavoritesTabs.tsx` | yes | P1 | 2 | all | CC-W2 |
-| `satib/screens/Favorites/components/SavedSearchActionsSheet/SavedSearchActionsSheet.tsx` | no | — | — | — | |
+| `satib/screens/Favorites/components/SavedSearchActionsSheet/SavedSearchActionsSheet.tsx` | defer | P3 | — | — | CC-Z §остаток |
 | `satib/screens/Favorites/components/SavedSearchCard.tsx` | yes | P1 | 3 | all | CC-W3 |
-| `satib/screens/Favorites/components/WrapperFlatList.tsx` | no | — | — | — | |
-| `satib/screens/Home/components/HomeBlocksRenderers/HomeBlocksRenderers.tsx` | no | — | — | — | |
+| `satib/screens/Favorites/components/WrapperFlatList.tsx` | defer | P3 | — | — | CC-Z §остаток |
+| `satib/screens/Home/components/HomeBlocksRenderers/HomeBlocksRenderers.tsx` | defer | P3 | — | — | CC-Z §остаток |
 | `satib/screens/Home/components/PushNotificationPromptModal/PushNotificationPromptModal.tsx` | yes | P1 | 4 | all | CC-W4 |
-| `satib/screens/HowToOrder/components/HowToOrderContent.tsx` | no | — | — | — | |
+| `satib/screens/HowToOrder/components/HowToOrderContent.tsx` | defer | P3 | — | — | CC-Z §остаток |
 | `satib/screens/HowToOrder/components/HowToOrderStepSection.tsx` | yes | P1 | 3 | all | CC-W3 |
 | `satib/screens/HowToOrder/components/HowToOrderSupportCard.tsx` | yes | P1 | 4 | all | CC-W4 |
 | `satib/screens/HowToOrder/components/InfoNote.tsx` | yes | P1 | 1 | all | CC-W1 |
-| `satib/screens/NotFound/components/NotFoundContent.tsx` | no | — | — | — | |
+| `satib/screens/NotFound/components/NotFoundContent.tsx` | defer | P3 | — | — | CC-Z §остаток |
 | `satib/screens/NotFound/components/NotFoundIllustration.tsx` | yes | — | — | all | |
 | `satib/screens/Notifications/components/NotificationFeedItem/NotificationFeedItem.tsx` | yes | — | — | all | |
 | `satib/screens/Notifications/components/NotificationFeedItem/NotificationFeedItemVisual.tsx` | yes | P1 | 3 | all | CC-W3 |
 | `satib/screens/Notifications/components/NotificationToggleItem/NotificationToggleItem.tsx` | yes | P1 | 2 | all | CC-W2 |
-| `satib/screens/OurCompany/components/OurCompanyContent.tsx` | no | — | — | — | |
+| `satib/screens/OurCompany/components/OurCompanyContent.tsx` | defer | P3 | — | — | CC-Z §остаток |
 | `satib/screens/Payments/components/PaymentHistoryCard/PaymentHistoryCard.tsx` | yes | P1 | 3 | all | CC-W3 |
-| `satib/screens/Payments/components/PaymentsSearchModal/PaymentsSearchModal.tsx` | no | — | — | — | |
-| `satib/screens/Policy/components/PolicyContent.tsx` | no | — | — | — | |
-| `satib/screens/RealEstateCategory/components/RealEstateBlocksRenderers/RealEstateBlocksRenderers.tsx` | no | — | — | — | |
+| `satib/screens/Payments/components/PaymentsSearchModal/PaymentsSearchModal.tsx` | defer | P3 | — | — | CC-Z §остаток |
+| `satib/screens/Policy/components/PolicyContent.tsx` | defer | P3 | — | — | CC-Z §остаток |
+| `satib/screens/RealEstateCategory/components/RealEstateBlocksRenderers/RealEstateBlocksRenderers.tsx` | defer | P3 | — | — | CC-Z §остаток |
 | `satib/screens/RealEstateCategory/components/RealEstateSortFilterToolbar/RealEstateSortFilterToolbar.tsx` | yes | — | — | all | |
 | `satib/screens/Reviews/components/ReviewItemCard.tsx` | yes | P1 | 2 | all | CC-W2 |
-| `satib/screens/Reviews/components/ReviewsHubScrollBody/ReviewsHubScrollBody.tsx` | no | — | — | — | |
+| `satib/screens/Reviews/components/ReviewsHubScrollBody/ReviewsHubScrollBody.tsx` | defer | P3 | — | — | CC-Z §остаток |
 | `satib/screens/Reviews/components/ReviewsHubTabs.tsx` | yes | P1 | 3 | all | CC-W3 |
 | `satib/screens/Reviews/components/ReviewsListHeader/ReviewsListHeader.tsx` | yes | — | — | all | |
-| `satib/screens/Reviews/components/ReviewsScreenModals/ReviewsScreenModals.tsx` | no | — | — | — | |
+| `satib/screens/Reviews/components/ReviewsScreenModals/ReviewsScreenModals.tsx` | defer | P3 | — | — | CC-Z §остаток |
 | `satib/screens/Reviews/components/ReviewsSummaryCard.tsx` | yes | P1 | 2 | all | CC-W2 |
 | `satib/screens/advertisement-screen/components/AdvertisementMyAdsListEmptyState/AdvertisementMyAdsListEmptyState.tsx` | yes | P1 | 2 | all | CC-W2 |
 | `satib/screens/advertisement-screen/components/AdvertisementMyAdsPaginatedList/AdvertisementMyAdsPaginatedList.tsx` | yes | — | — | all | |
 | `satib/screens/advertisement-screen/components/AdvertisementScreenFilterBar/AdvertisementScreenFilterBar.tsx` | yes | P1 | 4 | all | CC-W4 |
-| `satib/screens/advertisement-screen/components/AdvertisementScreenListItem/AdvertisementScreenListItem.tsx` | no | — | — | — | |
+| `satib/screens/advertisement-screen/components/AdvertisementScreenListItem/AdvertisementScreenListItem.tsx` | defer | P3 | — | — | CC-Z §остаток |
 | `satib/screens/advertisement-screen/components/AdvertisementScreenListSeparator/AdvertisementScreenListSeparator.tsx` | yes | P1 | 2 | all | CC-W2 |
-| `satib/screens/advertisement-screen/components/AdvertisementScreenModals/AdvertisementScreenModals.tsx` | no | — | — | — | |
-| `satib/screens/advertisement-screen/components/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx` | no | — | — | — | |
+| `satib/screens/advertisement-screen/components/AdvertisementScreenModals/AdvertisementScreenModals.tsx` | defer | P3 | — | — | CC-Z §остаток |
+| `satib/screens/advertisement-screen/components/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx` | defer | P3 | — | — | CC-Z §остаток |

@@ -2,8 +2,8 @@
 
 **Task ID:** `react-cosmos-coverage-max-2026-04-06`  
 **Date created:** 2026-04-06  
-**Last synced:** 2026-04-06 (UTC) — `/sync_rfc`  
-**Status:** approved — микротаски **CC-M0.x** / **CC-W\*** в `memory-bank/tasks.md` § **Active Tasks**; следующий шаг: **`/build` Phase 0**  
+**Last synced:** 2026-04-05 (UTC) — **CC-Z.1** (defer остатка)  
+**Status:** **done (v1)** — волны **CC-W1–W4** + **40** путей **`hasFixture=defer`** в hub § [#cc-z-defer](../features/react-cosmos-coverage-max/README.md#cc-z-defer); **CC-Z.2** — `/reflect` (опционально архив).  
 **Complexity:** Level 2  
 
 **Document links**
@@ -20,7 +20,7 @@
 | **Product brief** | — |
 | **Test matrix** | § Edge Cases & Acceptance Criteria ниже |
 | **Engineering changelog** | `memory-bank/progress.md` (IDEA `/step4`, записи `/sync_rfc` / волны) |
-| **Microtasks** | `memory-bank/tasks.md` § **Active Tasks** → `react-cosmos-coverage-max-2026-04-06` → **`### Microtasks`** (**CC-M0.1–M0.4**, **CC-W1.1–W1.4**, **CC-Z.1–Z.2**; волны **2+** — см. Backlog `[discovered-by: microtasks]`) |
+| **Microtasks** | `memory-bank/tasks.md` § **Active Tasks** → `react-cosmos-coverage-max-2026-04-06` → **`### Microtasks`** (**CC-M0.1–M0.4**, **CC-W1–W4**, **CC-Z.1** ✅; **CC-Z.2** — `/reflect`) |
 
 ---
 
@@ -153,7 +153,7 @@ flowchart LR
 
 | Step | Действие | DoD |
 |------|----------|-----|
-| P0.1 | Создать/заполнить `memory-bank/features/react-cosmos-coverage-max/README.md` — таблица очереди (колонки: path, hasFixture, priority, wave, jestMount, notes) | README — канон очереди |
+| P0.1 | Создать/заполнить `memory-bank/features/react-cosmos-coverage-max/README.md` — таблица очереди (колонки: path, hasFixture yes/defer, priority, wave, jestMount, notes) | README — канон очереди |
 | P0.2 | Инвентаризация: список кандидатов в scope (скрипт или `rg` + ручная чистка) | Число кандидатов + ссылка на таблицу |
 | P0.3 | Allowlist исключений v0 | Таблица или список в README |
 | P0.4 | (При необходимости) хелпер `wrapForFixtureUi` / расширение `renderWithRestyle` | Юнит-тест или использование в первой волне |
@@ -185,3 +185,4 @@ flowchart LR
 | 2026-04-06 | `/sync_rfc` (complete): `activeContext.md`, `progress.md` § `/sync_rfc`, `decisionLog.md`, индекс `rfc.md`; Backlog — короткая ссылка без дубля длинного описания |
 | 2026-04-06 | `/microtasks`: `tasks.md` — блок **`### Microtasks`**; RFC **Document links** → уточнение путей; Backlog — волны **2+**, толстые `*.screen.tsx` при **CC-M0.2** |
 | 2026-04-05 | `/build` **CC-M0.1–M0.4:** hub README — полная таблица (**172** / **92** с фикстурой / **80** без), allowlist v0, defer **CC-M0.4**; `tasks.md` — микротаски Phase 0 закрыты |
+| 2026-04-05 | **`/build` CC-Z.1:** остаток **40** путей → **`hasFixture=defer`** + § **Остаток (CC-Z.1)** в hub; RFC **Status: done (v1)**; без висящих `no` |

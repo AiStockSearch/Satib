@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
-**Status**: ▶ **`react-cosmos-coverage-max-2026-04-06`** (**CC-W1–W4** ✅ → **CC-Z**) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8  
-**Updated**: 2026-04-05 (`/build` → **CC-W4** ✅: +10 фикстур + `cc-w4-wave4.fixture.test.tsx`; hub **132** / **40**; `pnpm test` — **245** suite / **976** test)
+**Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1** (**CC-W1–W4** + **CC-Z.1** ✅ · **CC-Z.2** → `/reflect`) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8  
+**Updated**: 2026-04-05 (`/build` → **CC-Z.1**: остаток **40** → `hasFixture=defer` в hub; RFC **done (v1)**)
 
 ## Reflect complete (2026-04-05)
 
@@ -149,8 +149,8 @@
 
 ## Active Tasks (This Sprint)
 
-- [ ] **Satib: React Cosmos — максимальное покрытие (волны + Jest)** [task_id: `react-cosmos-coverage-max-2026-04-06`; **`/sync_rfc` 2026-04-06**; **`/microtasks` 2026-04-06**; Level 2]
-  - **RFC:** `memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md` § **Execution Plan** (P0.x, Wn.x, Z.x) (**Status:** approved)
+- [x] **Satib: React Cosmos — максимальное покрытие (волны + Jest) — v1** [task_id: `react-cosmos-coverage-max-2026-04-06`; **`/sync_rfc` 2026-04-06**; **`/microtasks` 2026-04-06**; Level 2]
+  - **RFC:** `memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md` § **Execution Plan** (**Status:** **done (v1)**; follow-up: **CC-Z.2** `/reflect`, волны **W5+** по defer)
   - **Hub / очередь:** `memory-bank/features/react-cosmos-coverage-max/README.md`
   - **SoT:** вариант C — инвентаризация → приоритетная очередь → волны **8–15**; **Cosmos + Jest** на волну; CI Cosmos v1 — non-goal.
 
@@ -208,9 +208,9 @@
 
   #### Phase Z — закрытие эпика (RFC Z.1–Z.2)
 
-  - [ ] **CC-Z.1** `docs` — Очередь **пуста** или остатки помечены **deferred** в README / обновлён **Status** RFC. **depends:** все запланированные волны (после **CC-Wn.4** последней волны) · **DoD:** нет «висящих» строк без статуса или явного defer.
+  - [x] **CC-Z.1** `docs` — Очередь **пуста** или остатки помечены **deferred** в README / обновлён **Status** RFC. **depends:** все запланированные волны (после **CC-Wn.4** последней волны) · **DoD:** нет «висящих» строк без статуса или явного defer. — **`/build` 2026-04-05:** **40** строк → `hasFixture=defer`, § **Остаток (CC-Z.1)** в hub; RFC → **done (v1)**.
 
-  - [ ] **CC-Z.2** `docs` — **`/reflect`** + при необходимости **`/archive`** по Memory Bank playbook. **depends:** CC-Z.1 · **DoD:** reflection (и архив при закрытии) оформлены.
+  - [ ] **CC-Z.2** `docs` — **`/reflect`** + при необходимости **`/archive`** по Memory Bank playbook. **depends:** CC-Z.1 · **DoD:** reflection (и архив при закрытии) оформлены. — *ожидает явного `/reflect`.*
 
   - **Волны 2+:** после закрытия **CC-W1.1–W1.4** добавить в эту же задачу блок **CC-W2.1–W2.4** … **CC-Wn.4** (копия шаблона с номером волны) **или** повторный **`/microtasks react-cosmos-coverage-max-2026-04-06`** — см. § Backlog `[discovered-by: microtasks]`.
 
@@ -944,9 +944,9 @@
 
 - [ ] [medium] [discovered-by: microtasks] **QG residual (`satib-quality-gates-2026-04-06`):** после QG-M1–M7 полный `pnpm exec tsc --noEmit`; любые оставшиеся `error TS` вне путей из QG-M1–M6 — отдельный список или follow-up задача. Scope: mobile | tests.
 
-- [x] [medium] [discovered-by: user] **React Cosmos — максимальное покрытие (после SC-M6):** **продвинуто в § Active Tasks** — `react-cosmos-coverage-max-2026-04-06` (`/sync_rfc` + `/microtasks` 2026-04-06). Чеклист: **CC-M0.1–M0.4**, **CC-W1.1–W1.4**, **CC-Z.1–Z.2**; **RFC:** `memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md` · **Hub:** `memory-bank/features/react-cosmos-coverage-max/README.md`.
+- [x] [medium] [discovered-by: user] **React Cosmos — максимальное покрытие (после SC-M6):** **v1 закрыт** — `react-cosmos-coverage-max-2026-04-06`: **CC-M0**, **CC-W1–W4**, **CC-Z.1**; **CC-Z.2** — `/reflect`. **RFC:** `memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md` · **Hub:** `memory-bank/features/react-cosmos-coverage-max/README.md`.
 
-- [ ] [low] [discovered-by: microtasks] **`react-cosmos-coverage-max-2026-04-06` — волны 2+:** после закрытия **CC-W1.1–W1.4** добавить в § **Active Tasks** зеркальный блок **CC-W2.1–W2.4** … **CC-Wn.4** (тот же шаблон RFC Wn.1–Wn.4) **или** снова **`/microtasks react-cosmos-coverage-max-2026-04-06`**. Scope: docs | tests | mobile.
+- [x] [low] [discovered-by: microtasks] **`react-cosmos-coverage-max-2026-04-06` — волны 2+:** зеркальные блоки **CC-W2…W4** добавлены и закрыты; follow-up — **CC-W5+** из **defer** в hub **или** новый эпик. Scope: docs | tests | mobile.
 
 - [ ] [low] [discovered-by: microtasks] **`react-cosmos-coverage-max-2026-04-06` — толстые `*.screen.tsx` при инвентаризации:** в **CC-M0.2** по желанию помечать экраны с большим LOC / тяжёлым `renderItem` как **отдельный** follow-up (Triple Split / SC-M7), не блокировать фикстуры по молекулам/организмам. Scope: mobile | docs.
 
