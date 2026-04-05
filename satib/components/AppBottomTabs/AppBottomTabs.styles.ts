@@ -5,6 +5,22 @@ import { ms, s, vs } from '@/utils/scale';
 export const TAB_BAR_HEIGHT = vs(40);
 
 /**
+ * Минимальная высота полоски ввода в чате (синхронно с `ChatDialog` inputBar).
+ */
+export const CHAT_COMPOSER_MIN_HEIGHT = vs(52);
+
+/**
+ * Отступ снизу экрана до зоны, куда можно класть интерактив (поле ввода и т.д.),
+ * чтобы не пересекаться с плавающим таббаром (`AppBottomTabs.view`: marginBottom + pill + CTA).
+ */
+export function getFloatingBottomTabClearance(safeAreaBottom: number): number {
+  const marginBottom = Math.max(safeAreaBottom, vs(10));
+  const ctaReach = vs(20) + vs(44);
+  const gapAboveChrome = vs(10);
+  return marginBottom + ctaReach + gapAboveChrome;
+}
+
+/**
  * Статические размеры таббара. Цвета бордера/фона задаются в `AppBottomTabs.view` через палитру.
  * `shadowColor` / фон CTA — именованные значения RN без hex.
  */

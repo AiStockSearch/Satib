@@ -22,6 +22,7 @@ const useThemeColor=(variant: AppHeaderVariant)=>{
   const { colors } = useTheme<AppRestyleTheme>();
   switch(variant){
     case 'light':
+    case 'listing':
       return {
         backgroundColor: HOME_HEADER_CHROME_BG,
         textColor: colors.ctaSecondaryLabel,
@@ -55,6 +56,9 @@ export const AppHeader = memo(function AppHeader({
   mode = 'title',
   variant = 'light',
   title,
+  onPressTitle,
+  titlePressAccessibilityLabel,
+  titlePressTestID,
   canGoBack = false,
   onPressBack,
   rightActions = [],
@@ -186,19 +190,34 @@ export const AppHeader = memo(function AppHeader({
           buttonBorderColor={buttonBorderColor ?? 'red'}
           borderWidth={1}
         />
-        <View style={{ flex: 1,zIndex:-1,  position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
+        <View
+          style={{
+            flex: 1,
+            zIndex: onPressTitle ? 2 : -1,
+            position: 'absolute',
+            top: 0,
+            left: 80,
+            right: 80,
+            bottom: 0,
+          }}
+        >
           {titleCentered ? (
             <AppHeaderTitleListingCenter
               title={title}
               textColor={buttonTint}
               description={description}
               descriptionColor={buttonTint}
-            />
+              onPressTitle={onPressTitle}
+              titlePressAccessibilityLabel={titlePressAccessibilityLabel}
+              titlePressTestID={titlePressTestID}
+              />
           ) : (
+            <View style={{ flex: 1, backgroundColor: 'blue' }}>
             <AppHeaderTitleDefaultCenter title={title} textColor={buttonTint} />
+            </View>
           )}
         </View>
-        <View style={{flex:1}}/>
+        <View style={{ flex: 1 }} pointerEvents={onPressTitle ? 'box-none' : 'auto'} />
         <AppHeaderRightActions
           actions={rightActions}
           iconTint={buttonTint}

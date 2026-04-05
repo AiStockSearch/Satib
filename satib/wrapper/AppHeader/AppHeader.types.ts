@@ -16,8 +16,8 @@ export type AppHeaderAction = {
 
 export type AppHeaderMode = 'title' | 'search';
 
-/** `listing` — кнопка «назад» на сером сквиркле с акцентной стрелкой, заголовок по центру экрана. */
-export type AppHeaderVariant = 'transparent' | 'light' | 'dark';
+/** `listing` — хром как у листинга (поиск / детали); визуально совпадает с `light` для токенов строки. */
+export type AppHeaderVariant = 'transparent' | 'light' | 'dark' | 'listing';
 
 export type AppHeaderProps = {
   mode?: AppHeaderMode;
@@ -26,6 +26,12 @@ export type AppHeaderProps = {
   variant?: AppHeaderVariant;
   title: string;
   description?: string;
+  /** Режим title + listing-центр: нажатие на заголовок (например переход на объявление из чата). */
+  onPressTitle?: () => void;
+  /** a11y для `onPressTitle` (например «Открыть объявление»). */
+  titlePressAccessibilityLabel?: string;
+  /** RNTL / Maestro для нажимаемого заголовка. */
+  titlePressTestID?: string;
   canGoBack?: boolean;
   onPressBack?: () => void;
   rightActions?: AppHeaderAction[];

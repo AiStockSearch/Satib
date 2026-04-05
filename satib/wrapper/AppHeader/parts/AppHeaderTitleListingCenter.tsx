@@ -1,5 +1,5 @@
 import React, { memo } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Typography } from '@/components/Typography';
 import { s, vs } from '@/utils/scale';
@@ -10,6 +10,9 @@ export type AppHeaderTitleListingCenterProps = {
   textColor: string;
   /** Вторичный цвет подзаголовка (из темы хедера, например `searchPlaceholder`). */
   descriptionColor: string;
+  onPressTitle?: () => void;
+  titlePressAccessibilityLabel?: string;
+  titlePressTestID?: string;
 };
 
 /** Заголовок по центру экрана (variant listing), поверх боковых слотов. */
@@ -18,19 +21,33 @@ export const AppHeaderTitleListingCenter = memo(function AppHeaderTitleListingCe
   textColor,
   description,
   descriptionColor,
+  onPressTitle,
+  titlePressAccessibilityLabel,
+  titlePressTestID,
 }: AppHeaderTitleListingCenterProps) {
   const showDescription = Boolean(description?.trim());
+  const titleNode = (
+    <Typography weight='semibold' numberOfLines={1} style={[styles.title, { color: textColor, width: '100%' }]}>
+      {title.length > 20 ? title.slice(0, 20) + '...' : title}
+    </Typography>
+  );
 
   return (
-    <View style={styles.titleAbsoluteWrap} pointerEvents='none'>
-      <View style={styles.textColumn}>
-        <Typography
-          weight='semibold'
-          numberOfLines={1}
-          style={[styles.title, { color: textColor }]}
-        >
-          {title}
-        </Typography>
+    <View style={styles.titleAbsoluteWrap} pointerEvents={onPressTitle ? 'box-none' : 'none'}>
+      <View style={styles.textColumn} pointerEvents={onPressTitle ? 'box-none' : 'none'}>
+        {onPressTitle ? (
+          <Pressable
+            accessibilityRole='link'
+            accessibilityLabel={titlePressAccessibilityLabel ?? title}
+            hitSlop={8}
+            onPress={onPressTitle}
+            testID={titlePressTestID}
+          >
+            {titleNode}
+          </Pressable>
+        ) : (
+          titleNode
+        )}
         {showDescription ? (
           <Typography
             variant='button'
@@ -53,6 +70,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: s(72),
     zIndex: 1,
+    flex: 1,
   },
   textColumn: {
     alignItems: 'center',

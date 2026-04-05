@@ -11,7 +11,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useTheme } from '@shopify/restyle';
+import { color, useTheme } from '@shopify/restyle';
 
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
@@ -105,7 +105,7 @@ export const AppBottomTabsView = memo(function AppBottomTabsView({
         style={[styles.ctaButton, { left: CTA_LEFT }]}
         testID='bottom-tab-cta'
       >
-        <View style={[styles.ctaInner, { backgroundColor: palette.ctaInnerBg }]}>
+        <View style={[styles.ctaInner, { backgroundColor: theme.colors.figmaSystemSuccess }]}>
           <SymbolView
             name={{ ios: 'plus', android: 'add', web: 'add' }}
             size={s(20)}
