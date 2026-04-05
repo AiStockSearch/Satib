@@ -1,5 +1,4 @@
 /* eslint-disable lingui/no-unlocalized-strings */
-import React from 'react';
 import { render } from '@testing-library/react-native';
 import fixtures from './CategoryFilters.fixture';
 
@@ -21,9 +20,8 @@ jest.mock('expo-symbols', () => {
 });
 
 jest.mock('react-native-safe-area-context', () => {
-  const React = require('react');
   return {
-    SafeAreaProvider: ({ children }: { children: React.ReactNode }) => children,
+    SafeAreaProvider: ({ children }: { children: import('react').ReactNode }) => children,
     useSafeAreaInsets: () => ({ top: 0, right: 0, bottom: 0, left: 0 }),
   };
 });

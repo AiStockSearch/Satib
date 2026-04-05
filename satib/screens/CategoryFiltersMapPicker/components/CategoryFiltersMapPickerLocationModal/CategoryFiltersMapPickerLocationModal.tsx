@@ -1,6 +1,6 @@
 import { useTheme } from '@shopify/restyle';
 import React, { memo, useMemo } from 'react';
-import { FlatList, Modal, Pressable, StyleSheet, View } from 'react-native';
+import { FlatList, Modal, Pressable, StyleSheet } from 'react-native';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { categoryFiltersMapPickerLocationModalStyles as styles } from './CategoryFiltersMapPickerLocationModal.styles';

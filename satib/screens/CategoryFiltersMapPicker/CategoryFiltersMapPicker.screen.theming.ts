@@ -71,3 +71,7 @@ export function useCategoryFiltersMapPickerScreenMergedStyles() {
     [theme]
   );
 }
+
+export type CategoryFiltersMapPickerScreenMergedStyles = ReturnType<
+  typeof useCategoryFiltersMapPickerScreenMergedStyles
+>;
