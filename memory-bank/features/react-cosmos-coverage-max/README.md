@@ -7,7 +7,7 @@
 ## Ссылки
 
 - Политика новых UI-фикстур: `memory-bank/progress.md` § SC-M7  
-- Образец Jest-smoke: `satib/cosmos/sc-m6-screen-decomposition.fixture.test.tsx`; волны эпика: `satib/cosmos/cc-w1-wave1.fixture.test.tsx`, `satib/cosmos/cc-w2-wave2.fixture.test.tsx`  
+- Образец Jest-smoke: `satib/cosmos/sc-m6-screen-decomposition.fixture.test.tsx`; волны эпика: `cc-w1-wave1`, `cc-w2-wave2`, `cc-w3-wave3` в `satib/cosmos/`  
 - Restyle в тестах: `satib/test-utils/renderWithRestyle.tsx`  
 - Cosmos: `satib/App.cosmos.tsx`, `memory-bank/systemPatterns.md` (React Cosmos)
 
@@ -20,8 +20,8 @@
 | Метрика | Значение |
 |---------|----------|
 | Кандидатов (строк в таблице) | **172** |
-| Уже с колокированной `*.fixture.tsx` | **112** |
-| Без фикстуры (очередь на Cosmos + Jest) | **60** |
+| Уже с колокированной `*.fixture.tsx` | **122** |
+| Без фикстуры (очередь на Cosmos + Jest) | **50** |
 
 Колонки **priority** / **wave** заполняются при планировании волн (**CC-W1.1** и далее). **jestMount:** по умолчанию `all` (RFC § Edge Cases); для будущих тяжёлых фикстур — `subset` + причина в **notes**.
 
@@ -48,7 +48,7 @@
 | `satib/components/Molecules/AdvertisementHeader/AdvertisementHeader.tsx` | yes | — | — | all | |
 | `satib/components/Molecules/AdvertisementListingCountsRow/AdvertisementListingCountsRow.tsx` | yes | — | — | all | |
 | `satib/components/Molecules/AppImage/AppImage.tsx` | yes | — | — | all | |
-| `satib/components/Molecules/AppImage/AppImageBackground.tsx` | no | — | — | — | |
+| `satib/components/Molecules/AppImage/AppImageBackground.tsx` | yes | P1 | 3 | all | CC-W3 |
 | `satib/components/Molecules/AppTextField/AppTextField.tsx` | yes | — | — | all | |
 | `satib/components/Molecules/AppTextField/AppTextFieldFlatListDemo.tsx` | no | — | — | — | |
 | `satib/components/Molecules/AppTextField/AppTextFieldFocusChainDemo.tsx` | no | — | — | — | |
@@ -72,7 +72,7 @@
 | `satib/components/Molecules/HomeOfferCard/HomeOfferCardGrid.tsx` | yes | — | — | all | |
 | `satib/components/Molecules/HomeOfferRow/HomeOfferRow.tsx` | yes | — | — | all | |
 | `satib/components/Molecules/HomeSectionHeader/HomeSectionHeader.tsx` | yes | — | — | all | |
-| `satib/components/Molecules/HomeSubcategoriesCarouselDots/HomeSubcategoriesCarouselDots.tsx` | no | — | — | — | |
+| `satib/components/Molecules/HomeSubcategoriesCarouselDots/HomeSubcategoriesCarouselDots.tsx` | yes | P1 | 3 | all | CC-W3 |
 | `satib/components/Molecules/HomeSubcategoriesCarouselPage/HomeSubcategoriesCarouselPage.tsx` | no | — | — | — | |
 | `satib/components/Molecules/HomeSubcategoryCard/HomeSubcategoryCard.tsx` | yes | — | — | all | |
 | `satib/components/Molecules/ImageCornerBadge/ImageCornerBadge.tsx` | yes | — | — | all | |
@@ -134,7 +134,7 @@
 | `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsAskSection/ListingDetailsAskSectionFooter.tsx` | yes | — | — | all | |
 | `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsAskSection/listingDetailsAskFixtureShell.tsx` | no | — | — | — | |
 | `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsCharacteristicsSection.tsx` | no | — | — | — | |
-| `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsDescriptionSection.tsx` | no | — | — | — | |
+| `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsDescriptionSection.tsx` | yes | P1 | 3 | all | CC-W3 |
 | `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsHeroSection.tsx` | no | — | — | — | |
 | `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsLocationSection.tsx` | no | — | — | — | |
 | `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsMainSection.tsx` | no | — | — | — | |
@@ -174,36 +174,36 @@
 | `satib/screens/ChatDialog/components/ChatDialogMessageRow/ChatDialogMessageRow.tsx` | yes | — | — | all | |
 | `satib/screens/ChatDialog/components/ChatDialogMessagesList/ChatDialogMessagesList.tsx` | no | — | — | — | |
 | `satib/screens/Chats/components/ChatListItem.tsx` | no | — | — | — | |
-| `satib/screens/Chats/components/ChatSupportCard.tsx` | no | — | — | — | |
+| `satib/screens/Chats/components/ChatSupportCard.tsx` | yes | P1 | 3 | all | CC-W3 |
 | `satib/screens/Contacts/components/ContactsContent.tsx` | no | — | — | — | |
-| `satib/screens/Favorites/components/FavoriteCard.tsx` | no | — | — | — | |
+| `satib/screens/Favorites/components/FavoriteCard.tsx` | yes | P1 | 3 | all | CC-W3 |
 | `satib/screens/Favorites/components/FavoritesContent.tsx` | no | — | — | — | |
 | `satib/screens/Favorites/components/FavoritesEmptyState.tsx` | yes | P1 | 2 | all | CC-W2 |
 | `satib/screens/Favorites/components/FavoritesHeader.tsx` | yes | P1 | 2 | all | CC-W2 |
 | `satib/screens/Favorites/components/FavoritesTabs.tsx` | yes | P1 | 2 | all | CC-W2 |
 | `satib/screens/Favorites/components/SavedSearchActionsSheet/SavedSearchActionsSheet.tsx` | no | — | — | — | |
-| `satib/screens/Favorites/components/SavedSearchCard.tsx` | no | — | — | — | |
+| `satib/screens/Favorites/components/SavedSearchCard.tsx` | yes | P1 | 3 | all | CC-W3 |
 | `satib/screens/Favorites/components/WrapperFlatList.tsx` | no | — | — | — | |
 | `satib/screens/Home/components/HomeBlocksRenderers/HomeBlocksRenderers.tsx` | no | — | — | — | |
 | `satib/screens/Home/components/PushNotificationPromptModal/PushNotificationPromptModal.tsx` | no | — | — | — | |
 | `satib/screens/HowToOrder/components/HowToOrderContent.tsx` | no | — | — | — | |
-| `satib/screens/HowToOrder/components/HowToOrderStepSection.tsx` | no | — | — | — | |
+| `satib/screens/HowToOrder/components/HowToOrderStepSection.tsx` | yes | P1 | 3 | all | CC-W3 |
 | `satib/screens/HowToOrder/components/HowToOrderSupportCard.tsx` | no | — | — | — | |
 | `satib/screens/HowToOrder/components/InfoNote.tsx` | yes | P1 | 1 | all | CC-W1 |
 | `satib/screens/NotFound/components/NotFoundContent.tsx` | no | — | — | — | |
 | `satib/screens/NotFound/components/NotFoundIllustration.tsx` | yes | — | — | all | |
 | `satib/screens/Notifications/components/NotificationFeedItem/NotificationFeedItem.tsx` | yes | — | — | all | |
-| `satib/screens/Notifications/components/NotificationFeedItem/NotificationFeedItemVisual.tsx` | no | — | — | — | |
+| `satib/screens/Notifications/components/NotificationFeedItem/NotificationFeedItemVisual.tsx` | yes | P1 | 3 | all | CC-W3 |
 | `satib/screens/Notifications/components/NotificationToggleItem/NotificationToggleItem.tsx` | yes | P1 | 2 | all | CC-W2 |
 | `satib/screens/OurCompany/components/OurCompanyContent.tsx` | no | — | — | — | |
-| `satib/screens/Payments/components/PaymentHistoryCard/PaymentHistoryCard.tsx` | no | — | — | — | |
+| `satib/screens/Payments/components/PaymentHistoryCard/PaymentHistoryCard.tsx` | yes | P1 | 3 | all | CC-W3 |
 | `satib/screens/Payments/components/PaymentsSearchModal/PaymentsSearchModal.tsx` | no | — | — | — | |
 | `satib/screens/Policy/components/PolicyContent.tsx` | no | — | — | — | |
 | `satib/screens/RealEstateCategory/components/RealEstateBlocksRenderers/RealEstateBlocksRenderers.tsx` | no | — | — | — | |
 | `satib/screens/RealEstateCategory/components/RealEstateSortFilterToolbar/RealEstateSortFilterToolbar.tsx` | yes | — | — | all | |
 | `satib/screens/Reviews/components/ReviewItemCard.tsx` | yes | P1 | 2 | all | CC-W2 |
 | `satib/screens/Reviews/components/ReviewsHubScrollBody/ReviewsHubScrollBody.tsx` | no | — | — | — | |
-| `satib/screens/Reviews/components/ReviewsHubTabs.tsx` | no | — | — | — | |
+| `satib/screens/Reviews/components/ReviewsHubTabs.tsx` | yes | P1 | 3 | all | CC-W3 |
 | `satib/screens/Reviews/components/ReviewsListHeader/ReviewsListHeader.tsx` | yes | — | — | all | |
 | `satib/screens/Reviews/components/ReviewsScreenModals/ReviewsScreenModals.tsx` | no | — | — | — | |
 | `satib/screens/Reviews/components/ReviewsSummaryCard.tsx` | yes | P1 | 2 | all | CC-W2 |

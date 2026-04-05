@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
-**Status**: ▶ **`react-cosmos-coverage-max-2026-04-06`** (**CC-W1** ✅ **CC-W2** ✅ → **CC-W3.x** / **CC-Z**) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8  
-**Updated**: 2026-04-05 (`/build` → **CC-W2** ✅: +10 фикстур + `cc-w2-wave2.fixture.test.tsx`; hub **112** / **60**; `pnpm test` — **243** suite / **954** test)
+**Status**: ▶ **`react-cosmos-coverage-max-2026-04-06`** (**CC-W1–W3** ✅ → **CC-W4.x** / **CC-Z**) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8  
+**Updated**: 2026-04-05 (`/build` → **CC-W3** ✅: +10 фикстур + `cc-w3-wave3.fixture.test.tsx`; hub **122** / **50**; `pnpm test` — **244** suite / **965** test)
 
 ## Reflect complete (2026-04-05)
 
@@ -185,6 +185,16 @@
   - [x] **CC-W2.3** `tests` — Jest-агрегатор или колокированные `*.fixture.test.tsx`. **depends:** CC-W2.2 · **DoD:** green. — **`/build` 2026-04-05:** `satib/cosmos/cc-w2-wave2.fixture.test.tsx`.
 
   - [x] **CC-W2.4** `docs` + `tests` — `tsc` + полный `pnpm test`; hub + `progress.md`. **depends:** CC-W2.3 · **DoD:** exit 0. — **`/build` 2026-04-05:** hub **112**/**60** + секция в `progress.md`.
+
+  #### Phase 1..N — волна 3 (CC-W3.1–W3.4)
+
+  - [x] **CC-W3.1** `docs` + `mobile` — **Волна 3:** **10** путей, `wave=3`, **CC-W3**. **depends:** CC-W2.4 · **DoD:** hub. — **`/build` 2026-04-05.**
+
+  - [x] **CC-W3.2** `mobile` — колокированные `*.fixture.tsx`. **depends:** CC-W3.1 · **DoD:** `export default { … }`. — **`/build` 2026-04-05:** AppImageBackground, CarouselDots, ListingDetailsDescriptionSection, ChatSupportCard, FavoriteCard, SavedSearchCard, HowToOrderStepSection, NotificationFeedItemVisual, PaymentHistoryCard, ReviewsHubTabs.
+
+  - [x] **CC-W3.3** `tests` — `satib/cosmos/cc-w3-wave3.fixture.test.tsx`. **depends:** CC-W3.2 · **DoD:** green.
+
+  - [x] **CC-W3.4** `docs` + `tests` — `tsc` + полный `pnpm test`. **depends:** CC-W3.3 · **DoD:** exit 0.
 
   #### Phase Z — закрытие эпика (RFC Z.1–Z.2)
 
