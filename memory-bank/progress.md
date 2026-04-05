@@ -1,3 +1,9 @@
+## `/build` — **listing-wizard-2026-04-05** — `CreateListingView` + `clampStepIndex` tests (2026-04-06)
+
+- **`CreateListing.screen.test.tsx`:** RNTL через **`renderWithRestyle`** — заголовок, placeholder шага 0, secondary CTA по **`showSecondaryCta`**, **`listing-wizard-cta-next`** vs **`listing-wizard-cta-publish`**, вызовы **`onPressHeaderBack`** / footer handlers.
+- **`listingWizardState.test.ts`:** границы **`clampStepIndex`** (отрицательные, середина, выше max).
+- **Проверка:** `pnpm exec jest …/listingWizardState.test.ts …/CreateListing.screen.test.tsx` в `satib/` — **6** tests, exit **0**.
+
 ## `/build` — **listing-wizard-2026-04-05** — `ListingWizardContext` RNTL (2026-04-06)
 
 - **`ListingWizardContext.test.tsx`:** `useListingWizard` вне провайдера → throw; начальный **`stepIndex`**, **`WIZARD_NEXT`**, **`DRAFT_SET_TITLE`** через контекст.

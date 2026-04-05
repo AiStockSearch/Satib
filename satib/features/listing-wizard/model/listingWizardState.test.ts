@@ -1,0 +1,13 @@
+import { clampStepIndex, LISTING_WIZARD_STEP_COUNT } from './listingWizardState';
+
+describe('listingWizardState', () => {
+  it('clampStepIndex clamps below 0 to 0 and above max to last step', () => {
+    expect(clampStepIndex(-1)).toBe(0);
+    expect(clampStepIndex(-999)).toBe(0);
+    expect(clampStepIndex(0)).toBe(0);
+    expect(clampStepIndex(3)).toBe(3);
+    const last = (LISTING_WIZARD_STEP_COUNT - 1) as 6;
+    expect(clampStepIndex(6)).toBe(last);
+    expect(clampStepIndex(100)).toBe(last);
+  });
+});
