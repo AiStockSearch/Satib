@@ -16,5 +16,7 @@ export type SettingsActionRowProps = {
   separatorColor: string;
   showSeparator: boolean;
   iconColor: string;
+  /** Chevron tint; Cosmos / settings blocks may pass explicit hex. */
+  chevronColor?: string;
 };
 

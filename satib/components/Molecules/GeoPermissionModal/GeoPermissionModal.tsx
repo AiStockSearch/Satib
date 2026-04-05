@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
 import type { AppRestyleTheme } from '@/theme';
-import { ms, s, vs } from '@/utils/scale';
+import { ms, vs } from '@/utils/scale';
 import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
 import { Typography } from '@/components/Typography';
 import { ModalButtonRow } from '@/components/Molecules/Modal/ModalButtonRow';

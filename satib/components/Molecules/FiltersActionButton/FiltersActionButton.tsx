@@ -1,5 +1,5 @@
 import React, { memo } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { SymbolView } from 'expo-symbols';
 
 import { Typography } from '@/components/Typography';

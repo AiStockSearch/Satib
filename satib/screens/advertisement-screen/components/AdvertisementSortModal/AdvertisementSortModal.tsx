@@ -2,7 +2,7 @@ import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import { useTheme } from '@shopify/restyle';
 import React, { memo, useMemo } from 'react';
-import { Keyboard, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Keyboard, Pressable, StyleSheet } from 'react-native';
 
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';

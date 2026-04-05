@@ -14,6 +14,9 @@ export type ChatDialogComposerProps = {
   onChangeDraftMessage: (text: string) => void;
   onPressSend: () => void;
   onInputFocus: () => void;
+  attachmentActionsEnabled?: boolean;
+  onPressAttachImage?: () => void;
+  onPressAttachFile?: () => void;
 };
 
 export const ChatDialogComposer = memo(function ChatDialogComposer({
@@ -21,6 +24,9 @@ export const ChatDialogComposer = memo(function ChatDialogComposer({
   onChangeDraftMessage,
   onPressSend,
   onInputFocus,
+  attachmentActionsEnabled = false,
+  onPressAttachImage,
+  onPressAttachFile,
 }: ChatDialogComposerProps) {
   const theme = useTheme<AppRestyleTheme>();
   const insets = useSafeAreaInsets();
@@ -36,6 +42,30 @@ export const ChatDialogComposer = memo(function ChatDialogComposer({
     >
       <View style={[styles.inputBarWrap, { paddingBottom: composerBottomPad }]}>
         <View style={styles.inputBar}>
+          <Pressable
+            accessibilityRole='button'
+            accessibilityState={{ disabled: !attachmentActionsEnabled }}
+            disabled={!attachmentActionsEnabled}
+            style={styles.attachBtn}
+            testID='chat-attach-image'
+            onPress={() => {
+              if (attachmentActionsEnabled) onPressAttachImage?.();
+            }}
+          >
+            <SymbolView name='photo' size={18} tintColor={sendTint} />
+          </Pressable>
+          <Pressable
+            accessibilityRole='button'
+            accessibilityState={{ disabled: !attachmentActionsEnabled }}
+            disabled={!attachmentActionsEnabled}
+            style={styles.attachBtn}
+            testID='chat-attach-file'
+            onPress={() => {
+              if (attachmentActionsEnabled) onPressAttachFile?.();
+            }}
+          >
+            <SymbolView name='doc' size={18} tintColor={sendTint} />
+          </Pressable>
           <TextInput
             testID='chat-input'
             value={draftMessage}

@@ -1,3 +1,9 @@
+## /build — **`satib` TypeScript gate** (2026-04-06)
+
+- **Цель:** `pnpm exec tsc --noEmit` в `satib/` без ошибок (после предыдущей сессии были TS6133/TS2322 в несвязанных модулях).
+- **Правки:** неиспользуемые импорты (`AppBottomTabs.view`, `FiltersActionButton`, `GeoPermissionModal`, `MarketingDownloadBlock`, `AdvertisementSortModal`, `HowToOrderContent`); `SettingsFlatListScreen` — фон `screenBg` на корневом `View`; `SettingsActionRow` — опциональный `chevronColor` в типах + tint шеврона; `ChatDialogComposer` — восстановлены пропсы вложений и кнопки `chat-attach-image` / `chat-attach-file` (CH-M13, тесты `ChatDialog.screen.test.tsx`).
+- **Проверка:** `pnpm exec tsc --noEmit` — exit **0**; Jest `ChatDialog.screen.test.tsx`, `SettingsActionRow.test.tsx` — green.
+
 ## /build — **`my-ads-screen-followup-2026-04-05`** **MA-FU-M7.0** (2026-04-06)
 
 - **RFC:** `memory-bank/rfc/rfc-my-ads-screen-followup-2026-04-05.md` § **Test plan** — инвалидация списка после `my-ads:invalidate` (дополняет `PushRouter.test.ts`).

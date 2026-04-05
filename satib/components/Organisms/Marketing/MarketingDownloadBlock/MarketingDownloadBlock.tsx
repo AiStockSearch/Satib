@@ -1,5 +1,5 @@
 import React, { memo } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { AppImageBackground } from '@/components/Molecules/AppImage';
 

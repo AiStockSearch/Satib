@@ -7,9 +7,7 @@ import { LegalFooter } from '@/components/Organisms/LegalFooter/LegalFooter';
 import { vs } from '@/utils/scale';
 
 import { IMPORTANT_BULLETS, STEP_CARDS } from './HowToOrder.data';
-import { HowToOrderHeader } from '@/wrapper/AppHeader';
 import { HowToOrderStepSection } from './HowToOrderStepSection';
-import { HowToOrderSupportCard } from './HowToOrderSupportCard';
 import { InfoNote } from './InfoNote';
 import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
 import { AppHeader } from '@/wrapper/AppHeader/AppHeader';

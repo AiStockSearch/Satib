@@ -20,6 +20,7 @@ export const SettingsActionRow = memo(function SettingsActionRow({
   separatorColor,
   showSeparator,
   iconColor,
+  chevronColor,
 }: SettingsActionRowProps) {
   const { colors } = useTheme<AppRestyleTheme>();
   return (
@@ -67,7 +68,11 @@ export const SettingsActionRow = memo(function SettingsActionRow({
             </View>
           ) : null}
 
-          <SymbolView name={CHEVRON_RIGHT} size={s(16)} tintColor={colors.advertisementHeaderTitle} />
+          <SymbolView
+            name={CHEVRON_RIGHT}
+            size={s(16)}
+            tintColor={chevronColor ?? colors.advertisementHeaderTitle}
+          />
         </View>
       </Pressable>
 
