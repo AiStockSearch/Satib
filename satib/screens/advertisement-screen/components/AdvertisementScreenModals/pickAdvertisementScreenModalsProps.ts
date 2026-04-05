@@ -1,0 +1,38 @@
+import type { AdvertisementScreenModalsProps, AdvertisementViewProps } from '@/types/advertisementScreen.types';
+
+export function pickAdvertisementScreenModalsProps(p: AdvertisementViewProps): AdvertisementScreenModalsProps {
+  return {
+    activePromotionsModalVisible: p.activePromotionsModalVisible,
+    onCloseActivePromotionsModal: p.onCloseActivePromotionsModal,
+    activePromotionsItems: p.activePromotionsItems,
+    onSelectActivePromotion: p.onSelectActivePromotion,
+    listingActionsModalVisible: p.listingActionsModalVisible,
+    onCloseListingActionsModal: p.onCloseListingActionsModal,
+    onSelectListingAction: p.onSelectListingAction,
+    listingActionItems: p.listingActionItems,
+    listingActionsModalLoading: p.listingActionsModalLoading,
+    deactivateModalVisible: p.deactivateModalVisible,
+    onConfirmDeactivate: p.onConfirmDeactivate,
+    onCloseDeactivateModal: p.onCloseDeactivateModal,
+    statusListModalVisible: p.statusListModalVisible,
+    onCloseStatusListModal: p.onCloseStatusListModal,
+    onSelectStatusListItem: p.onSelectStatusListItem,
+    statusListItems: p.statusListItems,
+    paymentMethodModalVisible: p.paymentMethodModalVisible,
+    onClosePaymentMethodModal: p.onClosePaymentMethodModal,
+    advertisePayAmount: p.advertisePayAmount,
+    onPayAdvertise: p.onPayAdvertise,
+    paymentMethodModalGuard: p.paymentMethodModalGuard,
+    autoRenewSuccessModalVisible: p.autoRenewSuccessModalVisible,
+    onCloseAutoRenewSuccessModal: p.onCloseAutoRenewSuccessModal,
+    autoRenewSuccessTitle: p.autoRenewSuccessTitle,
+    autoRenewSuccessDescription: p.autoRenewSuccessDescription,
+    autoRenewFailModalVisible: p.autoRenewFailModalVisible,
+    onCloseAutoRenewFailModal: p.onCloseAutoRenewFailModal,
+    onRetryAutoRenew: p.onRetryAutoRenew,
+    inDevelopmentModalVisible: p.inDevelopmentModalVisible,
+    inDevelopmentTitle: p.inDevelopmentTitle,
+    inDevelopmentDescription: p.inDevelopmentDescription,
+    onCloseInDevelopmentModal: p.onCloseInDevelopmentModal,
+  };
+}

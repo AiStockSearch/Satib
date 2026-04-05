@@ -5,7 +5,6 @@ import React, { memo, useEffect, useMemo, useState } from 'react';
 import { Keyboard, StyleSheet, View } from 'react-native';
 
 import { CtaButton } from '@/components/Molecules/CtaButton';
-import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';

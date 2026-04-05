@@ -49,7 +49,11 @@ describe('useAdvertisementListPagination', () => {
         selectedSortKey: 'new',
       })
     );
-    result.current.listRef.current = { appendItems, cancelLoadMore: jest.fn() };
+    result.current.listRef.current = {
+      appendItems,
+      cancelLoadMore: jest.fn(),
+      getFlatList: jest.fn(() => null),
+    };
 
     act(() => {
       result.current.onListLoadMore();
@@ -68,7 +72,11 @@ describe('useAdvertisementListPagination', () => {
         selectedSortKey: 'new',
       })
     );
-    result.current.listRef.current = { appendItems: jest.fn(), cancelLoadMore };
+    result.current.listRef.current = {
+      appendItems: jest.fn(),
+      cancelLoadMore,
+      getFlatList: jest.fn(() => null),
+    };
 
     act(() => {
       result.current.onListLoadMore();
@@ -79,7 +87,7 @@ describe('useAdvertisementListPagination', () => {
   });
 
   it('cleans up pending load-more timer on unmount', () => {
-    const clearTimeoutSpy = jest.spyOn(global, 'clearTimeout');
+    const clearTimeoutSpy = jest.spyOn(globalThis, 'clearTimeout');
     const { result, unmount } = renderHook(() =>
       useAdvertisementListPagination({
         fullCatalog: buildCatalog(25),

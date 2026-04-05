@@ -3,6 +3,7 @@ import React, { useCallback, useEffect, useMemo, useReducer, useRef, useState } 
 import type { ScrollPaginatedFlatListHandle } from '@/wrapper/ScrollPaginatedFlatList';
 
 import { adsApi } from '@/api/ads';
+import type { GetMyAdsParams } from '@/api/ads/adsApi';
 import type { AdListItemDto } from '@/api/ads/ads.types';
 import { parseApiError } from '@/api/http/httpError';
 
@@ -50,7 +51,7 @@ export type UseAdvertisementMyAdsPaginationResult = {
   onRetryOverlay: () => void;
 };
 
-function mapSortToBackend(sortKey: AdvertisementSortKey): Parameters<typeof adsApi.getMyAds>[0]['sort'] {
+function mapSortToBackend(sortKey: AdvertisementSortKey): NonNullable<GetMyAdsParams['sort']> {
   switch (sortKey) {
     case 'new':
       return 'date_desc';
@@ -69,10 +70,9 @@ function mapSortToBackend(sortKey: AdvertisementSortKey): Parameters<typeof adsA
   }
 }
 
-function formatPriceText(price: number, currency?: string): string {
+function formatPriceText(price: number, _currency?: string): string {
   // UI сейчас фиксированно показывает "сум" — поэтому currency пока игнорируем.
   // Если backend начнёт отдавать другую валюту — поправим единым маппингом.
-  const _ = currency;
   return `${new Intl.NumberFormat('ru-RU').format(price)} сум`;
 }
 
@@ -108,9 +108,7 @@ function resolveActiveStatusText(dto: AdListItemDto): string {
   return `Активно еще ${daysLeft} ${formatDayWord(daysLeft)}`;
 }
 
-function mapBackendToUiItem(dto: AdListItemDto, sortKey: AdvertisementSortKey): AdvertisementItemModel {
-  const _ = sortKey;
-
+function mapBackendToUiItem(dto: AdListItemDto, _sortKey: AdvertisementSortKey): AdvertisementItemModel {
   const backendStatus = String(dto.status ?? '');
   const uiStatus =
     backendStatus === 'PENDING_MODERATION'

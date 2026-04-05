@@ -61,13 +61,18 @@ describe('useAdvertisementMyAdsPagination (remote)', () => {
     });
 
     const { rerender } = renderHook(
-      ({ statusId, q }) =>
-        useAdvertisementMyAdsPagination({
+      (props: unknown) => {
+        const { statusId, q } = props as {
+          statusId: 'all' | 'active' | 'unpublished' | 'moderation' | 'archive';
+          q: string;
+        };
+        return useAdvertisementMyAdsPagination({
           fullCatalogFallback: [],
           selectedSortKey: 'new',
           selectedStatusId: statusId,
           searchQuery: q,
-        }),
+        });
+      },
       { initialProps: { statusId: 'moderation' as const, q: 'iphone' } }
     );
 

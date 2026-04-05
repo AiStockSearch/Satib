@@ -116,3 +116,40 @@ export type AdvertisementViewProps = {
   listHasMore?: boolean;
   onListLoadMore?: () => void;
 };
+
+/** Срез пропсов для колокированного блока модалок «Мои объявления». */
+export type AdvertisementScreenModalsProps = Pick<
+  AdvertisementViewProps,
+  | 'activePromotionsModalVisible'
+  | 'onCloseActivePromotionsModal'
+  | 'activePromotionsItems'
+  | 'onSelectActivePromotion'
+  | 'listingActionsModalVisible'
+  | 'onCloseListingActionsModal'
+  | 'onSelectListingAction'
+  | 'listingActionItems'
+  | 'listingActionsModalLoading'
+  | 'deactivateModalVisible'
+  | 'onConfirmDeactivate'
+  | 'onCloseDeactivateModal'
+  | 'statusListModalVisible'
+  | 'onCloseStatusListModal'
+  | 'onSelectStatusListItem'
+  | 'statusListItems'
+  | 'paymentMethodModalVisible'
+  | 'onClosePaymentMethodModal'
+  | 'advertisePayAmount'
+  | 'onPayAdvertise'
+  | 'paymentMethodModalGuard'
+  | 'autoRenewSuccessModalVisible'
+  | 'onCloseAutoRenewSuccessModal'
+  | 'autoRenewSuccessTitle'
+  | 'autoRenewSuccessDescription'
+  | 'autoRenewFailModalVisible'
+  | 'onCloseAutoRenewFailModal'
+  | 'onRetryAutoRenew'
+  | 'inDevelopmentModalVisible'
+  | 'inDevelopmentTitle'
+  | 'inDevelopmentDescription'
+  | 'onCloseInDevelopmentModal'
+>;

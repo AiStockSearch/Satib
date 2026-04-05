@@ -1,0 +1,76 @@
+import React, { memo, useCallback, useMemo } from 'react';
+import { StyleSheet } from 'react-native';
+
+import { Typography } from '@/components/Typography';
+import { ScrollPaginatedFlatList } from '@/wrapper/ScrollPaginatedFlatList';
+
+import type { AdvertisementItemModel } from '@/types/advertisementScreen.types';
+
+import { AdvertisementScreenListItem } from '../AdvertisementScreenListItem';
+import { AdvertisementScreenListSeparator } from '../AdvertisementScreenListSeparator';
+import { AdvertisementMyAdsListEmptyState } from '../AdvertisementMyAdsListEmptyState';
+import type { AdvertisementMyAdsPaginatedListProps } from './AdvertisementMyAdsPaginatedList.types';
+
+const noop = () => undefined;
+
+export const AdvertisementMyAdsPaginatedList = memo(function AdvertisementMyAdsPaginatedList({
+  styles,
+  footerCaptionColor,
+  listRef,
+  items,
+  listHasMore,
+  onListLoadMore,
+  isListLoading,
+  listErrorText,
+  onRetryList,
+  onPressAdvertise,
+  onPressEdit,
+  onPressDelete,
+  onPressMore,
+}: AdvertisementMyAdsPaginatedListProps) {
+  const footerThemed = useMemo(
+    () => StyleSheet.create({ text: { color: footerCaptionColor } }),
+    [footerCaptionColor]
+  );
+
+  const renderItem = useCallback(
+    ({ item }: { item: AdvertisementItemModel }) => (
+      <AdvertisementScreenListItem
+        item={item}
+        onPressAdvertise={onPressAdvertise}
+        onPressEdit={onPressEdit}
+        onPressDelete={onPressDelete}
+        onPressMore={onPressMore}
+      />
+    ),
+    [onPressAdvertise, onPressDelete, onPressEdit, onPressMore]
+  );
+
+  return (
+    <ScrollPaginatedFlatList<AdvertisementItemModel>
+      ref={listRef}
+      data={items}
+      keyExtractor={(x) => x.id}
+      renderItem={renderItem}
+      contentContainerStyle={styles.listContent}
+      ItemSeparatorComponent={AdvertisementScreenListSeparator}
+      ListEmptyComponent={
+        <AdvertisementMyAdsListEmptyState
+          isLoading={isListLoading ?? false}
+          errorText={listErrorText ?? null}
+          onRetry={onRetryList ?? noop}
+        />
+      }
+      onLoadMore={onListLoadMore}
+      hasMore={listHasMore}
+      keyboardDismissMode='on-drag'
+      keyboardShouldPersistTaps='handled'
+      loadMoreDistanceFromBottomPx={200}
+      renderListFooter={({ itemCount }) => (
+        <Typography variant='caption' weight='regular' style={[styles.footerText, footerThemed.text]}>
+          Всего объявлений: {itemCount}
+        </Typography>
+      )}
+    />
+  );
+});

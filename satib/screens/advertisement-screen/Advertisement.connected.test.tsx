@@ -7,13 +7,6 @@ import { AppRestyleProvider } from '@/theme';
 import { appRestyleThemeLight } from '@/theme/restyleTheme';
 
 import AdvertisementScreen from './Advertisement.connected';
-import {
-  trackSearchModalClose,
-  trackSearchModalLoadMore,
-  trackSearchModalOpen,
-  trackSearchModalQueryChange,
-  trackSearchModalSelect,
-} from '@/utils/searchModalAnalytics';
 
 let capturedProps: any;
 

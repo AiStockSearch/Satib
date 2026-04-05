@@ -48,7 +48,7 @@ function buildProps(overrides: Partial<AdvertisementViewProps> = {}): Advertisem
     items: sampleItems,
     onPressBack: noop,
     onSelectSorting: noopId,
-    onPressSearch: noop,
+    onOpenTitleSearchModal: noop,
     onPressAdvertise: noopId,
     onPressEdit: noopId,
     onPressDelete: noopId,
