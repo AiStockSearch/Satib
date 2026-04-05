@@ -1,6 +1,6 @@
 # Active Context
 
-**Updated:** 2026-04-06 (`/build` **listing-wizard** `CreateListingView` RNTL + `clampStepIndex`; ранее `ListingWizardContext` / rAF / BackHandler / **my-ads** contracts)
+**Updated:** 2026-04-06 (`/build` **listing-wizard** `ListingWizardStepPlaceholder` RNTL; ранее `CreateListingView` / `clampStepIndex` / `ListingWizardContext` / **my-ads** contracts)
 
 ## Current Focus
 

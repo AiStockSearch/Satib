@@ -1,3 +1,8 @@
+## `/build` — **listing-wizard-2026-04-05** — `ListingWizardStepPlaceholder` RNTL (2026-04-06)
+
+- **`ListingWizardStepPlaceholder.test.tsx`:** колокация с компонентом; **`renderWithRestyle`** — **`testID`**, **`accessibilityLabel`**, текст заголовка и **`…`**.
+- **Проверка:** `pnpm exec jest --testPathPattern='listing-wizard|CreateListing'` в `satib/` — все suite зелёные.
+
 ## `/build` — **listing-wizard-2026-04-05** — `CreateListingView` + `clampStepIndex` tests (2026-04-06)
 
 - **`CreateListing.screen.test.tsx`:** RNTL через **`renderWithRestyle`** — заголовок, placeholder шага 0, secondary CTA по **`showSecondaryCta`**, **`listing-wizard-cta-next`** vs **`listing-wizard-cta-publish`**, вызовы **`onPressHeaderBack`** / footer handlers.
