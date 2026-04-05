@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
-**Status**: ▶ **`react-cosmos-coverage-max-2026-04-06`** (**CC-W1–W3** ✅ → **CC-W4.x** / **CC-Z**) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8  
-**Updated**: 2026-04-05 (`/build` → **CC-W3** ✅: +10 фикстур + `cc-w3-wave3.fixture.test.tsx`; hub **122** / **50**; `pnpm test` — **244** suite / **965** test)
+**Status**: ▶ **`react-cosmos-coverage-max-2026-04-06`** (**CC-W1–W4** ✅ → **CC-Z**) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8  
+**Updated**: 2026-04-05 (`/build` → **CC-W4** ✅: +10 фикстур + `cc-w4-wave4.fixture.test.tsx`; hub **132** / **40**; `pnpm test` — **245** suite / **976** test)
 
 ## Reflect complete (2026-04-05)
 
@@ -195,6 +195,16 @@
   - [x] **CC-W3.3** `tests` — `satib/cosmos/cc-w3-wave3.fixture.test.tsx`. **depends:** CC-W3.2 · **DoD:** green.
 
   - [x] **CC-W3.4** `docs` + `tests` — `tsc` + полный `pnpm test`. **depends:** CC-W3.3 · **DoD:** exit 0.
+
+  #### Phase 1..N — волна 4 (CC-W4.1–W4.4)
+
+  - [x] **CC-W4.1** `docs` + `mobile` — **Волна 4:** **10** путей, `wave=4`, **CC-W4**. **depends:** CC-W3.4 · **DoD:** hub. — **`/build` 2026-04-05.**
+
+  - [x] **CC-W4.2** `mobile` — колокированные `*.fixture.tsx`. **depends:** CC-W4.1 · **DoD:** `export default { … }`. — **`/build` 2026-04-05:** MapPickerPickPointMarker, HowToOrderSupportCard, ChatListItem, ListingDetailsCharacteristics/Location/MainSection, CategoryFiltersMapPickerTopBar, AdvertisementScreenFilterBar, ChatDialogMessagesList, PushNotificationPromptModal.
+
+  - [x] **CC-W4.3** `tests` — `satib/cosmos/cc-w4-wave4.fixture.test.tsx` (мок `ModalWrapper` для обхода StatusBar/`clearImmediate` в Jest). **depends:** CC-W4.2 · **DoD:** green.
+
+  - [x] **CC-W4.4** `docs` + `tests` — `tsc` + полный `pnpm test`. **depends:** CC-W4.3 · **DoD:** exit 0.
 
   #### Phase Z — закрытие эпика (RFC Z.1–Z.2)
 

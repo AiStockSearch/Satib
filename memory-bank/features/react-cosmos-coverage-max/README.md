@@ -7,7 +7,7 @@
 ## Ссылки
 
 - Политика новых UI-фикстур: `memory-bank/progress.md` § SC-M7  
-- Образец Jest-smoke: `satib/cosmos/sc-m6-screen-decomposition.fixture.test.tsx`; волны эпика: `cc-w1-wave1`, `cc-w2-wave2`, `cc-w3-wave3` в `satib/cosmos/`  
+- Образец Jest-smoke: `satib/cosmos/sc-m6-screen-decomposition.fixture.test.tsx`; волны эпика: `cc-w1-wave1`, `cc-w2-wave2`, `cc-w3-wave3`, `cc-w4-wave4` в `satib/cosmos/`  
 - Restyle в тестах: `satib/test-utils/renderWithRestyle.tsx`  
 - Cosmos: `satib/App.cosmos.tsx`, `memory-bank/systemPatterns.md` (React Cosmos)
 
@@ -20,8 +20,8 @@
 | Метрика | Значение |
 |---------|----------|
 | Кандидатов (строк в таблице) | **172** |
-| Уже с колокированной `*.fixture.tsx` | **122** |
-| Без фикстуры (очередь на Cosmos + Jest) | **50** |
+| Уже с колокированной `*.fixture.tsx` | **132** |
+| Без фикстуры (очередь на Cosmos + Jest) | **40** |
 
 Колонки **priority** / **wave** заполняются при планировании волн (**CC-W1.1** и далее). **jestMount:** по умолчанию `all` (RFC § Edge Cases); для будущих тяжёлых фикстур — `subset` + причина в **notes**.
 
@@ -133,11 +133,11 @@
 | `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsAskSection/ListingDetailsAskSection.tsx` | yes | — | — | all | |
 | `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsAskSection/ListingDetailsAskSectionFooter.tsx` | yes | — | — | all | |
 | `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsAskSection/listingDetailsAskFixtureShell.tsx` | no | — | — | — | |
-| `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsCharacteristicsSection.tsx` | no | — | — | — | |
+| `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsCharacteristicsSection.tsx` | yes | P1 | 4 | all | CC-W4 |
 | `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsDescriptionSection.tsx` | yes | P1 | 3 | all | CC-W3 |
 | `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsHeroSection.tsx` | no | — | — | — | |
-| `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsLocationSection.tsx` | no | — | — | — | |
-| `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsMainSection.tsx` | no | — | — | — | |
+| `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsLocationSection.tsx` | yes | P1 | 4 | all | CC-W4 |
+| `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsMainSection.tsx` | yes | P1 | 4 | all | CC-W4 |
 | `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsSellerSection.tsx` | no | — | — | — | |
 | `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsSimilarSection.tsx` | no | — | — | — | |
 | `satib/components/Organisms/ListingImagePreviewModal/ListingImagePreviewModal.tsx` | no | — | — | — | |
@@ -168,12 +168,12 @@
 | `satib/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerMapCanvas/CategoryFiltersMapPickerMapCanvas.tsx` | no | — | — | — | |
 | `satib/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerMapCanvas/CategoryFiltersMapPickerMapEngine.tsx` | no | — | — | — | |
 | `satib/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerScreenFooter/CategoryFiltersMapPickerScreenFooter.tsx` | yes | — | — | all | |
-| `satib/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerTopBar/CategoryFiltersMapPickerTopBar.tsx` | no | — | — | — | |
-| `satib/screens/CategoryFiltersMapPicker/components/MapPickerPickPointMarker/MapPickerPickPointMarker.tsx` | no | — | — | — | |
+| `satib/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerTopBar/CategoryFiltersMapPickerTopBar.tsx` | yes | P1 | 4 | all | CC-W4 |
+| `satib/screens/CategoryFiltersMapPicker/components/MapPickerPickPointMarker/MapPickerPickPointMarker.tsx` | yes | P1 | 4 | all | CC-W4 |
 | `satib/screens/ChatDialog/components/ChatDialogComposer/ChatDialogComposer.tsx` | yes | — | — | all | |
 | `satib/screens/ChatDialog/components/ChatDialogMessageRow/ChatDialogMessageRow.tsx` | yes | — | — | all | |
-| `satib/screens/ChatDialog/components/ChatDialogMessagesList/ChatDialogMessagesList.tsx` | no | — | — | — | |
-| `satib/screens/Chats/components/ChatListItem.tsx` | no | — | — | — | |
+| `satib/screens/ChatDialog/components/ChatDialogMessagesList/ChatDialogMessagesList.tsx` | yes | P1 | 4 | all | CC-W4 |
+| `satib/screens/Chats/components/ChatListItem.tsx` | yes | P1 | 4 | all | CC-W4 |
 | `satib/screens/Chats/components/ChatSupportCard.tsx` | yes | P1 | 3 | all | CC-W3 |
 | `satib/screens/Contacts/components/ContactsContent.tsx` | no | — | — | — | |
 | `satib/screens/Favorites/components/FavoriteCard.tsx` | yes | P1 | 3 | all | CC-W3 |
@@ -185,10 +185,10 @@
 | `satib/screens/Favorites/components/SavedSearchCard.tsx` | yes | P1 | 3 | all | CC-W3 |
 | `satib/screens/Favorites/components/WrapperFlatList.tsx` | no | — | — | — | |
 | `satib/screens/Home/components/HomeBlocksRenderers/HomeBlocksRenderers.tsx` | no | — | — | — | |
-| `satib/screens/Home/components/PushNotificationPromptModal/PushNotificationPromptModal.tsx` | no | — | — | — | |
+| `satib/screens/Home/components/PushNotificationPromptModal/PushNotificationPromptModal.tsx` | yes | P1 | 4 | all | CC-W4 |
 | `satib/screens/HowToOrder/components/HowToOrderContent.tsx` | no | — | — | — | |
 | `satib/screens/HowToOrder/components/HowToOrderStepSection.tsx` | yes | P1 | 3 | all | CC-W3 |
-| `satib/screens/HowToOrder/components/HowToOrderSupportCard.tsx` | no | — | — | — | |
+| `satib/screens/HowToOrder/components/HowToOrderSupportCard.tsx` | yes | P1 | 4 | all | CC-W4 |
 | `satib/screens/HowToOrder/components/InfoNote.tsx` | yes | P1 | 1 | all | CC-W1 |
 | `satib/screens/NotFound/components/NotFoundContent.tsx` | no | — | — | — | |
 | `satib/screens/NotFound/components/NotFoundIllustration.tsx` | yes | — | — | all | |
@@ -209,7 +209,7 @@
 | `satib/screens/Reviews/components/ReviewsSummaryCard.tsx` | yes | P1 | 2 | all | CC-W2 |
 | `satib/screens/advertisement-screen/components/AdvertisementMyAdsListEmptyState/AdvertisementMyAdsListEmptyState.tsx` | yes | P1 | 2 | all | CC-W2 |
 | `satib/screens/advertisement-screen/components/AdvertisementMyAdsPaginatedList/AdvertisementMyAdsPaginatedList.tsx` | yes | — | — | all | |
-| `satib/screens/advertisement-screen/components/AdvertisementScreenFilterBar/AdvertisementScreenFilterBar.tsx` | no | — | — | — | |
+| `satib/screens/advertisement-screen/components/AdvertisementScreenFilterBar/AdvertisementScreenFilterBar.tsx` | yes | P1 | 4 | all | CC-W4 |
 | `satib/screens/advertisement-screen/components/AdvertisementScreenListItem/AdvertisementScreenListItem.tsx` | no | — | — | — | |
 | `satib/screens/advertisement-screen/components/AdvertisementScreenListSeparator/AdvertisementScreenListSeparator.tsx` | yes | P1 | 2 | all | CC-W2 |
 | `satib/screens/advertisement-screen/components/AdvertisementScreenModals/AdvertisementScreenModals.tsx` | no | — | — | — | |

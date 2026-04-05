@@ -1,10 +1,10 @@
 # Active Context
 
-**Updated:** 2026-04-05 (`/build` **`react-cosmos-coverage-max-2026-04-06`** — **CC-W1–W3** ✅)
+**Updated:** 2026-04-05 (`/build` **`react-cosmos-coverage-max-2026-04-06`** — **CC-W1–W4** ✅)
 
 ## Current Focus
 
-- **Активная задача:** **`react-cosmos-coverage-max-2026-04-06`** — **волны 1–3 закрыты** (**CC-W1–W3** ✅): **30** колокированных фикстур + `cc-w1` / `cc-w2` / `cc-w3` Jest-smoke; hub **122** / **50**; далее **CC-W4.x** или **CC-Z**.
+- **Активная задача:** **`react-cosmos-coverage-max-2026-04-06`** — **волны 1–4 закрыты** (**CC-W1–W4** ✅): по **10** компонентов/волна с колокированными `*.fixture.tsx` + Jest-smoke `cc-w1` … `cc-w4`; hub **132** с фикстурой / **40** без; далее **CC-Z** (закрытие эпика) или следующие волны по таблице очереди.
 - **Закрыто ранее (`/microtasks` 2026-04-06):** (1) ✅ **`satib-quality-gates-2026-04-06`** — **QG-M1–M8**. (2) ✅ **`satib-screens-cosmos-crystal-followup-2026-04-06`** — **SC-M1–M10**.
 - **Follow-up чатов (2026-04-05 reflect):** ADR `adr-20260405-chat-dialog-keyboard-read-receipts.md` — композер/KAV + read-all входящих; Backlog: bulk read на бэкенде, **403 на `GET /users/:id`** для CH-M8.
 - **Задача `details-existing-chat-preview-2026-04-06`:** ✅ **ARCHIVED** — `memory-bank/archive/2026-04-06T1730-details-existing-chat-preview-2026-04-06/README.md` (reflection / ADR / R&D / cursor proposal остаются в канонических путях `memory-bank/`).
@@ -16,7 +16,7 @@
 
 ## Next Steps
 
-1. **`/build`** — **CC-W4.x** эпика **`react-cosmos-coverage-max-2026-04-06`** **или** ручной **`pnpm cosmos`** на фикстурах W1–W3.
+1. **`/build`** — **CC-Z** эпика **`react-cosmos-coverage-max-2026-04-06`** **или** ручной **`pnpm cosmos`** на новых фикстурах W4.
 2. Опционально: **`/change-cursor`** по `cursor-update-proposal-details-existing-chat-preview-2026-04-06.md`, `cursor-update-proposal-reviews-hub-2026-04-05.md`, или profile bundle proposal.
 3. Backlog по чат-превью: см. `tasks.md` § Backlog (`[discovered-by: reflect|archive]`).
 
