@@ -1,3 +1,8 @@
+## `/build` — **listing-wizard-2026-04-05** — `ListingWizardContext` RNTL (2026-04-06)
+
+- **`ListingWizardContext.test.tsx`:** `useListingWizard` вне провайдера → throw; начальный **`stepIndex`**, **`WIZARD_NEXT`**, **`DRAFT_SET_TITLE`** через контекст.
+- **Проверка:** `pnpm exec jest features/listing-wizard/model/ListingWizardContext.test.tsx` в `satib/` — **4** tests, exit **0**.
+
 ## `/build` — **listing-wizard-2026-04-05** — scroll rAF cleanup on unmount (2026-04-06)
 
 - **`CreateListing.connected.test.tsx`:** **`cancels scroll requestAnimationFrame on unmount`** — мок **`requestAnimationFrame` → 42**, после **`unmount`** ожидается **`cancelAnimationFrame(42)`** (очистка эффекта синхронизации шага). Попытка кейса **`pageWidth === 0`** откатана: **`jest.spyOn(useWindowDimensions)`** не переопределяет хук в уже загруженном модуле connected (фиксированный импорт / 750 из пресета).

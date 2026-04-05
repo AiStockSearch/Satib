@@ -1,6 +1,6 @@
 # Active Context
 
-**Updated:** 2026-04-06 (`/build` **listing-wizard** rAF cleanup on unmount RNTL; ранее `onScrollToIndexFailed` / BackHandler / Lingui / **my-ads** contracts)
+**Updated:** 2026-04-06 (`/build` **listing-wizard** `ListingWizardContext` RNTL; ранее rAF cleanup / `onScrollToIndexFailed` / BackHandler / **my-ads** contracts)
 
 ## Current Focus
 
