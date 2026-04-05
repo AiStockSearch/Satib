@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-06 (`/build` **satib** `tsc --noEmit` green + CH-M13 composer props; ранее MA-FU-M7.0 / `/microtasks` / `/sync_rfc`; `/archive` → **satib-integrated-ship** — см. `memory-bank/archive/2026-04-06T1830-satib-integrated-ship-2026-04-06/README.md`)
+**Updated**: 2026-04-06 (`/build` **my-ads** MA-FU-M7.1 mapping tests; ранее `tsc` gate / MA-FU-M7.0 / `/microtasks` / `/sync_rfc`; `/archive` → **satib-integrated-ship** — см. `memory-bank/archive/2026-04-06T1830-satib-integrated-ship-2026-04-06/README.md`)
 
 ## Archived (2026-04-06)
 
@@ -206,7 +206,8 @@
   #### Phase D — Регрессия (MA-FU-M7)
 
   - [x] **MA-FU-M7.0** `tests` — Jest: `useMyAdsRemoteInvalidateSubscription` — `eventBus.emit('my-ads:invalidate')` вызывает `reload`; смена `reload` через ref без лишней переподписки. **Файл:** `satib/screens/advertisement-screen/hooks/useMyAdsRemoteInvalidateSubscription.test.tsx`. **`/build` 2026-04-06.**
-  - [ ] **MA-FU-M7** `tests` — Остаток матрицы: тесты маппинга query при обновлении Swagger после M2–M5; Maestro/handoff по RFC § Test plan — по готовности. **depends:** MA-FU-M2–M5 · **DoD:** целевые Jest suite green.
+  - [x] **MA-FU-M7.1** `tests` — Jest: `mapSortToBackend` / `mapMyAdsStatusFilterToBackend` / `MY_ADS_PAGE_SIZE` (фиксация текущего клиента до ответов M1). **Файл:** `satib/screens/advertisement-screen/hooks/myAds/advertisementMyAdsMapping.test.ts`. **`/build` 2026-04-06.**
+  - [ ] **MA-FU-M7** `tests` — Остаток матрицы: сверка с OpenAPI после M1/M2–M5; Maestro/handoff по RFC § Test plan — по готовности. **depends:** MA-FU-M2–M5 (и при необходимости M1) · **DoD:** целевые Jest suite green.
 
 - [x] **Satib: React Cosmos — максимальное покрытие (волны + Jest) — v1** [task_id: `react-cosmos-coverage-max-2026-04-06`; **`/sync_rfc` 2026-04-06**; **`/microtasks` 2026-04-06**; Level 2]
   - **RFC:** `memory-bank/rfc/rfc-react-cosmos-coverage-max-2026-04-06.md` § **Execution Plan** (**Status:** **done (v1)**; follow-up: волны **W5+** по defer в hub)

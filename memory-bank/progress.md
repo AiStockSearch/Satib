@@ -1,3 +1,10 @@
+## /build — **`my-ads-screen-followup-2026-04-05`** **MA-FU-M7.1** (2026-04-06)
+
+- **Цель:** зафиксировать текущий клиентский маппинг `sort` / `status` / `limit` для `GET /ads/my` тестами до ответов **M1** (регресс при смене Swagger).
+- **Код:** `satib/screens/advertisement-screen/hooks/myAds/advertisementMyAdsMapping.test.ts` — **12** кейсов (`mapSortToBackend`, `mapMyAdsStatusFilterToBackend`, `MY_ADS_PAGE_SIZE`).
+- **Проверка:** целевой Jest файл + `pnpm exec tsc --noEmit` — exit **0**.
+- **Memory Bank:** `tasks.md` (**MA-FU-M7.1** ✅), RFC § Execution plan + Changelog **(6)**.
+
 ## /build — **`satib` TypeScript gate** (2026-04-06)
 
 - **Цель:** `pnpm exec tsc --noEmit` в `satib/` без ошибок (после предыдущей сессии были TS6133/TS2322 в несвязанных модулях).
