@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-06 (`/build` **my-ads** MA-FU-M7.2 `buildMyAdsQueryKey` tests; ранее M7.1 / `tsc` gate / M7.0 / `/microtasks` / `/sync_rfc`; `/archive` → **satib-integrated-ship** — см. `memory-bank/archive/2026-04-06T1830-satib-integrated-ship-2026-04-06/README.md`)
+**Updated**: 2026-04-06 (`/build` **my-ads** MA-FU-M7.3 `myAdsCacheReducer` tests; ранее M7.2 / M7.1 / `tsc` gate / M7.0 / `/microtasks` / `/sync_rfc`; `/archive` → **satib-integrated-ship** — см. `memory-bank/archive/2026-04-06T1830-satib-integrated-ship-2026-04-06/README.md`)
 
 ## Archived (2026-04-06)
 
@@ -208,6 +208,7 @@
   - [x] **MA-FU-M7.0** `tests` — Jest: `useMyAdsRemoteInvalidateSubscription` — `eventBus.emit('my-ads:invalidate')` вызывает `reload`; смена `reload` через ref без лишней переподписки. **Файл:** `satib/screens/advertisement-screen/hooks/useMyAdsRemoteInvalidateSubscription.test.tsx`. **`/build` 2026-04-06.**
   - [x] **MA-FU-M7.1** `tests` — Jest: `mapSortToBackend` / `mapMyAdsStatusFilterToBackend` / `MY_ADS_PAGE_SIZE` (фиксация текущего клиента до ответов M1). **Файл:** `satib/screens/advertisement-screen/hooks/myAds/advertisementMyAdsMapping.test.ts`. **`/build` 2026-04-06.**
   - [x] **MA-FU-M7.2** `tests` — Jest: `buildMyAdsQueryKey` (нормализация `search`, сегменты `st`/`so`/`p`, различимость комбинаций). **Файл:** `satib/screens/advertisement-screen/hooks/myAdsPaginationReducer.queryKey.test.ts`. **`/build` 2026-04-06.**
+  - [x] **MA-FU-M7.3** `tests` — Jest: `myAdsCacheReducer` — `resetPages`, слияние страниц / `replaceAllPages`, игнор устаревшего `requestId`, `fetchError`/`clearError`, LRU eviction при `maxEntries`. **Файл:** `satib/screens/advertisement-screen/hooks/myAdsPaginationReducer.cache.test.ts`. **`/build` 2026-04-06.**
   - [ ] **MA-FU-M7** `tests` — Остаток матрицы: сверка с OpenAPI после M1/M2–M5; Maestro/handoff по RFC § Test plan — по готовности. **depends:** MA-FU-M2–M5 (и при необходимости M1) · **DoD:** целевые Jest suite green.
 
 - [x] **Satib: React Cosmos — максимальное покрытие (волны + Jest) — v1** [task_id: `react-cosmos-coverage-max-2026-04-06`; **`/sync_rfc` 2026-04-06**; **`/microtasks` 2026-04-06**; Level 2]

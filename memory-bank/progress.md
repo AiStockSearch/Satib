@@ -1,3 +1,10 @@
+## /build — **`my-ads-screen-followup-2026-04-05`** **MA-FU-M7.3** (2026-04-06)
+
+- **Цель:** регрессия in-memory кэша пагинации (`myAdsCacheReducer`): страницы, `requestId`, LRU.
+- **Код:** `satib/screens/advertisement-screen/hooks/myAdsPaginationReducer.cache.test.ts` — **6** кейсов.
+- **Проверка:** целевой Jest + `pnpm exec tsc --noEmit` в `satib/` — exit **0**.
+- **Memory Bank:** `tasks.md` (**MA-FU-M7.3** ✅), RFC Changelog **(8)**, § Test plan.
+
 ## /build — **`my-ads-screen-followup-2026-04-05`** **MA-FU-M7.2** (2026-04-06)
 
 - **Цель:** регрессия ключа кэша пагинации «Мои объявления» (`search`/`status`/`sort`/`with-photo`).

@@ -2,7 +2,7 @@
 
 **Task ID:** `my-ads-screen-followup-2026-04-05`  
 **Date created:** 2026-04-05  
-**Last synced:** 2026-04-06 (`/build` MA-FU-M7.0–**M7.2**; `/microtasks` — фазы A–D, M1.Q*; `/sync_rfc` — семантика бейджа)  
+**Last synced:** 2026-04-06 (`/build` MA-FU-M7.0–**M7.3**; `/microtasks` — фазы A–D, M1.Q*; `/sync_rfc` — семантика бейджа)  
 **Phase:** IDEA → PLAN (сбор контекста и вопросов к бэкенду/продукту)  
 **Status:** draft (ожидает ответов по открытым вопросам)  
 **Complexity:** Level 2
@@ -253,6 +253,7 @@ flowchart LR
 ## Test plan (минимум после имплементации ответов)
 
 - Контрактные тесты маппинга query для `GET /ads/my` (search/sort/status) при обновлении Swagger.
+- Юнит-тесты клиентского кэша пагинации: `buildMyAdsQueryKey`, `myAdsCacheReducer` (см. **MA-FU-M7.2–M7.3**).
 - UI: сценарий «после `my-ads:invalidate` список перезапрошен» (уже зависит от `AppCoreProvider` в тестах).
 - PushRouter: `my_ads_update` (уже есть в `PushRouter.test.ts`).
 - Ручной / Maestro: поиск + смена статуса + действие из меню после подключения edit/republish.
@@ -275,6 +276,7 @@ flowchart LR
 | MA-FU-M7.0 | Jest: `useMyAdsRemoteInvalidateSubscription` (`my-ads:invalidate` → `reload`) | — | tests | [x] |
 | MA-FU-M7.1 | Jest: `mapSortToBackend` / `mapMyAdsStatusFilterToBackend` (снимок клиента) | — | tests | [x] |
 | MA-FU-M7.2 | Jest: `buildMyAdsQueryKey` (кэш-ключ пагинации) | — | tests | [x] |
+| MA-FU-M7.3 | Jest: `myAdsCacheReducer` (LRU, страницы, `requestId`) | — | tests | [x] |
 | MA-FU-M7 | Тесты: остаток (сверка с OpenAPI после M1/M2–M5, Maestro) | M2–M5 | tests | [ ] |
 
 ---
@@ -310,6 +312,7 @@ flowchart LR
 
 ## Changelog
 
+- **2026-04-06 (8):** `/build` **MA-FU-M7.3** — Jest `myAdsPaginationReducer.cache.test.ts` (`myAdsCacheReducer`); `tasks.md` Phase D; § Execution plan.
 - **2026-04-06 (7):** `/build` **MA-FU-M7.2** — Jest `myAdsPaginationReducer.queryKey.test.ts` (`buildMyAdsQueryKey`); `tasks.md` Phase D; § Execution plan.
 - **2026-04-06 (6):** `/build` **MA-FU-M7.1** — Jest `advertisementMyAdsMapping.test.ts` (`mapSortToBackend`, `mapMyAdsStatusFilterToBackend`, page size); `tasks.md` Phase D; § Execution plan.
 - **2026-04-06 (5):** `/build` **MA-FU-M7.0** — Jest `useMyAdsRemoteInvalidateSubscription.test.tsx`; `tasks.md` Phase D; § Execution plan — **MA-FU-M7.0** / уточнён **MA-FU-M7**; `progress.md`.
