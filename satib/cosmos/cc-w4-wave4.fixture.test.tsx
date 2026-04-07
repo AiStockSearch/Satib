@@ -25,8 +25,8 @@ jest.mock('@/wrapper/Modal/wrapper.modal', () => {
 });
 
 import advertisementFilterBarFixtures from '@/screens/advertisement-screen/components/AdvertisementScreenFilterBar/AdvertisementScreenFilterBar.fixture';
-import listingCharsFixtures from '@/components/Organisms/ListingDetailsContent/components/ListingDetailsCharacteristicsSection.fixture';
-import listingLocationFixtures from '@/components/Organisms/ListingDetailsContent/components/ListingDetailsLocationSection.fixture';
+import listingCharsFixtures from '@/components/Organisms/ListingDetailsContent/components/ListingDetailsCharacteristicsSection/ListingDetailsCharacteristicsSection.fixture';
+import listingLocationFixtures from '@/components/Organisms/ListingDetailsContent/components/ListingDetailsLocationSection/ListingDetailsLocationSection.fixture';
 import listingMainFixtures from '@/components/Organisms/ListingDetailsContent/components/ListingDetailsMainSection.fixture';
 import mapPickerMarkerFixtures from '@/screens/CategoryFiltersMapPicker/components/MapPickerPickPointMarker/MapPickerPickPointMarker.fixture';
 import mapPickerTopBarFixtures from '@/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerTopBar/CategoryFiltersMapPickerTopBar.fixture';

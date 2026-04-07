@@ -14,34 +14,34 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. js-lingui-explicit-id
-#: screens/Home/hooks/useHomeBackendViewModel.ts:44
-msgid "Главная"
+#: screens/CategoryFilters/utils/categoryFiltersVm.ts:9
+#: screens/HomeSubcategories/HomeSubcategories.connected.tsx:26
+msgid "Категория"
 msgstr ""
 
 #. js-lingui-explicit-id
 #: screens/Home/hooks/useHomeBackendViewModel.ts:45
+msgid "Главная"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: screens/Home/hooks/useHomeBackendViewModel.ts:46
 msgid "Подборки по категориям и рекомендации"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: screens/Home/hooks/useHomeBackendViewModel.ts:47
+#: screens/Home/hooks/useHomeBackendViewModel.ts:48
 msgid "Популярные предложения"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: screens/Home/hooks/useHomeBackendViewModel.ts:49
+#: screens/Home/hooks/useHomeBackendViewModel.ts:50
 msgid "Для вас"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: screens/Home/hooks/useHomeBackendViewModel.ts:51
+#: screens/Home/hooks/useHomeBackendViewModel.ts:52
 msgid "Рекомендации для вас"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: screens/CategoryFilters/utils/categoryFiltersVm.ts:9
-#: screens/HomeSubcategories/HomeSubcategories.connected.tsx:26
-msgid "Категория"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -159,6 +159,51 @@ msgstr ""
 msgid "Ташкент, Мирабадский р-н"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: screens/CategoryFilters/utils/categoryFiltersVm.ts:30
+msgid "Подкатегория"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: screens/CategoryFilters/utils/categoryFiltersVm.ts:31
+msgid "Уточнение"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: screens/CategoryFilters/utils/categoryFiltersVm.ts:32
+msgid "Выберите"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: screens/CategoryFilters/utils/categoryFiltersVm.ts:33
+msgid "Выбор категории"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: screens/CategoryFilters/utils/categoryFiltersVm.ts:34
+msgid "Выбор подкатегории"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: screens/CategoryFilters/utils/categoryFiltersVm.ts:35
+msgid "Уточнение категории"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: screens/CategoryFilters/utils/categoryFiltersVm.ts:36
+msgid "Поиск по категориям…"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: screens/CategoryFilters/utils/categoryFiltersVm.ts:37
+msgid "Не удалось загрузить категории"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: screens/CategoryFilters/utils/categoryFiltersVm.ts:38
+msgid "Закрыть"
+msgstr ""
+
 #: components/Organisms/LegalFooter/LegalFooter.tsx:94
 msgid " и "
 msgstr ""
@@ -191,6 +236,14 @@ msgstr ""
 #: screens/About/About.connected.tsx:119
 #: screens/Contacts/Contacts.connected.tsx:40
 msgid "+998-71-120-55-00"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:540
+msgid "+998…"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:536
+msgid "0"
 msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:130
@@ -250,6 +303,10 @@ msgstr ""
 #~ msgid "English"
 #~ msgstr "English"
 
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:552
+msgid "example@mail.com"
+msgstr ""
+
 #: screens/About/About.connected.tsx:43
 #: screens/About/About.connected.tsx:111
 msgid "Google Play"
@@ -266,6 +323,10 @@ msgstr ""
 #: screens/ModalScreen.tsx:40
 msgid "Modal"
 msgstr "Modal"
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:494
+msgid "MP4 · до 67 сек · до 1080p · автооптимизация"
+msgstr ""
 
 #: screens/CreateListingScreen.tsx:58
 #~ msgid "MVP экран-заглушка для центральной CTA."
@@ -323,14 +384,20 @@ msgid "views"
 msgstr "views"
 
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:143
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:242
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:564
 msgid "Адрес"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:270
+msgid "Адрес или место"
 msgstr ""
 
 #: screens/RequisitesSettings/useRequisitesSettingsFlow.ts:541
 msgid "Адрес компании"
 msgstr ""
 
-#: screens/CreateListing/CreateListing.connected.tsx:65
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:210
 msgid "Адрес на карте"
 msgstr "Address on map"
 
@@ -364,6 +431,18 @@ msgstr ""
 
 #: screens/About/About.connected.tsx:71
 msgid "Безопасность"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:533
+msgid "Бесплатно"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:497
+msgid "Библиотека фотографий"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:548
+msgid "Бизнес"
 msgstr ""
 
 #: screens/MyWallet/MyWallet.connected.tsx:160
@@ -433,6 +512,7 @@ msgstr ""
 msgid "Введите идентификационный код"
 msgstr ""
 
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:550
 #: screens/EditContacts/useEditContactsFlow.ts:100
 msgid "Введите имя"
 msgstr ""
@@ -477,6 +557,14 @@ msgstr ""
 msgid "Введите название компании"
 msgstr ""
 
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:353
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:379
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:424
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:524
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:815
+msgid "Введите не менее 40 символов"
+msgstr ""
+
 #: screens/SignInPassword/SignInPassword.connected.tsx:55
 msgid "Введите пароль"
 msgstr ""
@@ -504,6 +592,16 @@ msgstr ""
 
 #: screens/NotFound/NotFound.connected.tsx:17
 msgid "Вернуться на главную"
+msgstr ""
+
+#. placeholder {0}: index + 1
+#: screens/CreateListing/components/MediaDocumentsWizard/connected.tsx:108
+msgid "Видео {0}"
+msgstr ""
+
+#. placeholder {0}: index + 1
+#: screens/CreateListing/components/MediaDocumentsWizard/connected.tsx:108
+msgid "Видео {0} · {seconds} сек"
 msgstr ""
 
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:276
@@ -588,7 +686,12 @@ msgstr ""
 msgid "Вы уже оставляли отзыв к этому объявлению."
 msgstr ""
 
-#: components/Modal/SearchableListModal/SearchableListModal.connected.tsx:131
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:285
+msgid "Выберите"
+msgstr ""
+
+#: components/Modal/SearchableListModal/SearchableListModal.connected.tsx:136
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:307
 msgid "Выберите значение"
 msgstr ""
 
@@ -603,6 +706,10 @@ msgstr ""
 msgid "Выберите местоположение"
 msgstr ""
 
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:491
+msgid "Выберите минимум 3 фото"
+msgstr ""
+
 #: components/Modal/PaymentMethodModal/PaymentMethodModal.connected.tsx:89
 msgid "Выберите способ оплаты"
 msgstr ""
@@ -615,8 +722,18 @@ msgstr ""
 msgid "Выберите хотя бы одну причину"
 msgstr "Select at least one reason"
 
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:209
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:286
+msgid "Выбор категории"
+msgstr ""
+
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:129
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:272
 msgid "Выбранная точка на карте"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:777
+msgid "Выбрать"
 msgstr ""
 
 #: screens/Profile/Profile.connected.tsx:219
@@ -629,6 +746,10 @@ msgstr ""
 
 #: screens/Profile/Profile.connected.tsx:217
 msgid "Выйти из аккаунта?"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:499
+msgid "Галерея видео"
 msgstr ""
 
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:278
@@ -654,7 +775,11 @@ msgstr ""
 msgid "Готово"
 msgstr "Done"
 
-#: screens/CreateListing/CreateListing.connected.tsx:78
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:305
+msgid "Да"
+msgstr ""
+
+#: screens/CreateListing/hooks/useListingWizardStepCtaVm.ts:29
 msgid "Далее"
 msgstr "Next"
 
@@ -682,6 +807,10 @@ msgstr "day"
 msgid "Для объявления не указано расположение на карте."
 msgstr "No map location is set for this listing."
 
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:302
+msgid "Для этой категории нет дополнительных полей."
+msgstr ""
+
 #: screens/Details/utils/formatListingMetaLine.ts:40
 msgid "дней"
 msgstr "days"
@@ -694,6 +823,17 @@ msgstr "days"
 msgid "Добавить в избранное"
 msgstr "Add to favorites"
 
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:493
+msgid "Добавьте видеообзор"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:352
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:378
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:420
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:814
+msgid "Добавьте минимум 3 фото"
+msgstr ""
+
 #: screens/Home/Home.connected.tsx:83
 msgid "Добавьте объявление"
 msgstr ""
@@ -704,6 +844,10 @@ msgstr ""
 
 #: screens/About/About.connected.tsx:77
 msgid "Доверие и честность"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:538
+msgid "Договорная"
 msgstr ""
 
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:142
@@ -781,9 +925,9 @@ msgstr ""
 msgid "Заблокировать пользователя?"
 msgstr ""
 
-#: screens/CreateListing/CreateListing.connected.tsx:64
-msgid "Заголовок и категория"
-msgstr "Title and category"
+#: screens/CreateListing/CreateListing.connected.tsx:113
+#~ msgid "Заголовок и категория"
+#~ msgstr "Title and category"
 
 #: screens/Details/Details.connected.tsx:59
 msgid "Загружаем объявление…"
@@ -807,6 +951,10 @@ msgstr ""
 msgid "Загрузка…"
 msgstr ""
 
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:555
+msgid "Заключая услугу помощи менеджеров вы даете согласие о уведомлении пользователей нашим сервисом"
+msgstr ""
+
 #: components/Modal/AdvertisementStatusesModal/AdvertisementStatusesModal.connected.tsx:20
 #: components/Modal/ChatCategoriesModal/ChatCategoriesModal.connected.tsx:21
 #: components/Modal/ChatContextActionsModal/ChatContextActionsModal.connected.tsx:20
@@ -816,7 +964,7 @@ msgstr ""
 #: components/Modal/ReviewActionsModal/ReviewActionsModal.connected.tsx:36
 #: components/Modal/ReviewReplyModal/ReviewReplyModal.connected.tsx:27
 #: components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx:34
-#: components/Modal/SearchableListModal/SearchableListModal.connected.tsx:132
+#: components/Modal/SearchableListModal/SearchableListModal.connected.tsx:137
 #: components/Modal/SortingModal/SortingModal.connected.tsx:42
 #: screens/advertisement-screen/components/AdvertisementSortModal/AdvertisementSortModal.tsx:67
 #: screens/advertisement-screen/components/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:70
@@ -825,6 +973,9 @@ msgstr ""
 #: screens/ChatDialog/ChatDialog.connected.tsx:292
 #: screens/Chats/Chats.connected.tsx:235
 #: screens/Chats/Chats.connected.tsx:246
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:290
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:310
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:495
 #: screens/Details/Details.connected.tsx:96
 #: screens/Home/Home.connected.tsx:52
 #: screens/Notifications/Notifications.connected.tsx:44
@@ -835,6 +986,31 @@ msgstr "Close"
 
 #: screens/EditContacts/useEditContactsFlow.ts:75
 msgid "Заполните имя или местоположение"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:381
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:426
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:817
+msgid "Заполните контактные данные"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:347
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:373
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:400
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:809
+msgid "Заполните название и выберите категорию"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:351
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:377
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:416
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:813
+msgid "Заполните обязательные характеристики"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:380
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:816
+msgid "Заполните цену"
 msgstr ""
 
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:584
@@ -912,6 +1088,11 @@ msgstr ""
 msgid "Как сделать заказ"
 msgstr ""
 
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:496
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:498
+msgid "Камера"
+msgstr ""
+
 #: screens/NotificationsSettings/NotificationsSettings.connected.tsx:118
 msgid "Каналы доставки"
 msgstr "Delivery channels"
@@ -932,6 +1113,15 @@ msgstr ""
 #: screens/NotificationsSettings/NotificationsSettings.connected.tsx:177
 msgid "Категории на устройстве"
 msgstr "Categories on this device"
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:283
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:563
+msgid "Категория"
+msgstr ""
+
+#: screens/CreateListing/CreateListing.connected.tsx:125
+#~ msgid "Категория товара"
+#~ msgstr ""
 
 #: screens/Favorites/Favorites.connected.tsx:242
 msgid "Категория:"
@@ -972,6 +1162,8 @@ msgstr ""
 msgid "Коммерческое помещение"
 msgstr ""
 
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:549
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:568
 #: screens/RequisitesSettings/useRequisitesSettingsFlow.ts:519
 msgid "Контактное лицо"
 msgstr ""
@@ -986,6 +1178,8 @@ msgstr ""
 
 #: screens/About/About.connected.tsx:114
 #: screens/Contacts/Contacts.connected.tsx:34
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:215
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:567
 msgid "Контакты"
 msgstr ""
 
@@ -1006,7 +1200,7 @@ msgstr "False information"
 msgid "Медиафайлы отсутствуют"
 msgstr "No media files"
 
-#: wrapper/AppHeader/AppHeader.tsx:87
+#: wrapper/AppHeader/AppHeader.tsx:89
 msgid "Меню"
 msgstr ""
 
@@ -1019,6 +1213,14 @@ msgstr ""
 msgid "Местоположение компании"
 msgstr ""
 
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:492
+msgid "Минимальный размер 200×200, форматы .jpeg .jpg .heic .png, до 20 МБ"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:282
+msgid "Минимум 16 символов"
+msgstr ""
+
 #: screens/About/About.connected.tsx:119
 #: screens/Contacts/Contacts.connected.tsx:40
 msgid "Мобильный телефон"
@@ -1026,6 +1228,7 @@ msgstr ""
 
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:130
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:284
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:273
 msgid "Моё местоположение"
 msgstr ""
 
@@ -1094,6 +1297,10 @@ msgstr ""
 msgid "На ваш электронный адрес "
 msgstr ""
 
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:293
+msgid "На главную"
+msgstr ""
+
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:224
 msgid "На карте в области"
 msgstr ""
@@ -1123,15 +1330,23 @@ msgid "Нажмите, чтобы развернуть"
 msgstr ""
 
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:335
-#: screens/CreateListing/CreateListing.connected.tsx:79
-#: wrapper/AppHeader/AppHeader.tsx:84
+#: screens/CreateListing/hooks/useListingWizardStepCtaVm.ts:30
+#: wrapper/AppHeader/AppHeader.tsx:86
 msgid "Назад"
 msgstr "Back"
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:562
+msgid "Название"
+msgstr ""
 
 #: screens/advertisement-screen/components/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:74
 #: screens/advertisement-screen/components/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:76
 #: screens/advertisement-screen/hooks/useAdvertisementScreenViewModel.ts:45
 msgid "Название или город"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:280
+msgid "Название объявления"
 msgstr ""
 
 #: screens/Payments/components/PaymentsSearchModal/PaymentsSearchModal.tsx:64
@@ -1210,12 +1425,28 @@ msgstr ""
 msgid "Не удалось загрузить каналы. Проверьте сеть и попробуйте снова."
 msgstr "Could not load channels. Check your network and try again."
 
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:294
+msgid "Не удалось загрузить категории"
+msgstr ""
+
 #: screens/Details/Details.connected.tsx:57
 msgid "Не удалось загрузить объявление"
 msgstr "Could not load listing"
 
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:168
 msgid "Не удалось загрузить отзывы"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:303
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:350
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:376
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:412
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:812
+msgid "Не удалось загрузить характеристики"
+msgstr ""
+
+#: screens/CreateListing/hooks/usePublishListing.ts:147
+msgid "Не удалось загрузить часть медиа"
 msgstr ""
 
 #: screens/Chats/Chats.connected.tsx:257
@@ -1232,6 +1463,10 @@ msgstr "Could not update favorites. Please try again."
 
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:277
 msgid "Не удалось определить координаты. Попробуйте ещё раз."
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:158
+msgid "Не удалось определить местоположение"
 msgstr ""
 
 #: screens/Details/hooks/useDetailsAskSellerFlow.ts:37
@@ -1321,6 +1556,11 @@ msgstr ""
 msgid "Недостаточно средств"
 msgstr ""
 
+#: screens/CreateListing/hooks/usePublishListing.ts:102
+#: screens/CreateListing/hooks/usePublishListing.ts:118
+msgid "Некоторые файлы нельзя загрузить — выберите их заново"
+msgstr ""
+
 #: screens/advertisement-screen/hooks/useAdvertisementStatusListItems.ts:19
 msgid "Неопубликованные"
 msgstr ""
@@ -1330,12 +1570,20 @@ msgstr ""
 msgid "Непрочитанные"
 msgstr ""
 
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:306
+msgid "Нет"
+msgstr ""
+
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:141
 msgid "Нет отзывов"
 msgstr ""
 
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:179
 msgid "Нет отзывов об этом продавце"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:301
+msgid "Нет характеристик"
 msgstr ""
 
 #: components/Molecules/SortSelectWithSearch/SortSelectWithSearch.tsx:194
@@ -1381,6 +1629,8 @@ msgstr ""
 msgid "Номер не найден. Переключили на регистрацию."
 msgstr ""
 
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:553
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:570
 #: screens/RequisitesSettings/useRequisitesSettingsFlow.ts:520
 #: screens/SignInSmsStart/useSignInSmsStartFlow.ts:148
 msgid "Номер телефона"
@@ -1398,12 +1648,20 @@ msgstr ""
 msgid "О компании"
 msgstr ""
 
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:534
+msgid "Обмен"
+msgstr ""
+
 #: screens/DetailsScreen.tsx:18
 #~ msgid "Обновлено в"
 #~ msgstr "Updated at"
 
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:618
 msgid "Обо мне"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:501
+msgid "Обработка…"
 msgstr ""
 
 #: screens/MyWallet/MyWallet.connected.tsx:176
@@ -1418,7 +1676,9 @@ msgstr ""
 msgid "Ознакомьтесь с отзывами перед покупкой"
 msgstr ""
 
-#: screens/CreateListing/CreateListing.connected.tsx:68
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:213
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:244
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:565
 #: screens/Details/Details.connected.tsx:92
 msgid "Описание"
 msgstr "Description"
@@ -1426,6 +1686,10 @@ msgstr "Description"
 #: screens/Details/Details.connected.tsx:93
 msgid "Описание не указано."
 msgstr "No description provided."
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:523
+msgid "Опишите подробности вашего объявления"
+msgstr ""
 
 #: components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx:40
 msgid "Опишите причину жалобы"
@@ -1436,7 +1700,7 @@ msgstr "Describe the issue"
 msgid "Оплатить {0}"
 msgstr ""
 
-#: screens/CreateListing/CreateListing.connected.tsx:78
+#: screens/CreateListing/hooks/useListingWizardStepCtaVm.ts:28
 msgid "Опубликовать"
 msgstr "Publish"
 
@@ -1536,6 +1800,7 @@ msgstr ""
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:132
 #: screens/ChatDialog/ChatDialog.connected.tsx:317
 #: screens/ChatDialog/ChatDialog.connected.tsx:339
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:312
 #: screens/Favorites/Favorites.connected.tsx:200
 #: screens/MyWallet/MyWallet.connected.tsx:237
 #: screens/Profile/Profile.connected.tsx:220
@@ -1623,6 +1888,10 @@ msgstr ""
 msgid "Пароль"
 msgstr ""
 
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:490
+msgid "Первое фото будет на обложке объявления. Перетащите, чтобы изменить порядок"
+msgstr ""
+
 #: screens/Notifications/Notifications.connected.tsx:45
 msgid "Перейти"
 msgstr "Go"
@@ -1669,6 +1938,8 @@ msgstr ""
 msgid "Пн–Пт с 9:30 до 18:00"
 msgstr ""
 
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:292
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:304
 #: screens/EditContacts/useEditContactsFlow.ts:228
 #: screens/EditEmail/useEditEmailFlow.ts:110
 #: screens/MyWallet/MyWallet.connected.tsx:236
@@ -1683,6 +1954,18 @@ msgstr "Share"
 
 #: screens/RequisitesSettings/RequisitesSettings.connected.tsx:49
 msgid "Поделиться реквизитами"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:284
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:287
+msgid "Подкатегория"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:349
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:375
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:408
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:811
+msgid "Подождите, пока загрузятся характеристики"
 msgstr ""
 
 #: screens/Details/utils/listingReportComplaint.ts:24
@@ -1722,9 +2005,17 @@ msgstr "Call"
 #~ msgid "Позже"
 #~ msgstr "Later"
 
-#: wrapper/AppHeader/AppHeader.tsx:85
+#: wrapper/AppHeader/AppHeader.tsx:87
 msgid "Поиск"
 msgstr "Search"
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:271
+msgid "Поиск адреса"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:291
+msgid "Поиск по категориям…"
+msgstr ""
 
 #: screens/advertisement-screen/components/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:70
 #~ msgid "Поиск по названию"
@@ -1751,10 +2042,11 @@ msgstr ""
 msgid "Поиск по чатам"
 msgstr ""
 
-#: components/Modal/SearchableListModal/SearchableListModal.connected.tsx:134
+#: components/Modal/SearchableListModal/SearchableListModal.connected.tsx:139
 #: components/Molecules/SortSelectWithSearch/SortSelectWithSearch.tsx:166
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:308
 #: screens/NotFound/NotFound.connected.tsx:14
-#: wrapper/AppHeader/AppHeader.tsx:86
+#: wrapper/AppHeader/AppHeader.tsx:88
 msgid "Поиск..."
 msgstr "Search..."
 
@@ -1811,6 +2103,11 @@ msgstr ""
 
 #: screens/Profile/Profile.connected.tsx:66
 msgid "Помощь"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:554
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:571
+msgid "Помощь Satib Realty"
 msgstr ""
 
 #: screens/MyWallet/MyWallet.connected.tsx:227
@@ -1878,17 +2175,23 @@ msgstr "Similar listings"
 msgid "Похожих объявлений пока нет — блок заполняется, когда бэкенд отдаёт список в ответе карточки."
 msgstr "No similar listings yet — this block fills when the API returns a list on the listing response."
 
-#: screens/CreateListing/CreateListing.connected.tsx:70
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:216
 msgid "Превью"
 msgstr "Preview"
+
+#: screens/CreateListing/hooks/useListingWizardStepCtaVm.ts:44
+msgid "Предпросмотр"
+msgstr ""
 
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:133
 msgid "Приблизить карту"
 msgstr ""
 
-#: components/Modal/SearchableListModal/SearchableListModal.connected.tsx:135
+#: components/Modal/SearchableListModal/SearchableListModal.connected.tsx:140
 #: screens/advertisement-screen/components/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:83
 #: screens/ChatDialog/ChatDialog.connected.tsx:293
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:309
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:311
 #: screens/Favorites/Favorites.connected.tsx:307
 #: screens/Payments/components/PaymentsSearchModal/PaymentsSearchModal.tsx:72
 msgid "Применить"
@@ -1928,11 +2231,19 @@ msgstr ""
 msgid "Проверьте сеть и нажмите «Обновить»."
 msgstr "Check your network and tap \"Refresh\"."
 
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:610
+msgid "Проверьте соединение и попробуйте ещё раз"
+msgstr ""
+
 #: screens/Details/Details.connected.tsx:101
 #: screens/Details/Details.connected.tsx:110
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:66
 msgid "Продавец"
 msgstr "Seller"
+
+#: screens/CreateListing/hooks/useListingWizardStepCtaVm.ts:26
+msgid "Продолжить"
+msgstr ""
 
 #: screens/Settings/Settings.connected.tsx:48
 msgid "Произошла ошибка при удалении. Попробуйте снова."
@@ -1971,7 +2282,8 @@ msgstr ""
 msgid "Прочитать всё"
 msgstr ""
 
-#: screens/CreateListing/CreateListing.connected.tsx:92
+#: screens/CreateListing/hooks/usePublishListing.ts:75
+#: screens/CreateListing/hooks/usePublishListing.ts:156
 msgid "Публикация скоро будет доступна"
 msgstr "Publishing will be available soon"
 
@@ -2008,6 +2320,8 @@ msgstr ""
 msgid "Регистрация"
 msgstr ""
 
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:774
+#: screens/CreateListing/hooks/useListingWizardStepCtaVm.ts:44
 #: screens/Favorites/Favorites.connected.tsx:308
 msgid "Редактировать"
 msgstr ""
@@ -2140,6 +2454,16 @@ msgstr ""
 msgid "Служба поддержки"
 msgstr ""
 
+#: screens/CategoryFilters/CategoryFilters.connected.tsx:109
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:320
+msgid "Сначала выберите категорию"
+msgstr ""
+
+#: screens/CategoryFilters/CategoryFilters.connected.tsx:112
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:323
+msgid "Сначала выберите полный путь категории"
+msgstr ""
+
 #: screens/Favorites/Favorites.connected.tsx:248
 msgid "Сообщать о новых объявлениях по email"
 msgstr ""
@@ -2229,6 +2553,7 @@ msgstr ""
 msgid "Студия у метро"
 msgstr ""
 
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:537
 #: screens/MyWallet/MyWallet.connected.tsx:147
 #: screens/MyWallet/MyWallet.connected.tsx:154
 #: screens/MyWallet/MyWallet.connected.tsx:169
@@ -2265,6 +2590,7 @@ msgstr ""
 msgid "Ташкент, Юнусабад"
 msgstr ""
 
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:539
 #: screens/SignInPassword/SignInPassword.connected.tsx:52
 msgid "Телефон"
 msgstr ""
@@ -2327,6 +2653,7 @@ msgid "Уведомления пусты"
 msgstr ""
 
 #: screens/ChatDialog/ChatDialog.connected.tsx:338
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:500
 #: screens/Favorites/Favorites.connected.tsx:217
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:423
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:430
@@ -2386,6 +2713,13 @@ msgstr ""
 msgid "Укажите email"
 msgstr ""
 
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:348
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:374
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:404
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:810
+msgid "Укажите адрес на карте"
+msgstr ""
+
 #: screens/RequisitesSettings/useRequisitesSettingsFlow.ts:64
 #: screens/RequisitesSettings/useRequisitesSettingsFlow.ts:194
 msgid "Укажите индекс"
@@ -2404,6 +2738,10 @@ msgstr ""
 #: screens/RequisitesSettings/useRequisitesSettingsFlow.ts:56
 #: screens/RequisitesSettings/useRequisitesSettingsFlow.ts:181
 msgid "Укажите название компании"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:281
+msgid "Укажите название. Это заголовок вашего объявления."
 msgstr ""
 
 #: screens/RequisitesSettings/useRequisitesSettingsFlow.ts:72
@@ -2425,6 +2763,14 @@ msgstr ""
 msgid "условия публичной оферты."
 msgstr ""
 
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:289
+msgid "Уточнение"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:288
+msgid "Уточнение категории"
+msgstr ""
+
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:70
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:79
 msgid "Участки"
@@ -2438,21 +2784,31 @@ msgstr ""
 msgid "Фильтр чатов"
 msgstr ""
 
-#: screens/CategoryFilters/CategoryFilters.connected.tsx:115
+#: screens/CategoryFilters/CategoryFilters.connected.tsx:152
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:142
 msgid "Фильтры"
 msgstr ""
 
-#: screens/CreateListing/CreateListing.connected.tsx:67
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:212
 msgid "Фото"
 msgstr "Photos"
+
+#. placeholder {0}: index + 1
+#: screens/CreateListing/components/MediaDocumentsWizard/connected.tsx:95
+msgid "Фото {0}"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:489
+msgid "Фотографии"
+msgstr ""
 
 #: screens/ChatDialog/ChatDialog.connected.tsx:172
 #: screens/ChatDialog/ChatDialog.connected.tsx:189
 msgid "Функция будет доступна после обновления сервера"
 msgstr ""
 
-#: screens/CreateListing/CreateListing.connected.tsx:66
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:211
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:243
 #: screens/Details/Details.connected.tsx:98
 msgid "Характеристики"
 msgstr "Specifications"
@@ -2461,9 +2817,23 @@ msgstr "Specifications"
 #~ msgid "Хотите улучшить свой рейтинг?"
 #~ msgstr ""
 
-#: screens/CreateListing/CreateListing.connected.tsx:69
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:532
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:566
+msgid "Цена"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:535
+msgid "Цена за 1 шт"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:214
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:245
 msgid "Цена и контакты"
 msgstr "Price and contacts"
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:547
+msgid "Частное лицо"
+msgstr ""
 
 #: screens/ChatDialog/ChatDialog.connected.tsx:230
 #: screens/Chats/Chats.connected.tsx:98
@@ -2513,6 +2883,11 @@ msgstr ""
 
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:141
 msgid "Широта"
+msgstr ""
+
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:551
+#: screens/CreateListing/hooks/useCreateListingWizardConnector.tsx:569
+msgid "Электронная почта"
 msgstr ""
 
 #: screens/About/About.connected.tsx:121

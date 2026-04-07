@@ -17,7 +17,7 @@ jest.mock('expo-symbols', () => {
 
 import appImageBgFixtures from '@/components/Molecules/AppImage/AppImageBackground.fixture';
 import carouselDotsFixtures from '@/components/Molecules/HomeSubcategoriesCarouselDots/HomeSubcategoriesCarouselDots.fixture';
-import listingDescFixtures from '@/components/Organisms/ListingDetailsContent/components/ListingDetailsDescriptionSection.fixture';
+import listingDescFixtures from '@/components/Organisms/ListingDetailsContent/components/ListingDetailsDescriptionSection/ListingDetailsDescriptionSection.fixture';
 import chatSupportFixtures from '@/screens/Chats/components/ChatSupportCard.fixture';
 import favoriteCardFixtures from '@/screens/Favorites/components/FavoriteCard.fixture';
 import savedSearchCardFixtures from '@/screens/Favorites/components/SavedSearchCard.fixture';

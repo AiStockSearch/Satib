@@ -1,6 +1,12 @@
 // Stabilize gesture handler imports for tests.
 import 'react-native-gesture-handler/jestSetup';
 
+import { __resetBottomTabsVisibilityLockForTests } from '@/utils/bottomTabsVisibilityLock';
+
+afterEach(() => {
+  __resetBottomTabsVisibilityLockForTests();
+});
+
 // Some expo/axios URL utilities require TextEncoder in Jest (jsdom).
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { TextEncoder, TextDecoder } = require('util');
@@ -149,6 +155,46 @@ jest.mock('react-native-mmkv', () => {
       },
       remove: (key: string) => mockStore.delete(key),
     })),
+  };
+});
+
+// Maps are native TurboModules; mock for Jest (CreateListing step 1, CategoryFiltersMapPicker, …).
+jest.mock('react-native-yamap', () => {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const React = require('react');
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const { View } = require('react-native');
+  const MockMap = React.forwardRef(
+    ({ children, ...props }: { children?: unknown }, _ref: unknown) =>
+      React.createElement(View, props, children),
+  );
+  MockMap.init = jest.fn().mockResolvedValue(undefined);
+  const MockMarker = ({ children, ...props }: { children?: unknown }) =>
+    React.createElement(View, props, children);
+  return {
+    __esModule: true,
+    default: MockMap,
+    Marker: MockMarker,
+    Animation: { SMOOTH: 0, LINEAR: 1 },
+  };
+});
+
+jest.mock('react-native-maps', () => {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const React = require('react');
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const { View } = require('react-native');
+  const MockMap = React.forwardRef(
+    ({ children, ...props }: { children?: unknown }, _ref: unknown) =>
+      React.createElement(View, props, children),
+  );
+  const MockMarker = ({ children, ...props }: { children?: unknown }) =>
+    React.createElement(View, props, children);
+  return {
+    __esModule: true,
+    default: MockMap,
+    Marker: MockMarker,
+    PROVIDER_GOOGLE: 'google',
   };
 });
 
