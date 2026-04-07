@@ -1,4 +1,5 @@
 import type { FamousSearchQuery } from '@/core/datastore/types';
+import type { ListingWizardCategorySegment } from '@/features/listing-wizard';
 
 export type MapSource = 'list' | 'geolocation' | 'yandex' | 'webview';
 
@@ -38,6 +39,8 @@ export type NormalizedSearchQuery = {
 
 export type CategoryFiltersInitialValues = {
   category: string;
+  /** Если задан (например из сохранённого состояния), имеет приоритет над строкой `category`. */
+  categoryPath?: ListingWizardCategorySegment[];
   location: string;
   minPrice: string;
   maxPrice: string;

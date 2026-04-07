@@ -1,105 +1,96 @@
 import React, { useMemo } from 'react';
-import { FlatList, Pressable, Text, View } from 'react-native';
+import { View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { ListingWizardCtaDock } from '@/components/Molecules/ListingWizardCtaDock';
 import type { AppRestyleTheme } from '@/theme';
-import { LISTING_WIZARD_STEP_COUNT, type ListingWizardStepIndex } from '@/features/listing-wizard';
-
-import { ListingWizardStepPlaceholder } from './components/ListingWizardStepPlaceholder';
+import { AppHeader } from '@/wrapper/AppHeader';
+import type { ListingWizardStepIndex } from '@/features/listing-wizard';
+import { CatalogSelectWizard } from './components/CatalogSelectWizardView';
+import { MapsSelectWizard } from './components/MapsSelectWizard';
+import { CharacteriscticWizard } from './components/CharacteriscticWizard';
+import { MediaDocumentsWizard } from './components/MediaDocumentsWizard';
+import { DescriptionWizard } from './components/DescriptionWizard';
+import { PriceContactsWizard } from './components/PriceContactsWizard';
+import { ContactsWizard } from './components/ContactsWizard';
+import { ListingPreviewWizard } from './components/ListingPreviewWizard';
 import { createCreateListingStyles } from './CreateListing.styles';
 import type { CreateListingViewProps } from './CreateListing.types';
 
-const STEP_INDICES: ListingWizardStepIndex[] = Array.from(
-  { length: LISTING_WIZARD_STEP_COUNT },
-  (_, i) => i as ListingWizardStepIndex,
-);
-
 export function CreateListingView({
   headerTitle,
-  pageWidth,
   stepIndex,
-  flatListRef,
   steps,
-  onViewableItemsChanged,
-  onScrollToIndexFailed,
+  stepProps,
+  ctaVm,
   onPressHeaderBack,
-  primaryCtaLabel,
-  secondaryCtaLabel,
-  showSecondaryCta,
   onPressPrimaryCta,
   onPressSecondaryCta,
+  onPressPreviewCta,
 }: CreateListingViewProps) {
   const theme = useTheme<AppRestyleTheme>();
+  const insets = useSafeAreaInsets();
   const styles = useMemo(() => createCreateListingStyles(theme.colors), [theme.colors]);
 
-  const getItemLayout = (_: unknown, index: number) => ({
-    length: pageWidth,
-    offset: pageWidth * index,
-    index,
-  });
+  const ctaDockOuterStyle = useMemo(
+    () => [styles.ctaDockOuter, { paddingBottom: insets.bottom }],
+    [insets.bottom, styles.ctaDockOuter],
+  );
 
-  const keyExtractor = (item: ListingWizardStepIndex) => String(item);
+  const renderStep = (idx: ListingWizardStepIndex) => {
+    switch (idx) {
+      case 0:
+        return <CatalogSelectWizard {...stepProps.step0} />;
+      case 1:
+        return <MapsSelectWizard {...stepProps.step1} />;
+      case 2:
+        return <CharacteriscticWizard {...stepProps.step2} />;
+      case 3:
+        return <MediaDocumentsWizard {...stepProps.step3} />;
+      case 4:
+        return <DescriptionWizard {...stepProps.step4} />;
+      case 5:
+        return <PriceContactsWizard {...stepProps.step5} />;
+      case 6:
+        return <ContactsWizard {...stepProps.step6} />;
+      case 7:
+        return <ListingPreviewWizard {...stepProps.step7} />;
+    }
+    return null;
+  };
+
+  const effectiveHeaderTitle = steps[stepIndex]?.title ?? headerTitle;
 
   return (
     <View style={styles.root}>
-      <View style={styles.header}>
-        <Pressable
-          accessibilityRole='button'
-          accessibilityLabel='Back'
-          testID='listing-wizard-header-back'
-          style={styles.headerBack}
-          onPress={onPressHeaderBack}
-        >
-          <Text style={styles.headerChevron}>←</Text>
-        </Pressable>
-        <Text style={styles.headerTitle} testID='listing-wizard-header-title'>
-          {headerTitle}
-        </Text>
-      </View>
-
-      <FlatList
-        ref={flatListRef}
-        style={styles.list}
-        horizontal
-        pagingEnabled
-        scrollEnabled
-        showsHorizontalScrollIndicator={false}
-        data={STEP_INDICES}
-        keyExtractor={keyExtractor}
-        renderItem={({ item }) => (
-          <View style={[styles.page, { width: pageWidth }]} testID={`listing-wizard-page-${item}`}>
-            <ListingWizardStepPlaceholder title={steps[item].title} testID={steps[item].testID} />
-          </View>
-        )}
-        getItemLayout={pageWidth > 0 ? getItemLayout : undefined}
-        onViewableItemsChanged={onViewableItemsChanged}
-        viewabilityConfig={{ itemVisiblePercentThreshold: 60 }}
-        onScrollToIndexFailed={onScrollToIndexFailed}
-        initialScrollIndex={0}
-        extraData={stepIndex}
+      <AppHeader
+        mode='title'
+        variant='listing'
+        title={effectiveHeaderTitle}
+        canGoBack
+        goBack
+        onPressBack={onPressHeaderBack}
+        backButtonTestID='listing-wizard-header-back'
+        titleTestID='listing-wizard-header-title'
+        testID='listing-wizard-screen-header'
+        withoutInsets={false}
       />
 
-      <View style={styles.footer}>
-        {showSecondaryCta ? (
-          <Pressable
-            accessibilityRole='button'
-            testID='listing-wizard-cta-back'
-            style={[styles.footerBtn, styles.footerBtnSecondary]}
-            onPress={onPressSecondaryCta}
-          >
-            <Text style={styles.footerBtnText}>{secondaryCtaLabel}</Text>
-          </Pressable>
-        ) : (
-          <View style={styles.footerBtn} />
-        )}
-        <Pressable
-          accessibilityRole='button'
-          testID={stepIndex >= 6 ? 'listing-wizard-cta-publish' : 'listing-wizard-cta-next'}
-          style={[styles.footerBtn, styles.footerBtnPrimary]}
-          onPress={onPressPrimaryCta}
-        >
-          <Text style={styles.footerBtnText}>{primaryCtaLabel}</Text>
-        </Pressable>
+      <View style={styles.list}>{renderStep(stepIndex)}</View>
+
+      <View style={ctaDockOuterStyle}>
+        <ListingWizardCtaDock
+          layout={ctaVm.layout}
+          primaryLabel={ctaVm.primaryLabel}
+          secondaryLabel={ctaVm.secondaryLabel}
+          showSecondary={ctaVm.showSecondary}
+          primaryDisabled={ctaVm.primaryDisabled}
+          previewLabel={ctaVm.previewLabel}
+          onPressPrimary={onPressPrimaryCta}
+          onPressSecondary={onPressSecondaryCta}
+          onPressPreview={onPressPreviewCta}
+        />
       </View>
     </View>
   );

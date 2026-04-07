@@ -37,8 +37,20 @@ export function createCreateListingStyles(colors: AppRestyleTheme['colors']) {
     list: {
       flex: 1,
     },
+    listContent: {
+      flexGrow: 1,
+    },
     page: {
       flex: 1,
+    },
+    pageFill: {
+      flex: 1,
+    },
+    ctaDockOuter: {
+      position: 'absolute',
+      bottom: 0,
+      left: 0,
+      right: 0,
     },
     footer: {
       flexDirection: 'row',
@@ -69,6 +81,28 @@ export function createCreateListingStyles(colors: AppRestyleTheme['colors']) {
       color: colors.authStubCtaLabel,
       fontWeight: '700',
       fontSize: ms(16),
+    },
+    ctaDock: {
+      position: 'absolute',
+      left: 0,
+      right: 0,
+      bottom: 0,
+      paddingHorizontal: s(10),
+      paddingVertical: vs(10),
+      marginHorizontal: s(14),
+      marginBottom: vs(14),
+      borderRadius: ms(12),
+      backgroundColor: colors.backgroundSurface,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: colors.borderSubtle,
+    },
+    ctaDockRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: s(12),
+    },
+    ctaDockSingle: {
+      width: '100%',
     },
   });
 }

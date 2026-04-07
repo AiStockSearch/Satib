@@ -5,11 +5,95 @@ import * as RN from 'react-native';
 
 import { uiEventBus } from '@/core/events';
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
+import {
+  createLocalMediaItem,
+  initialListingWizardDraft,
+  initialListingWizardState,
+  type ListingWizardState,
+} from '@/features/listing-wizard';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 
 import { CreateListingConnected } from './CreateListing.connected';
 
 let capturedProps: Record<string, unknown> | undefined;
+
+const LEAF_CATEGORY_ID = 'leaf-cat';
+
+const MOCK_CATEGORIES_TREE = {
+  market: 'UZ',
+  version: 1,
+  locale: 'ru',
+  root: {
+    id: 'api-root',
+    title: 'Root',
+    children: [{ id: LEAF_CATEGORY_ID, title: 'Leaf Cat', children: [] }],
+  },
+};
+
+function makeValidStep0State(): ListingWizardState {
+  return {
+    ...initialListingWizardState,
+    draft: {
+      ...initialListingWizardDraft,
+      title: '0123456789012345',
+      categoryPath: [{ id: LEAF_CATEGORY_ID, title: 'Leaf Cat' }],
+      categoryId: LEAF_CATEGORY_ID,
+      subcategoryId: null,
+    },
+  };
+}
+
+/** Шаг 0 валиден + черновик адреса (чтобы «Далее» с шага 1 не блокировался в матричных тестах). */
+function makeValidStep0And1DraftState(): ListingWizardState {
+  const base = makeValidStep0State();
+  const p1 = createLocalMediaItem({ kind: 'photo', localUri: 'file://p1.jpg', meta: { kind: 'photo', uri: 'file://p1.jpg' } });
+  const p2 = createLocalMediaItem({ kind: 'photo', localUri: 'file://p2.jpg', meta: { kind: 'photo', uri: 'file://p2.jpg' } });
+  const p3 = createLocalMediaItem({ kind: 'photo', localUri: 'file://p3.jpg', meta: { kind: 'photo', uri: 'file://p3.jpg' } });
+  return {
+    ...base,
+    draft: {
+      ...base.draft,
+      location: {
+        latitude: 41.311151,
+        longitude: 69.279737,
+        addressLabel: 'Ташкент, ул. Навои, 1',
+      },
+      photoIds: [p1.id, p2.id, p3.id],
+      mediaById: { [p1.id]: p1, [p2.id]: p2, [p3.id]: p3 },
+      description: '0123456789012345678901234567890123456789',
+      priceAmount: '300000',
+    },
+  };
+}
+
+function makeInvalidStep5State(): ListingWizardState {
+  const base = makeValidStep0And1DraftState();
+  return {
+    ...base,
+    stepIndex: 5,
+    draft: {
+      ...base.draft,
+      priceAmount: '',
+      options: { ...base.draft.options, exchangePossible: false, negotiable: false },
+    },
+  };
+}
+
+const mockUseQuery = jest.fn();
+
+jest.mock('@tanstack/react-query', () => ({
+  ...jest.requireActual('@tanstack/react-query'),
+  useQuery: (opts: unknown) => mockUseQuery(opts),
+}));
+
+jest.mock('@/hooks/useSatibRuntimeSettings', () => ({
+  useSatibRuntimeSettings: () => ({
+    market: 'UZ',
+    locale: 'ru',
+    versionTree: '1',
+    versionById: 1,
+  }),
+}));
 
 jest.mock('./CreateListing.screen', () => ({
   CreateListingView: (props: Record<string, unknown>) => {
@@ -47,6 +131,12 @@ describe('CreateListing.connected', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     capturedProps = undefined;
+    mockUseQuery.mockReturnValue({
+      data: MOCK_CATEGORIES_TREE,
+      isLoading: false,
+      isError: false,
+      refetch: jest.fn(),
+    });
     emitSpy = jest.spyOn(uiEventBus, 'emit');
     dimSpy = jest.spyOn(RN, 'useWindowDimensions').mockReturnValue({
       width: 400,
@@ -61,9 +151,10 @@ describe('CreateListing.connected', () => {
     emitSpy.mockRestore();
   });
 
-  function renderScreen() {
+  function renderScreen(options?: { testInitialState?: ListingWizardState }) {
     return render(
       <CreateListingConnected
+        testInitialState={options?.testInitialState}
         navigation={{ goBack: mockGoBack } as never}
         route={{ key: 'cl', name: 'CreateListing' } as never}
       />,
@@ -78,9 +169,21 @@ describe('CreateListing.connected', () => {
     expect(emitSpy).toHaveBeenCalledWith('ui:bottom-tabs:show', undefined);
   });
 
-  it('advances step on primary CTA until last step, then publish shows toast', () => {
+  it('does not advance from step 0 when draft invalid; shows toast', () => {
     renderScreen();
     expect(capturedProps?.stepIndex).toBe(0);
+    expect((capturedProps?.ctaVm as { primaryDisabled?: boolean })?.primaryDisabled).toBe(true);
+    act(() => {
+      (capturedProps?.onPressPrimaryCta as () => void)();
+    });
+    expect(capturedProps?.stepIndex).toBe(0);
+    expect(jest.mocked(showBriefHintToast)).toHaveBeenCalledTimes(1);
+  });
+
+  it('advances step on primary CTA until last step, then publish shows toast', () => {
+    renderScreen({ testInitialState: makeValidStep0And1DraftState() });
+    expect(capturedProps?.stepIndex).toBe(0);
+    expect((capturedProps?.ctaVm as { primaryDisabled?: boolean })?.primaryDisabled).toBe(false);
 
     for (let i = 0; i < 6; i += 1) {
       act(() => {
@@ -96,19 +199,65 @@ describe('CreateListing.connected', () => {
     expect(jest.mocked(showBriefHintToast)).toHaveBeenCalledTimes(1);
   });
 
-  it('syncs step from viewability (WIZARD_GO_STEP)', () => {
+  it('blocks viewability swipe away from step 0 until step 0 is valid', () => {
     renderScreen();
     act(() => {
       (capturedProps?.onViewableItemsChanged as (i: { viewableItems: { index: number | null }[] }) => void)({
         viewableItems: [{ index: 3 }],
       });
     });
-    expect(capturedProps?.stepIndex).toBe(3);
+    expect(capturedProps?.stepIndex).toBe(0);
+  });
+
+  it('does not advance from step 1 when address invalid; shows toast', () => {
+    renderScreen({ testInitialState: makeValidStep0State() });
+    act(() => {
+      (capturedProps?.onPressPrimaryCta as () => void)();
+    });
+    expect(capturedProps?.stepIndex).toBe(1);
+    expect((capturedProps?.ctaVm as { primaryDisabled?: boolean })?.primaryDisabled).toBe(true);
+    act(() => {
+      (capturedProps?.onPressPrimaryCta as () => void)();
+    });
+    expect(capturedProps?.stepIndex).toBe(1);
+    expect(jest.mocked(showBriefHintToast)).toHaveBeenCalled();
+  });
+
+  it('does not advance from step 5 when price/flags invalid; CTA disabled', () => {
+    renderScreen({ testInitialState: makeInvalidStep5State() });
+    expect(capturedProps?.stepIndex).toBe(5);
+    expect((capturedProps?.ctaVm as { primaryDisabled?: boolean })?.primaryDisabled).toBe(true);
+    act(() => {
+      (capturedProps?.onPressPrimaryCta as () => void)();
+    });
+    expect(capturedProps?.stepIndex).toBe(5);
+  });
+
+  it('blocks viewability swipe from step 1 to step 2 until step 1 is valid', () => {
+    renderScreen({
+      testInitialState: { ...makeValidStep0State(), stepIndex: 1 },
+    });
+    act(() => {
+      (capturedProps?.onViewableItemsChanged as (i: { viewableItems: { index: number | null }[] }) => void)({
+        viewableItems: [{ index: 2 }],
+      });
+    });
+    expect(capturedProps?.stepIndex).toBe(1);
+  });
+
+  it('syncs step from viewability to first blocked step (guards)', () => {
+    renderScreen({ testInitialState: makeValidStep0State() });
+    act(() => {
+      (capturedProps?.onViewableItemsChanged as (i: { viewableItems: { index: number | null }[] }) => void)({
+        viewableItems: [{ index: 3 }],
+      });
+    });
+    expect(capturedProps?.stepIndex).toBe(1);
   });
 
   it('header back goes back from step 0', () => {
     renderScreen();
-    expect(capturedProps?.showSecondaryCta).toBe(false);
+    expect((capturedProps?.ctaVm as { showSecondary?: boolean })?.showSecondary).toBe(false);
     act(() => {
       (capturedProps?.onPressHeaderBack as () => void)();
     });
@@ -116,12 +265,12 @@ describe('CreateListing.connected', () => {
   });
 
   it('header back decrements step when not on first step', () => {
-    renderScreen();
+    renderScreen({ testInitialState: makeValidStep0State() });
     act(() => {
       (capturedProps?.onPressPrimaryCta as () => void)();
     });
     expect(capturedProps?.stepIndex).toBe(1);
-    expect(capturedProps?.showSecondaryCta).toBe(true);
+    expect((capturedProps?.ctaVm as { showSecondary?: boolean })?.showSecondary).toBe(false);
     act(() => {
       (capturedProps?.onPressHeaderBack as () => void)();
     });
@@ -129,14 +278,15 @@ describe('CreateListing.connected', () => {
     expect(mockGoBack).not.toHaveBeenCalled();
   });
 
-  it('footer secondary CTA dispatches WIZARD_BACK', () => {
-    renderScreen();
+  it('does not show footer back on step 1; only header goes to previous step', () => {
+    renderScreen({ testInitialState: makeValidStep0State() });
     act(() => {
       (capturedProps?.onPressPrimaryCta as () => void)();
     });
     expect(capturedProps?.stepIndex).toBe(1);
+    expect((capturedProps?.ctaVm as { showSecondary?: boolean })?.showSecondary).toBe(false);
     act(() => {
-      (capturedProps?.onPressSecondaryCta as () => void)();
+      (capturedProps?.onPressHeaderBack as () => void)();
     });
     expect(capturedProps?.stepIndex).toBe(0);
     expect(mockGoBack).not.toHaveBeenCalled();
@@ -230,7 +380,7 @@ describe('CreateListing.connected', () => {
     });
 
     it('on step > 0 dispatches WIZARD_BACK and does not goBack', () => {
-      renderScreen();
+      renderScreen({ testInitialState: makeValidStep0State() });
       act(() => {
         (capturedProps?.onPressPrimaryCta as () => void)();
       });

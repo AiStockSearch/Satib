@@ -27,7 +27,7 @@ import { ReviewsScreen } from '@/screens/Reviews';
 import { ChatDialogScreen } from '@/screens/ChatDialog/ChatDialog.connected';
 import { PaymentsScreen } from '@/screens/Payments';
 import { MyWalletScreen } from '@/screens/MyWallet';
-import { CreateListingConnected } from '@/screens/CreateListing';
+import { CreateListingFlowStack } from '@/screens/CreateListing';
 import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
 const options = { headerShown: false };
 
@@ -115,7 +115,8 @@ export function AppNavigator() {
       <Stack.Screen name={APP_ROUTER.Contacts} component={ContactsScreen} options={options} />
       <Stack.Screen name={APP_ROUTER.About} component={AboutScreen} options={options} />
       <Stack.Screen name={APP_ROUTER.Notifications} component={NotificationsScreen} options={options} />
-      <Stack.Screen name={APP_ROUTER.CreateListing} component={CreateListingConnected} options={options} />
+      {/* CreateListing: нижние табы скрываются через useFocusEffect + bottomTabsVisibilityLock (модалки не должны снова «показывать» табы). */}
+      <Stack.Screen name={APP_ROUTER.CreateListing} component={CreateListingFlowStack} options={options} />
     </Stack.Navigator>
   );
 }

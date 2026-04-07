@@ -1,0 +1,70 @@
+import { StyleSheet } from 'react-native';
+
+import type { AppRestyleTheme } from '@/theme';
+import { ms, s, vs } from '@/utils/scale';
+
+export function createMapsSelectWizardStyles(colors: AppRestyleTheme['colors']) {
+  return StyleSheet.create({
+    root: {
+      flex: 1,
+    },
+    searchOverlay: {
+      position: 'absolute',
+      left: s(10),
+      right: s(10),
+      zIndex: 2,
+    },
+    searchWrap: {
+      zIndex: 2,
+    },
+    suggestionsList: {
+      maxHeight: vs(180),
+      borderRadius: ms(12),
+      backgroundColor: colors.backgroundSurface,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: colors.borderSubtle,
+    },
+    suggestionRow: {
+      paddingVertical: vs(10),
+      paddingHorizontal: s(12),
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderBottomColor: colors.borderSubtle,
+    },
+    suggestionPrimary: {
+      fontSize: ms(15),
+      color: colors.figmaTextPrimary,
+      fontWeight: '600',
+    },
+    suggestionSecondary: {
+      marginTop: vs(2),
+      fontSize: ms(13),
+      color: colors.figmaTextSecondary,
+    },
+    mapWrap: {
+      flex: 1,
+    },
+    map: {
+      flex: 1,
+    },
+    myLocationBtn: {
+      position: 'absolute',
+      right: s(12),
+      bottom: s(172),
+      width: s(44),
+      height: s(44),
+      borderRadius: ms(22),
+      borderWidth: StyleSheet.hairlineWidth,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    myLocationGlyph: {
+      fontSize: ms(18),
+      fontWeight: '700',
+    },
+    loadingHint: {
+      fontSize: ms(13),
+      color: colors.figmaTextTertiary,
+    },
+  });
+}
+

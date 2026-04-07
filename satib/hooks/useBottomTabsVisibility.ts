@@ -1,13 +1,14 @@
 import { useCallback } from 'react';
-import { uiEventBus } from '@/core/events';
+
+import { bottomTabsAcquireHidden, bottomTabsReleaseHidden } from '@/utils/bottomTabsVisibilityLock';
 
 export function useBottomTabsVisibility() {
   const hideBottomTabs = useCallback(() => {
-    uiEventBus.emit('ui:bottom-tabs:hide', undefined);
+    bottomTabsAcquireHidden();
   }, []);
 
   const showBottomTabs = useCallback(() => {
-    uiEventBus.emit('ui:bottom-tabs:show', undefined);
+    bottomTabsReleaseHidden();
   }, []);
 
   return { hideBottomTabs, showBottomTabs };

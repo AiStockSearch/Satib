@@ -1,5 +1,5 @@
 import { createAuthenticatedAxiosClient } from '@/api/http/axiosClient';
-import { getCategoryByIdPath, getCategoriesTreePath } from '@/api/categories/categoriesEndpoints';
+import { getCategoryByIdPath, getCategoriesTreePath, getCategorySchemaPath } from '@/api/categories/categoriesEndpoints';
 
 type CategoriesApiDeps = {
   baseUrl?: string | null;
@@ -37,6 +37,33 @@ type CategoryCardDto = {
   breadcrumbs: Array<{ id: string; slug: string; title: string }>;
 };
 
+export type CategoryAttrOptionDto = {
+  value: string;
+  translations: Record<string, string>;
+};
+
+type CategoryAttrCommonDto = {
+  code: string;
+  order?: number;
+  title: Record<string, string>;
+  is_required?: boolean;
+  hidden?: boolean;
+  deprecated?: boolean;
+};
+
+export type CategoryAttrDto =
+  | (CategoryAttrCommonDto & { type: 'select'; options: CategoryAttrOptionDto[] })
+  | (CategoryAttrCommonDto & { type: 'multiselect'; options: CategoryAttrOptionDto[] })
+  | (CategoryAttrCommonDto & { type: 'text'; min_length?: number; max_length?: number })
+  | (CategoryAttrCommonDto & { type: 'integer'; min?: number; max?: number })
+  | (CategoryAttrCommonDto & { type: 'decimal'; min?: number; max?: number; precision?: number })
+  | (CategoryAttrCommonDto & { type: 'bool' });
+
+export type GetCategorySchemaResponseDto = {
+  category_id: string;
+  schema: CategoryAttrDto[];
+};
+
 export type GetCategoriesTreeParams = {
   market: string;
   locale: string;
@@ -57,6 +84,12 @@ export type GetCategoryByIdParams = {
   market: string;
   locale: string;
   version?: number;
+};
+
+export type GetCategorySchemaParams = {
+  id: string;
+  /** `lang` в query (пример: `ru`, `uz`). */
+  lang?: string;
 };
 
 function normalizeCategoryTreeNode(input: unknown, depth: number, maxDepth: number): CategoryTreeNodeDto {
@@ -147,9 +180,17 @@ export function createCategoriesApi(deps: CategoriesApiDeps = {}) {
     return normalizeCategoryCardResponse(params.id, resp.data);
   }
 
+  async function getCategorySchema(params: GetCategorySchemaParams): Promise<GetCategorySchemaResponseDto> {
+    const resp = await http.get<GetCategorySchemaResponseDto>(getCategorySchemaPath(params.id), {
+      params: { lang: params.lang },
+    });
+    return resp.data;
+  }
+
   return {
     getCategoriesTree,
     getCategoryById,
+    getCategorySchema,
   };
 }
 
