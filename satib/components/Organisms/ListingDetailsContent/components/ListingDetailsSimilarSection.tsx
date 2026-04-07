@@ -23,13 +23,15 @@ const SimilarCard = memo(function SimilarCard({
   item,
   onPress,
   sx,
+  readOnly,
 }: {
   item: SimilarListingModel;
   onPress: (id: string) => void;
   sx: SimilarCardStyles;
+  readOnly?: boolean;
 }) {
-  return (
-    <Pressable style={sx.similarCard} onPress={() => onPress(item.id)}>
+  const content = (
+    <>
       <AppImage
         source={{ uri: item.imageUri }}
         containerStyle={sx.similarImage}
@@ -45,6 +47,13 @@ const SimilarCard = memo(function SimilarCard({
       <Typography variant='caption' style={sx.similarLocation} numberOfLines={1}>
         {item.locationText}
       </Typography>
+    </>
+  );
+
+  if (readOnly) return <View style={sx.similarCard}>{content}</View>;
+  return (
+    <Pressable style={sx.similarCard} onPress={() => onPress(item.id)}>
+      {content}
     </Pressable>
   );
 });
@@ -54,6 +63,7 @@ type Props = {
   emptyMessage: string;
   similarItems: SimilarListingModel[];
   onPressSimilarItem: (id: string) => void;
+  readOnly?: boolean;
 };
 
 export const ListingDetailsSimilarSection = memo(function ListingDetailsSimilarSection({
@@ -61,6 +71,7 @@ export const ListingDetailsSimilarSection = memo(function ListingDetailsSimilarS
   emptyMessage,
   similarItems,
   onPressSimilarItem,
+  readOnly,
 }: Props) {
   const safeSimilarItems = similarItems ?? [];
   const theme = useTheme<AppRestyleTheme>();
@@ -130,7 +141,7 @@ export const ListingDetailsSimilarSection = memo(function ListingDetailsSimilarS
       ) : (
         <View style={styles.similarGrid}>
           {safeSimilarItems.map((item) => (
-            <SimilarCard key={item.id} item={item} onPress={onPressSimilarItem} sx={cardSx} />
+            <SimilarCard key={item.id} item={item} onPress={onPressSimilarItem} sx={cardSx} readOnly={readOnly} />
           ))}
         </View>
       )}

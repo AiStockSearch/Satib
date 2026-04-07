@@ -30,6 +30,8 @@ type Props = {
   onSubmitQuestion: (message: string, options?: AskSellerSubmitOptions) => void | Promise<void>;
   listingMetaLine: string;
   onPressLeaveReview: () => void;
+  mode?: 'interactive' | 'readOnly';
+  readOnlyHint?: string;
 };
 
 export const ListingDetailsAskSection = memo(function ListingDetailsAskSection({
@@ -46,6 +48,8 @@ export const ListingDetailsAskSection = memo(function ListingDetailsAskSection({
   onSubmitQuestion,
   listingMetaLine,
   onPressLeaveReview,
+  mode = 'interactive',
+  readOnlyHint,
 }: Props) {
   const theme = useTheme<AppRestyleTheme>();
   const shared = useListingDetailsSharedStyles();
@@ -56,6 +60,7 @@ export const ListingDetailsAskSection = memo(function ListingDetailsAskSection({
       listingMetaLine={listingMetaLine}
       leaveReviewLabel={leaveReviewLabel}
       onPressLeaveReview={onPressLeaveReview}
+      hideLeaveReview={mode === 'readOnly'}
     />
   );
 
@@ -77,13 +82,22 @@ export const ListingDetailsAskSection = memo(function ListingDetailsAskSection({
 
   return (
     <View style={shared.section}>
-      <ListingDetailsAskCompose
-        questionTitle={questionTitle}
-        sectionTitleStyle={sectionStyles.sectionTitle}
-        inputPlaceholder={inputPlaceholder}
-        quickQuestions={quickQuestions}
-        onSubmitQuestion={onSubmitQuestion}
-      />
+      {mode === 'readOnly' ? (
+        <>
+          <Typography weight='bold' style={sectionStyles.sectionTitle}>
+            {questionTitle}
+          </Typography>
+          {readOnlyHint ? <Typography variant="caption">{readOnlyHint}</Typography> : null}
+        </>
+      ) : (
+        <ListingDetailsAskCompose
+          questionTitle={questionTitle}
+          sectionTitleStyle={sectionStyles.sectionTitle}
+          inputPlaceholder={inputPlaceholder}
+          quickQuestions={quickQuestions}
+          onSubmitQuestion={onSubmitQuestion}
+        />
+      )}
       {footer}
     </View>
   );

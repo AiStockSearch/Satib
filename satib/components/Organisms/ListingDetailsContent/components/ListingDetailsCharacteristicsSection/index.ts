@@ -1,0 +1,2 @@
+export { ListingDetailsCharacteristicsSection } from './ListingDetailsCharacteristicsSection';
+

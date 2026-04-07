@@ -1,5 +1,5 @@
 import React, { memo, useMemo } from 'react';
-import { SectionList, StyleSheet } from 'react-native';
+import { SectionList, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
 import type { AppRestyleTheme } from '@/theme';
@@ -18,6 +18,7 @@ import {
 } from './components';
 
 export const ListingDetailsContent = memo(function ListingDetailsContent({
+  mode = 'details',
   listingDetailsUiCopy: u,
   statusTags,
   title,
@@ -27,16 +28,20 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
   onPressCall,
   onPressChat,
   onPressOpenMap,
+  onPressEditLocation,
   description,
   isDescriptionExpanded,
   onToggleDescription,
   onPressDescriptionImage,
+  onPressEditDescription,
   characteristics,
   isAllCharacteristicsExpanded,
   onPressAllCharacteristics,
+  onPressEditCharacteristics,
   seller,
   onPressSeller,
   onPressSellerReviews,
+  onPressEditSeller,
   questionTitle,
   existingChatSectionTitle,
   openExistingChatLabel,
@@ -46,9 +51,11 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
   onSubmitQuestion,
   listingMetaLine,
   onPressLeaveReview,
+  askReadOnlyHint,
   similarTitle,
   similarItems,
   onPressSimilarItem,
+  similarReadOnly,
   images,
   onActiveImageChange,
   activeImageIndex,
@@ -65,6 +72,7 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
           gap: vs(1),
           paddingBottom: vs(24),
         },
+        renderSectionFooter: { height: vs(120) },
       }),
     [theme]
   );
@@ -78,7 +86,7 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
     { key: 'seller', data: ['seller'] },
     { key: 'ask', data: ['ask'] },
     { key: 'similar', data: ['similar'] },
-  ];
+  ]
 
   return (
     <SectionList
@@ -88,10 +96,17 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
       stickySectionHeadersEnabled={false}
       showsVerticalScrollIndicator={false}
       keyboardShouldPersistTaps='handled'
+      // renderSectionFooter={() => <View style={listStyles.renderSectionFooter} />}
       keyboardDismissMode='on-drag'
       contentContainerStyle={listStyles.sectionListContent}
       renderSectionHeader={() => null}
       renderItem={({ section }) => {
+        if(mode == 'previewEdit'&& section.key == 'ask') {
+          return <View  />;
+        }
+        if(mode == 'previewEdit'&& section.key == 'similar') {
+          return <View style={listStyles.renderSectionFooter}  />;
+        }
         if (section.key === 'hero') {
           return (
             <ListingDetailsHeroSection
@@ -129,6 +144,12 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
               addressLine={locationAddressLine}
               hasCoordinates={hasListingCoordinates}
               onPressOpenMap={onPressOpenMap}
+              headerAction={
+                mode === 'previewEdit' && onPressEditLocation
+                  ? { label: u.editSectionLabel, onPress: onPressEditLocation, testID: 'listing-preview-edit-location' }
+                  : undefined
+              }
+              hideOpenMapLink={mode === 'previewEdit'}
             />
           );
         }
@@ -144,6 +165,11 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
               onToggleDescription={onToggleDescription}
               onPressDescriptionImage={onPressDescriptionImage}
               descriptionImageOpenPreviewA11yLabel={u.descriptionImageOpenPreviewA11yLabel}
+              headerAction={
+                mode === 'previewEdit' && onPressEditDescription
+                  ? { label: u.editSectionLabel, onPress: onPressEditDescription, testID: 'listing-preview-edit-description' }
+                  : undefined
+              }
             />
           );
         }
@@ -156,6 +182,15 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
               characteristics={characteristics}
               isExpanded={isAllCharacteristicsExpanded}
               onPressAllCharacteristics={onPressAllCharacteristics}
+              headerAction={
+                mode === 'previewEdit' && onPressEditCharacteristics
+                  ? {
+                      label: u.editSectionLabel,
+                      onPress: onPressEditCharacteristics,
+                      testID: 'listing-preview-edit-characteristics',
+                    }
+                  : undefined
+              }
             />
           );
         }
@@ -170,6 +205,12 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
               seller={seller}
               onPressSeller={onPressSeller}
               onPressReviews={onPressSellerReviews}
+              headerAction={
+                mode === 'previewEdit' && onPressEditSeller
+                  ? { label: u.editSectionLabel, onPress: onPressEditSeller, testID: 'listing-preview-edit-seller' }
+                  : undefined
+              }
+              reviewsDisabled={mode === 'previewEdit'}
             />
           );
         }
@@ -197,6 +238,8 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
               onSubmitQuestion={onSubmitQuestion}
               listingMetaLine={listingMetaLine}
               onPressLeaveReview={onPressLeaveReview}
+              mode={mode === 'previewEdit' ? 'readOnly' : 'interactive'}
+              readOnlyHint={mode === 'previewEdit' ? askReadOnlyHint : undefined}
             />
           );
         }
@@ -206,6 +249,7 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
             emptyMessage={u.similarEmptyMessage}
             similarItems={similarItems}
             onPressSimilarItem={onPressSimilarItem}
+            readOnly={mode === 'previewEdit' ? true : similarReadOnly}
           />
         );
       }}

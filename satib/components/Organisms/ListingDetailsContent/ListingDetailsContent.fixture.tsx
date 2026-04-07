@@ -4,6 +4,7 @@ import { ListingDetailsContent } from './ListingDetailsContent';
 import type { ListingDetailsUiCopy } from './ListingDetailsContent.types';
 
 const fixtureListingDetailsUiCopy: ListingDetailsUiCopy = {
+  editSectionLabel: 'Редактировать',
   mainCallLabel: 'Позвонить',
   mainChatLabel: 'Написать',
   locationSectionTitle: 'Расположение',

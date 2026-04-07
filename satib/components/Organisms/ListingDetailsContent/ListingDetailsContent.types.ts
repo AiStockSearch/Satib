@@ -43,6 +43,7 @@ export type ListingMetaModel = {
  * Организмы не вызывают useLingui для этих подписей.
  */
 export type ListingDetailsUiCopy = {
+  editSectionLabel: string;
   mainCallLabel: string;
   mainChatLabel: string;
   locationSectionTitle: string;
@@ -122,6 +123,8 @@ export type ListingDetailsAskExistingChatPreview = {
 };
 
 export type ListingDetailsContentProps = {
+  /** Вариант рендера: details (по умолчанию) или preview-edit (скрывает интерактив в отдельных секциях). */
+  mode?: 'details' | 'previewEdit';
   listingDetailsUiCopy: ListingDetailsUiCopy;
   statusTags: string[];
   title: string;
@@ -133,16 +136,20 @@ export type ListingDetailsContentProps = {
   onPressCall: () => void;
   onPressChat: () => void;
   onPressOpenMap: () => void;
+  onPressEditLocation?: () => void;
   description: string;
   isDescriptionExpanded: boolean;
   onToggleDescription: () => void;
   onPressDescriptionImage: (uri: string) => void;
+  onPressEditDescription?: () => void;
   characteristics: ListingCharacteristicModel[];
   isAllCharacteristicsExpanded: boolean;
   onPressAllCharacteristics: () => void;
+  onPressEditCharacteristics?: () => void;
   seller: ListingSellerModel;
   onPressSeller: () => void;
   onPressSellerReviews: () => void;
+  onPressEditSeller?: () => void;
   questionTitle: string;
   /** Заголовок секции, когда чат по объявлению уже есть (превью переписки). */
   existingChatSectionTitle: string;
@@ -156,9 +163,13 @@ export type ListingDetailsContentProps = {
   /** Готовая строка «№ … • дата • просмотры» из connected (Lingui + locale). */
   listingMetaLine: string;
   onPressLeaveReview: () => void;
+  /** Текстовый хинт для read-only предпросмотра в секции «Спросите у продавца» */
+  askReadOnlyHint?: string;
   similarTitle: string;
   similarItems: SimilarListingModel[];
   onPressSimilarItem: (id: string) => void;
+  /** Если true — карточки похожих только для просмотра (без тапа) */
+  similarReadOnly?: boolean;
   images: ListingImageModel[];
   onActiveImageChange: (index: number) => void;
   activeImageIndex: number;
