@@ -11,6 +11,8 @@ export type AppTextFieldHandle = {
 
 export type AppTextFieldProps = {
   label?: string;
+  /** Доп. стили подписи над полем (поверх темы). */
+  labelStyle?: StyleProp<TextStyle>;
   fakePlaceholder?: boolean;
   value: string;
   placeholder?: string;

@@ -104,6 +104,7 @@ function createBaseStyles() {
 const AppTextFieldInner = forwardRef(function AppTextFieldInner(
   {
     label,
+    labelStyle,
     value,
     placeholder = '',
     placeholderTextColor,
@@ -236,7 +237,9 @@ const AppTextFieldInner = forwardRef(function AppTextFieldInner(
   return (
     <View style={base.root} testID={testID}>
       <View style={base.field}>
-        {!fakePlaceholder && <Typography style={themed.label}>{label}</Typography>}
+        {!fakePlaceholder && label != null ? (
+          <Typography style={[themed.label, labelStyle]}>{label}</Typography>
+        ) : null}
 
         <Pressable
           testID={`${testID}.inputRow`}

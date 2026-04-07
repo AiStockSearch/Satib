@@ -49,10 +49,14 @@ export function SearchableListModalConnected({
   const [localSelectedIds, setLocalSelectedIds] = React.useState<string[]>(selectedIds ?? []);
 
   React.useEffect(() => {
+    // In multi-select we keep a local "draft" while modal is open and only
+    // sync from outside when opening/closing. Otherwise selection feels laggy
+    // because parent state is only committed on "Apply".
+    if (mode === 'multi' && visible) return;
     if (selectedIds) {
       setLocalSelectedIds(selectedIds);
     }
-  }, [selectedIds]);
+  }, [mode, selectedIds, visible]);
 
   React.useEffect(() => {
     if (!visible) return;
@@ -61,7 +65,7 @@ export function SearchableListModalConnected({
   }, [defaultSearchValue, searchValue, selectedIds, visible]);
 
   const query = searchValue ?? localQuery;
-  const activeSelectedIds = selectedIds ?? localSelectedIds;
+  const activeSelectedIds = mode === 'multi' ? localSelectedIds : (selectedIds ?? localSelectedIds);
   const selectionRef = React.useRef<string[]>(activeSelectedIds);
   const queryRef = React.useRef<string>(query);
 
@@ -83,11 +87,11 @@ export function SearchableListModalConnected({
 
   const emitSelection = React.useCallback((nextSelectedIds: string[]) => {
     selectionRef.current = nextSelectedIds;
-    if (!selectedIds) {
+    if (mode === 'multi' || !selectedIds) {
       setLocalSelectedIds(nextSelectedIds);
     }
     onChangeSelection?.(nextSelectedIds);
-  }, [onChangeSelection, selectedIds]);
+  }, [mode, onChangeSelection, selectedIds]);
 
   const handleSearchChange = React.useCallback((nextQuery: string) => {
     queryRef.current = nextQuery;
@@ -109,12 +113,13 @@ export function SearchableListModalConnected({
       return;
     }
 
-    const exists = activeSelectedIds.includes(id);
+    const currentSelectedIds = selectionRef.current;
+    const exists = currentSelectedIds.includes(id);
     const next = exists
-      ? activeSelectedIds.filter((selectedId) => selectedId !== id)
-      : [...activeSelectedIds, id];
+      ? currentSelectedIds.filter((selectedId) => selectedId !== id)
+      : [...currentSelectedIds, id];
     emitSelection(next);
-  }, [activeSelectedIds, emitSelection, filteredItems, mode, onClose, onSubmitSelection]);
+  }, [emitSelection, filteredItems, mode, onClose, onSubmitSelection]);
 
   const handleSubmit = React.useCallback(() => {
     const payload: SearchSubmitPayload = {
