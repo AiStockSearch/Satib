@@ -2,9 +2,19 @@
 import React from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import type { ListingWizardCategoryNode } from '@/features/listing-wizard';
 import type { CategoryFiltersViewModel } from './CategoryFilters.types';
 import { CategoryFiltersWrapper } from './CategoryFilters.wrapper';
 import { DIAGONAL_OPTIONS } from './CategoryFilters.constants';
+
+const MOCK_CATEGORY_TREE: ListingWizardCategoryNode = {
+  id: 'root',
+  title: 'Root',
+  children: [
+    { id: 'monoblocks', title: 'Моноблоки', children: [] },
+    { id: 'laptops', title: 'Ноутбуки', children: [] },
+  ],
+};
 
 const vm: CategoryFiltersViewModel = {
   title: 'Фильтры',
@@ -31,6 +41,15 @@ const vm: CategoryFiltersViewModel = {
   byGeolocationLabel: 'Определить по геолокации',
   selectedCategory: 'Моноблоки',
   selectedLocation: 'Ташкент, Мирабадский р-н',
+  subcategoryRowLabel: 'Подкатегория',
+  refineCategoryRowLabel: 'Уточнение',
+  categorySelectPlaceholder: 'Выберите',
+  categoryModalSlot0Title: 'Выбор категории',
+  categoryModalSlot1Title: 'Выбор подкатегории',
+  categoryModalSlot2Title: 'Уточнение категории',
+  categorySearchPlaceholder: 'Поиск по категориям…',
+  categoryTreeErrorTitle: 'Не удалось загрузить категории',
+  modalCloseLabel: 'Закрыть',
 };
 
 const initialValues = {
@@ -64,6 +83,10 @@ export default {
     <WithProviders>
       <CategoryFiltersWrapper
         vm={vm}
+        categoryTreeRoot={MOCK_CATEGORY_TREE}
+        categoryTreeLoading={false}
+        categoryTreeError={false}
+        onCategoryTreeRetry={() => undefined}
         diagonalOptions={DIAGONAL_OPTIONS}
         initialValues={initialValues}
         pickedMap={undefined}
@@ -72,6 +95,7 @@ export default {
         onClose={() => undefined}
         onApplyDraft={() => undefined}
         onClear={() => undefined}
+        onCategorySlotBlocked={() => undefined}
       />
     </WithProviders>
   ),
@@ -79,6 +103,10 @@ export default {
     <WithProviders>
       <CategoryFiltersWrapper
         vm={vm}
+        categoryTreeRoot={MOCK_CATEGORY_TREE}
+        categoryTreeLoading={false}
+        categoryTreeError={false}
+        onCategoryTreeRetry={() => undefined}
         diagonalOptions={DIAGONAL_OPTIONS}
         initialValues={initialValues}
         pickedMap={{ lat: 55.7558, lng: 37.6173, address: 'Москва, центр', source: 'yandex' }}
@@ -87,6 +115,7 @@ export default {
         onClose={() => undefined}
         onApplyDraft={() => undefined}
         onClear={() => undefined}
+        onCategorySlotBlocked={() => undefined}
       />
     </WithProviders>
   ),

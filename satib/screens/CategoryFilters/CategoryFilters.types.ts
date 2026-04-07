@@ -1,11 +1,23 @@
+import type { ListingWizardCategoryNode, ListingWizardCategorySegment } from '@/features/listing-wizard';
 import type { CategoryFiltersInitialValues } from '@/utils/searchFilters';
 import type { ApplyPayloadInput } from '@/screens/CategoryFilters/utils/categoryFiltersViewUtils';
+
+export type CategoryFiltersFormValues = Omit<ApplyPayloadInput, 'selectedCategory'> & {
+  categoryPath: ListingWizardCategorySegment[];
+  categoryLegacyDisplay: string;
+};
 
 export type CategoryFiltersViewModel = {
   title: string;
   clearLabel: string;
   applyLabel: string;
   categoryLabel: string;
+  subcategoryRowLabel: string;
+  refineCategoryRowLabel: string;
+  categorySelectPlaceholder: string;
+  categoryModalSlot0Title: string;
+  categoryModalSlot1Title: string;
+  categoryModalSlot2Title: string;
   locationLabel: string;
   priceLabel: string;
   conditionLabel: string;
@@ -26,19 +38,22 @@ export type CategoryFiltersViewModel = {
   byGeolocationLabel: string;
   selectedCategory: string;
   selectedLocation: string;
+  categorySearchPlaceholder: string;
+  categoryTreeErrorTitle: string;
+  modalCloseLabel: string;
 };
 
 export type CategoryFiltersViewProps = {
   vm: CategoryFiltersViewModel;
   diagonalOptions: string[];
-  values: ApplyPayloadInput;
+  values: CategoryFiltersFormValues;
   isDiagonalExpanded: boolean;
   isRatingExpanded: boolean;
   isManufacturerExpanded: boolean;
   isModelExpanded: boolean;
   manufacturerSummary: string;
   modelSummary: string;
-  onOpenCategoryModal: () => void;
+  onOpenCategorySlot: (slot: 0 | 1 | 2) => void;
   onOpenLocationSourceModal: () => void;
   onSetMinPrice: (value: string) => void;
   onSetMaxPrice: (value: string) => void;
@@ -60,8 +75,14 @@ export type CategoryFiltersViewProps = {
   onClear: () => void;
 };
 
+export type CategoryFiltersSlotBlockedReason = 'need_category' | 'need_depth';
+
 export type CategoryFiltersWrapperProps = {
   vm: CategoryFiltersViewModel;
+  categoryTreeRoot: ListingWizardCategoryNode | null;
+  categoryTreeLoading: boolean;
+  categoryTreeError: boolean;
+  onCategoryTreeRetry: () => void;
   diagonalOptions: string[];
   initialValues: CategoryFiltersInitialValues;
   pickedMap:
@@ -77,4 +98,5 @@ export type CategoryFiltersWrapperProps = {
   onClose: () => void;
   onApplyDraft: (payload: ApplyPayloadInput) => void;
   onClear: () => void;
+  onCategorySlotBlocked: (reason: CategoryFiltersSlotBlockedReason) => void;
 };

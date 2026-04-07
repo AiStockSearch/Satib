@@ -26,10 +26,10 @@ describe('useCategoryFiltersState reducer', () => {
     const state = createCategoryFiltersState(initialValues);
     const next = categoryFiltersStateReducer(state, {
       type: 'patch',
-      payload: { selectedCategory: 'Ноутбуки', exchangeEnabled: true },
+      payload: { categoryLegacyDisplay: 'Ноутбуки', exchangeEnabled: true },
     });
 
-    expect(next.selectedCategory).toBe('Ноутбуки');
+    expect(next.categoryLegacyDisplay).toBe('Ноутбуки');
     expect(next.exchangeEnabled).toBe(true);
     expect(next.selectedLocation).toBe('Ташкент');
   });
@@ -47,7 +47,8 @@ describe('useCategoryFiltersState reducer', () => {
 
     expect(reset.minPrice).toBe('');
     expect(reset.mapAddress).toBe('');
-    expect(reset.selectedCategory).toBe('Моноблоки');
+    expect(reset.categoryLegacyDisplay).toBe('Моноблоки');
+    expect(reset.categoryPath).toEqual([]);
   });
 
   it('applies picked map payload', () => {

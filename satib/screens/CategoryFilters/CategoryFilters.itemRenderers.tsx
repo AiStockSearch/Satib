@@ -28,7 +28,7 @@ type RenderContext = {
   manufacturerSummary: string;
   modelSummary: string;
   categoryFilterPrimaryTextColor: string;
-  onOpenCategoryModal: () => void;
+  onOpenCategorySlot: (slot: 0 | 1 | 2) => void;
   onOpenLocationSourceModal: () => void;
   onSetMinPrice: (value: string) => void;
   onSetMaxPrice: (value: string) => void;
@@ -61,7 +61,7 @@ export function createCategoryFiltersItemRenderers(ctx: RenderContext): Renderer
     manufacturerSummary,
     modelSummary,
     categoryFilterPrimaryTextColor,
-    onOpenCategoryModal,
+    onOpenCategorySlot,
     onOpenLocationSourceModal,
     onSetMinPrice,
     onSetMaxPrice,
@@ -80,7 +80,8 @@ export function createCategoryFiltersItemRenderers(ctx: RenderContext): Renderer
     onSetExchangeEnabled,
   } = ctx;
   const {
-    selectedCategory,
+    categoryPath,
+    categoryLegacyDisplay,
     selectedLocation,
     minPrice,
     maxPrice,
@@ -93,15 +94,46 @@ export function createCategoryFiltersItemRenderers(ctx: RenderContext): Renderer
     exchangeEnabled,
   } = values;
 
+  const categoryPrimaryValue =
+    (categoryPath[0]?.title ?? categoryLegacyDisplay) || vm.categorySelectPlaceholder;
+  const subcategoryValue =
+    categoryPath.length > 1
+      ? categoryPath[categoryPath.length - 1]!.title
+      : vm.categorySelectPlaceholder;
+  const showRefineRow = categoryPath.length > 2;
+  const refineValue =
+    showRefineRow
+      ? categoryPath
+          .slice(1, -1)
+          .map((s) => s.title)
+          .join(' · ')
+      : '';
+  const subcategoryDisabled = categoryPath.length < 1;
+
   return {
     category: () => (
       <View style={styles.rowBlock}>
         <FilterSelectField
           label={vm.categoryLabel}
-          value={selectedCategory}
+          value={categoryPrimaryValue}
           testID='category-filters-select-category'
-          onPress={onOpenCategoryModal}
+          onPress={() => onOpenCategorySlot(0)}
         />
+        <FilterSelectField
+          label={vm.subcategoryRowLabel}
+          value={subcategoryValue}
+          testID='category-filters-select-subcategory'
+          disabled={subcategoryDisabled}
+          onPress={() => onOpenCategorySlot(1)}
+        />
+        {showRefineRow ? (
+          <FilterSelectField
+            label={vm.refineCategoryRowLabel}
+            value={refineValue || vm.categorySelectPlaceholder}
+            testID='category-filters-select-refine'
+            onPress={() => onOpenCategorySlot(2)}
+          />
+        ) : null}
       </View>
     ),
     location: () => (

@@ -27,5 +27,14 @@ export function buildCategoryFiltersVm(i18n: I18n): CategoryFiltersViewModel {
     byGeolocationLabel: i18n._('Определить по геолокации'),
     selectedCategory: i18n._('Моноблоки'),
     selectedLocation: i18n._('Ташкент, Мирабадский р-н'),
+    subcategoryRowLabel: i18n._('Подкатегория'),
+    refineCategoryRowLabel: i18n._('Уточнение'),
+    categorySelectPlaceholder: i18n._('Выберите'),
+    categoryModalSlot0Title: i18n._('Выбор категории'),
+    categoryModalSlot1Title: i18n._('Выбор подкатегории'),
+    categoryModalSlot2Title: i18n._('Уточнение категории'),
+    categorySearchPlaceholder: i18n._('Поиск по категориям…'),
+    categoryTreeErrorTitle: i18n._('Не удалось загрузить категории'),
+    modalCloseLabel: i18n._('Закрыть'),
   };
 }

@@ -1,10 +1,15 @@
 import { useCallback, useReducer } from 'react';
+import type { ListingWizardCategorySegment } from '@/features/listing-wizard';
 import type { CategoryFiltersInitialValues, MapSource } from '@/utils/searchFilters';
 
 export type MultiSelectModalType = 'manufacturer' | 'model' | null;
 
+export type CategoryFiltersCategoryModalSlot = 0 | 1 | 2;
+
 export type CategoryFiltersState = {
-  selectedCategory: string;
+  categoryPath: ListingWizardCategorySegment[];
+  /** Подпись из сохранённого `filters.category`, пока пользователь не выбрал узел в дереве. */
+  categoryLegacyDisplay: string;
   selectedLocation: string;
   minPrice: string;
   maxPrice: string;
@@ -23,7 +28,7 @@ export type CategoryFiltersState = {
   mapLat: string;
   mapLng: string;
   mapAddress: string;
-  categoryModalVisible: boolean;
+  categoryModalSlot: CategoryFiltersCategoryModalSlot | null;
   locationModalVisible: boolean;
   locationSourceModalVisible: boolean;
   multiSelectModalType: MultiSelectModalType;
@@ -44,8 +49,11 @@ type CategoryFiltersStateAction =
     };
 
 export function createCategoryFiltersState(initialValues: CategoryFiltersInitialValues): CategoryFiltersState {
+  const path = initialValues.categoryPath ?? [];
+  const hasPath = path.length > 0;
   return {
-    selectedCategory: initialValues.category,
+    categoryPath: path,
+    categoryLegacyDisplay: hasPath ? '' : (initialValues.category?.trim() ?? ''),
     selectedLocation: initialValues.location,
     minPrice: initialValues.minPrice,
     maxPrice: initialValues.maxPrice,
@@ -64,7 +72,7 @@ export function createCategoryFiltersState(initialValues: CategoryFiltersInitial
     mapLat: initialValues.mapLat,
     mapLng: initialValues.mapLng,
     mapAddress: initialValues.mapAddress,
-    categoryModalVisible: false,
+    categoryModalSlot: null,
     locationModalVisible: false,
     locationSourceModalVisible: false,
     multiSelectModalType: null,

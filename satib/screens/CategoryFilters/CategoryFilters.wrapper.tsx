@@ -1,14 +1,18 @@
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect, useMemo } from 'react';
+import type { ListingWizardCategorySegment } from '@/features/listing-wizard';
+import { CategoryTreeSearchModalConnected } from '@/components/Modal/CategoryTreeSearchModal';
 import { SearchableListModalConnected } from '@/components/Modal/SearchableListModal';
 import { useCategoryFiltersState } from '@/screens/CategoryFilters/hooks/useCategoryFiltersState';
-import { buildSelectedLabelsSummary } from '@/screens/CategoryFilters/utils/categoryFiltersViewUtils';
+import {
+  buildSelectedLabelsSummary,
+  resolveCategoryFilterApplyLabel,
+} from '@/screens/CategoryFilters/utils/categoryFiltersViewUtils';
 import {
   getLocationSourceItems,
   getSelectedIdsByLabel,
 } from '@/screens/CategoryFilters/utils/categoryFiltersWrapperSelectors';
 import { resolveMapSourceSelection } from '@/screens/CategoryFilters/utils/categoryFiltersSourceResolver';
 import {
-  CATEGORY_OPTIONS,
   LOCATION_OPTIONS,
   PROCESSOR_MANUFACTURER_OPTIONS,
   PROCESSOR_MODEL_OPTIONS,
@@ -18,6 +22,10 @@ import { CategoryFiltersView } from './CategoryFilters.screen';
 
 export function CategoryFiltersWrapper({
   vm,
+  categoryTreeRoot,
+  categoryTreeLoading,
+  categoryTreeError,
+  onCategoryTreeRetry,
   diagonalOptions,
   initialValues,
   pickedMap,
@@ -26,12 +34,60 @@ export function CategoryFiltersWrapper({
   onClose,
   onApplyDraft,
   onClear,
+  onCategorySlotBlocked,
 }: CategoryFiltersWrapperProps) {
   const { state, update, reset, applyPickedMap } = useCategoryFiltersState(initialValues);
 
   useEffect(() => {
     applyPickedMap(pickedMap, vm.selectedLocation);
   }, [applyPickedMap, pickedMap, vm.selectedLocation]);
+
+  const categoryModalInitial1 = useMemo(
+    () => state.categoryPath.slice(0, 1),
+    [state.categoryPath],
+  );
+  const categoryModalInitial2 = useMemo(
+    () => state.categoryPath.slice(0, 2),
+    [state.categoryPath],
+  );
+
+  const closeCategoryModal = useCallback(() => {
+    update({ categoryModalSlot: null });
+  }, [update]);
+
+  const handleCategoryPick = useCallback(
+    (path: ListingWizardCategorySegment[]) => {
+      update({
+        categoryPath: path,
+        categoryLegacyDisplay: '',
+        categoryModalSlot: null,
+      });
+    },
+    [update],
+  );
+
+  const tryOpenCategorySlot = useCallback(
+    (slot: 0 | 1 | 2) => {
+      if (!categoryTreeRoot || categoryTreeLoading || categoryTreeError) return;
+      if (slot === 1 && state.categoryPath.length < 1) {
+        onCategorySlotBlocked('need_category');
+        return;
+      }
+      if (slot === 2 && state.categoryPath.length < 3) {
+        onCategorySlotBlocked('need_depth');
+        return;
+      }
+      update({ categoryModalSlot: slot });
+    },
+    [
+      categoryTreeError,
+      categoryTreeLoading,
+      categoryTreeRoot,
+      onCategorySlotBlocked,
+      state.categoryPath.length,
+      update,
+    ],
+  );
 
   const manufacturerSummary = buildSelectedLabelsSummary(
     PROCESSOR_MANUFACTURER_OPTIONS,
@@ -51,7 +107,8 @@ export function CategoryFiltersWrapper({
         vm={vm}
         diagonalOptions={diagonalOptions}
         values={{
-          selectedCategory: state.selectedCategory,
+          categoryPath: state.categoryPath,
+          categoryLegacyDisplay: state.categoryLegacyDisplay,
           selectedLocation: state.selectedLocation,
           minPrice: state.minPrice,
           maxPrice: state.maxPrice,
@@ -73,7 +130,7 @@ export function CategoryFiltersWrapper({
         isModelExpanded={state.isModelExpanded}
         manufacturerSummary={manufacturerSummary}
         modelSummary={modelSummary}
-        onOpenCategoryModal={() => update({ categoryModalVisible: true })}
+        onOpenCategorySlot={tryOpenCategorySlot}
         onOpenLocationSourceModal={() => update({ locationSourceModalVisible: true })}
         onSetMinPrice={(value) => update({ minPrice: value })}
         onSetMaxPrice={(value) => update({ maxPrice: value })}
@@ -104,7 +161,10 @@ export function CategoryFiltersWrapper({
         }}
         onApply={() =>
           onApplyDraft({
-            selectedCategory: state.selectedCategory,
+            selectedCategory: resolveCategoryFilterApplyLabel(
+              state.categoryPath,
+              state.categoryLegacyDisplay,
+            ),
             selectedLocation: state.selectedLocation,
             minPrice: state.minPrice,
             maxPrice: state.maxPrice,
@@ -123,19 +183,50 @@ export function CategoryFiltersWrapper({
         }
       />
 
-      <SearchableListModalConnected
-        visible={state.categoryModalVisible}
-        onClose={() => update({ categoryModalVisible: false })}
-        mode='single'
-        searchEnabled={false}
-        title={vm.categoryLabel}
-        closeLabel='Закрыть'
-        items={CATEGORY_OPTIONS}
-        selectedIds={getSelectedIdsByLabel(CATEGORY_OPTIONS, state.selectedCategory)}
-        onSubmitSelection={(payload) => {
-          const selected = CATEGORY_OPTIONS.find((x) => x.id === payload.selectedIds[0]);
-          if (selected) update({ selectedCategory: selected.label });
-        }}
+      <CategoryTreeSearchModalConnected
+        visible={state.categoryModalSlot === 0}
+        onClose={closeCategoryModal}
+        title={vm.categoryModalSlot0Title}
+        closeLabel={vm.modalCloseLabel}
+        searchPlaceholder={vm.categorySearchPlaceholder}
+        categoryTreeRoot={categoryTreeRoot}
+        initialPrefix={[]}
+        completeOn='any'
+        onPickComplete={handleCategoryPick}
+        treeLoading={categoryTreeLoading}
+        errorText={categoryTreeError ? vm.categoryTreeErrorTitle : null}
+        onRetry={onCategoryTreeRetry}
+        testIDPrefix='category-filters-category-modal-0'
+      />
+      <CategoryTreeSearchModalConnected
+        visible={state.categoryModalSlot === 1}
+        onClose={closeCategoryModal}
+        title={vm.categoryModalSlot1Title}
+        closeLabel={vm.modalCloseLabel}
+        searchPlaceholder={vm.categorySearchPlaceholder}
+        categoryTreeRoot={categoryTreeRoot}
+        initialPrefix={categoryModalInitial1}
+        completeOn='any'
+        onPickComplete={handleCategoryPick}
+        treeLoading={categoryTreeLoading}
+        errorText={categoryTreeError ? vm.categoryTreeErrorTitle : null}
+        onRetry={onCategoryTreeRetry}
+        testIDPrefix='category-filters-category-modal-1'
+      />
+      <CategoryTreeSearchModalConnected
+        visible={state.categoryModalSlot === 2}
+        onClose={closeCategoryModal}
+        title={vm.categoryModalSlot2Title}
+        closeLabel={vm.modalCloseLabel}
+        searchPlaceholder={vm.categorySearchPlaceholder}
+        categoryTreeRoot={categoryTreeRoot}
+        initialPrefix={categoryModalInitial2}
+        completeOn='any'
+        onPickComplete={handleCategoryPick}
+        treeLoading={categoryTreeLoading}
+        errorText={categoryTreeError ? vm.categoryTreeErrorTitle : null}
+        onRetry={onCategoryTreeRetry}
+        testIDPrefix='category-filters-category-modal-2'
       />
 
       <SearchableListModalConnected

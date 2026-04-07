@@ -1,9 +1,31 @@
 import {
   buildCategoryFiltersApplyPayload,
   buildSelectedLabelsSummary,
+  formatCategoryPathLabel,
+  resolveCategoryFilterApplyLabel,
 } from '@/screens/CategoryFilters/utils/categoryFiltersViewUtils';
 
 describe('categoryFiltersViewUtils', () => {
+  it('formatCategoryPathLabel joins segment titles', () => {
+    expect(
+      formatCategoryPathLabel([
+        { id: 'a', title: 'Электроника' },
+        { id: 'b', title: 'Телефоны' },
+      ]),
+    ).toBe('Электроника › Телефоны');
+  });
+
+  it('resolveCategoryFilterApplyLabel prefers path over legacy', () => {
+    expect(
+      resolveCategoryFilterApplyLabel(
+        [{ id: 'a', title: 'A' }],
+        'Старая строка',
+      ),
+    ).toBe('A');
+    expect(resolveCategoryFilterApplyLabel([], '  Транспорт  ')).toBe('Транспорт');
+    expect(resolveCategoryFilterApplyLabel([], '')).toBe('');
+  });
+
   it('builds selected labels summary with stable option order', () => {
     const summary = buildSelectedLabelsSummary(
       [

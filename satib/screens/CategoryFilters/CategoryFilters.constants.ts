@@ -18,12 +18,6 @@ export const PROCESSOR_MODEL_OPTIONS = [
   { id: 'athlon', label: 'Athlon' },
 ];
 
-export const CATEGORY_OPTIONS = [
-  { id: 'monoblocks', label: 'Моноблоки' },
-  { id: 'laptops', label: 'Ноутбуки' },
-  { id: 'system-units', label: 'Системные блоки' },
-];
-
 export const LOCATION_OPTIONS = [
   { id: 'tashkent-mirabad', label: 'Ташкент, Мирабадский р-н' },
   { id: 'tashkent-yunusabad', label: 'Ташкент, Юнусабадский р-н' },

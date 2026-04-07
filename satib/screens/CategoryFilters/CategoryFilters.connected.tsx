@@ -1,9 +1,14 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import React, { useEffect, useMemo, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLingui } from '@lingui/react';
 import { t } from '@lingui/macro';
+import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
 import { useSearch } from '@/core/react/contexts/SearchContext';
 
+import { categoriesApi } from '@/api/categories';
+import { mapCategoryTreeDtoToWizardNode } from '@/features/listing-wizard';
+import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
 import type { AppStackParamList } from '@/navigation/types';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { getSavedSearchQueryKey } from '@/utils/savedSearchQueries';
@@ -29,7 +34,23 @@ export function CategoryFiltersScreen({ navigation, route }: Props) {
   const [remoteLatestQuery, setRemoteLatestQuery] = useState<FamousSearchQuery | null>(null);
 
   const vm = useMemo(() => buildCategoryFiltersVm(i18n), [i18n]);
-  // TODO: replace with backend-provided options when endpoint is ready.
+  const settings = useSatibRuntimeSettings();
+  const treeQuery = useQuery({
+    queryKey: ['listing-wizard', 'categories-tree', settings.market, settings.locale, settings.versionTree],
+    queryFn: () =>
+      categoriesApi.getCategoriesTree({
+        market: settings.market,
+        locale: settings.locale,
+        version: settings.versionTree,
+      }),
+    staleTime: 30 * 60 * 1000,
+    retry: 1,
+  });
+  const categoryTreeRoot = useMemo(
+    () => (treeQuery.data?.root ? mapCategoryTreeDtoToWizardNode(treeQuery.data.root) : null),
+    [treeQuery.data?.root],
+  );
+
   const diagonalOptions = DIAGONAL_OPTIONS;
 
   const focusSavedSearchKey = route.params?.focusSavedSearchKey;
@@ -82,9 +103,24 @@ export function CategoryFiltersScreen({ navigation, route }: Props) {
     });
   }, [searchQueries.length]);
 
+  const onCategorySlotBlocked = useCallback(
+    (reason: 'need_category' | 'need_depth') => {
+      if (reason === 'need_category') {
+        showBriefHintToast(i18n._(t`Сначала выберите категорию`));
+        return;
+      }
+      showBriefHintToast(i18n._(t`Сначала выберите полный путь категории`));
+    },
+    [i18n],
+  );
+
   return (
     <CategoryFiltersWrapper
       vm={vm}
+      categoryTreeRoot={categoryTreeRoot}
+      categoryTreeLoading={treeQuery.isLoading}
+      categoryTreeError={treeQuery.isError}
+      onCategoryTreeRetry={() => void treeQuery.refetch()}
       diagonalOptions={diagonalOptions}
       initialValues={initialValues}
       pickedMap={route.params?.pickedMap}
@@ -106,6 +142,7 @@ export function CategoryFiltersScreen({ navigation, route }: Props) {
       }}
       onClose={() => navigation.goBack()}
       onClear={() => undefined}
+      onCategorySlotBlocked={onCategorySlotBlocked}
       onApplyDraft={(draft) => {
         const payload = buildCategoryFiltersApplyPayload(draft);
         trackCategoryFiltersApply({
