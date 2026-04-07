@@ -1,7 +1,18 @@
-/** Индексы шагов горизонтального пейджера (0…6). */
-export const LISTING_WIZARD_STEP_COUNT = 7 as const;
+/**
+ * Типы и начальные значения **черновика объявления** и индекса шага мастера (7 экранов).
+ * Не импортируйте этот файл снаружи фичи — используйте реэкспорт из `@/features/listing-wizard`.
+ */
 
-export type ListingWizardStepIndex = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+/** Индексы шагов горизонтального пейджера (0…6). */
+export const LISTING_WIZARD_STEP_COUNT = 8 as const;
+
+export type ListingWizardStepIndex = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
+
+/** Сегмент выбранного пути категории (id + отображаемый title). */
+export type ListingWizardCategorySegment = {
+  id: string;
+  title: string;
+};
 
 export type ListingWizardLocation = {
   latitude: number | null;
@@ -16,20 +27,68 @@ export type ListingWizardPriceOptions = {
   negotiable: boolean;
 };
 
+export type ListingWizardContactType = 'private' | 'business';
+
+export type ListingWizardContactsDraft = {
+  type: ListingWizardContactType;
+  name: string;
+  email: string;
+  /** Помощь Satib Realty (услуга менеджера). */
+  realtyHelpEnabled: boolean;
+  phone: {
+    countryId: 'uz' | 'ru' | 'kz';
+    /** Digits-only national number (without dial code). */
+    nationalDigits: string;
+  };
+};
+
+export type ListingWizardCharacteristicValue = string | string[] | boolean;
+
+export type ListingWizardMediaKind = 'photo' | 'video';
+
+export type LocalMediaItemId = string;
+
+export type ListingWizardMediaMeta = {
+  kind: ListingWizardMediaKind;
+  uri: string;
+  /** iOS Photos / Android gallery asset id (from expo-image-picker), if available. */
+  assetId?: string;
+  width?: number;
+  height?: number;
+  sizeBytes?: number;
+  mimeType?: string;
+  durationMs?: number;
+};
+
 /** Черновик объявления по всем 7 шагам. */
 export type ListingWizardDraft = {
   title: string;
+  /** Полный путь от корня дерева до листа (шаг 0). */
+  categoryPath: ListingWizardCategorySegment[];
   categoryId: string | null;
   subcategoryId: string | null;
   location: ListingWizardLocation;
   /** Динамические поля категории (бренд, модель, …). */
-  characteristics: Record<string, string>;
-  /** Локальные URI превью (expo-image-picker и т.п.). */
-  photoUris: string[];
+  characteristics: Record<string, ListingWizardCharacteristicValue>;
+  /** Порядок фото (обложка = первый id). */
+  photoIds: LocalMediaItemId[];
+  /** Порядок видео. */
+  videoIds: LocalMediaItemId[];
+  /** Нормализованная коллекция всех медиа по id. */
+  mediaById: Record<
+    LocalMediaItemId,
+    {
+      id: LocalMediaItemId;
+      kind: ListingWizardMediaKind;
+      localUri: string;
+      meta?: ListingWizardMediaMeta;
+    }
+  >;
   description: string;
   /** Строка поля ввода; парсинг числа — на шаге публикации. */
   priceAmount: string;
   options: ListingWizardPriceOptions;
+  contacts: ListingWizardContactsDraft;
   contactPhone: string;
 };
 
@@ -40,6 +99,7 @@ export type ListingWizardState = {
 
 export const initialListingWizardDraft: ListingWizardDraft = {
   title: '',
+  categoryPath: [],
   categoryId: null,
   subcategoryId: null,
   location: {
@@ -48,13 +108,25 @@ export const initialListingWizardDraft: ListingWizardDraft = {
     addressLabel: '',
   },
   characteristics: {},
-  photoUris: [],
+  photoIds: [],
+  videoIds: [],
+  mediaById: {},
   description: '',
   priceAmount: '',
   options: {
     exchangePossible: false,
     deliveryAvailable: false,
     negotiable: false,
+  },
+  contacts: {
+    type: 'private',
+    name: '',
+    email: '',
+    realtyHelpEnabled: false,
+    phone: {
+      countryId: 'uz',
+      nationalDigits: '',
+    },
   },
   contactPhone: '',
 };

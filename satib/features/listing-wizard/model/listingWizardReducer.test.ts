@@ -1,5 +1,6 @@
 import type { ListingWizardAction } from './listingWizardActions';
 import { initialListingWizardState, listingWizardReducer } from './listingWizardReducer';
+import { createLocalMediaItem } from './localMediaItem';
 
 function reduce(actions: ListingWizardAction[]) {
   return actions.reduce((s, a) => listingWizardReducer(s, a), initialListingWizardState);
@@ -9,7 +10,8 @@ describe('listingWizardReducer', () => {
   it('starts at step 0 with empty draft', () => {
     expect(initialListingWizardState.stepIndex).toBe(0);
     expect(initialListingWizardState.draft.title).toBe('');
-    expect(initialListingWizardState.draft.photoUris).toEqual([]);
+    expect(initialListingWizardState.draft.photoIds).toEqual([]);
+    expect(initialListingWizardState.draft.videoIds).toEqual([]);
   });
 
   it('WIZARD_NEXT / WIZARD_BACK move within 0..6', () => {
@@ -33,13 +35,16 @@ describe('listingWizardReducer', () => {
   });
 
   it('updates draft fields', () => {
+    const p1 = createLocalMediaItem({ kind: 'photo', localUri: 'file:///a.jpg', meta: { kind: 'photo', uri: 'file:///a.jpg' } });
+    const v1 = createLocalMediaItem({ kind: 'video', localUri: 'file:///v.mp4', meta: { kind: 'video', uri: 'file:///v.mp4' } });
     const s = reduce([
       { type: 'DRAFT_SET_TITLE', title: 'Phone' },
       { type: 'DRAFT_SET_CATEGORY', categoryId: 'cat-1' },
       { type: 'DRAFT_SET_SUBCATEGORY', subcategoryId: 'sub-1' },
       { type: 'DRAFT_SET_LOCATION', location: { latitude: 41.3, longitude: 69.24, addressLabel: 'Tashkent' } },
       { type: 'DRAFT_SET_CHARACTERISTIC', key: 'brand', value: 'Apple' },
-      { type: 'DRAFT_ADD_PHOTO', uri: 'file:///a.jpg' },
+      { type: 'DRAFT_ADD_MEDIA_ITEMS', items: [p1] },
+      { type: 'DRAFT_ADD_MEDIA_ITEM', item: v1 },
       { type: 'DRAFT_SET_DESCRIPTION', description: 'Good' },
       { type: 'DRAFT_SET_PRICE_AMOUNT', priceAmount: '100000' },
       { type: 'DRAFT_SET_OPTION', key: 'negotiable', value: true },
@@ -50,7 +55,8 @@ describe('listingWizardReducer', () => {
     expect(s.draft.subcategoryId).toBe('sub-1');
     expect(s.draft.location.latitude).toBe(41.3);
     expect(s.draft.characteristics.brand).toBe('Apple');
-    expect(s.draft.photoUris).toEqual(['file:///a.jpg']);
+    expect(s.draft.photoIds).toEqual([p1.id]);
+    expect(s.draft.videoIds).toEqual([v1.id]);
     expect(s.draft.options.negotiable).toBe(true);
   });
 
@@ -66,6 +72,17 @@ describe('listingWizardReducer', () => {
     expect(s.draft.characteristics).toEqual({});
   });
 
+  it('supports union values for characteristics', () => {
+    const s = reduce([
+      { type: 'DRAFT_SET_CHARACTERISTIC', key: 'brand', value: 'apple' },
+      { type: 'DRAFT_SET_CHARACTERISTIC', key: 'colors', value: ['black', 'white'] },
+      { type: 'DRAFT_SET_CHARACTERISTIC', key: 'used', value: true },
+    ]);
+    expect(s.draft.characteristics.brand).toBe('apple');
+    expect(s.draft.characteristics.colors).toEqual(['black', 'white']);
+    expect(s.draft.characteristics.used).toBe(true);
+  });
+
   it('WIZARD_RESET restores initial', () => {
     const s = listingWizardReducer(
       reduce([{ type: 'DRAFT_SET_TITLE', title: 'X' }, { type: 'WIZARD_NEXT' }]),
@@ -78,11 +95,10 @@ describe('listingWizardReducer', () => {
     const s = listingWizardReducer(initialListingWizardState, {
       type: 'WIZARD_HYDRATE',
       stepIndex: 3,
-      payload: { title: 'Hydrated', photoUris: ['u1'] },
+      payload: { title: 'Hydrated' },
     });
     expect(s.stepIndex).toBe(3);
     expect(s.draft.title).toBe('Hydrated');
-    expect(s.draft.photoUris).toEqual(['u1']);
   });
 
   it('WIZARD_BACK at step 0 stays at 0', () => {
@@ -95,19 +111,61 @@ describe('listingWizardReducer', () => {
     expect(s.draft.characteristics).toEqual({});
   });
 
-  it('DRAFT_REMOVE_PHOTO and DRAFT_SET_PHOTOS', () => {
-    let s = reduce([
-      { type: 'DRAFT_ADD_PHOTO', uri: 'a' },
-      { type: 'DRAFT_ADD_PHOTO', uri: 'b' },
-      { type: 'DRAFT_REMOVE_PHOTO', index: 0 },
-    ]);
-    expect(s.draft.photoUris).toEqual(['b']);
-    s = listingWizardReducer(s, { type: 'DRAFT_SET_PHOTOS', uris: ['x', 'y'] });
-    expect(s.draft.photoUris).toEqual(['x', 'y']);
+  it('DRAFT_REMOVE_PHOTO_ID and DRAFT_SET_PHOTO_IDS', () => {
+    const a = createLocalMediaItem({ kind: 'photo', localUri: 'a', meta: { kind: 'photo', uri: 'a' } });
+    const b = createLocalMediaItem({ kind: 'photo', localUri: 'b', meta: { kind: 'photo', uri: 'b' } });
+    let s = reduce([{ type: 'DRAFT_ADD_MEDIA_ITEMS', items: [a, b] }, { type: 'DRAFT_REMOVE_PHOTO_ID', id: a.id }]);
+    expect(s.draft.photoIds).toEqual([b.id]);
+    expect(s.draft.mediaById[a.id]).toBeUndefined();
+    s = listingWizardReducer(s, { type: 'DRAFT_SET_PHOTO_IDS', ids: [b.id] });
+    expect(s.draft.photoIds).toEqual([b.id]);
   });
 
   it('WIZARD_GO_STEP clamps negative index to 0', () => {
     const s = listingWizardReducer(initialListingWizardState, { type: 'WIZARD_GO_STEP', index: -3 });
     expect(s.stepIndex).toBe(0);
+  });
+
+  it('DRAFT_SET_CATEGORY_PATH sets path, clears characteristics, applies shim ids', () => {
+    const s = reduce([
+      { type: 'DRAFT_SET_CHARACTERISTIC', key: 'k', value: 'v' },
+      {
+        type: 'DRAFT_SET_CATEGORY_PATH',
+        path: [
+          { id: 'c1', title: 'C1' },
+          { id: 'c2', title: 'C2' },
+        ],
+      },
+    ]);
+    expect(s.draft.categoryPath).toEqual([
+      { id: 'c1', title: 'C1' },
+      { id: 'c2', title: 'C2' },
+    ]);
+    expect(s.draft.categoryId).toBe('c1');
+    expect(s.draft.subcategoryId).toBe('c2');
+    expect(s.draft.characteristics).toEqual({});
+  });
+
+  it('changing path prefix clears characteristics (A-S0-2 style)', () => {
+    const s1 = reduce([
+      {
+        type: 'DRAFT_SET_CATEGORY_PATH',
+        path: [
+          { id: 'a', title: 'A' },
+          { id: 'leaf1', title: 'L1' },
+        ],
+      },
+      { type: 'DRAFT_SET_CHARACTERISTIC', key: 'x', value: 'y' },
+    ]);
+    expect(s1.draft.characteristics.x).toBe('y');
+    const s2 = listingWizardReducer(s1, {
+      type: 'DRAFT_SET_CATEGORY_PATH',
+      path: [
+        { id: 'a', title: 'A' },
+        { id: 'leaf2', title: 'L2' },
+      ],
+    });
+    expect(s2.draft.characteristics).toEqual({});
+    expect(s2.draft.categoryPath[1]?.id).toBe('leaf2');
   });
 });
