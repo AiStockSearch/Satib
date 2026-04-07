@@ -8,6 +8,7 @@ import { APP_HEADER_ICON_BUTTON_SIZE } from '../AppHeader.constants';
 export type AppHeaderLeftBackProps = {
   canGoBack: boolean;
   onPressBack?: () => void;
+  backButtonTestID?: string;
   backAccessibilityLabel: string;
   chevronTint: string;
   elevateOnListing: boolean;
@@ -24,6 +25,7 @@ export function buildBackChevronXml(strokeColor: string) {
 export const AppHeaderLeftBack = memo(function AppHeaderLeftBack({
   canGoBack,
   onPressBack,
+  backButtonTestID,
   backAccessibilityLabel,
   chevronTint,
   elevateOnListing,
@@ -37,6 +39,7 @@ export const AppHeaderLeftBack = memo(function AppHeaderLeftBack({
         <Pressable
           accessibilityRole='button'
           accessibilityLabel={backAccessibilityLabel}
+          testID={backButtonTestID}
           onPress={onPressBack}
           hitSlop={ms(10)}
           style={[

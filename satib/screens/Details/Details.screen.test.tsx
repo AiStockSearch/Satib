@@ -49,6 +49,7 @@ const listingChrome = {
 };
 
 const listingDetailsUiCopy = {
+  editSectionLabel: 'Edit',
   mainCallLabel: 'Call',
   mainChatLabel: 'Message',
   locationSectionTitle: 'Location',

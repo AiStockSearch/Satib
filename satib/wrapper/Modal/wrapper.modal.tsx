@@ -8,7 +8,7 @@ import { useTheme } from '@shopify/restyle';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { AppRestyleTheme } from '@/theme';
-import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
+import { bottomTabsAcquireHidden, bottomTabsReleaseHidden } from '@/utils/bottomTabsVisibilityLock';
 
 import { ModalScrollContext } from './provider.modal';
 import { useModalStyles } from './styles';
@@ -42,7 +42,6 @@ export const ModalWrapper = ({
   const backgroundColor = backgroundColorProp ?? theme.colors.modalSheetCanvasBg;
   const insets = useSafeAreaInsets();
   const styles = useModalStyles();
-  const { hideBottomTabs, showBottomTabs } = useBottomTabsVisibility();
   const scrollRef = React.useRef<ScrollView | null>(null);
   const isCenteredMode = withCenter && !bottomSheet;
   const dynamicStyles = React.useMemo(
@@ -65,12 +64,12 @@ export const ModalWrapper = ({
 
   React.useEffect(() => {
     if (!visible) return;
-    hideBottomTabs();
+    bottomTabsAcquireHidden();
 
     return () => {
-      showBottomTabs();
+      bottomTabsReleaseHidden();
     };
-  }, [hideBottomTabs, showBottomTabs, visible]);
+  }, [visible]);
 
   React.useEffect(() => {
     if (!visible) return;

@@ -6,7 +6,7 @@ import { adsApi } from '@/api/ads';
 import type { HomeSectionItem } from '../Home.types';
 import { HOME_ACCORDION_LIMIT, HOME_ADS_LIMIT, HOME_FEATURED_LIMIT } from '../constants/homeLimits';
 import { mapAdToHomeItem } from '../domain';
-import type { HomeRuntimeSettings } from './useHomeRuntimeSettings';
+import type { SatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
 
 export type UseHomeAdsDataOptions = {
   /** When false, featured + feed queries do not run (e.g. until categories tree settled). */
@@ -30,7 +30,7 @@ export type HomeAdsData = {
   onRetry: () => void;
 };
 
-export function useHomeAdsData(settings: HomeRuntimeSettings, options?: UseHomeAdsDataOptions): HomeAdsData {
+export function useHomeAdsData(settings: SatibRuntimeSettings, options?: UseHomeAdsDataOptions): HomeAdsData {
   const adsEnabled = options?.enabled !== false;
 
   const featuredQuery = useQuery({

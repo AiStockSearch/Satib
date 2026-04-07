@@ -32,7 +32,11 @@ export type AppHeaderProps = {
   titlePressAccessibilityLabel?: string;
   /** RNTL / Maestro для нажимаемого заголовка. */
   titlePressTestID?: string;
+  /** RNTL для текста заголовка в режиме `title` (центр). */
+  titleTestID?: string;
   canGoBack?: boolean;
+  /** RNTL / Maestro для кнопки «назад». */
+  backButtonTestID?: string;
   onPressBack?: () => void;
   rightActions?: AppHeaderAction[];
   searchQuery?: string;

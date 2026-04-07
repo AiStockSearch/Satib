@@ -492,6 +492,9 @@ function buildAppRestyleTheme(slice: PolarisThemeSlice, scheme: 'light' | 'dark'
       howToOrderInfoNoteAccent: c['color-bg-fill-success'],
       howToOrderInfoNoteText: c['color-text-success'],
       howToOrderSupportCardWash: c['color-bg-fill-info-secondary'],
+      /** CreateListing — шаг 0 (фон под капсулами «Категория / Подкатегория / Уточнение») */
+      listingWizardStep0Canvas:
+        scheme === 'light' ? c['color-bg-surface-secondary'] : c['color-bg'],
       /** Payments — history list + transaction rows (SC-M9) */
       paymentsScreenCanvas:
         scheme === 'light' ? c['color-bg-surface-secondary'] : c['color-bg'],

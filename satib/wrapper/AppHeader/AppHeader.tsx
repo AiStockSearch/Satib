@@ -59,7 +59,9 @@ export const AppHeader = memo(function AppHeader({
   onPressTitle,
   titlePressAccessibilityLabel,
   titlePressTestID,
+  titleTestID,
   canGoBack = false,
+  backButtonTestID,
   onPressBack,
   rightActions = [],
   searchQuery,
@@ -131,6 +133,7 @@ export const AppHeader = memo(function AppHeader({
           {goBack && <AppHeaderLeftBack
             canGoBack={canGoBack}
             onPressBack={onPressBack}
+            backButtonTestID={backButtonTestID}
             backAccessibilityLabel={backAccessibilityLabel}
             backgroundColor={buttonBg}
             chevronTint={buttonTint}
@@ -183,6 +186,7 @@ export const AppHeader = memo(function AppHeader({
         <AppHeaderLeftBack
           canGoBack={canGoBack}
           onPressBack={onPressBack}
+          backButtonTestID={backButtonTestID}
           backAccessibilityLabel={backAccessibilityLabel}
           chevronTint={buttonTint}
           elevateOnListing={false}
@@ -193,7 +197,7 @@ export const AppHeader = memo(function AppHeader({
         <View
           style={{
             flex: 1,
-            zIndex: onPressTitle ? 2 : -1,
+            zIndex: onPressTitle || description?.trim() ? 2 : -1,
             position: 'absolute',
             top: 0,
             left: 80,
@@ -201,7 +205,7 @@ export const AppHeader = memo(function AppHeader({
             bottom: 0,
           }}
         >
-          {titleCentered ? (
+          {titleCentered && (onPressTitle || description?.trim()) ? (
             <AppHeaderTitleListingCenter
               title={title}
               textColor={buttonTint}
@@ -210,10 +214,10 @@ export const AppHeader = memo(function AppHeader({
               onPressTitle={onPressTitle}
               titlePressAccessibilityLabel={titlePressAccessibilityLabel}
               titlePressTestID={titlePressTestID}
-              />
+            />
           ) : (
-            <View style={{ flex: 1, backgroundColor: 'blue' }}>
-            <AppHeaderTitleDefaultCenter title={title} textColor={buttonTint} />
+            <View style={{ flex: 1 }}>
+              <AppHeaderTitleDefaultCenter title={title} textColor={buttonTint} testID={titleTestID} />
             </View>
           )}
         </View>

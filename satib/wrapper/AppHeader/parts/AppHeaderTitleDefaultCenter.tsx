@@ -7,6 +7,7 @@ import { s, vs } from '@/utils/scale';
 export type AppHeaderTitleDefaultCenterProps = {
   title: string;
   textColor: string;
+  testID?: string;
 };
 
 /** Заголовок слева (default AppHeader без кнопки «назад»). */
@@ -31,6 +32,7 @@ export const AppHeaderTitleDefaultLeft = memo(function AppHeaderTitleDefaultLeft
 export const AppHeaderTitleDefaultCenter = memo(function AppHeaderTitleDefaultCenter({
   title,
   textColor,
+  testID,
 }: AppHeaderTitleDefaultCenterProps) {
   return (
     <View style={styles.center} pointerEvents='none'>
@@ -38,6 +40,7 @@ export const AppHeaderTitleDefaultCenter = memo(function AppHeaderTitleDefaultCe
         weight='semibold'
         numberOfLines={1}
         style={[styles.titleBase, styles.titleCenter, { color: textColor }]}
+        testID={testID}
       >
         {title}
       </Typography>

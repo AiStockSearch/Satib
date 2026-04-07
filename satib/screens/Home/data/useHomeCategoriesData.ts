@@ -7,7 +7,7 @@ import { adsApi } from '@/api/ads';
 import type { HomeCategory } from '../Home.types';
 import { HOME_CATEGORY_LIMIT } from '../constants/homeLimits';
 import { buildHomeCategory, flattenTopLevelCategories, type CategoryTreeNode } from '../domain';
-import type { HomeRuntimeSettings } from './useHomeRuntimeSettings';
+import type { SatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
 
 export type HomeCategoriesData = {
   categories: HomeCategory[];
@@ -19,7 +19,7 @@ export type HomeCategoriesData = {
   onRetry: () => void;
 };
 
-export function useHomeCategoriesData(settings: HomeRuntimeSettings): HomeCategoriesData {
+export function useHomeCategoriesData(settings: SatibRuntimeSettings): HomeCategoriesData {
   const categoriesTreeQuery = useQuery({
     queryKey: ['home', 'categories-tree', settings.market, settings.locale],
     queryFn: () =>

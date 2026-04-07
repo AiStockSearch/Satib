@@ -1,10 +1,11 @@
 import { useLingui } from '@lingui/react';
 import { useMemo } from 'react';
 
+import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
+
 import type { HomeViewModel } from '../Home.types';
 import { useHomeAdsData } from '../data/useHomeAdsData';
 import { useHomeCategoriesData } from '../data/useHomeCategoriesData';
-import { useHomeRuntimeSettings } from '../data/useHomeRuntimeSettings';
 import { HOME_ACCORDION_LIMIT } from '../constants/homeLimits';
 
 type HomeBlockStatus = {
@@ -31,7 +32,7 @@ export type HomeBackendViewModelResult = {
 
 export function useHomeBackendViewModel(): HomeBackendViewModelResult {
   const { i18n } = useLingui();
-  const settings = useHomeRuntimeSettings();
+  const settings = useSatibRuntimeSettings();
   const categoriesData = useHomeCategoriesData(settings);
   const adsData = useHomeAdsData(settings, { enabled: categoriesData.categoriesTreeReady });
 

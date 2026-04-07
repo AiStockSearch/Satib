@@ -77,6 +77,7 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
 
   const listingDetailsUiCopy = useMemo(
     () => ({
+      editSectionLabel: i18n._(t`Редактировать`),
       mainCallLabel: i18n._(t`Позвонить`),
       mainChatLabel: i18n._(t`Написать`),
       locationSectionTitle: i18n._(t`Расположение`),

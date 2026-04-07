@@ -24,9 +24,9 @@ export const ChatDialogComposer = memo(function ChatDialogComposer({
   onChangeDraftMessage,
   onPressSend,
   onInputFocus,
-  attachmentActionsEnabled = false,
-  onPressAttachImage,
-  onPressAttachFile,
+  // attachmentActionsEnabled = false,
+  // onPressAttachImage,
+  // onPressAttachFile,
 }: ChatDialogComposerProps) {
   const theme = useTheme<AppRestyleTheme>();
   const insets = useSafeAreaInsets();
@@ -42,7 +42,7 @@ export const ChatDialogComposer = memo(function ChatDialogComposer({
     >
       <View style={[styles.inputBarWrap, { paddingBottom: composerBottomPad }]}>
         <View style={styles.inputBar}>
-          <Pressable
+          {/* <Pressable
             accessibilityRole='button'
             accessibilityState={{ disabled: !attachmentActionsEnabled }}
             disabled={!attachmentActionsEnabled}
@@ -65,7 +65,7 @@ export const ChatDialogComposer = memo(function ChatDialogComposer({
             }}
           >
             <SymbolView name='doc' size={18} tintColor={sendTint} />
-          </Pressable>
+          </Pressable> */}
           <TextInput
             testID='chat-input'
             value={draftMessage}
