@@ -1,6 +1,5 @@
-import { t } from '@lingui/macro';
-import type { I18n } from '@lingui/core';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import {
   buildLocationLine,
@@ -8,20 +7,23 @@ import {
   useUpdateMeMutation,
   useUserMeQuery,
 } from '@/api/users';
+import type { AppStackParamList } from '@/navigation/types';
 import { useAuth } from '@/navigation/auth/AuthContext';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
 import { digitsOnly, getPhoneCountry } from '@/utils/phone';
 import type { AuthCountryOption } from '@/components/Molecules/AuthFlagSelectModal';
+import { navigateToHomeFeed } from '@/navigation/navigateToHomeFeed';
 
 import { validateEditContacts } from './EditContacts.validation';
 import type { EditContactsViewProps } from './EditContacts.types';
+import type { EditContactsCopy } from './hooks/useEditContactsCustomText';
 
 export function useEditContactsFlow(args: {
-  i18n: I18n;
-  navigation: any;
+  copy: EditContactsCopy;
+  navigation: NativeStackNavigationProp<AppStackParamList>;
   screenBg: string;
 }) {
-  const { i18n, navigation, screenBg } = args;
+  const { copy, navigation, screenBg } = args;
   const { isSignedIn } = useAuth();
   const meQuery = useUserMeQuery({ enabled: isSignedIn });
   const updateMu = useUpdateMeMutation();
@@ -29,7 +31,7 @@ export function useEditContactsFlow(args: {
 
   const [name, setName] = useState('');
   const [location, setLocation] = useState('');
-  const [phoneCountryId, setPhoneCountryId] = useState<string>('uz');
+  const [phoneCountryId, setPhoneCountryId] = useState<AuthCountryOption['id']>('uz');
   const [phoneDigits, setPhoneDigits] = useState('');
   const [lastSavedName, setLastSavedName] = useState('');
   const [lastSavedLocation, setLastSavedLocation] = useState('');
@@ -48,10 +50,10 @@ export function useEditContactsFlow(args: {
     const nextName = buildProfileDisplayName(me) || me.name || '';
     const nextLocation = buildLocationLine(me);
     const basePhone = me.phone?.trim() ? me.phone : '+998';
-    const candidates: Array<any> = ['uz', 'ru', 'kz'];
+    const candidates: Array<AuthCountryOption['id']> = ['uz', 'ru', 'kz'];
     const match = candidates.map((id) => getPhoneCountry(id)).find((c) => basePhone.startsWith(c.dialCode));
-    const nextCountryId = (match?.id ?? 'uz') as string;
-    const nextCountry = getPhoneCountry(nextCountryId as any);
+    const nextCountryId = (match?.id ?? 'uz') as AuthCountryOption['id'];
+    const nextCountry = getPhoneCountry(nextCountryId);
     const rest = basePhone.startsWith(nextCountry.dialCode) ? basePhone.slice(nextCountry.dialCode.length) : basePhone;
     const nextDigits = digitsOnly(rest).slice(0, nextCountry.nationalNumberLength);
 
@@ -63,7 +65,7 @@ export function useEditContactsFlow(args: {
     setPhoneDigits(nextDigits);
   }, [meQuery.data]);
 
-  const phoneCountry = useMemo(() => getPhoneCountry(phoneCountryId as any), [phoneCountryId]);
+  const phoneCountry = useMemo(() => getPhoneCountry(phoneCountryId), [phoneCountryId]);
   const phoneE164 = useMemo(() => `${phoneCountry.dialCode}${phoneDigits}`, [phoneCountry.dialCode, phoneDigits]);
 
   const trimmedName = name.trim();
@@ -72,7 +74,7 @@ export function useEditContactsFlow(args: {
   const isValid = v.ok;
   const isPhoneValid = phoneDigits.length === phoneCountry.nationalNumberLength;
 
-  const requiredOneOfText = i18n._(t`Заполните имя или местоположение`);
+  const requiredOneOfText = copy.requiredOneOf;
   const nameStatus = useMemo(() => {
     if (v.ok) return trimmedName.length > 0 ? ('success' as const) : ('default' as const);
     if (submitAttemptId === 0) return 'default' as const;
@@ -97,14 +99,14 @@ export function useEditContactsFlow(args: {
   const namePlaceholder = useMemo(() => {
     if (trimmedName.length > 0) return '';
     const saved = (lastSavedName ?? '').trim();
-    return saved.length > 0 ? saved : i18n._(t`Введите имя`);
-  }, [i18n, lastSavedName, trimmedName.length]);
+    return saved.length > 0 ? saved : copy.namePlaceholder;
+  }, [copy.namePlaceholder, lastSavedName, trimmedName.length]);
 
   const locationPlaceholder = useMemo(() => {
     if (trimmedLocation.length > 0) return '';
     const saved = (lastSavedLocation ?? '').trim();
-    return saved.length > 0 ? saved : i18n._(t`Выберите местоположение`);
-  }, [i18n, lastSavedLocation, trimmedLocation.length]);
+    return saved.length > 0 ? saved : copy.locationPlaceholder;
+  }, [copy.locationPlaceholder, lastSavedLocation, trimmedLocation.length]);
 
   const saveDisabled = updateMu.isPending || !isSignedIn || !isValid || !isPhoneValid;
 
@@ -113,7 +115,7 @@ export function useEditContactsFlow(args: {
       navigation.goBack();
       return;
     }
-    navigation.navigate('Home' as never);
+    navigateToHomeFeed(navigation.navigate);
   }, [navigation]);
 
   const onPressLocation = useCallback(() => {
@@ -139,7 +141,7 @@ export function useEditContactsFlow(args: {
   }, [updateMu.isPending]);
 
   const onSelectPhoneCountry = useCallback((next: AuthCountryOption) => {
-    const country = getPhoneCountry(next.id as any);
+    const country = getPhoneCountry(next.id);
     setPhoneCountryId(next.id);
     setPhoneDigits((prev) => digitsOnly(prev).slice(0, country.nationalNumberLength));
     setPhoneFlagVisible(false);
@@ -180,28 +182,28 @@ export function useEditContactsFlow(args: {
 
   const viewProps: EditContactsViewProps = {
     screenBg,
-    title: i18n._(t`Контактные данные`),
+    title: copy.title,
     onPressBack,
-    nameLabel: i18n._(t`Имя`),
+    nameLabel: copy.nameLabel,
     nameValue: name,
     namePlaceholder,
     onChangeName: setName,
     nameStatus,
     nameErrorText,
-    locationLabel: i18n._(t`Ваше местоположение`),
+    locationLabel: copy.locationLabel,
     locationValue: location,
     locationPlaceholder,
     onPressLocation,
     locationStatus,
     locationErrorText,
-    phoneLabel: i18n._(t`Ваш контактный номер`),
+    phoneLabel: copy.phoneLabel,
     phoneCountryId,
     phoneDigits,
     onChangePhoneDigits,
     onPressPhoneCountry,
     phoneEditable: !updateMu.isPending,
     onPressSave,
-    saveLabel: i18n._(t`Сохранить`),
+    saveLabel: copy.saveLabel,
     saveDisabled,
     saveLoading: updateMu.isPending,
   };
@@ -218,17 +220,7 @@ export function useEditContactsFlow(args: {
     onSelectPhoneCountry,
     locationModal,
     onSelectLocation,
-    texts: {
-      savingTitle: i18n._(t`Сохранение...`),
-      savedTitle: i18n._(t`Контактные данные обновлены`),
-      savedDescription: i18n._(t`Изменения сохранены и применены к вашему профилю`),
-      doneLabel: i18n._(t`Готово`),
-      saveErrorTitle: i18n._(t`Не удалось сохранить`),
-      saveErrorDescription: i18n._(t`Проверьте интернет-соединение и попробуйте ещё раз`),
-      retryLabel: i18n._(t`Повторить`),
-      locationTitle: i18n._(t`Местоположение`),
-      locationSearchPlaceholder: i18n._(t`Выберите или введите адрес в поиск`),
-    },
+    texts: copy.modals,
     currentLocation: location,
     onRetrySave: onPressSave,
   };

@@ -6,12 +6,12 @@ import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { AppRestyleProvider } from '@/theme';
 import { appRestyleThemeLight } from '@/theme/restyleTheme';
 
-import { EditContactsView } from './EditContacts.screen';
+import { EditContactsView } from '../EditContacts.screen';
 
 function WithProviders({ children }: React.PropsWithChildren) {
   return (
     <SafeAreaProvider>
-      <AppRestyleProvider forcedScheme='light'>
+      <AppRestyleProvider forcedScheme="light">
         <LinguiProvider>{children}</LinguiProvider>
       </AppRestyleProvider>
     </SafeAreaProvider>
@@ -35,7 +35,7 @@ const baseProps = {
   locationStatus: 'default' as const,
   locationErrorText: undefined,
   phoneLabel: 'Ваш контактный номер',
-  phoneCountryId: 'uz',
+  phoneCountryId: 'uz' as const,
   phoneDigits: '',
   onChangePhoneDigits: () => undefined,
   onPressPhoneCountry: () => undefined,
@@ -56,11 +56,11 @@ export default {
     <WithProviders>
       <EditContactsView
         {...baseProps}
-        nameValue='Виктор Андреев'
-        nameStatus='success'
-        locationValue='Ташкент'
-        locationStatus='success'
-        phoneDigits='901234567'
+        nameValue="Виктор Андреев"
+        nameStatus="success"
+        locationValue="Ташкент"
+        locationStatus="success"
+        phoneDigits="901234567"
       />
     </WithProviders>
   ),
@@ -68,10 +68,10 @@ export default {
     <WithProviders>
       <EditContactsView
         {...baseProps}
-        nameStatus='error'
-        nameErrorText='Заполните имя или местоположение'
-        locationStatus='error'
-        locationErrorText='Заполните имя или местоположение'
+        nameStatus="error"
+        nameErrorText="Заполните имя или местоположение"
+        locationStatus="error"
+        locationErrorText="Заполните имя или местоположение"
         saveDisabled
       />
     </WithProviders>
@@ -80,9 +80,9 @@ export default {
     <WithProviders>
       <EditContactsView
         {...baseProps}
-        nameValue='Виктор Андреев'
-        nameStatus='success'
-        phoneDigits='901234567'
+        nameValue="Виктор Андреев"
+        nameStatus="success"
+        phoneDigits="901234567"
         saveLoading
       />
     </WithProviders>

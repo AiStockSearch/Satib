@@ -1,12 +1,33 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import { act, renderHook } from '@testing-library/react-native';
 
-import { i18n } from '@/i18n/i18nInstance';
 import { appRestyleThemeLight } from '@/theme/restyleTheme';
 
-import { useEditContactsFlow } from './useEditContactsFlow';
+import { useEditContactsFlow } from '../useEditContactsFlow';
 
 const SCREEN_BG = appRestyleThemeLight.colors.settingsCardSurface;
+
+const copy = {
+  title: 'Контактные данные',
+  requiredOneOf: 'Заполните имя или местоположение',
+  nameLabel: 'Имя',
+  namePlaceholder: 'Введите имя',
+  locationLabel: 'Ваше местоположение',
+  locationPlaceholder: 'Выберите местоположение',
+  phoneLabel: 'Ваш контактный номер',
+  saveLabel: 'Сохранить',
+  modals: {
+    savingTitle: 'Сохранение...',
+    savedTitle: 'Контактные данные обновлены',
+    savedDescription: 'Изменения сохранены и применены к вашему профилю',
+    doneLabel: 'Готово',
+    saveErrorTitle: 'Не удалось сохранить',
+    saveErrorDescription: 'Проверьте интернет-соединение и попробуйте ещё раз',
+    retryLabel: 'Повторить',
+    locationTitle: 'Местоположение',
+    locationSearchPlaceholder: 'Выберите или введите адрес в поиск',
+  },
+} as const;
 
 jest.mock('@/navigation/auth/AuthContext', () => ({
   useAuth: () => ({ isSignedIn: true }),
@@ -58,9 +79,7 @@ describe('useEditContactsFlow', () => {
   it('does not call mutate when update is already pending', () => {
     mockUpdateMeMutationState.isPending = true;
 
-    const { result } = renderHook(() =>
-      useEditContactsFlow({ i18n, navigation: navigation as any, screenBg: SCREEN_BG }),
-    );
+    const { result } = renderHook(() => useEditContactsFlow({ copy: copy as any, navigation: navigation as any, screenBg: SCREEN_BG }));
 
     act(() => {
       result.current.viewProps.onPressSave();
@@ -70,9 +89,7 @@ describe('useEditContactsFlow', () => {
   });
 
   it('calls mutate with phone and trimmed name/city when form is valid', () => {
-    const { result } = renderHook(() =>
-      useEditContactsFlow({ i18n, navigation: navigation as any, screenBg: SCREEN_BG }),
-    );
+    const { result } = renderHook(() => useEditContactsFlow({ copy: copy as any, navigation: navigation as any, screenBg: SCREEN_BG }));
 
     act(() => {
       result.current.viewProps.onPressSave();
@@ -94,9 +111,7 @@ describe('useEditContactsFlow', () => {
       opts?.onError?.(new Error('network') as never);
     });
 
-    const { result } = renderHook(() =>
-      useEditContactsFlow({ i18n, navigation: navigation as any, screenBg: SCREEN_BG }),
-    );
+    const { result } = renderHook(() => useEditContactsFlow({ copy: copy as any, navigation: navigation as any, screenBg: SCREEN_BG }));
 
     act(() => {
       result.current.viewProps.onPressSave();
@@ -110,9 +125,7 @@ describe('useEditContactsFlow', () => {
       opts?.onSuccess?.(undefined as never, undefined as never, undefined as never);
     });
 
-    const { result } = renderHook(() =>
-      useEditContactsFlow({ i18n, navigation: navigation as any, screenBg: SCREEN_BG }),
-    );
+    const { result } = renderHook(() => useEditContactsFlow({ copy: copy as any, navigation: navigation as any, screenBg: SCREEN_BG }));
 
     act(() => {
       result.current.viewProps.onPressSave();
@@ -123,3 +136,4 @@ describe('useEditContactsFlow', () => {
     expect(result.current.viewProps.locationValue).toBe('');
   });
 });
+

@@ -37,17 +37,22 @@ export const EditContactsView = memo(function EditContactsView({
   saveDisabled,
   saveLoading,
 }: EditContactsViewProps) {
-  const country = getPhoneCountry(phoneCountryId as any);
+  const country = getPhoneCountry(phoneCountryId);
+  const onChangeLocationNoop = React.useCallback(() => {}, []);
+  const dynamicStyles = React.useMemo(
+    () =>
+      StyleSheet.create({
+        screen: {
+          backgroundColor: screenBg,
+        },
+      }),
+    [screenBg],
+  );
   return (
-    <View style={[styles.screen, { backgroundColor: screenBg }]}>
-      <AppHeader 
-      
-      variant='light'
-      title={title}
-      canGoBack
-      onPressBack={onPressBack} />
+    <View style={[styles.screen, dynamicStyles.screen]}>
+      <AppHeader variant="light" title={title} canGoBack onPressBack={onPressBack} />
 
-      <View style={styles.content} testID='edit-contacts-form'>
+      <View style={styles.content} testID="edit-contacts-form">
         <AppTextField
           testID="edit-contacts.name"
           label={nameLabel}
@@ -64,7 +69,7 @@ export const EditContactsView = memo(function EditContactsView({
           label={locationLabel}
           value={locationValue}
           placeholder={locationPlaceholder}
-          onChangeText={() => undefined}
+          onChangeText={onChangeLocationNoop}
           status={locationStatus}
           errorText={locationErrorText}
           mode="picker"
@@ -82,11 +87,11 @@ export const EditContactsView = memo(function EditContactsView({
         />
 
         <CtaButton
-          testID='edit-contacts-save'
+          testID="edit-contacts-save"
           label={saveLabel}
           onPress={onPressSave}
-          variant='primarySolid'
-          size='m'
+          variant="primarySolid"
+          size="m"
           disabled={saveDisabled}
           loading={saveLoading}
         />

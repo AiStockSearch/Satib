@@ -4,19 +4,19 @@ import { act, render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 
-import { EditContactsScreen } from './EditContacts.connected';
+import { EditContactsScreen } from '../EditContacts.connected';
 
 let capturedProps: any;
 let capturedLocationModalProps: any;
 
-jest.mock('./EditContacts.screen', () => ({
+jest.mock('../EditContacts.screen', () => ({
   EditContactsView: (props: any) => {
     capturedProps = props;
     return null;
   },
 }));
 
-jest.mock('../RequisitesSettings/RequisitesLocationModal', () => ({
+jest.mock('../../RequisitesSettings/RequisitesLocationModal', () => ({
   RequisitesLocationModal: (props: any) => {
     capturedLocationModalProps = props;
     return null;
@@ -93,7 +93,7 @@ describe('EditContacts.connected', () => {
     render(
       <LinguiProvider>
         <EditContactsScreen />
-      </LinguiProvider>
+      </LinguiProvider>,
     );
 
     capturedProps.onPressBack();
@@ -108,12 +108,12 @@ describe('EditContacts.connected', () => {
     render(
       <LinguiProvider>
         <EditContactsScreen />
-      </LinguiProvider>
+      </LinguiProvider>,
     );
 
     capturedProps.onPressBack();
 
-    expect(mockNavigate).toHaveBeenCalledWith('Home');
+    expect(mockNavigate).toHaveBeenCalledWith('Home', { screen: 'HomeFeed' });
     expect(mockGoBack).not.toHaveBeenCalled();
   });
 
@@ -123,7 +123,7 @@ describe('EditContacts.connected', () => {
     render(
       <LinguiProvider>
         <EditContactsScreen />
-      </LinguiProvider>
+      </LinguiProvider>,
     );
 
     expect(capturedProps.title).toBe('Контактные данные');
@@ -143,7 +143,7 @@ describe('EditContacts.connected', () => {
     render(
       <LinguiProvider>
         <EditContactsScreen />
-      </LinguiProvider>
+      </LinguiProvider>,
     );
 
     capturedProps.onPressLocation();
@@ -157,7 +157,7 @@ describe('EditContacts.connected', () => {
     render(
       <LinguiProvider>
         <EditContactsScreen />
-      </LinguiProvider>
+      </LinguiProvider>,
     );
 
     expect(capturedProps.locationValue).toBe('Адижан');
@@ -176,7 +176,7 @@ describe('EditContacts.connected', () => {
     render(
       <LinguiProvider>
         <EditContactsScreen />
-      </LinguiProvider>
+      </LinguiProvider>,
     );
 
     act(() => {

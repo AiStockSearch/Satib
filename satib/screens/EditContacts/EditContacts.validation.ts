@@ -8,7 +8,7 @@ export const editContactsSchema = z
     location: z.string().trim(),
     phone: z.string().trim(),
   })
-  .refine((v) => v.name.length > 0 || v.location.length > 0 || v.phone.length > 0, 'required_one_of');
+  .refine((v) => v.name.length > 0 || v.location.length > 0, 'required_one_of');
 
 export function validateEditContacts(values: { name: string; location: string; phone: string }): {
   ok: boolean;
@@ -20,8 +20,8 @@ export function validateEditContacts(values: { name: string; location: string; p
   const first = parsed.error.issues[0];
   const key = first?.message as EditContactsValidationErrorKey | undefined;
   if (key === 'required_one_of') {
-    return { ok: false, errors: { name: 'required_one_of', location: 'required_one_of', phone: 'required_one_of' } };
+    return { ok: false, errors: { name: 'required_one_of', location: 'required_one_of' } };
   }
-  return { ok: false, errors: { name: 'required_one_of', location: 'required_one_of', phone: 'required_one_of' } };
+  return { ok: false, errors: { name: 'required_one_of', location: 'required_one_of' } };
 }
 

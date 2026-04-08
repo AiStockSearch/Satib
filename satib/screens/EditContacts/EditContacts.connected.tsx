@@ -7,18 +7,22 @@ import type { AppRestyleTheme } from '@/theme/restyleTheme';
 import { StatusModal } from '@/components/Modal/StatusModal';
 import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
 import { ModalState } from '@/components/Molecules/Modal/ModalState';
-import { AuthFlagSelectModal, type AuthCountryOption } from '@/components/Molecules/AuthFlagSelectModal';
+import { AuthFlagSelectModal } from '@/components/Molecules/AuthFlagSelectModal';
 
 import { EditContactsView } from './EditContacts.screen';
 import { useEditContactsFlow } from './useEditContactsFlow';
 import { RequisitesLocationModal } from '../RequisitesSettings/RequisitesLocationModal';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { AppStackParamList } from '@/navigation/types';
+import { useEditContactsCustomText } from './hooks/useEditContactsCustomText';
 
 export const EditContactsScreen = memo(function EditContactsScreen() {
   const { i18n } = useLingui();
   const { colors } = useTheme<AppRestyleTheme>();
-  const navigation = useNavigation();
+  const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
   const screenBg = colors.settingsScreenCanvas;
-  const flow = useEditContactsFlow({ i18n, navigation, screenBg });
+  const copy = useEditContactsCustomText(i18n);
+  const flow = useEditContactsFlow({ copy, navigation, screenBg });
 
   return (
     <>
@@ -34,7 +38,7 @@ export const EditContactsScreen = memo(function EditContactsScreen() {
       />
       <AuthFlagSelectModal
         visible={flow.phoneFlagVisible}
-        selectedId={flow.viewProps.phoneCountryId as AuthCountryOption['id']}
+        selectedId={flow.viewProps.phoneCountryId}
         onClose={() => flow.setPhoneFlagVisible(false)}
         onSelect={flow.onSelectPhoneCountry}
         testIDPrefix="edit-contacts-phone-country"
