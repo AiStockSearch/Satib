@@ -1,6 +1,6 @@
 import type { AdListItemDto } from '@/api/ads/ads.types';
 
-import { mapBackendToUiItem } from './advertisementMyAdsMapping';
+import { mapBackendToUiItem } from '../../myAds/advertisementMyAdsMapping';
 
 const SORT_KEY = 'new' as const;
 

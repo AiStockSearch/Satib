@@ -1,6 +1,6 @@
 import type { AdvertisementItemModel } from '@/types/advertisementScreen.types';
 
-import { countMyAdsStatusBuckets } from './advertisementStatusListCounts';
+import { countMyAdsStatusBuckets } from '../advertisementStatusListCounts';
 
 function row(status: AdvertisementItemModel['status']): AdvertisementItemModel {
   return {

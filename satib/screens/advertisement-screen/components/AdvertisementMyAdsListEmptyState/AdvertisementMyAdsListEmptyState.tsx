@@ -9,6 +9,7 @@ import { uiLogInfo } from '@/core/logger';
 import type { AdvertisementMyAdsListEmptyStateProps } from './AdvertisementMyAdsListEmptyState.types';
 
 export const AdvertisementMyAdsListEmptyState = memo(function AdvertisementMyAdsListEmptyState({
+  copy,
   isLoading,
   errorText,
   onRetry,
@@ -28,7 +29,7 @@ export const AdvertisementMyAdsListEmptyState = memo(function AdvertisementMyAds
   if (isLoading) {
     return (
       <View style={styles.wrap} testID="advertisement-my-ads-loading">
-        <IllustratedEmptyState title="Загрузка…" subtitle="Получаем ваши объявления" />
+        <IllustratedEmptyState title={copy.loadingTitle} subtitle={copy.loadingSubtitle} />
       </View>
     );
   }
@@ -36,10 +37,10 @@ export const AdvertisementMyAdsListEmptyState = memo(function AdvertisementMyAds
   if (errorText) {
     return (
       <View style={styles.wrap} testID="advertisement-my-ads-error">
-        <IllustratedEmptyState title="Не удалось загрузить" subtitle={errorText} />
+        <IllustratedEmptyState title={copy.errorTitle} subtitle={errorText} />
         <View style={styles.ctaRow}>
           <CtaButton
-            label="Повторить"
+            label={copy.retryLabel}
             onPress={() => {
               uiLogInfo('lee.screen.action', { action: 'retry', screen: 'my_ads' });
               onRetry();
@@ -53,7 +54,7 @@ export const AdvertisementMyAdsListEmptyState = memo(function AdvertisementMyAds
 
   return (
     <View style={styles.wrap} testID="advertisement-my-ads-empty">
-      <IllustratedEmptyState title="Пока нет объявлений" subtitle="Создайте объявление и оно появится здесь" />
+      <IllustratedEmptyState title={copy.emptyTitle} subtitle={copy.emptySubtitle} />
     </View>
   );
 });

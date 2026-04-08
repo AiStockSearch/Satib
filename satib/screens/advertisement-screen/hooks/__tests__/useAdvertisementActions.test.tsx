@@ -5,7 +5,7 @@ import { act, renderHook } from '@testing-library/react-native';
 import { AppRestyleProvider } from '@/theme';
 import { adsApi } from '@/api/ads';
 
-import { useAdvertisementActions } from './useAdvertisementActions';
+import { useAdvertisementActions } from '../useAdvertisementActions';
 
 const mockUseModalVisible = jest.fn();
 

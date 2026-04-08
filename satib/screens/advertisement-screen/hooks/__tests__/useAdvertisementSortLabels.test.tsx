@@ -6,7 +6,7 @@ import { useLingui } from '@lingui/react';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import type { AdvertisementSortKey } from '@/types/advertisementScreen.types';
 
-import { useAdvertisementSortLabels } from './useAdvertisementSortLabels';
+import { useAdvertisementSortLabels } from '../useAdvertisementSortLabels';
 
 function wrapper({ children }: { children: React.ReactNode }) {
   return <LinguiProvider>{children}</LinguiProvider>;

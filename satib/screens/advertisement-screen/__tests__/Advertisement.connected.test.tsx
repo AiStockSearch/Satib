@@ -75,6 +75,9 @@ describe('Advertisement.connected', () => {
     expect(capturedProps.statusFilterBadgeCount).toBe(0);
     expect(capturedProps.listFooterTotalPrefix).toBe('Всего объявлений:');
     expect(capturedProps.screenBg).toBe(appRestyleThemeLight.colors.advertisementScreenCanvas);
+    expect(capturedProps.listItemActionsCopy.advertiseActive).toBe('Рекламировать');
+    expect(capturedProps.myAdsEmptyStateCopy.emptyTitle).toBe('Пока нет объявлений');
+    expect(capturedProps.modalsChromeCopy.deactivateTitle).toBe('Деактивировать объявление?');
   });
 
   it('header badge reflects active status filter: 0 for «Все», 1 for a concrete status', () => {

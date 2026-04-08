@@ -6,6 +6,10 @@
 export type {
   AdvertisementCountsModel,
   AdvertisementItemModel,
+  AdvertisementListItemActionsCopy,
+  AdvertisementMyAdsEmptyStateCopy,
+  AdvertisementScreenModalsChromeCopy,
   AdvertisementStatus,
   AdvertisementViewProps,
+  UseAdvertisementScreenViewModelResult,
 } from '@/types/advertisementScreen.types';

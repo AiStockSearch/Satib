@@ -10,7 +10,9 @@ import { useModalVisible } from '@/wrapper/Modal/action.modal';
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import type { AppStackParamList } from '@/navigation/types';
-import type { AdvertisementSortKey, AdvertisementViewProps } from '@/types/advertisementScreen.types';
+import type { AdvertisementSortKey, UseAdvertisementScreenViewModelResult } from '@/types/advertisementScreen.types';
+
+export type { UseAdvertisementScreenViewModelResult } from '@/types/advertisementScreen.types';
 import type { AppRestyleTheme } from '@/theme';
 import { adsApi } from '@/api/ads';
 
@@ -22,10 +24,11 @@ import { useAdvertisementSortLabels } from './useAdvertisementSortLabels';
 import { useAdvertisementSortingAndResetHandler } from './useAdvertisementSortingAndResetHandler';
 import { useAdvertisementStatusListItems } from './useAdvertisementStatusListItems';
 import { useMyAdsRemoteInvalidateSubscription } from './useMyAdsRemoteInvalidateSubscription';
+import { useAdvertisementScreenCopy } from './useAdvertisementScreenCopy';
 
 const DEFAULT_SORT_KEY: AdvertisementSortKey = 'new';
 
-export function useAdvertisementScreenViewModel(): AdvertisementViewProps {
+export function useAdvertisementScreenViewModel(): UseAdvertisementScreenViewModelResult {
   const { i18n } = useLingui();
   const { colors } = useTheme<AppRestyleTheme>();
   const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
@@ -35,9 +38,10 @@ export function useAdvertisementScreenViewModel(): AdvertisementViewProps {
   const inDevelopmentDescription =
     typeof inDevelopmentContext?.description === 'string' ? inDevelopmentContext?.description : '';
 
+  const screenCopy = useAdvertisementScreenCopy();
   const screenBg = colors.advertisementScreenCanvas;
-  const headerTitle = i18n._(t`Мои объявления`);
-  const listFooterTotalPrefix = i18n._(t`Всего объявлений:`);
+  const { headerTitle, listFooterTotalPrefix, adListSearchPlaceholder, listItemActionsCopy, myAdsEmptyStateCopy, modalsChromeCopy } =
+    screenCopy;
 
   const [selectedSortKey, setSelectedSortKey] = useState<AdvertisementSortKey>(DEFAULT_SORT_KEY);
   const [selectedStatusId, setSelectedStatusId] = useState<MyAdsStatusFilterId>('all');
@@ -46,7 +50,6 @@ export function useAdvertisementScreenViewModel(): AdvertisementViewProps {
   const [sortModalVisible, setSortModalVisible] = useState(false);
 
   const { filterLabel, selectedSortLabel, sortOptions } = useAdvertisementSortLabels(i18n, selectedSortKey);
-  const adListSearchPlaceholder = useMemo(() => i18n._(t`Название или город`), [i18n]);
 
   const fullCatalog = useAdvertisementFallbackCatalog();
 
@@ -228,7 +231,7 @@ export function useAdvertisementScreenViewModel(): AdvertisementViewProps {
     setSortModalVisible(false);
   }, []);
 
-  return useMemo<AdvertisementViewProps>(
+  return useMemo<UseAdvertisementScreenViewModelResult>(
     () => ({
       screenBg,
       headerTitle,
@@ -247,6 +250,9 @@ export function useAdvertisementScreenViewModel(): AdvertisementViewProps {
       onOpenSortModal,
       onCloseSortModal,
       adListSearchPlaceholder,
+      listItemActionsCopy,
+      myAdsEmptyStateCopy,
+      modalsChromeCopy,
       items,
       isListLoading,
       listErrorText: errorText,
@@ -300,6 +306,9 @@ export function useAdvertisementScreenViewModel(): AdvertisementViewProps {
       screenBg,
       headerTitle,
       listFooterTotalPrefix,
+      listItemActionsCopy,
+      myAdsEmptyStateCopy,
+      modalsChromeCopy,
       selectedStatusId,
       filterLabel,
       selectedSortLabel,

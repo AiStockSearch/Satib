@@ -9,6 +9,12 @@ import { appRestyleThemeLight } from '@/theme/restyleTheme';
 import { AdvertisementScreenView } from '../Advertisement.screen';
 import type { AdvertisementItemModel, AdvertisementViewProps } from '@/types/advertisementScreen.types';
 
+import {
+  ADVERTISEMENT_LIST_ITEM_ACTIONS_COPY_RU,
+  ADVERTISEMENT_MODALS_CHROME_COPY_RU,
+  ADVERTISEMENT_MY_ADS_EMPTY_STATE_COPY_RU,
+} from '../advertisementScreenViewTestDefaults';
+
 jest.mock('expo-symbols', () => {
   const React = require('react');
   const { View } = require('react-native');
@@ -155,6 +161,9 @@ function buildProps(overrides: Partial<AdvertisementViewProps> = {}): Advertisem
     onOpenSortModal: jest.fn(),
     onCloseSortModal: jest.fn(),
     adListSearchPlaceholder: 'Название или город',
+    listItemActionsCopy: ADVERTISEMENT_LIST_ITEM_ACTIONS_COPY_RU,
+    myAdsEmptyStateCopy: ADVERTISEMENT_MY_ADS_EMPTY_STATE_COPY_RU,
+    modalsChromeCopy: ADVERTISEMENT_MODALS_CHROME_COPY_RU,
     items,
     onPressBack: jest.fn(),
     onSelectSorting: jest.fn(),

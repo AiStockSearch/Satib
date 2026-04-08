@@ -16,6 +16,8 @@ export const AdvertisementMyAdsPaginatedList = memo(function AdvertisementMyAdsP
   styles,
   footerCaptionColor,
   listFooterTotalPrefix,
+  listItemActionsCopy,
+  myAdsEmptyStateCopy,
   listRef,
   items,
   listHasMore,
@@ -38,6 +40,7 @@ export const AdvertisementMyAdsPaginatedList = memo(function AdvertisementMyAdsP
     ({ item }: { item: AdvertisementItemModel }) => (
       <AdvertisementScreenListItem
         item={item}
+        listItemActionsCopy={listItemActionsCopy}
         onPressAdvertise={onPressAdvertise}
         onPressRepublish={onPressRepublish}
         onPressEdit={onPressEdit}
@@ -45,7 +48,7 @@ export const AdvertisementMyAdsPaginatedList = memo(function AdvertisementMyAdsP
         onPressMore={onPressMore}
       />
     ),
-    [onPressAdvertise, onPressRepublish, onPressDelete, onPressEdit, onPressMore]
+    [listItemActionsCopy, onPressAdvertise, onPressRepublish, onPressDelete, onPressEdit, onPressMore]
   );
 
   return (
@@ -58,6 +61,7 @@ export const AdvertisementMyAdsPaginatedList = memo(function AdvertisementMyAdsP
       ItemSeparatorComponent={AdvertisementScreenListSeparator}
       ListEmptyComponent={
         <AdvertisementMyAdsListEmptyState
+          copy={myAdsEmptyStateCopy}
           isLoading={isListLoading ?? false}
           errorText={listErrorText ?? null}
           onRetry={onRetryList ?? noop}

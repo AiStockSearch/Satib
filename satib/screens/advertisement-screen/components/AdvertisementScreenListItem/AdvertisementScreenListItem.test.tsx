@@ -5,6 +5,7 @@ import { APP_ROUTER } from '@/constants/ROUTER';
 import { renderWithRestyle } from '@/test-utils/renderWithRestyle';
 
 import { ADVERTISEMENT_CARD_SPEC_SAMPLES } from '../../advertisementCardStatusSpec';
+import { ADVERTISEMENT_LIST_ITEM_ACTIONS_COPY_RU } from '../../advertisementScreenViewTestDefaults';
 import { AdvertisementScreenListItem } from './AdvertisementScreenListItem';
 
 const mockNavigate = jest.fn();
@@ -28,6 +29,7 @@ describe('AdvertisementScreenListItem', () => {
     const { getByText } = renderWithRestyle(
       <AdvertisementScreenListItem
         item={item}
+        listItemActionsCopy={ADVERTISEMENT_LIST_ITEM_ACTIONS_COPY_RU}
         onPressAdvertise={noopId}
         onPressEdit={noopId}
         onPressDelete={noopId}

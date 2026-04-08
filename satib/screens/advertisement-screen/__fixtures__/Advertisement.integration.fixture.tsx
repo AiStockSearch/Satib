@@ -8,6 +8,11 @@ import type { AdvertisementItemModel, AdvertisementViewProps } from '@/types/adv
 
 import { AdvertisementScreenView } from '../Advertisement.screen';
 import { ADVERTISEMENT_CARD_SPEC_SAMPLES } from '../advertisementCardStatusSpec';
+import {
+  ADVERTISEMENT_LIST_ITEM_ACTIONS_COPY_RU,
+  ADVERTISEMENT_MODALS_CHROME_COPY_RU,
+  ADVERTISEMENT_MY_ADS_EMPTY_STATE_COPY_RU,
+} from '../advertisementScreenViewTestDefaults';
 
 const noop = () => undefined;
 const noopId = (_id: string) => undefined;
@@ -27,6 +32,9 @@ function buildProps(overrides: Partial<AdvertisementViewProps> = {}): Advertisem
     listFooterTotalPrefix: 'Всего объявлений:',
     filterLabel: 'Сортировать по',
     adListSearchPlaceholder: 'Название или город',
+    listItemActionsCopy: ADVERTISEMENT_LIST_ITEM_ACTIONS_COPY_RU,
+    myAdsEmptyStateCopy: ADVERTISEMENT_MY_ADS_EMPTY_STATE_COPY_RU,
+    modalsChromeCopy: ADVERTISEMENT_MODALS_CHROME_COPY_RU,
     sortModalVisible: false,
     onOpenSortModal: noop,
     onCloseSortModal: noop,

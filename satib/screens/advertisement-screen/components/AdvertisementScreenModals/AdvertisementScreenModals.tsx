@@ -45,13 +45,15 @@ export const AdvertisementScreenModals = memo(function AdvertisementScreenModals
   inDevelopmentTitle,
   inDevelopmentDescription,
   onCloseInDevelopmentModal,
+  modalsChromeCopy,
 }: AdvertisementScreenModalsProps) {
+  const chrome = modalsChromeCopy;
   return (
     <>
       <ActivePromotionsModal
         visible={activePromotionsModalVisible ?? false}
-        title='Активные продвижения'
-        closeLabel='Закрыть'
+        title={chrome.activePromotionsTitle}
+        closeLabel={chrome.activePromotionsCloseLabel}
         onClose={onCloseActivePromotionsModal ?? noop}
         items={activePromotionsItems ?? []}
         onSelectItem={onSelectActivePromotion}
@@ -71,10 +73,10 @@ export const AdvertisementScreenModals = memo(function AdvertisementScreenModals
       />
       <ActionModal
         visible={deactivateModalVisible ?? false}
-        title='Деактивировать объявление?'
-        description='Оно перестанет отображаться в поиске и ленте'
-        primaryLabel='Деактивировать'
-        secondaryLabel='Отмена'
+        title={chrome.deactivateTitle}
+        description={chrome.deactivateDescription}
+        primaryLabel={chrome.deactivatePrimary}
+        secondaryLabel={chrome.deactivateSecondary}
         onPrimaryPress={onConfirmDeactivate ?? noop}
         onSecondaryPress={onCloseDeactivateModal ?? noop}
         testIDPrefix='advertisement-deactivate'
@@ -88,18 +90,18 @@ export const AdvertisementScreenModals = memo(function AdvertisementScreenModals
       />
       <StatusModal
         visible={autoRenewSuccessModalVisible ?? false}
-        title={autoRenewSuccessTitle ?? 'Автопродление включено'}
-        description={autoRenewSuccessDescription ?? 'Объявление будет продлеваться автоматически'}
-        buttonLabel='Понятно'
+        title={autoRenewSuccessTitle ?? chrome.autoRenewSuccessDefaultTitle}
+        description={autoRenewSuccessDescription ?? chrome.autoRenewSuccessDefaultDescription}
+        buttonLabel={chrome.autoRenewSuccessButton}
         onClose={onCloseAutoRenewSuccessModal ?? noop}
         testIDPrefix='advertisement-autorenew-success'
       />
       <ActionModal
         visible={autoRenewFailModalVisible ?? false}
-        title='Не удалось включить автопродление'
-        description='Недостаточно средств на кошельке. Пополните баланс и попробуйте снова.'
-        primaryLabel='Повторить'
-        secondaryLabel='Отмена'
+        title={chrome.autoRenewFailTitle}
+        description={chrome.autoRenewFailDescription}
+        primaryLabel={chrome.autoRenewFailRetry}
+        secondaryLabel={chrome.autoRenewFailCancel}
         onPrimaryPress={onRetryAutoRenew ?? noop}
         onSecondaryPress={onCloseAutoRenewFailModal ?? noop}
         testIDPrefix='advertisement-autorenew-fail'
@@ -108,8 +110,8 @@ export const AdvertisementScreenModals = memo(function AdvertisementScreenModals
         visible={inDevelopmentModalVisible ?? false}
         title={inDevelopmentTitle ?? ''}
         description={inDevelopmentDescription ?? ''}
-        primaryLabel='Понятно'
-        secondaryLabel='Закрыть'
+        primaryLabel={chrome.inDevelopmentPrimary}
+        secondaryLabel={chrome.inDevelopmentSecondary}
         onPrimaryPress={onCloseInDevelopmentModal ?? noop}
         onSecondaryPress={onCloseInDevelopmentModal ?? noop}
         testIDPrefix='advertisement-in-development'

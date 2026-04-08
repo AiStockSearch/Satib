@@ -4,7 +4,7 @@ import { act, renderHook } from '@testing-library/react-native';
 import { adsApi } from '@/api/ads';
 import type { AdListItemDto } from '@/api/ads/ads.types';
 
-import { useAdvertisementMyAdsPagination } from './useAdvertisementMyAdsPagination';
+import { useAdvertisementMyAdsPagination } from '../useAdvertisementMyAdsPagination';
 
 jest.mock('@/api/ads', () => {
   const actual = jest.requireActual('@/api/ads');

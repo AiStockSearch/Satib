@@ -18,6 +18,19 @@ function byIdDesc(a: AdvertisementItemModel, b: AdvertisementItemModel): number 
   return b.id.localeCompare(a.id);
 }
 
+/**
+ * Клиентская сортировка списка «Мои объявления» по выбранному ключу (после загрузки страницы).
+ *
+ * - `default` — порядок от API без перестановки.
+ * - `new` / `old` — по `createdAt` (элементы без даты остаются в хвосте с `-Infinity` / `+Infinity`).
+ * - `positive` / `negative` — по `score`, при равенстве — стабильный tie-break по `id`.
+ * - `with-photo` — сначала объявления с фото (`hasPhoto` / `thumbnailUrl` / `photoUrls`).
+ *
+ * Пример:
+ * ```ts
+ * sortAdvertisements(items, 'new');
+ * ```
+ */
 export function sortAdvertisements(
   items: AdvertisementItemModel[],
   sortKey: AdvertisementSortKey,

@@ -6,8 +6,8 @@ import { useLingui } from '@lingui/react';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import type { AdvertisementItemModel } from '@/types/advertisementScreen.types';
 
-import { MY_ADS_STATUS_MODAL_RESET_FILTERS_ID } from './myAds/advertisementMyAdsMapping';
-import { useAdvertisementStatusListItems } from './useAdvertisementStatusListItems';
+import { MY_ADS_STATUS_MODAL_RESET_FILTERS_ID } from '../myAds/advertisementMyAdsMapping';
+import { useAdvertisementStatusListItems } from '../useAdvertisementStatusListItems';
 
 function wrapper({ children }: { children: React.ReactNode }) {
   return <LinguiProvider>{children}</LinguiProvider>;

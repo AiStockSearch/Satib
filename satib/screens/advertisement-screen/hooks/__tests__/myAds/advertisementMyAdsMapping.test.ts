@@ -2,7 +2,7 @@ import {
   MY_ADS_PAGE_SIZE,
   mapMyAdsStatusFilterToBackend,
   mapSortToBackend,
-} from './advertisementMyAdsMapping';
+} from '../../myAds/advertisementMyAdsMapping';
 
 describe('advertisementMyAdsMapping', () => {
   describe('MY_ADS_PAGE_SIZE', () => {

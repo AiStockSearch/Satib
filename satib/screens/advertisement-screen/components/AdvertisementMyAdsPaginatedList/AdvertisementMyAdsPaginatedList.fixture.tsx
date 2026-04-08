@@ -7,6 +7,10 @@ import type { AdvertisementItemModel } from '@/types/advertisementScreen.types';
 import type { AppRestyleTheme } from '@/theme';
 
 import { advertisementScreenStyles } from '../../Advertisement.screen.styles';
+import {
+  ADVERTISEMENT_LIST_ITEM_ACTIONS_COPY_RU,
+  ADVERTISEMENT_MY_ADS_EMPTY_STATE_COPY_RU,
+} from '../../advertisementScreenViewTestDefaults';
 import { AdvertisementMyAdsPaginatedList } from './AdvertisementMyAdsPaginatedList';
 
 const sampleItems: AdvertisementItemModel[] = [
@@ -39,6 +43,8 @@ function ListWithItems() {
         styles={advertisementScreenStyles}
         footerCaptionColor={theme.colors.foregroundOff}
         listFooterTotalPrefix='Всего объявлений:'
+        listItemActionsCopy={ADVERTISEMENT_LIST_ITEM_ACTIONS_COPY_RU}
+        myAdsEmptyStateCopy={ADVERTISEMENT_MY_ADS_EMPTY_STATE_COPY_RU}
         items={sampleItems}
         listHasMore={false}
         onPressAdvertise={() => undefined}
@@ -58,6 +64,8 @@ function ListEmpty() {
         styles={advertisementScreenStyles}
         footerCaptionColor={theme.colors.foregroundOff}
         listFooterTotalPrefix='Всего объявлений:'
+        listItemActionsCopy={ADVERTISEMENT_LIST_ITEM_ACTIONS_COPY_RU}
+        myAdsEmptyStateCopy={ADVERTISEMENT_MY_ADS_EMPTY_STATE_COPY_RU}
         items={[]}
         isListLoading={false}
         listErrorText={null}

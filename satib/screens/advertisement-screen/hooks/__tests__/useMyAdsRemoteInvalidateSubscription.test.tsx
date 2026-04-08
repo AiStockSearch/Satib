@@ -4,7 +4,7 @@ import { act, render } from '@testing-library/react-native';
 import { EventBus } from '@/core/events';
 import { AppCoreProvider } from '@/core/react/AppCoreProvider';
 
-import { useMyAdsRemoteInvalidateSubscription } from './useMyAdsRemoteInvalidateSubscription';
+import { useMyAdsRemoteInvalidateSubscription } from '../useMyAdsRemoteInvalidateSubscription';
 
 function Harness({ reload }: { reload: () => void }) {
   useMyAdsRemoteInvalidateSubscription({ reload });

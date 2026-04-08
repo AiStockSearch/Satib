@@ -403,6 +403,10 @@ msgstr "views"
 msgid "Аватар загружен, но ссылка не получена. Повторите позже"
 msgstr "Аватар загружен, но ссылка не получена. Повторите позже"
 
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:54
+msgid "Автопродление включено"
+msgstr "Автопродление включено"
+
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:143
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:291
 msgid "Адрес"
@@ -421,18 +425,22 @@ msgid "Адрес на карте"
 msgstr "Адрес на карте"
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:65
-#: screens/Details/hooks/useDetailsCustomText.ts:104
+#: screens/Details/hooks/useDetailsCustomText.ts:71
 msgid "Адрес не указан"
 msgstr "Адрес не указан"
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:86
-#: screens/Details/hooks/useDetailsCustomText.ts:125
+#: screens/Details/hooks/useDetailsCustomText.ts:92
 msgid "Активность не указана"
 msgstr "Активность не указана"
 
 #: screens/advertisement-screen/hooks/useAdvertisementStatusListItems.ts:18
 msgid "Активные"
 msgstr "Активные"
+
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:48
+msgid "Активные продвижения"
+msgstr "Активные продвижения"
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:72
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:81
@@ -474,7 +482,7 @@ msgstr "бонусов"
 msgid "Бонусы"
 msgstr "Бонусы"
 
-#: screens/Details/hooks/useDetailsCustomText.ts:165
+#: screens/Details/hooks/useDetailsCustomText.ts:132
 msgid "В ответе бэкенда нет номера телефона продавца."
 msgstr "В ответе бэкенда нет номера телефона продавца."
 
@@ -664,13 +672,17 @@ msgid "Все сохранённые поиски будут удалены."
 msgstr "Все сохранённые поиски будут удалены."
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:81
-#: screens/Details/hooks/useDetailsCustomText.ts:120
+#: screens/Details/hooks/useDetailsCustomText.ts:87
 msgid "Все характеристики"
 msgstr "Все характеристики"
 
 #: screens/About/hooks/useAboutCustomText.ts:89
 msgid "Все, что нужно для удобной и эффективной работы"
 msgstr "Все, что нужно для удобной и эффективной работы"
+
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:31
+msgid "Всего объявлений:"
+msgstr "Всего объявлений:"
 
 #: screens/SignInSmsStart/useSignInSmsStartFlow.ts:145
 msgid "Вход"
@@ -686,7 +698,7 @@ msgstr "вчера в {time}"
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:92
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:111
-#: screens/Details/hooks/useDetailsCustomText.ts:130
+#: screens/Details/hooks/useDetailsCustomText.ts:97
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:106
 msgid "Вы"
 msgstr "Вы"
@@ -810,6 +822,14 @@ msgstr "Далее"
 msgid "дата не указана"
 msgstr "дата не указана"
 
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:52
+msgid "Деактивировать"
+msgstr "Деактивировать"
+
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:50
+msgid "Деактивировать объявление?"
+msgstr "Деактивировать объявление?"
+
 #: screens/ChatDialog/ChatDialog.connected.tsx:296
 msgid "Действия с чатом"
 msgstr "Действия с чатом"
@@ -830,7 +850,7 @@ msgstr "день"
 msgid "Для вас"
 msgstr "Для вас"
 
-#: screens/Details/hooks/useDetailsCustomText.ts:169
+#: screens/Details/hooks/useDetailsCustomText.ts:136
 msgid "Для объявления не указано расположение на карте."
 msgstr "Для объявления не указано расположение на карте."
 
@@ -846,7 +866,7 @@ msgstr "дней"
 msgid "дня"
 msgstr "дня"
 
-#: screens/Details/hooks/useDetailsCustomText.ts:88
+#: screens/Details/hooks/useDetailsCustomText.ts:55
 msgid "Добавить в избранное"
 msgstr "Добавить в избранное"
 
@@ -896,7 +916,7 @@ msgid "Дома и дачи"
 msgstr "Дома и дачи"
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:96
-#: screens/Details/hooks/useDetailsCustomText.ts:134
+#: screens/Details/hooks/useDetailsCustomText.ts:101
 msgid "Доставлено"
 msgstr "Доставлено"
 
@@ -905,12 +925,12 @@ msgstr "Доставлено"
 msgid "Доступно после публикации"
 msgstr "Доступно после публикации"
 
-#: screens/Details/hooks/useDetailsCustomText.ts:64
+#: screens/Details/hooks/useDetailsCustomText.ts:31
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:503
 msgid "Другое"
 msgstr "Другое"
 
-#: screens/Details/hooks/useDetailsCustomText.ts:60
+#: screens/Details/hooks/useDetailsCustomText.ts:27
 msgid "Дубликат объявления"
 msgstr "Дубликат объявления"
 
@@ -962,7 +982,7 @@ msgstr "Заблокировать пользователя?"
 #~ msgid "Заголовок и категория"
 #~ msgstr "Заголовок и категория"
 
-#: screens/Details/hooks/useDetailsCustomText.ts:79
+#: screens/Details/hooks/useDetailsCustomText.ts:46
 msgid "Загружаем объявление…"
 msgstr "Загружаем объявление…"
 
@@ -985,6 +1005,7 @@ msgstr "Загрузка каналов…"
 msgid "Загрузка..."
 msgstr "Загрузка..."
 
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:40
 #: screens/Home/hooks/useHomeCustomText.ts:39
 msgid "Загрузка…"
 msgstr "Загрузка…"
@@ -1006,6 +1027,8 @@ msgstr "Заключая услугу помощи менеджеров вы д�
 #: components/Modal/SortingModal/SortingModal.connected.tsx:42
 #: screens/advertisement-screen/components/AdvertisementSortModal/AdvertisementSortModal.tsx:67
 #: screens/advertisement-screen/components/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:70
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:49
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:64
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:140
 #: screens/ChatDialog/ChatDialog.connected.tsx:297
 #: screens/ChatDialog/ChatDialog.connected.tsx:307
@@ -1015,7 +1038,7 @@ msgstr "Заключая услугу помощи менеджеров вы д�
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:201
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:221
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:236
-#: screens/Details/hooks/useDetailsCustomText.ts:117
+#: screens/Details/hooks/useDetailsCustomText.ts:84
 #: screens/Home/hooks/useHomeCustomText.ts:42
 #: screens/Notifications/hooks/useNotificationsScreenCopy.ts:20
 #: screens/Payments/components/PaymentsSearchModal/PaymentsSearchModal.tsx:59
@@ -1048,7 +1071,7 @@ msgid "Здесь видны только ваши отзывы к продав�
 msgstr "Здесь видны только ваши отзывы к продавцам"
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:89
-#: screens/Details/hooks/useDetailsCustomText.ts:128
+#: screens/Details/hooks/useDetailsCustomText.ts:95
 msgid "Здравствуйте!"
 msgstr "Здравствуйте!"
 
@@ -1133,8 +1156,8 @@ msgid "Каналы доставки синхронизируются с сер�
 msgstr "Каналы доставки синхронизируются с сервером. Категории ниже хранятся только на этом устройстве."
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:73
-#: screens/Details/hooks/useDetailsCustomText.ts:112
-#: screens/Details/hooks/useDetailsCustomText.ts:168
+#: screens/Details/hooks/useDetailsCustomText.ts:79
+#: screens/Details/hooks/useDetailsCustomText.ts:135
 msgid "Карта недоступна"
 msgstr "Карта недоступна"
 
@@ -1223,13 +1246,13 @@ msgstr "Короткие текстовые уведомления на теле
 msgid "Личный кабинет"
 msgstr "Личный кабинет"
 
-#: screens/Details/hooks/useDetailsCustomText.ts:56
+#: screens/Details/hooks/useDetailsCustomText.ts:23
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:500
 msgid "Ложная информация"
 msgstr "Ложная информация"
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:88
-#: screens/Details/hooks/useDetailsCustomText.ts:127
+#: screens/Details/hooks/useDetailsCustomText.ts:94
 msgid "Медиафайлы отсутствуют"
 msgstr "Медиафайлы отсутствуют"
 
@@ -1266,7 +1289,7 @@ msgstr "Мобильный телефон"
 msgid "Моё местоположение"
 msgstr "Моё местоположение"
 
-#: screens/advertisement-screen/hooks/useAdvertisementScreenViewModel.ts:39
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:30
 #: screens/Profile/hooks/useProfileCustomText.ts:51
 msgid "Мои объявления"
 msgstr "Мои объявления"
@@ -1344,7 +1367,7 @@ msgid "На карте в области"
 msgstr "На карте в области"
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:70
-#: screens/Details/hooks/useDetailsCustomText.ts:109
+#: screens/Details/hooks/useDetailsCustomText.ts:76
 msgid "На карте отмечено место объявления. Нажмите «Показать на карте», чтобы приблизить и посмотреть точку."
 msgstr "На карте отмечено место объявления. Нажмите «Показать на карте», чтобы приблизить и посмотреть точку."
 
@@ -1381,7 +1404,7 @@ msgstr "Название"
 
 #: screens/advertisement-screen/components/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:74
 #: screens/advertisement-screen/components/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:76
-#: screens/advertisement-screen/hooks/useAdvertisementScreenViewModel.ts:48
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:32
 msgid "Название или город"
 msgstr "Название или город"
 
@@ -1394,7 +1417,7 @@ msgid "Название, № заказа или объявление"
 msgstr "Название, № заказа или объявление"
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:63
-#: screens/Details/hooks/useDetailsCustomText.ts:102
+#: screens/Details/hooks/useDetailsCustomText.ts:69
 msgid "Написать"
 msgstr "Написать"
 
@@ -1455,7 +1478,7 @@ msgstr "Не надо печалиться, мы уже работаем над 
 #~ msgstr "Не нашли ответ?"
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:97
-#: screens/Details/hooks/useDetailsCustomText.ts:135
+#: screens/Details/hooks/useDetailsCustomText.ts:102
 msgid "Не прочитано"
 msgstr "Не прочитано"
 
@@ -1463,16 +1486,24 @@ msgstr "Не прочитано"
 msgid "Не удалось архивировать чат. Попробуйте снова"
 msgstr "Не удалось архивировать чат. Попробуйте снова"
 
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:57
+msgid "Не удалось включить автопродление"
+msgstr "Не удалось включить автопродление"
+
 #: screens/ChatDialog/ChatDialog.connected.tsx:187
 msgid "Не удалось заблокировать пользователя. Попробуйте снова"
 msgstr "Не удалось заблокировать пользователя. Попробуйте снова"
+
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:42
+msgid "Не удалось загрузить"
+msgstr "Не удалось загрузить"
 
 #: screens/Profile/hooks/useProfileCustomText.ts:70
 msgid "Не удалось загрузить аватар"
 msgstr "Не удалось загрузить аватар"
 
-#: screens/advertisement-screen/hooks/useAdvertisementScreenViewModel.ts:94
-#: screens/advertisement-screen/hooks/useAdvertisementScreenViewModel.ts:187
+#: screens/advertisement-screen/hooks/useAdvertisementScreenViewModel.ts:99
+#: screens/advertisement-screen/hooks/useAdvertisementScreenViewModel.ts:192
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:154
 msgid "Не удалось загрузить данные объявления"
 msgstr "Не удалось загрузить данные объявления"
@@ -1485,7 +1516,7 @@ msgstr "Не удалось загрузить каналы. Проверьте 
 msgid "Не удалось загрузить категории"
 msgstr "Не удалось загрузить категории"
 
-#: screens/Details/hooks/useDetailsCustomText.ts:77
+#: screens/Details/hooks/useDetailsCustomText.ts:44
 msgid "Не удалось загрузить объявление"
 msgstr "Не удалось загрузить объявление"
 
@@ -1514,7 +1545,7 @@ msgstr "Не удалось загрузить чаты"
 msgid "Не удалось изменить настройку уведомлений."
 msgstr "Не удалось изменить настройку уведомлений."
 
-#: screens/Details/hooks/useDetailsCustomText.ts:148
+#: screens/Details/hooks/useDetailsCustomText.ts:115
 msgid "Не удалось обновить избранное. Попробуйте ещё раз."
 msgstr "Не удалось обновить избранное. Попробуйте ещё раз."
 
@@ -1538,7 +1569,7 @@ msgstr "Не удалось открыть оплату"
 msgid "Не удалось открыть чат"
 msgstr "Не удалось открыть чат"
 
-#: screens/Details/hooks/useDetailsCustomText.ts:166
+#: screens/Details/hooks/useDetailsCustomText.ts:133
 msgid "Не удалось открыть чат. Попробуйте ещё раз."
 msgstr "Не удалось открыть чат. Попробуйте ещё раз."
 
@@ -1566,11 +1597,11 @@ msgstr "Не удалось отправить ответ."
 msgid "Не удалось отправить отзыв."
 msgstr "Не удалось отправить отзыв."
 
-#: screens/Details/hooks/useDetailsCustomText.ts:159
+#: screens/Details/hooks/useDetailsCustomText.ts:126
 msgid "Не удалось отправить сообщение или открыть чат. Проверьте, что вы не автор объявления, и повторите позже."
 msgstr "Не удалось отправить сообщение или открыть чат. Проверьте, что вы не автор объявления, и повторите позже."
 
-#: screens/Details/hooks/useDetailsCustomText.ts:154
+#: screens/Details/hooks/useDetailsCustomText.ts:121
 msgid "Не удалось отправить сообщение. Попробуйте ещё раз."
 msgstr "Не удалось отправить сообщение. Попробуйте ещё раз."
 
@@ -1600,7 +1631,7 @@ msgstr "Не удалось удалить комментарий."
 msgid "Не удалось удалить отзыв."
 msgstr "Не удалось удалить отзыв."
 
-#: screens/Details/hooks/useDetailsCustomText.ts:52
+#: screens/Details/hooks/useDetailsCustomText.ts:19
 msgid "Неверная категория"
 msgstr "Неверная категория"
 
@@ -1608,7 +1639,7 @@ msgstr "Неверная категория"
 msgid "Недвижимость"
 msgstr "Недвижимость"
 
-#: screens/Details/hooks/useDetailsCustomText.ts:58
+#: screens/Details/hooks/useDetailsCustomText.ts:25
 msgid "Недопустимый контент"
 msgstr "Недопустимый контент"
 
@@ -1619,6 +1650,10 @@ msgstr "Недостаточно прав"
 #: components/Modal/PaymentMethodModal/PaymentMethodModal.connected.tsx:61
 msgid "Недостаточно средств"
 msgstr "Недостаточно средств"
+
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:59
+msgid "Недостаточно средств на кошельке. Пополните баланс и попробуйте снова."
+msgstr "Недостаточно средств на кошельке. Пополните баланс и попробуйте снова."
 
 #: screens/CreateListing/hooks/usePublishListing.ts:171
 #: screens/Profile/hooks/useProfileCustomText.ts:68
@@ -1646,7 +1681,7 @@ msgstr "Непрочитанные"
 msgid "Нет"
 msgstr "Нет"
 
-#: screens/Details/hooks/useDetailsCustomText.ts:172
+#: screens/Details/hooks/useDetailsCustomText.ts:139
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:141
 msgid "Нет отзывов"
 msgstr "Нет отзывов"
@@ -1745,6 +1780,10 @@ msgstr "Общая сумма"
 msgid "Объявление"
 msgstr "Объявление"
 
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:55
+msgid "Объявление будет продлеваться автоматически"
+msgstr "Объявление будет продлеваться автоматически"
+
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:172
 msgid "Объявление на модерации"
 msgstr "Объявление на модерации"
@@ -1765,15 +1804,19 @@ msgstr "Объявления"
 msgid "Ознакомьтесь с отзывами перед покупкой"
 msgstr "Ознакомьтесь с отзывами перед покупкой"
 
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:51
+msgid "Оно перестанет отображаться в поиске и ленте"
+msgstr "Оно перестанет отображаться в поиске и ленте"
+
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:74
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:143
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:292
-#: screens/Details/hooks/useDetailsCustomText.ts:113
+#: screens/Details/hooks/useDetailsCustomText.ts:80
 msgid "Описание"
 msgstr "Описание"
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:75
-#: screens/Details/hooks/useDetailsCustomText.ts:114
+#: screens/Details/hooks/useDetailsCustomText.ts:81
 msgid "Описание не указано."
 msgstr "Описание не указано."
 
@@ -1794,12 +1837,13 @@ msgstr "Оплатить {0}"
 msgid "Опубликовать"
 msgstr "Опубликовать"
 
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:37
 #: screens/CreateListing/hooks/useListingWizardStepCtaVm.ts:29
 msgid "Опубликовать повторно"
 msgstr "Опубликовать повторно"
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:90
-#: screens/Details/hooks/useDetailsCustomText.ts:137
+#: screens/Details/hooks/useDetailsCustomText.ts:104
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:205
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:641
 msgid "Оставить отзыв"
@@ -1818,7 +1862,7 @@ msgstr "Отвечайте на отзывы, чтобы повысить дов
 msgid "Отдалить карту"
 msgstr "Отдалить карту"
 
-#: screens/Details/hooks/useDetailsCustomText.ts:173
+#: screens/Details/hooks/useDetailsCustomText.ts:140
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:142
 msgid "отзыв"
 msgstr "отзыв"
@@ -1839,12 +1883,12 @@ msgstr "Отзыв отправлен."
 msgid "Отзыв содержит оскорбления или грубость"
 msgstr "Отзыв содержит оскорбления или грубость"
 
-#: screens/Details/hooks/useDetailsCustomText.ts:174
+#: screens/Details/hooks/useDetailsCustomText.ts:141
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:143
 msgid "отзыва"
 msgstr "отзыва"
 
-#: screens/Details/hooks/useDetailsCustomText.ts:175
+#: screens/Details/hooks/useDetailsCustomText.ts:142
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:144
 msgid "отзывов"
 msgstr "отзывов"
@@ -1854,7 +1898,7 @@ msgid "Отзывы к продавцам после покупки отобра
 msgstr "Отзывы к продавцам после покупки отображаются в этом списке."
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:85
-#: screens/Details/hooks/useDetailsCustomText.ts:124
+#: screens/Details/hooks/useDetailsCustomText.ts:91
 msgid "Отзывы о продавце"
 msgstr "Отзывы о продавце"
 
@@ -1883,7 +1927,7 @@ msgid "Открыть Details"
 msgstr "Открыть Details"
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:79
-#: screens/Details/hooks/useDetailsCustomText.ts:118
+#: screens/Details/hooks/useDetailsCustomText.ts:85
 msgid "Открыть изображение во весь экран"
 msgstr "Открыть изображение во весь экран"
 
@@ -1892,12 +1936,14 @@ msgid "Открыть объявление"
 msgstr "Открыть объявление"
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:52
-#: screens/Details/hooks/useDetailsCustomText.ts:92
+#: screens/Details/hooks/useDetailsCustomText.ts:59
 msgid "Открыть чат"
 msgstr "Открыть чат"
 
 #: components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx:42
 #: screens/advertisement-screen/components/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:89
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:53
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:62
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:132
 #: screens/ChatDialog/ChatDialog.connected.tsx:332
 #: screens/ChatDialog/ChatDialog.connected.tsx:354
@@ -1961,7 +2007,7 @@ msgstr "Очистить параметры поиска"
 msgid "Очистить поиск"
 msgstr "Очистить поиск"
 
-#: screens/Details/hooks/useDetailsCustomText.ts:147
+#: screens/Details/hooks/useDetailsCustomText.ts:114
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:255
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:274
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:317
@@ -2011,11 +2057,11 @@ msgstr "Перейти в центр города"
 #~ msgstr "Переключить язык"
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:51
-#: screens/Details/hooks/useDetailsCustomText.ts:91
+#: screens/Details/hooks/useDetailsCustomText.ts:58
 msgid "Переписка с продавцом"
 msgstr "Переписка с продавцом"
 
-#: screens/Details/hooks/useDetailsCustomText.ts:151
+#: screens/Details/hooks/useDetailsCustomText.ts:118
 msgid "Переход на страницу продавца будет подключен отдельным экраном."
 msgstr "Переход на страницу продавца будет подключен отдельным экраном."
 
@@ -2037,6 +2083,8 @@ msgstr "Платные услуги"
 msgid "Пн–Пт с 9:30 до 18:00"
 msgstr "Пн–Пт с 9:30 до 18:00"
 
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:43
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:61
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:203
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:215
 #: screens/EditContacts/hooks/useEditContactsCustomText.ts:51
@@ -2051,7 +2099,7 @@ msgstr "Повторить"
 msgid "Подборки по категориям и рекомендации"
 msgstr "Подборки по категориям и рекомендации"
 
-#: screens/Details/hooks/useDetailsCustomText.ts:87
+#: screens/Details/hooks/useDetailsCustomText.ts:54
 msgid "Поделиться"
 msgstr "Поделиться"
 
@@ -2068,7 +2116,7 @@ msgstr "Подкатегория"
 msgid "Подождите, пока загрузятся характеристики"
 msgstr "Подождите, пока загрузятся характеристики"
 
-#: screens/Details/hooks/useDetailsCustomText.ts:54
+#: screens/Details/hooks/useDetailsCustomText.ts:21
 msgid "Подозрение на мошенничество"
 msgstr "Подозрение на мошенничество"
 
@@ -2098,7 +2146,7 @@ msgid "Пожаловаться на отзыв"
 msgstr "Пожаловаться на отзыв"
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:62
-#: screens/Details/hooks/useDetailsCustomText.ts:101
+#: screens/Details/hooks/useDetailsCustomText.ts:68
 msgid "Позвонить"
 msgstr "Позвонить"
 
@@ -2153,12 +2201,16 @@ msgstr "Поиск по чатам"
 msgid "Поиск..."
 msgstr "Поиск..."
 
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:44
+msgid "Пока нет объявлений"
+msgstr "Пока нет объявлений"
+
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:175
 msgid "Пока нет отзывов о вас"
 msgstr "Пока нет отзывов о вас"
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:72
-#: screens/Details/hooks/useDetailsCustomText.ts:111
+#: screens/Details/hooks/useDetailsCustomText.ts:78
 msgid "Показать на карте"
 msgstr "Показать на карте"
 
@@ -2167,7 +2219,7 @@ msgid "Покупатели ещё не оставили оценок."
 msgstr "Покупатели ещё не оставили оценок."
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:94
-#: screens/Details/hooks/useDetailsCustomText.ts:132
+#: screens/Details/hooks/useDetailsCustomText.ts:99
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:105
 msgid "Покупатель"
 msgstr "Покупатель"
@@ -2180,6 +2232,10 @@ msgstr "Политики конфиденциальности."
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:32
 msgid "Положительные"
 msgstr "Положительные"
+
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:41
+msgid "Получаем ваши объявления"
+msgstr "Получаем ваши объявления"
 
 #: screens/Home/hooks/useHomeCustomText.ts:40
 msgid "Получаем текст уведомления…"
@@ -2215,6 +2271,8 @@ msgstr "Помощь"
 msgid "Помощь Satib Realty"
 msgstr "Помощь Satib Realty"
 
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:56
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:63
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:174
 #: screens/MyWallet/MyWallet.connected.tsx:227
 #: screens/NotificationsSettings/NotificationsSettings.connected.tsx:207
@@ -2275,7 +2333,7 @@ msgid "Потратить {bonusCountLabel}"
 msgstr "Потратить {bonusCountLabel}"
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:54
-#: screens/Details/hooks/useDetailsCustomText.ts:93
+#: screens/Details/hooks/useDetailsCustomText.ts:60
 msgid "Похожие объявления"
 msgstr "Похожие объявления"
 
@@ -2283,7 +2341,7 @@ msgstr "Похожие объявления"
 msgid "Похожие объявления пока не отображаются в предпросмотре."
 msgstr "Похожие объявления пока не отображаются в предпросмотре."
 
-#: screens/Details/hooks/useDetailsCustomText.ts:139
+#: screens/Details/hooks/useDetailsCustomText.ts:106
 msgid "Похожих объявлений пока нет — блок заполняется, когда бэкенд отдаёт список в ответе карточки."
 msgstr "Похожих объявлений пока нет — блок заполняется, когда бэкенд отдаёт список в ответе карточки."
 
@@ -2350,7 +2408,7 @@ msgstr "Проверьте подключение к интернету и по�
 msgid "Проверьте подключение к интернету и попробуйте снова."
 msgstr "Проверьте подключение к интернету и попробуйте снова."
 
-#: screens/Details/hooks/useDetailsCustomText.ts:78
+#: screens/Details/hooks/useDetailsCustomText.ts:45
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:169
 msgid "Проверьте сеть и нажмите «Обновить»."
 msgstr "Проверьте сеть и нажмите «Обновить»."
@@ -2361,11 +2419,15 @@ msgstr "Проверьте соединение и попробуйте ещё �
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:83
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:93
-#: screens/Details/hooks/useDetailsCustomText.ts:122
-#: screens/Details/hooks/useDetailsCustomText.ts:131
+#: screens/Details/hooks/useDetailsCustomText.ts:89
+#: screens/Details/hooks/useDetailsCustomText.ts:98
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:66
 msgid "Продавец"
 msgstr "Продавец"
+
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:35
+msgid "Продлить рекламу"
+msgstr "Продлить рекламу"
 
 #: screens/CreateListing/hooks/useListingWizardStepCtaVm.ts:26
 #~ msgid "Продолжить"
@@ -2395,14 +2457,14 @@ msgstr "Простота и удобство"
 msgid "Профессиональная поддержка"
 msgstr "Профессиональная поддержка"
 
-#: screens/Details/hooks/useDetailsCustomText.ts:149
+#: screens/Details/hooks/useDetailsCustomText.ts:116
 msgid "Профиль продавца"
 msgstr "Профиль продавца"
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:95
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:98
-#: screens/Details/hooks/useDetailsCustomText.ts:133
-#: screens/Details/hooks/useDetailsCustomText.ts:136
+#: screens/Details/hooks/useDetailsCustomText.ts:100
+#: screens/Details/hooks/useDetailsCustomText.ts:103
 msgid "Прочитано"
 msgstr "Прочитано"
 
@@ -2437,7 +2499,7 @@ msgid "Ранее"
 msgstr "Ранее"
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:64
-#: screens/Details/hooks/useDetailsCustomText.ts:103
+#: screens/Details/hooks/useDetailsCustomText.ts:70
 msgid "Расположение"
 msgstr "Расположение"
 
@@ -2450,8 +2512,9 @@ msgid "Регистрация"
 msgstr "Регистрация"
 
 #: components/Molecules/AdvertisementCard/useAdvertisementCardCopy.ts:11
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:36
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:61
-#: screens/Details/hooks/useDetailsCustomText.ts:100
+#: screens/Details/hooks/useDetailsCustomText.ts:67
 #: screens/Favorites/Favorites.connected.tsx:308
 msgid "Редактировать"
 msgstr "Редактировать"
@@ -2461,7 +2524,7 @@ msgstr "Редактировать"
 #~ msgstr "Результат фильтра"
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:84
-#: screens/Details/hooks/useDetailsCustomText.ts:123
+#: screens/Details/hooks/useDetailsCustomText.ts:90
 msgid "Рейтинг отсутствует"
 msgstr "Рейтинг отсутствует"
 
@@ -2483,6 +2546,7 @@ msgid "Реквизиты обновлены"
 msgstr "Реквизиты обновлены"
 
 #: components/Molecules/AdvertisementCard/useAdvertisementCardCopy.ts:10
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:34
 msgid "Рекламировать"
 msgstr "Рекламировать"
 
@@ -2516,12 +2580,12 @@ msgid "Сбросить всё"
 msgstr "Сбросить всё"
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:77
-#: screens/Details/hooks/useDetailsCustomText.ts:116
+#: screens/Details/hooks/useDetailsCustomText.ts:83
 msgid "Свернуть"
 msgstr "Свернуть"
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:82
-#: screens/Details/hooks/useDetailsCustomText.ts:121
+#: screens/Details/hooks/useDetailsCustomText.ts:88
 msgid "Свернуть характеристики"
 msgstr "Свернуть характеристики"
 
@@ -2534,11 +2598,11 @@ msgstr "Сегодня"
 msgid "сегодня в {time}"
 msgstr "сегодня в {time}"
 
-#: screens/Details/hooks/useDetailsCustomText.ts:156
+#: screens/Details/hooks/useDetailsCustomText.ts:123
 msgid "Сервер не вернул идентификатор чата. Обновите приложение или повторите попытку позже."
 msgstr "Сервер не вернул идентификатор чата. Обновите приложение или повторите попытку позже."
 
-#: screens/Details/hooks/useDetailsCustomText.ts:167
+#: screens/Details/hooks/useDetailsCustomText.ts:134
 msgid "Сервер не вернул идентификатор чата. Попробуйте ещё раз."
 msgstr "Сервер не вернул идентификатор чата. Попробуйте ещё раз."
 
@@ -2570,7 +2634,7 @@ msgid "Скоро будет доступно"
 msgstr "Скоро будет доступно"
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:87
-#: screens/Details/hooks/useDetailsCustomText.ts:126
+#: screens/Details/hooks/useDetailsCustomText.ts:93
 msgid "Скорость ответа не указана"
 msgstr "Скорость ответа не указана"
 
@@ -2612,6 +2676,10 @@ msgstr "Сначала выберите категорию"
 msgid "Сначала выберите полный путь категории"
 msgstr "Сначала выберите полный путь категории"
 
+#: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:45
+msgid "Создайте объявление и оно появится здесь"
+msgstr "Создайте объявление и оно появится здесь"
+
 #: screens/Favorites/Favorites.connected.tsx:248
 msgid "Сообщать о новых объявлениях по email"
 msgstr "Сообщать о новых объявлениях по email"
@@ -2621,7 +2689,7 @@ msgstr "Сообщать о новых объявлениях по email"
 #~ msgstr "Сообщение отправлено"
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:91
-#: screens/Details/hooks/useDetailsCustomText.ts:129
+#: screens/Details/hooks/useDetailsCustomText.ts:96
 msgid "Сообщений пока нет"
 msgstr "Сообщений пока нет"
 
@@ -2685,7 +2753,7 @@ msgstr "Спам или реклама"
 #~ msgstr "Спасибо! Мы получили вашу жалобу и проверим объявление в ближайшее время"
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:50
-#: screens/Details/hooks/useDetailsCustomText.ts:90
+#: screens/Details/hooks/useDetailsCustomText.ts:57
 msgid "Спросите у продавца"
 msgstr "Спросите у продавца"
 
@@ -2754,7 +2822,7 @@ msgstr "Ташкент, Юнусабад"
 msgid "Телефон"
 msgstr "Телефон"
 
-#: screens/Details/hooks/useDetailsCustomText.ts:164
+#: screens/Details/hooks/useDetailsCustomText.ts:131
 msgid "Телефон недоступен"
 msgstr "Телефон недоступен"
 
@@ -2763,7 +2831,7 @@ msgstr "Телефон недоступен"
 msgid "Товар"
 msgstr "Товар"
 
-#: screens/Details/hooks/useDetailsCustomText.ts:62
+#: screens/Details/hooks/useDetailsCustomText.ts:29
 msgid "Товар недоступен"
 msgstr "Товар недоступен"
 
@@ -2772,7 +2840,7 @@ msgid "Топ"
 msgstr "Топ"
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:67
-#: screens/Details/hooks/useDetailsCustomText.ts:106
+#: screens/Details/hooks/useDetailsCustomText.ts:73
 msgid "Точка на карте соответствует объявлению. Откройте карту ниже, чтобы посмотреть расположение."
 msgstr "Точка на карте соответствует объявлению. Откройте карту ниже, чтобы посмотреть расположение."
 
@@ -2792,7 +2860,7 @@ msgstr "У вас пока нет избранных"
 msgid "У вас пока нет сохранённых поисков"
 msgstr "У вас пока нет сохранённых поисков"
 
-#: screens/Details/hooks/useDetailsCustomText.ts:89
+#: screens/Details/hooks/useDetailsCustomText.ts:56
 msgid "Убрать из избранного"
 msgstr "Убрать из избранного"
 
@@ -2975,7 +3043,7 @@ msgstr "Функция будет доступна после обновлени
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:80
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:141
-#: screens/Details/hooks/useDetailsCustomText.ts:119
+#: screens/Details/hooks/useDetailsCustomText.ts:86
 msgid "Характеристики"
 msgstr "Характеристики"
 
@@ -3014,7 +3082,7 @@ msgstr "Чат будет скрыт (архив). Восстановление 
 #~ msgid "Чат недоступен"
 #~ msgstr "Чат недоступен"
 
-#: screens/Details/hooks/useDetailsCustomText.ts:161
+#: screens/Details/hooks/useDetailsCustomText.ts:128
 msgid "Чат недоступен (ограничение доступа или блокировка)."
 msgstr "Чат недоступен (ограничение доступа или блокировка)."
 
@@ -3036,7 +3104,7 @@ msgid "Чирчик, 6 соток"
 msgstr "Чирчик, 6 соток"
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:76
-#: screens/Details/hooks/useDetailsCustomText.ts:115
+#: screens/Details/hooks/useDetailsCustomText.ts:82
 msgid "Читать полностью"
 msgstr "Читать полностью"
 
@@ -3070,7 +3138,7 @@ msgstr "Электронный адрес"
 msgid "Это заглушка Auth-экрана. Нажми кнопку — попадёшь в App-стек."
 msgstr "Это заглушка Auth-экрана. Нажми кнопку — попадёшь в App-стек."
 
-#: screens/Details/hooks/useDetailsCustomText.ts:80
+#: screens/Details/hooks/useDetailsCustomText.ts:47
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:198
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:225
 msgid "Это займёт несколько секунд"

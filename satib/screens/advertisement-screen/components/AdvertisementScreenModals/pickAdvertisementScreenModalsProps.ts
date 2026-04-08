@@ -34,5 +34,6 @@ export function pickAdvertisementScreenModalsProps(p: AdvertisementViewProps): A
     inDevelopmentTitle: p.inDevelopmentTitle,
     inDevelopmentDescription: p.inDevelopmentDescription,
     onCloseInDevelopmentModal: p.onCloseInDevelopmentModal,
+    modalsChromeCopy: p.modalsChromeCopy,
   };
 }

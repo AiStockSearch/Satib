@@ -25,6 +25,43 @@ export type AdvertisementCountsModel = {
   messages: number;
 };
 
+/** Подписи кнопок действий на карточке «Мои объявления» (по смыслу статуса). */
+export type AdvertisementListItemActionsCopy = {
+  advertiseActive: string;
+  advertiseAdvertised: string;
+  editModeration: string;
+  republish: string;
+};
+
+/** Тексты empty / loading / error для списка объявлений. */
+export type AdvertisementMyAdsEmptyStateCopy = {
+  loadingTitle: string;
+  loadingSubtitle: string;
+  errorTitle: string;
+  retryLabel: string;
+  emptyTitle: string;
+  emptySubtitle: string;
+};
+
+/** Статичные подписи модалок экрана (заголовки и CTA), кроме динамики из VM. */
+export type AdvertisementScreenModalsChromeCopy = {
+  activePromotionsTitle: string;
+  activePromotionsCloseLabel: string;
+  deactivateTitle: string;
+  deactivateDescription: string;
+  deactivatePrimary: string;
+  deactivateSecondary: string;
+  autoRenewSuccessDefaultTitle: string;
+  autoRenewSuccessDefaultDescription: string;
+  autoRenewSuccessButton: string;
+  autoRenewFailTitle: string;
+  autoRenewFailDescription: string;
+  autoRenewFailRetry: string;
+  autoRenewFailCancel: string;
+  inDevelopmentPrimary: string;
+  inDevelopmentSecondary: string;
+};
+
 export type AdvertisementItemModel = {
   id: string;
   title: string;
@@ -75,6 +112,12 @@ export type AdvertisementViewProps = {
   onCloseSortModal?: () => void;
   /** Placeholder поля поиска в баре экрана. */
   adListSearchPlaceholder?: string;
+  /** Подписи кнопок на карточке объявления в списке. */
+  listItemActionsCopy: AdvertisementListItemActionsCopy;
+  /** Тексты пустого / загрузки / ошибки списка. */
+  myAdsEmptyStateCopy: AdvertisementMyAdsEmptyStateCopy;
+  /** Подписи модалок (хром), кроме динамических title/description из VM. */
+  modalsChromeCopy: AdvertisementScreenModalsChromeCopy;
   items: AdvertisementItemModel[];
   isListLoading?: boolean;
   listErrorText?: string | null;
@@ -129,6 +172,9 @@ export type AdvertisementViewProps = {
   onListLoadMore?: () => void;
 };
 
+/** Результат VM экрана «Мои объявления» — совпадает с пропсами view. */
+export type UseAdvertisementScreenViewModelResult = AdvertisementViewProps;
+
 /** Срез пропсов для колокированного блока модалок «Мои объявления». */
 export type AdvertisementScreenModalsProps = Pick<
   AdvertisementViewProps,
@@ -164,4 +210,5 @@ export type AdvertisementScreenModalsProps = Pick<
   | 'inDevelopmentTitle'
   | 'inDevelopmentDescription'
   | 'onCloseInDevelopmentModal'
+  | 'modalsChromeCopy'
 >;

@@ -1,4 +1,4 @@
-import { buildMyAdsQueryKey } from './myAdsPaginationReducer';
+import { buildMyAdsQueryKey } from '../myAdsPaginationReducer';
 
 describe('buildMyAdsQueryKey', () => {
   const base = {

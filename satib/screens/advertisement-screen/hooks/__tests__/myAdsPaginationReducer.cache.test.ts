@@ -3,7 +3,7 @@ import type { AdvertisementItemModel } from '@/types/advertisementScreen.types';
 import {
   createInitialMyAdsCacheState,
   myAdsCacheReducer,
-} from './myAdsPaginationReducer';
+} from '../myAdsPaginationReducer';
 
 function mkItem(id: string): AdvertisementItemModel {
   return {

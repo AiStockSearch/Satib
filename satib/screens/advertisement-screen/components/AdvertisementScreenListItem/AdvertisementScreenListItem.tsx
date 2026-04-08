@@ -59,6 +59,7 @@ function badgeForStatus(colors: AppRestyleTheme['colors'], status: string): Reac
 
 export const AdvertisementScreenListItem = memo(function AdvertisementScreenListItem({
   item,
+  listItemActionsCopy,
   onPressAdvertise,
   onPressEdit,
   onPressDelete,
@@ -79,7 +80,7 @@ export const AdvertisementScreenListItem = memo(function AdvertisementScreenList
   const actionsByStatus: Record<string, ReactNode> = {
     active: (
       <ListingActiveActionsRow
-        advertiseLabel='Рекламировать'
+        advertiseLabel={listItemActionsCopy.advertiseActive}
         onPressAdvertise={() => onPressAdvertise(item.id)}
         onPressMore={() => onPressMore(item.id)}
         advertiseTestID={`advertisement-advertise-${item.id}`}
@@ -87,7 +88,7 @@ export const AdvertisementScreenListItem = memo(function AdvertisementScreenList
     ),
     advertised: (
       <ListingActiveActionsRow
-        advertiseLabel='Продлить рекламу'
+        advertiseLabel={listItemActionsCopy.advertiseAdvertised}
         onPressAdvertise={() => onPressAdvertise(item.id)}
         onPressMore={() => onPressMore(item.id)}
         advertiseTestID={`advertisement-extend-promo-${item.id}`}
@@ -95,7 +96,7 @@ export const AdvertisementScreenListItem = memo(function AdvertisementScreenList
     ),
     moderation: (
       <ListingModerationActionsRow
-        editLabel='Редактировать'
+        editLabel={listItemActionsCopy.editModeration}
         onPressEdit={() => onPressEdit(item.id)}
         onPressDelete={() => onPressDelete(item.id)}
         editTestID={`advertisement-edit-${item.id}`}
@@ -104,7 +105,7 @@ export const AdvertisementScreenListItem = memo(function AdvertisementScreenList
     ),
     inactive: (
       <ListingRepublishActionsRow
-        republishLabel='Опубликовать повторно'
+        republishLabel={listItemActionsCopy.republish}
         onPressRepublish={() => (onPressRepublish ?? onPressAdvertise)(item.id)}
         onPressDelete={() => onPressDelete(item.id)}
         republishTestID={`advertisement-republish-${item.id}`}
@@ -113,7 +114,7 @@ export const AdvertisementScreenListItem = memo(function AdvertisementScreenList
     ),
     withdrawn: (
       <ListingRepublishActionsRow
-        republishLabel='Опубликовать повторно'
+        republishLabel={listItemActionsCopy.republish}
         onPressRepublish={() => (onPressRepublish ?? onPressAdvertise)(item.id)}
         onPressDelete={() => onPressDelete(item.id)}
         republishTestID={`advertisement-republish-${item.id}`}

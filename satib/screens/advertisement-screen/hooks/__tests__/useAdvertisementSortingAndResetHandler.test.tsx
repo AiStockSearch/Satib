@@ -1,7 +1,7 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import { act, renderHook } from '@testing-library/react-native';
 
-import { useAdvertisementSortingAndResetHandler } from './useAdvertisementSortingAndResetHandler';
+import { useAdvertisementSortingAndResetHandler } from '../useAdvertisementSortingAndResetHandler';
 
 function setup() {
   const setSelectedSortKey = jest.fn();
