@@ -5,7 +5,7 @@ import { useLingui } from '@lingui/react';
 
 import type { NotificationsScreenCopy } from '../Notifications.types';
 
-export function useNotificationsCopy(): NotificationsScreenCopy {
+export function useNotificationsScreenCopy(): NotificationsScreenCopy {
   const { i18n } = useLingui();
 
   return useMemo(
@@ -35,4 +35,3 @@ export function useNotificationsCopy(): NotificationsScreenCopy {
     [i18n]
   );
 }
-

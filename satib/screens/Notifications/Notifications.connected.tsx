@@ -21,7 +21,7 @@ import type { AppRestyleTheme } from '@/theme';
 import { NotificationsView } from './Notifications.screen';
 import type { NotificationsViewProps } from './Notifications.types';
 import { useNotificationsFeedSections } from './hooks/useNotificationsFeedSections';
-import { useNotificationsCopy } from './hooks/useNotificationsCopy';
+import { useNotificationsScreenCopy } from './hooks/useNotificationsScreenCopy';
 import { useNotificationsSelection } from './hooks/useNotificationsSelection';
 import { StyleSheet, View } from 'react-native';
 import { computeNotificationTimeParts } from './utils/notificationFeedVm';
@@ -42,7 +42,7 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
     [screenBg]
   );
 
-  const copy = useNotificationsCopy();
+  const copy = useNotificationsScreenCopy();
 
   const feedQuery = useNotificationFeedQuery({ limit: 20, onlyUnread: false });
   const refetch = feedQuery.refetch;

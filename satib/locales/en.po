@@ -230,12 +230,12 @@ msgstr "{count} {unit} ago"
 #~ msgstr ""
 
 #. js-lingui-explicit-id
-#: screens/Notifications/hooks/useNotificationsCopy.ts:28
+#: screens/Notifications/hooks/useNotificationsScreenCopy.ts:28
 msgid "notifications.timeAgoHours"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: screens/Notifications/hooks/useNotificationsCopy.ts:26
+#: screens/Notifications/hooks/useNotificationsScreenCopy.ts:26
 msgid "notifications.timeAgoMinutes"
 msgstr ""
 
@@ -665,7 +665,7 @@ msgstr ""
 msgid "Вход"
 msgstr ""
 
-#: screens/Notifications/hooks/useNotificationsCopy.ts:31
+#: screens/Notifications/hooks/useNotificationsScreenCopy.ts:31
 msgid "Вчера"
 msgstr ""
 
@@ -968,7 +968,7 @@ msgstr "Loading channels…"
 
 #: screens/ChatDialog/hooks/useChatDialogCustomText.ts:14
 #: screens/Home/hooks/useHomeCustomText.ts:17
-#: screens/Notifications/hooks/useNotificationsCopy.ts:16
+#: screens/Notifications/hooks/useNotificationsScreenCopy.ts:16
 msgid "Загрузка..."
 msgstr ""
 
@@ -1004,7 +1004,7 @@ msgstr ""
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:236
 #: screens/Details/hooks/useDetailsCustomText.ts:117
 #: screens/Home/hooks/useHomeCustomText.ts:42
-#: screens/Notifications/hooks/useNotificationsCopy.ts:20
+#: screens/Notifications/hooks/useNotificationsScreenCopy.ts:20
 #: screens/Payments/components/PaymentsSearchModal/PaymentsSearchModal.tsx:59
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:145
 msgid "Закрыть"
@@ -1432,7 +1432,7 @@ msgid "Наши ценности"
 msgstr ""
 
 #: screens/Home/hooks/useHomeCustomText.ts:19
-#: screens/Notifications/hooks/useNotificationsCopy.ts:17
+#: screens/Notifications/hooks/useNotificationsScreenCopy.ts:17
 msgid "Не надо печалиться, мы уже работаем над этим делом и готовим списки для отображения"
 msgstr ""
 
@@ -1479,7 +1479,7 @@ msgstr "Could not load listing"
 msgid "Не удалось загрузить отзывы"
 msgstr ""
 
-#: screens/Notifications/hooks/useNotificationsCopy.ts:22
+#: screens/Notifications/hooks/useNotificationsScreenCopy.ts:22
 msgid "Не удалось загрузить уведомления"
 msgstr ""
 
@@ -1976,7 +1976,7 @@ msgstr ""
 msgid "Первое фото будет на обложке объявления. Перетащите, чтобы изменить порядок"
 msgstr ""
 
-#: screens/Notifications/hooks/useNotificationsCopy.ts:21
+#: screens/Notifications/hooks/useNotificationsScreenCopy.ts:21
 msgid "Перейти"
 msgstr "Go"
 
@@ -2332,7 +2332,7 @@ msgstr ""
 msgid "Проверьте подключение к интернету и повторите попытку"
 msgstr ""
 
-#: screens/Notifications/hooks/useNotificationsCopy.ts:23
+#: screens/Notifications/hooks/useNotificationsScreenCopy.ts:23
 msgid "Проверьте подключение к интернету и попробуйте снова."
 msgstr ""
 
@@ -2392,7 +2392,7 @@ msgstr "Seller profile"
 msgid "Прочитано"
 msgstr ""
 
-#: screens/Notifications/hooks/useNotificationsCopy.ts:18
+#: screens/Notifications/hooks/useNotificationsScreenCopy.ts:18
 msgid "Прочитать всё"
 msgstr ""
 
@@ -2418,7 +2418,7 @@ msgstr ""
 msgid "Район"
 msgstr ""
 
-#: screens/Notifications/hooks/useNotificationsCopy.ts:32
+#: screens/Notifications/hooks/useNotificationsScreenCopy.ts:32
 msgid "Ранее"
 msgstr ""
 
@@ -2507,7 +2507,7 @@ msgid "Свернуть характеристики"
 msgstr "Collapse specifications"
 
 #: screens/ChatDialog/hooks/useChatDialogCustomText.ts:15
-#: screens/Notifications/hooks/useNotificationsCopy.ts:30
+#: screens/Notifications/hooks/useNotificationsScreenCopy.ts:30
 msgid "Сегодня"
 msgstr ""
 
@@ -2555,7 +2555,7 @@ msgstr ""
 msgid "Скорость ответа не указана"
 msgstr "Response speed not specified"
 
-#: screens/Notifications/hooks/useNotificationsCopy.ts:19
+#: screens/Notifications/hooks/useNotificationsScreenCopy.ts:19
 msgid "Скрыть"
 msgstr ""
 
@@ -2777,13 +2777,13 @@ msgstr ""
 msgid "Убрать из избранного"
 msgstr "Remove from favorites"
 
-#: screens/Notifications/hooks/useNotificationsCopy.ts:24
+#: screens/Notifications/hooks/useNotificationsScreenCopy.ts:24
 msgid "Уведомление"
 msgstr ""
 
 #: screens/Chats/hooks/useChatsCopy.ts:36
 #: screens/Home/hooks/useHomeHeaderActions.ts:23
-#: screens/Notifications/hooks/useNotificationsCopy.ts:13
+#: screens/Notifications/hooks/useNotificationsScreenCopy.ts:13
 #: screens/Profile/hooks/useProfileCustomText.ts:53
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:171
 msgid "Уведомления"
@@ -2793,11 +2793,11 @@ msgstr ""
 msgid "Уведомления в приложении"
 msgstr "In-app notifications"
 
-#: screens/Notifications/hooks/useNotificationsCopy.ts:15
+#: screens/Notifications/hooks/useNotificationsScreenCopy.ts:15
 msgid "Уведомления появятся здесь после их прочтения"
 msgstr ""
 
-#: screens/Notifications/hooks/useNotificationsCopy.ts:14
+#: screens/Notifications/hooks/useNotificationsScreenCopy.ts:14
 msgid "Уведомления пусты"
 msgstr ""
 
