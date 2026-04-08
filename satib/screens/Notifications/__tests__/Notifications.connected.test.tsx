@@ -14,13 +14,14 @@ import * as pushStaging from '@/core/notifications/pushNotificationStaging';
 import { AppCoreProvider } from '@/core/react/AppCoreProvider';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { AppRestyleProvider } from '@/theme';
+import { APP_ROUTER } from '@/constants/ROUTER';
 
-import { NotificationsScreen } from './Notifications.connected';
+import { NotificationsScreen } from '../Notifications.connected';
 
 let capturedProps: any;
 let capturedActionModalProps: any;
 
-jest.mock('./Notifications.screen', () => ({
+jest.mock('../Notifications.screen', () => ({
   NotificationsView: (props: any) => {
     capturedProps = props;
     return null;
@@ -156,7 +157,9 @@ describe('Notifications.connected', () => {
 
     capturedProps.onPressBack();
 
-    expect(mockNavigate).toHaveBeenCalledWith('Home');
+    expect(mockNavigate).toHaveBeenCalledWith(APP_ROUTER.Home, {
+      screen: APP_ROUTER.HomeFeed,
+    });
     expect(mockGoBack).not.toHaveBeenCalled();
   });
 
@@ -165,7 +168,7 @@ describe('Notifications.connected', () => {
 
     renderNotifications();
 
-    expect(capturedProps.headerTitle).toBe('Уведомления');
+    expect(capturedProps.copy.headerTitle).toBe('Уведомления');
     expect(Array.isArray(capturedProps.sections)).toBe(true);
     expect(capturedProps.sections).toHaveLength(1);
     expect(capturedProps.sections[0].title).toBe('Сегодня');
@@ -232,7 +235,7 @@ describe('Notifications.connected', () => {
     });
 
     expect(mockApplyNotificationActionResolution).toHaveBeenCalledWith(
-      expect.objectContaining({ kind: 'navigate', payload: expect.objectContaining({ screen: 'Notifications' }) }),
+      expect.objectContaining({ kind: 'navigate', payload: expect.objectContaining({ screen: 'Notifications' }) })
     );
   });
 });

@@ -25,22 +25,31 @@ function formatDateShort(d: Date): string {
   return `${dd}.${mm}.${yy}`;
 }
 
-export function formatNotificationTime(createdAt: string, now: Date = new Date()): string {
+export function computeNotificationTimeParts(
+  createdAt: string,
+  now: Date = new Date()
+):
+  | { kind: 'minutesAgo'; minutes: number }
+  | { kind: 'hoursAgo'; hours: number }
+  | { kind: 'date'; value: string }
+  | { kind: 'unknown' } {
   const created = safeDate(createdAt);
-  if (!created) return '';
+  if (!created) return { kind: 'unknown' };
 
   const diffMs = Math.max(0, now.getTime() - created.getTime());
   const diffMin = Math.floor(diffMs / 60000);
   if (diffMin < 60) {
-    const m = Math.max(1, diffMin);
-    return `${m} мин назад`;
+    const minutes = Math.max(1, diffMin);
+    return { kind: 'minutesAgo', minutes };
   }
+
   const diffHr = Math.floor(diffMs / 3600000);
   if (diffHr < 24) {
-    const h = Math.max(1, diffHr);
-    return `${h} ч назад`;
+    const hours = Math.max(1, diffHr);
+    return { kind: 'hoursAgo', hours };
   }
-  return formatDateShort(created);
+
+  return { kind: 'date', value: formatDateShort(created) };
 }
 
 export function mapLevelToPalette(level: NotificationUiLevel | undefined, colors: AppRestyleTheme['colors']): NotificationLevelPalette {
@@ -92,6 +101,8 @@ export function buildNotificationSections(params: {
   colors: AppRestyleTheme['colors'];
   now?: Date;
   labels: { today: string; yesterday: string; earlier: string };
+  formatTime: (createdAt: string, now: Date) => string;
+  fallbackTitle: string;
 }): NotificationsSectionModel[] {
   const now = params.now ?? new Date();
 
@@ -110,9 +121,9 @@ export function buildNotificationSections(params: {
 
     const item: NotificationsItemModel = {
       id: dto.id,
-      title: ui?.title?.trim() || 'Уведомление',
+      title: ui?.title?.trim() || params.fallbackTitle,
       message: ui?.message?.trim() || '',
-      time: formatNotificationTime(dto.createdAt, now),
+      time: params.formatTime(dto.createdAt, now),
       iconName: palette.iconName,
       iconColor: palette.iconColor,
       iconBackground: palette.iconBackground,

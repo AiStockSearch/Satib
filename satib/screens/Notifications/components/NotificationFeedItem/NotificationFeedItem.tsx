@@ -73,7 +73,7 @@ export const NotificationFeedItem = memo(function NotificationFeedItem({
     <Pressable
       accessibilityRole='button'
       style={({ pressed }) => [styles.card, pressed ? styles.cardPressed : null]}
-      testID={`notifications-item-${item.id}`}
+      testID={`notifications-feed-item-${item.id}`}
       onPress={() => onPress?.(item)}
       disabled={!onPress}
     >

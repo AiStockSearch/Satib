@@ -32,7 +32,19 @@ export type UseNotificationsSelectionParams = {
   dismiss: (id: string, onSettled?: () => void) => void;
 };
 
-export function useNotificationsSelection({ sections, markRead, dismiss }: UseNotificationsSelectionParams) {
+export type UseNotificationsSelectionResult = {
+  selected: NotificationDetails | null;
+  modalVisible: boolean;
+  onPressNotification: (item: Pick<NotificationsItemModel, 'id' | 'unread'>) => void;
+  hideModal: () => void;
+  onDismissSelected: () => void;
+};
+
+export function useNotificationsSelection({
+  sections,
+  markRead,
+  dismiss,
+}: UseNotificationsSelectionParams): UseNotificationsSelectionResult {
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const itemById = useMemo(() => buildItemById(sections), [sections]);

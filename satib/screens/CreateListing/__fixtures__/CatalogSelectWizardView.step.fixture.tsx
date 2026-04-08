@@ -10,8 +10,8 @@ import {
 } from '@/features/listing-wizard';
 
 import { ListingWizardCategoryPickersProvider } from '@/components/Organisms/ListingWizardCategoryPickers';
-import { CatalogSelectWizard } from './index';
-import type { CatalogSelectWizardCopy } from './types';
+import { CatalogSelectWizard } from '../index';
+import type { CatalogSelectWizardCopy } from '../types';
 
 const MOCK_COPY: CatalogSelectWizardCopy = {
   titleLabel: 'Название объявления',

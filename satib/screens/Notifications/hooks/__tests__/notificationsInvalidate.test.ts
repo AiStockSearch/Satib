@@ -1,6 +1,6 @@
 import type { QueryClient } from '@tanstack/react-query';
 
-import { getNotificationsInvalidateHandler } from './notificationsInvalidate';
+import { getNotificationsInvalidateHandler } from '../notificationsInvalidate';
 
 describe('getNotificationsInvalidateHandler', () => {
   it('invalidates feed (prefix) and unread count queries', () => {
@@ -17,3 +17,4 @@ describe('getNotificationsInvalidateHandler', () => {
     expect(invalidateQueries).toHaveBeenNthCalledWith(2, { queryKey: ['notification', 'unreadCount'] });
   });
 });
+

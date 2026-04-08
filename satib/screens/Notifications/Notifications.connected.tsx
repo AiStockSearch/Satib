@@ -3,8 +3,7 @@ import { useTheme } from '@shopify/restyle';
 import React, { memo, useCallback, useMemo } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { t } from '@lingui/macro';
-import { useLingui } from '@lingui/react';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import {
   useDismissNotificationMutation,
@@ -13,44 +12,37 @@ import {
   useReadAllNotificationsMutation,
 } from '@/api/notification';
 import { ActionModal } from '@/components/Modal/ActionModal';
-import { APP_ROUTER } from '@/constants/ROUTER';
 import { applyNotificationActionResolution } from '@/core/notifications/applyNotificationActionResolution';
 import { clearPushStagingStore } from '@/core/notifications/pushNotificationStaging';
 import { resolveNotificationActionUrl } from '@/core/notifications/resolveNotificationActionUrl';
+import { navigateToHomeFeed } from '@/navigation/navigateToHomeFeed';
+import type { AppStackParamList } from '@/navigation/types';
 import type { AppRestyleTheme } from '@/theme';
 import { NotificationsView } from './Notifications.screen';
 import type { NotificationsViewProps } from './Notifications.types';
 import { useNotificationsFeedSections } from './hooks/useNotificationsFeedSections';
+import { useNotificationsCopy } from './hooks/useNotificationsCopy';
 import { useNotificationsSelection } from './hooks/useNotificationsSelection';
 import { StyleSheet, View } from 'react-native';
+import { computeNotificationTimeParts } from './utils/notificationFeedVm';
 
 export const NotificationsScreen = memo(function NotificationsScreen() {
-  const { i18n } = useLingui();
   const { colors } = useTheme<AppRestyleTheme>();
   const insets = useSafeAreaInsets();
-  const navigation = useNavigation();
+  const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
 
   const screenBg = colors.settingsScreenCanvas;
-
-  const copy = useMemo(
-    () => ({
-      headerTitle: i18n._(t`Уведомления`),
-      emptyTitle: i18n._(t`Уведомления пусты`),
-      emptySubtitle: i18n._(t`Уведомления появятся здесь после их прочтения`),
-      initialLoadingTitle: i18n._(t`Загрузка...`),
-      initialLoadingSubtitle: i18n._(t`Не надо печалиться, мы уже работаем над этим делом и готовим списки для отображения`),
-      readAllLabel: i18n._(t`Прочитать всё`),
-      hideLabel: i18n._(t`Скрыть`),
-      closeLabel: i18n._(t`Закрыть`),
-      goActionLabel: i18n._(t`Перейти`),
-      sectionLabels: {
-        today: i18n._(t`Сегодня`),
-        yesterday: i18n._(t`Вчера`),
-        earlier: i18n._(t`Ранее`),
-      },
-    }),
-    [i18n]
+  const stylesDynamic = useMemo(
+    () =>
+      StyleSheet.create({
+        containerBg: {
+          backgroundColor: screenBg,
+        },
+      }),
+    [screenBg]
   );
+
+  const copy = useNotificationsCopy();
 
   const feedQuery = useNotificationFeedQuery({ limit: 20, onlyUnread: false });
   const refetch = feedQuery.refetch;
@@ -60,10 +52,23 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
   const isRefreshing = feedQuery.isRefetching;
   const isInitialLoading = feedQuery.isLoading && !feedQuery.data;
 
+  const formatTime = useCallback(
+    (createdAt: string, now: Date) => {
+      const parts = computeNotificationTimeParts(createdAt, now);
+      if (parts.kind === 'minutesAgo') return copy.timeAgoMinutes(parts.minutes);
+      if (parts.kind === 'hoursAgo') return copy.timeAgoHours(parts.hours);
+      if (parts.kind === 'date') return parts.value;
+      return '';
+    },
+    [copy]
+  );
+
   const sections = useNotificationsFeedSections({
     pages: feedQuery.data?.pages,
     colors,
     labels: copy.sectionLabels,
+    formatTime,
+    fallbackTitle: copy.fallbackNotificationTitle,
   });
 
   const markReadMutation = useMarkNotificationReadMutation({ limit: 20, onlyUnread: false });
@@ -76,7 +81,7 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
       return;
     }
 
-    navigation.navigate(APP_ROUTER.Home as never);
+    navigateToHomeFeed(navigation.navigate);
   }, [navigation]);
 
   const { selected, modalVisible, onPressNotification, hideModal, onDismissSelected } = useNotificationsSelection({
@@ -137,7 +142,6 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
       onRefresh,
       copy,
       onReadAll,
-      ...copy
     }),
     [
       copy,
@@ -155,7 +159,7 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
   );
 
   return (
-    <View style={[styles.container, { backgroundColor: screenBg }]}>
+    <View style={[styles.container, stylesDynamic.containerBg]}>
       <NotificationsView {...viewProps} />
       <ActionModal
         visible={modalVisible}

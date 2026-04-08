@@ -1,7 +1,7 @@
 import React from 'react';
 
-import { PriceContactsWizard } from './connected';
-import type { PriceContactsWizardProps } from './types';
+import { PriceContactsWizard } from '../components/PriceContactsWizard';
+import type { PriceContactsWizardProps } from '../components/PriceContactsWizard';
 
 function buildBaseProps(override: Partial<PriceContactsWizardProps> = {}): PriceContactsWizardProps {
   return {

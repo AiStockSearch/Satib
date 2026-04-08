@@ -4,8 +4,8 @@ import { View } from 'react-native';
 
 import type { AddressSearchSuggestion } from '@/features/listing-wizard';
 
-import { MapsSelectWizard } from './connected';
-import type { MapsSelectWizardCopy } from './types';
+import { MapsSelectWizard } from '../components/MapsSelectWizard';
+import type { MapsSelectWizardCopy } from '../components/MapsSelectWizard';
 
 const MOCK_COPY: MapsSelectWizardCopy = {
   searchPlaceholder: 'Улица, район, город…',

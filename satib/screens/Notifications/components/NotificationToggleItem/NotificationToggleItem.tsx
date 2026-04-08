@@ -72,7 +72,7 @@ export const NotificationToggleItem = memo(function NotificationToggleItem({ ite
   const styles = useMemo(() => createToggleItemStyles(theme.colors), [theme.colors]);
 
   return (
-    <View style={styles.card} testID={`notifications-item-${item.id}`}>
+    <View style={styles.card} testID={`notifications-toggle-item-${item.id}`}>
       <View style={styles.row}>
         <View style={styles.textCol}>
           <View style={styles.titleRow}>

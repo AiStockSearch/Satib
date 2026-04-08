@@ -3,7 +3,7 @@ import { act, renderHook } from '@testing-library/react-native';
 
 import { appRestyleThemeLight } from '@/theme/restyleTheme';
 
-import { useNotificationsSelection } from './useNotificationsSelection';
+import { useNotificationsSelection } from '../useNotificationsSelection';
 
 const L = appRestyleThemeLight.colors;
 

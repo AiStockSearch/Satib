@@ -26,7 +26,8 @@ function buildNotificationsOverlayMode({
   return 'none';
 }
 
-function createNotificationsScreenStyles(colors: AppRestyleTheme['colors']) {
+function createNotificationsScreenStyles(params: { colors: AppRestyleTheme['colors']; contentBottomPadding: number }) {
+  const { colors, contentBottomPadding } = params;
   return StyleSheet.create({
     screen: {
       flex: 1,
@@ -39,6 +40,7 @@ function createNotificationsScreenStyles(colors: AppRestyleTheme['colors']) {
     content: {
       paddingHorizontal: s(16),
       paddingTop: vs(10),
+      paddingBottom: contentBottomPadding,
     },
     sectionTitle: {
       color: colors.notificationSectionLabel,
@@ -56,10 +58,8 @@ function createNotificationsScreenStyles(colors: AppRestyleTheme['colors']) {
 
 export const NotificationsView = memo(function NotificationsView(props: NotificationsViewProps) {
   const theme = useTheme<AppRestyleTheme>();
-  const styles = useMemo(() => createNotificationsScreenStyles(theme.colors), [theme.colors]);
   const {
     sections,
-    headerTitle,
     bottomInset,
     onPressBack,
     onPressNotification,
@@ -68,23 +68,40 @@ export const NotificationsView = memo(function NotificationsView(props: Notifica
     onRefresh,
     isInitialLoading,
     copy,
-    emptyTitle = '',
-    emptySubtitle = '',
-    initialLoadingTitle = '',
-    initialLoadingSubtitle = '',
-    readAllLabel = '',
     onReadAll,
+    screenBg,
   } = props;
+  const styles = useMemo(
+    () =>
+      createNotificationsScreenStyles({
+        colors: theme.colors,
+        contentBottomPadding: TAB_BAR_HEIGHT + bottomInset + vs(20),
+      }),
+    [bottomInset, theme.colors]
+  );
+
   const renderItem = useCallback(
     ({ item }: { item: NotificationsItemModel }) => <NotificationFeedItem item={item} onPress={onPressNotification} />,
     [onPressNotification]
   );
 
+  const renderSectionHeader = useCallback(
+    ({ section }: { section: NotificationsSectionModel }) => (
+      <Typography variant='caption' weight='regular' style={styles.sectionTitle}>
+        {section.title}
+      </Typography>
+    ),
+    [styles.sectionTitle]
+  );
+
+  const renderItemSeparator = useCallback(() => <View style={styles.itemGap} />, [styles.itemGap]);
+  const renderSectionSeparator = useCallback(() => <View style={styles.sectionGap} />, [styles.sectionGap]);
+
   const allItems = sections.flatMap((section) => section.data);
   const isAllEmpty = allItems?.length === 0;
   const unreadCount = allItems.filter((item) => item.unread).length;
   const canReadAll = unreadCount > 0 && Boolean(onReadAll);
-  const effectiveReadAllLabel = readAllLabel || copy.readAllLabel;
+  const effectiveReadAllLabel = copy.readAllLabel;
   const overlayMode = buildNotificationsOverlayMode({
     isAllEmpty,
     isInitialLoading: Boolean(isInitialLoading),
@@ -94,11 +111,11 @@ export const NotificationsView = memo(function NotificationsView(props: Notifica
   return (
     <View style={styles.screen}>
       <AppHeader
-      variant='light'
-        title={headerTitle}
+        variant='light'
+        title={copy.headerTitle}
         canGoBack
         onPressBack={onPressBack}
-        backgroundColor={theme.colors.settingsScreenCanvas}
+        backgroundColor={screenBg}
         rightActions={
           canReadAll
             ? [
@@ -118,26 +135,22 @@ export const NotificationsView = memo(function NotificationsView(props: Notifica
           mode={overlayMode}
           onRetry={onRefresh}
           copy={{
-            emptyTitle,
-            emptySubtitle,
-            initialLoadingTitle,
-            initialLoadingSubtitle,
+            emptyTitle: copy.emptyTitle,
+            emptySubtitle: copy.emptySubtitle,
+            initialLoadingTitle: copy.initialLoadingTitle,
+            initialLoadingSubtitle: copy.initialLoadingSubtitle,
           }}
         >
           <SectionList
             sections={sections}
             keyExtractor={(item) => item.id}
             renderItem={renderItem}
-            renderSectionHeader={({ section }: { section: NotificationsSectionModel }) => (
-              <Typography variant='caption' weight='regular' style={styles.sectionTitle}>
-                {section.title}
-              </Typography>
-            )}
+            renderSectionHeader={renderSectionHeader}
             showsVerticalScrollIndicator={false}
             stickySectionHeadersEnabled={false}
-            contentContainerStyle={[styles.content, { paddingBottom: TAB_BAR_HEIGHT + bottomInset + vs(20) }]}
-            ItemSeparatorComponent={() => <View style={styles.itemGap} />}
-            SectionSeparatorComponent={() => <View style={styles.sectionGap} />}
+            contentContainerStyle={styles.content}
+            ItemSeparatorComponent={renderItemSeparator}
+            SectionSeparatorComponent={renderSectionSeparator}
             onEndReached={onEndReached}
             onEndReachedThreshold={0.4}
             refreshing={Boolean(isRefreshing)}

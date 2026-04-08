@@ -5,8 +5,8 @@ import { View } from 'react-native';
 import type { CategoryAttrDto } from '@/api/categories/categoriesApi';
 import { initialListingWizardDraft, type ListingWizardDraft } from '@/features/listing-wizard';
 
-import { ListingPreviewWizard } from './connected';
-import type { ListingPreviewWizardCopy } from './types';
+import { ListingPreviewWizard } from '../components/ListingPreviewWizard';
+import type { ListingPreviewWizardCopy } from '../components/ListingPreviewWizard';
 
 const MOCK_COPY: ListingPreviewWizardCopy = {
   titleLabel: 'Название',

@@ -10,10 +10,19 @@ type Params = {
   pages: Array<{ items?: NotificationDto[] | null } | null> | undefined;
   colors: AppRestyleTheme['colors'];
   labels: { today: string; yesterday: string; earlier: string };
+  formatTime: (createdAt: string, now: Date) => string;
+  fallbackTitle: string;
   now?: Date;
 };
 
-export function useNotificationsFeedSections({ pages, colors, labels, now }: Params): NotificationsSectionModel[] {
+export function useNotificationsFeedSections({
+  pages,
+  colors,
+  labels,
+  formatTime,
+  fallbackTitle,
+  now,
+}: Params): NotificationsSectionModel[] {
   const allItems = useMemo(() => (pages ?? []).flatMap((p) => p?.items ?? []), [pages]);
 
   return useMemo(
@@ -23,8 +32,10 @@ export function useNotificationsFeedSections({ pages, colors, labels, now }: Par
         colors,
         labels,
         now,
+        formatTime,
+        fallbackTitle,
       }),
-    [allItems, colors, labels, now]
+    [allItems, colors, labels, now, formatTime, fallbackTitle]
   );
 }
 

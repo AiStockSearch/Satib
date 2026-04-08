@@ -3,7 +3,7 @@ import { renderHook } from '@testing-library/react-native';
 
 import { appRestyleThemeLight } from '@/theme/restyleTheme';
 
-import { useNotificationsFeedSections } from './useNotificationsFeedSections';
+import { useNotificationsFeedSections } from '../useNotificationsFeedSections';
 
 describe('useNotificationsFeedSections', () => {
   it('builds sections from pages and respects "now" for bucketing', () => {
@@ -24,6 +24,8 @@ describe('useNotificationsFeedSections', () => {
         pages,
         colors,
         labels: { today: 'Сегодня', yesterday: 'Вчера', earlier: 'Ранее' },
+        formatTime: () => 't',
+        fallbackTitle: 'Уведомление',
         now,
       })
     );

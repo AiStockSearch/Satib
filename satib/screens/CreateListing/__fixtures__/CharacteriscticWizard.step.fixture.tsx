@@ -4,8 +4,8 @@ import React, { useState } from 'react';
 import type { CategoryAttrDto } from '@/api/categories/categoriesApi';
 import type { ListingWizardCharacteristicValue } from '@/features/listing-wizard';
 
-import { CharacteriscticWizard } from './connected';
-import type { CharacteriscticWizardCopy } from './types';
+import { CharacteriscticWizard } from '../components/CharacteriscticWizard';
+import type { CharacteriscticWizardCopy } from '../components/CharacteriscticWizard';
 
 const COPY: CharacteriscticWizardCopy = {
   emptyTitle: 'Нет характеристик',

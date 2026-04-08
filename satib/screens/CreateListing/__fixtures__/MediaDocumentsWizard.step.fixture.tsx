@@ -3,7 +3,7 @@ import React from 'react';
 
 import { createLocalMediaItem, type ListingWizardDraft } from '@/features/listing-wizard';
 
-import { MediaDocumentsWizard } from './connected';
+import { MediaDocumentsWizard } from '../components/MediaDocumentsWizard';
 
 const photo1 = createLocalMediaItem({
   kind: 'photo',

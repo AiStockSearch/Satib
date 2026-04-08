@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { DescriptionWizard } from './connected';
+import { DescriptionWizard } from '../components/DescriptionWizard';
 
 export default {
   Empty: () => (

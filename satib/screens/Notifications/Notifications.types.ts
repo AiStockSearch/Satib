@@ -27,7 +27,6 @@ export type NotificationsSectionModel = {
   data: NotificationsItemModel[];
 };
 
-
 export type NotificationsCopy = {
   headerTitle: string;
   emptyTitle: string;
@@ -37,6 +36,9 @@ export type NotificationsCopy = {
   readAllLabel: string;
   hideLabel: string;
   closeLabel: string;
+  fallbackNotificationTitle: string;
+  timeAgoMinutes: (minutes: number) => string;
+  timeAgoHours: (hours: number) => string;
 };
 
 /** Лейблы секций ленты (connected передаёт в `useNotificationsFeedSections`). */
@@ -54,7 +56,6 @@ export type NotificationsScreenCopy = NotificationsCopy & {
 
 export type NotificationsViewProps = {
   screenBg: string;
-  headerTitle: string;
   sections: NotificationsSectionModel[];
   onPressBack: () => void;
   bottomInset: number;
@@ -63,12 +64,7 @@ export type NotificationsViewProps = {
   isInitialLoading?: boolean;
   isRefreshing?: boolean;
   onRefresh?: () => void;
-  readAllLabel?: string;
   onReadAll?: () => void;
-  emptyTitle?: string;
-  emptySubtitle?: string;
-  initialLoadingTitle?: string;
-  initialLoadingSubtitle?: string;
   copy: NotificationsScreenCopy;
 };
 

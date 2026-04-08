@@ -57,18 +57,30 @@ export const NotificationFeedItemVisual = memo(function NotificationFeedItemVisu
 }: NotificationFeedItemVisualProps) {
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(() => createNotificationVisualStyles(theme.colors), [theme.colors]);
-  const badgeBg =  theme.colors.ctaSuccessBg;
-  const badgeGlyph =  theme.colors.ctaSuccessLabel;
+  const badgeBg = theme.colors.ctaSuccessBg;
+  const badgeGlyph = theme.colors.ctaSuccessLabel;
+  const stylesDynamic = useMemo(
+    () =>
+      StyleSheet.create({
+        iconWrapBg: {
+          backgroundColor: item.iconBackground,
+        },
+        badgeBg: {
+          backgroundColor: badgeBg,
+        },
+      }),
+    [badgeBg, item.iconBackground]
+  );
 
   return (
-    <View style={[styles.iconWrap, { backgroundColor: item.iconBackground }]}>
+    <View style={[styles.iconWrap, stylesDynamic.iconWrapBg]}>
       {item.avatarUri ? (
         <AppImage source={{ uri: item.avatarUri }} containerStyle={styles.avatar} imageStyle={styles.avatar} contentFit='cover' />
       ) : (
         <SymbolView name={item.iconName} size={s(16)} tintColor={item.iconColor} />
       )}
       {item.iconBadgeName ? (
-        <View style={[styles.iconBadge, { backgroundColor: badgeBg }]}>
+        <View style={[styles.iconBadge, stylesDynamic.badgeBg]}>
           <SymbolView name={item.iconBadgeName} size={s(8)} tintColor={badgeGlyph} />
         </View>
       ) : null}
