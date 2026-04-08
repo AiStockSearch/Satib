@@ -6,6 +6,7 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import type { AppStackParamList } from '@/navigation/types';
+import { APP_ROUTER } from '@/constants/ROUTER';
 
 import { AdvertisementListingCountsRow } from '@/components/Molecules/AdvertisementListingCountsRow';
 import { ImageCornerBadge } from '@/components/Molecules/ImageCornerBadge';
@@ -126,7 +127,7 @@ export const AdvertisementScreenListItem = memo(function AdvertisementScreenList
   const countsLayout = item.status === 'inactive' ? 'inactiveNoCalls' : 'default';
 
   const handleOnPressProduct = () => {
-    navigation.navigate('Details', { itemId: item.id });
+    navigation.navigate(APP_ROUTER.Details, { itemId: item.id });
   };
 
   return (
