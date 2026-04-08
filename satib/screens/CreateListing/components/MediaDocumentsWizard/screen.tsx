@@ -75,6 +75,7 @@ export function MediaDocumentsWizardView(props: MediaDocumentsWizardViewProps) {
             {photoTiles.length > 0 ? (
               <View style={styles.gridWrap} testID="listing-wizard-step3-photos-grid">
                 <DraggableFlatList
+                  key="photo-tiles"
                   data={[...photoTiles, { id: 'empty', index: photoTiles.length, uri: '', accessibilityLabel: '' }]}
                   keyExtractor={(x) => x.id}
                   renderItem={renderPhotoTile}

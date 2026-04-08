@@ -1,113 +1,167 @@
 /* eslint-disable lingui/no-unlocalized-strings */
-import React, { useState } from 'react';
-import { View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
+import React, { useMemo, useState } from 'react';
 
-import {
-  LISTING_WIZARD_TITLE_MAX_LEN,
-  LISTING_WIZARD_TITLE_MIN_LEN,
-  type ListingWizardCategoryNode,
-  type ListingWizardCategorySegment,
-} from '@/features/listing-wizard';
+import type { AppRestyleTheme } from '@/theme';
 
-import { ListingWizardCategoryPickersProvider } from '@/components/Organisms/ListingWizardCategoryPickers';
-import { CatalogSelectWizard } from './index';
-import type { CatalogSelectWizardCopy } from './types';
+import { CatalogSelectWizardView } from './screen';
+import { createListingWizardStep0Styles } from './styles';
 
-const MOCK_COPY: CatalogSelectWizardCopy = {
-  titleLabel: 'Название объявления',
-  titlePlaceholder: 'Укажите название. Это заголовок вашего объявления.',
-  titleMinLengthHint: 'Минимум 16 символов',
+const baseCopy = {
+  titleLabel: 'Заголовок',
+  titlePlaceholder: 'Например: Куртка зимняя, новая',
   categoryRowLabel: 'Категория',
   subcategoryRowLabel: 'Подкатегория',
-  subcategoryRowPlaceholder: 'Выберите',
-  modalSlot0Title: 'Выбор категории',
-  modalSlot1Title: 'Подкатегория',
-  modalSlot2Title: 'Уточнение категории',
-  refineCategoryRowLabel: 'Уточнение',
-  closeLabel: 'Закрыть',
-  categoryModalSearchPlaceholder: 'Поиск по категориям…',
+  subcategoryRowPlaceholder: 'Выберите…',
+  refineCategoryRowLabel: 'Уточнить категорию',
   retryLabel: 'Повторить',
   goHomeLabel: 'На главную',
-  treeLoadErrorDescription: 'Не удалось загрузить категории',
+  treeLoadErrorDescription: 'Не удалось загрузить дерево категорий.',
 };
-
-const SAMPLE_TREE: ListingWizardCategoryNode = {
-  id: 'root',
-  title: 'Все',
-  children: [
-    {
-      id: 'cat-a',
-      title: 'Категория A',
-      children: [{ id: 'leaf-1', title: 'Лист категории', children: [] }],
-    },
-  ],
-};
-
-type ShellProps = {
-  initialTitle?: string;
-  initialPath?: ListingWizardCategorySegment[];
-  categoryTreeRoot?: ListingWizardCategoryNode | null;
-  treeLoading?: boolean;
-  treeError?: boolean;
-};
-
-function Step0FixtureShell({
-  initialTitle = '',
-  initialPath = [],
-  categoryTreeRoot = SAMPLE_TREE,
-  treeLoading = false,
-  treeError = false,
-}: ShellProps) {
-  const [title, setTitle] = useState(initialTitle);
-  const [categoryPath, setCategoryPath] = useState<ListingWizardCategorySegment[]>(initialPath);
-
-  return (
-    <View style={{ flex: 1, paddingHorizontal: 16, paddingTop: 12 }}>
-      <ListingWizardCategoryPickersProvider
-        categoryTreeRoot={categoryTreeRoot}
-        treeLoading={treeLoading}
-        treeError={treeError}
-        categoryPath={categoryPath}
-        pickerCloseSignal={0}
-        onPickerOpenChange={() => undefined}
-        onSelectLeafPath={setCategoryPath}
-        onOpenSlotBlocked={() => undefined}
-        modalSlot0Title={MOCK_COPY.modalSlot0Title}
-        modalSlot1Title={MOCK_COPY.modalSlot1Title}
-        modalSlot2Title={MOCK_COPY.modalSlot2Title}
-        closeLabel={MOCK_COPY.closeLabel}
-        searchPlaceholder={MOCK_COPY.categoryModalSearchPlaceholder}
-      >
-        <CatalogSelectWizard
-          title={title}
-          onTitleChange={setTitle}
-          categoryPath={categoryPath}
-          categoryTreeRoot={categoryTreeRoot}
-          treeLoading={treeLoading}
-          treeError={treeError}
-          onTreeRetry={() => undefined}
-          copy={MOCK_COPY}
-          titleMaxLen={LISTING_WIZARD_TITLE_MAX_LEN}
-          titleMinLen={LISTING_WIZARD_TITLE_MIN_LEN}
-        />
-      </ListingWizardCategoryPickersProvider>
-    </View>
-  );
-}
 
 export default {
-  Loading: () => <Step0FixtureShell treeLoading categoryTreeRoot={null} />,
-  TreeError: () => <Step0FixtureShell treeError categoryTreeRoot={null} />,
-  ReadyEmpty: () => <Step0FixtureShell />,
-  TitleBelowMin: () => <Step0FixtureShell initialTitle='Короткое' />,
-  /** Валидный title (16+) + путь до листа в SAMPLE_TREE. */
-  SelectedLeafPath: () => (
-    <Step0FixtureShell
-      initialTitle='0123456789012345'
-      initialPath={[
-        { id: 'cat-a', title: 'Категория A' },
-        { id: 'leaf-1', title: 'Лист категории' },
-      ]}
-    />
-  ),
+  Empty: () => {
+    const theme = useTheme<AppRestyleTheme>();
+    const styles = useMemo(() => createListingWizardStep0Styles(theme.colors), [theme.colors]);
+    const [title, setTitle] = useState('');
+
+    return (
+      <CatalogSelectWizardView
+        title={title}
+        onChangeTitle={setTitle}
+        categoryPrimaryValue={baseCopy.subcategoryRowPlaceholder}
+        subcategoryValue={baseCopy.subcategoryRowPlaceholder}
+        subcategoryDisabled={true}
+        showRefineRow={false}
+        refineValue=''
+        treeLoading={false}
+        hasTreeRoot={true}
+        treeError={false}
+        onTreeRetry={() => undefined}
+        titleStatus='default'
+        charCountText='0/80'
+        onPressCategory={() => undefined}
+        onPressSubcategory={() => undefined}
+        onPressRefineCategory={() => undefined}
+        copy={baseCopy}
+        styles={styles}
+      />
+    );
+  },
+
+  FilledCategory: () => {
+    const theme = useTheme<AppRestyleTheme>();
+    const styles = useMemo(() => createListingWizardStep0Styles(theme.colors), [theme.colors]);
+    const [title, setTitle] = useState('Куртка зимняя');
+
+    return (
+      <CatalogSelectWizardView
+        title={title}
+        onChangeTitle={setTitle}
+        categoryPrimaryValue='Одежда'
+        subcategoryValue='Куртки'
+        subcategoryDisabled={false}
+        showRefineRow={false}
+        refineValue=''
+        treeLoading={false}
+        hasTreeRoot={true}
+        treeError={false}
+        onTreeRetry={() => undefined}
+        titleStatus='default'
+        charCountText='13/80'
+        onPressCategory={() => undefined}
+        onPressSubcategory={() => undefined}
+        onPressRefineCategory={() => undefined}
+        copy={baseCopy}
+        styles={styles}
+      />
+    );
+  },
+
+  WithRefineRow: () => {
+    const theme = useTheme<AppRestyleTheme>();
+    const styles = useMemo(() => createListingWizardStep0Styles(theme.colors), [theme.colors]);
+    const [title, setTitle] = useState('Диван раскладной');
+
+    return (
+      <CatalogSelectWizardView
+        title={title}
+        onChangeTitle={setTitle}
+        categoryPrimaryValue='Мебель'
+        subcategoryValue='Диваны'
+        subcategoryDisabled={false}
+        showRefineRow={true}
+        refineValue='Угловые · Для гостиной'
+        treeLoading={false}
+        hasTreeRoot={true}
+        treeError={false}
+        onTreeRetry={() => undefined}
+        titleStatus='default'
+        charCountText='16/80'
+        onPressCategory={() => undefined}
+        onPressSubcategory={() => undefined}
+        onPressRefineCategory={() => undefined}
+        copy={baseCopy}
+        styles={styles}
+      />
+    );
+  },
+
+  TreeLoading: () => {
+    const theme = useTheme<AppRestyleTheme>();
+    const styles = useMemo(() => createListingWizardStep0Styles(theme.colors), [theme.colors]);
+    const [title, setTitle] = useState('');
+
+    return (
+      <CatalogSelectWizardView
+        title={title}
+        onChangeTitle={setTitle}
+        categoryPrimaryValue={baseCopy.subcategoryRowPlaceholder}
+        subcategoryValue={baseCopy.subcategoryRowPlaceholder}
+        subcategoryDisabled={true}
+        showRefineRow={false}
+        refineValue=''
+        treeLoading={true}
+        hasTreeRoot={false}
+        treeError={false}
+        onTreeRetry={() => undefined}
+        titleStatus='default'
+        charCountText='0/80'
+        onPressCategory={() => undefined}
+        onPressSubcategory={() => undefined}
+        onPressRefineCategory={() => undefined}
+        copy={baseCopy}
+        styles={styles}
+      />
+    );
+  },
+
+  TreeError: () => {
+    const theme = useTheme<AppRestyleTheme>();
+    const styles = useMemo(() => createListingWizardStep0Styles(theme.colors), [theme.colors]);
+    const [title, setTitle] = useState('Стол');
+
+    return (
+      <CatalogSelectWizardView
+        title={title}
+        onChangeTitle={setTitle}
+        categoryPrimaryValue='Мебель'
+        subcategoryValue='Столы'
+        subcategoryDisabled={false}
+        showRefineRow={false}
+        refineValue=''
+        treeLoading={false}
+        hasTreeRoot={false}
+        treeError={true}
+        onTreeRetry={() => undefined}
+        titleStatus='default'
+        charCountText='4/80'
+        onPressCategory={() => undefined}
+        onPressSubcategory={() => undefined}
+        onPressRefineCategory={() => undefined}
+        copy={baseCopy}
+        styles={styles}
+      />
+    );
+  },
 };

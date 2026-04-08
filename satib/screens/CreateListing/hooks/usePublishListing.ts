@@ -5,6 +5,7 @@ import { useCallback, useMemo, useRef } from 'react';
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
 import { uiLogInfo, uiLogWarn } from '@/core/logger';
 import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
+import { filesApi } from '@/api/files/filesApi';
 import {
   type LocalMediaItem,
   type LocalMediaItemId,
@@ -14,6 +15,7 @@ import {
 import {
   defaultListingAdMediaPorts,
   defaultListingAdPersistPorts,
+  listingRemotePhotoServerId,
   runListingAdMediaPhases,
   runListingAdPersistPhase,
   type RunListingAdMediaPhasesInput,
@@ -106,7 +108,21 @@ export function usePublishListing(deps?: {
     [wizardState.draft.mediaById, wizardState.draft.photoIds, wizardState.draft.videoIds],
   );
 
-  const uploadOne = deps?.uploadOne;
+  const canUseDefaultFilesUploader = typeof FormData !== 'undefined' && process.env.NODE_ENV !== 'test';
+  const uploadOne =
+    deps?.uploadOne ??
+    (canUseDefaultFilesUploader && isPatchExistingAd && flow.sourceAdId
+      ? (async (item: LocalMediaItem) => {
+          const adId = flow.sourceAdId!;
+          const dto = await filesApi.uploadFile({
+            fileUri: item.localUri,
+            mimeType: item.meta?.mimeType,
+            sizeBytes: item.meta?.sizeBytes,
+            target: { type: 'ad-image', adId },
+          });
+          return { serverId: dto.id, kind: item.kind };
+        })
+      : undefined);
   const concurrency = deps?.concurrency ?? 2;
   const runPersistPhase = deps?.runPersistPhase ?? runListingAdPersistPhase;
   const listingAdMediaPorts = deps?.listingAdMediaPorts ?? defaultListingAdMediaPorts;
@@ -145,9 +161,21 @@ export function usePublishListing(deps?: {
 
       if (mediaResult.kind === 'blocked_unsupported') {
         dispatch({ type: 'PUBLISH_FAIL', message: 'upload_failed' });
-        showBriefHintToast(i18n._(t`Некоторые файлы нельзя загрузить — выберите их заново`));
-        uiLogWarn('listingWizard.publish.blocked_unsupported_uri', {
+        const reasons = Object.values(mediaResult.publishMerge.failedById ?? {});
+        const hasUnsupportedMime = reasons.includes('unsupported_mime_type');
+        const hasUnsupportedUri = reasons.includes('unsupported_uri_scheme');
+        const hasCopyFailed = reasons.includes('copy_failed');
+
+        const toastMsg = hasUnsupportedMime
+          ? i18n._(t`Некоторые фото в неподдерживаемом формате. Выберите JPG/PNG/WebP`)
+          : i18n._(t`Некоторые файлы нельзя загрузить — выберите их заново`);
+        showBriefHintToast(toastMsg);
+
+        uiLogWarn('listingWizard.publish.blocked_unsupported', {
           unsupportedCount: mediaResult.unsupportedCount,
+          hasUnsupportedMime,
+          hasUnsupportedUri,
+          hasCopyFailed,
         });
         return;
       }
@@ -171,6 +199,17 @@ export function usePublishListing(deps?: {
         isPatchExistingAd && flow.sourceAdId
           ? ({ kind: 'update' as const, adId: flow.sourceAdId })
           : ({ kind: 'create' as const });
+
+      const hasNewLocalPhotos = wizardState.draft.photoIds.some((id) => listingRemotePhotoServerId(id) == null);
+      if (intent.kind === 'update' && !uploadOne && hasNewLocalPhotos) {
+        dispatch({ type: 'PUBLISH_FAIL', message: 'missing_uploader' });
+        showBriefHintToast(i18n._(t`Нельзя добавить новые фото без загрузки медиа`));
+        uiLogWarn('listingWizard.publish.persist.blocked', {
+          reason: 'missing_uploader',
+          intentKind: intent.kind,
+        });
+        return;
+      }
 
       const persistResult = await runPersistPhase({
         draft: wizardState.draft,
@@ -263,8 +302,12 @@ export function usePublishListing(deps?: {
 
       if (mediaResult.kind === 'blocked_unsupported') {
         dispatch({ type: 'PUBLISH_FAIL', message: 'upload_failed' });
-        uiLogWarn('listingWizard.publish.retry_failed.blocked_unsupported_uri', {
+        const reasons = Object.values(mediaResult.publishMerge.failedById ?? {});
+        uiLogWarn('listingWizard.publish.retry_failed.blocked_unsupported', {
           unsupportedCount: mediaResult.unsupportedCount,
+          hasUnsupportedMime: reasons.includes('unsupported_mime_type'),
+          hasUnsupportedUri: reasons.includes('unsupported_uri_scheme'),
+          hasCopyFailed: reasons.includes('copy_failed'),
         });
         return;
       }

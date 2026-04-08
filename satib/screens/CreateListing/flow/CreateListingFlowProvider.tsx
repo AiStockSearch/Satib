@@ -2,6 +2,23 @@ import React, { createContext, useContext, useMemo, useReducer } from 'react';
 
 import { ListingWizardProvider, type ListingWizardState, type LocalMediaItemId } from '@/features/listing-wizard';
 
+export type CreateListingFlowMode = 'create' | 'republish' | 'edit';
+
+export type CreateListingFlowOptions = {
+  flowMode: CreateListingFlowMode;
+  /** Для PATCH при republish. */
+  sourceAdId: string | null;
+};
+
+const CreateListingFlowOptionsContext = createContext<CreateListingFlowOptions>({
+  flowMode: 'create',
+  sourceAdId: null,
+});
+
+export function useCreateListingFlowOptions(): CreateListingFlowOptions {
+  return useContext(CreateListingFlowOptionsContext);
+}
+
 type PublishStatus = 'idle' | 'uploading' | 'failed' | 'success';
 
 type UploadedMediaRef = {
@@ -75,10 +92,14 @@ export function useOptionalCreateListingPublish(): {
 export function CreateListingFlowProvider({
   children,
   initialWizardState,
+  flowMode = 'create',
+  sourceAdId = null,
 }: {
   children: React.ReactNode;
   /** Для тестов / replay; в проде не передавать. */
   initialWizardState?: ListingWizardState;
+  flowMode?: CreateListingFlowMode;
+  sourceAdId?: string | null;
 }) {
   const [publishState, publishDispatch] = useReducer(reducer, {
     status: 'idle',
@@ -87,10 +108,16 @@ export function CreateListingFlowProvider({
     failedById: {},
   });
   const publishValue = useMemo(() => ({ state: publishState, dispatch: publishDispatch }), [publishState]);
+  const flowOptions = useMemo<CreateListingFlowOptions>(
+    () => ({ flowMode, sourceAdId: sourceAdId ?? null }),
+    [flowMode, sourceAdId],
+  );
 
   return (
     <ListingWizardProvider initialState={initialWizardState}>
-      <CreateListingPublishContext.Provider value={publishValue}>{children}</CreateListingPublishContext.Provider>
+      <CreateListingFlowOptionsContext.Provider value={flowOptions}>
+        <CreateListingPublishContext.Provider value={publishValue}>{children}</CreateListingPublishContext.Provider>
+      </CreateListingFlowOptionsContext.Provider>
     </ListingWizardProvider>
   );
 }

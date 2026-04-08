@@ -1,0 +1,363 @@
+/* eslint-disable lingui/no-unlocalized-strings */
+import React, { createRef } from 'react';
+import { fireEvent } from '@testing-library/react-native';
+import { FlatList } from 'react-native';
+
+jest.mock('@react-navigation/native', () => {
+  const actual = jest.requireActual('@react-navigation/native');
+  return {
+    ...actual,
+    useNavigation: () => ({
+      navigate: jest.fn(),
+      goBack: jest.fn(),
+      canGoBack: () => true,
+    }),
+  };
+});
+
+import type { ListingWizardStepIndex } from '@/features/listing-wizard';
+import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { renderWithRestyle } from '@/test-utils/renderWithRestyle';
+
+import { ListingWizardCategoryPickersProvider } from '@/components/Organisms/ListingWizardCategoryPickers';
+import { CreateListingView } from '../CreateListing.screen';
+import type { CreateListingViewProps } from '../CreateListing.types';
+
+function buildSteps(): CreateListingViewProps['steps'] {
+  return [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({
+    index: i as ListingWizardStepIndex,
+    title: `Step title ${i}`,
+    testID: `listing-wizard-step-${i}`,
+  }));
+}
+
+function buildCtaVm(
+  override: Partial<CreateListingViewProps['ctaVm']> = {},
+): CreateListingViewProps['ctaVm'] {
+  return {
+    layout: 'nextBack',
+    primaryLabel: 'Next',
+    secondaryLabel: 'Back',
+    showSecondary: false,
+    primaryDisabled: false,
+    previewLabel: 'Preview',
+    ...override,
+  };
+}
+
+function setup(override: Partial<CreateListingViewProps> = {}) {
+  const props: CreateListingViewProps = {
+    headerTitle: 'Header A',
+    pageWidth: 400,
+    stepIndex: 0,
+    flatListRef: createRef<FlatList<ListingWizardStepIndex>>(),
+    steps: buildSteps(),
+    stepProps: {
+      step0: {
+        title: '',
+        onTitleChange: jest.fn(),
+        categoryPath: [],
+        categoryTreeRoot: null,
+        treeLoading: false,
+        treeError: false,
+        onTreeRetry: jest.fn(),
+        copy: {
+          titleLabel: 'Title',
+          titlePlaceholder: 'Placeholder',
+          titleMinLengthHint: 'Hint',
+          categoryRowLabel: 'Category',
+          subcategoryRowLabel: 'Subcategory',
+          subcategoryRowPlaceholder: 'Select',
+          modalSlot0Title: 'Slot0',
+          modalSlot1Title: 'Slot1',
+          modalSlot2Title: 'Slot2',
+          refineCategoryRowLabel: 'Refine',
+          closeLabel: 'Close',
+          categoryModalSearchPlaceholder: 'Search',
+          retryLabel: 'Retry',
+          goHomeLabel: 'Home',
+          treeLoadErrorDescription: 'Err',
+        },
+        titleMaxLen: 80,
+        titleMinLen: 16,
+      },
+      step1: {
+        searchQuery: '',
+        onSearchQueryChange: jest.fn(),
+        suggestions: [],
+        searchLoading: false,
+        onSelectSuggestion: jest.fn(),
+        markerLatitude: null,
+        markerLongitude: null,
+        onMapPickCoordinate: jest.fn(),
+        onMyLocationPress: jest.fn(),
+        copy: { searchPlaceholder: 'Search', searchAccessibilityLabel: 'Search' },
+        markerAccessibilityHint: 'Marker',
+        myLocationAccessibilityLabel: 'My location',
+      },
+      step2: {
+        schema: null,
+        loading: false,
+        errorText: null,
+        characteristics: {},
+        onChangeCharacteristic: jest.fn(),
+        onRetry: jest.fn(),
+        copy: {
+          emptyTitle: 'Empty',
+          emptyDescription: 'Empty desc',
+          errorTitle: 'Error',
+          retryLabel: 'Retry',
+          yesLabel: 'Yes',
+          noLabel: 'No',
+          pickValueTitle: 'Pick',
+          pickValueSearchPlaceholder: 'Search',
+          applyLabel: 'Apply',
+          closeLabel: 'Close',
+          inputSubmitLabel: 'Ok',
+          inputCancelLabel: 'Cancel',
+        },
+      },
+      step3: {
+        photoIds: [],
+        videoIds: [],
+        mediaById: {},
+        onAddPhotos: jest.fn(),
+        onRemovePhotoAt: jest.fn(),
+        onReorderPhotos: jest.fn(),
+        onAddVideo: jest.fn(),
+        onRemoveVideoAt: jest.fn(),
+        copy: {
+          title: 'Photos',
+          hint: 'Hint',
+          photosPickLabel: 'Pick',
+          photosPickHint: 'Pick hint',
+          videoPickLabel: 'Video',
+          videoPickHint: 'Video hint',
+          closeLabel: 'Close',
+          cameraLabel: 'Camera',
+          galleryLabel: 'Gallery',
+          videoCameraLabel: 'Video camera',
+          videoGalleryLabel: 'Video gallery',
+          removeLabel: 'Remove',
+          compressingLabel: 'Compressing',
+        },
+      },
+      step4: {
+        description: '',
+        minLen: 40,
+        maxLen: 9000,
+        onDescriptionChange: jest.fn(),
+        copy: {
+          placeholder: 'Describe',
+          minLengthHint: 'Min',
+          countText: (n: number) => `${n}/9000`,
+        },
+      },
+      step5: {
+        mode: 'price',
+        priceAmount: '',
+        negotiable: false,
+        exchangePossible: false,
+        contactPhone: '',
+        onChangeMode: jest.fn(),
+        onChangePriceAmount: jest.fn(),
+        onToggleNegotiable: jest.fn(),
+        onChangeContactPhone: jest.fn(),
+        copy: {
+          priceTabLabel: 'Цена',
+          freeTabLabel: 'Бесплатно',
+          exchangeTabLabel: 'Обмен',
+          priceLabel: 'Цена за 1 шт',
+          pricePlaceholder: '0',
+          currencySuffix: 'сум',
+          negotiableLabel: 'Договорная',
+          contactPhoneLabel: 'Телефон',
+          contactPhonePlaceholder: '+998…',
+        },
+      },
+      step6: {
+        contactType: 'private',
+        name: '',
+        email: '',
+        phoneCountryId: 'uz',
+        phoneDigits: '',
+        realtyHelpEnabled: false,
+        onChangeContactType: jest.fn(),
+        onChangeName: jest.fn(),
+        onChangeEmail: jest.fn(),
+        onChangePhoneDigits: jest.fn(),
+        onChangePhoneCountryId: jest.fn(),
+        onToggleRealtyHelp: jest.fn(),
+        copy: {
+          privateTabLabel: 'Частное лицо',
+          businessTabLabel: 'Бизнес',
+          nameLabel: 'Контактное лицо',
+          namePlaceholder: 'Введите имя',
+          emailLabel: 'Электронная почта',
+          emailPlaceholder: 'example@mail.com',
+          phoneLabel: 'Номер телефона',
+          realtyHelpTitle: 'Помощь Satib Realty',
+          realtyHelpDescription: 'Описание',
+        },
+      },
+      step7: {
+        draft: {
+          title: '',
+          categoryPath: [],
+          categoryId: null,
+          subcategoryId: null,
+          categoryIdTrail: null,
+          categoryBreadcrumbLabel: null,
+          location: { latitude: null, longitude: null, addressLabel: '' },
+          characteristics: {},
+          photoIds: [],
+          videoIds: [],
+          mediaById: {},
+          description: '',
+          priceAmount: '',
+          options: { exchangePossible: false, deliveryAvailable: false, negotiable: false },
+          contacts: {
+            type: 'private',
+            name: '',
+            email: '',
+            realtyHelpEnabled: false,
+            phone: { countryId: 'uz', nationalDigits: '' },
+          },
+          contactPhone: '',
+        },
+        schema: null,
+        lang: 'ru',
+        yesLabel: 'Да',
+        noLabel: 'Нет',
+        currencyCode: 'сум',
+        negotiableLabel: 'Договорная',
+        copy: {
+          titleLabel: 'Название',
+          categoryLabel: 'Категория',
+          locationLabel: 'Адрес',
+          descriptionLabel: 'Описание',
+          priceLabel: 'Цена',
+          contactsLabel: 'Контакты',
+          contactNameLabel: 'Контактное лицо',
+          contactEmailLabel: 'Электронная почта',
+          contactPhoneLabel: 'Номер телефона',
+          realtyHelpLabel: 'Помощь Satib Realty',
+        },
+      },
+    },
+    onViewableItemsChanged: jest.fn(),
+    onScrollToIndexFailed: jest.fn(),
+    onPressHeaderBack: jest.fn(),
+    onPressPrimaryCta: jest.fn(),
+    onPressSecondaryCta: jest.fn(),
+    horizontalScrollEnabled: true,
+    ctaVm: buildCtaVm(),
+    moderationModalVisible: false,
+    onCloseModerationModal: jest.fn(),
+    ...override,
+  };
+  const utils = renderWithRestyle(
+    <LinguiProvider>
+      <ListingWizardCategoryPickersProvider
+        categoryTreeRoot={null}
+        treeLoading={false}
+        treeError={false}
+        categoryPath={[]}
+        pickerCloseSignal={0}
+        onPickerOpenChange={jest.fn()}
+        onSelectLeafPath={jest.fn()}
+        onOpenSlotBlocked={jest.fn()}
+        modalSlot0Title="Slot0"
+        modalSlot1Title="Slot1"
+        modalSlot2Title="Slot2"
+        closeLabel="Close"
+        searchPlaceholder="Search"
+      >
+        <CreateListingView {...props} />
+      </ListingWizardCategoryPickersProvider>
+    </LinguiProvider>,
+  );
+  return { ...utils, props };
+}
+
+describe('CreateListingView', () => {
+  it('renders header title and first step placeholder', () => {
+    const { getByTestId } = setup();
+    expect(getByTestId('listing-wizard-header-title')).toHaveTextContent('Step title 0');
+    expect(getByTestId('listing-wizard-step-0-root')).toBeTruthy();
+  });
+
+  it('omits secondary CTA when showSecondary is false', () => {
+    const { queryByTestId } = setup({ ctaVm: buildCtaVm({ showSecondary: false }) });
+    expect(queryByTestId('listing-wizard-cta-back')).toBeNull();
+  });
+
+  it('renders secondary CTA when showSecondary is true', () => {
+    const { getByTestId } = setup({
+      stepIndex: 1,
+      ctaVm: buildCtaVm({ showSecondary: true }),
+    });
+    expect(getByTestId('listing-wizard-cta-back')).toBeTruthy();
+  });
+
+  it('uses next vs publish testID by layout', () => {
+    const { getByTestId, queryByTestId, rerender, props } = setup({
+      stepIndex: 2,
+      ctaVm: buildCtaVm({ showSecondary: true }),
+    });
+    expect(getByTestId('listing-wizard-cta-next')).toBeTruthy();
+    expect(queryByTestId('listing-wizard-cta-publish')).toBeNull();
+
+    rerender(
+      <LinguiProvider>
+        <ListingWizardCategoryPickersProvider
+          categoryTreeRoot={null}
+          treeLoading={false}
+          treeError={false}
+          categoryPath={[]}
+          pickerCloseSignal={0}
+          onPickerOpenChange={jest.fn()}
+          onSelectLeafPath={jest.fn()}
+          onOpenSlotBlocked={jest.fn()}
+          modalSlot0Title="Slot0"
+          modalSlot1Title="Slot1"
+          modalSlot2Title="Slot2"
+          closeLabel="Close"
+          searchPlaceholder="Search"
+        >
+          <CreateListingView
+            {...props}
+            stepIndex={6}
+            ctaVm={buildCtaVm({ layout: 'previewPublish', showSecondary: false })}
+          />
+        </ListingWizardCategoryPickersProvider>
+      </LinguiProvider>,
+    );
+    expect(getByTestId('listing-wizard-cta-publish')).toBeTruthy();
+    expect(queryByTestId('listing-wizard-cta-next')).toBeNull();
+  });
+
+  it('invokes header back and footer handlers', () => {
+    const onPressHeaderBack = jest.fn();
+    const onPressPrimaryCta = jest.fn();
+    const onPressSecondaryCta = jest.fn();
+    const { getByTestId } = setup({
+      stepIndex: 1,
+      ctaVm: buildCtaVm({ showSecondary: true }),
+      onPressHeaderBack,
+      onPressPrimaryCta,
+      onPressSecondaryCta,
+    });
+    fireEvent.press(getByTestId('listing-wizard-header-back'));
+    fireEvent.press(getByTestId('listing-wizard-cta-back'));
+    fireEvent.press(getByTestId('listing-wizard-cta-next'));
+    expect(onPressHeaderBack).toHaveBeenCalledTimes(1);
+    expect(onPressSecondaryCta).toHaveBeenCalledTimes(1);
+    expect(onPressPrimaryCta).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not render pager FlatList (step navigation is stack-based)', () => {
+    const { queryByTestId } = setup();
+    expect(queryByTestId('listing-wizard-pager')).toBeNull();
+  });
+});

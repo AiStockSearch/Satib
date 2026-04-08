@@ -1,0 +1,138 @@
+import type { ListingWizardDraft } from '@/features/listing-wizard';
+import { initialListingWizardDraft } from '@/features/listing-wizard';
+
+import { buildCreateAdDtoFromDraft, regionCodeToRegionEnum } from '../domain/build-create-ad-dto/buildCreateAdDtoFromDraft';
+
+describe('regionCodeToRegionEnum', () => {
+  it('maps known region codes', () => {
+    expect(regionCodeToRegionEnum('tashkent')).toBe('TASHKENT');
+    expect(regionCodeToRegionEnum('tashkent_region')).toBe('TASHKENT_REGION');
+  });
+
+  it('returns null for unknown', () => {
+    expect(regionCodeToRegionEnum('')).toBeNull();
+    expect(regionCodeToRegionEnum('unknown')).toBeNull();
+  });
+});
+
+describe('buildCreateAdDtoFromDraft', () => {
+  const settings = { market: 'uz', locale: 'ru', versionById: 24, versionTree: '24' } as any;
+
+  it('fails when missing category', () => {
+    const draft: ListingWizardDraft = { ...initialListingWizardDraft, categoryId: null };
+    const res = buildCreateAdDtoFromDraft({ draft, settings, resolvedLocation: { region_code: 'tashkent' } as any });
+    expect(res).toEqual({ ok: false, reason: 'missing_category' });
+  });
+
+  it('fails when missing location fields', () => {
+    const draft: ListingWizardDraft = { ...initialListingWizardDraft, categoryId: 'cat' };
+    const res = buildCreateAdDtoFromDraft({ draft, settings, resolvedLocation: { region_code: 'tashkent' } as any });
+    expect(res.ok).toBe(false);
+    if (res.ok) throw new Error('expected fail');
+    expect(res.reason).toBe('missing_location');
+  });
+
+  it('fails when missing city_name', () => {
+    const draft: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      categoryId: 'cat',
+      location: { latitude: 1, longitude: 2, addressLabel: 'addr', cityName: '' },
+    } as any;
+    const res = buildCreateAdDtoFromDraft({ draft, settings, resolvedLocation: { region_code: 'tashkent' } as any });
+    expect(res).toEqual({ ok: false, reason: 'missing_city_name' });
+  });
+
+  it('builds payload with price for regular mode', () => {
+    const draft: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      title: ' T ',
+      description: ' D ',
+      categoryId: 'cat',
+      priceAmount: '100',
+      options: { ...initialListingWizardDraft.options, negotiable: false, exchangePossible: false },
+      characteristics: { foo: 'bar', skip: undefined as any },
+      location: { latitude: 1, longitude: 2, addressLabel: 'addr', cityName: 'Ташкент' },
+    } as any;
+
+    const res = buildCreateAdDtoFromDraft({
+      draft,
+      settings,
+      resolvedLocation: { region_code: 'tashkent', region_name_ru: 'Ташкент' } as any,
+    });
+
+    expect(res.ok).toBe(true);
+    if (!res.ok) throw new Error('expected ok');
+    expect(res.payload.price).toBe(100);
+    expect(res.payload.priceCurrency).toBe('UZS');
+    expect(res.payload.location.city_name).toBe('Ташкент');
+    expect(res.payload.region).toBe('TASHKENT');
+    expect((res.payload.attributes as any).skip).toBeUndefined();
+  });
+
+  it('sends integer attributes as JSON numbers, not strings', () => {
+    const draft: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      title: ' T ',
+      description: ' D ',
+      categoryId: 'cat',
+      priceAmount: '',
+      options: { ...initialListingWizardDraft.options, negotiable: true, exchangePossible: true },
+      characteristics: { salary_min: '1000', salary_max: '2000', schedule: 'fixed' } as any,
+      location: { latitude: 1, longitude: 2, addressLabel: 'addr', cityName: 'Ташкент' },
+    } as any;
+
+    const res = buildCreateAdDtoFromDraft({
+      draft,
+      settings,
+      resolvedLocation: { region_code: 'tashkent' } as any,
+    });
+
+    expect(res.ok).toBe(true);
+    if (!res.ok) throw new Error('expected ok');
+    const attrs = res.payload.attributes as Record<string, unknown>;
+    expect(attrs.salary_min).toBe(1000);
+    expect(attrs.salary_max).toBe(2000);
+    expect(attrs.schedule).toBe('fixed');
+  });
+
+  it('sends subcategoryId as API categoryId when both parent and sub are set', () => {
+    const draft: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      title: ' T ',
+      description: ' D ',
+      categoryId: 'parent',
+      subcategoryId: 'leaf',
+      priceAmount: '100',
+      options: { ...initialListingWizardDraft.options, negotiable: false, exchangePossible: false },
+      characteristics: {},
+      location: { latitude: 1, longitude: 2, addressLabel: 'addr', cityName: 'Ташкент' },
+    } as any;
+
+    const res = buildCreateAdDtoFromDraft({
+      draft,
+      settings,
+      resolvedLocation: { region_code: 'tashkent' } as any,
+    });
+
+    expect(res.ok).toBe(true);
+    if (!res.ok) throw new Error('expected ok');
+    expect(res.payload.categoryId).toBe('leaf');
+  });
+
+  it('omits price when negotiable', () => {
+    const draft: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      categoryId: 'cat',
+      options: { ...initialListingWizardDraft.options, negotiable: true },
+      location: { latitude: 1, longitude: 2, addressLabel: 'addr', cityName: 'Ташкент' },
+      priceAmount: '',
+    } as any;
+
+    const res = buildCreateAdDtoFromDraft({ draft, settings, resolvedLocation: { region_code: 'tashkent' } as any });
+    expect(res.ok).toBe(true);
+    if (!res.ok) throw new Error('expected ok');
+    expect(res.payload.price).toBeUndefined();
+    expect(res.payload.isNegotiable).toBe(true);
+  });
+});
+

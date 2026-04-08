@@ -1,0 +1,316 @@
+import { t } from '@lingui/macro';
+import { useLingui } from '@lingui/react';
+import { useMemo } from 'react';
+
+import {
+  LISTING_WIZARD_DESCRIPTION_MAX_LEN,
+  type ListingWizardStepIndex,
+} from '@/features/listing-wizard';
+
+import type { ListingWizardStepVm } from '../CreateListing.types';
+
+export type CreateListingCustomText = {
+  steps: ListingWizardStepVm[];
+  toasts: {
+    geolocationFailed: string;
+    hydrationMissingListItem: string;
+    needCategory: string;
+    needFullCategoryPath: string;
+    fillTitleAndCategory: string;
+    pickAddressOnMap: string;
+    waitCharacteristicsLoading: string;
+    characteristicsLoadError: string;
+    fillRequiredCharacteristics: string;
+    addMinPhotos: string;
+    enterMinDescriptionLen: string;
+    fillPrice: string;
+    fillContactDetails: string;
+  };
+  moderationModal: {
+    title: string;
+    description: string;
+    buttonLabel: string;
+  };
+  step0: {
+    titleLabel: string;
+    titlePlaceholder: string;
+    titleMinLengthHint: string;
+    categoryRowLabel: string;
+    subcategoryRowLabel: string;
+    subcategoryRowPlaceholder: string;
+    modalSlot0Title: string;
+    modalSlot1Title: string;
+    modalSlot2Title: string;
+    refineCategoryRowLabel: string;
+    closeLabel: string;
+    categoryModalSearchPlaceholder: string;
+    retryLabel: string;
+    goHomeLabel: string;
+    treeLoadErrorDescription: string;
+  };
+  step1: {
+    searchPlaceholder: string;
+    searchAccessibilityLabel: string;
+    markerHint: string;
+    myLocationHint: string;
+  };
+  step2: {
+    emptyTitle: string;
+    emptyDescription: string;
+    errorTitle: string;
+    retryLabel: string;
+    yesLabel: string;
+    noLabel: string;
+    pickValueTitle: string;
+    pickValueSearchPlaceholder: string;
+    applyLabel: string;
+    closeLabel: string;
+    inputSubmitLabel: string;
+    inputCancelLabel: string;
+  };
+  step3: {
+    title: string;
+    hint: string;
+    photosPickLabel: string;
+    photosPickHint: string;
+    videoPickLabel: string;
+    videoPickHint: string;
+    closeLabel: string;
+    cameraLabel: string;
+    galleryLabel: string;
+    videoCameraLabel: string;
+    videoGalleryLabel: string;
+    removeLabel: string;
+    compressingLabel: string;
+  };
+  step4: {
+    placeholder: string;
+    minLengthHint: string;
+    countText: (n: number) => string;
+  };
+  step5: {
+    priceTabLabel: string;
+    freeTabLabel: string;
+    exchangeTabLabel: string;
+    priceLabel: string;
+    pricePlaceholder: string;
+    currencySuffix: string;
+    negotiableLabel: string;
+    contactPhoneLabel: string;
+    contactPhonePlaceholder: string;
+  };
+  step6: {
+    privateTabLabel: string;
+    businessTabLabel: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    emailLabel: string;
+    emailPlaceholder: string;
+    phoneLabel: string;
+    realtyHelpTitle: string;
+    realtyHelpDescription: string;
+  };
+  step7: {
+    titleLabel: string;
+    categoryLabel: string;
+    locationLabel: string;
+    descriptionLabel: string;
+    priceLabel: string;
+    contactsLabel: string;
+    contactNameLabel: string;
+    contactEmailLabel: string;
+    contactPhoneLabel: string;
+    realtyHelpLabel: string;
+  };
+  misc: {
+    yesLabel: string;
+    noLabel: string;
+    currencyCode: string;
+    negotiableLabel: string;
+    step2GenericErrorText: string;
+  };
+};
+
+export function useCreateListingCustomText(): CreateListingCustomText {
+  const { i18n } = useLingui();
+
+  const steps = useMemo<ListingWizardStepVm[]>(
+    () => [
+      { index: 0 as ListingWizardStepIndex, title: i18n._(t`Выбор категории`), testID: 'listing-wizard-step-0' },
+      { index: 1 as ListingWizardStepIndex, title: i18n._(t`Адрес на карте`), testID: 'listing-wizard-step-1' },
+      { index: 2 as ListingWizardStepIndex, title: i18n._(t`Характеристики`), testID: 'listing-wizard-step-2' },
+      { index: 3 as ListingWizardStepIndex, title: i18n._(t`Фото`), testID: 'listing-wizard-step-3' },
+      { index: 4 as ListingWizardStepIndex, title: i18n._(t`Описание`), testID: 'listing-wizard-step-4' },
+      { index: 5 as ListingWizardStepIndex, title: i18n._(t`Цена и контакты`), testID: 'listing-wizard-step-5' },
+      { index: 6 as ListingWizardStepIndex, title: i18n._(t`Контакты`), testID: 'listing-wizard-step-6' },
+      { index: 7 as ListingWizardStepIndex, title: i18n._(t`Превью`), testID: 'listing-wizard-step-7' },
+    ],
+    [i18n],
+  );
+
+  const toasts = useMemo(
+    () => ({
+      geolocationFailed: i18n._(t`Не удалось определить местоположение`),
+      hydrationMissingListItem: i18n._(t`Не удалось загрузить данные объявления`),
+      needCategory: i18n._(t`Сначала выберите категорию`),
+      needFullCategoryPath: i18n._(t`Сначала выберите полный путь категории`),
+      fillTitleAndCategory: i18n._(t`Заполните название и выберите категорию`),
+      pickAddressOnMap: i18n._(t`Укажите адрес на карте`),
+      waitCharacteristicsLoading: i18n._(t`Подождите, пока загрузятся характеристики`),
+      characteristicsLoadError: i18n._(t`Не удалось загрузить характеристики`),
+      fillRequiredCharacteristics: i18n._(t`Заполните обязательные характеристики`),
+      addMinPhotos: i18n._(t`Добавьте минимум 3 фото`),
+      enterMinDescriptionLen: i18n._(t`Введите не менее 40 символов`),
+      fillPrice: i18n._(t`Заполните цену`),
+      fillContactDetails: i18n._(t`Заполните контактные данные`),
+    }),
+    [i18n],
+  );
+
+  const moderationModal = useMemo(
+    () => ({
+      title: i18n._(t`Объявление на модерации`),
+      description: i18n._(t`Мы проверим объявление и опубликуем его после проверки.`),
+      buttonLabel: i18n._(t`Понятно`),
+    }),
+    [i18n],
+  );
+
+  const step1 = useMemo(
+    () => ({
+      searchPlaceholder: i18n._(t`Адрес или место`),
+      searchAccessibilityLabel: i18n._(t`Поиск адреса`),
+      markerHint: i18n._(t`Выбранная точка на карте`),
+      myLocationHint: i18n._(t`Моё местоположение`),
+    }),
+    [i18n],
+  );
+
+  const step0 = useMemo(
+    () => ({
+      titleLabel: i18n._(t`Название объявления`),
+      titlePlaceholder: i18n._(t`Укажите название. Это заголовок вашего объявления.`),
+      titleMinLengthHint: i18n._(t`Минимум 16 символов`),
+      categoryRowLabel: i18n._(t`Категория`),
+      subcategoryRowLabel: i18n._(t`Подкатегория`),
+      subcategoryRowPlaceholder: i18n._(t`Выберите`),
+      modalSlot0Title: i18n._(t`Выбор категории`),
+      modalSlot1Title: i18n._(t`Подкатегория`),
+      modalSlot2Title: i18n._(t`Уточнение категории`),
+      refineCategoryRowLabel: i18n._(t`Уточнение`),
+      closeLabel: i18n._(t`Закрыть`),
+      categoryModalSearchPlaceholder: i18n._(t`Поиск по категориям…`),
+      retryLabel: i18n._(t`Повторить`),
+      goHomeLabel: i18n._(t`На главную`),
+      treeLoadErrorDescription: i18n._(t`Не удалось загрузить категории`),
+    }),
+    [i18n],
+  );
+
+  const step2 = useMemo(
+    () => ({
+      emptyTitle: i18n._(t`Нет характеристик`),
+      emptyDescription: i18n._(t`Для этой категории нет дополнительных полей.`),
+      errorTitle: i18n._(t`Не удалось загрузить характеристики`),
+      retryLabel: i18n._(t`Повторить`),
+      yesLabel: i18n._(t`Да`),
+      noLabel: i18n._(t`Нет`),
+      pickValueTitle: i18n._(t`Выберите значение`),
+      pickValueSearchPlaceholder: i18n._(t`Поиск...`),
+      applyLabel: i18n._(t`Применить`),
+      closeLabel: i18n._(t`Закрыть`),
+      inputSubmitLabel: i18n._(t`Применить`),
+      inputCancelLabel: i18n._(t`Отмена`),
+    }),
+    [i18n],
+  );
+
+  const step3 = useMemo(
+    () => ({
+      title: i18n._(t`Фотографии`),
+      hint: i18n._(t`Первое фото будет на обложке объявления. Перетащите, чтобы изменить порядок`),
+      photosPickLabel: i18n._(t`Выберите минимум 3 фото`),
+      photosPickHint: i18n._(t`Минимальный размер 200×200, форматы .jpeg .jpg .heic .png, до 20 МБ`),
+      videoPickLabel: i18n._(t`Добавьте видеообзор`),
+      videoPickHint: i18n._(t`MP4 · до 67 сек · до 1080p · автооптимизация`),
+      closeLabel: i18n._(t`Закрыть`),
+      cameraLabel: i18n._(t`Камера`),
+      galleryLabel: i18n._(t`Библиотека фотографий`),
+      videoCameraLabel: i18n._(t`Камера`),
+      videoGalleryLabel: i18n._(t`Галерея видео`),
+      removeLabel: i18n._(t`Удалить`),
+      compressingLabel: i18n._(t`Обработка…`),
+    }),
+    [i18n],
+  );
+
+  const step4 = useMemo(
+    () => ({
+      placeholder: i18n._(t`Опишите подробности вашего объявления`),
+      minLengthHint: i18n._(t`Введите не менее 40 символов`),
+      countText: (n: number) =>
+        `${Math.min(n, LISTING_WIZARD_DESCRIPTION_MAX_LEN)}/${LISTING_WIZARD_DESCRIPTION_MAX_LEN}`,
+    }),
+    [i18n],
+  );
+
+  const step5 = useMemo(
+    () => ({
+      priceTabLabel: i18n._(t`Цена`),
+      freeTabLabel: i18n._(t`Бесплатно`),
+      exchangeTabLabel: i18n._(t`Обмен`),
+      priceLabel: i18n._(t`Цена за 1 шт`),
+      pricePlaceholder: i18n._(t`0`),
+      currencySuffix: i18n._(t`сум`),
+      negotiableLabel: i18n._(t`Договорная`),
+      contactPhoneLabel: i18n._(t`Телефон`),
+      contactPhonePlaceholder: i18n._(t`+998…`),
+    }),
+    [i18n],
+  );
+
+  const step6 = useMemo(
+    () => ({
+      privateTabLabel: i18n._(t`Частное лицо`),
+      businessTabLabel: i18n._(t`Бизнес`),
+      nameLabel: i18n._(t`Контактное лицо`),
+      namePlaceholder: i18n._(t`Введите имя`),
+      emailLabel: i18n._(t`Электронная почта`),
+      emailPlaceholder: i18n._(t`example@mail.com`),
+      phoneLabel: i18n._(t`Номер телефона`),
+      realtyHelpTitle: i18n._(t`Помощь Satib Realty`),
+      realtyHelpDescription: i18n._(t`Заключая услугу помощи менеджеров вы даете согласие о уведомлении пользователей нашим сервисом`),
+    }),
+    [i18n],
+  );
+
+  const step7 = useMemo(
+    () => ({
+      titleLabel: i18n._(t`Название`),
+      categoryLabel: i18n._(t`Категория`),
+      locationLabel: i18n._(t`Адрес`),
+      descriptionLabel: i18n._(t`Описание`),
+      priceLabel: i18n._(t`Цена`),
+      contactsLabel: i18n._(t`Контакты`),
+      contactNameLabel: i18n._(t`Контактное лицо`),
+      contactEmailLabel: i18n._(t`Электронная почта`),
+      contactPhoneLabel: i18n._(t`Номер телефона`),
+      realtyHelpLabel: i18n._(t`Помощь Satib Realty`),
+    }),
+    [i18n],
+  );
+
+  const misc = useMemo(
+    () => ({
+      yesLabel: i18n._(t`Да`),
+      noLabel: i18n._(t`Нет`),
+      currencyCode: i18n._(t`сум`),
+      negotiableLabel: i18n._(t`Договорная`),
+      step2GenericErrorText: i18n._(t`Проверьте соединение и попробуйте ещё раз`),
+    }),
+    [i18n],
+  );
+
+  return { steps, toasts, moderationModal, step0, step1, step2, step3, step4, step5, step6, step7, misc };
+}
+

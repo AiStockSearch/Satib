@@ -3,6 +3,7 @@ import React, { useCallback, useMemo } from 'react';
 
 import type { AppRestyleTheme } from '@/theme';
 import { useListingWizardCategoryPickers } from '@/components/Organisms/ListingWizardCategoryPickers';
+import { splitCategoryBreadcrumbLabel } from '@/features/listing-wizard';
 import { createListingWizardStep0Styles } from './styles';
 import { CatalogSelectWizardView } from './screen';
 import type { CatalogSelectWizardProps } from './types';
@@ -12,6 +13,7 @@ export function CatalogSelectWizard(props: CatalogSelectWizardProps) {
     title,
     onTitleChange,
     categoryPath,
+    categoryBreadcrumbLabel,
     categoryTreeRoot,
     treeLoading,
     treeError,
@@ -27,13 +29,27 @@ export function CatalogSelectWizard(props: CatalogSelectWizardProps) {
   const { openCategoryPicker, openSubcategoryPicker, openRefineCategoryPicker } =
     useListingWizardCategoryPickers();
 
-  const categoryPrimaryValue = (categoryPath[0]?.title ?? '') || copy.subcategoryRowPlaceholder;
-  const subcategoryValue =
-    categoryPath.length > 1 ? categoryPath[categoryPath.length - 1]!.title : copy.subcategoryRowPlaceholder;
-  const subcategoryDisabled = categoryPath.length < 1;
+  const depth = categoryPath.length;
+  const breadcrumbSegments = useMemo(
+    () => (categoryBreadcrumbLabel ? splitCategoryBreadcrumbLabel(categoryBreadcrumbLabel) : []),
+    [categoryBreadcrumbLabel],
+  );
 
-  const showRefineRow = categoryPath.length > 2;
-  const refineValue = useMemo(() => categoryPath.slice(1, -1).map((s) => s.title).join(' · '), [categoryPath]);
+  const categoryPrimaryValue =
+    (categoryPath[0]?.title ?? '') || breadcrumbSegments[0] || copy.subcategoryRowPlaceholder;
+  const subcategoryValue =
+    depth > 1 ? categoryPath[1]!.title : breadcrumbSegments[1] || copy.subcategoryRowPlaceholder;
+  const subcategoryDisabled = depth < 1;
+
+  const showRefineRow = depth > 2 || breadcrumbSegments.length > 2;
+  const refineValue = useMemo(
+    () => {
+      if (depth > 2) return categoryPath.slice(2).map((s) => s.title).join(' · ');
+      if (breadcrumbSegments.length > 2) return breadcrumbSegments.slice(2).join(' · ');
+      return '';
+    },
+    [breadcrumbSegments, categoryPath, depth],
+  );
 
   const titleTrim = title.trim();
   const showMinHint = titleTrim.length > 0 && titleTrim.length < titleMinLen;
@@ -65,7 +81,7 @@ export function CatalogSelectWizard(props: CatalogSelectWizardProps) {
       charCountText={charCountText}
       onPressCategory={openCategoryPicker}
       onPressSubcategory={openSubcategoryPicker}
-      onPressRefineCategory={openRefineCategoryPicker}
+      onPressRefineCategory={depth > 1 ? openRefineCategoryPicker : openSubcategoryPicker}
       copy={copy}
       styles={styles}
     />

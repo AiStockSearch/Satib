@@ -1,3 +1,4 @@
+import * as Location from 'expo-location';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import {
@@ -9,6 +10,32 @@ import {
 import { requestUserGeolocation } from '@/utils/requestUserGeolocation';
 
 const SEARCH_DEBOUNCE_MS = 400;
+
+function formatExpoReverseGeocode(address: Location.LocationGeocodedAddress): { label: string; cityName: string; regionName: string } {
+  const parts = [
+    address.city,
+    address.district,
+    address.street,
+    address.name,
+    address.postalCode,
+    address.region,
+    address.country,
+  ]
+    .map((x) => String(x ?? '').trim())
+    .filter((x) => x.length > 0);
+
+  // Убираем повторы соседних частей (часто `name` дублирует street+number).
+  const deduped: string[] = [];
+  for (const p of parts) {
+    if (deduped[deduped.length - 1] === p) continue;
+    deduped.push(p);
+  }
+  return {
+    label: deduped.join(', '),
+    cityName: String(address.city ?? '').trim(),
+    regionName: String(address.region ?? '').trim(),
+  };
+}
 
 export type UseListingWizardStep1Options = {
   onGeolocationFailed?: () => void;
@@ -65,12 +92,14 @@ export function useListingWizardStep1(
 
   const selectSuggestion = useCallback(
     (s: AddressSearchSuggestion) => {
+      const inferredCity = (s.secondaryText ?? '').trim();
       dispatch({
         type: 'DRAFT_SET_LOCATION',
         location: {
           addressLabel: s.formattedLabel,
           latitude: s.position.latitude,
           longitude: s.position.longitude,
+          ...(inferredCity ? { cityName: inferredCity } : {}),
         },
       });
       setQuery(s.formattedLabel);
@@ -82,17 +111,40 @@ export function useListingWizardStep1(
   const applyReverseGeocode = useCallback(
     async (lat: number, lng: number) => {
       try {
-        const r = await port.reverseGeocode(lat, lng);
-        if (r) {
+        // Реальный reverse geocode (expo-location). Если не удалось — fallback на mock port.
+        let label: string | null = null;
+        let cityName = '';
+        let regionName = '';
+        try {
+          const list = await Location.reverseGeocodeAsync({ latitude: lat, longitude: lng });
+          const first = list[0];
+          if (first) {
+            const formatted = formatExpoReverseGeocode(first);
+            if (formatted.label.trim().length > 0) label = formatted.label;
+            cityName = formatted.cityName;
+            regionName = formatted.regionName;
+          }
+        } catch {
+          // ignore → fallback below
+        }
+
+        if (!label) {
+          const r = await port.reverseGeocode(lat, lng);
+          if (r) label = r.formattedLabel;
+        }
+
+        if (label) {
           dispatch({
             type: 'DRAFT_SET_LOCATION',
             location: {
-              addressLabel: r.formattedLabel,
-              latitude: r.position.latitude,
-              longitude: r.position.longitude,
+              addressLabel: label,
+              latitude: lat,
+              longitude: lng,
+              ...(cityName ? { cityName } : {}),
+              ...(regionName ? { regionName } : {}),
             },
           });
-          setQuery(r.formattedLabel);
+          setQuery(label);
         }
       } catch {
         // сеть / отмена — оставляем координаты из предыдущего merge

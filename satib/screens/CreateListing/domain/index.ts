@@ -5,6 +5,8 @@ export type {
   CreateListingUploadedMediaRef,
 } from './build-create-payload';
 
+export { normalizeListingAttributesForAdsApi } from './normalizeListingAttributesForAdsApi';
+
 export { buildCreateAdDtoFromDraft, regionCodeToRegionEnum } from './build-create-ad-dto';
 export type { BuildCreateAdDtoResult } from './build-create-ad-dto';
 
@@ -12,6 +14,7 @@ export { buildUpdateAdDtoFromDraft } from './build-update-ad-dto';
 export type { BuildUpdateAdDtoResult } from './build-update-ad-dto';
 
 export { hydrateListingWizardDraftFromAdListItem } from './hydrate-listing-wizard-draft-from-ad-list-item';
+export { resolveRepublishCategoryPath } from './resolve-republish-category-path';
 export {
   isListingRemotePhotoMediaId,
   isRemoteListingMediaUri,

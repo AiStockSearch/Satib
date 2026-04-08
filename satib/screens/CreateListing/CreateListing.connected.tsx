@@ -1,12 +1,13 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React from 'react';
 
-import { ListingWizardProvider, type ListingWizardState } from '@/features/listing-wizard';
+import type { ListingWizardState } from '@/features/listing-wizard';
 import type { AppStackParamList } from '@/navigation/types';
 
 import { ListingWizardCategoryPickersProvider } from '@/components/Organisms/ListingWizardCategoryPickers';
 import { CreateListingView } from './CreateListing.screen';
-import { useCreateListingWizardConnector } from './hooks/useCreateListingWizardConnector';
+import { useCreateListingWizardVm } from './flow/CreateListingWizardVmContext';
+import { CreateListingProviders } from './flow/CreateListingProviders';
 
 type Props = NativeStackScreenProps<AppStackParamList, 'CreateListing'>;
 
@@ -15,8 +16,8 @@ export type CreateListingConnectedProps = Props & {
   testInitialState?: ListingWizardState;
 };
 
-function CreateListingWizardInner(props: Props) {
-  const { categoryPickerSlotProps, viewProps } = useCreateListingWizardConnector(props);
+function CreateListingWizardInner() {
+  const { categoryPickerSlotProps, viewProps } = useCreateListingWizardVm();
   return (
     <ListingWizardCategoryPickersProvider {...categoryPickerSlotProps}>
       <CreateListingView {...viewProps} />
@@ -25,9 +26,14 @@ function CreateListingWizardInner(props: Props) {
 }
 
 export function CreateListingConnected({ testInitialState, ...props }: CreateListingConnectedProps) {
+  const p = props.route.params;
+  const flowMode: 'create' | 'republish' | 'edit' =
+    p?.flowMode === 'republish' ? 'republish' : p?.flowMode === 'edit' ? 'edit' : 'create';
+  const sourceAdId = typeof p?.sourceAdId === 'string' ? p.sourceAdId : null;
+
   return (
-    <ListingWizardProvider initialState={testInitialState}>
-      <CreateListingWizardInner {...props} />
-    </ListingWizardProvider>
+    <CreateListingProviders initialWizardState={testInitialState} flowMode={flowMode} sourceAdId={sourceAdId}>
+      <CreateListingWizardInner />
+    </CreateListingProviders>
   );
 }

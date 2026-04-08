@@ -1,5 +1,3 @@
-import type { FlatList, ViewToken } from 'react-native';
-
 import type { ListingWizardStepCtaVm } from './CreateListingCta.types';
 import type { ListingWizardStepIndex } from '@/features/listing-wizard';
 import type { CatalogSelectWizardProps } from './components/CatalogSelectWizardView/types';
@@ -30,18 +28,19 @@ export type CreateListingWizardStepProps = {
 
 export type CreateListingViewProps = {
   headerTitle: string;
-  pageWidth: number;
   stepIndex: ListingWizardStepIndex;
-  flatListRef: React.RefObject<FlatList<ListingWizardStepIndex> | null>;
   steps: ListingWizardStepVm[];
   stepProps: CreateListingWizardStepProps;
-  /** Горизонтальный свайп между шагами (E1-S0: на шаге 0 только при валидном черновике). */
-  horizontalScrollEnabled: boolean;
   ctaVm: ListingWizardStepCtaVm;
-  onViewableItemsChanged: (info: { viewableItems: ViewToken[]; changed?: ViewToken[] }) => void;
-  onScrollToIndexFailed: (info: { index: number; averageItemLength: number }) => void;
   onPressHeaderBack: () => void;
   onPressPrimaryCta: () => void;
   onPressSecondaryCta: () => void;
   onPressPreviewCta?: () => void;
+
+  /** Модалка после успешной публикации (объявление на модерации). */
+  moderationModalVisible: boolean;
+  moderationModalTitle: string;
+  moderationModalDescription: string;
+  moderationModalButtonLabel: string;
+  onCloseModerationModal: () => void;
 };

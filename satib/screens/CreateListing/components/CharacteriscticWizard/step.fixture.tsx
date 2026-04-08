@@ -1,111 +1,160 @@
 /* eslint-disable lingui/no-unlocalized-strings */
-import React, { useState } from 'react';
+import React from 'react';
+import { StyleSheet, View } from 'react-native';
 
-import type { CategoryAttrDto } from '@/api/categories/categoriesApi';
-import type { ListingWizardCharacteristicValue } from '@/features/listing-wizard';
+import { CharacteriscticWizardView } from './screen';
 
-import { CharacteriscticWizard } from './connected';
-import type { CharacteriscticWizardCopy } from './types';
-
-const COPY: CharacteriscticWizardCopy = {
+const copy = {
   emptyTitle: 'Нет характеристик',
-  emptyDescription: 'Для этой категории нет дополнительных полей.',
-  errorTitle: 'Не удалось загрузить характеристики',
+  emptyDescription: 'Для выбранной категории характеристики не требуются.',
+  errorTitle: 'Ошибка',
   retryLabel: 'Повторить',
   yesLabel: 'Да',
   noLabel: 'Нет',
   pickValueTitle: 'Выберите значение',
-  pickValueSearchPlaceholder: 'Поиск...',
+  pickValueSearchPlaceholder: 'Поиск…',
   applyLabel: 'Применить',
   closeLabel: 'Закрыть',
   inputSubmitLabel: 'Применить',
   inputCancelLabel: 'Отмена',
 };
 
-const SCHEMA: CategoryAttrDto[] = [
-  {
-    code: 'condition',
-    type: 'select',
-    title: { ru: 'Состояние' },
-    is_required: true,
-    options: [
-      { value: 'new', translations: { ru: 'Новое' } },
-      { value: 'used', translations: { ru: 'Б/у' } },
-    ],
-  },
-  {
-    code: 'brand',
-    type: 'select',
-    title: { ru: 'Марка телефона' },
-    options: [
-      { value: 'apple', translations: { ru: 'Apple' } },
-      { value: 'samsung', translations: { ru: 'Samsung' } },
-    ],
-  },
-  {
-    code: 'year',
-    type: 'integer',
-    title: { ru: 'Год' },
-  },
-  {
-    code: 'features',
-    type: 'multiselect',
-    title: { ru: 'Функции' },
-    options: [
-      { value: 'nfc', translations: { ru: 'NFC' } },
-      { value: 'wireless', translations: { ru: 'Беспроводная зарядка' } },
-    ],
-  },
-  {
-    code: 'warranty',
-    type: 'bool',
-    title: { ru: 'Гарантия' },
-  },
-];
-
-function StatefulReady() {
-  const [chars, setChars] = useState<Record<string, ListingWizardCharacteristicValue>>({
-    condition: 'used',
-    brand: 'apple',
-    year: '2021',
-    features: ['nfc'],
-    warranty: false,
-  });
-
-  return (
-    <CharacteriscticWizard
-      schema={SCHEMA}
-      loading={false}
-      errorText={null}
-      characteristics={chars}
-      onChangeCharacteristic={(key, value) => setChars((prev) => ({ ...prev, [key]: value }))}
-      copy={COPY}
-    />
-  );
-}
+const styles = StyleSheet.create({
+  root: { flex: 1, padding: 16, backgroundColor: '#fff' },
+  list: { flex: 1 },
+  listContent: { paddingBottom: 16 },
+  rowWrap: { marginBottom: 10 },
+  stateWrap: { alignItems: 'center', justifyContent: 'center' },
+  stateTitle: { marginBottom: 8 },
+  stateDescription: { opacity: 0.75, marginBottom: 16, textAlign: 'center' },
+  retryButtonWrap: { width: 220 },
+});
 
 export default {
+  Loading: () => (
+    <CharacteriscticWizardView
+      loading={true}
+      errorText={null}
+      copy={copy}
+      styles={styles}
+      rows={[]}
+      onPressRow={() => undefined}
+      isSearchableListVisible={false}
+      isTextModalVisible={false}
+      modalItems={[]}
+      selectedIds={[]}
+      modalMode="single"
+      onCloseActive={() => undefined}
+      onSubmitSelection={() => undefined}
+      inputLabel="Значение"
+      inputPlaceholder="Введите…"
+      inputValue=""
+      onChangeInputValue={() => undefined}
+      onApplyInputValue={() => undefined}
+      inputKeyboardType="default"
+    />
+  ),
+
+  Error: () => (
+    <CharacteriscticWizardView
+      loading={false}
+      errorText="Не удалось загрузить характеристики."
+      copy={copy}
+      styles={styles}
+      rows={[]}
+      onPressRow={() => undefined}
+      isSearchableListVisible={false}
+      isTextModalVisible={false}
+      modalItems={[]}
+      selectedIds={[]}
+      modalMode="single"
+      onCloseActive={() => undefined}
+      onSubmitSelection={() => undefined}
+      onRetry={() => undefined}
+      inputLabel="Значение"
+      inputPlaceholder="Введите…"
+      inputValue=""
+      onChangeInputValue={() => undefined}
+      onApplyInputValue={() => undefined}
+      inputKeyboardType="default"
+    />
+  ),
+
   Empty: () => (
-    <CharacteriscticWizard
-      schema={[]}
+    <CharacteriscticWizardView
       loading={false}
       errorText={null}
-      characteristics={{}}
-      onChangeCharacteristic={() => undefined}
-      copy={COPY}
+      copy={copy}
+      styles={styles}
+      rows={[]}
+      onPressRow={() => undefined}
+      isSearchableListVisible={false}
+      isTextModalVisible={false}
+      modalItems={[]}
+      selectedIds={[]}
+      modalMode="single"
+      onCloseActive={() => undefined}
+      onSubmitSelection={() => undefined}
+      inputLabel="Значение"
+      inputPlaceholder="Введите…"
+      inputValue=""
+      onChangeInputValue={() => undefined}
+      onApplyInputValue={() => undefined}
+      inputKeyboardType="default"
     />
   ),
-  Error: () => (
-    <CharacteriscticWizard
-      schema={null}
-      loading={false}
-      errorText='Network error'
-      characteristics={{}}
-      onChangeCharacteristic={() => undefined}
-      onRetry={() => undefined}
-      copy={COPY}
-    />
-  ),
-  Ready: () => <StatefulReady />,
-};
 
+  FewRows: () => (
+    <CharacteriscticWizardView
+      loading={false}
+      errorText={null}
+      copy={copy}
+      styles={styles}
+      rows={[
+        { code: 'condition', label: 'Состояние', valueText: 'Новый' },
+        { code: 'brand', label: 'Бренд', valueText: 'Nike' },
+        { code: 'size', label: 'Размер', valueText: 'M', disabled: false },
+      ]}
+      onPressRow={() => undefined}
+      isSearchableListVisible={false}
+      isTextModalVisible={false}
+      modalItems={[]}
+      selectedIds={[]}
+      modalMode="single"
+      onCloseActive={() => undefined}
+      onSubmitSelection={() => undefined}
+      inputLabel="Значение"
+      inputPlaceholder="Введите…"
+      inputValue=""
+      onChangeInputValue={() => undefined}
+      onApplyInputValue={() => undefined}
+      inputKeyboardType="default"
+    />
+  ),
+
+  WithFooterPadding: () => (
+    <View style={{ flex: 1 }}>
+      <CharacteriscticWizardView
+        loading={false}
+        errorText={null}
+        copy={copy}
+        styles={styles}
+        rows={[{ code: 'color', label: 'Цвет', valueText: 'Чёрный' }]}
+        onPressRow={() => undefined}
+        isSearchableListVisible={false}
+        isTextModalVisible={false}
+        modalItems={[]}
+        selectedIds={[]}
+        modalMode="single"
+        onCloseActive={() => undefined}
+        onSubmitSelection={() => undefined}
+        inputLabel="Значение"
+        inputPlaceholder="Введите…"
+        inputValue=""
+        onChangeInputValue={() => undefined}
+        onApplyInputValue={() => undefined}
+        inputKeyboardType="default"
+      />
+    </View>
+  ),
+};

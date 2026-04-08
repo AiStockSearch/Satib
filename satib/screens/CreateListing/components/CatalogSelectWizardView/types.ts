@@ -26,6 +26,11 @@ export type CatalogSelectWizardProps = {
   title: string;
   onTitleChange: (value: string) => void;
   categoryPath: ListingWizardCategorySegment[];
+  /**
+   * Хлебные крошки категории из API (например: "Личные вещи / Одежда / Куртки").
+   * Используется как fallback для отображения, если path по id не восстановился.
+   */
+  categoryBreadcrumbLabel?: string | null;
   categoryTreeRoot: ListingWizardCategoryNode | null;
   treeLoading: boolean;
   treeError: boolean;

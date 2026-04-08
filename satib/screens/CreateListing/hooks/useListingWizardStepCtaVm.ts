@@ -6,6 +6,8 @@ import type { ListingWizardStepIndex } from '@/features/listing-wizard';
 
 import type { ListingWizardStepCtaVm } from '../CreateListingCta.types';
 
+export type ListingWizardPatchPublishCta = 'none' | 'republish' | 'edit';
+
 export function useListingWizardStepCtaVm(
   stepIndex: ListingWizardStepIndex,
   isStep0Valid: boolean,
@@ -14,13 +16,21 @@ export function useListingWizardStepCtaVm(
   isStep5Valid: boolean,
   isStep6Valid: boolean,
   isReadyToPreviewOrPublish: boolean,
+  patchPublishCta: ListingWizardPatchPublishCta = 'none',
 ): ListingWizardStepCtaVm {
   const { i18n } = useLingui();
 
   return useMemo(
     () => ({
       layout: stepIndex === 7 ? 'nextBack' : stepIndex >= 6 ? 'previewPublish' : 'nextBack',
-      primaryLabel: stepIndex >= 6 ? i18n._(t`Опубликовать`) : i18n._(t`Далее`),
+      primaryLabel:
+        stepIndex >= 6
+          ? patchPublishCta === 'republish'
+            ? i18n._(t`Опубликовать повторно`)
+            : patchPublishCta === 'edit'
+              ? i18n._(t`Сохранить изменения`)
+              : i18n._(t`Опубликовать`)
+          : i18n._(t`Далее`),
       secondaryLabel: i18n._(t`Назад`),
       /** «Назад» только в AppHeader; в доке остаётся «Далее» / превью+публикация. */
       showSecondary: false,
@@ -43,6 +53,7 @@ export function useListingWizardStepCtaVm(
       isStep5Valid,
       isStep6Valid,
       i18n,
+      patchPublishCta,
     ],
   );
 }
