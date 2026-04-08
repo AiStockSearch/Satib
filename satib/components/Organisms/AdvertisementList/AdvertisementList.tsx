@@ -13,15 +13,16 @@ const LIST_PADDING_BOTTOM = 60;
 
 export const AdvertisementList = memo(function AdvertisementList({
   items,
+  cardCopy,
   onPressAdvertise,
   onPressEdit,
   onPressDelete,
   onPressMore,
 }: AdvertisementListProps) {
-  
   const renderItem = useCallback(
     ({ item }: ListRenderItemInfo<AdvertisementItemModel>) => (
       <AdvertisementCard
+        copy={cardCopy}
         item={item}
         onPressAdvertise={onPressAdvertise}
         onPressEdit={onPressEdit}
@@ -29,7 +30,7 @@ export const AdvertisementList = memo(function AdvertisementList({
         onPressMore={onPressMore}
       />
     ),
-    [onPressAdvertise, onPressDelete, onPressEdit, onPressMore]
+    [cardCopy, onPressAdvertise, onPressDelete, onPressEdit, onPressMore]
   );
 
   return (

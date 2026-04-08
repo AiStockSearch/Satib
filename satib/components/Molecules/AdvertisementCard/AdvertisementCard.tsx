@@ -169,6 +169,7 @@ const svgTrashGlyph = `
 
 export const AdvertisementCard = memo(function AdvertisementCard({
   item,
+  copy,
   onPressAdvertise,
   onPressEdit,
   onPressDelete,
@@ -185,7 +186,7 @@ export const AdvertisementCard = memo(function AdvertisementCard({
           <View
             style={item.status === 'moderation' ? styles.moderationBadge : styles.moderationBadgeHidden}
           >
-            <Text style={styles.moderationBadgeText}>На модерации</Text>
+            <Text style={styles.moderationBadgeText}>{copy.moderationBadge}</Text>
           </View>
 
           <AppImage source={FALLBACK_IMAGE} containerStyle={styles.imageFallback} imageStyle={styles.imageFallback} contentFit='cover' />
@@ -206,7 +207,7 @@ export const AdvertisementCard = memo(function AdvertisementCard({
             <View style={styles.advertiseRow}>
               <CtaButton
                 flex={true}
-                label='Рекламировать'
+                label={copy.advertiseCta}
                 leftSlot={<SvgXml xml={svgPromoteGlyph} width={18} height={18} />}
                 onPress={() => onPressAdvertise(item.id)}
                 variant='successSolid'
@@ -227,7 +228,7 @@ export const AdvertisementCard = memo(function AdvertisementCard({
             <View style={styles.moderationBottomRow}>
               <CtaButton
                 flex={true}
-                label='Редактировать'
+                label={copy.editCta}
                 leftSlot={<SvgXml xml={svgEditGlyph} width={18} height={18} />}
                 onPress={() => onPressEdit(item.id)}
                 variant='secondary'

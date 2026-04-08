@@ -1,10 +1,10 @@
-/* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
 import { AppRestyleProvider } from '@/theme';
 
 import { AdvertisementCard } from './AdvertisementCard';
+import { ADVERTISEMENT_CARD_COPY_RU } from './advertisementCardCopyRu';
 
 jest.mock('expo-symbols', () => ({
   SymbolView: () => null,
@@ -29,6 +29,7 @@ describe('AdvertisementCard', () => {
     const onPressAdvertise = jest.fn();
     const { getByTestId, getByText } = renderCard(
       <AdvertisementCard
+        copy={ADVERTISEMENT_CARD_COPY_RU}
         item={{ ...baseItem, status: 'active' }}
         onPressAdvertise={onPressAdvertise}
         onPressEdit={() => undefined}
@@ -38,11 +39,11 @@ describe('AdvertisementCard', () => {
     );
 
     expect(getByTestId('advertisement-card-ad-100')).toBeTruthy();
-    expect(getByText('Ноутбук')).toBeTruthy();
-    expect(getByText('Рекламировать')).toBeTruthy();
+    expect(getByText(baseItem.title)).toBeTruthy();
+    expect(getByText(ADVERTISEMENT_CARD_COPY_RU.advertiseCta)).toBeTruthy();
 
     fireEvent.press(getByTestId('advertisement-more-ad-100'));
-    fireEvent.press(getByText('Рекламировать'));
+    fireEvent.press(getByText(ADVERTISEMENT_CARD_COPY_RU.advertiseCta));
     expect(onPressMore).toHaveBeenCalledWith('ad-100');
     expect(onPressAdvertise).toHaveBeenCalledWith('ad-100');
   });
@@ -52,6 +53,7 @@ describe('AdvertisementCard', () => {
     const onPressDelete = jest.fn();
     const { getByTestId, queryByText, getByText } = renderCard(
       <AdvertisementCard
+        copy={ADVERTISEMENT_CARD_COPY_RU}
         item={{ ...baseItem, id: 'ad-200', status: 'moderation' }}
         onPressAdvertise={() => undefined}
         onPressEdit={onPressEdit}
@@ -60,10 +62,10 @@ describe('AdvertisementCard', () => {
       />
     );
 
-    expect(getByText('На модерации')).toBeTruthy();
-    expect(queryByText('Рекламировать')).toBeNull();
+    expect(getByText(ADVERTISEMENT_CARD_COPY_RU.moderationBadge)).toBeTruthy();
+    expect(queryByText(ADVERTISEMENT_CARD_COPY_RU.advertiseCta)).toBeNull();
 
-    fireEvent.press(getByText('Редактировать'));
+    fireEvent.press(getByText(ADVERTISEMENT_CARD_COPY_RU.editCta));
     fireEvent.press(getByTestId('advertisement-delete-ad-200'));
     expect(onPressEdit).toHaveBeenCalledWith('ad-200');
     expect(onPressDelete).toHaveBeenCalledWith('ad-200');

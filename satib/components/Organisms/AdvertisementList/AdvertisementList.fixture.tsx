@@ -1,5 +1,6 @@
-/* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
+
+import { ADVERTISEMENT_CARD_COPY_RU } from '@/components/Molecules/AdvertisementCard';
 
 import { AdvertisementList } from './AdvertisementList';
 
@@ -16,6 +17,7 @@ const noop = () => undefined;
 export default {
   TwoItems: () => (
     <AdvertisementList
+      cardCopy={ADVERTISEMENT_CARD_COPY_RU}
       items={[
         { ...itemBase, id: 'ad-list-1', status: 'active' as const },
         { ...itemBase, id: 'ad-list-2', status: 'moderation' as const },
@@ -28,6 +30,7 @@ export default {
   ),
   SingleActive: () => (
     <AdvertisementList
+      cardCopy={ADVERTISEMENT_CARD_COPY_RU}
       items={[{ ...itemBase, id: 'ad-one', status: 'active' as const }]}
       onPressAdvertise={noop}
       onPressEdit={noop}
@@ -37,6 +40,7 @@ export default {
   ),
   SingleModeration: () => (
     <AdvertisementList
+      cardCopy={ADVERTISEMENT_CARD_COPY_RU}
       items={[{ ...itemBase, id: 'ad-mod', title: 'На проверке', status: 'moderation' as const }]}
       onPressAdvertise={noop}
       onPressEdit={noop}
@@ -46,6 +50,7 @@ export default {
   ),
   ThreeMixed: () => (
     <AdvertisementList
+      cardCopy={ADVERTISEMENT_CARD_COPY_RU}
       items={[
         { ...itemBase, id: 'ad-a', status: 'active' as const },
         { ...itemBase, id: 'ad-b', title: 'Ноутбук', status: 'moderation' as const },
@@ -59,6 +64,7 @@ export default {
   ),
   FiveItems: () => (
     <AdvertisementList
+      cardCopy={ADVERTISEMENT_CARD_COPY_RU}
       items={Array.from({ length: 5 }).map((_, i) => ({
         ...itemBase,
         id: `ad-five-${i}`,

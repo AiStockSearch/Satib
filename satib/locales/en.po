@@ -1335,9 +1335,10 @@ msgstr ""
 msgid "На карте отмечено место объявления. Нажмите «Показать на карте», чтобы приблизить и посмотреть точку."
 msgstr "The listing location is marked on the map. Tap “Show on map” to zoom in and view the pin."
 
+#: components/Molecules/AdvertisementCard/useAdvertisementCardCopy.ts:9
 #: screens/advertisement-screen/hooks/useAdvertisementStatusListItems.ts:20
 msgid "На модерации"
-msgstr ""
+msgstr "In moderation"
 
 #: screens/About/hooks/useAboutCustomText.ts:94
 msgid "На нашей платформе представлено множество категорий, от автомобилей и недвижимости до бытовой техники и услуг"
@@ -2435,11 +2436,12 @@ msgstr ""
 msgid "Регистрация"
 msgstr ""
 
+#: components/Molecules/AdvertisementCard/useAdvertisementCardCopy.ts:11
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:61
 #: screens/Details/hooks/useDetailsCustomText.ts:100
 #: screens/Favorites/Favorites.connected.tsx:308
 msgid "Редактировать"
-msgstr ""
+msgstr "Edit"
 
 #: screens/CategoryFilters/CategoryFilters.connected.tsx:120
 #~ msgid "Результат фильтра"
@@ -2466,6 +2468,10 @@ msgstr ""
 #: screens/RequisitesSettings/RequisitesSettings.connected.tsx:45
 msgid "Реквизиты обновлены"
 msgstr ""
+
+#: components/Molecules/AdvertisementCard/useAdvertisementCardCopy.ts:10
+msgid "Рекламировать"
+msgstr "Promote"
 
 #: screens/Home/hooks/useHomeCustomText.ts:29
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:139

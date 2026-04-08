@@ -1348,6 +1348,7 @@ msgstr "На карте в области"
 msgid "На карте отмечено место объявления. Нажмите «Показать на карте», чтобы приблизить и посмотреть точку."
 msgstr "На карте отмечено место объявления. Нажмите «Показать на карте», чтобы приблизить и посмотреть точку."
 
+#: components/Molecules/AdvertisementCard/useAdvertisementCardCopy.ts:9
 #: screens/advertisement-screen/hooks/useAdvertisementStatusListItems.ts:20
 msgid "На модерации"
 msgstr "На модерации"
@@ -2448,6 +2449,7 @@ msgstr "Расскажите о товаре и сделке"
 msgid "Регистрация"
 msgstr "Регистрация"
 
+#: components/Molecules/AdvertisementCard/useAdvertisementCardCopy.ts:11
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:61
 #: screens/Details/hooks/useDetailsCustomText.ts:100
 #: screens/Favorites/Favorites.connected.tsx:308
@@ -2479,6 +2481,10 @@ msgstr "Реквизиты доступны для бизнес-аккаунто
 #: screens/RequisitesSettings/RequisitesSettings.connected.tsx:45
 msgid "Реквизиты обновлены"
 msgstr "Реквизиты обновлены"
+
+#: components/Molecules/AdvertisementCard/useAdvertisementCardCopy.ts:10
+msgid "Рекламировать"
+msgstr "Рекламировать"
 
 #: screens/Home/hooks/useHomeCustomText.ts:29
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:139

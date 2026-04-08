@@ -23,7 +23,10 @@ import listingActiveFixtures from '@/components/Molecules/ListingActiveActionsRo
 import listingModerationFixtures from '@/components/Molecules/ListingModerationActionsRow/ListingModerationActionsRow.fixture';
 import symbolCornerFixtures from '@/components/Molecules/SymbolCornerMenuButton/SymbolCornerMenuButton.fixture';
 import roundedThumbnailFixtures from '@/components/Molecules/RoundedThumbnail/RoundedThumbnail.fixture';
-import { AdvertisementCard } from '@/components/Molecules/AdvertisementCard/AdvertisementCard';
+import {
+  AdvertisementCard,
+  ADVERTISEMENT_CARD_COPY_RU,
+} from '@/components/Molecules/AdvertisementCard';
 import { ListingActiveActionsRow } from '@/components/Molecules/ListingActiveActionsRow/ListingActiveActionsRow';
 import { ListingModerationActionsRow } from '@/components/Molecules/ListingModerationActionsRow/ListingModerationActionsRow';
 
@@ -78,6 +81,7 @@ describe('Cosmos · сценарий «карточка объявления и 
     };
     const { getByTestId } = render(
       <AdvertisementCard
+        copy={ADVERTISEMENT_CARD_COPY_RU}
         item={item}
         onPressAdvertise={() => undefined}
         onPressEdit={() => undefined}

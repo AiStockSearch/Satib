@@ -1,7 +1,7 @@
-/* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
 
 import { AdvertisementCard } from './AdvertisementCard';
+import { ADVERTISEMENT_CARD_COPY_RU } from './advertisementCardCopyRu';
 
 const itemBase = {
   id: 'ad-1',
@@ -15,6 +15,7 @@ const itemBase = {
 export default {
   Active: () => (
     <AdvertisementCard
+      copy={ADVERTISEMENT_CARD_COPY_RU}
       item={{ ...itemBase, status: 'active' }}
       onPressAdvertise={() => undefined}
       onPressEdit={() => undefined}
@@ -24,6 +25,7 @@ export default {
   ),
   LongTitle: () => (
     <AdvertisementCard
+      copy={ADVERTISEMENT_CARD_COPY_RU}
       item={{
         ...itemBase,
         id: 'ad-3',
@@ -38,6 +40,7 @@ export default {
   ),
   Moderation: () => (
     <AdvertisementCard
+      copy={ADVERTISEMENT_CARD_COPY_RU}
       item={{ ...itemBase, id: 'ad-2', status: 'moderation' }}
       onPressAdvertise={() => undefined}
       onPressEdit={() => undefined}

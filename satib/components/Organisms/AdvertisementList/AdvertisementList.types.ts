@@ -1,7 +1,10 @@
+import type { AdvertisementCardCopy } from '@/components/Molecules/AdvertisementCard';
+
 import type { AdvertisementItemModel } from './AdvertisementList.models';
 
 export type AdvertisementListProps = {
   items: AdvertisementItemModel[];
+  cardCopy: AdvertisementCardCopy;
   onPressAdvertise: (id: string) => void;
   onPressEdit: (id: string) => void;
   onPressDelete: (id: string) => void;
