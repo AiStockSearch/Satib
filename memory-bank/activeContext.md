@@ -5,7 +5,7 @@
 ## Current Focus
 
 - Текущий приоритет: **`create-listing-preview-details-2026-04-07`** — Step7 предпросмотр объявления **в стиле `Details`** на базе `ListingDetailsContent`, собранный из `ListingWizardDraft + schema` и проверенный через React Cosmos; RFC: `memory-bank/rfc/rfc-create-listing-preview-details.md`.
-- Следующий приоритет: **`listing-wizard-create-listing-structure-batch-upload-2026-04-06`** — `/build` по Phase D (**LW-CL-D1.4**) из `memory-bank/tasks.md`.
+- Следующий приоритет: **`listing-wizard-create-listing-structure-batch-upload-2026-04-06`** — Phase **C** закрыта (**LW-CL-C1/C2** — **[x]** 2026-04-08); при необходимости — закрытие родительского Approve-эпика или **§ Backlog** по LW-CL.
 - **`listing-ad-submit-pipeline-unification-2026-04-08`** — **`/build` 2026-04-08:** **`listingAdSubmit/`** — **`runListingAdMediaPhases`**, **`runListingAdPersistPhase`**, **`computeRetryPublishMerge`**; **`usePublishListing`** — оркестратор + инъекции для тестов; **LAS-A1…D1** + retry DRY — **[x]**; родительский таск в **`tasks.md`** — **[x]**. Дальше: **`/reflect`** → **`/archive`**.
 - **`my-ads-republish-prefill-2026-04-08`** — **`/build` завершён** (MA-RP-M1…M8, M2b): republish → Step7, **`republishListItem`**, **`PATCH`** через **`adsApi.updateAd`**, CTA «Опубликовать повторно», тесты + **`lingui extract`/`compile`**. **RFC** `memory-bank/rfc/rfc-my-ads-republish-prefill-2026-04-08.md` · **hub** `memory-bank/features/my-ads-republish-prefill-2026-04-08/README.md` · **contracts** `memory-bank/features/my-ads-republish-prefill-2026-04-08/contracts.md` · микротаски **MA-RP** в `memory-bank/tasks.md` — отмечены **[x]**. Дальше: **`/reflect`** → **`/archive`** (follow-up из RFC: fallback **`getAdDetails`**, PATCH + новые фото — Backlog).
 

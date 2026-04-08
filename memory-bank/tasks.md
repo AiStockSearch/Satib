@@ -370,8 +370,8 @@
 
   #### Phase C — Batch-upload at publish
 
-  - [~] **LW-CL-C1** `mobile` — Data-service `uploadMediaBatch(items)` (batch поверх 1..N запросов) + concurrency limit. **DoD:** retry only failed, lock от двойного сабмита. **Partial:** добавлен чистый `uploadMediaBatch()` с concurrency + unit tests (partial fail → retry). Lock от двойного submit будет в `usePublishListing` (C2), а интеграция с реальным API — после выбора контракта.
-  - [~] **LW-CL-C2** `mobile` — `usePublishListing()` (upload → create listing) + UX деградации. **DoD:** частичный fail не теряет draft, есть путь вернуться на Step3. **Partial:** добавлен `usePublishListing()` с lock + retryFailed + storage результатов в publish-context; подключено к CTA на шаге 6 (без краша в legacy connected). Create-listing API и UI возврата на Step3 — следующий шаг.
+  - [x] **LW-CL-C1** `mobile` — Data-service `uploadMediaBatch(items)` (batch поверх 1..N запросов) + concurrency limit. **DoD:** retry only failed, lock от двойного сабмита. **Done 2026-04-08:** `uploadMediaBatch` + тесты; **`usePublishListing`** — `inFlightRef` + guard по `status === 'uploading'`; медиа-фазы в **`runListingAdMediaPhases`** / порты; retry только по **`failedById`** (**`retryFailed`**).
+  - [x] **LW-CL-C2** `mobile` — `usePublishListing()` (upload → persist) + UX деградации. **DoD:** частичный fail не теряет draft, есть путь вернуться на Step3. **Done 2026-04-08:** publish-context хранит **`uploadedById` / `failedById`**; при fail draft не сбрасывается; **«Назад»** в **`AppHeader`** (**`CreateListingStepShell`**) → **`WIZARD_BACK`** до Step3; toasts + **`retryFailed`** на partial/unsupported; persist через **`runListingAdPersistPhase`**.
   - [x] **LW-CL-C3** `mobile` — Submit pipeline: нормализация `ph://`/`content://` перед upload (или явная деградация + retry). **DoD:** publish не падает “молча” на iOS/Android URI schemes. **Done:** добавлен `ensureUploadableFileUriWithMeta()`:
     - `content:// → file://` (копирование в cache через `expo-file-system/legacy`);
     - `ph:// → file://` через `expo-media-library` при наличии `assetId` в `ListingWizardMediaMeta` (picker сохраняет `assetId`).
@@ -1357,8 +1357,6 @@
 - [ ] [medium] [discovered-by: microtasks] **My Ads republish:** если `GET /ads/my` отдаёт урезанный `AdListItemDto` — **fallback `getAdDetails(id)`** перед гидратацией (или отдельный лёгкий endpoint). Scope: `mobile` | `api` · task_id `my-ads-republish-prefill-2026-04-08`.
 
 - [ ] [medium] [discovered-by: microtasks] **My Ads republish / media:** отдельный контракт **upload новых фото** при PATCH (если отличается от `photoOrder` существующих id) — согласовать с бэком и вынести в follow-up. Scope: `mobile` | `backend` · task_id `my-ads-republish-prefill-2026-04-08`.
-
-- [ ] [high] [discovered-by: build 2026-04-06] **Listing wizard — CreateListing publish/media:** перевести draft Step3 на id-based модель (`LocalMediaItemId`) и отвязать publish pipeline от raw uri как идентификатора (миграция reducer/actions + Step3 props + tests). Scope: `mobile` | `refactor` · task_id `listing-wizard-create-listing-structure-batch-upload-2026-04-06`.
 
 - [ ] [medium] [discovered-by: microtasks] **Listing wizard — шаг 3 «Фото/Видео»:** зафиксировать **max size видео** (в MB/bytes) и добавить строгую валидацию + таргет‑сжатие (а не только best-effort). Scope: `mobile` | `product` · task_id `listing-wizard-media-step-2026-04-06`.
 
