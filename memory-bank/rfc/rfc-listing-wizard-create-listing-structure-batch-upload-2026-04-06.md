@@ -377,7 +377,7 @@ Swagger `createAdDto` не содержит медиа.
 - C1. Ввести `uploadMediaBatch(items)` data-service (batch поверх 1..N запросов).
 - C2. Ввести `usePublishListing()` с lock + retry failed.
 - C3. Сборка `CreateListingPayload` только из server refs.
-- C4. **PERSIST (domain):** после merge `uploadedById` контур **координаты → `resolveLocation` → DTO → `createAd` / `updateAd`** вынесен в **`satib/screens/CreateListing/domain/listingAdSubmit/`** (`runListingAdPersistPhase`, порты для тестов); хук остаётся на медиа, dispatch/toast/logs. RFC: **`memory-bank/rfc/rfc-listing-ad-submit-pipeline-unification-2026-04-08.md`**.
+- C4. **MEDIA + PERSIST (domain):** **`runListingAdMediaPhases`** (ensure → plan → batch) и **`runListingAdPersistPhase`** (гео → DTO → API) в **`satib/screens/CreateListing/domain/listingAdSubmit/`**; хук — оркестратор (dispatch/toast/`uiLog*`). RFC: **`memory-bank/rfc/rfc-listing-ad-submit-pipeline-unification-2026-04-08.md`**.
 
 ### Phase D — Tests / verification
 
@@ -396,6 +396,7 @@ Swagger `createAdDto` не содержит медиа.
 
 ## Changelog
 
-- **2026-04-08:** `/build` LAS — добавлен пункт **C4** (domain `listingAdSubmit` / `runListingAdPersistPhase`) по унификации submit-pipeline; см. **`rfc-listing-ad-submit-pipeline-unification-2026-04-08.md`**.
+- **2026-04-08:** `/build` LAS-D1 — **C4** уточнён: **`runListingAdMediaPhases`** + **`runListingAdPersistPhase`** в `domain/listingAdSubmit/`.
+- **2026-04-08:** `/build` LAS — добавлен пункт **C4** (domain `listingAdSubmit` / persist) по унификации submit-pipeline; см. **`rfc-listing-ad-submit-pipeline-unification-2026-04-08.md`**.
 - **2026-04-06:** `/microtasks` — **Phase D / D1** разбит на атомарные пункты **LW-CL-D1.1–D1.4** в `memory-bank/tasks.md` (контракт → builder → тесты → опциональный вызов API); агрегат **LW-CL-D1** остаётся родителем в чеклисте спринта.
 

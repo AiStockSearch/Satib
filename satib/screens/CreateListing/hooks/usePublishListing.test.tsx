@@ -6,6 +6,8 @@ import type { ListingWizardState } from '@/features/listing-wizard';
 import { createLocalMediaItem, initialListingWizardState } from '@/features/listing-wizard';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 
+import type { RunListingAdPersistPhaseInput } from '../domain';
+
 import { usePublishListing } from './usePublishListing';
 
 function makeStateWithMedia(): ListingWizardState {
@@ -115,7 +117,7 @@ describe('usePublishListing', () => {
   });
 
   it('calls runPersistPhase with create intent after successful upload', async () => {
-    const runPersistPhase = jest.fn(async () => ({ kind: 'success' as const }));
+    const runPersistPhase = jest.fn(async (_input: RunListingAdPersistPhaseInput) => ({ kind: 'success' as const }));
 
     const p1 = createLocalMediaItem({
       kind: 'photo',
@@ -163,7 +165,7 @@ describe('usePublishListing', () => {
   });
 
   it('calls runPersistPhase with update intent in edit flow', async () => {
-    const runPersistPhase = jest.fn(async () => ({ kind: 'success' as const }));
+    const runPersistPhase = jest.fn(async (_input: RunListingAdPersistPhaseInput) => ({ kind: 'success' as const }));
 
     const p1 = createLocalMediaItem({
       kind: 'photo',

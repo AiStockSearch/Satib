@@ -303,7 +303,7 @@
   - **Связь с эпиками:** закрывает направление техдолга **LW-CL-C1/C2** (логика submit в одном читаемом контуре); **не** входит в рефактор `useCreateListingWizardConnector` (отдельный R&D).
   - **Non-goals (v1):** слияние `buildCreateAdDtoFromDraft` и `buildUpdateAdDtoFromDraft` в один swagger-agnostic builder — только после отдельного **ADR**; вынос полного media-loop в domain (**LAS-D1**) — опционально вторым PR.
   - **Planning:** **`/plan` 2026-04-08** — микротаски **LAS-A1…C2**, опционально **LAS-D1**.
-  - **Next command:** **`/sync_rfc`** (LAS-C2) — ссылки LW-CL / MA-RP → `domain/listingAdSubmit/`; опционально **`/reflect`** / **`/archive`** по эпику LAS.
+  - **Next command:** **`/reflect`** → **`/archive`** по эпику LAS (**LAS-D1** закрыт); опционально убрать дубли **retryFailed** → общий runner в follow-up.
 
   ### Microtasks (LAS — listingAdSubmit pipeline, `/plan` 2026-04-08)
 
@@ -329,7 +329,7 @@
 
   #### Phase D — Optional (отдельный PR после A–C)
 
-  - [ ] **LAS-D1** `domain` — Вынести **MEDIA_PREP + MEDIA_UPLOAD** в `runListingAdMediaPhases` с портом `uploadOne` (снижение размера хука; больший diff). **R&D:** § Option 2 фазы 1–2.
+  - [x] **LAS-D1** `domain` — Вынести **MEDIA_PREP + MEDIA_UPLOAD** в `runListingAdMediaPhases` с портом `uploadOne` (снижение размера хука; больший diff). **R&D:** § Option 2 фазы 1–2.
 
 - [ ] **Listing wizard — CreateListing: Stack шагов + систематизация папок + batch-upload на publish (Approve)**  
   [task_id: `listing-wizard-create-listing-structure-batch-upload-2026-04-06`; Level 3–4 (refactor+flow)]
@@ -1354,7 +1354,7 @@
 
 ## Backlog (Future Sprints)
 
-- [ ] [medium] [discovered-by: rnd 2026-04-08] **Listing ad submit (refactor):** план и микротаски **LAS-A1…C2** (+ опц. **LAS-D1**) — § **Active Tasks** → **`listing-ad-submit-pipeline-unification-2026-04-08`**. R&D: `memory-bank/creative/rnd-listing-ad-submit-pipeline-unification-2026-04-08.md`.
+- [ ] [low] [discovered-by: build 2026-04-08] **CreateListing `retryFailed`:** переиспользовать **`runListingAdMediaPhases`** (или узкий domain-runner) вместо дублирования ensure/plan/batch в **`usePublishListing`**. Scope: `mobile` · **`listing-ad-submit-pipeline-unification-2026-04-08`** (post-D1).
 
 - [ ] [medium] [discovered-by: microtasks] **My Ads republish:** если `GET /ads/my` отдаёт урезанный `AdListItemDto` — **fallback `getAdDetails(id)`** перед гидратацией (или отдельный лёгкий endpoint). Scope: `mobile` | `api` · task_id `my-ads-republish-prefill-2026-04-08`.
 

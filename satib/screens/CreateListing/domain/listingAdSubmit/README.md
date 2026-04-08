@@ -4,9 +4,9 @@
 
 ## Фазы пайплайна (см. RFC)
 
-1. **MEDIA** — в `usePublishListing` (ensure, batch upload, merge `uploadedById`).
-2. **PERSIST** — `runListingAdPersistPhase` (этот модуль).
-3. **UX** — toast, `PUBLISH_*`, `uiLog*` — в хуке.
+1. **MEDIA** — `runListingAdMediaPhases` (ensure → `buildUploadPlan` → `uploadMediaBatch`, merge `uploadedById`); порты: `mediaPorts.ts` / `defaultListingAdMediaPorts`.
+2. **PERSIST** — `runListingAdPersistPhase`.
+3. **UX** — toast, `PUBLISH_*`, `uiLog*` — в `usePublishListing` (оркестратор).
 
 ## Точка входа
 

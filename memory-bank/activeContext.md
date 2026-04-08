@@ -1,12 +1,12 @@
 # Active Context
 
-**Updated:** 2026-04-08 (**`/build`** — **LAS** A–C закрыты: `domain/listingAdSubmit` + `usePublishListing`; опц. **LAS-D1** / **`/reflect`**)
+**Updated:** 2026-04-08 (**`/build`** — **LAS** A–D1: `runListingAdMediaPhases` + `runListingAdPersistPhase`; дальше **`/reflect`**)
 
 ## Current Focus
 
 - Текущий приоритет: **`create-listing-preview-details-2026-04-07`** — Step7 предпросмотр объявления **в стиле `Details`** на базе `ListingDetailsContent`, собранный из `ListingWizardDraft + schema` и проверенный через React Cosmos; RFC: `memory-bank/rfc/rfc-create-listing-preview-details.md`.
 - Следующий приоритет: **`listing-wizard-create-listing-structure-batch-upload-2026-04-06`** — `/build` по Phase D (**LW-CL-D1.4**) из `memory-bank/tasks.md`.
-- **`listing-ad-submit-pipeline-unification-2026-04-08`** — **`/build` 2026-04-08:** **`listingAdSubmit/`** (`runListingAdPersistPhase`, порты), **`usePublishListing`** + опция **`runPersistPhase`** для тестов; **LAS-A1…C2** — **[x]** в **`tasks.md`**; RFC **LW-CL** § **C4**, **MA-RP** — обновлены. Дальше: опц. **LAS-D1**; **`/reflect`** → **`/archive`**.
+- **`listing-ad-submit-pipeline-unification-2026-04-08`** — **`/build` 2026-04-08:** **`listingAdSubmit/`** — **`runListingAdMediaPhases`** + **`runListingAdPersistPhase`**, дефолтные порты; **`usePublishListing`** — оркестратор + **`runPersistPhase`** / **`runListingAdMediaPhases`** / **`listingAdMediaPorts`** для тестов; **LAS-A1…D1** — **[x]**. Дальше: **`/reflect`** → **`/archive`** (follow-up: **retryFailed** → тот же media-runner).
 - **`my-ads-republish-prefill-2026-04-08`** — **`/build` завершён** (MA-RP-M1…M8, M2b): republish → Step7, **`republishListItem`**, **`PATCH`** через **`adsApi.updateAd`**, CTA «Опубликовать повторно», тесты + **`lingui extract`/`compile`**. **RFC** `memory-bank/rfc/rfc-my-ads-republish-prefill-2026-04-08.md` · **hub** `memory-bank/features/my-ads-republish-prefill-2026-04-08/README.md` · **contracts** `memory-bank/features/my-ads-republish-prefill-2026-04-08/contracts.md` · микротаски **MA-RP** в `memory-bank/tasks.md` — отмечены **[x]**. Дальше: **`/reflect`** → **`/archive`** (follow-up из RFC: fallback **`getAdDetails`**, PATCH + новые фото — Backlog).
 
 - **Archive (2026-04-06):** **`listing-wizard-media-step-2026-04-06`** — archived ✅  

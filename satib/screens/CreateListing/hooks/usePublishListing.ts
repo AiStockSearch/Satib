@@ -1,7 +1,6 @@
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import { useCallback, useMemo, useRef } from 'react';
-import * as FileSystem from 'expo-file-system/legacy';
 
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
 import { uiLogInfo, uiLogWarn } from '@/core/logger';
@@ -14,12 +13,16 @@ import {
 
 import {
   buildUploadPlan,
+  defaultListingAdMediaPorts,
   defaultListingAdPersistPorts,
+  runListingAdMediaPhases,
   runListingAdPersistPhase,
+  type RunListingAdMediaPhasesInput,
+  type RunListingAdMediaPhasesResult,
   type RunListingAdPersistPhaseInput,
   type ListingAdPersistResult,
+  type ListingAdMediaPorts,
 } from '../domain';
-import { isRemoteListingMediaUri, listingRemotePhotoServerId } from '../domain/listingRemoteMediaIds';
 import { ensureUploadableFileUriWithMeta, uploadMediaBatch } from '../data';
 import { useCreateListingFlowOptions, useOptionalCreateListingPublish } from '../flow/CreateListingFlowProvider';
 
@@ -28,33 +31,13 @@ type UploadedMediaRef = {
   kind: 'photo' | 'video';
 };
 
-function buildRemoteUploadedRefs(items: LocalMediaItem[]): Record<LocalMediaItemId, UploadedMediaRef> {
-  const out: Record<LocalMediaItemId, UploadedMediaRef> = {};
-  for (const it of items) {
-    if (it.kind !== 'photo') continue;
-    if (!isRemoteListingMediaUri(it.localUri)) continue;
-    const sid = listingRemotePhotoServerId(it.id);
-    if (sid) out[it.id] = { serverId: sid, kind: 'photo' };
-  }
-  return out;
-}
-
-async function cleanupTempFiles(fileUris: string[]) {
-  await Promise.all(
-    fileUris.map(async (uri) => {
-      if (!uri.startsWith('file://')) return;
-      try {
-        await FileSystem.deleteAsync(uri, { idempotent: true });
-      } catch {
-        // best-effort cleanup
-      }
-    }),
-  );
-}
-
 export type ListingAdPersistPhaseFn = (
   input: RunListingAdPersistPhaseInput,
 ) => Promise<ListingAdPersistResult>;
+
+export type ListingAdMediaPhasesFn = (
+  input: RunListingAdMediaPhasesInput,
+) => Promise<RunListingAdMediaPhasesResult>;
 
 export function usePublishListing(deps?: {
   uploadOne?: (item: LocalMediaItem) => Promise<UploadedMediaRef>;
@@ -62,6 +45,8 @@ export function usePublishListing(deps?: {
   settings?: ReturnType<typeof useSatibRuntimeSettings>;
   /** Тесты: подмена domain-фазы без spy на ESM barrel. */
   runPersistPhase?: ListingAdPersistPhaseFn;
+  runListingAdMediaPhases?: ListingAdMediaPhasesFn;
+  listingAdMediaPorts?: ListingAdMediaPorts;
 }) {
   const { i18n } = useLingui();
   const { state: wizardState } = useListingWizard();
@@ -90,6 +75,8 @@ export function usePublishListing(deps?: {
   const uploadOne = deps?.uploadOne;
   const concurrency = deps?.concurrency ?? 2;
   const runPersistPhase = deps?.runPersistPhase ?? runListingAdPersistPhase;
+  const listingAdMediaPorts = deps?.listingAdMediaPorts ?? defaultListingAdMediaPorts;
+  const runMediaPhases = deps?.runListingAdMediaPhases ?? runListingAdMediaPhases;
 
   const publish = useCallback(async () => {
     if (inFlightRef.current || publishState.status === 'uploading') return;
@@ -107,99 +94,44 @@ export function usePublishListing(deps?: {
         uiLogWarn('listingWizard.publish.upload_skipped_no_uploader', { totalMediaCount: items.length });
       }
 
-      const remoteUploadedRefs = buildRemoteUploadedRefs(items);
-      const itemsNeedingLocalUpload = items.filter((it) => !isRemoteListingMediaUri(it.localUri));
+      const mediaResult = await runMediaPhases({
+        items,
+        uploadOne,
+        concurrency,
+        ports: listingAdMediaPorts,
+      });
 
-      const ensured: LocalMediaItem[] = [];
-      const ensureFailedById: Record<LocalMediaItemId, string> = {};
-      const tempFileUrisToCleanup: string[] = [];
-      if (uploadOne) {
-        for (const it of itemsNeedingLocalUpload) {
-          const res = await ensureUploadableFileUriWithMeta(it.localUri, (it.meta as any) ?? undefined);
-          if (!res.ok) {
-            ensureFailedById[it.id] = res.reason === 'copy_failed' ? 'copy_failed' : 'unsupported_uri_scheme';
-            continue;
-          }
-          if (res.didCopy) tempFileUrisToCleanup.push(res.uri);
-          ensured.push(res.didCopy ? { ...it, localUri: res.uri } : it);
-        }
-      }
-
-      if (uploadOne && Object.keys(ensureFailedById).length > 0) {
-        await cleanupTempFiles(tempFileUrisToCleanup);
+      if (mediaResult.publishMerge) {
         dispatch({
           type: 'PUBLISH_MERGE_UPLOAD_RESULTS',
-          uploadedById: {},
-          failedById: { ...ensureFailedById },
+          uploadedById: mediaResult.publishMerge.uploadedById,
+          failedById: mediaResult.publishMerge.failedById,
         });
+      }
+
+      if (mediaResult.kind === 'blocked_unsupported') {
         dispatch({ type: 'PUBLISH_FAIL', message: 'upload_failed' });
         showBriefHintToast(i18n._(t`Некоторые файлы нельзя загрузить — выберите их заново`));
         uiLogWarn('listingWizard.publish.blocked_unsupported_uri', {
-          unsupportedCount: Object.keys(ensureFailedById).length,
+          unsupportedCount: mediaResult.unsupportedCount,
         });
         return;
       }
 
-      let mergedUploadedById: Record<LocalMediaItemId, UploadedMediaRef> = { ...remoteUploadedRefs };
-
-      if (uploadOne) {
-        const plan = buildUploadPlan(ensured);
-        if (Object.keys(plan.failedById).length > 0) {
-          await cleanupTempFiles(tempFileUrisToCleanup);
-          dispatch({
-            type: 'PUBLISH_MERGE_UPLOAD_RESULTS',
-            uploadedById: {},
-            failedById: { ...plan.failedById },
-          });
-          dispatch({ type: 'PUBLISH_FAIL', message: 'upload_failed' });
-          showBriefHintToast(i18n._(t`Некоторые файлы нельзя загрузить — выберите их заново`));
-          uiLogWarn('listingWizard.publish.blocked_unsupported_uri', {
-            unsupportedCount: Object.keys(plan.failedById).length,
-          });
-          return;
-        }
-
-        if (plan.uploadableItems.length > 0) {
-          const res = await uploadMediaBatch({
-            items: plan.uploadableItems,
-            concurrency,
-            uploadOne,
-          });
-
-          await cleanupTempFiles(tempFileUrisToCleanup);
-
-          mergedUploadedById = { ...res.uploadedById, ...remoteUploadedRefs };
-
-          dispatch({
-            type: 'PUBLISH_MERGE_UPLOAD_RESULTS',
-            uploadedById: mergedUploadedById,
-            failedById: res.failedById,
-          });
-
-          uiLogInfo('listingWizard.publish.upload_batch.done', {
-            totalCount: plan.uploadableItems.length,
-            uploadedCount: Object.keys(res.uploadedById).length,
-            failedCount: Object.keys(res.failedById).length,
-          });
-
-          if (Object.keys(res.failedById).length > 0) {
-            dispatch({ type: 'PUBLISH_FAIL', message: 'upload_failed' });
-            showBriefHintToast(i18n._(t`Не удалось загрузить часть медиа`));
-            uiLogWarn('listingWizard.publish.upload_batch.failed', {
-              failedCount: Object.keys(res.failedById).length,
-            });
-            return;
-          }
-        } else {
-          await cleanupTempFiles(tempFileUrisToCleanup);
-          mergedUploadedById = { ...remoteUploadedRefs };
-          dispatch({
-            type: 'PUBLISH_MERGE_UPLOAD_RESULTS',
-            uploadedById: mergedUploadedById,
-            failedById: {},
-          });
-        }
+      if (mediaResult.uploadBatchLog) {
+        uiLogInfo('listingWizard.publish.upload_batch.done', mediaResult.uploadBatchLog);
       }
+
+      if (mediaResult.kind === 'blocked_upload_partial') {
+        dispatch({ type: 'PUBLISH_FAIL', message: 'upload_failed' });
+        showBriefHintToast(i18n._(t`Не удалось загрузить часть медиа`));
+        uiLogWarn('listingWizard.publish.upload_batch.failed', {
+          failedCount: mediaResult.uploadBatchLog.failedCount,
+        });
+        return;
+      }
+
+      const mergedUploadedById: Record<LocalMediaItemId, UploadedMediaRef> = mediaResult.mergedUploadedById;
 
       const intent =
         isPatchExistingAd && flow.sourceAdId
@@ -254,7 +186,9 @@ export function usePublishListing(deps?: {
     i18n,
     isPatchExistingAd,
     items,
+    listingAdMediaPorts,
     publishState.status,
+    runMediaPhases,
     runPersistPhase,
     settings,
     uploadOne,
@@ -285,7 +219,7 @@ export function usePublishListing(deps?: {
     }
 
     if (Object.keys(ensureFailedById).length > 0) {
-      await cleanupTempFiles(tempFileUrisToCleanup);
+      await defaultListingAdMediaPorts.cleanupTempFiles(tempFileUrisToCleanup);
       dispatch({
         type: 'PUBLISH_MERGE_UPLOAD_RESULTS',
         uploadedById: {},
@@ -300,7 +234,7 @@ export function usePublishListing(deps?: {
 
     const plan = buildUploadPlan(ensured);
     if (Object.keys(plan.failedById).length > 0) {
-      await cleanupTempFiles(tempFileUrisToCleanup);
+      await defaultListingAdMediaPorts.cleanupTempFiles(tempFileUrisToCleanup);
       dispatch({
         type: 'PUBLISH_MERGE_UPLOAD_RESULTS',
         uploadedById: {},
@@ -323,7 +257,7 @@ export function usePublishListing(deps?: {
         uploadOne,
       });
 
-      await cleanupTempFiles(tempFileUrisToCleanup);
+      await defaultListingAdMediaPorts.cleanupTempFiles(tempFileUrisToCleanup);
 
       dispatch({
         type: 'PUBLISH_MERGE_UPLOAD_RESULTS',

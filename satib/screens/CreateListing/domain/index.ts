@@ -26,13 +26,20 @@ export { draftToPreviewDetailsVm } from './draftToPreviewDetailsVm';
 export type { ListingPreviewDetailsVm } from './draftToPreviewDetailsVm';
 
 export {
+  defaultListingAdMediaPorts,
   defaultListingAdPersistPorts,
+  runListingAdMediaPhases,
   runListingAdPersistPhase,
 } from './listingAdSubmit';
 export type {
+  ListingAdMediaPorts,
   ListingAdPersistPorts,
   ListingAdPersistResult,
   ListingAdSubmitIntent,
+  ListingAdPublishMergePayload,
+  RunListingAdMediaPhasesInput,
+  RunListingAdMediaPhasesResult,
   RunListingAdPersistPhaseInput,
+  UploadedListingMediaRef,
 } from './listingAdSubmit';
 
