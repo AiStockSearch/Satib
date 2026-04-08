@@ -138,4 +138,53 @@ describe('searchFilters', () => {
     expect(restored.mapLng).toBe('66.9597');
     expect(restored.mapAddress).toBe('Самарканд, Регистан');
   });
+
+  it('preserves defaults.categoryPath when merging last saved query', () => {
+    const path = [
+      { id: 'c1', title: 'Электроника' },
+      { id: 'c2', title: 'Телефоны' },
+    ];
+    const defaults = {
+      category: 'Телефоны',
+      categoryPath: path,
+      location: 'Ташкент',
+      minPrice: '',
+      maxPrice: '',
+      condition: 'any' as const,
+      diagonal: ['21.5"'],
+      processorManufacturers: ['intel'],
+      processorModels: [],
+      ratingFrom: '0',
+      ratingTo: '10',
+      exchangeEnabled: false,
+      mapSource: 'list' as const,
+      mapLat: '',
+      mapLng: '',
+      mapAddress: '',
+    };
+
+    const restored = getInitialValuesFromSearchQueries(
+      [
+        {
+          query: 'x',
+          filters: {
+            category: 'Ноутбуки',
+            location: 'Самарканд',
+            condition: 'any',
+            diagonal: [],
+            processorManufacturers: [],
+            processorModels: [],
+            rating: { from: 0, to: 10 },
+            exchangeEnabled: false,
+            mapSource: 'list',
+            mapPoint: null,
+            price: { min: null, max: null },
+          },
+        },
+      ],
+      defaults
+    );
+
+    expect(restored.categoryPath).toEqual(path);
+  });
 });

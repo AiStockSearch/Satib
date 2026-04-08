@@ -7,7 +7,7 @@ import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefH
 import { useSearch } from '@/core/react/contexts/SearchContext';
 
 import { categoriesApi } from '@/api/categories';
-import { mapCategoryTreeDtoToWizardNode } from '@/features/listing-wizard';
+import { findPathToCategoryId, mapCategoryTreeDtoToWizardNode } from '@/features/listing-wizard';
 import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
 import type { AppStackParamList } from '@/navigation/types';
 import { APP_ROUTER } from '@/constants/ROUTER';
@@ -55,6 +55,7 @@ export function CategoryFiltersScreen({ navigation, route }: Props) {
 
   const focusSavedSearchKey = route.params?.focusSavedSearchKey;
   const initialCategoryLabel = route.params?.initialCategoryLabel;
+  const initialCategoryId = route.params?.initialCategoryId?.trim();
 
   const queriesForInitial = useMemo(() => {
     const merged = remoteLatestQuery ? [...searchQueries, remoteLatestQuery] : searchQueries;
@@ -74,27 +75,49 @@ export function CategoryFiltersScreen({ navigation, route }: Props) {
     };
   }, []);
 
-  const initialValues = useMemo(
-    () =>
-      getInitialValuesFromSearchQueries(queriesForInitial, {
-        category: initialCategoryLabel ?? vm.selectedCategory,
-        location: vm.selectedLocation,
-        minPrice: '',
-        maxPrice: '',
-        condition: 'any',
-        diagonal: diagonalOptions[0] ? [diagonalOptions[0]] : [],
-        processorManufacturers: ['cyrix'],
-        processorModels: [],
-        ratingFrom: '0',
-        ratingTo: '10',
-        exchangeEnabled: false,
-        mapSource: 'list',
-        mapLat: '',
-        mapLng: '',
-        mapAddress: '',
-      }),
-    [diagonalOptions, initialCategoryLabel, queriesForInitial, vm.selectedCategory, vm.selectedLocation]
-  );
+  const initialValues = useMemo(() => {
+    const base = getInitialValuesFromSearchQueries(queriesForInitial, {
+      category: initialCategoryLabel ?? vm.selectedCategory,
+      location: vm.selectedLocation,
+      minPrice: '',
+      maxPrice: '',
+      condition: 'any',
+      diagonal: diagonalOptions[0] ? [diagonalOptions[0]] : [],
+      processorManufacturers: ['cyrix'],
+      processorModels: [],
+      ratingFrom: '0',
+      ratingTo: '10',
+      exchangeEnabled: false,
+      mapSource: 'list',
+      mapLat: '',
+      mapLng: '',
+      mapAddress: '',
+    });
+
+    if (!initialCategoryId || !categoryTreeRoot) {
+      return base;
+    }
+
+    const path = findPathToCategoryId(categoryTreeRoot, initialCategoryId);
+    if (!path || path.length === 0) {
+      return base;
+    }
+
+    const leafTitle = path[path.length - 1]?.title?.trim() ?? '';
+    return {
+      ...base,
+      categoryPath: path,
+      category: leafTitle || base.category,
+    };
+  }, [
+    categoryTreeRoot,
+    diagonalOptions,
+    initialCategoryId,
+    initialCategoryLabel,
+    queriesForInitial,
+    vm.selectedCategory,
+    vm.selectedLocation,
+  ]);
 
   useEffect(() => {
     trackCategoryFiltersOpen({

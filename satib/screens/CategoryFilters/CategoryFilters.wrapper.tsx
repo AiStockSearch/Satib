@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import type { ListingWizardCategorySegment } from '@/features/listing-wizard';
 import { CategoryTreeSearchModalConnected } from '@/components/Modal/CategoryTreeSearchModal';
 import { SearchableListModalConnected } from '@/components/Modal/SearchableListModal';
@@ -37,6 +37,28 @@ export function CategoryFiltersWrapper({
   onCategorySlotBlocked,
 }: CategoryFiltersWrapperProps) {
   const { state, update, reset, applyPickedMap } = useCategoryFiltersState(initialValues);
+
+  const initialCategorySnapshotKey = useMemo(
+    () =>
+      JSON.stringify({
+        ids: (initialValues.categoryPath ?? []).map((s) => s.id),
+        category: initialValues.category,
+      }),
+    [initialValues.category, initialValues.categoryPath]
+  );
+
+  const initialCategorySnapshotKeyRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (initialCategorySnapshotKeyRef.current === null) {
+      initialCategorySnapshotKeyRef.current = initialCategorySnapshotKey;
+      return;
+    }
+    if (initialCategorySnapshotKeyRef.current === initialCategorySnapshotKey) {
+      return;
+    }
+    initialCategorySnapshotKeyRef.current = initialCategorySnapshotKey;
+    reset(initialValues);
+  }, [initialCategorySnapshotKey, initialValues, reset]);
 
   useEffect(() => {
     applyPickedMap(pickedMap, vm.selectedLocation);

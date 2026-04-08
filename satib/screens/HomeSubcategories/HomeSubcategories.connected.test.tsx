@@ -30,14 +30,24 @@ jest.mock('@/api/categories', () => ({
   },
 }));
 
+jest.mock('@/api/ads', () => ({
+  adsApi: {
+    getAds: jest.fn(async ({ categoryId }: { categoryId?: string }) => ({
+      data: categoryId === 'sub-2' ? [] : [{ id: 'ad-1' }],
+      nextCursor: null,
+      hasMore: false,
+    })),
+  },
+}));
+
 describe('HomeSubcategoriesScreen', () => {
-  it('navigates to CategoryFilters with initialCategoryLabel when user taps a subcategory', async () => {
+  it('navigates to CategoryFilters with initialCategoryLabel and initialCategoryId when user taps a subcategory', async () => {
     const navigate = jest.fn();
     const queryClient = new QueryClient({
       defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
     });
 
-    const { findByTestId } = render(
+    const { findByTestId, queryByTestId } = render(
       <QueryClientProvider client={queryClient}>
         <MarketProvider>
           <LinguiProvider>
@@ -50,10 +60,14 @@ describe('HomeSubcategoriesScreen', () => {
       </QueryClientProvider>
     );
 
+    await findByTestId('home-subcategories-item-sub-1');
+    expect(queryByTestId('home-subcategories-item-sub-2')).toBeNull();
+
     fireEvent.press(await findByTestId('home-subcategories-item-sub-1'));
 
     expect(navigate).toHaveBeenCalledWith('CategoryFilters', {
       initialCategoryLabel: 'Подкатегория 1',
+      initialCategoryId: 'sub-1',
     });
   });
 });

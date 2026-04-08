@@ -1,5 +1,7 @@
 import type { NavigatorScreenParams } from '@react-navigation/native';
 
+import type { AdListItemDto } from '@/api/ads/ads.types';
+
 export type RootStackParamList = {
   Auth: undefined;
   App: NavigatorScreenParams<AppStackParamList>;
@@ -26,6 +28,8 @@ export type CategoryFiltersRouteParams =
       focusSavedSearchKey?: string;
       /** Prefill категории (drill-down с Home). */
       initialCategoryLabel?: string;
+      /** Глобальный id листа/узла каталога — префилл `categoryPath` в фильтрах по дереву. */
+      initialCategoryId?: string;
     }
   | undefined;
 
@@ -84,7 +88,16 @@ export type AppStackParamList = {
   EditContacts: undefined;
   EditEmail: undefined;
   RequisitesSettings: undefined;
-  CreateListing: undefined;
+  CreateListing:
+    | {
+        /** По умолчанию create; republish/edit — PATCH существующего объявления (edit — полный мастер с шага 0). */
+        flowMode?: 'create' | 'republish' | 'edit';
+        sourceAdId?: string;
+        initialStep?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
+        /** Снимок строки списка «Мои объявления» для гидратации (не черновик мастера). */
+        republishListItem?: AdListItemDto;
+      }
+    | undefined;
   Details: { itemId: string; title?: string; mapPickerBrowseResult?: MapPickerBrowseResult };
   Notifications: undefined;
   NotificationsSettings: undefined;

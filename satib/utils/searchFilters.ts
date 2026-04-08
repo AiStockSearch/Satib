@@ -191,6 +191,7 @@ export function getInitialValuesFromSearchQueries(
 
   const next: CategoryFiltersInitialValues = {
     category: filters.category ?? defaults.category,
+    categoryPath: defaults.categoryPath,
     location: filters.location ?? defaults.location,
     minPrice: filters.price?.min == null ? '' : String(filters.price.min),
     maxPrice: filters.price?.max == null ? '' : String(filters.price.max),
