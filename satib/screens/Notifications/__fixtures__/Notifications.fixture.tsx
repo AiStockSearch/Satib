@@ -90,6 +90,8 @@ const copyStub = {
   emptySubtitle: 'Уведомления появятся здесь после их прочтения',
   initialLoadingTitle: 'Загрузка...',
   initialLoadingSubtitle: 'Не надо печалиться, мы уже работаем над этим делом и готовим списки для отображения',
+  feedErrorTitle: 'Не удалось загрузить уведомления',
+  feedErrorSubtitle: 'Проверьте подключение к интернету и попробуйте снова.',
   readAllLabel: 'Прочитать всё',
   hideLabel: 'Скрыть',
   closeLabel: 'Закрыть',

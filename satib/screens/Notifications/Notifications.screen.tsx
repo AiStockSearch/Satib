@@ -12,15 +12,18 @@ import { NotificationFeedItem } from './components/NotificationFeedItem/Notifica
 import type { NotificationsItemModel, NotificationsSectionModel, NotificationsViewProps } from './Notifications.types';
 
 function buildNotificationsOverlayMode({
+  isFeedError,
   isAllEmpty,
   isInitialLoading,
   isRefreshing,
 }: {
+  isFeedError: boolean;
   isAllEmpty: boolean;
   isInitialLoading: boolean;
   isRefreshing: boolean;
 }): ScreenOverlayMode {
   if (isRefreshing) return 'refreshing';
+  if (isFeedError) return 'error';
   if (isInitialLoading) return 'initialLoading';
   if (isAllEmpty) return 'empty';
   return 'none';
@@ -67,6 +70,7 @@ export const NotificationsView = memo(function NotificationsView(props: Notifica
     isRefreshing,
     onRefresh,
     isInitialLoading,
+    isFeedError,
     copy,
     onReadAll,
     screenBg,
@@ -103,6 +107,7 @@ export const NotificationsView = memo(function NotificationsView(props: Notifica
   const canReadAll = unreadCount > 0 && Boolean(onReadAll);
   const effectiveReadAllLabel = copy.readAllLabel;
   const overlayMode = buildNotificationsOverlayMode({
+    isFeedError: Boolean(isFeedError),
     isAllEmpty,
     isInitialLoading: Boolean(isInitialLoading),
     isRefreshing: Boolean(isRefreshing),
@@ -139,6 +144,10 @@ export const NotificationsView = memo(function NotificationsView(props: Notifica
             emptySubtitle: copy.emptySubtitle,
             initialLoadingTitle: copy.initialLoadingTitle,
             initialLoadingSubtitle: copy.initialLoadingSubtitle,
+            errorTitle: copy.feedErrorTitle,
+            errorSubtitle: copy.feedErrorSubtitle,
+            emptyActionTestID: 'notifications-empty-retry',
+            errorActionTestID: 'notifications-feed-error-retry',
           }}
         >
           <SectionList

@@ -17,9 +17,15 @@ export type ScreenOverlayCopy = {
   emptyActionLabel?: string;
   emptyActionVariant?: CtaButtonVariant;
   emptyActionTestID?: string;
+  /** Заголовок/подзаголовок при `mode === 'error'` (например ошибка первичной загрузки). */
+  errorTitle?: string;
+  errorSubtitle?: string;
+  errorActionLabel?: string;
+  errorActionVariant?: CtaButtonVariant;
+  errorActionTestID?: string;
 };
 
-export type ScreenOverlayMode = 'none' | 'empty' | 'initialLoading' | 'refreshing';
+export type ScreenOverlayMode = 'none' | 'empty' | 'initialLoading' | 'refreshing' | 'error';
 
 export type ScreenOverlayStateProps = {
   mode: ScreenOverlayMode;
@@ -67,6 +73,34 @@ export const ScreenOverlayState = memo(function ScreenOverlayState({ mode, copy,
             title={copy.initialLoadingTitle}
             subtitle={copy.initialLoadingSubtitle}
             subtitleColor={HOME_HEADER_CHROME_FG}
+          />
+        </Animated.View>
+      </>
+    );
+  }
+
+  if (mode === 'error') {
+    const title = copy.errorTitle ?? copy.emptyTitle;
+    const subtitle = copy.errorSubtitle ?? copy.emptySubtitle;
+    return (
+      <>
+        {children}
+        <Animated.View entering={FadeIn.duration(320)} exiting={FadeOut.duration(320)} style={[styles.wrap, {
+          zIndex: 1000,
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundColor: HOME_HEADER_CHROME_BG,
+        }]}>
+          <HomeGlobalEmptyState
+            onRetry={onRetry}
+            title={title}
+            subtitle={subtitle}
+            actionLabel={copy.errorActionLabel ?? copy.emptyActionLabel}
+            actionVariant={copy.errorActionVariant ?? copy.emptyActionVariant}
+            actionTestID={copy.errorActionTestID ?? copy.emptyActionTestID}
           />
         </Animated.View>
       </>

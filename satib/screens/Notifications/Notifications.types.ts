@@ -52,6 +52,9 @@ export type NotificationsScreenCopy = NotificationsCopy & {
   sectionLabels: NotificationsSectionLabels;
   /** Лейбл CTA для whitelist deep-link из `ui.actionUrl` (если нет `actionLabel` с бэка). */
   goActionLabel: string;
+  /** Текст оверлея при ошибке первичной загрузки ленты (нет кэшированных `pages`). */
+  feedErrorTitle: string;
+  feedErrorSubtitle: string;
 };
 
 export type NotificationsViewProps = {
@@ -62,6 +65,8 @@ export type NotificationsViewProps = {
   onPressNotification?: (item: NotificationsItemModel) => void;
   onEndReached?: () => void;
   isInitialLoading?: boolean;
+  /** Ошибка первичной загрузки ленты (нет данных в кэше запроса). */
+  isFeedError?: boolean;
   isRefreshing?: boolean;
   onRefresh?: () => void;
   onReadAll?: () => void;

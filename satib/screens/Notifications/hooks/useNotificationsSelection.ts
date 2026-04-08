@@ -48,7 +48,7 @@ export function useNotificationsSelection({
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const itemById = useMemo(() => buildItemById(sections), [sections]);
-  const selected = selectedId ? itemById.get(selectedId) : null;
+  const selected = selectedId ? itemById.get(selectedId) ?? null : null;
   const modalVisible = Boolean(selectedId && selected);
 
   const onPressNotification = useCallback(

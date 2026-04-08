@@ -51,6 +51,7 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
   const isFetchingNextPage = feedQuery.isFetchingNextPage;
   const isRefreshing = feedQuery.isRefetching;
   const isInitialLoading = feedQuery.isLoading && !feedQuery.data;
+  const isFeedError = Boolean(feedQuery.isError && !feedQuery.data);
 
   const formatTime = useCallback(
     (createdAt: string, now: Date) => {
@@ -138,6 +139,7 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
       onPressNotification,
       onEndReached,
       isInitialLoading,
+      isFeedError,
       isRefreshing,
       onRefresh,
       copy,
@@ -152,6 +154,7 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
       onPressNotification,
       onEndReached,
       isInitialLoading,
+      isFeedError,
       isRefreshing,
       onRefresh,
       onReadAll,

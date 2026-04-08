@@ -19,6 +19,8 @@ export function useNotificationsCopy(): NotificationsScreenCopy {
       hideLabel: i18n._(t`Скрыть`),
       closeLabel: i18n._(t`Закрыть`),
       goActionLabel: i18n._(t`Перейти`),
+      feedErrorTitle: i18n._(t`Не удалось загрузить уведомления`),
+      feedErrorSubtitle: i18n._(t`Проверьте подключение к интернету и попробуйте снова.`),
       fallbackNotificationTitle: i18n._(t`Уведомление`),
       timeAgoMinutes: (minutes: number) =>
         i18n._(t({ id: 'notifications.timeAgoMinutes', message: '{minutes} мин назад' }), { minutes }),

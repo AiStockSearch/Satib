@@ -119,6 +119,8 @@ describe('Notifications.connected', () => {
       isFetchingNextPage: false,
       fetchNextPage: jest.fn(),
       isRefetching: false,
+      isLoading: false,
+      isError: false,
       refetch: jest.fn(),
     });
 
@@ -189,6 +191,26 @@ describe('Notifications.connected', () => {
     expect(capturedActionModalProps.testIDPrefix).toBe('notification-details-modal');
   });
 
+  it('passes isFeedError=true when feed query failed with no cached data', () => {
+    mockCanGoBack.mockReturnValue(false);
+    const refetch = jest.fn();
+    mockUseNotificationFeedQuery.mockReturnValue({
+      data: undefined,
+      isError: true,
+      isLoading: false,
+      hasNextPage: false,
+      isFetchingNextPage: false,
+      fetchNextPage: jest.fn(),
+      isRefetching: false,
+      refetch,
+    });
+
+    renderNotifications();
+
+    expect(capturedProps.isFeedError).toBe(true);
+    expect(capturedProps.copy.feedErrorTitle).toBe('Не удалось загрузить уведомления');
+  });
+
   it('shows tertiary CTA when actionUrl resolves and applies resolution on press', () => {
     mockCanGoBack.mockReturnValue(false);
     mockUseNotificationFeedQuery.mockReturnValue({
@@ -218,6 +240,8 @@ describe('Notifications.connected', () => {
       isFetchingNextPage: false,
       fetchNextPage: jest.fn(),
       isRefetching: false,
+      isLoading: false,
+      isError: false,
       refetch: jest.fn(),
     });
 
