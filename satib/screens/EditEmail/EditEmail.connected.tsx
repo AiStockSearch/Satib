@@ -1,18 +1,22 @@
 import React, { memo } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { useLingui } from '@lingui/react';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import { StatusModal } from '@/components/Modal/StatusModal';
 import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
 import { ModalState } from '@/components/Molecules/Modal/ModalState';
+import type { AppStackParamList } from '@/navigation/types';
 
 import { EditEmailView } from './EditEmail.screen';
 import { useEditEmailFlow } from './useEditEmailFlow';
+import { useEditEmailCustomText } from './useEditEmailCustomText';
 
 export const EditEmailScreen = memo(function EditEmailScreen() {
   const { i18n } = useLingui();
-  const navigation = useNavigation();
-  const flow = useEditEmailFlow({ i18n, navigation });
+  const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
+  const { copy } = useEditEmailCustomText({ i18n });
+  const flow = useEditEmailFlow({ navigation, copy });
 
   return (
     <>

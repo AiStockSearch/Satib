@@ -1,16 +1,46 @@
-import { t } from '@lingui/macro';
-import type { I18n } from '@lingui/core';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import { useUpdateMeMutation, useUserMeQuery } from '@/api/users';
+import type { AppStackParamList } from '@/navigation/types';
+import { APP_ROUTER } from '@/constants/ROUTER';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
 import { useAuth } from '@/navigation/auth/AuthContext';
 
 import type { EditEmailViewProps } from './EditEmail.types';
 import { validateEditEmail } from './EditEmail.validation';
+import type { EditEmailCopy } from './useEditEmailCustomText';
 
-export function useEditEmailFlow(args: { i18n: I18n; navigation: any }) {
-  const { i18n, navigation } = args;
+type EditEmailNavigation = Pick<
+  NativeStackNavigationProp<AppStackParamList>,
+  'canGoBack' | 'goBack' | 'navigate'
+>;
+
+export type UseEditEmailFlowResult = {
+  viewProps: EditEmailViewProps;
+  email: string;
+  savedModal: ReturnType<typeof useModalVisible>;
+  savingVisible: boolean;
+  saveErrorVisible: boolean;
+  setSaveErrorVisible: (visible: boolean) => void;
+  onRetrySave: () => void;
+  texts: {
+    savingTitle: string;
+    saveErrorTitle: string;
+    saveErrorDescription: string;
+    retryLabel: string;
+    confirmTitle: string;
+    confirmPrefix: string;
+    confirmSuffix: string;
+    doneLabel: string;
+  };
+};
+
+export function useEditEmailFlow(args: {
+  navigation: EditEmailNavigation;
+  copy: EditEmailCopy;
+}): UseEditEmailFlowResult {
+  const { navigation, copy } = args;
   const savedModal = useModalVisible();
   const { isSignedIn } = useAuth();
   const meQuery = useUserMeQuery({ enabled: isSignedIn });
@@ -36,7 +66,7 @@ export function useEditEmailFlow(args: { i18n: I18n; navigation: any }) {
       navigation.goBack();
       return;
     }
-    navigation.navigate('Home' as never);
+    navigation.navigate(APP_ROUTER.Home, { screen: APP_ROUTER.HomeFeed });
   }, [navigation]);
 
   const trimmedEmail = email.trim();
@@ -48,8 +78,8 @@ export function useEditEmailFlow(args: { i18n: I18n; navigation: any }) {
   const emailPlaceholder = useMemo(() => {
     const saved = (lastSavedEmail ?? '').trim();
     if (trimmedEmail.length > 0) return '';
-    return saved.length > 0 ? saved : i18n._(t`Введите email`);
-  }, [i18n, lastSavedEmail, trimmedEmail.length]);
+    return saved.length > 0 ? saved : copy.emailPlaceholderEmpty;
+  }, [copy.emailPlaceholderEmpty, lastSavedEmail, trimmedEmail.length]);
 
   const emailStatus = useMemo(() => {
     if (trimmedEmail.length === 0) return 'default' as const;
@@ -57,8 +87,8 @@ export function useEditEmailFlow(args: { i18n: I18n; navigation: any }) {
   }, [isValid, trimmedEmail.length]);
 
   const emailErrorText = useMemo(
-    () => (emailStatus === 'error' ? i18n._(t`Введите корректный email`) : undefined),
-    [emailStatus, i18n],
+    () => (emailStatus === 'error' ? copy.invalidEmailError : undefined),
+    [copy.invalidEmailError, emailStatus],
   );
 
   const onPressSave = useCallback(() => {
@@ -80,9 +110,9 @@ export function useEditEmailFlow(args: { i18n: I18n; navigation: any }) {
   }, [isSignedIn, isValid, savedModal, trimmedEmail, updateMu]);
 
   const viewProps: EditEmailViewProps = {
-    title: i18n._(t`Изменить email-адрес`),
+    title: copy.title,
     onPressBack,
-    emailLabel: i18n._(t`Email-адрес`),
+    emailLabel: copy.emailLabel,
     emailValue: email,
     emailPlaceholder,
     onChangeEmail: setEmail,
@@ -90,7 +120,7 @@ export function useEditEmailFlow(args: { i18n: I18n; navigation: any }) {
     emailStatus,
     emailErrorText,
     onPressSave,
-    saveLabel: i18n._(t`Сохранить`),
+    saveLabel: copy.saveLabel,
     saveDisabled,
     saveLoading: updateMu.isPending,
   };
@@ -104,14 +134,14 @@ export function useEditEmailFlow(args: { i18n: I18n; navigation: any }) {
     setSaveErrorVisible,
     onRetrySave: onPressSave,
     texts: {
-      savingTitle: i18n._(t`Сохранение...`),
-      saveErrorTitle: i18n._(t`Не удалось сохранить`),
-      saveErrorDescription: i18n._(t`Проверьте интернет-соединение и попробуйте ещё раз`),
-      retryLabel: i18n._(t`Повторить`),
-      confirmTitle: i18n._(t`Подтвердите свою почту!`),
-      confirmPrefix: i18n._(t`На ваш электронный адрес `),
-      confirmSuffix: i18n._(t` отправлена инструкция для подтверждения почты. Перейдите по указанной ссылке`),
-      doneLabel: i18n._(t`Готово`),
+      savingTitle: copy.savingTitle,
+      saveErrorTitle: copy.saveErrorTitle,
+      saveErrorDescription: copy.saveErrorDescription,
+      retryLabel: copy.retryLabel,
+      confirmTitle: copy.confirmTitle,
+      confirmPrefix: copy.confirmPrefix,
+      confirmSuffix: copy.confirmSuffix,
+      doneLabel: copy.doneLabel,
     },
   };
 }

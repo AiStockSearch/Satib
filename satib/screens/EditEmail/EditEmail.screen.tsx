@@ -1,4 +1,4 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
@@ -26,9 +26,18 @@ export const EditEmailView = memo(function EditEmailView({
   saveLoading,
 }: EditEmailViewProps) {
   const theme = useTheme<AppRestyleTheme>();
+  const themedStyles = useMemo(
+    () =>
+      StyleSheet.create({
+        screen: {
+          backgroundColor: theme.colors.backgroundSubdued,
+        },
+      }),
+    [theme.colors.backgroundSubdued],
+  );
 
   return (
-    <View style={[styles.screen, { backgroundColor: theme.colors.backgroundSubdued }]}>
+    <View style={[styles.screen, themedStyles.screen]}>
       <AppHeader 
       variant='light'
       title={title} canGoBack onPressBack={onPressBack} />

@@ -5,7 +5,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { AppRestyleProvider } from '@/theme';
 
-import { EditEmailView } from './EditEmail.screen';
+import { EditEmailView } from '../EditEmail.screen';
 
 function WithProviders({ children }: React.PropsWithChildren) {
   return (

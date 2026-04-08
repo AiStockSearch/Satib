@@ -3,12 +3,13 @@ import React from 'react';
 import { act, render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { APP_ROUTER } from '@/constants/ROUTER';
 
-import { EditEmailScreen } from './EditEmail.connected';
+import { EditEmailScreen } from '../EditEmail.connected';
 
 let capturedProps: any;
 
-jest.mock('./EditEmail.screen', () => ({
+jest.mock('../EditEmail.screen', () => ({
   EditEmailView: (props: any) => {
     capturedProps = props;
     return null;
@@ -62,7 +63,7 @@ describe('EditEmail.connected', () => {
     render(
       <LinguiProvider>
         <EditEmailScreen />
-      </LinguiProvider>
+      </LinguiProvider>,
     );
 
     capturedProps.onPressBack();
@@ -77,12 +78,12 @@ describe('EditEmail.connected', () => {
     render(
       <LinguiProvider>
         <EditEmailScreen />
-      </LinguiProvider>
+      </LinguiProvider>,
     );
 
     capturedProps.onPressBack();
 
-    expect(mockNavigate).toHaveBeenCalledWith('Home');
+    expect(mockNavigate).toHaveBeenCalledWith(APP_ROUTER.Home, { screen: APP_ROUTER.HomeFeed });
     expect(mockGoBack).not.toHaveBeenCalled();
   });
 
@@ -92,7 +93,7 @@ describe('EditEmail.connected', () => {
     render(
       <LinguiProvider>
         <EditEmailScreen />
-      </LinguiProvider>
+      </LinguiProvider>,
     );
 
     expect(capturedProps.title).toBe('Изменить email-адрес');
@@ -112,7 +113,7 @@ describe('EditEmail.connected', () => {
     render(
       <LinguiProvider>
         <EditEmailScreen />
-      </LinguiProvider>
+      </LinguiProvider>,
     );
 
     expect(capturedProps.saveDisabled).toBe(false);
