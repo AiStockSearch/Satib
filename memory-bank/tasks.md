@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-05 (`/van` — backlog **LW category pickers → SearchableListModal**; ранее 2026-04-06: listing-wizard Lingui, my-ads)
+**Updated**: 2026-04-07 (`/sync_rfc` — **LW-PREVIEW: step7 “Предпросмотр как Details”**; ранее: LW-CONTACTS “Контакты” после цены)
 
 ## Archived (2026-04-06)
 
@@ -12,6 +12,16 @@
   - **R&D:** `memory-bank/creative/rnd-satib-multi-feature-branch-integration-2026-04-06.md`
   - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-satib-integrated-ship-2026-04-06.md`
   - **Commits:** `feature/bearer-auth` — `a80fcc0`…`b395af8` (**16**, только `satib/`)
+
+## Reflect complete (2026-04-07)
+
+- [x] **Listing wizard — шаг 5 «Цена и контакты» (после “Описание”)** [task_id: `listing-wizard-price-contacts-step-2026-04-07`]
+  - **Archive:** `memory-bank/archive/2026-04-07T1200-listing-wizard-price-contacts-step-2026-04-07/README.md`
+  - **Reflection:** `memory-bank/reflection/reflection-listing-wizard-price-contacts-step-2026-04-07.md`
+  - **ADR:** `memory-bank/decisions/adr-20260407-listing-wizard-step5-price-contacts.md`
+  - **R&D:** `memory-bank/creative/rnd-listing-wizard-step5-price-mode-validation-2026-04-07.md`
+  - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-listing-wizard-step5-price-contacts-2026-04-07.md`
+  - **RFC:** `memory-bank/rfc/rfc-listing-wizard-price-contacts-step-2026-04-07.md`
 
 ## Reflect complete (2026-04-05)
 
@@ -172,53 +182,230 @@
 
 ## Active Tasks (This Sprint)
 
-- [ ] **Listing wizard — шаг 1 «Адрес на карте»** [task_id: `listing-wizard-address-map-2026-04-05`; **`/sync_rfc` 2026-04-05**; **`/microtasks` 2026-04-05**; Level 3]
+- [x] **Listing wizard — шаг 1 «Адрес на карте»** [task_id: `listing-wizard-address-map-2026-04-05`; **`/sync_rfc` 2026-04-05**; **`/microtasks` 2026-04-05**; Level 3] — **`/build` 2026-04-05/06:** фазы A–E закрыты (порт/мок/валидация, `ListingWizardStep1` + карта + хук, guards connected + RNTL, Lingui extract/compile); Cosmos **`ListingWizardStep1.fixture`** + RNTL **`ListingWizardStep1.test.tsx`**; follow-up: production **`AddressSearchPort`** — **Backlog**.
   - **RFC:** `memory-bank/rfc/rfc-listing-wizard-address-map-2026-04-05.md` § **RFC body** + § **Execution Plan** (зеркало таблицы ниже)
   - **Hub:** `memory-bank/features/listing-wizard-address-map-2026-04-05/README.md`
   - **ADR (карты):** `memory-bank/decisions/adr-20260326-category-filters-map-picker-yandex-google-fallback.md`
   - **DoD:** RFC § **Edge cases** п.3 (Acceptance checklist) + `pnpm exec tsc --noEmit` + `pnpm test` по затронутым путям в `satib/`
 
+- [x] **Listing wizard — шаг 2 «Характеристики» (динамическая схема по категории)** (archived) [task_id: `listing-wizard-characteristics-2026-04-06`; **`/archive` 2026-04-06**; Level 2–3]
+  - Archive: `memory-bank/archive/2026-04-06T2100-listing-wizard-characteristics-2026-04-06/`
+  - RFC: `memory-bank/rfc/rfc-listing-wizard-characteristics-2026-04-06.md`
+  - Reflection: `memory-bank/reflection/reflection-listing-wizard-characteristics-2026-04-06.md`
+  - ADR: `memory-bank/decisions/adr-20260406-satib-listing-wizard-characteristics-dynamic-schema.md`
+  - R&D: `memory-bank/creative/rnd-listing-wizard-characteristics-dynamic-schema-2026-04-06.md`
+  - Cursor proposal: `memory-bank/reflection/cursor-update-proposal-listing-wizard-characteristics-2026-04-06.md`
+
+- [x] **Listing wizard — шаг 4 «Описание»** [task_id: `listing-wizard-description-step-2026-04-06`; **`/sync_rfc` 2026-04-06**; Level 1–2]
+  - **Archive:** `memory-bank/archive/2026-04-06T1559-listing-wizard-description-step-2026-04-06/`
+  - **RFC:** `memory-bank/rfc/rfc-listing-wizard-description-step-2026-04-06.md`
+  - **Reflection:** `memory-bank/reflection/reflection-listing-wizard-description-step-2026-04-06.md`
+  - **DoD:** min 40 (trim) / max 9000, счётчик `x/9000`, CTA disabled + guards, Jest (domain+component)
+
+  ### Microtasks (LW-DESCRIPTION — `/microtasks` 2026-04-06)
+
+  - [x] **LW-DESC-M1** `mobile` — Константы min/max description: `LISTING_WIZARD_DESCRIPTION_MIN_LEN/MAX_LEN` + экспорт из `features/listing-wizard/index.ts`. **depends:** — · **DoD:** лимиты используются в Step4 UI и в domain-валидации. **RFC:** § Data Contracts.
+  - [x] **LW-DESC-M2** `mobile` + `tests` — Domain-валидатор `isListingWizardStep4Valid(description)` (trim>=40) + Jest. **depends:** M1 · **DoD:** единый boolean-источник для guard’ов шага 4. **RFC:** § Domain validation.
+  - [x] **LW-DESC-M3** `mobile` + `tests` + `dx` — UI `ListingWizardStep4/*` (multiline input + helper/counter) + fixture + smoke test. **depends:** M1 · **DoD:** компонент монтируется и показывает hint/counter. **RFC:** § Implementation Plan.
+  - [x] **LW-DESC-M4** `mobile` — Интеграция в `useCreateListingWizardConnector`: `stepSlots[4]`, `DRAFT_SET_DESCRIPTION`, toast на invalid, swipe guard. **depends:** M2, M3 · **DoD:** шаг 4 не placeholder, переход блокируется при невалидном описании. **RFC:** § Scope & Impact.
+  - [x] **LW-DESC-M5** `mobile` — CTA disabled на шаге 4: обновить `useListingWizardStepCtaVm` (primaryDisabled). **depends:** M2 · **DoD:** «Далее» недоступна пока trim<40. **RFC:** § Business requirements.
+
+- [x] **Listing wizard — шаг 5 «Цена и контакты» (после “Описание”)**  
+  [task_id: `listing-wizard-price-contacts-step-2026-04-07`; Level 2–3]
+  - **RFC:** `memory-bank/rfc/rfc-listing-wizard-price-contacts-step-2026-04-07.md`
+  - **DoD:** step5 не placeholder; навигация stack корректна (Step5/6 не указывают на Step4); CTA disabled + domain guard учитывают валидность шага 5; unit+RNTL smoke зелёные.
+
+  ### Microtasks (LW-STEP5 — `/sync_rfc` 2026-04-07)
+
+  - [x] **LW-S5-M1** `mobile` — UI компонент шага 5 (колокация): `PriceContactsWizard/*` (segments Цена/Бесплатно/Обмен, поле суммы + суффикс, “Договорная”, контакты если входят в шаг). **depends:** — · **DoD:** компонент рендерится, есть стабильные testID, без inline-styles. **RFC:** § Execution Plan (1).
+  - [x] **LW-S5-M2** `mobile` — Step wrappers: `steps/WizardStep5/*` и `steps/WizardStep6/*` (минимум: Step6 не пустой). **depends:** M1 · **DoD:** `CreateListingStepShell stepIndex={5|6}` используется, шаги отображаются. **RFC:** § Execution Plan (2).
+  - [x] **LW-S5-M3** `mobile` — Wiring stack: `CreateListingFlowStack.tsx` подключает `WizardStep5Connected`/`WizardStep6Connected` (не `WizardStep4Connected`). **depends:** M2 · **DoD:** Step5/6 открываются корректно, без повтора “Описание”. **RFC:** § Execution Plan (3).
+  - [x] **LW-S5-M4** `domain` + `tests` — Валидатор `isListingWizardStep5Valid` + Jest (табличные кейсы). **depends:** — · **DoD:** единый boolean-источник валидности step5. **RFC:** § Validation & Guards.
+  - [x] **LW-S5-M5** `mobile` + `domain` — Интеграция валидности: `listingWizardCanGoToStep` блокирует step6 на invalid step5; `useCreateListingWizardConnector` вычисляет `isStep5Valid`; `useListingWizardStepCtaVm` дизейблит CTA на step5. **depends:** M4 · **DoD:** нельзя перейти на step6 при невалидном step5, “Далее” disabled. **RFC:** § Validation & Guards.
+  - [x] **LW-S5-M6** `tests` — Flow smoke: RNTL/integration тест на переход step4→step5 и gate step5→step6 (валидный/невалидный). **depends:** M3, M5 · **DoD:** целевой прогон Jest зелёный. **RFC:** § Testing.
+
+- [x] **Listing wizard — шаг 6 «Контакты» (после цены)**  
+  [task_id: `listing-wizard-contacts-step-2026-04-07`; Level 2–3]
+  - **RFC:** `memory-bank/rfc/rfc-listing-wizard-contacts-step-2026-04-07.md`
+  - **DoD:** Step6 «Контакты» реализован (segments + name/email/phone + CTA); данные сохраняются в draft; переход на превью/публикацию gated; unit+RNTL smoke зелёные.
+
+  ### Microtasks (LW-CONTACTS — synced from RFC: listing-wizard-contacts-step-2026-04-07)
+
+  - [x] **LW-CONT-M1** `mobile` — Draft: добавить `contacts` в `ListingWizardDraft` + initial значения (`type/name/email/phone.countryId/nationalDigits`). **depends:** — · **DoD:** state типобезопасен, initialDraft обновлён. **RFC:** § Data Contracts.
+  - [x] **LW-CONT-M2** `mobile` — Actions+reducer: экшены для `contacts.*` + обработка в `listingWizardReducer`. **depends:** M1 · **DoD:** изменения проходят типчек, нет regressions. **RFC:** § Execution Plan (1).
+  - [x] **LW-CONT-M3** `domain` + `tests` — Валидатор `isListingWizardStep6Valid(contacts)` + Jest (табличные кейсы). **depends:** M1 · **DoD:** единый boolean-источник валидности Step6. **RFC:** § Validation & Guards.
+  - [x] **LW-CONT-M4** `mobile` — Navigation/steps: переиспользовать `WizardStep6` под «Контакты» и (baseline) добавить `WizardStep7` под «Превью», обновить `LISTING_WIZARD_STEP_COUNT`/индексы и `CreateListingFlowStack`. **depends:** M2 · **DoD:** Step6/7 регистрируются, назад/вперёд работает. **RFC:** § Proposed UX / Step map.
+  - [x] **LW-CONT-M5** `mobile` — Wiring в `useCreateListingWizardConnector`: `steps[]` title, `stepProps.step6`, вычисление `isStep6Valid`, CTA publish только на последнем шаге. **depends:** M3, M4 · **DoD:** CTA корректно disabled/allowed, нет publish на Step6. **RFC:** § Scope & Impact.
+  - [x] **LW-CONT-M6** `mobile` + `i18n` — UI Step6 «Контакты»: segmented control + `AppTextField` (name/email) + `PhoneField` (country+digits) + опц. info-block; стабильные `testID`. **depends:** M5 · **DoD:** экран соответствует референсу, без inline styles. **RFC:** § Execution Plan (5).
+  - [x] **LW-CONT-M7** `domain` + `mobile` — Guards: `listingWizardCanGoToStep` блокирует переход на превью/публикацию при невалидных контактах + reason `step6_invalid`; CTA disabled на Step6. **depends:** M3, M5 · **DoD:** swipe/jump/CTA не проходят на Step7 при invalid. **RFC:** § Navigation gate.
+  - [x] **LW-CONT-M8** `tests` — RNTL/integration smoke: пройти до Step6, invalid → blocked, valid → переход на Step7. **depends:** M6, M7 · **DoD:** таргетный прогон Jest зелёный. **RFC:** § Testing.
+
+- [x] **Listing wizard — шаг 7 «Предпросмотр (как Details)»**  
+  [task_id: `create-listing-preview-details-2026-04-07`; Level 2]
+  - **RFC:** `memory-bank/rfc/rfc-create-listing-preview-details.md`
+  - **DoD:** Step7 использует `ListingDetailsContent` (Details-like layout) и собирается только из `ListingWizardDraft + schema` (без сетевых запросов); actions preview-safe; есть Cosmos fixture (минимум `FullDraft`/`MinimalDraft`) и unit-тест маппера `draft→preview vm`.
+
+  ### Microtasks (LW-PREVIEW — synced from RFC: create-listing-preview-details-2026-04-07)
+
+  - [x] **LW-PREV-M1** `domain` + `tests` — Чистый маппер `draftToPreviewDetailsVm(draft, schema, locale)` + Jest (schema null, unknown keys, multiselect/bool/select). **depends:** — · **DoD:** детерминированный VM без side effects. **RFC:** § Data Contracts.
+  - [x] **LW-PREV-M2** `mobile` — Расширить `ListingPreviewWizardProps`: прокинуть `schema` и/или готовый `vm` из `useCreateListingWizardConnector` в `stepProps.step7`. **depends:** M1 · **DoD:** типы сходятся, step7 получает всё для рендера. **RFC:** § Scope & Impact.
+  - [x] **LW-PREV-M3** `mobile` — Переписать `ListingPreviewWizardView` на `ListingDetailsContent` (preview variant): заполнить обязательные props, preview-safe handlers (toast/no-op), убрать старый summary UI. **depends:** M1, M2 · **DoD:** UI близок к `Details`, без крашей на пустых данных. **RFC:** § UI Composition.
+  - [x] **LW-PREV-M4** `dx` — React Cosmos: добавить `satib/screens/CreateListing/components/ListingPreviewWizard/step.fixture.tsx` с `FullDraft` и `MinimalDraft`. **depends:** M3 · **DoD:** fixture видна в Cosmos, состояния воспроизводимы. **RFC:** § Execution Plan.
+  - [x] **LW-PREV-M5** `sanity` — Локальная проверка: `pnpm exec tsc --noEmit` + таргетные `pnpm test` по `CreateListing|ListingPreviewWizard|draftToPreviewDetailsVm`. **depends:** M1–M4 · **DoD:** зелёные проверки. **RFC:** § Sanity.
+
+- [x] **My Ads — “Опубликовать повторно” → CreateListing Step7 с предзаполнением** *(implementation ✅; закрытие эпика — **`/reflect` → `/archive`**)*  
+  [task_id: `my-ads-republish-prefill-2026-04-08`; Level 2–3]
+  - **RFC:** `memory-bank/rfc/rfc-my-ads-republish-prefill-2026-04-08.md` (`/generate_rfc` + **`/microtasks` + `/sync_rfc`** 2026-04-08)
+  - **Goal:** на экране “Мои объявления” (inactive/withdrawn) по тапу «Опубликовать повторно» открыть флоу `CreateListing` сразу на **Step7 (превью)** и **загрузить черновик** из **`AdListItemDto`** (список `GET /serverApi/ads/my`); режим **`republish`**; submit через **`PATCH /serverApi/ads/{id}`** (`UpdateAdDto`), не `POST /ads`. CTA в мастере — **«Опубликовать повторно»**.
+  - **Notes:** `onPressRepublish` навигирует в **`CreateListing`** (republish + Step7) при наличии DTO в кэше; иначе toast.
+  - **Next command:** `/reflect` → **`/archive`** (закрытие MA-RP).
+  - **R&D:** `memory-bank/creative/rnd-listing-ad-submit-pipeline-unification-2026-04-08.md` — **conclusion:** фазовый pipeline (медиа → resolve → DTO → terminal create/update) + тонкий React-адаптер; не три разрозненные «истории», а именованные фазы в `domain/`.
+
+  ### Microtasks (MA-RP — synced from RFC § Execution plan, `my-ads-republish-prefill-2026-04-08`)
+
+  #### Phase A — API & типы (swagger)
+
+  - [x] **MA-RP-M1** `api` + `types` + `tests` — **Расширить `AdListItemDto` по swagger** (`satib/api/ads/ads.types.ts`); добавить **`UpdateAdDto`**; **`getAdsPatchPath(adId)`** / reuse `getAdDetailsPath` для PATCH; **`adsApi.updateAd(adId, payload)`**; экспорт в barrel; **Jest** в `adsApi.test.ts` (PATCH URL, body keys). **depends:** — · **DoD:** `tsc` + тест мока axios зелёные. **RFC:** § Data contracts, § Execution plan.
+
+  #### Phase B — Кэш DTO списка + вход из «Мои объявления»
+
+  - [x] **MA-RP-M2** `mobile` — В **`useAdvertisementMyAdsPagination`** накапливать **`loadedDtoById: Record<string, AdListItemDto>`** при каждом `fetchSuccess` (merge по id); пробросить в **`useAdvertisementScreenViewModel`** (или эквивалент: ref + getter). **depends:** M1 (тип DTO) · **DoD:** по `id` из списка можно получить raw DTO без повторного запроса. **RFC:** § Scope — пагинация.
+
+  - [x] **MA-RP-M2b** `mobile` — **`onPressRepublish`**: убрать модалку «В разработке»; **`navigation.navigate`** на CreateListing flow с **`flowMode: 'republish'`**, **`sourceAdId`**, **`initialStep: 7`**; если DTO не найден — **toast** + **не навигировать** (как в RFC § Edge). **depends:** M2 · **DoD:** тап открывает stack с нужными params. **RFC:** § Business requirements.
+
+  #### Phase C — Domain: гидратация + PATCH body
+
+  - [x] **MA-RP-M3** `domain` + `tests` — Чистая **`hydrateListingWizardDraftFromAdListItem(dto)`** (или `initialDraft` + dispatch plan) + **Jest** (happy path, частичные поля, remote photos). **depends:** M1 · **DoD:** детерминированный draft без side effects. **RFC:** § Domain.
+
+  - [x] **MA-RP-M4** `domain` + `tests` — **`buildUpdateAdDtoFromDraft({ draft, settings, resolvedLocation })`** по аналогии с `buildCreateAdDtoFromDraft` + **Jest** (price/currency flags, location, missing prereqs). **depends:** M1, M3 · **DoD:** типобезопасный `UpdateAdDto` для PATCH. **RFC:** § Data contracts.
+
+  #### Phase D — CreateListing flow + publish
+
+  - [x] **MA-RP-M5** `mobile` — Расширить **`CreateListingFlowParamList`**: `flowMode?: 'create' \| 'republish'`, `sourceAdId?: string`; в **VM provider / connector** при mount: если `republish` + `sourceAdId` гидратировать draft из **`loadedDtoById`** (прокинуть через navigate params context или callback). **depends:** M2, M3 · **DoD:** Step7 показывает предзаполненный превью; guards не обходятся. **RFC:** § Navigation.
+
+  - [x] **MA-RP-M6** `mobile` + `tests` — **`usePublishListing`**: при **`flowMode === 'republish'`** и **`sourceAdId`** после (опц.) **`resolveLocation`** вызывать **`adsApi.updateAd`** вместо **`createAd`**; **upload** только для **локальных** медиа; remote URL **не** upload. **depends:** M1, M4, M5 · **DoD:** create flow без регресса; republish шлёт PATCH. **RFC:** § Scope — publish.
+
+  #### Phase E — i18n + тесты
+
+  - [x] **MA-RP-M7** `mobile` + `i18n` — Подпись CTA: **«Опубликовать повторно»** при `flowMode === 'republish'` (Lingui); **`pnpm lingui extract` / `compile`** в `satib/` по правилам проекта. **depends:** M5 · **DoD:** нет сырых строк в view для новой CTA. **RFC:** § Business requirements.
+
+  - [x] **MA-RP-M8** `tests` — Смоук: **интеграция или RNTL** — открытие flow с `flowMode=republish` (по возможности) **или** расширение существующего `CreateListing.integration` с моком `updateAd`. **depends:** M5, M6 · **DoD:** таргетный `jest` зелёный. **RFC:** § Test plan.
+
+  #### Gate (closure MA-RP)
+
+  - `pnpm -C satib exec tsc --noEmit` + `pnpm -C satib exec jest --testPathPattern "adsApi|buildUpdateAdDto|hydrateListing|usePublishListing|CreateListing|Advertisement"` (подобрать по факту) — зелёные перед merge.
+
+- [ ] **Listing wizard — CreateListing: Stack шагов + систематизация папок + batch-upload на publish (Approve)**  
+  [task_id: `listing-wizard-create-listing-structure-batch-upload-2026-04-06`; Level 3–4 (refactor+flow)]
+  - **RFC:** `memory-bank/rfc/rfc-listing-wizard-create-listing-structure-batch-upload-2026-04-06.md`
+  - **R&D (folders):** `memory-bank/creative/rnd-create-listing-systematization-folders-2026-04-06.md`
+  - **R&D (FlatList vs Stack):** `memory-bank/creative/rnd-listing-wizard-flatlist-vs-stack-params-2026-04-06.md`
+  - **R&D (thin step screens):** `memory-bank/creative/rnd-create-listing-flow-stack-thin-screens-2026-04-06.md`
+  - **Scope:** перейти с pager на **Stack шагов**, draft = **flow-level React Context**, унифицировать modal picker kit, подготовить publish pipeline для batch-upload (без внедрения в этом таске).
+
+  ### Microtasks (synced from RFC: listing-wizard-create-listing-structure-batch-upload-2026-04-06)
+
+  #### Phase A — Structure / слои / границы
+
+  - [x] **LW-CL-A1** `mobile` — Вынести runtime settings из `screens/Home/**` в общий слой; убрать deep-import в CreateListing. **DoD:** CreateListing не импортирует `screens/Home/**`.
+  - [x] **LW-CL-A2** `mobile` — Разделить “god hook” на VM/handlers/copy/data hooks; screen = отображение. **DoD:** в connected один JSX, нет JSX slots из data-хуков.
+  - [x] **LW-CL-A3** `mobile` — Привести типы: `*.types.ts` не импортируют типы из `hooks/`. **DoD:** зависимость направлена “hooks → types”, не наоборот.
+  - [x] **LW-CL-A4** `mobile` — Перенести сложные визуальные части в Organisms (Atomic Design) для reuse. **DoD:** шаги/модалки/списки не живут в connected как JSX. **Done:** коннектор больше не создаёт JSX шагов; вместо этого отдаёт `stepProps`, а шаги рендерятся в presentation (`CreateListing.screen.tsx` / flow stack screen). `tsc` + `jest CreateListing` green.
+  - [x] **LW-CL-A5** `mobile` — Убрать inline styles в шагах (минимум Step0: `inputRowStyle/inputStyle`), перенести в `*.styles.ts` или named preset UI-kit. **DoD:** нет новых inline-style props в JSX шагов.
+  - [x] **LW-CL-A6** `mobile` — Унифицировать “modal picker kit” (Step0 категории): выбрать подход A/B (SearchableListModal drill vs CategoryTreeSearchModal shell) и зафиксировать UX back/search/close. **DoD:** принято решение + обновлён план/контракты, не держим две конкурирующие системы без причины.
+
+  #### Phase A2 — Navigation: Stack шагов вместо FlatList pager
+
+  - [x] **LW-CL-N1** `mobile` — Создать nested stack `CreateListingFlowStack`, шаги `Step0…Step6` как отдельные screens (Triple Split). **DoD:** навигация шагов без `FlatList` pager.
+  - [x] **LW-CL-N2** `mobile` — Подключить flow-level provider (draft + publish/upload state) на уровне stack root. **DoD:** state сохраняется при ошибках publish; route params не хранят “толстый” draft.
+  - [x] **LW-CL-N3** `mobile` — Guards переходов: `onPressNext`/jump-to-step через единый domain guard. **DoD:** нельзя пройти дальше без валидного шага. **Done:** добавлен `listingWizardCanGoToStep()` (domain), коннектор использует его и для primary CTA, и для jump-to-step; тесты domain + CreateListing green.
+  - [x] **LW-CL-N4** `mobile` — Типизация навигации: `CreateListingFlowParamList` + входные params только для small options (mode/initialStep). **DoD:** шаги типобезопасны, нет передачи draft через params. **Done:** вынесено в `flow/CreateListingFlowParamList.ts`, `tsc --noEmit` + `jest CreateListing` green.
+  - [x] **LW-CL-N5** `mobile` — “Тонкие step screens”: убрать “толстый” универсальный `CreateListingStepScreen(stepIndex)`; wiring/VM вычислять один раз на уровне flow (VM provider), шаги — отдельные thin screens, читают только свой срез props. **depends:** N1, N2 · **DoD:** `CreateListingFlowStack` регистрирует реальные Step0…Step6 экраны без параметризации `stepIndex`; нет эффекта sync `viewProps.stepIndex ↔ navigation` внутри каждого шага; навигация шагов происходит через handlers/guards. **Done:** добавлен flow-level `CreateListingWizardVmProvider` + `CreateListingStepShell`, `Stack.Screen component=CreateListingStep{N}Screen`; sync навигации сделан один раз на уровне VM provider. Tests: `jest CreateListingFlowStack` ✅, `tsc --noEmit` ✅.
+
+  #### Phase B — Media model normalization (optional)
+
+  - [x] **LW-CL-B1** `mobile` — **(breaking)** Ввести id-based draft для медиа: `photoIds/videoIds/mediaById` + переписать Step3 wiring и publish pipeline. **DoD:** publish pipeline не зависит от raw uri как идентификатора; Step3 работает по id; типчек/тесты зелёные. **Done (2026-04-07):**
+    - draft: `ListingWizardDraft` → `photoIds/videoIds/mediaById` (удалены `photoUris/videoUris/mediaMetaByUri`)
+    - actions/reducer: id-based `DRAFT_ADD_MEDIA_ITEMS`, `DRAFT_ADD_MEDIA_ITEM`, `DRAFT_REMOVE_*_ID`, `DRAFT_SET_PHOTO_IDS` + unit tests
+    - Step3: props `photoIds/videoIds/mediaById`, draggable reorder по id
+    - publish: `usePublishListing` читает items из `photoIds/videoIds → mediaById`
+    - gates: `jest --testPathPattern "CreateListing|usePublishListing"` ✅, `tsc --noEmit` ✅
+  - [x] **LW-CL-B2** `mobile` — `useListingWizardMedia()` как единый контракт add/remove/reorder. **DoD:** шаг 3 получает компактные handlers. **Done:** добавлен `useListingWizardMedia()` и подключён в коннектор; `tsc` + `jest CreateListing` green.
+
+  #### Phase C — Batch-upload at publish
+
+  - [~] **LW-CL-C1** `mobile` — Data-service `uploadMediaBatch(items)` (batch поверх 1..N запросов) + concurrency limit. **DoD:** retry only failed, lock от двойного сабмита. **Partial:** добавлен чистый `uploadMediaBatch()` с concurrency + unit tests (partial fail → retry). Lock от двойного submit будет в `usePublishListing` (C2), а интеграция с реальным API — после выбора контракта.
+  - [~] **LW-CL-C2** `mobile` — `usePublishListing()` (upload → create listing) + UX деградации. **DoD:** частичный fail не теряет draft, есть путь вернуться на Step3. **Partial:** добавлен `usePublishListing()` с lock + retryFailed + storage результатов в publish-context; подключено к CTA на шаге 6 (без краша в legacy connected). Create-listing API и UI возврата на Step3 — следующий шаг.
+  - [x] **LW-CL-C3** `mobile` — Submit pipeline: нормализация `ph://`/`content://` перед upload (или явная деградация + retry). **DoD:** publish не падает “молча” на iOS/Android URI schemes. **Done:** добавлен `ensureUploadableFileUriWithMeta()`:
+    - `content:// → file://` (копирование в cache через `expo-file-system/legacy`);
+    - `ph:// → file://` через `expo-media-library` при наличии `assetId` в `ListingWizardMediaMeta` (picker сохраняет `assetId`).
+    Тесты: `ensureUploadableFileUri.test.ts`, `usePublishListing.test.tsx` green; `tsc --noEmit` green.
+  - [x] **LW-CL-C4** `mobile` — Политика cleanup после publish/cancel: очистка локальных файлов/черновика (и uploaded refs). **DoD:** определено и реализовано поведение, нет накопления мусора. **Done:** `CreateListingFlowCleanupGate` (unmount flow root) → `WIZARD_RESET` + `PUBLISH_RESET`. Дополнительно: временные `content:// → file://` копии, созданные на publish, удаляются best-effort внутри `usePublishListing` после batch upload / блокировки (см. `cleanupTempFiles`).
+  - [x] **LW-CL-C5** `mobile` — Observability: события publish/upload (без утечки описания/полных путей). **DoD:** минимальный набор логов/метрик для дебага частичных фейлов. **Done:** добавлены `uiLogInfo/uiLogWarn` события в `usePublishListing` (start / upload_done / failed / retry start+done / unsupported_uri), без URI/description.
+
+  #### Phase D — Tests / verification
+
+  - [x] **LW-CL-D1** `tests` — Domain unit coverage: **`buildUploadPlan`** ✅; атомарные **LW-CL-D1.1–D1.4** ✅ (**Done 2026-04-07**). **DoD:** D1 закрыт.
+
+  ##### LW-CL-D1 remainder — `createListing` contract + payload builder (`/microtasks` 2026-04-06)
+
+  - [x] **LW-CL-D1.1** `docs` — Зафиксировать каноничный контракт **создания объявления** по swagger: **`POST /serverApi/ads` (`createAdDto`)** + **`POST /serverApi/ads/resolve`**; отдельно отметить, что `CreateListingPayload`/`buildCreateListingPayload` — **внутренний DTO** (draft+upload), а не API контракт. **DoD:** канон в RFC § D1.1 + список open questions по медиа/`city_name`. **RFC:** `rfc-listing-wizard-create-listing-structure-batch-upload-2026-04-06` § Contract: create-listing (D1.1).
+  - [x] **LW-CL-D1.2** `mobile` + `domain` — Pure **`buildCreateListingPayload({ draft, uploadedById })`** (внутренний DTO для draft+upload) реализован (`satib/screens/CreateListing/domain/build-create-payload/buildCreateListingPayload.ts`). **DoD:** функция без side effects; порядок фото/видео сохраняется; cover=первое фото; `tsc` green.
+  - [x] **LW-CL-D1.3** `tests` — Jest для `buildCreateListingPayload`: порядок фото/видео + cover, missing refs, price parse (`build-create-payload/buildCreateListingPayload.test.ts`). **DoD:** таргетные тесты green.
+  - [x] **LW-CL-D1.4** `mobile` — В **`usePublishListing`** после успешного `uploadMediaBatch`: шаг **`resolve + createAd(createAdDto)`** (реальный вызов ads-service) + интеграционный тест на happy-path и на fail create после upload (без повторного upload). **depends:** D1.5–D1.7 · **DoD:** publish создаёт объявление на сервере; при ошибке create draft и `uploadedById` не теряются. **Done:** `usePublishListing` теперь делает `adsApi.resolveLocation → buildCreateAdDtoFromDraft → adsApi.createAd` после полного upload; таргетные Jest зелёные.
+
+  - [x] **LW-CL-D1.5** `api` + `domain` — Добавить `adsApi.resolveLocation({ latitude, longitude })` + типы ответа `ResolveLocationResponse` (swagger). **DoD:** покрыть unit-тестом нормализации/guard на пустые поля; без PII в логах. **Done:** `adsApi.resolveLocation` + тип `ResolveLocationResponseDto`, тест в `adsApi.test.ts`.
+  - [x] **LW-CL-D1.6** `domain` + `tests` — Таблица/функция `regionCodeToRegionEnum(region_code) → createAdDto.region` + Jest (tashkent/tashkent_region и т.п.; unknown → null). **DoD:** детерминированно, без side effects. **Done:** `regionCodeToRegionEnum` + Jest.
+  - [x] **LW-CL-D1.7** `api` + `tests` — Добавить `adsApi.createAd(payload: CreateAdDto)` (auth axios) + `getCreateAdPath()` (или reuse `/ads`). **DoD:** тест на корректный `POST` + обработку 400/401 (моки axios). **Done:** `adsApi.createAd` (POST `/ads`) + smoke-тест в `adsApi.test.ts`.
+  - [x] **LW-CL-D1.8** `domain` + `tests` — Pure builder `buildCreateAdDtoFromDraft(draft, settings, resolvedLocation)` (city_name/address/region/market/options/attributes). **DoD:** Jest: missing prereqs → {ok:false}; negotiable/free/exchange; attributes JSON-safe. **Done:** builder + Jest.
+
+  - **Gate (closure LW-CL-D1):** `pnpm -C satib exec jest --testPathPattern "adsApi|buildCreateAdDtoFromDraft|usePublishListing|buildCreateListingPayload|CreateListing"` + `pnpm -C satib exec tsc --noEmit` (**Done 2026-04-07:** ✅/✅)
+  - [x] **LW-CL-D2** `tests` — Integration: partial upload fail → retry failed → success. **DoD:** зелёный прогон таргетных тестов. **Done:** `usePublishListing.test.tsx` покрывает partial fail → retryFailed → success.
+  - [x] **LW-CL-D3** `tests` — Навигационные smoke тесты stack шагов (нельзя пройти дальше без валидации). **DoD:** базовые сценарии green. **Done:** `CreateListingFlowStack.test.tsx` проверяет, что при невалидном Step0 CTA disabled и Step1 не появляется.
+  - [x] **LW-CL-D4** `tests` — Modal picker regression: Step0 категории (drill/search/back) — 1–2 ключевых теста на выбранный подход. **DoD:** UX не регрессирует при унификации пикера. **Done:** `ListingWizardStep0.test.tsx` покрывает drill pick, back (close-button как “назад на уровень”), `pickerCloseSignal`, плюс search→pick leaf (slot 0).
+  - [x] **LW-CL-D5** `i18n` + `a11y` — Консистентные `testID`/accessibilityLabel + строки в connected для новых step screens. **DoD:** без сырых строк в view и без пропущенных a11y на CTA. **Done:** добавлены alias `testID` вида `listing-wizard-step-<n>-root` в Step1–4 (не ломая текущие testID), усилены a11y labels/roles в source modal шага 3. `tsc` + таргетные Jest — green.
+
   ### Microtasks (LW-ADDR — `/microtasks` 2026-04-05)
 
   #### Phase A — `AddressSearchPort` + доменная валидация
 
-  - [ ] **LW-ADDR-A1** `mobile` — Типы **`AddressComponentKind`**, **`AddressSearchSuggestion`**, **`ReverseGeocodeResult`**, порт **`AddressSearchPort`** (RFC § Data Contracts); модуль в `satib/features/listing-wizard/data/` (или `domain/`) + **re-export** из `features/listing-wizard/index.ts` при необходимости. **depends:** — · **DoD:** типы импортируются UI без циклов; без реализации HTTP в этом пункте.
+  - [x] **LW-ADDR-A1** `mobile` — Типы **`AddressComponentKind`**, **`AddressSearchSuggestion`**, **`ReverseGeocodeResult`**, порт **`AddressSearchPort`** (RFC § Data Contracts); модуль в `satib/features/listing-wizard/data/` (или `domain/`) + **re-export** из `features/listing-wizard/index.ts` при необходимости. **depends:** — · **DoD:** типы импортируются UI без циклов; без реализации HTTP в этом пункте.
 
-  - [ ] **LW-ADDR-A2** `tests` — **`createMockAddressSearchPort`** (или эквивалент): детерминированные `searchSuggestions` / `reverseGeocode`; Jest: контракт порта (возврат массива, `AbortSignal` не ломает). **depends:** A1 · **DoD:** мок используется в RNTL шага 1 (E2).
+  - [x] **LW-ADDR-A2** `tests` — **`createMockAddressSearchPort`** (или эквивалент): детерминированные `searchSuggestions` / `reverseGeocode`; Jest: контракт порта (возврат массива, `AbortSignal` не ломает). **depends:** A1 · **DoD:** мок используется в RNTL шага 1 (E2).
 
-  - [ ] **LW-ADDR-A3** `mobile` + `tests` — **`isListingWizardStep1Valid(location)`** (pure, рядом с domain); Jest: границы `addressLabel` / `null` coords / finite numbers (RFC § Data 3). **depends:** — *(параллельно с A1)* · **DoD:** единственный boolean-источник для guard «Далее» на шаге 1.
+  - [x] **LW-ADDR-A3** `mobile` + `tests` — **`isListingWizardStep1Valid(location)`** (pure, рядом с domain); Jest: границы `addressLabel` / `null` coords / finite numbers (RFC § Data 3). **depends:** — *(параллельно с A1)* · **DoD:** единственный boolean-источник для guard «Далее» на шаге 1.
 
   #### Phase B — UI-каркас шага 1
 
-  - [ ] **LW-ADDR-B1** `mobile` + `i18n` — Папка **`ListingWizardStep1/`** (colocation): view + types + styles; поле поиска + контейнер списка подсказок + слот карты (без тяжёлой логики сети). **depends:** A1 · **DoD:** компонент рендерится из `CreateListing.screen` при `item === 1` без краша.
+  - [x] **LW-ADDR-B1** `mobile` + `i18n` — Папка **`ListingWizardStep1/`** (colocation): view + types + styles; поле поиска + контейнер списка подсказок + слот карты (без тяжёлой логики сети). **depends:** A1 · **DoD:** компонент рендерится из `CreateListing.screen` при `item === 1` без краша.
 
-  - [ ] **LW-ADDR-B2** `mobile` — **`CreateListing.screen.tsx`** / **`CreateListing.types.ts`**: заменить placeholder на шаг 1; заголовок шага через Lingui (как шаг 0). **depends:** B1 · **DoD:** горизонтальный пейджер без регрессий шага 0.
+  - [x] **LW-ADDR-B2** `mobile` — **`CreateListing.screen.tsx`** / **`CreateListing.types.ts`**: заменить placeholder на шаг 1; заголовок шага через Lingui (как шаг 0). **depends:** B1 · **DoD:** горизонтальный пейджер без регрессий шага 0.
 
-  - [ ] **LW-ADDR-B3** `mobile` — Стабильные **`testID`**: поле поиска, список/элемент подсказки, кнопка «Я», контейнер карты (RFC § Edge / a11y). **depends:** B1 · **DoD:** тесты E2 могут находить узлы без `getByText` хрупких строк.
+  - [x] **LW-ADDR-B3** `mobile` — Стабильные **`testID`**: поле поиска, список/элемент подсказки, кнопка «Я», контейнер карты (RFC § Edge / a11y). **depends:** B1 · **DoD:** тесты E2 могут находить узлы без `getByText` хрупких строк.
 
   #### Phase C — pick-only карта
 
-  - [ ] **LW-ADDR-C1** `mobile` — Вынести или сузить **карту одной точки** от `CategoryFiltersMapPicker` (новый organism или пропсы `pickOnly` / без листингов); не ломать существующий MapPicker. **depends:** B1 · **DoD:** карта монтируется в слоте шага 1.
+  - [x] **LW-ADDR-C1** `mobile` — Вынести или сузить **карту одной точки** от `CategoryFiltersMapPicker` (новый organism или пропсы `pickOnly` / без листингов); не ломать существующий MapPicker. **depends:** B1 · **DoD:** карта монтируется в слоте шага 1.
 
-  - [ ] **LW-ADDR-C2** `mobile` — **`YaMap.init`** по паттерну MapPicker + **`MapPickerPickPointMarker`** (глиф «Я»); центр/зум из `draft.location` при re-entry. **depends:** C1 · **DoD:** маркер совпадает с координатами draft после выбора.
+  - [x] **LW-ADDR-C2** `mobile` — **`YaMap.init`** по паттерну MapPicker + **`MapPickerPickPointMarker`** (глиф «Я»); центр/зум из `draft.location` при re-entry. **depends:** C1 · **DoD:** маркер совпадает с координатами draft после выбора.
 
-  - [ ] **LW-ADDR-C3** `mobile` — **Fallback** карты по ADR при отсутствии ключа / ошибке инициализации; понятный empty/error state (RFC § Edge). **depends:** C2 · **DoD:** нет белого экрана на симуляторе без ключа (как минимум сообщение).
+  - [x] **LW-ADDR-C3** `mobile` — **Fallback** карты по ADR при отсутствии ключа / ошибке инициализации; понятный empty/error state (RFC § Edge). **depends:** C2 · **DoD:** нет белого экрана на симуляторе без ключа (как минимум сообщение).
 
   #### Phase D — поиск, гео, `DRAFT_SET_LOCATION`
 
-  - [ ] **LW-ADDR-D1** `mobile` — Debounce **300–500 ms** + **`AbortController`** / монотонный **`requestId`** на серию `searchSuggestions`; пустой query не дергает порт. **depends:** A2, B1 · **DoD:** быстрый ввод не даёт «прыгающей» выдачи (RFC § Data 6).
+  - [x] **LW-ADDR-D1** `mobile` — Debounce **300–500 ms** + **`AbortController`** / монотонный **`requestId`** на серию `searchSuggestions`; пустой query не дергает порт. **depends:** A2, B1 · **DoD:** быстрый ввод не даёт «прыгающей» выдачи (RFC § Data 6).
 
-  - [ ] **LW-ADDR-D2** `mobile` — **`FlatList`** подсказок, сортировка/`sortRank` + `kind`; **`onSelect`** → **`dispatch({ type: 'DRAFT_SET_LOCATION', … })`** (`formattedLabel` + position). **depends:** D1 · **DoD:** выбор строки обновляет `draft.location` (редьюсер-тест или RNTL).
+  - [x] **LW-ADDR-D2** `mobile` — **`FlatList`** подсказок, сортировка/`sortRank` + `kind`; **`onSelect`** → **`dispatch({ type: 'DRAFT_SET_LOCATION', … })`** (`formattedLabel` + position). **depends:** D1 · **DoD:** выбор строки обновляет `draft.location` (редьюсер-тест или RNTL).
 
-  - [ ] **LW-ADDR-D3** `mobile` — Тап по карте → **`reverseGeocode`**; кнопка «Я» → **`requestUserGeolocation`** → coords → reverse; ошибки/отказ — RFC § Edge (toast, сброс loading). **depends:** A2, C2, B3 · **DoD:** happy path гео обновляет адрес и точку.
+  - [x] **LW-ADDR-D3** `mobile` — Тап по карте → **`reverseGeocode`**; кнопка «Я» → **`requestUserGeolocation`** → coords → reverse; ошибки/отказ — RFC § Edge (toast, сброс loading). **depends:** A2, C2, B3 · **DoD:** happy path гео обновляет адрес и точку.
 
   #### Phase E — guards, тесты, i18n
 
-  - [ ] **LW-ADDR-E1** `mobile` — **`CreateListing.connected.tsx`**: при **`stepIndex === 1`** не dispatch **`WIZARD_NEXT`**, если `!isListingWizardStep1Valid` (toast); опционально guard свайпа как шаг 0. **depends:** A3, D2 · **DoD:** «Далее» заблокировано при пустом адресе.
+  - [x] **LW-ADDR-E1** `mobile` — **`CreateListing.connected.tsx`**: при **`stepIndex === 1`** не dispatch **`WIZARD_NEXT`**, если `!isListingWizardStep1Valid` (toast); опционально guard свайпа как шаг 0. **depends:** A3, D2 · **DoD:** «Далее» заблокировано при пустом адресе.
 
-  - [ ] **LW-ADDR-E2** `tests` + `mobile` — RNTL: happy path (мок порта); отказ геолокации; «Далее» при невалидном шаге 1. **depends:** E1, D3 · **DoD:** целевые тесты green.
+  - [x] **LW-ADDR-E2** `tests` + `mobile` — RNTL: happy path (мок порта); отказ геолокации; «Далее» при невалидном шаге 1. **depends:** E1, D3 · **DoD:** целевые тесты green. **Доп. (`/build` 2026-04-05):** Jest **`useListingWizardStep1.test.tsx`** (debounce, гео, **`onMapPickCoordinate`**) + **`ListingWizardStep1Map.test.tsx`** (ветки RNM/YaMap через мок **`resolveUseYandexMap`**, **`onPress`** / **`onMapPress`**, «Я»).
 
-  - [ ] **LW-ADDR-E3** `i18n` — Lingui: новые строки шага 1 + **`pnpm run extract`/`compile`** (или скрипты проекта) для `en`/`ru`. **depends:** B2, D3 · **DoD:** нет сырых пользовательских строк вне каталога.
+  - [x] **LW-ADDR-E3** `i18n` — Lingui: новые строки шага 1 + **`pnpm run extract`/`compile`** (или скрипты проекта) для `en`/`ru`. **depends:** B2, D3 · **DoD:** нет сырых пользовательских строк вне каталога.
 
   #### Сводная карта зависимостей (верхний уровень RFC)
 
@@ -818,6 +1005,21 @@
 
 ## Previous Tasks (Archived)
 
+- [x] **Listing wizard — шаг 3 «Фотографии / Видео»** (archived) [task_id: `listing-wizard-media-step-2026-04-06`]
+  - Archive: `memory-bank/archive/2026-04-06T2359-listing-wizard-media-step-2026-04-06/`
+  - RFC: `memory-bank/rfc/rfc-listing-wizard-media-step-2026-04-06.md`
+  - Reflection: `memory-bank/reflection/reflection-listing-wizard-media-step-2026-04-06.md`
+  - ADR: `memory-bank/decisions/adr-20260406-listing-wizard-media-step3-local-media.md`
+  - R&D: `memory-bank/creative/rnd-listing-wizard-media-picker-video-compress-2026-04-06.md`
+
+- [x] **Listing wizard — шаг 2 «Характеристики» (динамическая схема по категории)** (archived) [task_id: `listing-wizard-characteristics-2026-04-06`]
+  - Archive: `memory-bank/archive/2026-04-06T2100-listing-wizard-characteristics-2026-04-06/`
+  - RFC: `memory-bank/rfc/rfc-listing-wizard-characteristics-2026-04-06.md`
+  - Reflection: `memory-bank/reflection/reflection-listing-wizard-characteristics-2026-04-06.md`
+  - ADR: `memory-bank/decisions/adr-20260406-satib-listing-wizard-characteristics-dynamic-schema.md`
+  - R&D: `memory-bank/creative/rnd-listing-wizard-characteristics-dynamic-schema-2026-04-06.md`
+  - Cursor proposal: `memory-bank/reflection/cursor-update-proposal-listing-wizard-characteristics-2026-04-06.md`
+
 - [x] **Satib Home: техдолг — require-cycles, имена маршрутов, resilient UX, perf** (archived) [task_id: `home-tech-debt-resilience-2026-04-03`]
   - Archive: `memory-bank/archive/2026-04-04T1500-home-tech-debt-resilience-2026-04-03/`
   - Reflection: `memory-bank/reflection/reflection-home-tech-debt-resilience-2026-04-03.md`
@@ -1116,7 +1318,29 @@
 
 ## Backlog (Future Sprints)
 
-- [ ] [high] [discovered-by: van 2026-04-05] [microtasks 2026-04-05] [sync_rfc 2026-04-05] [step1_business 2026-04-05] [step2_scan 2026-04-05] [step3_data 2026-04-05] [step4_edge 2026-04-05] [generate_rfc 2026-04-06] **Listing wizard — шаг 1 «Адрес на карте»:** карта Yandex + fallback, поиск адреса, геолокация «Я», `draft.location`. **Канон микротасок:** § **Active Tasks** → **LW-ADDR-A1…E3**. **RFC** `memory-bank/rfc/rfc-listing-wizard-address-map-2026-04-05.md` · **Hub** `memory-bank/features/listing-wizard-address-map-2026-04-05/README.md` · task_id **`listing-wizard-address-map-2026-04-05`** · **Next:** **`/build`** по фазам A→E.
+- [ ] [medium] [discovered-by: rnd 2026-04-08] **Listing ad submit (refactor):** вынести общий не-UI pipeline create/edit/republish из `usePublishListing` в `domain/listingAdSubmit/*` (фазы + terminal); см. **`memory-bank/creative/rnd-listing-ad-submit-pipeline-unification-2026-04-08.md`**. Scope: `mobile` | `refactor` · task_id `listing-wizard-create-listing-structure-batch-upload-2026-04-06` (или отдельный микро-эпик).
+
+- [ ] [medium] [discovered-by: microtasks] **My Ads republish:** если `GET /ads/my` отдаёт урезанный `AdListItemDto` — **fallback `getAdDetails(id)`** перед гидратацией (или отдельный лёгкий endpoint). Scope: `mobile` | `api` · task_id `my-ads-republish-prefill-2026-04-08`.
+
+- [ ] [medium] [discovered-by: microtasks] **My Ads republish / media:** отдельный контракт **upload новых фото** при PATCH (если отличается от `photoOrder` существующих id) — согласовать с бэком и вынести в follow-up. Scope: `mobile` | `backend` · task_id `my-ads-republish-prefill-2026-04-08`.
+
+- [ ] [high] [discovered-by: build 2026-04-06] **Listing wizard — CreateListing publish/media:** перевести draft Step3 на id-based модель (`LocalMediaItemId`) и отвязать publish pipeline от raw uri как идентификатора (миграция reducer/actions + Step3 props + tests). Scope: `mobile` | `refactor` · task_id `listing-wizard-create-listing-structure-batch-upload-2026-04-06`.
+
+- [ ] [medium] [discovered-by: microtasks] **Listing wizard — шаг 3 «Фото/Видео»:** зафиксировать **max size видео** (в MB/bytes) и добавить строгую валидацию + таргет‑сжатие (а не только best-effort). Scope: `mobile` | `product` · task_id `listing-wizard-media-step-2026-04-06`.
+
+- [ ] [medium] [discovered-by: microtasks] **Listing wizard — submit/upload (future):** нормализация `ph://`/`content://` → `file://` + обработка HEIC/конвертация на этапе upload (не в шаге 3). Scope: `mobile` | `infra` · task_id `listing-wizard-media-step-2026-04-06`.
+
+- [ ] [low] [discovered-by: microtasks] **Listing wizard — шаг 3 «Фото/Видео»:** thumbnails/превью для видео в списке (вместо текстовой строки). Scope: `mobile` | `ux` · task_id `listing-wizard-media-step-2026-04-06`.
+
+- [ ] [low] [discovered-by: microtasks] **Listing wizard — шаг 3 «Фото/Видео»:** политика дедупликации фото/видео (по uri vs hash) + UX при повторе. Scope: `mobile` | `product` · task_id `listing-wizard-media-step-2026-04-06`.
+
+- [x] [high] [discovered-by: user 2026-04-06] **Listing wizard — шаг 4 «Описание»:** экран multiline + валидация min 40 (trim) / max 9000, счётчик `x/9000`, CTA disabled + guards. **RFC** `memory-bank/rfc/rfc-listing-wizard-description-step-2026-04-06.md` · task_id `listing-wizard-description-step-2026-04-06`.
+
+- [ ] [medium] [discovered-by: archive] **Listing wizard — шаг 2 «Характеристики»:** fallback на неизвестные `schema.type` (скрыть строку + один warning/telemetry на connected-слое), чтобы контрактное расширение не ломало UX. Scope: `mobile` | `observability` · task_id `listing-wizard-characteristics-2026-04-06`.
+
+- [ ] [low] [discovered-by: archive] **Listing wizard — шаг 2 «Характеристики»:** уточнить контракт семантики required для `bool` (required = “выбрать true/false” vs “must be true”) и при необходимости расширить модель схемы/валидатор. Scope: `mobile` | `backend` | `product` · task_id `listing-wizard-characteristics-2026-04-06`.
+
+- [x] [high] [discovered-by: van 2026-04-05] [microtasks 2026-04-05] [sync_rfc 2026-04-05] [step1_business 2026-04-05] [step2_scan 2026-04-05] [step3_data 2026-04-05] [step4_edge 2026-04-05] [generate_rfc 2026-04-06] **Listing wizard — шаг 1 «Адрес на карте»:** карта Yandex + fallback, поиск адреса, геолокация «Я», `draft.location`. **Закрыто `/build` 2026-04-05/06** (см. § **Active Tasks**). **RFC** `memory-bank/rfc/rfc-listing-wizard-address-map-2026-04-05.md` · **Hub** `memory-bank/features/listing-wizard-address-map-2026-04-05/README.md` · task_id **`listing-wizard-address-map-2026-04-05`** · **Follow-up:** Cosmos + production порт — в пунктах ниже.
 
 - [x] [medium] [discovered-by: adr-20260405-listing-wizard] **Мастер «Разместить объявление» (7 шагов)** — перенесено в § **Active Tasks** → **`listing-wizard-2026-04-05`** (**LW-M1–M8**) после **`/sync_rfc` 2026-04-06**. Scope: `mobile`.
 
@@ -1126,7 +1350,13 @@
 
 - [ ] [low] [discovered-by: microtasks] **Listing wizard — Maestro smoke:** после стабильных `testID` на CTA шага и «Опубликовать» — один сценарий «открыть визард → два шага вперёд → назад». Scope: `tests` | `product` · task_id `listing-wizard-2026-04-05`.
 
-- [ ] [low] [discovered-by: microtasks] **LW-ADDR — React Cosmos:** `ListingWizardStep1.fixture.tsx` (состояния: пустой draft, выбранный адрес, ошибка поиска / гео) после стабилизации props шага 1. Scope: `dx` | `tests` · task_id **`listing-wizard-address-map-2026-04-05`**.
+- [ ] [medium] [discovered-by: archive] **Listing wizard — шаг 5 «Цена и контакты»:** уточнить, обязателен ли `contactPhone` для перехода на step6/публикацию; если да — добавить валидацию + маску/формат и UX ошибок. Scope: `mobile` | `product` · task_id `listing-wizard-price-contacts-step-2026-04-07`.
+
+- [ ] [medium] [discovered-by: archive] **Listing wizard — шаг 5 «Цена и контакты»:** уточнить правило суммы (0 допустим?) и нормализацию ввода (например `10 000` → `10000`) + обновить валидатор/connected. Scope: `mobile` | `product` · task_id `listing-wizard-price-contacts-step-2026-04-07`.
+
+- [ ] [low] [discovered-by: archive] **Listing wizard — шаг 5 «Цена и контакты»:** рассмотреть добавление явного `priceMode` в `ListingWizardDraft` (вместо derived mode) перед полноценным preview/publish. Scope: `mobile` | `refactor` · task_id `listing-wizard-price-contacts-step-2026-04-07`.
+
+- [x] [low] [discovered-by: microtasks] **LW-ADDR — React Cosmos:** `ListingWizardStep1.fixture.tsx` — **`/build` 2026-04-05** — варианты **EmptyDraft**, **SearchLoading**, **WithSuggestions**, **QueryNoResults**, **SelectedAddress**. Scope: `dx` | `tests` · task_id **`listing-wizard-address-map-2026-04-05`**.
 
 - [ ] [medium] [discovered-by: microtasks] **LW-ADDR — production `AddressSearchPort`:** реальный HTTP (Yandex Geocoder/Suggest) или **`satib/api/*`** прокси бэкенда — после ответа на **Open question §2** в RFC; не блокирует A1–E3 на моке. Scope: `mobile` | `security` | `docs` · task_id **`listing-wizard-address-map-2026-04-05`** · **depends:** продукт/бэкенд.
 

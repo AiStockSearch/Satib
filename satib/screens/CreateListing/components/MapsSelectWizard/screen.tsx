@@ -107,10 +107,14 @@ const MapsSelectWizardMapInner = forwardRef<View, MapsSelectWizardMapProps>(func
           onMapPress={onYandexPress}
         >
           <YaMarker point={{ lat, lon }} anchor={MAP_PICKER_PICK_POINT_ANCHOR}>
-            <MapPickerPickPointMarker
-              accessibilityHint={markerAccessibilityHint}
-              testID='listing-wizard-step1-pick-marker'
-            />
+            <Pressable
+              accessibilityRole='button'
+              accessibilityLabel={markerAccessibilityHint}
+              onPress={() => onPickCoordinate(lat, lon)}
+              testID='listing-wizard-step1-pick-marker-press'
+            >
+              <MapPickerPickPointMarker accessibilityHint={markerAccessibilityHint} testID='listing-wizard-step1-pick-marker' />
+            </Pressable>
           </YaMarker>
         </YaMap>
       ) : (
@@ -129,8 +133,19 @@ const MapsSelectWizardMapInner = forwardRef<View, MapsSelectWizardMapProps>(func
           }}
           onPress={onRnmPress}
         >
-          <RnmMarker coordinate={{ latitude: lat, longitude: lon }} testID='listing-wizard-step1-pick-marker-rnm'>
-            <MapPickerPickPointMarker accessibilityHint={markerAccessibilityHint} testID='listing-wizard-step1-pick-marker' />
+          <RnmMarker
+            coordinate={{ latitude: lat, longitude: lon }}
+            testID='listing-wizard-step1-pick-marker-rnm'
+            onPress={() => onPickCoordinate(lat, lon)}
+          >
+            <Pressable
+              accessibilityRole='button'
+              accessibilityLabel={markerAccessibilityHint}
+              onPress={() => onPickCoordinate(lat, lon)}
+              testID='listing-wizard-step1-pick-marker-press'
+            >
+              <MapPickerPickPointMarker accessibilityHint={markerAccessibilityHint} testID='listing-wizard-step1-pick-marker' />
+            </Pressable>
           </RnmMarker>
         </MapView>
       )}

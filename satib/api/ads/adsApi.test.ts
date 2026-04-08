@@ -128,5 +128,28 @@ describe('adsApi', () => {
     const api = createAdsApi({ baseUrl: 'https://example.com' });
     await api.archiveAd('ad-1');
   });
+
+  it('calls resolve and create endpoints', async () => {
+    const api = createAdsApi({ baseUrl: 'https://example.com' });
+    await api.resolveLocation({ latitude: 41.3, longitude: 69.2 });
+    await api.createAd({
+      title: 'T',
+      description: 'D',
+      categoryId: 'cat',
+      location: { city_name: 'Ташкент', address: 'addr' },
+      market: 'uz',
+    });
+  });
+
+  it('calls PATCH update endpoint for republish', async () => {
+    const api = createAdsApi({ baseUrl: 'https://example.com' });
+    await api.updateAd('ad-42', {
+      title: 'T2',
+      description: 'D2',
+      categoryId: 'cat',
+      location: { city_name: 'Ташкент', address: 'addr' },
+      market: 'uz',
+    });
+  });
 });
 

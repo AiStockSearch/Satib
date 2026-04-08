@@ -96,5 +96,16 @@ describe('MapsSelectWizard', () => {
     const { getByTestId } = renderStep1();
     expect(getByTestId('listing-wizard-step1-map')).toBeTruthy();
   });
+
+  it('calls onMapPickCoordinate when pick marker is pressed', () => {
+    const onMapPickCoordinate = jest.fn();
+    const { getByTestId } = renderStep1({
+      markerLatitude: 55.7508,
+      markerLongitude: 37.617,
+      onMapPickCoordinate,
+    });
+    fireEvent.press(getByTestId('listing-wizard-step1-pick-marker-press'));
+    expect(onMapPickCoordinate).toHaveBeenCalledWith(55.7508, 37.617);
+  });
 });
 

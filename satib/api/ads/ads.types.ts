@@ -34,6 +34,15 @@ export type AdListItemDto = {
   currency?: string;
   createdAt?: string;
   photos?: AdPhotoDto[];
+  /** Leaf category id (swagger `AdListItemDto`). */
+  categoryId?: string | null;
+  /** Human-readable category label when path is unknown client-side. */
+  category?: string | null;
+  description?: string | null;
+  attributes?: Record<string, unknown> | null;
+  isFree?: boolean;
+  isExchange?: boolean;
+  isNegotiable?: boolean;
 
   // Location-ish fields (schema is richer, but для UI нам нужны только строки).
   addressRaw?: string;
@@ -93,6 +102,100 @@ export type BumpFreeResponseDto = {
 
 export type ArchiveAdResponseDto = {
   status?: AdsServiceAdStatus | string;
+};
+
+// ===== Create / Resolve (submit) =====
+
+export type AdsMarketDto = 'uz' | 'kz' | 'tj';
+
+export type AdsRegionDto =
+  | 'TASHKENT'
+  | 'TASHKENT_REGION'
+  | 'SAMARKAND'
+  | 'BUKHARA'
+  | 'NAMANGAN'
+  | 'FERGANA'
+  | 'ANDIJAN'
+  | 'URGENCH'
+  | 'NUKUS'
+  | 'KHOREZM'
+  | 'KARAKALPAKSTAN'
+  | 'JIZZAKH'
+  | 'SYRDARYA'
+  | 'SURXONDARYO'
+  | 'QASHQADARYO'
+  | 'NAVOIY';
+
+export type AdsCurrencyDto = 'UZS' | 'USD' | 'KZT' | 'TJS' | 'som' | 'tenge' | 'somoni';
+
+export type LocationInputDto = {
+  region_code?: string;
+  region_name?: string;
+  city_name: string;
+  lat?: number;
+  lng?: number;
+  /** legacy */
+  latitude?: number;
+  longitude?: number;
+  address: string;
+  address_raw?: string;
+  geocode_precision?: 'rooftop' | 'entrance' | 'house' | 'street' | 'district' | 'locality' | 'country' | 'unknown';
+  geocode_confidence?: number;
+  manual_coord?: boolean;
+  provider?: string;
+  building_id?: string;
+};
+
+export type CreateAdDto = {
+  title: string;
+  description: string;
+  categoryId: string;
+  price?: number;
+  priceCurrency?: AdsCurrencyDto;
+  region?: AdsRegionDto;
+  market?: AdsMarketDto;
+  isFree?: boolean;
+  isExchange?: boolean;
+  isNegotiable?: boolean;
+  autoBump?: boolean;
+  attributes?: Record<string, unknown>;
+  manual_coord?: boolean;
+  location: LocationInputDto;
+  idempotencyKey?: string;
+  /** legacy контакты (в v1 не используем) */
+  name?: string;
+  surname?: string;
+};
+
+/**
+ * PATCH `/ads/{id}` — частичное обновление (swagger `UpdateAdDto`).
+ * Поля дублируют create там, где применимо; клиент отправляет полный снимок полей, как при create.
+ */
+export type UpdateAdDto = Partial<{
+  title: string;
+  description: string;
+  categoryId: string;
+  price: number;
+  priceCurrency: AdsCurrencyDto;
+  region: AdsRegionDto;
+  market: AdsMarketDto;
+  isFree: boolean;
+  isExchange: boolean;
+  isNegotiable: boolean;
+  autoBump: boolean;
+  attributes: Record<string, unknown>;
+  manual_coord: boolean;
+  location: LocationInputDto;
+  /** Порядок существующих фото по server id (после загрузки новых — их id из upload). */
+  photoOrder: string[];
+}>;
+
+export type ResolveLocationResponseDto = {
+  country_code?: string | null;
+  region_code?: string | null;
+  region_name_ru?: string | null;
+  region_name_uz?: string | null;
+  region_name_tj?: string | null;
 };
 
 // ===== Details (витрина) =====

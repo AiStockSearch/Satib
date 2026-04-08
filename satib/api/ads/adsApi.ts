@@ -7,6 +7,8 @@ import {
   getMyAdsPath,
   getPromoteAdPath,
   getRecommendedAdsPath,
+  getResolveLocationPath,
+  getUpdateAdPath,
 } from '@/api/ads/adsEndpoints';
 import { ConsoleLogger, redactFields } from '@/core/logger';
 import { formatListingPriceText } from '@/utils/formatPrice';
@@ -19,8 +21,11 @@ import type {
   AdDetailsSellerDto,
   ArchiveAdResponseDto,
   BumpFreeResponseDto,
+  CreateAdDto,
   DirectPromoteAdDto,
   PromoteAdResponseDto,
+  ResolveLocationResponseDto,
+  UpdateAdDto,
 } from './ads.types';
 
 type AdsApiDeps = {
@@ -263,6 +268,50 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
     return resp.data;
   }
 
+  async function resolveLocation(params: { latitude: number; longitude: number }): Promise<ResolveLocationResponseDto> {
+    if (shouldLog) logger.info('ads.resolve.request', redactFields({ hasLat: Number.isFinite(params.latitude), hasLng: Number.isFinite(params.longitude) }));
+    const resp = await http.post<ResolveLocationResponseDto>(getResolveLocationPath(), params);
+    if (shouldLog) logger.info('ads.resolve.response', redactFields({ status: resp.status, hasRegionCode: Boolean(resp.data?.region_code) }));
+    return resp.data;
+  }
+
+  async function createAd(payload: CreateAdDto): Promise<unknown> {
+    if (shouldLog) {
+      logger.info(
+        'ads.create.request',
+        redactFields({
+          hasTitle: Boolean(payload?.title),
+          hasCategoryId: Boolean(payload?.categoryId),
+          hasCityName: Boolean(payload?.location?.city_name),
+          hasRegion: Boolean(payload?.region),
+          hasPrice: payload?.price != null,
+          market: payload?.market,
+        }),
+      );
+    }
+    const resp = await http.post(getAdsPath(), payload);
+    if (shouldLog) logger.info('ads.create.response', redactFields({ status: resp.status }));
+    return resp.data;
+  }
+
+  async function updateAd(adId: string, payload: UpdateAdDto): Promise<unknown> {
+    if (shouldLog) {
+      logger.info(
+        'ads.update.request',
+        redactFields({
+          adId,
+          hasTitle: Boolean(payload?.title),
+          hasCategoryId: Boolean(payload?.categoryId),
+          hasCityName: Boolean(payload?.location?.city_name),
+          hasPhotoOrder: Boolean(payload?.photoOrder?.length),
+        }),
+      );
+    }
+    const resp = await http.patch(getUpdateAdPath(adId), payload);
+    if (shouldLog) logger.info('ads.update.response', redactFields({ status: resp.status, adId }));
+    return resp.data;
+  }
+
   return {
     getAds,
     getRecommendedAds,
@@ -271,6 +320,9 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
     promoteAd,
     bumpFree,
     archiveAd,
+    resolveLocation,
+    createAd,
+    updateAd,
   };
 }
 

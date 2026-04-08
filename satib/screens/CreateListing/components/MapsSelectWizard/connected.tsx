@@ -1,15 +1,13 @@
 import { useTheme } from '@shopify/restyle';
 import React, { useCallback, useMemo } from 'react';
-import { ActivityIndicator, FlatList, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, Keyboard, Pressable, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-
-import { AppTextField } from '@/components/Molecules/AppTextField/AppTextField';
 import type { AppRestyleTheme } from '@/theme';
-import { vs } from '@/utils/scale';
+import { ms, vs } from '@/utils/scale';
 
+import { MapsSelectWizardMap } from './screen';
 import { createMapsSelectWizardStyles } from './styles';
 import type { MapsSelectWizardProps } from './types';
-import { MapsSelectWizardMap } from './screen';
 
 export function MapsSelectWizard({
   searchQuery,
@@ -51,7 +49,6 @@ export function MapsSelectWizard({
 
   return (
     <View style={styles.root} testID='listing-wizard-step1-root'>
-      {/* Alias testID для консистентных e2e/smoke тестов (step-<index>-root). */}
       <View testID='listing-wizard-step-1-root' />
       <MapsSelectWizardMap
         markerLatitude={markerLatitude}
@@ -63,13 +60,22 @@ export function MapsSelectWizard({
       />
       <View style={searchOverlayStyle}>
         <View style={styles.searchWrap}>
-          <AppTextField
-            value={searchQuery}
-            onChangeText={onSearchQueryChange}
-            placeholder={copy.searchPlaceholder}
+          <View
             testID='listing-wizard-step1-search'
-            inputProps={{ accessibilityLabel: copy.searchAccessibilityLabel }}
-          />
+            style={{ paddingVertical: 10, paddingHorizontal: 10, backgroundColor: theme.colors.backgroundSurface, borderRadius: 10, flex: 1 }}
+          >
+            <TextInput
+              value={searchQuery}
+              onChangeText={onSearchQueryChange}
+              numberOfLines={3}
+              multiline={true}
+              placeholder={copy.searchPlaceholder}
+              testID='listing-wizard-step1-search.input'
+              accessibilityLabel={copy.searchAccessibilityLabel}
+              style={{ flex: 1, flexWrap: 'wrap', fontSize: ms(14), lineHeight: ms(14), padding: 0, margin: 0 }}
+              onBlur={() => Keyboard.dismiss()}
+            />
+          </View>
         </View>
         {searchLoading ? (
           <ActivityIndicator accessibilityLabel='loading' testID='listing-wizard-step1-search-loading' />

@@ -1,8 +1,19 @@
 # Decision Log
 
-**Updated**: 2026-04-05  
+**Updated**: 2026-04-08  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### R&D (2026-04-08) — `listing-ad-submit-unification`
+
+- **R&D:** `memory-bank/creative/rnd-listing-ad-submit-pipeline-unification-2026-04-08.md` — **conclusion:** централизовать не-UI submit через **фазовый pipeline** (медиа → resolve → DTO → terminal create/update); `usePublishListing` оставить тонким React-адаптером; три отдельных хука без явных фаз — не целевая модель.
+
+### Sync RFC (2026-04-08) — `my-ads-republish-prefill-2026-04-08`
+
+- **RFC:** `memory-bank/rfc/rfc-my-ads-republish-prefill-2026-04-08.md` — **Last synced** 2026-04-08; блок **Document links** (feature-lifecycle); § **Sync patch**; Execution plan = оглавление, SoT микротасок — **`memory-bank/tasks.md`** (**MA-RP-M1…M8**, **MA-RP-M2b**).
+- **Hub:** `memory-bank/features/my-ads-republish-prefill-2026-04-08/README.md` · **contracts:** `memory-bank/features/my-ads-republish-prefill-2026-04-08/contracts.md`
+- **ADR:** — *(после `/build` при необходимости: PATCH republish vs POST create)*
+- **Дальше:** **`/build`** по чеклисту MA-RP.
 
 ### Sync RFC (2026-04-05) — `listing-wizard-2026-04-05` (повторное выравнивание)
 
@@ -31,6 +42,48 @@
 
 - **RFC § Open questions:** таблица трассировки **Q → MA-FU-M\* → раздел `contracts.md`**; у каждого Q1–Q11 строка **Связь**; **Decision log D1–D11** вместо заглушки.
 - **contracts.md:** секции **Edit, Republish, Autorenew, paidStatus, Локализация, Analytics** с TBD-полями под D6–D11.
+
+### Sync RFC (2026-04-06) — `listing-wizard-media-step-2026-04-06`
+
+- **RFC:** `memory-bank/rfc/rfc-listing-wizard-media-step-2026-04-06.md` — **Status: done**, **Last synced** 2026-04-06; зафиксированы решения: `uri+meta` до submit, **несколько видео**, лимит **67 сек**, **best-effort compress**.
+- **Код:** `satib/screens/CreateListing/components/ListingWizardStep3/*`, `satib/hooks/useMediaPicker.ts`, `satib/features/listing-wizard/model/*`, `useCreateListingWizardConnector.tsx`.
+- **Deps:** добавлены `react-native-compressor`, `react-native-draggable-flatlist`.
+- **Verification:** `pnpm run type-check` + целевые Jest по CreateListing/Step3 — зелёные.
+
+### Sync RFC (2026-04-06) — `listing-wizard-description-step-2026-04-06`
+
+- **RFC:** `memory-bank/rfc/rfc-listing-wizard-description-step-2026-04-06.md` — **Status: done**, **Last synced** 2026-04-06; шаг 4 «Описание»: min 40 (trim), max 9000, счётчик `x/9000`, CTA disabled + guards.
+- **Код:** `satib/screens/CreateListing/components/ListingWizardStep4/*`, `satib/screens/CreateListing/hooks/useCreateListingWizardConnector.tsx`, `satib/screens/CreateListing/hooks/useListingWizardStepCtaVm.ts`, `satib/features/listing-wizard/domain/listingWizardStep4Validation.ts`, `satib/features/listing-wizard/constants.ts`, `satib/features/listing-wizard/index.ts`.
+- **Verification:** Jest — `listingWizardStep4Validation.test.ts`, `ListingWizardStep4.test.tsx` — зелёные.
+
+### Reflect (2026-04-06) — `listing-wizard-description-step-2026-04-06`
+
+- **Reflection:** `memory-bank/reflection/reflection-listing-wizard-description-step-2026-04-06.md`
+
+### Reflect (2026-04-06) — `listing-wizard-media-step-2026-04-06`
+
+- **Reflection:** `memory-bank/reflection/reflection-listing-wizard-media-step-2026-04-06.md`
+- [ADR-20260406-listing-wizard-media-step3-local-media](decisions/adr-20260406-listing-wizard-media-step3-local-media.md) — draft хранит `uri+meta`, multi-video, best-effort compress, reorder фото drag&drop, guard min 3 фото (2026-04-06)
+- **R&D:** `memory-bank/creative/rnd-listing-wizard-media-picker-video-compress-2026-04-06.md`
+
+### Reflect (2026-04-07) — `listing-wizard-price-contacts-step-2026-04-07`
+
+- **Reflection:** `memory-bank/reflection/reflection-listing-wizard-price-contacts-step-2026-04-07.md`
+- [ADR-20260407-listing-wizard-step5-price-contacts](decisions/adr-20260407-listing-wizard-step5-price-contacts.md) — derived `mode` (price/free/exchange) + единый валидатор step5 для guards/CTA (2026-04-07)
+- **R&D:** `memory-bank/creative/rnd-listing-wizard-step5-price-mode-validation-2026-04-07.md`
+- **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-listing-wizard-step5-price-contacts-2026-04-07.md`
+
+### Archive (2026-04-07) — `listing-wizard-price-contacts-step-2026-04-07`
+
+- **Archive:** `memory-bank/archive/2026-04-07T1200-listing-wizard-price-contacts-step-2026-04-07/README.md`
+
+### R&D (2026-04-06) — CreateListing Flow Stack “thin step screens”
+
+- **R&D:** `memory-bank/creative/rnd-create-listing-flow-stack-thin-screens-2026-04-06.md` — рекомендация: flow-level VM provider (wiring один раз) + тонкие step screens; избежать “толстого” универсального StepScreen.
+
+### Archive (2026-04-06) — `listing-wizard-media-step-2026-04-06`
+
+- **Archive:** `memory-bank/archive/2026-04-06T2359-listing-wizard-media-step-2026-04-06/README.md`
 
 ### Reflect (2026-04-06) — `satib-integrated-ship-2026-04-06`
 
@@ -94,6 +147,13 @@
 ### Reflect (2026-04-06) — `details-existing-chat-preview-2026-04-06`
 
 - [ADR-20260406-details-chat-preview](decisions/adr-20260406-details-chat-preview-react-query-sync.md) — React Query sync для превью чата на Details: глобальный мост `chat:message_received`, focus invalidate, общий helper с WS; pure model для строк превью (2026-04-06)
+
+### Reflect (2026-04-06) — `listing-wizard-characteristics-2026-04-06`
+
+- **Reflection:** `memory-bank/reflection/reflection-listing-wizard-characteristics-2026-04-06.md`
+- **R&D:** `memory-bank/creative/rnd-listing-wizard-characteristics-dynamic-schema-2026-04-06.md`
+- **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-listing-wizard-characteristics-2026-04-06.md`
+- [ADR-20260406-satib-listing-wizard-characteristics-dynamic-schema](decisions/adr-20260406-satib-listing-wizard-characteristics-dynamic-schema.md) — Step2 “Характеристики”: schema endpoint + union draft values + pure validation (2026-04-06)
 
 ### Build (2026-04-06) — `details-reviews-product-polish-2026-04-06` — **DR-M12** (close-out)
 

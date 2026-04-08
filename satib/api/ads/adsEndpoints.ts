@@ -2,6 +2,10 @@ export function getAdsPath(): string {
   return '/ads';
 }
 
+export function getResolveLocationPath(): string {
+  return '/ads/resolve';
+}
+
 export function getMyAdsPath(): string {
   return '/ads/my';
 }
@@ -12,6 +16,11 @@ export function getRecommendedAdsPath(): string {
 
 export function getAdDetailsPath(adId: string): string {
   return `/ads/${encodeURIComponent(adId)}`;
+}
+
+/** PATCH update / republish — тот же путь, что и детали объявления. */
+export function getUpdateAdPath(adId: string): string {
+  return getAdDetailsPath(adId);
 }
 
 export function getPromoteAdPath(adId: string): string {
