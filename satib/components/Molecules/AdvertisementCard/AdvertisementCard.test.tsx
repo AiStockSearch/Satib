@@ -64,7 +64,7 @@ describe('AdvertisementCard', () => {
     expect(queryByText('Рекламировать')).toBeNull();
 
     fireEvent.press(getByText('Редактировать'));
-    fireEvent.press(getByTestId('advertisement-more-ad-200'));
+    fireEvent.press(getByTestId('advertisement-delete-ad-200'));
     expect(onPressEdit).toHaveBeenCalledWith('ad-200');
     expect(onPressDelete).toHaveBeenCalledWith('ad-200');
   });

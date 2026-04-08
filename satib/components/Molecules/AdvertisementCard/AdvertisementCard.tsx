@@ -235,7 +235,7 @@ export const AdvertisementCard = memo(function AdvertisementCard({
               />
               <Pressable
                 accessibilityRole='button'
-                testID={`advertisement-more-${item.id}`}
+                testID={`advertisement-delete-${item.id}`}
                 onPress={() => onPressDelete(item.id)}
                 style={styles.moreButton}
               >

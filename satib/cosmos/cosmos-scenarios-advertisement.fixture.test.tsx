@@ -41,6 +41,7 @@ describe('Cosmos · сценарий «карточка объявления и 
     const Moderation = advertisementCardFixtures.Moderation as FixtureFn;
     const { getByTestId } = render(<Moderation />);
     expect(getByTestId('advertisement-card-ad-2')).toBeTruthy();
+    expect(getByTestId('advertisement-delete-ad-2')).toBeTruthy();
   });
 
   it('AdvertisementCountsRow Default: ненулевые метрики отображаются', () => {
