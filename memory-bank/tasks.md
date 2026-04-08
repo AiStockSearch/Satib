@@ -295,7 +295,7 @@
 
   - `pnpm -C satib exec tsc --noEmit` + `pnpm -C satib exec jest --testPathPattern "adsApi|buildUpdateAdDto|hydrateListing|usePublishListing|CreateListing|Advertisement"` (подобрать по факту) — зелёные перед merge.
 
-- [ ] **Listing ad submit — domain pipeline (create / edit / republish)**  
+- [x] **Listing ad submit — domain pipeline (create / edit / republish)**  
   [task_id: `listing-ad-submit-pipeline-unification-2026-04-08`; Level 3 — refactor без смены UI шагов]
   - **RFC:** `memory-bank/rfc/rfc-listing-ad-submit-pipeline-unification-2026-04-08.md` (`/generate_rfc` 2026-04-08)
   - **Hub:** `memory-bank/features/listing-ad-submit-pipeline-unification-2026-04-08/README.md` · **contracts:** `memory-bank/features/listing-ad-submit-pipeline-unification-2026-04-08/contracts.md`
@@ -303,7 +303,7 @@
   - **Связь с эпиками:** закрывает направление техдолга **LW-CL-C1/C2** (логика submit в одном читаемом контуре); **не** входит в рефактор `useCreateListingWizardConnector` (отдельный R&D).
   - **Non-goals (v1):** слияние `buildCreateAdDtoFromDraft` и `buildUpdateAdDtoFromDraft` в один swagger-agnostic builder — только после отдельного **ADR**; вынос полного media-loop в domain (**LAS-D1**) — опционально вторым PR.
   - **Planning:** **`/plan` 2026-04-08** — микротаски **LAS-A1…C2**, опционально **LAS-D1**.
-  - **Next command:** **`/reflect`** → **`/archive`** по эпику LAS (**LAS-D1** закрыт); **retryFailed** → тот же **`runListingAdMediaPhases`** + **`computeRetryPublishMerge`** (merge `failedById` при retry) — **2026-04-08**.
+  - **Next command:** **`/reflect`** → **`/archive`** по эпику LAS (реализация + **retryFailed** через **`runListingAdMediaPhases`** + **`computeRetryPublishMerge`** — **2026-04-08**).
 
   ### Microtasks (LAS — listingAdSubmit pipeline, `/plan` 2026-04-08)
 
