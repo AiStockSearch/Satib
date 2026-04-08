@@ -1,7 +1,7 @@
 import React from 'react';
 
-import type { AboutViewModel } from '../About.types';
-import { AboutContent } from './AboutContent';
+import type { AboutViewModel } from '../../About.types';
+import { AboutView } from '../../About.screen';
 
 const baseVm: AboutViewModel = {
   headerTitle: 'Главная',
@@ -59,9 +59,9 @@ const noopHandlers = {
 };
 
 export default {
-  Default: () => <AboutContent vm={baseVm} {...noopHandlers} />,
+  Default: () => <AboutView vm={baseVm} {...noopHandlers} />,
   ManyItems: () => (
-    <AboutContent
+    <AboutView
       vm={{
         ...baseVm,
         values: {
@@ -77,7 +77,7 @@ export default {
     />
   ),
   SparseData: () => (
-    <AboutContent
+    <AboutView
       vm={{
         ...baseVm,
         values: { ...baseVm.values, items: [] },

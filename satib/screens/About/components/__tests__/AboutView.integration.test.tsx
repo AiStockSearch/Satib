@@ -1,8 +1,8 @@
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
-import type { AboutViewModel } from '../About.types';
-import { AboutContent } from './AboutContent';
+import type { AboutViewModel } from '../../About.types';
+import { AboutView } from '../../About.screen';
 
 jest.mock('@/components/useColorScheme', () => ({
   useColorScheme: () => 'light',
@@ -52,7 +52,7 @@ const vm: AboutViewModel = {
   footer: { legalText: 'Legal', telegramLabel: 'Telegram', instagramLabel: 'Instagram' },
 };
 
-describe('HomeContent integration', () => {
+describe('AboutView integration', () => {
   it('renders all sections and invokes handlers', () => {
     const onPressAboutCta = jest.fn();
     const onPressContactCta = jest.fn();
@@ -60,7 +60,7 @@ describe('HomeContent integration', () => {
     const onPressGooglePlay = jest.fn();
 
     const { getByText } = render(
-      <AboutContent
+      <AboutView
         vm={vm}
         onPressAboutCta={onPressAboutCta}
         onPressContactCta={onPressContactCta}
@@ -97,7 +97,7 @@ describe('HomeContent integration', () => {
     };
 
     const { getByText } = render(
-      <AboutContent
+      <AboutView
         vm={emptyVm}
         onPressAboutCta={() => undefined}
         onPressContactCta={() => undefined}

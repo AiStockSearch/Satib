@@ -3,12 +3,14 @@ import { Linking } from 'react-native';
 import { render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
-import { AboutScreen } from './About.connected';
+import { APP_ROUTER } from '@/constants/ROUTER';
+
+import { AboutScreen } from '../About.connected';
 
 const mockNavigate = jest.fn();
 let capturedProps: any;
 
-jest.mock('./About.screen', () => ({
+jest.mock('../About.screen', () => ({
   AboutView: (props: any) => {
     capturedProps = props;
     return null;
@@ -38,10 +40,10 @@ describe('About.connected', () => {
     expect(mockNavigate).toHaveBeenCalledTimes(4);
     expect(mockNavigate).toHaveBeenNthCalledWith(
       1,
-      'Details',
+      APP_ROUTER.Details,
       expect.objectContaining({ itemId: 'home-about' })
     );
-    expect(mockNavigate).toHaveBeenNthCalledWith(2, 'Contacts');
+    expect(mockNavigate).toHaveBeenNthCalledWith(2, APP_ROUTER.Contacts);
   });
 
   it('opens platform links for contact rows', async () => {
@@ -61,6 +63,9 @@ describe('About.connected', () => {
 
     expect(openURLSpy).toHaveBeenCalledWith(expect.stringMatching(/^tel:/));
     expect(openURLSpy).toHaveBeenCalledWith(expect.stringMatching(/^mailto:/));
-    expect(openURLSpy).toHaveBeenCalledWith(expect.stringMatching(/^https:\/\/www\.google\.com\/maps\/place\//));
+    expect(openURLSpy).toHaveBeenCalledWith(
+      expect.stringMatching(/^https:\/\/www\.google\.com\/maps\/place\//)
+    );
   });
 });
+

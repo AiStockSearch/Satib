@@ -30,7 +30,7 @@ export type AboutViewModel = {
     title: string;
     subtitle: string;
     ctaLabel: string;
-    items: Array<{ type: 'phone' | 'email' | 'address'|'time'; label: string; value: string }>;
+    items: Array<{ type: 'phone' | 'email' | 'address' | 'time'; label: string; value: string }>;
   };
 
   map: {
@@ -49,6 +49,6 @@ export type AboutHandlers = {
   onPressContactCta: () => void;
   onPressAppStore: () => void;
   onPressGooglePlay: () => void;
-  onPressContactRow: (label: 'phone' | 'email' | 'address') => void;
+  onPressContactRow: (type: 'phone' | 'email' | 'address') => void;
 };
 
