@@ -5,9 +5,18 @@ export type ChatDialogMessageModel = {
   isMine: boolean;
 };
 
+export type ChatDialogCopy = {
+  menuA11yLabel: string;
+  loadMore: string;
+  loadMoreLoading: string;
+  dayChipToday: string;
+  messagePlaceholder: string;
+};
+
 export type ChatDialogViewProps = {
   screenBg: string;
   title: string;
+  copy: ChatDialogCopy;
   messages: ChatDialogMessageModel[];
   /** Id последнего сообщения (хвост списка asc). Смена → scrollToEnd; при «Загрузить ещё» хвост не меняется. */
   tailMessageId?: string;

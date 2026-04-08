@@ -1,6 +1,6 @@
 import type { MessageDto } from '@/api/chats';
 
-import { mapMessageDtoToDialogVm } from './mapMessageToVm';
+import { mapMessageDtoToDialogVm } from '../mapMessageToVm';
 
 const baseDto = (over: Partial<MessageDto>): MessageDto =>
   ({
@@ -43,3 +43,4 @@ describe('mapMessageDtoToDialogVm', () => {
     expect(vm.timeText).toBe('');
   });
 });
+

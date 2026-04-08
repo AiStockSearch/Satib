@@ -6,8 +6,8 @@ import { fireEvent } from '@testing-library/react-native';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { renderWithRestyle } from '@/test-utils/renderWithRestyle';
 
-import { ChatDialogView } from './ChatDialog.screen';
-import type { ChatDialogMessageModel } from './ChatDialog.types';
+import { ChatDialogView } from '../ChatDialog.screen';
+import type { ChatDialogMessageModel } from '../ChatDialog.types';
 
 jest.mock('expo-symbols', () => {
   const React = require('react');
@@ -42,9 +42,15 @@ jest.mock('@/wrapper/AppHeader', () => {
   };
 });
 
-const messages: ChatDialogMessageModel[] = [
-  { id: '1', text: 'Привет', timeText: '10:00', isMine: false },
-];
+const messages: ChatDialogMessageModel[] = [{ id: '1', text: 'Привет', timeText: '10:00', isMine: false }];
+
+const copy = {
+  menuA11yLabel: 'Меню',
+  loadMore: 'Загрузить ещё',
+  loadMoreLoading: 'Загрузка...',
+  dayChipToday: 'Сегодня',
+  messagePlaceholder: 'Написать сообщение...',
+};
 
 function renderChat(ui: React.ReactElement) {
   return renderWithRestyle(<LinguiProvider>{ui}</LinguiProvider>);
@@ -56,13 +62,14 @@ describe('ChatDialogView', () => {
       <ChatDialogView
         screenBg='transparent'
         title='Сделка #1'
+        copy={copy}
         messages={messages}
         draftMessage=''
         onPressBack={() => undefined}
         onPressMenu={() => undefined}
         onChangeDraftMessage={() => undefined}
         onPressSend={() => undefined}
-      />,
+      />
     );
 
     expect(getByText('Сделка #1')).toBeTruthy();
@@ -76,13 +83,14 @@ describe('ChatDialogView', () => {
       <ChatDialogView
         screenBg='transparent'
         title='Чат'
+        copy={copy}
         messages={messages}
         draftMessage=''
         onPressBack={onPressBack}
         onPressMenu={() => undefined}
         onChangeDraftMessage={() => undefined}
         onPressSend={() => undefined}
-      />,
+      />
     );
 
     fireEvent.press(getByLabelText('Назад'));
@@ -94,52 +102,19 @@ describe('ChatDialogView', () => {
       <ChatDialogView
         screenBg='transparent'
         title='Чат'
+        copy={copy}
         messages={messages}
         draftMessage=''
         onPressBack={() => undefined}
         onPressMenu={() => undefined}
         onChangeDraftMessage={() => undefined}
         onPressSend={() => undefined}
-      />,
+      />
     );
 
-    expect(getByTestId('chat-attach-image')).toBeTruthy();
+    expect(getByTestId('chat-input')).toBeTruthy();
     expect(getByTestId('chat-send')).toBeTruthy();
   });
 
-  it('disables attachment buttons by default (CH-M13)', () => {
-    const { getByTestId } = renderChat(
-      <ChatDialogView
-        screenBg='transparent'
-        title='Чат'
-        messages={messages}
-        draftMessage=''
-        onPressBack={() => undefined}
-        onPressMenu={() => undefined}
-        onChangeDraftMessage={() => undefined}
-        onPressSend={() => undefined}
-      />,
-    );
-
-    expect(getByTestId('chat-attach-image').props.accessibilityState?.disabled).toBe(true);
-    expect(getByTestId('chat-attach-file').props.accessibilityState?.disabled).toBe(true);
-  });
-
-  it('enables attachment buttons when attachmentActionsEnabled', () => {
-    const { getByTestId } = renderChat(
-      <ChatDialogView
-        screenBg='transparent'
-        title='Чат'
-        messages={messages}
-        attachmentActionsEnabled
-        draftMessage=''
-        onPressBack={() => undefined}
-        onPressMenu={() => undefined}
-        onChangeDraftMessage={() => undefined}
-        onPressSend={() => undefined}
-      />,
-    );
-
-    expect(getByTestId('chat-attach-image').props.accessibilityState?.disabled).toBe(false);
-  });
 });
+

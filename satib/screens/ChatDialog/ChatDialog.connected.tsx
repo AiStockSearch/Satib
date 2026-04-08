@@ -21,7 +21,7 @@ import { StatusModal } from '@/components/Modal/StatusModal';
 import { getSatibServerBaseUrl } from '@/api/config';
 import { startChatsRealtime } from '@/api/chats/chatsRealtime';
 import { APP_ROUTER } from '@/constants/ROUTER';
-import type { AppStackParamList, ChatStackParamList } from '@/navigation/types';
+import type { ChatStackParamList } from '@/navigation/types';
 import { useAuth } from '@/navigation/auth/AuthContext';
 import { useUserMeQuery } from '@/api/users';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
@@ -30,6 +30,14 @@ import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
 import { ChatDialogView } from './ChatDialog.screen';
 import type { ChatDialogViewProps } from './ChatDialog.types';
 import { mapMessageDtoToDialogVm } from './mapMessageToVm';
+import { useChatDialogCustomText } from './hooks/useChatDialogCustomText';
+import { navigateToDetailsFromChatDialog } from '@/navigation/navigateToDetailsFromChatDialog';
+
+const CHAT_DIALOG_MENU_IDS = {
+  SEARCH_MESSAGES: 'search-messages',
+  BLOCK_USER: 'block-user',
+  DELETE_CHAT: 'delete-chat',
+} as const;
 
 function normalizeChatUserId(id: string | null | undefined): string | null {
   const s = id != null ? String(id).trim() : '';
@@ -48,6 +56,7 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
   const { isSignedIn } = useAuth();
   const meQuery = useUserMeQuery({ enabled: isSignedIn });
   const myUserId = meQuery.data?.id;
+  const copy = useChatDialogCustomText();
   const [readSyncNonce, setReadSyncNonce] = useState(0);
   const { visible: menuVisible, show: showMenu, hide: hideMenu } = useModalVisible();
   const { visible: blockConfirmVisible, show: showBlockConfirm, hide: hideBlockConfirm } = useModalVisible();
@@ -67,8 +76,14 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
     }, [hideBottomTabs, showBottomTabs])
   );
 
-  const chatId = route.params?.chatId ?? '';
-  const listingId = (route.params?.listingId ?? '').trim();
+  const { chatId, title, listingId: listingIdRaw } = route.params;
+  const listingId = (listingIdRaw ?? '').trim();
+
+  useEffect(() => {
+    if (String(chatId).trim().length > 0) return;
+    showBriefHintToast(i18n._(t`Не удалось открыть чат`));
+    navigation.replace(APP_ROUTER.Chats as 'Chats');
+  }, [chatId, i18n, navigation]);
 
   React.useEffect(() => {
     const enabled = String(process.env.EXPO_PUBLIC_SATIB_CHAT_REALTIME ?? '').trim() === '1';
@@ -113,10 +128,12 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
       .map((m) => m.id);
   }, [flatMessages, myUserId]);
 
-  const incomingMessagesKey = useMemo(
-    () => `${chatId}:${incomingMessageIds.join('|')}`,
-    [chatId, incomingMessageIds]
-  );
+  const incomingMessagesFingerprint = useMemo(() => {
+    if (incomingMessageIds.length === 0) return `${chatId}:0`;
+    const head = incomingMessageIds[0];
+    const tail = incomingMessageIds[incomingMessageIds.length - 1];
+    return `${chatId}:${incomingMessageIds.length}:${head}:${tail}`;
+  }, [chatId, incomingMessageIds.length, incomingMessageIds[0], incomingMessageIds[incomingMessageIds.length - 1]]);
 
   useEffect(() => {
     if (!chatId || !normalizeChatUserId(myUserId) || !messagesQuery.isSuccess || incomingMessageIds.length === 0) {
@@ -132,7 +149,7 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
     return () => {
       cancelled = true;
     };
-  }, [chatId, myUserId, messagesQuery.isSuccess, incomingMessagesKey, readSyncNonce, qc, incomingMessageIds]);
+  }, [chatId, myUserId, messagesQuery.isSuccess, incomingMessagesFingerprint, readSyncNonce, qc]);
 
   const sendMutation = useMutation({
     mutationFn: (content: string) => chatsApi.sendMessage(chatId, content),
@@ -147,17 +164,13 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
       navigation.goBack();
       return;
     }
-    navigation.navigate('Chats');
+    navigation.navigate(APP_ROUTER.Chats);
   }, [navigation]);
 
   const onPressListingTitle = useCallback(() => {
     if (!listingId) return;
-    const parent = navigation.getParent<NativeStackNavigationProp<AppStackParamList>>();
-    parent?.navigate(APP_ROUTER.Details, {
-      itemId: listingId,
-      title: route.params?.title,
-    });
-  }, [listingId, navigation, route.params?.title]);
+    navigateToDetailsFromChatDialog({ itemId: listingId, title });
+  }, [listingId, title]);
 
   const blockMutation = useMutation({
     mutationFn: () => chatsApi.blockUser(chatId),
@@ -200,24 +213,24 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
   const onMenuSelect = useCallback((selectedIds: string[]) => {
     const selected = selectedIds[0];
     hideMenu();
-    if (selected === 'search-messages') {
+    if (selected === CHAT_DIALOG_MENU_IDS.SEARCH_MESSAGES) {
       showSearch();
       return;
     }
-    if (selected === 'block-user') {
+    if (selected === CHAT_DIALOG_MENU_IDS.BLOCK_USER) {
       showBlockConfirm();
       return;
     }
-    if (selected === 'delete-chat') {
+    if (selected === CHAT_DIALOG_MENU_IDS.DELETE_CHAT) {
       showDeleteChat();
     }
   }, [hideMenu, showBlockConfirm, showDeleteChat, showSearch]);
 
   const chatMenuItems = useMemo(
     () => [
-      { id: 'search-messages', label: i18n._(t`Поиск по сообщениям`) },
-      { id: 'block-user', label: i18n._(t`Заблокировать пользователя`) },
-      { id: 'delete-chat', label: i18n._(t`Удалить чат`) },
+      { id: CHAT_DIALOG_MENU_IDS.SEARCH_MESSAGES, label: i18n._(t`Поиск по сообщениям`) },
+      { id: CHAT_DIALOG_MENU_IDS.BLOCK_USER, label: i18n._(t`Заблокировать пользователя`) },
+      { id: CHAT_DIALOG_MENU_IDS.DELETE_CHAT, label: i18n._(t`Удалить чат`) },
     ],
     [i18n]
   );
@@ -227,7 +240,8 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
   const viewProps = useMemo<ChatDialogViewProps>(
     () => ({
       screenBg: theme.colors.chatDialogScreenCanvas,
-      title: route.params?.title ?? i18n._(t`Чат`),
+      title: title || i18n._(t`Чат`),
+      copy,
       messages: flatMessages.map((dto) => mapMessageDtoToDialogVm(dto, myUserId)),
       tailMessageId,
       attachmentActionsEnabled: false,
@@ -254,6 +268,7 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
     }),
     [
       chatId,
+      copy,
       listingId,
       onPressListingTitle,
       draftMessage,
@@ -267,7 +282,7 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
       onPressBack,
       onPressMenu,
       i18n,
-      route.params?.title,
+      title,
       sendMutation,
       theme.colors.chatDialogScreenCanvas,
     ]

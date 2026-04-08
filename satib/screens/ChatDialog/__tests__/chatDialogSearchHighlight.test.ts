@@ -1,4 +1,4 @@
-import { normalizeQuery, splitByQuery } from './chatDialogSearchHighlight';
+import { normalizeQuery, splitByQuery } from '../chatDialogSearchHighlight';
 
 describe('chatDialogSearchHighlight', () => {
   it('normalizeQuery trims and lowercases', () => {
@@ -18,3 +18,4 @@ describe('chatDialogSearchHighlight', () => {
     ]);
   });
 });
+

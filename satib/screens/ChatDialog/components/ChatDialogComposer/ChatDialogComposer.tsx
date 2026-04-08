@@ -11,6 +11,7 @@ import { createChatDialogComposerStyles } from './ChatDialogComposer.styles';
 
 export type ChatDialogComposerProps = {
   draftMessage: string;
+  placeholder: string;
   onChangeDraftMessage: (text: string) => void;
   onPressSend: () => void;
   onInputFocus: () => void;
@@ -21,17 +22,18 @@ export type ChatDialogComposerProps = {
 
 export const ChatDialogComposer = memo(function ChatDialogComposer({
   draftMessage,
+  placeholder,
   onChangeDraftMessage,
   onPressSend,
   onInputFocus,
-  // attachmentActionsEnabled = false,
-  // onPressAttachImage,
-  // onPressAttachFile,
 }: ChatDialogComposerProps) {
   const theme = useTheme<AppRestyleTheme>();
   const insets = useSafeAreaInsets();
-  const styles = useMemo(() => createChatDialogComposerStyles(theme.colors), [theme.colors]);
   const composerBottomPad = Math.max(insets.bottom, vs(10)) + vs(8);
+  const styles = useMemo(
+    () => createChatDialogComposerStyles(theme.colors, composerBottomPad),
+    [theme.colors, composerBottomPad]
+  );
   const sendTint = theme.colors.chatDialogSendIconTint;
 
   return (
@@ -40,37 +42,13 @@ export const ChatDialogComposer = memo(function ChatDialogComposer({
       behavior='padding'
       keyboardVerticalOffset={insets.bottom * 2 + vs(20)}
     >
-      <View style={[styles.inputBarWrap, { paddingBottom: composerBottomPad }]}>
+      <View style={styles.inputBarWrap}>
         <View style={styles.inputBar}>
-          {/* <Pressable
-            accessibilityRole='button'
-            accessibilityState={{ disabled: !attachmentActionsEnabled }}
-            disabled={!attachmentActionsEnabled}
-            style={styles.attachBtn}
-            testID='chat-attach-image'
-            onPress={() => {
-              if (attachmentActionsEnabled) onPressAttachImage?.();
-            }}
-          >
-            <SymbolView name='photo' size={18} tintColor={sendTint} />
-          </Pressable>
-          <Pressable
-            accessibilityRole='button'
-            accessibilityState={{ disabled: !attachmentActionsEnabled }}
-            disabled={!attachmentActionsEnabled}
-            style={styles.attachBtn}
-            testID='chat-attach-file'
-            onPress={() => {
-              if (attachmentActionsEnabled) onPressAttachFile?.();
-            }}
-          >
-            <SymbolView name='doc' size={18} tintColor={sendTint} />
-          </Pressable> */}
           <TextInput
             testID='chat-input'
             value={draftMessage}
             onChangeText={onChangeDraftMessage}
-            placeholder='Написать сообщение...'
+            placeholder={placeholder}
             placeholderTextColor={theme.colors.chatDialogInputPlaceholder}
             style={styles.input}
             multiline

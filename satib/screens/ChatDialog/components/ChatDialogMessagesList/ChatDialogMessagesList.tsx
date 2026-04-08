@@ -5,12 +5,13 @@ import { useTheme } from '@shopify/restyle';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 
-import type { ChatDialogMessageModel } from '../../ChatDialog.types';
+import type { ChatDialogCopy, ChatDialogMessageModel } from '../../ChatDialog.types';
 import { ChatDialogMessageRow } from '../ChatDialogMessageRow';
 import { createChatDialogMessagesListStyles } from './ChatDialogMessagesList.styles';
 
 export type ChatDialogMessagesListProps = {
   messages: ChatDialogMessageModel[];
+  copy: Pick<ChatDialogCopy, 'loadMore' | 'loadMoreLoading' | 'dayChipToday'>;
   messagesSearchQuery?: string;
   canLoadMore?: boolean;
   isLoadingMore?: boolean;
@@ -19,11 +20,13 @@ export type ChatDialogMessagesListProps = {
 };
 
 function ChatDialogListHeader({
+  copy,
   canLoadMore,
   isLoadingMore,
   onLoadMore,
   styles,
 }: {
+  copy: Pick<ChatDialogCopy, 'loadMore' | 'loadMoreLoading' | 'dayChipToday'>;
   canLoadMore?: boolean;
   isLoadingMore?: boolean;
   onLoadMore?: () => void;
@@ -40,13 +43,13 @@ function ChatDialogListHeader({
           disabled={Boolean(isLoadingMore)}
         >
           <Typography variant='caption' weight='regular' style={styles.loadMoreText}>
-            {isLoadingMore ? 'Загрузка...' : 'Загрузить ещё'}
+            {isLoadingMore ? copy.loadMoreLoading : copy.loadMore}
           </Typography>
         </Pressable>
       ) : null}
       <View style={styles.dayChip}>
         <Typography variant='caption' weight='regular' style={styles.dayText}>
-          Сегодня
+          {copy.dayChipToday}
         </Typography>
       </View>
     </View>
@@ -55,7 +58,7 @@ function ChatDialogListHeader({
 
 export const ChatDialogMessagesList = memo(
   forwardRef<FlatList<ChatDialogMessageModel>, ChatDialogMessagesListProps>(function ChatDialogMessagesList(
-    { messages, messagesSearchQuery, canLoadMore, isLoadingMore, onLoadMore, receiptTint },
+    { messages, copy, messagesSearchQuery, canLoadMore, isLoadingMore, onLoadMore, receiptTint },
     ref
   ) {
     const theme = useTheme<AppRestyleTheme>();
@@ -72,13 +75,14 @@ export const ChatDialogMessagesList = memo(
     const ListHeader = useMemo(
       () => (
         <ChatDialogListHeader
+          copy={copy}
           canLoadMore={canLoadMore}
           isLoadingMore={isLoadingMore}
           onLoadMore={onLoadMore}
           styles={styles}
         />
       ),
-      [canLoadMore, isLoadingMore, onLoadMore, styles]
+      [copy, canLoadMore, isLoadingMore, onLoadMore, styles]
     );
 
     const ItemSeparator = useCallback(() => <View style={styles.messageGap} />, [styles.messageGap]);

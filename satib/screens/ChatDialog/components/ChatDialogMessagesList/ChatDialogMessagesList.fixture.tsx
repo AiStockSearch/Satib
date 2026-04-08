@@ -8,6 +8,12 @@ import type { AppRestyleTheme } from '@/theme';
 import type { ChatDialogMessageModel } from '../../ChatDialog.types';
 import { ChatDialogMessagesList } from './ChatDialogMessagesList';
 
+const copy = {
+  loadMore: 'Загрузить ещё',
+  loadMoreLoading: 'Загрузка...',
+  dayChipToday: 'Сегодня',
+};
+
 const SAMPLE: ChatDialogMessageModel[] = [
   { id: 'm1', text: 'Здравствуйте, актуально?', timeText: '10:00', isMine: false },
   { id: 'm2', text: 'Да, можно забрать сегодня.', timeText: '10:02', isMine: true },
@@ -20,6 +26,7 @@ function Default() {
     <ChatDialogMessagesList
       ref={ref}
       messages={SAMPLE}
+      copy={copy}
       receiptTint={theme.colors.chatReadReceiptTint}
     />
   );
@@ -32,6 +39,7 @@ function WithLoadMore() {
     <ChatDialogMessagesList
       ref={ref}
       messages={SAMPLE}
+      copy={copy}
       receiptTint={theme.colors.chatReadReceiptTint}
       canLoadMore
       isLoadingMore={false}

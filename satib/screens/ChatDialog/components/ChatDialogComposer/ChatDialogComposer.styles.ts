@@ -3,7 +3,10 @@ import { StyleSheet } from 'react-native';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 
-export function createChatDialogComposerStyles(colors: AppRestyleTheme['colors']) {
+export function createChatDialogComposerStyles(
+  colors: AppRestyleTheme['colors'],
+  composerBottomPad: number
+) {
   return StyleSheet.create({
     composerKeyboardWrap: {
       width: '100%',
@@ -11,6 +14,7 @@ export function createChatDialogComposerStyles(colors: AppRestyleTheme['colors']
     inputBarWrap: {
       paddingHorizontal: s(12),
       paddingTop: vs(8),
+      paddingBottom: composerBottomPad,
     },
     inputBar: {
       borderRadius: 14,

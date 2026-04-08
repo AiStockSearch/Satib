@@ -10,6 +10,7 @@ function ComposerEmpty() {
     <View style={{ flex: 1, justifyContent: 'flex-end' }}>
       <ChatDialogComposer
         draftMessage={draft}
+        placeholder='Написать сообщение...'
         onChangeDraftMessage={setDraft}
         onPressSend={() => undefined}
         onInputFocus={() => undefined}
@@ -24,6 +25,7 @@ function ComposerWithText() {
     <View style={{ flex: 1, justifyContent: 'flex-end' }}>
       <ChatDialogComposer
         draftMessage={draft}
+        placeholder='Написать сообщение...'
         onChangeDraftMessage={setDraft}
         onPressSend={() => undefined}
         attachmentActionsEnabled

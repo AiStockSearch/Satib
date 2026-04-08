@@ -1,17 +1,22 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
-import { render, waitFor } from '@testing-library/react-native';
+import { act, render, waitFor } from '@testing-library/react-native';
+import { notifyManager } from '@tanstack/query-core';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import type { MessageDto } from '@/api/chats';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 
-import { ChatDialogScreen } from './ChatDialog.connected';
+import { ChatDialogScreen } from '../ChatDialog.connected';
 
 let capturedProps: any;
 
-jest.mock('./ChatDialog.screen', () => ({
+beforeAll(() => {
+  notifyManager.setNotifyFunction((fn) => act(fn));
+});
+
+jest.mock('../ChatDialog.screen', () => ({
   ChatDialogView: (props: any) => {
     capturedProps = props;
     return null;
@@ -30,11 +35,18 @@ jest.mock('@/components/Modal/SearchableListModal', () => ({
 const mockCanGoBack = jest.fn();
 const mockGoBack = jest.fn();
 const mockNavigate = jest.fn();
-const mockParentNavigate = jest.fn();
+const mockRootNavigate = jest.fn();
 
 const mockRoute: { params: { title?: string; chatId?: string; listingId?: string } } = {
   params: { title: 'Диалог из маршрута', chatId: 'c1' },
 };
+
+jest.mock('@/navigation/navigationRef', () => ({
+  rootNavigationRef: {
+    isReady: () => true,
+    navigate: (...args: any[]) => mockRootNavigate(...args),
+  },
+}));
 
 jest.mock('@react-navigation/native', () => {
   const React = require('react');
@@ -43,7 +55,6 @@ jest.mock('@react-navigation/native', () => {
       canGoBack: mockCanGoBack,
       goBack: mockGoBack,
       navigate: mockNavigate,
-      getParent: () => ({ navigate: mockParentNavigate }),
     }),
     useRoute: () => mockRoute,
     useFocusEffect: (cb: () => void | (() => void)) => {
@@ -118,7 +129,7 @@ describe('ChatDialog.connected', () => {
     jest.clearAllMocks();
     capturedProps = undefined;
     mockRoute.params = { title: 'Диалог из маршрута', chatId: 'c1' };
-    mockParentNavigate.mockClear();
+    mockRootNavigate.mockClear();
     mockGetMessages.mockResolvedValue([
       {
         id: 'm1',
@@ -210,7 +221,7 @@ describe('ChatDialog.connected', () => {
     render(<ChatDialogScreen />, { wrapper });
 
     capturedProps.onPressBack();
-    expect(mockNavigate).toHaveBeenCalledWith('Chats');
+    expect(mockNavigate).toHaveBeenCalledWith(APP_ROUTER.Chats);
   });
 
   it('opens Details from header when listingId is set', async () => {
@@ -221,9 +232,9 @@ describe('ChatDialog.connected', () => {
 
     await waitFor(() => expect(capturedProps?.onPressTitle).toBeTruthy());
     capturedProps.onPressTitle();
-    expect(mockParentNavigate).toHaveBeenCalledWith(APP_ROUTER.Details, {
-      itemId: 'ad-99',
-      title: 'Заголовок объявления',
+    expect(mockRootNavigate).toHaveBeenCalledWith('App', {
+      screen: APP_ROUTER.Details,
+      params: { itemId: 'ad-99', title: 'Заголовок объявления' },
     });
   });
 
@@ -237,3 +248,4 @@ describe('ChatDialog.connected', () => {
     expect(capturedProps.onPressTitle).toBeUndefined();
   });
 });
+

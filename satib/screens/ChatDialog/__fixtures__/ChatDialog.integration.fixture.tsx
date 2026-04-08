@@ -6,8 +6,16 @@ import { LinguiProvider } from '@/i18n/LinguiProvider';
 
 import { appRestyleThemeLight } from '@/theme/restyleTheme';
 
-import { ChatDialogView } from './ChatDialog.screen';
-import type { ChatDialogMessageModel, ChatDialogViewProps } from './ChatDialog.types';
+import { ChatDialogView } from '../ChatDialog.screen';
+import type { ChatDialogMessageModel, ChatDialogViewProps } from '../ChatDialog.types';
+
+const copy: ChatDialogViewProps['copy'] = {
+  menuA11yLabel: 'Меню',
+  loadMore: 'Загрузить ещё',
+  loadMoreLoading: 'Загрузка...',
+  dayChipToday: 'Сегодня',
+  messagePlaceholder: 'Написать сообщение...',
+};
 
 const mixedMessages: ChatDialogMessageModel[] = [
   { id: '1', text: 'Здравствуйте! А какая модель колонки?', timeText: '18:12', isMine: false },
@@ -24,6 +32,7 @@ function buildProps(overrides: Partial<ChatDialogViewProps> = {}): ChatDialogVie
   return {
     screenBg: appRestyleThemeLight.colors.chatDialogScreenCanvas,
     title: 'Чат с продавцом',
+    copy,
     messages: mixedMessages,
     draftMessage: '',
     onPressBack: () => undefined,
@@ -76,3 +85,4 @@ export default {
     </WithProviders>
   ),
 };
+

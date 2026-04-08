@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useMemo, useRef } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useRef } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { AppHeader } from '@/wrapper/AppHeader';
@@ -8,9 +8,9 @@ import { ChatDialogComposer } from './components/ChatDialogComposer';
 import { ChatDialogMessagesList } from './components/ChatDialogMessagesList';
 import type { ChatDialogMessageModel, ChatDialogViewProps } from './ChatDialog.types';
 
-function createChatDialogScreenStyles() {
+function createChatDialogScreenStyles(screenBg: string) {
   return StyleSheet.create({
-    screen: { flex: 1 },
+    screen: { flex: 1, backgroundColor: screenBg },
     body: { flex: 1 },
   });
 }
@@ -18,6 +18,7 @@ function createChatDialogScreenStyles() {
 export const ChatDialogView = memo(function ChatDialogView({
   screenBg,
   title,
+  copy,
   messages,
   tailMessageId,
   messagesSearchQuery,
@@ -38,36 +39,29 @@ export const ChatDialogView = memo(function ChatDialogView({
 }: ChatDialogViewProps) {
   const theme = useTheme<AppRestyleTheme>();
   const listRef = useRef<FlatList<ChatDialogMessageModel>>(null);
-  const styles = useMemo(() => createChatDialogScreenStyles(), []);
+  const styles = useMemo(() => createChatDialogScreenStyles(screenBg), [screenBg]);
   const receiptTint = theme.colors.ctaSuccessBg || theme.colors.chatDialogReceiptIconTint;
+
+  const scrollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const scheduleScrollToEnd = useCallback(() => {
+    if (scrollTimer.current) clearTimeout(scrollTimer.current);
+    scrollTimer.current = setTimeout(() => {
+      listRef.current?.scrollToEnd({ animated: true });
+    }, 500);
+  }, []);
 
   useEffect(() => {
     if (!tailMessageId) return;
-    const raf = requestAnimationFrame(() => {
-      listRef.current?.scrollToEnd({ animated: true });
-    });
-    return () => cancelAnimationFrame(raf);
-  }, [tailMessageId]);
-
-  const handleInputFocus = () => {
-    setTimeout(() => {
-      listRef.current?.scrollToEnd({ animated: true });
-    }, 100);
-  };
-
-  const refTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  React.useEffect(() => {
-    if (refTimer.current) clearTimeout(refTimer.current);
-    refTimer.current = setTimeout(() => {
-      listRef.current?.scrollToEnd({ animated: true });
-    }, 100);
+    scheduleScrollToEnd();
     return () => {
-      if (refTimer.current) clearTimeout(refTimer.current);
+      if (scrollTimer.current) clearTimeout(scrollTimer.current);
     };
-  }, [messages.length]);
+  }, [tailMessageId, scheduleScrollToEnd]);
+
+  const handleInputFocus = () => scheduleScrollToEnd();
 
   return (
-    <View style={[styles.screen, { backgroundColor: screenBg }]}>
+    <View style={styles.screen}>
       <AppHeader
         variant='light'
         title={title}
@@ -79,7 +73,7 @@ export const ChatDialogView = memo(function ChatDialogView({
         rightActions={[
           {
             key: 'chat-menu',
-            accessibilityLabel: 'menu',
+            accessibilityLabel: copy.menuA11yLabel,
             icon: { ios: 'ellipsis', android: 'more_horiz', web: 'more_horiz' } as any,
             onPress: onPressMenu,
           },
@@ -90,6 +84,7 @@ export const ChatDialogView = memo(function ChatDialogView({
         <ChatDialogMessagesList
           ref={listRef}
           messages={messages}
+          copy={copy}
           messagesSearchQuery={messagesSearchQuery}
           canLoadMore={canLoadMore}
           isLoadingMore={isLoadingMore}
@@ -98,6 +93,7 @@ export const ChatDialogView = memo(function ChatDialogView({
         />
         <ChatDialogComposer
           draftMessage={draftMessage}
+          placeholder={copy.messagePlaceholder}
           onChangeDraftMessage={onChangeDraftMessage}
           onPressSend={onPressSend}
           attachmentActionsEnabled={attachmentActionsEnabled}
