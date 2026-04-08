@@ -1,3 +1,58 @@
+- 2026-04-08 — `/build` — **LAS (`listing-ad-submit-pipeline-unification-2026-04-08`):** модуль **`satib/screens/CreateListing/domain/listingAdSubmit/`** — `types`, `ports` + **`defaultListingAdPersistPorts`**, **`runListingAdPersistPhase`**, Jest **`runListingAdPersistPhase.test.ts`**; **`usePublishListing`** вызывает persist после merge upload, маппинг `blocked`/`failed`/`success` + toast (в т.ч. **`Не удалось отправить объявление`**), опциональный **`runPersistPhase`** в deps для тестов; **`usePublishListing.test.tsx`** — create/update intent. Gate: **`pnpm -C satib type-check`**, Jest `--testPathPattern=listingAdSubmit|usePublishListing|adsApi\\.test|buildCreateAdDto|buildUpdateAdDto` (**22** tests). RFC sync: **LW-CL** § Phase C **C4**, **MA-RP** таблица Publish; **`tasks.md`** LAS-A1…C2 — **[x]**; остаётся опц. **LAS-D1**.
+- 2026-04-08 — `/generate_rfc` — **`listing-ad-submit-pipeline-unification-2026-04-08`:** RFC `memory-bank/rfc/rfc-listing-ad-submit-pipeline-unification-2026-04-08.md` + hub + `contracts.md`; индекс `memory-bank/rfc.md`; ссылка в **`memory-bank/tasks.md`** § LAS. Дальше: **`/sync_rfc`** при необходимости выравнивания с LW-CL/MA-RP.
+- 2026-04-08 — `/build` — **My Ads «Редактировать»:** убрана заглушка «В разработке» на карточке и в меню «⋯»; навигация в **`CreateListing`** с **`flowMode: 'edit'`**, **`initialStep: 0`**, гидратация из **`republishListItem`** (как republish), submit — **`PATCH`** (`updateAd`); CTA на шагах 6–7 — **«Сохранить изменения»** (Lingui + en «Save changes»). Файлы: `types.ts`, `CreateListingFlowStack`, `CreateListingFlowProvider`/`ParamList`, `usePublishListing`, connector, `useListingWizardStepCtaVm`, `useAdvertisementScreenViewModel`, `useAdvertisementActions`. Тесты: **`useListingWizardStepCtaVm.test.tsx`**, таргетный Jest — green; **`tsc`** — green.
+- 2026-04-08 — `/build` (resume) — нет незакрытых микротасок **MA-RP**; синхронизация **`memory-bank/tasks.md`:** родительские **[x]** для **`listing-wizard-contacts-step-2026-04-07`**, **`create-listing-preview-details-2026-04-07`**, **`my-ads-republish-prefill-2026-04-08`** (реализация готова, эпик MA-RP — **`/reflect`/`/archive`**); **LW-CL-D1** помечен **[x]** (D1.1–D1.4 уже были ✅). Верификация: **`pnpm -C satib exec tsc --noEmit`** ✅, Jest по паттерну `adsApi|buildUpdateAdDto|hydrateListing|usePublishListing|CreateListingFlowStack` ✅ (**15** tests). Следующий **`/build`**: незакрытый эпик **`listing-wizard-create-listing-structure-batch-upload-2026-04-06`** (Phase **C1/C2** partial) или follow-up из Backlog по MA-RP.
+- 2026-04-08 — `/build` — **`my-ads-republish-prefill-2026-04-08`:** `PATCH` **`adsApi.updateAd`** + **`UpdateAdDto`**; кэш **`loadedDtoById`** в пагинации «Мои объявления»; **`onPressRepublish`** → **`CreateListing`** с **`republishListItem`** + **Step7**; домен **`hydrateListingWizardDraftFromAdListItem`** / **`buildUpdateAdDtoFromDraft`** (в т.ч. **`photoOrder`**, remote **`srv:`** фото без upload); **`usePublishListing`** ветка republish; CTA Lingui «Опубликовать повторно»; **`findPathToCategoryId`** для категории при republish. Проверки: **`pnpm -C satib exec tsc --noEmit`**, **`lingui extract` + `compile`**, Jest (adsApi, hydrate, buildUpdate, usePublishListing, CreateListingFlowStack, categoryTreeWalk). Следующий шаг: **`/reflect`** / **`/archive`**.
+- 2026-04-08 — `/sync_rfc` — **`my-ads-republish-prefill-2026-04-08`:** RFC дополнен **Document links** + § **Sync patch**; созданы **feature hub** `memory-bank/features/my-ads-republish-prefill-2026-04-08/README.md` и **`contracts.md`**; канон микротасок **MA-RP-M1…M8**, **MA-RP-M2b** — в **`memory-bank/tasks.md`**; следующий шаг **`/build`**.
+- 2026-04-06 — `/microtasks` — **`listing-wizard-create-listing-structure-batch-upload-2026-04-06`:** Phase D — атомарные микротаски **LW-CL-D1.1–D1.4** (контракт `createListing` → `buildCreateListingPayload` → Jest → опционально `createListing` в `usePublishListing`); **RFC** `rfc-listing-wizard-create-listing-structure-batch-upload-2026-04-06.md` § Phase D + **Changelog**; **`tasks.md`** § Active Tasks.
+- 2026-04-07 — `/sync_rfc` — **`create-listing-preview-details-2026-04-07`:** добавлен RFC предпросмотра Step7 “как Details” + синхронизированы микротаски **LW-PREV-M1…M5** в `memory-bank/tasks.md`; `activeContext.md` обновлён на новый фокус.
+- 2026-04-07 — `/build` — **`create-listing-preview-details-2026-04-07`:** реализован Step7 предпросмотр “как Details” на базе `ListingDetailsContent` + маппер `draftToPreviewDetailsVm` (draft+schema+locale) + React Cosmos fixture `ListingPreviewWizard/step.fixture.tsx`; `pnpm exec tsc --noEmit` ✅, таргетные Jest (`draftToPreviewDetailsVm|CreateListing.screen|listingWizardCanGoToStep`) ✅.
+- 2026-04-07 — `/sync_rfc` — **`listing-wizard-price-contacts-step-2026-04-07`:** добавлен RFC шага 5 «Цена и контакты» (после «Описание») + синхронизированы микротаски **LW-S5-M1…M6** в `memory-bank/tasks.md`; `activeContext.md` обновлён на новый фокус.
+- 2026-04-06 — Listing wizard (CreateListing): добавлены observability-события publish/upload без утечки данных: `listingWizard.publish.*` в `usePublishListing` (start / upload_batch.done+failed / blocked_unsupported_uri / retry_failed.*). `tsc --noEmit` + таргетные Jest тесты `usePublishListing|CreateListing` — green.
+- 2026-04-06 — Listing wizard (CreateListing): cleanup-политика при выходе из визарда — `CreateListingFlowCleanupGate` (unmount) диспатчит `WIZARD_RESET` + `PUBLISH_RESET`, чтобы не копились draft/publish результаты между сессиями flow. `tsc --noEmit` + Jest `CreateListing*` — green.
+- 2026-04-06 — Listing wizard (CreateListing): добавлен stack smoke-тест `CreateListingFlowStack.test.tsx` (D3) — при невалидном Step0 CTA disabled и переход на Step1 невозможен. `tsc --noEmit` + Jest `CreateListingFlowStack|CreateListing|usePublishListing` — green.
+- 2026-04-06 — Listing wizard (CreateListing): D4 modal picker regression — `ListingWizardStep0.test.tsx` дополнен тестом search→pick leaf (slot 0) + покрыты drill/back/pickerCloseSignal. `tsc --noEmit` + таргетные Jest тесты CreateListing — green.
+- 2026-04-06 — Listing wizard (CreateListing): D5 a11y/testID — добавлены alias `testID` `listing-wizard-step-<n>-root` в `ListingWizardStep1–4`, усилены `accessibilityRole/Label` для source modal шага 3. `tsc --noEmit` + таргетные Jest — green.
+- 2026-04-06 — Listing wizard (CreateListing): Phase D updates — D2 закрыт тестом `usePublishListing.test.tsx` (partial fail → retryFailed → success). D1 частично: вынесен `buildUploadPlan()` (unsupported uri → failedById, остальное uploadable) + Jest. Payload builder отложен до контракта `createListing`.
+## `/build` — **`ListingWizardStep1Map`** custom `testID` (2026-04-05)
+
+- **`ListingWizardStep1Map.test.tsx`:** кейс **`mapTestID`** / **`myLocationTestID`** → суффикс **`*-rnm`** на канве.
+- **Проверка:** Jest **`ListingWizardStep1Map.test.tsx`** — **7** tests, exit **0**.
+
+## `/reflect` — `listing-wizard-characteristics-2026-04-06` (2026-04-06)
+
+- **Документы созданы:** reflection + ADR + R&D + cursor proposal.
+- **Статус:** задача готова к **`/archive`** (immutable snapshot).
+- **SoT:** `memory-bank/reflection/reflection-listing-wizard-characteristics-2026-04-06.md`.
+
+## `/archive` — `listing-wizard-characteristics-2026-04-06` (2026-04-06)
+
+- **Archive:** `memory-bank/archive/2026-04-06T2100-listing-wizard-characteristics-2026-04-06/` (README + снапшоты RFC/ADR/R&D/reflection/tasks/progress/cursor proposal).
+- **SoT:** `memory-bank/decisions/adr-20260406-satib-listing-wizard-characteristics-dynamic-schema.md` + reflection (контекст/уроки).
+
+## `/build` — **`ListingWizardStep1Map`** RNTL (2026-04-05)
+
+- **`ListingWizardStep1Map.test.tsx`:** мок **`resolveUseYandexMap`** → ветка **RNM** (`*-rnm`) vs **YaMap** (`*-yamap`); **`onPress`** / **`onMapPress`** → **`onPickCoordinate`**; кнопка **«Я»**; **`listing-wizard-step1-pick-marker`**.
+- **Security:** в **`satib/**/*.ts(x)`** нет **`expo-router`** / **`useRouter(`**.
+- **Проверка:** `pnpm exec jest …/ListingWizardStep1Map.test.tsx` — **6** tests, exit **0**.
+
+## `/build` — **`useListingWizardStep1`** Jest — `onMapPickCoordinate` (2026-04-05)
+
+- **`useListingWizardStep1.test.tsx`:** кейс **тап по карте** — первый **`dispatch`** только координаты, второй после **`reverseGeocode`** мок-порта (**`Mock 41.5000, 69.2000`**) + синхронизация **`searchQuery`**.
+- **Проверка:** `pnpm exec jest screens/CreateListing/hooks/useListingWizardStep1.test.tsx` — **8** tests, exit **0**.
+
+## `/build` — **`useListingWizardStep1`** Jest (2026-04-05)
+
+- **`useListingWizardStep1.test.tsx`:** `renderHook` — начальный/синхронизированный **`searchQuery`** с draft; после debounce **400 ms** (реальные таймеры + **`waitFor`**) — мок-подсказки по запросу «навои»; сброс при пробельном query; **`onSelectSuggestion`** → **`DRAFT_SET_LOCATION`**; мок **`requestUserGeolocation`** — fail → **`onGeolocationFailed`**, ok → **`dispatch`**.
+- **Security:** в **`satib/**/*.ts(x)`** нет **`expo-router`** / **`useRouter(`**.
+- **Проверка:** `pnpm exec jest screens/CreateListing/hooks/useListingWizardStep1.test.tsx` — **7** tests, exit **0**.
+
+## `/build` — **LW-ADDR** `ListingWizardStep1` RNTL colocation (2026-04-05)
+
+- **`ListingWizardStep1.test.tsx`:** root/search, loading, список подсказок + **`onSelectSuggestion`**, **`changeText`** на **`listing-wizard-step1-search.input`**, кнопка **«Я»**, контейнер карты.
+- **Security:** в **`satib/**/*.ts(x)`** нет **`expo-router`** / **`useRouter(`** — playbook ok.
+- **Проверка:** `pnpm exec jest screens/CreateListing/components/ListingWizardStep1/ListingWizardStep1.test.tsx` — **7** tests, exit **0**.
+
 ## `/build` — **LW-S0** jest polyfill + modal «назад» (2026-04-05)
 
 - **`satib/jest.setup.ts`:** глобальный полифилл **`setImmediate`/`clearImmediate`** (Modal/StatusBar в Jest); убран дубль из **`ListingWizardStep0.test.tsx`**.
@@ -26,6 +81,19 @@
 - **`CreateListing.connected.test` / `.integration.test`:** мок **`useQuery`** + дерево категорий, мок **`useHomeRuntimeSettings`**, **`testInitialState`** с валидным шагом 0 для happy-path; кейсы: toast при невалидном шаге 0, блокировка **viewability** до валидности шага 0, синхронизация шага при валидном черновике.
 - **Lingui:** `pnpm exec lingui extract` + `compile` в `satib/`.
 - **Проверка:** `pnpm exec tsc --noEmit`; `pnpm test --testPathPattern='listing-wizard|CreateListing'` — **9** suites / **51** tests, exit **0** (в integration возможен **`act`** warning от **VirtualizedList**).
+
+## `/build` — **LW-ADDR** React Cosmos — `ListingWizardStep1.fixture` (2026-04-05)
+
+- **`ListingWizardStep1.fixture.tsx`:** default export — **EmptyDraft**, **SearchLoading**, **WithSuggestions**, **QueryNoResults**, **SelectedAddress** (колокация, `lingui/no-unlocalized-strings` off для фикстуры).
+- **Security:** в **`satib/**/*.ts(x)`** нет **`expo-router`** / **`useRouter(`** — playbook ok.
+- **Memory Bank:** **`tasks.md`** § Backlog — пункт **LW-ADDR — React Cosmos** → **`[x]`**.
+
+## `/build` — **LW-ADDR** шаг 1 «Адрес на карте» — closure (2026-04-05/06)
+
+- **`CreateListing.integration.test.tsx`:** хелпер **`makeValidStep0And1DraftState()`** + тест **publish on last step** стартует с валидным **`draft.location`** (иначе guard шага 1 блокирует цепочку **6× Далее**).
+- **Lingui:** в **`satib/`** — **`pnpm exec lingui extract`** + **`compile`** после строк шага 1 / тостов.
+- **Проверка:** Jest **`CreateListing.connected.test.tsx`** + **`CreateListing.integration.test.tsx`** — **18** tests, exit **0** (в integration возможен warning **VirtualizedList** / `act`).
+- **Memory Bank:** § **Active Tasks** — эпик **`listing-wizard-address-map-2026-04-05`** и **LW-ADDR-A1…E3** отмечены **[x]**; в **Backlog** остаётся **production `AddressSearchPort`** (Cosmos шага 1 — **[x]**).
 
 ## `/build` — security-check + **`satib` tsc** — `CreateListing.connected.test` (2026-04-06)
 
@@ -2991,3 +3059,341 @@ Moving into requirements gathering phase.
 - **Тесты:** `pushNotificationStaging.test.ts`, мок `useFocusEffect` + кейс TC-B3 в `Notifications.connected.test.tsx`.
 - **Импорт:** экран тянет `clearPushStagingStore` из `pushNotificationStaging.ts` напрямую (избежать side-effect барабана `index` → `PushNotificationsRuntime` в Jest).
 - **Отложено в B3:** `POST .../read` при навигации с **Home**-модалки (см. tasks B1 пометку).
+
+## Build Update (2026-04-06, listing-wizard-characteristics-2026-04-06 — LW-CHR A–D)
+
+- Реализован шаг 2 визарда **«Характеристики»** на основе динамической схемы категории:
+  - API: `categoriesApi.getCategorySchema({ id, lang })` + endpoint `GET /categories/:id/schema`.
+  - Модель: `draft.characteristics` расширен до `string | string[] | boolean`; `DRAFT_SET_CHARACTERISTIC` принимает union.
+  - Domain: `isListingWizardStep2Valid({ schema, characteristics })` + Jest.
+  - UI: новый компонент `ListingWizardStep2/` (FlatList строк + модалки `SearchableListModal` single/multi и bottom-sheet ввод через `AppTextField`), подключён в `useCreateListingWizardConnector` как `stepSlots[2]`.
+  - Guards: primary CTA и swipe guard блокируют переход на шаг 3 при невалидных required характеристиках; для loading/error — отдельные тосты.
+- i18n: `lingui extract` + `compile` (satib) после добавления новых строк шага 2.
+- Validation:
+  - `pnpm -C satib exec tsc --noEmit` ✅
+  - `pnpm -C satib exec jest --testPathPattern='CreateListing|listing-wizard'` ✅ (есть известный `VirtualizedList act(...)` warning в integration, но тесты зелёные)
+
+## Build Update (2026-04-06, listing-wizard-media-step-2026-04-06 — verification rerun)
+
+- Context: RFC `memory-bank/rfc/rfc-listing-wizard-media-step-2026-04-06.md` помечен **done**, реализация шага 3 (фото/видео) уже влита в код (draft: `videoUris[]`, `mediaMetaByUri`, UI + guards).
+- Validation:
+  - `pnpm -C satib run type-check` ✅
+  - `pnpm -C satib exec jest --testPathPattern='CreateListing|ListingWizardStep3|useMediaPicker|listingWizardStep3Validation|listingWizardReducer'` ✅
+  - Примечание: в тест-логе есть `outdated JSX transform` warning от зависимости и `VirtualizedList act(...)` warning в integration (известная проблема), но тесты зелёные.
+
+## Build Update (2026-04-06, listing-wizard-description-step-2026-04-06 — Step 4 “Описание”)
+
+- Реализован шаг 4 визарда **«Описание»**:
+  - Domain: `isListingWizardStep4Valid(description)` (trim >= 40) + константы `LISTING_WIZARD_DESCRIPTION_MIN_LEN/MAX_LEN`.
+  - UI: `ListingWizardStep4/` (multiline input + helper + `x/9000`).
+  - Guards: CTA disabled на шаге 4 + toast/scroll-guard при попытке перейти дальше с невалидным текстом.
+- Validation:
+  - `pnpm -C satib exec jest --testPathPattern 'listingWizardStep4Validation|ListingWizardStep4'` ✅
+
+## Archive Debrief (2026-04-06, listing-wizard-description-step-2026-04-06)
+
+- Архив создан: `memory-bank/archive/2026-04-06T1559-listing-wizard-description-step-2026-04-06/README.md`
+
+## Reflect Debrief (2026-04-06, listing-wizard-media-step-2026-04-06)
+
+- Оформлены артефакты закрытия: reflection + ADR + R&D.
+- Зафиксированы follow-up темы: max size видео, нормализация `ph://`/`content://` на submit, thumbnails/дедуп.
+
+## Archive Debrief (2026-04-06, listing-wizard-media-step-2026-04-06)
+
+- Архив создан: `memory-bank/archive/2026-04-06T2359-listing-wizard-media-step-2026-04-06/README.md`
+
+## Build Update (2026-04-06, listing-wizard-create-listing-structure-batch-upload-2026-04-06 — Phase A/A2 старт)
+
+- Вынесены runtime settings из `screens/Home/**` в общий слой:
+  - добавлен `satib/hooks/useSatibRuntimeSettings.ts`;
+  - `satib/screens/Home/data/useHomeRuntimeSettings.ts` оставлен как shim re-export;
+  - `CreateListing` и `CategoryFilters` больше не импортируют `screens/Home/**`; тестовые моки обновлены.
+- Навигация визарда переведена на nested stack:
+  - добавлен `satib/screens/CreateListing/flow/CreateListingFlowStack.tsx`;
+  - `AppNavigator` теперь открывает `CreateListingFlowStack` вместо `CreateListingConnected`.
+- Добавлен flow-level provider для publish-state:
+  - `satib/screens/CreateListing/flow/CreateListingFlowProvider.tsx` (draft + publish state).
+- Refactor: вынесены React Query части в data hooks:
+  - `satib/screens/CreateListing/data/useListingWizardCategoriesTree.ts`
+  - `satib/screens/CreateListing/data/useListingWizardCategorySchema.ts`
+- Types boundary (A3):
+  - тип `ListingWizardStepCtaVm` вынесен из `hooks/` в `satib/screens/CreateListing/CreateListingCta.types.ts`;
+  - `CreateListing.types.ts` больше не импортирует типы из `hooks/`.
+- Inline styles cleanup (A5):
+  - Step0: `inputRowStyle/inputStyle` вынесены из JSX в `ListingWizardStep0.styles.ts` (`titleInputRow`, `titleInput`).
+- Унификация “modal picker kit” (минимальный шаг):
+  - добавлен shared styles модуль `satib/components/Modal/_shared/createSearchableModalStyles.ts`;
+  - `CategoryTreeSearchModal` и `SearchableListModal` используют единый набор styles (shell унифицирован).
+- Validation:
+  - `pnpm -C satib exec tsc --noEmit` ✅
+  - `pnpm -C satib exec jest --testPathPattern 'CreateListing'` ✅
+  - `pnpm -C satib exec jest --testPathPattern 'SearchableListModal|CategoryTreeSearchModal'` ✅
+
+## Build Update (2026-04-06, listing-wizard-create-listing-structure-batch-upload-2026-04-06 — LW-CL-N4)
+
+- Типизация flow-навигации вынесена в отдельный модуль:
+  - добавлен `satib/screens/CreateListing/flow/CreateListingFlowParamList.ts` (small options: `mode`/`initialStep` только на входе Step0);
+  - `CreateListingFlowStack.tsx` теперь использует общий `CreateListingFlowParamList`, draft по-прежнему не передаётся через params.
+- Validation:
+  - `pnpm -C satib exec tsc --noEmit` ✅
+  - `pnpm -C satib exec jest --testPathPattern 'CreateListing'` ✅
+
+## Build Update (2026-04-06, listing-wizard-create-listing-structure-batch-upload-2026-04-06 — LW-CL-N3)
+
+- Введён единый domain-guard переходов визарда:
+  - `satib/features/listing-wizard/domain/listingWizardGoToStep.ts` → `listingWizardCanGoToStep({ fromIndex, toIndex, draft, deps... })`;
+  - коннектор (`useCreateListingWizardConnector`) использует guard для primary CTA и для “jump-to-step” (не даём прыгнуть дальше первого невалидного шага).
+- Tests:
+  - `features/listing-wizard/domain/listingWizardGoToStep.test.ts` ✅
+- Validation:
+  - `pnpm -C satib exec tsc --noEmit` ✅
+  - `pnpm -C satib exec jest --testPathPattern 'CreateListing|listingWizardGoToStep'` ✅
+
+## Build Update (2026-04-06, listing-wizard-create-listing-structure-batch-upload-2026-04-06 — LW-CL-A4)
+
+- Убрана “JSX-композиция шагов” из коннектора:
+  - `useCreateListingWizardConnector` теперь возвращает `stepProps` (VM/handlers для шагов), без сборки `ReactNode` слотов.
+  - Рендер шагов перенесён в presentation слой:
+    - pager: `CreateListing.screen.tsx` (switch по индексу);
+    - stack: `flow/CreateListingFlowStack.tsx` (switch по `stepIndex`).
+  - Удалены утилиты для `stepSlots` (`presentation/createListingWizardStepSlots.tsx`, `utils/emptyListingWizardStepSlots.ts`) и обновлены экспорты/тесты.
+- Validation:
+  - `pnpm -C satib exec tsc --noEmit` ✅
+  - `pnpm -C satib exec jest --testPathPattern 'CreateListing'` ✅
+
+## Build Update (2026-04-06, listing-wizard-create-listing-structure-batch-upload-2026-04-06 — LW-CL-B2)
+
+- Медиа-оркестрация шага 3 вынесена в единый хук:
+  - добавлен `satib/screens/CreateListing/hooks/useListingWizardMedia.ts` (add/remove/reorder);
+  - коннектор теперь использует `mediaVm`, Step3 получает компактный контракт.
+- Подготовлен контракт нормализованной модели:
+  - добавлен тип `LocalMediaItem` (`satib/features/listing-wizard/model/localMediaItem.ts`) как основа для publish/upload пайплайна.
+  - Полная миграция draft с `uri[]` на `id` добавлена в Backlog (high) как follow-up, чтобы реально отвязать publish от raw uri.
+- Validation:
+  - `pnpm -C satib exec tsc --noEmit` ✅
+  - `pnpm -C satib exec jest --testPathPattern 'CreateListing'` ✅
+
+## Build Update (2026-04-06, listing-wizard-create-listing-structure-batch-upload-2026-04-06 — LW-CL-C1 (partial))
+
+- Добавлен чистый data-service `uploadMediaBatch()`:
+  - `satib/screens/CreateListing/data/uploadMediaBatch.ts` — concurrency limit, собирает `uploadedById`/`failedById`;
+  - `uploadMediaBatch.test.ts` — покрыт сценарий “partial fail → retry only failed → success”.
+- Validation:
+  - `pnpm -C satib exec tsc --noEmit` ✅
+  - `pnpm -C satib exec jest --testPathPattern 'uploadMediaBatch|CreateListing'` ✅
+
+## Build Update (2026-04-06, listing-wizard-create-listing-structure-batch-upload-2026-04-06 — LW-CL-C2 (partial))
+
+- Добавлен каркас publish-flow (upload → позже create listing):
+  - `satib/screens/CreateListing/hooks/usePublishListing.ts`:
+    - lock от двойного сабмита;
+    - retry только failed (`retryFailed`);
+    - результаты upload хранятся в publish-context (`uploadedById`, `failedById`).
+  - `CreateListingFlowProvider` расширен (upload results) и добавлен safe-hook `useOptionalCreateListingPublish`, чтобы legacy `CreateListingConnected` не падал.
+  - `useCreateListingWizardConnector`: на шаге 6 primary CTA вызывает `publishVm.publish()` вместо прямого тоста.
+- Tests:
+  - `usePublishListing.test.tsx` (partial fail → retry → success) ✅
+- Validation:
+  - `pnpm -C satib exec tsc --noEmit` ✅
+  - `pnpm -C satib exec jest --testPathPattern 'usePublishListing|uploadMediaBatch|CreateListing'` ✅
+
+## Build Update (2026-04-06, listing-wizard-create-listing-structure-batch-upload-2026-04-06 — LW-CL-C3 (partial))
+
+- Submit pipeline защищён от `ph://` / `content://`:
+  - добавлен `normalizeUploadUri()` (detector) в `satib/screens/CreateListing/data/normalizeUploadUri.ts`;
+  - `usePublishListing` теперь помечает такие items как failed (`unsupported_uri_scheme`) и показывает понятную деградацию вместо “молчаливого” падения.
+  - добавлен тест в `usePublishListing.test.tsx`.
+- Validation:
+  - `pnpm -C satib exec tsc --noEmit` ✅
+  - `pnpm -C satib exec jest --testPathPattern 'usePublishListing|CreateListing'` ✅
+
+## Build Update (2026-04-06, listing-wizard-create-listing-structure-batch-upload-2026-04-06 — LW-CL-N5)
+
+- CreateListing flow stack сделан “тонким”:
+  - удалена универсальная параметризованная StepScreen-обёртка;
+  - добавлен flow-level VM provider (wiring/коннектор один раз на flow) + `CreateListingStepShell`;
+  - шаги в stack зарегистрированы как реальные компоненты `CreateListingStep0…6Screen` без `stepIndex` параметризации.
+- Tests / Validation:
+  - `pnpm -C satib exec jest --testPathPattern 'CreateListingFlowStack'` ✅
+  - `pnpm -C satib exec tsc --noEmit` ✅
+
+## Build Update (2026-04-06, listing-wizard-create-listing-structure-batch-upload-2026-04-06 — LW-CL-C3 (content:// normalization))
+
+- Добавлен best-effort шаг нормализации URI перед upload:
+  - `ensureUploadableFileUri()` копирует `content://` в `file://` (cache) через `expo-file-system/legacy`;
+  - `usePublishListing` использует результат перед построением upload plan, чтобы не блокировать publish на Android content URIs.
+- Tests / Validation:
+  - `ensureUploadableFileUri.test.ts` ✅
+  - `usePublishListing.test.tsx` обновлён под новые причины fail (`copy_failed`) ✅
+  - `pnpm -C satib exec tsc --noEmit` ✅
+
+## Build Update (2026-04-06, listing-wizard-create-listing-structure-batch-upload-2026-04-06 — LW-CL-C3 (ph:// export via assetId))
+
+- Добита нормализация iOS Photos `ph://`:
+  - `ListingWizardMediaMeta` расширен полем `assetId?` (из `expo-image-picker` assets);
+  - `ensureUploadableFileUriWithMeta()` экспортирует `ph://` в `file://` через `expo-media-library.getAssetInfoAsync(assetId)` (берём `localUri`).
+- Tests / Validation:
+  - `ensureUploadableFileUri.test.ts` (ph:// + assetId) ✅
+  - `pnpm -C satib exec jest --testPathPattern 'ensureUploadableFileUri|usePublishListing'` ✅
+  - `pnpm -C satib exec tsc --noEmit` ✅
+
+## Build Update (2026-04-06, listing-wizard-create-listing-structure-batch-upload-2026-04-06 — cleanup temp file copies)
+
+- В `usePublishListing` добавлен best-effort cleanup для временных `file://` копий, созданных при `content:// → file://` нормализации:
+  - после batch upload (и в ранних return-ветках) удаляем созданные temp-файлы через `expo-file-system/legacy.deleteAsync(..., { idempotent: true })`.
+- Tests / Validation:
+  - `pnpm -C satib exec jest --testPathPattern 'usePublishListing|ensureUploadableFileUri'` ✅
+  - `pnpm -C satib exec tsc --noEmit` ✅
+
+## Build Update (2026-04-06, listing-wizard-create-listing-structure-batch-upload-2026-04-06 — ph:// export permission hardening)
+
+- `ensureUploadableFileUriWithMeta()` теперь делает явный permission-check для `expo-media-library` перед `getAssetInfoAsync(assetId)`.
+- Tests / Validation:
+  - `ensureUploadableFileUri.test.ts` (denied permission) ✅
+  - `pnpm -C satib exec tsc --noEmit` ✅
+
+## Build Update (2026-04-06, listing-wizard-create-listing-structure-batch-upload-2026-04-06 — nested stack navigation context fix)
+
+- Исправлен runtime warning React Navigation: `NAVIGATE CreateListingStep1 was not handled by any navigator`.
+  - Причина: flow-level VM provider был обёрнут вокруг `Stack.Navigator`, поэтому `useNavigation()` внутри него брал родительский навигатор.
+  - Fix: перенёс sync переходов в `CreateListingStepShell` (внутри `Stack.Screen`), а в provider оставил только parent `goBack`.
+- Tests / Validation:
+  - `pnpm -C satib exec jest --testPathPattern 'CreateListingFlowStack'` ✅
+  - `pnpm -C satib exec tsc --noEmit` ✅
+
+## Build Update (2026-04-06, listing-wizard-create-listing-structure-batch-upload-2026-04-06 — expo-media-library permission strings)
+
+- После добавления `expo-media-library` обновлён `satib/app.json` plugins:
+  - добавлен plugin `expo-media-library` + `photosPermission` (чтобы iOS permission prompt был корректным для publish/exports).
+- Validation:
+  - `pnpm -C satib exec tsc --noEmit` ✅
+
+## Build Update (2026-04-06, listing-wizard-create-listing-structure-batch-upload-2026-04-06 — LocalMediaItem.id: kind:assetId (shim))
+
+- В publish pipeline уменьшили зависимость от raw `uri` как идентификатора:
+  - `draftToLocalMediaItems()` теперь формирует `LocalMediaItem.id` как `${kind}:${assetId ?? uri}` (коллизия-безопасно + assetId-first).
+- Tests / Validation:
+  - `pnpm -C satib exec jest --testPathPattern 'usePublishListing'` ✅
+  - `pnpm -C satib exec tsc --noEmit` ✅
+
+## Build Update (2026-04-06, listing-wizard-create-listing-structure-batch-upload-2026-04-06 — extract LocalMediaItem.id helper)
+
+- Вынесли правило генерации `LocalMediaItem.id` в общий helper:
+  - `features/listing-wizard/model/localMediaItem.ts`: `makeLocalMediaItemId({ kind, localUri, assetId? })`
+  - `usePublishListing`: использует helper вместо ручного шаблона.
+- Tests / Validation:
+  - `pnpm -C satib exec jest --testPathPattern 'usePublishListing|CreateListing'` ✅
+  - `pnpm -C satib exec tsc --noEmit` ✅
+
+## Build Update (2026-04-06, listing-wizard-create-listing-structure-batch-upload-2026-04-06 — unit tests for makeLocalMediaItemId)
+
+- Добавлены unit-тесты для правила `LocalMediaItem.id`:
+  - `features/listing-wizard/model/localMediaItem.test.ts` (kind-prefix + assetId-first).
+- Tests / Validation:
+  - `pnpm -C satib exec jest --testPathPattern 'localMediaItem\\.test'` ✅
+  - `pnpm -C satib exec tsc --noEmit` ✅
+
+## Build Update (2026-04-06, listing-wizard-create-listing-structure-batch-upload-2026-04-06 — expose LocalMediaItem helpers via feature public API)
+
+- Убрали deep-import из `CreateListing` во внутренности фичи `listing-wizard`:
+  - `features/listing-wizard/index.ts` теперь экспортирует `makeLocalMediaItemId`, `LocalMediaItem`, `LocalMediaItemId`.
+  - `usePublishListing` импортирует всё через `@/features/listing-wizard`.
+- Tests / Validation:
+  - `pnpm -C satib exec jest --testPathPattern 'usePublishListing|CreateListing'` ✅
+  - `pnpm -C satib exec tsc --noEmit` ✅
+
+## Build Update (2026-04-06, listing-wizard-create-listing-structure-batch-upload-2026-04-06 — move draft→LocalMedia mapping into feature model)
+
+- Перенесли маппинг draft медиа (`photoUris/videoUris/mediaMetaByUri`) → `LocalMediaItem[]` в модель фичи:
+  - `features/listing-wizard/model/localMediaItem.ts`: `draftMediaToLocalMediaItems()`
+  - экспорт через `features/listing-wizard/index.ts`
+  - `usePublishListing` больше не содержит локальный `draftToLocalMediaItems()`.
+- Tests / Validation:
+  - `pnpm -C satib exec jest --testPathPattern 'localMediaItem\\.test|usePublishListing|CreateListing'` ✅
+  - `pnpm -C satib exec tsc --noEmit` ✅
+
+## Build Update (2026-04-06, listing-wizard-create-listing-structure-batch-upload-2026-04-06 — type publish state maps by LocalMediaItemId)
+
+- Усилили типизацию publish-state:
+  - `CreateListingFlowProvider`: `uploadedById` / `failedById` теперь `Record<LocalMediaItemId, ...>` вместо `Record<string, ...>`.
+- Tests / Validation:
+  - `pnpm -C satib exec jest --testPathPattern 'CreateListing|usePublishListing'` ✅
+  - `pnpm -C satib exec tsc --noEmit` ✅
+
+## Build Update (2026-04-06, listing-wizard-create-listing-structure-batch-upload-2026-04-06 — type ensureFailedById by LocalMediaItemId)
+
+- `usePublishListing`: `ensureFailedById` теперь `Record<LocalMediaItemId, string>` (в publish и retryFailed), чтобы ключи ошибок были строго id-ориентированными.
+- Tests / Validation:
+  - `pnpm -C satib exec jest --testPathPattern 'CreateListing|usePublishListing'` ✅
+  - `pnpm -C satib exec tsc --noEmit` ✅
+
+## Build Update (2026-04-07, listing-wizard-create-listing-structure-batch-upload-2026-04-06 — createListing payload builder (pure) + tests)
+
+- Добавлен pure builder для сборки payload `createListing` из draft и uploaded refs:
+  - `satib/screens/CreateListing/domain/buildCreateListingPayload.ts`
+    - вход: `ListingWizardDraft` (id-based `photoIds/videoIds/mediaById`) + `uploadedById: Record<LocalMediaItemId, { serverId; kind }>`
+    - выход: `CreateListingPayload` (JSON-safe, без localUri) или `{ ok:false, reason:'missing_uploaded_refs' }`
+    - media: сохраняем порядок по `photoIds/videoIds`; cover = первое фото.
+- Тесты:
+  - `satib/screens/CreateListing/domain/buildCreateListingPayload.test.ts` (order+cover, missing refs, price parse)
+- Tests / Validation:
+  - `pnpm -C satib exec jest --testPathPattern 'buildCreateListingPayload|CreateListing|usePublishListing'` ✅
+  - `pnpm -C satib exec tsc --noEmit` ✅
+
+## RFC Sync (2026-04-07): listing-wizard-create-listing-structure-batch-upload-2026-04-06 — publish/createAd contract alignment
+
+- Обновлён каноничный контракт публикации в RFC:
+  - `POST /serverApi/ads` (`createAdDto`) + `POST /serverApi/ads/resolve` (по lat/lng) как источник `region_code`/`region_name_*`
+  - `CreateListingPayload`/`buildCreateListingPayload()` закреплены как **внутренний DTO** (draft+upload), а не API контракт
+  - open questions: привязка медиа к объявлению (в swagger create медиа нет), источник `city_name`
+- `memory-bank/tasks.md`: Phase D расширена микротасками **LW-CL-D1.5–D1.8** (resolve/createAd/region mapping/builder) и обновлён **LW-CL-D1.4** под реальный submit.
+
+## Build Update (2026-04-07, listing-wizard-price-contacts-step-2026-04-07 — Step5 “Цена и контакты” + validation + wiring)
+
+- UI:
+  - Добавлен колоцированный компонент шага 5: `satib/screens/CreateListing/components/PriceContactsWizard/*` (tabs Цена/Бесплатно/Обмен, сумма, “Договорная”, телефон).
+  - Добавлены wrapper-экраны: `satib/screens/CreateListing/steps/WizardStep5/*`, `satib/screens/CreateListing/steps/WizardStep6/*` (step6 placeholder).
+  - Починен stack wiring: `CreateListingFlowStack` теперь подключает `WizardStep5Connected`/`WizardStep6Connected`.
+- Domain / guards / CTA:
+  - Добавлен валидатор `isListingWizardStep5Valid` + unit tests; `listingWizardCanGoToStep` блокирует переход на step6 при invalid step5.
+  - `useCreateListingWizardConnector` вычисляет `isStep5Valid` и прокидывает в `useListingWizardStepCtaVm` (disabled “Далее” на step5).
+- Tests / Validation:
+  - `pnpm -C satib exec jest --testPathPattern 'PriceContactsWizard|isListingWizardStep5Valid|listingWizardCanGoToStep|CreateListing'` ✅
+  - `pnpm -C satib exec jest --testPathPattern 'screens/CreateListing'` ✅
+
+## Build Update (2026-04-07, listing-wizard-contacts-step-2026-04-07 — Step6 “Контакты” + Step7 “Превью” + guards)
+
+- Model:
+  - `ListingWizardDraft` расширен: `contacts` (type/name/email/phone country+digits).
+  - Добавлены actions/reducer кейсы для `contacts.*`.
+- Domain:
+  - Добавлен валидатор `isListingWizardStep6Valid` + unit tests.
+  - `listingWizardCanGoToStep` обновлён: gate на Step7 при `step6_invalid`.
+- UI/Flow:
+  - Step6 теперь экран “Контакты”: сегменты private/business + `AppTextField` (name/email) + `PhoneField` (country+digits).
+  - Добавлен Step7 placeholder “Превью”; CTA publish перенесён на Step7; disabled “Далее” на Step6 при invalid.
+- Tests / Validation:
+  - `pnpm -C satib exec tsc --noEmit` ✅
+  - `pnpm -C satib exec jest --testPathPattern 'isListingWizardStep6Valid|CreateListing\\.integration'` ✅
+
+## Build Update (2026-04-07, listing-wizard-create-listing-structure-batch-upload-2026-04-06 — Phase D1.5–D1.8 + D1.4 wiring)
+
+- Draft location расширен: `ListingWizardLocation.cityName/regionName` (для `createAdDto.location.city_name` и UI), заполнение на Step1:
+  - `useListingWizardStep1`: при выборе подсказки пробуем `secondaryText → cityName`;
+  - при reverse-geocode через `expo-location` сохраняем `cityName/regionName` вместе с `addressLabel`.
+- Ads API (swagger submit):
+  - `adsApi.resolveLocation({ latitude, longitude })` → `POST /ads/resolve`
+  - `adsApi.createAd(payload: CreateAdDto)` → `POST /ads`
+  - добавлены типы: `CreateAdDto`, `LocationInputDto`, `ResolveLocationResponseDto` + `AdsRegionDto`/`AdsMarketDto`.
+- Domain:
+  - добавлен pure builder `buildCreateAdDtoFromDraft({ draft, settings, resolvedLocation })` + маппинг `regionCodeToRegionEnum`.
+- Publish wiring:
+  - `usePublishListing`: после `uploadMediaBatch` вызывает `resolve → buildCreateAdDtoFromDraft → createAd`; при fail не теряет upload результаты.
+- Tests / Validation:
+  - `pnpm -C satib exec jest --testPathPattern 'adsApi|buildCreateAdDtoFromDraft|usePublishListing'` ✅
+  - `pnpm -C satib exec tsc --noEmit` ✅
+
+## Archive (2026-04-07): listing-wizard-price-contacts-step-2026-04-07
+
+- Archive: `memory-bank/archive/2026-04-07T1200-listing-wizard-price-contacts-step-2026-04-07/README.md`

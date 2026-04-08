@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-07 (`/sync_rfc` — **LW-PREVIEW: step7 “Предпросмотр как Details”**; ранее: LW-CONTACTS “Контакты” после цены)
+**Updated**: 2026-04-08 (`/plan` — **LAS:** domain submit pipeline unification)
 
 ## Archived (2026-04-06)
 
@@ -294,6 +294,42 @@
   #### Gate (closure MA-RP)
 
   - `pnpm -C satib exec tsc --noEmit` + `pnpm -C satib exec jest --testPathPattern "adsApi|buildUpdateAdDto|hydrateListing|usePublishListing|CreateListing|Advertisement"` (подобрать по факту) — зелёные перед merge.
+
+- [ ] **Listing ad submit — domain pipeline (create / edit / republish)**  
+  [task_id: `listing-ad-submit-pipeline-unification-2026-04-08`; Level 3 — refactor без смены UI шагов]
+  - **RFC:** `memory-bank/rfc/rfc-listing-ad-submit-pipeline-unification-2026-04-08.md` (`/generate_rfc` 2026-04-08)
+  - **Hub:** `memory-bank/features/listing-ad-submit-pipeline-unification-2026-04-08/README.md` · **contracts:** `memory-bank/features/listing-ad-submit-pipeline-unification-2026-04-08/contracts.md`
+  - **R&D (SoT):** `memory-bank/creative/rnd-listing-ad-submit-pipeline-unification-2026-04-08.md` — **Option 2:** именованные фазы + **terminal** `createAd` / `updateAd`; `usePublishListing` остаётся **React-адаптером** (lock, publish context, toast, `uiLog*`).
+  - **Связь с эпиками:** закрывает направление техдолга **LW-CL-C1/C2** (логика submit в одном читаемом контуре); **не** входит в рефактор `useCreateListingWizardConnector` (отдельный R&D).
+  - **Non-goals (v1):** слияние `buildCreateAdDtoFromDraft` и `buildUpdateAdDtoFromDraft` в один swagger-agnostic builder — только после отдельного **ADR**; вынос полного media-loop в domain (**LAS-D1**) — опционально вторым PR.
+  - **Planning:** **`/plan` 2026-04-08** — микротаски **LAS-A1…C2**, опционально **LAS-D1**.
+  - **Next command:** **`/sync_rfc`** (LAS-C2) — ссылки LW-CL / MA-RP → `domain/listingAdSubmit/`; опционально **`/reflect`** / **`/archive`** по эпику LAS.
+
+  ### Microtasks (LAS — listingAdSubmit pipeline, `/plan` 2026-04-08)
+
+  #### Phase A — Domain: persist (location → DTO → API)
+
+  - [x] **LAS-A1** `domain` + `types` — Колокация `satib/screens/CreateListing/domain/listingAdSubmit/`: **`ListingAdSubmitIntent`** = `{ kind: 'create' } | { kind: 'update'; adId: string }`; **`ListingAdPersistResult`** (discriminated: `success` | `blocked` с `reason` | `failed` с безопасным сообщением для UI-слоя). Без React. **DoD:** `tsc`; реэкспорт из `domain/index.ts` по текущим правилам экрана. **depends:** — · **R&D:** фазы 3–5.
+
+  - [x] **LAS-A2** `domain` + `tests` — **`runListingAdPersistPhase(input, ports)`**: async, **ports** = `resolveLocation`, `createAd`, `updateAd` (инъекция для Jest). Порядок: валидация координат draft → `resolveLocation` → `buildCreateAdDtoFromDraft` *или* `buildUpdateAdDtoFromDraft` (+ `uploadedById` для update) → terminal. **DoD:** Jest table: create success; update success; missing location → `blocked`; builder `{ ok: false }` → `blocked`; моки портов, без RN/expo. **depends:** A1 · **R&D:** § Spike.
+
+  - [x] **LAS-A3** `docs` — `listingAdSubmit/README.md` (коротко): таблица/список фаз; при желании Mermaid sequence «hook (media) → persist (domain) → toast»; что остаётся в `usePublishListing`. **depends:** A2.
+
+  #### Phase B — Hook: тонкий адаптер
+
+  - [x] **LAS-B1** `mobile` — **`usePublishListing`**: после текущего merge результатов upload вызывать **`runListingAdPersistPhase`** с intent из **`useCreateListingFlowOptions`** (`create` vs `update` при `sourceAdId` + `republish|edit`); убрать дублирующую инлайн-цепочку resolve+build+API. Маппинг результата → `dispatch` publish-context, toast (Lingui в хуке), `uiLogInfo`/`uiLogWarn`. **DoD:** ручной смоук create + edit/republish; **depends:** A2.
+
+  - [x] **LAS-B2** `tests` — Усилить **`usePublishListing.test.tsx`**: зафиксировать вызов persist-слоя (mock `runListingAdPersistPhase` или интеграционно через моки `adsApi`); сохранить зелёными сценарии partial-fail / retry. **depends:** B1.
+
+  #### Phase C — Gate + RFC
+
+  - [x] **LAS-C1** `ci` — Gate: `pnpm -C satib exec tsc --noEmit` + Jest по паттерну `listingAdSubmit|usePublishListing|adsApi|buildCreateAdDto|buildUpdateAdDto` (уточнить по факту имён файлов). **depends:** B2.
+
+  - [x] **LAS-C2** `docs` — **`/sync_rfc`:** `memory-bank/rfc/rfc-listing-wizard-create-listing-structure-batch-upload-2026-04-06.md` § Phase C / publish — ссылка на `domain/listingAdSubmit/`; при необходимости одна фраза в `rfc-my-ads-republish-prefill-2026-04-08.md` (режимы **edit/republish** = тот же persist-terminal, что и create после медиа). **depends:** C1.
+
+  #### Phase D — Optional (отдельный PR после A–C)
+
+  - [ ] **LAS-D1** `domain` — Вынести **MEDIA_PREP + MEDIA_UPLOAD** в `runListingAdMediaPhases` с портом `uploadOne` (снижение размера хука; больший diff). **R&D:** § Option 2 фазы 1–2.
 
 - [ ] **Listing wizard — CreateListing: Stack шагов + систематизация папок + batch-upload на publish (Approve)**  
   [task_id: `listing-wizard-create-listing-structure-batch-upload-2026-04-06`; Level 3–4 (refactor+flow)]
@@ -1318,7 +1354,7 @@
 
 ## Backlog (Future Sprints)
 
-- [ ] [medium] [discovered-by: rnd 2026-04-08] **Listing ad submit (refactor):** вынести общий не-UI pipeline create/edit/republish из `usePublishListing` в `domain/listingAdSubmit/*` (фазы + terminal); см. **`memory-bank/creative/rnd-listing-ad-submit-pipeline-unification-2026-04-08.md`**. Scope: `mobile` | `refactor` · task_id `listing-wizard-create-listing-structure-batch-upload-2026-04-06` (или отдельный микро-эпик).
+- [ ] [medium] [discovered-by: rnd 2026-04-08] **Listing ad submit (refactor):** план и микротаски **LAS-A1…C2** (+ опц. **LAS-D1**) — § **Active Tasks** → **`listing-ad-submit-pipeline-unification-2026-04-08`**. R&D: `memory-bank/creative/rnd-listing-ad-submit-pipeline-unification-2026-04-08.md`.
 
 - [ ] [medium] [discovered-by: microtasks] **My Ads republish:** если `GET /ads/my` отдаёт урезанный `AdListItemDto` — **fallback `getAdDetails(id)`** перед гидратацией (или отдельный лёгкий endpoint). Scope: `mobile` | `api` · task_id `my-ads-republish-prefill-2026-04-08`.
 

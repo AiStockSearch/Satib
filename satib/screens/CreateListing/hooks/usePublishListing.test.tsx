@@ -47,6 +47,7 @@ describe('usePublishListing', () => {
       () =>
         usePublishListing({
           concurrency: 2,
+          settings: { market: 'uz', locale: 'ru', versionById: 1, versionTree: '1' } as any,
           uploadOne: async (item) => {
             if (failedOnce.has(item.id)) {
               failedOnce.delete(item.id);
@@ -99,6 +100,7 @@ describe('usePublishListing', () => {
     const { result } = renderHook(
       () =>
         usePublishListing({
+          settings: { market: 'uz', locale: 'ru', versionById: 1, versionTree: '1' } as any,
           uploadOne: async () => ({ serverId: 'srv', kind: 'photo' }),
         }),
       { wrapper },
@@ -110,6 +112,103 @@ describe('usePublishListing', () => {
 
     expect(result.current.state.failedById[p1.id]).toBe('unsupported_uri_scheme');
     expect(result.current.state.failedById[v1.id]).toBe('copy_failed');
+  });
+
+  it('calls runPersistPhase with create intent after successful upload', async () => {
+    const runPersistPhase = jest.fn(async () => ({ kind: 'success' as const }));
+
+    const p1 = createLocalMediaItem({
+      kind: 'photo',
+      localUri: 'file://p1.jpg',
+      meta: { kind: 'photo', uri: 'file://p1.jpg' },
+    });
+    const state: ListingWizardState = {
+      ...initialListingWizardState,
+      stepIndex: 6,
+      draft: {
+        ...initialListingWizardState.draft,
+        title: '0123456789012345',
+        description: '01234567890123456789012345678901234567890',
+        categoryId: 'cat',
+        location: { latitude: 41, longitude: 69, addressLabel: 'Addr', cityName: 'Ташкент' },
+        photoIds: [p1.id],
+        videoIds: [],
+        mediaById: { [p1.id]: p1 },
+      },
+    };
+
+    const wrapper = ({ children }: { children: React.ReactNode }) => (
+      <LinguiProvider>
+        <CreateListingFlowProvider initialWizardState={state}>{children}</CreateListingFlowProvider>
+      </LinguiProvider>
+    );
+
+    const { result } = renderHook(
+      () =>
+        usePublishListing({
+          settings: { market: 'uz', locale: 'ru', versionById: 1, versionTree: '1' } as any,
+          uploadOne: async (item) => ({ serverId: `srv-${item.id}`, kind: item.kind }),
+          runPersistPhase,
+        }),
+      { wrapper },
+    );
+
+    await act(async () => {
+      await result.current.publish();
+    });
+
+    expect(runPersistPhase).toHaveBeenCalledTimes(1);
+    expect(runPersistPhase.mock.calls[0]![0].intent).toEqual({ kind: 'create' });
+    expect(result.current.state.status).toBe('success');
+  });
+
+  it('calls runPersistPhase with update intent in edit flow', async () => {
+    const runPersistPhase = jest.fn(async () => ({ kind: 'success' as const }));
+
+    const p1 = createLocalMediaItem({
+      kind: 'photo',
+      localUri: 'file://p1.jpg',
+      meta: { kind: 'photo', uri: 'file://p1.jpg' },
+    });
+    const state: ListingWizardState = {
+      ...initialListingWizardState,
+      stepIndex: 6,
+      draft: {
+        ...initialListingWizardState.draft,
+        title: '0123456789012345',
+        description: '01234567890123456789012345678901234567890',
+        categoryId: 'cat',
+        location: { latitude: 41, longitude: 69, addressLabel: 'Addr', cityName: 'Ташкент' },
+        photoIds: [p1.id],
+        videoIds: [],
+        mediaById: { [p1.id]: p1 },
+      },
+    };
+
+    const wrapper = ({ children }: { children: React.ReactNode }) => (
+      <LinguiProvider>
+        <CreateListingFlowProvider flowMode="edit" sourceAdId="ad-src-42" initialWizardState={state}>
+          {children}
+        </CreateListingFlowProvider>
+      </LinguiProvider>
+    );
+
+    const { result } = renderHook(
+      () =>
+        usePublishListing({
+          settings: { market: 'uz', locale: 'ru', versionById: 1, versionTree: '1' } as any,
+          uploadOne: async (item) => ({ serverId: `srv-${item.id}`, kind: item.kind }),
+          runPersistPhase,
+        }),
+      { wrapper },
+    );
+
+    await act(async () => {
+      await result.current.publish();
+    });
+
+    expect(runPersistPhase).toHaveBeenCalledTimes(1);
+    expect(runPersistPhase.mock.calls[0]![0].intent).toEqual({ kind: 'update', adId: 'ad-src-42' });
   });
 });
 

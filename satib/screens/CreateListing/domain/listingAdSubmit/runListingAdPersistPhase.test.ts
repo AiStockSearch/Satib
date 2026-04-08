@@ -1,0 +1,132 @@
+import type { ListingWizardDraft } from '@/features/listing-wizard';
+import { initialListingWizardDraft } from '@/features/listing-wizard/model/listingWizardState';
+
+import { runListingAdPersistPhase } from './runListingAdPersistPhase';
+import { LISTING_REMOTE_PHOTO_ID_PREFIX } from '../listingRemoteMediaIds';
+
+describe('runListingAdPersistPhase', () => {
+  const settings = { market: 'uz', locale: 'ru', versionById: 1, versionTree: '1' } as any;
+
+  it('returns blocked missing_location when coordinates absent', async () => {
+    const draft: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      categoryId: 'cat',
+      location: { latitude: null, longitude: null, addressLabel: 'x', cityName: 'Ташкент' },
+    } as any;
+    const resolveLocation = jest.fn();
+    const createAd = jest.fn();
+    const updateAd = jest.fn();
+
+    const res = await runListingAdPersistPhase({
+      draft,
+      settings,
+      intent: { kind: 'create' },
+      uploadedById: {},
+      ports: { resolveLocation, createAd, updateAd },
+    });
+
+    expect(res).toEqual({ kind: 'blocked', reason: 'missing_location' });
+    expect(resolveLocation).not.toHaveBeenCalled();
+  });
+
+  it('create: calls resolve then createAd on success', async () => {
+    const draft: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      title: 'T',
+      description: 'D',
+      categoryId: 'cat',
+      priceAmount: '10',
+      options: { ...initialListingWizardDraft.options, negotiable: false, exchangePossible: false },
+      location: { latitude: 1, longitude: 2, addressLabel: 'addr', cityName: 'Ташкент' },
+    } as any;
+    const resolved = { region_code: 'tashkent', region_name_ru: 'Ташкент' };
+    const resolveLocation = jest.fn(async () => resolved);
+    const createAd = jest.fn(async () => ({ id: 'new' }));
+    const updateAd = jest.fn();
+
+    const res = await runListingAdPersistPhase({
+      draft,
+      settings,
+      intent: { kind: 'create' },
+      uploadedById: {},
+      ports: { resolveLocation, createAd, updateAd },
+    });
+
+    expect(res).toEqual({ kind: 'success' });
+    expect(resolveLocation).toHaveBeenCalledWith({ latitude: 1, longitude: 2 });
+    expect(createAd).toHaveBeenCalledTimes(1);
+    expect(updateAd).not.toHaveBeenCalled();
+  });
+
+  it('update: calls updateAd with ad id', async () => {
+    const draft: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      title: '0123456789012345',
+      categoryId: 'cat',
+      description: '01234567890123456789012345678901234567890',
+      location: {
+        latitude: 41,
+        longitude: 69,
+        addressLabel: 'Addr',
+        cityName: 'Ташкент',
+      },
+      photoIds: [`${LISTING_REMOTE_PHOTO_ID_PREFIX}a`],
+      mediaById: {},
+    };
+    const resolveLocation = jest.fn(async () => ({ region_code: 'tashkent' }));
+    const createAd = jest.fn();
+    const updateAd = jest.fn(async () => ({}));
+
+    const res = await runListingAdPersistPhase({
+      draft,
+      settings,
+      intent: { kind: 'update', adId: 'ad-99' },
+      uploadedById: {},
+      ports: { resolveLocation, createAd, updateAd },
+    });
+
+    expect(res).toEqual({ kind: 'success' });
+    expect(updateAd).toHaveBeenCalledWith('ad-99', expect.objectContaining({ title: '0123456789012345' }));
+    expect(createAd).not.toHaveBeenCalled();
+  });
+
+  it('returns failed when resolveLocation throws', async () => {
+    const draft: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      categoryId: 'cat',
+      location: { latitude: 1, longitude: 2, addressLabel: 'addr', cityName: 'Ташкент' },
+    } as any;
+    const err = new Error('net');
+    const resolveLocation = jest.fn(async () => {
+      throw err;
+    });
+
+    const res = await runListingAdPersistPhase({
+      draft,
+      settings,
+      intent: { kind: 'create' },
+      uploadedById: {},
+      ports: { resolveLocation, createAd: jest.fn(), updateAd: jest.fn() },
+    });
+
+    expect(res).toEqual({ kind: 'failed', error: err });
+  });
+
+  it('returns blocked when builder rejects draft', async () => {
+    const draft: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      location: { latitude: 1, longitude: 2, addressLabel: 'addr', cityName: 'Ташкент' },
+    } as any;
+    const resolveLocation = jest.fn(async () => ({ region_code: 'tashkent' }));
+
+    const res = await runListingAdPersistPhase({
+      draft,
+      settings,
+      intent: { kind: 'create' },
+      uploadedById: {},
+      ports: { resolveLocation, createAd: jest.fn(), updateAd: jest.fn() },
+    });
+
+    expect(res).toEqual({ kind: 'blocked', reason: 'missing_category' });
+  });
+});

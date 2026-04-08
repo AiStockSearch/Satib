@@ -1,10 +1,33 @@
 # Active Context
 
-**Updated:** 2026-04-05 (**`/van`** — backlog: **LW шаг 1 — Яндекс.Карта + адрес**)
+**Updated:** 2026-04-08 (**`/build`** — **LAS** A–C закрыты: `domain/listingAdSubmit` + `usePublishListing`; опц. **LAS-D1** / **`/reflect`**)
 
 ## Current Focus
 
-- **RFC шаг 1 мастера (адрес):** **`memory-bank/rfc/rfc-listing-wizard-address-map-2026-04-05.md`** — **`/microtasks`** ✅ 2026-04-05: чеклист **LW-ADDR-A1…E3** в **`tasks.md`** § **Active Tasks**; hub **`memory-bank/features/listing-wizard-address-map-2026-04-05/README.md`**. **Следующий шаг:** **`/build`** по фазам A→E.
+- Текущий приоритет: **`create-listing-preview-details-2026-04-07`** — Step7 предпросмотр объявления **в стиле `Details`** на базе `ListingDetailsContent`, собранный из `ListingWizardDraft + schema` и проверенный через React Cosmos; RFC: `memory-bank/rfc/rfc-create-listing-preview-details.md`.
+- Следующий приоритет: **`listing-wizard-create-listing-structure-batch-upload-2026-04-06`** — `/build` по Phase D (**LW-CL-D1.4**) из `memory-bank/tasks.md`.
+- **`listing-ad-submit-pipeline-unification-2026-04-08`** — **`/build` 2026-04-08:** **`listingAdSubmit/`** (`runListingAdPersistPhase`, порты), **`usePublishListing`** + опция **`runPersistPhase`** для тестов; **LAS-A1…C2** — **[x]** в **`tasks.md`**; RFC **LW-CL** § **C4**, **MA-RP** — обновлены. Дальше: опц. **LAS-D1**; **`/reflect`** → **`/archive`**.
+- **`my-ads-republish-prefill-2026-04-08`** — **`/build` завершён** (MA-RP-M1…M8, M2b): republish → Step7, **`republishListItem`**, **`PATCH`** через **`adsApi.updateAd`**, CTA «Опубликовать повторно», тесты + **`lingui extract`/`compile`**. **RFC** `memory-bank/rfc/rfc-my-ads-republish-prefill-2026-04-08.md` · **hub** `memory-bank/features/my-ads-republish-prefill-2026-04-08/README.md` · **contracts** `memory-bank/features/my-ads-republish-prefill-2026-04-08/contracts.md` · микротаски **MA-RP** в `memory-bank/tasks.md` — отмечены **[x]**. Дальше: **`/reflect`** → **`/archive`** (follow-up из RFC: fallback **`getAdDetails`**, PATCH + новые фото — Backlog).
+
+- **Archive (2026-04-06):** **`listing-wizard-media-step-2026-04-06`** — archived ✅  
+  - **RFC:** `memory-bank/rfc/rfc-listing-wizard-media-step-2026-04-06.md`
+  - **Reflection:** `memory-bank/reflection/reflection-listing-wizard-media-step-2026-04-06.md`
+  - **ADR:** `memory-bank/decisions/adr-20260406-listing-wizard-media-step3-local-media.md`
+  - **R&D:** `memory-bank/creative/rnd-listing-wizard-media-picker-video-compress-2026-04-06.md`
+  - **Archive:** `memory-bank/archive/2026-04-06T2359-listing-wizard-media-step-2026-04-06/README.md`
+
+- **Done (2026-04-06):** **`listing-wizard-description-step-2026-04-06`** — Step 4 «Описание» ✅  
+  - **RFC:** `memory-bank/rfc/rfc-listing-wizard-description-step-2026-04-06.md`
+  - **Archive:** `memory-bank/archive/2026-04-06T1559-listing-wizard-description-step-2026-04-06/`
+
+- **Archive (2026-04-06):** **`listing-wizard-characteristics-2026-04-06`** — archived ✅  
+  - **RFC:** `memory-bank/rfc/rfc-listing-wizard-characteristics-2026-04-06.md`
+  - **Reflection:** `memory-bank/reflection/reflection-listing-wizard-characteristics-2026-04-06.md`
+  - **ADR:** `memory-bank/decisions/adr-20260406-satib-listing-wizard-characteristics-dynamic-schema.md`
+  - **R&D:** `memory-bank/creative/rnd-listing-wizard-characteristics-dynamic-schema-2026-04-06.md`
+  - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-listing-wizard-characteristics-2026-04-06.md`
+  - **Archive:** `memory-bank/archive/2026-04-06T2100-listing-wizard-characteristics-2026-04-06/`
+- **Закрыто (`/build` 2026-04-05/06):** **`listing-wizard-address-map-2026-04-05`** — **LW-ADDR-A1…E3** (порт/мок/валидация, UI шага 1, карта, хук поиска/гео, guards + RNTL, Lingui extract/compile); RFC **`memory-bank/rfc/rfc-listing-wizard-address-map-2026-04-05.md`**, hub **`memory-bank/features/listing-wizard-address-map-2026-04-05/README.md`**. **Cosmos + RNTL шага 1:** **`ListingWizardStep1.fixture`**, **`ListingWizardStep1.test`**, **`ListingWizardStep1Map.test`**, **`useListingWizardStep1.test`** (`/build` 2026-04-05). **Дальше:** опционально **`/reflect`** → **`/archive`**; follow-up: production **`AddressSearchPort`** (Backlog).
 - **VAN 2026-04-05 (ранее):** унификация **трёх модалок категорий** мастера с **`SearchableListModal`** — в `tasks.md` § **Backlog** (`[discovered-by: van 2026-04-05]`). **Следующий шаг:** **`/plan`** → **`/build`**, если scope остаётся узким.
 - **`listing-wizard-2026-04-05` — шаг 0:** **`/generate_rfc`** ✅ + **`/sync_rfc`** ✅ + **`/microtasks`** ✅ — в `tasks.md` § **Active Tasks** чеклист **`LW-S0-O1`…`O12`** (зеркало RFC **O1–O12**). **Дальше:** аппрув **Approval gate** → **`/build`** по фазам A→E.
 - **Закрыто (`/build` 2026-04-06):** **`listing-wizard-2026-04-05`** — LW-M1–M8 + **`lingui extract`/`compile`**, англ. переводы шагов мастера в `satib/locales/en.po`; эпик перенесён в `memory-bank/tasks.md` § **Reflect complete (2026-04-06)**. Дальше: опционально **`/reflect`** → **`/archive`**; Post-v1 — RFC P9 (contracts + submit).
@@ -35,3 +58,4 @@
 - **Auth transport (as-is):** в `satib` сейчас **только Bearer**; пункты про cookie-session в Backlog не тянуть до появления реального cookie-клиента.
 - Handoff notification settings: `memory-bank/backend-handoff-notification-channel-settings-2026-04-03.md`.
 - Skill **memory-bank-feature-lifecycle** — см. `.cursor/skills/memory-bank-feature-lifecycle/SKILL.md` при следующем RFC/sync.
+- **Create Listing / шаг 2 (характеристики, 2026-04-06):** строки списка — **`FilterSelectField`** (как категории на шаге 0), не `ModalOptionRow`; **`FilterSelectField`** поддерживает **`disabled`** + состояния opacity; у лейбла добавлен **`marginBottom`**; **`ListingWizardStep2.styles`** — `rowWrap` упрощён (без отдельной «карточки» фона, только отступ снизу). Текстовый ввод по полям — через **`ActionModalTextInputSheet`**.
