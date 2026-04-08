@@ -6,7 +6,10 @@ import { normalizeListingAttributesForAdsApi } from '../normalizeListingAttribut
 
 export type BuildCreateAdDtoResult =
   | { ok: true; payload: CreateAdDto }
-  | { ok: false; reason: 'missing_category' | 'missing_location' | 'missing_city_name' | 'unknown_region' };
+  | {
+      ok: false;
+      reason: 'missing_category' | 'missing_location' | 'missing_city_name' | 'missing_country_code' | 'unknown_region';
+    };
 
 function parsePriceAmount(input: string): number | null {
   const trimmed = String(input).trim();
@@ -77,6 +80,10 @@ export function buildCreateAdDtoFromDraft(params: {
   const regionEnum = regionCodeToRegionEnum(regionCode);
   if (!regionEnum) return { ok: false, reason: 'unknown_region' };
 
+  const countryCodeRaw = String(resolvedLocation?.country_code ?? '').trim().toUpperCase();
+  const countryCode = countryCodeRaw === 'UZ' || countryCodeRaw === 'TJ' ? (countryCodeRaw as 'UZ' | 'TJ') : null;
+  if (!countryCode) return { ok: false, reason: 'missing_country_code' };
+
   const price = parsePriceAmount(draft.priceAmount);
   const isNegotiable = Boolean(draft.options.negotiable);
   const isExchange = Boolean(draft.options.exchangePossible);
@@ -101,7 +108,11 @@ export function buildCreateAdDtoFromDraft(params: {
       address,
       lat,
       lng,
-      region_code: resolvedLocation?.region_code ?? undefined,
+      // OpenAPI: LocationInputDto.region_code is a region identifier from `/location/regions`.
+      // We map our resolved region into the same enum-like surface where possible.
+      region_code: regionEnum,
+      // OpenAPI: LocationInputDto.countryCode enum: UZ|TJ
+      countryCode,
       region_name: resolvedLocation?.region_name_ru ?? undefined,
       address_raw: address,
       provider: 'front',

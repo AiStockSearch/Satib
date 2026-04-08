@@ -26,7 +26,7 @@ describe('buildUpdateAdDtoFromDraft', () => {
     const res = buildUpdateAdDtoFromDraft({
       draft,
       settings,
-      resolvedLocation: { region_code: 'tashkent' },
+      resolvedLocation: { country_code: 'UZ', region_code: 'tashkent' } as any,
       uploadedById: {},
     });
     expect(res.ok).toBe(true);
@@ -54,7 +54,7 @@ describe('buildUpdateAdDtoFromDraft', () => {
     const res = buildUpdateAdDtoFromDraft({
       draft,
       settings,
-      resolvedLocation: { region_code: 'tashkent' },
+      resolvedLocation: { country_code: 'UZ', region_code: 'tashkent' } as any,
       uploadedById: {},
     });
     expect(res.ok).toBe(true);
@@ -81,7 +81,7 @@ describe('buildUpdateAdDtoFromDraft', () => {
     const res = buildUpdateAdDtoFromDraft({
       draft,
       settings,
-      resolvedLocation: { region_code: 'tashkent' },
+      resolvedLocation: { country_code: 'UZ', region_code: 'tashkent' } as any,
       uploadedById: { 'local-1': { serverId: 'srv-new', kind: 'photo' } },
     });
     expect(res.ok).toBe(true);

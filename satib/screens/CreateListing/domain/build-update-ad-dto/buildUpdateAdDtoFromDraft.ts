@@ -15,7 +15,13 @@ export type BuildUpdateAdDtoResult =
   | { ok: true; payload: UpdateAdDto }
   | {
       ok: false;
-      reason: 'missing_category' | 'missing_location' | 'missing_city_name' | 'unknown_region' | 'missing_photo_ref';
+      reason:
+        | 'missing_category'
+        | 'missing_location'
+        | 'missing_city_name'
+        | 'missing_country_code'
+        | 'unknown_region'
+        | 'missing_photo_ref';
     };
 
 function parsePriceAmount(input: string): number | null {
@@ -62,6 +68,10 @@ export function buildUpdateAdDtoFromDraft(params: {
   const regionEnum = regionCodeToRegionEnum(regionCode);
   if (!regionEnum) return { ok: false, reason: 'unknown_region' };
 
+  const countryCodeRaw = String(resolvedLocation?.country_code ?? '').trim().toUpperCase();
+  const countryCode = countryCodeRaw === 'UZ' || countryCodeRaw === 'TJ' ? (countryCodeRaw as 'UZ' | 'TJ') : null;
+  if (!countryCode) return { ok: false, reason: 'missing_country_code' };
+
   const price = parsePriceAmount(draft.priceAmount);
   const isNegotiable = Boolean(draft.options.negotiable);
   const isExchange = Boolean(draft.options.exchangePossible);
@@ -101,7 +111,8 @@ export function buildUpdateAdDtoFromDraft(params: {
       address,
       lat,
       lng,
-      region_code: resolvedLocation?.region_code ?? undefined,
+      region_code: regionEnum,
+      countryCode,
       region_name: resolvedLocation?.region_name_ru ?? undefined,
       address_raw: address,
       provider: 'front',

@@ -57,7 +57,7 @@ describe('buildCreateAdDtoFromDraft', () => {
     const res = buildCreateAdDtoFromDraft({
       draft,
       settings,
-      resolvedLocation: { region_code: 'tashkent', region_name_ru: 'Ташкент' } as any,
+      resolvedLocation: { country_code: 'UZ', region_code: 'tashkent', region_name_ru: 'Ташкент' } as any,
     });
 
     expect(res.ok).toBe(true);
@@ -65,6 +65,8 @@ describe('buildCreateAdDtoFromDraft', () => {
     expect(res.payload.price).toBe(100);
     expect(res.payload.priceCurrency).toBe('UZS');
     expect(res.payload.location.city_name).toBe('Ташкент');
+    expect(res.payload.location.region_code).toBe('TASHKENT');
+    expect(res.payload.location.countryCode).toBe('UZ');
     expect(res.payload.region).toBe('TASHKENT');
     expect((res.payload.attributes as any).skip).toBeUndefined();
   });
@@ -84,7 +86,7 @@ describe('buildCreateAdDtoFromDraft', () => {
     const res = buildCreateAdDtoFromDraft({
       draft,
       settings,
-      resolvedLocation: { region_code: 'tashkent' } as any,
+      resolvedLocation: { country_code: 'UZ', region_code: 'tashkent' } as any,
     });
 
     expect(res.ok).toBe(true);
@@ -111,7 +113,7 @@ describe('buildCreateAdDtoFromDraft', () => {
     const res = buildCreateAdDtoFromDraft({
       draft,
       settings,
-      resolvedLocation: { region_code: 'tashkent' } as any,
+      resolvedLocation: { country_code: 'UZ', region_code: 'tashkent' } as any,
     });
 
     expect(res.ok).toBe(true);
@@ -128,7 +130,11 @@ describe('buildCreateAdDtoFromDraft', () => {
       priceAmount: '',
     } as any;
 
-    const res = buildCreateAdDtoFromDraft({ draft, settings, resolvedLocation: { region_code: 'tashkent' } as any });
+    const res = buildCreateAdDtoFromDraft({
+      draft,
+      settings,
+      resolvedLocation: { country_code: 'UZ', region_code: 'tashkent' } as any,
+    });
     expect(res.ok).toBe(true);
     if (!res.ok) throw new Error('expected ok');
     expect(res.payload.price).toBeUndefined();
