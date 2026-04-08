@@ -6,8 +6,8 @@ import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { appRestyleThemeLight } from '@/theme/restyleTheme';
 import type { AdvertisementItemModel, AdvertisementViewProps } from '@/types/advertisementScreen.types';
 
-import { AdvertisementScreenView } from './Advertisement.screen';
-import { ADVERTISEMENT_CARD_SPEC_SAMPLES } from './advertisementCardStatusSpec';
+import { AdvertisementScreenView } from '../Advertisement.screen';
+import { ADVERTISEMENT_CARD_SPEC_SAMPLES } from '../advertisementCardStatusSpec';
 
 const noop = () => undefined;
 const noopId = (_id: string) => undefined;
@@ -23,7 +23,8 @@ function buildProps(overrides: Partial<AdvertisementViewProps> = {}): Advertisem
   return {
     screenBg: appRestyleThemeLight.colors.advertisementScreenCanvas,
     headerTitle: 'Мои объявления',
-    cartCount: 0,
+    statusFilterBadgeCount: 0,
+    listFooterTotalPrefix: 'Всего объявлений:',
     filterLabel: 'Сортировать по',
     adListSearchPlaceholder: 'Название или город',
     sortModalVisible: false,
@@ -70,72 +71,14 @@ export default {
   EmptyList: () => (
     <WithProviders>
       <View style={{ flex: 1 }}>
-        <AdvertisementScreenView {...buildProps({ items: [], cartCount: 0 })} />
+        <AdvertisementScreenView {...buildProps({ items: [], statusFilterBadgeCount: 0 })} />
       </View>
     </WithProviders>
   ),
   SingleItem: () => (
     <WithProviders>
       <View style={{ flex: 1 }}>
-        <AdvertisementScreenView {...buildProps({ items: [sampleItems[0]!], cartCount: 0 })} />
-      </View>
-    </WithProviders>
-  ),
-  SearchModalOpen: () => (
-    <WithProviders>
-      <View style={{ flex: 1 }}>
-        <AdvertisementScreenView
-          {...buildProps({
-            searchModalVisible: true,
-            searchModalItems: [
-              { id: 'brand-1', label: 'Apple (iPhone)' },
-              { id: 'brand-2', label: 'Samsung' },
-              { id: 'brand-3', label: 'Xiaomi' },
-            ],
-            searchModalQuery: 'ap',
-          })}
-        />
-      </View>
-    </WithProviders>
-  ),
-  SearchModalLoading: () => (
-    <WithProviders>
-      <View style={{ flex: 1 }}>
-        <AdvertisementScreenView
-          {...buildProps({
-            searchModalVisible: true,
-            searchModalLoading: true,
-            searchModalItems: [],
-            searchModalQuery: 'sam',
-          })}
-        />
-      </View>
-    </WithProviders>
-  ),
-  SearchModalError: () => (
-    <WithProviders>
-      <View style={{ flex: 1 }}>
-        <AdvertisementScreenView
-          {...buildProps({
-            searchModalVisible: true,
-            searchModalErrorText: 'Не удалось загрузить бренды. Попробуйте снова.',
-            searchModalItems: [],
-            searchModalQuery: 'iph',
-          })}
-        />
-      </View>
-    </WithProviders>
-  ),
-  SearchModalEmptyResult: () => (
-    <WithProviders>
-      <View style={{ flex: 1 }}>
-        <AdvertisementScreenView
-          {...buildProps({
-            searchModalVisible: true,
-            searchModalItems: [],
-            searchModalQuery: 'non-existent-brand',
-          })}
-        />
+        <AdvertisementScreenView {...buildProps({ items: [sampleItems[0]!], statusFilterBadgeCount: 0 })} />
       </View>
     </WithProviders>
   ),

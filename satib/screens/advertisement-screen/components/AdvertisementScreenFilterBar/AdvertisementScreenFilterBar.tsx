@@ -80,6 +80,27 @@ function createStyles(colors: AppRestyleTheme['colors']) {
       justifyContent: 'center',
       borderRadius: s(8),
     },
+    expandedRow: {
+      gap: s(4),
+      position: 'relative' as const,
+      width: '100%' as const,
+    },
+    expandedSearchOuter: {
+      flex: 1,
+      position: 'relative' as const,
+      overflow: 'hidden',
+      borderRadius: s(8),
+      borderWidth: 1,
+      borderColor: colors.advertisementFilterHairlineBorder,
+      backgroundColor: colors.advertisementFilterSurface,
+    },
+    sortIconOnlyBtn: {
+      width: 52,
+      flex: 0,
+      justifyContent: 'center',
+      alignItems: 'center',
+      borderRadius: s(8),
+    },
   });
 }
 
@@ -124,12 +145,8 @@ export const AdvertisementScreenFilterBar = memo(function AdvertisementScreenFil
 
   if (searchValue.length > 0 || focused) {
     return (
-      <View style={[styles.row, { gap: s(4), position: 'relative', width: '100%' }]}>
-
-        <View style={{ flex: 1, position: 'relative',  overflow: 'hidden',
-          borderRadius: s(8),
-          borderWidth: 1,
-          borderColor: theme.colors.advertisementFilterHairlineBorder, backgroundColor: theme.colors.advertisementFilterSurface }}>
+      <View style={[styles.row, styles.expandedRow]}>
+        <View style={styles.expandedSearchOuter}>
           <AppTextField
             fakePlaceholder
             value={searchValue}
@@ -151,10 +168,7 @@ export const AdvertisementScreenFilterBar = memo(function AdvertisementScreenFil
           />
         </View>
         <Pressable
-          style={[styles.sortBtn, { width: 52, flex: 0, justifyContent: 'center', alignItems: 'center',
-            borderRadius: s(8),
-
-           }]}
+          style={[styles.sortBtn, styles.sortIconOnlyBtn]}
           onPress={() => {
             Keyboard.dismiss();
             onPressOpenSortModal();

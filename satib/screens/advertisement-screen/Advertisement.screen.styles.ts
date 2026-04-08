@@ -12,6 +12,9 @@ export const advertisementScreenStyles = StyleSheet.create({
     marginTop: vs(14),
     paddingHorizontal: s(16),
   },
+  listFooterWrap: {
+    paddingBottom: vs(64),
+  },
 });
 
 export type AdvertisementScreenLayoutStyles = typeof advertisementScreenStyles;

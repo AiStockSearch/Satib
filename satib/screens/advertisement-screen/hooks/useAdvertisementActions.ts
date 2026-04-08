@@ -45,6 +45,8 @@ function getPromotionColorMeta(
 type UseAdvertisementActionsDeps = {
   onSelectStatusListItem?: (id: string) => void;
   onOpenInDevelopment?: (payload: { title: string; description: string }) => void;
+  /** Редактирование из меню «⋯» — тот же вход, что и кнопка «Редактировать» на карточке. */
+  onPressEditListing?: (adId: string) => void;
   onDidMutateList?: () => void;
   resolvePaidStatusCodesByAdId?: (adId: string) => string[] | null;
   /** i18n-ready label list for status modal (prepared in connected). */
@@ -55,6 +57,7 @@ export function useAdvertisementActions(deps: UseAdvertisementActionsDeps = {}) 
   const {
     onSelectStatusListItem: onSelectStatusListItemFromDeps,
     onOpenInDevelopment,
+    onPressEditListing,
     onDidMutateList,
     resolvePaidStatusCodesByAdId,
     statusListItems: statusListItemsFromDeps,
@@ -285,6 +288,11 @@ export function useAdvertisementActions(deps: UseAdvertisementActionsDeps = {}) 
     (id: string) => {
       if (id === 'edit') {
         hideListingActionsModal();
+        const adId = selectedAdId;
+        if (adId && onPressEditListing) {
+          onPressEditListing(adId);
+          return;
+        }
         onOpenInDevelopment?.({
           title: 'В разработке',
           description:
@@ -314,7 +322,16 @@ export function useAdvertisementActions(deps: UseAdvertisementActionsDeps = {}) 
       }
       hideListingActionsModal();
     },
-    [getPaidStatusInfo, hideListingActionsModal, onOpenInDevelopment, runAutoRenew, selectedAdId, showActivePromotionsModal, showDeactivateModal],
+    [
+      getPaidStatusInfo,
+      hideListingActionsModal,
+      onOpenInDevelopment,
+      onPressEditListing,
+      runAutoRenew,
+      selectedAdId,
+      showActivePromotionsModal,
+      showDeactivateModal,
+    ],
   );
   const onConfirmDeactivate = useCallback(async () => {
     hideDeactivateModal();

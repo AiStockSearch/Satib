@@ -7,9 +7,12 @@ import { useLingui } from '@lingui/react';
 import { useTheme } from '@shopify/restyle';
 
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
+import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
+import { APP_ROUTER } from '@/constants/ROUTER';
 import type { AppStackParamList } from '@/navigation/types';
 import type { AdvertisementSortKey, AdvertisementViewProps } from '@/types/advertisementScreen.types';
 import type { AppRestyleTheme } from '@/theme';
+import { adsApi } from '@/api/ads';
 
 import { MY_ADS_STATUS_MODAL_RESET_FILTERS_ID, type MyAdsStatusFilterId } from './myAds/advertisementMyAdsMapping';
 import { useAdvertisementActions } from './useAdvertisementActions';
@@ -34,6 +37,7 @@ export function useAdvertisementScreenViewModel(): AdvertisementViewProps {
 
   const screenBg = colors.advertisementScreenCanvas;
   const headerTitle = i18n._(t`Мои объявления`);
+  const listFooterTotalPrefix = i18n._(t`Всего объявлений:`);
 
   const [selectedSortKey, setSelectedSortKey] = useState<AdvertisementSortKey>(DEFAULT_SORT_KEY);
   const [selectedStatusId, setSelectedStatusId] = useState<MyAdsStatusFilterId>('all');
@@ -49,6 +53,7 @@ export function useAdvertisementScreenViewModel(): AdvertisementViewProps {
   const {
     items,
     loadedItems,
+    loadedDtoById,
     listRef,
     listHasMore,
     onListLoadMore,
@@ -83,6 +88,38 @@ export function useAdvertisementScreenViewModel(): AdvertisementViewProps {
     reload,
   });
 
+  const openCreateListingForEdit = useCallback(
+    (id: string) => {
+      const cached = loadedDtoById[id];
+      if (!cached) {
+        showBriefHintToast(i18n._(t`Не удалось загрузить данные объявления`));
+        return;
+      }
+
+      void (async () => {
+        try {
+          const fresh = await adsApi.getMyAdById(id);
+          const dto = fresh ?? cached;
+          navigation.navigate(APP_ROUTER.CreateListing, {
+            flowMode: 'edit',
+            sourceAdId: id,
+            initialStep: 0,
+            republishListItem: dto,
+          });
+        } catch {
+          // fallback to cached list dto (может содержать только родителя categoryId)
+          navigation.navigate(APP_ROUTER.CreateListing, {
+            flowMode: 'edit',
+            sourceAdId: id,
+            initialStep: 0,
+            republishListItem: cached,
+          });
+        }
+      })();
+    },
+    [loadedDtoById, i18n, navigation],
+  );
+
   const {
     activePromotionsModalVisible,
     hideActivePromotionsModal,
@@ -116,6 +153,7 @@ export function useAdvertisementScreenViewModel(): AdvertisementViewProps {
     isCommandInProgress,
     paymentGuard,
   } = useAdvertisementActions({
+    onPressEditListing: openCreateListingForEdit,
     onSelectStatusListItem: (id) => {
       if (id === MY_ADS_STATUS_MODAL_RESET_FILTERS_ID) {
         setSelectedStatusId('all');
@@ -138,27 +176,40 @@ export function useAdvertisementScreenViewModel(): AdvertisementViewProps {
       navigation.goBack();
       return;
     }
-    navigation.navigate('Profile');
+    navigation.navigate(APP_ROUTER.Profile);
   }, [navigation]);
 
-  const onPressEdit = useCallback(
-    (_id: string) => {
-      showInDevelopmentModal({
-        title: 'В разработке',
-        description: 'Экран редактирования объявления будет добавлен позже.',
-      });
-    },
-    [showInDevelopmentModal],
-  );
+  const onPressEdit = openCreateListingForEdit;
 
   const onPressRepublish = useCallback(
-    (_id: string) => {
-      showInDevelopmentModal({
-        title: 'В разработке',
-        description: 'Повторная публикация объявления будет подключена к backend отдельной задачей.',
-      });
+    (id: string) => {
+      const cached = loadedDtoById[id];
+      if (!cached) {
+        showBriefHintToast(i18n._(t`Не удалось загрузить данные объявления`));
+        return;
+      }
+
+      void (async () => {
+        try {
+          const fresh = await adsApi.getMyAdById(id);
+          const dto = fresh ?? cached;
+          navigation.navigate(APP_ROUTER.CreateListing, {
+            flowMode: 'republish',
+            sourceAdId: id,
+            initialStep: 7,
+            republishListItem: dto,
+          });
+        } catch {
+          navigation.navigate(APP_ROUTER.CreateListing, {
+            flowMode: 'republish',
+            sourceAdId: id,
+            initialStep: 7,
+            republishListItem: cached,
+          });
+        }
+      })();
     },
-    [showInDevelopmentModal],
+    [loadedDtoById, i18n, navigation],
   );
 
   const onOpenTitleSearchModal = useCallback(() => {
@@ -181,7 +232,8 @@ export function useAdvertisementScreenViewModel(): AdvertisementViewProps {
     () => ({
       screenBg,
       headerTitle,
-      cartCount: headerStatusFilterBadgeCount,
+      statusFilterBadgeCount: headerStatusFilterBadgeCount,
+      listFooterTotalPrefix,
       filterLabel,
       filterDescription: selectedSortLabel,
       sortOptions,
@@ -247,6 +299,7 @@ export function useAdvertisementScreenViewModel(): AdvertisementViewProps {
     [
       screenBg,
       headerTitle,
+      listFooterTotalPrefix,
       selectedStatusId,
       filterLabel,
       selectedSortLabel,

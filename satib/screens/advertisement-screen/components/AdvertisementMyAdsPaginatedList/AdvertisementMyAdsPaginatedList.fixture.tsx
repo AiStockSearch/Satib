@@ -38,6 +38,7 @@ function ListWithItems() {
       <AdvertisementMyAdsPaginatedList
         styles={advertisementScreenStyles}
         footerCaptionColor={theme.colors.foregroundOff}
+        listFooterTotalPrefix='Всего объявлений:'
         items={sampleItems}
         listHasMore={false}
         onPressAdvertise={() => undefined}
@@ -56,6 +57,7 @@ function ListEmpty() {
       <AdvertisementMyAdsPaginatedList
         styles={advertisementScreenStyles}
         footerCaptionColor={theme.colors.foregroundOff}
+        listFooterTotalPrefix='Всего объявлений:'
         items={[]}
         isListLoading={false}
         listErrorText={null}

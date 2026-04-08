@@ -80,7 +80,7 @@ describe('mapBackendToUiItem', () => {
   it('maps ARCHIVED to withdrawn', () => {
     const m = mapBackendToUiItem(baseDto({ status: 'ARCHIVED' }), SORT_KEY);
     expect(m.status).toBe('withdrawn');
-    expect(m.statusText).toBe('Скрыто администрацией');
+    expect(m.statusText).toBe('Объявление в архиве');
   });
 
   it('maps BLOCKED and REJECTED to withdrawn', () => {

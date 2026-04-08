@@ -8,6 +8,8 @@ import type { AdvertisementScreenLayoutStyles } from '../../Advertisement.screen
 export type AdvertisementMyAdsPaginatedListProps = {
   styles: AdvertisementScreenLayoutStyles;
   footerCaptionColor: string;
+  /** Локализованный префикс «Всего объявлений:» из VM. */
+  listFooterTotalPrefix: string;
   listRef?: RefObject<ScrollPaginatedFlatListHandle<AdvertisementItemModel> | null>;
   items: AdvertisementItemModel[];
   listHasMore?: boolean;

@@ -128,8 +128,8 @@ function buildUiStatusCopy(
       };
     case 'withdrawn':
       return {
-        statusText: 'Скрыто администрацией',
-        statusHint: 'Правила нарушены / Срок истек',
+        statusText: 'Объявление в архиве',
+        statusHint: 'Объявление было снято с публикации модератором',
       };
     case 'inactive':
       return {

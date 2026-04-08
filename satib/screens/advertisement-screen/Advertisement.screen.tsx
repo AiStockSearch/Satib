@@ -37,7 +37,7 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView(pro
             accessibilityLabel: props.filterLabel,
             icon: { ios: 'slider.horizontal.3', android: 'tune', web: 'tune' } as const,
             onPress: props.onPressHeaderStatus,
-            ...(props.cartCount > 0 ? { badge: props.cartCount } : {}),
+            ...(props.statusFilterBadgeCount > 0 ? { badge: props.statusFilterBadgeCount } : {}),
           },
         ]}
       />
@@ -71,6 +71,7 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView(pro
       <AdvertisementMyAdsPaginatedList
         styles={advertisementScreenStyles}
         footerCaptionColor={colors.advertisementSecondaryBarText}
+        listFooterTotalPrefix={props.listFooterTotalPrefix}
         listRef={props.listRef}
         items={props.items}
         listHasMore={props.listHasMore}

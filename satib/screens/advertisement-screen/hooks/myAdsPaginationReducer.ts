@@ -1,3 +1,5 @@
+import type { AdListItemDto } from '@/api/ads/ads.types';
+
 import type { AdvertisementItemModel, AdvertisementSortKey } from '@/types/advertisementScreen.types';
 
 export type MyAdsQueryKeyParts = {
@@ -24,6 +26,8 @@ export type MyAdsCacheEntry = {
   pages: Record<number, AdvertisementItemModel[]>;
   /** Flattened view for quick reuse. */
   loadedItems: AdvertisementItemModel[];
+  /** Сырые DTO из `GET /ads/my` по id — для republish / гидратации черновика. */
+  loadedDtoById: Record<string, AdListItemDto>;
   /** Highest loaded page number (1-based). */
   page: number;
   total: number | null;
@@ -111,6 +115,7 @@ export type MyAdsCacheAction =
        */
       replaceAllPages: boolean;
       items: AdvertisementItemModel[];
+      dtoByIdMerge?: Record<string, AdListItemDto>;
     }
   | { type: 'fetchError'; key: string; requestId: number; now: number; errorText: string }
   | { type: 'clearError'; key: string; now: number };
@@ -140,6 +145,7 @@ export function myAdsCacheReducer(state: MyAdsCacheState, action: MyAdsCacheActi
         key: action.key,
         pages,
         loadedItems: action.resetPages ? [] : prev?.loadedItems ?? [],
+        loadedDtoById: action.resetPages ? {} : prev?.loadedDtoById ?? {},
         page: action.resetPages ? 1 : prev?.page ?? 1,
         total: action.resetPages ? null : prev?.total ?? null,
         hasMore: action.resetPages ? false : prev?.hasMore ?? false,
@@ -159,10 +165,12 @@ export function myAdsCacheReducer(state: MyAdsCacheState, action: MyAdsCacheActi
       if (!prev || prev.requestId !== action.requestId) return state;
       const nextPages = action.replaceAllPages ? { [action.page]: action.items } : { ...prev.pages, [action.page]: action.items };
       const loadedItems = recomputeLoadedItems(nextPages);
+      const nextDtoById = { ...prev.loadedDtoById, ...(action.dtoByIdMerge ?? {}) };
       const nextEntry: MyAdsCacheEntry = {
         ...prev,
         pages: nextPages,
         loadedItems,
+        loadedDtoById: nextDtoById,
         page: Math.max(prev.page, action.page),
         total: action.total,
         hasMore: action.hasMore,

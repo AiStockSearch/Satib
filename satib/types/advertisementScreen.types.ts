@@ -1,5 +1,4 @@
 import type { RefObject } from 'react';
-import type { SearchItem } from '@/components/Modal/SearchableListModal';
 import type { AdvertisementStatusStatItem, ListingActionItem, PromotionItem } from '@/components/Modal';
 import type { SortSelectOption } from '@/components/Molecules/SortSelectWithSearch';
 
@@ -56,7 +55,9 @@ export type AdvertisementViewProps = {
    * Бейдж у action «фильтр по статусам» в хедере: **число активных фильтров** (0 = «Все объявления», 1 = выбран один из статусов).
    * Не путать со счётчиками строк в модалке «Статусы объявлений» (`statusListItems[].count`).
    */
-  cartCount: number;
+  statusFilterBadgeCount: number;
+  /** Префикс строки футера списка («Всего объявлений:») — готовится в VM через Lingui. */
+  listFooterTotalPrefix: string;
   filterLabel: string;
   filterDescription: string;
   sortOptions: SortSelectOption[];
@@ -88,17 +89,6 @@ export type AdvertisementViewProps = {
   onPressDelete: (id: string) => void;
   onPressMore: (id: string) => void;
   onPressHeaderStatus: () => void;
-  searchModalVisible?: boolean;
-  onCloseSearchModal?: () => void;
-  searchModalItems?: SearchItem[];
-  searchModalLoading?: boolean;
-  searchModalErrorText?: string | null;
-  searchModalHasMore?: boolean;
-  searchModalQuery?: string;
-  onSearchModalQueryChange?: (query: string) => void;
-  onSearchModalLoadMore?: () => void;
-  onSearchModalRetry?: () => void;
-  onSearchModalSelect?: (selectedIds: string[]) => void;
   activePromotionsModalVisible?: boolean;
   onCloseActivePromotionsModal?: () => void;
   activePromotionsItems?: PromotionItem[];

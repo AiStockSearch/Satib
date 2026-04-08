@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useReducer, useRef, useState } 
 
 import type { ScrollPaginatedFlatListHandle } from '@/wrapper/ScrollPaginatedFlatList';
 
+import type { AdListItemDto } from '@/api/ads/ads.types';
 import { adsApi } from '@/api/ads';
 import { parseApiError } from '@/api/http/httpError';
 
@@ -23,6 +24,14 @@ import {
 
 const PAGE_SIZE = MY_ADS_PAGE_SIZE;
 const MIN_OVERLAY_MS = 300;
+
+function buildDtoByIdMerge(rows: AdListItemDto[]): Record<string, AdListItemDto> {
+  const out: Record<string, AdListItemDto> = {};
+  for (const r of rows) {
+    if (r?.id) out[String(r.id)] = r;
+  }
+  return out;
+}
 
 type UseAdvertisementMyAdsPaginationParams = {
   selectedSortKey: AdvertisementSortKey;
@@ -54,6 +63,8 @@ export type UseAdvertisementMyAdsPaginationResult = {
   isOverlayLoading: boolean;
   overlayErrorText: string | null;
   onRetryOverlay: () => void;
+  /** Сырые DTO из `GET /ads/my` по id (для republish и т.п.). */
+  loadedDtoById: Record<string, AdListItemDto>;
 };
 
 export function useAdvertisementMyAdsPagination({
@@ -195,6 +206,7 @@ export function useAdvertisementMyAdsPagination({
           hasMore: typeof resp.total === 'number' ? (params.page + 1) * PAGE_SIZE < resp.total : resp2.data.length === PAGE_SIZE,
           replaceAllPages: params.replaceAllPages,
           items: filtered,
+          dtoByIdMerge: buildDtoByIdMerge(resp.data),
         });
         dispatchCache({
           type: 'fetchSuccess',
@@ -206,6 +218,7 @@ export function useAdvertisementMyAdsPagination({
           hasMore: typeof resp2.total === 'number' ? (params.page + 1) * PAGE_SIZE < resp2.total : resp2.data.length === PAGE_SIZE,
           replaceAllPages: false,
           items: filtered2,
+          dtoByIdMerge: buildDtoByIdMerge(resp2.data),
         });
         return;
       }
@@ -220,6 +233,7 @@ export function useAdvertisementMyAdsPagination({
         hasMore: typeof resp.total === 'number' ? params.page * PAGE_SIZE < resp.total : resp.data.length === PAGE_SIZE,
         replaceAllPages: params.replaceAllPages,
         items: filtered,
+        dtoByIdMerge: buildDtoByIdMerge(resp.data),
       });
     },
     [debouncedSearchQuery, selectedSortKey, selectedStatusId, withPhotoFilterEnabled]
@@ -345,6 +359,7 @@ export function useAdvertisementMyAdsPagination({
   return {
     items: sortedItems,
     loadedItems: sortedLoadedItems,
+    loadedDtoById: isRemoteEnabled ? (entry?.loadedDtoById ?? {}) : {},
     listRef,
     listHasMore,
     onListLoadMore,

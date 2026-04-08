@@ -51,9 +51,9 @@ function badgeForStatus(colors: AppRestyleTheme['colors'], status: string): Reac
   const label = ADVERTISEMENT_STATUS_BADGE_LABEL[status as keyof typeof ADVERTISEMENT_STATUS_BADGE_LABEL];
   if (!label) return null;
   if (status === 'advertised') {
-    return <ImageCornerBadge label={label} color={colors.advertisementThumbBadgeActive} />;
+    return <ImageCornerBadge label={label} color={colors.figmaNeutralSolidDisabledBg} />;
   }
-  return <ImageCornerBadge label={label} color={colors.advertisementModerationBadgeBg} />;
+  return <ImageCornerBadge label={label} color={colors.figmaNeutralSolidDisabledBg} />;
 }
 
 export const AdvertisementScreenListItem = memo(function AdvertisementScreenListItem({

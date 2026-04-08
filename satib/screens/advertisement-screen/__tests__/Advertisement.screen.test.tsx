@@ -6,7 +6,7 @@ import { fireEvent, render } from '@testing-library/react-native';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { appRestyleThemeLight } from '@/theme/restyleTheme';
 
-import { AdvertisementScreenView } from './Advertisement.screen';
+import { AdvertisementScreenView } from '../Advertisement.screen';
 import type { AdvertisementItemModel, AdvertisementViewProps } from '@/types/advertisementScreen.types';
 
 jest.mock('expo-symbols', () => {
@@ -137,7 +137,8 @@ function buildProps(overrides: Partial<AdvertisementViewProps> = {}): Advertisem
   return {
     screenBg: appRestyleThemeLight.colors.advertisementScreenCanvas,
     headerTitle: 'Мои объявления',
-    cartCount: 0,
+    statusFilterBadgeCount: 0,
+    listFooterTotalPrefix: 'Всего объявлений:',
     filterLabel: 'Сортировать по',
     filterDescription: 'Новые',
     sortOptions: [
@@ -226,5 +227,4 @@ describe('AdvertisementScreenView', () => {
     fireEvent.press(getByLabelText('Назад'));
     expect(onPressBack).toHaveBeenCalledTimes(1);
   });
-
 });

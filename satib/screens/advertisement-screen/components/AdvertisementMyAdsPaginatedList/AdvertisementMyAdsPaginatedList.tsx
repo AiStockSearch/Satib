@@ -1,5 +1,5 @@
 import React, { memo, useCallback, useMemo } from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { Typography } from '@/components/Typography';
 import { ScrollPaginatedFlatList } from '@/wrapper/ScrollPaginatedFlatList';
@@ -10,12 +10,12 @@ import { AdvertisementScreenListItem } from '../AdvertisementScreenListItem';
 import { AdvertisementScreenListSeparator } from '../AdvertisementScreenListSeparator';
 import { AdvertisementMyAdsListEmptyState } from '../AdvertisementMyAdsListEmptyState';
 import type { AdvertisementMyAdsPaginatedListProps } from './AdvertisementMyAdsPaginatedList.types';
-
 const noop = () => undefined;
 
 export const AdvertisementMyAdsPaginatedList = memo(function AdvertisementMyAdsPaginatedList({
   styles,
   footerCaptionColor,
+  listFooterTotalPrefix,
   listRef,
   items,
   listHasMore,
@@ -69,9 +69,11 @@ export const AdvertisementMyAdsPaginatedList = memo(function AdvertisementMyAdsP
       keyboardShouldPersistTaps='handled'
       loadMoreDistanceFromBottomPx={200}
       renderListFooter={({ itemCount }) => (
-        <Typography variant='caption' weight='regular' style={[styles.footerText, footerThemed.text]}>
-          Всего объявлений: {itemCount}
-        </Typography>
+        <View style={styles.listFooterWrap}>
+          <Typography variant='caption' weight='regular' style={[styles.footerText, footerThemed.text]}>
+            {listFooterTotalPrefix} {itemCount}
+          </Typography>
+        </View>
       )}
     />
   );

@@ -4,11 +4,12 @@ import { act, render } from '@testing-library/react-native';
 
 import { EventBus } from '@/core/events';
 import { AppCoreProvider } from '@/core/react/AppCoreProvider';
+import { APP_ROUTER } from '@/constants/ROUTER';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { AppRestyleProvider } from '@/theme';
 import { appRestyleThemeLight } from '@/theme/restyleTheme';
 
-import AdvertisementScreen from './Advertisement.connected';
+import AdvertisementScreen from '../Advertisement.connected';
 
 let capturedProps: any;
 
@@ -71,22 +72,23 @@ describe('Advertisement.connected', () => {
     expect(capturedProps.listHasMore).toBe(true);
     expect(capturedProps.listRef).toBeDefined();
     expect(typeof capturedProps.onListLoadMore).toBe('function');
-    expect(capturedProps.cartCount).toBe(0);
+    expect(capturedProps.statusFilterBadgeCount).toBe(0);
+    expect(capturedProps.listFooterTotalPrefix).toBe('Всего объявлений:');
     expect(capturedProps.screenBg).toBe(appRestyleThemeLight.colors.advertisementScreenCanvas);
   });
 
   it('header badge reflects active status filter: 0 for «Все», 1 for a concrete status', () => {
     mockCanGoBack.mockReturnValue(true);
     renderConnected();
-    expect(capturedProps.cartCount).toBe(0);
+    expect(capturedProps.statusFilterBadgeCount).toBe(0);
     act(() => {
       capturedProps.onSelectStatusListItem?.('active');
     });
-    expect(capturedProps.cartCount).toBe(1);
+    expect(capturedProps.statusFilterBadgeCount).toBe(1);
     act(() => {
       capturedProps.onSelectStatusListItem?.('all');
     });
-    expect(capturedProps.cartCount).toBe(0);
+    expect(capturedProps.statusFilterBadgeCount).toBe(0);
   });
 
   it('updates sort key and filter label after selecting sorting option', () => {
@@ -142,7 +144,7 @@ describe('Advertisement.connected', () => {
     renderConnected();
 
     capturedProps.onPressBack();
-    expect(mockNavigate).toHaveBeenCalledWith('Profile');
+    expect(mockNavigate).toHaveBeenCalledWith(APP_ROUTER.Profile);
   });
 
   // Brand SearchableListModal удалена: поиск теперь по названию через text field в filter bar.
