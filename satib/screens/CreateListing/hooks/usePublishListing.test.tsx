@@ -8,7 +8,7 @@ import { LinguiProvider } from '@/i18n/LinguiProvider';
 
 import type { RunListingAdPersistPhaseInput } from '../domain';
 
-import { usePublishListing } from './usePublishListing';
+import { computeRetryPublishMerge, usePublishListing } from './usePublishListing';
 
 function makeStateWithMedia(): ListingWizardState {
   const p1 = createLocalMediaItem({ kind: 'photo', localUri: 'file://p1.jpg', meta: { kind: 'photo', uri: 'file://p1.jpg' } });
@@ -31,6 +31,53 @@ function makeStateWithMedia(): ListingWizardState {
     },
   };
 }
+
+describe('computeRetryPublishMerge', () => {
+  it('merges ensure/plan failures into base failed map', () => {
+    const baseFailed = { a: 'old', b: 'old' } as Record<string, string>;
+    const merged = computeRetryPublishMerge(baseFailed, ['a', 'b'], {
+      kind: 'blocked_unsupported',
+      publishMerge: { uploadedById: {}, failedById: { a: 'unsupported_uri_scheme' } },
+      unsupportedCount: 1,
+    });
+    expect(merged).toEqual({
+      uploadedById: {},
+      failedById: { a: 'unsupported_uri_scheme', b: 'old' },
+    });
+  });
+
+  it('clears retried ids from failed when upload succeeds and keeps non-retried failures', () => {
+    const baseFailed = { a: 'temp', b: 'temp', c: 'orphan' } as Record<string, string>;
+    const merged = computeRetryPublishMerge(baseFailed, ['a', 'b'], {
+      kind: 'success',
+      mergedUploadedById: {
+        a: { serverId: 's1', kind: 'photo' },
+        b: { serverId: 's2', kind: 'photo' },
+      },
+      publishMerge: {
+        uploadedById: {
+          a: { serverId: 's1', kind: 'photo' },
+          b: { serverId: 's2', kind: 'photo' },
+        },
+        failedById: {},
+      },
+    });
+    expect(merged?.failedById).toEqual({ c: 'orphan' });
+  });
+
+  it('on partial batch removes succeeded retry ids then applies batch failures', () => {
+    const baseFailed = { a: 'temp', b: 'temp' } as Record<string, string>;
+    const merged = computeRetryPublishMerge(baseFailed, ['a', 'b'], {
+      kind: 'blocked_upload_partial',
+      publishMerge: {
+        uploadedById: { a: { serverId: 's1', kind: 'photo' } },
+        failedById: { b: 'net' },
+      },
+      uploadBatchLog: { totalCount: 2, uploadedCount: 1, failedCount: 1 },
+    });
+    expect(merged?.failedById).toEqual({ b: 'net' });
+  });
+});
 
 describe('usePublishListing', () => {
   it('keeps failedById and allows retryFailed', async () => {

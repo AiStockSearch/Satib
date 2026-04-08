@@ -303,7 +303,7 @@
   - **Связь с эпиками:** закрывает направление техдолга **LW-CL-C1/C2** (логика submit в одном читаемом контуре); **не** входит в рефактор `useCreateListingWizardConnector` (отдельный R&D).
   - **Non-goals (v1):** слияние `buildCreateAdDtoFromDraft` и `buildUpdateAdDtoFromDraft` в один swagger-agnostic builder — только после отдельного **ADR**; вынос полного media-loop в domain (**LAS-D1**) — опционально вторым PR.
   - **Planning:** **`/plan` 2026-04-08** — микротаски **LAS-A1…C2**, опционально **LAS-D1**.
-  - **Next command:** **`/reflect`** → **`/archive`** по эпику LAS (**LAS-D1** закрыт); опционально убрать дубли **retryFailed** → общий runner в follow-up.
+  - **Next command:** **`/reflect`** → **`/archive`** по эпику LAS (**LAS-D1** закрыт); **retryFailed** → тот же **`runListingAdMediaPhases`** + **`computeRetryPublishMerge`** (merge `failedById` при retry) — **2026-04-08**.
 
   ### Microtasks (LAS — listingAdSubmit pipeline, `/plan` 2026-04-08)
 
@@ -1353,8 +1353,6 @@
 ---
 
 ## Backlog (Future Sprints)
-
-- [ ] [low] [discovered-by: build 2026-04-08] **CreateListing `retryFailed`:** переиспользовать **`runListingAdMediaPhases`** (или узкий domain-runner) вместо дублирования ensure/plan/batch в **`usePublishListing`**. Scope: `mobile` · **`listing-ad-submit-pipeline-unification-2026-04-08`** (post-D1).
 
 - [ ] [medium] [discovered-by: microtasks] **My Ads republish:** если `GET /ads/my` отдаёт урезанный `AdListItemDto` — **fallback `getAdDetails(id)`** перед гидратацией (или отдельный лёгкий endpoint). Scope: `mobile` | `api` · task_id `my-ads-republish-prefill-2026-04-08`.
 

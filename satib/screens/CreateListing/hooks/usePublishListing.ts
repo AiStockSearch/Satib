@@ -12,7 +12,6 @@ import {
 } from '@/features/listing-wizard';
 
 import {
-  buildUploadPlan,
   defaultListingAdMediaPorts,
   defaultListingAdPersistPorts,
   runListingAdMediaPhases,
@@ -23,7 +22,6 @@ import {
   type ListingAdPersistResult,
   type ListingAdMediaPorts,
 } from '../domain';
-import { ensureUploadableFileUriWithMeta, uploadMediaBatch } from '../data';
 import { useCreateListingFlowOptions, useOptionalCreateListingPublish } from '../flow/CreateListingFlowProvider';
 
 type UploadedMediaRef = {
@@ -38,6 +36,42 @@ export type ListingAdPersistPhaseFn = (
 export type ListingAdMediaPhasesFn = (
   input: RunListingAdMediaPhasesInput,
 ) => Promise<RunListingAdMediaPhasesResult>;
+
+/**
+ * Сводит publish-merge для retry: сохраняет ошибки вне retry-множества, снимает failed для успешно
+ * перезалитых id, для partial — накладывает новые batch-ошибки.
+ */
+export function computeRetryPublishMerge(
+  baseFailed: Record<LocalMediaItemId, string>,
+  retryIds: LocalMediaItemId[],
+  mediaResult: RunListingAdMediaPhasesResult,
+): { uploadedById: Record<LocalMediaItemId, UploadedMediaRef>; failedById: Record<LocalMediaItemId, string> } | null {
+  if (!mediaResult.publishMerge) return null;
+  const pm = mediaResult.publishMerge;
+  const retrySet = new Set(retryIds);
+
+  if (mediaResult.kind === 'blocked_unsupported') {
+    return {
+      uploadedById: pm.uploadedById,
+      failedById: { ...baseFailed, ...pm.failedById },
+    };
+  }
+
+  const nextFailed: Record<LocalMediaItemId, string> = { ...baseFailed };
+  for (const id of Object.keys(pm.uploadedById)) {
+    if (retrySet.has(id)) {
+      delete nextFailed[id];
+    }
+  }
+  if (mediaResult.kind === 'blocked_upload_partial') {
+    Object.assign(nextFailed, pm.failedById);
+  }
+
+  return {
+    uploadedById: pm.uploadedById,
+    failedById: nextFailed,
+  };
+}
 
 export function usePublishListing(deps?: {
   uploadOne?: (item: LocalMediaItem) => Promise<UploadedMediaRef>;
@@ -205,73 +239,51 @@ export function usePublishListing(deps?: {
     const retryItems = items.filter((x) => failedIds.includes(x.id));
     if (retryItems.length === 0) return;
 
-    const ensured: LocalMediaItem[] = [];
-    const ensureFailedById: Record<LocalMediaItemId, string> = {};
-    const tempFileUrisToCleanup: string[] = [];
-    for (const it of retryItems) {
-      const res = await ensureUploadableFileUriWithMeta(it.localUri, (it.meta as any) ?? undefined);
-      if (!res.ok) {
-        ensureFailedById[it.id] = res.reason === 'copy_failed' ? 'copy_failed' : 'unsupported_uri_scheme';
-        continue;
-      }
-      if (res.didCopy) tempFileUrisToCleanup.push(res.uri);
-      ensured.push(res.didCopy ? { ...it, localUri: res.uri } : it);
-    }
-
-    if (Object.keys(ensureFailedById).length > 0) {
-      await defaultListingAdMediaPorts.cleanupTempFiles(tempFileUrisToCleanup);
-      dispatch({
-        type: 'PUBLISH_MERGE_UPLOAD_RESULTS',
-        uploadedById: {},
-        failedById: { ...publishState.failedById, ...ensureFailedById },
-      });
-      dispatch({ type: 'PUBLISH_FAIL', message: 'upload_failed' });
-      uiLogWarn('listingWizard.publish.retry_failed.blocked_unsupported_uri', {
-        unsupportedCount: Object.keys(ensureFailedById).length,
-      });
-      return;
-    }
-
-    const plan = buildUploadPlan(ensured);
-    if (Object.keys(plan.failedById).length > 0) {
-      await defaultListingAdMediaPorts.cleanupTempFiles(tempFileUrisToCleanup);
-      dispatch({
-        type: 'PUBLISH_MERGE_UPLOAD_RESULTS',
-        uploadedById: {},
-        failedById: { ...publishState.failedById, ...plan.failedById },
-      });
-      dispatch({ type: 'PUBLISH_FAIL', message: 'upload_failed' });
-      uiLogWarn('listingWizard.publish.retry_failed.blocked_unsupported_uri', {
-        unsupportedCount: Object.keys(plan.failedById).length,
-      });
-      return;
-    }
-
     if (inFlightRef.current || publishState.status === 'uploading') return;
     inFlightRef.current = true;
+    const baseFailed = publishState.failedById;
+    const retryIdList = retryItems.map((x) => x.id);
     dispatch({ type: 'PUBLISH_START' });
     try {
-      const res = await uploadMediaBatch({
-        items: plan.uploadableItems,
-        concurrency,
+      const mediaResult = await runMediaPhases({
+        items: retryItems,
         uploadOne,
+        concurrency,
+        ports: listingAdMediaPorts,
       });
 
-      await defaultListingAdMediaPorts.cleanupTempFiles(tempFileUrisToCleanup);
+      const merged = computeRetryPublishMerge(baseFailed, retryIdList, mediaResult);
+      if (merged) {
+        dispatch({
+          type: 'PUBLISH_MERGE_UPLOAD_RESULTS',
+          uploadedById: merged.uploadedById,
+          failedById: merged.failedById,
+        });
+      }
 
-      dispatch({
-        type: 'PUBLISH_MERGE_UPLOAD_RESULTS',
-        uploadedById: res.uploadedById,
-        failedById: res.failedById,
-      });
+      if (mediaResult.kind === 'blocked_unsupported') {
+        dispatch({ type: 'PUBLISH_FAIL', message: 'upload_failed' });
+        uiLogWarn('listingWizard.publish.retry_failed.blocked_unsupported_uri', {
+          unsupportedCount: mediaResult.unsupportedCount,
+        });
+        return;
+      }
 
-      uiLogInfo('listingWizard.publish.retry_failed.done', {
-        retryCount: plan.uploadableItems.length,
-        uploadedCount: Object.keys(res.uploadedById).length,
-        failedCount: Object.keys(res.failedById).length,
-      });
+      if (mediaResult.uploadBatchLog) {
+        uiLogInfo('listingWizard.publish.retry_failed.done', {
+          retryCount: mediaResult.uploadBatchLog.totalCount,
+          uploadedCount: mediaResult.uploadBatchLog.uploadedCount,
+          failedCount: mediaResult.uploadBatchLog.failedCount,
+        });
+      } else if (mediaResult.kind === 'success') {
+        uiLogInfo('listingWizard.publish.retry_failed.done', {
+          retryCount: 0,
+          uploadedCount: Object.keys(mediaResult.mergedUploadedById).length,
+          failedCount: 0,
+        });
+      }
 
-      if (Object.keys(res.failedById).length > 0) {
+      if (mediaResult.kind === 'blocked_upload_partial') {
         dispatch({ type: 'PUBLISH_FAIL', message: 'upload_failed' });
         return;
       }
@@ -280,7 +292,16 @@ export function usePublishListing(deps?: {
     } finally {
       inFlightRef.current = false;
     }
-  }, [concurrency, dispatch, items, publishState.failedById, publishState.status, uploadOne]);
+  }, [
+    concurrency,
+    dispatch,
+    items,
+    listingAdMediaPorts,
+    publishState.failedById,
+    publishState.status,
+    runMediaPhases,
+    uploadOne,
+  ]);
 
   const reset = useCallback(() => dispatch({ type: 'PUBLISH_RESET' }), [dispatch]);
 
