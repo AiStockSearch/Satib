@@ -6,41 +6,8 @@ import type { ReviewReportReasonItem } from '@/components/Modal';
 import type { ScreenOverlayCopy } from '@/components/Organisms/ScreenOverlayState';
 import type { ListingDetailsUiCopy } from '@/components/Organisms/ListingDetailsContent';
 
-import type { DetailsListingChromeCopy } from '../Details.types';
+import type { DetailsCustomTextResult, DetailsListingChromeCopy } from '../Details.types';
 import { LISTING_REPORT_REASON_IDS, type ListingReportReasonId } from '../utils/listingReportComplaint';
-
-export type DetailsCustomTextResult = {
-  detailsOverlayCopy: ScreenOverlayCopy;
-  listingChrome: DetailsListingChromeCopy;
-  listingDetailsUiCopy: ListingDetailsUiCopy;
-  listingReportReasons: ReviewReportReasonItem[];
-  hooksCopy: {
-    errorTitle: string;
-    favoriteToggleError: string;
-    sellerProfileStubTitle: string;
-    sellerProfileStubMessage: string;
-    askSeller: {
-      fallbackSendError: string;
-      missingChatId: string;
-      badRequest400: string;
-      forbidden403: string;
-    };
-    listingHandlers: {
-      phoneUnavailableTitle: string;
-      phoneUnavailableMessage: string;
-      chatOpenErrorMessage: string;
-      chatMissingIdMessage: string;
-      mapUnavailableTitle: string;
-      mapUnavailableMessage: string;
-    };
-    sellerReviewsForms: {
-      zero: string;
-      one: string;
-      few: string;
-      many: string;
-    };
-  };
-};
 
 export function useDetailsCustomText(): DetailsCustomTextResult {
   const { i18n } = useLingui();

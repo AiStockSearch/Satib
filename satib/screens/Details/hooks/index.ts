@@ -1,6 +1,7 @@
 export { useDetailsAskSellerFlow } from './useDetailsAskSellerFlow';
 export { useDetailsCustomText } from './useDetailsCustomText';
 export { useDetailsExistingChatForAd } from './useDetailsExistingChatForAd';
+export { useDetailsMapBrowseRouteParams } from './useDetailsMapBrowseRouteParams';
 export { useDetailsListingHandlers } from './useDetailsListingHandlers';
 export { useDetailsListingUiState } from './useDetailsListingUiState';
 export { useDetailsReportComplaintFlow } from './useDetailsReportComplaintFlow';

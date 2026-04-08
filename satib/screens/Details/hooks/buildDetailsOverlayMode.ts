@@ -1,6 +1,8 @@
 import type { UseQueryResult } from '@tanstack/react-query';
 
-export type DetailsScreenOverlayMode = 'none' | 'empty' | 'initialLoading';
+import type { DetailsScreenOverlayMode } from '../Details.types';
+
+export type { DetailsScreenOverlayMode } from '../Details.types';
 
 export function buildDetailsOverlayMode(
   query: Pick<UseQueryResult<unknown, unknown>, 'isPending' | 'isError' | 'data'>

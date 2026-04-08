@@ -19,6 +19,7 @@ import {
   useDetailsExistingChatForAd,
   useDetailsListingHandlers,
   useDetailsListingUiState,
+  useDetailsMapBrowseRouteParams,
   useDetailsScreenData,
 } from './hooks';
 
@@ -30,6 +31,11 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
   const safeItemId = itemId.trim();
   const { shareListing } = useListingShare();
 
+  const mapBrowseResult = useDetailsMapBrowseRouteParams({
+    navigation,
+    routeMapPickerBrowseResult: route.params.mapPickerBrowseResult,
+  });
+
   React.useEffect(() => {
     if (safeItemId.length > 0) return;
     if (navigation.canGoBack()) {
@@ -40,15 +46,6 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
   }, [navigation, safeItemId]);
 
   if (safeItemId.length === 0) return null;
-
-  const [mapBrowseResult, setMapBrowseResult] = React.useState(route.params.mapPickerBrowseResult ?? null);
-
-  React.useEffect(() => {
-    const incoming = route.params.mapPickerBrowseResult;
-    if (!incoming) return;
-    setMapBrowseResult(incoming);
-    navigation.setParams({ mapPickerBrowseResult: undefined });
-  }, [navigation, route.params.mapPickerBrowseResult]);
 
   const { detailsOverlayCopy, listingChrome, listingDetailsUiCopy, hooksCopy } = useDetailsCustomText();
 

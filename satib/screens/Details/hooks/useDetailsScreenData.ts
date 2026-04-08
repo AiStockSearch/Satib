@@ -7,7 +7,7 @@ import { userByIdQueryKey } from '@/api/users/userQueryKeys';
 import type { MapPickerBrowseResult } from '@/navigation/types';
 import type { ReviewsCountWordForms } from '@/screens/Reviews/utils/formatReviewsCountLabel';
 
-import type { DetailsViewModel } from '../Details.types';
+import type { DetailsViewModel, UseDetailsScreenDataResult } from '../Details.types';
 import { mergeListingSellerWithUserProfile } from '../utils/mergeListingSellerWithUserProfile';
 import { emptyDetailsFallback, toDetailsViewModel } from '../utils/toDetailsViewModel';
 import { useOptimisticFavorite } from './useOptimisticFavorite';
@@ -27,7 +27,7 @@ export function useDetailsScreenData({
   mapBrowseResult,
   sellerReviewsForms,
   onFavoriteToggleError,
-}: Params) {
+}: Params): UseDetailsScreenDataResult {
   const queryClient = useQueryClient();
 
   const detailsQuery = useQuery({

@@ -1,3 +1,8 @@
+import type { UseQueryResult } from '@tanstack/react-query';
+
+import type { AdDetailsResponseDto } from '@/api/ads';
+import type { CheckFavoriteResponseDto } from '@/api/ads/favoritesApi';
+import type { ReviewReportReasonItem } from '@/components/Modal';
 import type {
   AskSellerSubmitOptions,
   ListingCharacteristicModel,
@@ -11,6 +16,9 @@ import type {
 import type { ScreenOverlayCopy, ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState';
 
 export type { AskSellerSubmitOptions };
+
+/** Overlay mode before mapping to `ScreenOverlayMode` in connected (`buildDetailsOverlayMode`). */
+export type DetailsScreenOverlayMode = 'none' | 'empty' | 'initialLoading';
 
 /** Chrome copy for Details header a11y + ListingDetailsContent section titles (from connected, Lingui). */
 export type DetailsListingChromeCopy = {
@@ -39,6 +47,50 @@ export type DetailsViewModel = {
   listingMeta: ListingMetaModel;
   similarItems: SimilarListingModel[];
   images: ListingImageModel[];
+};
+
+/** Full Lingui copy bundle for Details connected + hooks (see `useDetailsCustomText`). */
+export type DetailsCustomTextResult = {
+  detailsOverlayCopy: ScreenOverlayCopy;
+  listingChrome: DetailsListingChromeCopy;
+  listingDetailsUiCopy: ListingDetailsUiCopy;
+  listingReportReasons: ReviewReportReasonItem[];
+  hooksCopy: {
+    errorTitle: string;
+    favoriteToggleError: string;
+    sellerProfileStubTitle: string;
+    sellerProfileStubMessage: string;
+    askSeller: {
+      fallbackSendError: string;
+      missingChatId: string;
+      badRequest400: string;
+      forbidden403: string;
+    };
+    listingHandlers: {
+      phoneUnavailableTitle: string;
+      phoneUnavailableMessage: string;
+      chatOpenErrorMessage: string;
+      chatMissingIdMessage: string;
+      mapUnavailableTitle: string;
+      mapUnavailableMessage: string;
+    };
+    sellerReviewsForms: {
+      zero: string;
+      one: string;
+      few: string;
+      many: string;
+    };
+  };
+};
+
+/** Return contract for `useDetailsScreenData` (queries + view models + favorite actions). */
+export type UseDetailsScreenDataResult = {
+  detailsQuery: UseQueryResult<AdDetailsResponseDto, Error>;
+  favoriteQuery: UseQueryResult<CheckFavoriteResponseDto, Error>;
+  vm: DetailsViewModel;
+  vmForView: DetailsViewModel;
+  isFavorite: boolean;
+  onPressFavorite: () => void;
 };
 
 export type DetailsViewProps = {
