@@ -1,4 +1,4 @@
-import { resolveChatListRowTitle, isLikelyUuid, truncateCompanionIdForDisplay } from './chatListTitleResolve';
+import { resolveChatListRowTitle, isLikelyUuid, truncateCompanionIdForDisplay } from '../chatListTitleResolve';
 
 const labels = { fallbackUser: 'Пользователь', fallbackChat: 'Чат' };
 
@@ -51,8 +51,7 @@ describe('chatListTitleResolve', () => {
   });
 
   it('resolveChatListRowTitle empty companion uses fallbackChat', () => {
-    expect(resolveChatListRowTitle('   ', { data: undefined, isError: false }, labels)).toBe(
-      'Чат'
-    );
+    expect(resolveChatListRowTitle('   ', { data: undefined, isError: false }, labels)).toBe('Чат');
   });
 });
+

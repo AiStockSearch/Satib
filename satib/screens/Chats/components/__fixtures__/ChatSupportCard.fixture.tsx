@@ -5,7 +5,7 @@ import { useTheme } from '@shopify/restyle';
 
 import type { AppRestyleTheme } from '@/theme';
 
-import { ChatSupportCard } from './ChatSupportCard';
+import { ChatSupportCard } from '../ChatSupportCard';
 
 const sheet = StyleSheet.create({
   chatsListPad: {
@@ -21,15 +21,11 @@ const sheet = StyleSheet.create({
 /** Фон как у ленты «Мои сообщения» — удобно смотреть градиент карточки в Cosmos. */
 function ChatsListCanvas({ children }: { children: React.ReactNode }) {
   const theme = useTheme<AppRestyleTheme>();
-  return (
-    <View style={[sheet.chatsListPad, { backgroundColor: theme.colors.backgroundRegular }]}>{children}</View>
-  );
+  return <View style={[sheet.chatsListPad, { backgroundColor: theme.colors.backgroundRegular }]}>{children}</View>;
 }
 
 export default {
-  Default: () => (
-    <ChatSupportCard title='Служба поддержки' subtitle='Мы готовы Вам помочь 24/7' />
-  ),
+  Default: () => <ChatSupportCard title='Служба поддержки' subtitle='Мы готовы Вам помочь 24/7' />,
   OnChatsListRow: () => (
     <ChatsListCanvas>
       <ChatSupportCard title='Служба поддержки' subtitle='Мы готовы Вам помочь 24/7' />
@@ -47,3 +43,4 @@ export default {
     </View>
   ),
 };
+

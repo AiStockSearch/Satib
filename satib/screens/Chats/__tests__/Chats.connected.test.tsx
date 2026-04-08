@@ -8,14 +8,14 @@ import type { ChatListItemDto } from '@/api/chats';
 import { usersApi } from '@/api/users';
 import { APP_ROUTER } from '@/constants/ROUTER';
 
-import { ChatsScreen } from './Chats.connected';
+import { ChatsScreen } from '../Chats.connected';
 
 const UUID_A = 'aaaaaaaa-bbbb-4aaa-8aaa-aaaaaaaaaaaa';
 const UUID_B = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
 
 let capturedProps: any;
 
-jest.mock('./Chats.screen', () => ({
+jest.mock('../Chats.screen', () => ({
   ChatsView: (props: any) => {
     capturedProps = props;
     return null;

@@ -13,10 +13,11 @@ import type { ChatItemModel, ChatsViewProps } from './Chats.types';
 import { ChatListItem } from './components/ChatListItem';
 import { ChatSupportCard } from './components/ChatSupportCard';
 
-function createChatsHubStyles(colors: AppRestyleTheme['colors'], listFooterHeight: number) {
+function createChatsHubStyles(colors: AppRestyleTheme['colors'], listFooterHeight: number, screenBg: string) {
   return StyleSheet.create({
     screen: {
       flex: 1,
+      backgroundColor: screenBg,
     },
     filterRow: {
       flexDirection: 'row',
@@ -80,8 +81,8 @@ export const ChatsView = memo(function ChatsView({
   const theme = useTheme<AppRestyleTheme>();
   const listFooterHeight = TAB_BAR_HEIGHT + vs(20);
   const styles = useMemo(
-    () => createChatsHubStyles(theme.colors, listFooterHeight),
-    [theme.colors, listFooterHeight],
+    () => createChatsHubStyles(theme.colors, listFooterHeight, screenBg),
+    [theme.colors, listFooterHeight, screenBg],
   );
   const chromeIcon = theme.colors.chatsHubChromeIcon;
 
@@ -90,8 +91,10 @@ export const ChatsView = memo(function ChatsView({
     [onPressChat],
   );
 
+  const ItemSeparator = useCallback(() => <View style={styles.itemGap} />, [styles.itemGap]);
+
   return (
-    <View style={[styles.screen, { backgroundColor: screenBg }]}>
+    <View style={styles.screen}>
       <AppHeader
         variant='light'
         title={title}
@@ -138,7 +141,7 @@ export const ChatsView = memo(function ChatsView({
             <View style={styles.sectionGap} />
           </View>
         }
-        ItemSeparatorComponent={() => <View style={styles.itemGap} />}
+        ItemSeparatorComponent={ItemSeparator}
         ListFooterComponent={<View style={styles.listFooter} />}
       />
     </View>

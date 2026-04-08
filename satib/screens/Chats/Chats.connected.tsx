@@ -11,6 +11,8 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import type { AppRestyleTheme } from '@/theme';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import type { AppStackParamList, ChatStackParamList } from '@/navigation/types';
+import { navigateToHomeFeed } from '@/navigation/navigateToHomeFeed';
+import { navigateToNotifications } from '@/navigation/navigateToNotifications';
 import { useNotificationUnreadCountQuery } from '@/api/notification';
 import { chatsApi, type ChatListItemDto } from '@/api/chats';
 import { getSatibServerBaseUrl } from '@/api/config';
@@ -32,9 +34,9 @@ function formatTimeHHmm(iso: string | null): string {
   return `${hh}:${mm}`;
 }
 
-function mapChatToVm(dto: ChatListItemDto, rowTitle: string): ChatItemModel {
+function mapChatToVm(dto: ChatListItemDto, rowTitle: string, fallbackAdTitle: string): ChatItemModel {
   const letterSource = rowTitle.trim() || '?';
-  const adTitle = dto.ad?.title ?? 'Объявление недоступно';
+  const adTitle = dto.ad?.title ?? fallbackAdTitle;
   const priceText =
     dto.ad?.price?.value != null && dto.ad?.price?.currency ? `${dto.ad.price.value} ${dto.ad.price.currency}` : '';
   const productText = priceText ? `${adTitle} · ${priceText}` : adTitle;
@@ -96,6 +98,7 @@ export const ChatsScreen = memo(function ChatsScreen() {
     () => ({
       fallbackUser: i18n._(t`Пользователь`),
       fallbackChat: i18n._(t`Чат`),
+      fallbackAdTitle: i18n._(t`Объявление недоступно`),
     }),
     [i18n]
   );
@@ -105,9 +108,13 @@ export const ChatsScreen = memo(function ChatsScreen() {
   const chatItems = useMemo(
     () =>
       (chatsQuery.data ?? []).map((dto) =>
-        mapChatToVm(dto, titleByCompanionId[dto.companionId] ?? titleLabels.fallbackChat)
+        mapChatToVm(
+          dto,
+          titleByCompanionId[dto.companionId] ?? titleLabels.fallbackChat,
+          titleLabels.fallbackAdTitle
+        )
       ),
-    [chatsQuery.data, titleByCompanionId, titleLabels.fallbackChat]
+    [chatsQuery.data, titleByCompanionId, titleLabels.fallbackAdTitle, titleLabels.fallbackChat]
   );
 
   const onPressBack = useCallback(() => {
@@ -116,12 +123,12 @@ export const ChatsScreen = memo(function ChatsScreen() {
       return;
     }
     const parent = navigation.getParent<NativeStackNavigationProp<AppStackParamList>>();
-    parent?.navigate(APP_ROUTER.Home, { screen: APP_ROUTER.HomeFeed });
+    if (parent) navigateToHomeFeed(parent.navigate);
   }, [navigation]);
 
   const onPressNotifications = useCallback(() => {
     const parent = navigation.getParent<NativeStackNavigationProp<AppStackParamList>>();
-    parent?.navigate(APP_ROUTER.Notifications);
+    if (parent) navigateToNotifications(parent.navigate);
   }, [navigation]);
 
   const onPressChat = useCallback(
@@ -154,7 +161,7 @@ export const ChatsScreen = memo(function ChatsScreen() {
 
   const onFilterSelect = useCallback(
     (ids: string[]) => {
-      const next = (ids[0] ?? 'all') as any;
+      const next = ids[0];
       if (next === 'all' || next === 'archived' || next === 'unread' || next === 'important') {
         setFilter(next);
       }
@@ -167,7 +174,9 @@ export const ChatsScreen = memo(function ChatsScreen() {
       id: x.id,
       label: x.title,
       subtitle: x.previewText || x.productText,
-      keywords: [x.productText, x.previewText].filter(Boolean),
+      keywords: [x.productText, x.previewText]
+        .map((s) => s.trim())
+        .filter(Boolean),
     }));
   }, [chatItems]);
 

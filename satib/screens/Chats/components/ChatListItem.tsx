@@ -11,7 +11,6 @@ import { s, vs } from '@/utils/scale';
 
 import type { ChatItemModel } from '../Chats.types';
 
-
 type ChatListItemProps = {
   item: ChatItemModel;
   onPress?: () => void;
@@ -25,7 +24,7 @@ function createChatListItemStyles(colors: AppRestyleTheme['colors']) {
       paddingHorizontal: s(8),
       paddingVertical: vs(4),
       gap: s(8),
-      flex:1,
+      flex: 1,
       minHeight: vs(54),
       backgroundColor: colors.chatListRowBg,
       borderRadius: 10,
@@ -36,6 +35,15 @@ function createChatListItemStyles(colors: AppRestyleTheme['colors']) {
       borderRadius: s(17),
       alignItems: 'center',
       justifyContent: 'center',
+    },
+    avatarBgDefault: {
+      backgroundColor: colors.chatAvatarSupportBg,
+    },
+    avatarBgPerson: {
+      backgroundColor: colors.chatAvatarPersonBg,
+    },
+    avatarBgFemale: {
+      backgroundColor: colors.chatAvatarFemaleBg,
     },
     thumbWrap: {
       width: s(38),
@@ -55,13 +63,11 @@ function createChatListItemStyles(colors: AppRestyleTheme['colors']) {
       flex: 1,
       minWidth: 0,
     },
-    titleRow: {
+    metaRow: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
       gap: s(8),
-      position: 'absolute',
-      right: 0,
     },
     title: {
       color: colors.chatListTitle,
@@ -88,11 +94,10 @@ function createChatListItemStyles(colors: AppRestyleTheme['colors']) {
       marginRight: s(34),
     },
     preview: {
-      marginTop:vs(6),
+      marginTop: vs(6),
       fontSize: s(12),
       lineHeight: vs(12),
       letterSpacing: -0.5,
-      fontWeight: 'regular',
       color: colors.modalSearchPlaceholder,
     },
     avatarWrap: {
@@ -108,71 +113,67 @@ export const ChatListItem = memo(function ChatListItem({ item, onPress }: ChatLi
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(() => createChatListItemStyles(theme.colors), [theme.colors]);
 
-  const avatarBg =
+  const avatarBgStyle =
     item.avatarVariant === 'person'
-      ? theme.colors.chatAvatarPersonBg
+      ? styles.avatarBgPerson
       : item.avatarVariant === 'female'
-        ? theme.colors.chatAvatarFemaleBg
-        : theme.colors.chatAvatarSupportBg;
+        ? styles.avatarBgFemale
+        : styles.avatarBgDefault;
 
   const personGlyphTint = theme.colors.chatAvatarGlyphMuted;
   const femaleGlyphTint = theme.colors.chatAvatarGlyphAccent;
 
   return (
-    <View>
     <Pressable style={styles.row} testID={`chat-item-${item.id}`} accessibilityRole='button' onPress={onPress}>
       <View style={styles.avatarWrap}>
-      {item.productThumbUri ? (
-        <View style={styles.thumbWrap}>
-          <AppImage
-            source={{ uri: item.productThumbUri }}
-            containerStyle={styles.thumb}
-            imageStyle={styles.thumb}
-            contentFit='cover'
-          />
-        </View>
-      ) : (
-        <View style={[styles.avatar, { backgroundColor: avatarBg }]}>
-          {item.avatarVariant === 'person' ? (
-            <SymbolView name={'person.crop.circle' as any} size={18} tintColor={personGlyphTint} />
-          ) : item.avatarVariant === 'female' ? (
-            <SymbolView name={'person.crop.circle.fill' as any} size={18} tintColor={femaleGlyphTint} />
-          ) : item.avatarLetter ? (
-            <Typography variant='caption' weight='semibold' style={styles.avatarLetter}>
-              {item.avatarLetter}
-            </Typography>
-          ) : (
-            <SymbolView name={'person' as any} size={18} tintColor={personGlyphTint} />
-          )}
-        </View>
-      )}
+        {item.productThumbUri ? (
+          <View style={styles.thumbWrap}>
+            <AppImage
+              source={{ uri: item.productThumbUri }}
+              containerStyle={styles.thumb}
+              imageStyle={styles.thumb}
+              contentFit='cover'
+            />
+          </View>
+        ) : (
+          <View style={[styles.avatar, avatarBgStyle]}>
+            {item.avatarVariant === 'person' ? (
+              <SymbolView name={'person.crop.circle' as any} size={18} tintColor={personGlyphTint} />
+            ) : item.avatarVariant === 'female' ? (
+              <SymbolView name={'person.crop.circle.fill' as any} size={18} tintColor={femaleGlyphTint} />
+            ) : item.avatarLetter ? (
+              <Typography variant='caption' weight='semibold' style={styles.avatarLetter}>
+                {item.avatarLetter}
+              </Typography>
+            ) : (
+              <SymbolView name={'person' as any} size={18} tintColor={personGlyphTint} />
+            )}
+          </View>
+        )}
       </View>
 
-
       <View style={styles.center}>
-        <View style={styles.titleRow}>
+        <View style={styles.metaRow}>
           <Typography variant='caption' weight='regular' style={styles.time}>
             {item.timeText}
           </Typography>
+          <ChatListRowMetaRight
+            unreadCount={item.unreadCount}
+            isPinned={item.isPinned}
+            testID={`chat-item-${item.id}-meta`}
+          />
         </View>
 
         <Typography variant='caption' weight='regular' style={styles.companionName} numberOfLines={1}>
           {item.title}
         </Typography>
         <Typography variant='caption' weight='bold' style={styles.product} numberOfLines={1}>
-          {item.productText||'...'}
+          {item.productText}
         </Typography>
         <Typography variant='caption' weight='regular' style={styles.preview} numberOfLines={2}>
-          {item.previewText||'...'}
+          {item.previewText}
         </Typography>
       </View>
-
-      <ChatListRowMetaRight
-        unreadCount={item.unreadCount}
-        isPinned={item.isPinned}
-        testID={`chat-item-${item.id}-meta`}
-      />
     </Pressable>
-    </View>
   );
 });

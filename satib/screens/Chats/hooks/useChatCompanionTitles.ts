@@ -33,15 +33,20 @@ export function useChatCompanionTitles(companionIds: readonly string[], labels: 
     })),
   });
 
+  const queryProjection = useMemo(
+    () => queries.map((q) => ({ data: q.data, isError: q.isError })),
+    [queries]
+  );
+
   const titleByCompanionId = useMemo(() => {
     const out: Record<string, string> = {};
     sortedUniqueIds.forEach((id, index) => {
-      const q = queries[index];
+      const q = queryProjection[index];
       if (!q) return;
       out[id] = resolveChatListRowTitle(id, q, labels);
     });
     return out;
-  }, [sortedUniqueIds, queries, labels]);
+  }, [sortedUniqueIds, queryProjection, labels]);
 
   return titleByCompanionId;
 }

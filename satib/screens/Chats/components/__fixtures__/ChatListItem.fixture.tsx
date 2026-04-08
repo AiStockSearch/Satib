@@ -1,7 +1,7 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
 
-import { ChatListItem } from './ChatListItem';
+import { ChatListItem } from '../ChatListItem';
 
 const baseItem = {
   id: 'chat-cosmos-1',
@@ -42,3 +42,4 @@ export default {
     />
   ),
 };
+
