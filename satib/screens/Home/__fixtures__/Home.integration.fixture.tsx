@@ -6,9 +6,9 @@ import { LinguiProvider } from '@/i18n/LinguiProvider';
 
 import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
 
-import { HomeView } from './Home.screen';
-import type { HomeViewProps } from './Home.screen';
-import type { HomeViewModel } from './Home.types';
+import { HomeView } from '../Home.screen';
+import type { HomeViewModel } from '../Home.types';
+import type { HomeViewProps } from '../Home.view-props.types';
 import { HomeSubcategoriesAnimatedBlockController } from '@/components/Organisms/HomeSubcategoriesAnimatedBlock';
 import type { HomeSubcategoriesAnimatedBlockControllerHandle } from '@/components/Organisms/HomeSubcategoriesAnimatedBlock';
 import { appRestyleThemeLight } from '@/theme/restyleTheme';
@@ -37,9 +37,7 @@ const homeHeaderRightActionsStub: AppHeaderAction[] = [
 export const homeIntegrationMinimalVm: HomeViewModel = {
   title: 'Главная',
   subtitle: 'Подзаголовок',
-  categories: [
-    { id: 'c1', label: 'Категория', offer: { id: 'o1', title: 'Оффер', subtitle: 'описание', priceText: '' } },
-  ],
+  categories: [{ id: 'c1', label: 'Категория', offer: { id: 'o1', title: 'Оффер', subtitle: 'описание', priceText: '' } }],
   accordionTitle: 'Популярное',
   accordionItems: [
     { id: 'a1', title: 'Карта 1', subtitle: 'текст', priceText: '' },
@@ -73,6 +71,7 @@ function stubNavigate(target: string) {
 function StatefulLoadMoreDemo() {
   const [vm, setVm] = React.useState<HomeViewModel>(homeIntegrationMinimalVm);
   const [status, setStatus] = React.useState<HomeViewProps['status']>(baseStatus);
+  const [searchQuery, setSearchQuery] = React.useState('');
 
   const onLoadMoreRecommendations = React.useCallback(() => {
     setStatus((s) => ({
@@ -85,7 +84,12 @@ function StatefulLoadMoreDemo() {
         ...prev,
         recommendationsItems: [
           ...prev.recommendationsItems,
-          { id: `r-${prev.recommendationsItems.length + 1}`, title: 'Новая рекомендация', subtitle: 'добавлено', priceText: '' },
+          {
+            id: `r-${prev.recommendationsItems.length + 1}`,
+            title: 'Новая рекомендация',
+            subtitle: 'добавлено',
+            priceText: '',
+          },
         ],
       }));
       setStatus((s) => ({
@@ -99,6 +103,9 @@ function StatefulLoadMoreDemo() {
     <HomeView
       vm={vm}
       copy={homeCopyStub}
+      headerCopy={{ searchTitle: 'Поиск', searchPlaceholder: 'Поиск...' }}
+      searchQuery={searchQuery}
+      onChangeSearchQuery={setSearchQuery}
       status={status}
       canLoadMoreRecommendations
       onLoadMoreRecommendations={onLoadMoreRecommendations}
@@ -121,6 +128,7 @@ function StatefulSubcategoriesHeightDemo() {
   const [autoSpeedMs, setAutoSpeedMs] = React.useState(900);
   const autoIndexRef = React.useRef(0);
   const ctrlRef = React.useRef<HomeSubcategoriesAnimatedBlockControllerHandle | null>(null);
+  const [searchQuery, setSearchQuery] = React.useState('');
 
   const categoriesPool = React.useMemo(() => Array.from({ length: 12 }, (_, i) => mkCategory(i + 1)), []);
 
@@ -136,7 +144,7 @@ function StatefulSubcategoriesHeightDemo() {
   });
   const status: HomeViewProps['status'] = React.useMemo(
     () => ({ ...baseStatus, subcategories: subcategoriesStatus }),
-    [subcategoriesStatus],
+    [subcategoriesStatus]
   );
 
   const setScenario = React.useCallback(
@@ -181,14 +189,14 @@ function StatefulSubcategoriesHeightDemo() {
 
   const autoScenarios = React.useMemo(
     () => [
-      { count: 0, loading: true, empty: false, error: false },  // Loading
-      { count: 2, loading: true, empty: false, error: false },  // Loading + 2
+      { count: 0, loading: true, empty: false, error: false }, // Loading
+      { count: 2, loading: true, empty: false, error: false }, // Loading + 2
       { count: 1, loading: false, empty: false, error: false }, // 1
       { count: 2, loading: false, empty: false, error: false }, // 2
       { count: 3, loading: false, empty: false, error: false }, // 3
       { count: 7, loading: false, empty: false, error: false }, // 7
-      { count: 0, loading: false, empty: true, error: false },  // Empty(0)
-      { count: 0, loading: false, empty: false, error: true },  // Error
+      { count: 0, loading: false, empty: true, error: false }, // Empty(0)
+      { count: 0, loading: false, empty: false, error: true }, // Error
     ],
     []
   );
@@ -264,28 +272,16 @@ function StatefulSubcategoriesHeightDemo() {
       </View>
 
       <View style={styles.debugButtonsRow}>
-        <Pressable
-          onPress={() => setScenario({ count: 1, loading: false, empty: false, error: false })}
-          style={styles.debugButton}
-        >
+        <Pressable onPress={() => setScenario({ count: 1, loading: false, empty: false, error: false })} style={styles.debugButton}>
           <Text style={styles.debugButtonText}>1</Text>
         </Pressable>
-        <Pressable
-          onPress={() => setScenario({ count: 2, loading: false, empty: false, error: false })}
-          style={styles.debugButton}
-        >
+        <Pressable onPress={() => setScenario({ count: 2, loading: false, empty: false, error: false })} style={styles.debugButton}>
           <Text style={styles.debugButtonText}>2</Text>
         </Pressable>
-        <Pressable
-          onPress={() => setScenario({ count: 3, loading: false, empty: false, error: false })}
-          style={styles.debugButton}
-        >
+        <Pressable onPress={() => setScenario({ count: 3, loading: false, empty: false, error: false })} style={styles.debugButton}>
           <Text style={styles.debugButtonText}>3</Text>
         </Pressable>
-        <Pressable
-          onPress={() => setScenario({ count: 7, loading: false, empty: false, error: false })}
-          style={styles.debugButton}
-        >
+        <Pressable onPress={() => setScenario({ count: 7, loading: false, empty: false, error: false })} style={styles.debugButton}>
           <Text style={styles.debugButtonText}>7</Text>
         </Pressable>
       </View>
@@ -309,6 +305,9 @@ function StatefulSubcategoriesHeightDemo() {
       <HomeView
         vm={vm}
         copy={homeCopyStub}
+        headerCopy={{ searchTitle: 'Поиск', searchPlaceholder: 'Поиск...' }}
+        searchQuery={searchQuery}
+        onChangeSearchQuery={setSearchQuery}
         status={status}
         onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
         onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
@@ -320,196 +319,90 @@ function StatefulSubcategoriesHeightDemo() {
 }
 
 export default {
-  MinimalView: () => (
-    <WithProviders>
-      <HomeView
-        vm={homeIntegrationMinimalVm}
-        copy={homeCopyStub}
-        status={baseStatus}
-        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
-        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
-        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
-        appHeaderRightActions={homeHeaderRightActionsStub}
-      />
-    </WithProviders>
-  ),
-  FullscreenInitialLoading: () => (
-    <WithProviders>
-      <HomeView
-        vm={homeIntegrationMinimalVm}
-        copy={homeCopyStub}
-        status={baseStatus}
-        isInitialLoading
-        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
-        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
-        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
-        appHeaderRightActions={homeHeaderRightActionsStub}
-      />
-    </WithProviders>
-  ),
-  FullscreenRefreshingOverlay: () => (
-    <WithProviders>
-      <HomeView
-        vm={homeIntegrationMinimalVm}
-        copy={homeCopyStub}
-        status={baseStatus}
-        isRefreshing
-        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
-        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
-        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
-        appHeaderRightActions={homeHeaderRightActionsStub}
-      />
-    </WithProviders>
-  ),
-  GlobalEmptyState: () => (
-    <WithProviders>
-      <HomeView
-        vm={homeIntegrationMinimalVm}
-        copy={homeCopyStub}
-        status={{
-          subcategories: { isLoading: false, isError: false, isEmpty: true },
-          accordion: { isLoading: false, isError: false, isEmpty: true },
-          featured: { isLoading: false, isError: false, isEmpty: true },
-          recommendations: { isLoading: false, isError: false, isEmpty: true },
-        }}
-        isAllEmpty
-        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
-        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
-        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
-        appHeaderRightActions={homeHeaderRightActionsStub}
-      />
-    </WithProviders>
-  ),
-  BlockLoadingCategories: () => (
-    <WithProviders>
-      <HomeView
-        vm={homeIntegrationMinimalVm}
-        copy={homeCopyStub}
-        status={{ ...baseStatus, subcategories: { isLoading: true, isError: false, isEmpty: false } }}
-        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
-        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
-        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
-        appHeaderRightActions={homeHeaderRightActionsStub}
-      />
-    </WithProviders>
-  ),
-  BlockLoadingAccordion: () => (
-    <WithProviders>
-      <HomeView
-        vm={homeIntegrationMinimalVm}
-        copy={homeCopyStub}
-        status={{ ...baseStatus, accordion: { isLoading: true, isError: false, isEmpty: false } }}
-        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
-        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
-        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
-        appHeaderRightActions={homeHeaderRightActionsStub}
-      />
-    </WithProviders>
-  ),
-  BlockSilentAccordionEmpty: () => (
-    <WithProviders>
-      <HomeView
-        vm={homeIntegrationMinimalVm}
-        copy={homeCopyStub}
-        status={{ ...baseStatus, accordion: { isLoading: false, isError: false, isEmpty: true } }}
-        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
-        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
-        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
-        appHeaderRightActions={homeHeaderRightActionsStub}
-      />
-    </WithProviders>
-  ),
-  BlockSilentAccordionError: () => (
-    <WithProviders>
-      <HomeView
-        vm={homeIntegrationMinimalVm}
-        copy={homeCopyStub}
-        status={{ ...baseStatus, accordion: { isLoading: false, isError: true, isEmpty: false } }}
-        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
-        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
-        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
-        appHeaderRightActions={homeHeaderRightActionsStub}
-      />
-    </WithProviders>
-  ),
-  BlockLoadingFeatured: () => (
-    <WithProviders>
-      <HomeView
-        vm={homeIntegrationMinimalVm}
-        copy={homeCopyStub}
-        status={{ ...baseStatus, featured: { isLoading: true, isError: false, isEmpty: false } }}
-        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
-        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
-        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
-        appHeaderRightActions={homeHeaderRightActionsStub}
-      />
-    </WithProviders>
-  ),
-  BlockSilentFeaturedEmpty: () => (
-    <WithProviders>
-      <HomeView
-        vm={homeIntegrationMinimalVm}
-        copy={homeCopyStub}
-        status={{ ...baseStatus, featured: { isLoading: false, isError: false, isEmpty: true } }}
-        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
-        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
-        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
-        appHeaderRightActions={homeHeaderRightActionsStub}
-      />
-    </WithProviders>
-  ),
-  BlockSilentFeaturedError: () => (
-    <WithProviders>
-      <HomeView
-        vm={homeIntegrationMinimalVm}
-        copy={homeCopyStub}
-        status={{ ...baseStatus, featured: { isLoading: false, isError: true, isEmpty: false } }}
-        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
-        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
-        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
-        appHeaderRightActions={homeHeaderRightActionsStub}
-      />
-    </WithProviders>
-  ),
-  BlockLoadingRecommendationsInitial: () => (
-    <WithProviders>
-      <HomeView
-        vm={{ ...homeIntegrationMinimalVm, recommendationsItems: [] }}
-        copy={homeCopyStub}
-        status={{ ...baseStatus, recommendations: { isLoading: true, isError: false, isEmpty: false } }}
-        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
-        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
-        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
-        appHeaderRightActions={homeHeaderRightActionsStub}
-      />
-    </WithProviders>
-  ),
-  BlockSilentRecommendationsEmpty: () => (
-    <WithProviders>
-      <HomeView
-        vm={{ ...homeIntegrationMinimalVm, recommendationsItems: [] }}
-        copy={homeCopyStub}
-        status={{ ...baseStatus, recommendations: { isLoading: false, isError: false, isEmpty: true } }}
-        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
-        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
-        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
-        appHeaderRightActions={homeHeaderRightActionsStub}
-      />
-    </WithProviders>
-  ),
-  BlockSilentRecommendationsError: () => (
-    <WithProviders>
-      <HomeView
-        vm={{ ...homeIntegrationMinimalVm, recommendationsItems: [] }}
-        copy={homeCopyStub}
-        status={{ ...baseStatus, recommendations: { isLoading: false, isError: true, isEmpty: false } }}
-        onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
-        onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
-        onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
-        appHeaderRightActions={homeHeaderRightActionsStub}
-      />
-    </WithProviders>
-  ),
+  MinimalView: () => {
+    const [searchQuery, setSearchQuery] = React.useState('');
+    return (
+      <WithProviders>
+        <HomeView
+          vm={homeIntegrationMinimalVm}
+          copy={homeCopyStub}
+          headerCopy={{ searchTitle: 'Поиск', searchPlaceholder: 'Поиск...' }}
+          searchQuery={searchQuery}
+          onChangeSearchQuery={setSearchQuery}
+          status={baseStatus}
+          onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
+          onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
+          onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
+          appHeaderRightActions={homeHeaderRightActionsStub}
+        />
+      </WithProviders>
+    );
+  },
+  FullscreenInitialLoading: () => {
+    const [searchQuery, setSearchQuery] = React.useState('');
+    return (
+      <WithProviders>
+        <HomeView
+          vm={homeIntegrationMinimalVm}
+          copy={homeCopyStub}
+          headerCopy={{ searchTitle: 'Поиск', searchPlaceholder: 'Поиск...' }}
+          searchQuery={searchQuery}
+          onChangeSearchQuery={setSearchQuery}
+          status={baseStatus}
+          isInitialLoading
+          onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
+          onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
+          onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
+          appHeaderRightActions={homeHeaderRightActionsStub}
+        />
+      </WithProviders>
+    );
+  },
+  FullscreenRefreshingOverlay: () => {
+    const [searchQuery, setSearchQuery] = React.useState('');
+    return (
+      <WithProviders>
+        <HomeView
+          vm={homeIntegrationMinimalVm}
+          copy={homeCopyStub}
+          headerCopy={{ searchTitle: 'Поиск', searchPlaceholder: 'Поиск...' }}
+          searchQuery={searchQuery}
+          onChangeSearchQuery={setSearchQuery}
+          status={baseStatus}
+          isRefreshing
+          onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
+          onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
+          onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
+          appHeaderRightActions={homeHeaderRightActionsStub}
+        />
+      </WithProviders>
+    );
+  },
+  GlobalEmptyState: () => {
+    const [searchQuery, setSearchQuery] = React.useState('');
+    return (
+      <WithProviders>
+        <HomeView
+          vm={homeIntegrationMinimalVm}
+          copy={homeCopyStub}
+          headerCopy={{ searchTitle: 'Поиск', searchPlaceholder: 'Поиск...' }}
+          searchQuery={searchQuery}
+          onChangeSearchQuery={setSearchQuery}
+          status={{
+            subcategories: { isLoading: false, isError: false, isEmpty: true },
+            accordion: { isLoading: false, isError: false, isEmpty: true },
+            featured: { isLoading: false, isError: false, isEmpty: true },
+            recommendations: { isLoading: false, isError: false, isEmpty: true },
+          }}
+          isAllEmpty
+          onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
+          onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
+          onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
+          appHeaderRightActions={homeHeaderRightActionsStub}
+        />
+      </WithProviders>
+    );
+  },
   WithLoadMoreAndAddingItems: () => (
     <WithProviders>
       <StatefulLoadMoreDemo />
@@ -575,3 +468,4 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
 });
+

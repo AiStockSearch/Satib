@@ -12,6 +12,14 @@ export type CategoryTreeNode = {
   children?: CategoryTreeNode[];
 };
 
+/**
+ * Maps an ad into a small "offer" item shown inside a category tile.
+ *
+ * Example:
+ * ```ts
+ * const offer = mapAdToOfferItem(ad, 'Fallback title');
+ * ```
+ */
 export function mapAdToOfferItem(ad: AdListItemDto, fallbackTitle: string): HomeSectionItem {
   return {
     id: String(ad.id ?? ''),
@@ -21,16 +29,40 @@ export function mapAdToOfferItem(ad: AdListItemDto, fallbackTitle: string): Home
   };
 }
 
+/**
+ * Extracts a category image URL from a category tree node.
+ *
+ * Example:
+ * ```ts
+ * const url = resolveCategoryImageUrl(node);
+ * ```
+ */
 export function resolveCategoryImageUrl(node: CategoryTreeNode): string | null {
   const url = safeText(node.photo_url);
   return url.length > 0 ? url : null;
 }
 
+/**
+ * Extracts a tile background color from a category tree node (hex/rgb string from backend).
+ *
+ * Example:
+ * ```ts
+ * const color = resolveCategoryTileColor(node);
+ * ```
+ */
 export function resolveCategoryTileColor(node: CategoryTreeNode): string | undefined {
   const color = safeText(node.color);
   return color.length > 0 ? color : undefined;
 }
 
+/**
+ * Returns the list of top-level categories (children of the root).
+ *
+ * Example:
+ * ```ts
+ * const top = flattenTopLevelCategories(root);
+ * ```
+ */
 export function flattenTopLevelCategories(root: CategoryTreeNode): CategoryTreeNode[] {
   if (Array.isArray(root.children) && root.children.length > 0) {
     return root.children;
@@ -38,11 +70,31 @@ export function flattenTopLevelCategories(root: CategoryTreeNode): CategoryTreeN
   return [];
 }
 
+/**
+ * Resolves a stable label for a category tile.
+ *
+ * Notes:
+ * - Prefers `backendTitle`, then `category.title`, then `category.slug`
+ * - Uses a predictable fallback when everything is empty
+ *
+ * Example:
+ * ```ts
+ * const label = resolveCategoryLabel(node, 0, node.title);
+ * ```
+ */
 export function resolveCategoryLabel(category: CategoryTreeNode, fallbackIndex: number, backendTitle?: string | null): string {
   const resolved = safeText(backendTitle) || safeText(category.title) || safeText(category.slug);
   return resolved || `Категория ${fallbackIndex + 1}`;
 }
 
+/**
+ * Builds a `HomeCategory` view-model from a category tree node and (optionally) one ad.
+ *
+ * Example:
+ * ```ts
+ * const cat = buildHomeCategory({ category, idx: 0, backendTitle: category.title, ad });
+ * ```
+ */
 export function buildHomeCategory(params: {
   category: CategoryTreeNode;
   idx: number;

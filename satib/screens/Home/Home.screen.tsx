@@ -7,45 +7,18 @@ import { HomeRecommendationsLoadMore } from '@/components/Organisms/HomeRecommen
 import { BlocksSectionList } from '@/components/Organisms/BlocksSectionList';
 import { ScreenOverlayState, type ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState';
 import { AppHeader } from '@/wrapper/AppHeader';
-import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
-import type { HomeCategory, HomeSectionItem, HomeViewModel } from './Home.types';
 import { buildHomeOverlayMode } from '@/screens/Home/hooks/buildHomeOverlayMode';
 import { createHomeBlocksRenderers } from './components/HomeBlocksRenderers';
-import { HOME_BLOCK_IDS, HOME_BLOCK_KINDS, type HomeBlockKind } from '@/screens/Home/homeBlocksConfig';
+import { HOME_BLOCK_IDS, HOME_BLOCK_KINDS } from '@/screens/Home/homeBlocksConfig';
 
-import type { HomeBlocksStatusMap } from './Home.types';
-
-type HomeCopy = {
-  initialLoadingTitle: string;
-  initialLoadingSubtitle: string;
-  emptyTitle: string;
-  emptySubtitle: string;
-};
-
-export type HomeViewProps = {
-  vm: HomeViewModel;
-  copy: HomeCopy;
-  onPressSearchMenu?: () => void;
-  isInitialLoading?: boolean;
-  isRefreshing?: boolean;
-  isAllEmpty?: boolean;
-  canLoadMoreRecommendations?: boolean;
-  onLoadMoreRecommendations?: () => void;
-  onRetryAll?: () => void;
-  status: HomeBlocksStatusMap;
-  onPressItem: (item: HomeSectionItem) => void;
-  onPressCategory: (category: HomeCategory) => void;
-  appHeaderRightActions: AppHeaderAction[];
-};
-
-type HomeBlock = {
-  id: string;
-  kind: HomeBlockKind;
-};
+import type { HomeBlock, HomeViewProps } from './Home.view-props.types';
 
 export function HomeView({
   vm,
   copy,
+  headerCopy,
+  searchQuery,
+  onChangeSearchQuery,
   isInitialLoading = false,
   isRefreshing = false,
   isAllEmpty = false,
@@ -59,17 +32,17 @@ export function HomeView({
   appHeaderRightActions,
 }: HomeViewProps) {
   const insets = useSafeAreaInsets();
-  const [searchQuery, setSearchQuery] = React.useState('');
 
   const blocks = React.useMemo(
     () => HOME_BLOCK_KINDS.map((kind) => ({ kind, id: HOME_BLOCK_IDS[kind] })) as HomeBlock[],
     []
   );
 
-  const footerStyles = React.useMemo(
-    () => ({
-      height: insets.bottom + vs(30),
-    }),
+  const dynamicStyles = React.useMemo(
+    () =>
+      StyleSheet.create({
+        footerSpacer: { height: insets.bottom + vs(30) },
+      }),
     [insets.bottom]
   );
 
@@ -89,39 +62,41 @@ export function HomeView({
   return (
     <View style={styles.container} testID='home-screen'>
       <AppHeader
-          mode='search'
-          variant='light'
-          title='Поиск'
-          testID='home-app-header'
-          searchQuery={searchQuery}
-          onChangeSearchQuery={(value: string) => setSearchQuery(value)}
-          searchPlaceholder='Поиск...'
-          searchInputTestID='home-search-input'
-          searchMenuButtonTestID='home-search-menu'
-          onPressSearchMenu={onPressSearchMenu}
-          rightActions={appHeaderRightActions}
-        />
+        mode='search'
+        variant='light'
+        title={headerCopy.searchTitle}
+        testID='home-app-header'
+        searchQuery={searchQuery}
+        onChangeSearchQuery={onChangeSearchQuery}
+        searchPlaceholder={headerCopy.searchPlaceholder}
+        searchInputTestID='home-search-input'
+        searchMenuButtonTestID='home-search-menu'
+        onPressSearchMenu={onPressSearchMenu}
+        rightActions={appHeaderRightActions}
+      />
       <View style={styles.content}>
-      <ScreenOverlayState mode={overlayMode} copy={copy} onRetry={onRetryAll} >
-        <BlocksSectionList
-          testID='home-main-section-list'
-          blocks={blocks}
-          contentContainerStyle={styles.listContent}
-          stickySectionHeadersEnabled={false}
-          showsVerticalScrollIndicator={false}
-          initialNumToRender={8}
-          windowSize={5}
-          renderers={renderers}
-          listFooter={
-            <View style={styles.footerWrap}>
-              <HomeRecommendationsLoadMore
-                visible={canLoadMoreRecommendations && !status.recommendations.isError && !status.recommendations.isEmpty}
-                onPress={onLoadMoreRecommendations}
-              />
-              <View style={footerStyles} />
-            </View>
-          }
-        />
+        <ScreenOverlayState mode={overlayMode} copy={copy} onRetry={onRetryAll}>
+          <BlocksSectionList
+            testID='home-main-section-list'
+            blocks={blocks}
+            contentContainerStyle={styles.listContent}
+            stickySectionHeadersEnabled={false}
+            showsVerticalScrollIndicator={false}
+            initialNumToRender={8}
+            windowSize={5}
+            renderers={renderers}
+            listFooter={
+              <View style={styles.footerWrap}>
+                <HomeRecommendationsLoadMore
+                  visible={
+                    canLoadMoreRecommendations && !status.recommendations.isError && !status.recommendations.isEmpty
+                  }
+                  onPress={onLoadMoreRecommendations}
+                />
+                <View style={dynamicStyles.footerSpacer} />
+              </View>
+            }
+          />
         </ScreenOverlayState>
       </View>
     </View>

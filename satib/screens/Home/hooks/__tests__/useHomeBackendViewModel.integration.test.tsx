@@ -1,6 +1,6 @@
 import React from 'react';
 import { act, render, waitFor } from '@testing-library/react-native';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { notifyManager, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { i18n } from '@/i18n/i18nInstance';
@@ -35,6 +35,16 @@ function createTestQueryClient() {
 }
 
 describe('useHomeBackendViewModel (integration)', () => {
+  beforeAll(() => {
+    notifyManager.setNotifyFunction((fn) => {
+      act(fn);
+    });
+  });
+
+  afterAll(() => {
+    notifyManager.setNotifyFunction((fn) => fn());
+  });
+
   beforeEach(() => {
     jest.clearAllMocks();
     mockMarket = 'UZ';
@@ -73,10 +83,23 @@ describe('useHomeBackendViewModel (integration)', () => {
 
     const results: any[] = [];
 
-    const { useHomeBackendViewModel } = require('./useHomeBackendViewModel');
+    const { useHomeBackendViewModel } = require('../useHomeBackendViewModel');
 
     function Harness() {
-      const res = useHomeBackendViewModel();
+      const res = useHomeBackendViewModel({
+        vmCopy: {
+          title: 'Главная',
+          subtitle: 'Подборки по категориям и рекомендации',
+          accordionTitle: 'Популярные предложения',
+          featuredTitle: 'Для вас',
+          recommendationsTitle: 'Рекомендации для вас',
+        },
+        adsCopy: {
+          fallbackTitle: 'Объявление',
+          urgentBadge: 'Срочно',
+          highlightedBadge: 'Топ',
+        },
+      });
       React.useEffect(() => {
         results.push(res);
       }, [res]);
@@ -123,10 +146,23 @@ describe('useHomeBackendViewModel (integration)', () => {
       hasMore: false,
     });
 
-    const { useHomeBackendViewModel } = require('./useHomeBackendViewModel');
+    const { useHomeBackendViewModel } = require('../useHomeBackendViewModel');
 
     function Harness() {
-      useHomeBackendViewModel();
+      useHomeBackendViewModel({
+        vmCopy: {
+          title: 'Главная',
+          subtitle: 'Подборки по категориям и рекомендации',
+          accordionTitle: 'Популярные предложения',
+          featuredTitle: 'Для вас',
+          recommendationsTitle: 'Рекомендации для вас',
+        },
+        adsCopy: {
+          fallbackTitle: 'Объявление',
+          urgentBadge: 'Срочно',
+          highlightedBadge: 'Топ',
+        },
+      });
       return null;
     }
 
@@ -164,10 +200,23 @@ describe('useHomeBackendViewModel (integration)', () => {
     (adsApi.getRecommendedAds as jest.Mock).mockResolvedValue({ data: [] });
     (adsApi.getAds as jest.Mock).mockResolvedValue({ data: [], nextCursor: undefined, hasMore: false });
 
-    const { useHomeBackendViewModel } = require('./useHomeBackendViewModel');
+    const { useHomeBackendViewModel } = require('../useHomeBackendViewModel');
 
     function Harness() {
-      useHomeBackendViewModel();
+      useHomeBackendViewModel({
+        vmCopy: {
+          title: 'Главная',
+          subtitle: 'Подборки по категориям и рекомендации',
+          accordionTitle: 'Популярные предложения',
+          featuredTitle: 'Для вас',
+          recommendationsTitle: 'Рекомендации для вас',
+        },
+        adsCopy: {
+          fallbackTitle: 'Объявление',
+          urgentBadge: 'Срочно',
+          highlightedBadge: 'Топ',
+        },
+      });
       return null;
     }
 
@@ -217,10 +266,23 @@ describe('useHomeBackendViewModel (integration)', () => {
     (adsApi.getRecommendedAds as jest.Mock).mockResolvedValue({ data: [] });
     (adsApi.getAds as jest.Mock).mockResolvedValue({ data: [], nextCursor: undefined, hasMore: false });
 
-    const { useHomeBackendViewModel } = require('./useHomeBackendViewModel');
+    const { useHomeBackendViewModel } = require('../useHomeBackendViewModel');
 
     function Harness() {
-      useHomeBackendViewModel();
+      useHomeBackendViewModel({
+        vmCopy: {
+          title: 'Главная',
+          subtitle: 'Подборки по категориям и рекомендации',
+          accordionTitle: 'Популярные предложения',
+          featuredTitle: 'Для вас',
+          recommendationsTitle: 'Рекомендации для вас',
+        },
+        adsCopy: {
+          fallbackTitle: 'Объявление',
+          urgentBadge: 'Срочно',
+          highlightedBadge: 'Топ',
+        },
+      });
       return null;
     }
 

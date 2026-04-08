@@ -3,15 +3,54 @@
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
-import { LinguiProvider } from '../../i18n/LinguiProvider';
+import { LinguiProvider } from '@/i18n/LinguiProvider';
 
-import { HomeScreen } from './Home.connected';
+import { HomeScreen } from '../Home.connected';
+
+let mockAppNavigate = jest.fn();
+jest.mock('@react-navigation/native', () => {
+  const actual = jest.requireActual('@react-navigation/native');
+  return {
+    ...actual,
+    useNavigation: () => ({
+      navigate: (...args: unknown[]) => mockAppNavigate(...args),
+    }),
+  };
+});
 
 jest.mock('@/screens/Home/components/PushNotificationPromptModal', () => ({
   PushNotificationPromptModal: () => null,
 }));
 
-jest.mock('./hooks', () => ({
+jest.mock('../hooks', () => ({
+  useHomeCustomText: () => ({
+    headerCopy: { searchTitle: 'Поиск', searchPlaceholder: 'Поиск...' },
+    screenCopy: {
+      initialLoadingTitle: 'Загрузка...',
+      initialLoadingSubtitle: 'Не надо печалиться, мы уже работаем над этим делом и готовим списки для отображения',
+      emptyTitle: 'Добавьте объявление',
+      emptySubtitle: 'Новые объявления появятся позже в этом разделе после модерации и утверждения',
+    },
+    vmCopy: {
+      title: 'Главная',
+      subtitle: 'Подзаголовок',
+      accordionTitle: 'Аккордеон',
+      featuredTitle: 'Избранное',
+      recommendationsTitle: 'Рекомендации',
+    },
+    pushPromptCopy: {
+      fallbackTitle: 'FB',
+      fallbackDescription: 'FD',
+      loadingTitle: 'LT',
+      loadingDescription: 'LD',
+      primaryGoToFeed: 'Перейти в ленту',
+      secondaryLabel: 'Закрыть',
+    },
+    pushPromptA11yCopy: {
+      prevNotificationLabel: 'Предыдущее уведомление',
+      nextNotificationLabel: 'Следующее уведомление',
+    },
+  }),
   useHomeNotificationPushPrompt: () => ({
     modalVisible: false,
     modalTitle: '',
@@ -33,8 +72,16 @@ jest.mock('./hooks', () => ({
       title: 'Главная',
       subtitle: 'Подзаголовок',
       categories: [
-        { id: 'cat-transport', label: 'Транспорт', offer: { id: 'transport-1', title: 'О1', subtitle: 'описание', priceText: '' } },
-        { id: 'cat-real-estate', label: 'Недвижимость', offer: { id: 'real-estate-1', title: 'О2', subtitle: 'описание', priceText: '' } },
+        {
+          id: 'cat-transport',
+          label: 'Транспорт',
+          offer: { id: 'transport-1', title: 'О1', subtitle: 'описание', priceText: '' },
+        },
+        {
+          id: 'cat-real-estate',
+          label: 'Недвижимость',
+          offer: { id: 'real-estate-1', title: 'О2', subtitle: 'описание', priceText: '' },
+        },
       ],
       accordionTitle: 'Аккордеон',
       accordionItems: [{ id: 'a1', title: 'Карта 1', subtitle: 'текст', priceText: '' }],
@@ -56,12 +103,15 @@ jest.mock('./hooks', () => ({
     onLoadMoreRecommendations: () => undefined,
     onRetryAll: () => undefined,
   }),
-  useHomeNavigationHandlers: (navigate: (screen: string, params?: unknown) => void) => ({
-    onPressItem: (item: any) => navigate('Details', { itemId: item.id }),
+  useHomeNavigationHandlers: (
+    homeNavigate: (screen: string, params?: unknown) => void,
+    appNavigation: { navigate: (screen: string, params?: unknown) => void }
+  ) => ({
+    onPressItem: (item: any) => appNavigation.navigate('Details', { itemId: item.id }),
     onPressCategory: (category: any) => {
-      navigate('HomeSubcategories', { categoryId: category.id, title: category.label });
+      homeNavigate('HomeSubcategories', { categoryId: category.id, title: category.label });
     },
-    onPressNotifications: () => navigate('Notifications'),
+    onPressNotifications: () => appNavigation.navigate('Notifications'),
   }),
   useHomeHeaderActions: (params: { onPressNotifications: () => void }) => [
     {
@@ -89,7 +139,13 @@ jest.mock('react-native-reanimated-carousel', () => {
   const React = require('react');
   const { View } = require('react-native');
 
-  function MockCarousel({ data, renderItem }: { data: { id: string }[]; renderItem: (a: { item: unknown }) => React.ReactNode }) {
+  function MockCarousel({
+    data,
+    renderItem,
+  }: {
+    data: { id: string }[];
+    renderItem: (a: { item: unknown }) => React.ReactNode;
+  }) {
     return (
       <View testID='home-accordion-carousel-mock'>
         {data.map((item) => (
@@ -128,6 +184,7 @@ jest.mock('@/wrapper/AppHeader/parts/AppHeaderShell', () => {
 describe('HomeScreen (Home.connected)', () => {
   it('navigates to Notifications when user taps header bell button', () => {
     const navigate = jest.fn();
+    mockAppNavigate = jest.fn();
 
     const { getByTestId } = render(
       <LinguiProvider>
@@ -137,11 +194,12 @@ describe('HomeScreen (Home.connected)', () => {
 
     fireEvent.press(getByTestId('home-notifications-button'));
 
-    expect(navigate).toHaveBeenCalledWith('Notifications');
+    expect(mockAppNavigate).toHaveBeenCalledWith('Notifications');
   });
 
   it('navigates to HomeSubcategories when user taps a category chip', () => {
     const navigate = jest.fn();
+    mockAppNavigate = jest.fn();
 
     const { getByTestId } = render(
       <LinguiProvider>
@@ -159,6 +217,7 @@ describe('HomeScreen (Home.connected)', () => {
 
   it('navigates to HomeSubcategories when user taps the real estate category chip', () => {
     const navigate = jest.fn();
+    mockAppNavigate = jest.fn();
 
     const { getAllByTestId } = render(
       <LinguiProvider>
@@ -176,11 +235,11 @@ describe('HomeScreen (Home.connected)', () => {
 
   it('navigates to CategoryFilters when user taps search menu (fallback)', () => {
     const navigate = jest.fn();
-    const getState = () => ({ routeNames: ['HomeFeed', 'HomeSubcategories', 'CategoryFilters'] });
+    mockAppNavigate = jest.fn();
 
     const { getByTestId } = render(
       <LinguiProvider>
-        <HomeScreen navigation={{ navigate, getState } as any} route={{} as any} />
+        <HomeScreen navigation={{ navigate } as any} route={{} as any} />
       </LinguiProvider>
     );
 
@@ -188,19 +247,5 @@ describe('HomeScreen (Home.connected)', () => {
 
     expect(navigate).toHaveBeenCalledWith('CategoryFilters');
   });
-
-  it('navigates to Search when search route exists', () => {
-    const navigate = jest.fn();
-    const getState = () => ({ routeNames: ['Home', 'Search', 'CategoryFilters'] });
-
-    const { getByTestId } = render(
-      <LinguiProvider>
-        <HomeScreen navigation={{ navigate, getState } as any} route={{} as any} />
-      </LinguiProvider>
-    );
-
-    fireEvent.press(getByTestId('home-search-menu'));
-
-    expect(navigate).toHaveBeenCalledWith('Search');
-  });
 });
+

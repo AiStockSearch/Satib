@@ -1,4 +1,4 @@
-export type PagerDotSlot = 0 | 1 | 2;
+import type { PagerDotSlot } from './PushNotificationPromptModal.types';
 
 /** Всегда три визуальных слота (точки не размножаются при 15+ элементах). */
 export const PAGER_DOT_SLOT_COUNT: 3 = 3;

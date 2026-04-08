@@ -7,10 +7,12 @@ import type { HomeSectionItem } from '../Home.types';
 import { HOME_ACCORDION_LIMIT, HOME_ADS_LIMIT, HOME_FEATURED_LIMIT } from '../constants/homeLimits';
 import { mapAdToHomeItem } from '../domain';
 import type { SatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
+import type { HomeAdsMapperCopy } from '../hooks/HomeHooks.types';
 
 export type UseHomeAdsDataOptions = {
   /** When false, featured + feed queries do not run (e.g. until categories tree settled). */
   enabled?: boolean;
+  copy: HomeAdsMapperCopy;
 };
 
 export type HomeAdsData = {
@@ -30,8 +32,9 @@ export type HomeAdsData = {
   onRetry: () => void;
 };
 
-export function useHomeAdsData(settings: SatibRuntimeSettings, options?: UseHomeAdsDataOptions): HomeAdsData {
-  const adsEnabled = options?.enabled !== false;
+export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeAdsDataOptions): HomeAdsData {
+  const adsEnabled = options.enabled !== false;
+  const copy = options.copy;
 
   const featuredQuery = useQuery({
     queryKey: ['home', 'featured', settings.market, settings.locale],
@@ -60,20 +63,20 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options?: UseHome
     () =>
       (featuredQuery.data?.data ?? [])
         .slice(0, HOME_FEATURED_LIMIT)
-        .map((ad, i) => mapAdToHomeItem(ad, i, { listRowKey: `home-featured-${i}-${String(ad.id ?? i)}` })),
-    [featuredQuery.data?.data]
+        .map((ad, i) => mapAdToHomeItem(ad, i, copy, { listRowKey: `home-featured-${i}-${String(ad.id ?? i)}` })),
+    [copy, featuredQuery.data?.data]
   );
 
   const feedItems = useMemo(
     () =>
       (adsFeedQuery.data?.pages ?? []).flatMap((p, pageIndex) =>
         (p.data ?? []).map((ad, rowIndex) =>
-          mapAdToHomeItem(ad, pageIndex * 1_000_000 + rowIndex, {
+          mapAdToHomeItem(ad, pageIndex * 1_000_000 + rowIndex, copy, {
             listRowKey: `home-feed-${pageIndex}-${rowIndex}-${String(ad.id ?? rowIndex)}`,
           })
         )
       ),
-    [adsFeedQuery.data?.pages]
+    [adsFeedQuery.data?.pages, copy]
   );
 
   const accordionVisibleCap = useMemo(() => Math.max(HOME_ACCORDION_LIMIT, feedItems.length), [feedItems.length]);

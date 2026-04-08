@@ -9,8 +9,8 @@ import type { AppRestyleTheme } from '@/theme';
 import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
 
 import { createPushNotificationPromptModalStyles } from './PushNotificationPromptModal.styles';
-import type { PushNotificationPromptModalProps } from './PushNotificationPromptModal.types';
-import { PAGER_DOT_SLOT_COUNT, segmentIndicesForSlot, type PagerDotSlot } from './pushQueuePagerDots';
+import type { PagerDotSlot, PushNotificationPromptModalProps } from './PushNotificationPromptModal.types';
+import { PAGER_DOT_SLOT_COUNT, segmentIndicesForSlot } from './pushQueuePagerDots';
 
 const CHEVRON_LEFT = { ios: 'chevron.left', android: 'chevron_left', web: 'chevron_left' } as const;
 const CHEVRON_RIGHT = { ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' } as const;
@@ -19,6 +19,7 @@ export function PushNotificationPromptModal({
   visible,
   title,
   body,
+  a11yCopy,
   queueCurrent,
   queueTotal,
   pagerDots,
@@ -50,7 +51,7 @@ export function PushNotificationPromptModal({
             <View style={styles.pagerWrap} testID={`${testIDPrefix}-pager`}>
               <Pressable
                 accessibilityRole='button'
-                accessibilityLabel='Предыдущее уведомление'
+                accessibilityLabel={a11yCopy.prevNotificationLabel}
                 disabled={!canPrev}
                 onPress={onQueuePrev}
                 style={[styles.pagerBtn, !canPrev && styles.pagerBtnDisabled]}
@@ -81,7 +82,7 @@ export function PushNotificationPromptModal({
               </View>
               <Pressable
                 accessibilityRole='button'
-                accessibilityLabel='Следующее уведомление'
+                accessibilityLabel={a11yCopy.nextNotificationLabel}
                 disabled={!canNext}
                 onPress={onQueueNext}
                 style={[styles.pagerBtn, !canNext && styles.pagerBtnDisabled]}

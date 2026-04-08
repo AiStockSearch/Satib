@@ -15,7 +15,7 @@ import {
 import { AppCoreProvider } from '@/core/react/AppCoreProvider';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 
-import { useHomeNotificationPushPrompt } from './useHomeNotificationPushPrompt';
+import { useHomeNotificationPushPrompt } from '../useHomeNotificationPushPrompt';
 
 const mockAuthState = { isSignedIn: true };
 
@@ -112,8 +112,11 @@ describe('useHomeNotificationPushPrompt', () => {
       isSignedIn: true,
     });
 
-    const nav = { navigate: jest.fn() } as any;
-    const { result } = renderHook(() => useHomeNotificationPushPrompt(nav, copy), { wrapper });
+    const onNavigateToNotifications = jest.fn();
+    const { result } = renderHook(
+      () => useHomeNotificationPushPrompt({ copy, onNavigateToNotifications }),
+      { wrapper }
+    );
 
     await waitFor(() => {
       expect(result.current.modalVisible).toBe(true);
@@ -133,8 +136,11 @@ describe('useHomeNotificationPushPrompt', () => {
       isSignedIn: false,
     });
 
-    const nav = { navigate: jest.fn() } as any;
-    const { result } = renderHook(() => useHomeNotificationPushPrompt(nav, copy), { wrapper });
+    const onNavigateToNotifications = jest.fn();
+    const { result } = renderHook(
+      () => useHomeNotificationPushPrompt({ copy, onNavigateToNotifications }),
+      { wrapper }
+    );
 
     expect(result.current.modalVisible).toBe(false);
   });
@@ -146,8 +152,11 @@ describe('useHomeNotificationPushPrompt', () => {
       isSignedIn: true,
     });
 
-    const nav = { navigate: jest.fn() } as any;
-    const { result } = renderHook(() => useHomeNotificationPushPrompt(nav, copy), { wrapper });
+    const onNavigateToNotifications = jest.fn();
+    const { result } = renderHook(
+      () => useHomeNotificationPushPrompt({ copy, onNavigateToNotifications }),
+      { wrapper }
+    );
 
     await waitFor(() => {
       expect(result.current.modalVisible).toBe(true);
@@ -158,7 +167,7 @@ describe('useHomeNotificationPushPrompt', () => {
     });
 
     await waitFor(() => {
-      expect(nav.navigate).toHaveBeenCalledWith('Notifications');
+      expect(onNavigateToNotifications).toHaveBeenCalled();
     });
 
     expect(mockMarkRead).toHaveBeenCalledWith('n1');
@@ -176,8 +185,11 @@ describe('useHomeNotificationPushPrompt', () => {
       isSignedIn: true,
     });
 
-    const nav = { navigate: jest.fn() } as any;
-    const { result } = renderHook(() => useHomeNotificationPushPrompt(nav, copy), { wrapper });
+    const onNavigateToNotifications = jest.fn();
+    const { result } = renderHook(
+      () => useHomeNotificationPushPrompt({ copy, onNavigateToNotifications }),
+      { wrapper }
+    );
 
     await waitFor(() => {
       expect(result.current.modalVisible).toBe(true);
@@ -211,8 +223,11 @@ describe('useHomeNotificationPushPrompt', () => {
       isSignedIn: true,
     });
 
-    const nav = { navigate: jest.fn() } as any;
-    const { result } = renderHook(() => useHomeNotificationPushPrompt(nav, copy), { wrapper });
+    const onNavigateToNotifications = jest.fn();
+    const { result } = renderHook(
+      () => useHomeNotificationPushPrompt({ copy, onNavigateToNotifications }),
+      { wrapper }
+    );
 
     await waitFor(() => {
       expect(result.current.modalVisible).toBe(true);
@@ -226,7 +241,7 @@ describe('useHomeNotificationPushPrompt', () => {
     await waitFor(() => {
       expect(mockMarkRead).toHaveBeenCalledWith('n2');
     });
-    expect(nav.navigate).not.toHaveBeenCalled();
+    expect(onNavigateToNotifications).not.toHaveBeenCalled();
 
     await waitFor(() => {
       expect(result.current.modalTitle).toBe('Feed T');
@@ -237,7 +252,7 @@ describe('useHomeNotificationPushPrompt', () => {
     });
 
     await waitFor(() => {
-      expect(nav.navigate).toHaveBeenCalledWith('Notifications');
+      expect(onNavigateToNotifications).toHaveBeenCalled();
     });
     expect(mockMarkRead).toHaveBeenCalledWith('n1');
   });
@@ -267,8 +282,11 @@ describe('useHomeNotificationPushPrompt', () => {
       return Promise.resolve({ success: true, unreadCount: 0 });
     });
 
-    const nav = { navigate: jest.fn() } as any;
-    const { result } = renderHook(() => useHomeNotificationPushPrompt(nav, copy), { wrapper });
+    const onNavigateToNotifications = jest.fn();
+    const { result } = renderHook(
+      () => useHomeNotificationPushPrompt({ copy, onNavigateToNotifications }),
+      { wrapper }
+    );
 
     await waitFor(() => {
       expect(result.current.modalVisible).toBe(true);
@@ -281,10 +299,11 @@ describe('useHomeNotificationPushPrompt', () => {
     await waitFor(() => {
       expect(mockMarkRead).toHaveBeenCalledWith('gone');
     });
-    expect(nav.navigate).not.toHaveBeenCalled();
+    expect(onNavigateToNotifications).not.toHaveBeenCalled();
 
     await waitFor(() => {
       expect(result.current.modalTitle).toBe('Feed T');
     });
   });
 });
+

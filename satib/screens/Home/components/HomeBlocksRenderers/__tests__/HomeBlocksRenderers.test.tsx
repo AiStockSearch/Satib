@@ -4,7 +4,7 @@ import { render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 
-import { createHomeBlocksRenderers } from './HomeBlocksRenderers';
+import { createHomeBlocksRenderers } from '../HomeBlocksRenderers';
 
 describe('createHomeBlocksRenderers', () => {
   it('returns all expected kinds', () => {

@@ -1,16 +1,18 @@
+import type { NavigationProp } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React from 'react';
-import { t } from '@lingui/macro';
-import { useLingui } from '@lingui/react';
 import { StyleSheet, View } from 'react-native';
 
-import type { HomeStackParamList } from '@/navigation/types';
+import type { AppStackParamList, HomeStackParamList } from '@/navigation/types';
 import { useNotificationUnreadCountQuery } from '@/api/notification';
 import { PushNotificationPromptModal } from '@/screens/Home/components/PushNotificationPromptModal';
-import { APP_ROUTER } from '@/constants/ROUTER';
+import { navigateToHomeSearchOrFilters } from '@/navigation/navigateToHomeSearchOrFilters';
+import { navigateToNotifications } from '@/navigation/navigateToNotifications';
 import { HomeView } from './Home.screen';
 import {
   useHomeBackendViewModel,
+  useHomeCustomText,
   useHomeHeaderActions,
   useHomeNavigationHandlers,
   useHomeNotificationPushPrompt,
@@ -19,7 +21,9 @@ import {
 type Props = NativeStackScreenProps<HomeStackParamList, 'HomeFeed'>;
 
 export function HomeScreen({ navigation }: Props) {
-  const { i18n } = useLingui();
+  const appNavigation = useNavigation<NavigationProp<AppStackParamList>>();
+  const [searchQuery, setSearchQuery] = React.useState('');
+  const customText = useHomeCustomText();
   // запрос на количество непрочитанных уведомлений
   const unreadQuery = useNotificationUnreadCountQuery();
   const {
@@ -31,10 +35,11 @@ export function HomeScreen({ navigation }: Props) {
     canLoadMoreRecommendations,
     onLoadMoreRecommendations,
     onRetryAll,
-  } = useHomeBackendViewModel();
+  } = useHomeBackendViewModel({ vmCopy: customText.vmCopy, adsCopy: customText.adsCopy });
   // хендлеры нажатий
   const { onPressItem, onPressCategory, onPressNotifications } = useHomeNavigationHandlers(
-    navigation.navigate as (screen: string, params?: unknown) => void
+    navigation.navigate,
+    appNavigation
   );
   // действия в правой части хедера
   const appHeaderRightActions = useHomeHeaderActions({
@@ -42,47 +47,27 @@ export function HomeScreen({ navigation }: Props) {
     onPressNotifications,
   });
 
-  const pushPromptCopy = React.useMemo(
-    () => ({
-      fallbackTitle: i18n._(t`Новое уведомление`),
-      fallbackDescription: i18n._(t`Откройте список уведомлений, чтобы увидеть детали.`),
-      loadingTitle: i18n._(t`Загрузка…`),
-      loadingDescription: i18n._(t`Получаем текст уведомления…`),
-      primaryGoToFeed: i18n._(t`Перейти в ленту`),
-      secondaryLabel: i18n._(t`Закрыть`),
-    }),
-    [i18n]
-  );
+  const onNavigateToNotifications = React.useCallback(() => {
+    navigateToNotifications(appNavigation);
+  }, [appNavigation]);
 
-  const pushPrompt = useHomeNotificationPushPrompt(navigation, pushPromptCopy);
+  const pushPrompt = useHomeNotificationPushPrompt({
+    copy: customText.pushPromptCopy,
+    onNavigateToNotifications,
+  });
 
   const onPressSearchMenu = React.useCallback(() => {
-    // Preferred route (when/if появляется выделенный экран поиска в Home-стеке).
-    // Пока — безопасная деградация на фильтры.
-    const state = (navigation as any)?.getState?.() as { routeNames?: string[] } | undefined;
-    const routeNames = Array.isArray(state?.routeNames) ? state?.routeNames : [];
-    const preferredSearchRoute = 'Search';
-
-    if (routeNames.includes(preferredSearchRoute)) {
-      navigation.navigate(preferredSearchRoute as never);
-      return;
-    }
-
-    navigation.navigate(APP_ROUTER.CategoryFilters as never);
+    navigateToHomeSearchOrFilters(navigation);
   }, [navigation]);
 
   return (
     <View style={styles.root}>
       <HomeView
         vm={vm}
-        copy={{
-          initialLoadingTitle: i18n._(t`Загрузка...`),
-          initialLoadingSubtitle: i18n._(
-            t`Не надо печалиться, мы уже работаем над этим делом и готовим списки для отображения`
-          ),
-          emptyTitle: i18n._(t`Добавьте объявление`),
-          emptySubtitle: i18n._(t`Новые объявления появятся позже в этом разделе после модерации и утверждения`),
-        }}
+        headerCopy={customText.headerCopy}
+        searchQuery={searchQuery}
+        onChangeSearchQuery={setSearchQuery}
+        copy={customText.screenCopy}
         isInitialLoading={isInitialLoading}
         isRefreshing={!isInitialLoading && isFetching}
         isAllEmpty={isAllEmpty}
@@ -99,6 +84,7 @@ export function HomeScreen({ navigation }: Props) {
         visible={pushPrompt.modalVisible}
         title={pushPrompt.modalTitle}
         body={pushPrompt.modalBody}
+        a11yCopy={customText.pushPromptA11yCopy}
         queueCurrent={pushPrompt.queueCurrent}
         queueTotal={pushPrompt.queueTotal}
         pagerDots={pushPrompt.pagerDots ?? undefined}

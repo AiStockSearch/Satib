@@ -2,10 +2,7 @@ import React from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { PushNotificationPromptModal } from '@/screens/Home/components/PushNotificationPromptModal';
-import {
-  activeDotSlot,
-  slotFullyPreviewSeen,
-} from '@/screens/Home/components/PushNotificationPromptModal/pushQueuePagerDots';
+import { activeDotSlot, slotFullyPreviewSeen } from '@/screens/Home/components/PushNotificationPromptModal/pushQueuePagerDots';
 import { appRestyleThemeLight } from '@/theme/restyleTheme';
 
 const L = appRestyleThemeLight.colors;
@@ -65,6 +62,10 @@ function ModalSingle() {
         onPrimaryPress={() => {}}
         onSecondaryPress={() => {}}
         testIDPrefix='fixture-push-prompt-single'
+        a11yCopy={{
+          prevNotificationLabel: 'Предыдущее уведомление',
+          nextNotificationLabel: 'Следующее уведомление',
+        }}
       />
     </View>
   );
@@ -100,6 +101,10 @@ function ModalQueueMiddle() {
         onPrimaryPress={() => {}}
         onSecondaryPress={() => {}}
         testIDPrefix='fixture-push-prompt-queue'
+        a11yCopy={{
+          prevNotificationLabel: 'Предыдущее уведомление',
+          nextNotificationLabel: 'Следующее уведомление',
+        }}
       />
     </View>
   );
@@ -122,6 +127,10 @@ function ModalLoading() {
         onPrimaryPress={() => {}}
         onSecondaryPress={() => {}}
         testIDPrefix='fixture-push-prompt-loading'
+        a11yCopy={{
+          prevNotificationLabel: 'Предыдущее уведомление',
+          nextNotificationLabel: 'Следующее уведомление',
+        }}
       />
     </View>
   );
@@ -145,6 +154,10 @@ function ModalPrimaryLoading() {
         onPrimaryPress={() => {}}
         onSecondaryPress={() => {}}
         testIDPrefix='fixture-push-prompt-primary-loading'
+        a11yCopy={{
+          prevNotificationLabel: 'Предыдущее уведомление',
+          nextNotificationLabel: 'Следующее уведомление',
+        }}
       />
     </View>
   );
@@ -211,6 +224,10 @@ function InteractiveQueue() {
         onPrimaryPress={onPrimary}
         onSecondaryPress={() => Alert.alert('Cosmos', 'Закрыть / acknowledge')}
         testIDPrefix='fixture-push-prompt-interactive'
+        a11yCopy={{
+          prevNotificationLabel: 'Предыдущее уведомление',
+          nextNotificationLabel: 'Следующее уведомление',
+        }}
       />
     </View>
   );
@@ -249,6 +266,10 @@ function ModalFifteenLongQueue() {
         onPrimaryPress={() => {}}
         onSecondaryPress={() => {}}
         testIDPrefix='fixture-push-prompt-fifteen'
+        a11yCopy={{
+          prevNotificationLabel: 'Предыдущее уведомление',
+          nextNotificationLabel: 'Следующее уведомление',
+        }}
       />
     </View>
   );
@@ -332,3 +353,4 @@ const styles = StyleSheet.create({
     color: L.notificationTitle,
   },
 });
+

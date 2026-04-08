@@ -52,9 +52,9 @@ jest.mock('react-native-reanimated-carousel', () => {
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
 
-import { HomeView } from './Home.screen';
-import type { HomeViewProps } from './Home.screen';
-import type { HomeBlocksStatusMap, HomeViewModel } from './Home.types';
+import { HomeView } from '../Home.screen';
+import type { HomeViewModel } from '../Home.types';
+import type { HomeBlocksStatusMap, HomeViewProps } from '../Home.view-props.types';
 
 jest.mock('expo-symbols', () => {
   const React = require('react');
@@ -70,9 +70,7 @@ jest.mock('react-native-safe-area-context', () => ({
 const minimalVm: HomeViewModel = {
   title: 'Главная',
   subtitle: 'Подзаголовок',
-  categories: [
-    { id: 'c1', label: 'Кат 1', offer: { id: 'o1', title: 'О1', subtitle: 'описание', priceText: '' } },
-  ],
+  categories: [{ id: 'c1', label: 'Кат 1', offer: { id: 'o1', title: 'О1', subtitle: 'описание', priceText: '' } }],
   accordionTitle: 'Аккордеон',
   accordionItems: [{ id: 'a1', title: 'Карта 1', subtitle: 'текст', priceText: '' }],
   featuredTitle: 'Избранное',
@@ -106,6 +104,11 @@ const baseCopy: HomeViewProps['copy'] = {
   emptySubtitle: 'Пока ничего нет',
 };
 
+const baseHeaderCopy: HomeViewProps['headerCopy'] = {
+  searchTitle: 'Поиск',
+  searchPlaceholder: 'Поиск...',
+};
+
 function renderHomeView(
   overrides: Partial<Omit<HomeViewProps, 'vm' | 'onPressItem' | 'onPressCategory' | 'appHeaderRightActions'>> = {},
   onPressItem = jest.fn(),
@@ -116,6 +119,9 @@ function renderHomeView(
       <HomeView
         vm={minimalVm}
         copy={overrides.copy ?? baseCopy}
+        headerCopy={overrides.headerCopy ?? baseHeaderCopy}
+        searchQuery={overrides.searchQuery ?? ''}
+        onChangeSearchQuery={overrides.onChangeSearchQuery ?? jest.fn()}
         isInitialLoading={overrides.isInitialLoading ?? false}
         isRefreshing={overrides.isRefreshing ?? false}
         isAllEmpty={overrides.isAllEmpty ?? false}
@@ -249,3 +255,4 @@ describe('HomeView (Home.screen)', () => {
     expect(onLoadMoreRecommendations).toHaveBeenCalledTimes(1);
   });
 });
+

@@ -1,4 +1,3 @@
-import { useLingui } from '@lingui/react';
 import { useMemo } from 'react';
 
 import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
@@ -7,34 +6,13 @@ import type { HomeViewModel } from '../Home.types';
 import { useHomeAdsData } from '../data/useHomeAdsData';
 import { useHomeCategoriesData } from '../data/useHomeCategoriesData';
 import { HOME_ACCORDION_LIMIT } from '../constants/homeLimits';
+import type { HomeBackendViewModelResult } from './HomeHooks.types';
+import type { HomeBackendCopy } from './HomeHooks.types';
 
-type HomeBlockStatus = {
-  isLoading: boolean;
-  isError: boolean;
-  isEmpty: boolean;
-};
-
-export type HomeBackendViewModelResult = {
-  vm: HomeViewModel;
-  isInitialLoading: boolean;
-  isFetching: boolean;
-  isAllEmpty: boolean;
-  canLoadMoreRecommendations: boolean;
-  onLoadMoreRecommendations: () => void;
-  onRetryAll: () => void;
-  status: {
-    subcategories: HomeBlockStatus;
-    featured: HomeBlockStatus;
-    accordion: HomeBlockStatus;
-    recommendations: HomeBlockStatus;
-  };
-};
-
-export function useHomeBackendViewModel(): HomeBackendViewModelResult {
-  const { i18n } = useLingui();
+export function useHomeBackendViewModel(copy: HomeBackendCopy): HomeBackendViewModelResult {
   const settings = useSatibRuntimeSettings();
   const categoriesData = useHomeCategoriesData(settings);
-  const adsData = useHomeAdsData(settings, { enabled: categoriesData.categoriesTreeReady });
+  const adsData = useHomeAdsData(settings, { enabled: categoriesData.categoriesTreeReady, copy: copy.adsCopy });
 
   const accordionVisibleCap = useMemo(
     () => Math.max(HOME_ACCORDION_LIMIT, adsData.feedItems.length),
@@ -42,14 +20,14 @@ export function useHomeBackendViewModel(): HomeBackendViewModelResult {
   );
   const vm = useMemo<HomeViewModel>(() => {
     return {
-      title: i18n._('Главная'),
-      subtitle: i18n._('Подборки по категориям и рекомендации'),
+      title: copy.vmCopy.title,
+      subtitle: copy.vmCopy.subtitle,
       categories: categoriesData.categories,
-      accordionTitle: i18n._('Популярные предложения'),
+      accordionTitle: copy.vmCopy.accordionTitle,
       accordionItems: adsData.accordionItems.slice(0, accordionVisibleCap),
-      featuredTitle: i18n._('Для вас'),
+      featuredTitle: copy.vmCopy.featuredTitle,
       featuredItems: adsData.featuredItems,
-      recommendationsTitle: i18n._('Рекомендации для вас'),
+      recommendationsTitle: copy.vmCopy.recommendationsTitle,
       recommendationsItems: adsData.recommendationsItems,
     };
   }, [
@@ -58,7 +36,7 @@ export function useHomeBackendViewModel(): HomeBackendViewModelResult {
     adsData.featuredItems,
     adsData.recommendationsItems,
     categoriesData.categories,
-    i18n,
+    copy,
   ]);
 
   const isInitialLoading =

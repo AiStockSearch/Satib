@@ -1,0 +1,43 @@
+import type { BlocksStatusMap } from '@/components/Organisms/ResilientBlockShell';
+import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
+
+import type { HomeViewModel } from './Home.types';
+import type { HomeBlockKind } from './homeBlocksConfig';
+
+/** Per-block loading/error/empty flags for Home section list (no import from `Home.screen`). */
+export type HomeBlocksStatusMap = BlocksStatusMap<HomeBlockKind>;
+
+export type HomeCopy = {
+  initialLoadingTitle: string;
+  initialLoadingSubtitle: string;
+  emptyTitle: string;
+  emptySubtitle: string;
+};
+
+export type HomeViewProps = {
+  vm: HomeViewModel;
+  copy: HomeCopy;
+  headerCopy: {
+    searchTitle: string;
+    searchPlaceholder: string;
+  };
+  searchQuery: string;
+  onChangeSearchQuery: (value: string) => void;
+  onPressSearchMenu?: () => void;
+  isInitialLoading?: boolean;
+  isRefreshing?: boolean;
+  isAllEmpty?: boolean;
+  canLoadMoreRecommendations?: boolean;
+  onLoadMoreRecommendations?: () => void;
+  onRetryAll?: () => void;
+  status: HomeBlocksStatusMap;
+  onPressItem: (item: import('./Home.types').HomeSectionItem) => void;
+  onPressCategory: (category: import('./Home.types').HomeCategory) => void;
+  appHeaderRightActions: AppHeaderAction[];
+};
+
+export type HomeBlock = {
+  id: string;
+  kind: HomeBlockKind;
+};
+

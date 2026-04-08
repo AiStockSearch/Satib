@@ -9,21 +9,13 @@ import { HomeFeaturedHorizontal } from '@/components/Organisms/HomeFeaturedHoriz
 import { HomeRecommendationsGrid } from '@/components/Organisms/HomeRecommendationsGrid';
 import { HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT } from '@/components/Organisms/HomeRecommendationsGrid/HomeRecommendationsGrid';
 import { HomeSubcategoriesAnimatedBlockConnected } from '@/components/Organisms/HomeSubcategoriesAnimatedBlock';
-import type { HomeCategory, HomeSectionItem, HomeViewModel } from '@/screens/Home/Home.types';
 import { createResilientShellRenderer } from '@/screens/_shared/createResilientShellRenderer';
 
 import type { BlocksSectionListRenderers } from '@/components/Organisms/BlocksSectionList';
 import { HOME_HEADER_CHROME_FG } from '@/constants/homeHeaderChrome';
-import type { HomeBlocksStatusMap } from '@/screens/Home/Home.types';
+import type { CreateHomeBlocksRenderersParams } from './HomeBlocksRenderers.types';
 
-import type { HomeBlockKind } from '@/screens/Home/homeBlocksConfig';
-
-export type CreateHomeBlocksRenderersParams = {
-  vm: HomeViewModel;
-  status: HomeBlocksStatusMap;
-  onPressCategory: (category: HomeCategory) => void;
-  onPressItem: (item: HomeSectionItem) => void;
-};
+import { HOME_BLOCK_IDS, type HomeBlockKind } from '@/screens/Home/homeBlocksConfig';
 
 export function createHomeBlocksRenderers({
   vm,
@@ -46,7 +38,7 @@ export function createHomeBlocksRenderers({
       />
     ),
     accordion: createResilientShellRenderer({
-      blockId: 'home-block-accordion',
+      blockId: HOME_BLOCK_IDS.accordion,
       loaderColor: HOME_HEADER_CHROME_FG,
       loadingMinHeight: HOME_ACCORDION_PARALLAX_CAROUSEL_MIN_HEIGHT,
       status: {
@@ -63,14 +55,14 @@ export function createHomeBlocksRenderers({
         ),
     }),
     featured: createResilientShellRenderer({
-      blockId: 'home-block-featured',
+      blockId: HOME_BLOCK_IDS.featured,
       loaderColor: HOME_HEADER_CHROME_FG,
       loadingMinHeight: vs(HOME_OFFER_CARD_FEATURED_DESIGN_H),
       status: status.featured,
       renderContent: () => <HomeFeaturedHorizontal items={vm.featuredItems} onPressItem={onPressItem} />,
     }),
     recommendations: createResilientShellRenderer({
-      blockId: 'home-block-recommendations',
+      blockId: HOME_BLOCK_IDS.recommendations,
       loaderColor: HOME_HEADER_CHROME_FG,
       loadingMinHeight: HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT,
       status: {

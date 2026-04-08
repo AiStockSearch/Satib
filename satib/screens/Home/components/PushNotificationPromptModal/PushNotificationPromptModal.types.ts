@@ -1,4 +1,4 @@
-import type { PagerDotSlot } from './pushQueuePagerDots';
+export type PagerDotSlot = 0 | 1 | 2;
 
 export type PushNotificationPromptModalProps = {
   visible: boolean;
@@ -6,6 +6,10 @@ export type PushNotificationPromptModalProps = {
   title: string;
   /** Текст без строки прогресса — счётчик в пейджере. */
   body: string;
+  a11yCopy: {
+    prevNotificationLabel: string;
+    nextNotificationLabel: string;
+  };
   /** Очередь: 1-based текущий и всего (по текущему снимку staging). */
   queueCurrent: number;
   queueTotal: number;

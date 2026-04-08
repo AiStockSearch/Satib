@@ -1,7 +1,7 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
 
-import { PushNotificationPromptModal } from './PushNotificationPromptModal';
+import { PushNotificationPromptModal } from '../PushNotificationPromptModal';
 
 const noop = () => undefined;
 
@@ -21,6 +21,11 @@ export default {
       secondaryLabel='Не сейчас'
       onSecondaryPress={noop}
       testIDPrefix='cosmos-push-prompt'
+      a11yCopy={{
+        prevNotificationLabel: 'Предыдущее уведомление',
+        nextNotificationLabel: 'Следующее уведомление',
+      }}
     />
   ),
 };
+

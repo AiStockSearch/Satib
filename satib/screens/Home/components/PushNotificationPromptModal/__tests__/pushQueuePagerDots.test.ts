@@ -1,10 +1,6 @@
 /// <reference types="jest" />
 
-import {
-  activeDotSlot,
-  segmentIndicesForSlot,
-  slotFullyPreviewSeen,
-} from './pushQueuePagerDots';
+import { activeDotSlot, segmentIndicesForSlot, slotFullyPreviewSeen } from '../pushQueuePagerDots';
 
 describe('pushQueuePagerDots', () => {
   describe('activeDotSlot', () => {
@@ -45,3 +41,4 @@ describe('pushQueuePagerDots', () => {
     });
   });
 });
+

@@ -1,35 +1,41 @@
 import { useCallback } from 'react';
+import type { NavigationProp } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
-import { APP_ROUTER } from '@/constants/ROUTER';
+import type { AppStackParamList, HomeStackParamList } from '@/navigation/types';
+import { navigateToAppDetails } from '@/navigation/navigateToAppDetails';
+import { navigateToHomeSubcategories } from '@/navigation/navigateToHomeSubcategories';
+import { navigateToNotifications } from '@/navigation/navigateToNotifications';
 
 import type { HomeCategory, HomeSectionItem } from '../Home.types';
 
-type Navigate = (screen: string, params?: unknown) => void;
+type HomeNavigate = NativeStackNavigationProp<HomeStackParamList, 'HomeFeed'>['navigate'];
+type AppNavigation = NavigationProp<AppStackParamList>;
 
-export function useHomeNavigationHandlers(navigate: Navigate) {
+export function useHomeNavigationHandlers(homeNavigate: HomeNavigate, appNavigation: AppNavigation) {
   const onPressItem = useCallback(
     (item: HomeSectionItem) => {
-      navigate(APP_ROUTER.Details, {
+      navigateToAppDetails(appNavigation, {
         itemId: item.id,
         title: item.title,
       });
     },
-    [navigate]
+    [appNavigation]
   );
 
   const onPressCategory = useCallback(
     (category: HomeCategory) => {
-      navigate(APP_ROUTER.HomeSubcategories, {
+      navigateToHomeSubcategories(homeNavigate, {
         categoryId: category.id,
         title: category.label,
       });
     },
-    [navigate]
+    [homeNavigate]
   );
 
   const onPressNotifications = useCallback(() => {
-    navigate(APP_ROUTER.Notifications);
-  }, [navigate]);
+    navigateToNotifications(appNavigation);
+  }, [appNavigation]);
 
   return {
     onPressItem,
