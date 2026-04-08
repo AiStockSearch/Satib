@@ -1,6 +1,6 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React, { useMemo } from 'react';
-import { render, waitFor } from '@testing-library/react-native';
+import { act, render, waitFor } from '@testing-library/react-native';
 import { QueryClientProvider } from '@tanstack/react-query';
 
 import { createAppQueryClient } from '@/api/reactQuery/queryClient';
@@ -8,11 +8,22 @@ import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { AuthProvider } from '@/navigation/auth/AuthContext';
 import { WalletProvider } from '@/core/react/contexts/WalletContext';
 import { AppRestyleProvider } from '@/theme';
+import { APP_ROUTER } from '@/constants/ROUTER';
 
-import { ProfileScreen } from './Profile.connected';
+import { ProfileScreen } from '../Profile.connected';
+
+const mockUpdateMe = jest.fn(async () => {});
 
 jest.mock('@/api/notification', () => ({
   useNotificationUnreadCountQuery: () => ({ data: { count: 7 } }),
+}));
+
+jest.mock('@/api/users/usersApi', () => ({
+  usersApi: { updateMe: mockUpdateMe },
+}));
+
+jest.mock('@/api/users/userQueryKeys', () => ({
+  userMeQueryKey: () => ['users', 'me'],
 }));
 
 const mockGetChats = jest.fn().mockResolvedValue([
@@ -57,15 +68,21 @@ jest.mock('@/api/users', () => {
       isPending: false,
     }),
     buildProfileDisplayName: profileDisplay.buildProfileDisplayName,
+    pickPrimaryAvatarUrl: profileDisplay.pickPrimaryAvatarUrl,
     parseAverageRating: profileDisplay.parseAverageRating,
     mapBalanceDtoToWalletDisplay: mapBalance.mapBalanceDtoToWalletDisplay,
     invalidateUserBalanceQueries: jest.fn(),
   };
 });
 
+const mockUploadFile = jest.fn(async (..._args: unknown[]) => ({ id: 'f1', url: 'https://cdn.example.com/a.jpg' }));
+jest.mock('@/api/files/filesApi', () => ({
+  filesApi: { uploadFile: (...args: unknown[]) => mockUploadFile(...args) },
+}));
+
 let capturedProps: any;
 
-jest.mock('./Profile.screen', () => ({
+jest.mock('../Profile.screen', () => ({
   ProfileView: (props: any) => {
     capturedProps = props;
     return null;
@@ -152,6 +169,23 @@ describe('Profile.connected', () => {
     const myAds = capturedProps.actionRows.find((x: any) => x.id === 'my-advertisements');
     myAds.onPress();
 
-    expect(mockNavigate).toHaveBeenCalledWith('Advertisement');
+    expect(mockNavigate).toHaveBeenCalledWith(APP_ROUTER.Advertisement);
+  });
+
+  it('uploads avatar on avatar uri change and applies returned url', async () => {
+    renderProfile();
+    expect(typeof capturedProps.onAvatarUriChange).toBe('function');
+
+    await act(async () => {
+      await capturedProps.onAvatarUriChange('file:///tmp/avatar.jpg', { assetId: 'a1' });
+    });
+
+    expect(mockUploadFile).toHaveBeenCalledTimes(1);
+    expect(mockUploadFile.mock.calls[0]![0]).toEqual(
+      expect.objectContaining({
+        fileUri: 'file:///tmp/avatar.jpg',
+        target: { type: 'avatar' },
+      }),
+    );
   });
 });

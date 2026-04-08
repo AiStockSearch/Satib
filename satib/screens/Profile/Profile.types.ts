@@ -8,11 +8,16 @@ export type ProfileViewProps = {
   /** Количество отзывов. */
   reviewsCount: number;
 
+  avatarUri: string | null;
+  onAvatarUriChange: (uri: string | null, meta?: { assetId?: string }) => Promise<void>;
+
   financeRows: SettingsActionRowModel[];
   actionRows: SettingsActionRowModel[];
   logoutRows: SettingsActionRowModel[];
 
   separatorColor: string;
+  blockBackgroundColor: string;
+  blockBorderColor: string;
   bottomInset: number;
   topInset: number;
 };

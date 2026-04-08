@@ -1,4 +1,4 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { SettingsActionBlock } from '@/components/Organisms/SettingsActionBlock';
@@ -14,51 +14,79 @@ export const ProfileView = memo(function ProfileView({
   name,
   rating,
   reviewsCount,
+  avatarUri,
+  onAvatarUriChange,
   financeRows,
   actionRows,
   logoutRows,
   separatorColor,
+  blockBackgroundColor,
+  blockBorderColor,
   bottomInset,
   topInset,
 }: ProfileViewProps) {
+  const themedStyles = useMemo(
+    () =>
+      StyleSheet.create({
+        screen: {
+          flex: 1,
+          backgroundColor: screenBg,
+        },
+        content: {
+          paddingHorizontal: s(16),
+          paddingTop: topInset,
+          paddingBottom: TAB_BAR_HEIGHT + vs(28) + bottomInset,
+        },
+      }),
+    [bottomInset, screenBg, topInset]
+  );
+
   return (
-    <View style={[styles.screen, { backgroundColor: screenBg }]} testID='profile-screen'>
+    <View style={themedStyles.screen} testID='profile-screen'>
       <ScrollView
-        contentContainerStyle={[
-          styles.content,
-          { paddingBottom: TAB_BAR_HEIGHT + vs(28) + bottomInset,paddingTop:topInset },
-        ]}
+        contentContainerStyle={themedStyles.content}
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.heroRow}>
-          <AvatarUpload/>
+          <AvatarUpload initialUri={avatarUri} onUriChange={onAvatarUriChange} />
           <ProfileSummary name={name} rating={rating} reviewsCount={reviewsCount} />
         </View>
 
         <View style={styles.blockGap} />
 
-        <SettingsActionBlock id='profile-finance' rows={financeRows} separatorColor={separatorColor} backgroundColor={''} borderColor={''} />
+        <SettingsActionBlock
+          id='profile-finance'
+          rows={financeRows}
+          separatorColor={separatorColor}
+          backgroundColor={blockBackgroundColor}
+          borderColor={blockBorderColor}
+        />
 
         <View style={styles.blockGap} />
 
-        <SettingsActionBlock id='profile-actions' rows={actionRows} separatorColor={separatorColor} backgroundColor={''} borderColor={''} />
+        <SettingsActionBlock
+          id='profile-actions'
+          rows={actionRows}
+          separatorColor={separatorColor}
+          backgroundColor={blockBackgroundColor}
+          borderColor={blockBorderColor}
+        />
 
         <View style={styles.blockGap} />
 
-        <SettingsActionBlock id='profile-logout' rows={logoutRows} separatorColor={separatorColor} backgroundColor={''} borderColor={''} />
+        <SettingsActionBlock
+          id='profile-logout'
+          rows={logoutRows}
+          separatorColor={separatorColor}
+          backgroundColor={blockBackgroundColor}
+          borderColor={blockBorderColor}
+        />
       </ScrollView>
     </View>
   );
 });
 
 const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-  },
-  content: {
-    paddingHorizontal: s(16),
-    paddingTop: vs(14),
-  },
   heroRow: {
     flexDirection: 'row',
     alignItems: 'center',
