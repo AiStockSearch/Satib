@@ -1,16 +1,9 @@
 import type { ChatListItemDto, MessageDto } from '@/api/chats';
 
+import type { DetailsChatPreviewLine } from '../Details.types';
+
 /** Сколько строк показываем в блоке «Переписка с продавцом». */
 export const DETAILS_CHAT_PREVIEW_DISPLAY_LIMIT = 4;
-
-export type DetailsChatPreviewLine = {
-  id: string;
-  text: string;
-  timeText: string;
-  isMine: boolean;
-  outgoingReadByPeer: boolean;
-  incomingUnreadForMe: boolean;
-};
 
 function formatTimeHHmm(iso: string | null | undefined): string {
   if (!iso) return '';

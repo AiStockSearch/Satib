@@ -66,6 +66,7 @@ export function useDetailsAskSellerFlow({
 
   const onSubmitQuestion = useCallback(
     async (message: string) => {
+      if (!itemId.trim()) return;
       const trimmed = message.trim();
       if (!trimmed || askSubmitInFlightRef.current) return;
       askSubmitInFlightRef.current = true;

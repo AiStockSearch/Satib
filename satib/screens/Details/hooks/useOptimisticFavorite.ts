@@ -16,6 +16,7 @@ export function useOptimisticFavorite({ queryClient, itemId, isFavorite, onFavor
   const effectiveIsFavorite = favoriteOptimistic ?? isFavorite;
 
   const onPressFavorite = useCallback(() => {
+    if (!itemId.trim()) return;
     const next = !effectiveIsFavorite;
     setFavoriteOptimistic(next);
 

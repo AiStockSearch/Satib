@@ -8,7 +8,7 @@ import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 import { AppHeader } from '@/wrapper/AppHeader';
-import { NotificationFeedItem } from './components/NotificationFeedItem/NotificationFeedItem';
+import { NotificationFeedListRow } from './components/NotificationFeedListRow';
 import type { NotificationsItemModel, NotificationsSectionModel, NotificationsViewProps } from './Notifications.types';
 
 function buildNotificationsOverlayMode({
@@ -85,7 +85,9 @@ export const NotificationsView = memo(function NotificationsView(props: Notifica
   );
 
   const renderItem = useCallback(
-    ({ item }: { item: NotificationsItemModel }) => <NotificationFeedItem item={item} onPress={onPressNotification} />,
+    ({ item }: { item: NotificationsItemModel }) => (
+      <NotificationFeedListRow item={item} onPress={onPressNotification} />
+    ),
     [onPressNotification]
   );
 

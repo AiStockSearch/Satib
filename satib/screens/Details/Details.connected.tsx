@@ -45,8 +45,6 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
     navigation.navigate(APP_ROUTER.Home, { screen: APP_ROUTER.HomeFeed });
   }, [navigation, safeItemId]);
 
-  if (safeItemId.length === 0) return null;
-
   const { detailsOverlayCopy, listingChrome, listingDetailsUiCopy, hooksCopy } = useDetailsCustomText();
 
   const onFavoriteToggleError = useCallback(() => {
@@ -192,6 +190,8 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
     const title = (vm.title ?? '').trim() || vm.seller.name;
     navigateToNestedChatDialog(navigation, { chatId: id, title, listingId: safeItemId });
   }, [existingChat.existingChatId, navigation, safeItemId, vm.seller.name, vm.title]);
+
+  if (safeItemId.length === 0) return null;
 
   return (
     <DetailsView

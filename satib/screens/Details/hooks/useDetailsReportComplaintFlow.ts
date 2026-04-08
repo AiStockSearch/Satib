@@ -5,40 +5,15 @@ import { useMutation } from '@tanstack/react-query';
 import type { ReviewReportPayload, ReviewReportReasonItem } from '@/components/Modal';
 import { complaintsApi } from '@/api/complaints';
 
+import type {
+  UseDetailsReportComplaintFlowCopy,
+  UseDetailsReportComplaintFlowResult,
+} from '../Details.types';
 import { buildListingComplaintBody } from '../utils/listingReportComplaint';
 
+export type { UseDetailsReportComplaintFlowCopy, UseDetailsReportComplaintFlowResult } from '../Details.types';
+
 const MODAL_TRANSITION_DELAY_MS = 180;
-
-export type UseDetailsReportComplaintFlowCopy = {
-  fallbackError: string;
-  noReasonsError: string;
-  reasonsHeaderPrefix: string;
-};
-
-export type UseDetailsReportComplaintFlowResult = {
-  listingReportReasons: ReviewReportReasonItem[];
-  state: {
-    reportModalVisible: boolean;
-    reportFormVisible: boolean;
-    reportSuccessVisible: boolean;
-    reportErrorVisible: boolean;
-    reportErrorMessage: string;
-    reportReasonIds: string[];
-    reportComment: string;
-  };
-  actions: {
-    setReportModalVisible: (v: boolean) => void;
-    setReportFormVisible: (v: boolean) => void;
-    setReportSuccessVisible: (v: boolean) => void;
-    setReportErrorVisible: (v: boolean) => void;
-    setReportErrorMessage: (v: string) => void;
-    setReportReasonIds: (v: string[]) => void;
-    setReportComment: (v: string) => void;
-    onPressReport: () => void;
-    queueNextModal: (openNext: () => void) => void;
-  };
-  reportComplaintMutation: ReturnType<typeof useMutation>;
-};
 
 export function useDetailsReportComplaintFlow(
   itemId: string,

@@ -5,12 +5,12 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { chatsApi, DETAILS_CHATS_LIST_QUERY_KEY, invalidateDetailsAskSellerCaches } from '@/api/chats';
 import { useAuth } from '@/navigation/auth/AuthContext';
 
-import { buildDetailsChatPreviewLines, type DetailsChatPreviewLine } from './detailsChatPreviewModel';
+import { buildDetailsChatPreviewLines } from './detailsChatPreviewModel';
 
 /** Запрашиваем с запасом на случай кривого порядка/дубликатов на бэкенде. */
 const PREVIEW_FETCH_LIMIT = 8;
 
-export type { DetailsChatPreviewLine };
+export type { DetailsChatPreviewLine } from '../Details.types';
 
 export function useDetailsExistingChatForAd(itemId: string) {
   const { isSignedIn } = useAuth();

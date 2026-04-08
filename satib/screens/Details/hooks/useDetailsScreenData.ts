@@ -29,10 +29,12 @@ export function useDetailsScreenData({
   onFavoriteToggleError,
 }: Params): UseDetailsScreenDataResult {
   const queryClient = useQueryClient();
+  const isItemIdReady = itemId.trim().length > 0;
 
   const detailsQuery = useQuery({
     queryKey: ['ads', 'details', itemId],
     queryFn: () => adsApi.getAdDetails(itemId),
+    enabled: isItemIdReady,
     retry: 1,
     staleTime: 60_000,
   });
@@ -49,6 +51,7 @@ export function useDetailsScreenData({
   const favoriteQuery = useQuery({
     queryKey: ['ads', 'favorites', 'check', itemId],
     queryFn: () => favoritesApi.check(itemId),
+    enabled: isItemIdReady,
     retry: 1,
     staleTime: 30_000,
   });

@@ -1,8 +1,8 @@
-import type { UseQueryResult } from '@tanstack/react-query';
+import type { UseMutationResult, UseQueryResult } from '@tanstack/react-query';
 
 import type { AdDetailsResponseDto } from '@/api/ads';
 import type { CheckFavoriteResponseDto } from '@/api/ads/favoritesApi';
-import type { ReviewReportReasonItem } from '@/components/Modal';
+import type { ReviewReportPayload, ReviewReportReasonItem } from '@/components/Modal';
 import type {
   AskSellerSubmitOptions,
   ListingCharacteristicModel,
@@ -81,6 +81,47 @@ export type DetailsCustomTextResult = {
       many: string;
     };
   };
+};
+
+/** Строка превью чата в блоке «Переписка с продавцом». */
+export type DetailsChatPreviewLine = {
+  id: string;
+  text: string;
+  timeText: string;
+  isMine: boolean;
+  outgoingReadByPeer: boolean;
+  incomingUnreadForMe: boolean;
+};
+
+export type UseDetailsReportComplaintFlowCopy = {
+  fallbackError: string;
+  noReasonsError: string;
+  reasonsHeaderPrefix: string;
+};
+
+export type UseDetailsReportComplaintFlowResult = {
+  listingReportReasons: ReviewReportReasonItem[];
+  state: {
+    reportModalVisible: boolean;
+    reportFormVisible: boolean;
+    reportSuccessVisible: boolean;
+    reportErrorVisible: boolean;
+    reportErrorMessage: string;
+    reportReasonIds: string[];
+    reportComment: string;
+  };
+  actions: {
+    setReportModalVisible: (v: boolean) => void;
+    setReportFormVisible: (v: boolean) => void;
+    setReportSuccessVisible: (v: boolean) => void;
+    setReportErrorVisible: (v: boolean) => void;
+    setReportErrorMessage: (v: string) => void;
+    setReportReasonIds: (v: string[]) => void;
+    setReportComment: (v: string) => void;
+    onPressReport: () => void;
+    queueNextModal: (openNext: () => void) => void;
+  };
+  reportComplaintMutation: UseMutationResult<unknown, unknown, ReviewReportPayload, unknown>;
 };
 
 /** Return contract for `useDetailsScreenData` (queries + view models + favorite actions). */
