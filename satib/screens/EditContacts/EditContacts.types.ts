@@ -1,4 +1,4 @@
-import type { AuthCountryOption } from '@/components/Molecules/AuthFlagSelectModal';
+import type { getPhoneCountry } from '@/utils/phone';
 
 export type EditContactsViewProps = {
   screenBg: string;
@@ -20,7 +20,7 @@ export type EditContactsViewProps = {
   locationErrorText?: string;
 
   phoneLabel: string;
-  phoneCountryId: AuthCountryOption['id'];
+  phoneCountry: ReturnType<typeof getPhoneCountry>;
   phoneDigits: string;
   onChangePhoneDigits: (value: string) => void;
   onPressPhoneCountry: () => void;

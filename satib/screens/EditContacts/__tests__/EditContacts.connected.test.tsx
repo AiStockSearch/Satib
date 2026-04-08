@@ -3,6 +3,7 @@ import React from 'react';
 import { act, render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { APP_ROUTER } from '@/constants/ROUTER';
 
 import { EditContactsScreen } from '../EditContacts.connected';
 
@@ -113,7 +114,7 @@ describe('EditContacts.connected', () => {
 
     capturedProps.onPressBack();
 
-    expect(mockNavigate).toHaveBeenCalledWith('Home', { screen: 'HomeFeed' });
+    expect(mockNavigate).toHaveBeenCalledWith(APP_ROUTER.Home, { screen: APP_ROUTER.HomeFeed });
     expect(mockGoBack).not.toHaveBeenCalled();
   });
 
@@ -133,7 +134,7 @@ describe('EditContacts.connected', () => {
     expect(capturedProps.saveLabel).toBe('Сохранить');
     expect(capturedProps.nameValue).toBe('Виктор Андреев');
     expect(capturedProps.locationValue).toBe('Адижан');
-    expect(capturedProps.phoneCountryId).toBe('uz');
+    expect(capturedProps.phoneCountry.id).toBe('uz');
     expect(capturedProps.phoneDigits).toBe('711205500');
   });
 

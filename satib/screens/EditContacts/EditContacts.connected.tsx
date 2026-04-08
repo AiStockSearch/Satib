@@ -38,7 +38,7 @@ export const EditContactsScreen = memo(function EditContactsScreen() {
       />
       <AuthFlagSelectModal
         visible={flow.phoneFlagVisible}
-        selectedId={flow.viewProps.phoneCountryId}
+        selectedId={flow.viewProps.phoneCountry.id}
         onClose={() => flow.setPhoneFlagVisible(false)}
         onSelect={flow.onSelectPhoneCountry}
         testIDPrefix="edit-contacts-phone-country"
@@ -48,7 +48,7 @@ export const EditContactsScreen = memo(function EditContactsScreen() {
         title={flow.texts.savedTitle}
         description={flow.texts.savedDescription}
         buttonLabel={flow.texts.doneLabel}
-        onClose={() => flow.setSavedVisible(false)}
+        onClose={flow.onCloseSaved}
         testIDPrefix="edit-contacts-saved-modal"
       />
       <ModalWrapper

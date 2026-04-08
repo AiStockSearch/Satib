@@ -5,7 +5,6 @@ import { AppHeader } from '@/wrapper/AppHeader';
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import { AppTextField } from '@/components/Molecules/AppTextField';
 import { PhoneField } from '@/components/Molecules/PhoneField';
-import { getPhoneCountry } from '@/utils/phone';
 import { s, vs } from '@/utils/scale';
 
 import type { EditContactsViewProps } from './EditContacts.types';
@@ -27,7 +26,7 @@ export const EditContactsView = memo(function EditContactsView({
   locationStatus,
   locationErrorText,
   phoneLabel,
-  phoneCountryId,
+  phoneCountry,
   phoneDigits,
   onChangePhoneDigits,
   onPressPhoneCountry,
@@ -37,7 +36,6 @@ export const EditContactsView = memo(function EditContactsView({
   saveDisabled,
   saveLoading,
 }: EditContactsViewProps) {
-  const country = getPhoneCountry(phoneCountryId);
   const onChangeLocationNoop = React.useCallback(() => {}, []);
   const dynamicStyles = React.useMemo(
     () =>
@@ -78,7 +76,7 @@ export const EditContactsView = memo(function EditContactsView({
 
         <PhoneField
           label={phoneLabel}
-          country={country}
+          country={phoneCountry}
           digits={phoneDigits}
           onChangeDigits={onChangePhoneDigits}
           onPressCountry={onPressPhoneCountry}

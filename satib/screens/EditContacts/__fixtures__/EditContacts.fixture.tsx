@@ -5,6 +5,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { AppRestyleProvider } from '@/theme';
 import { appRestyleThemeLight } from '@/theme/restyleTheme';
+import { getPhoneCountry } from '@/utils/phone';
 
 import { EditContactsView } from '../EditContacts.screen';
 
@@ -35,7 +36,7 @@ const baseProps = {
   locationStatus: 'default' as const,
   locationErrorText: undefined,
   phoneLabel: 'Ваш контактный номер',
-  phoneCountryId: 'uz' as const,
+  phoneCountry: getPhoneCountry('uz'),
   phoneDigits: '',
   onChangePhoneDigits: () => undefined,
   onPressPhoneCountry: () => undefined,

@@ -132,6 +132,14 @@ describe('useEditContactsFlow', () => {
     });
 
     expect(result.current.savedVisible).toBe(true);
+    expect(result.current.viewProps.nameValue).toBe('Test');
+    expect(result.current.viewProps.locationValue).toBe('Tashkent');
+
+    act(() => {
+      result.current.onCloseSaved();
+    });
+
+    expect(result.current.savedVisible).toBe(false);
     expect(result.current.viewProps.nameValue).toBe('');
     expect(result.current.viewProps.locationValue).toBe('');
   });

@@ -6,13 +6,12 @@ export const editContactsSchema = z
   .object({
     name: z.string().trim(),
     location: z.string().trim(),
-    phone: z.string().trim(),
   })
   .refine((v) => v.name.length > 0 || v.location.length > 0, 'required_one_of');
 
-export function validateEditContacts(values: { name: string; location: string; phone: string }): {
+export function validateEditContacts(values: { name: string; location: string }): {
   ok: boolean;
-  errors: Partial<Record<'name' | 'location' | 'phone', EditContactsValidationErrorKey>>;
+  errors: Partial<Record<'name' | 'location', EditContactsValidationErrorKey>>;
 } {
   const parsed = editContactsSchema.safeParse(values);
   if (parsed.success) return { ok: true, errors: {} };

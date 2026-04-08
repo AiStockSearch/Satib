@@ -18,6 +18,8 @@ import { validateEditContacts } from './EditContacts.validation';
 import type { EditContactsViewProps } from './EditContacts.types';
 import type { EditContactsCopy } from './hooks/useEditContactsCustomText';
 
+export type UseEditContactsFlowResult = ReturnType<typeof useEditContactsFlow>;
+
 export function useEditContactsFlow(args: {
   copy: EditContactsCopy;
   navigation: NativeStackNavigationProp<AppStackParamList>;
@@ -70,7 +72,7 @@ export function useEditContactsFlow(args: {
 
   const trimmedName = name.trim();
   const trimmedLocation = location.trim();
-  const v = useMemo(() => validateEditContacts({ name, location, phone: phoneE164 }), [name, location, phoneE164]);
+  const v = useMemo(() => validateEditContacts({ name, location }), [name, location]);
   const isValid = v.ok;
   const isPhoneValid = phoneDigits.length === phoneCountry.nationalNumberLength;
 
@@ -147,12 +149,19 @@ export function useEditContactsFlow(args: {
     setPhoneFlagVisible(false);
   }, []);
 
+  const onCloseSaved = useCallback(() => {
+    setSavedVisible(false);
+    setName('');
+    setLocation('');
+    setSubmitAttemptId(0);
+  }, []);
+
   const onPressSave = useCallback(() => {
     if (updateMu.isPending || !isSignedIn) return;
     submitAttemptIdRef.current += 1;
     setSubmitAttemptId(submitAttemptIdRef.current);
 
-    const vv = validateEditContacts({ name, location, phone: phoneE164 });
+    const vv = validateEditContacts({ name, location });
     if (!vv.ok || !isPhoneValid) return;
 
     setSaveErrorVisible(false);
@@ -169,9 +178,6 @@ export function useEditContactsFlow(args: {
           setLastSavedName(nameVal);
           setLastSavedLocation(cityVal);
           setSavedVisible(true);
-          setName('');
-          setLocation('');
-          setSubmitAttemptId(0);
         },
         onError: () => {
           setSaveErrorVisible(true);
@@ -197,7 +203,7 @@ export function useEditContactsFlow(args: {
     locationStatus,
     locationErrorText,
     phoneLabel: copy.phoneLabel,
-    phoneCountryId,
+    phoneCountry,
     phoneDigits,
     onChangePhoneDigits,
     onPressPhoneCountry,
@@ -223,6 +229,7 @@ export function useEditContactsFlow(args: {
     texts: copy.modals,
     currentLocation: location,
     onRetrySave: onPressSave,
+    onCloseSaved,
   };
 }
 
