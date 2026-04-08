@@ -1,7 +1,14 @@
 import type { ListingSellerModel } from '@/components/Organisms/ListingDetailsContent';
 import type { UserMeFullResponseDto } from '@/api/users';
 
-import { mergeListingSellerWithUserProfile } from './mergeListingSellerWithUserProfile';
+import { mergeListingSellerWithUserProfile } from '../mergeListingSellerWithUserProfile';
+
+const REVIEW_FORMS = {
+  zero: 'Нет отзывов',
+  one: 'отзыв',
+  few: 'отзыва',
+  many: 'отзывов',
+} as const;
 
 const baseSeller = (): ListingSellerModel => ({
   id: 'seller-1',
@@ -25,7 +32,7 @@ const minimalUser = (patch: Partial<UserMeFullResponseDto>): UserMeFullResponseD
 describe('mergeListingSellerWithUserProfile', () => {
   it('returns base when user is missing', () => {
     const base = baseSeller();
-    expect(mergeListingSellerWithUserProfile(base, undefined)).toEqual(base);
+    expect(mergeListingSellerWithUserProfile(base, undefined, REVIEW_FORMS)).toEqual(base);
   });
 
   it('replaces name, rating and reviews from user profile', () => {
@@ -36,7 +43,8 @@ describe('mergeListingSellerWithUserProfile', () => {
         surname: 'Петров',
         totalReviews: 12,
         averageRating: '4.75',
-      })
+      }),
+      REVIEW_FORMS
     );
     expect(out.name).toBe('Иван Петров');
     expect(out.ratingText).toBe('4,8');
@@ -54,7 +62,8 @@ describe('mergeListingSellerWithUserProfile', () => {
         patronymic: null,
         totalReviews: 1,
         averageRating: '5',
-      })
+      }),
+      REVIEW_FORMS
     );
     expect(out.name).toBe('Из объявления');
   });
@@ -71,7 +80,8 @@ describe('mergeListingSellerWithUserProfile', () => {
           { url: 'https://cdn/z-second.webp', position: 2 },
           { url: 'https://cdn/z-first.webp', position: 1 },
         ],
-      })
+      }),
+      REVIEW_FORMS
     );
     expect(out.avatarUri).toEqual({ uri: 'https://cdn/z-first.webp' });
   });
@@ -83,9 +93,11 @@ describe('mergeListingSellerWithUserProfile', () => {
         name: 'X',
         totalReviews: 3,
         averageRating: null,
-      })
+      }),
+      REVIEW_FORMS
     );
     expect(out.ratingText).toBe('4,0');
     expect(out.reviewsText).toBe('3 отзыва');
   });
 });
+

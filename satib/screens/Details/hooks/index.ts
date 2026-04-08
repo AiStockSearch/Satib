@@ -1,6 +1,9 @@
 export { useDetailsAskSellerFlow } from './useDetailsAskSellerFlow';
+export { useDetailsCustomText } from './useDetailsCustomText';
 export { useDetailsExistingChatForAd } from './useDetailsExistingChatForAd';
 export { useDetailsListingHandlers } from './useDetailsListingHandlers';
 export { useDetailsListingUiState } from './useDetailsListingUiState';
 export { useDetailsReportComplaintFlow } from './useDetailsReportComplaintFlow';
 export { useDetailsScreenData } from './useDetailsScreenData';
+export { useOptimisticFavorite } from './useOptimisticFavorite';
+export { useResolvedListingAddress } from './useResolvedListingAddress';

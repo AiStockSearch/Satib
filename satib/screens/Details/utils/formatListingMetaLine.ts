@@ -87,6 +87,14 @@ function formatPublishedAtPart(publishedAtIso: string, i18n: I18n, nowDate: Date
 
 /**
  * Локализованная строка мета объявления (номер • дата • просмотры) для блока «Спросите у продавца».
+ *
+ * Example:
+ * ```ts
+ * const line = formatListingMetaLine(
+ *   { listingNumber: '123', publishedAt: '2026-04-08T10:00:00.000Z', views: 21 },
+ *   i18n
+ * );
+ * ```
  */
 export function formatListingMetaLine(input: ListingMetaModel, i18n: I18n, nowDate: Date = new Date()): string {
   const num = input.listingNumber.trim();

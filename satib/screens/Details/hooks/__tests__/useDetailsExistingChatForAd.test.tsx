@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import type { ChatListItemDto, MessageDto } from '@/api/chats';
 
-import { useDetailsExistingChatForAd } from './useDetailsExistingChatForAd';
+import { useDetailsExistingChatForAd } from '../useDetailsExistingChatForAd';
 
 jest.mock('@react-navigation/native', () => {
   const React = require('react');
@@ -175,3 +175,4 @@ describe('useDetailsExistingChatForAd', () => {
     });
   });
 });
+

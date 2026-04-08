@@ -2,14 +2,7 @@ import type { ListingSellerModel } from '@/components/Organisms/ListingDetailsCo
 import type { UserMeFullResponseDto } from '@/api/users';
 import { buildProfileDisplayName, parseAverageRating, pickPrimaryAvatarUrl } from '@/api/users/profileDisplay';
 
-import { formatReviewsCountLabel } from '@/screens/Reviews/utils/formatReviewsCountLabel';
-
-const REVIEW_FORMS = {
-  zero: 'Нет отзывов',
-  one: 'отзыв',
-  few: 'отзыва',
-  many: 'отзывов',
-} as const;
+import { formatReviewsCountLabel, type ReviewsCountWordForms } from '@/screens/Reviews/utils/formatReviewsCountLabel';
 
 function ratingLineFromUser(user: UserMeFullResponseDto): string | null {
   const total = user.totalReviews ?? 0;
@@ -29,7 +22,8 @@ function userHasPublicNameParts(user: UserMeFullResponseDto): boolean {
  */
 export function mergeListingSellerWithUserProfile(
   base: ListingSellerModel,
-  user: UserMeFullResponseDto | undefined
+  user: UserMeFullResponseDto | undefined,
+  reviewForms: ReviewsCountWordForms
 ): ListingSellerModel {
   if (!user) return base;
 
@@ -41,7 +35,7 @@ export function mergeListingSellerWithUserProfile(
   const avatarUri = avatarUrl != null ? { uri: avatarUrl } : base.avatarUri;
 
   const totalReviews = user.totalReviews ?? 0;
-  const reviewsText = formatReviewsCountLabel(totalReviews, false, REVIEW_FORMS);
+  const reviewsText = formatReviewsCountLabel(totalReviews, false, reviewForms);
 
   const ratingCandidate = ratingLineFromUser(user);
   const ratingText = ratingCandidate ?? base.ratingText;

@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { DetailsView } from './Details.screen';
+import { DetailsView } from '../Details.screen';
 import { renderWithRestyle } from '@/test-utils/renderWithRestyle';
 
 jest.mock('@/wrapper/AppHeader', () => {
@@ -29,7 +29,7 @@ jest.mock('@/components/Organisms/LegalFooter', () => {
   };
 });
 
-import type { DetailsViewModel } from './Details.types';
+import type { DetailsViewModel } from '../Details.types';
 
 const overlayCopy = {
   emptyTitle: 'e',
@@ -174,3 +174,4 @@ describe('DetailsView', () => {
     expect(getByTestId('details-share-button')).toBeTruthy();
   });
 });
+

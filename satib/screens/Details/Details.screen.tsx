@@ -8,7 +8,6 @@ import { LegalFooter } from '@/components/Organisms/LegalFooter';
 import { ScreenOverlayState } from '@/components/Organisms/ScreenOverlayState';
 import type { AppRestyleTheme } from '@/theme';
 import { AppHeader } from '@/wrapper/AppHeader';
-import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
 
 import type { DetailsViewProps } from './Details.types';
 
@@ -47,90 +46,94 @@ export const DetailsView = memo(function DetailsView({
   onPressOpenExistingChat,
 }: DetailsViewProps) {
   const theme = useTheme<AppRestyleTheme>();
-  const screenStyles = useMemo(
+  const styles = useMemo(
     () =>
       StyleSheet.create({
-        screen: { flex: 1, backgroundColor: HOME_HEADER_CHROME_BG },
-        body: { flex: 1, position: 'relative' as const },
+        screen: { flex: 1, backgroundColor: theme.colors.listingDetailsSurface },
+        body: { flex: 1, position: 'relative' },
       }),
-    [theme]
+    [theme.colors.listingDetailsSurface]
   );
 
   return (
     <>
-    <View style={screenStyles.screen}>
-      <AppHeader
-        variant='light'
-        title={''}
-        canGoBack
-        onPressBack={onPressBack}
-        backgroundColor={theme.colors.listingDetailsSurface}
-        rightActions={[
-          {
-            key: 'share',
-            accessibilityLabel: listingChrome.shareAccessibilityLabel,
-            icon: 'square.and.arrow.up',
-            onPress: onPressShare,
-            testID: 'details-share-button',
-          },
-          {
-            key: 'favorite',
-            accessibilityLabel: isFavorite
-              ? listingChrome.removeFavoriteAccessibilityLabel
-              : listingChrome.addFavoriteAccessibilityLabel,
-            icon: isFavorite ? 'heart.fill' : 'heart',
-            onPress: onPressFavorite,
-            testID: 'details-favorite-button',
-          },
-        ]}
-      />
-      <View style={screenStyles.body}>
-        <ScreenOverlayState mode={detailsOverlayMode} copy={detailsOverlayCopy} onRetry={onDetailsOverlayRetry}>
-          <ListingDetailsContent
-        listingDetailsUiCopy={listingDetailsUiCopy}
-        statusTags={vm.statusTags}
-        title={vm.title}
-        priceText={vm.priceText}
-        locationAddressLine={locationAddressLine}
-        hasListingCoordinates={hasListingCoordinates}
-        onPressCall={onPressCall}
-        onPressChat={onPressChat}
-        onPressOpenMap={onPressOpenMap}
-        description={vm.description}
-        isDescriptionExpanded={isDescriptionExpanded}
-        onToggleDescription={onToggleDescription}
-        onPressDescriptionImage={onPressDescriptionImage}
-        characteristics={vm.characteristics}
-        isAllCharacteristicsExpanded={isAllCharacteristicsExpanded}
-        onPressAllCharacteristics={onPressAllCharacteristics}
-        seller={vm.seller}
-        onPressSeller={onPressSeller}
-        onPressSellerReviews={onPressSellerReviews}
-        questionTitle={listingChrome.questionTitle}
-        existingChatSectionTitle={listingChrome.existingChatSectionTitle}
-        openExistingChatLabel={listingChrome.openExistingChatLabel}
-        existingChatPreview={existingChatPreview}
-        onPressOpenExistingChat={onPressOpenExistingChat}
-        quickQuestions={vm.quickQuestions}
-        onSubmitQuestion={onSubmitQuestion}
-        listingMetaLine={listingMetaLine}
-        onPressLeaveReview={onPressLeaveReview}
-        similarTitle={listingChrome.similarTitle}
-        similarItems={vm.similarItems}
-        onPressSimilarItem={onPressSimilarItem}
-        images={vm.images}
-        onActiveImageChange={onActiveImageChange}
-        activeImageIndex={activeImageIndex}
-        footerComponent={<LegalFooter />}
-          />
-        </ScreenOverlayState>
+      <View style={styles.screen}>
+        <AppHeader
+          variant='light'
+          title={vm.title}
+          canGoBack
+          onPressBack={onPressBack}
+          backgroundColor={theme.colors.listingDetailsSurface}
+          rightActions={[
+            {
+              key: 'share',
+              accessibilityLabel: listingChrome.shareAccessibilityLabel,
+              icon: 'square.and.arrow.up',
+              onPress: onPressShare,
+              testID: 'details-share-button',
+            },
+            {
+              key: 'favorite',
+              accessibilityLabel: isFavorite
+                ? listingChrome.removeFavoriteAccessibilityLabel
+                : listingChrome.addFavoriteAccessibilityLabel,
+              icon: isFavorite ? 'heart.fill' : 'heart',
+              onPress: onPressFavorite,
+              testID: 'details-favorite-button',
+            },
+          ]}
+        />
+        <View style={styles.body}>
+          <ScreenOverlayState
+            mode={detailsOverlayMode}
+            copy={detailsOverlayCopy}
+            onRetry={onDetailsOverlayRetry}
+          >
+            <ListingDetailsContent
+              listingDetailsUiCopy={listingDetailsUiCopy}
+              statusTags={vm.statusTags}
+              title={vm.title}
+              priceText={vm.priceText}
+              locationAddressLine={locationAddressLine}
+              hasListingCoordinates={hasListingCoordinates}
+              onPressCall={onPressCall}
+              onPressChat={onPressChat}
+              onPressOpenMap={onPressOpenMap}
+              description={vm.description}
+              isDescriptionExpanded={isDescriptionExpanded}
+              onToggleDescription={onToggleDescription}
+              onPressDescriptionImage={onPressDescriptionImage}
+              characteristics={vm.characteristics}
+              isAllCharacteristicsExpanded={isAllCharacteristicsExpanded}
+              onPressAllCharacteristics={onPressAllCharacteristics}
+              seller={vm.seller}
+              onPressSeller={onPressSeller}
+              onPressSellerReviews={onPressSellerReviews}
+              questionTitle={listingChrome.questionTitle}
+              existingChatSectionTitle={listingChrome.existingChatSectionTitle}
+              openExistingChatLabel={listingChrome.openExistingChatLabel}
+              existingChatPreview={existingChatPreview}
+              onPressOpenExistingChat={onPressOpenExistingChat}
+              quickQuestions={vm.quickQuestions}
+              onSubmitQuestion={onSubmitQuestion}
+              listingMetaLine={listingMetaLine}
+              onPressLeaveReview={onPressLeaveReview}
+              similarTitle={listingChrome.similarTitle}
+              similarItems={vm.similarItems}
+              onPressSimilarItem={onPressSimilarItem}
+              images={vm.images}
+              onActiveImageChange={onActiveImageChange}
+              activeImageIndex={activeImageIndex}
+              footerComponent={<LegalFooter />}
+            />
+          </ScreenOverlayState>
+        </View>
       </View>
-    </View>
-    <ListingImagePreviewModal
-      imageUri={descriptionImagePreviewUri}
-      onRequestClose={onCloseDescriptionImagePreview}
-      closeLabel={listingDetailsUiCopy.descriptionImagePreviewCloseLabel}
-    />
+      <ListingImagePreviewModal
+        imageUri={descriptionImagePreviewUri}
+        onRequestClose={onCloseDescriptionImagePreview}
+        closeLabel={listingDetailsUiCopy.descriptionImagePreviewCloseLabel}
+      />
     </>
   );
 });

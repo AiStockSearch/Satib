@@ -1,7 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import axios from 'axios';
-import { t } from '@lingui/macro';
-import { useLingui } from '@lingui/react';
 import { useMutation } from '@tanstack/react-query';
 
 import type { ReviewReportPayload, ReviewReportReasonItem } from '@/components/Modal';
@@ -11,12 +9,46 @@ import { buildListingComplaintBody } from '../utils/listingReportComplaint';
 
 const MODAL_TRANSITION_DELAY_MS = 180;
 
-export function useDetailsReportComplaintFlow(itemId: string, listingReportReasons: ReviewReportReasonItem[]) {
-  const { i18n } = useLingui();
+export type UseDetailsReportComplaintFlowCopy = {
+  fallbackError: string;
+  noReasonsError: string;
+  reasonsHeaderPrefix: string;
+};
+
+export type UseDetailsReportComplaintFlowResult = {
+  listingReportReasons: ReviewReportReasonItem[];
+  state: {
+    reportModalVisible: boolean;
+    reportFormVisible: boolean;
+    reportSuccessVisible: boolean;
+    reportErrorVisible: boolean;
+    reportErrorMessage: string;
+    reportReasonIds: string[];
+    reportComment: string;
+  };
+  actions: {
+    setReportModalVisible: (v: boolean) => void;
+    setReportFormVisible: (v: boolean) => void;
+    setReportSuccessVisible: (v: boolean) => void;
+    setReportErrorVisible: (v: boolean) => void;
+    setReportErrorMessage: (v: string) => void;
+    setReportReasonIds: (v: string[]) => void;
+    setReportComment: (v: string) => void;
+    onPressReport: () => void;
+    queueNextModal: (openNext: () => void) => void;
+  };
+  reportComplaintMutation: ReturnType<typeof useMutation>;
+};
+
+export function useDetailsReportComplaintFlow(
+  itemId: string,
+  listingReportReasons: ReviewReportReasonItem[],
+  copy: UseDetailsReportComplaintFlowCopy
+): UseDetailsReportComplaintFlowResult {
   const reasonsRef = useRef(listingReportReasons);
   reasonsRef.current = listingReportReasons;
-  const i18nRef = useRef(i18n);
-  i18nRef.current = i18n;
+  const copyRef = useRef(copy);
+  copyRef.current = copy;
 
   const [reportModalVisible, setReportModalVisible] = useState(false);
   const [reportFormVisible, setReportFormVisible] = useState(false);
@@ -49,10 +81,12 @@ export function useDetailsReportComplaintFlow(itemId: string, listingReportReaso
   const reportComplaintMutation = useMutation({
     mutationFn: (payload: ReviewReportPayload) => {
       if (payload.reasons.length === 0) {
-        return Promise.reject(new Error('report-no-reasons'));
+        return Promise.reject(new Error(copyRef.current.noReasonsError));
       }
       return complaintsApi.createComplaint(
-        buildListingComplaintBody(itemId, payload, reasonsRef.current, i18nRef.current)
+        buildListingComplaintBody(itemId, payload, reasonsRef.current, {
+          reasonsHeaderPrefix: copyRef.current.reasonsHeaderPrefix,
+        })
       );
     },
     onSuccess: () => {
@@ -63,8 +97,7 @@ export function useDetailsReportComplaintFlow(itemId: string, listingReportReaso
     },
     onError: (err: unknown) => {
       setReportFormVisible(false);
-      const i18nNow = i18nRef.current;
-      let message = i18nNow._(t`Не удалось отправить жалобу. Попробуйте ещё раз.`);
+      let message = copyRef.current.fallbackError;
       if (axios.isAxiosError(err)) {
         const data = err.response?.data as { message?: string } | undefined;
         if (data && typeof data.message === 'string' && data.message.trim().length > 0) {
@@ -86,22 +119,26 @@ export function useDetailsReportComplaintFlow(itemId: string, listingReportReaso
 
   return {
     listingReportReasons,
-    reportModalVisible,
-    setReportModalVisible,
-    reportFormVisible,
-    setReportFormVisible,
-    reportSuccessVisible,
-    setReportSuccessVisible,
-    reportErrorVisible,
-    setReportErrorVisible,
-    reportErrorMessage,
-    setReportErrorMessage,
-    reportReasonIds,
-    setReportReasonIds,
-    reportComment,
-    setReportComment,
     reportComplaintMutation,
-    queueNextModal,
-    onPressReport,
+    state: {
+      reportModalVisible,
+      reportFormVisible,
+      reportSuccessVisible,
+      reportErrorVisible,
+      reportErrorMessage,
+      reportReasonIds,
+      reportComment,
+    },
+    actions: {
+      setReportModalVisible,
+      setReportFormVisible,
+      setReportSuccessVisible,
+      setReportErrorVisible,
+      setReportErrorMessage,
+      setReportReasonIds,
+      setReportComment,
+      onPressReport,
+      queueNextModal,
+    },
   };
 }

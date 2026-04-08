@@ -6,7 +6,7 @@ import {
   buildDetailsChatPreviewLines,
   DETAILS_CHAT_PREVIEW_DISPLAY_LIMIT,
   sortMessagesChronological,
-} from './detailsChatPreviewModel';
+} from '../detailsChatPreviewModel';
 
 function msg(p: Partial<MessageDto> & Pick<MessageDto, 'id' | 'senderId' | 'content'>): MessageDto {
   return {
@@ -106,3 +106,4 @@ describe('buildDetailsChatPreviewLines', () => {
     expect(out[0]?.outgoingReadByPeer).toBe(true);
   });
 });
+
