@@ -24,6 +24,10 @@
 
 - **R&D:** `memory-bank/creative/rnd-home-subcategories-recommendations-not-showing-2026-04-09.md` — **conclusion:** “рекомендации” скрываются из-за `ResilientBlockShell` (default `emptyPolicy='hide'` при `status.isEmpty=true`); recommended: на `HomeSubcategories` рендерить empty-state для блока рекомендаций (не оставлять “немую” пустоту).
 
+### R&D (2026-04-09) — `moto-4334-missing-price-and-description-2026-04-09`
+
+- **R&D:** `memory-bank/creative/rnd-moto-4334-missing-price-and-description-2026-04-09.md` — **conclusion:** цена может скрываться при `price` отсутствует (expected), а “описание” отсутствует потому что `AdListItemDto.description` не используется в subtitle (мы показываем только location); recommended v1: fallback subtitle → `description` после location; v2: backend quality contract для карточек (meaningful title/subtitle).
+
 ### R&D (2026-04-09) — `add-to-favorites-2026-04-09`
 
 - **R&D:** `memory-bank/creative/rnd-add-to-favorites-2026-04-09.md` — **conclusion:** hybrid-подход: local-first toggle через `Famous` (DataStore + MMKV) + опциональная best-effort server sync при появлении/наличии API.

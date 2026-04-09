@@ -1508,6 +1508,8 @@
     - [x] **HS-REC-M3** `tests` — RNTL: при `vm.categories.length>0` и `recommendationsItems=[]` блок рекомендаций **не исчезает** и показывает empty-state (assert по `home-subcategories-block-recommendations-empty`).
     - [x] **HS-REC-M4** `verification` — `pnpm -C satib test --testPathPattern "screens/HomeSubcategories/__tests__/Home\\.screen\\.test\\.tsx"` ✅
 
+- [ ] [medium] [discovered-by: rnd 2026-04-09] **Home/HomeSubcategories cards: “нет цены и описания” (пример МОТО / “4334”)** — `price` и location поля в `AdListItemDto` опциональны → цена и subtitle могут быть пустыми; кроме того `description` сейчас не используется как fallback для subtitle, а `title` может приходить как “4334”. **R&D:** `memory-bank/creative/rnd-moto-4334-missing-price-and-description-2026-04-09.md`. Scope: `mobile` | `ux` | `api`.
+
 - [ ] [low] [discovered-by: rnd 2026-04-09] **Perf: инвентаризация `SectionList` и правила оптимизации больших списков** — где `SectionList` оправдан, где лучше `FlatList`, какие параметры виртуализации включать на “длинных лентах” (Notifications). R&D: `memory-bank/creative/rnd-sectionlist-large-lists-2026-04-09.md`. Scope: `mobile` | `perf`.
 
 - [ ] [medium] [discovered-by: rnd 2026-04-09] **Details: показывать лейблы цены “Бесплатно/Обмен/Договорная”** — сейчас `AdDetailsResponseDto` не содержит `isFree/isExchange/isNegotiable`, а `toDetailsViewModel` опирается только на `priceText`. Рекомендация: v1 пробросить `priceHint` через navigation params (fallback), v2 — расширить backend details DTO. R&D: `memory-bank/creative/rnd-ads-missing-price-and-flags-2026-04-09.md` §Details. Scope: `mobile` | `api`.
