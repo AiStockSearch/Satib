@@ -7,6 +7,7 @@ export type CreateHomeBlocksRenderersParams = {
   navigation: { goBack: () => void };
   subcategoriesSectionTitle: string;
   subcategoriesToolbarCopy: { sort: string; filters: string };
+  recommendationsEmptyCopy: { text: string; description: string };
   onPressCategory: (category: HomeCategory) => void;
   onPressItem: (item: HomeSectionItem) => void;
   onPressSortToolbar: () => void;

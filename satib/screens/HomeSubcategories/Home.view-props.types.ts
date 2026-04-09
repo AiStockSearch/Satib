@@ -12,6 +12,8 @@ export type HomeCopy = {
   initialLoadingSubtitle: string;
   emptyTitle: string;
   emptySubtitle: string;
+  recommendationsEmptyText: string;
+  recommendationsEmptyDescription: string;
 };
 
 export type HomeViewProps = {

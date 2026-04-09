@@ -32,6 +32,7 @@ export function createHomeBlocksRenderers({
   navigation,
   subcategoriesSectionTitle,
   subcategoriesToolbarCopy,
+  recommendationsEmptyCopy,
   onPressCategory,
   onPressItem,
   onPressSortToolbar,
@@ -120,6 +121,16 @@ export function createHomeBlocksRenderers({
         isError: status.recommendations.isError,
         isEmpty: status.recommendations.isEmpty,
       },
+      emptyPolicy: 'render',
+      renderEmpty: () => (
+        <HomeRecommendationsGrid
+          title={vm.recommendationsTitle}
+          items={[]}
+          onPressItem={onPressItem}
+          emptyText={recommendationsEmptyCopy.text}
+          emptyDescription={recommendationsEmptyCopy.description}
+        />
+      ),
       renderContent: () => (
         <HomeRecommendationsGrid
           title={vm.recommendationsTitle}

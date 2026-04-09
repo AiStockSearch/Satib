@@ -21,6 +21,10 @@ export function useHomeCustomText(): HomeCustomText {
         emptyTitle: i18n._(t`Добавьте объявление`),
         emptySubtitle: i18n._(t`Новые объявления появятся позже в этом разделе после модерации и утверждения`),
         emptyBackLabel: i18n._(t`Назад`),
+        recommendationsEmptyText: i18n._(t`Пока нет объявлений в этой категории`),
+        recommendationsEmptyDescription: i18n._(
+          t`Попробуйте изменить фильтры или вернитесь позже — новые объявления появятся после модерации.`
+        ),
       },
       subcategoriesToolbarCopy: {
         sort: i18n._(t`Сортировать`),

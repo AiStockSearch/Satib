@@ -60,6 +60,10 @@ export function HomeView({
         navigation: { goBack: onPressBack },
         subcategoriesSectionTitle,
         subcategoriesToolbarCopy,
+        recommendationsEmptyCopy: {
+          text: copy.recommendationsEmptyText,
+          description: copy.recommendationsEmptyDescription,
+        },
         onPressCategory,
         onPressItem,
         onPressSortToolbar,
@@ -74,6 +78,8 @@ export function HomeView({
       subcategoriesSectionTitle,
       subcategoriesToolbarCopy,
       onPressBack,
+      copy.recommendationsEmptyDescription,
+      copy.recommendationsEmptyText,
       vm,
     ]
   );

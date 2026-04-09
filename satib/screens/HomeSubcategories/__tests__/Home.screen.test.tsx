@@ -102,6 +102,8 @@ const baseCopy: HomeViewProps['copy'] = {
   initialLoadingSubtitle: 'Не надо печалиться, мы уже работаем над этим делом и готовим списки для отображения',
   emptyTitle: 'Пусто',
   emptySubtitle: 'Пока ничего нет',
+  recommendationsEmptyText: 'Пока нет объявлений в этой категории',
+  recommendationsEmptyDescription: 'Попробуйте изменить фильтры или вернитесь позже.',
 };
 
 const baseHeaderCopy: HomeViewProps['headerCopy'] = {
@@ -263,6 +265,18 @@ describe('HomeView (Home.screen)', () => {
     const button = getByTestId('home-recommendations-load-more');
     fireEvent.press(button);
     expect(onLoadMoreRecommendations).toHaveBeenCalledTimes(1);
+  });
+
+  it('renders recommendations empty-state (does not silently hide) when recommendations are empty', () => {
+    const { getByTestId, getByText } = renderHomeView({
+      status: {
+        ...baseStatus,
+        recommendations: { isLoading: false, isError: false, isEmpty: true },
+      },
+    });
+
+    expect(getByTestId('home-subcategories-block-recommendations-empty')).toBeTruthy();
+    expect(getByText(baseCopy.recommendationsEmptyText)).toBeTruthy();
   });
 });
 
