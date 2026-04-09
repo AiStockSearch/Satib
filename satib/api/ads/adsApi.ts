@@ -269,7 +269,10 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
       return { data: [], nextCursor: null, hasMore: false };
     }
     const x = input as any;
-    const data = Array.isArray(x.data) ? x.data : Array.isArray(x.items) ? x.items : [];
+    const rawList = Array.isArray(x.data) ? x.data : Array.isArray(x.items) ? x.items : [];
+    const data = (rawList as unknown[])
+      .map((row) => normalizeAdListItemDto(row))
+      .filter((v: AdListItemDto | null): v is AdListItemDto => v != null);
     const nextCursor = typeof x.nextCursor === 'string' ? x.nextCursor : null;
     const hasMore = typeof x.hasMore === 'boolean' ? x.hasMore : Boolean(nextCursor);
     return { data, nextCursor, hasMore };
