@@ -1501,6 +1501,13 @@
 
 - [ ] [high] [discovered-by: build] **Satib: починить repo-wide `tsc --noEmit`** — сейчас падает из-за ошибок в `api/ads/adsApi.test.ts`, `screens/ChatDialog/__tests__`, `screens/Chats/__tests__`, `screens/CreateListing/**`, `screens/Details/**tests**`, `screens/HomeSubcategories/domain/homeAdsMapper.ts`. Scope: `mobile` | `tests` · discovered during task_id `menu-stack-navigation-2026-04-09` (2026-04-09).
 
+- [ ] [medium] [discovered-by: rnd 2026-04-09] **HomeSubcategories: “Рекомендации” не отображаются при пустой выдаче (empty-state вместо молчаливого hide)** — сейчас блок `recommendations` обёрнут в `ResilientBlockShell`, а при `isEmpty=true` shell возвращает `null` (default `emptyPolicy='hide'`), поэтому пользователь видит “ничего” и воспринимает это как баг. **R&D:** `memory-bank/creative/rnd-home-subcategories-recommendations-not-showing-2026-04-09.md`. Scope: `mobile` | `ux` | `i18n` | `tests`.
+  - **Plan / Execution queue (HS-REC)**
+    - [x] **HS-REC-M1** `mobile` — `satib/screens/HomeSubcategories/components/HomeBlocksRenderers/HomeBlocksRenderers.tsx`: для блока `recommendations` поставить `emptyPolicy: 'render'` и `renderEmpty` (рендер `HomeRecommendationsGrid` с корректными `emptyText/emptyDescription` для категории).
+    - [x] **HS-REC-M2** `i18n` — `satib/screens/HomeSubcategories/hooks/useHomeCustomText.ts`: добавить copy для empty-state рекомендаций на `HomeSubcategories` (не “избранные”).
+    - [x] **HS-REC-M3** `tests` — RNTL: при `vm.categories.length>0` и `recommendationsItems=[]` блок рекомендаций **не исчезает** и показывает empty-state (assert по `home-subcategories-block-recommendations-empty`).
+    - [x] **HS-REC-M4** `verification` — `pnpm -C satib test --testPathPattern "screens/HomeSubcategories/__tests__/Home\\.screen\\.test\\.tsx"` ✅
+
 - [ ] [low] [discovered-by: rnd 2026-04-09] **Perf: инвентаризация `SectionList` и правила оптимизации больших списков** — где `SectionList` оправдан, где лучше `FlatList`, какие параметры виртуализации включать на “длинных лентах” (Notifications). R&D: `memory-bank/creative/rnd-sectionlist-large-lists-2026-04-09.md`. Scope: `mobile` | `perf`.
 
 - [ ] [medium] [discovered-by: rnd 2026-04-09] **Details: показывать лейблы цены “Бесплатно/Обмен/Договорная”** — сейчас `AdDetailsResponseDto` не содержит `isFree/isExchange/isNegotiable`, а `toDetailsViewModel` опирается только на `priceText`. Рекомендация: v1 пробросить `priceHint` через navigation params (fallback), v2 — расширить backend details DTO. R&D: `memory-bank/creative/rnd-ads-missing-price-and-flags-2026-04-09.md` §Details. Scope: `mobile` | `api`.

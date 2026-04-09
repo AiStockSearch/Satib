@@ -1,3 +1,7 @@
+- 2026-04-09 — `/sync_rfc` — **MenuStack navigation:** RFC `memory-bank/rfc/rfc-menu-stack-navigation-2026-04-09.md` создан и синхронизирован в `tasks.md` (микротаски **MENU-M1…M6**). Следующий шаг: `/build`.
+- 2026-04-09 — `/build` — **MenuStack navigation (MENU-M1…M6):** добавлен nested `Menu` stack в `AppNavigator` + типы `MenuStackParamList` + `APP_ROUTER.Menu*`; в `Home` и `HomeSubcategories` добавлен action “Меню” рядом с уведомлениями; реализованы экраны `MenuHome`, `MenuCategory`, `MenuSubcategory`, `Placeholder`; добавлены Jest/RNTL тесты `screens/MenuHome` и `screens/Placeholder` — green.
+
+- 2026-04-09 — `/build` — **HomeSubcategories (ревью → код):** экран типизирован как **`HomeSubcategories`**, guard **`categoryId` + goBack**; данные детей через **`getCategoryById` + `useHomeSubcategoriesCategoriesData`**; лента/featured в **`useHomeAdsData`** с **`scopeCategoryId`**; **`navigateToHomeSearchOrFilters`** принимает **`initialCategoryId`/`initialCategoryLabel`**; UI — **`HomeFeaturedHorizontal`** + кнопки сорт/фильтры (Lingui), **`SortingModalConnected`**, стили **`HomeBlocksRenderers.styles`**, локальный **`homeBlocksConfig`**, **`testID`** префикс **`home-subcategories-*`**, реэкспорт **`HomeSubcategoriesScreen`**. Gate: Jest `HomeSubcategories` + **`lingui extract`** — green.
 - 2026-04-09 — `/build` — **Home → подкатегории → CategoryFilters:** `CategoryFiltersRouteParams.initialCategoryId`; **`findPathToCategoryId`** + префилл **`categoryPath`** в **`CategoryFilters.connected`**; **`CategoryFilters.wrapper`** — `reset(initialValues)` при появлении пути после загрузки дерева; **`HomeSubcategories`** — `getAds({ categoryId, limit: 1 })` через **`useQueries`**, скрытие пустых листов, навигация с **`initialCategoryId`**; **`getInitialValuesFromSearchQueries`** сохраняет **`defaults.categoryPath`**; утилита **`homeSubcategoriesFilterByAdsPresence`**. Gate: Jest `HomeSubcategories`, `homeSubcategoriesFilterByAdsPresence`, `searchFilters`, `CategoryFilters.fixture` — green.
 - 2026-04-09 — `/build` — **Details pipeline (review→plan):** **`UseDetailsScreenDataResult`** в **`useDetailsScreenData`**; типы **`DetailsCustomTextResult`**, **`DetailsScreenOverlayMode`** перенесены в **`Details.types.ts`** (реэкспорт из **`buildDetailsOverlayMode`**); хук **`useDetailsMapBrowseRouteParams`** + вызов до раннего `return` в **`Details.connected`**. Gate: **`pnpm -C satib exec jest screens/Details`** — **9/9** suites, **30** tests green.
 - 2026-04-09 — `/build` — **advertisement-screen TASK-002…006:** `useAdvertisementScreenCopy` + прокидывание **`listItemActionsCopy`**, **`myAdsEmptyStateCopy`**, **`modalsChromeCopy`** в view; **`AdvertisementScreenListItem`** / **`AdvertisementMyAdsListEmptyState`** / **`AdvertisementScreenModals`** без хардкода RU; **`UseAdvertisementScreenViewModelResult`**, JSDoc на **`sortAdvertisements`**; тесты хуков перенесены в **`hooks/__tests__/`**; **`advertisementScreenViewTestDefaults`**, **`useAdvertisementScreenCopy.test.tsx`**. **`lingui extract`/`compile`**. Gate: Jest `screens/advertisement-screen` — **97** green. Commit **`cf2cdd5`**.
@@ -3410,3 +3414,173 @@ Moving into requirements gathering phase.
 ## Archive (2026-04-07): listing-wizard-price-contacts-step-2026-04-07
 
 - Archive: `memory-bank/archive/2026-04-07T1200-listing-wizard-price-contacts-step-2026-04-07/README.md`
+
+## Build Update (2026-04-09, menu-stack-navigation-2026-04-09 — MenuStack wiring + placeholder + categories drill-down)
+
+- Tests / Validation:
+  - `pnpm -C satib exec jest --testPathPattern "MenuHome|Placeholder|MenuCategory|MenuSubcategory|navigateToMenuHome|useHomeHeaderActions"` ✅
+  - `pnpm -C satib exec tsc --noEmit` ❌ (repo-wide errors outside MenuStack scope; tracked in Backlog as “Satib: починить repo-wide tsc --noEmit”)
+
+- `tsc --noEmit` failures (snapshot):
+  - `api/ads/adsApi.test.ts`: `LocationInputDto` now требует `region_code`, `countryCode`
+  - `screens/ChatDialog/__tests__/ChatDialog.connected.test.tsx`: missing `@tanstack/query-core` types + implicit any
+  - `screens/Chats/__tests__/chatListVmMapper.test.ts`: `null` → `string` mismatch
+  - `screens/CreateListing/__fixtures__/CatalogSelectWizardView.step.fixture.tsx`: missing exports/types
+  - `screens/CreateListing/__tests__/CreateListing.screen.test.tsx`: `MediaDocumentsWizardCopy` missing fields
+  - `screens/CreateListing/hooks/*`: unused imports/vars
+  - `screens/Details/*`: params mismatch + readonly array mutability mismatch
+  - `screens/HomeSubcategories/domain/homeAdsMapper.ts`: `priceKind` typing mismatch
+
+## Build Update (2026-04-09, my-ads-price-display-2026-04-09 — My Ads priceText by price kind)
+
+- Mobile:
+  - `satib/screens/advertisement-screen/hooks/myAds/advertisementMyAdsMapping.ts`:
+    - `priceText` теперь учитывает `isFree/isExchange/isNegotiable` (лейблы **Бесплатно/Обмен/Договорная**).
+    - fixed-цена форматируется через `formatListingPriceText` с учётом `dto.currency` (fallback `сум`).
+- Tests / Validation:
+  - `pnpm -C satib test --testPathPattern "advertisementMyAdsMapping\\.backendToUi"` ✅
+
+## Build Update (2026-04-09, details-price-fallback-2026-04-09 — Details priceText render resilience)
+
+- Mobile:
+  - `satib/screens/Details/utils/toDetailsViewModel.ts`:
+    - нормализуем `priceText` через `formatListingPriceText` на уровне VM (защита от сырого значения/пробелов).
+    - в `emptyDetailsFallback` теперь `priceText = '—'`, чтобы цена не “пропадала” при фоллбэке/ошибке загрузки.
+- Tests / Validation:
+  - `pnpm -C satib test --testPathPattern "screens/Details"` ✅
+
+## Build Update (2026-04-09, satib-price-formatting-unification-2026-04-09 — compact fixed-price formatting)
+
+- Mobile:
+  - `satib/utils/formatPrice.ts`: используется deterministic `formatPriceCompactAmount` / `formatListingPriceCompactText` для `тыс/млн/млрд` (`1,2 млн сум`), без reliance на `Intl` compact-notation.
+  - Home:
+    - `satib/screens/Home/domain/homeAdsMapper.ts` → fixed-цена теперь `formatPriceCompactAmount(ad.price)`
+    - `satib/components/Molecules/HomeOfferCard/HomeOfferCardGrid.tsx` → fixed-цена больше не проходит через `formatPriceDisplay` (убрана `.00` семантика); строка строится как `<compact> <currencyCode>`.
+  - My Ads:
+    - `satib/screens/advertisement-screen/hooks/myAds/advertisementMyAdsMapping.ts` → fixed-цена `formatListingPriceCompactText(dto.price, dto.currency)`; fallback `'сум'` убран.
+  - HomeSubcategories:
+    - `satib/screens/HomeSubcategories/domain/homeAdsMapper.ts` → fixed-цена `formatPriceCompactAmount(ad.price)`
+  - Favorites:
+    - `satib/screens/Favorites/Favorites.connected.tsx` → numeric fallback цены теперь `formatListingPriceCompactText(price, currency)` (без `Intl.NumberFormat`).
+- Tests / Validation:
+  - `pnpm -C satib test --testPathPattern "formatPrice|HomeOfferCardGrid|advertisementMyAdsMapping\\.backendToUi"` ✅
+  - `pnpm -C satib test --testPathPattern "HomeSubcategories.*Home\\.screen|homeAdsMapper"` ✅
+
+## Build Update (2026-04-09, satib-price-formatting-unification-2026-04-09 — RFC baseline)
+
+- Docs:
+  - Added RFC: `memory-bank/rfc/rfc-satib-price-formatting-unification-2026-04-09.md`
+  - R&D SoT: `memory-bank/creative/rnd-my-ads-price-formatting-2026-04-09.md`
+
+## Build Update (2026-04-09, satib-price-formatting-unification-2026-04-09 — PF-M1: deterministic compact price formatter)
+
+- Mobile:
+  - `satib/utils/formatPrice.ts`: добавлены `formatPriceCompactAmount` + `formatListingPriceCompactText` (без `Intl` compact-notation).
+  - `satib/utils/formatPrice.test.ts`: добавлены unit-тесты по диапазонам/округлению/запятой.
+- Tests / Validation:
+  - `pnpm -C satib test --testPathPattern "formatPrice"` ✅
+
+## Build Update (2026-04-09, home-subcategories-ads-display-2026-04-09 — `search/ads` for scoped feed)
+
+- Mobile:
+  - `satib/api/ads/adsEndpoints.ts`: `getSearchAdsPath()` → `/search/ads`
+  - `satib/api/ads/adsApi.ts`: `adsApi.searchAds()` (public client) + логи `ads.search.*`
+  - `satib/screens/HomeSubcategories/data/useHomeAdsData.ts`: infinite feed использует `adsApi.searchAds()` (scoped по `categoryId`)
+- Tests / Validation:
+  - `pnpm --dir satib test -- adsApi.test.ts HomeSubcategories` ✅
+
+## Build Update (2026-04-09, home-subcategories-ads-display-2026-04-09 — re-verify)
+
+- Tests / Validation:
+  - повторный прогон `pnpm --dir satib test -- adsApi.test.ts HomeSubcategories` ✅
+
+## Build Update (2026-04-09, add-to-favorites-2026-04-09 — hybrid favorite toggle baseline)
+
+- Docs:
+  - Added RFC: `memory-bank/rfc/rfc-add-to-favorites-2026-04-09.md`
+- Mobile:
+  - Details favorites теперь поддерживают **local-first** через `Famous` + best-effort `favoritesApi`:
+    - `satib/screens/Details/hooks/useHybridFavorite.ts` (new)
+    - `satib/screens/Details/hooks/useDetailsScreenData.ts` → использует `useHybridFavorite`
+    - `satib/screens/Details/hooks/useOptimisticFavorite.ts` → поправлен приоритет `local || server` + trim itemId
+- Tests / Validation:
+  - `pnpm -C satib test --testPathPattern "useHybridFavorite|useOptimisticFavorite\\.hybrid|useDetailsScreenData\\.resolvedAddress"` ✅
+
+## Build Update (2026-04-09, ads-missing-price-and-flags-2026-04-09 — My Ads missing price fallback)
+
+- Mobile:
+  - `satib/screens/advertisement-screen/hooks/myAds/advertisementMyAdsMapping.ts`:
+    - если нет `price` и нет `isFree/isExchange/isNegotiable` → `priceText='Цена не указана'` (вместо `—`).
+- Tests / Validation:
+  - `pnpm -C satib test --testPathPattern "advertisementMyAdsMapping\\.backendToUi"` ✅
+- Docs:
+  - Added RFC: `memory-bank/rfc/rfc-ads-missing-price-and-flags-2026-04-09.md`
+  - R&D: `memory-bank/creative/rnd-ads-missing-price-and-flags-2026-04-09.md`
+
+## Build Update (2026-04-09, add-to-favorites-2026-04-09 — hybrid local-first favorite toggle)
+
+- Docs:
+  - RFC: `memory-bank/rfc/rfc-add-to-favorites-2026-04-09.md`
+- Mobile:
+  - `satib/screens/Details/hooks/useHybridFavorite.ts`: local-first toggle через `Famous` (DataStore + MMKV) + best-effort server sync через `favoritesApi.add/remove` без rollback локального состояния.
+- Tests / Validation:
+  - `pnpm --dir satib test --runTestsByPath screens/Details/hooks/__tests__/useHybridFavorite.test.tsx` ✅
+
+## Build Update (2026-04-09, add-to-favorites-2026-04-09 — re-verify after follow-up changes)
+
+- Tests / Validation:
+  - `pnpm --dir satib test --runTestsByPath core/react/contexts/FamousContext.test.tsx` ✅
+  - `pnpm --dir satib test --testPathPattern "Details\\.screen|useOptimisticFavorite|Favorite"` ✅
+
+## Build Update (2026-04-09, ads-missing-price-and-flags-2026-04-09 — Favorites hide missing price)
+
+- Mobile:
+  - `satib/screens/Favorites/Favorites.connected.tsx`: numeric fallback цены при отсутствии `price` теперь `''` (вместо `—`) — чтобы карточка не показывала мусорный символ.
+  - `satib/screens/Favorites/components/FavoriteCard.tsx`: строка цены не рендерится, если `priceText` пустой.
+- Tests / Validation:
+  - `pnpm -C satib test --testPathPattern "FavoriteCard\\.test|WrapperFlatList|formatPrice"` ✅
+
+## Build Update (2026-04-09, misc — targeted re-verify + docs sync)
+
+- Docs:
+  - `memory-bank/activeContext.md`: пункты `my-ads-price-display-2026-04-09` и `add-to-favorites-2026-04-09` отмечены как **BUILT** (вместо VAN); следующий шаг — `/reflect` (и `/archive` при необходимости).
+- Tests / Validation:
+  - `pnpm -C satib test --testPathPattern "advertisementMyAdsMapping\\.backendToUi|useHybridFavorite|FavoriteCard"` ✅
+
+## Build Update (2026-04-09, build testify — listing price resolver utils)
+
+- Tests:
+  - Added: `satib/utils/listingPrice.test.ts` — unit coverage for `resolveListingPriceKindFromFlags` and `resolveListingPriceHintFromListDto` (free/exchange/negotiable priority, fixed formatting callback, unknown/missing fallback).
+- Validation:
+  - `pnpm -C satib test --testPathPattern "listingPrice\\.test"` ✅
+
+## Reflect Update (2026-04-09, ads-missing-price-and-flags-2026-04-09)
+
+- Reflection:
+  - `memory-bank/reflection/reflection-ads-missing-price-and-flags-2026-04-09.md`
+- ADR:
+  - `memory-bank/decisions/adr-20260409-details-pricehint-bridge.md`
+
+## Archive (2026-04-09): ads-missing-price-and-flags-2026-04-09
+
+- Archive: `memory-bank/archive/2026-04-09T2045-ads-missing-price-and-flags-2026-04-09/README.md`
+
+## Reflect Update (2026-04-09, home-subcategories-ads-display-2026-04-09)
+
+- Reflection:
+  - `memory-bank/reflection/reflection-home-subcategories-ads-display-2026-04-09.md`
+
+## Archive (2026-04-09): home-subcategories-ads-display-2026-04-09
+
+- Archive: `memory-bank/archive/2026-04-09T1859-home-subcategories-ads-display-2026-04-09/README.md`
+
+## Build Update (2026-04-09, HS-REC — HomeSubcategories recommendations empty-state)
+
+- Problem: блок `recommendations` на `HomeSubcategories` “пропадал”, потому что `ResilientBlockShell` по умолчанию скрывает блок при `isEmpty=true` (`emptyPolicy='hide'`).
+- Fix:
+  - `HomeBlocksRenderers`: для `recommendations` включён `emptyPolicy: 'render'` + `renderEmpty` через `HomeRecommendationsGrid` с корректным empty-copy для категории.
+  - `useHomeCustomText`: добавлены строки `recommendationsEmptyText/recommendationsEmptyDescription`.
+- Tests:
+  - Updated: `screens/HomeSubcategories/__tests__/Home.screen.test.tsx` — новый кейс “recommendations empty-state does not silently hide”.
+- Validation:
+  - `pnpm -C satib test --testPathPattern "screens/HomeSubcategories/__tests__/Home\\.screen\\.test\\.tsx"` ✅
