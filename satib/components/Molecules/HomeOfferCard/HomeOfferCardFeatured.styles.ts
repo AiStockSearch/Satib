@@ -33,8 +33,6 @@ export const homeOfferCardFeaturedStaticStyles = StyleSheet.create({
   ctaTypography: {
     fontSize: ms(14),
     lineHeight: ms(20),
-    fontFamily: 'Inter',
-    fontWeight: '500',
     textAlign: 'center',
   },
 });
@@ -79,8 +77,6 @@ export function createHomeOfferCardFeaturedThemedStyles(
       textAlign: 'center',
       fontSize: ms(16),
       lineHeight: ms(18),
-      fontFamily: 'Inter',
-      fontWeight: '600',
     },
     cta: {
       backgroundColor: colors.figmaBasePrimary,

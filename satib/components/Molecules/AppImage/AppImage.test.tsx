@@ -30,9 +30,13 @@ import { AppImage } from './AppImage';
 import { AppImageBackground } from './AppImageBackground';
 
 describe('AppImage', () => {
-  it('renders without source (no Expo image)', () => {
-    const { queryByTestId } = render(<AppImage testID='expo' />);
-    expect(queryByTestId('expo')).toBeNull();
+  it('renders default fallback when source is missing', async () => {
+    const onStatusChange = jest.fn();
+    const { getByTestId } = render(<AppImage onStatusChange={onStatusChange} testID='expo' />);
+    expect(getByTestId('expo')).toBeTruthy();
+    await waitFor(() => {
+      expect(onStatusChange).toHaveBeenCalledWith('success');
+    });
   });
 
   it('transitions loading → success and hides default loading overlay', async () => {
@@ -49,16 +53,12 @@ describe('AppImage', () => {
     });
   });
 
-  it('shows error UI when load fails and no fallback', async () => {
-    const { getByTestId } = render(
-      <AppImage
-        source={{ uri: 'https://x/__error__/img.png' }}
-        renderError={() => <Text testID='err-slot'>fail</Text>}
-        testID='expo'
-      />
-    );
+  it('uses default fallback when uri is empty string', async () => {
+    const onStatusChange = jest.fn();
+    const { getByTestId } = render(<AppImage source={{ uri: '   ' }} onStatusChange={onStatusChange} testID='expo' />);
+    expect(getByTestId('expo')).toBeTruthy();
     await waitFor(() => {
-      expect(getByTestId('err-slot')).toBeTruthy();
+      expect(onStatusChange).toHaveBeenCalledWith('success');
     });
   });
 
@@ -81,17 +81,6 @@ describe('AppImage', () => {
       expect(onStatusChange).toHaveBeenNthCalledWith(2, 'loading');
     });
     expect(getByTestId('expo')).toBeTruthy();
-  });
-
-  it('shows status label on error when showStatusLabel is true', async () => {
-    const { findByText } = render(
-      <AppImage
-        source={{ uri: 'https://x/__error__/img.png' }}
-        showStatusLabel
-        testID='expo'
-      />
-    );
-    expect(await findByText('Не удалось загрузить изображение')).toBeTruthy();
   });
 });
 

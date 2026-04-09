@@ -158,6 +158,26 @@ jest.mock('react-native-mmkv', () => {
   };
 });
 
+jest.mock('expo-location', () => {
+  return {
+    __esModule: true,
+    reverseGeocodeAsync: jest.fn(async () => [
+      {
+        city: 'Москва',
+        street: 'Тверская улица',
+        name: '1',
+        region: 'Москва',
+        country: 'Россия',
+      },
+    ]),
+    hasServicesEnabledAsync: jest.fn(async () => true),
+    requestForegroundPermissionsAsync: jest.fn(async () => ({ status: 'granted' })),
+    PermissionStatus: { GRANTED: 'granted' },
+    Accuracy: { Balanced: 3 },
+    getCurrentPositionAsync: jest.fn(async () => ({ coords: { latitude: 55.75, longitude: 37.61 } })),
+  };
+});
+
 // Maps are native TurboModules; mock for Jest (CreateListing step 1, CategoryFiltersMapPicker, …).
 jest.mock('react-native-yamap', () => {
   // eslint-disable-next-line @typescript-eslint/no-var-requires

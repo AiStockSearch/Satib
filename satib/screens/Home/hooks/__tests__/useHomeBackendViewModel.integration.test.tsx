@@ -98,6 +98,9 @@ describe('useHomeBackendViewModel (integration)', () => {
           fallbackTitle: 'Объявление',
           urgentBadge: 'Срочно',
           highlightedBadge: 'Топ',
+          negotiablePriceLabel: 'Договорная',
+          exchangePriceLabel: 'Обмен',
+          freePriceLabel: 'Бесплатно',
         },
       });
       React.useEffect(() => {
@@ -161,6 +164,9 @@ describe('useHomeBackendViewModel (integration)', () => {
           fallbackTitle: 'Объявление',
           urgentBadge: 'Срочно',
           highlightedBadge: 'Топ',
+          negotiablePriceLabel: 'Договорная',
+          exchangePriceLabel: 'Обмен',
+          freePriceLabel: 'Бесплатно',
         },
       });
       return null;
@@ -215,6 +221,9 @@ describe('useHomeBackendViewModel (integration)', () => {
           fallbackTitle: 'Объявление',
           urgentBadge: 'Срочно',
           highlightedBadge: 'Топ',
+          negotiablePriceLabel: 'Договорная',
+          exchangePriceLabel: 'Обмен',
+          freePriceLabel: 'Бесплатно',
         },
       });
       return null;
@@ -281,6 +290,9 @@ describe('useHomeBackendViewModel (integration)', () => {
           fallbackTitle: 'Объявление',
           urgentBadge: 'Срочно',
           highlightedBadge: 'Топ',
+          negotiablePriceLabel: 'Договорная',
+          exchangePriceLabel: 'Обмен',
+          freePriceLabel: 'Бесплатно',
         },
       });
       return null;

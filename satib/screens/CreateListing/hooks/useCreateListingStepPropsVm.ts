@@ -166,25 +166,6 @@ export function useCreateListingStepPropsVm({
     toasts: copy.toasts,
   });
 
-  const step6Handlers = useMemo(
-    () => ({
-      onChangePhoneDigits: (v: string) => {
-        const country = getPhoneCountry(state.draft.contacts.phone.countryId);
-        const next = digitsOnly(v).slice(0, country.nationalNumberLength);
-        dispatch({ type: 'DRAFT_SET_CONTACT_PHONE_DIGITS', nationalDigits: next });
-      },
-      onChangePhoneCountryId: (next: 'uz' | 'ru' | 'kz') => {
-        const country = getPhoneCountry(next);
-        dispatch({ type: 'DRAFT_SET_CONTACT_PHONE_COUNTRY', countryId: next });
-        dispatch({
-          type: 'DRAFT_SET_CONTACT_PHONE_DIGITS',
-          nationalDigits: digitsOnly(state.draft.contacts.phone.nationalDigits).slice(0, country.nationalNumberLength),
-        });
-      },
-    }),
-    [dispatch, state.draft.contacts.phone.countryId, state.draft.contacts.phone.nationalDigits],
-  );
-
   const stepProps = useMemo(
     () =>
       buildCreateListingStepProps({
@@ -217,7 +198,7 @@ export function useCreateListingStepPropsVm({
         },
         step5Mode,
         setStep5Mode,
-        step6Handlers,
+        step6Handlers: {},
       }),
     [
       categoryTreeRoot,
@@ -238,7 +219,6 @@ export function useCreateListingStepPropsVm({
       step5Mode,
       treeQuery,
       mediaVm,
-      step6Handlers,
       schemaQuery,
     ],
   );

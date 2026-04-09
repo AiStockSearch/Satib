@@ -33,9 +33,9 @@ function readHeader(headers: AxiosResponse['headers'], name: string): string | n
 }
 
 /**
- * Извлекает пару токенов из ответа POST /auth/site/refresh.
- * Бэкенд может отдавать поля в разных формах (camelCase, snake_case, вложенный `tokens`/`data`),
- * либо только access в заголовке `Authorization` / `x-access-token`.
+ * Извлекает пару токенов из ответа refresh endpoint.
+ * Контракт на бэке может меняться (camelCase, snake_case, вложенный `tokens`/`data`),
+ * либо access приходит только в заголовке `Authorization` / `x-access-token`.
  */
 export function parseRefreshTokensFromAxiosResponse(resp: AxiosResponse<unknown>): RefreshTokensResponseDto {
   const data = resp.data;

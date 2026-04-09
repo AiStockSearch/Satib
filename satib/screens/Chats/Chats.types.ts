@@ -18,6 +18,14 @@ export type ChatItemModel = {
   hasProductThumb?: boolean;
 };
 
+export type ChatsFilterId = 'all' | 'archived' | 'unread' | 'important';
+
+export const CHATS_FILTER_IDS: readonly ChatsFilterId[] = ['all', 'archived', 'unread', 'important'] as const;
+
+export function isChatsFilterId(value: string): value is ChatsFilterId {
+  return (CHATS_FILTER_IDS as readonly string[]).includes(value);
+}
+
 export type ChatsViewProps = {
   screenBg: string;
   title: string;

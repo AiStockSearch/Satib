@@ -92,11 +92,11 @@ function createStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
     dock: {
       paddingHorizontal: s(10),
-      paddingVertical: vs(10),
+      paddingVertical: vs(8),
       marginHorizontal: s(14),
-      marginBottom: vs(14),
+      marginBottom: vs(10),
       borderRadius: ms(12),
-      minHeight: vs(58),
+      minHeight: vs(50),
       backgroundColor: colors.backgroundSurface,
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: colors.borderSubtle,
@@ -104,7 +104,7 @@ function createStyles(colors: AppRestyleTheme['colors']) {
     row: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: s(12),
+      gap: s(8),
     },
     single: {
       width: '100%',

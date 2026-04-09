@@ -13,6 +13,11 @@ export function isListingWizardStep5Valid(params: {
   options: ListingWizardPriceOptions;
   contactPhone: string;
 }): boolean {
+  // Бесплатно — отдельный режим (priceAmount пустой, без exchange/negotiable).
+  // В этом режиме цена не требуется.
+  const isFreeMode = params.priceAmount.trim().length === 0 && !params.options.exchangePossible && !params.options.negotiable;
+  if (isFreeMode) return true;
+
   // Обмен или договорная — сумма не обязательна.
   if (params.options.exchangePossible) return true;
   if (params.options.negotiable) return true;

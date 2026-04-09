@@ -5,6 +5,11 @@ export type PriceContactsWizardCopy = {
   freeTabLabel: string;
   exchangeTabLabel: string;
 
+  modeHintPrice?: string;
+  modeHintFree?: string;
+  modeHintExchange?: string;
+  modeHintNegotiable?: string;
+
   priceLabel: string;
   pricePlaceholder: string;
   currencySuffix: string;
@@ -33,8 +38,10 @@ export type PriceContactsWizardProps = {
 export type PriceContactsWizardViewStyles = {
   root: object;
   tabsRow: object;
+  modeHintText: object;
   fieldBlock: object;
   row: object;
+  negotiableRow: object;
   rowLabel: object;
   currencyText: object;
 };

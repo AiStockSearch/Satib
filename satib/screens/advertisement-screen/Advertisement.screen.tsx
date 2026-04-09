@@ -45,6 +45,7 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView(pro
       <AdvertisementScreenFilterBar
         sortSectionTitle={props.filterLabel}
         sortCurrentLabel={props.filterDescription}
+        selectedSortId={props.selectedSortId}
         onPressOpenSortModal={props.onOpenSortModal ?? noop}
         searchValue={props.titleSearchValue ?? ''}
         onSearchChange={props.onTitleSearchChange ?? noopStr}

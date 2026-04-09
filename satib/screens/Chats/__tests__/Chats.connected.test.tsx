@@ -1,6 +1,6 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
-import { render, waitFor } from '@testing-library/react-native';
+import { act, render, waitFor } from '@testing-library/react-native';
 import { focusManager, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
@@ -196,7 +196,9 @@ describe('Chats.connected', () => {
     );
 
     await waitFor(() => expect(capturedProps?.onPressSearch).toBeTruthy());
-    capturedProps.onPressSearch();
+    act(() => {
+      capturedProps.onPressSearch();
+    });
 
     await waitFor(
       () => {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable } from 'react-native';
+import { Pressable, View } from 'react-native';
 import type { RenderItemParams } from 'react-native-draggable-flatlist';
 
 import { AppImage } from '@/components/Molecules/AppImage';
@@ -22,6 +22,7 @@ type Props = {
 export function PhotoTile({ styles, item, drag, isActive, removeLabel, onRemoveAtIndex }: Props) {
   const theme = useTheme<AppRestyleTheme>();
   const colors = theme.colors;
+  const isCover = item.index === 0;
 
   return (
     <Pressable
@@ -29,21 +30,33 @@ export function PhotoTile({ styles, item, drag, isActive, removeLabel, onRemoveA
       disabled={isActive}
       style={styles.gridItem}
       testID={`listing-wizard-step3-photo-${item.index}`}
-      accessibilityRole="image"
+      accessibilityRole="button"
       accessibilityLabel={item.accessibilityLabel}
     >
-      <AppImage
-        source={{ uri: item.uri }}
-        containerStyle={styles.gridItemImage}
-        imageStyle={styles.gridItemImage}
-        contentFit="cover"
-      />
+      {isCover ? (
+        <View style={styles.gridItemCoverInset}>
+          <AppImage
+            source={{ uri: item.uri }}
+            containerStyle={styles.gridItemCoverImage}
+            imageStyle={styles.gridItemCoverImage}
+            contentFit="cover"
+          />
+        </View>
+      ) : (
+        <AppImage
+          source={{ uri: item.uri }}
+          containerStyle={styles.gridItemImage}
+          imageStyle={styles.gridItemImage}
+          contentFit="cover"
+        />
+      )}
       <Pressable
         style={styles.gridItemRemove}
         onPress={() => onRemoveAtIndex(item.index)}
         accessibilityRole="button"
         accessibilityLabel={removeLabel}
         testID={`listing-wizard-step3-photo-remove-${item.index}`}
+        hitSlop={10}
       >
         <SymbolView name="multiply" size={16} tintColor={colors.figmaTextPrimary} />
       </Pressable>

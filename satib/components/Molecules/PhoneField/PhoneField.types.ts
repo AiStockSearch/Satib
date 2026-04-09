@@ -7,7 +7,7 @@ export type PhoneFieldProps = {
   country: PhoneCountry;
   digits: string;
   onChangeDigits: (rawNationalDigits: string) => void;
-  onPressCountry: () => void;
+  onPressCountry?: () => void;
   testIDPrefix?: string;
   errorMessage?: string | null;
   placeholderOverride?: string;

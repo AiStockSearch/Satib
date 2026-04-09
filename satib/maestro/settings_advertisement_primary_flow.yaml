@@ -1,16 +1,6 @@
-appId: com.anonymous.satib
+appId: com.satib.app
 ---
-- launchApp
-- tapOn:
-    id: "settings-row-payments"
-- assertVisible:
-    id: "settings-form-text-field"
-- tapOn:
-    id: "settings-select-country"
-- tapOn:
-    id: "settings-checkbox-toggle"
-- tapOn:
-    id: "advertisement-back"
+- runFlow: flows/go_to_my_ads.yaml
 - assertVisible:
     id: "advertisement-header"
 - tapOn:

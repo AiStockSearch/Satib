@@ -106,3 +106,97 @@ export function categoryPathEndsAtLeaf(root: ListingWizardCategoryNode, path: Li
   return last != null && nodeIsLeaf(last);
 }
 
+/**
+ * Находит путь от детей корня API к узлу с заданным `id` (лист или нет).
+ * Нужен для гидратации категории из `categoryId` без полного пути в DTO.
+ */
+export function findPathToCategoryId(
+  root: ListingWizardCategoryNode,
+  targetId: string,
+): ListingWizardCategorySegment[] | null {
+  const tid = String(targetId ?? '').trim();
+  if (!tid) return null;
+
+  function walk(node: ListingWizardCategoryNode, path: ListingWizardCategorySegment[]): ListingWizardCategorySegment[] | null {
+    if (node.id === tid) {
+      return path;
+    }
+    for (const child of node.children) {
+      const seg: ListingWizardCategorySegment = { id: child.id, title: child.title };
+      const next = walk(child, [...path, seg]);
+      if (next) return next;
+    }
+    return null;
+  }
+
+  for (const child of root.children) {
+    const seg: ListingWizardCategorySegment = { id: child.id, title: child.title };
+    const found = walk(child, [seg]);
+    if (found) return found;
+  }
+  return null;
+}
+
+function normCategoryTitle(s: string): string {
+  return s.trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+/**
+ * Цепочка id подряд от детей корня вниз (как в `category_ids` с бэка).
+ */
+export function pathSegmentsFromCategoryIds(
+  root: ListingWizardCategoryNode,
+  ids: string[],
+): ListingWizardCategorySegment[] | null {
+  const cleaned = ids.map((id) => String(id ?? '').trim()).filter(Boolean);
+  if (cleaned.length === 0) return null;
+  const out: ListingWizardCategorySegment[] = [];
+  let current: ListingWizardCategoryNode = root;
+  for (const id of cleaned) {
+    const next = current.children.find((c) => c.id === id);
+    if (!next) return null;
+    out.push({ id: next.id, title: next.title });
+    current = next;
+  }
+  return out.length > 0 ? out : null;
+}
+
+/**
+ * Подбор пути по заголовкам уровней («Работа / Вакансии / …»), если по одному id приходит только родитель.
+ */
+export function findPathByTitleTrail(
+  root: ListingWizardCategoryNode,
+  titleSegments: string[],
+): ListingWizardCategorySegment[] | null {
+  const wanted = titleSegments.map(normCategoryTitle).filter(Boolean);
+  if (wanted.length === 0) return null;
+
+  const out: ListingWizardCategorySegment[] = [];
+  let current: ListingWizardCategoryNode = root;
+
+  for (const w of wanted) {
+    const exact = current.children.find((c) => normCategoryTitle(c.title) === w);
+    const fuzzy =
+      exact ??
+      current.children.find(
+        (c) =>
+          normCategoryTitle(c.title).includes(w) ||
+          w.includes(normCategoryTitle(c.title)),
+      );
+    if (!fuzzy) return null;
+    out.push({ id: fuzzy.id, title: fuzzy.title });
+    current = fuzzy;
+  }
+  return out.length > 0 ? out : null;
+}
+
+/** Разбор строки категории из API в сегменты для {@link findPathByTitleTrail}. */
+export function splitCategoryBreadcrumbLabel(raw: string): string[] {
+  const s = raw.trim();
+  if (!s) return [];
+  return s
+    .split(/\s*(?:\/|›|>|\||\u2014|\u2013)\s*|\s+·\s+|\s+—\s+/)
+    .map((x) => x.trim())
+    .filter(Boolean);
+}
+

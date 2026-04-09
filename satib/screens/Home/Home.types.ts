@@ -1,15 +1,27 @@
 import type { ImageSourcePropType } from 'react-native';
 
+import type { PromoteAdServiceCodeDto } from '@/api/ads';
+
 export type HomeSectionItem = {
   id: string;
   /** Уникальный ключ строки списка при дублях `id` (пагинация, статические моки). Навигация использует `id`. */
   listRowKey?: string;
   title: string;
+  /**
+   * Тип отображения цены (для корректного UI: "Договорная" / "Обмен" / "Бесплатно" / фикс).
+   * Локализованный текст готовится в mapper/connected и кладётся в `priceText`.
+   */
+  priceKind?: 'fixed' | 'negotiable' | 'exchange' | 'free';
   /** Пустая строка / отсутствие — строка цены не показывается (фикстуры Cosmos могут опускать поле). */
   priceText?: string;
   currencyCode?: string;
   subtitle: string;
   badge?: string;
+  /**
+   * Активные коды продвижений объявления (backend `paidStatus[].code`).
+   * Нужны для UI-вариативности карточек: срочно / выделение цены / выделение цветом / поднятие в топ / автопродление.
+   */
+  promotionCodes?: PromoteAdServiceCodeDto[];
   image?: ImageSourcePropType | ImageSourcePropType[];
 };
 

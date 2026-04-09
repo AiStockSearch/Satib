@@ -1,12 +1,15 @@
 import type { LocalMediaItemId, ListingWizardDraft, ListingWizardMediaMeta } from '@/features/listing-wizard';
+import type { ImageStyle, TextStyle, ViewStyle } from 'react-native';
 
 export type MediaDocumentsWizardCopy = {
   title: string;
   hint: string;
   photosPickLabel: string;
   photosPickHint: string;
+  addPhotoTileTitleLines: [string, string];
   videoPickLabel: string;
   videoPickHint: string;
+  addVideoTileTitleLines: [string, string];
   closeLabel: string;
   cameraLabel: string;
   galleryLabel: string;
@@ -29,29 +32,37 @@ export type MediaDocumentsWizardProps = {
 };
 
 export type MediaDocumentsWizardViewStyles = {
-  scrollContent: object;
-  root: object;
-  hint: object;
-  dashedCard: object;
-  dashedCardFill: object;
-  dashedTitle: object;
-  dashedTitleGrid: object;
-  dashedSub: object;
-  gridWrap: object;
-  gridContent: object;
-  gridItem: object;
-  gridItemImage: object;
-  gridItemRemove: object;
-  gridItemRemoveText: object;
-  sectionTitle: object;
-  videoList: object;
-  videoRow: object;
-  videoRowLabel: object;
-  modalBackdrop: object;
-  modalCard: object;
-  modalCloseRow: object;
-  modalCloseText: object;
-  modalAction: object;
+  scrollContent: ViewStyle;
+  root: ViewStyle;
+  title: TextStyle;
+  hint: TextStyle;
+  dashedCard: ViewStyle;
+  dashedCardVideo: ViewStyle;
+  dashedCardFill: ViewStyle;
+  dashedTitle: TextStyle;
+  dashedTitleGrid: TextStyle;
+  dashedSub: TextStyle;
+  gridWrap: ViewStyle;
+  gridContent: ViewStyle;
+  gridItem: ViewStyle;
+  gridItemImage: ImageStyle;
+  gridItemCoverInset: ViewStyle;
+  gridItemCoverImage: ImageStyle;
+  gridItemRemove: ViewStyle;
+  gridItemRemoveText: TextStyle;
+  gridAddTile: ViewStyle;
+  gridAddIconCircle: ViewStyle;
+  gridAddText: TextStyle;
+  sectionTitle: TextStyle;
+  videoList: ViewStyle;
+  videoListCard: ViewStyle;
+  videoRow: ViewStyle;
+  videoRowLabel: TextStyle;
+  modalBackdrop: ViewStyle;
+  modalCard: ViewStyle;
+  modalCloseRow: ViewStyle;
+  modalCloseText: TextStyle;
+  modalAction: ViewStyle;
 };
 
 export type MediaDocumentsWizardSourceKind = 'photo' | 'video';
@@ -68,19 +79,27 @@ export type MediaDocumentsWizardPhotoTileVm = {
   accessibilityLabel: string;
 };
 
+export type MediaDocumentsWizardPhotoGridItemVm =
+  | { kind: 'tile'; tile: MediaDocumentsWizardPhotoTileVm }
+  | { kind: 'add' };
+
 export type MediaDocumentsWizardVideoRowVm = {
   id: LocalMediaItemId;
   index: number;
   label: string;
 };
 
+export type MediaDocumentsWizardVideoListItemVm =
+  | { kind: 'row'; row: MediaDocumentsWizardVideoRowVm }
+  | { kind: 'add' };
+
 export type MediaDocumentsWizardViewProps = {
   styles: MediaDocumentsWizardViewStyles;
   copy: MediaDocumentsWizardCopy;
 
   isPicking: boolean;
-  photoTiles: MediaDocumentsWizardPhotoTileVm[];
-  videoRows: MediaDocumentsWizardVideoRowVm[];
+  photoGridItems: MediaDocumentsWizardPhotoGridItemVm[];
+  videoListItems: MediaDocumentsWizardVideoListItemVm[];
 
   sourceModal: MediaDocumentsWizardSourceModalVm;
   onOpenSourceModal: (kind: MediaDocumentsWizardSourceKind) => void;

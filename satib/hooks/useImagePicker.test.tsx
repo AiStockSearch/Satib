@@ -6,8 +6,14 @@ import { useImagePicker } from './useImagePicker';
 type MockImagePickerModule = {
   requestMediaLibraryPermissionsAsync: jest.Mock<Promise<{ granted: boolean }>, []>;
   requestCameraPermissionsAsync: jest.Mock<Promise<{ granted: boolean }>, []>;
-  launchImageLibraryAsync: jest.Mock<Promise<{ canceled: boolean; assets?: Array<{ uri: string }> | null }>, [unknown]>;
-  launchCameraAsync: jest.Mock<Promise<{ canceled: boolean; assets?: Array<{ uri: string }> | null }>, [unknown]>;
+  launchImageLibraryAsync: jest.Mock<
+    Promise<{ canceled: boolean; assets?: Array<{ uri: string; assetId?: string }> | null }>,
+    [unknown]
+  >;
+  launchCameraAsync: jest.Mock<
+    Promise<{ canceled: boolean; assets?: Array<{ uri: string; assetId?: string }> | null }>,
+    [unknown]
+  >;
   MediaTypeOptions: { Images: string };
 };
 
@@ -85,11 +91,11 @@ describe('useImagePicker', () => {
   });
 
   it('pickFromGallery возвращает uri и корректно завершает isPicking', async () => {
-    const deferredLaunch = createDeferred<{ canceled: boolean; assets?: Array<{ uri: string }> | null }>();
+    const deferredLaunch = createDeferred<{ canceled: boolean; assets?: Array<{ uri: string; assetId?: string }> | null }>();
     mockImagePickerModule.launchImageLibraryAsync.mockReturnValueOnce(deferredLaunch.promise);
     const { getApi } = setup();
 
-    let firstPromise!: Promise<string | null>;
+    let firstPromise!: Promise<{ uri: string } | null>;
     act(() => {
       firstPromise = getApi().pickFromGallery();
     });
@@ -97,7 +103,7 @@ describe('useImagePicker', () => {
 
     await act(async () => {
       deferredLaunch.resolve({ canceled: false, assets: [{ uri: 'file://done.jpg' }] });
-      await expect(firstPromise).resolves.toBe('file://done.jpg');
+      await expect(firstPromise).resolves.toEqual({ uri: 'file://done.jpg' });
     });
     expect(getApi().isPicking).toBe(false);
   });
@@ -113,7 +119,7 @@ describe('useImagePicker', () => {
 
   it('takeFromCamera возвращает uri при success', async () => {
     const { getApi } = setup();
-    await expect(runInAct(() => getApi().takeFromCamera())).resolves.toBe('file://camera.jpg');
+    await expect(runInAct(() => getApi().takeFromCamera())).resolves.toEqual({ uri: 'file://camera.jpg' });
     expect(mockImagePickerModule.launchCameraAsync).toHaveBeenCalledTimes(1);
     expect(getApi().isPicking).toBe(false);
   });
@@ -127,11 +133,11 @@ describe('useImagePicker', () => {
   });
 
   it('защищает от повторного запуска во время активного pick', async () => {
-    const deferredLaunch = createDeferred<{ canceled: boolean; assets?: Array<{ uri: string }> | null }>();
+    const deferredLaunch = createDeferred<{ canceled: boolean; assets?: Array<{ uri: string; assetId?: string }> | null }>();
     mockImagePickerModule.launchImageLibraryAsync.mockReturnValueOnce(deferredLaunch.promise);
     const { getApi } = setup();
 
-    let firstPromise!: Promise<string | null>;
+    let firstPromise!: Promise<{ uri: string } | null>;
     act(() => {
       firstPromise = getApi().pickFromGallery();
     });
@@ -139,7 +145,7 @@ describe('useImagePicker', () => {
 
     await act(async () => {
       deferredLaunch.resolve({ canceled: false, assets: [{ uri: 'file://one.jpg' }] });
-      await expect(firstPromise).resolves.toBe('file://one.jpg');
+      await expect(firstPromise).resolves.toEqual({ uri: 'file://one.jpg' });
     });
     expect(getApi().isPicking).toBe(false);
   });
@@ -158,8 +164,11 @@ describe('useImagePicker', () => {
       const { getApi } = setup(450);
       let settled = false;
 
-      const promise = getApi().pickFromGallery().then(() => {
-        settled = true;
+      let promise!: Promise<void>;
+      act(() => {
+        promise = getApi().pickFromGallery().then(() => {
+          settled = true;
+        });
       });
 
       await act(async () => {
@@ -182,7 +191,7 @@ describe('useImagePicker', () => {
   });
 
   it('безопасно завершается после unmount во время pending операции', async () => {
-    const deferredLaunch = createDeferred<{ canceled: boolean; assets?: Array<{ uri: string }> | null }>();
+    const deferredLaunch = createDeferred<{ canceled: boolean; assets?: Array<{ uri: string; assetId?: string }> | null }>();
     mockImagePickerModule.launchImageLibraryAsync.mockReturnValueOnce(deferredLaunch.promise);
     const { getApi, unmount } = setup();
 
@@ -190,7 +199,7 @@ describe('useImagePicker', () => {
     unmount();
 
     deferredLaunch.resolve({ canceled: false, assets: [{ uri: 'file://late.jpg' }] });
-    await expect(promise).resolves.toBe('file://late.jpg');
+    await expect(promise).resolves.toEqual({ uri: 'file://late.jpg' });
   });
 });
 

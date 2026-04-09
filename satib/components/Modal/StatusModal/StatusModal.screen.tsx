@@ -3,6 +3,7 @@ import { Linking, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
 import { CtaButton } from '@/components/Molecules/CtaButton';
+import { WarningIcon } from '@/components/Modal/assets/icons/WarningIcon';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { ms } from '@/utils/scale';
@@ -86,10 +87,13 @@ function StatusIcon({
   iconType,
   accentColor,
   styles,
+  innerGlyphColor,
 }: {
   iconType: StatusModalIconType;
   accentColor: string;
   styles: ReturnType<typeof createStatusModalStyles>;
+  /** Цвет глифа/иконки на залитом круге (как у Typography внутри `successInner`). */
+  innerGlyphColor: string;
 }) {
   if (iconType === 'mail') {
     return (
@@ -106,7 +110,14 @@ function StatusIcon({
   }
 
   if (iconType === 'caution') {
-    return <CircleGlyphIcon accentColor={accentColor} styles={styles} glyph='⏳' glyphStyle={{ fontSize: ms(28), lineHeight: ms(34) }} />;
+    // Эмодзи (⏳) с кастомным Inter часто даёт «битый» глиф на iOS — используем вектор из дизайн-системы модалок.
+    return (
+      <View style={[styles.successOuter, { backgroundColor: `${accentColor}33` }]}>
+        <View style={[styles.successInner, { backgroundColor: accentColor }]}>
+          <WarningIcon size={ms(36)} color={innerGlyphColor} />
+        </View>
+      </View>
+    );
   }
 
   if (iconType === 'info') {
@@ -140,7 +151,12 @@ export function StatusModalScreen({
   return (
     <ModalWrapper visible={visible} onClose={onClose} bottomSheet backgroundColor='transparent'>
       <View style={styles.card}>
-        <StatusIcon iconType={iconType} accentColor={accentColor} styles={styles} />
+        <StatusIcon
+          iconType={iconType}
+          accentColor={accentColor}
+          styles={styles}
+          innerGlyphColor={theme.colors.modalButtonPrimaryLabel}
+        />
         <Typography variant='heading2' weight='bold' style={styles.title}>
           {title}
         </Typography>

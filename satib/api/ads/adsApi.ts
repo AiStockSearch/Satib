@@ -13,6 +13,8 @@ import {
 import { ConsoleLogger, redactFields } from '@/core/logger';
 import { formatListingPriceText } from '@/utils/formatPrice';
 
+import { normalizeAdListItemDto } from './normalizeAdListItemDto';
+
 import type {
   AdListItemDto,
   AdListResponseDto,
@@ -48,6 +50,7 @@ export function mergeAdDetailsResponse(data: AdDetailsResponseDto, requestedId: 
     currency?: string | null;
     region_name?: string | null;
     city_name?: string | null;
+    attributes?: Record<string, unknown> | null;
   };
   const lm = data.listingMeta;
   const listingNumber =
@@ -97,12 +100,42 @@ export function mergeAdDetailsResponse(data: AdDetailsResponseDto, requestedId: 
   const characteristics =
     Array.isArray(data.characteristics) && data.characteristics.length > 0
       ? data.characteristics
-      : [
-          ...(x.price != null && x.currency
-            ? [{ id: 'price', label: 'Цена', value: formatListingPriceText(`${x.price} ${x.currency}`) }]
-            : []),
-          ...((x.city_name || x.region_name) ? [{ id: 'location', label: 'Локация', value: [x.city_name, x.region_name].filter(Boolean).join(', ') }] : []),
-        ];
+      : (() => {
+          const attrs = x.attributes;
+          const attrPairs: Array<{ id: string; label: string; value: string }> = [];
+          if (attrs && typeof attrs === 'object' && !Array.isArray(attrs)) {
+            for (const [k, v] of Object.entries(attrs)) {
+              const key = String(k ?? '').trim();
+              if (!key) continue;
+              if (v == null) continue;
+              const label = key.replace(/_/g, ' ');
+              let value = '';
+              if (typeof v === 'boolean') value = v ? 'Да' : 'Нет';
+              else if (typeof v === 'number' && Number.isFinite(v)) value = String(v);
+              else if (typeof v === 'string') value = v.trim();
+              else value = JSON.stringify(v);
+              if (!value) continue;
+              attrPairs.push({ id: `attr:${key}`, label, value });
+            }
+          }
+          attrPairs.sort((a, b) => a.label.localeCompare(b.label, 'ru'));
+
+          return [
+            ...(x.price != null && x.currency
+              ? [{ id: 'price', label: 'Цена', value: formatListingPriceText(`${x.price} ${x.currency}`) }]
+              : []),
+            ...((x.city_name || x.region_name)
+              ? [
+                  {
+                    id: 'location',
+                    label: 'Локация',
+                    value: [x.city_name, x.region_name].filter(Boolean).join(', '),
+                  },
+                ]
+              : []),
+            ...attrPairs,
+          ];
+        })();
 
   const legacyPriceText =
     x.price != null && Number.isFinite(Number(x.price))
@@ -175,7 +208,10 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
       return { data: [], page: 1, perPage: 0, total: 0 };
     }
     const x = input as any;
-    const data = Array.isArray(x.data) ? x.data : Array.isArray(x.items) ? x.items : [];
+    const rawList = Array.isArray(x.data) ? x.data : Array.isArray(x.items) ? x.items : [];
+    const data = (rawList as unknown[])
+      .map((row: unknown) => normalizeAdListItemDto(row))
+      .filter((v: AdListItemDto | null): v is AdListItemDto => v != null);
     const page = typeof x.page === 'number' ? x.page : 1;
     const perPage =
       typeof x.perPage === 'number'
@@ -204,6 +240,27 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
     const resp = await http.get(getMyAdsPath(), { params: query });
     if (shouldLog) logger.info('ads.my.response', redactFields({ status: resp.status, hasItems: Boolean(resp.data?.data?.length) }));
     return normalizeMyAdsResponse(resp.data);
+  }
+
+  /**
+   * Полная карточка объявления для редактирования/репаблиша.
+   *
+   * Важно: `/ads/my` может отдавать `categoryId` уровня родителя (например, "Работа"),
+   * а реальный leaf category id приходит только в детальном ответе по `/ads/{id}`.
+   * Для мастера публикации нам нужен именно leaf, поэтому нормализуем ответ через `normalizeAdListItemDto`.
+   */
+  async function getMyAdById(adId: string): Promise<AdListItemDto | null> {
+    const id = String(adId ?? '').trim();
+    if (!id) return null;
+    if (shouldLog) logger.info('ads.myById.request', redactFields({ id }));
+    const resp = await http.get(getAdDetailsPath(id));
+    if (shouldLog) logger.info('ads.myById.response', redactFields({ status: resp.status, id }));
+
+    const normalized =
+      normalizeAdListItemDto(resp.data) ??
+      normalizeAdListItemDto((resp.data as any)?.data) ??
+      normalizeAdListItemDto((resp.data as any)?.item);
+    return normalized;
   }
 
   function normalizeCursorAdsResponse(input: unknown): AdsCursorPaginationResponseDto {
@@ -317,6 +374,7 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
     getRecommendedAds,
     getAdDetails,
     getMyAds,
+    getMyAdById,
     promoteAd,
     bumpFree,
     archiveAd,

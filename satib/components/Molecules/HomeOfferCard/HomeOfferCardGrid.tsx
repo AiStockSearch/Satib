@@ -2,14 +2,18 @@ import React, { memo, useMemo } from 'react';
 import type { ImageSourcePropType } from 'react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
-
+import { SvgXml } from 'react-native-svg';
 import { AppImage } from '@/components/Molecules/AppImage';
 import { Typography } from '@/components/Typography';
 import type { HomeSectionItem } from '@/screens/Home/Home.types';
 import type { AppRestyleTheme } from '@/theme';
 import { formatPriceDisplay } from '@/utils/formatPrice';
-import { s, vs } from '@/utils/scale';
+import { ms, s, vs } from '@/utils/scale';
+
 import { HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT } from '@/components/Organisms/HomeRecommendationsGrid/HomeRecommendationsGrid';
+import { deriveHomeOfferCardGridPromotionVm } from './homeOfferCardGridPresentation';
+import { buildBadgeIconXml } from './buildBadgeIconXml';
+import { HomeOfferPricePill } from './HomeOfferPricePill';
 
 export type HomeOfferCardGridProps = {
   item: HomeSectionItem;
@@ -27,54 +31,95 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
   const { colors } = useTheme<AppRestyleTheme>();
   const imageSource = (item.image as ImageSourcePropType | ImageSourcePropType[] | undefined) ?? fallbackImage;
 
-  const frameStyle = useMemo(
-    () => ({
-      backgroundColor: colors.homeOfferGridImagePlaceholderBg,
-      borderColor: colors.homeOfferGridImageBorder,
-    }),
-    [colors]
+  const promoVm = useMemo(
+    () => deriveHomeOfferCardGridPromotionVm(item, colors),
+    [colors, item.badge, item.promotionCodes],
   );
-  const priceLine = formatPriceDisplay({
-    priceText: item.priceText?.trim() ? item.priceText : '278 878',
-    currencyCode: item.currencyCode ?? 'сум',
-  });
+
+  const themed = useMemo(() => {
+    return StyleSheet.create({
+      frame: {
+        backgroundColor: colors.homeOfferGridImagePlaceholderBg,
+        borderColor: promoVm.frameBorderColor,
+      },
+      imageContainer: {
+        backgroundColor: colors.homeOfferGridImagePlaceholderBg,
+      },
+      badgePill: {
+        backgroundColor: promoVm.badgeBgColor,
+        borderColor: promoVm.frameBorderColor,
+      },
+      badgeText: {
+        color: promoVm.badgeTextColor,
+      },
+      priceHighlight: {
+        backgroundColor: promoVm.priceHighlightBgColor,
+      },
+      subtitleColor: {
+        color: colors.foregroundSubdued,
+      },
+    });
+  }, [
+    colors.foregroundSubdued,
+    colors.homeOfferGridImagePlaceholderBg,
+    promoVm.badgeBgColor,
+    promoVm.badgeTextColor,
+    promoVm.frameBorderColor,
+    promoVm.priceHighlightBgColor,
+  ]);
+
+  const priceLine = useMemo(() => {
+    const raw = (item.priceText ?? '').trim();
+    if (!raw) return '';
+    if (item.priceKind && item.priceKind !== 'fixed') return raw;
+    return formatPriceDisplay({
+      priceText: raw,
+      currencyCode: item.currencyCode ?? 'сум',
+    });
+  }, [item.currencyCode, item.priceKind, item.priceText]);
 
   return (
-    <View style={styles.cardGrid}>
-      <View style={{
-        marginHorizontal: s(5), marginBottom: vs(10),
-        overflow: 'hidden',
-        borderTopLeftRadius: s(8), borderTopRightRadius: s(8)
-      }}>
-
-        <View style={{ height: vs(190) }} />
-        <View style={[styles.imageFrame, frameStyle]}>
+    <View style={styles.cardGrid} testID='home-offer-card-grid'>
+      <View style={styles.outer}>
+        <View style={styles.imageSpacer} />
+        <View style={[styles.imageFrame, themed.frame]}>
           <AppImage
             source={imageSource}
             fallbackSource={fallbackImage}
-            containerStyle={{ flex: 1,backgroundColor: colors.homeOfferGridImagePlaceholderBg }}
-            imageStyle={{ flex: 1 }}
+            containerStyle={[styles.imageContainer, themed.imageContainer]}
+            imageStyle={styles.imageFlex}
             contentFit='cover'
           />
         </View>
 
+          {promoVm.showBadge ? (
+            <View style={[styles.badgePill, themed.badgePill]} testID='home-offer-card-grid-badge'>
+              <SvgXml xml={buildBadgeIconXml} width={vs(10)} height={vs(10)} />
+              <Typography weight='semibold' style={[styles.badgeText, themed.badgeText]} numberOfLines={1}>
+                {promoVm.badgeText}
+              </Typography>
+            </View>
+          ) : null}
         <Pressable accessibilityRole='button' testID={testID} onPress={onPress}>
           <View style={styles.content}>
             <View style={styles.priceClamp}>
-              <Typography weight='bold' style={styles.priceText} numberOfLines={1}>
-                {priceLine}
-              </Typography>
+              <HomeOfferPricePill
+                text={priceLine}
+                isHighlighted={promoVm.isPriceHighlighted}
+                highlightBgColor={promoVm.priceHighlightBgColor}
+                testID='home-offer-card-grid-price-highlight'
+              />
             </View>
             <View style={styles.titleClamp}>
-              <Typography weight='medium' style={styles.titleText} numberOfLines={2}>
+              <Typography weight='bold' style={styles.titleText} numberOfLines={2}>
                 {item.title}
               </Typography>
             </View>
             <View style={styles.subtitleClamp}>
               <Typography
-                weight='medium'
+                weight='regular'
                 numberOfLines={1}
-                style={[styles.subtitleText, { color: colors.foregroundSubdued }]}
+                style={[styles.subtitleText, themed.subtitleColor]}
               >
                 {item.subtitle}
               </Typography>
@@ -91,7 +136,17 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     minHeight: HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT,
     borderRadius: s(5),
-    width: '48%',
+    width: '50%',
+  },
+  outer: {
+    marginHorizontal: s(5),
+    marginBottom: vs(10),
+    overflow: 'hidden',
+    borderTopLeftRadius: s(8),
+    borderTopRightRadius: s(8),
+  },
+  imageSpacer: {
+    height: vs(190),
   },
   imageFrame: {
     borderRadius: s(5),
@@ -104,28 +159,45 @@ const styles = StyleSheet.create({
     bottom: 0,
     marginHorizontal: -s(10),
   },
+  imageContainer: {
+    flex: 1,
+  },
+  imageFlex: {
+    flex: 1,
+  },
+  badgePill: {
+    position: 'absolute',
+    zIndex: 200,
+    top: vs(10),
+    left: s(10),
+    paddingHorizontal: s(6),
+    paddingVertical: vs(4),
+    borderRadius: s(999),
+    flexDirection: 'row',
+    gap: s(4),
+    borderWidth: StyleSheet.hairlineWidth,
+  },
+  badgeText: {
+    fontSize: s(12),
+    lineHeight: vs(12),
+    letterSpacing: -0.2,
+  },
   content: {
     paddingTop: vs(2),
-    paddingHorizontal: s(3),
     maxHeight: vs(79),
   },
   priceClamp: {
-    height: vs(20),
     overflow: 'hidden',
   },
-  priceText: {
-    fontSize: 16,
-    lineHeight: vs(18),
-    letterSpacing: -0.6,
-  },
   titleClamp: {
-    minHeight: vs(36),
+    marginVertical: vs(4),
     overflow: 'hidden',
   },
   titleText: {
-    fontSize: 14,
+    fontSize: ms(16),
     letterSpacing: -0.6,
-    lineHeight: vs(14),
+    lineHeight: vs(16),
+    textTransform: 'capitalize',
   },
   subtitleClamp: {
     height: vs(16),

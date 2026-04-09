@@ -19,6 +19,7 @@ export type HomeOfferCardFeaturedProps = {
   item: HomeSectionItem;
   onPress: () => void;
   testID: string;
+  chipLabel: string;
   ctaLabel: string;
 };
 
@@ -28,6 +29,7 @@ export const HomeOfferCardFeatured = memo(function HomeOfferCardFeatured({
   item,
   onPress,
   testID,
+  chipLabel,
   ctaLabel,
 }: HomeOfferCardFeaturedProps) {
   const { colors } = useTheme<AppRestyleTheme>();
@@ -45,7 +47,6 @@ export const HomeOfferCardFeatured = memo(function HomeOfferCardFeatured({
     [cardHeight, cardWidth, colors],
   );
 
-  const chipLabel = item.badge?.trim() ? item.badge : 'Для бизнеса';
   const imageSource = (item.image ?? fallbackImage) as ImageSourcePropType;
 
   return (
@@ -77,7 +78,7 @@ export const HomeOfferCardFeatured = memo(function HomeOfferCardFeatured({
             {item.title}
           </Typography>
 
-          <Pressable onPress={onPress} style={themed.cta}>
+          <Pressable accessibilityRole='button' onPress={onPress} style={themed.cta}>
             <Typography
               weight='regular'
               style={[homeOfferCardFeaturedStaticStyles.ctaTypography, themed.ctaLabel]}

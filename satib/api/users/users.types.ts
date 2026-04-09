@@ -85,6 +85,11 @@ export type UpdateUserPayload = Partial<{
   state: string | null;
   zip: string | null;
   lang: UserMeLang;
+  /**
+   * Аватары пользователя. На бекенде это поле уже присутствует в GET /users/me (`avatars`),
+   * но UpdateUserDto в Swagger пока не опубликован — поэтому держим как draft-расширение.
+   */
+  avatars: UserAvatarDto[];
 }>;
 
 export type UserMeBalanceSelect = 'all' | 'bonuses' | 'balance' | 'transactions';

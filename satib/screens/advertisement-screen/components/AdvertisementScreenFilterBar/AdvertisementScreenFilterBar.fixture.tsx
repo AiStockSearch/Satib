@@ -8,6 +8,7 @@ export default {
     <AdvertisementScreenFilterBar
       sortSectionTitle='Сортировать по'
       sortCurrentLabel='Новые'
+      selectedSortId='new'
       onPressOpenSortModal={() => undefined}
       searchValue=''
       onSearchChange={() => undefined}
@@ -20,6 +21,7 @@ export default {
     <AdvertisementScreenFilterBar
       sortSectionTitle='Сортировать по'
       sortCurrentLabel='Релевантные'
+      selectedSortId='old'
       onPressOpenSortModal={() => undefined}
       searchValue='Алматы'
       onSearchChange={() => undefined}

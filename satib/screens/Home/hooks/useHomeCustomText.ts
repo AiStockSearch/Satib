@@ -32,6 +32,9 @@ export function useHomeCustomText(): HomeCustomText {
         fallbackTitle: i18n._(t`Объявление`),
         urgentBadge: i18n._(t`Срочно`),
         highlightedBadge: i18n._(t`Топ`),
+        negotiablePriceLabel: i18n._(t`Договорная`),
+        exchangePriceLabel: i18n._(t`Обмен`),
+        freePriceLabel: i18n._(t`Бесплатно`),
       },
       pushPromptCopy: {
         fallbackTitle: i18n._(t`Новое уведомление`),

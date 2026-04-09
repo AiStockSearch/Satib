@@ -66,15 +66,30 @@ function createBaseStyles() {
     buttonBase: {
       alignItems: 'center',
       justifyContent: 'center',
-      marginTop: vs(2),
     },
     content: {
       flexDirection: 'row',
-      flex:1,
-      // flexWrap: 'wrap',
+      flex: 1,
       alignItems: 'center',
       justifyContent: 'center',
       gap: s(10),
+    },
+    fullWidth: {
+      width: '100%',
+    },
+    flex: {
+      flex: 1,
+    },
+    labelContainer: {
+      flexGrow: 1,
+      minWidth: 0,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    label: {
+      textAlign: 'center',
+      lineHeight: vs(14),
+      fontSize: ms(14),
     },
   });
 }
@@ -125,6 +140,18 @@ export function CtaButton({
       disabledOpacity: {
         opacity: v.disabledOpacity,
       },
+      labelLoading: {
+        opacity: 0.9,
+      },
+      labelColor: {
+        color: v.label,
+      },
+      labelColorPressed: {
+        color: v.labelPressed,
+      },
+      labelColorDisabled: {
+        color: v.labelDisabled,
+      },
     });
   }, [
     sizeTokens.borderRadius,
@@ -134,6 +161,9 @@ export function CtaButton({
     v.bg,
     v.bgPressed,
     v.disabledOpacity,
+    v.label,
+    v.labelDisabled,
+    v.labelPressed,
   ]);
 
   const resolvedLabelColor = isDisabled ? v.labelDisabled : v.label;
@@ -147,18 +177,22 @@ export function CtaButton({
       onPress={onPress}
       style={({ pressed }) => [
         baseStyles.buttonBase,
-        flex ? { flex:1 } : undefined,
-        fullWidth ? { width:'100%' } : undefined,
+        flex ? baseStyles.flex : undefined,
+        fullWidth ? baseStyles.fullWidth : undefined,
         pressed && !isDisabled ? stateStyles.buttonPressed : stateStyles.button,
         isDisabled ? stateStyles.disabledOpacity : undefined,
       ]}
       testID={testID}
     >
       {({ pressed }) => {
-        const labelColor = isDisabled ? v.labelDisabled : pressed ? v.labelPressed : v.label;
+        const labelColorStyle = isDisabled
+          ? stateStyles.labelColorDisabled
+          : pressed
+            ? stateStyles.labelColorPressed
+            : stateStyles.labelColor;
         return (
           <View style={[baseStyles.content, stateStyles.content]}>
-            <View style={stateStyles.sideSlot}>
+            {loading || leftSlot ? <View style={stateStyles.sideSlot}>
               {loading ? (
                 <ActivityIndicator
                   testID={`${testID}.loader`}
@@ -169,19 +203,19 @@ export function CtaButton({
               ) : (
                 leftSlot ?? null
               )}
-            </View>
-            <View style={{minWidth:s(50)}}>
-            <Typography
-              variant={sizeTokens.labelVariant}
-              weight={sizeTokens.labelWeight}
-              style={{ opacity: loading ? 0.9 : 1, color: labelColor,lineHeight: vs(14), }}
-              numberOfLines={2}
+            </View> : null}
+            <View style={baseStyles.labelContainer}>
+              <Typography
+                variant={sizeTokens.labelVariant}
+                weight={sizeTokens.labelWeight}
+                style={[baseStyles.label, labelColorStyle, loading ? stateStyles.labelLoading : undefined]}
+                numberOfLines={2}
               >
                 {label}
               </Typography>
             </View>
 
-            <View style={stateStyles.sideSlot}>{rightSlot ?? null}</View>
+            {rightSlot ? <View style={stateStyles.sideSlot}>{rightSlot ?? null}</View> : null}
           </View>
         );
       }}

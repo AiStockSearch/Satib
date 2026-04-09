@@ -78,7 +78,7 @@ jest.mock('react-native-safe-area-context', () => {
 });
 
 import homeAccordionFixtures from '@/components/Organisms/HomeAccordionBlock/HomeAccordionBlock.fixture';
-import homeOfferCardFixtures from '@/components/Molecules/HomeOfferCard/HomeOfferCard.fixture';
+import homeOfferCardFixtures from '@/components/Molecules/HomeOfferCard/__fixtures__/HomeOfferCard.fixture';
 import homeSectionHeaderFixtures from '@/components/Molecules/HomeSectionHeader/HomeSectionHeader.fixture';
 import marketingContactsBlockFixtures from '@/components/Organisms/Marketing/MarketingContactsBlock/MarketingContactsBlock.fixture';
 import marketingContactsButtonFixtures from '@/components/Molecules/MarketingContactsButton/MarketingContactsButton.fixture';

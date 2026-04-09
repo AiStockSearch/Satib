@@ -10,7 +10,6 @@ import { HomeScreen } from '@/screens/Home/Home.connected';
 import { HomeSubcategoriesScreen } from '@/screens/HomeSubcategories';
 import { CategoryFiltersScreen } from '@/screens/CategoryFilters';
 import { CategoryFiltersMapPickerScreen } from '@/screens/CategoryFiltersMapPicker';
-import { RealEstateCategoryScreen } from '@/screens/RealEstateCategory';
 import type { AppStackParamList, ChatStackParamList, HomeStackParamList } from './types';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { ProfileScreen } from '@/screens/ProfileScreen';
@@ -30,6 +29,7 @@ import { MyWalletScreen } from '@/screens/MyWallet';
 import { CreateListingFlowStack } from '@/screens/CreateListing';
 import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
 const options = { headerShown: false };
+const navigatorContentStyle = { backgroundColor: HOME_HEADER_CHROME_BG } as const;
 
 const Stack = createNativeStackNavigator<AppStackParamList>();
 
@@ -74,17 +74,10 @@ const HomeStack = createNativeStackNavigator<HomeStackParamList>();
 const HomeRouteStack = () => {
   return (
     <HomeStack.Navigator
-    screenOptions={{
-      contentStyle: { backgroundColor: HOME_HEADER_CHROME_BG }
-    }}
+      screenOptions={{ contentStyle: navigatorContentStyle }}
     >
       <HomeStack.Screen name={APP_ROUTER.HomeFeed} component={HomeScreen} options={options} />
       <HomeStack.Screen name={APP_ROUTER.HomeSubcategories} component={HomeSubcategoriesScreen} options={options} />
-      <HomeStack.Screen
-        name={APP_ROUTER.RealEstateCategory}
-        component={RealEstateCategoryScreen}
-        options={options}
-      />
       <HomeStack.Screen
         name={APP_ROUTER.CategoryFilters}
         component={CategoryFiltersScreen}
@@ -101,9 +94,7 @@ const HomeRouteStack = () => {
 
 export function AppNavigator() {
   return (
-    <Stack.Navigator screenOptions={{
-      contentStyle: { backgroundColor: HOME_HEADER_CHROME_BG }
-    }}>
+    <Stack.Navigator screenOptions={{ contentStyle: navigatorContentStyle }}>
       <Stack.Screen name={APP_ROUTER.Home} component={HomeRouteStack} options={options} />
       <Stack.Screen name={APP_ROUTER.Profile} component={SettingsStack} options={options} />
       <Stack.Screen name={APP_ROUTER.Chats} component={ChatRouteStack} options={options} />

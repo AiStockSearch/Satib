@@ -1,0 +1,178 @@
+import type { AdListItemDto, AdPhotoDto, AdPaidStatusDto } from './ads.types';
+
+function pickStr(x: Record<string, unknown>, ...keys: string[]): string | null {
+  for (const k of keys) {
+    const v = x[k];
+    if (typeof v === 'string') {
+      const s = v.trim();
+      if (s) return s;
+    }
+    if (typeof v === 'number' && Number.isFinite(v)) {
+      return String(v);
+    }
+  }
+  return null;
+}
+
+function parseCategoryIdTrail(x: Record<string, unknown>): string[] | undefined {
+  const keys = ['categoryIdTrail', 'category_id_trail', 'category_ids', 'categoryIds', 'category_path'];
+  for (const k of keys) {
+    const v = x[k];
+    if (!Array.isArray(v)) continue;
+    const ids: string[] = [];
+    for (const it of v) {
+      if (typeof it === 'string') {
+        const t = it.trim();
+        if (t) ids.push(t);
+      } else if (it && typeof it === 'object' && !Array.isArray(it)) {
+        const id = pickStr(it as Record<string, unknown>, 'id', 'category_id', 'categoryId');
+        if (id) ids.push(id);
+      }
+    }
+    if (ids.length > 0) return ids;
+  }
+  return undefined;
+}
+
+function pickNum(x: Record<string, unknown>, ...keys: string[]): number | undefined {
+  for (const k of keys) {
+    const v = x[k];
+    if (typeof v === 'number' && Number.isFinite(v)) return v;
+    if (typeof v === 'string' && v.trim()) {
+      const n = Number(v);
+      if (Number.isFinite(n)) return n;
+    }
+  }
+  return undefined;
+}
+
+function normalizePhoto(raw: unknown): AdPhotoDto | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const p = raw as Record<string, unknown>;
+  const id = pickStr(p, 'id', 'photo_id', 'photoId');
+  const url = pickStr(p, 'url', 'photo_url', 'photoUrl', 'uri', 'src');
+  if (!id || !url) return null;
+  const pos = pickNum(p, 'position', 'order', 'sort_order', 'sortOrder') ?? 0;
+  return { id, url, position: Number.isFinite(pos) ? pos : 0 };
+}
+
+function normalizePaidItem(raw: unknown): AdPaidStatusDto | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const p = raw as Record<string, unknown>;
+  const id = pickStr(p, 'id') ?? 'unknown';
+  const code = pickStr(p, 'code') ?? '';
+  const activeFrom = pickStr(p, 'activeFrom', 'active_from') ?? '';
+  const activeUntil = pickStr(p, 'activeUntil', 'active_until') ?? '';
+  const status = pickStr(p, 'status') ?? '';
+  const autoRenew = Boolean(p.autoRenew ?? p.auto_renew);
+  const lastTickAt = pickStr(p, 'lastTickAt', 'last_tick_at');
+  return {
+    id,
+    code,
+    activeFrom,
+    activeUntil,
+    autoRenew,
+    status,
+    lastTickAt: lastTickAt ?? undefined,
+  };
+}
+
+/**
+ * Приводит элемент `GET /ads/my` (и аналоги) к `AdListItemDto`: camelCase + snake_case от бэка.
+ */
+export function normalizeAdListItemDto(raw: unknown): AdListItemDto | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const x = raw as Record<string, unknown>;
+  const id = pickStr(x, 'id');
+  if (!id) return null;
+
+  let latitude = pickNum(x, 'latitude', 'lat');
+  let longitude = pickNum(x, 'longitude', 'lng', 'lon');
+  let addressRaw = pickStr(x, 'addressRaw', 'address_raw', 'formatted_address', 'formattedAddress');
+  let address = pickStr(x, 'address');
+  let cityName = pickStr(x, 'city_name', 'cityName');
+  let regionName = pickStr(x, 'region_name', 'regionName');
+  const regionFlat = pickStr(x, 'region');
+
+  const loc = x.location;
+  if (loc && typeof loc === 'object' && !Array.isArray(loc)) {
+    const L = loc as Record<string, unknown>;
+    latitude = latitude ?? pickNum(L, 'latitude', 'lat');
+    longitude = longitude ?? pickNum(L, 'longitude', 'lng', 'lon');
+    addressRaw = addressRaw ?? pickStr(L, 'address_raw', 'addressRaw', 'address', 'formatted_address');
+    address = address ?? pickStr(L, 'address');
+    cityName = cityName ?? pickStr(L, 'city_name', 'cityName');
+    regionName = regionName ?? pickStr(L, 'region_name', 'regionName');
+  }
+
+  const photosRaw = x.photos ?? x.images ?? x.media;
+  const photos: AdPhotoDto[] = Array.isArray(photosRaw)
+    ? (photosRaw.map(normalizePhoto).filter(Boolean) as AdPhotoDto[])
+    : [];
+
+  const paidRaw = x.paidStatus ?? x.paid_status;
+  const paidStatus: AdPaidStatusDto[] = Array.isArray(paidRaw)
+    ? (paidRaw.map(normalizePaidItem).filter(Boolean) as AdPaidStatusDto[])
+    : [];
+
+  const attrs = x.attributes;
+  const attributes =
+    attrs && typeof attrs === 'object' && !Array.isArray(attrs) ? (attrs as Record<string, unknown>) : null;
+
+  const categoryIdFlat = pickStr(x, 'categoryId', 'category_id');
+  const subcategoryIdFlat = pickStr(
+    x,
+    'subcategoryId',
+    'subcategory_id',
+    'leafCategoryId',
+    'leaf_category_id',
+  );
+
+  const catObj = x.category;
+  const nestedCategoryId =
+    catObj && typeof catObj === 'object' && !Array.isArray(catObj)
+      ? pickStr(catObj as Record<string, unknown>, 'id')
+      : null;
+
+  const subcategoryId = subcategoryIdFlat ?? nestedCategoryId ?? undefined;
+  const categoryId = categoryIdFlat ?? undefined;
+
+  const category =
+    pickStr(x, 'category', 'category_name', 'categoryName') ??
+    (catObj && typeof catObj === 'object' && !Array.isArray(catObj)
+      ? pickStr(catObj as Record<string, unknown>, 'name', 'title', 'label')
+      : null);
+
+  const createdAt = pickStr(x, 'createdAt', 'created_at');
+  const categoryIdTrail = parseCategoryIdTrail(x);
+
+  return {
+    id,
+    title: pickStr(x, 'title'),
+    status: pickStr(x, 'status') ?? 'UNKNOWN',
+    autoBump: Boolean(x.autoBump ?? x.auto_bump),
+    paidStatus,
+    previewUrl: pickStr(x, 'previewUrl', 'preview_url'),
+    views: pickNum(x, 'views'),
+    price: pickNum(x, 'price'),
+    currency: pickStr(x, 'currency') ?? undefined,
+    createdAt: createdAt ?? undefined,
+    photos,
+    categoryId,
+    subcategoryId,
+    categoryIdTrail,
+    category: category ?? undefined,
+    description: pickStr(x, 'description'),
+    attributes: attributes ?? undefined,
+    isFree: Boolean(x.isFree ?? x.is_free),
+    isExchange: Boolean(x.isExchange ?? x.is_exchange),
+    isNegotiable: Boolean(x.isNegotiable ?? x.is_negotiable),
+    addressRaw: addressRaw ?? undefined,
+    address: address ?? undefined,
+    city_name: cityName ?? undefined,
+    region_name: regionName ?? undefined,
+    region: regionFlat ?? undefined,
+    latitude,
+    longitude,
+  };
+}

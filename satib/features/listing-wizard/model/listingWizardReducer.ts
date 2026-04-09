@@ -43,7 +43,8 @@ export function listingWizardReducer(state: ListingWizardState, action: ListingW
     case 'DRAFT_SET_CATEGORY_PATH': {
       const path = action.path;
       const categoryId = path[0]?.id ?? null;
-      const subcategoryId = path[1]?.id ?? null;
+      const leafId = path.length > 0 ? path[path.length - 1]?.id ?? null : null;
+      const subcategoryId = path.length > 1 ? leafId : null;
       return {
         ...state,
         draft: {
@@ -51,6 +52,8 @@ export function listingWizardReducer(state: ListingWizardState, action: ListingW
           categoryPath: [...path],
           categoryId,
           subcategoryId,
+          categoryIdTrail: null,
+          categoryBreadcrumbLabel: null,
           characteristics: {},
         },
       };

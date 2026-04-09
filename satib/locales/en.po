@@ -14,12 +14,6 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. js-lingui-explicit-id
-#: screens/CategoryFilters/utils/categoryFiltersVm.ts:9
-#: screens/HomeSubcategories/HomeSubcategories.connected.tsx:26
-msgid "Категория"
-msgstr ""
-
-#. js-lingui-explicit-id
 #: screens/CategoryFilters/utils/categoryFiltersVm.ts:6
 msgid "Фильтры"
 msgstr ""
@@ -32,6 +26,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: screens/CategoryFilters/utils/categoryFiltersVm.ts:8
 msgid "Показать 2 объявления"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: screens/CategoryFilters/utils/categoryFiltersVm.ts:9
+msgid "Категория"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -257,8 +256,8 @@ msgid "0"
 msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:130
-msgid "10 соток, коммуникации"
-msgstr ""
+#~ msgid "10 соток, коммуникации"
+#~ msgstr ""
 
 #: screens/About/hooks/useAboutCustomText.ts:116
 #: screens/Contacts/Contacts.connected.tsx:46
@@ -268,24 +267,24 @@ msgid ""
 msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:96
-msgid "120 м² • Центр"
-msgstr ""
+#~ msgid "120 м² • Центр"
+#~ msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:118
-msgid "3-комнатная квартира, 75 м²"
-msgstr ""
+#~ msgid "3-комнатная квартира, 75 м²"
+#~ msgstr ""
 
 #: screens/Profile/hooks/useProfileCustomText.ts:77
 msgid "5 объявлений"
 msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:92
-msgid "6 соток • Чирчик"
-msgstr ""
+#~ msgid "6 соток • Чирчик"
+#~ msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:88
-msgid "92 м² • 5 этаж • Ташкент"
-msgstr ""
+#~ msgid "92 м² • 5 этаж • Ташкент"
+#~ msgstr ""
 
 #: screens/About/hooks/useAboutCustomText.ts:103
 msgid "App Store"
@@ -436,8 +435,8 @@ msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:72
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:81
-msgid "Аренда"
-msgstr ""
+#~ msgid "Аренда"
+#~ msgstr ""
 
 #: screens/advertisement-screen/hooks/useAdvertisementStatusListItems.ts:21
 #: screens/Chats/hooks/useChatsCopy.ts:45
@@ -782,6 +781,7 @@ msgstr ""
 #: screens/About/hooks/useAboutCustomText.ts:61
 #: screens/Home/hooks/useHomeCustomText.ts:25
 #: screens/HomeScreen.tsx:23
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:29
 msgid "Главная"
 msgstr "Home"
 
@@ -836,6 +836,7 @@ msgstr "day"
 #~ msgstr "Details"
 
 #: screens/Home/hooks/useHomeCustomText.ts:28
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:32
 msgid "Для вас"
 msgstr ""
 
@@ -868,6 +869,7 @@ msgid "Добавьте минимум 3 фото"
 msgstr ""
 
 #: screens/Home/hooks/useHomeCustomText.ts:21
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:21
 msgid "Добавьте объявление"
 msgstr ""
 
@@ -889,20 +891,20 @@ msgid "Долгота"
 msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:124
-msgid "Дом 120 м² с участком"
-msgstr ""
+#~ msgid "Дом 120 м² с участком"
+#~ msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:92
-msgid "Дом с участком"
-msgstr ""
+#~ msgid "Дом с участком"
+#~ msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:78
-msgid "Дома"
-msgstr ""
+#~ msgid "Дома"
+#~ msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:69
-msgid "Дома и дачи"
-msgstr ""
+#~ msgid "Дома и дачи"
+#~ msgstr ""
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:96
 #: screens/Details/hooks/useDetailsCustomText.ts:101
@@ -950,8 +952,8 @@ msgstr ""
 #~ msgstr "Report submitted"
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:131
-msgid "За городом, охраняемый посёлок"
-msgstr ""
+#~ msgid "За городом, охраняемый посёлок"
+#~ msgstr ""
 
 #: screens/ChatDialog/ChatDialog.connected.tsx:331
 msgid "Заблокировать"
@@ -988,12 +990,14 @@ msgstr "Loading channels…"
 
 #: screens/ChatDialog/hooks/useChatDialogCustomText.ts:14
 #: screens/Home/hooks/useHomeCustomText.ts:17
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:17
 #: screens/Notifications/hooks/useNotificationsScreenCopy.ts:16
 msgid "Загрузка..."
 msgstr ""
 
 #: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:40
 #: screens/Home/hooks/useHomeCustomText.ts:39
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:43
 msgid "Загрузка…"
 msgstr ""
 
@@ -1027,9 +1031,9 @@ msgstr ""
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:236
 #: screens/Details/hooks/useDetailsCustomText.ts:84
 #: screens/Home/hooks/useHomeCustomText.ts:42
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:46
 #: screens/Notifications/hooks/useNotificationsScreenCopy.ts:20
 #: screens/Payments/components/PaymentsSearchModal/PaymentsSearchModal.tsx:59
-#: screens/RealEstateCategory/RealEstateCategory.connected.tsx:145
 msgid "Закрыть"
 msgstr "Close"
 
@@ -1170,13 +1174,13 @@ msgid "Категория:"
 msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:87
-msgid "Квартира в новостройке"
-msgstr ""
+#~ msgid "Квартира в новостройке"
+#~ msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:68
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:77
-msgid "Квартиры"
-msgstr ""
+#~ msgid "Квартиры"
+#~ msgstr ""
 
 #: screens/Reviews/hooks/useReviewsHubFlow.ts:176
 msgid "Когда покупатели оставят оценки, они появятся здесь."
@@ -1197,12 +1201,12 @@ msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:71
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:80
-msgid "Коммерция"
-msgstr ""
+#~ msgid "Коммерция"
+#~ msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:95
-msgid "Коммерческое помещение"
-msgstr ""
+#~ msgid "Коммерческое помещение"
+#~ msgstr ""
 
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:276
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:295
@@ -1456,6 +1460,7 @@ msgid "Наши ценности"
 msgstr ""
 
 #: screens/Home/hooks/useHomeCustomText.ts:19
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:19
 #: screens/Notifications/hooks/useNotificationsScreenCopy.ts:17
 msgid "Не надо печалиться, мы уже работаем над этим делом и готовим списки для отображения"
 msgstr ""
@@ -1489,8 +1494,8 @@ msgstr ""
 msgid "Не удалось загрузить аватар"
 msgstr ""
 
-#: screens/advertisement-screen/hooks/useAdvertisementScreenViewModel.ts:99
-#: screens/advertisement-screen/hooks/useAdvertisementScreenViewModel.ts:192
+#: screens/advertisement-screen/hooks/useAdvertisementScreenViewModel.ts:98
+#: screens/advertisement-screen/hooks/useAdvertisementScreenViewModel.ts:191
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:154
 msgid "Не удалось загрузить данные объявления"
 msgstr ""
@@ -1623,8 +1628,8 @@ msgid "Неверная категория"
 msgstr "Wrong category"
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:135
-msgid "Недвижимость"
-msgstr ""
+#~ msgid "Недвижимость"
+#~ msgstr ""
 
 #: screens/Details/hooks/useDetailsCustomText.ts:25
 msgid "Недопустимый контент"
@@ -1686,25 +1691,24 @@ msgid "Ничего не найдено"
 msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:106
-msgid "Новое"
-msgstr ""
+#~ msgid "Новое"
+#~ msgstr ""
 
 #: screens/Home/hooks/useHomeCustomText.ts:37
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:41
 msgid "Новое уведомление"
 msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:73
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:82
-msgid "Новостройки"
-msgstr ""
+#~ msgid "Новостройки"
+#~ msgstr ""
 
 #: components/Modal/SortingModal/SortingModal.connected.tsx:29
 #: screens/advertisement-screen/hooks/useAdvertisementSortLabels.ts:22
 #: screens/advertisement-screen/hooks/useAdvertisementSortLabels.ts:28
 #: screens/Payments/Payments.connected.tsx:165
 #: screens/Payments/Payments.connected.tsx:178
-#: screens/RealEstateCategory/RealEstateCategory.connected.tsx:30
-#: screens/RealEstateCategory/RealEstateCategory.connected.tsx:40
 msgid "Новые"
 msgstr ""
 
@@ -1713,6 +1717,7 @@ msgid "Новые объявления не найдены"
 msgstr ""
 
 #: screens/Home/hooks/useHomeCustomText.ts:22
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:22
 msgid "Новые объявления появятся позже в этом разделе после модерации и утверждения"
 msgstr ""
 
@@ -1764,6 +1769,7 @@ msgid "Общая сумма"
 msgstr ""
 
 #: screens/Home/hooks/useHomeCustomText.ts:32
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:36
 msgid "Объявление"
 msgstr ""
 
@@ -1902,6 +1908,7 @@ msgid "Откройте код этого экрана:"
 msgstr "Open up the code for this screen:"
 
 #: screens/Home/hooks/useHomeCustomText.ts:38
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:42
 msgid "Откройте список уведомлений, чтобы увидеть детали."
 msgstr ""
 
@@ -1961,13 +1968,12 @@ msgid "Отправить отзыв"
 msgstr ""
 
 #: components/Modal/SortingModal/SortingModal.connected.tsx:32
-#: screens/RealEstateCategory/RealEstateCategory.connected.tsx:33
 msgid "Отрицательные"
 msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:129
-msgid "Офис 45 м²"
-msgstr ""
+#~ msgid "Офис 45 м²"
+#~ msgstr ""
 
 #: components/Modal/CreateReviewModal/CreateReviewModal.connected.tsx:35
 msgid "Оценка"
@@ -2028,6 +2034,7 @@ msgid "Перейти"
 msgstr "Go"
 
 #: screens/Home/hooks/useHomeCustomText.ts:41
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:45
 msgid "Перейти в ленту"
 msgstr "Go to notification feed"
 
@@ -2083,6 +2090,7 @@ msgid "Повторить"
 msgstr "Retry"
 
 #: screens/Home/hooks/useHomeCustomText.ts:26
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:30
 msgid "Подборки по категориям и рекомендации"
 msgstr ""
 
@@ -2142,6 +2150,7 @@ msgstr "Call"
 #~ msgstr "Later"
 
 #: screens/Home/hooks/useHomeCustomText.ts:13
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:13
 #: wrapper/AppHeader/AppHeader.tsx:87
 msgid "Поиск"
 msgstr "Search"
@@ -2183,6 +2192,7 @@ msgstr ""
 #: components/Molecules/SortSelectWithSearch/SortSelectWithSearch.tsx:166
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:219
 #: screens/Home/hooks/useHomeCustomText.ts:14
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:14
 #: screens/NotFound/NotFound.connected.tsx:14
 #: wrapper/AppHeader/AppHeader.tsx:88
 msgid "Поиск..."
@@ -2216,7 +2226,6 @@ msgid "Политики конфиденциальности."
 msgstr ""
 
 #: components/Modal/SortingModal/SortingModal.connected.tsx:31
-#: screens/RealEstateCategory/RealEstateCategory.connected.tsx:32
 msgid "Положительные"
 msgstr ""
 
@@ -2225,6 +2234,7 @@ msgid "Получаем ваши объявления"
 msgstr ""
 
 #: screens/Home/hooks/useHomeCustomText.ts:40
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:44
 msgid "Получаем текст уведомления…"
 msgstr ""
 
@@ -2295,17 +2305,17 @@ msgid "Попробуйте снова через несколько секун�
 msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:90
-msgid "Популярное"
-msgstr ""
+#~ msgid "Популярное"
+#~ msgstr ""
 
 #: screens/Home/hooks/useHomeCustomText.ts:27
-#: screens/RealEstateCategory/RealEstateCategory.connected.tsx:137
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:31
 msgid "Популярные предложения"
 msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:104
-msgid "Посёлок • охрана"
-msgstr ""
+#~ msgid "Посёлок • охрана"
+#~ msgstr ""
 
 #: screens/ChatDialog/ChatDialog.connected.tsx:329
 msgid "После блокировки вы больше не сможете получать сообщения от этого пользователя"
@@ -2341,6 +2351,7 @@ msgid "Предпросмотр"
 msgstr ""
 
 #: screens/Home/hooks/useHomeCustomText.ts:45
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:49
 msgid "Предыдущее уведомление"
 msgstr ""
 
@@ -2538,7 +2549,7 @@ msgid "Рекламировать"
 msgstr "Promote"
 
 #: screens/Home/hooks/useHomeCustomText.ts:29
-#: screens/RealEstateCategory/RealEstateCategory.connected.tsx:139
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:33
 msgid "Рекомендации для вас"
 msgstr ""
 
@@ -2553,7 +2564,6 @@ msgstr ""
 #: components/Modal/SortingModal/SortingModal.connected.tsx:33
 #: screens/advertisement-screen/hooks/useAdvertisementSortLabels.ts:19
 #: screens/advertisement-screen/hooks/useAdvertisementSortLabels.ts:30
-#: screens/RealEstateCategory/RealEstateCategory.connected.tsx:34
 msgid "С фото"
 msgstr ""
 
@@ -2610,8 +2620,8 @@ msgid "Скачивайте приложение!"
 msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:98
-msgid "Скидка"
-msgstr ""
+#~ msgid "Скидка"
+#~ msgstr ""
 
 #: components/Modal/PaymentMethodModal/PaymentMethodModal.connected.tsx:70
 #: components/Modal/PaymentMethodModal/PaymentMethodModal.connected.tsx:77
@@ -2630,6 +2640,7 @@ msgid "Скрыть"
 msgstr ""
 
 #: screens/Home/hooks/useHomeCustomText.ts:46
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:50
 msgid "Следующее уведомление"
 msgstr ""
 
@@ -2653,12 +2664,12 @@ msgstr ""
 msgid "Служба поддержки"
 msgstr ""
 
-#: screens/CategoryFilters/CategoryFilters.connected.tsx:109
+#: screens/CategoryFilters/CategoryFilters.connected.tsx:132
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:155
 msgid "Сначала выберите категорию"
 msgstr ""
 
-#: screens/CategoryFilters/CategoryFilters.connected.tsx:112
+#: screens/CategoryFilters/CategoryFilters.connected.tsx:135
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:156
 msgid "Сначала выберите полный путь категории"
 msgstr ""
@@ -2684,7 +2695,7 @@ msgstr ""
 msgid "Сообщения"
 msgstr ""
 
-#: screens/RealEstateCategory/RealEstateCategory.connected.tsx:141
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:25
 msgid "Сортировать"
 msgstr ""
 
@@ -2696,7 +2707,6 @@ msgid "Сортировать по"
 msgstr ""
 
 #: screens/advertisement-screen/components/AdvertisementSortModal/AdvertisementSortModal.tsx:66
-#: screens/RealEstateCategory/RealEstateCategory.connected.tsx:144
 msgid "Сортировка"
 msgstr ""
 
@@ -2745,6 +2755,7 @@ msgid "Спросите у продавца"
 msgstr "Ask the seller"
 
 #: screens/Home/hooks/useHomeCustomText.ts:33
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:37
 msgid "Срочно"
 msgstr ""
 
@@ -2753,7 +2764,6 @@ msgstr ""
 #: screens/advertisement-screen/hooks/useAdvertisementSortLabels.ts:29
 #: screens/Payments/Payments.connected.tsx:166
 #: screens/Payments/Payments.connected.tsx:175
-#: screens/RealEstateCategory/RealEstateCategory.connected.tsx:31
 msgid "Старые"
 msgstr ""
 
@@ -2763,8 +2773,8 @@ msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:100
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:128
-msgid "Студия у метро"
-msgstr ""
+#~ msgid "Студия у метро"
+#~ msgstr ""
 
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:264
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:307
@@ -2789,20 +2799,20 @@ msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:103
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:131
-msgid "Таунхаус"
-msgstr ""
+#~ msgid "Таунхаус"
+#~ msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:119
-msgid "Ташкент, Алмазарский р-н"
-msgstr ""
+#~ msgid "Ташкент, Алмазарский р-н"
+#~ msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:129
-msgid "Ташкент, бизнес-центр"
-msgstr ""
+#~ msgid "Ташкент, бизнес-центр"
+#~ msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:128
-msgid "Ташкент, Юнусабад"
-msgstr ""
+#~ msgid "Ташкент, Юнусабад"
+#~ msgstr ""
 
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:266
 #: screens/SignInPassword/SignInPassword.connected.tsx:52
@@ -2823,6 +2833,7 @@ msgid "Товар недоступен"
 msgstr "Item unavailable"
 
 #: screens/Home/hooks/useHomeCustomText.ts:34
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:38
 msgid "Топ"
 msgstr ""
 
@@ -2857,9 +2868,9 @@ msgstr ""
 
 #: screens/Chats/hooks/useChatsCopy.ts:36
 #: screens/Home/hooks/useHomeHeaderActions.ts:23
+#: screens/HomeSubcategories/hooks/useHomeHeaderActions.ts:23
 #: screens/Notifications/hooks/useNotificationsScreenCopy.ts:13
 #: screens/Profile/hooks/useProfileCustomText.ts:53
-#: screens/RealEstateCategory/RealEstateCategory.connected.tsx:171
 msgid "Уведомления"
 msgstr ""
 
@@ -2994,19 +3005,19 @@ msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:70
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:79
-msgid "Участки"
-msgstr ""
+#~ msgid "Участки"
+#~ msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:130
-msgid "Участок ИЖС"
-msgstr ""
+#~ msgid "Участок ИЖС"
+#~ msgstr ""
 
 #: screens/Chats/hooks/useChatsCopy.ts:40
 msgid "Фильтр чатов"
 msgstr ""
 
-#: screens/CategoryFilters/CategoryFilters.connected.tsx:152
-#: screens/RealEstateCategory/RealEstateCategory.connected.tsx:142
+#: screens/CategoryFilters/CategoryFilters.connected.tsx:175
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:26
 msgid "Фильтры"
 msgstr ""
 
@@ -3087,8 +3098,8 @@ msgid "Чаты, новые сообщения"
 msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:125
-msgid "Чирчик, 6 соток"
-msgstr ""
+#~ msgid "Чирчик, 6 соток"
+#~ msgstr ""
 
 #: screens/CreateListing/components/ListingPreviewWizard/connected.tsx:76
 #: screens/Details/hooks/useDetailsCustomText.ts:82
@@ -3136,8 +3147,8 @@ msgid "Этот поисковый запрос будет удалён из с�
 msgstr ""
 
 #: screens/RealEstateCategory/RealEstateCategory.connected.tsx:100
-msgid "Юнусабад • новый дом"
-msgstr ""
+#~ msgid "Юнусабад • новый дом"
+#~ msgstr ""
 
 #: screens/About/hooks/useAboutCustomText.ts:115
 #: screens/Contacts/Contacts.connected.tsx:45

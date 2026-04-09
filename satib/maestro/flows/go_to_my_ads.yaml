@@ -1,0 +1,19 @@
+appId: com.satib.app
+---
+# Навигация к экрану "Мои объявления" через Profile tab.
+# Контрактные testID:
+# - bottom-tab-Profile (AppBottomTabsTabButton)
+# - settings-row-my-advertisements (SettingsActionRowModel.id из profileMenu)
+- launchApp
+- tapOn:
+    id: "bottom-tab-Profile"
+- waitForAnimationToEnd
+- tapOn: "Личный кабинет"
+- waitForAnimationToEnd
+- assertVisible:
+    id: "profile-screen"
+- tapOn:
+    id: "settings-row-my-advertisements"
+- waitForAnimationToEnd
+- assertVisible:
+    id: "advertisement-search-modal-trigger"

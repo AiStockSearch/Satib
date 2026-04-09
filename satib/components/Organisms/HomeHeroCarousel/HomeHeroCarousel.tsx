@@ -51,7 +51,7 @@ export const HomeHeroCarousel = memo(function HomeHeroCarousel({
         }}
         renderItem={({ item }) => (
           <View style={[styles.page, pageStyle]}>
-            <HomeOfferCard item={item} variant='featured' onPress={() => onPressItem(item)} />
+            <HomeOfferCard item={item} variant='featured' chipLabel='Для бизнеса' ctaLabel='Подать заявку' onPress={() => onPressItem(item)} />
           </View>
         )}
       />

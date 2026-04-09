@@ -1,10 +1,10 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { useImagePicker } from '@/hooks/useImagePicker';
 
 type UseAvatarUploadParams = {
   initialUri: string | null;
-  onUriChange?: (uri: string | null) => void;
+  onUriChange?: (uri: string | null, meta?: { assetId?: string }) => void | Promise<void>;
 };
 
 export const useAvatarUpload = ({ initialUri, onUriChange }: UseAvatarUploadParams) => {
@@ -23,20 +23,26 @@ export const useAvatarUpload = ({ initialUri, onUriChange }: UseAvatarUploadPara
 
   const { isPicking, pickFromGallery, takeFromCamera } = useImagePicker(pickerOptions);
 
+  // Keep local state in sync with prop changes (e.g. after upload when parent replaces file:// with https://).
+  useEffect(() => {
+    if (isPicking) return;
+    setUri(initialUri);
+  }, [initialUri, isPicking]);
+
   const onPickFromGallery = useCallback(async () => {
     setIsSourceModalVisible(false);
-    const nextUri = await pickFromGallery();
-    if (nextUri === null) return;
-    setUri(nextUri);
-    onUriChange?.(nextUri);
+    const picked = await pickFromGallery();
+    if (picked === null) return;
+    setUri(picked.uri);
+    await onUriChange?.(picked.uri, { assetId: picked.assetId });
   }, [onUriChange, pickFromGallery]);
 
   const onPickFromCamera = useCallback(async () => {
     setIsSourceModalVisible(false);
-    const nextUri = await takeFromCamera();
-    if (nextUri === null) return;
-    setUri(nextUri);
-    onUriChange?.(nextUri);
+    const picked = await takeFromCamera();
+    if (picked === null) return;
+    setUri(picked.uri);
+    await onUriChange?.(picked.uri, { assetId: picked.assetId });
   }, [onUriChange, takeFromCamera]);
 
   const onPressOverlay = useCallback(() => {

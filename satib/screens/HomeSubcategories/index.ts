@@ -1,2 +1,3 @@
-export { HomeSubcategoriesScreen } from './HomeSubcategories.connected';
+export { HomeScreen } from './Home.connected';
+export { HomeScreen as HomeSubcategoriesScreen } from './Home.connected';
 

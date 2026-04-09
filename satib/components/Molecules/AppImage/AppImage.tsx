@@ -8,6 +8,19 @@ import { useTheme } from '@shopify/restyle';
 
 type AppImageStatus = 'loading' | 'success' | 'error';
 
+const DEFAULT_FALLBACK_SOURCE = require('@/assets/images/downloadImage.png');
+
+function isValidImageSource(source: ImageSourcePropType): boolean {
+  if (!source) return false;
+  if (typeof source === 'number') return true;
+  if (Array.isArray(source)) return source.length > 0;
+  // React Native image source object: { uri?: string }
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const uri = (source as any)?.uri;
+  if (typeof uri !== 'string') return false;
+  return uri.trim().length > 0;
+}
+
 export type AppImageProps = Omit<ExpoImageProps, 'source' | 'style'> & {
   source?: ImageSourcePropType | ImageSourcePropType[];
   fallbackSource?: ImageSourcePropType;
@@ -28,7 +41,7 @@ export type AppImageProps = Omit<ExpoImageProps, 'source' | 'style'> & {
 export const AppImage = forwardRef<React.ElementRef<typeof ExpoImage>, AppImageProps>(function AppImage(
   {
     source,
-    fallbackSource,
+    fallbackSource: fallbackSourceProp,
     containerStyle,
     imageStyle,
     backgroundColor = 'rgb(241,242,244)',
@@ -56,6 +69,8 @@ export const AppImage = forwardRef<React.ElementRef<typeof ExpoImage>, AppImageP
   
   backgroundColor = colors.homeOfferGridImagePlaceholderBg;
 
+  const fallbackSource = fallbackSourceProp ?? DEFAULT_FALLBACK_SOURCE;
+
   const statusLabel = useMemo(() => {
     if (!showStatusLabel) return null;
     const defaults: Record<AppImageStatus, string> = {
@@ -69,10 +84,10 @@ export const AppImage = forwardRef<React.ElementRef<typeof ExpoImage>, AppImageP
 
   const normalizedSources = useMemo(() => {
     if (Array.isArray(source)) {
-      const filtered = source.filter(Boolean);
+      const filtered = source.filter(isValidImageSource);
       return filtered;
     }
-    return source ? [source] : [];
+    return source && isValidImageSource(source) ? [source] : [];
   }, [source]);
   const hasCarousel = normalizedSources.length > 1;
 
@@ -95,8 +110,8 @@ export const AppImage = forwardRef<React.ElementRef<typeof ExpoImage>, AppImageP
 
   const resolvedSource = useMemo(() => {
     const activeSource = normalizedSources[currentIndex];
-    if (!activeSource) return undefined;
-    if (useFallback && fallbackSource) return fallbackSource;
+    if (!activeSource) return fallbackSource;
+    if (useFallback) return fallbackSource;
     return activeSource;
   }, [currentIndex, fallbackSource, normalizedSources, useFallback]);
 

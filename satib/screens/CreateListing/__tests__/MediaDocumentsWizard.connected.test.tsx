@@ -6,6 +6,7 @@ import { renderWithRestyle } from '@/test-utils/renderWithRestyle';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 
 import { MediaDocumentsWizard } from '../components/MediaDocumentsWizard/connected';
+import { listingStep3Copy as copy } from './fixtures/createListingStep3Copy';
 
 jest.mock('@/hooks/useMediaPicker', () => ({
   useMediaPicker: () => ({
@@ -16,22 +17,6 @@ jest.mock('@/hooks/useMediaPicker', () => ({
     takeVideoFromCamera: async () => null,
   }),
 }));
-
-const copy = {
-  title: 'Фотографии',
-  hint: 'Первое фото будет на обложке объявления. Перетащите, чтобы изменить порядок',
-  photosPickLabel: 'Выберите минимум 3 фото',
-  photosPickHint: 'Минимальный размер 200×200, форматы .jpeg.jpg.heic.png, до 20 МБ',
-  videoPickLabel: 'Добавьте видеообзор',
-  videoPickHint: 'MP4 · до 67 сек · до 1080p · автооптимизация',
-  closeLabel: 'Закрыть',
-  cameraLabel: 'Камера',
-  galleryLabel: 'Библиотека фотографий',
-  videoCameraLabel: 'Камера',
-  videoGalleryLabel: 'Галерея видео',
-  removeLabel: 'Удалить',
-  compressingLabel: 'Обработка…',
-};
 
 describe('MediaDocumentsWizard', () => {
   it('renders empty state', () => {
@@ -78,6 +63,40 @@ describe('MediaDocumentsWizard', () => {
 
     fireEvent.press(getByTestId('listing-wizard-step3-photo-remove-0'));
     expect(onRemovePhotoAt).toHaveBeenCalledWith(0);
+  });
+
+  it('does not include empty placeholder in reorder callback', () => {
+    const onReorderPhotos = jest.fn();
+    const p1 = createLocalMediaItem({ kind: 'photo', localUri: 'file://a.jpg', meta: { kind: 'photo', uri: 'file://a.jpg' } });
+    const p2 = createLocalMediaItem({ kind: 'photo', localUri: 'file://b.jpg', meta: { kind: 'photo', uri: 'file://b.jpg' } });
+    const mediaById: ListingWizardDraft['mediaById'] = { [p1.id]: p1, [p2.id]: p2 };
+
+    const { getByTestId } = renderWithRestyle(
+      <LinguiProvider>
+        <MediaDocumentsWizard
+          photoIds={[p1.id, p2.id]}
+          videoIds={[]}
+          mediaById={mediaById}
+          onAddPhotos={() => undefined}
+          onRemovePhotoAt={() => undefined}
+          onReorderPhotos={onReorderPhotos}
+          onAddVideo={() => undefined}
+          onRemoveVideoAt={() => undefined}
+          copy={copy}
+        />
+      </LinguiProvider>,
+    );
+
+    const list = getByTestId('listing-wizard-step3-photos-draggable');
+    fireEvent(list, 'onDragEnd', {
+      data: [
+        { kind: 'tile', tile: { id: p2.id, index: 0, uri: 'file://b.jpg', accessibilityLabel: '' } },
+        { kind: 'add' },
+        { kind: 'tile', tile: { id: p1.id, index: 1, uri: 'file://a.jpg', accessibilityLabel: '' } },
+      ],
+    });
+
+    expect(onReorderPhotos).toHaveBeenCalledWith([p2.id, p1.id]);
   });
 });
 

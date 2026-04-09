@@ -1,4 +1,5 @@
 import type { SettingsActionRowModel } from '@/components/Molecules/SettingsActionRow';
+import type { RoutesWithoutParams } from '@/navigation/types.helpers';
 
 type ProfileRowTemplate = Pick<SettingsActionRowModel, 'id' | 'leftIcon' | 'badgeCount'> & {
   labelKey:
@@ -15,7 +16,7 @@ type ProfileRowTemplate = Pick<SettingsActionRowModel, 'id' | 'leftIcon' | 'badg
     | 'help'
     | 'logout';
   valueKey?: 'balance' | 'bonuses' | 'packageLeft';
-  navigateTo?: string;
+  navigateTo?: RoutesWithoutParams;
 };
 
 export const PROFILE_HEADER_DEFAULTS = {
@@ -57,7 +58,7 @@ export const PROFILE_ACTION_ROW_TEMPLATES: ProfileRowTemplate[] = [
     id: 'messages',
     labelKey: 'messages',
     leftIcon: { ios: 'bubble.left', android: 'chat', web: 'chat' } as any,
-    navigateTo: 'Chats',
+    navigateTo: 'Chats' as unknown as RoutesWithoutParams,
   },
   {
     id: 'notifications',

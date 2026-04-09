@@ -1,8 +1,6 @@
-appId: com.anonymous.satib
+appId: com.satib.app
 ---
-- launchApp
-- tapOn:
-    id: "settings-row-payments"
+- runFlow: flows/go_to_my_ads.yaml
 - assertVisible:
     id: "advertisement-filter"
 - tapOn:

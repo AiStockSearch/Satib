@@ -1,0 +1,138 @@
+import React from 'react';
+import { StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { vs } from 'react-native-size-matters';
+
+import { HomeRecommendationsLoadMore } from '@/components/Organisms/HomeRecommendationsLoadMore';
+import { BlocksSectionList } from '@/components/Organisms/BlocksSectionList';
+import { ScreenOverlayState, type ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState';
+import { AppHeader } from '@/wrapper/AppHeader';
+import { buildHomeOverlayMode } from '@/screens/Home/hooks/buildHomeOverlayMode';
+import { createHomeBlocksRenderers } from './components/HomeBlocksRenderers';
+import { HOME_BLOCK_IDS, HOME_BLOCK_KINDS_SUBCATEGORIES } from './homeBlocksConfig';
+
+import type { HomeBlock, HomeViewProps } from './Home.view-props.types';
+
+export function HomeView({
+  vm,
+  copy,
+  headerCopy,
+  subcategoriesSectionTitle,
+  subcategoriesToolbarCopy,
+  onPressSortToolbar,
+  onPressFiltersToolbar,
+  searchQuery,
+  onChangeSearchQuery,
+  isInitialLoading = false,
+  isRefreshing = false,
+  isAllEmpty = false,
+  canLoadMoreRecommendations = false,
+  onLoadMoreRecommendations,
+  onRetryAll,
+  status,
+  onPressSearchMenu,
+  onPressItem,
+  onPressCategory,
+  appHeaderRightActions,
+}: HomeViewProps) {
+  const insets = useSafeAreaInsets();
+
+  const blocks = React.useMemo(
+    () => HOME_BLOCK_KINDS_SUBCATEGORIES.map((kind) => ({ kind, id: HOME_BLOCK_IDS[kind] })) as HomeBlock[],
+    []
+  );
+
+  const dynamicStyles = React.useMemo(
+    () =>
+      StyleSheet.create({
+        footerSpacer: { height: insets.bottom + vs(30) },
+      }),
+    [insets.bottom]
+  );
+
+  const renderers = React.useMemo(
+    () =>
+      createHomeBlocksRenderers({
+        vm,
+        status,
+        subcategoriesSectionTitle,
+        subcategoriesToolbarCopy,
+        onPressCategory,
+        onPressItem,
+        onPressSortToolbar,
+        onPressFiltersToolbar,
+      }),
+    [
+      onPressCategory,
+      onPressFiltersToolbar,
+      onPressItem,
+      onPressSortToolbar,
+      status,
+      subcategoriesSectionTitle,
+      subcategoriesToolbarCopy,
+      vm,
+    ]
+  );
+
+  const overlayMode: ScreenOverlayMode = buildHomeOverlayMode({ isAllEmpty, isInitialLoading, isRefreshing });
+
+  return (
+    <View style={styles.container} testID='home-subcategories-screen'>
+      <AppHeader
+        mode='search'
+        variant='light'
+        title={headerCopy.searchTitle}
+        testID='home-subcategories-app-header'
+        searchQuery={searchQuery}
+        onChangeSearchQuery={onChangeSearchQuery}
+        searchPlaceholder={headerCopy.searchPlaceholder}
+        searchInputTestID='home-subcategories-search-input'
+        searchMenuButtonTestID='home-subcategories-search-menu'
+        onPressSearchMenu={onPressSearchMenu}
+        rightActions={appHeaderRightActions}
+      />
+      <View style={styles.content}>
+        <ScreenOverlayState mode={overlayMode} copy={copy} onRetry={onRetryAll}>
+          <BlocksSectionList
+            testID='home-subcategories-section-list'
+            blocks={blocks}
+            contentContainerStyle={styles.listContent}
+            stickySectionHeadersEnabled={false}
+            showsVerticalScrollIndicator={false}
+            initialNumToRender={8}
+            windowSize={5}
+            renderers={renderers}
+            listFooter={
+              <View style={styles.footerWrap}>
+                <HomeRecommendationsLoadMore
+                  visible={
+                    canLoadMoreRecommendations && !status.recommendations.isError && !status.recommendations.isEmpty
+                  }
+                  onPress={onLoadMoreRecommendations}
+                />
+                <View style={dynamicStyles.footerSpacer} />
+              </View>
+            }
+          />
+        </ScreenOverlayState>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  content: {
+    flex: 1,
+    position: 'relative',
+  },
+  listContent: {
+    paddingBottom: 28,
+  },
+  footerWrap: {
+    flex: 1,
+  },
+});
+

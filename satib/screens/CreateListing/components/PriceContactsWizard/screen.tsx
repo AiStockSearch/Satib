@@ -7,7 +7,6 @@ import { Typography } from '@/components/Typography';
 import { CtaButton } from '@/components/Molecules/CtaButton';
 
 import type { PriceContactsWizardMode, PriceContactsWizardViewProps } from './types';
-import { vs } from '@/utils/scale';
 
 function buttonVariantByActive(isActive: boolean) {
   return isActive ? 'neutralSolid' : 'whiteSolid';
@@ -18,6 +17,14 @@ export function PriceContactsWizardView(props: PriceContactsWizardViewProps) {
 
   const priceEditable = useMemo(() => mode === 'price' && !negotiable, [mode, negotiable]);
   const showPriceField = useMemo(() => mode === 'price', [mode]);
+  const showNegotiableToggle = useMemo(() => mode === 'price', [mode]);
+  const modeHintText = useMemo(() => {
+    if (mode === 'free') return copy.modeHintFree ?? '';
+    if (mode === 'exchange') return copy.modeHintExchange ?? '';
+    // mode === 'price'
+    if (negotiable) return copy.modeHintNegotiable ?? '';
+    return copy.modeHintPrice ?? '';
+  }, [copy.modeHintExchange, copy.modeHintFree, copy.modeHintNegotiable, copy.modeHintPrice, mode, negotiable]);
 
   return (
     <ScrollView contentContainerStyle={styles.root} testID="listing-wizard-step5-root">
@@ -50,25 +57,32 @@ export function PriceContactsWizardView(props: PriceContactsWizardViewProps) {
         />
       </View>
 
-        {showPriceField ? (
-          <AppTextField
-            testID="listing-wizard-step5-price"
-            inputTestID="listing-wizard-step5-price.input"
-            label={copy.priceLabel}
-            value={priceAmount}
-            placeholder={copy.pricePlaceholder}
-            onChangeText={onChangePriceAmount}
-            editable={priceEditable}
-            rightAccessory={
-              <Typography style={styles.currencyText} testID="listing-wizard-step5-price.currency">
-                {copy.currencySuffix}
-              </Typography>
-            }
-            inputProps={{ keyboardType: 'numeric' }}
-          />
-        ) : null}
+      {modeHintText ? (
+        <Typography style={styles.modeHintText} testID="listing-wizard-step5-mode-hint">
+          {modeHintText}
+        </Typography>
+      ) : null}
 
-        <View style={[styles.row,{marginTop: vs(12)}]} testID="listing-wizard-step5-negotiable-row">
+      {showPriceField ? (
+        <AppTextField
+          testID="listing-wizard-step5-price"
+          inputTestID="listing-wizard-step5-price.input"
+          label={copy.priceLabel}
+          value={priceAmount}
+          placeholder={copy.pricePlaceholder}
+          onChangeText={onChangePriceAmount}
+          editable={priceEditable}
+          rightAccessory={
+            <Typography style={styles.currencyText} testID="listing-wizard-step5-price.currency">
+              {copy.currencySuffix}
+            </Typography>
+          }
+          inputProps={{ keyboardType: 'numeric' }}
+        />
+      ) : null}
+
+      {showNegotiableToggle ? (
+        <View style={[styles.row, styles.negotiableRow]} testID="listing-wizard-step5-negotiable-row">
           <Typography style={styles.rowLabel} weight="semibold" testID="listing-wizard-step5-negotiable-label">
             {copy.negotiableLabel}
           </Typography>
@@ -76,9 +90,9 @@ export function PriceContactsWizardView(props: PriceContactsWizardViewProps) {
             testID="listing-wizard-step5-negotiable"
             value={negotiable}
             onValueChange={onToggleNegotiable}
-            disabled={mode !== 'price'}
           />
         </View>
+      ) : null}
     </ScrollView>
   );
 }

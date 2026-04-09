@@ -1,6 +1,10 @@
 import React from 'react';
 
-import { ResilientBlockShell, type ResilientBlockShellStatus } from '@/components/Organisms/ResilientBlockShell';
+import {
+  ResilientBlockShell,
+  type ResilientBlockShellPolicy,
+  type ResilientBlockShellStatus,
+} from '@/components/Organisms/ResilientBlockShell';
 
 export function createResilientShellRenderer(params: {
   blockId: string;
@@ -8,6 +12,10 @@ export function createResilientShellRenderer(params: {
   loadingMinHeight?: number;
   status: ResilientBlockShellStatus;
   renderContent: () => React.ReactElement;
+  emptyPolicy?: ResilientBlockShellPolicy;
+  errorPolicy?: ResilientBlockShellPolicy;
+  renderEmpty?: () => React.ReactElement;
+  renderError?: () => React.ReactElement;
 }): () => React.ReactElement | null {
   return () => (
     <ResilientBlockShell
@@ -15,6 +23,10 @@ export function createResilientShellRenderer(params: {
       loaderColor={params.loaderColor}
       loadingMinHeight={params.loadingMinHeight}
       status={params.status}
+      emptyPolicy={params.emptyPolicy}
+      errorPolicy={params.errorPolicy}
+      renderEmpty={params.renderEmpty}
+      renderError={params.renderError}
       renderContent={params.renderContent}
     />
   );

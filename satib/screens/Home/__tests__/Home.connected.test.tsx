@@ -38,6 +38,14 @@ jest.mock('../hooks', () => ({
       featuredTitle: 'Избранное',
       recommendationsTitle: 'Рекомендации',
     },
+    adsCopy: {
+      fallbackTitle: 'Объявление',
+      urgentBadge: 'Срочно',
+      highlightedBadge: 'Топ',
+      negotiablePriceLabel: 'Договорная',
+      exchangePriceLabel: 'Обмен',
+      freePriceLabel: 'Бесплатно',
+    },
     pushPromptCopy: {
       fallbackTitle: 'FB',
       fallbackDescription: 'FD',
@@ -104,12 +112,12 @@ jest.mock('../hooks', () => ({
     onRetryAll: () => undefined,
   }),
   useHomeNavigationHandlers: (
-    homeNavigate: (screen: string, params?: unknown) => void,
+    homeNavigation: { push: (screen: string, params?: unknown) => void },
     appNavigation: { navigate: (screen: string, params?: unknown) => void }
   ) => ({
     onPressItem: (item: any) => appNavigation.navigate('Details', { itemId: item.id }),
     onPressCategory: (category: any) => {
-      homeNavigate('HomeSubcategories', { categoryId: category.id, title: category.label });
+      homeNavigation.push('RealEstateCategory', { categoryId: category.id, title: category.label });
     },
     onPressNotifications: () => appNavigation.navigate('Notifications'),
   }),
@@ -197,37 +205,39 @@ describe('HomeScreen (Home.connected)', () => {
     expect(mockAppNavigate).toHaveBeenCalledWith('Notifications');
   });
 
-  it('navigates to HomeSubcategories when user taps a category chip', () => {
+  it('navigates to RealEstateCategory (category hub) when user taps a category chip', () => {
     const navigate = jest.fn();
+    const push = jest.fn();
     mockAppNavigate = jest.fn();
 
     const { getByTestId } = render(
       <LinguiProvider>
-        <HomeScreen navigation={{ navigate } as any} route={{} as any} />
+        <HomeScreen navigation={{ navigate, push } as any} route={{} as any} />
       </LinguiProvider>
     );
 
     fireEvent.press(getByTestId('home-subcategory-cat-transport'));
 
-    expect(navigate).toHaveBeenCalledWith('HomeSubcategories', {
+    expect(push).toHaveBeenCalledWith('RealEstateCategory', {
       categoryId: 'cat-transport',
       title: 'Транспорт',
     });
   });
 
-  it('navigates to HomeSubcategories when user taps the real estate category chip', () => {
+  it('navigates to RealEstateCategory when user taps the real estate category chip', () => {
     const navigate = jest.fn();
+    const push = jest.fn();
     mockAppNavigate = jest.fn();
 
     const { getAllByTestId } = render(
       <LinguiProvider>
-        <HomeScreen navigation={{ navigate } as any} route={{} as any} />
+        <HomeScreen navigation={{ navigate, push } as any} route={{} as any} />
       </LinguiProvider>
     );
 
     fireEvent.press(getAllByTestId('home-subcategory-cat-real-estate')[0]);
 
-    expect(navigate).toHaveBeenCalledWith('HomeSubcategories', {
+    expect(push).toHaveBeenCalledWith('RealEstateCategory', {
       categoryId: 'cat-real-estate',
       title: 'Недвижимость',
     });

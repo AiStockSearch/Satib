@@ -70,5 +70,51 @@ describe('PriceContactsWizard', () => {
     fireEvent.press(r.getByTestId('listing-wizard-step5-negotiable'));
     expect(onToggleNegotiable).toHaveBeenCalledWith(true);
   });
+
+  it('hides negotiable toggle for free and exchange modes', () => {
+    const baseCopy = {
+      priceTabLabel: 'Цена',
+      freeTabLabel: 'Бесплатно',
+      exchangeTabLabel: 'Обмен',
+      priceLabel: 'Цена за 1 шт',
+      pricePlaceholder: '0',
+      currencySuffix: 'сум',
+      negotiableLabel: 'Договорная цена',
+      contactPhoneLabel: 'Телефон',
+      contactPhonePlaceholder: '+998…',
+    };
+
+    const free = render(
+      <PriceContactsWizard
+        mode="free"
+        priceAmount=""
+        negotiable={false}
+        exchangePossible={false}
+        contactPhone=""
+        onChangeMode={() => undefined}
+        onChangePriceAmount={() => undefined}
+        onToggleNegotiable={() => undefined}
+        onChangeContactPhone={() => undefined}
+        copy={baseCopy}
+      />,
+    );
+    expect(free.queryByTestId('listing-wizard-step5-negotiable-row')).toBeNull();
+
+    const exchange = render(
+      <PriceContactsWizard
+        mode="exchange"
+        priceAmount=""
+        negotiable={false}
+        exchangePossible={true}
+        contactPhone=""
+        onChangeMode={() => undefined}
+        onChangePriceAmount={() => undefined}
+        onToggleNegotiable={() => undefined}
+        onChangeContactPhone={() => undefined}
+        copy={baseCopy}
+      />,
+    );
+    expect(exchange.queryByTestId('listing-wizard-step5-negotiable-row')).toBeNull();
+  });
 });
 

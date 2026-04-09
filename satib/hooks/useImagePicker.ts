@@ -7,6 +7,15 @@ export type UseImagePickerOptions = {
   postPickDelayMs?: number;
 };
 
+export type PickedImageAsset = {
+  uri: string;
+  assetId?: string;
+  mimeType?: string;
+  width?: number;
+  height?: number;
+  sizeBytes?: number;
+};
+
 function delay(ms: number) {
   return new Promise<void>((resolve) => setTimeout(resolve, ms));
 }
@@ -39,7 +48,7 @@ export const useImagePicker = (options?: UseImagePickerOptions) => {
     };
   }, []);
 
-  const pickFromGallery = useCallback(async () => {
+  const pickFromGallery = useCallback(async (): Promise<PickedImageAsset | null> => {
     if (isPickingRef.current) return null;
     isPickingRef.current = true;
     setIsPicking(true);
@@ -61,7 +70,17 @@ export const useImagePicker = (options?: UseImagePickerOptions) => {
       });
 
       if (result?.canceled) return null;
-      return result?.assets?.[0]?.uri ?? null;
+      const a = result?.assets?.[0];
+      const uri = a?.uri;
+      if (typeof uri !== 'string' || uri.length === 0) return null;
+      return {
+        uri,
+        assetId: typeof a?.assetId === 'string' ? a.assetId : undefined,
+        mimeType: typeof a?.mimeType === 'string' ? a.mimeType : undefined,
+        width: typeof a?.width === 'number' ? a.width : undefined,
+        height: typeof a?.height === 'number' ? a.height : undefined,
+        sizeBytes: typeof a?.fileSize === 'number' ? a.fileSize : undefined,
+      };
     } catch {
       return null;
     } finally {
@@ -73,7 +92,7 @@ export const useImagePicker = (options?: UseImagePickerOptions) => {
     }
   }, [allowsEditing, aspect, postPickDelayMs, quality]);
 
-  const takeFromCamera = useCallback(async () => {
+  const takeFromCamera = useCallback(async (): Promise<PickedImageAsset | null> => {
     if (isPickingRef.current) return null;
     isPickingRef.current = true;
     setIsPicking(true);
@@ -94,7 +113,17 @@ export const useImagePicker = (options?: UseImagePickerOptions) => {
       });
 
       if (result?.canceled) return null;
-      return result?.assets?.[0]?.uri ?? null;
+      const a = result?.assets?.[0];
+      const uri = a?.uri;
+      if (typeof uri !== 'string' || uri.length === 0) return null;
+      return {
+        uri,
+        assetId: typeof a?.assetId === 'string' ? a.assetId : undefined,
+        mimeType: typeof a?.mimeType === 'string' ? a.mimeType : undefined,
+        width: typeof a?.width === 'number' ? a.width : undefined,
+        height: typeof a?.height === 'number' ? a.height : undefined,
+        sizeBytes: typeof a?.fileSize === 'number' ? a.fileSize : undefined,
+      };
     } catch {
       return null;
     } finally {

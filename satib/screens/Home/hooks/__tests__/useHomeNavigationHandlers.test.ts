@@ -38,7 +38,7 @@ describe('useHomeNavigationHandlers', () => {
     });
   });
 
-  it('routes category press to HomeSubcategories via helper', () => {
+  it('routes category press to category hub (RealEstateCategory) via helper', () => {
     const homeNavigate = jest.fn() as any;
     const appNavigation = { navigate: jest.fn() } as any;
 

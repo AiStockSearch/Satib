@@ -14,6 +14,9 @@ export type HomeAdsMapperCopy = {
   fallbackTitle: string;
   urgentBadge: string;
   highlightedBadge: string;
+  negotiablePriceLabel: string;
+  exchangePriceLabel: string;
+  freePriceLabel: string;
 };
 
 export type HomeBackendCopy = {

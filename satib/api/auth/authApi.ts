@@ -258,28 +258,49 @@ export function createAuthApi(deps: AuthApiDeps = {}) {
     }
   }
 
-  async function refreshTokens(input: { refreshToken: string }, realm: AuthSessionRealm = 'site'): Promise<RefreshTokensResponseDto> {
+  async function refreshTokens(
+    input: { refreshToken: string },
+    realm: AuthSessionRealm = 'site'
+  ): Promise<RefreshTokensResponseDto> {
     const path = authRefreshPath(realm);
+    const refreshToken = input.refreshToken?.trim() ?? '';
+    // Satib mobile: refresh endpoint читает refreshToken из cookie `siteRefreshToken` (не из body).
+    if (!refreshToken) {
+      throw new Error('AUTH_REFRESH_TOKEN_REQUIRED');
+    }
+
     logRequest('auth.refresh.request', {
       endpoint: path,
-      transport: 'bearer',
-      hasRefreshToken: Boolean(input.refreshToken),
+      transport: 'cookie',
+      hasRefreshToken: true,
     });
     try {
-      const resp = await http.post<unknown>(path, input);
+      // В RN мы не полагаемся на native cookie jar: отправляем Cookie заголовок явно.
+      // Бэкенд ожидает `req.cookies.siteRefreshToken`.
+      const resp = await http.post<unknown>(
+        path,
+        {},
+        {
+          withCredentials: true,
+          headers: {
+            // В axios заголовки могут быть нормализованы; используем каноничное имя.
+            Cookie: `siteRefreshToken=${refreshToken}`,
+          },
+        }
+      );
       const parsed = parseRefreshTokensFromAxiosResponse(resp);
+
       logResponse('auth.refresh.response', {
         endpoint: path,
-        transport: 'bearer',
-        status: resp.status,
-        bodyKeys: resp.data && typeof resp.data === 'object' ? Object.keys(resp.data as any) : null,
-        hasAccessToken: true,
+        transport: 'cookie',
+        status: 200,
+        hasAccessToken: Boolean(parsed.accessToken),
       });
       return parsed;
     } catch (err) {
       logResponse('auth.refresh.error', {
         endpoint: path,
-        transport: 'bearer',
+        transport: 'cookie',
         ...(err instanceof Error && err.message.startsWith('AUTH_')
           ? { authParseError: err.message }
           : formatAuthApiErrorForLog(err)),

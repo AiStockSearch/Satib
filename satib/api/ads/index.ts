@@ -1,4 +1,5 @@
 export { adsApi, createAdsApi } from './adsApi';
+export { normalizeAdListItemDto } from './normalizeAdListItemDto';
 export { favoritesApi, createFavoritesApi } from './favoritesApi';
 export * from './adsEndpoints';
 export type {
@@ -11,6 +12,7 @@ export type {
   BumpFreeResponseDto,
   CreateAdDto,
   ResolveLocationResponseDto,
+  UpdateAdDto,
   AdsRegionDto,
   AdsMarketDto,
   AdsCurrencyDto,

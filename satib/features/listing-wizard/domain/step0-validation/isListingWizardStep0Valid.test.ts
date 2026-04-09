@@ -64,7 +64,7 @@ describe('isListingWizardStep0Valid', () => {
     ).toBe(true);
   });
 
-  it('is false when path does not end at leaf', () => {
+  it('is false when path does not end at leaf and categoryId does not match', () => {
     const deep = mapCategoryTreeDtoToWizardNode({
       id: 'r',
       title: 'R',
@@ -80,6 +80,25 @@ describe('isListingWizardStep0Valid', () => {
         deep,
       ),
     ).toBe(false);
+  });
+
+  it('is true when path targets an internal node that matches draft.categoryId (edit/republish)', () => {
+    const deep = mapCategoryTreeDtoToWizardNode({
+      id: 'r',
+      title: 'R',
+      children: [{ id: 'mid', title: 'Mid', children: [{ id: 'leaf', title: 'L', children: [] }] }],
+    });
+    expect(
+      isListingWizardStep0Valid(
+        {
+          ...initialListingWizardDraft,
+          title: '0123456789012345',
+          categoryId: 'mid',
+          categoryPath: [{ id: 'mid', title: 'Mid' }],
+        },
+        deep,
+      ),
+    ).toBe(true);
   });
 });
 

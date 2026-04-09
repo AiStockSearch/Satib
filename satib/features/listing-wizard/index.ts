@@ -33,10 +33,14 @@ export { createMockAddressSearchPort } from './data/mockAddressSearchPort';
 export {
   categoryPathEndsAtLeaf,
   collectNodesInSubtree,
+  findPathByTitleTrail,
+  findPathToCategoryId,
   getCategoryOptionsForPrefix,
   getChildNodes,
   mapCategoryTreeDtoToWizardNode,
   nodeIsLeaf,
+  pathSegmentsFromCategoryIds,
+  splitCategoryBreadcrumbLabel,
   walkToNodeByPrefix,
 } from './domain/category-tree';
 export type { CategoryNodeWithPath, ListingWizardCategoryNode } from './domain/category-tree';

@@ -105,6 +105,23 @@ describe('mergeAdDetailsResponse', () => {
     const out = mergeAdDetailsResponse(raw, 'ad-1');
     expect(out.statusTags).toEqual([]);
   });
+
+  it('builds characteristics from legacy attributes when characteristics empty', () => {
+    const raw = minimalDetails({ characteristics: [] }) as AdDetailsResponseDto & {
+      attributes: Record<string, unknown>;
+    };
+    raw.attributes = {
+      salary_from: 234,
+      training_provided: true,
+      position_name: 'Manager',
+    };
+    const out = mergeAdDetailsResponse(raw, 'ad-1');
+    const labels = out.characteristics.map((c) => c.label);
+    expect(labels).toContain('salary from');
+    expect(labels).toContain('training provided');
+    expect(labels).toContain('position name');
+    expect(out.characteristics.some((c) => c.value === 'Да')).toBe(true);
+  });
 });
 
 describe('adsApi', () => {

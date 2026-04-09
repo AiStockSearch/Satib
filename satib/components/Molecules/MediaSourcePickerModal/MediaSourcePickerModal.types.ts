@@ -17,10 +17,11 @@ export type MediaSourcePickerModalProps = {
   copy: MediaSourcePickerCopy;
   sourceModal: MediaSourcePickerModalVm;
   onClose: () => void;
-  onPickPhotoCamera: () => void;
-  onPickPhotoGallery: () => void;
-  onPickVideoCamera: () => void;
-  onPickVideoGallery: () => void;
+  onPickPhotoCamera?: () => void;
+  onPickPhotoGallery?: () => void;
+  onPickVideoCamera?: () => void;
+  onPickVideoGallery?: () => void;
   testIDPrefix?: string;
+  disabled?: boolean;
 };
 

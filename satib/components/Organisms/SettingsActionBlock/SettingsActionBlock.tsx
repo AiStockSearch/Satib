@@ -1,10 +1,11 @@
 import React, { memo, useCallback } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { SettingsActionRow } from '@/components/Molecules/SettingsActionRow';
 import type { SettingsActionRowModel } from '@/components/Molecules/SettingsActionRow';
-import { useColorScheme } from '@/components/useColorScheme';
+import { SettingsActionRow } from '@/components/Molecules/SettingsActionRow';
 
+import type { AppRestyleTheme } from '@/theme';
+import { useTheme } from '@shopify/restyle';
 import type { SettingsActionBlockProps } from './SettingsActionBlock.types';
 
 export const SettingsActionBlock = memo(function SettingsActionBlock({
@@ -13,9 +14,9 @@ export const SettingsActionBlock = memo(function SettingsActionBlock({
   testID = `settings-block-${id}`,
   separatorColor,
 }: SettingsActionBlockProps) {
-  const scheme = useColorScheme();
-  const iconColor = scheme === 'dark' ? 'hsla(0, 0%, 100%, 0.82)' : 'hsla(0, 0%, 0%, 0.75)';
-  const chevronColor = scheme === 'dark' ? 'hsla(0, 0%, 100%, 0.6)' : 'hsla(0, 0%, 0%, 0.35)';
+  const { colors } = useTheme<AppRestyleTheme>();
+  const iconColor = colors.modalBodyText;
+  const chevronColor = colors.modalBodyText;
 
   const renderRow = useCallback(
     (row: SettingsActionRowModel, index: number) => {

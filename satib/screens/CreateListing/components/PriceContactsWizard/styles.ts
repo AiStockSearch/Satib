@@ -22,6 +22,13 @@ export function createPriceContactsWizardStyles(colors: {
       marginBottom: vs(14),
       gap: s(10),
     },
+    modeHintText: {
+      marginTop: -vs(6),
+      marginBottom: vs(12),
+      fontSize: ms(13),
+      lineHeight: ms(18),
+      color: colors.figmaTextTertiary,
+    },
     fieldBlock: {
       borderRadius: ms(12),
       backgroundColor: colors.backgroundCanvas,
@@ -36,6 +43,9 @@ export function createPriceContactsWizardStyles(colors: {
       alignItems: 'center',
       justifyContent: 'space-between',
       gap: s(12),
+    },
+    negotiableRow: {
+      marginTop: vs(12),
     },
     rowLabel: {
       fontSize: ms(14),

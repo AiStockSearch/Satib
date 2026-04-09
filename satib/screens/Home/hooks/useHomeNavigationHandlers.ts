@@ -9,10 +9,10 @@ import { navigateToNotifications } from '@/navigation/navigateToNotifications';
 
 import type { HomeCategory, HomeSectionItem } from '../Home.types';
 
-type HomeNavigate = NativeStackNavigationProp<HomeStackParamList, 'HomeFeed'>['navigate'];
+type HomeNavigation = NativeStackNavigationProp<HomeStackParamList, 'HomeFeed'>;
 type AppNavigation = NavigationProp<AppStackParamList>;
 
-export function useHomeNavigationHandlers(homeNavigate: HomeNavigate, appNavigation: AppNavigation) {
+export function useHomeNavigationHandlers(homeNavigation: Pick<HomeNavigation, 'push'>, appNavigation: AppNavigation) {
   const onPressItem = useCallback(
     (item: HomeSectionItem) => {
       navigateToAppDetails(appNavigation, {
@@ -25,12 +25,12 @@ export function useHomeNavigationHandlers(homeNavigate: HomeNavigate, appNavigat
 
   const onPressCategory = useCallback(
     (category: HomeCategory) => {
-      navigateToHomeSubcategories(homeNavigate, {
+      navigateToHomeSubcategories(homeNavigation, {
         categoryId: category.id,
         title: category.label,
       });
     },
-    [homeNavigate]
+    [homeNavigation]
   );
 
   const onPressNotifications = useCallback(() => {

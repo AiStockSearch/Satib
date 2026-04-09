@@ -7,6 +7,7 @@ import type { CtaButtonVariant } from '@/components/Molecules/CtaButton/CtaButto
 import { IllustratedEmptyState } from '@/components/Organisms/IllustratedEmptyState';
 import { uiLogInfo } from '@/core/logger';
 import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
+import { useNavigation } from '@react-navigation/native';
 
 type HomeGlobalEmptyStateProps = {
   onRetry?: () => void;
@@ -25,6 +26,7 @@ export function HomeGlobalEmptyState({
   actionVariant = 'primarySolid',
   actionTestID = 'home-empty-retry-button',
 }: HomeGlobalEmptyStateProps) {
+  const navigation = useNavigation();
   React.useEffect(() => {
     uiLogInfo('lee.screen.state', { state: 'empty', screen: 'home', reason: 'all_blocks_empty' });
   }, []);
@@ -43,6 +45,7 @@ export function HomeGlobalEmptyState({
       />
       <View style={styles.retryWrap}>
         <CtaButton testID={actionTestID} label={actionLabel} onPress={onRetryWithLog} variant={actionVariant} fullWidth />
+        {navigation.canGoBack() && <CtaButton testID={actionTestID} label={'Назад'} onPress={navigation.goBack} variant='linkPrimary' fullWidth />}
       </View>
     </View>
   );

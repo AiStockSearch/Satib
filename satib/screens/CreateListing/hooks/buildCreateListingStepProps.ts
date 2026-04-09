@@ -55,10 +55,7 @@ export type BuildCreateListingStepPropsInput = {
   step5Mode: PriceContactsWizardMode;
   setStep5Mode: (mode: PriceContactsWizardMode) => void;
 
-  step6Handlers: {
-    onChangePhoneDigits: (v: string) => void;
-    onChangePhoneCountryId: (next: 'uz' | 'ru' | 'kz') => void;
-  };
+  step6Handlers: {};
 };
 
 export function buildCreateListingStepProps(input: BuildCreateListingStepPropsInput): CreateListingWizardStepProps {
@@ -175,18 +172,12 @@ export function buildCreateListingStepProps(input: BuildCreateListingStepPropsIn
       copy: copy.step5,
     },
     step6: {
-      contactType: draft.contacts.type,
       name: draft.contacts.name,
       email: draft.contacts.email,
       phoneCountryId: draft.contacts.phone.countryId,
       phoneDigits: draft.contacts.phone.nationalDigits,
-      realtyHelpEnabled: draft.contacts.realtyHelpEnabled,
-      onChangeContactType: (next: 'private' | 'business') => dispatch({ type: 'DRAFT_SET_CONTACT_TYPE', contactType: next }),
       onChangeName: (v: string) => dispatch({ type: 'DRAFT_SET_CONTACT_NAME', name: v }),
       onChangeEmail: (v: string) => dispatch({ type: 'DRAFT_SET_CONTACT_EMAIL', email: v }),
-      onChangePhoneDigits: step6Handlers.onChangePhoneDigits,
-      onChangePhoneCountryId: step6Handlers.onChangePhoneCountryId,
-      onToggleRealtyHelp: (next: boolean) => dispatch({ type: 'DRAFT_SET_CONTACT_REALTY_HELP', enabled: next }),
       copy: copy.step6,
     },
     step7: {

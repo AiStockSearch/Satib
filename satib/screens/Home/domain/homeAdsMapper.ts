@@ -7,6 +7,35 @@ import type { HomeSectionItem } from '../Home.types';
 import type { HomeAdsMapperCopy } from '../hooks/HomeHooks.types';
 import { safeText } from './homeText';
 
+function parseIsoTimestampMs(input: string): number | null {
+  const s = String(input ?? '').trim();
+  if (!s) return null;
+  const ms = Date.parse(s);
+  return Number.isFinite(ms) ? ms : null;
+}
+
+function resolveActivePromotionCodes(ad: AdListItemDto, nowMs: number): string[] {
+  const paid = Array.isArray(ad.paidStatus) ? ad.paidStatus : [];
+  if (paid.length === 0) return [];
+
+  const activeCodes: string[] = [];
+  for (const ps of paid) {
+    const code = String(ps?.code ?? '').trim();
+    if (!code) continue;
+
+    const fromMs = parseIsoTimestampMs(String(ps?.activeFrom ?? '')) ?? null;
+    const untilMs = parseIsoTimestampMs(String(ps?.activeUntil ?? '')) ?? null;
+
+    // Если бэк не отдаёт границы — считаем "активно", чтобы UI не терял промо.
+    const isActiveFrom = fromMs == null ? true : nowMs >= fromMs;
+    const isActiveUntil = untilMs == null ? true : nowMs <= untilMs;
+    if (isActiveFrom && isActiveUntil) activeCodes.push(code);
+  }
+
+  // Убираем дубли, порядок важен для приоритизации в UI.
+  return Array.from(new Set(activeCodes));
+}
+
 /**
  * Resolves the primary image for a Home ad card.
  *
@@ -64,14 +93,38 @@ export function mapAdToHomeItem(
   opts?: { listRowKey?: string }
 ): HomeSectionItem {
   const urgency = ad as AdListItemDto & { isUrgent?: boolean; isHighlighted?: boolean };
+  const promotionCodesRaw = resolveActivePromotionCodes(ad, Date.now());
+  const hasCode = (code: string) => promotionCodesRaw.includes(code);
+  const hasUrgent = hasCode('URGENT') || Boolean(urgency.isUrgent);
+  const hasTop = hasCode('TOP') || Boolean(urgency.isHighlighted);
+
+  const priceKind: NonNullable<HomeSectionItem['priceKind']> = ad.isFree
+    ? 'free'
+    : ad.isExchange
+      ? 'exchange'
+      : ad.isNegotiable
+        ? 'negotiable'
+        : 'fixed';
+
+  const priceText =
+    priceKind === 'fixed'
+      ? formatPriceAmount(ad.price)
+      : priceKind === 'negotiable'
+        ? copy.negotiablePriceLabel
+        : priceKind === 'exchange'
+          ? copy.exchangePriceLabel
+          : copy.freePriceLabel;
+
   const item: HomeSectionItem = {
     id: String(ad.id ?? `home-ad-${idx}`),
     title: ad.title?.trim() || copy.fallbackTitle,
     subtitle: resolveAdSubtitle(ad),
-    priceText: formatPriceAmount(ad.price),
+    priceKind,
+    priceText,
     currencyCode: ad.currency ?? 'сум',
     image: resolveAdImage(ad),
-    badge: urgency.isUrgent ? copy.urgentBadge : urgency.isHighlighted ? copy.highlightedBadge : undefined,
+    promotionCodes: promotionCodesRaw.length > 0 ? (promotionCodesRaw as any) : undefined,
+    badge: hasUrgent ? copy.urgentBadge : hasTop ? copy.highlightedBadge : undefined,
   };
   if (opts?.listRowKey) {
     item.listRowKey = opts.listRowKey;

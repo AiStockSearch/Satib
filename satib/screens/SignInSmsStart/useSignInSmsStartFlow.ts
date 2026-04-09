@@ -25,7 +25,7 @@ export type SmsStartDeps = {
 };
 
 function extractDevLoginCode(data: unknown): string | undefined {
-  // На dev окружении `POST /auth/login/sms` может возвращать "Код для логина: 5253" (text/html),
+  // На dev окружении `POST /auth/mobile/login/sms` может возвращать "Код для логина: 5253" (text/html),
   // а в production ожидается JSON.
   if (typeof data === 'string') {
     const m = data.match(/(\d{4})/);

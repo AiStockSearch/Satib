@@ -10,4 +10,5 @@ export * from '@/api/complaints';
 export * from '@/api/reviews';
 export * from '@/api/payments';
 export * from '@/api/health';
+export * from '@/api/files';
 

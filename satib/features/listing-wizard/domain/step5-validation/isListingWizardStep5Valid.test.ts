@@ -15,10 +15,10 @@ describe('isListingWizardStep5Valid', () => {
       ok: true,
     },
     {
-      name: 'invalid when price empty and not exchange/negotiable',
+      name: 'valid when free mode (price empty and not exchange/negotiable)',
       priceAmount: '',
       options: { exchangePossible: false, deliveryAvailable: false, negotiable: false },
-      ok: false,
+      ok: true,
     },
     {
       name: 'invalid when price is 0',

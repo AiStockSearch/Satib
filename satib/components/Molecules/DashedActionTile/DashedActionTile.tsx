@@ -64,7 +64,7 @@ export const DashedActionTile = memo(function DashedActionTile({
           lineHeight: ms(14),
         },
         subtitle: {
-          color: colors.figmaTextSecondary,
+          color: colors.highlightPrimary,
           textAlign: 'center',
         },
       }),
@@ -74,10 +74,10 @@ export const DashedActionTile = memo(function DashedActionTile({
   const content =
     variant === 'grid' ? (
       <>
-        <Typography weight="semibold" style={[styles.gridTitle, titleStyle]}>
+        <Typography weight="semibold" style={[styles.gridTitle, titleStyle,{color:'#4CB1F3'}]}>
           {titleLines[0]}
         </Typography>
-        <Typography weight="semibold" style={[styles.gridTitle, titleStyle]}>
+        <Typography weight="semibold" style={[styles.gridTitle, titleStyle,{color:'#4CB1F3'}]}>
           {titleLines[1]}
         </Typography>
       </>
@@ -92,7 +92,7 @@ export const DashedActionTile = memo(function DashedActionTile({
 
   const pressable = (
     <Pressable
-      style={[styles.tile, variant === 'grid' ? styles.tileFill : undefined, tileStyle]}
+      style={[styles.tile, variant === 'grid' ? styles.tileFill : undefined, tileStyle,{borderWidth:1,borderColor:'#4CB1F3'}]}
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"
@@ -104,7 +104,7 @@ export const DashedActionTile = memo(function DashedActionTile({
   );
 
   if (containerStyle) {
-    return <View style={containerStyle}>{pressable}</View>;
+    return <View style={[containerStyle]}>{pressable}</View>;
   }
 
   return pressable;

@@ -19,6 +19,10 @@ export type ListingWizardLocation = {
   longitude: number | null;
   /** Подпись адреса для UI (поиск / геокодинг — позже). */
   addressLabel: string;
+  /** Город (для `createAdDto.location.city_name`). */
+  cityName?: string;
+  /** Регион/область человекочитаемая (не enum). */
+  regionName?: string;
 };
 
 export type ListingWizardPriceOptions = {
@@ -67,6 +71,13 @@ export type ListingWizardDraft = {
   categoryPath: ListingWizardCategorySegment[];
   categoryId: string | null;
   subcategoryId: string | null;
+  /**
+   * Цепочка id из ответа «Мои объявления» для восстановления пути (редактирование).
+   * Сбрасывается при выборе категории вручную.
+   */
+  categoryIdTrail: string[] | null;
+  /** Строка `category` / хлебные крошки для сопоставления с деревом, если id неполные. */
+  categoryBreadcrumbLabel: string | null;
   location: ListingWizardLocation;
   /** Динамические поля категории (бренд, модель, …). */
   characteristics: Record<string, ListingWizardCharacteristicValue>;
@@ -102,10 +113,14 @@ export const initialListingWizardDraft: ListingWizardDraft = {
   categoryPath: [],
   categoryId: null,
   subcategoryId: null,
+  categoryIdTrail: null,
+  categoryBreadcrumbLabel: null,
   location: {
     latitude: null,
     longitude: null,
     addressLabel: '',
+    cityName: undefined,
+    regionName: undefined,
   },
   characteristics: {},
   photoIds: [],

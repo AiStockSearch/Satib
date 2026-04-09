@@ -107,6 +107,7 @@ function createStyles(colors: AppRestyleTheme['colors']) {
 export const AdvertisementScreenFilterBar = memo(function AdvertisementScreenFilterBar({
   sortSectionTitle,
   sortCurrentLabel,
+  selectedSortId,
   onPressOpenSortModal,
   searchValue,
   onSearchChange,
@@ -116,7 +117,7 @@ export const AdvertisementScreenFilterBar = memo(function AdvertisementScreenFil
 }: AdvertisementScreenFilterBarProps) {
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(() => createStyles(theme.colors), [theme.colors]);
-  const iconMuted = theme.colors.advertisementHeaderIconSecondary;
+  const iconAccent = theme.colors.advertisementListItemTitleAccent;
   const [focused, setFocused] = useState(false);
   /** Отложенный сброс фокуса: иначе при blur + обновлении списка/пропсов родитель не успевает применить последний onChangeText — ветка с инпутом размонтируется при ещё пустом searchValue и текст «сбрасывается». */
   const blurClearTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -143,6 +144,21 @@ export const AdvertisementScreenFilterBar = memo(function AdvertisementScreenFil
 
   useEffect(() => () => cancelBlurCollapse(), [cancelBlurCollapse]);
 
+  const sortIconName = useMemo(() => {
+    switch (selectedSortId) {
+      case 'new':
+        return 'sparkles';
+      case 'old':
+        return 'clock';
+      case 'with-photo':
+        return 'photo';
+      case 'reset':
+        return 'arrow.counterclockwise';
+      default:
+        return 'line.3.horizontal.decrease.circle';
+    }
+  }, [selectedSortId]);
+
   if (searchValue.length > 0 || focused) {
     return (
       <View style={[styles.row, styles.expandedRow]}>
@@ -154,14 +170,14 @@ export const AdvertisementScreenFilterBar = memo(function AdvertisementScreenFil
             placeholder={searchPlaceholder}
             onFocus={onFocus}
             onBlur={onBlur}
-            leftAccessory={<SymbolView name='magnifyingglass' size={18} tintColor={iconMuted} />}
+            leftAccessory={<SymbolView name='magnifyingglass' size={18} tintColor={iconAccent} />}
             rightAccessory={<Pressable
               onPress={() => {
                 Keyboard.dismiss();
                 onSearchChange('');
               }}
             >
-              <SymbolView name='xmark' size={18} tintColor={iconMuted} />
+              <SymbolView name='xmark' size={18} tintColor={iconAccent} />
             </Pressable>}
             placeholderTextColor={theme.colors.listingDetailsPlaceholder}
             testID='advertisement-filter-search-input'
@@ -174,7 +190,7 @@ export const AdvertisementScreenFilterBar = memo(function AdvertisementScreenFil
             onPressOpenSortModal();
           }}
         >
-          <SymbolView name={'arrow.up.arrow.down' as any} size={16} tintColor={iconMuted} />
+          <SymbolView name={sortIconName as any} size={16} tintColor={iconAccent} />
         </Pressable>
       </View>
     );
@@ -192,7 +208,7 @@ export const AdvertisementScreenFilterBar = memo(function AdvertisementScreenFil
         testID='advertisement-sort-open'
         accessibilityRole='button'
       >
-        <SymbolView name={'arrow.up.arrow.down' as any} size={16} tintColor={iconMuted} />
+        <SymbolView name={sortIconName as any} size={16} tintColor={iconAccent} />
         <View style={styles.sortTextCol}>
           <Typography weight='light' style={styles.sortTitle} numberOfLines={1}>
             {sortSectionTitle}
@@ -213,7 +229,7 @@ export const AdvertisementScreenFilterBar = memo(function AdvertisementScreenFil
           testID='advertisement-search-modal-trigger'
           accessibilityRole='button'
         >
-          <SymbolView name='magnifyingglass' size={18} tintColor={iconMuted} />
+          <SymbolView name='magnifyingglass' size={18} tintColor={iconAccent} />
         </Pressable>
       </View>
     </View>

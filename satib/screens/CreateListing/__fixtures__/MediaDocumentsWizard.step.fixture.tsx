@@ -4,6 +4,7 @@ import React from 'react';
 import { createLocalMediaItem, type ListingWizardDraft } from '@/features/listing-wizard';
 
 import { MediaDocumentsWizard } from '../components/MediaDocumentsWizard';
+import { listingStep3Copy as copy } from './createListingStep3Copy';
 
 const photo1 = createLocalMediaItem({
   kind: 'photo',
@@ -31,22 +32,6 @@ const mediaById: ListingWizardDraft['mediaById'] = {
   [photo2.id]: photo2,
   [photo3.id]: photo3,
   [video1.id]: video1,
-};
-
-const copy = {
-  title: 'Фотографии',
-  hint: 'Первое фото будет на обложке объявления. Перетащите, чтобы изменить порядок',
-  photosPickLabel: 'Выберите минимум 3 фото',
-  photosPickHint: 'Минимальный размер 200×200, форматы .jpeg.jpg.heic.png, до 20 МБ',
-  videoPickLabel: 'Добавьте видеообзор',
-  videoPickHint: 'MP4 · до 67 сек · до 1080p · автооптимизация',
-  closeLabel: 'Закрыть',
-  cameraLabel: 'Камера',
-  galleryLabel: 'Библиотека фотографий',
-  videoCameraLabel: 'Камера',
-  videoGalleryLabel: 'Галерея видео',
-  removeLabel: 'Удалить',
-  compressingLabel: 'Обработка…',
 };
 
 export default {

@@ -21,7 +21,7 @@ export const ImageCornerBadge = memo(function ImageCornerBadge({ label, color }:
           paddingVertical: 3,
         },
         text: {
-          color: theme.colors.advertisementThumbBadgeText,
+          color: theme.colors.advertisementHeaderCartBadgeLabel,
           fontSize: 10,
           lineHeight: 12,
         },
@@ -31,7 +31,7 @@ export const ImageCornerBadge = memo(function ImageCornerBadge({ label, color }:
 
   return (
     <View style={[styles.root, { backgroundColor: color }]}>
-      <Typography variant='caption' weight='regular' style={styles.text}>
+      <Typography variant='caption' weight='semibold' style={styles.text}>
         {label}
       </Typography>
     </View>

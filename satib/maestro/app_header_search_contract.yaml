@@ -1,6 +1,6 @@
 # Контракт E2E для AppHeader (mode=search, listing), см. appHeaderTestIds.ts.
 # Сначала перейдите на экран с этим хедером (cold start обычно не показывает поиск).
-appId: com.anonymous.satib
+appId: com.satib.app
 ---
 - launchApp
 # Добавьте сюда tapOn по вашему маршруту (табы, deep link, dev-меню).

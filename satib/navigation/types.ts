@@ -64,7 +64,8 @@ export type HomeStackParamList = {
   /** Лента главной (имя отличается от вкладки `App` → `Home`, чтобы в логах навигации не было `Home > Home`). */
   HomeFeed: undefined;
   HomeSubcategories: { categoryId: string; title?: string } | undefined;
-  RealEstateCategory: undefined;
+  /** Хаб категории (плитки детей, карусель, лента) из главной. */
+  RealEstateCategory: { categoryId: string; title?: string } | undefined;
   CategoryFilters: CategoryFiltersRouteParams;
   CategoryFiltersMapPicker: CategoryFiltersMapPickerRouteParams;
 };
@@ -118,7 +119,7 @@ export type AppStackParamList = {
   MyWallet: undefined;
   NotFound: undefined;
   HowToOrder: undefined;
-  RealEstateCategory: undefined;
+  RealEstateCategory: { categoryId: string; title?: string } | undefined;
   CategoryFilters: CategoryFiltersRouteParams;
   CategoryFiltersMapPicker: CategoryFiltersMapPickerRouteParams;
 };

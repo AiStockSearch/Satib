@@ -38,7 +38,7 @@ export function HomeScreen({ navigation }: Props) {
   } = useHomeBackendViewModel({ vmCopy: customText.vmCopy, adsCopy: customText.adsCopy });
   // хендлеры нажатий
   const { onPressItem, onPressCategory, onPressNotifications } = useHomeNavigationHandlers(
-    navigation.navigate,
+    navigation,
     appNavigation
   );
   // действия в правой части хедера

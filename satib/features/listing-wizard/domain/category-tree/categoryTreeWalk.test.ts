@@ -2,9 +2,13 @@ import type { ListingWizardCategorySegment } from '../../model/listingWizardStat
 import {
   categoryPathEndsAtLeaf,
   collectNodesInSubtree,
+  findPathByTitleTrail,
+  findPathToCategoryId,
   getCategoryOptionsForPrefix,
   mapCategoryTreeDtoToWizardNode,
   nodeIsLeaf,
+  pathSegmentsFromCategoryIds,
+  splitCategoryBreadcrumbLabel,
   walkToNodeByPrefix,
 } from './categoryTreeWalk';
 
@@ -68,6 +72,29 @@ describe('categoryTreeWalk', () => {
     const anchored = collectNodesInSubtree(tree, [{ id: 'a', title: 'A' }]);
     expect(anchored.some((x) => x.node.id === 'a')).toBe(true);
     expect(anchored.some((x) => x.node.id === 'b')).toBe(false);
+  });
+
+  it('findPathToCategoryId returns full path to a node id', () => {
+    const p = findPathToCategoryId(tree, 'a2x');
+    expect(p?.map((s) => s.id)).toEqual(['a', 'a2', 'a2x']);
+  });
+
+  it('pathSegmentsFromCategoryIds walks by id chain', () => {
+    const p = pathSegmentsFromCategoryIds(tree, ['a', 'a2', 'a2x']);
+    expect(p?.map((s) => s.id)).toEqual(['a', 'a2', 'a2x']);
+  });
+
+  it('findPathByTitleTrail matches segment titles', () => {
+    const p = findPathByTitleTrail(tree, ['A', 'A2', 'A2X']);
+    expect(p?.map((s) => s.id)).toEqual(['a', 'a2', 'a2x']);
+  });
+
+  it('splitCategoryBreadcrumbLabel splits common separators', () => {
+    expect(splitCategoryBreadcrumbLabel('Работа / Вакансии / Удалённая')).toEqual([
+      'Работа',
+      'Вакансии',
+      'Удалённая',
+    ]);
   });
 });
 

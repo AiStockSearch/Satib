@@ -18,6 +18,8 @@ function makeDraft(partial: Partial<ListingWizardDraft> = {}): ListingWizardDraf
     ],
     categoryId: 'a1',
     subcategoryId: 'a1',
+    categoryIdTrail: null,
+    categoryBreadcrumbLabel: null,
     location: { latitude: 1, longitude: 2, addressLabel: 'x' },
     characteristics: {},
     photoIds: ['p1', 'p2', 'p3'],

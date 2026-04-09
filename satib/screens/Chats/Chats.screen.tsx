@@ -93,6 +93,16 @@ export const ChatsView = memo(function ChatsView({
 
   const ItemSeparator = useCallback(() => <View style={styles.itemGap} />, [styles.itemGap]);
 
+  const ListHeader = useMemo(
+    () => (
+      <View>
+        <ChatSupportCard title={supportTitle} subtitle={supportSubtitle} />
+        <View style={styles.sectionGap} />
+      </View>
+    ),
+    [styles.sectionGap, supportSubtitle, supportTitle]
+  );
+
   return (
     <View style={styles.screen}>
       <AppHeader
@@ -135,12 +145,7 @@ export const ChatsView = memo(function ChatsView({
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.content}
-        ListHeaderComponent={
-          <View>
-            <ChatSupportCard title={supportTitle} subtitle={supportSubtitle} />
-            <View style={styles.sectionGap} />
-          </View>
-        }
+        ListHeaderComponent={ListHeader}
         ItemSeparatorComponent={ItemSeparator}
         ListFooterComponent={<View style={styles.listFooter} />}
       />

@@ -3,6 +3,8 @@ export type AdvertisementScreenFilterBarProps = {
   sortSectionTitle: string;
   /** Текущий режим сортировки (например «Новые»). */
   sortCurrentLabel: string;
+  /** Выбранный id сортировки (например `new`, `old`, `with-photo`, `reset`). */
+  selectedSortId: string;
   onPressOpenSortModal: () => void;
   searchValue: string;
   onSearchChange: (text: string) => void;

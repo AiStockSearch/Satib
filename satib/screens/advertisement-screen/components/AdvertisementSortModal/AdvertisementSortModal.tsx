@@ -2,7 +2,8 @@ import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import { useTheme } from '@shopify/restyle';
 import React, { memo, useMemo } from 'react';
-import { Keyboard, Pressable, StyleSheet } from 'react-native';
+import { Keyboard, Pressable, StyleSheet, View } from 'react-native';
+import { SymbolView } from 'expo-symbols';
 
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
@@ -24,14 +25,28 @@ function createStyles(colors: AppRestyleTheme['colors']) {
       maxHeight: vs(280),
     },
     row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: s(10),
       minHeight: vs(32),
       borderRadius: 10,
-      justifyContent: 'center',
+      justifyContent: 'flex-start',
       paddingHorizontal: s(12),
       width: '100%',
     },
     rowSelected: {
       backgroundColor: colors.notificationFeedTrayNeutral,
+    },
+    icon: {
+      width: s(18),
+      height: s(18),
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    labelCol: {
+      flex: 1,
+      minWidth: 0,
+      justifyContent: 'center',
     },
     rowLabel: {
       color: colors.listingDetailsTextPrimary,
@@ -44,6 +59,21 @@ function createStyles(colors: AppRestyleTheme['colors']) {
   });
 }
 
+function getOptionIconName(optionId: string) {
+  switch (optionId) {
+    case 'new':
+      return 'sparkles';
+    case 'old':
+      return 'clock';
+    case 'with-photo':
+      return 'photo';
+    case 'reset':
+      return 'arrow.counterclockwise';
+    default:
+      return 'line.3.horizontal.decrease.circle';
+  }
+}
+
 export const AdvertisementSortModal = memo(function AdvertisementSortModal({
   visible,
   options,
@@ -54,6 +84,7 @@ export const AdvertisementSortModal = memo(function AdvertisementSortModal({
   const { i18n } = useLingui();
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(() => createStyles(theme.colors), [theme.colors]);
+  const iconAccent = theme.colors.advertisementListItemTitleAccent;
 
   const handleClose = () => {
     Keyboard.dismiss();
@@ -69,6 +100,7 @@ export const AdvertisementSortModal = memo(function AdvertisementSortModal({
         />
           {options.map((option) => {
             const selected = option.id === selectedId;
+            const iconTint = iconAccent;
             return (
               <Pressable
                 key={option.id}
@@ -79,9 +111,15 @@ export const AdvertisementSortModal = memo(function AdvertisementSortModal({
                 style={[styles.row, selected && styles.rowSelected]}
                 testID={`advertisement-sort-modal-option-${option.id}`}
               >
-                <Typography weight={selected ? 'medium' : 'light'} style={styles.rowLabel}>
-                  {option.label}
-                </Typography>
+                <SymbolView name={getOptionIconName(option.id) as any} size={16} tintColor={iconTint} style={styles.icon} />
+                <View style={styles.labelCol}>
+                  <Typography
+                    weight={selected ? 'medium' : 'light'}
+                    style={styles.rowLabel}
+                  >
+                    {option.label}
+                  </Typography>
+                </View>
               </Pressable>
             );
           })}

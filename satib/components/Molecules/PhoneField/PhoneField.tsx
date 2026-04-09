@@ -32,6 +32,7 @@ export const PhoneField = memo(function PhoneField({
   );
   const isIncomplete = digits.length > 0 && digits.length < country.nationalNumberLength;
   const isDisabled = !editable;
+  const isCountryDisabled = isDisabled || !onPressCountry;
 
   const styles = useMemo(
     () =>
@@ -117,7 +118,7 @@ export const PhoneField = memo(function PhoneField({
           testID={`${testIDPrefix}.countryButton`}
           accessibilityRole='button'
           style={styles.countryButton}
-          disabled={isDisabled}
+          disabled={isCountryDisabled}
           onPress={onPressCountry}
         >
           <SvgXml xml={getPhoneFlagSvg(country.id)} width={s(25)} height={vs(15)} style={styles.flag} />

@@ -34,8 +34,12 @@ export type AdListItemDto = {
   currency?: string;
   createdAt?: string;
   photos?: AdPhotoDto[];
-  /** Leaf category id (swagger `AdListItemDto`). */
+  /** Часто лист / выбранная категория; у части ответов сюда кладут только родителя. */
   categoryId?: string | null;
+  /** Явный лист, если бэк отдаёт отдельно от `category_id` (snake: `subcategory_id`). */
+  subcategoryId?: string | null;
+  /** Цепочка id от корня к листу, если бэк отдаёт (`category_path`, `category_ids`). */
+  categoryIdTrail?: string[];
   /** Human-readable category label when path is unknown client-side. */
   category?: string | null;
   description?: string | null;
@@ -129,7 +133,10 @@ export type AdsRegionDto =
 export type AdsCurrencyDto = 'UZS' | 'USD' | 'KZT' | 'TJS' | 'som' | 'tenge' | 'somoni';
 
 export type LocationInputDto = {
-  region_code?: string;
+  /** OpenAPI: код региона из `/location/regions` */
+  region_code: string;
+  /** OpenAPI: код страны (enum: UZ|TJ) */
+  countryCode: 'UZ' | 'TJ';
   region_name?: string;
   city_name: string;
   lat?: number;

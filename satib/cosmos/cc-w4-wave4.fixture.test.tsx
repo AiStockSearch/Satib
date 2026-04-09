@@ -30,10 +30,10 @@ import listingLocationFixtures from '@/components/Organisms/ListingDetailsConten
 import listingMainFixtures from '@/components/Organisms/ListingDetailsContent/components/ListingDetailsMainSection.fixture';
 import mapPickerMarkerFixtures from '@/screens/CategoryFiltersMapPicker/components/MapPickerPickPointMarker/MapPickerPickPointMarker.fixture';
 import mapPickerTopBarFixtures from '@/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerTopBar/CategoryFiltersMapPickerTopBar.fixture';
-import chatListItemFixtures from '@/screens/Chats/components/ChatListItem.fixture';
+import chatListItemFixtures from '@/screens/Chats/components/__fixtures__/ChatListItem.fixture';
 import chatMessagesListFixtures from '@/screens/ChatDialog/components/ChatDialogMessagesList/ChatDialogMessagesList.fixture';
 import howToOrderSupportFixtures from '@/screens/HowToOrder/components/HowToOrderSupportCard.fixture';
-import pushPromptFixtures from '@/screens/Home/components/PushNotificationPromptModal/PushNotificationPromptModal.fixture';
+import pushPromptFixtures from '@/screens/Home/components/PushNotificationPromptModal/__fixtures__/PushNotificationPromptModal.fixture';
 
 function renderWave4Fixture(ui: React.ReactElement) {
   return renderWithRestyle(<LinguiProvider>{ui}</LinguiProvider>);

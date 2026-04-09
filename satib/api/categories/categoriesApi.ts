@@ -33,7 +33,14 @@ type CategoryCardDto = {
   slug: string;
   title: string;
   path: string;
-  children: Array<{ id: string; slug: string; title: string }>;
+  children: Array<{
+    id: string;
+    slug: string;
+    title: string;
+    photo_url?: string | null;
+    color?: string | null;
+    hasChildren?: boolean;
+  }>;
   breadcrumbs: Array<{ id: string; slug: string; title: string }>;
 };
 
@@ -151,13 +158,22 @@ function normalizeCategoryCardResponse(id: string, input: unknown): CategoryCard
     id: typeof leaf?.id === 'string' ? leaf.id : '',
     slug: typeof leaf?.slug === 'string' ? leaf.slug : '',
     title: typeof leaf?.title === 'string' ? leaf.title : '',
+    photo_url: typeof leaf?.photo_url === 'string' ? leaf.photo_url : leaf?.photo_url === null ? null : undefined,
+    color: typeof leaf?.color === 'string' ? leaf.color : leaf?.color === null ? null : undefined,
+    hasChildren: typeof leaf?.hasChildren === 'boolean' ? leaf.hasChildren : undefined,
   });
+  // `GET /categories/:id` в serverApi может отдавать детей в `subcategories` вместо `children`.
+  const childrenSource = Array.isArray(inner.children)
+    ? inner.children
+    : Array.isArray(inner.subcategories)
+      ? inner.subcategories
+      : [];
   return {
     id: typeof inner.id === 'string' ? inner.id : id,
     slug: typeof inner.slug === 'string' ? inner.slug : '',
     title: typeof inner.title === 'string' ? inner.title : '',
     path: typeof inner.path === 'string' ? inner.path : '',
-    children: Array.isArray(inner.children) ? inner.children.map(normalizeLeaf) : [],
+    children: (childrenSource as unknown[]).map(normalizeLeaf),
     breadcrumbs: Array.isArray(inner.breadcrumbs) ? inner.breadcrumbs.map(normalizeLeaf) : [],
   };
 }

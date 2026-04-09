@@ -50,6 +50,7 @@ export const HomeFeaturedHorizontal = memo(function HomeFeaturedHorizontal({
             item={item}
             onPress={() => onPressItem(item)}
             testID={`home-offer-card-${homeSectionRowKey(item)}`} 
+            chipLabel={item.badge?.trim() ? item.badge : 'Для бизнеса'}
             ctaLabel={'Подать заявку'}
           />
         )}

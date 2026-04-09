@@ -15,7 +15,6 @@ jest.mock('expo-symbols', () => {
   };
 });
 
-import realEstateToolbarFixtures from '@/screens/RealEstateCategory/components/RealEstateSortFilterToolbar/RealEstateSortFilterToolbar.fixture';
 import mapFooterFixtures from '@/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerScreenFooter/CategoryFiltersMapPickerScreenFooter.fixture';
 import mapPillFixtures from '@/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerExploreOpenPill/CategoryFiltersMapPickerExploreOpenPill.fixture';
 import mapPanelFixtures from '@/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerCoordinatePanel/CategoryFiltersMapPickerCoordinatePanel.fixture';
@@ -36,7 +35,6 @@ function renderScM6Fixture(ui: React.ReactElement) {
 
 describe('SC-M6 screen decomposition Cosmos fixtures', () => {
   it('exports non-empty fixture maps', () => {
-    expect(Object.keys(realEstateToolbarFixtures).length).toBeGreaterThan(0);
     expect(Object.keys(mapFooterFixtures).length).toBeGreaterThan(0);
     expect(Object.keys(mapPillFixtures).length).toBeGreaterThan(0);
     expect(Object.keys(mapPanelFixtures).length).toBeGreaterThan(0);
@@ -47,7 +45,6 @@ describe('SC-M6 screen decomposition Cosmos fixtures', () => {
   });
 
   it.each([
-    ['RealEstateSortFilterToolbar.Content', realEstateToolbarFixtures.Content],
     ['MapPickerFooter.Content', mapFooterFixtures.Content],
     ['MapPickerPill.Content', mapPillFixtures.Content],
     ['MapPickerPanel.Content', mapPanelFixtures.Content],

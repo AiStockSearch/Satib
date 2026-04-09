@@ -17,6 +17,17 @@ import {
   ListingDetailsSimilarSection,
 } from './components';
 
+type ListingDetailsSectionKey =
+  | 'hero'
+  | 'main'
+  | 'location'
+  | 'description'
+  | 'characteristics'
+  | 'seller'
+  | 'ask'
+  | 'similar';
+
+
 export const ListingDetailsContent = memo(function ListingDetailsContent({
   mode = 'details',
   listingDetailsUiCopy: u,
@@ -77,7 +88,7 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
     [theme]
   );
 
-  const sections: Array<{ key: string; data: [string] }> = [
+  const sections: Array<{ key: ListingDetailsSectionKey; data: [ListingDetailsSectionKey] }> = [
     { key: 'hero', data: ['hero'] },
     { key: 'main', data: ['main'] },
     { key: 'location', data: ['location'] },
@@ -86,28 +97,23 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
     { key: 'seller', data: ['seller'] },
     { key: 'ask', data: ['ask'] },
     { key: 'similar', data: ['similar'] },
-  ]
+  ];
 
-  return (
-    <SectionList
-      style={listStyles.container}
-      sections={sections}
-      keyExtractor={(item) => item}
-      stickySectionHeadersEnabled={false}
-      showsVerticalScrollIndicator={false}
-      keyboardShouldPersistTaps='handled'
-      // renderSectionFooter={() => <View style={listStyles.renderSectionFooter} />}
-      keyboardDismissMode='on-drag'
-      contentContainerStyle={listStyles.sectionListContent}
-      renderSectionHeader={() => null}
-      renderItem={({ section }) => {
-        if(mode == 'previewEdit'&& section.key == 'ask') {
-          return <View  />;
+  const renderSectionItem = useMemo(() => {
+    return (sectionKey: ListingDetailsSectionKey) => {
+      if (mode === 'previewEdit') {
+        switch (sectionKey) {
+          case 'ask':
+            return <View />;
+          case 'similar':
+            return <View style={listStyles.renderSectionFooter} />;
+          default:
+            break;
         }
-        if(mode == 'previewEdit'&& section.key == 'similar') {
-          return <View style={listStyles.renderSectionFooter}  />;
-        }
-        if (section.key === 'hero') {
+      }
+
+      switch (sectionKey) {
+        case 'hero':
           return (
             <ListingDetailsHeroSection
               noMediaLabel={u.heroNoMedia}
@@ -118,8 +124,7 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
               heroImageOpenPreviewA11yLabel={u.descriptionImageOpenPreviewA11yLabel}
             />
           );
-        }
-        if (section.key === 'main') {
+        case 'main':
           return (
             <ListingDetailsMainSection
               callLabel={u.mainCallLabel}
@@ -131,8 +136,7 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
               onPressChat={onPressChat}
             />
           );
-        }
-        if (section.key === 'location') {
+        case 'location':
           return (
             <ListingDetailsLocationSection
               sectionTitle={u.locationSectionTitle}
@@ -152,8 +156,7 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
               hideOpenMapLink={mode === 'previewEdit'}
             />
           );
-        }
-        if (section.key === 'description') {
+        case 'description':
           return (
             <ListingDetailsDescriptionSection
               sectionTitle={u.descriptionSectionTitle}
@@ -172,8 +175,7 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
               }
             />
           );
-        }
-        if (section.key === 'characteristics') {
+        case 'characteristics':
           return (
             <ListingDetailsCharacteristicsSection
               sectionTitle={u.characteristicsSectionTitle}
@@ -193,8 +195,7 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
               }
             />
           );
-        }
-        if (section.key === 'seller') {
+        case 'seller':
           return (
             <ListingDetailsSellerSection
               sectionTitle={u.sellerSectionTitle}
@@ -213,8 +214,7 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
               reviewsDisabled={mode === 'previewEdit'}
             />
           );
-        }
-        if (section.key === 'ask') {
+        case 'ask':
           return (
             <ListingDetailsAskSection
               questionTitle={questionTitle}
@@ -242,17 +242,77 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
               readOnlyHint={mode === 'previewEdit' ? askReadOnlyHint : undefined}
             />
           );
-        }
-        return (
-          <ListingDetailsSimilarSection
-            similarTitle={similarTitle}
-            emptyMessage={u.similarEmptyMessage}
-            similarItems={similarItems}
-            onPressSimilarItem={onPressSimilarItem}
-            readOnly={mode === 'previewEdit' ? true : similarReadOnly}
-          />
-        );
-      }}
+        case 'similar':
+        default:
+          return (
+            <ListingDetailsSimilarSection
+              similarTitle={similarTitle}
+              emptyMessage={u.similarEmptyMessage}
+              similarItems={similarItems}
+              onPressSimilarItem={onPressSimilarItem}
+              readOnly={mode === 'previewEdit' ? true : similarReadOnly}
+            />
+          );
+      }
+    };
+  }, [
+    activeImageIndex,
+    askReadOnlyHint,
+    characteristics,
+    description,
+    existingChatPreview,
+    existingChatSectionTitle,
+    hasListingCoordinates,
+    images,
+    isAllCharacteristicsExpanded,
+    isDescriptionExpanded,
+    listStyles.renderSectionFooter,
+    listingMetaLine,
+    locationAddressLine,
+    mode,
+    onActiveImageChange,
+    onPressAllCharacteristics,
+    onPressCall,
+    onPressChat,
+    onPressDescriptionImage,
+    onPressEditCharacteristics,
+    onPressEditDescription,
+    onPressEditLocation,
+    onPressEditSeller,
+    onPressLeaveReview,
+    onPressOpenExistingChat,
+    onPressOpenMap,
+    onPressSeller,
+    onPressSellerReviews,
+    onPressSimilarItem,
+    onSubmitQuestion,
+    onToggleDescription,
+    openExistingChatLabel,
+    priceText,
+    questionTitle,
+    quickQuestions,
+    seller,
+    similarItems,
+    similarReadOnly,
+    similarTitle,
+    statusTags,
+    title,
+    u,
+  ]);
+
+  return (
+    <SectionList
+      style={listStyles.container}
+      sections={sections}
+      keyExtractor={(item) => item}
+      stickySectionHeadersEnabled={false}
+      showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps='handled'
+      // renderSectionFooter={() => <View style={listStyles.renderSectionFooter} />}
+      keyboardDismissMode='on-drag'
+      contentContainerStyle={listStyles.sectionListContent}
+      renderSectionHeader={() => null}
+      renderItem={({ section }) => renderSectionItem(section.key)}
       ListFooterComponent={footerComponent ?? null}
     />
   );

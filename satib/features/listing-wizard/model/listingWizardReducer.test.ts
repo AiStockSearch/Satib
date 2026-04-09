@@ -1,5 +1,6 @@
 import type { ListingWizardAction } from './listingWizardActions';
 import { initialListingWizardState, listingWizardReducer } from './listingWizardReducer';
+import { LISTING_WIZARD_STEP_COUNT } from './listingWizardState';
 import { createLocalMediaItem } from './localMediaItem';
 
 function reduce(actions: ListingWizardAction[]) {
@@ -14,7 +15,8 @@ describe('listingWizardReducer', () => {
     expect(initialListingWizardState.draft.videoIds).toEqual([]);
   });
 
-  it('WIZARD_NEXT / WIZARD_BACK move within 0..6', () => {
+  it('WIZARD_NEXT / WIZARD_BACK move within step range', () => {
+    const maxStep = LISTING_WIZARD_STEP_COUNT - 1;
     let s = initialListingWizardState;
     s = listingWizardReducer(s, { type: 'WIZARD_NEXT' });
     expect(s.stepIndex).toBe(1);
@@ -25,13 +27,15 @@ describe('listingWizardReducer', () => {
     s = listingWizardReducer(s, { type: 'WIZARD_NEXT' });
     expect(s.stepIndex).toBe(6);
     s = listingWizardReducer(s, { type: 'WIZARD_NEXT' });
-    expect(s.stepIndex).toBe(6);
+    expect(s.stepIndex).toBe(7);
+    s = listingWizardReducer(s, { type: 'WIZARD_NEXT' });
+    expect(s.stepIndex).toBe(maxStep);
     s = listingWizardReducer(s, { type: 'WIZARD_BACK' });
-    expect(s.stepIndex).toBe(5);
+    expect(s.stepIndex).toBe(6);
     s = listingWizardReducer(s, { type: 'WIZARD_GO_STEP', index: 0 });
     expect(s.stepIndex).toBe(0);
     s = listingWizardReducer(s, { type: 'WIZARD_GO_STEP', index: 99 });
-    expect(s.stepIndex).toBe(6);
+    expect(s.stepIndex).toBe(maxStep);
   });
 
   it('updates draft fields', () => {
@@ -167,5 +171,29 @@ describe('listingWizardReducer', () => {
     });
     expect(s2.draft.characteristics).toEqual({});
     expect(s2.draft.categoryPath[1]?.id).toBe('leaf2');
+  });
+
+  it('DRAFT_SET_CATEGORY_PATH sets subcategoryId to leaf for depth 3 and clears republish hints', () => {
+    const s = reduce([
+      {
+        type: 'WIZARD_HYDRATE',
+        payload: {
+          categoryIdTrail: ['x'],
+          categoryBreadcrumbLabel: 'hint',
+        },
+      },
+      {
+        type: 'DRAFT_SET_CATEGORY_PATH',
+        path: [
+          { id: 'a', title: 'A' },
+          { id: 'b', title: 'B' },
+          { id: 'c', title: 'C' },
+        ],
+      },
+    ]);
+    expect(s.draft.categoryId).toBe('a');
+    expect(s.draft.subcategoryId).toBe('c');
+    expect(s.draft.categoryIdTrail).toBeNull();
+    expect(s.draft.categoryBreadcrumbLabel).toBeNull();
   });
 });

@@ -4,11 +4,15 @@ import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
 
-export function createMediaDocumentsWizardStyles(colors: AppRestyleTheme['colors']) {
+type Params = {
+  gridItemWidth: number;
+};
+
+export function createMediaDocumentsWizardStyles(colors: AppRestyleTheme['colors'], params: Params) {
   return StyleSheet.create({
     scrollContent: {
       flexGrow: 1,
-      paddingBottom: vs(12)+vs(120),
+      paddingBottom: vs(12) + vs(120),
       backgroundColor: HOME_HEADER_CHROME_BG,
     },
     root: {
@@ -17,6 +21,10 @@ export function createMediaDocumentsWizardStyles(colors: AppRestyleTheme['colors
       paddingTop: vs(10),
       paddingBottom: vs(12),
       gap: vs(10),
+    },
+    title: {
+      color: colors.figmaTextPrimary,
+      textAlign: 'center',
     },
     hint: {
       color: colors.figmaTextSecondary,
@@ -33,6 +41,9 @@ export function createMediaDocumentsWizardStyles(colors: AppRestyleTheme['colors
       alignItems: 'center',
       justifyContent: 'center',
       gap: vs(6),
+    },
+    dashedCardVideo: {
+      borderColor: colors.highlightPrimary,
     },
     dashedCardFill: {
       flex: 1,
@@ -59,7 +70,7 @@ export function createMediaDocumentsWizardStyles(colors: AppRestyleTheme['colors
       paddingBottom: vs(12),
     },
     gridItem: {
-      width: (s(360) - s(16) * 2 - s(16) * 2) / 3, // approximate; layout stable enough for now
+      width: params.gridItemWidth,
       aspectRatio: 1,
       borderRadius: ms(12),
       overflow: 'hidden',
@@ -69,6 +80,16 @@ export function createMediaDocumentsWizardStyles(colors: AppRestyleTheme['colors
     gridItemImage: {
       width: '100%',
       height: '100%',
+    },
+    gridItemCoverInset: {
+      flex: 1,
+      padding: s(6),
+    },
+    gridItemCoverImage: {
+      width: '100%',
+      height: '100%',
+      borderRadius: ms(10),
+      overflow: 'hidden',
     },
     gridItemRemove: {
       position: 'absolute',
@@ -86,12 +107,40 @@ export function createMediaDocumentsWizardStyles(colors: AppRestyleTheme['colors
       color: colors.figmaTextPrimary,
       fontSize: ms(12),
     },
+    gridAddTile: {
+      borderWidth: ms(1),
+      borderStyle: 'solid',
+      borderColor: colors.highlightPrimary,
+      backgroundColor: colors.figmaBgTertiary,
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: vs(8),
+    },
+    gridAddIconCircle: {
+      width: s(44),
+      height: s(44),
+      borderRadius: ms(44),
+      borderWidth: ms(1),
+      borderColor: colors.highlightPrimary,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    gridAddText: {
+      color: colors.highlightPrimary,
+      textAlign: 'center',
+      fontSize: ms(14),
+      lineHeight: ms(16),
+    },
 
     sectionTitle: {
       color: colors.figmaTextPrimary,
     },
     videoList: {
       gap: vs(8),
+    },
+    videoListCard: {
+      borderWidth: ms(1),
+      borderColor: colors.highlightPrimary,
     },
     videoRow: {
       borderRadius: ms(14),

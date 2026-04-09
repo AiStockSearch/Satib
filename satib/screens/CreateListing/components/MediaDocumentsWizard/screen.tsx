@@ -2,22 +2,25 @@ import React, { useCallback } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import DraggableFlatList, { type RenderItemParams } from 'react-native-draggable-flatlist';
 
-import { CtaButton } from '@/components/Molecules/CtaButton';
 import { DashedActionTile } from '@/components/Molecules/DashedActionTile';
 import { MediaSourcePickerModal } from '@/components/Molecules/MediaSourcePickerModal';
 import { Typography } from '@/components/Typography';
 import type { LocalMediaItemId } from '@/features/listing-wizard';
 
-import type { MediaDocumentsWizardPhotoTileVm, MediaDocumentsWizardViewProps } from './types';
+import type {
+  MediaDocumentsWizardPhotoGridItemVm,
+  MediaDocumentsWizardViewProps,
+} from './types';
 import { PhotoTile } from './PhotoTile';
+import { VideoRow } from './VideoRow';
 
 export function MediaDocumentsWizardView(props: MediaDocumentsWizardViewProps) {
   const {
     styles,
     copy,
     isPicking,
-    photoTiles,
-    videoRows,
+    photoGridItems,
+    videoListItems,
     sourceModal,
     onOpenSourceModal,
     onCloseSourceModal,
@@ -31,17 +34,16 @@ export function MediaDocumentsWizardView(props: MediaDocumentsWizardViewProps) {
   } = props;
 
   const renderPhotoTile = useCallback(
-    (params: RenderItemParams<MediaDocumentsWizardPhotoTileVm>) => {
+    (params: RenderItemParams<MediaDocumentsWizardPhotoGridItemVm>) => {
       const item = params.item;
-      const ID = params.item.id;
       const drag = params.drag;
       const isActive = params.isActive;
 
-      if (ID === 'empty') {
+      if (item.kind === 'add') {
         return (
           <DashedActionTile
             variant="grid"
-            titleLines={['Добавить', 'фото']}
+            titleLines={copy.addPhotoTileTitleLines}
             onPress={() => onOpenSourceModal('photo')}
             disabled={isPicking}
             containerStyle={styles.gridItem}
@@ -52,7 +54,7 @@ export function MediaDocumentsWizardView(props: MediaDocumentsWizardViewProps) {
       return (
         <PhotoTile
           styles={styles}
-          item={item}
+          item={item.tile}
           drag={drag}
           isActive={isActive}
           removeLabel={copy.removeLabel}
@@ -60,7 +62,7 @@ export function MediaDocumentsWizardView(props: MediaDocumentsWizardViewProps) {
         />
       );
     },
-    [copy.removeLabel, isPicking, onOpenSourceModal, onRemovePhotoAt, styles],
+    [copy.addPhotoTileTitleLines, copy.removeLabel, isPicking, onOpenSourceModal, onRemovePhotoAt, styles],
   );
 
   return (
@@ -68,37 +70,45 @@ export function MediaDocumentsWizardView(props: MediaDocumentsWizardViewProps) {
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.root} testID="listing-wizard-step3-root">
           {/* Alias testID для консистентных e2e/smoke тестов (step-<index>-root). */}
-          <View testID="listing-wizard-step-3-root" />
           <Typography style={styles.hint}>{copy.hint}</Typography>
 
           <View>
-            {photoTiles.length > 0 ? (
+            {photoGridItems.some((x) => x.kind === 'tile') ? (
               <View style={styles.gridWrap} testID="listing-wizard-step3-photos-grid">
                 <DraggableFlatList
-                  key="photo-tiles"
-                  data={[...photoTiles, { id: 'empty', index: photoTiles.length, uri: '', accessibilityLabel: '' }]}
-                  keyExtractor={(x) => x.id}
+                  key="photo-grid-items"
+                  data={photoGridItems}
+                  keyExtractor={(x) => (x.kind === 'tile' ? x.tile.id : 'add-photo')}
                   renderItem={renderPhotoTile}
                   numColumns={3}
-                  onDragEnd={({ data }) => onReorderPhotos(data.map((x) => x.id as LocalMediaItemId))}
+                  scrollEnabled={false}
+                  onDragEnd={({ data }) => {
+                    const ids: LocalMediaItemId[] = [];
+                    data.forEach((x) => {
+                      if (x.kind === 'tile') ids.push(x.tile.id);
+                    });
+                    onReorderPhotos(ids);
+                  }}
                   contentContainerStyle={styles.gridContent}
                   activationDistance={10}
                   testID="listing-wizard-step3-photos-draggable"
                 />
               </View>
-            ) : <Pressable
-              style={styles.dashedCard}
-              onPress={() => onOpenSourceModal('photo')}
-              disabled={isPicking}
-              accessibilityRole="button"
-              accessibilityLabel={copy.photosPickLabel}
-              testID="listing-wizard-step3-pick-photos"
-            >
-              <Typography weight="bold" style={styles.dashedTitle}>
-                {copy.photosPickLabel}
-              </Typography>
-              <Typography style={styles.dashedSub}>{copy.photosPickHint}</Typography>
-            </Pressable>}
+            ) : (
+              <Pressable
+                style={styles.dashedCard}
+                onPress={() => onOpenSourceModal('photo')}
+                disabled={isPicking}
+                accessibilityRole="button"
+                accessibilityLabel={copy.photosPickLabel}
+                testID="listing-wizard-step3-pick-photos"
+              >
+                <Typography weight="bold" style={styles.dashedTitle}>
+                  {copy.photosPickLabel}
+                </Typography>
+                <Typography style={styles.dashedSub}>{copy.photosPickHint}</Typography>
+              </Pressable>
+            )}
           </View>
 
           <Typography weight="bold" style={styles.sectionTitle}>
@@ -106,14 +116,15 @@ export function MediaDocumentsWizardView(props: MediaDocumentsWizardViewProps) {
           </Typography>
 
           <View>
-            {videoRows.length > 0 ? (
-              <View style={styles.videoList} testID="listing-wizard-step3-videos-list">
-                {[...videoRows, { id: 'empty', index: videoRows.length, label: '' },].map((row) => {
-                  if (row.id === 'empty') {
+            {videoListItems.some((x) => x.kind === 'row') ? (
+              <View style={[styles.videoList, styles.videoListCard]} testID="listing-wizard-step3-videos-list">
+                {videoListItems.map((item) => {
+                  if (item.kind === 'add') {
                     return (
                       <DashedActionTile
+                        key="add-video"
                         variant="grid"
-                        titleLines={['Добавить', 'видео']}
+                        titleLines={copy.addVideoTileTitleLines}
                         onPress={() => onOpenSourceModal('video')}
                         disabled={isPicking}
                         containerStyle={styles.gridItem}
@@ -121,33 +132,32 @@ export function MediaDocumentsWizardView(props: MediaDocumentsWizardViewProps) {
                     );
                   }
                   return (
-                    <View key={row.id} style={styles.videoRow} testID={`listing-wizard-step3-video-${row.index}`}>
-                      <Typography style={styles.videoRowLabel}>{row.label}</Typography>
-                      <CtaButton
-                        size="s"
-                        variant="dangerSubtle"
-                        label={copy.removeLabel}
-                        onPress={() => onRemoveVideoAt(row.index)}
-                        testID={`listing-wizard-step3-video-remove-${row.index}`}
-                      />
-                    </View>
-                  )
+                    <VideoRow
+                      key={item.row.id}
+                      styles={styles}
+                      row={item.row}
+                      removeLabel={copy.removeLabel}
+                      onRemoveAtIndex={onRemoveVideoAt}
+                    />
+                  );
                 })}
               </View>
-            ) : <Pressable
-              style={styles.dashedCard}
-              onPress={() => onOpenSourceModal('video')}
-              disabled={isPicking}
-              accessibilityRole="button"
-              accessibilityLabel={copy.videoPickLabel}
-              testID="listing-wizard-step3-pick-videos"
-            >
-              <Typography weight="bold" style={styles.dashedTitle}>
-                {copy.videoPickLabel}
-              </Typography>
-              <Typography style={styles.dashedSub}>{copy.videoPickHint}</Typography>
-              {isPicking ? <Typography style={styles.dashedSub}>{copy.compressingLabel}</Typography> : null}
-            </Pressable>}
+            ) : (
+              <Pressable
+                style={[styles.dashedCard, styles.dashedCardVideo]}
+                onPress={() => onOpenSourceModal('video')}
+                disabled={isPicking}
+                accessibilityRole="button"
+                accessibilityLabel={copy.videoPickLabel}
+                testID="listing-wizard-step3-pick-videos"
+              >
+                <Typography weight="bold" style={[styles.dashedTitle]}>
+                  {copy.videoPickLabel}
+                </Typography>
+                <Typography style={styles.dashedSub}>{copy.videoPickHint}</Typography>
+                {isPicking ? <Typography style={styles.dashedSub}>{copy.compressingLabel}</Typography> : null}
+              </Pressable>
+            )}
           </View>
         </View>
       </ScrollView>
@@ -159,6 +169,7 @@ export function MediaDocumentsWizardView(props: MediaDocumentsWizardViewProps) {
         onPickPhotoGallery={onPickPhotoGallery}
         onPickVideoCamera={onPickVideoCamera}
         onPickVideoGallery={onPickVideoGallery}
+        disabled={isPicking}
         testIDPrefix="listing-wizard-step3-source"
       />
     </>

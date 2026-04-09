@@ -73,8 +73,10 @@ export type CreateListingCustomText = {
     hint: string;
     photosPickLabel: string;
     photosPickHint: string;
+    addPhotoTileTitleLines: [string, string];
     videoPickLabel: string;
     videoPickHint: string;
+    addVideoTileTitleLines: [string, string];
     closeLabel: string;
     cameraLabel: string;
     galleryLabel: string;
@@ -92,6 +94,10 @@ export type CreateListingCustomText = {
     priceTabLabel: string;
     freeTabLabel: string;
     exchangeTabLabel: string;
+    modeHintPrice?: string;
+    modeHintFree?: string;
+    modeHintExchange?: string;
+    modeHintNegotiable?: string;
     priceLabel: string;
     pricePlaceholder: string;
     currencySuffix: string;
@@ -100,15 +106,11 @@ export type CreateListingCustomText = {
     contactPhonePlaceholder: string;
   };
   step6: {
-    privateTabLabel: string;
-    businessTabLabel: string;
     nameLabel: string;
     namePlaceholder: string;
     emailLabel: string;
     emailPlaceholder: string;
     phoneLabel: string;
-    realtyHelpTitle: string;
-    realtyHelpDescription: string;
   };
   step7: {
     titleLabel: string;
@@ -139,7 +141,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       { index: 0 as ListingWizardStepIndex, title: i18n._(t`Выбор категории`), testID: 'listing-wizard-step-0' },
       { index: 1 as ListingWizardStepIndex, title: i18n._(t`Адрес на карте`), testID: 'listing-wizard-step-1' },
       { index: 2 as ListingWizardStepIndex, title: i18n._(t`Характеристики`), testID: 'listing-wizard-step-2' },
-      { index: 3 as ListingWizardStepIndex, title: i18n._(t`Фото`), testID: 'listing-wizard-step-3' },
+      { index: 3 as ListingWizardStepIndex, title: i18n._(t`Фотографии`), testID: 'listing-wizard-step-3' },
       { index: 4 as ListingWizardStepIndex, title: i18n._(t`Описание`), testID: 'listing-wizard-step-4' },
       { index: 5 as ListingWizardStepIndex, title: i18n._(t`Цена и контакты`), testID: 'listing-wizard-step-5' },
       { index: 6 as ListingWizardStepIndex, title: i18n._(t`Контакты`), testID: 'listing-wizard-step-6' },
@@ -231,8 +233,10 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       hint: i18n._(t`Первое фото будет на обложке объявления. Перетащите, чтобы изменить порядок`),
       photosPickLabel: i18n._(t`Выберите минимум 3 фото`),
       photosPickHint: i18n._(t`Минимальный размер 200×200, форматы .jpeg .jpg .heic .png, до 20 МБ`),
+      addPhotoTileTitleLines: [i18n._(t`Добавить`), i18n._(t`фото`)] as [string, string],
       videoPickLabel: i18n._(t`Добавьте видеообзор`),
       videoPickHint: i18n._(t`MP4 · до 67 сек · до 1080p · автооптимизация`),
+      addVideoTileTitleLines: [i18n._(t`Добавить`), i18n._(t`видео`)] as [string, string],
       closeLabel: i18n._(t`Закрыть`),
       cameraLabel: i18n._(t`Камера`),
       galleryLabel: i18n._(t`Библиотека фотографий`),
@@ -259,10 +263,14 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       priceTabLabel: i18n._(t`Цена`),
       freeTabLabel: i18n._(t`Бесплатно`),
       exchangeTabLabel: i18n._(t`Обмен`),
+      modeHintPrice: i18n._(t`Укажите цену за 1 шт. Если точная цена не важна — включите «Договорная цена».`),
+      modeHintFree: i18n._(t`Покупатель увидит, что вы отдаёте товар бесплатно. Цена не потребуется.`),
+      modeHintExchange: i18n._(t`Покупатель увидит «Обмен». Детали можно указать в описании.`),
+      modeHintNegotiable: i18n._(t`Покупатель увидит «Договорная цена». Цена будет скрыта.`),
       priceLabel: i18n._(t`Цена за 1 шт`),
       pricePlaceholder: i18n._(t`0`),
       currencySuffix: i18n._(t`сум`),
-      negotiableLabel: i18n._(t`Договорная`),
+      negotiableLabel: i18n._(t`Договорная цена`),
       contactPhoneLabel: i18n._(t`Телефон`),
       contactPhonePlaceholder: i18n._(t`+998…`),
     }),
@@ -271,15 +279,11 @@ export function useCreateListingCustomText(): CreateListingCustomText {
 
   const step6 = useMemo(
     () => ({
-      privateTabLabel: i18n._(t`Частное лицо`),
-      businessTabLabel: i18n._(t`Бизнес`),
       nameLabel: i18n._(t`Контактное лицо`),
       namePlaceholder: i18n._(t`Введите имя`),
       emailLabel: i18n._(t`Электронная почта`),
       emailPlaceholder: i18n._(t`example@mail.com`),
       phoneLabel: i18n._(t`Номер телефона`),
-      realtyHelpTitle: i18n._(t`Помощь Satib Realty`),
-      realtyHelpDescription: i18n._(t`Заключая услугу помощи менеджеров вы даете согласие о уведомлении пользователей нашим сервисом`),
     }),
     [i18n],
   );

@@ -2,7 +2,7 @@ export type AvatarUploadProps = {
   size?: number;
   initialUri?: string | null;
   testID?: string;
-  onUriChange?: (uri: string | null) => void;
+  onUriChange?: (uri: string | null, meta?: { assetId?: string }) => void | Promise<void>;
 };
 
 export type AvatarUploadViewProps = {
