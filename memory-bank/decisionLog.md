@@ -1,12 +1,68 @@
 # Decision Log
 
-**Updated**: 2026-04-08  
+**Updated**: 2026-04-09  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### Reflect (2026-04-09) — `menu-stack-navigation-2026-04-09`
+
+- **Reflection:** `memory-bank/reflection/reflection-menu-stack-navigation-2026-04-09.md`
+- **ADR:** [ADR-20260409-menu-stack-navigation](decisions/adr-20260409-menu-stack-navigation.md) — меню как nested `MenuStack` (страницы) + drill-down категорий + единый `Placeholder` (2026-04-09)
+- **R&D:** `memory-bank/creative/rnd-menu-stack-navigation-2026-04-09.md`
+- **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-menu-stack-navigation-2026-04-09.md`
+
+### R&D (2026-04-09) — `my-ads-price-formatting`
+
+- **R&D:** `memory-bank/creative/rnd-my-ads-price-formatting-2026-04-09.md` — **conclusion:** единый deterministic compact-формат цены для карточек (`1,2 млн сум`) + валюта из DTO; `Intl` не использовать как источник правды для compact-notation.
+
+### R&D (2026-04-09) — `home-subcategories-ads-display-2026-04-09`
+
+- **R&D:** `memory-bank/creative/rnd-home-subcategories-ads-display-2026-04-09.md` — **conclusion:** добавить отдельный `adsApi.searchAds()` (`GET /search/ads`) и точечно переключить infinite feed в `HomeSubcategories` на новый источник, оставив `/ads` для обратной совместимости.
+- **Reflection:** `memory-bank/reflection/reflection-home-subcategories-ads-display-2026-04-09.md`
+
+### R&D (2026-04-09) — `home-subcategories-recommendations-not-showing-2026-04-09`
+
+- **R&D:** `memory-bank/creative/rnd-home-subcategories-recommendations-not-showing-2026-04-09.md` — **conclusion:** “рекомендации” скрываются из-за `ResilientBlockShell` (default `emptyPolicy='hide'` при `status.isEmpty=true`); recommended: на `HomeSubcategories` рендерить empty-state для блока рекомендаций (не оставлять “немую” пустоту).
+
+### R&D (2026-04-09) — `add-to-favorites-2026-04-09`
+
+- **R&D:** `memory-bank/creative/rnd-add-to-favorites-2026-04-09.md` — **conclusion:** hybrid-подход: local-first toggle через `Famous` (DataStore + MMKV) + опциональная best-effort server sync при появлении/наличии API.
+
+### R&D (2026-04-09) — `sectionlist-large-lists-2026-04-09`
+
+- **R&D:** `memory-bank/creative/rnd-sectionlist-large-lists-2026-04-09.md` — **conclusion:** `SectionList` оставляем там, где нужны секции (Notifications), но добавляем явные параметры виртуализации и выносим derived-метрики из рендера; `BlocksSectionList` рассмотреть для `FlatList`, если секции фактически не используются и список становится длинным/тяжёлым.
+
+### R&D (2026-04-09) — `ads-missing-price-and-flags-2026-04-09`
+
+- **R&D:** `memory-bank/creative/rnd-ads-missing-price-and-flags-2026-04-09.md` — **conclusion:** v1 политика: в гридах/лентах скрывать цену, если данных нет (`priceText=''`); в `My Ads` показывать явный label вместо `—` (напр. `Цена не указана`); **Details:** v1 bridge через `priceHint` (navigation params) + v2 расширение backend details DTO (`isFree/isExchange/isNegotiable` или `priceKind`).
+- **ADR:** [ADR-20260409-details-pricehint-bridge](decisions/adr-20260409-details-pricehint-bridge.md) — Details показывает лейблы цены через bridge `priceHint` (route params) + единый `buildDetailsParamsFromCard` до появления флагов в details DTO (2026-04-09)
 
 ### R&D (2026-04-08) — `listing-ad-submit-unification`
 
 - **R&D:** `memory-bank/creative/rnd-listing-ad-submit-pipeline-unification-2026-04-08.md` — **conclusion:** централизовать не-UI submit через **фазовый pipeline** (медиа → resolve → DTO → terminal create/update); `usePublishListing` оставить тонким React-адаптером; три отдельных хука без явных фаз — не целевая модель.
+
+### R&D (2026-04-08) — `satib-navigation-systematization`
+
+- **R&D:** `memory-bank/creative/rnd-satib-navigation-systematization-2026-04-08.md` — **conclusion:** масштабировать навигацию через **facade-подход** (feature navigation handlers + `navigation/navigateTo*` для nested/сложных переходов) и закрепить “search recipes” как быстрый способ находить экраны/params/props delivery.
+
+### Reflect (2026-04-08) — Home navigation boundaries (hooks)
+
+- **Reflection:** `memory-bank/reflection/reflection-home-push-prompt-hook-boundary-2026-04-08.md`
+- **Reflection:** `memory-bank/reflection/reflection-home-subcategories-navigation-helper-2026-04-08.md`
+- **ADR:** [ADR-20260408-satib-navigation-as-api-hooks](decisions/adr-20260408-satib-navigation-as-api-hooks.md) — navigation внутри hooks через callbacks + `navigateTo*` helpers; без `as never` (2026-04-08)
+- **R&D:** `memory-bank/creative/rnd-home-navigation-boundary-hooks-2026-04-08.md`
+
+### Reflect (2026-04-08) — CreateListing Step7 preview “Details-like”
+
+- **Reflection:** `memory-bank/reflection/reflection-create-listing-preview-details-2026-04-07.md`
+- **ADR:** [ADR-20260408-create-listing-preview-details-step7](decisions/adr-20260408-create-listing-preview-details-step7.md) — Step7 preview через `ListingDetailsContent` + `draftToPreviewDetailsVm` (2026-04-08)
+- **R&D:** `memory-bank/creative/rnd-create-listing-preview-details-step7-2026-04-08.md`
+
+### Reflect (2026-04-08) — Satib Details hook boundaries
+
+- **Reflection:** `memory-bank/reflection/reflection-satib-details-hook-boundaries-2026-04-08.md`
+- **ADR:** [ADR-20260408-satib-details-hook-boundaries](decisions/adr-20260408-satib-details-hook-boundaries.md) — split orchestrator hook + safe params + theme-first; `.catch` на address resolve (2026-04-08)
+- **R&D:** `memory-bank/creative/rnd-satib-details-hook-boundaries-2026-04-08.md`
 
 ### Sync RFC (2026-04-08) — `my-ads-republish-prefill-2026-04-08`
 

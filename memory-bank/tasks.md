@@ -182,6 +182,145 @@
 
 ## Active Tasks (This Sprint)
 
+- [x] **Menu: подключить меню + категории/подкатегории + сервисные страницы**  
+  [task_id: `menu-stack-navigation-2026-04-09`; **`/generate_rfc` 2026-04-09**; **`/sync_rfc` 2026-04-09**; Level 2]
+  - **RFC:** `memory-bank/rfc/rfc-menu-stack-navigation-2026-04-09.md`
+  - **DoD:** меню открывается с Home (action рядом с bell), есть переходы на существующие страницы; категории/подкатегории — отдельные страницы стека; отсутствующие пункты → единый Placeholder; RNTL smoke на MenuHome + Placeholder.
+  - **Build (2026-04-09):** таргетный Jest по меню ✅; общий `pnpm -C satib exec tsc --noEmit` ❌ из‑за repo-wide ошибок (см. § Backlog: “Satib: починить repo-wide tsc --noEmit”).
+  - **Reflect (2026-04-09):**
+    - Reflection: `memory-bank/reflection/reflection-menu-stack-navigation-2026-04-09.md`
+    - ADR: `memory-bank/decisions/adr-20260409-menu-stack-navigation.md`
+    - R&D: `memory-bank/creative/rnd-menu-stack-navigation-2026-04-09.md`
+    - Cursor proposal: `memory-bank/reflection/cursor-update-proposal-menu-stack-navigation-2026-04-09.md`
+
+- [x] **Satib: «Мои объявления» — корректные лейблы цены (fixed/free/exchange/negotiable)**  
+  [task_id: `my-ads-price-display-2026-04-09`; VAN 2026-04-09; Level 1]
+  - **Problem:** в карточке My Ads `priceText` сейчас = `—`, если `dto.price` не `number` (`satib/screens/advertisement-screen/hooks/myAds/advertisementMyAdsMapping.ts`). При флагах `isFree/isExchange/isNegotiable` ожидается пользовательский лейбл (как на Home), а не `—`.
+  - **Scope:** `advertisementMyAdsMapping.mapBackendToUiItem` → вычислять `priceText` по флагам; для fixed — форматировать числовую сумму + валюта (`dto.currency`) через `formatListingPriceText`/`formatPrice*` (без хардкода `сум`).
+  - **Tests:** добавить/расширить Jest `advertisementMyAdsMapping.backendToUi.test.ts` на кейсы `isFree/isExchange/isNegotiable` (+ fixed с валютой).
+  - **Acceptance:** карточки «Мои объявления» не показывают `—` для free/exchange/negotiable; fixed-цена форматируется единообразно; `pnpm -C satib test` зелёный (таргетно).
+  - **Build (2026-04-09):** ✅ `resolveMyAdsPriceText` + обновлён Jest `advertisementMyAdsMapping.backendToUi.test.ts`; прогон `pnpm -C satib test --testPathPattern "advertisementMyAdsMapping\\.backendToUi"` зелёный.
+  - **R&D (2026-04-09):** `memory-bank/creative/rnd-my-ads-price-formatting-2026-04-09.md` — **conclusion:** deterministic compact format (`1,2 млн сум`) + валюта из DTO (без `Intl` как SoT).
+
+- [x] **Satib: “Добавить в избранное” — реализация toggle favorite (local-first + опциональный API sync)**  
+  [task_id: `add-to-favorites-2026-04-09`; RND 2026-04-09; Level 2]
+  - **R&D:** `memory-bank/creative/rnd-add-to-favorites-2026-04-09.md` — **conclusion:** hybrid: local-first через `Famous` (DataStore + MMKV) + best-effort server sync при наличии API.
+  - **Scope (expected):** единый use-case/функция toggle + wiring в карточках/Details; без переписывания экрана Favorites.
+  - **Acceptance:** сердечко/CTA “в избранное” меняет состояние мгновенно и переживает перезапуск; тесты остаются детерминированными (локальный store), сетевой sync не блокирует UX.
+  - **Build (2026-04-09):** ✅ re-verify `pnpm --dir satib test --runTestsByPath core/react/contexts/FamousContext.test.tsx` и `pnpm --dir satib test --testPathPattern "Details\\.screen|useOptimisticFavorite|Favorite"` (exit 0).
+  - **Plan (2026-04-09):**
+    - **Existing as-is (found during /plan):**
+      - Local store already exists: `satib/core/react/contexts/FamousContext.tsx` + `satib/core/datastore/actions.ts` + `satib/core/datastore/reducer.ts` (`pinnedPaymosIds`, `mergePaymos`, `MAX_PAYMOS=150`).
+      - Server API already exists: `satib/api/ads/favoritesApi.ts` (`check/add/remove`).
+      - Details currently uses API-first optimistic: `satib/screens/Details/hooks/useOptimisticFavorite.ts` + caches `['ads','favorites','check',id]` / `['ads','details',id]`.
+      - Favorites UI already expects stable IDs: `testID="favorite-like-${id}"` in `satib/screens/Favorites/components/FavoriteCard.tsx`.
+    - **Goal of this task:** сделать **hybrid** без ломки текущего API-first: UI мгновенно обновляется через `Famous` и переживает перезапуск, при этом API-вызов остаётся best-effort (без “жёсткого” rollback UX).
+    - **Files likely to touch (expected):**
+      - `satib/screens/Details/hooks/useOptimisticFavorite.ts` (или замена на новый hybrid hook)
+      - `satib/screens/Details/hooks/useDetailsScreenData.ts` (если вычисление `isFavorite` завязано на query)
+      - `satib/core/react/contexts/FamousContext.tsx` (если понадобятся дополнительные actions/selectors)
+      - `satib/core/datastore/actions.ts` / `satib/core/datastore/reducer.ts` (только если не хватает атомарного action’а)
+      - `satib/api/ads/favoritesApi.ts` (только если нужно расширить ответ/логику ошибок; по умолчанию не трогаем)
+      - Tests: `satib/core/react/contexts/FamousContext.test.tsx`, `satib/screens/Details/__tests__/Details.screen.test.tsx` и/или новый тест для hybrid hook.
+
+  ### Microtasks (FAV-TOGGLE — run `/build` sequentially)
+  - [x] **FAV-M1** `domain` — Ввести единый hybrid helper/hook для toggle (например `useFavoriteToggleHybrid` или `useHybridFavorite`), который:
+    - вычисляет `effectiveIsFavorite` с приоритетом: optimistic state → **Famous pinned** → server `isFavorite`;
+    - при нажатии сразу вызывает `useFamous().actions.togglePinnedPaymosId(adId)` (local-first);
+    - best-effort вызывает `favoritesApi.add/remove` (если включён “hybrid mode”), без rollback локального состояния, но с `onFavoriteToggleError` (toast/alert).
+    **DoD:** API хука типизирован, не завязан на UI-компоненты, не ломает существующий Details контракт.
+    - **Build (2026-04-09):**
+      - Reuse existing `satib/screens/Details/hooks/useHybridFavorite.ts` (local-first через `Famous` + best-effort server sync).
+      - Jest: `satib/screens/Details/hooks/__tests__/useHybridFavorite.test.tsx` ✅
+
+  - [x] **FAV-M2** `mobile` — Подключить hybrid toggle на Details:
+    - сохранить контракт `DetailsView` (`isFavorite`, `onPressFavorite`);
+    - обновить кэш `react-query` как сейчас (чтобы не было flicker при повторном входе в Details), но источник truth для UI = local-first.
+    **DoD:** на Details сердечко меняется мгновенно и после перезапуска остаётся в том же состоянии (за счёт `Famous`).
+    - **Build (2026-04-09):**
+      - `satib/screens/Details/hooks/useHybridFavorite.ts` + wiring в `useDetailsScreenData`.
+      - Fix tests wrapper: `useDetailsScreenData.resolvedAddress.test.tsx` теперь монтирует `AppCoreProvider` + `FamousProvider`.
+      - Jest (таргетно): `useHybridFavorite.test.tsx` ✅
+    - **FAV-M2 note (2026-04-09):** в `useHybridFavorite` источник truth для UI = **local-first** (optimistic → `Famous.pinnedPaymosIds`), серверный `isFavorite` больше **не** “перебивает” локальный `false`; при этом RQ cache `['ads','favorites','check',id]` продолжает обновляться.
+
+  - [ ] **FAV-M3** `mobile` — (Опционально, если нужно по UX) добавлять `PaymosItem` в `famous.paymos` при лайке, чтобы карточка могла появляться в Favorites screen без дополнительных запросов:
+    - использовать уже существующий `mergePaymos([{ id, label, meta }])`;
+    - `label/meta` брать из Details VM / DTO безопасно (без секретов).
+    **DoD:** `MAX_PAYMOS=150` соблюдается (уже enforced reducer’ом).
+    - **Status:** deferred (не требуется для DoD v1, т.к. Favorites screen уже живёт на `pinnedPaymosIds` + текущих источниках данных).
+
+  - [x] **FAV-M4** `tests` — Тесты на hybrid поведение:
+    - unit/integration: при toggle состояние меняется синхронно (Famous), сетевой `.catch` не откатывает local state;
+    - Details: `Details.screen.test.tsx` (или отдельный тест хука) проверяет, что `onPressFavorite` меняет `isFavorite` и вызывает `togglePinnedPaymosId`.
+    **DoD:** таргетный прогон Jest зелёный.
+
+  - [x] **FAV-M5** `verification` — Таргетные команды:
+    - `pnpm --dir satib test --runTestsByPath core/react/contexts/FamousContext.test.tsx`
+    - `pnpm --dir satib test --testPathPattern "Details\\.screen|useOptimisticFavorite|Favorite"`
+    **DoD:** exit 0.
+
+  ### Execution queue
+  - `/build` FAV-M1
+  - `/build` FAV-M2
+  - `/build` FAV-M3 (если понадобится для списка “Избранное”)
+  - `/build` FAV-M4
+  - `/build` FAV-M5
+
+- [ ] **Satib: унифицировать формат fixed-цены в карточках (compact `1,2 млн сум`)**  
+  [task_id: `satib-price-formatting-unification-2026-04-09`; PLAN 2026-04-09; Level 2]
+  - **RFC:** `memory-bank/rfc/rfc-satib-price-formatting-unification-2026-04-09.md`
+  - **Problem:** сейчас разные блоки используют разные форматтеры:
+    - Home (`homeAdsMapper`) — `formatPriceAmount()` (группы тысяч + `.00`)
+    - My Ads — `formatListingPriceText()` (группы тысяч, без “млн/тыс”)
+    - Map picker — отдельная нормализация символа валюты
+  - **Goal:** fixed-цена в карточках/гридах/похожих блоках отображается единообразно как **compact** (пример: `1,2 млн сум`), при этом free/exchange/negotiable остаются лейблами.
+  - **R&D:** `memory-bank/creative/rnd-my-ads-price-formatting-2026-04-09.md` (SoT правила диапазонов/округления/валюты).
+  - **Scope:** только UI-formatting + вызовы в мапперах/VM; без изменения backend контрактов.
+  - **DoD:** обновлены unit-тесты форматтера + smoke-тесты ключевых карточек; `pnpm -C satib test --testPathPattern "formatPrice|HomeOfferCard|advertisementMyAdsMapping"` зелёный.
+
+  ### Execution queue (run `/build` one-by-one)
+  - [x] **PF-M1** `mobile` — В `satib/utils/formatPrice.ts` добавить deterministic helper `formatPriceCompactAmount(value, { maxFractionDigits: 1 })` и `formatListingPriceCompactText(amount, currencyLabel)` (без `Intl` compact-notation). **DoD:** покрыть тестами диапазоны `тыс/млн/млрд`, запятая, rounding. **Validation:** `pnpm -C satib test --testPathPattern "formatPrice"` ✅
+  - [x] **PF-M2** `mobile` — Перевести Home: `screens/Home/domain/homeAdsMapper.ts` (fixed) на новый compact formatter; следить за `currencyCode` (только из DTO). **DoD:** `HomeOfferCard`/grid тесты обновлены. **Validation:** `pnpm -C satib test --testPathPattern "HomeOfferCardGrid|formatPrice"` ✅
+  - [x] **PF-M3** `mobile` — Перевести My Ads: `advertisementMyAdsMapping.resolveMyAdsPriceText` (fixed) на новый compact formatter; убрать fallback `'сум'` (если `dto.currency` пустая — показывать только число или пустую валюту по spec). **DoD:** `advertisementMyAdsMapping.backendToUi.test.ts` обновлён. **Validation:** `pnpm -C satib test --testPathPattern "advertisementMyAdsMapping\\.backendToUi"` ✅
+  - [x] **PF-M4** `mobile` — Аудит остальных consumer’ов (Favorites, ListingDetails similar cards, HomeRecommendationsGrid fixtures) и замена на новый formatter там, где отображается fixed-цена в карточке. **DoD:** локальные тесты/фикстуры обновлены без “.00”. **Validation:** `pnpm -C satib test --testPathPattern "Favorites\\.connected|HomeSubcategories.*Home\\.screen|homeAdsMapper"` ✅
+
+- [x] **Satib: объявления без цены и без флагов (free/exchange/negotiable/urgent) — UX hardening**
+  [task_id: `ads-missing-price-and-flags-2026-04-09`; R&D 2026-04-09; Level 1–2]
+  - **Problem:** часть ответов не содержит `price` и/или не содержит флаги `isFree/isExchange/isNegotiable` (в `normalizeAdListItemDto` сейчас `Boolean()`, что стирает “missing vs false”); в My Ads fallback цены сейчас может давать `—`.
+  - **R&D:** `memory-bank/creative/rnd-ads-missing-price-and-flags-2026-04-09.md` — **conclusion:** v1: в лентах/гридах скрывать цену при отсутствии данных (`priceText=''`), а в My Ads показывать явный label вместо `—` (напр. `Цена не указана`).
+  - **Archive:** `memory-bank/archive/2026-04-09T2045-ads-missing-price-and-flags-2026-04-09/`
+  - **Scope:** только client mapping/copy; без изменений backend контрактов.
+  - **DoD:** тесты на My Ads mapping (кейс: no price + no flags) и smoke-тест карточки/пилла (hide on empty).
+  - **Build (2026-04-09):**
+    - ✅ My Ads: `resolveMyAdsPriceText` fallback `—` → `Цена не указана`; Jest: кейс “no price + no flags”. **Validation:** `pnpm -C satib test --testPathPattern "advertisementMyAdsMapping\\.backendToUi"` ✅
+    - ✅ Favorites: numeric fallback `—` → `''` (hide), `FavoriteCard` не рендерит цену при пустом `priceText`; добавлен `FavoriteCard.test.tsx`. **Validation:** `pnpm -C satib test --testPathPattern "FavoriteCard\\.test|WrapperFlatList"` ✅
+
+- [x] **Satib HomeSubcategories — отображение объявлений по категории через `search/ads`**  
+  [task_id: `home-subcategories-ads-display-2026-04-09`; VAN 2026-04-09; Level 1]
+  - **Goal:** на экране `HomeSubcategories` отображать ленту объявлений, scoped по `route.params.categoryId`, через endpoint `GET /search/ads?categoryId=...` (без поломки существующего `/ads`).
+  - **Approach:** отдельный метод `adsApi.searchAds()` + переключение infinite feed в `screens/HomeSubcategories/data/useHomeAdsData.ts` на этот метод (см. R&D ниже).
+  - **R&D (2026-04-09):** `memory-bank/creative/rnd-home-subcategories-ads-display-2026-04-09.md` — **conclusion:** Option 1 (точечная замена источника только для feed).
+  - **R&D (2026-04-09):** `memory-bank/creative/rnd-home-subcategories-recommendations-not-showing-2026-04-09.md` — **conclusion:** причина “не отображается” = `ResilientBlockShell` скрывает блок на `isEmpty` (default `emptyPolicy='hide'`); recommended: для `HomeSubcategories` рендерить empty-state в блоке рекомендаций (Option 2).
+  - **Reflect (2026-04-09):** `memory-bank/reflection/reflection-home-subcategories-ads-display-2026-04-09.md`
+  - **Archive (2026-04-09):** `memory-bank/archive/2026-04-09T1859-home-subcategories-ads-display-2026-04-09/`
+
+  ### Microtasks (HS-ADS — synced from RFC: home-subcategories-ads-display-2026-04-09)
+
+  - [x] **HS-ADS-M1** `mobile` — `satib/api/ads/adsEndpoints.ts`: добавить `getSearchAdsPath()` → `/search/ads`. **depends:** — · **DoD:** endpoint экспортируется и используется в API.
+  - [x] **HS-ADS-M2** `mobile` — `satib/api/ads/adsApi.ts`: добавить `adsApi.searchAds()` (public client) + логи `ads.search.*`. **depends:** HS-ADS-M1 · **DoD:** метод доступен из `adsApi`, response нормализуется как cursor pagination.
+  - [x] **HS-ADS-M3** `mobile` — `satib/screens/HomeSubcategories/data/useHomeAdsData.ts`: переключить infinite feed на `adsApi.searchAds()`. **depends:** HS-ADS-M2 · **DoD:** лента в `HomeSubcategories` грузится scoped по `categoryId`, пагинация работает.
+  - [x] **HS-ADS-M4** `tests` — `satib/api/ads/adsApi.test.ts`: smoke-тест вызова `searchAds`. **depends:** HS-ADS-M2 · **DoD:** тест покрывает вызов и проходит.
+  - [x] **HS-ADS-M5** `verification` — таргетный прогон `pnpm --dir satib test -- adsApi.test.ts`. **depends:** HS-ADS-M4 · **DoD:** зелёный прогон.
+
+  ### Microtasks (MENU — synced from RFC: menu-stack-navigation-2026-04-09)
+
+  - [x] **MENU-M1** `mobile` — Навигация: добавить `MenuStackParamList` + `Placeholder` params, route keys в `ROUTER`, регистрация `MenuStack` в `AppNavigator`. **DoD:** tsc, навигация резолвится, приложение стартует. **RFC:** § Execution plan (M1).
+  - [x] **MENU-M2** `mobile` — Header actions: добавить action “Меню” в `Home` и `HomeSubcategories` (`rightActions`) и handler открытия `MenuHome`. **DoD:** кнопка видна, tap открывает меню. **RFC:** § Execution plan (M2).
+  - [x] **MENU-M3** `mobile` + `i18n` — Экран `MenuHome` (Triple Split): список пунктов + переходы на существующие страницы + placeholder для missing. **DoD:** без inline-styles, стабильные `testID` `menu-item-*`. **RFC:** § Execution plan (M3).
+  - [x] **MENU-M4** `mobile` — Экран(ы) категорий `MenuCategory`/`MenuSubcategory` (drill-down страницами) с переходом в `CategoryFilters` (prefill). **DoD:** back работает по стеку, guards на пустые params. **RFC:** § Execution plan (M4).
+  - [x] **MENU-M5** `mobile` — Экран `Placeholder`: единая заглушка (title/description/back). **DoD:** нет dead-end, корректный back. **RFC:** § Execution plan (M5).
+  - [x] **MENU-M6** `tests` — RNTL: `MenuHome` навигационные интенты + `Placeholder` рендер по params (минимум). **DoD:** таргетный Jest зелёный. **RFC:** § Execution plan (M6).
+
 - [x] **Listing wizard — шаг 1 «Адрес на карте»** [task_id: `listing-wizard-address-map-2026-04-05`; **`/sync_rfc` 2026-04-05**; **`/microtasks` 2026-04-05**; Level 3] — **`/build` 2026-04-05/06:** фазы A–E закрыты (порт/мок/валидация, `ListingWizardStep1` + карта + хук, guards connected + RNTL, Lingui extract/compile); Cosmos **`ListingWizardStep1.fixture`** + RNTL **`ListingWizardStep1.test.tsx`**; follow-up: production **`AddressSearchPort`** — **Backlog**.
   - **RFC:** `memory-bank/rfc/rfc-listing-wizard-address-map-2026-04-05.md` § **RFC body** + § **Execution Plan** (зеркало таблицы ниже)
   - **Hub:** `memory-bank/features/listing-wizard-address-map-2026-04-05/README.md`
@@ -1041,6 +1180,12 @@
 
 ## Previous Tasks (Archived)
 
+- [x] **Satib HomeSubcategories — отображение объявлений по категории через `search/ads`** (archived) [task_id: `home-subcategories-ads-display-2026-04-09`]
+  - Archive: `memory-bank/archive/2026-04-09T1859-home-subcategories-ads-display-2026-04-09/`
+  - RFC: `memory-bank/rfc/rfc-home-subcategories-ads-display-2026-04-09.md`
+  - Reflection: `memory-bank/reflection/reflection-home-subcategories-ads-display-2026-04-09.md`
+  - R&D: `memory-bank/creative/rnd-home-subcategories-ads-display-2026-04-09.md`
+
 - [x] **Listing wizard — шаг 3 «Фотографии / Видео»** (archived) [task_id: `listing-wizard-media-step-2026-04-06`]
   - Archive: `memory-bank/archive/2026-04-06T2359-listing-wizard-media-step-2026-04-06/`
   - RFC: `memory-bank/rfc/rfc-listing-wizard-media-step-2026-04-06.md`
@@ -1353,6 +1498,16 @@
 ---
 
 ## Backlog (Future Sprints)
+
+- [ ] [high] [discovered-by: build] **Satib: починить repo-wide `tsc --noEmit`** — сейчас падает из-за ошибок в `api/ads/adsApi.test.ts`, `screens/ChatDialog/__tests__`, `screens/Chats/__tests__`, `screens/CreateListing/**`, `screens/Details/**tests**`, `screens/HomeSubcategories/domain/homeAdsMapper.ts`. Scope: `mobile` | `tests` · discovered during task_id `menu-stack-navigation-2026-04-09` (2026-04-09).
+
+- [ ] [low] [discovered-by: rnd 2026-04-09] **Perf: инвентаризация `SectionList` и правила оптимизации больших списков** — где `SectionList` оправдан, где лучше `FlatList`, какие параметры виртуализации включать на “длинных лентах” (Notifications). R&D: `memory-bank/creative/rnd-sectionlist-large-lists-2026-04-09.md`. Scope: `mobile` | `perf`.
+
+- [ ] [medium] [discovered-by: rnd 2026-04-09] **Details: показывать лейблы цены “Бесплатно/Обмен/Договорная”** — сейчас `AdDetailsResponseDto` не содержит `isFree/isExchange/isNegotiable`, а `toDetailsViewModel` опирается только на `priceText`. Рекомендация: v1 пробросить `priceHint` через navigation params (fallback), v2 — расширить backend details DTO. R&D: `memory-bank/creative/rnd-ads-missing-price-and-flags-2026-04-09.md` §Details. Scope: `mobile` | `api`.
+
+- [ ] [medium] [discovered-by: archive] **Backend v2: Details DTO — добавить режим цены (single source of truth)** — расширить details response полями `isFree/isExchange/isNegotiable` (или `priceKind` + `price/currency`) и перевести `Details` на расчёт `priceText` из DTO без зависимости от navigation bridge `priceHint`. Scope: `backend` | `api` · source: `memory-bank/decisions/adr-20260409-details-pricehint-bridge.md` + `memory-bank/reflection/reflection-ads-missing-price-and-flags-2026-04-09.md`.
+
+- [ ] [low] [discovered-by: microtasks] **HomeSubcategories: решить, должен ли `featured` быть scoped по категории** — если да, перевести `featuredQuery` в `screens/HomeSubcategories/data/useHomeAdsData.ts` на `adsApi.searchAds({ categoryId, limit })` и обновить query keys, чтобы не смешать с текущим источником. Scope: `mobile` | `product` · task_id `home-subcategories-ads-display-2026-04-09`.
 
 - [ ] [medium] [discovered-by: microtasks] **My Ads republish:** если `GET /ads/my` отдаёт урезанный `AdListItemDto` — **fallback `getAdDetails(id)`** перед гидратацией (или отдельный лёгкий endpoint). Scope: `mobile` | `api` · task_id `my-ads-republish-prefill-2026-04-08`.
 
