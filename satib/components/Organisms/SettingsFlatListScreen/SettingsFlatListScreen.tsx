@@ -32,6 +32,7 @@ export const SettingsFlatListScreen = memo(function SettingsFlatListScreen({
 
   extraBottomPadding,
   listHeaderComponent,
+  listFooterComponent,
 }: SettingsFlatListScreenProps) {
   const { colors } = useTheme<AppRestyleTheme>();
   const contentBottomPadding = useMemo(() => {
@@ -62,6 +63,17 @@ export const SettingsFlatListScreen = memo(function SettingsFlatListScreen({
 
   const resolvedListHeaderComponent = listHeaderComponent ?? defaultListHeader;
 
+  const resolvedListFooterComponent = useMemo(() => {
+    if (!listFooterComponent && !footerSpacerHeight) return undefined;
+
+    return (
+      <View>
+        {listFooterComponent ?? null}
+        {footerSpacerHeight ? <View style={{ height: footerSpacerHeight }} /> : null}
+      </View>
+    );
+  }, [footerSpacerHeight, listFooterComponent]);
+
   return (
     <View style={[styles.screen, { backgroundColor: screenBg }]}>
       <AppHeader variant='light' title={headerTitle} canGoBack onPressBack={onPressBack} />
@@ -78,9 +90,7 @@ export const SettingsFlatListScreen = memo(function SettingsFlatListScreen({
             ? () => <View style={{ height: separatorHeight }} />
             : undefined
         }
-        ListFooterComponent={
-          footerSpacerHeight ? <View style={{ height: footerSpacerHeight }} /> : undefined
-        }
+        ListFooterComponent={resolvedListFooterComponent}
       />
     </View>
   );

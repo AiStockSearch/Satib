@@ -126,6 +126,12 @@ function requireTokenPair(payload: { accessToken?: string; refreshToken?: string
   return { accessToken, refreshToken };
 }
 
+function joinUrl(base: string, path: string): string {
+  const b = base.trim().replace(/\/+$/, '');
+  const p = path.trim().replace(/^\/+/, '');
+  return `${b}/${p}`;
+}
+
 export function createAuthApi(deps: AuthApiDeps = {}) {
   const http = createPublicAxiosClient({ baseUrl: deps.baseUrl });
   const logger =
@@ -275,25 +281,45 @@ export function createAuthApi(deps: AuthApiDeps = {}) {
       hasRefreshToken: true,
     });
     try {
-      // В RN мы не полагаемся на native cookie jar: отправляем Cookie заголовок явно.
+      // В RN axios (XHR) может выкидывать `Cookie` заголовок, поэтому refresh делаем через fetch.
       // Бэкенд ожидает `req.cookies.siteRefreshToken`.
-      const resp = await http.post<unknown>(
-        path,
-        {},
-        {
-          withCredentials: true,
-          headers: {
-            // В axios заголовки могут быть нормализованы; используем каноничное имя.
-            Cookie: `siteRefreshToken=${refreshToken}`,
-          },
+      const base = String(http.defaults.baseURL ?? '').trim();
+      if (!base) {
+        throw new Error('AUTH_BASE_URL_MISSING');
+      }
+      const fullUrl = joinUrl(base, path);
+
+      const res = await fetch(fullUrl, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+          Cookie: `siteRefreshToken=${refreshToken}`,
+        },
+        // backend не читает body для refresh, но некоторые прокси требуют валидный JSON
+        body: '{}',
+      });
+
+      const text = await res.text();
+      let data: unknown = null;
+      if (text.trim().length > 0) {
+        try {
+          data = JSON.parse(text);
+        } catch {
+          data = text;
         }
-      );
-      const parsed = parseRefreshTokensFromAxiosResponse(resp);
+      }
+
+      // Переиспользуем парсер, имитируя AxiosResponse shape.
+      const parsed = parseRefreshTokensFromAxiosResponse({
+        data,
+        headers: {},
+      } as any);
 
       logResponse('auth.refresh.response', {
         endpoint: path,
         transport: 'cookie',
-        status: 200,
+        status: res.status,
         hasAccessToken: Boolean(parsed.accessToken),
       });
       return parsed;

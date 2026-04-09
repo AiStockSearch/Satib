@@ -1,5 +1,6 @@
 import type { GetMyAdsParams } from '@/api/ads/adsApi';
 import type { AdListItemDto } from '@/api/ads/ads.types';
+import { formatListingPriceText } from '@/utils/formatPrice';
 
 import type {
   AdvertisementItemModel,
@@ -48,8 +49,21 @@ export function mapMyAdsStatusFilterToBackend(
   }
 }
 
-function formatPriceText(price: number, _currency?: string): string {
-  return `${new Intl.NumberFormat('ru-RU').format(price)} сум`;
+function resolveMyAdsPriceText(dto: AdListItemDto): string {
+  const isFree = Boolean(dto.isFree);
+  const isExchange = Boolean(dto.isExchange);
+  const isNegotiable = Boolean(dto.isNegotiable);
+
+  if (isFree) return 'Бесплатно';
+  if (isExchange) return 'Обмен';
+  if (isNegotiable) return 'Договорная';
+
+  if (typeof dto.price === 'number' && Number.isFinite(dto.price)) {
+    const currency = (dto.currency ?? '').trim() || 'сум';
+    return formatListingPriceText(`${dto.price} ${currency}`);
+  }
+
+  return '—';
 }
 
 function readOptionalStringField(obj: unknown, field: string): string | null {
@@ -167,7 +181,7 @@ export function mapBackendToUiItem(dto: AdListItemDto, _sortKey: AdvertisementSo
   return {
     id: String(dto.id ?? ''),
     title: String(dto.title ?? ''),
-    priceText: typeof dto.price === 'number' ? formatPriceText(dto.price, dto.currency) : '—',
+    priceText: resolveMyAdsPriceText(dto),
     locationText:
       String(readOptionalStringField(dto, 'addressRaw') ?? readOptionalStringField(dto, 'address') ?? '')
         .trim()

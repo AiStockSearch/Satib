@@ -29,7 +29,7 @@ describe('listingReportComplaint', () => {
     const body = buildListingComplaintBody(
       'ad-1',
       { reasons: ['other'], comment: 'note' },
-      catalog,
+      Array.from(catalog),
       { reasonsHeaderPrefix: 'Reasons:' }
     );
     expect(body.objectId).toBe('ad-1');
@@ -52,7 +52,7 @@ describe('listingReportComplaint', () => {
     const body = buildListingComplaintBody(
       'ad-2',
       { reasons: ['fraud'], comment: '' },
-      catalog,
+      Array.from(catalog),
       { reasonsHeaderPrefix: 'Причины:' }
     );
     expect(body.text).toContain('Причины');

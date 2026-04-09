@@ -9,6 +9,10 @@ export type HomeSectionItem = {
   title: string;
   /** Пустая строка / отсутствие — строка цены не показывается (фикстуры Cosmos могут опускать поле). */
   priceText?: string;
+  /**
+   * Тип цены для UI-логики (как отображать/подсвечивать цену). Опционально для backward compatibility.
+   */
+  priceKind?: 'fixed' | 'negotiable' | 'exchange' | 'free';
   currencyCode?: string;
   subtitle: string;
   badge?: string;

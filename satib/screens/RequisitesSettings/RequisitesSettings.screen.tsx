@@ -83,6 +83,7 @@ export const RequisitesSettingsView = memo(function RequisitesSettingsView({
         <CtaButton
           testID='requisites-save'
           label={saveLabel}
+          flex
           onPress={onPressSave}
           variant='primarySolid'
           size='m'

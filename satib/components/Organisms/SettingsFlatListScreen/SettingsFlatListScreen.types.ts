@@ -25,5 +25,6 @@ export type SettingsFlatListScreenProps = {
 
   extraBottomPadding?: number;
   listHeaderComponent?: ReactNode;
+  listFooterComponent?: ReactNode;
 };
 

@@ -44,6 +44,7 @@ export type HomeCustomText = {
     initialLoadingSubtitle: string;
     emptyTitle: string;
     emptySubtitle: string;
+    emptyBackLabel: string;
   };
   /** Кнопки «Сортировать» / «Фильтры» над лентой на экране субкатегорий. */
   subcategoriesToolbarCopy: {

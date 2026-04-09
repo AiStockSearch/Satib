@@ -36,6 +36,7 @@ export function SavedSearchActionsSheet({
           onPress={onApply}
           testID={`${testIDPrefix}-apply`}
           size='s'
+          flex
           variant='primary'
         />
 
@@ -44,6 +45,7 @@ export function SavedSearchActionsSheet({
           onPress={onEdit}
           testID={`${testIDPrefix}-edit`}
           size='s'
+          flex
           variant='secondary'
         />
       </View>

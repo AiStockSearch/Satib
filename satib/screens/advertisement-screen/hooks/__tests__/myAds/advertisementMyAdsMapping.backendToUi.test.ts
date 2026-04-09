@@ -99,6 +99,26 @@ describe('mapBackendToUiItem', () => {
     expect(m.priceText).toBe('1 234 567 сум');
   });
 
+  it('renders "Бесплатно" when isFree', () => {
+    const m = mapBackendToUiItem(baseDto({ isFree: true, price: undefined }), SORT_KEY);
+    expect(m.priceText).toBe('Бесплатно');
+  });
+
+  it('renders "Обмен" when isExchange', () => {
+    const m = mapBackendToUiItem(baseDto({ isExchange: true, price: undefined }), SORT_KEY);
+    expect(m.priceText).toBe('Обмен');
+  });
+
+  it('renders "Договорная" when isNegotiable', () => {
+    const m = mapBackendToUiItem(baseDto({ isNegotiable: true, price: undefined }), SORT_KEY);
+    expect(m.priceText).toBe('Договорная');
+  });
+
+  it('uses currency code when provided', () => {
+    const m = mapBackendToUiItem(baseDto({ price: 5500000, currency: 'UZS' }), SORT_KEY);
+    expect(m.priceText).toBe('5 500 000 UZS');
+  });
+
   it('sorts photos by position and builds photoUrls + thumbnail', () => {
     const m = mapBackendToUiItem(
       baseDto({

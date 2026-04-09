@@ -13,12 +13,16 @@ const mockNavigateToHomeSearchOrFilters = navigateToHomeSearchOrFilters as jest.
 >;
 
 let mockAppNavigate = jest.fn();
+const mockCanGoBack = jest.fn(() => false);
+const mockGoBack = jest.fn();
 jest.mock('@react-navigation/native', () => {
   const actual = jest.requireActual('@react-navigation/native');
   return {
     ...actual,
     useNavigation: () => ({
       navigate: (...args: unknown[]) => mockAppNavigate(...args),
+      canGoBack: () => mockCanGoBack(),
+      goBack: () => mockGoBack(),
     }),
   };
 });
@@ -202,19 +206,28 @@ jest.mock('@/wrapper/AppHeader/parts/AppHeaderShell', () => {
 
 const defaultRoute = { params: { categoryId: 'hub-cat', title: 'Услуги' } as const };
 
+function makeHomeNavigation(overrides?: Partial<{ canGoBack: () => boolean }>) {
+  const navigate = jest.fn();
+  const push = jest.fn();
+  const goBack = jest.fn();
+  const canGoBack = overrides?.canGoBack ?? (() => false);
+  return { navigate, push, goBack, canGoBack };
+}
+
 describe('HomeScreen (Home.connected)', () => {
   beforeEach(() => {
     mockNavigateToHomeSearchOrFilters.mockClear();
+    mockCanGoBack.mockReturnValue(false);
+    mockGoBack.mockClear();
+    mockAppNavigate = jest.fn();
   });
 
   it('navigates to Notifications when user taps header bell button', () => {
-    const navigate = jest.fn();
-    const goBack = jest.fn();
-    mockAppNavigate = jest.fn();
+    const homeNav = makeHomeNavigation();
 
     const { getByTestId } = render(
       <LinguiProvider>
-        <HomeScreen navigation={{ navigate, goBack } as never} route={defaultRoute as never} />
+        <HomeScreen navigation={homeNav as never} route={defaultRoute as never} />
       </LinguiProvider>
     );
 
@@ -224,74 +237,81 @@ describe('HomeScreen (Home.connected)', () => {
   });
 
   it('navigates to HomeSubcategories when user taps a category chip', () => {
-    const navigate = jest.fn();
-    const push = jest.fn();
-    const goBack = jest.fn();
-    mockAppNavigate = jest.fn();
+    const homeNav = makeHomeNavigation();
 
     const { getByTestId } = render(
       <LinguiProvider>
-        <HomeScreen navigation={{ navigate, push, goBack } as never} route={defaultRoute as never} />
+        <HomeScreen navigation={homeNav as never} route={defaultRoute as never} />
       </LinguiProvider>
     );
 
     fireEvent.press(getByTestId('home-subcategory-cat-transport'));
 
-    expect(push).toHaveBeenCalledWith('HomeSubcategories', {
+    expect(homeNav.push).toHaveBeenCalledWith('HomeSubcategories', {
       categoryId: 'cat-transport',
       title: 'Транспорт',
     });
   });
 
   it('navigates to HomeSubcategories when user taps the real estate category chip', () => {
-    const navigate = jest.fn();
-    const push = jest.fn();
-    const goBack = jest.fn();
-    mockAppNavigate = jest.fn();
+    const homeNav = makeHomeNavigation();
 
     const { getAllByTestId } = render(
       <LinguiProvider>
-        <HomeScreen navigation={{ navigate, push, goBack } as never} route={defaultRoute as never} />
+        <HomeScreen navigation={homeNav as never} route={defaultRoute as never} />
       </LinguiProvider>
     );
 
     fireEvent.press(getAllByTestId('home-subcategory-cat-real-estate')[0]);
 
-    expect(push).toHaveBeenCalledWith('HomeSubcategories', {
+    expect(homeNav.push).toHaveBeenCalledWith('HomeSubcategories', {
       categoryId: 'cat-real-estate',
       title: 'Недвижимость',
     });
   });
 
   it('opens CategoryFilters via navigateToHomeSearchOrFilters with category context', () => {
-    const navigate = jest.fn();
-    const goBack = jest.fn();
-    mockAppNavigate = jest.fn();
+    const homeNav = makeHomeNavigation();
 
     const { getByTestId } = render(
       <LinguiProvider>
-        <HomeScreen navigation={{ navigate, goBack } as never} route={defaultRoute as never} />
+        <HomeScreen navigation={homeNav as never} route={defaultRoute as never} />
       </LinguiProvider>
     );
 
     fireEvent.press(getByTestId('home-subcategories-search-menu'));
 
     expect(mockNavigateToHomeSearchOrFilters).toHaveBeenCalledWith(
-      expect.objectContaining({ navigate }),
+      expect.objectContaining({ navigate: homeNav.navigate }),
       { initialCategoryId: 'hub-cat', initialCategoryLabel: 'Услуги' }
     );
   });
 
-  it('calls goBack when categoryId is missing', async () => {
-    const goBack = jest.fn();
-    const navigate = jest.fn();
+  it('calls goBack when categoryId is missing and can go back', async () => {
+    const homeNav = makeHomeNavigation({ canGoBack: () => true });
 
     render(
       <LinguiProvider>
-        <HomeScreen navigation={{ navigate, goBack } as never} route={{ params: undefined } as never} />
+        <HomeScreen navigation={homeNav as never} route={{ params: undefined } as never} />
       </LinguiProvider>
     );
 
-    await waitFor(() => expect(goBack).toHaveBeenCalled());
+    await waitFor(() => expect(homeNav.goBack).toHaveBeenCalled());
+  });
+
+  it('redirects to MenuHome when categoryId is missing and cannot go back', async () => {
+    const homeNav = makeHomeNavigation({ canGoBack: () => false });
+
+    render(
+      <LinguiProvider>
+        <HomeScreen navigation={homeNav as never} route={{ params: undefined } as never} />
+      </LinguiProvider>
+    );
+
+    await waitFor(() =>
+      expect(mockAppNavigate).toHaveBeenCalledWith('Menu', {
+        screen: 'MenuHome',
+      })
+    );
   });
 });

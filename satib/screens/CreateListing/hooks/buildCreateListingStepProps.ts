@@ -72,7 +72,7 @@ export function buildCreateListingStepProps(input: BuildCreateListingStepPropsIn
     mediaVm,
     step5Mode,
     setStep5Mode,
-    step6Handlers,
+    step6Handlers: _step6Handlers,
   } = input;
 
   const step1Copy = copy.step1;

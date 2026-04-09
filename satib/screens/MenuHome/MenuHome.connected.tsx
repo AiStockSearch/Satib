@@ -1,0 +1,210 @@
+import React, { memo, useCallback, useMemo } from 'react';
+import { Linking } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTheme } from '@shopify/restyle';
+import { useLingui } from '@lingui/react';
+import { t } from '@lingui/macro';
+import { CommonActions, useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { SettingsActionRowModel } from '@/components/Molecules/SettingsActionRow';
+import { SearchableListModal } from '@/components/Modal/SearchableListModal';
+import type { SearchItem, SearchSubmitPayload } from '@/components/Modal/SearchableListModal';
+import { APP_ROUTER } from '@/constants/ROUTER';
+import { useLanguage } from '@/i18n/LanguageContext';
+import type {
+  AppStackParamList,
+  MenuStackParamList,
+  PlaceholderFeatureKey,
+} from '@/navigation/types';
+import { rootNavigationRef } from '@/navigation/navigationRef';
+import type { AppRestyleTheme } from '@/theme/restyleTheme';
+import { MenuHomeView } from './MenuHome.screen';
+import type { MenuBlockModel } from './MenuHome.types';
+import HOME_SCREEN_BG from '@/constants/Colors';
+
+type MenuNavigation = NativeStackNavigationProp<MenuStackParamList, 'MenuHome'>;
+
+export const MenuHomeScreen = memo(function MenuHomeScreen() {
+  const { i18n } = useLingui();
+  const insets = useSafeAreaInsets();
+  const { colors } = useTheme<AppRestyleTheme>();
+  const navigation = useNavigation<MenuNavigation>();
+  const { locale, setLocale } = useLanguage();
+
+  const [languageModalVisible, setLanguageModalVisible] = React.useState(false);
+
+  const screenBg = HOME_SCREEN_BG;
+  const cardBg = colors.settingsCardSurface;
+  const cardBorder = colors.settingsCardBorder;
+  const separatorColor = colors.settingsRowSeparator;
+
+  const headerTitle = i18n._(t`Меню`);
+
+  const supportPhoneLabel = '+998-71-120-55-00';
+  const supportWorkHoursText = i18n._(t`Время работы с 9:30 до 16:00`);
+  const onPressSupportCall = useCallback(() => {
+    // eslint-disable-next-line lingui/no-unlocalized-strings
+    const url = 'tel:+998711205500';
+    void (async () => {
+      const ok = await Linking.canOpenURL(url);
+      if (!ok) return;
+      await Linking.openURL(url);
+    })();
+  }, []);
+
+  const languageItems = useMemo<SearchItem[]>(
+    () => [
+      // eslint-disable-next-line lingui/no-unlocalized-strings
+      { id: 'ru', label: i18n._(t`Русский`), keywords: ['ru', 'russian'] },
+      // eslint-disable-next-line lingui/no-unlocalized-strings
+      { id: 'uz', label: i18n._(t`O‘zbekcha`), keywords: ['uz', 'uzbek'] },
+      // eslint-disable-next-line lingui/no-unlocalized-strings
+      { id: 'kk', label: i18n._(t`Қазақша`), keywords: ['kk', 'kazakh'] },
+      // eslint-disable-next-line lingui/no-unlocalized-strings
+      { id: 'tg', label: i18n._(t`Тоҷикӣ`), keywords: ['tg', 'tajik'] },
+    ],
+    [i18n]
+  );
+
+  const onSubmitLanguage = useCallback(
+    (payload: SearchSubmitPayload) => {
+      const next = payload.selectedIds[0];
+      if (next === 'ru' || next === 'uz' || next === 'kk' || next === 'tg') {
+        setLocale(next);
+      }
+    },
+    [setLocale]
+  );
+
+  const goToPlaceholder = useCallback(
+    (feature: PlaceholderFeatureKey, title: string, description?: string) => {
+      navigation.navigate(APP_ROUTER.Placeholder, { feature, title, description });
+    },
+    [navigation]
+  );
+
+  const goToAppRoute = useCallback(
+    <T extends keyof AppStackParamList>(routeName: T, params?: AppStackParamList[T]) => {
+      if (!rootNavigationRef.isReady()) return;
+      rootNavigationRef.dispatch(
+        CommonActions.navigate('App', {
+          screen: routeName as never,
+          params: params as never,
+        })
+      );
+    },
+    []
+  );
+
+  const onPressBack = useCallback(() => {
+    if (navigation.canGoBack()) {
+      navigation.goBack();
+      return;
+    }
+    goToAppRoute(APP_ROUTER.Home);
+  }, [goToAppRoute, navigation]);
+
+  /* eslint-disable lingui/no-unlocalized-strings */
+  const blocks = useMemo<MenuBlockModel[]>(() => {
+    const commonRows: SettingsActionRowModel[] = [
+      {
+        id: 'menu-location',
+        label: i18n._(t`Местоположение`),
+        onPress: () => goToPlaceholder('location', i18n._(t`Местоположение`)),
+      },
+      {
+        id: 'menu-language',
+        label: i18n._(t`Язык`),
+        onPress: () => setLanguageModalVisible(true),
+      },
+      {
+        id: 'menu-categories',
+        label: i18n._(t`Категории`),
+        onPress: () =>
+          navigation.navigate(APP_ROUTER.MenuCategory, {
+            categoryId: 'root',
+            title: i18n._(t`Категории`),
+          }),
+      },
+    ];
+
+    const serviceRows: SettingsActionRowModel[] = [
+      {
+        id: 'menu-policy-privacy',
+        label: i18n._(t`Правила сервиса`),
+        onPress: () => goToAppRoute(APP_ROUTER.Policy, { variant: 'privacy' }),
+      },
+      {
+        id: 'menu-partners',
+        label: i18n._(t`Партнёрам`),
+        onPress: () => goToPlaceholder('partners', i18n._(t`Партнёрам`)),
+      },
+      {
+        id: 'menu-our-company',
+        label: i18n._(t`О компании`),
+        onPress: () => goToAppRoute(APP_ROUTER.OurCompany),
+      },
+      {
+        id: 'menu-contacts',
+        label: i18n._(t`Наши контакты`),
+        onPress: () => goToAppRoute(APP_ROUTER.Contacts),
+      },
+    ];
+
+    const supportRows: SettingsActionRowModel[] = [
+      {
+        id: 'menu-help',
+        label: i18n._(t`Помощь`),
+        onPress: () => goToPlaceholder('help', i18n._(t`Помощь`)),
+      },
+      {
+        id: 'menu-support',
+        label: i18n._(t`Служба поддержки`),
+        onPress: () => goToPlaceholder('support', i18n._(t`Служба поддержки`)),
+      },
+    ];
+
+    const blocks: MenuBlockModel[] = [
+      { id: 'common', rows: commonRows },
+      { id: 'service', rows: serviceRows },
+      { id: 'support', rows: supportRows },
+    ];
+
+    return blocks;
+  }, [goToAppRoute, goToPlaceholder, i18n, navigation]);
+  /* eslint-enable lingui/no-unlocalized-strings */
+
+  return (
+    <>
+      <MenuHomeView
+        screenBg={screenBg}
+        cardBg={cardBg}
+        cardBorder={cardBorder}
+        separatorColor={separatorColor}
+        bottomInset={insets.bottom}
+        headerTitle={headerTitle}
+        blocks={blocks}
+        onPressBack={onPressBack}
+        supportPhoneLabel={supportPhoneLabel}
+        supportWorkHoursText={supportWorkHoursText}
+        onPressSupportCall={onPressSupportCall}
+      />
+
+      <SearchableListModal
+        visible={languageModalVisible}
+        onClose={() => setLanguageModalVisible(false)}
+        title={i18n._(t`Выберите язык`)}
+        searchEnabled={false}
+        // eslint-disable-next-line lingui/no-unlocalized-strings
+        mode='single'
+        items={languageItems}
+        selectedIds={[locale]}
+        // eslint-disable-next-line lingui/no-unlocalized-strings
+        optionTestIDPrefix='language-option'
+        // eslint-disable-next-line lingui/no-unlocalized-strings
+        closeButtonTestID='language-modal-close'
+        onSubmitSelection={onSubmitLanguage}
+      />
+    </>
+  );
+});

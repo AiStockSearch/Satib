@@ -56,7 +56,7 @@ describe('chatListVmMapper', () => {
       important: false,
       manualUnread: false,
       lastReadAt: null,
-      lastActivityAt: null,
+      lastActivityAt: '2026-03-31T10:00:00.000Z',
       isUnread: false,
       lastMessageAt: null,
       lastMessagePreview: null,

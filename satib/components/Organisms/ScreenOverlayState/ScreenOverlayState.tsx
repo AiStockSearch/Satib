@@ -31,10 +31,21 @@ export type ScreenOverlayStateProps = {
   mode: ScreenOverlayMode;
   copy: ScreenOverlayCopy;
   onRetry?: () => void;
+  backAction?: {
+    label: string;
+    onPress: () => void;
+    testID?: string;
+  };
   children: React.ReactNode;
 };
 
-export const ScreenOverlayState = memo(function ScreenOverlayState({ mode, copy, onRetry, children }: ScreenOverlayStateProps) {
+export const ScreenOverlayState = memo(function ScreenOverlayState({
+  mode,
+  copy,
+  onRetry,
+  backAction,
+  children,
+}: ScreenOverlayStateProps) {
   if (mode === 'none') return (<>{children}</>);
 
   if (mode === 'refreshing') {
@@ -101,6 +112,7 @@ export const ScreenOverlayState = memo(function ScreenOverlayState({ mode, copy,
             actionLabel={copy.errorActionLabel ?? copy.emptyActionLabel}
             actionVariant={copy.errorActionVariant ?? copy.emptyActionVariant}
             actionTestID={copy.errorActionTestID ?? copy.emptyActionTestID}
+            backAction={backAction}
           />
         </Animated.View>
       </>
@@ -127,6 +139,7 @@ export const ScreenOverlayState = memo(function ScreenOverlayState({ mode, copy,
           actionLabel={copy.emptyActionLabel}
           actionVariant={copy.emptyActionVariant}
           actionTestID={copy.emptyActionTestID}
+          backAction={backAction}
         />
       </Animated.View>
     </>

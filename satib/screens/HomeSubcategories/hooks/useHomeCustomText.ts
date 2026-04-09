@@ -20,6 +20,7 @@ export function useHomeCustomText(): HomeCustomText {
         ),
         emptyTitle: i18n._(t`Добавьте объявление`),
         emptySubtitle: i18n._(t`Новые объявления появятся позже в этом разделе после модерации и утверждения`),
+        emptyBackLabel: i18n._(t`Назад`),
       },
       subcategoriesToolbarCopy: {
         sort: i18n._(t`Сортировать`),

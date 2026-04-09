@@ -105,6 +105,7 @@ export function PushNotificationPromptModal({
           onPress={onPrimaryPress}
           testID={`${testIDPrefix}-primary`}
           size='s'
+          flex
           variant='destructive'
           loading={primaryLoading}
         />
@@ -114,6 +115,7 @@ export function PushNotificationPromptModal({
           onPress={onSecondaryPress}
           testID={`${testIDPrefix}-secondary`}
           size='s'
+          flex
           variant='modalSecondary'
         />
       </View>

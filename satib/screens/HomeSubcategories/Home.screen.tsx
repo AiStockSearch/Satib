@@ -29,6 +29,7 @@ export function HomeView({
   canLoadMoreRecommendations = false,
   onLoadMoreRecommendations,
   onRetryAll,
+  overlayBackAction,
   status,
   onPressSearchMenu,
   onPressItem,
@@ -92,7 +93,7 @@ export function HomeView({
         rightActions={appHeaderRightActions}
       />
       <View style={styles.content}>
-        <ScreenOverlayState mode={overlayMode} copy={copy} onRetry={onRetryAll}>
+        <ScreenOverlayState mode={overlayMode} copy={copy} onRetry={onRetryAll} backAction={overlayBackAction}>
           <BlocksSectionList
             testID='home-subcategories-section-list'
             blocks={blocks}

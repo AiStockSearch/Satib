@@ -1,7 +1,6 @@
 /* eslint-disable lingui/no-unlocalized-strings */
-import React, { createRef } from 'react';
+import React from 'react';
 import { fireEvent } from '@testing-library/react-native';
-import { FlatList } from 'react-native';
 
 jest.mock('@react-navigation/native', () => {
   const actual = jest.requireActual('@react-navigation/native');
@@ -48,9 +47,7 @@ function buildCtaVm(
 function setup(override: Partial<CreateListingViewProps> = {}) {
   const props: CreateListingViewProps = {
     headerTitle: 'Header A',
-    pageWidth: 400,
     stepIndex: 0,
-    flatListRef: createRef<FlatList<ListingWizardStepIndex>>(),
     steps: buildSteps(),
     stepProps: {
       step0: {
@@ -131,8 +128,10 @@ function setup(override: Partial<CreateListingViewProps> = {}) {
           hint: 'Hint',
           photosPickLabel: 'Pick',
           photosPickHint: 'Pick hint',
+          addPhotoTileTitleLines: ['Add', 'photo'],
           videoPickLabel: 'Video',
           videoPickHint: 'Video hint',
+          addVideoTileTitleLines: ['Add', 'video'],
           closeLabel: 'Close',
           cameraLabel: 'Camera',
           galleryLabel: 'Gallery',
@@ -235,14 +234,14 @@ function setup(override: Partial<CreateListingViewProps> = {}) {
         },
       },
     },
-    onViewableItemsChanged: jest.fn(),
-    onScrollToIndexFailed: jest.fn(),
     onPressHeaderBack: jest.fn(),
     onPressPrimaryCta: jest.fn(),
     onPressSecondaryCta: jest.fn(),
-    horizontalScrollEnabled: true,
     ctaVm: buildCtaVm(),
     moderationModalVisible: false,
+    moderationModalTitle: 'Moderation',
+    moderationModalDescription: 'Moderation description',
+    moderationModalButtonLabel: 'Ok',
     onCloseModerationModal: jest.fn(),
     ...override,
   };

@@ -1,5 +1,5 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
 import type {
@@ -13,8 +13,6 @@ import type { CreateListingWizardPickerSlotProps } from './useCreateListingWizar
 import type { CreateListingViewProps } from '../CreateListing.types';
 import type { PriceContactsWizardMode } from '../components/PriceContactsWizard/types';
 import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
-
-import { digitsOnly, getPhoneCountry } from '@/utils/phone';
 
 import { useListingWizardStep1 } from './useListingWizardStep1';
 import { useListingWizardStepCtaVm } from './useListingWizardStepCtaVm';
@@ -83,9 +81,16 @@ export function useCreateListingStepPropsVm({
   const mediaVm = useListingWizardMedia({ draft: state.draft, dispatch });
   const publishVm = usePublishListing();
   const [moderationModalVisible, setModerationModalVisible] = useState(false);
+  const prevPublishStatusRef = useRef(publishVm.state.status);
 
   useEffect(() => {
-    if (publishVm.state.status === 'success') {
+    const prev = prevPublishStatusRef.current;
+    const next = publishVm.state.status;
+    prevPublishStatusRef.current = next;
+
+    // Открываем модалку ровно один раз на переходе в success,
+    // чтобы избежать циклов "open -> close -> open" при нестабильных onClose событиях в bottomSheet.
+    if (prev !== 'success' && next === 'success') {
       setModerationModalVisible(true);
     }
   }, [publishVm.state.status]);

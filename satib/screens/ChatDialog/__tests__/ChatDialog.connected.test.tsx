@@ -1,8 +1,7 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
 import { act, render, waitFor } from '@testing-library/react-native';
-import { notifyManager } from '@tanstack/query-core';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { notifyManager, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import type { MessageDto } from '@/api/chats';
 import { APP_ROUTER } from '@/constants/ROUTER';
@@ -13,7 +12,7 @@ import { ChatDialogScreen } from '../ChatDialog.connected';
 let capturedProps: any;
 
 beforeAll(() => {
-  notifyManager.setNotifyFunction((fn) => act(fn));
+  notifyManager.setNotifyFunction((fn: () => void) => act(fn));
 });
 
 jest.mock('../ChatDialog.screen', () => ({

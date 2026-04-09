@@ -8,6 +8,7 @@ import { SortingModalConnected } from '@/components/Modal/SortingModal';
 import { useNotificationUnreadCountQuery } from '@/api/notification';
 import { navigateToHomeSearchOrFilters } from '@/navigation/navigateToHomeSearchOrFilters';
 import type { AppStackParamList, HomeStackParamList } from '@/navigation/types';
+import { navigateToMenuHome } from '@/navigation/navigateToMenuHome';
 import { HomeView } from './Home.screen';
 import {
   useHomeBackendViewModel,
@@ -29,9 +30,13 @@ export function HomeScreen({ navigation, route }: Props) {
 
   React.useEffect(() => {
     if (!categoryId) {
-      navigation.goBack();
+      if (navigation.canGoBack()) {
+        navigation.goBack();
+      } else {
+        navigateToMenuHome(appNavigation);
+      }
     }
-  }, [categoryId, navigation]);
+  }, [appNavigation, categoryId, navigation]);
 
   const unreadQuery = useNotificationUnreadCountQuery();
   const {
@@ -54,8 +59,13 @@ export function HomeScreen({ navigation, route }: Props) {
     appNavigation
   );
 
+  const onPressMenu = React.useCallback(() => {
+    navigateToMenuHome(appNavigation);
+  }, [appNavigation]);
+
   const appHeaderRightActions = useHomeHeaderActions({
     unreadCount: unreadQuery.data?.count ?? 0,
+    onPressMenu,
     onPressNotifications,
   });
 
@@ -75,6 +85,15 @@ export function HomeScreen({ navigation, route }: Props) {
       initialCategoryLabel: routeTitle || undefined,
     });
   }, [navigation, categoryId, routeTitle]);
+
+  const overlayBackAction = React.useMemo(() => {
+    if (!navigation.canGoBack()) return undefined;
+    return {
+      label: customText.screenCopy.emptyBackLabel,
+      onPress: () => navigation.goBack(),
+      testID: 'home-empty-back-button',
+    };
+  }, [customText.screenCopy.emptyBackLabel, navigation]);
 
   const onPressSortToolbar = React.useCallback(() => {
     setSortModalVisible(true);
@@ -107,6 +126,7 @@ export function HomeScreen({ navigation, route }: Props) {
         isInitialLoading={isInitialLoading}
         isRefreshing={!isInitialLoading && isFetching}
         isAllEmpty={isAllEmpty}
+        overlayBackAction={overlayBackAction}
         status={status}
         canLoadMoreRecommendations={canLoadMoreRecommendations}
         onLoadMoreRecommendations={onLoadMoreRecommendations}

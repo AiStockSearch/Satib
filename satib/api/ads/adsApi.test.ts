@@ -153,7 +153,7 @@ describe('adsApi', () => {
       title: 'T',
       description: 'D',
       categoryId: 'cat',
-      location: { city_name: 'Ташкент', address: 'addr' },
+      location: { city_name: 'Ташкент', address: 'addr', region_code: 'TAS', countryCode: 'UZ' },
       market: 'uz',
     });
   });
@@ -164,7 +164,7 @@ describe('adsApi', () => {
       title: 'T2',
       description: 'D2',
       categoryId: 'cat',
-      location: { city_name: 'Ташкент', address: 'addr' },
+      location: { city_name: 'Ташкент', address: 'addr', region_code: 'TAS', countryCode: 'UZ' },
       market: 'uz',
     });
   });

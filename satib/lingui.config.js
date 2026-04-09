@@ -1,5 +1,5 @@
 module.exports = {
-  locales: ['ru', 'en'],
+  locales: ['ru', 'en', 'uz', 'kk', 'tg'],
   sourceLocale: 'ru',
   catalogs: [
     {

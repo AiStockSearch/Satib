@@ -94,6 +94,7 @@ export function createHomeBlocksRenderers({
               size='s'
               leftSlot={<SvgXml xml={sortSvg} />}
               variant='whiteSolid'
+              flex
               onPress={onPressSortToolbar}
               testID='home-subcategories-sort-button'
             />
@@ -102,6 +103,7 @@ export function createHomeBlocksRenderers({
               size='s'
               leftSlot={<SvgXml xml={filterSvg} />}
               variant='neutralSolid'
+              flex
               onPress={onPressFiltersToolbar}
               testID='home-subcategories-filters-button'
             />

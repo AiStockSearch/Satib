@@ -7,6 +7,7 @@ export function toDetailsViewModel(dto: AdDetailsResponseDto): DetailsViewModel 
   const { similarItems: _similarFromDto, images: _imagesFromDto, ...dtoRest } = dto;
   return {
     ...dtoRest,
+    priceText: formatListingPriceText(dto.priceText ?? ''),
     locationTitle: typeof dto.locationTitle === 'string' ? dto.locationTitle : '',
     locationSubtitle: typeof dto.locationSubtitle === 'string' ? dto.locationSubtitle : '',
     statusTags: Array.isArray(dto.statusTags) ? dto.statusTags : [],
@@ -34,7 +35,7 @@ export function emptyDetailsFallback(itemId: string, title: string | undefined):
   return {
     id: itemId,
     title: title ?? '',
-    priceText: '',
+    priceText: '—',
     statusTags: [],
     locationTitle: '',
     locationSubtitle: '',

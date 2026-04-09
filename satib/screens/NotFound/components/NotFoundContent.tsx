@@ -61,6 +61,7 @@ export function NotFoundContent(props: NotFoundContentProps) {
           )}
         </View>
         <CtaButton
+          flex
           label={props.ctaLabel}
           onPress={props.onPressGoHome}
           testID='not-found-go-home-button'

@@ -99,7 +99,13 @@ describe('useDetailsScreenData (resolved address)', () => {
 
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     const { result } = renderHook(
-      () => useDetailsScreenData({ itemId: 'ad-1', title: undefined, mapBrowseResult: null }),
+      () =>
+        useDetailsScreenData({
+          itemId: 'ad-1',
+          title: undefined,
+          mapBrowseResult: null,
+          sellerReviewsForms: { zero: 'отзывов', one: 'отзыв', few: 'отзыва', many: 'отзывов' },
+        }),
       { wrapper: wrapperForClient(qc) }
     );
 

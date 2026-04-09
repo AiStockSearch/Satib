@@ -39,6 +39,7 @@ export const ReviewsListHeader = memo(function ReviewsListHeader({
             label={createReviewCtaLabel ?? ''}
             onPress={onPressCreateReview}
             variant='successSolid'
+            flex
             size='m'
             fullWidth
             testID='reviews-create-open'

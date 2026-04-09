@@ -71,6 +71,7 @@ export const PaymentsSearchModal = memo(function PaymentsSearchModal({ visible, 
           variant='successSolid'
           label={i18n._(t`Применить`)}
           onPress={handleApply}
+          flex
           size='s'
           testID='payments-search-modal-apply'
         />
@@ -81,6 +82,7 @@ export const PaymentsSearchModal = memo(function PaymentsSearchModal({ visible, 
             onApply('');
             handleClose();
           }}
+          flex
           size='s'
           variant='dangerSubtle'
           testID='payments-search-modal-reset'

@@ -9,6 +9,7 @@ import { useNotificationUnreadCountQuery } from '@/api/notification';
 import { PushNotificationPromptModal } from '@/screens/Home/components/PushNotificationPromptModal';
 import { navigateToHomeSearchOrFilters } from '@/navigation/navigateToHomeSearchOrFilters';
 import { navigateToNotifications } from '@/navigation/navigateToNotifications';
+import { navigateToMenuHome } from '@/navigation/navigateToMenuHome';
 import { HomeView } from './Home.screen';
 import {
   useHomeBackendViewModel,
@@ -41,9 +42,15 @@ export function HomeScreen({ navigation }: Props) {
     navigation,
     appNavigation
   );
+
+  const onPressMenu = React.useCallback(() => {
+    navigateToMenuHome(appNavigation);
+  }, [appNavigation]);
+
   // действия в правой части хедера
   const appHeaderRightActions = useHomeHeaderActions({
     unreadCount: unreadQuery.data?.count ?? 0,
+    onPressMenu,
     onPressNotifications,
   });
 

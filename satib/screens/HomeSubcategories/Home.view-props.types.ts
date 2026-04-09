@@ -38,6 +38,11 @@ export type HomeViewProps = {
   canLoadMoreRecommendations?: boolean;
   onLoadMoreRecommendations?: () => void;
   onRetryAll?: () => void;
+  overlayBackAction?: {
+    label: string;
+    onPress: () => void;
+    testID?: string;
+  };
   status: HomeBlocksStatusMap;
   onPressItem: (item: import('./Home.types').HomeSectionItem) => void;
   onPressCategory: (category: import('./Home.types').HomeCategory) => void;

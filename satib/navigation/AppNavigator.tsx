@@ -28,6 +28,11 @@ import { PaymentsScreen } from '@/screens/Payments';
 import { MyWalletScreen } from '@/screens/MyWallet';
 import { CreateListingFlowStack } from '@/screens/CreateListing';
 import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
+import type { MenuStackParamList } from './types';
+import { MenuHomeScreen } from '@/screens/MenuHome';
+import { MenuCategoryScreen } from '@/screens/MenuCategory';
+import { MenuSubcategoryScreen } from '@/screens/MenuSubcategory';
+import { PlaceholderScreen } from '@/screens/Placeholder';
 const options = { headerShown: false };
 const navigatorContentStyle = { backgroundColor: HOME_HEADER_CHROME_BG } as const;
 
@@ -92,10 +97,23 @@ const HomeRouteStack = () => {
   );
 };
 
+const MenuStack = createNativeStackNavigator<MenuStackParamList>();
+const MenuRouteStack = () => {
+  return (
+    <MenuStack.Navigator screenOptions={{ contentStyle: navigatorContentStyle }}>
+      <MenuStack.Screen name={APP_ROUTER.MenuHome} component={MenuHomeScreen} options={options} />
+      <MenuStack.Screen name={APP_ROUTER.MenuCategory} component={MenuCategoryScreen} options={options} />
+      <MenuStack.Screen name={APP_ROUTER.MenuSubcategory} component={MenuSubcategoryScreen} options={options} />
+      <MenuStack.Screen name={APP_ROUTER.Placeholder} component={PlaceholderScreen} options={options} />
+    </MenuStack.Navigator>
+  );
+};
+
 export function AppNavigator() {
   return (
     <Stack.Navigator screenOptions={{ contentStyle: navigatorContentStyle }}>
       <Stack.Screen name={APP_ROUTER.Home} component={HomeRouteStack} options={options} />
+      <Stack.Screen name={APP_ROUTER.Menu} component={MenuRouteStack} options={options} />
       <Stack.Screen name={APP_ROUTER.Profile} component={SettingsStack} options={options} />
       <Stack.Screen name={APP_ROUTER.Chats} component={ChatRouteStack} options={options} />
       <Stack.Screen name={APP_ROUTER.Details} component={DetailsScreen} options={options} />

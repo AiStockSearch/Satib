@@ -2,6 +2,27 @@ import type { NavigatorScreenParams } from '@react-navigation/native';
 
 import type { AdListItemDto } from '@/api/ads/ads.types';
 
+export type PlaceholderFeatureKey =
+  | 'language'
+  | 'location'
+  | 'partners'
+  | 'ati'
+  | 'ati-exit'
+  | 'help'
+  | 'support';
+
+export type MenuStackParamList = {
+  MenuHome: undefined;
+  MenuCategory: { categoryId: string; title: string };
+  MenuSubcategory: {
+    categoryId: string;
+    categoryTitle: string;
+    subcategoryId: string;
+    subcategoryTitle: string;
+  };
+  Placeholder: { feature: PlaceholderFeatureKey; title: string; description?: string } | undefined;
+};
+
 export type RootStackParamList = {
   Auth: undefined;
   App: NavigatorScreenParams<AppStackParamList>;
@@ -78,6 +99,7 @@ export type ChatStackParamList = {
 
 export type AppStackParamList = {
   Home: NavigatorScreenParams<HomeStackParamList>;
+  Menu: NavigatorScreenParams<MenuStackParamList>;
   Profile: undefined;
   Settings: undefined;
   About: undefined;
