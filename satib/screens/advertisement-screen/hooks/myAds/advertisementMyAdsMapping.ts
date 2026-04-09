@@ -1,6 +1,7 @@
 import type { GetMyAdsParams } from '@/api/ads/adsApi';
 import type { AdListItemDto } from '@/api/ads/ads.types';
-import { formatListingPriceText } from '@/utils/formatPrice';
+import { formatListingPriceCompactText } from '@/utils/formatPrice';
+import { resolveListingPriceHintFromListDto } from '@/utils/listingPrice';
 
 import type {
   AdvertisementItemModel,
@@ -50,20 +51,15 @@ export function mapMyAdsStatusFilterToBackend(
 }
 
 function resolveMyAdsPriceText(dto: AdListItemDto): string {
-  const isFree = Boolean(dto.isFree);
-  const isExchange = Boolean(dto.isExchange);
-  const isNegotiable = Boolean(dto.isNegotiable);
-
-  if (isFree) return 'Бесплатно';
-  if (isExchange) return 'Обмен';
-  if (isNegotiable) return 'Договорная';
-
-  if (typeof dto.price === 'number' && Number.isFinite(dto.price)) {
-    const currency = (dto.currency ?? '').trim() || 'сум';
-    return formatListingPriceText(`${dto.price} ${currency}`);
-  }
-
-  return '—';
+  return resolveListingPriceHintFromListDto(dto, {
+    labels: {
+      free: 'Бесплатно',
+      exchange: 'Обмен',
+      negotiable: 'Договорная',
+      missing: 'Цена не указана',
+    },
+    formatFixed: (amount, currency) => formatListingPriceCompactText(amount, currency),
+  }).text;
 }
 
 function readOptionalStringField(obj: unknown, field: string): string | null {

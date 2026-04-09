@@ -21,6 +21,7 @@ export function HomeView({
   subcategoriesToolbarCopy,
   onPressSortToolbar,
   onPressFiltersToolbar,
+  onPressBack,
   searchQuery,
   onChangeSearchQuery,
   isInitialLoading = false,
@@ -56,6 +57,7 @@ export function HomeView({
       createHomeBlocksRenderers({
         vm,
         status,
+        navigation: { goBack: onPressBack },
         subcategoriesSectionTitle,
         subcategoriesToolbarCopy,
         onPressCategory,
@@ -71,6 +73,7 @@ export function HomeView({
       status,
       subcategoriesSectionTitle,
       subcategoriesToolbarCopy,
+      onPressBack,
       vm,
     ]
   );

@@ -270,25 +270,25 @@ export function createAuthApi(deps: AuthApiDeps = {}) {
   ): Promise<RefreshTokensResponseDto> {
     const path = authRefreshPath(realm);
     const refreshToken = input.refreshToken?.trim() ?? '';
-    // Satib mobile: refresh endpoint читает refreshToken из cookie `siteRefreshToken` (не из body).
     if (!refreshToken) {
       throw new Error('AUTH_REFRESH_TOKEN_REQUIRED');
     }
 
     logRequest('auth.refresh.request', {
       endpoint: path,
-      transport: 'cookie',
+      transport: 'body_with_cookie_fallback',
       hasRefreshToken: true,
     });
     try {
       // В RN axios (XHR) может выкидывать `Cookie` заголовок, поэтому refresh делаем через fetch.
-      // Бэкенд ожидает `req.cookies.siteRefreshToken`.
+      // Основной транспорт: refreshToken в body. Cookie оставляем как fallback для совместимости/прокси.
       const base = String(http.defaults.baseURL ?? '').trim();
       if (!base) {
         throw new Error('AUTH_BASE_URL_MISSING');
       }
       const fullUrl = joinUrl(base, path);
 
+      const body = JSON.stringify({ refreshToken });
       const res = await fetch(fullUrl, {
         method: 'POST',
         headers: {
@@ -296,8 +296,7 @@ export function createAuthApi(deps: AuthApiDeps = {}) {
           'Content-Type': 'application/json',
           Cookie: `siteRefreshToken=${refreshToken}`,
         },
-        // backend не читает body для refresh, но некоторые прокси требуют валидный JSON
-        body: '{}',
+        body,
       });
 
       const text = await res.text();
@@ -318,7 +317,7 @@ export function createAuthApi(deps: AuthApiDeps = {}) {
 
       logResponse('auth.refresh.response', {
         endpoint: path,
-        transport: 'cookie',
+        transport: 'body_with_cookie_fallback',
         status: res.status,
         hasAccessToken: Boolean(parsed.accessToken),
       });
@@ -326,7 +325,7 @@ export function createAuthApi(deps: AuthApiDeps = {}) {
     } catch (err) {
       logResponse('auth.refresh.error', {
         endpoint: path,
-        transport: 'cookie',
+        transport: 'body_with_cookie_fallback',
         ...(err instanceof Error && err.message.startsWith('AUTH_')
           ? { authParseError: err.message }
           : formatAuthApiErrorForLog(err)),

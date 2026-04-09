@@ -7,7 +7,7 @@ import { HomeAccordionBlock } from '@/components/Organisms/HomeAccordionBlock';
 import { HOME_ACCORDION_PARALLAX_CAROUSEL_MIN_HEIGHT } from '@/components/Organisms/HomeAccordionParallaxCarousel/HomeAccordionParallaxCarousel';
 import { HomeFeaturedHorizontal } from '@/components/Organisms/HomeFeaturedHorizontal';
 import { HomeRecommendationsGrid } from '@/components/Organisms/HomeRecommendationsGrid';
-import { HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT } from '@/components/Organisms/HomeRecommendationsGrid/HomeRecommendationsGrid';
+import { HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT } from '@/components/Organisms/HomeRecommendationsGrid/homeRecommendationsGrid.constants';
 import { HomeSubcategoriesAnimatedBlockConnected } from '@/components/Organisms/HomeSubcategoriesAnimatedBlock';
 import { createResilientShellRenderer } from '@/screens/_shared/createResilientShellRenderer';
 

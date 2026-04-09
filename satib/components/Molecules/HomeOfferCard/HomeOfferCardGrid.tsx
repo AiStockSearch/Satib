@@ -7,10 +7,9 @@ import { AppImage } from '@/components/Molecules/AppImage';
 import { Typography } from '@/components/Typography';
 import type { HomeSectionItem } from '@/screens/Home/Home.types';
 import type { AppRestyleTheme } from '@/theme';
-import { formatPriceDisplay } from '@/utils/formatPrice';
 import { ms, s, vs } from '@/utils/scale';
 
-import { HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT } from '@/components/Organisms/HomeRecommendationsGrid/HomeRecommendationsGrid';
+import { HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT } from '@/components/Organisms/HomeRecommendationsGrid/homeRecommendationsGrid.constants';
 import { deriveHomeOfferCardGridPromotionVm } from './homeOfferCardGridPresentation';
 import { buildBadgeIconXml } from './buildBadgeIconXml';
 import { HomeOfferPricePill } from './HomeOfferPricePill';
@@ -72,10 +71,9 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
     const raw = (item.priceText ?? '').trim();
     if (!raw) return '';
     if (item.priceKind && item.priceKind !== 'fixed') return raw;
-    return formatPriceDisplay({
-      priceText: raw,
-      currencyCode: item.currencyCode ?? 'сум',
-    });
+    const currency = (item.currencyCode ?? '').trim();
+    if (!currency) return raw;
+    return `${raw} ${currency}`;
   }, [item.currencyCode, item.priceKind, item.priceText]);
 
   return (

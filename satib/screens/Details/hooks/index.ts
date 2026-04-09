@@ -6,5 +6,6 @@ export { useDetailsListingHandlers } from './useDetailsListingHandlers';
 export { useDetailsListingUiState } from './useDetailsListingUiState';
 export { useDetailsReportComplaintFlow } from './useDetailsReportComplaintFlow';
 export { useDetailsScreenData } from './useDetailsScreenData';
+export { useHybridFavorite } from './useHybridFavorite';
 export { useOptimisticFavorite } from './useOptimisticFavorite';
 export { useResolvedListingAddress } from './useResolvedListingAddress';

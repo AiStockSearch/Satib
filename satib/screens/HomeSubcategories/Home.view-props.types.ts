@@ -29,6 +29,8 @@ export type HomeViewProps = {
   };
   onPressSortToolbar: () => void;
   onPressFiltersToolbar: () => void;
+  /** Назад из экрана субкатегорий (верхняя кнопка в блоке). */
+  onPressBack: () => void;
   searchQuery: string;
   onChangeSearchQuery: (value: string) => void;
   onPressSearchMenu?: () => void;

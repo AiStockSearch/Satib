@@ -21,6 +21,7 @@ jest.mock('@/api/ads', () => ({
   adsApi: {
     getRecommendedAds: jest.fn(),
     getAds: jest.fn(),
+    searchAds: jest.fn(),
   },
 }));
 
@@ -68,6 +69,11 @@ describe('useHomeBackendViewModel (integration, HomeSubcategories)', () => {
       ],
     });
     (adsApi.getAds as jest.Mock).mockResolvedValue({
+      data: [{ id: 'ad-1', title: 'Ad 1', price: 20, currency: 'сум', photos: [] }],
+      nextCursor: undefined,
+      hasMore: false,
+    });
+    (adsApi.searchAds as jest.Mock).mockResolvedValue({
       data: [{ id: 'ad-1', title: 'Ad 1', price: 20, currency: 'сум', photos: [] }],
       nextCursor: undefined,
       hasMore: false,
@@ -137,6 +143,11 @@ describe('useHomeBackendViewModel (integration, HomeSubcategories)', () => {
       nextCursor: undefined,
       hasMore: false,
     });
+    (adsApi.searchAds as jest.Mock).mockResolvedValue({
+      data: [{ id: 'ad-1', title: 'Ad 1', price: 20, currency: 'сум', photos: [] }],
+      nextCursor: undefined,
+      hasMore: false,
+    });
 
     const { useHomeBackendViewModel } = require('../useHomeBackendViewModel');
 
@@ -169,7 +180,7 @@ describe('useHomeBackendViewModel (integration, HomeSubcategories)', () => {
     );
 
     await waitFor(() => expect(categoriesApi.getCategoryById).toHaveBeenCalled());
-    expect(adsApi.getAds).not.toHaveBeenCalled();
+    expect(adsApi.searchAds).not.toHaveBeenCalled();
 
     await act(async () => {
       resolveParent!({
@@ -180,7 +191,7 @@ describe('useHomeBackendViewModel (integration, HomeSubcategories)', () => {
     });
 
     await waitFor(() => {
-      expect(adsApi.getAds).toHaveBeenCalled();
+      expect(adsApi.searchAds).toHaveBeenCalled();
     });
   });
 
@@ -194,6 +205,7 @@ describe('useHomeBackendViewModel (integration, HomeSubcategories)', () => {
       children: [],
     });
     (adsApi.getAds as jest.Mock).mockResolvedValue({ data: [], nextCursor: undefined, hasMore: false });
+    (adsApi.searchAds as jest.Mock).mockResolvedValue({ data: [], nextCursor: undefined, hasMore: false });
 
     const { useHomeBackendViewModel } = require('../useHomeBackendViewModel');
 
@@ -261,6 +273,7 @@ describe('useHomeBackendViewModel (integration, HomeSubcategories)', () => {
       children: [],
     });
     (adsApi.getAds as jest.Mock).mockResolvedValue({ data: [], nextCursor: undefined, hasMore: false });
+    (adsApi.searchAds as jest.Mock).mockResolvedValue({ data: [], nextCursor: undefined, hasMore: false });
 
     const { useHomeBackendViewModel } = require('../useHomeBackendViewModel');
 

@@ -40,6 +40,10 @@ describe('AdvertisementScreenListItem', () => {
     fireEvent.press(getByText(item.title));
 
     expect(mockNavigate).toHaveBeenCalledTimes(1);
-    expect(mockNavigate).toHaveBeenCalledWith(APP_ROUTER.Details, { itemId: item.id });
+    expect(mockNavigate).toHaveBeenCalledWith(APP_ROUTER.Details, {
+      itemId: item.id,
+      title: item.title,
+      priceHint: item.priceText ? { kind: 'unknown', text: item.priceText } : undefined,
+    });
   });
 });

@@ -125,6 +125,11 @@ describe('mergeAdDetailsResponse', () => {
 });
 
 describe('adsApi', () => {
+  it('calls searchAds endpoint', async () => {
+    const api = createAdsApi({ baseUrl: 'https://example.com' });
+    await api.searchAds({ categoryId: 'cat', limit: 10, cursor: 'c1' });
+  });
+
   it('calls promote endpoint with payload', async () => {
     const api = createAdsApi({ baseUrl: 'https://example.com' });
     const payload: DirectPromoteAdDto = {

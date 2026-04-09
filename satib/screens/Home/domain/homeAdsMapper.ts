@@ -1,7 +1,8 @@
 import type { ImageSourcePropType } from 'react-native';
 
 import type { AdListItemDto } from '@/api/ads';
-import { formatPriceAmount } from '@/utils/formatPrice';
+import { formatPriceCompactAmount } from '@/utils/formatPrice';
+import { resolveListingPriceHintFromListDto } from '@/utils/listingPrice';
 
 import type { HomeSectionItem } from '../Home.types';
 import type { HomeAdsMapperCopy } from '../hooks/HomeHooks.types';
@@ -98,29 +99,22 @@ export function mapAdToHomeItem(
   const hasUrgent = hasCode('URGENT') || Boolean(urgency.isUrgent);
   const hasTop = hasCode('TOP') || Boolean(urgency.isHighlighted);
 
-  const priceKind: NonNullable<HomeSectionItem['priceKind']> = ad.isFree
-    ? 'free'
-    : ad.isExchange
-      ? 'exchange'
-      : ad.isNegotiable
-        ? 'negotiable'
-        : 'fixed';
-
-  const priceText =
-    priceKind === 'fixed'
-      ? formatPriceAmount(ad.price)
-      : priceKind === 'negotiable'
-        ? copy.negotiablePriceLabel
-        : priceKind === 'exchange'
-          ? copy.exchangePriceLabel
-          : copy.freePriceLabel;
+  const priceHint = resolveListingPriceHintFromListDto(ad, {
+    labels: {
+      free: copy.freePriceLabel,
+      exchange: copy.exchangePriceLabel,
+      negotiable: copy.negotiablePriceLabel,
+      missing: '',
+    },
+    formatFixed: (amount) => formatPriceCompactAmount(amount),
+  });
 
   const item: HomeSectionItem = {
     id: String(ad.id ?? `home-ad-${idx}`),
     title: ad.title?.trim() || copy.fallbackTitle,
     subtitle: resolveAdSubtitle(ad),
-    priceKind,
-    priceText,
+    priceKind: priceHint.kind === 'unknown' ? undefined : priceHint.kind,
+    priceText: priceHint.text || undefined,
     currencyCode: ad.currency ?? 'сум',
     image: resolveAdImage(ad),
     promotionCodes: promotionCodesRaw.length > 0 ? (promotionCodesRaw as any) : undefined,

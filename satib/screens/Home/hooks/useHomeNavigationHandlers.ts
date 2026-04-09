@@ -4,6 +4,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import type { AppStackParamList, HomeStackParamList } from '@/navigation/types';
 import { navigateToAppDetails } from '@/navigation/navigateToAppDetails';
+import { buildDetailsParamsFromCard } from '@/navigation/buildDetailsParams';
 import { navigateToHomeSubcategories } from '@/navigation/navigateToHomeSubcategories';
 import { navigateToNotifications } from '@/navigation/navigateToNotifications';
 
@@ -15,10 +16,14 @@ type AppNavigation = NavigationProp<AppStackParamList>;
 export function useHomeNavigationHandlers(homeNavigation: Pick<HomeNavigation, 'push'>, appNavigation: AppNavigation) {
   const onPressItem = useCallback(
     (item: HomeSectionItem) => {
-      navigateToAppDetails(appNavigation, {
-        itemId: item.id,
-        title: item.title,
-      });
+      navigateToAppDetails(
+        appNavigation,
+        buildDetailsParamsFromCard({
+          itemId: item.id,
+          title: item.title,
+          price: { priceKind: item.priceKind ?? null, priceText: item.priceText ?? null },
+        })
+      );
     },
     [appNavigation]
   );

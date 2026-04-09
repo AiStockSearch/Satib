@@ -7,7 +7,7 @@ import { HomeAccordionBlock } from '@/components/Organisms/HomeAccordionBlock';
 import { HOME_ACCORDION_PARALLAX_CAROUSEL_MIN_HEIGHT } from '@/components/Organisms/HomeAccordionParallaxCarousel/HomeAccordionParallaxCarousel';
 import { HomeFeaturedHorizontal } from '@/components/Organisms/HomeFeaturedHorizontal';
 import { HomeRecommendationsGrid } from '@/components/Organisms/HomeRecommendationsGrid';
-import { HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT } from '@/components/Organisms/HomeRecommendationsGrid/HomeRecommendationsGrid';
+import { HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT } from '@/components/Organisms/HomeRecommendationsGrid/homeRecommendationsGrid.constants';
 import { HomeSubcategoriesAnimatedBlockConnected } from '@/components/Organisms/HomeSubcategoriesAnimatedBlock';
 import { createResilientShellRenderer } from '@/screens/_shared/createResilientShellRenderer';
 import type { BlocksSectionListRenderers } from '@/components/Organisms/BlocksSectionList';
@@ -20,7 +20,6 @@ import { HOME_BLOCK_IDS, type HomeBlockKind } from '../../homeBlocksConfig';
 import { homeBlocksRenderersStyles } from './HomeBlocksRenderers.styles';
 import type { CreateHomeBlocksRenderersParams } from './HomeBlocksRenderers.types';
 import { filterSvg, sortSvg } from './sortSvg';
-import { useNavigation } from '@react-navigation/native';
 
 const backSvg = `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/w3.org/2000/svg">
 <path d="M15.8333 10H4.16667" stroke="#45484B" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
@@ -30,6 +29,7 @@ const backSvg = `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xml
 export function createHomeBlocksRenderers({
   vm,
   status,
+  navigation,
   subcategoriesSectionTitle,
   subcategoriesToolbarCopy,
   onPressCategory,
@@ -37,7 +37,6 @@ export function createHomeBlocksRenderers({
   onPressSortToolbar,
   onPressFiltersToolbar,
 }: CreateHomeBlocksRenderersParams): BlocksSectionListRenderers<HomeBlockKind> {
-  const navigation = useNavigation();
   const accordionItems: HomeAccordionCardItem[] = vm.accordionItems.map((item) => ({
     ...item,
     image: Array.isArray(item.image) ? item.image[0] : item.image,

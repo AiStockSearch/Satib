@@ -14,26 +14,36 @@ import type { FavoriteCardVM } from '../Favorites.types';
 export const FavoriteCard = memo(function FavoriteCard({
   item,
   onToggleLike,
+  onPress,
 }: {
   item: FavoriteCardVM;
   onToggleLike: (id: string) => void;
+  onPress?: () => void;
 }) {
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(() => createStyles(), []);
   const textColor = theme.colors.foregroundRegular;
   const secondary = theme.colors.favoriteMetaSecondary;
+  const price = (item.priceText ?? '').trim();
 
   return (
-    <View style={styles.card} testID={`favorite-card-${item.id}`}>
+    <Pressable
+      accessibilityRole='button'
+      onPress={onPress}
+      style={styles.card}
+      testID={`favorite-card-${item.id}`}
+    >
       <View style={styles.imageWrap}>
         <AppImage source={{ uri: item.imageUri }} containerStyle={styles.image} imageStyle={styles.image} contentFit='cover' />
       </View>
 
       <View style={styles.meta}>
         <View style={styles.priceRow}>
-          <Typography variant='caption' weight='semibold' style={{ color: textColor }}>
-            {item.priceText}
-          </Typography>
+          {price ? (
+            <Typography variant='caption' weight='semibold' style={{ color: textColor }}>
+              {price}
+            </Typography>
+          ) : null}
           <Pressable
             accessibilityRole='button'
             onPress={() => onToggleLike(item.id)}
@@ -68,7 +78,7 @@ export const FavoriteCard = memo(function FavoriteCard({
           {item.subtitle}
         </Typography>
       </View>
-    </View>
+    </Pressable>
   );
 });
 

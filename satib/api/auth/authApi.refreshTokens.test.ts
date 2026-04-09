@@ -1,7 +1,7 @@
 import { createAuthApi } from '@/api/auth/authApi';
 
 describe('authApi.refreshTokens', () => {
-  it('POST /auth/mobile/refresh отправляет refreshToken через cookie siteRefreshToken', async () => {
+  it('POST /auth/mobile/refresh отправляет refreshToken в body (cookie как fallback)', async () => {
     const api = createAuthApi({ baseUrl: 'https://example.test' });
     const path = 'https://example.test/serverApi/auth/mobile/refresh';
 
@@ -10,6 +10,7 @@ describe('authApi.refreshTokens', () => {
       const headers = (init?.headers ?? {}) as Record<string, unknown>;
       const cookie = String(headers.Cookie ?? headers.cookie ?? '');
       expect(cookie).toContain('siteRefreshToken=r1');
+      expect(String(init?.body ?? '')).toBe(JSON.stringify({ refreshToken: 'r1' }));
       return {
         status: 201,
         text: async () =>

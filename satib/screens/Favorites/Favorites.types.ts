@@ -44,6 +44,7 @@ export type FavoritesViewModel = {
 export type FavoritesHandlers = {
   onSelectTab: (key: FavoritesTabKey) => void;
   onToggleLike: (id: string) => void;
+  onPressFavoriteItem: (id: string) => void;
   onRemoveSavedSearch: (query: string) => void;
   onClearSavedSearches: () => void;
   /** Тап по карточке сохранённого поиска (не по крестику) — открыть действия «Применить» / «Редактировать». */

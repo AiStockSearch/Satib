@@ -121,7 +121,16 @@ export type AppStackParamList = {
         republishListItem?: AdListItemDto;
       }
     | undefined;
-  Details: { itemId: string; title?: string; mapPickerBrowseResult?: MapPickerBrowseResult };
+  Details: {
+    itemId: string;
+    title?: string;
+    mapPickerBrowseResult?: MapPickerBrowseResult;
+    /**
+     * Bridge v1: локализованный fallback цены/лейбла из карточки списка.
+     * Нужен, потому что `AdDetailsResponseDto` пока не содержит `isFree/isExchange/isNegotiable`.
+     */
+    priceHint?: { kind: 'fixed' | 'free' | 'exchange' | 'negotiable' | 'unknown'; text: string };
+  };
   Notifications: undefined;
   NotificationsSettings: undefined;
   Advertisement: undefined;

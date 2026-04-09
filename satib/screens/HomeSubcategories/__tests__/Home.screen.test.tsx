@@ -129,6 +129,7 @@ function renderHomeView(
         subcategoriesToolbarCopy={overrides.subcategoriesToolbarCopy ?? baseToolbarCopy}
         onPressSortToolbar={overrides.onPressSortToolbar ?? jest.fn()}
         onPressFiltersToolbar={overrides.onPressFiltersToolbar ?? jest.fn()}
+        onPressBack={overrides.onPressBack ?? jest.fn()}
         searchQuery={overrides.searchQuery ?? ''}
         onChangeSearchQuery={overrides.onChangeSearchQuery ?? jest.fn()}
         isInitialLoading={overrides.isInitialLoading ?? false}

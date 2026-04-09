@@ -1,7 +1,7 @@
 import type { ImageSourcePropType } from 'react-native';
 
 import type { AdListItemDto } from '@/api/ads';
-import { formatPriceAmount } from '@/utils/formatPrice';
+import { formatPriceCompactAmount } from '@/utils/formatPrice';
 
 import type { HomeSectionItem } from '../Home.types';
 import type { HomeAdsMapperCopy } from '../hooks/HomeHooks.types';
@@ -108,7 +108,7 @@ export function mapAdToHomeItem(
 
   const priceText =
     priceKind === 'fixed'
-      ? formatPriceAmount(ad.price)
+      ? formatPriceCompactAmount(ad.price)
       : priceKind === 'negotiable'
         ? copy.negotiablePriceLabel
         : priceKind === 'exchange'

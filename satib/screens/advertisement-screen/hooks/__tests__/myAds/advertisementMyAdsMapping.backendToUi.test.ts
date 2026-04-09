@@ -94,9 +94,9 @@ describe('mapBackendToUiItem', () => {
     expect(m.statusText).toBe('Публикация приостановлена');
   });
 
-  it('formats price with ru-RU grouping and сум suffix', () => {
-    const m = mapBackendToUiItem(baseDto({ price: 1234567 }), SORT_KEY);
-    expect(m.priceText).toBe('1 234 567 сум');
+  it('formats fixed price as compact with сум suffix', () => {
+    const m = mapBackendToUiItem(baseDto({ price: 1234567, currency: 'сум' }), SORT_KEY);
+    expect(m.priceText).toBe('1,2 млн сум');
   });
 
   it('renders "Бесплатно" when isFree', () => {
@@ -114,9 +114,14 @@ describe('mapBackendToUiItem', () => {
     expect(m.priceText).toBe('Договорная');
   });
 
+  it('renders "Цена не указана" when neither flags nor price are present', () => {
+    const m = mapBackendToUiItem(baseDto({ price: undefined, currency: undefined }), SORT_KEY);
+    expect(m.priceText).toBe('Цена не указана');
+  });
+
   it('uses currency code when provided', () => {
     const m = mapBackendToUiItem(baseDto({ price: 5500000, currency: 'UZS' }), SORT_KEY);
-    expect(m.priceText).toBe('5 500 000 UZS');
+    expect(m.priceText).toBe('5,5 млн UZS');
   });
 
   it('sorts photos by position and builds photoUrls + thumbnail', () => {

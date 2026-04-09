@@ -8,6 +8,7 @@ import {
   getPromoteAdPath,
   getRecommendedAdsPath,
   getResolveLocationPath,
+  getSearchAdsPath,
   getUpdateAdPath,
 } from '@/api/ads/adsEndpoints';
 import { ConsoleLogger, redactFields } from '@/core/logger';
@@ -287,6 +288,20 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
     return normalizeCursorAdsResponse(resp.data);
   }
 
+  async function searchAds(params: GetAdsParams = {}): Promise<AdsCursorPaginationResponseDto> {
+    const query = {
+      categoryId: params.categoryId,
+      userId: params.userId,
+      cursor: params.cursor,
+      limit: params.limit,
+    };
+    if (shouldLog) logger.info('ads.search.request', redactFields({ queryKeys: Object.keys(query) }));
+    const resp = await publicHttp.get(getSearchAdsPath(), { params: query });
+    if (shouldLog)
+      logger.info('ads.search.response', redactFields({ status: resp.status, hasItems: Boolean(resp.data?.data?.length) }));
+    return normalizeCursorAdsResponse(resp.data);
+  }
+
   async function getRecommendedAds(): Promise<AdListResponseDto> {
     if (shouldLog) logger.info('ads.recommended.request', redactFields({}));
     // /ads/recommended требует Bearer JWT (см. swagger.security: bearer).
@@ -371,6 +386,7 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
 
   return {
     getAds,
+    searchAds,
     getRecommendedAds,
     getAdDetails,
     getMyAds,

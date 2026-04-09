@@ -53,6 +53,7 @@ describe('FavoritesContent', () => {
         vm={vm}
         onSelectTab={() => undefined}
         onToggleLike={() => undefined}
+        onPressFavoriteItem={() => undefined}
         onRemoveSavedSearch={() => undefined}
         onClearSavedSearches={() => undefined}
         onPressSavedSearch={() => undefined}

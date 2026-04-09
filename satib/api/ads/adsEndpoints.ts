@@ -2,6 +2,10 @@ export function getAdsPath(): string {
   return '/ads';
 }
 
+export function getSearchAdsPath(): string {
+  return '/search/ads';
+}
+
 export function getResolveLocationPath(): string {
   return '/ads/resolve';
 }

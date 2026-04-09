@@ -13,6 +13,7 @@ import { SavedSearchCard } from './SavedSearchCard';
 export const WrapperFlatList = ({
   vm,
   onToggleLike,
+  onPressFavoriteItem,
   onRemoveSavedSearch,
   onClearSavedSearches,
   onPressSavedSearch,
@@ -20,6 +21,7 @@ export const WrapperFlatList = ({
 }: {
   vm: FavoritesViewModel;
   onToggleLike: (id: string) => void;
+  onPressFavoriteItem: (id: string) => void;
   onRemoveSavedSearch: (query: string) => void;
   onClearSavedSearches: () => void;
   onPressSavedSearch: (queryKey: string) => void;
@@ -44,7 +46,9 @@ export const WrapperFlatList = ({
         columnWrapperStyle={styles.column}
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
-        renderItem={({ item }) => <FavoriteCard item={item} onToggleLike={onToggleLike} />}
+        renderItem={({ item }) => (
+          <FavoriteCard item={item} onToggleLike={onToggleLike} onPress={() => onPressFavoriteItem(item.id)} />
+        )}
         ListFooterComponent={<View style={footerSpace} />}
       />
     );

@@ -120,6 +120,7 @@ export function HomeScreen({ navigation, route }: Props) {
         subcategoriesToolbarCopy={customText.subcategoriesToolbarCopy}
         onPressSortToolbar={onPressSortToolbar}
         onPressFiltersToolbar={onPressFiltersToolbar}
+        onPressBack={() => navigation.goBack()}
         searchQuery={searchQuery}
         onChangeSearchQuery={setSearchQuery}
         copy={customText.screenCopy}

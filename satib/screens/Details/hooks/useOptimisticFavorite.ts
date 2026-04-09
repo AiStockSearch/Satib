@@ -16,18 +16,19 @@ export function useOptimisticFavorite({ queryClient, itemId, isFavorite, onFavor
   const effectiveIsFavorite = favoriteOptimistic ?? isFavorite;
 
   const onPressFavorite = useCallback(() => {
-    if (!itemId.trim()) return;
+    const safeItemId = itemId.trim();
+    if (!safeItemId) return;
     const next = !effectiveIsFavorite;
     setFavoriteOptimistic(next);
 
     const action = next ? favoritesApi.add : favoritesApi.remove;
-    void action(itemId)
+    void action(safeItemId)
       .then(() => {
         setFavoriteOptimistic(null);
-        queryClient.setQueryData<{ isFavorite: boolean }>(['ads', 'favorites', 'check', itemId], {
+        queryClient.setQueryData<{ isFavorite: boolean }>(['ads', 'favorites', 'check', safeItemId], {
           isFavorite: next,
         });
-        queryClient.setQueryData<AdDetailsResponseDto>(['ads', 'details', itemId], (prev) =>
+        queryClient.setQueryData<AdDetailsResponseDto>(['ads', 'details', safeItemId], (prev) =>
           prev ? { ...prev, isFavorite: next } : prev
         );
       })

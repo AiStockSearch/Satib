@@ -18,6 +18,7 @@ export const FavoritesContent = memo(function FavoritesContent({
   vm,
   onSelectTab,
   onToggleLike,
+  onPressFavoriteItem,
   onRemoveSavedSearch,
   onClearSavedSearches,
   onPressSavedSearch,
@@ -34,6 +35,7 @@ export const FavoritesContent = memo(function FavoritesContent({
       <WrapperFlatList
         vm={vm}
         onToggleLike={onToggleLike}
+        onPressFavoriteItem={onPressFavoriteItem}
         onRemoveSavedSearch={onRemoveSavedSearch}
         onClearSavedSearches={onClearSavedSearches}
         onPressSavedSearch={onPressSavedSearch}

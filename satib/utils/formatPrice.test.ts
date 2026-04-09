@@ -1,4 +1,10 @@
-import { formatListingPriceText, formatPriceAmount, formatPriceDisplay } from './formatPrice';
+import {
+  formatListingPriceCompactText,
+  formatListingPriceText,
+  formatPriceAmount,
+  formatPriceCompactAmount,
+  formatPriceDisplay,
+} from './formatPrice';
 
 describe('formatPriceAmount', () => {
   it('formats with thousands grouping and two fraction digits (dot)', () => {
@@ -48,5 +54,35 @@ describe('formatListingPriceText', () => {
 
   it('uses fraction formatting when decimal present', () => {
     expect(formatListingPriceText('278878,50 сум')).toMatch(/^278[\s\u00a0\u202f]878\.50 сум$/);
+  });
+});
+
+describe('formatPriceCompactAmount', () => {
+  it('formats thousand/million/billion buckets with comma and rounding', () => {
+    expect(formatPriceCompactAmount(950)).toBe('950');
+    expect(formatPriceCompactAmount(1_000)).toBe('1,0 тыс');
+    expect(formatPriceCompactAmount(12_500)).toBe('12,5 тыс');
+    expect(formatPriceCompactAmount(999_999)).toBe('1000,0 тыс');
+    expect(formatPriceCompactAmount(1_000_000)).toBe('1,0 млн');
+    expect(formatPriceCompactAmount(1_250_000)).toBe('1,3 млн');
+    expect(formatPriceCompactAmount(1_000_000_000)).toBe('1,0 млрд');
+    expect(formatPriceCompactAmount(-1_250_000)).toBe('-1,3 млн');
+  });
+
+  it('returns empty for invalid', () => {
+    expect(formatPriceCompactAmount(undefined)).toBe('');
+    expect(formatPriceCompactAmount(NaN)).toBe('');
+    expect(formatPriceCompactAmount(Infinity)).toBe('');
+  });
+});
+
+describe('formatListingPriceCompactText', () => {
+  it('joins compact number and currency label', () => {
+    expect(formatListingPriceCompactText(1_250_000, 'сум')).toBe('1,3 млн сум');
+  });
+
+  it('handles missing parts', () => {
+    expect(formatListingPriceCompactText(undefined, 'UZS')).toBe('UZS');
+    expect(formatListingPriceCompactText(1_000, '')).toBe('1,0 тыс');
   });
 });

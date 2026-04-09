@@ -2,7 +2,6 @@ import React, { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import type { HomeAccordionCardItem } from '@/components/Molecules/HomeAccordionCard/HomeAccordionCard';
-import { HomeAccordionParallaxCarousel } from '@/components/Organisms/HomeAccordionParallaxCarousel';
 import { vs } from '@/utils/scale';
 
 export type HomeAccordionBlockProps = {
@@ -18,8 +17,7 @@ export const HomeAccordionBlock = memo(function HomeAccordionBlock({
   items,
   onPressItem,
 }: HomeAccordionBlockProps) {
-  const showCarousel = items.length > 0;
-  const hasContent = Boolean(title?.trim()) || showCarousel || Boolean(children);
+  const hasContent = Boolean(title?.trim()) || items.length > 0 || Boolean(children);
 
   if (!hasContent) {
     return null;
@@ -42,7 +40,7 @@ export const HomeAccordionBlock = memo(function HomeAccordionBlock({
 
   return (
     <View style={styles.wrap} testID='home-accordion-block'>
-      {showCarousel ? <HomeAccordionParallaxCarousel items={generateItems()} onPressItem={onPressItem} /> : null}
+      {/* Carousel block disabled */}
       {children}
     </View>
   );

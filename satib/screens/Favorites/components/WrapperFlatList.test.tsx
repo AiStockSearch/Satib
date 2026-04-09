@@ -58,6 +58,7 @@ describe('WrapperFlatList', () => {
       <WrapperFlatList
         vm={baseVm}
         onToggleLike={() => undefined}
+        onPressFavoriteItem={() => undefined}
         onRemoveSavedSearch={() => undefined}
         onClearSavedSearches={() => undefined}
         onPressSavedSearch={() => undefined}
@@ -73,6 +74,7 @@ describe('WrapperFlatList', () => {
       <WrapperFlatList
         vm={{ ...baseVm, activeTab: 'savedSearches' }}
         onToggleLike={() => undefined}
+        onPressFavoriteItem={() => undefined}
         onRemoveSavedSearch={() => undefined}
         onClearSavedSearches={onClearSavedSearches}
         onPressSavedSearch={() => undefined}

@@ -1,4 +1,72 @@
 const DEFAULT_LOCALE = 'ru-RU';
+const THOUSAND = 1_000;
+const MILLION = 1_000_000;
+const BILLION = 1_000_000_000;
+
+function formatDecimalComma(value: number, fractionDigits: number): string {
+  if (!Number.isFinite(value)) return '';
+  if (fractionDigits <= 0) return String(Math.round(value));
+  const factor = 10 ** fractionDigits;
+  const rounded = Math.round(value * factor) / factor;
+  const [intPart, fracPart = ''] = String(rounded).split('.');
+  const frac = fracPart.padEnd(fractionDigits, '0').slice(0, fractionDigits);
+  return frac.length > 0 ? `${intPart},${frac}` : intPart;
+}
+
+export type FormatPriceCompactOptions = {
+  /** Максимум знаков после запятой. v1: 1 */
+  maxFractionDigits?: 0 | 1;
+};
+
+/**
+ * Детерминированный compact-форматтер суммы для карточек:
+ * - `< 1_000` → `950`
+ * - `< 1_000_000` → `12,5 тыс`
+ * - `< 1_000_000_000` → `1,2 млн`
+ * - `>= 1_000_000_000` → `3,4 млрд`
+ *
+ * Важно: не использует `Intl` compact-notation, чтобы избежать расхождений по платформам/движкам.
+ */
+export function formatPriceCompactAmount(
+  value: number | null | undefined,
+  options: FormatPriceCompactOptions = {}
+): string {
+  if (value == null || typeof value !== 'number' || !Number.isFinite(value)) return '';
+
+  const maxFractionDigits: 0 | 1 = options.maxFractionDigits ?? 1;
+  const sign = value < 0 ? '-' : '';
+  const abs = Math.abs(value);
+
+  if (abs < THOUSAND) {
+    return `${sign}${Math.round(abs)}`;
+  }
+  if (abs < MILLION) {
+    const n = abs / THOUSAND;
+    const out = formatDecimalComma(n, maxFractionDigits);
+    return `${sign}${out} тыс`;
+  }
+  if (abs < BILLION) {
+    const n = abs / MILLION;
+    const out = formatDecimalComma(n, maxFractionDigits);
+    return `${sign}${out} млн`;
+  }
+  const n = abs / BILLION;
+  const out = formatDecimalComma(n, maxFractionDigits);
+  return `${sign}${out} млрд`;
+}
+
+/** Склеивает compact сумму и валюту: `1,2 млн сум` (валюта опциональна). */
+export function formatListingPriceCompactText(
+  amount: number | null | undefined,
+  currencyLabel?: string
+): string {
+  const currency = (currencyLabel ?? '').trim();
+  const num = formatPriceCompactAmount(amount, { maxFractionDigits: 1 });
+  if (!num && !currency) return '';
+  if (!currency) return num;
+  if (!num) return currency;
+  return `${num} ${currency}`;
+}
 
 /** Индекс конца числового префикса (для строк вида `5 500 000 000 UZS`). */
 function extractNumericPrefixEndIndex(t: string): number {

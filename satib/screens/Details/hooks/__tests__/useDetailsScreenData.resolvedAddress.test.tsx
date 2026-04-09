@@ -3,6 +3,9 @@ import { renderHook, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { EventBus } from '@/core/events';
+import { AppCoreProvider } from '@/core/react/AppCoreProvider';
+import { FamousProvider } from '@/core/react/contexts/FamousContext';
 import { useDetailsScreenData } from '../useDetailsScreenData';
 
 const mockGetAdDetails = jest.fn();
@@ -50,10 +53,15 @@ jest.mock('@/hooks/useOpenStreetMap', () => ({
 }));
 
 function wrapperForClient(qc: QueryClient) {
+  const eventBus = new EventBus();
   return function W({ children }: { children: React.ReactNode }) {
     return (
       <LinguiProvider>
-        <QueryClientProvider client={qc}>{children}</QueryClientProvider>
+        <QueryClientProvider client={qc}>
+          <AppCoreProvider eventBus={eventBus}>
+            <FamousProvider>{children}</FamousProvider>
+          </AppCoreProvider>
+        </QueryClientProvider>
       </LinguiProvider>
     );
   };
@@ -104,6 +112,7 @@ describe('useDetailsScreenData (resolved address)', () => {
           itemId: 'ad-1',
           title: undefined,
           mapBrowseResult: null,
+          priceHint: undefined,
           sellerReviewsForms: { zero: 'отзывов', one: 'отзыв', few: 'отзыва', many: 'отзывов' },
         }),
       { wrapper: wrapperForClient(qc) }
@@ -116,6 +125,59 @@ describe('useDetailsScreenData (resolved address)', () => {
     await waitFor(() => {
       expect(result.current.vmForView.locationTitle).toBe('Resolved Address');
     });
+  });
+
+  it('uses priceHint.text as fallback when backend priceText is empty', async () => {
+    mockFavoritesCheck.mockResolvedValueOnce({ isFavorite: false });
+    mockResolveAddressByCoordinates.mockResolvedValueOnce('');
+    mockGetUserById.mockResolvedValueOnce(null);
+    mockGetAdDetails.mockResolvedValueOnce({
+      id: 'ad-1',
+      title: 'Ad title',
+      priceText: '',
+      statusTags: [],
+      locationTitle: 'From backend',
+      locationSubtitle: '',
+      latitude: 41.3,
+      longitude: 69.2,
+      description: '',
+      characteristics: [],
+      quickQuestions: [],
+      listingMeta: { listingNumber: '1', publishedAt: '2024-01-01', views: 1 },
+      seller: {
+        id: 'seller-1',
+        name: 'Seller',
+        avatarUrl: null,
+        ratingText: '',
+        reviewsText: '',
+        reviewsUrl: null,
+        lastSeenText: '',
+        replySpeedText: '',
+        phone: null,
+      },
+      images: [],
+      similarItems: [],
+      isFavorite: false,
+    });
+
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const { result } = renderHook(
+      () =>
+        useDetailsScreenData({
+          itemId: 'ad-1',
+          title: undefined,
+          mapBrowseResult: null,
+          priceHint: { kind: 'free', text: 'Бесплатно' },
+          sellerReviewsForms: { zero: 'отзывов', one: 'отзыв', few: 'отзыва', many: 'отзывов' },
+        }),
+      { wrapper: wrapperForClient(qc) }
+    );
+
+    await waitFor(() => {
+      expect(result.current.detailsQuery.isSuccess).toBe(true);
+    });
+
+    expect(result.current.vm.priceText).toBe('Бесплатно');
   });
 });
 

@@ -61,7 +61,7 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
       : ['home', 'ads-feed', settings.market, settings.locale],
     initialPageParam: undefined as string | undefined,
     queryFn: ({ pageParam }) =>
-      adsApi.getAds({
+      adsApi.searchAds({
         ...(scopeCategoryId ? { categoryId: scopeCategoryId } : {}),
         limit: HOME_ADS_LIMIT,
         cursor: pageParam,

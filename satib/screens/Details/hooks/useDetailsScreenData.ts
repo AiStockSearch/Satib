@@ -10,13 +10,14 @@ import type { ReviewsCountWordForms } from '@/screens/Reviews/utils/formatReview
 import type { DetailsViewModel, UseDetailsScreenDataResult } from '../Details.types';
 import { mergeListingSellerWithUserProfile } from '../utils/mergeListingSellerWithUserProfile';
 import { emptyDetailsFallback, toDetailsViewModel } from '../utils/toDetailsViewModel';
-import { useOptimisticFavorite } from './useOptimisticFavorite';
+import { useHybridFavorite } from './useHybridFavorite';
 import { useResolvedListingAddress } from './useResolvedListingAddress';
 
 type Params = {
   itemId: string;
   title: string | undefined;
   mapBrowseResult: MapPickerBrowseResult | null;
+  priceHint?: { kind: 'fixed' | 'free' | 'exchange' | 'negotiable' | 'unknown'; text: string };
   sellerReviewsForms: ReviewsCountWordForms;
   onFavoriteToggleError?: () => void;
 };
@@ -25,6 +26,7 @@ export function useDetailsScreenData({
   itemId,
   title,
   mapBrowseResult,
+  priceHint,
   sellerReviewsForms,
   onFavoriteToggleError,
 }: Params): UseDetailsScreenDataResult {
@@ -59,15 +61,23 @@ export function useDetailsScreenData({
   const vm = useMemo<DetailsViewModel>(() => {
     if (detailsQuery.data) {
       const base = toDetailsViewModel(detailsQuery.data);
+      const hintedPriceText = (priceHint?.text ?? '').trim();
+      const nextBase =
+        base.priceText.trim().length === 0 && hintedPriceText.length > 0
+          ? { ...base, priceText: hintedPriceText }
+          : base;
       const profile = sellerProfileQuery.data;
-      if (!profile) return base;
+      if (!profile) return nextBase;
       return {
-        ...base,
-        seller: mergeListingSellerWithUserProfile(base.seller, profile, sellerReviewsForms),
+        ...nextBase,
+        seller: mergeListingSellerWithUserProfile(nextBase.seller, profile, sellerReviewsForms),
       };
     }
-    return emptyDetailsFallback(itemId, title);
-  }, [detailsQuery.data, itemId, sellerProfileQuery.data, sellerReviewsForms, title]);
+    const hintedPriceText = (priceHint?.text ?? '').trim();
+    return hintedPriceText.length > 0
+      ? { ...emptyDetailsFallback(itemId, title), priceText: hintedPriceText }
+      : emptyDetailsFallback(itemId, title);
+  }, [detailsQuery.data, itemId, priceHint?.text, sellerProfileQuery.data, sellerReviewsForms, title]);
 
   const resolvedAddress = useResolvedListingAddress({ latitude: vm.latitude, longitude: vm.longitude });
 
@@ -86,10 +96,10 @@ export function useDetailsScreenData({
   }, [mapBrowseResult, resolvedAddress, vm]);
 
   const baseIsFavorite = favoriteQuery.data?.isFavorite ?? detailsQuery.data?.isFavorite ?? false;
-  const favorite = useOptimisticFavorite({
+  const favorite = useHybridFavorite({
     queryClient,
     itemId,
-    isFavorite: baseIsFavorite,
+    serverIsFavorite: baseIsFavorite,
     onFavoriteToggleError,
   });
 

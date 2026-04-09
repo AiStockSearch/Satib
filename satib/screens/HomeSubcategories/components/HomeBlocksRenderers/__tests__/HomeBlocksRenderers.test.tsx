@@ -26,6 +26,7 @@ describe('createHomeBlocksRenderers', () => {
     const renderers = createHomeBlocksRenderers({
       vm,
       status,
+      navigation: { goBack: () => undefined },
       subcategoriesSectionTitle: 'Услуги',
       subcategoriesToolbarCopy: { sort: 'Сортировать', filters: 'Фильтры' },
       onPressCategory: () => undefined,

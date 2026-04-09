@@ -30,11 +30,18 @@ describe('useHomeNavigationHandlers', () => {
 
     const { result } = renderHook(() => useHomeNavigationHandlers(homeNavigate, appNavigation));
 
-    result.current.onPressItem({ id: 'ad-1', title: 'T', subtitle: 'S' } as any);
+    result.current.onPressItem({
+      id: 'ad-1',
+      title: 'T',
+      subtitle: 'S',
+      priceKind: 'exchange',
+      priceText: 'Обмен',
+    } as any);
 
     expect(mockNavigateToAppDetails).toHaveBeenCalledWith(appNavigation, {
       itemId: 'ad-1',
       title: 'T',
+      priceHint: { kind: 'exchange', text: 'Обмен' },
     });
   });
 

@@ -4,6 +4,7 @@ import type { HomeBlocksStatusMap } from '../../Home.view-props.types';
 export type CreateHomeBlocksRenderersParams = {
   vm: HomeViewModel;
   status: HomeBlocksStatusMap;
+  navigation: { goBack: () => void };
   subcategoriesSectionTitle: string;
   subcategoriesToolbarCopy: { sort: string; filters: string };
   onPressCategory: (category: HomeCategory) => void;

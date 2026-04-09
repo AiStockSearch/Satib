@@ -9,7 +9,9 @@ import { useFamous } from '@/core/react/contexts/FamousContext';
 import { useSearch } from '@/core/react/contexts/SearchContext';
 import type { PaymosItem } from '@/core/datastore/types';
 import type { AppStackParamList } from '@/navigation/types';
+import { buildDetailsParamsFromCard } from '@/navigation/buildDetailsParams';
 import { activateSavedSearchQuery } from '@/utils/activateSavedSearchQuery';
+import { formatListingPriceCompactText } from '@/utils/formatPrice';
 import { getSavedSearchQueryKey } from '@/utils/savedSearchQueries';
 
 import { FavoritesView } from './Favorites.screen';
@@ -44,9 +46,9 @@ function readNumber(source: Record<string, unknown>, keys: string[]): number | n
 }
 
 function formatPrice(price: number | null, currency: string | null): string {
-  if (price === null) return '—';
-  const resolvedCurrency = currency?.trim() || 'UZS';
-  return `${new Intl.NumberFormat('ru-RU').format(price)} ${resolvedCurrency}`;
+  if (price === null) return '';
+  const resolvedCurrency = (currency ?? '').trim();
+  return formatListingPriceCompactText(price, resolvedCurrency);
 }
 
 function toRecord(value: unknown): Record<string, unknown> {
@@ -139,6 +141,25 @@ export function FavoritesScreen() {
     [famousActions]
   );
 
+  const favorites = useMemo<FavoriteCardVM[]>(() => {
+    const pinned = new Set(famousState.pinnedPaymosIds);
+    return famousState.paymos
+      .filter((item) => pinned.has(item.id))
+      .map((item) => mapPaymosToFavorite(item, true));
+  }, [famousState.paymos, famousState.pinnedPaymosIds]);
+
+  const onPressFavoriteItem = useCallback(
+    (id: string) => {
+      const item = favorites.find((x) => x.id === id);
+      if (!item) return;
+      navigation.navigate(
+        APP_ROUTER.Details,
+        buildDetailsParamsFromCard({ itemId: id, title: item.title, price: { priceText: item.priceText } })
+      );
+    },
+    [favorites, navigation]
+  );
+
   const onRemoveSavedSearch = useCallback(
     (queryKey: string) => {
       const found = searchQueries.find((query) => getSavedSearchQueryKey(query) === queryKey);
@@ -223,13 +244,6 @@ export function FavoritesScreen() {
       ? 'favorites-saved-search-remove'
       : 'favorites-saved-search-clear-all';
 
-  const favorites = useMemo<FavoriteCardVM[]>(() => {
-    const pinned = new Set(famousState.pinnedPaymosIds);
-    return famousState.paymos
-      .filter((item) => pinned.has(item.id))
-      .map((item) => mapPaymosToFavorite(item, true));
-  }, [famousState.paymos, famousState.pinnedPaymosIds]);
-
   const savedSearches = useMemo<SavedSearchVM[]>(
     () =>
       searchQueries.map((rawQuery, index) => {
@@ -296,6 +310,7 @@ export function FavoritesScreen() {
         vm={vm}
         onSelectTab={onSelectTab}
         onToggleLike={onToggleLike}
+        onPressFavoriteItem={onPressFavoriteItem}
         onRemoveSavedSearch={onRemoveSavedSearch}
         onClearSavedSearches={onClearSavedSearches}
         onPressSavedSearch={onPressSavedSearch}

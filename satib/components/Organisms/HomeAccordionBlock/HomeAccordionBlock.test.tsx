@@ -1,6 +1,6 @@
 import React from 'react';
 import { Text } from 'react-native';
-import { fireEvent, render } from '@testing-library/react-native';
+import { render } from '@testing-library/react-native';
 
 import type { HomeAccordionCardItem } from '@/components/Molecules/HomeAccordionCard';
 
@@ -60,24 +60,12 @@ describe('HomeAccordionBlock', () => {
     expect(queryByTestId('home-accordion-parallax-carousel')).toBeNull();
   });
 
-  it('renders carousel items and block testID', () => {
-    const { getByTestId } = render(
-      <HomeAccordionBlock items={items} onPressItem={() => undefined} />
-    );
-
+  it('does not render carousel when disabled', () => {
+    const { getByTestId, queryByTestId } = render(<HomeAccordionBlock items={items} onPressItem={() => undefined} />);
     expect(getByTestId('home-accordion-block')).toBeTruthy();
-    expect(getByTestId('home-accordion-carousel-mock')).toBeTruthy();
-    expect(getByTestId('home-accordion-item-t1-1')).toBeTruthy();
-    expect(getByTestId('home-accordion-item-t2-1')).toBeTruthy();
-  });
-
-  it('ignores title and still renders carousel items', () => {
-    const { getByTestId, queryByTestId } = render(
-      <HomeAccordionBlock title='Заголовок секции' items={items} onPressItem={() => undefined} />
-    );
-    expect(getByTestId('home-accordion-block')).toBeTruthy();
-    expect(getByTestId('home-accordion-carousel-mock')).toBeTruthy();
-    expect(queryByTestId('home-section-header')).toBeNull();
+    expect(queryByTestId('home-accordion-carousel-mock')).toBeNull();
+    expect(queryByTestId('home-accordion-item-t1-1')).toBeNull();
+    expect(queryByTestId('home-accordion-item-t2-1')).toBeNull();
   });
 
   it('renders children below carousel', () => {
@@ -87,14 +75,5 @@ describe('HomeAccordionBlock', () => {
       </HomeAccordionBlock>
     );
     expect(getByTestId('below-carousel')).toBeTruthy();
-  });
-
-  it('calls onPressItem with item when card pressed', () => {
-    const onPressItem = jest.fn();
-    const { getByTestId } = render(<HomeAccordionBlock items={items} onPressItem={onPressItem} />);
-
-    fireEvent.press(getByTestId('home-accordion-item-t2-1'));
-    expect(onPressItem).toHaveBeenCalledTimes(1);
-    expect(onPressItem).toHaveBeenCalledWith(expect.objectContaining({ title: 'B', subtitle: 'b' }));
   });
 });

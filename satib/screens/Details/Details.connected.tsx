@@ -27,7 +27,7 @@ type Props = NativeStackScreenProps<AppStackParamList, 'Details'>;
 
 export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: Props) {
   const { i18n } = useLingui();
-  const { itemId, title } = route.params;
+  const { itemId, title, priceHint } = route.params;
   const safeItemId = itemId.trim();
   const { shareListing } = useListingShare();
 
@@ -55,6 +55,7 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
     itemId: safeItemId,
     title,
     mapBrowseResult,
+    priceHint,
     sellerReviewsForms: hooksCopy.sellerReviewsForms,
     onFavoriteToggleError,
   });
@@ -108,7 +109,7 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
       navigation.navigate(APP_ROUTER.Home, { screen: APP_ROUTER.HomeFeed });
     },
     onOpenSimilarItem: (id) => {
-      navigation.push(APP_ROUTER.Details, { itemId: id });
+      navigation.push(APP_ROUTER.Details, { itemId: id, priceHint: undefined });
     },
     onOpenChatDialog: ({ chatId, title, listingId }) => {
       navigateToNestedChatDialog(navigation, { chatId, title, listingId });

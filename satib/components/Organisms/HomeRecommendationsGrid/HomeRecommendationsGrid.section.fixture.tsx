@@ -5,7 +5,8 @@ import type { HomeSectionItem } from '@/screens/Home/Home.types';
 import { ResilientBlockShell } from '@/components/Organisms/ResilientBlockShell';
 import { appRestyleThemeLight } from '@/theme/restyleTheme';
 
-import { HomeRecommendationsGrid, HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT } from './HomeRecommendationsGrid';
+import { HomeRecommendationsGrid } from './HomeRecommendationsGrid';
+import { HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT } from './homeRecommendationsGrid.constants';
 
 const L = appRestyleThemeLight.colors;
 
