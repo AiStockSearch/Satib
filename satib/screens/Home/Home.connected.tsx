@@ -6,7 +6,7 @@ import { StyleSheet, View } from 'react-native';
 
 import type { AppStackParamList, HomeStackParamList } from '@/navigation/types';
 import { useNotificationUnreadCountQuery } from '@/api/notification';
-import { PushNotificationPromptModal } from '@/screens/Home/components/PushNotificationPromptModal';
+import { PushNotificationPromptModal } from '@/components/Modal';
 import { navigateToHomeSearchOrFilters } from '@/navigation/navigateToHomeSearchOrFilters';
 import { navigateToNotifications } from '@/navigation/navigateToNotifications';
 import { navigateToMenuHome } from '@/navigation/navigateToMenuHome';

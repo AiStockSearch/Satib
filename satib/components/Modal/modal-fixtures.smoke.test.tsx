@@ -1,8 +1,8 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
-import { render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { renderWithRestyle } from '@/test-utils/renderWithRestyle';
 import modalMoleculeFixtures from '@/components/Molecules/Modal/Modal.fixture';
 import actionModalFixtures from './ActionModal/ActionModal.fixture';
 import activePromotionsModalFixtures from './ActivePromotionsModal/ActivePromotionsModal.fixture';
@@ -17,6 +17,16 @@ import reviewReportModalFixtures from './ReviewReportModal/ReviewReportModal.fix
 import searchableListModalFixtures from './SearchableListModal/SearchableListModal.fixture';
 import sortingModalFixtures from './SortingModal/SortingModal.fixture';
 import statusModalFixtures from './StatusModal/StatusModal.fixture';
+import centeredLoadingModalFixtures from './CenteredLoadingModal/CenteredLoadingModal.fixture';
+import centeredErrorModalFixtures from './CenteredErrorModal/CenteredErrorModal.fixture';
+import pushPromptModalFixtures from './PushNotificationPromptModal/PushNotificationPromptModal.fixture';
+import advertisementSortModalFixtures from './AdvertisementSortModal/AdvertisementSortModal.fixture';
+import advertisementTitleSearchModalFixtures from './AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.fixture';
+import paymentsSearchModalFixtures from './PaymentsSearchModal/PaymentsSearchModal.fixture';
+import savedSearchActionsSheetFixtures from './SavedSearchActionsSheet/SavedSearchActionsSheet.fixture';
+import requisitesLocationModalFixtures from './RequisitesLocationModal/RequisitesLocationModal.fixture';
+import mapPickerExploreModalFixtures from './CategoryFiltersMapPickerExploreModal/CategoryFiltersMapPickerExploreModal.fixture';
+import mapPickerLocationModalFixtures from './CategoryFiltersMapPickerLocationModal/CategoryFiltersMapPickerLocationModal.fixture';
 
 jest.mock('@/wrapper/Modal', () => {
   const React = require('react');
@@ -83,13 +93,23 @@ const modalFixtureSets: Array<{ name: string; fixtures: FixtureMap }> = [
   { name: 'ActionModal', fixtures: actionModalFixtures as FixtureMap },
   { name: 'ActivePromotionsModal', fixtures: activePromotionsModalFixtures as FixtureMap },
   { name: 'AdvertisementStatusesModal', fixtures: advertisementStatusesModalFixtures as FixtureMap },
+  { name: 'AdvertisementSortModal', fixtures: advertisementSortModalFixtures as FixtureMap },
+  { name: 'AdvertisementTitleSearchModal', fixtures: advertisementTitleSearchModalFixtures as FixtureMap },
+  { name: 'CategoryFiltersMapPickerExploreModal', fixtures: mapPickerExploreModalFixtures as FixtureMap },
+  { name: 'CategoryFiltersMapPickerLocationModal', fixtures: mapPickerLocationModalFixtures as FixtureMap },
+  { name: 'CenteredLoadingModal', fixtures: centeredLoadingModalFixtures as FixtureMap },
+  { name: 'CenteredErrorModal', fixtures: centeredErrorModalFixtures as FixtureMap },
   { name: 'ChatCategoriesModal', fixtures: chatCategoriesModalFixtures as FixtureMap },
   { name: 'ChatContextActionsModal', fixtures: chatContextActionsModalFixtures as FixtureMap },
   { name: 'ListingActionsModal', fixtures: listingActionsModalFixtures as FixtureMap },
   { name: 'PaymentMethodModal', fixtures: paymentMethodModalFixtures as FixtureMap },
+  { name: 'PaymentsSearchModal', fixtures: paymentsSearchModalFixtures as FixtureMap },
+  { name: 'PushNotificationPromptModal', fixtures: pushPromptModalFixtures as FixtureMap },
+  { name: 'RequisitesLocationModal', fixtures: requisitesLocationModalFixtures as FixtureMap },
   { name: 'ReviewActionsModal', fixtures: reviewActionsModalFixtures as FixtureMap },
   { name: 'ReviewReplyModal', fixtures: reviewReplyModalFixtures as FixtureMap },
   { name: 'ReviewReportModal', fixtures: reviewReportModalFixtures as FixtureMap },
+  { name: 'SavedSearchActionsSheet', fixtures: savedSearchActionsSheetFixtures as FixtureMap },
   { name: 'SearchableListModal', fixtures: searchableListModalFixtures as FixtureMap },
   { name: 'SortingModal', fixtures: sortingModalFixtures as FixtureMap },
   { name: 'StatusModal', fixtures: statusModalFixtures as FixtureMap },
@@ -106,7 +126,7 @@ describe('Modal fixtures aggregated smoke', () => {
         expect(typeof Scenario).toBe('function');
 
         expect(() =>
-          render(
+          renderWithRestyle(
             <LinguiProvider>
               <Scenario />
             </LinguiProvider>,

@@ -18,7 +18,7 @@ jest.mock('@react-navigation/native', () => {
   };
 });
 
-jest.mock('@/screens/Home/components/PushNotificationPromptModal', () => ({
+jest.mock('@/components/Modal', () => ({
   PushNotificationPromptModal: () => null,
 }));
 

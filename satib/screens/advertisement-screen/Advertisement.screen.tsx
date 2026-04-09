@@ -8,8 +8,7 @@ import type { AdvertisementViewProps } from '@/types/advertisementScreen.types';
 import { AppHeader } from '@/wrapper/AppHeader';
 
 import { AdvertisementScreenFilterBar } from '@/screens/advertisement-screen/components/AdvertisementScreenFilterBar';
-import { AdvertisementSortModal } from '@/screens/advertisement-screen/components/AdvertisementSortModal';
-import { AdvertisementTitleSearchModal } from '@/screens/advertisement-screen/components/AdvertisementTitleSearchModal';
+import { AdvertisementSortModal, AdvertisementTitleSearchModal } from '@/components/Modal';
 import { AdvertisementMyAdsPaginatedList } from './components/AdvertisementMyAdsPaginatedList';
 import { pickAdvertisementScreenModalsProps, AdvertisementScreenModals } from './components/AdvertisementScreenModals';
 import { advertisementScreenStyles } from './Advertisement.screen.styles';

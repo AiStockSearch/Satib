@@ -6,8 +6,7 @@ import { useCategoryFiltersMapPickerScreenMergedStyles } from './CategoryFilters
 import type { CategoryFiltersMapPickerViewProps } from './CategoryFiltersMapPicker.screen.view-props';
 import { CategoryFiltersMapPickerCoordinatePanel } from './components/CategoryFiltersMapPickerCoordinatePanel';
 import { CategoryFiltersMapPickerExploreOpenPill } from './components/CategoryFiltersMapPickerExploreOpenPill';
-import { CategoryFiltersMapPickerExploreSheet } from './components/CategoryFiltersMapPickerExploreSheet';
-import { CategoryFiltersMapPickerLocationModal } from './components/CategoryFiltersMapPickerLocationModal';
+import { CategoryFiltersMapPickerExploreModal, CategoryFiltersMapPickerLocationModal } from '@/components/Modal';
 import { CategoryFiltersMapPickerMapCanvas } from './components/CategoryFiltersMapPickerMapCanvas';
 import { CategoryFiltersMapPickerScreenFooter } from './components/CategoryFiltersMapPickerScreenFooter';
 import { CategoryFiltersMapPickerTopBar } from './components/CategoryFiltersMapPickerTopBar';
@@ -155,10 +154,9 @@ export const CategoryFiltersMapPickerView = memo(function CategoryFiltersMapPick
         />
       ) : null}
 
-      <CategoryFiltersMapPickerExploreSheet
-        presentation='modal'
+      <CategoryFiltersMapPickerExploreModal
         visible={exploreModalOpen}
-        onRequestClose={() => setExploreModalOpen(false)}
+        onClose={() => setExploreModalOpen(false)}
         title={exploreTitle}
         expandHint={vm.exploreExpandHint}
         searchPlaceholder={vm.exploreSearchPlaceholder}
@@ -174,7 +172,7 @@ export const CategoryFiltersMapPickerView = memo(function CategoryFiltersMapPick
         title={vm.cityModalTitle}
         closeLabel={vm.locationModalCloseLabel}
         options={cityOptions}
-        onRequestClose={() => setCityModalOpen(false)}
+        onClose={() => setCityModalOpen(false)}
         onSelectOption={onPickCity}
       />
       <CategoryFiltersMapPickerLocationModal
@@ -182,7 +180,7 @@ export const CategoryFiltersMapPickerView = memo(function CategoryFiltersMapPick
         title={vm.districtModalTitle}
         closeLabel={vm.locationModalCloseLabel}
         options={districtOptions}
-        onRequestClose={() => setDistrictModalOpen(false)}
+        onClose={() => setDistrictModalOpen(false)}
         onSelectOption={onPickDistrict}
       />
 

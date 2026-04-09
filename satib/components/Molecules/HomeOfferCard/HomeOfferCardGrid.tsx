@@ -20,7 +20,7 @@ export type HomeOfferCardGridProps = {
   testID: string;
 };
 
-const fallbackImage = require('@/assets/images/downloadImage.png');
+const fallbackImage = require('@/assets/images/logo-color.png');
 
 export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
   item,
@@ -86,7 +86,7 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
             fallbackSource={fallbackImage}
             containerStyle={[styles.imageContainer, themed.imageContainer]}
             imageStyle={styles.imageFlex}
-            contentFit='cover'
+            contentFit={!item.image ? 'contain' : 'cover'}
           />
         </View>
 

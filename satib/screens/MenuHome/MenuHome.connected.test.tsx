@@ -20,7 +20,7 @@ jest.mock('./MenuHome.screen', () => ({
 const mockNavigate = jest.fn();
 const mockGoBack = jest.fn();
 const mockCanGoBack = jest.fn();
-const mockParentNavigate = jest.fn();
+const mockRootDispatch = jest.fn();
 
 const mockUseAuth = jest.fn();
 jest.mock('@/navigation/auth/AuthContext', () => ({
@@ -35,10 +35,16 @@ jest.mock('@react-navigation/native', () => {
       navigate: mockNavigate,
       goBack: mockGoBack,
       canGoBack: mockCanGoBack,
-      getParent: () => ({ navigate: mockParentNavigate }),
     }),
   };
 });
+
+jest.mock('@/navigation/navigationRef', () => ({
+  rootNavigationRef: {
+    isReady: () => true,
+    dispatch: (...args: unknown[]) => mockRootDispatch(...args),
+  },
+}));
 
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, right: 0, bottom: 10, left: 0 }),
@@ -85,8 +91,12 @@ describe('MenuHome.connected', () => {
     ourCompany.onPress();
 
     expect(mockNavigate).toHaveBeenCalledWith('MenuCategory', { categoryId: 'root', title: 'Категории' });
-    expect(mockParentNavigate).toHaveBeenCalledWith('Contacts', undefined);
-    expect(mockParentNavigate).toHaveBeenCalledWith('OurCompany', undefined);
+
+    const dispatchedScreens = mockRootDispatch.mock.calls
+      .map((c) => c[0] as any)
+      .map((action) => action?.payload?.params?.screen)
+      .filter(Boolean);
+    expect(dispatchedScreens).toEqual(expect.arrayContaining(['Contacts', 'OurCompany']));
   });
 
   it('hides profile block when signed out', () => {

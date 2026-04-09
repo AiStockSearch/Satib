@@ -15,8 +15,17 @@ const baseItem: HomeSectionItem = {
 
 export default {
   SingleImage: () => (
-    <View style={{ width: 220 }}>
+    <View style={{width:'100%',flexDirection:'row'}}>
       <HomeOfferCardGrid
+        item={{
+          ...baseItem,
+          id: 'home-offer-grid-single',
+          image: { uri: 'https://picsum.photos/seed/home-offer-grid-single/640/420' },
+        }}
+        onPress={() => Alert.alert('Card press')}
+        testID='home-offer-grid-single'
+      />
+       <HomeOfferCardGrid
         item={{
           ...baseItem,
           id: 'home-offer-grid-single',
@@ -28,7 +37,20 @@ export default {
     </View>
   ),
   ImageCarousel: () => (
-    <View style={{ width: 220 }}>
+    <View style={{width:'100%',flexDirection:'row'}}>
+      <HomeOfferCardGrid
+        item={{
+          ...baseItem,
+          id: 'home-offer-grid-carousel',
+          image: [
+            { uri: 'https://picsum.photos/seed/home-offer-grid-1/640/420' },
+            { uri: 'https://picsum.photos/seed/home-offer-grid-2/640/420' },
+            { uri: 'https://picsum.photos/seed/home-offer-grid-3/640/420' },
+          ],
+        }}
+        onPress={() => Alert.alert('Card press')}
+        testID='home-offer-grid-carousel'
+      />
       <HomeOfferCardGrid
         item={{
           ...baseItem,
@@ -45,8 +67,19 @@ export default {
     </View>
   ),
   PromotionUrgent: () => (
-    <View style={{ width: 220 }}>
+    <View style={{width:'100%',flexDirection:'row'}}>
       <HomeOfferCardGrid
+        item={{
+          ...baseItem,
+          id: 'home-offer-grid-promo-urgent',
+          badge: 'Срочно',
+          promotionCodes: ['URGENT'],
+          image: { uri: 'https://picsum.photos/seed/home-offer-grid-promo-urgent/640/420' },
+        }}
+        onPress={() => Alert.alert('Card press')}
+        testID='home-offer-grid-promo-urgent'
+      />
+       <HomeOfferCardGrid
         item={{
           ...baseItem,
           id: 'home-offer-grid-promo-urgent',
@@ -60,8 +93,18 @@ export default {
     </View>
   ),
   PromotionPrice: () => (
-    <View style={{ width: 220 }}>
+    <View style={{width:'100%',flexDirection:'row'}}>
       <HomeOfferCardGrid
+        item={{
+          ...baseItem,
+          id: 'home-offer-grid-promo-price',
+          promotionCodes: ['PRICE_HIGHLIGHT'],
+          image: { uri: 'https://picsum.photos/seed/home-offer-grid-promo-price/640/420' },
+        }}
+        onPress={() => Alert.alert('Card press')}
+        testID='home-offer-grid-promo-price'
+      />
+       <HomeOfferCardGrid
         item={{
           ...baseItem,
           id: 'home-offer-grid-promo-price',
@@ -74,7 +117,17 @@ export default {
     </View>
   ),
   PromotionColor: () => (
-    <View style={{ width: 220 }}>
+    <View style={{width:'100%',flexDirection:'row'}}>
+      <HomeOfferCardGrid
+        item={{
+          ...baseItem,
+          id: 'home-offer-grid-promo-color',
+          promotionCodes: ['AD_HIGHLIGHT'],
+          image: { uri: 'https://picsum.photos/seed/home-offer-grid-promo-color/640/420' },
+        }}
+        onPress={() => Alert.alert('Card press')}
+        testID='home-offer-grid-promo-color'
+      />
       <HomeOfferCardGrid
         item={{
           ...baseItem,
@@ -88,8 +141,19 @@ export default {
     </View>
   ),
   PromotionCombo: () => (
-    <View style={{ width: 220 }}>
+    <View style={{width:'100%',flexDirection:'row'}}>
       <HomeOfferCardGrid
+        item={{
+          ...baseItem,
+          id: 'home-offer-grid-promo-combo',
+          badge: 'Срочно',
+          promotionCodes: ['URGENT', 'PRICE_HIGHLIGHT', 'AD_HIGHLIGHT'],
+          image: { uri: 'https://picsum.photos/seed/home-offer-grid-promo-combo/640/420' },
+        }}
+        onPress={() => Alert.alert('Card press')}
+        testID='home-offer-grid-promo-combo'
+      />
+          <HomeOfferCardGrid
         item={{
           ...baseItem,
           id: 'home-offer-grid-promo-combo',

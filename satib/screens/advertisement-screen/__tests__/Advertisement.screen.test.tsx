@@ -23,11 +23,11 @@ jest.mock('expo-symbols', () => {
   };
 });
 
-jest.mock('@/screens/advertisement-screen/components/AdvertisementTitleSearchModal', () => ({
+jest.mock('@/components/Modal/AdvertisementTitleSearchModal', () => ({
   AdvertisementTitleSearchModal: () => null,
 }));
 
-jest.mock('@/screens/advertisement-screen/components/AdvertisementSortModal', () => ({
+jest.mock('@/components/Modal/AdvertisementSortModal', () => ({
   AdvertisementSortModal: () => null,
 }));
 

@@ -129,9 +129,22 @@ export const ListingDetailsHeroSection = memo(function ListingDetailsHeroSection
     return {
       ...StyleSheet.create({
         heroEmpty: {
-          height: vs(128),
+          height: vs(228),
           alignItems: 'center',
           justifyContent: 'center',
+          gap: vs(10),
+          paddingHorizontal: s(16),
+        },
+        heroEmptyImageWrap: {
+          width: s(60),
+          height: s(60),
+          borderRadius: s(12),
+          overflow: 'hidden',
+          backgroundColor: theme.colors.homeOfferGridImagePlaceholderBg,
+        },
+        heroEmptyImage: {
+          width: '100%',
+          height: '100%',
         },
         heroEmptyText: {
           fontSize: s(14),
@@ -180,7 +193,7 @@ export const ListingDetailsHeroSection = memo(function ListingDetailsHeroSection
 
   if (images.length === 0) {
     return (
-      <View style={styles.heroEmpty}>
+      <View style={[styles.heroEmpty,{backgroundColor:theme.colors.homeOfferGridImagePlaceholderBg}]}>
         <Typography weight='medium' style={styles.heroEmptyText}>{noMediaLabel}</Typography>
       </View>
     );

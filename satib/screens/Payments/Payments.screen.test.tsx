@@ -62,7 +62,7 @@ jest.mock('@/components/Molecules/SortSelectWithSearch', () => {
   };
 });
 
-jest.mock('./components/PaymentsSearchModal', () => ({ PaymentsSearchModal: () => null }));
+jest.mock('@/components/Modal/PaymentsSearchModal', () => ({ PaymentsSearchModal: () => null }));
 
 function buildProps(overrides: Partial<PaymentsViewProps> = {}): PaymentsViewProps {
   const items: PaymentItemModel[] = [

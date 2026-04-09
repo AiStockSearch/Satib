@@ -1,4 +1,4 @@
-import type { PushNotificationPromptModalProps } from '../components/PushNotificationPromptModal';
+import type { PushNotificationPromptModalProps } from '@/components/Modal/PushNotificationPromptModal';
 import type { HomeViewModel } from '../Home.types';
 
 export type HomeVmCopy = Pick<

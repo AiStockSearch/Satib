@@ -10,7 +10,7 @@ import { s, vs } from '@/utils/scale';
 
 import type { PaymentItemModel, PaymentsViewProps } from './Payments.types';
 import { PaymentHistoryCard } from './components/PaymentHistoryCard';
-import { PaymentsSearchModal } from './components/PaymentsSearchModal';
+import { PaymentsSearchModal } from '@/components/Modal';
 
 export const PaymentsView = memo(function PaymentsView({
   screenBg,

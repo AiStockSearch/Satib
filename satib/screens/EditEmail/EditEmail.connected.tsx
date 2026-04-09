@@ -3,9 +3,8 @@ import { useNavigation } from '@react-navigation/native';
 import { useLingui } from '@lingui/react';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
+import { CenteredErrorModal, CenteredLoadingModal } from '@/components/Modal';
 import { StatusModal } from '@/components/Modal/StatusModal';
-import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
-import { ModalState } from '@/components/Molecules/Modal/ModalState';
 import type { AppStackParamList } from '@/navigation/types';
 
 import { EditEmailView } from './EditEmail.screen';
@@ -30,29 +29,20 @@ export const EditEmailScreen = memo(function EditEmailScreen() {
         onClose={flow.savedModal.hide}
         testIDPrefix='confirm-email-modal'
       />
-      <ModalWrapper
+      <CenteredLoadingModal
         visible={flow.savingVisible}
-        onClose={() => {}}
-        withCenter
-        backgroundColor="transparent"
-      >
-        <ModalState kind="loading" title={flow.texts.savingTitle} testIDPrefix="edit-email-saving" />
-      </ModalWrapper>
-      <ModalWrapper
+        title={flow.texts.savingTitle}
+        testIDPrefix="edit-email-saving"
+      />
+      <CenteredErrorModal
         visible={flow.saveErrorVisible}
         onClose={() => flow.setSaveErrorVisible(false)}
-        withCenter
-        backgroundColor="transparent"
-      >
-        <ModalState
-          kind="error"
-          title={flow.texts.saveErrorTitle}
-          description={flow.texts.saveErrorDescription}
-          retryLabel={flow.texts.retryLabel}
-          onRetry={flow.onRetrySave}
-          testIDPrefix="edit-email-save-error"
-        />
-      </ModalWrapper>
+        title={flow.texts.saveErrorTitle}
+        description={flow.texts.saveErrorDescription}
+        retryLabel={flow.texts.retryLabel}
+        onRetry={flow.onRetrySave}
+        testIDPrefix="edit-email-save-error"
+      />
     </>
   );
 });

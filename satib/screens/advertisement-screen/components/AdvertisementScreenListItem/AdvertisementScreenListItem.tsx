@@ -23,7 +23,7 @@ import { ADVERTISEMENT_STATUS_BADGE_LABEL } from '../../advertisementCardStatusS
 import { AdvertisementCardStatusSection } from './AdvertisementCardStatusSection';
 import type { AdvertisementScreenListItemProps } from './AdvertisementScreenListItem.types';
 
-const IMAGE = require('@/assets/images/downloadImage.png');
+const IMAGE = require('@/assets/images/logo-color.png');
 
 function createListItemStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({

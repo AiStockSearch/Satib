@@ -23,7 +23,7 @@ export type HomeOfferCardFeaturedProps = {
   ctaLabel: string;
 };
 
-const fallbackImage = require('@/assets/images/downloadImage.png');
+const fallbackImage = require('@/assets/images/logo-color.png');
 
 export const HomeOfferCardFeatured = memo(function HomeOfferCardFeatured({
   item,

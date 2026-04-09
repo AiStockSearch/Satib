@@ -33,9 +33,13 @@ jest.mock('react-native-safe-area-context', () => {
   };
 });
 
-jest.mock('./components/SavedSearchActionsSheet', () => ({
-  SavedSearchActionsSheet: () => null,
-}));
+jest.mock('@/components/Modal', () => {
+  const actual = jest.requireActual('@/components/Modal');
+  return {
+    ...actual,
+    SavedSearchActionsSheet: () => null,
+  };
+});
 
 jest.mock('@/components/Modal/ActionModal', () => {
   const React = require('react');

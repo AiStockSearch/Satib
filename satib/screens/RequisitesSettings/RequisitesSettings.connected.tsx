@@ -9,7 +9,7 @@ import { StatusModal } from '@/components/Modal/StatusModal';
 import { t } from '@lingui/macro';
 
 import { RequisitesSettingsView } from './RequisitesSettings.screen';
-import { RequisitesLocationModal } from './RequisitesLocationModal';
+import { RequisitesLocationModal } from '@/components/Modal';
 import { AuthFlagSelectModal, type AuthCountryOption } from '@/components/Molecules/AuthFlagSelectModal';
 import { useRequisitesSettingsFlow } from './useRequisitesSettingsFlow';
 import type { AppStackParamList } from '@/navigation/types';

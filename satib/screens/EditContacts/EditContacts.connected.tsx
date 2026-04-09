@@ -4,14 +4,13 @@ import { useNavigation } from '@react-navigation/native';
 import { useLingui } from '@lingui/react';
 
 import type { AppRestyleTheme } from '@/theme/restyleTheme';
+import { CenteredErrorModal, CenteredLoadingModal } from '@/components/Modal';
 import { StatusModal } from '@/components/Modal/StatusModal';
-import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
-import { ModalState } from '@/components/Molecules/Modal/ModalState';
 import { AuthFlagSelectModal } from '@/components/Molecules/AuthFlagSelectModal';
 
 import { EditContactsView } from './EditContacts.screen';
 import { useEditContactsFlow } from './useEditContactsFlow';
-import { RequisitesLocationModal } from '../RequisitesSettings/RequisitesLocationModal';
+import { RequisitesLocationModal } from '@/components/Modal';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { AppStackParamList } from '@/navigation/types';
 import { useEditContactsCustomText } from './hooks/useEditContactsCustomText';
@@ -51,29 +50,20 @@ export const EditContactsScreen = memo(function EditContactsScreen() {
         onClose={flow.onCloseSaved}
         testIDPrefix="edit-contacts-saved-modal"
       />
-      <ModalWrapper
+      <CenteredLoadingModal
         visible={flow.savingVisible}
-        onClose={() => {}}
-        withCenter
-        backgroundColor="transparent"
-      >
-        <ModalState kind="loading" title={flow.texts.savingTitle} testIDPrefix="edit-contacts-saving" />
-      </ModalWrapper>
-      <ModalWrapper
+        title={flow.texts.savingTitle}
+        testIDPrefix="edit-contacts-saving"
+      />
+      <CenteredErrorModal
         visible={flow.saveErrorVisible}
         onClose={() => flow.setSaveErrorVisible(false)}
-        withCenter
-        backgroundColor="transparent"
-      >
-        <ModalState
-          kind="error"
-          title={flow.texts.saveErrorTitle}
-          description={flow.texts.saveErrorDescription}
-          retryLabel={flow.texts.retryLabel}
-          onRetry={flow.onRetrySave}
-          testIDPrefix="edit-contacts-save-error"
-        />
-      </ModalWrapper>
+        title={flow.texts.saveErrorTitle}
+        description={flow.texts.saveErrorDescription}
+        retryLabel={flow.texts.retryLabel}
+        onRetry={flow.onRetrySave}
+        testIDPrefix="edit-contacts-save-error"
+      />
     </>
   );
 });

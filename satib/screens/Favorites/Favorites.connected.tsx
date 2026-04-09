@@ -3,121 +3,25 @@ import { useNavigation } from '@react-navigation/native';
 import React, { useCallback, useMemo, useState } from 'react';
 import { useLingui } from '@lingui/react';
 import { t } from '@lingui/macro';
-import { ActionModal } from '@/components/Modal/ActionModal';
+import { ActionModal, SavedSearchActionsSheet } from '@/components/Modal';
 import { APP_ROUTER } from '@/constants/ROUTER';
+import { FAVORITES_DEFAULT_IMAGE_URI } from '@/constants/favorites';
 import { useFamous } from '@/core/react/contexts/FamousContext';
 import { useSearch } from '@/core/react/contexts/SearchContext';
-import type { PaymosItem } from '@/core/datastore/types';
 import type { AppStackParamList } from '@/navigation/types';
 import { buildDetailsParamsFromCard } from '@/navigation/buildDetailsParams';
 import { activateSavedSearchQuery } from '@/utils/activateSavedSearchQuery';
-import { formatListingPriceCompactText } from '@/utils/formatPrice';
 import { getSavedSearchQueryKey } from '@/utils/savedSearchQueries';
 
 import { FavoritesView } from './Favorites.screen';
-import { SavedSearchActionsSheet } from './components/SavedSearchActionsSheet';
 import type {
   FavoriteCardVM,
   FavoritesTabKey,
   FavoritesViewModel,
   SavedSearchVM,
 } from './Favorites.types';
-
-const DEFAULT_IMAGE = 'https://picsum.photos/seed/satib-favorites-default/600/600';
-
-function readString(source: Record<string, unknown>, keys: string[], fallback = ''): string {
-  for (const key of keys) {
-    const value = source[key];
-    if (typeof value === 'string' && value.trim()) return value.trim();
-  }
-  return fallback;
-}
-
-function readNumber(source: Record<string, unknown>, keys: string[]): number | null {
-  for (const key of keys) {
-    const value = source[key];
-    if (typeof value === 'number' && Number.isFinite(value)) return value;
-    if (typeof value === 'string') {
-      const parsed = Number(value.replace(',', '.'));
-      if (Number.isFinite(parsed)) return parsed;
-    }
-  }
-  return null;
-}
-
-function formatPrice(price: number | null, currency: string | null): string {
-  if (price === null) return '';
-  const resolvedCurrency = (currency ?? '').trim();
-  return formatListingPriceCompactText(price, resolvedCurrency);
-}
-
-function toRecord(value: unknown): Record<string, unknown> {
-  if (typeof value === 'object' && value !== null) return value as Record<string, unknown>;
-  return {};
-}
-
-function mapPaymosToFavorite(item: PaymosItem, isLiked: boolean): FavoriteCardVM {
-  const record = item as Record<string, unknown>;
-  const meta = toRecord(record.meta);
-
-  const price =
-    readNumber(meta, ['price', 'priceValue', 'amount']) ?? readNumber(record, ['price']);
-  const currency =
-    readString(meta, ['currency', 'currencyCode'], '').toLowerCase() === 'uzs'
-      ? 'сум'
-      : readString(meta, ['currency', 'currencyCode'], '');
-  const imageUri = readString(meta, ['image', 'imageUri', 'thumbnail', 'photo'], '');
-  const titleFromLabel = typeof record.label === 'string' ? record.label.trim() : '';
-
-  return {
-    id: String(item.id),
-    imageUri:
-      imageUri ||
-      readString(record, ['imageUri', 'image', 'photo', 'thumbnail', 'cover'], DEFAULT_IMAGE),
-    priceText: readString(meta, ['priceText'], '') || formatPrice(price, currency || null),
-    title: titleFromLabel || readString(record, ['title', 'name'], 'Объявление'),
-    subtitle:
-      readString(meta, ['location', 'city', 'district'], '') ||
-      readString(record, ['subtitle', 'location', 'city'], ''),
-    isLiked,
-  };
-}
-
-type ParsedSavedSearch = {
-  sourceQuery: string;
-  query: string;
-  categoryPath: string;
-  sortLabel: string;
-  emailEnabled: boolean;
-};
-
-function parseSavedSearch(rawQuery: string): ParsedSavedSearch {
-  const sourceQuery = rawQuery;
-  const fallback: ParsedSavedSearch = {
-    sourceQuery,
-    query: rawQuery,
-    categoryPath: 'Долгосрочная аренда квартир / Квартиры / Недвижимость',
-    sortLabel: 'Сначала дешевле',
-    emailEnabled: true,
-  };
-
-  const trimmed = rawQuery.trim();
-  if (!trimmed.startsWith('{')) return fallback;
-
-  try {
-    const parsed = JSON.parse(trimmed) as Record<string, unknown>;
-    return {
-      sourceQuery,
-      query: readString(parsed, ['query', 'q', 'title'], fallback.query),
-      categoryPath: readString(parsed, ['categoryPath', 'category'], fallback.categoryPath),
-      sortLabel: readString(parsed, ['sortLabel', 'sortBy', 'sort'], fallback.sortLabel),
-      emailEnabled:
-        typeof parsed.emailEnabled === 'boolean' ? parsed.emailEnabled : fallback.emailEnabled,
-    };
-  } catch {
-    return fallback;
-  }
-}
+import { mapPaymosToFavorite } from './domain/favoritesMapping';
+import { parseSavedSearch } from './domain/savedSearchParsing';
 
 type SavedSearchConfirmState =
   | { kind: 'none' }
@@ -141,12 +45,21 @@ export function FavoritesScreen() {
     [famousActions]
   );
 
+  const favoritesFallbackTitle = useMemo(() => i18n._(t`Объявление`), [i18n]);
+
   const favorites = useMemo<FavoriteCardVM[]>(() => {
     const pinned = new Set(famousState.pinnedPaymosIds);
     return famousState.paymos
       .filter((item) => pinned.has(item.id))
-      .map((item) => mapPaymosToFavorite(item, true));
-  }, [famousState.paymos, famousState.pinnedPaymosIds]);
+      .map((item) =>
+        mapPaymosToFavorite({
+          item,
+          isLiked: true,
+          defaultImageUri: FAVORITES_DEFAULT_IMAGE_URI,
+          fallbackTitle: favoritesFallbackTitle,
+        })
+      );
+  }, [favoritesFallbackTitle, famousState.paymos, famousState.pinnedPaymosIds]);
 
   const onPressFavoriteItem = useCallback(
     (id: string) => {
@@ -244,11 +157,19 @@ export function FavoritesScreen() {
       ? 'favorites-saved-search-remove'
       : 'favorites-saved-search-clear-all';
 
+  const savedSearchFallbacks = useMemo(
+    () => ({
+      categoryPath: i18n._(t`Категория не указана`),
+      sortLabel: i18n._(t`Сортировка не указана`),
+    }),
+    [i18n]
+  );
+
   const savedSearches = useMemo<SavedSearchVM[]>(
     () =>
       searchQueries.map((rawQuery, index) => {
         const rawQueryString = typeof rawQuery === 'string' ? rawQuery : JSON.stringify(rawQuery);
-        const parsed = parseSavedSearch(rawQueryString);
+        const parsed = parseSavedSearch(rawQueryString, savedSearchFallbacks);
         return {
           id: `${rawQueryString}-${index}`,
           sourceQuery: getSavedSearchQueryKey(rawQuery),
@@ -263,7 +184,7 @@ export function FavoritesScreen() {
           emailEnabled: parsed.emailEnabled,
         };
       }),
-    [i18n, searchQueries]
+    [i18n, savedSearchFallbacks, searchQueries]
   );
 
   const vm = useMemo<FavoritesViewModel>(() => {

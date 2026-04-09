@@ -17,12 +17,16 @@ jest.mock('../EditContacts.screen', () => ({
   },
 }));
 
-jest.mock('../../RequisitesSettings/RequisitesLocationModal', () => ({
-  RequisitesLocationModal: (props: any) => {
-    capturedLocationModalProps = props;
-    return null;
-  },
-}));
+jest.mock('@/components/Modal', () => {
+  const actual = jest.requireActual('@/components/Modal');
+  return {
+    ...actual,
+    RequisitesLocationModal: (props: any) => {
+      capturedLocationModalProps = props;
+      return null;
+    },
+  };
+});
 
 jest.mock('@/components/Modal/StatusModal', () => ({
   StatusModal: () => null,

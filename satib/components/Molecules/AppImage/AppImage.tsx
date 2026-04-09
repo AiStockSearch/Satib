@@ -8,7 +8,7 @@ import { useTheme } from '@shopify/restyle';
 
 type AppImageStatus = 'loading' | 'success' | 'error';
 
-const DEFAULT_FALLBACK_SOURCE = require('@/assets/images/downloadImage.png');
+const DEFAULT_FALLBACK_SOURCE = require('@/assets/images/logo-color.png');
 
 function isValidImageSource(source: ImageSourcePropType): boolean {
   if (!source) return false;

@@ -12,7 +12,7 @@ import type { AdvertisementCardProps } from './AdvertisementCard.types';
 import { CtaButton } from '../CtaButton';
 import { SvgXml } from 'react-native-svg';
 
-const FALLBACK_IMAGE = require('@/assets/images/downloadImage.png');
+const FALLBACK_IMAGE = require('@/assets/images/logo-color.png');
 
 function createAdvertisementCardStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({

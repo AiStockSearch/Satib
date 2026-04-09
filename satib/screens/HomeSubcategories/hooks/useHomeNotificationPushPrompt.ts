@@ -15,7 +15,7 @@ import { useAuth } from '@/navigation/auth/AuthContext';
 import {
   activeDotSlot,
   slotFullyPreviewSeen,
-} from '@/screens/Home/components/PushNotificationPromptModal/pushQueuePagerDots';
+} from '@/components/Modal/PushNotificationPromptModal';
 import type { HomeNotificationPushPromptCopy } from './HomeHooks.types';
 import { initialPushPromptState, pushPromptReducer } from './pushPromptState';
 import { usePushPromptReconcile } from './usePushPromptReconcile';

@@ -35,7 +35,7 @@ jest.mock('@/components/Modal/SortingModal', () => ({
   SortingModalConnected: () => null,
 }));
 
-jest.mock('@/screens/Home/components/PushNotificationPromptModal', () => ({
+jest.mock('@/components/Modal', () => ({
   PushNotificationPromptModal: () => null,
 }));
 

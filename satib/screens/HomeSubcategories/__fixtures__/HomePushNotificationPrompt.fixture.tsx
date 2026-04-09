@@ -1,8 +1,8 @@
 import React from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { PushNotificationPromptModal } from '@/screens/Home/components/PushNotificationPromptModal';
-import { activeDotSlot, slotFullyPreviewSeen } from '@/screens/Home/components/PushNotificationPromptModal/pushQueuePagerDots';
+import { PushNotificationPromptModal } from '@/components/Modal';
+import { activeDotSlot, slotFullyPreviewSeen } from '@/components/Modal/PushNotificationPromptModal';
 import { appRestyleThemeLight } from '@/theme/restyleTheme';
 
 const L = appRestyleThemeLight.colors;
