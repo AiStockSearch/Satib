@@ -1,8 +1,12 @@
 # Decision Log
 
-**Updated**: 2026-04-10  
+**Updated**: 2026-04-10 (R&D files-upload ad-image response)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### R&D (2026-04-10) — `files-upload-ad-image-response-id-vs-url`
+
+- **R&D:** `memory-bank/creative/rnd-files-upload-ad-image-response-id-vs-url-2026-04-10.md` — **conclusion:** целевое состояние — backend в ответе upload для `ad-image`/`review-image` отдаёт `id` (RFC `rfc-files-upload-images-2026-04-08`); до фикса API — короткий spike: извлечение id из `url` только если бэкенд подтвердит эквивалентность с `photoOrder`; surrogate `id := url` для объявлений без контракта — не рекомендовано.
 
 ### R&D (2026-04-10) — `create-listing-edit-update-backend-sync`
 
