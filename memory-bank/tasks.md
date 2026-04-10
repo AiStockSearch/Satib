@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-10 (`/rnd` — **chat-dialog-messages-incremental-search**)
+**Updated**: 2026-04-10 (`/build` — **chat-dialog-local-message-search-build**)
 
 ## Archived (2026-04-06)
 
@@ -220,6 +220,30 @@
 - [x] **R&D: ChatDialog — посимвольный поиск по сообщениям без мигания фона + jump-to-message** [task_id: `chat-dialog-messages-incremental-search-2026-04-10`; /rnd 2026-04-10; Level 1 — docs → `/build`]
   - **R&D:** `memory-bank/creative/rnd-chat-dialog-messages-incremental-search-2026-04-10.md` (**conclusion:** Option 1 — убрать `search` из основного `queryKey`/`getMessages` ленты; совпадения через `useMemo` по `flatMessages`; список результатов в sheet; `scrollToIndex` + `onScrollToIndexFailed`; Option 2 — debounced server search только для модалки как v2)
   - **Код (as-is):** `ChatDialog.connected.tsx` (`messagesSearch` сейчас в `queryKey` — источник мигания)
+
+- [x] **ChatDialog: build — локальный поиск по сообщениям + список совпадений + scroll-to-message** [task_id: `chat-dialog-local-message-search-build-2026-04-10`; **/plan** + **`/build` 2026-04-10**; Level 2]
+  - **SoT (R&D):** `memory-bank/creative/rnd-chat-dialog-messages-incremental-search-2026-04-10.md` — **v1 = Option 1** (локальная фильтрация по `flatMessages`; основной infinite query **без** `search`).
+  - **Non-goals (v1):** серверный поиск по неподгруженным страницам (Option 2 — отдельный эпик/backlog); изменение контракта `chatsApi.getMessages`.
+  - **Ограничения:** не нарушать **ADR-20260405** (`FlatList` + KAV только вокруг композера); навигация только React Navigation; строки — Lingui в Connected.
+  - **Build (2026-04-10):** `chatDialogMessageSearch.ts` + Jest; `ChatDialog.connected` — `searchModalItems`, `scrollToMessageRequest`; `ChatDialogView` — `scrollToIndex` по nonce; `ChatDialogMessagesList` — merge ref + `onScrollToIndexFailed` → `scrollToOffset`; отдельный sheet не вводился — результаты через существующий `SearchableListModal` + `optionTestIDPrefix='chat-dialog-msg-search'`. **CD-MS-M4:** подавление `scrollToEnd` после jump **не** внедрялось (v1: конфликт только при одновременной смене хвоста; при необходимости — follow-up).
+  - **Gate:** `pnpm -C satib test --testPathPattern "ChatDialog|chatDialogMessageSearch"` green; `pnpm -C satib exec lingui extract && lingui compile`.
+
+  ### План реализации (кратко)
+  1. **Данные:** `useInfiniteQuery` — `queryKey: ['chats', 'messages', chatId]` (без сегмента `search`); `getMessages` **без** `search`. Проверить, что `invalidateQueries({ queryKey: ['chats', 'messages', chatId] })` (уже на send) покрывает обновление ленты.
+  2. **Фильтр совпадений:** чистая функция `filterMessagesByLocalSearch(dtos | vm, query)` с той же нормализацией, что и подсветка (`normalizeQuery` из `chatDialogSearchHighlight.ts` — переиспользовать/экспорт).
+  3. **Модалка:** заменить текущий паттерн «только строка Очистить» на список результатов (превью текста + время/метаданные по DTO), **Clear** отдельной строкой или secondary CTA; тап по результату → `onPickMessageId(id)`.
+  4. **Scroll:** из Connected вызвать jump после закрытия модалки; в `ChatDialogView`/`ChatDialogMessagesList` — `scrollToIndex({ index, viewPosition })` + **`onScrollToIndexFailed`** (retry/`scrollToOffset`/короткая задержка); **подавить** авто-`scrollToEnd` по `tailMessageId` на 1 кадр или по флагу после явного jump (см. R&D).
+  5. **Тесты:** обновить моки React Query в `ChatDialog.connected.test.tsx` (ключ без `search`); юнит на фильтр (пустой query, регистр, несколько совпадений); при возможности RNTL — выбор результата вызывает callback с id.
+  6. **i18n:** `pnpm -C satib lingui extract` / `compile` при новых строках (пустой список, подсказка «только в загруженных сообщениях» — опционально v1).
+
+  ### Execution queue (строго по порядку для `/build`)
+  1. [x] **CD-MS-M1** `utils` — вынести/зафиксировать `filterMessagesByLocalSearch` + тесты (импорт `normalizeQuery`, поле текста сообщения из DTO/VM как в маппере).
+  2. [x] **CD-MS-M2** `mobile` — `ChatDialog.connected.tsx`: убрать `search` из `queryKey` и `queryFn`; `useMemo` списка совпадений для модалки; прокинуть обработчик выбора id.
+  3. [x] **CD-MS-M3** `mobile` — UI модалки поиска: список результатов + clear; `testID` на строки; без inline styles вне `StyleSheet.create`.
+  4. [x] **CD-MS-M4** `mobile` — `ChatDialog.screen.tsx` + `ChatDialog.types.tsx`: контракт `scrollToMessageRequest` + `onScrollToMessageRequestHandled`; гард `scrollToEnd` — deferred (см. Build выше).
+  5. [x] **CD-MS-M5** `mobile` — `ChatDialogMessagesList.tsx`: ref merge + `onScrollToIndexFailed` (оценка offset); скролл к индексу в `ChatDialogView`.
+  6. [x] **CD-MS-M6** `tests` — `ChatDialog.connected.test.tsx` (assert без `search` в `getMessages`) + зелёный таргетный Jest.
+  7. [x] **CD-MS-M7** `i18n` — extract/compile.
 
 - [x] **Menu: подключить меню + категории/подкатегории + сервисные страницы**  
   [task_id: `menu-stack-navigation-2026-04-09`; **`/generate_rfc` 2026-04-09**; **`/sync_rfc` 2026-04-09**; Level 2]

@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useEffect, useMemo, useState } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RouteProp } from '@react-navigation/native';
@@ -29,9 +29,14 @@ import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
 
 import { ChatDialogView } from './ChatDialog.screen';
 import type { ChatDialogViewProps } from './ChatDialog.types';
+import { filterMessagesByLocalSearch } from './chatDialogMessageSearch';
 import { mapMessageDtoToDialogVm } from './mapMessageToVm';
 import { useChatDialogCustomText } from './hooks/useChatDialogCustomText';
 import { navigateToDetailsFromChatDialog } from '@/navigation/navigateToDetailsFromChatDialog';
+
+const CHAT_SEARCH_ROW_CLEAR = '__clear__';
+const CHAT_SEARCH_ROW_NOMATCH = '__nomatch__';
+const MESSAGE_SEARCH_PREVIEW_MAX_LEN = 100;
 
 const CHAT_DIALOG_MENU_IDS = {
   SEARCH_MESSAGES: 'search-messages',
@@ -65,6 +70,11 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
   const { visible: searchVisible, show: showSearch, hide: hideSearch } = useModalVisible();
   const [draftMessage, setDraftMessage] = useState('');
   const [messagesSearch, setMessagesSearch] = useState('');
+  const [scrollToMessageRequest, setScrollToMessageRequest] = useState<{
+    messageId: string;
+    nonce: number;
+  } | null>(null);
+  const scrollJumpNonceRef = useRef(0);
   const LIMIT = 50;
 
   const { hideBottomTabs, showBottomTabs } = useBottomTabsVisibility();
@@ -93,7 +103,7 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
   }, [qc]);
 
   const messagesQuery = useInfiniteQuery({
-    queryKey: ['chats', 'messages', chatId, { search: messagesSearch }],
+    queryKey: ['chats', 'messages', chatId],
     enabled: chatId.length > 0,
     initialPageParam: '' as string,
     queryFn: ({ pageParam }) =>
@@ -101,7 +111,6 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
         order: 'desc',
         limit: LIMIT,
         cursor: pageParam || undefined,
-        search: messagesSearch || undefined,
       }),
     getNextPageParam: (lastPage) => {
       if (lastPage.length < LIMIT) return undefined;
@@ -119,6 +128,45 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
     const asc = [...mergedDesc].sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
     return asc;
   }, [messagesQuery.data]);
+
+  const searchMatchDtos = useMemo(
+    () => filterMessagesByLocalSearch(flatMessages, messagesSearch),
+    [flatMessages, messagesSearch]
+  );
+
+  const searchModalItems = useMemo(() => {
+    const q = messagesSearch.trim();
+    if (!q) return [];
+
+    const matchRows = searchMatchDtos.map((dto) => {
+      const vm = mapMessageDtoToDialogVm(dto, myUserId);
+      const raw = vm.text;
+      const label =
+        raw.length > MESSAGE_SEARCH_PREVIEW_MAX_LEN
+          ? `${raw.slice(0, MESSAGE_SEARCH_PREVIEW_MAX_LEN - 1)}…`
+          : raw;
+      return { id: dto.id, label, subtitle: vm.timeText };
+    });
+
+    const clearRow = { id: CHAT_SEARCH_ROW_CLEAR, label: i18n._(t`Очистить поиск`) };
+
+    if (matchRows.length === 0) {
+      return [
+        {
+          id: CHAT_SEARCH_ROW_NOMATCH,
+          label: i18n._(t`Нет совпадений среди загруженных сообщений`),
+          disabled: true,
+        },
+        clearRow,
+      ];
+    }
+
+    return [...matchRows, clearRow];
+  }, [i18n, messagesSearch, myUserId, searchMatchDtos]);
+
+  const handleScrollToMessageRequestHandled = useCallback(() => {
+    setScrollToMessageRequest(null);
+  }, []);
 
   const incomingMessageIds = useMemo(() => {
     const mine = normalizeChatUserId(myUserId);
@@ -244,6 +292,8 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
       copy,
       messages: flatMessages.map((dto) => mapMessageDtoToDialogVm(dto, myUserId)),
       tailMessageId,
+      scrollToMessageRequest,
+      onScrollToMessageRequestHandled: handleScrollToMessageRequestHandled,
       attachmentActionsEnabled: false,
       messagesSearchQuery: messagesSearch,
       canLoadMore: Boolean(messagesQuery.hasNextPage),
@@ -269,11 +319,13 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
     [
       chatId,
       copy,
+      handleScrollToMessageRequestHandled,
       listingId,
       onPressListingTitle,
       draftMessage,
       flatMessages,
       tailMessageId,
+      scrollToMessageRequest,
       myUserId,
       messagesQuery.fetchNextPage,
       messagesQuery.hasNextPage,
@@ -308,17 +360,22 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
         submitLabel={i18n._(t`Применить`)}
         mode='single'
         searchEnabled
-        items={
-          messagesSearch.trim().length
-            ? [{ id: '__clear__', label: i18n._(t`Очистить поиск`) }]
-            : []
-        }
+        items={searchModalItems}
         selectedIds={[]}
         searchValue={messagesSearch}
         onSearchChange={setMessagesSearch}
         onClose={hideSearch}
+        optionTestIDPrefix='chat-dialog-msg-search'
         onSubmitSelection={(payload) => {
-          if (payload.selectedIds[0] === '__clear__') setMessagesSearch('');
+          const id = payload.selectedIds[0];
+          if (id === CHAT_SEARCH_ROW_CLEAR) {
+            setMessagesSearch('');
+            hideSearch();
+            return;
+          }
+          if (!id || id === CHAT_SEARCH_ROW_NOMATCH) return;
+          scrollJumpNonceRef.current += 1;
+          setScrollToMessageRequest({ messageId: id, nonce: scrollJumpNonceRef.current });
           hideSearch();
         }}
       />

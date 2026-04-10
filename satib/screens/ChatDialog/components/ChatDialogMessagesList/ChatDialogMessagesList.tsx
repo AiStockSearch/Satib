@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, useCallback, useMemo } from 'react';
+import React, { forwardRef, memo, useCallback, useMemo, useRef } from 'react';
 import { FlatList, Pressable, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
@@ -64,6 +64,26 @@ export const ChatDialogMessagesList = memo(
     const theme = useTheme<AppRestyleTheme>();
     const styles = useMemo(() => createChatDialogMessagesListStyles(theme.colors), [theme.colors]);
     const q = messagesSearchQuery ?? '';
+    const flatRef = useRef<FlatList<ChatDialogMessageModel> | null>(null);
+
+    const setListRef = useCallback(
+      (node: FlatList<ChatDialogMessageModel> | null) => {
+        flatRef.current = node;
+        if (typeof ref === 'function') {
+          ref(node);
+        } else if (ref != null) {
+          (ref as React.MutableRefObject<FlatList<ChatDialogMessageModel> | null>).current = node;
+        }
+      },
+      [ref]
+    );
+
+    const onScrollToIndexFailed = useCallback((info: { index: number; averageItemLength: number }) => {
+      const offset = Math.max(0, info.averageItemLength * info.index);
+      setTimeout(() => {
+        flatRef.current?.scrollToOffset({ offset, animated: true });
+      }, 120);
+    }, []);
 
     const renderItem = useCallback(
       ({ item }: { item: ChatDialogMessageModel }) => (
@@ -89,7 +109,7 @@ export const ChatDialogMessagesList = memo(
 
     return (
       <FlatList
-        ref={ref}
+        ref={setListRef}
         style={styles.list}
         data={messages}
         keyExtractor={(item) => item.id}
@@ -99,6 +119,7 @@ export const ChatDialogMessagesList = memo(
         ListHeaderComponent={ListHeader}
         renderItem={renderItem}
         ItemSeparatorComponent={ItemSeparator}
+        onScrollToIndexFailed={onScrollToIndexFailed}
       />
     );
   })

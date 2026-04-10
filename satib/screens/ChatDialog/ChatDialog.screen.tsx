@@ -21,6 +21,8 @@ export const ChatDialogView = memo(function ChatDialogView({
   copy,
   messages,
   tailMessageId,
+  scrollToMessageRequest,
+  onScrollToMessageRequestHandled,
   messagesSearchQuery,
   canLoadMore,
   isLoadingMore,
@@ -41,6 +43,7 @@ export const ChatDialogView = memo(function ChatDialogView({
   const listRef = useRef<FlatList<ChatDialogMessageModel>>(null);
   const styles = useMemo(() => createChatDialogScreenStyles(screenBg), [screenBg]);
   const receiptTint = theme.colors.ctaSuccessBg || theme.colors.chatDialogReceiptIconTint;
+  const lastHandledScrollNonce = useRef<number | null>(null);
 
   const scrollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const scheduleScrollToEnd = useCallback(() => {
@@ -49,6 +52,27 @@ export const ChatDialogView = memo(function ChatDialogView({
       listRef.current?.scrollToEnd({ animated: true });
     }, 500);
   }, []);
+
+  useEffect(() => {
+    if (!scrollToMessageRequest) return;
+    if (lastHandledScrollNonce.current === scrollToMessageRequest.nonce) return;
+    lastHandledScrollNonce.current = scrollToMessageRequest.nonce;
+
+    const index = messages.findIndex((m) => m.id === scrollToMessageRequest.messageId);
+    if (index < 0) {
+      onScrollToMessageRequestHandled?.();
+      return;
+    }
+
+    requestAnimationFrame(() => {
+      listRef.current?.scrollToIndex({
+        index,
+        animated: true,
+        viewPosition: 0.35,
+      });
+      onScrollToMessageRequestHandled?.();
+    });
+  }, [scrollToMessageRequest, messages, onScrollToMessageRequestHandled]);
 
   useEffect(() => {
     if (!tailMessageId) return;

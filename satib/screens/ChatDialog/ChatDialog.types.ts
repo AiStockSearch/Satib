@@ -20,6 +20,12 @@ export type ChatDialogViewProps = {
   messages: ChatDialogMessageModel[];
   /** Id последнего сообщения (хвост списка asc). Смена → scrollToEnd; при «Загрузить ещё» хвост не меняется. */
   tailMessageId?: string;
+  /**
+   * Запрос на прокрутку к сообщению (после выбора в поиске). `nonce` должен меняться при каждом новом jump.
+   */
+  scrollToMessageRequest?: { messageId: string; nonce: number } | null;
+  /** Сбросить `scrollToMessageRequest` в connected после обработки (в т.ч. если сообщение не найдено в `messages`). */
+  onScrollToMessageRequestHandled?: () => void;
   messagesSearchQuery?: string;
   canLoadMore?: boolean;
   isLoadingMore?: boolean;

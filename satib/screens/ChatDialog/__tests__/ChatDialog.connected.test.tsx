@@ -143,6 +143,15 @@ describe('ChatDialog.connected', () => {
     ]);
   });
 
+  it('fetches messages without server search (local search only)', async () => {
+    mockCanGoBack.mockReturnValue(true);
+    render(<ChatDialogScreen />, { wrapper });
+    await waitFor(() => expect(mockGetMessages).toHaveBeenCalled());
+    const opts = mockGetMessages.mock.calls[0]?.[1];
+    expect(opts).toMatchObject({ order: 'desc', limit: 50 });
+    expect(opts).not.toHaveProperty('search');
+  });
+
   it('uses title from route params and passes server messages', async () => {
     mockCanGoBack.mockReturnValue(true);
 
