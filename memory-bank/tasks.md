@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-10 (`/plan` — home-listings-sort-filter-backend-validation)
+**Updated**: 2026-04-10 (`/build` LIST-A1 — backend-handoff-search-ads-query)
 
 ## Archived (2026-04-06)
 
