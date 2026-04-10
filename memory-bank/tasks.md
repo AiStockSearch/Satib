@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-10 (`/plan` — **chat-unblock-composer-archive**)
+**Updated**: 2026-04-10 (`/rnd` — **easyappicon-notification-splash-prelaunch**)
 
 ## Archived (2026-04-06)
 
@@ -1996,6 +1996,8 @@
 ---
 
 ## Backlog (Future Sprints)
+
+- [ ] [medium] [discovered-by: rnd 2026-04-10] **Brand assets (easyappicon):** интеграция launcher/splash + Android notification icon + согласование prelaunch (`app.config` / опционально `expo-splash-screen` dark). **R&D:** `memory-bank/creative/rnd-easyappicon-notification-splash-prelaunch-android-ios-2026-04-10.md` (**conclusion:** Option 1 Expo-first + отдельный monochrome `notification-icon.png`). Scope: `mobile` | `expo` | `branding`.
 
 - [ ] [low] [discovered-by: reflect 2026-04-10] **CategoryFiltersMapPicker:** добавить connected-интеграционный тест invalid-save flow (невалидные `lat/lng` -> `Alert`, навигация не вызывается). Scope: `mobile` | `tests`.
 

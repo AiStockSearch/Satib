@@ -1,8 +1,12 @@
 # Decision Log
 
-**Updated**: 2026-04-10 (R&D map staged-search CTA supplement)  
+**Updated**: 2026-04-10 (R&D easyappicon + notification + splash)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### R&D (2026-04-10) — `easyappicon-notification-splash-prelaunch-android-ios`
+
+- **R&D:** `memory-bank/creative/rnd-easyappicon-notification-splash-prelaunch-android-ios-2026-04-10.md` — **conclusion:** Option 1 (Expo-first): обновить `icon`/`splash`/`adaptiveIcon` из мастер-ассетов; для Android push задать `expo-notifications` plugin props с **отдельным** монохромным `notification-icon.png`; копирование полного easyappicon `mipmap` (Option 2) — только если нужен пиксель-паритет с webp-экспортом.
 
 ### R&D (2026-04-10) — `category-filters-map-picker-geocode-reverse-pin-flow`
 
