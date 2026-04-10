@@ -207,7 +207,7 @@
   - **G — Обработка ошибок и UX:** toast/inline для validation 400; сброс к дефолтному sort при «устаревшем клиенте» (опционально).
 
   ### Microtasks (LIST — выполнять `/build` по очереди)
-  - [ ] **LIST-A1** `docs` — черновик контракта: таблица query (`sort`, фильтры), пример 400 JSON, правило совместимости cursor. **depends:** — · **DoD:** файл `memory-bank/backend-handoff-search-ads-query-2026-04-10.md` (или расширение существующего handoff) + ссылка из RFC § Data Contracts.
+  - [x] **LIST-A1** `docs` — черновик контракта: таблица query (`sort`, фильтры), пример 400 JSON, правило совместимости cursor. **depends:** — · **DoD:** файл `memory-bank/backend-handoff-search-ads-query-2026-04-10.md` (или расширение существующего handoff) + ссылка из RFC § Data Contracts. **Build (2026-04-10):** handoff создан; RFC — ссылка в **Document links** + блок **Follow-up**; Open Q в §8 handoff.
   - [ ] **LIST-B1** `backend` *или* `docs` — реализация/подтверждение валидации на сервере (если сервис вне репозитория — заменить на sign-off в handoff + контрактные тесты на клиенте против staging). **depends:** LIST-A1 · **DoD:** неизвестный `sort` → 400; задокументировано.
   - [ ] **LIST-M1** `mobile` — `satib/api/ads`: расширить типы params; убедиться, что `searchAds`/`getAds` сериализуют новые поля; логи redact. **depends:** LIST-A1 · **DoD:** `tsc` по затронутым файлам; smoke `adsApi.test.ts` обновлён.
   - [ ] **LIST-M2** `mobile` + `tests` — pure `buildSearchAdsParamsFromNormalizedQuery` (+ edge: пустой query, только category, min/max price, geo). **depends:** LIST-M1 · **DoD:** Jest table-driven, без импорта React.

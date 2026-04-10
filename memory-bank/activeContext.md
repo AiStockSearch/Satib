@@ -4,7 +4,7 @@
 
 ## Current Focus
 
-- **PLAN 2026-04-10:** **`home-listings-sort-filter-backend-validation-2026-04-10`** — § `memory-bank/tasks.md` **Active Tasks** (микротаски **LIST-A1…M6**, execution queue). **Следующий шаг:** `/build` **LIST-A1** (handoff контракта `/search/ads`) → далее по очереди.
+- **BUILD 2026-04-10:** **`home-listings-sort-filter-backend-validation-2026-04-10`** — **LIST-A1** ✅ (`memory-bank/backend-handoff-search-ads-query-2026-04-10.md` + sync RFC). **Следующий шаг:** `/build` **LIST-B1** (sign-off/валидация на API) **или** **LIST-M1** (расширение `adsApi` по согласованным полям), если бэкенд ещё не ответил.
 - ✅ **REFLECTED 2026-04-09:** **`menu-stack-navigation-2026-04-09`** — MenuStack (меню + drill-down категории/подкатегории) + переходы на сервисные страницы + `Placeholder`. **RFC:** `memory-bank/rfc/rfc-menu-stack-navigation-2026-04-09.md`. **Следующий шаг:** **`/archive`**.
 - ✅ **BUILT 2026-04-09:** **`my-ads-price-display-2026-04-09`** — «Мои объявления»: `priceText` в карточках учитывает `isFree/isExchange/isNegotiable` (лейблы), fixed-цена форматируется единообразно (без `—`). **Следующий шаг:** **`/reflect`** (если нужно) → `/archive` (если требуется снапшот).
 - ✅ **REFLECTED 2026-04-09:** **`ads-missing-price-and-flags-2026-04-09`** — единая политика missing price (hide in grids, label in My Ads) + bridge `priceHint` для Details + единый builder params `buildDetailsParamsFromCard`. **Reflection:** `memory-bank/reflection/reflection-ads-missing-price-and-flags-2026-04-09.md`.

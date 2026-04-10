@@ -1,3 +1,5 @@
+- 2026-04-10 — `/build` — **`home-listings-sort-filter-backend-validation-2026-04-10` — LIST-A1:** добавлен `memory-bank/backend-handoff-search-ads-query-2026-04-10.md` (таблица query, расширение фильтров из `SearchFilterPayload`, enum `sort`, 400 JSON, cursor+sort, чеклист backend); обновлён RFC `rfc-home-subcategories-ads-display-2026-04-09.md` (Document links + follow-up). Gate: docs-only; следующий шаг LIST-B1 / LIST-M1.
+
 - 2026-04-09 — `/sync_rfc` — **MenuStack navigation:** RFC `memory-bank/rfc/rfc-menu-stack-navigation-2026-04-09.md` создан и синхронизирован в `tasks.md` (микротаски **MENU-M1…M6**). Следующий шаг: `/build`.
 - 2026-04-09 — `/build` — **MenuStack navigation (MENU-M1…M6):** добавлен nested `Menu` stack в `AppNavigator` + типы `MenuStackParamList` + `APP_ROUTER.Menu*`; в `Home` и `HomeSubcategories` добавлен action “Меню” рядом с уведомлениями; реализованы экраны `MenuHome`, `MenuCategory`, `MenuSubcategory`, `Placeholder`; добавлены Jest/RNTL тесты `screens/MenuHome` и `screens/Placeholder` — green.
 
@@ -3584,3 +3586,115 @@ Moving into requirements gathering phase.
   - Updated: `screens/HomeSubcategories/__tests__/Home.screen.test.tsx` — новый кейс “recommendations empty-state does not silently hide”.
 - Validation:
   - `pnpm -C satib test --testPathPattern "screens/HomeSubcategories/__tests__/Home\\.screen\\.test\\.tsx"` ✅
+
+## Build Update (2026-04-09, MODALS — components/Modal fixtures + behavioral tests)
+
+- Smoke runner:
+  - Updated: `satib/components/Modal/modal-fixtures.smoke.test.tsx` — рендер через `renderWithRestyle`, чтобы fixtures с `useTheme` стабильно монтировались (включая `PushNotificationPromptModal`).
+- Fixtures:
+  - Updated: `satib/components/Modal/CenteredErrorModal/CenteredErrorModal.fixture.tsx` — добавлены `WithoutDescription`, `WithoutRetry`.
+  - Updated: `satib/components/Modal/PushNotificationPromptModal/PushNotificationPromptModal.fixture.tsx` — добавлены `QueueFirst`, `QueueLastSeenLoading`.
+- Tests (new):
+  - Added: `satib/components/Modal/CenteredErrorModal/CenteredErrorModal.test.tsx`
+  - Added: `satib/components/Modal/CenteredLoadingModal/CenteredLoadingModal.test.tsx`
+  - Added: `satib/components/Modal/PushNotificationPromptModal/PushNotificationPromptModal.test.tsx`
+- Validation:
+  - `pnpm -C satib test --runTestsByPath components/Modal/modal-fixtures.smoke.test.tsx components/Modal/CenteredErrorModal/CenteredErrorModal.test.tsx components/Modal/CenteredLoadingModal/CenteredLoadingModal.test.tsx components/Modal/PushNotificationPromptModal/PushNotificationPromptModal.test.tsx` ✅
+
+## Build Update (2026-04-09, SCX-W1 — HomeSubcategories screen Cosmos UX fixtures)
+
+- Mobile:
+  - Updated: `satib/screens/HomeSubcategories/__fixtures__/Home.integration.fixture.tsx`
+    - Added edge-heavy variants for UX regressions: mixed block states, search-active empty, long titles/subtitles, many items stress.
+    - Fixed fixture typing drift: added `copy.recommendationsEmptyText/recommendationsEmptyDescription` and `onPressBack` stub.
+- Tests:
+  - Added: `satib/cosmos/scx-w1-home-subcategories-screen.fixture.test.tsx` (Jest smoke mount for key variants under `renderWithRestyle`).
+- Validation:
+  - `pnpm -C satib test --runTestsByPath cosmos/scx-w1-home-subcategories-screen.fixture.test.tsx` ✅
+
+## Build Update (2026-04-09, SCX-W2 — Advertisement screen Cosmos UX fixtures)
+
+- Mobile:
+  - Updated: `satib/screens/advertisement-screen/__fixtures__/Advertisement.integration.fixture.tsx`
+    - Added edge-heavy variants: long search query modal, long header/filter text, many items stress list.
+    - Added baseline list states: `ListLoading`, `ListError_WithRetry`.
+- Tests:
+  - Added: `satib/cosmos/scx-w2-advertisement-screen.fixture.test.tsx` (Jest smoke mount for key variants).
+- Validation:
+  - `pnpm -C satib test --runTestsByPath cosmos/scx-w2-advertisement-screen.fixture.test.tsx` ✅
+
+## Build Update (2026-04-09, SCX-W3 — Payments screen Cosmos UX fixtures)
+
+- Mobile:
+  - Updated: `satib/screens/Payments/Payments.integration.fixture.tsx`
+    - Added variants: long list scroll stress, refreshing, loading more footer, search modal open with long query, long header/filter text.
+- Tests:
+  - Added: `satib/cosmos/scx-w3-payments-screen.fixture.test.tsx` (Jest smoke mount for key variants).
+- Validation:
+  - `pnpm -C satib test --runTestsByPath cosmos/scx-w3-payments-screen.fixture.test.tsx` ✅
+
+## Build Update (2026-04-09, SCX-W4 — Settings screen Cosmos UX fixtures)
+
+- Mobile:
+  - Updated: `satib/screens/Settings/Settings.integration.fixture.tsx`
+    - Added edge-heavy variants: `LongLabels`, `ManyRows`, `ManyRows_LongLabels`.
+    - Added explicit status state variant: `AuthRequiredStatusOpened` (auth-required modal visible).
+- Tests:
+  - Added: `satib/cosmos/scx-w4-settings-screen.fixture.test.tsx` (Jest smoke mount for key variants).
+- Validation:
+  - `pnpm -C satib test --runTestsByPath cosmos/scx-w4-settings-screen.fixture.test.tsx` ✅
+
+## Build Update (2026-04-09, SCX-W5 — ChatDialog screen Cosmos UX fixtures)
+
+- Mobile:
+  - Updated: `satib/screens/ChatDialog/__fixtures__/ChatDialog.integration.fixture.tsx`
+    - Added variants: `EmptyMessages`, `DraftFilled`, `LongMessages_ManyItems`, `LoadingMore`.
+- Tests:
+  - Added: `satib/cosmos/scx-w5-chatdialog-screen.fixture.test.tsx` (Jest smoke mount for key variants).
+- Validation:
+  - `pnpm -C satib test --runTestsByPath cosmos/scx-w5-chatdialog-screen.fixture.test.tsx` ✅
+
+## Build Update (2026-04-09, SCX-W6 — Favorites screen Cosmos UX fixtures)
+
+- Mobile:
+  - Updated: `satib/screens/Favorites/Favorites.integration.fixture.tsx`
+    - Refactored from single interactive flow to multi-variants with seeded scenarios (`Empty`, `PinnedTwo`, `ManyPaymos_Stress150`, `SavedSearchesTwo`, `Mixed_PinnedAndSearches`) + kept `IntegrationFlowInteractivePanel`.
+- Tests:
+  - Added: `satib/cosmos/scx-w6-favorites-screen.fixture.test.tsx` (Jest smoke mount under core providers: `AppCoreProvider` + `SearchProvider` + `FamousProvider`).
+- Validation:
+  - `pnpm -C satib test --runTestsByPath cosmos/scx-w6-favorites-screen.fixture.test.tsx` ✅
+
+## Build Update (2026-04-09, INLINE-MODALS-M1 — Satib screens inline modals inventory)
+
+- Docs:
+  - Updated: `memory-bank/tasks.md` — added inventory table for `satib-screens-inline-modals-isolation-2026-04-09` (INLINE-MODALS-M1).
+- Findings:
+  - No direct usage of `react-native-modal`, `@gorhom/bottom-sheet`, `react-native-actions-sheet` inside `satib/screens/**`.
+  - Screen modal flows are mostly orchestrated via `useModalVisible()` + reusable `satib/components/Modal/*`.
+  - Screen-only “modals aggregators” exist: `AdvertisementScreenModals`, `ReviewsScreenModals` (composition layer, not reusable modal implementations).
+
+## Build Update (2026-04-09, INLINE-MODALS-M2..M5 — Satib screens inline modals isolation)
+
+- Result:
+  - No code changes required: there are no inline “from-scratch” modals inside `satib/screens/**` that need extraction.
+  - Remaining microtasks M2–M5 marked as completed with `N/A` outcomes in `memory-bank/tasks.md`.
+
+## Build Update (2026-04-09, SCX-W7 — Notifications screen Cosmos UX fixtures)
+
+- Mobile:
+  - Added: `satib/screens/Notifications/Notifications.integration.fixture.tsx`
+    - Variants: `Default`, `InitialLoading`, `FeedError`, `Empty`, `RefreshingOverlay`, `LongText`, `ManyItems_60`, `WithAvatar`, `ModalOpened`, `NoInsets`.
+- Tests:
+  - Added: `satib/cosmos/scx-w7-notifications-screen.fixture.test.tsx` (Jest smoke mount for key variants).
+- Validation:
+  - `pnpm -C satib test --runTestsByPath cosmos/scx-w7-notifications-screen.fixture.test.tsx` ✅
+
+## Build Update (2026-04-09, SCX-W8 — Details screen Cosmos UX fixtures)
+
+- Mobile:
+  - Added: `satib/screens/Details/Details.integration.fixture.tsx`
+    - Variants: `Default`, `InitialLoading`, `Error`, `Empty`, `LongText`, `ManyCharacteristics_40`, `ManyImages_12`, `SimilarMany_20`, `ExistingChatPreview`, `DescriptionImagePreviewOpened`, `NoCoordinates`.
+- Tests:
+  - Added: `satib/cosmos/scx-w8-details-screen.fixture.test.tsx` (Jest smoke mount for key variants).
+- Validation:
+  - `pnpm -C satib test --runTestsByPath cosmos/scx-w8-details-screen.fixture.test.tsx` ✅

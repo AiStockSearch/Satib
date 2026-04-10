@@ -62,6 +62,7 @@ TypeScript union без жёсткого контракта ошибок на с
 ## References
 
 - RFC (контракт `/search/ads`, follow-up sort/filter): `memory-bank/rfc/rfc-home-subcategories-ads-display-2026-04-09.md`
+- Backend handoff (query/sort/filter): `memory-bank/backend-handoff-search-ads-query-2026-04-10.md`
 - R&D: `memory-bank/creative/rnd-home-listings-sort-filter-backend-validation-2026-04-10.md`
 - Related ADR (другая зона): `memory-bank/decisions/adr-20260323-advertisement-sorting-modal-client-runtime.md`
 - Home data layering: `memory-bank/decisions/adr-20260403-home-backend-viewmodel-layering.md`

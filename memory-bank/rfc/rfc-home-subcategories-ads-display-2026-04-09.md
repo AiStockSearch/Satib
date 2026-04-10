@@ -55,7 +55,7 @@
 
 ### Follow-up: единый контракт sort / filter (2026-04-10)
 
-Публичные курсорные ленты (`/search/ads`, при согласовании зеркально `/ads`) должны соблюдать **серверную валидацию** query-параметров, OpenAPI и детерминированные **queryKey** в `useInfiniteQuery` при добавлении фильтров. Детали и зона отличия от client-side sort на экране `Advertisement` (ADR-20260323) — в **ADR-20260410** и **R&D** ниже. Реализация — задача в `memory-bank/tasks.md` § Backlog (листинги sort/filter).
+Публичные курсорные ленты (`/search/ads`, при согласовании зеркально `/ads`) должны соблюдать **серверную валидацию** query-параметров, OpenAPI и детерминированные **queryKey** в `useInfiniteQuery` при добавлении фильтров. Детали и зона отличия от client-side sort на экране `Advertisement` (ADR-20260323) — в **ADR-20260410** и **R&D** ниже. Реализация — **`memory-bank/tasks.md` § Active Tasks** (`home-listings-sort-filter-backend-validation-2026-04-10`). **Черновик контракта для бэкенда:** `memory-bank/backend-handoff-search-ads-query-2026-04-10.md`.
 
 ### Ответ (ожидаемый формат курсорной пагинации)
 
@@ -118,6 +118,7 @@ type AdsCursorPaginationResponseDto = {
 
 ## Document links
 
+- Backend handoff (sort/filter/query validation): `memory-bank/backend-handoff-search-ads-query-2026-04-10.md`
 - R&D (scoped feed): `memory-bank/creative/rnd-home-subcategories-ads-display-2026-04-09.md`
 - R&D (sort/filter + backend validation): `memory-bank/creative/rnd-home-listings-sort-filter-backend-validation-2026-04-10.md`
 - ADR (VM layering, reused): `memory-bank/decisions/adr-20260403-home-backend-viewmodel-layering.md`
