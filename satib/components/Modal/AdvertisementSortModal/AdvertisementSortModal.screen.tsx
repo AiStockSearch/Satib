@@ -55,8 +55,6 @@ export const AdvertisementSortModalScreen = memo(function AdvertisementSortModal
   return (
     <ModalWrapper visible={visible} bottomSheet onClose={handleClose} backgroundColor="transparent">
       <ModalAppHeader title={title} closeLabel={closeLabel} onClose={handleClose} />
-
-      <View style={styles.card} testID={`${testIDPrefix}-content`}>
         {options.map((option) => {
           const selected = option.id === selectedId;
           return (
@@ -78,7 +76,6 @@ export const AdvertisementSortModalScreen = memo(function AdvertisementSortModal
             </Pressable>
           );
         })}
-      </View>
     </ModalWrapper>
   );
 });

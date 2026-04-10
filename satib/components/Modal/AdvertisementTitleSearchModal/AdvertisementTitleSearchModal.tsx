@@ -62,7 +62,6 @@ export const AdvertisementTitleSearchModal = memo(function AdvertisementTitleSea
 
   return (
     <ModalWrapper visible={visible} bottomSheet onClose={handleClose} backgroundColor={theme.colors.modalSheetCanvasBg}>
-      <View style={styles.card}>
         <ModalAppHeader
           title={i18n._(t`Поиск по объявлению`)}
           closeLabel={i18n._(t`Закрыть`)}
@@ -93,7 +92,6 @@ export const AdvertisementTitleSearchModal = memo(function AdvertisementTitleSea
             testID={`${testIDPrefix}-cancel`}
           />
         </View>
-      </View>
     </ModalWrapper>
   );
 });

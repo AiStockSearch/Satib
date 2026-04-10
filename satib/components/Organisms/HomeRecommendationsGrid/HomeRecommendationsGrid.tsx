@@ -70,6 +70,19 @@ export const HomeRecommendationsGrid = memo(function HomeRecommendationsGrid({
 
   const showTitle = title.length > 0;
 
+  if(items.length === 0) {
+    return (
+      <View style={[styles.empty,{marginTop: vs(28),paddingHorizontal:vs(20)}]}>
+        <Typography weight='semibold' style={styles.emptyTitleText}>
+          {emptyText}
+        </Typography>
+        <Typography weight='regular' style={styles.emptyDescriptionText}>
+          {emptyDescription}
+        </Typography>
+     </View>
+    );
+  }
+
   return (
     <View style={styles.wrap} testID='home-recommendations-grid'>
       {showTitle && titlePresentation === 'appHeader' ? <AppHeader title={title} withoutInsets /> : null}
@@ -91,16 +104,6 @@ export const HomeRecommendationsGrid = memo(function HomeRecommendationsGrid({
           />
         )}
       />
-      {items.length === 0 && (
-        <View style={styles.empty}>
-          <Typography weight='semibold' style={styles.emptyTitleText}>
-            {emptyText}
-          </Typography>
-          <Typography weight='regular' style={styles.emptyDescriptionText}>
-            {emptyDescription}
-          </Typography>
-        </View>
-      )}
     </View>
   );
 });

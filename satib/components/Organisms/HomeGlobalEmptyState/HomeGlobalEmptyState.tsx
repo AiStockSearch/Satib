@@ -15,6 +15,10 @@ type HomeGlobalEmptyStateProps = {
   actionLabel?: string;
   actionVariant?: CtaButtonVariant;
   actionTestID?: string;
+  /** Поле `screen` в структурированных логах (`lee.screen.*`). По умолчанию `home`. */
+  uiLogScreen?: string;
+  /** Поле `reason` в логе монтирования пустого состояния. По умолчанию `all_blocks_empty`. */
+  uiLogReason?: string;
   backAction?: {
     label: string;
     onPress: () => void;
@@ -29,16 +33,18 @@ export function HomeGlobalEmptyState({
   actionLabel = 'Обновить',
   actionVariant = 'primarySolid',
   actionTestID = 'home-empty-retry-button',
+  uiLogScreen = 'home',
+  uiLogReason = 'all_blocks_empty',
   backAction,
 }: HomeGlobalEmptyStateProps) {
   React.useEffect(() => {
-    uiLogInfo('lee.screen.state', { state: 'empty', screen: 'home', reason: 'all_blocks_empty' });
-  }, []);
+    uiLogInfo('lee.screen.state', { state: 'empty', screen: uiLogScreen, reason: uiLogReason });
+  }, [uiLogReason, uiLogScreen]);
 
   const onRetryWithLog = React.useCallback(() => {
-    uiLogInfo('lee.screen.action', { action: 'retry', screen: 'home' });
+    uiLogInfo('lee.screen.action', { action: 'retry', screen: uiLogScreen });
     (onRetry ?? (() => undefined))();
-  }, [onRetry]);
+  }, [onRetry, uiLogScreen]);
 
   return (
     <View style={styles.wrap} testID='home-global-empty-state'>

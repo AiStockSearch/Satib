@@ -128,6 +128,75 @@ export function usePublishListing(deps?: {
   const listingAdMediaPorts = deps?.listingAdMediaPorts ?? defaultListingAdMediaPorts;
   const runMediaPhases = deps?.runListingAdMediaPhases ?? runListingAdMediaPhases;
 
+  const runPersistTail = useCallback(
+    async (mergedUploadedById: Record<LocalMediaItemId, UploadedMediaRef>) => {
+      const intent =
+        isPatchExistingAd && flow.sourceAdId
+          ? ({ kind: 'update' as const, adId: flow.sourceAdId })
+          : ({ kind: 'create' as const });
+
+      const hasNewLocalPhotos = wizardState.draft.photoIds.some((id) => listingRemotePhotoServerId(id) == null);
+      if (intent.kind === 'update' && !uploadOne && hasNewLocalPhotos) {
+        dispatch({ type: 'PUBLISH_FAIL', message: 'missing_uploader' });
+        showBriefHintToast(i18n._(t`Нельзя добавить новые фото без загрузки медиа`));
+        uiLogWarn('listingWizard.publish.persist.blocked', {
+          reason: 'missing_uploader',
+          intentKind: intent.kind,
+        });
+        return;
+      }
+
+      const persistResult = await runPersistPhase({
+        draft: wizardState.draft,
+        settings,
+        intent,
+        uploadedById: mergedUploadedById,
+        ports: defaultListingAdPersistPorts,
+      });
+
+      if (persistResult.kind === 'blocked') {
+        dispatch({ type: 'PUBLISH_FAIL', message: persistResult.reason });
+        const toastMsg =
+          persistResult.reason === 'missing_location'
+            ? i18n._(t`Укажите адрес на карте`)
+            : i18n._(t`Проверьте адрес и попробуйте ещё раз`);
+        showBriefHintToast(toastMsg);
+        uiLogWarn('listingWizard.publish.persist.blocked', {
+          reason: persistResult.reason,
+          intentKind: intent.kind,
+        });
+        return;
+      }
+
+      if (persistResult.kind === 'failed') {
+        dispatch({ type: 'PUBLISH_FAIL', message: 'api_error' });
+        showBriefHintToast(i18n._(t`Не удалось отправить объявление`));
+        uiLogWarn('listingWizard.publish.persist.failed', {
+          intentKind: intent.kind,
+          error: persistResult.error,
+        });
+        return;
+      }
+
+      dispatch({ type: 'PUBLISH_SUCCESS' });
+      showBriefHintToast(i18n._(t`Объявление отправлено на модерацию`));
+      uiLogInfo(
+        intent.kind === 'update' ? 'listingWizard.publish.update.success' : 'listingWizard.publish.create.success',
+        {},
+      );
+    },
+    [
+      dispatch,
+      flow.sourceAdId,
+      i18n,
+      isPatchExistingAd,
+      runPersistPhase,
+      settings,
+      uploadOne,
+      wizardState.draft,
+    ],
+  );
+
   const publish = useCallback(async () => {
     if (inFlightRef.current || publishState.status === 'uploading') return;
     inFlightRef.current = true;
@@ -195,60 +264,7 @@ export function usePublishListing(deps?: {
 
       const mergedUploadedById: Record<LocalMediaItemId, UploadedMediaRef> = mediaResult.mergedUploadedById;
 
-      const intent =
-        isPatchExistingAd && flow.sourceAdId
-          ? ({ kind: 'update' as const, adId: flow.sourceAdId })
-          : ({ kind: 'create' as const });
-
-      const hasNewLocalPhotos = wizardState.draft.photoIds.some((id) => listingRemotePhotoServerId(id) == null);
-      if (intent.kind === 'update' && !uploadOne && hasNewLocalPhotos) {
-        dispatch({ type: 'PUBLISH_FAIL', message: 'missing_uploader' });
-        showBriefHintToast(i18n._(t`Нельзя добавить новые фото без загрузки медиа`));
-        uiLogWarn('listingWizard.publish.persist.blocked', {
-          reason: 'missing_uploader',
-          intentKind: intent.kind,
-        });
-        return;
-      }
-
-      const persistResult = await runPersistPhase({
-        draft: wizardState.draft,
-        settings,
-        intent,
-        uploadedById: mergedUploadedById,
-        ports: defaultListingAdPersistPorts,
-      });
-
-      if (persistResult.kind === 'blocked') {
-        dispatch({ type: 'PUBLISH_FAIL', message: persistResult.reason });
-        const toastMsg =
-          persistResult.reason === 'missing_location'
-            ? i18n._(t`Укажите адрес на карте`)
-            : i18n._(t`Проверьте адрес и попробуйте ещё раз`);
-        showBriefHintToast(toastMsg);
-        uiLogWarn('listingWizard.publish.persist.blocked', {
-          reason: persistResult.reason,
-          intentKind: intent.kind,
-        });
-        return;
-      }
-
-      if (persistResult.kind === 'failed') {
-        dispatch({ type: 'PUBLISH_FAIL', message: 'api_error' });
-        showBriefHintToast(i18n._(t`Не удалось отправить объявление`));
-        uiLogWarn('listingWizard.publish.persist.failed', {
-          intentKind: intent.kind,
-          error: persistResult.error,
-        });
-        return;
-      }
-
-      dispatch({ type: 'PUBLISH_SUCCESS' });
-      showBriefHintToast(i18n._(t`Объявление отправлено на модерацию`));
-      uiLogInfo(
-        intent.kind === 'update' ? 'listingWizard.publish.update.success' : 'listingWizard.publish.create.success',
-        {},
-      );
+      await runPersistTail(mergedUploadedById);
     } finally {
       inFlightRef.current = false;
     }
@@ -262,7 +278,7 @@ export function usePublishListing(deps?: {
     listingAdMediaPorts,
     publishState.status,
     runMediaPhases,
-    runPersistPhase,
+    runPersistTail,
     settings,
     uploadOne,
     wizardState.draft,
@@ -331,7 +347,17 @@ export function usePublishListing(deps?: {
         return;
       }
 
-      dispatch({ type: 'PUBLISH_SUCCESS' });
+      if (!merged) {
+        uiLogWarn('listingWizard.publish.retry_failed.merge_missing', {});
+        dispatch({ type: 'PUBLISH_FAIL', message: 'upload_failed' });
+        return;
+      }
+
+      const fullUploadedById: Record<LocalMediaItemId, UploadedMediaRef> = {
+        ...publishState.uploadedById,
+        ...merged.uploadedById,
+      };
+      await runPersistTail(fullUploadedById);
     } finally {
       inFlightRef.current = false;
     }
@@ -342,7 +368,9 @@ export function usePublishListing(deps?: {
     listingAdMediaPorts,
     publishState.failedById,
     publishState.status,
+    publishState.uploadedById,
     runMediaPhases,
+    runPersistTail,
     uploadOne,
   ]);
 

@@ -33,7 +33,7 @@ import mapPickerTopBarFixtures from '@/screens/CategoryFiltersMapPicker/componen
 import chatListItemFixtures from '@/screens/Chats/components/__fixtures__/ChatListItem.fixture';
 import chatMessagesListFixtures from '@/screens/ChatDialog/components/ChatDialogMessagesList/ChatDialogMessagesList.fixture';
 import howToOrderSupportFixtures from '@/screens/HowToOrder/components/HowToOrderSupportCard.fixture';
-import pushPromptFixtures from '@/screens/Home/components/PushNotificationPromptModal/__fixtures__/PushNotificationPromptModal.fixture';
+import pushPromptFixtures from '@/components/Modal/PushNotificationPromptModal/PushNotificationPromptModal.fixture';
 
 function renderWave4Fixture(ui: React.ReactElement) {
   return renderWithRestyle(<LinguiProvider>{ui}</LinguiProvider>);

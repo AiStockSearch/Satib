@@ -80,7 +80,9 @@ describe('computeRetryPublishMerge', () => {
 });
 
 describe('usePublishListing', () => {
-  it('keeps failedById and allows retryFailed', async () => {
+  it('keeps failedById and allows retryFailed; retry runs persist after upload success', async () => {
+    const runPersistPhase = jest.fn(async (_input: RunListingAdPersistPhaseInput) => ({ kind: 'success' as const }));
+
     const state = makeStateWithMedia();
     const videoId = state.draft.videoIds[0]!;
     const photoId = state.draft.photoIds[0]!;
@@ -104,6 +106,7 @@ describe('usePublishListing', () => {
             }
             return { serverId: `srv-${item.id}`, kind: item.kind };
           },
+          runPersistPhase,
         }),
       { wrapper },
     );
@@ -112,6 +115,7 @@ describe('usePublishListing', () => {
       await result.current.publish();
     });
 
+    expect(runPersistPhase).toHaveBeenCalledTimes(0);
     expect(result.current.state.failedById[videoId]).toBe('temp');
     expect(result.current.state.uploadedById[photoId]?.serverId).toBe(`srv-${photoId}`);
 
@@ -119,8 +123,61 @@ describe('usePublishListing', () => {
       await result.current.retryFailed();
     });
 
+    expect(runPersistPhase).toHaveBeenCalledTimes(1);
+    const persistInput = runPersistPhase.mock.calls[0]![0];
+    expect(persistInput.uploadedById[photoId]?.serverId).toBe(`srv-${photoId}`);
+    expect(persistInput.uploadedById[videoId]?.serverId).toBe(`srv-${videoId}`);
+    expect(persistInput.intent).toEqual({ kind: 'create' });
+
     expect(Object.keys(result.current.state.failedById)).toHaveLength(0);
     expect(result.current.state.uploadedById[videoId]?.serverId).toBe(`srv-${videoId}`);
+    expect(result.current.state.status).toBe('success');
+  });
+
+  it('retryFailed does not set success when persist fails after successful retry upload', async () => {
+    const runPersistPhase = jest.fn(async (_input: RunListingAdPersistPhaseInput) => ({
+      kind: 'failed' as const,
+      error: new Error('api'),
+    }));
+
+    const state = makeStateWithMedia();
+    const videoId = state.draft.videoIds[0]!;
+    const failedOnce = new Set([videoId]);
+
+    const wrapper = ({ children }: { children: React.ReactNode }) => (
+      <LinguiProvider>
+        <CreateListingFlowProvider initialWizardState={state}>{children}</CreateListingFlowProvider>
+      </LinguiProvider>
+    );
+
+    const { result } = renderHook(
+      () =>
+        usePublishListing({
+          concurrency: 2,
+          settings: { market: 'uz', locale: 'ru', versionById: 1, versionTree: '1' } as any,
+          uploadOne: async (item) => {
+            if (failedOnce.has(item.id)) {
+              failedOnce.delete(item.id);
+              throw new Error('temp');
+            }
+            return { serverId: `srv-${item.id}`, kind: item.kind };
+          },
+          runPersistPhase,
+        }),
+      { wrapper },
+    );
+
+    await act(async () => {
+      await result.current.publish();
+    });
+
+    await act(async () => {
+      await result.current.retryFailed();
+    });
+
+    expect(runPersistPhase).toHaveBeenCalledTimes(1);
+    expect(result.current.state.status).toBe('failed');
+    expect(result.current.state.errorMessage).toBe('api_error');
   });
 
   it('blocks unsupported uri schemes and marks them as failed', async () => {
