@@ -84,7 +84,7 @@ export type CategoryFiltersMapPickerRouteParams = {
 export type HomeStackParamList = {
   /** Лента главной (имя отличается от вкладки `App` → `Home`, чтобы в логах навигации не было `Home > Home`). */
   HomeFeed: undefined;
-  HomeSubcategories: { categoryId: string; title?: string } | undefined;
+  HomeSubcategories: { categoryId: string; title?: string };
   /** Хаб категории (плитки детей, карусель, лента) из главной. */
   RealEstateCategory: { categoryId: string; title?: string } | undefined;
   CategoryFilters: CategoryFiltersRouteParams;

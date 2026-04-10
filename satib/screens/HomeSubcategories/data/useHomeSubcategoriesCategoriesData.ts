@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 
 import { categoriesApi } from '@/api/categories';
 import { adsApi } from '@/api/ads';
@@ -94,16 +94,17 @@ export function useHomeSubcategoriesCategoriesData(
   const isFetchingAny = parentQuery.isFetching || categoriesOffersQuery.isFetching;
   const isErrorAny = parentQuery.isError || categoriesOffersQuery.isError;
 
-  const onRetry = () => {
+  const onRetry = useCallback(() => {
     if (!parentQuery.isFetching) {
       void parentQuery.refetch();
     }
     if (!categoriesOffersQuery.isFetching) {
       void categoriesOffersQuery.refetch();
     }
-  };
+  }, [categoriesOffersQuery, parentQuery]);
 
-  const parentReady = parentQuery.isFetched;
+  /** Без id родителя запрос отключён — не блокируем ленту объявлений через `!isFetched`. */
+  const parentReady = !parentCategoryId || parentQuery.isFetched;
 
   return {
     categories,

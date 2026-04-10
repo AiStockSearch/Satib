@@ -1,9 +1,9 @@
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 
 import type { SearchAdsFilterParams } from '@/api/ads';
 import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
 
-import type { HomeViewModel } from '../Home.types';
+import type { HomeSectionItem, HomeViewModel } from '../Home.types';
 import { useHomeAdsData } from '../data/useHomeAdsData';
 import { useHomeSubcategoriesCategoriesData } from '../data/useHomeSubcategoriesCategoriesData';
 import { HOME_ACCORDION_LIMIT } from '../constants/homeLimits';
@@ -19,11 +19,21 @@ export type UseHomeBackendViewModelInput = HomeBackendCopy & {
   listFilterParams?: SearchAdsFilterParams;
 };
 
+function toSortedItems(items: HomeSectionItem[], copy: UseHomeBackendViewModelInput): HomeSectionItem[] {
+  switch (copy.sortId) {
+  case 'new':
+    return [...items].sort((a, b) => b.title.localeCompare(a.title));
+  case 'old':
+    return [...items].sort((a, b) => a.title.localeCompare(b.title));
+  }
+  return items;
+}
+
 export function useHomeBackendViewModel(copy: UseHomeBackendViewModelInput): HomeBackendViewModelResult {
   const settings = useSatibRuntimeSettings();
   const categoriesData = useHomeSubcategoriesCategoriesData(settings, copy.parentCategoryId);
   const adsData = useHomeAdsData(settings, {
-    enabled: categoriesData.parentReady,
+    enabled: Boolean(copy.parentCategoryId) && categoriesData.parentReady,
     copy: copy.adsCopy,
     scopeCategoryId: copy.parentCategoryId,
     sortId: copy.sortId,
@@ -44,7 +54,7 @@ export function useHomeBackendViewModel(copy: UseHomeBackendViewModelInput): Hom
       featuredTitle: copy.vmCopy.featuredTitle,
       featuredItems: adsData.featuredItems,
       recommendationsTitle: copy.vmCopy.recommendationsTitle,
-      recommendationsItems: adsData.recommendationsItems,
+      recommendationsItems: toSortedItems(adsData.recommendationsItems, copy)
     };
   }, [
     accordionVisibleCap,
@@ -65,10 +75,10 @@ export function useHomeBackendViewModel(copy: UseHomeBackendViewModelInput): Hom
     vm.recommendationsItems.length === 0 &&
     vm.accordionItems.length === 0;
 
-  const onRetryAll = () => {
+  const onRetryAll = useCallback(() => {
     categoriesData.onRetry();
     adsData.onRetry();
-  };
+  }, [categoriesData.onRetry, adsData.onRetry]);
 
   return useMemo(
     () => ({

@@ -57,6 +57,11 @@ export function useHomeCustomText(): HomeCustomText {
         prevNotificationLabel: i18n._(t`Предыдущее уведомление`),
         nextNotificationLabel: i18n._(t`Следующее уведомление`),
       },
+      sortModalOptions: [
+        { id: 'new', label: i18n._(t`По алфавиту в обратном порядке`) },
+        { id: 'old', label: i18n._(t`По алфавиту`) },
+        { id: 'reset', label: i18n._(t`Сбросить`) },
+      ],
     }),
     [i18n]
   );

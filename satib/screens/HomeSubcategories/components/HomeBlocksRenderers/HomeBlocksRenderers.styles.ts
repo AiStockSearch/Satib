@@ -8,6 +8,7 @@ export const homeBlocksRenderersStyles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     justifyContent: 'flex-start',
+    paddingBottom: vs(10),
   },
   subcategoriesHeaderTap: {
     flexDirection: 'row',
@@ -15,14 +16,17 @@ export const homeBlocksRenderersStyles = StyleSheet.create({
     flex: 1,
   },
   backIconWrap: {
-    marginTop: vs(4),
     marginLeft: vs(10),
   },
   subcategoriesTitleWrap: {
     flex: 1,
   },
   subcategoriesHeading: {
-    paddingHorizontal: s(16),
+    paddingHorizontal: s(5),
+    fontSize: s(24),
+    lineHeight: s(24),
+    fontWeight: '600',
+    color: 'black',
   },
   featuredToolbarWrap: {
     marginHorizontal: 10,

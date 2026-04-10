@@ -57,6 +57,8 @@ export type HomeCustomText = {
   adsCopy: HomeAdsMapperCopy;
   pushPromptCopy: HomeNotificationPushPromptCopy;
   pushPromptA11yCopy: PushNotificationPromptModalProps['a11yCopy'];
+  /** Опции модалки сортировки ленты (SortingModal). */
+  sortModalOptions: Array<{ id: string; label: string }>;
 };
 
 export type HomeBlockStatus = {

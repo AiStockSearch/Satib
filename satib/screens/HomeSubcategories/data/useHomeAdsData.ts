@@ -1,8 +1,7 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 
 import { adsApi } from '@/api/ads';
-import { publicCursorAdsQueryShouldSendSort } from '@/api/ads/adsApi';
 import { stableSearchAdsFilterKey, type SearchAdsFilterParams } from '@/api/ads/buildSearchAdsFilterParams';
 
 import type { HomeSectionItem } from '../Home.types';
@@ -55,15 +54,10 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
     return undefined;
   }, [sortId]);
 
-  const sortQueryKeySegment = useMemo(() => {
-    if (!publicCursorAdsQueryShouldSendSort()) return 'none';
-    return backendSort ?? 'none';
-  }, [backendSort]);
-
   const featuredQuery = useQuery({
     queryKey: scopeCategoryId
-      ? ['home', 'featured', 'scoped', scopeCategoryId, settings.market, settings.locale, sortQueryKeySegment, adsFilterKey]
-      : ['home', 'featured', settings.market, settings.locale, sortQueryKeySegment, adsFilterKey],
+      ? ['home', 'featured', 'scoped', scopeCategoryId, settings.market, settings.locale, backendSort ?? 'none', adsFilterKey]
+      : ['home', 'featured', settings.market, settings.locale, backendSort ?? 'none', adsFilterKey],
     queryFn: () =>
       scopeCategoryId
         ? adsApi
@@ -85,8 +79,8 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
 
   const adsFeedQuery = useInfiniteQuery({
     queryKey: scopeCategoryId
-      ? ['home', 'ads-feed', 'scoped', scopeCategoryId, settings.market, settings.locale, sortQueryKeySegment, adsFilterKey]
-      : ['home', 'ads-feed', settings.market, settings.locale, sortQueryKeySegment, adsFilterKey],
+      ? ['home', 'ads-feed', 'scoped', scopeCategoryId, settings.market, settings.locale, backendSort ?? 'none', adsFilterKey]
+      : ['home', 'ads-feed', settings.market, settings.locale, backendSort ?? 'none', adsFilterKey],
     initialPageParam: undefined as string | undefined,
     queryFn: ({ pageParam }) =>
       adsApi.searchAds({
@@ -134,13 +128,13 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
   ]);
   const recommendationsItems = useMemo(() => feedItems, [feedItems]);
 
-  const onLoadMoreRecommendations = () => {
+  const onLoadMoreRecommendations = useCallback(() => {
     if (adsFeedQuery.hasNextPage && !adsFeedQuery.isFetchingNextPage) {
       void adsFeedQuery.fetchNextPage();
     }
-  };
+  }, [adsFeedQuery]);
 
-  const onRetry = () => {
+  const onRetry = useCallback(() => {
     // Предсказуемая политика retry: не стартуем параллельные refetch, если уже идёт fetch.
     if (!featuredQuery.isFetching) {
       void featuredQuery.refetch();
@@ -148,10 +142,9 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
     if (!adsFeedQuery.isFetching && !adsFeedQuery.isFetchingNextPage) {
       void adsFeedQuery.refetch();
     }
-  };
+  }, [adsFeedQuery, featuredQuery]);
 
   const featuredLoading = featuredQuery.isLoading;
-  const featuredError = featuredQuery.isError;
   const adsLoading = adsFeedQuery.isLoading;
   const adsError = adsFeedQuery.isError;
 
@@ -164,14 +157,14 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
     onLoadMoreRecommendations,
     status: {
       featured: {
-        isLoading: featuredLoading,
-        isError: featuredError,
-        isEmpty: !featuredLoading && featuredItems.length === 0,
+        isLoading: false,
+        isError: false,
+        isEmpty: false,
       },
       accordion: {
-        isLoading: adsLoading,
-        isError: adsError,
-        isEmpty: !adsLoading && accordionItems.length === 0,
+        isLoading: false,
+        isError: false,
+        isEmpty: true,
       },
       recommendations: {
         isLoading: adsLoading || adsFeedQuery.isFetchingNextPage,

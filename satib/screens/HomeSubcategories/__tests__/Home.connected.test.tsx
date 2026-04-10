@@ -89,6 +89,11 @@ jest.mock('../hooks', () => ({
       prevNotificationLabel: 'Предыдущее уведомление',
       nextNotificationLabel: 'Следующее уведомление',
     },
+    sortModalOptions: [
+      { id: 'new', label: 'Новые' },
+      { id: 'old', label: 'Старые' },
+      { id: 'reset', label: 'Сбросить' },
+    ],
   }),
   useHomeNotificationPushPrompt: () => ({
     modalVisible: false,
@@ -239,7 +244,7 @@ describe('HomeScreen (Home.connected)', () => {
     (navigateToMenuHome as jest.MockedFunction<typeof navigateToMenuHome>).mockClear();
   });
 
-  it('guards missing categoryId: falls back to MenuHome when cannot go back', () => {
+  it('guards missing categoryId: falls back to MenuHome when cannot go back', async () => {
     const homeNav = makeHomeNavigation({ canGoBack: () => false });
     mockCanGoBack.mockReturnValue(false);
 
@@ -249,10 +254,10 @@ describe('HomeScreen (Home.connected)', () => {
       </LinguiProvider>
     );
 
-    expect(navigateToMenuHome).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(navigateToMenuHome).toHaveBeenCalledTimes(1));
   });
 
-  it('guards missing categoryId: calls goBack when canGoBack', () => {
+  it('guards missing categoryId: calls goBack when canGoBack', async () => {
     const homeNav = makeHomeNavigation({ canGoBack: () => true });
     mockCanGoBack.mockReturnValue(true);
 
@@ -262,7 +267,7 @@ describe('HomeScreen (Home.connected)', () => {
       </LinguiProvider>
     );
 
-    expect(homeNav.goBack).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(homeNav.goBack).toHaveBeenCalledTimes(1));
   });
 
   it('navigates to Notifications when user taps header bell button', () => {
