@@ -1,12 +1,12 @@
 # Active Context
 
-**Updated:** 2026-04-10 (`/sync_rfc` — `rfc-files-upload-images` + OpenAPI ads persist-first)
+**Updated:** 2026-04-10 (`/archive` — batch LIST-IND + LIST + CL-US)
 
 ## Current Focus
 
-- ✅ **REFLECTED 2026-04-10:** **`home-subcategories-sort-toolbar-active-indicator-2026-04-10`** — reflection `memory-bank/reflection/reflection-home-subcategories-sort-toolbar-active-indicator-2026-04-10.md`. **Следующий шаг:** **`/archive`** (опционально).
-- ✅ **REFLECTED 2026-04-10:** **`home-listings-sort-filter-backend-validation-2026-04-10`** — reflection + cursor proposal; ADR уже **ADR-20260410-search-ads-list-query-validation**. **Следующий шаг:** **`/archive`** (опционально); follow-up UX: toast при 400 в ленте (§G плана).
-- ✅ **REFLECTED 2026-04-10:** **`create-listing-edit-update-backend-sync-2026-04-10`** — reflection + **ADR-20260410-create-listing-publish-retry-persist-tail**. **Следующий шаг:** **`/archive`** (опционально); follow-up § CL-US-B1… в `tasks.md`.
+- ✅ **ARCHIVED 2026-04-10:** **`home-subcategories-sort-toolbar-active-indicator-2026-04-10`** — `memory-bank/archive/2026-04-10T1600-home-subcategories-sort-toolbar-active-indicator-2026-04-10/README.md`
+- ✅ **ARCHIVED 2026-04-10:** **`home-listings-sort-filter-backend-validation-2026-04-10`** — `memory-bank/archive/2026-04-10T1615-home-listings-sort-filter-backend-validation-2026-04-10/README.md` · follow-up UX 400 в ленте — § Backlog `[discovered-by: archive 2026-04-10]`
+- ✅ **ARCHIVED 2026-04-10:** **`create-listing-edit-update-backend-sync-2026-04-10`** — `memory-bank/archive/2026-04-10T1630-create-listing-edit-update-backend-sync-2026-04-10/README.md` · follow-up CL-US-B1… — в `tasks.md` у эпика CreateListing / MA-RP
 - ✅ **REFLECTED 2026-04-09:** **`menu-stack-navigation-2026-04-09`** — MenuStack (меню + drill-down категории/подкатегории) + переходы на сервисные страницы + `Placeholder`. **RFC:** `memory-bank/rfc/rfc-menu-stack-navigation-2026-04-09.md`. **Следующий шаг:** **`/archive`**.
 - ✅ **BUILT 2026-04-09:** **`my-ads-price-display-2026-04-09`** — «Мои объявления»: `priceText` в карточках учитывает `isFree/isExchange/isNegotiable` (лейблы), fixed-цена форматируется единообразно (без `—`). **Следующий шаг:** **`/reflect`** (если нужно) → `/archive` (если требуется снапшот).
 - ✅ **REFLECTED 2026-04-09:** **`ads-missing-price-and-flags-2026-04-09`** — единая политика missing price (hide in grids, label in My Ads) + bridge `priceHint` для Details + единый builder params `buildDetailsParamsFromCard`. **Reflection:** `memory-bank/reflection/reflection-ads-missing-price-and-flags-2026-04-09.md`.

@@ -23,6 +23,30 @@
   - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-listing-wizard-step5-price-contacts-2026-04-07.md`
   - **RFC:** `memory-bank/rfc/rfc-listing-wizard-price-contacts-step-2026-04-07.md`
 
+## Reflect complete (2026-04-10)
+
+- [x] **HomeSubcategories: индикатор «сортировка применена» на toolbar (Sort CTA)** [task_id: `home-subcategories-sort-toolbar-active-indicator-2026-04-10`; Level 1]
+  - **Archive:** `memory-bank/archive/2026-04-10T1600-home-subcategories-sort-toolbar-active-indicator-2026-04-10/README.md`
+  - **Reflection:** `memory-bank/reflection/reflection-home-subcategories-sort-toolbar-active-indicator-2026-04-10.md`
+  - **R&D:** `memory-bank/creative/rnd-home-subcategories-sort-toolbar-active-indicator-2026-04-10.md`
+
+- [x] **Листинги: сортировка/фильтры + серверная валидация query (`/search/ads`)** [task_id: `home-listings-sort-filter-backend-validation-2026-04-10`; Level 3]
+  - **Archive:** `memory-bank/archive/2026-04-10T1615-home-listings-sort-filter-backend-validation-2026-04-10/README.md`
+  - **Reflection:** `memory-bank/reflection/reflection-home-listings-sort-filter-backend-validation-2026-04-10.md`
+  - **ADR:** `memory-bank/decisions/adr-20260410-search-ads-list-query-validation.md`
+  - **R&D:** `memory-bank/creative/rnd-home-listings-sort-filter-backend-validation-2026-04-10.md`
+  - **Handoff:** `memory-bank/backend-handoff-search-ads-query-2026-04-10.md`
+  - **RFC:** `memory-bank/rfc/rfc-home-subcategories-ads-display-2026-04-09.md`
+  - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-home-listings-sort-filter-backend-validation-2026-04-10.md`
+
+- [x] **CreateListing — сохранение правок (PATCH) и retry→persist** [task_id: `create-listing-edit-update-backend-sync-2026-04-10`; Level 2]
+  - **Archive:** `memory-bank/archive/2026-04-10T1630-create-listing-edit-update-backend-sync-2026-04-10/README.md`
+  - **Reflection:** `memory-bank/reflection/reflection-create-listing-edit-update-backend-sync-2026-04-10.md`
+  - **ADR:** `memory-bank/decisions/adr-20260410-create-listing-publish-retry-persist-tail.md`
+  - **R&D:** `memory-bank/creative/rnd-create-listing-edit-update-backend-sync-2026-04-10.md`
+  - **Handoff:** `memory-bank/backend-handoff-ads-patch-photo-order-2026-04-10.md`
+
+
 ## Reflect complete (2026-04-05)
 
 - [x] **Satib: React Cosmos — максимальное покрытие (волны + Jest) — v1** [task_id: `react-cosmos-coverage-max-2026-04-06`]
@@ -181,118 +205,6 @@
 ---
 
 ## Active Tasks (This Sprint)
-
-- [x] **HomeSubcategories: индикатор «сортировка применена» на toolbar (Sort CTA)**  
-  [task_id: `home-subcategories-sort-toolbar-active-indicator-2026-04-10`; **PLAN 2026-04-10**; **Level 1** — presentation + Connected, без смены API-контракта] — **LIST-IND-M1…M4** ✅ 2026-04-10  
-  - **R&D:** `memory-bank/creative/rnd-home-subcategories-sort-toolbar-active-indicator-2026-04-10.md` — **Option 1:** флаг из Connected + `CtaButton.rightSlot` (или variant); **сброс:** `selectedSortId = null` при выборе `reset`.  
-  - **Problem:** пользователь не видит, что активна нетривиальная сортировка (`new` / `old`); при `reset` в state остаётся строка `'reset'`, что расходится с фактическим query (`backendSort` undefined).  
-  - **Goal (DoD):**  
-    - При `sortId ∈ { 'new', 'old' }` на кнопке «Сортировать» есть стабильная визуальная метка (точка в `rightSlot` + `testID`, либо согласованный variant).  
-    - При `reset` / начальном состоянии — `selectedSortId === null`, метка скрыта, поведение ленты без регрессий.  
-    - Triple Split: вычисление «активна» только в **Connected**; View — только проп `sortToolbarActive: boolean`.  
-    - Jest: `HomeBlocksRenderers.test` и/или `Home.screen.test` на наличие/отсутствие индикатора; `pnpm -C satib test` таргетно зелёный.  
-  - **Non-goals:** расширение `CtaButton` (Option 2), новая молекула (Option 3), toolbar на других экранах — до отдельного эпика.  
-  - **Файлы (ожидаемые):**  
-    - `satib/screens/HomeSubcategories/Home.connected.tsx` — `onSelectSortOption`: если `sortId === 'reset'` → `setSelectedSortId(null)`; иначе `setSelectedSortId(sortId)`; `sortToolbarActive = selectedSortId === 'new' || selectedSortId === 'old'` (или вынести в pure `isHomeSubcategoriesSortAppliedToQuery(sortId)` рядом с `useHomeAdsData` / `data/` для единой семантики с маппером `backendSort`).  
-    - `satib/screens/HomeSubcategories/Home.view-props.types.ts`, `Home.screen.tsx` — прокинуть `sortToolbarActive`.  
-    - `satib/screens/HomeSubcategories/components/HomeBlocksRenderers/HomeBlocksRenderers.types.ts`, `HomeBlocksRenderers.tsx` — параметр + UI.  
-    - `HomeBlocksRenderers.styles.ts` или маленький подкомпонент с `useTheme` + `useMemo(StyleSheet.create)` для размера/цвета точки (семантический токен акцента из `AppRestyleTheme`, без сырого hex).  
-    - Фикстуры/тесты: `HomeBlocksRenderers.test.tsx`, `Home.screen.test.tsx`, `Home.integration.fixture.tsx`, `Home.connected.test.tsx` (пропы моков).  
-  - **Creative:** не требуется, если дизайн = «accent dot 6–8dp» как в R&D; иначе уточнить у продукта перед сменой `variant`.  
-
-  ### Execution queue (строго по порядку — по одному `/build`)
-  1. **LIST-IND-M1** — Connected: нормализация `reset` → `null`; флаг `sortToolbarActive`; прокинуть в `HomeView`.  
-  2. **LIST-IND-M2** — Types + `Home.screen` + `createHomeBlocksRenderers` params + dependency array `useMemo`.  
-  3. **LIST-IND-M3** — `HomeBlocksRenderers`: `rightSlot` с индикатором + стили/тема + `testID` на индикатор (например `home-subcategories-sort-active-indicator`).  
-  4. **LIST-IND-M4** — Тесты + фикстуры; регрессия `Home.connected.test` при изменении обработчика sort.  
-
-  ### Microtasks (чеклист)
-  - [x] **LIST-IND-M1** `mobile` — `Home.connected.tsx`: обработка `reset`; `sortToolbarActive`; проп в `HomeView`. **Build (2026-04-10):** `isHomeSubcategoriesSortAppliedToQuery` + `onSelectSortOption` (`reset` → `null`).  
-  - [x] **LIST-IND-M2** `mobile` — `HomeViewProps`, `Home.screen.tsx`, `CreateHomeBlocksRenderersParams`. **Build (2026-04-10):** прокинут `sortToolbarActive` в `createHomeBlocksRenderers`.  
-  - [x] **LIST-IND-M3** `mobile` — UI метки в toolbar. **Build (2026-04-10):** `SortToolbarActiveDot` (`highlightPrimary`), `CtaButton` `rightSlot`.  
-  - [x] **LIST-IND-M4** `tests` — RNTL + pure helper Jest. **Build (2026-04-10):** `isHomeSubcategoriesSortAppliedToQuery.test.ts`, `Home.screen.test`, `HomeBlocksRenderers.test`; `AppRestyleProvider` в фикстуре Cosmos + RNTL; `Home.connected.test` — green.  
-
-  **Planning:** ✅ 2026-04-10 (`/plan`).  
-  **Reflect (2026-04-10):** `memory-bank/reflection/reflection-home-subcategories-sort-toolbar-active-indicator-2026-04-10.md`
-
-- [x] **Листинги: сортировка/фильтры + серверная валидация query (`/search/ads`, зеркально `/ads`)**  
-  [task_id: `home-listings-sort-filter-backend-validation-2026-04-10`; **PLAN 2026-04-10**; **Level 3** — mobile + контракт API / handoff backend] — **LIST-A1…M6 + LIST-B1 (docs/client)** ✅ 2026-04-10; staging API — §9 handoff.
-  - **ADR (Accepted):** `memory-bank/decisions/adr-20260410-search-ads-list-query-validation.md`
-  - **RFC:** `memory-bank/rfc/rfc-home-subcategories-ads-display-2026-04-09.md` (контракт `/search/ads` + follow-up § sort/filter)
-  - **R&D:** `memory-bank/creative/rnd-home-listings-sort-filter-backend-validation-2026-04-10.md`
-  - **R&D (UX — индикатор сортировки на toolbar):** `memory-bank/creative/rnd-home-subcategories-sort-toolbar-active-indicator-2026-04-10.md` — **conclusion:** Option 1 — `sortToolbarActive` из Connected (`new`/`old` ↔ ненулевой backend sort) + метка через `rightSlot`/variant; Option 2 — расширить `CtaButton` при ≥2–3 экранах; при реализации — сброс `selectedSortId` в `null` на `reset`.
-  - **Problem (исходный):** публичные курсорные ленты должны иметь **единый канон** sort/filter в query: сервер отклоняет невалидные параметры (400 + structured body); клиент включает **все** параметры выдачи в **queryKey** React Query. **Решено в v1:** фильтры из `CategoryFilters` маппятся в `searchAds`/`getAds` на `HomeSubcategories`; парсер 400 — `parseSearchAdsListValidationError`.
-  - **Goal (DoD):**
-    - OpenAPI/Swagger или backend-handoff: задокументированы `sort` (enum), продуктовые фильтры (имена query), формат **400** (код/поле).
-    - `adsApi.searchAds` / `getAds`: типы и сериализация только согласованных полей; при 400 — предсказуемый разбор в слое API/connected (fallback или сообщение).
-    - `useHomeAdsData` (и при необходимости аналоги): **queryKey** включает стабильный fingerprint sort + filter-params; смена параметров сбрасывает курсор (новый ключ → новый infinite query).
-    - `HomeSubcategories`: после «Применить» в `CategoryFilters` лента учитывает фильтры (источник: **`useSearch()`** — последний релевантный `NormalizedSearchQuery`, правила см. LIST-M4).
-    - Jest: pure mapper `NormalizedSearchQuery` / `SearchFilterPayload` → `GetAdsParams` (или отдельный тип); регрессия `useHomeAdsData` / `adsApi` по ключам.
-  - **Non-goals (v1):** capabilities-endpoint (R&D Option 3); полный toolbar на всех экранах каталога — только перечень follow-up; миграция client-only sort с экрана `Advertisement` (ADR-20260323) — отдельный эпик.
-  - **Creative / решение без отдельного `/creative`:** связка фильтр → лента через **SearchContext** (уже обновляется в `CategoryFilters.onApplyDraft`), а не новый navigation-result channel, если не всплывёт blockers по multi-query.
-
-  ### Plan (фазы)
-  - **A — Контракт:** зафиксировать query-параметры и ошибки (док в `memory-bank/` или репозиторий Swagger, если появится).
-  - **B — Backend (вне монорепы / handoff):** валидация enum, 400, стабильная cursor+sort семантика; при отсутствии Go в EEECCSSS — задача на команду API + моки на клиенте до готовности.
-  - **C — Клиент API:** расширить `GetAdsParams`, `searchAds`/`getAds`, общий тип `PublicAdsSort` (пересечение с `getMyAds` где совпадает).
-  - **D — Маппер фильтров:** `satib/utils` или `satib/api/ads`: `buildSearchAdsParamsFromNormalizedQuery(...)` (pure) + unit tests.
-  - **E — Данные Home:** `useHomeAdsData` + `useHomeBackendViewModel` принимают `filterFingerprint` / частичные params; queryKey расширить.
-  - **F — Connected `HomeSubcategories`:** читать `useSearch`, выбирать активный query для текущей `categoryId`, передавать в VM; badge «фильтры» при необходимости увязать с `countActiveFilterDimensions`.
-  - **G — Обработка ошибок и UX:** toast/inline для validation 400; сброс к дефолтному sort при «устаревшем клиенте» (опционально).
-
-  ### Microtasks (LIST — выполнять `/build` по очереди)
-  - [x] **LIST-A1** `docs` — черновик контракта: таблица query (`sort`, фильтры), пример 400 JSON, правило совместимости cursor. **depends:** — · **DoD:** файл `memory-bank/backend-handoff-search-ads-query-2026-04-10.md` (или расширение существующего handoff) + ссылка из RFC § Data Contracts. **Build (2026-04-10):** handoff создан; RFC — ссылка в **Document links** + блок **Follow-up**; Open Q в §8 handoff.
-  - [x] **LIST-B1** `backend` *или* `docs` — реализация/подтверждение валидации на сервере (если сервис вне репозитория — заменить на sign-off в handoff + контрактные тесты на клиенте против staging). **depends:** LIST-A1 · **DoD:** неизвестный `sort` → 400; задокументировано. **Build (2026-04-10):** handoff **§9** (sign-off matrix + staging TBD); Jest `searchAdsListValidation.contract.test.ts` (цепочка 400 → `INVALID_SORT`).
-  - [x] **LIST-M1** `mobile` — `satib/api/ads`: расширить типы params; убедиться, что `searchAds`/`getAds` сериализуют новые поля; логи redact. **depends:** LIST-A1 · **DoD:** `tsc` по затронутым файлам; smoke `adsApi.test.ts` обновлён. **Build (2026-04-10):** `GetAdsParams` + `buildCursorAdsQueryParams`, реэкспорты в `api/ads/index.ts`; регрессия сериализации в `buildSearchAdsFilterParams.test.ts`.
-  - [x] **LIST-M2** `mobile` + `tests` — pure `buildSearchAdsParamsFromNormalizedQuery` (+ edge: пустой query, только category, min/max price, geo). **depends:** LIST-M1 · **DoD:** Jest table-driven, без импорта React. **Build (2026-04-10):** `buildSearchAdsFilterParams.ts` + `buildSearchAdsFilterParams.test.ts` (+ `stableSearchAdsFilterKey`, полный рейтинг 0–10 не уходит в query).
-  - [x] **LIST-M3** `mobile` — `useHomeAdsData`: добавить в options вход `searchAdsExtraParams` или `filterKey: string`; включить в **queryKey** оба query (featured + infinite). **depends:** LIST-M2 · **DoD:** смена ключа сбразывает страницы; нет дублирующих параллельных fetch. **Build (2026-04-10):** `listFilterParams` + `stableSearchAdsFilterKey` в `HomeSubcategories/data/useHomeAdsData.ts`.
-  - [x] **LIST-M4** `mobile` — `Home.connected` / hook: `useSearch()`, выбор «активного» `NormalizedSearchQuery` для `parentCategoryId` (правило: последний добавленный query, чей `categoryPath`/`filters.category` согласован с текущей категорией, иначе `undefined`); прокинуть в `useHomeBackendViewModel`. **depends:** LIST-M3 · **DoD:** сценарий: открыть фильтры → применить → вернуться → лента с новым queryKey (manual или RNTL с моком SearchProvider). **Build (2026-04-10):** `pickNormalizedSearchQueryForParentListing` + `HomeSubcategories/Home.connected.tsx` + `useHomeBackendViewModel` (`listFilterParams`); матч по подписи категории из маршрута.
-  - [x] **LIST-M5** `mobile` + `tests` — обработка Axios 400 validation: mapper в известный `errorKey` или строку для overlay; не логировать PII. **depends:** LIST-M1 · **DoD:** unit test на parse helper. **Build (2026-04-10):** `parseSearchAdsListValidationError.ts` + Jest (интеграция в overlay — по необходимости отдельным коммитом).
-  - [x] **LIST-M6** `verification` — `pnpm -C satib test` таргетно по затронутым модулям + ручная проверка HomeSubcategories (sort + filter + load more). **depends:** LIST-M4, LIST-M5 · **DoD:** exit 0. **Build (2026-04-10):** green по `api/ads/*.test.ts`, `pickNormalizedSearchQueryForParentListing.test.ts`, `HomeSubcategories` (вкл. `Home.connected.test`, `useHomeBackendViewModel.integration`).
-
-  ### Execution queue (строго по порядку)
-  1. `/build` LIST-A1  
-  2. `/build` LIST-B1 (или параллельно с M1 только при наличии API; иначе M1 с моком контракта)  
-  3. `/build` LIST-M1 → LIST-M2 → LIST-M3 → LIST-M4 → LIST-M5 → LIST-M6  
-
-  ### Follow-up (не в v1)
-  - Toolbar sort/filter как на `HomeSubcategories` на других лентах (`RealEstateCategory`, результаты поиска — уточнить продукт).
-  - `GET …/capabilities` (R&D Option 3).
-  - Синхронизация с repo-wide `tsc` (см. § Backlog).
-
-  **Reflect (2026-04-10):** `memory-bank/reflection/reflection-home-listings-sort-filter-backend-validation-2026-04-10.md` · **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-home-listings-sort-filter-backend-validation-2026-04-10.md`
-
-- [x] **CreateListing — сохранение правок объявления (PATCH) и расхождения с бэкендом** *(v1 — CL-US-M1…D1 ✅ 2026-04-10; follow-up — § Follow-up ниже)*  
-  [task_id: `create-listing-edit-update-backend-sync-2026-04-10`; **PLAN 2026-04-10**; Level 2 — client-first + docs; follow-up MA-RP / API отдельно]  
-  - **R&D:** `memory-bank/creative/rnd-create-listing-edit-update-backend-sync-2026-04-10.md` — **conclusion:** Option 1 → Option 2 → Option 3 по мере необходимости.  
-  - **Problem:** (A) **`retryFailed`** завершается **`PUBLISH_SUCCESS`** без **`runListingAdPersistPhase`** — нет **POST/PATCH** после успешного retry медиа (и **create**, и **update**). (B–F) гидратация **`cityName`**, **`country` UZ|TJ-only**, семантика пустого **`photoOrder`**, единый toast успеха, видео — см. R&D.  
-  - **Goal (DoD v1):** после успешного retry медиа вызывается тот же persist-контур, что и в **`publish()`** (intent **`create` | `update`**), с **полным** **`mergedUploadedById`** = `{ ...publishState.uploadedById, ...payload.retryMerge.uploadedById }` (до dispatch достаточно эквивалентной чистой функции в коде — см. ниже **CL-US-M1**); при **`blocked` / `failed`** persist — те же dispatch/toast/log, что в **`publish`**, без **`PUBLISH_SUCCESS`**; Jest: мок **`runPersistPhase`** / **`runListingAdMediaPhases`** — retry вызывает persist ровно один раз на happy-path.  
-  - **Non-goals (v1):** Option 2 (**`getAdDetails`**), Option 3 (тело ответа PATCH), расширение **`countryCode`** под KZ, отдельный toast для update vs create — **Backlog / follow-up** (отдельные микротаски или эпик MA-RP).  
-  - **Creative:** не требуется; опционально позже — копирайт toast для **`update`** (продукт).  
-  - **Файлы (ожидаемые):**  
-    - `satib/screens/CreateListing/hooks/usePublishListing.ts` — общий хвост **`runPersistPhase`** после media-success (вынести во внутренний **`async function`** или **`useCallback`**-стабильный helper в том же файле, без усложнения публичного API хука).  
-    - `satib/screens/CreateListing/__tests__/usePublishListing*.ts` *(создать или расширить существующий паттерн `CreateListing.integration` / тесты хука)* — сценарий retry → persist.  
-    - `memory-bank/backend-handoff-*.md` *(новый короткий абзац или существующий ads-handoff)* — § **`PATCH` `photoOrder` при пустом списке** (вопрос к бэкенду, без ADR до ответа).  
-  - **Риски / заметки:** reducer **`PUBLISH_MERGE_UPLOAD_RESULTS`** делает **`uploadedById: { ..._state.uploadedById, ...action.uploadedById }`** — для вызова **`runPersistPhase`** до следующего рендера нужно вычислять **ту же** полную карту локально из **`publishState.uploadedById`** + **`merged.uploadedById`** из **`computeRetryPublishMerge`**. Зависимости **`retryFailed`**: добавить **`flow`**, **`wizardState.draft`**, **`settings`**, **`runPersistPhase`**, **`isPatchExistingAd`**, **`i18n`** (как в **`publish`** для toast при persist error).  
-
-  ### Execution queue (строго по порядку — по одному `/build`)
-  1. **CL-US-M1** — **`usePublishListing`**: после успешного **`runMediaPhases`** в **`retryFailed`** вычислить **`fullUploadedById`**, вызвать **`runListingAdPersistPhase`** с тем же **`intent`**, что в **`publish`**; на **`blocked`/`failed`** — зеркалить ветки **`publish`** (без ложного **`PUBLISH_SUCCESS`**).  
-  2. **CL-US-M2** — Jest: happy-path retry → **`runPersistPhase`** вызван 1× с ожидаемым **`intent`** и непустым merge; негатив: persist **`failed`** → нет **`PUBLISH_SUCCESS`**.  
-  3. **CL-US-D1** — docs: handoff-абзац про **`photoOrder`** / пустые фото при PATCH (и ссылка из R&D **§ D**).  
-
-  ### Microtasks (чеклист)
-  - [x] **CL-US-M1** `mobile` — **`retryFailed` → persist**; DRY: общий **`runPersistTail`** + **`fullUploadedById`** после merge. **Build (2026-04-10):** `usePublishListing.ts`.  
-  - [x] **CL-US-M2** `tests` — Jest **`usePublishListing.test.tsx`**: после partial upload **`runPersistPhase`** 0×; после **`retryFailed`** 1× + проверка merge **`uploadedById`**; persist **`failed`** → **`api_error`**, не success. **Build (2026-04-10):** green.  
-  - [x] **CL-US-D1** `docs` — handoff **`memory-bank/backend-handoff-ads-patch-photo-order-2026-04-10.md`**. **Build (2026-04-10).**  
-
-  ### Follow-up (после v1 — не в этом чеклисте)
-  - **CL-US-B1** (или MA-RP): **`getAdDetails`** → мерж в draft при **`edit`/`republish`** (**`cityName`**, полнота полей).  
-  - **CL-US-C1:** расширение **`countryCode`** / **`market`** в билдерах при подтверждении API.  
-  - **CL-US-E1:** отдельный toast / log field для **`update.success`** vs create (продукт).  
-  - **Option 3:** контракт ответа PATCH на стороне сервера.  
-
-  **Planning:** ✅ 2026-04-10 (`/plan`).  
-  **Reflect (2026-04-10):** `memory-bank/reflection/reflection-create-listing-edit-update-backend-sync-2026-04-10.md` · **ADR:** `memory-bank/decisions/adr-20260410-create-listing-publish-retry-persist-tail.md`
 
 - [x] **Menu: подключить меню + категории/подкатегории + сервисные страницы**  
   [task_id: `menu-stack-navigation-2026-04-09`; **`/generate_rfc` 2026-04-09**; **`/sync_rfc` 2026-04-09**; Level 2]
@@ -1731,7 +1643,9 @@
 
 ## Backlog (Future Sprints)
 
-- [x] [high] [discovered-by: rnd 2026-04-10] **Листинги: единые сортировка/фильтры + серверная валидация** — закрыто в § **Active Tasks** → **`home-listings-sort-filter-backend-validation-2026-04-10`**; **reflect** 2026-04-10.
+- [x] [high] [discovered-by: rnd 2026-04-10] **Листинги: единые сортировка/фильтры + серверная валидация** — закрыто: § **Reflect complete (2026-04-10)** + **Archive** `memory-bank/archive/2026-04-10T1615-home-listings-sort-filter-backend-validation-2026-04-10/README.md`.
+
+- [ ] [medium] [discovered-by: archive 2026-04-10] **HomeSubcategories / `searchAds`:** пользовательский UX при **HTTP 400 validation** в основной ленте (toast или inline) — парсер `parseSearchAdsListValidationError` уже есть; follow-up плана эпика **§G** (`home-listings-sort-filter-backend-validation-2026-04-10`). **Archive:** `memory-bank/archive/2026-04-10T1615-home-listings-sort-filter-backend-validation-2026-04-10/README.md`. Scope: `mobile` | `ux` | `i18n`.
 
 - [ ] [high] [discovered-by: rnd 2026-04-10] [sync_rfc 2026-04-10] **`POST /files/upload` (`ad-image`): ответ 201 с телом только `{ url }` — клиент падает с `Upload response missing id`, batch `uploadedCount: 0`** (логи `dev.satib.uz`). **RFC:** `memory-bank/rfc/rfc-files-upload-images-2026-04-08.md` (§ Response shape). **R&D:** `memory-bank/creative/rnd-files-upload-ad-image-response-id-vs-url-2026-04-10.md` (**conclusion:** целевое — backend возвращает `id`; до релиза API — spike «id из URL» только при подтверждённом правиле; `url` как surrogate для `photoOrder` без контракта — не делать). Scope: `mobile` | `api` | `CreateListing`.
 

@@ -124,5 +124,6 @@ type AdsCursorPaginationResponseDto = {
 - ADR (VM layering, reused): `memory-bank/decisions/adr-20260403-home-backend-viewmodel-layering.md`
 - ADR (public list query validation): `memory-bank/decisions/adr-20260410-search-ads-list-query-validation.md`
 - Microtasks (SoT): `memory-bank/tasks.md` → `Satib HomeSubcategories — отображение объявлений…` → `### Microtasks (HS-ADS — synced from RFC: home-subcategories-ads-display-2026-04-09)`
-- Archive: `memory-bank/archive/2026-04-09T1859-home-subcategories-ads-display-2026-04-09/README.md`
+- Archive (scoped feed v1): `memory-bank/archive/2026-04-09T1859-home-subcategories-ads-display-2026-04-09/README.md`
+- Archive (sort/filter + query validation v1, 2026-04-10): `memory-bank/archive/2026-04-10T1615-home-listings-sort-filter-backend-validation-2026-04-10/README.md`
 

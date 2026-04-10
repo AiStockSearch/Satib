@@ -1,6 +1,6 @@
 # Decision Log
 
-**Updated**: 2026-04-10 (sync_rfc files-upload + OpenAPI ads)  
+**Updated**: 2026-04-10 (`/archive` batch LIST-IND + LIST + CL-US)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
@@ -36,6 +36,10 @@
 ### ADR (2026-04-10) — `search-ads-list-query-validation`
 
 - **ADR:** [ADR-20260410-search-ads-list-query-validation](decisions/adr-20260410-search-ads-list-query-validation.md) — публичные курсорные ленты (`GET /search/ads`, при согласовании `GET /ads`): канон sort/filter в query + OpenAPI + серверная валидация и 400; на клиенте полный набор параметров в React Query `queryKey`; опционально capabilities-endpoint позже; ADR-20260323 сохраняет зону `Advertisement`/локальный каталог.
+
+### Archive (2026-04-10) — batch: LIST-IND + LIST + CL-US
+
+- **Archives:** `memory-bank/archive/2026-04-10T1600-home-subcategories-sort-toolbar-active-indicator-2026-04-10/README.md` · `memory-bank/archive/2026-04-10T1615-home-listings-sort-filter-backend-validation-2026-04-10/README.md` · `memory-bank/archive/2026-04-10T1630-create-listing-edit-update-backend-sync-2026-04-10/README.md` — снапшоты reflection / ADR / R&D / handoff / RFC / tasks excerpt / progress excerpt.
 
 ### Reflect (2026-04-10) — batch: LIST-IND + LIST + CL-US
 
