@@ -4,6 +4,10 @@
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
+### Sync RFC (2026-04-10) — `files-upload-images-2026-04-08`
+
+- **RFC:** `memory-bank/rfc/rfc-files-upload-images-2026-04-08.md` — обновлены **Document links** (playbook L1), **Scope** (реализовано: `satib/api/files`, wiring `usePublishListing`), § **Response shape** (dev: только `url` для `ad-image`), чеклисты Phase 1–2; перекрёстная ссылка из **ADR-20260410-create-listing-publish-retry-persist-tail**; индекс **`memory-bank/rfc.md`**.
+
 ### R&D (2026-04-10) — `files-upload-ad-image-response-id-vs-url`
 
 - **R&D:** `memory-bank/creative/rnd-files-upload-ad-image-response-id-vs-url-2026-04-10.md` — **conclusion:** целевое состояние — backend в ответе upload для `ad-image`/`review-image` отдаёт `id` (RFC `rfc-files-upload-images-2026-04-08`); до фикса API — короткий spike: извлечение id из `url` только если бэкенд подтвердит эквивалентность с `photoOrder`; surrogate `id := url` для объявлений без контракта — не рекомендовано.

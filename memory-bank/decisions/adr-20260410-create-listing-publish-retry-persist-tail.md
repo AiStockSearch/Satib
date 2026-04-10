@@ -39,6 +39,7 @@ DRY, один источник правды для toast и dispatch-событ�
 
 ## References
 
+- Related RFC (upload / `ad-image`): `memory-bank/rfc/rfc-files-upload-images-2026-04-08.md`
 - R&D: `memory-bank/creative/rnd-create-listing-edit-update-backend-sync-2026-04-10.md`
 - Handoff (PATCH `photoOrder`): `memory-bank/backend-handoff-ads-patch-photo-order-2026-04-10.md`
 - Код: `satib/screens/CreateListing/hooks/usePublishListing.ts`

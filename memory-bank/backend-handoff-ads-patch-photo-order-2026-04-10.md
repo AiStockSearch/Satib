@@ -22,3 +22,4 @@
 ## Ссылки
 
 - R&D: `memory-bank/creative/rnd-create-listing-edit-update-backend-sync-2026-04-10.md` (§ D)
+- Upload → **`photoOrder`:** RFC `memory-bank/rfc/rfc-files-upload-images-2026-04-08.md` (§ **Response shape**); R&D `memory-bank/creative/rnd-files-upload-ad-image-response-id-vs-url-2026-04-10.md` — ответ **`POST /files/upload`** должен содержать **`id`**, совместимый с элементами **`photoOrder`**.

@@ -1,6 +1,6 @@
 # Active Context
 
-**Updated:** 2026-04-10 (после `/reflect` — LIST-IND + LIST + CL-US)
+**Updated:** 2026-04-10 (`/sync_rfc` — `rfc-files-upload-images-2026-04-08`)
 
 ## Current Focus
 
@@ -13,7 +13,7 @@
 - ✅ **ARCHIVED:** `ads-missing-price-and-flags-2026-04-09` — `memory-bank/archive/2026-04-09T2045-ads-missing-price-and-flags-2026-04-09/README.md`
 - ✅ **BUILT 2026-04-09:** **`add-to-favorites-2026-04-09`** — “Добавить в избранное”: hybrid local-first toggle через `Famous` + best-effort server sync. **RFC:** `memory-bank/rfc/rfc-add-to-favorites-2026-04-09.md` · **R&D:** `memory-bank/creative/rnd-add-to-favorites-2026-04-09.md`. **Следующий шаг:** **`/reflect`** → `/archive` (если нужен иммутабельный снапшот).
 - **VAN 2026-04-08:** **`maestro-listing-create-edit-2026-04-08`** — E2E (Maestro) для **создания** и **редактирования/репаблиша** объявлений; в `tasks.md` § Active Tasks. **Следующий шаг:** **`/plan`** (матрица сценариев + testID + окружение), не RFC-first, если не появятся новые контракты с бэкендом.
-- **VAN 2026-04-08:** **`files-upload-images-2026-04-08`** — единый контракт upload изображений (`avatar|ad-image|review-image`) и wiring в mobile: **RFC** `memory-bank/rfc/rfc-files-upload-images-2026-04-08.md`. **Следующий шаг:** ответы бэка по контракту (path/fields/response, правила `adId`/attach) → `/plan` → `/build`.
+- **VAN 2026-04-08:** **`files-upload-images-2026-04-08`** — единый контракт upload изображений (`avatar|ad-image|review-image`) и wiring в mobile: **RFC** `memory-bank/rfc/rfc-files-upload-images-2026-04-08.md` (**`/sync_rfc` 2026-04-10:** Document links, as-implemented scope, dev observation `ad-image` + **`rnd-files-upload-ad-image-response-id-vs-url-2026-04-10`**). **Следующий шаг:** согласование ответа **`POST /files/upload`** (**`id`** для `ad-image`) с бэкендом → `/plan` → `/build` при необходимости нормализатора; Phase 3–4 (avatar/review UI).
 - ✅ **ARCHIVED:** `create-listing-preview-details-2026-04-07` — `memory-bank/archive/2026-04-08T1400-create-listing-preview-details-2026-04-07/README.md`
 - Следующий приоритет: **`listing-wizard-create-listing-structure-batch-upload-2026-04-06`** — Phase **C** закрыта (**LW-CL-C1/C2** — **[x]** 2026-04-08); при необходимости — закрытие родительского Approve-эпика или **§ Backlog** по LW-CL.
 - **`listing-ad-submit-pipeline-unification-2026-04-08`** — **`/build` 2026-04-08:** **`listingAdSubmit/`** — **`runListingAdMediaPhases`**, **`runListingAdPersistPhase`**, **`computeRetryPublishMerge`**; **`usePublishListing`** — оркестратор + инъекции для тестов; **LAS-A1…D1** + retry DRY — **[x]**; родительский таск в **`tasks.md`** — **[x]**. Дальше: **`/reflect`** → **`/archive`**.

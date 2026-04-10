@@ -8,9 +8,13 @@
 - `category-filters-map-picker-map-ux`: `memory-bank/rfc/rfc-category-filters-map-picker-map-ux-2026-03-26.md`
 - `core-infra-event-bus`: `memory-bank/rfc/rfc-core-infra-event-bus.md`
 - `favorites-saved-searches`: `memory-bank/rfc/rfc-favorites-saved-searches.md`
+- `files-upload-images-2026-04-08`: `memory-bank/rfc/rfc-files-upload-images-2026-04-08.md`
 - `github-issues-log-automation`: `memory-bank/rfc/rfc-github-issues-log-automation.md`
 - `home-marketing-organisms`: `memory-bank/rfc/rfc-home-marketing-organisms.md`
+- `home-subcategories-ads-display-2026-04-09`: `memory-bank/rfc/rfc-home-subcategories-ads-display-2026-04-09.md`
 - `how-to-order-component-decomposition`: `memory-bank/rfc/rfc-how-to-order-component-decomposition.md`
+- `listing-ad-submit-pipeline-unification-2026-04-08`: `memory-bank/rfc/rfc-listing-ad-submit-pipeline-unification-2026-04-08.md`
+- `listing-wizard-2026-04-05`: `memory-bank/rfc/rfc-listing-wizard-2026-04-05.md`
 - `modal-system-unification`: `memory-bank/rfc/rfc-modal-system-unification-2026-03-24.md`
 - `modal-windows-batch`: `memory-bank/rfc/rfc-modal-windows-batch-2026-03-24.md`
 - `my-ads-ads-service-full-actions-2026-03-27`: `memory-bank/rfc/rfc-my-ads-ads-service-full-actions-2026-03-27.md`
