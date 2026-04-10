@@ -4,6 +4,10 @@
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
+### R&D (2026-04-10) — `create-listing-edit-update-backend-sync`
+
+- **R&D:** `memory-bank/creative/rnd-create-listing-edit-update-backend-sync-2026-04-10.md` — **conclusion:** приоритет Option 1 (баг `retryFailed` без `runListingAdPersistPhase`; гард `cityName`/UZ|TJ; семантика пустого `photoOrder`); Option 2 `getAdDetails` из backlog MA-RP; Option 3 — контракт ответа PATCH при тихих 200.
+
 ### Build (2026-04-10) — `home-subcategories-sort-toolbar-active-indicator`
 
 - **Shipped:** toolbar sort CTA — `rightSlot` + `SortToolbarActiveDot` (`testID` `home-subcategories-sort-active-indicator`); `reset` → `null`; pure `isHomeSubcategoriesSortAppliedToQuery` + Jest; Cosmos `WithProviders` обёрнут в `AppRestyleProvider`.

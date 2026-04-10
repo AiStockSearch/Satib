@@ -259,6 +259,12 @@
   - `GET …/capabilities` (R&D Option 3).
   - Синхронизация с repo-wide `tsc` (см. § Backlog).
 
+- [ ] **CreateListing — сохранение правок объявления (PATCH) и расхождения с бэкендом**  
+  [task_id: `create-listing-edit-update-backend-sync-2026-04-10`; **R&D 2026-04-10** → `/plan` → `/build`; Level 2]  
+  - **R&D:** `memory-bank/creative/rnd-create-listing-edit-update-backend-sync-2026-04-10.md` — **conclusion:** Option 1 (клиент: **`retryFailed` должен завершаться `runListingAdPersistPhase`**, не только upload) + handoff по **`photoOrder`/пустые фото; Option 2 — `getAdDetails` при edit/republish** (backlog MA-RP) для `cityName`/полноты DTO; Option 3 — явный ответ PATCH (`changed`/applied) при «тихих» 200 на staging.  
+  - **Problem:** вариации «на клиенте успех / на сервере без изменений» или обратимость submit при неполном **`GET /ads/my`**.  
+  - **Next:** `/plan` микротаски: фикс retry+persist, Jest; затем при необходимости hydrate из details + ADR/handoff по PATCH.
+
 - [x] **Menu: подключить меню + категории/подкатегории + сервисные страницы**  
   [task_id: `menu-stack-navigation-2026-04-09`; **`/generate_rfc` 2026-04-09**; **`/sync_rfc` 2026-04-09**; Level 2]
   - **RFC:** `memory-bank/rfc/rfc-menu-stack-navigation-2026-04-09.md`
