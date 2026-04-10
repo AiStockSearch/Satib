@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-10 (`/build` FU-PERSIST-1 — partial upload + PATCH)
+**Updated**: 2026-04-10 (`/reflect` — **listing-publish-persist-ux-hardening**)
 
 ## Archived (2026-04-06)
 
@@ -24,6 +24,14 @@
   - **RFC:** `memory-bank/rfc/rfc-listing-wizard-price-contacts-step-2026-04-07.md`
 
 ## Reflect complete (2026-04-10)
+
+- [x] **Listing publish: `mergedUploadedById` при partial + 403 blocked modal + persist HTTP status** [task_id: `listing-publish-persist-ux-hardening-2026-04-10`; Level 2]
+  - **Reflection:** `memory-bank/reflection/reflection-listing-publish-persist-ux-hardening-2026-04-10.md`
+  - **ADR:** `memory-bank/decisions/adr-20260410-listing-publish-partial-merge-and-ad-blocked-ux.md`
+  - **R&D:** `memory-bank/creative/rnd-listing-publish-persist-ux-hardening-2026-04-10.md`
+  - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-listing-publish-persist-ux-hardening-2026-04-10.md`
+  - **RFC (context):** `memory-bank/rfc/rfc-files-upload-images-2026-04-08.md`
+  - **Код (ключевое):** `runListingAdMediaPhases.ts`, `CreateListingFlowProvider.tsx`, `usePublishListing.ts`, `httpError.ts` (`isAdBlockedApiError`), `useCreateListingStepPropsVm.ts`, `CreateListingStepShell.tsx`
 
 - [x] **HomeSubcategories: индикатор «сортировка применена» на toolbar (Sort CTA)** [task_id: `home-subcategories-sort-toolbar-active-indicator-2026-04-10`; Level 1]
   - **Archive:** `memory-bank/archive/2026-04-10T1600-home-subcategories-sort-toolbar-active-indicator-2026-04-10/README.md`
@@ -205,6 +213,9 @@
 ---
 
 ## Active Tasks (This Sprint)
+
+- [x] **R&D: матрица состояний экрана «Мои сообщения» (Chats hub)** [task_id: `chats-my-messages-screen-states-2026-04-10`; /rnd 2026-04-10; Level 1 — docs]
+  - **R&D:** `memory-bank/creative/rnd-chats-my-messages-screen-states-2026-04-10.md` (**conclusion:** Option 3 — код как SoT + gap-лист UX для empty/loading/error на хабе и бейджа unread)
 
 - [x] **Menu: подключить меню + категории/подкатегории + сервисные страницы**  
   [task_id: `menu-stack-navigation-2026-04-09`; **`/generate_rfc` 2026-04-09**; **`/sync_rfc` 2026-04-09**; Level 2]
@@ -1642,6 +1653,10 @@
 ---
 
 ## Backlog (Future Sprints)
+
+- [ ] [medium] [discovered-by: reflect 2026-04-10] **CreateListing / My Ads:** не открывать **редактирование** объявления, если в данных карточки/API уже известен статус **blocked** (ранний guard + понятный CTA), чтобы не проходить весь визард впустую. Scope: `mobile` | `ux` | `product`.
+
+- [ ] [low] [discovered-by: reflect 2026-04-10] **API контракт:** стабильный **machine-readable код** (например `AD_BLOCKED`) в JSON при 403 PATCH объявления — заменить эвристику `isAdBlockedApiError` по тексту message. Scope: `shared` | `api` | `mobile`.
 
 - [x] [high] [discovered-by: rnd 2026-04-10] **Листинги: единые сортировка/фильтры + серверная валидация** — закрыто: § **Reflect complete (2026-04-10)** + **Archive** `memory-bank/archive/2026-04-10T1615-home-listings-sort-filter-backend-validation-2026-04-10/README.md`.
 

@@ -1,8 +1,16 @@
 # Decision Log
 
-**Updated**: 2026-04-10 (`/archive` batch LIST-IND + LIST + CL-US)  
+**Updated**: 2026-04-10 (R&D chats-my-messages-screen-states)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### R&D (2026-04-10) — `chats-my-messages-screen-states`
+
+- **R&D:** `memory-bank/creative/rnd-chats-my-messages-screen-states-2026-04-10.md` — **conclusion:** матрица состояний хаба «Мои сообщения» = код (`Chats` + модалки + `ChatListItem`) + gap-лист: нет empty/loading на списке, ошибка списка в основном в модалке поиска, unread badge бинарный.
+
+### ADR (2026-04-10) — listing publish partial merge + ad-blocked UX
+
+- [ADR-20260410-listing-publish-partial-merge-and-ad-blocked-ux](decisions/adr-20260410-listing-publish-partial-merge-and-ad-blocked-ux.md) — `blocked_upload_partial` возвращает **`mergedUploadedById`**; publish state хранит **`persistHttpStatus`**; UX 403 «заблокировано» через **`StatusModal`** + **`isAdBlockedApiError`** (2026-04-10)
 
 ### Build (2026-04-10) — FU-PERSIST-1 (partial upload + PATCH)
 
