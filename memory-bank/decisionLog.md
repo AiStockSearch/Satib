@@ -1,8 +1,12 @@
 # Decision Log
 
-**Updated**: 2026-04-10 (R&D chats-my-messages-screen-states)  
+**Updated**: 2026-04-10 (R&D chat-dialog-messages-incremental-search)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### R&D (2026-04-10) — `chat-dialog-messages-incremental-search`
+
+- **R&D:** `memory-bank/creative/rnd-chat-dialog-messages-incremental-search-2026-04-10.md` — **conclusion:** v1 — основной infinite query без `search` в `queryKey`; совпадения локально по `flatMessages`; UI списка в модалке; jump через `scrollToIndex` + `onScrollToIndexFailed`; v2 — отдельный debounced server search только для выдачи модалки.
 
 ### R&D (2026-04-10) — `chats-my-messages-screen-states`
 

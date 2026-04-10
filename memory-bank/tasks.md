@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-10 (`/reflect` — **listing-publish-persist-ux-hardening**)
+**Updated**: 2026-04-10 (`/rnd` — **chat-dialog-messages-incremental-search**)
 
 ## Archived (2026-04-06)
 
@@ -216,6 +216,10 @@
 
 - [x] **R&D: матрица состояний экрана «Мои сообщения» (Chats hub)** [task_id: `chats-my-messages-screen-states-2026-04-10`; /rnd 2026-04-10; Level 1 — docs]
   - **R&D:** `memory-bank/creative/rnd-chats-my-messages-screen-states-2026-04-10.md` (**conclusion:** Option 3 — код как SoT + gap-лист UX для empty/loading/error на хабе и бейджа unread)
+
+- [x] **R&D: ChatDialog — посимвольный поиск по сообщениям без мигания фона + jump-to-message** [task_id: `chat-dialog-messages-incremental-search-2026-04-10`; /rnd 2026-04-10; Level 1 — docs → `/build`]
+  - **R&D:** `memory-bank/creative/rnd-chat-dialog-messages-incremental-search-2026-04-10.md` (**conclusion:** Option 1 — убрать `search` из основного `queryKey`/`getMessages` ленты; совпадения через `useMemo` по `flatMessages`; список результатов в sheet; `scrollToIndex` + `onScrollToIndexFailed`; Option 2 — debounced server search только для модалки как v2)
+  - **Код (as-is):** `ChatDialog.connected.tsx` (`messagesSearch` сейчас в `queryKey` — источник мигания)
 
 - [x] **Menu: подключить меню + категории/подкатегории + сервисные страницы**  
   [task_id: `menu-stack-navigation-2026-04-09`; **`/generate_rfc` 2026-04-09**; **`/sync_rfc` 2026-04-09**; Level 2]
