@@ -1,6 +1,6 @@
 # Decision Log
 
-**Updated**: 2026-04-10 (R&D map top-bar modes supplement)  
+**Updated**: 2026-04-10 (R&D map staged-search CTA supplement)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
@@ -10,6 +10,7 @@
 - **Update:** дополнен блок map controls (`Zoom in` / `Zoom out` / `Моя точка`) — рекомендован Option B: единый `MapCameraControlsPort` в fabric; кнопка "Моя точка" центрирует на текущем pin (`centerOnPin`), а не на device GPS.
 - **Update:** дополнен блок reverse geocoding "текущие координаты -> адрес" — рекомендован Option B: provider-backed `reverseByCoordinate` + fallback `city-by-bounds` и финальный fallback `Точка: lat,lng`.
 - **Update:** дополнен блок top search bar (`back + input + filter`) — рекомендован Option B: `MapPinFlowMode` (`search-by-address|pick-by-pin|my-location`) + `MapTopBarVm` из connected; input всегда синхронизирован с `resolvedAddress` текущего пина, с fallback `Точка: lat,lng`.
+- **Update:** дополнен блок staged-поиска адреса (`city -> address`) + нижняя CTA: рекомендован Option B — staged search session (`idle|city-resolved|address-resolved`), где CTA отображает reverse-geocode label текущего пина и по tap открывает modal режимов/категорий.
 
 ### R&D (2026-04-10) — `category-filters-map-picker-pin-fabric-preliminary-models`
 

@@ -227,8 +227,8 @@
   - **Next `/build`:** реализовать `pinController.types/reducer/selectors` в `satib/core/maps/fabric/` и подключить в `CategoryFiltersMapPicker.connected`/`MapCanvas` без изменения map-engine API.
 
 - [x] **R&D: CategoryFiltersMapPicker — geocode/reverse + pin focus flow** [task_id: `category-filters-map-picker-geocode-reverse-pin-flow-2026-04-10`; /rnd 2026-04-10; Level 1 — docs]
-  - **R&D:** `memory-bank/creative/rnd-category-filters-map-picker-geocode-reverse-pin-flow-2026-04-10.md` (**conclusion:** Option 2 — `MapGeocodePort` + `MapPinFlow` orchestration в `core/maps/fabric`; search "Ташкент", reverse geocoding по тапу/гео, центрирование по выбранному пину, fallback viewport center; supplemental #1: 3 кнопки карты через fabric camera controls, где "Моя точка" = `centerOnPin` по текущему маркеру, не GPS; supplemental #2: текущие координаты -> адрес через provider-backed reverse geocoding + local fallback; supplemental #3: top search bar + filter modal + режимы `search-by-address|pick-by-pin|my-location` через mode machine в fabric)
-  - **Next `/build`:** добавить production `reverseByCoordinate` (внешний provider/backend adapter) с fallback `city-by-bounds -> Точка: lat,lng`, прокинуть `addressLabel` в UI (`markerLabel`) как primary value, и реализовать top-bar VM + mode picker modal через `MapPinFlowMode`.
+  - **R&D:** `memory-bank/creative/rnd-category-filters-map-picker-geocode-reverse-pin-flow-2026-04-10.md` (**conclusion:** Option 2 — `MapGeocodePort` + `MapPinFlow` orchestration в `core/maps/fabric`; search "Ташкент", reverse geocoding по тапу/гео, центрирование по выбранному пину, fallback viewport center; supplemental #1: 3 кнопки карты через fabric camera controls, где "Моя точка" = `centerOnPin` по текущему маркеру, не GPS; supplemental #2: текущие координаты -> адрес через provider-backed reverse geocoding + local fallback; supplemental #3: top search bar + filter modal + режимы `search-by-address|pick-by-pin|my-location` через mode machine в fabric; supplemental #4: staged search `city -> address` + нижняя CTA как reverse-geocode label текущего пина с modal-open по tap)
+  - **Next `/build`:** расширить top-bar flow staged режимом поиска (`idle -> city-resolved -> address-resolved`), а нижнюю CTA переключить с `center-on-pin` на отображение `resolvedPinLabel` и открытие modal категорий/режимов.
   - **Planning status:** ✅ **`/plan` 2026-04-10** — ниже execution queue и файлы
 
   ### Goal
@@ -319,6 +319,72 @@
   - Кнопка `Моя точка` всегда центрирует на текущем pin marker.
   - Нет регрессии текущих сценариев выбора координаты/фокуса пина.
   - Таргетные тесты и линт без новых ошибок.
+
+  ### Plan addendum (2026-04-10) — MAP-TOPBAR-MODES (input + back + filter modal + 3 режима)
+
+  - **Scope:** реализовать верхний chrome-блок карты и mode flow из R&D supplement #3:
+    - back button;
+    - input с текущим адресом/названием позиции маркера;
+    - filter action, открывающий modal выбора режима.
+  - **Режимы (SoT):**
+    - `search-by-address`
+    - `pick-by-pin`
+    - `my-location`
+  - **Architecture:** Option B из R&D — mode machine в `core/maps/fabric` + thin UI/VM слой в screen-connected.
+
+  #### Files (target)
+
+  | Зона | Файлы |
+  |------|--------|
+  | Flow types/events | `satib/core/maps/fabric/pinFlow.ts`, `satib/core/maps/fabric/pinController.types.ts` (или соседние `*.types.ts`) |
+  | Connected orchestration | `satib/screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx` |
+  | Screen VM/props | `satib/screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.screen.view-props.ts`, `satib/screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.types.ts` |
+  | Top bar UI | `satib/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerTopBar/CategoryFiltersMapPickerTopBar.tsx` |
+  | Map canvas overlay/input binding | `satib/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerMapCanvas/CategoryFiltersMapPickerMapCanvas.tsx` + styles |
+  | Modal action | `satib/components/Modal/CategoryFiltersMapPickerExploreModal/*` (режимы/CTA) |
+  | Tests/fixtures | `satib/screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.fixture.tsx`, `CategoryFiltersMapPicker.fixture.test.tsx` + unit/pure tests `core/maps/fabric/*` |
+
+  #### Execution queue (strict order for next `/build`)
+
+  1. [x] **MAP-TOPBAR-M1** `contracts` — добавить `MapPinFlowMode` + events (`MODE_CHANGED`, `SEARCH_QUERY_CHANGED`, `SEARCH_SUBMITTED`, `MY_LOCATION_REQUESTED`, `MY_LOCATION_RESOLVED`) и описать source-of-truth для input value.
+  2. [x] **MAP-TOPBAR-M2** `connected` — собрать `MapTopBarVm`:
+     - `inputValue`
+     - `inputPlaceholder`
+     - `isInputEditable`
+     - `activeMode`
+     - handlers (`onBack`, `onOpenModePicker`, `onSubmitSearch`, `onUseMyLocation`).
+  3. [x] **MAP-TOPBAR-M3** `ui` — подключить top bar в screen/canvas:
+     - back button;
+     - input в read-only или editable режиме (по mode);
+     - filter button с badge активных фильтров (если доступен в текущем VM).
+  4. [x] **MAP-TOPBAR-M4** `modal` — добавить modal выбора режима и связать с `MODE_CHANGED`.
+  5. [x] **MAP-TOPBAR-M5** `flow behavior` — реализовать поведение режимов:
+     - `search-by-address`: submit -> geocode -> center + marker + address;
+     - `pick-by-pin`: tap/drag marker -> reverse geocode -> input refresh;
+     - `my-location`: геопозиция -> marker + reverse geocode.
+  6. [x] **MAP-TOPBAR-M6** `fallbacks` — унифицировать fallback цепочку для input:
+     1) active search text (во время ввода),
+     2) resolved address,
+     3) `Точка: lat,lng`.
+  7. [x] **MAP-TOPBAR-M7** `tests` — добавить/обновить тесты:
+     - смена mode меняет editable/read-only состояние input;
+     - submit в `search-by-address` вызывает geocode path;
+     - reverse geocode error -> fallback `Точка: lat,lng`;
+     - back/filter actions не ломают текущий навигационный flow.
+  8. [x] **MAP-TOPBAR-M8** `verify` — таргетный прогон:
+     - `pnpm --dir satib test -- CategoryFiltersMapPicker`
+     - при необходимости `pnpm --dir satib test -- core/maps/fabric`
+     - `ReadLints` по измененным файлам.
+
+  #### Gate (DoD)
+
+  - Top bar соответствует продуктовой схеме: back + input + filter modal.
+  - Реализованы 3 режима с ожидаемым поведением и без смешивания state между ними.
+  - Input всегда показывает актуальное местоположение маркера по цепочке fallback.
+  - Поведение одинаково стабильно на YaMap и RN Maps (через существующий adapter/pin flow).
+  - Тесты и линт зелёные, без новых ошибок.
+  - **Build (2026-04-10):** `MAP-TOPBAR-M1..M8` выполнены: добавлены контракты mode-flow (`MapPinFlowMode`, `resolveMapTopBarInputValue`), top bar в `MapCanvas` (back/input/filter), modal выбора режима (`search-by-address|pick-by-pin|my-location`), связка mode -> orchestration в connected, и fallback цепочка `query -> resolved address -> "Точка: lat,lng"`.
+  - **Validation:** `pnpm --dir satib test -- CategoryFiltersMapPicker.fixture.test.tsx` ✅; `ReadLints` по измененным файлам ✅, за исключением существующей типизационной ошибки навигации в `CategoryFiltersMapPicker.connected.tsx` (pre-existing, не вызвана этим инкрементом).
 
 - [x] **R&D: Payments — поиск по сумме/дате/платежке/товару + сортировка** [task_id: `payments-search-sort-modal-local-backend-validation-2026-04-10`; /rnd 2026-04-10; Level 1 — docs]
   - **R&D:** `memory-bank/creative/rnd-payments-search-sort-modal-local-backend-validation-2026-04-10.md` (**conclusion:** Option 2 — гибрид: backend-validated сортировка `new/old` через `order=asc|desc` + расширенный локальный multi-field поиск в модалке + явный индикатор активного поиска на экране)

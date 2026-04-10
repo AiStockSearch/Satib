@@ -282,6 +282,86 @@ Rationale:
 - Reverse geocode error в любом режиме -> input fallback `Точка: lat,lng`.
 - Back button не ломает несохраненный state: возврат по текущему навигационному контракту `CategoryFiltersMapPicker`.
 
+## Supplement 4: bottom CTA label from reverse geocode + staged address search
+
+### Supplemental Question
+Как интегрировать UX, где:
+- верхний input всегда принимает адресный запрос;
+- нижняя CTA (сейчас "Перейти в центр города") показывает актуальный reverse-geocode label текущего пина;
+- по нажатию на нижнюю CTA открывается модалка "категории/режимы";
+- поиск адреса работает поэтапно: сначала город (например, Уфа), затем точный адрес (например, проспект Октября, 92).
+
+### Supplemental options
+
+#### Option A — единый "плоский" геокодер по строке
+- Любой ввод отправляется в `searchByText(query)` и берется первый результат.
+- Нижняя CTA заполняется тем же text label из текущего маркера.
+
+Плюсы: быстро, мало кода.  
+Минусы: плохая предсказуемость (часто "прыжок" на нерелевантный адрес), нет управляемой двухступенчатой логики город -> адрес.
+
+#### Option B — staged search session + CTA as pin label (recommended)
+- Ввести сессионную модель поиска:
+  - `idle`
+  - `city-resolved` (найден город, карта центрирована на его bounds/center)
+  - `address-resolved` (найден точный адрес и поставлен пин)
+- В `MapGeocodePort` добавить/расширить:
+  - `searchByText(query, { scope: 'city' | 'address', nearBounds? })`
+  - при `scope='address'` ограничивать выдачу вокруг найденного города (`nearBounds`) для повышения точности.
+- Нижняя CTA:
+  - отображает `resolvedAddress` текущего пина (из reverse geocode/поиска);
+  - при пустом label -> fallback `Точка: lat,lng`;
+  - tap открывает modal с режимами/категориями (дальнейшее расширение "future filters/categories").
+
+Плюсы: UX соответствует ожиданию "сначала город, потом дом"; стабильный label в CTA; легко расширяется на категории.  
+Минусы: чуть сложнее state machine и тесты.
+
+#### Option C — backend orchestrated geocode flow
+- Клиент отправляет запрос в backend, backend возвращает шаги (`cityCandidate`, `addressCandidate`, `bounds`, `pin`).
+- Клиент рендерит готовые этапы.
+
+Плюсы: единая логика и провайдеры на сервере.  
+Минусы: сильная backend-зависимость, выше latency для интерактивного поиска.
+
+### Supplemental trade-offs
+
+| Criterion | Option A | Option B | Option C |
+|-----------|----------|----------|----------|
+| UX predictability | Низкая/средняя | Высокая | Высокая |
+| Time to ship (mobile) | Низкое | Среднее | Высокое |
+| Maintainability | Средняя | Высокая | Средняя |
+| Backend dependency | Нет | Нет | Высокая |
+| Geocode precision | Средняя | Высокая | Высокая |
+
+### Supplemental recommendation
+**Option B**: staged search session + нижняя CTA как отображение текущего pin-address label.
+
+Rationale:
+- Полностью соответствует требованию "Уфа -> затем проспект Октября 92".
+- Убирает "магический" flat search и делает поведение карты объяснимым.
+- Не ломает текущую архитектуру `MapGeocodePort`/`MapPinFlow`, а расширяет ее.
+- Позволяет позже без боли перейти на backend orchestration (Option C), подменив реализацию порта.
+
+### Integration sketch for `/build`
+- `MapPinFlowState` расширить полями:
+  - `searchStage: 'idle' | 'city-resolved' | 'address-resolved'`
+  - `resolvedCityBounds?: MapLatLngBounds`
+  - `resolvedPinLabel: string`
+- Верхний input:
+  - submit в `idle` -> city search;
+  - submit в `city-resolved` -> address search внутри `resolvedCityBounds`;
+  - submit в `address-resolved` -> optional re-search / reset policy.
+- Нижняя CTA:
+  - текст = `resolvedPinLabel` (fallback `vm.pickPointLabel` или `Точка: lat,lng`);
+  - `onPress` -> открыть modal категорий/режимов (не выполнять `centerOnPin` напрямую).
+
+### Additional test matrix for `/build`
+- `idle` + query "Уфа" -> stage `city-resolved`, камера на город.
+- `city-resolved` + query "проспект Октября 92" -> stage `address-resolved`, marker/pin обновлены.
+- reverse geocode после drag marker обновляет `resolvedPinLabel` и текст нижней CTA.
+- tap по нижней CTA открывает modal (а не центрирует карту).
+- пустой/ошибочный address result не сбрасывает найденный city stage.
+
 ## Impact on RFC / ADR
 - Feeds into RFC: `memory-bank/rfc/rfc-category-filters-map-picker-map-ux-2026-03-26.md` (блоки A, D, F).
 - Creates/updates ADR: не обязательно сразу; ADR нужен, если `MapGeocodePort` станет стандартом для всех map-экранов.
