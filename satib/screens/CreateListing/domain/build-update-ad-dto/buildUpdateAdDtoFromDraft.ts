@@ -20,8 +20,7 @@ export type BuildUpdateAdDtoResult =
         | 'missing_location'
         | 'missing_city_name'
         | 'missing_country_code'
-        | 'unknown_region'
-        | 'missing_photo_ref';
+        | 'unknown_region';
     };
 
 function parsePriceAmount(input: string): number | null {
@@ -79,6 +78,8 @@ export function buildUpdateAdDtoFromDraft(params: {
 
   const market = settings.market as AdsMarketDto;
 
+  // PATCH is partial: include only photos we can resolve (remote server ids or successful upload refs).
+  // Local slots without upload yet are skipped so text/price/location still persist (OpenAPI optional photoOrder).
   const photoOrder: string[] = [];
   for (const pid of draft.photoIds) {
     const remoteSid = listingRemotePhotoServerId(pid);
@@ -87,10 +88,9 @@ export function buildUpdateAdDtoFromDraft(params: {
       continue;
     }
     const ref = uploadedById[pid];
-    if (!ref || ref.kind !== 'photo') {
-      return { ok: false, reason: 'missing_photo_ref' };
+    if (ref?.kind === 'photo') {
+      photoOrder.push(ref.serverId);
     }
-    photoOrder.push(ref.serverId);
   }
 
   const payload: UpdateAdDto = {

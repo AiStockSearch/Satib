@@ -274,7 +274,7 @@ msgstr ""
 msgid "MP4 · до 67 сек · до 1080p · автооптимизация"
 msgstr ""
 
-#: screens/MenuHome/MenuHome.connected.tsx:60
+#: screens/MenuHome/MenuHome.connected.tsx:59
 msgid "O‘zbekcha"
 msgstr ""
 
@@ -380,7 +380,7 @@ msgstr ""
 
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:264
 #: screens/Home/hooks/useHomeCustomText.ts:37
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:46
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:47
 msgid "Бесплатно"
 msgstr ""
 
@@ -524,6 +524,7 @@ msgstr ""
 msgid "Введите ФИО контактного лица"
 msgstr ""
 
+#: screens/HomeSubcategories/HomeSubcategories.connected.tsx:169
 #: screens/NotFound/NotFound.connected.tsx:17
 msgid "Вернуться на главную"
 msgstr ""
@@ -546,6 +547,7 @@ msgstr ""
 msgid "Включите службы геолокации."
 msgstr ""
 
+#: screens/HomeSubcategories/HomeSubcategories.connected.tsx:168
 #: screens/NotFound/NotFound.connected.tsx:16
 msgid "Возможно, она была удалена или вы перешли по устаревшей ссылке"
 msgstr ""
@@ -570,7 +572,7 @@ msgstr ""
 msgid "Время работы"
 msgstr ""
 
-#: screens/MenuHome/MenuHome.connected.tsx:44
+#: screens/MenuHome/MenuHome.connected.tsx:43
 msgid "Время работы с 9:30 до 16:00"
 msgstr "Ish vaqti 9:30 dan 16:00 gacha"
 
@@ -670,7 +672,7 @@ msgstr ""
 msgid "Выберите хотя бы одну причину"
 msgstr ""
 
-#: screens/MenuHome/MenuHome.connected.tsx:196
+#: screens/MenuHome/MenuHome.connected.tsx:195
 msgid "Выберите язык"
 msgstr "Tilni tanlang"
 
@@ -708,7 +710,7 @@ msgstr ""
 #: screens/About/hooks/useAboutCustomText.ts:61
 #: screens/Home/hooks/useHomeCustomText.ts:25
 #: screens/HomeScreen.tsx:23
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:34
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:35
 msgid "Главная"
 msgstr ""
 
@@ -759,7 +761,7 @@ msgid "день"
 msgstr ""
 
 #: screens/Home/hooks/useHomeCustomText.ts:28
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:37
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:38
 msgid "Для вас"
 msgstr ""
 
@@ -797,7 +799,7 @@ msgid "Добавьте минимум 3 фото"
 msgstr ""
 
 #: screens/Home/hooks/useHomeCustomText.ts:21
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:21
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:22
 msgid "Добавьте объявление"
 msgstr ""
 
@@ -811,7 +813,7 @@ msgstr ""
 
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:312
 #: screens/Home/hooks/useHomeCustomText.ts:35
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:44
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:45
 msgid "Договорная"
 msgstr ""
 
@@ -891,20 +893,20 @@ msgstr ""
 
 #: screens/ChatDialog/hooks/useChatDialogCustomText.ts:14
 #: screens/Home/hooks/useHomeCustomText.ts:17
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:17
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:18
 #: screens/Notifications/hooks/useNotificationsScreenCopy.ts:16
 msgid "Загрузка..."
 msgstr ""
 
 #: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:40
 #: screens/Home/hooks/useHomeCustomText.ts:42
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:51
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:52
 msgid "Загрузка…"
 msgstr ""
 
 #: components/Modal/AdvertisementSortModal/AdvertisementSortModal.connected.tsx:15
 #: components/Modal/AdvertisementStatusesModal/AdvertisementStatusesModal.connected.tsx:20
-#: components/Modal/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:68
+#: components/Modal/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:67
 #: components/Modal/ChatCategoriesModal/ChatCategoriesModal.connected.tsx:21
 #: components/Modal/ChatContextActionsModal/ChatContextActionsModal.connected.tsx:20
 #: components/Modal/CreateReviewModal/CreateReviewModal.connected.tsx:31
@@ -929,7 +931,7 @@ msgstr ""
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:240
 #: screens/Details/hooks/useDetailsCustomText.ts:84
 #: screens/Home/hooks/useHomeCustomText.ts:45
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:54
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:55
 #: screens/Notifications/hooks/useNotificationsScreenCopy.ts:20
 msgid "Закрыть"
 msgstr ""
@@ -1054,8 +1056,8 @@ msgid "Карта: Apple MapKit (react-native-maps)"
 msgstr ""
 
 #: screens/MenuCategory/MenuCategory.connected.tsx:93
-#: screens/MenuHome/MenuHome.connected.tsx:122
-#: screens/MenuHome/MenuHome.connected.tsx:126
+#: screens/MenuHome/MenuHome.connected.tsx:121
+#: screens/MenuHome/MenuHome.connected.tsx:125
 msgid "Категории"
 msgstr "Kategoriyalar"
 
@@ -1118,7 +1120,7 @@ msgstr ""
 msgid "Короткие текстовые уведомления на телефон"
 msgstr ""
 
-#: screens/MenuHome/MenuHome.connected.tsx:62
+#: screens/MenuHome/MenuHome.connected.tsx:61
 msgid "Қазақша"
 msgstr ""
 
@@ -1137,16 +1139,14 @@ msgid "Медиафайлы отсутствуют"
 msgstr ""
 
 #: screens/ChatDialog/hooks/useChatDialogCustomText.ts:12
-#: screens/Home/hooks/useHomeHeaderActions.ts:25
-#: screens/HomeSubcategories/hooks/useHomeHeaderActions.ts:25
-#: screens/MenuHome/MenuHome.connected.tsx:41
+#: screens/MenuHome/MenuHome.connected.tsx:40
 #: wrapper/AppHeader/AppHeader.tsx:89
 msgid "Меню"
 msgstr "Menyu"
 
 #: screens/EditContacts/hooks/useEditContactsCustomText.ts:52
+#: screens/MenuHome/MenuHome.connected.tsx:111
 #: screens/MenuHome/MenuHome.connected.tsx:112
-#: screens/MenuHome/MenuHome.connected.tsx:113
 #: screens/RequisitesSettings/RequisitesSettings.connected.tsx:28
 msgid "Местоположение"
 msgstr ""
@@ -1275,7 +1275,7 @@ msgstr ""
 
 #: screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx:335
 #: screens/CreateListing/hooks/useListingWizardStepCtaVm.ts:34
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:23
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:24
 #: wrapper/AppHeader/AppHeader.tsx:86
 msgid "Назад"
 msgstr "Orqaga"
@@ -1284,7 +1284,7 @@ msgstr "Orqaga"
 msgid "Название"
 msgstr ""
 
-#: components/Modal/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:72
+#: components/Modal/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:71
 #: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:32
 msgid "Название или город"
 msgstr ""
@@ -1315,7 +1315,7 @@ msgstr ""
 msgid "Например, +998901234567"
 msgstr ""
 
-#: components/Modal/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:74
+#: components/Modal/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:73
 msgid "Например: Ташкент"
 msgstr ""
 
@@ -1345,7 +1345,7 @@ msgstr ""
 msgid "Наша команда поддержки всегда готова помочь в случае возникновения вопросов или проблем"
 msgstr ""
 
-#: screens/MenuHome/MenuHome.connected.tsx:149
+#: screens/MenuHome/MenuHome.connected.tsx:148
 msgid "Наши контакты"
 msgstr "Kontaktlarimiz"
 
@@ -1354,7 +1354,7 @@ msgid "Наши ценности"
 msgstr ""
 
 #: screens/Home/hooks/useHomeCustomText.ts:19
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:19
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:20
 #: screens/Notifications/hooks/useNotificationsScreenCopy.ts:17
 msgid "Не надо печалиться, мы уже работаем над этим делом и готовим списки для отображения"
 msgstr ""
@@ -1415,8 +1415,13 @@ msgstr ""
 msgid "Не удалось загрузить характеристики"
 msgstr ""
 
-#: screens/CreateListing/hooks/usePublishListing.ts:189
+#: screens/CreateListing/hooks/usePublishListing.ts:269
 msgid "Не удалось загрузить часть медиа"
+msgstr ""
+
+#: screens/CreateListing/hooks/usePublishListing.ts:263
+#: screens/CreateListing/hooks/usePublishListing.ts:367
+msgid "Не удалось загрузить часть фото. Объявление всё равно будет сохранено."
 msgstr ""
 
 #: screens/Chats/hooks/useChatsCopy.ts:52
@@ -1455,7 +1460,7 @@ msgstr ""
 msgid "Не удалось отправить жалобу."
 msgstr ""
 
-#: screens/CreateListing/hooks/usePublishListing.ts:238
+#: screens/CreateListing/hooks/usePublishListing.ts:173
 msgid "Не удалось отправить объявление"
 msgstr ""
 
@@ -1521,16 +1526,16 @@ msgstr ""
 msgid "Недостаточно средств на кошельке. Пополните баланс и попробуйте снова."
 msgstr ""
 
-#: screens/CreateListing/hooks/usePublishListing.ts:171
+#: screens/CreateListing/hooks/usePublishListing.ts:240
 #: screens/Profile/hooks/useProfileCustomText.ts:68
 msgid "Некоторые файлы нельзя загрузить — выберите их заново"
 msgstr ""
 
-#: screens/CreateListing/hooks/usePublishListing.ts:170
+#: screens/CreateListing/hooks/usePublishListing.ts:239
 msgid "Некоторые фото в неподдерживаемом формате. Выберите JPG/PNG/WebP"
 msgstr ""
 
-#: screens/CreateListing/hooks/usePublishListing.ts:206
+#: screens/CreateListing/hooks/usePublishListing.ts:141
 msgid "Нельзя добавить новые фото без загрузки медиа"
 msgstr ""
 
@@ -1565,14 +1570,13 @@ msgid "Ничего не найдено"
 msgstr ""
 
 #: screens/Home/hooks/useHomeCustomText.ts:40
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:49
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:50
 msgid "Новое уведомление"
 msgstr ""
 
 #: components/Modal/SortingModal/SortingModal.connected.tsx:29
 #: screens/advertisement-screen/hooks/useAdvertisementSortLabels.ts:22
 #: screens/advertisement-screen/hooks/useAdvertisementSortLabels.ts:28
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:61
 #: screens/Payments/Payments.connected.tsx:165
 #: screens/Payments/Payments.connected.tsx:178
 msgid "Новые"
@@ -1583,7 +1587,7 @@ msgid "Новые объявления не найдены"
 msgstr ""
 
 #: screens/Home/hooks/useHomeCustomText.ts:22
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:22
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:23
 msgid "Новые объявления появятся позже в этом разделе после модерации и утверждения"
 msgstr ""
 
@@ -1611,13 +1615,13 @@ msgid "Нужна авторизация"
 msgstr ""
 
 #: screens/About/hooks/useAboutCustomText.ts:65
-#: screens/MenuHome/MenuHome.connected.tsx:144
+#: screens/MenuHome/MenuHome.connected.tsx:143
 msgid "О компании"
 msgstr "Kompaniya haqida"
 
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:265
 #: screens/Home/hooks/useHomeCustomText.ts:36
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:45
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:46
 msgid "Обмен"
 msgstr ""
 
@@ -1635,7 +1639,7 @@ msgstr ""
 
 #: screens/Favorites/Favorites.connected.tsx:48
 #: screens/Home/hooks/useHomeCustomText.ts:32
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:41
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:42
 msgid "Объявление"
 msgstr ""
 
@@ -1651,7 +1655,7 @@ msgstr ""
 msgid "Объявление недоступно"
 msgstr ""
 
-#: screens/CreateListing/hooks/usePublishListing.ts:247
+#: screens/CreateListing/hooks/usePublishListing.ts:182
 msgid "Объявление отправлено на модерацию"
 msgstr ""
 
@@ -1774,7 +1778,7 @@ msgid "Откройте код этого экрана:"
 msgstr ""
 
 #: screens/Home/hooks/useHomeCustomText.ts:41
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:50
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:51
 msgid "Откройте список уведомлений, чтобы увидеть детали."
 msgstr ""
 
@@ -1800,7 +1804,7 @@ msgstr ""
 msgid "Открыть чат"
 msgstr ""
 
-#: components/Modal/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:88
+#: components/Modal/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:87
 #: components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx:42
 #: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:53
 #: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:62
@@ -1887,8 +1891,8 @@ msgstr ""
 msgid "Пароль"
 msgstr ""
 
+#: screens/MenuHome/MenuHome.connected.tsx:138
 #: screens/MenuHome/MenuHome.connected.tsx:139
-#: screens/MenuHome/MenuHome.connected.tsx:140
 msgid "Партнёрам"
 msgstr "Hamkorlar uchun"
 
@@ -1901,7 +1905,7 @@ msgid "Перейти"
 msgstr ""
 
 #: screens/Home/hooks/useHomeCustomText.ts:44
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:53
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:54
 msgid "Перейти в ленту"
 msgstr ""
 
@@ -1936,6 +1940,14 @@ msgstr ""
 msgid "Пн–Пт с 9:30 до 18:00"
 msgstr ""
 
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:63
+msgid "По алфавиту"
+msgstr ""
+
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:62
+msgid "По алфавиту в обратном порядке"
+msgstr ""
+
 #: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:43
 #: screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts:61
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:205
@@ -1949,7 +1961,7 @@ msgid "Повторить"
 msgstr ""
 
 #: screens/Home/hooks/useHomeCustomText.ts:26
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:35
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:36
 msgid "Подборки по категориям и рекомендации"
 msgstr ""
 
@@ -1998,7 +2010,7 @@ msgid "Позвонить"
 msgstr ""
 
 #: screens/Home/hooks/useHomeCustomText.ts:13
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:13
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:14
 #: wrapper/AppHeader/AppHeader.tsx:87
 msgid "Поиск"
 msgstr "Qidiruv"
@@ -2011,7 +2023,7 @@ msgstr ""
 msgid "Поиск по категориям…"
 msgstr ""
 
-#: components/Modal/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:67
+#: components/Modal/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:66
 msgid "Поиск по объявлению"
 msgstr ""
 
@@ -2036,7 +2048,7 @@ msgstr ""
 #: components/Molecules/SortSelectWithSearch/SortSelectWithSearch.tsx:166
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:221
 #: screens/Home/hooks/useHomeCustomText.ts:14
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:14
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:15
 #: screens/NotFound/NotFound.connected.tsx:14
 #: wrapper/AppHeader/AppHeader.tsx:88
 msgid "Поиск..."
@@ -2046,7 +2058,7 @@ msgstr "Qidirish..."
 msgid "Пока нет объявлений"
 msgstr ""
 
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:24
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:25
 msgid "Пока нет объявлений в этой категории"
 msgstr ""
 
@@ -2098,7 +2110,7 @@ msgid "Получаем ваши объявления"
 msgstr ""
 
 #: screens/Home/hooks/useHomeCustomText.ts:43
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:52
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:53
 msgid "Получаем текст уведомления…"
 msgstr ""
 
@@ -2119,8 +2131,8 @@ msgstr ""
 msgid "Пользовательского соглашения"
 msgstr ""
 
+#: screens/MenuHome/MenuHome.connected.tsx:156
 #: screens/MenuHome/MenuHome.connected.tsx:157
-#: screens/MenuHome/MenuHome.connected.tsx:158
 #: screens/Profile/hooks/useProfileCustomText.ts:58
 msgid "Помощь"
 msgstr "Yordam"
@@ -2161,7 +2173,7 @@ msgstr ""
 msgid "Пополнить кошелёк"
 msgstr ""
 
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:26
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:27
 msgid "Попробуйте изменить фильтры или вернитесь позже — новые объявления появятся после модерации."
 msgstr ""
 
@@ -2170,7 +2182,7 @@ msgid "Попробуйте снова через несколько секун�
 msgstr ""
 
 #: screens/Home/hooks/useHomeCustomText.ts:27
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:36
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:37
 msgid "Популярные предложения"
 msgstr ""
 
@@ -2199,7 +2211,7 @@ msgstr ""
 msgid "Похожих объявлений пока нет — блок заполняется, когда бэкенд отдаёт список в ответе карточки."
 msgstr ""
 
-#: screens/MenuHome/MenuHome.connected.tsx:134
+#: screens/MenuHome/MenuHome.connected.tsx:133
 msgid "Правила сервиса"
 msgstr "Xizmat qoidalari"
 
@@ -2212,7 +2224,7 @@ msgid "Предпросмотр"
 msgstr ""
 
 #: screens/Home/hooks/useHomeCustomText.ts:48
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:57
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:58
 msgid "Предыдущее уведомление"
 msgstr ""
 
@@ -2220,7 +2232,7 @@ msgstr ""
 msgid "Приблизить карту"
 msgstr ""
 
-#: components/Modal/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:82
+#: components/Modal/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx:81
 #: components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx:75
 #: components/Modal/SearchableListModal/SearchableListModal.connected.tsx:140
 #: screens/ChatDialog/ChatDialog.connected.tsx:308
@@ -2234,7 +2246,7 @@ msgstr "Qo‘llash"
 msgid "Причина жалобы"
 msgstr ""
 
-#: screens/CreateListing/hooks/usePublishListing.ts:227
+#: screens/CreateListing/hooks/usePublishListing.ts:162
 msgid "Проверьте адрес и попробуйте ещё раз"
 msgstr ""
 
@@ -2389,7 +2401,7 @@ msgid "Рекламировать"
 msgstr ""
 
 #: screens/Home/hooks/useHomeCustomText.ts:29
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:38
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:39
 msgid "Рекомендации для вас"
 msgstr ""
 
@@ -2397,7 +2409,7 @@ msgstr ""
 msgid "Релевантные"
 msgstr ""
 
-#: screens/MenuHome/MenuHome.connected.tsx:58
+#: screens/MenuHome/MenuHome.connected.tsx:57
 msgid "Русский"
 msgstr ""
 
@@ -2409,7 +2421,7 @@ msgstr ""
 
 #: components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx:82
 #: screens/advertisement-screen/hooks/useAdvertisementStatusListItems.ts:27
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:63
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:64
 msgid "Сбросить"
 msgstr ""
 
@@ -2477,7 +2489,7 @@ msgid "Скрыть"
 msgstr ""
 
 #: screens/Home/hooks/useHomeCustomText.ts:49
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:58
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:59
 msgid "Следующее уведомление"
 msgstr ""
 
@@ -2498,8 +2510,8 @@ msgid "Слишком длинный адрес"
 msgstr ""
 
 #: screens/HowToOrder/HowToOrder.connected.tsx:29
+#: screens/MenuHome/MenuHome.connected.tsx:161
 #: screens/MenuHome/MenuHome.connected.tsx:162
-#: screens/MenuHome/MenuHome.connected.tsx:163
 msgid "Служба поддержки"
 msgstr "Qo‘llab-quvvatlash xizmati"
 
@@ -2530,7 +2542,7 @@ msgstr ""
 msgid "Сообщения"
 msgstr ""
 
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:30
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:31
 msgid "Сортировать"
 msgstr ""
 
@@ -2590,19 +2602,19 @@ msgid "Спросите у продавца"
 msgstr ""
 
 #: screens/Home/hooks/useHomeCustomText.ts:33
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:42
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:43
 msgid "Срочно"
 msgstr ""
 
 #: components/Modal/SortingModal/SortingModal.connected.tsx:30
 #: screens/advertisement-screen/hooks/useAdvertisementSortLabels.ts:17
 #: screens/advertisement-screen/hooks/useAdvertisementSortLabels.ts:29
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:62
 #: screens/Payments/Payments.connected.tsx:166
 #: screens/Payments/Payments.connected.tsx:175
 msgid "Старые"
 msgstr ""
 
+#: screens/HomeSubcategories/HomeSubcategories.connected.tsx:167
 #: screens/NotFound/NotFound.connected.tsx:15
 msgid "Страница не найдена"
 msgstr ""
@@ -2647,7 +2659,7 @@ msgid "Товар недоступен"
 msgstr ""
 
 #: screens/Home/hooks/useHomeCustomText.ts:34
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:43
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:44
 msgid "Топ"
 msgstr ""
 
@@ -2660,7 +2672,7 @@ msgstr ""
 msgid "Точку на карте можно сменить тапом по карте."
 msgstr ""
 
-#: screens/MenuHome/MenuHome.connected.tsx:64
+#: screens/MenuHome/MenuHome.connected.tsx:63
 msgid "Тоҷикӣ"
 msgstr ""
 
@@ -2681,8 +2693,8 @@ msgid "Уведомление"
 msgstr ""
 
 #: screens/Chats/hooks/useChatsCopy.ts:36
-#: screens/Home/hooks/useHomeHeaderActions.ts:32
-#: screens/HomeSubcategories/hooks/useHomeHeaderActions.ts:32
+#: screens/Home/hooks/useHomeHeaderActions.ts:23
+#: screens/HomeSubcategories/hooks/useHomeHeaderActions.ts:23
 #: screens/Notifications/hooks/useNotificationsScreenCopy.ts:13
 #: screens/Profile/hooks/useProfileCustomText.ts:53
 msgid "Уведомления"
@@ -2762,7 +2774,7 @@ msgid "Укажите email"
 msgstr ""
 
 #: screens/CreateListing/hooks/useCreateListingCustomText.ts:160
-#: screens/CreateListing/hooks/usePublishListing.ts:226
+#: screens/CreateListing/hooks/usePublishListing.ts:161
 msgid "Укажите адрес на карте"
 msgstr ""
 
@@ -2826,7 +2838,7 @@ msgid "Фильтр чатов"
 msgstr ""
 
 #: screens/CategoryFilters/CategoryFilters.connected.tsx:175
-#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:31
+#: screens/HomeSubcategories/hooks/useHomeCustomText.ts:32
 msgid "Фильтры"
 msgstr ""
 
@@ -2950,7 +2962,7 @@ msgstr ""
 msgid "Юридическое название компании"
 msgstr ""
 
-#: screens/MenuHome/MenuHome.connected.tsx:117
+#: screens/MenuHome/MenuHome.connected.tsx:116
 msgid "Язык"
 msgstr "Til"
 

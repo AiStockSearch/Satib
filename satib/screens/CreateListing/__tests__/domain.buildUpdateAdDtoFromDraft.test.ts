@@ -63,6 +63,33 @@ describe('buildUpdateAdDtoFromDraft', () => {
     }
   });
 
+  it('skips local photos without upload ref and still builds payload (partial photoOrder)', () => {
+    const draft: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      title: '0123456789012345',
+      categoryId: 'cat',
+      description: '01234567890123456789012345678901234567890',
+      location: {
+        latitude: 41,
+        longitude: 69,
+        addressLabel: 'Addr',
+        cityName: 'Ташкент',
+      },
+      photoIds: [`${LISTING_REMOTE_PHOTO_ID_PREFIX}a`, 'local-missing-upload'],
+      mediaById: {},
+    };
+    const res = buildUpdateAdDtoFromDraft({
+      draft,
+      settings,
+      resolvedLocation: { country_code: 'UZ', region_code: 'tashkent' } as any,
+      uploadedById: {},
+    });
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.payload.photoOrder).toEqual(['a']);
+    }
+  });
+
   it('uses uploaded ref for local photo id', () => {
     const draft: ListingWizardDraft = {
       ...initialListingWizardDraft,

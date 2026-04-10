@@ -365,5 +365,139 @@ describe('usePublishListing', () => {
     expect(result.current.state.status).toBe('failed');
     expect(result.current.state.errorMessage).toBe('missing_uploader');
   });
+
+  it('edit/republish: partial upload failure still runs persist (FU-PERSIST-1)', async () => {
+    const runPersistPhase = jest.fn(async (_input: RunListingAdPersistPhaseInput) => ({ kind: 'success' as const }));
+
+    const p1 = createLocalMediaItem({
+      kind: 'photo',
+      localUri: 'file://p1.jpg',
+      meta: { kind: 'photo', uri: 'file://p1.jpg' },
+    });
+    const p2 = createLocalMediaItem({
+      kind: 'photo',
+      localUri: 'file://p2.jpg',
+      meta: { kind: 'photo', uri: 'file://p2.jpg' },
+    });
+    const state: ListingWizardState = {
+      ...initialListingWizardState,
+      stepIndex: 6,
+      draft: {
+        ...initialListingWizardState.draft,
+        title: '0123456789012345',
+        description: '01234567890123456789012345678901234567890',
+        categoryId: 'cat',
+        location: { latitude: 41, longitude: 69, addressLabel: 'Addr', cityName: 'Ташкент' },
+        photoIds: [p1.id, p2.id],
+        videoIds: [],
+        mediaById: { [p1.id]: p1, [p2.id]: p2 },
+      },
+    };
+
+    const partialResult = {
+      kind: 'blocked_upload_partial' as const,
+      mergedUploadedById: {
+        [p1.id]: { serverId: 's1', kind: 'photo' as const },
+      },
+      publishMerge: {
+        uploadedById: { [p1.id]: { serverId: 's1', kind: 'photo' as const } },
+        failedById: { [p2.id]: 'net' },
+      },
+      uploadBatchLog: { totalCount: 2, uploadedCount: 1, failedCount: 1 },
+    };
+
+    const wrapper = ({ children }: { children: React.ReactNode }) => (
+      <LinguiProvider>
+        <CreateListingFlowProvider flowMode="edit" sourceAdId="ad-partial-1" initialWizardState={state}>
+          {children}
+        </CreateListingFlowProvider>
+      </LinguiProvider>
+    );
+
+    const { result } = renderHook(
+      () =>
+        usePublishListing({
+          settings: { market: 'uz', locale: 'ru', versionById: 1, versionTree: '1' } as any,
+          /** В Jest дефолтный uploader отключён; guard `missing_uploader` требует uploadOne при локальных фото. */
+          uploadOne: async (item) => ({ serverId: `mock-${item.id}`, kind: item.kind }),
+          runListingAdMediaPhases: async () => partialResult,
+          runPersistPhase,
+        }),
+      { wrapper },
+    );
+
+    await act(async () => {
+      await result.current.publish();
+    });
+
+    expect(runPersistPhase).toHaveBeenCalledTimes(1);
+    expect(runPersistPhase.mock.calls[0]![0].intent).toEqual({ kind: 'update', adId: 'ad-partial-1' });
+    expect(runPersistPhase.mock.calls[0]![0].uploadedById[p1.id]?.serverId).toBe('s1');
+    expect(result.current.state.status).toBe('success');
+    expect(result.current.state.failedById[p2.id]).toBe('net');
+  });
+
+  it('create flow: partial upload failure does not run persist', async () => {
+    const runPersistPhase = jest.fn(async (_input: RunListingAdPersistPhaseInput) => ({ kind: 'success' as const }));
+
+    const p1 = createLocalMediaItem({
+      kind: 'photo',
+      localUri: 'file://p1.jpg',
+      meta: { kind: 'photo', uri: 'file://p1.jpg' },
+    });
+    const p2 = createLocalMediaItem({
+      kind: 'photo',
+      localUri: 'file://p2.jpg',
+      meta: { kind: 'photo', uri: 'file://p2.jpg' },
+    });
+    const state: ListingWizardState = {
+      ...initialListingWizardState,
+      stepIndex: 6,
+      draft: {
+        ...initialListingWizardState.draft,
+        title: '0123456789012345',
+        description: '01234567890123456789012345678901234567890',
+        categoryId: 'cat',
+        location: { latitude: 41, longitude: 69, addressLabel: 'Addr', cityName: 'Ташкент' },
+        photoIds: [p1.id, p2.id],
+        videoIds: [],
+        mediaById: { [p1.id]: p1, [p2.id]: p2 },
+      },
+    };
+
+    const partialResult = {
+      kind: 'blocked_upload_partial' as const,
+      mergedUploadedById: { [p1.id]: { serverId: 's1', kind: 'photo' as const } },
+      publishMerge: {
+        uploadedById: { [p1.id]: { serverId: 's1', kind: 'photo' as const } },
+        failedById: { [p2.id]: 'net' },
+      },
+      uploadBatchLog: { totalCount: 2, uploadedCount: 1, failedCount: 1 },
+    };
+
+    const wrapper = ({ children }: { children: React.ReactNode }) => (
+      <LinguiProvider>
+        <CreateListingFlowProvider initialWizardState={state}>{children}</CreateListingFlowProvider>
+      </LinguiProvider>
+    );
+
+    const { result } = renderHook(
+      () =>
+        usePublishListing({
+          settings: { market: 'uz', locale: 'ru', versionById: 1, versionTree: '1' } as any,
+          runListingAdMediaPhases: async () => partialResult,
+          runPersistPhase,
+        }),
+      { wrapper },
+    );
+
+    await act(async () => {
+      await result.current.publish();
+    });
+
+    expect(runPersistPhase).toHaveBeenCalledTimes(0);
+    expect(result.current.state.status).toBe('failed');
+    expect(result.current.state.errorMessage).toBe('upload_failed');
+  });
 });
 

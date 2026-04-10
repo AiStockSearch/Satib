@@ -4,9 +4,13 @@
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
+### Build (2026-04-10) — FU-PERSIST-1 (partial upload + PATCH)
+
+- **Shipped:** `usePublishListing` — update/republish при **`blocked_upload_partial`** → **`runPersistTail`**; **`retryFailed`** — то же; **`buildUpdateAdDtoFromDraft`** — best-effort **`photoOrder`**; Lingui toast; тесты + extract/compile. **RFC:** `rfc-files-upload-images-2026-04-08.md` **FU-PERSIST-1** **[x]**.
+
 ### Sync RFC (2026-04-10) — `files-upload-images-2026-04-08` (link graph + OpenAPI ads)
 
-- **RFC:** `memory-bank/rfc/rfc-files-upload-images-2026-04-08.md` — **Document links** / **Scope** / § **Response shape** (`ad-image`); § **OpenAPI ads** (`https://dev.satib.uz/serverApi/ads/docs/swagger.json`): частичный **`PATCH /serverApi/ads/{id}`**, **`photoOrder`** optional, **create** без фото в required; § **Product priority** (объявление сохраняется, фото вторичны); **gap:** `usePublishListing` + **`blocked_upload_partial`** → persist не вызывается; микротаска **FU-PERSIST-1**, **AC7**; перекрёстная ссылка **ADR-20260410**; индекс **`rfc.md`**.
+- **RFC:** `memory-bank/rfc/rfc-files-upload-images-2026-04-08.md` — **Document links** / **Scope** / § **Response shape** (`ad-image`); § **OpenAPI ads**; § **Product priority**; микротаска **FU-PERSIST-1** / **AC7** (закрыто **`/build` 2026-04-10**); перекрёстная ссылка **ADR-20260410**; индекс **`rfc.md`**.
 - **Handoff:** `memory-bank/backend-handoff-ads-patch-photo-order-2026-04-10.md` — блок **OpenAPI (ads)** + продуктовое правило omit при падении upload.
 
 ### R&D (2026-04-10) — `files-upload-ad-image-response-id-vs-url`

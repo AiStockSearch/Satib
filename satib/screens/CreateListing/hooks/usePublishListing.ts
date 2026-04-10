@@ -254,6 +254,17 @@ export function usePublishListing(deps?: {
       }
 
       if (mediaResult.kind === 'blocked_upload_partial') {
+        if (isPatchExistingAd) {
+          uiLogWarn('listingWizard.publish.upload_batch.partial_then_persist', {
+            failedCount: mediaResult.uploadBatchLog.failedCount,
+            uploadedCount: mediaResult.uploadBatchLog.uploadedCount,
+          });
+          showBriefHintToast(
+            i18n._(t`Не удалось загрузить часть фото. Объявление всё равно будет сохранено.`),
+          );
+          await runPersistTail(mediaResult.mergedUploadedById);
+          return;
+        }
         dispatch({ type: 'PUBLISH_FAIL', message: 'upload_failed' });
         showBriefHintToast(i18n._(t`Не удалось загрузить часть медиа`));
         uiLogWarn('listingWizard.publish.upload_batch.failed', {
@@ -343,6 +354,25 @@ export function usePublishListing(deps?: {
       }
 
       if (mediaResult.kind === 'blocked_upload_partial') {
+        if (!merged) {
+          uiLogWarn('listingWizard.publish.retry_failed.merge_missing', {});
+          dispatch({ type: 'PUBLISH_FAIL', message: 'upload_failed' });
+          return;
+        }
+        if (isPatchExistingAd) {
+          uiLogWarn('listingWizard.publish.retry_failed.partial_then_persist', {
+            failedCount: mediaResult.uploadBatchLog.failedCount,
+          });
+          showBriefHintToast(
+            i18n._(t`Не удалось загрузить часть фото. Объявление всё равно будет сохранено.`),
+          );
+          const fullUploadedById: Record<LocalMediaItemId, UploadedMediaRef> = {
+            ...publishState.uploadedById,
+            ...merged.uploadedById,
+          };
+          await runPersistTail(fullUploadedById);
+          return;
+        }
         dispatch({ type: 'PUBLISH_FAIL', message: 'upload_failed' });
         return;
       }
@@ -364,6 +394,8 @@ export function usePublishListing(deps?: {
   }, [
     concurrency,
     dispatch,
+    i18n,
+    isPatchExistingAd,
     items,
     listingAdMediaPorts,
     publishState.failedById,

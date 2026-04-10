@@ -1,7 +1,7 @@
 # RFC: Upload изображений на сервер (avatar / ad-image / review-image) — единый контракт и wiring в mobile
 
 **Date:** 2026-04-08  
-**Updated:** 2026-04-10 (`/sync_rfc`: OpenAPI ads `PATCH /ads/{id}`, приоритет persist над фото, gap `usePublishListing`)  
+**Updated:** 2026-04-10 (`/build` FU-PERSIST-1: partial upload + PATCH для edit/republish; DTO **`photoOrder`** best-effort)  
 **Task ID:** `files-upload-images-2026-04-08`  
 **Status:** draft (mobile: `filesApi` + publish wiring — **есть**; **блокер:** контракт ответа `ad-image`/`review-image` на dev — см. § Backend)  
 **Owner:** mobile (Satib RN)
@@ -177,11 +177,12 @@ export type UploadFileResponseDto = {
 3. **При частичном или полном провале upload новых фото** в режиме **edit/republish**: целевое поведение — **выполнить PATCH** с полями черновика; **`photoOrder`** формировать **только** из **известных** server id (уже remote с сервера + успешно загруженные в этой сессии); при отсутствии любых новых id — **не слать** `photoOrder` (семантика **omit** — см. **`backend-handoff-ads-patch-photo-order-2026-04-10.md`**), чтобы сервер **не очищал** галерею из‑за ошибки upload.
 4. **UX:** допустимы предупреждающий toast/баннер «фото не обновились, объявление сохранено» + возможность **Retry** только для медиа (существующий **`retryFailed`**).
 
-### As-implemented gap (mobile)
+### As-implemented (mobile, после FU-PERSIST-1)
 
-В **`usePublishListing.publish`** (и **`retryFailed`** при **`blocked_upload_partial`**) выполняется **ранний выход** с **`PUBLISH_FAIL`** **без** вызова **`runPersistTail`** / **`runListingAdPersistPhase`**. Это **блокирует PATCH** при любой ошибке batch upload, **включая** случай, когда **все** новые фото упали, хотя **текст объявления** можно было бы сохранить — **расходится** с OpenAPI и п.1–3 выше.
-
-**Следующий `/build`:** для **`intent.kind === 'update'`** (и по продуктовому решению для **create**, если нет обязательных новых фото) — при **`blocked_upload_partial`** вызывать persist с **best-effort** **`mergedUploadedById`**; не трактовать upload-only сбой как полный запрет на PATCH. Детали merge **`photoOrder`** — в **`buildUpdateAdDtoFromDraft`** / handoff.
+- **`usePublishListing.publish`:** при **`blocked_upload_partial`** и **edit|republish** (`isPatchExistingAd`) вызывается **`runPersistTail(mergedUploadedById)`**, toast-предупреждение, лог **`listingWizard.publish.upload_batch.partial_then_persist`**; **`failedById`** сохраняется для **Retry**.
+- **`retryFailed`:** при **`blocked_upload_partial`** и **update** — persist с полным merge **`uploadedById`**.
+- **`create`:** при **`blocked_upload_partial`** по-прежнему **ранний fail** (без persist) — см. Open Questions п.6.
+- **`buildUpdateAdDtoFromDraft`:** локальные фото без upload ref **пропускаются** в **`photoOrder`** (не **`missing_photo_ref`**).
 
 ## Data Flow
 
@@ -282,7 +283,7 @@ Same as avatar, but `target: { type: 'review-image', reviewId }`.
   - input: `LocalMediaItem`
   - output: `UploadedListingMediaRef`
 - [x] Ensure `uploadOne` provides correct `UploadFileTarget` (`ad-image`) and passes mime/size if needed.
-- [ ] **FU-PERSIST-1** — `usePublishListing`: при **`intent.kind === 'update'`** и **`blocked_upload_partial`** (или эквивалент «есть failed upload, но DTO текста валиден») — вызвать **`runPersistTail`**; toast предупреждение о медиа; **`photoOrder`** только из известных server id / omit (handoff).
+- [x] **FU-PERSIST-1** — `usePublishListing`: при **`intent.kind === 'update'`** и **`blocked_upload_partial`** — вызов **`runPersistTail`** + toast; **`retryFailed`** — persist при partial для update; **`buildUpdateAdDtoFromDraft`** — skip локальных без ref в **`photoOrder`** (`/build` 2026-04-10).
 - [ ] Add/extend tests (по мере приоритета):
   - publish double-tap lock → only one upload invocation
   - partial batch fail → **PATCH всё же ушёл** (update) + retry only failed для медиа
