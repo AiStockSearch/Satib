@@ -4,6 +4,10 @@
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
+### R&D (2026-04-10) — `payments-search-sort-modal-local-backend-validation`
+
+- **R&D:** `memory-bank/creative/rnd-payments-search-sort-modal-local-backend-validation-2026-04-10.md` — **conclusion:** Option 2 (гибрид) — backend-validated сортировка `new/old` через `order=asc|desc` + расширенный локальный поиск в `PaymentsSearchModal` (сумма, дата, платежка, товар) + явная индикация активных критериев на экране.
+
 ### R&D (2026-04-10) — `chat-unblock-composer-archive`
 
 - **R&D:** `memory-bank/creative/rnd-chat-unblock-composer-archive-2026-04-10.md` — **conclusion:** целевой SoT — поле **`blockedByMe`** (или эквивалент) в **`ChatListItemDto`** + маппинг в UI; до бэкенда — переходный **React Query cache** после block/unblock; меню Block↔Unblock; композер только если не `blockedByMe`; архив после блока — **отдельная CTA** (не автоматически), пока продукт не решит иначе; отдельный GET статуса блокировки не нужен при наличии поля в DTO.

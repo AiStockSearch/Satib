@@ -214,6 +214,9 @@
 
 ## Active Tasks (This Sprint)
 
+- [x] **R&D: Payments — поиск по сумме/дате/платежке/товару + сортировка** [task_id: `payments-search-sort-modal-local-backend-validation-2026-04-10`; /rnd 2026-04-10; Level 1 — docs]
+  - **R&D:** `memory-bank/creative/rnd-payments-search-sort-modal-local-backend-validation-2026-04-10.md` (**conclusion:** Option 2 — гибрид: backend-validated сортировка `new/old` через `order=asc|desc` + расширенный локальный multi-field поиск в модалке + явный индикатор активного поиска на экране)
+
 - [x] **R&D → /build: чат — разблокировка, скрытие композера при блокировке, архив** [task_id: `chat-unblock-composer-archive-2026-04-10`; /rnd + **`/plan` + `/build` 2026-04-10**; Level 2]
   - **R&D:** `memory-bank/creative/rnd-chat-unblock-composer-archive-2026-04-10.md` (**conclusion:** SoT — `blockedByMe` в DTO списка/детали; interim — RQ cache; меню Block↔Unblock; условный композер; archive — отдельная CTA после блока)
   - **Handoff (backend):** расширить `ChatListItemDto` полем блокировки «я заблокировал peer» (см. R&D § Option 2); до релиза — клиентский cache-only режим с ограничениями cold start
