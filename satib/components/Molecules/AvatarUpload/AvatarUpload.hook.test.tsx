@@ -41,7 +41,7 @@ describe('useAvatarUpload', () => {
   });
 
   it('updates uri and calls onUriChange after gallery success', async () => {
-    mockPickFromGallery.mockResolvedValueOnce('file://gallery.jpg');
+    mockPickFromGallery.mockResolvedValueOnce({ uri: 'file://gallery.jpg', assetId: undefined });
     const onUriChange = jest.fn();
     const { result } = renderHook(() => useAvatarUpload({ initialUri: null, onUriChange }));
 
@@ -50,11 +50,11 @@ describe('useAvatarUpload', () => {
     });
 
     expect(result.current.uri).toBe('file://gallery.jpg');
-    expect(onUriChange).toHaveBeenCalledWith('file://gallery.jpg');
+    expect(onUriChange).toHaveBeenCalledWith('file://gallery.jpg', { assetId: undefined });
   });
 
   it('updates uri and calls onUriChange after camera success', async () => {
-    mockTakeFromCamera.mockResolvedValueOnce('file://camera.jpg');
+    mockTakeFromCamera.mockResolvedValueOnce({ uri: 'file://camera.jpg', assetId: undefined });
     const onUriChange = jest.fn();
     const { result } = renderHook(() => useAvatarUpload({ initialUri: null, onUriChange }));
 
@@ -63,7 +63,7 @@ describe('useAvatarUpload', () => {
     });
 
     expect(result.current.uri).toBe('file://camera.jpg');
-    expect(onUriChange).toHaveBeenCalledWith('file://camera.jpg');
+    expect(onUriChange).toHaveBeenCalledWith('file://camera.jpg', { assetId: undefined });
   });
 
   it('does not update uri when picker returns null', async () => {

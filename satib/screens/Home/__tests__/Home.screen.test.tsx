@@ -102,6 +102,7 @@ const baseCopy: HomeViewProps['copy'] = {
   initialLoadingSubtitle: 'Не надо печалиться, мы уже работаем над этим делом и готовим списки для отображения',
   emptyTitle: 'Пусто',
   emptySubtitle: 'Пока ничего нет',
+  emptyActionTestID: 'home-empty-retry-button',
 };
 
 const baseHeaderCopy: HomeViewProps['headerCopy'] = {
@@ -153,13 +154,13 @@ describe('HomeView (Home.screen)', () => {
 
   it('shows fullscreen loader during initial loading', () => {
     const { getByTestId, queryByTestId } = renderHomeView({ isInitialLoading: true });
-    expect(getByTestId('home-loading-state')).toBeTruthy();
+    expect(getByTestId('screen-overlay-initial-loading')).toBeTruthy();
     expect(queryByTestId('home-main-section-list')).toBeTruthy();
   });
 
   it('shows global empty state when all blocks are empty', () => {
     const { getByTestId, queryByTestId } = renderHomeView({ isAllEmpty: true });
-    expect(getByTestId('home-global-empty-state')).toBeTruthy();
+    expect(getByTestId('screen-overlay-empty')).toBeTruthy();
     expect(queryByTestId('home-main-section-list')).toBeTruthy();
   });
 
@@ -168,8 +169,8 @@ describe('HomeView (Home.screen)', () => {
       isInitialLoading: true,
       isAllEmpty: true,
     });
-    expect(getByTestId('home-loading-state')).toBeTruthy();
-    expect(queryByTestId('home-global-empty-state')).toBeNull();
+    expect(getByTestId('screen-overlay-initial-loading')).toBeTruthy();
+    expect(queryByTestId('screen-overlay-empty')).toBeNull();
   });
 
   it('calls onRetryAll when user taps global empty retry button', () => {

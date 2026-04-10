@@ -113,17 +113,16 @@ function withAppProviders(ui: React.ReactElement) {
 type FixtureFn = React.ComponentType;
 
 describe('Cosmos · сценарий «Home: аккордеон, карточки офферов, секции»', () => {
-  it('HomeAccordionBlock Default рендерит карусель-мок', () => {
+  it('HomeAccordionBlock Default рендерит оболочку блока (карусель отключена в компоненте)', () => {
     const Default = homeAccordionFixtures.Default as FixtureFn;
     const { getByTestId } = render(<Default />);
-    expect(getByTestId('reanimated-carousel-mock')).toBeTruthy();
+    expect(getByTestId('home-accordion-block')).toBeTruthy();
   });
 
-  it('HomeAccordionBlock WithTitle: блок на месте (title в фикстуре пока не прокинут в разметку карусели)', () => {
+  it('HomeAccordionBlock WithTitle: блок на месте', () => {
     const WithTitle = homeAccordionFixtures.WithTitle as FixtureFn;
     const { getByTestId } = render(<WithTitle />);
     expect(getByTestId('home-accordion-block')).toBeTruthy();
-    expect(getByTestId('reanimated-carousel-mock')).toBeTruthy();
   });
 
   it('HomeAccordionBlock WithChildren: слот под каруселью', () => {
@@ -185,7 +184,7 @@ describe('Cosmos · сценарий «маркетинг, контакты, п�
     const keys = Object.keys(settingsCheckboxFixtures);
     expect(keys.length).toBeGreaterThan(0);
     const Comp = settingsCheckboxFixtures[keys[0] as keyof typeof settingsCheckboxFixtures] as FixtureFn;
-    expect(() => render(<Comp />)).not.toThrow();
+    expect(() => render(withAppProviders(<Comp />))).not.toThrow();
   });
 
   it('IllustratedEmptyState Default по testID', () => {

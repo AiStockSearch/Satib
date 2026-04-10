@@ -6,8 +6,9 @@ describe('listingWizardState', () => {
     expect(clampStepIndex(-999)).toBe(0);
     expect(clampStepIndex(0)).toBe(0);
     expect(clampStepIndex(3)).toBe(3);
-    const last = (LISTING_WIZARD_STEP_COUNT - 1) as 6;
-    expect(clampStepIndex(6)).toBe(last);
+    const last = LISTING_WIZARD_STEP_COUNT - 1;
+    expect(clampStepIndex(6)).toBe(6);
+    expect(clampStepIndex(last)).toBe(last);
     expect(clampStepIndex(100)).toBe(last);
   });
 });

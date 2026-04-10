@@ -50,6 +50,7 @@ export const AppStateSurface = memo(function AppStateSurface({
       mode='empty'
       title={title ?? ''}
       subtitle={subtitle ?? ''}
+      action={retryAction}
       testID={testID ?? 'app-state-surface-empty'}
       illustration={illustration}
     />
