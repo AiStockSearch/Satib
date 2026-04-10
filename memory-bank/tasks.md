@@ -187,6 +187,7 @@
   - **ADR (Accepted):** `memory-bank/decisions/adr-20260410-search-ads-list-query-validation.md`
   - **RFC:** `memory-bank/rfc/rfc-home-subcategories-ads-display-2026-04-09.md` (контракт `/search/ads` + follow-up § sort/filter)
   - **R&D:** `memory-bank/creative/rnd-home-listings-sort-filter-backend-validation-2026-04-10.md`
+  - **R&D (UX — индикатор сортировки на toolbar):** `memory-bank/creative/rnd-home-subcategories-sort-toolbar-active-indicator-2026-04-10.md` — **conclusion:** Option 1 — `sortToolbarActive` из Connected (`new`/`old` ↔ ненулевой backend sort) + метка через `rightSlot`/variant; Option 2 — расширить `CtaButton` при ≥2–3 экранах; при реализации — сброс `selectedSortId` в `null` на `reset`.
   - **Problem (исходный):** публичные курсорные ленты должны иметь **единый канон** sort/filter в query: сервер отклоняет невалидные параметры (400 + structured body); клиент включает **все** параметры выдачи в **queryKey** React Query. **Решено в v1:** фильтры из `CategoryFilters` маппятся в `searchAds`/`getAds` на `HomeSubcategories`; парсер 400 — `parseSearchAdsListValidationError`.
   - **Goal (DoD):**
     - OpenAPI/Swagger или backend-handoff: задокументированы `sort` (enum), продуктовые фильтры (имена query), формат **400** (код/поле).

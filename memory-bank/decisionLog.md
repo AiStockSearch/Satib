@@ -4,6 +4,10 @@
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
+### R&D (2026-04-10) — `home-subcategories-sort-toolbar-active-indicator`
+
+- **R&D:** `memory-bank/creative/rnd-home-subcategories-sort-toolbar-active-indicator-2026-04-10.md` — **conclusion:** индикатор «сортировка применена» = `sortId` даёт ненулевой backend sort (`new`/`old`); v1 — флаг из Connected + композиция (`CtaButton` `rightSlot` или смена variant); при массовом reuse toolbar — опционально расширить `CtaButton`; при сбросе в UI-state — `null`, не строка `reset`.
+
 ### R&D (2026-04-10) — `home-listings-sort-filter-backend-validation`
 
 - **R&D:** `memory-bank/creative/rnd-home-listings-sort-filter-backend-validation-2026-04-10.md` — **conclusion:** Option 1 — канонические query-параметры + OpenAPI enum + HTTP 400 с structured error; sort/filter в React Query keys для курсорных лент; Option 3 (capabilities endpoint) — если опции зависят от категории; ADR-20260323 остаётся про исторический client-sort для локального каталога, не противоречит серверному канону для `searchAds`.
