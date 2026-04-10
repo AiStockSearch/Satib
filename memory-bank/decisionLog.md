@@ -28,6 +28,14 @@
 
 - **ADR:** [ADR-20260410-search-ads-list-query-validation](decisions/adr-20260410-search-ads-list-query-validation.md) — публичные курсорные ленты (`GET /search/ads`, при согласовании `GET /ads`): канон sort/filter в query + OpenAPI + серверная валидация и 400; на клиенте полный набор параметров в React Query `queryKey`; опционально capabilities-endpoint позже; ADR-20260323 сохраняет зону `Advertisement`/локальный каталог.
 
+### Reflect (2026-04-10) — batch: LIST-IND + LIST + CL-US
+
+- **Reflection:** `memory-bank/reflection/reflection-home-subcategories-sort-toolbar-active-indicator-2026-04-10.md` — индикатор сортировки на toolbar (`HomeSubcategories`).
+- **Reflection:** `memory-bank/reflection/reflection-home-listings-sort-filter-backend-validation-2026-04-10.md` — серверный канон sort/filter + клиентский wiring.
+- **Reflection:** `memory-bank/reflection/reflection-create-listing-edit-update-backend-sync-2026-04-10.md` — `retryFailed` → persist, handoff `photoOrder`.
+- **ADR:** [ADR-20260410-create-listing-publish-retry-persist-tail](decisions/adr-20260410-create-listing-publish-retry-persist-tail.md) — единый persist-хвост после медиа, включая `retryFailed` (2026-04-10)
+- **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-home-listings-sort-filter-backend-validation-2026-04-10.md`
+
 ### Sync RFC (2026-04-10) — `home-subcategories-ads-display-2026-04-09`
 
 - **RFC:** `memory-bank/rfc/rfc-home-subcategories-ads-display-2026-04-09.md` — обновлены **Document links**, **Architecture Decisions**, блок контракта запроса (`sort` + follow-up ADR-20260410/R&D); в **ADR-20260410** добавлена обратная ссылка на RFC.

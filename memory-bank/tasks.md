@@ -212,7 +212,8 @@
   - [x] **LIST-IND-M3** `mobile` — UI метки в toolbar. **Build (2026-04-10):** `SortToolbarActiveDot` (`highlightPrimary`), `CtaButton` `rightSlot`.  
   - [x] **LIST-IND-M4** `tests` — RNTL + pure helper Jest. **Build (2026-04-10):** `isHomeSubcategoriesSortAppliedToQuery.test.ts`, `Home.screen.test`, `HomeBlocksRenderers.test`; `AppRestyleProvider` в фикстуре Cosmos + RNTL; `Home.connected.test` — green.  
 
-  **Planning:** ✅ 2026-04-10 (`/plan`).
+  **Planning:** ✅ 2026-04-10 (`/plan`).  
+  **Reflect (2026-04-10):** `memory-bank/reflection/reflection-home-subcategories-sort-toolbar-active-indicator-2026-04-10.md`
 
 - [x] **Листинги: сортировка/фильтры + серверная валидация query (`/search/ads`, зеркально `/ads`)**  
   [task_id: `home-listings-sort-filter-backend-validation-2026-04-10`; **PLAN 2026-04-10**; **Level 3** — mobile + контракт API / handoff backend] — **LIST-A1…M6 + LIST-B1 (docs/client)** ✅ 2026-04-10; staging API — §9 handoff.
@@ -259,6 +260,8 @@
   - `GET …/capabilities` (R&D Option 3).
   - Синхронизация с repo-wide `tsc` (см. § Backlog).
 
+  **Reflect (2026-04-10):** `memory-bank/reflection/reflection-home-listings-sort-filter-backend-validation-2026-04-10.md` · **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-home-listings-sort-filter-backend-validation-2026-04-10.md`
+
 - [x] **CreateListing — сохранение правок объявления (PATCH) и расхождения с бэкендом** *(v1 — CL-US-M1…D1 ✅ 2026-04-10; follow-up — § Follow-up ниже)*  
   [task_id: `create-listing-edit-update-backend-sync-2026-04-10`; **PLAN 2026-04-10**; Level 2 — client-first + docs; follow-up MA-RP / API отдельно]  
   - **R&D:** `memory-bank/creative/rnd-create-listing-edit-update-backend-sync-2026-04-10.md` — **conclusion:** Option 1 → Option 2 → Option 3 по мере необходимости.  
@@ -288,13 +291,14 @@
   - **CL-US-E1:** отдельный toast / log field для **`update.success`** vs create (продукт).  
   - **Option 3:** контракт ответа PATCH на стороне сервера.  
 
-  **Planning:** ✅ 2026-04-10 (`/plan`).
+  **Planning:** ✅ 2026-04-10 (`/plan`).  
+  **Reflect (2026-04-10):** `memory-bank/reflection/reflection-create-listing-edit-update-backend-sync-2026-04-10.md` · **ADR:** `memory-bank/decisions/adr-20260410-create-listing-publish-retry-persist-tail.md`
 
 - [x] **Menu: подключить меню + категории/подкатегории + сервисные страницы**  
   [task_id: `menu-stack-navigation-2026-04-09`; **`/generate_rfc` 2026-04-09**; **`/sync_rfc` 2026-04-09**; Level 2]
   - **RFC:** `memory-bank/rfc/rfc-menu-stack-navigation-2026-04-09.md`
   - **DoD:** меню открывается с Home (action рядом с bell), есть переходы на существующие страницы; категории/подкатегории — отдельные страницы стека; отсутствующие пункты → единый Placeholder; RNTL smoke на MenuHome + Placeholder.
-  - **Build (2026-04-09):** таргетный Jest по меню ✅; общий `pnpm -C satib exec tsc --noEmit` ❌ из‑за repo-wide ошибок (см. § Backlog: “Satib: починить repo-wide tsc --noEmit”).
+  - **Build (2026-04-09):** таргетный Jest по меню ✅. **2026-04-10:** `pnpm -C satib exec tsc --noEmit` ✅ (см. § Backlog — пункт repo-wide tsc закрыт).
   - **Reflect (2026-04-09):**
     - Reflection: `memory-bank/reflection/reflection-menu-stack-navigation-2026-04-09.md`
     - ADR: `memory-bank/decisions/adr-20260409-menu-stack-navigation.md`
@@ -1727,7 +1731,7 @@
 
 ## Backlog (Future Sprints)
 
-- [ ] [high] [discovered-by: rnd 2026-04-10] **Листинги: единые сортировка/фильтры + серверная валидация** — перенесено в § **Active Tasks** → **`home-listings-sort-filter-backend-validation-2026-04-10`** (микротаски **LIST-*** , execution queue).
+- [x] [high] [discovered-by: rnd 2026-04-10] **Листинги: единые сортировка/фильтры + серверная валидация** — закрыто в § **Active Tasks** → **`home-listings-sort-filter-backend-validation-2026-04-10`**; **reflect** 2026-04-10.
 
 - [ ] [high] [discovered-by: rnd 2026-04-10] **`POST /files/upload` (`ad-image`): ответ 201 с телом только `{ url }` — клиент падает с `Upload response missing id`, batch `uploadedCount: 0`** (логи `dev.satib.uz`). **R&D:** `memory-bank/creative/rnd-files-upload-ad-image-response-id-vs-url-2026-04-10.md` (**conclusion:** целевое — backend возвращает `id`; до релиза API — spike «id из URL» только при подтверждённом правиле; `url` как surrogate для `photoOrder` без контракта — не делать). Scope: `mobile` | `api` | `CreateListing`.
 
