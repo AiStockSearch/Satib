@@ -3718,3 +3718,22 @@ Moving into requirements gathering phase.
   - Added: `satib/cosmos/scx-w8-details-screen.fixture.test.tsx` (Jest smoke mount for key variants).
 - Validation:
   - `pnpm -C satib test --runTestsByPath cosmos/scx-w8-details-screen.fixture.test.tsx` ✅
+
+## Build Update (2026-04-10, CH-UB-M1..M8 — chat unblock + composer hide + archive CTA)
+
+- Task: `chat-unblock-composer-archive-2026-04-10`
+- Mobile / API:
+  - Added `blockedByMe?: boolean` to `ChatListItemDto`.
+  - Added block state cache helpers: `chatBlockedByMeQueryKey`, `readChatBlockedByMe`, `writeChatBlockedByMe` (`satib/api/chats/chatsBlockedByMeQuery.ts`).
+  - `blockUser` / `unblockUser` typed to `BlockResponseDto`.
+  - Chats hub now propagates `blockedByMe` into `ChatDialog` navigation params.
+  - Navigation types extended: `ChatDialog` and `OpenChatDialogParams` include optional `blockedByMe`.
+  - `ChatDialog.connected`: dynamic menu action (Block/Unblock), new `unblockMutation`, local/cache sync for blocked state, `showComposer: !effectiveBlockedByMe`.
+  - `ChatDialog.screen`: composer rendered conditionally via `showComposer` (ADR-20260405 respected; no empty KAV wrapper with hidden composer).
+  - Block success `StatusModal` now has secondary CTA `В архив` wired to existing archive flow.
+- Tests:
+  - Added `satib/api/chats/chatsBlockedByMeQuery.test.ts`.
+  - Updated `chatListVmMapper.test.ts`, `ChatDialog.connected.test.tsx`, `ChatDialog.screen.test.tsx`.
+  - Targeted run: `pnpm -C satib test -- "chatsBlockedByMeQuery.test|chatListVmMapper.test|ChatDialog.connected.test|ChatDialog.screen.test" --no-cache` ✅ (4 suites, 18 tests).
+- i18n:
+  - `pnpm -C satib exec lingui extract && lingui compile` ✅.

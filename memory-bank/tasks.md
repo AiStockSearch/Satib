@@ -214,7 +214,7 @@
 
 ## Active Tasks (This Sprint)
 
-- [ ] **R&D → /build: чат — разблокировка, скрытие композера при блокировке, архив** [task_id: `chat-unblock-composer-archive-2026-04-10`; /rnd + **`/plan` 2026-04-10**; Level 2]
+- [x] **R&D → /build: чат — разблокировка, скрытие композера при блокировке, архив** [task_id: `chat-unblock-composer-archive-2026-04-10`; /rnd + **`/plan` + `/build` 2026-04-10**; Level 2]
   - **R&D:** `memory-bank/creative/rnd-chat-unblock-composer-archive-2026-04-10.md` (**conclusion:** SoT — `blockedByMe` в DTO списка/детали; interim — RQ cache; меню Block↔Unblock; условный композер; archive — отдельная CTA после блока)
   - **Handoff (backend):** расширить `ChatListItemDto` полем блокировки «я заблокировал peer» (см. R&D § Option 2); до релиза — клиентский cache-only режим с ограничениями cold start
   - **Follow-up эпика чатов:** зафиксировать в `memory-bank/rfc/rfc-satib-chats-ux-sync-epic-2026-04-04.md` микротаску **CH-M16** при следующем **`/sync_rfc`** (не блокер для `/build`)
@@ -258,14 +258,14 @@
 
   ### Execution queue (строго по порядку для `/build`)
 
-  1. [ ] **CH-UB-M1** `api` — Опциональное **`blockedByMe?: boolean`** в `ChatListItemDto`; парсинг без поломки, если бэкенд ещё не отдаёт. Экспорт **`chatBlockedByMeQueryKey(chatId)`** + хелперы **`readChatBlockedByMe(qc, chatId)`** / **`writeChatBlockedByMe(qc, chatId, value)`** (тонкий модуль в `satib/api/chats/`).
-  2. [ ] **CH-UB-M2** `data` — В **`blockMutation.onSuccess`**: `writeChatBlockedByMe(..., true)` + парсинг тела `BlockResponseDto.blocked` при наличии. В новой **`unblockMutation`**: `unblockUser` + onSuccess `writeChatBlockedByMe(..., false)` + `invalidateChatsOnRemoteUpdate`.
-  3. [ ] **CH-UB-M3** `chats-hub` — `ChatItemModel` + **`mapChatToVm`**: прокинуть `blockedByMe` из DTO; **`Chats.connected`**: в `onPressChat` и **`onSubmitSearchSelection`** передавать `blockedByMe: item.blockedByMe` / из DTO строки.
-  4. [ ] **CH-UB-M4** `navigation` — Расширить **`ChatDialog` params** и **`OpenChatDialogParams`** полем **`blockedByMe?: boolean`**; вызовы из других мест — без изменений (undefined).
-  5. [ ] **CH-UB-M5** `ChatDialog.connected` — Вычислить **`effectiveBlockedByMe`**: `writeChat...` из кэша **или** `route.params.blockedByMe` **или** `false` если unknown (или `?? dto` когда появится в list cache — см. M1). Меню: один пункт с id `block-user` / `unblock-user` или динамический label на один id; обработчик вызывает confirm modal для block / unblock при необходимости (unblock — подтверждение опционально по продукту, v1 можно без второй модалки). **`composerVisible: !effectiveBlockedByMe`** в props View.
-  6. [ ] **CH-UB-M6** `ChatDialog.screen` + **types** — Проп `showComposer` / `composerVisible`; условный рендер **`ChatDialogComposer`**; список сообщений **`flex:1`** без пустой KAV.
-  7. [ ] **CH-UB-M7** `modals` — Success после блокировки: **`StatusModal`** с **`secondaryButtonLabel`** «В архив» + **`onSecondaryPress`**: вызвать существующий flow архива (`archiveChatMutation` или общий handler), затем закрыть success modal; primary «Готово» — как сейчас.
-  8. [ ] **CH-UB-M8** `tests` + **i18n** — Таргетный Jest (`ChatDialog.connected`, маппер при наличии кейсов); **lingui extract/compile**; **`pnpm -C satib test`** по затронутым suites.
+  1. [x] **CH-UB-M1** `api` — Опциональное **`blockedByMe?: boolean`** в `ChatListItemDto`; парсинг без поломки, если бэкенд ещё не отдаёт. Экспорт **`chatBlockedByMeQueryKey(chatId)`** + хелперы **`readChatBlockedByMe(qc, chatId)`** / **`writeChatBlockedByMe(qc, chatId, value)`** (тонкий модуль в `satib/api/chats/`).
+  2. [x] **CH-UB-M2** `data` — В **`blockMutation.onSuccess`**: `writeChatBlockedByMe(..., true)` + парсинг тела `BlockResponseDto.blocked` при наличии. В новой **`unblockMutation`**: `unblockUser` + onSuccess `writeChatBlockedByMe(..., false)` + `invalidateChatsOnRemoteUpdate`.
+  3. [x] **CH-UB-M3** `chats-hub` — `ChatItemModel` + **`mapChatToVm`**: прокинуть `blockedByMe` из DTO; **`Chats.connected`**: в `onPressChat` и **`onSubmitSearchSelection`** передавать `blockedByMe: item.blockedByMe` / из DTO строки.
+  4. [x] **CH-UB-M4** `navigation` — Расширить **`ChatDialog` params** и **`OpenChatDialogParams`** полем **`blockedByMe?: boolean`**; вызовы из других мест — без изменений (undefined).
+  5. [x] **CH-UB-M5** `ChatDialog.connected` — Вычислить **`effectiveBlockedByMe`**: `writeChat...` из кэша **или** `route.params.blockedByMe` **или** `false` если unknown (или `?? dto` когда появится в list cache — см. M1). Меню: один пункт с id `block-user` / `unblock-user` или динамический label на один id; обработчик вызывает confirm modal для block / unblock при необходимости (unblock — подтверждение опционально по продукту, v1 можно без второй модалки). **`composerVisible: !effectiveBlockedByMe`** в props View.
+  6. [x] **CH-UB-M6** `ChatDialog.screen` + **types** — Проп `showComposer` / `composerVisible`; условный рендер **`ChatDialogComposer`**; список сообщений **`flex:1`** без пустой KAV.
+  7. [x] **CH-UB-M7** `modals` — Success после блокировки: **`StatusModal`** с **`secondaryButtonLabel`** «В архив» + **`onSecondaryPress`**: вызвать существующий flow архива (`archiveChatMutation` или общий handler), затем закрыть success modal; primary «Готово» — как сейчас.
+  8. [x] **CH-UB-M8** `tests` + **i18n** — Таргетный Jest (`ChatDialog.connected`, маппер при наличии кейсов); **lingui extract/compile**; **`pnpm -C satib test`** по затронутым suites.
 
   ### Gate (DoD)
 
