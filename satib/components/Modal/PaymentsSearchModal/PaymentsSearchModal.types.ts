@@ -1,7 +1,9 @@
+import type { PaymentsSearchCriteria } from '@/screens/Payments/Payments.types';
+
 export type PaymentsSearchModalProps = {
   visible: boolean;
-  value: string;
+  initialCriteria: PaymentsSearchCriteria;
   onClose: () => void;
-  onApply: (value: string) => void;
+  onApply: (criteria: PaymentsSearchCriteria) => void;
 };
 

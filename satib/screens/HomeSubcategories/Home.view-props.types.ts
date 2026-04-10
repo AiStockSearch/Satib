@@ -4,7 +4,7 @@ import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
 import type { HomeViewModel } from './Home.types';
 import type { HomeBlockKind } from './homeBlocksConfig';
 
-/** Per-block loading/error/empty flags for Home section list (no import from `Home.screen`). */
+/** Per-block loading/error/empty flags для SectionList (view — `HomeSubcategories.screen`). */
 export type HomeBlocksStatusMap = BlocksStatusMap<HomeBlockKind>;
 
 export type HomeCopy = {

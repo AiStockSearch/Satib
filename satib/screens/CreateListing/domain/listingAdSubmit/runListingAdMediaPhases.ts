@@ -23,6 +23,8 @@ export type RunListingAdMediaPhasesResult =
     }
   | {
       kind: 'blocked_upload_partial';
+      /** Совпадает с `publishMerge.uploadedById`; нужен для `runPersistTail` после partial batch. */
+      mergedUploadedById: Record<LocalMediaItemId, UploadedListingMediaRef>;
       publishMerge: ListingAdPublishMergePayload;
       uploadBatchLog: { totalCount: number; uploadedCount: number; failedCount: number };
     };
@@ -117,6 +119,7 @@ export async function runListingAdMediaPhases(input: RunListingAdMediaPhasesInpu
     if (Object.keys(res.failedById).length > 0) {
       return {
         kind: 'blocked_upload_partial',
+        mergedUploadedById,
         publishMerge: { uploadedById: mergedUploadedById, failedById: res.failedById },
         uploadBatchLog,
       };

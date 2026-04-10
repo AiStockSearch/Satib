@@ -8,7 +8,7 @@ import { buildDetailsParamsFromCard } from '@/navigation/buildDetailsParams';
 import { navigateToHomeSubcategories } from '@/navigation/navigateToHomeSubcategories';
 import { navigateToNotifications } from '@/navigation/navigateToNotifications';
 
-import type { HomeCategory, HomeSectionItem } from '../Home.types';
+import type { HomeCategory, HomeSectionItem } from '../HomeSubcategories.types';
 
 type HomeNavigation = NativeStackNavigationProp<HomeStackParamList>;
 type AppNavigation = NavigationProp<AppStackParamList>;

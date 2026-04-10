@@ -69,6 +69,7 @@ describe('computeRetryPublishMerge', () => {
     const baseFailed = { a: 'temp', b: 'temp' } as Record<string, string>;
     const merged = computeRetryPublishMerge(baseFailed, ['a', 'b'], {
       kind: 'blocked_upload_partial',
+      mergedUploadedById: { a: { serverId: 's1', kind: 'photo' } },
       publishMerge: {
         uploadedById: { a: { serverId: 's1', kind: 'photo' } },
         failedById: { b: 'net' },
@@ -177,7 +178,7 @@ describe('usePublishListing', () => {
 
     expect(runPersistPhase).toHaveBeenCalledTimes(1);
     expect(result.current.state.status).toBe('failed');
-    expect(result.current.state.errorMessage).toBe('api_error');
+    expect(result.current.state.errorMessage).toBe('api');
   });
 
   it('blocks unsupported uri schemes and marks them as failed', async () => {

@@ -1,5 +1,5 @@
 import React, { memo, useCallback } from 'react';
-import { ActivityIndicator, FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { SymbolView } from 'expo-symbols';
 
@@ -20,8 +20,10 @@ export const PaymentsView = memo(function PaymentsView({
   sortOptions,
   selectedSortId,
   items,
-  searchValue,
+  searchCriteria,
   searchModalVisible,
+  hasActiveSearch,
+  searchSummaryText,
   isRefreshing,
   isLoadingMore,
   onPressBack,
@@ -63,6 +65,13 @@ export const PaymentsView = memo(function PaymentsView({
           <SymbolView name='magnifyingglass' size={18} tintColor='hsla(0, 0%, 0%, 0.5)' />
         </Pressable>
       </View>
+      {hasActiveSearch ? (
+        <View style={styles.searchSummaryWrap}>
+          <Text style={styles.searchSummaryText} testID='payments-search-active-summary'>
+            {searchSummaryText}
+          </Text>
+        </View>
+      ) : null}
 
       <FlatList
         data={items}
@@ -85,7 +94,7 @@ export const PaymentsView = memo(function PaymentsView({
 
       <PaymentsSearchModal
         visible={searchModalVisible}
-        value={searchValue}
+        initialCriteria={searchCriteria}
         onClose={onCloseSearchModal}
         onApply={onApplySearch}
       />
@@ -131,5 +140,13 @@ const styles = StyleSheet.create({
     height: TAB_BAR_HEIGHT + vs(20),
   },
   separator: { height: vs(8) },
+  searchSummaryWrap: {
+    paddingHorizontal: s(16),
+    marginBottom: vs(8),
+  },
+  searchSummaryText: {
+    fontSize: s(12),
+    color: 'hsla(0, 0%, 0%, 0.6)',
+  },
 });
 

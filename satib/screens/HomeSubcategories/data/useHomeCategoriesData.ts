@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import { categoriesApi } from '@/api/categories';
 import { adsApi } from '@/api/ads';
 
-import type { HomeCategory } from '../Home.types';
+import type { HomeCategory } from '../HomeSubcategories.types';
 import { HOME_CATEGORY_LIMIT } from '../constants/homeLimits';
 import { buildHomeCategory, flattenTopLevelCategories, type CategoryTreeNode } from '../domain';
 import type { SatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';

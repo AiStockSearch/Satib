@@ -8,7 +8,8 @@ export const homeBlocksRenderersStyles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     justifyContent: 'flex-start',
-    paddingBottom: vs(10),
+    paddingBottom: vs(4),
+    paddingTop: vs(4),
   },
   subcategoriesHeaderTap: {
     flexDirection: 'row',

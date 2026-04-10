@@ -29,6 +29,8 @@ type UploadedMediaRef = {
 export type CreateListingPublishState = {
   status: PublishStatus;
   errorMessage: string | null;
+  /** HTTP-статус последней ошибки persist (create/update), если известен. */
+  persistHttpStatus: number | null;
   uploadedById: Record<LocalMediaItemId, UploadedMediaRef>;
   failedById: Record<LocalMediaItemId, string>;
 };
@@ -36,7 +38,7 @@ export type CreateListingPublishState = {
 type CreateListingPublishAction =
   | { type: 'PUBLISH_RESET' }
   | { type: 'PUBLISH_START' }
-  | { type: 'PUBLISH_FAIL'; message: string }
+  | { type: 'PUBLISH_FAIL'; message: string; persistHttpStatus?: number | null }
   | { type: 'PUBLISH_SUCCESS' }
   | {
       type: 'PUBLISH_MERGE_UPLOAD_RESULTS';
@@ -48,13 +50,18 @@ type CreateListingPublishAction =
 function reducer(_state: CreateListingPublishState, action: CreateListingPublishAction): CreateListingPublishState {
   switch (action.type) {
     case 'PUBLISH_RESET':
-      return { status: 'idle', errorMessage: null, uploadedById: {}, failedById: {} };
+      return { status: 'idle', errorMessage: null, persistHttpStatus: null, uploadedById: {}, failedById: {} };
     case 'PUBLISH_START':
-      return { ..._state, status: 'uploading', errorMessage: null };
+      return { ..._state, status: 'uploading', errorMessage: null, persistHttpStatus: null };
     case 'PUBLISH_FAIL':
-      return { ..._state, status: 'failed', errorMessage: action.message };
+      return {
+        ..._state,
+        status: 'failed',
+        errorMessage: action.message,
+        persistHttpStatus: action.persistHttpStatus ?? null,
+      };
     case 'PUBLISH_SUCCESS':
-      return { ..._state, status: 'success', errorMessage: null };
+      return { ..._state, status: 'success', errorMessage: null, persistHttpStatus: null };
     case 'PUBLISH_MERGE_UPLOAD_RESULTS':
       return {
         ..._state,
@@ -104,6 +111,7 @@ export function CreateListingFlowProvider({
   const [publishState, publishDispatch] = useReducer(reducer, {
     status: 'idle',
     errorMessage: null,
+    persistHttpStatus: null,
     uploadedById: {},
     failedById: {},
   });

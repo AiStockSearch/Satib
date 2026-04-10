@@ -18,3 +18,4 @@ export const listingStep3Copy: MediaDocumentsWizardCopy = {
   compressingLabel: 'Обработка…',
 };
 
+export default listingStep3Copy;

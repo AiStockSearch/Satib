@@ -1,6 +1,6 @@
 import type { AdListItemDto } from '@/api/ads';
 
-import type { HomeCategory, HomeSectionItem } from '../Home.types';
+import type { HomeCategory, HomeSectionItem } from '../HomeSubcategories.types';
 import { safeText } from './homeText';
 
 export type CategoryTreeNode = {

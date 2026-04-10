@@ -1,5 +1,23 @@
 import type { SortSelectOption } from '@/components/Molecules/SortSelectWithSearch';
 
+export type PaymentsSearchCriteria = {
+  amountFrom: string;
+  amountTo: string;
+  dateFrom: string;
+  dateTo: string;
+  paymentNumber: string;
+  productQuery: string;
+};
+
+export const EMPTY_PAYMENTS_SEARCH_CRITERIA: PaymentsSearchCriteria = {
+  amountFrom: '',
+  amountTo: '',
+  dateFrom: '',
+  dateTo: '',
+  paymentNumber: '',
+  productQuery: '',
+};
+
 export type PaymentItemModel = {
   id: string;
   title: string;
@@ -17,6 +35,8 @@ export type PaymentItemModel = {
   targetAdTitle?: string;
   /** Для локальной сортировки (в абсолюте, без форматирования). */
   amountValue?: number;
+  /** UTC timestamp для фильтрации по периоду. */
+  transactionTimestamp?: number;
 };
 
 export type PaymentsViewProps = {
@@ -27,15 +47,17 @@ export type PaymentsViewProps = {
   sortOptions: SortSelectOption[];
   selectedSortId: string;
   items: PaymentItemModel[];
-  searchValue: string;
+  searchCriteria: PaymentsSearchCriteria;
   searchModalVisible: boolean;
+  hasActiveSearch: boolean;
+  searchSummaryText?: string;
   isRefreshing: boolean;
   isLoadingMore: boolean;
   onPressBack: () => void;
   onSelectSorting: (id: string) => void;
   onPressSearch: () => void;
   onCloseSearchModal: () => void;
-  onApplySearch: (value: string) => void;
+  onApplySearch: (criteria: PaymentsSearchCriteria) => void;
   onPressItem: (item: PaymentItemModel) => void;
   onRefresh: () => void;
   onLoadMore: () => void;

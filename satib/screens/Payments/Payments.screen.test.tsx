@@ -5,6 +5,7 @@ import { fireEvent, render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { appRestyleThemeLight } from '@/theme/restyleTheme';
+import { EMPTY_PAYMENTS_SEARCH_CRITERIA } from './Payments.types';
 
 import { PaymentsView } from './Payments.screen';
 
@@ -88,8 +89,10 @@ function buildProps(overrides: Partial<PaymentsViewProps> = {}): PaymentsViewPro
     ],
     selectedSortId: 'new',
     items,
-    searchValue: '',
+    searchCriteria: EMPTY_PAYMENTS_SEARCH_CRITERIA,
     searchModalVisible: false,
+    hasActiveSearch: false,
+    searchSummaryText: undefined,
     onPressBack: jest.fn(),
     onSelectSorting: jest.fn(),
     onPressSearch: jest.fn(),
@@ -144,5 +147,20 @@ describe('PaymentsView', () => {
 
     fireEvent.press(getByLabelText('Назад'));
     expect(onPressBack).toHaveBeenCalledTimes(1);
+  });
+
+  it('renders active search summary when search is applied', () => {
+    const { getByTestId } = render(
+      <LinguiProvider>
+        <PaymentsView
+          {...buildProps({
+            hasActiveSearch: true,
+            searchSummaryText: 'Поиск активен: 2',
+          })}
+        />
+      </LinguiProvider>
+    );
+
+    expect(getByTestId('payments-search-active-summary')).toBeTruthy();
   });
 });

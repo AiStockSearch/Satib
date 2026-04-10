@@ -1,4 +1,4 @@
-import { mapAuthErrorToUi, parseApiError } from './httpError';
+import { isAdBlockedApiError, mapAuthErrorToUi, parseApiError } from './httpError';
 
 describe('mapAuthErrorToUi', () => {
   it('maps PHONE_REQUIRED to human-readable text', () => {
@@ -37,6 +37,24 @@ describe('parseApiError', () => {
   it('falls back to Error.message when dto is missing', () => {
     const err = new Error('network down');
     expect(parseApiError(err, 'fallback')).toEqual({ status: null, message: 'network down' });
+  });
+});
+
+describe('isAdBlockedApiError', () => {
+  it('is true for 403 and RU blocked wording', () => {
+    expect(isAdBlockedApiError(403, 'Объявление заблокировано')).toBe(true);
+  });
+
+  it('is true for 403 and EN blocked wording', () => {
+    expect(isAdBlockedApiError(403, 'Listing is blocked')).toBe(true);
+  });
+
+  it('is false for non-403', () => {
+    expect(isAdBlockedApiError(400, 'Объявление заблокировано')).toBe(false);
+  });
+
+  it('is false for 403 without blocked wording', () => {
+    expect(isAdBlockedApiError(403, 'FORBIDDEN')).toBe(false);
   });
 });
 

@@ -10,6 +10,7 @@ import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { ChatDialogScreen } from '../ChatDialog.connected';
 
 let capturedProps: any;
+const capturedStatusModalPropsByTestId: Record<string, any> = {};
 
 beforeAll(() => {
   notifyManager.setNotifyFunction((fn: () => void) => act(fn));
@@ -25,7 +26,12 @@ jest.mock('@/components/Modal/ActionModal', () => ({
   ActionModal: () => null,
 }));
 jest.mock('@/components/Modal/StatusModal', () => ({
-  StatusModal: () => null,
+  StatusModal: (props: any) => {
+    if (props?.testIDPrefix) {
+      capturedStatusModalPropsByTestId[props.testIDPrefix] = props;
+    }
+    return null;
+  },
 }));
 jest.mock('@/components/Modal/SearchableListModal', () => ({
   SearchableListModal: () => null,
@@ -93,20 +99,27 @@ jest.mock('@/api/users/useUserMeQuery', () => ({
 var mockGetMessages: jest.Mock<Promise<MessageDto[]>, [string, any?]>;
 // eslint-disable-next-line no-var
 var mockMarkMessageRead: jest.Mock;
+// eslint-disable-next-line no-var
+var mockSendMessage: jest.Mock;
+// eslint-disable-next-line no-var
+var mockUnblockUser: jest.Mock;
 
 jest.mock('@/api/chats', () => {
   const actual = jest.requireActual('@/api/chats');
   mockGetMessages = jest.fn();
   mockMarkMessageRead = jest.fn().mockResolvedValue({ ok: true, messageId: 'm1' });
+  mockSendMessage = jest.fn().mockResolvedValue({});
+  mockUnblockUser = jest.fn().mockResolvedValue({ blocked: false, peerUserId: 'u1' });
   return {
     ...actual,
     chatsApi: {
       ...actual.chatsApi,
       getMessages: (chatId: string, opts?: unknown) => mockGetMessages(chatId, opts),
       markMessageRead: (messageId: string) => mockMarkMessageRead(messageId),
+      sendMessage: (chatId: string, content: string) => mockSendMessage(chatId, content),
       patchChatState: jest.fn().mockResolvedValue({}),
       blockUser: jest.fn().mockResolvedValue({}),
-      unblockUser: jest.fn().mockResolvedValue({}),
+      unblockUser: () => mockUnblockUser(),
       bulkChatState: jest.fn().mockResolvedValue({}),
     },
   };
@@ -127,6 +140,7 @@ describe('ChatDialog.connected', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     capturedProps = undefined;
+    Object.keys(capturedStatusModalPropsByTestId).forEach((k) => delete capturedStatusModalPropsByTestId[k]);
     mockRoute.params = { title: 'Диалог из маршрута', chatId: 'c1' };
     mockRootNavigate.mockClear();
     mockGetMessages.mockResolvedValue([
@@ -264,6 +278,38 @@ describe('ChatDialog.connected', () => {
 
     await waitFor(() => expect(capturedProps).toBeTruthy());
     expect(capturedProps.showComposer).toBe(false);
+  });
+
+  it('shows blocked send modal and allows unblock on secondary action', async () => {
+    mockCanGoBack.mockReturnValue(true);
+    mockRoute.params = { title: 'T', chatId: 'c1' };
+    mockSendMessage.mockRejectedValue({
+      response: { status: 403, data: { statusCode: 403, message: 'Пользователь заблокирован', error: 'Forbidden' } },
+    });
+
+    render(<ChatDialogScreen />, { wrapper });
+
+    await waitFor(() => expect(capturedProps).toBeTruthy());
+    act(() => {
+      capturedProps.onChangeDraftMessage('тест');
+    });
+    await waitFor(() => expect(capturedProps.draftMessage).toBe('тест'));
+    act(() => {
+      capturedProps.onPressSend();
+    });
+
+    await waitFor(() => expect(mockSendMessage).toHaveBeenCalledWith('c1', 'тест'));
+    await waitFor(() => {
+      const sendModal = capturedStatusModalPropsByTestId['chat-send-error-modal'];
+      expect(sendModal?.visible).toBe(true);
+      expect(sendModal?.title).toMatch(/заблокирован/i);
+      expect(sendModal?.secondaryButtonLabel).toMatch(/Разблокировать/i);
+    });
+
+    act(() => {
+      capturedStatusModalPropsByTestId['chat-send-error-modal'].onSecondaryPress();
+    });
+    await waitFor(() => expect(mockUnblockUser).toHaveBeenCalledTimes(1));
   });
 });
 

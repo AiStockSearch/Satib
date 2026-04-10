@@ -1,17 +1,12 @@
 /// <reference types="jest" />
 
 import React from 'react';
-import { fireEvent, render, waitFor } from '@testing-library/react-native';
+import { fireEvent, render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
-import { navigateToHomeSearchOrFilters } from '@/navigation/navigateToHomeSearchOrFilters';
 import { navigateToMenuHome } from '@/navigation/navigateToMenuHome';
 
-import { HomeScreen } from '../Home.connected';
-
-const mockNavigateToHomeSearchOrFilters = navigateToHomeSearchOrFilters as jest.MockedFunction<
-  typeof navigateToHomeSearchOrFilters
->;
+import { HomeSubcategoriesEntryScreen } from '../HomeSubcategories.connected';
 
 let mockAppNavigate = jest.fn();
 const mockCanGoBack = jest.fn(() => false);
@@ -27,10 +22,6 @@ jest.mock('@react-navigation/native', () => {
     }),
   };
 });
-
-jest.mock('@/navigation/navigateToHomeSearchOrFilters', () => ({
-  navigateToHomeSearchOrFilters: jest.fn(),
-}));
 
 jest.mock('@/navigation/navigateToMenuHome', () => ({
   navigateToMenuHome: jest.fn(),
@@ -94,22 +85,6 @@ jest.mock('../hooks', () => ({
       { id: 'old', label: 'Старые' },
       { id: 'reset', label: 'Сбросить' },
     ],
-  }),
-  useHomeNotificationPushPrompt: () => ({
-    modalVisible: false,
-    modalTitle: '',
-    modalBody: '',
-    queueCurrent: 1,
-    queueTotal: 1,
-    pagerDots: null,
-    bodyPreviewSeen: false,
-    onQueuePrev: () => undefined,
-    onQueueNext: () => undefined,
-    primaryLabel: 'Перейти в ленту',
-    secondaryLabel: 'Закрыть',
-    onPrimaryPress: () => undefined,
-    onSecondaryPress: () => undefined,
-    primaryLoading: false,
   }),
   useHomeBackendViewModel: () => ({
     vm: {
@@ -235,39 +210,39 @@ function makeHomeNavigation(overrides?: Partial<{ canGoBack: () => boolean }>) {
   return { navigate, push, goBack, canGoBack };
 }
 
-describe('HomeScreen (Home.connected)', () => {
+describe('HomeSubcategoriesEntryScreen (HomeSubcategories.connected)', () => {
   beforeEach(() => {
-    mockNavigateToHomeSearchOrFilters.mockClear();
     mockCanGoBack.mockReturnValue(false);
     mockGoBack.mockClear();
     mockAppNavigate = jest.fn();
     (navigateToMenuHome as jest.MockedFunction<typeof navigateToMenuHome>).mockClear();
   });
 
-  it('guards missing categoryId: falls back to MenuHome when cannot go back', async () => {
+  it('invalid route: primary CTA calls MenuHome when stack cannot go back', () => {
     const homeNav = makeHomeNavigation({ canGoBack: () => false });
-    mockCanGoBack.mockReturnValue(false);
 
-    render(
+    const { getByTestId } = render(
       <LinguiProvider>
-        <HomeScreen navigation={homeNav as never} route={{ params: undefined } as never} />
+        <HomeSubcategoriesEntryScreen navigation={homeNav as never} route={{ params: undefined } as never} />
       </LinguiProvider>
     );
 
-    await waitFor(() => expect(navigateToMenuHome).toHaveBeenCalledTimes(1));
+    fireEvent.press(getByTestId('home-subcategories-not-found-primary'));
+    expect(navigateToMenuHome).toHaveBeenCalledTimes(1);
   });
 
-  it('guards missing categoryId: calls goBack when canGoBack', async () => {
+  it('invalid route: primary CTA calls goBack when stack can go back', () => {
     const homeNav = makeHomeNavigation({ canGoBack: () => true });
-    mockCanGoBack.mockReturnValue(true);
 
-    render(
+    const { getByTestId } = render(
       <LinguiProvider>
-        <HomeScreen navigation={homeNav as never} route={{ params: undefined } as never} />
+        <HomeSubcategoriesEntryScreen navigation={homeNav as never} route={{ params: undefined } as never} />
       </LinguiProvider>
     );
 
-    await waitFor(() => expect(homeNav.goBack).toHaveBeenCalledTimes(1));
+    fireEvent.press(getByTestId('home-subcategories-not-found-primary'));
+    expect(homeNav.goBack).toHaveBeenCalledTimes(1);
+    expect(navigateToMenuHome).not.toHaveBeenCalled();
   });
 
   it('navigates to Notifications when user taps header bell button', () => {
@@ -275,7 +250,7 @@ describe('HomeScreen (Home.connected)', () => {
 
     const { getByTestId } = render(
       <LinguiProvider>
-        <HomeScreen navigation={homeNav as never} route={defaultRoute as never} />
+        <HomeSubcategoriesEntryScreen navigation={homeNav as never} route={defaultRoute as never} />
       </LinguiProvider>
     );
 
@@ -289,7 +264,7 @@ describe('HomeScreen (Home.connected)', () => {
 
     const { getByTestId } = render(
       <LinguiProvider>
-        <HomeScreen navigation={homeNav as never} route={defaultRoute as never} />
+        <HomeSubcategoriesEntryScreen navigation={homeNav as never} route={defaultRoute as never} />
       </LinguiProvider>
     );
 
@@ -306,7 +281,7 @@ describe('HomeScreen (Home.connected)', () => {
 
     const { getAllByTestId } = render(
       <LinguiProvider>
-        <HomeScreen navigation={homeNav as never} route={defaultRoute as never} />
+        <HomeSubcategoriesEntryScreen navigation={homeNav as never} route={defaultRoute as never} />
       </LinguiProvider>
     );
 
@@ -318,44 +293,16 @@ describe('HomeScreen (Home.connected)', () => {
     });
   });
 
-  it('opens CategoryFilters via navigateToHomeSearchOrFilters with category context', () => {
+  it('search menu opens MenuHome (same as filters toolbar)', () => {
     const homeNav = makeHomeNavigation();
 
     const { getByTestId } = render(
       <LinguiProvider>
-        <HomeScreen navigation={homeNav as never} route={defaultRoute as never} />
+        <HomeSubcategoriesEntryScreen navigation={homeNav as never} route={defaultRoute as never} />
       </LinguiProvider>
     );
 
     fireEvent.press(getByTestId('home-subcategories-search-menu'));
-
-    expect(mockNavigateToHomeSearchOrFilters).toHaveBeenCalledWith(
-      expect.objectContaining({ navigate: homeNav.navigate }),
-      { initialCategoryId: 'hub-cat', initialCategoryLabel: 'Услуги' }
-    );
-  });
-
-  it('calls goBack when categoryId is missing and can go back', async () => {
-    const homeNav = makeHomeNavigation({ canGoBack: () => true });
-
-    render(
-      <LinguiProvider>
-        <HomeScreen navigation={homeNav as never} route={{ params: undefined } as never} />
-      </LinguiProvider>
-    );
-
-    await waitFor(() => expect(homeNav.goBack).toHaveBeenCalled());
-  });
-
-  it('redirects to MenuHome when categoryId is missing and cannot go back', async () => {
-    const homeNav = makeHomeNavigation({ canGoBack: () => false });
-
-    render(
-      <LinguiProvider>
-        <HomeScreen navigation={homeNav as never} route={{ params: undefined } as never} />
-      </LinguiProvider>
-    );
-
-    await waitFor(() => expect(navigateToMenuHome).toHaveBeenCalledTimes(1));
+    expect(navigateToMenuHome).toHaveBeenCalledTimes(1);
   });
 });

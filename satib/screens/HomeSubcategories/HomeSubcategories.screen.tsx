@@ -14,9 +14,9 @@ import { AppHeader } from '@/wrapper/AppHeader';
 import { createHomeBlocksRenderers } from './components/HomeBlocksRenderers';
 import { HOME_BLOCK_IDS, HOME_BLOCK_KINDS_SUBCATEGORIES } from './homeBlocksConfig';
 
-import type { HomeBlock, HomeViewProps } from './Home.view-props.types';
+import type { HomeBlock, HomeViewProps } from './HomeSubcategories.types';
 
-export function HomeView({
+export function HomeSubcategoriesView({
   vm,
   copy,
   headerCopy,

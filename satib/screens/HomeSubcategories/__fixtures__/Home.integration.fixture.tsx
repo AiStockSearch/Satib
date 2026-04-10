@@ -7,9 +7,8 @@ import { AppRestyleProvider } from '@/theme';
 
 import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
 
-import { HomeView } from '../Home.screen';
-import type { HomeViewModel } from '../Home.types';
-import type { HomeViewProps } from '../Home.view-props.types';
+import { HomeSubcategoriesView } from '../HomeSubcategories.screen';
+import type { HomeViewModel, HomeViewProps } from '../HomeSubcategories.types';
 import { HomeSubcategoriesAnimatedBlockController } from '@/components/Organisms/HomeSubcategoriesAnimatedBlock';
 import type { HomeSubcategoriesAnimatedBlockControllerHandle } from '@/components/Organisms/HomeSubcategoriesAnimatedBlock';
 import { appRestyleThemeLight } from '@/theme/restyleTheme';
@@ -98,13 +97,13 @@ function StatefulLoadMoreDemo() {
   const [searchQuery, setSearchQuery] = React.useState('');
 
   const onLoadMoreRecommendations = React.useCallback(() => {
-    setStatus((s) => ({
+    setStatus((s: HomeViewProps['status']) => ({
       ...s,
       recommendations: { ...s.recommendations, isLoading: true },
     }));
 
     setTimeout(() => {
-      setVm((prev) => ({
+      setVm((prev: HomeViewModel) => ({
         ...prev,
         recommendationsItems: [
           ...prev.recommendationsItems,
@@ -116,7 +115,7 @@ function StatefulLoadMoreDemo() {
           },
         ],
       }));
-      setStatus((s) => ({
+      setStatus((s: HomeViewProps['status']) => ({
         ...s,
         recommendations: { ...s.recommendations, isLoading: false },
       }));
@@ -124,7 +123,7 @@ function StatefulLoadMoreDemo() {
   }, []);
 
   return (
-    <HomeView
+    <HomeSubcategoriesView
       vm={vm}
       copy={homeCopyStub}
       headerCopy={{ searchTitle: 'Поиск', searchPlaceholder: 'Поиск...' }}
@@ -185,7 +184,7 @@ function StatefulSubcategoriesHeightDemo() {
     (next: { count: number; loading?: boolean; empty?: boolean; error?: boolean }) => {
       setAutoPlay(false);
       const visibleCount = Math.max(0, next.count);
-      setVm((prev) => ({ ...prev, categories: categoriesPool.slice(0, visibleCount) }));
+      setVm((prev: HomeViewModel) => ({ ...prev, categories: categoriesPool.slice(0, visibleCount) }));
       setSubcategoriesStatus({
         isLoading: Boolean(next.loading),
         isEmpty: Boolean(next.empty),
@@ -205,7 +204,7 @@ function StatefulSubcategoriesHeightDemo() {
   const applyScenarioSilent = React.useCallback(
     (next: { count: number; loading?: boolean; empty?: boolean; error?: boolean }) => {
       const visibleCount = Math.max(0, next.count);
-      setVm((prev) => ({ ...prev, categories: categoriesPool.slice(0, visibleCount) }));
+      setVm((prev: HomeViewModel) => ({ ...prev, categories: categoriesPool.slice(0, visibleCount) }));
       setSubcategoriesStatus({
         isLoading: Boolean(next.loading),
         isEmpty: Boolean(next.empty),
@@ -336,7 +335,7 @@ function StatefulSubcategoriesHeightDemo() {
         />
       </View>
 
-      <HomeView
+      <HomeSubcategoriesView
         vm={vm}
         copy={homeCopyStub}
         headerCopy={{ searchTitle: 'Поиск', searchPlaceholder: 'Поиск...' }}
@@ -359,7 +358,7 @@ export default {
     const [searchQuery, setSearchQuery] = React.useState('');
     return (
       <WithProviders>
-        <HomeView
+        <HomeSubcategoriesView
           vm={homeIntegrationMinimalVm}
           copy={homeCopyStub}
           headerCopy={{ searchTitle: 'Поиск', searchPlaceholder: 'Поиск...' }}
@@ -380,7 +379,7 @@ export default {
     const [searchQuery, setSearchQuery] = React.useState('');
     return (
       <WithProviders>
-        <HomeView
+        <HomeSubcategoriesView
           vm={homeIntegrationMinimalVm}
           copy={homeCopyStub}
           headerCopy={{ searchTitle: 'Поиск', searchPlaceholder: 'Поиск...' }}
@@ -402,7 +401,7 @@ export default {
     const [searchQuery, setSearchQuery] = React.useState('');
     return (
       <WithProviders>
-        <HomeView
+        <HomeSubcategoriesView
           vm={homeIntegrationMinimalVm}
           copy={homeCopyStub}
           headerCopy={{ searchTitle: 'Поиск', searchPlaceholder: 'Поиск...' }}
@@ -424,7 +423,7 @@ export default {
     const [searchQuery, setSearchQuery] = React.useState('');
     return (
       <WithProviders>
-        <HomeView
+        <HomeSubcategoriesView
           vm={homeIntegrationMinimalVm}
           copy={homeCopyStub}
           headerCopy={{ searchTitle: 'Поиск', searchPlaceholder: 'Поиск...' }}
@@ -462,7 +461,7 @@ export default {
     const [searchQuery, setSearchQuery] = React.useState('');
     return (
       <WithProviders>
-        <HomeView
+        <HomeSubcategoriesView
           vm={{
             ...homeIntegrationMinimalVm,
             categories: [mkCategory(1), mkCategory(2), mkCategory(3)],
@@ -493,7 +492,7 @@ export default {
     const [searchQuery, setSearchQuery] = React.useState('Очень длинный поисковый запрос, который может ломать верстку');
     return (
       <WithProviders>
-        <HomeView
+        <HomeSubcategoriesView
           vm={{
             ...homeIntegrationMinimalVm,
             categories: [],
@@ -527,7 +526,7 @@ export default {
     const [searchQuery, setSearchQuery] = React.useState('');
     return (
       <WithProviders>
-        <HomeView
+        <HomeSubcategoriesView
           vm={{
             ...homeIntegrationMinimalVm,
             title: 'Главная — очень длинный заголовок экрана, чтобы проверить перенос и обрезку в AppHeader',
@@ -586,7 +585,7 @@ export default {
     const manyAccordion = React.useMemo(() => Array.from({ length: 12 }, (_, i) => mkOfferItem(200 + i)), []);
     return (
       <WithProviders>
-        <HomeView
+        <HomeSubcategoriesView
           vm={{
             ...homeIntegrationMinimalVm,
             categories: React.useMemo(() => Array.from({ length: 12 }, (_, i) => mkCategory(i + 1)), []),

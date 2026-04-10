@@ -43,4 +43,11 @@ export type CreateListingViewProps = {
   moderationModalDescription: string;
   moderationModalButtonLabel: string;
   onCloseModerationModal: () => void;
+
+  /** Модалка при 403 «объявление заблокировано» при сохранении черновика. */
+  adBlockedModalVisible: boolean;
+  adBlockedModalTitle: string;
+  adBlockedModalDescription: string;
+  adBlockedModalButtonLabel: string;
+  onCloseAdBlockedModal: () => void;
 };

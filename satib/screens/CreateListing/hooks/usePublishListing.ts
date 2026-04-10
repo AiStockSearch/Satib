@@ -4,6 +4,7 @@ import { useCallback, useMemo, useRef } from 'react';
 
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
 import { uiLogInfo, uiLogWarn } from '@/core/logger';
+import { isAdBlockedApiError, parseApiError } from '@/api/http/httpError';
 import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
 import { filesApi } from '@/api/files/filesApi';
 import {
@@ -91,6 +92,7 @@ export function usePublishListing(deps?: {
   const publishState = publishCtx?.state ?? {
     status: 'idle' as const,
     errorMessage: null,
+    persistHttpStatus: null as number | null,
     uploadedById: {},
     failedById: {},
   };
@@ -169,11 +171,21 @@ export function usePublishListing(deps?: {
       }
 
       if (persistResult.kind === 'failed') {
-        dispatch({ type: 'PUBLISH_FAIL', message: 'api_error' });
-        showBriefHintToast(i18n._(t`Не удалось отправить объявление`));
+        const fallbackMsg = i18n._(t`Не удалось отправить объявление`);
+        const parsed = parseApiError(persistResult.error, fallbackMsg);
+        dispatch({
+          type: 'PUBLISH_FAIL',
+          message: parsed.message,
+          persistHttpStatus: parsed.status,
+        });
+        if (!isAdBlockedApiError(parsed.status, parsed.message)) {
+          showBriefHintToast(parsed.message);
+        }
         uiLogWarn('listingWizard.publish.persist.failed', {
           intentKind: intent.kind,
           error: persistResult.error,
+          apiStatus: parsed.status,
+          adBlocked: isAdBlockedApiError(parsed.status, parsed.message),
         });
         return;
       }

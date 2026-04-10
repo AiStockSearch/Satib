@@ -126,6 +126,13 @@ export function useDetailsCustomText(): DetailsCustomTextResult {
           t`Не удалось отправить сообщение или открыть чат. Проверьте, что вы не автор объявления, и повторите позже.`
         ),
         forbidden403: i18n._(t`Чат недоступен (ограничение доступа или блокировка).`),
+        blockedSendTitle: i18n._(t`Пользователь заблокирован`),
+        blockedSendDescription: i18n._(
+          t`Чтобы отправить сообщение, сначала разблокируйте пользователя.`
+        ),
+        blockedSendPrimaryLabel: i18n._(t`ОК`),
+        blockedSendSecondaryLabel: i18n._(t`Разблокировать и отправить`),
+        blockedSendNoChatSecondaryLabel: i18n._(t`Перейти в чаты`),
       },
       listingHandlers: {
         phoneUnavailableTitle: i18n._(t`Телефон недоступен`),

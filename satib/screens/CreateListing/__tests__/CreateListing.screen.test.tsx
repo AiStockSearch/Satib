@@ -243,6 +243,11 @@ function setup(override: Partial<CreateListingViewProps> = {}) {
     moderationModalDescription: 'Moderation description',
     moderationModalButtonLabel: 'Ok',
     onCloseModerationModal: jest.fn(),
+    adBlockedModalVisible: false,
+    adBlockedModalTitle: 'Ad blocked',
+    adBlockedModalDescription: '',
+    adBlockedModalButtonLabel: 'Ok',
+    onCloseAdBlockedModal: jest.fn(),
     ...override,
   };
   const utils = renderWithRestyle(

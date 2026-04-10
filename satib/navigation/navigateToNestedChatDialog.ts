@@ -4,7 +4,7 @@ import { APP_ROUTER } from '@/constants/ROUTER';
 
 import { rootNavigationRef } from '@/navigation/navigationRef';
 
-import type { AppStackParamList } from './types';
+import type { AppStackParamList, RootStackParamList } from './types';
 
 export type OpenChatDialogParams = {
   chatId: string;
@@ -24,16 +24,14 @@ export function navigateToNestedChatDialog(
   params: OpenChatDialogParams
 ): void {
   if (rootNavigationRef.isReady()) {
-    rootNavigationRef.navigate(
-      'App',
-      {
-        screen: APP_ROUTER.Chats,
-        params: {
-          screen: APP_ROUTER.ChatDialog,
-          params,
-        },
-      } as never
-    );
+    const appParams: RootStackParamList['App'] = {
+      screen: APP_ROUTER.Chats,
+      params: {
+        screen: APP_ROUTER.ChatDialog,
+        params,
+      },
+    };
+    rootNavigationRef.navigate('App', appParams);
     return;
   }
   navigation.navigate(APP_ROUTER.Chats, {

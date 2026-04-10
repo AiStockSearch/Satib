@@ -13,14 +13,10 @@ export type NavigateToDetailsFromChatDialogParams = {
  */
 export function navigateToDetailsFromChatDialog(params: NavigateToDetailsFromChatDialogParams): void {
   if (!rootNavigationRef.isReady()) return;
-
-  const rootKey: keyof RootStackParamList = 'App';
-  rootNavigationRef.navigate(
-    rootKey,
-    {
-      screen: APP_ROUTER.Details,
-      params,
-    } as never
-  );
+  const appParams: RootStackParamList['App'] = {
+    screen: APP_ROUTER.Details,
+    params,
+  };
+  rootNavigationRef.navigate('App', appParams);
 }
 

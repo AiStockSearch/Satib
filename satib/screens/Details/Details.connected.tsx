@@ -1,10 +1,11 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import React, { memo, useCallback, useMemo } from 'react';
+import React, { memo, useCallback, useMemo, useState } from 'react';
 import { Alert } from 'react-native';
 import { useLingui } from '@lingui/react';
 
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { useListingShare } from '@/hooks/useListingShare';
+import { StatusModal } from '@/components/Modal/StatusModal';
 import type { AppStackParamList } from '@/navigation/types';
 import { navigateToCategoryFiltersMapPickerBrowse } from '@/navigation/navigateToCategoryFiltersMapPickerBrowse';
 import { navigateToNestedChatDialog } from '@/navigation/navigateToNestedChatDialog';
@@ -64,6 +65,12 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
   const ui = useDetailsListingUiState();
 
   const existingChat = useDetailsExistingChatForAd(safeItemId);
+  const [blockedSendModalVisible, setBlockedSendModalVisible] = useState(false);
+  const [blockedSendPayload, setBlockedSendPayload] = useState<{
+    chatId: string | null;
+    message: string;
+  } | null>(null);
+  const [blockedSendActionPending, setBlockedSendActionPending] = useState(false);
 
   const askSeller = useDetailsAskSellerFlow({
     itemId: safeItemId,
@@ -83,7 +90,38 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
     onShowError: (title, message) => {
       Alert.alert(title, message);
     },
+    onShowBlockedSendModal: ({ chatId, message }) => {
+      setBlockedSendPayload({ chatId, message });
+      setBlockedSendModalVisible(true);
+    },
   });
+
+  const closeBlockedSendModal = useCallback(() => {
+    if (blockedSendActionPending) return;
+    setBlockedSendModalVisible(false);
+    setBlockedSendPayload(null);
+  }, [blockedSendActionPending]);
+
+  const onBlockedSendSecondaryPress = useCallback(async () => {
+    if (!blockedSendPayload || blockedSendActionPending) return;
+    if (!blockedSendPayload.chatId) {
+      closeBlockedSendModal();
+      navigation.navigate(APP_ROUTER.Chats, {
+        screen: APP_ROUTER.Chats,
+      });
+      return;
+    }
+    setBlockedSendActionPending(true);
+    const ok = await askSeller.onRetryAfterUnblock({
+      chatId: blockedSendPayload.chatId,
+      message: blockedSendPayload.message,
+    });
+    setBlockedSendActionPending(false);
+    if (ok) {
+      setBlockedSendModalVisible(false);
+      setBlockedSendPayload(null);
+    }
+  }, [askSeller, blockedSendActionPending, blockedSendPayload, closeBlockedSendModal, navigation]);
 
   const handlers = useDetailsListingHandlers({
     itemId: safeItemId,
@@ -195,39 +233,54 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
   if (safeItemId.length === 0) return null;
 
   return (
-    <DetailsView
-      isFavorite={isFavorite}
-      vm={vmForView}
-      listingChrome={listingChrome}
-      listingDetailsUiCopy={listingDetailsUiCopy}
-      listingMetaLine={listingMetaLine}
-      detailsOverlayMode={detailsOverlayMode}
-      detailsOverlayCopy={detailsOverlayCopy}
-      onDetailsOverlayRetry={onDetailsOverlayRetry}
-      locationAddressLine={locationAddressLine}
-      hasListingCoordinates={hasListingCoordinates}
-      activeImageIndex={ui.activeImageIndex}
-      isDescriptionExpanded={ui.isDescriptionExpanded}
-      isAllCharacteristicsExpanded={ui.isAllCharacteristicsExpanded}
-      onPressBack={handlers.onPressBack}
-      onPressShare={handlers.onPressShare}
-      onPressFavorite={onPressFavorite}
-      onPressCall={handlers.onPressCall}
-      onPressChat={handlers.onPressChat}
-      onPressOpenMap={handlers.onPressOpenMap}
-      onPressSeller={handlers.onPressSeller}
-      onPressSellerReviews={handlers.onPressSellerReviews}
-      onToggleDescription={ui.toggleDescription}
-      descriptionImagePreviewUri={ui.descriptionImagePreviewUri}
-      onCloseDescriptionImagePreview={ui.onCloseDescriptionImagePreview}
-      onPressDescriptionImage={ui.onPressDescriptionImage}
-      onPressAllCharacteristics={handlers.onPressAllCharacteristics}
-      onPressLeaveReview={handlers.onPressLeaveReview}
-      onPressSimilarItem={handlers.onPressSimilarItem}
-      onSubmitQuestion={askSeller.onSubmitQuestion}
-      onActiveImageChange={ui.setActiveImageIndex}
-      existingChatPreview={existingChatPreview}
-      onPressOpenExistingChat={onPressOpenExistingChat}
-    />
+    <>
+      <DetailsView
+        isFavorite={isFavorite}
+        vm={vmForView}
+        listingChrome={listingChrome}
+        listingDetailsUiCopy={listingDetailsUiCopy}
+        listingMetaLine={listingMetaLine}
+        detailsOverlayMode={detailsOverlayMode}
+        detailsOverlayCopy={detailsOverlayCopy}
+        onDetailsOverlayRetry={onDetailsOverlayRetry}
+        locationAddressLine={locationAddressLine}
+        hasListingCoordinates={hasListingCoordinates}
+        activeImageIndex={ui.activeImageIndex}
+        isDescriptionExpanded={ui.isDescriptionExpanded}
+        isAllCharacteristicsExpanded={ui.isAllCharacteristicsExpanded}
+        onPressBack={handlers.onPressBack}
+        onPressShare={handlers.onPressShare}
+        onPressFavorite={onPressFavorite}
+        onPressCall={handlers.onPressCall}
+        onPressChat={handlers.onPressChat}
+        onPressOpenMap={handlers.onPressOpenMap}
+        onPressSeller={handlers.onPressSeller}
+        onPressSellerReviews={handlers.onPressSellerReviews}
+        onToggleDescription={ui.toggleDescription}
+        descriptionImagePreviewUri={ui.descriptionImagePreviewUri}
+        onCloseDescriptionImagePreview={ui.onCloseDescriptionImagePreview}
+        onPressDescriptionImage={ui.onPressDescriptionImage}
+        onPressAllCharacteristics={handlers.onPressAllCharacteristics}
+        onPressLeaveReview={handlers.onPressLeaveReview}
+        onPressSimilarItem={handlers.onPressSimilarItem}
+        onSubmitQuestion={askSeller.onSubmitQuestion}
+        onActiveImageChange={ui.setActiveImageIndex}
+        existingChatPreview={existingChatPreview}
+        onPressOpenExistingChat={onPressOpenExistingChat}
+      />
+      <StatusModal
+        visible={blockedSendModalVisible}
+        title={hooksCopy.askSeller.blockedSendTitle}
+        description={hooksCopy.askSeller.blockedSendDescription}
+        buttonLabel={hooksCopy.askSeller.blockedSendPrimaryLabel}
+        secondaryButtonLabel={blockedSendPayload?.chatId
+          ? hooksCopy.askSeller.blockedSendSecondaryLabel
+          : hooksCopy.askSeller.blockedSendNoChatSecondaryLabel}
+        onSecondaryPress={onBlockedSendSecondaryPress}
+        onClose={closeBlockedSendModal}
+        iconType='error'
+        testIDPrefix='details-ask-seller-blocked-modal'
+      />
+    </>
   );
 });

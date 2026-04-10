@@ -9,6 +9,10 @@ export type ChatsCopy = {
   notificationsAccessibilityLabel: string;
   supportTitle: string;
   supportSubtitle: string;
+  emptyState: {
+    title: string;
+    subtitle: string;
+  };
   filter: {
     modalTitle: string;
     closeLabel: string;
@@ -36,6 +40,10 @@ export function useChatsCopy(): ChatsCopy {
     notificationsAccessibilityLabel: i18n._(t`Уведомления`),
     supportTitle: i18n._(t`Чат-поддержка`),
     supportSubtitle: i18n._(t`Мы готовы Вам помочь 24/7`),
+    emptyState: {
+      title: i18n._(t`Сообщений пока нет`),
+      subtitle: i18n._(t`Отправьте сообщение — и оно появится здесь`),
+    },
     filter: {
       modalTitle: i18n._(t`Фильтр чатов`),
       closeLabel: i18n._(t`Закрыть`),

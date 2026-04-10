@@ -4,6 +4,7 @@ import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { navigateToMenuHome } from '@/navigation/navigateToMenuHome';
 
 import { HomeScreen } from '../Home.connected';
 
@@ -17,6 +18,10 @@ jest.mock('@react-navigation/native', () => {
     }),
   };
 });
+
+jest.mock('@/navigation/navigateToMenuHome', () => ({
+  navigateToMenuHome: jest.fn(),
+}));
 
 jest.mock('@/components/Modal', () => ({
   PushNotificationPromptModal: () => null,
@@ -190,6 +195,10 @@ jest.mock('@/wrapper/AppHeader/parts/AppHeaderShell', () => {
 });
 
 describe('HomeScreen (Home.connected)', () => {
+  beforeEach(() => {
+    (navigateToMenuHome as jest.MockedFunction<typeof navigateToMenuHome>).mockClear();
+  });
+
   it('navigates to Notifications when user taps header bell button', () => {
     const navigate = jest.fn();
     mockAppNavigate = jest.fn();
@@ -243,7 +252,7 @@ describe('HomeScreen (Home.connected)', () => {
     });
   });
 
-  it('navigates to CategoryFilters when user taps search menu (fallback)', () => {
+  it('search menu opens MenuHome', () => {
     const navigate = jest.fn();
     mockAppNavigate = jest.fn();
 
@@ -255,7 +264,7 @@ describe('HomeScreen (Home.connected)', () => {
 
     fireEvent.press(getByTestId('home-search-menu'));
 
-    expect(navigate).toHaveBeenCalledWith('CategoryFilters');
+    expect(navigateToMenuHome).toHaveBeenCalledTimes(1);
   });
 });
 

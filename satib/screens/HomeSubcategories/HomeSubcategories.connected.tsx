@@ -8,10 +8,9 @@ import { buildSearchAdsFilterParamsFromNormalizedQuery } from '@/api/ads';
 import { SortingModalConnected } from '@/components/Modal/SortingModal';
 import { useSearch } from '@/core/react/contexts/SearchContext';
 import { useNotificationUnreadCountQuery } from '@/api/notification';
-import { navigateToHomeSearchOrFilters } from '@/navigation/navigateToHomeSearchOrFilters';
 import type { AppStackParamList, HomeStackParamList } from '@/navigation/types';
 import { navigateToMenuHome } from '@/navigation/navigateToMenuHome';
-import { HomeView } from './Home.screen';
+import { HomeSubcategoriesView } from './HomeSubcategories.screen';
 import { isHomeSubcategoriesSortAppliedToQuery } from './data/isHomeSubcategoriesSortAppliedToQuery';
 import { pickNormalizedSearchQueryForParentListing } from '@/utils/pickNormalizedSearchQueryForParentListing';
 
@@ -21,17 +20,21 @@ import {
   useHomeHeaderActions,
   useHomeNavigationHandlers,
 } from './hooks';
+import { HomeGlobalEmptyState } from '@/components/Organisms/HomeGlobalEmptyState';
+import { t } from '@lingui/macro';
+import { useLingui } from '@lingui/react';
+
+import { HOME_SUBCATEGORIES_SORT_MODAL_RESET_ID } from './HomeSubcategories.constants';
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'HomeSubcategories'>;
 
-export function HomeScreen({ navigation, route }: Props) {
+export function HomeSubcategoriesConnectedScreen({ navigation, route }: Props) {
   const appNavigation = useNavigation<NavigationProp<AppStackParamList>>();
   const [searchQuery, setSearchQuery] = React.useState('');
   const [sortModalVisible, setSortModalVisible] = React.useState(false);
   const [selectedSortId, setSelectedSortId] = React.useState<string | null>(null);
   const customText = useHomeCustomText();
   const { searchQueries } = useSearch();
-  const redirectedForEmptyCategoryRef = React.useRef(false);
 
   const categoryId = route.params?.categoryId?.trim() ?? '';
   const routeTitle = route.params?.title?.trim() ?? '';
@@ -43,6 +46,7 @@ export function HomeScreen({ navigation, route }: Props) {
   }, [searchQueries, subcategoriesSectionTitle]);
 
   const unreadQuery = useNotificationUnreadCountQuery();
+
   const {
     vm,
     isInitialLoading,
@@ -65,54 +69,14 @@ export function HomeScreen({ navigation, route }: Props) {
     appNavigation
   );
 
-  React.useEffect(() => {
-    if (categoryId) {
-      redirectedForEmptyCategoryRef.current = false;
-      return;
-    }
-    if (redirectedForEmptyCategoryRef.current) {
-      return;
-    }
-    redirectedForEmptyCategoryRef.current = true;
-    if (navigation.canGoBack()) {
-      navigation.goBack();
-    } else {
-      navigateToMenuHome(appNavigation);
-    }
-  }, [appNavigation, categoryId, navigation]);
-
   const onPressMenu = React.useCallback(() => {
     navigateToMenuHome(appNavigation);
   }, [appNavigation]);
 
   const appHeaderRightActions = useHomeHeaderActions({
     unreadCount: unreadQuery.data?.count ?? 0,
-    onPressMenu,
     onPressNotifications,
   });
-
-  const onPressSearchMenu = React.useCallback(() => {
-    navigateToHomeSearchOrFilters(navigation, {
-      initialCategoryId: categoryId || undefined,
-      initialCategoryLabel: routeTitle || undefined,
-    });
-  }, [navigation, categoryId, routeTitle]);
-
-  const onPressFiltersToolbar = React.useCallback(() => {
-    navigateToHomeSearchOrFilters(navigation, {
-      initialCategoryId: categoryId || undefined,
-      initialCategoryLabel: routeTitle || undefined,
-    });
-  }, [navigation, categoryId, routeTitle]);
-
-  const overlayBackAction = React.useMemo(() => {
-    if (!navigation.canGoBack()) return undefined;
-    return {
-      label: customText.screenCopy.emptyBackLabel,
-      onPress: () => navigation.goBack(),
-      testID: 'home-empty-back-button',
-    };
-  }, [customText.screenCopy.emptyBackLabel, navigation]);
 
   const onPressBack = React.useCallback(() => {
     if (navigation.canGoBack()) {
@@ -121,6 +85,15 @@ export function HomeScreen({ navigation, route }: Props) {
     }
     navigateToMenuHome(appNavigation);
   }, [appNavigation, navigation]);
+
+  const overlayBackAction = React.useMemo(
+    () => ({
+      label: customText.screenCopy.emptyBackLabel,
+      onPress: onPressBack,
+      testID: 'home-empty-back-button',
+    }),
+    [customText.screenCopy.emptyBackLabel, onPressBack]
+  );
 
   const onPressSortToolbar = React.useCallback(() => {
     setSortModalVisible(true);
@@ -131,26 +104,22 @@ export function HomeScreen({ navigation, route }: Props) {
   }, []);
 
   const onSelectSortOption = React.useCallback((sortId: string) => {
-    setSelectedSortId(sortId === 'reset' ? null : sortId);
+    setSelectedSortId(sortId === HOME_SUBCATEGORIES_SORT_MODAL_RESET_ID ? null : sortId);
     setSortModalVisible(false);
   }, []);
 
   const sortToolbarActive = isHomeSubcategoriesSortAppliedToQuery(selectedSortId);
 
-  if (!categoryId) {
-    return null;
-  }
-
   return (
     <View style={styles.root}>
-      <HomeView
+      <HomeSubcategoriesView
         vm={vm}
         headerCopy={customText.headerCopy}
         subcategoriesSectionTitle={subcategoriesSectionTitle}
         subcategoriesToolbarCopy={customText.subcategoriesToolbarCopy}
         sortToolbarActive={sortToolbarActive}
         onPressSortToolbar={onPressSortToolbar}
-        onPressFiltersToolbar={onPressFiltersToolbar}
+        onPressFiltersToolbar={onPressMenu}
         onPressBack={onPressBack}
         searchQuery={searchQuery}
         onChangeSearchQuery={setSearchQuery}
@@ -166,7 +135,7 @@ export function HomeScreen({ navigation, route }: Props) {
         onPressItem={onPressItem}
         onPressCategory={onPressCategory}
         appHeaderRightActions={appHeaderRightActions}
-        onPressSearchMenu={onPressSearchMenu}
+        onPressSearchMenu={onPressMenu}
       />
       <SortingModalConnected
         visible={sortModalVisible}
@@ -176,6 +145,37 @@ export function HomeScreen({ navigation, route }: Props) {
       />
     </View>
   );
+}
+
+export function HomeSubcategoriesEntryScreen({ navigation, route }: Props) {
+  const appNavigation = useNavigation<NavigationProp<AppStackParamList>>();
+  const categoryId = route.params?.categoryId?.trim() ?? '';
+  const routeTitle = route.params?.title?.trim() ?? '';
+  const { i18n } = useLingui();
+
+  const onLeaveInvalidRoute = React.useCallback(() => {
+    if (navigation.canGoBack()) {
+      navigation.goBack();
+      return;
+    }
+    navigateToMenuHome(appNavigation);
+  }, [appNavigation, navigation]);
+
+  if (!categoryId || !routeTitle) {
+    return (
+      <HomeGlobalEmptyState
+        title={i18n._(t`Страница не найдена`)}
+        subtitle={i18n._(t`Возможно, она была удалена или вы перешли по устаревшей ссылке`)}
+        actionLabel={i18n._(t`Вернуться на главную`)}
+        actionVariant='primarySolid'
+        actionTestID='home-subcategories-not-found-primary'
+        uiLogScreen='homeSubcategories'
+        uiLogReason='invalid_route_params'
+        onRetry={onLeaveInvalidRoute}
+      />
+    );
+  }
+  return <HomeSubcategoriesConnectedScreen navigation={navigation} route={route} />;
 }
 
 const styles = StyleSheet.create({

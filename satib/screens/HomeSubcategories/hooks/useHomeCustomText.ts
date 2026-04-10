@@ -2,7 +2,8 @@ import React from 'react';
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
-import type { HomeCustomText } from './HomeHooks.types';
+import { HOME_SUBCATEGORIES_SORT_MODAL_RESET_ID } from '../HomeSubcategories.constants';
+import type { HomeCustomText } from '../HomeSubcategories.types';
 
 export function useHomeCustomText(): HomeCustomText {
   const { i18n } = useLingui();
@@ -60,7 +61,7 @@ export function useHomeCustomText(): HomeCustomText {
       sortModalOptions: [
         { id: 'new', label: i18n._(t`По алфавиту в обратном порядке`) },
         { id: 'old', label: i18n._(t`По алфавиту`) },
-        { id: 'reset', label: i18n._(t`Сбросить`) },
+        { id: HOME_SUBCATEGORIES_SORT_MODAL_RESET_ID, label: i18n._(t`Сбросить`) },
       ],
     }),
     [i18n]

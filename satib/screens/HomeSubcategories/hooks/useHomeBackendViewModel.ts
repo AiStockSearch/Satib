@@ -3,12 +3,15 @@ import { useCallback, useMemo } from 'react';
 import type { SearchAdsFilterParams } from '@/api/ads';
 import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
 
-import type { HomeSectionItem, HomeViewModel } from '../Home.types';
 import { useHomeAdsData } from '../data/useHomeAdsData';
 import { useHomeSubcategoriesCategoriesData } from '../data/useHomeSubcategoriesCategoriesData';
 import { HOME_ACCORDION_LIMIT } from '../constants/homeLimits';
-import type { HomeBackendViewModelResult } from './HomeHooks.types';
-import type { HomeBackendCopy } from './HomeHooks.types';
+import type {
+  HomeBackendCopy,
+  HomeBackendViewModelResult,
+  HomeSectionItem,
+  HomeViewModel,
+} from '../HomeSubcategories.types';
 
 export type UseHomeBackendViewModelInput = HomeBackendCopy & {
   /** Родительская категория с главной (дети — субкатегории на этом экране). */

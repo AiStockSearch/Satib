@@ -4,11 +4,10 @@ import { useCallback, useMemo } from 'react';
 import { adsApi } from '@/api/ads';
 import { stableSearchAdsFilterKey, type SearchAdsFilterParams } from '@/api/ads/buildSearchAdsFilterParams';
 
-import type { HomeSectionItem } from '../Home.types';
+import type { HomeAdsMapperCopy, HomeSectionItem } from '../HomeSubcategories.types';
 import { HOME_ACCORDION_LIMIT, HOME_ADS_LIMIT, HOME_FEATURED_LIMIT } from '../constants/homeLimits';
 import { mapAdToHomeItem } from '../domain';
 import type { SatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
-import type { HomeAdsMapperCopy } from '../hooks/HomeHooks.types';
 
 export type UseHomeAdsDataOptions = {
   /** When false, featured + feed queries do not run (e.g. until categories tree settled). */

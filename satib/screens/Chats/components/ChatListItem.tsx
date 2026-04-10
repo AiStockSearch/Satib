@@ -92,6 +92,7 @@ function createChatListItemStyles(colors: AppRestyleTheme['colors']) {
       lineHeight: vs(12),
       letterSpacing: -0.3,
       marginRight: s(34),
+      textTransform: 'uppercase',
     },
     preview: {
       marginTop: vs(6),
@@ -105,6 +106,11 @@ function createChatListItemStyles(colors: AppRestyleTheme['colors']) {
       height: s(42),
       alignItems: 'center',
       justifyContent: 'center',
+    },
+    timeWrap: {
+      position: 'absolute',
+      right: 10,
+      bottom: 10,
     },
   });
 }
@@ -138,39 +144,47 @@ export const ChatListItem = memo(function ChatListItem({ item, onPress }: ChatLi
         ) : (
           <View style={[styles.avatar, avatarBgStyle]}>
             {item.avatarVariant === 'person' ? (
-              <SymbolView name={'person.crop.circle' as any} size={18} tintColor={personGlyphTint} />
+              <SymbolView
+                name={{ ios: 'person.crop.circle', android: 'person', web: 'person' }}
+                size={18}
+                tintColor={personGlyphTint}
+              />
             ) : item.avatarVariant === 'female' ? (
-              <SymbolView name={'person.crop.circle.fill' as any} size={18} tintColor={femaleGlyphTint} />
+              <SymbolView
+                name={{ ios: 'person.crop.circle.fill', android: 'person', web: 'person' }}
+                size={18}
+                tintColor={femaleGlyphTint}
+              />
             ) : item.avatarLetter ? (
               <Typography variant='caption' weight='semibold' style={styles.avatarLetter}>
                 {item.avatarLetter}
               </Typography>
             ) : (
-              <SymbolView name={'person' as any} size={18} tintColor={personGlyphTint} />
+              <SymbolView name={{ ios: 'person', android: 'person', web: 'person' }} size={18} tintColor={personGlyphTint} />
             )}
           </View>
         )}
       </View>
-
+      <View style={styles.timeWrap}>
+        <Typography variant='caption' weight='regular' style={styles.time}>
+          {item.timeText}
+        </Typography>
+      </View>
       <View style={styles.center}>
         <View style={styles.metaRow}>
-          <Typography variant='caption' weight='regular' style={styles.time}>
-            {item.timeText}
-          </Typography>
           <ChatListRowMetaRight
             unreadCount={item.unreadCount}
             isPinned={item.isPinned}
             testID={`chat-item-${item.id}-meta`}
           />
         </View>
-
-        <Typography variant='caption' weight='regular' style={styles.companionName} numberOfLines={1}>
+        <Typography weight='regular' style={styles.companionName} numberOfLines={1}>
           {item.title}
         </Typography>
-        <Typography variant='caption' weight='bold' style={styles.product} numberOfLines={1}>
+        <Typography weight='bold' style={styles.product} numberOfLines={1}>
           {item.productText}
         </Typography>
-        <Typography variant='caption' weight='regular' style={styles.preview} numberOfLines={2}>
+        <Typography weight='regular' style={styles.preview} numberOfLines={2}>
           {item.previewText}
         </Typography>
       </View>

@@ -20,7 +20,6 @@ import { rootNavigationRef } from '@/navigation/navigationRef';
 import type { AppRestyleTheme } from '@/theme/restyleTheme';
 import { MenuHomeView } from './MenuHome.screen';
 import type { MenuBlockModel } from './MenuHome.types';
-import HOME_SCREEN_BG from '@/constants/Colors';
 
 type MenuNavigation = NativeStackNavigationProp<MenuStackParamList, 'MenuHome'>;
 
@@ -33,7 +32,7 @@ export const MenuHomeScreen = memo(function MenuHomeScreen() {
 
   const [languageModalVisible, setLanguageModalVisible] = React.useState(false);
 
-  const screenBg = HOME_SCREEN_BG;
+  const screenBg = colors.backgroundRegular;
   const cardBg = colors.settingsCardSurface;
   const cardBorder = colors.settingsCardBorder;
   const separatorColor = colors.settingsRowSeparator;

@@ -118,6 +118,15 @@ export function CreateListingStepShell({
           onClose={viewProps.onCloseModerationModal}
           testIDPrefix='listing-wizard-publish-moderation'
           />
+        <StatusModal
+          visible={viewProps.adBlockedModalVisible}
+          iconType='error'
+          title={viewProps.adBlockedModalTitle}
+          description={viewProps.adBlockedModalDescription}
+          buttonLabel={viewProps.adBlockedModalButtonLabel}
+          onClose={viewProps.onCloseAdBlockedModal}
+          testIDPrefix='listing-wizard-publish-ad-blocked'
+        />
     </>
   );
 }

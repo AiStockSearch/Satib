@@ -2,7 +2,6 @@ import React, { memo, useCallback, useMemo } from 'react';
 import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { SymbolView } from 'expo-symbols';
-
 import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
@@ -12,6 +11,8 @@ import { s, vs } from '@/utils/scale';
 import type { ChatItemModel, ChatsViewProps } from './Chats.types';
 import { ChatListItem } from './components/ChatListItem';
 import { ChatSupportCard } from './components/ChatSupportCard';
+import { SvgXml } from 'react-native-svg';
+import { emptyMessage } from './emptyMessage';
 
 function createChatsHubStyles(colors: AppRestyleTheme['colors'], listFooterHeight: number, screenBg: string) {
   return StyleSheet.create({
@@ -52,6 +53,7 @@ function createChatsHubStyles(colors: AppRestyleTheme['colors'], listFooterHeigh
     content: {
       paddingHorizontal: s(16),
       paddingBottom: vs(12),
+      flexGrow: 1,
     },
     sectionGap: {
       height: vs(8),
@@ -60,6 +62,19 @@ function createChatsHubStyles(colors: AppRestyleTheme['colors'], listFooterHeigh
       height: vs(6),
     },
     listFooter: { height: listFooterHeight },
+    emptyWrap: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    emptyTitle: {
+      color: colors.foregroundRegular,
+    },
+    emptySubtitle: {
+      color: colors.foregroundRegular,
+      textAlign: 'center',
+      marginHorizontal: vs(20),
+    },
   });
 }
 
@@ -69,6 +84,7 @@ export const ChatsView = memo(function ChatsView({
   filterLabel,
   supportTitle,
   supportSubtitle,
+  emptyState,
   chats,
   onPressBack,
   onPressChat,
@@ -85,7 +101,6 @@ export const ChatsView = memo(function ChatsView({
     [theme.colors, listFooterHeight, screenBg],
   );
   const chromeIcon = theme.colors.chatsHubChromeIcon;
-
   const renderItem = useCallback(
     ({ item }: { item: ChatItemModel }) => <ChatListItem item={item} onPress={() => onPressChat(item)} />,
     [onPressChat],
@@ -101,6 +116,21 @@ export const ChatsView = memo(function ChatsView({
       </View>
     ),
     [styles.sectionGap, supportSubtitle, supportTitle]
+  );
+
+  const ListEmptyComponent = useCallback(
+    () => (
+      <View style={styles.emptyWrap}>
+        <SvgXml xml={emptyMessage} width={160} height={160}/>
+        <Typography weight='semibold' style={styles.emptyTitle}>
+          {emptyState.title}
+        </Typography>
+        <Typography weight='regular' style={styles.emptySubtitle}>
+          {emptyState.subtitle}
+        </Typography>
+      </View>
+    ),
+    [emptyState.subtitle, emptyState.title, styles.emptySubtitle, styles.emptyTitle, styles.emptyWrap]
   );
 
   return (
@@ -144,8 +174,10 @@ export const ChatsView = memo(function ChatsView({
         keyExtractor={(x) => x.id}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps='handled'
         contentContainerStyle={styles.content}
         ListHeaderComponent={ListHeader}
+        ListEmptyComponent={ListEmptyComponent}
         ItemSeparatorComponent={ItemSeparator}
         ListFooterComponent={<View style={styles.listFooter} />}
       />

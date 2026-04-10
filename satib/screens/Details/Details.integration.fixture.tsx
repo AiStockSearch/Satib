@@ -5,12 +5,9 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import type { ScreenOverlayCopy, ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
-import { appRestyleThemeLight } from '@/theme/restyleTheme';
 import type { ListingDetailsAskExistingChatPreview, ListingDetailsUiCopy } from '@/components/Organisms/ListingDetailsContent';
 import type { DetailsListingChromeCopy, DetailsViewModel } from './Details.types';
 import { DetailsView } from './Details.screen';
-
-const L = appRestyleThemeLight.colors;
 
 function WithProviders({ children }: React.PropsWithChildren) {
   return (

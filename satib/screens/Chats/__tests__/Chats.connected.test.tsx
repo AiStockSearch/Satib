@@ -139,6 +139,8 @@ describe('Chats.connected', () => {
     return waitFor(() => {
       expect(capturedProps.title).toBe('Мои сообщения');
       expect(capturedProps.filterLabel).toBe('Все сообщения');
+      expect(capturedProps.emptyState.title).toBe('Сообщений пока нет');
+      expect(capturedProps.emptyState.subtitle).toBe('Отправьте сообщение — и оно появится здесь');
       expect(capturedProps.chats).toHaveLength(2);
       expect(capturedProps.chats[0].title).toBe('Алиса');
       expect(capturedProps.chats[0].dialogHeaderTitle).toBe('Квартира в центре');

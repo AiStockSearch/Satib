@@ -4,12 +4,11 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import type { AppStackParamList, HomeStackParamList } from '@/navigation/types';
 import { useNotificationUnreadCountQuery } from '@/api/notification';
 import { PushNotificationPromptModal } from '@/components/Modal';
-import { navigateToHomeSearchOrFilters } from '@/navigation/navigateToHomeSearchOrFilters';
-import { navigateToNotifications } from '@/navigation/navigateToNotifications';
 import { navigateToMenuHome } from '@/navigation/navigateToMenuHome';
+import { navigateToNotifications } from '@/navigation/navigateToNotifications';
+import type { AppStackParamList, HomeStackParamList } from '@/navigation/types';
 import { HomeView } from './Home.screen';
 import {
   useHomeBackendViewModel,
@@ -50,7 +49,6 @@ export function HomeScreen({ navigation }: Props) {
   // действия в правой части хедера
   const appHeaderRightActions = useHomeHeaderActions({
     unreadCount: unreadQuery.data?.count ?? 0,
-    onPressMenu,
     onPressNotifications,
   });
 
@@ -62,10 +60,6 @@ export function HomeScreen({ navigation }: Props) {
     copy: customText.pushPromptCopy,
     onNavigateToNotifications,
   });
-
-  const onPressSearchMenu = React.useCallback(() => {
-    navigateToHomeSearchOrFilters(navigation);
-  }, [navigation]);
 
   return (
     <View style={styles.root}>
@@ -85,7 +79,7 @@ export function HomeScreen({ navigation }: Props) {
         onPressItem={onPressItem}
         onPressCategory={onPressCategory}
         appHeaderRightActions={appHeaderRightActions}
-        onPressSearchMenu={onPressSearchMenu}
+        onPressSearchMenu={onPressMenu}
       />
       <PushNotificationPromptModal
         visible={pushPrompt.modalVisible}
@@ -108,6 +102,8 @@ export function HomeScreen({ navigation }: Props) {
     </View>
   );
 }
+
+export default HomeScreen;
 
 const styles = StyleSheet.create({
   root: { flex: 1 },

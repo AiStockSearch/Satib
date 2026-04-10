@@ -7,7 +7,11 @@ import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { appRestyleThemeLight } from '@/theme/restyleTheme';
 
 import { PaymentsView } from './Payments.screen';
-import type { PaymentItemModel, PaymentsViewProps } from './Payments.types';
+import {
+  EMPTY_PAYMENTS_SEARCH_CRITERIA,
+  type PaymentItemModel,
+  type PaymentsViewProps,
+} from './Payments.types';
 
 const L = appRestyleThemeLight.colors;
 
@@ -62,9 +66,6 @@ function makePayments(count: number, overrides: Partial<PaymentItemModel> = {}):
   });
 }
 
-const longSearchValue =
-  'Продвижение Apple MacBook Air 13 Space Gray 16/512 №120122246 — очень длинный поиск для проверки модалки';
-
 function buildProps(overrides: Partial<PaymentsViewProps> = {}): PaymentsViewProps {
   return {
     screenBg: L.walletTopUpScreenCanvas,
@@ -77,8 +78,10 @@ function buildProps(overrides: Partial<PaymentsViewProps> = {}): PaymentsViewPro
     ],
     selectedSortId: 'new',
     items: sampleItems,
-    searchValue: '',
+    searchCriteria: EMPTY_PAYMENTS_SEARCH_CRITERIA,
     searchModalVisible: false,
+    hasActiveSearch: false,
+    searchSummaryText: undefined,
     isRefreshing: false,
     isLoadingMore: false,
     onPressBack: () => undefined,
@@ -147,7 +150,16 @@ export default {
         <PaymentsView
           {...buildProps({
             searchModalVisible: true,
-            searchValue: longSearchValue,
+            searchCriteria: {
+              amountFrom: '1000',
+              amountTo: '100000',
+              dateFrom: '01.04.2025',
+              dateTo: '30.04.2025',
+              paymentNumber: '120122246',
+              productQuery: 'MacBook',
+            },
+            hasActiveSearch: true,
+            searchSummaryText: 'Поиск активен: 6',
             items: makePayments(12),
           })}
         />

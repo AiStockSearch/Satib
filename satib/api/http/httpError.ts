@@ -51,6 +51,13 @@ export type ParsedApiError = {
   message: string;
 };
 
+/** 403 от PATCH/POST объявления с типичным текстом «заблокировано» (RU/EN). */
+export function isAdBlockedApiError(status: number | null, message: string): boolean {
+  if (status !== 403) return false;
+  const m = message.trim().toLowerCase();
+  return m.includes('заблокирован') || m.includes('blocked');
+}
+
 export function parseApiError(err: unknown, fallbackMessage: string): ParsedApiError {
   const dto = getHttpErrorDto(err);
   const nestedStatus =

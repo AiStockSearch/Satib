@@ -53,9 +53,8 @@ import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { AppRestyleProvider } from '@/theme';
 import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
 
-import { HomeView } from '../Home.screen';
-import type { HomeViewModel } from '../Home.types';
-import type { HomeBlocksStatusMap, HomeViewProps } from '../Home.view-props.types';
+import { HomeSubcategoriesView } from '../HomeSubcategories.screen';
+import type { HomeBlocksStatusMap, HomeViewModel, HomeViewProps } from '../HomeSubcategories.types';
 
 jest.mock('expo-symbols', () => {
   const React = require('react');
@@ -125,7 +124,7 @@ function renderHomeView(
   return render(
     <AppRestyleProvider forcedScheme='light'>
       <LinguiProvider>
-        <HomeView
+        <HomeSubcategoriesView
           vm={minimalVm}
           copy={overrides.copy ?? baseCopy}
           headerCopy={overrides.headerCopy ?? baseHeaderCopy}
@@ -153,7 +152,7 @@ function renderHomeView(
   );
 }
 
-describe('HomeView (Home.screen)', () => {
+describe('HomeSubcategoriesView (HomeSubcategories.screen)', () => {
   it('renders shell and main home blocks', () => {
     const { getByTestId } = renderHomeView();
 

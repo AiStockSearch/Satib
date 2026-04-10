@@ -21,6 +21,7 @@ type Params = {
   };
   onOpenChat: (chatId: string, title: string) => void;
   onShowError: (title: string, message: string) => void;
+  onShowBlockedSendModal?: (payload: { chatId: string | null; message: string }) => void;
 };
 
 const MISSING_CHAT_ID = 'missing-chat-id';
@@ -44,6 +45,18 @@ function pickAskSellerErrorMessage(err: unknown, copy: Params['copy']): string {
   return fallback;
 }
 
+function isBlockedSendError(err: unknown): boolean {
+  if (!axios.isAxiosError(err)) return false;
+  const status = err.response?.status;
+  if (status !== 403 && status !== 409) return false;
+  const dto = getHttpErrorDto(err);
+  const text = [joinHttpErrorMessage(dto?.message), err.message]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+  return text.includes('block') || text.includes('заблок');
+}
+
 export function useDetailsAskSellerFlow({
   itemId,
   existingChatId = null,
@@ -52,6 +65,7 @@ export function useDetailsAskSellerFlow({
   copy,
   onOpenChat,
   onShowError,
+  onShowBlockedSendModal,
 }: Params) {
   const queryClient = useQueryClient();
   const askSubmitInFlightRef = useRef(false);
@@ -70,30 +84,60 @@ export function useDetailsAskSellerFlow({
       const trimmed = message.trim();
       if (!trimmed || askSubmitInFlightRef.current) return;
       askSubmitInFlightRef.current = true;
+      let resolvedChatId = String(existingChatId ?? '').trim();
       try {
-        let chatId = String(existingChatId ?? '').trim();
-        if (!chatId) {
+        if (!resolvedChatId) {
           const created = await chatsApi.createChat(itemId);
-          chatId = String(created.chatId ?? created.id ?? '').trim();
+          resolvedChatId = String(created.chatId ?? created.id ?? '').trim();
         }
-        if (!chatId) {
+        if (!resolvedChatId) {
           throw new Error(MISSING_CHAT_ID);
         }
-        await chatsApi.sendMessage(chatId, trimmed);
+        await chatsApi.sendMessage(resolvedChatId, trimmed);
         void queryClient.invalidateQueries({ queryKey: ['chats', 'list'] });
-        void queryClient.invalidateQueries({ queryKey: ['chats', 'messages', chatId] });
-        navigateToChat(chatId);
+        void queryClient.invalidateQueries({ queryKey: ['chats', 'messages', resolvedChatId] });
+        navigateToChat(resolvedChatId);
       } catch (err) {
+        if (isBlockedSendError(err)) {
+          if (onShowBlockedSendModal) {
+            onShowBlockedSendModal({ chatId: resolvedChatId || null, message: trimmed });
+            return;
+          }
+        }
         onShowError(copy.errorTitle, pickAskSellerErrorMessage(err, copy));
         return;
       } finally {
         askSubmitInFlightRef.current = false;
       }
     },
-    [copy, existingChatId, itemId, navigateToChat, onShowError, queryClient]
+    [copy, existingChatId, itemId, navigateToChat, onShowBlockedSendModal, onShowError, queryClient]
+  );
+
+  const onRetryAfterUnblock = useCallback(
+    async ({ chatId, message }: { chatId: string; message: string }): Promise<boolean> => {
+      const id = chatId.trim();
+      const trimmed = message.trim();
+      if (!id || !trimmed) {
+        onShowError(copy.errorTitle, copy.fallbackSendError);
+        return false;
+      }
+      try {
+        await chatsApi.unblockUser(id);
+        await chatsApi.sendMessage(id, trimmed);
+        void queryClient.invalidateQueries({ queryKey: ['chats', 'list'] });
+        void queryClient.invalidateQueries({ queryKey: ['chats', 'messages', id] });
+        navigateToChat(id);
+        return true;
+      } catch (err) {
+        onShowError(copy.errorTitle, pickAskSellerErrorMessage(err, copy));
+        return false;
+      }
+    },
+    [copy, navigateToChat, onShowError, queryClient]
   );
 
   return {
     onSubmitQuestion,
+    onRetryAfterUnblock,
   };
 }

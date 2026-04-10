@@ -31,6 +31,12 @@ export type CreateListingCustomText = {
     description: string;
     buttonLabel: string;
   };
+  adBlockedModal: {
+    title: string;
+    /** Если сервер не прислал текст, показываем этот fallback в описании модалки. */
+    fallbackDescription: string;
+    buttonLabel: string;
+  };
   step0: {
     titleLabel: string;
     titlePlaceholder: string;
@@ -178,6 +184,15 @@ export function useCreateListingCustomText(): CreateListingCustomText {
     [i18n],
   );
 
+  const adBlockedModal = useMemo(
+    () => ({
+      title: i18n._(t`Объявление заблокировано`),
+      fallbackDescription: i18n._(t`Редактирование недоступно. Обратитесь в поддержку, если считаете это ошибкой.`),
+      buttonLabel: i18n._(t`Понятно`),
+    }),
+    [i18n],
+  );
+
   const step1 = useMemo(
     () => ({
       searchPlaceholder: i18n._(t`Адрес или место`),
@@ -315,6 +330,6 @@ export function useCreateListingCustomText(): CreateListingCustomText {
     [i18n],
   );
 
-  return { steps, toasts, moderationModal, step0, step1, step2, step3, step4, step5, step6, step7, misc };
+  return { steps, toasts, moderationModal, adBlockedModal, step0, step1, step2, step3, step4, step5, step6, step7, misc };
 }
 

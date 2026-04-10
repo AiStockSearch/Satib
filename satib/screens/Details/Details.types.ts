@@ -65,6 +65,11 @@ export type DetailsCustomTextResult = {
       missingChatId: string;
       badRequest400: string;
       forbidden403: string;
+      blockedSendTitle: string;
+      blockedSendDescription: string;
+      blockedSendPrimaryLabel: string;
+      blockedSendSecondaryLabel: string;
+      blockedSendNoChatSecondaryLabel: string;
     };
     listingHandlers: {
       phoneUnavailableTitle: string;

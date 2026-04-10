@@ -4,8 +4,7 @@ import type { AdListItemDto } from '@/api/ads';
 import { formatPriceCompactAmount } from '@/utils/formatPrice';
 import { resolveListingPriceHintFromListDto } from '@/utils/listingPrice';
 
-import type { HomeSectionItem } from '../Home.types';
-import type { HomeAdsMapperCopy } from '../hooks/HomeHooks.types';
+import type { HomeAdsMapperCopy, HomeSectionItem } from '../HomeSubcategories.types';
 import { safeText } from './homeText';
 
 function parseIsoTimestampMs(input: string): number | null {

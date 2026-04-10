@@ -119,6 +119,8 @@ describe('runListingAdMediaPhases', () => {
 
     expect(res.kind).toBe('blocked_upload_partial');
     if (res.kind !== 'blocked_upload_partial') throw new Error('expected partial');
+    expect(res.mergedUploadedById[p1.id]).toEqual({ serverId: 's1', kind: 'photo' });
+    expect(res.publishMerge.uploadedById).toBe(res.mergedUploadedById);
     expect(res.publishMerge.failedById[p2.id]).toBe('temp');
     expect(res.uploadBatchLog.failedCount).toBe(1);
   });

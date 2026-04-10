@@ -16,7 +16,7 @@ import { vs } from 'react-native-size-matters';
 import { SvgXml } from 'react-native-svg';
 import { SymbolView } from 'expo-symbols';
 
-import { homeSectionRowKey } from '../../Home.types';
+import { homeSectionRowKey } from '../../HomeSubcategories.types';
 import { HOME_BLOCK_IDS, type HomeBlockKind } from '../../homeBlocksConfig';
 import { homeBlocksRenderersStyles } from './HomeBlocksRenderers.styles';
 import type { CreateHomeBlocksRenderersParams } from './HomeBlocksRenderers.types';
@@ -83,7 +83,7 @@ export function createHomeBlocksRenderers({
             <View style={homeBlocksRenderersStyles.backIconWrap}>
               <SymbolView
                 name={{ ios: 'chevron.left', android: 'arrow_back', web: 'arrow_back' }}
-                size={vs(20)}
+                size={vs(16)}
                 tintColor={HOME_HEADER_CHROME_FG}
               />
             </View>

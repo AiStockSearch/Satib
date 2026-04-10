@@ -2,6 +2,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
+import { isAdBlockedApiError } from '@/api/http/httpError';
 import type {
   ListingWizardAction,
   ListingWizardCategoryNode,
@@ -81,6 +82,7 @@ export function useCreateListingStepPropsVm({
   const mediaVm = useListingWizardMedia({ draft: state.draft, dispatch });
   const publishVm = usePublishListing();
   const [moderationModalVisible, setModerationModalVisible] = useState(false);
+  const [adBlockedModalVisible, setAdBlockedModalVisible] = useState(false);
   const prevPublishStatusRef = useRef(publishVm.state.status);
 
   useEffect(() => {
@@ -93,7 +95,18 @@ export function useCreateListingStepPropsVm({
     if (prev !== 'success' && next === 'success') {
       setModerationModalVisible(true);
     }
-  }, [publishVm.state.status]);
+
+    if (prev !== 'failed' && next === 'failed') {
+      const msg = publishVm.state.errorMessage ?? '';
+      if (isAdBlockedApiError(publishVm.state.persistHttpStatus, msg)) {
+        setAdBlockedModalVisible(true);
+      }
+    }
+  }, [
+    publishVm.state.errorMessage,
+    publishVm.state.persistHttpStatus,
+    publishVm.state.status,
+  ]);
 
   const { categoryPickerOpenRef, pickerCloseSignal } = useCreateListingBackHandler({
     stepIndex: state.stepIndex,
@@ -161,6 +174,12 @@ export function useCreateListingStepPropsVm({
     onPublishReset: publishVm.reset,
     setModerationModalVisible,
   });
+
+  const onCloseAdBlockedModal = useCallback(() => {
+    setAdBlockedModalVisible(false);
+    publishVm.reset();
+    navigation.goBack();
+  }, [navigation.goBack, publishVm.reset]);
 
   const { onPressPrimaryCta, onPressSecondaryCta, onPressPreviewCta } = useCreateListingCtaHandlers({
     stepIndex: state.stepIndex,
@@ -261,6 +280,12 @@ export function useCreateListingStepPropsVm({
     moderationModalDescription: copy.moderationModal.description,
     moderationModalButtonLabel: copy.moderationModal.buttonLabel,
     onCloseModerationModal,
+    adBlockedModalVisible,
+    adBlockedModalTitle: copy.adBlockedModal.title,
+    adBlockedModalDescription:
+      (publishVm.state.errorMessage?.trim() || copy.adBlockedModal.fallbackDescription),
+    adBlockedModalButtonLabel: copy.adBlockedModal.buttonLabel,
+    onCloseAdBlockedModal,
   };
 
   return { categoryPickerSlotProps, viewProps };

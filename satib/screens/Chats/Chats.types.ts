@@ -34,6 +34,10 @@ export type ChatsViewProps = {
   filterLabel: string;
   supportTitle: string;
   supportSubtitle: string;
+  emptyState: {
+    title: string;
+    subtitle: string;
+  };
   chats: ChatItemModel[];
   onPressBack: () => void;
   onPressChat: (item: ChatItemModel) => void;

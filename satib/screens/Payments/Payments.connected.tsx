@@ -13,12 +13,98 @@ import { APP_ROUTER } from '@/constants/ROUTER';
 import type { AppStackParamList } from '@/navigation/types';
 
 import { PaymentsView } from './Payments.screen';
-import type { PaymentItemModel, PaymentsViewProps } from './Payments.types';
+import {
+  EMPTY_PAYMENTS_SEARCH_CRITERIA,
+  type PaymentItemModel,
+  type PaymentsSearchCriteria,
+  type PaymentsViewProps,
+} from './Payments.types';
 
 function formatDateRu(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '';
   return d.toLocaleDateString('ru-RU');
+}
+
+function normalizeNumberInput(value: string): number | null {
+  const normalized = value.replace(/\s+/g, '').replace(',', '.').trim();
+  if (normalized.length === 0) return null;
+  const parsed = Number(normalized);
+  if (!Number.isFinite(parsed)) return null;
+  return parsed;
+}
+
+function parseDateInput(value: string, endOfDay: boolean): number | null {
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+
+  const dots = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(trimmed);
+  if (dots) {
+    const day = Number(dots[1]);
+    const month = Number(dots[2]) - 1;
+    const year = Number(dots[3]);
+    const date = new Date(year, month, day, endOfDay ? 23 : 0, endOfDay ? 59 : 0, endOfDay ? 59 : 0, 999);
+    return Number.isNaN(date.getTime()) ? null : date.getTime();
+  }
+
+  const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
+  if (iso) {
+    const year = Number(iso[1]);
+    const month = Number(iso[2]) - 1;
+    const day = Number(iso[3]);
+    const date = new Date(year, month, day, endOfDay ? 23 : 0, endOfDay ? 59 : 0, endOfDay ? 59 : 0, 999);
+    return Number.isNaN(date.getTime()) ? null : date.getTime();
+  }
+
+  return null;
+}
+
+function normalizePaymentNumber(value: string): string {
+  return value.replace(/[^\dA-Za-z]/g, '').toLowerCase();
+}
+
+function hasActiveSearchCriteria(criteria: PaymentsSearchCriteria): boolean {
+  return Object.values(criteria).some((value) => value.trim().length > 0);
+}
+
+function buildSearchSummary(i18n: any, criteria: PaymentsSearchCriteria): string | undefined {
+  const activeCount = Object.values(criteria).filter((value) => value.trim().length > 0).length;
+  if (activeCount === 0) return undefined;
+  return `${i18n._(t`Поиск активен`)}: ${activeCount}`;
+}
+
+function applyPaymentsSearchCriteria(items: PaymentItemModel[], criteria: PaymentsSearchCriteria): PaymentItemModel[] {
+  const amountFrom = normalizeNumberInput(criteria.amountFrom);
+  const amountTo = normalizeNumberInput(criteria.amountTo);
+  const dateFrom = parseDateInput(criteria.dateFrom, false);
+  const dateTo = parseDateInput(criteria.dateTo, true);
+  const numberQuery = normalizePaymentNumber(criteria.paymentNumber);
+  const productQuery = criteria.productQuery.trim().toLowerCase();
+
+  return items.filter((item) => {
+    const amountAbs = Math.abs(item.amountValue ?? 0);
+    if (amountFrom !== null && amountAbs < amountFrom) return false;
+    if (amountTo !== null && amountAbs > amountTo) return false;
+
+    if (dateFrom !== null || dateTo !== null) {
+      const ts = item.transactionTimestamp ?? null;
+      if (ts === null) return false;
+      if (dateFrom !== null && ts < dateFrom) return false;
+      if (dateTo !== null && ts > dateTo) return false;
+    }
+
+    if (numberQuery.length > 0) {
+      const itemOrderNumber = normalizePaymentNumber(item.orderNumberText);
+      if (!itemOrderNumber.includes(numberQuery)) return false;
+    }
+
+    if (productQuery.length > 0) {
+      const hay = `${item.title} ${item.detailsTitle ?? ''}`.toLowerCase();
+      if (!hay.includes(productQuery)) return false;
+    }
+
+    return true;
+  });
 }
 
 type BalanceTx = {
@@ -136,6 +222,7 @@ function mapTxToPaymentItem(
     validUntilText,
     orderNumberText: `№ ${tx.idempotencyKey ?? tx.id}`,
     dateText: tx.createdAt ? formatDateRu(tx.createdAt) : '',
+    transactionTimestamp: tx.createdAt ? new Date(tx.createdAt).getTime() : undefined,
     targetAdId,
     targetAdTitle,
   };
@@ -159,7 +246,7 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
   const [nextCursor, setNextCursor] = useState<string | null>(null);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [searchModalVisible, setSearchModalVisible] = useState(false);
-  const [searchValue, setSearchValue] = useState('');
+  const [searchCriteria, setSearchCriteria] = useState<PaymentsSearchCriteria>(EMPTY_PAYMENTS_SEARCH_CRITERIA);
   const sortOptions = useMemo<SortSelectOption[]>(
     () => [
       { id: 'new', label: i18n._(t`Новые`) },
@@ -243,8 +330,8 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
     setSearchModalVisible(false);
   }, []);
 
-  const onApplySearch = useCallback((value: string) => {
-    setSearchValue(value);
+  const onApplySearch = useCallback((criteria: PaymentsSearchCriteria) => {
+    setSearchCriteria(criteria);
   }, []);
 
   const onLoadMore = useCallback(async () => {
@@ -273,14 +360,7 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
   }, [i18n, isLoadingMore, nextCursor, order, paymentAmountSemantic]);
 
   const items = useMemo(() => {
-    const q = searchValue.trim().toLowerCase();
-    const filtered =
-      q.length === 0
-        ? rawItems
-        : rawItems.filter((x) => {
-            const hay = `${x.title} ${x.detailsTitle ?? ''} ${x.orderNumberText} ${x.dateText}`.toLowerCase();
-            return hay.includes(q);
-          });
+    const filtered = applyPaymentsSearchCriteria(rawItems, searchCriteria);
 
     if (selectedSortId === 'amount-high') {
       return [...filtered].sort((a, b) => Math.abs(b.amountValue ?? 0) - Math.abs(a.amountValue ?? 0));
@@ -289,7 +369,10 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
       return [...filtered].sort((a, b) => Math.abs(a.amountValue ?? 0) - Math.abs(b.amountValue ?? 0));
     }
     return filtered;
-  }, [rawItems, searchValue, selectedSortId]);
+  }, [rawItems, searchCriteria, selectedSortId]);
+
+  const hasActiveSearch = useMemo(() => hasActiveSearchCriteria(searchCriteria), [searchCriteria]);
+  const searchSummaryText = useMemo(() => buildSearchSummary(i18n, searchCriteria), [i18n, searchCriteria]);
 
   const viewProps = useMemo<PaymentsViewProps>(
     () => ({
@@ -300,8 +383,10 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
       sortOptions,
       selectedSortId,
       items,
-      searchValue,
+      searchCriteria,
       searchModalVisible,
+      hasActiveSearch,
+      searchSummaryText,
       isRefreshing: Boolean(balanceQuery.isRefetching || balanceQuery.isPending),
       isLoadingMore,
       onPressBack,
@@ -326,8 +411,10 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
       onLoadMore,
       onPressBack,
       onRefresh,
+      hasActiveSearch,
       searchModalVisible,
-      searchValue,
+      searchCriteria,
+      searchSummaryText,
       selectedSortId,
       selectedSortLabel,
       sortOptions,
