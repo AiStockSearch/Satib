@@ -8,6 +8,7 @@ export {
   mergeCreateChatResponse,
 } from './chatsApi';
 export type {
+  BlockResponseDto,
   BulkChatStateRequestDto,
   ChatAdSnapshotDto,
   ChatListItemDto,
@@ -20,6 +21,11 @@ export type {
   GetChatsParams,
   GetMessagesParams,
 } from './chatsApi';
+export {
+  chatBlockedByMeQueryKey,
+  readChatBlockedByMe,
+  writeChatBlockedByMe,
+} from './chatsBlockedByMeQuery';
 
 export * from './chatsEndpoints';
 

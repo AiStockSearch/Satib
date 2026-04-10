@@ -15,7 +15,9 @@ export type ChatItemModel = {
   unreadCount?: number;
   isPinned?: boolean;
   isRead?: boolean;
+  adPrice?: string;
   hasProductThumb?: boolean;
+  blockedByMe?: boolean;
 };
 
 export type ChatsFilterId = 'all' | 'archived' | 'unread' | 'important';

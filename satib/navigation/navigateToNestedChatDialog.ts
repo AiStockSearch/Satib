@@ -11,6 +11,8 @@ export type OpenChatDialogParams = {
   title: string;
   /** Id объявления для перехода из шапки диалога на Details. */
   listingId?: string;
+  /** Optional per-chat local/server flag: current user blocked peer. */
+  blockedByMe?: boolean;
 };
 
 /**

@@ -14,6 +14,8 @@ import {
   chatsApi,
   invalidateChatsOnRemoteUpdate,
   isChatActionNotSupportedHttpStatus,
+  readChatBlockedByMe,
+  writeChatBlockedByMe,
 } from '@/api/chats';
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
 import { ActionModal } from '@/components/Modal/ActionModal';
@@ -42,6 +44,7 @@ const MESSAGE_SEARCH_PREVIEW_MAX_LEN = 100;
 const CHAT_DIALOG_MENU_IDS = {
   SEARCH_MESSAGES: 'search-messages',
   BLOCK_USER: 'block-user',
+  UNBLOCK_USER: 'unblock-user',
   DELETE_CHAT: 'delete-chat',
 } as const;
 
@@ -69,6 +72,8 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
   const { visible: blockedVisible, show: showBlockedSuccess, hide: hideBlockedSuccess } = useModalVisible();
   const { visible: deleteChatVisible, show: showDeleteChat, hide: hideDeleteChat } = useModalVisible();
   const { visible: searchVisible, show: showSearch, hide: hideSearch } = useModalVisible();
+  const { visible: sendErrorVisible, show: showSendError, hide: hideSendError } = useModalVisible();
+  const [sendErrorDescription, setSendErrorDescription] = useState('');
   const [draftMessage, setDraftMessage] = useState('');
   const [messagesSearch, setMessagesSearch] = useState('');
   const [scrollToMessageRequest, setScrollToMessageRequest] = useState<{
@@ -87,8 +92,24 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
     }, [hideBottomTabs, showBottomTabs])
   );
 
-  const { chatId, title, listingId: listingIdRaw } = route.params;
+  const { chatId, title, listingId: listingIdRaw, blockedByMe: blockedByMeParam } = route.params;
   const listingId = (listingIdRaw ?? '').trim();
+  const [blockedByMeLocal, setBlockedByMeLocal] = useState<boolean>(() => {
+    if (typeof blockedByMeParam === 'boolean') return blockedByMeParam;
+    return false;
+  });
+  const effectiveBlockedByMe = blockedByMeLocal;
+
+  useEffect(() => {
+    const fromQuery = readChatBlockedByMe(qc, chatId);
+    if (typeof fromQuery === 'boolean') {
+      setBlockedByMeLocal(fromQuery);
+      return;
+    }
+    if (typeof blockedByMeParam === 'boolean') {
+      setBlockedByMeLocal(blockedByMeParam);
+    }
+  }, [blockedByMeParam, chatId, qc]);
 
   useEffect(() => {
     if (String(chatId).trim().length > 0) return;
@@ -209,7 +230,8 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
     onError: (err, content) => {
       setDraftMessage(content);
       const { message } = parseApiError(err, i18n._(t`Не удалось отправить сообщение`));
-      showBriefHintToast(message);
+      setSendErrorDescription(message);
+      showSendError();
     },
   });
 
@@ -228,8 +250,11 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
 
   const blockMutation = useMutation({
     mutationFn: () => chatsApi.blockUser(chatId),
-    onSuccess: () => {
+    onSuccess: (result) => {
       hideBlockConfirm();
+      const nextBlocked = typeof result?.blocked === 'boolean' ? result.blocked : true;
+      setBlockedByMeLocal(nextBlocked);
+      writeChatBlockedByMe(qc, chatId, nextBlocked);
       showBlockedSuccess();
       invalidateChatsOnRemoteUpdate(qc, chatId);
     },
@@ -239,6 +264,23 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
         showBriefHintToast(i18n._(t`Функция будет доступна после обновления сервера`));
       } else {
         showBriefHintToast(i18n._(t`Не удалось заблокировать пользователя. Попробуйте снова`));
+      }
+    },
+  });
+
+  const unblockMutation = useMutation({
+    mutationFn: () => chatsApi.unblockUser(chatId),
+    onSuccess: (result) => {
+      const nextBlocked = typeof result?.blocked === 'boolean' ? result.blocked : false;
+      setBlockedByMeLocal(nextBlocked);
+      writeChatBlockedByMe(qc, chatId, nextBlocked);
+      invalidateChatsOnRemoteUpdate(qc, chatId);
+    },
+    onError: (err) => {
+      if (isChatActionNotSupportedHttpStatus(err)) {
+        showBriefHintToast(i18n._(t`Функция будет доступна после обновления сервера`));
+      } else {
+        showBriefHintToast(i18n._(t`Не удалось разблокировать пользователя. Попробуйте снова`));
       }
     },
   });
@@ -275,18 +317,26 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
       showBlockConfirm();
       return;
     }
+    if (selected === CHAT_DIALOG_MENU_IDS.UNBLOCK_USER) {
+      if (!chatId.trim()) return;
+      unblockMutation.mutate();
+      return;
+    }
     if (selected === CHAT_DIALOG_MENU_IDS.DELETE_CHAT) {
       showDeleteChat();
     }
-  }, [hideMenu, showBlockConfirm, showDeleteChat, showSearch]);
+  }, [chatId, hideMenu, showBlockConfirm, showDeleteChat, showSearch, unblockMutation]);
 
   const chatMenuItems = useMemo(
     () => [
       { id: CHAT_DIALOG_MENU_IDS.SEARCH_MESSAGES, label: i18n._(t`Поиск по сообщениям`) },
-      { id: CHAT_DIALOG_MENU_IDS.BLOCK_USER, label: i18n._(t`Заблокировать пользователя`) },
+      {
+        id: effectiveBlockedByMe ? CHAT_DIALOG_MENU_IDS.UNBLOCK_USER : CHAT_DIALOG_MENU_IDS.BLOCK_USER,
+        label: effectiveBlockedByMe ? i18n._(t`Разблокировать пользователя`) : i18n._(t`Заблокировать пользователя`),
+      },
       { id: CHAT_DIALOG_MENU_IDS.DELETE_CHAT, label: i18n._(t`Удалить чат`) },
     ],
-    [i18n]
+    [effectiveBlockedByMe, i18n]
   );
 
   const tailMessageId = flatMessages.length ? flatMessages[flatMessages.length - 1]?.id : undefined;
@@ -321,6 +371,7 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
         setDraftMessage('');
         sendMutation.mutate(text);
       },
+      showComposer: !effectiveBlockedByMe,
     }),
     [
       chatId,
@@ -342,6 +393,7 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
       i18n,
       title,
       sendMutation,
+      effectiveBlockedByMe,
       theme.colors.chatDialogScreenCanvas,
     ]
   );
@@ -406,8 +458,23 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
         title={i18n._(t`Пользователь заблокирован`)}
         description={i18n._(t`Вы всегда можете разблокировать его в настройках чата`)}
         buttonLabel={i18n._(t`Готово`)}
+        secondaryButtonLabel={i18n._(t`В архив`)}
+        onSecondaryPress={() => {
+          hideBlockedSuccess();
+          if (!chatId.trim()) return;
+          archiveChatMutation.mutate();
+        }}
         onClose={hideBlockedSuccess}
         testIDPrefix='chat-block-user-success-modal'
+      />
+      <StatusModal
+        visible={sendErrorVisible}
+        title={i18n._(t`Сообщение не отправлено`)}
+        description={sendErrorDescription}
+        buttonLabel={i18n._(t`Понятно`)}
+        onClose={hideSendError}
+        iconType='error'
+        testIDPrefix='chat-send-error-modal'
       />
       <ActionModal
         visible={deleteChatVisible}

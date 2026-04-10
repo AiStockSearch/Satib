@@ -29,6 +29,7 @@ export function mapChatToVm(dto: ChatListItemDto, rowTitle: string, labels: Chat
   const priceText =
     dto.ad?.price?.value != null && dto.ad?.price?.currency ? `${dto.ad.price.value} ${dto.ad.price.currency}` : '';
   const productText = priceText ? `${adTitle} · ${priceText}` : adTitle;
+  const adPrice = dto.ad?.price?.value != null && dto.ad?.price?.currency ? `${dto.ad.price.value} ${dto.ad.price.currency}` : '';
   const adHeadline = (dto.ad?.title ?? '').trim();
   const dialogHeaderTitle = adHeadline || rowTitle.trim() || letterSource;
   const listingRaw = dto.ad?.id != null ? String(dto.ad.id).trim() : '';
@@ -44,6 +45,7 @@ export function mapChatToVm(dto: ChatListItemDto, rowTitle: string, labels: Chat
     dialogHeaderTitle,
     listingId,
     productThumbUri,
+    adPrice,
     productText,
     previewText: dto.lastMessagePreview ?? '',
     timeText: formatTimeHHmm(dto.lastMessageAt ?? dto.lastActivityAt),
@@ -51,6 +53,7 @@ export function mapChatToVm(dto: ChatListItemDto, rowTitle: string, labels: Chat
     isPinned: Boolean(dto.pinnedAt),
     isRead: !dto.isUnread,
     hasProductThumb: Boolean(dto.ad?.id),
+    blockedByMe: dto.blockedByMe,
   };
 }
 

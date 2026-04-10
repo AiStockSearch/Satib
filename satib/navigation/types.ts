@@ -94,7 +94,7 @@ export type HomeStackParamList = {
 /** Вложенный стек вкладки «Чаты» (список + диалог). */
 export type ChatStackParamList = {
   Chats: undefined;
-  ChatDialog: { chatId: string; title: string; listingId?: string };
+  ChatDialog: { chatId: string; title: string; listingId?: string; blockedByMe?: boolean };
 };
 
 export type AppStackParamList = {

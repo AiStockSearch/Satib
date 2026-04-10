@@ -116,5 +116,25 @@ describe('ChatDialogView', () => {
     expect(getByTestId('chat-send')).toBeTruthy();
   });
 
+  it('does not render composer when showComposer=false', () => {
+    const { queryByTestId } = renderChat(
+      <ChatDialogView
+        screenBg='transparent'
+        title='Чат'
+        copy={copy}
+        messages={messages}
+        draftMessage=''
+        showComposer={false}
+        onPressBack={() => undefined}
+        onPressMenu={() => undefined}
+        onChangeDraftMessage={() => undefined}
+        onPressSend={() => undefined}
+      />
+    );
+
+    expect(queryByTestId('chat-input')).toBeNull();
+    expect(queryByTestId('chat-send')).toBeNull();
+  });
+
 });
 

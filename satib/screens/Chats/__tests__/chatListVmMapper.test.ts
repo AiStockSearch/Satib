@@ -26,6 +26,7 @@ describe('chatListVmMapper', () => {
       lastMessageAt: null,
       lastMessagePreview: 'hi',
       lastMessageSenderId: null,
+      blockedByMe: true,
       ad: {
         id: 'listing-1',
         title: 'Квартира в центре',
@@ -43,6 +44,7 @@ describe('chatListVmMapper', () => {
     expect(vm.productText).toContain('Квартира в центре');
     expect(vm.productText).toContain('10 USD');
     expect(vm.unreadCount).toBe(1);
+    expect(vm.blockedByMe).toBe(true);
   });
 
   it('mapChatToVm falls back to row title when ad title empty', () => {

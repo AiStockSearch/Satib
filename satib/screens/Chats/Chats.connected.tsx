@@ -4,7 +4,6 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import { useTheme } from '@shopify/restyle';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-
 import type { AppRestyleTheme } from '@/theme';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import type { ChatStackParamList } from '@/navigation/types';
@@ -17,13 +16,13 @@ import { startChatsRealtime } from '@/api/chats/chatsRealtime';
 import { SearchableListModal } from '@/components/Modal/SearchableListModal';
 import type { SearchSubmitPayload } from '@/components/Modal/SearchableListModal';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
-
 import { ChatsView } from './Chats.screen';
 import type { ChatItemModel, ChatsFilterId, ChatsViewProps } from './Chats.types';
 import { isChatsFilterId } from './Chats.types';
 import { mapChatToVm } from './domain/chatListVmMapper';
 import { useChatCompanionTitles } from './hooks/useChatCompanionTitles';
 import { useChatsCopy } from './hooks/useChatsCopy';
+import { ActivityIndicator, View } from 'react-native';
 
 export const ChatsScreen = memo(function ChatsScreen() {
   const theme = useTheme<AppRestyleTheme>();
@@ -33,7 +32,6 @@ export const ChatsScreen = memo(function ChatsScreen() {
   const copy = useChatsCopy();
   const { visible: filterVisible, show: showFilter, hide: hideFilter } = useModalVisible();
   const { visible: searchVisible, show: showSearch, hide: hideSearch } = useModalVisible();
-
   const [filter, setFilter] = useState<ChatsFilterId>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -77,6 +75,7 @@ export const ChatsScreen = memo(function ChatsScreen() {
       return navigation.navigate(APP_ROUTER.ChatDialog, {
         chatId: item.id,
         title: item.dialogHeaderTitle,
+        blockedByMe: item.blockedByMe,
         ...(item.listingId ? { listingId: item.listingId } : {}),
       });
     },
@@ -140,6 +139,7 @@ export const ChatsScreen = memo(function ChatsScreen() {
       navigation.navigate(APP_ROUTER.ChatDialog, {
         chatId: id,
         title,
+        blockedByMe: chat?.blockedByMe,
         ...(listingId ? { listingId } : {}),
       });
     },
@@ -183,6 +183,14 @@ export const ChatsScreen = memo(function ChatsScreen() {
     () => (searchQuery.trim().length ? [{ id: '__clear__', label: copy.search.clear }, ...searchItems] : searchItems),
     [copy.search.clear, searchItems, searchQuery]
   );
+
+  if(chatsQuery.isLoading) {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <ActivityIndicator size='large' color={theme.colors.foregroundRegular} />
+      </View>
+    );
+  }
 
   return (
     <>

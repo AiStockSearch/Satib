@@ -28,6 +28,7 @@ export const ChatDialogView = memo(function ChatDialogView({
   isLoadingMore,
   onLoadMore,
   draftMessage,
+  showComposer = true,
   onPressTitle,
   titlePressAccessibilityLabel,
   titlePressTestID,
@@ -115,16 +116,18 @@ export const ChatDialogView = memo(function ChatDialogView({
           onLoadMore={onLoadMore}
           receiptTint={receiptTint}
         />
-        <ChatDialogComposer
-          draftMessage={draftMessage}
-          placeholder={copy.messagePlaceholder}
-          onChangeDraftMessage={onChangeDraftMessage}
-          onPressSend={onPressSend}
-          attachmentActionsEnabled={attachmentActionsEnabled}
-          onPressAttachImage={onPressAttachImage}
-          onPressAttachFile={onPressAttachFile}
-          onInputFocus={handleInputFocus}
-        />
+        {showComposer ? (
+          <ChatDialogComposer
+            draftMessage={draftMessage}
+            placeholder={copy.messagePlaceholder}
+            onChangeDraftMessage={onChangeDraftMessage}
+            onPressSend={onPressSend}
+            attachmentActionsEnabled={attachmentActionsEnabled}
+            onPressAttachImage={onPressAttachImage}
+            onPressAttachFile={onPressAttachFile}
+            onInputFocus={handleInputFocus}
+          />
+        ) : null}
       </View>
     </View>
   );

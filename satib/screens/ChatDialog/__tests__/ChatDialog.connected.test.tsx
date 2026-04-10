@@ -36,7 +36,7 @@ const mockGoBack = jest.fn();
 const mockNavigate = jest.fn();
 const mockRootNavigate = jest.fn();
 
-const mockRoute: { params: { title?: string; chatId?: string; listingId?: string } } = {
+const mockRoute: { params: { title?: string; chatId?: string; listingId?: string; blockedByMe?: boolean } } = {
   params: { title: 'Диалог из маршрута', chatId: 'c1' },
 };
 
@@ -254,6 +254,16 @@ describe('ChatDialog.connected', () => {
 
     await waitFor(() => expect(capturedProps).toBeTruthy());
     expect(capturedProps.onPressTitle).toBeUndefined();
+  });
+
+  it('hides composer when route says blockedByMe=true', async () => {
+    mockCanGoBack.mockReturnValue(true);
+    mockRoute.params = { title: 'T', chatId: 'c1', blockedByMe: true };
+
+    render(<ChatDialogScreen />, { wrapper });
+
+    await waitFor(() => expect(capturedProps).toBeTruthy());
+    expect(capturedProps.showComposer).toBe(false);
   });
 });
 

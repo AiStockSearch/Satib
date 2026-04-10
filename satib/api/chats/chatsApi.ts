@@ -188,7 +188,14 @@ export type ChatListItemDto = {
   lastMessageAt: string | null;
   lastMessagePreview: string | null;
   lastMessageSenderId: string | null;
+  /** Optional server flag: current user blocked peer in this chat. */
+  blockedByMe?: boolean;
   ad: ChatAdSnapshotDto | null;
+};
+
+export type BlockResponseDto = {
+  blocked: boolean;
+  peerUserId: string;
 };
 
 export type MessageDto = {
@@ -352,18 +359,18 @@ export function createChatsApi(deps: ChatsApiDeps = {}) {
     return resp.data;
   }
 
-  async function blockUser(chatId: string): Promise<unknown> {
+  async function blockUser(chatId: string): Promise<BlockResponseDto> {
     const id = chatId.trim();
     if (shouldLog) logger.info('chats.block.post.request', redactFields({ chatId: id }));
-    const resp = await http.post(getChatBlockPath(id), {});
+    const resp = await http.post<BlockResponseDto>(getChatBlockPath(id), {});
     if (shouldLog) logger.info('chats.block.post.response', redactFields({ chatId: id, status: resp.status }));
     return resp.data;
   }
 
-  async function unblockUser(chatId: string): Promise<unknown> {
+  async function unblockUser(chatId: string): Promise<BlockResponseDto> {
     const id = chatId.trim();
     if (shouldLog) logger.info('chats.block.delete.request', redactFields({ chatId: id }));
-    const resp = await http.delete(getChatBlockPath(id));
+    const resp = await http.delete<BlockResponseDto>(getChatBlockPath(id));
     if (shouldLog) logger.info('chats.block.delete.response', redactFields({ chatId: id, status: resp.status }));
     return resp.data;
   }

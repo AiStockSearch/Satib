@@ -31,6 +31,7 @@ export type ChatDialogViewProps = {
   isLoadingMore?: boolean;
   onLoadMore?: () => void;
   draftMessage: string;
+  showComposer?: boolean;
   /** Вкл. после контракта upload вложений (CH-M13). */
   attachmentActionsEnabled?: boolean;
   /** Переход к объявлению по нажатию на заголовок (если известен listingId в connected). */
