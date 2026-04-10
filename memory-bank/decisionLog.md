@@ -1,12 +1,13 @@
 # Decision Log
 
-**Updated**: 2026-04-10 (R&D files-upload ad-image response)  
+**Updated**: 2026-04-10 (sync_rfc files-upload + OpenAPI ads)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
-### Sync RFC (2026-04-10) — `files-upload-images-2026-04-08`
+### Sync RFC (2026-04-10) — `files-upload-images-2026-04-08` (link graph + OpenAPI ads)
 
-- **RFC:** `memory-bank/rfc/rfc-files-upload-images-2026-04-08.md` — обновлены **Document links** (playbook L1), **Scope** (реализовано: `satib/api/files`, wiring `usePublishListing`), § **Response shape** (dev: только `url` для `ad-image`), чеклисты Phase 1–2; перекрёстная ссылка из **ADR-20260410-create-listing-publish-retry-persist-tail**; индекс **`memory-bank/rfc.md`**.
+- **RFC:** `memory-bank/rfc/rfc-files-upload-images-2026-04-08.md` — **Document links** / **Scope** / § **Response shape** (`ad-image`); § **OpenAPI ads** (`https://dev.satib.uz/serverApi/ads/docs/swagger.json`): частичный **`PATCH /serverApi/ads/{id}`**, **`photoOrder`** optional, **create** без фото в required; § **Product priority** (объявление сохраняется, фото вторичны); **gap:** `usePublishListing` + **`blocked_upload_partial`** → persist не вызывается; микротаска **FU-PERSIST-1**, **AC7**; перекрёстная ссылка **ADR-20260410**; индекс **`rfc.md`**.
+- **Handoff:** `memory-bank/backend-handoff-ads-patch-photo-order-2026-04-10.md` — блок **OpenAPI (ads)** + продуктовое правило omit при падении upload.
 
 ### R&D (2026-04-10) — `files-upload-ad-image-response-id-vs-url`
 

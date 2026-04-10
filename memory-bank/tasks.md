@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-10 (`/rnd` files upload `ad-image` response `id` vs `url` + backlog item)
+**Updated**: 2026-04-10 (`/sync_rfc` files-upload + OpenAPI ads: FU-PERSIST-1 backlog)
 
 ## Archived (2026-04-06)
 
@@ -1734,6 +1734,8 @@
 - [x] [high] [discovered-by: rnd 2026-04-10] **Листинги: единые сортировка/фильтры + серверная валидация** — закрыто в § **Active Tasks** → **`home-listings-sort-filter-backend-validation-2026-04-10`**; **reflect** 2026-04-10.
 
 - [ ] [high] [discovered-by: rnd 2026-04-10] [sync_rfc 2026-04-10] **`POST /files/upload` (`ad-image`): ответ 201 с телом только `{ url }` — клиент падает с `Upload response missing id`, batch `uploadedCount: 0`** (логи `dev.satib.uz`). **RFC:** `memory-bank/rfc/rfc-files-upload-images-2026-04-08.md` (§ Response shape). **R&D:** `memory-bank/creative/rnd-files-upload-ad-image-response-id-vs-url-2026-04-10.md` (**conclusion:** целевое — backend возвращает `id`; до релиза API — spike «id из URL» только при подтверждённом правиле; `url` как surrogate для `photoOrder` без контракта — не делать). Scope: `mobile` | `api` | `CreateListing`.
+
+- [ ] [high] [discovered-by: sync_rfc 2026-04-10] **CreateListing publish: PATCH объявления при падении upload фото (FU-PERSIST-1)** — OpenAPI ads: `PATCH /serverApi/ads/{id}` частичный, `photoOrder` optional. Сейчас `usePublishListing` при `blocked_upload_partial` не вызывает `runPersistTail`. **Цель:** edit/republish — сохранить текст/цену/локацию даже если новые фото не залились; `photoOrder` только из известных server id или omit (см. `backend-handoff-ads-patch-photo-order-2026-04-10.md`). **RFC:** `memory-bank/rfc/rfc-files-upload-images-2026-04-08.md` § Product priority. Scope: `mobile` | `CreateListing`.
 
 - [ ] [medium] [discovered-by: rnd 2026-04-09] **Satib screens: React Cosmos UX/integration fixtures matrix (thin + edge-heavy)** — масштабировать `*.integration.fixture.tsx` на ключевых экранах (HomeSubcategories/Advertisement/Favorites/Chats/Details/Payments/Settings/Notifications) с 6–12 вариациями (loading/empty/error + edge-heavy long text/many items/mixed states/modals open).  
   **R&D:** `memory-bank/creative/rnd-satib-screens-cosmos-ux-fixtures-2026-04-09.md`. Scope: `mobile` | `ux` | `tests`.

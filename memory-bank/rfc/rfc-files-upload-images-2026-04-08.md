@@ -1,7 +1,7 @@
 # RFC: Upload изображений на сервер (avatar / ad-image / review-image) — единый контракт и wiring в mobile
 
 **Date:** 2026-04-08  
-**Updated:** 2026-04-10 (`/sync_rfc`: link graph, as-implemented scope, dev observation `ad-image` response)  
+**Updated:** 2026-04-10 (`/sync_rfc`: OpenAPI ads `PATCH /ads/{id}`, приоритет persist над фото, gap `usePublishListing`)  
 **Task ID:** `files-upload-images-2026-04-08`  
 **Status:** draft (mobile: `filesApi` + publish wiring — **есть**; **блокер:** контракт ответа `ad-image`/`review-image` на dev — см. § Backend)  
 **Owner:** mobile (Satib RN)
@@ -16,7 +16,7 @@
 
 **As-implemented (2026-04-10):** в `satib/api/files/` есть **`filesApi.uploadFile`** (multipart, нормализация ответа, Jest). В **`usePublishListing`** `uploadOne` вызывает **`filesApi`** для batch медиа визарда. Доменный контур **`runListingAdMediaPhases`** / **`uploadMediaBatch`** без изменений по смыслу RFC.
 
-**Открытый зазор:** на **`dev.satib.uz`** для **`ad-image`** после **HTTP 201** тело ответа содержит только **`url`**, без **`id`** → клиент отклоняет ответ (`Upload response missing id`) и batch падает целиком — см. R&D **`rnd-files-upload-ad-image-response-id-vs-url-2026-04-10`**. Аватарный UI **`AvatarUpload`** по-прежнему может быть без сетевого upload (Phase 3 RFC).
+**Открытые зазоры:** (1) Upload **`ad-image`:** на **`dev.satib.uz`** при **201** часто только **`url`**, без **`id`** → см. R&D **`rnd-files-upload-ad-image-response-id-vs-url-2026-04-10`**. (2) **Оркестратор publish:** при **`blocked_upload_partial`** сейчас **ранний return без PATCH** — это **не** согласуется с OpenAPI ads (частичное обновление **без** `photoOrder`) и с продуктовым правилом «**сначала объявление, фото вторичны**» — см. § **OpenAPI ads service** и § **Product priority**.
 
 ## Problem / Goal
 
@@ -30,6 +30,7 @@
 
 - Сохранить единый модуль **`filesApi`** с контрактом **`UploadFileResponseDto.id`** как канонический server ref для **`ad-image`** / **`review-image`**; **`avatar`** допускает surrogate **`id := url`** в нормализаторе при отсутствии `id`.
 - Зафиксировать с бэкендом тело ответа **201** (поля `id`, `url`, альтернативные ключи `fileId` / `file_id`) и закрыть зазор dev (**см. R&D**).
+- **Согласовать mobile с OpenAPI ads:** обновление объявления (**`PATCH /serverApi/ads/{id}`**) должно выполняться **даже если** загрузка **части или всех** новых фото не удалась; **`photoOrder`** — опциональное дополнение к PATCH, не блокирующее сохранение заголовка/цены/локации и т.д.
 - Подключить тот же контракт к **`AvatarUpload`** и **`review-image`** (Phase 3–4), без сетевой логики в презентации.
 
 ## Non-goals
@@ -47,7 +48,8 @@
   - `memory-bank/creative/rnd-files-upload-ad-image-response-id-vs-url-2026-04-10.md` — ответ только `{ url }` vs необходимость **`id`** для **`photoOrder`**
   - `memory-bank/creative/rnd-listing-ad-submit-pipeline-unification-2026-04-08.md` — phased pipeline + terminal
   - `memory-bank/creative/rnd-create-listing-edit-update-backend-sync-2026-04-10.md` — edit/republish + PATCH / медиа
-- **Backend / contracts:** `memory-bank/backend-handoff-ads-patch-photo-order-2026-04-10.md` — **`photoOrder`** и вопросы к PATCH; дополнить блоком **тело ответа `POST /files/upload`** после согласования с API
+- **Backend / contracts:** `memory-bank/backend-handoff-ads-patch-photo-order-2026-04-10.md` — **`photoOrder`**, семантика omit/`[]`, **OpenAPI ads** (`PATCH`/`createAdDto`); тело ответа **`POST /files/upload`** — по согласованию с files-service
+- **OpenAPI (authoritative for ads write API):** https://dev.satib.uz/serverApi/ads/docs/swagger.json
 - **Feature hub:** —
 - **Product brief:** —
 - **Impact map:** § **Scope & Impact Analysis** (this file)
@@ -149,6 +151,38 @@ export type UploadFileResponseDto = {
 
 **Observed on `dev.satib.uz`:** для **`ad-image`** при **201** в логах **`keys=url`** (только **`url`**, без **`id`**) → клиент бросает ошибку, batch считается полностью неуспешным. **Действие:** согласовать с бэкендом возврат **`id`** или документированное правило извлечения **`id` из `url`** (см. R&D **`rnd-files-upload-ad-image-response-id-vs-url-2026-04-10`**); не использовать полный **`url`** в **`photoOrder`** без явного контракта.
 
+## OpenAPI — ads service (write contract)
+
+**Source:** https://dev.satib.uz/serverApi/ads/docs/swagger.json (OpenAPI 3.0; сверка **2026-04-10**).
+
+### `PATCH /serverApi/ads/{id}` — `UpdateAdDto`
+
+- Операция **«Обновить объявление»**: частичное обновление; владелец только свой **`id`**.
+- Описание: при изменении **значимых** полей у уже опубликованного объявления возможен перевод в повторную модерацию (заголовок, описание, цена, валюта, категория, атрибуты и т.д.) — **не** привязано к обязательной подаче фото в том же запросе.
+- В **examples** у операции показаны кейсы **без** `photoOrder`: только **`title`**, только **`price`/`priceCurrency`**, **`categoryId`+`attributes`**, **`location`**.
+- **`photoOrder`** в схеме **`UpdateAdDto`**: массив строк, описание «Новый порядок фото» — **отдельное опциональное** поле, не required для всего PATCH.
+
+### `POST /serverApi/ads` — `createAdDto`
+
+- **`required`** в схеме (минимум для создания): **`categoryId`**, **`location`**, **`title`**, **`description`** — **фотографии в required не входят**; пример **default** в спецификации создаёт объявление **без** медиа в JSON.
+
+### Вывод для mobile
+
+Спецификация **ads** допускает **сохранить объявление без успешной дозагрузки новых изображений** в том же пользовательском действии. Загрузка в **`files/upload`** и выставление **`photoOrder`** — **вторичный** контур относительно **POST/PATCH** тела объявления.
+
+## Product priority: persist first, photos second
+
+1. **Главное:** пользовательские правки текста, цены, локации, категории и т.д. **должны доходить** до сервера через **`POST /serverApi/ads`** или **`PATCH /serverApi/ads/{id}`**, когда остальные гарды (локация, валидация DTO) выполнены.
+2. **Вторично:** новые фото загружены, получены стабильные **server id**, **`photoOrder`** отражает желаемый порядок **для уже известных** id.
+3. **При частичном или полном провале upload новых фото** в режиме **edit/republish**: целевое поведение — **выполнить PATCH** с полями черновика; **`photoOrder`** формировать **только** из **известных** server id (уже remote с сервера + успешно загруженные в этой сессии); при отсутствии любых новых id — **не слать** `photoOrder` (семантика **omit** — см. **`backend-handoff-ads-patch-photo-order-2026-04-10.md`**), чтобы сервер **не очищал** галерею из‑за ошибки upload.
+4. **UX:** допустимы предупреждающий toast/баннер «фото не обновились, объявление сохранено» + возможность **Retry** только для медиа (существующий **`retryFailed`**).
+
+### As-implemented gap (mobile)
+
+В **`usePublishListing.publish`** (и **`retryFailed`** при **`blocked_upload_partial`**) выполняется **ранний выход** с **`PUBLISH_FAIL`** **без** вызова **`runPersistTail`** / **`runListingAdPersistPhase`**. Это **блокирует PATCH** при любой ошибке batch upload, **включая** случай, когда **все** новые фото упали, хотя **текст объявления** можно было бы сохранить — **расходится** с OpenAPI и п.1–3 выше.
+
+**Следующий `/build`:** для **`intent.kind === 'update'`** (и по продуктовому решению для **create**, если нет обязательных новых фото) — при **`blocked_upload_partial`** вызывать persist с **best-effort** **`mergedUploadedById`**; не трактовать upload-only сбой как полный запрет на PATCH. Детали merge **`photoOrder`** — в **`buildUpdateAdDtoFromDraft`** / handoff.
+
 ## Data Flow
 
 ### Flow A — Listing Wizard (batch `ad-image`)
@@ -199,6 +233,7 @@ Same as avatar, but `target: { type: 'review-image', reviewId }`.
   - preserve `uploadedById`
   - fill `failedById`
   - provide `retryFailed` without re-uploading already successful items
+- **Update/republish:** частичный провал upload **не** должен отменять **`PATCH`** объявления (см. § **Product priority**); сохранить прежние фото на сервере, если **`photoOrder`** не отправляется.
 - Double submit: second publish is ignored (lock).
 
 ### Cleanup
@@ -217,6 +252,7 @@ Same as avatar, but `target: { type: 'review-image', reviewId }`.
 - **AC4:** temp cleanup best-effort in all branches.
 - **AC5:** error mapping for common HTTP status classes implemented.
 - **AC6:** structured logging implemented without PII.
+- **AC7:** при **`PATCH`** (edit/republish) частичный или полный провал upload новых фото **не** блокирует успешный persist текста/цены/локации при прочих валидных полях (**OpenAPI** + § **Product priority**).
 
 ## Execution Plan (Microtasks)
 
@@ -246,9 +282,10 @@ Same as avatar, but `target: { type: 'review-image', reviewId }`.
   - input: `LocalMediaItem`
   - output: `UploadedListingMediaRef`
 - [x] Ensure `uploadOne` provides correct `UploadFileTarget` (`ad-image`) and passes mime/size if needed.
+- [ ] **FU-PERSIST-1** — `usePublishListing`: при **`intent.kind === 'update'`** и **`blocked_upload_partial`** (или эквивалент «есть failed upload, но DTO текста валиден») — вызвать **`runPersistTail`**; toast предупреждение о медиа; **`photoOrder`** только из известных server id / omit (handoff).
 - [ ] Add/extend tests (по мере приоритета):
   - publish double-tap lock → only one upload invocation
-  - partial batch fail → blocked_upload_partial + retry only failed
+  - partial batch fail → **PATCH всё же ушёл** (update) + retry only failed для медиа
 
 ### Phase 3 — Avatar upload wiring (minimal vertical slice)
 
@@ -270,8 +307,9 @@ Same as avatar, but `target: { type: 'review-image', reviewId }`.
 3) Для `ad-image`: требуется ли `adId` (и когда он появляется), или есть attach endpoint после `createAd`?
 4) Какой лимит по размеру/форматам, и где хотим fast-fail (client) vs server error?
 5) Подтвердить: элементы **`photoOrder`** — всегда внутренние **id** файлов, а не публичные **URL**; если API временно отдаёт только **url**, будет ли добавлено поле **id** или документировано извлечение?
+6) Подтвердить с продуктом: для **create** при полном провале upload фото — всё ещё разрешать **POST** (OpenAPI **create** без фото в примере) или блокировать до успешного медиа?
 
 ## Notes
 
-- RFC синхронизирован с кодом и R&D **2026-04-10**; закрытие эпика — после выравнивания ответа upload с бэкендом и при необходимости Phase 3–4 (avatar/review UI).
+- RFC синхронизирован с **OpenAPI ads** и R&D **2026-04-10**; закрытие эпика — выравнивание ответа **`files/upload`**, **`/build` FU-PERSIST-1**, Phase 3–4 (avatar/review UI).
 
