@@ -294,7 +294,7 @@
   [task_id: `menu-stack-navigation-2026-04-09`; **`/generate_rfc` 2026-04-09**; **`/sync_rfc` 2026-04-09**; Level 2]
   - **RFC:** `memory-bank/rfc/rfc-menu-stack-navigation-2026-04-09.md`
   - **DoD:** меню открывается с Home (action рядом с bell), есть переходы на существующие страницы; категории/подкатегории — отдельные страницы стека; отсутствующие пункты → единый Placeholder; RNTL smoke на MenuHome + Placeholder.
-  - **Build (2026-04-09):** таргетный Jest по меню ✅; общий `pnpm -C satib exec tsc --noEmit` ❌ из‑за repo-wide ошибок (см. § Backlog: “Satib: починить repo-wide tsc --noEmit”).
+  - **Build (2026-04-09):** таргетный Jest по меню ✅. **2026-04-10:** repo-wide `pnpm -C satib exec tsc --noEmit` ✅ (см. § Backlog — пункт закрыт).
   - **Reflect (2026-04-09):**
     - Reflection: `memory-bank/reflection/reflection-menu-stack-navigation-2026-04-09.md`
     - ADR: `memory-bank/decisions/adr-20260409-menu-stack-navigation.md`
@@ -354,7 +354,7 @@
   - `/build` MODALS-M3
   - `/build` MODALS-M4
 
-- [ ] **Satib screens: найти и изолировать screen-local модалки (вынести из `screens/*` в `components/Modal` или колокированные компоненты) + Cosmos матрица**  
+- [x] **Satib screens: найти и изолировать screen-local модалки (вынести из `screens/*` в `components/Modal` или колокированные компоненты) + Cosmos матрица** *(INLINE-MODALS-M1…M5 ✅; перенос не потребовался — см. M1 таблица + M2 resolution)*  
   [task_id: `satib-screens-inline-modals-isolation-2026-04-09`; PLAN 2026-04-09; Level 2]
   - **Problem:** в `satib/screens/*` встречаются “модальные” UI-узлы/оркестрация (шиты/диалоги/подтверждения), которые:
     - живут внутри экранов как screen-local реализация,
@@ -391,12 +391,6 @@
     | `Settings` | `satib/screens/Settings/Settings.connected.tsx` | orchestration only | — | via screen integration fixture | via screen tests | no changes |
     | `EditContacts` | `satib/screens/EditContacts/EditContacts.connected.tsx` | orchestration only | — | via modal fixtures | via screen tests | no changes |
     | `RequisitesSettings` | `satib/screens/RequisitesSettings/useRequisitesSettingsFlow.ts` | orchestration only | — | via modal fixtures | via screen tests | no changes |
-
-  - [ ] **INLINE-MODALS-M2** Классификация и правила переноса (decision-by-convention):
-    - `reusable=true` → перенос в `satib/components/Modal/<Name>/` (по правилам колокации: `*.tsx`, `*.fixture.tsx`, `*.test.tsx`, `index.ts`);
-    - `reusable=false` → перенос в `satib/screens/<Screen>/components/<Name>/` (как компонент, не inline в screen);
-    - определить “публичный API” модалки (props + `testIDPrefix`), без deep-import в internals других features.
-    **DoD:** для каждого элемента таблицы указан target location и минимальный контракт props/testID.
 
   - [x] **INLINE-MODALS-M2** Классификация и правила переноса (decision-by-convention):
     - Решение по результатам M1: **перенос не требуется** — reusable модалки уже в `satib/components/Modal/*`, а screen-only агрегаторы (`AdvertisementScreenModals`, `ReviewsScreenModals`) корректно остаются в `satib/screens/**` как композиция.
@@ -494,7 +488,7 @@
   - `/build` FAV-M4
   - `/build` FAV-M5
 
-- [ ] **Satib: унифицировать формат fixed-цены в карточках (compact `1,2 млн сум`)**  
+- [x] **Satib: унифицировать формат fixed-цены в карточках (compact `1,2 млн сум`)** *(PF-M1…M4 ✅)*  
   [task_id: `satib-price-formatting-unification-2026-04-09`; PLAN 2026-04-09; Level 2]
   - **RFC:** `memory-bank/rfc/rfc-satib-price-formatting-unification-2026-04-09.md`
   - **Problem:** сейчас разные блоки используют разные форматтеры:
@@ -1763,9 +1757,9 @@
     - [x] **SCX-W7** Notifications — добавлен `Notifications.integration.fixture.tsx` (thin + edge-heavy матрица: loading/error/empty/refreshing/long text/many items/modal opened) + smoke. Test: `satib/cosmos/scx-w7-notifications-screen.fixture.test.tsx` ✅ (2026-04-09)
     - [x] **SCX-W8** Details — добавлен `Details.integration.fixture.tsx` (thin + edge-heavy матрица: loading/error/empty/long text/many images/many characteristics/similar many/existing chat preview/description image preview open) + smoke. Test: `satib/cosmos/scx-w8-details-screen.fixture.test.tsx` ✅ (2026-04-09)
 
-- [ ] [high] [discovered-by: build] **Satib: починить repo-wide `tsc --noEmit`** — сейчас падает из-за ошибок в `api/ads/adsApi.test.ts`, `screens/ChatDialog/__tests__`, `screens/Chats/__tests__`, `screens/CreateListing/**`, `screens/Details/**tests**`, `screens/HomeSubcategories/domain/homeAdsMapper.ts`. Scope: `mobile` | `tests` · discovered during task_id `menu-stack-navigation-2026-04-09` (2026-04-09).
+- [x] [high] [discovered-by: build] **Satib: починить repo-wide `tsc --noEmit`** — **закрыто 2026-04-10:** `pnpm exec tsc --noEmit` в `satib/` green (фикстуры Cosmos/`createListingStep3Copy` default export, `Home.integration.fixture` типы, импорт Push modal в CC-W4, `MenuHome` `screenBg`, пр.; см. `memory-bank/progress.md` — verify-сессия). Исходный список файлов (2026-04-09) устарел.
 
-- [ ] [medium] [discovered-by: rnd 2026-04-09] **HomeSubcategories: “Рекомендации” не отображаются при пустой выдаче (empty-state вместо молчаливого hide)** — сейчас блок `recommendations` обёрнут в `ResilientBlockShell`, а при `isEmpty=true` shell возвращает `null` (default `emptyPolicy='hide'`), поэтому пользователь видит “ничего” и воспринимает это как баг. **R&D:** `memory-bank/creative/rnd-home-subcategories-recommendations-not-showing-2026-04-09.md`. Scope: `mobile` | `ux` | `i18n` | `tests`.
+- [x] [medium] [discovered-by: rnd 2026-04-09] **HomeSubcategories: “Рекомендации” не отображаются при пустой выдаче (empty-state вместо молчаливого hide)** *(HS-REC-M1…M4 ✅)* — сейчас блок `recommendations` обёрнут в `ResilientBlockShell`, а при `isEmpty=true` shell возвращает `null` (default `emptyPolicy='hide'`), поэтому пользователь видит “ничего” и воспринимает это как баг. **R&D:** `memory-bank/creative/rnd-home-subcategories-recommendations-not-showing-2026-04-09.md`. Scope: `mobile` | `ux` | `i18n` | `tests`.
   - **Plan / Execution queue (HS-REC)**
     - [x] **HS-REC-M1** `mobile` — `satib/screens/HomeSubcategories/components/HomeBlocksRenderers/HomeBlocksRenderers.tsx`: для блока `recommendations` поставить `emptyPolicy: 'render'` и `renderEmpty` (рендер `HomeRecommendationsGrid` с корректными `emptyText/emptyDescription` для категории).
     - [x] **HS-REC-M2** `i18n` — `satib/screens/HomeSubcategories/hooks/useHomeCustomText.ts`: добавить copy для empty-state рекомендаций на `HomeSubcategories` (не “избранные”).
