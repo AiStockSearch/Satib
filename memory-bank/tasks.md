@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-10 (`/rnd` — **easyappicon-notification-splash-prelaunch**)
+**Updated**: 2026-04-10 (`/plan` — **react-native-bootsplash vs expo-splash-screen** + launch/splash)
 
 ## Archived (2026-04-06)
 
@@ -221,6 +221,32 @@
 ---
 
 ## Active Tasks (This Sprint)
+
+- [x] **Splash / LaunchScreen / `react-native-bootsplash` vs `expo-splash-screen` (satib) — Волна A** [task_id: `satib-splash-bootsplash-launch-2026-04-10`; Level 2 — branding + native prelaunch]
+  - **Контекст R&D:** `memory-bank/creative/rnd-easyappicon-notification-splash-prelaunch-android-ios-2026-04-10.md` (иконки + splash; **Expo-first**).
+  - **`/build` 2026-04-10 (SS-A1–A3):** ассеты **easyappicon** (`playstore-icon.png` → `icon.png`/`splash-icon.png`/`favicon.png`; `ic_launcher_foreground` → `android-icon-foreground.png`; derived monochrome + `notification-icon.png`); `app.config.ts` — плагины **`expo-splash-screen`** (light + `dark.backgroundColor` `#121212`) и **`expo-notifications`** (`icon` + `color`); adaptive icon — `backgroundColor` `#ffffff`, убран `backgroundImage`; smoke: `pnpm exec expo config --type public` OK. **Волна B** (`react-native-bootsplash`) — не делалась (по плану опционально).
+  - **Терминология:** *Launch Screen* (iOS) и *Splash Screen* (Android 12+ API) — **нативный** первый кадр до JS; *prelaunch* в продуктовом смысле = этот кадр + политика скрытия в JS (сейчас привязана к **шрифтам**, не к Firebase/навигации).
+
+  ### Решение по умолчанию (рекомендация плана)
+
+  - **Волна A (без `react-native-bootsplash`):** остаться на **`expo-splash-screen`** как на поддерживаемом Expo 55 пути: обновить ассеты splash/icon/adaptiveIcon (см. R&D easyappicon), при необходимости добавить в `plugins` **`['expo-splash-screen', { ... }]`** (в т.ч. `dark` / согласование фона под `userInterfaceStyle: 'automatic'`). Проверить отсутствие «мигания» при холодном старте на Android 12+ и iOS.
+  - **Волна B (опционально, если явно нужны fade / CLI-генерация нативных storyboard + drawable как в «чистом» RN):** spike **`react-native-bootsplash`** (zoontek): генерация через `react-native generate-bootsplash`, config plugin / правки prebuild, замена вызовов `SplashScreen.hideAsync` на **`BootSplash.hide({ fade: true })`** в `useFontLoader` (или единая точка инициализации), обновление моков в `jest.setup.ts`. **Не** держать параллельно два независимых «скрытия» без схемы из документации пакета — риск двойного flash.
+
+  ### Non-goals (этот план)
+
+  - Не менять бизнес-логику навигации/аутентификации только ради splash.
+  - Не подключать `react-native-bootsplash` «вслепую» без локального `expo prebuild` + smoke на устройстве.
+
+  ### Execution queue (строгий порядок)
+
+  1. [x] **SS-A1** — Зафиксировать целевые ассеты (мастер PNG / easyappicon) и обновить пути в `app.config.ts` (`icon`, `splash`, `android.adaptiveIcon`).
+  2. [x] **SS-A2** — При необходимости добавить конфиг **`expo-splash-screen`** в `plugins` (light/dark, `resizeMode`, фон); прогнать `expo prebuild` локально **или** EAS preview-сборку и проверить первый кадр.
+  3. [x] **SS-A3** — Решить, достаточно ли Волны A; если да — закрыть задачу, обновить Backlog-пункт про brand assets.
+  4. [ ] **SS-B1** *(опционально)* — Spike: установить `react-native-bootsplash`, сгенерировать нативные ресурсы, подключить plugin, заменить API скрытия в `useFontLoader`, дополнить Jest-моки, устранить конфликт с `expo-splash-screen` по гайду maintainers.
+
+  ### RFC / ADR
+
+  - Отдельный RFC не обязателен для Волны A; для Волны B при принятии решения зафиксировать ADR «Bootsplash vs Expo Splash» (мотивация: fade, единый CLI, стоимость сопровождения).
 
 - [x] **R&D: CategoryFiltersMapPicker — предварительные модели pin-fabric (кластеризация/переходы/nearest N/поиск по координатам)** [task_id: `category-filters-map-picker-pin-fabric-preliminary-models-2026-04-10`; /rnd 2026-04-10; Level 1 — docs]
   - **R&D:** `memory-bank/creative/rnd-category-filters-map-picker-pin-fabric-preliminary-models-2026-04-10.md` (**conclusion:** Option 2 — stateful `PinController` в fabric + pure selectors/functions; nearest N = 3/5/7/8; coordinate search через tolerance + deterministic focus transitions)
@@ -1997,7 +2023,7 @@
 
 ## Backlog (Future Sprints)
 
-- [ ] [medium] [discovered-by: rnd 2026-04-10] **Brand assets (easyappicon):** интеграция launcher/splash + Android notification icon + согласование prelaunch (`app.config` / опционально `expo-splash-screen` dark). **R&D:** `memory-bank/creative/rnd-easyappicon-notification-splash-prelaunch-android-ios-2026-04-10.md` (**conclusion:** Option 1 Expo-first + отдельный monochrome `notification-icon.png`). Scope: `mobile` | `expo` | `branding`.
+- [x] [medium] [discovered-by: rnd 2026-04-10] [resolved: build 2026-04-10] **Brand assets (easyappicon):** интеграция launcher/splash + Android notification icon + prelaunch dark через **`expo-splash-screen`** plugin — см. **`satib-splash-bootsplash-launch-2026-04-10`** (SS-A1–A3). Остаётся smoke на **реальном устройстве** / EAS preview (первый кадр + иконка в шторке). **R&D:** `memory-bank/creative/rnd-easyappicon-notification-splash-prelaunch-android-ios-2026-04-10.md`.
 
 - [ ] [low] [discovered-by: reflect 2026-04-10] **CategoryFiltersMapPicker:** добавить connected-интеграционный тест invalid-save flow (невалидные `lat/lng` -> `Alert`, навигация не вызывается). Scope: `mobile` | `tests`.
 

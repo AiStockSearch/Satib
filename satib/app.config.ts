@@ -32,9 +32,9 @@ const config: ExpoConfig = {
   android: {
     package: 'com.satib.app',
     adaptiveIcon: {
-      backgroundColor: '#E6F4FE',
+      // Aligned with easyappicon `ic_launcher_background` (#ffffff) + foreground layer
+      backgroundColor: '#ffffff',
       foregroundImage: './assets/images/android-icon-foreground.png',
-      backgroundImage: './assets/images/android-icon-background.png',
       monochromeImage: './assets/images/android-icon-monochrome.png',
     },
     predictiveBackGestureEnabled: false,
@@ -60,7 +60,25 @@ const config: ExpoConfig = {
   plugins: [
     'expo-web-browser',
     'expo-secure-store',
-    'expo-notifications',
+    [
+      'expo-splash-screen',
+      {
+        image: './assets/images/splash-icon.png',
+        resizeMode: 'contain',
+        backgroundColor: '#ffffff',
+        dark: {
+          image: './assets/images/splash-icon.png',
+          backgroundColor: '#121212',
+        },
+      },
+    ],
+    [
+      'expo-notifications',
+      {
+        icon: './assets/images/notification-icon.png',
+        color: '#E6F4FE',
+      },
+    ],
     [
       'expo-media-library',
       {
