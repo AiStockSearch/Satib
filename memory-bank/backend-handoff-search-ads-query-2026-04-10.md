@@ -1,10 +1,10 @@
 # Backend handoff — публичные ленты: `GET /search/ads` и `GET /ads` (sort, фильтры, валидация)
 
 **Дата:** 2026-04-10  
-**Эпик (mobile):** `home-listings-sort-filter-backend-validation-2026-04-10` — **LIST-A1**  
+**Эпик (mobile):** `home-listings-sort-filter-backend-validation-2026-04-10` — **LIST-A1…B1** (верификация API — §9)  
 **ADR:** `memory-bank/decisions/adr-20260410-search-ads-list-query-validation.md`  
 **RFC:** `memory-bank/rfc/rfc-home-subcategories-ads-display-2026-04-09.md`  
-**Статус верификации на стейдже:** не выполнялась; документ задаёт **целевой контракт** для согласования с API.
+**Статус верификации на стейдже:** не выполнялась в монорепе (2026-04-10); документ задаёт **целевой контракт** для согласования с API. Клиентская готовность — §9.
 
 ---
 
@@ -136,3 +136,20 @@ type AdsCursorPaginationResponseDto = {
 1. Имена query для цены/локации/condition — **camelCase** (как сейчас `categoryId`) vs **snake_case** (`category_id` как в `getMyAds`) для публичных лент?
 2. Нужен ли отдельный **capabilities** endpoint для sort/filter по `categoryId` (R&D Option 3) в v1 или откладывается?
 3. Поддерживаются ли на `/search/ads` все sort-режимы из «Мои объявления», или подмножество?
+
+---
+
+## 9. LIST-B1 — верификация и sign-off (mobile + API)
+
+**Требование ADR:** неизвестный `sort` → **HTTP 400** (не подмена дефолтом без сигнала клиенту).
+
+| Слой | Статус (2026-04-10) |
+|------|---------------------|
+| Реализация API в этом репозитории | N/A — сервис вне монорепы |
+| Staging: `sort=invalid` → 400 + тело §4 | **Ожидает команды API** (чеклист §6 п.2, п.5) |
+| Mobile: сериализация query | `buildCursorAdsQueryParams`, только согласованные поля; см. `satib/api/ads/adsApi.ts` |
+| Mobile: разбор 400 | `parseSearchAdsListValidationError` + Jest `parseSearchAdsListValidationError.test.ts`, `searchAdsListValidation.contract.test.ts` |
+
+**Sign-off (docs):** требование «неизвестный `sort` → 400» зафиксировано в §3–§4; после появления staging API команда обновляет таблицу выше (дата, окружение, пример ответа).
+
+**Follow-up UX:** показ toast/overlay при validation-error в `useHomeAdsData` — опционально (план §G эпика); парсер готов.

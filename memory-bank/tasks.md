@@ -182,12 +182,12 @@
 
 ## Active Tasks (This Sprint)
 
-- [ ] **Листинги: сортировка/фильтры + серверная валидация query (`/search/ads`, зеркально `/ads`)**  
-  [task_id: `home-listings-sort-filter-backend-validation-2026-04-10`; **PLAN 2026-04-10**; **Level 3** — mobile + контракт API / handoff backend]
+- [x] **Листинги: сортировка/фильтры + серверная валидация query (`/search/ads`, зеркально `/ads`)**  
+  [task_id: `home-listings-sort-filter-backend-validation-2026-04-10`; **PLAN 2026-04-10**; **Level 3** — mobile + контракт API / handoff backend] — **LIST-A1…M6 + LIST-B1 (docs/client)** ✅ 2026-04-10; staging API — §9 handoff.
   - **ADR (Accepted):** `memory-bank/decisions/adr-20260410-search-ads-list-query-validation.md`
   - **RFC:** `memory-bank/rfc/rfc-home-subcategories-ads-display-2026-04-09.md` (контракт `/search/ads` + follow-up § sort/filter)
   - **R&D:** `memory-bank/creative/rnd-home-listings-sort-filter-backend-validation-2026-04-10.md`
-  - **Problem:** публичные курсорные ленты должны иметь **единый канон** sort/filter в query: сервер отклоняет невалидные параметры (400 + structured body); клиент включает **все** параметры выдачи в **queryKey** React Query. Сейчас `sort` частично пробрасывается в `searchAds`, а **payload фильтров** из `CategoryFilters` живёт в `SearchContext` / `saveLatest` и **не маппится** в `GET /search/ads`.
+  - **Problem (исходный):** публичные курсорные ленты должны иметь **единый канон** sort/filter в query: сервер отклоняет невалидные параметры (400 + structured body); клиент включает **все** параметры выдачи в **queryKey** React Query. **Решено в v1:** фильтры из `CategoryFilters` маппятся в `searchAds`/`getAds` на `HomeSubcategories`; парсер 400 — `parseSearchAdsListValidationError`.
   - **Goal (DoD):**
     - OpenAPI/Swagger или backend-handoff: задокументированы `sort` (enum), продуктовые фильтры (имена query), формат **400** (код/поле).
     - `adsApi.searchAds` / `getAds`: типы и сериализация только согласованных полей; при 400 — предсказуемый разбор в слое API/connected (fallback или сообщение).
@@ -208,7 +208,7 @@
 
   ### Microtasks (LIST — выполнять `/build` по очереди)
   - [x] **LIST-A1** `docs` — черновик контракта: таблица query (`sort`, фильтры), пример 400 JSON, правило совместимости cursor. **depends:** — · **DoD:** файл `memory-bank/backend-handoff-search-ads-query-2026-04-10.md` (или расширение существующего handoff) + ссылка из RFC § Data Contracts. **Build (2026-04-10):** handoff создан; RFC — ссылка в **Document links** + блок **Follow-up**; Open Q в §8 handoff.
-  - [ ] **LIST-B1** `backend` *или* `docs` — реализация/подтверждение валидации на сервере (если сервис вне репозитория — заменить на sign-off в handoff + контрактные тесты на клиенте против staging). **depends:** LIST-A1 · **DoD:** неизвестный `sort` → 400; задокументировано.
+  - [x] **LIST-B1** `backend` *или* `docs` — реализация/подтверждение валидации на сервере (если сервис вне репозитория — заменить на sign-off в handoff + контрактные тесты на клиенте против staging). **depends:** LIST-A1 · **DoD:** неизвестный `sort` → 400; задокументировано. **Build (2026-04-10):** handoff **§9** (sign-off matrix + staging TBD); Jest `searchAdsListValidation.contract.test.ts` (цепочка 400 → `INVALID_SORT`).
   - [x] **LIST-M1** `mobile` — `satib/api/ads`: расширить типы params; убедиться, что `searchAds`/`getAds` сериализуют новые поля; логи redact. **depends:** LIST-A1 · **DoD:** `tsc` по затронутым файлам; smoke `adsApi.test.ts` обновлён. **Build (2026-04-10):** `GetAdsParams` + `buildCursorAdsQueryParams`, реэкспорты в `api/ads/index.ts`; регрессия сериализации в `buildSearchAdsFilterParams.test.ts`.
   - [x] **LIST-M2** `mobile` + `tests` — pure `buildSearchAdsParamsFromNormalizedQuery` (+ edge: пустой query, только category, min/max price, geo). **depends:** LIST-M1 · **DoD:** Jest table-driven, без импорта React. **Build (2026-04-10):** `buildSearchAdsFilterParams.ts` + `buildSearchAdsFilterParams.test.ts` (+ `stableSearchAdsFilterKey`, полный рейтинг 0–10 не уходит в query).
   - [x] **LIST-M3** `mobile` — `useHomeAdsData`: добавить в options вход `searchAdsExtraParams` или `filterKey: string`; включить в **queryKey** оба query (featured + infinite). **depends:** LIST-M2 · **DoD:** смена ключа сбразывает страницы; нет дублирующих параллельных fetch. **Build (2026-04-10):** `listFilterParams` + `stableSearchAdsFilterKey` в `HomeSubcategories/data/useHomeAdsData.ts`.
