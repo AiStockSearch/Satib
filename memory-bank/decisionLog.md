@@ -1,8 +1,12 @@
 # Decision Log
 
-**Updated**: 2026-04-09  
+**Updated**: 2026-04-10  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### R&D (2026-04-10) — `home-listings-sort-filter-backend-validation`
+
+- **R&D:** `memory-bank/creative/rnd-home-listings-sort-filter-backend-validation-2026-04-10.md` — **conclusion:** Option 1 — канонические query-параметры + OpenAPI enum + HTTP 400 с structured error; sort/filter в React Query keys для курсорных лент; Option 3 (capabilities endpoint) — если опции зависят от категории; ADR-20260323 остаётся про исторический client-sort для локального каталога, не противоречит серверному канону для `searchAds`.
 
 ### Reflect (2026-04-09) — `menu-stack-navigation-2026-04-09`
 
@@ -14,6 +18,10 @@
 ### R&D (2026-04-09) — `my-ads-price-formatting`
 
 - **R&D:** `memory-bank/creative/rnd-my-ads-price-formatting-2026-04-09.md` — **conclusion:** единый deterministic compact-формат цены для карточек (`1,2 млн сум`) + валюта из DTO; `Intl` не использовать как источник правды для compact-notation.
+
+### R&D (2026-04-09) — `components-modal-testing-cosmos`
+
+- **R&D:** `memory-bank/creative/rnd-satib-components-modal-testing-cosmos-2026-04-09.md` — **conclusion:** baseline = fixtures (Cosmos) + aggregated smoke-runner + минимальный набор поведенческих RNTL тестов (5–6) на контракты visible/CTA/testIDPrefix/guard/selection/retry.
 
 ### R&D (2026-04-09) — `home-subcategories-ads-display-2026-04-09`
 
@@ -830,6 +838,12 @@
   - Blocks: Network layer implementation
   - Action: Create ADR + R&D
   - Due: Next sprint planning
+
+---
+
+## 2026-04-09
+
+- `rnd-satib-screens-cosmos-ux-fixtures-2026-04-09.md` — рекомендована матрица screen/integration fixtures “thin + edge-heavy” (6–12 вариантов) для раннего выявления UX/версточных регрессий в Cosmos; минимальные self-contained провайдеры + stateful demo только там, где помогает.
 
 ---
 

@@ -202,6 +202,126 @@
   - **Build (2026-04-09):** ✅ `resolveMyAdsPriceText` + обновлён Jest `advertisementMyAdsMapping.backendToUi.test.ts`; прогон `pnpm -C satib test --testPathPattern "advertisementMyAdsMapping\\.backendToUi"` зелёный.
   - **R&D (2026-04-09):** `memory-bank/creative/rnd-my-ads-price-formatting-2026-04-09.md` — **conclusion:** deterministic compact format (`1,2 млн сум`) + валюта из DTO (без `Intl` как SoT).
 
+- [x] **Satib: Modals — тесты (5–6) + React Cosmos состояния для `components/Modal`**  
+  [task_id: `satib-components-modal-testing-cosmos-2026-04-09`; PLAN 2026-04-09; Level 2]
+  - **R&D:** `memory-bank/creative/rnd-satib-components-modal-testing-cosmos-2026-04-09.md` — **SoT:** матрица fixtures + набор базовых тест‑кейсов.
+  - **Decision log:** `memory-bank/decisionLog.md` → `components-modal-testing-cosmos`
+  - **Goal:** закрепить устойчивый baseline по модалкам: все ключевые состояния видны в Cosmos, а поведенческие контракты покрыты RNTL (не только smoke “не упало”).
+  - **Non-goals:** переписывать `ModalWrapper`/gesture runtime; переписывать экраны под новые модалки; делать “идеальную” матрицу из 10+ вариантов на каждую модалку.
+
+  ### Microtasks (MODALS — run `/build` sequentially)
+  - [x] **MODALS-M1** Inventory + gap list:
+    - перечислить модалки без `*.fixture.tsx` (или с недостаточной матрицей),
+    - проверить, что каждая модалка, у которой есть fixture, подключена в `satib/components/Modal/modal-fixtures.smoke.test.tsx`.
+    **DoD:** список gaps зафиксирован в этом блоке (или сразу устранён), smoke-runner включает все fixtures.
+
+  - [x] **MODALS-M2** Cosmos fixtures matrix (минимально достаточная):
+    - добавить/обновить fixtures по матрице из R&D для: `CenteredErrorModal`, `CenteredLoadingModal`, `PushNotificationPromptModal` (если отсутствуют),
+    - убедиться, что каждый fixture экспортирует `default { Variant: () => ... }`.
+    **DoD:** новые состояния видны в Cosmos; `modal-fixtures.smoke.test.tsx` зелёный.
+
+  - [x] **MODALS-M3** Behavioral tests (5–6 кейсов):
+    - покрыть контракты: `visible=false`, CTA callbacks, `testIDPrefix`, guard/submit semantics (если применимо), selection single/multi, retry/error.
+    **DoD:** минимум 5–6 тестов (можно распределённо по 2–3 модалкам), таргетный Jest зелёный.
+
+  - [x] **MODALS-M4** Aggregated verification:
+    - прогнать `pnpm -C satib test --runTestsByPath components/Modal/modal-fixtures.smoke.test.tsx`
+    - прогнать таргетно новые тесты модалок.
+    **DoD:** exit 0.
+
+  - **Build (2026-04-09):**
+    - Smoke runner: `modal-fixtures.smoke.test.tsx` переведён на `renderWithRestyle`, чтобы fixtures с `useTheme` (например, `PushNotificationPromptModal`) были детерминированны в Jest.
+    - Fixtures:
+      - `CenteredErrorModal.fixture.tsx` — добавлены варианты `WithoutDescription`, `WithoutRetry`.
+      - `PushNotificationPromptModal.fixture.tsx` — добавлены варианты `QueueFirst`, `QueueLastSeenLoading`.
+    - Tests (new):
+      - `CenteredErrorModal.test.tsx` (visible=false, retry callback, no-retry state)
+      - `CenteredLoadingModal.test.tsx` (loading testID)
+      - `PushNotificationPromptModal.test.tsx` (pager hide/show, disabled prev, CTA callbacks)
+    - **Validation:** `pnpm -C satib test --runTestsByPath components/Modal/modal-fixtures.smoke.test.tsx components/Modal/CenteredErrorModal/CenteredErrorModal.test.tsx components/Modal/CenteredLoadingModal/CenteredLoadingModal.test.tsx components/Modal/PushNotificationPromptModal/PushNotificationPromptModal.test.tsx` ✅
+
+  ### Execution queue
+  - `/build` MODALS-M1
+  - `/build` MODALS-M2
+  - `/build` MODALS-M3
+  - `/build` MODALS-M4
+
+- [ ] **Satib screens: найти и изолировать screen-local модалки (вынести из `screens/*` в `components/Modal` или колокированные компоненты) + Cosmos матрица**  
+  [task_id: `satib-screens-inline-modals-isolation-2026-04-09`; PLAN 2026-04-09; Level 2]
+  - **Problem:** в `satib/screens/*` встречаются “модальные” UI-узлы/оркестрация (шиты/диалоги/подтверждения), которые:
+    - живут внутри экранов как screen-local реализация,
+    - сложно переиспользовать,
+    - хуже покрываются Cosmos (видно только в одном flow),
+    - и/или не соответствуют цели “все reusable модалки — в `satib/components/Modal`”.
+  - **Goal (DoD):**
+    - составлен **инвентарь** screen-local модалок/шитов в `satib/screens/*` (с классификацией “reusable vs screen-only”);
+    - reusable вынесены в `satib/components/Modal/*` с фикстурами (Cosmos) и (при необходимости) 1–2 RNTL тестами на контракт;
+    - screen-only остаются колокированными в `satib/screens/<Screen>/components/<ModalName>/` (но не inline в `*.screen.tsx`), с фикстурой если это помогает UX.
+  - **Non-goals:** переписывать modal runtime (`ModalWrapper`, gesture thresholds), менять дизайн/UX, массово трогать навигацию.
+
+  ### Microtasks (INLINE-MODALS — run `/build` sequentially)
+  - [x] **INLINE-MODALS-M1** Inventory (search + таблица):
+    - пройтись по `satib/screens/**` и собрать кандидатов по признакам: `*Modal*`, `*Sheet*`, `BottomSheet`, `ActionSheet`, `Dialog`, `Confirm`, `Picker` (и компоненты, которые реально открываются поверх контента);
+    - отдельно отметить уже существующие screen-level “агрегаторы модалок” (например `AdvertisementScreenModals`, `ReviewsScreenModals`) и что именно они включают;
+    - зафиксировать таблицу в этом блоке: `screen | component | type (modal/sheet) | reusable? | hasFixture? | hasTests? | targetLocation`.
+    **DoD:** таблица заполнена минимум для топ‑10 кандидатов (по частоте/критичности).
+
+    **Результат (2026-04-09):** в `satib/screens/**` **не найдено** screen-local модалок/шитов, реализованных “с нуля” *внутри экранов* (через `react-native-modal`, `@gorhom/bottom-sheet`, `ActionSheet` и т.п.).  
+    Модальные сценарии на экранах в основном реализованы через **`satib/components/Modal/*`** + orchestration в `*.connected.tsx` (через `useModalVisible()`).
+
+    Таблица найденных кандидатов/агрегаторов:
+
+    | screen | component | type | reusable? | hasFixture? | hasTests? | targetLocation |
+    |---|---|---|---:|---:|---:|---|
+    | `Advertisement` | `satib/screens/advertisement-screen/components/AdvertisementScreenModals/AdvertisementScreenModals.tsx` | aggregator (screen modals composition) | no (screen-only composition) | n/a | indirect (screen tests + integration fixture) | keep in `satib/screens/advertisement-screen/components/AdvertisementScreenModals/` |
+    | `Reviews` | `satib/screens/Reviews/components/ReviewsScreenModals/ReviewsScreenModals.tsx` | aggregator (screen modals composition) | no (screen-only composition) | n/a | indirect (Reviews tests + integration fixture) | keep in `satib/screens/Reviews/components/ReviewsScreenModals/` |
+    | (dev/demo) | `satib/screens/ModalScreen.tsx` | demo screen | no | n/a | n/a | оставить как dev-only экран (если используется) или вынести в отдельный dev-scope позже |
+    | `Chats` | `satib/screens/Chats/Chats.connected.tsx` (uses `SearchableListModal`) | orchestration only | — | via modal fixtures | via screen tests | no changes (already uses `components/Modal`) |
+    | `ChatDialog` | `satib/screens/ChatDialog/ChatDialog.connected.tsx` (Action/Status/Search) | orchestration only | — | via modal fixtures | via screen tests | no changes (already uses `components/Modal`) |
+    | `MenuHome` | `satib/screens/MenuHome/MenuHome.connected.tsx` (SearchableListModal) | orchestration only | — | via modal fixtures | (targeted tests may exist) | no changes |
+    | `Payments` | `satib/screens/Payments/Payments.screen.tsx` (PaymentsSearchModal) | uses modal from `components/Modal` | — | via screen integration fixture | via screen tests | no changes |
+    | `Settings` | `satib/screens/Settings/Settings.connected.tsx` | orchestration only | — | via screen integration fixture | via screen tests | no changes |
+    | `EditContacts` | `satib/screens/EditContacts/EditContacts.connected.tsx` | orchestration only | — | via modal fixtures | via screen tests | no changes |
+    | `RequisitesSettings` | `satib/screens/RequisitesSettings/useRequisitesSettingsFlow.ts` | orchestration only | — | via modal fixtures | via screen tests | no changes |
+
+  - [ ] **INLINE-MODALS-M2** Классификация и правила переноса (decision-by-convention):
+    - `reusable=true` → перенос в `satib/components/Modal/<Name>/` (по правилам колокации: `*.tsx`, `*.fixture.tsx`, `*.test.tsx`, `index.ts`);
+    - `reusable=false` → перенос в `satib/screens/<Screen>/components/<Name>/` (как компонент, не inline в screen);
+    - определить “публичный API” модалки (props + `testIDPrefix`), без deep-import в internals других features.
+    **DoD:** для каждого элемента таблицы указан target location и минимальный контракт props/testID.
+
+  - [x] **INLINE-MODALS-M2** Классификация и правила переноса (decision-by-convention):
+    - Решение по результатам M1: **перенос не требуется** — reusable модалки уже в `satib/components/Modal/*`, а screen-only агрегаторы (`AdvertisementScreenModals`, `ReviewsScreenModals`) корректно остаются в `satib/screens/**` как композиция.
+    - Единственное правило на будущее: если появится новая “встроенная” модалка/шит на экране, она должна быть либо:
+      - reusable → `satib/components/Modal/<Name>/` (+ fixture),
+      - screen-only → `satib/screens/<Screen>/components/<Name>/` (не inline в `*.screen.tsx`).
+    **DoD:** зафиксировано в этом блоке, изменений в коде не требуется.
+
+  - [x] **INLINE-MODALS-M3** Cosmos coverage:
+    - для каждого вынесенного reusable modal: `*.fixture.tsx` с 2–6 сценариями (матрица из `rnd-satib-components-modal-testing-cosmos-2026-04-09.md`);
+    - для screen-only: минимум 1–2 сценария, если это помогает ловить UX regressions (например “opened + long copy”).
+    **DoD:** **N/A** для этой задачи (нет новых вынесенных модалок). Экранные модалки уже покрываются:
+    - через existing modal fixtures (`satib/components/Modal/*/*.fixture.tsx`) + aggregated smoke,
+    - через screen integration fixtures (например `satib/screens/*/*.integration.fixture.tsx`).
+
+  - [x] **INLINE-MODALS-M4** Tests (минимально достаточные):
+    - если у модалки есть интеракции/guard/selection/retry → добавить 1–2 RNTL теста на поведенческий контракт (не дублировать агрегированный smoke);
+    - обновить/расширить `satib/components/Modal/modal-fixtures.smoke.test.tsx`, если добавились новые fixtures в `components/Modal`.
+    **DoD:** **N/A** для этой задачи (новых screen-local модалок не добавлялось). Базовые тесты модалок уже закрыты отдельной задачей `satib-components-modal-testing-cosmos-2026-04-09`.
+
+  - [x] **INLINE-MODALS-M5** Refactor screens wiring:
+    - в `*.connected.tsx` оставить orchestration (visible flags + callbacks),
+    - в `*.screen.tsx` оставить только композицию “готовых” компонент,
+    - убрать inline JSX модалок из экранов.
+    **DoD:** **N/A** (по результатам M1 экраны уже следуют паттерну: orchestration через `useModalVisible` + модалки из `components/Modal`, либо screen-only агрегаторы).
+
+  ### Execution queue
+  - `/build` INLINE-MODALS-M1
+  - `/build` INLINE-MODALS-M2
+  - `/build` INLINE-MODALS-M3
+  - `/build` INLINE-MODALS-M4
+  - `/build` INLINE-MODALS-M5
+
 - [x] **Satib: “Добавить в избранное” — реализация toggle favorite (local-first + опциональный API sync)**  
   [task_id: `add-to-favorites-2026-04-09`; RND 2026-04-09; Level 2]
   - **R&D:** `memory-bank/creative/rnd-add-to-favorites-2026-04-09.md` — **conclusion:** hybrid: local-first через `Famous` (DataStore + MMKV) + best-effort server sync при наличии API.
@@ -1498,6 +1618,42 @@
 ---
 
 ## Backlog (Future Sprints)
+
+- [ ] [high] [discovered-by: rnd 2026-04-10] **Листинги: единые сортировка/фильтры + серверная валидация (`/search/ads`, зеркально `/ads`)** — зафиксировать OpenAPI (enum `sort`, фильтры), 400 + structured error; на клиенте — маппинг UI → query, включение sort/filter в `queryKey` infinite queries; опционально `GET …/capabilities` для опций по категории. Продуктово: toolbar как на `HomeSubcategories` / паттерн `RealEstateSortFilterToolbar` на остальных лентах. **R&D:** `memory-bank/creative/rnd-home-listings-sort-filter-backend-validation-2026-04-10.md` (**conclusion:** Option 1, опционально Option 3). Scope: `mobile` | `backend` | `api`.
+
+- [ ] [medium] [discovered-by: rnd 2026-04-09] **Satib screens: React Cosmos UX/integration fixtures matrix (thin + edge-heavy)** — масштабировать `*.integration.fixture.tsx` на ключевых экранах (HomeSubcategories/Advertisement/Favorites/Chats/Details/Payments/Settings/Notifications) с 6–12 вариациями (loading/empty/error + edge-heavy long text/many items/mixed states/modals open).  
+  **R&D:** `memory-bank/creative/rnd-satib-screens-cosmos-ux-fixtures-2026-04-09.md`. Scope: `mobile` | `ux` | `tests`.
+
+  - **Цель (DoD):**
+    - в Cosmos у ключевых экранов есть “визуальная матрица” (6–12 вариаций), которая ловит overflow/пустые/ошибочные/смешанные состояния и состояния с открытыми модалками;
+    - фикстуры не требуют реального navigation/runtime, используют stubs (Alert/noop) и при этом остаются читаемыми;
+    - где уместно — есть 1–2 “stateful demo” (loadMore/auto-scenarios), но без превращения в мини‑приложение.
+
+  - **Принципы из R&D (канон):**
+    - **A (обязательный минимум)**: `Default`, `InitialLoading`, `Empty`, `ErrorRetry` (или близко по смыслу).
+    - **B (edge-heavy 3–6 шт.)**: `LongTitles`, `ManyItems`, `MixedStates`, `SearchActiveNoResults`, `ModalOpened`, `NoInsets`, `DisabledCTAs` (выбрать релевантные для экрана).
+    - **C (stateful demo, опционально)**: loadMore/auto‑scenarios — только если реально помогает выявить UX баги.
+
+  - **Приоритет по экранам (уже есть integration fixtures, расширяем):**
+    - `satib/screens/HomeSubcategories/__fixtures__/Home.integration.fixture.tsx` — расширить edge-heavy для блоков (mixed states, long text, many items, search state).
+    - `satib/screens/advertisement-screen/__fixtures__/Advertisement.integration.fixture.tsx` — добавить long search, long titles, many items, mixed statuses + модалки.
+    - `satib/screens/Payments/Payments.integration.fixture.tsx` — добавить long list, loading more, refreshing, search modal open, long titles.
+    - `satib/screens/Settings/Settings.integration.fixture.tsx` — добавить long labels, many rows, confirm/error/auth модалки в комбинациях.
+    - `satib/screens/ChatDialog/__fixtures__/ChatDialog.integration.fixture.tsx` — добавить empty messages, long messages, draft filled, load more state (если есть copy/CTA).
+    - `satib/screens/Favorites/Favorites.integration.fixture.tsx` — сделать “матрицу” вместо одного `IntegrationFlow`: empty state, many paymos, many pinned, saved searches empty/many.
+
+  - **Defer (уже богато покрыто или не первоочередно):**
+    - `satib/screens/Reviews/Reviews.integration.fixture.tsx` — уже содержит полноценную матрицу + модалки; только точечно дополнять при новых UX сценариях.
+
+  - **Execution queue (для последовательного `/build`):**
+    - [x] **SCX-W1** HomeSubcategories — добавлены edge-heavy вариации + smoke. Test: `satib/cosmos/scx-w1-home-subcategories-screen.fixture.test.tsx` ✅ (2026-04-09)
+    - [x] **SCX-W2** Advertisement — добавлены edge-heavy вариации + list states + smoke. Test: `satib/cosmos/scx-w2-advertisement-screen.fixture.test.tsx` ✅ (2026-04-09)
+    - [x] **SCX-W3** Payments — добавлены edge-heavy вариации + smoke. Test: `satib/cosmos/scx-w3-payments-screen.fixture.test.tsx` ✅ (2026-04-09)
+    - [x] **SCX-W4** Settings — добавлены long labels/many rows + auth status variant + smoke. Test: `satib/cosmos/scx-w4-settings-screen.fixture.test.tsx` ✅ (2026-04-09)
+    - [x] **SCX-W5** ChatDialog — добавлены empty/draft/many messages/loadingMore + smoke. Test: `satib/cosmos/scx-w5-chatdialog-screen.fixture.test.tsx` ✅ (2026-04-09)
+    - [x] **SCX-W6** Favorites — fixture переведён на multi-variants + smoke под core providers. Test: `satib/cosmos/scx-w6-favorites-screen.fixture.test.tsx` ✅ (2026-04-09)
+    - [x] **SCX-W7** Notifications — добавлен `Notifications.integration.fixture.tsx` (thin + edge-heavy матрица: loading/error/empty/refreshing/long text/many items/modal opened) + smoke. Test: `satib/cosmos/scx-w7-notifications-screen.fixture.test.tsx` ✅ (2026-04-09)
+    - [x] **SCX-W8** Details — добавлен `Details.integration.fixture.tsx` (thin + edge-heavy матрица: loading/error/empty/long text/many images/many characteristics/similar many/existing chat preview/description image preview open) + smoke. Test: `satib/cosmos/scx-w8-details-screen.fixture.test.tsx` ✅ (2026-04-09)
 
 - [ ] [high] [discovered-by: build] **Satib: починить repo-wide `tsc --noEmit`** — сейчас падает из-за ошибок в `api/ads/adsApi.test.ts`, `screens/ChatDialog/__tests__`, `screens/Chats/__tests__`, `screens/CreateListing/**`, `screens/Details/**tests**`, `screens/HomeSubcategories/domain/homeAdsMapper.ts`. Scope: `mobile` | `tests` · discovered during task_id `menu-stack-navigation-2026-04-09` (2026-04-09).
 
