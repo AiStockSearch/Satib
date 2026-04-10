@@ -9,6 +9,7 @@ import { useTheme } from '@shopify/restyle';
 import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 
 import type { AppRestyleTheme } from '@/theme';
+import { parseApiError } from '@/api/http/httpError';
 import {
   chatsApi,
   invalidateChatsOnRemoteUpdate,
@@ -204,6 +205,11 @@ export const ChatDialogScreen = memo(function ChatDialogScreen() {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ['chats', 'messages', chatId] });
       void qc.invalidateQueries({ queryKey: ['chats', 'list'] });
+    },
+    onError: (err, content) => {
+      setDraftMessage(content);
+      const { message } = parseApiError(err, i18n._(t`Не удалось отправить сообщение`));
+      showBriefHintToast(message);
     },
   });
 
