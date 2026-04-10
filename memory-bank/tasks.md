@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-08 (`/plan` — **LAS:** domain submit pipeline unification)
+**Updated**: 2026-04-10 (`/adr` — ADR search-ads list query validation)
 
 ## Archived (2026-04-06)
 
@@ -1619,7 +1619,7 @@
 
 ## Backlog (Future Sprints)
 
-- [ ] [high] [discovered-by: rnd 2026-04-10] **Листинги: единые сортировка/фильтры + серверная валидация (`/search/ads`, зеркально `/ads`)** — зафиксировать OpenAPI (enum `sort`, фильтры), 400 + structured error; на клиенте — маппинг UI → query, включение sort/filter в `queryKey` infinite queries; опционально `GET …/capabilities` для опций по категории. Продуктово: toolbar как на `HomeSubcategories` / паттерн `RealEstateSortFilterToolbar` на остальных лентах. **R&D:** `memory-bank/creative/rnd-home-listings-sort-filter-backend-validation-2026-04-10.md` (**conclusion:** Option 1, опционально Option 3). Scope: `mobile` | `backend` | `api`.
+- [ ] [high] [discovered-by: rnd 2026-04-10] **Листинги: единые сортировка/фильтры + серверная валидация (`/search/ads`, зеркально `/ads`)** — зафиксировать OpenAPI (enum `sort`, фильтры), 400 + structured error; на клиенте — маппинг UI → query, включение sort/filter в `queryKey` infinite queries; опционально `GET …/capabilities` для опций по категории. Продуктово: toolbar как на `HomeSubcategories` / паттерн `RealEstateSortFilterToolbar` на остальных лентах. **R&D:** `memory-bank/creative/rnd-home-listings-sort-filter-backend-validation-2026-04-10.md` (**conclusion:** Option 1, опционально Option 3). **ADR (Accepted):** `memory-bank/decisions/adr-20260410-search-ads-list-query-validation.md`. Scope: `mobile` | `backend` | `api`.
 
 - [ ] [medium] [discovered-by: rnd 2026-04-09] **Satib screens: React Cosmos UX/integration fixtures matrix (thin + edge-heavy)** — масштабировать `*.integration.fixture.tsx` на ключевых экранах (HomeSubcategories/Advertisement/Favorites/Chats/Details/Payments/Settings/Notifications) с 6–12 вариациями (loading/empty/error + edge-heavy long text/many items/mixed states/modals open).  
   **R&D:** `memory-bank/creative/rnd-satib-screens-cosmos-ux-fixtures-2026-04-09.md`. Scope: `mobile` | `ux` | `tests`.

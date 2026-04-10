@@ -8,6 +8,10 @@
 
 - **R&D:** `memory-bank/creative/rnd-home-listings-sort-filter-backend-validation-2026-04-10.md` — **conclusion:** Option 1 — канонические query-параметры + OpenAPI enum + HTTP 400 с structured error; sort/filter в React Query keys для курсорных лент; Option 3 (capabilities endpoint) — если опции зависят от категории; ADR-20260323 остаётся про исторический client-sort для локального каталога, не противоречит серверному канону для `searchAds`.
 
+### ADR (2026-04-10) — `search-ads-list-query-validation`
+
+- **ADR:** [ADR-20260410-search-ads-list-query-validation](decisions/adr-20260410-search-ads-list-query-validation.md) — публичные курсорные ленты (`GET /search/ads`, при согласовании `GET /ads`): канон sort/filter в query + OpenAPI + серверная валидация и 400; на клиенте полный набор параметров в React Query `queryKey`; опционально capabilities-endpoint позже; ADR-20260323 сохраняет зону `Advertisement`/локальный каталог.
+
 ### Reflect (2026-04-09) — `menu-stack-navigation-2026-04-09`
 
 - **Reflection:** `memory-bank/reflection/reflection-menu-stack-navigation-2026-04-09.md`
