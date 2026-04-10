@@ -12,6 +12,8 @@ import type { HomeBackendCopy } from './HomeHooks.types';
 export type UseHomeBackendViewModelInput = HomeBackendCopy & {
   /** Родительская категория с главной (дети — субкатегории на этом экране). */
   parentCategoryId: string;
+  /** Идентификатор сортировки (из SortingModal). */
+  sortId?: string;
 };
 
 export function useHomeBackendViewModel(copy: UseHomeBackendViewModelInput): HomeBackendViewModelResult {
@@ -21,6 +23,7 @@ export function useHomeBackendViewModel(copy: UseHomeBackendViewModelInput): Hom
     enabled: categoriesData.parentReady,
     copy: copy.adsCopy,
     scopeCategoryId: copy.parentCategoryId,
+    sortId: copy.sortId,
   });
 
   const accordionVisibleCap = useMemo(

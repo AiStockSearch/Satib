@@ -15,6 +15,8 @@ export type UseHomeAdsDataOptions = {
   copy: HomeAdsMapperCopy;
   /** Область ленты: объявления внутри выбранной категории (экран субкатегорий). */
   scopeCategoryId?: string;
+  /** Идентификатор сортировки/фильтра из SortingModal (client-side до появления backend параметров). */
+  sortId?: string;
 };
 
 export type HomeAdsData = {
@@ -38,14 +40,21 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
   const adsEnabled = options.enabled !== false;
   const copy = options.copy;
   const scopeCategoryId = options.scopeCategoryId;
+  const sortId = options.sortId;
+
+  const backendSort = useMemo((): 'date_desc' | 'date_asc' | undefined => {
+    if (sortId === 'new') return 'date_desc';
+    if (sortId === 'old') return 'date_asc';
+    return undefined;
+  }, [sortId]);
 
   const featuredQuery = useQuery({
     queryKey: scopeCategoryId
-      ? ['home', 'featured', 'scoped', scopeCategoryId, settings.market, settings.locale]
-      : ['home', 'featured', settings.market, settings.locale],
+      ? ['home', 'featured', 'scoped', scopeCategoryId, settings.market, settings.locale, backendSort ?? 'none']
+      : ['home', 'featured', settings.market, settings.locale, backendSort ?? 'none'],
     queryFn: () =>
       scopeCategoryId
-        ? adsApi.getAds({ categoryId: scopeCategoryId, limit: HOME_FEATURED_LIMIT }).then((page) => ({
+        ? adsApi.getAds({ categoryId: scopeCategoryId, limit: HOME_FEATURED_LIMIT, sort: backendSort }).then((page) => ({
             data: page.data,
           }))
         : adsApi.getRecommendedAds(),
@@ -57,14 +66,15 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
 
   const adsFeedQuery = useInfiniteQuery({
     queryKey: scopeCategoryId
-      ? ['home', 'ads-feed', 'scoped', scopeCategoryId, settings.market, settings.locale]
-      : ['home', 'ads-feed', settings.market, settings.locale],
+      ? ['home', 'ads-feed', 'scoped', scopeCategoryId, settings.market, settings.locale, backendSort ?? 'none']
+      : ['home', 'ads-feed', settings.market, settings.locale, backendSort ?? 'none'],
     initialPageParam: undefined as string | undefined,
     queryFn: ({ pageParam }) =>
       adsApi.searchAds({
         ...(scopeCategoryId ? { categoryId: scopeCategoryId } : {}),
         limit: HOME_ADS_LIMIT,
         cursor: pageParam,
+        sort: backendSort,
       }),
     getNextPageParam: (lastPage) => {
       if (lastPage.hasMore === false) return undefined;

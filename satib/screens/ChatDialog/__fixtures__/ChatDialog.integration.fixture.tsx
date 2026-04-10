@@ -28,6 +28,21 @@ const mixedMessages: ChatDialogMessageModel[] = [
   },
 ];
 
+function makeMessages(count: number): ChatDialogMessageModel[] {
+  return Array.from({ length: Math.max(0, count) }, (_, i) => {
+    const idx = i + 1;
+    const isMine = idx % 2 === 0;
+    return {
+      id: `m-${idx}`,
+      text: isMine
+        ? `Моё сообщение №${idx}. Очень длинный текст для проверки переноса и ширины пузыря сообщения в чате.`
+        : `Сообщение собеседника №${idx}. Текст для проверки переноса, отступов и скролла.`,
+      timeText: `18:${String(10 + (idx % 50)).padStart(2, '0')}`,
+      isMine,
+    };
+  });
+}
+
 function buildProps(overrides: Partial<ChatDialogViewProps> = {}): ChatDialogViewProps {
   return {
     screenBg: appRestyleThemeLight.colors.chatDialogScreenCanvas,
@@ -79,6 +94,53 @@ export default {
               { id: 'a', text: 'Отправлено мной', timeText: '12:00', isMine: true },
               { id: 'b', text: 'Ещё сообщение', timeText: '12:01', isMine: true },
             ],
+          })}
+        />
+      </View>
+    </WithProviders>
+  ),
+
+  EmptyMessages: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <ChatDialogView {...buildProps({ messages: [], canLoadMore: false })} />
+      </View>
+    </WithProviders>
+  ),
+
+  DraftFilled: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <ChatDialogView
+          {...buildProps({
+            draftMessage: 'Текст в поле ввода… проверяем placeholder/кнопку отправки/перенос.',
+          })}
+        />
+      </View>
+    </WithProviders>
+  ),
+
+  LongMessages_ManyItems: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <ChatDialogView
+          {...buildProps({
+            messages: makeMessages(40),
+            tailMessageId: 'm-40',
+          })}
+        />
+      </View>
+    </WithProviders>
+  ),
+
+  LoadingMore: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <ChatDialogView
+          {...buildProps({
+            canLoadMore: true,
+            isLoadingMore: true,
+            onLoadMore: () => undefined,
           })}
         />
       </View>

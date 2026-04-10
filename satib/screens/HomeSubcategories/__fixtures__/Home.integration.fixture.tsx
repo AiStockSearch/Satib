@@ -20,6 +20,8 @@ const homeCopyStub: HomeViewProps['copy'] = {
   initialLoadingSubtitle: 'Не надо печалиться, мы уже работаем над этим делом и готовим списки для отображения',
   emptyTitle: 'Пока пусто',
   emptySubtitle: 'Попробуйте обновить или зайти позже — списки появятся здесь',
+  recommendationsEmptyText: 'Пока нет рекомендаций',
+  recommendationsEmptyDescription: 'Попробуйте обновить или зайти позже — рекомендации появятся здесь',
 };
 
 const homeHeaderRightActionsStub: AppHeaderAction[] = [
@@ -78,6 +80,10 @@ function stubNavigate(target: string) {
   Alert.alert('Home fixture', `Переход: ${target}`);
 }
 
+function stubBack() {
+  Alert.alert('Home fixture', 'Back');
+}
+
 function StatefulLoadMoreDemo() {
   const [vm, setVm] = React.useState<HomeViewModel>(homeIntegrationMinimalVm);
   const [status, setStatus] = React.useState<HomeViewProps['status']>(baseStatus);
@@ -118,6 +124,7 @@ function StatefulLoadMoreDemo() {
       searchQuery={searchQuery}
       onChangeSearchQuery={setSearchQuery}
       status={status}
+      onPressBack={stubBack}
       canLoadMoreRecommendations
       onLoadMoreRecommendations={onLoadMoreRecommendations}
       onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
@@ -132,6 +139,14 @@ const mkCategory = (n: number): HomeViewModel['categories'][number] => ({
   id: `cat-${n}`,
   label: `Категория ${n}`,
   offer: { id: `offer-${n}`, title: `Оффер ${n}`, subtitle: 'описание', priceText: '' },
+});
+
+const mkOfferItem = (n: number, overrides: Partial<HomeViewModel['recommendationsItems'][number]> = {}) => ({
+  id: `it-${n}`,
+  title: `Предложение ${n}`,
+  subtitle: `Описание ${n}`,
+  priceText: '',
+  ...overrides,
 });
 
 function StatefulSubcategoriesHeightDemo() {
@@ -321,6 +336,7 @@ function StatefulSubcategoriesHeightDemo() {
         searchQuery={searchQuery}
         onChangeSearchQuery={setSearchQuery}
         status={status}
+        onPressBack={stubBack}
         onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
         onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
         onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
@@ -343,6 +359,7 @@ export default {
           searchQuery={searchQuery}
           onChangeSearchQuery={setSearchQuery}
           status={baseStatus}
+          onPressBack={stubBack}
           onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
           onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
           onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
@@ -363,6 +380,7 @@ export default {
           searchQuery={searchQuery}
           onChangeSearchQuery={setSearchQuery}
           status={baseStatus}
+          onPressBack={stubBack}
           isInitialLoading
           onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
           onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
@@ -384,6 +402,7 @@ export default {
           searchQuery={searchQuery}
           onChangeSearchQuery={setSearchQuery}
           status={baseStatus}
+          onPressBack={stubBack}
           isRefreshing
           onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
           onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
@@ -410,6 +429,7 @@ export default {
             featured: { isLoading: false, isError: false, isEmpty: true },
             recommendations: { isLoading: false, isError: false, isEmpty: true },
           }}
+          onPressBack={stubBack}
           isAllEmpty
           onRetryAll={() => Alert.alert('Home fixture', 'Retry all')}
           onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
@@ -429,6 +449,160 @@ export default {
       <StatefulSubcategoriesHeightDemo />
     </WithProviders>
   ),
+
+  MixedStates_SubcategoriesError_RecommendationsLoading: () => {
+    const [searchQuery, setSearchQuery] = React.useState('');
+    return (
+      <WithProviders>
+        <HomeView
+          vm={{
+            ...homeIntegrationMinimalVm,
+            categories: [mkCategory(1), mkCategory(2), mkCategory(3)],
+            recommendationsItems: homeIntegrationMinimalVm.recommendationsItems,
+          }}
+          copy={homeCopyStub}
+          headerCopy={{ searchTitle: 'Поиск', searchPlaceholder: 'Поиск...' }}
+          {...subcategoriesFixtureDefaults}
+          searchQuery={searchQuery}
+          onChangeSearchQuery={setSearchQuery}
+          status={{
+            subcategories: { isLoading: false, isError: true, isEmpty: false },
+            accordion: { isLoading: false, isError: false, isEmpty: false },
+            featured: { isLoading: false, isError: false, isEmpty: false },
+            recommendations: { isLoading: true, isError: false, isEmpty: false },
+          }}
+          onPressBack={stubBack}
+          onRetryAll={() => Alert.alert('HomeSubcategories fixture', 'Retry all')}
+          onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
+          onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
+          appHeaderRightActions={homeHeaderRightActionsStub}
+        />
+      </WithProviders>
+    );
+  },
+
+  SearchActive_NoResults_AllEmpty: () => {
+    const [searchQuery, setSearchQuery] = React.useState('Очень длинный поисковый запрос, который может ломать верстку');
+    return (
+      <WithProviders>
+        <HomeView
+          vm={{
+            ...homeIntegrationMinimalVm,
+            categories: [],
+            accordionItems: [],
+            featuredItems: [],
+            recommendationsItems: [],
+          }}
+          copy={homeCopyStub}
+          headerCopy={{ searchTitle: 'Поиск', searchPlaceholder: 'Поиск...' }}
+          {...subcategoriesFixtureDefaults}
+          searchQuery={searchQuery}
+          onChangeSearchQuery={setSearchQuery}
+          status={{
+            subcategories: { isLoading: false, isError: false, isEmpty: true },
+            accordion: { isLoading: false, isError: false, isEmpty: true },
+            featured: { isLoading: false, isError: false, isEmpty: true },
+            recommendations: { isLoading: false, isError: false, isEmpty: true },
+          }}
+          onPressBack={stubBack}
+          isAllEmpty
+          onRetryAll={() => Alert.alert('HomeSubcategories fixture', 'Retry all')}
+          onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
+          onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
+          appHeaderRightActions={homeHeaderRightActionsStub}
+        />
+      </WithProviders>
+    );
+  },
+
+  LongTitles_LongSubtitles: () => {
+    const [searchQuery, setSearchQuery] = React.useState('');
+    return (
+      <WithProviders>
+        <HomeView
+          vm={{
+            ...homeIntegrationMinimalVm,
+            title: 'Главная — очень длинный заголовок экрана, чтобы проверить перенос и обрезку в AppHeader',
+            subtitle:
+              'Очень длинный подзаголовок, который должен либо переноситься корректно, либо не ломать вертикальный ритм и отступы.',
+            categories: [
+              {
+                id: 'c-long-1',
+                label: 'Категория с очень-очень длинным названием для проверки обрезки/переноса',
+                offer: mkOfferItem(1, {
+                  title: 'Очень длинное название предложения, которое должно корректно ужиматься в карточке без налезания на цену',
+                  subtitle:
+                    'Длинное описание, в котором есть цифры 1234567890 и спецсимволы — чтобы проверить перенос и ширину.',
+                }),
+              },
+            ],
+            accordionItems: [
+              mkOfferItem(2, {
+                title: 'Аккордеон: длинный заголовок карточки в две-три строки и ещё немного текста',
+                subtitle: 'Аккордеон: длинный subtitle, который может быть на 2 строки и больше',
+              }),
+            ],
+            featuredItems: [
+              mkOfferItem(3, {
+                title: 'Featured: очень длинное название',
+                subtitle: 'Featured: очень длинный subtitle',
+              }),
+            ],
+            recommendationsItems: [
+              mkOfferItem(4, {
+                title: 'Рекомендации: очень длинное название предложения для проверки grid layout',
+                subtitle:
+                  'Рекомендации: длинный subtitle + город/район/улица могут быть длинными и ломать строку',
+              }),
+            ],
+          }}
+          copy={homeCopyStub}
+          headerCopy={{ searchTitle: 'Поиск', searchPlaceholder: 'Поиск...' }}
+          {...subcategoriesFixtureDefaults}
+          searchQuery={searchQuery}
+          onChangeSearchQuery={setSearchQuery}
+          status={baseStatus}
+          onPressBack={stubBack}
+          onRetryAll={() => Alert.alert('HomeSubcategories fixture', 'Retry all')}
+          onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
+          onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
+          appHeaderRightActions={homeHeaderRightActionsStub}
+        />
+      </WithProviders>
+    );
+  },
+
+  ManyItems_StressGridAndLists: () => {
+    const [searchQuery, setSearchQuery] = React.useState('');
+    const manyRecommendations = React.useMemo(() => Array.from({ length: 36 }, (_, i) => mkOfferItem(i + 1)), []);
+    const manyAccordion = React.useMemo(() => Array.from({ length: 12 }, (_, i) => mkOfferItem(200 + i)), []);
+    return (
+      <WithProviders>
+        <HomeView
+          vm={{
+            ...homeIntegrationMinimalVm,
+            categories: React.useMemo(() => Array.from({ length: 12 }, (_, i) => mkCategory(i + 1)), []),
+            accordionItems: manyAccordion,
+            featuredItems: Array.from({ length: 10 }, (_, i) => mkOfferItem(500 + i)),
+            recommendationsItems: manyRecommendations,
+          }}
+          copy={homeCopyStub}
+          headerCopy={{ searchTitle: 'Поиск', searchPlaceholder: 'Поиск...' }}
+          {...subcategoriesFixtureDefaults}
+          searchQuery={searchQuery}
+          onChangeSearchQuery={setSearchQuery}
+          status={baseStatus}
+          onPressBack={stubBack}
+          canLoadMoreRecommendations
+          onLoadMoreRecommendations={() => Alert.alert('HomeSubcategories fixture', 'Load more (stub)')}
+          onRetryAll={() => Alert.alert('HomeSubcategories fixture', 'Retry all')}
+          onPressItem={(item) => stubNavigate(`offer:${item.id}`)}
+          onPressCategory={(category) => stubNavigate(`category:${category.id}`)}
+          appHeaderRightActions={homeHeaderRightActionsStub}
+        />
+      </WithProviders>
+    );
+  },
 };
 
 const styles = StyleSheet.create({

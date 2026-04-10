@@ -18,11 +18,26 @@ const noop = () => undefined;
 const noopId = (_id: string) => undefined;
 const noopStr = (_: string) => undefined;
 
+const longSearchValue =
+  'Очень длинный поисковый запрос для проверки модалки поиска и верстки: Ташкент Мирзо-Улугбекский район улица очень длинная';
+
 /** Две карточки для компактного экрана; полный набор из пяти статусов — в `AdvertisementScreenListItem.fixture`. */
 const sampleItems: AdvertisementItemModel[] = [
   ADVERTISEMENT_CARD_SPEC_SAMPLES[0]!,
   { ...ADVERTISEMENT_CARD_SPEC_SAMPLES[2]!, id: 'ad-moderation-demo' },
 ];
+
+function buildManyItems(count: number): AdvertisementItemModel[] {
+  return Array.from({ length: Math.max(0, count) }, (_, i) => {
+    const base = ADVERTISEMENT_CARD_SPEC_SAMPLES[i % ADVERTISEMENT_CARD_SPEC_SAMPLES.length] ?? ADVERTISEMENT_CARD_SPEC_SAMPLES[0]!;
+    return {
+      ...base,
+      id: `ad-many-${i + 1}`,
+      title: `Очень длинное название объявления №${i + 1} — проверяем перенос и обрезку в карточке`,
+      locationText: `Ташкент, район №${(i % 12) + 1}, улица с очень длинным названием ${(i % 20) + 1}`,
+    };
+  });
+}
 
 function buildProps(overrides: Partial<AdvertisementViewProps> = {}): AdvertisementViewProps {
   return {
@@ -161,6 +176,72 @@ export default {
         <AdvertisementScreenView
           {...buildProps({
             deactivateModalVisible: true,
+          })}
+        />
+      </View>
+    </WithProviders>
+  ),
+
+  TitleSearchModalOpen_LongQuery: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <AdvertisementScreenView
+          {...buildProps({
+            titleSearchModalVisible: true,
+            titleSearchValue: longSearchValue,
+          })}
+        />
+      </View>
+    </WithProviders>
+  ),
+
+  LongHeaderTitleAndFilterDescription: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <AdvertisementScreenView
+          {...buildProps({
+            headerTitle: 'Мои объявления — очень длинный заголовок экрана для проверки переноса/обрезки',
+            filterDescription: 'Сначала самые-самые новые из всех возможных вариантов сортировки (длинное описание)',
+          })}
+        />
+      </View>
+    </WithProviders>
+  ),
+
+  ManyItems_StressList: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <AdvertisementScreenView
+          {...buildProps({
+            items: buildManyItems(40),
+            statusFilterBadgeCount: 1,
+          })}
+        />
+      </View>
+    </WithProviders>
+  ),
+
+  ListLoading: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <AdvertisementScreenView
+          {...buildProps({
+            items: [],
+            isListLoading: true,
+          })}
+        />
+      </View>
+    </WithProviders>
+  ),
+
+  ListError_WithRetry: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <AdvertisementScreenView
+          {...buildProps({
+            items: [],
+            listErrorText: 'Не удалось загрузить список. Проверьте подключение к интернету и попробуйте снова.',
+            onRetryList: () => undefined,
           })}
         />
       </View>

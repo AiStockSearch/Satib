@@ -29,6 +29,7 @@ describe('createHomeBlocksRenderers', () => {
       navigation: { goBack: () => undefined },
       subcategoriesSectionTitle: 'Услуги',
       subcategoriesToolbarCopy: { sort: 'Сортировать', filters: 'Фильтры' },
+      recommendationsEmptyCopy: { text: 'empty', description: 'empty' },
       onPressCategory: () => undefined,
       onPressItem: () => undefined,
       onPressSortToolbar: () => undefined,

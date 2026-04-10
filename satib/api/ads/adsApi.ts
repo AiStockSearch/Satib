@@ -194,6 +194,7 @@ export type GetAdsParams = {
   userId?: string;
   cursor?: string;
   limit?: number;
+  sort?: GetMyAdsParams['sort'];
 };
 
 export function createAdsApi(deps: AdsApiDeps = {}) {
@@ -284,6 +285,7 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
       userId: params.userId,
       cursor: params.cursor,
       limit: params.limit,
+      sort: params.sort,
     };
     if (shouldLog) logger.info('ads.list.request', redactFields({ queryKeys: Object.keys(query) }));
     const resp = await publicHttp.get(getAdsPath(), { params: query });
@@ -297,6 +299,7 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
       userId: params.userId,
       cursor: params.cursor,
       limit: params.limit,
+      sort: params.sort,
     };
     if (shouldLog) logger.info('ads.search.request', redactFields({ queryKeys: Object.keys(query) }));
     const resp = await publicHttp.get(getSearchAdsPath(), { params: query });

@@ -15,15 +15,21 @@ type FlowFixtureProps = {
   hasUserId: boolean;
   initialConfirmVisible?: boolean;
   initialDeleteErrorVisible?: boolean;
+  initialAuthVisible?: boolean;
+  longLabels?: boolean;
+  manyRows?: boolean;
 };
 
 function FlowFixture({
   hasUserId,
   initialConfirmVisible = false,
   initialDeleteErrorVisible = false,
+  initialAuthVisible = false,
+  longLabels = false,
+  manyRows = false,
 }: FlowFixtureProps) {
   const [confirmVisible, setConfirmVisible] = React.useState(initialConfirmVisible);
-  const [authVisible, setAuthVisible] = React.useState(false);
+  const [authVisible, setAuthVisible] = React.useState(initialAuthVisible);
   const [deleteErrorVisible, setDeleteErrorVisible] = React.useState(initialDeleteErrorVisible);
 
   const onPressDelete = React.useCallback(() => {
@@ -34,13 +40,32 @@ function FlowFixture({
     setConfirmVisible(true);
   }, [hasUserId]);
 
-  const rows: SettingsActionRowModel[] = [
+  const baseRows: SettingsActionRowModel[] = [
     { id: 'edit-contacts', label: 'Изменить контактные данные', onPress: () => undefined },
     { id: 'edit-email', label: 'Изменить email-адрес', onPress: () => undefined },
     { id: 'requisites', label: 'Реквизиты', onPress: () => undefined },
     { id: 'notifications', label: 'Настройки уведомлений', onPress: () => undefined },
     { id: 'delete-account', label: 'Удалить учётную запись', onPress: onPressDelete },
   ];
+
+  const rows: SettingsActionRowModel[] = React.useMemo(() => {
+    const withOptionalLong = longLabels
+      ? baseRows.map((r) => ({
+          ...r,
+          label: `${r.label} — очень длинный текст строки для проверки переноса и выравнивания в SettingsActionRow`,
+        }))
+      : baseRows;
+
+    if (!manyRows) return withOptionalLong;
+    return [
+      ...withOptionalLong,
+      ...Array.from({ length: 12 }, (_, idx) => ({
+        id: `extra-${idx + 1}`,
+        label: longLabels ? `Доп. пункт настроек №${idx + 1} — длинная подпись` : `Доп. пункт настроек №${idx + 1}`,
+        onPress: () => undefined,
+      })),
+    ];
+  }, [baseRows, longLabels, manyRows, onPressDelete]);
 
   const blocks: SettingsBlockModel[] = [
     {
@@ -120,6 +145,30 @@ export default {
   DeleteFlowMissingUser: () => (
     <WithProviders>
       <FlowFixture hasUserId={false} />
+    </WithProviders>
+  ),
+
+  LongLabels: () => (
+    <WithProviders>
+      <FlowFixture hasUserId longLabels />
+    </WithProviders>
+  ),
+
+  ManyRows: () => (
+    <WithProviders>
+      <FlowFixture hasUserId manyRows />
+    </WithProviders>
+  ),
+
+  ManyRows_LongLabels: () => (
+    <WithProviders>
+      <FlowFixture hasUserId manyRows longLabels />
+    </WithProviders>
+  ),
+
+  AuthRequiredStatusOpened: () => (
+    <WithProviders>
+      <FlowFixture hasUserId={false} initialAuthVisible />
     </WithProviders>
   ),
 };

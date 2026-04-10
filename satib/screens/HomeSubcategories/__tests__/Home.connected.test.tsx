@@ -5,6 +5,7 @@ import { fireEvent, render, waitFor } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { navigateToHomeSearchOrFilters } from '@/navigation/navigateToHomeSearchOrFilters';
+import { navigateToMenuHome } from '@/navigation/navigateToMenuHome';
 
 import { HomeScreen } from '../Home.connected';
 
@@ -29,6 +30,10 @@ jest.mock('@react-navigation/native', () => {
 
 jest.mock('@/navigation/navigateToHomeSearchOrFilters', () => ({
   navigateToHomeSearchOrFilters: jest.fn(),
+}));
+
+jest.mock('@/navigation/navigateToMenuHome', () => ({
+  navigateToMenuHome: jest.fn(),
 }));
 
 jest.mock('@/components/Modal/SortingModal', () => ({
@@ -220,6 +225,33 @@ describe('HomeScreen (Home.connected)', () => {
     mockCanGoBack.mockReturnValue(false);
     mockGoBack.mockClear();
     mockAppNavigate = jest.fn();
+    (navigateToMenuHome as jest.MockedFunction<typeof navigateToMenuHome>).mockClear();
+  });
+
+  it('guards missing categoryId: falls back to MenuHome when cannot go back', () => {
+    const homeNav = makeHomeNavigation({ canGoBack: () => false });
+    mockCanGoBack.mockReturnValue(false);
+
+    render(
+      <LinguiProvider>
+        <HomeScreen navigation={homeNav as never} route={{ params: undefined } as never} />
+      </LinguiProvider>
+    );
+
+    expect(navigateToMenuHome).toHaveBeenCalledTimes(1);
+  });
+
+  it('guards missing categoryId: calls goBack when canGoBack', () => {
+    const homeNav = makeHomeNavigation({ canGoBack: () => true });
+    mockCanGoBack.mockReturnValue(true);
+
+    render(
+      <LinguiProvider>
+        <HomeScreen navigation={homeNav as never} route={{ params: undefined } as never} />
+      </LinguiProvider>
+    );
+
+    expect(homeNav.goBack).toHaveBeenCalledTimes(1);
   });
 
   it('navigates to Notifications when user taps header bell button', () => {
@@ -308,10 +340,6 @@ describe('HomeScreen (Home.connected)', () => {
       </LinguiProvider>
     );
 
-    await waitFor(() =>
-      expect(mockAppNavigate).toHaveBeenCalledWith('Menu', {
-        screen: 'MenuHome',
-      })
-    );
+    await waitFor(() => expect(navigateToMenuHome).toHaveBeenCalledTimes(1));
   });
 });

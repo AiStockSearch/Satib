@@ -1,13 +1,28 @@
 # Active Context
 
-**Updated:** 2026-04-08 (**`/build`** — эпик **LAS** закрыт по коду: persist + media + **retryFailed** DRY; дальше **`/reflect`** → **`/archive`**)
+**Updated:** 2026-04-09 (после `/archive` для `ads-missing-price-and-flags-2026-04-09`)
 
 ## Current Focus
 
-- Текущий приоритет: **`create-listing-preview-details-2026-04-07`** — Step7 предпросмотр объявления **в стиле `Details`** на базе `ListingDetailsContent`, собранный из `ListingWizardDraft + schema` и проверенный через React Cosmos; RFC: `memory-bank/rfc/rfc-create-listing-preview-details.md`.
+- **PLAN 2026-04-10:** **`home-listings-sort-filter-backend-validation-2026-04-10`** — § `memory-bank/tasks.md` **Active Tasks** (микротаски **LIST-A1…M6**, execution queue). **Следующий шаг:** `/build` **LIST-A1** (handoff контракта `/search/ads`) → далее по очереди.
+- ✅ **REFLECTED 2026-04-09:** **`menu-stack-navigation-2026-04-09`** — MenuStack (меню + drill-down категории/подкатегории) + переходы на сервисные страницы + `Placeholder`. **RFC:** `memory-bank/rfc/rfc-menu-stack-navigation-2026-04-09.md`. **Следующий шаг:** **`/archive`**.
+- ✅ **BUILT 2026-04-09:** **`my-ads-price-display-2026-04-09`** — «Мои объявления»: `priceText` в карточках учитывает `isFree/isExchange/isNegotiable` (лейблы), fixed-цена форматируется единообразно (без `—`). **Следующий шаг:** **`/reflect`** (если нужно) → `/archive` (если требуется снапшот).
+- ✅ **REFLECTED 2026-04-09:** **`ads-missing-price-and-flags-2026-04-09`** — единая политика missing price (hide in grids, label in My Ads) + bridge `priceHint` для Details + единый builder params `buildDetailsParamsFromCard`. **Reflection:** `memory-bank/reflection/reflection-ads-missing-price-and-flags-2026-04-09.md`.
+- ✅ **ARCHIVED:** `ads-missing-price-and-flags-2026-04-09` — `memory-bank/archive/2026-04-09T2045-ads-missing-price-and-flags-2026-04-09/README.md`
+- ✅ **BUILT 2026-04-09:** **`add-to-favorites-2026-04-09`** — “Добавить в избранное”: hybrid local-first toggle через `Famous` + best-effort server sync. **RFC:** `memory-bank/rfc/rfc-add-to-favorites-2026-04-09.md` · **R&D:** `memory-bank/creative/rnd-add-to-favorites-2026-04-09.md`. **Следующий шаг:** **`/reflect`** → `/archive` (если нужен иммутабельный снапшот).
+- **VAN 2026-04-08:** **`maestro-listing-create-edit-2026-04-08`** — E2E (Maestro) для **создания** и **редактирования/репаблиша** объявлений; в `tasks.md` § Active Tasks. **Следующий шаг:** **`/plan`** (матрица сценариев + testID + окружение), не RFC-first, если не появятся новые контракты с бэкендом.
+- **VAN 2026-04-08:** **`files-upload-images-2026-04-08`** — единый контракт upload изображений (`avatar|ad-image|review-image`) и wiring в mobile: **RFC** `memory-bank/rfc/rfc-files-upload-images-2026-04-08.md`. **Следующий шаг:** ответы бэка по контракту (path/fields/response, правила `adId`/attach) → `/plan` → `/build`.
+- ✅ **ARCHIVED:** `create-listing-preview-details-2026-04-07` — `memory-bank/archive/2026-04-08T1400-create-listing-preview-details-2026-04-07/README.md`
 - Следующий приоритет: **`listing-wizard-create-listing-structure-batch-upload-2026-04-06`** — Phase **C** закрыта (**LW-CL-C1/C2** — **[x]** 2026-04-08); при необходимости — закрытие родительского Approve-эпика или **§ Backlog** по LW-CL.
 - **`listing-ad-submit-pipeline-unification-2026-04-08`** — **`/build` 2026-04-08:** **`listingAdSubmit/`** — **`runListingAdMediaPhases`**, **`runListingAdPersistPhase`**, **`computeRetryPublishMerge`**; **`usePublishListing`** — оркестратор + инъекции для тестов; **LAS-A1…D1** + retry DRY — **[x]**; родительский таск в **`tasks.md`** — **[x]**. Дальше: **`/reflect`** → **`/archive`**.
 - **`my-ads-republish-prefill-2026-04-08`** — **`/build` завершён** (MA-RP-M1…M8, M2b): republish → Step7, **`republishListItem`**, **`PATCH`** через **`adsApi.updateAd`**, CTA «Опубликовать повторно», тесты + **`lingui extract`/`compile`**. **RFC** `memory-bank/rfc/rfc-my-ads-republish-prefill-2026-04-08.md` · **hub** `memory-bank/features/my-ads-republish-prefill-2026-04-08/README.md` · **contracts** `memory-bank/features/my-ads-republish-prefill-2026-04-08/contracts.md` · микротаски **MA-RP** в `memory-bank/tasks.md` — отмечены **[x]**. Дальше: **`/reflect`** → **`/archive`** (follow-up из RFC: fallback **`getAdDetails`**, PATCH + новые фото — Backlog).
+- ✅ **ARCHIVED:** `satib-details-hook-boundaries-2026-04-08` — `memory-bank/archive/2026-04-08T1915-satib-details-hook-boundaries-2026-04-08/README.md`
+
+- **Home (2026-04-08):** закрыты локальные улучшения “navigation as API” для hooks:
+  - `home-push-prompt-hook-boundary-2026-04-08` (callback вместо прямой навигации + split state/effects)
+  - `home-subcategories-navigation-helper-2026-04-08` (helper `navigateToHomeSubcategories`)
+
+- ✅ **ARCHIVED 2026-04-09:** **`home-subcategories-ads-display-2026-04-09`** — `HomeSubcategories`: лента объявлений scoped по `categoryId` через `GET /search/ads`. **Archive:** `memory-bank/archive/2026-04-09T1859-home-subcategories-ads-display-2026-04-09/README.md`.
 
 - **Archive (2026-04-06):** **`listing-wizard-media-step-2026-04-06`** — archived ✅  
   - **RFC:** `memory-bank/rfc/rfc-listing-wizard-media-step-2026-04-06.md`

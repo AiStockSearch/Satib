@@ -22,6 +22,13 @@ function buildPaymos(count: number) {
   }));
 }
 
+type SeedScenario = {
+  paymosCount?: number;
+  pinFirst?: number;
+  addSearches?: boolean;
+  clearSearches?: boolean;
+};
+
 function ScenarioPanel() {
   const { state, actions } = useFamous();
   const { searchQueries, actions: searchActions } = useSearch();
@@ -79,10 +86,43 @@ function ScenarioPanel() {
   );
 }
 
-function FavoritesIntegrationFixture() {
+function SeedOnMount({ scenario }: { scenario: SeedScenario }) {
+  const { actions } = useFamous();
+  const { actions: searchActions } = useSearch();
+
+  React.useEffect(() => {
+    if (scenario.clearSearches) searchActions.clearSearchQueries();
+
+    if (scenario.paymosCount && scenario.paymosCount > 0) {
+      actions.mergePaymos(buildPaymos(scenario.paymosCount));
+    }
+
+    if (scenario.pinFirst && scenario.pinFirst > 0) {
+      for (let i = 1; i <= scenario.pinFirst; i += 1) {
+        actions.togglePinnedPaymosId(`pay-${i}`);
+      }
+    }
+
+    if (scenario.addSearches) {
+      searchActions.addSearchQuery('Аренда Ташкент');
+      searchActions.addSearchQuery({
+        query: 'Аренда Андижан',
+        categoryPath: 'Долгосрочная аренда квартир / Квартиры / Недвижимость',
+        sortLabel: 'Сначала дешевле',
+        emailEnabled: true,
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return null;
+}
+
+function FavoritesIntegrationFixture({ scenario, showPanel }: { scenario: SeedScenario; showPanel?: boolean }) {
   return (
     <View style={styles.root}>
-      <ScenarioPanel />
+      <SeedOnMount scenario={scenario} />
+      {showPanel ? <ScenarioPanel /> : null}
       <View style={styles.screenWrap}>
         <FavoritesScreen />
       </View>
@@ -91,7 +131,12 @@ function FavoritesIntegrationFixture() {
 }
 
 export default {
-  IntegrationFlow: () => <FavoritesIntegrationFixture />,
+  Empty: () => <FavoritesIntegrationFixture scenario={{ paymosCount: 0, pinFirst: 0, clearSearches: true }} />,
+  PinnedTwo: () => <FavoritesIntegrationFixture scenario={{ paymosCount: 30, pinFirst: 2, clearSearches: true }} />,
+  ManyPaymos_Stress150: () => <FavoritesIntegrationFixture scenario={{ paymosCount: 150, pinFirst: 0, clearSearches: true }} />,
+  SavedSearchesTwo: () => <FavoritesIntegrationFixture scenario={{ paymosCount: 0, pinFirst: 0, addSearches: true }} />,
+  Mixed_PinnedAndSearches: () => <FavoritesIntegrationFixture scenario={{ paymosCount: 60, pinFirst: 3, addSearches: true }} />,
+  IntegrationFlowInteractivePanel: () => <FavoritesIntegrationFixture scenario={{}} showPanel />,
 };
 
 const styles = StyleSheet.create({

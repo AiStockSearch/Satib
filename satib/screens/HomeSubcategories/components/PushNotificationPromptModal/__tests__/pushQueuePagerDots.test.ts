@@ -1,6 +1,6 @@
 /// <reference types="jest" />
 
-import { activeDotSlot, segmentIndicesForSlot, slotFullyPreviewSeen } from '../pushQueuePagerDots';
+import { activeDotSlot, segmentIndicesForSlot, slotFullyPreviewSeen } from '@/components/Modal/PushNotificationPromptModal';
 
 describe('pushQueuePagerDots', () => {
   describe('activeDotSlot', () => {

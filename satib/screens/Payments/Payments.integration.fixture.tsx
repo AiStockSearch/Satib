@@ -35,6 +35,36 @@ const sampleItems: PaymentItemModel[] = [
   },
 ];
 
+function makePayments(count: number, overrides: Partial<PaymentItemModel> = {}): PaymentItemModel[] {
+  return Array.from({ length: Math.max(0, count) }, (_, i) => {
+    const idx = i + 1;
+    const isTopUp = idx % 3 === 0;
+    const isPromo = idx % 3 === 1;
+    return {
+      id: `p-${idx}`,
+      title: isPromo
+        ? 'Продвижение: очень длинное название услуги / выделение цветом / Reels / подъем в топ — проверка переноса'
+        : isTopUp
+          ? 'Пополнение счёта'
+          : 'Покупка услуги',
+      amountText: isTopUp ? '2 100 сум' : '-2 100 сум',
+      amountColor: isTopUp ? L.foregroundSuccess : L.errorPrimary,
+      balanceText: `${210 + idx},56 сум`,
+      detailsTitle: isPromo
+        ? 'Очень длинное название объявления: Apple MacBook Air 13 (2024) — 16GB/512GB — Space Gray'
+        : undefined,
+      detailsTitleColor: isPromo ? L.highlightPrimary : undefined,
+      validUntilText: isPromo ? `Действует до 23:59 25.04.${2020 + (idx % 6)}` : undefined,
+      orderNumberText: `№ 1201222${String(40 + idx).padStart(2, '0')}`,
+      dateText: `${String((idx % 28) + 1).padStart(2, '0')}.04.2025`,
+      ...overrides,
+    };
+  });
+}
+
+const longSearchValue =
+  'Продвижение Apple MacBook Air 13 Space Gray 16/512 №120122246 — очень длинный поиск для проверки модалки';
+
 function buildProps(overrides: Partial<PaymentsViewProps> = {}): PaymentsViewProps {
   return {
     screenBg: L.walletTopUpScreenCanvas,
@@ -83,6 +113,58 @@ export default {
     <WithProviders>
       <View style={{ flex: 1 }}>
         <PaymentsView {...buildProps({ items: [] })} />
+      </View>
+    </WithProviders>
+  ),
+
+  LongListForScroll: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <PaymentsView {...buildProps({ items: makePayments(40) })} />
+      </View>
+    </WithProviders>
+  ),
+
+  Refreshing: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <PaymentsView {...buildProps({ isRefreshing: true, items: makePayments(12) })} />
+      </View>
+    </WithProviders>
+  ),
+
+  LoadingMoreFooter: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <PaymentsView {...buildProps({ isLoadingMore: true, items: makePayments(20) })} />
+      </View>
+    </WithProviders>
+  ),
+
+  SearchModalOpen_LongQuery: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <PaymentsView
+          {...buildProps({
+            searchModalVisible: true,
+            searchValue: longSearchValue,
+            items: makePayments(12),
+          })}
+        />
+      </View>
+    </WithProviders>
+  ),
+
+  LongHeaderAndFilterText: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <PaymentsView
+          {...buildProps({
+            headerTitle: 'Платежи — очень длинный заголовок экрана для проверки обрезки и выравнивания в шапке',
+            filterDescription: 'Сначала самые новые (очень длинное описание выбранной сортировки, чтобы проверить overflow)',
+            items: makePayments(6),
+          })}
+        />
       </View>
     </WithProviders>
   ),

@@ -3,6 +3,8 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useLingui } from '@lingui/react';
+import { t } from '@lingui/macro';
 
 import { SortingModalConnected } from '@/components/Modal/SortingModal';
 import { useNotificationUnreadCountQuery } from '@/api/notification';
@@ -21,22 +23,27 @@ type Props = NativeStackScreenProps<HomeStackParamList, 'HomeSubcategories'>;
 
 export function HomeScreen({ navigation, route }: Props) {
   const appNavigation = useNavigation<NavigationProp<AppStackParamList>>();
+  const { i18n } = useLingui();
   const [searchQuery, setSearchQuery] = React.useState('');
   const [sortModalVisible, setSortModalVisible] = React.useState(false);
+  const [selectedSortId, setSelectedSortId] = React.useState<string | null>(null);
   const customText = useHomeCustomText();
+  const redirectedRef = React.useRef(false);
 
   const categoryId = route.params?.categoryId?.trim() ?? '';
   const routeTitle = route.params?.title?.trim() ?? '';
 
-  React.useEffect(() => {
-    if (!categoryId) {
+  if (!categoryId) {
+    if (!redirectedRef.current) {
+      redirectedRef.current = true;
       if (navigation.canGoBack()) {
         navigation.goBack();
       } else {
         navigateToMenuHome(appNavigation);
       }
     }
-  }, [appNavigation, categoryId, navigation]);
+    return null;
+  }
 
   const unreadQuery = useNotificationUnreadCountQuery();
   const {
@@ -52,6 +59,7 @@ export function HomeScreen({ navigation, route }: Props) {
     parentCategoryId: categoryId,
     vmCopy: customText.vmCopy,
     adsCopy: customText.adsCopy,
+    sortId: selectedSortId ?? undefined,
   });
 
   const { onPressItem, onPressCategory, onPressNotifications } = useHomeNavigationHandlers(
@@ -95,6 +103,14 @@ export function HomeScreen({ navigation, route }: Props) {
     };
   }, [customText.screenCopy.emptyBackLabel, navigation]);
 
+  const onPressBack = React.useCallback(() => {
+    if (navigation.canGoBack()) {
+      navigation.goBack();
+      return;
+    }
+    navigateToMenuHome(appNavigation);
+  }, [appNavigation, navigation]);
+
   const onPressSortToolbar = React.useCallback(() => {
     setSortModalVisible(true);
   }, []);
@@ -103,13 +119,18 @@ export function HomeScreen({ navigation, route }: Props) {
     setSortModalVisible(false);
   }, []);
 
-  const onSelectSortOption = React.useCallback((_id: string) => {
+  const onSelectSortOption = React.useCallback((sortId: string) => {
+    setSelectedSortId(sortId);
     setSortModalVisible(false);
   }, []);
 
-  if (!categoryId) {
-    return null;
-  }
+  const sortOptions = React.useMemo(
+    () => [
+      { id: 'new', label: i18n._(t`Новые`) },
+      { id: 'old', label: i18n._(t`Старые`) },
+    ],
+    [i18n]
+  );
 
   return (
     <View style={styles.root}>
@@ -120,7 +141,7 @@ export function HomeScreen({ navigation, route }: Props) {
         subcategoriesToolbarCopy={customText.subcategoriesToolbarCopy}
         onPressSortToolbar={onPressSortToolbar}
         onPressFiltersToolbar={onPressFiltersToolbar}
-        onPressBack={() => navigation.goBack()}
+        onPressBack={onPressBack}
         searchQuery={searchQuery}
         onChangeSearchQuery={setSearchQuery}
         copy={customText.screenCopy}
@@ -137,7 +158,12 @@ export function HomeScreen({ navigation, route }: Props) {
         appHeaderRightActions={appHeaderRightActions}
         onPressSearchMenu={onPressSearchMenu}
       />
-      <SortingModalConnected visible={sortModalVisible} onClose={onCloseSortModal} onSelect={onSelectSortOption} />
+      <SortingModalConnected
+        visible={sortModalVisible}
+        onClose={onCloseSortModal}
+        onSelect={onSelectSortOption}
+        options={sortOptions}
+      />
     </View>
   );
 }

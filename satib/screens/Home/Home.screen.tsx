@@ -7,7 +7,7 @@ import { HomeRecommendationsLoadMore } from '@/components/Organisms/HomeRecommen
 import { BlocksSectionList } from '@/components/Organisms/BlocksSectionList';
 import { ScreenOverlayState, type ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState';
 import { AppHeader } from '@/wrapper/AppHeader';
-import { buildHomeOverlayMode } from '@/screens/Home/hooks/buildHomeOverlayMode';
+import { buildHomeOverlayMode } from '@/components/Organisms/ScreenOverlayState';
 import { createHomeBlocksRenderers } from './components/HomeBlocksRenderers';
 import { HOME_BLOCK_IDS, HOME_BLOCK_KINDS } from '@/screens/Home/homeBlocksConfig';
 

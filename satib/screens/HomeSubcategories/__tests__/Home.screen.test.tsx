@@ -159,7 +159,8 @@ describe('HomeView (Home.screen)', () => {
     expect(getByTestId('home-notifications-button')).toBeTruthy();
     expect(getByTestId('home-subcategories-carousel')).toBeTruthy();
     expect(getByTestId('home-accordion-block')).toBeTruthy();
-    expect(getByTestId('home-featured-horizontal')).toBeTruthy();
+    expect(getByTestId('home-subcategories-sort-button')).toBeTruthy();
+    expect(getByTestId('home-subcategories-filters-button')).toBeTruthy();
     expect(getByTestId('home-subcategories-section-list')).toBeTruthy();
   });
 
@@ -204,7 +205,8 @@ describe('HomeView (Home.screen)', () => {
         featured: { isLoading: false, isError: false, isEmpty: true },
       },
     });
-    expect(queryByTestId('home-featured-horizontal')).toBeNull();
+    expect(queryByTestId('home-subcategories-sort-button')).toBeNull();
+    expect(queryByTestId('home-subcategories-filters-button')).toBeNull();
   });
 
   it('keeps other blocks visible on partial failure (featured error)', () => {
@@ -216,7 +218,8 @@ describe('HomeView (Home.screen)', () => {
     });
 
     // featured should be hidden by shell policy
-    expect(queryByTestId('home-featured-horizontal')).toBeNull();
+    expect(queryByTestId('home-subcategories-sort-button')).toBeNull();
+    expect(queryByTestId('home-subcategories-filters-button')).toBeNull();
     // other blocks should remain
     expect(getByTestId('home-accordion-block')).toBeTruthy();
     expect(getByTestId('home-subcategories-section-list')).toBeTruthy();
