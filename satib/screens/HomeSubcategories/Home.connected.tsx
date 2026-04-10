@@ -6,12 +6,16 @@ import { StyleSheet, View } from 'react-native';
 import { useLingui } from '@lingui/react';
 import { t } from '@lingui/macro';
 
+import { buildSearchAdsFilterParamsFromNormalizedQuery } from '@/api/ads';
 import { SortingModalConnected } from '@/components/Modal/SortingModal';
+import { useSearch } from '@/core/react/contexts/SearchContext';
 import { useNotificationUnreadCountQuery } from '@/api/notification';
 import { navigateToHomeSearchOrFilters } from '@/navigation/navigateToHomeSearchOrFilters';
 import type { AppStackParamList, HomeStackParamList } from '@/navigation/types';
 import { navigateToMenuHome } from '@/navigation/navigateToMenuHome';
 import { HomeView } from './Home.screen';
+import { pickNormalizedSearchQueryForParentListing } from '@/utils/pickNormalizedSearchQueryForParentListing';
+
 import {
   useHomeBackendViewModel,
   useHomeCustomText,
@@ -28,10 +32,17 @@ export function HomeScreen({ navigation, route }: Props) {
   const [sortModalVisible, setSortModalVisible] = React.useState(false);
   const [selectedSortId, setSelectedSortId] = React.useState<string | null>(null);
   const customText = useHomeCustomText();
+  const { searchQueries } = useSearch();
   const redirectedRef = React.useRef(false);
 
   const categoryId = route.params?.categoryId?.trim() ?? '';
   const routeTitle = route.params?.title?.trim() ?? '';
+  const subcategoriesSectionTitle = routeTitle.length > 0 ? routeTitle : customText.vmCopy.title;
+
+  const listFilterParams = React.useMemo(() => {
+    const normalized = pickNormalizedSearchQueryForParentListing(searchQueries, subcategoriesSectionTitle);
+    return buildSearchAdsFilterParamsFromNormalizedQuery(normalized);
+  }, [searchQueries, subcategoriesSectionTitle]);
 
   if (!categoryId) {
     if (!redirectedRef.current) {
@@ -60,6 +71,7 @@ export function HomeScreen({ navigation, route }: Props) {
     vmCopy: customText.vmCopy,
     adsCopy: customText.adsCopy,
     sortId: selectedSortId ?? undefined,
+    listFilterParams,
   });
 
   const { onPressItem, onPressCategory, onPressNotifications } = useHomeNavigationHandlers(
@@ -76,9 +88,6 @@ export function HomeScreen({ navigation, route }: Props) {
     onPressMenu,
     onPressNotifications,
   });
-
-  const subcategoriesSectionTitle =
-    routeTitle.length > 0 ? routeTitle : customText.vmCopy.title;
 
   const onPressSearchMenu = React.useCallback(() => {
     navigateToHomeSearchOrFilters(navigation, {

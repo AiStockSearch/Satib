@@ -189,13 +189,52 @@ export type GetMyAdsParams = {
   limit?: number;
 };
 
+/** Сортировка публичных лент (`/ads`, `/search/ads`) — тот же enum, что у `getMyAds.sort` (см. backend-handoff-search-ads-query). */
+export type PublicAdsListSort = NonNullable<GetMyAdsParams['sort']>;
+
 export type GetAdsParams = {
   categoryId?: string;
   userId?: string;
   cursor?: string;
   limit?: number;
-  sort?: GetMyAdsParams['sort'];
+  sort?: PublicAdsListSort;
+  /** Фильтры листинга — имена согласованы с `memory-bank/backend-handoff-search-ads-query-2026-04-10.md` (camelCase). */
+  minPrice?: number;
+  maxPrice?: number;
+  location?: string;
+  condition?: 'any' | 'new' | 'used';
+  /** Только объявления с обменом (если true — параметр уходит в query). */
+  exchangeOnly?: boolean;
+  ratingFrom?: number;
+  ratingTo?: number;
+  lat?: number;
+  lng?: number;
+  radiusKm?: number;
 };
+
+/**
+ * Собирает query для курсорных листингов: только определённые поля (без `undefined` / `null`).
+ * Экспорт для Jest (контракт сериализации).
+ */
+export function buildCursorAdsQueryParams(params: GetAdsParams): Record<string, string | number | boolean> {
+  const q: Record<string, string | number | boolean> = {};
+  if (params.categoryId != null && params.categoryId !== '') q.categoryId = params.categoryId;
+  if (params.userId != null && params.userId !== '') q.userId = params.userId;
+  if (params.cursor != null && params.cursor !== '') q.cursor = params.cursor;
+  if (params.limit != null && Number.isFinite(params.limit)) q.limit = params.limit;
+  if (params.sort != null) q.sort = params.sort;
+  if (params.minPrice != null && Number.isFinite(params.minPrice)) q.minPrice = params.minPrice;
+  if (params.maxPrice != null && Number.isFinite(params.maxPrice)) q.maxPrice = params.maxPrice;
+  if (params.location != null && params.location.trim() !== '') q.location = params.location.trim();
+  if (params.condition != null && params.condition !== 'any') q.condition = params.condition;
+  if (params.exchangeOnly === true) q.exchangeOnly = true;
+  if (params.ratingFrom != null && Number.isFinite(params.ratingFrom)) q.ratingFrom = params.ratingFrom;
+  if (params.ratingTo != null && Number.isFinite(params.ratingTo)) q.ratingTo = params.ratingTo;
+  if (params.lat != null && Number.isFinite(params.lat)) q.lat = params.lat;
+  if (params.lng != null && Number.isFinite(params.lng)) q.lng = params.lng;
+  if (params.radiusKm != null && Number.isFinite(params.radiusKm)) q.radiusKm = params.radiusKm;
+  return q;
+}
 
 export function createAdsApi(deps: AdsApiDeps = {}) {
   const http = createAuthenticatedAxiosClient({ baseUrl: deps.baseUrl });
@@ -280,13 +319,7 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
   }
 
   async function getAds(params: GetAdsParams = {}): Promise<AdsCursorPaginationResponseDto> {
-    const query = {
-      categoryId: params.categoryId,
-      userId: params.userId,
-      cursor: params.cursor,
-      limit: params.limit,
-      sort: params.sort,
-    };
+    const query = buildCursorAdsQueryParams(params);
     if (shouldLog) logger.info('ads.list.request', redactFields({ queryKeys: Object.keys(query) }));
     const resp = await publicHttp.get(getAdsPath(), { params: query });
     if (shouldLog) logger.info('ads.list.response', redactFields({ status: resp.status, hasItems: Boolean(resp.data?.data?.length) }));
@@ -294,13 +327,7 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
   }
 
   async function searchAds(params: GetAdsParams = {}): Promise<AdsCursorPaginationResponseDto> {
-    const query = {
-      categoryId: params.categoryId,
-      userId: params.userId,
-      cursor: params.cursor,
-      limit: params.limit,
-      sort: params.sort,
-    };
+    const query = buildCursorAdsQueryParams(params);
     if (shouldLog) logger.info('ads.search.request', redactFields({ queryKeys: Object.keys(query) }));
     const resp = await publicHttp.get(getSearchAdsPath(), { params: query });
     if (shouldLog)

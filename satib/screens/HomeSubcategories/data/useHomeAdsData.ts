@@ -2,6 +2,7 @@ import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
 import { adsApi } from '@/api/ads';
+import { stableSearchAdsFilterKey, type SearchAdsFilterParams } from '@/api/ads/buildSearchAdsFilterParams';
 
 import type { HomeSectionItem } from '../Home.types';
 import { HOME_ACCORDION_LIMIT, HOME_ADS_LIMIT, HOME_FEATURED_LIMIT } from '../constants/homeLimits';
@@ -17,6 +18,8 @@ export type UseHomeAdsDataOptions = {
   scopeCategoryId?: string;
   /** Идентификатор сортировки/фильтра из SortingModal (client-side до появления backend параметров). */
   sortId?: string;
+  /** Фильтры из сохранённого поиска (CategoryFilters) — уходят в query + в queryKey. */
+  listFilterParams?: SearchAdsFilterParams;
 };
 
 export type HomeAdsData = {
@@ -41,6 +44,9 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
   const copy = options.copy;
   const scopeCategoryId = options.scopeCategoryId;
   const sortId = options.sortId;
+  const listFilterParams = options.listFilterParams;
+
+  const adsFilterKey = useMemo(() => stableSearchAdsFilterKey(listFilterParams), [listFilterParams]);
 
   const backendSort = useMemo((): 'date_desc' | 'date_asc' | undefined => {
     if (sortId === 'new') return 'date_desc';
@@ -50,13 +56,20 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
 
   const featuredQuery = useQuery({
     queryKey: scopeCategoryId
-      ? ['home', 'featured', 'scoped', scopeCategoryId, settings.market, settings.locale, backendSort ?? 'none']
-      : ['home', 'featured', settings.market, settings.locale, backendSort ?? 'none'],
+      ? ['home', 'featured', 'scoped', scopeCategoryId, settings.market, settings.locale, backendSort ?? 'none', adsFilterKey]
+      : ['home', 'featured', settings.market, settings.locale, backendSort ?? 'none', adsFilterKey],
     queryFn: () =>
       scopeCategoryId
-        ? adsApi.getAds({ categoryId: scopeCategoryId, limit: HOME_FEATURED_LIMIT, sort: backendSort }).then((page) => ({
-            data: page.data,
-          }))
+        ? adsApi
+            .getAds({
+              ...(listFilterParams ?? {}),
+              categoryId: scopeCategoryId,
+              limit: HOME_FEATURED_LIMIT,
+              sort: backendSort,
+            })
+            .then((page) => ({
+              data: page.data,
+            }))
         : adsApi.getRecommendedAds(),
     enabled: adsEnabled,
     retry: 1,
@@ -66,11 +79,12 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
 
   const adsFeedQuery = useInfiniteQuery({
     queryKey: scopeCategoryId
-      ? ['home', 'ads-feed', 'scoped', scopeCategoryId, settings.market, settings.locale, backendSort ?? 'none']
-      : ['home', 'ads-feed', settings.market, settings.locale, backendSort ?? 'none'],
+      ? ['home', 'ads-feed', 'scoped', scopeCategoryId, settings.market, settings.locale, backendSort ?? 'none', adsFilterKey]
+      : ['home', 'ads-feed', settings.market, settings.locale, backendSort ?? 'none', adsFilterKey],
     initialPageParam: undefined as string | undefined,
     queryFn: ({ pageParam }) =>
       adsApi.searchAds({
+        ...(listFilterParams ?? {}),
         ...(scopeCategoryId ? { categoryId: scopeCategoryId } : {}),
         limit: HOME_ADS_LIMIT,
         cursor: pageParam,

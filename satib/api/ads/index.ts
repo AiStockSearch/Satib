@@ -1,4 +1,14 @@
-export { adsApi, createAdsApi } from './adsApi';
+export { adsApi, createAdsApi, buildCursorAdsQueryParams } from './adsApi';
+export type { GetAdsParams, PublicAdsListSort } from './adsApi';
+export {
+  buildSearchAdsFilterParamsFromNormalizedQuery,
+  stableSearchAdsFilterKey,
+} from './buildSearchAdsFilterParams';
+export type { SearchAdsFilterParams } from './buildSearchAdsFilterParams';
+export {
+  parseSearchAdsListValidationError,
+  type SearchAdsListValidationErrorKey,
+} from './parseSearchAdsListValidationError';
 export { normalizeAdListItemDto } from './normalizeAdListItemDto';
 export { favoritesApi, createFavoritesApi } from './favoritesApi';
 export * from './adsEndpoints';

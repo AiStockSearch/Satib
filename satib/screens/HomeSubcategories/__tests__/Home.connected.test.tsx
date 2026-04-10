@@ -36,6 +36,17 @@ jest.mock('@/navigation/navigateToMenuHome', () => ({
   navigateToMenuHome: jest.fn(),
 }));
 
+jest.mock('@/core/react/contexts/SearchContext', () => ({
+  useSearch: () => ({
+    searchQueries: [],
+    actions: {
+      addSearchQuery: jest.fn(),
+      removeSearchQuery: jest.fn(),
+      clearSearchQueries: jest.fn(),
+    },
+  }),
+}));
+
 jest.mock('@/components/Modal/SortingModal', () => ({
   SortingModalConnected: () => null,
 }));

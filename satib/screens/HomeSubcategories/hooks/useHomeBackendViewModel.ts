@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 
+import type { SearchAdsFilterParams } from '@/api/ads';
 import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
 
 import type { HomeViewModel } from '../Home.types';
@@ -14,6 +15,8 @@ export type UseHomeBackendViewModelInput = HomeBackendCopy & {
   parentCategoryId: string;
   /** Идентификатор сортировки (из SortingModal). */
   sortId?: string;
+  /** Фильтры ленты из `CategoryFilters` / сохранённого поиска. */
+  listFilterParams?: SearchAdsFilterParams;
 };
 
 export function useHomeBackendViewModel(copy: UseHomeBackendViewModelInput): HomeBackendViewModelResult {
@@ -24,6 +27,7 @@ export function useHomeBackendViewModel(copy: UseHomeBackendViewModelInput): Hom
     copy: copy.adsCopy,
     scopeCategoryId: copy.parentCategoryId,
     sortId: copy.sortId,
+    listFilterParams: copy.listFilterParams,
   });
 
   const accordionVisibleCap = useMemo(
