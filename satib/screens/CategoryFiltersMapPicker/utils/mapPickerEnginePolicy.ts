@@ -1,3 +1,5 @@
+import { resolveMapEngineKind } from '@/core/maps/fabric';
+
 export type MapPickerSourceParam = 'yandex' | 'webview';
 
 /**
@@ -9,11 +11,12 @@ export function resolveUseYandexMap(params: {
   source: MapPickerSourceParam;
   yandexApiKeyTrimmed: string;
 }): boolean {
-  const { source, yandexApiKeyTrimmed } = params;
-  if (source === 'webview') {
-    return false;
-  }
-  return yandexApiKeyTrimmed.trim().length > 0;
+  return (
+    resolveMapEngineKind({
+      requestedSource: params.source,
+      yandexApiKeyTrimmed: params.yandexApiKeyTrimmed,
+    }) === 'yandex'
+  );
 }
 
 /** Реальный источник для `pickedMap.source` и фильтров: совпадает с фактическим движком. */

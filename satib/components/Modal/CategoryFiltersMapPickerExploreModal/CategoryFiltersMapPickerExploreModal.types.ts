@@ -1,4 +1,4 @@
-import type { MapPickerMockListing } from '@/screens/CategoryFiltersMapPicker/data/mapPickerMockListings';
+import type { MapPickerListing } from '@/screens/CategoryFiltersMapPicker/data/mapPickerListings';
 
 export type CategoryFiltersMapPickerExploreModalProps = {
   visible: boolean;
@@ -8,7 +8,7 @@ export type CategoryFiltersMapPickerExploreModalProps = {
   searchPlaceholder: string;
   searchQuery: string;
   onChangeSearchQuery: (q: string) => void;
-  listings: MapPickerMockListing[];
+  listings: MapPickerListing[];
   expandedId: string | null;
   onToggleExpanded: (id: string) => void;
 };

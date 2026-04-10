@@ -81,13 +81,13 @@ const HomeRouteStack = () => {
     <HomeStack.Navigator
       screenOptions={{ contentStyle: navigatorContentStyle }}
     >
-      <HomeStack.Screen name={APP_ROUTER.HomeFeed} component={HomeScreen} options={options} />
+      {/* <HomeStack.Screen name={APP_ROUTER.HomeFeed} component={HomeScreen} options={options} />
       <HomeStack.Screen name={APP_ROUTER.HomeSubcategories} component={HomeSubcategoriesScreen} options={options} />
       <HomeStack.Screen
         name={APP_ROUTER.CategoryFilters}
         component={CategoryFiltersScreen}
         options={{ ...options }}
-      />
+      /> */}
       <HomeStack.Screen
         name={APP_ROUTER.CategoryFiltersMapPicker}
         component={CategoryFiltersMapPickerScreen}

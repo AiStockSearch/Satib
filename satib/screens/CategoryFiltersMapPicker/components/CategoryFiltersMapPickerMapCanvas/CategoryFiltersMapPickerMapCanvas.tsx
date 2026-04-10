@@ -1,10 +1,3 @@
-import { useTheme } from '@shopify/restyle';
-import { SymbolView } from 'expo-symbols';
-import React, { Fragment, memo, useCallback, useEffect, useMemo, useRef } from 'react';
-import type { NativeSyntheticEvent } from 'react-native';
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
-import MapView, { Marker as RnmMarker, PROVIDER_GOOGLE, type MapPressEvent } from 'react-native-maps';
-import YaMap, { Animation, Marker as YaMarker, type Point } from 'react-native-yamap';
 import {
   MAP_CLUSTER_BUBBLE_ANCHOR,
   MapClusterBubbleMarker,
@@ -14,20 +7,28 @@ import {
   MapPriceBubbleMarker,
 } from '@/components/Molecules/MapPriceBubbleMarker';
 import { Typography } from '@/components/Typography';
+import { clusterListingPinsAdaptive, createMapEngineAdapter } from '@/core/maps/fabric';
+import { SymbolView } from 'expo-symbols';
 import type { AppRestyleTheme } from '@/theme';
+import { useTheme } from '@shopify/restyle';
+import React, { Fragment, memo, useCallback, useEffect, useMemo, useRef } from 'react';
+import type { NativeSyntheticEvent } from 'react-native';
+import { Dimensions, Platform, StyleSheet, TextInput, View } from 'react-native';
+import { Pressable } from 'react-native-gesture-handler';
+import MapView, { PROVIDER_GOOGLE, Marker as RnmMarker, type MapPressEvent } from 'react-native-maps';
+import YaMap, { Marker as YaMarker, type Point } from 'react-native-yamap';
+import {
+  MAP_PICKER_PICK_POINT_ANCHOR,
+  MapPickerPickPointMarker,
+} from '../MapPickerPickPointMarker';
 import { s } from '@/utils/scale';
-import { clusterMapListingPinsAdaptive } from '../../utils/clusterMapListingPins';
-import { boundingBoxFromReactNativeMaps, boundsFromYandexVisibleRegion } from '../../utils/mapBoundsUtils';
 import { categoryFiltersMapPickerMapCanvasStyles as styles } from './CategoryFiltersMapPickerMapCanvas.styles';
 import type { CategoryFiltersMapPickerMapCanvasProps } from './CategoryFiltersMapPickerMapCanvas.types';
 import {
   CategoryFiltersMapPickerMapEngine,
   type CategoryFiltersMapPickerMapEngineRef,
 } from './CategoryFiltersMapPickerMapEngine';
-import {
-  MAP_PICKER_PICK_POINT_ANCHOR,
-  MapPickerPickPointMarker,
-} from '../MapPickerPickPointMarker';
+import { CategoryFiltersMapPickerMarkerCard } from '@/components/Molecules/CategoryFiltersMapPickerMarkerCard';
 
 type YamapClusterRow =
   | {
@@ -47,25 +48,44 @@ export const CategoryFiltersMapPickerMapCanvas = memo(function CategoryFiltersMa
   markerLat,
   markerLng,
   markerLabel,
+  vm,
   mapFocusPulse,
   mapMarkerSyncPulse = null,
-  vm,
   onPickCoordinate,
-  onMyLocationPress,
-  onPresetCenterPress,
-  mapProviderHint,
-  mapInteractionHint,
-  zoomAnchor,
   onViewportBoundsCommit,
+  focusedListingPinId = null,
+  onSelectListingPin,
   listingPins,
+  markerCardStack,
+  onMarkerCardIndexChange,
   mapChromeBottomInset = 0,
   mapRegionFitPulse = null,
+  topBarInputValue,
+  topBarInputPlaceholder,
+  topBarInputEditable,
+  topBarSearchStage,
+  topBarBackAccessibilityLabel,
+  topBarFilterAccessibilityLabel,
+  onTopBarChangeQuery,
+  onTopBarSubmitQuery,
+  onTopBarPressBack,
+  onTopBarPressFilter,
 }: CategoryFiltersMapPickerMapCanvasProps) {
   const theme = useTheme<AppRestyleTheme>();
   const mapEngineRef = useRef<CategoryFiltersMapPickerMapEngineRef | null>(null);
   const yandexMapRef = useRef<YaMap | null>(null);
   const handledFocusTokenRef = useRef(0);
   const handledMarkerSyncTokenRef = useRef(0);
+  const manualZoomRef = useRef(14);
+  const mapEngineAdapter = useMemo(
+    () =>
+      createMapEngineAdapter({
+        kind: useYandexMap ? 'yandex' : 'react-native-maps',
+        getYandexMap: () => yandexMapRef.current,
+        getReactNativeMap: () => mapEngineRef.current as MapView | null,
+      }),
+    [useYandexMap]
+  );
 
   const mapViewProvider = Platform.OS === 'android' ? PROVIDER_GOOGLE : undefined;
   const themed = useMemo(
@@ -87,14 +107,42 @@ export const CategoryFiltersMapPickerMapCanvas = memo(function CategoryFiltersMa
         mapHintLabel: {
           color: theme.colors.mapPickerTextMuted,
         },
+        topBarBackBtn: {
+          backgroundColor: theme.colors.mapPickerChromeSurfaceStrong,
+          borderColor: theme.colors.mapPickerChromeBorder,
+        },
+        topBarSearchWrap: {
+          backgroundColor: theme.colors.mapPickerChromeSurfaceStrong,
+          borderColor: theme.colors.mapPickerChromeBorder,
+        },
+        topBarInput: {
+          color: theme.colors.mapPickerTextPrimary,
+        },
+        topBarFilterBtn: {
+          backgroundColor: theme.colors.mapPickerChromeSurfaceStrong,
+          borderColor: theme.colors.mapPickerChromeBorder,
+        },
       }),
     [theme]
   );
 
+  const screenWidth = Dimensions.get('window').width;
   const pins = listingPins ?? [];
-  const clusteredListingPins = useMemo(() => clusterMapListingPinsAdaptive(pins), [pins]);
+  const clusteredListingPins = useMemo(() => clusterListingPinsAdaptive(pins), [pins]);
   const rnmDisplayPins = clusteredListingPins;
   const yandexListingPins = clusteredListingPins;
+  const formattedMarkerLocationLabel = useMemo(() => {
+    const trimmed = markerLabel.trim();
+    if (!trimmed) {
+      return vm.pickPointLabel;
+    }
+    const coordinateText = trimmed.replace(/^Точка:\s*/i, '').trim();
+    const isCoordinatePair = /^-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?$/.test(coordinateText);
+    if (isCoordinatePair) {
+      return `Местоположение: ${coordinateText}`;
+    }
+    return trimmed;
+  }, [markerLabel, vm.pickPointLabel]);
 
   const onYandexPointPress = (e: NativeSyntheticEvent<Point>) => {
     onPickCoordinate(e.nativeEvent.lat, e.nativeEvent.lon);
@@ -109,136 +157,84 @@ export const CategoryFiltersMapPickerMapCanvas = memo(function CategoryFiltersMa
   }, []);
 
   const commitViewport = useCallback(() => {
-    const inst = (useYandexMap ? yandexMapRef.current : mapEngineRef.current) as YaMap | MapView | null;
-    if (!inst || !onViewportBoundsCommit) return;
-    if (useYandexMap) {
-      (inst as YaMap).getVisibleRegion((r) => {
-        onViewportBoundsCommit(boundsFromYandexVisibleRegion(r));
-      });
-    } else {
-      void (inst as MapView).getMapBoundaries().then((box) => {
-        onViewportBoundsCommit(boundingBoxFromReactNativeMaps(box));
-      });
-    }
-  }, [useYandexMap, onViewportBoundsCommit]);
+    if (!onViewportBoundsCommit) return;
+    void mapEngineAdapter.getBounds().then((bounds) => {
+      if (bounds) {
+        onViewportBoundsCommit(bounds);
+      }
+    });
+  }, [mapEngineAdapter, onViewportBoundsCommit]);
 
   useEffect(() => {
     if (!mapRegionFitPulse) {
       return;
     }
     const b = mapRegionFitPulse.bounds;
-    const ptsYandex = [
-      { lat: b.northEast.latitude, lon: b.northEast.longitude },
-      { lat: b.southWest.latitude, lon: b.southWest.longitude },
-    ];
     let alive = true;
     const t = setTimeout(() => {
       if (!alive) return;
-      const inst = (useYandexMap ? yandexMapRef.current : mapEngineRef.current) as YaMap | MapView | null;
-      if (!inst) return;
-      if (useYandexMap) {
-        (inst as YaMap).fitMarkers(ptsYandex);
-      } else {
-        void (inst as MapView).fitToCoordinates(
-          [
-            { latitude: ptsYandex[0]?.lat ?? 0, longitude: ptsYandex[0]?.lon ?? 0 },
-            { latitude: ptsYandex[1]?.lat ?? 0, longitude: ptsYandex[1]?.lon ?? 0 },
-          ],
-          {
-            edgePadding: { top: 110, right: 20, bottom: mapChromeBottomInset + 72, left: 20 },
-            animated: true,
-          }
-        );
-      }
+      mapEngineAdapter.fitBounds(b, { bottomInset: mapChromeBottomInset, animated: true });
     }, 180);
     return () => {
       alive = false;
       clearTimeout(t);
     };
-  }, [mapRegionFitPulse, useYandexMap, mapChromeBottomInset]);
+  }, [mapEngineAdapter, mapRegionFitPulse, mapChromeBottomInset]);
 
   useEffect(() => {
     if (!mapFocusPulse || mapFocusPulse.token === handledFocusTokenRef.current) {
       return;
     }
     handledFocusTokenRef.current = mapFocusPulse.token;
-    const { lat: focusLat, lng: focusLng } = mapFocusPulse;
-    const inst = (useYandexMap ? yandexMapRef.current : mapEngineRef.current) as YaMap | MapView | null;
-    if (!inst) return;
-    if (useYandexMap) {
-      (inst as YaMap).setCenter({ lat: focusLat, lon: focusLng }, 14);
-    } else {
-      (inst as MapView).animateToRegion(
-        {
-          latitude: focusLat,
-          longitude: focusLng,
-          latitudeDelta: 0.02,
-          longitudeDelta: 0.02,
-        },
-        280
-      );
-    }
-  }, [mapFocusPulse, useYandexMap]);
+    // const { lat: focusLat, lng: focusLng } = mapFocusPulse;
+    // mapEngineAdapter.setCenter({ latitude: focusLat, longitude: focusLng }, 14);
+  }, [mapEngineAdapter, mapFocusPulse]);
 
   useEffect(() => {
     if (!mapMarkerSyncPulse || mapMarkerSyncPulse.token === handledMarkerSyncTokenRef.current) {
       return;
     }
     handledMarkerSyncTokenRef.current = mapMarkerSyncPulse.token;
-    const { lat: syncLat, lng: syncLng } = mapMarkerSyncPulse;
-    const inst = (useYandexMap ? yandexMapRef.current : mapEngineRef.current) as YaMap | MapView | null;
-    if (!inst) return;
-    if (useYandexMap) {
-      (inst as YaMap).setCenter({ lat: syncLat, lon: syncLng }, 14);
-    } else {
-      (inst as MapView).animateToRegion(
-        {
-          latitude: syncLat,
-          longitude: syncLng,
-          latitudeDelta: 0.02,
-          longitudeDelta: 0.02,
-        },
-        280
-      );
-    }
-  }, [mapMarkerSyncPulse, useYandexMap]);
+    // const { lat: syncLat, lng: syncLng } = mapMarkerSyncPulse;
+    // mapEngineAdapter.setCenter({ latitude: syncLat, longitude: syncLng }, 14);
+  }, [mapEngineAdapter, mapMarkerSyncPulse]);
 
-  const applyZoom = useCallback(
-    (direction: 1 | -1) => {
-      const inst = (useYandexMap ? yandexMapRef.current : mapEngineRef.current) as YaMap | MapView | null;
-      if (!inst) return;
-      const anchorLat = zoomAnchor?.latitude ?? markerLat;
-      const anchorLng = zoomAnchor?.longitude ?? markerLng;
-      if (useYandexMap) {
-        (inst as YaMap).getCameraPosition((pos) => {
-          const next = Math.min(19, Math.max(2, pos.zoom + direction));
-          (inst as YaMap).setCenter(
-            { lat: anchorLat, lon: anchorLng },
-            next,
-            pos.azimuth,
-            pos.tilt,
-            280,
-            Animation.SMOOTH
-          );
-        });
-      } else {
-        void (inst as MapView).getCamera().then((cam) => {
-          const baseZoom = cam.zoom ?? 14;
-          const nextZoom = Math.min(20, Math.max(3, baseZoom + direction));
-          (inst as MapView).animateCamera(
-            {
-              center: { latitude: anchorLat, longitude: anchorLng },
-              heading: cam.heading,
-              pitch: cam.pitch,
-              zoom: nextZoom,
-            },
-            { duration: 220 }
-          );
-        });
+  useEffect(() => {
+    if (!focusedListingPinId) return;
+    // const focused = clusteredListingPins.find((pin) => pin.id === focusedListingPinId);
+    // if (!focused) return;
+    // mapEngineAdapter.setCenter({ latitude: focused.latitude, longitude: focused.longitude }, 15);
+  }, [clusteredListingPins, focusedListingPinId, mapEngineAdapter]);
+
+  const resolveZoomAnchor = useCallback(() => {
+    if (focusedListingPinId) {
+      const focused = clusteredListingPins.find((pin) => pin.id === focusedListingPinId);
+      if (focused) {
+        return { latitude: focused.latitude, longitude: focused.longitude };
       }
-    },
-    [markerLat, markerLng, useYandexMap, zoomAnchor?.latitude, zoomAnchor?.longitude]
-  );
+    }
+    return { latitude: markerLat, longitude: markerLng };
+  }, [clusteredListingPins, focusedListingPinId, markerLat, markerLng]);
+
+  const handleZoomInPress = useCallback(() => {
+    const anchor = resolveZoomAnchor();
+    const nextZoom = Math.min(32, manualZoomRef.current + 1);
+    manualZoomRef.current = nextZoom;
+    mapEngineAdapter.setCenter(anchor, nextZoom);
+  }, [mapEngineAdapter, resolveZoomAnchor]);
+
+  const handleZoomOutPress = useCallback(() => {
+    const anchor = resolveZoomAnchor();
+    const nextZoom = Math.max(2, manualZoomRef.current - 1);
+    manualZoomRef.current = nextZoom;
+    mapEngineAdapter.setCenter(anchor, nextZoom);
+  }, [mapEngineAdapter, resolveZoomAnchor]);
+
+  const handleCenterOnPinPress = useCallback(() => {
+    mapEngineAdapter.setCenter({ latitude: markerLat, longitude: markerLng }, 15);
+  }, [mapEngineAdapter, markerLat, markerLng]);
+
+  const cardWidth = Math.max(screenWidth - s(16), s(280));
 
   const renderYandexClusterMarker = useCallback(
     (mark: { point: Point; data: YamapClusterRow }, _index: number) => {
@@ -268,7 +264,11 @@ export const CategoryFiltersMapPickerMapCanvas = memo(function CategoryFiltersMa
         );
       }
       return (
-        <YaMarker point={{ lat: pt.lat, lon: pt.lon }} anchor={MAP_PRICE_BUBBLE_MARKER_ANCHOR}>
+        <YaMarker
+          point={{ lat: pt.lat, lon: pt.lon }}
+          anchor={MAP_PRICE_BUBBLE_MARKER_ANCHOR}
+          onPress={() => onSelectListingPin?.(d.id)}
+        >
           <MapPriceBubbleMarker label={d.priceLabel} testID={`category-map-picker-listing-${d.id}`} />
         </YaMarker>
       );
@@ -332,6 +332,7 @@ export const CategoryFiltersMapPickerMapCanvas = memo(function CategoryFiltersMa
             coordinate={{ latitude: p.latitude, longitude: p.longitude }}
             anchor={isCluster ? MAP_CLUSTER_BUBBLE_ANCHOR : MAP_PRICE_BUBBLE_MARKER_ANCHOR}
             tracksViewChanges={false}
+            onPress={() => onSelectListingPin?.(p.id)}
           >
             {isCluster ? (
               <MapClusterBubbleMarker
@@ -354,7 +355,7 @@ export const CategoryFiltersMapPickerMapCanvas = memo(function CategoryFiltersMa
         }
         tracksViewChanges={false}
       >
-        <MapPickerPickPointMarker accessibilityHint={markerLabel} />
+        <MapPickerPickPointMarker accessibilityHint={formattedMarkerLocationLabel} />
       </RnmMarker>
     </CategoryFiltersMapPickerMapEngine>
   );
@@ -363,63 +364,87 @@ export const CategoryFiltersMapPickerMapCanvas = memo(function CategoryFiltersMa
     <View style={styles.canvas}>
       {mapNode}
 
-      {mapProviderHint || mapInteractionHint ? (
-        <View style={styles.mapHint}>
-          {mapProviderHint ? (
-            <Typography variant='caption' style={[styles.mapHintLabel, themed.mapHintLabel]}>
-              {mapProviderHint}
-            </Typography>
-          ) : null}
-          {mapInteractionHint ? (
-            <Typography variant='caption' style={[styles.mapHintLabel, themed.mapHintLabel, styles.mapHintLabelSecond]}>
-              {mapInteractionHint}
-            </Typography>
-          ) : null}
+      <View style={styles.topBarWrap}>
+        <Pressable
+          testID='category-map-picker-top-back'
+          accessibilityRole='button'
+          accessibilityLabel={topBarBackAccessibilityLabel}
+          style={[styles.topBarBackBtn, themed.topBarBackBtn]}
+          onPress={onTopBarPressBack}
+        >
+          <SymbolView
+            name={{ ios: 'chevron.left', android: 'arrow_back', web: 'arrow_back' }}
+            size={18}
+            tintColor={theme.colors.mapPickerAccentPrimary}
+          />
+        </Pressable>
+        <View style={[styles.topBarSearchWrap, themed.topBarSearchWrap]}>
+          <TextInput
+            testID='category-map-picker-top-input'
+            value={topBarInputValue}
+            editable={topBarInputEditable}
+            accessibilityHint={`map-search-stage:${topBarSearchStage}`}
+            onChangeText={onTopBarChangeQuery}
+            onSubmitEditing={onTopBarSubmitQuery}
+            placeholder={topBarInputPlaceholder}
+            placeholderTextColor={theme.colors.mapPickerTextMuted}
+            returnKeyType='search'
+            style={[styles.topBarInput, themed.topBarInput]}
+          />
         </View>
-      ) : null}
-
-      <View
-        style={[styles.mapControlsColumn, { bottom: s(8) + mapChromeBottomInset }]}
-        pointerEvents='box-none'
-      >
         <Pressable
+          testID='category-map-picker-top-filter'
           accessibilityRole='button'
-          accessibilityLabel={vm.zoomOutLabel}
-          testID='category-map-picker-zoom-out'
-          style={[styles.mapControlBtn, themed.mapControlBtn]}
-          onPress={() => applyZoom(-1)}
+          accessibilityLabel={topBarFilterAccessibilityLabel}
+          style={[styles.topBarFilterBtn, themed.topBarFilterBtn]}
+          onPress={onTopBarPressFilter}
         >
-          <Text style={[styles.mapControlLabel, themed.mapControlLabel]}>−</Text>
-        </Pressable>
-        <Pressable
-          accessibilityRole='button'
-          accessibilityLabel={vm.zoomInLabel}
-          testID='category-map-picker-zoom-in'
-          style={[styles.mapControlBtn, themed.mapControlBtn]}
-          onPress={() => applyZoom(1)}
-        >
-          <Text style={[styles.mapControlLabel, themed.mapControlLabel]}>+</Text>
-        </Pressable>
-        <Pressable
-          accessibilityRole='button'
-          accessibilityLabel={vm.myLocationLabel}
-          testID='category-map-picker-my-location'
-          style={[styles.mapControlBtn, themed.mapControlBtn]}
-          onPress={() => void onMyLocationPress()}
-        >
-          <SymbolView name={'location.north.circle' as any} size={22} tintColor={theme.colors.foregroundRegular} />
+          <SymbolView
+            name={{ ios: 'line.3.horizontal.decrease', android: 'tune', web: 'tune' }}
+            size={18}
+            tintColor={theme.colors.mapPickerTextSecondary}
+          />
         </Pressable>
       </View>
-
-      <Pressable
-        testID='category-map-picker-preset'
-        style={[styles.presetButton, themed.presetButton, { bottom: s(8) + mapChromeBottomInset }]}
-        onPress={onPresetCenterPress}
-      >
-        <Typography variant='caption' style={[styles.presetButtonLabel, themed.presetButtonLabel]}>
-          {vm.pickPointLabel}
-        </Typography>
-      </Pressable>
+      <View style={styles.mapControlsColumn}>
+        <Pressable
+          testID='category-map-picker-control-zoom-in'
+          accessibilityRole='button'
+          accessibilityLabel={vm.zoomInLabel}
+          onPress={handleZoomInPress}
+          style={[styles.mapControlBtn, themed.mapControlBtn]}
+        >
+          <Typography variant='heading2' style={[styles.mapControlLabel, themed.mapControlLabel]}>
+            +
+          </Typography>
+        </Pressable>
+        <Pressable
+          testID='category-map-picker-control-zoom-out'
+          accessibilityRole='button'
+          accessibilityLabel={vm.zoomOutLabel}
+          onPress={handleZoomOutPress}
+          style={[styles.mapControlBtn, themed.mapControlBtn]}
+        >
+          <Typography variant='heading2' style={[styles.mapControlLabel, themed.mapControlLabel]}>
+            -
+          </Typography>
+        </Pressable>
+        <Pressable
+          testID='category-map-picker-control-center-pin'
+          accessibilityRole='button'
+          accessibilityLabel={vm.myLocationLabel}
+          onPress={handleCenterOnPinPress}
+          style={[styles.mapControlBtn, themed.mapControlBtn]}
+        >
+          <MapPickerPickPointMarker accessibilityHint={vm.pickPointLabel} />
+        </Pressable>
+      </View>
+      <CategoryFiltersMapPickerMarkerCard
+        markerCardStack={markerCardStack}
+        cardWidth={cardWidth}
+        emptyMediaLabel={vm.mapCardNoPhotoLabel}
+        onMarkerCardIndexChange={onMarkerCardIndexChange}
+      />
     </View>
   );
 });

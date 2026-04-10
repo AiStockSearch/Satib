@@ -1,27 +1,44 @@
-import React, { memo, useMemo, useState } from 'react';
-import { View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { vs } from '@/utils/scale';
+import React, { memo, useMemo } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Typography } from '@/components/Typography';
+import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
 import { useCategoryFiltersMapPickerScreenMergedStyles } from './CategoryFiltersMapPicker.screen.theming';
 import type { CategoryFiltersMapPickerViewProps } from './CategoryFiltersMapPicker.screen.view-props';
-import { CategoryFiltersMapPickerCoordinatePanel } from './components/CategoryFiltersMapPickerCoordinatePanel';
-import { CategoryFiltersMapPickerExploreOpenPill } from './components/CategoryFiltersMapPickerExploreOpenPill';
-import { CategoryFiltersMapPickerExploreModal, CategoryFiltersMapPickerLocationModal } from '@/components/Modal';
 import { CategoryFiltersMapPickerMapCanvas } from './components/CategoryFiltersMapPickerMapCanvas';
-import { CategoryFiltersMapPickerScreenFooter } from './components/CategoryFiltersMapPickerScreenFooter';
-import { CategoryFiltersMapPickerTopBar } from './components/CategoryFiltersMapPickerTopBar';
+
+const styles = StyleSheet.create({
+  modeActionButton: {
+    paddingVertical: 10,
+    width: '100%',
+    backgroundColor: 'white',
+    paddingHorizontal: 12,
+    borderRadius: 8,
+    marginVertical: 2,
+  },
+  modeActionLabel: {
+    textAlign: 'left',
+    width: '100%',
+  },
+});
 
 export const CategoryFiltersMapPickerView = memo(function CategoryFiltersMapPickerView({
   vm,
-  topBarCityLabel,
-  topBarDistrictLabel,
-  topBarActiveFiltersCount,
+  topBarInputValue,
+  topBarInputPlaceholder,
+  topBarInputEditable,
+  topBarActiveMode,
+  topBarSearchStage,
   topBarBackAccessibilityLabel,
+  topBarFilterAccessibilityLabel,
+  onTopBarChangeQuery,
+  onTopBarSubmitQuery,
+  onTopBarPressBack,
   onTopBarPressFilters,
-  cityOptions,
-  districtOptions,
-  onPickCity,
-  onPickDistrict,
+  mapModeModalVisible,
+  onCloseMapModeModal,
+  onSelectMapMode,
   lat,
   lng,
   address,
@@ -34,29 +51,19 @@ export const CategoryFiltersMapPickerView = memo(function CategoryFiltersMapPick
   useYandexMap,
   zoomAnchor,
   hideCoordinateFields,
-  hideAddressField,
-  onChangeLat,
-  onChangeLng,
-  onChangeAddress,
-  onBlurCoordinateFields,
   onPickPreset,
   onPickCityCenter,
   onViewportBoundsCommit,
-  exploreTitle,
-  exploreOpenPillLabel,
-  exploreListings,
-  exploreSearchQuery,
-  onChangeExploreSearchQuery,
+  focusedListingPinId,
+  onFocusNextPin,
+  onFocusPrevPin,
+  onSelectListingPin,
   listingPins,
-  onSave,
-  onCancel,
+  markerCardStack,
+  onMarkerCardIndexChange,
 }: CategoryFiltersMapPickerViewProps) {
   const screenStyles = useCategoryFiltersMapPickerScreenMergedStyles();
   const insets = useSafeAreaInsets();
-  const [expandedListingId, setExpandedListingId] = useState<string | null>(null);
-  const [cityModalOpen, setCityModalOpen] = useState(false);
-  const [districtModalOpen, setDistrictModalOpen] = useState(false);
-  const [exploreModalOpen, setExploreModalOpen] = useState(false);
 
   const latOk = lat.trim().length > 0 && Number.isFinite(Number(lat));
   const lngOk = lng.trim().length > 0 && Number.isFinite(Number(lng));
@@ -75,7 +82,7 @@ export const CategoryFiltersMapPickerView = memo(function CategoryFiltersMapPick
   const footerBlockHeight = vs(12) + vs(46) + footerPadBottom;
   const explorePillLift = vs(52);
   const coordinatePanelLift = hideCoordinateFields ? 0 : vs(120);
-  const mapChromeBottomInset = footerBlockHeight + (exploreModalOpen ? 0 : explorePillLift) + coordinatePanelLift;
+  const mapChromeBottomInset = footerBlockHeight + ( explorePillLift) + coordinatePanelLift;
 
   const onPickFromMap = (latitude: number, longitude: number) => {
     const nextLat = latitude.toFixed(6);
@@ -85,7 +92,7 @@ export const CategoryFiltersMapPickerView = memo(function CategoryFiltersMapPick
   };
 
   return (
-    <View style={screenStyles.root}>
+    <>
       <View style={screenStyles.mapFill}>
         <CategoryFiltersMapPickerMapCanvas
           useYandexMap={useYandexMap}
@@ -102,96 +109,69 @@ export const CategoryFiltersMapPickerView = memo(function CategoryFiltersMapPick
             myLocationLabel: vm.myLocationLabel,
             zoomInLabel: vm.zoomInLabel,
             zoomOutLabel: vm.zoomOutLabel,
+            mapCardNoPhotoLabel: vm.mapCardNoPhotoLabel,
           }}
           zoomAnchor={zoomAnchor}
           onPickCoordinate={onPickFromMap}
           onMyLocationPress={onMyLocationPress}
           onPresetCenterPress={onPickCityCenter}
           onViewportBoundsCommit={onViewportBoundsCommit}
+          focusedListingPinId={focusedListingPinId}
+          onFocusNextPin={onFocusNextPin}
+          onFocusPrevPin={onFocusPrevPin}
+          onSelectListingPin={onSelectListingPin}
           listingPins={listingPins}
+          markerCardStack={markerCardStack}
+          onMarkerCardIndexChange={onMarkerCardIndexChange}
           mapChromeBottomInset={mapChromeBottomInset}
+          topBarInputValue={topBarInputValue}
+          topBarInputPlaceholder={topBarInputPlaceholder}
+          topBarInputEditable={topBarInputEditable}
+          topBarActiveMode={topBarActiveMode}
+          topBarSearchStage={topBarSearchStage}
+          topBarBackAccessibilityLabel={topBarBackAccessibilityLabel}
+          topBarFilterAccessibilityLabel={topBarFilterAccessibilityLabel}
+          onTopBarChangeQuery={onTopBarChangeQuery}
+          onTopBarSubmitQuery={onTopBarSubmitQuery}
+          onTopBarPressBack={onTopBarPressBack}
+          onTopBarPressFilter={onTopBarPressFilters}
         />
       </View>
-
-      <View style={[screenStyles.topOverlay, { paddingTop: insets.top }]} pointerEvents='box-none'>
-        <CategoryFiltersMapPickerTopBar
-          cityLabel={topBarCityLabel}
-          districtLabel={topBarDistrictLabel}
-          districtPlaceholder={vm.districtPlaceholder}
-          activeFiltersCount={topBarActiveFiltersCount}
-          backAccessibilityLabel={topBarBackAccessibilityLabel}
-          onPressBack={onCancel}
-          onPressCity={() => setCityModalOpen(true)}
-          onPressDistrict={() => setDistrictModalOpen(true)}
-          onPressFilters={onTopBarPressFilters}
-        />
-      </View>
-
-      {!hideCoordinateFields ? (
-        <CategoryFiltersMapPickerCoordinatePanel
-          styles={screenStyles}
-          bottom={footerBlockHeight + vs(8)}
-          coordinateLatLabel={vm.coordinateLatLabel}
-          coordinateLngLabel={vm.coordinateLngLabel}
-          coordinateAddressLabel={vm.coordinateAddressLabel}
-          lat={lat}
-          lng={lng}
-          address={address}
-          hideAddressField={hideAddressField}
-          onChangeLat={onChangeLat}
-          onChangeLng={onChangeLng}
-          onChangeAddress={onChangeAddress}
-          onBlurCoordinateFields={onBlurCoordinateFields}
-        />
-      ) : null}
-
-      {!exploreModalOpen ? (
-        <CategoryFiltersMapPickerExploreOpenPill
-          styles={screenStyles}
-          bottom={footerBlockHeight + vs(8) + coordinatePanelLift}
-          label={exploreOpenPillLabel}
-          onPress={() => setExploreModalOpen(true)}
-        />
-      ) : null}
-
-      <CategoryFiltersMapPickerExploreModal
-        visible={exploreModalOpen}
-        onClose={() => setExploreModalOpen(false)}
-        title={exploreTitle}
-        expandHint={vm.exploreExpandHint}
-        searchPlaceholder={vm.exploreSearchPlaceholder}
-        searchQuery={exploreSearchQuery}
-        onChangeSearchQuery={onChangeExploreSearchQuery}
-        listings={exploreListings}
-        expandedId={expandedListingId}
-        onToggleExpanded={(id) => setExpandedListingId((prev) => (prev === id ? null : id))}
-      />
-
-      <CategoryFiltersMapPickerLocationModal
-        visible={cityModalOpen}
-        title={vm.cityModalTitle}
-        closeLabel={vm.locationModalCloseLabel}
-        options={cityOptions}
-        onClose={() => setCityModalOpen(false)}
-        onSelectOption={onPickCity}
-      />
-      <CategoryFiltersMapPickerLocationModal
-        visible={districtModalOpen}
-        title={vm.districtModalTitle}
-        closeLabel={vm.locationModalCloseLabel}
-        options={districtOptions}
-        onClose={() => setDistrictModalOpen(false)}
-        onSelectOption={onPickDistrict}
-      />
-
-      <CategoryFiltersMapPickerScreenFooter
-        styles={screenStyles}
-        paddingBottom={footerPadBottom}
-        cancelLabel={vm.cancelLabel}
-        saveLabel={vm.saveLabel}
-        onCancel={onCancel}
-        onSave={onSave}
-      />
-    </View>
+        <ModalWrapper visible={mapModeModalVisible} bottomSheet onClose={onCloseMapModeModal}>
+            <Typography variant='body' weight='semibold'>
+              {vm.mapModeModalTitle}
+            </Typography>
+            <Pressable
+              testID='category-map-picker-mode-search-by-address'
+              accessibilityRole='button'
+              onPress={() => onSelectMapMode('search-by-address')}
+              style={styles.modeActionButton}
+            >
+              <Typography variant='body' weight='regular' style={styles.modeActionLabel}>
+                {vm.mapModeSearchByAddressLabel}
+              </Typography>
+            </Pressable>
+            <Pressable
+              testID='category-map-picker-mode-pick-by-pin'
+              accessibilityRole='button'
+              onPress={() => onSelectMapMode('pick-by-pin')}
+              style={styles.modeActionButton}
+            >
+              <Typography variant='body' weight='regular' style={styles.modeActionLabel}>
+                {vm.mapModePickByPinLabel}
+              </Typography>
+            </Pressable>
+            <Pressable
+              testID='category-map-picker-mode-my-location'
+              accessibilityRole='button'
+              onPress={() => onSelectMapMode('my-location')}
+              style={styles.modeActionButton}
+            >
+              <Typography variant='body' weight='regular' style={styles.modeActionLabel}>
+                {vm.mapModeMyLocationLabel}
+              </Typography>
+            </Pressable>
+        </ModalWrapper>
+        </>
   );
 });

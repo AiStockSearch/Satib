@@ -6,7 +6,7 @@ import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
 
-import type { MapPickerMockListing } from '@/screens/CategoryFiltersMapPicker/data/mapPickerMockListings';
+import type { MapPickerListing } from '@/screens/CategoryFiltersMapPicker/data/mapPickerListings';
 import { categoryFiltersMapPickerExploreModalStyles as styles } from './CategoryFiltersMapPickerExploreModal.styles';
 import type { CategoryFiltersMapPickerExploreModalProps } from './CategoryFiltersMapPickerExploreModal.types';
 
@@ -17,7 +17,7 @@ function ListingCard({
   onToggle,
   themedStyles,
 }: {
-  item: MapPickerMockListing;
+  item: MapPickerListing;
   expanded: boolean;
   expandHint: string;
   onToggle: () => void;

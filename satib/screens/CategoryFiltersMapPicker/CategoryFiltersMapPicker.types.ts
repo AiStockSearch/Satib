@@ -1,4 +1,4 @@
-import type { MapLatLngBounds } from './utils/mapBoundsUtils';
+import type { MapLatLngBounds } from '@/core/maps/fabric';
 
 export type CategoryFiltersMapPickerViewModel = {
   pickPointLabel: string;
@@ -8,6 +8,8 @@ export type CategoryFiltersMapPickerViewModel = {
   zoomInLabel: string;
   zoomOutLabel: string;
   exploreSearchPlaceholder: string;
+  citySearchPlaceholder: string;
+  citySearchApplyLabel: string;
   exploreExpandHint: string;
   districtPlaceholder: string;
   cityModalTitle: string;
@@ -20,6 +22,15 @@ export type CategoryFiltersMapPickerViewModel = {
   coordinateAddressLabel: string;
   /** Подсказка для Яндекс: точка только тапом по карте (без drag). */
   mapInteractionHint?: string;
+  /** Локализованный префикс для fallback-адреса при выборе точки с карты. */
+  pickedPointLabelPrefix: string;
+  mapModeModalTitle: string;
+  mapModeSearchByAddressLabel: string;
+  mapModePickByPinLabel: string;
+  mapModeMyLocationLabel: string;
+  mapTopBarSearchPlaceholder: string;
+  mapTopBarFilterAccessibilityLabel: string;
+  mapCardNoPhotoLabel: string;
 };
 
 export type MapFocusPulse = {

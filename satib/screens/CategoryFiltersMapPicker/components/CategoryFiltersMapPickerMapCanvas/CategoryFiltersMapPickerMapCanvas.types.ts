@@ -1,10 +1,15 @@
 import type {
+  MapLatLngBounds,
+  MapMarkerCardStackVm,
+  MapPinFlowMode,
+  MapPinSearchStage,
+} from '@/core/maps/fabric';
+import type {
   CategoryFiltersMapPickerViewModel,
   MapFocusPulse,
   MapMarkerSyncPulse,
   MapRegionFitPulse,
 } from '../../CategoryFiltersMapPicker.types';
-import type { MapLatLngBounds } from '../../utils/mapBoundsUtils';
 
 export type MapPickerListingPin = {
   id: string;
@@ -31,14 +36,34 @@ export type CategoryFiltersMapPickerMapCanvasProps = {
   mapProviderHint?: string;
   /** Подсказка про смену точки (например только тап на Яндексе). */
   mapInteractionHint?: string;
-  vm: Pick<CategoryFiltersMapPickerViewModel, 'pickPointLabel' | 'myLocationLabel' | 'zoomInLabel' | 'zoomOutLabel'>;
+  vm: Pick<
+    CategoryFiltersMapPickerViewModel,
+    'pickPointLabel' | 'myLocationLabel' | 'zoomInLabel' | 'zoomOutLabel' | 'mapCardNoPhotoLabel'
+  >;
   onPickCoordinate: (latitude: number, longitude: number) => void;
   onMyLocationPress: () => void | Promise<void>;
   onPresetCenterPress: () => void;
   /** Опорная точка для программного зума (после успешного «Моё местоположение»). */
   zoomAnchor?: { latitude: number; longitude: number } | null;
   onViewportBoundsCommit?: (bounds: MapLatLngBounds) => void;
+  focusedListingPinId?: string | null;
+  onFocusNextPin?: () => void;
+  onFocusPrevPin?: () => void;
+  onSelectListingPin?: (pinId: string) => void;
   listingPins?: ReadonlyArray<MapPickerListingPin>;
+  markerCardStack?: MapMarkerCardStackVm;
+  onMarkerCardIndexChange?: (index: number) => void;
   /** Сдвиг «хрома» карты снизу (футер экрана / пилюля списка), px. */
   mapChromeBottomInset?: number;
+  topBarInputValue: string;
+  topBarInputPlaceholder: string;
+  topBarInputEditable: boolean;
+  topBarActiveMode: MapPinFlowMode;
+  topBarSearchStage: MapPinSearchStage;
+  topBarBackAccessibilityLabel: string;
+  topBarFilterAccessibilityLabel: string;
+  onTopBarChangeQuery: (value: string) => void;
+  onTopBarSubmitQuery: () => void;
+  onTopBarPressBack: () => void;
+  onTopBarPressFilter: () => void;
 };

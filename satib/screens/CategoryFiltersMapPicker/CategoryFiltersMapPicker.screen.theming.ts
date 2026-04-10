@@ -13,6 +13,21 @@ export function useCategoryFiltersMapPickerScreenMergedStyles() {
         root: { ...base.root, backgroundColor: theme.colors.backgroundRegular },
         mapFill: base.mapFill,
         topOverlay: base.topOverlay,
+        nearestControlsWrap: base.nearestControlsWrap,
+        nearestControlsLabel: {
+          ...base.nearestControlsLabel,
+          color: theme.colors.foregroundOff,
+        },
+        nearestControlsRow: base.nearestControlsRow,
+        nearestChip: {
+          ...base.nearestChip,
+          backgroundColor: theme.colors.backgroundSurface,
+          borderColor: theme.colors.borderSubtle,
+        },
+        nearestChipLabel: {
+          ...base.nearestChipLabel,
+          color: theme.colors.foregroundRegular,
+        },
         explorePillWrap: base.explorePillWrap,
         explorePill: {
           ...base.explorePill,
