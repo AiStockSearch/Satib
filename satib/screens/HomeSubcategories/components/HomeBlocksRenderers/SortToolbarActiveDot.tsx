@@ -1,0 +1,31 @@
+import React, { useMemo } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
+
+import type { AppRestyleTheme } from '@/theme';
+import { ms } from '@/utils/scale';
+
+const DOT = ms(7);
+
+const BASE = StyleSheet.create({
+  wrap: {
+    width: DOT,
+    height: DOT,
+    borderRadius: DOT / 2,
+  },
+});
+
+export const SORT_TOOLBAR_ACTIVE_INDICATOR_TEST_ID = 'home-subcategories-sort-active-indicator';
+
+/** Decorative dot: sort is non-default (maps to backend sort). Parent CTA owns a11y. */
+export function SortToolbarActiveDot() {
+  const theme = useTheme<AppRestyleTheme>();
+  const dotStyle = useMemo(
+    () => [BASE.wrap, { backgroundColor: theme.colors.highlightPrimary }],
+    [theme.colors.highlightPrimary]
+  );
+
+  return (
+    <View accessible={false} testID={SORT_TOOLBAR_ACTIVE_INDICATOR_TEST_ID} style={dotStyle} />
+  );
+}

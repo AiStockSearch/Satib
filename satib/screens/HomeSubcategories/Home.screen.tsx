@@ -5,9 +5,12 @@ import { vs } from 'react-native-size-matters';
 
 import { HomeRecommendationsLoadMore } from '@/components/Organisms/HomeRecommendationsLoadMore';
 import { BlocksSectionList } from '@/components/Organisms/BlocksSectionList';
-import { ScreenOverlayState, type ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState';
+import {
+  buildHomeOverlayMode,
+  ScreenOverlayState,
+  type ScreenOverlayMode,
+} from '@/components/Organisms/ScreenOverlayState';
 import { AppHeader } from '@/wrapper/AppHeader';
-import { buildHomeOverlayMode } from '@/components/Organisms/ScreenOverlayState';
 import { createHomeBlocksRenderers } from './components/HomeBlocksRenderers';
 import { HOME_BLOCK_IDS, HOME_BLOCK_KINDS_SUBCATEGORIES } from './homeBlocksConfig';
 
@@ -19,6 +22,7 @@ export function HomeView({
   headerCopy,
   subcategoriesSectionTitle,
   subcategoriesToolbarCopy,
+  sortToolbarActive,
   onPressSortToolbar,
   onPressFiltersToolbar,
   onPressBack,
@@ -68,12 +72,14 @@ export function HomeView({
         onPressItem,
         onPressSortToolbar,
         onPressFiltersToolbar,
+        sortToolbarActive,
       }),
     [
       onPressCategory,
       onPressFiltersToolbar,
       onPressItem,
       onPressSortToolbar,
+      sortToolbarActive,
       status,
       subcategoriesSectionTitle,
       subcategoriesToolbarCopy,

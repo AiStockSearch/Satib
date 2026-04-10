@@ -29,6 +29,8 @@ export type HomeViewProps = {
     sort: string;
     filters: string;
   };
+  /** Sort maps to backend `sort` (e.g. new/old), show toolbar marker. */
+  sortToolbarActive: boolean;
   onPressSortToolbar: () => void;
   onPressFiltersToolbar: () => void;
   /** Назад из экрана субкатегорий (верхняя кнопка в блоке). */

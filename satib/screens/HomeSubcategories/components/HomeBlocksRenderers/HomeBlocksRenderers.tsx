@@ -16,9 +16,11 @@ import { vs } from 'react-native-size-matters';
 import { SvgXml } from 'react-native-svg';
 import { SymbolView } from 'expo-symbols';
 
+import { homeSectionRowKey } from '../../Home.types';
 import { HOME_BLOCK_IDS, type HomeBlockKind } from '../../homeBlocksConfig';
 import { homeBlocksRenderersStyles } from './HomeBlocksRenderers.styles';
 import type { CreateHomeBlocksRenderersParams } from './HomeBlocksRenderers.types';
+import { SortToolbarActiveDot } from './SortToolbarActiveDot';
 import { filterSvg, sortSvg } from './sortSvg';
 
 export function createHomeBlocksRenderers({
@@ -32,6 +34,7 @@ export function createHomeBlocksRenderers({
   onPressItem,
   onPressSortToolbar,
   onPressFiltersToolbar,
+  sortToolbarActive,
 }: CreateHomeBlocksRenderersParams): BlocksSectionListRenderers<HomeBlockKind> {
   const accordionItems: HomeAccordionCardItem[] = vm.accordionItems.map((item) => ({
     ...item,
@@ -53,7 +56,15 @@ export function createHomeBlocksRenderers({
             <HomeAccordionBlock
               title={vm.accordionTitle}
               items={accordionItems}
-              onPressItem={(card: HomeAccordionCardItem) => onPressItem({ ...card, priceText: '' })}
+              onPressItem={(card: HomeAccordionCardItem) => {
+                const rowKey = card.listRowKey ?? card.id;
+                const original =
+                  vm.accordionItems.find((it) => homeSectionRowKey(it) === rowKey) ??
+                  vm.accordionItems.find((it) => it.id === card.id);
+                if (original) {
+                  onPressItem(original);
+                }
+              }}
             />
           ),
         })
@@ -104,7 +115,8 @@ export function createHomeBlocksRenderers({
               label={subcategoriesToolbarCopy.sort}
               size='s'
               leftSlot={<SvgXml xml={sortSvg} />}
-              variant='whiteSolid'
+              rightSlot={sortToolbarActive ? <SortToolbarActiveDot /> : undefined}
+              variant='tertiarySolid'
               flex
               onPress={onPressSortToolbar}
               testID='home-subcategories-sort-button'

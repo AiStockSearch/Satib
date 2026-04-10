@@ -1,9 +1,10 @@
 # Active Context
 
-**Updated:** 2026-04-10 (после `/build` LIST-B1 — эпик листингов sort/filter)
+**Updated:** 2026-04-10 (после `/build` LIST-IND — индикатор сортировки на HomeSubcategories)
 
 ## Current Focus
 
+- ✅ **BUILD 2026-04-10:** **`home-subcategories-sort-toolbar-active-indicator-2026-04-10`** — **LIST-IND-M1…M4**: точка в `rightSlot`, `reset` → `null`, Jest + Cosmos `WithProviders` + `AppRestyleProvider`. **Следующий шаг:** **`/reflect`** → при необходимости **`/archive`**.
 - ✅ **BUILD 2026-04-10:** **`home-listings-sort-filter-backend-validation-2026-04-10`** — **LIST-A1…M6** + **LIST-B1** (handoff §9, контрактный Jest). Staging-проверка API — вне монорепы (таблица в handoff). **Следующий шаг:** **`/reflect`** → при необходимости **`/archive`**; follow-up UX: toast при 400 в ленте (§G плана).
 - ✅ **REFLECTED 2026-04-09:** **`menu-stack-navigation-2026-04-09`** — MenuStack (меню + drill-down категории/подкатегории) + переходы на сервисные страницы + `Placeholder`. **RFC:** `memory-bank/rfc/rfc-menu-stack-navigation-2026-04-09.md`. **Следующий шаг:** **`/archive`**.
 - ✅ **BUILT 2026-04-09:** **`my-ads-price-display-2026-04-09`** — «Мои объявления»: `priceText` в карточках учитывает `isFree/isExchange/isNegotiable` (лейблы), fixed-цена форматируется единообразно (без `—`). **Следующий шаг:** **`/reflect`** (если нужно) → `/archive` (если требуется снапшот).

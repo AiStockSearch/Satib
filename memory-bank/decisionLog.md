@@ -4,6 +4,10 @@
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
+### Build (2026-04-10) — `home-subcategories-sort-toolbar-active-indicator`
+
+- **Shipped:** toolbar sort CTA — `rightSlot` + `SortToolbarActiveDot` (`testID` `home-subcategories-sort-active-indicator`); `reset` → `null`; pure `isHomeSubcategoriesSortAppliedToQuery` + Jest; Cosmos `WithProviders` обёрнут в `AppRestyleProvider`.
+
 ### R&D (2026-04-10) — `home-subcategories-sort-toolbar-active-indicator`
 
 - **R&D:** `memory-bank/creative/rnd-home-subcategories-sort-toolbar-active-indicator-2026-04-10.md` — **conclusion:** индикатор «сортировка применена» = `sortId` даёт ненулевой backend sort (`new`/`old`); v1 — флаг из Connected + композиция (`CtaButton` `rightSlot` или смена variant); при массовом reuse toolbar — опционально расширить `CtaButton`; при сбросе в UI-state — `null`, не строка `reset`.

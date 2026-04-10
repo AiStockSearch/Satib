@@ -50,6 +50,7 @@ jest.mock('react-native-reanimated-carousel', () => {
 });
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { AppRestyleProvider } from '@/theme';
 import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
 
 import { HomeView } from '../Home.screen';
@@ -122,30 +123,33 @@ function renderHomeView(
   onPressCategory = jest.fn()
 ) {
   return render(
-    <LinguiProvider>
-      <HomeView
-        vm={minimalVm}
-        copy={overrides.copy ?? baseCopy}
-        headerCopy={overrides.headerCopy ?? baseHeaderCopy}
-        subcategoriesSectionTitle={overrides.subcategoriesSectionTitle ?? 'Услуги'}
-        subcategoriesToolbarCopy={overrides.subcategoriesToolbarCopy ?? baseToolbarCopy}
-        onPressSortToolbar={overrides.onPressSortToolbar ?? jest.fn()}
-        onPressFiltersToolbar={overrides.onPressFiltersToolbar ?? jest.fn()}
-        onPressBack={overrides.onPressBack ?? jest.fn()}
-        searchQuery={overrides.searchQuery ?? ''}
-        onChangeSearchQuery={overrides.onChangeSearchQuery ?? jest.fn()}
-        isInitialLoading={overrides.isInitialLoading ?? false}
-        isRefreshing={overrides.isRefreshing ?? false}
-        isAllEmpty={overrides.isAllEmpty ?? false}
-        canLoadMoreRecommendations={overrides.canLoadMoreRecommendations ?? false}
-        onLoadMoreRecommendations={overrides.onLoadMoreRecommendations ?? jest.fn()}
-        onRetryAll={overrides.onRetryAll ?? jest.fn()}
-        status={overrides.status ?? baseStatus}
-        onPressItem={onPressItem}
-        onPressCategory={onPressCategory}
-        appHeaderRightActions={defaultHeaderActions}
-      />
-    </LinguiProvider>
+    <AppRestyleProvider forcedScheme='light'>
+      <LinguiProvider>
+        <HomeView
+          vm={minimalVm}
+          copy={overrides.copy ?? baseCopy}
+          headerCopy={overrides.headerCopy ?? baseHeaderCopy}
+          subcategoriesSectionTitle={overrides.subcategoriesSectionTitle ?? 'Услуги'}
+          subcategoriesToolbarCopy={overrides.subcategoriesToolbarCopy ?? baseToolbarCopy}
+          sortToolbarActive={overrides.sortToolbarActive ?? false}
+          onPressSortToolbar={overrides.onPressSortToolbar ?? jest.fn()}
+          onPressFiltersToolbar={overrides.onPressFiltersToolbar ?? jest.fn()}
+          onPressBack={overrides.onPressBack ?? jest.fn()}
+          searchQuery={overrides.searchQuery ?? ''}
+          onChangeSearchQuery={overrides.onChangeSearchQuery ?? jest.fn()}
+          isInitialLoading={overrides.isInitialLoading ?? false}
+          isRefreshing={overrides.isRefreshing ?? false}
+          isAllEmpty={overrides.isAllEmpty ?? false}
+          canLoadMoreRecommendations={overrides.canLoadMoreRecommendations ?? false}
+          onLoadMoreRecommendations={overrides.onLoadMoreRecommendations ?? jest.fn()}
+          onRetryAll={overrides.onRetryAll ?? jest.fn()}
+          status={overrides.status ?? baseStatus}
+          onPressItem={onPressItem}
+          onPressCategory={onPressCategory}
+          appHeaderRightActions={defaultHeaderActions}
+        />
+      </LinguiProvider>
+    </AppRestyleProvider>
   );
 }
 
@@ -162,6 +166,16 @@ describe('HomeView (Home.screen)', () => {
     expect(getByTestId('home-subcategories-sort-button')).toBeTruthy();
     expect(getByTestId('home-subcategories-filters-button')).toBeTruthy();
     expect(getByTestId('home-subcategories-section-list')).toBeTruthy();
+  });
+
+  it('shows sort active indicator when sortToolbarActive', () => {
+    const { getByTestId } = renderHomeView({ sortToolbarActive: true });
+    expect(getByTestId('home-subcategories-sort-active-indicator')).toBeTruthy();
+  });
+
+  it('hides sort active indicator when sortToolbarActive is false', () => {
+    const { queryByTestId } = renderHomeView({ sortToolbarActive: false });
+    expect(queryByTestId('home-subcategories-sort-active-indicator')).toBeNull();
   });
 
   it('shows fullscreen loader during initial loading', () => {

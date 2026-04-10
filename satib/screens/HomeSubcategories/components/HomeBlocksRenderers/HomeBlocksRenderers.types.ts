@@ -12,4 +12,5 @@ export type CreateHomeBlocksRenderersParams = {
   onPressItem: (item: HomeSectionItem) => void;
   onPressSortToolbar: () => void;
   onPressFiltersToolbar: () => void;
+  sortToolbarActive: boolean;
 };

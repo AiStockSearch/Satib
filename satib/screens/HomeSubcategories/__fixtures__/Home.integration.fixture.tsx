@@ -3,6 +3,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { AppRestyleProvider } from '@/theme';
 
 import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
 
@@ -37,12 +38,17 @@ const homeHeaderRightActionsStub: AppHeaderAction[] = [
 
 const subcategoriesFixtureDefaults: Pick<
   HomeViewProps,
-  'subcategoriesSectionTitle' | 'subcategoriesToolbarCopy' | 'onPressSortToolbar' | 'onPressFiltersToolbar'
+  | 'subcategoriesSectionTitle'
+  | 'subcategoriesToolbarCopy'
+  | 'onPressSortToolbar'
+  | 'onPressFiltersToolbar'
+  | 'sortToolbarActive'
 > = {
   subcategoriesSectionTitle: 'Услуги',
   subcategoriesToolbarCopy: { sort: 'Сортировать', filters: 'Фильтры' },
   onPressSortToolbar: () => undefined,
   onPressFiltersToolbar: () => undefined,
+  sortToolbarActive: false,
 };
 
 /** Минимальный vm для Cosmos / визуальной проверки композиции Home. */
@@ -71,7 +77,9 @@ const baseStatus: HomeViewProps['status'] = {
 function WithProviders({ children }: React.PropsWithChildren) {
   return (
     <SafeAreaProvider>
-      <LinguiProvider>{children}</LinguiProvider>
+      <AppRestyleProvider forcedScheme='light'>
+        <LinguiProvider>{children}</LinguiProvider>
+      </AppRestyleProvider>
     </SafeAreaProvider>
   );
 }

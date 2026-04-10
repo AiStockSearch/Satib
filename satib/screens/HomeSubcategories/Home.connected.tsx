@@ -3,8 +3,6 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { useLingui } from '@lingui/react';
-import { t } from '@lingui/macro';
 
 import { buildSearchAdsFilterParamsFromNormalizedQuery } from '@/api/ads';
 import { SortingModalConnected } from '@/components/Modal/SortingModal';
@@ -14,6 +12,7 @@ import { navigateToHomeSearchOrFilters } from '@/navigation/navigateToHomeSearch
 import type { AppStackParamList, HomeStackParamList } from '@/navigation/types';
 import { navigateToMenuHome } from '@/navigation/navigateToMenuHome';
 import { HomeView } from './Home.screen';
+import { isHomeSubcategoriesSortAppliedToQuery } from './data/isHomeSubcategoriesSortAppliedToQuery';
 import { pickNormalizedSearchQueryForParentListing } from '@/utils/pickNormalizedSearchQueryForParentListing';
 
 import {
@@ -27,13 +26,12 @@ type Props = NativeStackScreenProps<HomeStackParamList, 'HomeSubcategories'>;
 
 export function HomeScreen({ navigation, route }: Props) {
   const appNavigation = useNavigation<NavigationProp<AppStackParamList>>();
-  const { i18n } = useLingui();
   const [searchQuery, setSearchQuery] = React.useState('');
   const [sortModalVisible, setSortModalVisible] = React.useState(false);
   const [selectedSortId, setSelectedSortId] = React.useState<string | null>(null);
   const customText = useHomeCustomText();
   const { searchQueries } = useSearch();
-  const redirectedRef = React.useRef(false);
+  const redirectedForEmptyCategoryRef = React.useRef(false);
 
   const categoryId = route.params?.categoryId?.trim() ?? '';
   const routeTitle = route.params?.title?.trim() ?? '';
@@ -43,18 +41,6 @@ export function HomeScreen({ navigation, route }: Props) {
     const normalized = pickNormalizedSearchQueryForParentListing(searchQueries, subcategoriesSectionTitle);
     return buildSearchAdsFilterParamsFromNormalizedQuery(normalized);
   }, [searchQueries, subcategoriesSectionTitle]);
-
-  if (!categoryId) {
-    if (!redirectedRef.current) {
-      redirectedRef.current = true;
-      if (navigation.canGoBack()) {
-        navigation.goBack();
-      } else {
-        navigateToMenuHome(appNavigation);
-      }
-    }
-    return null;
-  }
 
   const unreadQuery = useNotificationUnreadCountQuery();
   const {
@@ -78,6 +64,22 @@ export function HomeScreen({ navigation, route }: Props) {
     navigation,
     appNavigation
   );
+
+  React.useEffect(() => {
+    if (categoryId) {
+      redirectedForEmptyCategoryRef.current = false;
+      return;
+    }
+    if (redirectedForEmptyCategoryRef.current) {
+      return;
+    }
+    redirectedForEmptyCategoryRef.current = true;
+    if (navigation.canGoBack()) {
+      navigation.goBack();
+    } else {
+      navigateToMenuHome(appNavigation);
+    }
+  }, [appNavigation, categoryId, navigation]);
 
   const onPressMenu = React.useCallback(() => {
     navigateToMenuHome(appNavigation);
@@ -129,17 +131,15 @@ export function HomeScreen({ navigation, route }: Props) {
   }, []);
 
   const onSelectSortOption = React.useCallback((sortId: string) => {
-    setSelectedSortId(sortId);
+    setSelectedSortId(sortId === 'reset' ? null : sortId);
     setSortModalVisible(false);
   }, []);
 
-  const sortOptions = React.useMemo(
-    () => [
-      { id: 'new', label: i18n._(t`Новые`) },
-      { id: 'old', label: i18n._(t`Старые`) },
-    ],
-    [i18n]
-  );
+  const sortToolbarActive = isHomeSubcategoriesSortAppliedToQuery(selectedSortId);
+
+  if (!categoryId) {
+    return null;
+  }
 
   return (
     <View style={styles.root}>
@@ -148,6 +148,7 @@ export function HomeScreen({ navigation, route }: Props) {
         headerCopy={customText.headerCopy}
         subcategoriesSectionTitle={subcategoriesSectionTitle}
         subcategoriesToolbarCopy={customText.subcategoriesToolbarCopy}
+        sortToolbarActive={sortToolbarActive}
         onPressSortToolbar={onPressSortToolbar}
         onPressFiltersToolbar={onPressFiltersToolbar}
         onPressBack={onPressBack}
@@ -171,7 +172,7 @@ export function HomeScreen({ navigation, route }: Props) {
         visible={sortModalVisible}
         onClose={onCloseSortModal}
         onSelect={onSelectSortOption}
-        options={sortOptions}
+        options={customText.sortModalOptions}
       />
     </View>
   );
