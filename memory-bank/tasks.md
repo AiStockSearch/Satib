@@ -54,6 +54,12 @@
   - **R&D:** `memory-bank/creative/rnd-create-listing-edit-update-backend-sync-2026-04-10.md`
   - **Handoff:** `memory-bank/backend-handoff-ads-patch-photo-order-2026-04-10.md`
 
+- [x] **CategoryFiltersMapPicker: strict coordinate validation (no `0,0` fallback)** [task_id: `category-filters-map-picker-validation`; Level 1]
+  - **RFC (context):** `memory-bank/rfc/rfc-category-filters-map-picker-map-ux-2026-03-26.md`
+  - **Code:** `satib/screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx`, `satib/screens/CategoryFiltersMapPicker/utils/mapPickerCoordinates.ts`
+  - **Tests:** `satib/screens/CategoryFiltersMapPicker/utils/mapPickerCoordinates.test.ts` + таргетный прогон `CategoryFiltersMapPicker` (5/5 suites, 24 tests)
+  - **DoD:** невалидные координаты не сохраняются, пользователь получает `Alert`, fallback к `0,0` удалён.
+
 
 ## Reflect complete (2026-04-05)
 
@@ -214,11 +220,79 @@
 
 ## Active Tasks (This Sprint)
 
+- [x] **R&D: CategoryFiltersMapPicker — предварительные модели pin-fabric (кластеризация/переходы/nearest N/поиск по координатам)** [task_id: `category-filters-map-picker-pin-fabric-preliminary-models-2026-04-10`; /rnd 2026-04-10; Level 1 — docs]
+  - **R&D:** `memory-bank/creative/rnd-category-filters-map-picker-pin-fabric-preliminary-models-2026-04-10.md` (**conclusion:** Option 2 — stateful `PinController` в fabric + pure selectors/functions; nearest N = 3/5/7/8; coordinate search через tolerance + deterministic focus transitions)
+  - **Next `/build`:** реализовать `pinController.types/reducer/selectors` в `satib/core/maps/fabric/` и подключить в `CategoryFiltersMapPicker.connected`/`MapCanvas` без изменения map-engine API.
+
 - [x] **R&D: Payments — поиск по сумме/дате/платежке/товару + сортировка** [task_id: `payments-search-sort-modal-local-backend-validation-2026-04-10`; /rnd 2026-04-10; Level 1 — docs]
   - **R&D:** `memory-bank/creative/rnd-payments-search-sort-modal-local-backend-validation-2026-04-10.md` (**conclusion:** Option 2 — гибрид: backend-validated сортировка `new/old` через `order=asc|desc` + расширенный локальный multi-field поиск в модалке + явный индикатор активного поиска на экране)
+  - **Reflection:** `memory-bank/reflection/reflection-payments-search-sort-modal-local-backend-validation-2026-04-10.md`
+  - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-payments-search-sort-modal-local-backend-validation-2026-04-10.md`
+  - **Archive:** `memory-bank/archive/2026-04-10T1700-payments-search-sort-modal-local-backend-validation-2026-04-10/README.md`
+  - **Planning status:** ✅ **`/plan` 2026-04-10** — ниже execution queue и файлы
+
+  ### Goal
+
+  - Расширить поиск в `Payments` до набора критериев: **сумма**, **дата**, **№ платежки**, **товар/описание**.
+  - Применять и сбрасывать поиск через модалку с явным состоянием на экране (видно, что фильтр активен).
+  - Интегрировать сортировку в гибридном режиме:
+    - `new/old` — backend-validated через `order=asc|desc`;
+    - `amount-high/amount-low` — локальная пересортировка уже загруженного набора.
+  - Сохранить текущую пагинацию и UX без регрессии.
+
+  ### Non-goals (v1 build)
+
+  - Вводить новый backend endpoint для server-side полнотекстового поиска платежей.
+  - Менять контракт `GET /users/me/balance` за рамками существующего `order`.
+  - Делать cross-screen рефактор модалок/toolbar вне `Payments`.
+
+  ### Technology / patterns
+
+  - **Connected-layer orchestration:** вся фильтрация/сортировка и состояние критериев в `Payments.connected.tsx`.
+  - **Modal as UI events only:** `PaymentsSearchModal` получает `initialCriteria` + возвращает `onApply(criteria)`; без API-вызовов внутри модалки.
+  - **Type-safe criteria model:** `PaymentsSearchCriteria` в `Payments.types.ts` + pure helper фильтрации.
+  - **Server sort boundary:** только `selectedSortId in {'new','old'}` влияет на query `order`.
+
+  ### Files (ожидаемые изменения)
+
+  | Зона | Файлы |
+  |------|--------|
+  | Types | `satib/screens/Payments/Payments.types.ts` |
+  | Connected | `satib/screens/Payments/Payments.connected.tsx` |
+  | Modal | `satib/components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx`, `PaymentsSearchModal.types.ts` |
+  | View | `satib/screens/Payments/Payments.screen.tsx` *(если нужен summary/active badge)* |
+  | Tests | `satib/screens/Payments/Payments.connected.test.tsx`, `Payments.screen.test.tsx`, `satib/components/Modal/PaymentsSearchModal/*.test.tsx` *(если есть)* |
+  | i18n | `satib/locales/*.po`, `satib/locales/*.js` (через Lingui extract/compile) |
+
+  ### Execution queue (строго по порядку для `/build`)
+
+  1. [x] **PAY-SRCH-M1** `types` — ввести `PaymentsSearchCriteria` и `EMPTY_PAYMENTS_SEARCH_CRITERIA`; заменить строковый `searchValue` в view-модели на объект критериев + derived `hasActiveSearch`.
+  2. [x] **PAY-SRCH-M2** `mobile` — обновить `PaymentsSearchModal`: поля для суммы (`from/to`), даты (`from/to`), номера платежки, товара; `onApply(criteria)` и `Reset` с полным сбросом.
+  3. [x] **PAY-SRCH-M3** `connected` — реализовать pure-фильтр `applyPaymentsSearchCriteria(items, criteria)` (по `amountValue`, `dateText`/parsed date, `orderNumberText`, `title/detailsTitle`).
+  4. [x] **PAY-SRCH-M4** `connected` — разделить sort-логику:
+     - `new/old` -> `order=desc/asc` в `useUserMeBalanceQuery`;
+     - `amount-high/amount-low` -> локальная сортировка после фильтрации;
+     - убрать неявные side-effects между поиском и сортировкой.
+  5. [x] **PAY-SRCH-M5** `view` — добавить явный индикатор активного поиска (summary/label/chip) + корректное поведение `Apply`/`Reset`/`Close`.
+  6. [x] **PAY-SRCH-M6** `tests` — покрыть:
+     - фильтрацию по каждому критерию отдельно;
+     - комбинации критериев;
+     - reset возвращает полный список;
+     - сортировка `new/old` меняет backend `order`, а `amount-*` остаётся локальной.
+  7. [x] **PAY-SRCH-M7** `i18n+verify` — `pnpm -C satib exec lingui extract && pnpm -C satib exec lingui compile`; таргетный Jest по `Payments`; при возможности `pnpm -C satib exec tsc --noEmit`.
+  - **Build (2026-04-10):** выполнены PAY-SRCH-M1..M7: новый тип `PaymentsSearchCriteria`, расширенная модалка (сумма/дата/№/товар), локальная фильтрация `applyPaymentsSearchCriteria`, гибридная сортировка (`new/old` -> backend order, `amount-*` локально), индикатор активного поиска в `PaymentsView`, обновлены fixtures и тесты (`Payments.connected`, `Payments.screen`, `PaymentsSearchModal`).  
+    Проверки: target Jest ✅, `lingui extract/compile` ✅, `tsc --noEmit` ✅ (после cleanup несвязанных TS-блокеров в чатах).
+
+  ### Gate (DoD)
+
+  - Поиск работает по 4 источникам (сумма/дата/платежка/товар) и корректно комбинируется.
+  - `Сбросить` очищает критерии и визуальные индикаторы активного поиска.
+  - `new/old` продолжает ходить на backend через `order`; `amount-high/low` не ломает серверный порядок загрузки страниц.
+  - Таргетные тесты зелёные, новых lint/type ошибок в изменённых файлах нет.
+  - Для RFC/feature-link graph: при переходе к `/sync_rfc` добавить Document links и Scope & Impact для этого task_id.
 
 - [x] **R&D → /build: чат — разблокировка, скрытие композера при блокировке, архив** [task_id: `chat-unblock-composer-archive-2026-04-10`; /rnd + **`/plan` + `/build` 2026-04-10**; Level 2]
-  - **R&D:** `memory-bank/creative/rnd-chat-unblock-composer-archive-2026-04-10.md` (**conclusion:** SoT — `blockedByMe` в DTO списка/детали; interim — RQ cache; меню Block↔Unblock; условный композер; archive — отдельная CTA после блока)
+  - **R&D:** `memory-bank/creative/rnd-chat-unblock-composer-archive-2026-04-10.md` (**conclusion:** SoT — `blockedByMe` в DTO списка/детали; interim — RQ cache; меню Block↔Unblock; условный композер; archive — отдельная CTA после блока; для entry-point `Details / Спросить у продавца` — не `Alert`, а модалка с CTA `Разблокировать и отправить`; canonical unblock request: `DELETE /serverApi/chats/{id}/block` -> `BlockResponseDto(blocked=false)`)
   - **Handoff (backend):** расширить `ChatListItemDto` полем блокировки «я заблокировал peer» (см. R&D § Option 2); до релиза — клиентский cache-only режим с ограничениями cold start
   - **Follow-up эпика чатов:** зафиксировать в `memory-bank/rfc/rfc-satib-chats-ux-sync-epic-2026-04-04.md` микротаску **CH-M16** при следующем **`/sync_rfc`** (не блокер для `/build`)
   - **Planning status:** ✅ **`/plan` 2026-04-10** — ниже execution queue и файлы
@@ -228,6 +302,7 @@
   - Меню «Действия с чатом»: при **активной** блокировке текущим пользователем — пункт **«Разблокировать»** (`unblockUser`); иначе — **«Заблокировать пользователя»** (`blockUser`).
   - Если пользователь **заблокировал** собеседника: **не показывать** композер (ввод + отправка); соблюдать **ADR-20260405**: `KeyboardAvoidingView` только вокруг композера — при скрытом композере не рендерить пустую KAV-обёртку.
   - После успешной **блокировки**: существующий success `StatusModal` + **вторичная CTA** «В архив» → `patchChatState({ archive: true })` (как в R&D **A**; без автоматического архива без согласия пользователя).
+  - Если пользователь попытался отправить сообщение, но чатовая блокировка сработала (server error **403/409**): показывать понятный UX “Пользователь заблокирован” (вместо общего “Сообщение не отправлено”) с опциональной CTA **«Разблокировать»** (см. addendum в R&D).
   - **Источник флага `blockedByMe`:** (1) опциональное поле в **`ChatListItemDto`** с бэкенда, если уже есть; (2) иначе **`route.params.blockedByMe`** при навигации из списка; (3) **React Query** `queryClient.setQueryData` по каноническому ключу после `block`/`unblock` для согласованности в сессии.
 
   ### Non-goals (v1 build)
@@ -250,6 +325,7 @@
   | Список чатов | `satib/screens/Chats/domain/chatListVmMapper.ts`, `Chats.types.ts` (`ChatItemModel.blockedByMe?`), `Chats.connected.tsx` (`navigate` + поисковый submit) |
   | Навигация | `satib/navigation/types.ts`, `navigateToNestedChatDialog.ts` |
   | Диалог | `ChatDialog.connected.tsx` (мутации, меню, merge источников флага, success modal + secondary), `ChatDialog.types.ts`, `ChatDialog.screen.tsx`, при необходимости `ChatDialogComposer` без изменений |
+  | Диалог (send error) | `satib/screens/ChatDialog/hooks/useChatDialogController.ts` (обработка `sendMutation.onError` — 403/409 “blocked”) |
   | Доки | `memory-bank/backend-handoff-chats-blocked-by-me-2026-04-10.md` *(создать при контракте с бэком)* или короткая секция в существующем handoff чатов |
   | Тесты | `chatsApi.stateBlock.test.ts` / новый юнит для ключа кэша; `ChatDialog.connected.test.tsx`; при изменении маппера — `chatListVmMapper.test.ts` |
   | i18n | `pnpm -C satib exec lingui extract && lingui compile` для строк «Разблокировать», плейсхолд под списком (если нужен), «В архив» на вторичной кнопке |
@@ -269,6 +345,21 @@
   6. [x] **CH-UB-M6** `ChatDialog.screen` + **types** — Проп `showComposer` / `composerVisible`; условный рендер **`ChatDialogComposer`**; список сообщений **`flex:1`** без пустой KAV.
   7. [x] **CH-UB-M7** `modals` — Success после блокировки: **`StatusModal`** с **`secondaryButtonLabel`** «В архив» + **`onSecondaryPress`**: вызвать существующий flow архива (`archiveChatMutation` или общий handler), затем закрыть success modal; primary «Готово» — как сейчас.
   8. [x] **CH-UB-M8** `tests` + **i18n** — Таргетный Jest (`ChatDialog.connected`, маппер при наличии кейсов); **lingui extract/compile**; **`pnpm -C satib test`** по затронутым suites.
+  9. [x] **CH-UB-M9 (follow-up)** `ux` — send error “user blocked”: при 403/409 на `sendMessage` показывать “Пользователь заблокирован” + опциональная CTA **«Разблокировать»** (через `unblockUser` + `writeChatBlockedByMe(..., false)`), и/или best-effort скрывать композер в этой сессии.
+  10. [x] **CH-UB-M10 (follow-up)** `details-entry` — блок **«Спросить у продавца»**: при send 403/409 “blocked” показывать `StatusModal` (вместо `Alert`) с CTA **«Разблокировать и отправить»**; secondary action: `unblockUser(chatId)` → retry `sendMessage` → invalidate chats queries → navigate в `ChatDialog`.
+
+  ### Plan update (2026-04-10) — fallback UX when `POST /chats` blocked and `chatId` is missing
+
+  - Контрактная база: `DELETE /serverApi/chats/{id}/block` требует `chatId`; при blocked на `POST /chats` вторичная CTA `Разблокировать и отправить` невалидна.
+  - Цель follow-up: дать пользователю явный путь к разблокировке, когда `chatId` отсутствует.
+
+  ### Execution queue (strict order for next `/build`)
+
+  1. [x] **CH-UB-M11** `details-modal` — в `Details.connected` для blocked modal без `chatId` показывать secondary CTA `Перейти в чаты` (вместо скрытия secondary-кнопки).
+  2. [x] **CH-UB-M12** `navigation` — secondary handler: закрыть модалку и выполнить `navigation.navigate(APP_ROUTER.Chats, { screen: APP_ROUTER.Chats })` (текущий route key списка чатов), без краша если стек уже в chats.
+  3. [x] **CH-UB-M13** `copy+i18n` — добавить строки `Перейти в чаты` / уточняющий текст для сценария “чат ещё не создан, разблокировка доступна из существующего диалога”.
+  4. [x] **CH-UB-M14** `tests` — обновить `useDetailsAskSellerFlow.test.tsx` (кейс `chatId: null` уже есть), добавить тест connected-контракта на выбор secondary label по `chatId` (null vs non-null).
+  5. [x] **CH-UB-M15** `verify` — таргетный Jest по `Details` + `ChatDialog` и `lingui extract/compile`; проверить в симуляторе: вместо `Alert` показывается `StatusModal`, а при `chatId: null` есть кнопка `Перейти в чаты`.
 
   ### Gate (DoD)
 
@@ -1743,6 +1834,10 @@
 ---
 
 ## Backlog (Future Sprints)
+
+- [ ] [low] [discovered-by: reflect 2026-04-10] **Payments search UX:** добавить маску/подсказку формата для `dateFrom/dateTo` в `PaymentsSearchModal`, чтобы снизить долю невалидного ручного ввода даты. Scope: `mobile` | `ux` | `i18n`.
+
+- [ ] [medium] [discovered-by: reflect 2026-04-10] **Payments v2 filtering:** оценить и спроектировать server-side фильтрацию истории платежей (сумма/дата/номер/товар) для больших объёмов, сохранив обратную совместимость с текущим hybrid v1. Scope: `backend` | `mobile` | `shared`.
 
 - [ ] [medium] [discovered-by: reflect 2026-04-10] **CreateListing / My Ads:** не открывать **редактирование** объявления, если в данных карточки/API уже известен статус **blocked** (ранний guard + понятный CTA), чтобы не проходить весь визард впустую. Scope: `mobile` | `ux` | `product`.
 

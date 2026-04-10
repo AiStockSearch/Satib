@@ -3737,3 +3737,176 @@ Moving into requirements gathering phase.
   - Targeted run: `pnpm -C satib test -- "chatsBlockedByMeQuery.test|chatListVmMapper.test|ChatDialog.connected.test|ChatDialog.screen.test" --no-cache` ✅ (4 suites, 18 tests).
 - i18n:
   - `pnpm -C satib exec lingui extract && lingui compile` ✅.
+
+## Build Update (2026-04-10, PAY-SRCH-M1..M7 — payments multi-field search + hybrid sorting)
+
+- Task: `payments-search-sort-modal-local-backend-validation-2026-04-10`
+- Mobile:
+  - Added `PaymentsSearchCriteria` + `EMPTY_PAYMENTS_SEARCH_CRITERIA` and migrated `PaymentsViewProps` from `searchValue` string to structured criteria object.
+  - Extended `PaymentsSearchModal` to 6 fields: `amountFrom/amountTo/dateFrom/dateTo/paymentNumber/productQuery`; `Apply` returns typed criteria, `Reset` clears all fields.
+  - `Payments.connected`:
+    - implemented helpers `normalizeNumberInput`, `parseDateInput`, `normalizePaymentNumber`;
+    - implemented pure filter `applyPaymentsSearchCriteria`;
+    - split sort boundary: `new/old` -> backend `order=desc/asc`, `amount-high/amount-low` -> local sort after filtering;
+    - added `hasActiveSearch` and `searchSummaryText`.
+  - `Payments.screen` renders active-search summary badge and passes structured criteria to modal.
+  - Updated fixture: `Payments.integration.fixture.tsx` and `PaymentsSearchModal.fixture.tsx` for new props.
+- Tests:
+  - Added: `satib/components/Modal/PaymentsSearchModal/PaymentsSearchModal.test.tsx`.
+  - Updated: `satib/screens/Payments/Payments.connected.test.tsx`, `satib/screens/Payments/Payments.screen.test.tsx`.
+  - Validation:
+    - `pnpm -C satib test -- --runTestsByPath screens/Payments/Payments.connected.test.tsx screens/Payments/Payments.screen.test.tsx components/Modal/PaymentsSearchModal/PaymentsSearchModal.test.tsx` ✅
+    - `pnpm -C satib exec lingui extract && pnpm -C satib exec lingui compile` ✅
+    - `pnpm -C satib exec tsc --noEmit` ⚠️ initially failed on unrelated chat unused bindings.
+
+## Build Update (2026-04-10, PAY-SRCH follow-up — unblock repo typecheck)
+
+- Cleanup:
+  - `satib/screens/Chats/components/ChatSupportCard.tsx` — removed unused `AppImage` import.
+- Validation:
+  - `pnpm -C satib exec tsc --noEmit` ✅
+
+## Reflect Update (2026-04-10, payments-search-sort-modal-local-backend-validation-2026-04-10)
+
+- Reflection created:
+  - `memory-bank/reflection/reflection-payments-search-sort-modal-local-backend-validation-2026-04-10.md`
+- Cursor update proposal created:
+  - `memory-bank/reflection/cursor-update-proposal-payments-search-sort-modal-local-backend-validation-2026-04-10.md`
+- Debrief:
+  - task closed as reflected (Level 1 flow),
+  - no separate ADR required,
+  - next step: `/archive` snapshot for immutable record.
+
+## Archive Update (2026-04-10, payments-search-sort-modal-local-backend-validation-2026-04-10)
+
+- Archive created:
+  - `memory-bank/archive/2026-04-10T1700-payments-search-sort-modal-local-backend-validation-2026-04-10/README.md`
+- Snapshot files stored:
+  - reflection snapshot,
+  - R&D snapshot,
+  - cursor proposal snapshot,
+  - tasks excerpt,
+  - progress excerpt.
+- Task lifecycle status: IDEA -> PLAN -> RESULT -> DOCS complete.
+
+## Build Update (2026-04-10, CH-UB-M9 follow-up — send 403/409 blocked UX)
+
+- Task: `chat-unblock-composer-archive-2026-04-10`
+- Mobile:
+  - `useChatDialogController`:
+    - added blocked-send detection for `sendMessage` errors (`status` 403/409 + blocked wording),
+    - when detected: set session state `blockedByMe=true` via local state and `writeChatBlockedByMe`,
+    - expose dynamic send-error modal copy (`title`, primary/secondary labels),
+    - secondary action triggers `unblockUser` and closes modal.
+  - `ChatDialog.connected`:
+    - send-error `StatusModal` now supports dynamic blocked copy + secondary CTA `Разблокировать`.
+- Tests:
+  - Updated `ChatDialog.connected.test.tsx`:
+    - mocked `StatusModal` props capture,
+    - added scenario: send reject 403 blocked -> modal with blocked title + CTA `Разблокировать`,
+    - asserts secondary CTA calls `unblockUser`.
+- Validation:
+  - `pnpm -C satib test -- --runTestsByPath screens/ChatDialog/__tests__/ChatDialog.connected.test.tsx` ✅
+  - `ReadLints` for changed files ✅ (no diagnostics).
+  - `pnpm -C satib exec lingui extract && pnpm -C satib exec lingui compile` ✅
+
+## Build Update (2026-04-10, CH-UB-M10 follow-up — Details «Спросить у продавца» blocked modal)
+
+- Task: `chat-unblock-composer-archive-2026-04-10`
+- Mobile:
+  - `useDetailsAskSellerFlow`:
+    - добавлен детект blocked-send ошибок (`403/409` + blocked wording),
+    - добавлен callback `onShowBlockedSendModal({ chatId, message })` для entry-point `Details`,
+    - добавлен action `onRetryAfterUnblock` с последовательностью `unblockUser -> sendMessage -> invalidate -> navigateToChat`.
+  - `Details.connected`:
+    - вместо `Alert` для blocked-send теперь `StatusModal` (`details-ask-seller-blocked-modal`),
+    - secondary CTA `Разблокировать и отправить` вызывает `askSeller.onRetryAfterUnblock(...)`.
+  - `useDetailsCustomText` / `Details.types`:
+    - добавлены локализуемые строки для blocked-send модалки.
+- Tests:
+  - `screens/Details/hooks/__tests__/useDetailsAskSellerFlow.test.tsx`:
+    - кейс blocked-send 403 -> callback показа модалки,
+    - кейс `onRetryAfterUnblock` happy-path (`unblockUser` + retry send + open chat).
+  - `screens/Details/__tests__/Details.screen.test.tsx` — regression smoke green.
+- Validation:
+  - `pnpm -C satib test -- --runTestsByPath screens/Details/hooks/__tests__/useDetailsAskSellerFlow.test.tsx screens/Details/__tests__/Details.screen.test.tsx` ✅
+  - `pnpm -C satib exec lingui extract && pnpm -C satib exec lingui compile` ✅
+  - `ReadLints` по изменённым файлам ✅ (no diagnostics)
+
+## Build Update (2026-04-10, CH-UB-M10 edge-case hardening — blocked after createChat)
+
+- Task: `chat-unblock-composer-archive-2026-04-10`
+- Fix:
+  - `useDetailsAskSellerFlow` теперь хранит `resolvedChatId` вне `try`-блока.
+  - Это позволяет корректно показать blocked modal, даже когда чат создан в текущем submit (`existingChatId` отсутствовал), а `sendMessage` вернул 403/409 blocked.
+- Tests:
+  - `useDetailsAskSellerFlow.test.tsx`: добавлен кейс `createChat -> send 403 blocked -> onShowBlockedSendModal(chatId from createChat)`.
+- Validation:
+  - `pnpm -C satib test -- --runTestsByPath screens/Details/hooks/__tests__/useDetailsAskSellerFlow.test.tsx` ✅
+  - `ReadLints` ✅
+
+## Build Update (2026-04-10, CH-UB-M10 verification pass)
+
+- Regression verification:
+  - `pnpm -C satib test -- --runTestsByPath screens/Details/hooks/__tests__/useDetailsAskSellerFlow.test.tsx screens/Details/__tests__/Details.screen.test.tsx screens/ChatDialog/__tests__/ChatDialog.connected.test.tsx` ✅
+- Result:
+  - `Details` blocked-send modal flow и `ChatDialog` blocked/unblock flow совместимы, регрессий в покрытых сценариях не обнаружено.
+
+## Build Update (2026-04-10, CH-UB-M10 bugfix — blocked on createChat)
+
+- Incident from simulator:
+  - в `Details / Спросить у продавца` сервер возвращает `POST /chats` -> `403 "Пользователь заблокирован"`.
+  - из-за отсутствующего `chatId` показывался legacy `Alert` (`Ошибка`) вместо нового blocked modal.
+- Fix:
+  - `useDetailsAskSellerFlow` теперь вызывает `onShowBlockedSendModal` и при blocked-ошибке на `createChat` (payload: `chatId: null`).
+  - `Details.connected` показывает `StatusModal` в этом сценарии тоже; secondary CTA скрывается, если `chatId` отсутствует.
+- Tests:
+  - `useDetailsAskSellerFlow.test.tsx`: новый кейс `createChat 403 blocked -> onShowBlockedSendModal({ chatId: null, ... })`.
+- Validation:
+  - `pnpm -C satib test -- --runTestsByPath screens/Details/hooks/__tests__/useDetailsAskSellerFlow.test.tsx` ✅
+  - `ReadLints` ✅
+
+## Build Update (2026-04-10, CH-UB-M11..M15 — fallback CTA "Перейти в чаты")
+
+- Task: `chat-unblock-composer-archive-2026-04-10`
+- Mobile:
+  - `Details.connected`:
+    - для blocked modal теперь всегда есть secondary CTA:
+      - при `chatId != null`: `Разблокировать и отправить`,
+      - при `chatId == null`: `Перейти в чаты`.
+    - `onSecondaryPress` при `chatId == null`: закрывает модалку и делает `navigation.navigate(APP_ROUTER.Chats, { screen: APP_ROUTER.Chats })`.
+  - `useDetailsCustomText` / `Details.types`:
+    - добавлен ключ копирайта `blockedSendNoChatSecondaryLabel`.
+- Tests:
+  - Новый тест `screens/Details/__tests__/Details.connected.blockedModal.test.tsx`:
+    - проверка secondary label (`go-chats` vs `unblock-send`) по `chatId`,
+    - проверка навигации на список чатов при `chatId == null`.
+  - `screens/Details/hooks/__tests__/useDetailsAskSellerFlow.test.tsx` — сохранён кейс blocked на `createChat` (`chatId: null`).
+- Validation:
+  - `pnpm -C satib test -- --runTestsByPath screens/Details/__tests__/Details.connected.blockedModal.test.tsx screens/Details/hooks/__tests__/useDetailsAskSellerFlow.test.tsx screens/ChatDialog/__tests__/ChatDialog.connected.test.tsx` ✅
+  - `pnpm -C satib exec lingui extract && pnpm -C satib exec lingui compile` ✅
+  - `ReadLints` по изменённым файлам ✅
+
+## Build Update (2026-04-10, Chats pipeline verification rerun)
+
+- Task: `satib-chats-ux-sync-epic-2026-04-04` (verification pass only, без новых фич)
+- Validation:
+  - `pnpm -C satib test -- --runTestsByPath screens/Chats/__tests__/Chats.connected.test.tsx screens/Chats/hooks/__tests__/useChatsController.test.tsx screens/ChatDialog/__tests__/ChatDialog.connected.test.tsx` ✅
+  - `ReadLints` для изменённых файлов `satib/screens/Chats/**` ✅ (no diagnostics)
+- Notes:
+  - Тесты стабильны и зелёные; в `useChatsController.test.tsx` остаются `act(...)` warning-логи от React Query notify cycle (не блокируют прохождение, функционально без регрессий).
+
+## Build Update (2026-04-10, CategoryFiltersMapPicker coordinates validation closeout)
+
+- Task: `category-filters-map-picker-validation`
+- Changes:
+  - Added strict parser/validator: `satib/screens/CategoryFiltersMapPicker/utils/mapPickerCoordinates.ts`.
+  - Connected wiring updated: `satib/screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx`.
+    - `onBlurCoordinateFields` now recenters camera only for valid/ranged coordinates.
+    - `onSave` now blocks invalid values and shows user-facing `Alert` with allowed ranges.
+    - Removed silent fallback to `lat/lng = 0`.
+  - Added tests: `satib/screens/CategoryFiltersMapPicker/utils/mapPickerCoordinates.test.ts`.
+- Validation:
+  - `pnpm --dir satib test -- CategoryFiltersMapPicker --no-cache` ✅
+  - Result: 5/5 suites passed, 24/24 tests passed.
+  - `ReadLints` on changed files ✅

@@ -7,6 +7,8 @@ import { Alert, Platform } from 'react-native';
 import YaMap from 'react-native-yamap';
 import type { AppStackParamList, CategoryFiltersMapPickerRouteParams } from '@/navigation/types';
 import { APP_ROUTER } from '@/constants/ROUTER';
+import { ConsoleLogger } from '@/core/logger';
+import { centerOfBounds, type MapLatLngBounds } from '@/core/maps/fabric';
 import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
 import { requestUserGeolocation } from '@/utils/requestUserGeolocation';
 import {
@@ -22,17 +24,16 @@ import {
 } from './utils/mapPickerEnginePolicy';
 import {
   MAP_PICKER_CITY_VIEW_BOUNDS,
-  MAP_PICKER_MOCK_CITIES,
-  MAP_PICKER_MOCK_DISTRICTS,
-  MAP_PICKER_MOCK_LISTINGS,
-  filterMockListingsByBounds,
-  filterMockListingsByLocation,
-  filterMockListingsByQuery,
-  tryMatchMockCityByCoordinates,
-} from './data/mapPickerMockListings';
-import { centerOfLatLngBounds, type MapLatLngBounds } from './utils/mapBoundsUtils';
+  MAP_PICKER_CITIES,
+  MAP_PICKER_DISTRICTS_BY_CITY,
+  MAP_PICKER_LISTINGS,
+  filterListingsByBounds,
+  filterListingsByLocation,
+  filterListingsByQuery,
+  tryMatchCityByCoordinates,
+} from './data/mapPickerListings';
 import { formatMapPickerPriceForDisplay } from './utils/mapPickerPriceDisplay';
-import { ConsoleLogger } from '@/core/logger';
+import { parseMapPickerCoordinates } from './utils/mapPickerCoordinates';
 
 type Props = NativeStackScreenProps<AppStackParamList, 'CategoryFiltersMapPicker'>;
 let isYandexMapInitialized = false;
@@ -61,11 +62,10 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
     source: params.source,
     yandexApiKeyTrimmed,
   });
-  const initialCity =
-    params.cityLabel && params.cityLabel.trim().length > 0 ? params.cityLabel.trim() : MAP_PICKER_MOCK_CITIES[0];
+  const initialCity = params.cityLabel?.trim() ?? MAP_PICKER_CITIES[0] ?? '';
   const initialCityBounds = MAP_PICKER_CITY_VIEW_BOUNDS[initialCity];
   const initialMapCenter = initialCityBounds
-    ? centerOfLatLngBounds(initialCityBounds)
+    ? centerOfBounds(initialCityBounds)
     : { latitude: MAP_PICKER_DEFAULT_LAT, longitude: MAP_PICKER_DEFAULT_LNG };
   const [lat, setLat] = useState(
     params.initialLat == null ? String(initialMapCenter.latitude) : String(params.initialLat)
@@ -184,17 +184,17 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
   }, []);
 
   const listingsAfterLocation = useMemo(
-    () => filterMockListingsByLocation(selectedCity, selectedDistrict, MAP_PICKER_MOCK_LISTINGS),
+    () => filterListingsByLocation(selectedCity, selectedDistrict, MAP_PICKER_LISTINGS),
     [selectedCity, selectedDistrict]
   );
 
   const filteredByBounds = useMemo(
-    () => filterMockListingsByBounds(committedBounds, listingsAfterLocation),
+    () => filterListingsByBounds(committedBounds, listingsAfterLocation),
     [committedBounds, listingsAfterLocation]
   );
 
   const exploreListings = useMemo(
-    () => filterMockListingsByQuery(exploreSearchQuery, filteredByBounds),
+    () => filterListingsByQuery(exploreSearchQuery, filteredByBounds),
     [exploreSearchQuery, filteredByBounds]
   );
 
@@ -229,10 +229,10 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
     return `${i18n._(t`Объявления`)} · ${n}`;
   }, [exploreListingsDisplay.length, i18n]);
 
-  const cityOptions = useMemo(() => [...MAP_PICKER_MOCK_CITIES], []);
+  const cityOptions = useMemo(() => [...MAP_PICKER_CITIES], []);
 
   const districtOptions = useMemo(() => {
-    const list = MAP_PICKER_MOCK_DISTRICTS[selectedCity];
+    const list = MAP_PICKER_DISTRICTS_BY_CITY[selectedCity];
     return list ? [...list] : ['Все районы'];
   }, [selectedCity]);
 
@@ -250,14 +250,14 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
 
   const mapFallbackCenter = useMemo(() => {
     const b = MAP_PICKER_CITY_VIEW_BOUNDS[selectedCity];
-    if (b) return centerOfLatLngBounds(b);
+    if (b) return centerOfBounds(b);
     return { latitude: MAP_PICKER_DEFAULT_LAT, longitude: MAP_PICKER_DEFAULT_LNG };
   }, [selectedCity]);
 
   const onPickCityCenter = useCallback(() => {
     const b = MAP_PICKER_CITY_VIEW_BOUNDS[selectedCity];
     if (!b) return;
-    const c = centerOfLatLngBounds(b);
+    const c = centerOfBounds(b);
     setLat(c.latitude.toFixed(6));
     setLng(c.longitude.toFixed(6));
     setAddress(selectedCity);
@@ -282,7 +282,7 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
     setLat(r.latitude.toFixed(6));
     setLng(r.longitude.toFixed(6));
     setAddress(i18n._(t`Моё местоположение`));
-    const inferredCity = tryMatchMockCityByCoordinates(r.latitude, r.longitude);
+    const inferredCity = tryMatchCityByCoordinates(r.latitude, r.longitude);
     if (inferredCity) {
       setSelectedCity(inferredCity);
       setSelectedDistrict('');
@@ -319,10 +319,9 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
   const onChangeAddress = useCallback((v: string) => setAddress(v), []);
 
   const onBlurCoordinateFields = useCallback(() => {
-    const la = Number(lat);
-    const ln = Number(lng);
-    if (Number.isFinite(la) && Number.isFinite(ln)) {
-      bumpMarkerCamera(la, ln);
+    const parsed = parseMapPickerCoordinates(lat, lng);
+    if (parsed.ok) {
+      bumpMarkerCamera(parsed.latitude, parsed.longitude);
     }
   }, [bumpMarkerCamera, lat, lng]);
 
@@ -365,12 +364,18 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
       onChangeExploreSearchQuery={setExploreSearchQuery}
       listingPins={listingPins}
       onSave={() => {
-        const parsedLat = Number(lat);
-        const parsedLng = Number(lng);
+        const parsedCoordinates = parseMapPickerCoordinates(lat, lng);
+        if (!parsedCoordinates.ok) {
+          Alert.alert(
+            i18n._(t`Координаты`),
+            i18n._(t`Введите корректные координаты: широта от -90 до 90 и долгота от -180 до 180.`)
+          );
+          return;
+        }
         const pickedSource = resolvePickedMapSource({ useYandexMapActual: useYandexMap });
         const payload = {
-          lat: Number.isFinite(parsedLat) ? parsedLat : 0,
-          lng: Number.isFinite(parsedLng) ? parsedLng : 0,
+          lat: parsedCoordinates.latitude,
+          lng: parsedCoordinates.longitude,
           address,
         };
         if (browseOnly) {
