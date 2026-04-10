@@ -1,7 +1,7 @@
 import React, { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { IllustratedEmptyState } from '@/components/Organisms/IllustratedEmptyState';
+import { AppEmptyState } from '@/components/Molecules/AppEmptyState';
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import { s, vs } from '@/utils/scale';
 import { uiLogInfo } from '@/core/logger';
@@ -29,7 +29,7 @@ export const AdvertisementMyAdsListEmptyState = memo(function AdvertisementMyAds
   if (isLoading) {
     return (
       <View style={styles.wrap} testID="advertisement-my-ads-loading">
-        <IllustratedEmptyState title={copy.loadingTitle} subtitle={copy.loadingSubtitle} />
+        <AppEmptyState mode='loading' title={copy.loadingTitle} subtitle={copy.loadingSubtitle} />
       </View>
     );
   }
@@ -37,7 +37,7 @@ export const AdvertisementMyAdsListEmptyState = memo(function AdvertisementMyAds
   if (errorText) {
     return (
       <View style={styles.wrap} testID="advertisement-my-ads-error">
-        <IllustratedEmptyState title={copy.errorTitle} subtitle={errorText} />
+        <AppEmptyState mode='error' title={copy.errorTitle} subtitle={errorText} />
         <View style={styles.ctaRow}>
           <CtaButton
             label={copy.retryLabel}
@@ -54,7 +54,7 @@ export const AdvertisementMyAdsListEmptyState = memo(function AdvertisementMyAds
 
   return (
     <View style={styles.wrap} testID="advertisement-my-ads-empty">
-      <IllustratedEmptyState title={copy.emptyTitle} subtitle={copy.emptySubtitle} />
+      <AppEmptyState mode='empty' title={copy.emptyTitle} subtitle={copy.emptySubtitle} />
     </View>
   );
 });

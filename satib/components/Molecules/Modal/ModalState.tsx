@@ -1,10 +1,8 @@
 import React from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
-import { useTheme } from '@shopify/restyle';
+import { StyleSheet, View } from 'react-native';
 
-import { Typography } from '@/components/Typography';
-import type { AppRestyleTheme } from '@/theme';
-import { ms, s, vs } from '@/utils/scale';
+import { AppStateSurface } from '@/components/Molecules/AppStateSurface';
+import { s, vs } from '@/utils/scale';
 import { uiLogInfo } from '@/core/logger';
 
 import type { ModalStateProps } from './types';
@@ -24,45 +22,6 @@ export function ModalState({
   testIDPrefix,
   logContext,
 }: ModalStateProps) {
-  const theme = useTheme<AppRestyleTheme>();
-  const styles = React.useMemo(
-    () =>
-      StyleSheet.create({
-        container: {
-          minHeight: vs(84),
-          alignItems: 'center',
-          justifyContent: 'center',
-          paddingHorizontal: s(8),
-        },
-        title: {
-          color: theme.colors.modalListSectionLabel,
-          fontSize: ms(13),
-          marginTop: vs(4),
-        },
-        description: {
-          color: theme.colors.modalMetaMuted,
-          fontSize: ms(12),
-          marginTop: vs(4),
-          textAlign: 'center',
-        },
-        retryButton: {
-          marginTop: vs(8),
-          minHeight: vs(34),
-          borderRadius: ms(10),
-          backgroundColor: theme.colors.modalRowPressedBg,
-          alignItems: 'center',
-          justifyContent: 'center',
-          paddingHorizontal: s(12),
-        },
-        retryText: {
-          color: theme.colors.modalBodyText,
-          fontSize: ms(13),
-          fontWeight: '700',
-        },
-      }),
-    [theme.colors],
-  );
-
   const resolvedTitle = title ?? TITLE_BY_KIND[kind];
 
   React.useEffect(() => {
@@ -87,18 +46,31 @@ export function ModalState({
 
   return (
     <View style={styles.container}>
-      {kind === 'loading' ? <ActivityIndicator testID={testIDPrefix ? `${testIDPrefix}-loading` : undefined} /> : null}
-      <Typography style={styles.title}>{resolvedTitle}</Typography>
-      {description ? <Typography style={styles.description}>{description}</Typography> : null}
-      {kind === 'error' && onRetry ? (
-        <Pressable
-          style={styles.retryButton}
-          onPress={onRetryWithLog}
-          testID={testIDPrefix ? `${testIDPrefix}-retry` : undefined}
-        >
-          <Typography style={styles.retryText}>{retryLabel}</Typography>
-        </Pressable>
-      ) : null}
+      <AppStateSurface
+        status={kind}
+        title={resolvedTitle}
+        subtitle={description}
+        loadingTestID={testIDPrefix ? `${testIDPrefix}-loading` : undefined}
+        testID={testIDPrefix ? `${testIDPrefix}-${kind}-surface` : undefined}
+        retryAction={
+          kind === 'error' && onRetry
+            ? {
+                label: retryLabel,
+                onPress: onRetryWithLog,
+                testID: testIDPrefix ? `${testIDPrefix}-retry` : undefined,
+                variant: 'secondary',
+              }
+            : undefined
+        }
+      />
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    minHeight: vs(84),
+    justifyContent: 'center',
+    paddingHorizontal: s(8),
+  },
+});

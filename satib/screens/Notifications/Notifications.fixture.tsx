@@ -293,6 +293,38 @@ function StatefulActionsDemo() {
 }
 
 export default {
+  InitialLoadingOverlay: () => (
+    <WithProviders>
+      <NotificationsView
+        screenBg={L.settingsScreenCanvas}
+        copy={copyStub}
+        sections={[]}
+        onPressBack={() => Alert.alert('Notifications fixture', 'Back')}
+        bottomInset={0}
+        isInitialLoading
+        isFeedError={false}
+        isRefreshing={false}
+        onRefresh={() => undefined}
+        onReadAll={() => Alert.alert('Notifications fixture', 'Read all')}
+      />
+    </WithProviders>
+  ),
+  FeedErrorOverlay: () => (
+    <WithProviders>
+      <NotificationsView
+        screenBg={L.settingsScreenCanvas}
+        copy={copyStub}
+        sections={[]}
+        onPressBack={() => Alert.alert('Notifications fixture', 'Back')}
+        bottomInset={0}
+        isInitialLoading={false}
+        isFeedError
+        isRefreshing={false}
+        onRefresh={() => Alert.alert('Notifications fixture', 'Retry feed')}
+        onReadAll={() => Alert.alert('Notifications fixture', 'Read all')}
+      />
+    </WithProviders>
+  ),
   Empty: () => (
     <WithProviders>
       <NotificationsView

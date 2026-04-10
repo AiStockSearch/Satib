@@ -5,6 +5,7 @@ import { SymbolView } from 'expo-symbols';
 
 import { AppHeader } from '@/wrapper/AppHeader';
 import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
+import { AppStateSurface } from '@/components/Molecules/AppStateSurface';
 import { SortSelectWithSearch } from '@/components/Molecules/SortSelectWithSearch';
 import { s, vs } from '@/utils/scale';
 
@@ -24,8 +25,15 @@ export const PaymentsView = memo(function PaymentsView({
   searchModalVisible,
   hasActiveSearch,
   searchSummaryText,
+  isInitialLoading,
+  isError,
   isRefreshing,
   isLoadingMore,
+  emptyTitle,
+  emptySubtitle,
+  errorTitle,
+  errorSubtitle,
+  retryLabel,
   onPressBack,
   onSelectSorting,
   onPressSearch,
@@ -41,6 +49,14 @@ export const PaymentsView = memo(function PaymentsView({
     ),
     [onPressItem]
   );
+
+  const status: 'content' | 'loading' | 'empty' | 'error' = isInitialLoading
+    ? 'loading'
+    : isError
+      ? 'error'
+      : items.length === 0
+        ? 'empty'
+        : 'content';
 
   return (
     <View style={[styles.screen, { backgroundColor: screenBg }]} testID='payments-screen'>
@@ -84,6 +100,23 @@ export const PaymentsView = memo(function PaymentsView({
         onEndReachedThreshold={0.6}
         ItemSeparatorComponent={() => <View style={styles.separator} />}
         contentContainerStyle={styles.listContent}
+        ListEmptyComponent={
+          <AppStateSurface
+            status={status === 'content' ? 'empty' : status}
+            title={status === 'error' ? errorTitle : emptyTitle}
+            subtitle={status === 'error' ? errorSubtitle : emptySubtitle}
+            retryAction={
+              status === 'error'
+                ? {
+                    label: retryLabel,
+                    onPress: onRefresh,
+                    testID: 'payments-retry',
+                  }
+                : undefined
+            }
+            testID='payments-state-surface'
+          />
+        }
         ListFooterComponent={
           <View style={styles.listFooter}>
             {isLoadingMore ? <ActivityIndicator size='small' color='hsla(0, 0%, 0%, 0.35)' /> : null}

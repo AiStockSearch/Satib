@@ -84,7 +84,7 @@ export function createHomeBlocksRenderers({
               <SymbolView
                 name={{ ios: 'chevron.left', android: 'arrow_back', web: 'arrow_back' }}
                 size={vs(16)}
-                tintColor={HOME_HEADER_CHROME_FG}
+                tintColor={'black'}
               />
             </View>
             <View style={homeBlocksRenderersStyles.subcategoriesTitleWrap}>

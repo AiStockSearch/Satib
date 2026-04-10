@@ -211,6 +211,51 @@ describe('Notifications.connected', () => {
     expect(capturedProps.copy.feedErrorTitle).toBe('Не удалось загрузить уведомления');
   });
 
+  it('passes isInitialLoading=true when first page is loading without cache', () => {
+    mockCanGoBack.mockReturnValue(false);
+    mockUseNotificationFeedQuery.mockReturnValue({
+      data: undefined,
+      isError: false,
+      isLoading: true,
+      hasNextPage: false,
+      isFetchingNextPage: false,
+      fetchNextPage: jest.fn(),
+      isRefetching: false,
+      refetch: jest.fn(),
+    });
+
+    renderNotifications();
+
+    expect(capturedProps.isInitialLoading).toBe(true);
+    expect(capturedProps.isFeedError).toBe(false);
+    expect(capturedProps.copy.initialLoadingTitle).toBe('Загрузка...');
+  });
+
+  it('passes onRefresh as retry handler and triggers refetch', () => {
+    mockCanGoBack.mockReturnValue(false);
+    const refetch = jest.fn();
+    mockUseNotificationFeedQuery.mockReturnValue({
+      data: undefined,
+      isError: true,
+      isLoading: false,
+      hasNextPage: false,
+      isFetchingNextPage: false,
+      fetchNextPage: jest.fn(),
+      isRefetching: false,
+      refetch,
+    });
+
+    renderNotifications();
+
+    act(() => {
+      capturedProps.onRefresh();
+    });
+
+    expect(capturedProps.isFeedError).toBe(true);
+    expect(typeof capturedProps.onRefresh).toBe('function');
+    expect(refetch).toHaveBeenCalledTimes(1);
+  });
+
   it('shows tertiary CTA when actionUrl resolves and applies resolution on press', () => {
     mockCanGoBack.mockReturnValue(false);
     mockUseNotificationFeedQuery.mockReturnValue({

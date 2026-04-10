@@ -51,8 +51,15 @@ export type PaymentsViewProps = {
   searchModalVisible: boolean;
   hasActiveSearch: boolean;
   searchSummaryText?: string;
+  isInitialLoading: boolean;
+  isError: boolean;
   isRefreshing: boolean;
   isLoadingMore: boolean;
+  emptyTitle: string;
+  emptySubtitle: string;
+  errorTitle: string;
+  errorSubtitle: string;
+  retryLabel: string;
   onPressBack: () => void;
   onSelectSorting: (id: string) => void;
   onPressSearch: () => void;

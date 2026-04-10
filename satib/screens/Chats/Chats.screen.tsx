@@ -3,6 +3,7 @@ import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { SymbolView } from 'expo-symbols';
 import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
+import { AppEmptyState } from '@/components/Molecules/AppEmptyState';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { AppHeader } from '@/wrapper/AppHeader';
@@ -67,13 +68,8 @@ function createChatsHubStyles(colors: AppRestyleTheme['colors'], listFooterHeigh
       justifyContent: 'center',
       alignItems: 'center',
     },
-    emptyTitle: {
-      color: colors.foregroundRegular,
-    },
-    emptySubtitle: {
-      color: colors.foregroundRegular,
-      textAlign: 'center',
-      marginHorizontal: vs(20),
+    emptyState: {
+      marginTop: vs(8),
     },
   });
 }
@@ -121,16 +117,16 @@ export const ChatsView = memo(function ChatsView({
   const ListEmptyComponent = useCallback(
     () => (
       <View style={styles.emptyWrap}>
-        <SvgXml xml={emptyMessage} width={160} height={160}/>
-        <Typography weight='semibold' style={styles.emptyTitle}>
-          {emptyState.title}
-        </Typography>
-        <Typography weight='regular' style={styles.emptySubtitle}>
-          {emptyState.subtitle}
-        </Typography>
+        <AppEmptyState
+          testID='chats-empty-state'
+          title={emptyState.title}
+          subtitle={emptyState.subtitle}
+          illustration={<SvgXml xml={emptyMessage} width={160} height={160} />}
+          containerStyle={styles.emptyState}
+        />
       </View>
     ),
-    [emptyState.subtitle, emptyState.title, styles.emptySubtitle, styles.emptyTitle, styles.emptyWrap]
+    [emptyState.subtitle, emptyState.title, styles.emptyState, styles.emptyWrap]
   );
 
   return (

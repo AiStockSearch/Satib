@@ -1,11 +1,11 @@
 import React, { memo } from 'react';
 import { StyleSheet } from 'react-native';
 
+import { AppStateSurface } from '@/components/Molecules/AppStateSurface';
 import { HomeGlobalEmptyState } from '@/components/Organisms/HomeGlobalEmptyState';
-import { HomeInitialLoadingState } from '@/components/Organisms/HomeInitialLoadingState';
 import { HomeRefreshOverlay } from '@/components/Organisms/HomeRefreshOverlay';
 import type { CtaButtonVariant } from '@/components/Molecules/CtaButton/CtaButton.types';
-import { HOME_HEADER_CHROME_BG, HOME_HEADER_CHROME_FG } from '@/constants/homeHeaderChrome';
+import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
 export type ScreenOverlayCopy = {
@@ -80,10 +80,11 @@ export const ScreenOverlayState = memo(function ScreenOverlayState({
           bottom: 0,
           backgroundColor: HOME_HEADER_CHROME_BG,
         }]}>
-          <HomeInitialLoadingState
+          <AppStateSurface
+            status='loading'
             title={copy.initialLoadingTitle}
             subtitle={copy.initialLoadingSubtitle}
-            subtitleColor={HOME_HEADER_CHROME_FG}
+            testID='screen-overlay-initial-loading'
           />
         </Animated.View>
       </>
@@ -105,14 +106,24 @@ export const ScreenOverlayState = memo(function ScreenOverlayState({
           bottom: 0,
           backgroundColor: HOME_HEADER_CHROME_BG,
         }]}>
-          <HomeGlobalEmptyState
-            onRetry={onRetry}
+          <AppStateSurface
+            status='error'
             title={title}
             subtitle={subtitle}
-            actionLabel={copy.errorActionLabel ?? copy.emptyActionLabel}
-            actionVariant={copy.errorActionVariant ?? copy.emptyActionVariant}
-            actionTestID={copy.errorActionTestID ?? copy.emptyActionTestID}
-            backAction={backAction}
+            testID='screen-overlay-error'
+            retryAction={
+              onRetry
+                ? {
+                    label: copy.errorActionLabel ?? copy.emptyActionLabel ?? 'Обновить',
+                    onPress: onRetry,
+                    testID: copy.errorActionTestID ?? copy.emptyActionTestID,
+                    variant: copy.errorActionVariant ?? copy.emptyActionVariant,
+                  }
+                : undefined
+            }
+            illustration={
+              null
+            }
           />
         </Animated.View>
       </>
@@ -132,14 +143,24 @@ export const ScreenOverlayState = memo(function ScreenOverlayState({
         bottom: 0,
         backgroundColor: HOME_HEADER_CHROME_BG,
       }]}>
-        <HomeGlobalEmptyState
-          onRetry={onRetry}
+        <AppStateSurface
+          status='empty'
           title={copy.emptyTitle}
           subtitle={copy.emptySubtitle}
-          actionLabel={copy.emptyActionLabel}
-          actionVariant={copy.emptyActionVariant}
-          actionTestID={copy.emptyActionTestID}
-          backAction={backAction}
+          testID='screen-overlay-empty'
+          retryAction={
+            onRetry
+              ? {
+                  label: copy.emptyActionLabel ?? 'Обновить',
+                  onPress: onRetry,
+                  testID: copy.emptyActionTestID,
+                  variant: copy.emptyActionVariant,
+                }
+              : undefined
+          }
+          illustration={
+            null
+          }
         />
       </Animated.View>
     </>

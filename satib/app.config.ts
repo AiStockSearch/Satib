@@ -1,31 +1,103 @@
 import type { ExpoConfig } from 'expo/config';
-// eslint-disable-next-line @typescript-eslint/no-require-imports
-const appJson = require('./app.json');
-const baseConfig = appJson.expo as ExpoConfig;
 
 const googleMapsAndroidKey = process.env.EXPO_PUBLIC_GOOGLE_MAPS_ANDROID_API_KEY ?? '';
+const yandexMapKitApiKey = process.env.EXPO_PUBLIC_YANDEX_MAPKIT_API_KEY ?? '';
 
 const config: ExpoConfig = {
-  ...baseConfig,
+  name: 'satib',
+  slug: 'satib',
+  version: '1.0.0',
+  orientation: 'portrait',
+  icon: './assets/images/icon.png',
+  scheme: 'satib',
+  userInterfaceStyle: 'automatic',
+  splash: {
+    image: './assets/images/splash-icon.png',
+    resizeMode: 'contain',
+    backgroundColor: '#ffffff',
+  },
   ios: {
-    ...baseConfig.ios,
+    supportsTablet: true,
+    bundleIdentifier: 'com.satib.app',
+    infoPlist: {
+      ITSAppUsesNonExemptEncryption: false,
+      NSPhotoLibraryUsageDescription: 'Нужен доступ к фото, чтобы загружать и обновлять аватар.',
+      NSPhotoLibraryAddUsageDescription:
+        'Нужен доступ к фото, чтобы сохранить выбранное изображение в библиотеку.',
+      NSCameraUsageDescription:
+        'Нужен доступ к камере для создания фото (если вы решите использовать камеру).',
+    },
     googleServicesFile: './GoogleService-Info.plist',
   },
-  extra: {
-    ...baseConfig.extra,
-    yandexMapKitApiKey: process.env.EXPO_PUBLIC_YANDEX_MAPKIT_API_KEY ?? baseConfig.extra?.yandexMapKitApiKey,
-  },
   android: {
-    ...baseConfig.android,
+    package: 'com.satib.app',
+    adaptiveIcon: {
+      backgroundColor: '#E6F4FE',
+      foregroundImage: './assets/images/android-icon-foreground.png',
+      backgroundImage: './assets/images/android-icon-background.png',
+      monochromeImage: './assets/images/android-icon-monochrome.png',
+    },
+    predictiveBackGestureEnabled: false,
     googleServicesFile: './google-services.json',
     config: {
-      ...(baseConfig.android as { config?: { googleMaps?: { apiKey: string } } } | undefined)?.config,
       ...(googleMapsAndroidKey.trim().length > 0
         ? { googleMaps: { apiKey: googleMapsAndroidKey.trim() } }
         : {}),
     },
   },
-  plugins: [...(baseConfig.plugins ?? []), './plugins/withYandexMaps.js'],
+  web: {
+    bundler: 'metro',
+    output: 'single',
+    favicon: './assets/images/favicon.png',
+  },
+  extra: {
+    eas: {
+      projectId: '93d253ec-2989-4227-a718-f8cf35b84875',
+    },
+    ...(yandexMapKitApiKey.trim().length > 0 ? { yandexMapKitApiKey } : {}),
+  },
+  owner: 'slavagood',
+  plugins: [
+    'expo-web-browser',
+    'expo-secure-store',
+    'expo-notifications',
+    [
+      'expo-media-library',
+      {
+        photosPermission: 'Нужен доступ к фото, чтобы выбирать медиа и публиковать объявление.',
+      },
+    ],
+    '@react-native-firebase/app',
+    '@react-native-firebase/crashlytics',
+    [
+      'expo-location',
+      {
+        locationWhenInUsePermission:
+          'Нужен доступ к геолокации, чтобы поставить маркер на карте по вашему местоположению.',
+      },
+    ],
+    [
+      'expo-image-picker',
+      {
+        photosPermission: 'The app accesses your photos to let you share them with your friends.',
+        colors: {
+          cropToolbarColor: '#000000',
+        },
+        dark: {
+          colors: {
+            cropToolbarColor: '#000000',
+          },
+        },
+      },
+    ],
+    [
+      'expo-image',
+      {
+        disableLibdav1d: true,
+      },
+    ],
+    './plugins/withYandexMaps.js',
+  ],
 };
 
 export default config;

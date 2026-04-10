@@ -2,7 +2,6 @@ import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
 import { categoriesApi } from '@/api/categories';
-import { adsApi } from '@/api/ads';
 
 import type { HomeCategory } from '../Home.types';
 import { HOME_CATEGORY_LIMIT } from '../constants/homeLimits';
@@ -43,19 +42,7 @@ export function useHomeCategoriesData(settings: SatibRuntimeSettings): HomeCateg
   const categoriesOffersQuery = useQuery({
     queryKey: ['home', 'categories-offers', settings.market, settings.locale, topCategories.map((x) => x.id).join('|')],
     enabled: topCategories.length > 0,
-    queryFn: async () => {
-      return Promise.all(
-        topCategories.map(async (category, idx) => {
-          const categoryAdsResult = await Promise.allSettled([adsApi.getAds({ categoryId: category.id, limit: 1 })]);
-          const ad =
-            categoryAdsResult[0]?.status === 'fulfilled' && categoryAdsResult[0].value.data.length > 0
-              ? categoryAdsResult[0].value.data[0]
-              : undefined;
-          // Используем title из дерева как source of truth.
-          return buildHomeCategory({ category, idx, backendTitle: category.title, ad });
-        })
-      );
-    },
+    queryFn: async () => topCategories.map((category, idx) => buildHomeCategory({ category, idx, backendTitle: category.title })),
     retry: 1,
     staleTime: 60_000,
     gcTime: 30 * 60_000,

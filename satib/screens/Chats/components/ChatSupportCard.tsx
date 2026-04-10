@@ -3,10 +3,11 @@ import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { LinearGradient } from 'expo-linear-gradient';
 
-import { AppImage } from '@/components/Molecules/AppImage';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
+import { SvgXml } from 'react-native-svg';
+import phonemode from '@/assets/images/phonemode';
 
 type ChatSupportCardProps = {
   title: string;
@@ -65,11 +66,9 @@ export const ChatSupportCard = memo(function ChatSupportCard({ title, subtitle }
       testID='chats-support-card'
     >
       <View style={styles.iconCircle}>
-        <AppImage
-          source={require('@/assets/images/support.png')}
-          containerStyle={styles.icon}
-          imageStyle={styles.icon}
-          contentFit='contain'
+        <SvgXml
+          xml={phonemode}
+          width={60}
         />
       </View>
       <View style={styles.textWrap}>
