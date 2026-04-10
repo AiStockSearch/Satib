@@ -59,6 +59,8 @@
   - **Code:** `satib/screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx`, `satib/screens/CategoryFiltersMapPicker/utils/mapPickerCoordinates.ts`
   - **Tests:** `satib/screens/CategoryFiltersMapPicker/utils/mapPickerCoordinates.test.ts` + таргетный прогон `CategoryFiltersMapPicker` (5/5 suites, 24 tests)
   - **DoD:** невалидные координаты не сохраняются, пользователь получает `Alert`, fallback к `0,0` удалён.
+  - **Reflection:** `memory-bank/reflection/reflection-category-filters-map-picker-validation-2026-04-10.md`
+  - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-category-filters-map-picker-validation-2026-04-10.md`
 
 
 ## Reflect complete (2026-04-05)
@@ -223,6 +225,100 @@
 - [x] **R&D: CategoryFiltersMapPicker — предварительные модели pin-fabric (кластеризация/переходы/nearest N/поиск по координатам)** [task_id: `category-filters-map-picker-pin-fabric-preliminary-models-2026-04-10`; /rnd 2026-04-10; Level 1 — docs]
   - **R&D:** `memory-bank/creative/rnd-category-filters-map-picker-pin-fabric-preliminary-models-2026-04-10.md` (**conclusion:** Option 2 — stateful `PinController` в fabric + pure selectors/functions; nearest N = 3/5/7/8; coordinate search через tolerance + deterministic focus transitions)
   - **Next `/build`:** реализовать `pinController.types/reducer/selectors` в `satib/core/maps/fabric/` и подключить в `CategoryFiltersMapPicker.connected`/`MapCanvas` без изменения map-engine API.
+
+- [x] **R&D: CategoryFiltersMapPicker — geocode/reverse + pin focus flow** [task_id: `category-filters-map-picker-geocode-reverse-pin-flow-2026-04-10`; /rnd 2026-04-10; Level 1 — docs]
+  - **R&D:** `memory-bank/creative/rnd-category-filters-map-picker-geocode-reverse-pin-flow-2026-04-10.md` (**conclusion:** Option 2 — `MapGeocodePort` + `MapPinFlow` orchestration в `core/maps/fabric`; search "Ташкент", reverse geocoding по тапу/гео, центрирование по выбранному пину, fallback viewport center; supplemental #1: 3 кнопки карты через fabric camera controls, где "Моя точка" = `centerOnPin` по текущему маркеру, не GPS; supplemental #2: текущие координаты -> адрес через provider-backed reverse geocoding + local fallback; supplemental #3: top search bar + filter modal + режимы `search-by-address|pick-by-pin|my-location` через mode machine в fabric)
+  - **Next `/build`:** добавить production `reverseByCoordinate` (внешний provider/backend adapter) с fallback `city-by-bounds -> Точка: lat,lng`, прокинуть `addressLabel` в UI (`markerLabel`) как primary value, и реализовать top-bar VM + mode picker modal через `MapPinFlowMode`.
+  - **Planning status:** ✅ **`/plan` 2026-04-10** — ниже execution queue и файлы
+
+  ### Goal
+
+  - Реализовать на карте сценарий: текстовый поиск города (`Ташкент`) -> координаты -> центрирование карты.
+  - Реализовать сценарий: тап по карте/кнопка "Моё местоположение" -> reverse geocoding -> актуальный `address`.
+  - Стабилизировать pin-focus: тап по маркеру удерживает фокус/центр на выбранном пине.
+  - Сохранить совместимость с dual-engine (`YaMap` primary, RN Maps fallback) и текущим `PinController`.
+
+  ### Non-goals (v1 build)
+
+  - Не добавлять обязательный новый backend endpoint для геокодинга.
+  - Не менять map-engine API (`createMapEngineAdapter`, bounds/camera контракты).
+  - Не расширять scope на рефактор всего CreateListing Step1 в этой задаче.
+
+  ### Technology / patterns
+
+  - **Fabric-first contracts:** `MapGeocodePort` + нормализованные модели кандидата/reverse-ответа в `satib/core/maps/fabric`.
+  - **Flow orchestration as pure adapter:** функции `applySearch/applyMapTap/applyMyLocation` возвращают детерминированные события для `PinController`.
+  - **Connected is integration point:** UI events -> fabric port -> reducer events -> existing camera sync.
+  - **Fallback policy:** origin для nearest/focus = `my_location`, иначе `viewport center`.
+
+  ### Files (ожидаемые изменения)
+
+  | Зона | Файлы |
+  |------|--------|
+  | Fabric types/ports | `satib/core/maps/fabric/geocoding.types.ts` (new), `satib/core/maps/fabric/geocoding.port.ts` (new) |
+  | Fabric flow | `satib/core/maps/fabric/pinFlow.ts` (new), `satib/core/maps/fabric/index.ts` |
+  | Map screen connected | `satib/screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx` |
+  | Map screen view/canvas | `satib/screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.screen.tsx`, `satib/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerMapCanvas/CategoryFiltersMapPickerMapCanvas.tsx` |
+  | Tests | `satib/core/maps/fabric/*.test.ts`, `satib/screens/CategoryFiltersMapPicker/*.test.tsx` |
+
+  ### Execution queue (строго по порядку для `/build`)
+
+  1. [x] **MAP-GEO-M1** `types` — добавить публичные модели `MapGeocodeCandidate`, `MapReverseGeocodeResult`, `MapGeocodePort` в `fabric`.
+  2. [x] **MAP-GEO-M2** `domain` — добавить `pinFlow` adapter (pure): `applySearchCandidate`, `applyMapTapCoordinate`, `applyMyLocationCoordinate`, `resolveFocusTarget`.
+  3. [x] **MAP-GEO-M3** `connected` — интегрировать `MapGeocodePort` в `CategoryFiltersMapPicker.connected`: поиск "город -> кандидат -> координаты", reverse по tap/geo, dispatch событий `PinController`.
+  4. [x] **MAP-GEO-M4** `canvas` — закрепить поведение focus-center на выбранном маркере + идемпотентность повторного выбора того же пина.
+  5. [x] **MAP-GEO-M5** `view` — добавить/доработать UI-триггеры поиска и UX fallback (пустой результат, reverse miss, permission denied).
+  6. [x] **MAP-GEO-M6** `tests` — покрыть edge-cases: empty search result, reverse fallback, focus stability, fallback origin (`viewport center`).
+  7. [x] **MAP-GEO-M7** `verify` — прогнать таргетные Jest наборы (`core/maps/fabric`, `CategoryFiltersMapPicker`) + `ReadLints` по измененным файлам.
+
+  ### Gate (DoD)
+
+  - Поиск по тексту города находит координаты и центрирует карту.
+  - Тап по карте/кнопка "Моё местоположение" корректно обновляет адрес через reverse geocoding.
+  - При тапе по маркеру фокус и центр стабильны, без "прыжков" камеры.
+  - При недоступной геолокации используется fallback `viewport center`.
+  - Тесты и линтер зелёные, без новых ошибок.
+  - Для link-graph: при следующем `/sync_rfc` добавить Document links + Scope & Impact для этого task_id.
+
+  ### Plan addendum (2026-04-10) — MAP-CTRL (3 кнопки в `MapCanvas`)
+
+  - **Scope:** реализовать в `CategoryFiltersMapPickerMapCanvas` кнопки `Zoom in`, `Zoom out`, `Моя точка` согласно R&D supplement (Option B).
+  - **Semantics:** `Моя точка` = **текущий pin marker** (`markerLat/markerLng` или `focused pin`), не device GPS.
+  - **ADR/R&D compliance:** не конфликтует с `adr-20260326-category-filters-map-picker-yandex-google-fallback.md` и `adr-20260326-category-filters-map-picker-markers-currency-yamap-clustering.md`; использует `createMapEngineAdapter.zoomBy/setCenter`.
+
+  #### Files (target)
+
+  | Зона | Файлы |
+  |------|--------|
+  | Canvas UI/handlers | `satib/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerMapCanvas/CategoryFiltersMapPickerMapCanvas.tsx` |
+  | Canvas types (опц.) | `satib/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerMapCanvas/CategoryFiltersMapPickerMapCanvas.types.ts` |
+  | Styles (если вынесено) | `satib/screens/CategoryFiltersMapPicker/components/CategoryFiltersMapPickerMapCanvas/CategoryFiltersMapPickerMapCanvas.styles.ts` |
+  | Tests/fixtures | `satib/screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.fixture.tsx`, `satib/screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.fixture.test.tsx` |
+
+  #### Execution queue (strict order for `/build`)
+
+  1. [x] **MAP-CTRL-M1** `ui` — добавить 3 control-кнопки поверх карты (`zoom-in`, `zoom-out`, `center-on-pin`) с стабильными `testID`.
+  2. [x] **MAP-CTRL-M2** `camera` — подключить handlers:
+     - `zoom in` -> `mapEngineAdapter.zoomBy(+1, anchor)`;
+     - `zoom out` -> `mapEngineAdapter.zoomBy(-1, anchor)`;
+     - `my point` -> `mapEngineAdapter.setCenter({ markerLat, markerLng }, 15)`.
+  3. [x] **MAP-CTRL-M3** `anchor-policy` — зафиксировать anchor-policy для zoom:
+     - при `focusedListingPinId` и найденном пине — anchor = focused pin;
+     - иначе anchor = marker (`markerLat/markerLng`).
+  4. [x] **MAP-CTRL-M4** `a11y+i18n` — добавить доступные подписи/хинты и подготовить строки для локализации (через connected или локальные copy-props, без raw hardcode в критичных user-facing текстах).
+  5. [x] **MAP-CTRL-M5** `tests` — обновить fixture/test: наличие 3 кнопок, вызовы camera handlers, проверка что `center-on-pin` использует marker координаты (а не геолокацию устройства).
+  6. [x] **MAP-CTRL-M6** `verify` — таргетный прогон Jest для `CategoryFiltersMapPicker` + `ReadLints` по изменённым файлам.
+
+  - **Build (2026-04-10):** `MAP-CTRL-M1..M6` выполнены: в `MapCanvas` добавлены 3 кнопки (`category-map-picker-control-zoom-in`, `...zoom-out`, `...center-pin`), zoom через `mapEngineAdapter.zoomBy` с anchor-policy (focused pin -> marker), `center-on-pin` центрирует на `markerLat/markerLng` (без device GPS), обновлены fixture-тесты.
+  - **Validation:** `pnpm --dir satib test -- CategoryFiltersMapPicker.fixture.test.tsx` ✅; `ReadLints` по `MapCanvas` и fixture-test ✅.
+
+  #### Gate (DoD)
+
+  - На карте видны и кликабельны 3 кнопки: `Zoom in`, `Zoom out`, `Моя точка`.
+  - Zoom работает одинаково в YaMap и RN Maps через единый adapter.
+  - Кнопка `Моя точка` всегда центрирует на текущем pin marker.
+  - Нет регрессии текущих сценариев выбора координаты/фокуса пина.
+  - Таргетные тесты и линт без новых ошибок.
 
 - [x] **R&D: Payments — поиск по сумме/дате/платежке/товару + сортировка** [task_id: `payments-search-sort-modal-local-backend-validation-2026-04-10`; /rnd 2026-04-10; Level 1 — docs]
   - **R&D:** `memory-bank/creative/rnd-payments-search-sort-modal-local-backend-validation-2026-04-10.md` (**conclusion:** Option 2 — гибрид: backend-validated сортировка `new/old` через `order=asc|desc` + расширенный локальный multi-field поиск в модалке + явный индикатор активного поиска на экране)
@@ -1834,6 +1930,10 @@
 ---
 
 ## Backlog (Future Sprints)
+
+- [ ] [low] [discovered-by: reflect 2026-04-10] **CategoryFiltersMapPicker:** добавить connected-интеграционный тест invalid-save flow (невалидные `lat/lng` -> `Alert`, навигация не вызывается). Scope: `mobile` | `tests`.
+
+- [ ] [low] [discovered-by: reflect 2026-04-10] **CategoryFiltersMapPicker UX:** добавить inline-валидацию полей координат до `Save` (визуальная подсветка/текст ошибки), чтобы снизить число модальных ошибок ввода. Scope: `mobile` | `ux`.
 
 - [ ] [low] [discovered-by: reflect 2026-04-10] **Payments search UX:** добавить маску/подсказку формата для `dateFrom/dateTo` в `PaymentsSearchModal`, чтобы снизить долю невалидного ручного ввода даты. Scope: `mobile` | `ux` | `i18n`.
 

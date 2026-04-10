@@ -1,16 +1,42 @@
 # Decision Log
 
-**Updated**: 2026-04-10 (R&D chat-unblock-composer-archive)  
+**Updated**: 2026-04-10 (R&D map top-bar modes supplement)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### R&D (2026-04-10) — `category-filters-map-picker-geocode-reverse-pin-flow`
+
+- **R&D:** `memory-bank/creative/rnd-category-filters-map-picker-geocode-reverse-pin-flow-2026-04-10.md` — **conclusion:** Option 2 — вынести geocode/reverse flow в `core/maps/fabric` через `MapGeocodePort` + `MapPinFlow` orchestration, сохранить `PinController` как SoT для фокуса/nearest, использовать fallback origin = viewport center при недоступной геолокации.
+- **Update:** дополнен блок map controls (`Zoom in` / `Zoom out` / `Моя точка`) — рекомендован Option B: единый `MapCameraControlsPort` в fabric; кнопка "Моя точка" центрирует на текущем pin (`centerOnPin`), а не на device GPS.
+- **Update:** дополнен блок reverse geocoding "текущие координаты -> адрес" — рекомендован Option B: provider-backed `reverseByCoordinate` + fallback `city-by-bounds` и финальный fallback `Точка: lat,lng`.
+- **Update:** дополнен блок top search bar (`back + input + filter`) — рекомендован Option B: `MapPinFlowMode` (`search-by-address|pick-by-pin|my-location`) + `MapTopBarVm` из connected; input всегда синхронизирован с `resolvedAddress` текущего пина, с fallback `Точка: lat,lng`.
+
+### R&D (2026-04-10) — `category-filters-map-picker-pin-fabric-preliminary-models`
+
+- **R&D:** `memory-bank/creative/rnd-category-filters-map-picker-pin-fabric-preliminary-models-2026-04-10.md` — **conclusion:** Option 2 — stateful `PinController` в `core/maps/fabric` (events/selectors + pure pin-domain functions) для кластеризации, focus-переходов, coordinate lookup (tolerance), nearest N (3/5/7/8) без зависимости от новых backend endpoints.
 
 ### R&D (2026-04-10) — `payments-search-sort-modal-local-backend-validation`
 
 - **R&D:** `memory-bank/creative/rnd-payments-search-sort-modal-local-backend-validation-2026-04-10.md` — **conclusion:** Option 2 (гибрид) — backend-validated сортировка `new/old` через `order=asc|desc` + расширенный локальный поиск в `PaymentsSearchModal` (сумма, дата, платежка, товар) + явная индикация активных критериев на экране.
 
+### Reflect (2026-04-10) — `payments-search-sort-modal-local-backend-validation`
+
+- **Reflection:** `memory-bank/reflection/reflection-payments-search-sort-modal-local-backend-validation-2026-04-10.md`
+- **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-payments-search-sort-modal-local-backend-validation-2026-04-10.md`
+
+### Reflect (2026-04-10) — `category-filters-map-picker-validation`
+
+- **Reflection:** `memory-bank/reflection/reflection-category-filters-map-picker-validation-2026-04-10.md`
+- **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-category-filters-map-picker-validation-2026-04-10.md`
+- **ADR:** отдельный ADR не создавался (Level 1 bugfix; решение зафиксировано в reflection/progress).
+
+### Archive (2026-04-10) — `payments-search-sort-modal-local-backend-validation`
+
+- **Archive:** `memory-bank/archive/2026-04-10T1700-payments-search-sort-modal-local-backend-validation-2026-04-10/README.md` — immutable snapshot (reflection, R&D, cursor proposal, tasks/progress excerpts).
+
 ### R&D (2026-04-10) — `chat-unblock-composer-archive`
 
-- **R&D:** `memory-bank/creative/rnd-chat-unblock-composer-archive-2026-04-10.md` — **conclusion:** целевой SoT — поле **`blockedByMe`** (или эквивалент) в **`ChatListItemDto`** + маппинг в UI; до бэкенда — переходный **React Query cache** после block/unblock; меню Block↔Unblock; композер только если не `blockedByMe`; архив после блока — **отдельная CTA** (не автоматически), пока продукт не решит иначе; отдельный GET статуса блокировки не нужен при наличии поля в DTO.
+- **R&D:** `memory-bank/creative/rnd-chat-unblock-composer-archive-2026-04-10.md` — **conclusion:** целевой SoT — поле **`blockedByMe`** (или эквивалент) в **`ChatListItemDto`** + маппинг в UI; до бэкенда — переходный **React Query cache** после block/unblock; меню Block↔Unblock; композер только если не `blockedByMe`; архив после блока — **отдельная CTA** (не автоматически), пока продукт не решит иначе; при send 403/409 “user blocked” — модалка с CTA **«Разблокировать»**; для entry-point `Details / Спросить у продавца` рекомендована управляемая модалка (вместо `Alert`) с action **«Разблокировать и отправить»**; canonical unblock request по swagger: **`DELETE /serverApi/chats/{id}/block`** (200: `blocked=false`); отдельный GET статуса блокировки не нужен при наличии поля в DTO.
 
 ### R&D (2026-04-10) — `chat-dialog-messages-incremental-search`
 
