@@ -1,4 +1,4 @@
-export { adsApi, createAdsApi, buildCursorAdsQueryParams } from './adsApi';
+export { adsApi, createAdsApi, buildCursorAdsQueryParams, publicCursorAdsQueryShouldSendSort } from './adsApi';
 export type { GetAdsParams, PublicAdsListSort } from './adsApi';
 export {
   buildSearchAdsFilterParamsFromNormalizedQuery,

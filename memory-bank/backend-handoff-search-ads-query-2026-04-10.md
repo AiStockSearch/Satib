@@ -147,7 +147,7 @@ type AdsCursorPaginationResponseDto = {
 |------|---------------------|
 | Реализация API в этом репозитории | N/A — сервис вне монорепы |
 | Staging: `sort=invalid` → 400 + тело §4 | **Ожидает команды API** (чеклист §6 п.2, п.5) |
-| Mobile: сериализация query | `buildCursorAdsQueryParams`, только согласованные поля; см. `satib/api/ads/adsApi.ts` |
+| Mobile: сериализация query | `buildCursorAdsQueryParams`; **`sort` по умолчанию не отправляется** (стейдж: 400 `property sort should not exist`). Включить после whitelist на API: **`EXPO_PUBLIC_SATIB_ADS_PUBLIC_LIST_SORT=1`** в `.env` / EAS. |
 | Mobile: разбор 400 | `parseSearchAdsListValidationError` + Jest `parseSearchAdsListValidationError.test.ts`, `searchAdsListValidation.contract.test.ts` |
 
 **Sign-off (docs):** требование «неизвестный `sort` → 400» зафиксировано в §3–§4; после появления staging API команда обновляет таблицу выше (дата, окружение, пример ответа).

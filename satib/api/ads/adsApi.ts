@@ -192,6 +192,15 @@ export type GetMyAdsParams = {
 /** Сортировка публичных лент (`/ads`, `/search/ads`) — тот же enum, что у `getMyAds.sort` (см. backend-handoff-search-ads-query). */
 export type PublicAdsListSort = NonNullable<GetMyAdsParams['sort']>;
 
+/**
+ * Пока DTO публичных лент на стейдже не принимает `sort`, NestJS отдаёт 400:
+ * `property sort should not exist`. После whitelist на API — выставить в `.env`:
+ * `EXPO_PUBLIC_SATIB_ADS_PUBLIC_LIST_SORT=1`.
+ */
+export function publicCursorAdsQueryShouldSendSort(): boolean {
+  return String(process.env.EXPO_PUBLIC_SATIB_ADS_PUBLIC_LIST_SORT ?? '').trim() === '1';
+}
+
 export type GetAdsParams = {
   categoryId?: string;
   userId?: string;
@@ -222,7 +231,7 @@ export function buildCursorAdsQueryParams(params: GetAdsParams): Record<string, 
   if (params.userId != null && params.userId !== '') q.userId = params.userId;
   if (params.cursor != null && params.cursor !== '') q.cursor = params.cursor;
   if (params.limit != null && Number.isFinite(params.limit)) q.limit = params.limit;
-  if (params.sort != null) q.sort = params.sort;
+  if (publicCursorAdsQueryShouldSendSort() && params.sort != null) q.sort = params.sort;
   if (params.minPrice != null && Number.isFinite(params.minPrice)) q.minPrice = params.minPrice;
   if (params.maxPrice != null && Number.isFinite(params.maxPrice)) q.maxPrice = params.maxPrice;
   if (params.location != null && params.location.trim() !== '') q.location = params.location.trim();

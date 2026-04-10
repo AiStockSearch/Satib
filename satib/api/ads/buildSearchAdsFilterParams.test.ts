@@ -101,7 +101,40 @@ describe('stableSearchAdsFilterKey', () => {
 });
 
 describe('buildCursorAdsQueryParams', () => {
-  it('includes filter fields and omits undefined', () => {
+  const SORT_ENV = 'EXPO_PUBLIC_SATIB_ADS_PUBLIC_LIST_SORT';
+  let prev: string | undefined;
+
+  beforeEach(() => {
+    prev = process.env[SORT_ENV];
+  });
+
+  afterEach(() => {
+    if (prev === undefined) delete process.env[SORT_ENV];
+    else process.env[SORT_ENV] = prev;
+  });
+
+  it('omits sort by default (API may reject unknown query keys)', () => {
+    delete process.env[SORT_ENV];
+    const q = buildCursorAdsQueryParams({
+      categoryId: 'c1',
+      limit: 20,
+      sort: 'date_desc',
+      minPrice: 100,
+      location: 'X',
+      exchangeOnly: true,
+    });
+    expect(q.sort).toBeUndefined();
+    expect(q).toEqual({
+      categoryId: 'c1',
+      limit: 20,
+      minPrice: 100,
+      location: 'X',
+      exchangeOnly: true,
+    });
+  });
+
+  it('includes sort when EXPO_PUBLIC_SATIB_ADS_PUBLIC_LIST_SORT=1', () => {
+    process.env[SORT_ENV] = '1';
     const q = buildCursorAdsQueryParams({
       categoryId: 'c1',
       limit: 20,

@@ -2,6 +2,7 @@ import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
 import { adsApi } from '@/api/ads';
+import { publicCursorAdsQueryShouldSendSort } from '@/api/ads/adsApi';
 import { stableSearchAdsFilterKey, type SearchAdsFilterParams } from '@/api/ads/buildSearchAdsFilterParams';
 
 import type { HomeSectionItem } from '../Home.types';
@@ -54,10 +55,15 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
     return undefined;
   }, [sortId]);
 
+  const sortQueryKeySegment = useMemo(() => {
+    if (!publicCursorAdsQueryShouldSendSort()) return 'none';
+    return backendSort ?? 'none';
+  }, [backendSort]);
+
   const featuredQuery = useQuery({
     queryKey: scopeCategoryId
-      ? ['home', 'featured', 'scoped', scopeCategoryId, settings.market, settings.locale, backendSort ?? 'none', adsFilterKey]
-      : ['home', 'featured', settings.market, settings.locale, backendSort ?? 'none', adsFilterKey],
+      ? ['home', 'featured', 'scoped', scopeCategoryId, settings.market, settings.locale, sortQueryKeySegment, adsFilterKey]
+      : ['home', 'featured', settings.market, settings.locale, sortQueryKeySegment, adsFilterKey],
     queryFn: () =>
       scopeCategoryId
         ? adsApi
@@ -79,8 +85,8 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
 
   const adsFeedQuery = useInfiniteQuery({
     queryKey: scopeCategoryId
-      ? ['home', 'ads-feed', 'scoped', scopeCategoryId, settings.market, settings.locale, backendSort ?? 'none', adsFilterKey]
-      : ['home', 'ads-feed', settings.market, settings.locale, backendSort ?? 'none', adsFilterKey],
+      ? ['home', 'ads-feed', 'scoped', scopeCategoryId, settings.market, settings.locale, sortQueryKeySegment, adsFilterKey]
+      : ['home', 'ads-feed', settings.market, settings.locale, sortQueryKeySegment, adsFilterKey],
     initialPageParam: undefined as string | undefined,
     queryFn: ({ pageParam }) =>
       adsApi.searchAds({

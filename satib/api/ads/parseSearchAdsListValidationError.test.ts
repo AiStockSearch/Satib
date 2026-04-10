@@ -37,4 +37,16 @@ describe('parseSearchAdsListValidationError', () => {
       parseSearchAdsListValidationError(axiosLike400({ statusCode: 400, message: 'something else' }))
     ).toBe('UNKNOWN_VALIDATION');
   });
+
+  it('maps NestJS array message property sort should not exist', () => {
+    expect(
+      parseSearchAdsListValidationError(
+        axiosLike400({
+          statusCode: 400,
+          message: ['property sort should not exist'],
+          error: 'Bad Request',
+        })
+      )
+    ).toBe('SORT_QUERY_REJECTED');
+  });
 });
