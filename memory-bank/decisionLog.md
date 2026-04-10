@@ -1,8 +1,12 @@
 # Decision Log
 
-**Updated**: 2026-04-10 (R&D chat-dialog-messages-incremental-search)  
+**Updated**: 2026-04-10 (R&D chat-unblock-composer-archive)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### R&D (2026-04-10) — `chat-unblock-composer-archive`
+
+- **R&D:** `memory-bank/creative/rnd-chat-unblock-composer-archive-2026-04-10.md` — **conclusion:** целевой SoT — поле **`blockedByMe`** (или эквивалент) в **`ChatListItemDto`** + маппинг в UI; до бэкенда — переходный **React Query cache** после block/unblock; меню Block↔Unblock; композер только если не `blockedByMe`; архив после блока — **отдельная CTA** (не автоматически), пока продукт не решит иначе; отдельный GET статуса блокировки не нужен при наличии поля в DTO.
 
 ### R&D (2026-04-10) — `chat-dialog-messages-incremental-search`
 

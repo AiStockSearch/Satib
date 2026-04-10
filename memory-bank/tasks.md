@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-10 (`/build` — **chat-dialog-local-message-search-build**)
+**Updated**: 2026-04-10 (`/rnd` — **chat-unblock-composer-archive**)
 
 ## Archived (2026-04-06)
 
@@ -213,6 +213,11 @@
 ---
 
 ## Active Tasks (This Sprint)
+
+- [ ] **R&D → /build: чат — разблокировка, скрытие композера при блокировке, архив** [task_id: `chat-unblock-composer-archive-2026-04-10`; /rnd 2026-04-10; Level 2]
+  - **R&D:** `memory-bank/creative/rnd-chat-unblock-composer-archive-2026-04-10.md` (**conclusion:** SoT — `blockedByMe` в DTO списка/детали; interim — RQ cache; меню Block↔Unblock; условный композер; archive — отдельная CTA после блока)
+  - **Handoff (backend):** расширить `ChatListItemDto` полем блокировки «я заблокировал peer» (см. R&D § Option 2); до релиза — клиентский cache-only режим с ограничениями cold start
+  - **Follow-up эпика чатов:** микротаска уровня **CH-M16** (после согласования с RFC) или отдельный мини-эпик
 
 - [x] **R&D: матрица состояний экрана «Мои сообщения» (Chats hub)** [task_id: `chats-my-messages-screen-states-2026-04-10`; /rnd 2026-04-10; Level 1 — docs]
   - **R&D:** `memory-bank/creative/rnd-chats-my-messages-screen-states-2026-04-10.md` (**conclusion:** Option 3 — код как SoT + gap-лист UX для empty/loading/error на хабе и бейджа unread)
