@@ -14,7 +14,7 @@
 ### Execution queue (`/build` по одному шагу)
 
 1. **LI18N-D1** — ✅ Хуки «custom text» (`[i18n, i18n.locale]`): Home / HomeSubcategories / Details / About / ChatDialog / Notifications — уже в дереве; без доп. правок в этой сессии.
-2. **LI18N-D2** — ✅ `useCreateListingCustomText.ts` (все блоки → **`[i18n, i18n.locale]`**); ✅ `useReviewsHubFlow.ts` (`reportReasons`, `deleteConfirmCopy`, `reviewActions`, `summarySubtitle`/`summaryHint`, `viewProps` + `onSelectReviewAction`).
+2. **LI18N-D2** — ✅ `useCreateListingCustomText.ts` (все блоки → **`[i18n, i18n.locale]`**); ✅ `useReviewsHubFlow.ts` — остальные блоки + **доп. `/build` 2026-04-11:** **`summaryReviewsCountLabel`**, **`overlayCopy`** (deps: добавлен **`i18n.locale`**, ранее был только **`i18n`**).
 3. **LI18N-D3** — ✅ Connected + advertisement hooks (см. список в п.2 плана выше) + **`useAdvertisementSortLabels`** (`Pick<I18n, '_' | 'locale'>`).
 4. **LI18N-D4** — ✅ `SortingModal.connected.tsx`, `ListingPreviewWizard/connected.tsx`.
 5. **LI18N-T1** — ✅ `satib/screens/Home/hooks/__tests__/useHomeCustomText.test.tsx` (`vmCopy.title` ru/en). Gate (выборочно): Jest на этом файле + `useAdvertisementSortLabels` + Reviews/Favorites — green.
