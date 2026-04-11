@@ -1,5 +1,6 @@
 import React from 'react';
 import { ActivityIndicator, Dimensions, FlatList, Keyboard, TextInput, View } from 'react-native';
+import { useLingui } from '@lingui/react';
 import { useTheme } from '@shopify/restyle';
 
 import { ModalAppHeader, ModalOptionRow, ModalState } from '@/components/Molecules/Modal';
@@ -38,6 +39,7 @@ export function SearchableListModalScreen({
   submitButtonTestID,
   searchInputTestID,
 }: SearchableListModalScreenProps) {
+  const { i18n } = useLingui();
   const theme = useTheme<AppRestyleTheme>();
   const styles = React.useMemo(() => createSearchableListModalStyles(theme.colors), [theme.colors]);
 
@@ -181,6 +183,7 @@ export function SearchableListModalScreen({
           <FlatList
             testID="searchable-list-modal-list"
             data={listItems}
+            extraData={i18n.locale}
             style={[styles.list, { maxHeight: listMaxHeight }]}
             keyExtractor={keyExtractor}
             renderItem={renderItem}

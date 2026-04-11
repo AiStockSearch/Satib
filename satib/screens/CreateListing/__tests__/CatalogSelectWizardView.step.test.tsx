@@ -20,6 +20,7 @@ import {
   type ListingWizardCategoryNode,
   type ListingWizardCategorySegment,
 } from '@/features/listing-wizard';
+import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { renderWithRestyle } from '@/test-utils/renderWithRestyle';
 
 import { ListingWizardCategoryPickersProvider } from '@/components/Organisms/ListingWizardCategoryPickers';
@@ -88,23 +89,25 @@ function renderStep0(extra: ExtraProps = {}) {
   const treeRoot = extra.categoryTreeRoot !== undefined ? extra.categoryTreeRoot : SAMPLE_TREE;
 
   const result = renderWithRestyle(
-    <ListingWizardCategoryPickersProvider
-      categoryTreeRoot={treeRoot}
-      treeLoading={extra.treeLoading ?? false}
-      treeError={extra.treeError ?? false}
-      categoryPath={categoryPath}
-      pickerCloseSignal={extra.pickerCloseSignal ?? 0}
-      onPickerOpenChange={onPickerOpenChange}
-      onSelectLeafPath={onSelectLeafPath}
-      onOpenSlotBlocked={onOpenSlotBlocked}
-      modalSlot0Title={MOCK_COPY.modalSlot0Title}
-      modalSlot1Title={MOCK_COPY.modalSlot1Title}
-      modalSlot2Title={MOCK_COPY.modalSlot2Title}
-      closeLabel={MOCK_COPY.closeLabel}
-      searchPlaceholder={MOCK_COPY.categoryModalSearchPlaceholder}
-    >
-      <CatalogSelectWizard {...stepProps} />
-    </ListingWizardCategoryPickersProvider>,
+    <LinguiProvider>
+      <ListingWizardCategoryPickersProvider
+        categoryTreeRoot={treeRoot}
+        treeLoading={extra.treeLoading ?? false}
+        treeError={extra.treeError ?? false}
+        categoryPath={categoryPath}
+        pickerCloseSignal={extra.pickerCloseSignal ?? 0}
+        onPickerOpenChange={onPickerOpenChange}
+        onSelectLeafPath={onSelectLeafPath}
+        onOpenSlotBlocked={onOpenSlotBlocked}
+        modalSlot0Title={MOCK_COPY.modalSlot0Title}
+        modalSlot1Title={MOCK_COPY.modalSlot1Title}
+        modalSlot2Title={MOCK_COPY.modalSlot2Title}
+        closeLabel={MOCK_COPY.closeLabel}
+        searchPlaceholder={MOCK_COPY.categoryModalSearchPlaceholder}
+      >
+        <CatalogSelectWizard {...stepProps} />
+      </ListingWizardCategoryPickersProvider>
+    </LinguiProvider>,
   );
   return { ...result, onTitleChange, onTreeRetry, onPickerOpenChange, onSelectLeafPath, stepProps };
 }
@@ -145,34 +148,36 @@ describe('CatalogSelectWizard', () => {
   it('shows character count from controlled title prop', () => {
     function Root({ title: t }: { title: string }) {
       return (
-        <ListingWizardCategoryPickersProvider
-          categoryTreeRoot={SAMPLE_TREE}
-          treeLoading={false}
-          treeError={false}
-          categoryPath={[]}
-          pickerCloseSignal={0}
-          onPickerOpenChange={jest.fn()}
-          onSelectLeafPath={jest.fn()}
-          onOpenSlotBlocked={jest.fn()}
-          modalSlot0Title={MOCK_COPY.modalSlot0Title}
-          modalSlot1Title={MOCK_COPY.modalSlot1Title}
-          modalSlot2Title={MOCK_COPY.modalSlot2Title}
-          closeLabel={MOCK_COPY.closeLabel}
-          searchPlaceholder={MOCK_COPY.categoryModalSearchPlaceholder}
-        >
-          <CatalogSelectWizard
-            title={t}
-            onTitleChange={jest.fn()}
-            categoryPath={[]}
+        <LinguiProvider>
+          <ListingWizardCategoryPickersProvider
             categoryTreeRoot={SAMPLE_TREE}
             treeLoading={false}
             treeError={false}
-            onTreeRetry={jest.fn()}
-            copy={MOCK_COPY}
-            titleMaxLen={LISTING_WIZARD_TITLE_MAX_LEN}
-            titleMinLen={LISTING_WIZARD_TITLE_MIN_LEN}
-          />
-        </ListingWizardCategoryPickersProvider>
+            categoryPath={[]}
+            pickerCloseSignal={0}
+            onPickerOpenChange={jest.fn()}
+            onSelectLeafPath={jest.fn()}
+            onOpenSlotBlocked={jest.fn()}
+            modalSlot0Title={MOCK_COPY.modalSlot0Title}
+            modalSlot1Title={MOCK_COPY.modalSlot1Title}
+            modalSlot2Title={MOCK_COPY.modalSlot2Title}
+            closeLabel={MOCK_COPY.closeLabel}
+            searchPlaceholder={MOCK_COPY.categoryModalSearchPlaceholder}
+          >
+            <CatalogSelectWizard
+              title={t}
+              onTitleChange={jest.fn()}
+              categoryPath={[]}
+              categoryTreeRoot={SAMPLE_TREE}
+              treeLoading={false}
+              treeError={false}
+              onTreeRetry={jest.fn()}
+              copy={MOCK_COPY}
+              titleMaxLen={LISTING_WIZARD_TITLE_MAX_LEN}
+              titleMinLen={LISTING_WIZARD_TITLE_MIN_LEN}
+            />
+          </ListingWizardCategoryPickersProvider>
+        </LinguiProvider>
       );
     }
     const { getByText, rerender } = renderWithRestyle(<Root title='abc' />);
@@ -234,34 +239,36 @@ describe('CatalogSelectWizard', () => {
 
     function Root({ sig }: { sig: number }) {
       return (
-        <ListingWizardCategoryPickersProvider
-          categoryTreeRoot={SAMPLE_TREE}
-          treeLoading={false}
-          treeError={false}
-          categoryPath={[]}
-          pickerCloseSignal={sig}
-          onPickerOpenChange={onPickerOpenChange}
-          onSelectLeafPath={jest.fn()}
-          onOpenSlotBlocked={jest.fn()}
-          modalSlot0Title={MOCK_COPY.modalSlot0Title}
-          modalSlot1Title={MOCK_COPY.modalSlot1Title}
-          modalSlot2Title={MOCK_COPY.modalSlot2Title}
-          closeLabel={MOCK_COPY.closeLabel}
-          searchPlaceholder={MOCK_COPY.categoryModalSearchPlaceholder}
-        >
-          <CatalogSelectWizard
-            title=''
-            onTitleChange={jest.fn()}
-            categoryPath={[]}
+        <LinguiProvider>
+          <ListingWizardCategoryPickersProvider
             categoryTreeRoot={SAMPLE_TREE}
             treeLoading={false}
             treeError={false}
-            onTreeRetry={jest.fn()}
-            copy={MOCK_COPY}
-            titleMaxLen={LISTING_WIZARD_TITLE_MAX_LEN}
-            titleMinLen={LISTING_WIZARD_TITLE_MIN_LEN}
-          />
-        </ListingWizardCategoryPickersProvider>
+            categoryPath={[]}
+            pickerCloseSignal={sig}
+            onPickerOpenChange={onPickerOpenChange}
+            onSelectLeafPath={jest.fn()}
+            onOpenSlotBlocked={jest.fn()}
+            modalSlot0Title={MOCK_COPY.modalSlot0Title}
+            modalSlot1Title={MOCK_COPY.modalSlot1Title}
+            modalSlot2Title={MOCK_COPY.modalSlot2Title}
+            closeLabel={MOCK_COPY.closeLabel}
+            searchPlaceholder={MOCK_COPY.categoryModalSearchPlaceholder}
+          >
+            <CatalogSelectWizard
+              title=''
+              onTitleChange={jest.fn()}
+              categoryPath={[]}
+              categoryTreeRoot={SAMPLE_TREE}
+              treeLoading={false}
+              treeError={false}
+              onTreeRetry={jest.fn()}
+              copy={MOCK_COPY}
+              titleMaxLen={LISTING_WIZARD_TITLE_MAX_LEN}
+              titleMinLen={LISTING_WIZARD_TITLE_MIN_LEN}
+            />
+          </ListingWizardCategoryPickersProvider>
+        </LinguiProvider>
       );
     }
 

@@ -1,3 +1,4 @@
+import { useLingui } from '@lingui/react';
 import { useTheme } from '@shopify/restyle';
 import React, { ComponentType, JSXElementConstructor, memo, ReactElement, useMemo } from 'react';
 import { FlatList, FlatListProps, StyleSheet, View } from 'react-native';
@@ -34,6 +35,7 @@ export const SettingsFlatListScreen = memo(function SettingsFlatListScreen({
   listHeaderComponent,
   listFooterComponent,
 }: SettingsFlatListScreenProps) {
+  const { i18n } = useLingui();
   const { colors } = useTheme<AppRestyleTheme>();
   const contentBottomPadding = useMemo(() => {
     const paddingExtra = extraBottomPadding ?? vs(24);
@@ -80,6 +82,7 @@ export const SettingsFlatListScreen = memo(function SettingsFlatListScreen({
 
       <FlatList
         data={data}
+        extraData={i18n.locale}
         keyExtractor={(x) => keyExtractor(x)}
         showsVerticalScrollIndicator={false}
         renderItem={renderItem}

@@ -3,6 +3,7 @@ import React from 'react';
 import { Text, View } from 'react-native';
 import { fireEvent, render } from '@testing-library/react-native';
 
+import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { appRestyleThemeLight } from '@/theme/restyleTheme';
 
 import { SettingsFlatListScreen } from './SettingsFlatListScreen';
@@ -19,6 +20,10 @@ jest.mock('@/wrapper/AppHeader', () => ({
     return <MockText testID='mock-app-header'>AppHeader</MockText>;
   },
 }));
+
+function renderWithLingui(ui: React.ReactElement) {
+  return render(<LinguiProvider>{ui}</LinguiProvider>);
+}
 
 jest.mock('@/components/Molecules/SettingsDescriptionText', () => ({
   SettingsDescriptionText: (props: unknown) => {
@@ -38,7 +43,7 @@ describe('SettingsFlatListScreen', () => {
 
   it('renders header and list items', () => {
     const onPressBack = jest.fn();
-    const { getByTestId } = render(
+    const { getByTestId } = renderWithLingui(
       <SettingsFlatListScreen
         screenBg={SCREEN_BG}
         headerTitle='Title'
@@ -60,7 +65,7 @@ describe('SettingsFlatListScreen', () => {
   });
 
   it('renders default description header when description is provided', () => {
-    render(
+    renderWithLingui(
       <SettingsFlatListScreen
         screenBg={SCREEN_BG}
         headerTitle='Title'
@@ -78,7 +83,7 @@ describe('SettingsFlatListScreen', () => {
   });
 
   it('uses custom listHeaderComponent instead of default description header', () => {
-    const { getByTestId, queryByTestId } = render(
+    const { getByTestId, queryByTestId } = renderWithLingui(
       <SettingsFlatListScreen
         screenBg={SCREEN_BG}
         headerTitle='Title'
@@ -98,7 +103,7 @@ describe('SettingsFlatListScreen', () => {
 
   it('supports item interactions from renderItem', () => {
     const onPressItem = jest.fn();
-    const { getByTestId } = render(
+    const { getByTestId } = renderWithLingui(
       <SettingsFlatListScreen
         screenBg={SCREEN_BG}
         headerTitle='Title'
@@ -119,7 +124,7 @@ describe('SettingsFlatListScreen', () => {
   });
 
   it('renders separator and footer spacers when configured', () => {
-    const { UNSAFE_getAllByType } = render(
+    const { UNSAFE_getAllByType } = renderWithLingui(
       <SettingsFlatListScreen
         screenBg={SCREEN_BG}
         headerTitle='Title'

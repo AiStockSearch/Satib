@@ -1,3 +1,4 @@
+import { useLingui } from '@lingui/react';
 import { useTheme } from '@shopify/restyle';
 import React, { memo, useMemo } from 'react';
 import { FlatList, Pressable, StyleSheet } from 'react-native';
@@ -18,6 +19,7 @@ export const CategoryFiltersMapPickerLocationModal = memo(function CategoryFilte
   onSelectOption,
   testID = 'category-map-picker-location-modal',
 }: CategoryFiltersMapPickerLocationModalProps) {
+  const { i18n } = useLingui();
   const { colors } = useTheme<AppRestyleTheme>();
   const themed = useMemo(
     () =>
@@ -55,6 +57,7 @@ export const CategoryFiltersMapPickerLocationModal = memo(function CategoryFilte
         </Typography>
         <FlatList
           data={options}
+          extraData={i18n.locale}
           keyExtractor={(item) => item}
           keyboardShouldPersistTaps="handled"
           renderItem={({ item }) => (

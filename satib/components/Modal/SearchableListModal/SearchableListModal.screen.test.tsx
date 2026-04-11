@@ -2,6 +2,7 @@ import React from 'react';
 import { Keyboard } from 'react-native';
 import { fireEvent } from '@testing-library/react-native';
 
+import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { renderWithRestyle } from '@/test-utils/renderWithRestyle';
 
 import { SearchableListModalScreen } from './SearchableListModal.screen';
@@ -54,7 +55,11 @@ describe('SearchableListModalScreen focus behavior', () => {
     const dismissSpy = jest.spyOn(Keyboard, 'dismiss').mockImplementation(() => undefined);
     const onToggleItem = jest.fn();
     const props = buildProps({ onToggleItem });
-    const { getByTestId } = renderWithRestyle(<SearchableListModalScreen {...props} />);
+    const { getByTestId } = renderWithRestyle(
+      <LinguiProvider>
+        <SearchableListModalScreen {...props} />
+      </LinguiProvider>,
+    );
 
     fireEvent(getByTestId('search-input'), 'focus');
     fireEvent.press(getByTestId('option-a'));
@@ -68,7 +73,11 @@ describe('SearchableListModalScreen focus behavior', () => {
     const dismissSpy = jest.spyOn(Keyboard, 'dismiss').mockImplementation(() => undefined);
     const onSubmit = jest.fn();
     const props = buildProps({ onSubmit });
-    const { getByTestId } = renderWithRestyle(<SearchableListModalScreen {...props} />);
+    const { getByTestId } = renderWithRestyle(
+      <LinguiProvider>
+        <SearchableListModalScreen {...props} />
+      </LinguiProvider>,
+    );
 
     fireEvent(getByTestId('search-input'), 'focus');
     fireEvent.press(getByTestId('submit-button'));

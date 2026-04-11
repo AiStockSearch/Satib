@@ -1,5 +1,6 @@
 import React, { memo, useCallback, useMemo } from 'react';
 import { FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { useLingui } from '@lingui/react';
 
 import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
 import { Typography } from '@/components/Typography';
@@ -21,6 +22,7 @@ export const NotificationsSettingsView = memo(function NotificationsSettingsView
   onPressBack,
   onToggle,
 }: NotificationsSettingsViewProps) {
+  const { i18n } = useLingui();
   const themedStyles = useMemo(
     () =>
       StyleSheet.create({
@@ -63,7 +65,7 @@ export const NotificationsSettingsView = memo(function NotificationsSettingsView
       }
       return <NotificationToggleItem item={item.item} onToggle={onToggle} />;
     },
-    [onToggle]
+    [i18n.locale, onToggle]
   );
 
   const keyExtractor = useCallback((item: NotificationsSettingsRow) => {
@@ -81,6 +83,7 @@ export const NotificationsSettingsView = memo(function NotificationsSettingsView
       </Typography>
       <FlatList
         data={rows}
+        extraData={i18n.locale}
         keyExtractor={keyExtractor}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}

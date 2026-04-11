@@ -1,5 +1,6 @@
 import React from 'react';
 import { Dimensions, FlatList, Keyboard, TextInput, View } from 'react-native';
+import { useLingui } from '@lingui/react';
 import { useTheme } from '@shopify/restyle';
 
 import { ModalAppHeader, ModalOptionRow, ModalState } from '@/components/Molecules/Modal';
@@ -28,6 +29,7 @@ export function CategoryTreeSearchModalScreen({
   headerTestIDPrefix,
   searchInputTestID,
 }: CategoryTreeSearchModalScreenProps) {
+  const { i18n } = useLingui();
   const theme = useTheme<AppRestyleTheme>();
   const styles = React.useMemo(() => createSearchableModalStyles(theme.colors), [theme.colors]);
 
@@ -127,6 +129,7 @@ export function CategoryTreeSearchModalScreen({
           <FlatList
             testID='category-tree-search-modal-list'
             data={rows}
+            extraData={i18n.locale}
             style={[styles.list, { maxHeight: listMaxHeight }]}
             keyExtractor={keyExtractor}
             renderItem={renderItem}
