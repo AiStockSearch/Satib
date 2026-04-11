@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-11 — **`color-theme-accessibility-skill-device-phase-2026-04-11`** — *(ARCHIVED)* **`memory-bank/archive/2026-04-11T2125-color-theme-accessibility-skill-device-phase-2026-04-11/README.md`** **|** **`lingui-locale-realtime-reactivity`** + **`android-details-ui-parity`** — *(ARCHIVED 2026-04-11)* — см. **`memory-bank/archive/2026-04-11T2100-lingui-locale-realtime-reactivity-2026-04-11/README.md`** и **`memory-bank/archive/2026-04-11T2115-android-details-ui-parity-2026-04-11/README.md`**
+**Updated**: 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`** закрыт (`tasks.md` housekeeping) **|** **`color-theme-accessibility-skill-device-phase-2026-04-11`** — *(ARCHIVED)* **`memory-bank/archive/2026-04-11T2125-color-theme-accessibility-skill-device-phase-2026-04-11/README.md`** **|** **`lingui-locale-realtime-reactivity`** + **`android-details-ui-parity`** — *(ARCHIVED 2026-04-11)* — см. **`memory-bank/archive/2026-04-11T2100-lingui-locale-realtime-reactivity-2026-04-11/README.md`** и **`memory-bank/archive/2026-04-11T2115-android-details-ui-parity-2026-04-11/README.md`**
 
 ## Закрыто — `lingui-locale-realtime-reactivity` *(ARCHIVED 2026-04-11)*
 
@@ -755,8 +755,8 @@
   - `/build` MODALS-M3
   - `/build` MODALS-M4
 
-- [ ] **Satib screens: найти и изолировать screen-local модалки (вынести из `screens/*` в `components/Modal` или колокированные компоненты) + Cosmos матрица**  
-  [task_id: `satib-screens-inline-modals-isolation-2026-04-09`; PLAN 2026-04-09; Level 2]
+- [x] **Satib screens: найти и изолировать screen-local модалки (вынести из `screens/*` в `components/Modal` или колокированные компоненты) + Cosmos матрица**  
+  [task_id: `satib-screens-inline-modals-isolation-2026-04-09`; PLAN 2026-04-09; Level 2] — **`/build` 2026-04-11:** дубликат черновика **INLINE-MODALS-M2** `[ ]` убран из `tasks.md`; микротаски **M1–M5** — **[x]**; переносов кода не требуется (см. таблицу M1 + **N/A** M3–M5).
   - **Problem:** в `satib/screens/*` встречаются “модальные” UI-узлы/оркестрация (шиты/диалоги/подтверждения), которые:
     - живут внутри экранов как screen-local реализация,
     - сложно переиспользовать,
@@ -792,12 +792,6 @@
     | `Settings` | `satib/screens/Settings/Settings.connected.tsx` | orchestration only | — | via screen integration fixture | via screen tests | no changes |
     | `EditContacts` | `satib/screens/EditContacts/EditContacts.connected.tsx` | orchestration only | — | via modal fixtures | via screen tests | no changes |
     | `RequisitesSettings` | `satib/screens/RequisitesSettings/useRequisitesSettingsFlow.ts` | orchestration only | — | via modal fixtures | via screen tests | no changes |
-
-  - [ ] **INLINE-MODALS-M2** Классификация и правила переноса (decision-by-convention):
-    - `reusable=true` → перенос в `satib/components/Modal/<Name>/` (по правилам колокации: `*.tsx`, `*.fixture.tsx`, `*.test.tsx`, `index.ts`);
-    - `reusable=false` → перенос в `satib/screens/<Screen>/components/<Name>/` (как компонент, не inline в screen);
-    - определить “публичный API” модалки (props + `testIDPrefix`), без deep-import в internals других features.
-    **DoD:** для каждого элемента таблицы указан target location и минимальный контракт props/testID.
 
   - [x] **INLINE-MODALS-M2** Классификация и правила переноса (decision-by-convention):
     - Решение по результатам M1: **перенос не требуется** — reusable модалки уже в `satib/components/Modal/*`, а screen-only агрегаторы (`AdvertisementScreenModals`, `ReviewsScreenModals`) корректно остаются в `satib/screens/**` как композиция.
