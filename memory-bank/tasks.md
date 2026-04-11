@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-11 (`/build` — **satib-splash-bootsplash-launch-2026-04-10**: **SS-ASSET** [x] верификация; **SS-A4** открыт)
+**Updated**: 2026-04-11 (`/build` — регрессия: **expo config** + **Jest** `createProfileLogoutHandler`; splash **SS-A4** открыт)
 
 ## Archived (2026-04-06)
 
@@ -62,13 +62,13 @@
   - **Reflection:** `memory-bank/reflection/reflection-category-filters-map-picker-validation-2026-04-10.md`
   - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-category-filters-map-picker-validation-2026-04-10.md`
 
-- [x] **Crystal / a11y: канвас навигации + Auth SMS + маркетинг «Контакты» + PhoneField** [task_id: `crystal-theme-nav-canvas-contacts-a11y-2026-04-10`; Level 2]
+- [x] **Crystal / a11y: канвас навигации + Auth SMS + маркетинг «Контакты» + PhoneField** *(ARCHIVED)* [task_id: `crystal-theme-nav-canvas-contacts-a11y-2026-04-10`; Level 2]
+  - **Archive:** `memory-bank/archive/2026-04-10T1840-crystal-theme-nav-canvas-contacts-a11y-2026-04-10/README.md`
   - **Reflection:** `memory-bank/reflection/reflection-crystal-theme-nav-canvas-contacts-a11y-2026-04-10.md`
   - **ADR:** `memory-bank/decisions/adr-20260410-crystal-theme-navigation-canvas-alignment.md`
   - **R&D:** `memory-bank/creative/rnd-crystal-theme-nav-canvas-contacts-a11y-2026-04-10.md`
   - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-crystal-theme-nav-canvas-contacts-a11y-2026-04-10.md`
   - **RFC (context):** `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md`
-  - **Код:** `satib/navigation/AuthNavigator.tsx`, `AppNavigator.tsx`, `RootNavigator.tsx`; `satib/wrapper/AppWrapper.tsx` (`ThemedAppShell`); `SignInSmsStart.screen.tsx`, `SignInSmsConfirm.screen.tsx`; `PhoneField.tsx`; `restyleTheme.ts` (`marketingContacts*`); `MarketingContactsRow.tsx`, `MarketingContactsBlock.tsx`
 
 
 ## Reflect complete (2026-04-05)
@@ -235,6 +235,7 @@
   - **`/build` 2026-04-10 (SS-A1–A3):** ассеты **easyappicon** (`playstore-icon.png` → `icon.png`/`splash-icon.png`/`favicon.png`; `ic_launcher_foreground` → `android-icon-foreground.png`; derived monochrome + `notification-icon.png`); `app.config.ts` — плагины **`expo-splash-screen`** (light + `dark.backgroundColor` `#121212`) и **`expo-notifications`** (`icon` + `color`); adaptive icon — `backgroundColor` `#ffffff`, убран `backgroundImage`; smoke: `pnpm exec expo config --type public` OK. **Волна B** (`react-native-bootsplash`) — не делалась (по плану опционально).
   - **`/build` 2026-04-11 (утро):** после R&D `rnd-react-native-bootsplash-splash-launch-screen-2026-04-11.md` — **Option 1** подтверждён; **SS-B1** отложен. Gate: Jest `createProfileLogoutHandler.test.ts` + `expo config --type public` — OK (код без правок).
   - **`/build` 2026-04-11 (очередь SS-ASSET):** сверка с `easyappicon-icons-1775839689644` + `expo config --type public` — см. пункт **6** в **`### /plan` 2026-04-11**; правок в `satib/` нет.
+  - **`/build` 2026-04-11 (регрессия):** повторный gate **`expo config --type public`** + **`jest createProfileLogoutHandler.test.ts`** (3/3) — green; изменений по splash нет.
   - **Терминология:** *Launch Screen* (iOS) и *Splash Screen* (Android 12+ API) — **нативный** первый кадр до JS; *prelaunch* в продуктовом смысле = этот кадр + политика скрытия в JS (сейчас привязана к **шрифтам**, не к Firebase/навигации).
 
   ### Решение по умолчанию (рекомендация плана)
@@ -2052,6 +2053,8 @@
 - [ ] [medium] [discovered-by: reflect 2026-04-10] **Crystal residual:** заменить оставшиеся использования **`HOME_HEADER_CHROME_BG`** (например `HowToOrderContent`, `ListingDetailsHeroSection`) на **`useTheme<AppRestyleTheme>()`** / семантические токены канваса. Scope: `mobile`.
 
 - [ ] [low] [discovered-by: reflect 2026-04-10] **NavigationContainer theme:** выровнять **`NavigationContainer`** `theme` (React Navigation Default/Dark) с желаемым Crystal / status-bar поведением, чтобы не было визуальных расхождений с `AppRestyleProvider`. Scope: `mobile`.
+
+- [ ] [low] [discovered-by: archive 2026-04-10] **Navigation DRY:** вынести общий хук или helper для **`screenOptions`** с **`contentStyle: { backgroundColor: colors.backgroundRegular }`** (сейчас повторяется в нескольких стеках **`AppNavigator`**). Scope: `mobile` | `dx`.
 
 - [x] [medium] [discovered-by: rnd 2026-04-10] [resolved: build 2026-04-10] [follow-up: `/build` 2026-04-11 — **SS-ASSET** верифицирован; **SS-A4** открыт] **Brand assets (easyappicon):** интеграция launcher/splash + Android notification icon + prelaunch dark через **`expo-splash-screen`** plugin — см. **`satib-splash-bootsplash-launch-2026-04-10`** (SS-A1–A3). Остаётся smoke на **реальном устройстве** / EAS preview (первый кадр + иконка в шторке). **R&D:** `memory-bank/creative/rnd-easyappicon-notification-splash-prelaunch-android-ios-2026-04-10.md`.
 
