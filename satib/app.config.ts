@@ -58,6 +58,7 @@ const config: ExpoConfig = {
   },
   owner: 'slavagood',
   plugins: [
+    './plugins/withAndroidNdk16kPageSize.js',
     'expo-web-browser',
     'expo-secure-store',
     [
