@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-11 — **`android-details-ui-parity`** + **`lingui-locale-realtime-reactivity`** — **built + reflected**; hub `memory-bank/features/android-details-ui-parity/README.md` **|** Lingui: RFC нет; **R&D** `memory-bank/creative/rnd-lingui-locale-realtime-reactivity-2026-04-11.md` **|** **ADR** `memory-bank/decisions/adr-20260411-lingui-memo-locale-deps-realtime-reactivity.md`
+**Updated**: 2026-04-11 — **`color-theme-accessibility-skill-device-phase-2026-04-11`** — **reflected** (скилл: фаза 4 Devices) **|** **`android-details-ui-parity`** + **`lingui-locale-realtime-reactivity`** — **built + reflected**; hub `memory-bank/features/android-details-ui-parity/README.md` **|** Lingui: RFC нет; **R&D** `memory-bank/creative/rnd-lingui-locale-realtime-reactivity-2026-04-11.md` **|** **ADR** `memory-bank/decisions/adr-20260411-lingui-memo-locale-deps-realtime-reactivity.md`
 
 ## План — `lingui-locale-realtime-reactivity` (Level 2, i18n UX)
 
@@ -22,11 +22,33 @@
 
 **Follow-up (не блокер v1):** списки с `FlatList`/`SectionList`, где `renderItem` замыкает старый текст — проверить `extraData={locale}`; React Query `queryKey` с пользовательскими строками; строки вне Lingui (API, константы).
 
+## Reflect complete (2026-04-11)
+
+- [x] **Скилл Color & Theme Accessibility Review — фаза 4 «Devices»** [task_id: `color-theme-accessibility-skill-device-phase-2026-04-11`; Level 1]
+  - **Reflection:** `memory-bank/reflection/reflection-color-theme-accessibility-skill-device-phase-2026-04-11.md`
+  - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-color-theme-accessibility-skill-device-phase-2026-04-11.md`
+  - **Артефакт:** `.cursor/skills/color-theme-accessibility-review/SKILL.md` (матрица устройств, чеклист, `device_score`, Maestro, отчётность)
+  - **ADR / R&D:** не создавались (Level 1, только процесс)
+
+- [x] **Lingui: реактивность копи при смене `locale` (memo deps)** [task_id: `lingui-locale-realtime-reactivity`; Level 2]
+  - **Reflection:** `memory-bank/reflection/reflection-lingui-locale-realtime-reactivity-2026-04-11.md`
+  - **ADR:** `memory-bank/decisions/adr-20260411-lingui-memo-locale-deps-realtime-reactivity.md`
+  - **R&D:** `memory-bank/creative/rnd-lingui-locale-realtime-reactivity-2026-04-11.md`
+  - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-lingui-locale-realtime-reactivity-2026-04-11.md`
+  - **Код:** `satib/i18n/linguiMemoDeps.ts` + тест; правки deps в хуках/connected; `memory-bank/systemPatterns.md`; `useHomeCustomText.test.tsx`
+
+- [x] **Satib Details: визуальный паритет iOS/Android** [task_id: `android-details-ui-parity`; Level 2]
+  - **Reflection:** `memory-bank/reflection/reflection-android-details-ui-parity-2026-04-11.md`
+  - **ADR:** `memory-bank/decisions/adr-20260411-listing-details-ui-tokens.md`
+  - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-android-details-ui-parity-2026-04-11.md`
+  - **Hub:** `memory-bank/features/android-details-ui-parity/README.md`
+
 ## Done (2026-04-11) — android-details-ui-parity
 
 - [x] **Satib Details: визуальный паритет iOS/Android (палитра → молекулы → организм)** [task_id: `android-details-ui-parity`]
   - **Hub / baseline:** `memory-bank/features/android-details-ui-parity/README.md`
   - **ADR:** `memory-bank/decisions/adr-20260411-listing-details-ui-tokens.md`
+  - **Reflection:** `memory-bank/reflection/reflection-android-details-ui-parity-2026-04-11.md`
   - **Код:** `satib/theme/restyleTheme.ts`, `satib/components/Molecules/ListingDetailsRatingStars/*`, `ListingDetailsSellerSection`, `ListingDetailsAskSection.styles.ts`, `ListingDetailsContent.tsx` + `.fixture.tsx`, `Details.screen.tsx`, `AppHeader.tsx` + `AppHeader.types.ts`, `AppHeaderRightActions.tsx`, `AppHeader.test.tsx`
   - **Gate:** `pnpm --dir satib test` — green
 
@@ -2078,6 +2100,10 @@
 ---
 
 ## Backlog (Future Sprints)
+
+- [ ] [low] [discovered-by: reflect 2026-04-11] **Style guide / docs:** однострочная отсылка из `memory-bank/style-guide.md` к скиллу **Color & Theme Accessibility Review** (фаза 4 — Devices) как канон мультидевайс-приёмки UI. Scope: `product` | `dx`.
+
+- [ ] [low] [discovered-by: reflect 2026-04-11] **Скилл `color-theme-accessibility-review`:** дублировать краткий чеклист фазы 4 в `reference.md` того же скилла (быстрый ctrl+F). Scope: `dx`.
 
 - [x] [high] [discovered-by: rnd 2026-04-11] [resolved: build 2026-04-11] **Lingui: переводы не обновляются при смене языка (real time)** — исправлено: deps **`i18n.locale`** (паттерн **`[i18n, i18n.locale]`**) в перечисленных хуках/connected (**LI18N-D1–D4**); тест **`useHomeCustomText.test.tsx`**. **R&D:** `memory-bank/creative/rnd-lingui-locale-realtime-reactivity-2026-04-11.md`. **Follow-up** (всё ещё вне v1): `FlatList.extraData`, React Query keys, не-Lingui строки — см. план § Follow-up.
 

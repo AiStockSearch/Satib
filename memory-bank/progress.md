@@ -1,4 +1,8 @@
+- 2026-04-11 — **`/reflect` `color-theme-accessibility-skill-device-phase-2026-04-11`:** reflection + cursor proposal; расширение скилла **фаза 4 — Devices** (мультидевайс QA). Код `satib/` не менялся; ADR/R&D не требуются (Level 1).
+
 - 2026-04-11 — **`/reflect` `android-16kb-page-size-elf-alignment-expo-rn-2026-04-11` (phase 1):** reflection + cursor proposal; эпик в Backlog остаётся **`[partial]`** (AAB / bumps `.so` / опц. `buildReactNativeFromSource`). ADR не создавался (Level 1 toolchain).
+
+- 2026-04-11 — **`/reflect`:** **`lingui-locale-realtime-reactivity`** — `memory-bank/reflection/reflection-lingui-locale-realtime-reactivity-2026-04-11.md`; **ADR** `memory-bank/decisions/adr-20260411-lingui-memo-locale-deps-realtime-reactivity.md`; **cursor proposal** `cursor-update-proposal-lingui-locale-realtime-reactivity-2026-04-11.md`; **`decisionLog.md`** обновлён. **`android-details-ui-parity`** — `reflection-android-details-ui-parity-2026-04-11.md` + cursor proposal; **`tasks.md`** § Reflect complete (2026-04-11); **`activeContext.md`** — снят активный build-фокус по этим двум задачам (ожидает опционально **`/archive`**).
 
 - 2026-04-11 — **`/build` `lingui-locale-realtime-reactivity` — LI18N-DX:** **`satib/i18n/linguiMemoDeps.ts`** (`linguiMemoDeps(i18n)` → `[i18n, i18n.locale]`) + **`linguiMemoDeps.test.ts`**; канон задокументирован в **`memory-bank/systemPatterns.md`** (раздел Lingui + memo deps). ESLint — не добавляли. Gate: **`pnpm --dir satib test`** — **364/364** suites, **1572/1572** tests — green.
 

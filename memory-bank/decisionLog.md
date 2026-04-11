@@ -1,13 +1,12 @@
 # Decision Log
 
-**Updated**: 2026-04-11 (`/reflect` android-16kb-page-size-elf-alignment phase 1)  
+**Updated**: 2026-04-11 (`/reflect` color-theme-accessibility-skill-device-phase)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
-### Reflect (2026-04-11) — `android-16kb-page-size-elf-alignment-expo-rn` (phase 1)
+### Process (2026-04-11) — `color-theme-accessibility-skill-device-phase`
 
-- **Reflection:** `memory-bank/reflection/reflection-android-16kb-page-size-elf-alignment-expo-rn-2026-04-11.md` — custom **`withGradleProperties`** + NDK r28; CNG; эпик **partial** до AAB / bumps `.so`.
-- **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-android-16kb-page-size-elf-alignment-expo-rn-2026-04-11.md`
+- **Reflection:** `memory-bank/reflection/reflection-color-theme-accessibility-skill-device-phase-2026-04-11.md` — в скилле **`.cursor/skills/color-theme-accessibility-review/SKILL.md`** закреплена **фаза 4 — Devices** (мультидевайс / паритет iOS/Android после палитры и молекул). Отдельный ADR не создавался (Level 1).
 
 ### R&D (2026-04-11) — `lingui-locale-realtime-reactivity`
 
