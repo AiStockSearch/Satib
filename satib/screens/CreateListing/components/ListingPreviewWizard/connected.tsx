@@ -21,7 +21,7 @@ export function ListingPreviewWizard(props: ListingPreviewWizardProps) {
 
   const previewUnavailableToast = useCallback(() => {
     showBriefHintToast(i18n._(t`Доступно после публикации`));
-  }, [i18n]);
+  }, [i18n, i18n.locale]);
 
   const vm = useMemo(
     () =>
@@ -53,7 +53,7 @@ export function ListingPreviewWizard(props: ListingPreviewWizardProps) {
       askReadOnlyHint: i18n._(t`Доступно после публикации`),
       similarTitle: i18n._(t`Похожие объявления`),
     }),
-    [i18n],
+    [i18n, i18n.locale],
   );
 
   const listingDetailsUiCopy = useMemo(
@@ -98,7 +98,7 @@ export function ListingPreviewWizard(props: ListingPreviewWizardProps) {
       askChatIncomingReadStatus: i18n._(t`Прочитано`),
       similarEmptyMessage: i18n._(t`Похожие объявления пока не отображаются в предпросмотре.`),
     }),
-    [i18n],
+    [i18n, i18n.locale],
   );
 
   const uiState = useMemo(

@@ -143,7 +143,7 @@ export function useReviewsHubFlow({
       few: i18n._(t`отзыва`),
       many: i18n._(t`отзывов`),
     });
-  }, [reviews.length, hasMoreInMeta, i18n]);
+  }, [reviews.length, hasMoreInMeta, i18n, i18n.locale]);
 
   const isInitialLoading =
     awaitingMe ||
@@ -225,7 +225,7 @@ export function useReviewsHubFlow({
       initialLoadingSubtitle: i18n._(t`Это займёт несколько секунд`),
       ...leaveReviewOnEmptyOverlay,
     };
-  }, [activeQuery.error, activeQuery.isError, adIdFromRoute, i18n, isErrorState, isSellerMode, myTab]);
+  }, [activeQuery.error, activeQuery.isError, adIdFromRoute, i18n, i18n.locale, isErrorState, isSellerMode, myTab]);
 
   const onEndReached = useCallback(() => {
     if (activeQuery.hasNextPage && !activeQuery.isFetchingNextPage) {
@@ -430,7 +430,7 @@ export function useReviewsHubFlow({
       primaryLabel: i18n._(t`Удалить`),
       secondaryLabel: i18n._(t`Отмена`),
     };
-  }, [deleteConfirm, i18n]);
+  }, [deleteConfirm, i18n, i18n.locale]);
 
   const reviewActions = useMemo<ReviewActionItem[]>(() => {
     const actions: ReviewActionItem[] = [];
@@ -452,7 +452,7 @@ export function useReviewsHubFlow({
 
     actions.push({ id: 'report', label: i18n._(t`Пожаловаться`), iconName: 'exclamationmark.shield' });
     return actions;
-  }, [i18n, isMySellerContext, isMyBuyerReview, selectedReviewDto, canDeleteMyReply]);
+  }, [i18n, i18n.locale, isMySellerContext, isMyBuyerReview, selectedReviewDto, canDeleteMyReply]);
 
   const onSelectReviewAction = useCallback(
     (actionId: string) => {
@@ -489,6 +489,7 @@ export function useReviewsHubFlow({
       showReviewReplyModal,
       showReviewReportModal,
       i18n,
+      i18n.locale,
       isMyBuyerReview,
       canDeleteMyReply,
     ]
@@ -502,7 +503,7 @@ export function useReviewsHubFlow({
       { id: 'rules', label: i18n._(t`Нарушает правила платформы`) },
       { id: 'other', label: i18n._(t`Другое`) },
     ],
-    [i18n]
+    [i18n, i18n.locale]
   );
 
   const onToggleReviewReportReason = useCallback((reasonId: string) => {
@@ -577,13 +578,13 @@ export function useReviewsHubFlow({
     if (isSellerMode) return i18n._(t`Рейтинг продавца ${sellerName}`);
     if (myTab === 'outgoing') return i18n._(t`Оценки, которые вы ставите продавцам`);
     return i18n._(t`Отзывы покупателей о вас`);
-  }, [i18n, isSellerMode, myTab, sellerName]);
+  }, [i18n, i18n.locale, isSellerMode, myTab, sellerName]);
 
   const summaryHint = useMemo(() => {
     if (isSellerMode) return i18n._(t`Ознакомьтесь с отзывами перед покупкой`);
     if (myTab === 'outgoing') return i18n._(t`Здесь видны только ваши отзывы к продавцам`);
     return i18n._(t`Отвечайте на отзывы, чтобы повысить доверие`);
-  }, [i18n, isSellerMode, myTab]);
+  }, [i18n, i18n.locale, isSellerMode, myTab]);
 
   const viewProps = useMemo<ReviewsViewProps>(
     () => ({
@@ -670,6 +671,7 @@ export function useReviewsHubFlow({
       onPressReviewReply,
       canReplyToReviews,
       i18n,
+      i18n.locale,
       overlayMode,
       overlayCopy,
       isErrorState,

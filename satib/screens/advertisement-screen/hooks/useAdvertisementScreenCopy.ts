@@ -64,6 +64,6 @@ export function useAdvertisementScreenCopy(): AdvertisementScreenCopy {
         inDevelopmentSecondary: i18n._(t`Закрыть`),
       },
     }),
-    [i18n],
+    [i18n, i18n.locale],
   );
 }

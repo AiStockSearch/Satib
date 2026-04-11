@@ -505,7 +505,7 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
         };
       },
     }),
-    [i18n]
+    [i18n, i18n.locale]
   );
 
   const runAddressSearch = useCallback(

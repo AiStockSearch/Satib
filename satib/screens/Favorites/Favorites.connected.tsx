@@ -45,7 +45,7 @@ export function FavoritesScreen() {
     [famousActions]
   );
 
-  const favoritesFallbackTitle = useMemo(() => i18n._(t`Объявление`), [i18n]);
+  const favoritesFallbackTitle = useMemo(() => i18n._(t`Объявление`), [i18n, i18n.locale]);
 
   const favorites = useMemo<FavoriteCardVM[]>(() => {
     const pinned = new Set(famousState.pinnedPaymosIds);
@@ -131,7 +131,7 @@ export function FavoritesScreen() {
     setSavedSearchConfirm({ kind: 'none' });
   }, []);
 
-  const cancelLabel = useMemo(() => i18n._(t`Отмена`), [i18n]);
+  const cancelLabel = useMemo(() => i18n._(t`Отмена`), [i18n, i18n.locale]);
 
   const confirmModalVisible = savedSearchConfirm.kind !== 'none';
   const confirmModalTitle =
@@ -162,7 +162,7 @@ export function FavoritesScreen() {
       categoryPath: i18n._(t`Категория не указана`),
       sortLabel: i18n._(t`Сортировка не указана`),
     }),
-    [i18n]
+    [i18n, i18n.locale]
   );
 
   const savedSearches = useMemo<SavedSearchVM[]>(
@@ -184,7 +184,7 @@ export function FavoritesScreen() {
           emailEnabled: parsed.emailEnabled,
         };
       }),
-    [i18n, savedSearchFallbacks, searchQueries]
+    [i18n, i18n.locale, savedSearchFallbacks, searchQueries]
   );
 
   const vm = useMemo<FavoritesViewModel>(() => {
@@ -213,7 +213,7 @@ export function FavoritesScreen() {
         t`Сохраните поиск, чтобы быстро возвращаться к параметрам и получать обновления`
       ),
     };
-  }, [activeTab, favorites, i18n, savedSearches]);
+  }, [activeTab, favorites, i18n, i18n.locale, savedSearches]);
 
   const savedSearchSheetItem = useMemo(() => {
     if (!savedSearchSheetKey) return null;

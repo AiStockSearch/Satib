@@ -153,7 +153,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       { index: 6 as ListingWizardStepIndex, title: i18n._(t`Контакты`), testID: 'listing-wizard-step-6' },
       { index: 7 as ListingWizardStepIndex, title: i18n._(t`Превью`), testID: 'listing-wizard-step-7' },
     ],
-    [i18n],
+    [i18n, i18n.locale],
   );
 
   const toasts = useMemo(
@@ -172,7 +172,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       fillPrice: i18n._(t`Заполните цену`),
       fillContactDetails: i18n._(t`Заполните контактные данные`),
     }),
-    [i18n],
+    [i18n, i18n.locale],
   );
 
   const moderationModal = useMemo(
@@ -181,7 +181,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       description: i18n._(t`Мы проверим объявление и опубликуем его после проверки.`),
       buttonLabel: i18n._(t`Понятно`),
     }),
-    [i18n],
+    [i18n, i18n.locale],
   );
 
   const adBlockedModal = useMemo(
@@ -190,7 +190,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       fallbackDescription: i18n._(t`Редактирование недоступно. Обратитесь в поддержку, если считаете это ошибкой.`),
       buttonLabel: i18n._(t`Понятно`),
     }),
-    [i18n],
+    [i18n, i18n.locale],
   );
 
   const step1 = useMemo(
@@ -200,7 +200,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       markerHint: i18n._(t`Выбранная точка на карте`),
       myLocationHint: i18n._(t`Моё местоположение`),
     }),
-    [i18n],
+    [i18n, i18n.locale],
   );
 
   const step0 = useMemo(
@@ -221,7 +221,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       goHomeLabel: i18n._(t`На главную`),
       treeLoadErrorDescription: i18n._(t`Не удалось загрузить категории`),
     }),
-    [i18n],
+    [i18n, i18n.locale],
   );
 
   const step2 = useMemo(
@@ -239,7 +239,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       inputSubmitLabel: i18n._(t`Применить`),
       inputCancelLabel: i18n._(t`Отмена`),
     }),
-    [i18n],
+    [i18n, i18n.locale],
   );
 
   const step3 = useMemo(
@@ -260,7 +260,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       removeLabel: i18n._(t`Удалить`),
       compressingLabel: i18n._(t`Обработка…`),
     }),
-    [i18n],
+    [i18n, i18n.locale],
   );
 
   const step4 = useMemo(
@@ -270,7 +270,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       countText: (n: number) =>
         `${Math.min(n, LISTING_WIZARD_DESCRIPTION_MAX_LEN)}/${LISTING_WIZARD_DESCRIPTION_MAX_LEN}`,
     }),
-    [i18n],
+    [i18n, i18n.locale],
   );
 
   const step5 = useMemo(
@@ -289,7 +289,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       contactPhoneLabel: i18n._(t`Телефон`),
       contactPhonePlaceholder: i18n._(t`+998…`),
     }),
-    [i18n],
+    [i18n, i18n.locale],
   );
 
   const step6 = useMemo(
@@ -300,7 +300,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       emailPlaceholder: i18n._(t`example@mail.com`),
       phoneLabel: i18n._(t`Номер телефона`),
     }),
-    [i18n],
+    [i18n, i18n.locale],
   );
 
   const step7 = useMemo(
@@ -316,7 +316,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       contactPhoneLabel: i18n._(t`Номер телефона`),
       realtyHelpLabel: i18n._(t`Помощь Satib Realty`),
     }),
-    [i18n],
+    [i18n, i18n.locale],
   );
 
   const misc = useMemo(
@@ -327,7 +327,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       negotiableLabel: i18n._(t`Договорная`),
       step2GenericErrorText: i18n._(t`Проверьте соединение и попробуйте ещё раз`),
     }),
-    [i18n],
+    [i18n, i18n.locale],
   );
 
   return { steps, toasts, moderationModal, adBlockedModal, step0, step1, step2, step3, step4, step5, step6, step7, misc };

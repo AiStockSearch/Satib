@@ -49,7 +49,7 @@ export function ContactsScreen({ navigation }: Props) {
       },
       mapCaption: i18n._(t`Москва • Россия`),
     };
-  }, [i18n]);
+  }, [i18n, i18n.locale]);
 
   const onPressContactRow = useCallback<ContactsHandlers['onPressContactRow']>(
     (label) => {

@@ -6,8 +6,11 @@ import type { I18n } from '@lingui/core';
 import type { SortSelectOption } from '@/components/Molecules/SortSelectWithSearch';
 import type { AdvertisementSortKey } from '@/types/advertisementScreen.types';
 
-export function useAdvertisementSortLabels(i18n: Pick<I18n, '_'>, selectedSortKey: AdvertisementSortKey) {
-  const filterLabel = useMemo(() => i18n._(t`Сортировать по`), [i18n]);
+export function useAdvertisementSortLabels(
+  i18n: Pick<I18n, '_' | 'locale'>,
+  selectedSortKey: AdvertisementSortKey
+) {
+  const filterLabel = useMemo(() => i18n._(t`Сортировать по`), [i18n, i18n.locale]);
 
   const selectedSortLabel = useMemo(() => {
     switch (selectedSortKey) {
@@ -21,7 +24,7 @@ export function useAdvertisementSortLabels(i18n: Pick<I18n, '_'>, selectedSortKe
       default:
         return i18n._(t`Новые`);
     }
-  }, [i18n, selectedSortKey]);
+  }, [i18n, i18n.locale, selectedSortKey]);
 
   const sortOptions = useMemo<SortSelectOption[]>(
     () => [
@@ -30,7 +33,7 @@ export function useAdvertisementSortLabels(i18n: Pick<I18n, '_'>, selectedSortKe
       { id: 'with-photo', label: i18n._(t`С фото`) },
       { id: 'reset', label: i18n._(t`Сбросить всё`) },
     ],
-    [i18n],
+    [i18n, i18n.locale],
   );
 
   return { filterLabel, selectedSortLabel, sortOptions };

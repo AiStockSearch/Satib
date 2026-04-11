@@ -62,7 +62,7 @@ export const MenuHomeScreen = memo(function MenuHomeScreen() {
       // eslint-disable-next-line lingui/no-unlocalized-strings
       { id: 'tg', label: i18n._(t`Тоҷикӣ`), keywords: ['tg', 'tajik'] },
     ],
-    [i18n]
+    [i18n, i18n.locale]
   );
 
   const onSubmitLanguage = useCallback(

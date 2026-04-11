@@ -32,7 +32,7 @@ export function SortingModalConnected({
       { id: DEFAULT_OPTION_IDS.NEGATIVE, label: i18n._(t`Отрицательные`) },
       { id: DEFAULT_OPTION_IDS.WITH_PHOTO, label: i18n._(t`С фото`) },
     ],
-    [i18n],
+    [i18n, i18n.locale],
   );
 
   return (

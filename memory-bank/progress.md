@@ -1,3 +1,7 @@
+- 2026-04-11 — **`/build` `lingui-locale-realtime-reactivity` (LI18N-D1–D4 + T1):** во всех оставшихся `useMemo`/`useCallback` с Lingui добавлен **`i18n.locale`** в deps (в т.ч. `useCreateListingCustomText`, `useReviewsHubFlow`, connected Favorites/Payments/MenuHome/…, `useAdvertisementSortLabels` с **`Pick<I18n, '_' | 'locale'>`**). Тест **`useHomeCustomText.test.tsx`**: `ru` → `en`, заголовок **Главная**/**Home**. Gate: `jest useHomeCustomText` + `useAdvertisementSortLabels` + `Reviews.connected` + `Favorites.integration` — green.
+
+- 2026-04-11 — **`lingui-locale-realtime-reactivity` — LI18N-D2:** `useCreateListingCustomText` — без изменений (deps уже **`[i18n, i18n.locale]`**); **`useReviewsHubFlow`** — **`i18n.locale`** добавлен в deps **`summaryReviewsCountLabel`** и **`overlayCopy`**. Gate: **`pnpm --dir satib test`** — green.
+
 - 2026-04-11 — **`lingui-locale-realtime-reactivity` — LI18N-D1:** во всех перечисленных в `tasks.md` хуках кастомного текста зависимости `useMemo` расширены до **`[i18n, i18n.locale]`**, чтобы копи пересчитывались при смене локали без перезапуска.
 
 - 2026-04-11 — `/build` **security-check:** быстрый поиск по `satib/` — `expo-router` / `useRouter` / явные секреты в коде не найдены; критичных сигналов нет. **Security check passed before build.**

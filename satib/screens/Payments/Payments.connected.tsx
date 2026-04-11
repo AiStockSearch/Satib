@@ -254,7 +254,7 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
       { id: 'amount-high', label: i18n._(t`Сумма: больше`) },
       { id: 'amount-low', label: i18n._(t`Сумма: меньше`) },
     ],
-    [i18n]
+    [i18n, i18n.locale]
   );
 
 
@@ -263,7 +263,7 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
     if (selectedSortId === 'amount-high') return i18n._(t`Сумма: больше`);
     if (selectedSortId === 'amount-low') return i18n._(t`Сумма: меньше`);
     return i18n._(t`Новые`);
-  }, [i18n, selectedSortId]);
+  }, [i18n, i18n.locale, selectedSortId]);
 
   useEffect(() => {
     const data = balanceQuery.data as any;

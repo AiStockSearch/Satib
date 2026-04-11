@@ -33,7 +33,7 @@ export function CategoryFiltersScreen({ navigation, route }: Props) {
   const { searchQueries, actions } = useSearch();
   const [remoteLatestQuery, setRemoteLatestQuery] = useState<FamousSearchQuery | null>(null);
 
-  const vm = useMemo(() => buildCategoryFiltersVm(i18n), [i18n]);
+  const vm = useMemo(() => buildCategoryFiltersVm(i18n), [i18n, i18n.locale]);
   const settings = useSatibRuntimeSettings();
   const treeQuery = useQuery({
     queryKey: ['listing-wizard', 'categories-tree', settings.market, settings.locale, settings.versionTree],
@@ -134,7 +134,7 @@ export function CategoryFiltersScreen({ navigation, route }: Props) {
       }
       showBriefHintToast(i18n._(t`Сначала выберите полный путь категории`));
     },
-    [i18n],
+    [i18n, i18n.locale],
   );
 
   return (

@@ -99,7 +99,7 @@ export const MyWalletScreen = memo(function MyWalletScreen() {
       { id: 'click', title: 'ClickUZ', icon: renderPaymentMethodIcon('click') },
       { id: 'payme', title: 'Payme', icon: renderPaymentMethodIcon('payme') },
     ],
-    [i18n]
+    [i18n, i18n.locale]
   );
 
   const onSubmitTopUp = useCallback(

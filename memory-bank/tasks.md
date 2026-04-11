@@ -13,12 +13,12 @@
 
 ### Execution queue (`/build` по одному шагу)
 
-1. **LI18N-D1** — ✅ Хуки «custom text» (`useMemo` deps **`[i18n, i18n.locale]`**): `satib/screens/Home/hooks/useHomeCustomText.ts`, `satib/screens/HomeSubcategories/hooks/useHomeCustomText.ts`, `satib/screens/Details/hooks/useDetailsCustomText.ts`, `satib/screens/About/hooks/useAboutCustomText.ts`, `satib/screens/ChatDialog/hooks/useChatDialogCustomText.ts`, `satib/screens/Notifications/hooks/useNotificationsScreenCopy.ts`. **`/build` 2026-04-11** — gate: `pnpm --dir satib test` (после merge).
-2. **LI18N-D2** — Тяжёлые хуки: `satib/screens/CreateListing/hooks/useCreateListingCustomText.ts` (много массивов deps), `satib/screens/Reviews/hooks/useReviewsHubFlow.ts` (крупный `useMemo`).
-3. **LI18N-D3** — Connected + мелкие хуки объявлений: `satib/screens/CategoryFilters/CategoryFilters.connected.tsx`, `satib/screens/Favorites/Favorites.connected.tsx`, `satib/screens/Payments/Payments.connected.tsx`, `satib/screens/MyWallet/MyWallet.connected.tsx`, `satib/screens/MenuHome/MenuHome.connected.tsx`, `satib/screens/Contacts/Contacts.connected.tsx`, `satib/screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx`, `satib/screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts`, `satib/screens/advertisement-screen/hooks/useAdvertisementSortLabels.ts`.
-4. **LI18N-D4** — Компоненты/мастер: `satib/components/Modal/SortingModal/SortingModal.connected.tsx`, `satib/screens/CreateListing/components/ListingPreviewWizard/connected.tsx`.
-5. **LI18N-T1** — Тест(ы): предпочтительно RNTL на один из хуков из D1 (wrapper `LinguiProvider` + вызов `i18n.activate('en')` / второй локали в `act`) — assert смена текста; либо unit на изолированный builder, если хук слишком тяжёлый.
-6. **LI18N-DX** (опционально после D1–D4): утилита `useLinguiLocale()` → `i18n.locale` или `satib/i18n/linguiMemoDeps.ts` + строка в `memory-bank/systemPatterns.md` (паттерн deps); ESLint custom rule — только если окупается.
+1. **LI18N-D1** — ✅ Хуки «custom text» (`[i18n, i18n.locale]`): Home / HomeSubcategories / Details / About / ChatDialog / Notifications — уже в дереве; без доп. правок в этой сессии.
+2. **LI18N-D2** — ✅ `useCreateListingCustomText.ts` (все блоки → **`[i18n, i18n.locale]`**); ✅ `useReviewsHubFlow.ts` (`reportReasons`, `deleteConfirmCopy`, `reviewActions`, `summarySubtitle`/`summaryHint`, `viewProps` + `onSelectReviewAction`).
+3. **LI18N-D3** — ✅ Connected + advertisement hooks (см. список в п.2 плана выше) + **`useAdvertisementSortLabels`** (`Pick<I18n, '_' | 'locale'>`).
+4. **LI18N-D4** — ✅ `SortingModal.connected.tsx`, `ListingPreviewWizard/connected.tsx`.
+5. **LI18N-T1** — ✅ `satib/screens/Home/hooks/__tests__/useHomeCustomText.test.tsx` (`vmCopy.title` ru/en). Gate (выборочно): Jest на этом файле + `useAdvertisementSortLabels` + Reviews/Favorites — green.
+6. **LI18N-DX** — опционально; не делалось.
 
 **Follow-up (не блокер v1):** списки с `FlatList`/`SectionList`, где `renderItem` замыкает старый текст — проверить `extraData={locale}`; React Query `queryKey` с пользовательскими строками; строки вне Lingui (API, константы).
 
@@ -2079,7 +2079,7 @@
 
 ## Backlog (Future Sprints)
 
-- [ ] [high] [discovered-by: rnd 2026-04-11] **Lingui: переводы не обновляются при смене языка (real time)** — первичная причина в коде: **`useMemo`/`useCallback` с deps `[i18n]`** при стабильной ссылке на singleton → кэш старых вызовов `i18n._` + macro `t`. План: аудит `satib/**` → deps **`i18n.locale`** (и/или `locale` из `useLanguage`), опционально lint/helper; учесть **`FlatList.extraData`**, React Query keys, `memo` children. **R&D:** `memory-bank/creative/rnd-lingui-locale-realtime-reactivity-2026-04-11.md` (**conclusion:** Option 1 + опционально Option 2 как DX; не `key={locale}` на всём дереве).
+- [x] [high] [discovered-by: rnd 2026-04-11] [resolved: build 2026-04-11] **Lingui: переводы не обновляются при смене языка (real time)** — исправлено: deps **`i18n.locale`** (паттерн **`[i18n, i18n.locale]`**) в перечисленных хуках/connected (**LI18N-D1–D4**); тест **`useHomeCustomText.test.tsx`**. **R&D:** `memory-bank/creative/rnd-lingui-locale-realtime-reactivity-2026-04-11.md`. **Follow-up** (всё ещё вне v1): `FlatList.extraData`, React Query keys, не-Lingui строки — см. план § Follow-up.
 
 - [ ] [high] [discovered-by: rnd 2026-04-11] [partial: build 2026-04-11 — NDK r28 config plugin] **Android 16 KB page size / ELF alignment:** — **сделано:** плагин **`satib/plugins/withAndroidNdk16kPageSize.js`** + **`app.config.ts`** (на **`expo prebuild`** пишет **`ndkVersion=28.0.13004108`** в генерируемый `android/gradle.properties`; `satib/android` в репо не коммитится). **Осталось:** локально **`expo prebuild -p android`** или EAS release + проверка AAB; bumps предсобранных `.so`; при необходимости spike **`buildReactNativeFromSource`**. **R&D:** `memory-bank/creative/rnd-android-16kb-page-size-elf-alignment-expo-rn-2026-04-11.md`.
 
