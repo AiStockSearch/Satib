@@ -1,3 +1,4 @@
+import { useLingui } from '@lingui/react';
 import { useTheme } from '@shopify/restyle';
 import React, { useCallback, useMemo } from 'react';
 import { ActivityIndicator, FlatList, Keyboard, Pressable, Text, TextInput, View } from 'react-native';
@@ -23,6 +24,7 @@ export function MapsSelectWizard({
   markerAccessibilityHint,
   myLocationAccessibilityLabel,
 }: MapsSelectWizardProps) {
+  const { i18n } = useLingui();
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(() => createMapsSelectWizardStyles(theme.colors), [theme.colors]);
   const insets = useSafeAreaInsets();
@@ -44,7 +46,7 @@ export function MapsSelectWizard({
         {item.secondaryText ? <Text style={styles.suggestionSecondary}>{item.secondaryText}</Text> : null}
       </Pressable>
     ),
-    [onSelectSuggestion, styles, suggestions],
+    [i18n.locale, onSelectSuggestion, styles],
   );
 
   return (
@@ -81,6 +83,7 @@ export function MapsSelectWizard({
         {suggestions.length > 0 ? (
           <FlatList
             data={suggestions}
+            extraData={i18n.locale}
             keyExtractor={keyExtractor}
             renderItem={renderSuggestion}
             style={styles.suggestionsList}

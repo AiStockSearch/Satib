@@ -1,3 +1,4 @@
+import { useLingui } from '@lingui/react';
 import React, { useCallback } from 'react';
 import { FlatList, View } from 'react-native';
 
@@ -35,6 +36,7 @@ export function CharacteriscticWizardView(props: CharacteriscticWizardViewProps)
     inputKeyboardType,
   } = props;
 
+  const { i18n } = useLingui();
   const keyExtractor = useCallback((x: CharacteriscticWizardRowVm) => x.code, []);
 
   const renderItem = useCallback(
@@ -51,7 +53,7 @@ export function CharacteriscticWizardView(props: CharacteriscticWizardViewProps)
         </View>
       );
     },
-    [onPressRow, styles.rowWrap],
+    [i18n.locale, onPressRow, styles.rowWrap],
   );
 
   if (loading) {
@@ -102,6 +104,7 @@ export function CharacteriscticWizardView(props: CharacteriscticWizardViewProps)
         style={styles.list}
         contentContainerStyle={styles.listContent}
         data={rows}
+        extraData={i18n.locale}
         keyExtractor={keyExtractor}
         renderItem={renderItem}
         keyboardShouldPersistTaps="handled"

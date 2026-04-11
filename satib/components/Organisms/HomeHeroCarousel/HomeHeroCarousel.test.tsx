@@ -1,6 +1,8 @@
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
+import { LinguiProvider } from '@/i18n/LinguiProvider';
+
 import { HomeHeroCarousel } from './HomeHeroCarousel';
 
 import type { HomeSectionItem } from '@/screens/Home/Home.types';
@@ -11,9 +13,13 @@ const items: HomeSectionItem[] = [
   { id: 's3', title: 'C', subtitle: 'c' },
 ];
 
+function renderWithLingui(ui: React.ReactElement) {
+  return render(<LinguiProvider>{ui}</LinguiProvider>);
+}
+
 describe('HomeHeroCarousel', () => {
   it('renders title, list, cards and dots', () => {
-    const { getByText, getByTestId } = render(
+    const { getByText, getByTestId } = renderWithLingui(
       <HomeHeroCarousel testLayoutWidth={390} title='Hero' items={items} onPressItem={() => undefined} />
     );
 
@@ -27,7 +33,7 @@ describe('HomeHeroCarousel', () => {
 
   it('calls onPressItem when card pressed', () => {
     const onPressItem = jest.fn();
-    const { getByTestId } = render(
+    const { getByTestId } = renderWithLingui(
       <HomeHeroCarousel testLayoutWidth={390} items={items} onPressItem={onPressItem} />
     );
 
@@ -36,7 +42,7 @@ describe('HomeHeroCarousel', () => {
   });
 
   it('updates active dot on momentum scroll', () => {
-    const { getByTestId } = render(
+    const { getByTestId } = renderWithLingui(
       <HomeHeroCarousel testLayoutWidth={390} items={items} onPressItem={() => undefined} />
     );
 
@@ -55,7 +61,7 @@ describe('HomeHeroCarousel', () => {
   });
 
   it('renders empty list without dots', () => {
-    const { queryByTestId, getByTestId } = render(
+    const { queryByTestId, getByTestId } = renderWithLingui(
       <HomeHeroCarousel testLayoutWidth={390} items={[]} onPressItem={() => undefined} />
     );
 

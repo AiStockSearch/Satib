@@ -1,3 +1,4 @@
+import { useLingui } from '@lingui/react';
 import React, { memo, useState } from 'react';
 import { FlatList, StyleSheet, useWindowDimensions } from 'react-native';
 
@@ -21,6 +22,7 @@ export const HomeHeroCarousel = memo(function HomeHeroCarousel({
   onPressItem,
   testLayoutWidth,
 }: HomeHeroCarouselProps) {
+  const { i18n } = useLingui();
   const { width: windowWidth } = useWindowDimensions();
   const width = testLayoutWidth ?? windowWidth;
   const [activeIndex, setActiveIndex] = useState(0);
@@ -40,6 +42,7 @@ export const HomeHeroCarousel = memo(function HomeHeroCarousel({
       <FlatList
         testID='home-hero-carousel-list'
         data={items}
+        extraData={i18n.locale}
         keyExtractor={(x) => x.id}
         horizontal
         pagingEnabled

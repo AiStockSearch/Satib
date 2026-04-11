@@ -4,6 +4,7 @@ import React from 'react';
 import { fireEvent } from '@testing-library/react-native';
 
 import type { AddressSearchSuggestion } from '@/features/listing-wizard';
+import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { renderWithRestyle } from '@/test-utils/renderWithRestyle';
 
 import { MapsSelectWizard } from '../components/MapsSelectWizard/connected';
@@ -33,20 +34,22 @@ function renderStep1(extra: Extra = {}) {
   const onMyLocationPress = extra.onMyLocationPress ?? jest.fn();
 
   return renderWithRestyle(
-    <MapsSelectWizard
-      searchQuery={extra.searchQuery ?? ''}
-      onSearchQueryChange={onSearchQueryChange}
-      suggestions={extra.suggestions ?? []}
-      searchLoading={extra.searchLoading ?? false}
-      onSelectSuggestion={onSelectSuggestion}
-      markerLatitude={extra.markerLatitude ?? null}
-      markerLongitude={extra.markerLongitude ?? null}
-      onMapPickCoordinate={onMapPickCoordinate}
-      onMyLocationPress={onMyLocationPress}
-      copy={extra.copy ?? MOCK_COPY}
-      markerAccessibilityHint={extra.markerAccessibilityHint ?? 'Маркер'}
-      myLocationAccessibilityLabel={extra.myLocationAccessibilityLabel ?? 'Я здесь'}
-    />,
+    <LinguiProvider>
+      <MapsSelectWizard
+        searchQuery={extra.searchQuery ?? ''}
+        onSearchQueryChange={onSearchQueryChange}
+        suggestions={extra.suggestions ?? []}
+        searchLoading={extra.searchLoading ?? false}
+        onSelectSuggestion={onSelectSuggestion}
+        markerLatitude={extra.markerLatitude ?? null}
+        markerLongitude={extra.markerLongitude ?? null}
+        onMapPickCoordinate={onMapPickCoordinate}
+        onMyLocationPress={onMyLocationPress}
+        copy={extra.copy ?? MOCK_COPY}
+        markerAccessibilityHint={extra.markerAccessibilityHint ?? 'Маркер'}
+        myLocationAccessibilityLabel={extra.myLocationAccessibilityLabel ?? 'Я здесь'}
+      />
+    </LinguiProvider>,
   );
 }
 

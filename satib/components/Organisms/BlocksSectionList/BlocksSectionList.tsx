@@ -1,3 +1,4 @@
+import { useLingui } from '@lingui/react';
 import React, { memo, useMemo } from 'react';
 import { SectionList } from 'react-native';
 
@@ -19,12 +20,14 @@ function BlocksSectionListInner<K extends string>({
   onEndReached,
   onEndReachedThreshold,
 }: BlocksSectionListProps<K>) {
+  const { i18n } = useLingui();
   const sections = useMemo((): Array<Section<K>> => [{ title: '', data: blocks }], [blocks]);
 
   return (
     <SectionList
       testID={testID}
       sections={sections}
+      extraData={i18n.locale}
       keyExtractor={(item) => item.id}
       renderSectionHeader={() => null}
       renderItem={({ item }) => renderers[item.kind]?.() ?? null}
