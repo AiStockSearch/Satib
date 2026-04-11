@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-11 (`/plan` — **satib-splash-bootsplash-launch-2026-04-10** post-R&D easyappicon: **SS-A4**/**SS-ASSET**/**SS-B1** queue)
+**Updated**: 2026-04-11 (`/build` — **satib-splash-bootsplash-launch-2026-04-10**: **SS-ASSET** [x] верификация; **SS-A4** открыт)
 
 ## Archived (2026-04-06)
 
@@ -233,7 +233,8 @@
 - [x] **Splash / LaunchScreen / `react-native-bootsplash` vs `expo-splash-screen` (satib) — Волна A** [task_id: `satib-splash-bootsplash-launch-2026-04-10`; Level 2 — branding + native prelaunch]
   - **Контекст R&D:** `memory-bank/creative/rnd-easyappicon-notification-splash-prelaunch-android-ios-2026-04-10.md` (иконки + splash; **Expo-first**; **addendum 2026-04-11** — маппинг `easyappicon-icons-1775839689644`, as-is `app.config.ts`, CNG без `satib/ios|android`) · `memory-bank/creative/rnd-react-native-bootsplash-splash-launch-screen-2026-04-11.md` (**conclusion:** Option 1 по умолчанию; Option 2 только spike **SS-B1** + ADR при принятии).
   - **`/build` 2026-04-10 (SS-A1–A3):** ассеты **easyappicon** (`playstore-icon.png` → `icon.png`/`splash-icon.png`/`favicon.png`; `ic_launcher_foreground` → `android-icon-foreground.png`; derived monochrome + `notification-icon.png`); `app.config.ts` — плагины **`expo-splash-screen`** (light + `dark.backgroundColor` `#121212`) и **`expo-notifications`** (`icon` + `color`); adaptive icon — `backgroundColor` `#ffffff`, убран `backgroundImage`; smoke: `pnpm exec expo config --type public` OK. **Волна B** (`react-native-bootsplash`) — не делалась (по плану опционально).
-  - **`/build` 2026-04-11:** после R&D `rnd-react-native-bootsplash-splash-launch-screen-2026-04-11.md` — **Option 1** подтверждён; **SS-B1** отложен. Gate: Jest `createProfileLogoutHandler.test.ts` + `expo config --type public` — OK (код без правок).
+  - **`/build` 2026-04-11 (утро):** после R&D `rnd-react-native-bootsplash-splash-launch-screen-2026-04-11.md` — **Option 1** подтверждён; **SS-B1** отложен. Gate: Jest `createProfileLogoutHandler.test.ts` + `expo config --type public` — OK (код без правок).
+  - **`/build` 2026-04-11 (очередь SS-ASSET):** сверка с `easyappicon-icons-1775839689644` + `expo config --type public` — см. пункт **6** в **`### /plan` 2026-04-11**; правок в `satib/` нет.
   - **Терминология:** *Launch Screen* (iOS) и *Splash Screen* (Android 12+ API) — **нативный** первый кадр до JS; *prelaunch* в продуктовом смысле = этот кадр + политика скрытия в JS (сейчас привязана к **шрифтам**, не к Firebase/навигации).
 
   ### Решение по умолчанию (рекомендация плана)
@@ -267,11 +268,11 @@
 
   #### Execution queue (продолжение; порядок SS-A4 → SS-ASSET → SS-B1)
 
-  5. [ ] **SS-A4** — **Smoke на устройстве / EAS preview:** холодный старт **Android 12+** и **iOS** — нативный splash (светлая/тёмная системная тема), нет заметного «мигания» до `SplashScreen.hideAsync`, **Android:** small icon в шторке (монохром + `notification_icon_color`), **iOS:** иконка в уведомлении = app icon. Зафиксировать результат одной строкой в `memory-bank/progress.md` (дата + платформы + pass/fail).
-  6. [ ] **SS-ASSET** *(только при новой выгрузке easyappicon)* — по таблице маппинга в R&D addendum: обновить вручную `satib/assets/images/` (`icon.png`, `splash-icon.png`, `favicon.png`, `android-icon-foreground.png`, `android-icon-monochrome.png` при необходимости); **не** подменять `notification-icon.png` цветным launcher — только отдельный glyph; выровнять `android.adaptiveIcon.backgroundColor` с `ic_launcher_background` из ZIP при расхождении; gate: `pnpm --dir satib exec expo config --type public`.
+  5. [ ] **SS-A4** — **Smoke на устройстве / EAS preview:** холодный старт **Android 12+** и **iOS** — нативный splash (светлая/тёмная системная тема), нет заметного «мигания» до `SplashScreen.hideAsync`, **Android:** small icon в шторке (монохром + `notification_icon_color`), **iOS:** иконка в уведомлении = app icon. Зафиксировать результат одной строкой в `memory-bank/progress.md` (дата + платформы + pass/fail). **`/build` 2026-04-11:** автоматический gate `pnpm --dir satib exec expo config --type public` — **OK**; на симуляторе/железе агентом не прогонялось → пункт открыт.
+  6. [x] **SS-ASSET** *(только при новой выгрузке easyappicon)* — **`/build` 2026-04-11:** сверка с архивом `easyappicon-icons-1775839689644` — **SHA256 `playstore-icon.png` ≡ `satib/assets/images/icon.png` и ≡ `splash-icon.png`**; `android/values/ic_launcher_background.xml` → **`#ffffff`** совпадает с **`android.adaptiveIcon.backgroundColor`** в `app.config.ts`; **`favicon.png`** ≠ master (ожидаемо отдельный размер/ассет — без правок); повторный копипаст из ZIP **не требуется** до следующей выгрузки. Gate: `pnpm --dir satib exec expo config --type public` — **OK**.
   7. [ ] **SS-B1** *(опционально)* — без изменений: spike `react-native-bootsplash` только при явном продуктовом запросе + ADR.
 
-  **Planning status:** ✅ **`/plan` 2026-04-11** — остаток = приёмка на железе (**SS-A4**) + процедурный re-import (**SS-ASSET**); RFC не обязателен до Волны B.
+  **Planning status:** ✅ **`/plan` 2026-04-11** · **`/build` 2026-04-11:** **SS-ASSET** закрыт верификацией; остаётся **SS-A4** (ручной smoke); RFC не обязателен до Волны B.
 
 - [x] **R&D: CategoryFiltersMapPicker — предварительные модели pin-fabric (кластеризация/переходы/nearest N/поиск по координатам)** [task_id: `category-filters-map-picker-pin-fabric-preliminary-models-2026-04-10`; /rnd 2026-04-10; Level 1 — docs]
   - **R&D:** `memory-bank/creative/rnd-category-filters-map-picker-pin-fabric-preliminary-models-2026-04-10.md` (**conclusion:** Option 2 — stateful `PinController` в fabric + pure selectors/functions; nearest N = 3/5/7/8; coordinate search через tolerance + deterministic focus transitions)
@@ -2052,7 +2053,7 @@
 
 - [ ] [low] [discovered-by: reflect 2026-04-10] **NavigationContainer theme:** выровнять **`NavigationContainer`** `theme` (React Navigation Default/Dark) с желаемым Crystal / status-bar поведением, чтобы не было визуальных расхождений с `AppRestyleProvider`. Scope: `mobile`.
 
-- [x] [medium] [discovered-by: rnd 2026-04-10] [resolved: build 2026-04-10] **Brand assets (easyappicon):** интеграция launcher/splash + Android notification icon + prelaunch dark через **`expo-splash-screen`** plugin — см. **`satib-splash-bootsplash-launch-2026-04-10`** (SS-A1–A3). Остаётся smoke на **реальном устройстве** / EAS preview (первый кадр + иконка в шторке). **R&D:** `memory-bank/creative/rnd-easyappicon-notification-splash-prelaunch-android-ios-2026-04-10.md`.
+- [x] [medium] [discovered-by: rnd 2026-04-10] [resolved: build 2026-04-10] [follow-up: `/build` 2026-04-11 — **SS-ASSET** верифицирован; **SS-A4** открыт] **Brand assets (easyappicon):** интеграция launcher/splash + Android notification icon + prelaunch dark через **`expo-splash-screen`** plugin — см. **`satib-splash-bootsplash-launch-2026-04-10`** (SS-A1–A3). Остаётся smoke на **реальном устройстве** / EAS preview (первый кадр + иконка в шторке). **R&D:** `memory-bank/creative/rnd-easyappicon-notification-splash-prelaunch-android-ios-2026-04-10.md`.
 
 - [ ] [low] [discovered-by: reflect 2026-04-10] **CategoryFiltersMapPicker:** добавить connected-интеграционный тест invalid-save flow (невалидные `lat/lng` -> `Alert`, навигация не вызывается). Scope: `mobile` | `tests`.
 
