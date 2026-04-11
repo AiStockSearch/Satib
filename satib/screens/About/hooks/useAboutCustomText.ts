@@ -123,7 +123,7 @@ export function useAboutCustomText(): AboutCopy {
       footerTelegramLabel: i18n._(t`Telegram`),
       footerInstagramLabel: i18n._(t`Instagram`),
     }),
-    [i18n]
+    [i18n, i18n.locale]
   );
 }
 

@@ -49,7 +49,7 @@ export function useHomeCustomText(): HomeCustomText {
         nextNotificationLabel: i18n._(t`Следующее уведомление`),
       },
     }),
-    [i18n]
+    [i18n, i18n.locale]
   );
 }
 

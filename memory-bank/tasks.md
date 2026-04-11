@@ -1,7 +1,26 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-11 — **`android-details-ui-parity`** (Details: токены + SVG-звёзды + хром шапки + Cosmos Dark) — **built**; hub `memory-bank/features/android-details-ui-parity/README.md`
+**Updated**: 2026-04-11 — **`android-details-ui-parity`** (Details: токены + SVG-звёзды + хром шапки + Cosmos Dark) — **built**; hub `memory-bank/features/android-details-ui-parity/README.md` **|** **`/plan` lingui-locale-realtime-reactivity** — очередь ниже (RFC нет; **R&D:** `memory-bank/creative/rnd-lingui-locale-realtime-reactivity-2026-04-11.md`)
+
+## План — `lingui-locale-realtime-reactivity` (Level 2, i18n UX)
+
+**Цель:** при смене `locale` через `LanguageProvider` / `i18n.activate` все экраны, собирающие копи через `useMemo`/`useCallback`, пересчитывают строки (без cold restart, без `key` на всём `I18nProvider`).
+
+**Правило deps:** везде, где внутри мемо есть `i18n._(…)` / `buildX(i18n)`, заменить **`[i18n]` → `[i18n, i18n.locale]`** (достаточно **`[i18n.locale]`**, если `i18n` больше не фигурирует в замыкании как стабильная ссылка без других полей — но обычно безопаснее **`[i18n, i18n.locale]`** или только **`i18n.locale`** если функция берёт `i18n` из замыкания и eslint требует — канон: **`i18n.locale`** как сигнал смены каталога).
+
+**Acceptance:** (1) ручной smoke: Settings/переключение языка → Home, Favorites, CreateListing wizard copy, Reviews, Payments обновляют видимый текст; (2) Jest: минимум один тест на хук/connected, где после смены локали меняется текст из `useMemo` (через `i18n.activate` в act); (3) `pnpm --dir satib test` зелёный.
+
+### Execution queue (`/build` по одному шагу)
+
+1. **LI18N-D1** — ✅ Хуки «custom text» (`useMemo` deps **`[i18n, i18n.locale]`**): `satib/screens/Home/hooks/useHomeCustomText.ts`, `satib/screens/HomeSubcategories/hooks/useHomeCustomText.ts`, `satib/screens/Details/hooks/useDetailsCustomText.ts`, `satib/screens/About/hooks/useAboutCustomText.ts`, `satib/screens/ChatDialog/hooks/useChatDialogCustomText.ts`, `satib/screens/Notifications/hooks/useNotificationsScreenCopy.ts`. **`/build` 2026-04-11** — gate: `pnpm --dir satib test` (после merge).
+2. **LI18N-D2** — Тяжёлые хуки: `satib/screens/CreateListing/hooks/useCreateListingCustomText.ts` (много массивов deps), `satib/screens/Reviews/hooks/useReviewsHubFlow.ts` (крупный `useMemo`).
+3. **LI18N-D3** — Connected + мелкие хуки объявлений: `satib/screens/CategoryFilters/CategoryFilters.connected.tsx`, `satib/screens/Favorites/Favorites.connected.tsx`, `satib/screens/Payments/Payments.connected.tsx`, `satib/screens/MyWallet/MyWallet.connected.tsx`, `satib/screens/MenuHome/MenuHome.connected.tsx`, `satib/screens/Contacts/Contacts.connected.tsx`, `satib/screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx`, `satib/screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts`, `satib/screens/advertisement-screen/hooks/useAdvertisementSortLabels.ts`.
+4. **LI18N-D4** — Компоненты/мастер: `satib/components/Modal/SortingModal/SortingModal.connected.tsx`, `satib/screens/CreateListing/components/ListingPreviewWizard/connected.tsx`.
+5. **LI18N-T1** — Тест(ы): предпочтительно RNTL на один из хуков из D1 (wrapper `LinguiProvider` + вызов `i18n.activate('en')` / второй локали в `act`) — assert смена текста; либо unit на изолированный builder, если хук слишком тяжёлый.
+6. **LI18N-DX** (опционально после D1–D4): утилита `useLinguiLocale()` → `i18n.locale` или `satib/i18n/linguiMemoDeps.ts` + строка в `memory-bank/systemPatterns.md` (паттерн deps); ESLint custom rule — только если окупается.
+
+**Follow-up (не блокер v1):** списки с `FlatList`/`SectionList`, где `renderItem` замыкает старый текст — проверить `extraData={locale}`; React Query `queryKey` с пользовательскими строками; строки вне Lingui (API, константы).
 
 ## Done (2026-04-11) — android-details-ui-parity
 

@@ -15,7 +15,7 @@ export function useChatDialogCustomText(): ChatDialogCopy {
       dayChipToday: i18n._(t`Сегодня`),
       messagePlaceholder: i18n._(t`Написать сообщение...`),
     }),
-    [i18n]
+    [i18n, i18n.locale]
   );
 }
 

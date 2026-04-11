@@ -64,7 +64,7 @@ export function useHomeCustomText(): HomeCustomText {
         { id: HOME_SUBCATEGORIES_SORT_MODAL_RESET_ID, label: i18n._(t`Сбросить`) },
       ],
     }),
-    [i18n]
+    [i18n, i18n.locale]
   );
 }
 

@@ -32,6 +32,6 @@ export function useNotificationsScreenCopy(): NotificationsScreenCopy {
         earlier: i18n._(t`Ранее`),
       },
     }),
-    [i18n]
+    [i18n, i18n.locale]
   );
 }

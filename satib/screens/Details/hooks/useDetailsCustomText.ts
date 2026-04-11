@@ -37,7 +37,7 @@ export function useDetailsCustomText(): DetailsCustomTextResult {
     }
 
     return LISTING_REPORT_REASON_IDS.map((id) => ({ id, label: labelForReason(id) }));
-  }, [i18n]);
+  }, [i18n, i18n.locale]);
 
   const detailsOverlayCopy = useMemo<ScreenOverlayCopy>(
     () => ({
@@ -46,7 +46,7 @@ export function useDetailsCustomText(): DetailsCustomTextResult {
       initialLoadingTitle: i18n._(t`Загружаем объявление…`),
       initialLoadingSubtitle: i18n._(t`Это займёт несколько секунд`),
     }),
-    [i18n]
+    [i18n, i18n.locale]
   );
 
   const listingChrome = useMemo<DetailsListingChromeCopy>(
@@ -59,7 +59,7 @@ export function useDetailsCustomText(): DetailsCustomTextResult {
       openExistingChatLabel: i18n._(t`Открыть чат`),
       similarTitle: i18n._(t`Похожие объявления`),
     }),
-    [i18n]
+    [i18n, i18n.locale]
   );
 
   const listingDetailsUiCopy = useMemo<ListingDetailsUiCopy>(
@@ -106,7 +106,7 @@ export function useDetailsCustomText(): DetailsCustomTextResult {
         t`Похожих объявлений пока нет — блок заполняется, когда бэкенд отдаёт список в ответе карточки.`
       ),
     }),
-    [i18n]
+    [i18n, i18n.locale]
   );
 
   const hooksCopy = useMemo<DetailsCustomTextResult['hooksCopy']>(
@@ -149,7 +149,7 @@ export function useDetailsCustomText(): DetailsCustomTextResult {
         many: i18n._(t`отзывов`),
       },
     }),
-    [i18n]
+    [i18n, i18n.locale]
   );
 
   return { detailsOverlayCopy, listingChrome, listingDetailsUiCopy, listingReportReasons, hooksCopy };
