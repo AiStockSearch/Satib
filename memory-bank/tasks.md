@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-10 (`/plan` — **react-native-bootsplash vs expo-splash-screen** + launch/splash)
+**Updated**: 2026-04-10 (`/reflect` — **crystal-theme-nav-canvas-contacts-a11y-2026-04-10**; `/plan` — bootsplash vs expo-splash-screen)
 
 ## Archived (2026-04-06)
 
@@ -61,6 +61,14 @@
   - **DoD:** невалидные координаты не сохраняются, пользователь получает `Alert`, fallback к `0,0` удалён.
   - **Reflection:** `memory-bank/reflection/reflection-category-filters-map-picker-validation-2026-04-10.md`
   - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-category-filters-map-picker-validation-2026-04-10.md`
+
+- [x] **Crystal / a11y: канвас навигации + Auth SMS + маркетинг «Контакты» + PhoneField** [task_id: `crystal-theme-nav-canvas-contacts-a11y-2026-04-10`; Level 2]
+  - **Reflection:** `memory-bank/reflection/reflection-crystal-theme-nav-canvas-contacts-a11y-2026-04-10.md`
+  - **ADR:** `memory-bank/decisions/adr-20260410-crystal-theme-navigation-canvas-alignment.md`
+  - **R&D:** `memory-bank/creative/rnd-crystal-theme-nav-canvas-contacts-a11y-2026-04-10.md`
+  - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-crystal-theme-nav-canvas-contacts-a11y-2026-04-10.md`
+  - **RFC (context):** `memory-bank/rfc/rfc-restyle-polaris-theme-2026-03-26.md`
+  - **Код:** `satib/navigation/AuthNavigator.tsx`, `AppNavigator.tsx`, `RootNavigator.tsx`; `satib/wrapper/AppWrapper.tsx` (`ThemedAppShell`); `SignInSmsStart.screen.tsx`, `SignInSmsConfirm.screen.tsx`; `PhoneField.tsx`; `restyleTheme.ts` (`marketingContacts*`); `MarketingContactsRow.tsx`, `MarketingContactsBlock.tsx`
 
 
 ## Reflect complete (2026-04-05)
@@ -223,7 +231,7 @@
 ## Active Tasks (This Sprint)
 
 - [x] **Splash / LaunchScreen / `react-native-bootsplash` vs `expo-splash-screen` (satib) — Волна A** [task_id: `satib-splash-bootsplash-launch-2026-04-10`; Level 2 — branding + native prelaunch]
-  - **Контекст R&D:** `memory-bank/creative/rnd-easyappicon-notification-splash-prelaunch-android-ios-2026-04-10.md` (иконки + splash; **Expo-first**).
+  - **Контекст R&D:** `memory-bank/creative/rnd-easyappicon-notification-splash-prelaunch-android-ios-2026-04-10.md` (иконки + splash; **Expo-first**) · `memory-bank/creative/rnd-react-native-bootsplash-splash-launch-screen-2026-04-11.md` (**conclusion:** Option 1 по умолчанию; Option 2 только spike **SS-B1** + ADR при принятии).
   - **`/build` 2026-04-10 (SS-A1–A3):** ассеты **easyappicon** (`playstore-icon.png` → `icon.png`/`splash-icon.png`/`favicon.png`; `ic_launcher_foreground` → `android-icon-foreground.png`; derived monochrome + `notification-icon.png`); `app.config.ts` — плагины **`expo-splash-screen`** (light + `dark.backgroundColor` `#121212`) и **`expo-notifications`** (`icon` + `color`); adaptive icon — `backgroundColor` `#ffffff`, убран `backgroundImage`; smoke: `pnpm exec expo config --type public` OK. **Волна B** (`react-native-bootsplash`) — не делалась (по плану опционально).
   - **Терминология:** *Launch Screen* (iOS) и *Splash Screen* (Android 12+ API) — **нативный** первый кадр до JS; *prelaunch* в продуктовом смысле = этот кадр + политика скрытия в JS (сейчас привязана к **шрифтам**, не к Firebase/навигации).
 
@@ -2022,6 +2030,10 @@
 ---
 
 ## Backlog (Future Sprints)
+
+- [ ] [medium] [discovered-by: reflect 2026-04-10] **Crystal residual:** заменить оставшиеся использования **`HOME_HEADER_CHROME_BG`** (например `HowToOrderContent`, `ListingDetailsHeroSection`) на **`useTheme<AppRestyleTheme>()`** / семантические токены канваса. Scope: `mobile`.
+
+- [ ] [low] [discovered-by: reflect 2026-04-10] **NavigationContainer theme:** выровнять **`NavigationContainer`** `theme` (React Navigation Default/Dark) с желаемым Crystal / status-bar поведением, чтобы не было визуальных расхождений с `AppRestyleProvider`. Scope: `mobile`.
 
 - [x] [medium] [discovered-by: rnd 2026-04-10] [resolved: build 2026-04-10] **Brand assets (easyappicon):** интеграция launcher/splash + Android notification icon + prelaunch dark через **`expo-splash-screen`** plugin — см. **`satib-splash-bootsplash-launch-2026-04-10`** (SS-A1–A3). Остаётся smoke на **реальном устройстве** / EAS preview (первый кадр + иконка в шторке). **R&D:** `memory-bank/creative/rnd-easyappicon-notification-splash-prelaunch-android-ios-2026-04-10.md`.
 

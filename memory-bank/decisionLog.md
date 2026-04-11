@@ -1,8 +1,16 @@
 # Decision Log
 
-**Updated**: 2026-04-10 (R&D easyappicon + notification + splash)  
+**Updated**: 2026-04-11 (/rnd react-native-bootsplash vs expo-splash-screen)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### ADR (2026-04-10) — Crystal navigation canvas alignment
+
+- **[ADR-20260410-crystal-nav-canvas](decisions/adr-20260410-crystal-theme-navigation-canvas-alignment.md)** — Канвас native-stack и корня приложения: **`backgroundRegular`** из Restyle вместо **`HOME_HEADER_CHROME_BG`**; **`ThemedAppShell`** в `AppWrapper`; усиление **`PhoneField`** через **`lightColor`/`darkColor`**; маркетинг контактов на **`marketingContacts*`** токенах.
+
+### R&D (2026-04-11) — `react-native-bootsplash-splash-launch-screen`
+
+- **R&D:** `memory-bank/creative/rnd-react-native-bootsplash-splash-launch-screen-2026-04-11.md` — **conclusion:** Option 1 (остаться на `expo-splash-screen`) по умолчанию; Option 2 (`react-native-bootsplash`) — только при явной потребности в fade/CLI-нативе и только через spike **SS-B1** + ADR при принятии.
 
 ### R&D (2026-04-10) — `easyappicon-notification-splash-prelaunch-android-ios`
 
