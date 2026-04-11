@@ -1,6 +1,7 @@
 import { useTheme } from '@shopify/restyle';
 import React, { memo, useCallback, useMemo } from 'react';
 import { SectionList, StyleSheet, View } from 'react-native';
+import { useLingui } from '@lingui/react';
 
 import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
 import { ScreenOverlayState, type ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState';
@@ -60,6 +61,7 @@ function createNotificationsScreenStyles(params: { colors: AppRestyleTheme['colo
 }
 
 export const NotificationsView = memo(function NotificationsView(props: NotificationsViewProps) {
+  const { i18n } = useLingui();
   const theme = useTheme<AppRestyleTheme>();
   const {
     sections,
@@ -154,6 +156,7 @@ export const NotificationsView = memo(function NotificationsView(props: Notifica
         >
           <SectionList
             sections={sections}
+            extraData={i18n.locale}
             keyExtractor={(item) => item.id}
             renderItem={renderItem}
             renderSectionHeader={renderSectionHeader}

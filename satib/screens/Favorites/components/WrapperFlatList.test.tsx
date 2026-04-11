@@ -1,8 +1,13 @@
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
+import { LinguiProvider } from '@/i18n/LinguiProvider';
 import type { FavoritesViewModel } from '../Favorites.types';
 import { WrapperFlatList } from './WrapperFlatList';
+
+function renderWithLingui(ui: React.ReactElement) {
+  return render(ui, { wrapper: ({ children }) => <LinguiProvider>{children}</LinguiProvider> });
+}
 
 jest.mock('./FavoriteCard', () => {
   const React = require('react');
@@ -54,7 +59,7 @@ const baseVm: FavoritesViewModel = {
 
 describe('WrapperFlatList', () => {
   it('renders favorites list when active tab is favorites', () => {
-    const { getByTestId } = render(
+    const { getByTestId } = renderWithLingui(
       <WrapperFlatList
         vm={baseVm}
         onToggleLike={() => undefined}
@@ -70,7 +75,7 @@ describe('WrapperFlatList', () => {
 
   it('renders saved list and clear button action', () => {
     const onClearSavedSearches = jest.fn();
-    const { getByTestId } = render(
+    const { getByTestId } = renderWithLingui(
       <WrapperFlatList
         vm={{ ...baseVm, activeTab: 'savedSearches' }}
         onToggleLike={() => undefined}

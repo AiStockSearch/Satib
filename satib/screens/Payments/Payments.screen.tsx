@@ -1,5 +1,6 @@
 import React, { memo, useCallback } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useLingui } from '@lingui/react';
 
 import { SymbolView } from 'expo-symbols';
 
@@ -43,6 +44,8 @@ export const PaymentsView = memo(function PaymentsView({
   onRefresh,
   onLoadMore,
 }: PaymentsViewProps) {
+  const { i18n } = useLingui();
+
   const renderItem = useCallback(
     ({ item }: { item: PaymentItemModel }) => (
       <PaymentHistoryCard item={item} onPress={() => onPressItem(item)} />
@@ -91,6 +94,7 @@ export const PaymentsView = memo(function PaymentsView({
 
       <FlatList
         data={items}
+        extraData={i18n.locale}
         keyExtractor={(item) => item.id}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}

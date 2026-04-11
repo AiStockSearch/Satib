@@ -1,5 +1,6 @@
 import React, { memo } from 'react';
 import { FlatList, StyleSheet } from 'react-native';
+import { useLingui } from '@lingui/react';
 
 import { Typography } from '@/components/Typography';
 import { View } from '@/components/Themed';
@@ -14,6 +15,8 @@ export type HomeOffersGridProps = {
 };
 
 export const HomeOffersGrid = memo(function HomeOffersGrid({ title, items, onPressItem }: HomeOffersGridProps) {
+  const { i18n } = useLingui();
+
   return (
     <View style={styles.wrap} testID='home-offers-grid'>
       <View style={styles.titleRow}>
@@ -25,6 +28,7 @@ export const HomeOffersGrid = memo(function HomeOffersGrid({ title, items, onPre
       <FlatList
         testID='home-offers-grid-list'
         data={items}
+        extraData={i18n.locale}
         keyExtractor={(x) => homeSectionRowKey(x)}
         numColumns={2}
         scrollEnabled={false}

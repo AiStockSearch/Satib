@@ -1,6 +1,7 @@
 import React, { memo, useMemo, useState } from 'react';
 import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import { FlatList, StyleSheet, View } from 'react-native';
+import { useLingui } from '@lingui/react';
 import { HomeOfferCardFeatured } from '@/components/Molecules/HomeOfferCard/HomeOfferCardFeatured';
 import { HomeSubcategoriesCarouselDots } from '@/components/Molecules/HomeSubcategoriesCarouselDots';
 import { homeSectionRowKey, type HomeSectionItem } from '@/screens/Home/Home.types';
@@ -15,6 +16,7 @@ export const HomeFeaturedHorizontal = memo(function HomeFeaturedHorizontal({
   items,
   onPressItem,
 }: HomeFeaturedHorizontalProps) {
+  const { i18n } = useLingui();
   const [activePage, setActivePage] = useState(0);
 
   const onMomentumScrollEnd = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
@@ -40,6 +42,7 @@ export const HomeFeaturedHorizontal = memo(function HomeFeaturedHorizontal({
       <FlatList
         testID='home-featured-horizontal-list'
         data={items}
+        extraData={i18n.locale}
         pagingEnabled
         keyExtractor={(x) => homeSectionRowKey(x)}
         horizontal

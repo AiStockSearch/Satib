@@ -1,14 +1,20 @@
+- 2026-04-11 — **`/archive`:** **`lingui-locale-realtime-reactivity`** — immutable snapshot `memory-bank/archive/2026-04-11T2100-lingui-locale-realtime-reactivity-2026-04-11/README.md` (reflection/ADR/R&D/cursor/tasks excerpt/progress excerpt). **`android-details-ui-parity`** — `memory-bank/archive/2026-04-11T2115-android-details-ui-parity-2026-04-11/README.md` (+ **R&D** `rnd-android-details-ui-parity-2026-04-11.md`, reflection). **`tasks.md`**, **`activeContext.md`**, **`decisionLog.md`** синхронизированы; § **Backlog** — `[discovered-by: archive 2026-04-11]`.
+
+- 2026-04-11 — **`/archive` `color-theme-accessibility-skill-device-phase-2026-04-11`:** immutable snapshot **`memory-bank/archive/2026-04-11T2125-color-theme-accessibility-skill-device-phase-2026-04-11/README.md`** (+ reflection/cursor proposal snapshots). Канон reflection/cursor остаётся в `memory-bank/reflection/`; Jest не применим (документация).
+
 - 2026-04-11 — **`/reflect` `color-theme-accessibility-skill-device-phase-2026-04-11`:** reflection + cursor proposal; расширение скилла **фаза 4 — Devices** (мультидевайс QA). Код `satib/` не менялся; ADR/R&D не требуются (Level 1).
 
 - 2026-04-11 — **`/reflect` `android-16kb-page-size-elf-alignment-expo-rn-2026-04-11` (phase 1):** reflection + cursor proposal; эпик в Backlog остаётся **`[partial]`** (AAB / bumps `.so` / опц. `buildReactNativeFromSource`). ADR не создавался (Level 1 toolchain).
 
-- 2026-04-11 — **`/reflect`:** **`lingui-locale-realtime-reactivity`** — `memory-bank/reflection/reflection-lingui-locale-realtime-reactivity-2026-04-11.md`; **ADR** `memory-bank/decisions/adr-20260411-lingui-memo-locale-deps-realtime-reactivity.md`; **cursor proposal** `cursor-update-proposal-lingui-locale-realtime-reactivity-2026-04-11.md`; **`decisionLog.md`** обновлён. **`android-details-ui-parity`** — `reflection-android-details-ui-parity-2026-04-11.md` + cursor proposal; **`tasks.md`** § Reflect complete (2026-04-11); **`activeContext.md`** — снят активный build-фокус по этим двум задачам (ожидает опционально **`/archive`**).
+- 2026-04-11 — **`/reflect`:** **`lingui-locale-realtime-reactivity`** + **`android-details-ui-parity`** — reflection/ADR/R&D/cursor; далее закрыто **`/archive` 2026-04-11** (см. первую строку `progress.md` за эту дату).
 
 - 2026-04-11 — **`/build` `lingui-locale-realtime-reactivity` (тесты после `useLingui` в списках):** дубль **`LinguiProvider`** в **`cosmos-scenarios-advertisement.fixture.test.tsx`**; порядок импортов в **`HomeOffersGrid.test.tsx`** / **`HomeFeaturedHorizontal.test.tsx`**. Gate: **`pnpm --dir satib test`** — **364/364**, **1572/1572** — green.
 
 - 2026-04-11 — **`/build` `lingui-locale-realtime-reactivity` — LI18N-DX:** **`satib/i18n/linguiMemoDeps.ts`** (`linguiMemoDeps(i18n)` → `[i18n, i18n.locale]`) + **`linguiMemoDeps.test.ts`**; канон задокументирован в **`memory-bank/systemPatterns.md`** (раздел Lingui + memo deps). ESLint — не добавляли. Gate: **`pnpm --dir satib test`** — **364/364** suites, **1572/1572** tests — green.
 
 - 2026-04-11 — **`/build` `lingui-locale-realtime-reactivity` — acceptance (полный Jest):** **`pnpm --dir satib test`** — **363/363** suites, **1571/1571** tests, **~39 s** — green. Закрывает критерий плана «`pnpm --dir satib test` зелёный» сверх выборочных gate ранее в сессии.
+
+- 2026-04-11 — **`lingui-locale-realtime-reactivity` — LI18N-DX:** **`extraData={i18n.locale}`** на списках (Reviews hub body, Favorites `WrapperFlatList`, Payments, Notifications SectionList, `AdvertisementList`, Home grids/carousel, CategoryFilters, Chats) + **`ScrollPaginatedFlatList`** объединяет caller **`extraData`** с **`i18n.locale`**; RNTL/Cosmos — обёртка **`LinguiProvider`** где нужно. Gate: **`pnpm --dir satib test`** — green.
 
 - 2026-04-11 — **`/build` `lingui-locale-realtime-reactivity` (LI18N-D1–D4 + T1):** во всех оставшихся `useMemo`/`useCallback` с Lingui добавлен **`i18n.locale`** в deps (в т.ч. `useCreateListingCustomText`, `useReviewsHubFlow`, connected Favorites/Payments/MenuHome/…, `useAdvertisementSortLabels` с **`Pick<I18n, '_' | 'locale'>`**). Тест **`useHomeCustomText.test.tsx`**: `ru` → `en`, заголовок **Главная**/**Home**. Gate: `jest useHomeCustomText` + `useAdvertisementSortLabels` + `Reviews.connected` + `Favorites.integration` — green.
 

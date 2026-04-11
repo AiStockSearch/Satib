@@ -1,6 +1,7 @@
 import { useTheme } from '@shopify/restyle';
 import React, { memo, useMemo } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
+import { useLingui } from '@lingui/react';
 
 import { HomeOfferCardGrid } from '@/components/Molecules/HomeOfferCard';
 import { HomeSectionHeader } from '@/components/Molecules/HomeSectionHeader';
@@ -29,6 +30,7 @@ export const HomeRecommendationsGrid = memo(function HomeRecommendationsGrid({
   emptyDescription = 'Здесь будут отображаться объявления, которые вам могут понравиться',
   titlePresentation = 'sectionHeader',
 }: HomeRecommendationsGridProps) {
+  const { i18n } = useLingui();
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(
     () =>
@@ -90,6 +92,7 @@ export const HomeRecommendationsGrid = memo(function HomeRecommendationsGrid({
       <FlatList
         testID='home-recommendations-grid-list'
         data={items}
+        extraData={i18n.locale}
         keyExtractor={(x) => homeSectionRowKey(x)}
         numColumns={2}
         scrollEnabled={false}

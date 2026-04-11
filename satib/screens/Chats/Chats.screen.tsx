@@ -1,5 +1,6 @@
 import React, { memo, useCallback, useMemo } from 'react';
 import { FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { useLingui } from '@lingui/react';
 import { useTheme } from '@shopify/restyle';
 import { SymbolView } from 'expo-symbols';
 import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
@@ -90,6 +91,7 @@ export const ChatsView = memo(function ChatsView({
   notificationsAccessibilityLabel,
   onPressNotifications,
 }: ChatsViewProps) {
+  const { i18n } = useLingui();
   const theme = useTheme<AppRestyleTheme>();
   const listFooterHeight = TAB_BAR_HEIGHT + vs(20);
   const styles = useMemo(
@@ -167,6 +169,7 @@ export const ChatsView = memo(function ChatsView({
 
       <FlatList
         data={chats}
+        extraData={i18n.locale}
         keyExtractor={(x) => x.id}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}

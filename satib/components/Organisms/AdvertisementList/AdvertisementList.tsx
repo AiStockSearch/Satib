@@ -1,6 +1,7 @@
 import React, { memo, useCallback } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import type { ListRenderItemInfo } from 'react-native';
+import { useLingui } from '@lingui/react';
 
 import { vs } from '@/utils/scale';
 import { AdvertisementCard } from '@/components/Molecules/AdvertisementCard';
@@ -19,6 +20,8 @@ export const AdvertisementList = memo(function AdvertisementList({
   onPressDelete,
   onPressMore,
 }: AdvertisementListProps) {
+  const { i18n } = useLingui();
+
   const renderItem = useCallback(
     ({ item }: ListRenderItemInfo<AdvertisementItemModel>) => (
       <AdvertisementCard
@@ -37,6 +40,7 @@ export const AdvertisementList = memo(function AdvertisementList({
     <FlatList
       testID='advertisement-list'
       data={items}
+      extraData={i18n.locale}
       keyExtractor={(x) => x.id}
       renderItem={renderItem}
       contentContainerStyle={styles.listContent}

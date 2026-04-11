@@ -2,6 +2,7 @@ import { useTheme } from '@shopify/restyle';
 import React, { memo, useMemo } from 'react';
 import { Pressable, SectionList, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useLingui } from '@lingui/react';
 
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
@@ -42,6 +43,7 @@ export const CategoryFiltersView = memo(function CategoryFiltersView({
   onApply,
   onClear,
 }: CategoryFiltersViewProps) {
+  const { i18n } = useLingui();
   const insets = useSafeAreaInsets();
   const theme = useTheme<AppRestyleTheme>();
 
@@ -166,6 +168,7 @@ export const CategoryFiltersView = memo(function CategoryFiltersView({
       <SectionList
         testID='category-filters-section-list'
         sections={sections}
+        extraData={i18n.locale}
         keyExtractor={(item) => item.id}
         renderSectionHeader={() => null}
         stickySectionHeadersEnabled={false}

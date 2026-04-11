@@ -1,5 +1,6 @@
 import React, { memo, useCallback, useMemo } from 'react';
 import { ActivityIndicator, FlatList, RefreshControl, View, type ViewStyle } from 'react-native';
+import { useLingui } from '@lingui/react';
 
 import { ScreenOverlayState } from '@/components/Organisms/ScreenOverlayState';
 
@@ -42,6 +43,8 @@ export const ReviewsHubScrollBody = memo(function ReviewsHubScrollBody({
   summaryHint,
   distribution,
 }: ReviewsHubScrollBodyProps) {
+  const { i18n } = useLingui();
+
   const renderItem = useCallback(
     ({ item }: { item: ReviewItemModel }) => (
       <ReviewItemCard
@@ -118,9 +121,11 @@ export const ReviewsHubScrollBody = memo(function ReviewsHubScrollBody({
     <ScreenOverlayState mode={overlayMode} copy={overlayCopy} onRetry={onOverlayRetry}>
       <FlatList
         data={reviews}
+        extraData={i18n.locale}
         keyExtractor={(x) => x.id}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
+        style={styles.list}
         contentContainerStyle={styles.content}
         refreshControl={refreshEl}
         onEndReached={onEndReached}

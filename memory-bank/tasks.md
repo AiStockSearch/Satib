@@ -1,56 +1,36 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-11 — **`color-theme-accessibility-skill-device-phase-2026-04-11`** — **reflected** (скилл: фаза 4 Devices) **|** **`android-details-ui-parity`** + **`lingui-locale-realtime-reactivity`** — **built + reflected**; hub `memory-bank/features/android-details-ui-parity/README.md` **|** Lingui: RFC нет; **R&D** `memory-bank/creative/rnd-lingui-locale-realtime-reactivity-2026-04-11.md` **|** **ADR** `memory-bank/decisions/adr-20260411-lingui-memo-locale-deps-realtime-reactivity.md`
+**Updated**: 2026-04-11 — **`color-theme-accessibility-skill-device-phase-2026-04-11`** — *(ARCHIVED)* **`memory-bank/archive/2026-04-11T2125-color-theme-accessibility-skill-device-phase-2026-04-11/README.md`** **|** **`lingui-locale-realtime-reactivity`** + **`android-details-ui-parity`** — *(ARCHIVED 2026-04-11)* — см. **`memory-bank/archive/2026-04-11T2100-lingui-locale-realtime-reactivity-2026-04-11/README.md`** и **`memory-bank/archive/2026-04-11T2115-android-details-ui-parity-2026-04-11/README.md`**
 
-## План — `lingui-locale-realtime-reactivity` (Level 2, i18n UX)
+## Закрыто — `lingui-locale-realtime-reactivity` *(ARCHIVED 2026-04-11)*
 
-**Цель:** при смене `locale` через `LanguageProvider` / `i18n.activate` все экраны, собирающие копи через `useMemo`/`useCallback`, пересчитывают строки (без cold restart, без `key` на всём `I18nProvider`).
-
-**Правило deps:** везде, где внутри мемо есть `i18n._(…)` / `buildX(i18n)`, заменить **`[i18n]` → `[i18n, i18n.locale]`** (достаточно **`[i18n.locale]`**, если `i18n` больше не фигурирует в замыкании как стабильная ссылка без других полей — но обычно безопаснее **`[i18n, i18n.locale]`** или только **`i18n.locale`** если функция берёт `i18n` из замыкания и eslint требует — канон: **`i18n.locale`** как сигнал смены каталога).
-
-**Acceptance:** (1) ручной smoke: Settings/переключение языка → Home, Favorites, CreateListing wizard copy, Reviews, Payments обновляют видимый текст; (2) Jest: минимум один тест на хук/connected, где после смены локали меняется текст из `useMemo` (через `i18n.activate` в act); (3) `pnpm --dir satib test` зелёный.
-
-### Execution queue (`/build` по одному шагу)
-
-1. **LI18N-D1** — ✅ Хуки «custom text» (`[i18n, i18n.locale]`): Home / HomeSubcategories / Details / About / ChatDialog / Notifications — уже в дереве; без доп. правок в этой сессии.
-2. **LI18N-D2** — ✅ `useCreateListingCustomText.ts` (все блоки → **`[i18n, i18n.locale]`**); ✅ `useReviewsHubFlow.ts` — остальные блоки + **доп. `/build` 2026-04-11:** **`summaryReviewsCountLabel`**, **`overlayCopy`** (deps: добавлен **`i18n.locale`**, ранее был только **`i18n`**).
-3. **LI18N-D3** — ✅ Connected + advertisement hooks (см. список в п.2 плана выше) + **`useAdvertisementSortLabels`** (`Pick<I18n, '_' | 'locale'>`).
-4. **LI18N-D4** — ✅ `SortingModal.connected.tsx`, `ListingPreviewWizard/connected.tsx`.
-5. **LI18N-T1** — ✅ `satib/screens/Home/hooks/__tests__/useHomeCustomText.test.tsx` (`vmCopy.title` ru/en). Gate: полный **`pnpm --dir satib test`** — **364** suites / **1572** tests green (после **LI18N-DX**, 2026-04-11).
-6. **LI18N-DX** — ✅ `satib/i18n/linguiMemoDeps.ts` + `linguiMemoDeps.test.ts`; раздел в **`memory-bank/systemPatterns.md`** (Lingui + memo deps). ESLint-правило не вводили (по необходимости позже).
-
-**Follow-up (не блокер v1):** списки с `FlatList`/`SectionList`, где `renderItem` замыкает старый текст — проверить `extraData={locale}`; React Query `queryKey` с пользовательскими строками; строки вне Lingui (API, константы).
+Исполненный план (LI18N-D1–DX, T1, `extraData={i18n.locale}` на ключевых списках) и чеклист acceptance — в **снапшоте** `memory-bank/archive/2026-04-11T2100-lingui-locale-realtime-reactivity-2026-04-11/tasks-2026-04-11-lingui-locale-realtime-reactivity-excerpt.md`. Канон пост-релиза: **reflection + ADR + R&D** в `memory-bank/` (пути в § Reflect complete ниже).
 
 ## Reflect complete (2026-04-11)
 
-- [x] **Скилл Color & Theme Accessibility Review — фаза 4 «Devices»** [task_id: `color-theme-accessibility-skill-device-phase-2026-04-11`; Level 1]
+- [x] **Скилл Color & Theme Accessibility Review — фаза 4 «Devices»** [task_id: `color-theme-accessibility-skill-device-phase-2026-04-11`; Level 1] *(ARCHIVED)*
+  - **Archive:** `memory-bank/archive/2026-04-11T2125-color-theme-accessibility-skill-device-phase-2026-04-11/README.md`
   - **Reflection:** `memory-bank/reflection/reflection-color-theme-accessibility-skill-device-phase-2026-04-11.md`
   - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-color-theme-accessibility-skill-device-phase-2026-04-11.md`
-  - **Артефакт:** `.cursor/skills/color-theme-accessibility-review/SKILL.md` (матрица устройств, чеклист, `device_score`, Maestro, отчётность)
+  - **Артефакт:** `.cursor/skills/color-theme-accessibility-review/SKILL.md` (в git не трекается — `.gitignore`; снапшоты процесса в архивной папке)
   - **ADR / R&D:** не создавались (Level 1, только процесс)
 
-- [x] **Lingui: реактивность копи при смене `locale` (memo deps)** [task_id: `lingui-locale-realtime-reactivity`; Level 2]
+- [x] **Lingui: реактивность копи при смене `locale` (memo deps)** [task_id: `lingui-locale-realtime-reactivity`; Level 2] *(ARCHIVED)*
+  - **Archive:** `memory-bank/archive/2026-04-11T2100-lingui-locale-realtime-reactivity-2026-04-11/README.md`
   - **Reflection:** `memory-bank/reflection/reflection-lingui-locale-realtime-reactivity-2026-04-11.md`
   - **ADR:** `memory-bank/decisions/adr-20260411-lingui-memo-locale-deps-realtime-reactivity.md`
   - **R&D:** `memory-bank/creative/rnd-lingui-locale-realtime-reactivity-2026-04-11.md`
   - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-lingui-locale-realtime-reactivity-2026-04-11.md`
   - **Код:** `satib/i18n/linguiMemoDeps.ts` + тест; правки deps в хуках/connected; `memory-bank/systemPatterns.md`; `useHomeCustomText.test.tsx`
 
-- [x] **Satib Details: визуальный паритет iOS/Android** [task_id: `android-details-ui-parity`; Level 2]
+- [x] **Satib Details: визуальный паритет iOS/Android** [task_id: `android-details-ui-parity`; Level 2] *(ARCHIVED)*
+  - **Archive:** `memory-bank/archive/2026-04-11T2115-android-details-ui-parity-2026-04-11/README.md`
   - **Reflection:** `memory-bank/reflection/reflection-android-details-ui-parity-2026-04-11.md`
   - **ADR:** `memory-bank/decisions/adr-20260411-listing-details-ui-tokens.md`
+  - **R&D:** `memory-bank/creative/rnd-android-details-ui-parity-2026-04-11.md`
   - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-android-details-ui-parity-2026-04-11.md`
   - **Hub:** `memory-bank/features/android-details-ui-parity/README.md`
-
-## Done (2026-04-11) — android-details-ui-parity
-
-- [x] **Satib Details: визуальный паритет iOS/Android (палитра → молекулы → организм)** [task_id: `android-details-ui-parity`]
-  - **Hub / baseline:** `memory-bank/features/android-details-ui-parity/README.md`
-  - **ADR:** `memory-bank/decisions/adr-20260411-listing-details-ui-tokens.md`
-  - **Reflection:** `memory-bank/reflection/reflection-android-details-ui-parity-2026-04-11.md`
-  - **Код:** `satib/theme/restyleTheme.ts`, `satib/components/Molecules/ListingDetailsRatingStars/*`, `ListingDetailsSellerSection`, `ListingDetailsAskSection.styles.ts`, `ListingDetailsContent.tsx` + `.fixture.tsx`, `Details.screen.tsx`, `AppHeader.tsx` + `AppHeader.types.ts`, `AppHeaderRightActions.tsx`, `AppHeader.test.tsx`
-  - **Gate:** `pnpm --dir satib test` — green
 
 ## Archived (2026-04-06)
 
@@ -2101,11 +2081,15 @@
 
 ## Backlog (Future Sprints)
 
+- [ ] [medium] [discovered-by: archive 2026-04-11] **Lingui / i18n хвосты:** аудит **React Query `queryKey`**, кешей и **строк вне Lingui** (API, константы) при смене `locale`; опционально ESLint/codemod на паттерн deps. Scope: `mobile` | `i18n` | `dx`.
+
+- [ ] [low] [discovered-by: archive 2026-04-11] **Details UI parity — device QA:** парные скриншоты iOS/Android по чеклисту в `memory-bank/features/android-details-ui-parity/README.md` (фаза 0); приоритет после следующего design `/flow-check`. Scope: `mobile` | `ux`.
+
 - [ ] [low] [discovered-by: reflect 2026-04-11] **Style guide / docs:** однострочная отсылка из `memory-bank/style-guide.md` к скиллу **Color & Theme Accessibility Review** (фаза 4 — Devices) как канон мультидевайс-приёмки UI. Scope: `product` | `dx`.
 
 - [ ] [low] [discovered-by: reflect 2026-04-11] **Скилл `color-theme-accessibility-review`:** дублировать краткий чеклист фазы 4 в `reference.md` того же скилла (быстрый ctrl+F). Scope: `dx`.
 
-- [x] [high] [discovered-by: rnd 2026-04-11] [resolved: build 2026-04-11] **Lingui: переводы не обновляются при смене языка (real time)** — исправлено: deps **`i18n.locale`** (паттерн **`[i18n, i18n.locale]`**) в перечисленных хуках/connected (**LI18N-D1–D4**); тест **`useHomeCustomText.test.tsx`**. **R&D:** `memory-bank/creative/rnd-lingui-locale-realtime-reactivity-2026-04-11.md`. **Follow-up** (всё ещё вне v1): `FlatList.extraData`, React Query keys, не-Lingui строки — см. план § Follow-up.
+- [x] [high] [discovered-by: rnd 2026-04-11] [resolved: build 2026-04-11] [archived: 2026-04-11] **Lingui: переводы не обновляются при смене языка (real time)** — исправлено: deps **`i18n.locale`**, **`extraData={i18n.locale}`** на ключевых списках, **`linguiMemoDeps`**. **Archive:** `memory-bank/archive/2026-04-11T2100-lingui-locale-realtime-reactivity-2026-04-11/README.md`. Хвосты (RQ keys, строки вне Lingui) — § **Backlog** `[discovered-by: archive 2026-04-11]`.
 
 - [ ] [high] [discovered-by: rnd 2026-04-11] [partial: build 2026-04-11 — NDK r28 config plugin] [reflected: 2026-04-11] **Android 16 KB page size / ELF alignment:** — **сделано:** плагин **`satib/plugins/withAndroidNdk16kPageSize.js`** + **`app.config.ts`** (на **`expo prebuild`** пишет **`ndkVersion=28.0.13004108`** в генерируемый `android/gradle.properties`; `satib/android` в репо не коммитится). **Reflection:** `memory-bank/reflection/reflection-android-16kb-page-size-elf-alignment-expo-rn-2026-04-11.md` · **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-android-16kb-page-size-elf-alignment-expo-rn-2026-04-11.md`. **Осталось:** **`expo prebuild -p android`** / EAS + проверка AAB; bumps предсобранных `.so`; при необходимости spike **`buildReactNativeFromSource`**. **R&D:** `memory-bank/creative/rnd-android-16kb-page-size-elf-alignment-expo-rn-2026-04-11.md`.
 

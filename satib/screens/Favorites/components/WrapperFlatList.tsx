@@ -1,6 +1,7 @@
 import { View } from '@/components/Themed';
 import React from 'react';
 import { FlatList } from 'react-native';
+import { useLingui } from '@lingui/react';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { Pressable } from 'react-native';
 import { Typography } from '@/components/Typography';
@@ -27,6 +28,8 @@ export const WrapperFlatList = ({
   onPressSavedSearch: (queryKey: string) => void;
   footerSpace: StyleProp<ViewStyle>;
 }) => {
+  const { i18n } = useLingui();
+
   if (vm.activeTab === 'favorites') {
     if (vm.favoriteItems.length === 0) {
       return (
@@ -40,6 +43,7 @@ export const WrapperFlatList = ({
     return (
       <FlatList
         key='favorites-grid'
+        extraData={i18n.locale}
         data={vm.favoriteItems}
         keyExtractor={(x) => x.id}
         numColumns={2}
@@ -67,6 +71,7 @@ export const WrapperFlatList = ({
   return (
     <FlatList
       key='saved-searches-list'
+      extraData={i18n.locale}
       data={vm.savedSearchItems}
       keyExtractor={(x) => x.id}
       contentContainerStyle={styles.savedContent}

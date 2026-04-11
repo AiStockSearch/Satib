@@ -1,16 +1,37 @@
 # Decision Log
 
-**Updated**: 2026-04-11 (`/reflect` color-theme-accessibility-skill-device-phase)  
+**Updated**: 2026-04-11 (`/archive` lingui + Details parity + decision log sync)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
 ### Process (2026-04-11) — `color-theme-accessibility-skill-device-phase`
 
 - **Reflection:** `memory-bank/reflection/reflection-color-theme-accessibility-skill-device-phase-2026-04-11.md` — в скилле **`.cursor/skills/color-theme-accessibility-review/SKILL.md`** закреплена **фаза 4 — Devices** (мультидевайс / паритет iOS/Android после палитры и молекул). Отдельный ADR не создавался (Level 1).
+- **Archive:** `memory-bank/archive/2026-04-11T2125-color-theme-accessibility-skill-device-phase-2026-04-11/README.md` — иммутабельный снапшот задачи (Level 1).
 
 ### R&D (2026-04-11) — `lingui-locale-realtime-reactivity`
 
 - **R&D:** `memory-bank/creative/rnd-lingui-locale-realtime-reactivity-2026-04-11.md` — **conclusion:** Option 1 — во всех мемоизированных блоках с вызовами `i18n._` добавить **`i18n.locale`** (или `locale` из `LanguageContext`) в deps вместо одного только стабильного `[i18n]`; Option 2 — опциональный DX-хук/обёртка для новых фич; Option 3 (`key={locale}` на всём `I18nProvider`) — не целевой путь из‑за UX/perf.
+
+### ADR (2026-04-11) — Lingui memo deps + locale signal
+
+- **[ADR-20260411-lingui-memo-locale](decisions/adr-20260411-lingui-memo-locale-deps-realtime-reactivity.md)** — В мемо с Lingui обязателен сигнал **`i18n.locale`**; хелпер **`linguiMemoDeps(i18n)`** для DX; документация в **`systemPatterns.md`**.
+
+### Archive (2026-04-11) — `lingui-locale-realtime-reactivity`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-11T2100-lingui-locale-realtime-reactivity-2026-04-11/README.md`
+
+### R&D (2026-04-11) — `android-details-ui-parity`
+
+- **R&D:** `memory-bank/creative/rnd-android-details-ui-parity-2026-04-11.md` — **conclusion:** единый **SVG + токены Restyle** вместо SF Symbols без Android-пары; отдельные токены для интерактивной строки отзывов и CTA (см. ADR).
+
+### ADR (2026-04-11) — Listing Details UI tokens
+
+- **[ADR-20260411-listing-details-ui-tokens](decisions/adr-20260411-listing-details-ui-tokens.md)** — Звёзды через SVG-молекулу; **`listingDetailsStarOff`** → secondary; **`listingDetailsReviewsInteractiveLabel`** без обязательного link-blue; CTA отзыва на читаемой подложке.
+
+### Archive (2026-04-11) — `android-details-ui-parity`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-11T2115-android-details-ui-parity-2026-04-11/README.md`
 
 ### R&D (2026-04-11) — `android-16kb-page-size-elf-alignment-expo-rn`
 

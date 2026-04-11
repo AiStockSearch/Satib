@@ -16,6 +16,7 @@ import {
   type NativeScrollEvent,
   type NativeSyntheticEvent,
 } from 'react-native';
+import { useLingui } from '@lingui/react';
 
 import { vs } from '@/utils/scale';
 
@@ -60,10 +61,14 @@ const ScrollPaginatedFlatListInner = forwardRef(function ScrollPaginatedFlatList
     data,
     onEndReached: _omitOnEndReached,
     onEndReachedThreshold: _omitOnEndThreshold,
+    extraData,
     ...flatListProps
   }: ScrollPaginatedFlatListProps<unknown>,
   ref: React.ForwardedRef<ScrollPaginatedFlatListHandle<unknown>>,
 ) {
+  const { i18n } = useLingui();
+  const listExtraData = useMemo(() => [extraData, i18n.locale] as const, [extraData, i18n.locale]);
+
   const flatListRef = useRef<FlatList<unknown>>(null);
   const [appended, setAppended] = useState<unknown[]>([]);
   const [loadingMore, setLoadingMore] = useState(false);
@@ -173,6 +178,7 @@ const ScrollPaginatedFlatListInner = forwardRef(function ScrollPaginatedFlatList
       {...performanceOverrides}
       {...flatListProps}
       data={displayData}
+      extraData={listExtraData}
       ref={flatListRef}
       onScroll={handleScroll}
       scrollEventThrottle={16}

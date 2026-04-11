@@ -58,7 +58,7 @@
 ## Next Steps
 
 - Выполнить фазу 4 по матрице на **текущем** билде Details после стабилизации на устройствах команды.
-- Опционально: `/archive` **не** требуется для изменения только `.cursor/skills/` (нет RFC/task hub); при пакетной уборке skills — отдельный housekeeping.
+- ✅ **`/archive` выполнен (2026-04-11):** `memory-bank/archive/2026-04-11T2125-color-theme-accessibility-skill-device-phase-2026-04-11/README.md` — снапшот для Memory Bank; скилл по-прежнему живёт в `.cursor/` (локально / вне git).
 
 ## Document Links
 

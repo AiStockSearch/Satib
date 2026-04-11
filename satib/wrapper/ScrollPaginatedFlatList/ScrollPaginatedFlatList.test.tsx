@@ -4,6 +4,8 @@ import React, { createRef, Profiler } from 'react';
 import { FlatList, Text } from 'react-native';
 import { act, fireEvent, render } from '@testing-library/react-native';
 
+import { LinguiProvider } from '@/i18n/LinguiProvider';
+
 import { ScrollPaginatedFlatList } from './ScrollPaginatedFlatList';
 import type {
   ScrollPaginatedFlatListHandle,
@@ -11,6 +13,14 @@ import type {
 } from './ScrollPaginatedFlatList.types';
 
 type Row = { id: string; label: string };
+
+function LinguiTestWrapper({ children }: { children: React.ReactNode }) {
+  return <LinguiProvider>{children}</LinguiProvider>;
+}
+
+function renderWithLingui(ui: React.ReactElement, options?: Parameters<typeof render>[1]) {
+  return render(ui, { wrapper: LinguiTestWrapper, ...options });
+}
 
 const LIST_TEST_ID = 'paginated-list-test';
 
@@ -65,7 +75,7 @@ describe('ScrollPaginatedFlatList', () => {
       { id: '2', label: 'B' },
     ];
 
-    const { getByText } = render(
+    const { getByText } = renderWithLingui(
       <ScrollPaginatedFlatList
         data={data}
         keyExtractor={(x) => x.id}
@@ -79,7 +89,7 @@ describe('ScrollPaginatedFlatList', () => {
 
   it('calls onLoadMore and shows bottom loader when within default 200px of end', () => {
     const onLoadMore = jest.fn();
-    const { getByTestId, getByLabelText } = render(
+    const { getByTestId, getByLabelText } = renderWithLingui(
       <ScrollPaginatedFlatList<Row> {...baseProps({ onLoadMore, hasMore: true })} />
     );
 
@@ -91,7 +101,7 @@ describe('ScrollPaginatedFlatList', () => {
 
   it('does not call onLoadMore when hasMore is false', () => {
     const onLoadMore = jest.fn();
-    const { getByTestId } = render(
+    const { getByTestId } = renderWithLingui(
       <ScrollPaginatedFlatList<Row> {...baseProps({ onLoadMore, hasMore: false })} />
     );
 
@@ -102,7 +112,7 @@ describe('ScrollPaginatedFlatList', () => {
 
   it('forwards onScroll from parent', () => {
     const onScroll = jest.fn();
-    const { getByTestId } = render(
+    const { getByTestId } = renderWithLingui(
       <ScrollPaginatedFlatList<Row> {...baseProps({ onScroll })} />
     );
 
@@ -113,7 +123,7 @@ describe('ScrollPaginatedFlatList', () => {
 
   it('forwards refreshing and onRefresh to FlatList (pull-to-refresh on top)', () => {
     const onRefresh = jest.fn();
-    const { UNSAFE_getByType } = render(
+    const { UNSAFE_getByType } = renderWithLingui(
       <ScrollPaginatedFlatList<Row>
         {...baseProps()}
         refreshing
@@ -129,7 +139,7 @@ describe('ScrollPaginatedFlatList', () => {
   it('appendItems adds rows and hides loader', () => {
     const ref = createRef<ScrollPaginatedFlatListHandle<Row>>();
     const onLoadMore = jest.fn();
-    const { getByTestId, getByText, getByLabelText, queryByLabelText } = render(
+    const { getByTestId, getByText, getByLabelText, queryByLabelText } = renderWithLingui(
       <ScrollPaginatedFlatList<Row> ref={ref} {...baseProps({ onLoadMore, hasMore: true })} />
     );
 
@@ -148,7 +158,7 @@ describe('ScrollPaginatedFlatList', () => {
   it('cancelLoadMore hides loader without appending', () => {
     const ref = createRef<ScrollPaginatedFlatListHandle<Row>>();
     const onLoadMore = jest.fn();
-    const { getByTestId, getByLabelText, queryByLabelText } = render(
+    const { getByTestId, getByLabelText, queryByLabelText } = renderWithLingui(
       <ScrollPaginatedFlatList<Row> ref={ref} {...baseProps({ onLoadMore, hasMore: true })} />
     );
 
@@ -166,7 +176,7 @@ describe('ScrollPaginatedFlatList', () => {
     const ref = createRef<ScrollPaginatedFlatListHandle<Row>>();
     const onLoadMore = jest.fn();
     let lastCount = -1;
-    const { getByTestId, getByText } = render(
+    const { getByTestId, getByText } = renderWithLingui(
       <ScrollPaginatedFlatList<Row>
         ref={ref}
         {...baseProps({
@@ -196,7 +206,7 @@ describe('ScrollPaginatedFlatList', () => {
   it('clears appended slice when data reference changes', () => {
     const ref = createRef<ScrollPaginatedFlatListHandle<Row>>();
     const dataA: Row[] = [{ id: '1', label: 'A' }];
-    const { rerender, getByText, queryByText } = render(
+    const { rerender, getByText, queryByText } = renderWithLingui(
       <ScrollPaginatedFlatList<Row>
         ref={ref}
         testID={LIST_TEST_ID}
@@ -228,7 +238,7 @@ describe('ScrollPaginatedFlatList', () => {
 
   it('getFlatList returns native list ref', () => {
     const ref = createRef<ScrollPaginatedFlatListHandle<Row>>();
-    render(<ScrollPaginatedFlatList<Row> ref={ref} {...baseProps()} />);
+    renderWithLingui(<ScrollPaginatedFlatList<Row> ref={ref} {...baseProps()} />);
 
     expect(ref.current?.getFlatList()).toBeTruthy();
   });
@@ -238,7 +248,7 @@ describe('ScrollPaginatedFlatList', () => {
     const ref = createRef<ScrollPaginatedFlatListHandle<Row>>();
     const onLoadMore = jest.fn();
 
-    const { getByTestId } = render(
+    const { getByTestId } = renderWithLingui(
       <Profiler
         id='scroll-paginated-flat-list'
         onRender={() => {
@@ -272,7 +282,7 @@ describe('ScrollPaginatedFlatList', () => {
       return <Text>{item.label}</Text>;
     };
 
-    const { getByTestId } = render(
+    const { getByTestId } = renderWithLingui(
       <ScrollPaginatedFlatList<Row>
         ref={ref}
         {...baseProps({
