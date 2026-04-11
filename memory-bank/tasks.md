@@ -17,8 +17,8 @@
 2. **LI18N-D2** — ✅ `useCreateListingCustomText.ts` (все блоки → **`[i18n, i18n.locale]`**); ✅ `useReviewsHubFlow.ts` — остальные блоки + **доп. `/build` 2026-04-11:** **`summaryReviewsCountLabel`**, **`overlayCopy`** (deps: добавлен **`i18n.locale`**, ранее был только **`i18n`**).
 3. **LI18N-D3** — ✅ Connected + advertisement hooks (см. список в п.2 плана выше) + **`useAdvertisementSortLabels`** (`Pick<I18n, '_' | 'locale'>`).
 4. **LI18N-D4** — ✅ `SortingModal.connected.tsx`, `ListingPreviewWizard/connected.tsx`.
-5. **LI18N-T1** — ✅ `satib/screens/Home/hooks/__tests__/useHomeCustomText.test.tsx` (`vmCopy.title` ru/en). Gate (выборочно): Jest на этом файле + `useAdvertisementSortLabels` + Reviews/Favorites — green.
-6. **LI18N-DX** — опционально; не делалось.
+5. **LI18N-T1** — ✅ `satib/screens/Home/hooks/__tests__/useHomeCustomText.test.tsx` (`vmCopy.title` ru/en). Gate: полный **`pnpm --dir satib test`** — **364** suites / **1572** tests green (после **LI18N-DX**, 2026-04-11).
+6. **LI18N-DX** — ✅ `satib/i18n/linguiMemoDeps.ts` + `linguiMemoDeps.test.ts`; раздел в **`memory-bank/systemPatterns.md`** (Lingui + memo deps). ESLint-правило не вводили (по необходимости позже).
 
 **Follow-up (не блокер v1):** списки с `FlatList`/`SectionList`, где `renderItem` замыкает старый текст — проверить `extraData={locale}`; React Query `queryKey` с пользовательскими строками; строки вне Lingui (API, константы).
 

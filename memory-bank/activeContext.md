@@ -1,10 +1,10 @@
 # Active Context
 
-**Updated:** 2026-04-11 (`/build` — **android-details-ui-parity**)
+**Updated:** 2026-04-11 (`/build` — **`lingui-locale-realtime-reactivity` LI18N-DX** + **android-details-ui-parity**)
 
 ## Current Focus
 
-- **`lingui-locale-realtime-reactivity`:** по **`tasks.md`** — **LI18N-D1–T1** отмечены ✅; **`/build` 2026-04-11** — закрыт пробел в **D2:** `useReviewsHubFlow` — **`summaryReviewsCountLabel`**, **`overlayCopy`** получили **`i18n.locale`** в deps. R&D: `memory-bank/creative/rnd-lingui-locale-realtime-reactivity-2026-04-11.md`. Follow-up: § **LI18N-DX** / `extraData={locale}` для списков.
+- **`lingui-locale-realtime-reactivity`:** **LI18N-D1–T1 + DX** ✅ (`tasks.md`): deps **`i18n.locale`** в мемо с Lingui; тест **`useHomeCustomText.test.tsx`**; хелпер **`linguiMemoDeps`** (`satib/i18n/linguiMemoDeps.ts`) + **`systemPatterns.md`**. R&D: `memory-bank/creative/rnd-lingui-locale-realtime-reactivity-2026-04-11.md`. Follow-up: `extraData={locale}` для списков / RQ keys — вне v1.
 - ✅ **BUILT 2026-04-11:** **`android-details-ui-parity`** — экран **Details**: SVG-звёзды рейтинга (`ListingDetailsRatingStars`), токены отзывов/CTA/`listingDetailsStarOff`, хром **AppHeader** (`backgroundColor`, `actionGlyphTint`, android-иконки), **AppHeaderRightActions** без legacy hex на бейджах/плитках, Cosmos **ListingDetailsContent** `Dark`. Hub: `memory-bank/features/android-details-ui-parity/README.md` · ADR: `adr-20260411-listing-details-ui-tokens.md` · Gate: **`pnpm --dir satib test`** green.
 - ✅ **ARCHIVED 2026-04-10:** **`crystal-theme-nav-canvas-contacts-a11y-2026-04-10`** — канвас навигации + Auth SMS + Contacts + PhoneField (Crystal / a11y). **Archive:** `memory-bank/archive/2026-04-10T1840-crystal-theme-nav-canvas-contacts-a11y-2026-04-10/README.md`. Follow-up остаётся в § **Backlog** (`HOME_HEADER_CHROME_BG` residual, `NavigationContainer` theme sync).
 - ✅ **ARCHIVED 2026-04-10:** **`empty-state-molecules-typography-standard-2026-04-10`** — empty/loading/error state surfaces унифицированы через `AppEmptyState` + `AppStateSurface`; `Notifications` hardening закрыт (`InitialLoadingOverlay`, `FeedErrorOverlay`, connected assertions на `isInitialLoading/isFeedError/onRefresh`). **Archive:** `memory-bank/archive/2026-04-10T2359-empty-state-molecules-typography-standard-2026-04-10/README.md`.

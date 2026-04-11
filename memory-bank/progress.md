@@ -1,3 +1,7 @@
+- 2026-04-11 — **`/build` `lingui-locale-realtime-reactivity` — LI18N-DX:** **`satib/i18n/linguiMemoDeps.ts`** (`linguiMemoDeps(i18n)` → `[i18n, i18n.locale]`) + **`linguiMemoDeps.test.ts`**; канон задокументирован в **`memory-bank/systemPatterns.md`** (раздел Lingui + memo deps). ESLint — не добавляли. Gate: **`pnpm --dir satib test`** — **364/364** suites, **1572/1572** tests — green.
+
+- 2026-04-11 — **`/build` `lingui-locale-realtime-reactivity` — acceptance (полный Jest):** **`pnpm --dir satib test`** — **363/363** suites, **1571/1571** tests, **~39 s** — green. Закрывает критерий плана «`pnpm --dir satib test` зелёный» сверх выборочных gate ранее в сессии.
+
 - 2026-04-11 — **`/build` `lingui-locale-realtime-reactivity` (LI18N-D1–D4 + T1):** во всех оставшихся `useMemo`/`useCallback` с Lingui добавлен **`i18n.locale`** в deps (в т.ч. `useCreateListingCustomText`, `useReviewsHubFlow`, connected Favorites/Payments/MenuHome/…, `useAdvertisementSortLabels` с **`Pick<I18n, '_' | 'locale'>`**). Тест **`useHomeCustomText.test.tsx`**: `ru` → `en`, заголовок **Главная**/**Home**. Gate: `jest useHomeCustomText` + `useAdvertisementSortLabels` + `Reviews.connected` + `Favorites.integration` — green.
 
 - 2026-04-11 — **`lingui-locale-realtime-reactivity` — LI18N-D2:** `useCreateListingCustomText` — без изменений (deps уже **`[i18n, i18n.locale]`**); **`useReviewsHubFlow`** — **`i18n.locale`** добавлен в deps **`summaryReviewsCountLabel`** и **`overlayCopy`**. Gate: **`pnpm --dir satib test`** — green.
