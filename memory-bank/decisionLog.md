@@ -1,8 +1,16 @@
 # Decision Log
 
-**Updated**: 2026-04-11 (/rnd react-native-bootsplash vs expo-splash-screen)  
+**Updated**: 2026-04-11 (/rnd android-16kb-page-size-elf-alignment-expo-rn)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### R&D (2026-04-11) — `android-16kb-page-size-elf-alignment-expo-rn`
+
+- **R&D:** `memory-bank/creative/rnd-android-16kb-page-size-elf-alignment-expo-rn-2026-04-11.md` — **conclusion:** Option 1 (AGP/NDK/Expo SDK + обновления нативных пакетов) как база; Option 2 (инвентаризация `.so` + патчи/форки) для хвостов; Option 3 (только compatible mode) — не целевой путь из‑за Play/качества.
+
+### Archive (2026-04-10) — `crystal-theme-nav-canvas-contacts-a11y-2026-04-10`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-10T1840-crystal-theme-nav-canvas-contacts-a11y-2026-04-10/README.md` (копии reflection/ADR/R&D/cursor + excerpts). Канонический ADR: `memory-bank/decisions/adr-20260410-crystal-theme-navigation-canvas-alignment.md`.
 
 ### ADR (2026-04-10) — Crystal navigation canvas alignment
 

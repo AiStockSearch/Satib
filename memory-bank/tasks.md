@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-11 (`/build` — **iOS `icon.png`** из **`ic_launcher-web.png`**; splash **SS-A4** открыт)
+**Updated**: 2026-04-11 (`/build` — **`icon.png`** + **`splash-icon.png`** из **`ic_launcher-web.png`**; **SS-A4** открыт)
 
 ## Archived (2026-04-06)
 
@@ -2051,6 +2051,8 @@
 ---
 
 ## Backlog (Future Sprints)
+
+- [ ] [high] [discovered-by: rnd 2026-04-11] **Android 16 KB page size / ELF alignment:** системный диалог «не 16 KB compatible» по `lib/arm64-v8a/*.so` (Hermes/Reanimated/RNGH/Expo modules/Firebase и др.) — закрывать через **обновление toolchain (AGP/NDK) + Expo/RN матрицу** и bumps нативных зависимостей; точечные патчи только для остаточных `.so`. **R&D:** `memory-bank/creative/rnd-android-16kb-page-size-elf-alignment-expo-rn-2026-04-11.md` (**conclusion:** Option 1 + элементы Option 2; не полагаться на compatible mode как на целевое решение).
 
 - [ ] [medium] [discovered-by: reflect 2026-04-10] **Crystal residual:** заменить оставшиеся использования **`HOME_HEADER_CHROME_BG`** (например `HowToOrderContent`, `ListingDetailsHeroSection`) на **`useTheme<AppRestyleTheme>()`** / семантические токены канваса. Scope: `mobile`.
 
