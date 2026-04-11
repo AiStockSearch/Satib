@@ -1,6 +1,7 @@
 # R&D: easyappicon — иконки уведомлений (Android) и prelaunch/splash (Android + iOS)
 
 **Date:** 2026-04-10  
+**Updated:** 2026-04-11 (addendum: маппинг `easyappicon-icons-1775839689644`, as-is `app.config.ts`, отсутствие `satib/ios|android` в git)  
 **Task:** `easyappicon-notification-splash-prelaunch-2026-04-10`  
 **Status:** final  
 **Triggered by:** /rnd (explicit topic: `easyappicon-icons-1775839689644/android` + prelaunch)
@@ -15,7 +16,7 @@
 - **Сборка:** `satib/app.config.ts`, `satib/eas.json`; нативные папки чаще всего **генерируются** при `prebuild`/EAS, а не хранятся в git (в workspace **нет** `satib/android/**/ic_launcher*`).
 - **Push / локальные уведомления:** уже подключены `expo-notifications` и `expo-splash-screen`; splash скрывается после загрузки шрифтов в `hooks/useFontLoader.tsx` (`SplashScreen.preventAutoHideAsync` → `hideAsync` при `loaded`).
 - **Android notification small icon:** по гайдлайнам Material — **монохромный силуэт** (белый на прозрачном), система тинтует через `notification_icon_color`; **цветная** иконка приложения из easyappicon **не подходит** без отдельного ассета.
-- **Существующая конфигурация:** `satib/app.config.ts` — `icon`, `splash.image`, `android.adaptiveIcon` (foreground/background/monochrome PNG в `assets/images/`), плагин `'expo-notifications'` **без** props (иконка FCM/local meta для Android может быть не задана явно).
+- **Существующая конфигурация (актуально на 2026-04-11):** `satib/app.config.ts` — `icon`, `splash`, `android.adaptiveIcon` (PNG в `satib/assets/images/`), плагины **`['expo-splash-screen', { … }]`** (light + `dark`) и **`['expo-notifications', { icon, color }]`** — Android meta для small icon задаётся явно (см. as-is в § Addendum).
 
 ## Что даёт архив `easyappicon-icons-1775839689644`
 
@@ -98,3 +99,37 @@
 - `satib/node_modules/.../expo-notifications/plugin/build/withNotificationsAndroid.js` — генерация `notification_icon`, meta FCM/local.
 - Expo docs: [SplashScreen](https://docs.expo.dev/versions/latest/sdk/splash-screen/), [Notifications](https://docs.expo.dev/versions/latest/sdk/notifications/).
 - Android: [NotifyIcon](https://developer.android.com/develop/ui/views/notifications/icon) (material silhouette).
+- Связанный R&D (не дублировать выводы): `memory-bank/creative/rnd-react-native-bootsplash-splash-launch-screen-2026-04-11.md` — **prelaunch** без `react-native-bootsplash`, пока достаточно `expo-splash-screen` + политика скрытия в JS.
+
+---
+
+## Addendum (2026-04-11) — архив `easyappicon-icons-1775839689644` и нативные деревья `satib/`
+
+### As-is репозиторий
+
+- В workspace **нет** закоммиченных `satib/ios/**` и `satib/android/**` — типичный **CNG / prebuild** для Expo; launcher mipmaps из easyappicon **не копируются напрямую** в репо, если не выбран Option 2/3 из основного текста.
+- В `satib/assets/images/` уже лежат продуктовые ассеты, согласованные с Волной A задачи `satib-splash-bootsplash-launch-2026-04-10`: `icon.png`, `splash-icon.png`, `favicon.png`, `android-icon-foreground.png`, `android-icon-monochrome.png`, **`notification-icon.png`** (отдельный glyph для Android status bar).
+
+### Маппинг выгрузки easyappicon → что делать в satib
+
+| Артефакт в `easyappicon-icons-1775839689644/` | Назначение | Рекомендуемое использование в satib (Option 1) |
+|----------------------------------------------|------------|--------------------------------------------------|
+| `android/playstore-icon.png` | 512×512 маркетинг / мастер | Источник для **`icon.png`** и/или **`splash-icon.png`** (конвертация в нужный размер при необходимости). |
+| `android/mipmap-*/ic_launcher_foreground.webp` | Adaptive foreground | Конвертировать в PNG → **`android-icon-foreground.png`** (+ при необходимости **`android-icon-monochrome.png`** для themed icon / единообразия). |
+| `android/values/ic_launcher_background.xml` | Цвет подложки adaptive | Синхронизировать с **`android.adaptiveIcon.backgroundColor`** в `app.config.ts` (сейчас `#ffffff`). |
+| `ios/AppIcon.appiconset/*` + `Contents.json` | Полный набор iOS иконок | При **Expo-first** достаточно корневого **`icon`** (1024×1024); набор `AppIcon.appiconset` нужен только при переходе на Option 2 **только для iOS** или bare. |
+| `android/mipmap-*/*.webp` (launcher/round) | Нативные mipmaps | Не обязательны в git при CNG: Expo/EAS генерирует из **`icon`** + **`adaptiveIcon`**. |
+| *(отсутствует в пакете)* | **Android notification small icon** | По-прежнему отдельный **белый силуэт** → `notification-icon.png`; цветной launcher **не** подставлять. |
+
+### iOS: «иконка в уведомлении»
+
+- На iOS в списке уведомлений система показывает **иконку приложения**, собранную из **`expo.icon`** (и связанных шагов prebuild). Отдельного `notification-icon` для iOS в конфиге Expo не требуется. Обновление бренда = обновление **`./assets/images/icon.png`** (и при смене adaptive слоёв — только Android-специфичные файлы).
+
+### Prelaunch (первый кадр) Android + iOS
+
+- **Нативный** первый экран: **`splash`** + плагин **`expo-splash-screen`** в `app.config.ts` (`resizeMode`, `backgroundColor`, блок `dark` для тёмной темы при `userInterfaceStyle: 'automatic'`).
+- **До первого React-кадра после нативного splash:** текущая политика в коде — `SplashScreen.preventAutoHideAsync` / `hideAsync` после загрузки шрифтов (`satib/hooks/useFontLoader.tsx`); это и есть продуктовый **prelaunch** без второй нативной библиотеки (см. R&D по BootSplash).
+
+### Вывод addendum (без смены базовой рекомендации)
+
+Рекомендация **Option 1 (Expo-first)** сохраняется: папка `easyappicon-icons-1775839689644` — **источник дизайна**, а не обязательное дерево для коммита в `android/`/`ios/`. Для повторной выгрузки easyappicon достаточно обновить мастер-PNG и adaptive-слои в `assets/images/`, проверить `expo-notifications` props и прогнать **EAS preview / реальное устройство** (Android 12+ splash + иконка в шторке).

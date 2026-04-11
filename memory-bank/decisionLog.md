@@ -15,6 +15,7 @@
 ### R&D (2026-04-10) — `easyappicon-notification-splash-prelaunch-android-ios`
 
 - **R&D:** `memory-bank/creative/rnd-easyappicon-notification-splash-prelaunch-android-ios-2026-04-10.md` — **conclusion:** Option 1 (Expo-first): обновить `icon`/`splash`/`adaptiveIcon` из мастер-ассетов; для Android push задать `expo-notifications` plugin props с **отдельным** монохромным `notification-icon.png`; копирование полного easyappicon `mipmap` (Option 2) — только если нужен пиксель-паритет с webp-экспортом.
+- **Update (2026-04-11):** addendum в том же файле — маппинг `easyappicon-icons-1775839689644` → `satib/assets/images` + `app.config.ts`; подтверждено отсутствие `satib/ios|android` в git (CNG); iOS notification = app icon; prelaunch = `expo-splash-screen` + `useFontLoader`.
 
 ### R&D (2026-04-10) — `category-filters-map-picker-geocode-reverse-pin-flow`
 

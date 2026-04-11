@@ -231,8 +231,9 @@
 ## Active Tasks (This Sprint)
 
 - [x] **Splash / LaunchScreen / `react-native-bootsplash` vs `expo-splash-screen` (satib) — Волна A** [task_id: `satib-splash-bootsplash-launch-2026-04-10`; Level 2 — branding + native prelaunch]
-  - **Контекст R&D:** `memory-bank/creative/rnd-easyappicon-notification-splash-prelaunch-android-ios-2026-04-10.md` (иконки + splash; **Expo-first**) · `memory-bank/creative/rnd-react-native-bootsplash-splash-launch-screen-2026-04-11.md` (**conclusion:** Option 1 по умолчанию; Option 2 только spike **SS-B1** + ADR при принятии).
+  - **Контекст R&D:** `memory-bank/creative/rnd-easyappicon-notification-splash-prelaunch-android-ios-2026-04-10.md` (иконки + splash; **Expo-first**; **addendum 2026-04-11** — маппинг `easyappicon-icons-1775839689644`, as-is `app.config.ts`, CNG без `satib/ios|android`) · `memory-bank/creative/rnd-react-native-bootsplash-splash-launch-screen-2026-04-11.md` (**conclusion:** Option 1 по умолчанию; Option 2 только spike **SS-B1** + ADR при принятии).
   - **`/build` 2026-04-10 (SS-A1–A3):** ассеты **easyappicon** (`playstore-icon.png` → `icon.png`/`splash-icon.png`/`favicon.png`; `ic_launcher_foreground` → `android-icon-foreground.png`; derived monochrome + `notification-icon.png`); `app.config.ts` — плагины **`expo-splash-screen`** (light + `dark.backgroundColor` `#121212`) и **`expo-notifications`** (`icon` + `color`); adaptive icon — `backgroundColor` `#ffffff`, убран `backgroundImage`; smoke: `pnpm exec expo config --type public` OK. **Волна B** (`react-native-bootsplash`) — не делалась (по плану опционально).
+  - **`/build` 2026-04-11:** после R&D `rnd-react-native-bootsplash-splash-launch-screen-2026-04-11.md` — **Option 1** подтверждён; **SS-B1** отложен. Gate: Jest `createProfileLogoutHandler.test.ts` + `expo config --type public` — OK (код без правок).
   - **Терминология:** *Launch Screen* (iOS) и *Splash Screen* (Android 12+ API) — **нативный** первый кадр до JS; *prelaunch* в продуктовом смысле = этот кадр + политика скрытия в JS (сейчас привязана к **шрифтам**, не к Firebase/навигации).
 
   ### Решение по умолчанию (рекомендация плана)
