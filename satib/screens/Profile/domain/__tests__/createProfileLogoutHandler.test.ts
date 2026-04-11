@@ -57,6 +57,7 @@ describe('createProfileLogoutHandler', () => {
     await flushMicrotasks();
 
     expect(logoutRemote).toHaveBeenCalledTimes(1);
+    expect(shouldClearTokens).toHaveBeenCalledTimes(1);
     expect(clearTokens).toHaveBeenCalledTimes(1);
   });
 
