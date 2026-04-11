@@ -1,5 +1,6 @@
 import React, { memo, useMemo } from 'react';
 import { FlatList, Pressable, StyleSheet, View, useWindowDimensions, type ImageStyle, type ViewStyle } from 'react-native';
+import { useLingui } from '@lingui/react';
 import { useTheme } from '@shopify/restyle';
 import { AppImage } from '@/components/Molecules/AppImage';
 import { Typography } from '@/components/Typography';
@@ -104,6 +105,7 @@ export const ListingDetailsHeroSection = memo(function ListingDetailsHeroSection
   onPressHeroImage,
   heroImageOpenPreviewA11yLabel,
 }: Props) {
+  const { i18n } = useLingui();
   const theme = useTheme<AppRestyleTheme>();
   const { width: windowWidth } = useWindowDimensions();
   const compact = images.length > 0 && images.length <= COMPACT_MAX_COUNT;
@@ -217,6 +219,7 @@ export const ListingDetailsHeroSection = memo(function ListingDetailsHeroSection
       <FlatList
         horizontal
         data={images}
+        extraData={i18n.locale}
         keyExtractor={(x) => x.id}
         showsHorizontalScrollIndicator={false}
         pagingEnabled={compact}

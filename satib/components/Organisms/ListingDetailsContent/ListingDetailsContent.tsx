@@ -1,5 +1,6 @@
 import React, { memo, useMemo } from 'react';
 import { SectionList, StyleSheet, View } from 'react-native';
+import { useLingui } from '@lingui/react';
 import { useTheme } from '@shopify/restyle';
 
 import type { AppRestyleTheme } from '@/theme';
@@ -72,6 +73,7 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
   activeImageIndex,
   footerComponent,
 }: ListingDetailsContentProps) {
+  const { i18n } = useLingui();
   const theme = useTheme<AppRestyleTheme>();
   const listStyles = useMemo(
     () =>
@@ -80,7 +82,7 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
           flex: 1,
         },
         sectionListContent: {
-          gap: vs(1),
+          gap: vs(6),
           paddingBottom: vs(24),
         },
         renderSectionFooter: { height: vs(120) },
@@ -256,6 +258,7 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
       }
     };
   }, [
+    i18n.locale,
     activeImageIndex,
     askReadOnlyHint,
     characteristics,
@@ -304,6 +307,7 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
     <SectionList
       style={listStyles.container}
       sections={sections}
+      extraData={i18n.locale}
       keyExtractor={(item) => item}
       stickySectionHeadersEnabled={false}
       showsVerticalScrollIndicator={false}

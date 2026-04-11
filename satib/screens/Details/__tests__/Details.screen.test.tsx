@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { DetailsView } from '../Details.screen';
 import { renderWithRestyle } from '@/test-utils/renderWithRestyle';
 
@@ -114,7 +115,7 @@ const minimalVm: DetailsViewModel = {
 };
 
 function renderDetails(ui: React.ReactElement) {
-  return renderWithRestyle(ui);
+  return renderWithRestyle(<LinguiProvider>{ui}</LinguiProvider>);
 }
 
 describe('DetailsView', () => {

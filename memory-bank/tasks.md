@@ -7,6 +7,49 @@
 
 Исполненный план (LI18N-D1–DX, T1, `extraData={i18n.locale}` на ключевых списках) и чеклист acceptance — в **снапшоте** `memory-bank/archive/2026-04-11T2100-lingui-locale-realtime-reactivity-2026-04-11/tasks-2026-04-11-lingui-locale-realtime-reactivity-excerpt.md`. Канон пост-релиза: **reflection + ADR + R&D** в `memory-bank/` (пути в § Reflect complete ниже).
 
+## План — LI18N wave 2: `extraData` на оставшихся списках (`/plan` 2026-04-11)
+
+**task_id:** `lingui-locale-list-extraData-wave2-2026-04-11` · **Level:** 2 (инкремент) · **RFC:** не обязателен — продолжение закрытого эпика; **ADR:** `memory-bank/decisions/adr-20260411-lingui-memo-locale-deps-realtime-reactivity.md` · **Паттерн:** `useLingui()` → при уже существующем `extraData` объединять с `i18n.locale` (как `ScrollPaginatedFlatList`: `useMemo(() => [extraData, i18n.locale], …)`).
+
+### Goal
+
+Закрыть разрыв: при смене `locale` виртуализированные списки вне wave 1 должны перевызывать `renderItem` там, где в ячейках есть Lingui, `i18n.*` форматирование или иная локаль-зависимая копия.
+
+### Аудит (уже с `extraData` / locale в wave 1)
+
+`ScrollPaginatedFlatList`, `Chats.screen`, `CategoryFilters.screen`, `Notifications.screen`, `WrapperFlatList`, `ReviewsHubScrollBody`, `AdvertisementList`, `HomeOffersGrid`, `HomeRecommendationsGrid`, `HomeFeaturedHorizontal`, `Payments.screen`.
+
+### Очередь файлов без `extraData` (к покрытию)
+
+| Приоритет | Файл | Примечание |
+|-----------|------|------------|
+| P0 | `satib/components/Organisms/ListingDetailsContent/ListingDetailsContent.tsx` | `SectionList` — основной скролл Details |
+| P0 | `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsMainSection.tsx` | `FlatList` вложенный |
+| P0 | `satib/components/Organisms/ListingDetailsContent/components/ListingDetailsHeroSection.tsx` | галерея / горизонтальный список |
+| P0 | `satib/screens/ChatDialog/components/ChatDialogMessagesList/ChatDialogMessagesList.tsx` | сообщения, метки времени |
+| P1 | `satib/components/Organisms/SettingsFlatListScreen/SettingsFlatListScreen.tsx` | общий каркас настроек |
+| P1 | `satib/screens/NotificationsSettings/NotificationsSettings.screen.tsx` | строки настроек каналов |
+| P1 | `satib/components/Modal/SearchableListModal/SearchableListModal.screen.tsx` | поиск + список опций |
+| P1 | `satib/components/Modal/CategoryTreeSearchModal/CategoryTreeSearchModal.screen.tsx` | дерево категорий |
+| P1 | `satib/components/Modal/CategoryFiltersMapPickerExploreModal/CategoryFiltersMapPickerExploreModal.tsx` | explore-лист |
+| P1 | `satib/components/Modal/CategoryFiltersMapPickerLocationModal/CategoryFiltersMapPickerLocationModal.tsx` | локации |
+| P2 | `satib/components/Organisms/HomeHeroCarousel/HomeHeroCarousel.tsx` | проверить ячейки: если только медиа без текста — можно пометить N/A в PR |
+| P2 | `satib/components/Organisms/BlocksSectionList/BlocksSectionList.tsx` | общий `SectionList` по блокам — локаль в дочерних блоках? |
+| P2 | `satib/screens/CreateListing/components/CharacteriscticWizard/screen.tsx` | шаг характеристик |
+| P2 | `satib/screens/CreateListing/components/MapsSelectWizard/connected.tsx` | выбор на карте |
+
+**Вне scope (по умолчанию):** `AppTextFieldFlatListDemo.tsx`, `AppTextFieldSectionListDemo.tsx` — dev/demo; фикстуры Cosmos — только если в них монтируется компонент с `useLingui` без провайдера (как в wave 1 для `AdvertisementList`).
+
+### Execution queue (строгий порядок для `/build`)
+
+1. [x] **L18-W2-1 (P0 Details)** — **`/build` 2026-04-12:** `ListingDetailsContent.tsx` + `ListingDetailsMainSection.tsx` + `ListingDetailsHeroSection.tsx` — `useLingui`, `extraData={i18n.locale}`; в `renderSectionItem` deps добавлен **`i18n.locale`**; **`Details.screen.test.tsx`** — обёртка **`LinguiProvider`** в `renderDetails`. Gate: **`pnpm --dir satib test`** — green.
+2. **L18-W2-2 (P0 Chat)** — `ChatDialogMessagesList.tsx` + при необходимости тесты/фикстуры (`ChatDialogMessagesList.fixture.tsx`) с `LinguiProvider`.
+3. **L18-W2-3 (P1 Settings + modals)** — `SettingsFlatListScreen`, `NotificationsSettings.screen`, `SearchableListModal`, `CategoryTreeSearchModal`, оба `CategoryFiltersMapPicker*Modal`.
+4. **L18-W2-4 (P2 CreateListing + Home)** — `CharacteristicWizard/screen`, `MapsSelectWizard/connected`, затем `HomeHeroCarousel` / `BlocksSectionList` после быстрой проверки наличия локализуемого текста в `renderItem`.
+5. **L18-W2-5 (Verify)** — `pnpm --dir satib test`; точечно RNTL/Cosmos, если трогали провайдеры.
+
+**Planning status:** ✅ **`/plan` 2026-04-11** · **`/build`:** закрыт пункт **1**; далее **L18-W2-2** → **L18-W2-5**.
+
 ## Reflect complete (2026-04-11)
 
 - [x] **Скилл Color & Theme Accessibility Review — фаза 4 «Devices»** [task_id: `color-theme-accessibility-skill-device-phase-2026-04-11`; Level 1] *(ARCHIVED)*
@@ -258,6 +301,10 @@
 ---
 
 ## Active Tasks (This Sprint)
+
+- [ ] **Lingui wave 2: `extraData` на оставшихся `FlatList` / `SectionList`** [task_id: `lingui-locale-list-extraData-wave2-2026-04-11`; Level 2]
+  - **Полный план + таблица файлов + execution queue:** § **«План — LI18N wave 2»** выше (сразу под архивом `lingui-locale-realtime-reactivity`).
+  - **Следующий шаг:** `/build` **L18-W2-2** (чат) → **L18-W2-5**; пункт **L18-W2-1** (Details) — **[x] 2026-04-12**.
 
 - [x] **Splash / LaunchScreen / `react-native-bootsplash` vs `expo-splash-screen` (satib) — Волна A** [task_id: `satib-splash-bootsplash-launch-2026-04-10`; Level 2 — branding + native prelaunch]
   - **Контекст R&D:** `memory-bank/creative/rnd-easyappicon-notification-splash-prelaunch-android-ios-2026-04-10.md` (иконки + splash; **Expo-first**; **addendum 2026-04-11** — маппинг `easyappicon-icons-1775839689644`, as-is `app.config.ts`, CNG без `satib/ios|android`) · `memory-bank/creative/rnd-react-native-bootsplash-splash-launch-screen-2026-04-11.md` (**conclusion:** Option 1 по умолчанию; Option 2 только spike **SS-B1** + ADR при принятии).

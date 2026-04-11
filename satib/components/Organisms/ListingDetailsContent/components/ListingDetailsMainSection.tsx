@@ -1,5 +1,6 @@
 import React, { memo, useMemo } from 'react';
 import { FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { useLingui } from '@lingui/react';
 import { useTheme } from '@shopify/restyle';
 
 import { Typography } from '@/components/Typography';
@@ -27,6 +28,7 @@ export const ListingDetailsMainSection = memo(function ListingDetailsMainSection
   onPressCall,
   onPressChat,
 }: Props) {
+  const { i18n } = useLingui();
   const theme = useTheme<AppRestyleTheme>();
   const shared = useListingDetailsSharedStyles();
   const tags = Array.isArray(statusTags) ? statusTags : [];
@@ -67,7 +69,7 @@ export const ListingDetailsMainSection = memo(function ListingDetailsMainSection
           justifyContent: 'center',
         },
         actionButtonLabelCall: { color: theme.colors.listingDetailsCtaCallLabel, fontSize: 14 },
-        actionButtonLabelChat: { color: theme.colors.listingDetailsCtaCallLabel, fontSize: 14 },
+        actionButtonLabelChat: { color: theme.colors.listingDetailsCtaChatLabel, fontSize: 14 },
       }),
     [theme]
   );
@@ -78,6 +80,7 @@ export const ListingDetailsMainSection = memo(function ListingDetailsMainSection
         <FlatList
           horizontal
           data={tags}
+          extraData={i18n.locale}
           keyExtractor={(x) => x}
           showsHorizontalScrollIndicator={false}
           renderItem={({ item }) => (
