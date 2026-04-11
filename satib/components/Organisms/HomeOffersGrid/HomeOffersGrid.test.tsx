@@ -1,9 +1,14 @@
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
+import { LinguiProvider } from '@/i18n/LinguiProvider';
+import type { HomeSectionItem } from '@/screens/Home/Home.types';
+
 import { HomeOffersGrid } from './HomeOffersGrid';
 
-import type { HomeSectionItem } from '@/screens/Home/Home.types';
+function renderWithLingui(ui: React.ReactElement) {
+  return render(ui, { wrapper: ({ children }) => <LinguiProvider>{children}</LinguiProvider> });
+}
 
 const items: HomeSectionItem[] = [
   { id: 'a', title: 'TA', subtitle: 'sa' },
@@ -12,7 +17,7 @@ const items: HomeSectionItem[] = [
 
 describe('HomeOffersGrid', () => {
   it('renders title, grid and cards', () => {
-    const { getByText, getByTestId } = render(
+    const { getByText, getByTestId } = renderWithLingui(
       <HomeOffersGrid title='Каталог' items={items} onPressItem={() => undefined} />
     );
 
@@ -25,14 +30,14 @@ describe('HomeOffersGrid', () => {
 
   it('calls onPressItem', () => {
     const onPressItem = jest.fn();
-    const { getByTestId } = render(<HomeOffersGrid title='T' items={items} onPressItem={onPressItem} />);
+    const { getByTestId } = renderWithLingui(<HomeOffersGrid title='T' items={items} onPressItem={onPressItem} />);
 
     fireEvent.press(getByTestId('home-offer-card-b'));
     expect(onPressItem).toHaveBeenCalledWith(items[1]);
   });
 
   it('handles empty items', () => {
-    const { getByTestId, queryByTestId } = render(
+    const { getByTestId, queryByTestId } = renderWithLingui(
       <HomeOffersGrid title='Пусто' items={[]} onPressItem={() => undefined} />
     );
 

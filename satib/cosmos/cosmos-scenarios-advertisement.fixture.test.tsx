@@ -5,6 +5,8 @@
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
+import { LinguiProvider } from '@/i18n/LinguiProvider';
+
 jest.mock('expo-symbols', () => {
   const React = require('react');
   const { View } = require('react-native');
@@ -116,7 +118,11 @@ describe('Cosmos · сценарий «шапка листинга, фильтр
 
   it('AdvertisementList TwoItems: список с testID', () => {
     const TwoItems = advertisementListFixtures.TwoItems as FixtureFn;
-    const { getByTestId } = render(<TwoItems />);
+    const { getByTestId } = render(
+      <LinguiProvider>
+        <TwoItems />
+      </LinguiProvider>
+    );
     expect(getByTestId('advertisement-list')).toBeTruthy();
     expect(getByTestId('advertisement-card-ad-list-1')).toBeTruthy();
     expect(getByTestId('advertisement-card-ad-list-2')).toBeTruthy();

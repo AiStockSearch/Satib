@@ -4,6 +4,8 @@
 
 - 2026-04-11 — **`/reflect`:** **`lingui-locale-realtime-reactivity`** — `memory-bank/reflection/reflection-lingui-locale-realtime-reactivity-2026-04-11.md`; **ADR** `memory-bank/decisions/adr-20260411-lingui-memo-locale-deps-realtime-reactivity.md`; **cursor proposal** `cursor-update-proposal-lingui-locale-realtime-reactivity-2026-04-11.md`; **`decisionLog.md`** обновлён. **`android-details-ui-parity`** — `reflection-android-details-ui-parity-2026-04-11.md` + cursor proposal; **`tasks.md`** § Reflect complete (2026-04-11); **`activeContext.md`** — снят активный build-фокус по этим двум задачам (ожидает опционально **`/archive`**).
 
+- 2026-04-11 — **`/build` `lingui-locale-realtime-reactivity` (тесты после `useLingui` в списках):** дубль **`LinguiProvider`** в **`cosmos-scenarios-advertisement.fixture.test.tsx`**; порядок импортов в **`HomeOffersGrid.test.tsx`** / **`HomeFeaturedHorizontal.test.tsx`**. Gate: **`pnpm --dir satib test`** — **364/364**, **1572/1572** — green.
+
 - 2026-04-11 — **`/build` `lingui-locale-realtime-reactivity` — LI18N-DX:** **`satib/i18n/linguiMemoDeps.ts`** (`linguiMemoDeps(i18n)` → `[i18n, i18n.locale]`) + **`linguiMemoDeps.test.ts`**; канон задокументирован в **`memory-bank/systemPatterns.md`** (раздел Lingui + memo deps). ESLint — не добавляли. Gate: **`pnpm --dir satib test`** — **364/364** suites, **1572/1572** tests — green.
 
 - 2026-04-11 — **`/build` `lingui-locale-realtime-reactivity` — acceptance (полный Jest):** **`pnpm --dir satib test`** — **363/363** suites, **1571/1571** tests, **~39 s** — green. Закрывает критерий плана «`pnpm --dir satib test` зелёный» сверх выборочных gate ранее в сессии.
