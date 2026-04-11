@@ -30,7 +30,7 @@ export function SortingModalScreen({
   const stateKind = isLoading ? 'loading' : errorText ? 'error' : options.length === 0 ? 'empty' : null;
 
   return (
-    <ModalWrapper visible={visible} onClose={onClose} bottomSheet backgroundColor='transparent'>
+    <ModalWrapper visible={visible} onClose={onClose} bottomSheet>
       <View style={styles.card}>
         <ModalAppHeader
           title={title}

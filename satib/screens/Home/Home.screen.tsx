@@ -1,8 +1,10 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { vs } from 'react-native-size-matters';
 
+import type { AppRestyleTheme } from '@/theme';
 import { HomeRecommendationsLoadMore } from '@/components/Organisms/HomeRecommendationsLoadMore';
 import { BlocksSectionList } from '@/components/Organisms/BlocksSectionList';
 import { ScreenOverlayState, type ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState';
@@ -32,6 +34,7 @@ export function HomeView({
   appHeaderRightActions,
 }: HomeViewProps) {
   const insets = useSafeAreaInsets();
+  const { colors } = useTheme<AppRestyleTheme>();
 
   const blocks = React.useMemo(
     () => HOME_BLOCK_KINDS.map((kind) => ({ kind, id: HOME_BLOCK_IDS[kind] })) as HomeBlock[],
@@ -42,8 +45,17 @@ export function HomeView({
     () =>
       StyleSheet.create({
         footerSpacer: { height: insets.bottom + vs(30) },
+        shell: {
+          flex: 1,
+          backgroundColor: colors.backgroundRegular,
+        },
+        content: {
+          flex: 1,
+          position: 'relative' as const,
+          backgroundColor: colors.backgroundRegular,
+        },
       }),
-    [insets.bottom]
+    [colors.backgroundRegular, insets.bottom]
   );
 
   const renderers = React.useMemo(
@@ -60,7 +72,7 @@ export function HomeView({
   const overlayMode: ScreenOverlayMode = buildHomeOverlayMode({ isAllEmpty, isInitialLoading, isRefreshing });
 
   return (
-    <View style={styles.container} testID='home-screen'>
+    <View style={[styles.container, dynamicStyles.shell]} testID='home-screen'>
       <AppHeader
         mode='search'
         variant='light'
@@ -74,7 +86,7 @@ export function HomeView({
         onPressSearchMenu={onPressSearchMenu}
         rightActions={appHeaderRightActions}
       />
-      <View style={styles.content}>
+      <View style={dynamicStyles.content}>
         <ScreenOverlayState mode={overlayMode} copy={copy} onRetry={onRetryAll}>
           <BlocksSectionList
             testID='home-main-section-list'
@@ -106,10 +118,6 @@ export function HomeView({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-  },
-  content: {
-    flex: 1,
-    position: 'relative',
   },
   listContent: {
     paddingBottom: 28,

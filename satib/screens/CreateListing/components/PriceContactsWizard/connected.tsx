@@ -26,15 +26,7 @@ export const PriceContactsWizard = memo(function PriceContactsWizard({
 }: PriceContactsWizardProps) {
   const theme = useTheme<AppRestyleTheme>();
 
-  const styles = useMemo(
-    () =>
-      createPriceContactsWizardStyles({
-        backgroundCanvas: theme.colors.backgroundSubdued,
-        figmaTextSecondary: theme.colors.figmaTextSecondary,
-        figmaTextTertiary: theme.colors.figmaTextTertiary,
-      }),
-    [theme.colors.backgroundSubdued, theme.colors.figmaTextSecondary, theme.colors.figmaTextTertiary],
-  );
+  const styles = useMemo(() => createPriceContactsWizardStyles(theme.colors), [theme.colors]);
 
   const onPressMode = useCallback(
     (next: PriceContactsWizardMode) => {

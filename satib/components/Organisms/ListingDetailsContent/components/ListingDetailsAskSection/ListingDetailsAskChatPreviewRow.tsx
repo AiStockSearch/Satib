@@ -33,7 +33,11 @@ export const ListingDetailsAskChatPreviewRow = memo(function ListingDetailsAskCh
           {line.isMine ? labels.youShortLabel : roleLabel}
         </Typography>
         <View style={[styles.previewBubble, line.isMine ? styles.previewBubbleMine : styles.previewBubblePeer]}>
-          <Typography variant='body' weight='regular' style={styles.previewBubbleText}>
+          <Typography
+            variant='body'
+            weight='regular'
+            style={line.isMine ? styles.previewBubbleTextMine : styles.previewBubbleTextPeer}
+          >
             {line.text}
           </Typography>
           <View

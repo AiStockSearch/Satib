@@ -92,13 +92,7 @@ export function CategoryTreeSearchModalScreen({
   const keyExtractor = React.useCallback((item: CategoryTreeSearchRow) => item.id, []);
 
   return (
-    <ModalWrapper
-      visible={visible}
-      onClose={onDismissModal}
-      bottomSheet
-      useScrollView={false}
-      backgroundColor='transparent'
-    >
+    <ModalWrapper visible={visible} onClose={onDismissModal} bottomSheet useScrollView={false}>
       <View style={styles.card}>
         <ModalAppHeader
           title={title}

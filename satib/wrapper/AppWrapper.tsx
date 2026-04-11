@@ -1,5 +1,6 @@
 import { registerExpoNotificationHandler } from '@/utils/notificationsBootstrap';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { LanguageProvider } from '../i18n/LanguageContext';
@@ -26,8 +27,7 @@ import { createAppQueryClient } from '@/api/reactQuery/queryClient';
 import { authApi } from '@/api/auth/authApi';
 import { NotificationSessionCleanup, PushNotificationsRuntime } from '@/core/notifications';
 
-import { AppRestyleProvider } from '@/theme';
-import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
+import { AppRestyleProvider, type AppRestyleTheme } from '@/theme';
 
 const authBootstrapLogger = new ConsoleLogger({
   debugEnabled: __DEV__,
@@ -124,6 +124,15 @@ function ChatsQuerySyncBridge(): null {
   return null;
 }
 
+function ThemedAppShell({ children }: { children: React.ReactNode }) {
+  const { colors } = useTheme<AppRestyleTheme>();
+  const surface = useMemo(
+    () => StyleSheet.create({ root: { flex: 1, backgroundColor: colors.backgroundRegular } }).root,
+    [colors.backgroundRegular],
+  );
+  return <View style={surface}>{children}</View>;
+}
+
 export const AppWrapper = ({
   children,
   disableCoreProvider = false,
@@ -145,38 +154,40 @@ export const AppWrapper = ({
     <GestureHandlerRootView style={styles.gestureRoot}>
       <SafeAreaProvider>
         <AppRestyleProvider forcedScheme={restyleScheme}>
-          <QueryClientProvider client={queryClient}>
-            <AuthProvider>
-              <LanguageProvider>
-                <LinguiProvider>
-                  <NotificationSessionCleanup />
-                  <PushNotificationsRuntime eventBus={eventBus} />
-                  {disableCoreProvider ? (
-                    <>
-                      {children}
-                      <Toasts extraInsets={{ bottom: 4 }} />
-                    </>
-                  ) : (
-                    <AppCoreProvider eventBus={eventBus}>
-                      <AppAuthRuntime eventBus={eventBus} />
-                      <NotificationQueryInvalidationBridge />
-                      <ChatsQuerySyncBridge />
-                      <WalletProvider>
-                        <MarketProvider>
-                          <SearchProvider>
-                            <FamousProvider>
-                              {children}
-                              <Toasts extraInsets={{ bottom: 4 }} />
-                            </FamousProvider>
-                          </SearchProvider>
-                        </MarketProvider>
-                      </WalletProvider>
-                    </AppCoreProvider>
-                  )}
-                </LinguiProvider>
-              </LanguageProvider>
-            </AuthProvider>
-          </QueryClientProvider>
+          <ThemedAppShell>
+            <QueryClientProvider client={queryClient}>
+              <AuthProvider>
+                <LanguageProvider>
+                  <LinguiProvider>
+                    <NotificationSessionCleanup />
+                    <PushNotificationsRuntime eventBus={eventBus} />
+                    {disableCoreProvider ? (
+                      <>
+                        {children}
+                        <Toasts extraInsets={{ bottom: 4 }} />
+                      </>
+                    ) : (
+                      <AppCoreProvider eventBus={eventBus}>
+                        <AppAuthRuntime eventBus={eventBus} />
+                        <NotificationQueryInvalidationBridge />
+                        <ChatsQuerySyncBridge />
+                        <WalletProvider>
+                          <MarketProvider>
+                            <SearchProvider>
+                              <FamousProvider>
+                                {children}
+                                <Toasts extraInsets={{ bottom: 4 }} />
+                              </FamousProvider>
+                            </SearchProvider>
+                          </MarketProvider>
+                        </WalletProvider>
+                      </AppCoreProvider>
+                    )}
+                  </LinguiProvider>
+                </LanguageProvider>
+              </AuthProvider>
+            </QueryClientProvider>
+          </ThemedAppShell>
         </AppRestyleProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
@@ -184,5 +195,5 @@ export const AppWrapper = ({
 };
 
 const styles = StyleSheet.create({
-  gestureRoot: { flex: 1,backgroundColor: HOME_HEADER_CHROME_BG },
+  gestureRoot: { flex: 1 },
 });

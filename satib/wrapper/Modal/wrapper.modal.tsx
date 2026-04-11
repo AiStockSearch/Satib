@@ -39,7 +39,11 @@ export const ModalWrapper = ({
   useScrollView?: boolean;
 }) => {
   const theme = useTheme<AppRestyleTheme>();
-  const backgroundColor = backgroundColorProp ?? theme.colors.modalSheetCanvasBg;
+  /** `transparent` давал просвет до дефолтного белого ScrollView/KAV — в dark шит должен быть темным. */
+  const backgroundColor =
+    !backgroundColorProp || backgroundColorProp === 'transparent'
+      ? theme.colors.modalSheetCanvasBg
+      : backgroundColorProp;
   const insets = useSafeAreaInsets();
   const styles = useModalStyles();
   const scrollRef = React.useRef<ScrollView | null>(null);
@@ -85,13 +89,18 @@ export const ModalWrapper = ({
   const shouldUseScrollView = useScrollView ?? (isCenteredMode ? false : !bottomSheet);
 
   const content = (
-    <KeyboardAvoidingView behavior="padding" keyboardVerticalOffset={insets.top}>
+    <KeyboardAvoidingView
+      behavior="padding"
+      keyboardVerticalOffset={insets.top}
+      style={bottomSheet ? { backgroundColor } : undefined}
+    >
       <StatusBar barStyle="light-content" />
       <ModalScrollContext.Provider value={{ scrollToY }}>
         {shouldUseScrollView ? (
           <ScrollView
             testID='modal-wrapper-scrollview'
             ref={scrollRef}
+            style={{ backgroundColor }}
             scrollEnabled={!bottomSheet}
             showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"

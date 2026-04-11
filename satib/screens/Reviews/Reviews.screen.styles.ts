@@ -15,9 +15,14 @@ export function createReviewsScreenStyles(colors: AppRestyleTheme['colors']) {
       position: 'relative',
       overflow: 'hidden',
     },
+    list: {
+      flex: 1,
+      backgroundColor: colors.settingsScreenCanvas,
+    },
     content: {
       paddingHorizontal: s(12),
       paddingTop: vs(12),
+      flexGrow: 1,
     },
     headerSummary: {
       marginBottom: vs(2),

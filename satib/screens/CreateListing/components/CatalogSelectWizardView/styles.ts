@@ -1,5 +1,4 @@
 import { StyleSheet } from 'react-native';
-import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
@@ -10,7 +9,7 @@ export function createListingWizardStep0Styles(colors: AppRestyleTheme['colors']
       paddingHorizontal: s(16),
       paddingTop: vs(10),
       gap: vs(14),
-      backgroundColor: HOME_HEADER_CHROME_BG,
+      backgroundColor: colors.listingWizardStep0Canvas,
     },
     /** Тот же вертикальный шаг, что у блока категорий в CategoryFilters (`rowBlock` gap). */
     categoryFields: {
@@ -19,7 +18,7 @@ export function createListingWizardStep0Styles(colors: AppRestyleTheme['colors']
     charCount: {
       alignSelf: 'flex-end',
       fontSize: ms(12),
-      color: colors.figmaTextTertiary,
+      color: colors.foregroundSubdued,
     },
     retryButtonWrap: {
       flexDirection: 'row',
@@ -52,7 +51,7 @@ export function createListingWizardStep0Styles(colors: AppRestyleTheme['colors']
       color: colors.highlightPrimary,
     },
     treeErrorDescription: {
-      color: colors.figmaTextSecondary,
+      color: colors.foregroundSubdued,
       fontSize: ms(14),
     },
     titleInputRow: {

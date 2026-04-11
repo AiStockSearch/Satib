@@ -26,7 +26,7 @@
     "allure:open": "allure open allure-report",
     "allure:serve": "allure serve allure-results",
     "prepare": "husky install",
-    "postinstall": "node ./scripts/patch-yamap-gradle.mjs && node ./scripts/patch-yamap-kotlin-compat.mjs",
+    "postinstall": "node ./scripts/patch-yamap-gradle.mjs && node ./scripts/patch-yamap-kotlin-compat.mjs && node ./scripts/fix-invalid-png-assets.mjs",
     "eas:build:dev": "eas build --platform android --profile development",
     "eas:build:preview": "eas build --platform ios --profile preview && eas build --platform android --profile preview",
     "eas:build:prod": "eas build --platform ios --profile production --auto-submit && eas build --platform android --profile production --auto-submit",

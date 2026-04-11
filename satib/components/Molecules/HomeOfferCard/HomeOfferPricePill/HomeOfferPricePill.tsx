@@ -1,7 +1,9 @@
 import React, { memo, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 
 import { homeOfferPricePillStyles as styles } from './HomeOfferPricePill.styles';
 
@@ -18,6 +20,7 @@ export const HomeOfferPricePill = memo(function HomeOfferPricePill({
   highlightBgColor,
   testID,
 }: HomeOfferPricePillProps) {
+  const { colors } = useTheme<AppRestyleTheme>();
   const t = text.trim();
   const themed = useMemo(() => {
     return StyleSheet.create({
@@ -27,8 +30,11 @@ export const HomeOfferPricePill = memo(function HomeOfferPricePill({
       plainBg: {
         backgroundColor: 'transparent',
       },
+      textColor: {
+        color: isHighlighted ? colors.homeOfferGridPricePillInk : colors.foregroundRegular,
+      },
     });
-  }, [highlightBgColor]);
+  }, [colors.foregroundRegular, colors.homeOfferGridPricePillInk, highlightBgColor, isHighlighted]);
 
   if (!t) return null;
 
@@ -41,7 +47,7 @@ export const HomeOfferPricePill = memo(function HomeOfferPricePill({
       ]}
       testID={testID}
     >
-      <Typography weight='medium' style={styles.text} numberOfLines={1}>
+      <Typography weight='medium' style={[styles.text, themed.textColor]} numberOfLines={1}>
         {t}
       </Typography>
     </View>

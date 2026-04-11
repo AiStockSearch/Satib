@@ -58,7 +58,7 @@ export function PhotoTile({ styles, item, drag, isActive, removeLabel, onRemoveA
         testID={`listing-wizard-step3-photo-remove-${item.index}`}
         hitSlop={10}
       >
-        <SymbolView name="multiply" size={16} tintColor={colors.figmaTextPrimary} />
+        <SymbolView name="multiply" size={16} tintColor={colors.foregroundRegular} />
       </Pressable>
     </Pressable>
   );

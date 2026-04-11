@@ -2,8 +2,6 @@ import { StyleSheet } from 'react-native';
 
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
-import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
-
 export function createCharacteriscticWizardStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
     root: {
@@ -11,7 +9,7 @@ export function createCharacteriscticWizardStyles(colors: AppRestyleTheme['color
       paddingHorizontal: s(16),
       paddingTop: vs(10),
       paddingBottom: vs(12),
-      backgroundColor: HOME_HEADER_CHROME_BG,
+      backgroundColor: colors.listingWizardStep0Canvas,
     },
     list: {
       flex: 1,
@@ -28,11 +26,11 @@ export function createCharacteriscticWizardStyles(colors: AppRestyleTheme['color
     },
     stateTitle: {
       marginBottom: vs(6),
-      color: colors.figmaTextPrimary,
+      color: colors.foregroundRegular,
       textAlign: 'center',
     },
     stateDescription: {
-      color: colors.figmaTextSecondary,
+      color: colors.foregroundSubdued,
       textAlign: 'center',
     },
     retryButtonWrap: {

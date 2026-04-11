@@ -1,8 +1,10 @@
-import React, { memo, useState } from 'react';
+import React, { memo, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 import { SvgXml } from 'react-native-svg';
 
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
 export type MarketingContactsRowProps = {
@@ -19,9 +21,38 @@ export const MarketingContactsRow = memo(function MarketingContactsRow({
   onPressIcon,
 }: MarketingContactsRowProps) {
   const [expanded, setExpanded] = useState(false);
+  const { colors } = useTheme<AppRestyleTheme>();
+  const themed = useMemo(
+    () =>
+      StyleSheet.create({
+        row: {
+          backgroundColor: colors.marketingContactsCardBg,
+          borderRadius: ms(16),
+          paddingHorizontal: s(10),
+          paddingVertical: vs(6),
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+        },
+        rowLabel: {
+          color: colors.marketingContactsLabel,
+          fontSize: ms(12),
+          lineHeight: vs(14),
+        },
+        rowValue: {
+          color: colors.marketingContactsValue,
+          marginTop: vs(2),
+          fontSize: ms(16),
+          letterSpacing: -0.6,
+          lineHeight: vs(18),
+          fontWeight: '600',
+        },
+      }),
+    [colors],
+  );
 
   return (
-    <View style={styles.row}>
+    <View style={themed.row}>
       <Pressable
         onPress={() => {
           setExpanded((prev) => !prev);
@@ -30,10 +61,10 @@ export const MarketingContactsRow = memo(function MarketingContactsRow({
         style={styles.rowText}
         accessibilityLabel={label}
       >
-        <Typography variant='caption' weight='regular' style={styles.rowLabel}>
+        <Typography variant='caption' weight='regular' style={themed.rowLabel}>
           {label}
         </Typography>
-        <Typography numberOfLines={expanded ? undefined : 1} variant='body' weight='medium' style={styles.rowValue}>
+        <Typography numberOfLines={expanded ? undefined : 1} variant='body' weight='medium' style={themed.rowValue}>
           {value}
         </Typography>
       </Pressable>
@@ -45,30 +76,9 @@ export const MarketingContactsRow = memo(function MarketingContactsRow({
 });
 
 const styles = StyleSheet.create({
-  row: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: ms(16),
-    paddingHorizontal: s(10),
-    paddingVertical: vs(6),
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
   rowText: {
     flex: 1,
     paddingRight: s(10),
-  },
-  rowLabel: {
-    opacity: 0.45,
-    fontSize: ms(12),
-    lineHeight: vs(14),
-  },
-  rowValue: {
-    marginTop: vs(2),
-    fontSize: ms(16),
-    letterSpacing: -0.6,
-    lineHeight: vs(18),
-    fontWeight: '600',
   },
   iconButton: {
     top: vs(6),

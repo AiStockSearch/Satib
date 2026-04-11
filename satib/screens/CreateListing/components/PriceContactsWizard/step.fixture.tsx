@@ -26,15 +26,7 @@ const copy = {
 export default {
   Price: () => {
     const theme = useTheme<AppRestyleTheme>();
-    const styles = useMemo(
-      () =>
-        createPriceContactsWizardStyles({
-          backgroundCanvas: theme.colors.backgroundSurface,
-          figmaTextSecondary: theme.colors.figmaTextSecondary,
-          figmaTextTertiary: theme.colors.figmaTextTertiary,
-        }),
-      [theme.colors.backgroundSurface, theme.colors.figmaTextSecondary, theme.colors.figmaTextTertiary],
-    );
+    const styles = useMemo(() => createPriceContactsWizardStyles(theme.colors), [theme.colors]);
     const [mode, setMode] = useState<'price' | 'free' | 'exchange'>('price');
     const [priceAmount, setPriceAmount] = useState('15000');
     const [negotiable, setNegotiable] = useState(false);
@@ -58,15 +50,7 @@ export default {
 
   Negotiable: () => {
     const theme = useTheme<AppRestyleTheme>();
-    const styles = useMemo(
-      () =>
-        createPriceContactsWizardStyles({
-          backgroundCanvas: theme.colors.backgroundSurface,
-          figmaTextSecondary: theme.colors.figmaTextSecondary,
-          figmaTextTertiary: theme.colors.figmaTextTertiary,
-        }),
-      [theme.colors.backgroundSurface, theme.colors.figmaTextSecondary, theme.colors.figmaTextTertiary],
-    );
+    const styles = useMemo(() => createPriceContactsWizardStyles(theme.colors), [theme.colors]);
 
     return (
       <PriceContactsWizardView
@@ -86,15 +70,7 @@ export default {
 
   Free: () => {
     const theme = useTheme<AppRestyleTheme>();
-    const styles = useMemo(
-      () =>
-        createPriceContactsWizardStyles({
-          backgroundCanvas: theme.colors.backgroundSurface,
-          figmaTextSecondary: theme.colors.figmaTextSecondary,
-          figmaTextTertiary: theme.colors.figmaTextTertiary,
-        }),
-      [theme.colors.backgroundSurface, theme.colors.figmaTextSecondary, theme.colors.figmaTextTertiary],
-    );
+    const styles = useMemo(() => createPriceContactsWizardStyles(theme.colors), [theme.colors]);
 
     return (
       <PriceContactsWizardView
@@ -114,15 +90,7 @@ export default {
 
   Exchange: () => {
     const theme = useTheme<AppRestyleTheme>();
-    const styles = useMemo(
-      () =>
-        createPriceContactsWizardStyles({
-          backgroundCanvas: theme.colors.backgroundSurface,
-          figmaTextSecondary: theme.colors.figmaTextSecondary,
-          figmaTextTertiary: theme.colors.figmaTextTertiary,
-        }),
-      [theme.colors.backgroundSurface, theme.colors.figmaTextSecondary, theme.colors.figmaTextTertiary],
-    );
+    const styles = useMemo(() => createPriceContactsWizardStyles(theme.colors), [theme.colors]);
 
     return (
       <PriceContactsWizardView
@@ -142,15 +110,7 @@ export default {
 
   PriceEmpty: () => {
     const theme = useTheme<AppRestyleTheme>();
-    const styles = useMemo(
-      () =>
-        createPriceContactsWizardStyles({
-          backgroundCanvas: theme.colors.backgroundSurface,
-          figmaTextSecondary: theme.colors.figmaTextSecondary,
-          figmaTextTertiary: theme.colors.figmaTextTertiary,
-        }),
-      [theme.colors.backgroundSurface, theme.colors.figmaTextSecondary, theme.colors.figmaTextTertiary],
-    );
+    const styles = useMemo(() => createPriceContactsWizardStyles(theme.colors), [theme.colors]);
 
     return (
       <PriceContactsWizardView

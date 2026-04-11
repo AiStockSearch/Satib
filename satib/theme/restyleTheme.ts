@@ -63,7 +63,8 @@ function buildAppRestyleTheme(slice: PolarisThemeSlice, scheme: 'light' | 'dark'
       headerActionBadgeDotBorder: c['color-border-secondary'],
       /** Bottom tabs bar */
       tabBarCanvasBg: scheme === 'light' ? c['color-bg-surface'] : c['color-bg'],
-      tabIconActive: scheme === 'light' ? c['color-text-link'] : c['color-text'],
+      /** В dark на «мыльной» подложке активного таба контрастнее link, чем общий `color-text`. */
+      tabIconActive: c['color-text-link'],
       tabMutedForeground: c['color-text-secondary'],
       tabBarBorder: c['color-border-secondary'],
       tabActiveWash: c['color-bg-fill-info-secondary'],
@@ -73,7 +74,11 @@ function buildAppRestyleTheme(slice: PolarisThemeSlice, scheme: 'light' | 'dark'
       tabCtaGlyph: c['color-text-success-on-bg-fill'],
       tabBadgeDot: c['color-bg-fill-critical'],
       /** Legal footer / маркетинговый подвал */
-      legalFooterCanvasBg: c['color-bg-surface-secondary'],
+      /** Склейка с основным канвасом (Policy/Contacts), без «светлой полосы» в dark. */
+      legalFooterCanvasBg: c['color-bg'],
+      legalFooterBodyText: c['color-text'],
+      legalFooterLinkText: c['color-text-link'],
+      /** @deprecated используйте legalFooterBodyText / legalFooterLinkText */
       legalFooterMutedText: c['color-text-secondary'],
       /** Круг под соц-иконками в подвале */
       legalFooterSocialIconBg: c['color-bg-surface'],
@@ -89,6 +94,8 @@ function buildAppRestyleTheme(slice: PolarisThemeSlice, scheme: 'light' | 'dark'
       homeOfferFeaturedCtaBorder: c['color-border-secondary'],
       /** Home — grid offer card */
       homeOfferGridSurface: scheme === 'light' ? c['color-bg-surface'] : c['color-bg-fill-secondary'],
+      /** Текст на жёлтой/светлой плашке цены в сетке — тёмный «чернильный», не инвертируется с темой. */
+      homeOfferGridPricePillInk: '#232325',
       homeOfferGridImagePlaceholderBg: c['color-bg-fill-tertiary'],
       homeOfferGridImageBorder: c['color-border'],
       /** Home — accordion carousel thumb */
@@ -110,26 +117,36 @@ function buildAppRestyleTheme(slice: PolarisThemeSlice, scheme: 'light' | 'dark'
       listingDetailsTagPillText: c['color-text-secondary'],
       listingDetailsCtaCallBg: figmaCta.systemSuccess,
       listingDetailsCtaCallBgPressed: figmaCta.systemSuccessPressed,
-      listingDetailsCtaCallLabel: figmaCta.textInverse,
+      /** Тёмный текст на зелёном — WCAG AA (белый на этом зелёном ниже 3:1). */
+      listingDetailsCtaCallLabel: figmaCta.textPrimary,
       listingDetailsCtaChatBg: figmaCta.basePrimary,
       listingDetailsCtaChatBgPressed: figmaCta.basePrimaryPressed,
       listingDetailsCtaChatLabel: figmaCta.textPrimary,
       listingDetailsInputSurface: c['color-bg-fill-secondary'],
-      listingDetailsQuickChipBg: c['color-bg-fill-inverse'],
-      listingDetailsQuickChipLabel: c['color-text-inverse'],
+      /** В dark «inverse» часто совпадает с канвасом — чипы не видны; tertiary + основной текст читабельнее. */
+      listingDetailsQuickChipBg:
+        scheme === 'dark' ? c['color-bg-fill-tertiary'] : c['color-bg-fill-inverse'],
+      listingDetailsQuickChipLabel: scheme === 'dark' ? c['color-text'] : c['color-text-inverse'],
       listingDetailsReportRowBg: c['color-bg-fill-secondary'],
       listingDetailsPlaceholder: c['color-text-secondary'],
       listingDetailsSendIconActive: c['color-text-link'],
       listingDetailsSendIconMuted: c['color-text-disabled'],
       listingDetailsReportIcon: c['color-text-secondary'],
       listingDetailsLink: c['color-text-link'],
+      /** Строка «N отзывов» (интерактив, без обязательного link-blue). */
+      listingDetailsReviewsInteractiveLabel: c['color-text'],
+      /** CTA «Оставить отзыв» — основной текст на вторичной подложке. */
+      listingDetailsLeaveReviewCtaLabel: c['color-text'],
       listingDetailsSimilarImagePlaceholder: c['color-bg-fill-tertiary'],
       listingDetailsAvatarFallbackBg: c['color-bg-fill-inverse'],
       listingDetailsAvatarFallbackText: c['color-text-inverse'],
       listingDetailsAvatarImagePlaceholderBg: c['color-bg-fill-inverse'],
       listingDetailsDecorativeIconStroke: c['color-text-secondary'],
       listingDetailsStarOn: c['color-bg-fill-caution'],
-      listingDetailsStarOff: c['color-text-critical'],
+      /** Пустые звёзды при отсутствии рейтинга — не critical (лучше контраст на тёмном фоне). */
+      listingDetailsStarEmpty: c['color-text-secondary'],
+      /** Незаполненные звёзды при наличии рейтинга — вторичный текст, не critical (см. ADR 2026-04-11). */
+      listingDetailsStarOff: c['color-text-secondary'],
       /** Modal / bottom sheet chrome (Crystal Phase E) */
       modalRowMutedBg: c['color-bg-fill-secondary'],
       modalRowPressedBg: c['color-bg-fill-tertiary'],
@@ -148,7 +165,12 @@ function buildAppRestyleTheme(slice: PolarisThemeSlice, scheme: 'light' | 'dark'
       modalSearchInputBg: c['color-bg-fill-secondary'],
       modalSearchInputText: c['color-text'],
       modalSearchPlaceholder: c['color-text-secondary'],
-      modalSheetCanvasBg: c['color-bg-surface-secondary'],
+      /**
+       * В dark Polaris `color-bg-surface-secondary` = светло-серый (#F7F7F7) — для bottom sheet это «белая» модалка.
+       * Канвас шита совпадает с `modalWrapperSheetBg` (приподнятая surface), как в эталонной сортировке.
+       */
+      modalSheetCanvasBg:
+        scheme === 'dark' ? c['color-bg-surface'] : c['color-bg-surface-secondary'],
       modalListSectionLabel: c['color-text-secondary'],
       modalInlineSurface: c['color-bg-fill-tertiary'],
       modalSectionSeparatorBg: c['color-bg-fill-secondary'],
@@ -189,10 +211,13 @@ function buildAppRestyleTheme(slice: PolarisThemeSlice, scheme: 'light' | 'dark'
       paymentCtaLabel: c['color-text-success-on-bg-fill'],
       /** Wallet top-up (E2) */
       walletAmountChipBorder: c['color-border-secondary'],
-      walletAmountChipBg: c['color-bg-fill-secondary'],
-      walletAmountChipText: c['color-text-secondary'],
+      /** В dark `fill-secondary` почти сливается с карточкой `color-bg-surface` — «колодец» для ввода/чипа. */
+      walletAmountChipBg:
+        scheme === 'dark' ? c['color-bg-fill-active'] : c['color-bg-fill-secondary'],
+      walletAmountChipText: scheme === 'dark' ? c['color-text'] : c['color-text-secondary'],
       walletMethodRowBorder: c['color-border'],
-      walletMethodRowBg: c['color-bg-fill-secondary'],
+      walletMethodRowBg:
+        scheme === 'dark' ? c['color-bg-fill-active'] : c['color-bg-fill-secondary'],
       walletMethodRowBorderSelected: c['color-border-success'],
       walletMethodRowBgSelected: c['color-bg-fill-secondary'],
       walletMethodTitle: c['color-text'],
@@ -205,10 +230,14 @@ function buildAppRestyleTheme(slice: PolarisThemeSlice, scheme: 'light' | 'dark'
       walletBalanceValueOnCard: c['color-text-info-on-bg-fill'],
       walletBonusPillBg: c['color-bg-surface'],
       walletBonusPillText: c['color-text-secondary'],
-      walletTopUpScreenCanvas: c['color-bg-surface-secondary'],
+      /** В dark Polaris `surface-secondary` = #F7F7F7 — гибрид за тёмными карточками. */
+      walletTopUpScreenCanvas:
+        scheme === 'dark' ? c['color-bg'] : c['color-bg-surface-secondary'],
       walletTopUpSectionCardBg: c['color-bg-surface'],
       walletTopUpSectionTitle: c['color-text'],
-      walletTopUpAmountFieldBg: c['color-bg-fill-secondary'],
+      walletTopUpAmountFieldBg:
+        scheme === 'dark' ? c['color-bg-fill-active'] : c['color-bg-fill-secondary'],
+      walletTopUpAmountFieldBorder: c['color-border-secondary'],
       walletTopUpAmountInput: c['color-text'],
       walletTopUpAmountSuffix: c['color-text-secondary'],
       walletTopUpFooterSurface: c['color-bg-surface'],
@@ -216,7 +245,8 @@ function buildAppRestyleTheme(slice: PolarisThemeSlice, scheme: 'light' | 'dark'
       walletTopUpTotalValue: c['color-text'],
       walletTopUpPrimaryCtaBg: c['color-bg-fill-success-secondary'],
       walletTopUpPrimaryCtaLabel: c['color-text-success-on-bg-fill'],
-      walletTopUpBonusHintBg: c['color-bg-fill-secondary'],
+      walletTopUpBonusHintBg:
+        scheme === 'dark' ? c['color-bg-fill-active'] : c['color-bg-fill-secondary'],
       walletTopUpBonusHintText: c['color-text'],
       walletStepBadgeBg: c['color-bg-fill-info-secondary'],
       walletStepBadgeText: c['color-text-secondary'],
@@ -248,6 +278,8 @@ function buildAppRestyleTheme(slice: PolarisThemeSlice, scheme: 'light' | 'dark'
       chatDialogBubbleIncoming: c['color-bg-surface'],
       chatDialogBubbleOutgoing: c['color-bg-fill-info-secondary'],
       chatDialogMessageText: c['color-text'],
+      /** Текст на светлой «исходящей» плашке (info wash) в dark — не color-text. */
+      chatDialogOutgoingOnInfoWashText: scheme === 'dark' ? figmaCta.textPrimary : c['color-text'],
       chatDialogMetaTime: c['color-text-secondary'],
       chatDialogInputBarBg: c['color-bg-surface'],
       chatDialogInputPlaceholder: c['color-text-secondary'],
@@ -474,6 +506,10 @@ function buildAppRestyleTheme(slice: PolarisThemeSlice, scheme: 'light' | 'dark'
       marketingDownloadSurface: c['color-bg-fill-info-secondary'],
       marketingDownloadSubtitle: c['color-text-secondary'],
       marketingDownloadStoreBg: c['color-bg-fill-secondary'],
+      /** Контакты — карточка строки (не #fff в dark; подпись/значение из палитры текста). */
+      marketingContactsCardBg: c['color-bg-surface'],
+      marketingContactsLabel: c['color-text-secondary'],
+      marketingContactsValue: c['color-text'],
       marketingRequisitesRowEven: c['color-bg-fill-secondary'],
       marketingRequisitesRowOdd: c['color-bg-fill-tertiary'],
       marketingRequisitesLabel: c['color-text-secondary'],

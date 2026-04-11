@@ -25,7 +25,7 @@ function createLegalFooterStyles(colors: AppRestyleTheme['colors']) {
       position: 'relative',
     },
     footerText: {
-      color: colors.legalFooterMutedText,
+      color: colors.legalFooterBodyText,
       lineHeight: vs(14),
     },
     footerTextParagraph: {
@@ -33,7 +33,7 @@ function createLegalFooterStyles(colors: AppRestyleTheme['colors']) {
     },
     footerLink: {
       textDecorationLine: 'underline',
-      color: colors.legalFooterMutedText,
+      color: colors.legalFooterLinkText,
     },
     socialRow: {
       position: 'absolute',

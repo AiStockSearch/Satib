@@ -41,6 +41,8 @@ function createWalletTopUpAmountSectionStyles(colors: AppRestyleTheme['colors'])
     amountInputWrap: {
       borderRadius: ms(10),
       backgroundColor: colors.walletTopUpAmountFieldBg,
+      borderWidth: 1,
+      borderColor: colors.walletTopUpAmountFieldBorder,
       minHeight: vs(38),
       paddingHorizontal: s(14),
       flexDirection: 'row',

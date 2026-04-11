@@ -64,11 +64,12 @@ export const DetailsView = memo(function DetailsView({
           canGoBack
           onPressBack={onPressBack}
           backgroundColor={theme.colors.listingDetailsSurface}
+          actionGlyphTint={theme.colors.headerChromeGlyphOnPill}
           rightActions={[
             {
               key: 'share',
               accessibilityLabel: listingChrome.shareAccessibilityLabel,
-              icon: 'square.and.arrow.up',
+              icon: { ios: 'square.and.arrow.up', android: 'share', web: 'share' } as const,
               onPress: onPressShare,
               testID: 'details-share-button',
             },
@@ -77,7 +78,9 @@ export const DetailsView = memo(function DetailsView({
               accessibilityLabel: isFavorite
                 ? listingChrome.removeFavoriteAccessibilityLabel
                 : listingChrome.addFavoriteAccessibilityLabel,
-              icon: isFavorite ? 'heart.fill' : 'heart',
+              icon: isFavorite
+                ? ({ ios: 'heart.fill', android: 'favorite', web: 'favorite' } as const)
+                : ({ ios: 'heart', android: 'favorite_border', web: 'favorite_border' } as const),
               onPress: onPressFavorite,
               testID: 'details-favorite-button',
             },

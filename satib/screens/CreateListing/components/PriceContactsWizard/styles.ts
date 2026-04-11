@@ -1,19 +1,15 @@
 import { StyleSheet } from 'react-native';
 
-import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
+import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
-export function createPriceContactsWizardStyles(colors: {
-  backgroundCanvas: string;
-  figmaTextSecondary: string;
-  figmaTextTertiary: string;
-}) {
+export function createPriceContactsWizardStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
     root: {
       flex: 1,
       paddingHorizontal: s(16),
       paddingTop: vs(12),
-      backgroundColor: HOME_HEADER_CHROME_BG,
+      backgroundColor: colors.listingWizardStep0Canvas,
     },
     tabsRow: {
       flexDirection: 'row',
@@ -27,15 +23,15 @@ export function createPriceContactsWizardStyles(colors: {
       marginBottom: vs(12),
       fontSize: ms(13),
       lineHeight: ms(18),
-      color: colors.figmaTextTertiary,
+      color: colors.foregroundSubdued,
     },
     fieldBlock: {
       borderRadius: ms(12),
-      backgroundColor: colors.backgroundCanvas,
+      backgroundColor: colors.backgroundSurface,
       paddingHorizontal: s(12),
       paddingVertical: vs(12),
-      borderWidth: 0.2,
-      borderColor: colors.figmaTextTertiary,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: colors.borderSubtle,
       gap: vs(12),
     },
     row: {
@@ -50,13 +46,12 @@ export function createPriceContactsWizardStyles(colors: {
     rowLabel: {
       fontSize: ms(14),
       lineHeight: ms(18),
-      color: colors.figmaTextSecondary,
+      color: colors.foregroundRegular,
     },
     currencyText: {
       fontSize: ms(14),
       lineHeight: ms(18),
-      color: colors.figmaTextTertiary,
+      color: colors.foregroundSubdued,
     },
   });
 }
-

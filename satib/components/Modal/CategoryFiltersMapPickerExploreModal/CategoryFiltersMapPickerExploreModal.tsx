@@ -105,7 +105,7 @@ export const CategoryFiltersMapPickerExploreModal = memo(function CategoryFilter
       visible={visible}
       bottomSheet
       onClose={onClose}
-      backgroundColor={'red'}
+      backgroundColor={colors.mapPickerChromeSurface}
     >
       <View style={{width:'100%',height:'100%',paddingHorizontal:-20}}>
         <View style={[styles.handle, themed.handle]} />

@@ -30,10 +30,10 @@ export const EditEmailView = memo(function EditEmailView({
     () =>
       StyleSheet.create({
         screen: {
-          backgroundColor: theme.colors.backgroundSubdued,
+          backgroundColor: theme.colors.backgroundRegular,
         },
       }),
-    [theme.colors.backgroundSubdued],
+    [theme.colors.backgroundRegular],
   );
 
   return (

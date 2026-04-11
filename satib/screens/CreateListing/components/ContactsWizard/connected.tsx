@@ -12,9 +12,9 @@ export function ContactsWizard(props: ContactsWizardProps) {
   const styles = useMemo(
     () =>
       createContactsWizardStyles({
-        backgroundCanvas: theme.colors.backgroundSubdued,
+        backgroundCanvas: theme.colors.listingWizardStep0Canvas,
       }),
-    [theme.colors.backgroundSubdued],
+    [theme.colors.listingWizardStep0Canvas],
   );
 
   return <ContactsWizardView {...props} styles={styles} />;

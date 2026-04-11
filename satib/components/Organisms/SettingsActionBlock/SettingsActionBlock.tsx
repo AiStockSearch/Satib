@@ -15,8 +15,8 @@ export const SettingsActionBlock = memo(function SettingsActionBlock({
   separatorColor,
 }: SettingsActionBlockProps) {
   const { colors } = useTheme<AppRestyleTheme>();
-  const iconColor = colors.modalBodyText;
-  const chevronColor = colors.modalBodyText;
+  const iconColor = colors.foregroundRegular;
+  const chevronColor = colors.foregroundSubdued;
 
   const renderRow = useCallback(
     (row: SettingsActionRowModel, index: number) => {
@@ -37,11 +37,7 @@ export const SettingsActionBlock = memo(function SettingsActionBlock({
   );
 
   return (
-    <View
-      style={[styles.block]}
-      testID={testID}
-      accessibilityRole='summary'
-    >
+    <View style={[styles.block]} testID={testID} accessibilityRole='summary'>
       {rows.map((row, idx) => renderRow(row, idx))}
     </View>
   );

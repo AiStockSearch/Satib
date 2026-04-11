@@ -109,7 +109,13 @@ export const PhoneField = memo(function PhoneField({
 
   return (
     <View style={{ width: '100%' }} testID={`${testIDPrefix}.root`}>
-      <Typography variant='span' weight='semibold' style={styles.label}>
+      <Typography
+        variant='span'
+        weight='semibold'
+        style={styles.label}
+        lightColor={colors.foregroundRegular}
+        darkColor={colors.foregroundRegular}
+      >
         {label}
       </Typography>
 
@@ -122,7 +128,12 @@ export const PhoneField = memo(function PhoneField({
           onPress={onPressCountry}
         >
           <SvgXml xml={getPhoneFlagSvg(country.id)} width={s(25)} height={vs(15)} style={styles.flag} />
-          <Typography variant='span' style={styles.dialCode}>
+          <Typography
+            variant='span'
+            style={styles.dialCode}
+            lightColor={colors.foregroundRegular}
+            darkColor={colors.foregroundRegular}
+          >
             {country.dialCode}
           </Typography>
         </Pressable>

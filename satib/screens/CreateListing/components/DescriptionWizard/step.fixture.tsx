@@ -16,15 +16,7 @@ const copy = {
 export default {
   Empty: () => {
     const theme = useTheme<AppRestyleTheme>();
-    const styles = useMemo(
-      () =>
-        createDescriptionWizardStyles({
-          backgroundCanvas: theme.colors.backgroundSurface,
-          figmaTextTertiary: theme.colors.figmaTextTertiary,
-          figmaTextSecondary: theme.colors.figmaTextSecondary,
-        }),
-      [theme.colors.backgroundSurface, theme.colors.figmaTextSecondary, theme.colors.figmaTextTertiary],
-    );
+    const styles = useMemo(() => createDescriptionWizardStyles(theme.colors), [theme.colors]);
     const [value, setValue] = useState('');
 
     return (
@@ -33,7 +25,7 @@ export default {
         minLen={20}
         copy={copy}
         styles={styles}
-        placeholderTextColor={theme.colors.figmaTextTertiary}
+        placeholderTextColor={theme.colors.foregroundSubdued}
         onChangeText={setValue}
       />
     );
@@ -41,15 +33,7 @@ export default {
 
   Short: () => {
     const theme = useTheme<AppRestyleTheme>();
-    const styles = useMemo(
-      () =>
-        createDescriptionWizardStyles({
-          backgroundCanvas: theme.colors.backgroundSurface,
-          figmaTextTertiary: theme.colors.figmaTextTertiary,
-          figmaTextSecondary: theme.colors.figmaTextSecondary,
-        }),
-      [theme.colors.backgroundSurface, theme.colors.figmaTextSecondary, theme.colors.figmaTextTertiary],
-    );
+    const styles = useMemo(() => createDescriptionWizardStyles(theme.colors), [theme.colors]);
     const [value, setValue] = useState('Почти новый.');
 
     return (
@@ -58,7 +42,7 @@ export default {
         minLen={20}
         copy={copy}
         styles={styles}
-        placeholderTextColor={theme.colors.figmaTextTertiary}
+        placeholderTextColor={theme.colors.foregroundSubdued}
         onChangeText={setValue}
       />
     );
@@ -66,15 +50,7 @@ export default {
 
   Long: () => {
     const theme = useTheme<AppRestyleTheme>();
-    const styles = useMemo(
-      () =>
-        createDescriptionWizardStyles({
-          backgroundCanvas: theme.colors.backgroundSurface,
-          figmaTextTertiary: theme.colors.figmaTextTertiary,
-          figmaTextSecondary: theme.colors.figmaTextSecondary,
-        }),
-      [theme.colors.backgroundSurface, theme.colors.figmaTextSecondary, theme.colors.figmaTextTertiary],
-    );
+    const styles = useMemo(() => createDescriptionWizardStyles(theme.colors), [theme.colors]);
     const [value, setValue] = useState(
       'Куплено месяц назад, без дефектов. В комплекте коробка и чек. Причина продажи — не подошёл размер.',
     );
@@ -85,7 +61,7 @@ export default {
         minLen={20}
         copy={copy}
         styles={styles}
-        placeholderTextColor={theme.colors.figmaTextTertiary}
+        placeholderTextColor={theme.colors.foregroundSubdued}
         onChangeText={setValue}
       />
     );
@@ -93,15 +69,7 @@ export default {
 
   VeryLong: () => {
     const theme = useTheme<AppRestyleTheme>();
-    const styles = useMemo(
-      () =>
-        createDescriptionWizardStyles({
-          backgroundCanvas: theme.colors.backgroundSurface,
-          figmaTextTertiary: theme.colors.figmaTextTertiary,
-          figmaTextSecondary: theme.colors.figmaTextSecondary,
-        }),
-      [theme.colors.backgroundSurface, theme.colors.figmaTextSecondary, theme.colors.figmaTextTertiary],
-    );
+    const styles = useMemo(() => createDescriptionWizardStyles(theme.colors), [theme.colors]);
     const [value, setValue] = useState(
       Array.from({ length: 12 })
         .map(() => 'Подробное описание товара. ')
@@ -115,7 +83,7 @@ export default {
         minLen={20}
         copy={copy}
         styles={styles}
-        placeholderTextColor={theme.colors.figmaTextTertiary}
+        placeholderTextColor={theme.colors.foregroundSubdued}
         onChangeText={setValue}
       />
     );
@@ -123,15 +91,7 @@ export default {
 
   WhitespaceOnly: () => {
     const theme = useTheme<AppRestyleTheme>();
-    const styles = useMemo(
-      () =>
-        createDescriptionWizardStyles({
-          backgroundCanvas: theme.colors.backgroundSurface,
-          figmaTextTertiary: theme.colors.figmaTextTertiary,
-          figmaTextSecondary: theme.colors.figmaTextSecondary,
-        }),
-      [theme.colors.backgroundSurface, theme.colors.figmaTextSecondary, theme.colors.figmaTextTertiary],
-    );
+    const styles = useMemo(() => createDescriptionWizardStyles(theme.colors), [theme.colors]);
     const [value, setValue] = useState('           ');
 
     return (
@@ -140,7 +100,7 @@ export default {
         minLen={20}
         copy={copy}
         styles={styles}
-        placeholderTextColor={theme.colors.figmaTextTertiary}
+        placeholderTextColor={theme.colors.foregroundSubdued}
         onChangeText={setValue}
       />
     );

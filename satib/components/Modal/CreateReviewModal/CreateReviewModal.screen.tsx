@@ -1,14 +1,16 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { Text, View } from 'react-native';
 import { RectButton } from 'react-native-gesture-handler';
+import { useTheme } from '@shopify/restyle';
 
 import { ModalAppHeader } from '@/components/Molecules/Modal';
 import { ModalTextField } from '@/components/Molecules/ModalTextField';
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
 import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
 
-import { createReviewModalStyles as styles } from './CreateReviewModal.styles';
+import { createCreateReviewModalStyles } from './CreateReviewModal.styles';
 import type { CreateReviewModalScreenProps } from './CreateReviewModal.types';
 
 export function CreateReviewModalScreen({
@@ -29,6 +31,8 @@ export function CreateReviewModalScreen({
   onChangeComment,
   onSubmit,
 }: CreateReviewModalScreenProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = useMemo(() => createCreateReviewModalStyles(theme.colors), [theme.colors]);
   const canSubmit = rating >= 1 && rating <= 5 && comment.trim().length > 0 && !submitLoading;
 
   const handleSubmit = useCallback(() => {
@@ -37,7 +41,7 @@ export function CreateReviewModalScreen({
   }, [canSubmit, onSubmit]);
 
   return (
-    <ModalWrapper visible={visible} onClose={onClose} bottomSheet backgroundColor='transparent'>
+    <ModalWrapper visible={visible} onClose={onClose} bottomSheet>
       <View style={styles.card}>
         <ModalAppHeader
           title={title}
@@ -60,7 +64,7 @@ export function CreateReviewModalScreen({
             <RectButton
               key={star}
               rippleColor='transparent'
-              underlayColor='hsla(0, 0%, 0%, 0.06)'
+              underlayColor={theme.colors.modalRowPressedBg}
               accessibilityRole='button'
               accessibilityState={{ selected: rating === star }}
               accessibilityLabel={`Рейтинг ${star} из 5`}

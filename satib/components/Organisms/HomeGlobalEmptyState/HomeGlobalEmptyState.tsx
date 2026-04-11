@@ -1,12 +1,13 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 import { vs } from 'react-native-size-matters';
 
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import type { CtaButtonVariant } from '@/components/Molecules/CtaButton/CtaButton.types';
 import { IllustratedEmptyState } from '@/components/Organisms/IllustratedEmptyState';
 import { uiLogInfo } from '@/core/logger';
-import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
+import type { AppRestyleTheme } from '@/theme';
 
 type HomeGlobalEmptyStateProps = {
   onRetry?: () => void;
@@ -37,6 +38,23 @@ export function HomeGlobalEmptyState({
   uiLogReason = 'all_blocks_empty',
   backAction,
 }: HomeGlobalEmptyStateProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = useMemo(
+    () =>
+      StyleSheet.create({
+        wrap: {
+          flex: 1,
+          justifyContent: 'center',
+          paddingHorizontal: 16,
+          backgroundColor: theme.colors.backgroundRegular,
+        },
+        retryWrap: {
+          marginTop: vs(16),
+        },
+      }),
+    [theme.colors.backgroundRegular],
+  );
+
   React.useEffect(() => {
     uiLogInfo('lee.screen.state', { state: 'empty', screen: uiLogScreen, reason: uiLogReason });
   }, [uiLogReason, uiLogScreen]);
@@ -68,15 +86,3 @@ export function HomeGlobalEmptyState({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  wrap: {
-    flex: 1,
-    justifyContent: 'center',
-    paddingHorizontal: 16,
-    backgroundColor: HOME_HEADER_CHROME_BG,
-  },
-  retryWrap: {
-    marginTop: vs(16),
-  },
-});

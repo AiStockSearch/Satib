@@ -1,10 +1,10 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
 import { Typography } from '@/components/Typography';
 import { View } from '@/components/Themed';
-import { useColorScheme } from '@/components/useColorScheme';
-import Colors from '@/constants/Colors';
+import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
 import type { FavoritesTabKey } from '../Favorites.types';
@@ -18,10 +18,33 @@ export const FavoritesTabs = memo(function FavoritesTabs({
   activeTab: FavoritesTabKey;
   onSelectTab: (key: FavoritesTabKey) => void;
 }) {
-  const scheme = useColorScheme();
-  const text = Colors[scheme].text;
-  const muted = scheme === 'dark' ? 'hsla(0, 0%, 100%, 0.55)' : 'hsla(0, 0%, 0%, 0.45)';
+  const theme = useTheme<AppRestyleTheme>();
+  const text = theme.colors.foregroundRegular;
+  const muted = theme.colors.foregroundSubdued;
   const underline = text;
+  const styles = useMemo(
+    () =>
+      StyleSheet.create({
+        wrap: {
+          flexDirection: 'row',
+          borderBottomColor: theme.colors.favoritesRowDivider,
+          borderBottomWidth: 1,
+          marginHorizontal: s(12),
+          gap: s(18),
+        },
+        tab: {},
+        tabInner: {
+          alignItems: 'flex-start',
+        },
+        underline: {
+          marginTop: vs(6),
+          height: vs(2),
+          width: '100%',
+          borderRadius: ms(999),
+        },
+      }),
+    [theme]
+  );
 
   return (
     <View style={styles.wrap}>
@@ -60,27 +83,5 @@ export const FavoritesTabs = memo(function FavoritesTabs({
       })}
     </View>
   );
-});
-
-const styles = StyleSheet.create({
-  wrap: {
-    flexDirection: 'row',
-    borderBottomColor: 'hsla(0, 0%, 0%, 0.1)',
-    borderBottomWidth: 1,
-    marginHorizontal: s(12),
-    gap: s(18),
-  },
-  tab: {
-
-  },
-  tabInner: {
-    alignItems: 'flex-start',
-  },
-  underline: {
-    marginTop: vs(6),
-    height: vs(2),
-    width: '100%',
-    borderRadius: ms(999),
-  },
 });
 

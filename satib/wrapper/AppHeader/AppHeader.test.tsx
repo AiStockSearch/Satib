@@ -5,6 +5,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { AppRestyleProvider } from '@/theme';
 
 import { AppHeader } from './AppHeader';
 import { APP_HEADER_LISTING_DETAIL_TEST_IDS, APP_HEADER_SEARCH_TEST_IDS } from './appHeaderTestIds';
@@ -30,7 +31,9 @@ jest.mock('@/wrapper/AppHeader/parts/AppHeaderShell', () => {
 function renderHeader(ui: React.ReactElement) {
   return render(
     <SafeAreaProvider>
-      <LinguiProvider>{ui}</LinguiProvider>
+      <AppRestyleProvider forcedScheme='light'>
+        <LinguiProvider>{ui}</LinguiProvider>
+      </AppRestyleProvider>
     </SafeAreaProvider>
   );
 }

@@ -19,14 +19,20 @@ import { SymbolView } from 'expo-symbols';
 import { homeSectionRowKey } from '../../HomeSubcategories.types';
 import { HOME_BLOCK_IDS, type HomeBlockKind } from '../../homeBlocksConfig';
 import { homeBlocksRenderersStyles } from './HomeBlocksRenderers.styles';
-import type { CreateHomeBlocksRenderersParams } from './HomeBlocksRenderers.types';
+import type { CreateHomeBlocksRenderersParams, SubcategoriesHeaderChrome } from './HomeBlocksRenderers.types';
 import { SortToolbarActiveDot } from './SortToolbarActiveDot';
 import { filterSvg, sortSvg } from './sortSvg';
+
+const DEFAULT_SUBCATEGORIES_HEADER_CHROME: SubcategoriesHeaderChrome = {
+  backIconTint: '#000000',
+  titleColor: '#000000',
+};
 
 export function createHomeBlocksRenderers({
   vm,
   status,
   navigation,
+  subcategoriesHeaderChrome = DEFAULT_SUBCATEGORIES_HEADER_CHROME,
   subcategoriesSectionTitle,
   subcategoriesToolbarCopy,
   recommendationsEmptyCopy,
@@ -84,11 +90,18 @@ export function createHomeBlocksRenderers({
               <SymbolView
                 name={{ ios: 'chevron.left', android: 'arrow_back', web: 'arrow_back' }}
                 size={vs(16)}
-                tintColor={'black'}
+                tintColor={subcategoriesHeaderChrome.backIconTint}
               />
             </View>
             <View style={homeBlocksRenderersStyles.subcategoriesTitleWrap}>
-              <Typography variant='title' weight='semibold' style={homeBlocksRenderersStyles.subcategoriesHeading}>
+              <Typography
+                variant='title'
+                weight='semibold'
+                style={[
+                  homeBlocksRenderersStyles.subcategoriesHeading,
+                  { color: subcategoriesHeaderChrome.titleColor },
+                ]}
+              >
                 {subcategoriesSectionTitle}
               </Typography>
             </View>

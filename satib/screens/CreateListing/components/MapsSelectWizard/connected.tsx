@@ -3,7 +3,7 @@ import React, { useCallback, useMemo } from 'react';
 import { ActivityIndicator, FlatList, Keyboard, Pressable, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { AppRestyleTheme } from '@/theme';
-import { ms, vs } from '@/utils/scale';
+import { vs } from '@/utils/scale';
 
 import { MapsSelectWizardMap } from './screen';
 import { createMapsSelectWizardStyles } from './styles';
@@ -60,19 +60,17 @@ export function MapsSelectWizard({
       />
       <View style={searchOverlayStyle}>
         <View style={styles.searchWrap}>
-          <View
-            testID='listing-wizard-step1-search'
-            style={{ paddingVertical: 10, paddingHorizontal: 10, backgroundColor: theme.colors.backgroundSurface, borderRadius: 10, flex: 1 }}
-          >
+          <View testID='listing-wizard-step1-search' style={styles.searchFieldWrap}>
             <TextInput
               value={searchQuery}
               onChangeText={onSearchQueryChange}
               numberOfLines={3}
               multiline={true}
               placeholder={copy.searchPlaceholder}
+              placeholderTextColor={theme.colors.mapPickerTextSecondary}
               testID='listing-wizard-step1-search.input'
               accessibilityLabel={copy.searchAccessibilityLabel}
-              style={{ flex: 1, flexWrap: 'wrap', fontSize: ms(14), lineHeight: ms(14), padding: 0, margin: 0 }}
+              style={styles.searchInput}
               onBlur={() => Keyboard.dismiss()}
             />
           </View>

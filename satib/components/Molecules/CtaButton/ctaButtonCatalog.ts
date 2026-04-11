@@ -60,13 +60,13 @@ export function getCtaButtonColors(
   switch (variant) {
     case 'whiteSolid':
       return {
-        bg: 'white',
-        bgPressed: colors.figmaTextInverse,
+        bg: colors.backgroundSurface,
+        bgPressed: colors.buttonBackgroundPlain,
         disabledOpacity: 0.5,
-        label: colors.figmaLoaderTrackOnSolidNeutral,
-        labelPressed: colors.figmaLoaderTrackOnSolidNeutral,
-        labelDisabled: colors.figmaLoaderTrackOnSolidNeutral,
-        loaderTrack: colors.figmaLoaderTrackOnSolidNeutral,
+        label: colors.foregroundRegular,
+        labelPressed: colors.foregroundRegular,
+        labelDisabled: colors.highlightPrimaryDisabled,
+        loaderTrack: colors.foregroundSubdued,
       };
     case 'primarySolid':
       return {

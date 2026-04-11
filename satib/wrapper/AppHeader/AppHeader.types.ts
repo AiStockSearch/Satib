@@ -21,7 +21,10 @@ export type AppHeaderVariant = 'transparent' | 'light' | 'dark' | 'listing';
 
 export type AppHeaderProps = {
   mode?: AppHeaderMode;
+  /** Фон полосы хедера (override семантики `variant`, напр. `listingDetailsSurface` на детали). */
   backgroundColor?: string;
+  /** Цвет глифов на плитках «назад» / правых экшенов (override для контраста к подложке). */
+  actionGlyphTint?: string;
   withoutInsets?: boolean;
   variant?: AppHeaderVariant;
   title: string;

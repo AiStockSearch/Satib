@@ -42,8 +42,8 @@ export const DashedActionTile = memo(function DashedActionTile({
           borderRadius: ms(16),
           borderWidth: ms(1),
           borderStyle: 'dashed',
-          borderColor: colors.figmaTextTertiary,
-          backgroundColor: colors.figmaBgTertiary,
+          borderColor: colors.borderSubtle,
+          backgroundColor: colors.backgroundSurface,
           paddingVertical: vs(18),
           paddingHorizontal: s(16),
           alignItems: 'center',
@@ -54,11 +54,11 @@ export const DashedActionTile = memo(function DashedActionTile({
           flex: 1,
         },
         title: {
-          color: colors.figmaTextPrimary,
+          color: colors.foregroundRegular,
           textAlign: 'center',
         },
         gridTitle: {
-          color: colors.figmaTextPrimary,
+          color: colors.highlightPrimary,
           textAlign: 'center',
           fontSize: ms(14),
           lineHeight: ms(14),
@@ -67,6 +67,9 @@ export const DashedActionTile = memo(function DashedActionTile({
           color: colors.highlightPrimary,
           textAlign: 'center',
         },
+        gridTile: {
+          borderColor: colors.highlightPrimary,
+        },
       }),
     [colors],
   );
@@ -74,10 +77,10 @@ export const DashedActionTile = memo(function DashedActionTile({
   const content =
     variant === 'grid' ? (
       <>
-        <Typography weight="semibold" style={[styles.gridTitle, titleStyle,{color:'#4CB1F3'}]}>
+        <Typography weight="semibold" style={[styles.gridTitle, titleStyle]}>
           {titleLines[0]}
         </Typography>
-        <Typography weight="semibold" style={[styles.gridTitle, titleStyle,{color:'#4CB1F3'}]}>
+        <Typography weight="semibold" style={[styles.gridTitle, titleStyle]}>
           {titleLines[1]}
         </Typography>
       </>
@@ -92,7 +95,7 @@ export const DashedActionTile = memo(function DashedActionTile({
 
   const pressable = (
     <Pressable
-      style={[styles.tile, variant === 'grid' ? styles.tileFill : undefined, tileStyle,{borderWidth:1,borderColor:'#4CB1F3'}]}
+      style={[styles.tile, variant === 'grid' ? styles.tileFill : undefined, tileStyle, variant === 'grid' ? styles.gridTile : null]}
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"

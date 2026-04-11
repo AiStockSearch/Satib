@@ -1,5 +1,5 @@
 import { SymbolView } from 'expo-symbols';
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Typography } from '@/components/Typography';
@@ -23,13 +23,49 @@ export const SettingsActionRow = memo(function SettingsActionRow({
   chevronColor,
 }: SettingsActionRowProps) {
   const { colors } = useTheme<AppRestyleTheme>();
+  const rowSurface = colors.settingsCardSurface;
+  const primaryText = colors.foregroundRegular;
+  const stylesThemed = useMemo(
+    () =>
+      StyleSheet.create({
+        row: {
+          minHeight: ms(52),
+          flexDirection: 'row',
+          alignItems: 'center',
+          paddingVertical: ms(6),
+          paddingHorizontal: s(10),
+          gap: s(4),
+          backgroundColor: rowSurface,
+          marginBottom: vs(2),
+          borderRadius: ms(10),
+        },
+        leftPlaceholder: {
+          width: s(18),
+          height: s(18),
+          borderRadius: ms(6),
+          backgroundColor: colors.modalInlineSurface,
+        },
+        badge: {
+          minWidth: s(22),
+          height: s(22),
+          borderRadius: ms(999),
+          backgroundColor: colors.chatUnreadBadgeBg,
+          alignItems: 'center',
+          justifyContent: 'center',
+        },
+        badgeLabel: {
+          color: colors.chatUnreadBadgeText,
+        },
+      }),
+    [colors.chatUnreadBadgeBg, colors.chatUnreadBadgeText, colors.modalInlineSurface, rowSurface]
+  );
   return (
     <>
       <Pressable
         accessibilityRole='button'
         onPress={row.onPress}
         disabled={!row.onPress}
-        style={({ pressed }) => [styles.row, pressed ? { opacity: 0.82 } : null]}
+        style={({ pressed }) => [stylesThemed.row, pressed ? { opacity: 0.82 } : null]}
         testID={`settings-row-${row.id}`}
       >
         {row.leftIcon ? (
@@ -41,28 +77,26 @@ export const SettingsActionRow = memo(function SettingsActionRow({
         )}
 
         <View style={styles.center}>
-          <Typography variant='span' weight='regular' style={[styles.label,
-            { color: colors.advertisementHeaderTitle },
-          ]} numberOfLines={1}>
+          <Typography variant='span' weight='regular' style={[styles.label, { color: primaryText }]} numberOfLines={1}>
             {row.label}
           </Typography>
         </View>
 
         <View style={styles.right}>
           {row.value ? (
-            <Typography variant='span' weight='medium' style={[styles.valueText, { color: colors.advertisementHeaderTitle }]} numberOfLines={1}>
+            <Typography variant='span' weight='medium' style={[styles.valueText, { color: primaryText }]} numberOfLines={1}>
               {row.value}
             </Typography>
           ) : null}
 
           {typeof row.badgeCount === 'number' ? (
             <View
-              style={styles.badge}
+              style={stylesThemed.badge}
               accessibilityRole='image'
               accessibilityLabel={`badge-${row.id}`}
               testID={`settings-badge-${row.id}`}
             >
-              <Typography variant='span' weight='semibold' style={styles.badgeText}>
+              <Typography variant='span' weight='semibold' style={[styles.badgeText, stylesThemed.badgeLabel]}>
                 {row.badgeCount}
               </Typography>
             </View>
@@ -71,7 +105,7 @@ export const SettingsActionRow = memo(function SettingsActionRow({
           <SymbolView
             name={CHEVRON_RIGHT}
             size={s(16)}
-            tintColor={chevronColor ?? colors.advertisementHeaderTitle}
+            tintColor={chevronColor ?? primaryText}
           />
         </View>
       </Pressable>
@@ -82,27 +116,10 @@ export const SettingsActionRow = memo(function SettingsActionRow({
 });
 
 const styles = StyleSheet.create({
-  row: {
-    minHeight: ms(52),
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: ms(6),
-    paddingHorizontal: s(10),
-    gap: s(4),
-    backgroundColor: 'white',
-    marginBottom: vs(2),
-    borderRadius: ms(10),
-  },
   left: {
     width: s(28),
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  leftPlaceholder: {
-    width: s(18),
-    height: s(18),
-    borderRadius: ms(6),
-    backgroundColor: 'hsla(0, 0%, 0%, 0.06)',
   },
   center: {
     flex: 1,
@@ -111,7 +128,6 @@ const styles = StyleSheet.create({
     fontSize: ms(15),
     lineHeight: ms(18),
     letterSpacing: -0.6,
-    color: 'black',
   },
   right: {
     flexDirection: 'row',
@@ -125,16 +141,7 @@ const styles = StyleSheet.create({
     maxWidth: s(118),
     letterSpacing: -0.6,
   },
-  badge: {
-    minWidth: s(22),
-    height: s(22),
-    borderRadius: ms(999),
-    backgroundColor: 'rgb(110,198,132)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   badgeText: {
-    color: 'white',
     fontSize: ms(14),
     lineHeight: vs(14),
     letterSpacing: -0.6,

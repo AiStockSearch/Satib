@@ -4,6 +4,7 @@ import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { AppRestyleProvider } from '@/theme';
 import { appRestyleThemeLight } from '@/theme/restyleTheme';
 import { EMPTY_PAYMENTS_SEARCH_CRITERIA } from './Payments.types';
 
@@ -114,13 +115,17 @@ function buildProps(overrides: Partial<PaymentsViewProps> = {}): PaymentsViewPro
   };
 }
 
+function renderPayments(ui: React.ReactElement) {
+  return render(
+    <LinguiProvider>
+      <AppRestyleProvider forcedScheme='light'>{ui}</AppRestyleProvider>
+    </LinguiProvider>
+  );
+}
+
 describe('PaymentsView', () => {
   it('renders root testID and list item title', () => {
-    const { getByTestId, getByText } = render(
-      <LinguiProvider>
-        <PaymentsView {...buildProps()} />
-      </LinguiProvider>
-    );
+    const { getByTestId, getByText } = renderPayments(<PaymentsView {...buildProps()} />);
 
     expect(getByTestId('payments-screen')).toBeTruthy();
     expect(getByText('Оплата')).toBeTruthy();
@@ -130,10 +135,8 @@ describe('PaymentsView', () => {
     const onSelectSorting = jest.fn();
     const onPressSearch = jest.fn();
 
-    const { getByTestId } = render(
-      <LinguiProvider>
-        <PaymentsView {...buildProps({ onSelectSorting, onPressSearch })} />
-      </LinguiProvider>
+    const { getByTestId } = renderPayments(
+      <PaymentsView {...buildProps({ onSelectSorting, onPressSearch })} />
     );
 
     fireEvent.press(getByTestId('payments-filter'));
@@ -146,26 +149,20 @@ describe('PaymentsView', () => {
   it('invokes onPressBack from header', () => {
     const onPressBack = jest.fn();
 
-    const { getByLabelText } = render(
-      <LinguiProvider>
-        <PaymentsView {...buildProps({ onPressBack })} />
-      </LinguiProvider>
-    );
+    const { getByLabelText } = renderPayments(<PaymentsView {...buildProps({ onPressBack })} />);
 
     fireEvent.press(getByLabelText('Назад'));
     expect(onPressBack).toHaveBeenCalledTimes(1);
   });
 
   it('renders active search summary when search is applied', () => {
-    const { getByTestId } = render(
-      <LinguiProvider>
-        <PaymentsView
-          {...buildProps({
-            hasActiveSearch: true,
-            searchSummaryText: 'Поиск активен: 2',
-          })}
-        />
-      </LinguiProvider>
+    const { getByTestId } = renderPayments(
+      <PaymentsView
+        {...buildProps({
+          hasActiveSearch: true,
+          searchSummaryText: 'Поиск активен: 2',
+        })}
+      />
     );
 
     expect(getByTestId('payments-search-active-summary')).toBeTruthy();

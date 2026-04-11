@@ -1,5 +1,4 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import React from 'react';
 import { ChatsScreen } from '@/screens/ChatsScreen';
 import { DetailsScreen } from '@/screens/Details';
 import { FavoritesScreen } from '@/screens/Favorites/Favorites.connected';
@@ -10,7 +9,12 @@ import { HomeScreen } from '@/screens/Home/Home.connected';
 import { HomeSubcategoriesScreen } from '@/screens/HomeSubcategories';
 import { CategoryFiltersScreen } from '@/screens/CategoryFilters';
 import { CategoryFiltersMapPickerScreen } from '@/screens/CategoryFiltersMapPicker';
-import type { AppStackParamList, ChatStackParamList, HomeStackParamList } from './types';
+import type {
+  AppStackParamList,
+  ChatStackParamList,
+  HomeStackParamList,
+  MenuStackParamList,
+} from './types';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { ProfileScreen } from '@/screens/ProfileScreen';
 import { ContactsScreen } from '@/screens/Contacts/Contacts.connected';
@@ -27,21 +31,29 @@ import { ChatDialogScreen } from '@/screens/ChatDialog/ChatDialog.connected';
 import { PaymentsScreen } from '@/screens/Payments';
 import { MyWalletScreen } from '@/screens/MyWallet';
 import { CreateListingFlowStack } from '@/screens/CreateListing';
-import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
-import type { MenuStackParamList } from './types';
+import { useTheme } from '@shopify/restyle';
+import React, { useMemo } from 'react';
+import type { AppRestyleTheme } from '@/theme';
 import { MenuHomeScreen } from '@/screens/MenuHome';
 import { MenuCategoryScreen } from '@/screens/MenuCategory';
 import { MenuSubcategoryScreen } from '@/screens/MenuSubcategory';
 import { PlaceholderScreen } from '@/screens/Placeholder';
 const options = { headerShown: false };
-const navigatorContentStyle = { backgroundColor: HOME_HEADER_CHROME_BG } as const;
 
 const Stack = createNativeStackNavigator<AppStackParamList>();
 
 const ProfileStack = createNativeStackNavigator<AppStackParamList>();
 const SettingsStack = () => {
+  const { colors } = useTheme<AppRestyleTheme>();
+  const screenOptions = useMemo(
+    () => ({
+      headerShown: false as const,
+      contentStyle: { backgroundColor: colors.backgroundRegular },
+    }),
+    [colors.backgroundRegular],
+  );
   return (
-    <ProfileStack.Navigator>
+    <ProfileStack.Navigator screenOptions={screenOptions}>
       <ProfileStack.Screen name={APP_ROUTER.Profile} component={ProfileScreen} options={options} />
       <ProfileStack.Screen name={APP_ROUTER.Settings} component={SettingsScreen} options={options} />
       <ProfileStack.Screen name={APP_ROUTER.EditContacts} component={EditContactsScreen} options={options} />
@@ -67,8 +79,16 @@ const SettingsStack = () => {
 
 const ChatStack = createNativeStackNavigator<ChatStackParamList>();
 const ChatRouteStack = () => {
+  const { colors } = useTheme<AppRestyleTheme>();
+  const screenOptions = useMemo(
+    () => ({
+      headerShown: false as const,
+      contentStyle: { backgroundColor: colors.backgroundRegular },
+    }),
+    [colors.backgroundRegular],
+  );
   return (
-    <ChatStack.Navigator>
+    <ChatStack.Navigator screenOptions={screenOptions}>
       <ChatStack.Screen name={APP_ROUTER.Chats} component={ChatsScreen} options={options} />
       <ChatStack.Screen name={APP_ROUTER.ChatDialog} component={ChatDialogScreen} options={options} />
     </ChatStack.Navigator>
@@ -77,10 +97,16 @@ const ChatRouteStack = () => {
 
 const HomeStack = createNativeStackNavigator<HomeStackParamList>();
 const HomeRouteStack = () => {
+  const { colors } = useTheme<AppRestyleTheme>();
+  const screenOptions = useMemo(
+    () => ({
+      headerShown: false as const,
+      contentStyle: { backgroundColor: colors.backgroundRegular },
+    }),
+    [colors.backgroundRegular],
+  );
   return (
-    <HomeStack.Navigator
-      screenOptions={{ contentStyle: navigatorContentStyle }}
-    >
+    <HomeStack.Navigator screenOptions={screenOptions}>
       <HomeStack.Screen name={APP_ROUTER.HomeFeed} component={HomeScreen} options={options} />
       <HomeStack.Screen name={APP_ROUTER.HomeSubcategories} component={HomeSubcategoriesScreen} options={options} />
       <HomeStack.Screen
@@ -99,8 +125,16 @@ const HomeRouteStack = () => {
 
 const MenuStack = createNativeStackNavigator<MenuStackParamList>();
 const MenuRouteStack = () => {
+  const { colors } = useTheme<AppRestyleTheme>();
+  const screenOptions = useMemo(
+    () => ({
+      headerShown: false as const,
+      contentStyle: { backgroundColor: colors.backgroundRegular },
+    }),
+    [colors.backgroundRegular],
+  );
   return (
-    <MenuStack.Navigator screenOptions={{ contentStyle: navigatorContentStyle }}>
+    <MenuStack.Navigator screenOptions={screenOptions}>
       <MenuStack.Screen name={APP_ROUTER.MenuHome} component={MenuHomeScreen} options={options} />
       <MenuStack.Screen name={APP_ROUTER.MenuCategory} component={MenuCategoryScreen} options={options} />
       <MenuStack.Screen name={APP_ROUTER.MenuSubcategory} component={MenuSubcategoryScreen} options={options} />
@@ -110,8 +144,16 @@ const MenuRouteStack = () => {
 };
 
 export function AppNavigator() {
+  const { colors } = useTheme<AppRestyleTheme>();
+  const screenOptions = useMemo(
+    () => ({
+      headerShown: false as const,
+      contentStyle: { backgroundColor: colors.backgroundRegular },
+    }),
+    [colors.backgroundRegular],
+  );
   return (
-    <Stack.Navigator screenOptions={{ contentStyle: navigatorContentStyle }}>
+    <Stack.Navigator screenOptions={screenOptions}>
       <Stack.Screen name={APP_ROUTER.Home} component={HomeRouteStack} options={options} />
       <Stack.Screen name={APP_ROUTER.Menu} component={MenuRouteStack} options={options} />
       <Stack.Screen name={APP_ROUTER.Profile} component={SettingsStack} options={options} />

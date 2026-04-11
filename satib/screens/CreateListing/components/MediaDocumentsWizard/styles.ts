@@ -2,8 +2,6 @@ import { StyleSheet } from 'react-native';
 
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
-import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
-
 type Params = {
   gridItemWidth: number;
 };
@@ -13,7 +11,7 @@ export function createMediaDocumentsWizardStyles(colors: AppRestyleTheme['colors
     scrollContent: {
       flexGrow: 1,
       paddingBottom: vs(12) + vs(120),
-      backgroundColor: HOME_HEADER_CHROME_BG,
+      backgroundColor: colors.listingWizardStep0Canvas,
     },
     root: {
       flex: 1,
@@ -23,19 +21,19 @@ export function createMediaDocumentsWizardStyles(colors: AppRestyleTheme['colors
       gap: vs(10),
     },
     title: {
-      color: colors.figmaTextPrimary,
+      color: colors.foregroundRegular,
       textAlign: 'center',
     },
     hint: {
-      color: colors.figmaTextSecondary,
+      color: colors.foregroundSubdued,
       textAlign: 'center',
     },
     dashedCard: {
       borderRadius: ms(16),
       borderWidth: ms(1),
       borderStyle: 'dashed',
-      borderColor: colors.figmaTextTertiary,
-      backgroundColor: colors.figmaBgTertiary,
+      borderColor: colors.borderSubtle,
+      backgroundColor: colors.backgroundSurface,
       paddingVertical: vs(18),
       paddingHorizontal: s(16),
       alignItems: 'center',
@@ -49,17 +47,17 @@ export function createMediaDocumentsWizardStyles(colors: AppRestyleTheme['colors
       flex: 1,
     },
     dashedTitle: {
-      color: colors.figmaTextPrimary,
+      color: colors.foregroundRegular,
       textAlign: 'center',
     },
     dashedTitleGrid: {
-      color: colors.figmaTextPrimary,
+      color: colors.foregroundRegular,
       textAlign: 'center',
       fontSize: ms(14),
       lineHeight: ms(14),
     },
     dashedSub: {
-      color: colors.figmaTextSecondary,
+      color: colors.foregroundSubdued,
       textAlign: 'center',
     },
 
@@ -75,7 +73,7 @@ export function createMediaDocumentsWizardStyles(colors: AppRestyleTheme['colors
       borderRadius: ms(12),
       overflow: 'hidden',
       margin: s(4),
-      backgroundColor: colors.figmaBgTertiary,
+      backgroundColor: colors.homeOfferGridImagePlaceholderBg,
     },
     gridItemImage: {
       width: '100%',
@@ -104,14 +102,14 @@ export function createMediaDocumentsWizardStyles(colors: AppRestyleTheme['colors
       paddingHorizontal: s(6),
     },
     gridItemRemoveText: {
-      color: colors.figmaTextPrimary,
+      color: colors.foregroundRegular,
       fontSize: ms(12),
     },
     gridAddTile: {
       borderWidth: ms(1),
       borderStyle: 'solid',
       borderColor: colors.highlightPrimary,
-      backgroundColor: colors.figmaBgTertiary,
+      backgroundColor: colors.backgroundSurface,
       alignItems: 'center',
       justifyContent: 'center',
       gap: vs(8),
@@ -133,7 +131,7 @@ export function createMediaDocumentsWizardStyles(colors: AppRestyleTheme['colors
     },
 
     sectionTitle: {
-      color: colors.figmaTextPrimary,
+      color: colors.foregroundRegular,
     },
     videoList: {
       gap: vs(8),
@@ -146,13 +144,13 @@ export function createMediaDocumentsWizardStyles(colors: AppRestyleTheme['colors
       borderRadius: ms(14),
       paddingVertical: vs(12),
       paddingHorizontal: s(14),
-      backgroundColor: colors.figmaBgTertiary,
+      backgroundColor: colors.backgroundSurface,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
     },
     videoRowLabel: {
-      color: colors.figmaTextPrimary,
+      color: colors.foregroundRegular,
       flex: 1,
       marginRight: s(10),
     },

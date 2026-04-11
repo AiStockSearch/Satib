@@ -40,11 +40,11 @@ function createChatSupportCardStyles(colors: AppRestyleTheme['colors']) {
       flex: 1,
     },
     title: {
-      color: colors.chatSupportTitle,
+      color: colors.figmaTextPrimary,
     },
     subtitle: {
       marginTop: vs(2),
-      color: colors.chatSupportSubtitle,
+      color: colors.figmaTextSecondary,
     },
   });
 }

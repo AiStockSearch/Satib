@@ -168,13 +168,14 @@ const AppTextFieldInner = forwardRef(function AppTextFieldInner(
           ? colors.figmaSystemSuccess
           : isFocused
             ? colors.figmaBasePrimary
-            : 'transparent';
+            : colors.borderSubtle;
 
-    const backgroundColor = isDisabled ? colors.figmaBgTertiary : colors.backgroundSurface;
+    /** Не `backgroundSurface`: на модалках/канвасе surface совпадает с подложкой — поле «пропадает». */
+    const backgroundColor = isDisabled ? colors.buttonBackgroundPlain : colors.modalTextFieldInputBg;
 
-    const labelColor = isDisabled ? colors.highlightPrimaryDisabled : colors.figmaTextPrimary;
-    const inputTextColor = isDisabled ? colors.highlightPrimaryDisabled : colors.figmaTextPrimary;
-    const placeholderColor = isDisabled ? colors.highlightPrimaryDisabled : colors.figmaTextTertiary;
+    const labelColor = isDisabled ? colors.highlightPrimaryDisabled : colors.foregroundRegular;
+    const inputTextColor = isDisabled ? colors.highlightPrimaryDisabled : colors.foregroundRegular;
+    const placeholderColor = isDisabled ? colors.highlightPrimaryDisabled : colors.foregroundSubdued;
 
     return StyleSheet.create({
       label: {
@@ -210,13 +211,14 @@ const AppTextFieldInner = forwardRef(function AppTextFieldInner(
       },
     });
   }, [
-    colors.backgroundSurface,
+    colors.borderSubtle,
+    colors.buttonBackgroundPlain,
+    colors.modalTextFieldInputBg,
     colors.errorPrimary,
     colors.figmaBasePrimary,
-    colors.figmaBgTertiary,
     colors.figmaSystemSuccess,
-    colors.figmaTextPrimary,
-    colors.figmaTextTertiary,
+    colors.foregroundRegular,
+    colors.foregroundSubdued,
     colors.highlightPrimaryDisabled,
     isDisabled,
     isError,

@@ -14,16 +14,19 @@ type ModalOptionRowProps = {
   onPress: (id: string) => void;
   testID?: string;
   chevron?: boolean;
+  /** false — прозрачный фон строки (например, поверх modalRowSelectedWash). */
+  opaqueSurface?: boolean;
 };
 
 type ThemedOptionStyles = ReturnType<typeof buildOptionStyles>;
 
-function buildOptionStyles(colors: AppRestyleTheme['colors']) {
+function buildOptionStyles(colors: AppRestyleTheme['colors'], opaqueSurface: boolean) {
+  const onSelectedWash = !opaqueSurface;
   return StyleSheet.create({
     row: {
       minHeight: vs(38),
       borderRadius: ms(10),
-      backgroundColor: colors.modalRowMutedBg,
+      backgroundColor: opaqueSurface ? colors.modalRowMutedBg : 'transparent',
       paddingHorizontal: s(14),
       flexDirection: 'row',
       alignItems: 'center',
@@ -43,12 +46,12 @@ function buildOptionStyles(colors: AppRestyleTheme['colors']) {
       flex: 1,
     },
     label: {
-      color: colors.modalBodyText,
+      color: onSelectedWash ? colors.figmaTextPrimary : colors.modalBodyText,
       fontSize: ms(14),
     },
     subtitle: {
       marginTop: vs(2),
-      color: colors.modalSubtitleText,
+      color: onSelectedWash ? colors.figmaTextSecondary : colors.modalSubtitleText,
       fontSize: ms(12),
     },
     destructiveLabel: {
@@ -60,12 +63,12 @@ function buildOptionStyles(colors: AppRestyleTheme['colors']) {
       gap: s(8),
     },
     trailingText: {
-      color: colors.figmaTextTertiary,
+      color: onSelectedWash ? colors.figmaTextPrimary : colors.figmaTextTertiary,
       fontSize: ms(14),
       lineHeight: ms(20),
     },
     chevron: {
-      color: colors.modalMutedText,
+      color: onSelectedWash ? colors.figmaTextSecondary : colors.modalMutedText,
       fontSize: ms(20),
       top: vs(1),
       lineHeight: ms(20),
@@ -124,9 +127,9 @@ function renderLeading(item: ModalOptionItem, st: ThemedOptionStyles) {
   return null;
 }
 
-export function ModalOptionRow({ item, onPress, testID, chevron = true }: ModalOptionRowProps) {
+export function ModalOptionRow({ item, onPress, testID, chevron = true, opaqueSurface = true }: ModalOptionRowProps) {
   const theme = useTheme<AppRestyleTheme>();
-  const styles = React.useMemo(() => buildOptionStyles(theme.colors), [theme.colors]);
+  const styles = React.useMemo(() => buildOptionStyles(theme.colors, opaqueSurface), [opaqueSurface, theme.colors]);
   const trailingText = item.trailingText ?? (typeof item.trailingCount === 'number' ? String(item.trailingCount) : undefined);
   const trailingNumber = trailingText != null ? Number(trailingText) : undefined;
   const trailingIsNumber = trailingNumber != null && Number.isFinite(trailingNumber);

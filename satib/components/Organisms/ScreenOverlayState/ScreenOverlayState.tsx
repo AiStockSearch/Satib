@@ -1,12 +1,12 @@
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 import { StyleSheet } from 'react-native';
+import { useTheme } from '@shopify/restyle';
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
 import { AppStateSurface } from '@/components/Molecules/AppStateSurface';
-import { HomeGlobalEmptyState } from '@/components/Organisms/HomeGlobalEmptyState';
 import { HomeRefreshOverlay } from '@/components/Organisms/HomeRefreshOverlay';
 import type { CtaButtonVariant } from '@/components/Molecules/CtaButton/CtaButton.types';
-import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
-import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
+import type { AppRestyleTheme } from '@/theme';
 
 export type ScreenOverlayCopy = {
   emptyTitle: string;
@@ -46,6 +46,21 @@ export const ScreenOverlayState = memo(function ScreenOverlayState({
   backAction,
   children,
 }: ScreenOverlayStateProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const overlayCanvasBg = theme.colors.backgroundRegular;
+
+  const styles = useMemo(
+    () =>
+      StyleSheet.create({
+        wrap: {
+          flex: 1,
+          justifyContent: 'center',
+          alignItems: 'center',
+        },
+      }),
+    [],
+  );
+
   if (mode === 'none') return (<>{children}</>);
 
   if (mode === 'refreshing') {
@@ -78,7 +93,7 @@ export const ScreenOverlayState = memo(function ScreenOverlayState({
           left: 0,
           right: 0,
           bottom: 0,
-          backgroundColor: HOME_HEADER_CHROME_BG,
+          backgroundColor: overlayCanvasBg,
         }]}>
           <AppStateSurface
             status='loading'
@@ -104,7 +119,7 @@ export const ScreenOverlayState = memo(function ScreenOverlayState({
           left: 0,
           right: 0,
           bottom: 0,
-          backgroundColor: HOME_HEADER_CHROME_BG,
+          backgroundColor: overlayCanvasBg,
         }]}>
           <AppStateSurface
             status='error'
@@ -141,7 +156,7 @@ export const ScreenOverlayState = memo(function ScreenOverlayState({
         left: 0,
         right: 0,
         bottom: 0,
-        backgroundColor: HOME_HEADER_CHROME_BG,
+        backgroundColor: overlayCanvasBg,
       }]}>
         <AppStateSurface
           status='empty'
@@ -165,14 +180,5 @@ export const ScreenOverlayState = memo(function ScreenOverlayState({
       </Animated.View>
     </>
   );
-});
-
-const styles = StyleSheet.create({
-  wrap: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: HOME_HEADER_CHROME_BG,
-  },
 });
 

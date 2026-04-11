@@ -66,6 +66,7 @@ function makeValidStep0And1DraftState(): ListingWizardState {
   };
 }
 
+/** Пустая сумма при price-режиме теперь = «бесплатно» и валидна; для проверки блокировки CTA — цена 0. */
 function makeInvalidStep5State(): ListingWizardState {
   const base = makeValidStep0And1DraftState();
   return {
@@ -73,7 +74,7 @@ function makeInvalidStep5State(): ListingWizardState {
     stepIndex: 5,
     draft: {
       ...base.draft,
-      priceAmount: '',
+      priceAmount: '0',
       options: { ...base.draft.options, exchangePossible: false, negotiable: false },
     },
   };

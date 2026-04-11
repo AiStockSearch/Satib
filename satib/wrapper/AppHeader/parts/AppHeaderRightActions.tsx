@@ -1,10 +1,12 @@
 import { SymbolView } from 'expo-symbols';
 import React, { memo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
 import type { AppHeaderAction } from '../AppHeader.types';
 import { formatActionBadgeCount, getPressedIconStyle } from '../AppHeader.utils';
 import { Text } from '@/components/Themed';
+import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
 export type AppHeaderRightActionsProps = {
@@ -32,7 +34,9 @@ export const AppHeaderRightActions = memo(function AppHeaderRightActions({
   buttonBorderColor,
   borderWidth,
 }: AppHeaderRightActionsProps) {
+  const { colors } = useTheme<AppRestyleTheme>();
   const isHome = chromeLayout === 'home';
+  const tileBg = actionTileBackgroundColor ?? colors.headerSearchFieldBg;
 
   return (
     <View style={[styles.right, elevateOnListing && styles.sideOnTop, pinTrailing && styles.rightTrailing]}>
@@ -54,8 +58,7 @@ export const AppHeaderRightActions = memo(function AppHeaderRightActions({
             style={[
               styles.iconButton,
               isHome && styles.iconButtonHome,
-              {borderColor: buttonBorderColor,borderWidth},
-              actionTileBackgroundColor != null ? { backgroundColor: actionTileBackgroundColor } : null,
+              { borderColor: buttonBorderColor, borderWidth, backgroundColor: tileBg },
             ]}
           >
             {({ pressed }) => (
@@ -67,11 +70,23 @@ export const AppHeaderRightActions = memo(function AppHeaderRightActions({
                   style={getPressedIconStyle(pressed)}
                 />
                 {a.badge === 'dot' ? (
-                  <View style={[styles.badgeDot, isHome && styles.badgeDotHome]} />
+                  <View
+                    style={[
+                      styles.badgeDot,
+                      { backgroundColor: colors.headerActionBadgeBg },
+                      isHome && styles.badgeDotHome,
+                      isHome && { borderColor: colors.headerActionBadgeDotBorder },
+                    ]}
+                  />
                 ) : null}
                 {countBadge != null ? (
-                  <View style={styles.badgeCount} accessibilityElementsHidden>
-                    <Text style={styles.badgeCountText}>{formatActionBadgeCount(countBadge)}</Text>
+                  <View
+                    style={[styles.badgeCount, { backgroundColor: colors.headerActionBadgeBg }]}
+                    accessibilityElementsHidden
+                  >
+                    <Text style={[styles.badgeCountText, { color: colors.headerActionBadgeText }]}>
+                      {formatActionBadgeCount(countBadge)}
+                    </Text>
                   </View>
                 ) : null}
               </View>
@@ -102,7 +117,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: ms(12),
-    backgroundColor: '#fff',
   },
   iconButtonHome: {
     width: s(40),
@@ -124,12 +138,10 @@ const styles = StyleSheet.create({
     height: vs(18),
     borderRadius: ms(999),
     paddingHorizontal: s(4),
-    backgroundColor: '#FF3B30',
     alignItems: 'center',
     justifyContent: 'center',
   },
   badgeCountText: {
-    color: '#fff',
     fontSize: ms(10),
     fontWeight: '700',
     lineHeight: vs(12),
@@ -141,7 +153,6 @@ const styles = StyleSheet.create({
     width: s(8),
     height: vs(8),
     borderRadius: ms(999),
-    backgroundColor: '#FF3B30',
   },
   badgeDotHome: {
     top: vs(2),
@@ -149,6 +160,5 @@ const styles = StyleSheet.create({
     width: s(4),
     height: vs(4),
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: '#F2F6F9',
   },
 });

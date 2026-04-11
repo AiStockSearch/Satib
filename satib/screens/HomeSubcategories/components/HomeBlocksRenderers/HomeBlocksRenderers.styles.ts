@@ -27,7 +27,6 @@ export const homeBlocksRenderersStyles = StyleSheet.create({
     fontSize: s(24),
     lineHeight: s(24),
     fontWeight: '600',
-    color: 'black',
   },
   featuredToolbarWrap: {
     marginHorizontal: 10,

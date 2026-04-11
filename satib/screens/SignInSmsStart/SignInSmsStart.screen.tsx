@@ -10,13 +10,14 @@ import { PhoneField } from '@/components/Molecules/PhoneField';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { PhoneCountry } from '@/utils/phone';
 
-function createStyles(_colors: AppRestyleTheme['colors']) {
+function createStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
     container: {
       flex: 1,
       paddingHorizontal: s(24),
       paddingTop: vs(28),
       justifyContent: 'flex-start',
+      backgroundColor: colors.backgroundRegular,
     },
     ctaWrap: { marginTop: vs(18) },
   });

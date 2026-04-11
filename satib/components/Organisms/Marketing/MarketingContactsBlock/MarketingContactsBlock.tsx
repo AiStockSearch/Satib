@@ -34,7 +34,7 @@ export const MarketingContactsBlock = memo(function MarketingContactsBlock({
   const { colors } = useTheme<AppRestyleTheme>();
   return (
     <View style={[styles.root]}>
-      <Typography variant='heading2' weight='bold' style={styles.title}>
+      <Typography variant='heading2' weight='bold' style={[styles.title, { color: colors.foregroundRegular }]}>
         {title}
       </Typography>
       <Typography variant='body' weight='regular' style={[styles.subtitle, { color: colors.marketingDownloadSubtitle }]}>

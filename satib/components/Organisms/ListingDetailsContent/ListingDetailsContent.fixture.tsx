@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 
+import { AppRestyleProvider } from '@/theme';
+
 import { ListingDetailsContent } from './ListingDetailsContent';
 import type { ListingDetailsUiCopy } from './ListingDetailsContent.types';
 
@@ -44,14 +46,13 @@ const fixtureListingDetailsUiCopy: ListingDetailsUiCopy = {
     'Похожих объявлений пока нет — блок заполняется, когда бэкенд отдаёт список в ответе карточки.',
 };
 
-export default {
-  Default: () => {
-    const [activeImageIndex, setActiveImageIndex] = useState(0);
-    const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false);
-    const [isAllCharacteristicsExpanded, setIsAllCharacteristicsExpanded] = useState(false);
+function ListingDetailsContentDefaultFixture() {
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false);
+  const [isAllCharacteristicsExpanded, setIsAllCharacteristicsExpanded] = useState(false);
 
-    return (
-      <ListingDetailsContent
+  return (
+    <ListingDetailsContent
         listingDetailsUiCopy={fixtureListingDetailsUiCopy}
         statusTags={['Срочно', 'Торг']}
         title='iPhone 15 Pro Max 256GB'
@@ -119,8 +120,16 @@ export default {
         activeImageIndex={activeImageIndex}
         onActiveImageChange={setActiveImageIndex}
       />
-    );
-  },
+  );
+}
+
+export default {
+  Default: () => <ListingDetailsContentDefaultFixture />,
+  Dark: () => (
+    <AppRestyleProvider forcedScheme='dark'>
+      <ListingDetailsContentDefaultFixture />
+    </AppRestyleProvider>
+  ),
   WithExistingChat: () => {
     const [activeImageIndex, setActiveImageIndex] = useState(0);
     const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false);

@@ -50,7 +50,6 @@ export function ActionModalTextInputSheetScreen({
           placeholder={placeholder}
           testID={testIDPrefix}
           inputProps={{ keyboardType }}
-          inputRowStyle={{backgroundColor:theme.colors.ctaSecondaryBg}}
         />
         <View style={styles.actions}>
           <View style={styles.actionButton}>

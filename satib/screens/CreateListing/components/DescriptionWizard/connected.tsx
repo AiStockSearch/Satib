@@ -15,15 +15,7 @@ export const DescriptionWizard = memo(function DescriptionWizard({
   copy,
 }: DescriptionWizardProps) {
   const theme = useTheme<AppRestyleTheme>();
-  const styles = useMemo(
-    () =>
-      createDescriptionWizardStyles({
-        backgroundCanvas: theme.colors.backgroundSubdued,
-        figmaTextSecondary: theme.colors.figmaTextSecondary,
-        figmaTextTertiary: theme.colors.figmaTextTertiary,
-      }),
-    [theme.colors.backgroundSubdued, theme.colors.figmaTextSecondary, theme.colors.figmaTextTertiary],
-  );
+  const styles = useMemo(() => createDescriptionWizardStyles(theme.colors), [theme.colors]);
 
   const onChangeText = useCallback(
     (v: string) => {
@@ -38,7 +30,7 @@ export const DescriptionWizard = memo(function DescriptionWizard({
       minLen={minLen}
       copy={copy}
       styles={styles}
-      placeholderTextColor={theme.colors.figmaTextTertiary}
+      placeholderTextColor={theme.colors.foregroundSubdued}
       onChangeText={onChangeText}
     />
   );

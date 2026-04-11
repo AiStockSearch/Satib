@@ -32,13 +32,13 @@ export function createMapsSelectWizardStyles(colors: AppRestyleTheme['colors']) 
     },
     suggestionPrimary: {
       fontSize: ms(15),
-      color: colors.figmaTextPrimary,
+      color: colors.mapPickerTextPrimary,
       fontWeight: '600',
     },
     suggestionSecondary: {
       marginTop: vs(2),
       fontSize: ms(13),
-      color: colors.figmaTextSecondary,
+      color: colors.mapPickerTextSecondary,
     },
     mapWrap: {
       flex: 1,
@@ -60,10 +60,29 @@ export function createMapsSelectWizardStyles(colors: AppRestyleTheme['colors']) 
     myLocationGlyph: {
       fontSize: ms(18),
       fontWeight: '700',
+      color: colors.mapPickerTextPrimary,
     },
     loadingHint: {
       fontSize: ms(13),
-      color: colors.figmaTextTertiary,
+      color: colors.mapPickerTextMuted,
+    },
+    searchFieldWrap: {
+      paddingVertical: vs(10),
+      paddingHorizontal: s(10),
+      backgroundColor: colors.mapPickerChromeSurfaceStrong,
+      borderRadius: ms(10),
+      flex: 1,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: colors.mapPickerChromeBorderSubtle,
+    },
+    searchInput: {
+      flex: 1,
+      flexWrap: 'wrap',
+      fontSize: ms(14),
+      lineHeight: ms(18),
+      padding: 0,
+      margin: 0,
+      color: colors.mapPickerTextPrimary,
     },
   });
 }

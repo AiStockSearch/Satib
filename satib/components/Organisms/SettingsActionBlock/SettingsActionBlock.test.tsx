@@ -4,6 +4,7 @@ import { render } from '@testing-library/react-native';
 
 import { SettingsActionBlock } from './SettingsActionBlock';
 import type { SettingsActionRowModel } from '@/components/Molecules/SettingsActionRow';
+import { AppRestyleProvider } from '@/theme';
 
 const mockUseColorScheme = jest.fn();
 
@@ -35,13 +36,15 @@ describe('SettingsActionBlock', () => {
     ];
 
     const { getByTestId } = render(
-      <SettingsActionBlock
-        id='blk'
-        rows={rows}
-        backgroundColor='white'
-        borderColor='black'
-        separatorColor='hsla(0, 0%, 0%, 0.08)'
-      />
+      <AppRestyleProvider forcedScheme='light'>
+        <SettingsActionBlock
+          id='blk'
+          rows={rows}
+          backgroundColor='white'
+          borderColor='black'
+          separatorColor='hsla(0, 0%, 0%, 0.08)'
+        />
+      </AppRestyleProvider>
     );
 
     expect(getByTestId('settings-block-blk')).toBeTruthy();
@@ -58,13 +61,15 @@ describe('SettingsActionBlock', () => {
     ];
 
     render(
-      <SettingsActionBlock
-        id='blk2'
-        rows={rows}
-        backgroundColor='white'
-        borderColor='black'
-        separatorColor='hsla(0, 0%, 0%, 0.08)'
-      />
+      <AppRestyleProvider forcedScheme='light'>
+        <SettingsActionBlock
+          id='blk2'
+          rows={rows}
+          backgroundColor='white'
+          borderColor='black'
+          separatorColor='hsla(0, 0%, 0%, 0.08)'
+        />
+      </AppRestyleProvider>
     );
 
     const byId = new Map<string, any>();
@@ -84,13 +89,15 @@ describe('SettingsActionBlock', () => {
     const rows: SettingsActionRowModel[] = [{ id: 'd1', label: 'D1', onPress: jest.fn() }];
 
     render(
-      <SettingsActionBlock
-        id='blk3'
-        rows={rows}
-        backgroundColor='black'
-        borderColor='black'
-        separatorColor='hsla(0, 0%, 100%, 0.10)'
-      />
+      <AppRestyleProvider forcedScheme='dark'>
+        <SettingsActionBlock
+          id='blk3'
+          rows={rows}
+          backgroundColor='black'
+          borderColor='black'
+          separatorColor='hsla(0, 0%, 100%, 0.10)'
+        />
+      </AppRestyleProvider>
     );
 
     const props = mockSettingsActionRow.mock.calls[0][0] as any;
@@ -102,13 +109,15 @@ describe('SettingsActionBlock', () => {
     mockUseColorScheme.mockReturnValue('light');
 
     render(
-      <SettingsActionBlock
-        id='blk-empty'
-        rows={[]}
-        backgroundColor='white'
-        borderColor='black'
-        separatorColor='hsla(0, 0%, 0%, 0.08)'
-      />
+      <AppRestyleProvider forcedScheme='light'>
+        <SettingsActionBlock
+          id='blk-empty'
+          rows={[]}
+          backgroundColor='white'
+          borderColor='black'
+          separatorColor='hsla(0, 0%, 0%, 0.08)'
+        />
+      </AppRestyleProvider>
     );
 
     expect(mockSettingsActionRow).toHaveBeenCalledTimes(0);
@@ -119,14 +128,16 @@ describe('SettingsActionBlock', () => {
 
     const rows: SettingsActionRowModel[] = [{ id: 'single', label: 'Single', onPress: jest.fn() }];
     const { getByTestId } = render(
-      <SettingsActionBlock
-        id='blk-custom'
-        testID='custom-settings-block'
-        rows={rows}
-        backgroundColor='white'
-        borderColor='black'
-        separatorColor='hsla(0, 0%, 0%, 0.08)'
-      />
+      <AppRestyleProvider forcedScheme='light'>
+        <SettingsActionBlock
+          id='blk-custom'
+          testID='custom-settings-block'
+          rows={rows}
+          backgroundColor='white'
+          borderColor='black'
+          separatorColor='hsla(0, 0%, 0%, 0.08)'
+        />
+      </AppRestyleProvider>
     );
 
     const node = getByTestId('custom-settings-block');

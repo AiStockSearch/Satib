@@ -16,39 +16,41 @@ import { AppHeaderShell } from '@/wrapper/AppHeader/parts/AppHeaderShell';
 import { AppHeaderTitleDefaultCenter, AppHeaderTitleDefaultLeft } from '@/wrapper/AppHeader/parts/AppHeaderTitleDefaultCenter';
 import { AppHeaderTitleListingCenter } from '@/wrapper/AppHeader/parts/AppHeaderTitleListingCenter';
 import { s, vs } from '@/utils/scale';
-import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
-
-const useThemeColor=(variant: AppHeaderVariant)=>{
+function useAppHeaderChromeColors(variant: AppHeaderVariant) {
   const { colors } = useTheme<AppRestyleTheme>();
-  switch(variant){
+  const header = useAppHeaderTheme();
+  switch (variant) {
     case 'light':
     case 'listing':
       return {
-        backgroundColor: HOME_HEADER_CHROME_BG,
-        textColor: colors.ctaSecondaryLabel,
-        buttonBorderColor: '#ededed',
-        buttonTint: '#232323',
-        buttonBg: '#F9F9F9',
-        buttonBgTint: '#969DA3',
-      }
+        backgroundColor: header.defaultShellBg,
+        borderBottom: header.borderBottom,
+        textColor: colors.foregroundRegular,
+        buttonBorderColor: colors.borderSubtle,
+        buttonTint: colors.foregroundRegular,
+        buttonBg: header.searchFieldBg,
+        buttonBgTint: colors.foregroundSubdued,
+      };
     case 'transparent':
       return {
-        backgroundColor: HOME_HEADER_CHROME_BG,
-        textColor: colors.ctaSecondaryLabel,
-        buttonBorderColor: '#969DA3',
-        buttonTint: '#232323',
-        buttonBg: '#F9F9F9',
-        buttonBgTint: '#969DA3',
-      }
+        backgroundColor: header.defaultShellBg,
+        borderBottom: header.borderBottom,
+        textColor: colors.foregroundRegular,
+        buttonBorderColor: colors.borderSubtle,
+        buttonTint: colors.foregroundRegular,
+        buttonBg: header.searchFieldBg,
+        buttonBgTint: colors.foregroundSubdued,
+      };
     default:
       return {
         backgroundColor: 'transparent',
+        borderBottom: header.borderBottom,
         textColor: colors.foregroundRegular,
         buttonColor: colors.headerChromeGlyphOnPill,
         buttonTint: colors.headerChromeGlyphOnPill,
         buttonBg: colors.headerChromeGlyphOnPill,
         buttonBgTint: colors.headerChromeGlyphOnPill,
-      }
+      };
   }
 }
 
@@ -76,12 +78,15 @@ export const AppHeader = memo(function AppHeader({
   goBack = false,
   description,
   withoutInsets,
+  backgroundColor: shellBackgroundOverride,
+  actionGlyphTint,
 }: AppHeaderProps) {
   const { i18n } = useLingui();
   const insets = useSafeAreaInsets();
-  const theme = useAppHeaderTheme();
-
-  const { backgroundColor,  buttonBorderColor, buttonTint, buttonBg } = useThemeColor(variant);
+  const chrome = useAppHeaderChromeColors(variant);
+  const { borderBottom, buttonBorderColor, buttonTint, buttonBg } = chrome;
+  const backgroundColor = shellBackgroundOverride ?? chrome.backgroundColor;
+  const resolvedGlyphTint = actionGlyphTint ?? buttonTint;
 
   const backAccessibilityLabel = i18n._(t`Назад`);
   const searchAccessibilityLabel = i18n._(t`Поиск`);
@@ -105,7 +110,7 @@ export const AppHeader = memo(function AppHeader({
       >
         <View style={[styles.row]}>
           <AppHeaderTitleDefaultLeft
-            title={title} textColor={buttonTint} />
+            title={title} textColor={resolvedGlyphTint} />
         </View>
       </AppHeaderShell>
     )
@@ -116,7 +121,7 @@ export const AppHeader = memo(function AppHeader({
         paddingTop={withoutInsets ? 0 : insets.top}
         testID={testID}
         borderWidth={0}
-        borderColor={theme.borderBottom}
+        borderColor={borderBottom}
         borderStyle='solid'
         backgroundColor={backgroundColor}
       >
@@ -136,7 +141,7 @@ export const AppHeader = memo(function AppHeader({
             backButtonTestID={backButtonTestID}
             backAccessibilityLabel={backAccessibilityLabel}
             backgroundColor={buttonBg}
-            chevronTint={buttonTint}
+            chevronTint={resolvedGlyphTint}
             buttonBorderColor={buttonBorderColor ?? 'red'}
             borderWidth={1}
             elevateOnListing={false}
@@ -161,7 +166,7 @@ export const AppHeader = memo(function AppHeader({
           <AppHeaderRightActions
             actions={rightActions}
             elevateOnListing={false}
-            iconTint={buttonTint}
+            iconTint={resolvedGlyphTint}
             pinTrailing={titleCentered}
             actionTileBackgroundColor={buttonBg}
             chromeLayout={searchChromeLayout === 'home' ? 'home' : 'default'}
@@ -177,7 +182,7 @@ export const AppHeader = memo(function AppHeader({
     <AppHeaderShell
       paddingTop={insets.top}
       borderWidth={0}
-      borderColor={theme.borderBottom}
+      borderColor={borderBottom}
       borderStyle='solid'
       testID={testID}
       backgroundColor={backgroundColor}
@@ -188,7 +193,7 @@ export const AppHeader = memo(function AppHeader({
           onPressBack={onPressBack}
           backButtonTestID={backButtonTestID}
           backAccessibilityLabel={backAccessibilityLabel}
-          chevronTint={buttonTint}
+          chevronTint={resolvedGlyphTint}
           elevateOnListing={false}
           backgroundColor={buttonBg}
           buttonBorderColor={buttonBorderColor ?? 'red'}
@@ -224,7 +229,7 @@ export const AppHeader = memo(function AppHeader({
         <View style={{ flex: 1 }} pointerEvents={onPressTitle ? 'box-none' : 'auto'} />
         <AppHeaderRightActions
           actions={rightActions}
-          iconTint={buttonTint}
+          iconTint={resolvedGlyphTint}
           elevateOnListing={false}
           pinTrailing={titleCentered}
           actionTileBackgroundColor={buttonBg}

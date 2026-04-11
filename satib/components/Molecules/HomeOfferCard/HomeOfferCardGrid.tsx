@@ -57,8 +57,12 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
       subtitleColor: {
         color: colors.foregroundSubdued,
       },
+      titleColor: {
+        color: colors.foregroundRegular,
+      },
     });
   }, [
+    colors.foregroundRegular,
     colors.foregroundSubdued,
     colors.homeOfferGridImagePlaceholderBg,
     promoVm.badgeBgColor,
@@ -109,7 +113,7 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
               />
             </View>
             <View style={styles.titleClamp}>
-              <Typography weight='bold' style={styles.titleText} numberOfLines={2}>
+              <Typography weight='bold' style={[styles.titleText, themed.titleColor]} numberOfLines={2}>
                 {item.title}
               </Typography>
             </View>

@@ -17,12 +17,14 @@ export function createListingDetailsAskSectionStyles(theme: AppRestyleTheme['col
       minHeight: vs(38),
       borderRadius: s(12),
       backgroundColor: theme.listingDetailsReportRowBg,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: theme.listingDetailsBorderFaint,
       alignItems: 'center',
       justifyContent: 'center',
     },
     leaveReviewButtonPressed: { opacity: 0.92 },
     leaveReviewContent: { flexDirection: 'row', alignItems: 'center', gap: s(8) },
-    leaveReviewLabel: { color: theme.listingDetailsTextSecondary, fontSize: 14 },
+    leaveReviewLabel: { color: theme.listingDetailsLeaveReviewCtaLabel, fontSize: 14 },
   });
 }
 
@@ -83,7 +85,12 @@ export function createListingDetailsAskPreviewStyles(theme: AppRestyleTheme['col
     },
     previewBubbleMine: { backgroundColor: theme.chatDialogBubbleOutgoing },
     previewBubblePeer: { backgroundColor: theme.chatDialogBubbleIncoming },
-    previewBubbleText: {
+    previewBubbleTextMine: {
+      fontSize: 14,
+      color: theme.chatDialogOutgoingOnInfoWashText,
+      lineHeight: vs(18),
+    },
+    previewBubbleTextPeer: {
       fontSize: 14,
       color: theme.chatDialogMessageText,
       lineHeight: vs(18),

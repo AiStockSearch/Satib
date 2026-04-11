@@ -39,7 +39,7 @@ describe('runListingAdPersistPhase', () => {
       options: { ...initialListingWizardDraft.options, negotiable: false, exchangePossible: false },
       location: { latitude: 1, longitude: 2, addressLabel: 'addr', cityName: 'Ташкент' },
     } as any;
-    const resolved = { region_code: 'tashkent', region_name_ru: 'Ташкент' };
+    const resolved = { region_code: 'tashkent', region_name_ru: 'Ташкент', country_code: 'UZ' };
     const resolveLocation = jest.fn(async () => resolved);
     const createAd = jest.fn(async () => ({ id: 'new' }));
     const updateAd = jest.fn();
@@ -73,7 +73,7 @@ describe('runListingAdPersistPhase', () => {
       photoIds: [`${LISTING_REMOTE_PHOTO_ID_PREFIX}a`],
       mediaById: {},
     };
-    const resolveLocation = jest.fn(async () => ({ region_code: 'tashkent' }));
+    const resolveLocation = jest.fn(async () => ({ region_code: 'tashkent', country_code: 'UZ' }));
     const createAd = jest.fn();
     const updateAd = jest.fn(async () => ({}));
 
@@ -117,7 +117,7 @@ describe('runListingAdPersistPhase', () => {
       ...initialListingWizardDraft,
       location: { latitude: 1, longitude: 2, addressLabel: 'addr', cityName: 'Ташкент' },
     } as any;
-    const resolveLocation = jest.fn(async () => ({ region_code: 'tashkent' }));
+    const resolveLocation = jest.fn(async () => ({ region_code: 'tashkent', country_code: 'UZ' }));
 
     const res = await runListingAdPersistPhase({
       draft,

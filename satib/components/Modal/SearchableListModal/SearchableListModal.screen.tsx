@@ -120,6 +120,7 @@ export function SearchableListModalScreen({
               }}
               onPress={handleOptionPress}
               chevron={mode !== 'multi'}
+              opaqueSurface={!selected}
               testID={`${optionTestIDPrefix}-${item.id}`}
             />
           </View>
@@ -141,13 +142,7 @@ export function SearchableListModalScreen({
   }, [hasMore, loading, styles.centerState]);
 
   return (
-    <ModalWrapper
-      visible={visible}
-      onClose={onClose}
-      bottomSheet
-      useScrollView={false}
-      backgroundColor='transparent'
-    >
+    <ModalWrapper visible={visible} onClose={onClose} bottomSheet useScrollView={false}>
       <View style={styles.card}>
         <ModalAppHeader
           title={title}

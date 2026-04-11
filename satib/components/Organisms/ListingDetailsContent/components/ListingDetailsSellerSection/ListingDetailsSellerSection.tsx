@@ -1,10 +1,10 @@
 import React, { memo, useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { SymbolView } from 'expo-symbols';
 import { useTheme } from '@shopify/restyle';
 import { SvgXml } from 'react-native-svg';
 
 import { AppImage } from '@/components/Molecules/AppImage';
+import { ListingDetailsRatingStars } from '@/components/Molecules/ListingDetailsRatingStars';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
@@ -101,12 +101,10 @@ export const ListingDetailsSellerSection = memo(function ListingDetailsSellerSec
           color: theme.colors.listingDetailsAvatarFallbackText,
         },
         ratingRow: { flexDirection: 'row', alignItems: 'flex-start', gap: vs(6) },
-        starsRow: { flexDirection: 'row', alignItems: 'center', gap: s(2) },
         reviewsLink: {
           fontSize: s(14),
           lineHeight: vs(14),
-          color: theme.colors.listingDetailsLink,
-          textDecorationLine: 'underline',
+          color: theme.colors.listingDetailsReviewsInteractiveLabel,
         },
         reviewsLinkDisabled: {
           opacity: 0.45,
@@ -154,16 +152,7 @@ export const ListingDetailsSellerSection = memo(function ListingDetailsSellerSec
             <Typography weight='light' numberOfLines={1} ellipsizeMode='tail' style={styles.spaceTop4}>
               {ratingLabel}
             </Typography>
-            <View style={styles.starsRow}>
-              {[0, 1, 2, 3, 4].map((index) => (
-                <SymbolView
-                  key={index}
-                  name={(hasRating ? 'star.fill' : 'star') as any}
-                  size={16}
-                  tintColor={index < filledStars ? theme.colors.listingDetailsStarOn : theme.colors.listingDetailsStarOff}
-                />
-              ))}
-            </View>
+            <ListingDetailsRatingStars filledStars={filledStars} hasRating={hasRating} />
           </View>
           {reviewsDisabled ? (
             <Typography weight='medium' style={[styles.reviewsLink, styles.reviewsLinkDisabled]}>

@@ -4,10 +4,11 @@ import {
   DefaultTheme,
   NavigationContainer,
 } from '@react-navigation/native';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import 'react-native-gesture-handler';
 import 'react-native-reanimated';
 import { StyleSheet, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
 import { useChatsTabUnreadIndicator } from '@/api/chats';
 import { AppBottomTabs } from '@/components/AppBottomTabs';
@@ -24,7 +25,7 @@ import { rootNavigationRef } from './navigationRef';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { trackCtaPress, trackTabLongPress, trackTabPress } from '@/utils/bottomTabsAnalytics';
 import { uiEventBus } from '@/core/events';
-import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
+import type { AppRestyleTheme } from '@/theme';
 
 const RootStack = createStackNavigator<RootStackParamList>();
 
@@ -43,6 +44,11 @@ function getActiveAppTabFromRootState(): 'Home' | 'Favorites' | 'Chats' | 'Profi
 
 export function RootNavigator() {
   const colorScheme = useColorScheme();
+  const { colors } = useTheme<AppRestyleTheme>();
+  const rootSurfaceStyle = useMemo(
+    () => [styles.root, { backgroundColor: colors.backgroundRegular }],
+    [colors.backgroundRegular],
+  );
   const { isSignedIn, isAuthResolved } = useAuth();
   const unreadChats = useChatsTabUnreadIndicator(isSignedIn);
   const [, forceRerender] = useState(0);
@@ -66,11 +72,11 @@ export function RootNavigator() {
   }, []);
 
   if (!isAuthResolved) {
-    return <View style={styles.root} />;
+    return <View style={rootSurfaceStyle} />;
   }
 
   return (
-    <View style={styles.root}>
+    <View style={rootSurfaceStyle}>
       <NavigationContainer
         ref={rootNavigationRef}
         theme={colorScheme === 'dark' ? DarkTheme : DefaultTheme}
@@ -145,6 +151,5 @@ export function RootNavigator() {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: HOME_HEADER_CHROME_BG,
   },
 });

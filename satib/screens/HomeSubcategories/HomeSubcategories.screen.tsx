@@ -1,7 +1,10 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { vs } from 'react-native-size-matters';
+
+import type { AppRestyleTheme } from '@/theme';
 
 import { HomeRecommendationsLoadMore } from '@/components/Organisms/HomeRecommendationsLoadMore';
 import { BlocksSectionList } from '@/components/Organisms/BlocksSectionList';
@@ -42,6 +45,7 @@ export function HomeSubcategoriesView({
   appHeaderRightActions,
 }: HomeViewProps) {
   const insets = useSafeAreaInsets();
+  const theme = useTheme<AppRestyleTheme>();
 
   const blocks = React.useMemo(
     () => HOME_BLOCK_KINDS_SUBCATEGORIES.map((kind) => ({ kind, id: HOME_BLOCK_IDS[kind] })) as HomeBlock[],
@@ -51,9 +55,13 @@ export function HomeSubcategoriesView({
   const dynamicStyles = React.useMemo(
     () =>
       StyleSheet.create({
+        shell: {
+          flex: 1,
+          backgroundColor: theme.colors.backgroundRegular,
+        },
         footerSpacer: { height: insets.bottom + vs(30) },
       }),
-    [insets.bottom]
+    [insets.bottom, theme.colors.backgroundRegular],
   );
 
   const renderers = React.useMemo(
@@ -62,6 +70,10 @@ export function HomeSubcategoriesView({
         vm,
         status,
         navigation: { goBack: onPressBack },
+        subcategoriesHeaderChrome: {
+          backIconTint: theme.colors.foregroundRegular,
+          titleColor: theme.colors.foregroundRegular,
+        },
         subcategoriesSectionTitle,
         subcategoriesToolbarCopy,
         recommendationsEmptyCopy: {
@@ -87,13 +99,14 @@ export function HomeSubcategoriesView({
       copy.recommendationsEmptyDescription,
       copy.recommendationsEmptyText,
       vm,
+      theme.colors.foregroundRegular,
     ]
   );
 
   const overlayMode: ScreenOverlayMode = buildHomeOverlayMode({ isAllEmpty, isInitialLoading, isRefreshing });
 
   return (
-    <View style={styles.container} testID='home-subcategories-screen'>
+    <View style={[styles.container, dynamicStyles.shell]} testID='home-subcategories-screen'>
       <AppHeader
         mode='search'
         variant='light'

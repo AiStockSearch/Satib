@@ -10,7 +10,6 @@ import { MarketingContactsBlock } from '@/components/Organisms/Marketing/Marketi
 import { MarketingMapBlock } from '@/components/Organisms/Marketing/MarketingMapBlock';
 import type { AppRestyleTheme } from '@/theme/restyleTheme';
 import { s, vs } from '@/utils/scale';
-import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
 
 import type { ContactsHandlers, ContactsViewModel } from '../Contacts.types';
 
@@ -38,7 +37,7 @@ export const ContactsContent = memo(function ContactsContent({
   return (
     <ScrollView
       bounces={false}
-      contentContainerStyle={[styles.contentContainer, themed.scrollCanvas, { paddingTop: insets.top,backgroundColor:HOME_HEADER_CHROME_BG }]}
+      contentContainerStyle={[styles.contentContainer, themed.scrollCanvas, { paddingTop: insets.top }]}
       showsVerticalScrollIndicator={false}
     >
       <View style={styles.headerRow}>
