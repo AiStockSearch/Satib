@@ -2052,7 +2052,7 @@
 
 ## Backlog (Future Sprints)
 
-- [ ] [high] [discovered-by: rnd 2026-04-11] [partial: build 2026-04-11 — NDK r28 + config plugin] **Android 16 KB page size / ELF alignment:** системный диалог «не 16 KB compatible» по `lib/arm64-v8a/*.so` — **сделано:** `ndkVersion=28.0.13004108` в `satib/android/gradle.properties`, плагин **`satib/plugins/withAndroidNdk16kPageSize.js`** в `app.config.ts` (prebuild-safe). **Осталось:** bumps предсобранных нативных зависимостей / `./gradlew assembleRelease` + проверка AAB (APK Analyzer / Google ELF script), при необходимости **`buildReactNativeFromSource`** spike. **R&D:** `memory-bank/creative/rnd-android-16kb-page-size-elf-alignment-expo-rn-2026-04-11.md`.
+- [ ] [high] [discovered-by: rnd 2026-04-11] [partial: build 2026-04-11 — NDK r28 config plugin] **Android 16 KB page size / ELF alignment:** — **сделано:** плагин **`satib/plugins/withAndroidNdk16kPageSize.js`** + **`app.config.ts`** (на **`expo prebuild`** пишет **`ndkVersion=28.0.13004108`** в генерируемый `android/gradle.properties`; `satib/android` в репо не коммитится). **Осталось:** локально **`expo prebuild -p android`** или EAS release + проверка AAB; bumps предсобранных `.so`; при необходимости spike **`buildReactNativeFromSource`**. **R&D:** `memory-bank/creative/rnd-android-16kb-page-size-elf-alignment-expo-rn-2026-04-11.md`.
 
 - [ ] [medium] [discovered-by: reflect 2026-04-10] **Crystal residual:** заменить оставшиеся использования **`HOME_HEADER_CHROME_BG`** (например `HowToOrderContent`, `ListingDetailsHeroSection`) на **`useTheme<AppRestyleTheme>()`** / семантические токены канваса. Scope: `mobile`.
 
