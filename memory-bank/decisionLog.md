@@ -1,8 +1,13 @@
 # Decision Log
 
-**Updated**: 2026-04-11 (/rnd lingui-locale-realtime-reactivity)  
+**Updated**: 2026-04-11 (`/reflect` android-16kb-page-size-elf-alignment phase 1)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### Reflect (2026-04-11) — `android-16kb-page-size-elf-alignment-expo-rn` (phase 1)
+
+- **Reflection:** `memory-bank/reflection/reflection-android-16kb-page-size-elf-alignment-expo-rn-2026-04-11.md` — custom **`withGradleProperties`** + NDK r28; CNG; эпик **partial** до AAB / bumps `.so`.
+- **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-android-16kb-page-size-elf-alignment-expo-rn-2026-04-11.md`
 
 ### R&D (2026-04-11) — `lingui-locale-realtime-reactivity`
 

@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-11 — **`android-details-ui-parity`** (Details: токены + SVG-звёзды + хром шапки + Cosmos Dark) — **built**; hub `memory-bank/features/android-details-ui-parity/README.md` **|** **`/plan` lingui-locale-realtime-reactivity** — очередь ниже (RFC нет; **R&D:** `memory-bank/creative/rnd-lingui-locale-realtime-reactivity-2026-04-11.md`)
+**Updated**: 2026-04-11 — **`android-details-ui-parity`** + **`lingui-locale-realtime-reactivity`** — **built + reflected**; hub `memory-bank/features/android-details-ui-parity/README.md` **|** Lingui: RFC нет; **R&D** `memory-bank/creative/rnd-lingui-locale-realtime-reactivity-2026-04-11.md` **|** **ADR** `memory-bank/decisions/adr-20260411-lingui-memo-locale-deps-realtime-reactivity.md`
 
 ## План — `lingui-locale-realtime-reactivity` (Level 2, i18n UX)
 
@@ -2081,7 +2081,7 @@
 
 - [x] [high] [discovered-by: rnd 2026-04-11] [resolved: build 2026-04-11] **Lingui: переводы не обновляются при смене языка (real time)** — исправлено: deps **`i18n.locale`** (паттерн **`[i18n, i18n.locale]`**) в перечисленных хуках/connected (**LI18N-D1–D4**); тест **`useHomeCustomText.test.tsx`**. **R&D:** `memory-bank/creative/rnd-lingui-locale-realtime-reactivity-2026-04-11.md`. **Follow-up** (всё ещё вне v1): `FlatList.extraData`, React Query keys, не-Lingui строки — см. план § Follow-up.
 
-- [ ] [high] [discovered-by: rnd 2026-04-11] [partial: build 2026-04-11 — NDK r28 config plugin] **Android 16 KB page size / ELF alignment:** — **сделано:** плагин **`satib/plugins/withAndroidNdk16kPageSize.js`** + **`app.config.ts`** (на **`expo prebuild`** пишет **`ndkVersion=28.0.13004108`** в генерируемый `android/gradle.properties`; `satib/android` в репо не коммитится). **Осталось:** локально **`expo prebuild -p android`** или EAS release + проверка AAB; bumps предсобранных `.so`; при необходимости spike **`buildReactNativeFromSource`**. **R&D:** `memory-bank/creative/rnd-android-16kb-page-size-elf-alignment-expo-rn-2026-04-11.md`.
+- [ ] [high] [discovered-by: rnd 2026-04-11] [partial: build 2026-04-11 — NDK r28 config plugin] [reflected: 2026-04-11] **Android 16 KB page size / ELF alignment:** — **сделано:** плагин **`satib/plugins/withAndroidNdk16kPageSize.js`** + **`app.config.ts`** (на **`expo prebuild`** пишет **`ndkVersion=28.0.13004108`** в генерируемый `android/gradle.properties`; `satib/android` в репо не коммитится). **Reflection:** `memory-bank/reflection/reflection-android-16kb-page-size-elf-alignment-expo-rn-2026-04-11.md` · **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-android-16kb-page-size-elf-alignment-expo-rn-2026-04-11.md`. **Осталось:** **`expo prebuild -p android`** / EAS + проверка AAB; bumps предсобранных `.so`; при необходимости spike **`buildReactNativeFromSource`**. **R&D:** `memory-bank/creative/rnd-android-16kb-page-size-elf-alignment-expo-rn-2026-04-11.md`.
 
 - [ ] [medium] [discovered-by: reflect 2026-04-10] **Crystal residual:** заменить оставшиеся использования **`HOME_HEADER_CHROME_BG`** (например `HowToOrderContent`, `ListingDetailsHeroSection`) на **`useTheme<AppRestyleTheme>()`** / семантические токены канваса. Scope: `mobile`.
 

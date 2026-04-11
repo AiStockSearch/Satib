@@ -1,9 +1,10 @@
 # Active Context
 
-**Updated:** 2026-04-11 (`/build` — **`lingui-locale-realtime-reactivity` LI18N-DX** + **android-details-ui-parity**)
+**Updated:** 2026-04-11 (`/reflect` — **`android-16kb-page-size-elf-alignment`** phase 1)
 
 ## Current Focus
 
+- ✅ **REFLECTED 2026-04-11:** **`android-16kb-page-size-elf-alignment-expo-rn-2026-04-11`** (phase 1) — NDK r28 + Expo config plugin, CNG/gitignore, риски предсобранных `.so`. **Reflection:** `memory-bank/reflection/reflection-android-16kb-page-size-elf-alignment-expo-rn-2026-04-11.md` · **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-android-16kb-page-size-elf-alignment-expo-rn-2026-04-11.md`. Эпик **partial** в `tasks.md` § Backlog до AAB/EAS verification.
 - **`lingui-locale-realtime-reactivity`:** **LI18N-D1–T1 + DX** ✅ (`tasks.md`): deps **`i18n.locale`** в мемо с Lingui; тест **`useHomeCustomText.test.tsx`**; хелпер **`linguiMemoDeps`** (`satib/i18n/linguiMemoDeps.ts`) + **`systemPatterns.md`**. R&D: `memory-bank/creative/rnd-lingui-locale-realtime-reactivity-2026-04-11.md`. Follow-up: `extraData={locale}` для списков / RQ keys — вне v1.
 - ✅ **BUILT 2026-04-11:** **`android-details-ui-parity`** — экран **Details**: SVG-звёзды рейтинга (`ListingDetailsRatingStars`), токены отзывов/CTA/`listingDetailsStarOff`, хром **AppHeader** (`backgroundColor`, `actionGlyphTint`, android-иконки), **AppHeaderRightActions** без legacy hex на бейджах/плитках, Cosmos **ListingDetailsContent** `Dark`. Hub: `memory-bank/features/android-details-ui-parity/README.md` · ADR: `adr-20260411-listing-details-ui-tokens.md` · Gate: **`pnpm --dir satib test`** green.
 - ✅ **ARCHIVED 2026-04-10:** **`crystal-theme-nav-canvas-contacts-a11y-2026-04-10`** — канвас навигации + Auth SMS + Contacts + PhoneField (Crystal / a11y). **Archive:** `memory-bank/archive/2026-04-10T1840-crystal-theme-nav-canvas-contacts-a11y-2026-04-10/README.md`. Follow-up остаётся в § **Backlog** (`HOME_HEADER_CHROME_BG` residual, `NavigationContainer` theme sync).

@@ -1,3 +1,5 @@
+- 2026-04-11 — **`/reflect` `android-16kb-page-size-elf-alignment-expo-rn-2026-04-11` (phase 1):** reflection + cursor proposal; эпик в Backlog остаётся **`[partial]`** (AAB / bumps `.so` / опц. `buildReactNativeFromSource`). ADR не создавался (Level 1 toolchain).
+
 - 2026-04-11 — **`/build` `lingui-locale-realtime-reactivity` — LI18N-DX:** **`satib/i18n/linguiMemoDeps.ts`** (`linguiMemoDeps(i18n)` → `[i18n, i18n.locale]`) + **`linguiMemoDeps.test.ts`**; канон задокументирован в **`memory-bank/systemPatterns.md`** (раздел Lingui + memo deps). ESLint — не добавляли. Gate: **`pnpm --dir satib test`** — **364/364** suites, **1572/1572** tests — green.
 
 - 2026-04-11 — **`/build` `lingui-locale-realtime-reactivity` — acceptance (полный Jest):** **`pnpm --dir satib test`** — **363/363** suites, **1571/1571** tests, **~39 s** — green. Закрывает критерий плана «`pnpm --dir satib test` зелёный» сверх выборочных gate ранее в сессии.
