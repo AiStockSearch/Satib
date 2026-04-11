@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-10 (`/reflect` — **crystal-theme-nav-canvas-contacts-a11y-2026-04-10**; `/plan` — bootsplash vs expo-splash-screen)
+**Updated**: 2026-04-11 (`/plan` — **satib-splash-bootsplash-launch-2026-04-10** post-R&D easyappicon: **SS-A4**/**SS-ASSET**/**SS-B1** queue)
 
 ## Archived (2026-04-06)
 
@@ -256,6 +256,22 @@
   ### RFC / ADR
 
   - Отдельный RFC не обязателен для Волны A; для Волны B при принятии решения зафиксировать ADR «Bootsplash vs Expo Splash» (мотивация: fade, единый CLI, стоимость сопровождения).
+
+  ### `/plan` 2026-04-11 — post-R&D addendum (`easyappicon-icons-*`, prelaunch, notifications)
+
+  **Источник правды:** `memory-bank/creative/rnd-easyappicon-notification-splash-prelaunch-android-ios-2026-04-10.md` (в т.ч. § Addendum 2026-04-11) · `rnd-react-native-bootsplash-splash-launch-screen-2026-04-11.md`.
+
+  **As-is код:** SS-A1–A3 уже в репо (`satib/app.config.ts`, `satib/assets/images/*`); нативные `satib/ios` / `satib/android` не ведём — CNG/prebuild.
+
+  **Non-goals:** не копировать целиком `mipmap-*/*.webp` в git без ADR/продуктового запроса (Option 2); не трогать `useFontLoader` ради bootsplash без принятого **SS-B1**.
+
+  #### Execution queue (продолжение; порядок SS-A4 → SS-ASSET → SS-B1)
+
+  5. [ ] **SS-A4** — **Smoke на устройстве / EAS preview:** холодный старт **Android 12+** и **iOS** — нативный splash (светлая/тёмная системная тема), нет заметного «мигания» до `SplashScreen.hideAsync`, **Android:** small icon в шторке (монохром + `notification_icon_color`), **iOS:** иконка в уведомлении = app icon. Зафиксировать результат одной строкой в `memory-bank/progress.md` (дата + платформы + pass/fail).
+  6. [ ] **SS-ASSET** *(только при новой выгрузке easyappicon)* — по таблице маппинга в R&D addendum: обновить вручную `satib/assets/images/` (`icon.png`, `splash-icon.png`, `favicon.png`, `android-icon-foreground.png`, `android-icon-monochrome.png` при необходимости); **не** подменять `notification-icon.png` цветным launcher — только отдельный glyph; выровнять `android.adaptiveIcon.backgroundColor` с `ic_launcher_background` из ZIP при расхождении; gate: `pnpm --dir satib exec expo config --type public`.
+  7. [ ] **SS-B1** *(опционально)* — без изменений: spike `react-native-bootsplash` только при явном продуктовом запросе + ADR.
+
+  **Planning status:** ✅ **`/plan` 2026-04-11** — остаток = приёмка на железе (**SS-A4**) + процедурный re-import (**SS-ASSET**); RFC не обязателен до Волны B.
 
 - [x] **R&D: CategoryFiltersMapPicker — предварительные модели pin-fabric (кластеризация/переходы/nearest N/поиск по координатам)** [task_id: `category-filters-map-picker-pin-fabric-preliminary-models-2026-04-10`; /rnd 2026-04-10; Level 1 — docs]
   - **R&D:** `memory-bank/creative/rnd-category-filters-map-picker-pin-fabric-preliminary-models-2026-04-10.md` (**conclusion:** Option 2 — stateful `PinController` в fabric + pure selectors/functions; nearest N = 3/5/7/8; coordinate search через tolerance + deterministic focus transitions)
