@@ -236,6 +236,7 @@
   - **`/build` 2026-04-11 (утро):** после R&D `rnd-react-native-bootsplash-splash-launch-screen-2026-04-11.md` — **Option 1** подтверждён; **SS-B1** отложен. Gate: Jest `createProfileLogoutHandler.test.ts` + `expo config --type public` — OK (код без правок).
   - **`/build` 2026-04-11 (очередь SS-ASSET):** сверка с `easyappicon-icons-1775839689644` + `expo config --type public` — см. пункт **6** в **`### /plan` 2026-04-11**; правок в `satib/` нет.
   - **`/build` 2026-04-11 (регрессия):** повторный gate **`expo config --type public`** + **`jest createProfileLogoutHandler.test.ts`** (3/3) — green; изменений по splash нет.
+  - **`/build` 2026-04-11 (iOS icon):** **`icon.png`** → из **`ic_launcher-web.png`** (не `playstore-icon.png`): совпадает с визуалом **`ic_launcher.webp`** на устройстве; **1024×1024** для App Store / prebuild.
   - **Терминология:** *Launch Screen* (iOS) и *Splash Screen* (Android 12+ API) — **нативный** первый кадр до JS; *prelaunch* в продуктовом смысле = этот кадр + политика скрытия в JS (сейчас привязана к **шрифтам**, не к Firebase/навигации).
 
   ### Решение по умолчанию (рекомендация плана)
