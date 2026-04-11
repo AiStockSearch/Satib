@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-11 (`/build` — регрессия: **expo config** + **Jest** `createProfileLogoutHandler`; splash **SS-A4** открыт)
+**Updated**: 2026-04-11 (`/build` — **iOS `icon.png`** из **`ic_launcher-web.png`**; splash **SS-A4** открыт)
 
 ## Archived (2026-04-06)
 
@@ -237,6 +237,7 @@
   - **`/build` 2026-04-11 (очередь SS-ASSET):** сверка с `easyappicon-icons-1775839689644` + `expo config --type public` — см. пункт **6** в **`### /plan` 2026-04-11**; правок в `satib/` нет.
   - **`/build` 2026-04-11 (регрессия):** повторный gate **`expo config --type public`** + **`jest createProfileLogoutHandler.test.ts`** (3/3) — green; изменений по splash нет.
   - **`/build` 2026-04-11 (iOS icon):** **`icon.png`** → из **`ic_launcher-web.png`** (не `playstore-icon.png`): совпадает с визуалом **`ic_launcher.webp`** на устройстве; **1024×1024** для App Store / prebuild.
+  - **`/build` 2026-04-11 (splash):** **`splash-icon.png`** — тот же источник **`ic_launcher-web.png`** 1024×1024 (`splash` + плагин **`expo-splash-screen`** без смены путей).
   - **Терминология:** *Launch Screen* (iOS) и *Splash Screen* (Android 12+ API) — **нативный** первый кадр до JS; *prelaunch* в продуктовом смысле = этот кадр + политика скрытия в JS (сейчас привязана к **шрифтам**, не к Firebase/навигации).
 
   ### Решение по умолчанию (рекомендация плана)

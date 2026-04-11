@@ -1,3 +1,5 @@
+- 2026-04-11 — `/build` — **satib splash:** `splash-icon.png` пересобран из **`ic_launcher-web.png`** (1024×1024), как **`icon.png`** — единый кадр на нативном splash (светлый `#ffffff` и тёмный `#121212` в плагине `expo-splash-screen`). Gate: `expo config --type public` — OK.
+
 - 2026-04-11 — `/build` — **satib iOS app icon:** `satib/assets/images/icon.png` заменён на **`easyappicon-icons-1775839689644/android/ic_launcher-web.png`** (композитный лаунчер, как на Android home), ресайз **1024×1024** (`sips`); ранее `icon.png` совпадал с **`playstore-icon.png`** (другая композиция → на iOS выглядело «не так»). Gate: `expo config --type public`, Jest `createProfileLogoutHandler` — OK. После установки на устройство нужен **чистый билд** / удаление приложения, чтобы сбросить кэш иконки.
 
 - 2026-04-11 — `/build` — **регрессия satib (без смены кода):** `pnpm exec expo config --type public` — OK; **`pnpm exec jest screens/Profile/domain/__tests__/createProfileLogoutHandler.test.ts`** — **3/3** green. Эпик splash без правок; **SS-A4** по-прежнему только вручную на устройстве/EAS.
