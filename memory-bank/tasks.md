@@ -1,7 +1,15 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-11 (`/build` — **`icon.png`** + **`splash-icon.png`** из **`ic_launcher-web.png`**; **SS-A4** открыт)
+**Updated**: 2026-04-11 — **`android-details-ui-parity`** (Details: токены + SVG-звёзды + хром шапки + Cosmos Dark) — **built**; hub `memory-bank/features/android-details-ui-parity/README.md`
+
+## Done (2026-04-11) — android-details-ui-parity
+
+- [x] **Satib Details: визуальный паритет iOS/Android (палитра → молекулы → организм)** [task_id: `android-details-ui-parity`]
+  - **Hub / baseline:** `memory-bank/features/android-details-ui-parity/README.md`
+  - **ADR:** `memory-bank/decisions/adr-20260411-listing-details-ui-tokens.md`
+  - **Код:** `satib/theme/restyleTheme.ts`, `satib/components/Molecules/ListingDetailsRatingStars/*`, `ListingDetailsSellerSection`, `ListingDetailsAskSection.styles.ts`, `ListingDetailsContent.tsx` + `.fixture.tsx`, `Details.screen.tsx`, `AppHeader.tsx` + `AppHeader.types.ts`, `AppHeaderRightActions.tsx`, `AppHeader.test.tsx`
+  - **Gate:** `pnpm --dir satib test` — green
 
 ## Archived (2026-04-06)
 
@@ -2051,6 +2059,8 @@
 ---
 
 ## Backlog (Future Sprints)
+
+- [ ] [high] [discovered-by: rnd 2026-04-11] **Lingui: переводы не обновляются при смене языка (real time)** — первичная причина в коде: **`useMemo`/`useCallback` с deps `[i18n]`** при стабильной ссылке на singleton → кэш старых вызовов `i18n._` + macro `t`. План: аудит `satib/**` → deps **`i18n.locale`** (и/или `locale` из `useLanguage`), опционально lint/helper; учесть **`FlatList.extraData`**, React Query keys, `memo` children. **R&D:** `memory-bank/creative/rnd-lingui-locale-realtime-reactivity-2026-04-11.md` (**conclusion:** Option 1 + опционально Option 2 как DX; не `key={locale}` на всём дереве).
 
 - [ ] [high] [discovered-by: rnd 2026-04-11] [partial: build 2026-04-11 — NDK r28 config plugin] **Android 16 KB page size / ELF alignment:** — **сделано:** плагин **`satib/plugins/withAndroidNdk16kPageSize.js`** + **`app.config.ts`** (на **`expo prebuild`** пишет **`ndkVersion=28.0.13004108`** в генерируемый `android/gradle.properties`; `satib/android` в репо не коммитится). **Осталось:** локально **`expo prebuild -p android`** или EAS release + проверка AAB; bumps предсобранных `.so`; при необходимости spike **`buildReactNativeFromSource`**. **R&D:** `memory-bank/creative/rnd-android-16kb-page-size-elf-alignment-expo-rn-2026-04-11.md`.
 

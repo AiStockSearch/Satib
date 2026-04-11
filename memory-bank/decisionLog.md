@@ -1,8 +1,12 @@
 # Decision Log
 
-**Updated**: 2026-04-11 (/rnd android-16kb-page-size-elf-alignment-expo-rn)  
+**Updated**: 2026-04-11 (/rnd lingui-locale-realtime-reactivity)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### R&D (2026-04-11) — `lingui-locale-realtime-reactivity`
+
+- **R&D:** `memory-bank/creative/rnd-lingui-locale-realtime-reactivity-2026-04-11.md` — **conclusion:** Option 1 — во всех мемоизированных блоках с вызовами `i18n._` добавить **`i18n.locale`** (или `locale` из `LanguageContext`) в deps вместо одного только стабильного `[i18n]`; Option 2 — опциональный DX-хук/обёртка для новых фич; Option 3 (`key={locale}` на всём `I18nProvider`) — не целевой путь из‑за UX/perf.
 
 ### R&D (2026-04-11) — `android-16kb-page-size-elf-alignment-expo-rn`
 
