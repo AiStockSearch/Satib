@@ -1,5 +1,6 @@
 import React, { forwardRef, memo, useCallback, useMemo, useRef } from 'react';
 import { FlatList, Pressable, View } from 'react-native';
+import { useLingui } from '@lingui/react';
 import { useTheme } from '@shopify/restyle';
 
 import { Typography } from '@/components/Typography';
@@ -61,6 +62,7 @@ export const ChatDialogMessagesList = memo(
     { messages, copy, messagesSearchQuery, canLoadMore, isLoadingMore, onLoadMore, receiptTint },
     ref
   ) {
+    const { i18n } = useLingui();
     const theme = useTheme<AppRestyleTheme>();
     const styles = useMemo(() => createChatDialogMessagesListStyles(theme.colors), [theme.colors]);
     const q = messagesSearchQuery ?? '';
@@ -112,6 +114,7 @@ export const ChatDialogMessagesList = memo(
         ref={setListRef}
         style={styles.list}
         data={messages}
+        extraData={i18n.locale}
         keyExtractor={(item) => item.id}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps='handled'

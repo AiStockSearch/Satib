@@ -43,12 +43,12 @@
 ### Execution queue (строгий порядок для `/build`)
 
 1. [x] **L18-W2-1 (P0 Details)** — **`/build` 2026-04-12:** `ListingDetailsContent.tsx` + `ListingDetailsMainSection.tsx` + `ListingDetailsHeroSection.tsx` — `useLingui`, `extraData={i18n.locale}`; в `renderSectionItem` deps добавлен **`i18n.locale`**; **`Details.screen.test.tsx`** — обёртка **`LinguiProvider`** в `renderDetails`. Gate: **`pnpm --dir satib test`** — green.
-2. **L18-W2-2 (P0 Chat)** — `ChatDialogMessagesList.tsx` + при необходимости тесты/фикстуры (`ChatDialogMessagesList.fixture.tsx`) с `LinguiProvider`.
+2. [x] **L18-W2-2 (P0 Chat)** — **`/build` 2026-04-12:** `ChatDialogMessagesList.tsx` — **`useLingui` + `extraData={i18n.locale}`** на **`FlatList`**. Фикстуры/смоук (**`cc-w4`**, **`scx-w5`**, **`ChatDialog.screen.test`**) уже под **`LinguiProvider`** — правок не потребовалось. Gate: Jest `screens/ChatDialog` + **`cc-w4-wave4.fixture.test`** — green.
 3. **L18-W2-3 (P1 Settings + modals)** — `SettingsFlatListScreen`, `NotificationsSettings.screen`, `SearchableListModal`, `CategoryTreeSearchModal`, оба `CategoryFiltersMapPicker*Modal`.
 4. **L18-W2-4 (P2 CreateListing + Home)** — `CharacteristicWizard/screen`, `MapsSelectWizard/connected`, затем `HomeHeroCarousel` / `BlocksSectionList` после быстрой проверки наличия локализуемого текста в `renderItem`.
 5. **L18-W2-5 (Verify)** — `pnpm --dir satib test`; точечно RNTL/Cosmos, если трогали провайдеры.
 
-**Planning status:** ✅ **`/plan` 2026-04-11** · **`/build`:** закрыт пункт **1**; далее **L18-W2-2** → **L18-W2-5**.
+**Planning status:** ✅ **`/plan` 2026-04-11** · **`/build`:** закрыты пункты **1–2**; далее **L18-W2-3** → **L18-W2-5**.
 
 ## Reflect complete (2026-04-11)
 
@@ -304,7 +304,7 @@
 
 - [ ] **Lingui wave 2: `extraData` на оставшихся `FlatList` / `SectionList`** [task_id: `lingui-locale-list-extraData-wave2-2026-04-11`; Level 2]
   - **Полный план + таблица файлов + execution queue:** § **«План — LI18N wave 2»** выше (сразу под архивом `lingui-locale-realtime-reactivity`).
-  - **Следующий шаг:** `/build` **L18-W2-2** (чат) → **L18-W2-5**; пункт **L18-W2-1** (Details) — **[x] 2026-04-12**.
+  - **Следующий шаг:** `/build` **L18-W2-3** (настройки + модалки) → **L18-W2-5**; **L18-W2-1…2** — **[x] 2026-04-12**.
 
 - [x] **Splash / LaunchScreen / `react-native-bootsplash` vs `expo-splash-screen` (satib) — Волна A** [task_id: `satib-splash-bootsplash-launch-2026-04-10`; Level 2 — branding + native prelaunch]
   - **Контекст R&D:** `memory-bank/creative/rnd-easyappicon-notification-splash-prelaunch-android-ios-2026-04-10.md` (иконки + splash; **Expo-first**; **addendum 2026-04-11** — маппинг `easyappicon-icons-1775839689644`, as-is `app.config.ts`, CNG без `satib/ios|android`) · `memory-bank/creative/rnd-react-native-bootsplash-splash-launch-screen-2026-04-11.md` (**conclusion:** Option 1 по умолчанию; Option 2 только spike **SS-B1** + ADR при принятии).
