@@ -293,6 +293,15 @@
 
 ## Reflect complete (2026-04-12)
 
+- [x] **Sort UI unification (HomeSubcategories + Advertisement + Payments)** [task_id: `satib-feature-sort-unification-2026-04-12`; Level 3]
+  - **Reflection:** `memory-bank/reflection/reflection-satib-feature-sort-unification-2026-04-12.md`
+  - **ADR:** `memory-bank/decisions/adr-20260412-satib-sort-ui-unified-feature-layer.md`
+  - **R&D (канон до кода):** `memory-bank/creative/rnd-centralized-sort-choice-modal-architecture-2026-04-12.md` (+ closure § Implementation closure)
+  - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-satib-feature-sort-unification-2026-04-12.md` · **FS-9 gate:** `memory-bank/reflection/cursor-update-proposal-satib-feature-sort-unification-2026-04-12-fs9.md`
+  - **Hub / карта:** `memory-bank/features/satib-feature-sort-unification-2026-04-12/README.md`, **`modal-data-map.md`**
+  - **Код:** `satib/components/Feature/sort/`, `SortingModal`, `SearchableListModal`, `AdvertisementSortModal`, `Payments`, `HomeSubcategories`, deprecate `SortSelectWithSearch`
+  - **Следующий шаг:** **`/archive`** (снапшот эпика)
+
 - [x] **CtaButton: фабрики + типы + публичный API палитры** [task_id: `cta-button-molecule-factories-2026-04-12`; Level 1] *(ARCHIVED 2026-04-12)*
   - **Archive:** `memory-bank/archive/2026-04-12T2220-cta-button-molecule-factories-2026-04-12/README.md`
   - **Reflection:** `memory-bank/reflection/reflection-cta-button-molecule-factories-2026-04-12.md`
@@ -2421,6 +2430,10 @@
 ---
 
 ## Backlog (Future Sprints)
+
+- [ ] [low] [discovered-by: reflect 2026-04-12] **Sort testID (Advertisement):** выровнять дефолтный **`testIDPrefix`** / префикс опций с **`SORT_SURFACE_OPTION_TEST_ID_PREFIX['advertisement-catalog']`** и обновить Maestro/RNTL за один проход (см. FS-9 proposal). Scope: `mobile` | `tests`.
+
+- [ ] [low] [discovered-by: reflect 2026-04-12] **Удалить `SortSelectWithSearch`:** после переноса Cosmos-фикстуры на **`SortingModal`** или подтверждения, что legacy-визуал не нужен. Scope: `mobile` | `dx`.
 
 - [ ] [low] [discovered-by: archive 2026-04-12] **Общий хук a11y для `Pressable`:** при появлении второй кнопки с тем же паттерном (слоты + loader + единый a11y-узел) — вынести **`usePressableAccessibilityProps`** (или фабрику уровня `components/hooks/`) по образцу **`createCtaButtonAccessibilityProps`**. Scope: `mobile` | `dx` | `tests`.
 

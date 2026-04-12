@@ -10,6 +10,10 @@
 |-----------|------------|
 | [modal-data-map.md](./modal-data-map.md) | Карта surface → state → options → handlers → mappers / query |
 | `memory-bank/reflection/reflection-sort-modals-as-is-2026-04-12.md` | As-is по трём UI-узлам + риски миграции |
+| `memory-bank/reflection/reflection-satib-feature-sort-unification-2026-04-12.md` | Reflection эпика (после FS-9) |
+| `memory-bank/decisions/adr-20260412-satib-sort-ui-unified-feature-layer.md` | ADR: Feature `sort` + канон `SortingModal` |
+| `memory-bank/reflection/cursor-update-proposal-satib-feature-sort-unification-2026-04-12.md` | Предложения для `.cursor` |
+| `memory-bank/reflection/cursor-update-proposal-satib-feature-sort-unification-2026-04-12-fs9.md` | Чеклист закрытия FS-9 (gate) |
 
 ## Канон кода (целевой)
 

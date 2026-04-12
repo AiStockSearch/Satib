@@ -1,8 +1,12 @@
 # Decision Log
 
-**Updated**: 2026-04-12 (`/build` satib-feature-sort-unification FS-2)  
+**Updated**: 2026-04-12 (`/reflect` satib-feature-sort-unification)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### ADR (2026-04-12) — `satib-feature-sort-unification`
+
+- **[ADR-20260412](decisions/adr-20260412-satib-sort-ui-unified-feature-layer.md)** — единый UI выбора сортировки: Feature `sort`, канон `SortingModalConnected` → `SearchableListModalConnected`, thin `AdvertisementSortModal`, deprecated `SortSelectWithSearch`; не отменяет ADR-20260323/20260410/20260324.
 
 ### Build (2026-04-12) — `satib-feature-sort-unification` FS-2
 

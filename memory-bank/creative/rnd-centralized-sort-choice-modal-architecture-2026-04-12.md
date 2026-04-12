@@ -81,11 +81,15 @@
 ## Impact on RFC / ADR
 
 - **RFC:** при появлении общего компонента — короткий patch к `rfc-home-subcategories-ads-display-2026-04-09.md` (ссылка на общий `SortingModal` API); для Payments — мини-секция в профильном RFC или `tasks.md` плане.
-- **Creates/updates ADR:** новый ADR **опционален**; достаточно обновить **reflection** при закрытии задачи; **ADR-20260323** остаётся про **runtime sort**, не про форму модалки.
+- **Creates/updates ADR:** зафиксировано в **`adr-20260412-satib-sort-ui-unified-feature-layer.md`** (форма выбора id + Feature `sort`); **ADR-20260323** остаётся про **runtime sort**, не про форму модалки.
 - **Contradicts existing ADR:** **NO**.
+
+## Implementation closure (2026-04-12)
+
+Эпик **`satib-feature-sort-unification-2026-04-12`** (FS-0…FS-9) реализовал **Option 2**: модуль **`satib/components/Feature/sort/`**, расширенный **`SortingModal` / `SearchableListModal`**, Payments без **`SortSelectWithSearch`**, **`AdvertisementSortModal`** как thin layer над **`SortingModalConnected`**, deprecated legacy-молекула. Архитектурное решение зафиксировано в **ADR:** `memory-bank/decisions/adr-20260412-satib-sort-ui-unified-feature-layer.md`. Итоговая рефлексия: `memory-bank/reflection/reflection-satib-feature-sort-unification-2026-04-12.md`.
 
 ## References
 
 - Код: `satib/components/Modal/SortingModal/`, `satib/components/Modal/AdvertisementSortModal/`, `satib/components/Molecules/SortSelectWithSearch/`, `satib/screens/HomeSubcategories/HomeSubcategories.connected.tsx`, `satib/screens/advertisement-screen/Advertisement.screen.tsx`, `satib/screens/Payments/Payments.screen.tsx`
 - R&D: `memory-bank/creative/rnd-home-subcategories-sort-modal-product-backend-2026-04-12.md`, `memory-bank/creative/rnd-advertisement-sorting-modal.md`, `memory-bank/creative/rnd-payments-search-sort-modal-local-backend-validation-2026-04-10.md`
-- ADR: `memory-bank/decisions/adr-20260323-advertisement-sorting-modal-client-runtime.md`, `memory-bank/decisions/adr-20260410-search-ads-list-query-validation.md`, `memory-bank/decisions/adr-20260324-universal-search-modal-architecture.md`
+- ADR: `memory-bank/decisions/adr-20260323-advertisement-sorting-modal-client-runtime.md`, `memory-bank/decisions/adr-20260410-search-ads-list-query-validation.md`, `memory-bank/decisions/adr-20260324-universal-search-modal-architecture.md`, `memory-bank/decisions/adr-20260412-satib-sort-ui-unified-feature-layer.md`
