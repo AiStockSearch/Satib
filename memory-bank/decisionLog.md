@@ -1,8 +1,12 @@
 # Decision Log
 
-**Updated**: 2026-04-12 (`/reflect` satib-feature-sort-unification)  
+**Updated**: 2026-04-12 (`/reflect` satib-modal-ui-review-hardening)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### ADR (2026-04-12) — `satib-modal-ui-review-hardening` (post–FS-9)
+
+- **[ADR-20260412-modal-close](decisions/adr-20260412-satib-modal-close-testid-lingui-dimensions.md)** — `ModalAppHeader`: опциональный **`closeButtonTestID`** (приоритет над **`testIDPrefix`**); **`SearchableListModal`**: Lingui секций в Connected; подписка на **`Dimensions`** для **`listMaxHeight`**.
 
 ### ADR (2026-04-12) — `satib-feature-sort-unification`
 

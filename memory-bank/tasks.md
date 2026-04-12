@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
-**Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)* **|** ✅ **`marketing-requisites-map-yamaps-2026-04-12`** (MRM-1…MRM-8, `/build` 2026-04-12)  
-**Updated**: 2026-04-12 — **`/build` `satib-feature-sort-unification-2026-04-12` (FS-0…FS-9 ✅)** **|** **`/plan` `satib-feature-sort-unification-2026-04-12`** **|** **`/archive` `cta-button-molecule-factories-2026-04-12`** **|** **`/reflect` `cta-button-molecule-factories-2026-04-12`** (Level 1) **|** **`/build` `home-subcategories-sort-modal-product-backend`** (HSS-0…HSS-9) **|** **`/plan` `home-subcategories-sort-modal-product-backend`** **|** **`/rnd` `home-subcategories-sort-modal-product-backend`** **|** **`/build` `menu-location-picker-local-filter-ads`** (ML-0…ML-7) **|** **`/plan` `menu-location-picker-local-filter-ads`** **|** **`/rnd` `menu-location-picker-local-filter-ads`** **|** **`/build` `marketing-requisites-map-yamaps-2026-04-12`** **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**.
+**Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)* **|** ✅ **`marketing-requisites-map-yamaps-2026-04-12`** (MRM-1…MRM-8, `/build` 2026-04-12) **|** ✅ **`/reflect` `satib-modal-ui-review-hardening-2026-04-12`** (Level 2, post code-reviewer)  
+**Updated**: 2026-04-12 — **`/reflect` `satib-modal-ui-review-hardening-2026-04-12`** (ADR + R&D + cursor proposal) **|** **`/build` `satib-feature-sort-unification-2026-04-12` (FS-0…FS-9 ✅)** **|** **`/plan` `satib-feature-sort-unification-2026-04-12`** **|** **`/archive` `cta-button-molecule-factories-2026-04-12`** **|** **`/reflect` `cta-button-molecule-factories-2026-04-12`** (Level 1) **|** **`/build` `home-subcategories-sort-modal-product-backend`** (HSS-0…HSS-9) **|** **`/plan` `home-subcategories-sort-modal-product-backend`** **|** **`/rnd` `home-subcategories-sort-modal-product-backend`** **|** **`/build` `menu-location-picker-local-filter-ads`** (ML-0…ML-7) **|** **`/plan` `menu-location-picker-local-filter-ads`** **|** **`/rnd` `menu-location-picker-local-filter-ads`** **|** **`/build` `marketing-requisites-map-yamaps-2026-04-12`** **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**.
 
 ## План — Feature Sort: унификация UI сортировки (`/plan` 2026-04-12)
 
@@ -292,6 +292,14 @@
 - ✅ **`/build` 2026-04-12 (`menu-language-row-trailing-locale`):** `MenuHome.connected` — `value: locale.toUpperCase()` для `menu-language`; deps `blocks` + **`locale`**; тест **`MenuHome.connected.test`** — ожидание **`RU`** при дефолте. Gate: **`pnpm --dir satib test`** `MenuHome.connected.test` — green.
 
 ## Reflect complete (2026-04-12)
+
+- [x] **Modal / SearchableList / AppHeader: полировка после code-reviewer (H/M/L)** [task_id: `satib-modal-ui-review-hardening-2026-04-12`; Level 2]
+  - **Reflection:** `memory-bank/reflection/reflection-satib-modal-ui-review-hardening-2026-04-12.md`
+  - **ADR:** `memory-bank/decisions/adr-20260412-satib-modal-close-testid-lingui-dimensions.md`
+  - **R&D:** `memory-bank/creative/rnd-satib-modal-chrome-statusbar-dimensions-2026-04-12.md`
+  - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-satib-modal-ui-review-hardening-2026-04-12.md`
+  - **Код:** `ModalAppHeader`, `SearchableListModal` (Connected/Screen/types), `wrapper.modal`, `AppHeader` + `AppHeaderTitleDefaultLeft`; тесты **SortingModal.integration**, **ModalAppHeader**, **SearchableListModal.screen**
+  - **Связь:** follow-up к эпику **`satib-feature-sort-unification-2026-04-12`** (hub — строка в **Document links**)
 
 - [x] **Sort UI unification (HomeSubcategories + Advertisement + Payments)** [task_id: `satib-feature-sort-unification-2026-04-12`; Level 3]
   - **Reflection:** `memory-bank/reflection/reflection-satib-feature-sort-unification-2026-04-12.md`
@@ -2430,6 +2438,8 @@
 ---
 
 ## Backlog (Future Sprints)
+
+- [ ] [low] [discovered-by: reflect 2026-04-12] **`SearchableListModal` высота списка:** оценить замену `Dimensions.addEventListener('change')` на **`useWindowDimensions()`** для `listMaxHeight` (единый RN-паттерн, меньше подписок). Scope: `mobile` | `dx`.
 
 - [ ] [low] [discovered-by: reflect 2026-04-12] **Sort testID (Advertisement):** выровнять дефолтный **`testIDPrefix`** / префикс опций с **`SORT_SURFACE_OPTION_TEST_ID_PREFIX['advertisement-catalog']`** и обновить Maestro/RNTL за один проход (см. FS-9 proposal). Scope: `mobile` | `tests`.
 
