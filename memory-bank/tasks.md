@@ -51,6 +51,7 @@
 **Planning status:** ✅ **`/plan` 2026-04-11** · **`/build`:** wave 2 — **L18-W2-1…5** закрыты (**2026-04-12**).
 
 - **R&D (`/rnd` 2026-04-12):** trailing locale у строки «Язык» в меню — `memory-bank/creative/rnd-menu-language-row-trailing-locale-2026-04-12.md` (**conclusion: Option 1** — `SettingsActionRowModel.value` + код локали в upper-case, **`locale`** в deps `useMemo` для `blocks`; опционально позже muted tone — Option 3).
+- ✅ **`/build` 2026-04-12 (`menu-language-row-trailing-locale`):** `MenuHome.connected` — `value: locale.toUpperCase()` для `menu-language`; deps `blocks` + **`locale`**; тест **`MenuHome.connected.test`** — ожидание **`RU`** при дефолте. Gate: **`pnpm --dir satib test`** `MenuHome.connected.test` — green.
 
 ## Reflect complete (2026-04-11)
 

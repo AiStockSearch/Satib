@@ -11,6 +11,7 @@ import { SearchableListModal } from '@/components/Modal/SearchableListModal';
 import type { SearchItem, SearchSubmitPayload } from '@/components/Modal/SearchableListModal';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { linguiMemoDeps } from '@/i18n/linguiMemoDeps';
 import type {
   AppStackParamList,
   MenuStackParamList,
@@ -114,6 +115,7 @@ export const MenuHomeScreen = memo(function MenuHomeScreen() {
       {
         id: 'menu-language',
         label: i18n._(t`Язык`),
+        value: locale.toUpperCase(),
         onPress: () => setLanguageModalVisible(true),
       },
       {
@@ -170,7 +172,7 @@ export const MenuHomeScreen = memo(function MenuHomeScreen() {
     ];
 
     return blocks;
-  }, [goToAppRoute, goToPlaceholder, i18n, navigation]);
+  }, [goToAppRoute, goToPlaceholder, navigation, locale, ...linguiMemoDeps(i18n)]);
   /* eslint-enable lingui/no-unlocalized-strings */
 
   return (

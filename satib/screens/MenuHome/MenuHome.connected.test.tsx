@@ -79,9 +79,11 @@ describe('MenuHome.connected', () => {
 
     const allRows = capturedProps.blocks.flatMap((b: any) => b.rows);
     const categories = allRows.find((r: any) => r.id === 'menu-categories');
+    const language = allRows.find((r: any) => r.id === 'menu-language');
     const contacts = allRows.find((r: any) => r.id === 'menu-contacts');
     const ourCompany = allRows.find((r: any) => r.id === 'menu-our-company');
 
+    expect(language?.value).toBe('RU');
     expect(categories?.onPress).toBeInstanceOf(Function);
     expect(contacts?.onPress).toBeInstanceOf(Function);
     expect(ourCompany?.onPress).toBeInstanceOf(Function);
