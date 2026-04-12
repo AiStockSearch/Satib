@@ -20,7 +20,7 @@ export type HomeOfferCardGridProps = {
   testID: string;
 };
 
-const fallbackImage = require('@/assets/images/logo-color.png');
+const fallbackImage = require('@/assets/images/playstore-icon.png');
 
 export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
   item,

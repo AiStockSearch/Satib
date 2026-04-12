@@ -14,7 +14,7 @@ export const RoundedThumbnail = memo(function RoundedThumbnail({
 }: RoundedThumbnailProps) {
   return (
     <View style={[styles.wrap, { width, height, borderRadius }]} testID={testID}>
-      <AppImage source={source} containerStyle={styles.image} imageStyle={styles.image} contentFit='cover' />
+      <AppImage source={source} containerStyle={styles.image} imageStyle={styles.image}  contentFit='cover' />
       {children ? (
         <View style={styles.overlay} pointerEvents='box-none'>
           {children}
