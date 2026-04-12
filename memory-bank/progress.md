@@ -1,3 +1,5 @@
+- 2026-04-12 — **`/archive` `menu-language-row-trailing-locale-2026-04-12`:** immutable snapshot **`memory-bank/archive/2026-04-12T2130-menu-language-row-trailing-locale/README.md`** (+ reflection/R&D/cursor/tasks/progress excerpts); **`tasks.md`** / **`activeContext.md`** синхронизированы.
+
 - 2026-04-12 — **`/reflect` `menu-language-row-trailing-locale-2026-04-12`:** reflection + cursor proposal; Level 1 — без нового ADR (канон deps — **ADR-20260411**); Backlog — muted стиль для **`SettingsActionRow.value`**.
 
 - 2026-04-12 — **`/build` `menu-language-row-trailing-locale`:** строка **«Язык»** в **`MenuHome.connected`** — trailing **`value`** = **`locale.toUpperCase()`** (уже поддержано **`SettingsActionRow`**); **`locale`** в deps **`useMemo(blocks)`**; RNTL — проверка **`RU`** для дефолтной локали. Security-check: в **`satib/`** нет **`expo-router`**. Gate: **`pnpm --dir satib test`** `MenuHome.connected.test.tsx` — green.

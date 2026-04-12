@@ -1,8 +1,12 @@
 # Decision Log
 
-**Updated**: 2026-04-12 (`/rnd` yandex-mapkit-arbitrary-address-marker)  
+**Updated**: 2026-04-12 (`/archive` menu-language-row-trailing-locale; `/rnd` yandex-mapkit-arbitrary-address-marker)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### Archive (2026-04-12) — `menu-language-row-trailing-locale`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-12T2130-menu-language-row-trailing-locale/README.md` — Level 1; канон **reflection** / **R&D** / **cursor proposal** в `memory-bank/` + снапшоты внутри архива.
 
 ### R&D (2026-04-12) — `yandex-mapkit-arbitrary-address-marker`
 

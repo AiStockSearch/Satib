@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-12 — **`/plan` `yandex-mapkit-address-marker-option1-2026-04-12`** (Level 2) **|** ранее: **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** …
+**Updated**: 2026-04-12 — **`/archive` `menu-language-row-trailing-locale-2026-04-12`** **|** **`/plan` `yandex-mapkit-address-marker-option1-2026-04-12`** (Level 2)
 
 ## План — Option 1: строка адреса → координаты → маркер YaMap (`/plan` 2026-04-12)
 
@@ -94,17 +94,15 @@
 **Planning status:** ✅ **`/plan` 2026-04-11** · **`/build`:** wave 2 — **L18-W2-1…5** закрыты (**2026-04-12**).
 
 - **R&D (`/rnd` 2026-04-12):** Yandex MapKit — произвольный адрес и маркер — `memory-bank/creative/rnd-yandex-mapkit-arbitrary-address-marker-2026-04-12.md` (**conclusion: Option 1** как первый инкремент — `expo-location` forward geocode как в `CategoryFiltersMapPicker` + существующий `YaMap`/маркер; **Option 3** — целевой production через backend/`AddressSearchPort`; **Option 2** — при задержке бэка и жёстком требовании качества CIS на клиенте).
-- **R&D (`/rnd` 2026-04-12):** trailing locale у строки «Язык» в меню — `memory-bank/creative/rnd-menu-language-row-trailing-locale-2026-04-12.md` (**conclusion: Option 1** — `SettingsActionRowModel.value` + код локали в upper-case, **`locale`** в deps `useMemo` для `blocks`; опционально позже muted tone — Option 3).
-- ✅ **`/build` 2026-04-12 (`menu-language-row-trailing-locale`):** `MenuHome.connected` — `value: locale.toUpperCase()` для `menu-language`; deps `blocks` + **`locale`**; тест **`MenuHome.connected.test`** — ожидание **`RU`** при дефолте. Gate: **`pnpm --dir satib test`** `MenuHome.connected.test` — green.
 
 ## Reflect complete (2026-04-12)
 
-- [x] **MenuHome: код активной локали в строке «Язык»** [task_id: `menu-language-row-trailing-locale-2026-04-12`; Level 1]
+- [x] **MenuHome: код активной локали в строке «Язык»** [task_id: `menu-language-row-trailing-locale-2026-04-12`; Level 1] *(ARCHIVED)*
+  - **Archive:** `memory-bank/archive/2026-04-12T2130-menu-language-row-trailing-locale/README.md`
   - **Reflection:** `memory-bank/reflection/reflection-menu-language-row-trailing-locale-2026-04-12.md`
-  - **R&D (до /build):** `memory-bank/creative/rnd-menu-language-row-trailing-locale-2026-04-12.md`
+  - **R&D:** `memory-bank/creative/rnd-menu-language-row-trailing-locale-2026-04-12.md`
   - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-menu-language-row-trailing-locale-2026-04-12.md`
   - **Код:** `satib/screens/MenuHome/MenuHome.connected.tsx`, `satib/screens/MenuHome/MenuHome.connected.test.tsx`
-  - **ADR:** не создавался (Level 1; реактивность копи — **`memory-bank/decisions/adr-20260411-lingui-memo-locale-deps-realtime-reactivity.md`**)
 
 ## Reflect complete (2026-04-11)
 
