@@ -106,6 +106,7 @@ describe('Payments.connected', () => {
     expect(capturedProps.headerTitle).toBe('Платежи');
     expect(capturedProps.filterLabel).toBe('Сортировать по');
     expect(capturedProps.filterDescription).toBe('Новые');
+    expect(capturedProps.sortOptionTestIDPrefix).toBe('payments-ledger-sort-option');
     expect(capturedProps.items).toHaveLength(3);
   });
 

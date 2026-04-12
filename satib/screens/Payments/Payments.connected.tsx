@@ -6,7 +6,7 @@ import { useTheme } from '@shopify/restyle';
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
-import type { SortSelectOption } from '@/components/Molecules/SortSelectWithSearch';
+import { buildPaymentsLedgerSortChoiceOptions, SORT_SURFACE_OPTION_TEST_ID_PREFIX } from '@/components/Feature/sort';
 import { useUserMeBalanceQuery, usersApi } from '@/api/users';
 import type { AppRestyleTheme } from '@/theme';
 import { APP_ROUTER } from '@/constants/ROUTER';
@@ -246,24 +246,22 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
   const [nextCursor, setNextCursor] = useState<string | null>(null);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [searchModalVisible, setSearchModalVisible] = useState(false);
+  const [sortModalVisible, setSortModalVisible] = useState(false);
   const [searchCriteria, setSearchCriteria] = useState<PaymentsSearchCriteria>(EMPTY_PAYMENTS_SEARCH_CRITERIA);
-  const sortOptions = useMemo<SortSelectOption[]>(
-    () => [
-      { id: 'new', label: i18n._(t`Новые`) },
-      { id: 'old', label: i18n._(t`Старые`) },
-      { id: 'amount-high', label: i18n._(t`Сумма: больше`) },
-      { id: 'amount-low', label: i18n._(t`Сумма: меньше`) },
-    ],
-    [i18n, i18n.locale]
+  const sortOptions = useMemo(
+    () =>
+      buildPaymentsLedgerSortChoiceOptions({
+        newLabel: i18n._(t`Новые`),
+        oldLabel: i18n._(t`Старые`),
+        amountHigh: i18n._(t`Сумма: больше`),
+        amountLow: i18n._(t`Сумма: меньше`),
+      }),
+    [i18n, i18n.locale],
   );
 
-
   const selectedSortLabel = useMemo(() => {
-    if (selectedSortId === 'old') return i18n._(t`Старые`);
-    if (selectedSortId === 'amount-high') return i18n._(t`Сумма: больше`);
-    if (selectedSortId === 'amount-low') return i18n._(t`Сумма: меньше`);
-    return i18n._(t`Новые`);
-  }, [i18n, i18n.locale, selectedSortId]);
+    return sortOptions.find((o) => o.id === selectedSortId)?.label ?? i18n._(t`Новые`);
+  }, [i18n, selectedSortId, sortOptions]);
 
   useEffect(() => {
     const data = balanceQuery.data as any;
@@ -326,6 +324,19 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
     setSearchModalVisible(true);
   }, []);
 
+  const onPressOpenSortModal = useCallback(() => {
+    setSortModalVisible(true);
+  }, []);
+
+  const onCloseSortModal = useCallback(() => {
+    setSortModalVisible(false);
+  }, []);
+
+  const onSelectSortFromModal = useCallback((id: string) => {
+    setSelectedSortId(id);
+    setSortModalVisible(false);
+  }, []);
+
   const onCloseSearchModal = useCallback(() => {
     setSearchModalVisible(false);
   }, []);
@@ -385,6 +396,9 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
       filterLabel: `${i18n._(t`Сортировать по`)}`,
       filterDescription: selectedSortLabel,
       sortOptions,
+      sortModalVisible,
+      sortModalCloseLabel: i18n._(t`Закрыть`),
+      sortOptionTestIDPrefix: SORT_SURFACE_OPTION_TEST_ID_PREFIX['payments-ledger'],
       selectedSortId,
       items,
       searchCriteria,
@@ -401,7 +415,9 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
       errorSubtitle: i18n._(t`Проверьте сеть и нажмите «Повторить»`),
       retryLabel: i18n._(t`Повторить`),
       onPressBack,
-      onSelectSorting: setSelectedSortId,
+      onPressOpenSortModal,
+      onCloseSortModal,
+      onSelectSorting: onSelectSortFromModal,
       onPressSearch,
       onCloseSearchModal,
       onApplySearch,
@@ -417,7 +433,10 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
       items,
       onApplySearch,
       onCloseSearchModal,
+      onCloseSortModal,
+      onSelectSortFromModal,
       onPressItem,
+      onPressOpenSortModal,
       onPressSearch,
       onLoadMore,
       onPressBack,
@@ -425,6 +444,7 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
       hasActiveSearch,
       rawItems.length,
       searchModalVisible,
+      sortModalVisible,
       searchCriteria,
       searchSummaryText,
       selectedSortId,

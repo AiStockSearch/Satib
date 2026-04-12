@@ -1,6 +1,6 @@
 # Feature hub: Sort UI unification (`satib-feature-sort-unification-2026-04-12`)
 
-**Status:** in progress (документация FS-0 / рефлексия FS-1 ✅)  
+**Status:** in progress (**FS-0…FS-6** ✅; далее **FS-7…FS-9**)  
 **R&D:** `memory-bank/creative/rnd-centralized-sort-choice-modal-architecture-2026-04-12.md`  
 **План:** `memory-bank/tasks.md` → § **План — Feature Sort: унификация UI сортировки**
 

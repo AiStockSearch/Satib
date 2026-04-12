@@ -1,4 +1,4 @@
-import type { SortSelectOption } from '@/components/Molecules/SortSelectWithSearch';
+import type { SortChoiceOption } from '@/components/Feature/sort';
 
 export type PaymentsSearchCriteria = {
   amountFrom: string;
@@ -44,7 +44,10 @@ export type PaymentsViewProps = {
   headerTitle: string;
   filterLabel: string;
   filterDescription: string;
-  sortOptions: SortSelectOption[];
+  sortOptions: SortChoiceOption[];
+  sortModalVisible: boolean;
+  sortModalCloseLabel: string;
+  sortOptionTestIDPrefix: string;
   selectedSortId: string;
   items: PaymentItemModel[];
   searchCriteria: PaymentsSearchCriteria;
@@ -61,6 +64,8 @@ export type PaymentsViewProps = {
   errorSubtitle: string;
   retryLabel: string;
   onPressBack: () => void;
+  onPressOpenSortModal: () => void;
+  onCloseSortModal: () => void;
   onSelectSorting: (id: string) => void;
   onPressSearch: () => void;
   onCloseSearchModal: () => void;
