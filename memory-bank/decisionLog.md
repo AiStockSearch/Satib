@@ -1,8 +1,12 @@
 # Decision Log
 
-**Updated**: 2026-04-12 (`/rnd` menu-subcategory → HomeSubcategories)  
+**Updated**: 2026-04-12 (`/reflect` menu-subcategory → HomeSubcategories)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### Reflection (2026-04-12) — `menu-subcategory-navigate-home-subcategories`
+
+- **Reflection:** `memory-bank/reflection/reflection-menu-subcategory-navigate-home-subcategories-2026-04-12.md` — Level 1; helper **`navigateToHomeSubcategoriesFromMenu`** + unit-тесты; UX **Back** после смены таба — в **Backlog** `[discovered-by: reflect]`.
 
 ### R&D (2026-04-12) — `menu-subcategory-show-ads-to-home-subcategories`
 

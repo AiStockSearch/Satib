@@ -365,8 +365,9 @@
 
 ## Active Tasks (This Sprint)
 
-- [x] **Меню → «Показать объявления»:** переход на **`HomeSubcategories`** с **`categoryId`** вместо **`CategoryFilters`** [task_id: `menu-subcategory-navigate-home-subcategories-2026-04-12`; Level 1] — **`/build` 2026-04-12**
+- [x] **Меню → «Показать объявления»:** переход на **`HomeSubcategories`** с **`categoryId`** вместо **`CategoryFilters`** [task_id: `menu-subcategory-navigate-home-subcategories-2026-04-12`; Level 1] — **`/build` 2026-04-12** · **`/reflect` 2026-04-12**
   - **R&D:** `memory-bank/creative/rnd-menu-subcategory-show-ads-to-home-subcategories-2026-04-12.md` (**conclusion:** **Option 1**)
+  - **Reflection:** `memory-bank/reflection/reflection-menu-subcategory-navigate-home-subcategories-2026-04-12.md` · **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-menu-subcategory-navigate-home-subcategories-2026-04-12.md` · **ADR:** не требовался (Level 1). **Следующий шаг:** опционально **`/archive`**.
   - **Planning status:** **`/plan` 2026-04-12** — ниже goal / non-goals / файлы / execution queue / verify.
 
   ### Goal
@@ -2220,6 +2221,8 @@
 ---
 
 ## Backlog (Future Sprints)
+
+- [ ] [low] [discovered-by: reflect 2026-04-12] **Меню → `HomeSubcategories`:** после тапа «Показать объявления» пользователь в **Home stack**; **Back** не возвращает в **Menu** (типично для смены таба через `CommonActions.navigate`). Если продукту нужен возврат в меню / предыдущий drill-down — отдельный UX-спека (**`reset`**, двойной CTA «Фильтры | Лента», и т.д.). Scope: `mobile` | `ux` | `navigation`.
 
 - [x] [medium] [discovered-by: rnd 2026-04-12] [resolved: build 2026-04-12] [rfc: 2026-04-12] **Marketing map у реквизитов (`MarketingMapBlock`):** read-only **`YaMap` + маркер** при ключе и координатах; VM — **`mapLatitude`/`mapLongitude`** (демо до API). **RFC:** `memory-bank/rfc/rfc-marketing-requisites-map-yamaps-2026-04-12.md` · **План:** § **План — Marketing requisites map** — **MRM-1…MRM-8** ✅. **Hub:** `memory-bank/features/marketing-requisites-map-yamaps-2026-04-12/README.md`.
 
