@@ -1,50 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-12 — **`/build` `yandex-mapkit-address-marker-option1-2026-04-12`** (YAM-O1–O4) **|** **`/archive` `menu-language-row-trailing-locale-2026-04-12`**
-
-## План — Option 1: строка адреса → координаты → маркер YaMap (`/plan` 2026-04-12)
-
-**task_id:** `yandex-mapkit-address-marker-option1-2026-04-12` · **Level:** 2 · **RFC:** не обязателен для инкремента (поверх ADR провайдеров карт); при появлении отдельного экрана «только карта» — короткий RFC с **Geocoding source = Expo Location** и ссылкой на R&D.  
-**R&D:** `memory-bank/creative/rnd-yandex-mapkit-arbitrary-address-marker-2026-04-12.md` · **ADR (read-only):** `adr-20260326-category-filters-map-picker-yandex-google-fallback.md`, `adr-20260326-category-filters-map-picker-markers-currency-yamap-clustering.md`
-
-### Goal
-
-Закрепить **Option 1**: произвольная строка адреса → **forward geocode** через **`expo-location`** (реализация **`createExpoMapPickerGeocodePort`**, подключение в **`CategoryFiltersMapPicker.connected.tsx`**) → обновление **lat/lng + подпись** (reverse по желанию) → существующий **`YaMap` / маркер / камера** без новых API-ключей и без смены ADR провайдера карты.
-
-### Non-goals (этот план)
-
-- Yandex Geocoder HTTP на клиенте (**Option 2**) и backend-прокси (**Option 3**) — только backlog-ссылка из R&D.
-- Смена провайдера карты, новый Expo Router, правки нативных плагинов Yamap — только при регрессии CI/device.
-
-### Архитектура (кратко)
-
-- Контракт **`MapGeocodePort`** уже в `satib/core/maps/fabric/geocoding.port.ts`.
-- Реализация вынесена в **`satib/screens/CategoryFiltersMapPicker/data/createExpoMapPickerGeocodePort.ts`**; Connected только собирает **`coordinateFallbackLabel`** (Lingui).
-- **Цель рефакторинга (выполнена):** фабрика порта в тестируемом модуле рядом с доменом map-picker, чтобы:
-  - Connected остался тонким (передаёт `coordinateFallbackLabel` из Lingui, константы `MAP_PICKER_*`);
-  - Jest мокал только `expo-location`, без монтирования всего экрана.
-- Зависимости: переиспользовать **`formatReverseGeocodeAddressLabel`** (`utils/reverseGeocodeAddress.ts`), **`tryMatchCityByCoordinates`** (`data/mapPickerListings.ts`), **`normalizeMapSearchQuery`** из `@/core/maps/fabric` — **не** тянуть screen-утилиты внутрь `core/maps`, чтобы не инвертировать граф (фабрика живёт в feature-папке map-picker; при втором потребителе — отдельный spike на перенос общих pure-функций в `core/maps` или `utils/geocoding/`).
-
-### Риски и проверки
-
-- **Качество CIS:** ожидаемо хуже, чем у Яндекс-геокодера — зафиксировать в DoD smoke-сценарии (2–3 адреса); при провале — задача на Option 3 (R&D § spike).
-- **Android release + yamap:** см. `rnd-android-release-react-native-yamap-compat-2026-04-10.md` — после правок полный **`pnpm --dir satib test`**; при нативной сборке — smoke release.
-- **Локализация:** fallback-строка «Точка: lat, lng» должна оставаться из **Connected** (передача колбэка/строки в фабрику), без прямого `i18n` внутри pure data-модуля при возможности.
-
-### Creative phases
-
-- Нет отдельного `/plan creative`: UX маркера/callout уже задан map-picker ADR и текущими Molecules; если продукт захочет **отдельный** read-only превью-компонент (как на референсе-мокапе) — завести подзадачу с макетом.
-
-### Execution queue (строгий порядок для `/build`)
-
-1. [x] **YAM-O1 — Фабрика порта** — **`/build` 2026-04-12:** `satib/screens/CategoryFiltersMapPicker/data/createExpoMapPickerGeocodePort.ts` — `searchByText` / `reverseByCoordinate` вынесены из Connected; **`coordinateFallbackLabel`** передаётся из Lingui-слоя.
-2. [x] **YAM-O2 — Подключение Connected** — **`CategoryFiltersMapPicker.connected.tsx`** использует **`createExpoMapPickerGeocodePort`**; удалён неиспользуемый импорт **`isCoordinateInBounds`**. Gate: **`pnpm --dir satib exec jest CategoryFiltersMapPicker`** — **7/7** suites, **41** tests — green.
-3. [x] **YAM-O3 — Unit-тесты фабрики** — **`createExpoMapPickerGeocodePort.test.ts`** (пустой запрос, geocode address, `nearBounds`, Ташкент fallback при ошибке, reverse успех / fallback).
-4. [x] **YAM-O4 — Док / потребитель** — JSDoc у фабрики + абзац **`memory-bank/systemPatterns.md`** § **Map picker: геокод**; **`resolveSingleAddressQuery`** не вводился (не требуется до второго потребителя).
-5. [ ] **YAM-O5 — Продуктовый wire (опционально, отдельный PR)** — подключить к целевому экрану (Details / модалка / мастер), когда зафиксирован **entry-point** и макет; не блокирует YAM-O1–O4.
-
-**Planning status:** ✅ **`/plan` 2026-04-12** · **`/build` 2026-04-12:** **YAM-O1–O4** закрыты; **YAM-O5** — по продуктовому entry-point (отдельно).
+**Updated**: 2026-04-12 — **`/rnd` `requisites-marketing-map-yamaps-address-marker-2026-04-12`** (Option 1) **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**.
 
 ## Закрыто — `lingui-locale-realtime-reactivity` *(ARCHIVED 2026-04-11)*
 
@@ -93,16 +50,17 @@
 
 **Planning status:** ✅ **`/plan` 2026-04-11** · **`/build`:** wave 2 — **L18-W2-1…5** закрыты (**2026-04-12**).
 
-- **R&D (`/rnd` 2026-04-12):** Yandex MapKit — произвольный адрес и маркер — `memory-bank/creative/rnd-yandex-mapkit-arbitrary-address-marker-2026-04-12.md` (**conclusion: Option 1** как первый инкремент — `expo-location` forward geocode как в `CategoryFiltersMapPicker` + существующий `YaMap`/маркер; **Option 3** — целевой production через backend/`AddressSearchPort`; **Option 2** — при задержке бэка и жёстком требовании качества CIS на клиенте).
+- **R&D (`/rnd` 2026-04-12):** trailing locale у строки «Язык» в меню — `memory-bank/creative/rnd-menu-language-row-trailing-locale-2026-04-12.md` (**conclusion: Option 1** — `SettingsActionRowModel.value` + код локали в upper-case, **`locale`** в deps `useMemo` для `blocks`; опционально позже muted tone — Option 3).
+- ✅ **`/build` 2026-04-12 (`menu-language-row-trailing-locale`):** `MenuHome.connected` — `value: locale.toUpperCase()` для `menu-language`; deps `blocks` + **`locale`**; тест **`MenuHome.connected.test`** — ожидание **`RU`** при дефолте. Gate: **`pnpm --dir satib test`** `MenuHome.connected.test` — green.
 
 ## Reflect complete (2026-04-12)
 
-- [x] **MenuHome: код активной локали в строке «Язык»** [task_id: `menu-language-row-trailing-locale-2026-04-12`; Level 1] *(ARCHIVED)*
-  - **Archive:** `memory-bank/archive/2026-04-12T2130-menu-language-row-trailing-locale/README.md`
+- [x] **MenuHome: код активной локали в строке «Язык»** [task_id: `menu-language-row-trailing-locale-2026-04-12`; Level 1]
   - **Reflection:** `memory-bank/reflection/reflection-menu-language-row-trailing-locale-2026-04-12.md`
-  - **R&D:** `memory-bank/creative/rnd-menu-language-row-trailing-locale-2026-04-12.md`
+  - **R&D (до /build):** `memory-bank/creative/rnd-menu-language-row-trailing-locale-2026-04-12.md`
   - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-menu-language-row-trailing-locale-2026-04-12.md`
   - **Код:** `satib/screens/MenuHome/MenuHome.connected.tsx`, `satib/screens/MenuHome/MenuHome.connected.test.tsx`
+  - **ADR:** не создавался (Level 1; реактивность копи — **`memory-bank/decisions/adr-20260411-lingui-memo-locale-deps-realtime-reactivity.md`**)
 
 ## Reflect complete (2026-04-11)
 
@@ -2175,6 +2133,8 @@
 ---
 
 ## Backlog (Future Sprints)
+
+- [ ] [medium] [discovered-by: rnd 2026-04-12] **Marketing map у реквизитов (`MarketingMapBlock`):** заменить заглушку на **read-only `YaMap` + маркер** по координатам; VM (`OurCompany` / `Contacts` / `About`) — опционально **`mapLat`/`mapLng`** (предпочтительно с API); fallback — текущий UI. **R&D:** `memory-bank/creative/rnd-requisites-marketing-map-yamaps-address-marker-2026-04-12.md` (**conclusion: Option 1**).
 
 - [ ] [low] [discovered-by: reflect 2026-04-12] **`SettingsActionRow`:** опциональный приглушённый стиль для **`value`** (secondary / `foregroundSecondary`), чтобы trailing совпадал с референсом iOS Settings; заодно проверить **`maxWidth`** для длинных значений. Scope: `mobile` | `ux`.
 

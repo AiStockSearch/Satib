@@ -1,16 +1,12 @@
 # Decision Log
 
-**Updated**: 2026-04-12 (`/archive` menu-language-row-trailing-locale; `/rnd` yandex-mapkit-arbitrary-address-marker)  
+**Updated**: 2026-04-12 (`/rnd` requisites-marketing-map-yamaps)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
-### Archive (2026-04-12) — `menu-language-row-trailing-locale`
+### R&D (2026-04-12) — `requisites-marketing-map-yamaps-address-marker`
 
-- **Immutable snapshot:** `memory-bank/archive/2026-04-12T2130-menu-language-row-trailing-locale/README.md` — Level 1; канон **reflection** / **R&D** / **cursor proposal** в `memory-bank/` + снапшоты внутри архива.
-
-### R&D (2026-04-12) — `yandex-mapkit-arbitrary-address-marker`
-
-- **R&D:** `memory-bank/creative/rnd-yandex-mapkit-arbitrary-address-marker-2026-04-12.md` — **conclusion:** первый инкремент — **Option 1** (`expo-location` geocode + существующий YaMap/маркер, без противоречия ADR провайдеров); production — **Option 3** (backend geocode / `AddressSearchPort`); **Option 2** (Yandex Geocoder HTTP на клиенте) — при необходимости CIS-качества без готового API.
+- **R&D:** `memory-bank/creative/rnd-requisites-marketing-map-yamaps-address-marker-2026-04-12.md` — **conclusion:** **Option 1** — read-only **`react-native-yamap`** + маркер по **`lat`/`lng`**; координаты предпочтительно с **бэкенда/CMS**; при отсутствии данных — текущая заглушка **`MarketingMapBlock`**; **Option 3** (static map) — запасной путь при проблемах со вложенным скроллом.
 
 ### Reflection (2026-04-12) — `menu-language-row-trailing-locale`
 
