@@ -1,11 +1,67 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)* **|** ✅ **`marketing-requisites-map-yamaps-2026-04-12`** (MRM-1…MRM-8, `/build` 2026-04-12)  
-**Updated**: 2026-04-12 — **`/rnd` `home-subcategories-sort-modal-product-backend`** **|** **`/build` `menu-location-picker-local-filter-ads`** (ML-0…ML-7) **|** **`/plan` `menu-location-picker-local-filter-ads`** **|** **`/rnd` `menu-location-picker-local-filter-ads`** **|** **`/build` `marketing-requisites-map-yamaps-2026-04-12`** **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**.
+**Updated**: 2026-04-12 — **`/plan` `home-subcategories-sort-modal-product-backend`** **|** **`/rnd` `home-subcategories-sort-modal-product-backend`** **|** **`/build` `menu-location-picker-local-filter-ads`** (ML-0…ML-7) **|** **`/plan` `menu-location-picker-local-filter-ads`** **|** **`/rnd` `menu-location-picker-local-filter-ads`** **|** **`/build` `marketing-requisites-map-yamaps-2026-04-12`** **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**.
 
-### R&D — HomeSubcategories: сортировка (модалка ↔ API) (`/rnd` 2026-04-12)
+## План — HomeSubcategories: модалка сортировки (`/plan` 2026-04-12)
 
-- **R&D:** `memory-bank/creative/rnd-home-subcategories-sort-modal-product-backend-2026-04-12.md` — **conclusion:** **Option A** — серверный enum + маппинг UI→`sort`; цена — после расширения OpenAPI; «Популярные» — согласовать `views_desc` vs `RANK_DESC`; немедленно поправить копирайт `new`/`old` под `date_desc`/`date_asc`; верификация — Jest на query + staging с флагом **`EXPO_PUBLIC_SATIB_ADS_PUBLIC_LIST_SORT=1`**.
+**task_id:** `home-subcategories-sort-modal-product-backend-2026-04-12` · **Level:** 2 (контракт `sort` + UX модалки + согласование порядка ленты с API) · **R&D:** `memory-bank/creative/rnd-home-subcategories-sort-modal-product-backend-2026-04-12.md` (**Option A** — серверный канон).
+
+### RFC / Document links
+
+- **Канон:** `memory-bank/rfc/rfc-home-subcategories-ads-display-2026-04-09.md` (лента scoped), `memory-bank/backend-handoff-search-ads-query-2026-04-10.md` §3 (enum `sort`), `memory-bank/decisions/adr-20260410-search-ads-list-query-validation.md`.
+- **Gap (не блокер v1 без цены):** при добавлении **`price_asc`/`price_desc`** в ads-service — обновить OpenAPI, **`PublicAdsListSort`** в `satib/api/ads/adsApi.ts`, §3 handoff; опционально **`/sync_rfc`** коротким patch к RFC.
+
+### Goal
+
+- Опции модалки по продукту: **«Сначала новые»**, **«Сначала старые»**, **«Популярные»**, **«Сначала дешёвые»** / **«Сначала дорогие»** (когда enum на API), **«Сбросить»** (уже сбрасывает `selectedSortId` в `null`).
+- **Один источник порядка** для блока рекомендаций и infinite feed: **ответ API** после маппинга `sortId` → `PublicAdsListSort` (курсорная пагинация).
+- Устранить **двойную семантику:** сейчас `recommendationsItems` = `feedItems`, но **`useHomeBackendViewModel.toSortedItems`** переупорядочивает по **`title`** для `new`/`old` — это **перебивает** серверный порядок и совпадало со старыми (ошибочными) подписями «алфавит». Убрать клиентский re-sort рекомендаций.
+
+### Non-goals
+
+- Сортировка только по уже загруженным страницам (client-side «цена» без API).
+- Персистентность выбранного `sort` между сессиями (остаётся локальный state экрана, если продукт не попросит иное).
+
+### Technology / reuse
+
+- **`SortingModalConnected`** без смены контракта: массив `{ id, label }` из **`useHomeCustomText`**.
+- **`publicCursorAdsQueryShouldSendSort()`** — не отключать; для проверки на staging держать **`EXPO_PUBLIC_SATIB_ADS_PUBLIC_LIST_SORT=1`** там, где whitelist на API уже есть.
+- Новый чистый модуль маппинга рядом с `data/` (например `mapHomeSubcategoriesSortIdToPublicSort.ts`) + unit-тест; **`useHomeAdsData`** и **`isHomeSubcategoriesSortAppliedToQuery`** читают один канон.
+
+### Files (ожидаемые зоны)
+
+| Зона | Файлы |
+|------|--------|
+| Копирайт / опции модалки | `satib/screens/HomeSubcategories/hooks/useHomeCustomText.ts` |
+| Маппинг sort | новый `satib/screens/HomeSubcategories/data/mapHomeSubcategoriesSortIdToPublicSort.ts` (+ `*.test.ts`) |
+| Запросы ленты | `satib/screens/HomeSubcategories/data/useHomeAdsData.ts` |
+| Индикатор toolbar | `satib/screens/HomeSubcategories/data/isHomeSubcategoriesSortAppliedToQuery.ts` + тест |
+| VM (убрать title-sort) | `satib/screens/HomeSubcategories/hooks/useHomeBackendViewModel.ts` |
+| Типы API (после согласования цены) | `satib/api/ads/adsApi.ts` (`PublicAdsListSort` / `GetMyAdsParams`) |
+| Фикстуры / RNTL | `Home.integration.fixture.tsx`, `Home.connected.test.tsx`, прочие упоминания `new`/`old` в тестах субкатегорий |
+| i18n | `pnpm --dir satib exec lingui extract` + `compile` после новых `t` macro |
+
+### Execution queue (строгий порядок для `/build`)
+
+1. **[ ] HSS-0 — Спайк Swagger `ads-service`:** зафиксировать фактический enum `sort` для `GET /search/ads` / `GET /ads` (есть ли **`price_asc`/`price_desc`**). Результат — одна строка в **`memory-bank/backend-handoff-search-ads-query-2026-04-10.md`** §3 или комментарий в PR. Дефолт «Популярные» до ответа продукта: **`views_desc`** (или **`RANK_DESC`** — не смешивать без явного решения).
+2. **[ ] HSS-1 — Стабильные id опций:** заменить **`new`/`old`** на **`date_desc`/`date_asc`** (или оставить legacy id, но **обязательно** синхронизировать все switch/тесты); подписи Lingui по макету (**Сначала новые** / **Сначала старые**).
+3. **[ ] HSS-2 — Маппер:** `mapHomeSubcategoriesSortIdToPublicSort(sortId): PublicAdsListSort | undefined` + таблица unit-тестов (вкл. `reset` / `undefined` → `undefined`).
+4. **[ ] HSS-3 — Проводка в data layer:** `useHomeAdsData` использует маппер; расширить поддержку **`popular`** → выбранный на HSS-0 литерал (`views_desc` или `RANK_DESC`).
+5. **[ ] HSS-4 — Цена (условно):** если на HSS-0 enum **есть** ценовые значения — добавить в тип `PublicAdsListSort`, опции «дешёвые/дорогие» в модалку, строки в маппере. Если **нет** — либо не показывать пункты, либо скрыть за **`EXPO_PUBLIC_SATIB_ADS_SORT_PRICE=1`** до появления API (зафиксировать в коде коммент + handoff).
+6. **[ ] HSS-5 — Убрать `toSortedItems`:** в **`useHomeBackendViewModel`** передавать **`recommendationsItems`** без клиентской пересортировки по `title` (или оставить функцию как no-op с тестом «порядок = порядок входного массива»).
+7. **[ ] HSS-6 — Toolbar active:** обновить **`isHomeSubcategoriesSortAppliedToQuery`** под все id, которые дают непустой `sort` в query; синхронизировать Jest.
+8. **[ ] HSS-7 — Фикстуры / экранные тесты:** обновить **`sortModalOptions`** моки и любые ожидания по id.
+9. **[ ] HSS-8 — Lingui:** `extract` + `compile`; при необходимости **`en.po`** для новых ключей.
+10. **[ ] HSS-9 — Verify:** `pnpm --dir satib test -- mapHomeSubcategoriesSortId isHomeSubcategoriesSortAppliedToQuery HomeSubcategories HomeBlocksRenderers useHomeBackendViewModel` (уточнить glob под добавленные файлы); короткий чеклист ручного staging с **`EXPO_PUBLIC_SATIB_ADS_PUBLIC_LIST_SORT=1`**.
+
+### Creative (условно)
+
+- Если продукт требует **видимые, но неактивные** пункты «по цене» до API — отдельный **`/creative`** (disabled row vs «скоро» vs скрыть).
+
+### Planning status
+
+✅ **`/plan` 2026-04-12** — очередь **HSS-0…HSS-9** готова к последовательному **`/build`** (после HSS-0 можно параллелить HSS-1+HSS-2 только если enum уже известен из Swagger).
 
 ## План — Menu: местоположение + фильтр ленты (`/plan` 2026-04-12)
 
