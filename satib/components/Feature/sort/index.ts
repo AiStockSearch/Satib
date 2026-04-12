@@ -22,3 +22,5 @@ export {
   isSortSurfaceKind,
   registerSortSurface,
 } from './sortSurface.factories';
+
+export { homeSubcategoriesSortOptionSymbolName, withHomeSubcategoriesSortRowIcons } from './homeSubcategoriesSortRowIcons';
