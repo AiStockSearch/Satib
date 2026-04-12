@@ -1,0 +1,22 @@
+/**
+ * Shared sort-choice contracts for surfaces listed in
+ * `memory-bank/features/satib-feature-sort-unification-2026-04-12/modal-data-map.md`.
+ * Labels are prepared in screen Connected (Lingui); this module stays i18n-free.
+ */
+
+/** Known consumers of the unified sort UX (extend via union + `isSortSurfaceKind` table). */
+export type SortSurfaceKind =
+  | 'home-subcategories-feed'
+  | 'advertisement-catalog'
+  | 'payments-ledger';
+
+/** One row in a sort modal / searchable list — ids map to screen-specific mappers (FS-4+). */
+export type SortChoiceOption = {
+  id: string;
+  label: string;
+};
+
+/** Bundle a screen registers for lookup/extension (FS-4+ fills behavior). */
+export type SortSurfaceIntegration = {
+  kind: SortSurfaceKind;
+};

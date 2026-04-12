@@ -13,7 +13,7 @@
 
 ## Канон кода (целевой)
 
-- **`satib/components/Feature/sort/`** — типы, фабрики surfaces, билдеры опций (публичный API через `index.ts`).
+- **`satib/components/Feature/sort/`** — типы, фабрики surfaces, билдеры опций (публичный API через `index.ts`). ✅ scaffold (**FS-2**, 2026-04-12).
 - Модалка выбора — развитие существующего стека в **`satib/components/Modal/`** (без второго `ModalWrapper` в Feature).
 
 ## Execution queue

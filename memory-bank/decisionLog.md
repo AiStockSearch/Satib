@@ -1,8 +1,12 @@
 # Decision Log
 
-**Updated**: 2026-04-12 (`/build` satib-feature-sort-unification FS-0/FS-1)  
+**Updated**: 2026-04-12 (`/build` satib-feature-sort-unification FS-2)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### Build (2026-04-12) — `satib-feature-sort-unification` FS-2
+
+- **Code:** `satib/components/Feature/sort/` — types + factory/registry stub + Jest **3** tests.
 
 ### Build / docs (2026-04-12) — `satib-feature-sort-unification` (FS-0, FS-1)
 
