@@ -35,6 +35,12 @@ export type SortingModalProps = {
   closeLabel?: string;
   showCloseButton?: boolean;
   options?: SortingOptionItem[];
+  /** Highlights the row in single-select (passed through to SearchableListModal as `selectedIds`). */
+  selectedId?: string;
+  /** Option row testID = `${prefix}-${id}`; default matches legacy SortingModal. */
+  optionTestIDPrefix?: string;
+  /** Close control test id; default matches legacy SortingModal. */
+  closeButtonTestID?: string;
   isLoading?: boolean;
   errorText?: string;
   emptyTitle?: string;

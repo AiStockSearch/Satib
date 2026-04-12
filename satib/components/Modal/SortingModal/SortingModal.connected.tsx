@@ -21,6 +21,9 @@ export function SortingModalConnected({
   closeLabel,
   showCloseButton = true,
   options,
+  selectedId,
+  optionTestIDPrefix = 'sorting-modal-option',
+  closeButtonTestID = 'sorting-modal-close-button',
   isLoading,
   errorText,
   emptyTitle,
@@ -63,8 +66,9 @@ export function SortingModalConnected({
         icon: option.icon,
         keywords: option.keywords,
       }))}
-      optionTestIDPrefix="sorting-modal-option"
-      closeButtonTestID="sorting-modal-close-button"
+      selectedIds={selectedId ? [selectedId] : undefined}
+      optionTestIDPrefix={optionTestIDPrefix}
+      closeButtonTestID={closeButtonTestID}
       onClose={onClose}
       onChangeSelection={(ids) => {
         const id = ids[0];
