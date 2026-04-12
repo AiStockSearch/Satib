@@ -1,4 +1,9 @@
-export type { SortChoiceOption, SortSurfaceIntegration, SortSurfaceKind } from './sortChoice.types';
+export type {
+  SortChoiceOption,
+  SortSelectOption,
+  SortSurfaceIntegration,
+  SortSurfaceKind,
+} from './sortChoice.types';
 
 export {
   ADVERTISEMENT_CATALOG_SORT_ID,

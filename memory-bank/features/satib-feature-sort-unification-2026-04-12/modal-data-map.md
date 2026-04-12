@@ -15,6 +15,12 @@
 - **`SortingModalConnected`** (`SortingModal.connected.tsx`) **не** рендерит `SortingModalScreen` напрямую: он маппит `options` в **`SearchableListModalConnected`** с `searchEnabled={false}`, `mode="single"`, `optionTestIDPrefix="sorting-modal-option"`.
 - **`SortingModal.screen.tsx`** остаётся в репозитории (экспорт из `index.ts`) и используется в fixtures/integration тестах папки `SortingModal/` — **расхождение «имя модуля vs runtime UI»**; при FS-3 решить, расширять **SearchableListModal** item model (leading) или консолидировать на одном screen.
 
+## Legacy (не использовать в новых экранах)
+
+| Компонент | Статус |
+|-----------|--------|
+| **`SortSelectWithSearch`** (`Molecules/`) | **Deprecated** — только Cosmos-фикстура; тип **`SortSelectOption`** = база **`SortChoiceOption`** в **`@/components/Feature/sort`**. |
+
 ## Out of scope (запись для границы)
 
 | Зона | Примечание |
@@ -24,5 +30,5 @@
 ## Related files (быстрый индекс)
 
 - Home: `HomeSubcategories.constants.ts` (`HOME_SUBCATEGORIES_SORT_MODAL_*` для маппера/лейблов), `hooks/useHomeCustomText.ts` (**`buildHomeSubcategoriesSortChoiceOptions`**), `HomeSubcategories.connected.tsx` (**`HOME_SUBCATEGORIES_FEED_SORT_ID.RESET`**), `data/mapHomeSubcategoriesSortIdToPublicSort.ts`, `data/isHomeSubcategoriesSortAppliedToQuery.ts`
-- Advertisement: `components/Modal/AdvertisementSortModal/*`, `hooks/useAdvertisementSortLabels.ts`, `hooks/useAdvertisementSortingAndResetHandler.ts`
+- Advertisement: `components/Modal/AdvertisementSortModal/*`, `hooks/useAdvertisementSortLabels.ts` (**`SortSelectOption`** из **`@/components/Feature/sort`**), `hooks/useAdvertisementSortingAndResetHandler.ts`
 - Payments: `components/Feature/sort/sortSurface.builders.ts` (**`buildPaymentsLedgerSortChoiceOptions`**), `screens/Payments/*` (**`SortingModal`**)

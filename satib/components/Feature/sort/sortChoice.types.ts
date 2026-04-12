@@ -12,10 +12,7 @@ export type SortSurfaceKind =
   | 'advertisement-catalog'
   | 'payments-ledger';
 
-/**
- * Minimal sort row (`id` + `label`).
- * @deprecated Для новых контрактов используйте **`SortChoiceOption`**; имя оставлено для постепенной миграции импортов.
- */
+/** Minimal sort row (`id` + `label`); расширяется до **SortChoiceOption** для модалок. */
 export type SortSelectOption = {
   id: string;
   label: string;
