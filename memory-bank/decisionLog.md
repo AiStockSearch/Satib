@@ -1,12 +1,12 @@
 # Decision Log
 
-**Updated**: 2026-04-11 (`/archive` lingui + Details parity + decision log sync)  
+**Updated**: 2026-04-12 (`/rnd` menu language row trailing locale)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
-### R&D (2026-04-12) — `menu-home-rnd-row-integration`
+### R&D (2026-04-12) — `menu-language-row-trailing-locale`
 
-- **R&D:** `memory-bank/creative/rnd-menu-home-rnd-row-integration-2026-04-12.md` — **conclusion:** Option 1 (`Placeholder` + ключ в `PlaceholderFeatureKey`) для быстрого подключения пункта между «Язык» и «Категории»; Option 2 при отдельном экране; Option 3 для внешнего URL.
+- **R&D:** `memory-bank/creative/rnd-menu-language-row-trailing-locale-2026-04-12.md` — **conclusion:** Option 1 — использовать **`value`** в **`SettingsActionRow`** (код локали `RU`/`UZ`/…), держать **`locale`** в deps **`blocks`**; Option 3 (muted value) — опциональный polish.
 
 ### Process (2026-04-11) — `color-theme-accessibility-skill-device-phase`
 
