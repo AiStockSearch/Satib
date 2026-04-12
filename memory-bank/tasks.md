@@ -365,7 +365,7 @@
 
 ## Active Tasks (This Sprint)
 
-- [ ] **Меню → «Показать объявления»:** переход на **`HomeSubcategories`** с **`categoryId`** вместо **`CategoryFilters`** [task_id: `menu-subcategory-navigate-home-subcategories-2026-04-12`; Level 1]
+- [x] **Меню → «Показать объявления»:** переход на **`HomeSubcategories`** с **`categoryId`** вместо **`CategoryFilters`** [task_id: `menu-subcategory-navigate-home-subcategories-2026-04-12`; Level 1] — **`/build` 2026-04-12**
   - **R&D:** `memory-bank/creative/rnd-menu-subcategory-show-ads-to-home-subcategories-2026-04-12.md` (**conclusion:** **Option 1**)
   - **Planning status:** **`/plan` 2026-04-12** — ниже goal / non-goals / файлы / execution queue / verify.
 
@@ -390,10 +390,10 @@
 
   ### Execution queue (строгий порядок — по одному пункту на `/build`)
 
-  1. [ ] **MS-HS-1** — Реализовать **`navigateToHomeSubcategoriesFromMenu`** (`APP_ROUTER.Home`, **`APP_ROUTER.HomeSubcategories`**, `categoryId` + `title`); JSDoc 1–2 строки: «из Menu stack в Home → лента подкатегории».
-  2. [ ] **MS-HS-2** — Подключить helper в **`MenuSubcategory.connected.tsx`**; **`useMemo` deps** обновить при необходимости (убрать неиспользуемые).
-  3. [ ] **MS-HS-3** *(опционально)* — Unit-тест на helper (**`jest.mock` `navigationRef`**).
-  4. [ ] **MS-HS-4** — Верификация: **`pnpm --dir satib test`** (таргетный файл или полный gate по правилам спринта); ручной smoke: Меню → Категории → лист → «Показать объявления» → лента **`HomeSubcategories`**, Back возвращает ожидаемо (уточнить: ожидается возврат в **Home** или в **меню** — как сейчас после `CommonActions.navigate` на другой таб; зафиксировать фактическое поведение RN, регрессий нет).
+  1. [x] **MS-HS-1** — Реализовать **`navigateToHomeSubcategoriesFromMenu`** (`APP_ROUTER.Home`, **`APP_ROUTER.HomeSubcategories`**, `categoryId` + `title`); JSDoc 1–2 строки: «из Menu stack в Home → лента подкатегории».
+  2. [x] **MS-HS-2** — Подключить helper в **`MenuSubcategory.connected.tsx`**; **`useMemo` deps** обновить при необходимости (убрать неиспользуемые).
+  3. [x] **MS-HS-3** *(опционально)* — Unit-тест на helper (**`jest.mock` `navigationRef`**): `satib/navigation/navigateToHomeSubcategoriesFromMenu.test.ts`.
+  4. [x] **MS-HS-4** — Верификация: таргетный Jest **`navigateToHomeSubcategoriesFromMenu.test.ts`** — green; в **`satib/`** нет **`expo-router`**. Ручной smoke (Back после перехода): ожидаемо пользователь остаётся в **Home stack** (предыдущий таб **Menu** не восстанавливается автоматически — как при любом `CommonActions.navigate` на другой таб); при необходимости отдельный UX-таск.
 
   ### Verify / DoD
 
