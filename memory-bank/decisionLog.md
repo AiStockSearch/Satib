@@ -1,8 +1,12 @@
 # Decision Log
 
-**Updated**: 2026-04-12 (`/rnd` menu language row trailing locale)  
+**Updated**: 2026-04-12 (`/reflect` menu-language-row-trailing-locale)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### Reflection (2026-04-12) — `menu-language-row-trailing-locale`
+
+- **Reflection:** `memory-bank/reflection/reflection-menu-language-row-trailing-locale-2026-04-12.md` — Level 1; trailing locale через **`SettingsActionRow.value`** + **`locale`** в deps; новый ADR не требуется.
 
 ### R&D (2026-04-12) — `menu-language-row-trailing-locale`
 
