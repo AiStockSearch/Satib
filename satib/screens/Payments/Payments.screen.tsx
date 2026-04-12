@@ -1,18 +1,19 @@
-import React, { memo, useCallback } from 'react';
+import React, { memo, useCallback, useMemo } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useLingui } from '@lingui/react';
-
+import { useTheme } from '@shopify/restyle';
 import { SymbolView } from 'expo-symbols';
 
+import { Typography } from '@/components/Typography';
+import { SortingModal, PaymentsSearchModal } from '@/components/Modal';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
 import { AppStateSurface } from '@/components/Molecules/AppStateSurface';
-import { SortSelectWithSearch } from '@/components/Molecules/SortSelectWithSearch';
+import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 
 import type { PaymentItemModel, PaymentsViewProps } from './Payments.types';
 import { PaymentHistoryCard } from './components/PaymentHistoryCard';
-import { PaymentsSearchModal } from '@/components/Modal';
 
 export const PaymentsView = memo(function PaymentsView({
   screenBg,
@@ -20,6 +21,9 @@ export const PaymentsView = memo(function PaymentsView({
   filterLabel,
   filterDescription,
   sortOptions,
+  sortModalVisible,
+  sortModalCloseLabel,
+  sortOptionTestIDPrefix,
   selectedSortId,
   items,
   searchCriteria,
@@ -36,6 +40,8 @@ export const PaymentsView = memo(function PaymentsView({
   errorSubtitle,
   retryLabel,
   onPressBack,
+  onPressOpenSortModal,
+  onCloseSortModal,
   onSelectSorting,
   onPressSearch,
   onCloseSearchModal,
@@ -45,12 +51,60 @@ export const PaymentsView = memo(function PaymentsView({
   onLoadMore,
 }: PaymentsViewProps) {
   const { i18n } = useLingui();
+  const theme = useTheme<AppRestyleTheme>();
+
+  const iconTints = useMemo(
+    () => ({
+      sort: theme.colors.body,
+      chevron: theme.colors.listingDetailsDecorativeIconStroke,
+      search: theme.colors.modalIconSecondary,
+      listFooterSpinner: theme.colors.modalIconSecondary,
+    }),
+    [
+      theme.colors.body,
+      theme.colors.listingDetailsDecorativeIconStroke,
+      theme.colors.modalIconSecondary,
+    ],
+  );
+
+  const triggerStyles = useMemo(
+    () =>
+      StyleSheet.create({
+        trigger: {
+          flex: 1,
+          minHeight: vs(35),
+          borderRadius: 10,
+          paddingHorizontal: s(12),
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: s(8),
+        },
+        triggerTextWrap: { flex: 1, minWidth: 0, justifyContent: 'center' },
+        triggerTitle: {
+          color: theme.colors.listingDetailsTextSecondary,
+          fontSize: s(10),
+          lineHeight: s(19),
+        },
+        triggerValue: {
+          color: theme.colors.listingDetailsTextPrimary,
+          fontSize: s(14),
+          lineHeight: s(14),
+          marginTop: -s(2),
+        },
+      }),
+    [theme.colors.listingDetailsTextPrimary, theme.colors.listingDetailsTextSecondary],
+  );
+
+  const sortCloseButtonTestID = useMemo(
+    () => `${sortOptionTestIDPrefix.replace(/-option$/, '')}-close-button`,
+    [sortOptionTestIDPrefix],
+  );
 
   const renderItem = useCallback(
     ({ item }: { item: PaymentItemModel }) => (
       <PaymentHistoryCard item={item} onPress={() => onPressItem(item)} />
     ),
-    [onPressItem]
+    [onPressItem],
   );
 
   const status: 'content' | 'loading' | 'empty' | 'error' = isInitialLoading
@@ -63,25 +117,32 @@ export const PaymentsView = memo(function PaymentsView({
 
   return (
     <View style={[styles.screen, { backgroundColor: screenBg }]} testID='payments-screen'>
-      <AppHeader 
-      variant='light'
-      title={headerTitle} canGoBack onPressBack={onPressBack} />
+      <AppHeader variant='light' title={headerTitle} canGoBack onPressBack={onPressBack} />
 
       <View style={styles.filterRow}>
         <View style={styles.filterBtn}>
-
-          <SortSelectWithSearch
-            title={filterLabel}
-            value={filterDescription}
-            options={sortOptions}
-            selectedId={selectedSortId}
-            onSelect={onSelectSorting}
-            testIDPrefix='payments-filter'
-          />
+          <Pressable
+            onPress={onPressOpenSortModal}
+            style={triggerStyles.trigger}
+            testID='payments-filter'
+            accessibilityRole='button'
+            accessibilityLabel={`${filterLabel}, ${filterDescription}`}
+          >
+            <SymbolView name='arrow.up.arrow.down' size={18} tintColor={iconTints.sort} />
+            <View style={triggerStyles.triggerTextWrap}>
+              <Typography weight='light' style={triggerStyles.triggerTitle}>
+                {filterLabel}
+              </Typography>
+              <Typography weight='medium' style={triggerStyles.triggerValue}>
+                {filterDescription}
+              </Typography>
+            </View>
+            <SymbolView name='chevron.down' size={16} tintColor={iconTints.chevron} />
+          </Pressable>
         </View>
 
         <Pressable onPress={onPressSearch} style={styles.searchButton} testID='payments-search' accessibilityRole='button'>
-          <SymbolView name='magnifyingglass' size={18} tintColor='hsla(0, 0%, 0%, 0.5)' />
+          <SymbolView name='magnifyingglass' size={18} tintColor={iconTints.search} />
         </Pressable>
       </View>
       {hasActiveSearch ? (
@@ -123,10 +184,22 @@ export const PaymentsView = memo(function PaymentsView({
         }
         ListFooterComponent={
           <View style={styles.listFooter}>
-            {isLoadingMore ? <ActivityIndicator size='small' color='hsla(0, 0%, 0%, 0.35)' /> : null}
+            {isLoadingMore ? <ActivityIndicator size='small' color={iconTints.listFooterSpinner} /> : null}
             <View style={styles.footerSpacer} />
           </View>
         }
+      />
+
+      <SortingModal
+        visible={sortModalVisible}
+        onClose={onCloseSortModal}
+        onSelect={onSelectSorting}
+        title={filterLabel}
+        closeLabel={sortModalCloseLabel}
+        options={sortOptions}
+        selectedId={selectedSortId}
+        optionTestIDPrefix={sortOptionTestIDPrefix}
+        closeButtonTestID={sortCloseButtonTestID}
       />
 
       <PaymentsSearchModal
@@ -186,4 +259,3 @@ const styles = StyleSheet.create({
     color: 'hsla(0, 0%, 0%, 0.6)',
   },
 });
-

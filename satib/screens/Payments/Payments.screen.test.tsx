@@ -46,25 +46,32 @@ jest.mock('@/wrapper/AppHeader', () => {
   };
 });
 
-jest.mock('@/components/Molecules/SortSelectWithSearch', () => {
+jest.mock('@/components/Modal', () => {
+  const actual = jest.requireActual('@/components/Modal');
   const React = require('react');
-  const { Pressable, Text } = require('react-native');
+  const { Pressable, View } = require('react-native');
   return {
-    SortSelectWithSearch: ({
+    ...actual,
+    SortingModal: ({
+      visible,
       onSelect,
-      value,
     }: {
+      visible: boolean;
       onSelect: (id: string) => void;
-      value: string;
-    }) => (
-      <Pressable testID='payments-filter' onPress={() => onSelect('old')}>
-        <Text>{value}</Text>
-      </Pressable>
-    ),
+    }) => {
+      if (!visible) return null;
+      return React.createElement(
+        View,
+        { testID: 'payments-sort-modal-mock' },
+        React.createElement(Pressable, {
+          testID: 'payments-sort-modal-option-old',
+          onPress: () => onSelect('old'),
+        }),
+      );
+    },
+    PaymentsSearchModal: () => null,
   };
 });
-
-jest.mock('@/components/Modal/PaymentsSearchModal', () => ({ PaymentsSearchModal: () => null }));
 
 function buildProps(overrides: Partial<PaymentsViewProps> = {}): PaymentsViewProps {
   const items: PaymentItemModel[] = [
@@ -88,6 +95,9 @@ function buildProps(overrides: Partial<PaymentsViewProps> = {}): PaymentsViewPro
       { id: 'new', label: 'Новые' },
       { id: 'old', label: 'Старые' },
     ],
+    sortModalVisible: false,
+    sortModalCloseLabel: 'Закрыть',
+    sortOptionTestIDPrefix: 'payments-filter-option',
     selectedSortId: 'new',
     items,
     searchCriteria: EMPTY_PAYMENTS_SEARCH_CRITERIA,
@@ -97,6 +107,8 @@ function buildProps(overrides: Partial<PaymentsViewProps> = {}): PaymentsViewPro
     isInitialLoading: false,
     isError: false,
     onPressBack: jest.fn(),
+    onPressOpenSortModal: jest.fn(),
+    onCloseSortModal: jest.fn(),
     onSelectSorting: jest.fn(),
     onPressSearch: jest.fn(),
     onCloseSearchModal: jest.fn(),
@@ -131,18 +143,29 @@ describe('PaymentsView', () => {
     expect(getByText('Оплата')).toBeTruthy();
   });
 
-  it('invokes onSelectSorting and onPressSearch', () => {
+  it('opens sort modal, selects option, and invokes onPressSearch', () => {
     const onSelectSorting = jest.fn();
+    const onPressOpenSortModal = jest.fn();
     const onPressSearch = jest.fn();
 
     const { getByTestId } = renderPayments(
-      <PaymentsView {...buildProps({ onSelectSorting, onPressSearch })} />
+      <PaymentsView
+        {...buildProps({
+          sortModalVisible: true,
+          onSelectSorting,
+          onPressOpenSortModal,
+          onPressSearch,
+        })}
+      />,
     );
 
     fireEvent.press(getByTestId('payments-filter'));
-    fireEvent.press(getByTestId('payments-search'));
+    expect(onPressOpenSortModal).toHaveBeenCalledTimes(1);
 
+    fireEvent.press(getByTestId('payments-sort-modal-option-old'));
     expect(onSelectSorting).toHaveBeenCalledWith('old');
+
+    fireEvent.press(getByTestId('payments-search'));
     expect(onPressSearch).toHaveBeenCalledTimes(1);
   });
 

@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { AppRestyleProvider } from '@/theme';
 
 import { appRestyleThemeLight } from '@/theme/restyleTheme';
 
@@ -76,15 +77,27 @@ function buildProps(overrides: Partial<PaymentsViewProps> = {}): PaymentsViewPro
       { id: 'new', label: 'Новые' },
       { id: 'old', label: 'Старые' },
     ],
+    sortModalVisible: false,
+    sortModalCloseLabel: 'Закрыть',
+    sortOptionTestIDPrefix: 'payments-filter-option',
     selectedSortId: 'new',
     items: sampleItems,
     searchCriteria: EMPTY_PAYMENTS_SEARCH_CRITERIA,
     searchModalVisible: false,
     hasActiveSearch: false,
     searchSummaryText: undefined,
+    isInitialLoading: false,
+    isError: false,
     isRefreshing: false,
     isLoadingMore: false,
+    emptyTitle: 'Пусто',
+    emptySubtitle: 'Нет данных',
+    errorTitle: 'Ошибка',
+    errorSubtitle: 'Повторите',
+    retryLabel: 'Повторить',
     onPressBack: () => undefined,
+    onPressOpenSortModal: () => undefined,
+    onCloseSortModal: () => undefined,
     onSelectSorting: () => undefined,
     onPressSearch: () => undefined,
     onCloseSearchModal: () => undefined,
@@ -99,7 +112,9 @@ function buildProps(overrides: Partial<PaymentsViewProps> = {}): PaymentsViewPro
 function WithProviders({ children }: React.PropsWithChildren) {
   return (
     <SafeAreaProvider>
-      <LinguiProvider>{children}</LinguiProvider>
+      <LinguiProvider>
+        <AppRestyleProvider forcedScheme='light'>{children}</AppRestyleProvider>
+      </LinguiProvider>
     </SafeAreaProvider>
   );
 }
