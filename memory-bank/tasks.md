@@ -5,7 +5,7 @@
 
 ## План — HomeSubcategories: модалка сортировки (`/plan` 2026-04-12)
 
-**task_id:** `home-subcategories-sort-modal-product-backend-2026-04-12` · **Level:** 2 (контракт `sort` + UX модалки + согласование порядка ленты с API) · **R&D:** `memory-bank/creative/rnd-home-subcategories-sort-modal-product-backend-2026-04-12.md` (**Option A** — серверный канон).
+**task_id:** `home-subcategories-sort-modal-product-backend-2026-04-12` · **Level:** 2 (контракт `sort` + UX модалки + согласование порядка ленты с API) · **R&D:** `memory-bank/creative/rnd-home-subcategories-sort-modal-product-backend-2026-04-12.md` (**Option A** — серверный канон) · **R&D (сквозная архитектура UI сортировки):** `memory-bank/creative/rnd-centralized-sort-choice-modal-architecture-2026-04-12.md` (**Option 2** — единый тип опций + расширить `SortingModal`; `SortSelectWithSearch` → bottom sheet).
 
 ### RFC / Document links
 
@@ -530,9 +530,6 @@
   - Нет импортов **`expo-router`**; навигация только через **`rootNavigationRef` / `APP_ROUTER`**.
   - Линтер/типы на изменённых файлах без новых ошибок.
   - Строка UI **«Показать объявления»** без смены копирайта (Lingui не трогать, если текст тот же).
-
-- [x] **R&D: централизованный контекст модалки сортировки** [task_id: `centralized-sort-modal-context-2026-04-12`; /rnd 2026-04-12; Level 1 — docs]
-  - **R&D:** `memory-bank/creative/rnd-centralized-sort-modal-context-2026-04-12.md` (**conclusion:** **Option 2** — headless VM/builder + единый `SortingModal`; Payments оставить `SortSelectWithSearch` с общим типом опций; **AdvertisementSortModal** мигрировать на расширенный `SortingModal`)
 
 - [x] **Lingui wave 2: `extraData` на оставшихся `FlatList` / `SectionList`** [task_id: `lingui-locale-list-extraData-wave2-2026-04-11`; Level 2] — **`/build` 2026-04-12**
   - **Полный план + таблица файлов + execution queue:** § **«План — LI18N wave 2»** выше (сразу под архивом `lingui-locale-realtime-reactivity`).

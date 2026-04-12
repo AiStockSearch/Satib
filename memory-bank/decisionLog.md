@@ -1,12 +1,12 @@
 # Decision Log
 
-**Updated**: 2026-04-12 (`/rnd` centralized-sort-modal-context)  
+**Updated**: 2026-04-12 (`/rnd` centralized-sort-choice-modal-architecture)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
-### R&D (2026-04-12) — `centralized-sort-modal-context`
+### R&D (2026-04-12) — `centralized-sort-choice-modal-architecture`
 
-- **R&D:** `memory-bank/creative/rnd-centralized-sort-modal-context-2026-04-12.md` — **conclusion:** **Option 2** (чистые VM/builders + единый bottom-sheet `SortingModal`; маппинг в query — в фичах; `SortSelectWithSearch` для Payments; консолидация с `AdvertisementSortModal`).
+- **R&D:** `memory-bank/creative/rnd-centralized-sort-choice-modal-architecture-2026-04-12.md` — **conclusion:** **Option 2** (общий тип опций + канон `SortingModal` с leading/иконками; `AdvertisementSortModal` сжать до пресета; Payments: `SortSelectWithSearch` → bottom sheet; маппинг sort в Connected, без глобального Context).
 
 ### Archive (2026-04-12) — `cta-button-molecule-factories`
 
