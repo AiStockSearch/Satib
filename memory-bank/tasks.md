@@ -365,9 +365,41 @@
 
 ## Active Tasks (This Sprint)
 
-- [ ] **Меню → «Показать объявления»:** переход на **`HomeSubcategories`** с **`categoryId`** вместо **`CategoryFilters`** [task_id: `menu-subcategory-navigate-home-subcategories-2026-04-12`; Level 1 — implementation после R&D]
-  - **R&D:** `memory-bank/creative/rnd-menu-subcategory-show-ads-to-home-subcategories-2026-04-12.md` (**conclusion:** **Option 1** — helper `navigateToHomeSubcategoriesFromMenu` через `rootNavigationRef` + замена `onPress` в `MenuSubcategory.connected.tsx`)
-  - **Next `/build`:** добавить `satib/navigation/navigateToHomeSubcategoriesFromMenu.ts`, вызвать из `MenuSubcategory.connected.tsx`; при необходимости — тест на `dispatch` / smoke навигации.
+- [ ] **Меню → «Показать объявления»:** переход на **`HomeSubcategories`** с **`categoryId`** вместо **`CategoryFilters`** [task_id: `menu-subcategory-navigate-home-subcategories-2026-04-12`; Level 1]
+  - **R&D:** `memory-bank/creative/rnd-menu-subcategory-show-ads-to-home-subcategories-2026-04-12.md` (**conclusion:** **Option 1**)
+  - **Planning status:** **`/plan` 2026-04-12** — ниже goal / non-goals / файлы / execution queue / verify.
+
+  ### Goal
+
+  - По тапу **«Показать объявления»** на экране **`MenuSubcategory`** пользователь попадает на вкладку **Home** → экран **`HomeSubcategories`** с **`categoryId = subcategoryId`** и заголовком из **`subcategoryTitle`** (как в `HomeStackParamList`).
+  - Поведение вложенного drill-down по дочерним категориям внутри `MenuSubcategory` **не менять**.
+
+  ### Non-goals
+
+  - Не вводить универсальный «роутер из меню во все nested-экраны Home» (см. R&D Option 2) без отдельного запроса.
+  - Не менять контракт **`GET /search/ads`** / VM **`HomeSubcategories`** — только точка входа из меню.
+  - RFC не обязателен; опционально одна строка в **`memory-bank/rfc/rfc-menu-stack-navigation-2026-04-09.md`** (Document links / behavior note).
+
+  ### Файлы (ожидаемые правки)
+
+  | Действие | Путь |
+  |----------|------|
+  | Создать | `satib/navigation/navigateToHomeSubcategoriesFromMenu.ts` — `CommonActions.navigate('App', { screen: Home, params: { screen: HomeSubcategories, params: { categoryId, title }}})`; guard `rootNavigationRef.isReady()` как в `navigateToHomeCategoryFiltersFromMenu`. |
+  | Изменить | `satib/screens/MenuSubcategory/MenuSubcategory.connected.tsx` — импорт нового helper; **`onPress`** строки `open-filters`: вызов с `subcategoryId` / `subcategoryTitle`; убрать импорт **`navigateToHomeCategoryFiltersFromMenu`**, если больше не используется. |
+  | Опционально | `satib/navigation/navigateToHomeSubcategoriesFromMenu.test.ts` — мок **`rootNavigationRef`**, assert на **`dispatch`** + структуру nested params (по образцу других navigation unit-тестов в `satib/navigation/**`). |
+
+  ### Execution queue (строгий порядок — по одному пункту на `/build`)
+
+  1. [ ] **MS-HS-1** — Реализовать **`navigateToHomeSubcategoriesFromMenu`** (`APP_ROUTER.Home`, **`APP_ROUTER.HomeSubcategories`**, `categoryId` + `title`); JSDoc 1–2 строки: «из Menu stack в Home → лента подкатегории».
+  2. [ ] **MS-HS-2** — Подключить helper в **`MenuSubcategory.connected.tsx`**; **`useMemo` deps** обновить при необходимости (убрать неиспользуемые).
+  3. [ ] **MS-HS-3** *(опционально)* — Unit-тест на helper (**`jest.mock` `navigationRef`**).
+  4. [ ] **MS-HS-4** — Верификация: **`pnpm --dir satib test`** (таргетный файл или полный gate по правилам спринта); ручной smoke: Меню → Категории → лист → «Показать объявления» → лента **`HomeSubcategories`**, Back возвращает ожидаемо (уточнить: ожидается возврат в **Home** или в **меню** — как сейчас после `CommonActions.navigate` на другой таб; зафиксировать фактическое поведение RN, регрессий нет).
+
+  ### Verify / DoD
+
+  - Нет импортов **`expo-router`**; навигация только через **`rootNavigationRef` / `APP_ROUTER`**.
+  - Линтер/типы на изменённых файлах без новых ошибок.
+  - Строка UI **«Показать объявления»** без смены копирайта (Lingui не трогать, если текст тот же).
 
 - [x] **Lingui wave 2: `extraData` на оставшихся `FlatList` / `SectionList`** [task_id: `lingui-locale-list-extraData-wave2-2026-04-11`; Level 2] — **`/build` 2026-04-12**
   - **Полный план + таблица файлов + execution queue:** § **«План — LI18N wave 2»** выше (сразу под архивом `lingui-locale-realtime-reactivity`).
