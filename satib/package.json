@@ -36,6 +36,10 @@
     "eas:login": "eas login",
     "eas:logout": "eas logout",
     "eas:credentials": "eas credentials",
+    "translate:en": "node ./scripts/translate-locale.mjs ./locales/en.json 'ru|en'",
+    "translate:kk": "node ./scripts/translate-locale.mjs ./locales/kk.json 'ru|kk'",
+    "translate:uz": "node ./scripts/translate-locale.mjs ./locales/uz.json 'ru|uz'",
+    "translate:tg": "node ./scripts/translate-locale.mjs ./locales/tg.json 'ru|tg'",
     "eas:list": "eas build:list",
     "eas:whoami": "eas whoami",
     "eas:new-project": "eas project:init"
@@ -100,6 +104,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@lingui/cli": "^5.9.3",
+    "@lingui/format-json": "^5.9.5",
     "@testing-library/jest-native": "^5.4.3",
     "@testing-library/react-native": "^13.3.3",
     "@types/jest": "29.5.14",
@@ -119,6 +124,7 @@
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-native": "^5.0.0",
     "expo-mcp": "~0.2.4",
+    "gettext-parser": "^9.0.2",
     "husky": "^9.1.7",
     "jest-expo": "~55.0.15",
     "lint-staged": "^16.4.0",

@@ -1,6 +1,9 @@
+import { formatter } from "@lingui/format-json"
+
 module.exports = {
   locales: ['ru', 'en', 'uz', 'kk', 'tg'],
   sourceLocale: 'ru',
+  format: formatter({ style: 'lingui' }),
   catalogs: [
     {
       path: 'locales/{locale}',

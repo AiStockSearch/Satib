@@ -372,7 +372,11 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
   }, [rawItems, searchCriteria, selectedSortId]);
 
   const hasActiveSearch = useMemo(() => hasActiveSearchCriteria(searchCriteria), [searchCriteria]);
-  const searchSummaryText = useMemo(() => buildSearchSummary(i18n, searchCriteria), [i18n, searchCriteria]);
+  const searchSummaryText = useMemo(() => buildSearchSummary(i18n, searchCriteria), [
+    i18n,
+    i18n.locale,
+    searchCriteria,
+  ]);
 
   const viewProps = useMemo<PaymentsViewProps>(
     () => ({

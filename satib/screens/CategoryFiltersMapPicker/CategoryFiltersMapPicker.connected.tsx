@@ -2,6 +2,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useFocusEffect } from '@react-navigation/native';
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
+import * as Location from 'expo-location';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, Platform } from 'react-native';
 import YaMap from 'react-native-yamap';
@@ -22,11 +23,13 @@ import {
   createInitialMarkerCardStackVm,
   createInitialPinControllerState,
   getClusteredVisiblePins,
+  isCoordinateInBounds,
   resolveMapTopBarInputValue,
   normalizeMapSearchQuery,
   reduceMarkerCardStackVm,
   reducePinControllerState,
   resolveDeterministicGeocodeCandidate,
+  type MapGeocodePort,
   type MapLatLng,
   type MapLatLngBounds,
   type MapPinFlowMode,
@@ -59,7 +62,7 @@ import {
 } from './data/mapPickerListings';
 import { formatMapPickerPriceForDisplay } from './utils/mapPickerPriceDisplay';
 import { parseMapPickerCoordinates } from './utils/mapPickerCoordinates';
-import { createExpoMapPickerGeocodePort } from './data/createExpoMapPickerGeocodePort';
+import { formatReverseGeocodeAddressLabel } from './utils/reverseGeocodeAddress';
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'CategoryFiltersMapPicker'>;
 let isYandexMapInitialized = false;
@@ -413,12 +416,95 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
 
   const activeFiltersCount = params.activeFiltersCount ?? 0;
 
-  const geocodePort = useMemo(
-    () =>
-      createExpoMapPickerGeocodePort({
-        coordinateFallbackLabel: (latitude, longitude) =>
-          `${i18n._(t`Точка`)}: ${latitude.toFixed(6)}, ${longitude.toFixed(6)}`,
-      }),
+  const geocodePort = useMemo<MapGeocodePort>(
+    () => ({
+      searchByText: async (query, options) => {
+        const q = normalizeMapSearchQuery(query);
+        if (!q) return [];
+        const scope = options?.scope ?? 'city';
+        const candidates = Object.entries(MAP_PICKER_CITY_VIEW_BOUNDS)
+          .filter(([city]) => normalizeMapSearchQuery(city).includes(q))
+          .map(([city, bounds]) => {
+            const center = bounds
+              ? centerOfBounds(bounds)
+              : { latitude: MAP_PICKER_DEFAULT_LAT, longitude: MAP_PICKER_DEFAULT_LNG };
+            return {
+              id: city,
+              title: city,
+              latitude: center.latitude,
+              longitude: center.longitude,
+              precision: scope === 'city' ? ('city' as const) : ('house' as const),
+            };
+          });
+        if (candidates.length === 0 && (q.includes('ташкент') || q.includes('tashkent'))) {
+          candidates.push({
+            id: 'tashkent-fallback',
+            title: scope === 'city' ? 'Ташкент' : 'Ташкент, Амир Темур',
+            latitude: 41.3111,
+            longitude: 69.2797,
+            precision: scope === 'city' ? 'city' : 'house',
+          });
+        }
+        try {
+          const providerResults = await Location.geocodeAsync(query);
+          const byProvider = providerResults.map((item, index) => {
+            const latitude = Number(item.latitude);
+            const longitude = Number(item.longitude);
+            const rawItem = item as { city?: string; street?: string; name?: string };
+            const city = String(rawItem.city ?? '').trim();
+            const street = String(rawItem.street ?? '').trim();
+            const name = String(rawItem.name ?? '').trim();
+            const titleParts = scope === 'city' ? [city || query] : [city, street, name];
+            return {
+              id: `provider-${index}-${latitude}-${longitude}`,
+              title: titleParts.filter(Boolean).join(', ') || query.trim(),
+              subtitle: city || undefined,
+              latitude,
+              longitude,
+              precision: scope === 'city' ? ('city' as const) : ('house' as const),
+            };
+          });
+          if (options?.nearBounds) {
+            return byProvider
+              .filter((x) => isCoordinateInBounds(x.latitude, x.longitude, options.nearBounds!))
+              .slice(0, options?.limit ?? 5);
+          }
+          if (byProvider.length > 0) {
+            return byProvider.slice(0, options?.limit ?? 5);
+          }
+        } catch {
+          // Ignore provider geocode failure and use local fallback candidates.
+        }
+        return candidates.slice(0, options?.limit ?? 5);
+      },
+      reverseByCoordinate: async (latitude, longitude) => {
+        try {
+          const list = await Location.reverseGeocodeAsync({ latitude, longitude });
+          const first = list[0];
+          if (first) {
+            const addressLabel = formatReverseGeocodeAddressLabel(first);
+            if (addressLabel.length > 0) {
+              return {
+                addressLabel,
+                city: String(first.city ?? '').trim() || undefined,
+                district: String(first.district ?? '').trim() || undefined,
+                countryCode: String(first.isoCountryCode ?? '').trim().toUpperCase() || undefined,
+              };
+            }
+          }
+        } catch {
+          // Ignore provider failure and fallback to local heuristics.
+        }
+
+        const city = tryMatchCityByCoordinates(latitude, longitude);
+        if (city) {
+          return { addressLabel: city, city };
+        }
+        return {
+          addressLabel: `${i18n._(t`Точка`)}: ${latitude.toFixed(6)}, ${longitude.toFixed(6)}`,
+        };
+      },
+    }),
     [i18n, i18n.locale]
   );
 
