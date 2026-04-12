@@ -27,6 +27,9 @@ export type CtaButtonProps = {
   flex?: boolean;
   onPress: () => void;
   testID?: string;
+  /** Overrides the default accessibility label (visible `label` is still rendered). */
+  accessibilityLabel?: string;
+  accessibilityHint?: string;
   fullWidth?: boolean;
   disabled?: boolean;
   loading?: boolean;

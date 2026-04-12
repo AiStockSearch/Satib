@@ -12,6 +12,14 @@ export type CtaButtonColors = {
   disabledOpacity: number;
 };
 
+/**
+ * Maps Restyle theme colors + CTA variant to button surface, label, and loader tokens.
+ *
+ * Example:
+ * ```ts
+ * const v = getCtaButtonColors(theme.colors, 'primarySolid');
+ * ```
+ */
 export function getCtaButtonColors(
   colors: AppRestyleTheme['colors'],
   variant: CtaButtonVariant

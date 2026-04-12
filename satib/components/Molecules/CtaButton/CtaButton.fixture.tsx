@@ -6,6 +6,27 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { CtaButton } from './CtaButton';
 import { getModalIcon } from '@/components/Modal/assets';
 import type { AppRestyleTheme } from '@/theme';
+import { s } from '@/utils/scale';
+
+const styles = StyleSheet.create({
+  section: {
+    gap: s(10),
+  },
+});
+
+function CtaButtonFixtureSection({
+  testID,
+  children,
+}: {
+  testID: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <View style={styles.section} testID={testID}>
+      {children}
+    </View>
+  );
+}
 
 export default {
   AllVariants: () => {
@@ -14,8 +35,8 @@ export default {
       () =>
         StyleSheet.create({
           content: {
-            padding: 16,
-            gap: 16,
+            padding: s(16),
+            gap: s(16),
             backgroundColor: theme.colors.backgroundSurface,
           },
         }),
@@ -32,7 +53,7 @@ export default {
         contentContainerStyle={allVariantsScrollContentStyle.content}
         testID='ctaButton.allVariants'
       >
-        <View style={styles.section}>
+        <CtaButtonFixtureSection testID='ctaButton.section.filters'>
           <CtaButton
             label='Фильтры'
             onPress={() => undefined}
@@ -46,9 +67,9 @@ export default {
             leftSlot={<IconEllipsis size={20} color={theme.colors.figmaTextInverse} />}
             disabled
           />
-        </View>
+        </CtaButtonFixtureSection>
 
-        <View style={styles.section}>
+        <CtaButtonFixtureSection testID='ctaButton.section.replyS'>
           <CtaButton
             label='Ответить (size s)'
             onPress={() => undefined}
@@ -64,33 +85,33 @@ export default {
             leftSlot={<IconTextBubble size={18} color={theme.colors.figmaTextSecondary} />}
             disabled
           />
-        </View>
+        </CtaButtonFixtureSection>
 
-        <View style={styles.section}>
+        <CtaButtonFixtureSection testID='ctaButton.section.primarySolid'>
           <CtaButton label='primarySolid' onPress={() => undefined} variant='primarySolid' />
           <CtaButton label='primarySolid loading' onPress={() => undefined} variant='primarySolid' loading />
           <CtaButton label='primarySolid disabled' onPress={() => undefined} variant='primarySolid' disabled />
-        </View>
+        </CtaButtonFixtureSection>
 
-        <View style={styles.section}>
+        <CtaButtonFixtureSection testID='ctaButton.section.successSolid'>
           <CtaButton label='successSolid' onPress={() => undefined} variant='successSolid' />
           <CtaButton label='successSolid loading' onPress={() => undefined} variant='successSolid' loading />
           <CtaButton label='successSolid disabled' onPress={() => undefined} variant='successSolid' disabled />
-        </View>
+        </CtaButtonFixtureSection>
 
-        <View style={styles.section}>
+        <CtaButtonFixtureSection testID='ctaButton.section.dangerSolid'>
           <CtaButton label='dangerSolid' onPress={() => undefined} variant='dangerSolid' />
           <CtaButton label='dangerSolid loading' onPress={() => undefined} variant='dangerSolid' loading />
           <CtaButton label='dangerSolid disabled' onPress={() => undefined} variant='dangerSolid' disabled />
-        </View>
+        </CtaButtonFixtureSection>
 
-        <View style={styles.section}>
+        <CtaButtonFixtureSection testID='ctaButton.section.neutralSolid'>
           <CtaButton label='neutralSolid' onPress={() => undefined} variant='neutralSolid' />
           <CtaButton label='neutralSolid loading' onPress={() => undefined} variant='neutralSolid' loading />
           <CtaButton label='neutralSolid disabled' onPress={() => undefined} variant='neutralSolid' disabled />
-        </View>
+        </CtaButtonFixtureSection>
 
-        <View style={styles.section}>
+        <CtaButtonFixtureSection testID='ctaButton.section.primarySubtle'>
           <CtaButton label='primarySubtle' onPress={() => undefined} variant='primarySubtle' />
           <CtaButton
             label='primarySubtle + icon'
@@ -100,9 +121,9 @@ export default {
           />
           <CtaButton label='primarySubtle loading' onPress={() => undefined} variant='primarySubtle' loading />
           <CtaButton label='primarySubtle disabled' onPress={() => undefined} variant='primarySubtle' disabled />
-        </View>
+        </CtaButtonFixtureSection>
 
-        <View style={styles.section}>
+        <CtaButtonFixtureSection testID='ctaButton.section.tertiarySolid'>
           <CtaButton label='tertiarySolid' onPress={() => undefined} variant='tertiarySolid' />
           <CtaButton
             label='tertiarySolid + icon'
@@ -112,9 +133,9 @@ export default {
           />
           <CtaButton label='tertiarySolid loading' onPress={() => undefined} variant='tertiarySolid' loading />
           <CtaButton label='tertiarySolid disabled' onPress={() => undefined} variant='tertiarySolid' disabled />
-        </View>
+        </CtaButtonFixtureSection>
 
-        <View style={styles.section}>
+        <CtaButtonFixtureSection testID='ctaButton.section.dangerSubtle'>
           <CtaButton label='dangerSubtle' onPress={() => undefined} variant='dangerSubtle' />
           <CtaButton
             label='dangerSubtle + icon'
@@ -124,23 +145,23 @@ export default {
           />
           <CtaButton label='dangerSubtle loading' onPress={() => undefined} variant='dangerSubtle' loading />
           <CtaButton label='dangerSubtle disabled' onPress={() => undefined} variant='dangerSubtle' disabled />
-        </View>
+        </CtaButtonFixtureSection>
 
-        <View style={styles.section}>
+        <CtaButtonFixtureSection testID='ctaButton.section.linkPrimary'>
           <CtaButton label='linkPrimary' onPress={() => undefined} variant='linkPrimary' />
           <CtaButton label='linkPrimary loading' onPress={() => undefined} variant='linkPrimary' loading />
           <CtaButton label='linkPrimary disabled' onPress={() => undefined} variant='linkPrimary' disabled />
-        </View>
+        </CtaButtonFixtureSection>
 
-        <View style={styles.section}>
+        <CtaButtonFixtureSection testID='ctaButton.section.linkDanger'>
           <CtaButton label='linkDanger' onPress={() => undefined} variant='linkDanger' />
           <CtaButton label='linkDanger loading' onPress={() => undefined} variant='linkDanger' loading />
           <CtaButton label='linkDanger disabled' onPress={() => undefined} variant='linkDanger' disabled />
-        </View>
+        </CtaButtonFixtureSection>
 
-        <View style={styles.section}>
+        <CtaButtonFixtureSection testID='ctaButton.section.sizeL'>
           <CtaButton label='Size L primarySolid' onPress={() => undefined} variant='primarySolid' size='l' />
-        </View>
+        </CtaButtonFixtureSection>
       </ScrollView>
     );
   },
@@ -253,10 +274,3 @@ export default {
     );
   },
 };
-
-const styles = StyleSheet.create({
-  section: {
-    gap: 10,
-  },
-});
-

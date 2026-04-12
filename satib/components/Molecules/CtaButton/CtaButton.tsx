@@ -11,6 +11,9 @@ import { getCtaButtonColors } from './ctaButtonCatalog';
 
 const DEFAULT_TEST_ID = 'cta-button';
 
+/**
+ * Layout and typography tokens for a given `CtaButtonSize` (heights, padding, spinner).
+ */
 function getSizeTokens(size: CtaButtonSize) {
   switch (size) {
     case 's':
@@ -86,6 +89,9 @@ function createBaseStyles() {
       alignItems: 'center',
       justifyContent: 'center',
     },
+    labelContainerWithSlots: {
+      flexGrow: 0,
+    },
     label: {
       textAlign: 'center',
       lineHeight: vs(14),
@@ -99,6 +105,8 @@ export function CtaButton({
   flex = false,
   onPress,
   testID = DEFAULT_TEST_ID,
+  accessibilityLabel,
+  accessibilityHint,
   disabled = false,
   loading = false,
   variant = 'primarySolid',
@@ -168,10 +176,13 @@ export function CtaButton({
 
   const resolvedLabelColor = isDisabled ? v.labelDisabled : v.label;
   const resolvedLoaderTrack = v.loaderTrack;
+  const activityIndicatorExtraProps = resolvedLoaderTrack ? { trackColor: resolvedLoaderTrack } : {};
 
   return (
     <Pressable
       accessibilityRole='button'
+      accessibilityLabel={accessibilityLabel}
+      accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled: isDisabled, busy: loading }}
       disabled={isDisabled}
       onPress={onPress}
@@ -198,13 +209,18 @@ export function CtaButton({
                   testID={`${testID}.loader`}
                   color={resolvedLabelColor}
                   size={sizeTokens.spinnerSize}
-                  {...(resolvedLoaderTrack ? { trackColor: resolvedLoaderTrack } : {})}
+                  {...activityIndicatorExtraProps}
                 />
               ) : (
                 leftSlot ?? null
               )}
             </View> : null}
-            <View style={baseStyles.labelContainer}>
+            <View
+              style={[
+                baseStyles.labelContainer,
+                loading || leftSlot || rightSlot ? baseStyles.labelContainerWithSlots : undefined,
+              ]}
+            >
               <Typography
                 variant={sizeTokens.labelVariant}
                 weight={sizeTokens.labelWeight}

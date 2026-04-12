@@ -40,5 +40,17 @@ describe('CtaButton', () => {
     fireEvent.press(getByTestId('cta-loading'));
     expect(onPress).toHaveBeenCalledTimes(0);
   });
+
+  it('forwards accessibilityLabel to the pressable', () => {
+    const { getByLabelText } = renderWithRestyle(
+      <CtaButton
+        label='Visible'
+        onPress={() => undefined}
+        testID='cta-a11y'
+        accessibilityLabel='Submit form'
+      />
+    );
+    expect(getByLabelText('Submit form')).toBeTruthy();
+  });
 });
 
