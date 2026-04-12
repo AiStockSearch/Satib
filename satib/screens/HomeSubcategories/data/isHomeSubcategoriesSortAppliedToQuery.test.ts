@@ -2,11 +2,14 @@ import { isHomeSubcategoriesSortAppliedToQuery } from './isHomeSubcategoriesSort
 
 describe('isHomeSubcategoriesSortAppliedToQuery', () => {
   it.each([
-    ['new', true],
-    ['old', true],
+    ['date_desc', true],
+    ['date_asc', true],
+    ['popular', true],
     ['reset', false],
     ['unknown', false],
     ['', false],
+    ['new', false],
+    ['old', false],
   ] as const)('for %j returns %s', (sortId, expected) => {
     expect(isHomeSubcategoriesSortAppliedToQuery(sortId)).toBe(expected);
   });

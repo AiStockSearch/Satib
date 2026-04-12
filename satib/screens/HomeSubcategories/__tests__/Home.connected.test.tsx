@@ -20,6 +20,8 @@ jest.mock('@react-navigation/native', () => {
       canGoBack: () => mockCanGoBack(),
       goBack: () => mockGoBack(),
     }),
+    /** `useFocusEffect` требует `NavigationContainer`; в юнит-тестах достаточно no-op. */
+    useFocusEffect: () => {},
   };
 });
 
@@ -81,8 +83,9 @@ jest.mock('../hooks', () => ({
       nextNotificationLabel: 'Следующее уведомление',
     },
     sortModalOptions: [
-      { id: 'new', label: 'Новые' },
-      { id: 'old', label: 'Старые' },
+      { id: 'date_desc', label: 'Сначала новые' },
+      { id: 'date_asc', label: 'Сначала старые' },
+      { id: 'popular', label: 'Популярные' },
       { id: 'reset', label: 'Сбросить' },
     ],
   }),

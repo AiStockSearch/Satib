@@ -6,12 +6,7 @@ import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
 import { useHomeAdsData } from '../data/useHomeAdsData';
 import { useHomeSubcategoriesCategoriesData } from '../data/useHomeSubcategoriesCategoriesData';
 import { HOME_ACCORDION_LIMIT } from '../constants/homeLimits';
-import type {
-  HomeBackendCopy,
-  HomeBackendViewModelResult,
-  HomeSectionItem,
-  HomeViewModel,
-} from '../HomeSubcategories.types';
+import type { HomeBackendCopy, HomeBackendViewModelResult, HomeViewModel } from '../HomeSubcategories.types';
 
 export type UseHomeBackendViewModelInput = HomeBackendCopy & {
   /** Родительская категория с главной (дети — субкатегории на этом экране). */
@@ -21,16 +16,6 @@ export type UseHomeBackendViewModelInput = HomeBackendCopy & {
   /** Фильтры ленты из `CategoryFilters` / сохранённого поиска. */
   listFilterParams?: SearchAdsFilterParams;
 };
-
-function toSortedItems(items: HomeSectionItem[], copy: UseHomeBackendViewModelInput): HomeSectionItem[] {
-  switch (copy.sortId) {
-  case 'new':
-    return [...items].sort((a, b) => b.title.localeCompare(a.title));
-  case 'old':
-    return [...items].sort((a, b) => a.title.localeCompare(b.title));
-  }
-  return items;
-}
 
 export function useHomeBackendViewModel(copy: UseHomeBackendViewModelInput): HomeBackendViewModelResult {
   const settings = useSatibRuntimeSettings();
@@ -57,7 +42,7 @@ export function useHomeBackendViewModel(copy: UseHomeBackendViewModelInput): Hom
       featuredTitle: copy.vmCopy.featuredTitle,
       featuredItems: adsData.featuredItems,
       recommendationsTitle: copy.vmCopy.recommendationsTitle,
-      recommendationsItems: toSortedItems(adsData.recommendationsItems, copy)
+      recommendationsItems: adsData.recommendationsItems
     };
   }, [
     accordionVisibleCap,

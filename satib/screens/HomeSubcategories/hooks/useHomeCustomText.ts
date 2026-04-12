@@ -2,7 +2,10 @@ import React from 'react';
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
-import { HOME_SUBCATEGORIES_SORT_MODAL_RESET_ID } from '../HomeSubcategories.constants';
+import {
+  HOME_SUBCATEGORIES_SORT_MODAL_POPULAR_ID,
+  HOME_SUBCATEGORIES_SORT_MODAL_RESET_ID,
+} from '../HomeSubcategories.constants';
 import type { HomeCustomText } from '../HomeSubcategories.types';
 
 export function useHomeCustomText(): HomeCustomText {
@@ -59,8 +62,9 @@ export function useHomeCustomText(): HomeCustomText {
         nextNotificationLabel: i18n._(t`Следующее уведомление`),
       },
       sortModalOptions: [
-        { id: 'new', label: i18n._(t`По алфавиту в обратном порядке`) },
-        { id: 'old', label: i18n._(t`По алфавиту`) },
+        { id: 'date_desc', label: i18n._(t`Сначала новые`) },
+        { id: 'date_asc', label: i18n._(t`Сначала старые`) },
+        { id: HOME_SUBCATEGORIES_SORT_MODAL_POPULAR_ID, label: i18n._(t`Популярные`) },
         { id: HOME_SUBCATEGORIES_SORT_MODAL_RESET_ID, label: i18n._(t`Сбросить`) },
       ],
     }),

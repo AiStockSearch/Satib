@@ -986,7 +986,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        47
+        50
       ]
     ],
     "translation": "Бесплатно"
@@ -1823,7 +1823,6 @@
     "translation": "Выберите"
   },
   "x66Hnf": {
-    "translation": "Выберите город",
     "message": "Выберите город",
     "placeholders": {},
     "comments": [],
@@ -1832,7 +1831,8 @@
         "screens/MenuLocation/MenuLocation.connected.tsx",
         81
       ]
-    ]
+    ],
+    "translation": "Выберите город"
   },
   "UK39Uk": {
     "message": "Выберите значение",
@@ -1899,7 +1899,6 @@
     "translation": "Выберите минимум 3 фото"
   },
   "w/ifBb": {
-    "translation": "Выберите регион",
     "message": "Выберите регион",
     "placeholders": {},
     "comments": [],
@@ -1908,7 +1907,8 @@
         "screens/MenuLocation/MenuLocation.connected.tsx",
         80
       ]
-    ]
+    ],
+    "translation": "Выберите регион"
   },
   "Qs5dG0": {
     "message": "Выберите способ оплаты",
@@ -1935,7 +1935,6 @@
     "translation": "Выберите способ пополнения"
   },
   "Kqn4OU": {
-    "translation": "Выберите страну",
     "message": "Выберите страну",
     "placeholders": {},
     "comments": [],
@@ -1944,10 +1943,10 @@
         "screens/MenuLocation/MenuLocation.connected.tsx",
         79
       ]
-    ]
+    ],
+    "translation": "Выберите страну"
   },
   "hpyT3l": {
-    "translation": "Выберите страну, регион и город — объявления на экране категорий будут фильтроваться по городу (локально на устройстве).",
     "message": "Выберите страну, регион и город — объявления на экране категорий будут фильтроваться по городу (локально на устройстве).",
     "placeholders": {},
     "comments": [],
@@ -1956,7 +1955,8 @@
         "screens/MenuLocation/MenuLocation.connected.tsx",
         48
       ]
-    ]
+    ],
+    "translation": "Выберите страну, регион и город — объявления на экране категорий будут фильтроваться по городу (локально на устройстве)."
   },
   "8VttKS": {
     "message": "Выберите хотя бы одну причину",
@@ -2097,7 +2097,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        35
+        38
       ]
     ],
     "translation": "Главная"
@@ -2297,7 +2297,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        38
+        41
       ]
     ],
     "translation": "Для вас"
@@ -2413,7 +2413,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        22
+        25
       ]
     ],
     "translation": "Добавьте объявление"
@@ -2457,7 +2457,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        45
+        48
       ]
     ],
     "translation": "Договорная"
@@ -2697,7 +2697,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        18
+        21
       ],
       [
         "screens/Notifications/hooks/useNotificationsScreenCopy.ts",
@@ -2721,7 +2721,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        52
+        55
       ]
     ],
     "translation": "Загрузка…"
@@ -2841,7 +2841,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        55
+        58
       ],
       [
         "screens/Notifications/hooks/useNotificationsScreenCopy.ts",
@@ -3031,7 +3031,6 @@
     "translation": "Изменить контактные данные"
   },
   "hbhEIV": {
-    "translation": "Изменить местоположение",
     "message": "Изменить местоположение",
     "placeholders": {},
     "comments": [],
@@ -3040,7 +3039,8 @@
         "screens/MenuLocation/MenuLocation.connected.tsx",
         149
       ]
-    ]
+    ],
+    "translation": "Изменить местоположение"
   },
   "MSYYL/": {
     "message": "Имя",
@@ -3949,7 +3949,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        24
+        27
       ],
       [
         "wrapper/AppHeader/AppHeader.tsx",
@@ -4229,7 +4229,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        20
+        23
       ],
       [
         "screens/Notifications/hooks/useNotificationsScreenCopy.ts",
@@ -4965,7 +4965,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        50
+        53
       ]
     ],
     "translation": "Новое уведомление"
@@ -5021,7 +5021,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        23
+        26
       ]
     ],
     "translation": "Новые объявления появятся позже в этом разделе после модерации и утверждения"
@@ -5129,7 +5129,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        46
+        49
       ]
     ],
     "translation": "Обмен"
@@ -5185,7 +5185,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        42
+        45
       ]
     ],
     "translation": "Объявление"
@@ -5645,7 +5645,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        51
+        54
       ]
     ],
     "translation": "Откройте список уведомлений, чтобы увидеть детали."
@@ -6065,7 +6065,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        54
+        57
       ]
     ],
     "translation": "Перейти в ленту"
@@ -6188,7 +6188,8 @@
         63
       ]
     ],
-    "translation": "По алфавиту"
+    "translation": "По алфавиту",
+    "obsolete": true
   },
   "WJMuug": {
     "message": "По алфавиту в обратном порядке",
@@ -6200,7 +6201,8 @@
         62
       ]
     ],
-    "translation": "По алфавиту в обратном порядке"
+    "translation": "По алфавиту в обратном порядке",
+    "obsolete": true
   },
   "CrmCHR": {
     "message": "Повторить",
@@ -6261,7 +6263,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        36
+        39
       ]
     ],
     "translation": "Подборки по категориям и рекомендации"
@@ -6421,7 +6423,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        14
+        17
       ],
       [
         "wrapper/AppHeader/AppHeader.tsx",
@@ -6577,7 +6579,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        15
+        18
       ],
       [
         "screens/MenuLocation/MenuLocation.connected.tsx",
@@ -6613,7 +6615,7 @@
     "origin": [
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        25
+        28
       ]
     ],
     "translation": "Пока нет объявлений в этой категории"
@@ -6785,7 +6787,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        53
+        56
       ]
     ],
     "translation": "Получаем текст уведомления…"
@@ -7013,7 +7015,7 @@
     "origin": [
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        27
+        30
       ]
     ],
     "translation": "Попробуйте изменить фильтры или вернитесь позже — новые объявления появятся после модерации."
@@ -7030,6 +7032,18 @@
     ],
     "translation": "Попробуйте снова через несколько секунд"
   },
+  "UetcoO": {
+    "translation": "Популярные",
+    "message": "Популярные",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
+        67
+      ]
+    ]
+  },
   "JJy/kX": {
     "message": "Популярные предложения",
     "placeholders": {},
@@ -7041,7 +7055,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        37
+        40
       ]
     ],
     "translation": "Популярные предложения"
@@ -7173,7 +7187,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        58
+        61
       ]
     ],
     "translation": "Предыдущее уведомление"
@@ -7822,7 +7836,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        39
+        42
       ]
     ],
     "translation": "Рекомендации для вас"
@@ -7903,7 +7917,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        64
+        68
       ],
       [
         "screens/MenuLocation/MenuLocation.connected.tsx",
@@ -8119,7 +8133,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        59
+        62
       ]
     ],
     "translation": "Следующее уведомление"
@@ -8224,6 +8238,30 @@
     ],
     "translation": "Сначала выберите полный путь категории"
   },
+  "YWHbnd": {
+    "translation": "Сначала новые",
+    "message": "Сначала новые",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
+        65
+      ]
+    ]
+  },
+  "OSsUt6": {
+    "translation": "Сначала старые",
+    "message": "Сначала старые",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
+        66
+      ]
+    ]
+  },
   "4z45I5": {
     "message": "Создайте объявление и оно появится здесь",
     "placeholders": {},
@@ -8299,7 +8337,7 @@
     "origin": [
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        31
+        34
       ]
     ],
     "translation": "Сортировать"
@@ -8487,7 +8525,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        43
+        46
       ]
     ],
     "translation": "Срочно"
@@ -8711,7 +8749,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        44
+        47
       ]
     ],
     "translation": "Топ"
@@ -9295,7 +9333,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        32
+        35
       ]
     ],
     "translation": "Фильтры"

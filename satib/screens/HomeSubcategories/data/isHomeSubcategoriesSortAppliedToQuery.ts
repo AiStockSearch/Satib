@@ -1,11 +1,13 @@
+import { mapHomeSubcategoriesSortIdToPublicSort } from './mapHomeSubcategoriesSortIdToPublicSort';
+
 /**
  * `true`, если выбранная сортировка должна уйти в backend как непустой query-параметр `sort`.
- * Синхронизировать с `useHomeAdsData`: `new` → date_desc, `old` → date_asc; `null`/reset — без сортировки.
+ * Канон — `mapHomeSubcategoriesSortIdToPublicSort` (должен совпадать с `useHomeAdsData`).
  *
  * @example
- * isHomeSubcategoriesSortAppliedToQuery('new') // true
+ * isHomeSubcategoriesSortAppliedToQuery('date_desc') // true
  * isHomeSubcategoriesSortAppliedToQuery(null) // false
  */
 export function isHomeSubcategoriesSortAppliedToQuery(sortId: string | null | undefined): boolean {
-  return sortId === 'new' || sortId === 'old';
+  return mapHomeSubcategoriesSortIdToPublicSort(sortId) != null;
 }

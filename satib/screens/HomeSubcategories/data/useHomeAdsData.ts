@@ -4,6 +4,7 @@ import { useCallback, useMemo } from 'react';
 import { adsApi } from '@/api/ads';
 import { stableSearchAdsFilterKey, type SearchAdsFilterParams } from '@/api/ads/buildSearchAdsFilterParams';
 
+import { mapHomeSubcategoriesSortIdToPublicSort } from './mapHomeSubcategoriesSortIdToPublicSort';
 import type { HomeAdsMapperCopy, HomeSectionItem } from '../HomeSubcategories.types';
 import { HOME_ACCORDION_LIMIT, HOME_ADS_LIMIT, HOME_FEATURED_LIMIT } from '../constants/homeLimits';
 import { mapAdToHomeItem } from '../domain';
@@ -15,7 +16,7 @@ export type UseHomeAdsDataOptions = {
   copy: HomeAdsMapperCopy;
   /** Область ленты: объявления внутри выбранной категории (экран субкатегорий). */
   scopeCategoryId?: string;
-  /** Идентификатор сортировки/фильтра из SortingModal (client-side до появления backend параметров). */
+  /** Идентификатор сортировки из SortingModal → `sort` query через `mapHomeSubcategoriesSortIdToPublicSort`. */
   sortId?: string;
   /** Фильтры из сохранённого поиска (CategoryFilters) — уходят в query + в queryKey. */
   listFilterParams?: SearchAdsFilterParams;
@@ -47,11 +48,7 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
 
   const adsFilterKey = useMemo(() => stableSearchAdsFilterKey(listFilterParams), [listFilterParams]);
 
-  const backendSort = useMemo((): 'date_desc' | 'date_asc' | undefined => {
-    if (sortId === 'new') return 'date_desc';
-    if (sortId === 'old') return 'date_asc';
-    return undefined;
-  }, [sortId]);
+  const backendSort = useMemo(() => mapHomeSubcategoriesSortIdToPublicSort(sortId), [sortId]);
 
   const featuredQuery = useQuery({
     queryKey: scopeCategoryId
