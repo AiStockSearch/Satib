@@ -2,6 +2,8 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useCallback, useMemo } from 'react';
 
+import { MARKETING_MAP_DEMO_MOSCOW_CENTER } from '@/components/Organisms/Marketing/MarketingMapBlock/marketingMapPreview.constants';
+import { useMarketingMapYandexInit } from '@/hooks/useMarketingMapYandexInit';
 import type { AppStackParamList } from '@/navigation/types';
 
 import { OurCompanyView } from './OurCompany.screen';
@@ -10,6 +12,8 @@ import type { OurCompanyViewModel } from './OurCompany.types';
 type Props = NativeStackScreenProps<AppStackParamList, 'OurCompany'>;
 
 export function OurCompanyScreen({ navigation }: Props) {
+  const useYandexMap = useMarketingMapYandexInit();
+
   const onPressBack = useCallback(() => {
     if (navigation.canGoBack()) {
       navigation.goBack();
@@ -50,8 +54,11 @@ export function OurCompanyScreen({ navigation }: Props) {
         { label: 'Главный бухгалтер', value: 'Базротер Татьяна Васильевна' },
       ],
       mapCaption: 'Москва • Россия',
+      useYandexMap,
+      mapLatitude: MARKETING_MAP_DEMO_MOSCOW_CENTER.latitude,
+      mapLongitude: MARKETING_MAP_DEMO_MOSCOW_CENTER.longitude,
     };
-  }, []);
+  }, [useYandexMap]);
 
   return <OurCompanyView vm={vm} onPressBack={onPressBack} />;
 }

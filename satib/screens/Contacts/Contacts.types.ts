@@ -8,6 +8,9 @@ export type ContactsViewModel = {
     items: MarketingContactsBlockProps['items'];
   };
   mapCaption: string;
+  useYandexMap: boolean;
+  mapLatitude?: number;
+  mapLongitude?: number;
 };
 
 export type ContactsHandlers = {

@@ -24,6 +24,7 @@ export const contactsIntegrationVm: ContactsViewModel = {
     ],
   },
   mapCaption: 'Москва • Россия',
+  useYandexMap: false,
 };
 
 function WithProviders({ children }: React.PropsWithChildren) {

@@ -4,6 +4,10 @@ export type OurCompanyViewModel = {
   requisitesTitle: string;
   requisitesRows: MarketingRequisitesRow[];
   mapCaption: string;
+  /** When `useYandexMap` and both coordinates are finite, `MarketingMapBlock` shows `YaMap`. */
+  useYandexMap: boolean;
+  mapLatitude?: number;
+  mapLongitude?: number;
 };
 
 export type OurCompanyHandlers = {

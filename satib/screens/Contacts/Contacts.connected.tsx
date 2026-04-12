@@ -4,6 +4,8 @@ import { useLingui } from '@lingui/react';
 import { t } from '@lingui/macro';
 import { Linking } from 'react-native';
 
+import { MARKETING_MAP_DEMO_MOSCOW_CENTER } from '@/components/Organisms/Marketing/MarketingMapBlock/marketingMapPreview.constants';
+import { useMarketingMapYandexInit } from '@/hooks/useMarketingMapYandexInit';
 import type { AppStackParamList } from '@/navigation/types';
 import { useExternalBrowserFlow } from '@/hooks/useExternalBrowserFlow';
 
@@ -14,6 +16,7 @@ type Props = NativeStackScreenProps<AppStackParamList, 'Contacts'>;
 
 export function ContactsScreen({ navigation }: Props) {
   const { i18n } = useLingui();
+  const useYandexMap = useMarketingMapYandexInit();
   const { openExternalUrls } = useExternalBrowserFlow({
     onReturn: () => undefined,
     onFailure: () => undefined,
@@ -48,8 +51,11 @@ export function ContactsScreen({ navigation }: Props) {
         ],
       },
       mapCaption: i18n._(t`Москва • Россия`),
+      useYandexMap,
+      mapLatitude: MARKETING_MAP_DEMO_MOSCOW_CENTER.latitude,
+      mapLongitude: MARKETING_MAP_DEMO_MOSCOW_CENTER.longitude,
     };
-  }, [i18n, i18n.locale]);
+  }, [i18n, i18n.locale, useYandexMap]);
 
   const onPressContactRow = useCallback<ContactsHandlers['onPressContactRow']>(
     (label) => {

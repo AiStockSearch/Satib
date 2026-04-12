@@ -35,6 +35,7 @@ export const OurCompanyContent = memo(function OurCompanyContent({
   return (
     <ScrollView
       bounces={false}
+      nestedScrollEnabled
       contentContainerStyle={[styles.contentContainer, themed.scrollCanvas, { paddingTop: insets.top }]}
       showsVerticalScrollIndicator={false}
     >
@@ -61,7 +62,13 @@ export const OurCompanyContent = memo(function OurCompanyContent({
         testID='our-company-requisites-block'
       />
       <View style={styles.mapWrap}>
-        <MarketingMapBlock caption={vm.mapCaption} />
+        <MarketingMapBlock
+          caption={vm.mapCaption}
+          testID='our-company-marketing-map'
+          useYandexMap={vm.useYandexMap}
+          latitude={vm.mapLatitude}
+          longitude={vm.mapLongitude}
+        />
       </View>
       <LegalFooter />
     </ScrollView>

@@ -35,7 +35,11 @@ export type AboutViewModel = {
 
   map: {
     caption: string;
+    mapLatitude?: number;
+    mapLongitude?: number;
   };
+
+  useYandexMap: boolean;
 
   footer: {
     legalText: string;

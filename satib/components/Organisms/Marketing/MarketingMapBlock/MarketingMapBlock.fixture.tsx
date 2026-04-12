@@ -16,5 +16,14 @@ export default {
   LongTextMultiline: () => (
     <MarketingMapBlock caption="Москва, Россия • Центральный офис • Пример длинной подписи под картой" />
   ),
+  YandexPreview: () => (
+    <MarketingMapBlock
+      caption="Москва • Россия"
+      testID="cosmos-marketing-map-yandex"
+      useYandexMap
+      latitude={55.755826}
+      longitude={37.6172968}
+    />
+  ),
 };
 

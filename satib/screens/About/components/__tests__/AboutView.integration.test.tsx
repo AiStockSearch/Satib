@@ -49,6 +49,7 @@ const vm: AboutViewModel = {
     items: [{ type: 'phone', label: 'Телефон', value: '+998' }],
   },
   map: { caption: 'Москва • Россия' },
+  useYandexMap: false,
   footer: { legalText: 'Legal', telegramLabel: 'Telegram', instagramLabel: 'Instagram' },
 };
 

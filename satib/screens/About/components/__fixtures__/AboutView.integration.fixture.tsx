@@ -43,6 +43,7 @@ const baseVm: AboutViewModel = {
   map: {
     caption: 'Москва • Россия',
   },
+  useYandexMap: false,
   footer: {
     legalText: 'Legal',
     telegramLabel: 'Telegram',

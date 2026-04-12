@@ -1,6 +1,8 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useCallback, useMemo } from 'react';
 
+import { MARKETING_MAP_DEMO_MOSCOW_CENTER } from '@/components/Organisms/Marketing/MarketingMapBlock/marketingMapPreview.constants';
+import { useMarketingMapYandexInit } from '@/hooks/useMarketingMapYandexInit';
 import type { AppStackParamList } from '@/navigation/types';
 import { useExternalBrowserFlow } from '@/hooks/useExternalBrowserFlow';
 import { APP_ROUTER } from '@/constants/ROUTER';
@@ -14,6 +16,7 @@ type Props = NativeStackScreenProps<AppStackParamList, 'About'>;
 
 export function AboutScreen({ navigation }: Props) {
   const copy = useAboutCustomText();
+  const useYandexMap = useMarketingMapYandexInit();
   const { openExternalUrls } = useExternalBrowserFlow({
     onReturn: () => undefined,
     onFailure: () => undefined,
@@ -112,14 +115,17 @@ export function AboutScreen({ navigation }: Props) {
       },
       map: {
         caption: copy.mapCaption,
+        mapLatitude: MARKETING_MAP_DEMO_MOSCOW_CENTER.latitude,
+        mapLongitude: MARKETING_MAP_DEMO_MOSCOW_CENTER.longitude,
       },
+      useYandexMap,
       footer: {
         legalText: copy.footerLegalText,
         telegramLabel: copy.footerTelegramLabel,
         instagramLabel: copy.footerInstagramLabel,
       },
     };
-  }, [copy]);
+  }, [copy, useYandexMap]);
 
   const onPressContactRow = (type: 'phone' | 'email' | 'address') => {
     switch (type) {

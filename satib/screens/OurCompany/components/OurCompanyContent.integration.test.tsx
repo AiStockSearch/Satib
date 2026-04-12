@@ -36,6 +36,7 @@ const baseVm: OurCompanyViewModel = {
     { label: 'ИНН', value: '9701048328' },
   ],
   mapCaption: 'Москва • Россия',
+  useYandexMap: false,
 };
 
 describe('OurCompanyContent (integration)', () => {

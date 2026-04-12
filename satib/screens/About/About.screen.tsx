@@ -43,6 +43,7 @@ export const AboutView = memo(function AboutView({
   return (
     <ScrollView
       bounces={false}
+      nestedScrollEnabled
       contentContainerStyle={styles.content}
       showsVerticalScrollIndicator={false}
     >
@@ -76,7 +77,13 @@ export const AboutView = memo(function AboutView({
         handlePressRow={onPressContactRow}
       />
 
-      <MarketingMapBlock caption={vm.map.caption} />
+      <MarketingMapBlock
+        caption={vm.map.caption}
+        testID='about-marketing-map'
+        useYandexMap={vm.useYandexMap}
+        latitude={vm.map.mapLatitude}
+        longitude={vm.map.mapLongitude}
+      />
 
       <LegalFooter />
     </ScrollView>
