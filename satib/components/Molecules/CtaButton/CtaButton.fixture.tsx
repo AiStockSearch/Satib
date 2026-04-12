@@ -1,3 +1,7 @@
+/**
+ * Cosmos: фикстура лежит рядом с `CtaButton.tsx` — `cosmos.imports.ts` (автоген) ссылается на этот путь.
+ * «Pressed» проверяется жестом в симуляторе; дубликаты *Pressed убраны из карты фикстур.
+ */
 import React, { useMemo } from 'react';
 
 import { useTheme } from '@shopify/restyle';
@@ -166,47 +170,38 @@ export default {
     );
   },
   PrimarySolid: () => <CtaButton label='Сохранить' onPress={() => undefined} variant='primarySolid' />,
-  PrimarySolidPressed: () => <CtaButton label='Сохранить' onPress={() => undefined} variant='primarySolid' />,
   PrimarySolidLoading: () => <CtaButton label='Сохраняем…' onPress={() => undefined} variant='primarySolid' loading />,
   PrimarySolidDisabled: () => <CtaButton label='Сохранить' onPress={() => undefined} variant='primarySolid' disabled />,
 
   SuccessSolid: () => <CtaButton label='Пополнить кошелёк' onPress={() => undefined} variant='successSolid' />,
-  SuccessSolidPressed: () => <CtaButton label='Пополнить кошелёк' onPress={() => undefined} variant='successSolid' />,
   SuccessSolidLoading: () => <CtaButton label='Обрабатываем…' onPress={() => undefined} variant='successSolid' loading />,
   SuccessSolidDisabled: () => <CtaButton label='Пополнить кошелёк' onPress={() => undefined} variant='successSolid' disabled />,
 
   DangerSolid: () => <CtaButton label='Выйти' onPress={() => undefined} variant='dangerSolid' />,
-  DangerSolidPressed: () => <CtaButton label='Выйти' onPress={() => undefined} variant='dangerSolid' />,
   DangerSolidLoading: () => <CtaButton label='Выход…' onPress={() => undefined} variant='dangerSolid' loading />,
   DangerSolidDisabled: () => <CtaButton label='Выйти' onPress={() => undefined} variant='dangerSolid' disabled />,
 
   NeutralSolid: () => <CtaButton label='Найти' onPress={() => undefined} variant='neutralSolid' />,
-  NeutralSolidPressed: () => <CtaButton label='Найти' onPress={() => undefined} variant='neutralSolid' />,
   NeutralSolidLoading: () => <CtaButton label='Ищем…' onPress={() => undefined} variant='neutralSolid' loading />,
   NeutralSolidDisabled: () => <CtaButton label='Найти' onPress={() => undefined} variant='neutralSolid' disabled />,
 
   PrimarySubtle: () => <CtaButton label='Повторить' onPress={() => undefined} variant='primarySubtle' />,
-  PrimarySubtlePressed: () => <CtaButton label='Повторить' onPress={() => undefined} variant='primarySubtle' />,
   PrimarySubtleLoading: () => <CtaButton label='Загружаем…' onPress={() => undefined} variant='primarySubtle' loading />,
   PrimarySubtleDisabled: () => <CtaButton label='Повторить' onPress={() => undefined} variant='primarySubtle' disabled />,
 
   DangerSubtle: () => <CtaButton label='Удалить' onPress={() => undefined} variant='dangerSubtle' />,
-  DangerSubtlePressed: () => <CtaButton label='Удалить' onPress={() => undefined} variant='dangerSubtle' />,
   DangerSubtleLoading: () => <CtaButton label='Удаляем…' onPress={() => undefined} variant='dangerSubtle' loading />,
   DangerSubtleDisabled: () => <CtaButton label='Удалить' onPress={() => undefined} variant='dangerSubtle' disabled />,
 
   TertiarySolid: () => <CtaButton label='Пожаловаться' onPress={() => undefined} variant='tertiarySolid' />,
-  TertiarySolidPressed: () => <CtaButton label='Пожаловаться' onPress={() => undefined} variant='tertiarySolid' />,
   TertiarySolidLoading: () => <CtaButton label='Отправляем…' onPress={() => undefined} variant='tertiarySolid' loading />,
   TertiarySolidDisabled: () => <CtaButton label='Пожаловаться' onPress={() => undefined} variant='tertiarySolid' disabled />,
 
   LinkPrimary: () => <CtaButton label='Показать на карте' onPress={() => undefined} variant='linkPrimary' />,
-  LinkPrimaryPressed: () => <CtaButton label='Показать на карте' onPress={() => undefined} variant='linkPrimary' />,
   LinkPrimaryLoading: () => <CtaButton label='Подгружаем…' onPress={() => undefined} variant='linkPrimary' loading />,
   LinkPrimaryDisabled: () => <CtaButton label='Показать на карте' onPress={() => undefined} variant='linkPrimary' disabled />,
 
   LinkDanger: () => <CtaButton label='Очистить' onPress={() => undefined} variant='linkDanger' />,
-  LinkDangerPressed: () => <CtaButton label='Очистить' onPress={() => undefined} variant='linkDanger' />,
   LinkDangerLoading: () => <CtaButton label='Очищаем…' onPress={() => undefined} variant='linkDanger' loading />,
   LinkDangerDisabled: () => <CtaButton label='Очистить' onPress={() => undefined} variant='linkDanger' disabled />,
 

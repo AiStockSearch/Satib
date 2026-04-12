@@ -1,3 +1,6 @@
+/**
+ * Presentation: Restyle theme, StyleSheet, layout. Pure rules live in `ctaButton*.ts` (size tokens, render plan, a11y).
+ */
 import React, { useMemo } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
@@ -6,63 +9,13 @@ import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
-import type { CtaButtonProps, CtaButtonSize } from './CtaButton.types';
+import type { CtaButtonProps } from './CtaButton.types';
+import { createCtaButtonAccessibilityProps } from './ctaButtonAccessibility';
 import { getCtaButtonColors } from './ctaButtonCatalog';
+import { createCtaButtonRenderPlan } from './ctaButtonRenderPlan';
+import { getCtaButtonSizeTokens } from './ctaButtonSizeTokens';
 
 const DEFAULT_TEST_ID = 'cta-button';
-
-/**
- * Layout and typography tokens for a given `CtaButtonSize` (heights, padding, spinner).
- */
-function getSizeTokens(size: CtaButtonSize) {
-  switch (size) {
-    case 's':
-      return {
-        height: vs(34),
-        paddingHorizontal: s(16),
-        borderRadius: ms(5),
-        labelVariant: 'button' as const,
-        labelWeight: 'semibold' as const,
-        spinnerSize: 'small' as const,
-        sideSlot: s(20),
-        contentGap: s(8),
-      };
-    case 'l':
-      return {
-        height: vs(48),
-        paddingHorizontal: s(20),
-        borderRadius: ms(12),
-        labelVariant: 'button' as const,
-        labelWeight: 'semibold' as const,
-        spinnerSize: 'small' as const,
-        sideSlot: s(20),
-        contentGap: s(10),
-      };
-    case 'xl':
-      return {
-        height: vs(75),
-        paddingHorizontal: s(10),
-        borderRadius: ms(14),
-        labelVariant: 'button' as const,
-        labelWeight: 'semibold' as const,
-        spinnerSize: 'small' as const,
-        sideSlot: s(34),
-        contentGap: s(10),
-      };
-    case 'm':
-    default:
-      return {
-        height: vs(40),
-        paddingHorizontal: s(20),
-        borderRadius: ms(8),
-        labelVariant: 'button' as const,
-        labelWeight: 'semibold' as const,
-        spinnerSize: 'small' as const,
-        sideSlot: s(20),
-        contentGap: s(10),
-      };
-  }
-}
 
 function createBaseStyles() {
   return StyleSheet.create({
@@ -116,9 +69,29 @@ export function CtaButton({
   rightSlot,
 }: CtaButtonProps) {
   const theme = useTheme<AppRestyleTheme>();
-  const isDisabled = disabled || loading;
+  const hasLeftSlot = Boolean(leftSlot);
+  const hasRightSlot = Boolean(rightSlot);
 
-  const sizeTokens = useMemo(() => getSizeTokens(size), [size]);
+  const renderPlan = useMemo(
+    () => createCtaButtonRenderPlan({ loading, hasLeftSlot, hasRightSlot }),
+    [loading, hasLeftSlot, hasRightSlot],
+  );
+
+  const a11yProps = useMemo(
+    () =>
+      createCtaButtonAccessibilityProps({
+        label,
+        accessibilityLabel,
+        accessibilityHint,
+        disabled,
+        loading,
+      }),
+    [label, accessibilityLabel, accessibilityHint, disabled, loading],
+  );
+
+  const isDisabled = a11yProps.disabled;
+
+  const sizeTokens = useMemo(() => getCtaButtonSizeTokens(size), [size]);
   const v = useMemo(() => getCtaButtonColors(theme.colors, variant), [theme.colors, variant]);
   const baseStyles = useMemo(() => createBaseStyles(), []);
 
@@ -176,15 +149,14 @@ export function CtaButton({
 
   const resolvedLabelColor = isDisabled ? v.labelDisabled : v.label;
   const resolvedLoaderTrack = v.loaderTrack;
-  const activityIndicatorExtraProps = resolvedLoaderTrack ? { trackColor: resolvedLoaderTrack } : {};
+  const activityIndicatorExtraProps = useMemo(
+    () => (resolvedLoaderTrack ? { trackColor: resolvedLoaderTrack } : {}),
+    [resolvedLoaderTrack],
+  );
 
   return (
     <Pressable
-      accessibilityRole='button'
-      accessibilityLabel={accessibilityLabel}
-      accessibilityHint={accessibilityHint}
-      accessibilityState={{ disabled: isDisabled, busy: loading }}
-      disabled={isDisabled}
+      {...a11yProps}
       onPress={onPress}
       style={({ pressed }) => [
         baseStyles.buttonBase,
@@ -203,25 +175,29 @@ export function CtaButton({
             : stateStyles.labelColor;
         return (
           <View style={[baseStyles.content, stateStyles.content]}>
-            {loading || leftSlot ? <View style={stateStyles.sideSlot}>
-              {loading ? (
-                <ActivityIndicator
-                  testID={`${testID}.loader`}
-                  color={resolvedLabelColor}
-                  size={sizeTokens.spinnerSize}
-                  {...activityIndicatorExtraProps}
-                />
-              ) : (
-                leftSlot ?? null
-              )}
-            </View> : null}
+            {renderPlan.showLeadingSlot ? (
+              <View accessible={false} style={stateStyles.sideSlot}>
+                {loading ? (
+                  <ActivityIndicator
+                    accessible={false}
+                    testID={`${testID}.loader`}
+                    color={resolvedLabelColor}
+                    size={sizeTokens.spinnerSize}
+                    {...activityIndicatorExtraProps}
+                  />
+                ) : (
+                  leftSlot ?? null
+                )}
+              </View>
+            ) : null}
             <View
               style={[
                 baseStyles.labelContainer,
-                loading || leftSlot || rightSlot ? baseStyles.labelContainerWithSlots : undefined,
+                renderPlan.useLabelContainerWithSlots ? baseStyles.labelContainerWithSlots : undefined,
               ]}
             >
               <Typography
+                accessible={false}
                 variant={sizeTokens.labelVariant}
                 weight={sizeTokens.labelWeight}
                 style={[baseStyles.label, labelColorStyle, loading ? stateStyles.labelLoading : undefined]}
@@ -231,7 +207,11 @@ export function CtaButton({
               </Typography>
             </View>
 
-            {rightSlot ? <View style={stateStyles.sideSlot}>{rightSlot ?? null}</View> : null}
+            {renderPlan.showRightSlot ? (
+              <View accessible={false} style={stateStyles.sideSlot}>
+                {rightSlot ?? null}
+              </View>
+            ) : null}
           </View>
         );
       }}

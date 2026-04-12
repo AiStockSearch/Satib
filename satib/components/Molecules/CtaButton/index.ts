@@ -1,3 +1,13 @@
 export { CtaButton } from './CtaButton';
-export type { CtaButtonProps, CtaButtonSize, CtaButtonVariant } from './CtaButton.types';
+export { createCtaButtonColors, getCtaButtonColors } from './ctaButtonCatalog';
+export type {
+  CtaButtonAccessibilityInput,
+  CtaButtonColors,
+  CtaButtonPaletteVariant,
+  CtaButtonProps,
+  CtaButtonRenderPlan,
+  CtaButtonRenderPlanInput,
+  CtaButtonSize,
+  CtaButtonVariant,
+} from './CtaButton.types';
 

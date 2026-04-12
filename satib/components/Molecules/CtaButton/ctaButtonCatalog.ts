@@ -1,16 +1,56 @@
 import type { AppRestyleTheme } from '@/theme';
 
-import type { CtaButtonVariant } from './CtaButton.types';
+import type { CtaButtonColors, CtaButtonPaletteVariant, CtaButtonVariant } from './CtaButton.types';
 
-export type CtaButtonColors = {
-  bg: string;
-  bgPressed: string;
-  label: string;
-  labelPressed: string;
-  labelDisabled: string;
-  loaderTrack?: string;
-  disabledOpacity: number;
-};
+type CtaButtonNonModalVariant = Exclude<
+  CtaButtonVariant,
+  'modalPrimary' | 'modalSecondary' | 'modalDestructive'
+>;
+
+function assertNever(value: never, message = 'Unexpected CTA palette variant'): never {
+  throw new Error(`${message}: ${String(value)}`);
+}
+
+/**
+ * Maps legacy variant names to the canonical palette keys.
+ */
+function normalizeCtaButtonVariant(variant: CtaButtonNonModalVariant): CtaButtonPaletteVariant {
+  switch (variant) {
+    case 'primary':
+      return 'primarySolid';
+    case 'success':
+      return 'successSolid';
+    case 'destructive':
+      return 'dangerSolid';
+    case 'secondary':
+      return 'tertiarySolid';
+    case 'ghost':
+      return 'linkPrimary';
+    case 'whiteSolid':
+      return 'whiteSolid';
+    case 'primarySolid':
+      return 'primarySolid';
+    case 'successSolid':
+      return 'successSolid';
+    case 'dangerSolid':
+      return 'dangerSolid';
+    case 'neutralSolid':
+      return 'neutralSolid';
+    case 'tertiarySolid':
+      return 'tertiarySolid';
+    case 'primarySubtle':
+      return 'primarySubtle';
+    case 'dangerSubtle':
+      return 'dangerSubtle';
+    case 'linkDanger':
+      return 'linkDanger';
+    case 'linkPrimary':
+      return 'linkPrimary';
+    default: {
+      return assertNever(variant);
+    }
+  }
+}
 
 /**
  * Maps Restyle theme colors + CTA variant to button surface, label, and loader tokens.
@@ -58,14 +98,9 @@ export function getCtaButtonColors(
     };
   }
 
-  // Legacy semantic variants (kept for compatibility)
-  if (variant === 'primary') variant = 'primarySolid';
-  if (variant === 'success') variant = 'successSolid';
-  if (variant === 'destructive') variant = 'dangerSolid';
-  if (variant === 'secondary') variant = 'tertiarySolid';
-  if (variant === 'ghost') variant = 'linkPrimary';
+  const resolvedVariant = normalizeCtaButtonVariant(variant);
 
-  switch (variant) {
+  switch (resolvedVariant) {
     case 'whiteSolid':
       return {
         bg: colors.backgroundSurface,
@@ -148,23 +183,26 @@ export function getCtaButtonColors(
       };
     case 'linkDanger':
       return {
-        bg: 'transparent',
-        bgPressed: 'transparent',
+        bg: colors.ctaGhostBg,
+        bgPressed: colors.ctaGhostBg,
         disabledOpacity: 0.5,
         label: colors.figmaSystemError,
         labelPressed: colors.figmaSystemDangerPressedBg,
         labelDisabled: colors.figmaSystemError,
       };
     case 'linkPrimary':
-    default:
       return {
-        bg: 'transparent',
-        bgPressed: 'transparent',
+        bg: colors.ctaGhostBg,
+        bgPressed: colors.ctaGhostBg,
         disabledOpacity: 0.5,
         label: colors.figmaBasePrimary,
         labelPressed: colors.figmaBasePrimaryPressed,
         labelDisabled: colors.figmaBasePrimary,
       };
+    default:
+      return assertNever(resolvedVariant);
   }
 }
 
+/** Factory alias — same implementation as {@link getCtaButtonColors}. */
+export const createCtaButtonColors = getCtaButtonColors;
