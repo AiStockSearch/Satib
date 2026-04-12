@@ -1,11 +1,67 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)* **|** ✅ **`marketing-requisites-map-yamaps-2026-04-12`** (MRM-1…MRM-8, `/build` 2026-04-12)  
-**Updated**: 2026-04-12 — **`/rnd` `menu-location-picker-local-filter-ads`** **|** **`/build` `marketing-requisites-map-yamaps-2026-04-12`** **|** **`/sync_rfc` / `/plan` / `/rnd`** той же задачи **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**.
+**Updated**: 2026-04-12 — **`/plan` `menu-location-picker-local-filter-ads`** **|** **`/rnd` `menu-location-picker-local-filter-ads`** **|** **`/build` `marketing-requisites-map-yamaps-2026-04-12`** **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**.
 
-## R&D — Menu: местоположение и фильтр ленты (`/rnd` 2026-04-12)
+## План — Menu: местоположение + фильтр ленты (`/plan` 2026-04-12)
 
-**task_id:** `menu-location-picker-local-filter-ads-2026-04-12` · **R&D:** `memory-bank/creative/rnd-menu-location-picker-local-filter-ads-2026-04-12.md` — **conclusion:** **Option 1** (иерархия из API [ads-service Swagger](https://dev.satib.uz/serverApi/docs/?urls.primaryName=ads-service) + **AsyncStorage** + расширение **`GetAdsParams` / `queryKey`**); **Option 2** — кратковременный мост через строку **`location`** и/или статический JSON по **`market`**, пока в OpenAPI нет стабильных id. **Следующий шаг:** спайк OpenAPI (пути списков + имена query для `/search/ads`) → **`/plan`** / RFC при нетривиальных состояниях.
+**task_id:** `menu-location-picker-local-filter-ads-2026-04-12` · **Level:** 2 (новый экран + storage + интеграция ads query; ветвление по наличию OpenAPI) · **R&D:** `memory-bank/creative/rnd-menu-location-picker-local-filter-ads-2026-04-12.md` (**Option 1** целевой, **Option 2** мост).
+
+### RFC / Document links (gap)
+
+- **RFC ещё нет** — для Level 2 достаточно плана здесь; при фиксации контракта списков локаций и новых query полей → **`/generate_rfc`** + **`/sync_rfc`** (`memory-bank/rfc/rfc-menu-location-picker-local-filter-ads-2026-04-12.md`) и блок **Document links** к `memory-bank/backend-handoff-search-ads-query-2026-04-10.md`.
+
+### Goal
+
+- Экран **«Местоположение»** вместо **`Placeholder('location')`**: выбор **страна → регион → город** (машина состояний), **поиск** по текущему уровню (как в макете), **Сохранить** в локальное хранилище.
+- Использовать текущий **`market`** (`useSatibRuntimeSettings` / `MarketContext`) как **ограничение списка стран** (KZ/RU/KG/TJ/… — по факту API).
+- Подмешивать выбор в **публичные ленты** (`useHomeAdsData` → `searchAds` / `getAds`): новые поля **после** согласования с OpenAPI **или** временно только **`location`** (строка) по **Option 2**.
+- **React Query:** любое новое измерение фильтра — в **`queryKey`** featured + infinite feed + accordion/recommendations (см. `useHomeAdsData.ts`).
+
+### Non-goals (v1)
+
+- SecureStore (не секреты); геолокация GPS как основной вход (см. R&D Option 3 — не v1).
+- Смена **`market`** с этого экрана (остаётся существующий продуктовый поток).
+- Фильтрация **всех** экранов приложения «одной кнопкой» — v1: минимум **`HomeSubcategories`** (+ при необходимости главная лента в отдельном follow-up).
+
+### Technology / reuse
+
+- Навигация: новый route в **`MenuStackParamList`** + **`APP_ROUTER`** + **`AppNavigator`** (`MenuStack`).
+- Экран: **Triple Split** `satib/screens/MenuLocation/` (`index.ts`, `*.connected.tsx`, `*.screen.tsx`).
+- Модалка списка: переиспользовать **`SearchableListModal`** / паттерн **`MenuHome`** (язык) **или** существующий bottom-sheet с поиском — **creative только если** не влезает в SearchableList без костылей (секция ниже).
+- Storage: **`AsyncStorage`** + ключ в **`STORAGE_KEYS`** (или рядом с другими prefs), тип **`UserLocationPreferenceV1`** + **`schemaVersion`**.
+- API: **`createPublicAxiosClient`** для публичных списков (если без Bearer) или существующий **`adsApi`** — по спайку OpenAPI.
+
+### Files (ожидаемые зоны)
+
+| Зона | Файлы |
+|------|--------|
+| Навигация | `satib/navigation/types.ts` (`MenuStackParamList`), `satib/constants/ROUTER.tsx`, `satib/navigation/AppNavigator.tsx` |
+| Меню entry | `satib/screens/MenuHome/MenuHome.connected.tsx` (navigate на `MenuLocation` вместо Placeholder) |
+| Новый экран | `satib/screens/MenuLocation/*` (triple split + styles) |
+| Домен/storage | `satib/utils/storage.ts` или новый `satib/features/userLocationPreference/*` (типы + read/write + migrate) |
+| API | `satib/api/ads/adsEndpoints.ts`, `satib/api/ads/adsApi.ts`, `satib/api/ads/ads.types.ts`, опционально `satib/api/location/*` |
+| Фильтр ленты | `satib/api/ads/buildSearchAdsFilterParams.ts`, `satib/screens/HomeSubcategories/HomeSubcategories.connected.tsx`, `satib/screens/HomeSubcategories/hooks/useHomeBackendViewModel.ts`, `satib/screens/HomeSubcategories/data/useHomeAdsData.ts` |
+| Тесты | `MenuLocation*.test.tsx`, `storage`/mapper unit tests, при необходимости контрактный тест сериализации query |
+
+### Execution queue (строгий порядок для `/build`)
+
+1. **[ ] ML-0 — Спайк OpenAPI (ручной/локальный артефакт):** зафиксировать в комментарии к задаче или в `memory-bank/backend-handoff-search-ads-query-2026-04-10.md` **пути** списков стран/регионов/городов и **имена query** для фильтра ленты. **Gate:** явное решение «Option 1 поля» vs «Option 2 только `location`».
+2. **[ ] ML-1 — Навигация:** `MenuLocation` в `ROUTER` + `MenuStackParamList` + регистрация экрана в `AppNavigator`. **Gate:** `tsc`, переход из меню без Placeholder.
+3. **[ ] ML-2 — Storage:** тип + `schemaVersion`, load/save/clear, ключ в константах. **Gate:** unit-тесты на сериализацию и миграцию пустого → v1.
+4. **[ ] ML-3 — Экран Triple Split (UI only):** шапка, текущий выбор (summary), кнопка «Изменить» → открытие модалки; Lingui в connected. **Gate:** RNTL smoke рендер + testID на primary actions.
+5. **[ ] ML-4 — Машина шагов + модалка:** `country | region | city` (reducer или явная таблица), список опций + поиск; данные с **React Query** (если API) или из статического JSON (ветка Option 2). **Gate:** happy-path на выбор города и сохранение в storage.
+6. **[ ] ML-5 — `adsApi` / `GetAdsParams`:** расширить **`buildCursorAdsQueryParams`** только согласованными именами; не слать неизвестные ключи на старый стейдж (feature flag как у `sort`, если нужно). **Gate:** Jest на сериализацию query.
+7. **[ ] ML-6 — Проводка в ленту:** в **`HomeSubcategories.connected`** объединить `listFilterParams` из `SearchContext` с **location preference** (приоритет: явный выбор пользователя vs фильтр категории — зафиксировать в RFC/handoff при конфликте). Проброс в **`useHomeBackendViewModel`** → **`useHomeAdsData`**; обновить **`queryKey`** состав. **Gate:** смена города инвалидирует кеш / новая выдача.
+8. **[ ] ML-7 — Verify:** `pnpm --dir satib test` (целевые + при возможности полный); ручной smoke: меню → место → назад → HomeSubcategories.
+
+### Creative (условно)
+
+- Если **трёхуровневый** picker не укладывается в **`SearchableListModal`** без деградации UX (заголовок контекста «Узбекистан», back внутри модалки): **`/creative`** на один экран-мастер vs nested modal vs bottom-sheet из UI-kit.
+
+### Planning status
+
+✅ **`/plan` 2026-04-12** — очередь **ML-0…ML-7** готова к последовательному **`/build`** (после ML-0 можно параллелить ML-1+ML-2 только если маршрут и storage независимы; **ML-6 зависит от ML-5 и ML-2**).
 
 ## Закрыто — `lingui-locale-realtime-reactivity` *(ARCHIVED 2026-04-11)*
 
