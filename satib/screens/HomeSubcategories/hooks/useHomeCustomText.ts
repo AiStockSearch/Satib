@@ -2,10 +2,8 @@ import React from 'react';
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
-import {
-  HOME_SUBCATEGORIES_SORT_MODAL_POPULAR_ID,
-  HOME_SUBCATEGORIES_SORT_MODAL_RESET_ID,
-} from '../HomeSubcategories.constants';
+import { buildHomeSubcategoriesSortChoiceOptions } from '@/components/Feature/sort';
+
 import type { HomeCustomText } from '../HomeSubcategories.types';
 
 export function useHomeCustomText(): HomeCustomText {
@@ -61,12 +59,12 @@ export function useHomeCustomText(): HomeCustomText {
         prevNotificationLabel: i18n._(t`Предыдущее уведомление`),
         nextNotificationLabel: i18n._(t`Следующее уведомление`),
       },
-      sortModalOptions: [
-        { id: 'date_desc', label: i18n._(t`Сначала новые`) },
-        { id: 'date_asc', label: i18n._(t`Сначала старые`) },
-        { id: HOME_SUBCATEGORIES_SORT_MODAL_POPULAR_ID, label: i18n._(t`Популярные`) },
-        { id: HOME_SUBCATEGORIES_SORT_MODAL_RESET_ID, label: i18n._(t`Сбросить`) },
-      ],
+      sortModalOptions: buildHomeSubcategoriesSortChoiceOptions({
+        dateDesc: i18n._(t`Сначала новые`),
+        dateAsc: i18n._(t`Сначала старые`),
+        popular: i18n._(t`Популярные`),
+        reset: i18n._(t`Сбросить`),
+      }),
     }),
     [i18n, i18n.locale]
   );

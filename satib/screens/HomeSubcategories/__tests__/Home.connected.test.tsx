@@ -5,6 +5,7 @@ import { fireEvent, render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { navigateToMenuHome } from '@/navigation/navigateToMenuHome';
+import { AppRestyleProvider } from '@/theme';
 
 import { HomeSubcategoriesEntryScreen } from '../HomeSubcategories.connected';
 
@@ -205,6 +206,14 @@ jest.mock('@/wrapper/AppHeader/parts/AppHeaderShell', () => {
 
 const defaultRoute = { params: { categoryId: 'hub-cat', title: 'Услуги' } as const };
 
+function renderWithProviders(ui: React.ReactElement) {
+  return render(
+    <LinguiProvider>
+      <AppRestyleProvider forcedScheme='light'>{ui}</AppRestyleProvider>
+    </LinguiProvider>
+  );
+}
+
 function makeHomeNavigation(overrides?: Partial<{ canGoBack: () => boolean }>) {
   const navigate = jest.fn();
   const push = jest.fn();
@@ -251,10 +260,8 @@ describe('HomeSubcategoriesEntryScreen (HomeSubcategories.connected)', () => {
   it('navigates to Notifications when user taps header bell button', () => {
     const homeNav = makeHomeNavigation();
 
-    const { getByTestId } = render(
-      <LinguiProvider>
-        <HomeSubcategoriesEntryScreen navigation={homeNav as never} route={defaultRoute as never} />
-      </LinguiProvider>
+    const { getByTestId } = renderWithProviders(
+      <HomeSubcategoriesEntryScreen navigation={homeNav as never} route={defaultRoute as never} />
     );
 
     fireEvent.press(getByTestId('home-subcategories-notifications-button'));
@@ -265,10 +272,8 @@ describe('HomeSubcategoriesEntryScreen (HomeSubcategories.connected)', () => {
   it('navigates to HomeSubcategories when user taps a category chip', () => {
     const homeNav = makeHomeNavigation();
 
-    const { getByTestId } = render(
-      <LinguiProvider>
-        <HomeSubcategoriesEntryScreen navigation={homeNav as never} route={defaultRoute as never} />
-      </LinguiProvider>
+    const { getByTestId } = renderWithProviders(
+      <HomeSubcategoriesEntryScreen navigation={homeNav as never} route={defaultRoute as never} />
     );
 
     fireEvent.press(getByTestId('home-subcategory-cat-transport'));
@@ -282,10 +287,8 @@ describe('HomeSubcategoriesEntryScreen (HomeSubcategories.connected)', () => {
   it('navigates to HomeSubcategories when user taps the real estate category chip', () => {
     const homeNav = makeHomeNavigation();
 
-    const { getAllByTestId } = render(
-      <LinguiProvider>
-        <HomeSubcategoriesEntryScreen navigation={homeNav as never} route={defaultRoute as never} />
-      </LinguiProvider>
+    const { getAllByTestId } = renderWithProviders(
+      <HomeSubcategoriesEntryScreen navigation={homeNav as never} route={defaultRoute as never} />
     );
 
     fireEvent.press(getAllByTestId('home-subcategory-cat-real-estate')[0]);
@@ -299,10 +302,8 @@ describe('HomeSubcategoriesEntryScreen (HomeSubcategories.connected)', () => {
   it('search menu opens MenuHome (same as filters toolbar)', () => {
     const homeNav = makeHomeNavigation();
 
-    const { getByTestId } = render(
-      <LinguiProvider>
-        <HomeSubcategoriesEntryScreen navigation={homeNav as never} route={defaultRoute as never} />
-      </LinguiProvider>
+    const { getByTestId } = renderWithProviders(
+      <HomeSubcategoriesEntryScreen navigation={homeNav as never} route={defaultRoute as never} />
     );
 
     fireEvent.press(getByTestId('home-subcategories-search-menu'));

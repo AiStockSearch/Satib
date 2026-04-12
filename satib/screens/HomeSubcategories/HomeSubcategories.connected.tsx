@@ -3,12 +3,19 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
 import { buildSearchAdsFilterParamsFromNormalizedQuery } from '@/api/ads';
 import {
   mergeSearchAdsFilterParamsWithUserLocationPreference,
   readUserAdLocationPreference,
 } from '@/features/userAdLocationPreference';
+import {
+  HOME_SUBCATEGORIES_FEED_SORT_ID,
+  SORT_SURFACE_OPTION_TEST_ID_PREFIX,
+  withHomeSubcategoriesSortRowIcons,
+} from '@/components/Feature/sort';
+import type { AppRestyleTheme } from '@/theme';
 import { SortingModalConnected } from '@/components/Modal/SortingModal';
 import { useSearch } from '@/core/react/contexts/SearchContext';
 import { useNotificationUnreadCountQuery } from '@/api/notification';
@@ -28,17 +35,31 @@ import { HomeGlobalEmptyState } from '@/components/Organisms/HomeGlobalEmptyStat
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
-import { HOME_SUBCATEGORIES_SORT_MODAL_RESET_ID } from './HomeSubcategories.constants';
+const HOME_SUBCATEGORIES_SORT_OPTION_TEST_ID_PREFIX =
+  SORT_SURFACE_OPTION_TEST_ID_PREFIX['home-subcategories-feed'];
+const HOME_SUBCATEGORIES_SORT_MODAL_CLOSE_TEST_ID = `${HOME_SUBCATEGORIES_SORT_OPTION_TEST_ID_PREFIX.replace(
+  /-option$/,
+  ''
+)}-close-button`;
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'HomeSubcategories'>;
 
 export function HomeSubcategoriesConnectedScreen({ navigation, route }: Props) {
   const appNavigation = useNavigation<NavigationProp<AppStackParamList>>();
+  const theme = useTheme<AppRestyleTheme>();
   const [searchQuery, setSearchQuery] = React.useState('');
   const [sortModalVisible, setSortModalVisible] = React.useState(false);
   const [selectedSortId, setSelectedSortId] = React.useState<string | null>(null);
   const customText = useHomeCustomText();
   const { searchQueries } = useSearch();
+
+  const sortModalOptionsWithIcons = React.useMemo(
+    () =>
+      withHomeSubcategoriesSortRowIcons(customText.sortModalOptions, {
+        tint: theme.colors.modalIconDefault,
+      }),
+    [customText.sortModalOptions, theme.colors.modalIconDefault]
+  );
 
   const categoryId = route.params?.categoryId?.trim() ?? '';
   const routeTitle = route.params?.title?.trim() ?? '';
@@ -117,7 +138,7 @@ export function HomeSubcategoriesConnectedScreen({ navigation, route }: Props) {
   }, []);
 
   const onSelectSortOption = React.useCallback((sortId: string) => {
-    setSelectedSortId(sortId === HOME_SUBCATEGORIES_SORT_MODAL_RESET_ID ? null : sortId);
+    setSelectedSortId(sortId === HOME_SUBCATEGORIES_FEED_SORT_ID.RESET ? null : sortId);
     setSortModalVisible(false);
   }, []);
 
@@ -154,7 +175,10 @@ export function HomeSubcategoriesConnectedScreen({ navigation, route }: Props) {
         visible={sortModalVisible}
         onClose={onCloseSortModal}
         onSelect={onSelectSortOption}
-        options={customText.sortModalOptions}
+        options={sortModalOptionsWithIcons}
+        selectedId={selectedSortId ?? undefined}
+        optionTestIDPrefix={HOME_SUBCATEGORIES_SORT_OPTION_TEST_ID_PREFIX}
+        closeButtonTestID={HOME_SUBCATEGORIES_SORT_MODAL_CLOSE_TEST_ID}
       />
     </View>
   );

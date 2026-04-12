@@ -1,4 +1,5 @@
 import type { PushNotificationPromptModalProps } from '@/components/Modal/PushNotificationPromptModal';
+import type { SortChoiceOption } from '@/components/Feature/sort';
 import type { HomeViewModel } from '../Home.types';
 
 export type HomeVmCopy = Pick<
@@ -57,8 +58,8 @@ export type HomeCustomText = {
   adsCopy: HomeAdsMapperCopy;
   pushPromptCopy: HomeNotificationPushPromptCopy;
   pushPromptA11yCopy: PushNotificationPromptModalProps['a11yCopy'];
-  /** Опции модалки сортировки ленты (SortingModal). */
-  sortModalOptions: Array<{ id: string; label: string }>;
+  /** Опции модалки сортировки ленты (SortingModal), из `buildHomeSubcategoriesSortChoiceOptions`. */
+  sortModalOptions: SortChoiceOption[];
 };
 
 export type HomeBlockStatus = {
