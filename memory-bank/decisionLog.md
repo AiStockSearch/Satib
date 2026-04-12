@@ -1,8 +1,12 @@
 # Decision Log
 
-**Updated**: 2026-04-12 (`/reflect` menu-language-row-trailing-locale)  
+**Updated**: 2026-04-12 (`/rnd` yandex-mapkit-arbitrary-address-marker)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### R&D (2026-04-12) — `yandex-mapkit-arbitrary-address-marker`
+
+- **R&D:** `memory-bank/creative/rnd-yandex-mapkit-arbitrary-address-marker-2026-04-12.md` — **conclusion:** первый инкремент — **Option 1** (`expo-location` geocode + существующий YaMap/маркер, без противоречия ADR провайдеров); production — **Option 3** (backend geocode / `AddressSearchPort`); **Option 2** (Yandex Geocoder HTTP на клиенте) — при необходимости CIS-качества без готового API.
 
 ### Reflection (2026-04-12) — `menu-language-row-trailing-locale`
 
