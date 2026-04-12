@@ -171,6 +171,7 @@ function buildProps(overrides: Partial<AdvertisementViewProps> = {}): Advertisem
     onPressEdit: jest.fn(),
     onPressDelete: jest.fn(),
     onPressMore: jest.fn(),
+    onPressListingProduct: jest.fn(),
     onPressHeaderStatus: jest.fn(),
     ...overrides,
   };

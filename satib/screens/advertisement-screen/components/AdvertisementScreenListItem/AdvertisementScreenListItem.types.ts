@@ -8,4 +8,5 @@ export type AdvertisementScreenListItemProps = {
   onPressEdit: (id: string) => void;
   onPressDelete: (id: string) => void;
   onPressMore: (id: string) => void;
+  onPressListingProduct: (item: AdvertisementItemModel) => void;
 };

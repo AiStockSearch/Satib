@@ -28,4 +28,5 @@ export type AdvertisementMyAdsPaginatedListProps = {
   onPressEdit: (id: string) => void;
   onPressDelete: (id: string) => void;
   onPressMore: (id: string) => void;
+  onPressListingProduct: (item: AdvertisementItemModel) => void;
 };

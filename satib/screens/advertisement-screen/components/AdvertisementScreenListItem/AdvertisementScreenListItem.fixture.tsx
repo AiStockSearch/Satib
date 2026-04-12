@@ -10,6 +10,7 @@ import { AdvertisementScreenListItem } from './AdvertisementScreenListItem';
 
 const noop = () => undefined;
 const noopId = (_id: string) => undefined;
+const noopListingProduct = () => undefined;
 
 function Shell({ children }: React.PropsWithChildren) {
   return (
@@ -35,6 +36,7 @@ export default {
             onPressEdit={noopId}
             onPressDelete={noopId}
             onPressMore={noopId}
+            onPressListingProduct={noopListingProduct}
           />
         ))}
       </ScrollView>
@@ -49,6 +51,7 @@ export default {
         onPressEdit={noopId}
         onPressDelete={noopId}
         onPressMore={noopId}
+        onPressListingProduct={noopListingProduct}
       />
     </Shell>
   ),
@@ -61,6 +64,7 @@ export default {
         onPressEdit={noopId}
         onPressDelete={noopId}
         onPressMore={noopId}
+        onPressListingProduct={noopListingProduct}
       />
     </Shell>
   ),
@@ -73,6 +77,7 @@ export default {
         onPressEdit={noopId}
         onPressDelete={noopId}
         onPressMore={noop}
+        onPressListingProduct={noopListingProduct}
       />
     </Shell>
   ),
@@ -86,6 +91,7 @@ export default {
         onPressEdit={noopId}
         onPressDelete={noopId}
         onPressMore={noop}
+        onPressListingProduct={noopListingProduct}
       />
     </Shell>
   ),
@@ -99,6 +105,7 @@ export default {
         onPressEdit={noopId}
         onPressDelete={noopId}
         onPressMore={noop}
+        onPressListingProduct={noopListingProduct}
       />
     </Shell>
   ),

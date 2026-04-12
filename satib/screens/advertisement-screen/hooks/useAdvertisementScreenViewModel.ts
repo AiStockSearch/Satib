@@ -29,8 +29,6 @@ import { useAdvertisementStatusListItems } from './useAdvertisementStatusListIte
 import { useMyAdsRemoteInvalidateSubscription } from './useMyAdsRemoteInvalidateSubscription';
 import { useAdvertisementScreenCopy } from './useAdvertisementScreenCopy';
 
-export type { UseAdvertisementScreenViewModelResult } from '@/types/advertisementScreen.types';
-
 const DEFAULT_SORT_KEY: AdvertisementSortKey = 'new';
 
 export function useAdvertisementScreenViewModel(): UseAdvertisementScreenViewModelResult {
@@ -393,3 +391,5 @@ export function useAdvertisementScreenViewModel(): UseAdvertisementScreenViewMod
     ],
   );
 }
+
+export type { UseAdvertisementScreenViewModelResult } from '@/types/advertisementScreen.types';

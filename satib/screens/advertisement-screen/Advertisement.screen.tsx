@@ -86,6 +86,7 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView(pro
         onPressEdit={props.onPressEdit}
         onPressDelete={props.onPressDelete}
         onPressMore={props.onPressMore}
+        onPressListingProduct={props.onPressListingProduct}
       />
 
       <AdvertisementScreenModals {...pickAdvertisementScreenModalsProps(props)} />

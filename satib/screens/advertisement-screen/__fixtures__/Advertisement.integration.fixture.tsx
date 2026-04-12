@@ -17,6 +17,7 @@ import {
 const noop = () => undefined;
 const noopId = (_id: string) => undefined;
 const noopStr = (_: string) => undefined;
+const noopListingProduct = (_item: AdvertisementItemModel) => undefined;
 
 const longSearchValue =
   'Очень длинный поисковый запрос для проверки модалки поиска и верстки: Ташкент Мирзо-Улугбекский район улица очень длинная';
@@ -70,6 +71,7 @@ function buildProps(overrides: Partial<AdvertisementViewProps> = {}): Advertisem
     onPressEdit: noopId,
     onPressDelete: noopId,
     onPressMore: noopId,
+    onPressListingProduct: noopListingProduct,
     onPressHeaderStatus: noop,
     ...overrides,
   };

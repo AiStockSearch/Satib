@@ -30,6 +30,7 @@ export const AdvertisementMyAdsPaginatedList = memo(function AdvertisementMyAdsP
   onPressEdit,
   onPressDelete,
   onPressMore,
+  onPressListingProduct,
 }: AdvertisementMyAdsPaginatedListProps) {
   const footerThemed = useMemo(
     () => StyleSheet.create({ text: { color: footerCaptionColor } }),
@@ -46,9 +47,18 @@ export const AdvertisementMyAdsPaginatedList = memo(function AdvertisementMyAdsP
         onPressEdit={onPressEdit}
         onPressDelete={onPressDelete}
         onPressMore={onPressMore}
+        onPressListingProduct={onPressListingProduct}
       />
     ),
-    [listItemActionsCopy, onPressAdvertise, onPressRepublish, onPressDelete, onPressEdit, onPressMore]
+    [
+      listItemActionsCopy,
+      onPressAdvertise,
+      onPressRepublish,
+      onPressDelete,
+      onPressEdit,
+      onPressMore,
+      onPressListingProduct,
+    ]
   );
 
   return (

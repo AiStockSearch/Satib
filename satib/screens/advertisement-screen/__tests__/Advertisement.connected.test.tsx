@@ -5,6 +5,7 @@ import { act, render } from '@testing-library/react-native';
 import { EventBus } from '@/core/events';
 import { AppCoreProvider } from '@/core/react/AppCoreProvider';
 import { APP_ROUTER } from '@/constants/ROUTER';
+import { buildDetailsParamsFromCard } from '@/navigation/buildDetailsParams';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { AppRestyleProvider } from '@/theme';
 import { appRestyleThemeLight } from '@/theme/restyleTheme';
@@ -148,6 +149,26 @@ describe('Advertisement.connected', () => {
 
     capturedProps.onPressBack();
     expect(mockNavigate).toHaveBeenCalledWith(APP_ROUTER.Profile);
+  });
+
+  it('onPressListingProduct navigates to Details with buildDetailsParamsFromCard', () => {
+    mockCanGoBack.mockReturnValue(true);
+    renderConnected();
+    const first = capturedProps.items[0];
+    expect(first).toBeDefined();
+
+    act(() => {
+      capturedProps.onPressListingProduct(first);
+    });
+
+    expect(mockNavigate).toHaveBeenCalledWith(
+      APP_ROUTER.Details,
+      buildDetailsParamsFromCard({
+        itemId: first.id,
+        title: first.title,
+        price: { priceText: first.priceText },
+      }),
+    );
   });
 
   // Brand SearchableListModal удалена: поиск теперь по названию через text field в filter bar.

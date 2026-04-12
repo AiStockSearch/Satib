@@ -2,12 +2,6 @@ import type { ReactNode } from 'react';
 import React, { memo, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
-import { useNavigation } from '@react-navigation/native';
-import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-
-import type { AppStackParamList } from '@/navigation/types';
-import { APP_ROUTER } from '@/constants/ROUTER';
-import { buildDetailsParamsFromCard } from '@/navigation/buildDetailsParams';
 
 import { AdvertisementListingCountsRow } from '@/components/Molecules/AdvertisementListingCountsRow';
 import { ImageCornerBadge } from '@/components/Molecules/ImageCornerBadge';
@@ -52,9 +46,6 @@ function createListItemStyles(colors: AppRestyleTheme['colors']) {
 function badgeForStatus(colors: AppRestyleTheme['colors'], status: string): ReactNode {
   const label = ADVERTISEMENT_STATUS_BADGE_LABEL[status as keyof typeof ADVERTISEMENT_STATUS_BADGE_LABEL];
   if (!label) return null;
-  if (status === 'advertised') {
-    return <ImageCornerBadge label={label} color={colors.figmaNeutralSolidDisabledBg} />;
-  }
   return <ImageCornerBadge label={label} color={colors.figmaNeutralSolidDisabledBg} />;
 }
 
@@ -66,12 +57,11 @@ export const AdvertisementScreenListItem = memo(function AdvertisementScreenList
   onPressDelete,
   onPressMore,
   onPressRepublish,
+  onPressListingProduct,
 }: AdvertisementScreenListItemProps) {
   const theme = useTheme<AppRestyleTheme>();
   const { colors } = theme;
   const styles = useMemo(() => createListItemStyles(colors), [colors]);
-
-  const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
 
   const thumbnailSource =
     item.thumbnailUrl && typeof item.thumbnailUrl === 'string'
@@ -129,10 +119,7 @@ export const AdvertisementScreenListItem = memo(function AdvertisementScreenList
   const countsLayout = item.status === 'inactive' ? 'inactiveNoCalls' : 'default';
 
   const handleOnPressProduct = () => {
-    navigation.navigate(
-      APP_ROUTER.Details,
-      buildDetailsParamsFromCard({ itemId: item.id, title: item.title, price: { priceText: item.priceText } })
-    );
+    onPressListingProduct(item);
   };
 
   return (

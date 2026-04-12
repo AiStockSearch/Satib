@@ -51,6 +51,7 @@ function ListWithItems() {
         onPressEdit={() => undefined}
         onPressDelete={() => undefined}
         onPressMore={() => undefined}
+        onPressListingProduct={() => undefined}
       />
     </View>
   );
@@ -73,6 +74,7 @@ function ListEmpty() {
         onPressEdit={() => undefined}
         onPressDelete={() => undefined}
         onPressMore={() => undefined}
+        onPressListingProduct={() => undefined}
       />
     </View>
   );

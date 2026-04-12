@@ -58,6 +58,7 @@ function createSectionStyles(colors: AppRestyleTheme['colors']) {
       borderLeftColor: colors.promotionStatusInsufficient,
     },
     row: { flexDirection: 'row', alignItems: 'center', gap: s(4) },
+    hintRow: { flexDirection: 'row', alignItems: 'center', gap: s(4), marginTop: vs(6) },
     textSuccess: { color: colors.advertisementStatusBadgeActive, fontSize: s(12), lineHeight: vs(14) },
     textMuted: { color: colors.advertisementListItemSecondary, fontSize: s(12), lineHeight: vs(14) },
     textMutedMain: { color: colors.advertisementListItemStatusCopy, fontSize: s(12), lineHeight: vs(14) },
@@ -111,7 +112,7 @@ export const AdvertisementCardStatusSection = memo(function AdvertisementCardSta
             </Typography>
           </View>
           {item.statusHint ? (
-            <View style={[styles.row, { marginTop: vs(6) }]}>
+            <View style={styles.hintRow}>
               <SvgXml xml={boltPromotion} width={18} height={18} />
               <Typography numberOfLines={2} weight='medium' family='inter' style={styles.textPromotion}>
                 {item.statusHint}
