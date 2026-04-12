@@ -1,8 +1,12 @@
 # Decision Log
 
-**Updated**: 2026-04-12 (`/rnd` menu-location-picker-local-filter-ads)  
+**Updated**: 2026-04-12 (`/rnd` home-subcategories-sort-modal-product-backend)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### R&D (2026-04-12) — `home-subcategories-sort-modal-product-backend`
+
+- **R&D:** `memory-bank/creative/rnd-home-subcategories-sort-modal-product-backend-2026-04-12.md` — **conclusion:** **Option A** (серверный `sort` + расширение enum для цены; «Популярные» — уточнить с API); быстрый фикс несоответствия подписей «алфавит» vs `date_*` в `useHomeCustomText`.
 
 ### R&D (2026-04-12) — `menu-location-picker-local-filter-ads`
 

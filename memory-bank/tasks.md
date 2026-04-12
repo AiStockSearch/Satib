@@ -1,7 +1,11 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)* **|** ✅ **`marketing-requisites-map-yamaps-2026-04-12`** (MRM-1…MRM-8, `/build` 2026-04-12)  
-**Updated**: 2026-04-12 — **`/build` `menu-location-picker-local-filter-ads`** (ML-0…ML-7) **|** **`/plan` `menu-location-picker-local-filter-ads`** **|** **`/rnd` `menu-location-picker-local-filter-ads`** **|** **`/build` `marketing-requisites-map-yamaps-2026-04-12`** **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**.
+**Updated**: 2026-04-12 — **`/rnd` `home-subcategories-sort-modal-product-backend`** **|** **`/build` `menu-location-picker-local-filter-ads`** (ML-0…ML-7) **|** **`/plan` `menu-location-picker-local-filter-ads`** **|** **`/rnd` `menu-location-picker-local-filter-ads`** **|** **`/build` `marketing-requisites-map-yamaps-2026-04-12`** **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**.
+
+### R&D — HomeSubcategories: сортировка (модалка ↔ API) (`/rnd` 2026-04-12)
+
+- **R&D:** `memory-bank/creative/rnd-home-subcategories-sort-modal-product-backend-2026-04-12.md` — **conclusion:** **Option A** — серверный enum + маппинг UI→`sort`; цена — после расширения OpenAPI; «Популярные» — согласовать `views_desc` vs `RANK_DESC`; немедленно поправить копирайт `new`/`old` под `date_desc`/`date_asc`; верификация — Jest на query + staging с флагом **`EXPO_PUBLIC_SATIB_ADS_PUBLIC_LIST_SORT=1`**.
 
 ## План — Menu: местоположение + фильтр ленты (`/plan` 2026-04-12)
 
@@ -61,7 +65,8 @@
 
 ### Planning status
 
-✅ **`/plan` 2026-04-12** — очередь **ML-0…ML-7** готова к последовательному **`/build`** (после ML-0 можно параллелить ML-1+ML-2 только если маршрут и storage независимы; **ML-6 зависит от ML-5 и ML-2**).
+✅ **`/plan` 2026-04-12** — очередь **ML-0…ML-7** готова к последовательному **`/build`**.  
+✅ **`/build` 2026-04-12** — **ML-0…ML-7** выполнены (мост **Option 2** + `location`); follow-up — полный test run + i18n non-ru + OpenAPI lists.
 
 ## Закрыто — `lingui-locale-realtime-reactivity` *(ARCHIVED 2026-04-11)*
 
