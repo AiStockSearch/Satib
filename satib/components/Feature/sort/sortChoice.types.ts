@@ -12,10 +12,17 @@ export type SortSurfaceKind =
   | 'advertisement-catalog'
   | 'payments-ledger';
 
-/** One row in a sort modal / searchable list — ids map to screen-specific mappers (FS-4+). */
-export type SortChoiceOption = {
+/**
+ * Minimal sort row (`id` + `label`).
+ * @deprecated Для новых контрактов используйте **`SortChoiceOption`**; имя оставлено для постепенной миграции импортов.
+ */
+export type SortSelectOption = {
   id: string;
   label: string;
+};
+
+/** One row in a sort modal / searchable list — ids map to screen-specific mappers (FS-4+). */
+export type SortChoiceOption = SortSelectOption & {
   subtitle?: string;
   disabled?: boolean;
   icon?: ReactNode;

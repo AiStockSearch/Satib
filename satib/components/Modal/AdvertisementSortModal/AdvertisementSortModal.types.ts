@@ -1,8 +1,8 @@
-import type { SortSelectOption } from '@/components/Molecules/SortSelectWithSearch';
+import type { SortChoiceOption } from '@/components/Feature/sort';
 
 export type AdvertisementSortModalProps = {
   visible: boolean;
-  options: SortSelectOption[];
+  options: SortChoiceOption[];
   selectedId?: string;
   onSelect: (id: string) => void;
   onClose: () => void;

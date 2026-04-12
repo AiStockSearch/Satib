@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { t } from '@lingui/macro';
 import type { I18n } from '@lingui/core';
 
-import type { SortSelectOption } from '@/components/Molecules/SortSelectWithSearch';
+import type { SortChoiceOption } from '@/components/Feature/sort';
 import type { AdvertisementSortKey } from '@/types/advertisementScreen.types';
 
 export function useAdvertisementSortLabels(
@@ -26,7 +26,7 @@ export function useAdvertisementSortLabels(
     }
   }, [i18n, i18n.locale, selectedSortKey]);
 
-  const sortOptions = useMemo<SortSelectOption[]>(
+  const sortOptions = useMemo<SortChoiceOption[]>(
     () => [
       { id: 'new', label: i18n._(t`Новые`) },
       { id: 'old', label: i18n._(t`Старые`) },

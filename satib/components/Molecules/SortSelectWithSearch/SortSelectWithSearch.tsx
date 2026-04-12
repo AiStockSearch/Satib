@@ -1,5 +1,5 @@
 import { useTheme } from '@shopify/restyle';
-import React, { memo, useMemo, useState } from 'react';
+import React, { memo, useEffect, useMemo, useState } from 'react';
 import { Keyboard, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
@@ -22,6 +22,10 @@ const CHEVRON_ICON_TMPL = `<svg width="14" height="14" viewBox="0 0 14 14" fill=
 <path d="M11.6199 5.19727L7.81655 9.0006C7.36738 9.44977 6.63238 9.44977 6.18322 9.0006L2.37988 5.19727" stroke="${CHEVRON_STROKE_TOKEN}" stroke-width="0.875" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>`;
 
+/**
+ * @deprecated Legacy inline dropdown. Use **SortingModal** + screen trigger; types from `@/components/Feature/sort`.
+ * Kept for **Cosmos** fixture (`SortSelectWithSearch.fixture.tsx`).
+ */
 export const SortSelectWithSearch = memo(function SortSelectWithSearch({
   title,
   value,
@@ -32,6 +36,14 @@ export const SortSelectWithSearch = memo(function SortSelectWithSearch({
 }: SortSelectWithSearchProps) {
   const { i18n } = useLingui();
   const theme = useTheme<AppRestyleTheme>();
+  useEffect(() => {
+    if (__DEV__) {
+      // eslint-disable-next-line no-console -- deprecation notice for legacy Cosmos / stray usage
+      console.warn(
+        '[SortSelectWithSearch] Deprecated: use SortingModal + @/components/Feature/sort for product sort UI.'
+      );
+    }
+  }, []);
   const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState('');
 

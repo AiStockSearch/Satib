@@ -1,6 +1,6 @@
 import type { RefObject } from 'react';
 import type { AdvertisementStatusStatItem, ListingActionItem, PromotionItem } from '@/components/Modal';
-import type { SortSelectOption } from '@/components/Molecules/SortSelectWithSearch';
+import type { SortChoiceOption } from '@/components/Feature/sort';
 
 import type { ScrollPaginatedFlatListHandle } from '@/wrapper/ScrollPaginatedFlatList';
 import type { PaymentMethodModalProps } from '@/components/Modal/PaymentMethodModal/PaymentMethodModal.types';
@@ -97,7 +97,7 @@ export type AdvertisementViewProps = {
   listFooterTotalPrefix: string;
   filterLabel: string;
   filterDescription: string;
-  sortOptions: SortSelectOption[];
+  sortOptions: SortChoiceOption[];
   selectedSortId: string;
   /** Поиск (server-side `search`; в Swagger — «по названию», при расширении бэкенда может покрывать и город). */
   titleSearchValue?: string;
