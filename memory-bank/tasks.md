@@ -1,7 +1,11 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)* **|** ✅ **`marketing-requisites-map-yamaps-2026-04-12`** (MRM-1…MRM-8, `/build` 2026-04-12)  
-**Updated**: 2026-04-12 — **`/build` `marketing-requisites-map-yamaps-2026-04-12`** **|** **`/sync_rfc` / `/plan` / `/rnd`** той же задачи **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**.
+**Updated**: 2026-04-12 — **`/rnd` `menu-location-picker-local-filter-ads`** **|** **`/build` `marketing-requisites-map-yamaps-2026-04-12`** **|** **`/sync_rfc` / `/plan` / `/rnd`** той же задачи **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**.
+
+## R&D — Menu: местоположение и фильтр ленты (`/rnd` 2026-04-12)
+
+**task_id:** `menu-location-picker-local-filter-ads-2026-04-12` · **R&D:** `memory-bank/creative/rnd-menu-location-picker-local-filter-ads-2026-04-12.md` — **conclusion:** **Option 1** (иерархия из API [ads-service Swagger](https://dev.satib.uz/serverApi/docs/?urls.primaryName=ads-service) + **AsyncStorage** + расширение **`GetAdsParams` / `queryKey`**); **Option 2** — кратковременный мост через строку **`location`** и/или статический JSON по **`market`**, пока в OpenAPI нет стабильных id. **Следующий шаг:** спайк OpenAPI (пути списков + имена query для `/search/ads`) → **`/plan`** / RFC при нетривиальных состояниях.
 
 ## Закрыто — `lingui-locale-realtime-reactivity` *(ARCHIVED 2026-04-11)*
 

@@ -1,8 +1,12 @@
 # Decision Log
 
-**Updated**: 2026-04-12 (`/reflect` menu-subcategory → HomeSubcategories)  
+**Updated**: 2026-04-12 (`/rnd` menu-location-picker-local-filter-ads)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### R&D (2026-04-12) — `menu-location-picker-local-filter-ads`
+
+- **R&D:** `memory-bank/creative/rnd-menu-location-picker-local-filter-ads-2026-04-12.md` — **conclusion:** **Option 1** (API-иерархия + AsyncStorage + typed query/queryKey); **Option 2** как временный мост через `location` string до согласования OpenAPI.
 
 ### Reflection (2026-04-12) — `menu-subcategory-navigate-home-subcategories`
 
