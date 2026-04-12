@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 
 import { useTheme } from '@shopify/restyle';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -10,6 +10,17 @@ import type { AppRestyleTheme } from '@/theme';
 export default {
   AllVariants: () => {
     const theme = useTheme<AppRestyleTheme>();
+    const allVariantsScrollContentStyle = useMemo(
+      () =>
+        StyleSheet.create({
+          content: {
+            padding: 16,
+            gap: 16,
+            backgroundColor: theme.colors.backgroundSurface,
+          },
+        }),
+      [theme.colors.backgroundSurface]
+    );
     const IconRepeat = getModalIcon('arrow.triangle.2.circlepath');
     const IconFlag = getModalIcon('flag');
     const IconTrash = getModalIcon('trash');
@@ -18,7 +29,7 @@ export default {
 
     return (
       <ScrollView
-        contentContainerStyle={[styles.list, { backgroundColor: theme.colors.backgroundSurface }]}
+        contentContainerStyle={allVariantsScrollContentStyle.content}
         testID='ctaButton.allVariants'
       >
         <View style={styles.section}>
@@ -244,10 +255,6 @@ export default {
 };
 
 const styles = StyleSheet.create({
-  list: {
-    padding: 16,
-    gap: 16,
-  },
   section: {
     gap: 10,
   },
