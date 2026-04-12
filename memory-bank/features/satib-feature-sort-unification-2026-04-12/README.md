@@ -1,0 +1,21 @@
+# Feature hub: Sort UI unification (`satib-feature-sort-unification-2026-04-12`)
+
+**Status:** in progress (документация FS-0 / рефлексия FS-1 ✅)  
+**R&D:** `memory-bank/creative/rnd-centralized-sort-choice-modal-architecture-2026-04-12.md`  
+**План:** `memory-bank/tasks.md` → § **План — Feature Sort: унификация UI сортировки**
+
+## Document links
+
+| Документ | Назначение |
+|-----------|------------|
+| [modal-data-map.md](./modal-data-map.md) | Карта surface → state → options → handlers → mappers / query |
+| `memory-bank/reflection/reflection-sort-modals-as-is-2026-04-12.md` | As-is по трём UI-узлам + риски миграции |
+
+## Канон кода (целевой)
+
+- **`satib/components/Feature/sort/`** — типы, фабрики surfaces, билдеры опций (публичный API через `index.ts`).
+- Модалка выбора — развитие существующего стека в **`satib/components/Modal/`** (без второго `ModalWrapper` в Feature).
+
+## Execution queue
+
+См. **`memory-bank/tasks.md`** — **FS-0…FS-9**.

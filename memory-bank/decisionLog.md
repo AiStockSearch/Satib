@@ -1,8 +1,13 @@
 # Decision Log
 
-**Updated**: 2026-04-12 (`/rnd` centralized-sort-choice-modal-architecture)  
+**Updated**: 2026-04-12 (`/build` satib-feature-sort-unification FS-0/FS-1)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### Build / docs (2026-04-12) — `satib-feature-sort-unification` (FS-0, FS-1)
+
+- **Hub + map:** `memory-bank/features/satib-feature-sort-unification-2026-04-12/README.md`, **`modal-data-map.md`** — три sort surface; runtime **`SortingModalConnected` → `SearchableListModalConnected`**.
+- **Reflection:** `memory-bank/reflection/reflection-sort-modals-as-is-2026-04-12.md` — as-is + риски для FS-2+.
 
 ### R&D (2026-04-12) — `centralized-sort-choice-modal-architecture`
 

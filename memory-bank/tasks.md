@@ -1,7 +1,72 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)* **|** ✅ **`marketing-requisites-map-yamaps-2026-04-12`** (MRM-1…MRM-8, `/build` 2026-04-12)  
-**Updated**: 2026-04-12 — **`/archive` `cta-button-molecule-factories-2026-04-12`** **|** **`/reflect` `cta-button-molecule-factories-2026-04-12`** (Level 1) **|** **`/build` `home-subcategories-sort-modal-product-backend`** (HSS-0…HSS-9) **|** **`/plan` `home-subcategories-sort-modal-product-backend`** **|** **`/rnd` `home-subcategories-sort-modal-product-backend`** **|** **`/build` `menu-location-picker-local-filter-ads`** (ML-0…ML-7) **|** **`/plan` `menu-location-picker-local-filter-ads`** **|** **`/rnd` `menu-location-picker-local-filter-ads`** **|** **`/build` `marketing-requisites-map-yamaps-2026-04-12`** **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**.
+**Updated**: 2026-04-12 — **`/build` `satib-feature-sort-unification-2026-04-12` (FS-0, FS-1)** **|** **`/plan` `satib-feature-sort-unification-2026-04-12`** **|** **`/archive` `cta-button-molecule-factories-2026-04-12`** **|** **`/reflect` `cta-button-molecule-factories-2026-04-12`** (Level 1) **|** **`/build` `home-subcategories-sort-modal-product-backend`** (HSS-0…HSS-9) **|** **`/plan` `home-subcategories-sort-modal-product-backend`** **|** **`/rnd` `home-subcategories-sort-modal-product-backend`** **|** **`/build` `menu-location-picker-local-filter-ads`** (ML-0…ML-7) **|** **`/plan` `menu-location-picker-local-filter-ads`** **|** **`/rnd` `menu-location-picker-local-filter-ads`** **|** **`/build` `marketing-requisites-map-yamaps-2026-04-12`** **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**.
+
+## План — Feature Sort: унификация UI сортировки (`/plan` 2026-04-12)
+
+**task_id:** `satib-feature-sort-unification-2026-04-12` · **Level:** 3 (несколько потребителей + перенос границ слоёв + фабрики) · **R&D:** `memory-bank/creative/rnd-centralized-sort-choice-modal-architecture-2026-04-12.md` (**Option 2**).
+
+### Канон размещения кода (обязательно)
+
+- **Все новые типы, фабрики интеграции сортировки (sort surfaces), композиции «опции → строки модалки»** — под **`satib/components/Feature/sort/`** с публичным входом **`index.ts`** (без deep-import из экранов во внутренности папки).
+- **Оболочка bottom sheet** (уже покрытая Cosmos/RNTL): развивать существующий **`satib/components/Modal/SortingModal/`** — `ModalWrapper`, `ModalState`, **`ModalOptionRow`** + типы из **`satib/components/Molecules/Modal/types.ts`** (`ModalOptionItem.leading`: `none` | `icon` | …). Feature-слой **не** дублирует `ModalWrapper`, а **поставляет данные и колбэки** в Connected экранов.
+- **Legacy:** `AdvertisementSortModal` / `SortSelectWithSearch` — по очереди заменить на канон + thin-shim или удалить после миграции импортов.
+
+### RFC / Document links
+
+- **R&D:** `memory-bank/creative/rnd-centralized-sort-choice-modal-architecture-2026-04-12.md`
+- **Связанные:** `rnd-home-subcategories-sort-modal-product-backend-2026-04-12.md`, `rnd-advertisement-sorting-modal.md`, `rnd-payments-search-sort-modal-local-backend-validation-2026-04-10.md`
+- **ADR (не нарушать):** `adr-20260323-advertisement-sorting-modal-client-runtime.md`, `adr-20260410-search-ads-list-query-validation.md`, `adr-20260324-universal-search-modal-architecture.md`
+- **RFC (точечный sync после стабилизации API модалки):** `memory-bank/rfc/rfc-home-subcategories-ads-display-2026-04-09.md` — блок «Sort UI»; при изменении Payments — мини-patch к профильному RFC или hub в `memory-bank/features/`.
+
+### Goal
+
+- Один **тип опции** + опциональный **leading** (совместимый с `ModalOptionItem`), одна **модалка-список** для выбора id.
+- **Фабрики в Feature:** расширяемая регистрация «surface» (home-subcategories-feed | advertisement-catalog | payments-ledger) без глобального React Context (YAGNI из R&D).
+- **Payments:** дропдаун **`SortSelectWithSearch`** → тот же bottom sheet + триггер-строка на экране.
+- **Advertisement:** **`AdvertisementSortModal`** → thin layer над **`SortingModal`** + пресет иконок из Feature (или полное слияние).
+
+### Non-goals
+
+- Favorites: только отображение `sortLabel` — вне scope.
+- Смена семантики **server vs client** sort (мапперы остаются в screen `data/` / hooks, Feature только помогает собрать VM).
+
+### Артефакты до кода (документы + рефлексия)
+
+1. **Инвентаризация (документ):** создать hub **`memory-bank/features/satib-feature-sort-unification-2026-04-12/README.md`** + **`modal-data-map.md`** (или `contracts.md`): таблица **surface | файлы Connected/Screen | ключи state | откуда options | куда уходит `onSelect(id)` | mapper / queryKey**. Цель — единая карта «где живут данные модалок».
+2. **Рефлексия as-is по каждому UI-узлу сортировки** (один файл-агрегатор или три коротких): **`memory-bank/reflection/reflection-sort-modals-as-is-2026-04-12.md`** с подпунктами:
+   - **`SortingModal`** — пропсы, empty/loading/error, потребитель HomeSubcategories;
+   - **`AdvertisementSortModal`** — SymbolView, дублирование с SortingModal;
+   - **`SortSelectWithSearch`** — дропдаун, поиск, потребитель Payments.  
+   Критерий готовности: зафиксированы риски миграции и список импортов для замены.
+
+### Технология / слои
+
+| Слой | Ответственность |
+|------|-----------------|
+| **`satib/components/Feature/sort/`** | `SortChoiceOption` (или алиас к расширенному `SortingOptionItem`), билдеры `toModalOptionItems()`, **фабрика интеграции** `createSortSurfaceConfig({ kind, mapSelection, ... })` и при необходимости **реестр** `sortSurfaceRegistry` для расширения новых экранов без правки ядра. |
+| **`SortingModal` (Modal/)** | **As-is:** `SortingModalConnected` → **`SearchableListModalConnected`** (`searchEnabled={false}`); `SortingModal.screen.tsx` не в production-пути — при FS-3 расширять цепочку **SearchableListModal** items (leading) или консолидировать screen (см. `modal-data-map.md`). |
+| **Screen Connected** | Lingui, `visible`/`onSelect`, вызов существующих мапперов (`mapHomeSubcategoriesSortIdToPublicSort`, `mapSortToBackend`, `order` balance). |
+
+### Execution queue (строгий порядок для `/build`)
+
+Выполнять **по одному ID за прогон**; после **FS-9** — ручной проход + при необходимости **`/reflect`**.
+
+1. **[x] FS-0 — Документы:** hub `memory-bank/features/satib-feature-sort-unification-2026-04-12/README.md` + **`modal-data-map.md`** (карта данных/колбэков по трём поверхностям + ссылка на Favorites out-of-scope). ✅ **`/build` 2026-04-12**
+2. **[x] FS-1 — Рефлексия as-is:** `memory-bank/reflection/reflection-sort-modals-as-is-2026-04-12.md` (три подсекции + выводы для FS-2+). ✅ **`/build` 2026-04-12**
+3. **[ ] FS-2 — Scaffold Feature:** `satib/components/Feature/sort/` — `index.ts`, `sortChoice.types.ts`, заглушка **`sortSurface.factories.ts`** (тип `SortSurfaceKind`, функция `createSortSurfaceIntegration` или композиция маленьких фабрик без реализации экранов).
+4. **[ ] FS-3 — Расширить витрину сортировки:** учесть фактический рендер **`SortingModalConnected` → `SearchableListModalConnected`**; добавить **leading** / единый item model; синхронизировать fixtures (`SortingModal.*` + smoke); при необходимости задействовать или удалить неиспользуемый **`SortingModal.screen.tsx`**.
+5. **[ ] FS-4 — Реализация фабрик Feature:** билдеры опций для **home-subcategories** / **advertisement** / **payments** (только данные + testID префиксы; без Lingui внутри — строки снаружи).
+6. **[ ] FS-5 — `AdvertisementSortModal`:** заменить тело на **`SortingModal` + пресет** из Feature; сохранить публичный API/shim для поэтапного diff или сразу переключить **`Advertisement.screen`** на **`SortingModal`** + Feature-билдер.
+7. **[ ] FS-6 — Payments:** убрать **`SortSelectWithSearch`** с экрана; триггер (заголовок + текущая подпись) + **`SortingModal`**; Connected — прежняя логика `order` / локальные sort id.
+8. **[ ] FS-7 — HomeSubcategories:** перевести опции/leading на Feature-билдер (импорты из `@/components/Feature/sort`); поведение запросов **не** менять без отдельной задачи.
+9. **[ ] FS-8 — Чистка:** deprecate **`SortSelectWithSearch`** (re-export warning или удаление после FS-6); обновить **`satib/components/Modal/index.ts`**, Cosmos **`modal-fixtures.smoke.test.tsx`**, экспорты.
+10. **[ ] FS-9 — Ревью компонентов и метрики успеха:** чеклист: (a) один bottom sheet для выбора sort в трёх местах; (b) нет регресса testID для Maestro/RNTL; (c) **`pnpm --dir satib test`** зелёный по затронутым путям; (d) **LOC / дубли:** `AdvertisementSortModal` < N строк или удалён; (e) зафиксировать в том же reflection или коротком **`cursor-update-proposal`** итоговую оценку «насколько пришло к канону».
+
+### Planning status
+
+✅ **`/plan` 2026-04-12** — очередь **FS-0…FS-9** готова к последовательному **`/build`**.
 
 ## План — HomeSubcategories: модалка сортировки (`/plan` 2026-04-12)
 
