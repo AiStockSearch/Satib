@@ -10,7 +10,7 @@ import { categoriesApi } from '@/api/categories';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
 import type { SettingsActionRowModel } from '@/components/Molecules/SettingsActionRow';
-import { navigateToHomeCategoryFiltersFromMenu } from '@/navigation/navigateToHomeCategoryFiltersFromMenu';
+import { navigateToHomeSubcategoriesFromMenu } from '@/navigation/navigateToHomeSubcategoriesFromMenu';
 import type { MenuStackParamList } from '@/navigation/types';
 import type { AppRestyleTheme } from '@/theme/restyleTheme';
 
@@ -45,9 +45,9 @@ export const MenuSubcategoryScreen = memo(function MenuSubcategoryScreen({ navig
         id: 'open-filters',
         label: i18n._(t`Показать объявления`),
         onPress: () => {
-          navigateToHomeCategoryFiltersFromMenu({
-            initialCategoryId: subcategoryId,
-            initialCategoryLabel: subcategoryTitle,
+          navigateToHomeSubcategoriesFromMenu({
+            categoryId: subcategoryId,
+            title: subcategoryTitle,
           });
         },
       },
