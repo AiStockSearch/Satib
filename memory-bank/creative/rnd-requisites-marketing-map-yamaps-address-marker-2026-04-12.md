@@ -79,7 +79,8 @@
 
 ## Impact on RFC / ADR
 
-- **Feeds into:** при появлении полей `mapLat`/`mapLng` в публичном контракте — короткий RFC или дополнение к handoff «профиль / о компании»; экранные типы `OurCompany.types.ts`, аналоги Contacts/About.
+- **RFC (synced):** `memory-bank/rfc/rfc-marketing-requisites-map-yamaps-2026-04-12.md` (`/sync_rfc` 2026-04-12).
+- **Feeds into (дальше):** при появлении полей координат в публичном API — дополнить `memory-bank/features/marketing-requisites-map-yamaps-2026-04-12/contracts.md` или backend-handoff; типы `OurCompany.types.ts`, Contacts/About.
 - **Creates/updates ADR:** не обязательно до первого merge, если поведение полностью следует **ADR-20260326** (Yandex + условный fallback); при выборе WebView/Static как основного для маркетинга — **новый ADR** или amendment.
 - **Contradicts existing ADR:** **NO** — только расширение зоны применения того же SDK.
 

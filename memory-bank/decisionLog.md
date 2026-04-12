@@ -1,8 +1,12 @@
 # Decision Log
 
-**Updated**: 2026-04-12 (`/rnd` requisites-marketing-map-yamaps)  
+**Updated**: 2026-04-12 (`/sync_rfc` marketing-requisites-map-yamaps)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### RFC sync (2026-04-12) — `marketing-requisites-map-yamaps-2026-04-12`
+
+- **RFC:** `memory-bank/rfc/rfc-marketing-requisites-map-yamaps-2026-04-12.md` — канон для **MRM-1…MRM-8**; **Document links** + **Sync patch**; **hub:** `memory-bank/features/marketing-requisites-map-yamaps-2026-04-12/README.md`.
 
 ### R&D (2026-04-12) — `requisites-marketing-map-yamaps-address-marker`
 

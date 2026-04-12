@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-12 — **`/plan` `marketing-requisites-map-yamaps-2026-04-12`** (Level 2) **|** **`/rnd` `requisites-marketing-map-yamaps-address-marker-2026-04-12`** (Option 1) **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**.
+**Updated**: 2026-04-12 — **`/sync_rfc` `marketing-requisites-map-yamaps-2026-04-12`** **|** **`/plan`** (Level 2) **|** **`/rnd`** (Option 1) **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**.
 
 ## Закрыто — `lingui-locale-realtime-reactivity` *(ARCHIVED 2026-04-11)*
 
@@ -9,7 +9,7 @@
 
 ## План — Marketing requisites map (`marketing-requisites-map-yamaps-2026-04-12`) — `/plan` 2026-04-12
 
-**task_id:** `marketing-requisites-map-yamaps-2026-04-12` · **Level:** 2 · **RFC:** не обязателен до появления полей координат в публичном API; при контракте с бэкендом — короткий **`/sync_rfc`** / строка в backend-handoff. **R&D:** `memory-bank/creative/rnd-requisites-marketing-map-yamaps-address-marker-2026-04-12.md` (**Option 1**). **ADR (reuse):** `memory-bank/decisions/adr-20260326-category-filters-map-picker-yandex-google-fallback.md` — тот же **`react-native-yamap`** и ключ MapKit.
+**task_id:** `marketing-requisites-map-yamaps-2026-04-12` · **Level:** 2 · **RFC:** `memory-bank/rfc/rfc-marketing-requisites-map-yamaps-2026-04-12.md` (**`/sync_rfc` 2026-04-12**). **R&D:** `memory-bank/creative/rnd-requisites-marketing-map-yamaps-address-marker-2026-04-12.md` (**Option 1**). **ADR (reuse):** `memory-bank/decisions/adr-20260326-category-filters-map-picker-yandex-google-fallback.md` — тот же **`react-native-yamap`** и ключ MapKit. **Hub:** `memory-bank/features/marketing-requisites-map-yamaps-2026-04-12/README.md`.
 
 ### Goal
 
@@ -54,7 +54,8 @@
 
 ### Planning status
 
-✅ **`/plan` complete 2026-04-12** — очередь **MRM-1…MRM-8** готова к последовательному **`/build`**.
+✅ **`/plan` complete 2026-04-12** — очередь **MRM-1…MRM-8** готова к последовательному **`/build`**.  
+✅ **`/sync_rfc` 2026-04-12** — RFC + feature hub синхронизированы с этой очередью.
 
 ## План — LI18N wave 2: `extraData` на оставшихся списках (`/plan` 2026-04-11)
 
@@ -2183,7 +2184,7 @@
 
 ## Backlog (Future Sprints)
 
-- [ ] [medium] [discovered-by: rnd 2026-04-12] [planned: 2026-04-12] **Marketing map у реквизитов (`MarketingMapBlock`):** заменить заглушку на **read-only `YaMap` + маркер** по координатам; VM — опционально **`mapLatitude`/`mapLongitude`** (далее API). **План:** § **План — Marketing requisites map (`marketing-requisites-map-yamaps-2026-04-12`)** — очередь **MRM-1…MRM-8**. **R&D:** `memory-bank/creative/rnd-requisites-marketing-map-yamaps-address-marker-2026-04-12.md`.
+- [ ] [medium] [discovered-by: rnd 2026-04-12] [planned: 2026-04-12] [rfc: 2026-04-12] **Marketing map у реквизитов (`MarketingMapBlock`):** заменить заглушку на **read-only `YaMap` + маркер** по координатам; VM — опционально **`mapLatitude`/`mapLongitude`** (далее API). **RFC:** `memory-bank/rfc/rfc-marketing-requisites-map-yamaps-2026-04-12.md` · **План:** § **План — Marketing requisites map (`marketing-requisites-map-yamaps-2026-04-12`)** — **MRM-1…MRM-8**. **Hub:** `memory-bank/features/marketing-requisites-map-yamaps-2026-04-12/README.md`.
 
 - [ ] [low] [discovered-by: reflect 2026-04-12] **`SettingsActionRow`:** опциональный приглушённый стиль для **`value`** (secondary / `foregroundSecondary`), чтобы trailing совпадал с референсом iOS Settings; заодно проверить **`maxWidth`** для длинных значений. Scope: `mobile` | `ux`.
 
