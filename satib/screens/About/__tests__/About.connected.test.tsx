@@ -31,7 +31,7 @@ describe('About.connected', () => {
     );
 
     expect(capturedProps.vm.headerTitle).toBeTruthy();
-    expect(capturedProps.vm.useYandexMap).toBe(false);
+    expect(capturedProps.vm.useYandexMap).toBe(true);
 
     capturedProps.onPressAboutCta();
     capturedProps.onPressContactCta();

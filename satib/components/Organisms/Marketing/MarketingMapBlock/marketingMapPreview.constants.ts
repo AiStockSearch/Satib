@@ -1,5 +1,6 @@
-/** Zoom for read-only marketing map preview (Yandex). */
-export const MARKETING_MAP_YANDEX_PREVIEW_ZOOM = 12;
+/** Region deltas for read-only marketing map preview (`react-native-maps`), ~city zoom. */
+export const MARKETING_MAP_GOOGLE_PREVIEW_LATITUDE_DELTA = 0.055;
+export const MARKETING_MAP_GOOGLE_PREVIEW_LONGITUDE_DELTA = 0.055;
 
 /**
  * Demo map center until API provides coordinates (caption currently «Москва • Россия»).

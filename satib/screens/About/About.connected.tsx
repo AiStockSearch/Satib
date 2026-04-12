@@ -2,7 +2,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useCallback, useMemo } from 'react';
 
 import { MARKETING_MAP_DEMO_MOSCOW_CENTER } from '@/components/Organisms/Marketing/MarketingMapBlock/marketingMapPreview.constants';
-import { useMarketingMapYandexInit } from '@/hooks/useMarketingMapYandexInit';
+import { useMarketingMapPreview } from '@/hooks/useMarketingMapPreview';
 import type { AppStackParamList } from '@/navigation/types';
 import { useExternalBrowserFlow } from '@/hooks/useExternalBrowserFlow';
 import { APP_ROUTER } from '@/constants/ROUTER';
@@ -16,7 +16,7 @@ type Props = NativeStackScreenProps<AppStackParamList, 'About'>;
 
 export function AboutScreen({ navigation }: Props) {
   const copy = useAboutCustomText();
-  const useYandexMap = useMarketingMapYandexInit();
+  const useYandexMap = useMarketingMapPreview();
   const { openExternalUrls } = useExternalBrowserFlow({
     onReturn: () => undefined,
     onFailure: () => undefined,

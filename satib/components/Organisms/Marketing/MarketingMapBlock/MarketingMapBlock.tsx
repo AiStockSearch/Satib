@@ -1,7 +1,7 @@
 import React, { memo, useMemo } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
-import YaMap, { Marker as YaMarker } from 'react-native-yamap';
+import MapView, { Marker as RnmMarker, PROVIDER_GOOGLE } from 'react-native-maps';
 
 import { MapPriceBubbleMarker } from '@/components/Molecules/MapPriceBubbleMarker';
 import { MAP_PRICE_BUBBLE_MARKER_ANCHOR } from '@/components/Molecules/MapPriceBubbleMarker/MapPriceBubbleMarker.styles';
@@ -9,7 +9,10 @@ import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
 import { MARKETING_MAP_PIN_SVG } from './MarketingMapBlock.assets';
-import { MARKETING_MAP_YANDEX_PREVIEW_ZOOM } from './marketingMapPreview.constants';
+import {
+  MARKETING_MAP_GOOGLE_PREVIEW_LATITUDE_DELTA,
+  MARKETING_MAP_GOOGLE_PREVIEW_LONGITUDE_DELTA,
+} from './marketingMapPreview.constants';
 import { MarketingMapCaption } from './MarketingMapCaption';
 import { MarketingMapPin } from './MarketingMapPin';
 
@@ -17,7 +20,7 @@ export type MarketingMapBlockProps = {
   caption: string;
   /** Текст в голубом пузырьке рядом с пином; иначе берётся из caption (до «•»). */
   markerLabel?: string;
-  /** Когда `true` и заданы конечные координаты — read-only `YaMap` + маркер. */
+  /** Когда `true` и заданы конечные координаты — read-only `MapView` (Google на Android) + маркер. */
   useYandexMap?: boolean;
   latitude?: number;
   longitude?: number;
@@ -37,6 +40,7 @@ export const MarketingMapBlock = memo(function MarketingMapBlock({
   testID,
 }: MarketingMapBlockProps) {
   const { colors } = useTheme<AppRestyleTheme>();
+  const mapViewProvider = Platform.OS === 'android' ? PROVIDER_GOOGLE : undefined;
   const bubbleLabel = useMemo(() => {
     if (markerLabelProp != null && markerLabelProp.trim().length > 0) {
       return markerLabelProp.trim();
@@ -49,27 +53,42 @@ export const MarketingMapBlock = memo(function MarketingMapBlock({
     return chunk && chunk.length > 0 ? chunk : trimmed;
   }, [caption, markerLabelProp]);
 
-  const showYandexMap =
+  const showLiveMap =
     useYandexMap === true && isFiniteCoordinate(latitude) && isFiniteCoordinate(longitude);
 
   return (
-    <View style={[styles.root, { backgroundColor: colors.marketingMapSurface }]} testID={testID}>
-      {showYandexMap ? (
-        <YaMap
-          testID={testID ? `${testID}-yamap` : undefined}
+    <View style={[styles.root]} testID={testID}>
+      {showLiveMap ? (
+        <MapView
+          testID={testID ? `${testID}-gmap` : undefined}
           style={styles.mapFill}
-          initialRegion={{ lat: latitude, lon: longitude, zoom: MARKETING_MAP_YANDEX_PREVIEW_ZOOM }}
+          provider={mapViewProvider}
+          initialRegion={{
+            latitude,
+            longitude,
+            latitudeDelta: MARKETING_MAP_GOOGLE_PREVIEW_LATITUDE_DELTA,
+            longitudeDelta: MARKETING_MAP_GOOGLE_PREVIEW_LONGITUDE_DELTA,
+          }}
+          scrollEnabled={false}
+          zoomEnabled={false}
+          rotateEnabled={false}
+          pitchEnabled={false}
+          toolbarEnabled={false}
         >
-          <YaMarker point={{ lat: latitude, lon: longitude }} anchor={MAP_PRICE_BUBBLE_MARKER_ANCHOR}>
+          <RnmMarker
+            coordinate={{ latitude, longitude }}
+            anchor={MAP_PRICE_BUBBLE_MARKER_ANCHOR}
+            tracksViewChanges={false}
+          >
             <View pointerEvents='none' collapsable={false}>
               <MapPriceBubbleMarker
                 label={bubbleLabel}
                 widthDp={s(96)}
-                testID={testID ? `${testID}-yamap-bubble` : undefined}
+                testID={testID ? `${testID}-gmap-bubble` : undefined}
               />
             </View>
-          </YaMarker>
-        </YaMap>
+          </RnmMarker>
+        </MapView>
       ) : (
         <>
           <View style={[styles.map, { backgroundColor: colors.marketingMapOverlayTint }]} />

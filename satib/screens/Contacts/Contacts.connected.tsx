@@ -5,7 +5,7 @@ import { t } from '@lingui/macro';
 import { Linking } from 'react-native';
 
 import { MARKETING_MAP_DEMO_MOSCOW_CENTER } from '@/components/Organisms/Marketing/MarketingMapBlock/marketingMapPreview.constants';
-import { useMarketingMapYandexInit } from '@/hooks/useMarketingMapYandexInit';
+import { useMarketingMapPreview } from '@/hooks/useMarketingMapPreview';
 import type { AppStackParamList } from '@/navigation/types';
 import { useExternalBrowserFlow } from '@/hooks/useExternalBrowserFlow';
 
@@ -16,7 +16,7 @@ type Props = NativeStackScreenProps<AppStackParamList, 'Contacts'>;
 
 export function ContactsScreen({ navigation }: Props) {
   const { i18n } = useLingui();
-  const useYandexMap = useMarketingMapYandexInit();
+  const useYandexMap = useMarketingMapPreview();
   const { openExternalUrls } = useExternalBrowserFlow({
     onReturn: () => undefined,
     onFailure: () => undefined,

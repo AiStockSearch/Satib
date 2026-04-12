@@ -21,7 +21,7 @@ describe('MarketingMapBlock', () => {
     expect(getByText('от 1 200 000 ₽')).toBeTruthy();
   });
 
-  it('renders Yandex map branch when useYandexMap and coordinates are finite', () => {
+  it('renders Google Maps branch when useYandexMap and coordinates are finite', () => {
     const { getByTestId, queryByTestId } = render(
       <MarketingMapBlock
         caption="Москва • Россия"
@@ -32,8 +32,8 @@ describe('MarketingMapBlock', () => {
       />
     );
 
-    expect(getByTestId('marketing-map-yamap')).toBeTruthy();
-    expect(getByTestId('marketing-map-yamap-bubble')).toBeTruthy();
+    expect(getByTestId('marketing-map-gmap')).toBeTruthy();
+    expect(getByTestId('marketing-map-gmap-bubble')).toBeTruthy();
     expect(queryByTestId('marketing-map-bubble')).toBeNull();
   });
 
@@ -42,7 +42,7 @@ describe('MarketingMapBlock', () => {
       <MarketingMapBlock caption="Москва • Россия" testID="marketing-map" useYandexMap longitude={37.61} />
     );
 
-    expect(queryByTestId('marketing-map-yamap')).toBeNull();
+    expect(queryByTestId('marketing-map-gmap')).toBeNull();
     expect(queryByTestId('marketing-map-bubble')).toBeTruthy();
   });
 });
