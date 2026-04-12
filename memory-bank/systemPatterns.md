@@ -26,6 +26,18 @@ Satib uses a **singleton** `i18n` (`satib/i18n/i18nInstance.ts`); `i18n.activate
 
 **Follow-up (not v1):** long lists where `renderItem` closes over copy may need `extraData={locale}`; React Query keys that embed user-facing strings; non-Lingui literals.
 
+**Catalog format (JSON) + compile:** каталоги в репозитории — **`satib/locales/*.json`** (`@lingui/format-json`, style `lingui`); **`lingui compile`** пишет **`satib/locales/*.js`** для импорта в рантайме. **Не** задавать **`pseudoLocale`** равным **`sourceLocale`** (иначе «ломается» прод-локаль при compile).
+
+**Runtime `i18n.load`:** скомпилированный объект **`messages`** может быть **immutable** (freeze / bundler). Перед **`i18n.load(locale, messages)`** передавать **глубокую копию** (в коде: **`JSON.parse(JSON.stringify(messages))`** — см. **`satib/i18n/i18nInstance.ts`**). **ADR:** `memory-bank/decisions/adr-20260412-lingui-json-catalogs-metro-runtime.md`.
+
+**MT hygiene:** после внешнего заполнения **`translation`** прогонять **`satib/scripts/fix-locale-translation-entities.mjs`** при появлении HTML entities / bogus тегов.
+
+## Map picker: геокод (Expo Location) и порт `MapGeocodePort`
+
+Контракт **`MapGeocodePort`** (`satib/core/maps/fabric/geocoding.port.ts`) — единый вход для **поиска по строке** и **reverse** по координатам. Для экрана **`CategoryFiltersMapPicker`** реализация — фабрика **`createExpoMapPickerGeocodePort`** (`satib/screens/CategoryFiltersMapPicker/data/createExpoMapPickerGeocodePort.ts`): сначала локальные кандидаты по `MAP_PICKER_CITY_VIEW_BOUNDS`, затем **`expo-location`** `geocodeAsync` / `reverseGeocodeAsync`, подпись fallback через колбэк **`coordinateFallbackLabel`** (Lingui остаётся в Connected).
+
+**Повторное использование:** другой Connected создаёт порт с нужным `coordinateFallbackLabel`, вызывает `searchByText` / `reverseByCoordinate`, затем применяет доменные хелперы (`resolveDeterministicGeocodeCandidate`, `applySearchCandidate`, …) и обновляет маркер/камеру по тому же паттерну, что **`runAddressSearch`** / **`onPickPreset`** в `CategoryFiltersMapPicker.connected.tsx`. **ADR:** `adr-20260326-category-filters-map-picker-yandex-google-fallback.md` (карта), R&D: `rnd-yandex-mapkit-arbitrary-address-marker-2026-04-12.md` (Option 1).
+
 ## Pattern: “Resilient Block Shell” (RBS)
 
 Название для воспроизведения: **RBS — Resilient Block Shell**.
