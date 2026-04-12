@@ -365,6 +365,10 @@
 
 ## Active Tasks (This Sprint)
 
+- [ ] **Меню → «Показать объявления»:** переход на **`HomeSubcategories`** с **`categoryId`** вместо **`CategoryFilters`** [task_id: `menu-subcategory-navigate-home-subcategories-2026-04-12`; Level 1 — implementation после R&D]
+  - **R&D:** `memory-bank/creative/rnd-menu-subcategory-show-ads-to-home-subcategories-2026-04-12.md` (**conclusion:** **Option 1** — helper `navigateToHomeSubcategoriesFromMenu` через `rootNavigationRef` + замена `onPress` в `MenuSubcategory.connected.tsx`)
+  - **Next `/build`:** добавить `satib/navigation/navigateToHomeSubcategoriesFromMenu.ts`, вызвать из `MenuSubcategory.connected.tsx`; при необходимости — тест на `dispatch` / smoke навигации.
+
 - [x] **Lingui wave 2: `extraData` на оставшихся `FlatList` / `SectionList`** [task_id: `lingui-locale-list-extraData-wave2-2026-04-11`; Level 2] — **`/build` 2026-04-12**
   - **Полный план + таблица файлов + execution queue:** § **«План — LI18N wave 2»** выше (сразу под архивом `lingui-locale-realtime-reactivity`).
   - **Итог:** **L18-W2-1…5** закрыты; gate **`pnpm --dir satib test`** — **364/364**, **1572/1572** — green.

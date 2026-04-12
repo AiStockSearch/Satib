@@ -1,8 +1,12 @@
 # Decision Log
 
-**Updated**: 2026-04-12 (`/sync_rfc` marketing-requisites-map-yamaps)  
+**Updated**: 2026-04-12 (`/rnd` menu-subcategory → HomeSubcategories)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### R&D (2026-04-12) — `menu-subcategory-show-ads-to-home-subcategories`
+
+- **R&D:** `memory-bank/creative/rnd-menu-subcategory-show-ads-to-home-subcategories-2026-04-12.md` — **conclusion:** **Option 1** — отдельный helper `navigateToHomeSubcategoriesFromMenu` (зеркало `navigateToHomeCategoryFiltersFromMenu`); **`subcategoryId` → `categoryId`**, **`subcategoryTitle` → `title`**.
 
 ### RFC sync (2026-04-12) — `marketing-requisites-map-yamaps-2026-04-12`
 
