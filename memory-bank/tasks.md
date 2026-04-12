@@ -1,7 +1,50 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-12 — **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**.
+**Updated**: 2026-04-12 — **`/plan` `yandex-mapkit-address-marker-option1-2026-04-12`** (Level 2) **|** ранее: **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** …
+
+## План — Option 1: строка адреса → координаты → маркер YaMap (`/plan` 2026-04-12)
+
+**task_id:** `yandex-mapkit-address-marker-option1-2026-04-12` · **Level:** 2 · **RFC:** не обязателен для инкремента (поверх ADR провайдеров карт); при появлении отдельного экрана «только карта» — короткий RFC с **Geocoding source = Expo Location** и ссылкой на R&D.  
+**R&D:** `memory-bank/creative/rnd-yandex-mapkit-arbitrary-address-marker-2026-04-12.md` · **ADR (read-only):** `adr-20260326-category-filters-map-picker-yandex-google-fallback.md`, `adr-20260326-category-filters-map-picker-markers-currency-yamap-clustering.md`
+
+### Goal
+
+Закрепить **Option 1**: произвольная строка адреса → **forward geocode** через **`expo-location`** (как сейчас в логике `MapGeocodePort` внутри `CategoryFiltersMapPicker.connected.tsx`) → обновление **lat/lng + подпись** (reverse по желанию) → существующий **`YaMap` / маркер / камера** без новых API-ключей и без смены ADR провайдера карты.
+
+### Non-goals (этот план)
+
+- Yandex Geocoder HTTP на клиенте (**Option 2**) и backend-прокси (**Option 3**) — только backlog-ссылка из R&D.
+- Смена провайдера карты, новый Expo Router, правки нативных плагинов Yamap — только при регрессии CI/device.
+
+### Архитектура (кратко)
+
+- Контракт **`MapGeocodePort`** уже в `satib/core/maps/fabric/geocoding.port.ts`.
+- Сейчас реализация **инлайн** в `CategoryFiltersMapPicker.connected.tsx` (`useMemo` ~`searchByText` / `reverseByCoordinate`).
+- **Цель рефакторинга:** вынести фабрику порта в тестируемый модуль рядом с доменом map-picker (например `satib/screens/CategoryFiltersMapPicker/data/createExpoMapPickerGeocodePort.ts`), чтобы:
+  - Connected остался тонким (передаёт `coordinateFallbackLabel` из Lingui, константы `MAP_PICKER_*`);
+  - Jest мокал только `expo-location`, без монтирования всего экрана.
+- Зависимости: переиспользовать **`formatReverseGeocodeAddressLabel`** (`utils/reverseGeocodeAddress.ts`), **`tryMatchCityByCoordinates`** (`data/mapPickerListings.ts`), **`normalizeMapSearchQuery`** из `@/core/maps/fabric` — **не** тянуть screen-утилиты внутрь `core/maps`, чтобы не инвертировать граф (фабрика живёт в feature-папке map-picker; при втором потребителе — отдельный spike на перенос общих pure-функций в `core/maps` или `utils/geocoding/`).
+
+### Риски и проверки
+
+- **Качество CIS:** ожидаемо хуже, чем у Яндекс-геокодера — зафиксировать в DoD smoke-сценарии (2–3 адреса); при провале — задача на Option 3 (R&D § spike).
+- **Android release + yamap:** см. `rnd-android-release-react-native-yamap-compat-2026-04-10.md` — после правок полный **`pnpm --dir satib test`**; при нативной сборке — smoke release.
+- **Локализация:** fallback-строка «Точка: lat, lng» должна оставаться из **Connected** (передача колбэка/строки в фабрику), без прямого `i18n` внутри pure data-модуля при возможности.
+
+### Creative phases
+
+- Нет отдельного `/plan creative`: UX маркера/callout уже задан map-picker ADR и текущими Molecules; если продукт захочет **отдельный** read-only превью-компонент (как на референсе-мокапе) — завести подзадачу с макетом.
+
+### Execution queue (строгий порядок для `/build`)
+
+1. [ ] **YAM-O1 — Фабрика порта** — добавить `createExpoMapPickerGeocodePort(...)` (или эквивалентное имя) в `CategoryFiltersMapPicker/data/`, перенести тело `searchByText` / `reverseByCoordinate` из Connected; сигнатура: зависимости, которые сейчас замыкают `i18n` / константы, — **явные параметры** (`getCoordinateFallbackLabel`, `cityBounds`, `defaultCenter`, опц. хуки для dev-fallback Ташкента).
+2. [ ] **YAM-O2 — Подключение Connected** — заменить inline `useMemo<MapGeocodePort>` на вызов фабрики; **`pnpm --dir satib test`** таргетно `CategoryFiltersMapPicker` + связанные `pinFlow`/geocode тесты при наличии.
+3. [ ] **YAM-O3 — Unit-тесты фабрики** — новый `*.test.ts`: мок `Location.geocodeAsync` / `reverseGeocodeAsync`, кейсы: пустой запрос, успех провайдера, fallback на локальные города, `nearBounds` фильтр, reverse → `formatReverseGeocodeAddressLabel`, fallback координатная строка.
+4. [ ] **YAM-O4 — Док / потребитель** — в комментарии к фабрике или в `memory-bank/systemPatterns.md` (короткий абзац): как из **другого** Connected вызвать `searchByText` + `applySearchCandidate` / обновление state + `bumpMarkerCamera` (без дублирования логики); опционально экспорт вспомогательной **`resolveSingleAddressQuery`** (одна строка → первый кандидат) если нужен сценарий без staged city flow.
+5. [ ] **YAM-O5 — Продуктовый wire (опционально, отдельный PR)** — подключить к целевому экрану (Details / модалка / мастер), когда зафиксирован **entry-point** и макет; не блокирует YAM-O1–O4.
+
+**Planning status:** ✅ **`/plan` 2026-04-12** · **`/build`:** ожидается по очереди **YAM-O1 → YAM-O5**.
 
 ## Закрыто — `lingui-locale-realtime-reactivity` *(ARCHIVED 2026-04-11)*
 

@@ -1,9 +1,10 @@
 # Active Context
 
-**Updated:** 2026-04-12 (`/reflect` — **`menu-language-row-trailing-locale-2026-04-12`**)
+**Updated:** 2026-04-12 (`/plan` — **`yandex-mapkit-address-marker-option1-2026-04-12`**)
 
 ## Current Focus
 
+- **PLANNED 2026-04-12:** **`yandex-mapkit-address-marker-option1-2026-04-12`** — Option 1 (Expo Location geocode + существующий YaMap): план и очередь **`YAM-O1…O5`** в **`memory-bank/tasks.md`**; R&D **`memory-bank/creative/rnd-yandex-mapkit-arbitrary-address-marker-2026-04-12.md`**. **Следующий шаг:** **`/build`** по **YAM-O1** (фабрика `MapGeocodePort` вне Connected).
 - ✅ **REFLECTED 2026-04-12:** **`menu-language-row-trailing-locale-2026-04-12`** — trailing **`RU`/`UZ`/…** в строке «Язык» через **`SettingsActionRowModel.value`** + **`locale`** в deps **`blocks`**. **Reflection:** `memory-bank/reflection/reflection-menu-language-row-trailing-locale-2026-04-12.md` · **R&D:** `memory-bank/creative/rnd-menu-language-row-trailing-locale-2026-04-12.md` · **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-menu-language-row-trailing-locale-2026-04-12.md`. **ADR:** не требовался (Level 1). **Следующий шаг:** опционально **`/archive`**; follow-up muted **`value`** — § **Backlog** `[discovered-by: reflect 2026-04-12]`.
 - ✅ **REFLECTED 2026-04-12:** **`satib-lingui-json-catalogs-runtime-2026-04-12`** — JSON-каталоги Lingui, **`i18n.load`** + immutable compiled **`messages`**, MT-скрипты и постобработка сущностей, реактивность меню/платежей. **Reflection:** `memory-bank/reflection/reflection-satib-lingui-json-catalogs-runtime-2026-04-12.md` · **ADR:** `memory-bank/decisions/adr-20260412-lingui-json-catalogs-metro-runtime.md` · **R&D:** `memory-bank/creative/rnd-satib-lingui-catalog-format-and-translation-2026-04-12.md` · **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-satib-lingui-json-catalogs-runtime-2026-04-12.md`. **Следующий шаг:** опционально **`/archive`**; **`pnpm --dir satib test`** в ветке после merge; редакторский проход по MT (см. **`tasks.md`** § **Backlog**).
 - ✅ **ARCHIVED 2026-04-11:** **`color-theme-accessibility-skill-device-phase-2026-04-11`** — скилл **Color & Theme Accessibility Review**, фаза **4 — Devices**. **Archive:** `memory-bank/archive/2026-04-11T2125-color-theme-accessibility-skill-device-phase-2026-04-11/README.md`
