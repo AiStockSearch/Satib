@@ -1,8 +1,20 @@
 # Decision Log
 
-**Updated**: 2026-04-12 (`/rnd` home-subcategories-sort-modal-product-backend)  
+**Updated**: 2026-04-12 (`/rnd` centralized-sort-modal-context)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### R&D (2026-04-12) — `centralized-sort-modal-context`
+
+- **R&D:** `memory-bank/creative/rnd-centralized-sort-modal-context-2026-04-12.md` — **conclusion:** **Option 2** (чистые VM/builders + единый bottom-sheet `SortingModal`; маппинг в query — в фичах; `SortSelectWithSearch` для Payments; консолидация с `AdvertisementSortModal`).
+
+### Archive (2026-04-12) — `cta-button-molecule-factories`
+
+- **Archive:** `memory-bank/archive/2026-04-12T2220-cta-button-molecule-factories-2026-04-12/README.md` — Level 1; снапшоты reflection/cursor/tasks/progress; ADR не добавлялся (**ADR-20260325** / **ADR-20260326** — канон CTA).
+
+### Reflection (2026-04-12) — `cta-button-molecule-factories`
+
+- **Reflection:** `memory-bank/reflection/reflection-cta-button-molecule-factories-2026-04-12.md` — Level 1; фабрики + консолидация типов + DRY a11y/disabled; отдельный ADR не создан (решения зафиксированы в reflection; канон UI — **ADR-20260325** CTA UI kit).
 
 ### R&D (2026-04-12) — `home-subcategories-sort-modal-product-backend`
 

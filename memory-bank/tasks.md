@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)* **|** ✅ **`marketing-requisites-map-yamaps-2026-04-12`** (MRM-1…MRM-8, `/build` 2026-04-12)  
-**Updated**: 2026-04-12 — **`/build` `home-subcategories-sort-modal-product-backend`** (HSS-0…HSS-9) **|** **`/plan` `home-subcategories-sort-modal-product-backend`** **|** **`/rnd` `home-subcategories-sort-modal-product-backend`** **|** **`/build` `menu-location-picker-local-filter-ads`** (ML-0…ML-7) **|** **`/plan` `menu-location-picker-local-filter-ads`** **|** **`/rnd` `menu-location-picker-local-filter-ads`** **|** **`/build` `marketing-requisites-map-yamaps-2026-04-12`** **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**.
+**Updated**: 2026-04-12 — **`/archive` `cta-button-molecule-factories-2026-04-12`** **|** **`/reflect` `cta-button-molecule-factories-2026-04-12`** (Level 1) **|** **`/build` `home-subcategories-sort-modal-product-backend`** (HSS-0…HSS-9) **|** **`/plan` `home-subcategories-sort-modal-product-backend`** **|** **`/rnd` `home-subcategories-sort-modal-product-backend`** **|** **`/build` `menu-location-picker-local-filter-ads`** (ML-0…ML-7) **|** **`/plan` `menu-location-picker-local-filter-ads`** **|** **`/rnd` `menu-location-picker-local-filter-ads`** **|** **`/build` `marketing-requisites-map-yamaps-2026-04-12`** **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**.
 
 ## План — HomeSubcategories: модалка сортировки (`/plan` 2026-04-12)
 
@@ -227,6 +227,13 @@
 - ✅ **`/build` 2026-04-12 (`menu-language-row-trailing-locale`):** `MenuHome.connected` — `value: locale.toUpperCase()` для `menu-language`; deps `blocks` + **`locale`**; тест **`MenuHome.connected.test`** — ожидание **`RU`** при дефолте. Gate: **`pnpm --dir satib test`** `MenuHome.connected.test` — green.
 
 ## Reflect complete (2026-04-12)
+
+- [x] **CtaButton: фабрики + типы + публичный API палитры** [task_id: `cta-button-molecule-factories-2026-04-12`; Level 1] *(ARCHIVED 2026-04-12)*
+  - **Archive:** `memory-bank/archive/2026-04-12T2220-cta-button-molecule-factories-2026-04-12/README.md`
+  - **Reflection:** `memory-bank/reflection/reflection-cta-button-molecule-factories-2026-04-12.md`
+  - **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-cta-button-molecule-factories-2026-04-12.md`
+  - **Код:** `satib/components/Molecules/CtaButton/` (`ctaButtonSizeTokens`, `ctaButtonRenderPlan`, `ctaButtonAccessibility`, `getCtaButtonColors` / `createCtaButtonColors`, `CtaButton.types.ts`, DRY `isDisabled`, memo loader props)
+  - **ADR / R&D:** не создавались (Level 1; канон CTA UI — **`memory-bank/decisions/adr-20260325-cta-button-ui-kit.md`**, replacements)
 
 - [x] **MenuHome: код активной локали в строке «Язык»** [task_id: `menu-language-row-trailing-locale-2026-04-12`; Level 1]
   - **Reflection:** `memory-bank/reflection/reflection-menu-language-row-trailing-locale-2026-04-12.md`
@@ -523,6 +530,9 @@
   - Нет импортов **`expo-router`**; навигация только через **`rootNavigationRef` / `APP_ROUTER`**.
   - Линтер/типы на изменённых файлах без новых ошибок.
   - Строка UI **«Показать объявления»** без смены копирайта (Lingui не трогать, если текст тот же).
+
+- [x] **R&D: централизованный контекст модалки сортировки** [task_id: `centralized-sort-modal-context-2026-04-12`; /rnd 2026-04-12; Level 1 — docs]
+  - **R&D:** `memory-bank/creative/rnd-centralized-sort-modal-context-2026-04-12.md` (**conclusion:** **Option 2** — headless VM/builder + единый `SortingModal`; Payments оставить `SortSelectWithSearch` с общим типом опций; **AdvertisementSortModal** мигрировать на расширенный `SortingModal`)
 
 - [x] **Lingui wave 2: `extraData` на оставшихся `FlatList` / `SectionList`** [task_id: `lingui-locale-list-extraData-wave2-2026-04-11`; Level 2] — **`/build` 2026-04-12**
   - **Полный план + таблица файлов + execution queue:** § **«План — LI18N wave 2»** выше (сразу под архивом `lingui-locale-realtime-reactivity`).
@@ -2025,6 +2035,12 @@
 
 ## Previous Tasks (Archived)
 
+- [x] **CtaButton — фабрики, типы, публичный API палитры (молекула)** (archived 2026-04-12) [task_id: `cta-button-molecule-factories-2026-04-12`]
+  - Archive: `memory-bank/archive/2026-04-12T2220-cta-button-molecule-factories-2026-04-12/`
+  - Reflection: `memory-bank/reflection/reflection-cta-button-molecule-factories-2026-04-12.md`
+  - Cursor proposal: `memory-bank/reflection/cursor-update-proposal-cta-button-molecule-factories-2026-04-12.md`
+  - ADR (reuse): `memory-bank/decisions/adr-20260325-cta-button-ui-kit.md`, `memory-bank/decisions/adr-20260326-cta-button-replacements-approach-b.md`
+
 - [x] **Satib HomeSubcategories — отображение объявлений по категории через `search/ads`** (archived) [task_id: `home-subcategories-ads-display-2026-04-09`]
   - Archive: `memory-bank/archive/2026-04-09T1859-home-subcategories-ads-display-2026-04-09/`
   - RFC: `memory-bank/rfc/rfc-home-subcategories-ads-display-2026-04-09.md`
@@ -2343,6 +2359,8 @@
 ---
 
 ## Backlog (Future Sprints)
+
+- [ ] [low] [discovered-by: archive 2026-04-12] **Общий хук a11y для `Pressable`:** при появлении второй кнопки с тем же паттерном (слоты + loader + единый a11y-узел) — вынести **`usePressableAccessibilityProps`** (или фабрику уровня `components/hooks/`) по образцу **`createCtaButtonAccessibilityProps`**. Scope: `mobile` | `dx` | `tests`.
 
 - [ ] [low] [discovered-by: reflect 2026-04-12] **Меню → `HomeSubcategories`:** после тапа «Показать объявления» пользователь в **Home stack**; **Back** не возвращает в **Menu** (типично для смены таба через `CommonActions.navigate`). Если продукту нужен возврат в меню / предыдущий drill-down — отдельный UX-спека (**`reset`**, двойной CTA «Фильтры | Лента», и т.д.). Scope: `mobile` | `ux` | `navigation`.
 
