@@ -20,6 +20,7 @@ export type MenuStackParamList = {
     subcategoryId: string;
     subcategoryTitle: string;
   };
+  MenuLocation: undefined;
   Placeholder: { feature: PlaceholderFeatureKey; title: string; description?: string } | undefined;
 };
 

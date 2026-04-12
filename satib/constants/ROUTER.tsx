@@ -12,6 +12,7 @@ type AppRouterMap = {
   MenuHome: keyof MenuStackParamList & 'MenuHome';
   MenuCategory: keyof MenuStackParamList & 'MenuCategory';
   MenuSubcategory: keyof MenuStackParamList & 'MenuSubcategory';
+  MenuLocation: keyof MenuStackParamList & 'MenuLocation';
   Placeholder: keyof MenuStackParamList & 'Placeholder';
 };
 
@@ -23,6 +24,7 @@ export const APP_ROUTER = {
   MenuHome: 'MenuHome',
   MenuCategory: 'MenuCategory',
   MenuSubcategory: 'MenuSubcategory',
+  MenuLocation: 'MenuLocation',
   Placeholder: 'Placeholder',
   Settings: 'Settings',
   About: 'About',

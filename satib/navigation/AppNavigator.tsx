@@ -38,6 +38,7 @@ import { MenuHomeScreen } from '@/screens/MenuHome';
 import { MenuCategoryScreen } from '@/screens/MenuCategory';
 import { MenuSubcategoryScreen } from '@/screens/MenuSubcategory';
 import { PlaceholderScreen } from '@/screens/Placeholder';
+import { MenuLocationScreen } from '@/screens/MenuLocation';
 const options = { headerShown: false };
 
 const Stack = createNativeStackNavigator<AppStackParamList>();
@@ -138,6 +139,7 @@ const MenuRouteStack = () => {
       <MenuStack.Screen name={APP_ROUTER.MenuHome} component={MenuHomeScreen} options={options} />
       <MenuStack.Screen name={APP_ROUTER.MenuCategory} component={MenuCategoryScreen} options={options} />
       <MenuStack.Screen name={APP_ROUTER.MenuSubcategory} component={MenuSubcategoryScreen} options={options} />
+      <MenuStack.Screen name={APP_ROUTER.MenuLocation} component={MenuLocationScreen} options={options} />
       <MenuStack.Screen name={APP_ROUTER.Placeholder} component={PlaceholderScreen} options={options} />
     </MenuStack.Navigator>
   );

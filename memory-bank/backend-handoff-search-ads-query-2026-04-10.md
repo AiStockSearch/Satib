@@ -153,3 +153,13 @@ type AdsCursorPaginationResponseDto = {
 **Sign-off (docs):** требование «неизвестный `sort` → 400» зафиксировано в §3–§4; после появления staging API команда обновляет таблицу выше (дата, окружение, пример ответа).
 
 **Follow-up UX:** показ toast/overlay при validation-error в `useHomeAdsData` — опционально (план §G эпика); парсер готов.
+
+---
+
+## 10. ML-0 — Menu location (mobile bridge, 2026-04-12)
+
+**Статус:** в монорепе нет зафиксированного OpenAPI-файла ads-service; иерархия **страна → регион → город** для списков на стейдже **не подключена**.
+
+**Решение до API (Option 2):** клиент хранит выбор в **`createSyncStorage`** (`userAdLocationPreference`) и передаёт в `GET /search/ads` / `GET /ads` только существующий query-параметр **`location`** = **название города** (строка). После появления в OpenAPI стабильных **`cityId` / `regionCode`** — расширить `GetAdsParams` + `buildCursorAdsQueryParams` и обновить эту секцию.
+
+**Источник правды по UI-спискам (временно):** статический модуль `satib/features/userAdLocationPreference/menuLocationStaticCatalog.ts` (узкий набор стран/регионов/городов под `market` **uz** / **kz**).

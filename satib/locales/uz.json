@@ -461,7 +461,7 @@
       ],
       [
         "screens/Contacts/Contacts.connected.tsx",
-        40
+        43
       ]
     ],
     "translation": "+998-71-120-55-00"
@@ -501,7 +501,7 @@
       ],
       [
         "screens/Contacts/Contacts.connected.tsx",
-        46
+        49
       ]
     ],
     "translation": "105082, Toshkent,\n Spartakovskaya maydoni, 16/15, 6-bino"
@@ -766,7 +766,7 @@
       ],
       [
         "screens/Contacts/Contacts.connected.tsx",
-        42
+        45
       ]
     ],
     "translation": "uk33@list.ru"
@@ -1466,7 +1466,7 @@
     "origin": [
       [
         "screens/HomeSubcategories/HomeSubcategories.connected.tsx",
-        169
+        182
       ],
       [
         "screens/NotFound/NotFound.connected.tsx",
@@ -1541,7 +1541,7 @@
     "origin": [
       [
         "screens/HomeSubcategories/HomeSubcategories.connected.tsx",
-        168
+        181
       ],
       [
         "screens/NotFound/NotFound.connected.tsx",
@@ -1609,7 +1609,7 @@
       ],
       [
         "screens/Contacts/Contacts.connected.tsx",
-        41
+        44
       ]
     ],
     "translation": "Ish vaqti"
@@ -1822,6 +1822,18 @@
     ],
     "translation": "Tanlang ..."
   },
+  "x66Hnf": {
+    "translation": "",
+    "message": "Выберите город",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/MenuLocation/MenuLocation.connected.tsx",
+        81
+      ]
+    ]
+  },
   "UK39Uk": {
     "message": "Выберите значение",
     "placeholders": {},
@@ -1886,6 +1898,18 @@
     ],
     "translation": "Kamida 3 ta rasm tanlang"
   },
+  "w/ifBb": {
+    "translation": "",
+    "message": "Выберите регион",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/MenuLocation/MenuLocation.connected.tsx",
+        80
+      ]
+    ]
+  },
   "Qs5dG0": {
     "message": "Выберите способ оплаты",
     "placeholders": {},
@@ -1910,6 +1934,30 @@
     ],
     "translation": "Depozit usulini tanlang"
   },
+  "Kqn4OU": {
+    "translation": "",
+    "message": "Выберите страну",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/MenuLocation/MenuLocation.connected.tsx",
+        79
+      ]
+    ]
+  },
+  "hpyT3l": {
+    "translation": "",
+    "message": "Выберите страну, регион и город — объявления на экране категорий будут фильтроваться по городу (локально на устройстве).",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/MenuLocation/MenuLocation.connected.tsx",
+        48
+      ]
+    ]
+  },
   "8VttKS": {
     "message": "Выберите хотя бы одну причину",
     "placeholders": {},
@@ -1929,7 +1977,7 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        206
+        197
       ]
     ],
     "translation": "Rasmni tanlang"
@@ -2529,7 +2577,7 @@
     "origin": [
       [
         "screens/Contacts/Contacts.connected.tsx",
-        36
+        39
       ]
     ],
     "translation": "Agar sizda biron bir savol yoki taklif bo'lsa,\n Iltimos, biz bilan bog'laning"
@@ -2982,6 +3030,18 @@
     ],
     "translation": "Kontakt ma'lumotlarini o'zgartirish"
   },
+  "hbhEIV": {
+    "translation": "",
+    "message": "Изменить местоположение",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/MenuLocation/MenuLocation.connected.tsx",
+        149
+      ]
+    ]
+  },
   "MSYYL/": {
     "message": "Имя",
     "placeholders": {},
@@ -3181,11 +3241,11 @@
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        132
+        123
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        136
+        127
       ]
     ],
     "translation": "Toifalar"
@@ -3361,7 +3421,7 @@
       ],
       [
         "screens/Contacts/Contacts.connected.tsx",
-        34
+        37
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
@@ -3492,8 +3552,8 @@
         112
       ],
       [
-        "screens/MenuHome/MenuHome.connected.tsx",
-        113
+        "screens/MenuLocation/MenuLocation.connected.tsx",
+        46
       ],
       [
         "screens/RequisitesSettings/RequisitesSettings.connected.tsx",
@@ -3549,7 +3609,7 @@
       ],
       [
         "screens/Contacts/Contacts.connected.tsx",
-        40
+        43
       ]
     ],
     "translation": "Mobil telefon"
@@ -3653,7 +3713,7 @@
       ],
       [
         "screens/Contacts/Contacts.connected.tsx",
-        50
+        53
       ]
     ],
     "translation": "Moskva • Rossiya"
@@ -3989,7 +4049,7 @@
       ],
       [
         "screens/Contacts/Contacts.connected.tsx",
-        38
+        41
       ]
     ],
     "translation": "Bizga yozing"
@@ -4141,7 +4201,7 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        159
+        150
       ]
     ],
     "translation": "Bizning kontaktlarimiz"
@@ -5049,7 +5109,7 @@
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        154
+        145
       ]
     ],
     "translation": "Kompaniya haqida"
@@ -5961,11 +6021,11 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        149
+        140
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        150
+        141
       ]
     ],
     "translation": "Hamkorlarga"
@@ -6113,7 +6173,7 @@
       ],
       [
         "screens/Contacts/Contacts.connected.tsx",
-        41
+        44
       ]
     ],
     "translation": "Dushanba–Juma soat 9:30 dan 18:00 gacha"
@@ -6520,6 +6580,10 @@
         15
       ],
       [
+        "screens/MenuLocation/MenuLocation.connected.tsx",
+        162
+      ],
+      [
         "screens/NotFound/NotFound.connected.tsx",
         14
       ],
@@ -6797,11 +6861,11 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        167
+        158
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        168
+        159
       ],
       [
         "screens/Profile/hooks/useProfileCustomText.ts",
@@ -7069,7 +7133,7 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        144
+        135
       ]
     ],
     "translation": "Xizmat ko'rsatish shartlari"
@@ -7158,6 +7222,10 @@
       [
         "screens/Favorites/Favorites.connected.tsx",
         243
+      ],
+      [
+        "screens/MenuLocation/MenuLocation.connected.tsx",
+        163
       ]
     ],
     "translation": "Qo‘llash"
@@ -7496,7 +7564,8 @@
         "screens/MenuHome/MenuHome.connected.tsx",
         127
       ]
-    ]
+    ],
+    "obsolete": true
   },
   "9UXPqr": {
     "message": "Разместить объявление",
@@ -7784,7 +7853,8 @@
         "screens/MenuHome/MenuHome.connected.tsx",
         126
       ]
-    ]
+    ],
+    "obsolete": true
   },
   "FX4c9a": {
     "message": "Русский",
@@ -7834,6 +7904,10 @@
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
         64
+      ],
+      [
+        "screens/MenuLocation/MenuLocation.connected.tsx",
+        150
       ]
     ],
     "translation": "Tashlash"
@@ -8109,11 +8183,11 @@
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        172
+        163
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        173
+        164
       ]
     ],
     "translation": "Yordam xizmati"
@@ -8453,7 +8527,7 @@
     "origin": [
       [
         "screens/HomeSubcategories/HomeSubcategories.connected.tsx",
-        167
+        180
       ],
       [
         "screens/NotFound/NotFound.connected.tsx",
@@ -9525,7 +9599,7 @@
       ],
       [
         "screens/Contacts/Contacts.connected.tsx",
-        42
+        45
       ]
     ],
     "translation": "Elektron pochta"
@@ -9597,7 +9671,7 @@
       ],
       [
         "screens/Contacts/Contacts.connected.tsx",
-        45
+        48
       ],
       [
         "screens/RequisitesSettings/useRequisitesSettingsFlow.ts",

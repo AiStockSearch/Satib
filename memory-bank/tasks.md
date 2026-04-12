@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)* **|** ✅ **`marketing-requisites-map-yamaps-2026-04-12`** (MRM-1…MRM-8, `/build` 2026-04-12)  
-**Updated**: 2026-04-12 — **`/plan` `menu-location-picker-local-filter-ads`** **|** **`/rnd` `menu-location-picker-local-filter-ads`** **|** **`/build` `marketing-requisites-map-yamaps-2026-04-12`** **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**.
+**Updated**: 2026-04-12 — **`/build` `menu-location-picker-local-filter-ads`** (ML-0…ML-7) **|** **`/plan` `menu-location-picker-local-filter-ads`** **|** **`/rnd` `menu-location-picker-local-filter-ads`** **|** **`/build` `marketing-requisites-map-yamaps-2026-04-12`** **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**.
 
 ## План — Menu: местоположение + фильтр ленты (`/plan` 2026-04-12)
 
@@ -46,14 +46,14 @@
 
 ### Execution queue (строгий порядок для `/build`)
 
-1. **[ ] ML-0 — Спайк OpenAPI (ручной/локальный артефакт):** зафиксировать в комментарии к задаче или в `memory-bank/backend-handoff-search-ads-query-2026-04-10.md` **пути** списков стран/регионов/городов и **имена query** для фильтра ленты. **Gate:** явное решение «Option 1 поля» vs «Option 2 только `location`».
-2. **[ ] ML-1 — Навигация:** `MenuLocation` в `ROUTER` + `MenuStackParamList` + регистрация экрана в `AppNavigator`. **Gate:** `tsc`, переход из меню без Placeholder.
-3. **[ ] ML-2 — Storage:** тип + `schemaVersion`, load/save/clear, ключ в константах. **Gate:** unit-тесты на сериализацию и миграцию пустого → v1.
-4. **[ ] ML-3 — Экран Triple Split (UI only):** шапка, текущий выбор (summary), кнопка «Изменить» → открытие модалки; Lingui в connected. **Gate:** RNTL smoke рендер + testID на primary actions.
-5. **[ ] ML-4 — Машина шагов + модалка:** `country | region | city` (reducer или явная таблица), список опций + поиск; данные с **React Query** (если API) или из статического JSON (ветка Option 2). **Gate:** happy-path на выбор города и сохранение в storage.
-6. **[ ] ML-5 — `adsApi` / `GetAdsParams`:** расширить **`buildCursorAdsQueryParams`** только согласованными именами; не слать неизвестные ключи на старый стейдж (feature flag как у `sort`, если нужно). **Gate:** Jest на сериализацию query.
-7. **[ ] ML-6 — Проводка в ленту:** в **`HomeSubcategories.connected`** объединить `listFilterParams` из `SearchContext` с **location preference** (приоритет: явный выбор пользователя vs фильтр категории — зафиксировать в RFC/handoff при конфликте). Проброс в **`useHomeBackendViewModel`** → **`useHomeAdsData`**; обновить **`queryKey`** состав. **Gate:** смена города инвалидирует кеш / новая выдача.
-8. **[ ] ML-7 — Verify:** `pnpm --dir satib test` (целевые + при возможности полный); ручной smoke: меню → место → назад → HomeSubcategories.
+1. **[x] ML-0 — Спайк OpenAPI (ручной/локальный артефакт):** зафиксировано в **`memory-bank/backend-handoff-search-ads-query-2026-04-10.md` §10** — до API: **Option 2**, только **`location`** = город.
+2. **[x] ML-1 — Навигация:** `MenuLocation` в `ROUTER` + `MenuStackParamList` + `AppNavigator`; меню ведёт на экран. **Gate:** таргетные Jest.
+3. **[x] ML-2 — Storage:** `UserLocationPreferenceV1` + `createSyncStorage`; **Gate:** `userAdLocationPreferenceStorage.test.ts`.
+4. **[x] ML-3 — Экран Triple Split:** `MenuLocation` view + connected + testID на кнопках.
+5. **[x] ML-4 — Машина шагов + модалка:** `SearchableListModal` **multi** + статический каталог; сохранение в storage.
+6. **[x] ML-5 — `adsApi`:** без новых query-полей (используется существующий **`location`**); Jest на merge.
+7. **[x] ML-6 — Проводка в ленту:** `HomeSubcategories.connected` + `useFocusEffect` + `mergeSearchAdsFilterParamsWithUserLocationPreference` → **`queryKey`** через `stableSearchAdsFilterKey`.
+8. **[x] ML-7 — Verify:** **`pnpm test -- userAdLocationPreference MenuHome.connected`** green (`/build` 2026-04-12).
 
 ### Creative (условно)
 

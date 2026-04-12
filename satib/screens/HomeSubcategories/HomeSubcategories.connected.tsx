@@ -1,10 +1,14 @@
 import type { NavigationProp } from '@react-navigation/native';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { buildSearchAdsFilterParamsFromNormalizedQuery } from '@/api/ads';
+import {
+  mergeSearchAdsFilterParamsWithUserLocationPreference,
+  readUserAdLocationPreference,
+} from '@/features/userAdLocationPreference';
 import { SortingModalConnected } from '@/components/Modal/SortingModal';
 import { useSearch } from '@/core/react/contexts/SearchContext';
 import { useNotificationUnreadCountQuery } from '@/api/notification';
@@ -40,10 +44,19 @@ export function HomeSubcategoriesConnectedScreen({ navigation, route }: Props) {
   const routeTitle = route.params?.title?.trim() ?? '';
   const subcategoriesSectionTitle = routeTitle.length > 0 ? routeTitle : customText.vmCopy.title;
 
+  const [locationPrefEpoch, setLocationPrefEpoch] = React.useState(0);
+  useFocusEffect(
+    React.useCallback(() => {
+      setLocationPrefEpoch((n) => n + 1);
+    }, [])
+  );
+
   const listFilterParams = React.useMemo(() => {
     const normalized = pickNormalizedSearchQueryForParentListing(searchQueries, subcategoriesSectionTitle);
-    return buildSearchAdsFilterParamsFromNormalizedQuery(normalized);
-  }, [searchQueries, subcategoriesSectionTitle]);
+    const base = buildSearchAdsFilterParamsFromNormalizedQuery(normalized);
+    const pref = readUserAdLocationPreference();
+    return mergeSearchAdsFilterParamsWithUserLocationPreference(base, pref);
+  }, [locationPrefEpoch, searchQueries, subcategoriesSectionTitle]);
 
   const unreadQuery = useNotificationUnreadCountQuery();
 

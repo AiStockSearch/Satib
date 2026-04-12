@@ -110,7 +110,7 @@ export const MenuHomeScreen = memo(function MenuHomeScreen() {
       {
         id: 'menu-location',
         label: i18n._(t`Местоположение`),
-        onPress: () => goToPlaceholder('location', i18n._(t`Местоположение`)),
+        onPress: () => navigation.navigate(APP_ROUTER.MenuLocation),
       },
       {
         id: 'menu-language',

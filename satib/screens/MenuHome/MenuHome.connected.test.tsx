@@ -79,6 +79,7 @@ describe('MenuHome.connected', () => {
 
     const allRows = capturedProps.blocks.flatMap((b: any) => b.rows);
     const categories = allRows.find((r: any) => r.id === 'menu-categories');
+    const location = allRows.find((r: any) => r.id === 'menu-location');
     const language = allRows.find((r: any) => r.id === 'menu-language');
     const contacts = allRows.find((r: any) => r.id === 'menu-contacts');
     const ourCompany = allRows.find((r: any) => r.id === 'menu-our-company');
@@ -89,10 +90,12 @@ describe('MenuHome.connected', () => {
     expect(ourCompany?.onPress).toBeInstanceOf(Function);
 
     categories.onPress();
+    location?.onPress?.();
     contacts.onPress();
     ourCompany.onPress();
 
     expect(mockNavigate).toHaveBeenCalledWith('MenuCategory', { categoryId: 'root', title: 'Категории' });
+    expect(mockNavigate).toHaveBeenCalledWith('MenuLocation');
 
     const dispatchedScreens = mockRootDispatch.mock.calls
       .map((c) => c[0] as any)
