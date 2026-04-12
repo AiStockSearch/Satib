@@ -16,6 +16,7 @@
 | `memory-bank/reflection/cursor-update-proposal-satib-feature-sort-unification-2026-04-12-fs9.md` | Чеклист закрытия FS-9 (gate) |
 | `memory-bank/reflection/reflection-satib-modal-ui-review-hardening-2026-04-12.md` | Post–FS-9 / code-reviewer: `ModalAppHeader.closeButtonTestID`, Lingui секций, resize, `ModalWrapper` chrome |
 | `memory-bank/decisions/adr-20260412-satib-modal-close-testid-lingui-dimensions.md` | ADR: явный testID закрытия + Lingui граница + Dimensions |
+| `memory-bank/archive/2026-04-12T2345-satib-modal-ui-review-hardening-2026-04-12/README.md` | **Archive (immutable):** post–FS-9 / code-reviewer полировка модалки списка и AppHeader |
 
 ## Канон кода (целевой)
 

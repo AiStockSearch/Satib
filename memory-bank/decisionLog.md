@@ -1,8 +1,16 @@
 # Decision Log
 
-**Updated**: 2026-04-12 (`/reflect` satib-modal-ui-review-hardening)  
+**Updated**: 2026-04-12 (`/archive` satib-modal-ui-review-hardening)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### Archive (2026-04-12) — `satib-modal-ui-review-hardening`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-12T2345-satib-modal-ui-review-hardening-2026-04-12/README.md` — post–FS-9 / code-reviewer полировка модалки списка и AppHeader; снапшоты reflection/ADR/R&D/cursor + excerpts tasks/progress.
+
+### ADR (2026-04-12) — `satib-modal-onshow-appheader-search-style`
+
+- **[ADR-20260412-modal-onshow](decisions/adr-20260412-satib-modal-wrapper-onshow-open-lifecycle.md)** — `ModalWrapper.onShow`: **один вызов на открытие** (`visible` false→true); **`onShowRef`** + **`wasVisibleRef`**; без повторного вызова при смене identity колбэка при открытой модалке.
 
 ### ADR (2026-04-12) — `satib-modal-ui-review-hardening` (post–FS-9)
 
