@@ -60,7 +60,9 @@ export function SortingModalScreen({
                   item={{
                     id: option.id,
                     label: option.label,
-                    leading: { type: 'none' },
+                    subtitle: option.subtitle,
+                    disabled: option.disabled,
+                    leading: option.icon ? { type: 'icon', icon: option.icon } : { type: 'none' },
                   }}
                   onPress={onSelect}
                   testID={`sorting-modal-option-${option.id}`}

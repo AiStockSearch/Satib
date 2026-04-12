@@ -34,6 +34,9 @@ export function SearchableListModalConnected({
   onSearchChange,
   loading = false,
   errorText,
+  emptyTitle,
+  emptyDescription,
+  retryLabel,
   hasMore = false,
   onLoadMore,
   onRetry,
@@ -145,6 +148,9 @@ export function SearchableListModalConnected({
       selectedIds={activeSelectedIds}
       loading={loading}
       errorText={errorText}
+      emptyTitle={emptyTitle}
+      emptyDescription={emptyDescription}
+      retryLabel={retryLabel}
       hasMore={hasMore}
       onClose={onClose}
       onSearchChange={handleSearchChange}

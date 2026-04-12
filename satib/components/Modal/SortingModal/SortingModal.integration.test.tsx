@@ -1,5 +1,6 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
+import { Text } from 'react-native';
 import { fireEvent } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
@@ -69,6 +70,24 @@ describe('SortingModalConnected integration', () => {
 
     expect(onSelect).toHaveBeenCalledWith(expectedId);
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('renders optional leading icon on option row', () => {
+    const onSelect = jest.fn();
+    const { getByTestId } = renderWithRestyle(
+      <LinguiProvider>
+        <SortingModalConnected
+          visible
+          onClose={() => {}}
+          onSelect={onSelect}
+          options={[{ id: 'x', label: 'With icon', icon: <Text testID='sort-row-icon'>ico</Text> }]}
+        />
+      </LinguiProvider>,
+    );
+
+    expect(getByTestId('sort-row-icon')).toBeTruthy();
+    fireEvent.press(getByTestId('sorting-modal-option-x'));
+    expect(onSelect).toHaveBeenCalledWith('x');
   });
 
   it('renders nothing when hidden', () => {

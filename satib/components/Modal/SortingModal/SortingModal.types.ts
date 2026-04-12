@@ -1,6 +1,14 @@
+import type { ReactNode } from 'react';
+
 export type SortingOptionItem = {
   id: string;
   label: string;
+  subtitle?: string;
+  disabled?: boolean;
+  /** Rendered as `ModalOptionRow` leading icon when set. */
+  icon?: ReactNode;
+  /** Used when parent does not supply `onSearchChange` and search is enabled upstream. */
+  keywords?: string[];
 };
 
 export type SortingModalScreenProps = {

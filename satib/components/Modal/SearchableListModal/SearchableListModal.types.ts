@@ -30,6 +30,11 @@ export type SearchableListModalScreenProps = {
   selectedIds: string[];
   loading: boolean;
   errorText?: string | null;
+  /** Overrides default empty copy when list has zero items. */
+  emptyTitle?: string;
+  emptyDescription?: string;
+  /** Label for error retry (defaults inside ModalState). */
+  retryLabel?: string;
   hasMore: boolean;
   onClose: () => void;
   onSearchChange: (query: string) => void;
@@ -64,6 +69,9 @@ export type SearchableListModalProps = {
 
   loading?: boolean;
   errorText?: string | null;
+  emptyTitle?: string;
+  emptyDescription?: string;
+  retryLabel?: string;
   hasMore?: boolean;
   onLoadMore?: () => void;
   onRetry?: () => void;

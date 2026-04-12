@@ -25,7 +25,14 @@ jest.mock('expo-symbols', () => {
 describe('SortingModal fixtures', () => {
   it('exports expected fixture scenarios', () => {
     expect(Object.keys(fixtures)).toEqual(
-      expect.arrayContaining(['Default', 'Hidden', 'CustomOptions', 'SingleOption', 'CustomTitleAndClose']),
+      expect.arrayContaining([
+        'Default',
+        'Hidden',
+        'CustomOptions',
+        'SingleOption',
+        'CustomTitleAndClose',
+        'WithOptionIcon',
+      ]),
     );
   });
 

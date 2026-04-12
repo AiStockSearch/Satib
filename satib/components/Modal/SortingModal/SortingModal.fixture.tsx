@@ -1,4 +1,5 @@
 import React from 'react';
+import { Text } from 'react-native';
 
 import { SortingModalConnected } from './SortingModal.connected';
 
@@ -31,6 +32,17 @@ export default {
       closeLabel='Скрыть'
       onClose={() => {}}
       onSelect={() => {}}
+    />
+  ),
+  WithOptionIcon: () => (
+    <SortingModalConnected
+      visible
+      onClose={() => {}}
+      onSelect={() => {}}
+      options={[
+        { id: 'a', label: 'Alpha', icon: <Text testID='fixture-sort-leading'>●</Text> },
+        { id: 'b', label: 'Beta' },
+      ]}
     />
   ),
 };

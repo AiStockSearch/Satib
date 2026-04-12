@@ -21,6 +21,12 @@ export function SortingModalConnected({
   closeLabel,
   showCloseButton = true,
   options,
+  isLoading,
+  errorText,
+  emptyTitle,
+  emptyDescription,
+  retryLabel,
+  onRetry,
 }: SortingModalProps) {
   const { i18n } = useLingui();
 
@@ -43,9 +49,19 @@ export function SortingModalConnected({
       showCloseButton={showCloseButton}
       searchEnabled={false}
       mode="single"
+      loading={isLoading ?? false}
+      errorText={errorText}
+      emptyTitle={emptyTitle}
+      emptyDescription={emptyDescription}
+      retryLabel={retryLabel}
+      onRetry={onRetry}
       items={(options ?? defaultOptions).map((option) => ({
         id: option.id,
         label: option.label,
+        subtitle: option.subtitle,
+        disabled: option.disabled,
+        icon: option.icon,
+        keywords: option.keywords,
       }))}
       optionTestIDPrefix="sorting-modal-option"
       closeButtonTestID="sorting-modal-close-button"

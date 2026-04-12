@@ -4,6 +4,8 @@
  * Labels are prepared in screen Connected (Lingui); this module stays i18n-free.
  */
 
+import type { ReactNode } from 'react';
+
 /** Known consumers of the unified sort UX (extend via union + `isSortSurfaceKind` table). */
 export type SortSurfaceKind =
   | 'home-subcategories-feed'
@@ -14,6 +16,10 @@ export type SortSurfaceKind =
 export type SortChoiceOption = {
   id: string;
   label: string;
+  subtitle?: string;
+  disabled?: boolean;
+  icon?: ReactNode;
+  keywords?: string[];
 };
 
 /** Bundle a screen registers for lookup/extension (FS-4+ fills behavior). */

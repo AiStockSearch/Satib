@@ -27,6 +27,9 @@ export function SearchableListModalScreen({
   selectedIds,
   loading,
   errorText,
+  emptyTitle,
+  emptyDescription,
+  retryLabel,
   hasMore,
   onClose,
   onSearchChange,
@@ -172,11 +175,22 @@ export function SearchableListModalScreen({
         ) : null}
 
         {!loading && errorText ? (
-          <ModalState kind='error' title={errorText} onRetry={onRetry} testIDPrefix='searchable-list-modal' />
+          <ModalState
+            kind='error'
+            title={errorText}
+            retryLabel={retryLabel}
+            onRetry={onRetry}
+            testIDPrefix='searchable-list-modal'
+          />
         ) : null}
 
         {!loading && !errorText && items.length === 0 ? (
-          <ModalState kind='empty' testIDPrefix='searchable-list-modal' />
+          <ModalState
+            kind='empty'
+            title={emptyTitle}
+            description={emptyDescription}
+            testIDPrefix='searchable-list-modal'
+          />
         ) : null}
 
         {!errorText && items.length > 0 ? (
