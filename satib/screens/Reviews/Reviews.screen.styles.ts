@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
+import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/metrics';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 

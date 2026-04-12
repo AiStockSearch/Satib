@@ -10,6 +10,8 @@ export type AppBottomTabsViewProps = {
   onTabPress: (tab: AppTabKey) => void;
   onTabLongPress?: (tab: AppTabKey) => void;
   onCtaPress: () => void;
+  /** Подпись a11y для центральной CTA — готовится в connected (Lingui). */
+  ctaAccessibilityLabel: string;
   unreadChats?: boolean;
   visible?: boolean;
   testID?: string;

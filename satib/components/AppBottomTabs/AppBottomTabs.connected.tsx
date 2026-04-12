@@ -1,4 +1,6 @@
-import React, { forwardRef, memo, useImperativeHandle, useState } from 'react';
+import { t } from '@lingui/macro';
+import { useLingui } from '@lingui/react';
+import React, { forwardRef, memo, useEffect, useImperativeHandle, useState } from 'react';
 
 import type { AppBottomTabsRef, AppTabKey } from './AppBottomTabs.types';
 import { AppBottomTabsView } from './AppBottomTabs.view';
@@ -27,7 +29,13 @@ export const AppBottomTabs = memo(
     },
     ref
   ) {
+    const { i18n } = useLingui();
+    const ctaAccessibilityLabel = i18n._(t`Разместить объявление`);
     const [visibleState, setVisibleState] = useState(visible);
+
+    useEffect(() => {
+      setVisibleState(visible);
+    }, [visible]);
 
     useImperativeHandle(
       ref,
@@ -44,6 +52,7 @@ export const AppBottomTabs = memo(
         onTabPress={onTabPress}
         onTabLongPress={onTabLongPress}
         onCtaPress={onCtaPress}
+        ctaAccessibilityLabel={ctaAccessibilityLabel}
         unreadChats={unreadChats}
         visible={visibleState}
         testID={testID}

@@ -1,6 +1,8 @@
 import React from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { s } from '@/utils/scale';
+
 import { Typography } from './Typography';
 import type { TypographyFamily, TypographyWeight, TypographyVariant } from './Typography.types';
 
@@ -48,13 +50,13 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    padding: 16,
-    gap: 14,
+    padding: s(16),
+    gap: s(14),
   },
   section: {
-    paddingBottom: 6,
+    paddingBottom: s(6),
   },
   row: {
-    gap: 6,
+    gap: s(6),
   },
 });

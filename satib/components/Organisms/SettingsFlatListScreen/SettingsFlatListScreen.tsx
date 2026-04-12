@@ -3,7 +3,7 @@ import { useTheme } from '@shopify/restyle';
 import React, { ComponentType, JSXElementConstructor, memo, ReactElement, useMemo } from 'react';
 import { FlatList, FlatListProps, StyleSheet, View } from 'react-native';
 
-import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
+import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/metrics';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { SettingsDescriptionText } from '@/components/Molecules/SettingsDescriptionText';
 import type { AppRestyleTheme } from '@/theme/restyleTheme';

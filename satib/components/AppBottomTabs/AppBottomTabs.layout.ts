@@ -1,7 +1,6 @@
-import { Dimensions } from 'react-native';
-
 import { s } from '@/utils/scale';
 
-const WIDTH = Dimensions.get('window').width;
-
-export const CTA_LEFT = (WIDTH - s(44) - 40) / 2;
+/** Горизонтальная позиция плавающей CTA «+» относительно таббара (контейнер с `left: 20`, `right: 20`). */
+export function computeFloatingCtaLeft(windowWidth: number): number {
+  return (windowWidth - s(44) - 40) / 2;
+}

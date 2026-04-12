@@ -3,7 +3,7 @@ import React, { memo, useCallback, useMemo } from 'react';
 import { SectionList, StyleSheet, View } from 'react-native';
 import { useLingui } from '@lingui/react';
 
-import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
+import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/metrics';
 import { ScreenOverlayState, type ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';

@@ -2,7 +2,7 @@ import React, { memo, useCallback, useMemo } from 'react';
 import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 import { useLingui } from '@lingui/react';
 
-import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
+import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/metrics';
 import { Typography } from '@/components/Typography';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { s, vs } from '@/utils/scale';

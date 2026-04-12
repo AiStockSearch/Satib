@@ -12,6 +12,7 @@ export default {
         unreadChats={false}
         onTabPress={() => undefined}
         onCtaPress={() => undefined}
+        ctaAccessibilityLabel='Разместить объявление'
       />
     </SafeAreaProvider>
   ),
@@ -24,6 +25,7 @@ export default {
           unreadChats
           onTabPress={(tab: AppTabKey) => setActiveTab(tab)}
           onCtaPress={() => undefined}
+          ctaAccessibilityLabel='Разместить объявление'
         />
       </SafeAreaProvider>
     );

@@ -1,8 +1,6 @@
 import { SymbolView } from 'expo-symbols';
 import React, { memo, useEffect, useMemo } from 'react';
-import { Pressable, View } from 'react-native';
-import { useLingui } from '@lingui/react';
-import { t } from '@lingui/macro';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -16,7 +14,7 @@ import { useTheme } from '@shopify/restyle';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
-import { CTA_LEFT } from './AppBottomTabs.layout';
+import { computeFloatingCtaLeft } from './AppBottomTabs.layout';
 import { TAB_ITEMS } from './AppBottomTabs.tabs';
 import type { AppBottomTabsViewProps } from './AppBottomTabs.types';
 import { getBottomTabsPalette } from './AppBottomTabs.palette';
@@ -28,14 +26,14 @@ export const AppBottomTabsView = memo(function AppBottomTabsView({
   onTabPress,
   onTabLongPress,
   onCtaPress,
+  ctaAccessibilityLabel,
   unreadChats = false,
   visible = true,
   testID,
 }: AppBottomTabsViewProps) {
-  const { i18n } = useLingui();
-  const ctaAccessibilityLabel = i18n._(t`Разместить объявление`);
   const theme = useTheme<AppRestyleTheme>();
   const insets = useSafeAreaInsets();
+  const { width: windowWidth } = useWindowDimensions();
 
   const translateY = useSharedValue(visible ? 0 : vs(90));
   const opacity = useSharedValue(visible ? 1 : 0);
@@ -58,17 +56,40 @@ export const AppBottomTabsView = memo(function AppBottomTabsView({
 
   const palette = useMemo(() => getBottomTabsPalette(theme.colors), [theme.colors]);
 
-  return (
-    <Animated.View
-      style={[
-        styles.container,
-        containerAnimStyle,
-        {
-          marginBottom: Math.max(insets.bottom, vs(10)),
+  const marginBottom = Math.max(insets.bottom, vs(10));
+  const containerSurfaceStyle = useMemo(
+    () =>
+      StyleSheet.create({
+        surface: {
+          marginBottom,
           backgroundColor: palette.bg,
           borderColor: palette.border,
         },
-      ]}
+      }).surface,
+    [marginBottom, palette.bg, palette.border]
+  );
+
+  const ctaLeft = useMemo(() => computeFloatingCtaLeft(windowWidth), [windowWidth]);
+
+  const ctaButtonPositionStyle = useMemo(
+    () =>
+      StyleSheet.create({
+        pos: { left: ctaLeft },
+      }).pos,
+    [ctaLeft]
+  );
+
+  const ctaInnerFillStyle = useMemo(
+    () =>
+      StyleSheet.create({
+        fill: { backgroundColor: palette.ctaInnerBg },
+      }).fill,
+    [palette.ctaInnerBg]
+  );
+
+  return (
+    <Animated.View
+      style={[styles.container, containerAnimStyle, containerSurfaceStyle]}
       testID={testID}
     >
       <View style={styles.row}>
@@ -102,10 +123,10 @@ export const AppBottomTabsView = memo(function AppBottomTabsView({
         onPress={onCtaPress}
         accessibilityRole='button'
         accessibilityLabel={ctaAccessibilityLabel}
-        style={[styles.ctaButton, { left: CTA_LEFT }]}
+        style={[styles.ctaButton, ctaButtonPositionStyle]}
         testID='bottom-tab-cta'
       >
-        <View style={[styles.ctaInner, { backgroundColor: theme.colors.figmaSystemSuccess }]}>
+        <View style={[styles.ctaInner, ctaInnerFillStyle]}>
           <SymbolView
             name={{ ios: 'plus', android: 'add', web: 'add' }}
             size={s(20)}

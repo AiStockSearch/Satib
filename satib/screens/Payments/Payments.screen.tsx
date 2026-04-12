@@ -7,7 +7,7 @@ import { SymbolView } from 'expo-symbols';
 import { Typography } from '@/components/Typography';
 import { SortingModal, PaymentsSearchModal } from '@/components/Modal';
 import { AppHeader } from '@/wrapper/AppHeader';
-import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
+import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/metrics';
 import { AppStateSurface } from '@/components/Molecules/AppStateSurface';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';

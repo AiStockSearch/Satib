@@ -3,12 +3,7 @@ import React from 'react';
 import { Text } from '@/components/Themed';
 
 import type { TypographyFamily, TypographyProps, TypographyWeight } from './Typography.types';
-import {
-  fontFamilyStyles,
-  typographyVariantStyles,
-  type FontFamilyKey,
-  type TypographyVariantKey,
-} from './Typography.styles';
+import { fontFamilyStyles, typographyVariantStyles, type FontFamilyKey } from './Typography.styles';
 
 function getFontFamilyKey({
   family,
@@ -81,7 +76,7 @@ export function Typography(props: TypographyProps) {
     ...textProps
   } = props;
 
-  const variantStyle = typographyVariantStyles[variant as TypographyVariantKey];
+  const variantStyle = typographyVariantStyles[variant];
   const fontKey = getFontFamilyKey({ family, weight, italic });
   const fontStyle = fontFamilyStyles[fontKey];
 

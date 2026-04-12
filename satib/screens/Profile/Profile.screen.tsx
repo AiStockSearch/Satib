@@ -2,7 +2,7 @@ import React, { memo, useMemo } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { SettingsActionBlock } from '@/components/Organisms/SettingsActionBlock';
-import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
+import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/metrics';
 import { s, vs } from '@/utils/scale';
 
 import type { ProfileViewProps } from './Profile.types';

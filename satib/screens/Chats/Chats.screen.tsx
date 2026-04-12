@@ -3,7 +3,7 @@ import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 import { useLingui } from '@lingui/react';
 import { useTheme } from '@shopify/restyle';
 import { SymbolView } from 'expo-symbols';
-import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/AppBottomTabs.styles';
+import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/metrics';
 import { AppEmptyState } from '@/components/Molecules/AppEmptyState';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
