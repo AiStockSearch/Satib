@@ -1,11 +1,13 @@
-import type { ModalScrollContextValue } from '@/wrapper/Modal/provider.modal';
+import type { ModalScrollContextValue } from './provider.modal';
 import React, { useState } from 'react';
-import { type StyleProp, LayoutChangeEvent, View } from 'react-native';
-import type { ViewStyle } from 'react-native/Libraries/StyleSheet/StyleSheetTypes';
+import { type StyleProp, LayoutChangeEvent, View, type ViewStyle } from 'react-native';
+
 import { useModalScroll } from './provider.modal';
 
-export const ModalScrolGetContext = ({
-  children, containerStyle, onLayout,
+export const ModalScrollGetContext = ({
+  children,
+  containerStyle,
+  onLayout,
 }: {
   children: (scrollContext: ModalScrollContextValue | null, y: number) => React.ReactNode;
   containerStyle?: StyleProp<ViewStyle>;

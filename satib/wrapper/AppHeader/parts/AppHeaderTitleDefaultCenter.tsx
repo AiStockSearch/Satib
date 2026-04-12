@@ -14,6 +14,7 @@ export type AppHeaderTitleDefaultCenterProps = {
 export const AppHeaderTitleDefaultLeft = memo(function AppHeaderTitleDefaultLeft({
   title,
   textColor,
+  testID,
 }: AppHeaderTitleDefaultCenterProps) {
   return (
     <View style={styles.left} pointerEvents='none'>
@@ -21,6 +22,7 @@ export const AppHeaderTitleDefaultLeft = memo(function AppHeaderTitleDefaultLeft
         weight='semibold'
         numberOfLines={1}
         style={[styles.titleBase, styles.titleLeft, { color: textColor }]}
+        testID={testID}
       >
         {title}
       </Typography>

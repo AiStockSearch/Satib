@@ -46,6 +46,10 @@ export type SearchableListModalScreenProps = {
   closeButtonTestID: string;
   submitButtonTestID: string;
   searchInputTestID: string;
+  /** Заголовок секции выбранных (multi); строка из Connected + Lingui. */
+  multiSelectedSectionTitle: string;
+  /** Заголовок секции остальных (multi). */
+  multiUnselectedSectionTitle: string;
 };
 
 export type SearchableListModalProps = {

@@ -12,6 +12,8 @@ export type ModalHeaderProps = {
   closeButtonVariant?: ModalCloseButtonVariant;
   onClose?: () => void;
   testIDPrefix?: string;
+  /** Полный `testID` кнопки закрытия; иначе `${testIDPrefix}-close-button` при заданном `testIDPrefix`. */
+  closeButtonTestID?: string;
 };
 
 export type ModalButtonSize = 'sm' | 'md';

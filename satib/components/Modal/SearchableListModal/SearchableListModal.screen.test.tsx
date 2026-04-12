@@ -46,6 +46,8 @@ function buildProps(overrides: Partial<SearchableListModalScreenProps> = {}): Se
     closeButtonTestID: 'close-button',
     submitButtonTestID: 'submit-button',
     searchInputTestID: 'search-input',
+    multiSelectedSectionTitle: 'Выбрано',
+    multiUnselectedSectionTitle: 'Не выбрано',
     ...overrides,
   };
 }

@@ -21,4 +21,20 @@ describe('ModalAppHeader', () => {
     );
     expect(queryByTestId('header-close-button')).toBeNull();
   });
+
+  it('uses explicit closeButtonTestID when provided', () => {
+    const onClose = jest.fn();
+    const { getByTestId } = render(
+      <ModalAppHeader
+        title='Title'
+        closeLabel='Close'
+        onClose={onClose}
+        testIDPrefix='header'
+        closeButtonTestID='language-modal-close'
+      />,
+    );
+
+    fireEvent.press(getByTestId('language-modal-close'));
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
 });

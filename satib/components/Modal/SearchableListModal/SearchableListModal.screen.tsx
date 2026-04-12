@@ -1,6 +1,5 @@
 import React from 'react';
-import { ActivityIndicator, Dimensions, FlatList, Keyboard, TextInput, View } from 'react-native';
-import { useLingui } from '@lingui/react';
+import { ActivityIndicator, Dimensions, FlatList, Keyboard, StyleSheet, TextInput, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
 import { ModalAppHeader, ModalOptionRow, ModalState } from '@/components/Molecules/Modal';
@@ -41,12 +40,21 @@ export function SearchableListModalScreen({
   closeButtonTestID,
   submitButtonTestID,
   searchInputTestID,
+  multiSelectedSectionTitle,
+  multiUnselectedSectionTitle,
 }: SearchableListModalScreenProps) {
-  const { i18n } = useLingui();
   const theme = useTheme<AppRestyleTheme>();
   const styles = React.useMemo(() => createSearchableListModalStyles(theme.colors), [theme.colors]);
 
-  const screenHeight = Dimensions.get('window').height;
+  const [windowHeight, setWindowHeight] = React.useState(() => Dimensions.get('window').height);
+
+  React.useEffect(() => {
+    const sub = Dimensions.addEventListener('change', ({ window }) => {
+      if (window?.height) setWindowHeight(window.height);
+    });
+    return () => sub.remove();
+  }, []);
+
   const MODAL_HEIGHT_RATIO = 0.82;
   const MIN_LIST_HEIGHT = ms(140);
   const MULTI_RESERVED_HEIGHT = ms(230);
@@ -71,12 +79,12 @@ export function SearchableListModalScreen({
   }, []);
 
   const listMaxHeight = React.useMemo(() => {
-    const baseModalHeight = screenHeight * MODAL_HEIGHT_RATIO;
+    const baseModalHeight = windowHeight * MODAL_HEIGHT_RATIO;
     const reserved = mode === 'multi' ? MULTI_RESERVED_HEIGHT : SINGLE_RESERVED_HEIGHT;
     const keyboardDelta = isSearchFocused ? keyboardHeight : 0;
     const computed = baseModalHeight - reserved - keyboardDelta;
     return Math.max(MIN_LIST_HEIGHT, computed);
-  }, [isSearchFocused, keyboardHeight, mode, screenHeight]);
+  }, [isSearchFocused, keyboardHeight, mode, windowHeight]);
 
   const selectedItems = React.useMemo(() => items.filter((item) => selectedSet.has(item.id)), [items, selectedSet]);
   const unselectedItems = React.useMemo(
@@ -105,8 +113,12 @@ export function SearchableListModalScreen({
       const showUnselectedLabel = mode === 'multi' && selectedItems.length > 0 && index === selectedItems.length;
       return (
         <View>
-          {showSelectedLabel ? <Typography style={styles.sectionTitle}>Выбрано</Typography> : null}
-          {showUnselectedLabel ? <Typography style={styles.sectionTitle}>Не выбрано</Typography> : null}
+          {showSelectedLabel ? (
+            <Typography style={styles.sectionTitle}>{multiSelectedSectionTitle}</Typography>
+          ) : null}
+          {showUnselectedLabel ? (
+            <Typography style={styles.sectionTitle}>{multiUnselectedSectionTitle}</Typography>
+          ) : null}
           <View
             style={[
               styles.optionRowWrap,
@@ -132,10 +144,35 @@ export function SearchableListModalScreen({
         </View>
       );
     },
-    [handleOptionPress, mode, optionTestIDPrefix, selectedItems.length, selectedSet, styles],
+    [
+      handleOptionPress,
+      mode,
+      multiSelectedSectionTitle,
+      multiUnselectedSectionTitle,
+      optionTestIDPrefix,
+      selectedItems.length,
+      selectedSet,
+      styles,
+    ],
   );
 
   const keyExtractor = React.useCallback((item: SearchItem) => item.id, []);
+
+  const listCombinedStyle = React.useMemo(
+    () => StyleSheet.flatten([styles.list, { maxHeight: listMaxHeight }]),
+    [listMaxHeight, styles.list],
+  );
+
+  const listContentContainerStyle = React.useMemo(() => {
+    if (!isSearchFocused) return styles.listContent;
+    return StyleSheet.flatten([styles.listContent, { paddingBottom: keyboardHeight + ms(16) }]);
+  }, [isSearchFocused, keyboardHeight, styles.listContent]);
+
+  const handleEndReached = React.useCallback(() => {
+    if (hasMore && onLoadMore) {
+      onLoadMore();
+    }
+  }, [hasMore, onLoadMore]);
 
   const footer = React.useMemo(() => {
     if (!loading || !hasMore) return null;
@@ -154,7 +191,7 @@ export function SearchableListModalScreen({
           closeLabel={closeLabel}
           showCloseButton={showCloseButton}
           onClose={onClose}
-          testIDPrefix={closeButtonTestID.replace('-button', '')}
+          closeButtonTestID={closeButtonTestID}
         />
 
         {searchEnabled ? (
@@ -197,22 +234,12 @@ export function SearchableListModalScreen({
           <FlatList
             testID="searchable-list-modal-list"
             data={listItems}
-            extraData={i18n.locale}
-            style={[styles.list, { maxHeight: listMaxHeight }]}
+            style={listCombinedStyle}
             keyExtractor={keyExtractor}
             renderItem={renderItem}
             onEndReachedThreshold={0.4}
-            onEndReached={() => {
-              if (hasMore && onLoadMore) {
-                onLoadMore();
-              }
-            }}
-            contentContainerStyle={[
-              styles.listContent,
-              isSearchFocused && {
-                paddingBottom: keyboardHeight + ms(16),
-              },
-            ]}
+            onEndReached={handleEndReached}
+            contentContainerStyle={listContentContainerStyle}
             ListFooterComponent={footer}
             keyboardShouldPersistTaps="handled"
           />

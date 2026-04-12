@@ -50,30 +50,30 @@ export function createHomeBlocksRenderers({
   const accordionRenderer =
     accordionItems.length > 0
       ? createResilientShellRenderer({
-          blockId: HOME_BLOCK_IDS.accordion,
-          loaderColor: HOME_HEADER_CHROME_FG,
-          loadingMinHeight: HOME_ACCORDION_PARALLAX_CAROUSEL_MIN_HEIGHT,
-          status: {
-            isLoading: status.accordion.isLoading,
-            isError: status.accordion.isError,
-            isEmpty: status.accordion.isEmpty || vm.accordionItems.length === 0,
-          },
-          renderContent: () => (
-            <HomeAccordionBlock
-              title={vm.accordionTitle}
-              items={accordionItems}
-              onPressItem={(card: HomeAccordionCardItem) => {
-                const rowKey = card.listRowKey ?? card.id;
-                const original =
-                  vm.accordionItems.find((it) => homeSectionRowKey(it) === rowKey) ??
-                  vm.accordionItems.find((it) => it.id === card.id);
-                if (original) {
-                  onPressItem(original);
-                }
-              }}
-            />
-          ),
-        })
+        blockId: HOME_BLOCK_IDS.accordion,
+        loaderColor: HOME_HEADER_CHROME_FG,
+        loadingMinHeight: HOME_ACCORDION_PARALLAX_CAROUSEL_MIN_HEIGHT,
+        status: {
+          isLoading: status.accordion.isLoading,
+          isError: status.accordion.isError,
+          isEmpty: status.accordion.isEmpty || vm.accordionItems.length === 0,
+        },
+        renderContent: () => (
+          <HomeAccordionBlock
+            title={vm.accordionTitle}
+            items={accordionItems}
+            onPressItem={(card: HomeAccordionCardItem) => {
+              const rowKey = card.listRowKey ?? card.id;
+              const original =
+                vm.accordionItems.find((it) => homeSectionRowKey(it) === rowKey) ??
+                vm.accordionItems.find((it) => it.id === card.id);
+              if (original) {
+                onPressItem(original);
+              }
+            }}
+          />
+        ),
+      })
       : () => null;
 
   return {
@@ -124,16 +124,19 @@ export function createHomeBlocksRenderers({
       renderContent: () => (
         <View style={homeBlocksRenderersStyles.featuredToolbarWrap}>
           <View style={homeBlocksRenderersStyles.featuredToolbar}>
-            <CtaButton
-              label={subcategoriesToolbarCopy.sort}
-              size='s'
-              leftSlot={<SvgXml xml={sortSvg} />}
-              rightSlot={sortToolbarActive ? <SortToolbarActiveDot /> : undefined}
-              variant='tertiarySolid'
-              flex
-              onPress={onPressSortToolbar}
-              testID='home-subcategories-sort-button'
-            />
+            <View>
+              <CtaButton
+                label={subcategoriesToolbarCopy.sort}
+                size='s'
+                leftSlot={<SvgXml xml={sortSvg} />}
+                variant='tertiarySolid'
+                flex
+                onPress={onPressSortToolbar}
+                testID='home-subcategories-sort-button'
+              />{
+                sortToolbarActive ? <SortToolbarActiveDot /> : undefined
+              }
+            </View>
             <CtaButton
               label={subcategoriesToolbarCopy.filters}
               size='s'

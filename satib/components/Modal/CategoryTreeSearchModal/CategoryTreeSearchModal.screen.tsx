@@ -1,12 +1,12 @@
 import React from 'react';
-import { Dimensions, FlatList, Keyboard, TextInput, View } from 'react-native';
+import { FlatList, Keyboard, TextInput, View } from 'react-native';
 import { useLingui } from '@lingui/react';
 import { useTheme } from '@shopify/restyle';
 
 import { ModalAppHeader, ModalOptionRow, ModalState } from '@/components/Molecules/Modal';
 import type { AppRestyleTheme } from '@/theme';
 import { ms } from '@/utils/scale';
-import { ModalWrapper } from '@/wrapper/Modal';
+import { ModalWrapper, useModalChrome } from '@/wrapper/Modal';
 
 import { createSearchableModalStyles } from '@/components/Modal/_shared/createSearchableModalStyles';
 import type { CategoryTreeSearchModalScreenProps, CategoryTreeSearchRow } from './CategoryTreeSearchModal.types';
@@ -32,35 +32,20 @@ export function CategoryTreeSearchModalScreen({
   const { i18n } = useLingui();
   const theme = useTheme<AppRestyleTheme>();
   const styles = React.useMemo(() => createSearchableModalStyles(theme.colors), [theme.colors]);
+  const chrome = useModalChrome();
 
-  const screenHeight = Dimensions.get('window').height;
   const MODAL_HEIGHT_RATIO = 0.82;
   const MIN_LIST_HEIGHT = ms(140);
   const RESERVED_HEIGHT = ms(190);
 
   const [isSearchFocused, setIsSearchFocused] = React.useState(false);
-  const [keyboardHeight, setKeyboardHeight] = React.useState(0);
-
-  React.useEffect(() => {
-    const showSub = Keyboard.addListener('keyboardDidShow', (event) => {
-      setKeyboardHeight(event.endCoordinates.height);
-    });
-    const hideSub = Keyboard.addListener('keyboardDidHide', () => {
-      setKeyboardHeight(0);
-    });
-
-    return () => {
-      showSub.remove();
-      hideSub.remove();
-    };
-  }, []);
 
   const listMaxHeight = React.useMemo(() => {
-    const baseModalHeight = screenHeight * MODAL_HEIGHT_RATIO;
-    const keyboardDelta = isSearchFocused ? keyboardHeight : 0;
-    const computed = baseModalHeight - RESERVED_HEIGHT - keyboardDelta;
-    return Math.max(MIN_LIST_HEIGHT, computed);
-  }, [isSearchFocused, keyboardHeight, screenHeight]);
+    const keyboardDelta = isSearchFocused ? chrome.keyboardHeight : 0;
+    return chrome.sheetMaxHeight(MODAL_HEIGHT_RATIO, RESERVED_HEIGHT, MIN_LIST_HEIGHT, {
+      extraSubtract: keyboardDelta,
+    });
+  }, [chrome, isSearchFocused]);
 
   const renderItem = React.useCallback(
     ({ item }: { item: CategoryTreeSearchRow }) => {
@@ -136,7 +121,7 @@ export function CategoryTreeSearchModalScreen({
             contentContainerStyle={[
               styles.listContent,
               isSearchFocused && {
-                paddingBottom: keyboardHeight + ms(16),
+                paddingBottom: chrome.listPaddingBottomFocused(ms(16)),
               },
             ]}
             keyboardShouldPersistTaps='handled'

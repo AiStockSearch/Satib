@@ -9,10 +9,13 @@ import { useTheme } from '@shopify/restyle';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
 import { APP_ROUTER } from '@/constants/ROUTER';
+import { buildDetailsParamsFromCard } from '@/navigation/buildDetailsParams';
 import type { AppStackParamList } from '@/navigation/types';
-import type { AdvertisementSortKey, UseAdvertisementScreenViewModelResult } from '@/types/advertisementScreen.types';
-
-export type { UseAdvertisementScreenViewModelResult } from '@/types/advertisementScreen.types';
+import type {
+  AdvertisementItemModel,
+  AdvertisementSortKey,
+  UseAdvertisementScreenViewModelResult,
+} from '@/types/advertisementScreen.types';
 import type { AppRestyleTheme } from '@/theme';
 import { adsApi } from '@/api/ads';
 
@@ -25,6 +28,8 @@ import { useAdvertisementSortingAndResetHandler } from './useAdvertisementSortin
 import { useAdvertisementStatusListItems } from './useAdvertisementStatusListItems';
 import { useMyAdsRemoteInvalidateSubscription } from './useMyAdsRemoteInvalidateSubscription';
 import { useAdvertisementScreenCopy } from './useAdvertisementScreenCopy';
+
+export type { UseAdvertisementScreenViewModelResult } from '@/types/advertisementScreen.types';
 
 const DEFAULT_SORT_KEY: AdvertisementSortKey = 'new';
 
@@ -184,6 +189,20 @@ export function useAdvertisementScreenViewModel(): UseAdvertisementScreenViewMod
 
   const onPressEdit = openCreateListingForEdit;
 
+  const onPressListingProduct = useCallback(
+    (item: AdvertisementItemModel) => {
+      navigation.navigate(
+        APP_ROUTER.Details,
+        buildDetailsParamsFromCard({
+          itemId: item.id,
+          title: item.title,
+          price: { priceText: item.priceText },
+        }),
+      );
+    },
+    [navigation],
+  );
+
   const onPressRepublish = useCallback(
     (id: string) => {
       const cached = loadedDtoById[id];
@@ -267,6 +286,7 @@ export function useAdvertisementScreenViewModel(): UseAdvertisementScreenViewMod
       onPressEdit,
       onPressDelete,
       onPressMore,
+      onPressListingProduct,
       onPressHeaderStatus,
       activePromotionsModalVisible,
       onCloseActivePromotionsModal: hideActivePromotionsModal,
@@ -336,6 +356,7 @@ export function useAdvertisementScreenViewModel(): UseAdvertisementScreenViewMod
       onPressEdit,
       onPressDelete,
       onPressMore,
+      onPressListingProduct,
       onPressHeaderStatus,
       activePromotionsModalVisible,
       hideActivePromotionsModal,

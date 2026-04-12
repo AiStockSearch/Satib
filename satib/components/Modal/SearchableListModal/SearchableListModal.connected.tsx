@@ -162,6 +162,8 @@ export function SearchableListModalConnected({
       closeButtonTestID={closeButtonTestID}
       submitButtonTestID={submitButtonTestID}
       searchInputTestID={searchInputTestID}
+      multiSelectedSectionTitle={i18n._(t`Выбрано`)}
+      multiUnselectedSectionTitle={i18n._(t`Не выбрано`)}
     />
   );
 }

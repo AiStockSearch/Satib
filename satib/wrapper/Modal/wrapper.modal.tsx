@@ -1,5 +1,5 @@
 import React from 'react';
-import { KeyboardAvoidingView, Pressable, ScrollView, StatusBar, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
 import Animated, {
   FadeIn,
   FadeOut,
@@ -10,6 +10,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { AppRestyleTheme } from '@/theme';
 import { bottomTabsAcquireHidden, bottomTabsReleaseHidden } from '@/utils/bottomTabsVisibilityLock';
 
+import { modalChromeCenteredOverlayMarginTop } from './modalChrome.compute';
+import type { ModalChromeExtras } from './modalChrome.types';
+import { ModalChromeProvider } from './provider.modalChrome';
 import { ModalScrollContext } from './provider.modal';
 import { useModalStyles } from './styles';
 import { ModalGestureClose } from './wrapper.gesture';
@@ -23,13 +26,15 @@ export const ModalWrapper = ({
   backgroundColor: backgroundColorProp,
   bottomSheet = false,
   useScrollView,
+  /** Доп. отступы и подсказки для `useModalChrome()` внутри модалки. */
+  modalChrome,
 }: {
   children: React.ReactNode;
   onClose: () => void;
   visible: boolean;
   /**
-   * Вызывается один раз на mount модалки (когда `visible=true`).
-   * Удобно для сценариев "смонтировали → стартанули async/лоадер/аналитику".
+   * Один раз на каждое **открытие** модалки: переход `visible` с `false` на `true`.
+   * Не вызывается при ре-рендере родителя, пока модалка остаётся открытой (в т.ч. при смене ссылки на колбэк).
    */
   onShow?: () => void;
   /** По умолчанию — `modalSheetCanvasBg` из Crystal-темы. */
@@ -37,7 +42,9 @@ export const ModalWrapper = ({
   withCenter?: boolean;
   bottomSheet?: boolean;
   useScrollView?: boolean;
+  modalChrome?: ModalChromeExtras;
 }) => {
+  const colorScheme = useColorScheme();
   const theme = useTheme<AppRestyleTheme>();
   /** `transparent` давал просвет до дефолтного белого ScrollView/KAV — в dark шит должен быть темным. */
   const backgroundColor =
@@ -48,14 +55,15 @@ export const ModalWrapper = ({
   const styles = useModalStyles();
   const scrollRef = React.useRef<ScrollView | null>(null);
   const isCenteredMode = withCenter && !bottomSheet;
+  const chromeVariant = bottomSheet ? 'bottomSheet' : isCenteredMode ? 'centered' : 'fullscreen';
   const dynamicStyles = React.useMemo(
     () =>
       StyleSheet.create({
         centeredModal: {
-          marginTop: insets.top * 2,
+          marginTop: modalChromeCenteredOverlayMarginTop(insets),
         },
       }),
-    [insets.top],
+    [insets],
   );
 
   const scrollToY = React.useCallback((targetY: number) => {
@@ -66,6 +74,14 @@ export const ModalWrapper = ({
     });
   }, []);
 
+  const scrollCtxValue = React.useMemo(() => ({ scrollToY }), [scrollToY]);
+
+  const onShowRef = React.useRef(onShow);
+  React.useEffect(() => {
+    onShowRef.current = onShow;
+  }, [onShow]);
+
+  const wasVisibleRef = React.useRef(false);
   React.useEffect(() => {
     if (!visible) return;
     bottomTabsAcquireHidden();
@@ -76,9 +92,27 @@ export const ModalWrapper = ({
   }, [visible]);
 
   React.useEffect(() => {
-    if (!visible) return;
-    onShow?.();
-  }, [onShow, visible]);
+    if (visible) {
+      if (!wasVisibleRef.current) {
+        onShowRef.current?.();
+      }
+      wasVisibleRef.current = true;
+    } else {
+      wasVisibleRef.current = false;
+    }
+  }, [visible]);
+
+  const statusBarBarStyle =
+    colorScheme === 'dark' ? 'light-content' : bottomSheet ? 'light-content' : 'dark-content';
+
+  const scrollSurfaceStyles = React.useMemo(
+    () =>
+      StyleSheet.create({
+        scrollView: { backgroundColor },
+        contentBg: { backgroundColor },
+      }),
+    [backgroundColor],
+  );
 
   if (!visible) return null;
   /**
@@ -89,59 +123,58 @@ export const ModalWrapper = ({
   const shouldUseScrollView = useScrollView ?? (isCenteredMode ? false : !bottomSheet);
 
   const content = (
-    <KeyboardAvoidingView
-      behavior="padding"
-      keyboardVerticalOffset={insets.top}
-      style={bottomSheet ? { backgroundColor } : undefined}
-    >
-      <StatusBar barStyle="light-content" />
-      <ModalScrollContext.Provider value={{ scrollToY }}>
-        {shouldUseScrollView ? (
-          <ScrollView
-            testID='modal-wrapper-scrollview'
-            ref={scrollRef}
-            style={{ backgroundColor }}
-            scrollEnabled={!bottomSheet}
-            showsVerticalScrollIndicator={false}
-            keyboardShouldPersistTaps="handled"
-            contentContainerStyle={[
-              styles.scrollContent,
-              isCenteredMode && styles.centeredScrollContent,
-              { backgroundColor },
-            ]}
-          >
+      <ModalChromeProvider variant={chromeVariant} insets={insets} extras={modalChrome}>
+        <ModalScrollContext.Provider value={scrollCtxValue}>
+          {shouldUseScrollView ? (
+            <ScrollView
+              testID='modal-wrapper-scrollview'
+              ref={scrollRef}
+              style={scrollSurfaceStyles.scrollView}
+              scrollEnabled={!bottomSheet}
+              showsVerticalScrollIndicator={false}
+              keyboardShouldPersistTaps="handled"
+              contentContainerStyle={[
+                styles.scrollContent,
+                isCenteredMode && styles.centeredScrollContent,
+                scrollSurfaceStyles.contentBg,
+              ]}
+            >
+              <Animated.View
+                entering={FadeIn}
+                exiting={FadeOut}
+                style={[
+                  styles.container,
+                  isCenteredMode && styles.centeredContainer,
+                  withCenter && dynamicStyles.centeredModal,
+                ]}
+              >
+                {children}
+              </Animated.View>
+            </ScrollView>
+          ) : (
             <Animated.View
+              testID='modal-wrapper-nonscroll'
               entering={FadeIn}
               exiting={FadeOut}
-              style={[styles.container, isCenteredMode && styles.centeredContainer, withCenter && dynamicStyles.centeredModal]}
+              style={[
+                styles.container,
+                styles.nonScrollContent,
+                isCenteredMode && styles.centeredContainer,
+                withCenter && dynamicStyles.centeredModal,
+              ]}
             >
               {children}
             </Animated.View>
-          </ScrollView>
-        ) : (
-          <Animated.View
-            testID='modal-wrapper-nonscroll'
-            entering={FadeIn}
-            exiting={FadeOut}
-            style={[
-              styles.container,
-              styles.nonScrollContent,
-              isCenteredMode && styles.centeredContainer,
-              { backgroundColor },
-              withCenter && dynamicStyles.centeredModal,
-            ]}
-          >
-            {children}
-          </Animated.View>
-        )}
-      </ModalScrollContext.Provider>
-    </KeyboardAvoidingView>
+          )}
+        </ModalScrollContext.Provider>
+      </ModalChromeProvider>
   );
 
   return (
     <Animated.View entering={FadeIn} exiting={FadeOut} style={styles.root}>
       <View style={[styles.overlay, withCenter && styles.withCenterContext]}>
         <Pressable style={styles.backdrop} onPress={onClose} />
+        <StatusBar barStyle={statusBarBarStyle} />
         {bottomSheet ? (
           <ModalGestureClose onClose={onClose}>{content}</ModalGestureClose>
         ) : (

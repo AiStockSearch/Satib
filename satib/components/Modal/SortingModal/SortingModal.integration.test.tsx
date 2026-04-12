@@ -44,7 +44,7 @@ describe('SortingModalConnected integration', () => {
       </LinguiProvider>,
     );
 
-    fireEvent.press(getByTestId('sorting-modal-close-close-button'));
+    fireEvent.press(getByTestId('sorting-modal-close-button'));
 
     expect(onClose).toHaveBeenCalledTimes(1);
     expect(onSelect).not.toHaveBeenCalled();

@@ -16,42 +16,45 @@ import { AppHeaderShell } from '@/wrapper/AppHeader/parts/AppHeaderShell';
 import { AppHeaderTitleDefaultCenter, AppHeaderTitleDefaultLeft } from '@/wrapper/AppHeader/parts/AppHeaderTitleDefaultCenter';
 import { AppHeaderTitleListingCenter } from '@/wrapper/AppHeader/parts/AppHeaderTitleListingCenter';
 import { s, vs } from '@/utils/scale';
+
 function useAppHeaderChromeColors(variant: AppHeaderVariant) {
   const { colors } = useTheme<AppRestyleTheme>();
   const header = useAppHeaderTheme();
-  switch (variant) {
-    case 'light':
-    case 'listing':
-      return {
-        backgroundColor: header.defaultShellBg,
-        borderBottom: header.borderBottom,
-        textColor: colors.foregroundRegular,
-        buttonBorderColor: colors.borderSubtle,
-        buttonTint: colors.foregroundRegular,
-        buttonBg: header.searchFieldBg,
-        buttonBgTint: colors.foregroundSubdued,
-      };
-    case 'transparent':
-      return {
-        backgroundColor: header.defaultShellBg,
-        borderBottom: header.borderBottom,
-        textColor: colors.foregroundRegular,
-        buttonBorderColor: colors.borderSubtle,
-        buttonTint: colors.foregroundRegular,
-        buttonBg: header.searchFieldBg,
-        buttonBgTint: colors.foregroundSubdued,
-      };
-    default:
-      return {
-        backgroundColor: 'transparent',
-        borderBottom: header.borderBottom,
-        textColor: colors.foregroundRegular,
-        buttonColor: colors.headerChromeGlyphOnPill,
-        buttonTint: colors.headerChromeGlyphOnPill,
-        buttonBg: colors.headerChromeGlyphOnPill,
-        buttonBgTint: colors.headerChromeGlyphOnPill,
-      };
-  }
+  return React.useMemo(() => {
+    switch (variant) {
+      case 'light':
+      case 'listing':
+        return {
+          backgroundColor: header.defaultShellBg,
+          borderBottom: header.borderBottom,
+          textColor: colors.foregroundRegular,
+          buttonBorderColor: colors.borderSubtle,
+          buttonTint: colors.foregroundRegular,
+          buttonBg: header.searchFieldBg,
+          buttonBgTint: colors.foregroundSubdued,
+        };
+      case 'transparent':
+        return {
+          backgroundColor: header.defaultShellBg,
+          borderBottom: header.borderBottom,
+          textColor: colors.foregroundRegular,
+          buttonBorderColor: colors.borderSubtle,
+          buttonTint: colors.foregroundRegular,
+          buttonBg: header.searchFieldBg,
+          buttonBgTint: colors.foregroundSubdued,
+        };
+      default:
+        return {
+          backgroundColor: 'transparent',
+          borderBottom: header.borderBottom,
+          textColor: colors.foregroundRegular,
+          buttonBorderColor: colors.borderSubtle,
+          buttonTint: colors.headerChromeGlyphOnPill,
+          buttonBg: colors.headerChromeGlyphOnPill,
+          buttonBgTint: colors.headerChromeGlyphOnPill,
+        };
+    }
+  }, [variant, colors, header]);
 }
 
 export const AppHeader = memo(function AppHeader({
@@ -80,6 +83,9 @@ export const AppHeader = memo(function AppHeader({
   withoutInsets,
   backgroundColor: shellBackgroundOverride,
   actionGlyphTint,
+  searchFieldBackgroundColor,
+  searchChromeColor,
+  searchRightActionTileBackgroundColor,
 }: AppHeaderProps) {
   const { i18n } = useLingui();
   const insets = useSafeAreaInsets();
@@ -95,13 +101,38 @@ export const AppHeader = memo(function AppHeader({
   const titleCentered = mode === 'title';
   const isHomeSearchChrome = mode === 'search' && searchChromeLayout === 'home';
   const searchRowHeight = isHomeSearchChrome ? vs(40) : APP_HEADER_ROW_HEIGHT;
+  const searchFieldBg = searchFieldBackgroundColor ?? buttonBg;
+  const searchChromeTint = searchChromeColor ?? buttonTint;
+  const searchRightTileBg = searchRightActionTileBackgroundColor ?? buttonBg;
+  const shellPaddingTop = withoutInsets ? 0 : insets.top;
 
-
+  const overlayZIndex = onPressTitle || description?.trim() ? 2 : -1;
+  const dynamicLayoutStyles = React.useMemo(
+    () =>
+      StyleSheet.create({
+        searchRowTall: {
+          height: searchRowHeight,
+        },
+        titleOverlay: {
+          flex: 1,
+          zIndex: overlayZIndex,
+          position: 'absolute',
+          top: 0,
+          left: 80,
+          right: 80,
+          bottom: 0,
+        },
+        flexFill: {
+          flex: 1,
+        },
+      }),
+    [overlayZIndex, searchRowHeight],
+  );
 
   if (mode === 'title' && variant === 'light' && !canGoBack) {
     return (
       <AppHeaderShell
-        paddingTop={withoutInsets ? 0 : insets.top}
+        paddingTop={shellPaddingTop}
         borderWidth={0}
         borderColor='transparent'
         borderStyle='solid'
@@ -109,16 +140,15 @@ export const AppHeader = memo(function AppHeader({
         testID={testID}
       >
         <View style={[styles.row]}>
-          <AppHeaderTitleDefaultLeft
-            title={title} textColor={resolvedGlyphTint} />
+          <AppHeaderTitleDefaultLeft title={title} textColor={resolvedGlyphTint} testID={titleTestID} />
         </View>
       </AppHeaderShell>
-    )
+    );
   }
   if (mode === 'search') {
     return (
       <AppHeaderShell
-        paddingTop={withoutInsets ? 0 : insets.top}
+        paddingTop={shellPaddingTop}
         testID={testID}
         borderWidth={0}
         borderColor={borderBottom}
@@ -130,9 +160,7 @@ export const AppHeader = memo(function AppHeader({
             styles.row,
             styles.rowSearch,
             isHomeSearchChrome && styles.rowSearchHome,
-            {
-              height: searchRowHeight,
-            },
+            dynamicLayoutStyles.searchRowTall,
           ]}
         >
           {goBack && <AppHeaderLeftBack
@@ -140,9 +168,9 @@ export const AppHeader = memo(function AppHeader({
             onPressBack={onPressBack}
             backButtonTestID={backButtonTestID}
             backAccessibilityLabel={backAccessibilityLabel}
-            backgroundColor={buttonBg}
+            backgroundColor={searchFieldBg}
             chevronTint={resolvedGlyphTint}
-            buttonBorderColor={buttonBorderColor ?? 'red'}
+            buttonBorderColor={buttonBorderColor}
             borderWidth={1}
             elevateOnListing={false}
           />}
@@ -151,26 +179,26 @@ export const AppHeader = memo(function AppHeader({
             onChangeSearchQuery={onChangeSearchQuery}
             placeholder={resolvedSearchPlaceholder}
             searchAccessibilityLabel={searchAccessibilityLabel}
-            textColor={buttonTint}
-            fieldBackgroundColor={buttonBg}
-            placeholderColor={buttonTint}
+            textColor={searchChromeTint}
+            fieldBackgroundColor={searchFieldBg}
+            placeholderColor={searchChromeTint}
             elevateOnListing={false}
             onPressMenu={onPressSearchMenu}
             menuAccessibilityLabel={resolvedSearchMenuA11y}
             searchInputTestID={searchInputTestID}
             searchMenuButtonTestID={searchMenuButtonTestID}
             chromeLayout={searchChromeLayout === 'home' ? 'home' : 'default'}
-            buttonBorderColor={buttonBorderColor ?? 'red'}
+            buttonBorderColor={buttonBorderColor}
             borderWidth={1}
           />
           <AppHeaderRightActions
             actions={rightActions}
             elevateOnListing={false}
             iconTint={resolvedGlyphTint}
-            pinTrailing={titleCentered}
-            actionTileBackgroundColor={buttonBg}
+            pinTrailing={false}
+            actionTileBackgroundColor={searchRightTileBg}
             chromeLayout={searchChromeLayout === 'home' ? 'home' : 'default'}
-            buttonBorderColor={buttonBorderColor ?? 'red'}
+            buttonBorderColor={buttonBorderColor}
             borderWidth={1}
           />
         </View>
@@ -180,7 +208,7 @@ export const AppHeader = memo(function AppHeader({
 
   return (
     <AppHeaderShell
-      paddingTop={insets.top}
+      paddingTop={shellPaddingTop}
       borderWidth={0}
       borderColor={borderBottom}
       borderStyle='solid'
@@ -196,20 +224,10 @@ export const AppHeader = memo(function AppHeader({
           chevronTint={resolvedGlyphTint}
           elevateOnListing={false}
           backgroundColor={buttonBg}
-          buttonBorderColor={buttonBorderColor ?? 'red'}
+          buttonBorderColor={buttonBorderColor}
           borderWidth={1}
         />
-        <View
-          style={{
-            flex: 1,
-            zIndex: onPressTitle || description?.trim() ? 2 : -1,
-            position: 'absolute',
-            top: 0,
-            left: 80,
-            right: 80,
-            bottom: 0,
-          }}
-        >
+        <View style={dynamicLayoutStyles.titleOverlay}>
           {titleCentered && (onPressTitle || description?.trim()) ? (
             <AppHeaderTitleListingCenter
               title={title}
@@ -221,19 +239,19 @@ export const AppHeader = memo(function AppHeader({
               titlePressTestID={titlePressTestID}
             />
           ) : (
-            <View style={{ flex: 1 }}>
+            <View style={dynamicLayoutStyles.flexFill}>
               <AppHeaderTitleDefaultCenter title={title} textColor={buttonTint} testID={titleTestID} />
             </View>
           )}
         </View>
-        <View style={{ flex: 1 }} pointerEvents={onPressTitle ? 'box-none' : 'auto'} />
+        <View style={dynamicLayoutStyles.flexFill} pointerEvents={onPressTitle ? 'box-none' : 'auto'} />
         <AppHeaderRightActions
           actions={rightActions}
           iconTint={resolvedGlyphTint}
           elevateOnListing={false}
           pinTrailing={titleCentered}
           actionTileBackgroundColor={buttonBg}
-          buttonBorderColor={buttonBorderColor ?? 'red'}
+          buttonBorderColor={buttonBorderColor}
           borderWidth={1}
         />
       </View>

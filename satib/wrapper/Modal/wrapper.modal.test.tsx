@@ -62,18 +62,18 @@ describe('ModalWrapper', () => {
 
   it('renders content when visible is true', () => {
     const onClose = jest.fn();
-    let tree!: { root: { findByType: (type: unknown) => unknown } };
+    let tree!: { toJSON: () => unknown };
     act(() => {
       tree = TestRenderer.create(
         React.createElement(ModalWrapper, {
           visible: true,
+          bottomSheet: false,
           onClose,
           children: React.createElement(React.Fragment, null, 'Content'),
         })
       );
     });
-    const root = tree.root;
-    expect(root.findByType(ModalWrapper)).toBeTruthy();
+    expect(JSON.stringify(tree.toJSON())).toContain('Content');
   });
 
   it('uses content-fit mode for centered modal by default', () => {
@@ -111,5 +111,87 @@ describe('ModalWrapper', () => {
 
     const scrollViews = tree.root.findAllByProps({ testID: 'modal-wrapper-scrollview' });
     expect(scrollViews.length).toBeGreaterThan(0);
+  });
+
+  it('calls onShow once per open (false → true)', () => {
+    const onShow = jest.fn();
+    let renderer!: { update: (el: React.ReactElement) => void };
+    act(() => {
+      renderer = TestRenderer.create(
+        React.createElement(ModalWrapper, {
+          visible: false,
+          onClose: () => {},
+          onShow,
+          children: React.createElement(React.Fragment, null, 'X'),
+        })
+      );
+    });
+    expect(onShow).not.toHaveBeenCalled();
+
+    act(() => {
+      renderer.update(
+        React.createElement(ModalWrapper, {
+          visible: true,
+          onClose: () => {},
+          onShow,
+          children: React.createElement(React.Fragment, null, 'X'),
+        })
+      );
+    });
+    expect(onShow).toHaveBeenCalledTimes(1);
+
+    act(() => {
+      renderer.update(
+        React.createElement(ModalWrapper, {
+          visible: false,
+          onClose: () => {},
+          onShow,
+          children: React.createElement(React.Fragment, null, 'X'),
+        })
+      );
+    });
+    expect(onShow).toHaveBeenCalledTimes(1);
+
+    act(() => {
+      renderer.update(
+        React.createElement(ModalWrapper, {
+          visible: true,
+          onClose: () => {},
+          onShow,
+          children: React.createElement(React.Fragment, null, 'X'),
+        })
+      );
+    });
+    expect(onShow).toHaveBeenCalledTimes(2);
+  });
+
+  it('does not call onShow when only callback identity changes while visible stays true', () => {
+    const onShowA = jest.fn();
+    const onShowB = jest.fn();
+    let renderer!: { update: (el: React.ReactElement) => void };
+    act(() => {
+      renderer = TestRenderer.create(
+        React.createElement(ModalWrapper, {
+          visible: true,
+          onClose: () => {},
+          onShow: onShowA,
+          children: React.createElement(React.Fragment, null, 'X'),
+        })
+      );
+    });
+    expect(onShowA).toHaveBeenCalledTimes(1);
+
+    act(() => {
+      renderer.update(
+        React.createElement(ModalWrapper, {
+          visible: true,
+          onClose: () => {},
+          onShow: onShowB,
+          children: React.createElement(React.Fragment, null, 'X'),
+        })
+      );
+    });
+    expect(onShowA).toHaveBeenCalledTimes(1);
+    expect(onShowB).not.toHaveBeenCalled();
   });
 });

@@ -19,6 +19,7 @@ export function ModalAppHeader({
   closeButtonVariant = 'label',
   onClose,
   testIDPrefix,
+  closeButtonTestID,
 }: ModalHeaderProps) {
   const theme = useTheme<AppRestyleTheme>();
   const styles = React.useMemo(
@@ -72,7 +73,7 @@ export function ModalAppHeader({
         </Typography>
         {closeVisible ? (
           <Pressable
-            testID={testIDPrefix ? `${testIDPrefix}-close-button` : undefined}
+            testID={closeButtonTestID ?? (testIDPrefix ? `${testIDPrefix}-close-button` : undefined)}
             hitSlop={12}
             style={closeButtonVariant === 'icon' ? styles.closeIconWrap : styles.closeButton}
             onPress={onClose}

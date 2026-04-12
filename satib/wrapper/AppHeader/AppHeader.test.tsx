@@ -10,9 +10,11 @@ import { AppRestyleProvider } from '@/theme';
 import { AppHeader } from './AppHeader';
 import { APP_HEADER_LISTING_DETAIL_TEST_IDS, APP_HEADER_SEARCH_TEST_IDS } from './appHeaderTestIds';
 
+const mockInsets = { top: 44, bottom: 0, left: 0, right: 0 };
+
 jest.mock('react-native-safe-area-context', () => ({
   SafeAreaProvider: ({ children }: { children: React.ReactNode }) => children,
-  useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
+  useSafeAreaInsets: () => mockInsets,
 }));
 
 jest.mock('expo-symbols', () => ({
@@ -23,8 +25,15 @@ jest.mock('@/wrapper/AppHeader/parts/AppHeaderShell', () => {
   const React = require('react');
   const { View } = require('react-native');
   return {
-    AppHeaderShell: ({ children, testID, style }: { children: React.ReactNode; testID?: string; style?: unknown }) =>
-      React.createElement(View, { testID, style }, children),
+    AppHeaderShell: ({
+      children,
+      testID,
+      paddingTop,
+    }: {
+      children: React.ReactNode;
+      testID?: string;
+      paddingTop?: number;
+    }) => React.createElement(View, { testID, style: { paddingTop } }, children),
   };
 });
 
@@ -140,6 +149,49 @@ describe('AppHeader', () => {
 
     fireEvent.press(screen.getByTestId(APP_HEADER_LISTING_DETAIL_TEST_IDS.actionFavorite));
     expect(onFavorite).toHaveBeenCalledTimes(1);
+  });
+
+  it('listing: shell paddingTop follows insets unless withoutInsets', () => {
+    mockInsets.top = 44;
+    const { rerender } = renderHeader(
+      <AppHeader
+        variant='listing'
+        title='Объявление'
+        canGoBack
+        onPressBack={() => undefined}
+        testID='hdr-padding'
+      />
+    );
+
+    expect(screen.getByTestId('hdr-padding')).toHaveStyle({ paddingTop: 44 });
+
+    rerender(
+      <SafeAreaProvider>
+        <AppRestyleProvider forcedScheme='light'>
+          <LinguiProvider>
+            <AppHeader
+              variant='listing'
+              title='Объявление'
+              canGoBack
+              onPressBack={() => undefined}
+              withoutInsets
+              testID='hdr-padding'
+            />
+          </LinguiProvider>
+        </AppRestyleProvider>
+      </SafeAreaProvider>
+    );
+
+    expect(screen.getByTestId('hdr-padding')).toHaveStyle({ paddingTop: 0 });
+  });
+
+  it('dark variant: renders with back', () => {
+    renderHeader(
+      <AppHeader variant='dark' title='Кабинет' canGoBack onPressBack={() => undefined} testID='hdr-dark' />
+    );
+
+    expect(screen.getByText('Кабинет')).toBeTruthy();
+    expect(screen.getByTestId('hdr-dark')).toBeTruthy();
   });
 
   it('listing: shows description under title when provided', () => {

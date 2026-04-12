@@ -131,6 +131,8 @@ export type AdvertisementViewProps = {
   onPressEdit: (id: string) => void;
   onPressDelete: (id: string) => void;
   onPressMore: (id: string) => void;
+  /** Открытие экрана деталей по тапу на заголовок карточки (навигация собирается в VM). */
+  onPressListingProduct: (item: AdvertisementItemModel) => void;
   onPressHeaderStatus: () => void;
   activePromotionsModalVisible?: boolean;
   onCloseActivePromotionsModal?: () => void;

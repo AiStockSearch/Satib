@@ -1,18 +1,48 @@
 import { ModalVisibleAction, ModalVisibleState, useModalVisible } from './action.modal';
 import { ModalDraftWrapper } from './draft.modal';
+import {
+  DEFAULT_MODAL_CHROME_SHEET_RATIO,
+  modalChromeCenteredOverlayMarginTop,
+  modalChromeKeyboardVerticalOffset,
+  modalChromeListPaddingBottomFocused,
+  modalChromeSheetMaxHeight,
+  normalizeModalChromeExtras,
+} from './modalChrome.compute';
+import { ModalScrollGetContext } from './ModalScrollGetContext';
 import { ModalScrollContext } from './provider.modal';
+import { ModalChromeProvider, useModalChrome, useOptionalModalChrome } from './provider.modalChrome';
 import { ModalLinePressableText } from './subline.modal';
 import { ModalGestureClose } from './wrapper.gesture';
 import { ModalWrapper } from './wrapper.modal';
 import type { ModalDraftHandle, ModalGuardResult } from './draft.modal';
 
 export {
-    ModalGestureClose,
-    ModalDraftWrapper,
-    ModalLinePressableText,
-    ModalScrollContext, ModalVisibleAction, ModalVisibleState, ModalWrapper,
-    useModalVisible
+  DEFAULT_MODAL_CHROME_SHEET_RATIO,
+  ModalChromeProvider,
+  ModalGestureClose,
+  ModalDraftWrapper,
+  ModalLinePressableText,
+  modalChromeCenteredOverlayMarginTop,
+  modalChromeKeyboardVerticalOffset,
+  modalChromeListPaddingBottomFocused,
+  modalChromeSheetMaxHeight,
+  ModalScrollContext,
+  ModalScrollGetContext,
+  ModalVisibleAction,
+  ModalVisibleState,
+  ModalWrapper,
+  normalizeModalChromeExtras,
+  useModalChrome,
+  useModalVisible,
+  useOptionalModalChrome,
 };
 
 export type { ModalDraftHandle, ModalGuardResult };
+export type {
+  ModalChromeContextValue,
+  ModalChromeExtras,
+  ModalChromeNormalizedExtras,
+  ModalChromeSnapshot,
+  ModalChromeVariant,
+} from './modalChrome.types';
 

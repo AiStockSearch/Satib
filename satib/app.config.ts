@@ -8,11 +8,11 @@ const config: ExpoConfig = {
   slug: 'satib',
   version: '1.0.0',
   orientation: 'portrait',
-  icon: './assets/images/icon.png',
+  icon: './assets/images/playstore-icon.png',
   scheme: 'satib',
   userInterfaceStyle: 'automatic',
   splash: {
-    image: './assets/images/splash-icon.png',
+    image: './assets/images/playstore-icon.png',
     resizeMode: 'contain',
     backgroundColor: '#ffffff',
   },
@@ -48,7 +48,7 @@ const config: ExpoConfig = {
   web: {
     bundler: 'metro',
     output: 'single',
-    favicon: './assets/images/favicon.png',
+    favicon: './assets/images/playstore-icon.png',
   },
   extra: {
     eas: {
@@ -64,12 +64,12 @@ const config: ExpoConfig = {
     [
       'expo-splash-screen',
       {
-        image: './assets/images/splash-icon.png',
+        image: './assets/images/playstore-icon.png',
         resizeMode: 'contain',
         backgroundColor: '#ffffff',
         dark: {
-          image: './assets/images/splash-icon.png',
-          backgroundColor: '#121212',
+          image: './assets/images/playstore-icon.png',
+          backgroundColor: '#ffffff',
         },
       },
     ],

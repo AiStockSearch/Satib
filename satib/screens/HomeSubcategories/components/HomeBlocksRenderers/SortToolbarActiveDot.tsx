@@ -5,7 +5,7 @@ import { useTheme } from '@shopify/restyle';
 import type { AppRestyleTheme } from '@/theme';
 import { ms } from '@/utils/scale';
 
-const DOT = ms(7);
+const DOT = ms(10);
 
 const BASE = StyleSheet.create({
   wrap: {
@@ -21,7 +21,7 @@ export const SORT_TOOLBAR_ACTIVE_INDICATOR_TEST_ID = 'home-subcategories-sort-ac
 export function SortToolbarActiveDot() {
   const theme = useTheme<AppRestyleTheme>();
   const dotStyle = useMemo(
-    () => [BASE.wrap, { backgroundColor: theme.colors.highlightPrimary }],
+    () => [BASE.wrap, { backgroundColor: theme.colors.figmaSystemError, position: 'absolute', right: 0, top: 0 }],
     [theme.colors.highlightPrimary]
   );
 
