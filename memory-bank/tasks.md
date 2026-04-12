@@ -1,11 +1,60 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-12 — **`/rnd` `requisites-marketing-map-yamaps-address-marker-2026-04-12`** (Option 1) **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**.
+**Updated**: 2026-04-12 — **`/plan` `marketing-requisites-map-yamaps-2026-04-12`** (Level 2) **|** **`/rnd` `requisites-marketing-map-yamaps-address-marker-2026-04-12`** (Option 1) **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**.
 
 ## Закрыто — `lingui-locale-realtime-reactivity` *(ARCHIVED 2026-04-11)*
 
 Исполненный план (LI18N-D1–DX, T1, `extraData={i18n.locale}` на ключевых списках) и чеклист acceptance — в **снапшоте** `memory-bank/archive/2026-04-11T2100-lingui-locale-realtime-reactivity-2026-04-11/tasks-2026-04-11-lingui-locale-realtime-reactivity-excerpt.md`. Канон пост-релиза: **reflection + ADR + R&D** в `memory-bank/` (пути в § Reflect complete ниже).
+
+## План — Marketing requisites map (`marketing-requisites-map-yamaps-2026-04-12`) — `/plan` 2026-04-12
+
+**task_id:** `marketing-requisites-map-yamaps-2026-04-12` · **Level:** 2 · **RFC:** не обязателен до появления полей координат в публичном API; при контракте с бэкендом — короткий **`/sync_rfc`** / строка в backend-handoff. **R&D:** `memory-bank/creative/rnd-requisites-marketing-map-yamaps-address-marker-2026-04-12.md` (**Option 1**). **ADR (reuse):** `memory-bank/decisions/adr-20260326-category-filters-map-picker-yandex-google-fallback.md` — тот же **`react-native-yamap`** и ключ MapKit.
+
+### Goal
+
+В **`MarketingMapBlock`** (рядом с реквизитами на **OurCompany** / **Contacts** / **About**): при валидных **`latitude`/`longitude`** и настроенном **`EXPO_PUBLIC_YANDEX_MAPKIT_API_KEY`** показывать **read-only `YaMap` + маркер**; иначе — **текущая заглушка** без регрессии.
+
+### Non-goals (v1)
+
+- Интерактивный picker / Google-fallback внутри маркетингового блока.
+- Клиентский forward-geocode строки адреса без отдельного ADR и ключа Geocoder.
+- Экран **`RequisitesSettings`** и **`RequisitesLocationModal`**.
+
+### Technology / reuse
+
+- **`YaMap.init`**, **`Marker`**, **`Point`**: паттерны из `CategoryFiltersMapPicker.connected.tsx`, `MapsSelectWizard/screen.tsx`.
+- Условие «ключ есть»: **`resolveUseYandexMap({ source: 'yandex', yandexApiKeyTrimmed })`** (`mapPickerEnginePolicy.ts`) или **`hasYandexMapKitConfigured()`** (`getListingExternalMapUrl.ts`).
+- Риск **жестов внутри `ScrollView`**: read-only карта + проверка **`nestedScrollEnabled`** на родителе при QA Android.
+
+### Files (ожидаемые правки)
+
+| Зона | Файлы |
+|------|--------|
+| Организм | `satib/components/Organisms/Marketing/MarketingMapBlock/*` (в т.ч. опционально `MarketingYandexMapPreview.tsx`) |
+| VM | `OurCompany.types.ts`, `Contacts.types.ts`, `About.types.ts` |
+| Connected + view | `OurCompany.connected.tsx`, `OurCompanyContent.tsx`, `Contacts.connected.tsx`, `ContactsContent.tsx`, `About.connected.tsx`, `About.screen.tsx` |
+| Копирайт About | при необходимости `useAboutCustomText` / связанные ключи для координат карты |
+| Тесты / Cosmos | `MarketingMapBlock.test.tsx`, `MarketingMapBlock.fixture.tsx` |
+
+### Execution queue (строгий порядок для `/build`)
+
+1. **[ ] MRM-1 — Контракт пропсов:** расширить **`MarketingMapBlockProps`**: опционально **`latitude`/`longitude`** (finite), **`useYandexMap`** (boolean с connected). Правило: карта только при **`useYandexMap &&`** оба числа finite.
+2. **[ ] MRM-2 — Read-only слой:** `YaMap` + один **`Marker`**, фиксированный зум (константа рядом с компонентом), отключить лишние gestures по API; стили — **`StyleSheet.create`**. Сохранить **`MarketingMapCaption`**; пузырёк **`MapPriceBubbleMarker`** — по продукту (оставить / скрыть на ветке карты).
+3. **[ ] MRM-3 — Init ключа:** в **`OurCompany`**, **`Contacts`**, **`About`** connected: при **`useYandexMap`** вызвать **`void YaMap.init(trimmedKey)`** (идемпотентно, как на существующих экранах).
+4. **[ ] MRM-4 — VM:** добавить **`mapLatitude?`/`mapLongitude?`** в VM трёх экранов; временно задать демо-координаты под текущий **`mapCaption`** или оставить `undefined` до API — зафиксировать в PR.
+5. **[ ] MRM-5 — Проводка:** передать пропсы из **`OurCompanyContent`**, **`ContactsContent`**, **`About.screen`** в **`MarketingMapBlock`**.
+6. **[ ] MRM-6 — Тесты:** `MarketingMapBlock.test.tsx` — stub / yandex-ветка, мок **`react-native-yamap`** при необходимости.
+7. **[ ] MRM-7 — Cosmos:** вариант фикстуры с координатами; **`App.cosmos.tsx`** — только при Render Error.
+8. **[ ] MRM-8 — Verify:** `pnpm --dir satib test`; ручной smoke: вертикальный скролл + карта.
+
+### Creative / spike (условно)
+
+- Если на Android карта «борется» со **`ScrollView`** после MRM-8 — отдельный микротаск: `nestedScrollEnabled` / упрощение жестов / эскалация к static map (R&D Option 3).
+
+### Planning status
+
+✅ **`/plan` complete 2026-04-12** — очередь **MRM-1…MRM-8** готова к последовательному **`/build`**.
 
 ## План — LI18N wave 2: `extraData` на оставшихся списках (`/plan` 2026-04-11)
 
@@ -2134,7 +2183,7 @@
 
 ## Backlog (Future Sprints)
 
-- [ ] [medium] [discovered-by: rnd 2026-04-12] **Marketing map у реквизитов (`MarketingMapBlock`):** заменить заглушку на **read-only `YaMap` + маркер** по координатам; VM (`OurCompany` / `Contacts` / `About`) — опционально **`mapLat`/`mapLng`** (предпочтительно с API); fallback — текущий UI. **R&D:** `memory-bank/creative/rnd-requisites-marketing-map-yamaps-address-marker-2026-04-12.md` (**conclusion: Option 1**).
+- [ ] [medium] [discovered-by: rnd 2026-04-12] [planned: 2026-04-12] **Marketing map у реквизитов (`MarketingMapBlock`):** заменить заглушку на **read-only `YaMap` + маркер** по координатам; VM — опционально **`mapLatitude`/`mapLongitude`** (далее API). **План:** § **План — Marketing requisites map (`marketing-requisites-map-yamaps-2026-04-12`)** — очередь **MRM-1…MRM-8**. **R&D:** `memory-bank/creative/rnd-requisites-marketing-map-yamaps-address-marker-2026-04-12.md`.
 
 - [ ] [low] [discovered-by: reflect 2026-04-12] **`SettingsActionRow`:** опциональный приглушённый стиль для **`value`** (secondary / `foregroundSecondary`), чтобы trailing совпадал с референсом iOS Settings; заодно проверить **`maxWidth`** для длинных значений. Scope: `mobile` | `ux`.
 
