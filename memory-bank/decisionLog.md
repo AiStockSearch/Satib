@@ -4,6 +4,10 @@
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
+### R&D (2026-04-12) — `menu-home-rnd-row-integration`
+
+- **R&D:** `memory-bank/creative/rnd-menu-home-rnd-row-integration-2026-04-12.md` — **conclusion:** Option 1 (`Placeholder` + ключ в `PlaceholderFeatureKey`) для быстрого подключения пункта между «Язык» и «Категории»; Option 2 при отдельном экране; Option 3 для внешнего URL.
+
 ### Process (2026-04-11) — `color-theme-accessibility-skill-device-phase`
 
 - **Reflection:** `memory-bank/reflection/reflection-color-theme-accessibility-skill-device-phase-2026-04-11.md` — в скилле **`.cursor/skills/color-theme-accessibility-review/SKILL.md`** закреплена **фаза 4 — Devices** (мультидевайс / паритет iOS/Android после палитры и молекул). Отдельный ADR не создавался (Level 1).

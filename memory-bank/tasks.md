@@ -1,7 +1,7 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)*  
-**Updated**: 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`** закрыт (`tasks.md` housekeeping) **|** **`color-theme-accessibility-skill-device-phase-2026-04-11`** — *(ARCHIVED)* **`memory-bank/archive/2026-04-11T2125-color-theme-accessibility-skill-device-phase-2026-04-11/README.md`** **|** **`lingui-locale-realtime-reactivity`** + **`android-details-ui-parity`** — *(ARCHIVED 2026-04-11)* — см. **`memory-bank/archive/2026-04-11T2100-lingui-locale-realtime-reactivity-2026-04-11/README.md`** и **`memory-bank/archive/2026-04-11T2115-android-details-ui-parity-2026-04-11/README.md`**
+**Updated**: 2026-04-12 — **`/rnd`** `menu-home-rnd-row-integration` → `memory-bank/creative/rnd-menu-home-rnd-row-integration-2026-04-12.md` **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`** закрыт (`tasks.md` housekeeping) **|** **`color-theme-accessibility-skill-device-phase-2026-04-11`** — *(ARCHIVED)* **`memory-bank/archive/2026-04-11T2125-color-theme-accessibility-skill-device-phase-2026-04-11/README.md`** **|** **`lingui-locale-realtime-reactivity`** + **`android-details-ui-parity`** — *(ARCHIVED 2026-04-11)* — см. **`memory-bank/archive/2026-04-11T2100-lingui-locale-realtime-reactivity-2026-04-11/README.md`** и **`memory-bank/archive/2026-04-11T2115-android-details-ui-parity-2026-04-11/README.md`**
 
 ## Закрыто — `lingui-locale-realtime-reactivity` *(ARCHIVED 2026-04-11)*
 
@@ -49,6 +49,12 @@
 5. [x] **L18-W2-5 (Verify)** — **`/build` 2026-04-12:** полный **`pnpm --dir satib test`** — **364/364** suites, **1572/1572** tests — green.
 
 **Planning status:** ✅ **`/plan` 2026-04-11** · **`/build`:** wave 2 — **L18-W2-1…5** закрыты (**2026-04-12**).
+
+### R&D — Menu: строка «R&D» между «Язык» и «Категории» (2026-04-12)
+
+**Triggered by:** `/rnd` + UX-разметка на экране «Меню».  
+**R&D:** `memory-bank/creative/rnd-menu-home-rnd-row-integration-2026-04-12.md` — **conclusion:** **Option 1** — расширить `PlaceholderFeatureKey` + строка в `commonRows` у `MenuHome`; **Option 2** при росте in-app контента; **Option 3** если раздел только на вебе.  
+**Следующий шаг:** `/build` по согласованному продуктовому названию/копирайту пункта (или оставить только документ до запроса на UI).
 
 ## Reflect complete (2026-04-11)
 
