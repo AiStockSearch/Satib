@@ -7,3 +7,7 @@ export type UploadMediaBatchResult<TUploaded> = {
   failedById: Record<LocalMediaItemId, string>;
 };
 
+export type UploadMediaBatchItemSettledResult<TUploaded> =
+  | { ok: true; uploaded: TUploaded }
+  | { ok: false; error: string };
+
