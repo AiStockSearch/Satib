@@ -1,10 +1,10 @@
 # Active Context
 
-**Updated:** 2026-04-13 (`/reflect` — **`favorites-server-list-local-so-2026-04-13`**)
+**Updated:** 2026-04-13 (`/archive` — **`favorites-server-list-local-so-2026-04-13`**)
 
 ## Current Focus
 
-- ✅ **REFLECTED 2026-04-13:** **`favorites-server-list-local-so-2026-04-13`** — список избранного (API + RQ + pin), **`test:favorites`**, фикс UI снятия ♡ на экране Favorites (**`Favorites.connected`**: пересечение с **`pinnedPaymosIds`**). **Reflection / ADR / R&D / cursor:** см. `memory-bank/reflection/reflection-favorites-server-list-local-so-2026-04-13.md` и ссылки в **`decisionLog.md`**. **Следующий шаг:** опционально **`/archive`** снапшот; Backlog в **`tasks.md`** — патч кэша списка в **`favoriteRemoteSync`** после `remove`.
+- ✅ **ARCHIVED 2026-04-13:** **`favorites-server-list-local-so-2026-04-13`** — snapshot **`memory-bank/archive/2026-04-13T1200-favorites-server-list-local-so-2026-04-13/README.md`**. Канон: reflection / ADR / R&D / cursor в `memory-bank/`. **Следующий шаг:** **`/van`** или приоритет из **`tasks.md`** (эпик sort, CH-M9, § **Backlog**); follow-up избранного — патч **`FAVORITES_LIST_QUERY_KEY`** после `remove` (`tasks.md` § Backlog).
 
 - ✅ **ARCHIVED 2026-04-12:** **`app-bottom-tabs-typography-code-review-2026-04-12`** — immutable snapshot **`memory-bank/archive/2026-04-12T1845-app-bottom-tabs-typography-code-review-2026-04-12/README.md`** (reflection/cursor/tasks/progress excerpts). **Reflection / cursor (канон):** `memory-bank/reflection/reflection-app-bottom-tabs-typography-code-review-2026-04-12.md`, `cursor-update-proposal-app-bottom-tabs-typography-code-review-2026-04-12.md`. **Следующий шаг:** **`/van`** или **`/archive`** эпика **`satib-feature-sort-unification-2026-04-12`**; follow-up — **`tasks.md`** § **Backlog**.
 

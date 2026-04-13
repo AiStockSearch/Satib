@@ -13,6 +13,7 @@
 | [RFC add-to-favorites (hybrid)](../../rfc/rfc-add-to-favorites-2026-04-09.md) | Предыдущий канон поведения |
 | [ADR-20260413 — list ∩ pin](../../decisions/adr-20260413-favorites-list-local-pinned-source-of-truth.md) | Экран «Избранное»: отображение серверных строк только при наличии id в **`pinnedPaymosIds`** |
 | [Reflection 2026-04-13](../../reflection/reflection-favorites-server-list-local-so-2026-04-13.md) | Follow-up: Swagger list/bulk, сессия, **`test:favorites`**, UX снятия ♡ |
+| [Archive (follow-up list/session, 2026-04-13)](../../archive/2026-04-13T1200-favorites-server-list-local-so-2026-04-13/README.md) | Иммутабельный снапшот задачи **`favorites-server-list-local-so-2026-04-13`** |
 
 ## Инвентаризация потребителей — актуально после FF-10
 

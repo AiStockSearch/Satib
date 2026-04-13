@@ -1,18 +1,7 @@
 # Tasks & Backlog
 
-**Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)* **|** ✅ **`marketing-requisites-map-yamaps-2026-04-12`** (MRM-1…MRM-8, `/build` 2026-04-12) **|** ✅ **`advertisement-screen-layering-review-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`satib-modal-ui-review-hardening-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`satib-modal-onshow-appheader-search-style-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`app-bottom-tabs-typography-code-review-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`/reflect` `favorites-server-list-local-so-2026-04-13`** (Level 2)
-**Updated**: 2026-04-13 — **`/reflect` `favorites-server-list-local-so-2026-04-13`** → reflection + ADR-20260413 + R&D + cursor proposal; таргетные тесты избранного **`pnpm test:favorites`**. **|** 2026-04-12 — **`/archive` `app-bottom-tabs-typography-code-review-2026-04-12`** → `memory-bank/archive/2026-04-12T1845-app-bottom-tabs-typography-code-review-2026-04-12/` **|** **`/archive` `advertisement-screen-layering-review-2026-04-12`** → `memory-bank/archive/2026-04-12T1805-advertisement-screen-layering-review-2026-04-12/` **|** **`/archive` `satib-modal-onshow-appheader-search-style-2026-04-12`** → `memory-bank/archive/2026-04-12T2359-satib-modal-onshow-appheader-search-style-2026-04-12/` **|** **`/archive` `satib-modal-ui-review-hardening-2026-04-12`** → `memory-bank/archive/2026-04-12T2345-satib-modal-ui-review-hardening-2026-04-12/` **|** **`/build` `satib-feature-sort-unification-2026-04-12` (FS-0…FS-9 ✅)** **|** **`/plan` `satib-feature-sort-unification-2026-04-12`** **|** **`/archive` `cta-button-molecule-factories-2026-04-12`** **|** **`/reflect` `cta-button-molecule-factories-2026-04-12`** (Level 1) **|** **`/build` `home-subcategories-sort-modal-product-backend`** (HSS-0…HSS-9) **|** **`/plan` `home-subcategories-sort-modal-product-backend`** **|** **`/rnd` `home-subcategories-sort-modal-product-backend`** **|** **`/build` `menu-location-picker-local-filter-ads`** (ML-0…ML-7) **|** **`/plan` `menu-location-picker-local-filter-ads`** **|** **`/rnd` `menu-location-picker-local-filter-ads`** **|** **`/build` `marketing-requisites-map-yamaps-2026-04-12`** **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**. **|** 📝 **`favorites-feature-module-2026-04-12`**: RFC + спека + FF-0…FF-10 (см. § ниже).
-
-## Reflect complete (2026-04-13) — `favorites-server-list-local-so-2026-04-13`
-
-**Level:** 2 · **task_id:** `favorites-server-list-local-so-2026-04-13`
-
-- **Summary:** поверх закрытого эпика **`favorites-feature-module-2026-04-12`** — интеграция Swagger **list/bulk**, reconcile + сессия logout, **`test:favorites`**, smoke **`scx-w6`** с **`AuthProvider`**, исправление UX: снятие ♡ на экране «Избранное» (пересечение списка API с **`pinnedPaymosIds`** в **`Favorites.connected`**).
-- **Reflection:** `memory-bank/reflection/reflection-favorites-server-list-local-so-2026-04-13.md`
-- **ADR:** `memory-bank/decisions/adr-20260413-favorites-list-local-pinned-source-of-truth.md`
-- **R&D:** `memory-bank/creative/rnd-favorites-list-server-vs-local-2026-04-13.md`
-- **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-favorites-server-list-local-so-2026-04-13.md`
-- **Next:** опционально **`/archive`**; регресс **`pnpm test:favorites`** в PR по избранному.
+**Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)* **|** ✅ **`marketing-requisites-map-yamaps-2026-04-12`** (MRM-1…MRM-8, `/build` 2026-04-12) **|** ✅ **`advertisement-screen-layering-review-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`satib-modal-ui-review-hardening-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`satib-modal-onshow-appheader-search-style-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`app-bottom-tabs-typography-code-review-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`favorites-server-list-local-so-2026-04-13`** *(ARCHIVED 2026-04-13)*
+**Updated**: 2026-04-13 — **`/archive` `favorites-server-list-local-so-2026-04-13`** → `memory-bank/archive/2026-04-13T1200-favorites-server-list-local-so-2026-04-13/` **|** 2026-04-13 — **`/reflect` `favorites-server-list-local-so-2026-04-13`** (канон в `memory-bank/`). **|** 2026-04-12 — **`/archive` `app-bottom-tabs-typography-code-review-2026-04-12`** → `memory-bank/archive/2026-04-12T1845-app-bottom-tabs-typography-code-review-2026-04-12/` **|** **`/archive` `advertisement-screen-layering-review-2026-04-12`** → `memory-bank/archive/2026-04-12T1805-advertisement-screen-layering-review-2026-04-12/` **|** **`/archive` `satib-modal-onshow-appheader-search-style-2026-04-12`** → `memory-bank/archive/2026-04-12T2359-satib-modal-onshow-appheader-search-style-2026-04-12/` **|** **`/archive` `satib-modal-ui-review-hardening-2026-04-12`** → `memory-bank/archive/2026-04-12T2345-satib-modal-ui-review-hardening-2026-04-12/` **|** **`/build` `satib-feature-sort-unification-2026-04-12` (FS-0…FS-9 ✅)** **|** **`/plan` `satib-feature-sort-unification-2026-04-12`** **|** **`/archive` `cta-button-molecule-factories-2026-04-12`** **|** **`/reflect` `cta-button-molecule-factories-2026-04-12`** (Level 1) **|** **`/build` `home-subcategories-sort-modal-product-backend`** (HSS-0…HSS-9) **|** **`/plan` `home-subcategories-sort-modal-product-backend`** **|** **`/rnd` `home-subcategories-sort-modal-product-backend`** **|** **`/build` `menu-location-picker-local-filter-ads`** (ML-0…ML-7) **|** **`/plan` `menu-location-picker-local-filter-ads`** **|** **`/rnd` `menu-location-picker-local-filter-ads`** **|** **`/build` `marketing-requisites-map-yamaps-2026-04-12`** **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**. **|** 📝 **`favorites-feature-module-2026-04-12`**: RFC + спека + FF-0…FF-10 (см. § ниже).
 
 ## План — Favorites: доменный модуль `satib/features/favorites` (`/plan` 2026-04-12)
 
@@ -2199,6 +2188,13 @@
 
 ## Previous Tasks (Archived)
 
+- [x] **Favorites — Swagger list/bulk, сессия logout, UX снятия ♡ на экране списка** (archived 2026-04-13) [task_id: `favorites-server-list-local-so-2026-04-13`]
+  - Archive: `memory-bank/archive/2026-04-13T1200-favorites-server-list-local-so-2026-04-13/`
+  - Reflection: `memory-bank/reflection/reflection-favorites-server-list-local-so-2026-04-13.md`
+  - ADR: `memory-bank/decisions/adr-20260413-favorites-list-local-pinned-source-of-truth.md`
+  - R&D: `memory-bank/creative/rnd-favorites-list-server-vs-local-2026-04-13.md`
+  - Cursor proposal: `memory-bank/reflection/cursor-update-proposal-favorites-server-list-local-so-2026-04-13.md`
+
 - [x] **AppBottomTabs + Typography — патчи после code-reviewer** (archived 2026-04-12) [task_id: `app-bottom-tabs-typography-code-review-2026-04-12`]
   - Archive: `memory-bank/archive/2026-04-12T1845-app-bottom-tabs-typography-code-review-2026-04-12/`
   - Reflection: `memory-bank/reflection/reflection-app-bottom-tabs-typography-code-review-2026-04-12.md`
@@ -2548,6 +2544,8 @@
 ## Backlog (Future Sprints)
 
 - [ ] [low] [discovered-by: reflect 2026-04-13] **Избранное — кэш списка:** после успешного **`remove`** в **`createFavoriteRemoteSync`** опционально патчить **`FAVORITES_LIST_QUERY_KEY`** (`setQueryData` filter по `adId`), чтобы кэш `listFavorites` не расходился с pin вне экрана Favorites. Scope: `mobile` | `tests`.
+
+- [ ] [low] [discovered-by: archive 2026-04-13] **Jest `satib` (полный прогон):** suite, падающие из‑за **`useModalChrome`** / **`act`** (CreateListing, CategoryFilters fixtures, Chats.connected, часть Home) — не блокер избранного; стабилизировать провайдеры/моки для зелёного **`pnpm test`** без фильтра. Scope: `tests` | `mobile`.
 
 - [ ] [low] [discovered-by: reflect 2026-04-12] **`Typography` + Crystal:** миграция с **`Themed`/`Colors`** на Restyle-`Text`/семантические токены (или явный статус legacy в style-guide). Scope: `mobile` | `dx`.
 

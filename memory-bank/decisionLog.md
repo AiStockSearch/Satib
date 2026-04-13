@@ -1,12 +1,16 @@
 # Decision Log
 
-**Updated**: 2026-04-13 (`/reflect` favorites-server-list-local-so)  
+**Updated**: 2026-04-13 (`/archive` favorites-server-list-local-so)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
 ### ADR (2026-04-13) — `favorites-server-list-local-so-2026-04-13`
 
 - **[ADR-20260413-favorites-list-pinned-filter](decisions/adr-20260413-favorites-list-local-pinned-source-of-truth.md)** — экран «Избранное»: серверные строки из `listFavorites` показываются только при пересечении с **`pinnedPaymosIds`**; **`serverIds`** для хвоста paymos — из полного кэша списка.
+
+### Archive (2026-04-13) — `favorites-server-list-local-so-2026-04-13`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-13T1200-favorites-server-list-local-so-2026-04-13/README.md` — Swagger list/bulk, logout cleanup, **`test:favorites`**, UX фильтр списка по pin; снапшоты reflection/ADR/R&D/cursor + excerpts в папке архива.
 
 ### Archive (2026-04-12) — `app-bottom-tabs-typography-code-review`
 
