@@ -33,7 +33,7 @@ export const PaidServicesPromotionPreviewMobile = memo(function PaidServicesProm
           : theme.colors.borderSubtle,
         cardBorderWidth: isEmphasized ? s(2) : s(1),
         titleColor: isEmphasized ? theme.colors.highlightPrimary : theme.colors.foregroundRegular,
-        pillBackgroundColor: theme.colors.homeOfferGridSurface,
+        pillBackgroundColor: theme.colors.promotionWashPrice,
         pillTextColor: theme.colors.homeOfferGridPricePillInk,
         plainPriceColor: theme.colors.foregroundRegular,
         urgentBadgeBg: theme.colors.promotionWashUrgent,

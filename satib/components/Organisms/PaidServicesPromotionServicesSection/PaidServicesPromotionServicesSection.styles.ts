@@ -9,6 +9,16 @@ export function createPaidServicesPromotionServicesSectionStyles(theme: AppResty
       fontSize: ms(18),
       lineHeight: vs(24),
       marginBottom: vs(10),
+      color: theme.foregroundRegular,
+    },
+    topEnabledBlock: {
+      marginTop: vs(10),
+      width: '100%',
+    },
+    promoBanner: {
+      marginTop: vs(8),
+      width: '100%',
+      alignItems: 'center',
     },
     card: {
       borderWidth: 1,

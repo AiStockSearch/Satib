@@ -28,6 +28,12 @@ export const PaidServicesPromotionView = memo(function PaidServicesPromotionView
           backgroundColor: theme.colors.backgroundSurface,
           borderColor: theme.colors.borderSubtle,
         },
+        previewSectionTitle: {
+          fontSize: ms(18),
+          lineHeight: vs(24),
+          marginBottom: vs(10),
+          color: theme.colors.foregroundRegular,
+        },
       }),
     [props.screenBg, theme.colors],
   );
@@ -58,7 +64,7 @@ export const PaidServicesPromotionView = memo(function PaidServicesPromotionView
             appliedTotalValue={props.appliedTotalValue}
           />
 
-          <Typography weight='semibold' style={styles.sectionTitle}>
+          <Typography weight='semibold' style={themed.previewSectionTitle}>
             {props.previewSectionTitle}
           </Typography>
           <View style={styles.previewModeSwitchSpacing}>
@@ -111,11 +117,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: s(16),
     paddingTop: vs(12),
     paddingBottom: vs(24),
-  },
-  sectionTitle: {
-    fontSize: ms(18),
-    lineHeight: vs(24),
-    marginBottom: vs(10),
   },
   previewModeSwitchSpacing: {
     marginBottom: vs(10),
