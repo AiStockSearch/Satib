@@ -3,6 +3,7 @@ import React from 'react';
 import { act, render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { PaidServicesFlowProvider } from '@/screens/PaidServices/flow/PaidServicesFlowContext';
 import { PAID_SERVICES_FLOW_ROUTER } from '@/screens/PaidServices/flow/PaidServicesFlowRouter';
 
 import { PaidServicesPromotionScreen } from './PaidServicesPromotion.connected';
@@ -24,11 +25,6 @@ jest.mock('@react-navigation/native', () => ({
     goBack: mockGoBack,
     navigate: mockNavigate,
   }),
-  useRoute: () => ({
-    key: 'PaidServicesPromotion-test',
-    name: 'PaidServicesPromotion',
-    params: { packageId: 'pkg-1' },
-  }),
 }));
 
 jest.mock('@shopify/restyle', () => {
@@ -43,18 +39,27 @@ jest.mock('@shopify/restyle', () => {
   };
 });
 
+function renderPromotion() {
+  return render(
+    <LinguiProvider>
+      <PaidServicesFlowProvider>
+        <PaidServicesPromotionScreen />
+      </PaidServicesFlowProvider>
+    </LinguiProvider>,
+  );
+}
+
 describe('PaidServicesPromotion.connected', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     capturedProps = undefined;
   });
 
-  it('keeps next disabled for top without days, then enables after choosing 7 and navigates with draft', () => {
-    render(
-      <LinguiProvider>
-        <PaidServicesPromotionScreen />
-      </LinguiProvider>,
-    );
+  it('keeps next disabled for top without days, then enables after choosing 7 and navigates', () => {
+    renderPromotion();
+
+    expect(capturedProps?.serviceRows?.[0]?.description).toBeTruthy();
+    expect(capturedProps?.topTierHintMessage).toBeTruthy();
 
     expect(capturedProps?.canProceed).toBe(false);
 
@@ -62,14 +67,17 @@ describe('PaidServicesPromotion.connected', () => {
       capturedProps?.onToggleService('top', true);
     });
 
-    expect(capturedProps?.isTopDaysModalVisible).toBe(true);
+    expect(capturedProps?.isTopDaysModalVisible).toBe(false);
     expect(capturedProps?.canProceed).toBe(false);
 
     act(() => {
-      capturedProps?.onSelectTopDaysChoice(7);
+      capturedProps?.onOpenTopDaysModal();
     });
+
+    expect(capturedProps?.isTopDaysModalVisible).toBe(true);
+
     act(() => {
-      capturedProps?.onConfirmTopDays();
+      capturedProps?.onPickTopDays(7);
     });
 
     expect(capturedProps?.canProceed).toBe(true);
@@ -78,13 +86,26 @@ describe('PaidServicesPromotion.connected', () => {
       capturedProps?.onPressNext();
     });
 
-    expect(mockNavigate).toHaveBeenCalledWith(PAID_SERVICES_FLOW_ROUTER.PromotionAdSelect, {
-      packageId: 'pkg-1',
-      promotionDraft: expect.objectContaining({
-        services: expect.objectContaining({ top: true }),
-        top: expect.objectContaining({ enabled: true, days: 7 }),
-        previewChannel: 'mobile',
-      }),
+    expect(mockNavigate).toHaveBeenCalledWith(PAID_SERVICES_FLOW_ROUTER.PromotionAdSelect);
+  });
+
+  it('closes top days modal without picking and leaves draft days unchanged', () => {
+    renderPromotion();
+
+    act(() => {
+      capturedProps?.onToggleService('top', true);
     });
+    act(() => {
+      capturedProps?.onOpenTopDaysModal();
+    });
+    expect(capturedProps?.isTopDaysModalVisible).toBe(true);
+
+    act(() => {
+      capturedProps?.onCloseTopDaysModal();
+    });
+
+    expect(capturedProps?.isTopDaysModalVisible).toBe(false);
+    expect(capturedProps?.draft.top.days).toBeUndefined();
+    expect(capturedProps?.selectedTopDays).toBeUndefined();
   });
 });

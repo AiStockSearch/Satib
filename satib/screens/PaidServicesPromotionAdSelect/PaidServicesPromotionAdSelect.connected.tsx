@@ -1,13 +1,13 @@
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
-import { useNavigation, useRoute } from '@react-navigation/native';
-import type { RouteProp } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import React, { useCallback, useMemo } from 'react';
 import { useTheme } from '@shopify/restyle';
 
 import type { AppRestyleTheme } from '@/theme';
 
+import { usePaidServicesFlow } from '@/screens/PaidServices/flow/PaidServicesFlowContext';
 import { PAID_SERVICES_FLOW_ROUTER } from '@/screens/PaidServices/flow/PaidServicesFlowRouter';
 import type { PaidServicesStackParamList } from '@/screens/PaidServices/flow/PaidServicesFlowParamList';
 
@@ -17,8 +17,9 @@ export function PaidServicesPromotionAdSelectScreen() {
   const { i18n } = useLingui();
   const { colors } = useTheme<AppRestyleTheme>();
   const navigation = useNavigation<NativeStackNavigationProp<PaidServicesStackParamList>>();
-  const route = useRoute<RouteProp<PaidServicesStackParamList, 'PaidServicesPromotionAdSelect'>>();
-  const { packageId, promotionDraft } = route.params;
+  const { state } = usePaidServicesFlow();
+  const packageId = state.packages.selectedPackageId;
+  const promotionDraft = state.promotion;
 
   const onPressBack = useCallback(() => {
     navigation.goBack();

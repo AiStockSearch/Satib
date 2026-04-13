@@ -3,6 +3,8 @@ import React from 'react';
 import { act, render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { PaidServicesFlowProvider } from '@/screens/PaidServices/flow/PaidServicesFlowContext';
+import { PAID_SERVICES_FLOW_ROUTER } from '@/screens/PaidServices/flow/PaidServicesFlowRouter';
 
 import { PaidServicesPackagesScreen } from './PaidServicesPackages.connected';
 
@@ -50,6 +52,16 @@ jest.mock('@/components/Molecules/BriefHintToast/briefHintToast', () => ({
   showBriefHintToast: jest.fn(),
 }));
 
+function renderPackages() {
+  return render(
+    <LinguiProvider>
+      <PaidServicesFlowProvider>
+        <PaidServicesPackagesScreen />
+      </PaidServicesFlowProvider>
+    </LinguiProvider>,
+  );
+}
+
 describe('PaidServicesPackages.connected', () => {
   beforeEach(() => {
     jest.clearAllMocks();
@@ -59,11 +71,7 @@ describe('PaidServicesPackages.connected', () => {
   it('passes localized title, eight package rows, and proceed label', () => {
     mockCanGoBack.mockReturnValue(true);
 
-    render(
-      <LinguiProvider>
-        <PaidServicesPackagesScreen />
-      </LinguiProvider>,
-    );
+    renderPackages();
 
     expect(capturedProps?.title).toBe('Платные услуги');
     expect(capturedProps?.rows).toHaveLength(8);
@@ -75,24 +83,16 @@ describe('PaidServicesPackages.connected', () => {
   it('goBack when back pressed and canGoBack', () => {
     mockCanGoBack.mockReturnValue(true);
 
-    render(
-      <LinguiProvider>
-        <PaidServicesPackagesScreen />
-      </LinguiProvider>,
-    );
+    renderPackages();
 
     capturedProps?.onPressBack();
     expect(mockGoBack).toHaveBeenCalledTimes(1);
   });
 
-  it('navigates to promotion with packageId when terms accepted and CTA pressed', () => {
+  it('navigates to promotion when terms accepted and CTA pressed', () => {
     mockCanGoBack.mockReturnValue(true);
 
-    render(
-      <LinguiProvider>
-        <PaidServicesPackagesScreen />
-      </LinguiProvider>,
-    );
+    renderPackages();
 
     act(() => {
       capturedProps?.onToggleTerms();
@@ -104,6 +104,6 @@ describe('PaidServicesPackages.connected', () => {
       capturedProps?.onPressProceed();
     });
 
-    expect(mockNavigate).toHaveBeenCalledWith('PaidServicesPromotion', { packageId: expect.any(String) });
+    expect(mockNavigate).toHaveBeenCalledWith(PAID_SERVICES_FLOW_ROUTER.Promotion);
   });
 });

@@ -1,8 +1,6 @@
-import type { PromotionDraft } from '../domain/promotionDraft';
-
 export type PaidServicesStackParamList = {
   PaidServicesPackages: undefined;
-  PaidServicesPromotion: { packageId: string };
-  PaidServicesPromotionAdSelect: { packageId: string; promotionDraft: PromotionDraft };
+  PaidServicesPromotion: undefined;
+  PaidServicesPromotionAdSelect: undefined;
   PaidServicesSuccess: undefined;
 };

@@ -111,7 +111,6 @@ describe('PaidServicesFlowStack smoke', () => {
     await act(async () => {
       navigationRef.navigate(APP_ROUTER.PaidServicesFlow, {
         screen: PAID_SERVICES_FLOW_ROUTER.Promotion,
-        params: { packageId: 'pkg-1' },
       });
     });
 

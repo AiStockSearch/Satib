@@ -3,7 +3,7 @@ import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@shopify/restyle';
 
@@ -12,7 +12,8 @@ import { formatSumAmount } from '@/components/Modal/PaymentMethodModal/PaymentMe
 import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
 import type { AppRestyleTheme } from '@/theme';
 
-import { PAID_SERVICES_DEFAULT_PACKAGE_ID, PAID_SERVICES_MOCK_PACKAGES } from '@/screens/PaidServices/domain/paidServicesMockPackages';
+import { PAID_SERVICES_MOCK_PACKAGES } from '@/screens/PaidServices/domain/paidServicesMockPackages';
+import { usePaidServicesFlow } from '@/screens/PaidServices/flow/PaidServicesFlowContext';
 import { PAID_SERVICES_FLOW_ROUTER } from '@/screens/PaidServices/flow/PaidServicesFlowRouter';
 import type { PaidServicesStackParamList } from '@/screens/PaidServices/flow/PaidServicesFlowParamList';
 import type { PaidServicesSelectableRowVm } from '@/screens/PaidServices/PaidServices.types';
@@ -71,9 +72,8 @@ export function PaidServicesPackagesScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<PaidServicesStackParamList>>();
   const { hideBottomTabs, showBottomTabs } = useBottomTabsVisibility();
   const insets = useSafeAreaInsets();
-
-  const [selectedPackageId, setSelectedPackageId] = useState<string>(PAID_SERVICES_DEFAULT_PACKAGE_ID);
-  const [termsAccepted, setTermsAccepted] = useState(false);
+  const { state, dispatch } = usePaidServicesFlow();
+  const { selectedPackageId, termsAccepted } = state.packages;
 
   useFocusEffect(
     useCallback(() => {
@@ -119,14 +119,22 @@ export function PaidServicesPackagesScreen() {
     }
   }, [navigation]);
 
-  const onSelectRow = useCallback((id: string) => {
-    setSelectedPackageId(id);
-  }, []);
+  const onSelectRow = useCallback(
+    (id: string) => {
+      dispatch({ type: 'packages/set', payload: { selectedPackageId: id } });
+    },
+    [dispatch],
+  );
+
+  const onToggleTerms = useCallback(() => {
+    dispatch({ type: 'packages/set', payload: { termsAccepted: !termsAccepted } });
+  }, [dispatch, termsAccepted]);
 
   const onPressProceed = useCallback(() => {
     if (!termsAccepted) return;
-    navigation.navigate(PAID_SERVICES_FLOW_ROUTER.Promotion, { packageId: selectedPackageId });
-  }, [navigation, selectedPackageId, termsAccepted]);
+    dispatch({ type: 'flowFlags/set', payload: { enteredPromotion: true } });
+    navigation.navigate(PAID_SERVICES_FLOW_ROUTER.Promotion);
+  }, [dispatch, navigation, termsAccepted]);
 
   const onPressTermsLink = useCallback(() => {
     showBriefHintToast(i18n._(t`Условия пакета появятся после подключения контента.`));
@@ -149,7 +157,7 @@ export function PaidServicesPackagesScreen() {
       onPressProceed,
       termsCheckboxLabel: i18n._(t`Ознакомлен(а) с условиями пакета объявлений`),
       termsAccepted,
-      onToggleTerms: () => setTermsAccepted((v) => !v),
+      onToggleTerms,
       bottomInset: insets.bottom,
       onPressBack,
     }),
@@ -163,6 +171,7 @@ export function PaidServicesPackagesScreen() {
       onPressProceed,
       onPressTermsLink,
       onSelectRow,
+      onToggleTerms,
       packageRows,
       termsAccepted,
     ],
