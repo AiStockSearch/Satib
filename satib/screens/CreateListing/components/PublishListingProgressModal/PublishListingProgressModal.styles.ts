@@ -1,0 +1,55 @@
+import { StyleSheet } from 'react-native';
+
+import type { AppRestyleTheme } from '@/theme';
+import { ms, s, vs } from '@/utils/scale';
+
+export function createPublishListingProgressModalStyles(colors: AppRestyleTheme['colors']) {
+  return StyleSheet.create({
+    card: {
+      width: '100%',
+      borderRadius: ms(18),
+      backgroundColor: colors.modalSheetCanvasBg,
+      paddingHorizontal: s(16),
+      paddingVertical: vs(16),
+      gap: vs(12),
+    },
+    title: {
+      color: colors.foregroundRegular,
+      textAlign: 'center',
+    },
+    description: {
+      color: colors.foregroundSubdued,
+      textAlign: 'center',
+    },
+    actions: {
+      flexDirection: 'row',
+      gap: s(10),
+    },
+    actionButton: {
+      flex: 1,
+    },
+    logContainer: {
+      borderRadius: ms(12),
+      borderWidth: ms(1),
+      borderColor: colors.borderSubtle,
+      backgroundColor: colors.backgroundSurface,
+      maxHeight: vs(260),
+      paddingHorizontal: s(12),
+      paddingVertical: vs(10),
+      gap: vs(8),
+    },
+    logLine: {
+      fontSize: ms(13),
+      lineHeight: ms(18),
+    },
+    logLineInfo: {
+      color: colors.foregroundSubdued,
+    },
+    logLineError: {
+      color: colors.errorPrimary,
+    },
+    logLineSuccess: {
+      color: colors.successPrimary,
+    },
+  });
+}
