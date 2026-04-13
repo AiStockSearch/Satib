@@ -17,6 +17,13 @@ describe('HomeAccordionCard', () => {
     expect(getByTestId('home-accordion-item-a1')).toBeTruthy();
   });
 
+  it('renders title and subtitle', () => {
+    const { getByText } = renderWithRestyle(<HomeAccordionCard item={item} onPressItem={() => undefined} />);
+
+    expect(getByText('T1')).toBeTruthy();
+    expect(getByText('S1')).toBeTruthy();
+  });
+
   it('calls onPressItem with item', () => {
     const onPressItem = jest.fn();
     const { getByTestId } = renderWithRestyle(<HomeAccordionCard item={item} onPressItem={onPressItem} />);

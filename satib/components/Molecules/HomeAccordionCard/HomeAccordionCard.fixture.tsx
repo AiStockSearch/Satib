@@ -4,7 +4,7 @@ import { HomeAccordionCard } from './HomeAccordionCard';
 
 const item = {
   id: 'acc-fix-1',
-  title: 'Заголовок (в аккордеоне может не отображаться)',
+  title: 'Заголовок',
   subtitle: 'Подзаголовок',
 };
 
