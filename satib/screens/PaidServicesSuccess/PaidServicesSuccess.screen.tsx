@@ -2,6 +2,7 @@ import React, { memo, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
+import { getFloatingBottomTabClearance } from '@/components/AppBottomTabs/metrics';
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
@@ -11,6 +12,7 @@ import { s, vs } from '@/utils/scale';
 import type { PaidServicesSuccessViewProps } from './PaidServicesSuccess.types';
 
 export const PaidServicesSuccessView = memo(function PaidServicesSuccessView({
+  bottomInset,
   screenBg,
   title,
   headline,
@@ -30,14 +32,17 @@ export const PaidServicesSuccessView = memo(function PaidServicesSuccessView({
         screen: { backgroundColor: screenBg },
         detail: { color: theme.colors.foregroundSubdued, textAlign: 'center' },
         orderLine: { color: theme.colors.foregroundRegular, textAlign: 'center' },
+        contentPad: {
+          paddingBottom: Math.max(getFloatingBottomTabClearance(bottomInset), vs(24)),
+        },
       }),
-    [screenBg, theme.colors.foregroundRegular, theme.colors.foregroundSubdued],
+    [bottomInset, screenBg, theme.colors.foregroundRegular, theme.colors.foregroundSubdued],
   );
 
   return (
     <View style={[styles.root, themed.screen]} testID='paid-services-success-screen'>
       <AppHeader variant='light' title={title} canGoBack onPressBack={onPressBack} />
-      <View style={styles.content}>
+      <View style={[styles.content, themed.contentPad]}>
         <Typography variant='heading1' style={styles.heading}>
           {headline}
         </Typography>

@@ -1,4 +1,5 @@
 export type PaidServicesSuccessViewProps = {
+  bottomInset: number;
   screenBg: string;
   title: string;
   headline: string;

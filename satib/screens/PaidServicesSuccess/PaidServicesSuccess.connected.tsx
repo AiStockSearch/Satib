@@ -3,6 +3,7 @@ import { useLingui } from '@lingui/react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import React, { useCallback, useMemo } from 'react';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@shopify/restyle';
 
 import { APP_ROUTER } from '@/constants/ROUTER';
@@ -16,6 +17,7 @@ const MOCK_ORDER_REF = '#123456';
 export function PaidServicesSuccessScreen() {
   const { i18n } = useLingui();
   const { colors } = useTheme<AppRestyleTheme>();
+  const insets = useSafeAreaInsets();
   const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
 
   const onPressBack = useCallback(() => {
@@ -34,6 +36,7 @@ export function PaidServicesSuccessScreen() {
 
   const viewProps = useMemo(
     () => ({
+      bottomInset: insets.bottom,
       screenBg: colors.settingsScreenCanvas,
       title: i18n._(t`Оплата`),
       headline: i18n._(t`Заказ успешно оформлен!`),
@@ -46,7 +49,7 @@ export function PaidServicesSuccessScreen() {
       onPressGoProfile,
       onPressGoHome,
     }),
-    [colors.settingsScreenCanvas, i18n, onPressBack, onPressGoHome, onPressGoProfile],
+    [colors.settingsScreenCanvas, i18n, insets.bottom, onPressBack, onPressGoHome, onPressGoProfile],
   );
 
   return <PaidServicesSuccessView {...viewProps} />;

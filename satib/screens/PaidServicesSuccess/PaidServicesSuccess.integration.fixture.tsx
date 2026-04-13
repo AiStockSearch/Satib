@@ -15,6 +15,7 @@ const noop = () => undefined;
 
 function buildProps(overrides: Partial<PaidServicesSuccessViewProps> = {}): PaidServicesSuccessViewProps {
   return {
+    bottomInset: 34,
     screenBg: L.walletTopUpScreenCanvas,
     title: 'Успех',
     headline: 'Оплата прошла успешно',
