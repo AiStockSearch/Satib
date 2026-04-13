@@ -1,6 +1,6 @@
 import MainApp from './App.main';
 
-const isCosmosEnabled = process.env.EXPO_PUBLIC_COSMOS === '1';
+const isCosmosEnabled = true
 
 const App = isCosmosEnabled
   ? // Cosmos entry should be loaded lazily only when explicitly enabled.

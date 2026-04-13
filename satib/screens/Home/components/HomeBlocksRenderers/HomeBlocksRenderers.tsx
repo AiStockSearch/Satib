@@ -63,7 +63,7 @@ export function createHomeBlocksRenderers({
       status: status.featured,
       emptyPolicy: 'render',
       renderEmpty: () => (
-        <HomeFeaturedHorizontal items={[featuredMarketingPlaceholder]} onPressItem={null} />
+        <HomeFeaturedHorizontal items={[featuredMarketingPlaceholder]} onPressItem={onPressItem} />
       ),
       renderContent: () => <HomeFeaturedHorizontal items={vm.featuredItems} onPressItem={onPressItem} />,
     }),

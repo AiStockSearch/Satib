@@ -77,7 +77,6 @@ export const AdvertisementCountsRow = memo(function AdvertisementCountsRow({ cou
 
 const styles = StyleSheet.create({
   countsRow: {
-    marginTop: vs(12),
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',

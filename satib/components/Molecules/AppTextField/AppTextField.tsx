@@ -44,6 +44,7 @@ function createBaseStyles() {
   return StyleSheet.create({
     root: {
       width: '100%',
+      minWidth: '100%',
     },
     field: {
       gap: vs(8),

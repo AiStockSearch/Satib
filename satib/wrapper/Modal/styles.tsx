@@ -64,7 +64,6 @@ export function useModalStyles() {
         },
         container: {
           width: '100%',
-          maxHeight: Dimensions.get('window').height * 0.82,
           borderRadius: ms(24),
           paddingHorizontal: ms(10),
           paddingVertical: ms(10),

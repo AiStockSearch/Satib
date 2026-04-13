@@ -1,4 +1,4 @@
-import React, { memo, useMemo, useState } from 'react';
+import React, { memo, useCallback, useMemo, useState } from 'react';
 import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { useLingui } from '@lingui/react';
@@ -37,12 +37,12 @@ export const HomeFeaturedHorizontal = memo(function HomeFeaturedHorizontal({
     [activePage, items.length]
   );
 
-  const onPress=(item: HomeSectionItem)=>()=>{
-    if(onPressItem){
-      return () => onPressItem(item);
-    }
-    return () => {};
-  };
+  const handleItemPress = useCallback(
+    (item: HomeSectionItem) => () => {
+      onPressItem?.(item);
+    },
+    [onPressItem],
+  );
 
   return (
     <View style={styles.wrap} testID='home-featured-horizontal'>
@@ -59,8 +59,8 @@ export const HomeFeaturedHorizontal = memo(function HomeFeaturedHorizontal({
         renderItem={({ item }) => (
           <HomeOfferCardFeatured
             item={item}
-            onPress={onPress(item)}
-            testID={`home-offer-card-${homeSectionRowKey(item)}`} 
+            onPress={handleItemPress(item)}
+            testID={`home-offer-card-${homeSectionRowKey(item)}`}
             chipLabel={item.badge?.trim() ? item.badge : 'Для бизнеса'}
             ctaLabel={'Подать заявку'}
           />

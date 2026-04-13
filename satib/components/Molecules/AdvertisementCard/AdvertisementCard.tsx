@@ -1,11 +1,13 @@
 import React, { memo, useMemo } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
+import { vs } from '@/utils/scale';
 
 import { SymbolView } from 'expo-symbols';
 
 import { AdvertisementCountsRow } from '@/components/Molecules/AdvertisementCountsRow';
 import { AppImage } from '@/components/Molecules/AppImage';
+import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 
 import type { AdvertisementCardProps } from './AdvertisementCard.types';
@@ -34,6 +36,7 @@ function createAdvertisementCardStyles(colors: AppRestyleTheme['colors']) {
     imageMetaRow: {
       flexDirection: 'row',
       gap: 12,
+      minHeight: 122,
     },
     imageWrap: {
       width: 92,
@@ -45,6 +48,8 @@ function createAdvertisementCardStyles(colors: AppRestyleTheme['colors']) {
     },
     imageFallback: {
       flex: 1,
+      overflow: 'hidden',
+      borderRadius: vs(8),
       backgroundColor: colors.advertisementCardMediaOverlay,
     },
     moderationBadge: {
@@ -63,85 +68,51 @@ function createAdvertisementCardStyles(colors: AppRestyleTheme['colors']) {
       display: 'none',
     },
     moderationBadgeText: {
-      fontSize: 12,
-      fontWeight: '500',
       color: colors.advertisementModerationBadgeText,
     },
     cardMeta: {
       flex: 1,
-      paddingTop: 4,
+      minWidth: 0,
     },
     title: {
-      fontSize: 14,
-      fontWeight: '500',
       color: colors.advertisementListItemPrice,
+      fontSize: 16,
+      lineHeight: 18,
+    },
+    priceBlock: {
+      marginVertical: 4,
+
     },
     price: {
       marginTop: 8,
-      fontSize: 16,
-      fontWeight: '800',
       color: colors.advertisementListItemPrice,
+      fontSize: 20,
+      lineHeight: 20,
     },
     secondaryText: {
-      marginTop: 4,
-      fontSize: 12,
       color: colors.advertisementListItemSecondary,
+      fontSize: 14,
+      lineHeight: 16,
+    },
+    countsSlot: {
+      marginVertical: 12,
     },
     advertiseRow: {
-      marginTop: 12,
       gap: 8,
-      flex:1,
-      width: '100%',
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
     },
-    advertiseButton: {
-      height: 38,
-      borderRadius: 12,
-      backgroundColor: colors.advertisementPromoteCtaBg,
-      justifyContent: 'center',
-      paddingHorizontal: 12,
-    },
-    advertiseInner: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: 10,
-    },
-    advertiseText: {
-      color: colors.advertisementPromoteCtaLabel,
-      fontSize: 14,
-      fontWeight: '700',
+    secondaryBlock: {
+      marginVertical: 4,
+      gap: 4,
     },
     moderationBottomRow: {
       marginTop: 12,
-      flex:1,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
       gap: 12,
-    },
-    moderationEditBar: {
-      flex: 1,
-      height: 40,
-      borderRadius: 12,
-      backgroundColor: colors.advertisementSecondaryBarBg,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    moderationEditText: {
-      fontSize: 14,
-      fontWeight: '500',
-      color: colors.advertisementSecondaryBarText,
-    },
-    deleteButton: {
-      width: 40,
-      height: 40,
-      borderRadius: 12,
-      backgroundColor: colors.advertisementSecondaryBarBg,
-      alignItems: 'center',
-      justifyContent: 'center',
     },
   });
 }
@@ -167,6 +138,14 @@ const svgTrashGlyph = `
 </svg>
 `
 
+type SymbolViewName = React.ComponentProps<typeof SymbolView>['name'];
+
+const MORE_MENU_SYMBOL: SymbolViewName = {
+  ios: 'ellipsis',
+  android: 'more_horiz',
+  web: 'more_horiz',
+};
+
 export const AdvertisementCard = memo(function AdvertisementCard({
   item,
   copy,
@@ -174,10 +153,17 @@ export const AdvertisementCard = memo(function AdvertisementCard({
   onPressEdit,
   onPressDelete,
   onPressMore,
+  onPressTitle,
 }: AdvertisementCardProps) {
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(() => createAdvertisementCardStyles(theme.colors), [theme.colors]);
   const glyphMuted = theme.colors.advertisementCardActionGlyph;
+
+  const titleTypography = (
+    <Typography variant='t' weight='medium' style={styles.title} numberOfLines={2}>
+      {item.title}
+    </Typography>
+  );
 
   return (
     <View style={styles.card} testID={`advertisement-card-${item.id}`}>
@@ -186,66 +172,95 @@ export const AdvertisementCard = memo(function AdvertisementCard({
           <View
             style={item.status === 'moderation' ? styles.moderationBadge : styles.moderationBadgeHidden}
           >
-            <Text style={styles.moderationBadgeText}>{copy.moderationBadge}</Text>
+            <Typography variant='caption' weight='medium' style={styles.moderationBadgeText}>
+              {copy.moderationBadge}
+            </Typography>
           </View>
 
-          <AppImage source={FALLBACK_IMAGE} containerStyle={styles.imageFallback} imageStyle={styles.imageFallback} contentFit='cover' />
+          <AppImage
+            source={FALLBACK_IMAGE}
+            containerStyle={styles.imageFallback}
+            imageStyle={styles.imageFallback}
+            contentFit='cover'
+          />
         </View>
 
         <View style={styles.cardMeta}>
-          <Text style={styles.title} numberOfLines={2}>
-            {item.title}
-          </Text>
+          {onPressTitle ? (
+            <Pressable
+              accessibilityRole='button'
+              accessibilityLabel={item.title}
+              testID={`advertisement-title-${item.id}`}
+              onPress={() => onPressTitle(item)}
+            >
+              {titleTypography}
+            </Pressable>
+          ) : (
+            titleTypography
+          )}
 
-          <Text style={styles.price}>{item.priceText}</Text>
-          <Text style={styles.secondaryText}>{item.locationText}</Text>
-          <Text style={styles.secondaryText}>{item.activeText}</Text>
+          <View style={styles.priceBlock}>
+            <Typography variant='t' weight='extraBold' style={styles.price}>
+              {item.priceText}
+            </Typography>
+          </View>
 
-          <AdvertisementCountsRow counts={item.counts} />
-
-          {item.status === 'active' ? (
-            <View style={styles.advertiseRow}>
-              <CtaButton
-                flex={true}
-                label={copy.advertiseCta}
-                leftSlot={<SvgXml xml={svgPromoteGlyph} width={18} height={18} />}
-                onPress={() => onPressAdvertise(item.id)}
-                variant='successSolid'
-                size='s'
-              />
-              <Pressable
-                accessibilityRole='button'
-                testID={`advertisement-more-${item.id}`}
-                onPress={() => onPressMore(item.id)}
-                style={styles.moreButton}
-              >
-                <SymbolView name={'ellipsis' as any} size={16} tintColor={glyphMuted} />
-              </Pressable>
-            </View>
-          ) : null}
-
-          {item.status === 'moderation' ? (
-            <View style={styles.moderationBottomRow}>
-              <CtaButton
-                flex={true}
-                label={copy.editCta}
-                leftSlot={<SvgXml xml={svgEditGlyph} width={18} height={18} />}
-                onPress={() => onPressEdit(item.id)}
-                variant='secondary'
-                size='s'
-              />
-              <Pressable
-                accessibilityRole='button'
-                testID={`advertisement-delete-${item.id}`}
-                onPress={() => onPressDelete(item.id)}
-                style={styles.moreButton}
-              >
-                <SvgXml xml={svgTrashGlyph} width={18} height={18} />
-              </Pressable>
-            </View>
-          ) : null}
+          <View style={styles.secondaryBlock}>
+            <Typography variant='button' weight='regular' style={styles.secondaryText}>
+              {item.locationText}
+            </Typography>
+            <Typography variant='button' weight='regular' style={styles.secondaryText}>
+              {item.activeText}
+            </Typography>
+          </View>
         </View>
       </View>
+
+      <View style={styles.countsSlot}>
+        <AdvertisementCountsRow counts={item.counts} />
+      </View>
+
+      {item.status === 'active' ? (
+        <View style={styles.advertiseRow}>
+          <CtaButton
+            flex={true}
+            label={copy.advertiseCta}
+            leftSlot={<SvgXml xml={svgPromoteGlyph} width={18} height={18} />}
+            onPress={() => onPressAdvertise(item.id)}
+            variant='successSolid'
+            size='s'
+          />
+          <Pressable
+            accessibilityRole='button'
+            testID={`advertisement-more-${item.id}`}
+            onPress={() => onPressMore(item.id)}
+            style={styles.moreButton}
+          >
+            <SymbolView name={MORE_MENU_SYMBOL} size={16} tintColor={glyphMuted} />
+          </Pressable>
+        </View>
+      ) : null}
+
+      {item.status === 'moderation' ? (
+        <View style={styles.moderationBottomRow}>
+          <CtaButton
+            flex={true}
+            label={copy.editCta}
+            leftSlot={<SvgXml xml={svgEditGlyph} width={18} height={18} />}
+            onPress={() => onPressEdit(item.id)}
+            variant='secondary'
+            size='s'
+          />
+          <Pressable
+            accessibilityRole='button'
+            testID={`advertisement-delete-${item.id}`}
+            onPress={() => onPressDelete(item.id)}
+            style={styles.moreButton}
+          >
+            <SvgXml xml={svgTrashGlyph} width={18} height={18} />
+          </Pressable>
+        </View>
+      ) : null}
     </View>
   );
 });

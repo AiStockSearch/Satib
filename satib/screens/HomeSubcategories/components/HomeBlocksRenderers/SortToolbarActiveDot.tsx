@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, StyleProp, ViewStyle } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
 import type { AppRestyleTheme } from '@/theme';
@@ -23,7 +23,7 @@ export function SortToolbarActiveDot() {
   const dotStyle = useMemo(
     () => [BASE.wrap, { backgroundColor: theme.colors.figmaSystemError, position: 'absolute', right: 0, top: 0 }],
     [theme.colors.figmaSystemError]
-  );
+  ) as StyleProp<ViewStyle>;
 
   return (
     <View accessible={false} testID={SORT_TOOLBAR_ACTIVE_INDICATOR_TEST_ID} style={dotStyle} />

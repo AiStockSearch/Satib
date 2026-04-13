@@ -1,5 +1,5 @@
 import React from 'react';
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
 import { ModalAppHeader } from '@/components/Molecules/Modal';
@@ -45,7 +45,7 @@ export function ReviewReportModalScreen({
 
   return (
     <ModalWrapper visible={visible} bottomSheet onClose={onClose} backgroundColor='transparent'>
-      <View style={styles.card}>
+      <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
         <ModalAppHeader
           title={title}
           closeLabel={closeLabel}
@@ -105,7 +105,8 @@ export function ReviewReportModalScreen({
             variant='destructive'
           />
         </View>
-      </View>
+      </ScrollView>
+
     </ModalWrapper>
   );
 }

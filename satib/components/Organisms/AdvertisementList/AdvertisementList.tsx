@@ -19,6 +19,7 @@ export const AdvertisementList = memo(function AdvertisementList({
   onPressEdit,
   onPressDelete,
   onPressMore,
+  onPressTitle,
 }: AdvertisementListProps) {
   const { i18n } = useLingui();
 
@@ -31,9 +32,10 @@ export const AdvertisementList = memo(function AdvertisementList({
         onPressEdit={onPressEdit}
         onPressDelete={onPressDelete}
         onPressMore={onPressMore}
+        onPressTitle={onPressTitle}
       />
     ),
-    [cardCopy, onPressAdvertise, onPressDelete, onPressEdit, onPressMore]
+    [cardCopy, onPressAdvertise, onPressDelete, onPressEdit, onPressMore, onPressTitle]
   );
 
   return (

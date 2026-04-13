@@ -48,6 +48,25 @@ describe('AdvertisementCard', () => {
     expect(onPressAdvertise).toHaveBeenCalledWith('ad-100');
   });
 
+  it('calls onPressTitle with item when title is pressed', () => {
+    const onPressTitle = jest.fn();
+    const { getByTestId } = renderCard(
+      <AdvertisementCard
+        copy={ADVERTISEMENT_CARD_COPY_RU}
+        item={{ ...baseItem, status: 'active' }}
+        onPressAdvertise={() => undefined}
+        onPressEdit={() => undefined}
+        onPressDelete={() => undefined}
+        onPressMore={() => undefined}
+        onPressTitle={onPressTitle}
+      />
+    );
+
+    fireEvent.press(getByTestId('advertisement-title-ad-100'));
+    expect(onPressTitle).toHaveBeenCalledTimes(1);
+    expect(onPressTitle).toHaveBeenCalledWith(expect.objectContaining({ id: 'ad-100', title: baseItem.title }));
+  });
+
   it('renders moderation actions and calls edit/delete', () => {
     const onPressEdit = jest.fn();
     const onPressDelete = jest.fn();
