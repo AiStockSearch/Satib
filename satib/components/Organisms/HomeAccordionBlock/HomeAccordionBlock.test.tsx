@@ -3,6 +3,7 @@ import { Text } from 'react-native';
 import { render } from '@testing-library/react-native';
 
 import type { HomeAccordionCardItem } from '@/components/Molecules/HomeAccordionCard';
+import { AppRestyleProvider } from '@/theme';
 
 jest.mock('react-native-reanimated', () => ({
   __esModule: true,
@@ -43,6 +44,10 @@ const items: HomeAccordionCardItem[] = [
   { id: 't2', title: 'B', subtitle: 'b' },
 ];
 
+function withTheme(ui: React.ReactElement) {
+  return <AppRestyleProvider forcedScheme='light'>{ui}</AppRestyleProvider>;
+}
+
 describe('HomeAccordionBlock', () => {
   it('returns null when there is no title, no items and no children (guard data at screen level)', () => {
     const { queryByTestId } = render(
@@ -60,19 +65,32 @@ describe('HomeAccordionBlock', () => {
     expect(queryByTestId('home-accordion-parallax-carousel')).toBeNull();
   });
 
-  it('does not render carousel when disabled', () => {
-    const { getByTestId, queryByTestId } = render(<HomeAccordionBlock items={items} onPressItem={() => undefined} />);
+  it('renders parallax carousel when items are provided', () => {
+    const { getByTestId } = render(
+      withTheme(<HomeAccordionBlock items={items} onPressItem={() => undefined} />)
+    );
     expect(getByTestId('home-accordion-block')).toBeTruthy();
-    expect(queryByTestId('home-accordion-carousel-mock')).toBeNull();
-    expect(queryByTestId('home-accordion-item-t1-1')).toBeNull();
-    expect(queryByTestId('home-accordion-item-t2-1')).toBeNull();
+    expect(getByTestId('home-accordion-parallax-carousel')).toBeTruthy();
+    expect(getByTestId('home-accordion-carousel-mock')).toBeTruthy();
+    expect(getByTestId('home-accordion-item-t1')).toBeTruthy();
+    expect(getByTestId('home-accordion-item-t2')).toBeTruthy();
+  });
+
+  it('renders section title when title and items are both set', () => {
+    const { getByTestId, getByText } = render(
+      withTheme(<HomeAccordionBlock title='Подборка' items={items} onPressItem={() => undefined} />)
+    );
+    expect(getByTestId('home-section-header')).toBeTruthy();
+    expect(getByText('Подборка')).toBeTruthy();
   });
 
   it('renders children below carousel', () => {
     const { getByTestId } = render(
-      <HomeAccordionBlock items={items} onPressItem={() => undefined}>
-        <Text testID='below-carousel'>extra</Text>
-      </HomeAccordionBlock>
+      withTheme(
+        <HomeAccordionBlock items={items} onPressItem={() => undefined}>
+          <Text testID='below-carousel'>extra</Text>
+        </HomeAccordionBlock>
+      )
     );
     expect(getByTestId('below-carousel')).toBeTruthy();
   });

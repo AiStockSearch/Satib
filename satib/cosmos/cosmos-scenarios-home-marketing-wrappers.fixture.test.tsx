@@ -113,21 +113,25 @@ function withAppProviders(ui: React.ReactElement) {
 type FixtureFn = React.ComponentType;
 
 describe('Cosmos · сценарий «Home: аккордеон, карточки офферов, секции»', () => {
-  it('HomeAccordionBlock Default рендерит оболочку блока (карусель отключена в компоненте)', () => {
+  it('HomeAccordionBlock Default: блок и карусель популярных карточек', () => {
     const Default = homeAccordionFixtures.Default as FixtureFn;
-    const { getByTestId } = render(<Default />);
+    const { getByTestId } = render(withAppProviders(<Default />));
     expect(getByTestId('home-accordion-block')).toBeTruthy();
+    expect(getByTestId('home-accordion-parallax-carousel')).toBeTruthy();
+    expect(getByTestId('reanimated-carousel-mock')).toBeTruthy();
   });
 
-  it('HomeAccordionBlock WithTitle: блок на месте', () => {
+  it('HomeAccordionBlock WithTitle: заголовок секции и карусель', () => {
     const WithTitle = homeAccordionFixtures.WithTitle as FixtureFn;
-    const { getByTestId } = render(<WithTitle />);
+    const { getByTestId, getByText } = render(withAppProviders(<WithTitle />));
     expect(getByTestId('home-accordion-block')).toBeTruthy();
+    expect(getByTestId('home-section-header')).toBeTruthy();
+    expect(getByText('Подборка')).toBeTruthy();
   });
 
   it('HomeAccordionBlock WithChildren: слот под каруселью', () => {
     const WithChildren = homeAccordionFixtures.WithChildren as FixtureFn;
-    const { getByTestId } = render(<WithChildren />);
+    const { getByTestId } = render(withAppProviders(<WithChildren />));
     expect(getByTestId('home-accordion-footer-slot')).toBeTruthy();
   });
 

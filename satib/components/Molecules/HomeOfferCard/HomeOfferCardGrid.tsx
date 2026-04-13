@@ -112,6 +112,8 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
     return `${raw} ${currency}`;
   }, [item.currencyCode, item.priceKind, item.priceText]);
 
+  const subtitleText = (item.subtitle ?? '').trim();
+
   return (
     <View style={styles.cardGrid} testID='home-offer-card-grid'>
       <View style={styles.outer}>
@@ -172,15 +174,17 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
                 {item.title}
               </Typography>
             </View>
-            <View style={styles.subtitleClamp}>
-              <Typography
-                weight='regular'
-                numberOfLines={1}
-                style={[styles.subtitleText, themed.subtitleColor]}
-              >
-                {item.subtitle}
-              </Typography>
-            </View>
+            {subtitleText.length > 0 ? (
+              <View style={styles.subtitleClamp} testID='home-offer-card-grid-subtitle'>
+                <Typography
+                  weight='regular'
+                  numberOfLines={1}
+                  style={[styles.subtitleText, themed.subtitleColor]}
+                >
+                  {subtitleText}
+                </Typography>
+              </View>
+            ) : null}
           </View>
         </Pressable>
       </View>
@@ -203,11 +207,15 @@ const styles = StyleSheet.create({
     borderTopRightRadius: s(8),
   },
   imageSpacer: {
-    height: vs(190),
+    height: vs(160),
+    overflow: 'hidden',
+    borderTopLeftRadius: s(8),
+    borderTopRightRadius: s(8),
   },
   imageFrame: {
-    borderRadius: s(5),
-    height: vs(190),
+    borderRadius: s(8),
+    backgroundColor: 'red',
+    height: vs(160),
     position: 'absolute',
     zIndex: 100,
     top: 0,
@@ -261,7 +269,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   subtitleText: {
-    fontSize: 12,
+    fontSize: ms(12),
     lineHeight: vs(13),
   },
 });

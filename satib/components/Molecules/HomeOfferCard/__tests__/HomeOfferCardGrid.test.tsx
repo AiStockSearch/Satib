@@ -84,5 +84,44 @@ describe('HomeOfferCardGrid', () => {
     );
     expect(getByText('Договорная')).toBeTruthy();
   });
+
+  it('omits subtitle row when subtitle is empty or whitespace', () => {
+    const { queryByTestId } = render(
+      withAppProviders(
+        <HomeOfferCardGrid
+          item={{
+            id: 'ad-4',
+            title: 'Only title',
+            subtitle: '   ',
+            priceText: '100',
+            currencyCode: 'сум',
+          }}
+          onPress={() => undefined}
+          testID='grid-card'
+        />
+      )
+    );
+    expect(queryByTestId('home-offer-card-grid-subtitle')).toBeNull();
+  });
+
+  it('renders subtitle row when subtitle is non-empty', () => {
+    const { getByTestId, getByText } = render(
+      withAppProviders(
+        <HomeOfferCardGrid
+          item={{
+            id: 'ad-5',
+            title: 'Title',
+            subtitle: '  Ташкент  ',
+            priceText: '100',
+            currencyCode: 'сум',
+          }}
+          onPress={() => undefined}
+          testID='grid-card'
+        />
+      )
+    );
+    expect(getByTestId('home-offer-card-grid-subtitle')).toBeTruthy();
+    expect(getByText('Ташкент')).toBeTruthy();
+  });
 });
 

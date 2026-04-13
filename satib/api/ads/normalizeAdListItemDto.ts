@@ -96,8 +96,31 @@ export function normalizeAdListItemDto(raw: unknown): AdListItemDto | null {
   let addressRaw = pickStr(x, 'addressRaw', 'address_raw', 'formatted_address', 'formattedAddress');
   let address = pickStr(x, 'address');
   let cityName = pickStr(x, 'city_name', 'cityName');
+  let districtName = pickStr(
+    x,
+    'district_name',
+    'districtName',
+    'district',
+    'area_name',
+    'areaName',
+    'rayon',
+    'microdistrict',
+    'locality_name',
+    'localityName'
+  );
   let regionName = pickStr(x, 'region_name', 'regionName');
   const regionFlat = pickStr(x, 'region');
+  let locationLine = pickStr(
+    x,
+    'location_line',
+    'locationLine',
+    'location_text',
+    'locationText',
+    'display_location',
+    'displayLocation',
+    'geo_title',
+    'geoTitle'
+  );
 
   const loc = x.location;
   if (loc && typeof loc === 'object' && !Array.isArray(loc)) {
@@ -107,7 +130,13 @@ export function normalizeAdListItemDto(raw: unknown): AdListItemDto | null {
     addressRaw = addressRaw ?? pickStr(L, 'address_raw', 'addressRaw', 'address', 'formatted_address');
     address = address ?? pickStr(L, 'address');
     cityName = cityName ?? pickStr(L, 'city_name', 'cityName');
+    districtName =
+      districtName ??
+      pickStr(L, 'district_name', 'districtName', 'district', 'area_name', 'rayon', 'microdistrict', 'locality_name');
     regionName = regionName ?? pickStr(L, 'region_name', 'regionName');
+    locationLine =
+      locationLine ??
+      pickStr(L, 'location_line', 'locationLine', 'location_text', 'display_location', 'geo_title');
   }
 
   const photosRaw = x.photos ?? x.images ?? x.media;
@@ -189,8 +218,11 @@ export function normalizeAdListItemDto(raw: unknown): AdListItemDto | null {
     isFree: Boolean(x.isFree ?? x.is_free),
     isExchange: Boolean(x.isExchange ?? x.is_exchange),
     isNegotiable: Boolean(x.isNegotiable ?? x.is_negotiable),
+    isPinned: Boolean(x.isPinned ?? x.is_pinned),
     addressRaw: addressRaw ?? undefined,
     address: address ?? undefined,
+    district_name: districtName ?? undefined,
+    location_line: locationLine ?? undefined,
     city_name: cityName ?? undefined,
     region_name: regionName ?? undefined,
     region: regionFlat ?? undefined,

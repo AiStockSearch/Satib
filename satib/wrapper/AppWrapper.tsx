@@ -16,6 +16,7 @@ import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefH
 import { AppCoreProvider } from '@/core/react/AppCoreProvider';
 import { FamousProvider } from '@/core/react/contexts/FamousContext';
 import {
+  FavoriteAuthSessionCleanup,
   FavoritePinnedServerReconcileOnAuth,
   FavoriteReconcileEventBridge,
   FavoriteRemoteSyncProvider,
@@ -182,6 +183,7 @@ export const AppWrapper = ({
                               <FamousProvider>
                                 <FavoriteRemoteSyncProvider>
                                   <FavoritePinnedServerReconcileOnAuth />
+                                  <FavoriteAuthSessionCleanup />
                                   <FavoriteReconcileEventBridge />
                                   {children}
                                   <Toasts extraInsets={{ bottom: 4 }} />

@@ -56,20 +56,26 @@ export function createHomeOfferCardFeaturedThemedStyles(
     content: {
       height: cardHeight,
       alignItems: 'center',
+      left:-20,
       justifyContent: 'center',
       gap: vs(15),
       marginRight: '40%',
     },
     badge: {
       borderWidth: 1,
-      backgroundColor: colors.homeOfferFeaturedBadgeBg,
-      borderColor: colors.homeOfferFeaturedBadgeBorder,
+      backgroundColor: 'rgba(39, 93, 127, 0.1)',
+      borderColor: '#ffffff',
       paddingHorizontal: s(10),
       paddingVertical: vs(5),
       borderRadius: s(10),
     },
     badgeLabel: {
-      color: colors.homeOfferFeaturedBadgeText,
+      color: '#275D7F',
+      fontWeight: 'semibold',
+      fontSize: ms(10),
+      lineHeight: ms(10),
+      textAlign: 'center',
+      letterSpacing: -0.2,
     },
     headline: {
       color: colors.homeOfferFeaturedHeadline,
@@ -90,7 +96,11 @@ export function createHomeOfferCardFeaturedThemedStyles(
       justifyContent: 'center',
     },
     ctaLabel: {
-      color: colors.homeOfferFeaturedBadgeBorder,
+      fontWeight: 'semibold',
+      fontSize: ms(16),
+      color: '#ffffff',
+      textAlign: 'center',
+      letterSpacing: -0.2,
     },
   });
 }

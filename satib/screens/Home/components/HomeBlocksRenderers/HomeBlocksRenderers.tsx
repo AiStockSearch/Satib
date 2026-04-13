@@ -23,6 +23,7 @@ export function createHomeBlocksRenderers({
   onPressCategory,
   onPressItem,
   recommendationsFavorite,
+  featuredMarketingPlaceholder,
 }: CreateHomeBlocksRenderersParams): BlocksSectionListRenderers<HomeBlockKind> {
   const accordionItems: HomeAccordionCardItem[] = vm.accordionItems.map((item) => ({
     ...item,
@@ -60,6 +61,10 @@ export function createHomeBlocksRenderers({
       loaderColor: HOME_HEADER_CHROME_FG,
       loadingMinHeight: vs(HOME_OFFER_CARD_FEATURED_DESIGN_H),
       status: status.featured,
+      emptyPolicy: 'render',
+      renderEmpty: () => (
+        <HomeFeaturedHorizontal items={[featuredMarketingPlaceholder]} onPressItem={null} />
+      ),
       renderContent: () => <HomeFeaturedHorizontal items={vm.featuredItems} onPressItem={onPressItem} />,
     }),
     recommendations: createResilientShellRenderer({

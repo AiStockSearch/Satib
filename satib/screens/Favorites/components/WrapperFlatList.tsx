@@ -1,6 +1,6 @@
 import { View } from '@/components/Themed';
 import React from 'react';
-import { FlatList } from 'react-native';
+import { FlatList, RefreshControl } from 'react-native';
 import { useLingui } from '@lingui/react';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { Pressable } from 'react-native';
@@ -18,6 +18,8 @@ export const WrapperFlatList = ({
   onRemoveSavedSearch,
   onClearSavedSearches,
   onPressSavedSearch,
+  onRefreshFavorites,
+  refreshingFavorites,
   footerSpace,
 }: {
   vm: FavoritesViewModel;
@@ -26,6 +28,8 @@ export const WrapperFlatList = ({
   onRemoveSavedSearch: (query: string) => void;
   onClearSavedSearches: () => void;
   onPressSavedSearch: (queryKey: string) => void;
+  onRefreshFavorites?: () => void;
+  refreshingFavorites?: boolean;
   footerSpace: StyleProp<ViewStyle>;
 }) => {
   const { i18n } = useLingui();
@@ -50,6 +54,11 @@ export const WrapperFlatList = ({
         columnWrapperStyle={styles.column}
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
+        refreshControl={
+          onRefreshFavorites ? (
+            <RefreshControl refreshing={Boolean(refreshingFavorites)} onRefresh={onRefreshFavorites} />
+          ) : undefined
+        }
         renderItem={({ item }) => (
           <FavoriteCard item={item} onToggleLike={onToggleLike} onPress={() => onPressFavoriteItem(item.id)} />
         )}

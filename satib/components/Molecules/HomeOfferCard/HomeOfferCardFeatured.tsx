@@ -23,7 +23,7 @@ export type HomeOfferCardFeaturedProps = {
   ctaLabel: string;
 };
 
-const fallbackImage = require('@/assets/images/playstore-icon.png');
+const fallbackImage = require('@/assets/images/logo-adv.png');
 
 export const HomeOfferCardFeatured = memo(function HomeOfferCardFeatured({
   item,
@@ -57,7 +57,7 @@ export const HomeOfferCardFeatured = memo(function HomeOfferCardFeatured({
     >
       <AppImageBackground
         source={imageSource}
-        blurRadius={2}
+        // blurRadius={1}
         fallbackSource={fallbackImage}
         style={themed.imageBackground}
         imageStyle={homeOfferCardFeaturedStaticStyles.backgroundImage}
@@ -66,7 +66,6 @@ export const HomeOfferCardFeatured = memo(function HomeOfferCardFeatured({
         <View style={themed.content}>
           <View style={themed.badge}>
             <Typography
-              variant='span'
               weight='regular'
               style={[homeOfferCardFeaturedStaticStyles.badgeTypography, themed.badgeLabel]}
             >
@@ -78,14 +77,20 @@ export const HomeOfferCardFeatured = memo(function HomeOfferCardFeatured({
             {item.title}
           </Typography>
 
-          <Pressable accessibilityRole='button' onPress={onPress} style={themed.cta}>
+          {onPress &&<Pressable
+            accessibilityRole='button'
+            accessibilityLabel={ctaLabel}
+            onPress={onPress}
+            style={themed.cta}
+            testID={`${testID}-cta`}
+          >
             <Typography
-              weight='regular'
+              weight='bold'
               style={[homeOfferCardFeaturedStaticStyles.ctaTypography, themed.ctaLabel]}
             >
               {ctaLabel}
             </Typography>
-          </Pressable>
+          </Pressable>}
         </View>
       </AppImageBackground>
     </View>

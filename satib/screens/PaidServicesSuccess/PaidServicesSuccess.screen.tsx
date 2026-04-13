@@ -17,9 +17,11 @@ export const PaidServicesSuccessView = memo(function PaidServicesSuccessView({
   detailMessage,
   orderLabel,
   orderRef,
-  doneLabel,
+  goProfileLabel,
+  goHomeLabel,
   onPressBack,
-  onPressDone,
+  onPressGoProfile,
+  onPressGoHome,
 }: PaidServicesSuccessViewProps) {
   const theme = useTheme<AppRestyleTheme>();
   const themed = useMemo(
@@ -45,13 +47,22 @@ export const PaidServicesSuccessView = memo(function PaidServicesSuccessView({
         <Typography variant='caption' style={[styles.hint, themed.detail]}>
           {detailMessage}
         </Typography>
-        <CtaButton
-          testID='paid-services-success-done'
-          label={doneLabel}
-          onPress={onPressDone}
-          variant='primarySolid'
-          size='m'
-        />
+        <View style={styles.actions}>
+          <CtaButton
+            testID='paid-services-success-profile'
+            label={goProfileLabel}
+            onPress={onPressGoProfile}
+            variant='neutralSolid'
+            size='m'
+          />
+          <CtaButton
+            testID='paid-services-success-home'
+            label={goHomeLabel}
+            onPress={onPressGoHome}
+            variant='primarySolid'
+            size='m'
+          />
+        </View>
       </View>
     </View>
   );
@@ -74,6 +85,10 @@ const styles = StyleSheet.create({
     marginTop: vs(8),
   },
   hint: {
-    marginBottom: vs(24),
+    marginBottom: vs(16),
+  },
+  actions: {
+    gap: vs(12),
+    width: '100%',
   },
 });

@@ -8,5 +8,6 @@ export type CreateHomeBlocksRenderersParams = {
   onPressCategory: (category: HomeCategory) => void;
   onPressItem: (item: HomeSectionItem) => void;
   recommendationsFavorite?: HomeRecommendationsFavoriteControls;
+  featuredMarketingPlaceholder: HomeSectionItem;
 };
 

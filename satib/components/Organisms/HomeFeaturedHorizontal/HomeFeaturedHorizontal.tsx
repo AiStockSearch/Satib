@@ -9,7 +9,7 @@ import { s, vs } from '@/utils/scale';
 
 export type HomeFeaturedHorizontalProps = {
   items: HomeSectionItem[];
-  onPressItem: (item: HomeSectionItem) => void;
+  onPressItem: ((item: HomeSectionItem) => void) | null;
 };
 
 export const HomeFeaturedHorizontal = memo(function HomeFeaturedHorizontal({
@@ -37,6 +37,13 @@ export const HomeFeaturedHorizontal = memo(function HomeFeaturedHorizontal({
     [activePage, items.length]
   );
 
+  const onPress=(item: HomeSectionItem)=>()=>{
+    if(onPressItem){
+      return () => onPressItem(item);
+    }
+    return () => {};
+  };
+
   return (
     <View style={styles.wrap} testID='home-featured-horizontal'>
       <FlatList
@@ -44,6 +51,7 @@ export const HomeFeaturedHorizontal = memo(function HomeFeaturedHorizontal({
         data={items}
         extraData={i18n.locale}
         pagingEnabled
+        bounces={false}
         keyExtractor={(x) => homeSectionRowKey(x)}
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -51,7 +59,7 @@ export const HomeFeaturedHorizontal = memo(function HomeFeaturedHorizontal({
         renderItem={({ item }) => (
           <HomeOfferCardFeatured
             item={item}
-            onPress={() => onPressItem(item)}
+            onPress={onPress(item)}
             testID={`home-offer-card-${homeSectionRowKey(item)}`} 
             chipLabel={item.badge?.trim() ? item.badge : 'Для бизнеса'}
             ctaLabel={'Подать заявку'}

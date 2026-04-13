@@ -108,6 +108,7 @@ export function PaidServicesScreen() {
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [paymentOpen, setPaymentOpen] = useState(false);
   const [selectedMethodId, setSelectedMethodId] = useState<string>('paynet');
+  /** Демо: переключатель бонусов только в UI; сумма к оплате не пересчитывается (нет интеграции). */
   const [bonusEnabled, setBonusEnabled] = useState(true);
   const payInFlightRef = useRef(false);
 

@@ -1,3 +1,4 @@
+import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { fireEvent, render, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -12,6 +13,18 @@ jest.mock('@react-navigation/native', () => {
   };
 });
 
+jest.mock('@/api/ads', () => {
+  const actual = jest.requireActual('@/api/ads');
+  return {
+    ...actual,
+    favoritesApi: {
+      ...actual.favoritesApi,
+      listFavorites: jest.fn().mockResolvedValue([]),
+      bulkCheck: jest.fn().mockResolvedValue({ favorites: [] }),
+    },
+  };
+});
+
 import { EventBus } from '@/core/events';
 import { FavoriteRemoteSyncProvider } from '@/core/favorites/FavoriteRemoteSyncContext';
 import { AppCoreProvider } from '@/core/react/AppCoreProvider';
@@ -19,8 +32,17 @@ import { useFamous } from '@/core/react/contexts/FamousContext';
 import { FamousProvider } from '@/core/react/contexts/FamousContext';
 import { SearchProvider, useSearch } from '@/core/react/contexts/SearchContext';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { AuthProvider, useAuth } from '@/navigation/auth/AuthContext';
 
 import { FavoritesScreen } from './Favorites.connected';
+
+function AutoSignIn({ children }: { children: React.ReactNode }) {
+  const { signIn, isSignedIn } = useAuth();
+  React.useEffect(() => {
+    if (!isSignedIn) signIn();
+  }, [isSignedIn, signIn]);
+  return <>{children}</>;
+}
 
 jest.mock('expo-symbols', () => {
   const React = require('react');
@@ -154,15 +176,19 @@ describe('Favorites + Famous core integration', () => {
     const screen = render(
       <LinguiProvider>
         <QueryClientProvider client={queryClient}>
-          <AppCoreProvider eventBus={eventBus}>
-            <SearchProvider>
-              <FamousProvider>
-                <FavoriteRemoteSyncProvider>
-                  <FamousIntegrationHarness />
-                </FavoriteRemoteSyncProvider>
-              </FamousProvider>
-            </SearchProvider>
-          </AppCoreProvider>
+          <AuthProvider>
+            <AutoSignIn>
+              <AppCoreProvider eventBus={eventBus}>
+                <SearchProvider>
+                  <FamousProvider>
+                    <FavoriteRemoteSyncProvider>
+                      <FamousIntegrationHarness />
+                    </FavoriteRemoteSyncProvider>
+                  </FamousProvider>
+                </SearchProvider>
+              </AppCoreProvider>
+            </AutoSignIn>
+          </AuthProvider>
         </QueryClientProvider>
       </LinguiProvider>
     );

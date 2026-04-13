@@ -1,3 +1,4 @@
+export { FavoriteAuthSessionCleanup } from './FavoriteAuthSessionCleanup';
 export { applyFavoriteServerTruth } from './applyFavoriteServerTruth';
 export { FavoriteReconcileEventBridge } from './FavoriteReconcileEventBridge';
 export { FavoritePinnedServerReconcileOnAuth } from './FavoritePinnedServerReconcileOnAuth';

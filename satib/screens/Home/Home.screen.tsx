@@ -2,8 +2,6 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { vs } from 'react-native-size-matters';
-
 import type { AppRestyleTheme } from '@/theme';
 import { HomeRecommendationsLoadMore } from '@/components/Organisms/HomeRecommendationsLoadMore';
 import { BlocksSectionList } from '@/components/Organisms/BlocksSectionList';
@@ -12,6 +10,7 @@ import { AppHeader } from '@/wrapper/AppHeader';
 import { buildHomeOverlayMode } from '@/components/Organisms/ScreenOverlayState';
 import { createHomeBlocksRenderers } from './components/HomeBlocksRenderers';
 import { HOME_BLOCK_IDS, HOME_BLOCK_KINDS } from '@/screens/Home/homeBlocksConfig';
+import { vs } from '@/utils/scale';
 
 import type { HomeBlock, HomeViewProps } from './Home.view-props.types';
 
@@ -33,6 +32,7 @@ export function HomeView({
   onPressCategory,
   appHeaderRightActions,
   recommendationsFavorite,
+  featuredMarketingPlaceholder,
 }: HomeViewProps) {
   const insets = useSafeAreaInsets();
   const { colors } = useTheme<AppRestyleTheme>();
@@ -67,8 +67,9 @@ export function HomeView({
         onPressCategory,
         onPressItem,
         recommendationsFavorite,
+        featuredMarketingPlaceholder,
       }),
-    [onPressCategory, onPressItem, recommendationsFavorite, status, vm]
+    [featuredMarketingPlaceholder, onPressCategory, onPressItem, recommendationsFavorite, status, vm]
   );
 
   const overlayMode: ScreenOverlayMode = buildHomeOverlayMode({ isAllEmpty, isInitialLoading, isRefreshing });
@@ -122,7 +123,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   listContent: {
-    paddingBottom: 28,
+    paddingBottom: vs(28),
   },
   footerWrap: {
     flex: 1,

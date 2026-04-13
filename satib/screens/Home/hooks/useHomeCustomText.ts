@@ -36,6 +36,10 @@ export function useHomeCustomText(): HomeCustomText {
         exchangePriceLabel: i18n._(t`Обмен`),
         freePriceLabel: i18n._(t`Бесплатно`),
       },
+      featuredMarketingPlaceholder: {
+        title: i18n._(t`Выгодное место для вашей рекламы`),
+        badgeLabel: i18n._(t`Для бизнеса`),
+      },
       favoritesChrome: {
         addFavoriteAccessibilityLabel: i18n._(t`Добавить в избранное`),
         removeFavoriteAccessibilityLabel: i18n._(t`Убрать из избранного`),

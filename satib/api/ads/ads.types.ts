@@ -47,10 +47,16 @@ export type AdListItemDto = {
   isFree?: boolean;
   isExchange?: boolean;
   isNegotiable?: boolean;
+  /** Закреп в ленте (часто дублирует paidStatus с кодом PINNED). */
+  isPinned?: boolean;
 
   // Location-ish fields (schema is richer, but для UI нам нужны только строки).
   addressRaw?: string;
   address?: string;
+  /** Район / микрорайон (часто вместе с `city_name` для подписи «Город, район»). */
+  district_name?: string;
+  /** Однострочная локация с бэка, если отдают готовую строку. */
+  location_line?: string;
   city_name?: string;
   region_name?: string;
   region?: string;

@@ -5,6 +5,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import React, { useCallback, useMemo } from 'react';
 import { useTheme } from '@shopify/restyle';
 
+import { APP_ROUTER } from '@/constants/ROUTER';
 import type { AppStackParamList } from '@/navigation/types';
 import type { AppRestyleTheme } from '@/theme';
 
@@ -23,10 +24,12 @@ export function PaidServicesSuccessScreen() {
     }
   }, [navigation]);
 
-  const onPressDone = useCallback(() => {
-    if (navigation.canGoBack()) {
-      navigation.goBack();
-    }
+  const onPressGoProfile = useCallback(() => {
+    navigation.navigate(APP_ROUTER.Profile);
+  }, [navigation]);
+
+  const onPressGoHome = useCallback(() => {
+    navigation.navigate(APP_ROUTER.Home, { screen: APP_ROUTER.HomeFeed });
   }, [navigation]);
 
   const viewProps = useMemo(
@@ -37,11 +40,13 @@ export function PaidServicesSuccessScreen() {
       detailMessage: i18n._(t`Детали отправлены на вашу электронную почту.`),
       orderLabel: i18n._(t`Номер заказа:`),
       orderRef: MOCK_ORDER_REF,
-      doneLabel: i18n._(t`Готово`),
+      goProfileLabel: i18n._(t`В профиль`),
+      goHomeLabel: i18n._(t`На главную`),
       onPressBack,
-      onPressDone,
+      onPressGoProfile,
+      onPressGoHome,
     }),
-    [colors.settingsScreenCanvas, i18n, onPressBack, onPressDone],
+    [colors.settingsScreenCanvas, i18n, onPressBack, onPressGoHome, onPressGoProfile],
   );
 
   return <PaidServicesSuccessView {...viewProps} />;

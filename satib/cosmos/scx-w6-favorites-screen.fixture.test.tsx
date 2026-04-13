@@ -15,13 +15,27 @@ import { AppCoreProvider } from '@/core/react/AppCoreProvider';
 import { FamousProvider } from '@/core/react/contexts/FamousContext';
 import { SearchProvider } from '@/core/react/contexts/SearchContext';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { AuthProvider } from '@/navigation/auth/AuthContext';
 import favoritesFixtures from '@/screens/Favorites/Favorites.integration.fixture';
 import { renderWithRestyle } from '@/test-utils/renderWithRestyle';
+
+jest.mock('@/api/ads', () => {
+  const actual = jest.requireActual('@/api/ads');
+  return {
+    ...actual,
+    favoritesApi: {
+      ...actual.favoritesApi,
+      listFavorites: jest.fn().mockResolvedValue([]),
+      bulkCheck: jest.fn().mockResolvedValue({ favorites: [] }),
+    },
+  };
+});
 
 jest.mock('@react-navigation/native', () => {
   const actual = jest.requireActual('@react-navigation/native');
   return {
     ...actual,
+    useNavigation: () => ({ navigate: jest.fn(), isFocused: () => true }),
     useFocusEffect: () => {},
   };
 });
@@ -46,15 +60,17 @@ function renderFixture(ui: React.ReactElement) {
   return renderWithRestyle(
     <LinguiProvider>
       <QueryClientProvider client={queryClient}>
-        <AppCoreProvider eventBus={eventBus}>
-          <SearchProvider>
-            <FamousProvider>
-              <FavoriteRemoteSyncProvider>
-                <NavigationContainer>{ui}</NavigationContainer>
-              </FavoriteRemoteSyncProvider>
-            </FamousProvider>
-          </SearchProvider>
-        </AppCoreProvider>
+        <AuthProvider>
+          <AppCoreProvider eventBus={eventBus}>
+            <SearchProvider>
+              <FamousProvider>
+                <FavoriteRemoteSyncProvider>
+                  <NavigationContainer>{ui}</NavigationContainer>
+                </FavoriteRemoteSyncProvider>
+              </FamousProvider>
+            </SearchProvider>
+          </AppCoreProvider>
+        </AuthProvider>
       </QueryClientProvider>
     </LinguiProvider>,
   );

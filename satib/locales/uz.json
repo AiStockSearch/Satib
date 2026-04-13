@@ -1278,7 +1278,6 @@
     "translation": "Paketda biroz qoldi"
   },
   "vUWTxz": {
-    "translation": "",
     "message": "В профиль",
     "placeholders": {},
     "comments": [],
@@ -1287,7 +1286,8 @@
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
         43
       ]
-    ]
+    ],
+    "translation": "Profilga"
   },
   "jLnYjR": {
     "message": "В разработке",

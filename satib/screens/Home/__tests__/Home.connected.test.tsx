@@ -13,6 +13,7 @@ import {
   favoriteSyncDoubles,
   pinnedPaymosIdsForTest,
   resetHomeConnectedScreenDoubles,
+  setFeaturedBlockEmptyForTest,
 } from './homeConnectedScreenDoubles';
 
 let mockAppNavigate = jest.fn();
@@ -110,6 +111,10 @@ jest.mock('../hooks', () => ({
       addFavoriteAccessibilityLabel: 'Добавить в избранное',
       removeFavoriteAccessibilityLabel: 'Убрать из избранного',
     },
+    featuredMarketingPlaceholder: {
+      title: 'Промо заголовок',
+      badgeLabel: 'Для бизнеса',
+    },
   }),
   useHomeNotificationPushPrompt: () => ({
     modalVisible: false,
@@ -127,42 +132,46 @@ jest.mock('../hooks', () => ({
     onSecondaryPress: () => undefined,
     primaryLoading: false,
   }),
-  useHomeBackendViewModel: () => ({
-    vm: {
-      title: 'Главная',
-      subtitle: 'Подзаголовок',
-      categories: [
-        {
-          id: 'cat-transport',
-          label: 'Транспорт',
-          offer: { id: 'transport-1', title: 'О1', subtitle: 'описание', priceText: '' },
-        },
-        {
-          id: 'cat-real-estate',
-          label: 'Недвижимость',
-          offer: { id: 'real-estate-1', title: 'О2', subtitle: 'описание', priceText: '' },
-        },
-      ],
-      accordionTitle: 'Аккордеон',
-      accordionItems: [{ id: 'a1', title: 'Карта 1', subtitle: 'текст', priceText: '' }],
-      featuredTitle: 'Избранное',
-      featuredItems: [{ id: 'f1', title: 'Ф1', subtitle: 'ф', priceText: '' }],
-      recommendationsTitle: 'Рекомендации',
-      recommendationsItems: [{ id: 'r1', title: 'Р1', subtitle: 'р', priceText: '' }],
-    },
-    isInitialLoading: false,
-    isFetching: false,
-    isAllEmpty: false,
-    status: {
-      subcategories: { isLoading: false, isError: false, isEmpty: false },
-      accordion: { isLoading: false, isError: false, isEmpty: false },
-      featured: { isLoading: false, isError: false, isEmpty: false },
-      recommendations: { isLoading: false, isError: false, isEmpty: false },
-    },
-    canLoadMoreRecommendations: false,
-    onLoadMoreRecommendations: () => undefined,
-    onRetryAll: () => undefined,
-  }),
+  useHomeBackendViewModel: () => {
+    const d = require('./homeConnectedScreenDoubles') as typeof import('./homeConnectedScreenDoubles');
+    const featuredEmpty = d.getFeaturedBlockEmptyForTest();
+    return {
+      vm: {
+        title: 'Главная',
+        subtitle: 'Подзаголовок',
+        categories: [
+          {
+            id: 'cat-transport',
+            label: 'Транспорт',
+            offer: { id: 'transport-1', title: 'О1', subtitle: 'описание', priceText: '' },
+          },
+          {
+            id: 'cat-real-estate',
+            label: 'Недвижимость',
+            offer: { id: 'real-estate-1', title: 'О2', subtitle: 'описание', priceText: '' },
+          },
+        ],
+        accordionTitle: 'Аккордеон',
+        accordionItems: [{ id: 'a1', title: 'Карта 1', subtitle: 'текст', priceText: '' }],
+        featuredTitle: 'Избранное',
+        featuredItems: featuredEmpty ? [] : [{ id: 'f1', title: 'Ф1', subtitle: 'ф', priceText: '' }],
+        recommendationsTitle: 'Рекомендации',
+        recommendationsItems: [{ id: 'r1', title: 'Р1', subtitle: 'р', priceText: '' }],
+      },
+      isInitialLoading: false,
+      isFetching: false,
+      isAllEmpty: false,
+      status: {
+        subcategories: { isLoading: false, isError: false, isEmpty: false },
+        accordion: { isLoading: false, isError: false, isEmpty: false },
+        featured: { isLoading: false, isError: false, isEmpty: featuredEmpty },
+        recommendations: { isLoading: false, isError: false, isEmpty: false },
+      },
+      canLoadMoreRecommendations: false,
+      onLoadMoreRecommendations: () => undefined,
+      onRetryAll: () => undefined,
+    };
+  },
   useHomeNavigationHandlers: (
     homeNavigation: { push: (screen: string, params?: unknown) => void },
     appNavigation: { navigate: (screen: string, params?: unknown) => void }
@@ -298,6 +307,24 @@ describe('HomeScreen (Home.connected)', () => {
       categoryId: 'cat-real-estate',
       title: 'Недвижимость',
     });
+  });
+
+  it('пустой featured: тап по CTA промо открывает MenuHome', () => {
+    setFeaturedBlockEmptyForTest(true);
+    const navigate = jest.fn();
+    mockAppNavigate = jest.fn();
+
+    const { getByTestId } = render(
+      <LinguiProvider>
+        <HomeScreen navigation={{ navigate } as any} route={{} as any} />
+      </LinguiProvider>
+    );
+
+    expect(getByTestId('home-block-featured-empty')).toBeTruthy();
+    fireEvent.press(getByTestId('home-offer-card-home-featured-marketing-placeholder-cta'));
+
+    expect(navigateToMenuHome).toHaveBeenCalledTimes(1);
+    expect(mockAppNavigate).not.toHaveBeenCalled();
   });
 
   it('search menu opens MenuHome', () => {

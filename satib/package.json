@@ -19,6 +19,7 @@
     "format:check": "prettier --check .",
     "type-check": "tsc --noEmit",
     "test": "jest",
+    "test:favorites": "jest --watchman=false api/ads/favoritesApi.test.ts core/favorites features/favorites screens/Favorites cosmos/scx-w6-favorites-screen.fixture.test.tsx screens/Details/hooks/__tests__/useHybridFavorite.test.tsx",
     "test:allure": "ALLURE_RESULTS_DIR=allure-results jest --runInBand",
     "test:watch": "jest --watchAll",
     "allure:clean": "rm -rf allure-results allure-report",

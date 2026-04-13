@@ -1278,7 +1278,6 @@
     "translation": "В пакете осталось"
   },
   "vUWTxz": {
-    "translation": "В профиль",
     "message": "В профиль",
     "placeholders": {},
     "comments": [],
@@ -1287,7 +1286,8 @@
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
         43
       ]
-    ]
+    ],
+    "translation": "В профиль"
   },
   "jLnYjR": {
     "message": "В разработке",

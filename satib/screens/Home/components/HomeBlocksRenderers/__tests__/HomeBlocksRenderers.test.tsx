@@ -3,6 +3,7 @@ import React from 'react';
 import { render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { HOME_FEATURED_MARKETING_PLACEHOLDER_ID } from '@/screens/Home/constants/homeFeaturedMarketingPlaceholder';
 
 import { createHomeBlocksRenderers } from '../HomeBlocksRenderers';
 
@@ -28,6 +29,14 @@ describe('createHomeBlocksRenderers', () => {
       status,
       onPressCategory: () => undefined,
       onPressItem: () => undefined,
+      featuredMarketingPlaceholder: {
+        id: HOME_FEATURED_MARKETING_PLACEHOLDER_ID,
+        listRowKey: 'home-featured-marketing-placeholder',
+        title: 'Промо',
+        subtitle: '',
+        priceText: '',
+        badge: 'Для бизнеса',
+      },
     });
 
     expect(Object.keys(renderers).sort()).toEqual(['accordion', 'featured', 'recommendations', 'subcategories'].sort());

@@ -110,6 +110,15 @@ export function reduceDataStore(state: AppState, action: DataStoreAction): AppSt
       };
     }
 
+    case 'famous/resetFavoritesLocal':
+      return {
+        ...state,
+        famous: {
+          paymos: [],
+          pinnedPaymosIds: [],
+        },
+      };
+
     case 'famous/mergePaymos': {
       const mergedOrder = [...action.payload.paymos, ...state.famous.paymos];
       const seen = new Set<string>();

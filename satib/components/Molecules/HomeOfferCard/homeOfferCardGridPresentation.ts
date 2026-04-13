@@ -24,10 +24,11 @@ export function deriveHomeOfferCardGridPromotionVm(
   );
   const codeSet = new Set(promotionCodes);
 
-  const isUrgent = codeSet.has('URGENT');
-  const isPriceHighlighted = codeSet.has('PRICE_HIGHLIGHT');
-  const isAdHighlighted = codeSet.has('AD_HIGHLIGHT');
-  const isTop = codeSet.has('TOP');
+  const upperCodes = new Set([...codeSet].map((c) => c.toUpperCase()));
+  const isUrgent = upperCodes.has('URGENT');
+  const isPriceHighlighted = upperCodes.has('PRICE_HIGHLIGHT');
+  const isAdHighlighted = upperCodes.has('AD_HIGHLIGHT');
+  const isTop = upperCodes.has('TOP') || upperCodes.has('PINNED');
 
   // i18n boundary: badge text must be prepared upstream (e.g. in mapper via Lingui copy).
   const badgeText = item.badge?.trim() ? item.badge.trim() : '';

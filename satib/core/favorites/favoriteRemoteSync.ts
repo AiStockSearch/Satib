@@ -141,6 +141,7 @@ export function createFavoriteRemoteSync(params: CreateFavoriteRemoteSyncParams)
   const dispose = (): void => {
     for (const t of timers.values()) clearTimeout(t);
     timers.clear();
+    chainTail.clear();
   };
 
   return { enqueue, flushNow, dispose };

@@ -52,6 +52,8 @@ jest.mock('react-native-reanimated-carousel', () => {
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
 
+import { HOME_FEATURED_MARKETING_PLACEHOLDER_ID } from '@/screens/Home/constants/homeFeaturedMarketingPlaceholder';
+
 import { HomeView } from '../Home.screen';
 import type { HomeViewModel } from '../Home.types';
 import type { HomeBlocksStatusMap, HomeViewProps } from '../Home.view-props.types';
@@ -110,6 +112,15 @@ const baseHeaderCopy: HomeViewProps['headerCopy'] = {
   searchPlaceholder: 'Поиск...',
 };
 
+const baseFeaturedMarketingPlaceholder: HomeViewProps['featuredMarketingPlaceholder'] = {
+  id: HOME_FEATURED_MARKETING_PLACEHOLDER_ID,
+  listRowKey: 'home-featured-marketing-placeholder',
+  title: 'Промо',
+  subtitle: '',
+  priceText: '',
+  badge: 'Для бизнеса',
+};
+
 function renderHomeView(
   overrides: Partial<Omit<HomeViewProps, 'vm' | 'onPressItem' | 'onPressCategory' | 'appHeaderRightActions'>> = {},
   onPressItem = jest.fn(),
@@ -133,6 +144,9 @@ function renderHomeView(
         onPressItem={onPressItem}
         onPressCategory={onPressCategory}
         appHeaderRightActions={defaultHeaderActions}
+        featuredMarketingPlaceholder={
+          overrides.featuredMarketingPlaceholder ?? baseFeaturedMarketingPlaceholder
+        }
       />
     </LinguiProvider>
   );
@@ -186,14 +200,17 @@ describe('HomeView (Home.screen)', () => {
     expect(getByTestId('home-refresh-overlay')).toBeTruthy();
   });
 
-  it('hides featured block when featured is empty', () => {
-    const { queryByTestId } = renderHomeView({
+  it('shows marketing placeholder in featured block when API list is empty', () => {
+    const { getByTestId } = renderHomeView({
+      vm: { ...minimalVm, featuredItems: [] },
       status: {
         ...baseStatus,
         featured: { isLoading: false, isError: false, isEmpty: true },
       },
     });
-    expect(queryByTestId('home-featured-horizontal')).toBeNull();
+    expect(getByTestId('home-block-featured-empty')).toBeTruthy();
+    expect(getByTestId('home-featured-horizontal')).toBeTruthy();
+    expect(getByTestId('home-offer-card-home-featured-marketing-placeholder-cta')).toBeTruthy();
   });
 
   it('keeps other blocks visible on partial failure (featured error)', () => {

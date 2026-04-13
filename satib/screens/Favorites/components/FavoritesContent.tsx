@@ -22,6 +22,8 @@ export const FavoritesContent = memo(function FavoritesContent({
   onRemoveSavedSearch,
   onClearSavedSearches,
   onPressSavedSearch,
+  onRefreshFavorites,
+  refreshingFavorites,
 }: FavoritesViewProps) {
   const insets = useSafeAreaInsets();
   const scheme = useColorScheme();
@@ -39,6 +41,8 @@ export const FavoritesContent = memo(function FavoritesContent({
         onRemoveSavedSearch={onRemoveSavedSearch}
         onClearSavedSearches={onClearSavedSearches}
         onPressSavedSearch={onPressSavedSearch}
+        onRefreshFavorites={onRefreshFavorites}
+        refreshingFavorites={refreshingFavorites}
         footerSpace={footerSpace}
       />
     </View>

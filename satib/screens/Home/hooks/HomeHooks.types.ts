@@ -39,6 +39,12 @@ export type HomeFavoritesChromeCopy = {
   removeFavoriteAccessibilityLabel: string;
 };
 
+/** Тексты промо-карточки «Для бизнеса», если `getRecommendedAds` вернул пусто. */
+export type HomeFeaturedMarketingPlaceholderCopy = {
+  title: string;
+  badgeLabel: string;
+};
+
 export type HomeCustomText = {
   headerCopy: {
     searchTitle: string;
@@ -52,6 +58,7 @@ export type HomeCustomText = {
   };
   vmCopy: HomeVmCopy;
   adsCopy: HomeAdsMapperCopy;
+  featuredMarketingPlaceholder: HomeFeaturedMarketingPlaceholderCopy;
   /** Подписи a11y для ♡ в блоке рекомендаций на главной. */
   favoritesChrome: HomeFavoritesChromeCopy;
   pushPromptCopy: HomeNotificationPushPromptCopy;

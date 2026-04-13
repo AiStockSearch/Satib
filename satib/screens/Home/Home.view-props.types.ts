@@ -45,6 +45,8 @@ export type HomeViewProps = {
   onPressCategory: (category: import('./Home.types').HomeCategory) => void;
   appHeaderRightActions: AppHeaderAction[];
   recommendationsFavorite?: HomeRecommendationsFavoriteControls;
+  /** Карточка «Для бизнеса», если с API нет рекомендованных объявлений для горизонтального блока. */
+  featuredMarketingPlaceholder: HomeSectionItem;
 };
 
 export type HomeBlock = {

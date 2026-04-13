@@ -5,7 +5,9 @@ export type PaidServicesSuccessViewProps = {
   detailMessage: string;
   orderLabel: string;
   orderRef: string;
-  doneLabel: string;
+  goProfileLabel: string;
+  goHomeLabel: string;
   onPressBack: () => void;
-  onPressDone: () => void;
+  onPressGoProfile: () => void;
+  onPressGoHome: () => void;
 };

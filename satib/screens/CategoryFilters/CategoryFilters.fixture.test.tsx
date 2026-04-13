@@ -2,15 +2,6 @@
 import { render } from '@testing-library/react-native';
 import fixtures from './CategoryFilters.fixture';
 
-jest.mock('@/wrapper/Modal', () => {
-  const React = require('react');
-  const { View } = require('react-native');
-  return {
-    ModalWrapper: ({ visible, children }: { visible: boolean; children: React.ReactNode }) =>
-      visible ? React.createElement(View, { testID: 'modal-wrapper-mock' }, children) : null,
-  };
-});
-
 jest.mock('expo-symbols', () => {
   const React = require('react');
   const { View } = require('react-native');

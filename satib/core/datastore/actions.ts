@@ -26,6 +26,7 @@ export type DataStoreAction =
       type: 'famous/mergePaymos';
       payload: { paymos: PaymosItem[] };
     }
+  | { type: 'famous/resetFavoritesLocal' }
   | { type: 'auth/forceLogout' };
 
 export function settingsMerge(payload: Partial<AppState['settings']>): DataStoreAction {
@@ -87,6 +88,11 @@ export function famousMergePaymos(paymos: PaymosItem[]): DataStoreAction {
     type: 'famous/mergePaymos',
     payload: { paymos },
   };
+}
+
+/** Сброс закрепов и paymos избранного (смена пользователя / выход); saved searches не трогает. */
+export function famousResetFavoritesLocal(): DataStoreAction {
+  return { type: 'famous/resetFavoritesLocal' };
 }
 
 export function authForceLogout(): DataStoreAction {

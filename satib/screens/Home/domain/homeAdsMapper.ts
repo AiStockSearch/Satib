@@ -55,8 +55,21 @@ export function resolveAdImage(ad: AdListItemDto): ImageSourcePropType | undefin
   return remoteUrl ? { uri: remoteUrl } : undefined;
 }
 
+function formatListItemCityDistrict(ad: AdListItemDto): string {
+  const city = safeText(ad.city_name);
+  const dist = safeText(ad.district_name);
+  const reg = safeText(ad.region_name);
+  if (city && dist) return `${city}, ${dist}`;
+  if (reg && city && reg.toLowerCase() !== city.toLowerCase()) return `${reg}, ${city}`;
+  if (city) return city;
+  if (dist) return dist;
+  return '';
+}
+
 /**
  * Builds a stable subtitle string for an ad card from the best available location field.
+ *
+ * Order: нормализованный `address` раньше «сырого» `addressRaw`, затем готовая строка, город/район, регион, категория.
  *
  * Example:
  * ```ts
@@ -65,11 +78,13 @@ export function resolveAdImage(ad: AdListItemDto): ImageSourcePropType | undefin
  */
 export function resolveAdSubtitle(ad: AdListItemDto): string {
   return (
-    safeText(ad.addressRaw) ||
     safeText(ad.address) ||
-    safeText(ad.city_name) ||
+    safeText(ad.addressRaw) ||
+    safeText(ad.location_line) ||
+    formatListItemCityDistrict(ad) ||
     safeText(ad.region_name) ||
     safeText(ad.region) ||
+    safeText(ad.category) ||
     ''
   );
 }
@@ -95,9 +110,16 @@ export function mapAdToHomeItem(
 ): HomeSectionItem {
   const urgency = ad as AdListItemDto & { isUrgent?: boolean; isHighlighted?: boolean };
   const promotionCodesRaw = resolveActivePromotionCodes(ad, Date.now());
-  const hasCode = (code: string) => promotionCodesRaw.includes(code);
+  const hasCode = (code: string) => {
+    const u = code.toUpperCase();
+    return promotionCodesRaw.some((c) => String(c).trim().toUpperCase() === u);
+  };
   const hasUrgent = hasCode('URGENT') || Boolean(urgency.isUrgent);
-  const hasTop = hasCode('TOP') || Boolean(urgency.isHighlighted);
+  const hasTop =
+    hasCode('TOP') ||
+    hasCode('PINNED') ||
+    Boolean(ad.isPinned) ||
+    Boolean(urgency.isHighlighted);
 
   const priceHint = resolveListingPriceHintFromListDto(ad, {
     labels: {

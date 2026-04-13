@@ -11,8 +11,14 @@ import { ModalWrapper, useModalChrome } from '@/wrapper/Modal';
 import { createSearchableModalStyles } from '@/components/Modal/_shared/createSearchableModalStyles';
 import type { CategoryTreeSearchModalScreenProps, CategoryTreeSearchRow } from './CategoryTreeSearchModal.types';
 
-export function CategoryTreeSearchModalScreen({
-  visible,
+type SearchableModalStyles = ReturnType<typeof createSearchableModalStyles>;
+
+type CategoryTreeSearchModalContentProps = Omit<CategoryTreeSearchModalScreenProps, 'visible' | 'onDismissModal'> & {
+  styles: SearchableModalStyles;
+};
+
+function CategoryTreeSearchModalContent({
+  styles,
   title,
   closeLabel,
   searchPlaceholder,
@@ -20,7 +26,6 @@ export function CategoryTreeSearchModalScreen({
   rows,
   loading,
   errorText,
-  onDismissModal,
   onHeaderClose,
   onSearchChange,
   onItemPress,
@@ -28,10 +33,9 @@ export function CategoryTreeSearchModalScreen({
   optionTestIDPrefix,
   headerTestIDPrefix,
   searchInputTestID,
-}: CategoryTreeSearchModalScreenProps) {
+}: CategoryTreeSearchModalContentProps) {
   const { i18n } = useLingui();
   const theme = useTheme<AppRestyleTheme>();
-  const styles = React.useMemo(() => createSearchableModalStyles(theme.colors), [theme.colors]);
   const chrome = useModalChrome();
 
   const MODAL_HEIGHT_RATIO = 0.82;
@@ -79,55 +83,68 @@ export function CategoryTreeSearchModalScreen({
   const keyExtractor = React.useCallback((item: CategoryTreeSearchRow) => item.id, []);
 
   return (
+    <View style={styles.card}>
+      <ModalAppHeader
+        title={title}
+        closeLabel={closeLabel}
+        showCloseButton
+        onClose={onHeaderClose}
+        testIDPrefix={headerTestIDPrefix}
+      />
+
+      <TextInput
+        testID={searchInputTestID}
+        style={styles.searchInput}
+        value={query}
+        placeholder={searchPlaceholder}
+        onChangeText={onSearchChange}
+        onFocus={() => setIsSearchFocused(true)}
+        onBlur={() => setIsSearchFocused(false)}
+        placeholderTextColor={theme.colors.modalSearchPlaceholder}
+      />
+
+      {loading && rows.length === 0 ? <ModalState kind='loading' /> : null}
+
+      {!loading && errorText ? (
+        <ModalState kind='error' title={errorText} onRetry={onRetry} testIDPrefix='category-tree-search-modal' />
+      ) : null}
+
+      {!loading && !errorText && rows.length === 0 ? (
+        <ModalState kind='empty' testIDPrefix='category-tree-search-modal' />
+      ) : null}
+
+      {!errorText && rows.length > 0 ? (
+        <FlatList
+          testID='category-tree-search-modal-list'
+          data={rows}
+          extraData={i18n.locale}
+          style={[styles.list, { maxHeight: listMaxHeight }]}
+          keyExtractor={keyExtractor}
+          renderItem={renderItem}
+          contentContainerStyle={[
+            styles.listContent,
+            isSearchFocused && {
+              paddingBottom: chrome.listPaddingBottomFocused(ms(16)),
+            },
+          ]}
+          keyboardShouldPersistTaps='handled'
+        />
+      ) : null}
+    </View>
+  );
+}
+
+export function CategoryTreeSearchModalScreen({
+  visible,
+  onDismissModal,
+  ...rest
+}: CategoryTreeSearchModalScreenProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const styles = React.useMemo(() => createSearchableModalStyles(theme.colors), [theme.colors]);
+
+  return (
     <ModalWrapper visible={visible} onClose={onDismissModal} bottomSheet useScrollView={false}>
-      <View style={styles.card}>
-        <ModalAppHeader
-          title={title}
-          closeLabel={closeLabel}
-          showCloseButton
-          onClose={onHeaderClose}
-          testIDPrefix={headerTestIDPrefix}
-        />
-
-        <TextInput
-          testID={searchInputTestID}
-          style={styles.searchInput}
-          value={query}
-          placeholder={searchPlaceholder}
-          onChangeText={onSearchChange}
-          onFocus={() => setIsSearchFocused(true)}
-          onBlur={() => setIsSearchFocused(false)}
-          placeholderTextColor={theme.colors.modalSearchPlaceholder}
-        />
-
-        {loading && rows.length === 0 ? <ModalState kind='loading' /> : null}
-
-        {!loading && errorText ? (
-          <ModalState kind='error' title={errorText} onRetry={onRetry} testIDPrefix='category-tree-search-modal' />
-        ) : null}
-
-        {!loading && !errorText && rows.length === 0 ? (
-          <ModalState kind='empty' testIDPrefix='category-tree-search-modal' />
-        ) : null}
-
-        {!errorText && rows.length > 0 ? (
-          <FlatList
-            testID='category-tree-search-modal-list'
-            data={rows}
-            extraData={i18n.locale}
-            style={[styles.list, { maxHeight: listMaxHeight }]}
-            keyExtractor={keyExtractor}
-            renderItem={renderItem}
-            contentContainerStyle={[
-              styles.listContent,
-              isSearchFocused && {
-                paddingBottom: chrome.listPaddingBottomFocused(ms(16)),
-              },
-            ]}
-            keyboardShouldPersistTaps='handled'
-          />
-        ) : null}
-      </View>
+      <CategoryTreeSearchModalContent {...rest} styles={styles} />
     </ModalWrapper>
   );
 }

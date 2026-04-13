@@ -94,4 +94,31 @@ describe('createFavoriteRemoteSync', () => {
 
     sync.dispose();
   });
+
+  it('dispose cancels pending debounced sync', async () => {
+    const dataStore = createTestDataStore();
+    await dataStore.hydrate();
+    const queryClient = new QueryClient();
+    const eventBus = new EventBus();
+    const mockAdd = jest.fn();
+    const mockRemove = jest.fn();
+    const mockCheck = jest.fn();
+
+    const sync = createFavoriteRemoteSync({
+      dataStore,
+      queryClient,
+      eventBus,
+      debounceMs: FAVORITE_REMOTE_SYNC_DEBOUNCE_MS,
+      api: { add: mockAdd, remove: mockRemove, check: mockCheck },
+    });
+
+    dataStore.dispatch(famousTogglePinnedPaymosId('z1'));
+    sync.enqueue('z1');
+    sync.dispose();
+    jest.advanceTimersByTime(FAVORITE_REMOTE_SYNC_DEBOUNCE_MS);
+    await Promise.resolve();
+
+    expect(mockAdd).not.toHaveBeenCalled();
+    expect(mockRemove).not.toHaveBeenCalled();
+  });
 });

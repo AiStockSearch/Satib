@@ -18,6 +18,8 @@ jest.mock('@/api/ads', () => ({
     add: (...args: unknown[]) => mockAdd(...args),
     remove: (...args: unknown[]) => mockRemove(...args),
     check: (...args: unknown[]) => mockCheck(...args),
+    bulkCheck: jest.fn().mockResolvedValue({ favorites: [] }),
+    listFavorites: jest.fn().mockResolvedValue([]),
   },
 }));
 

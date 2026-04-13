@@ -1,3 +1,4 @@
+import React from 'react';
 import { Alert, Pressable, Text } from 'react-native';
 import { act, fireEvent, render } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -17,6 +18,9 @@ jest.mock('@react-navigation/native', () => {
 const mockRemove = jest.fn().mockRejectedValue(new Error('network'));
 const mockCheck = jest.fn().mockRejectedValue(new Error('check-fail'));
 
+const mockBulkCheck = jest.fn().mockResolvedValue({ favorites: ['pay-1'] });
+const mockListFavorites = jest.fn().mockResolvedValue([]);
+
 jest.mock('@/api/ads', () => {
   const actual = jest.requireActual('@/api/ads');
   return {
@@ -25,6 +29,8 @@ jest.mock('@/api/ads', () => {
       ...actual.favoritesApi,
       remove: (...args: unknown[]) => mockRemove(...args),
       check: (...args: unknown[]) => mockCheck(...args),
+      bulkCheck: (...args: unknown[]) => mockBulkCheck(...args),
+      listFavorites: (...args: unknown[]) => mockListFavorites(...args),
     },
   };
 });
@@ -62,8 +68,17 @@ import { AppCoreProvider } from '@/core/react/AppCoreProvider';
 import { FamousProvider, useFamous } from '@/core/react/contexts/FamousContext';
 import { SearchProvider } from '@/core/react/contexts/SearchContext';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { AuthProvider, useAuth } from '@/navigation/auth/AuthContext';
 
 import { FavoritesScreen } from '../Favorites.connected';
+
+function AutoSignIn({ children }: { children: React.ReactNode }) {
+  const { signIn, isSignedIn } = useAuth();
+  React.useEffect(() => {
+    if (!isSignedIn) signIn();
+  }, [isSignedIn, signIn]);
+  return <>{children}</>;
+}
 
 function buildOnePaymo() {
   return [
@@ -117,15 +132,19 @@ describe('FavoritesScreen remote sync failure', () => {
     const screen = render(
       <LinguiProvider>
         <QueryClientProvider client={queryClient}>
-          <AppCoreProvider eventBus={eventBus}>
-            <SearchProvider>
-              <FamousProvider>
-                <FavoriteRemoteSyncProvider>
-                  <PinOneHarness />
-                </FavoriteRemoteSyncProvider>
-              </FamousProvider>
-            </SearchProvider>
-          </AppCoreProvider>
+          <AuthProvider>
+            <AutoSignIn>
+              <AppCoreProvider eventBus={eventBus}>
+                <SearchProvider>
+                  <FamousProvider>
+                    <FavoriteRemoteSyncProvider>
+                      <PinOneHarness />
+                    </FavoriteRemoteSyncProvider>
+                  </FamousProvider>
+                </SearchProvider>
+              </AppCoreProvider>
+            </AutoSignIn>
+          </AuthProvider>
         </QueryClientProvider>
       </LinguiProvider>
     );
@@ -166,15 +185,19 @@ describe('FavoritesScreen remote sync failure', () => {
     render(
       <LinguiProvider>
         <QueryClientProvider client={queryClient}>
-          <AppCoreProvider eventBus={eventBus}>
-            <SearchProvider>
-              <FamousProvider>
-                <FavoriteRemoteSyncProvider>
-                  <FavoritesScreen />
-                </FavoriteRemoteSyncProvider>
-              </FamousProvider>
-            </SearchProvider>
-          </AppCoreProvider>
+          <AuthProvider>
+            <AutoSignIn>
+              <AppCoreProvider eventBus={eventBus}>
+                <SearchProvider>
+                  <FamousProvider>
+                    <FavoriteRemoteSyncProvider>
+                      <FavoritesScreen />
+                    </FavoriteRemoteSyncProvider>
+                  </FamousProvider>
+                </SearchProvider>
+              </AppCoreProvider>
+            </AutoSignIn>
+          </AuthProvider>
         </QueryClientProvider>
       </LinguiProvider>
     );

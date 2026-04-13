@@ -10,7 +10,14 @@ export {
   type SearchAdsListValidationErrorKey,
 } from './parseSearchAdsListValidationError';
 export { normalizeAdListItemDto } from './normalizeAdListItemDto';
-export { favoritesApi, createFavoritesApi } from './favoritesApi';
+export {
+  favoritesApi,
+  createFavoritesApi,
+  type BulkCheckFavoritesDto,
+  type BulkCheckFavoritesResponseDto,
+  type FavoriteAdDto,
+} from './favoritesApi';
+export { FAVORITES_LIST_QUERY_KEY } from './favoritesQueryKeys';
 export * from './adsEndpoints';
 export type {
   AdListItemDto,

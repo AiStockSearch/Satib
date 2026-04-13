@@ -1,11 +1,12 @@
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useFocusEffect } from '@react-navigation/native';
 import { useNavigation } from '@react-navigation/native';
-import { useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { Alert } from 'react-native';
 import { useLingui } from '@lingui/react';
 import { t } from '@lingui/macro';
+import { favoritesApi, FAVORITES_LIST_QUERY_KEY } from '@/api/ads';
 import { ActionModal, SavedSearchActionsSheet } from '@/components/Modal';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { FAVORITES_DEFAULT_IMAGE_URI } from '@/constants/favorites';
@@ -14,6 +15,7 @@ import { useFavoriteCommands } from '@/features/favorites';
 import { useAppCore, useEventBusListener } from '@/core/react/AppCoreProvider';
 import { useFamous } from '@/core/react/contexts/FamousContext';
 import { useSearch } from '@/core/react/contexts/SearchContext';
+import { useAuth } from '@/navigation/auth/AuthContext';
 import type { AppStackParamList } from '@/navigation/types';
 import { buildDetailsParamsFromCard } from '@/navigation/buildDetailsParams';
 import { activateSavedSearchQuery } from '@/utils/activateSavedSearchQuery';
@@ -26,6 +28,7 @@ import type {
   FavoritesViewModel,
   SavedSearchVM,
 } from './Favorites.types';
+import { mapFavoriteAdDtoToCard } from './domain/mapFavoriteAdDtoToCard';
 import { mapPaymosToFavorite } from './domain/favoritesMapping';
 import { parseSavedSearch } from './domain/savedSearchParsing';
 
@@ -36,6 +39,7 @@ type SavedSearchConfirmState =
 
 export function FavoritesScreen() {
   const { i18n } = useLingui();
+  const { isSignedIn } = useAuth();
   const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
   const { dataStore } = useAppCore();
   const queryClient = useQueryClient();
@@ -62,13 +66,27 @@ export function FavoritesScreen() {
     }, [favoriteSyncErrorMessage, favoriteSyncErrorTitle, navigation])
   );
 
+  const favoritesListQuery = useQuery({
+    queryKey: FAVORITES_LIST_QUERY_KEY,
+    queryFn: () => favoritesApi.listFavorites(),
+    enabled: isSignedIn,
+  });
+  const { refetch: refetchFavoritesList, isRefetching: isFavoritesListRefetching } = favoritesListQuery;
+
   useFocusEffect(
     useCallback(() => {
+      if (isSignedIn) {
+        void refetchFavoritesList();
+      }
       const ids = pinnedIdsRef.current;
       if (!ids.length) return;
       void reconcilePinnedFavoritesWithServer({ dataStore, queryClient, adIds: ids });
-    }, [dataStore, queryClient])
+    }, [dataStore, isSignedIn, queryClient, refetchFavoritesList])
   );
+
+  const onRefreshFavorites = useCallback(() => {
+    void refetchFavoritesList();
+  }, [refetchFavoritesList]);
 
   const onSelectTab = useCallback((key: FavoritesTabKey) => setActiveTab(key), []);
   const onToggleLike = useCallback(
@@ -84,8 +102,14 @@ export function FavoritesScreen() {
 
   const favorites = useMemo<FavoriteCardVM[]>(() => {
     const pinned = new Set(famousState.pinnedPaymosIds);
-    return famousState.paymos
-      .filter((item) => pinned.has(item.id))
+    const serverDtos = favoritesListQuery.data ?? [];
+    /** Список API может отставать от локального pin; показываем только то, что ещё в pinned (оптимистичное снятие ♡). */
+    const serverIds = new Set(serverDtos.map((dto) => String(dto.id)));
+    const serverRows = serverDtos
+      .filter((dto) => pinned.has(String(dto.id)))
+      .map((dto) => mapFavoriteAdDtoToCard({ dto, fallbackTitle: favoritesFallbackTitle }));
+    const tail = famousState.paymos
+      .filter((item) => pinned.has(item.id) && !serverIds.has(item.id))
       .map((item) =>
         mapPaymosToFavorite({
           item,
@@ -94,7 +118,13 @@ export function FavoritesScreen() {
           fallbackTitle: favoritesFallbackTitle,
         })
       );
-  }, [favoritesFallbackTitle, famousState.paymos, famousState.pinnedPaymosIds]);
+    return [...serverRows, ...tail];
+  }, [
+    favoritesFallbackTitle,
+    famousState.paymos,
+    famousState.pinnedPaymosIds,
+    favoritesListQuery.data,
+  ]);
 
   const onPressFavoriteItem = useCallback(
     (id: string) => {
@@ -270,6 +300,8 @@ export function FavoritesScreen() {
         onRemoveSavedSearch={onRemoveSavedSearch}
         onClearSavedSearches={onClearSavedSearches}
         onPressSavedSearch={onPressSavedSearch}
+        onRefreshFavorites={onRefreshFavorites}
+        refreshingFavorites={isFavoritesListRefetching}
       />
       <SavedSearchActionsSheet
         visible={savedSearchSheetKey != null}

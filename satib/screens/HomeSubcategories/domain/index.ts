@@ -1,5 +1,6 @@
 export { safeText } from './homeText';
-export { mapAdToHomeItem, resolveAdImage, resolveAdSubtitle } from './homeAdsMapper';
+export { resolveAdSubtitle } from '@/screens/Home/domain/homeAdsMapper';
+export { mapAdToHomeItem, resolveAdImage } from './homeAdsMapper';
 export {
   buildHomeCategory,
   flattenTopLevelCategories,

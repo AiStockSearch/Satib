@@ -47,3 +47,11 @@ export function getFavoritePath(adId: string): string {
   return `/ads/favorites/${encodeURIComponent(adId)}`;
 }
 
+export function getFavoritesBulkCheckPath(): string {
+  return '/ads/favorites/check';
+}
+
+export function getFavoritesListPath(): string {
+  return '/ads/favorites';
+}
+

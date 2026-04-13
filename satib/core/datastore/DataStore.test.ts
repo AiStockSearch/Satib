@@ -4,6 +4,7 @@ import type { ILogger } from '../logger/Logger';
 import {
   chatMessageReceived,
   famousMergePaymos,
+  famousResetFavoritesLocal,
   famousSetPinnedPaymosExplicit,
   notificationsSetBadgeCount,
   searchAddQuery,
@@ -158,6 +159,29 @@ describe('DataStore', () => {
     const snap = store.getSnapshot().famous;
     expect(snap.paymos.map((p) => p.id)).toEqual(['p3', 'p1', 'p2']);
     expect(snap.pinnedPaymosIds).toEqual(['p1']);
+  });
+
+  it('famousResetFavoritesLocal clears paymos and pins but keeps search', () => {
+    const logger: ILogger = {
+      debug: jest.fn(),
+      info: jest.fn(),
+      warn: jest.fn(),
+      error: jest.fn(),
+    };
+    const storage = createSyncStorage({ id: 'test.datastore.famous.resetFav' });
+    const storageKey = '@carelink/datastore/snapshot:test.famous.resetFav';
+    const store = createDataStore({ logger, syncStorage: storage, storageKey });
+
+    store.dispatch(searchAddQuery('saved-1'));
+    store.dispatch(famousMergePaymos([{ id: 'x1', label: 'Ad' }]));
+    store.dispatch(famousSetPinnedPaymosExplicit('x1', true));
+
+    store.dispatch(famousResetFavoritesLocal());
+
+    const snap = store.getSnapshot();
+    expect(snap.famous.paymos).toEqual([]);
+    expect(snap.famous.pinnedPaymosIds).toEqual([]);
+    expect(snap.search.savedQueries).toEqual(['saved-1']);
   });
 });
 

@@ -1,7 +1,7 @@
 import type { NavigationProp } from '@react-navigation/native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import React, { useMemo } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useNotificationUnreadCountQuery } from '@/api/notification';
@@ -11,6 +11,8 @@ import { PushNotificationPromptModal } from '@/components/Modal';
 import { navigateToMenuHome } from '@/navigation/navigateToMenuHome';
 import { navigateToNotifications } from '@/navigation/navigateToNotifications';
 import type { AppStackParamList, HomeStackParamList } from '@/navigation/types';
+import { HOME_FEATURED_MARKETING_PLACEHOLDER_ID } from '@/screens/Home/constants/homeFeaturedMarketingPlaceholder';
+
 import { HomeView } from './Home.screen';
 import type { HomeSectionItem } from './Home.types';
 import type { HomeRecommendationsFavoriteControls } from './Home.view-props.types';
@@ -46,6 +48,29 @@ export function HomeScreen({ navigation }: Props) {
   const { onPressItem, onPressCategory, onPressNotifications } = useHomeNavigationHandlers(
     navigation,
     appNavigation
+  );
+
+  const featuredMarketingPlaceholder = useMemo<HomeSectionItem>(
+    () => ({
+      id: HOME_FEATURED_MARKETING_PLACEHOLDER_ID,
+      listRowKey: 'home-featured-marketing-placeholder',
+      title: customText.featuredMarketingPlaceholder.title,
+      subtitle: '',
+      priceText: '',
+      badge: customText.featuredMarketingPlaceholder.badgeLabel,
+    }),
+    [customText.featuredMarketingPlaceholder]
+  );
+
+  const onPressHomeCard = useCallback(
+    (item: HomeSectionItem) => {
+      if (item.id === HOME_FEATURED_MARKETING_PLACEHOLDER_ID) {
+        navigateToMenuHome(appNavigation);
+        return;
+      }
+      onPressItem(item);
+    },
+    [appNavigation, onPressItem]
   );
 
   const recommendationsFavorite = useMemo<HomeRecommendationsFavoriteControls>(
@@ -102,11 +127,12 @@ export function HomeScreen({ navigation }: Props) {
         canLoadMoreRecommendations={canLoadMoreRecommendations}
         onLoadMoreRecommendations={onLoadMoreRecommendations}
         onRetryAll={onRetryAll}
-        onPressItem={onPressItem}
+        onPressItem={onPressHomeCard}
         onPressCategory={onPressCategory}
         appHeaderRightActions={appHeaderRightActions}
         onPressSearchMenu={onPressMenu}
         recommendationsFavorite={recommendationsFavorite}
+        featuredMarketingPlaceholder={featuredMarketingPlaceholder}
       />
       <PushNotificationPromptModal
         visible={pushPrompt.modalVisible}

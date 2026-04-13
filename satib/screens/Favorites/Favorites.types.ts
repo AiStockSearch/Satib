@@ -49,5 +49,8 @@ export type FavoritesHandlers = {
   onClearSavedSearches: () => void;
   /** Тап по карточке сохранённого поиска (не по крестику) — открыть действия «Применить» / «Редактировать». */
   onPressSavedSearch: (queryKey: string) => void;
+  /** Pull-to-refresh списка избранного (серверный GET). */
+  onRefreshFavorites?: () => void;
+  refreshingFavorites?: boolean;
 };
 

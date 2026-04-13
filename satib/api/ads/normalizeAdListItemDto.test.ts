@@ -38,6 +38,61 @@ describe('normalizeAdListItemDto', () => {
     expect(out!.address || out!.addressRaw).toBeTruthy();
   });
 
+  it('maps district_name and location_line from top-level snake_case', () => {
+    const out = normalizeAdListItemDto({
+      id: 'ad-loc-line',
+      title: 'T',
+      status: 'ACTIVE',
+      paid_status: [],
+      district_name: 'Чиланзарский р-н',
+      location_text: 'Ташкент, Юнусабад',
+    });
+    expect(out!.district_name).toBe('Чиланзарский р-н');
+    expect(out!.location_line).toBe('Ташкент, Юнусабад');
+  });
+
+  it('maps district and location_line from nested location', () => {
+    const out = normalizeAdListItemDto({
+      id: 'ad-loc-nested',
+      title: 'T',
+      status: 'ACTIVE',
+      paid_status: [],
+      location: {
+        city_name: 'Самарканд',
+        district: 'Сиабский р-н',
+        location_text: 'Самарканд, вокзал',
+      },
+    });
+    expect(out!.city_name).toBe('Самарканд');
+    expect(out!.district_name).toBe('Сиабский р-н');
+    expect(out!.location_line).toBe('Самарканд, вокзал');
+  });
+
+  it('maps isPinned and OpenAPI-like list item fields', () => {
+    const out = normalizeAdListItemDto({
+      id: '0e2de844-40d7-4e3f-a476-009187b5a7f8',
+      title: 'iPhone 13 Pro',
+      status: 'ACTIVE',
+      paid_status: [{ id: 'p1', code: 'PINNED', active_from: '2026-01-22T10:15:30.000Z', active_until: '2026-02-22T10:15:30.000Z', auto_renew: false, status: 'ACTIVE' }],
+      region: 'TASHKENT',
+      region_name: 'Tashkent',
+      city_name: 'Chilonzor',
+      address: 'Uzbekistan, Tashkent',
+      address_raw: 'сырой адрес из формы',
+      lat: 41.311081,
+      lng: 69.240562,
+      is_pinned: true,
+      category: { id: 'cat-1', name: 'Телефоны' },
+    });
+    expect(out).not.toBeNull();
+    expect(out!.isPinned).toBe(true);
+    expect(out!.paidStatus[0]?.code).toBe('PINNED');
+    expect(out!.addressRaw).toBe('сырой адрес из формы');
+    expect(out!.latitude).toBe(41.311081);
+    expect(out!.longitude).toBe(69.240562);
+    expect(out!.category).toBe('Телефоны');
+  });
+
   it('maps subcategory_id when parent category_id is separate', () => {
     const out = normalizeAdListItemDto({
       id: 'ad-parent-leaf',

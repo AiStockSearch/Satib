@@ -40,5 +40,11 @@ describe('deriveHomeOfferCardGridPromotionVm', () => {
     const vm = deriveHomeOfferCardGridPromotionVm({ badge: undefined, promotionCodes: ['AD_HIGHLIGHT'] }, colors);
     expect(vm.frameBorderColor).toBe('H');
   });
+
+  it('treats PINNED like TOP for top styling', () => {
+    const vm = deriveHomeOfferCardGridPromotionVm({ badge: 'Топ', promotionCodes: ['pinned'] }, colors);
+    expect(vm.isTop).toBe(true);
+    expect(vm.badgeBgColor).toBe('T');
+  });
 });
 

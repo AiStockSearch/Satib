@@ -5,11 +5,11 @@ import type { IDataStore } from '@/core/datastore/DataStore';
 
 import { applyFavoriteServerTruth } from './applyFavoriteServerTruth';
 
-const DEFAULT_CHUNK = 6;
+const DEFAULT_BULK_CHUNK = 80;
 
 /**
  * Сверка закреплённых id с сервером (логин, фокус таба «Избранное», ручной вызов).
- * Ошибки по отдельным id игнорируются.
+ * Чанки POST bulk check; ошибки по чанку игнорируются.
  */
 export async function reconcilePinnedFavoritesWithServer(params: {
   dataStore: IDataStore;
@@ -17,19 +17,19 @@ export async function reconcilePinnedFavoritesWithServer(params: {
   adIds: readonly string[];
   chunkSize?: number;
 }): Promise<void> {
-  const { dataStore, queryClient, chunkSize = DEFAULT_CHUNK } = params;
+  const { dataStore, queryClient, chunkSize = DEFAULT_BULK_CHUNK } = params;
   const ids = [...new Set(params.adIds.map((id) => id.trim()).filter(Boolean))];
+
   for (let i = 0; i < ids.length; i += chunkSize) {
     const chunk = ids.slice(i, i + chunkSize);
-    await Promise.all(
-      chunk.map(async (adId) => {
-        try {
-          const r = await favoritesApi.check(adId);
-          applyFavoriteServerTruth({ dataStore, queryClient, adId, isFavorite: r.isFavorite });
-        } catch {
-          // сеть/401 — пропускаем точку; следующий триггер повторит
-        }
-      })
-    );
+    try {
+      const { favorites } = await favoritesApi.bulkCheck({ ad_ids: chunk });
+      const favSet = new Set(favorites);
+      for (const adId of chunk) {
+        applyFavoriteServerTruth({ dataStore, queryClient, adId, isFavorite: favSet.has(adId) });
+      }
+    } catch {
+      // сеть/401 — пропускаем чанк
+    }
   }
 }

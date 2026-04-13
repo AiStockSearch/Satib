@@ -5,7 +5,7 @@ import { formatPriceCompactAmount } from '@/utils/formatPrice';
 import { resolveListingPriceHintFromListDto } from '@/utils/listingPrice';
 
 import type { HomeAdsMapperCopy, HomeSectionItem } from '../HomeSubcategories.types';
-import { safeText } from './homeText';
+import { resolveAdSubtitle } from '@/screens/Home/domain/homeAdsMapper';
 
 function parseIsoTimestampMs(input: string): number | null {
   const s = String(input ?? '').trim();
@@ -55,25 +55,6 @@ export function resolveAdImage(ad: AdListItemDto): ImageSourcePropType | undefin
 }
 
 /**
- * Builds a stable subtitle string for an ad card from the best available location field.
- *
- * Example:
- * ```ts
- * const subtitle = resolveAdSubtitle(ad);
- * ```
- */
-export function resolveAdSubtitle(ad: AdListItemDto): string {
-  return (
-    safeText(ad.addressRaw) ||
-    safeText(ad.address) ||
-    safeText(ad.city_name) ||
-    safeText(ad.region_name) ||
-    safeText(ad.region) ||
-    ''
-  );
-}
-
-/**
  * Maps `AdListItemDto` into the Home feed item view-model.
  *
  * Constraints:
@@ -94,9 +75,16 @@ export function mapAdToHomeItem(
 ): HomeSectionItem {
   const urgency = ad as AdListItemDto & { isUrgent?: boolean; isHighlighted?: boolean };
   const promotionCodesRaw = resolveActivePromotionCodes(ad, Date.now());
-  const hasCode = (code: string) => promotionCodesRaw.includes(code);
+  const hasCode = (code: string) => {
+    const u = code.toUpperCase();
+    return promotionCodesRaw.some((c) => String(c).trim().toUpperCase() === u);
+  };
   const hasUrgent = hasCode('URGENT') || Boolean(urgency.isUrgent);
-  const hasTop = hasCode('TOP') || Boolean(urgency.isHighlighted);
+  const hasTop =
+    hasCode('TOP') ||
+    hasCode('PINNED') ||
+    Boolean(ad.isPinned) ||
+    Boolean(urgency.isHighlighted);
 
   const priceHint = resolveListingPriceHintFromListDto(ad, {
     labels: {
