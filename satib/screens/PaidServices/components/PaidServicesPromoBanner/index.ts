@@ -1,0 +1,1 @@
+export { PaidServicesPromoBanner } from './PaidServicesPromoBanner';

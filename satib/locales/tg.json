@@ -524,6 +524,30 @@
     ],
     "translation": "0"
   },
+  "QFW07h": {
+    "translation": "",
+    "message": "1 объявление",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        30
+      ]
+    ]
+  },
+  "LAEo5e": {
+    "translation": "",
+    "message": "10 объявлений",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        40
+      ]
+    ]
+  },
   "B8bJpd": {
     "message": "105082, г. Ташкент,\nСпартаковская площадь, 16/15 стр. 6",
     "placeholders": {},
@@ -540,17 +564,81 @@
     ],
     "translation": "105082, Тошканд,\n16/15 Spartakovskaya майдони, bld. 6"
   },
+  "Sp9RnU": {
+    "translation": "",
+    "message": "15 объявлений",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        42
+      ]
+    ]
+  },
+  "VTg1Tm": {
+    "translation": "",
+    "message": "2 объявления",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        32
+      ]
+    ]
+  },
+  "T6Zp50": {
+    "translation": "",
+    "message": "3 объявления",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        34
+      ]
+    ]
+  },
+  "CpNx1z": {
+    "translation": "",
+    "message": "30 объявлений",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        44
+      ]
+    ]
+  },
   "1iJ+i3": {
     "message": "5 объявлений",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        36
+      ],
+      [
         "screens/Profile/hooks/useProfileCustomText.ts",
         77
       ]
     ],
     "translation": "5 рӯйхатҳо"
+  },
+  "R8TJv7": {
+    "translation": "",
+    "message": "7 объявлений",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        38
+      ]
+    ]
   },
   "lt5b8n": {
     "message": "App Store",
@@ -563,6 +651,18 @@
       ]
     ],
     "translation": "Store Барномаҳо"
+  },
+  "8O9shh": {
+    "translation": "",
+    "message": "ClickUZ",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        183
+      ]
+    ]
   },
   "/ITcnz": {
     "message": "day",
@@ -699,6 +799,30 @@
       ]
     ],
     "translation": "O 'zbekcha"
+  },
+  "aMvtCR": {
+    "translation": "",
+    "message": "Payme",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        189
+      ]
+    ]
+  },
+  "7H9ooD": {
+    "translation": "",
+    "message": "PAYNET",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        177
+      ]
+    ]
   },
   "uO9WLl": {
     "message": "Push",
@@ -1743,7 +1867,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        210
+        212
       ]
     ],
     "translation": "Ang lahat ng mga naka-save na paghahanap ay tang"
@@ -2004,6 +2128,10 @@
       [
         "components/Modal/PaymentMethodModal/PaymentMethodModal.connected.tsx",
         89
+      ],
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        266
       ]
     ],
     "translation": "Лутфан, усули пардохтро интихоб кунед"
@@ -2401,7 +2529,6 @@
     "translation": "рӯз"
   },
   "W9RKC+": {
-    "translation": "",
     "message": "Детали отправлены на вашу электронную почту.",
     "placeholders": {},
     "comments": [],
@@ -2410,7 +2537,8 @@
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
         37
       ]
-    ]
+    ],
+    "translation": ""
   },
   "IrXtLJ": {
     "message": "Для бизнеса",
@@ -2740,6 +2868,30 @@
     ],
     "translation": "Агар шумо ягон савол ё пешниҳод, лутфан бо мо дар тамос шавед"
   },
+  "CnRmH3": {
+    "translation": "",
+    "message": "за день",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        126
+      ]
+    ]
+  },
+  "fo4tcL": {
+    "translation": "",
+    "message": "за объявление",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        125
+      ]
+    ]
+  },
   "JQRsmB": {
     "message": "Заблокировать",
     "placeholders": {},
@@ -2873,7 +3025,6 @@
     "translation": "Бор шуда истодааст..."
   },
   "d9Fqmh": {
-    "translation": "",
     "message": "Заказ успешно оформлен!",
     "placeholders": {},
     "comments": [],
@@ -2882,7 +3033,8 @@
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
         36
       ]
-    ]
+    ],
+    "translation": ""
   },
   "p+2NGb": {
     "message": "Закрыть",
@@ -3006,6 +3158,10 @@
         20
       ],
       [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        267
+      ],
+      [
         "screens/Payments/Payments.connected.tsx",
         400
       ]
@@ -3082,7 +3238,8 @@
         "screens/PaidServices/PaidServices.connected.tsx",
         28
       ]
-    ]
+    ],
+    "obsolete": true
   },
   "UKfQk3": {
     "message": "Здесь видны только ваши отзывы к продавцам",
@@ -3139,11 +3296,11 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        255
+        257
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        264
+        266
       ]
     ],
     "translation": "Mga Paborito"
@@ -3308,6 +3465,154 @@
     ],
     "translation": "Бо истифода аз хидмати Satib, шумо ба шартҳо розӣ мешавед"
   },
+  "1O3e1t": {
+    "translation": "",
+    "message": "Итого",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        82
+      ],
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        95
+      ]
+    ]
+  },
+  "x9jVzp": {
+    "translation": "",
+    "message": "Итого за 1 объявление",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        66
+      ]
+    ]
+  },
+  "LpyUmC": {
+    "translation": "",
+    "message": "Итого за 10 объявлений",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        76
+      ]
+    ]
+  },
+  "YN9yf4": {
+    "translation": "",
+    "message": "Итого за 14 дней",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        93
+      ]
+    ]
+  },
+  "QmrqDQ": {
+    "translation": "",
+    "message": "Итого за 15 объявлений",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        78
+      ]
+    ]
+  },
+  "bffo5V": {
+    "translation": "",
+    "message": "Итого за 2 объявления",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        68
+      ]
+    ]
+  },
+  "7L3wS+": {
+    "translation": "",
+    "message": "Итого за 3 дня",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        89
+      ]
+    ]
+  },
+  "KWHu9Q": {
+    "translation": "",
+    "message": "Итого за 3 объявления",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        70
+      ]
+    ]
+  },
+  "mdCjUA": {
+    "translation": "",
+    "message": "Итого за 30 объявлений",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        80
+      ]
+    ]
+  },
+  "TJc8tI": {
+    "translation": "",
+    "message": "Итого за 5 объявлений",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        72
+      ]
+    ]
+  },
+  "H5duft": {
+    "translation": "",
+    "message": "Итого за 7 дней",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        91
+      ]
+    ]
+  },
+  "tYe8W3": {
+    "translation": "",
+    "message": "Итого за 7 объявлений",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        74
+      ]
+    ]
+  },
   "Rcbm/i": {
     "message": "К покупкам",
     "placeholders": {},
@@ -3459,7 +3764,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        225
+        227
       ]
     ],
     "translation": "Ягон категория муайян нашудааст"
@@ -3471,7 +3776,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        240
+        242
       ]
     ],
     "translation": "Аломатҳо: @ action"
@@ -3872,6 +4177,10 @@
       [
         "screens/MyWallet/MyWallet.connected.tsx",
         165
+      ],
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        171
       ]
     ],
     "translation": "Ҳамёни Ман"
@@ -4079,7 +4388,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        272
+        274
       ]
     ],
     "translation": "Mag-click ♡ sa listahan na iyong nais mong intereso at i-save ito dito"
@@ -5195,7 +5504,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        244
+        246
       ]
     ],
     "translation": "Walang bagong mga listahan"
@@ -5229,7 +5538,6 @@
     "translation": "Шарҳи нав"
   },
   "recU0A": {
-    "translation": "",
     "message": "Номер заказа:",
     "placeholders": {},
     "comments": [],
@@ -5238,7 +5546,8 @@
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
         38
       ]
-    ]
+    ],
+    "translation": ""
   },
   "MdNEZT": {
     "message": "Номер не найден. Переключили на регистрацию.",
@@ -5464,6 +5773,30 @@
     ],
     "translation": "Mga listahan"
   },
+  "r5/dOo": {
+    "translation": "",
+    "message": "Ознакомиться с условиями пакета объявлений",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        252
+      ]
+    ]
+  },
+  "vKMbVz": {
+    "translation": "",
+    "message": "Ознакомлен(а) с условиями пакета объявлений",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        259
+      ]
+    ]
+  },
   "6ZLX/Q": {
     "message": "Ознакомьтесь с отзывами перед покупкой",
     "placeholders": {},
@@ -5569,7 +5902,6 @@
     "translation": "Сабаби шикоятро тавсиф кунед"
   },
   "EVfc+m": {
-    "translation": "",
     "message": "Оплата",
     "placeholders": {},
     "comments": [],
@@ -5578,7 +5910,8 @@
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
         35
       ]
-    ]
+    ],
+    "translation": ""
   },
   "hzE+DV": {
     "message": "Оплатить {0}",
@@ -5971,7 +6304,7 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        197
+        199
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
@@ -6099,7 +6432,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        216
+        218
       ]
     ],
     "translation": "Холӣ кардан"
@@ -6111,7 +6444,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        204
+        206
       ]
     ],
     "translation": "Тоза кардани ҳамаи ҷустуҷӯҳои захирашуда?"
@@ -6123,7 +6456,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        269
+        271
       ]
     ],
     "translation": "Тоза кардани имконоти ҷустуҷӯ"
@@ -6220,6 +6553,18 @@
     ],
     "translation": "Error, mangyaring subukan muli."
   },
+  "fkew1D": {
+    "translation": "",
+    "message": "Пакеты объявлений",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        244
+      ]
+    ]
+  },
   "Y24k9F": {
     "message": "Пароль",
     "placeholders": {},
@@ -6312,6 +6657,18 @@
     ],
     "translation": "Гузариш ба чатҳо"
   },
+  "rw1MsS": {
+    "translation": "",
+    "message": "Перейти к оплате",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        256
+      ]
+    ]
+  },
   "q8oS5W": {
     "message": "Переписка с продавцом",
     "placeholders": {},
@@ -6375,7 +6732,7 @@
     "origin": [
       [
         "screens/PaidServices/PaidServices.connected.tsx",
-        27
+        242
       ],
       [
         "screens/Profile/hooks/useProfileCustomText.ts",
@@ -7457,7 +7814,7 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        308
+        310
       ],
       [
         "screens/MenuLocation/MenuLocation.connected.tsx",
@@ -7465,6 +7822,30 @@
       ]
     ],
     "translation": "Амал"
+  },
+  "ii/B9T": {
+    "translation": "",
+    "message": "Приобрести пакеты объявлений",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        248
+      ]
+    ]
+  },
+  "cIzkXi": {
+    "translation": "",
+    "message": "Приобрести продвижение",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        248
+      ]
+    ]
   },
   "0oeGRe": {
     "message": "Причина жалобы",
@@ -7621,6 +8002,54 @@
       ]
     ],
     "translation": "Фурӯшанда"
+  },
+  "IYFj4g": {
+    "translation": "",
+    "message": "Продвижение",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        245
+      ]
+    ]
+  },
+  "4wORzg": {
+    "translation": "",
+    "message": "Продвижение 14 дней",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        57
+      ]
+    ]
+  },
+  "CZ2Ds9": {
+    "translation": "",
+    "message": "Продвижение 3 дня",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        53
+      ]
+    ]
+  },
+  "47WqKE": {
+    "translation": "",
+    "message": "Продвижение 7 дней",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        55
+      ]
+    ]
   },
   "cGj+fK": {
     "message": "Продлить рекламу",
@@ -7942,7 +8371,7 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        309
+        311
       ]
     ],
     "translation": "Таҳрир"
@@ -8503,7 +8932,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        246
+        248
       ]
     ],
     "translation": "I-ulat ang mga bagong listahan sa pamamag"
@@ -8579,7 +9008,7 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        242
+        244
       ],
       [
         "screens/Payments/Payments.connected.tsx",
@@ -8607,7 +9036,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        226
+        228
       ]
     ],
     "translation": "Наметавонам сертификатро пурбор кунам"
@@ -8635,7 +9064,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        258
+        260
       ]
     ],
     "translation": "Ҷустуҷӯҳои захирашуда"
@@ -8647,7 +9076,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        286
+        288
       ]
     ],
     "translation": "Ҷустуҷӯи захирашуда"
@@ -8659,7 +9088,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        276
+        278
       ]
     ],
     "translation": "I-save ang iyong paghahanap upang mabilis na bumalik sa mga setting at"
@@ -9027,7 +9456,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        270
+        272
       ]
     ],
     "translation": "Wala ka pa rin ang anumang mga paborito"
@@ -9039,7 +9468,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        274
+        276
       ]
     ],
     "translation": "Wala ka ng anumang naka-save na mga paghahanap"
@@ -9155,7 +9584,7 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        214
+        216
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
@@ -9247,7 +9676,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        202
+        204
       ]
     ],
     "translation": "Sigurado ka bang gusto mong tanggalin ang naka-save na paghahan"
@@ -9479,6 +9908,18 @@
       ]
     ],
     "translation": "Суроғаи ҳуқуқиро муайян кунед"
+  },
+  "40KSby": {
+    "translation": "",
+    "message": "Условия пакета появятся после подключения контента.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        236
+      ]
+    ]
   },
   "XZR99j": {
     "message": "условия публичной оферты.",
@@ -9764,6 +10205,18 @@
     ],
     "translation": "Mga chat, bagong mga mensahe"
   },
+  "moLU+G": {
+    "translation": "",
+    "message": "Чем больше количество, тем дешевле",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        251
+      ]
+    ]
+  },
   "dmDcfJ": {
     "message": "Читать полностью",
     "placeholders": {},
@@ -9899,7 +10352,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        208
+        210
       ]
     ],
     "translation": "Ang query sa paghahanap na ito ay mula sa listahan."
