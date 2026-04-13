@@ -654,6 +654,7 @@
 
 - [x] **R&D: молекула промо-pill на карточке листинга (Топ / Срочно / бизнес / обложка)** [task_id: `home-listing-promo-pill-badge-molecule-2026-04-13`; Level 1 — docs] — **`/rnd` 2026-04-13**
   - **R&D:** `memory-bank/creative/rnd-home-listing-promo-pill-badge-molecule-2026-04-13.md` (**conclusion:** **Option 2** — презентационная молекула + VM с `iconKind` и цветами; иконка короны для Топ и молнии для Срочно на этапе `/build`; featured «Для бизнеса» и `ImageCornerBadge` — отдельные поверхности без принудительного merge)
+  - **Implementation:** `docs/superpowers/plans/2026-04-13-listing-promo-pill-molecule.md` — done (2026-04-13)
   - **Следующий шаг:** `/plan` → `/build`: `satib/components/Molecules/ListingPromoPill/` + расширение `HomeOfferCardGridPromotionVm`; Cosmos + RNTL.
 
 - [x] **Меню → «Показать объявления»:** переход на **`HomeSubcategories`** с **`categoryId`** вместо **`CategoryFilters`** [task_id: `menu-subcategory-navigate-home-subcategories-2026-04-12`; Level 1] — **`/build` 2026-04-12** · **`/reflect` 2026-04-12**
