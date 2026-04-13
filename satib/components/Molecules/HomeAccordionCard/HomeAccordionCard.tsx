@@ -14,7 +14,6 @@ import {
 
 export type HomeAccordionCardItem = {
   id: string;
-  /** См. `HomeSectionItem.listRowKey` — уникальный ключ при дублях `id` в карусели. */
   listRowKey?: string;
   title: string;
   subtitle: string;
@@ -47,36 +46,11 @@ export const HomeAccordionCard = memo(function HomeAccordionCard({ item, onPress
       style={[homeAccordionCardStaticStyles.pressable, themed.pressable]}
     >
       <View style={homeAccordionCardStaticStyles.inner}>
-        {item.image ? (
           <AppImage
             source={item.image}
             containerStyle={homeAccordionCardStaticStyles.imageContainer}
             imageStyle={homeAccordionCardStaticStyles.image}
           />
-        ) : null}
-        <View style={homeAccordionCardStaticStyles.footer}>
-          <View style={[homeAccordionCardStaticStyles.scrim, themed.scrim]} pointerEvents='none' />
-          <View style={homeAccordionCardStaticStyles.footerText}>
-            <Typography
-              variant='span'
-              weight='semibold'
-              numberOfLines={2}
-              ellipsizeMode='tail'
-              style={[homeAccordionCardStaticStyles.titleText, themed.title]}
-            >
-              {item.title}
-            </Typography>
-            <Typography
-              variant='span'
-              weight='regular'
-              numberOfLines={2}
-              ellipsizeMode='tail'
-              style={[homeAccordionCardStaticStyles.subtitleText, themed.subtitle]}
-            >
-              {item.subtitle}
-            </Typography>
-          </View>
-        </View>
       </View>
     </Pressable>
   );

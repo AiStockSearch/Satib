@@ -70,7 +70,7 @@ export const HomeSubcategoryCard = memo(function HomeSubcategoryCard({
         ) : null}
         {image ? (
           <View
-            style={[homeSubcategoryCardStaticStyles.labelScrim, themed.labelScrim]}
+            style={[homeSubcategoryCardStaticStyles.labelScrim]}
             pointerEvents='none'
           />
         ) : null}
