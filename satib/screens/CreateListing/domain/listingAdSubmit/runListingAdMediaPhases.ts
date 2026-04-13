@@ -1,5 +1,6 @@
 import type { LocalMediaItem, LocalMediaItemId } from '@/features/listing-wizard';
 
+import type { UploadMediaBatchItem, UploadMediaBatchItemSettledResult } from '../../data/upload-media-batch/types';
 import { isRemoteListingMediaUri, listingRemotePhotoServerId } from '../listingRemoteMediaIds';
 
 import type { ListingAdMediaPorts, UploadedListingMediaRef } from './mediaPorts';
@@ -40,11 +41,17 @@ function buildRemoteUploadedRefs(items: LocalMediaItem[]): Record<LocalMediaItem
   return out;
 }
 
+export type RunListingAdMediaPhasesOnMediaItemSettled = (
+  item: UploadMediaBatchItem,
+  result: UploadMediaBatchItemSettledResult<UploadedListingMediaRef>,
+) => void;
+
 export type RunListingAdMediaPhasesInput = {
   items: LocalMediaItem[];
   uploadOne: ((item: LocalMediaItem) => Promise<UploadedListingMediaRef>) | undefined;
   concurrency: number;
   ports: ListingAdMediaPorts;
+  onMediaItemSettled?: RunListingAdMediaPhasesOnMediaItemSettled;
 };
 
 /**
@@ -52,7 +59,7 @@ export type RunListingAdMediaPhasesInput = {
  * Без React, без publish-context. Ошибки unsupported / partial batch — отдельные ветки результата.
  */
 export async function runListingAdMediaPhases(input: RunListingAdMediaPhasesInput): Promise<RunListingAdMediaPhasesResult> {
-  const { items, uploadOne, concurrency, ports } = input;
+  const { items, uploadOne, concurrency, ports, onMediaItemSettled } = input;
   const remoteUploadedRefs = buildRemoteUploadedRefs(items);
 
   if (!uploadOne) {
@@ -104,6 +111,7 @@ export async function runListingAdMediaPhases(input: RunListingAdMediaPhasesInpu
       items: plan.uploadableItems,
       concurrency,
       uploadOne,
+      ...(onMediaItemSettled ? { onItemSettled: onMediaItemSettled } : {}),
     });
 
     await ports.cleanupTempFiles(tempFileUrisToCleanup);

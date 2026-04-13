@@ -91,6 +91,35 @@ describe('runListingAdMediaPhases', () => {
     expect(ports.uploadMediaBatch).toHaveBeenCalled();
   });
 
+  it('forwards onMediaItemSettled to uploadMediaBatch as onItemSettled', async () => {
+    const p = createLocalMediaItem({
+      kind: 'photo',
+      localUri: 'file://a.jpg',
+      meta: { kind: 'photo', uri: 'file://a.jpg' },
+    });
+    const onMediaItemSettled = jest.fn();
+    const uploadedRef = { serverId: 'srv-1', kind: 'photo' as const };
+    const ports = portsStub({
+      buildUploadPlan: jest.fn(() => ({ uploadableItems: [p], failedById: {} })),
+      uploadMediaBatch: jest.fn(async (args) => {
+        expect(args.onItemSettled).toBe(onMediaItemSettled);
+        args.onItemSettled?.(p, { ok: true, uploaded: uploadedRef });
+        return { uploadedById: { [p.id]: uploadedRef }, failedById: {} };
+      }) as ListingAdMediaPorts['uploadMediaBatch'],
+    });
+
+    await runListingAdMediaPhases({
+      items: [p],
+      uploadOne: async () => uploadedRef,
+      concurrency: 2,
+      ports,
+      onMediaItemSettled,
+    });
+
+    expect(onMediaItemSettled).toHaveBeenCalledTimes(1);
+    expect(onMediaItemSettled).toHaveBeenCalledWith(p, { ok: true, uploaded: uploadedRef });
+  });
+
   it('blocked_upload_partial when batch has failures', async () => {
     const p1 = createLocalMediaItem({
       kind: 'photo',
