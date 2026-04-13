@@ -55,6 +55,17 @@ describe('PaidServicesPromotion.connected', () => {
     capturedProps = undefined;
   });
 
+  it('passes applied calculator vm from packages and promotion draft', () => {
+    renderPromotion();
+
+    expect(capturedProps?.appliedCalculatorRows?.length).toBeGreaterThan(0);
+    expect(capturedProps?.appliedCalculatorRows?.[0]?.rowKey).toBe('adsCount');
+    expect(capturedProps?.appliedPerDayLabel).toBeTruthy();
+    expect(capturedProps?.appliedPerDayValue).toMatch(/сум/u);
+    expect(capturedProps?.appliedTotalLabel).toBeTruthy();
+    expect(capturedProps?.appliedTotalValue).toMatch(/сум/u);
+  });
+
   it('keeps next disabled for top without days, then enables after choosing 7 and navigates', () => {
     renderPromotion();
 

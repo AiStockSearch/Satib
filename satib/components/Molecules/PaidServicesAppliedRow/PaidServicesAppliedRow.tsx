@@ -19,7 +19,7 @@ export const PaidServicesAppliedRow = memo(function PaidServicesAppliedRow(props
       </Typography>
       <View style={styles.leader} />
       {props.variant.type === 'text' ? (
-        <Typography variant='body' weight='medium' style={styles.value}>
+        <Typography variant='body' weight={props.valueWeight ?? 'medium'} style={styles.value}>
           {props.variant.value}
         </Typography>
       ) : (

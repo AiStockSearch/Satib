@@ -6,7 +6,25 @@ export type PaidServicesPromotionServiceRowVm = {
   key: PromotionServiceKey;
   title: string;
   priceLabel?: string;
+  /** Подзаголовок под основной строкой (референс). */
+  description: string;
+  /** Компактный pill рядом с заголовком (например Reels). */
+  badgeLabel?: string;
   enabled: boolean;
+};
+
+/** Одна карточка выбора в модалке «дней в топе». */
+export type PaidServicesTopDaysModalOptionVm = {
+  days: number;
+  durationLabel: string;
+  costCaptionLabel: string;
+  priceLabel: string;
+};
+
+export type PaidServicesAppliedCalculatorRowVm = {
+  label: string;
+  variant: { type: 'text'; value: string } | { type: 'check' };
+  rowKey: string;
 };
 
 export type PaidServicesPromotionViewProps = {
@@ -19,21 +37,27 @@ export type PaidServicesPromotionViewProps = {
   previewTitle: string;
   topDaysLabel: string;
   topDaysValueLabel: string;
+  /** Показывается под блоком «Количество дней», только при включённом «Поднятие в топ». */
+  topTierHintMessage: string;
   topDaysModalTitle: string;
-  topDaysConfirmLabel: string;
+  topDaysModalCloseLabel: string;
   nextLabel: string;
   canProceed: boolean;
   draft: PromotionDraft;
   serviceRows: PaidServicesPromotionServiceRowVm[];
-  appliedServicesLines: string[];
-  topDayChoices: readonly number[];
+  appliedCalculatorRows: PaidServicesAppliedCalculatorRowVm[];
+  appliedPerDayLabel: string;
+  appliedPerDayValue: string;
+  appliedTotalLabel: string;
+  appliedTotalValue: string;
+  /** Карточки выбора: один тап применяет дни и закрывает модалку. */
+  topDaysModalOptions: readonly PaidServicesTopDaysModalOptionVm[];
   selectedTopDays?: number;
   isTopDaysModalVisible: boolean;
   onPressBack: () => void;
   onToggleService: (key: PromotionServiceKey, enabled: boolean) => void;
   onOpenTopDaysModal: () => void;
-  onSelectTopDaysChoice: (days: number) => void;
-  onConfirmTopDays: () => void;
+  onPickTopDays: (days: number) => void;
   onCloseTopDaysModal: () => void;
   onPressNext: () => void;
 };

@@ -5,7 +5,10 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useCallback, useMemo, useState } from 'react';
 import { useTheme } from '@shopify/restyle';
 
+import { formatSumAmount } from '@/components/Modal/PaymentMethodModal/PaymentMethodModal.utils';
 import type { AppRestyleTheme } from '@/theme';
+import { buildAppliedCalculatorModel } from '@/screens/PaidServices/domain/paidServicesAppliedCalculator';
+import { PAID_SERVICES_MOCK_PACKAGES } from '@/screens/PaidServices/domain/paidServicesMockPackages';
 import {
   isPromotionStepReadyForNext,
   PAID_SERVICES_TOP_DAY_CHOICES,
@@ -17,7 +20,7 @@ import { PAID_SERVICES_FLOW_ROUTER } from '@/screens/PaidServices/flow/PaidServi
 import type { PaidServicesStackParamList } from '@/screens/PaidServices/flow/PaidServicesFlowParamList';
 
 import { PaidServicesPromotionView } from './PaidServicesPromotion.screen';
-import type { PromotionServiceKey } from './types';
+import type { PaidServicesAppliedCalculatorRowVm, PromotionServiceKey } from './types';
 
 export function PaidServicesPromotionScreen() {
   const { i18n } = useLingui();
@@ -25,6 +28,63 @@ export function PaidServicesPromotionScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<PaidServicesStackParamList>>();
   const { state, dispatch } = usePaidServicesFlow();
   const draft = state.promotion;
+
+  const selectedPackage = useMemo(() => {
+    const id = state.packages.selectedPackageId;
+    return PAID_SERVICES_MOCK_PACKAGES.find((p) => p.id === id) ?? PAID_SERVICES_MOCK_PACKAGES[0];
+  }, [state.packages.selectedPackageId]);
+
+  const adsCount = selectedPackage.adsCount;
+  const boostsCount = state.packages.boostsCount ?? adsCount;
+
+  const appliedCalc = useMemo(
+    () => buildAppliedCalculatorModel({ adsCount, boostsCount, draft }),
+    [adsCount, boostsCount, draft],
+  );
+
+  const appliedCalculatorRows = useMemo((): PaidServicesAppliedCalculatorRowVm[] => {
+    const out: PaidServicesAppliedCalculatorRowVm[] = [];
+    for (const row of appliedCalc.rows) {
+      if (row.kind === 'number') {
+        if (row.field === 'adsCount') {
+          out.push({
+            rowKey: 'adsCount',
+            label: i18n._(t`Количество объявлений`),
+            variant: { type: 'text', value: i18n.number(row.value) },
+          });
+        } else if (row.field === 'boostsCount') {
+          out.push({
+            rowKey: 'boostsCount',
+            label: i18n._(t`Количество поднятий`),
+            variant: { type: 'text', value: i18n.number(row.value) },
+          });
+        } else {
+          out.push({
+            rowKey: 'topDays',
+            label: i18n._(t`Количество дней в топе`),
+            variant: { type: 'text', value: String(row.value) },
+          });
+        }
+      } else {
+        const label =
+          row.field === 'reels'
+            ? i18n._(t`Показы в Reels`)
+            : row.field === 'priceHighlight'
+              ? i18n._(t`Выделить цену`)
+              : row.field === 'colorHighlight'
+                ? i18n._(t`Выделить цветом`)
+                : row.field === 'urgent'
+                  ? i18n._(t`Срочное объявление`)
+                  : i18n._(t`Автопродление`);
+        out.push({
+          rowKey: `service-${row.field}`,
+          label,
+          variant: row.on ? { type: 'check' } : { type: 'text', value: '' },
+        });
+      }
+    }
+    return out;
+  }, [appliedCalc.rows, i18n]);
 
   const [isTopDaysModalVisible, setTopDaysModalVisible] = useState(false);
   const [pendingTopDays, setPendingTopDays] = useState<number | undefined>();
@@ -154,29 +214,6 @@ export function PaidServicesPromotionScreen() {
     [draft.services, i18n],
   );
 
-  const appliedServicesLines = useMemo(() => {
-    const lines: string[] = [];
-    if (draft.services.top) {
-      const topDays = draft.top.days ?? 0;
-      lines.push(
-        topDays > 0
-          ? i18n._(t`Поднятие в топ: ${topDays} дней`)
-          : i18n._(t`Поднятие в топ: не выбрано количество дней`),
-      );
-    }
-    if (draft.services.priceHighlight) lines.push(i18n._(t`Выделение цены`));
-    if (draft.services.colorHighlight) lines.push(i18n._(t`Цветное выделение`));
-    if (draft.services.urgent) lines.push(i18n._(t`Срочное объявление`));
-    if (draft.services.reels) lines.push(i18n._(t`Показы в Reels`));
-    if (draft.services.autoRenew) lines.push(i18n._(t`Автопродление`));
-
-    if (lines.length === 0) {
-      return [i18n._(t`Услуги пока не выбраны`)];
-    }
-
-    return lines;
-  }, [draft, i18n]);
-
   const topDaysValueLabel = useMemo(() => {
     if (typeof draft.top.days === 'number') {
       return i18n._(t`${draft.top.days} дн.`);
@@ -236,7 +273,11 @@ export function PaidServicesPromotionScreen() {
       canProceed,
       draft,
       serviceRows,
-      appliedServicesLines,
+      appliedCalculatorRows,
+      appliedPerDayLabel: i18n._(t`Сумма продвижения за 1 день`),
+      appliedPerDayValue: formatSumAmount(i18n, appliedCalc.perDaySom),
+      appliedTotalLabel: i18n._(t`Итого`),
+      appliedTotalValue: formatSumAmount(i18n, appliedCalc.totalSomV1),
       topDaysModalOptions,
       selectedTopDays: pendingTopDays ?? draft.top.days,
       isTopDaysModalVisible,
@@ -248,7 +289,8 @@ export function PaidServicesPromotionScreen() {
       onPressNext,
     }),
     [
-      appliedServicesLines,
+      appliedCalc,
+      appliedCalculatorRows,
       canProceed,
       colors.settingsScreenCanvas,
       draft,

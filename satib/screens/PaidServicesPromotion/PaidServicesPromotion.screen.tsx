@@ -1,13 +1,17 @@
+import { SymbolView } from 'expo-symbols';
 import React, { memo, useMemo } from 'react';
-import { Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
 import { CtaButton } from '@/components/Molecules/CtaButton';
+import { PaidServicesAppliedRow } from '@/components/Molecules/PaidServicesAppliedRow';
 import { Typography } from '@/components/Typography';
+import { PaidServicesPromoBanner } from '@/screens/PaidServices/components/PaidServicesPromoBanner';
 import type { AppRestyleTheme } from '@/theme';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { ms, s, vs } from '@/utils/scale';
 
+import { PaidServicesPromotionServiceRow } from './components/PaidServicesPromotionServiceRow';
 import { PaidServicesPromotionStepper } from './components/PaidServicesPromotionStepper';
 import { TopDaysModal } from './components/TopDaysModal';
 import type { PaidServicesPromotionViewProps } from './types';
@@ -28,9 +32,6 @@ export const PaidServicesPromotionView = memo(function PaidServicesPromotionView
           backgroundColor: theme.colors.modalRowMutedBg,
           borderColor: theme.colors.borderSubtle,
         },
-        iconPlaceholder: {
-          backgroundColor: theme.colors.modalRowPressedBg,
-        },
       }),
     [props.screenBg, theme.colors],
   );
@@ -48,34 +49,31 @@ export const PaidServicesPromotionView = memo(function PaidServicesPromotionView
           <View style={[styles.card, themed.card]}>
             {props.serviceRows.map((row, idx) => (
               <View key={row.key}>
-                <View style={styles.serviceRow}>
-                  <View style={styles.serviceMeta}>
-                    <View style={[styles.iconPlaceholder, themed.iconPlaceholder]} />
-                    <View style={styles.serviceTextWrap}>
-                      <Typography variant='body'>{row.title}</Typography>
-                      {row.priceLabel ? (
-                        <Typography variant='caption' style={themed.mutedText}>
-                          {row.priceLabel}
-                        </Typography>
-                      ) : null}
-                    </View>
-                  </View>
-                  <Switch
-                    value={row.enabled}
-                    onValueChange={(value) => props.onToggleService(row.key, value)}
-                    testID={`paid-services-promotion-switch-${row.key}`}
-                  />
-                </View>
+                <PaidServicesPromotionServiceRow
+                  row={row}
+                  onToggle={(value) => props.onToggleService(row.key, value)}
+                />
                 {row.key === 'top' && row.enabled ? (
                   <Pressable
                     testID='paid-services-promotion-top-days-trigger'
                     style={[styles.topDaysRow, themed.topDaysRow]}
-                    onPress={props.onOpenTopDaysModal}>
+                    onPress={props.onOpenTopDaysModal}
+                    accessibilityRole='button'>
                     <Typography variant='caption' style={themed.mutedText}>
                       {props.topDaysLabel}
                     </Typography>
-                    <Typography weight='semibold'>{props.topDaysValueLabel}</Typography>
+                    <View style={styles.topDaysValueCluster}>
+                      <Typography weight='semibold'>{props.topDaysValueLabel}</Typography>
+                      <SymbolView
+                        name={'chevron.down' as React.ComponentProps<typeof SymbolView>['name']}
+                        size={s(14)}
+                        tintColor={theme.colors.foregroundSubdued}
+                      />
+                    </View>
                   </Pressable>
+                ) : null}
+                {row.key === 'top' && row.enabled ? (
+                  <PaidServicesPromoBanner tone='success' message={props.topTierHintMessage} />
                 ) : null}
                 {idx < props.serviceRows.length - 1 ? <View style={[styles.rowDivider, themed.divider]} /> : null}
               </View>
@@ -86,11 +84,33 @@ export const PaidServicesPromotionView = memo(function PaidServicesPromotionView
             {props.appliedServicesTitle}
           </Typography>
           <View style={[styles.card, themed.card]} testID='paid-services-promotion-applied-card'>
-            {props.appliedServicesLines.map((line, idx) => (
-              <Typography key={`${line}-${idx}`} variant='caption' style={idx > 0 ? styles.appliedLine : undefined}>
-                {line}
-              </Typography>
+            {props.appliedCalculatorRows.map((row, idx) => (
+              <View
+                key={row.rowKey}
+                style={idx > 0 ? styles.appliedRowSpacing : undefined}
+                testID={`paid-services-promotion-applied-row-wrap-${row.rowKey}`}>
+                <PaidServicesAppliedRow
+                  label={row.label}
+                  variant={row.variant}
+                  testID={`paid-services-promotion-applied-row-${row.rowKey}`}
+                />
+              </View>
             ))}
+            <View style={styles.appliedRowSpacing}>
+              <PaidServicesAppliedRow
+                label={props.appliedPerDayLabel}
+                variant={{ type: 'text', value: props.appliedPerDayValue }}
+                testID='paid-services-promotion-applied-per-day'
+              />
+            </View>
+            <View style={styles.appliedRowSpacing}>
+              <PaidServicesAppliedRow
+                label={props.appliedTotalLabel}
+                variant={{ type: 'text', value: props.appliedTotalValue }}
+                valueWeight='semibold'
+                testID='paid-services-promotion-applied-total'
+              />
+            </View>
           </View>
 
           <Typography weight='semibold' style={styles.sectionTitle}>
@@ -112,11 +132,10 @@ export const PaidServicesPromotionView = memo(function PaidServicesPromotionView
       <TopDaysModal
         visible={props.isTopDaysModalVisible}
         title={props.topDaysModalTitle}
-        choices={props.topDayChoices}
+        closeLabel={props.topDaysModalCloseLabel}
+        options={props.topDaysModalOptions}
         selected={props.selectedTopDays}
-        confirmLabel={props.topDaysConfirmLabel}
-        onSelect={props.onSelectTopDaysChoice}
-        onConfirm={props.onConfirmTopDays}
+        onPick={props.onPickTopDays}
         onClose={props.onCloseTopDaysModal}
       />
     </View>
@@ -143,29 +162,9 @@ const styles = StyleSheet.create({
     paddingVertical: vs(12),
     marginBottom: vs(14),
   },
-  serviceRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: s(8),
-  },
-  serviceMeta: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flex: 1,
-    gap: s(10),
-  },
-  iconPlaceholder: {
-    width: s(28),
-    height: s(28),
-    borderRadius: ms(8),
-  },
-  serviceTextWrap: {
-    flex: 1,
-  },
   rowDivider: {
     height: 1,
-    marginVertical: vs(10),
+    marginVertical: vs(12),
   },
   topDaysRow: {
     borderWidth: 1,
@@ -177,8 +176,13 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: s(8),
   },
-  appliedLine: {
-    marginTop: vs(6),
+  topDaysValueCluster: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: s(6),
+  },
+  appliedRowSpacing: {
+    marginTop: vs(10),
   },
   preview: {
     height: vs(148),
