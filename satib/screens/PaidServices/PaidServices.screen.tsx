@@ -2,6 +2,7 @@ import React, { memo, useCallback, useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
+import { getFloatingBottomTabClearance } from '@/components/AppBottomTabs/metrics';
 import { PaymentMethodModalScreen } from '@/components/Modal/PaymentMethodModal/PaymentMethodModal.screen';
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import { SettingsFormCheckboxRow } from '@/components/Molecules/SettingsFormCheckboxRow';
@@ -27,7 +28,7 @@ export const PaidServicesView = memo(function PaidServicesView(props: PaidServic
           backgroundColor: theme.colors.settingsCardSurface,
           paddingHorizontal: s(16),
           paddingTop: vs(12),
-          paddingBottom: Math.max(props.bottomInset, vs(12)),
+          paddingBottom: Math.max(getFloatingBottomTabClearance(props.bottomInset), vs(12)),
         },
         summaryRow: {
           flexDirection: 'row',
