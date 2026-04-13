@@ -354,7 +354,7 @@ describe('HomeSubcategoriesEntryScreen (HomeSubcategories.connected)', () => {
     });
   });
 
-  it('search menu opens MenuHome (same as filters toolbar)', () => {
+  it('search menu opens MenuHome', () => {
     const homeNav = makeHomeNavigation();
 
     const { getByTestId } = renderWithProviders(
@@ -363,6 +363,21 @@ describe('HomeSubcategoriesEntryScreen (HomeSubcategories.connected)', () => {
 
     fireEvent.press(getByTestId('home-subcategories-search-menu'));
     expect(navigateToMenuHome).toHaveBeenCalledTimes(1);
+  });
+
+  it('filters toolbar navigates to CategoryFilters with route category id and title', () => {
+    const homeNav = makeHomeNavigation();
+
+    const { getByTestId } = renderWithProviders(
+      <HomeSubcategoriesEntryScreen navigation={homeNav as never} route={defaultRoute as never} />
+    );
+
+    fireEvent.press(getByTestId('home-subcategories-filters-button'));
+
+    expect(homeNav.navigate).toHaveBeenCalledWith('CategoryFilters', {
+      initialCategoryId: 'hub-cat',
+      initialCategoryLabel: 'Услуги',
+    });
   });
 
   it('рекомендации: ♡ добавляет paymo и шлёт enqueue синка', () => {

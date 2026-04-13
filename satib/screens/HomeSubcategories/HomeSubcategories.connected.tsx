@@ -1,7 +1,7 @@
 import type { NavigationProp } from '@react-navigation/native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import React, { useMemo } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
@@ -21,6 +21,7 @@ import { useSearch } from '@/core/react/contexts/SearchContext';
 import { useNotificationUnreadCountQuery } from '@/api/notification';
 import { useFamous } from '@/core/react/contexts/FamousContext';
 import { useFavoriteCommands } from '@/features/favorites';
+import { APP_ROUTER } from '@/constants/ROUTER';
 import type { AppStackParamList, HomeStackParamList } from '@/navigation/types';
 import { navigateToMenuHome } from '@/navigation/navigateToMenuHome';
 import { HomeSubcategoriesView } from './HomeSubcategories.screen';
@@ -133,6 +134,13 @@ export function HomeSubcategoriesConnectedScreen({ navigation, route }: Props) {
     navigateToMenuHome(appNavigation);
   }, [appNavigation]);
 
+  const onPressFiltersToolbar = useCallback(() => {
+    navigation.navigate(APP_ROUTER.CategoryFilters, {
+      initialCategoryId: categoryId || undefined,
+      initialCategoryLabel: subcategoriesSectionTitle,
+    });
+  }, [navigation, categoryId, subcategoriesSectionTitle]);
+
   const appHeaderRightActions = useHomeHeaderActions({
     unreadCount: unreadQuery.data?.count ?? 0,
     onPressNotifications,
@@ -179,7 +187,7 @@ export function HomeSubcategoriesConnectedScreen({ navigation, route }: Props) {
         subcategoriesToolbarCopy={customText.subcategoriesToolbarCopy}
         sortToolbarActive={sortToolbarActive}
         onPressSortToolbar={onPressSortToolbar}
-        onPressFiltersToolbar={onPressMenu}
+        onPressFiltersToolbar={onPressFiltersToolbar}
         onPressBack={onPressBack}
         searchQuery={searchQuery}
         onChangeSearchQuery={setSearchQuery}
