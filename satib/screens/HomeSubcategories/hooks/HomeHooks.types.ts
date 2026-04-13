@@ -20,6 +20,11 @@ export type HomeAdsMapperCopy = {
   freePriceLabel: string;
 };
 
+export type HomeFavoritesChromeCopy = {
+  addFavoriteAccessibilityLabel: string;
+  removeFavoriteAccessibilityLabel: string;
+};
+
 export type HomeBackendCopy = {
   vmCopy: HomeVmCopy;
   adsCopy: HomeAdsMapperCopy;
@@ -56,6 +61,8 @@ export type HomeCustomText = {
   };
   vmCopy: HomeVmCopy;
   adsCopy: HomeAdsMapperCopy;
+  /** Подписи a11y для ♡ в блоке «Рекомендации для вас». */
+  favoritesChrome: HomeFavoritesChromeCopy;
   pushPromptCopy: HomeNotificationPushPromptCopy;
   pushPromptA11yCopy: PushNotificationPromptModalProps['a11yCopy'];
   /** Опции модалки сортировки ленты (SortingModal), из `buildHomeSubcategoriesSortChoiceOptions`. */

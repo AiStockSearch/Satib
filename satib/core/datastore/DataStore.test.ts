@@ -4,6 +4,7 @@ import type { ILogger } from '../logger/Logger';
 import {
   chatMessageReceived,
   famousMergePaymos,
+  famousSetPinnedPaymosExplicit,
   notificationsSetBadgeCount,
   searchAddQuery,
   settingsMerge,
@@ -132,6 +133,31 @@ describe('DataStore', () => {
     await store.hydrate();
 
     expect(store.getSnapshot().search.savedQueries).toEqual(['legacy-q']);
+  });
+
+  it('famousMergePaymos drops pinned ids that are no longer present in paymos (cap / eviction)', () => {
+    const logger: ILogger = {
+      debug: jest.fn(),
+      info: jest.fn(),
+      warn: jest.fn(),
+      error: jest.fn(),
+    };
+
+    const storage = createSyncStorage({ id: 'test.datastore.famous.merge.pinned' });
+    const storageKey = '@carelink/datastore/snapshot:test.famous.merge.pinned';
+    const store = createDataStore({ logger, syncStorage: storage, storageKey });
+
+    store.dispatch(famousMergePaymos([{ id: 'p1', label: 'a' }, { id: 'p2', label: 'b' }]));
+    store.dispatch(famousSetPinnedPaymosExplicit('p1', true));
+    store.dispatch(famousSetPinnedPaymosExplicit('ghost', true));
+
+    expect(new Set(store.getSnapshot().famous.pinnedPaymosIds)).toEqual(new Set(['p1', 'ghost']));
+
+    store.dispatch(famousMergePaymos([{ id: 'p3', label: 'c' }]));
+
+    const snap = store.getSnapshot().famous;
+    expect(snap.paymos.map((p) => p.id)).toEqual(['p3', 'p1', 'p2']);
+    expect(snap.pinnedPaymosIds).toEqual(['p1']);
   });
 });
 

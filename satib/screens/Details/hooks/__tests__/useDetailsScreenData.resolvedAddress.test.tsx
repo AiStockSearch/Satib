@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { EventBus } from '@/core/events';
+import { FavoriteRemoteSyncProvider } from '@/core/favorites/FavoriteRemoteSyncContext';
 import { AppCoreProvider } from '@/core/react/AppCoreProvider';
 import { FamousProvider } from '@/core/react/contexts/FamousContext';
 import { useDetailsScreenData } from '../useDetailsScreenData';
@@ -59,7 +60,9 @@ function wrapperForClient(qc: QueryClient) {
       <LinguiProvider>
         <QueryClientProvider client={qc}>
           <AppCoreProvider eventBus={eventBus}>
-            <FamousProvider>{children}</FamousProvider>
+            <FamousProvider>
+              <FavoriteRemoteSyncProvider>{children}</FavoriteRemoteSyncProvider>
+            </FamousProvider>
           </AppCoreProvider>
         </QueryClientProvider>
       </LinguiProvider>

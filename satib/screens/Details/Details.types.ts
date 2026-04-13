@@ -168,6 +168,7 @@ export type DetailsViewProps = {
   onPressAllCharacteristics: () => void;
   onPressLeaveReview: () => void;
   onPressSimilarItem: (id: string) => void;
+  onToggleSimilarFavorite?: (id: string) => void;
   onSubmitQuestion: (message: string, options?: AskSellerSubmitOptions) => void | Promise<void>;
   onActiveImageChange: (index: number) => void;
   existingChatPreview: ListingDetailsAskExistingChatPreview | null;

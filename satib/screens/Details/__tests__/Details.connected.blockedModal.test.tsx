@@ -1,5 +1,11 @@
 import React from 'react';
 import { act, render } from '@testing-library/react-native';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+
+import { EventBus } from '@/core/events';
+import { FavoriteRemoteSyncProvider } from '@/core/favorites/FavoriteRemoteSyncContext';
+import { AppCoreProvider } from '@/core/react/AppCoreProvider';
+import { FamousProvider } from '@/core/react/contexts/FamousContext';
 
 import { DetailsScreen } from '../Details.connected';
 
@@ -145,16 +151,26 @@ describe('DetailsScreen blocked modal fallback', () => {
   });
 
   function renderScreen() {
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const eventBus = new EventBus();
     return render(
-      <DetailsScreen
-        route={{ key: 'k', name: 'Details', params: { itemId: 'ad-1' } } as never}
-        navigation={{
-          navigate: mockNavigate,
-          goBack: mockGoBack,
-          canGoBack: () => true,
-          push: jest.fn(),
-        } as never}
-      />
+      <QueryClientProvider client={qc}>
+        <AppCoreProvider eventBus={eventBus}>
+          <FamousProvider>
+            <FavoriteRemoteSyncProvider>
+              <DetailsScreen
+                route={{ key: 'k', name: 'Details', params: { itemId: 'ad-1' } } as never}
+                navigation={{
+                  navigate: mockNavigate,
+                  goBack: mockGoBack,
+                  canGoBack: () => true,
+                  push: jest.fn(),
+                } as never}
+              />
+            </FavoriteRemoteSyncProvider>
+          </FamousProvider>
+        </AppCoreProvider>
+      </QueryClientProvider>
     );
   }
 

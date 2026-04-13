@@ -98,6 +98,25 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  /** Числовой бейдж таба «Избранное» (локальный счётчик pin). */
+  badgeCountOuter: {
+    position: 'absolute',
+    top: vs(0),
+    right: 0,
+    minWidth: s(14),
+    height: vs(14),
+    paddingHorizontal: s(3),
+    borderRadius: ms(999),
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  badgeCountText: {
+    fontSize: ms(9),
+    fontWeight: '700',
+    lineHeight: ms(11),
+    includeFontPadding: false,
+    textAlignVertical: 'center',
+  },
   ctaButton: {
     position: 'absolute',
     bottom: 20,

@@ -7,6 +7,7 @@ import { HomeOfferCardGrid } from '@/components/Molecules/HomeOfferCard';
 import { HomeSectionHeader } from '@/components/Molecules/HomeSectionHeader';
 
 import { homeSectionRowKey, type HomeSectionItem } from '@/screens/Home/Home.types';
+import type { HomeRecommendationsFavoriteControls } from '@/screens/Home/Home.view-props.types';
 import type { AppRestyleTheme } from '@/theme';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { s, vs } from '@/utils/scale';
@@ -16,6 +17,7 @@ export type HomeRecommendationsGridProps = {
   title: string;
   items: HomeSectionItem[];
   onPressItem: (item: HomeSectionItem) => void;
+  recommendationsFavorite?: HomeRecommendationsFavoriteControls;
   /** Нужен для совместимости на других экранах. */
   titlePresentation?: 'appHeader' | 'sectionHeader';
   emptyText?: string;
@@ -26,6 +28,7 @@ export const HomeRecommendationsGrid = memo(function HomeRecommendationsGrid({
   title,
   items,
   onPressItem,
+  recommendationsFavorite,
   emptyText = 'У вас пока нет избранных',
   emptyDescription = 'Здесь будут отображаться объявления, которые вам могут понравиться',
   titlePresentation = 'sectionHeader',
@@ -50,7 +53,8 @@ export const HomeRecommendationsGrid = memo(function HomeRecommendationsGrid({
           textAlign: 'center',
         },
         empty: {
-          paddingHorizontal: 16,
+          marginTop: vs(28),
+          paddingHorizontal: vs(20),
           paddingTop: vs(8),
           justifyContent: 'center',
           alignItems: 'center',
@@ -72,16 +76,16 @@ export const HomeRecommendationsGrid = memo(function HomeRecommendationsGrid({
 
   const showTitle = title.length > 0;
 
-  if(items.length === 0) {
+  if (items.length === 0) {
     return (
-      <View style={[styles.empty,{marginTop: vs(28),paddingHorizontal:vs(20)}]}>
+      <View style={styles.empty}>
         <Typography weight='semibold' style={styles.emptyTitleText}>
           {emptyText}
         </Typography>
         <Typography weight='regular' style={styles.emptyDescriptionText}>
           {emptyDescription}
         </Typography>
-     </View>
+      </View>
     );
   }
 
@@ -92,20 +96,29 @@ export const HomeRecommendationsGrid = memo(function HomeRecommendationsGrid({
       <FlatList
         testID='home-recommendations-grid-list'
         data={items}
-        extraData={i18n.locale}
+        extraData={`${i18n.locale}:${recommendationsFavorite?.pinnedListSignature ?? ''}`}
         keyExtractor={(x) => homeSectionRowKey(x)}
         numColumns={2}
         scrollEnabled={false}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.gridContent}
         columnWrapperStyle={styles.columnWrapper}
-        renderItem={({ item }) => (
-          <HomeOfferCardGrid
-            item={item}
-            onPress={() => onPressItem(item)}
-            testID={`home-offer-card-${homeSectionRowKey(item)}`}
-          />
-        )}
+        renderItem={({ item }) => {
+          const rowKey = homeSectionRowKey(item);
+          const fav = recommendationsFavorite;
+          const isFav = fav ? fav.isPinned(item.id) : false;
+          return (
+            <HomeOfferCardGrid
+              item={item}
+              onPress={() => onPressItem(item)}
+              testID={`home-offer-card-${rowKey}`}
+              isFavorite={fav ? isFav : undefined}
+              onPressFavorite={fav ? () => fav.onToggle(item) : undefined}
+              favoriteAddA11yLabel={fav?.addFavoriteA11yLabel}
+              favoriteRemoveA11yLabel={fav?.removeFavoriteA11yLabel}
+            />
+          );
+        }}
       />
     </View>
   );

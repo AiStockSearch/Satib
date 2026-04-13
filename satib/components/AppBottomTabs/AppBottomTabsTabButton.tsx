@@ -1,12 +1,12 @@
 import { SymbolView } from 'expo-symbols';
 import React, { memo, useMemo } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useLingui } from '@lingui/react';
-import { t } from '@lingui/macro';
 
 import { ms, s } from '@/utils/scale';
 
 import type { Palette } from './AppBottomTabs.palette';
+import type { AppBottomTabsIconBadge } from './AppBottomTabs.types';
 import type { AppBottomTabsTabItem } from './AppBottomTabs.tabs';
 import { styles } from './AppBottomTabs.styles';
 
@@ -16,7 +16,7 @@ export type AppBottomTabsTabButtonProps = {
   palette: Palette;
   onPress: () => void;
   onLongPress?: () => void;
-  badgeDot?: boolean;
+  iconBadge?: AppBottomTabsIconBadge;
 };
 
 export const AppBottomTabsTabButton = memo(function AppBottomTabsTabButton({
@@ -25,11 +25,10 @@ export const AppBottomTabsTabButton = memo(function AppBottomTabsTabButton({
   palette,
   onPress,
   onLongPress,
-  badgeDot = false,
+  iconBadge,
 }: AppBottomTabsTabButtonProps) {
   const { i18n } = useLingui();
   const iconColor = isActive ? palette.active : palette.muted;
-  const badgeAccessibilityLabel = badgeDot ? i18n._(t`Чаты, новые сообщения`) : undefined;
 
   const activeEdgeStyle =
     isActive && item.activeShape === 'left'
@@ -64,6 +63,29 @@ export const AppBottomTabsTabButton = memo(function AppBottomTabsTabButton({
     [palette.badgeDot]
   );
 
+  const badgeCountSurfaceStyle = useMemo(
+    () =>
+      StyleSheet.create({
+        surface: {
+          backgroundColor: palette.badgeDot,
+          borderColor: palette.badgeDotRing,
+          borderWidth: StyleSheet.hairlineWidth * 2,
+        },
+      }).surface,
+    [palette.badgeDot, palette.badgeDotRing]
+  );
+
+  const badgeCountTextStyle = useMemo(
+    () =>
+      StyleSheet.create({
+        label: { ...styles.badgeCountText, color: palette.badgeCountText },
+      }).label,
+    [palette.badgeCountText]
+  );
+
+  const countLabel =
+    iconBadge?.kind === 'count' ? (iconBadge.count > 99 ? '99+' : String(iconBadge.count)) : '';
+
   return (
     <Pressable
       accessibilityRole='button'
@@ -78,12 +100,12 @@ export const AppBottomTabsTabButton = memo(function AppBottomTabsTabButton({
       <View style={styles.iconWrap}>
         <View style={styles.iconRelative}>
           <SymbolView name={item.icon} size={s(22)} tintColor={iconColor} />
-          {badgeDot ? (
+          {iconBadge?.kind === 'dot' ? (
             <View
               testID={`bottom-tab-${item.key}-badge`}
               style={[styles.badgeDotOuter, badgeRingStyle]}
               accessibilityRole='image'
-              accessibilityLabel={badgeAccessibilityLabel}
+              accessibilityLabel={iconBadge.accessibilityLabel}
               accessible
             >
               <View
@@ -91,6 +113,19 @@ export const AppBottomTabsTabButton = memo(function AppBottomTabsTabButton({
                 style={[styles.badgeDot, badgeFillStyle]}
                 accessible={false}
               />
+            </View>
+          ) : null}
+          {iconBadge?.kind === 'count' ? (
+            <View
+              testID={`bottom-tab-${item.key}-badge`}
+              style={[styles.badgeCountOuter, badgeCountSurfaceStyle]}
+              accessibilityRole='image'
+              accessibilityLabel={iconBadge.accessibilityLabel}
+              accessible
+            >
+              <Text testID={`bottom-tab-${item.key}-badge-count`} style={badgeCountTextStyle}>
+                {countLabel}
+              </Text>
             </View>
           ) : null}
         </View>

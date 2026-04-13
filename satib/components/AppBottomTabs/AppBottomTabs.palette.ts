@@ -15,6 +15,8 @@ export type Palette = {
   badgeDot: string;
   /** Обводка-хало бейджа (контраст к фону таббара). */
   badgeDotRing: string;
+  /** Текст на числовом бейдже «избранное» (контраст к `badgeDot`). */
+  badgeCountText: string;
   /** Цвет глифа «+» на CTA. */
   ctaGlyph: string;
 };
@@ -30,6 +32,7 @@ export function getBottomTabsPalette(colors: AppRestyleTheme['colors']): Palette
     ctaInnerBg: colors.tabCtaInner,
     badgeDot: colors.tabBadgeDot,
     badgeDotRing: colors.tabCtaOuter,
+    badgeCountText: colors.headerActionBadgeText,
     ctaGlyph: colors.tabCtaGlyph,
   };
 }

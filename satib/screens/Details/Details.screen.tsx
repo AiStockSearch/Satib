@@ -7,7 +7,7 @@ import { ListingImagePreviewModal } from '@/components/Organisms/ListingImagePre
 import { LegalFooter } from '@/components/Organisms/LegalFooter';
 import { ScreenOverlayState } from '@/components/Organisms/ScreenOverlayState';
 import type { AppRestyleTheme } from '@/theme';
-import { AppHeader } from '@/wrapper/AppHeader';
+import { AppHeader, type AppHeaderAction } from '@/wrapper/AppHeader';
 
 import type { DetailsViewProps } from './Details.types';
 
@@ -40,6 +40,7 @@ export const DetailsView = memo(function DetailsView({
   onPressAllCharacteristics,
   onPressLeaveReview,
   onPressSimilarItem,
+  onToggleSimilarFavorite,
   onSubmitQuestion,
   onActiveImageChange,
   existingChatPreview,
@@ -55,6 +56,40 @@ export const DetailsView = memo(function DetailsView({
     [theme.colors.listingDetailsSurface]
   );
 
+  const headerRightActions = useMemo<AppHeaderAction[]>(
+    () => [
+      {
+        key: 'share',
+        accessibilityLabel: listingChrome.shareAccessibilityLabel,
+        icon: { ios: 'square.and.arrow.up', android: 'share', web: 'share' } as const,
+        onPress: onPressShare,
+        testID: 'details-share-button',
+      },
+      {
+        key: 'favorite',
+        accessibilityLabel: isFavorite
+          ? listingChrome.removeFavoriteAccessibilityLabel
+          : listingChrome.addFavoriteAccessibilityLabel,
+        icon: isFavorite
+          ? ({ ios: 'heart.fill', android: 'favorite', web: 'favorite' } as const)
+          : ({ ios: 'heart', android: 'favorite_border', web: 'favorite_border' } as const),
+        onPress: onPressFavorite,
+        testID: 'details-favorite-button',
+        iconTint: isFavorite ? theme.colors.favoriteHeartLiked : theme.colors.favoriteHeartHeaderOutline,
+      },
+    ],
+    [
+      isFavorite,
+      listingChrome.addFavoriteAccessibilityLabel,
+      listingChrome.removeFavoriteAccessibilityLabel,
+      listingChrome.shareAccessibilityLabel,
+      onPressFavorite,
+      onPressShare,
+      theme.colors.favoriteHeartHeaderOutline,
+      theme.colors.favoriteHeartLiked,
+    ]
+  );
+
   return (
     <>
       <View style={styles.screen}>
@@ -65,26 +100,7 @@ export const DetailsView = memo(function DetailsView({
           onPressBack={onPressBack}
           backgroundColor={theme.colors.listingDetailsSurface}
           actionGlyphTint={theme.colors.headerChromeGlyphOnPill}
-          rightActions={[
-            {
-              key: 'share',
-              accessibilityLabel: listingChrome.shareAccessibilityLabel,
-              icon: { ios: 'square.and.arrow.up', android: 'share', web: 'share' } as const,
-              onPress: onPressShare,
-              testID: 'details-share-button',
-            },
-            {
-              key: 'favorite',
-              accessibilityLabel: isFavorite
-                ? listingChrome.removeFavoriteAccessibilityLabel
-                : listingChrome.addFavoriteAccessibilityLabel,
-              icon: isFavorite
-                ? ({ ios: 'heart.fill', android: 'favorite', web: 'favorite' } as const)
-                : ({ ios: 'heart', android: 'favorite_border', web: 'favorite_border' } as const),
-              onPress: onPressFavorite,
-              testID: 'details-favorite-button',
-            },
-          ]}
+          rightActions={headerRightActions}
         />
         <View style={styles.body}>
           <ScreenOverlayState
@@ -124,6 +140,9 @@ export const DetailsView = memo(function DetailsView({
               similarTitle={listingChrome.similarTitle}
               similarItems={vm.similarItems}
               onPressSimilarItem={onPressSimilarItem}
+              onToggleSimilarFavorite={onToggleSimilarFavorite}
+              similarFavoriteAddA11yLabel={listingChrome.addFavoriteAccessibilityLabel}
+              similarFavoriteRemoveA11yLabel={listingChrome.removeFavoriteAccessibilityLabel}
               images={vm.images}
               onActiveImageChange={onActiveImageChange}
               activeImageIndex={activeImageIndex}

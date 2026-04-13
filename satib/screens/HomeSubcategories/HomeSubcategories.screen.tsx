@@ -43,6 +43,7 @@ export function HomeSubcategoriesView({
   onPressItem,
   onPressCategory,
   appHeaderRightActions,
+  recommendationsFavorite,
 }: HomeViewProps) {
   const insets = useSafeAreaInsets();
   const theme = useTheme<AppRestyleTheme>();
@@ -85,12 +86,14 @@ export function HomeSubcategoriesView({
         onPressSortToolbar,
         onPressFiltersToolbar,
         sortToolbarActive,
+        recommendationsFavorite,
       }),
     [
       onPressCategory,
       onPressFiltersToolbar,
       onPressItem,
       onPressSortToolbar,
+      recommendationsFavorite,
       sortToolbarActive,
       status,
       subcategoriesSectionTitle,

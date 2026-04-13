@@ -102,6 +102,7 @@ function ListingDetailsContentDefaultFixture() {
             priceText: '9 500 000 сум',
             locationText: 'Ташкент',
             imageUri: 'https://picsum.photos/seed/s1/200/200',
+            isFavorite: true,
           },
           {
             id: 's2',
@@ -109,9 +110,13 @@ function ListingDetailsContentDefaultFixture() {
             priceText: '10 700 000 сум',
             locationText: 'Самарканд',
             imageUri: 'https://picsum.photos/seed/s2/200/200',
+            isFavorite: false,
           },
         ]}
         onPressSimilarItem={() => undefined}
+        onToggleSimilarFavorite={() => undefined}
+        similarFavoriteAddA11yLabel='В избранное'
+        similarFavoriteRemoveA11yLabel='Убрать из избранного'
         images={[
           { id: 'img1', uri: 'https://picsum.photos/seed/listing1/800/600' },
           { id: 'img2', uri: 'https://picsum.photos/seed/listing2/800/600' },

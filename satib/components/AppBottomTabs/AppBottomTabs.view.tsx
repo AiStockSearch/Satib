@@ -27,7 +27,8 @@ export const AppBottomTabsView = memo(function AppBottomTabsView({
   onTabLongPress,
   onCtaPress,
   ctaAccessibilityLabel,
-  unreadChats = false,
+  chatsIconBadge,
+  favoritesIconBadge,
   visible = true,
   testID,
 }: AppBottomTabsViewProps) {
@@ -100,6 +101,7 @@ export const AppBottomTabsView = memo(function AppBottomTabsView({
             isActive={activeTab === item.key}
             palette={palette}
             onPress={() => onTabPress(item.key)}
+            iconBadge={item.key === 'Favorites' ? favoritesIconBadge : undefined}
             onLongPress={() => onTabLongPress?.(item.key)}
           />
         ))}
@@ -113,7 +115,7 @@ export const AppBottomTabsView = memo(function AppBottomTabsView({
             isActive={activeTab === item.key}
             palette={palette}
             onPress={() => onTabPress(item.key)}
-            badgeDot={item.key === 'Chats' ? unreadChats : false}
+            iconBadge={item.key === 'Chats' ? chatsIconBadge : undefined}
             onLongPress={() => onTabLongPress?.(item.key)}
           />
         ))}

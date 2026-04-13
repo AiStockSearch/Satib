@@ -1,8 +1,11 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import React, { memo, useCallback, useMemo, useState } from 'react';
+import React, { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { Alert } from 'react-native';
 import { useLingui } from '@lingui/react';
 
+import { useEventBusListener } from '@/core/react/AppCoreProvider';
+import { useFamous } from '@/core/react/contexts/FamousContext';
+import { useFavoriteCommands } from '@/features/favorites';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { useListingShare } from '@/hooks/useListingShare';
 import { StatusModal } from '@/components/Modal/StatusModal';
@@ -46,7 +49,8 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
     navigation.navigate(APP_ROUTER.Home, { screen: APP_ROUTER.HomeFeed });
   }, [navigation, safeItemId]);
 
-  const { detailsOverlayCopy, listingChrome, listingDetailsUiCopy, hooksCopy } = useDetailsCustomText();
+  const { detailsOverlayCopy, listingChrome, listingDetailsUiCopy, hooksCopy } =
+    useDetailsCustomText();
 
   const onFavoriteToggleError = useCallback(() => {
     Alert.alert(hooksCopy.errorTitle, hooksCopy.favoriteToggleError);
@@ -61,6 +65,85 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
     onFavoriteToggleError,
   });
   const { vm, vmForView, isFavorite, onPressFavorite, detailsQuery } = screenData;
+
+  const { state: famousState } = useFamous();
+  const { toggleFavoriteFromSimilarRow, togglePinnedWithRemoteSync } = useFavoriteCommands();
+
+  /** Локальный слой «сразу после тапа», по смыслу как `useHybridFavorite` для основного объявления. */
+  const [similarFavoriteTap, setSimilarFavoriteTap] = useState<Record<string, boolean>>({});
+
+  const similarItemsForView = useMemo(
+    () =>
+      (vmForView.similarItems ?? []).map((it) => {
+        const pinned = famousState.pinnedPaymosIds.includes(it.id);
+        const tap = similarFavoriteTap[it.id];
+        const isFavorite = tap !== undefined ? tap : pinned;
+        return { ...it, isFavorite };
+      }),
+    [famousState.pinnedPaymosIds, similarFavoriteTap, vmForView.similarItems]
+  );
+
+  const vmWithSimilarFavorites = useMemo(
+    () => ({
+      ...vmForView,
+      similarItems: similarItemsForView,
+    }),
+    [similarItemsForView, vmForView]
+  );
+
+  const clearSimilarFavoriteTap = useCallback((adId: string) => {
+    setSimilarFavoriteTap((prev) => {
+      if (!(adId in prev)) return prev;
+      const { [adId]: _removed, ...rest } = prev;
+      return rest;
+    });
+  }, []);
+
+  const onToggleSimilarFavorite = useCallback(
+    (id: string) => {
+      const tid = id.trim();
+      if (!tid.length) return;
+      const pinned = famousState.pinnedPaymosIds.includes(tid);
+      const next = !pinned;
+      setSimilarFavoriteTap((s) => ({ ...s, [tid]: next }));
+      const sim = (vmForView.similarItems ?? []).find((x) => x.id === tid);
+      if (sim) {
+        toggleFavoriteFromSimilarRow(sim);
+      } else {
+        // Rare: id missing from current VM slice (stale list). Toggle+sync only — no paymo merge.
+        togglePinnedWithRemoteSync(tid);
+      }
+    },
+    [famousState.pinnedPaymosIds, toggleFavoriteFromSimilarRow, togglePinnedWithRemoteSync, vmForView.similarItems]
+  );
+
+  const similarIdsRef = useRef<Set<string>>(new Set());
+  similarIdsRef.current = new Set((vmForView.similarItems ?? []).map((x) => x.id));
+
+  useEventBusListener(
+    'favorites:remote_sync_settled',
+    useCallback(
+      (payload: { adId: string }) => {
+        if (!similarIdsRef.current.has(payload.adId)) return;
+        clearSimilarFavoriteTap(payload.adId);
+      },
+      [clearSimilarFavoriteTap]
+    )
+  );
+
+  useEventBusListener(
+    'favorites:remote_sync_failed',
+    useCallback(
+      (payload: { adId: string }) => {
+        if (payload.adId === safeItemId) return;
+        if (similarIdsRef.current.has(payload.adId)) {
+          clearSimilarFavoriteTap(payload.adId);
+          onFavoriteToggleError();
+        }
+      },
+      [clearSimilarFavoriteTap, onFavoriteToggleError, safeItemId]
+    )
+  );
 
   const ui = useDetailsListingUiState();
 
@@ -152,7 +235,13 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
     onOpenChatDialog: ({ chatId, title, listingId }) => {
       navigateToNestedChatDialog(navigation, { chatId, title, listingId });
     },
-    onOpenMapPickerBrowse: ({ lat, lng, initialAddress, browseReturnItemId, browseReturnTitle }) => {
+    onOpenMapPickerBrowse: ({
+      lat,
+      lng,
+      initialAddress,
+      browseReturnItemId,
+      browseReturnTitle,
+    }) => {
       navigateToCategoryFiltersMapPickerBrowse(navigation, {
         source: 'yandex',
         initialLat: lat,
@@ -236,7 +325,7 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
     <>
       <DetailsView
         isFavorite={isFavorite}
-        vm={vmForView}
+        vm={vmWithSimilarFavorites}
         listingChrome={listingChrome}
         listingDetailsUiCopy={listingDetailsUiCopy}
         listingMetaLine={listingMetaLine}
@@ -263,6 +352,7 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
         onPressAllCharacteristics={handlers.onPressAllCharacteristics}
         onPressLeaveReview={handlers.onPressLeaveReview}
         onPressSimilarItem={handlers.onPressSimilarItem}
+        onToggleSimilarFavorite={onToggleSimilarFavorite}
         onSubmitQuestion={askSeller.onSubmitQuestion}
         onActiveImageChange={ui.setActiveImageIndex}
         existingChatPreview={existingChatPreview}
@@ -273,9 +363,11 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
         title={hooksCopy.askSeller.blockedSendTitle}
         description={hooksCopy.askSeller.blockedSendDescription}
         buttonLabel={hooksCopy.askSeller.blockedSendPrimaryLabel}
-        secondaryButtonLabel={blockedSendPayload?.chatId
-          ? hooksCopy.askSeller.blockedSendSecondaryLabel
-          : hooksCopy.askSeller.blockedSendNoChatSecondaryLabel}
+        secondaryButtonLabel={
+          blockedSendPayload?.chatId
+            ? hooksCopy.askSeller.blockedSendSecondaryLabel
+            : hooksCopy.askSeller.blockedSendNoChatSecondaryLabel
+        }
         onSecondaryPress={onBlockedSendSecondaryPress}
         onClose={closeBlockedSendModal}
         iconType='error'

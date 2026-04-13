@@ -58,7 +58,7 @@ export const FavoriteCard = memo(function FavoriteCard({
                   web: item.isLiked ? 'favorite' : 'favorite_border',
                 }}
                 size={s(16)}
-                tintColor={item.isLiked ? theme.colors.favoriteHeartLiked : secondary}
+                tintColor={item.isLiked ? theme.colors.favoriteHeartLiked : theme.colors.favoriteHeartHeaderOutline}
                 style={{ opacity: pressed ? 0.65 : 1 }}
               />
             )}

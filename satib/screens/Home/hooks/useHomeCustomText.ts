@@ -36,6 +36,10 @@ export function useHomeCustomText(): HomeCustomText {
         exchangePriceLabel: i18n._(t`Обмен`),
         freePriceLabel: i18n._(t`Бесплатно`),
       },
+      favoritesChrome: {
+        addFavoriteAccessibilityLabel: i18n._(t`Добавить в избранное`),
+        removeFavoriteAccessibilityLabel: i18n._(t`Убрать из избранного`),
+      },
       pushPromptCopy: {
         fallbackTitle: i18n._(t`Новое уведомление`),
         fallbackDescription: i18n._(t`Откройте список уведомлений, чтобы увидеть детали.`),

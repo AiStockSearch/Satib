@@ -34,6 +34,11 @@ export type HomeNotificationPushPromptCopy = {
   secondaryLabel: string;
 };
 
+export type HomeFavoritesChromeCopy = {
+  addFavoriteAccessibilityLabel: string;
+  removeFavoriteAccessibilityLabel: string;
+};
+
 export type HomeCustomText = {
   headerCopy: {
     searchTitle: string;
@@ -47,6 +52,8 @@ export type HomeCustomText = {
   };
   vmCopy: HomeVmCopy;
   adsCopy: HomeAdsMapperCopy;
+  /** Подписи a11y для ♡ в блоке рекомендаций на главной. */
+  favoritesChrome: HomeFavoritesChromeCopy;
   pushPromptCopy: HomeNotificationPushPromptCopy;
   pushPromptA11yCopy: PushNotificationPromptModalProps['a11yCopy'];
 };

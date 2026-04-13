@@ -66,7 +66,7 @@ export const AppHeaderRightActions = memo(function AppHeaderRightActions({
                 <SymbolView
                   name={a.icon}
                   size={isHome ? s(24) : s(22)}
-                  tintColor={iconTint}
+                  tintColor={a.iconTint ?? iconTint}
                   style={getPressedIconStyle(pressed)}
                 />
                 {a.badge === 'dot' ? (

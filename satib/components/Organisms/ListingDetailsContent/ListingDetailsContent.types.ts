@@ -30,6 +30,8 @@ export type SimilarListingModel = {
   priceText: string;
   locationText: string;
   imageUri: string;
+  /** Локальное избранное (Famous); для похожих подмешивается в connected. */
+  isFavorite: boolean;
 };
 
 export type ListingMetaModel = {
@@ -168,6 +170,10 @@ export type ListingDetailsContentProps = {
   similarTitle: string;
   similarItems: SimilarListingModel[];
   onPressSimilarItem: (id: string) => void;
+  /** Тап по сердцу на карточке похожего; без пропа кнопка избранного не показывается. */
+  onToggleSimilarFavorite?: (id: string) => void;
+  similarFavoriteAddA11yLabel?: string;
+  similarFavoriteRemoveA11yLabel?: string;
   /** Если true — карточки похожих только для просмотра (без тапа) */
   similarReadOnly?: boolean;
   images: ListingImageModel[];

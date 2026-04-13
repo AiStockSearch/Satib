@@ -1,11 +1,17 @@
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useFocusEffect } from '@react-navigation/native';
 import { useNavigation } from '@react-navigation/native';
-import React, { useCallback, useMemo, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
+import { Alert } from 'react-native';
 import { useLingui } from '@lingui/react';
 import { t } from '@lingui/macro';
 import { ActionModal, SavedSearchActionsSheet } from '@/components/Modal';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { FAVORITES_DEFAULT_IMAGE_URI } from '@/constants/favorites';
+import { reconcilePinnedFavoritesWithServer } from '@/core/favorites';
+import { useFavoriteCommands } from '@/features/favorites';
+import { useAppCore, useEventBusListener } from '@/core/react/AppCoreProvider';
 import { useFamous } from '@/core/react/contexts/FamousContext';
 import { useSearch } from '@/core/react/contexts/SearchContext';
 import type { AppStackParamList } from '@/navigation/types';
@@ -31,18 +37,47 @@ type SavedSearchConfirmState =
 export function FavoritesScreen() {
   const { i18n } = useLingui();
   const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
-  const { state: famousState, actions: famousActions } = useFamous();
+  const { dataStore } = useAppCore();
+  const queryClient = useQueryClient();
+  const { togglePinnedWithRemoteSync } = useFavoriteCommands();
+  const { state: famousState } = useFamous();
+  const pinnedIdsRef = useRef(famousState.pinnedPaymosIds);
+  pinnedIdsRef.current = famousState.pinnedPaymosIds;
   const { searchQueries, actions: searchActions } = useSearch();
   const [activeTab, setActiveTab] = useState<FavoritesTabKey>('favorites');
   const [savedSearchConfirm, setSavedSearchConfirm] = useState<SavedSearchConfirmState>({ kind: 'none' });
   const [savedSearchSheetKey, setSavedSearchSheetKey] = useState<string | null>(null);
 
+  const favoriteSyncErrorTitle = useMemo(() => i18n._(t`Ошибка`), [i18n, i18n.locale]);
+  const favoriteSyncErrorMessage = useMemo(
+    () => i18n._(t`Не удалось обновить избранное. Попробуйте ещё раз.`),
+    [i18n, i18n.locale]
+  );
+
+  useEventBusListener(
+    'favorites:remote_sync_failed',
+    useCallback(() => {
+      if (!navigation.isFocused()) return;
+      Alert.alert(favoriteSyncErrorTitle, favoriteSyncErrorMessage);
+    }, [favoriteSyncErrorMessage, favoriteSyncErrorTitle, navigation])
+  );
+
+  useFocusEffect(
+    useCallback(() => {
+      const ids = pinnedIdsRef.current;
+      if (!ids.length) return;
+      void reconcilePinnedFavoritesWithServer({ dataStore, queryClient, adIds: ids });
+    }, [dataStore, queryClient])
+  );
+
   const onSelectTab = useCallback((key: FavoritesTabKey) => setActiveTab(key), []);
   const onToggleLike = useCallback(
     (id: string) => {
-      famousActions.togglePinnedPaymosId(id);
+      const tid = id.trim();
+      if (!tid.length) return;
+      togglePinnedWithRemoteSync(tid);
     },
-    [famousActions]
+    [togglePinnedWithRemoteSync]
   );
 
   const favoritesFallbackTitle = useMemo(() => i18n._(t`Объявление`), [i18n, i18n.locale]);

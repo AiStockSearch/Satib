@@ -402,6 +402,23 @@
     ],
     "translation": "Осы үстеме үшін {0} бонустар!"
   },
+  "i+wXox": {
+    "translation": "",
+    "message": "{count, plural, one {В избранном # объявление} few {В избранном # объявления} many {В избранном # объявлений} other {В избранном # объявлений}}",
+    "placeholders": {
+      "count": [
+        "count"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "components/AppBottomTabs/AppBottomTabs.connected.tsx",
+        47
+      ]
+    ],
+    "obsolete": true
+  },
   "eX2xP5": {
     "message": "{count} {unit} назад",
     "placeholders": {},
@@ -413,6 +430,23 @@
       ]
     ],
     "translation": "{count} {unit} бұрын"
+  },
+  "GAdxT5": {
+    "message": "{favoritesPinnedCount, plural, one {В избранном # объявление} few {В избранном # объявления} many {В избранном # объявлений} other {В избранном # объявлений}}",
+    "placeholders": {
+      "favoritesPinnedCount": [
+        "favoritesPinnedCount"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "components/AppBottomTabs/AppBottomTabs.connected.tsx",
+        45
+      ]
+    ],
+    "translation": "{favoritesPinnedCount, plural, one {В избранном # объявление} few {В избранном # объявления} many {В избранном # объявлений} other {В избранном # объявлений}}",
+    "obsolete": true
   },
   "notifications.timeAgoHours": {
     "message": "{hours} ч назад",
@@ -986,7 +1020,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        50
+        48
       ]
     ],
     "translation": "ТЕГІН"
@@ -1042,6 +1076,58 @@
       ]
     ],
     "translation": "Мұрағатқа"
+  },
+  "R7Q2uw": {
+    "translation": "",
+    "message": "В избранном {count} объявление",
+    "placeholders": {
+      "count": [
+        "count"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "components/AppBottomTabs/AppBottomTabs.connected.tsx",
+        27
+      ]
+    ]
+  },
+  "7/8m9t": {
+    "translation": "",
+    "message": "В избранном {count} объявлений",
+    "placeholders": {
+      "count": [
+        "count"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "components/AppBottomTabs/AppBottomTabs.connected.tsx",
+        31
+      ],
+      [
+        "components/AppBottomTabs/AppBottomTabs.connected.tsx",
+        36
+      ]
+    ]
+  },
+  "UUpAYq": {
+    "translation": "",
+    "message": "В избранном {count} объявления",
+    "placeholders": {
+      "count": [
+        "count"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "components/AppBottomTabs/AppBottomTabs.connected.tsx",
+        29
+      ]
+    ]
   },
   "ioiHhc": {
     "message": "В ответе бэкенда нет номера телефона продавца.",
@@ -1466,7 +1552,7 @@
     "origin": [
       [
         "screens/HomeSubcategories/HomeSubcategories.connected.tsx",
-        182
+        233
       ],
       [
         "screens/NotFound/NotFound.connected.tsx",
@@ -1541,7 +1627,7 @@
     "origin": [
       [
         "screens/HomeSubcategories/HomeSubcategories.connected.tsx",
-        181
+        232
       ],
       [
         "screens/NotFound/NotFound.connected.tsx",
@@ -1657,7 +1743,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        147
+        182
       ]
     ],
     "translation": "Барлық сақталған іздеулер жойылады."
@@ -1841,7 +1927,7 @@
     "origin": [
       [
         "components/Modal/SearchableListModal/SearchableListModal.connected.tsx",
-        136
+        139
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
@@ -2014,6 +2100,18 @@
     ],
     "translation": "Картадан таңдалған нүкте"
   },
+  "xAZjUL": {
+    "message": "Выбрано",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "components/Modal/SearchableListModal/SearchableListModal.connected.tsx",
+        165
+      ]
+    ],
+    "translation": ""
+  },
   "we21Bs": {
     "message": "Выйти",
     "placeholders": {},
@@ -2097,7 +2195,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        38
+        36
       ]
     ],
     "translation": "үй"
@@ -2297,7 +2395,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        41
+        39
       ]
     ],
     "translation": "Сіз үшін"
@@ -2374,6 +2472,14 @@
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
         55
+      ],
+      [
+        "screens/Home/hooks/useHomeCustomText.ts",
+        40
+      ],
+      [
+        "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
+        51
       ]
     ],
     "translation": "Таңдаулыға қосу"
@@ -2413,7 +2519,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        25
+        23
       ]
     ],
     "translation": "Тізіміңізді қосыңыз"
@@ -2457,7 +2563,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        48
+        46
       ]
     ],
     "translation": "Келісімшарттық"
@@ -2697,7 +2803,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        21
+        19
       ],
       [
         "screens/Notifications/hooks/useNotificationsScreenCopy.ts",
@@ -2717,11 +2823,11 @@
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
-        42
+        46
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        55
+        57
       ]
     ],
     "translation": "Жүктеу..."
@@ -2733,7 +2839,7 @@
     "origin": [
       [
         "components/Modal/AdvertisementSortModal/AdvertisementSortModal.connected.tsx",
-        15
+        71
       ],
       [
         "components/Modal/AdvertisementStatusesModal/AdvertisementStatusesModal.connected.tsx",
@@ -2781,11 +2887,11 @@
       ],
       [
         "components/Modal/SearchableListModal/SearchableListModal.connected.tsx",
-        137
+        140
       ],
       [
         "components/Modal/SortingModal/SortingModal.connected.tsx",
-        42
+        51
       ],
       [
         "screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts",
@@ -2837,15 +2943,19 @@
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
-        45
+        49
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        58
+        60
       ],
       [
         "screens/Notifications/hooks/useNotificationsScreenCopy.ts",
         20
+      ],
+      [
+        "screens/Payments/Payments.connected.tsx",
+        400
       ]
     ],
     "translation": "Жабу"
@@ -2965,11 +3075,11 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        192
+        227
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        201
+        236
       ]
     ],
     "translation": "Таңдаулылар"
@@ -3285,7 +3395,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        162
+        197
       ]
     ],
     "translation": "Ешқандай санат көрсетілмеген"
@@ -3297,7 +3407,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        177
+        212
       ]
     ],
     "translation": "Санаты:"
@@ -3321,7 +3431,7 @@
     "origin": [
       [
         "screens/Payments/Payments.connected.tsx",
-        399
+        413
       ]
     ],
     "translation": "Операциялар пайда болған кезде, сіз оларды осында көресіз"
@@ -3529,7 +3639,7 @@
       ],
       [
         "wrapper/AppHeader/AppHeader.tsx",
-        94
+        100
       ]
     ],
     "translation": "Мәзірі"
@@ -3905,7 +4015,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        209
+        244
       ]
     ],
     "translation": "Сізді қызықтыратын тізімді ♡ нұқыңыз және біз оны осында сақтаймыз"
@@ -3949,11 +4059,11 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        27
+        25
       ],
       [
         "wrapper/AppHeader/AppHeader.tsx",
-        91
+        97
       ]
     ],
     "translation": "Шегіну"
@@ -4218,6 +4328,18 @@
     ],
     "translation": "Біздің құндылықтарымыз"
   },
+  "WPRE+i": {
+    "message": "Не выбрано",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "components/Modal/SearchableListModal/SearchableListModal.connected.tsx",
+        166
+      ]
+    ],
+    "translation": ""
+  },
   "66KiT+": {
     "message": "Не надо печалиться, мы уже работаем над этим делом и готовим списки для отображения",
     "placeholders": {},
@@ -4229,7 +4351,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        23
+        21
       ],
       [
         "screens/Notifications/hooks/useNotificationsScreenCopy.ts",
@@ -4321,11 +4443,11 @@
     "origin": [
       [
         "screens/advertisement-screen/hooks/useAdvertisementScreenViewModel.ts",
-        98
+        101
       ],
       [
         "screens/advertisement-screen/hooks/useAdvertisementScreenViewModel.ts",
-        191
+        208
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
@@ -4389,7 +4511,7 @@
     "origin": [
       [
         "screens/Payments/Payments.connected.tsx",
-        400
+        414
       ]
     ],
     "translation": "Төлемдерді жүктеу сәтсіз аяқталды"
@@ -4482,6 +4604,10 @@
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
         115
+      ],
+      [
+        "screens/Favorites/Favorites.connected.tsx",
+        53
       ]
     ],
     "translation": "Сүйіктілерді жаңарту сәтсіз аяқталды. Әрекетті қайталаңыз."
@@ -4933,7 +5059,7 @@
     "origin": [
       [
         "components/Molecules/SortSelectWithSearch/SortSelectWithSearch.tsx",
-        194
+        206
       ]
     ],
     "translation": "Нәтижесі жоқ."
@@ -4961,11 +5087,11 @@
     "origin": [
       [
         "screens/Home/hooks/useHomeCustomText.ts",
-        40
+        44
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        53
+        55
       ]
     ],
     "translation": "Жаңа хабарлама"
@@ -4977,7 +5103,7 @@
     "origin": [
       [
         "components/Modal/SortingModal/SortingModal.connected.tsx",
-        29
+        38
       ],
       [
         "screens/advertisement-screen/hooks/useAdvertisementSortLabels.ts",
@@ -4989,11 +5115,11 @@
       ],
       [
         "screens/Payments/Payments.connected.tsx",
-        252
+        254
       ],
       [
         "screens/Payments/Payments.connected.tsx",
-        265
+        263
       ]
     ],
     "translation": "Ең жаңасы"
@@ -5005,7 +5131,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        181
+        216
       ]
     ],
     "translation": "Жаңа тізімдер табылмады"
@@ -5021,7 +5147,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        26
+        24
       ]
     ],
     "translation": "Модерация мен мақұлдаудан кейін осы бөлімде жаңа тізімдер пайда болады"
@@ -5129,7 +5255,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        49
+        47
       ]
     ],
     "translation": "Биржа"
@@ -5177,7 +5303,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        48
+        83
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -5185,7 +5311,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        45
+        43
       ]
     ],
     "translation": "Хабарландыру"
@@ -5641,11 +5767,11 @@
     "origin": [
       [
         "screens/Home/hooks/useHomeCustomText.ts",
-        41
+        45
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        54
+        56
       ]
     ],
     "translation": "Мәліметтерді көру үшін хабарландыру тізімін ашыңыз."
@@ -5757,7 +5883,7 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        134
+        169
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
@@ -5849,7 +5975,7 @@
     "origin": [
       [
         "components/Modal/SortingModal/SortingModal.connected.tsx",
-        32
+        41
       ]
     ],
     "translation": "Теріс"
@@ -5885,7 +6011,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        153
+        188
       ]
     ],
     "translation": "Тазарту"
@@ -5897,7 +6023,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        141
+        176
       ]
     ],
     "translation": "Барлық сақталған іздеуді өшіру керек пе?"
@@ -5909,7 +6035,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        206
+        241
       ]
     ],
     "translation": "Іздеу параметрлерін тазалау"
@@ -5938,6 +6064,10 @@
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
         114
+      ],
+      [
+        "screens/Favorites/Favorites.connected.tsx",
+        51
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
@@ -6061,11 +6191,11 @@
     "origin": [
       [
         "screens/Home/hooks/useHomeCustomText.ts",
-        44
+        48
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        57
+        59
       ]
     ],
     "translation": "Азықтандыруға барыңыз"
@@ -6129,7 +6259,7 @@
     "origin": [
       [
         "screens/Payments/Payments.connected.tsx",
-        384
+        395
       ],
       [
         "screens/Profile/hooks/useProfileCustomText.ts",
@@ -6243,7 +6373,7 @@
       ],
       [
         "screens/Payments/Payments.connected.tsx",
-        402
+        416
       ],
       [
         "screens/Settings/Settings.connected.tsx",
@@ -6263,7 +6393,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        39
+        37
       ]
     ],
     "translation": "Санат таңдаулары мен ұсыныстары"
@@ -6423,11 +6553,11 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        17
+        15
       ],
       [
         "wrapper/AppHeader/AppHeader.tsx",
-        92
+        98
       ]
     ],
     "translation": "Іздеу"
@@ -6563,11 +6693,11 @@
     "origin": [
       [
         "components/Modal/SearchableListModal/SearchableListModal.connected.tsx",
-        139
+        142
       ],
       [
         "components/Molecules/SortSelectWithSearch/SortSelectWithSearch.tsx",
-        166
+        178
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
@@ -6579,7 +6709,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        18
+        16
       ],
       [
         "screens/MenuLocation/MenuLocation.connected.tsx",
@@ -6591,7 +6721,7 @@
       ],
       [
         "wrapper/AppHeader/AppHeader.tsx",
-        93
+        99
       ]
     ],
     "translation": "Іздеу..."
@@ -6615,7 +6745,7 @@
     "origin": [
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        28
+        26
       ]
     ],
     "translation": "Бұл санатта әлі тізім жоқ"
@@ -6639,7 +6769,7 @@
     "origin": [
       [
         "screens/Payments/Payments.connected.tsx",
-        398
+        412
       ]
     ],
     "translation": "Әлі төлемдер жоқ"
@@ -6759,7 +6889,7 @@
     "origin": [
       [
         "components/Modal/SortingModal/SortingModal.connected.tsx",
-        31
+        40
       ]
     ],
     "translation": "Позитивті"
@@ -6783,11 +6913,11 @@
     "origin": [
       [
         "screens/Home/hooks/useHomeCustomText.ts",
-        43
+        47
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        56
+        58
       ]
     ],
     "translation": "Хабарлама мәтінін алу..."
@@ -7015,7 +7145,7 @@
     "origin": [
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        30
+        28
       ]
     ],
     "translation": "Сүзгілерді өзгертуге немесе кейінірек оралуға тырысыңыз — модерациядан кейін жаңа тізімдер пайда болады."
@@ -7033,16 +7163,16 @@
     "translation": "Бірнеше секундтан кейін қайталап көріңіз"
   },
   "UetcoO": {
-    "translation": "",
     "message": "Популярные",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        67
+        69
       ]
-    ]
+    ],
+    "translation": ""
   },
   "JJy/kX": {
     "message": "Популярные предложения",
@@ -7055,7 +7185,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        40
+        38
       ]
     ],
     "translation": "Танымал ұсыныстар"
@@ -7183,11 +7313,11 @@
     "origin": [
       [
         "screens/Home/hooks/useHomeCustomText.ts",
-        48
+        52
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        61
+        63
       ]
     ],
     "translation": "Алдыңғы ескерту"
@@ -7219,7 +7349,7 @@
       ],
       [
         "components/Modal/SearchableListModal/SearchableListModal.connected.tsx",
-        140
+        143
       ],
       [
         "screens/ChatDialog/ChatDialog.connected.tsx",
@@ -7235,7 +7365,7 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        243
+        278
       ],
       [
         "screens/MenuLocation/MenuLocation.connected.tsx",
@@ -7355,7 +7485,7 @@
     "origin": [
       [
         "screens/Payments/Payments.connected.tsx",
-        401
+        415
       ]
     ],
     "translation": "Желіні тексеріп, Қайталау түймесін басыңыз"
@@ -7587,8 +7717,8 @@
     "comments": [],
     "origin": [
       [
-        "components/AppBottomTabs/AppBottomTabs.view.tsx",
-        36
+        "components/AppBottomTabs/AppBottomTabs.connected.tsx",
+        64
       ]
     ],
     "translation": "Хабарландыруды жариялау"
@@ -7720,7 +7850,7 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        244
+        279
       ]
     ],
     "translation": "Редакциялау"
@@ -7836,7 +7966,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        42
+        40
       ]
     ],
     "translation": "Сіз үшін ұсыныстар"
@@ -7889,7 +8019,7 @@
     "origin": [
       [
         "components/Modal/SortingModal/SortingModal.connected.tsx",
-        33
+        42
       ],
       [
         "screens/advertisement-screen/hooks/useAdvertisementSortLabels.ts",
@@ -7917,7 +8047,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        68
+        70
       ],
       [
         "screens/MenuLocation/MenuLocation.connected.tsx",
@@ -8053,7 +8183,7 @@
     "origin": [
       [
         "wrapper/AppWrapper.tsx",
-        45
+        50
       ]
     ],
     "translation": "Сеанс жарамсыз. Жүйеге қайта кіріңіз."
@@ -8129,11 +8259,11 @@
     "origin": [
       [
         "screens/Home/hooks/useHomeCustomText.ts",
-        49
+        53
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        62
+        64
       ]
     ],
     "translation": "Келесі ескерту"
@@ -8239,28 +8369,28 @@
     "translation": "Алдымен толық санат жолын таңдаңыз"
   },
   "YWHbnd": {
-    "translation": "",
     "message": "Сначала новые",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        65
+        67
       ]
-    ]
+    ],
+    "translation": ""
   },
   "OSsUt6": {
-    "translation": "",
     "message": "Сначала старые",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        66
+        68
       ]
-    ]
+    ],
+    "translation": ""
   },
   "4z45I5": {
     "message": "Создайте объявление и оно появится здесь",
@@ -8281,7 +8411,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        183
+        218
       ]
     ],
     "translation": "Жаңа тізімдерді электрондық пошта арқылы хабарлау"
@@ -8337,7 +8467,7 @@
     "origin": [
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        34
+        32
       ]
     ],
     "translation": "Реттеу"
@@ -8349,7 +8479,7 @@
     "origin": [
       [
         "components/Modal/SortingModal/SortingModal.connected.tsx",
-        41
+        50
       ],
       [
         "screens/advertisement-screen/hooks/useAdvertisementSortLabels.ts",
@@ -8357,11 +8487,11 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        179
+        214
       ],
       [
         "screens/Payments/Payments.connected.tsx",
-        385
+        396
       ]
     ],
     "translation": "Келесі бойынша"
@@ -8373,7 +8503,7 @@
     "origin": [
       [
         "components/Modal/AdvertisementSortModal/AdvertisementSortModal.connected.tsx",
-        14
+        70
       ]
     ],
     "translation": "Сұрыптау"
@@ -8385,7 +8515,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        163
+        198
       ]
     ],
     "translation": "Сұрыптау көрсетілмеген"
@@ -8413,7 +8543,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        195
+        230
       ]
     ],
     "translation": "Сақталған іздеу"
@@ -8425,7 +8555,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        223
+        258
       ]
     ],
     "translation": "Сақталған іздеу"
@@ -8437,7 +8567,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        213
+        248
       ]
     ],
     "translation": "Параметрлерге тез оралу және жаңартулар алу үшін іздеуіңізді сақтаңыз"
@@ -8525,7 +8655,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        46
+        44
       ]
     ],
     "translation": "Шұғылды"
@@ -8537,7 +8667,7 @@
     "origin": [
       [
         "components/Modal/SortingModal/SortingModal.connected.tsx",
-        30
+        39
       ],
       [
         "screens/advertisement-screen/hooks/useAdvertisementSortLabels.ts",
@@ -8549,11 +8679,7 @@
       ],
       [
         "screens/Payments/Payments.connected.tsx",
-        253
-      ],
-      [
-        "screens/Payments/Payments.connected.tsx",
-        262
+        255
       ]
     ],
     "translation": "ескі"
@@ -8565,7 +8691,7 @@
     "origin": [
       [
         "screens/HomeSubcategories/HomeSubcategories.connected.tsx",
-        180
+        231
       ],
       [
         "screens/NotFound/NotFound.connected.tsx",
@@ -8645,11 +8771,7 @@
     "origin": [
       [
         "screens/Payments/Payments.connected.tsx",
-        254
-      ],
-      [
-        "screens/Payments/Payments.connected.tsx",
-        263
+        256
       ]
     ],
     "translation": "Сомасы: көбірек"
@@ -8661,11 +8783,7 @@
     "origin": [
       [
         "screens/Payments/Payments.connected.tsx",
-        255
-      ],
-      [
-        "screens/Payments/Payments.connected.tsx",
-        264
+        257
       ]
     ],
     "translation": "Сомасы: төмен"
@@ -8749,7 +8867,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        47
+        45
       ]
     ],
     "translation": "Жоғарғы"
@@ -8817,7 +8935,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        207
+        242
       ]
     ],
     "translation": "Әлі таңдаулыларыңыз жоқ"
@@ -8829,7 +8947,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        211
+        246
       ]
     ],
     "translation": "Сізде әлі сақталған іздеу жоқ"
@@ -8842,6 +8960,14 @@
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
         56
+      ],
+      [
+        "screens/Home/hooks/useHomeCustomText.ts",
+        41
+      ],
+      [
+        "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
+        52
       ]
     ],
     "translation": "Таңдаулыдан алып тастау"
@@ -8937,7 +9063,7 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        151
+        186
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
@@ -9029,7 +9155,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        139
+        174
       ]
     ],
     "translation": "Сақталған іздеуді өшіргіңіз келетініне сенімдісіз бе?"
@@ -9333,7 +9459,7 @@
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
-        35
+        33
       ]
     ],
     "translation": "& Сүзгі"
@@ -9540,8 +9666,8 @@
     "comments": [],
     "origin": [
       [
-        "components/AppBottomTabs/AppBottomTabsTabButton.tsx",
-        32
+        "components/AppBottomTabs/AppBottomTabs.connected.tsx",
+        81
       ]
     ],
     "translation": "Чаттар, жаңа хабарламалар"
@@ -9681,7 +9807,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        145
+        180
       ]
     ],
     "translation": "Бұл іздеу сұрағы тізімнен жойылады."

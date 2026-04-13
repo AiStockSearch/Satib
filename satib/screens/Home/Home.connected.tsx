@@ -1,15 +1,19 @@
 import type { NavigationProp } from '@react-navigation/native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import React from 'react';
+import React, { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useNotificationUnreadCountQuery } from '@/api/notification';
+import { useFamous } from '@/core/react/contexts/FamousContext';
+import { useFavoriteCommands } from '@/features/favorites';
 import { PushNotificationPromptModal } from '@/components/Modal';
 import { navigateToMenuHome } from '@/navigation/navigateToMenuHome';
 import { navigateToNotifications } from '@/navigation/navigateToNotifications';
 import type { AppStackParamList, HomeStackParamList } from '@/navigation/types';
 import { HomeView } from './Home.screen';
+import type { HomeSectionItem } from './Home.types';
+import type { HomeRecommendationsFavoriteControls } from './Home.view-props.types';
 import {
   useHomeBackendViewModel,
   useHomeCustomText,
@@ -24,6 +28,8 @@ export function HomeScreen({ navigation }: Props) {
   const appNavigation = useNavigation<NavigationProp<AppStackParamList>>();
   const [searchQuery, setSearchQuery] = React.useState('');
   const customText = useHomeCustomText();
+  const { state: famousState } = useFamous();
+  const { toggleFavoriteFromListingCard } = useFavoriteCommands();
   // запрос на количество непрочитанных уведомлений
   const unreadQuery = useNotificationUnreadCountQuery();
   const {
@@ -40,6 +46,26 @@ export function HomeScreen({ navigation }: Props) {
   const { onPressItem, onPressCategory, onPressNotifications } = useHomeNavigationHandlers(
     navigation,
     appNavigation
+  );
+
+  const recommendationsFavorite = useMemo<HomeRecommendationsFavoriteControls>(
+    () => ({
+      isPinned: (adId: string) => famousState.pinnedPaymosIds.includes(adId.trim()),
+      onToggle: (sectionItem: HomeSectionItem) => {
+        const id = sectionItem.id.trim();
+        if (!id.length) return;
+        toggleFavoriteFromListingCard(sectionItem);
+      },
+      addFavoriteA11yLabel: customText.favoritesChrome.addFavoriteAccessibilityLabel,
+      removeFavoriteA11yLabel: customText.favoritesChrome.removeFavoriteAccessibilityLabel,
+      pinnedListSignature: famousState.pinnedPaymosIds.join(','),
+    }),
+    [
+      customText.favoritesChrome.addFavoriteAccessibilityLabel,
+      customText.favoritesChrome.removeFavoriteAccessibilityLabel,
+      toggleFavoriteFromListingCard,
+      famousState.pinnedPaymosIds,
+    ]
   );
 
   const onPressMenu = React.useCallback(() => {
@@ -80,6 +106,7 @@ export function HomeScreen({ navigation }: Props) {
         onPressCategory={onPressCategory}
         appHeaderRightActions={appHeaderRightActions}
         onPressSearchMenu={onPressMenu}
+        recommendationsFavorite={recommendationsFavorite}
       />
       <PushNotificationPromptModal
         visible={pushPrompt.modalVisible}

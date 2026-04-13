@@ -48,6 +48,34 @@ describe('PushRouter (MVP)', () => {
     expect(handler).toHaveBeenCalledWith(undefined);
   });
 
+  it('routes favorite_update to favorites:reconcile_request with adIds', () => {
+    const eventBus = new EventBus();
+    const router = new PushRouter({ eventBus });
+
+    const handler = jest.fn();
+    eventBus.on('favorites:reconcile_request', handler);
+
+    router.route({
+      type: 'favorite_update',
+      chatId: '__global__',
+      payload: { adId: ' ad-42 ' },
+    });
+
+    expect(handler).toHaveBeenCalledWith({ adIds: ['ad-42'] });
+  });
+
+  it('routes favorites_update without payload to favorites:reconcile_request undefined', () => {
+    const eventBus = new EventBus();
+    const router = new PushRouter({ eventBus });
+
+    const handler = jest.fn();
+    eventBus.on('favorites:reconcile_request', handler);
+
+    router.route({ type: 'favorites_update', chatId: '__global__' });
+
+    expect(handler).toHaveBeenCalledWith(undefined);
+  });
+
   it('routes my_ads_update to my-ads:invalidate', () => {
     const eventBus = new EventBus();
     const router = new PushRouter({ eventBus });

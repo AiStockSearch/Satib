@@ -125,6 +125,7 @@ function mkVm(params: Partial<DetailsViewModel> = {}): DetailsViewModel {
           priceText: '950 000 сум',
           locationText: 'Ташкент',
           imageUri: 'https://picsum.photos/200',
+          isFavorite: false,
         },
         {
           id: 'sim-2',
@@ -132,6 +133,7 @@ function mkVm(params: Partial<DetailsViewModel> = {}): DetailsViewModel {
           priceText: '2 700 000 сум',
           locationText: 'Ташкент',
           imageUri: 'https://picsum.photos/201',
+          isFavorite: false,
         },
       ],
     images: params.images ?? [{ id: 'img-1', source: { uri: 'fixture://image-1' } }],
@@ -179,6 +181,7 @@ function BaseDetails(params: {
       onPressAllCharacteristics={() => Alert.alert('Details fixture', 'All characteristics')}
       onPressLeaveReview={() => Alert.alert('Details fixture', 'Leave review')}
       onPressSimilarItem={(id) => Alert.alert('Details fixture', `Open similar: ${id}`)}
+      onToggleSimilarFavorite={(id) => Alert.alert('Details fixture', `Toggle similar favorite: ${id}`)}
       onSubmitQuestion={(message) => Alert.alert('Details fixture', `Ask: ${message}`)}
       onActiveImageChange={(i) => Alert.alert('Details fixture', `Active image: ${i}`)}
       existingChatPreview={params.existingChatPreview ?? null}
@@ -282,6 +285,7 @@ export default {
             priceText: `${900_000 + idx * 50_000} сум`,
             locationText: 'Ташкент',
             imageUri: `https://picsum.photos/200?seed=sim-${idx + 1}`,
+            isFavorite: false,
           })),
         })}
       />

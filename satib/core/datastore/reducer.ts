@@ -95,6 +95,21 @@ export function reduceDataStore(state: AppState, action: DataStoreAction): AppSt
       };
     }
 
+    case 'famous/setPinnedPaymosExplicit': {
+      const { paymosId, pinned } = action.payload;
+      const currentlyPinned = state.famous.pinnedPaymosIds.includes(paymosId);
+      if (pinned === currentlyPinned) return state;
+      return {
+        ...state,
+        famous: {
+          ...state.famous,
+          pinnedPaymosIds: pinned
+            ? [...new Set([...state.famous.pinnedPaymosIds, paymosId])]
+            : state.famous.pinnedPaymosIds.filter((id) => id !== paymosId),
+        },
+      };
+    }
+
     case 'famous/mergePaymos': {
       const mergedOrder = [...action.payload.paymos, ...state.famous.paymos];
       const seen = new Set<string>();
@@ -108,11 +123,15 @@ export function reduceDataStore(state: AppState, action: DataStoreAction): AppSt
         if (deduped.length >= MAX_PAYMOS) break;
       }
 
+      const paymosIdSet = new Set(deduped.map((p) => p.id));
+      const pinnedPaymosIds = state.famous.pinnedPaymosIds.filter((id) => paymosIdSet.has(id));
+
       return {
         ...state,
         famous: {
           ...state.famous,
           paymos: deduped,
+          pinnedPaymosIds,
         },
       };
     }

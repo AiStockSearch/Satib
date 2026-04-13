@@ -32,6 +32,7 @@ export function HomeView({
   onPressItem,
   onPressCategory,
   appHeaderRightActions,
+  recommendationsFavorite,
 }: HomeViewProps) {
   const insets = useSafeAreaInsets();
   const { colors } = useTheme<AppRestyleTheme>();
@@ -65,8 +66,9 @@ export function HomeView({
         status,
         onPressCategory,
         onPressItem,
+        recommendationsFavorite,
       }),
-    [onPressCategory, onPressItem, status, vm]
+    [onPressCategory, onPressItem, recommendationsFavorite, status, vm]
   );
 
   const overlayMode: ScreenOverlayMode = buildHomeOverlayMode({ isAllEmpty, isInitialLoading, isRefreshing });

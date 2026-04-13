@@ -27,6 +27,7 @@ export function toDetailsViewModel(dto: AdDetailsResponseDto): DetailsViewModel 
     similarItems: (dto.similarItems ?? []).map((item) => ({
       ...item,
       priceText: formatListingPriceText(item.priceText ?? ''),
+      isFavorite: false,
     })),
   };
 }

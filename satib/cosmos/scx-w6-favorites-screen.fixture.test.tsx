@@ -7,14 +7,24 @@
  */
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import { EventBus } from '@/core/events';
+import { FavoriteRemoteSyncProvider } from '@/core/favorites/FavoriteRemoteSyncContext';
 import { AppCoreProvider } from '@/core/react/AppCoreProvider';
 import { FamousProvider } from '@/core/react/contexts/FamousContext';
 import { SearchProvider } from '@/core/react/contexts/SearchContext';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import favoritesFixtures from '@/screens/Favorites/Favorites.integration.fixture';
 import { renderWithRestyle } from '@/test-utils/renderWithRestyle';
+
+jest.mock('@react-navigation/native', () => {
+  const actual = jest.requireActual('@react-navigation/native');
+  return {
+    ...actual,
+    useFocusEffect: () => {},
+  };
+});
 
 jest.mock('expo-symbols', () => {
   const React = require('react');
@@ -32,15 +42,20 @@ jest.mock('@/components/Modal', () => {
 
 function renderFixture(ui: React.ReactElement) {
   const eventBus = new EventBus();
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return renderWithRestyle(
     <LinguiProvider>
-      <AppCoreProvider eventBus={eventBus}>
-        <SearchProvider>
-          <FamousProvider>
-            <NavigationContainer>{ui}</NavigationContainer>
-          </FamousProvider>
-        </SearchProvider>
-      </AppCoreProvider>
+      <QueryClientProvider client={queryClient}>
+        <AppCoreProvider eventBus={eventBus}>
+          <SearchProvider>
+            <FamousProvider>
+              <FavoriteRemoteSyncProvider>
+                <NavigationContainer>{ui}</NavigationContainer>
+              </FavoriteRemoteSyncProvider>
+            </FamousProvider>
+          </SearchProvider>
+        </AppCoreProvider>
+      </QueryClientProvider>
     </LinguiProvider>,
   );
 }

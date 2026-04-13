@@ -1,19 +1,22 @@
 import React, { memo, useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { ImageStyle, TextStyle, ViewStyle } from 'react-native';
+import { SymbolView } from 'expo-symbols';
 import { useTheme } from '@shopify/restyle';
 import { AppImage } from '@/components/Molecules/AppImage';
 
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
-import { s, vs } from '@/utils/scale';
+import { ms, s, vs } from '@/utils/scale';
 
 import type { SimilarListingModel } from '../ListingDetailsContent.types';
 import { useListingDetailsSharedStyles } from './useListingDetailsSharedStyles';
 
 type SimilarCardStyles = {
   similarCard: ViewStyle;
+  imageWrap: ViewStyle;
   similarImage: ImageStyle;
+  heartHit: ViewStyle;
   similarPrice: TextStyle;
   similarTitle: TextStyle;
   similarLocation: TextStyle;
@@ -24,20 +27,68 @@ const SimilarCard = memo(function SimilarCard({
   onPress,
   sx,
   readOnly,
+  onToggleFavorite,
+  favoriteAddA11yLabel,
+  favoriteRemoveA11yLabel,
+  likedTint,
+  outlineTint,
 }: {
   item: SimilarListingModel;
   onPress: (id: string) => void;
   sx: SimilarCardStyles;
   readOnly?: boolean;
+  onToggleFavorite?: (id: string) => void;
+  favoriteAddA11yLabel?: string;
+  favoriteRemoveA11yLabel?: string;
+  likedTint: string;
+  outlineTint: string;
 }) {
-  const content = (
-    <>
+  const heartSymbolStyles = useMemo(
+    () =>
+      StyleSheet.create({
+        sym: { opacity: 1 },
+        symPressed: { opacity: 0.65 },
+      }),
+    []
+  );
+  const showFavorite = Boolean(onToggleFavorite) && !readOnly;
+  const imageBlock = (
+    <View style={sx.imageWrap}>
       <AppImage
         source={{ uri: item.imageUri }}
         containerStyle={sx.similarImage}
         imageStyle={sx.similarImage}
         contentFit='cover'
       />
+      {showFavorite ? (
+        <Pressable
+          accessibilityRole='button'
+          accessibilityLabel={item.isFavorite ? favoriteRemoveA11yLabel : favoriteAddA11yLabel}
+          hitSlop={ms(6)}
+          onPress={() => onToggleFavorite?.(item.id)}
+          style={sx.heartHit}
+          testID={`details-similar-favorite-${item.id}`}
+        >
+          {({ pressed }) => (
+            <SymbolView
+              name={{
+                ios: item.isFavorite ? 'heart.fill' : 'heart',
+                android: item.isFavorite ? 'favorite' : 'favorite_border',
+                web: item.isFavorite ? 'favorite' : 'favorite_border',
+              }}
+              size={s(18)}
+              tintColor={item.isFavorite ? likedTint : outlineTint}
+              style={pressed ? heartSymbolStyles.symPressed : heartSymbolStyles.sym}
+            />
+          )}
+        </Pressable>
+      ) : null}
+    </View>
+  );
+
+  const content = (
+    <>
+      {imageBlock}
       <Typography variant='body' weight='bold' style={sx.similarPrice}>
         {item.priceText}
       </Typography>
@@ -63,6 +114,9 @@ type Props = {
   emptyMessage: string;
   similarItems: SimilarListingModel[];
   onPressSimilarItem: (id: string) => void;
+  onToggleSimilarFavorite?: (id: string) => void;
+  similarFavoriteAddA11yLabel?: string;
+  similarFavoriteRemoveA11yLabel?: string;
   readOnly?: boolean;
 };
 
@@ -71,6 +125,9 @@ export const ListingDetailsSimilarSection = memo(function ListingDetailsSimilarS
   emptyMessage,
   similarItems,
   onPressSimilarItem,
+  onToggleSimilarFavorite,
+  similarFavoriteAddA11yLabel,
+  similarFavoriteRemoveA11yLabel,
   readOnly,
 }: Props) {
   const safeSimilarItems = similarItems ?? [];
@@ -100,6 +157,16 @@ export const ListingDetailsSimilarSection = memo(function ListingDetailsSimilarS
           paddingBottom: vs(8),
           overflow: 'hidden',
         },
+        imageWrap: {
+          position: 'relative',
+          width: '100%',
+        },
+        heartHit: {
+          position: 'absolute',
+          top: vs(6),
+          right: s(6),
+          zIndex: 1,
+        },
         similarImage: {
           width: '100%',
           height: vs(128),
@@ -126,11 +193,15 @@ export const ListingDetailsSimilarSection = memo(function ListingDetailsSimilarS
 
   const cardSx: SimilarCardStyles = {
     similarCard: styles.similarCard,
+    imageWrap: styles.imageWrap,
     similarImage: styles.similarImage,
+    heartHit: styles.heartHit,
     similarPrice: styles.similarPrice,
     similarTitle: styles.similarTitle,
     similarLocation: styles.similarLocation,
   };
+  const likedTint = theme.colors.favoriteHeartLiked;
+  const outlineTint = theme.colors.favoriteHeartHeaderOutline;
   return (
     <View style={shared.section}>
       <Typography variant='title' weight='bold'>{similarTitle}</Typography>
@@ -141,7 +212,18 @@ export const ListingDetailsSimilarSection = memo(function ListingDetailsSimilarS
       ) : (
         <View style={styles.similarGrid}>
           {safeSimilarItems.map((item) => (
-            <SimilarCard key={item.id} item={item} onPress={onPressSimilarItem} sx={cardSx} readOnly={readOnly} />
+            <SimilarCard
+              key={item.id}
+              item={item}
+              onPress={onPressSimilarItem}
+              sx={cardSx}
+              readOnly={readOnly}
+              onToggleFavorite={onToggleSimilarFavorite}
+              favoriteAddA11yLabel={similarFavoriteAddA11yLabel}
+              favoriteRemoveA11yLabel={similarFavoriteRemoveA11yLabel}
+              likedTint={likedTint}
+              outlineTint={outlineTint}
+            />
           ))}
         </View>
       )}

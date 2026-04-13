@@ -9,6 +9,13 @@ import { AppRestyleProvider } from '@/theme';
 
 import { HomeSubcategoriesEntryScreen } from '../HomeSubcategories.connected';
 
+import {
+  famousDoubles,
+  favoriteSyncDoubles,
+  pinnedPaymosIdsForTest,
+  resetHomeSubcategoriesConnectedScreenDoubles,
+} from './homeSubcategoriesConnectedScreenDoubles';
+
 let mockAppNavigate = jest.fn();
 const mockCanGoBack = jest.fn(() => false);
 const mockGoBack = jest.fn();
@@ -49,6 +56,43 @@ jest.mock('@/components/Modal', () => ({
   PushNotificationPromptModal: () => null,
 }));
 
+jest.mock('@/core/react/contexts/FamousContext', () => ({
+  useFamous: () => {
+    const d = require('./homeSubcategoriesConnectedScreenDoubles') as typeof import('./homeSubcategoriesConnectedScreenDoubles');
+    return {
+      state: { pinnedPaymosIds: d.pinnedPaymosIdsForTest, paymos: [] },
+      actions: d.famousDoubles,
+    };
+  },
+}));
+
+jest.mock('@/features/favorites', () => {
+  const domain = jest.requireActual('@/features/favorites/domain') as typeof import('@/features/favorites/domain');
+  return {
+    useFavoriteCommands: () => {
+      const d =
+        require('./homeSubcategoriesConnectedScreenDoubles') as typeof import('./homeSubcategoriesConnectedScreenDoubles');
+      return {
+        toggleFavoriteFromListingCard: (item: {
+          id: string;
+          title?: string;
+          priceText?: string;
+          subtitle?: string;
+        }) => {
+          const id = item.id.trim();
+          if (!id.length) return;
+          const isCurrentlyPinned = d.pinnedPaymosIdsForTest.includes(id);
+          if (domain.shouldMergePaymoBeforePinToggle(isCurrentlyPinned)) {
+            d.famousDoubles.mergePaymos([domain.buildPaymosItemFromListingCard(item)]);
+          }
+          d.famousDoubles.togglePinnedPaymosId(id);
+          d.favoriteSyncDoubles.enqueue(id);
+        },
+      };
+    },
+  };
+});
+
 jest.mock('../hooks', () => ({
   useHomeCustomText: () => ({
     headerCopy: { searchTitle: 'Поиск', searchPlaceholder: 'Поиск...' },
@@ -57,6 +101,9 @@ jest.mock('../hooks', () => ({
       initialLoadingSubtitle: 'Не надо печалиться, мы уже работаем над этим делом и готовим списки для отображения',
       emptyTitle: 'Добавьте объявление',
       emptySubtitle: 'Новые объявления появятся позже в этом разделе после модерации и утверждения',
+      emptyBackLabel: 'Назад',
+      recommendationsEmptyText: 'Пусто',
+      recommendationsEmptyDescription: 'Описание',
     },
     subcategoriesToolbarCopy: { sort: 'Сортировать', filters: 'Фильтры' },
     vmCopy: {
@@ -70,6 +117,13 @@ jest.mock('../hooks', () => ({
       fallbackTitle: 'Объявление',
       urgentBadge: 'Срочно',
       highlightedBadge: 'Топ',
+      negotiablePriceLabel: 'Договорная',
+      exchangePriceLabel: 'Обмен',
+      freePriceLabel: 'Бесплатно',
+    },
+    favoritesChrome: {
+      addFavoriteAccessibilityLabel: 'Добавить в избранное',
+      removeFavoriteAccessibilityLabel: 'Убрать из избранного',
     },
     pushPromptCopy: {
       fallbackTitle: 'FB',
@@ -228,6 +282,7 @@ describe('HomeSubcategoriesEntryScreen (HomeSubcategories.connected)', () => {
     mockGoBack.mockClear();
     mockAppNavigate = jest.fn();
     (navigateToMenuHome as jest.MockedFunction<typeof navigateToMenuHome>).mockClear();
+    resetHomeSubcategoriesConnectedScreenDoubles();
   });
 
   it('invalid route: primary CTA calls MenuHome when stack cannot go back', () => {
@@ -308,5 +363,44 @@ describe('HomeSubcategoriesEntryScreen (HomeSubcategories.connected)', () => {
 
     fireEvent.press(getByTestId('home-subcategories-search-menu'));
     expect(navigateToMenuHome).toHaveBeenCalledTimes(1);
+  });
+
+  it('рекомендации: ♡ добавляет paymo и шлёт enqueue синка', () => {
+    const homeNav = makeHomeNavigation();
+
+    const { getByTestId } = renderWithProviders(
+      <HomeSubcategoriesEntryScreen navigation={homeNav as never} route={defaultRoute as never} />
+    );
+
+    fireEvent.press(getByTestId('home-offer-card-r1-favorite'));
+
+    expect(famousDoubles.mergePaymos).toHaveBeenCalledTimes(1);
+    expect(famousDoubles.mergePaymos.mock.calls[0][0]).toEqual([
+      expect.objectContaining({
+        id: 'r1',
+        label: 'Р1',
+        meta: expect.objectContaining({
+          priceText: '',
+          location: 'р',
+        }),
+      }),
+    ]);
+    expect(famousDoubles.togglePinnedPaymosId).toHaveBeenCalledWith('r1');
+    expect(favoriteSyncDoubles.enqueue).toHaveBeenCalledWith('r1');
+  });
+
+  it('рекомендации: снятие ♡ не вызывает mergePaymos', () => {
+    pinnedPaymosIdsForTest.push('r1');
+    const homeNav = makeHomeNavigation();
+
+    const { getByTestId } = renderWithProviders(
+      <HomeSubcategoriesEntryScreen navigation={homeNav as never} route={defaultRoute as never} />
+    );
+
+    fireEvent.press(getByTestId('home-offer-card-r1-favorite'));
+
+    expect(famousDoubles.mergePaymos).not.toHaveBeenCalled();
+    expect(famousDoubles.togglePinnedPaymosId).toHaveBeenCalledWith('r1');
+    expect(favoriteSyncDoubles.enqueue).toHaveBeenCalledWith('r1');
   });
 });

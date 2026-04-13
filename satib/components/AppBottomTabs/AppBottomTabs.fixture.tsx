@@ -9,7 +9,6 @@ export default {
     <SafeAreaProvider>
       <AppBottomTabsView
         activeTab='Home'
-        unreadChats={false}
         onTabPress={() => undefined}
         onCtaPress={() => undefined}
         ctaAccessibilityLabel='Разместить объявление'
@@ -22,7 +21,10 @@ export default {
       <SafeAreaProvider>
         <AppBottomTabsView
           activeTab={activeTab}
-          unreadChats
+          chatsIconBadge={{
+            kind: 'dot',
+            accessibilityLabel: 'Чаты, новые сообщения',
+          }}
           onTabPress={(tab: AppTabKey) => setActiveTab(tab)}
           onCtaPress={() => undefined}
           ctaAccessibilityLabel='Разместить объявление'

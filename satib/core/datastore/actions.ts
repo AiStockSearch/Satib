@@ -19,6 +19,10 @@ export type DataStoreAction =
       payload: { paymosId: string };
     }
   | {
+      type: 'famous/setPinnedPaymosExplicit';
+      payload: { paymosId: string; pinned: boolean };
+    }
+  | {
       type: 'famous/mergePaymos';
       payload: { paymos: PaymosItem[] };
     }
@@ -67,6 +71,14 @@ export function famousTogglePinnedPaymosId(paymosId: string): DataStoreAction {
   return {
     type: 'famous/togglePinnedPaymosId',
     payload: { paymosId },
+  };
+}
+
+/** Выравнивание закрепа под ответ сервера (арбитр после fetch/check/ошибки синка). */
+export function famousSetPinnedPaymosExplicit(paymosId: string, pinned: boolean): DataStoreAction {
+  return {
+    type: 'famous/setPinnedPaymosExplicit',
+    payload: { paymosId, pinned },
   };
 }
 

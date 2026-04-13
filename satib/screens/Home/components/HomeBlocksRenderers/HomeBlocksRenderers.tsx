@@ -22,6 +22,7 @@ export function createHomeBlocksRenderers({
   status,
   onPressCategory,
   onPressItem,
+  recommendationsFavorite,
 }: CreateHomeBlocksRenderersParams): BlocksSectionListRenderers<HomeBlockKind> {
   const accordionItems: HomeAccordionCardItem[] = vm.accordionItems.map((item) => ({
     ...item,
@@ -71,7 +72,12 @@ export function createHomeBlocksRenderers({
         isEmpty: status.recommendations.isEmpty,
       },
       renderContent: () => (
-          <HomeRecommendationsGrid title={vm.recommendationsTitle} items={vm.recommendationsItems} onPressItem={onPressItem} />
+          <HomeRecommendationsGrid
+            title={vm.recommendationsTitle}
+            items={vm.recommendationsItems}
+            onPressItem={onPressItem}
+            recommendationsFavorite={recommendationsFavorite}
+          />
         ),
     }),
   };

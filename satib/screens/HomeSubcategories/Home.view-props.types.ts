@@ -1,8 +1,17 @@
 import type { BlocksStatusMap } from '@/components/Organisms/ResilientBlockShell';
 import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
 
-import type { HomeViewModel } from './Home.types';
+import type { HomeSectionItem, HomeViewModel } from './Home.types';
 import type { HomeBlockKind } from './homeBlocksConfig';
+
+/** ♡ на карточках блока «Рекомендации для вас» (Famous + remote sync в connected). */
+export type HomeRecommendationsFavoriteControls = {
+  isPinned: (adId: string) => boolean;
+  onToggle: (item: HomeSectionItem) => void;
+  addFavoriteA11yLabel: string;
+  removeFavoriteA11yLabel: string;
+  pinnedListSignature: string;
+};
 
 /** Per-block loading/error/empty flags для SectionList (view — `HomeSubcategories.screen`). */
 export type HomeBlocksStatusMap = BlocksStatusMap<HomeBlockKind>;
@@ -53,6 +62,7 @@ export type HomeViewProps = {
   onPressItem: (item: import('./Home.types').HomeSectionItem) => void;
   onPressCategory: (category: import('./Home.types').HomeCategory) => void;
   appHeaderRightActions: AppHeaderAction[];
+  recommendationsFavorite?: HomeRecommendationsFavoriteControls;
 };
 
 export type HomeBlock = {

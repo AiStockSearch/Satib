@@ -47,11 +47,16 @@ function pickNum(x: Record<string, unknown>, ...keys: string[]): number | undefi
 }
 
 function normalizePhoto(raw: unknown): AdPhotoDto | null {
+  if (typeof raw === 'string') {
+    const url = raw.trim();
+    if (!url) return null;
+    return { id: `s:${url.slice(0, 96)}`, url, position: 0 };
+  }
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
   const p = raw as Record<string, unknown>;
-  const id = pickStr(p, 'id', 'photo_id', 'photoId');
   const url = pickStr(p, 'url', 'photo_url', 'photoUrl', 'uri', 'src');
-  if (!id || !url) return null;
+  if (!url) return null;
+  const id = pickStr(p, 'id', 'photo_id', 'photoId') ?? `u:${url.slice(0, 112)}`;
   const pos = pickNum(p, 'position', 'order', 'sort_order', 'sortOrder') ?? 0;
   return { id, url, position: Number.isFinite(pos) ? pos : 0 };
 }
@@ -106,9 +111,24 @@ export function normalizeAdListItemDto(raw: unknown): AdListItemDto | null {
   }
 
   const photosRaw = x.photos ?? x.images ?? x.media;
-  const photos: AdPhotoDto[] = Array.isArray(photosRaw)
+  let photos: AdPhotoDto[] = Array.isArray(photosRaw)
     ? (photosRaw.map(normalizePhoto).filter(Boolean) as AdPhotoDto[])
     : [];
+
+  if (photos.length === 0) {
+    const direct = pickStr(
+      x,
+      'previewUrl',
+      'preview_url',
+      'thumbnailUrl',
+      'thumbnail_url',
+      'main_photo_url',
+      'mainPhotoUrl',
+      'coverUrl',
+      'cover_url'
+    );
+    if (direct) photos = [{ id: 'primary-cover', url: direct, position: 0 }];
+  }
 
   const paidRaw = x.paidStatus ?? x.paid_status;
   const paidStatus: AdPaidStatusDto[] = Array.isArray(paidRaw)
@@ -152,7 +172,9 @@ export function normalizeAdListItemDto(raw: unknown): AdListItemDto | null {
     status: pickStr(x, 'status') ?? 'UNKNOWN',
     autoBump: Boolean(x.autoBump ?? x.auto_bump),
     paidStatus,
-    previewUrl: pickStr(x, 'previewUrl', 'preview_url'),
+    previewUrl:
+      pickStr(x, 'previewUrl', 'preview_url', 'thumbnailUrl', 'thumbnail_url', 'main_photo_url', 'mainPhotoUrl') ??
+      undefined,
     views: pickNum(x, 'views'),
     price: pickNum(x, 'price'),
     currency: pickStr(x, 'currency') ?? undefined,

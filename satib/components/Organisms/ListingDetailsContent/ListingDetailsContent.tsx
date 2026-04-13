@@ -67,6 +67,9 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
   similarTitle,
   similarItems,
   onPressSimilarItem,
+  onToggleSimilarFavorite,
+  similarFavoriteAddA11yLabel,
+  similarFavoriteRemoveA11yLabel,
   similarReadOnly,
   images,
   onActiveImageChange,
@@ -252,6 +255,9 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
               emptyMessage={u.similarEmptyMessage}
               similarItems={similarItems}
               onPressSimilarItem={onPressSimilarItem}
+              onToggleSimilarFavorite={onToggleSimilarFavorite}
+              similarFavoriteAddA11yLabel={similarFavoriteAddA11yLabel}
+              similarFavoriteRemoveA11yLabel={similarFavoriteRemoveA11yLabel}
               readOnly={mode === 'previewEdit' ? true : similarReadOnly}
             />
           );
@@ -288,6 +294,9 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
     onPressSeller,
     onPressSellerReviews,
     onPressSimilarItem,
+    onToggleSimilarFavorite,
+    similarFavoriteAddA11yLabel,
+    similarFavoriteRemoveA11yLabel,
     onSubmitQuestion,
     onToggleDescription,
     openExistingChatLabel,

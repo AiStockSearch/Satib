@@ -1,15 +1,19 @@
 import { Pressable, Text, View } from 'react-native';
 import { fireEvent, render, waitFor } from '@testing-library/react-native';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 jest.mock('@react-navigation/native', () => {
   const actual = jest.requireActual('@react-navigation/native');
   return {
     ...actual,
     useNavigation: () => ({ navigate: jest.fn() }),
+    /** useFocusEffect требует NavigationContainer; в интеграционном тесте достаточно no-op. */
+    useFocusEffect: () => {},
   };
 });
 
 import { EventBus } from '@/core/events';
+import { FavoriteRemoteSyncProvider } from '@/core/favorites/FavoriteRemoteSyncContext';
 import { AppCoreProvider } from '@/core/react/AppCoreProvider';
 import { useFamous } from '@/core/react/contexts/FamousContext';
 import { FamousProvider } from '@/core/react/contexts/FamousContext';
@@ -145,16 +149,21 @@ describe('Favorites + Famous core integration', () => {
 
   it('supports 150 limit, pin/unpin, search remove and clear-all via screen controls', async () => {
     const eventBus = new EventBus();
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 
     const screen = render(
       <LinguiProvider>
-        <AppCoreProvider eventBus={eventBus}>
-          <SearchProvider>
-            <FamousProvider>
-              <FamousIntegrationHarness />
-            </FamousProvider>
-          </SearchProvider>
-        </AppCoreProvider>
+        <QueryClientProvider client={queryClient}>
+          <AppCoreProvider eventBus={eventBus}>
+            <SearchProvider>
+              <FamousProvider>
+                <FavoriteRemoteSyncProvider>
+                  <FamousIntegrationHarness />
+                </FavoriteRemoteSyncProvider>
+              </FamousProvider>
+            </SearchProvider>
+          </AppCoreProvider>
+        </QueryClientProvider>
       </LinguiProvider>
     );
 

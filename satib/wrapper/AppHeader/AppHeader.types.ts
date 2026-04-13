@@ -8,6 +8,8 @@ export type AppHeaderAction = {
   accessibilityLabel: string;
   icon: AppHeaderSymbolName;
   onPress: () => void;
+  /** Переопределение цвета глифа (иначе — общий `iconTint` у правых кнопок). */
+  iconTint?: string;
   /** Точка уведомления или число (например, активных фильтров). */
   badge?: 'dot' | number;
   /** Для RNTL / Maestro (`tapOn` по id). */

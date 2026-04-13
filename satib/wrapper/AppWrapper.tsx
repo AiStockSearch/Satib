@@ -15,6 +15,11 @@ import { useAuth } from '../navigation/auth/AuthContext';
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
 import { AppCoreProvider } from '@/core/react/AppCoreProvider';
 import { FamousProvider } from '@/core/react/contexts/FamousContext';
+import {
+  FavoritePinnedServerReconcileOnAuth,
+  FavoriteReconcileEventBridge,
+  FavoriteRemoteSyncProvider,
+} from '@/core/favorites';
 import { SearchProvider } from '@/core/react/contexts/SearchContext';
 import { WalletProvider } from '@/core/react/contexts/WalletContext';
 import { MarketProvider } from '@/core/react/contexts/MarketContext';
@@ -175,8 +180,12 @@ export const AppWrapper = ({
                           <MarketProvider>
                             <SearchProvider>
                               <FamousProvider>
-                                {children}
-                                <Toasts extraInsets={{ bottom: 4 }} />
+                                <FavoriteRemoteSyncProvider>
+                                  <FavoritePinnedServerReconcileOnAuth />
+                                  <FavoriteReconcileEventBridge />
+                                  {children}
+                                  <Toasts extraInsets={{ bottom: 4 }} />
+                                </FavoriteRemoteSyncProvider>
                               </FamousProvider>
                             </SearchProvider>
                           </MarketProvider>

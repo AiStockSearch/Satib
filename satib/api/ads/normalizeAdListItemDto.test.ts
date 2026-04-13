@@ -87,4 +87,40 @@ describe('normalizeAdListItemDto', () => {
     const first = out!.photos?.[0];
     expect(first).toEqual({ id: 'p1', url: 'https://x/y.jpg', position: 1 });
   });
+
+  it('keeps photo when only url is present (no id from API)', () => {
+    const out = normalizeAdListItemDto({
+      id: 'ad-no-photo-id',
+      status: 'ACTIVE',
+      paid_status: [],
+      photos: [{ url: 'https://cdn.example/a.png' }],
+    });
+    expect(out!.photos).toHaveLength(1);
+    expect(out!.photos![0].url).toBe('https://cdn.example/a.png');
+    expect(out!.photos![0].id.startsWith('u:')).toBe(true);
+  });
+
+  it('maps string URLs in images array', () => {
+    const out = normalizeAdListItemDto({
+      id: 'ad-str-img',
+      status: 'ACTIVE',
+      paid_status: [],
+      images: ['https://img.example/one.jpg'],
+    });
+    expect(out!.photos).toHaveLength(1);
+    expect(out!.photos![0].url).toBe('https://img.example/one.jpg');
+  });
+
+  it('synthesizes photo from main_photo_url when photos array is empty', () => {
+    const out = normalizeAdListItemDto({
+      id: 'ad-cover-only',
+      title: 'T',
+      status: 'ACTIVE',
+      paid_status: [],
+      main_photo_url: 'https://cover.example/m.jpg',
+    });
+    expect(out!.photos).toHaveLength(1);
+    expect(out!.photos![0]).toMatchObject({ url: 'https://cover.example/m.jpg', position: 0 });
+    expect(out!.previewUrl).toBe('https://cover.example/m.jpg');
+  });
 });

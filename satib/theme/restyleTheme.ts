@@ -554,6 +554,8 @@ function buildAppRestyleTheme(slice: PolarisThemeSlice, scheme: 'light' | 'dark'
       favoritesSavedSearchRemoveIcon: c['color-text-critical'],
       favoritesSavedSearchEmailIcon: c['color-text-success'],
       favoriteHeartLiked: c['color-text-critical'],
+      /** Контур «сердца» в хедере деталей (не в избранном); семантика текста для контраста на карточке. */
+      favoriteHeartHeaderOutline: c['color-text'],
       favoriteMetaSecondary: c['color-text-secondary'],
       /** CategoryFilters — shared field molecules (SC-M9) */
       categoryFilterSelectLabel: c['color-text'],

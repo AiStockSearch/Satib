@@ -41,6 +41,7 @@ export function createHomeBlocksRenderers({
   onPressSortToolbar,
   onPressFiltersToolbar,
   sortToolbarActive,
+  recommendationsFavorite,
 }: CreateHomeBlocksRenderersParams): BlocksSectionListRenderers<HomeBlockKind> {
   const accordionItems: HomeAccordionCardItem[] = vm.accordionItems.map((item) => ({
     ...item,
@@ -165,6 +166,7 @@ export function createHomeBlocksRenderers({
           title={vm.recommendationsTitle}
           items={[]}
           onPressItem={onPressItem}
+          recommendationsFavorite={recommendationsFavorite}
           emptyText={recommendationsEmptyCopy.text}
           emptyDescription={recommendationsEmptyCopy.description}
         />
@@ -174,6 +176,7 @@ export function createHomeBlocksRenderers({
           title={vm.recommendationsTitle}
           items={vm.recommendationsItems}
           onPressItem={onPressItem}
+          recommendationsFavorite={recommendationsFavorite}
         />
       ),
     }),

@@ -1,6 +1,7 @@
 import React, { memo, useMemo } from 'react';
 import type { ImageSourcePropType } from 'react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
+import { SymbolView } from 'expo-symbols';
 import { useTheme } from '@shopify/restyle';
 import { SvgXml } from 'react-native-svg';
 import { AppImage } from '@/components/Molecules/AppImage';
@@ -18,6 +19,10 @@ export type HomeOfferCardGridProps = {
   item: HomeSectionItem;
   onPress: () => void;
   testID: string;
+  isFavorite?: boolean;
+  onPressFavorite?: () => void;
+  favoriteAddA11yLabel?: string;
+  favoriteRemoveA11yLabel?: string;
 };
 
 const fallbackImage = require('@/assets/images/playstore-icon.png');
@@ -26,8 +31,13 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
   item,
   onPress,
   testID,
+  isFavorite = false,
+  onPressFavorite,
+  favoriteAddA11yLabel,
+  favoriteRemoveA11yLabel,
 }: HomeOfferCardGridProps) {
   const { colors } = useTheme<AppRestyleTheme>();
+  const showFavoriteHeart = Boolean(onPressFavorite);
   const imageSource = (item.image as ImageSourcePropType | ImageSourcePropType[] | undefined) ?? fallbackImage;
 
   const promoVm = useMemo(
@@ -71,6 +81,28 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
     promoVm.priceHighlightBgColor,
   ]);
 
+  const heartSymbolStyles = useMemo(
+    () =>
+      StyleSheet.create({
+        sym: { opacity: 1 },
+        symPressed: { opacity: 0.65 },
+      }),
+    []
+  );
+
+  const heartHitStyle = useMemo(
+    () =>
+      StyleSheet.create({
+        hit: {
+          position: 'absolute',
+          zIndex: 210,
+          top: vs(10),
+          right: s(10),
+        },
+      }),
+    []
+  );
+
   const priceLine = useMemo(() => {
     const raw = (item.priceText ?? '').trim();
     if (!raw) return '';
@@ -102,6 +134,29 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
               </Typography>
             </View>
           ) : null}
+        {showFavoriteHeart ? (
+          <Pressable
+            accessibilityRole='button'
+            accessibilityLabel={isFavorite ? favoriteRemoveA11yLabel : favoriteAddA11yLabel}
+            hitSlop={ms(6)}
+            onPress={onPressFavorite}
+            style={heartHitStyle.hit}
+            testID={`${testID}-favorite`}
+          >
+            {({ pressed }) => (
+              <SymbolView
+                name={{
+                  ios: isFavorite ? 'heart.fill' : 'heart',
+                  android: isFavorite ? 'favorite' : 'favorite_border',
+                  web: isFavorite ? 'favorite' : 'favorite_border',
+                }}
+                size={s(18)}
+                tintColor={isFavorite ? colors.favoriteHeartLiked : colors.favoriteHeartHeaderOutline}
+                style={pressed ? heartSymbolStyles.symPressed : heartSymbolStyles.sym}
+              />
+            )}
+          </Pressable>
+        ) : null}
         <Pressable accessibilityRole='button' testID={testID} onPress={onPress}>
           <View style={styles.content}>
             <View style={styles.priceClamp}>

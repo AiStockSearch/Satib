@@ -8,6 +8,13 @@ import { navigateToMenuHome } from '@/navigation/navigateToMenuHome';
 
 import { HomeScreen } from '../Home.connected';
 
+import {
+  famousDoubles,
+  favoriteSyncDoubles,
+  pinnedPaymosIdsForTest,
+  resetHomeConnectedScreenDoubles,
+} from './homeConnectedScreenDoubles';
+
 let mockAppNavigate = jest.fn();
 jest.mock('@react-navigation/native', () => {
   const actual = jest.requireActual('@react-navigation/native');
@@ -26,6 +33,42 @@ jest.mock('@/navigation/navigateToMenuHome', () => ({
 jest.mock('@/components/Modal', () => ({
   PushNotificationPromptModal: () => null,
 }));
+
+jest.mock('@/core/react/contexts/FamousContext', () => ({
+  useFamous: () => {
+    const d = require('./homeConnectedScreenDoubles') as typeof import('./homeConnectedScreenDoubles');
+    return {
+      state: { pinnedPaymosIds: d.pinnedPaymosIdsForTest, paymos: [] },
+      actions: d.famousDoubles,
+    };
+  },
+}));
+
+jest.mock('@/features/favorites', () => {
+  const domain = jest.requireActual('@/features/favorites/domain') as typeof import('@/features/favorites/domain');
+  return {
+    useFavoriteCommands: () => {
+      const d = require('./homeConnectedScreenDoubles') as typeof import('./homeConnectedScreenDoubles');
+      return {
+        toggleFavoriteFromListingCard: (item: {
+          id: string;
+          title?: string;
+          priceText?: string;
+          subtitle?: string;
+        }) => {
+          const id = item.id.trim();
+          if (!id.length) return;
+          const isCurrentlyPinned = d.pinnedPaymosIdsForTest.includes(id);
+          if (domain.shouldMergePaymoBeforePinToggle(isCurrentlyPinned)) {
+            d.famousDoubles.mergePaymos([domain.buildPaymosItemFromListingCard(item)]);
+          }
+          d.famousDoubles.togglePinnedPaymosId(id);
+          d.favoriteSyncDoubles.enqueue(id);
+        },
+      };
+    },
+  };
+});
 
 jest.mock('../hooks', () => ({
   useHomeCustomText: () => ({
@@ -62,6 +105,10 @@ jest.mock('../hooks', () => ({
     pushPromptA11yCopy: {
       prevNotificationLabel: 'Предыдущее уведомление',
       nextNotificationLabel: 'Следующее уведомление',
+    },
+    favoritesChrome: {
+      addFavoriteAccessibilityLabel: 'Добавить в избранное',
+      removeFavoriteAccessibilityLabel: 'Убрать из избранного',
     },
   }),
   useHomeNotificationPushPrompt: () => ({
@@ -197,6 +244,7 @@ jest.mock('@/wrapper/AppHeader/parts/AppHeaderShell', () => {
 describe('HomeScreen (Home.connected)', () => {
   beforeEach(() => {
     (navigateToMenuHome as jest.MockedFunction<typeof navigateToMenuHome>).mockClear();
+    resetHomeConnectedScreenDoubles();
   });
 
   it('navigates to Notifications when user taps header bell button', () => {
@@ -265,6 +313,51 @@ describe('HomeScreen (Home.connected)', () => {
     fireEvent.press(getByTestId('home-search-menu'));
 
     expect(navigateToMenuHome).toHaveBeenCalledTimes(1);
+  });
+
+  it('рекомендации: ♡ добавляет paymo в Famous и шлёт enqueue синка', () => {
+    const navigate = jest.fn();
+    mockAppNavigate = jest.fn();
+
+    const { getByTestId } = render(
+      <LinguiProvider>
+        <HomeScreen navigation={{ navigate } as any} route={{} as any} />
+      </LinguiProvider>
+    );
+
+    fireEvent.press(getByTestId('home-offer-card-r1-favorite'));
+
+    expect(famousDoubles.mergePaymos).toHaveBeenCalledTimes(1);
+    expect(famousDoubles.mergePaymos.mock.calls[0][0]).toEqual([
+      expect.objectContaining({
+        id: 'r1',
+        label: 'Р1',
+        meta: expect.objectContaining({
+          priceText: '',
+          location: 'р',
+        }),
+      }),
+    ]);
+    expect(famousDoubles.togglePinnedPaymosId).toHaveBeenCalledWith('r1');
+    expect(favoriteSyncDoubles.enqueue).toHaveBeenCalledWith('r1');
+  });
+
+  it('рекомендации: ♡ снятие не вызывает mergePaymos, но toggle и enqueue остаются', () => {
+    pinnedPaymosIdsForTest.push('r1');
+    const navigate = jest.fn();
+    mockAppNavigate = jest.fn();
+
+    const { getByTestId } = render(
+      <LinguiProvider>
+        <HomeScreen navigation={{ navigate } as any} route={{} as any} />
+      </LinguiProvider>
+    );
+
+    fireEvent.press(getByTestId('home-offer-card-r1-favorite'));
+
+    expect(famousDoubles.mergePaymos).not.toHaveBeenCalled();
+    expect(famousDoubles.togglePinnedPaymosId).toHaveBeenCalledWith('r1');
+    expect(favoriteSyncDoubles.enqueue).toHaveBeenCalledWith('r1');
   });
 });
 

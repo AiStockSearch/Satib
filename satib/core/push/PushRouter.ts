@@ -1,5 +1,6 @@
 import type { EventBus } from '@/core/events';
 import type { AppEventMap } from '@/core/events/events.types';
+import { parseFavoriteAdIdsFromPayload } from '@/core/favorites/parseFavoriteAdIdsFromPayload';
 
 export type PushMeta = AppEventMap['push:received'];
 
@@ -37,6 +38,12 @@ export class PushRouter {
 
     if (meta.type === 'my_ads_update') {
       this.deps.eventBus.emit('my-ads:invalidate', undefined);
+      return;
+    }
+
+    if (meta.type === 'favorite_update' || meta.type === 'favorites_update') {
+      const adIds = parseFavoriteAdIdsFromPayload(meta.payload);
+      this.deps.eventBus.emit('favorites:reconcile_request', adIds?.length ? { adIds } : undefined);
       return;
     }
 

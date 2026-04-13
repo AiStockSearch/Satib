@@ -1,5 +1,5 @@
 import type { HomeCategory, HomeSectionItem, HomeViewModel } from '../../Home.types';
-import type { HomeBlocksStatusMap } from '../../Home.view-props.types';
+import type { HomeBlocksStatusMap, HomeRecommendationsFavoriteControls } from '../../Home.view-props.types';
 
 export type SubcategoriesHeaderChrome = {
   backIconTint: string;
@@ -20,4 +20,5 @@ export type CreateHomeBlocksRenderersParams = {
   onPressSortToolbar: () => void;
   onPressFiltersToolbar: () => void;
   sortToolbarActive: boolean;
+  recommendationsFavorite?: HomeRecommendationsFavoriteControls;
 };
