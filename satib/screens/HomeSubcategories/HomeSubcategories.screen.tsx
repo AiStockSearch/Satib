@@ -2,9 +2,10 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { vs } from 'react-native-size-matters';
 
+import { getFloatingBottomTabClearance } from '@/components/AppBottomTabs/metrics';
 import type { AppRestyleTheme } from '@/theme';
+import { vs } from '@/utils/scale';
 
 import { HomeRecommendationsLoadMore } from '@/components/Organisms/HomeRecommendationsLoadMore';
 import { BlocksSectionList } from '@/components/Organisms/BlocksSectionList';
@@ -48,6 +49,11 @@ export function HomeSubcategoriesView({
   const insets = useSafeAreaInsets();
   const theme = useTheme<AppRestyleTheme>();
 
+  const listBottomPadding = React.useMemo(
+    () => getFloatingBottomTabClearance(insets.bottom),
+    [insets.bottom]
+  );
+
   const blocks = React.useMemo(
     () => HOME_BLOCK_KINDS_SUBCATEGORIES.map((kind) => ({ kind, id: HOME_BLOCK_IDS[kind] })) as HomeBlock[],
     []
@@ -60,9 +66,8 @@ export function HomeSubcategoriesView({
           flex: 1,
           backgroundColor: theme.colors.backgroundRegular,
         },
-        footerSpacer: { height: insets.bottom + vs(30) },
       }),
-    [insets.bottom, theme.colors.backgroundRegular],
+    [theme.colors.backgroundRegular],
   );
 
   const renderers = React.useMemo(
@@ -128,7 +133,7 @@ export function HomeSubcategoriesView({
           <BlocksSectionList
             testID='home-subcategories-section-list'
             blocks={blocks}
-            contentContainerStyle={styles.listContent}
+            contentContainerStyle={[styles.listContent, { paddingBottom: listBottomPadding }]}
             stickySectionHeadersEnabled={false}
             showsVerticalScrollIndicator={false}
             initialNumToRender={8}
@@ -142,7 +147,7 @@ export function HomeSubcategoriesView({
                   }
                   onPress={onLoadMoreRecommendations}
                 />
-                <View style={dynamicStyles.footerSpacer} />
+                <View style={styles.footerSpacer} />
               </View>
             }
           />
@@ -160,11 +165,12 @@ const styles = StyleSheet.create({
     flex: 1,
     position: 'relative',
   },
-  listContent: {
-    paddingBottom: 28,
-  },
+  listContent: {},
   footerWrap: {
     flex: 1,
+  },
+  footerSpacer: {
+    height: vs(16),
   },
 });
 

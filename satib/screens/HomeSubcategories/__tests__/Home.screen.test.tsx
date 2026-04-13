@@ -49,6 +49,9 @@ jest.mock('react-native-reanimated-carousel', () => {
   return { __esModule: true, default: MockCarousel };
 });
 
+import { StyleSheet } from 'react-native';
+
+import { getFloatingBottomTabClearance } from '@/components/AppBottomTabs/metrics';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { AppRestyleProvider } from '@/theme';
 import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
@@ -66,6 +69,23 @@ jest.mock('react-native-safe-area-context', () => ({
   ...jest.requireActual('react-native-safe-area-context'),
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
 }));
+
+const HOME_SUBCAT_BLOCKS_SECTION_LIST_PROPS_KEY = '__HOME_SUBCAT_TEST_BLOCKS_SECTION_LIST_PROPS__' as const;
+
+jest.mock('@/components/Organisms/BlocksSectionList', () => {
+  const React = require('react');
+  const Actual = jest.requireActual('@/components/Organisms/BlocksSectionList');
+  function BlocksSectionListWithCapture(props: Record<string, unknown>) {
+    if (props.testID === 'home-subcategories-section-list') {
+      (globalThis as Record<string, unknown>)[HOME_SUBCAT_BLOCKS_SECTION_LIST_PROPS_KEY] = props;
+    }
+    return React.createElement(Actual.BlocksSectionList, props);
+  }
+  return {
+    ...Actual,
+    BlocksSectionList: BlocksSectionListWithCapture,
+  };
+});
 
 const minimalVm: HomeViewModel = {
   title: 'Главная',
@@ -294,6 +314,19 @@ describe('HomeSubcategoriesView (HomeSubcategories.screen)', () => {
 
     expect(getByTestId('home-subcategories-block-recommendations-empty')).toBeTruthy();
     expect(getByText(baseCopy.recommendationsEmptyText)).toBeTruthy();
+  });
+
+  it('applies bottom padding at least floating tab clearance to section list', () => {
+    delete (globalThis as Record<string, unknown>)[HOME_SUBCAT_BLOCKS_SECTION_LIST_PROPS_KEY];
+
+    renderHomeView();
+
+    const props = (globalThis as Record<string, unknown>)[HOME_SUBCAT_BLOCKS_SECTION_LIST_PROPS_KEY] as {
+      contentContainerStyle?: unknown;
+    };
+    expect(props).toBeTruthy();
+    const flat = StyleSheet.flatten(props.contentContainerStyle);
+    expect(flat.paddingBottom).toBeGreaterThanOrEqual(getFloatingBottomTabClearance(0));
   });
 });
 
