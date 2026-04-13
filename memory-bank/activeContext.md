@@ -1,8 +1,40 @@
 # Active Context
 
-**Updated:** 2026-04-13 (`/archive` — **`favorites-server-list-local-so-2026-04-13`**)
+**Updated:** 2026-04-13 (`/reflect` — **`paid-services-flow-context-promotion-calculator-2026-04-13`** + **`paid-services-promotion-step1-modals-locale-2026-04-13`**)
 
 ## Current Focus
+
+- ✅ **REFLECTED 2026-04-13:** **`paid-services-flow-context-promotion-calculator-2026-04-13`** (Level 2) — React Context + `useReducer` для группы Paid Services, доменный калькулятор применённых услуг, organisms секций Promotion; ADR/RND/cursor по границам UI и state. **Reflection:** `memory-bank/reflection/reflection-paid-services-flow-context-promotion-calculator-2026-04-13.md` · **ADR:** `memory-bank/decisions/adr-20260413-paid-services-flow-in-memory-context.md` · **R&D:** `memory-bank/creative/rnd-paid-services-flow-state-and-ui-layering-2026-04-13.md` · **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-paid-services-flow-context-promotion-calculator-2026-04-13.md`. **Следующий шаг:** `/archive` при пакетном закрытии paid-services; § **Backlog** — Organisms↔screens, a11y top-days, Cosmos organisms, тест `enteredPromotion`.
+
+- ✅ **REFLECTED 2026-04-13:** **`paid-services-promotion-step1-modals-locale-2026-04-13`** (Level 2) — модалка выбора дней «в топ» (`TopDaysModal` + RN `Modal`), доменные пакеты `PAID_SERVICES_TOP_DAY_OPTIONS`, Lingui для VM модалки, Jest и фикс рассинхрона `pendingTopDays` при закрытии без выбора. **Reflection:** `memory-bank/reflection/reflection-paid-services-promotion-step1-modals-locale-2026-04-13.md` · **ADR:** `memory-bank/decisions/adr-20260413-paid-services-promotion-top-days-modal-and-options.md` · **R&D:** `memory-bank/creative/rnd-paid-services-promotion-top-days-modal-stacking-2026-04-13.md` · **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-paid-services-promotion-step1-modals-locale-2026-04-13.md`. **Следующий шаг:** `/archive` при пакетном закрытии paid-services эпика; иначе `/van` или § **Backlog** в `tasks.md` (переводы kk/tg/uz, API топ-пакетов, Maestro, Cosmos).
+
+- ✅ **REFLECTED 2026-04-13:** **`paid-services-promotion-icons-toggle-2026-04-13`** (Level 1) — иконки продвижения из Figma через `getModalIcon` (`promotionFigmaFillIcons`), `SmoothToggleSwitch` в строке `PaidServicesPromotionServiceRow`. **Reflection:** `memory-bank/reflection/reflection-paid-services-promotion-icons-toggle-2026-04-13.md` · **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-paid-services-promotion-icons-toggle-2026-04-13.md`. **Следующий шаг:** при пакетном закрытии paid-services — `/archive`; иначе `/van` или § **Backlog** (`SmoothToggleSwitch` токены, glyph «в топ», Cosmos fixture).
+
+- ✅ **ARCHIVED 2026-04-13:** **`create-listing-step1-osm-reverse-geocode-2026-04-13`** (Level 2) — snapshot `memory-bank/archive/2026-04-13T2140-create-listing-step1-osm-reverse-geocode-2026-04-13/README.md`; канон reflection/ADR/R&D/cursor остаётся в `memory-bank/`. **Следующий шаг:** `/van` или приоритет из `tasks.md` § Backlog (`reverse geocode telemetry ladder`, `shared map geocode service extraction`, `Nominatim policy/compliance guard`).
+
+- ✅ **ARCHIVED 2026-04-13:** **`create-listing-map-shell-osm-parity-2026-04-13`** (Level 2) — snapshot `memory-bank/archive/2026-04-13T1945-create-listing-map-shell-osm-parity-2026-04-13/README.md`; канон reflection/ADR/R&D/cursor остаётся в `memory-bank/`. **Следующий шаг:** `/van` или приоритет из `tasks.md` § Backlog (`[discovered-by: reflect]` + `[discovered-by: archive]` пункты по map smoke/matrix/tile resilience).
+
+- ✅ **ARCHIVED 2026-04-13:** **`ui-polish-profile-menu-create-listing-modals-2026-04-13`** (Level 1) — snapshot `memory-bank/archive/2026-04-13T1855-ui-polish-profile-menu-create-listing-modals-2026-04-13/README.md`; канон reflection/cursor — в `memory-bank/reflection/`. **Следующий шаг:** `/van` или приоритет из `tasks.md` § Backlog (Step3 visual regression matrix + modal width safety guard).
+
+- ✅ **ARCHIVED 2026-04-13:** **`my-wallet-hide-bottom-tabs-2026-04-13`** (Level 1) — snapshot `memory-bank/archive/2026-04-13T1827-my-wallet-hide-bottom-tabs-2026-04-13/README.md`; канон reflection/cursor — в `memory-bank/reflection/`. **Следующий шаг:** `/van` или приоритет из `tasks.md` § Backlog (wallet/payment tab-bar visibility smoke).
+
+- ✅ **ARCHIVED 2026-04-13:** **`home-critical-first-loading-2026-04-13`** (Level 2) — snapshot `memory-bank/archive/2026-04-13T2230-home-critical-first-loading-2026-04-13/README.md`; канон reflection/ADR/R&D/cursor остаётся в `memory-bank/`. **Следующий шаг:** `/van` или приоритет из `tasks.md` § Backlog (observability, SWR policy hardening, Android smoke matrix).
+
+- ✅ **REFLECTED 2026-04-13:** **`my-wallet-hide-bottom-tabs-2026-04-13`** (Level 1) — `MyWallet` переведён на каноничный focus-hide pattern для таб-бара: `useBottomTabsVisibility` + `useFocusEffect` в connected-слое. **Reflection:** `memory-bank/reflection/reflection-my-wallet-hide-bottom-tabs-2026-04-13.md` · **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-my-wallet-hide-bottom-tabs-2026-04-13.md`. **Следующий шаг:** при необходимости `/archive`; follow-up в `tasks.md` — regression smoke на visibility таб-бара для wallet/payment flow.
+
+- ✅ **ARCHIVED 2026-04-13:** **`firebase-disable-runtime-safe-navigation-2026-04-13`** (Level 2) — snapshot `memory-bank/archive/2026-04-13T2235-firebase-disable-runtime-safe-navigation-2026-04-13/README.md`; канон reflection/ADR/R&D/cursor — в `memory-bank/`. **Следующий шаг:** `/van` или приоритет из `tasks.md` § Backlog (Firebase marker policy gate + logger retrieval runbook).
+
+- ✅ **ARCHIVED 2026-04-13:** **`create-listing-android-map-crash-osm-2026-04-13`** (Level 2) — snapshot `memory-bank/archive/2026-04-13T1915-create-listing-android-map-crash-osm-2026-04-13/README.md`; канон reflection/ADR/R&D/cursor в `memory-bank/`. **Следующий шаг:** `/van` или приоритет из `tasks.md` § Backlog (OSM parity, Android no-key smoke, shared map engine guard).
+
+- ✅ **ARCHIVED 2026-04-13:** **`favorites-theme-background-consistency-2026-04-13`** (Level 1) — snapshot `memory-bank/archive/2026-04-13T1810-favorites-theme-background-consistency-2026-04-13/README.md`; канон reflection/cursor — в `memory-bank/reflection/`. **Следующий шаг:** `/van` или приоритет из `tasks.md` § Backlog (visual regression matrix + tab screens canvas audit).
+
+- ✅ **ARCHIVED 2026-04-13:** **`android-prebuild-package-hardening-2026-04-13`** (Level 2) — snapshot `memory-bank/archive/2026-04-13T1817-android-prebuild-package-hardening-2026-04-13/README.md`; канон reflection/ADR/R&D/cursor — в `memory-bank/`. **Следующий шаг:** `/van` или приоритет из `tasks.md` § Backlog (hook-presence guard и fast prebuild smoke в CI).
+
+- ✅ **ARCHIVED 2026-04-13:** **`create-listing-category-picker-keyboard-dismiss-2026-04-13`** (Level 1) — snapshot `memory-bank/archive/2026-04-13T1755-create-listing-category-picker-keyboard-dismiss-2026-04-13/README.md`; канон reflection/cursor в `memory-bank/reflection/`. **Следующий шаг:** `/van` или приоритет из `tasks.md` § Backlog (keyboard regression matrix).
+
+- ✅ **ARCHIVED 2026-04-13:** **`auth-add-tajikistan-phone-country-2026-04-13`** (Level 1) — архив: `memory-bank/archive/2026-04-13T1705-auth-add-tajikistan-phone-country-2026-04-13/README.md`; канон reflection/cursor в `memory-bank/reflection/`. **Следующий шаг:** `/van` или приоритет из `tasks.md` § Backlog.
+
+- ✅ **ARCHIVED 2026-04-13:** **`runtime-safe-logger-session-2026-04-13`** — immutable snapshot `memory-bank/archive/2026-04-13T1603-runtime-safe-logger-session-2026-04-13/README.md`. Канон: reflection/ADR/R&D/cursor — в `memory-bank/`. **Следующий шаг:** `/van` или приоритет из `tasks.md` § Backlog.
 
 - ✅ **ARCHIVED 2026-04-13:** **`favorites-server-list-local-so-2026-04-13`** — snapshot **`memory-bank/archive/2026-04-13T1200-favorites-server-list-local-so-2026-04-13/README.md`**. Канон: reflection / ADR / R&D / cursor в `memory-bank/`. **Следующий шаг:** **`/van`** или приоритет из **`tasks.md`** (эпик sort, CH-M9, § **Backlog**); follow-up избранного — патч **`FAVORITES_LIST_QUERY_KEY`** после `remove` (`tasks.md` § Backlog).
 

@@ -1,8 +1,144 @@
 # Decision Log
 
-**Updated**: 2026-04-13 (`/rnd` home-listing-promo-pill-badge-molecule)  
+**Updated**: 2026-04-13 (`/reflect` paid-services-promotion-step1-modals-locale-2026-04-13)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### ADR (2026-04-13) — `paid-services-promotion-step1-modals-locale-2026-04-13`
+
+- **[ADR-20260413-paid-services-promotion-top-days-modal-and-options](decisions/adr-20260413-paid-services-promotion-top-days-modal-and-options.md)** — выбор длительности «в топ» через `Modal` + карточки, каталог пакетов в `promotionDraft`, открытие только по строке дней, сброс `pendingTopDays` при dismiss.
+
+### R&D (2026-04-13) — `paid-services-promotion-step1-modals-locale-2026-04-13`
+
+- **2026-04-13** | `rnd-paid-services-promotion-top-days-modal-stacking-2026-04-13.md` | Сравнены overlay vs RN `Modal` vs bottom-sheet lib; выбран `Modal` для надёжного stacking над tab bar.
+
+### Reflection (2026-04-13) — `paid-services-promotion-step1-modals-locale-2026-04-13`
+
+- **Reflection:** `memory-bank/reflection/reflection-paid-services-promotion-step1-modals-locale-2026-04-13.md` — TopDays flow, Lingui, тесты, риски мок-цен и interim локалей. **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-paid-services-promotion-step1-modals-locale-2026-04-13.md`.
+
+### Reflection (2026-04-13) — `paid-services-promotion-icons-toggle-2026-04-13`
+
+- **Reflection:** `memory-bank/reflection/reflection-paid-services-promotion-icons-toggle-2026-04-13.md` — единые Figma-глифы продвижения + `SmoothToggleSwitch`; отдельный ADR не заводился (Level 1). **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-paid-services-promotion-icons-toggle-2026-04-13.md`.
+
+### ADR (2026-04-13) — `create-listing-map-shell-osm-parity-2026-04-13`
+
+- **[ADR-20260413-create-listing-map-shell-osm-parity](decisions/adr-20260413-create-listing-map-shell-osm-parity.md)** — Step1 CreateListing переведён на `MapShell` (slot composition, `engine=auto`: Android OSM / iOS RNM), `MapsSelectWizard` оставлен как composition layer.
+
+### ADR (2026-04-13) — `create-listing-step1-osm-reverse-geocode-2026-04-13`
+
+- **[ADR-20260413-create-listing-step1-osm-reverse-geocode-priority](decisions/adr-20260413-create-listing-step1-osm-reverse-geocode-priority.md)** — Step1 reverse geocode policy зафиксирован как `OSM -> expo-location -> coordinates fallback` с in-memory cache (TTL 5 минут), чтобы убрать `Mock ...` label и стабилизировать Android UX.
+
+### R&D (2026-04-13) — `create-listing-step1-osm-reverse-geocode-2026-04-13`
+
+- **2026-04-13** | `rnd-create-listing-step1-osm-reverse-geocode-2026-04-13.md` | Сравнены 3 подхода; выбран OSM-first ladder как fastest-safe улучшение UX с контролируемыми рисками.
+
+### Reflection (2026-04-13) — `create-listing-step1-osm-reverse-geocode-2026-04-13`
+
+- **Reflection:** `memory-bank/reflection/reflection-create-listing-step1-osm-reverse-geocode-2026-04-13.md` — устранён runtime mock fallback, добавлен multi-provider reverse geocode и cache; follow-up вынесены в backlog (`telemetry ladder`, shared map geocode service).
+
+### Archive (2026-04-13) — `create-listing-step1-osm-reverse-geocode-2026-04-13`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-13T2140-create-listing-step1-osm-reverse-geocode-2026-04-13/README.md` — OSM-first reverse geocode policy в Step1, cache TTL, snapshots reflection/ADR/R&D/cursor/tasks/progress.
+
+### R&D (2026-04-13) — `create-listing-map-shell-osm-parity-2026-04-13`
+
+- **2026-04-13** | `rnd-create-listing-map-shell-osm-parity-2026-04-13.md` | Сравнены 3 подхода; выбран `MapShell + auto-engine` как баланс delivery speed и архитектурной устойчивости.
+
+### Reflection (2026-04-13) — `create-listing-map-shell-osm-parity-2026-04-13`
+
+- **Reflection:** `memory-bank/reflection/reflection-create-listing-map-shell-osm-parity-2026-04-13.md` — внедрён MapShell, закрыты Step3 contrast fixes и missing translations; follow-up вынесены в backlog (Android no-key e2e, Cosmos matrix, locales cleanup, tile resilience).
+
+### Archive (2026-04-13) — `create-listing-map-shell-osm-parity-2026-04-13`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-13T1945-create-listing-map-shell-osm-parity-2026-04-13/README.md` — MapShell OSM parity, snapshots reflection/ADR/R&D/cursor/tasks/progress/spec/plan.
+
+### Reflection (2026-04-13) — `ui-polish-profile-menu-create-listing-modals-2026-04-13`
+
+- **Reflection (Level 1, без отдельного ADR):** `memory-bank/reflection/reflection-ui-polish-profile-menu-create-listing-modals-2026-04-13.md` — точечный UI-polish по `Profile/Menu/CreateListing` (separators, modal spacing/width, media tile badges/remove contrast + cover badge). **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-ui-polish-profile-menu-create-listing-modals-2026-04-13.md`.
+
+### Archive (2026-04-13) — `ui-polish-profile-menu-create-listing-modals-2026-04-13`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-13T1855-ui-polish-profile-menu-create-listing-modals-2026-04-13/README.md` — Level 1 UI-polish пакет (Profile/Menu/CreateListing modals/media tiles), snapshot-excerpts tasks/progress + reflection reference.
+
+### ADR (2026-04-13) — `home-critical-first-loading-2026-04-13`
+
+- **[ADR-20260413-home-critical-first-loading-and-swr](decisions/adr-20260413-home-critical-first-loading-and-swr.md)** — `Home`: переход на critical-first загрузку и SWR cache-first policy (убран waterfall `categories -> ads`, фоновый refetch без блокирующего loading при наличии данных).
+
+### R&D (2026-04-13) — `home-critical-first-loading-2026-04-13`
+
+- **2026-04-13** | `rnd-home-critical-first-loading-2026-04-13.md` | Сравнены 3 подхода; выбран Option 3 (critical-first + SWR) как лучший баланс UX/perf/рисков.
+
+### Reflection (2026-04-13) — `home-critical-first-loading-2026-04-13`
+
+- **Reflection:** `memory-bank/reflection/reflection-home-critical-first-loading-2026-04-13.md` — ускорено появление контента на `Home`, повторный вход стал cache-first; follow-up: observability + SWR policy hardening.
+
+### Archive (2026-04-13) — `home-critical-first-loading-2026-04-13`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-13T2230-home-critical-first-loading-2026-04-13/README.md` — critical-first + SWR на `Home`, тестовый verify `screens/Home --no-cache` (19 suites, 115 tests), snapshots reflection/ADR/R&D/cursor/tasks/progress/spec/plan.
+
+### Reflection (2026-04-13) — `my-wallet-hide-bottom-tabs-2026-04-13`
+
+- **Reflection (Level 1, без отдельного ADR):** `memory-bank/reflection/reflection-my-wallet-hide-bottom-tabs-2026-04-13.md` — экран `MyWallet` скрывает нижний tab bar на фокусе через каноничный `useBottomTabsVisibility` + `useFocusEffect`; возврат таб-бара выполняется в cleanup. **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-my-wallet-hide-bottom-tabs-2026-04-13.md`.
+
+### Archive (2026-04-13) — `my-wallet-hide-bottom-tabs-2026-04-13`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-13T1827-my-wallet-hide-bottom-tabs-2026-04-13/README.md` — скрытие таб-бара на `MyWallet` через focus lifecycle (`useFocusEffect`) и `bottomTabsVisibilityLock`; снапшоты reflection/cursor/tasks/progress.
+
+### ADR (2026-04-13) — `firebase-disable-runtime-safe-navigation-2026-04-13`
+
+- **[ADR-20260413-firebase-disable-runtime-safe-navigation](decisions/adr-20260413-firebase-disable-runtime-safe-navigation.md)** — полный decommission Firebase в `satib` (deps/plugins/gradle/runtime/tests) + стандарт per-screen `withRuntimeSafeScreen` в навигации.
+
+### R&D (2026-04-13) — `firebase-disable-runtime-safe-navigation-2026-04-13`
+
+- **2026-04-13** | `rnd-firebase-disable-runtime-safe-navigation-2026-04-13.md` | Сравнены 3 подхода; выбран Approach 2: full vertical decommission + единый runtime-safe navigation pattern.
+
+### Reflection (2026-04-13) — `firebase-disable-runtime-safe-navigation-2026-04-13`
+
+- **Reflection:** `memory-bank/reflection/reflection-firebase-disable-runtime-safe-navigation-2026-04-13.md` — Firebase отключён полностью; guard-обёртки навигации унифицированы; follow-up вынесены в backlog (CI guard + log export diagnostics).
+
+### ADR (2026-04-13) — `create-listing-android-map-crash-osm-2026-04-13`
+
+- **[ADR-20260413-create-listing-android-map-crash-osm-fallback](decisions/adr-20260413-create-listing-android-map-crash-osm-fallback.md)** — CreateListing Step1 на Android: guard по Google key + fallback-ветка без provider mount + runtime-safe block + telemetry событий map engine/fallback.
+
+### R&D (2026-04-13) — `create-listing-android-map-crash-osm-2026-04-13`
+
+- **2026-04-13** | `rnd-create-listing-android-map-crash-osm-2026-04-13.md` | Сравнены 3 подхода; выбран Option 2 (guard + runtime-safe fallback + logs) как минимально рискованный путь для быстрого снятия crash.
+
+### Reflection (2026-04-13) — `create-listing-android-map-crash-osm-2026-04-13`
+
+- **Reflection:** `memory-bank/reflection/reflection-create-listing-android-map-crash-osm-2026-04-13.md` — Android crash в Step1 устранён без блокировки flow; зафиксированы follow-up: полноценный OSM parity и Android no-key e2e smoke.
+
+### Archive (2026-04-13) — `create-listing-android-map-crash-osm-2026-04-13`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-13T1915-create-listing-android-map-crash-osm-2026-04-13/README.md` — guard выбора map engine на Android без Google key + runtime-safe fallback + telemetry; snapshots reflection/ADR/R&D/cursor/tasks/progress/design/plan.
+
+### Reflection (2026-04-13) — `favorites-theme-background-consistency-2026-04-13`
+
+- **Reflection (Level 1, без отдельного ADR):** `memory-bank/reflection/reflection-favorites-theme-background-consistency-2026-04-13.md` — `Favorites` выровнен с `Home` по canvas-токену `backgroundSurface` для root/list/empty/footer-spacer, устранён нижний safe-area «серый хвост». **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-favorites-theme-background-consistency-2026-04-13.md`.
+
+### Archive (2026-04-13) — `favorites-theme-background-consistency-2026-04-13`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-13T1810-favorites-theme-background-consistency-2026-04-13/README.md` — unified `backgroundSurface` для `Favorites` (root/list/empty/footer-spacer), проверка Jest `screens/Favorites/*`.
+
+### ADR (2026-04-13) — `android-prebuild-package-hardening-2026-04-13`
+
+- **[ADR-20260413-android-prebuild-package-hardening](decisions/adr-20260413-android-prebuild-package-hardening.md)** — фикс package drift (`com.helloworld`) в Android release pipeline через Expo plugin hardening + targeted Gradle hook + verify gate + CI workflow.
+
+### R&D (2026-04-13) — `android-prebuild-package-hardening-2026-04-13`
+
+- **2026-04-13** | `rnd-android-prebuild-package-hardening-2026-04-13.md` | Сравнены 3 подхода; выбран Option 2 (plugin + verify + CI) как единственный repeatable путь без ручного patch generated Java.
+
+### Archive (2026-04-13) — `android-prebuild-package-hardening-2026-04-13`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-13T1817-android-prebuild-package-hardening-2026-04-13/README.md` — plugin hardening + verify gate + CI workflow, снапшоты reflection/ADR/R&D/cursor/tasks/progress.
+
+### Reflection (2026-04-13) — `create-listing-category-picker-keyboard-dismiss-2026-04-13`
+
+- **Reflection (Level 1, без отдельного ADR):** `memory-bank/reflection/reflection-create-listing-category-picker-keyboard-dismiss-2026-04-13.md` — точечный keyboard UX fix в Create Listing Step0: `Keyboard.dismiss()` на `onPickComplete` в picker-модалке + `blurOnSubmit`/`returnKeyType='done'` в поле заголовка.
+
+### Archive (2026-04-13) — `create-listing-category-picker-keyboard-dismiss-2026-04-13`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-13T1755-create-listing-category-picker-keyboard-dismiss-2026-04-13/README.md` — keyboard dismiss в picker + blur on submit для заголовка, snapshots reflection/cursor/tasks/progress.
 
 ### R&D (2026-04-13) — `home-listing-promo-pill-badge-molecule-2026-04-13`
 
@@ -11,6 +147,18 @@
 ### ADR (2026-04-13) — `favorites-server-list-local-so-2026-04-13`
 
 - **[ADR-20260413-favorites-list-pinned-filter](decisions/adr-20260413-favorites-list-local-pinned-source-of-truth.md)** — экран «Избранное»: серверные строки из `listFavorites` показываются только при пересечении с **`pinnedPaymosIds`**; **`serverIds`** для хвоста paymos — из полного кэша списка.
+
+### ADR (2026-04-13) — `runtime-safe-logger-session-2026-04-13`
+
+- **[ADR-20260413-runtime-safe-logger-session-pipeline](decisions/adr-20260413-runtime-safe-logger-session-pipeline.md)** — runtime-safe wrappers (screen/block), единый `AppLogger` pipeline, startup cleanup логов, `sessionId` + `app.session.start` как граница сессии.
+
+### R&D (2026-04-13) — `runtime-safe-logger-session-2026-04-13`
+
+- **2026-04-13** | `rnd-runtime-safe-logger-session-pipeline-2026-04-13.md` | Сравнены 3 подхода; рекомендован Approach 2: error boundaries + global AppLogger bridge + session-aware records.
+
+### Archive (2026-04-13) — `runtime-safe-logger-session-2026-04-13`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-13T1603-runtime-safe-logger-session-2026-04-13/README.md` — runtime-safe wrappers, unified logger pipeline, startup cleanup, session-boundary logging.
 
 ### Archive (2026-04-13) — `favorites-server-list-local-so-2026-04-13`
 
@@ -796,6 +944,15 @@
 
 - **wallet-context-promotions-autorenew:** `memory-bank/archive/2026-03-26T1545-wallet-context-promotions-autorenew/` — README + snapshot-копии reflection/ADR/R&D/proposal и фрагментов tasks/progress.
 
+## 2026-04-13 — Reflect Note (Level 1)
+
+- Task: `auth-add-tajikistan-phone-country-2026-04-13`
+- Decision: для небольшого country expansion оставляем точечное расширение текущих каталогов (`PhoneCountry` + `AuthFlagSelectModal`) без архитектурного рефактора.
+- Rationale: минимальный риск и быстрый rollout при полном покрытии targeted tests.
+- Follow-up: вынести auth countries к единому source-of-truth (добавлено в `tasks.md` backlog).
+- Reflection: `memory-bank/reflection/reflection-auth-add-tajikistan-phone-country-2026-04-13.md`
+- Archive: `memory-bank/archive/2026-04-13T1705-auth-add-tajikistan-phone-country-2026-04-13/README.md`
+
 ---
 
 ## Architectural Decisions (ADR)
@@ -1087,6 +1244,14 @@
 ## 2026-04-09
 
 - `rnd-satib-screens-cosmos-ux-fixtures-2026-04-09.md` — рекомендована матрица screen/integration fixtures “thin + edge-heavy” (6–12 вариантов) для раннего выявления UX/версточных регрессий в Cosmos; минимальные self-contained провайдеры + stateful demo только там, где помогает.
+
+---
+
+## 2026-04-13
+
+- `adr-20260413-create-listing-map-shell-osm-parity.md` — принято решение вынести Step1 карты в `MapShell` (slot composition + `engine=auto`: Android OSM, iOS RNM) как follow-up к map crash fix и для единообразного UI.
+- `adr-20260413-firebase-disable-runtime-safe-navigation.md` — принято решение о полном vertical decommission Firebase в `satib` и унификации navigation runtime-safe guard pattern (per-screen `Safe*` wrappers).
+- Archive snapshot: `memory-bank/archive/2026-04-13T2235-firebase-disable-runtime-safe-navigation-2026-04-13/README.md`.
 
 ---
 

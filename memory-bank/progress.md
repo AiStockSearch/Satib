@@ -1,4 +1,46 @@
-- 2026-04-13 — **`/build` PaymentsSearchModal + bottom sheet жест:** спека **`docs/superpowers/specs/2026-04-13-payments-search-modal-sheet-keyboard-design.md`** — **`ModalGestureClose`**: динамический **`maxHeight`** (~0,85 доступной высоты над клавиатурой) + **`translateY - keyboardHeight`**, dismiss pan только при **`innerScrollY <= MODAL_SHEET_SCROLL_TOP_EPSILON`**; контекст **`ModalSheetInnerScrollProvider`** / **`useModalSheetInnerScrollOffset`**; **`PaymentsSearchModal`**: внутренний **`PaymentsSearchModalInner`** под **`ModalWrapper`** (хуки chrome/scroll), **`Animated.ScrollView`** для полей, паддинг снизу **`listPaddingBottomFocused`**. Jest: **`PaymentsSearchModal.test`**, **`context.modalSheetInnerScroll.test`**, **`wrapper.modal.test`**. Дальше: ручной прогон iOS/Android с клавиатурой; при регрессе других bottom sheet — вынести opt-in флаг.
+- 2026-04-13 — **`/reflect` `paid-services-promotion-step1-modals-locale-2026-04-13`:** шаг «Продвижение» — выбор дней «в топ» через **`TopDaysModal`** на **`Modal`**, каталог **`PAID_SERVICES_TOP_DAY_OPTIONS`** в `promotionDraft`, открытие только по тапу на строку дней (не на toggle), **`onCloseTopDaysModal`** сбрасывает **`pendingTopDays`**, Lingui для connected-строк, Jest (`promotionDraft`, `TopDaysModal`, `PaidServicesPromotion.connected`). Артефакты: reflection + ADR `adr-20260413-paid-services-promotion-top-days-modal-and-options.md` + R&D `rnd-paid-services-promotion-top-days-modal-stacking-2026-04-13.md` + cursor proposal; follow-up в `tasks.md` § Backlog (переводы kk/tg/uz, API пакетов, Maestro, Cosmos).
+
+- 2026-04-13 — **`/reflect` `paid-services-flow-context-promotion-calculator-2026-04-13`:** зафиксирован эпик in-memory флоу Paid Services: `PaidServicesFlowProvider` + `useReducer` на корне группы стеков, доменный `paidServicesAppliedCalculator`, organisms калькулятора и блока услуг продвижения, тесты редьюсера/калькулятора/connected; ADR по Context vs params/store, R&D по слою UI, cursor proposal по границам `Organisms → screens` и моку `useFocusEffect`. Артефакты: `memory-bank/reflection/reflection-paid-services-flow-context-promotion-calculator-2026-04-13.md`, `decisions/adr-20260413-paid-services-flow-in-memory-context.md`, `creative/rnd-paid-services-flow-state-and-ui-layering-2026-04-13.md`, `reflection/cursor-update-proposal-paid-services-flow-context-promotion-calculator-2026-04-13.md`; follow-up в `tasks.md` § Reflect backlog (dependency cleanup, a11y top-days, Cosmos, тест флага).
+
+- 2026-04-13 — **`/reflect` `paid-services-promotion-icons-toggle-2026-04-13`:** Figma-fill SVG для услуг продвижения (`promotion*Glyph` + `getModalIcon`), единый вид в `PaidServicesPromotionServiceRow` и `ActivePromotionsModal` / каталог объявлений; `SmoothToggleSwitch` вместо RN `Switch`; правка `createPaidServicesPromotionServiceRowStyles` (единый `paint`, фон `iconBox`, токены price/badge). Артефакты: `memory-bank/reflection/reflection-paid-services-promotion-icons-toggle-2026-04-13.md`, `cursor-update-proposal-paid-services-promotion-icons-toggle-2026-04-13.md`; Level 1 (без ADR/R&D); follow-up в `tasks.md` § Backlog.
+
+- 2026-04-13 — **`/archive` `create-listing-step1-osm-reverse-geocode-2026-04-13`:** создан immutable snapshot `memory-bank/archive/2026-04-13T2140-create-listing-step1-osm-reverse-geocode-2026-04-13/README.md` (+ snapshots reflection/ADR/R&D/cursor/tasks/progress). Перед архивом подтверждён verify: `pnpm --dir satib test -- useListingWizardStep1.test.tsx --runInBand --watchAll=false` — 1 suite / 11 tests passed. Канон артефактов остаётся в `memory-bank/`; follow-up вынесен в `tasks.md` (`[discovered-by: archive]`: Nominatim policy/compliance guard).
+
+- 2026-04-13 — **`/reflect` `create-listing-step1-osm-reverse-geocode-2026-04-13`:** закрыт инцидент с техническим `Mock ...` адресом в Step1 (`CreateListing`): reverse geocode policy переведён на `OSM -> expo-location -> coordinates fallback`; добавлен in-memory cache OSM (TTL 5 min), тестовый reset cache hook, расширены unit-тесты `useListingWizardStep1` (11/11 green). Артефакты: reflection `memory-bank/reflection/reflection-create-listing-step1-osm-reverse-geocode-2026-04-13.md`, ADR `memory-bank/decisions/adr-20260413-create-listing-step1-osm-reverse-geocode-priority.md`, R&D `memory-bank/creative/rnd-create-listing-step1-osm-reverse-geocode-2026-04-13.md`, cursor proposal `memory-bank/reflection/cursor-update-proposal-create-listing-step1-osm-reverse-geocode-2026-04-13.md`; follow-up вынесены в `tasks.md` (`[discovered-by: reflect]`).
+
+- 2026-04-13 — **`/archive` `ui-polish-profile-menu-create-listing-modals-2026-04-13`:** создан immutable snapshot `memory-bank/archive/2026-04-13T1855-ui-polish-profile-menu-create-listing-modals-2026-04-13/README.md` (+ snapshot-excerpts tasks/progress и reflection reference). Для Level 1 UI-polish подтверждена проверка через lint по измененным файлам; follow-up вынесен в `tasks.md` (`[discovered-by: archive]`): device smoke light/dark для Step3 media tiles.
+
+- 2026-04-13 — **`/reflect` `ui-polish-profile-menu-create-listing-modals-2026-04-13`:** зафиксирован пакет UI-polish изменений по `Profile/Menu/CreateListing`: убраны row separators на action-экранах, обновлены модальные отступы и ширина `SearchableListModal`, для `MediaDocumentsWizard` усилен remove badge (красный фон + белый контрастный крестик), добавлен бейдж `1 обложка`, выровнена визуальная геометрия первого фото без inset-рамки, а также скорректирована типографика add-photo tile. Артефакты: `memory-bank/reflection/reflection-ui-polish-profile-menu-create-listing-modals-2026-04-13.md` и `memory-bank/reflection/cursor-update-proposal-ui-polish-profile-menu-create-listing-modals-2026-04-13.md`; Level 1 (без ADR/R&D), follow-up вынесен в `tasks.md` § Reflect backlog.
+
+- 2026-04-13 — **`/archive` `home-critical-first-loading-2026-04-13`:** создан immutable snapshot `memory-bank/archive/2026-04-13T2230-home-critical-first-loading-2026-04-13/README.md` (+ snapshots reflection/ADR/R&D/cursor/tasks/progress/spec/plan). Перед архивом подтверждён verify: `pnpm --dir satib test -- screens/Home --no-cache` — 19 suites / 115 tests passed. Канон артефактов остаётся в `memory-bank/`; follow-up зафиксирован в `tasks.md` (§ Backlog: observability, SWR policy hardening, manual smoke matrix).
+
+- 2026-04-13 — **`/archive` `my-wallet-hide-bottom-tabs-2026-04-13`:** создан immutable snapshot `memory-bank/archive/2026-04-13T1827-my-wallet-hide-bottom-tabs-2026-04-13/README.md` (+ snapshots reflection/cursor/tasks/progress). Перед архивом подтверждён verify: `pnpm --dir satib exec jest screens/MyWallet/MyWallet.connected.test.tsx` — 1 suite / 2 tests passed. Канон артефактов остаётся в `memory-bank/`; follow-up добавлен в `tasks.md` (§ Backlog: wallet/payment tab-bar visibility smoke).
+
+- 2026-04-13 — **`/reflect` `my-wallet-hide-bottom-tabs-2026-04-13`:** выполнен точечный UX-fix для `MyWallet`: нижний tab bar скрывается на фокусе экрана и возвращается при уходе через каноничный паттерн `useBottomTabsVisibility` + `useFocusEffect` в connected-слое. Артефакты: `memory-bank/reflection/reflection-my-wallet-hide-bottom-tabs-2026-04-13.md` и `memory-bank/reflection/cursor-update-proposal-my-wallet-hide-bottom-tabs-2026-04-13.md`. Level 1 (без отдельного ADR/R&D); backlog — regression smoke на visibility tab bar для wallet/payment flow.
+
+- 2026-04-13 — **`/reflect` `home-critical-first-loading-2026-04-13`:** выполнен переход `Home` на `critical-first + SWR` для post-first-render UX: убран waterfall `categories -> ads`, критические блоки (`featured`/`ads-feed`) стартуют сразу, повторный вход использует cache-first рендер с background revalidate; обновлены интеграционные тесты `useHomeBackendViewModel`, стабилизированы `Home`/`HomeSubcategories` screen tests через mock `useNavigation`, `screens/Home --no-cache` снова полностью green. Артефакты: reflection `memory-bank/reflection/reflection-home-critical-first-loading-2026-04-13.md`, ADR `memory-bank/decisions/adr-20260413-home-critical-first-loading-and-swr.md`, R&D `memory-bank/creative/rnd-home-critical-first-loading-2026-04-13.md`, cursor proposal `memory-bank/reflection/cursor-update-proposal-home-critical-first-loading-2026-04-13.md`; backlog пополнен follow-up по observability/SWR policy/prefetch.
+
+- 2026-04-13 — **`/archive` `create-listing-android-map-crash-osm-2026-04-13`:** создан immutable snapshot `memory-bank/archive/2026-04-13T1915-create-listing-android-map-crash-osm-2026-04-13/README.md` (+ snapshots reflection/ADR/R&D/cursor/tasks/progress/design/plan). Перед архивом подтверждён verify: `pnpm --dir satib exec jest screens/CreateListing/__tests__/MapsSelectWizard.screen.test.tsx` — 1 suite / 8 tests passed. Канон артефактов остаётся в `memory-bank/`; follow-up зафиксирован в `tasks.md` (§ Backlog: OSM parity, Android no-key smoke, shared map engine guard utility).
+
+- 2026-04-13 — **`/reflect` `create-listing-android-map-crash-osm-2026-04-13`:** закрыт Android crash hardening для шага `CreateListing` «Адрес на карте»: guard по `EXPO_PUBLIC_GOOGLE_MAPS_ANDROID_API_KEY`, fallback-ветка без монтирования Google provider, runtime-safe wrapper `withRuntimeSafeBlock`, и telemetry (`create_listing_step1_map_engine_selected`, `create_listing_step1_map_fallback_activated`). Артефакты: reflection `memory-bank/reflection/reflection-create-listing-android-map-crash-osm-2026-04-13.md`, ADR `memory-bank/decisions/adr-20260413-create-listing-android-map-crash-osm-fallback.md`, R&D `memory-bank/creative/rnd-create-listing-android-map-crash-osm-2026-04-13.md`, cursor proposal `memory-bank/reflection/cursor-update-proposal-create-listing-android-map-crash-osm-2026-04-13.md`; backlog пополнен пунктами OSM parity и Android no-key e2e smoke.
+
+- 2026-04-13 — **`/archive` `favorites-theme-background-consistency-2026-04-13`:** создан immutable snapshot `memory-bank/archive/2026-04-13T1810-favorites-theme-background-consistency-2026-04-13/README.md` (+ snapshots reflection/cursor/spec/tasks/progress). Перед архивом подтверждён verify: `pnpm --dir satib exec jest screens/Favorites/components/WrapperFlatList.test.tsx screens/Favorites/Favorites.integration.test.tsx` — 2 suites / 5 tests passed.
+
+- 2026-04-13 — **`/reflect` `favorites-theme-background-consistency-2026-04-13`:** для `Favorites` выровнен canvas по канону `Home`: единый `backgroundSurface` для root/list/empty/footer-spacer, устранён нижний «серый хвост» над/под floating tab bar. Артефакты: reflection `memory-bank/reflection/reflection-favorites-theme-background-consistency-2026-04-13.md` + cursor proposal `memory-bank/reflection/cursor-update-proposal-favorites-theme-background-consistency-2026-04-13.md`. Level 1 (без отдельного ADR/R&D); backlog — visual regression matrix по состояниям `loading/error/content/empty` в light/dark и аудит tab-экранов на footer/spacer canvas parity.
+
+- 2026-04-13 — **`/archive` `create-listing-category-picker-keyboard-dismiss-2026-04-13`:** создан immutable snapshot `memory-bank/archive/2026-04-13T1755-create-listing-category-picker-keyboard-dismiss-2026-04-13/README.md` (+ snapshots reflection/cursor/tasks/progress). Проверка тестов перед архивом: `pnpm --dir satib exec jest screens/CreateListing/__tests__/CatalogSelectWizardView.step.test.tsx` — 10/10 passed. Канон документов остаётся в `memory-bank/`; follow-up — keyboard regression matrix в `tasks.md` § Backlog.
+
+- 2026-04-13 — **`/archive` `android-prebuild-package-hardening-2026-04-13`:** immutable snapshot создан в `memory-bank/archive/2026-04-13T1817-android-prebuild-package-hardening-2026-04-13/README.md` (README + snapshots reflection/ADR/R&D/cursor/tasks/progress). Верификация перед архивом: `pnpm --dir satib run android:verify-config` и `cd satib/android && ./gradlew assembleRelease` — PASS.
+
+- 2026-04-13 — **`/reflect` `create-listing-category-picker-keyboard-dismiss-2026-04-13`:** для шага выбора категории в Create Listing закрыт keyboard UX: `Keyboard.dismiss()` при `onPickComplete` в `ListingWizardCategoryPickersContext`, а в поле заголовка (`CatalogSelectWizardView`) включены `blurOnSubmit` + `returnKeyType='done'`. Создан reflection: `memory-bank/reflection/reflection-create-listing-category-picker-keyboard-dismiss-2026-04-13.md`; Level 1 (без ADR/R&D). Follow-up в backlog: интеграционный regression test на keyboard lifecycle Step0.
+
+- 2026-04-13 — **`/reflect` `android-prebuild-package-hardening-2026-04-13`:** закрыт контур стабилизации Android package после `expo prebuild`: plugin hardening (`withAndroidPackageHardening`), targeted Gradle patch `ReactNativeApplicationEntryPoint`, verify script (`android:verify-config`), scripts wiring (`android:prebuild`/`android:release`) и CI gate `.github/workflows/android-release-verify.yml`. Артефакты: reflection + ADR + R&D + cursor proposal, sync в `tasks.md`/`activeContext.md`/`decisionLog.md`.
+
+- 2026-04-13 — **`/archive` `runtime-safe-logger-session-2026-04-13`:** immutable snapshot создан в `memory-bank/archive/2026-04-13T1603-runtime-safe-logger-session-2026-04-13/README.md` (README + snapshots reflection/ADR/R&D/cursor/tasks/progress). Канон артефактов остаётся в `memory-bank/`; следующий шаг — `/van` или следующий приоритет из `tasks.md`.
+
+- 2026-04-13 — **`/reflect` `runtime-safe-logger-session-2026-04-13`:** закрыт цикл runtime-safe logging hardening: reflection + ADR + R&D + cursor proposal. Зафиксированы решения по `withRuntimeSafeScreen`/`withRuntimeSafeBlock`, глобальному `AppLogger` bridge, startup cleanup логов, `sessionId` и `app.session.start`. Документы: `memory-bank/reflection/reflection-runtime-safe-logger-session-2026-04-13.md`, `memory-bank/decisions/adr-20260413-runtime-safe-logger-session-pipeline.md`, `memory-bank/creative/rnd-runtime-safe-logger-session-pipeline-2026-04-13.md`, `memory-bank/reflection/cursor-update-proposal-runtime-safe-logger-session-2026-04-13.md`.
+
+- 2026-04-13 — **`/build` AdvertisementCard (post-review):** `AdvertisementCard.tsx` — убраны инлайн-стили (`priceBlock`/`secondaryBlock`), слой **`Typography`** без дублирующего `fontSize`/`lineHeight`, **`countsSlot`** с `minHeight: 60`, **`testID` `advertisement-title-${id}`** на `Pressable` заголовка; порядок констант: три SVG, затем **`MORE_MENU_SYMBOL`**; Jest **`AdvertisementCard.test`**. Security-check: **`expo-router`** не в **`satib/**/*.ts(x)`**.
 
 - 2026-04-13 — **`/archive` `favorites-server-list-local-so-2026-04-13`:** immutable snapshot **`memory-bank/archive/2026-04-13T1200-favorites-server-list-local-so-2026-04-13/README.md`** (+ snapshots reflection/ADR/R&D/cursor, excerpts tasks/progress). Канон reflection/ADR/R&D остаётся в `memory-bank/`. Дальше: **`/van`** или § **Backlog** (патч кэша списка после `remove`).
 
@@ -4056,3 +4098,87 @@ Moving into requirements gathering phase.
   - `pnpm --dir satib test -- CategoryFiltersMapPicker --no-cache` ✅
   - Result: 5/5 suites passed, 24/24 tests passed.
   - `ReadLints` on changed files ✅
+
+## Reflect Update (2026-04-13, auth-add-tajikistan-phone-country-2026-04-13)
+
+- Reflection created:
+  - `memory-bank/reflection/reflection-auth-add-tajikistan-phone-country-2026-04-13.md`
+- Cursor update proposal created:
+  - `memory-bank/reflection/cursor-update-proposal-auth-add-tajikistan-phone-country-2026-04-13.md`
+- Debrief:
+  - task reflected as Level 1 enhancement (`tj` / `+992` in auth country flow),
+  - separate ADR/R&D intentionally skipped per Level 1 policy,
+  - follow-up added to backlog: unify auth country source-of-truth.
+
+## Archive Update (2026-04-13, auth-add-tajikistan-phone-country-2026-04-13)
+
+- Archive created:
+  - `memory-bank/archive/2026-04-13T1705-auth-add-tajikistan-phone-country-2026-04-13/README.md`
+- Snapshot artifacts added:
+  - reflection snapshot,
+  - cursor proposal snapshot,
+  - tasks snapshot,
+  - progress snapshot.
+- Lifecycle status:
+  - IDEA → PLAN → RESULT → DOCS complete for `auth-add-tajikistan-phone-country-2026-04-13`.
+
+## Reflect Update (2026-04-13, firebase-disable-runtime-safe-navigation-2026-04-13)
+
+- Reflection created:
+  - `memory-bank/reflection/reflection-firebase-disable-runtime-safe-navigation-2026-04-13.md`
+- ADR created:
+  - `memory-bank/decisions/adr-20260413-firebase-disable-runtime-safe-navigation.md`
+- R&D created:
+  - `memory-bank/creative/rnd-firebase-disable-runtime-safe-navigation-2026-04-13.md`
+- Cursor update proposal created:
+  - `memory-bank/reflection/cursor-update-proposal-firebase-disable-runtime-safe-navigation-2026-04-13.md`
+- Debrief:
+  - Firebase fully removed from `satib` (Expo config, Android Gradle wiring, runtime imports, jest mocks, service files, dependencies/lockfile),
+  - runtime-safe navigation wrappers standardized across `AppNavigator`, `AuthNavigator`, and `RootNavigator`,
+  - backlog extended with CI guard against Firebase reintroduction and local log export diagnostics.
+
+## Archive Update (2026-04-13, firebase-disable-runtime-safe-navigation-2026-04-13)
+
+- Archive created:
+  - `memory-bank/archive/2026-04-13T2235-firebase-disable-runtime-safe-navigation-2026-04-13/README.md`
+- Snapshot artifacts added:
+  - reflection snapshot,
+  - ADR snapshot,
+  - R&D snapshot,
+  - cursor proposal snapshot,
+  - tasks snapshot,
+  - progress snapshot.
+- Tests verified before archive:
+  - targeted Jest run for `navigation/RootNavigator.bottomTabs`, `core/runtime/__tests__/*`, `core/logger/__tests__/*` (8 suites, 19 tests passed).
+
+## Reflect Update (2026-04-13, create-listing-map-shell-osm-parity-2026-04-13)
+
+- Reflection created:
+  - `memory-bank/reflection/reflection-create-listing-map-shell-osm-parity-2026-04-13.md`
+- ADR created:
+  - `memory-bank/decisions/adr-20260413-create-listing-map-shell-osm-parity.md`
+- R&D created:
+  - `memory-bank/creative/rnd-create-listing-map-shell-osm-parity-2026-04-13.md`
+- Cursor update proposal created:
+  - `memory-bank/reflection/cursor-update-proposal-create-listing-map-shell-osm-parity-2026-04-13.md`
+- Debrief:
+  - выделен новый `MapShell` molecule со slot API и engine `auto` (Android OSM / iOS RNM),
+  - `MapsSelectWizard` переведён на shell-композицию; скрытый fallback placeholder удалён,
+  - Step3 media UI polished (`remove` icon + `Обложка` contrast),
+  - заполнены missing переводы в `satib/locales/en|kk|uz|tg` (рабочие ключи), obsolete ключи вынесены в follow-up cleanup.
+
+## Archive Update (2026-04-13, create-listing-map-shell-osm-parity-2026-04-13)
+
+- Archive created:
+  - `memory-bank/archive/2026-04-13T1945-create-listing-map-shell-osm-parity-2026-04-13/README.md`
+- Snapshot artifacts created:
+  - reflection snapshot,
+  - ADR snapshot,
+  - R&D snapshot,
+  - cursor proposal snapshot,
+  - tasks snapshot,
+  - progress snapshot,
+  - design snapshot,
+  - plan snapshot.
+- Tests verified before archive:
+  - `pnpm --dir satib test -- MapShell.test.tsx MapsSelectWizard.screen.test.tsx CreateListing.screen.test.tsx` (3 suites, 18 tests passed)

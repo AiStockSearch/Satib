@@ -1,7 +1,310 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)* **|** ✅ **`marketing-requisites-map-yamaps-2026-04-12`** (MRM-1…MRM-8, `/build` 2026-04-12) **|** ✅ **`advertisement-screen-layering-review-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`satib-modal-ui-review-hardening-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`satib-modal-onshow-appheader-search-style-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`app-bottom-tabs-typography-code-review-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`favorites-server-list-local-so-2026-04-13`** *(ARCHIVED 2026-04-13)*
-**Updated**: 2026-04-13 — **`/archive` `favorites-server-list-local-so-2026-04-13`** → `memory-bank/archive/2026-04-13T1200-favorites-server-list-local-so-2026-04-13/` **|** 2026-04-13 — **`/reflect` `favorites-server-list-local-so-2026-04-13`** (канон в `memory-bank/`). **|** 2026-04-12 — **`/archive` `app-bottom-tabs-typography-code-review-2026-04-12`** → `memory-bank/archive/2026-04-12T1845-app-bottom-tabs-typography-code-review-2026-04-12/` **|** **`/archive` `advertisement-screen-layering-review-2026-04-12`** → `memory-bank/archive/2026-04-12T1805-advertisement-screen-layering-review-2026-04-12/` **|** **`/archive` `satib-modal-onshow-appheader-search-style-2026-04-12`** → `memory-bank/archive/2026-04-12T2359-satib-modal-onshow-appheader-search-style-2026-04-12/` **|** **`/archive` `satib-modal-ui-review-hardening-2026-04-12`** → `memory-bank/archive/2026-04-12T2345-satib-modal-ui-review-hardening-2026-04-12/` **|** **`/build` `satib-feature-sort-unification-2026-04-12` (FS-0…FS-9 ✅)** **|** **`/plan` `satib-feature-sort-unification-2026-04-12`** **|** **`/archive` `cta-button-molecule-factories-2026-04-12`** **|** **`/reflect` `cta-button-molecule-factories-2026-04-12`** (Level 1) **|** **`/build` `home-subcategories-sort-modal-product-backend`** (HSS-0…HSS-9) **|** **`/plan` `home-subcategories-sort-modal-product-backend`** **|** **`/rnd` `home-subcategories-sort-modal-product-backend`** **|** **`/build` `menu-location-picker-local-filter-ads`** (ML-0…ML-7) **|** **`/plan` `menu-location-picker-local-filter-ads`** **|** **`/rnd` `menu-location-picker-local-filter-ads`** **|** **`/build` `marketing-requisites-map-yamaps-2026-04-12`** **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**. **|** 📝 **`favorites-feature-module-2026-04-12`**: RFC + спека + FF-0…FF-10 (см. § ниже).
+**Updated**: 2026-04-13 — **`/reflect` `paid-services-flow-context-promotion-calculator-2026-04-13`** (Level 2: flow Context+reducer, калькулятор «Применяемые услуги», organisms) **|** 2026-04-13 — **`/reflect` `paid-services-promotion-step1-modals-locale-2026-04-13`** (Level 2, `TopDaysModal` + домен пакетов дней/цен + Lingui + Jest + sync `pendingTopDays` при dismiss) **|** 2026-04-13 — **`/reflect` `paid-services-promotion-icons-toggle-2026-04-13`** (Level 1, Figma promo glyphs + `SmoothToggleSwitch` в `PaidServicesPromotionServiceRow`) **|** 2026-04-13 — **`/reflect` `create-listing-step1-osm-reverse-geocode-2026-04-13`** (Level 2, Step1 reverse geocode policy: OSM -> Expo -> coords + cache) **|** 2026-04-13 — **`/reflect` `create-listing-map-shell-osm-parity-2026-04-13`** (Level 2, `MapShell` + Android OSM parity + Step3/media/i18n hardening) **|** 2026-04-13 — **`/archive` `ui-polish-profile-menu-create-listing-modals-2026-04-13`** → `memory-bank/archive/2026-04-13T1855-ui-polish-profile-menu-create-listing-modals-2026-04-13/` **|** 2026-04-13 — **`/reflect` `ui-polish-profile-menu-create-listing-modals-2026-04-13`** (Level 1, UI polish: separators/modals/media tiles) **|** 2026-04-13 — **`/archive` `firebase-disable-runtime-safe-navigation-2026-04-13`** → `memory-bank/archive/2026-04-13T2235-firebase-disable-runtime-safe-navigation-2026-04-13/` **|** 2026-04-13 — **`/archive` `home-critical-first-loading-2026-04-13`** → `memory-bank/archive/2026-04-13T2230-home-critical-first-loading-2026-04-13/` **|** 2026-04-13 — **`/archive` `my-wallet-hide-bottom-tabs-2026-04-13`** → `memory-bank/archive/2026-04-13T1827-my-wallet-hide-bottom-tabs-2026-04-13/` **|** 2026-04-13 — **`/reflect` `home-critical-first-loading-2026-04-13`** (Level 2, Home critical-first + SWR cache-first + test hardening) **|** 2026-04-13 — **`/reflect` `my-wallet-hide-bottom-tabs-2026-04-13`** (Level 1, focus-hide tab bar на `MyWallet`) **|** 2026-04-13 — **`/archive` `create-listing-android-map-crash-osm-2026-04-13`** → `memory-bank/archive/2026-04-13T1915-create-listing-android-map-crash-osm-2026-04-13/` **|** 2026-04-13 — **`/reflect` `create-listing-android-map-crash-osm-2026-04-13`** (Level 2, Android map guard + runtime-safe fallback + observability) **|** 2026-04-13 — **`/reflect` `favorites-theme-background-consistency-2026-04-13`** (Level 1, unified `backgroundSurface` + footer/spacer parity) **|** 2026-04-13 — **`/archive` `create-listing-category-picker-keyboard-dismiss-2026-04-13`** → `memory-bank/archive/2026-04-13T1755-create-listing-category-picker-keyboard-dismiss-2026-04-13/` **|** 2026-04-13 — **`/reflect` `android-prebuild-package-hardening-2026-04-13`** (Level 2, plugin + verify + CI gate) **|** 2026-04-13 — **`/reflect` `create-listing-category-picker-keyboard-dismiss-2026-04-13`** (Level 1, клавиатура: pick + submit) **|** 2026-04-13 — **`/archive` `favorites-server-list-local-so-2026-04-13`** → `memory-bank/archive/2026-04-13T1200-favorites-server-list-local-so-2026-04-13/` **|** 2026-04-13 — **`/reflect` `favorites-server-list-local-so-2026-04-13`** (канон в `memory-bank/`). **|** 2026-04-12 — **`/archive` `app-bottom-tabs-typography-code-review-2026-04-12`** → `memory-bank/archive/2026-04-12T1845-app-bottom-tabs-typography-code-review-2026-04-12/` **|** **`/archive` `advertisement-screen-layering-review-2026-04-12`** → `memory-bank/archive/2026-04-12T1805-advertisement-screen-layering-review-2026-04-12/` **|** **`/archive` `satib-modal-onshow-appheader-search-style-2026-04-12`** → `memory-bank/archive/2026-04-12T2359-satib-modal-onshow-appheader-search-style-2026-04-12/` **|** **`/archive` `satib-modal-ui-review-hardening-2026-04-12`** → `memory-bank/archive/2026-04-12T2345-satib-modal-ui-review-hardening-2026-04-12/` **|** **`/build` `satib-feature-sort-unification-2026-04-12` (FS-0…FS-9 ✅)** **|** **`/plan` `satib-feature-sort-unification-2026-04-12`** **|** **`/archive` `cta-button-molecule-factories-2026-04-12`** **|** **`/reflect` `cta-button-molecule-factories-2026-04-12`** (Level 1) **|** **`/build` `home-subcategories-sort-modal-product-backend`** (HSS-0…HSS-9) **|** **`/plan` `home-subcategories-sort-modal-product-backend`** **|** **`/rnd` `home-subcategories-sort-modal-product-backend`** **|** **`/build` `menu-location-picker-local-filter-ads`** (ML-0…ML-7) **|** **`/plan` `menu-location-picker-local-filter-ads`** **|** **`/rnd` `menu-location-picker-local-filter-ads`** **|** **`/build` `marketing-requisites-map-yamaps-2026-04-12`** **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**. **|** 📝 **`favorites-feature-module-2026-04-12`**: RFC + спека + FF-0…FF-10 (см. § ниже).
+
+## Reflect complete (2026-04-13) — `paid-services-promotion-step1-modals-locale-2026-04-13`
+
+- [x] Reflection: `memory-bank/reflection/reflection-paid-services-promotion-step1-modals-locale-2026-04-13.md`
+- [x] ADR: `memory-bank/decisions/adr-20260413-paid-services-promotion-top-days-modal-and-options.md`
+- [x] R&D: `memory-bank/creative/rnd-paid-services-promotion-top-days-modal-stacking-2026-04-13.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-paid-services-promotion-step1-modals-locale-2026-04-13.md`
+- [x] Debrief sync: `activeContext.md`, `progress.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **Локали kk/tg/uz для PaidServicesPromotion:** профессиональная вычитка вместо interim копии `ru` для новых msgid продвижения. `scope: shared` `[discovered-by: reflect 2026-04-13]`
+- [ ] **API топ-пакетов:** заменить мок `PAID_SERVICES_TOP_DAY_OPTIONS` на контракт бэкенда (цены/набор дней) + клиентский маппинг в VM. `scope: mobile|backend` `[discovered-by: reflect 2026-04-13]`
+- [ ] **Maestro:** сценарий Promotion → «Поднятие в топ» → тап «Количество дней» → выбор пакета → Next (happy path). `scope: tests` `[discovered-by: reflect 2026-04-13]`
+- [ ] **Cosmos:** `TopDaysModal` + `PaidServicesPromotionServicesSection` — матрица selected/pending и офферы. `scope: tests` `[discovered-by: reflect 2026-04-13]`
+
+## Reflect complete (2026-04-13) — `paid-services-flow-context-promotion-calculator-2026-04-13`
+
+- [x] Reflection: `memory-bank/reflection/reflection-paid-services-flow-context-promotion-calculator-2026-04-13.md`
+- [x] ADR: `memory-bank/decisions/adr-20260413-paid-services-flow-in-memory-context.md`
+- [x] R&D: `memory-bank/creative/rnd-paid-services-flow-state-and-ui-layering-2026-04-13.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-paid-services-flow-context-promotion-calculator-2026-04-13.md`
+- [x] Debrief sync: `activeContext.md`, `progress.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **Paid Services: Organisms → screens dependency cleanup** — убрать импорты из `satib/components/Organisms/*` в `satib/screens/PaidServicesPromotion/*` (нейтральный слой типов/VM или перенос секций в `screens/PaidServicesPromotion/components/`). `scope: mobile` `[discovered-by: reflect 2026-04-13]`
+- [ ] **Promotion: a11y для ряда «дней в топе»** — `accessibilityLabel` / `accessibilityHint` для `Pressable` в `PaidServicesPromotionServicesSection`, строки из connected. `scope: mobile` `[discovered-by: reflect 2026-04-13]`
+- [ ] **Cosmos: `PaidServicesAppliedCalculatorSection` + `PaidServicesPromotionServicesSection`** — fixture-matrix по состояниям строк/топ. `scope: tests` `[discovered-by: reflect 2026-04-13]`
+- [ ] **Тест: `enteredPromotion` + `useFocusEffect`** на `PaidServicesPromotion.connected` (регресс флага после входа на экран). `scope: tests` `[discovered-by: reflect 2026-04-13]`
+
+## Reflect complete (2026-04-13) — `paid-services-promotion-icons-toggle-2026-04-13`
+
+- [x] Reflection: `memory-bank/reflection/reflection-paid-services-promotion-icons-toggle-2026-04-13.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-paid-services-promotion-icons-toggle-2026-04-13.md`
+- [x] ADR: не требуется (Level 1, Figma-глифы продвижения + `SmoothToggleSwitch` без смены доменного API).
+- [x] R&D: не требуется (Level 1).
+- [x] Debrief sync: `activeContext.md`, `progress.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **SmoothToggleSwitch + Restyle:** опциональные props или токены темы вместо хардкода `#66c17c` / `#d7d8da` для паритета с promotion/monetization surfaces. `scope: mobile` `[discovered-by: reflect 2026-04-13]`
+- [ ] **Promotion «в топ» Figma glyph:** при появлении SVG — `promotionTopGlyph` + замена `chart.bar.fill` в каталоге и `PAID_SERVICES_PROMOTION_ROW_MODAL_ICON`. `scope: mobile` `[discovered-by: reflect 2026-04-13]`
+- [ ] **Cosmos `PaidServicesPromotionServiceRow`:** fixture-matrix по ключу услуги и on/off тумблера. `scope: tests` `[discovered-by: reflect 2026-04-13]`
+
+## Reflect complete (2026-04-13) — `create-listing-step1-osm-reverse-geocode-2026-04-13`
+
+- [x] Reflection: `memory-bank/reflection/reflection-create-listing-step1-osm-reverse-geocode-2026-04-13.md`
+- [x] ADR: `memory-bank/decisions/adr-20260413-create-listing-step1-osm-reverse-geocode-priority.md`
+- [x] R&D: `memory-bank/creative/rnd-create-listing-step1-osm-reverse-geocode-2026-04-13.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-create-listing-step1-osm-reverse-geocode-2026-04-13.md`
+- [x] Debrief sync: `activeContext.md`, `progress.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **Reverse geocode telemetry ladder:** добавить события `create_listing.step1.reverse_geocode.osm_hit|expo_fallback|coords_fallback` для контроля реальной доли fallback-путей на Android. `scope: mobile|shared` `[discovered-by: reflect 2026-04-13]`
+- [ ] **Shared map geocode service extraction:** вынести reverse geocode policy (provider order + cache TTL + test reset) из `useListingWizardStep1` в `core/maps` reusable сервис/порт. `scope: shared|mobile` `[discovered-by: reflect 2026-04-13]`
+
+## Archive complete (2026-04-13) — `create-listing-step1-osm-reverse-geocode-2026-04-13`
+
+- [x] Archive README: `memory-bank/archive/2026-04-13T2140-create-listing-step1-osm-reverse-geocode-2026-04-13/README.md`
+- [x] Snapshot copies: reflection / ADR / R&D / cursor proposal / tasks / progress
+- [x] Tests verified before archive:
+  - `pnpm --dir satib test -- useListingWizardStep1.test.tsx --runInBand --watchAll=false` (1 suite, 11 tests, pass)
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: archive)
+
+- [ ] **[priority: high] Nominatim usage policy/compliance guard:** зафиксировать клиентскую политику для публичного Nominatim (rate-limit, User-Agent/headers, fallback behavior) и определить момент перехода на backend proxy. `scope: shared|mobile` `[discovered-by: archive 2026-04-13]`
+
+## Reflect complete (2026-04-13) — `create-listing-map-shell-osm-parity-2026-04-13`
+
+- [x] Reflection: `memory-bank/reflection/reflection-create-listing-map-shell-osm-parity-2026-04-13.md`
+- [x] ADR: `memory-bank/decisions/adr-20260413-create-listing-map-shell-osm-parity.md`
+- [x] R&D: `memory-bank/creative/rnd-create-listing-map-shell-osm-parity-2026-04-13.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-create-listing-map-shell-osm-parity-2026-04-13.md`
+- [x] Debrief sync: `activeContext.md`, `progress.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **CreateListing Step1 Android no-key e2e smoke:** добавить стабильный device/emulator smoke на `MapShell` (`engine=auto`) без Google key и проверить интерактивный pick flow. `scope: tests` `[discovered-by: reflect 2026-04-13]`
+- [ ] **MapShell Cosmos matrix:** добавить fixture-matrix (`ios/rnm`, `android/osm`, dark/light, slot variants) для раннего визуального контроля карты. `scope: tests|mobile` `[discovered-by: reflect 2026-04-13]`
+- [ ] **Locales obsolete cleanup pass:** ввести регулярный cleanup `obsolete` ключей в `satib/locales/*.json` после extract/compile, чтобы не маскировать реальные missing translations. `scope: shared` `[discovered-by: reflect 2026-04-13]`
+
+## Archive complete (2026-04-13) — `create-listing-map-shell-osm-parity-2026-04-13`
+
+- [x] Archive README: `memory-bank/archive/2026-04-13T1945-create-listing-map-shell-osm-parity-2026-04-13/README.md`
+- [x] Snapshot copies: reflection / ADR / R&D / cursor proposal / tasks / progress / design / plan
+- [x] Tests verified before archive:
+  - `pnpm --dir satib test -- MapShell.test.tsx MapsSelectWizard.screen.test.tsx CreateListing.screen.test.tsx` (3 suites, 18 tests, pass)
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: archive)
+
+- [ ] **[priority: high] OSM tile resilience fallback policy:** зафиксировать fallback chain для tile provider (dark/light) и поведение при сетевой недоступности tile endpoint в `MapShell`. `scope: mobile|shared` `[discovered-by: archive]`
+- [ ] **[priority: medium] CreateListing Step3 contrast smoke:** добавить регулярный visual smoke для `remove` icon и бейджа `Обложка` в light/dark на iOS/Android. `scope: tests` `[discovered-by: archive]`
+
+## Reflect complete (2026-04-13) — `ui-polish-profile-menu-create-listing-modals-2026-04-13`
+
+- [x] Reflection: `memory-bank/reflection/reflection-ui-polish-profile-menu-create-listing-modals-2026-04-13.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-ui-polish-profile-menu-create-listing-modals-2026-04-13.md`
+- [x] ADR: не требуется (Level 1, точечный UI/presentation polish без архитектурного сдвига).
+- [x] R&D: не требуется (Level 1, без выбора между системными альтернативами).
+- [x] Debrief sync: `activeContext.md`, `progress.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **CreateListing Step3 visual regression matrix:** добавить lightweight screenshot-smoke для photo-grid (`cover badge`, remove-button contrast, add-tile typography) в light/dark. `scope: tests` `[discovered-by: reflect 2026-04-13]`
+- [ ] **Modal width safety guard:** добавить test/check на наличие корневой обертки `styles.card` в `SearchableListModal`, чтобы исключить регрессию “не на полную ширину”. `scope: tests` `[discovered-by: reflect 2026-04-13]`
+
+## Archive complete (2026-04-13) — `ui-polish-profile-menu-create-listing-modals-2026-04-13`
+
+- [x] Archive README: `memory-bank/archive/2026-04-13T1855-ui-polish-profile-menu-create-listing-modals-2026-04-13/README.md`
+- [x] Snapshot copies: reflection-reference / tasks excerpt / progress excerpt
+- [x] Tests verified before archive: targeted lint verification on changed files (`ReadLints` clean); задача визуального Level 1 без нового отдельного test-suite.
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: archive)
+
+- [ ] **[priority: medium] CreateListing Step3 device smoke (light/dark):** добавить ручной smoke-чеклист с фиксацией контраста remove-кнопки и бейджа `1 обложка` на iOS/Android. `scope: tests` `[discovered-by: archive]`
+
+## Reflect complete (2026-04-13) — `home-critical-first-loading-2026-04-13`
+
+- [x] Reflection: `memory-bank/reflection/reflection-home-critical-first-loading-2026-04-13.md`
+- [x] ADR: `memory-bank/decisions/adr-20260413-home-critical-first-loading-and-swr.md`
+- [x] R&D: `memory-bank/creative/rnd-home-critical-first-loading-2026-04-13.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-home-critical-first-loading-2026-04-13.md`
+- [x] Debrief sync: `activeContext.md`, `progress.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **Home observability:** добавить системные события `home.cache.hit|miss`, `home.block.first_paint`, `home.refetch.complete` с стабильной схемой payload. `scope: mobile|shared` `[discovered-by: reflect 2026-04-13]`
+- [ ] **Home SWR policy hardening:** рассмотреть адаптивную политику `refetchOnMount` (по elapsed time/app focus), чтобы снизить сетевую нагрузку на слабых сетях. `scope: mobile` `[discovered-by: reflect 2026-04-13]`
+- [ ] **Home prefetch spike:** оценить controlled prefetch для critical blocks (`ads-feed`/`featured`) на раннем lifecycle таба. `scope: mobile` `[discovered-by: reflect 2026-04-13]`
+
+## Archive complete (2026-04-13) — `home-critical-first-loading-2026-04-13`
+
+- [x] Archive README: `memory-bank/archive/2026-04-13T2230-home-critical-first-loading-2026-04-13/README.md`
+- [x] Snapshot copies: reflection / ADR / R&D / cursor proposal / tasks / progress / spec / plan
+- [x] Tests verified before archive: `pnpm --dir satib test -- screens/Home --no-cache` (19 suites, 115 tests passed)
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: archive)
+
+- [ ] **[priority: medium] Home critical-first manual smoke matrix:** добавить регулярный Android smoke-check (cold start vs re-entry) с фиксацией времени до first-card для контроля регрессий perceived performance. `scope: tests` `[discovered-by: archive]`
+
+## Reflect complete (2026-04-13) — `my-wallet-hide-bottom-tabs-2026-04-13`
+
+- [x] Reflection: `memory-bank/reflection/reflection-my-wallet-hide-bottom-tabs-2026-04-13.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-my-wallet-hide-bottom-tabs-2026-04-13.md`
+- [x] ADR: не требуется (Level 1, точечный navigation UX-fix).
+- [x] R&D: не требуется (Level 1, без архитектурных альтернатив).
+- [x] Debrief sync: `activeContext.md`, `progress.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **Wallet/payment tab-bar visibility smoke:** добавить regression-check, что `MyWallet` скрывает нижний таб-бар во время фокуса и корректно возвращает его после `goBack`. `scope: tests` `[discovered-by: reflect 2026-04-13]`
+
+## Archive complete (2026-04-13) — `my-wallet-hide-bottom-tabs-2026-04-13`
+
+- [x] Archive README: `memory-bank/archive/2026-04-13T1827-my-wallet-hide-bottom-tabs-2026-04-13/README.md`
+- [x] Snapshot copies: reflection / cursor proposal / tasks / progress
+- [x] Tests verified before archive: `pnpm --dir satib exec jest screens/MyWallet/MyWallet.connected.test.tsx` (1 suite, 2 tests passed)
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: archive)
+
+- [ ] **[priority: medium] Wallet/payment tab-bar visibility smoke:** добавить стабильный regression-check (RNTL/smoke), что `MyWallet` и аналогичные payment-flow экраны скрывают tab bar на фокусе и возвращают его после ухода. `scope: tests` `[discovered-by: archive]`
+
+## Reflect complete (2026-04-13) — `firebase-disable-runtime-safe-navigation-2026-04-13`
+
+- [x] Reflection: `memory-bank/reflection/reflection-firebase-disable-runtime-safe-navigation-2026-04-13.md`
+- [x] ADR: `memory-bank/decisions/adr-20260413-firebase-disable-runtime-safe-navigation.md`
+- [x] R&D: `memory-bank/creative/rnd-firebase-disable-runtime-safe-navigation-2026-04-13.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-firebase-disable-runtime-safe-navigation-2026-04-13.md`
+- [x] Debrief sync: `activeContext.md`, `progress.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **[priority: medium] Log export diagnostics:** добавить dev-only утилиту просмотра/экспорта локальных логов (`app-log.txt`, `app-log-sensitive.txt`) для QA и post-mortem без внешнего crash SDK. `scope: mobile` `[discovered-by: reflect 2026-04-13]`
+- [ ] **[priority: high] Firebase reintroduction CI guard:** добавить lightweight check на маркеры `@react-native-firebase|google-services|firebase-crashlytics` в `satib`, чтобы предотвратить случайный возврат SDK. `scope: tests` `[discovered-by: reflect 2026-04-13]`
+
+## Archive complete (2026-04-13) — `firebase-disable-runtime-safe-navigation-2026-04-13`
+
+- [x] Archive README: `memory-bank/archive/2026-04-13T2235-firebase-disable-runtime-safe-navigation-2026-04-13/README.md`
+- [x] Snapshot copies: reflection / ADR / R&D / cursor proposal / tasks / progress
+- [x] Tests verified before archive: targeted Jest run (8 suites, 19 tests) for `navigation/RootNavigator.bottomTabs`, `core/runtime/__tests__/*`, `core/logger/__tests__/*`
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: archive)
+
+- [ ] **[priority: high] Firebase marker policy gate:** зафиксировать проверку маркеров Firebase в CI и локальном pre-commit, чтобы исключить silent rollback decommission. `scope: tests` `[discovered-by: archive]`
+- [ ] **[priority: medium] Logger retrieval runbook:** описать и автоматизировать шаги извлечения локальных логов на девайсе/эмуляторе для incident triage без внешнего SDK. `scope: shared` `[discovered-by: archive]`
+
+## Reflect complete (2026-04-13) — `create-listing-android-map-crash-osm-2026-04-13`
+
+- [x] Reflection: `memory-bank/reflection/reflection-create-listing-android-map-crash-osm-2026-04-13.md`
+- [x] ADR: `memory-bank/decisions/adr-20260413-create-listing-android-map-crash-osm-fallback.md`
+- [x] R&D: `memory-bank/creative/rnd-create-listing-android-map-crash-osm-2026-04-13.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-create-listing-android-map-crash-osm-2026-04-13.md`
+- [x] Debrief sync: `activeContext.md`, `progress.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **CreateListing Step1 OSM parity:** реализовать полноценный интерактивный OSM fallback (pan/marker/current pin) вместо safety-плейсхолдера, не ломая текущий address search flow. `scope: mobile` `[discovered-by: reflect 2026-04-13]`
+- [ ] **Android no-key map e2e smoke:** добавить регулярный smoke-сценарий (device/emulator) для Step1 без Google key, включая проверку fallback telemetry событий. `scope: tests` `[discovered-by: reflect 2026-04-13]`
+
+## Archive complete (2026-04-13) — `create-listing-android-map-crash-osm-2026-04-13`
+
+- [x] Archive README: `memory-bank/archive/2026-04-13T1915-create-listing-android-map-crash-osm-2026-04-13/README.md`
+- [x] Snapshot copies: reflection / ADR / R&D / cursor proposal / tasks / progress / design / plan
+- [x] Tests verified before archive: `pnpm --dir satib exec jest screens/CreateListing/__tests__/MapsSelectWizard.screen.test.tsx` (1 suite, 8 tests passed)
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: archive)
+
+- [ ] **[priority: medium] Shared map engine guard utility:** вынести общий helper/policy для выбора map engine (android key guard + fallback reason), чтобы переиспользовать на других map-экранах без копипаста условий. `scope: shared` `[discovered-by: archive]`
+
+## Reflect complete (2026-04-13) — `favorites-theme-background-consistency-2026-04-13`
+
+- [x] Reflection: `memory-bank/reflection/reflection-favorites-theme-background-consistency-2026-04-13.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-favorites-theme-background-consistency-2026-04-13.md`
+- [x] ADR: не требуется (Level 1, точечный UI/theme fix).
+- [x] R&D: не требуется (Level 1, без архитектурного выбора).
+- [x] Debrief sync: `activeContext.md`, `progress.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **Favorites visual regression matrix:** добавить screenshot/visual smoke для `loading/error/content/empty` в light/dark с проверкой нижнего safe-area хвоста. `scope: tests` `[discovered-by: reflect 2026-04-13]`
+- [ ] **Tab screens canvas audit:** провести аудит экранов с floating tabs на консистентность `ListFooterComponent`/spacer фонов (убрать возможные `backgroundRegular`/серые fallback). `scope: mobile` `[discovered-by: reflect 2026-04-13]`
+
+## Archive complete (2026-04-13) — `favorites-theme-background-consistency-2026-04-13`
+
+- [x] Archive README: `memory-bank/archive/2026-04-13T1810-favorites-theme-background-consistency-2026-04-13/README.md`
+- [x] Snapshot copies: reflection / cursor proposal / spec / tasks / progress
+- [x] Tests verified before archive: `pnpm --dir satib exec jest screens/Favorites/components/WrapperFlatList.test.tsx screens/Favorites/Favorites.integration.test.tsx` (2 suites, 5 tests passed)
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+## Reflect complete (2026-04-13) — `create-listing-category-picker-keyboard-dismiss-2026-04-13`
+
+- [x] Reflection: `memory-bank/reflection/reflection-create-listing-category-picker-keyboard-dismiss-2026-04-13.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-create-listing-category-picker-keyboard-dismiss-2026-04-13.md`
+- [x] ADR: не требуется (Level 1, точечный UX-fix).
+- [x] R&D: не требуется (Level 1, без выбора архитектурных альтернатив).
+- [x] Debrief sync: `activeContext.md`, `progress.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **CreateListing keyboard regression test:** добавить интеграционный кейс на `Step0` (submit title + pick category закрывает keyboard). `scope: tests` `[discovered-by: reflect 2026-04-13]`
+
+## Archive complete (2026-04-13) — `create-listing-category-picker-keyboard-dismiss-2026-04-13`
+
+- [x] Archive README: `memory-bank/archive/2026-04-13T1755-create-listing-category-picker-keyboard-dismiss-2026-04-13/README.md`
+- [x] Snapshot copies: reflection / cursor proposal / tasks / progress
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: archive)
+
+- [ ] **[priority: medium] Manual IME smoke matrix:** проверить `multiline + returnKeyType='done'` на нескольких Android-клавиатурах (Gboard/Samsung) и iOS keyboard для Step0. `scope: tests` `[discovered-by: archive]`
+- [ ] **[priority: low] Reusable keyboard policy:** оценить вынесение keyboard lifecycle checklist для wizard-step форм в общий QA checklist. `scope: shared` `[discovered-by: archive]`
+
+## Reflect complete (2026-04-13) — `android-prebuild-package-hardening-2026-04-13`
+
+- [x] Reflection: `memory-bank/reflection/reflection-android-prebuild-package-hardening-2026-04-13.md`
+- [x] ADR: `memory-bank/decisions/adr-20260413-android-prebuild-package-hardening.md`
+- [x] R&D: `memory-bank/creative/rnd-android-prebuild-package-hardening-2026-04-13.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-android-prebuild-package-hardening-2026-04-13.md`
+- [x] Debrief sync: `activeContext.md`, `progress.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **Android pipeline upgrade guard:** добавить в verify-script/CI явную проверку наличия hook для `generateReactNativeEntryPoint`, чтобы апдейты RN/Expo не отключили patch молча. `scope: mobile` `[discovered-by: reflect 2026-04-13]`
+- [ ] **Fast prebuild smoke in CI:** добавить lightweight job (`android:prebuild` + `android:verify-config`) как ранний сигнал до полного `assembleRelease`. `scope: mobile` `[discovered-by: reflect 2026-04-13]`
+
+## Archive complete (2026-04-13) — `android-prebuild-package-hardening-2026-04-13`
+
+- [x] Archive README: `memory-bank/archive/2026-04-13T1817-android-prebuild-package-hardening-2026-04-13/README.md`
+- [x] Snapshot copies: reflection / ADR / R&D / cursor / tasks / progress
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+## Reflect complete (2026-04-13) — `runtime-safe-logger-session-2026-04-13`
+
+- [x] Reflection: `memory-bank/reflection/reflection-runtime-safe-logger-session-2026-04-13.md`
+- [x] ADR: `memory-bank/decisions/adr-20260413-runtime-safe-logger-session-pipeline.md`
+- [x] R&D: `memory-bank/creative/rnd-runtime-safe-logger-session-pipeline-2026-04-13.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-runtime-safe-logger-session-2026-04-13.md`
+- [x] Debrief sync: `activeContext.md`, `progress.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **Session close event:** добавить `app.session.end` с `durationMs` в `createAppCoreRuntime.dispose` для полной телеметрии жизненного цикла. `scope: mobile` `[discovered-by: reflect 2026-04-13]`
+- [ ] **Log retention strategy:** определить режим «очистка на старте vs ограниченное хранение N сессий» для прод-диагностики без потери исторических инцидентов. `scope: shared` `[discovered-by: reflect 2026-04-13]`
+
+## Archive complete (2026-04-13) — `runtime-safe-logger-session-2026-04-13`
+
+- [x] Archive README: `memory-bank/archive/2026-04-13T1603-runtime-safe-logger-session-2026-04-13/README.md`
+- [x] Snapshot copies: reflection / ADR / R&D / cursor / tasks / progress
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: archive)
+
+- [ ] **[priority: medium] Session close telemetry:** добавить `app.session.end` + `durationMs` в `dispose`, чтобы закрывать lifecycle на уровне логов. `scope: mobile` `[discovered-by: archive]`
+- [ ] **[priority: high] Production retention policy:** определить и задокументировать политику хранения логов (очистка, N сессий, экспорт) для инцидентов в проде. `scope: shared` `[discovered-by: archive]`
 
 ## План — Favorites: доменный модуль `satib/features/favorites` (`/plan` 2026-04-12)
 
@@ -2193,6 +2496,13 @@
 
 ## Previous Tasks (Archived)
 
+- [x] **Runtime-safe logger session pipeline — screen/block crash-guard + unified AppLogger + session markers** (archived 2026-04-13) [task_id: `runtime-safe-logger-session-2026-04-13`]
+  - Archive: `memory-bank/archive/2026-04-13T1603-runtime-safe-logger-session-2026-04-13/`
+  - Reflection: `memory-bank/reflection/reflection-runtime-safe-logger-session-2026-04-13.md`
+  - ADR: `memory-bank/decisions/adr-20260413-runtime-safe-logger-session-pipeline.md`
+  - R&D: `memory-bank/creative/rnd-runtime-safe-logger-session-pipeline-2026-04-13.md`
+  - Cursor proposal: `memory-bank/reflection/cursor-update-proposal-runtime-safe-logger-session-2026-04-13.md`
+
 - [x] **Favorites — Swagger list/bulk, сессия logout, UX снятия ♡ на экране списка** (archived 2026-04-13) [task_id: `favorites-server-list-local-so-2026-04-13`]
   - Archive: `memory-bank/archive/2026-04-13T1200-favorites-server-list-local-so-2026-04-13/`
   - Reflection: `memory-bank/reflection/reflection-favorites-server-list-local-so-2026-04-13.md`
@@ -2547,6 +2857,10 @@
 ---
 
 ## Backlog (Future Sprints)
+
+- [ ] [high] [discovered-by: reflect 2026-04-13] **Firebase reintroduction CI guard:** добавить в `satib` CI/pre-commit проверку на маркеры `@react-native-firebase|google-services|firebase-crashlytics`, чтобы исключить случайное повторное подключение SDK. Scope: `tests` | `mobile`.
+
+- [ ] [medium] [discovered-by: reflect 2026-04-13] **Local log diagnostics/export:** добавить dev-only инструмент (screen/command) для просмотра и безопасного экспорта `app-log.txt` / `app-log-sensitive.txt` на устройстве после инцидентов. Scope: `mobile` | `dx`.
 
 - [ ] [low] [discovered-by: reflect 2026-04-13] **Избранное — кэш списка:** после успешного **`remove`** в **`createFavoriteRemoteSync`** опционально патчить **`FAVORITES_LIST_QUERY_KEY`** (`setQueryData` filter по `adId`), чтобы кэш `listFavorites` не расходился с pin вне экрана Favorites. Scope: `mobile` | `tests`.
 
@@ -3272,3 +3586,17 @@
 - [x] Home: убрать cross-feature dependency `HomeContent -> NotFoundFooter` (scope: mobile, priority: high) [discovered-by: reflect, archive]
 - [ ] Home: добавить `.maestro/home_content_primary_flow.yaml` (scope: tests, priority: medium) [discovered-by: reflect, archive]
 - [x] MarketingContactsBlock: покрыть fixture/test сценарии 0/1/5 items (scope: tests, priority: medium) [discovered-by: reflect, archive]
+- [x] Reflect: `auth-add-tajikistan-phone-country-2026-04-13` (Level 1) [discovered-by: reflect]
+  - Reflection:
+    - `memory-bank/reflection/reflection-auth-add-tajikistan-phone-country-2026-04-13.md`
+  - Cursor update proposal:
+    - `memory-bank/reflection/cursor-update-proposal-auth-add-tajikistan-phone-country-2026-04-13.md`
+  - Archive:
+    - `memory-bank/archive/2026-04-13T1705-auth-add-tajikistan-phone-country-2026-04-13/README.md`
+  - ADR / R&D:
+    - Level 1 scope; separate ADR/R&D не требовались, решения зафиксированы в reflection.
+  - Validation:
+    - `pnpm --dir satib test -- screens/SignInSmsStart/SignInSmsStart.integration.test.tsx utils/phone/phoneCountries.test.ts` ✅
+    - `ReadLints` по измененным файлам ✅
+
+- [ ] Auth countries: устранить дублирование `PHONE_COUNTRIES` и `AUTH_COUNTRY_OPTIONS` через единый source-of-truth (scope: mobile, priority: medium) [discovered-by: reflect, archive]
