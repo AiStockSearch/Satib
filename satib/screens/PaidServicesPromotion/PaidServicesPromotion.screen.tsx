@@ -8,6 +8,7 @@ import type { AppRestyleTheme } from '@/theme';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { ms, s, vs } from '@/utils/scale';
 
+import { PaidServicesPromotionStepper } from './components/PaidServicesPromotionStepper';
 import { TopDaysModal } from './components/TopDaysModal';
 import type { PaidServicesPromotionViewProps } from './types';
 
@@ -23,8 +24,6 @@ export const PaidServicesPromotionView = memo(function PaidServicesPromotionView
         },
         mutedText: { color: theme.colors.foregroundSubdued },
         divider: { backgroundColor: theme.colors.borderSubtle },
-        stepDotActive: { backgroundColor: theme.colors.highlightPrimary },
-        stepDotIdle: { backgroundColor: theme.colors.borderSubtle },
         topDaysRow: {
           backgroundColor: theme.colors.modalRowMutedBg,
           borderColor: theme.colors.borderSubtle,
@@ -41,14 +40,7 @@ export const PaidServicesPromotionView = memo(function PaidServicesPromotionView
       <AppHeader variant='light' title={props.title} canGoBack onPressBack={props.onPressBack} />
       <View style={styles.body}>
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-          <View style={styles.stepper} testID='paid-services-promotion-stepper'>
-            <View style={[styles.stepDot, themed.stepDotActive]} />
-            <View style={[styles.stepLine, themed.divider]} />
-            <View style={[styles.stepDot, themed.stepDotIdle]} />
-            <Typography variant='caption' style={[styles.stepLabel, themed.mutedText]}>
-              {props.stepIndicatorLabel}
-            </Typography>
-          </View>
+          <PaidServicesPromotionStepper testID='paid-services-promotion-stepper' step1Subtitle={props.step1Subtitle} />
 
           <Typography weight='semibold' style={styles.sectionTitle}>
             {props.servicesTitle}
@@ -138,24 +130,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: s(16),
     paddingTop: vs(12),
     paddingBottom: vs(24),
-  },
-  stepper: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: vs(16),
-  },
-  stepDot: {
-    width: s(10),
-    height: s(10),
-    borderRadius: 999,
-  },
-  stepLine: {
-    width: s(20),
-    height: 1,
-    marginHorizontal: s(6),
-  },
-  stepLabel: {
-    marginLeft: s(8),
   },
   sectionTitle: {
     fontSize: ms(18),

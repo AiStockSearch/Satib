@@ -12,7 +12,8 @@ export type PaidServicesPromotionServiceRowVm = {
 export type PaidServicesPromotionViewProps = {
   screenBg: string;
   title: string;
-  stepIndicatorLabel: string;
+  /** Подпись под шагом 1 степпера (макет: «Шаг 1: …»). */
+  step1Subtitle: string;
   servicesTitle: string;
   appliedServicesTitle: string;
   previewTitle: string;

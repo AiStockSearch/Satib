@@ -187,7 +187,7 @@ export function PaidServicesPromotionScreen() {
     () => ({
       screenBg: colors.settingsScreenCanvas,
       title: i18n._(t`Продвижение`),
-      stepIndicatorLabel: i18n._(t`1 / 2`),
+      step1Subtitle: i18n._(t`Шаг 1: Выберите вид продвижения`),
       servicesTitle: i18n._(t`Услуги продвижения`),
       appliedServicesTitle: i18n._(t`Применяемые услуги`),
       previewTitle: i18n._(t`Предпросмотр`),
