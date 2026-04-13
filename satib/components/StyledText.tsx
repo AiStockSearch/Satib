@@ -1,9 +1,10 @@
 import { StyleSheet } from 'react-native';
+import { FONT_FAMILY } from '@/constants/fontFamily';
 import { Text, TextProps } from './Themed';
 
 const styles = StyleSheet.create({
   monoText: {
-    fontFamily: 'SpaceMono',
+    fontFamily: FONT_FAMILY.spaceMono,
   },
 });
 

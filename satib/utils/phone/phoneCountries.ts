@@ -1,5 +1,5 @@
 export type PhoneCountry = {
-  id: 'uz' | 'ru' | 'kz';
+  id: 'uz' | 'ru' | 'kz' | 'tj';
   title: string;
   flagEmoji: string;
   dialCode: string; // e.g. +998
@@ -38,6 +38,15 @@ export const PHONE_COUNTRIES: PhoneCountry[] = [
     lang: 'ru',
     nationalNumberLength: 10,
     placeholder: '+7 (XXX) XXX-XX-XX',
+  },
+  {
+    id: 'tj',
+    title: 'Таджикистан',
+    flagEmoji: '🇹🇯',
+    dialCode: '+992',
+    lang: 'ru',
+    nationalNumberLength: 9,
+    placeholder: '+992 (XX) XXX-XX-XX',
   },
 ];
 

@@ -28,6 +28,7 @@ const mockFailFlow = jest.fn();
 const mockOpenExternalUrls = jest.fn(async () => true);
 
 jest.mock('@react-navigation/native', () => ({
+  useFocusEffect: jest.fn(),
   useNavigation: () => ({
     canGoBack: mockCanGoBack,
     goBack: mockGoBack,

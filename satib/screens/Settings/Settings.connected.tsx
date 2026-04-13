@@ -38,7 +38,7 @@ export const SettingsScreen = memo(function SettingsScreen() {
   const screenBg = colors.settingsScreenCanvas;
   const cardBg = colors.settingsCardSurface;
   const cardBorder = colors.settingsCardBorder;
-  const separatorColor = colors.settingsRowSeparator;
+  const separatorColor = 'transparent';
 
   const headerTitle = i18n._(t`Настройки профиля`);
   const authRequiredTitle = i18n._(t`Нужна авторизация`);

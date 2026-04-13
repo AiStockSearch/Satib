@@ -9,22 +9,6 @@ jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, right: 0, bottom: 0, left: 0 }),
 }));
 
-jest.mock('react-native-yamap', () => {
-  const React = require('react');
-  const { View } = require('react-native');
-  const MockMap = React.forwardRef(({ children, ...props }: { children?: unknown }, _ref: unknown) => (
-    <View {...props}>{children}</View>
-  ));
-  const MockMarker = ({ children, ...props }: { children?: unknown }) => <View {...props}>{children}</View>;
-  MockMap.init = jest.fn().mockResolvedValue(undefined);
-  return {
-    __esModule: true,
-    default: MockMap,
-    Marker: MockMarker,
-    Animation: { SMOOTH: 0, LINEAR: 1 },
-  };
-});
-
 jest.mock('react-native-maps', () => {
   const React = require('react');
   const { View } = require('react-native');
@@ -83,7 +67,6 @@ describe('CategoryFiltersMapPicker fixtures', () => {
   it('exports expected scenarios', () => {
     expect(Object.keys(fixtures)).toEqual(
       expect.arrayContaining([
-        'Yandex',
         'WebView',
         'GoogleFallback',
         'PresetFromFarPoint',
@@ -98,13 +81,6 @@ describe('CategoryFiltersMapPicker fixtures', () => {
         'MarkerCardHidden',
       ])
     );
-  });
-
-  it('renders yandex scenario with map canvas', () => {
-    const Scenario = fixtures.Yandex as ComponentType;
-    const { getByTestId, getByLabelText } = render(<Scenario />);
-    expect(getByTestId('category-map-picker-canvas')).toBeTruthy();
-    expect(getByLabelText('Перейти в центр города')).toBeTruthy();
   });
 
   it('renders google fallback scenario with map canvas', () => {

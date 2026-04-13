@@ -59,12 +59,12 @@ describe('useCategoryFiltersState reducer', () => {
         lat: 55.7558,
         lng: 37.6173,
         address: 'Москва, центр',
-        source: 'yandex',
+        source: 'webview',
         fallbackLocation: 'Ташкент',
       },
     });
 
-    expect(next.mapSource).toBe('yandex');
+    expect(next.mapSource).toBe('webview');
     expect(next.mapLat).toBe('55.7558');
     expect(next.mapLng).toBe('37.6173');
     expect(next.mapAddress).toBe('Москва, центр');

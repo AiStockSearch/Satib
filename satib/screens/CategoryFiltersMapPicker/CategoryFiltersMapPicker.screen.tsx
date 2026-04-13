@@ -48,7 +48,6 @@ export const CategoryFiltersMapPickerView = memo(function CategoryFiltersMapPick
   mapRegionFitPulse,
   mapProviderHint,
   onMyLocationPress,
-  useYandexMap,
   zoomAnchor,
   hideCoordinateFields,
   onPickPreset,
@@ -95,7 +94,6 @@ export const CategoryFiltersMapPickerView = memo(function CategoryFiltersMapPick
     <>
       <View style={screenStyles.mapFill}>
         <CategoryFiltersMapPickerMapCanvas
-          useYandexMap={useYandexMap}
           markerLat={markerLat}
           markerLng={markerLng}
           markerLabel={markerLabel}

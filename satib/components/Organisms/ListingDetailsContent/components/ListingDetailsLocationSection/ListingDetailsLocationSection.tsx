@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
 import { Typography } from '@/components/Typography';
+import { withRuntimeSafeBlock } from '@/core/runtime';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 
@@ -26,7 +27,7 @@ type Props = {
   hideOpenMapLink?: boolean;
 };
 
-export const ListingDetailsLocationSection = memo(function ListingDetailsLocationSection({
+const ListingDetailsLocationSectionBase = memo(function ListingDetailsLocationSection({
   sectionTitle,
   addressPlaceholder,
   hintNoAddressButCoords,
@@ -89,4 +90,8 @@ export const ListingDetailsLocationSection = memo(function ListingDetailsLocatio
       )}
     </View>
   );
+});
+
+export const ListingDetailsLocationSection = withRuntimeSafeBlock(ListingDetailsLocationSectionBase, {
+  blockName: 'ListingDetailsLocationSection',
 });

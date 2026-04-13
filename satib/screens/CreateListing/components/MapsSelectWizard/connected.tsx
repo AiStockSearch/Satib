@@ -59,39 +59,42 @@ export function MapsSelectWizard({
         onMyLocationPress={onMyLocationPress}
         markerAccessibilityHint={markerAccessibilityHint}
         myLocationAccessibilityLabel={myLocationAccessibilityLabel}
-      />
-      <View style={searchOverlayStyle}>
-        <View style={styles.searchWrap}>
-          <View testID='listing-wizard-step1-search' style={styles.searchFieldWrap}>
-            <TextInput
-              value={searchQuery}
-              onChangeText={onSearchQueryChange}
-              numberOfLines={3}
-              multiline={true}
-              placeholder={copy.searchPlaceholder}
-              placeholderTextColor={theme.colors.mapPickerTextSecondary}
-              testID='listing-wizard-step1-search.input'
-              accessibilityLabel={copy.searchAccessibilityLabel}
-              style={styles.searchInput}
-              onBlur={() => Keyboard.dismiss()}
-            />
+        mapTestID='listing-wizard-step1-map-shell'
+        topOverlay={
+          <View style={searchOverlayStyle}>
+            <View style={styles.searchWrap}>
+              <View testID='listing-wizard-step1-search' style={styles.searchFieldWrap}>
+                <TextInput
+                  value={searchQuery}
+                  onChangeText={onSearchQueryChange}
+                  numberOfLines={3}
+                  multiline={true}
+                  placeholder={copy.searchPlaceholder}
+                  placeholderTextColor={theme.colors.mapPickerTextSecondary}
+                  testID='listing-wizard-step1-search.input'
+                  accessibilityLabel={copy.searchAccessibilityLabel}
+                  style={styles.searchInput}
+                  onBlur={() => Keyboard.dismiss()}
+                />
+              </View>
+            </View>
+            {searchLoading ? (
+              <ActivityIndicator accessibilityLabel='loading' testID='listing-wizard-step1-search-loading' />
+            ) : null}
+            {suggestions.length > 0 ? (
+              <FlatList
+                data={suggestions}
+                extraData={i18n.locale}
+                keyExtractor={keyExtractor}
+                renderItem={renderSuggestion}
+                style={styles.suggestionsList}
+                keyboardShouldPersistTaps='handled'
+                testID='listing-wizard-step1-suggestions'
+              />
+            ) : null}
           </View>
-        </View>
-        {searchLoading ? (
-          <ActivityIndicator accessibilityLabel='loading' testID='listing-wizard-step1-search-loading' />
-        ) : null}
-        {suggestions.length > 0 ? (
-          <FlatList
-            data={suggestions}
-            extraData={i18n.locale}
-            keyExtractor={keyExtractor}
-            renderItem={renderSuggestion}
-            style={styles.suggestionsList}
-            keyboardShouldPersistTaps='handled'
-            testID='listing-wizard-step1-suggestions'
-          />
-        ) : null}
-      </View>
+        }
+      />
     </View>
   );
 }

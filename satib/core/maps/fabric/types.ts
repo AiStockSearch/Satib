@@ -1,4 +1,4 @@
-export type MapEngineKind = 'yandex' | 'react-native-maps';
+export type MapEngineKind = 'react-native-maps';
 
 export type MapLatLng = {
   latitude: number;

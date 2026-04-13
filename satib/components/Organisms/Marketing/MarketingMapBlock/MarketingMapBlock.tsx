@@ -20,8 +20,7 @@ export type MarketingMapBlockProps = {
   caption: string;
   /** Текст в голубом пузырьке рядом с пином; иначе берётся из caption (до «•»). */
   markerLabel?: string;
-  /** Когда `true` и заданы конечные координаты — read-only `MapView` (Google на Android) + маркер. */
-  useYandexMap?: boolean;
+  /** При наличии координат рендерится read-only `MapView` (Google на Android) + маркер. */
   latitude?: number;
   longitude?: number;
   testID?: string;
@@ -34,7 +33,6 @@ function isFiniteCoordinate(value: number | undefined): value is number {
 export const MarketingMapBlock = memo(function MarketingMapBlock({
   caption,
   markerLabel: markerLabelProp,
-  useYandexMap = false,
   latitude,
   longitude,
   testID,
@@ -53,8 +51,7 @@ export const MarketingMapBlock = memo(function MarketingMapBlock({
     return chunk && chunk.length > 0 ? chunk : trimmed;
   }, [caption, markerLabelProp]);
 
-  const showLiveMap =
-    useYandexMap === true && isFiniteCoordinate(latitude) && isFiniteCoordinate(longitude);
+  const showLiveMap = isFiniteCoordinate(latitude) && isFiniteCoordinate(longitude);
 
   return (
     <View style={[styles.root]} testID={testID}>

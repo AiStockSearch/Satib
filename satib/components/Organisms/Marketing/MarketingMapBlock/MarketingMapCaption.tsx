@@ -1,8 +1,9 @@
-import React, { memo, useCallback, useState } from 'react';
+import { memo, useCallback, useState } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
 import { Typography } from '@/components/Typography';
+import { FONT_FAMILY } from '@/constants/fontFamily';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
@@ -62,7 +63,7 @@ const styles = StyleSheet.create({
     textAlignVertical: 'center',
     paddingVertical: vs(1),
     paddingHorizontal: s(12),
-    fontFamily: 'Inter',
+    fontFamily: FONT_FAMILY.interRegular,
     fontWeight: 'regular',
     fontSize: ms(10),
     lineHeight: vs(12),

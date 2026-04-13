@@ -58,7 +58,7 @@ describe('categoryFiltersViewUtils', () => {
       ratingFrom: '0',
       ratingTo: '10',
       exchangeEnabled: false,
-      mapSource: 'yandex',
+      mapSource: 'webview',
       mapLat: '55.7558',
       mapLng: '37.6173',
       mapAddress: '',

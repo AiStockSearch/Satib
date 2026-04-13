@@ -3,7 +3,7 @@ import { useLingui } from '@lingui/react';
 import { useCallback, useMemo, useRef } from 'react';
 
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
-import { uiLogInfo, uiLogWarn } from '@/core/logger';
+import { getGlobalAppLogger, uiLogInfo, uiLogWarn } from '@/core/logger';
 import { isAdBlockedApiError, parseApiError } from '@/api/http/httpError';
 import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
 import { filesApi } from '@/api/files/filesApi';
@@ -25,7 +25,10 @@ import {
   type ListingAdPersistResult,
   type ListingAdMediaPorts,
 } from '../domain';
-import { useCreateListingFlowOptions, useOptionalCreateListingPublish } from '../flow/CreateListingFlowProvider';
+import {
+  useCreateListingFlowOptions,
+  useOptionalCreateListingPublish,
+} from '../flow/CreateListingFlowProvider';
 
 type UploadedMediaRef = {
   serverId: string;
@@ -33,11 +36,11 @@ type UploadedMediaRef = {
 };
 
 export type ListingAdPersistPhaseFn = (
-  input: RunListingAdPersistPhaseInput,
+  input: RunListingAdPersistPhaseInput
 ) => Promise<ListingAdPersistResult>;
 
 export type ListingAdMediaPhasesFn = (
-  input: RunListingAdMediaPhasesInput,
+  input: RunListingAdMediaPhasesInput
 ) => Promise<RunListingAdMediaPhasesResult>;
 
 /**
@@ -47,8 +50,11 @@ export type ListingAdMediaPhasesFn = (
 export function computeRetryPublishMerge(
   baseFailed: Record<LocalMediaItemId, string>,
   retryIds: LocalMediaItemId[],
-  mediaResult: RunListingAdMediaPhasesResult,
-): { uploadedById: Record<LocalMediaItemId, UploadedMediaRef>; failedById: Record<LocalMediaItemId, string> } | null {
+  mediaResult: RunListingAdMediaPhasesResult
+): {
+  uploadedById: Record<LocalMediaItemId, UploadedMediaRef>;
+  failedById: Record<LocalMediaItemId, string>;
+} | null {
   if (!mediaResult.publishMerge) return null;
   const pm = mediaResult.publishMerge;
   const retrySet = new Set(retryIds);
@@ -89,6 +95,7 @@ export function usePublishListing(deps?: {
   const { state: wizardState } = useListingWizard();
   const settings = deps?.settings ?? useSatibRuntimeSettings();
   const publishCtx = useOptionalCreateListingPublish();
+  const appLogger = getGlobalAppLogger();
   const publishState = publishCtx?.state ?? {
     status: 'idle' as const,
     errorMessage: null,
@@ -98,23 +105,24 @@ export function usePublishListing(deps?: {
   };
   const dispatch = publishCtx?.dispatch ?? (() => undefined);
   const inFlightRef = useRef(false);
+  const asyncPhotoAttachHintShownRef = useRef(false);
   const flow = useCreateListingFlowOptions();
   const isPatchExistingAd =
     Boolean(flow.sourceAdId) && (flow.flowMode === 'republish' || flow.flowMode === 'edit');
 
-  const items = useMemo(
-    () => {
-      const ids = [...wizardState.draft.photoIds, ...wizardState.draft.videoIds];
-      return ids.map((id) => wizardState.draft.mediaById[id]).filter((x): x is LocalMediaItem => Boolean(x));
-    },
-    [wizardState.draft.mediaById, wizardState.draft.photoIds, wizardState.draft.videoIds],
-  );
+  const items = useMemo(() => {
+    const ids = [...wizardState.draft.photoIds, ...wizardState.draft.videoIds];
+    return ids
+      .map((id) => wizardState.draft.mediaById[id])
+      .filter((x): x is LocalMediaItem => Boolean(x));
+  }, [wizardState.draft.mediaById, wizardState.draft.photoIds, wizardState.draft.videoIds]);
 
-  const canUseDefaultFilesUploader = typeof FormData !== 'undefined' && process.env.NODE_ENV !== 'test';
+  const canUseDefaultFilesUploader =
+    typeof FormData !== 'undefined' && process.env.NODE_ENV !== 'test';
   const uploadOne =
     deps?.uploadOne ??
     (canUseDefaultFilesUploader && isPatchExistingAd && flow.sourceAdId
-      ? (async (item: LocalMediaItem) => {
+      ? async (item: LocalMediaItem) => {
           const adId = flow.sourceAdId!;
           const dto = await filesApi.uploadFile({
             fileUri: item.localUri,
@@ -123,7 +131,7 @@ export function usePublishListing(deps?: {
             target: { type: 'ad-image', adId },
           });
           return { serverId: dto.id, kind: item.kind };
-        })
+        }
       : undefined);
   const concurrency = deps?.concurrency ?? 2;
   const runPersistPhase = deps?.runPersistPhase ?? runListingAdPersistPhase;
@@ -134,10 +142,13 @@ export function usePublishListing(deps?: {
     async (mergedUploadedById: Record<LocalMediaItemId, UploadedMediaRef>) => {
       const intent =
         isPatchExistingAd && flow.sourceAdId
-          ? ({ kind: 'update' as const, adId: flow.sourceAdId })
-          : ({ kind: 'create' as const });
+          ? { kind: 'update' as const, adId: flow.sourceAdId }
+          : { kind: 'create' as const };
+      let shouldShowAsyncPhotoAttachHint = false;
 
-      const hasNewLocalPhotos = wizardState.draft.photoIds.some((id) => listingRemotePhotoServerId(id) == null);
+      const hasNewLocalPhotos = wizardState.draft.photoIds.some(
+        (id) => listingRemotePhotoServerId(id) == null
+      );
       if (intent.kind === 'update' && !uploadOne && hasNewLocalPhotos) {
         dispatch({ type: 'PUBLISH_FAIL', message: 'missing_uploader' });
         showBriefHintToast(i18n._(t`Нельзя добавить новые фото без загрузки медиа`));
@@ -163,6 +174,12 @@ export function usePublishListing(deps?: {
             ? i18n._(t`Укажите адрес на карте`)
             : i18n._(t`Проверьте адрес и попробуйте ещё раз`);
         showBriefHintToast(toastMsg);
+        if (persistResult.reason === 'unknown_region') {
+          uiLogWarn('listingWizard.region.resolve.failed', {
+            intentKind: intent.kind,
+            regionResolveSource: persistResult.diagnostics?.regionResolveSource ?? 'not_found',
+          });
+        }
         uiLogWarn('listingWizard.publish.persist.blocked', {
           reason: persistResult.reason,
           intentKind: intent.kind,
@@ -190,11 +207,70 @@ export function usePublishListing(deps?: {
         return;
       }
 
+      if (intent.kind === 'create' && !uploadOne && hasNewLocalPhotos && persistResult.adId) {
+        const createdAdId = persistResult.adId;
+        shouldShowAsyncPhotoAttachHint = true;
+        uiLogInfo('listingWizard.publish.create.media_after_create.start', {
+          adId: createdAdId,
+          itemsCount: items.length,
+        });
+        const createFlowUploadOne = async (item: LocalMediaItem) => {
+          const dto = await filesApi.uploadFile({
+            fileUri: item.localUri,
+            mimeType: item.meta?.mimeType,
+            sizeBytes: item.meta?.sizeBytes,
+            target: { type: 'ad-image', adId: createdAdId },
+          });
+          return { serverId: dto.id, kind: item.kind };
+        };
+
+        const mediaAfterCreate = await runMediaPhases({
+          items,
+          uploadOne: createFlowUploadOne,
+          concurrency,
+          ports: listingAdMediaPorts,
+        });
+
+        if (mediaAfterCreate.kind === 'blocked_unsupported') {
+          uiLogWarn('listingWizard.publish.create.media_after_create.blocked_unsupported', {
+            adId: createdAdId,
+            unsupportedCount: mediaAfterCreate.unsupportedCount,
+          });
+          showBriefHintToast(i18n._(t`Объявление создано, но часть медиа не удалось загрузить`));
+          uiLogWarn('listingWizard.publish.create.media_after_create.unsupported', {
+            adId: createdAdId,
+            unsupportedCount: mediaAfterCreate.unsupportedCount,
+          });
+        } else {
+          const uploadedCount = Object.keys(mediaAfterCreate.mergedUploadedById).length;
+          uiLogInfo('listingWizard.publish.create.media_after_create.upload.done', {
+            adId: createdAdId,
+            uploadedCount,
+            kind: mediaAfterCreate.kind,
+          });
+          uiLogInfo('listingWizard.publish.create.media_after_create.attach_by_ad_id_only', {
+            adId: createdAdId,
+          });
+        }
+      }
+
+      if (persistResult.diagnostics?.regionResolveSource === 'by_name') {
+        uiLogInfo('listingWizard.region.resolve.fallback_by_name', {
+          intentKind: intent.kind,
+        });
+      }
+
       dispatch({ type: 'PUBLISH_SUCCESS' });
       showBriefHintToast(i18n._(t`Объявление отправлено на модерацию`));
+      if (shouldShowAsyncPhotoAttachHint && !asyncPhotoAttachHintShownRef.current) {
+        showBriefHintToast(i18n._(t`Фото загружены. Привязка к объявлению завершается на сервере`));
+        asyncPhotoAttachHintShownRef.current = true;
+      }
       uiLogInfo(
-        intent.kind === 'update' ? 'listingWizard.publish.update.success' : 'listingWizard.publish.create.success',
-        {},
+        intent.kind === 'update'
+          ? 'listingWizard.publish.update.success'
+          : 'listingWizard.publish.create.success',
+        {}
       );
     },
     [
@@ -206,7 +282,7 @@ export function usePublishListing(deps?: {
       settings,
       uploadOne,
       wizardState.draft,
-    ],
+    ]
   );
 
   const publish = useCallback(async () => {
@@ -218,11 +294,22 @@ export function usePublishListing(deps?: {
       videosCount: wizardState.draft.videoIds.length,
       hasPublishProvider: Boolean(publishCtx),
     });
+    appLogger?.logUiAction({
+      actionId: 'listing.publish.start',
+      screen: 'CreateListing',
+      target: 'PublishAction',
+      params: {
+        photosCount: wizardState.draft.photoIds.length,
+        videosCount: wizardState.draft.videoIds.length,
+      },
+    });
     try {
       // Upload is optional for now: Swagger `POST /ads` doesn't include media.
       // If uploader is not wired yet, we still allow publishing the listing itself.
       if (!uploadOne) {
-        uiLogWarn('listingWizard.publish.upload_skipped_no_uploader', { totalMediaCount: items.length });
+        uiLogWarn('listingWizard.publish.upload_skipped_no_uploader', {
+          totalMediaCount: items.length,
+        });
       }
 
       const mediaResult = await runMediaPhases({
@@ -272,7 +359,7 @@ export function usePublishListing(deps?: {
             uploadedCount: mediaResult.uploadBatchLog.uploadedCount,
           });
           showBriefHintToast(
-            i18n._(t`Не удалось загрузить часть фото. Объявление всё равно будет сохранено.`),
+            i18n._(t`Не удалось загрузить часть фото. Объявление всё равно будет сохранено.`)
           );
           await runPersistTail(mediaResult.mergedUploadedById);
           return;
@@ -285,13 +372,15 @@ export function usePublishListing(deps?: {
         return;
       }
 
-      const mergedUploadedById: Record<LocalMediaItemId, UploadedMediaRef> = mediaResult.mergedUploadedById;
+      const mergedUploadedById: Record<LocalMediaItemId, UploadedMediaRef> =
+        mediaResult.mergedUploadedById;
 
       await runPersistTail(mergedUploadedById);
     } finally {
       inFlightRef.current = false;
     }
   }, [
+    appLogger,
     concurrency,
     dispatch,
     flow.sourceAdId,
@@ -313,6 +402,12 @@ export function usePublishListing(deps?: {
     if (failedIds.length === 0) return;
 
     uiLogInfo('listingWizard.publish.retry_failed.start', { failedCount: failedIds.length });
+    appLogger?.logUiAction({
+      actionId: 'listing.publish.retry_failed.start',
+      screen: 'CreateListing',
+      target: 'RetryFailedAction',
+      params: { failedCount: failedIds.length },
+    });
 
     const retryItems = items.filter((x) => failedIds.includes(x.id));
     if (retryItems.length === 0) return;
@@ -376,7 +471,7 @@ export function usePublishListing(deps?: {
             failedCount: mediaResult.uploadBatchLog.failedCount,
           });
           showBriefHintToast(
-            i18n._(t`Не удалось загрузить часть фото. Объявление всё равно будет сохранено.`),
+            i18n._(t`Не удалось загрузить часть фото. Объявление всё равно будет сохранено.`)
           );
           const fullUploadedById: Record<LocalMediaItemId, UploadedMediaRef> = {
             ...publishState.uploadedById,
@@ -404,6 +499,7 @@ export function usePublishListing(deps?: {
       inFlightRef.current = false;
     }
   }, [
+    appLogger,
     concurrency,
     dispatch,
     i18n,
@@ -428,4 +524,3 @@ export function usePublishListing(deps?: {
     isLocked: publishState.status === 'uploading',
   };
 }
-

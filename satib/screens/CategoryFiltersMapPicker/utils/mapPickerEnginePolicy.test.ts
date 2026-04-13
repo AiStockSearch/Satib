@@ -1,47 +1,27 @@
 import {
   resolvePickedMapSource,
-  resolveUseYandexMap,
-  shouldWarnYandexUnavailable,
+  resolveUseNativeMap,
+  shouldShowFallbackMapHint,
 } from './mapPickerEnginePolicy';
 
 describe('mapPickerEnginePolicy', () => {
-  describe('resolveUseYandexMap', () => {
-    it('returns false for webview regardless of key', () => {
-      expect(resolveUseYandexMap({ source: 'webview', yandexApiKeyTrimmed: '' })).toBe(false);
-      expect(resolveUseYandexMap({ source: 'webview', yandexApiKeyTrimmed: 'abc' })).toBe(false);
-    });
-
-    it('returns false for yandex without key', () => {
-      expect(resolveUseYandexMap({ source: 'yandex', yandexApiKeyTrimmed: '' })).toBe(false);
-      expect(resolveUseYandexMap({ source: 'yandex', yandexApiKeyTrimmed: '   ' })).toBe(false);
-    });
-
-    it('returns true for yandex with non-empty key', () => {
-      expect(resolveUseYandexMap({ source: 'yandex', yandexApiKeyTrimmed: 'k' })).toBe(true);
+  describe('resolveUseNativeMap', () => {
+    it('always returns false', () => {
+      expect(resolveUseNativeMap({ source: 'webview' })).toBe(false);
     });
   });
 
   describe('resolvePickedMapSource', () => {
-    it('maps actual engine to picked source', () => {
-      expect(resolvePickedMapSource({ useYandexMapActual: true })).toBe('yandex');
-      expect(resolvePickedMapSource({ useYandexMapActual: false })).toBe('webview');
+    it('always returns webview', () => {
+      expect(resolvePickedMapSource({ useNativeMapActual: true })).toBe('webview');
+      expect(resolvePickedMapSource({ useNativeMapActual: false })).toBe('webview');
     });
   });
 
-  describe('shouldWarnYandexUnavailable', () => {
-    it('is true when yandex was requested but engine is fallback', () => {
-      expect(
-        shouldWarnYandexUnavailable({ requestedSource: 'yandex', useYandexMapActual: false })
-      ).toBe(true);
-    });
-
-    it('is false when webview or yandex is active', () => {
-      expect(
-        shouldWarnYandexUnavailable({ requestedSource: 'webview', useYandexMapActual: false })
-      ).toBe(false);
-      expect(
-        shouldWarnYandexUnavailable({ requestedSource: 'yandex', useYandexMapActual: true })
-      ).toBe(false);
+  describe('shouldShowFallbackMapHint', () => {
+    it('is true only when fallback mode is active', () => {
+      expect(shouldShowFallbackMapHint({ requestedSource: 'webview', useNativeMapActual: false })).toBe(true);
+      expect(shouldShowFallbackMapHint({ requestedSource: 'webview', useNativeMapActual: true })).toBe(false);
     });
   });
 });

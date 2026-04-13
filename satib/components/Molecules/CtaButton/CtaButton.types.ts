@@ -1,4 +1,5 @@
 import type React from 'react';
+import type { StyleProp, TextStyle } from 'react-native';
 
 export type CtaButtonVariant =
   | 'primarySolid'
@@ -61,6 +62,7 @@ export type CtaButtonProps = {
   size?: CtaButtonSize;
   leftSlot?: React.ReactNode;
   rightSlot?: React.ReactNode;
+  labelStyle?: StyleProp<TextStyle>;
 };
 
 /** Input to {@link createCtaButtonRenderPlan}. */

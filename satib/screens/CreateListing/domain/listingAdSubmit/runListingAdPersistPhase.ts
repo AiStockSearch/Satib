@@ -12,6 +12,19 @@ type UploadedMediaRef = {
   kind: 'photo' | 'video';
 };
 
+function extractAdIdFromCreateResponse(input: unknown): string | null {
+  if (!input || typeof input !== 'object') return null;
+  const x = input as Record<string, unknown>;
+  const directId = typeof x.id === 'string' ? x.id.trim() : '';
+  if (directId) return directId;
+  const data = x.data;
+  if (data && typeof data === 'object') {
+    const nestedId = typeof (data as Record<string, unknown>).id === 'string' ? String((data as Record<string, unknown>).id).trim() : '';
+    if (nestedId) return nestedId;
+  }
+  return null;
+}
+
 export type RunListingAdPersistPhaseInput = {
   draft: ListingWizardDraft;
   settings: SatibRuntimeSettings;
@@ -48,11 +61,15 @@ export async function runListingAdPersistPhase(input: RunListingAdPersistPhaseIn
       uploadedById,
     });
     if (!buildRes.ok) {
-      return { kind: 'blocked', reason: buildRes.reason };
+      return {
+        kind: 'blocked',
+        reason: buildRes.reason,
+        diagnostics: { regionResolveSource: buildRes.regionResolveSource },
+      };
     }
     try {
       await ports.updateAd(intent.adId, buildRes.payload);
-      return { kind: 'success' };
+      return { kind: 'success', adId: intent.adId, diagnostics: { regionResolveSource: buildRes.regionResolveSource } };
     } catch (error) {
       return { kind: 'failed', error };
     }
@@ -64,11 +81,16 @@ export async function runListingAdPersistPhase(input: RunListingAdPersistPhaseIn
     resolvedLocation: resolved,
   });
   if (!buildRes.ok) {
-    return { kind: 'blocked', reason: buildRes.reason };
+    return {
+      kind: 'blocked',
+      reason: buildRes.reason,
+      diagnostics: { regionResolveSource: buildRes.regionResolveSource },
+    };
   }
   try {
-    await ports.createAd(buildRes.payload);
-    return { kind: 'success' };
+    const created = await ports.createAd(buildRes.payload);
+    const adId = extractAdIdFromCreateResponse(created) ?? undefined;
+    return { kind: 'success', adId, diagnostics: { regionResolveSource: buildRes.regionResolveSource } };
   } catch (error) {
     return { kind: 'failed', error };
   }

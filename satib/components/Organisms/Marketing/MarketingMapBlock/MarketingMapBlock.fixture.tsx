@@ -20,7 +20,6 @@ export default {
     <MarketingMapBlock
       caption="Москва • Россия"
       testID="cosmos-marketing-map-gmap"
-      useYandexMap
       latitude={55.755826}
       longitude={37.6172968}
     />

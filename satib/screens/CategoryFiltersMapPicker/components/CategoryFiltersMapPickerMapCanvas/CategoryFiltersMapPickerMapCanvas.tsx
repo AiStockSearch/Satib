@@ -11,12 +11,10 @@ import { clusterListingPinsAdaptive, createMapEngineAdapter } from '@/core/maps/
 import { SymbolView } from 'expo-symbols';
 import type { AppRestyleTheme } from '@/theme';
 import { useTheme } from '@shopify/restyle';
-import React, { Fragment, memo, useCallback, useEffect, useMemo, useRef } from 'react';
-import type { NativeSyntheticEvent } from 'react-native';
+import React, { memo, useCallback, useEffect, useMemo, useRef } from 'react';
 import { Dimensions, Platform, StyleSheet, TextInput, View } from 'react-native';
 import { Pressable } from 'react-native-gesture-handler';
 import MapView, { PROVIDER_GOOGLE, Marker as RnmMarker, type MapPressEvent } from 'react-native-maps';
-import YaMap, { Marker as YaMarker, type Point } from 'react-native-yamap';
 import {
   MAP_PICKER_PICK_POINT_ANCHOR,
   MapPickerPickPointMarker,
@@ -30,21 +28,10 @@ import {
 } from './CategoryFiltersMapPickerMapEngine';
 import { CategoryFiltersMapPickerMarkerCard } from '@/components/Molecules/CategoryFiltersMapPickerMarkerCard';
 
-type YamapClusterRow =
-  | {
-      role: 'listing';
-      id: string;
-      priceLabel: string;
-      clusterSize?: number;
-      priceSummary?: string;
-    }
-  | { role: 'pick'; label: string };
-
 /**
  * Оболочка: Яндекс (YaMap) или MapEngine + react-native-maps; кластеры — на стороне JS.
  */
 export const CategoryFiltersMapPickerMapCanvas = memo(function CategoryFiltersMapPickerMapCanvas({
-  useYandexMap,
   markerLat,
   markerLng,
   markerLabel,
@@ -73,18 +60,16 @@ export const CategoryFiltersMapPickerMapCanvas = memo(function CategoryFiltersMa
 }: CategoryFiltersMapPickerMapCanvasProps) {
   const theme = useTheme<AppRestyleTheme>();
   const mapEngineRef = useRef<CategoryFiltersMapPickerMapEngineRef | null>(null);
-  const yandexMapRef = useRef<YaMap | null>(null);
   const handledFocusTokenRef = useRef(0);
   const handledMarkerSyncTokenRef = useRef(0);
   const manualZoomRef = useRef(14);
   const mapEngineAdapter = useMemo(
     () =>
       createMapEngineAdapter({
-        kind: useYandexMap ? 'yandex' : 'react-native-maps',
-        getYandexMap: () => yandexMapRef.current,
+        kind: 'react-native-maps',
         getReactNativeMap: () => mapEngineRef.current as MapView | null,
       }),
-    [useYandexMap]
+    []
   );
 
   const mapViewProvider = Platform.OS === 'android' ? PROVIDER_GOOGLE : undefined;
@@ -130,7 +115,6 @@ export const CategoryFiltersMapPickerMapCanvas = memo(function CategoryFiltersMa
   const pins = listingPins ?? [];
   const clusteredListingPins = useMemo(() => clusterListingPinsAdaptive(pins), [pins]);
   const rnmDisplayPins = clusteredListingPins;
-  const yandexListingPins = clusteredListingPins;
   const formattedMarkerLocationLabel = useMemo(() => {
     const trimmed = markerLabel.trim();
     if (!trimmed) {
@@ -143,10 +127,6 @@ export const CategoryFiltersMapPickerMapCanvas = memo(function CategoryFiltersMa
     }
     return trimmed;
   }, [markerLabel, vm.pickPointLabel]);
-
-  const onYandexPointPress = (e: NativeSyntheticEvent<Point>) => {
-    onPickCoordinate(e.nativeEvent.lat, e.nativeEvent.lon);
-  };
 
   const onGoogleMapPress = (event: MapPressEvent) => {
     onPickCoordinate(event.nativeEvent.coordinate.latitude, event.nativeEvent.coordinate.longitude);
@@ -236,79 +216,7 @@ export const CategoryFiltersMapPickerMapCanvas = memo(function CategoryFiltersMa
 
   const cardWidth = Math.max(screenWidth - s(16), s(280));
 
-  const renderYandexClusterMarker = useCallback(
-    (mark: { point: Point; data: YamapClusterRow }, _index: number) => {
-      const pt = mark.point;
-      const d = mark.data;
-      if (d.role === 'pick') {
-        return (
-          <YaMarker point={{ lat: pt.lat, lon: pt.lon }} anchor={MAP_PICKER_PICK_POINT_ANCHOR}>
-            <MapPickerPickPointMarker accessibilityHint={d.label} />
-          </YaMarker>
-        );
-      }
-      const isCluster =
-        typeof d.clusterSize === 'number' &&
-        d.clusterSize > 1 &&
-        typeof d.priceSummary === 'string' &&
-        d.priceSummary.trim().length > 0;
-      if (isCluster) {
-        return (
-          <YaMarker point={{ lat: pt.lat, lon: pt.lon }} anchor={MAP_CLUSTER_BUBBLE_ANCHOR}>
-            <MapClusterBubbleMarker
-              count={d.clusterSize!}
-              priceSummary={d.priceSummary!}
-              testID={`category-map-picker-cluster-${d.id}`}
-            />
-          </YaMarker>
-        );
-      }
-      return (
-        <YaMarker
-          point={{ lat: pt.lat, lon: pt.lon }}
-          anchor={MAP_PRICE_BUBBLE_MARKER_ANCHOR}
-          onPress={() => onSelectListingPin?.(d.id)}
-        >
-          <MapPriceBubbleMarker label={d.priceLabel} testID={`category-map-picker-listing-${d.id}`} />
-        </YaMarker>
-      );
-    },
-    []
-  );
-
-  const mapNode = useYandexMap ? (
-    <YaMap
-      ref={(r) => {
-        yandexMapRef.current = r;
-      }}
-      testID='category-map-picker-canvas'
-      style={styles.map}
-      initialRegion={{ lat: markerLat, lon: markerLng, zoom: 14 }}
-      onMapPress={onYandexPointPress}
-      onCameraPositionChangeEnd={onViewportBoundsCommit ? () => commitViewport() : undefined}
-    >
-      {yandexListingPins.map((p, i) => (
-        <Fragment key={`yamap-listing-${p.id}`}>
-          {renderYandexClusterMarker(
-            {
-              point: { lat: p.latitude, lon: p.longitude },
-              data: {
-                role: 'listing',
-                id: p.id,
-                priceLabel: p.priceLabel,
-                clusterSize: p.clusterSize,
-                priceSummary: p.priceSummary,
-              },
-            },
-            i
-          )}
-        </Fragment>
-      ))}
-      <YaMarker point={{ lat: markerLat, lon: markerLng }} anchor={MAP_PICKER_PICK_POINT_ANCHOR}>
-        <MapPickerPickPointMarker accessibilityHint={markerLabel} />
-      </YaMarker>
-    </YaMap>
-  ) : (
+  const mapNode = (
     <CategoryFiltersMapPickerMapEngine
       ref={setEngineRef}
       mode='react-native-maps'

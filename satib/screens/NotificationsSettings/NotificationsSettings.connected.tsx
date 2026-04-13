@@ -16,11 +16,15 @@ import { APP_ROUTER } from '@/constants/ROUTER';
 import type { AppRestyleTheme } from '@/theme';
 import { parseApiError } from '@/api/http/httpError';
 import { ConsoleLogger } from '@/core/logger';
+import { uiLogInfo } from '@/core/logger';
 import { useAuth } from '@/navigation/auth/AuthContext';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
 
 import { NotificationsSettingsView } from './NotificationsSettings.screen';
-import type { NotificationsSettingsRow, NotificationsSettingsViewProps } from './NotificationsSettings.types';
+import type {
+  NotificationsSettingsRow,
+  NotificationsSettingsViewProps,
+} from './NotificationsSettings.types';
 import {
   NOTIFICATION_SERVER_CHANNEL_EMAIL,
   NOTIFICATION_SERVER_CHANNEL_PUSH,
@@ -43,7 +47,11 @@ export const NotificationsSettingsScreen = memo(function NotificationsSettingsSc
   const insets = useSafeAreaInsets();
   const { isSignedIn } = useAuth();
   const { visible: errorVisible, show: showErrorModal, hide: hideErrorModal } = useModalVisible();
-  const { visible: patchErrorVisible, show: showPatchErrorModal, hide: hidePatchErrorModal } = useModalVisible();
+  const {
+    visible: patchErrorVisible,
+    show: showPatchErrorModal,
+    hide: hidePatchErrorModal,
+  } = useModalVisible();
 
   const toggleFallbackError = i18n._(t`Не удалось изменить настройку уведомлений.`);
   const [toggleErrorMessage, setToggleErrorMessage] = useState(toggleFallbackError);
@@ -65,6 +73,11 @@ export const NotificationsSettingsScreen = memo(function NotificationsSettingsSc
   });
 
   const onPressBack = useCallback(() => {
+    uiLogInfo('ui.action', {
+      actionId: 'notifications_settings.back.press',
+      screen: 'NotificationsSettings',
+      target: 'HeaderBack',
+    });
     if (navigation.canGoBack()) {
       navigation.goBack();
       return;
@@ -75,6 +88,12 @@ export const NotificationsSettingsScreen = memo(function NotificationsSettingsSc
 
   const onChannelToggle = useCallback(
     (id: string) => {
+      uiLogInfo('ui.action', {
+        actionId: 'notifications_settings.channel.toggle',
+        screen: 'NotificationsSettings',
+        target: 'ServerChannelSwitch',
+        channelId: id,
+      });
       const d = settingsQuery.data;
       if (!d) return;
       let patch: NotificationChannelSettingsPatchDto;
@@ -104,6 +123,12 @@ export const NotificationsSettingsScreen = memo(function NotificationsSettingsSc
         onChannelToggle(id);
         return;
       }
+      uiLogInfo('ui.action', {
+        actionId: 'notifications_settings.local.toggle',
+        screen: 'NotificationsSettings',
+        target: 'LocalCategorySwitch',
+        categoryId: id,
+      });
       onToggleCategory(id);
     },
     [onChannelToggle, onToggleCategory]
@@ -180,7 +205,16 @@ export const NotificationsSettingsScreen = memo(function NotificationsSettingsSc
       out.push({ kind: 'toggle', item: it });
     }
     return out;
-  }, [i18n, isSignedIn, items, patchMutation.isPending, settingsQuery.data, settingsQuery.isError, settingsQuery.isPending, settingsQuery.refetch]);
+  }, [
+    i18n,
+    isSignedIn,
+    items,
+    patchMutation.isPending,
+    settingsQuery.data,
+    settingsQuery.isError,
+    settingsQuery.isPending,
+    settingsQuery.refetch,
+  ]);
 
   const viewProps = useMemo<NotificationsSettingsViewProps>(
     () => ({

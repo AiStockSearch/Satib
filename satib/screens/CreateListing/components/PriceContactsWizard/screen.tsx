@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { ScrollView, View } from 'react-native';
 
 import { AppTextField } from '@/components/Molecules/AppTextField';
@@ -37,6 +37,7 @@ export function PriceContactsWizardView(props: PriceContactsWizardViewProps) {
           onPress={() => onPressMode('price')}
           variant={buttonVariantByActive(mode === 'price')}
           size="s"
+          labelStyle={styles.tabLabelText}
           flex
         />
         <CtaButton
@@ -45,6 +46,7 @@ export function PriceContactsWizardView(props: PriceContactsWizardViewProps) {
           onPress={() => onPressMode('free')}
           variant={buttonVariantByActive(mode === 'free')}
           size="s"
+          labelStyle={styles.tabLabelText}
           flex
         />
         <CtaButton
@@ -53,6 +55,7 @@ export function PriceContactsWizardView(props: PriceContactsWizardViewProps) {
           onPress={() => onPressMode('exchange')}
           variant={buttonVariantByActive(mode === 'exchange')}
           size="s"
+          labelStyle={styles.tabLabelText}
           flex
         />
       </View>

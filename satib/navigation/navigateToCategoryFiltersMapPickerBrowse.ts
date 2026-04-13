@@ -6,7 +6,7 @@ import { rootNavigationRef } from '@/navigation/navigationRef';
 import type { AppStackParamList } from './types';
 
 export type OpenCategoryFiltersMapPickerBrowseParams = {
-  source: 'yandex' | 'webview';
+  source: 'webview';
   initialLat: number;
   initialLng: number;
   initialAddress?: string;

@@ -26,12 +26,13 @@ export const MediaSourcePickerModal = memo(function MediaSourcePickerModal({
       StyleSheet.create({
         backdrop: {
           flex: 1,
-          justifyContent: 'flex-end',
+          justifyContent: 'center',
+          alignItems: 'center',
           backgroundColor: colors.avatarUploadPickerBackdrop,
         },
         card: {
-          borderTopLeftRadius: ms(18),
-          borderTopRightRadius: ms(18),
+          width: '92%',
+          borderRadius: ms(18),
           padding: s(12),
           gap: s(8),
           backgroundColor: colors.avatarUploadPickerCard,

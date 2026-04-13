@@ -68,8 +68,8 @@ export const ListingDetailsMainSection = memo(function ListingDetailsMainSection
           alignItems: 'center',
           justifyContent: 'center',
         },
-        actionButtonLabelCall: { color: theme.colors.listingDetailsCtaCallLabel, fontSize: 14 },
-        actionButtonLabelChat: { color: theme.colors.listingDetailsCtaChatLabel, fontSize: 14 },
+        actionButtonLabelCall: { color: '#FFFFFF', fontSize: 14 },
+        actionButtonLabelChat: { color: '#FFFFFF', fontSize: 14 },
       }),
     [theme]
   );

@@ -43,7 +43,7 @@ type CategoryFiltersStateAction =
         lat: number;
         lng: number;
         address: string;
-        source: 'yandex' | 'webview';
+        source: 'webview';
         fallbackLocation: string;
       };
     };
@@ -118,7 +118,7 @@ export function useCategoryFiltersState(initialValues: CategoryFiltersInitialVal
 
   const applyPickedMap = useCallback(
     (
-      pickedMap: { lat: number; lng: number; address: string; source: 'yandex' | 'webview' } | undefined,
+      pickedMap: { lat: number; lng: number; address: string; source: 'webview' } | undefined,
       fallbackLocation: string
     ) => {
       if (!pickedMap) return;

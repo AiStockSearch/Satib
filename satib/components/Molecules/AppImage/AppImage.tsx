@@ -144,7 +144,7 @@ export const AppImage = forwardRef<React.ElementRef<typeof ExpoImage>, AppImageP
     <Pressable
       onPress={hasCarousel ? onPressNext : undefined}
       disabled={!hasCarousel}
-      style={[styles.container, { backgroundColor, borderRadius,borderWidth: 1,borderColor: colors.homeOfferGridImageBorder }, containerStyle]}
+      style={[styles.container, { backgroundColor, borderRadius }, containerStyle]}
     >
       {resolvedSource ? (
         <Animated.View style={[styles.imageWrap, { opacity: fade }]}>

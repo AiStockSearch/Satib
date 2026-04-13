@@ -13,6 +13,7 @@ import type { AppStackParamList } from '@/navigation/types';
 import { navigateToCategoryFiltersMapPickerBrowse } from '@/navigation/navigateToCategoryFiltersMapPickerBrowse';
 import { navigateToNestedChatDialog } from '@/navigation/navigateToNestedChatDialog';
 import { navigateToNestedReviews } from '@/navigation/navigateToNestedReviews';
+import { uiLogInfo } from '@/core/logger';
 
 import { DetailsView } from './Details.screen';
 import { buildDetailsOverlayMode } from './hooks/buildDetailsOverlayMode';
@@ -33,6 +34,15 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
   const { i18n } = useLingui();
   const { itemId, title, priceHint } = route.params;
   const safeItemId = itemId.trim();
+  React.useEffect(() => {
+    uiLogInfo('ui.action', {
+      actionId: 'details.open',
+      screen: 'Details',
+      target: 'Screen',
+      itemId: safeItemId,
+    });
+  }, [safeItemId]);
+
   const { shareListing } = useListingShare();
 
   const mapBrowseResult = useDetailsMapBrowseRouteParams({
@@ -114,7 +124,12 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
         togglePinnedWithRemoteSync(tid);
       }
     },
-    [famousState.pinnedPaymosIds, toggleFavoriteFromSimilarRow, togglePinnedWithRemoteSync, vmForView.similarItems]
+    [
+      famousState.pinnedPaymosIds,
+      toggleFavoriteFromSimilarRow,
+      togglePinnedWithRemoteSync,
+      vmForView.similarItems,
+    ]
   );
 
   const similarIdsRef = useRef<Set<string>>(new Set());
@@ -243,7 +258,7 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
       browseReturnTitle,
     }) => {
       navigateToCategoryFiltersMapPickerBrowse(navigation, {
-        source: 'yandex',
+        source: 'webview',
         initialLat: lat,
         initialLng: lng,
         initialAddress,
@@ -315,6 +330,13 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
   const onPressOpenExistingChat = useCallback(() => {
     const id = existingChat.existingChatId;
     if (!id) return;
+    uiLogInfo('ui.action', {
+      actionId: 'details.open_existing_chat',
+      screen: 'Details',
+      target: 'ExistingChatButton',
+      chatId: id,
+      itemId: safeItemId,
+    });
     const title = (vm.title ?? '').trim() || vm.seller.name;
     navigateToNestedChatDialog(navigation, { chatId: id, title, listingId: safeItemId });
   }, [existingChat.existingChatId, navigation, safeItemId, vm.seller.name, vm.title]);

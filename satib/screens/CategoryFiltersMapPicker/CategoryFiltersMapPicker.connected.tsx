@@ -5,7 +5,6 @@ import { useLingui } from '@lingui/react';
 import * as Location from 'expo-location';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, Platform } from 'react-native';
-import YaMap from 'react-native-yamap';
 import type {
   CategoryFiltersMapPickerRouteParams,
   HomeStackParamList,
@@ -47,8 +46,8 @@ import { CategoryFiltersMapPickerView } from './CategoryFiltersMapPicker.screen'
 import type { MapFocusPulse, MapMarkerSyncPulse, MapRegionFitPulse } from './CategoryFiltersMapPicker.types';
 import {
   resolvePickedMapSource,
-  resolveUseYandexMap,
-  shouldWarnYandexUnavailable,
+  resolveUseNativeMap,
+  shouldShowFallbackMapHint,
 } from './utils/mapPickerEnginePolicy';
 import {
   MAP_PICKER_CITY_VIEW_BOUNDS,
@@ -65,11 +64,10 @@ import { parseMapPickerCoordinates } from './utils/mapPickerCoordinates';
 import { formatReverseGeocodeAddressLabel } from './utils/reverseGeocodeAddress';
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'CategoryFiltersMapPicker'>;
-let isYandexMapInitialized = false;
 
 /** Без params навигация падает; при открытии без аргумента (deep link, тест) — разумные значения по умолчанию. */
 const DEFAULT_MAP_PICKER_PARAMS: CategoryFiltersMapPickerRouteParams = {
-  source: 'yandex',
+  source: 'webview',
 };
 
 const VIEWPORT_DEBOUNCE_MS = 420;
@@ -117,11 +115,8 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
   const browseOnly = params.browseOnly === true;
   const hideCoordinateFields = params.hideCoordinateFields === true;
   const hideAddressField = params.hideAddressField === true;
-  const yandexMapApiKey = process.env.EXPO_PUBLIC_YANDEX_MAPKIT_API_KEY ?? '';
-  const yandexApiKeyTrimmed = yandexMapApiKey.trim();
-  const useYandexMap = resolveUseYandexMap({
+  const useNativeMap = resolveUseNativeMap({
     source: params.source,
-    yandexApiKeyTrimmed,
   });
   const initialCity = params.cityLabel?.trim() ?? MAP_PICKER_CITIES[0] ?? '';
   const initialCityBounds = MAP_PICKER_CITY_VIEW_BOUNDS[initialCity];
@@ -180,18 +175,12 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
   }, []);
 
   useEffect(() => {
-    if (!useYandexMap || isYandexMapInitialized) return;
-    isYandexMapInitialized = true;
-    void YaMap.init(yandexApiKeyTrimmed);
-  }, [useYandexMap, yandexApiKeyTrimmed]);
-
-  useEffect(() => {
     if (!__DEV__) return;
     mapPickerLogger.info('map.engine', {
       requestedSource: params.source,
-      useYandexMap,
+      useNativeMap,
     });
-  }, [params.source, useYandexMap]);
+  }, [params.source, useNativeMap]);
 
   useEffect(() => {
     const bounds = MAP_PICKER_CITY_VIEW_BOUNDS[selectedCity];
@@ -227,29 +216,24 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
       mapTopBarSearchPlaceholder: i18n._(t`Введите населённый пункт`),
       mapTopBarFilterAccessibilityLabel: i18n._(t`Фильтрация режима карты`),
       mapCardNoPhotoLabel: i18n._(t`Нет фото`),
-      mapInteractionHint: useYandexMap
+      mapInteractionHint: useNativeMap
         ? i18n._(t`Точку на карте можно сменить тапом по карте.`)
         : undefined,
       pickedPointLabelPrefix: i18n._(t`Точка`),
     }),
-    [browseOnly, i18n, useYandexMap]
+    [browseOnly, i18n, useNativeMap]
   );
 
   const mapProviderHint = useMemo(() => {
     const parts: string[] = [];
-    if (Platform.OS === 'ios' && !useYandexMap) {
+    if (Platform.OS === 'ios' && !useNativeMap) {
       parts.push(i18n._(t`Карта: Apple MapKit (react-native-maps)`));
     }
-    if (
-      shouldWarnYandexUnavailable({
-        requestedSource: params.source,
-        useYandexMapActual: useYandexMap,
-      })
-    ) {
-      parts.push(i18n._(t`Яндекс.Карты недоступны без ключа — показана запасная карта.`));
+    if (shouldShowFallbackMapHint({ requestedSource: params.source, useNativeMapActual: useNativeMap })) {
+      parts.push(i18n._(t`Показана запасная карта.`));
     }
     return parts.length > 0 ? parts.join('\n') : undefined;
-  }, [i18n, params.source, useYandexMap]);
+  }, [i18n, params.source, useNativeMap]);
 
   const bumpMarkerCamera = useCallback((latitude: number, longitude: number) => {
     markerSyncTokenRef.current += 1;
@@ -821,7 +805,6 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
       mapRegionFitPulse={mapRegionFitPulse}
       mapProviderHint={mapProviderHint}
       onMyLocationPress={onMyLocationPress}
-      useYandexMap={useYandexMap}
       zoomAnchor={zoomAnchor}
       hideCoordinateFields={hideCoordinateFields}
       hideAddressField={hideAddressField}
@@ -856,7 +839,7 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
           );
           return;
         }
-        const pickedSource = resolvePickedMapSource({ useYandexMapActual: useYandexMap });
+        const pickedSource = resolvePickedMapSource({ useNativeMapActual: useNativeMap });
         const payload = {
           lat: parsedCoordinates.latitude,
           lng: parsedCoordinates.longitude,

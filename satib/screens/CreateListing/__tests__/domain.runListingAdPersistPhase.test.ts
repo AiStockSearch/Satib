@@ -52,7 +52,7 @@ describe('runListingAdPersistPhase', () => {
       ports: { resolveLocation, createAd, updateAd },
     });
 
-    expect(res).toEqual({ kind: 'success' });
+    expect(res).toEqual({ kind: 'success', adId: 'new', diagnostics: { regionResolveSource: 'by_code' } });
     expect(resolveLocation).toHaveBeenCalledWith({ latitude: 1, longitude: 2 });
     expect(createAd).toHaveBeenCalledTimes(1);
     expect(updateAd).not.toHaveBeenCalled();
@@ -85,7 +85,7 @@ describe('runListingAdPersistPhase', () => {
       ports: { resolveLocation, createAd, updateAd },
     });
 
-    expect(res).toEqual({ kind: 'success' });
+    expect(res).toEqual({ kind: 'success', adId: 'ad-99', diagnostics: { regionResolveSource: 'by_code' } });
     expect(updateAd).toHaveBeenCalledWith('ad-99', expect.objectContaining({ title: '0123456789012345' }));
     expect(createAd).not.toHaveBeenCalled();
   });
@@ -127,6 +127,10 @@ describe('runListingAdPersistPhase', () => {
       ports: { resolveLocation, createAd: jest.fn(), updateAd: jest.fn() },
     });
 
-    expect(res).toEqual({ kind: 'blocked', reason: 'missing_category' });
+    expect(res).toEqual({
+      kind: 'blocked',
+      reason: 'missing_category',
+      diagnostics: { regionResolveSource: undefined },
+    });
   });
 });

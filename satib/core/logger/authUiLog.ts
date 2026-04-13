@@ -1,4 +1,5 @@
 import { redactFields } from './Logger';
+import { getGlobalAppLogger } from './appLoggerRuntime';
 
 type Fields = Record<string, unknown>;
 
@@ -10,9 +11,11 @@ function maskPhone(phone: string): string {
 }
 
 export function authUiLog(event: string, fields?: Fields): void {
-  // UI логирование включаем только в dev, чтобы не шуметь в проде.
-  // eslint-disable-next-line no-undef
-  if (typeof __DEV__ !== 'undefined' && !__DEV__) return;
+  const appLogger = getGlobalAppLogger();
+  // UI логирование в console включаем только в dev; в AppLogger пишем всегда, если он инициализирован.
+
+  const allowConsole = typeof __DEV__ !== 'undefined' ? Boolean(__DEV__) : true;
+  if (!allowConsole && !appLogger) return;
 
   const safe = { ...(fields ?? {}) };
 
@@ -23,6 +26,26 @@ export function authUiLog(event: string, fields?: Fields): void {
   if (typeof safe.code === 'string') delete safe.code;
 
   const payload = redactFields(safe) ?? safe;
-  console.info('[authUI]', { event, ...payload });
-}
 
+  if (appLogger) {
+    if (event.includes('.error')) {
+      appLogger.logError({
+        errorKind: 'auth.ui.error',
+        message: event,
+        context: payload,
+        screen: 'Auth',
+      });
+      return;
+    }
+
+    appLogger.logUiAction({
+      actionId: event,
+      screen: 'Auth',
+      params: payload,
+    });
+  }
+
+  if (allowConsole) {
+    console.info('[authUI]', { event, ...payload });
+  }
+}

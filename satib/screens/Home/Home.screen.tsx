@@ -48,15 +48,15 @@ export function HomeView({
         footerSpacer: { height: insets.bottom + vs(30) },
         shell: {
           flex: 1,
-          backgroundColor: colors.backgroundRegular,
+          backgroundColor: colors.backgroundSurface,
         },
         content: {
           flex: 1,
           position: 'relative' as const,
-          backgroundColor: colors.backgroundRegular,
+          backgroundColor: colors.backgroundSurface,
         },
       }),
-    [colors.backgroundRegular, insets.bottom]
+    [colors.backgroundSurface, insets.bottom]
   );
 
   const renderers = React.useMemo(
@@ -90,7 +90,12 @@ export function HomeView({
         rightActions={appHeaderRightActions}
       />
       <View style={dynamicStyles.content}>
-        <ScreenOverlayState mode={overlayMode} copy={copy} onRetry={onRetryAll}>
+        <ScreenOverlayState
+          mode={overlayMode}
+          copy={copy}
+          onRetry={onRetryAll}
+          overlayBackgroundColor={colors.backgroundSurface}
+        >
           <BlocksSectionList
             testID='home-main-section-list'
             blocks={blocks}

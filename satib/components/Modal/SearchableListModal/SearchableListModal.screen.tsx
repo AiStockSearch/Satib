@@ -246,21 +246,29 @@ export function SearchableListModalScreen({
         ) : null}
 
         {mode === 'multi' ? (
-          <CtaButton
-            testID={submitButtonTestID}
-            label={submitLabel}
-            onPress={() => {
-              if (isSearchFocused) {
-                Keyboard.dismiss();
-                setIsSearchFocused(false);
-              }
-              onSubmit();
-            }}
-            size='m'
-            variant='primary'
-          />
+          <View style={localStyles.multiSubmitWrap}>
+            <CtaButton
+              testID={submitButtonTestID}
+              label={submitLabel}
+              onPress={() => {
+                if (isSearchFocused) {
+                  Keyboard.dismiss();
+                  setIsSearchFocused(false);
+                }
+                onSubmit();
+              }}
+              size='m'
+              variant='primary'
+            />
+          </View>
         ) : null}
       </View>
     </ModalWrapper>
   );
 }
+
+const localStyles = StyleSheet.create({
+  multiSubmitWrap: {
+    marginBottom: ms(30),
+  },
+});

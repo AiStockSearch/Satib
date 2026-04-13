@@ -31,6 +31,7 @@ export type ScreenOverlayStateProps = {
   mode: ScreenOverlayMode;
   copy: ScreenOverlayCopy;
   onRetry?: () => void;
+  overlayBackgroundColor?: string;
   backAction?: {
     label: string;
     onPress: () => void;
@@ -43,11 +44,12 @@ export const ScreenOverlayState = memo(function ScreenOverlayState({
   mode,
   copy,
   onRetry,
+  overlayBackgroundColor,
   backAction,
   children,
 }: ScreenOverlayStateProps) {
   const theme = useTheme<AppRestyleTheme>();
-  const overlayCanvasBg = theme.colors.backgroundRegular;
+  const overlayCanvasBg = overlayBackgroundColor ?? theme.colors.backgroundRegular;
 
   const styles = useMemo(
     () =>

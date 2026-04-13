@@ -59,6 +59,7 @@ export type CreateListingCustomText = {
     searchAccessibilityLabel: string;
     markerHint: string;
     myLocationHint: string;
+    mapUnavailableHint: string;
   };
   step2: {
     emptyTitle: string;
@@ -90,6 +91,7 @@ export type CreateListingCustomText = {
     videoGalleryLabel: string;
     removeLabel: string;
     compressingLabel: string;
+    coverBadgeLabel: string;
   };
   step4: {
     placeholder: string;
@@ -199,6 +201,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       searchAccessibilityLabel: i18n._(t`Поиск адреса`),
       markerHint: i18n._(t`Выбранная точка на карте`),
       myLocationHint: i18n._(t`Моё местоположение`),
+      mapUnavailableHint: i18n._(t`Карта временно недоступна. Используйте поиск адреса.`),
     }),
     [i18n, i18n.locale],
   );
@@ -259,6 +262,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       videoGalleryLabel: i18n._(t`Галерея видео`),
       removeLabel: i18n._(t`Удалить`),
       compressingLabel: i18n._(t`Обработка…`),
+      coverBadgeLabel: i18n._(t`Обложка`),
     }),
     [i18n, i18n.locale],
   );

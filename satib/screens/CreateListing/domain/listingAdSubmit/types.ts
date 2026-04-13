@@ -6,6 +6,6 @@
 export type ListingAdSubmitIntent = { kind: 'create' } | { kind: 'update'; adId: string };
 
 export type ListingAdPersistResult =
-  | { kind: 'success' }
-  | { kind: 'blocked'; reason: string }
+  | { kind: 'success'; adId?: string; diagnostics?: { regionResolveSource?: 'by_code' | 'by_name' | 'not_found' } }
+  | { kind: 'blocked'; reason: string; diagnostics?: { regionResolveSource?: 'by_code' | 'by_name' | 'not_found' } }
   | { kind: 'failed'; error: unknown };

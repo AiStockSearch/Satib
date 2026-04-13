@@ -1,7 +1,6 @@
 import type { ExpoConfig } from 'expo/config';
 
 const googleMapsAndroidKey = process.env.EXPO_PUBLIC_GOOGLE_MAPS_ANDROID_API_KEY ?? '';
-const yandexMapKitApiKey = process.env.EXPO_PUBLIC_YANDEX_MAPKIT_API_KEY ?? '';
 
 const config: ExpoConfig = {
   name: 'satib',
@@ -27,7 +26,6 @@ const config: ExpoConfig = {
       NSCameraUsageDescription:
         'Нужен доступ к камере для создания фото (если вы решите использовать камеру).',
     },
-    googleServicesFile: './GoogleService-Info.plist',
   },
   android: {
     package: 'com.satib.app',
@@ -38,7 +36,6 @@ const config: ExpoConfig = {
       monochromeImage: './assets/images/android-icon-monochrome.png',
     },
     predictiveBackGestureEnabled: false,
-    googleServicesFile: './google-services.json',
     config: {
       ...(googleMapsAndroidKey.trim().length > 0
         ? { googleMaps: { apiKey: googleMapsAndroidKey.trim() } }
@@ -54,10 +51,10 @@ const config: ExpoConfig = {
     eas: {
       projectId: '93d253ec-2989-4227-a718-f8cf35b84875',
     },
-    ...(yandexMapKitApiKey.trim().length > 0 ? { yandexMapKitApiKey } : {}),
   },
   owner: 'slavagood',
   plugins: [
+    './plugins/withAndroidPackageHardening.js',
     './plugins/withAndroidNdk16kPageSize.js',
     'expo-web-browser',
     'expo-secure-store',
@@ -76,7 +73,7 @@ const config: ExpoConfig = {
     [
       'expo-notifications',
       {
-        icon: './assets/images/notification-icon.png',
+        icon: './assets/images/playstore-icon.png',
         color: '#E6F4FE',
       },
     ],
@@ -86,8 +83,6 @@ const config: ExpoConfig = {
         photosPermission: 'Нужен доступ к фото, чтобы выбирать медиа и публиковать объявление.',
       },
     ],
-    '@react-native-firebase/app',
-    '@react-native-firebase/crashlytics',
     [
       'expo-location',
       {
@@ -115,7 +110,6 @@ const config: ExpoConfig = {
         disableLibdav1d: true,
       },
     ],
-    './plugins/withYandexMaps.js',
   ],
 };
 

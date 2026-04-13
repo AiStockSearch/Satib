@@ -75,8 +75,7 @@ export const HomeSubcategoryCard = memo(function HomeSubcategoryCard({
           />
         ) : null}
         <Typography
-          variant='span'
-          weight='semibold'
+          weight='bold'
           style={[homeSubcategoryCardStaticStyles.label, themed.label]}
           numberOfLines={2}
           ellipsizeMode='tail'

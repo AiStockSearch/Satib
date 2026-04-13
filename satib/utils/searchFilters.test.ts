@@ -55,13 +55,13 @@ describe('searchFilters', () => {
         category: 'Моноблоки',
         location: 'Ташкент',
         rating: { from: -10, to: 99 },
-        mapSource: 'yandex',
+        mapSource: 'webview',
         mapPoint: { lat: '55.76', lng: '37.62', address: 'Москва, центр' },
       },
       'Фильтры'
     );
 
-    expect(normalized.filters.mapSource).toBe('yandex');
+    expect(normalized.filters.mapSource).toBe('webview');
     expect(normalized.filters.mapPoint).toEqual({
       lat: 55.76,
       lng: 37.62,

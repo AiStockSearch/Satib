@@ -2,9 +2,7 @@ import { notificationApi } from '@/api/notification';
 import type { EventBus } from '@/core/events';
 import { ConsoleLogger } from '@/core/logger';
 import { useAuth } from '@/navigation/auth/AuthContext';
-import { crashlytics } from '@/core/crashlytics';
 import { useEffect, useMemo } from 'react';
-import { Platform } from 'react-native';
 
 import { applyNotificationActionResolution } from './applyNotificationActionResolution';
 import { normalizeExpoPushToPushReceivedMeta } from './expoPushNormalize';
@@ -90,10 +88,6 @@ export function PushNotificationsRuntime({ eventBus }: { eventBus: EventBus }): 
         // Backend may not have the endpoint yet; don't break UX.
         const msg = e instanceof Error ? e.message : 'registerPushToken failed';
         logger.error('push.token.register.error', { message: msg });
-        crashlytics.recordError(e, {
-          name: 'PushTokenRegisterFailed',
-          attributes: { platform: Platform.OS },
-        });
       }
     };
 

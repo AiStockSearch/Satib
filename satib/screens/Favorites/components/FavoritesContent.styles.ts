@@ -21,10 +21,6 @@ export const favoritesContentStyles = StyleSheet.create({
     borderRadius: s(8),
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#F1F2F4',
-  },
-  clearButtonText: {
-    color: '#4A4E57',
   },
   footer: {
     paddingHorizontal: s(12),

@@ -1,8 +1,9 @@
 import React, { memo } from 'react';
+import { useTheme } from '@shopify/restyle';
 
 import { View } from '@/components/Themed';
-import { useColorScheme } from '@/components/useColorScheme';
-import Colors from '@/constants/Colors';
+import { withRuntimeSafeBlock } from '@/core/runtime';
+import type { AppRestyleTheme } from '@/theme';
 import { vs } from '@/utils/scale';
 
 import type { FavoritesViewProps } from '../Favorites.screen';
@@ -14,7 +15,7 @@ import { WrapperFlatList } from './WrapperFlatList';
 import { favoritesContentStyles as styles } from './FavoritesContent.styles';
 
 
-export const FavoritesContent = memo(function FavoritesContent({
+const FavoritesContentBase = memo(function FavoritesContent({
   vm,
   onSelectTab,
   onToggleLike,
@@ -25,13 +26,14 @@ export const FavoritesContent = memo(function FavoritesContent({
   onRefreshFavorites,
   refreshingFavorites,
 }: FavoritesViewProps) {
+  const theme = useTheme<AppRestyleTheme>();
   const insets = useSafeAreaInsets();
-  const scheme = useColorScheme();
-  const bg = Colors[scheme].background;
-  const footerSpace = { height: vs(34) + insets.bottom };
+  const footerSpace = { height: vs(34) + insets.bottom, backgroundColor: theme.colors.backgroundSurface };
 
   return (
-    <View style={[styles.screen, { backgroundColor: bg, paddingTop: insets.top }]}>
+    <View
+      style={[styles.screen, { backgroundColor: theme.colors.backgroundSurface, paddingTop: insets.top }]}
+    >
       <FavoritesHeader title={vm.headerTitle} />
       <FavoritesTabs tabs={vm.tabs} activeTab={vm.activeTab} onSelectTab={onSelectTab} />
       <WrapperFlatList
@@ -47,4 +49,8 @@ export const FavoritesContent = memo(function FavoritesContent({
       />
     </View>
   );
+});
+
+export const FavoritesContent = withRuntimeSafeBlock(FavoritesContentBase, {
+  blockName: 'FavoritesContent',
 });

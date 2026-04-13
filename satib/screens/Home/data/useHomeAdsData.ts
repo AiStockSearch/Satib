@@ -35,14 +35,17 @@ export type HomeAdsData = {
 export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeAdsDataOptions): HomeAdsData {
   const adsEnabled = options.enabled !== false;
   const copy = options.copy;
+  const CRITICAL_STALE_TIME_MS = 2 * 60_000;
+  const CRITICAL_GC_TIME_MS = 60 * 60_000;
 
   const featuredQuery = useQuery({
     queryKey: ['home', 'featured', settings.market, settings.locale],
     queryFn: () => adsApi.getRecommendedAds(),
     enabled: adsEnabled,
     retry: 1,
-    staleTime: 60_000,
-    gcTime: 30 * 60_000,
+    staleTime: CRITICAL_STALE_TIME_MS,
+    gcTime: CRITICAL_GC_TIME_MS,
+    refetchOnMount: 'always',
   });
 
   const adsFeedQuery = useInfiniteQuery({
@@ -55,8 +58,9 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
     },
     enabled: adsEnabled,
     retry: 1,
-    staleTime: 60_000,
-    gcTime: 30 * 60_000,
+    staleTime: CRITICAL_STALE_TIME_MS,
+    gcTime: CRITICAL_GC_TIME_MS,
+    refetchOnMount: 'always',
   });
 
   const featuredItems = useMemo(
@@ -103,9 +107,9 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
     }
   };
 
-  const featuredLoading = featuredQuery.isLoading;
+  const featuredLoading = featuredQuery.isLoading && featuredItems.length === 0;
   const featuredError = featuredQuery.isError;
-  const adsLoading = adsFeedQuery.isLoading;
+  const adsLoading = adsFeedQuery.isLoading && feedItems.length === 0;
   const adsError = adsFeedQuery.isError;
 
   return {
@@ -127,7 +131,7 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
         isEmpty: !adsLoading && accordionItems.length === 0,
       },
       recommendations: {
-        isLoading: adsLoading || adsFeedQuery.isFetchingNextPage,
+        isLoading: adsLoading,
         isError: adsError,
         isEmpty: !adsLoading && recommendationsItems.length === 0,
       },

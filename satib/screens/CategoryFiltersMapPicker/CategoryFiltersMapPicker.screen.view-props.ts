@@ -49,7 +49,6 @@ export type CategoryFiltersMapPickerViewProps = {
   mapRegionFitPulse: MapRegionFitPulse | null;
   mapProviderHint?: string;
   onMyLocationPress: () => void | Promise<void>;
-  useYandexMap: boolean;
   zoomAnchor: { latitude: number; longitude: number } | null;
   hideCoordinateFields: boolean;
   hideAddressField: boolean;

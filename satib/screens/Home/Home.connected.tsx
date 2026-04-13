@@ -6,6 +6,8 @@ import { StyleSheet, View } from 'react-native';
 
 import { useNotificationUnreadCountQuery } from '@/api/notification';
 import { useFamous } from '@/core/react/contexts/FamousContext';
+import { uiLogInfo } from '@/core/logger';
+import { withRuntimeSafeScreen } from '@/core/runtime';
 import { useFavoriteCommands } from '@/features/favorites';
 import { PushNotificationPromptModal } from '@/components/Modal';
 import { navigateToMenuHome } from '@/navigation/navigateToMenuHome';
@@ -26,7 +28,8 @@ import {
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'HomeFeed'>;
 
-export function HomeScreen({ navigation }: Props) {
+function HomeScreenBase({ navigation, route }: Props) {
+  void route;
   const appNavigation = useNavigation<NavigationProp<AppStackParamList>>();
   const [searchQuery, setSearchQuery] = React.useState('');
   const customText = useHomeCustomText();
@@ -64,6 +67,12 @@ export function HomeScreen({ navigation }: Props) {
 
   const onPressHomeCard = useCallback(
     (item: HomeSectionItem) => {
+      uiLogInfo('ui.action', {
+        actionId: 'home.offer.open',
+        screen: 'Home',
+        target: 'HomeOfferCard',
+        itemId: item.id,
+      });
       if (item.id === HOME_FEATURED_MARKETING_PLACEHOLDER_ID) {
         navigateToMenuHome(appNavigation);
         return;
@@ -79,6 +88,12 @@ export function HomeScreen({ navigation }: Props) {
       onToggle: (sectionItem: HomeSectionItem) => {
         const id = sectionItem.id.trim();
         if (!id.length) return;
+        uiLogInfo('ui.action', {
+          actionId: 'home.favorite.toggle',
+          screen: 'Home',
+          target: 'FavoriteButton',
+          itemId: id,
+        });
         toggleFavoriteFromListingCard(sectionItem);
       },
       addFavoriteA11yLabel: customText.favoritesChrome.addFavoriteAccessibilityLabel,
@@ -94,6 +109,11 @@ export function HomeScreen({ navigation }: Props) {
   );
 
   const onPressMenu = React.useCallback(() => {
+    uiLogInfo('ui.action', {
+      actionId: 'home.search.menu.open',
+      screen: 'Home',
+      target: 'SearchMenu',
+    });
     navigateToMenuHome(appNavigation);
   }, [appNavigation]);
 
@@ -156,9 +176,21 @@ export function HomeScreen({ navigation }: Props) {
   );
 }
 
-export default HomeScreen;
+function HomeScreenInner({ navigation, route }: Props) {
+  return <HomeScreenBase navigation={navigation} route={route} />;
+}
+
+const HomeScreenGuarded = withRuntimeSafeScreen(HomeScreenInner, {
+  screenName: 'Home',
+  showAlert: true,
+  fallbackTitle: 'Home runtime crash',
+  alertTitle: 'Home runtime crash',
+  alertOkLabel: 'OK',
+});
+
+export { HomeScreenGuarded as HomeScreen };
+export default HomeScreenGuarded;
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
 });
-

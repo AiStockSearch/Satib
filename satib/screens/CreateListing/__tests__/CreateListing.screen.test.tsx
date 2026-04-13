@@ -139,6 +139,7 @@ function setup(override: Partial<CreateListingViewProps> = {}) {
           videoGalleryLabel: 'Video gallery',
           removeLabel: 'Remove',
           compressingLabel: 'Compressing',
+          coverBadgeLabel: '1 cover',
         },
       },
       step4: {

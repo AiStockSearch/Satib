@@ -147,9 +147,14 @@ function normalizeUploadResponse(input: unknown, targetType: UploadFileTarget['t
   const id = pickId(x2) ?? pickId(x1) ?? pickId(x0);
   const url = pickUrl(x2) ?? pickUrl(x1) ?? pickUrl(x0);
 
-  // Some backends return only `url` for avatar uploads. We still need a stable
-  // string to satisfy the unified interface; for avatar, treat `url` as an id surrogate.
-  if (!id && targetType === 'avatar' && typeof url === 'string' && url.length > 0) {
+  // Some backends return only `url` without file id. We still need a stable
+  // string to satisfy the unified interface; treat `url` as an id surrogate.
+  if (
+    !id &&
+    (targetType === 'avatar' || targetType === 'ad-image' || targetType === 'review-image') &&
+    typeof url === 'string' &&
+    url.length > 0
+  ) {
     return { id: url, url };
   }
 

@@ -6,6 +6,7 @@ import { useTheme } from '@shopify/restyle';
 import { AppImage } from '@/components/Molecules/AppImage';
 
 import { Typography } from '@/components/Typography';
+import { withRuntimeSafeBlock } from '@/core/runtime';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
@@ -120,7 +121,7 @@ type Props = {
   readOnly?: boolean;
 };
 
-export const ListingDetailsSimilarSection = memo(function ListingDetailsSimilarSection({
+const ListingDetailsSimilarSectionBase = memo(function ListingDetailsSimilarSection({
   similarTitle,
   emptyMessage,
   similarItems,
@@ -229,4 +230,8 @@ export const ListingDetailsSimilarSection = memo(function ListingDetailsSimilarS
       )}
     </View>
   );
+});
+
+export const ListingDetailsSimilarSection = withRuntimeSafeBlock(ListingDetailsSimilarSectionBase, {
+  blockName: 'ListingDetailsSimilarSection',
 });

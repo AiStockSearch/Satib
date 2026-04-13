@@ -62,7 +62,6 @@ function WithProviders({ children }: React.PropsWithChildren) {
 }
 
 function Scenario({
-  useYandexMap,
   hideCoordinateFields = true,
   initialLat = '',
   initialLng = '',
@@ -73,7 +72,6 @@ function Scenario({
   mapModeModalVisible = false,
   markerCardStack = createInitialMarkerCardStackVm(),
 }: {
-  useYandexMap: boolean;
   hideCoordinateFields?: boolean;
   initialLat?: string;
   initialLng?: string;
@@ -87,9 +85,9 @@ function Scenario({
   const vm = useMemo(
     () => ({
       ...vmBase,
-      mapInteractionHint: useYandexMap ? 'Точку на карте можно сменить тапом по карте.' : undefined,
+      mapInteractionHint: undefined,
     }),
-    [useYandexMap]
+    []
   );
   const [lat, setLat] = useState(initialLat);
   const [lng, setLng] = useState(initialLng);
@@ -196,7 +194,6 @@ function Scenario({
       mapRegionFitPulse={null}
       mapProviderHint={undefined}
       onMyLocationPress={() => undefined}
-      useYandexMap={useYandexMap}
       zoomAnchor={null}
       hideCoordinateFields={hideCoordinateFields}
       hideAddressField={false}
@@ -233,35 +230,29 @@ function Scenario({
 }
 
 export default {
-  Yandex: () => (
-    <WithProviders>
-      <Scenario useYandexMap />
-    </WithProviders>
-  ),
   WebView: () => (
     <WithProviders>
-      <Scenario useYandexMap={false} />
+      <Scenario />
     </WithProviders>
   ),
   GoogleFallback: () => (
     <WithProviders>
-      <Scenario useYandexMap={false} />
+      <Scenario />
     </WithProviders>
   ),
   PresetFromFarPoint: () => (
     <WithProviders>
-      <Scenario useYandexMap={false} initialLat='1' initialLng='1' />
+      <Scenario initialLat='1' initialLng='1' />
     </WithProviders>
   ),
   WithCoordinateForm: () => (
     <WithProviders>
-      <Scenario useYandexMap={false} hideCoordinateFields={false} />
+      <Scenario hideCoordinateFields={false} />
     </WithProviders>
   ),
   MarkerCardOpen: () => (
     <WithProviders>
       <Scenario
-        useYandexMap={false}
         markerCardStack={{
           markerId: 'listing-1',
           isVisible: true,
@@ -293,7 +284,6 @@ export default {
   MarkerCardOpenEightItems: () => (
     <WithProviders>
       <Scenario
-        useYandexMap={false}
         markerCardStack={{
           markerId: 'pin:41.311100:69.279700',
           isVisible: true,
@@ -314,7 +304,6 @@ export default {
   TopBarSearchStageCityResolved: () => (
     <WithProviders>
       <Scenario
-        useYandexMap={false}
         topBarActiveMode='search-by-address'
         topBarSearchStage='city-resolved'
         initialAddress='Уфа'
@@ -324,7 +313,6 @@ export default {
   TopBarSearchStageAddressResolved: () => (
     <WithProviders>
       <Scenario
-        useYandexMap={false}
         topBarActiveMode='search-by-address'
         topBarSearchStage='address-resolved'
         initialAddress='Уфа, проспект Октября 92'
@@ -334,7 +322,6 @@ export default {
   TopBarPickByPinReadonly: () => (
     <WithProviders>
       <Scenario
-        useYandexMap={false}
         topBarActiveMode='pick-by-pin'
         topBarSearchStage='address-resolved'
         topBarInputEditable={false}
@@ -345,7 +332,6 @@ export default {
   TopBarMyLocationReadonly: () => (
     <WithProviders>
       <Scenario
-        useYandexMap={false}
         topBarActiveMode='my-location'
         topBarSearchStage='address-resolved'
         topBarInputEditable={false}
@@ -355,13 +341,12 @@ export default {
   ),
   MapModeModalVisible: () => (
     <WithProviders>
-      <Scenario useYandexMap={false} mapModeModalVisible />
+      <Scenario mapModeModalVisible />
     </WithProviders>
   ),
   MarkerCardHidden: () => (
     <WithProviders>
       <Scenario
-        useYandexMap={false}
         markerCardStack={{
           markerId: 'listing-hidden',
           isVisible: false,

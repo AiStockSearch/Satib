@@ -4,8 +4,7 @@ import { authUiLog } from '@/core/logger';
 import { t } from '@lingui/macro';
 import type { I18n } from '@lingui/core';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Keyboard, Platform } from 'react-native';
-import { useOtpListener } from '@avasapp/react-native-otp-autofill';
+import { Keyboard } from 'react-native';
 
 export type SmsConfirmMode = 'login' | 'register';
 
@@ -34,24 +33,6 @@ export function useSignInSmsConfirmFlow(deps: SmsConfirmDeps) {
     const normalized = String(deps.initialCode).replace(/\D/g, '').slice(0, 4);
     if (normalized.length === 4) setCode(normalized);
   }, [deps.initialCode]);
-
-  const otpListener = useOtpListener({
-    onOtpReceived: (otp) => {
-      if (typeof otp !== 'string') return;
-      const normalized = otp.replace(/\D/g, '').slice(0, 4);
-      if (normalized.length === 0) return;
-      authUiLog('smsConfirm.otp.received', { len: normalized.length });
-      setCode(normalized);
-    },
-  });
-
-  useEffect(() => {
-    if (Platform.OS !== 'android') return;
-    void otpListener.startListener();
-    return () => {
-      otpListener.stopListener();
-    };
-  }, [otpListener]);
 
   useEffect(() => {
     if (resendLeft <= 0) return;

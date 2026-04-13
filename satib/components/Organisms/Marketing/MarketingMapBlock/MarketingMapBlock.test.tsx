@@ -21,12 +21,11 @@ describe('MarketingMapBlock', () => {
     expect(getByText('от 1 200 000 ₽')).toBeTruthy();
   });
 
-  it('renders Google Maps branch when useYandexMap and coordinates are finite', () => {
+  it('renders Google Maps branch when coordinates are finite', () => {
     const { getByTestId, queryByTestId } = render(
       <MarketingMapBlock
         caption="Москва • Россия"
         testID="marketing-map"
-        useYandexMap
         latitude={55.75}
         longitude={37.61}
       />
@@ -37,9 +36,9 @@ describe('MarketingMapBlock', () => {
     expect(queryByTestId('marketing-map-bubble')).toBeNull();
   });
 
-  it('keeps stub when useYandexMap but latitude is missing', () => {
+  it('keeps stub when latitude is missing', () => {
     const { queryByTestId } = render(
-      <MarketingMapBlock caption="Москва • Россия" testID="marketing-map" useYandexMap longitude={37.61} />
+      <MarketingMapBlock caption="Москва • Россия" testID="marketing-map" longitude={37.61} />
     );
 
     expect(queryByTestId('marketing-map-gmap')).toBeNull();

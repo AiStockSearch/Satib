@@ -5,6 +5,7 @@ import { useTheme } from '@shopify/restyle';
 
 import type { AppRestyleTheme } from '@/theme';
 import { vs } from '@/utils/scale';
+import { withRuntimeSafeBlock } from '@/core/runtime';
 
 import type { ListingDetailsContentProps } from './ListingDetailsContent.types';
 import {
@@ -29,7 +30,7 @@ type ListingDetailsSectionKey =
   | 'similar';
 
 
-export const ListingDetailsContent = memo(function ListingDetailsContent({
+const ListingDetailsContentBase = memo(function ListingDetailsContent({
   mode = 'details',
   listingDetailsUiCopy: u,
   statusTags,
@@ -329,4 +330,8 @@ export const ListingDetailsContent = memo(function ListingDetailsContent({
       ListFooterComponent={footerComponent ?? null}
     />
   );
+});
+
+export const ListingDetailsContent = withRuntimeSafeBlock(ListingDetailsContentBase, {
+  blockName: 'ListingDetailsContent',
 });

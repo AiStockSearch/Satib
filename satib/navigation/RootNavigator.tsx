@@ -4,7 +4,8 @@ import {
   DefaultTheme,
   NavigationContainer,
 } from '@react-navigation/native';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import type { ComponentType } from 'react';
 import 'react-native-gesture-handler';
 import 'react-native-reanimated';
 import { StyleSheet, View } from 'react-native';
@@ -26,8 +27,17 @@ import { APP_ROUTER } from '@/constants/ROUTER';
 import { trackCtaPress, trackTabLongPress, trackTabPress } from '@/utils/bottomTabsAnalytics';
 import { uiEventBus } from '@/core/events';
 import type { AppRestyleTheme } from '@/theme';
+import { runtimeSafeScreenDefaults, withRuntimeSafeScreen } from '@/core/runtime';
 
 const RootStack = createStackNavigator<RootStackParamList>();
+const makeSafeScreen = <P,>(screen: ComponentType<P>, screenName: string): ComponentType<P> =>
+  withRuntimeSafeScreen(screen, {
+    ...runtimeSafeScreenDefaults,
+    screenName,
+  });
+const SafeAppNavigator = makeSafeScreen(AppNavigator, 'AppNavigator');
+const SafeAuthNavigator = makeSafeScreen(AuthNavigator, 'AuthNavigator');
+const SafeModalScreen = makeSafeScreen(ModalScreen, 'Modal');
 
 function getActiveAppTabFromRootState(): 'Home' | 'Favorites' | 'Chats' | 'Profile' {
   if (!rootNavigationRef.isReady()) return APP_ROUTER.Home;
@@ -86,20 +96,20 @@ export function RootNavigator() {
           {isSignedIn ? (
             <RootStack.Screen
               name='App'
-              component={AppNavigator}
+              component={SafeAppNavigator}
               options={{ headerShown: false }}
             />
           ) : (
             <RootStack.Screen
               name='Auth'
-              component={AuthNavigator}
+              component={SafeAuthNavigator}
               options={{ headerShown: false }}
             />
           )}
 
           <RootStack.Screen
             name='Modal'
-            component={ModalScreen}
+            component={SafeModalScreen}
             options={{ presentation: 'modal', headerShown: false }}
           />
         </RootStack.Navigator>

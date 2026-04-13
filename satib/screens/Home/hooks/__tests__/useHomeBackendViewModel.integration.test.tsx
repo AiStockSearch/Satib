@@ -128,7 +128,7 @@ describe('useHomeBackendViewModel (integration)', () => {
     });
   });
 
-  it('does not fetch ads until categories tree has settled (M6 cold-start ordering)', async () => {
+  it('starts critical ads queries without waiting for categories tree', async () => {
     act(() => {
       i18n.activate('ru');
     });
@@ -182,16 +182,13 @@ describe('useHomeBackendViewModel (integration)', () => {
     );
 
     await waitFor(() => expect(categoriesApi.getCategoriesTree).toHaveBeenCalled());
-    expect(adsApi.getRecommendedAds).not.toHaveBeenCalled();
-    expect(adsApi.getAds).not.toHaveBeenCalled();
-
-    await act(async () => {
-      resolveTree!({ root: { id: 'root', children: [] } });
-    });
-
     await waitFor(() => {
       expect(adsApi.getRecommendedAds).toHaveBeenCalled();
       expect(adsApi.getAds).toHaveBeenCalled();
+    });
+
+    await act(async () => {
+      resolveTree!({ root: { id: 'root', children: [] } });
     });
   });
 

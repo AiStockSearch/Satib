@@ -178,27 +178,6 @@ jest.mock('expo-location', () => {
   };
 });
 
-// Maps are native TurboModules; mock for Jest (CreateListing step 1, CategoryFiltersMapPicker, …).
-jest.mock('react-native-yamap', () => {
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
-  const React = require('react');
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
-  const { View } = require('react-native');
-  const MockMap = React.forwardRef(
-    ({ children, ...props }: { children?: unknown }, _ref: unknown) =>
-      React.createElement(View, props, children),
-  );
-  MockMap.init = jest.fn().mockResolvedValue(undefined);
-  const MockMarker = ({ children, ...props }: { children?: unknown }) =>
-    React.createElement(View, props, children);
-  return {
-    __esModule: true,
-    default: MockMap,
-    Marker: MockMarker,
-    Animation: { SMOOTH: 0, LINEAR: 1 },
-  };
-});
-
 jest.mock('react-native-maps', () => {
   // eslint-disable-next-line @typescript-eslint/no-var-requires
   const React = require('react');
@@ -215,25 +194,6 @@ jest.mock('react-native-maps', () => {
     default: MockMap,
     Marker: MockMarker,
     PROVIDER_GOOGLE: 'google',
-  };
-});
-
-// RNFirebase is native-only; mock it for Jest.
-jest.mock('@react-native-firebase/app', () => ({}));
-
-jest.mock('@react-native-firebase/crashlytics', () => {
-  const mock = {
-    isCrashlyticsCollectionEnabled: true,
-    setCrashlyticsCollectionEnabled: jest.fn(async () => undefined),
-    log: jest.fn(() => undefined),
-    recordError: jest.fn(() => undefined),
-    setUserId: jest.fn(async () => undefined),
-    setAttributes: jest.fn(async () => undefined),
-  };
-  return {
-    __esModule: true,
-    default: () => mock,
-    crashlytics: () => mock,
   };
 });
 

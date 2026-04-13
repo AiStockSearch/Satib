@@ -95,7 +95,7 @@ export const DetailsView = memo(function DetailsView({
       <View style={styles.screen}>
         <AppHeader
           variant='light'
-          title={vm.title}
+          title=''
           canGoBack
           onPressBack={onPressBack}
           backgroundColor={theme.colors.listingDetailsSurface}

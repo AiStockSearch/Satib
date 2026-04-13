@@ -12,6 +12,7 @@ import type { AppRestyleTheme } from '@/theme';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { s, vs } from '@/utils/scale';
 import { Typography } from '@/components/Typography';
+import { withRuntimeSafeBlock } from '@/core/runtime';
 
 export type HomeRecommendationsGridProps = {
   title: string;
@@ -24,7 +25,7 @@ export type HomeRecommendationsGridProps = {
   emptyDescription?: string;
 };
 
-export const HomeRecommendationsGrid = memo(function HomeRecommendationsGrid({
+const HomeRecommendationsGridBase = memo(function HomeRecommendationsGrid({
   title,
   items,
   onPressItem,
@@ -122,5 +123,9 @@ export const HomeRecommendationsGrid = memo(function HomeRecommendationsGrid({
       />
     </View>
   );
+});
+
+export const HomeRecommendationsGrid = withRuntimeSafeBlock(HomeRecommendationsGridBase, {
+  blockName: 'HomeRecommendationsGrid',
 });
 

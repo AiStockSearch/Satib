@@ -1,4 +1,5 @@
 import type { AddressSearchSuggestion } from '@/features/listing-wizard';
+import type React from 'react';
 
 export type MapsSelectWizardMapProps = {
   markerLatitude: number | null;
@@ -9,6 +10,7 @@ export type MapsSelectWizardMapProps = {
   myLocationAccessibilityLabel: string;
   mapTestID?: string;
   myLocationTestID?: string;
+  topOverlay?: React.ReactNode;
 };
 
 export type MapsSelectWizardCopy = {

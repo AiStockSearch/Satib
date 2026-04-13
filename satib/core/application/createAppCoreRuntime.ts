@@ -4,7 +4,19 @@ import { createDataStore, type IDataStore } from '@/core/datastore/DataStore';
 import { PushRouter } from '@/core/push/PushRouter';
 import { createSyncStorage, type ISyncStorageAdapter } from '@/core/storage';
 import { WebSocketManager, type WebSocketManagerDeps } from '@/core/ws/WebSocketManager';
-import { ConsoleLogger, safeExecute, type ILogger } from '@/core/logger';
+import {
+  ConsoleLogger,
+  createAppLogger,
+  clearFileLogHistory,
+  createFileLogSink,
+  createLoggerSinkFromILogger,
+  setGlobalAppLogger,
+  DEFAULT_LOGGER_FORENSIC_CONFIG,
+  DEFAULT_LOGGER_ROTATION_CONFIG,
+  safeExecute,
+  type AppLogger,
+  type ILogger,
+} from '@/core/logger';
 
 type AppCoreRuntimeDeps = {
   eventBus: EventBus;
@@ -15,21 +27,45 @@ type AppCoreRuntimeDeps = {
 };
 
 export type AppCoreRuntime = {
-  logger: ILogger;
+  logger: AppLogger;
   dataStore: IDataStore;
   start(): void;
   dispose(): void;
 };
 
 export function createAppCoreRuntime(deps: AppCoreRuntimeDeps): AppCoreRuntime {
-  const logger =
-    deps.logger ??
-    new ConsoleLogger({
-      // debug отключаем по умолчанию: секреты и токены должны оставаться скрытыми.
-      debugEnabled: false,
-    });
+  const sessionId = `sess-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+  const sessionStartedAt = new Date().toISOString();
+  const logger: AppLogger = deps.logger
+    ? createAppLogger({
+        sinks: [createLoggerSinkFromILogger(deps.logger)],
+        sessionId,
+      })
+    : createAppLogger({
+        sinks: [
+          createLoggerSinkFromILogger(
+            new ConsoleLogger({
+              // debug отключаем по умолчанию: секреты и токены должны оставаться скрытыми.
+              debugEnabled: false,
+            })
+          ),
+          createFileLogSink({
+            fileName: 'app-log.txt',
+            maxBytes: DEFAULT_LOGGER_ROTATION_CONFIG.maxBytes,
+            maxFiles: DEFAULT_LOGGER_ROTATION_CONFIG.maxFiles,
+          }),
+        ],
+        sensitiveSink: createFileLogSink({
+          fileName: 'app-log-sensitive.txt',
+          maxBytes: DEFAULT_LOGGER_ROTATION_CONFIG.maxBytes,
+          maxFiles: DEFAULT_LOGGER_ROTATION_CONFIG.maxFiles,
+        }),
+        forensic: DEFAULT_LOGGER_FORENSIC_CONFIG,
+        sessionId,
+      });
 
   const syncStorage = deps.syncStorage ?? createSyncStorage({ id: 'syncStorage.core' });
+  setGlobalAppLogger(logger);
   const dataStore =
     deps.dataStore ??
     createDataStore({
@@ -40,7 +76,8 @@ export function createAppCoreRuntime(deps: AppCoreRuntimeDeps): AppCoreRuntime {
 
   const pushRouter = new PushRouter({ eventBus: deps.eventBus });
   const wsManagerFactory =
-    deps.createWebSocketManager ?? ((managerDeps: WebSocketManagerDeps) => new WebSocketManager(managerDeps));
+    deps.createWebSocketManager ??
+    ((managerDeps: WebSocketManagerDeps) => new WebSocketManager(managerDeps));
   const wsManager = wsManagerFactory({ logger, eventBus: deps.eventBus });
   const unsubs: Array<() => void> = [];
   let started = false;
@@ -48,6 +85,22 @@ export function createAppCoreRuntime(deps: AppCoreRuntimeDeps): AppCoreRuntime {
   const start = (): void => {
     if (started) return;
     started = true;
+
+    logger.info('app.session.start', {
+      sessionId,
+      sessionStartedAt,
+    });
+
+    if (!deps.logger) {
+      void clearFileLogHistory({
+        fileName: 'app-log.txt',
+        maxFiles: DEFAULT_LOGGER_ROTATION_CONFIG.maxFiles,
+      });
+      void clearFileLogHistory({
+        fileName: 'app-log-sensitive.txt',
+        maxFiles: DEFAULT_LOGGER_ROTATION_CONFIG.maxFiles,
+      });
+    }
 
     void dataStore.hydrate();
 
@@ -83,6 +136,7 @@ export function createAppCoreRuntime(deps: AppCoreRuntimeDeps): AppCoreRuntime {
       unsub?.();
     }
     wsManager.dispose();
+    setGlobalAppLogger(null);
   };
 
   return {

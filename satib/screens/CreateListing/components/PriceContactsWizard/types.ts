@@ -38,6 +38,7 @@ export type PriceContactsWizardProps = {
 export type PriceContactsWizardViewStyles = {
   root: object;
   tabsRow: object;
+  tabLabelText: object;
   modeHintText: object;
   fieldBlock: object;
   row: object;

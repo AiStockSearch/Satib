@@ -141,8 +141,8 @@ export type AdsCurrencyDto = 'UZS' | 'USD' | 'KZT' | 'TJS' | 'som' | 'tenge' | '
 export type LocationInputDto = {
   /** OpenAPI: код региона из `/location/regions` */
   region_code: string;
-  /** OpenAPI: код страны (enum: UZ|TJ) */
-  countryCode: 'UZ' | 'TJ';
+  /** OpenAPI: код страны (enum: UZ|TJ|RU|KZ) */
+  countryCode: 'UZ' | 'TJ' | 'RU' | 'KZ';
   region_name?: string;
   city_name: string;
   lat?: number;

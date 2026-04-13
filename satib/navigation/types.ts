@@ -44,7 +44,7 @@ export type CategoryFiltersRouteParams =
         lat: number;
         lng: number;
         address: string;
-        source: 'yandex' | 'webview';
+        source: 'webview';
       };
       /** Ключ сохранённого поиска (`getSavedSearchQueryKey`) — форма префиллится только этим запросом. */
       focusSavedSearchKey?: string;
@@ -62,7 +62,7 @@ export type MapPickerBrowseResult = {
 };
 
 export type CategoryFiltersMapPickerRouteParams = {
-  source: 'yandex' | 'webview';
+  source: 'webview';
   initialAddress?: string;
   initialLat?: number;
   initialLng?: number;

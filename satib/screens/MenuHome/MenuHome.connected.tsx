@@ -19,12 +19,21 @@ import type {
 } from '@/navigation/types';
 import { rootNavigationRef } from '@/navigation/navigationRef';
 import type { AppRestyleTheme } from '@/theme/restyleTheme';
+import { uiLogInfo } from '@/core/logger';
 import { MenuHomeView } from './MenuHome.screen';
 import type { MenuBlockModel } from './MenuHome.types';
 
 type MenuNavigation = NativeStackNavigationProp<MenuStackParamList, 'MenuHome'>;
 
 export const MenuHomeScreen = memo(function MenuHomeScreen() {
+  React.useEffect(() => {
+    uiLogInfo('ui.action', {
+      actionId: 'menu_home.open',
+      screen: 'MenuHome',
+      target: 'Screen',
+    });
+  }, []);
+
   const { i18n } = useLingui();
   const insets = useSafeAreaInsets();
   const { colors } = useTheme<AppRestyleTheme>();
@@ -36,13 +45,18 @@ export const MenuHomeScreen = memo(function MenuHomeScreen() {
   const screenBg = colors.backgroundRegular;
   const cardBg = colors.settingsCardSurface;
   const cardBorder = colors.settingsCardBorder;
-  const separatorColor = colors.settingsRowSeparator;
+  const separatorColor = 'transparent';
 
   const headerTitle = i18n._(t`Меню`);
 
   const supportPhoneLabel = '+998-71-120-55-00';
   const supportWorkHoursText = i18n._(t`Время работы с 9:30 до 16:00`);
   const onPressSupportCall = useCallback(() => {
+    uiLogInfo('ui.action', {
+      actionId: 'menu_home.support_call.press',
+      screen: 'MenuHome',
+      target: 'SupportPhone',
+    });
     // eslint-disable-next-line lingui/no-unlocalized-strings
     const url = 'tel:+998711205500';
     void (async () => {
@@ -78,6 +92,12 @@ export const MenuHomeScreen = memo(function MenuHomeScreen() {
 
   const goToPlaceholder = useCallback(
     (feature: PlaceholderFeatureKey, title: string, description?: string) => {
+      uiLogInfo('ui.action', {
+        actionId: 'menu_home.placeholder.navigate',
+        screen: 'MenuHome',
+        target: 'MenuRow',
+        feature,
+      });
       navigation.navigate(APP_ROUTER.Placeholder, { feature, title, description });
     },
     [navigation]
@@ -85,6 +105,12 @@ export const MenuHomeScreen = memo(function MenuHomeScreen() {
 
   const goToAppRoute = useCallback(
     <T extends keyof AppStackParamList>(routeName: T, params?: AppStackParamList[T]) => {
+      uiLogInfo('ui.action', {
+        actionId: 'menu_home.app_route.navigate',
+        screen: 'MenuHome',
+        target: 'MenuRow',
+        routeName: String(routeName),
+      });
       if (!rootNavigationRef.isReady()) return;
       rootNavigationRef.dispatch(
         CommonActions.navigate('App', {
@@ -97,6 +123,11 @@ export const MenuHomeScreen = memo(function MenuHomeScreen() {
   );
 
   const onPressBack = useCallback(() => {
+    uiLogInfo('ui.action', {
+      actionId: 'menu_home.back.press',
+      screen: 'MenuHome',
+      target: 'HeaderBack',
+    });
     if (navigation.canGoBack()) {
       navigation.goBack();
       return;

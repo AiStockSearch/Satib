@@ -17,6 +17,7 @@ export type MediaDocumentsWizardCopy = {
   videoGalleryLabel: string;
   removeLabel: string;
   compressingLabel: string;
+  coverBadgeLabel: string;
 };
 
 export type MediaDocumentsWizardProps = {
@@ -49,6 +50,9 @@ export type MediaDocumentsWizardViewStyles = {
   gridItemCoverInset: ViewStyle;
   gridItemCoverImage: ImageStyle;
   gridItemRemove: ViewStyle;
+  gridItemRemoveIcon: TextStyle;
+  gridItemCoverBadge: ViewStyle;
+  gridItemCoverBadgeText: TextStyle;
   gridItemRemoveText: TextStyle;
   gridAddTile: ViewStyle;
   gridAddIconCircle: ViewStyle;

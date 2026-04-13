@@ -64,6 +64,14 @@ jest.mock('expo-symbols', () => {
   return { SymbolView: () => React.createElement(View) };
 });
 
+jest.mock('@react-navigation/native', () => {
+  const actual = jest.requireActual('@react-navigation/native');
+  return {
+    ...actual,
+    useNavigation: () => ({ goBack: jest.fn(), navigate: jest.fn(), canGoBack: () => false }),
+  };
+});
+
 jest.mock('react-native-safe-area-context', () => ({
   ...jest.requireActual('react-native-safe-area-context'),
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),

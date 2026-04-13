@@ -5,6 +5,7 @@ import { useLingui } from '@lingui/react';
 import { Typography } from '@/components/Typography';
 import { View } from '@/components/Themed';
 import { HomeOfferCard } from '@/components/Molecules/HomeOfferCard';
+import { withRuntimeSafeBlock } from '@/core/runtime';
 
 import { homeSectionRowKey, type HomeSectionItem } from '@/screens/Home/Home.types';
 
@@ -14,7 +15,11 @@ export type HomeOffersGridProps = {
   onPressItem: (item: HomeSectionItem) => void;
 };
 
-export const HomeOffersGrid = memo(function HomeOffersGrid({ title, items, onPressItem }: HomeOffersGridProps) {
+const HomeOffersGridBase = memo(function HomeOffersGrid({
+  title,
+  items,
+  onPressItem,
+}: HomeOffersGridProps) {
   const { i18n } = useLingui();
 
   return (
@@ -43,6 +48,10 @@ export const HomeOffersGrid = memo(function HomeOffersGrid({ title, items, onPre
       />
     </View>
   );
+});
+
+export const HomeOffersGrid = withRuntimeSafeBlock(HomeOffersGridBase, {
+  blockName: 'HomeOffersGrid',
 });
 
 const styles = StyleSheet.create({

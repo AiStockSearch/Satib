@@ -3,6 +3,7 @@ import { digitsOnly, getPhoneCountry, isPhoneComplete } from '@/utils/phone';
 import { mapAuthErrorToUi } from '@/api/http/httpError';
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast';
 import { authUiLog } from '@/core/logger';
+import { Keyboard } from 'react-native';
 import { t } from '@lingui/macro';
 import type { I18n } from '@lingui/core';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -184,6 +185,7 @@ export function useSignInSmsStartFlow(deps: SmsStartDeps) {
       onPressCountry: () => {
         authUiLog('smsStart.country.open');
         setFlagModalVisible(true);
+        Keyboard.dismiss();
       },
       onChangePhone: (v: string) => {
         const next = digitsOnly(v);
@@ -202,6 +204,7 @@ export function useSignInSmsStartFlow(deps: SmsStartDeps) {
         authUiLog('smsStart.country.select', { from: countryId, to: next.id });
         setCountryId(next.id);
         setNationalDigits('');
+        Keyboard.dismiss();
       },
     },
   };

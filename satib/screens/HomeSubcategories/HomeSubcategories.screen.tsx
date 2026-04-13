@@ -64,10 +64,10 @@ export function HomeSubcategoriesView({
       StyleSheet.create({
         shell: {
           flex: 1,
-          backgroundColor: theme.colors.backgroundRegular,
+          backgroundColor: theme.colors.backgroundSurface,
         },
       }),
-    [theme.colors.backgroundRegular],
+    [theme.colors.backgroundSurface],
   );
 
   const renderers = React.useMemo(
@@ -130,7 +130,13 @@ export function HomeSubcategoriesView({
         rightActions={appHeaderRightActions}
       />
       <View style={styles.content}>
-        <ScreenOverlayState mode={overlayMode} copy={copy} onRetry={onRetryAll} backAction={overlayBackAction}>
+        <ScreenOverlayState
+          mode={overlayMode}
+          copy={copy}
+          onRetry={onRetryAll}
+          backAction={overlayBackAction}
+          overlayBackgroundColor={theme.colors.backgroundSurface}
+        >
           <BlocksSectionList
             testID='home-subcategories-section-list'
             blocks={blocks}

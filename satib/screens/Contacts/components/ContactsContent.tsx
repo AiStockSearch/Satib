@@ -70,7 +70,6 @@ export const ContactsContent = memo(function ContactsContent({
         <MarketingMapBlock
           caption={vm.mapCaption}
           testID='contacts-marketing-map'
-          useYandexMap={vm.useYandexMap}
           latitude={vm.mapLatitude}
           longitude={vm.mapLongitude}
         />

@@ -27,6 +27,7 @@ import {
 import { useAuth } from '@/navigation/auth/AuthContext';
 import type { AppStackParamList } from '@/navigation/types';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
+import { uiLogInfo } from '@/core/logger';
 
 import { ProfileView } from './Profile.screen';
 import type { ProfileViewProps } from './Profile.types';
@@ -37,6 +38,14 @@ import { useProfileRows } from './hooks/useProfileRows';
 import { createProfileLogoutHandler } from './domain/createProfileLogoutHandler';
 
 export const ProfileScreen = memo(function ProfileScreen() {
+  React.useEffect(() => {
+    uiLogInfo('ui.action', {
+      actionId: 'profile.open',
+      screen: 'Profile',
+      target: 'Screen',
+    });
+  }, []);
+
   const { colors } = useTheme<AppRestyleTheme>();
   const insets = useSafeAreaInsets();
   const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
@@ -45,7 +54,11 @@ export const ProfileScreen = memo(function ProfileScreen() {
   const copy = useProfileCustomText();
   const meQuery = useUserMeQuery({ enabled: isSignedIn });
   const { walletBalance, bonusBalance, isBalanceError, isBalancePending } = useWallet();
-  const { visible: logoutModalVisible, show: showLogoutModal, hide: hideLogoutModal } = useModalVisible();
+  const {
+    visible: logoutModalVisible,
+    show: showLogoutModal,
+    hide: hideLogoutModal,
+  } = useModalVisible();
   const notificationUnreadQuery = useNotificationUnreadCountQuery({ enabled: isSignedIn });
   const chatsListQuery = useQuery({
     queryKey: DETAILS_CHATS_LIST_QUERY_KEY,
@@ -56,7 +69,7 @@ export const ProfileScreen = memo(function ProfileScreen() {
   });
 
   const screenBg = colors.settingsScreenCanvas;
-  const separatorColor = colors.settingsRowSeparator;
+  const separatorColor = 'transparent';
   const blockBackgroundColor = colors.settingsCardSurface;
   const blockBorderColor = colors.settingsCardBorder;
 
@@ -77,7 +90,16 @@ export const ProfileScreen = memo(function ProfileScreen() {
       bonuses: `${new Intl.NumberFormat('ru-RU').format(bonusBalance)} ${copy.units.bonuses}`,
       packageLeft,
     };
-  }, [bonusBalance, copy.placeholders.packageLeft, copy.units.bonuses, copy.units.sum, isBalanceError, isBalancePending, isSignedIn, walletBalance]);
+  }, [
+    bonusBalance,
+    copy.placeholders.packageLeft,
+    copy.units.bonuses,
+    copy.units.sum,
+    isBalanceError,
+    isBalancePending,
+    isSignedIn,
+    walletBalance,
+  ]);
 
   const displayName = useMemo(() => {
     const built = buildProfileDisplayName(meQuery.data);
@@ -133,7 +155,14 @@ export const ProfileScreen = memo(function ProfileScreen() {
     logoutTemplate: PROFILE_LOGOUT_ROW_TEMPLATE,
     messagesBadgeCount,
     notificationsBadgeCount,
-    onLogoutPress: showLogoutModal,
+    onLogoutPress: () => {
+      uiLogInfo('ui.action', {
+        actionId: 'profile.logout_modal.open',
+        screen: 'Profile',
+        target: 'LogoutRow',
+      });
+      showLogoutModal();
+    },
   });
 
   const onConfirmLogout = useMemo(

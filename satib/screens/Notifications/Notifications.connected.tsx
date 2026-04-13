@@ -15,6 +15,7 @@ import { ActionModal } from '@/components/Modal/ActionModal';
 import { applyNotificationActionResolution } from '@/core/notifications/applyNotificationActionResolution';
 import { clearPushStagingStore } from '@/core/notifications/pushNotificationStaging';
 import { resolveNotificationActionUrl } from '@/core/notifications/resolveNotificationActionUrl';
+import { uiLogInfo } from '@/core/logger';
 import { navigateToHomeFeed } from '@/navigation/navigateToHomeFeed';
 import type { AppStackParamList } from '@/navigation/types';
 import type { AppRestyleTheme } from '@/theme';
@@ -77,6 +78,11 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
   const readAllMutation = useReadAllNotificationsMutation({ limit: 20, onlyUnread: false });
 
   const onPressBack = useCallback(() => {
+    uiLogInfo('ui.action', {
+      actionId: 'notifications.back.press',
+      screen: 'Notifications',
+      target: 'HeaderBack',
+    });
     if (navigation.canGoBack()) {
       navigation.goBack();
       return;
@@ -85,13 +91,19 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
     navigateToHomeFeed(navigation.navigate);
   }, [navigation]);
 
-  const { selected, modalVisible, onPressNotification, hideModal, onDismissSelected } = useNotificationsSelection({
-    sections,
-    markRead: (id) => markReadMutation.mutate(id),
-    dismiss: (id, onSettled) => dismissMutation.mutate(id, { onSettled }),
-  });
+  const { selected, modalVisible, onPressNotification, hideModal, onDismissSelected } =
+    useNotificationsSelection({
+      sections,
+      markRead: (id) => markReadMutation.mutate(id),
+      dismiss: (id, onSettled) => dismissMutation.mutate(id, { onSettled }),
+    });
 
   const onReadAll = useCallback(() => {
+    uiLogInfo('ui.action', {
+      actionId: 'notifications.read_all.press',
+      screen: 'Notifications',
+      target: 'ReadAllButton',
+    });
     readAllMutation.mutate();
   }, [readAllMutation]);
 
@@ -100,12 +112,18 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
       selected?.actionUrl?.trim()
         ? resolveNotificationActionUrl(selected.actionUrl)
         : { kind: 'none' as const },
-    [selected?.actionUrl],
+    [selected?.actionUrl]
   );
 
   const onPressResolvedActionUrl = useCallback(() => {
     const url = selected?.actionUrl?.trim();
     if (!url) return;
+    uiLogInfo('ui.action', {
+      actionId: 'notifications.action_url.press',
+      screen: 'Notifications',
+      target: 'ActionModalTertiary',
+      url,
+    });
     const resolution = resolveNotificationActionUrl(url);
     hideModal();
     applyNotificationActionResolution(resolution);
@@ -113,7 +131,7 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
 
   const actionTertiaryLabel =
     selectedActionResolution.kind !== 'none'
-      ? (selected?.actionLabel?.trim() || copy.goActionLabel)
+      ? selected?.actionLabel?.trim() || copy.goActionLabel
       : undefined;
 
   const onEndReached = useCallback(() => {

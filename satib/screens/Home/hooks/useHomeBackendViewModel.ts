@@ -12,7 +12,7 @@ import type { HomeBackendCopy } from './HomeHooks.types';
 export function useHomeBackendViewModel(copy: HomeBackendCopy): HomeBackendViewModelResult {
   const settings = useSatibRuntimeSettings();
   const categoriesData = useHomeCategoriesData(settings);
-  const adsData = useHomeAdsData(settings, { enabled: categoriesData.categoriesTreeReady, copy: copy.adsCopy });
+  const adsData = useHomeAdsData(settings, { copy: copy.adsCopy });
 
   const accordionVisibleCap = useMemo(
     () => Math.max(HOME_ACCORDION_LIMIT, adsData.feedItems.length),
@@ -39,8 +39,8 @@ export function useHomeBackendViewModel(copy: HomeBackendCopy): HomeBackendViewM
     copy,
   ]);
 
-  const isInitialLoading =
-    categoriesData.isLoadingAny || !categoriesData.categoriesTreeReady || adsData.isLoadingAny;
+  const hasCriticalContent = vm.featuredItems.length > 0 || vm.recommendationsItems.length > 0;
+  const isInitialLoading = adsData.isLoadingAny && !hasCriticalContent;
   const isFetching = categoriesData.isFetchingAny || adsData.isFetchingAny;
 
   const isAllEmpty =

@@ -49,7 +49,6 @@ const baseVm: ContactsViewModel = {
     ],
   },
   mapCaption: 'Карта',
-  useYandexMap: false,
 };
 
 describe('ContactsContent', () => {

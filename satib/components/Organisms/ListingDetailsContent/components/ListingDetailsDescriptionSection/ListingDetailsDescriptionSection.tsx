@@ -4,6 +4,7 @@ import { useTheme } from '@shopify/restyle';
 
 import { AppImage } from '@/components/Molecules/AppImage';
 import { Typography } from '@/components/Typography';
+import { withRuntimeSafeBlock } from '@/core/runtime';
 import type { AppRestyleTheme } from '@/theme';
 import { parseDescriptionSegments, truncateDescriptionSegments } from '@/utils/parseDescriptionSegments';
 import { s, vs } from '@/utils/scale';
@@ -33,7 +34,7 @@ type Props = {
   headerAction?: ListingDetailsSectionHeaderAction;
 };
 
-export const ListingDetailsDescriptionSection = memo(function ListingDetailsDescriptionSection({
+const ListingDetailsDescriptionSectionBase = memo(function ListingDetailsDescriptionSection({
   sectionTitle,
   emptyDescription,
   expandLabel,
@@ -136,3 +137,10 @@ export const ListingDetailsDescriptionSection = memo(function ListingDetailsDesc
     </View>
   );
 });
+
+export const ListingDetailsDescriptionSection = withRuntimeSafeBlock(
+  ListingDetailsDescriptionSectionBase,
+  {
+    blockName: 'ListingDetailsDescriptionSection',
+  }
+);

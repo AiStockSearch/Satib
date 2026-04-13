@@ -1,5 +1,5 @@
 export type AuthCountryOption = {
-  id: 'uz' | 'ru' | 'kz';
+  id: 'uz' | 'ru' | 'kz' | 'tj';
   title: string;
   dialCode: string;
   lang: 'uz' | 'ru';

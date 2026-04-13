@@ -1,7 +1,7 @@
 import type { FamousSearchQuery } from '@/core/datastore/types';
 import type { ListingWizardCategorySegment } from '@/features/listing-wizard';
 
-export type MapSource = 'list' | 'geolocation' | 'yandex' | 'webview';
+export type MapSource = 'list' | 'geolocation' | 'webview';
 
 export type SearchFilterPayload = {
   category: string;
@@ -165,7 +165,7 @@ export function normalizeFilterPayload(
       },
       exchangeEnabled: Boolean(payload.exchangeEnabled),
       mapSource:
-        mapSource === 'geolocation' || mapSource === 'yandex' || mapSource === 'webview'
+        mapSource === 'geolocation' || mapSource === 'webview'
           ? mapSource
           : 'list',
       mapPoint:

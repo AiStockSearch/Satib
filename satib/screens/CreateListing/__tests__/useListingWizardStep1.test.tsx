@@ -4,7 +4,7 @@ import * as ExpoLocation from 'expo-location';
 import type { ListingWizardLocation } from '@/features/listing-wizard';
 import { requestUserGeolocation } from '@/utils/requestUserGeolocation';
 
-import { useListingWizardStep1 } from '../hooks/useListingWizardStep1';
+import { __resetOsmReverseCacheForTests, useListingWizardStep1 } from '../hooks/useListingWizardStep1';
 
 jest.mock('@/utils/requestUserGeolocation', () => ({
   requestUserGeolocation: jest.fn(),
@@ -19,6 +19,10 @@ jest.mock('expo-location', () => ({
 const mockedRequestUserGeolocation = requestUserGeolocation as jest.MockedFunction<typeof requestUserGeolocation>;
 const mockedReverseGeocodeAsync = ExpoLocation.reverseGeocodeAsync as unknown as jest.MockedFunction<typeof ExpoLocation.reverseGeocodeAsync>;
 
+function getFetchMock(): jest.MockedFunction<typeof fetch> {
+  return global.fetch as unknown as jest.MockedFunction<typeof fetch>;
+}
+
 const EMPTY_LOCATION: ListingWizardLocation = {
   addressLabel: '',
   latitude: null,
@@ -28,6 +32,14 @@ const EMPTY_LOCATION: ListingWizardLocation = {
 describe('useListingWizardStep1', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    __resetOsmReverseCacheForTests();
+    if (typeof global.fetch !== 'function') {
+      (global as unknown as { fetch: typeof fetch }).fetch = jest.fn() as unknown as typeof fetch;
+    }
+    getFetchMock().mockResolvedValue({
+      ok: true,
+      json: async () => ({ display_name: 'Москва, Московский Кремль, Большая Никольская улица' }),
+    } as Response);
   });
 
   it('initializes searchQuery from draft addressLabel', () => {
@@ -153,7 +165,7 @@ describe('useListingWizardStep1', () => {
     expect(calls.some((a) => a.type === 'DRAFT_SET_LOCATION')).toBe(true);
   });
 
-  it('onMapPickCoordinate dispatches coords then label from reverse geocode', async () => {
+  it('onMapPickCoordinate dispatches coords then label from OSM reverse geocode', async () => {
     const dispatch = jest.fn();
     const { result } = renderHook(() => useListingWizardStep1(EMPTY_LOCATION, dispatch));
 
@@ -170,18 +182,142 @@ describe('useListingWizardStep1', () => {
       expect(dispatch).toHaveBeenCalledTimes(2);
     });
 
-    expect(mockedReverseGeocodeAsync).toHaveBeenCalled();
+    expect(getFetchMock()).toHaveBeenCalled();
     expect(dispatch).toHaveBeenNthCalledWith(2, {
       type: 'DRAFT_SET_LOCATION',
       location: {
-        addressLabel: 'Mock 41.5000, 69.2000',
+        addressLabel: 'Москва, Московский Кремль, Большая Никольская улица',
         latitude: 41.5,
         longitude: 69.2,
       },
     });
 
     await waitFor(() => {
-      expect(result.current.searchQuery).toBe('Mock 41.5000, 69.2000');
+      expect(result.current.searchQuery).toBe('Москва, Московский Кремль, Большая Никольская улица');
+    });
+  });
+
+  it('falls back to coordinate label when OSM reverse geocode fails', async () => {
+    getFetchMock().mockResolvedValue({
+      ok: false,
+      json: async () => ({}),
+    } as Response);
+    const dispatch = jest.fn();
+    const { result } = renderHook(() => useListingWizardStep1(EMPTY_LOCATION, dispatch));
+
+    act(() => {
+      result.current.onMapPickCoordinate(41.5, 69.2);
+    });
+
+    await waitFor(() => {
+      expect(dispatch).toHaveBeenCalledTimes(2);
+    });
+
+    expect(dispatch).toHaveBeenNthCalledWith(2, {
+      type: 'DRAFT_SET_LOCATION',
+      location: {
+        addressLabel: 'Точка: 41.500000, 69.200000',
+        latitude: 41.5,
+        longitude: 69.2,
+      },
+    });
+  });
+
+  it('falls back to expo reverse geocode when OSM does not return address', async () => {
+    getFetchMock().mockResolvedValue({
+      ok: false,
+      json: async () => ({}),
+    } as Response);
+    mockedReverseGeocodeAsync.mockResolvedValue([
+      {
+        city: 'Москва',
+        district: 'Тверской район',
+        street: 'Большая Никольская улица',
+        name: 'Московский Кремль',
+        postalCode: '109012',
+        region: 'Москва',
+        country: 'Россия',
+      } as ExpoLocation.LocationGeocodedAddress,
+    ]);
+
+    const dispatch = jest.fn();
+    const { result } = renderHook(() => useListingWizardStep1(EMPTY_LOCATION, dispatch));
+
+    act(() => {
+      result.current.onMapPickCoordinate(55.7558, 37.6176);
+    });
+
+    await waitFor(() => {
+      expect(dispatch).toHaveBeenCalledTimes(2);
+    });
+
+    expect(dispatch).toHaveBeenNthCalledWith(2, {
+      type: 'DRAFT_SET_LOCATION',
+      location: {
+        addressLabel: 'Москва, Тверской район, Большая Никольская улица, Московский Кремль, 109012, Москва, Россия',
+        latitude: 55.7558,
+        longitude: 37.6176,
+        cityName: 'Москва',
+        regionName: 'Москва',
+      },
+    });
+  });
+
+  it('uses OSM cache for repeated coordinates', async () => {
+    const dispatch = jest.fn();
+    const { result } = renderHook(() => useListingWizardStep1(EMPTY_LOCATION, dispatch));
+
+    act(() => {
+      result.current.onMapPickCoordinate(55.7558, 37.6176);
+    });
+
+    await waitFor(() => {
+      expect(dispatch).toHaveBeenCalledTimes(2);
+    });
+
+    act(() => {
+      result.current.onMapPickCoordinate(55.7558, 37.6176);
+    });
+
+    await waitFor(() => {
+      expect(dispatch).toHaveBeenCalledTimes(4);
+    });
+
+    expect(getFetchMock()).toHaveBeenCalledTimes(1);
+  });
+
+  it('sets cityName and regionName from OSM reverse geocode address fields', async () => {
+    getFetchMock().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        display_name: 'Арт-платформа, Москва, Россия',
+        address: {
+          city: 'Москва',
+          state: 'Москва',
+        },
+      }),
+    } as Response);
+
+    const dispatch = jest.fn();
+    const { result } = renderHook(() => useListingWizardStep1(EMPTY_LOCATION, dispatch));
+
+    act(() => {
+      result.current.onMapPickCoordinate(55.7593, 37.6152);
+    });
+
+    await waitFor(() => {
+      expect(dispatch).toHaveBeenCalledTimes(2);
+    });
+
+    expect(dispatch).toHaveBeenNthCalledWith(2, {
+      type: 'DRAFT_SET_LOCATION',
+      location: {
+        addressLabel: 'Арт-платформа, Москва, Россия',
+        latitude: 55.7593,
+        longitude: 37.6152,
+        cityName: 'Москва',
+        regionName: 'Москва',
+      },
     });
   });
 });

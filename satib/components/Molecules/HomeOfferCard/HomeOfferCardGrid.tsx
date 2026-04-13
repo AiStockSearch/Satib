@@ -13,6 +13,7 @@ import { ms, s, vs } from '@/utils/scale';
 import { HOME_OFFER_CARD_GRID_MIN_HEIGHT } from './homeOfferCardGrid.constants';
 import { deriveHomeOfferCardGridPromotionVm } from './homeOfferCardGridPresentation';
 import { HomeOfferPricePill } from './HomeOfferPricePill';
+import { withRuntimeSafeBlock } from '@/core/runtime';
 
 export type HomeOfferCardGridProps = {
   item: HomeSectionItem;
@@ -30,7 +31,7 @@ const fallbackImage = require('@/assets/images/playstore-icon.png');
 const FAVORITE_ADD_FALLBACK_A11Y_LABEL = 'Добавить в избранное';
 const FAVORITE_REMOVE_FALLBACK_A11Y_LABEL = 'Удалить из избранного';
 
-export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
+const HomeOfferCardGridBase = memo(function HomeOfferCardGrid({
   item,
   onPress,
   testID,
@@ -103,15 +104,17 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
     <View style={styles.cardGrid} testID={`${testID}-root`}>
       <View style={styles.outer}>
         <View style={styles.imageSpacer} />
+
         <View style={[styles.imageFrame, themed.frame]}>
+          
           <AppImage
             source={imageSource}
             fallbackSource={fallbackImage}
             containerStyle={[styles.imageContainer, themed.imageContainer]}
             imageStyle={styles.imageFlex}
             contentFit={!item.image ? 'contain' : 'cover'}
-          />
-        </View>
+            />
+            </View>
 
           {promoVm.showBadge ? (
             <View style={styles.badgePill}>
@@ -192,6 +195,10 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
   );
 });
 
+export const HomeOfferCardGrid = withRuntimeSafeBlock(HomeOfferCardGridBase, {
+  blockName: 'HomeOfferCardGrid',
+});
+
 const styles = StyleSheet.create({
   cardGrid: {
     overflow: 'visible',
@@ -211,6 +218,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     borderTopLeftRadius: s(8),
     borderTopRightRadius: s(8),
+    
   },
   imageFrame: {
     borderRadius: s(8),

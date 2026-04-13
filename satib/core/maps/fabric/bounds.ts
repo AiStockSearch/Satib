@@ -1,5 +1,4 @@
 import type { BoundingBox } from 'react-native-maps';
-import type { VisibleRegion } from 'react-native-yamap';
 import type { MapLatLngBounds } from './types';
 
 export function boundingBoxToBounds(box: BoundingBox): MapLatLngBounds {
@@ -12,16 +11,6 @@ export function boundingBoxToBounds(box: BoundingBox): MapLatLngBounds {
       latitude: box.southWest.latitude,
       longitude: box.southWest.longitude,
     },
-  };
-}
-
-export function visibleRegionToBounds(region: VisibleRegion): MapLatLngBounds {
-  const points = [region.bottomLeft, region.bottomRight, region.topLeft, region.topRight];
-  const lats = points.map((point) => point.lat);
-  const lngs = points.map((point) => point.lon);
-  return {
-    northEast: { latitude: Math.max(...lats), longitude: Math.max(...lngs) },
-    southWest: { latitude: Math.min(...lats), longitude: Math.min(...lngs) },
   };
 }
 

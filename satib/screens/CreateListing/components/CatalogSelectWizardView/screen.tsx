@@ -92,7 +92,7 @@ export function CatalogSelectWizardView(props: CatalogSelectWizardViewProps) {
         inputTestID='listing-wizard-step-0-title-input'
         status={titleStatus}
         errorText={titleErrorText}
-        inputProps={{ multiline: true, textAlignVertical: 'top' }}
+        inputProps={{ multiline: true, textAlignVertical: 'top', blurOnSubmit: true, returnKeyType: 'done' }}
         inputRowStyle={styles.titleInputRow}
         inputStyle={styles.titleInput}
       />

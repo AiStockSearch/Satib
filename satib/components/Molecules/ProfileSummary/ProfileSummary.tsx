@@ -4,8 +4,10 @@ import { StyleSheet, Text as RNText, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
 import { Typography } from '@/components/Typography';
+import { FONT_FAMILY } from '@/constants/fontFamily';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
+import { withRuntimeSafeBlock } from '@/core/runtime';
 
 import type { ProfileSummaryProps } from './ProfileSummary.types';
 
@@ -40,7 +42,7 @@ function createProfileSummaryStyles(colors: AppRestyleTheme['colors']) {
     ratingText: {
       fontSize: ms(14),
       lineHeight: vs(16),
-      fontFamily: 'Inter',
+      fontFamily: FONT_FAMILY.interRegular,
     },
     ratingValue: {
       color: colors.profileRatingValue,
@@ -75,7 +77,7 @@ function createProfileSummaryStyles(colors: AppRestyleTheme['colors']) {
   });
 }
 
-export const ProfileSummary = memo(function ProfileSummary({
+const ProfileSummaryBase = memo(function ProfileSummary({
   name,
   rating,
   reviewsCount,
@@ -140,4 +142,8 @@ export const ProfileSummary = memo(function ProfileSummary({
       </View>
     </View>
   );
+});
+
+export const ProfileSummary = withRuntimeSafeBlock(ProfileSummaryBase, {
+  blockName: 'ProfileSummary',
 });

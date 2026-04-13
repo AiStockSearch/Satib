@@ -20,14 +20,14 @@ export const NOT_FOUND_FOOTER_LINKS: ReadonlyArray<NotFoundFooterLinkItem> = [
     key: 'telegram',
     href: TELEGRAM_HREF,
     testID: 'not-found-footer-telegram-link',
-    icon: require('../assets/images/not-found/telegram.png'),
-    overlayIcon: require('../assets/images/not-found/telegram_overlay.png'),
+    icon: require('../assets/images/icon.png'),
+    overlayIcon: require('../assets/images/icon.png'),
   },
   {
     key: 'instagram',
     href: INSTAGRAM_HREF,
     testID: 'not-found-footer-instagram-link',
-    icon: require('../assets/images/not-found/instagram.png'),
+    icon: require('../assets/images/icon.png'),
   },
 ] as const;
 

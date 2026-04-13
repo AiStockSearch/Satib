@@ -1,9 +1,9 @@
 import type { I18n } from '@lingui/core';
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import React, { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@shopify/restyle';
 
@@ -14,6 +14,7 @@ import { buildBonusLabel, buildPayLabel, formatSumAmount } from '@/components/Mo
 import { APP_ROUTER } from '@/constants/ROUTER';
 import type { AppStackParamList } from '@/navigation/types';
 import type { AppRestyleTheme } from '@/theme';
+import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
 
 import { PAID_SERVICES_DEFAULT_PACKAGE_ID, PAID_SERVICES_MOCK_PACKAGES } from './domain/paidServicesMockPackages';
 import { PAID_SERVICES_DEFAULT_PROMOTION_ID, PAID_SERVICES_MOCK_PROMOTIONS } from './domain/paidServicesMockPromotions';
@@ -100,6 +101,7 @@ export function PaidServicesScreen() {
   const { i18n } = useLingui();
   const { colors } = useTheme<AppRestyleTheme>();
   const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
+  const { hideBottomTabs, showBottomTabs } = useBottomTabsVisibility();
   const insets = useSafeAreaInsets();
 
   const [mainTab, setMainTab] = useState<PaidServicesMainTabId>('packages');
@@ -111,6 +113,13 @@ export function PaidServicesScreen() {
   /** Демо: переключатель бонусов только в UI; сумма к оплате не пересчитывается (нет интеграции). */
   const [bonusEnabled, setBonusEnabled] = useState(true);
   const payInFlightRef = useRef(false);
+
+  useFocusEffect(
+    useCallback(() => {
+      hideBottomTabs();
+      return () => showBottomTabs();
+    }, [hideBottomTabs, showBottomTabs]),
+  );
 
   const selectedPackage = useMemo(
     () => PAID_SERVICES_MOCK_PACKAGES.find((p) => p.id === selectedPackageId) ?? PAID_SERVICES_MOCK_PACKAGES[1],

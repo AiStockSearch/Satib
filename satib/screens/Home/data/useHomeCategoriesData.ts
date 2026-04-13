@@ -30,7 +30,7 @@ export function useHomeCategoriesData(settings: SatibRuntimeSettings): HomeCateg
       }),
     retry: 1,
     staleTime: 2 * 60 * 60 * 1000,
-    gcTime: 0 * 60 * 60 * 1000,
+    gcTime: 2 * 60 * 60 * 1000,
   });
 
   const topCategories = useMemo(() => {
@@ -44,8 +44,8 @@ export function useHomeCategoriesData(settings: SatibRuntimeSettings): HomeCateg
     enabled: topCategories.length > 0,
     queryFn: async () => topCategories.map((category, idx) => buildHomeCategory({ category, idx, backendTitle: category.title })),
     retry: 1,
-    staleTime: 60_000,
-    gcTime: 30 * 60_000,
+    staleTime: 30 * 60_000,
+    gcTime: 2 * 60 * 60 * 1000,
   });
 
   const categories = categoriesOffersQuery.data ?? [];

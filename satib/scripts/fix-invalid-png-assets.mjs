@@ -2,24 +2,29 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const PNG_1X1_TRANSPARENT_BASE64 =
-  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO2Z9XcAAAAASUVORK5CYII=';
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR42mNgAAIAAAUAAen63NgAAAAASUVORK5CYII=';
 
 const targets = [
-  'assets/images/not-found/instagram.png',
+  'assets/images/not-found/Instagram.png',
   'assets/images/not-found/telegram.png',
-  'assets/images/not-found/menu.png',
-  'assets/images/not-found/ellipse2579.png',
-  'assets/images/not-found/ellipse33.png',
-  'assets/images/not-found/union.png',
-  'assets/images/not-found/telegram_overlay.png',
-  'assets/images/not-found/search.png',
 ].map((p) => resolve(process.cwd(), p));
 
-const fallbackPng = Buffer.from(PNG_1X1_TRANSPARENT_BASE64, 'base64');
+const fallbackPngFromBase64 = Buffer.from(PNG_1X1_TRANSPARENT_BASE64, 'base64');
+const fallbackSourceCandidates = [
+  resolve(process.cwd(), 'assets/images/not-found/telegram.png'),
+  resolve(process.cwd(), 'assets/images/not-found/Instagram.png'),
+  resolve(process.cwd(), 'assets/images/not-found/illustration_404.png'),
+];
+
+const fallbackSourcePath = fallbackSourceCandidates.find(
+  (candidatePath) => existsSync(candidatePath) && readFileSync(candidatePath).length > 100
+);
+const fallbackPng = fallbackSourcePath ? readFileSync(fallbackSourcePath) : fallbackPngFromBase64;
 
 for (const filePath of targets) {
   if (!existsSync(filePath)) {
-    console.log(`[postinstall] skip missing asset: ${filePath}`);
+    writeFileSync(filePath, fallbackPng);
+    console.log(`[postinstall] created missing png asset: ${filePath}`);
     continue;
   }
 

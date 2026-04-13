@@ -1,8 +1,9 @@
-import React, { memo, useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
 import { Typography } from '@/components/Typography';
+import { FONT_FAMILY } from '@/constants/fontFamily';
 import type { AppRestyleTheme } from '@/theme';
 
 import { s, vs } from '@/utils/scale';
@@ -21,10 +22,10 @@ export const HomeSectionHeader = memo(function HomeSectionHeader({ title }: Home
           marginBottom: vs(20),
         },
         title: {
-          fontFamily: 'Inter',
-          fontSize: 18,
+          fontFamily: FONT_FAMILY.interBold,
+          fontSize: 24,
           lineHeight: 26,
-          fontWeight: '600',
+          fontWeight: '700',
           color: theme.colors.foregroundRegular,
         },
       }),
@@ -33,7 +34,7 @@ export const HomeSectionHeader = memo(function HomeSectionHeader({ title }: Home
 
   return (
     <View style={styles.wrap} testID='home-section-header'>
-      <Typography weight='semibold' style={styles.title}>
+      <Typography weight='bold' style={styles.title}>
         {title}
       </Typography>
     </View>

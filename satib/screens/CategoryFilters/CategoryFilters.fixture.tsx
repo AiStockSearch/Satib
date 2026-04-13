@@ -36,7 +36,7 @@ const vm: CategoryFiltersViewModel = {
   ratingFromLabel: 'От',
   ratingToLabel: 'До',
   exchangeLabel: 'Товары на обмен',
-  chooseOnYandexMapLabel: 'Выбрать точку в Яндекс.Картах',
+  chooseOnYandexMapLabel: 'Выбрать точку на карте',
   chooseInWebViewMapLabel: 'Открыть карту в WebView',
   byGeolocationLabel: 'Определить по геолокации',
   selectedCategory: 'Моноблоки',
@@ -109,7 +109,7 @@ export default {
         onCategoryTreeRetry={() => undefined}
         diagonalOptions={DIAGONAL_OPTIONS}
         initialValues={initialValues}
-        pickedMap={{ lat: 55.7558, lng: 37.6173, address: 'Москва, центр', source: 'yandex' }}
+        pickedMap={{ lat: 55.7558, lng: 37.6173, address: 'Москва, центр', source: 'webview' }}
         onOpenMapPicker={() => undefined}
         onMapSourceSelected={() => undefined}
         onClose={() => undefined}

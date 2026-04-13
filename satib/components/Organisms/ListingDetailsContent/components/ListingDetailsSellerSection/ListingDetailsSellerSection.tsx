@@ -6,6 +6,7 @@ import { SvgXml } from 'react-native-svg';
 import { AppImage } from '@/components/Molecules/AppImage';
 import { ListingDetailsRatingStars } from '@/components/Molecules/ListingDetailsRatingStars';
 import { Typography } from '@/components/Typography';
+import { withRuntimeSafeBlock } from '@/core/runtime';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 
@@ -51,7 +52,7 @@ const svg = [
   },
 ] as const satisfies ReadonlyArray<{ key: 'lastSeenText' | 'replySpeedText'; svg: string }>;
 
-export const ListingDetailsSellerSection = memo(function ListingDetailsSellerSection({
+const ListingDetailsSellerSectionBase = memo(function ListingDetailsSellerSection({
   sectionTitle,
   ratingMissing,
   reviewsDefault,
@@ -181,5 +182,9 @@ export const ListingDetailsSellerSection = memo(function ListingDetailsSellerSec
       </View>
     </View>
   );
+});
+
+export const ListingDetailsSellerSection = withRuntimeSafeBlock(ListingDetailsSellerSectionBase, {
+  blockName: 'ListingDetailsSellerSection',
 });
 

@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
 import { Typography } from '@/components/Typography';
+import { withRuntimeSafeBlock } from '@/core/runtime';
 import type { AppRestyleTheme } from '@/theme';
 
 import type {
@@ -34,7 +35,7 @@ type Props = {
   readOnlyHint?: string;
 };
 
-export const ListingDetailsAskSection = memo(function ListingDetailsAskSection({
+const ListingDetailsAskSectionBase = memo(function ListingDetailsAskSection({
   questionTitle,
   existingChatSectionTitle,
   openExistingChatLabel,
@@ -101,4 +102,8 @@ export const ListingDetailsAskSection = memo(function ListingDetailsAskSection({
       {footer}
     </View>
   );
+});
+
+export const ListingDetailsAskSection = withRuntimeSafeBlock(ListingDetailsAskSectionBase, {
+  blockName: 'ListingDetailsAskSection',
 });

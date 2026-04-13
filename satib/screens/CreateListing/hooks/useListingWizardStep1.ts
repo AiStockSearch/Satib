@@ -37,6 +37,106 @@ function formatExpoReverseGeocode(address: Location.LocationGeocodedAddress): { 
   };
 }
 
+function normalizeAddress(value: string): string {
+  return value.replace(/\s+/g, ' ').trim();
+}
+
+const OSM_REVERSE_CACHE_TTL_MS = 5 * 60 * 1000;
+const osmReverseCache = new Map<string, { value: string; createdAtMs: number }>();
+
+function buildOsmReverseCacheKey(latitude: number, longitude: number): string {
+  return `${latitude.toFixed(6)}:${longitude.toFixed(6)}`;
+}
+
+export function __resetOsmReverseCacheForTests(): void {
+  osmReverseCache.clear();
+}
+
+type OsmReverseGeocodeResult = {
+  label: string;
+  cityName: string;
+  regionName: string;
+};
+
+function parseOsmAddressParts(payload: {
+  address?: {
+    city?: string;
+    town?: string;
+    village?: string;
+    municipality?: string;
+    county?: string;
+    state?: string;
+    region?: string;
+  };
+}): { cityName: string; regionName: string } {
+  const cityName = String(
+    payload.address?.city ??
+      payload.address?.town ??
+      payload.address?.village ??
+      payload.address?.municipality ??
+      payload.address?.county ??
+      ''
+  ).trim();
+  const regionName = String(payload.address?.state ?? payload.address?.region ?? '').trim();
+  return { cityName, regionName };
+}
+
+async function resolveAddressByCoordinatesFromOsm(
+  latitude: number,
+  longitude: number
+): Promise<OsmReverseGeocodeResult | null> {
+  const lat = Number.isFinite(latitude) ? latitude : 0;
+  const lng = Number.isFinite(longitude) ? longitude : 0;
+  const cacheKey = buildOsmReverseCacheKey(lat, lng);
+  const cached = osmReverseCache.get(cacheKey);
+  const now = Date.now();
+  if (cached && now - cached.createdAtMs < OSM_REVERSE_CACHE_TTL_MS) {
+    return { label: cached.value, cityName: '', regionName: '' };
+  }
+
+  const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(
+    lng
+  )}&accept-language=ru`;
+  try {
+    const response = await fetch(url, {
+      headers: {
+        Accept: 'application/json',
+      },
+    });
+    if (!response.ok) {
+      return null;
+    }
+    const data = (await response.json()) as {
+      display_name?: string;
+      address?: {
+        city?: string;
+        town?: string;
+        village?: string;
+        municipality?: string;
+        county?: string;
+        state?: string;
+        region?: string;
+      };
+    };
+    if (!data.display_name) {
+      return null;
+    }
+    const normalized = normalizeAddress(data.display_name);
+    if (normalized.length > 0) {
+      osmReverseCache.set(cacheKey, { value: normalized, createdAtMs: now });
+      const parsed = parseOsmAddressParts(data);
+      return {
+        label: normalized,
+        cityName: parsed.cityName,
+        regionName: parsed.regionName,
+      };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 export type UseListingWizardStep1Options = {
   onGeolocationFailed?: () => void;
 };
@@ -111,26 +211,36 @@ export function useListingWizardStep1(
   const applyReverseGeocode = useCallback(
     async (lat: number, lng: number) => {
       try {
-        // Реальный reverse geocode (expo-location). Если не удалось — fallback на mock port.
+        // Приоритет: OSM reverse geocode -> expo-location -> координаты.
         let label: string | null = null;
         let cityName = '';
         let regionName = '';
-        try {
-          const list = await Location.reverseGeocodeAsync({ latitude: lat, longitude: lng });
-          const first = list[0];
-          if (first) {
-            const formatted = formatExpoReverseGeocode(first);
-            if (formatted.label.trim().length > 0) label = formatted.label;
-            cityName = formatted.cityName;
-            regionName = formatted.regionName;
+        if (!label) {
+          const osm = await resolveAddressByCoordinatesFromOsm(lat, lng);
+          if (osm) {
+            label = osm.label;
+            cityName = osm.cityName;
+            regionName = osm.regionName;
           }
-        } catch {
-          // ignore → fallback below
         }
 
         if (!label) {
-          const r = await port.reverseGeocode(lat, lng);
-          if (r) label = r.formattedLabel;
+          try {
+            const list = await Location.reverseGeocodeAsync({ latitude: lat, longitude: lng });
+            const first = list[0];
+            if (first) {
+              const formatted = formatExpoReverseGeocode(first);
+              if (formatted.label.trim().length > 0) label = formatted.label;
+              cityName = formatted.cityName;
+              regionName = formatted.regionName;
+            }
+          } catch {
+            // ignore → fallback below
+          }
+        }
+
+        if (!label) {
+          label = `Точка: ${lat.toFixed(6)}, ${lng.toFixed(6)}`;
         }
 
         if (label) {
@@ -150,7 +260,7 @@ export function useListingWizardStep1(
         // сеть / отмена — оставляем координаты из предыдущего merge
       }
     },
-    [dispatch, port],
+    [dispatch],
   );
 
   const onMapPickCoordinate = useCallback(

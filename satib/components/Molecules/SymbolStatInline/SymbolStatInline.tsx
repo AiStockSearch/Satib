@@ -1,9 +1,10 @@
-import React, { memo, useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { SvgXml } from 'react-native-svg';
 
 import { Typography } from '@/components/Typography';
+import { FONT_FAMILY } from '@/constants/fontFamily';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
@@ -17,7 +18,7 @@ export const SymbolStatInline = memo(function SymbolStatInline({ icon, value }: 
         root: { flexDirection: 'row', alignItems: 'center', gap: s(2) },
         value: {
           color: theme.colors.advertisementListItemSecondary,
-          fontFamily: 'Inter',
+          fontFamily: FONT_FAMILY.interRegular,
           fontWeight: 'regular',
           fontSize: ms(14),
           lineHeight: vs(14),

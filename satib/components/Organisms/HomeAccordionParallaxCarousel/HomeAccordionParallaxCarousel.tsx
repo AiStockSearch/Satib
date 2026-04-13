@@ -5,6 +5,7 @@ import Carousel from 'react-native-reanimated-carousel';
 
 import { HomeAccordionCard } from '@/components/Molecules/HomeAccordionCard';
 import type { HomeAccordionCardItem } from '@/components/Molecules/HomeAccordionCard';
+import { withRuntimeSafeBlock } from '@/core/runtime';
 import { s, vs } from '@/utils/scale';
 
 const WIDTH_RATIO = [0.42, 0.42, 0.42] as const;
@@ -19,7 +20,7 @@ export type HomeAccordionParallaxCarouselProps = {
 
 export const HOME_ACCORDION_PARALLAX_CAROUSEL_MIN_HEIGHT = vs(205);
 
-export const HomeAccordionParallaxCarousel = memo(function HomeAccordionParallaxCarousel({
+const HomeAccordionParallaxCarouselBase = memo(function HomeAccordionParallaxCarousel({
   items,
   onPressItem,
   testID = 'home-accordion-parallax-carousel',
@@ -85,6 +86,10 @@ export const HomeAccordionParallaxCarousel = memo(function HomeAccordionParallax
       />
     </View>
   );
+});
+
+export const HomeAccordionParallaxCarousel = withRuntimeSafeBlock(HomeAccordionParallaxCarouselBase, {
+  blockName: 'HomeAccordionParallaxCarousel',
 });
 
 const styles = StyleSheet.create({

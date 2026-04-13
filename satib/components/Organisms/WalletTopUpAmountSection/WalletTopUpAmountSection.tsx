@@ -1,10 +1,11 @@
-import React, { memo, useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
 import { WalletAmountChip } from '@/components/Molecules/WalletAmountChip';
 import { WalletStepBadge } from '@/components/Molecules/WalletStepBadge';
 import { Typography } from '@/components/Typography';
+import { FONT_FAMILY } from '@/constants/fontFamily';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
@@ -53,7 +54,7 @@ function createWalletTopUpAmountSectionStyles(colors: AppRestyleTheme['colors'])
       color: colors.walletTopUpAmountInput,
       fontSize: ms(14),
       lineHeight: ms(18),
-      fontFamily: 'InterDisplay-Medium',
+      fontFamily: FONT_FAMILY.interDisplayMedium,
     },
     amountSuffix: {
       color: colors.walletTopUpAmountSuffix,

@@ -1,11 +1,8 @@
-import React, { memo, useCallback, useMemo } from 'react';
+import { memo, useCallback, useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
-import { getFloatingBottomTabClearance } from '@/components/AppBottomTabs/metrics';
-import { PaymentMethodModalScreen } from '@/components/Modal/PaymentMethodModal/PaymentMethodModal.screen';
-import { CtaButton } from '@/components/Molecules/CtaButton';
-import { SettingsFormCheckboxRow } from '@/components/Molecules/SettingsFormCheckboxRow';
+import { PaidServicesCheckoutFooter } from '@/components/Molecules/PaidServicesCheckoutFooter';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { AppHeader } from '@/wrapper/AppHeader';
@@ -22,29 +19,6 @@ export const PaidServicesView = memo(function PaidServicesView(props: PaidServic
     () =>
       StyleSheet.create({
         screen: { backgroundColor: props.screenBg },
-        footer: {
-          borderTopWidth: StyleSheet.hairlineWidth,
-          borderTopColor: theme.colors.settingsRowSeparator,
-          backgroundColor: theme.colors.settingsCardSurface,
-          paddingHorizontal: s(16),
-          paddingTop: vs(12),
-          paddingBottom: Math.max(getFloatingBottomTabClearance(props.bottomInset), vs(12)),
-        },
-        summaryRow: {
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          marginBottom: vs(10),
-        },
-        summaryLeft: {
-          color: theme.colors.foregroundRegular,
-          flex: 1,
-          marginRight: s(8),
-        },
-        summaryRight: {
-          color: theme.colors.foregroundRegular,
-          fontWeight: '700',
-        },
         termsLink: {
           marginTop: vs(4),
           marginBottom: vs(16),
@@ -59,7 +33,7 @@ export const PaidServicesView = memo(function PaidServicesView(props: PaidServic
           paddingBottom: vs(24),
         },
       }),
-    [props.bottomInset, props.screenBg, theme.colors],
+    [props.screenBg, theme.colors],
   );
 
   const renderRow = useCallback(
@@ -91,7 +65,7 @@ export const PaidServicesView = memo(function PaidServicesView(props: PaidServic
               promotionLabel={props.promotionTabLabel}
               onChange={props.onChangeMainTab}
             />
-            <Typography variant='heading2' weight='semibold' style={styles.sectionTitle}>
+            <Typography weight='semibold' style={styles.sectionTitle}>
               {props.sectionTitle}
             </Typography>
             {props.rows.map(renderRow)}
@@ -102,35 +76,19 @@ export const PaidServicesView = memo(function PaidServicesView(props: PaidServic
               </Typography>
             </Pressable>
           </ScrollView>
-          <View style={themed.footer}>
-            <View style={themed.summaryRow}>
-              <Typography variant='body' weight='medium' style={themed.summaryLeft}>
-                {props.footerSummaryLeft}
-              </Typography>
-              <Typography variant='body' weight='bold' style={themed.summaryRight}>
-                {props.footerTotalFormatted}
-              </Typography>
-            </View>
-            <CtaButton
-              testID='paid-services-proceed'
-              label={props.proceedLabel}
-              onPress={props.onPressProceed}
-              variant='primarySolid'
-              size='m'
-              disabled={props.proceedDisabled}
-            />
-            <View style={styles.checkboxWrap}>
-              <SettingsFormCheckboxRow
-                testID='paid-services-terms-checkbox'
-                label={props.termsCheckboxLabel}
-                checked={props.termsAccepted}
-                onToggle={props.onToggleTerms}
-              />
-            </View>
-          </View>
+          <PaidServicesCheckoutFooter
+            bottomInset={props.bottomInset}
+            footerSummaryLeft={props.footerSummaryLeft}
+            footerTotalFormatted={props.footerTotalFormatted}
+            proceedLabel={props.proceedLabel}
+            proceedDisabled={props.proceedDisabled}
+            onPressProceed={props.onPressProceed}
+            termsCheckboxLabel={props.termsCheckboxLabel}
+            termsAccepted={props.termsAccepted}
+            onToggleTerms={props.onToggleTerms}
+          />
         </View>
       </View>
-      <PaymentMethodModalScreen {...props.paymentSheet} />
     </>
   );
 });
@@ -147,8 +105,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     marginBottom: vs(12),
-  },
-  checkboxWrap: {
-    marginTop: vs(12),
+    fontSize: ms(22),
+    lineHeight: vs(28),
   },
 });

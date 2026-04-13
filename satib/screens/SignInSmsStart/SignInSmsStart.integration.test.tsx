@@ -80,6 +80,30 @@ describe('SignInSmsStart (integration)', () => {
     expect(nav.navigate).toHaveBeenCalledWith('SignInSmsConfirm', expect.objectContaining({ phone: '+79991234567' }));
   });
 
+  it('submits full phone with +992 after selecting Tajikistan', () => {
+    const nav = { navigate: jest.fn() };
+    mockStartSms.mutate.mockImplementation((_input: unknown, opts?: { onSuccess?: () => void }) => opts?.onSuccess?.());
+
+    const { getByTestId } = renderWithRestyle(
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      <LinguiProvider>
+        <SignInSmsStartConnected navigation={nav as any} route={{ params: undefined } as any} />
+      </LinguiProvider>
+    );
+
+    fireEvent.press(getByTestId('signInSmsStart.phoneField.countryButton'));
+    fireEvent.press(getByTestId('auth-flag-modal.option.tj'));
+
+    fireEvent.changeText(getByTestId('signInSmsStart.phoneField.input'), '901234567');
+    fireEvent.press(getByTestId('signInSmsStart.submitButton'));
+
+    expect(mockStartSms.mutate).toHaveBeenCalledWith(
+      { phone: '+992901234567' },
+      expect.objectContaining({ onSuccess: expect.any(Function) })
+    );
+    expect(nav.navigate).toHaveBeenCalledWith('SignInSmsConfirm', expect.objectContaining({ phone: '+992901234567' }));
+  });
+
   it('submits register flow via register mutation and navigates with mode=register', () => {
     const nav = { navigate: jest.fn() };
     mockRegisterSms.mutate.mockImplementation((_input: unknown, opts?: { onSuccess?: () => void }) => opts?.onSuccess?.());

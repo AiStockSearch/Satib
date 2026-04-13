@@ -1,20 +1,7 @@
 import React, { forwardRef, memo } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 import MapView, { type MapPressEvent, type Region } from 'react-native-maps';
-import YaMap from 'react-native-yamap';
-
-export type CategoryFiltersMapPickerMapEngineRef = YaMap | MapView;
-
-type YandexBranchProps = {
-  mode: 'yandex';
-  testID?: string;
-  style: StyleProp<ViewStyle>;
-  markerLat: number;
-  markerLng: number;
-  onYandexMapPress: (event: { nativeEvent: { lat: number; lon: number } }) => void;
-  onMapIdle?: () => void;
-  children: React.ReactNode;
-};
+export type CategoryFiltersMapPickerMapEngineRef = MapView;
 
 type RnmBranchProps = {
   mode: 'react-native-maps';
@@ -28,7 +15,7 @@ type RnmBranchProps = {
   children: React.ReactNode;
 };
 
-export type CategoryFiltersMapPickerMapEngineProps = YandexBranchProps | RnmBranchProps;
+export type CategoryFiltersMapPickerMapEngineProps = RnmBranchProps;
 
 /**
  * Свитч движка карты: Яндекс или react-native-maps.
@@ -38,31 +25,6 @@ const CategoryFiltersMapPickerMapEngineInner = forwardRef<
   CategoryFiltersMapPickerMapEngineRef | null,
   CategoryFiltersMapPickerMapEngineProps
 >(function CategoryFiltersMapPickerMapEngineInner(props, ref) {
-  if (props.mode === 'yandex') {
-    return (
-      <YaMap
-        ref={ref as React.Ref<YaMap>}
-        testID={props.testID}
-        style={props.style}
-        initialRegion={{
-          lat: props.markerLat,
-          lon: props.markerLng,
-          zoom: 14,
-        }}
-        onMapPress={props.onYandexMapPress}
-        onCameraPositionChangeEnd={
-          props.onMapIdle
-            ? () => {
-                props.onMapIdle?.();
-              }
-            : undefined
-        }
-      >
-        {props.children}
-      </YaMap>
-    );
-  }
-
   const onRegionChangeComplete = (_region: Region) => {
     props.onMapIdle?.();
   };

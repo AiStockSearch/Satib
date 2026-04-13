@@ -397,7 +397,7 @@
     "origin": [
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        179
+        188
       ]
     ],
     "translation": "{0} bonuses for this top-up!"
@@ -507,7 +507,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        290
+        294
       ]
     ],
     "translation": "998"
@@ -519,10 +519,23 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        286
+        290
       ]
     ],
     "translation": "0"
+  },
+  "TyVuX0": {
+    "message": "1 обложка",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        265
+      ]
+    ],
+    "translation": "",
+    "obsolete": true
   },
   "QFW07h": {
     "message": "1 объявление",
@@ -695,7 +708,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        144
+        169
       ]
     ],
     "translation": "Email"
@@ -723,7 +736,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        300
+        304
       ]
     ],
     "translation": "example@mail.com"
@@ -771,7 +784,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        253
+        256
       ]
     ],
     "translation": "MP4 · up to 67 sec · up to 1080p · auto-optimization"
@@ -795,7 +808,7 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        60
+        74
       ]
     ],
     "translation": "O'zbekcha"
@@ -831,7 +844,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        164
+        189
       ]
     ],
     "translation": "Push"
@@ -896,7 +909,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        154
+        179
       ]
     ],
     "translation": "SMS"
@@ -984,11 +997,11 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        222
+        212
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        310
+        314
       ]
     ],
     "translation": "Address"
@@ -1000,7 +1013,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        198
+        200
       ]
     ],
     "translation": "Address or place"
@@ -1024,7 +1037,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        148
+        150
       ]
     ],
     "translation": "Map Address"
@@ -1108,7 +1121,7 @@
     "origin": [
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        170
+        179
       ],
       [
         "screens/Profile/hooks/useProfileCustomText.ts",
@@ -1136,7 +1149,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        279
+        283
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -1156,7 +1169,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        257
+        260
       ]
     ],
     "translation": "Photo Library"
@@ -1168,7 +1181,7 @@
     "origin": [
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        160
+        169
       ],
       [
         "screens/Profile/hooks/useProfileCustomText.ts",
@@ -1368,7 +1381,7 @@
     "origin": [
       [
         "screens/SignInSmsConfirm/useSignInSmsConfirmFlow.ts",
-        145
+        126
       ]
     ],
     "translation": "Enter 4 digits"
@@ -1384,7 +1397,7 @@
     "origin": [
       [
         "screens/SignInSmsConfirm/useSignInSmsConfirmFlow.ts",
-        144
+        125
       ]
     ],
     "translation": "Enter the4-digit code sent to {0}"
@@ -1436,7 +1449,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        298
+        302
       ],
       [
         "screens/EditContacts/hooks/useEditContactsCustomText.ts",
@@ -1500,7 +1513,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        855
+        845
       ]
     ],
     "translation": "Enter the correct coordinates: latitude -90 to 90 and longitude -180 to 180."
@@ -1588,7 +1601,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        227
+        217
       ]
     ],
     "translation": "Type a city"
@@ -1600,11 +1613,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        171
+        173
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        269
+        273
       ]
     ],
     "translation": "Write at least <ph x=\"1\" type=\"1\">{0}</ph> characters"
@@ -1640,7 +1653,7 @@
     "origin": [
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        166
+        175
       ]
     ],
     "translation": "Enter the amount of replenishment:"
@@ -1704,7 +1717,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        254
+        257
       ]
     ],
     "translation": "video"
@@ -1751,7 +1764,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        619
+        609
       ]
     ],
     "translation": "Enable location services."
@@ -1791,7 +1804,7 @@
       ],
       [
         "screens/SignInSmsConfirm/useSignInSmsConfirmFlow.ts",
-        146
+        127
       ]
     ],
     "translation": "Log in"
@@ -1843,7 +1856,7 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        44
+        53
       ]
     ],
     "translation": "Opening hours 9:30 am - 4:00 pm"
@@ -1879,7 +1892,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        212
+        228
       ]
     ],
     "translation": "All saved searches will be deleted."
@@ -1931,7 +1944,7 @@
     "origin": [
       [
         "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
-        145
+        146
       ]
     ],
     "translation": "Login"
@@ -2039,7 +2052,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        213
+        216
       ]
     ],
     "translation": "Select One"
@@ -2067,7 +2080,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        235
+        238
       ]
     ],
     "translation": "Choose value"
@@ -2115,7 +2128,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        249
+        252
       ]
     ],
     "translation": "Please select at least 3 photos"
@@ -2155,7 +2168,7 @@
     "origin": [
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        167
+        176
       ]
     ],
     "translation": "Choose your top-up method"
@@ -2203,7 +2216,7 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        197
+        228
       ]
     ],
     "translation": "Select language"
@@ -2215,11 +2228,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        147
+        149
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        214
+        217
       ]
     ],
     "translation": "Select category"
@@ -2231,11 +2244,11 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        206
+        196
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        200
+        202
       ]
     ],
     "translation": "Selected point on the map"
@@ -2307,7 +2320,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        259
+        262
       ]
     ],
     "translation": "Video gallery"
@@ -2319,7 +2332,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        621
+        611
       ]
     ],
     "translation": "Location"
@@ -2371,7 +2384,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        208
+        198
       ],
       [
         "screens/ChatDialog/ChatDialog.connected.tsx",
@@ -2403,11 +2416,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        233
+        236
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        324
+        328
       ]
     ],
     "translation": "Yes"
@@ -2519,7 +2532,7 @@
     "origin": [
       [
         "screens/Payments/Payments.connected.tsx",
-        209
+        248
       ]
     ],
     "translation": "Valid until"
@@ -2595,7 +2608,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        230
+        233
       ]
     ],
     "translation": "There are no additional fields for this category."
@@ -2631,11 +2644,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        251
+        254
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        254
+        257
       ]
     ],
     "translation": "Add"
@@ -2667,7 +2680,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        252
+        255
       ]
     ],
     "translation": "Add a video review"
@@ -2679,7 +2692,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        170
+        172
       ]
     ],
     "translation": "Add at least 3 photos"
@@ -2731,7 +2744,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        327
+        331
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -2751,7 +2764,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        288
+        292
       ]
     ],
     "translation": "Contact price"
@@ -2763,7 +2776,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        221
+        211
       ]
     ],
     "translation": "Lon"
@@ -2835,7 +2848,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        145
+        170
       ]
     ],
     "translation": "Duplicate important email notifications"
@@ -2983,7 +2996,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        124
+        149
       ]
     ],
     "translation": "Loading channels"
@@ -3115,7 +3128,7 @@
       ],
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        219
+        209
       ],
       [
         "screens/ChatDialog/ChatDialog.connected.tsx",
@@ -3139,15 +3152,15 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        218
+        221
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        238
+        241
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        255
+        258
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -3171,7 +3184,7 @@
       ],
       [
         "screens/Payments/Payments.connected.tsx",
-        400
+        488
       ]
     ],
     "translation": "Closer"
@@ -3195,7 +3208,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        173
+        175
       ]
     ],
     "translation": "Fill in your contact details"
@@ -3207,7 +3220,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        165
+        167
       ]
     ],
     "translation": "Fill in the name and select a category"
@@ -3219,7 +3232,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        169
+        171
       ]
     ],
     "translation": "Fill in the required specifications"
@@ -3231,7 +3244,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        172
+        174
       ]
     ],
     "translation": "Fill in the price"
@@ -3304,11 +3317,11 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        257
+        273
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        266
+        282
       ]
     ],
     "translation": "Favorites"
@@ -3652,11 +3665,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        256
+        259
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        258
+        261
       ]
     ],
     "translation": "Cavity"
@@ -3668,7 +3681,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        118
+        143
       ]
     ],
     "translation": "Delivery Channels"
@@ -3680,10 +3693,22 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        190
+        224
       ]
     ],
     "translation": "Delivery channels are synchronized with the server. The categories below are only stored on this device."
+  },
+  "Cf6w0W": {
+    "message": "Карта временно недоступна. Используйте поиск адреса.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        204
+      ]
+    ],
+    "translation": "Map is temporarily unavailable. Use address search."
   },
   "6gMe85": {
     "message": "Карта недоступна",
@@ -3712,7 +3737,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        241
+        231
       ]
     ],
     "translation": "Map: Apple MapKit (react-native-maps)"
@@ -3724,15 +3749,15 @@
     "origin": [
       [
         "screens/MenuCategory/MenuCategory.connected.tsx",
-        93
+        134
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        123
+        154
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        127
+        158
       ]
     ],
     "translation": "Product Category Breakdown"
@@ -3744,7 +3769,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        177
+        202
       ]
     ],
     "translation": "Categories on the device"
@@ -3756,11 +3781,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        211
+        214
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        309
+        313
       ]
     ],
     "translation": "Category"
@@ -3772,7 +3797,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        227
+        243
       ]
     ],
     "translation": "Not specified"
@@ -3784,7 +3809,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        242
+        258
       ]
     ],
     "translation": "Category :"
@@ -3808,7 +3833,7 @@
     "origin": [
       [
         "screens/Payments/Payments.connected.tsx",
-        413
+        501
       ]
     ],
     "translation": "When operations appear, you will see them here"
@@ -3820,7 +3845,7 @@
     "origin": [
       [
         "screens/SignInSmsConfirm/useSignInSmsConfirmFlow.ts",
-        116
+        97
       ]
     ],
     "translation": "The code is sent"
@@ -3860,11 +3885,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        297
+        301
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        314
+        318
       ],
       [
         "screens/RequisitesSettings/useRequisitesSettingsFlow.ts",
@@ -3912,11 +3937,11 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        153
+        155
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        313
+        317
       ]
     ],
     "translation": "Contact Us"
@@ -3928,7 +3953,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        854
+        844
       ]
     ],
     "translation": "Co-ordinates"
@@ -3940,7 +3965,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        155
+        180
       ]
     ],
     "translation": "Short text notifications to your phone"
@@ -3952,7 +3977,7 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        62
+        76
       ]
     ],
     "translation": "Kazak"
@@ -4012,7 +4037,7 @@
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        41
+        50
       ],
       [
         "wrapper/AppHeader/AppHeader.tsx",
@@ -4040,7 +4065,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        226
+        216
       ],
       [
         "screens/EditContacts/hooks/useEditContactsCustomText.ts",
@@ -4048,7 +4073,7 @@
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        112
+        143
       ],
       [
         "screens/MenuLocation/MenuLocation.connected.tsx",
@@ -4080,7 +4105,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        250
+        253
       ]
     ],
     "translation": "Minimum size 200×200, .jpeg .jpg .heic .png formats, up to 20 MB"
@@ -4092,7 +4117,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        210
+        213
       ]
     ],
     "translation": "Minimum 16 characters"
@@ -4120,11 +4145,11 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        207
+        197
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        201
+        203
       ]
     ],
     "translation": "My Location"
@@ -4196,7 +4221,7 @@
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        165
+        174
       ],
       [
         "screens/PaidServices/PaidServices.connected.tsx",
@@ -4268,7 +4293,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        181
+        183
       ]
     ],
     "translation": "We'll review your listing and publish it after review."
@@ -4340,7 +4365,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        221
+        224
       ],
       [
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
@@ -4356,7 +4381,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        374
+        364
       ]
     ],
     "translation": "On the map in the area"
@@ -4412,7 +4437,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        274
+        290
       ]
     ],
     "translation": "Click ♡ on the listing you're interested in and we'll save it here"
@@ -4436,7 +4461,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        215
+        205
       ]
     ],
     "translation": "Click to expand"
@@ -4448,7 +4473,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        792
+        782
       ],
       [
         "screens/CreateListing/hooks/useListingWizardStepCtaVm.ts",
@@ -4472,7 +4497,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        308
+        312
       ]
     ],
     "translation": "Name"
@@ -4500,7 +4525,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        208
+        211
       ]
     ],
     "translation": "Listing title"
@@ -4512,7 +4537,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        214
+        204
       ]
     ],
     "translation": "Search"
@@ -4524,7 +4549,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        225
+        215
       ]
     ],
     "translation": "Find by pin"
@@ -4640,7 +4665,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        217
+        207
       ]
     ],
     "translation": "Billing city"
@@ -4668,7 +4693,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        188
+        222
       ],
       [
         "screens/Settings/Settings.connected.tsx",
@@ -4708,7 +4733,7 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        150
+        181
       ]
     ],
     "translation": "Our contacts"
@@ -4848,7 +4873,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        162
+        164
       ]
     ],
     "translation": "Data loading failed"
@@ -4860,7 +4885,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        130
+        155
       ]
     ],
     "translation": "Failed to load channels. Please check the network and try again."
@@ -4872,7 +4897,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        222
+        225
       ]
     ],
     "translation": "Failed to load categories."
@@ -4908,7 +4933,7 @@
     "origin": [
       [
         "screens/Payments/Payments.connected.tsx",
-        414
+        502
       ]
     ],
     "translation": "Failed to load payments"
@@ -4932,11 +4957,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        168
+        170
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        231
+        234
       ]
     ],
     "translation": "Failed to load specs"
@@ -4948,7 +4973,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        281
+        303
       ]
     ],
     "translation": "Failed to load media part"
@@ -4960,11 +4985,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        275
+        297
       ],
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        379
+        409
       ]
     ],
     "translation": "Failed to upload part of the photo. Your listing will still be saved."
@@ -4988,7 +5013,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        48
+        56
       ]
     ],
     "translation": "Failed to change notification settings."
@@ -5016,7 +5041,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        620
+        610
       ]
     ],
     "translation": "Unable to determine coordinates. Please try again."
@@ -5028,7 +5053,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        161
+        163
       ]
     ],
     "translation": "Your location couldn't be found."
@@ -5040,7 +5065,7 @@
     "origin": [
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        234
+        243
       ]
     ],
     "translation": "Failed to open payment"
@@ -5088,7 +5113,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        174
+        183
       ]
     ],
     "translation": "Failed to submit listing"
@@ -5192,7 +5217,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        213
+        247
       ]
     ],
     "translation": "Failed to save channel"
@@ -5312,7 +5337,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        252
+        274
       ],
       [
         "screens/Profile/hooks/useProfileCustomText.ts",
@@ -5328,7 +5353,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        251
+        273
       ]
     ],
     "translation": "Some photos are in an unsupported format. Select JPG/PNG/WebP"
@@ -5340,7 +5365,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        143
+        152
       ]
     ],
     "translation": "You can't add new photos without uploading media"
@@ -5376,11 +5401,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        234
+        237
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        325
+        329
       ]
     ],
     "translation": "No"
@@ -5432,7 +5457,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        229
+        219
       ]
     ],
     "translation": "No pictures"
@@ -5444,7 +5469,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        229
+        232
       ]
     ],
     "translation": "No specifications"
@@ -5468,11 +5493,11 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        533
+        523
       ],
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        579
+        569
       ]
     ],
     "translation": "No results found, refine your query"
@@ -5512,11 +5537,11 @@
       ],
       [
         "screens/Payments/Payments.connected.tsx",
-        254
+        303
       ],
       [
         "screens/Payments/Payments.connected.tsx",
-        263
+        312
       ]
     ],
     "translation": "New Blank"
@@ -5528,7 +5553,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        246
+        262
       ]
     ],
     "translation": "No new listings found"
@@ -5580,7 +5605,7 @@
     "origin": [
       [
         "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
-        87
+        88
       ]
     ],
     "translation": "Number not found. Switched to registration."
@@ -5592,11 +5617,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        301
+        305
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        316
+        320
       ],
       [
         "screens/RequisitesSettings/useRequisitesSettingsFlow.ts",
@@ -5604,7 +5629,7 @@
       ],
       [
         "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
-        148
+        149
       ]
     ],
     "translation": "Phone No."
@@ -5616,7 +5641,7 @@
     "origin": [
       [
         "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
-        111
+        112
       ]
     ],
     "translation": "The number is already registered. We switched to login."
@@ -5644,10 +5669,22 @@
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        145
+        176
       ]
     ],
     "translation": "WHO WE ARE"
+  },
+  "RGzetu": {
+    "translation": "Cover",
+    "message": "Обложка",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        265
+      ]
+    ]
   },
   "7vh7s2": {
     "message": "Обмен",
@@ -5656,7 +5693,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        280
+        284
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -5688,7 +5725,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        261
+        264
       ]
     ],
     "translation": "Processing…"
@@ -5700,7 +5737,7 @@
     "origin": [
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        176
+        185
       ]
     ],
     "translation": "Total Amount"
@@ -5744,7 +5781,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        189
+        191
       ]
     ],
     "translation": "The advertisement has been locked"
@@ -5756,7 +5793,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        180
+        182
       ]
     ],
     "translation": "Your listing has been updated and but is not live. The admin must approve it before it goes live."
@@ -5780,7 +5817,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        194
+        203
       ]
     ],
     "translation": "Your listing has been submitted for moderation"
@@ -5792,7 +5829,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        379
+        369
       ]
     ],
     "translation": "Listings"
@@ -5872,11 +5909,11 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        151
+        153
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        311
+        315
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -5908,7 +5945,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        268
+        272
       ]
     ],
     "translation": "Describe the details of your listing"
@@ -6040,7 +6077,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        211
+        201
       ]
     ],
     "translation": "Zoom Out"
@@ -6312,7 +6349,7 @@
       ],
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        209
+        199
       ],
       [
         "screens/ChatDialog/ChatDialog.connected.tsx",
@@ -6324,15 +6361,15 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        240
+        243
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        199
+        215
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        237
+        246
       ],
       [
         "screens/Profile/hooks/useProfileCustomText.ts",
@@ -6384,7 +6421,7 @@
     "origin": [
       [
         "screens/SignInSmsConfirm/useSignInSmsConfirmFlow.ts",
-        148
+        129
       ]
     ],
     "translation": "Send again"
@@ -6456,7 +6493,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        218
+        234
       ]
     ],
     "translation": "Clear"
@@ -6468,7 +6505,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        206
+        222
       ]
     ],
     "translation": "Clear all saved searches?"
@@ -6480,7 +6517,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        271
+        287
       ]
     ],
     "translation": "Clean search parameters"
@@ -6544,7 +6581,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        205
+        239
       ]
     ],
     "translation": "Update Error"
@@ -6560,19 +6597,19 @@
       ],
       [
         "screens/SignInSmsConfirm/useSignInSmsConfirmFlow.ts",
-        87
+        68
       ],
       [
         "screens/SignInSmsConfirm/useSignInSmsConfirmFlow.ts",
-        126
+        107
       ],
       [
         "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
-        159
+        160
       ],
       [
         "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
-        165
+        166
       ]
     ],
     "translation": "Error: please try again!"
@@ -6608,11 +6645,11 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        140
+        171
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        141
+        172
       ]
     ],
     "translation": "For Partners"
@@ -6624,7 +6661,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        248
+        251
       ]
     ],
     "translation": "Your first photo will be on the cover of your listing. Drag to reorder"
@@ -6664,7 +6701,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        205
+        195
       ]
     ],
     "translation": "Go to the city center"
@@ -6728,7 +6765,7 @@
     "origin": [
       [
         "screens/Payments/Payments.connected.tsx",
-        395
+        483
       ],
       [
         "screens/Profile/hooks/useProfileCustomText.ts",
@@ -6822,11 +6859,11 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        220
+        223
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        232
+        235
       ],
       [
         "screens/EditContacts/hooks/useEditContactsCustomText.ts",
@@ -6838,15 +6875,15 @@
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        236
+        245
       ],
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        131
+        156
       ],
       [
         "screens/Payments/Payments.connected.tsx",
-        416
+        504
       ],
       [
         "screens/Settings/Settings.connected.tsx",
@@ -6902,15 +6939,15 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        212
-      ],
-      [
-        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         215
       ],
       [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        218
+      ],
+      [
         "screens/MenuSubcategory/MenuSubcategory.connected.tsx",
-        85
+        141
       ]
     ],
     "translation": "Subcategorу"
@@ -6922,7 +6959,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        167
+        169
       ]
     ],
     "translation": "Please wait while the specs load"
@@ -6958,7 +6995,7 @@
     "origin": [
       [
         "screens/SignInSmsConfirm/useSignInSmsConfirmFlow.ts",
-        143
+        124
       ]
     ],
     "translation": "Acknowledgement"
@@ -7014,11 +7051,11 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        533
+        523
       ],
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        579
+        569
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -7042,7 +7079,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        199
+        201
       ]
     ],
     "translation": "Address lookup"
@@ -7054,7 +7091,7 @@
     "origin": [
       [
         "screens/Payments/Payments.connected.tsx",
-        73
+        93
       ]
     ],
     "translation": "Search active"
@@ -7066,7 +7103,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        213
+        203
       ]
     ],
     "translation": "Search for a City"
@@ -7078,7 +7115,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        224
+        214
       ]
     ],
     "translation": "Address Search"
@@ -7090,7 +7127,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        219
+        222
       ]
     ],
     "translation": "Search Directory Categories"
@@ -7114,7 +7151,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        212
+        202
       ]
     ],
     "translation": "Listing Search Items"
@@ -7174,7 +7211,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        236
+        239
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -7242,7 +7279,7 @@
     "origin": [
       [
         "screens/Payments/Payments.connected.tsx",
-        412
+        500
       ]
     ],
     "translation": "No payments yet."
@@ -7270,7 +7307,7 @@
     "origin": [
       [
         "screens/MenuSubcategory/MenuSubcategory.connected.tsx",
-        46
+        67
       ]
     ],
     "translation": "Show properties"
@@ -7314,7 +7351,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        284
+        288
       ]
     ],
     "translation": "The Buyer will see the “Contract Price”. The price will be hidden."
@@ -7326,7 +7363,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        283
+        287
       ]
     ],
     "translation": "The buyer will see \"Exchange\". Details can be specified in the description."
@@ -7338,7 +7375,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        282
+        286
       ]
     ],
     "translation": "The buyer will see that you give the goods for free. No price is required."
@@ -7402,11 +7439,11 @@
     "origin": [
       [
         "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
-        150
+        151
       ],
       [
         "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
-        150
+        151
       ]
     ],
     "translation": "Get SMS"
@@ -7466,11 +7503,11 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        158
+        189
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        159
+        190
       ],
       [
         "screens/Profile/hooks/useProfileCustomText.ts",
@@ -7486,7 +7523,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        317
+        321
       ]
     ],
     "translation": "Satib Realty Help"
@@ -7510,23 +7547,23 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        182
+        184
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        191
+        193
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        227
+        236
       ],
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        207
+        241
       ],
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        215
+        249
       ],
       [
         "screens/RequisitesSettings/RequisitesSettings.connected.tsx",
@@ -7582,7 +7619,7 @@
     "origin": [
       [
         "screens/Payments/Payments.connected.tsx",
-        190
+        229
       ]
     ],
     "translation": "Manual Credit"
@@ -7594,7 +7631,7 @@
     "origin": [
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        225
+        234
       ]
     ],
     "translation": "Replenishment successful"
@@ -7606,7 +7643,7 @@
     "origin": [
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        178
+        187
       ]
     ],
     "translation": "Credit pack #%d"
@@ -7750,7 +7787,7 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        135
+        166
       ]
     ],
     "translation": "Terms of Service"
@@ -7762,7 +7799,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        154
+        156
       ]
     ],
     "translation": "Preview"
@@ -7802,7 +7839,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        210
+        200
       ]
     ],
     "translation": "Zoom In"
@@ -7830,15 +7867,15 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        237
+        240
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        239
+        242
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        310
+        326
       ],
       [
         "screens/MenuLocation/MenuLocation.connected.tsx",
@@ -7890,7 +7927,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        164
+        173
       ]
     ],
     "translation": "Please check the address and try again"
@@ -7902,7 +7939,7 @@
     "origin": [
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        226
+        235
       ]
     ],
     "translation": "Check balance"
@@ -7942,7 +7979,7 @@
     "origin": [
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        235
+        244
       ]
     ],
     "translation": "Please check your internet connection and try again."
@@ -7982,7 +8019,7 @@
     "origin": [
       [
         "screens/Payments/Payments.connected.tsx",
-        415
+        503
       ]
     ],
     "translation": "Check the network and tap Retry"
@@ -7994,7 +8031,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        328
+        332
       ]
     ],
     "translation": "Please check your connection and try again"
@@ -8287,7 +8324,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        617
+        607
       ]
     ],
     "translation": "Allow geolocation access in your device settings."
@@ -8299,11 +8336,11 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        216
+        206
       ],
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        218
+        208
       ]
     ],
     "translation": "DIST."
@@ -8355,7 +8392,7 @@
     "origin": [
       [
         "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
-        146
+        147
       ]
     ],
     "translation": "Registration"
@@ -8367,7 +8404,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        190
+        192
       ]
     ],
     "translation": "Editing is not available. Please contact support if you believe this is an error."
@@ -8395,7 +8432,7 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        311
+        327
       ]
     ],
     "translation": "Edit"
@@ -8407,7 +8444,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        223
+        213
       ]
     ],
     "translation": "Search Mode"
@@ -8552,7 +8589,7 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        58
+        72
       ]
     ],
     "translation": "Русский"
@@ -8764,7 +8801,7 @@
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        98
+        107
       ]
     ],
     "translation": "Coming Soon"
@@ -8872,11 +8909,11 @@
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        163
+        194
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        164
+        195
       ]
     ],
     "translation": "Maintenance Service"
@@ -8892,7 +8929,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        163
+        165
       ]
     ],
     "translation": "Select Category First"
@@ -8908,7 +8945,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        164
+        166
       ]
     ],
     "translation": "Please select the full category path first"
@@ -8956,7 +8993,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        248
+        264
       ]
     ],
     "translation": "Report new listings by email"
@@ -9032,11 +9069,11 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        244
+        260
       ],
       [
         "screens/Payments/Payments.connected.tsx",
-        396
+        484
       ]
     ],
     "translation": "Order By"
@@ -9060,7 +9097,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        228
+        244
       ]
     ],
     "translation": "Sorting not specified"
@@ -9088,7 +9125,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        260
+        276
       ]
     ],
     "translation": "Saved Searches"
@@ -9100,7 +9137,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        288
+        304
       ]
     ],
     "translation": "Save Search Settings"
@@ -9112,7 +9149,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        278
+        294
       ]
     ],
     "translation": "Save your search to quickly return to settings and get updates"
@@ -9156,7 +9193,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        208
+        198
       ]
     ],
     "translation": "Save spot"
@@ -9203,7 +9240,7 @@
         44
       ]
     ],
-    "translation": ""
+    "translation": "Urgent"
   },
   "Iusv43": {
     "message": "Срочноe",
@@ -9241,7 +9278,7 @@
       ],
       [
         "screens/Payments/Payments.connected.tsx",
-        255
+        304
       ]
     ],
     "translation": "Older"
@@ -9269,31 +9306,31 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        287
+        291
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        326
+        330
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        147
+        156
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        154
+        163
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        169
+        178
       ],
       [
         "screens/Payments/Payments.connected.tsx",
-        181
+        210
       ],
       [
         "screens/Payments/Payments.connected.tsx",
-        220
+        259
       ],
       [
         "screens/Profile/hooks/useProfileCustomText.ts",
@@ -9333,7 +9370,7 @@
     "origin": [
       [
         "screens/Payments/Payments.connected.tsx",
-        256
+        305
       ]
     ],
     "translation": "Amount: more"
@@ -9345,7 +9382,7 @@
     "origin": [
       [
         "screens/Payments/Payments.connected.tsx",
-        257
+        306
       ]
     ],
     "translation": "Amount less than"
@@ -9357,7 +9394,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        289
+        293
       ],
       [
         "screens/SignInPassword/SignInPassword.connected.tsx",
@@ -9441,11 +9478,11 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        233
+        223
       ],
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        504
+        494
       ]
     ],
     "translation": "Location"
@@ -9473,7 +9510,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        231
+        221
       ]
     ],
     "translation": "You can change the point on the map by tapping on the map."
@@ -9485,7 +9522,7 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        64
+        78
       ]
     ],
     "translation": "Тоҷикӣ"
@@ -9497,7 +9534,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        272
+        288
       ]
     ],
     "translation": "You currently have no favorite topics."
@@ -9509,7 +9546,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        276
+        292
       ]
     ],
     "translation": "You don't have any saved search"
@@ -9581,7 +9618,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        165
+        190
       ]
     ],
     "translation": "In-App Notifications"
@@ -9621,11 +9658,11 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        260
+        263
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        216
+        232
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
@@ -9717,7 +9754,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        204
+        220
       ]
     ],
     "translation": "Are you sure you want to delete the saved search?"
@@ -9805,11 +9842,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        166
+        168
       ],
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        163
+        172
       ]
     ],
     "translation": "Place Pin with Property Address"
@@ -9885,7 +9922,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        209
+        212
       ]
     ],
     "translation": "Enter a title. This is the title of your listing."
@@ -9929,7 +9966,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        281
+        285
       ]
     ],
     "translation": "Specify the price for 1 pc. If the exact price is not important, turn on the \"Contract price\"."
@@ -9981,7 +10018,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        217
+        220
       ]
     ],
     "translation": "Rectification"
@@ -9993,7 +10030,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        216
+        219
       ]
     ],
     "translation": "Category refinement"
@@ -10017,7 +10054,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        228
+        218
       ]
     ],
     "translation": "Filter map mode"
@@ -10045,7 +10082,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        251
+        254
       ]
     ],
     "translation": "photo"
@@ -10073,11 +10110,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        150
+        152
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        247
+        250
       ]
     ],
     "translation": "Photos"
@@ -10113,7 +10150,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        149
+        151
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -10129,11 +10166,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        278
+        282
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        312
+        316
       ]
     ],
     "translation": "Price"
@@ -10145,7 +10182,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        285
+        289
       ]
     ],
     "translation": "Price per Unit"
@@ -10157,7 +10194,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        152
+        154
       ]
     ],
     "translation": "Price & Contacts"
@@ -10317,7 +10354,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        220
+        210
       ]
     ],
     "translation": "Latitude"
@@ -10329,11 +10366,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        299
+        303
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        315
+        319
       ]
     ],
     "translation": "Email"
@@ -10393,7 +10430,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        210
+        226
       ]
     ],
     "translation": "This search query will be removed from the list."
@@ -10449,7 +10486,7 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        117
+        148
       ]
     ],
     "translation": "Language"
@@ -10461,7 +10498,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        249
+        239
       ]
     ],
     "translation": "Yandex.Maps is not available without a key — a spare card is shown."

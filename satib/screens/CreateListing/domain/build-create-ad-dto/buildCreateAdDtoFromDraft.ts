@@ -3,13 +3,19 @@ import type { ListingWizardDraft } from '@/features/listing-wizard';
 import type { AdsCurrencyDto, AdsMarketDto, AdsRegionDto, CreateAdDto, ResolveLocationResponseDto } from '@/api/ads';
 
 import { normalizeListingAttributesForAdsApi } from '../normalizeListingAttributesForAdsApi';
+import { resolveAdsRegionFromLocation, type RegionResolveSource } from '../resolve-ads-region';
+import { extractResolvedLocationFields } from '../resolve-location/extractResolvedLocationFields';
 
 export type BuildCreateAdDtoResult =
-  | { ok: true; payload: CreateAdDto }
+  | { ok: true; payload: CreateAdDto; regionResolveSource: RegionResolveSource }
   | {
       ok: false;
       reason: 'missing_category' | 'missing_location' | 'missing_city_name' | 'missing_country_code' | 'unknown_region';
+      regionResolveSource?: RegionResolveSource;
     };
+
+type SupportedCountryCode = 'UZ' | 'TJ' | 'RU' | 'KZ';
+const STRICT_REGION_COUNTRIES: SupportedCountryCode[] = ['UZ', 'TJ'];
 
 function parsePriceAmount(input: string): number | null {
   const trimmed = String(input).trim();
@@ -19,29 +25,7 @@ function parsePriceAmount(input: string): number | null {
 }
 
 export function regionCodeToRegionEnum(regionCode: string | null | undefined): AdsRegionDto | null {
-  const code = String(regionCode ?? '').trim().toLowerCase();
-  if (!code) return null;
-
-  // NOTE: this mapping is client-side heuristic until backend provides enum directly.
-  const map: Record<string, AdsRegionDto> = {
-    tashkent: 'TASHKENT',
-    tashkent_region: 'TASHKENT_REGION',
-    samarkand: 'SAMARKAND',
-    bukhara: 'BUKHARA',
-    namangan: 'NAMANGAN',
-    fergana: 'FERGANA',
-    andijan: 'ANDIJAN',
-    urgench: 'URGENCH',
-    nukus: 'NUKUS',
-    khorezm: 'KHOREZM',
-    karakalpakstan: 'KARAKALPAKSTAN',
-    jizzakh: 'JIZZAKH',
-    syrdarya: 'SYRDARYA',
-    surxondaryo: 'SURXONDARYO',
-    qashqadaryo: 'QASHQADARYO',
-    navoiy: 'NAVOIY',
-  };
-  return map[code] ?? null;
+  return resolveAdsRegionFromLocation({ regionCode, regionNameRu: null }).region;
 }
 
 function defaultCurrencyForMarket(market: AdsMarketDto): AdsCurrencyDto {
@@ -73,16 +57,28 @@ export function buildCreateAdDtoFromDraft(params: {
     return { ok: false, reason: 'missing_location' };
   }
 
-  const cityName = String(draft.location.cityName ?? '').trim();
+  const extracted = extractResolvedLocationFields(resolvedLocation);
+  const cityName = String(draft.location.cityName ?? '').trim() || extracted.cityNameRaw;
   if (!cityName) return { ok: false, reason: 'missing_city_name' };
-
-  const regionCode = resolvedLocation?.region_code ?? null;
-  const regionEnum = regionCodeToRegionEnum(regionCode);
-  if (!regionEnum) return { ok: false, reason: 'unknown_region' };
-
-  const countryCodeRaw = String(resolvedLocation?.country_code ?? '').trim().toUpperCase();
-  const countryCode = countryCodeRaw === 'UZ' || countryCodeRaw === 'TJ' ? (countryCodeRaw as 'UZ' | 'TJ') : null;
+  const countryCodeRaw = extracted.countryCodeRaw;
+  const countryCode =
+    countryCodeRaw === 'UZ' || countryCodeRaw === 'TJ' || countryCodeRaw === 'RU' || countryCodeRaw === 'KZ'
+      ? (countryCodeRaw as SupportedCountryCode)
+      : null;
   if (!countryCode) return { ok: false, reason: 'missing_country_code' };
+
+  const regionResolved = resolveAdsRegionFromLocation({
+    regionCode: extracted.regionCodeRaw,
+    regionNameRu: extracted.regionNameRuRaw,
+  });
+
+  const rawRegionCode = extracted.regionCodeRaw;
+  const fallbackRegionCode = extracted.regionNameRuRaw;
+  const locationRegionCode = regionResolved.region ?? (rawRegionCode || fallbackRegionCode);
+  const strictRegionRequired = STRICT_REGION_COUNTRIES.includes(countryCode);
+  if (!locationRegionCode || (strictRegionRequired && !regionResolved.region)) {
+    return { ok: false, reason: 'unknown_region', regionResolveSource: regionResolved.source };
+  }
 
   const price = parsePriceAmount(draft.priceAmount);
   const isNegotiable = Boolean(draft.options.negotiable);
@@ -95,7 +91,7 @@ export function buildCreateAdDtoFromDraft(params: {
     description: String(draft.description ?? '').trim(),
     categoryId,
     market,
-    region: regionEnum,
+    ...(regionResolved.region ? { region: regionResolved.region } : {}),
     isNegotiable: isNegotiable || undefined,
     isExchange: isExchange || undefined,
     isFree: isFree || undefined,
@@ -108,18 +104,18 @@ export function buildCreateAdDtoFromDraft(params: {
       address,
       lat,
       lng,
-      // OpenAPI: LocationInputDto.region_code is a region identifier from `/location/regions`.
-      // We map our resolved region into the same enum-like surface where possible.
-      region_code: regionEnum,
-      // OpenAPI: LocationInputDto.countryCode enum: UZ|TJ
+      // OpenAPI: LocationInputDto.region_code accepts provider region identifier.
+      // For UZ/TJ we prefer mapped enum surface, for RU/KZ keep provider value.
+      region_code: locationRegionCode,
+      // OpenAPI: LocationInputDto.countryCode enum: UZ|TJ|RU|KZ
       countryCode,
-      region_name: resolvedLocation?.region_name_ru ?? undefined,
+      region_name: extracted.regionNameRuRaw || undefined,
       address_raw: address,
       provider: 'front',
       manual_coord: false,
     },
   };
 
-  return { ok: true, payload };
+  return { ok: true, payload, regionResolveSource: regionResolved.source };
 }
 

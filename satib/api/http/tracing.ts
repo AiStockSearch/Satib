@@ -1,5 +1,15 @@
 import axios, { type AxiosInstance, type InternalAxiosRequestConfig } from 'axios';
-import { ConsoleLogger } from '@/core/logger';
+import {
+  ConsoleLogger,
+  createAppLogger,
+  createLoggerSinkFromILogger,
+  type AppLogger,
+} from '@/core/logger';
+import {
+  resolveHttpLogPayloadMode,
+  type HttpLogPayloadMode,
+  type HttpLogPayloadPolicy,
+} from '@/api/http/logPayloadPolicy';
 
 export type TraceableRequestConfig = InternalAxiosRequestConfig & {
   _didRetry?: boolean;
@@ -8,9 +18,12 @@ export type TraceableRequestConfig = InternalAxiosRequestConfig & {
 };
 
 let requestSeq = 0;
-const httpTraceLogger = new ConsoleLogger({
+const consoleLogger = new ConsoleLogger({
   debugEnabled: __DEV__,
   prefix: '[http]',
+});
+const httpTraceLogger: AppLogger = createAppLogger({
+  sinks: [createLoggerSinkFromILogger(consoleLogger)],
 });
 
 function nextRequestId(): number {
@@ -18,7 +31,24 @@ function nextRequestId(): number {
   return requestSeq;
 }
 
-function traceRequestStart(config: TraceableRequestConfig, scope: 'auth' | 'public'): void {
+function pickPayloadByMode(mode: HttpLogPayloadMode, data: unknown): unknown {
+  if (mode === 'none') return undefined;
+  if (mode === 'full') return data;
+  if (data == null || typeof data !== 'object') return data;
+  if (Array.isArray(data)) return `[array:${data.length}]`;
+  const result: Record<string, unknown> = {};
+  for (const key of Object.keys(data as Record<string, unknown>).slice(0, 10)) {
+    result[key] = '[present]';
+  }
+  return result;
+}
+
+function traceRequestStart(
+  config: TraceableRequestConfig,
+  scope: 'auth' | 'public',
+  logger: AppLogger = httpTraceLogger,
+  payloadPolicy?: HttpLogPayloadPolicy
+): void {
   const requestId = nextRequestId();
   const startedAt = Date.now();
   const method = (config.method ?? 'GET').toUpperCase();
@@ -29,7 +59,18 @@ function traceRequestStart(config: TraceableRequestConfig, scope: 'auth' | 'publ
   config._traceRequestId = requestId;
   config._traceStartedAt = startedAt;
 
-  httpTraceLogger.info('request.pending', {
+  const payloadMode = resolveHttpLogPayloadMode(url, payloadPolicy);
+
+  logger.logApiStart({
+    method,
+    urlKey: url,
+    requestId: String(requestId),
+    sensitive: payloadMode === 'full',
+    params: pickPayloadByMode(payloadMode, config.params),
+    body: pickPayloadByMode(payloadMode, config.data),
+  });
+
+  logger.info('request.pending', {
     scope,
     requestId,
     method,
@@ -39,7 +80,12 @@ function traceRequestStart(config: TraceableRequestConfig, scope: 'auth' | 'publ
   });
 }
 
-export function traceRequestSuccess(config: TraceableRequestConfig, status: number, scope: 'auth' | 'public'): void {
+export function traceRequestSuccess(
+  config: TraceableRequestConfig,
+  status: number,
+  scope: 'auth' | 'public',
+  logger: AppLogger = httpTraceLogger
+): void {
   const endedAt = Date.now();
   const startedAt = config._traceStartedAt ?? endedAt;
   const durationMs = endedAt - startedAt;
@@ -48,7 +94,15 @@ export function traceRequestSuccess(config: TraceableRequestConfig, status: numb
   const url = config.url ?? '';
   const fullUrl = `${baseUrl}${url}`;
 
-  httpTraceLogger.info('request.success', {
+  logger.logApiSuccess({
+    method,
+    urlKey: url,
+    requestId: config._traceRequestId ? String(config._traceRequestId) : undefined,
+    status,
+    durationMs,
+  });
+
+  logger.info('request.success', {
     scope,
     requestId: config._traceRequestId ?? null,
     method,
@@ -60,9 +114,20 @@ export function traceRequestSuccess(config: TraceableRequestConfig, status: numb
   });
 }
 
-export function traceRequestError(error: unknown, scope: 'auth' | 'public'): void {
+export function traceRequestError(
+  error: unknown,
+  scope: 'auth' | 'public',
+  logger: AppLogger = httpTraceLogger
+): void {
   if (!axios.isAxiosError(error)) {
-    httpTraceLogger.error('request.error', {
+    logger.logApiFail({
+      method: 'GET',
+      urlKey: 'unknown',
+      status: null,
+      durationMs: 0,
+      message: 'Unknown non-axios error',
+    });
+    logger.error('request.error', {
       scope,
       requestId: null,
       status: null,
@@ -93,7 +158,24 @@ export function traceRequestError(error: unknown, scope: 'auth' | 'public'): voi
         }
       : null;
 
-  httpTraceLogger.error('request.error', {
+  logger.logApiFail({
+    method,
+    urlKey: url,
+    requestId: config?._traceRequestId ? String(config._traceRequestId) : undefined,
+    status,
+    durationMs,
+    code: error.code ?? null,
+    message: error.message,
+    response: devApiHint ?? undefined,
+    error: {
+      name: error.name,
+      message: error.message,
+      stack: error.stack,
+    },
+    sensitive: true,
+  });
+
+  logger.error('request.error', {
     scope,
     requestId: config?._traceRequestId ?? null,
     method,
@@ -108,9 +190,18 @@ export function traceRequestError(error: unknown, scope: 'auth' | 'public'): voi
   });
 }
 
-export function installHttpTracing(client: AxiosInstance, scope: 'auth' | 'public'): void {
+export function installHttpTracing(
+  client: AxiosInstance,
+  scope: 'auth' | 'public',
+  deps?: { logger?: AppLogger; payloadPolicy?: HttpLogPayloadPolicy }
+): void {
   client.interceptors.request.use((config: InternalAxiosRequestConfig) => {
-    traceRequestStart(config as TraceableRequestConfig, scope);
+    traceRequestStart(
+      config as TraceableRequestConfig,
+      scope,
+      deps?.logger ?? httpTraceLogger,
+      deps?.payloadPolicy
+    );
     return config;
   });
 }
@@ -134,4 +225,3 @@ export function traceRefreshSkipped(fields: Record<string, unknown>): void {
 export function traceRequestSummary(fields: Record<string, unknown>): void {
   httpTraceLogger.info('request.summary', fields);
 }
-

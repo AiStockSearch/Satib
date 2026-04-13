@@ -4,12 +4,12 @@ import { AppImage } from '@/components/Molecules/AppImage';
 
 import { ms, s, vs } from '@/utils/scale';
 
-const imgSearch = require('../../assets/images/not-found/search.png');
-const imgMenu = require('../../assets/images/not-found/menu.png');
+const imgSearch = require('../../assets/images/icon.png');
+const imgMenu = require('../../assets/images/icon.png');
 
-const imgUnion = require('../../assets/images/not-found/union.png');
-const imgEllipse33 = require('../../assets/images/not-found/ellipse33.png');
-const imgEllipse2579 = require('../../assets/images/not-found/ellipse2579.png');
+const imgUnion = require('../../assets/images/icon.png');
+const imgEllipse33 = require('../../assets/images/icon.png');
+const imgEllipse2579 = require('../../assets/images/icon.png');
 
 export type NotFoundHeaderProps = {
   searchPlaceholder: string;

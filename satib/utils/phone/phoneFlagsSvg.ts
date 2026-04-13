@@ -28,10 +28,20 @@ const KZ_FLAG_SVG = `
 </svg>
 `.trim();
 
+const TJ_FLAG_SVG = `
+<svg width="30" height="20" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg">
+  <rect width="30" height="20" rx="3" fill="#FFFFFF"/>
+  <rect width="30" height="6.67" y="0" fill="#CE1126"/>
+  <rect width="30" height="6.66" y="13.34" fill="#239F40"/>
+  <path d="M15 9.2l0.95 1.9h2.1l-1.7 1.23l0.65 2.07L15 13.2l-2 1.2l0.65-2.07l-1.7-1.23h2.1z" fill="#F8C300"/>
+</svg>
+`.trim();
+
 const PHONE_FLAG_SVG_BY_ID: Record<PhoneCountry['id'], string> = {
   uz: UZ_FLAG_SVG,
   ru: RU_FLAG_SVG,
   kz: KZ_FLAG_SVG,
+  tj: TJ_FLAG_SVG,
 };
 
 export function getPhoneFlagSvg(countryId: PhoneCountry['id']): string {

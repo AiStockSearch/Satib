@@ -1,12 +1,14 @@
 import { View } from '@/components/Themed';
 import React from 'react';
 import { FlatList, RefreshControl } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 import { useLingui } from '@lingui/react';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { Pressable } from 'react-native';
 import { Typography } from '@/components/Typography';
 import { HomeOfferCardGrid } from '@/components/Molecules/HomeOfferCard';
 import type { HomeSectionItem } from '@/screens/Home/Home.types';
+import type { AppRestyleTheme } from '@/theme';
 import type { FavoritesViewModel } from '../Favorites.types';
 import type { FavoriteCardVM } from '../Favorites.types';
 import { favoritesContentStyles as styles } from './FavoritesContent.styles';
@@ -49,6 +51,8 @@ export const WrapperFlatList = ({
   footerSpace: StyleProp<ViewStyle>;
 }) => {
   const { i18n } = useLingui();
+  const theme = useTheme<AppRestyleTheme>();
+  const listBackgroundStyle = { backgroundColor: theme.colors.backgroundSurface } as const;
 
   if (vm.activeTab === 'favorites') {
     if (vm.favoriteItems.length === 0) {
@@ -63,6 +67,7 @@ export const WrapperFlatList = ({
     return (
       <FlatList
         key='favorites-grid'
+        style={listBackgroundStyle}
         extraData={i18n.locale}
         data={vm.favoriteItems}
         keyExtractor={(x) => x.id}
@@ -105,6 +110,7 @@ export const WrapperFlatList = ({
   return (
     <FlatList
       key='saved-searches-list'
+      style={listBackgroundStyle}
       extraData={i18n.locale}
       data={vm.savedSearchItems}
       keyExtractor={(x) => x.id}
@@ -114,14 +120,14 @@ export const WrapperFlatList = ({
         <SavedSearchCard item={item} onRemove={onRemoveSavedSearch} onPress={onPressSavedSearch} />
       )}
       ListFooterComponent={
-        <View style={styles.footer}>
+        <View style={[styles.footer, listBackgroundStyle]}>
           <Pressable
             accessibilityRole='button'
-            style={styles.clearButton}
+            style={[styles.clearButton, { backgroundColor: theme.colors.backgroundSurface }]}
             onPress={onClearSavedSearches}
             testID='saved-search-clear-all'
           >
-            <Typography variant='button' weight='semibold' style={styles.clearButtonText}>
+            <Typography variant='button' weight='semibold' style={{ color: theme.colors.foregroundSubdued }}>
               {vm.clearFiltersLabel}
             </Typography>
           </Pressable>

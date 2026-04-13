@@ -5,6 +5,7 @@ import { useLingui } from '@lingui/react';
 import { HomeOfferCardFeatured } from '@/components/Molecules/HomeOfferCard/HomeOfferCardFeatured';
 import { HomeSubcategoriesCarouselDots } from '@/components/Molecules/HomeSubcategoriesCarouselDots';
 import { homeSectionRowKey, type HomeSectionItem } from '@/screens/Home/Home.types';
+import { withRuntimeSafeBlock } from '@/core/runtime';
 import { s, vs } from '@/utils/scale';
 
 export type HomeFeaturedHorizontalProps = {
@@ -12,7 +13,7 @@ export type HomeFeaturedHorizontalProps = {
   onPressItem: ((item: HomeSectionItem) => void) | null;
 };
 
-export const HomeFeaturedHorizontal = memo(function HomeFeaturedHorizontal({
+const HomeFeaturedHorizontalBase = memo(function HomeFeaturedHorizontal({
   items,
   onPressItem,
 }: HomeFeaturedHorizontalProps) {
@@ -69,6 +70,10 @@ export const HomeFeaturedHorizontal = memo(function HomeFeaturedHorizontal({
       {dots}
     </View>
   );
+});
+
+export const HomeFeaturedHorizontal = withRuntimeSafeBlock(HomeFeaturedHorizontalBase, {
+  blockName: 'HomeFeaturedHorizontal',
 });
 
 const styles = StyleSheet.create({

@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { Keyboard } from 'react-native';
 
 import type {
   ListingWizardCategoryNode,
@@ -75,6 +76,7 @@ function ListingWizardCategoryPickersModals({
 }: ModalsProps) {
   const closeAfterPick = useCallback(
     (path: ListingWizardCategorySegment[]) => {
+      Keyboard.dismiss();
       onLeafPath(path);
       onRequestClose();
     },
@@ -151,6 +153,7 @@ export function ListingWizardCategoryPickersProvider({
 
   const tryOpen = useCallback(
     (slot: ListingWizardCategoryPickerSlot) => {
+      Keyboard.dismiss();
       if (!categoryTreeRoot || treeLoading || treeError) {
         return;
       }

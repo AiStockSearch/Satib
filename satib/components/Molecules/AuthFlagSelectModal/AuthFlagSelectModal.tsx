@@ -12,6 +12,7 @@ import type { AuthCountryOption, AuthFlagSelectModalProps } from './AuthFlagSele
 
 export const AUTH_COUNTRY_OPTIONS: AuthCountryOption[] = [
   { id: 'uz', title: 'Узбекистан', dialCode: '+998', lang: 'ru', flagEmoji: '🇺🇿' },
+  { id: 'tj', title: 'Таджикистан', dialCode: '+992', lang: 'ru', flagEmoji: '🇹🇯' },
   { id: 'ru', title: 'Россия', dialCode: '+7', lang: 'ru', flagEmoji: '🇷🇺' },
   { id: 'kz', title: 'Казахстан', dialCode: '+7', lang: 'ru', flagEmoji: '🇰🇿' },
 ];

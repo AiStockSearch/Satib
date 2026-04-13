@@ -88,7 +88,7 @@ describe('filesApi.uploadFile', () => {
     });
   });
 
-  it('ad-image: rejects url-only response (server must return id for photoOrder)', async () => {
+  it('ad-image: accepts url-only response (id surrogate = url)', async () => {
     mockPost.mockResolvedValueOnce({ status: 201, data: { url: 'https://cdn.example.com/ad-only-url.jpg' } } as any);
     const api = createFilesApi({ baseUrl: 'https://example.com' });
     await expect(
@@ -97,7 +97,10 @@ describe('filesApi.uploadFile', () => {
         mimeType: 'image/jpeg',
         target: { type: 'ad-image', adId: 'ad-1' },
       }),
-    ).rejects.toThrow('Upload response missing id');
+    ).resolves.toEqual({
+      id: 'https://cdn.example.com/ad-only-url.jpg',
+      url: 'https://cdn.example.com/ad-only-url.jpg',
+    });
   });
 
   it('infers mimeType from uri extension when missing', async () => {

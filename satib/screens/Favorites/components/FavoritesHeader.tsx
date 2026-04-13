@@ -25,6 +25,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: s(12),
     paddingTop: vs(14),
     paddingBottom: vs(8),
+    backgroundColor: 'transparent',
   },
   title: {
     textAlign: 'left',

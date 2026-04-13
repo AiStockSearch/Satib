@@ -397,7 +397,7 @@
     "origin": [
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        179
+        188
       ]
     ],
     "translation": "Осы үстеме үшін {0} бонустар!"
@@ -507,7 +507,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        290
+        294
       ]
     ],
     "translation": "+998…"
@@ -519,10 +519,23 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        286
+        290
       ]
     ],
     "translation": "0"
+  },
+  "TyVuX0": {
+    "message": "1 обложка",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        265
+      ]
+    ],
+    "translation": "",
+    "obsolete": true
   },
   "QFW07h": {
     "message": "1 объявление",
@@ -695,7 +708,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        144
+        169
       ]
     ],
     "translation": "Электрондық пошта:"
@@ -723,7 +736,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        300
+        304
       ]
     ],
     "translation": "example@mail.com"
@@ -771,7 +784,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        253
+        256
       ]
     ],
     "translation": "MP4 · 67 секундқа дейін · 1080p дейін · Автоматты оңтайландыру"
@@ -795,7 +808,7 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        60
+        74
       ]
     ],
     "translation": "O 'zbekcha"
@@ -831,7 +844,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        164
+        189
       ]
     ],
     "translation": "Push"
@@ -896,7 +909,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        154
+        179
       ]
     ],
     "translation": "SMS"
@@ -984,11 +997,11 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        222
+        212
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        310
+        314
       ]
     ],
     "translation": "Мекен-жайы"
@@ -1000,7 +1013,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        198
+        200
       ]
     ],
     "translation": "Мекенжай немесе орын"
@@ -1024,7 +1037,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        148
+        150
       ]
     ],
     "translation": "Картадағы мекен-жай"
@@ -1108,7 +1121,7 @@
     "origin": [
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        170
+        179
       ],
       [
         "screens/Profile/hooks/useProfileCustomText.ts",
@@ -1136,7 +1149,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        279
+        283
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -1156,7 +1169,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        257
+        260
       ]
     ],
     "translation": "Фотокітапхана"
@@ -1168,7 +1181,7 @@
     "origin": [
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        160
+        169
       ],
       [
         "screens/Profile/hooks/useProfileCustomText.ts",
@@ -1368,7 +1381,7 @@
     "origin": [
       [
         "screens/SignInSmsConfirm/useSignInSmsConfirmFlow.ts",
-        145
+        126
       ]
     ],
     "translation": "4 санды енгізіңіз"
@@ -1384,7 +1397,7 @@
     "origin": [
       [
         "screens/SignInSmsConfirm/useSignInSmsConfirmFlow.ts",
-        144
+        125
       ]
     ],
     "translation": "{0} мекенжайына жіберілген 4 таңбалы кодты енгізіңіз"
@@ -1436,7 +1449,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        298
+        302
       ],
       [
         "screens/EditContacts/hooks/useEditContactsCustomText.ts",
@@ -1500,7 +1513,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        855
+        845
       ]
     ],
     "translation": "Дұрыс координаттарды енгізіңіз: ендік -90-дан 90-ға дейін және бойлық -180-ден 180-ге дейін."
@@ -1588,7 +1601,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        227
+        217
       ]
     ],
     "translation": "Орналасқан жерді енгізіңіз"
@@ -1600,11 +1613,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        171
+        173
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        269
+        273
       ]
     ],
     "translation": "Кем дегенде 40 таңбаны енгізіңіз"
@@ -1640,7 +1653,7 @@
     "origin": [
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        166
+        175
       ]
     ],
     "translation": "Толтыру сомасын енгізіңіз"
@@ -1704,7 +1717,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        254
+        257
       ]
     ],
     "translation": "видео"
@@ -1751,7 +1764,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        619
+        609
       ]
     ],
     "translation": "Орналасу қызметтерін қосыңыз."
@@ -1791,7 +1804,7 @@
       ],
       [
         "screens/SignInSmsConfirm/useSignInSmsConfirmFlow.ts",
-        146
+        127
       ]
     ],
     "translation": "Кіру"
@@ -1843,7 +1856,7 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        44
+        53
       ]
     ],
     "translation": "Жұмыс уақыты 9:30 - 4:00"
@@ -1879,7 +1892,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        212
+        228
       ]
     ],
     "translation": "Барлық сақталған іздеулер жойылады."
@@ -1931,7 +1944,7 @@
     "origin": [
       [
         "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
-        145
+        146
       ]
     ],
     "translation": "Кіріс:"
@@ -2039,7 +2052,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        213
+        216
       ]
     ],
     "translation": "Таңдау"
@@ -2067,7 +2080,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        235
+        238
       ]
     ],
     "translation": "Мәнді таңдаңыз"
@@ -2115,7 +2128,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        249
+        252
       ]
     ],
     "translation": "Кем дегенде 3 фотосуретті таңдаңыз"
@@ -2155,7 +2168,7 @@
     "origin": [
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        167
+        176
       ]
     ],
     "translation": "Жоғарғы әдісті таңдаңыз"
@@ -2203,7 +2216,7 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        197
+        228
       ]
     ],
     "translation": "Тілді таңдау\n"
@@ -2215,11 +2228,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        147
+        149
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        214
+        217
       ]
     ],
     "translation": "Санатты таңдау"
@@ -2231,11 +2244,11 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        206
+        196
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        200
+        202
       ]
     ],
     "translation": "Картадан таңдалған нүкте"
@@ -2307,7 +2320,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        259
+        262
       ]
     ],
     "translation": "Бейне галереясы"
@@ -2319,7 +2332,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        621
+        611
       ]
     ],
     "translation": "Геолокация"
@@ -2371,7 +2384,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        208
+        198
       ],
       [
         "screens/ChatDialog/ChatDialog.connected.tsx",
@@ -2403,11 +2416,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        233
+        236
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        324
+        328
       ]
     ],
     "translation": "Иә"
@@ -2519,7 +2532,7 @@
     "origin": [
       [
         "screens/Payments/Payments.connected.tsx",
-        209
+        248
       ]
     ],
     "translation": "Жарамды болғанға дейін"
@@ -2595,7 +2608,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        230
+        233
       ]
     ],
     "translation": "Бұл санат үшін қосымша өрістер жоқ."
@@ -2631,11 +2644,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        251
+        254
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        254
+        257
       ]
     ],
     "translation": "Қосу"
@@ -2667,7 +2680,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        252
+        255
       ]
     ],
     "translation": "Бейне шолуды қосу"
@@ -2679,7 +2692,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        170
+        172
       ]
     ],
     "translation": "Кем дегенде 3 фотосурет қосыңыз"
@@ -2731,7 +2744,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        327
+        331
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -2751,7 +2764,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        288
+        292
       ]
     ],
     "translation": "Келісімшарт бағасы"
@@ -2763,7 +2776,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        221
+        211
       ]
     ],
     "translation": "Бойлығы"
@@ -2835,7 +2848,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        145
+        170
       ]
     ],
     "translation": "Маңызды электрондық пошта хабарландыруларын қайталаңыз"
@@ -2983,7 +2996,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        124
+        149
       ]
     ],
     "translation": "Арналар жүктелуде..."
@@ -3115,7 +3128,7 @@
       ],
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        219
+        209
       ],
       [
         "screens/ChatDialog/ChatDialog.connected.tsx",
@@ -3139,15 +3152,15 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        218
+        221
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        238
+        241
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        255
+        258
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -3171,7 +3184,7 @@
       ],
       [
         "screens/Payments/Payments.connected.tsx",
-        400
+        488
       ]
     ],
     "translation": "Жабу"
@@ -3195,7 +3208,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        173
+        175
       ]
     ],
     "translation": "Байланыс мәліметтеріңізді толтырыңыз"
@@ -3207,7 +3220,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        165
+        167
       ]
     ],
     "translation": "Атын толтырып, санатты таңдаңыз"
@@ -3219,7 +3232,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        169
+        171
       ]
     ],
     "translation": "Қажетті техникалық сипаттамаларды толтырыңыз"
@@ -3231,7 +3244,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        172
+        174
       ]
     ],
     "translation": "Баға толтырыңыз"
@@ -3304,11 +3317,11 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        257
+        273
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        266
+        282
       ]
     ],
     "translation": "Таңдаулылар"
@@ -3652,11 +3665,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        256
+        259
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        258
+        261
       ]
     ],
     "translation": "Камера"
@@ -3668,7 +3681,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        118
+        143
       ]
     ],
     "translation": "Жеткізу арналары"
@@ -3680,10 +3693,22 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        190
+        224
       ]
     ],
     "translation": "Жеткізу арналары сервермен синхрондалады. Төмендегі санаттар тек осы құрылғыда сақталады."
+  },
+  "Cf6w0W": {
+    "message": "Карта временно недоступна. Используйте поиск адреса.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        204
+      ]
+    ],
+    "translation": "Карта уақытша қолжетімсіз. Мекенжай іздеуді пайдаланыңыз."
   },
   "6gMe85": {
     "message": "Карта недоступна",
@@ -3712,7 +3737,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        241
+        231
       ]
     ],
     "translation": "Карта: Apple MapKit (реакциялық жергілікті карталар)"
@@ -3724,15 +3749,15 @@
     "origin": [
       [
         "screens/MenuCategory/MenuCategory.connected.tsx",
-        93
+        134
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        123
+        154
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        127
+        158
       ]
     ],
     "translation": "Санаттар"
@@ -3744,7 +3769,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        177
+        202
       ]
     ],
     "translation": "Құрылғыдағы санаттар"
@@ -3756,11 +3781,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        211
+        214
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        309
+        313
       ]
     ],
     "translation": "Санат"
@@ -3772,7 +3797,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        227
+        243
       ]
     ],
     "translation": "Ешқандай санат көрсетілмеген"
@@ -3784,7 +3809,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        242
+        258
       ]
     ],
     "translation": "Санаты:"
@@ -3808,7 +3833,7 @@
     "origin": [
       [
         "screens/Payments/Payments.connected.tsx",
-        413
+        501
       ]
     ],
     "translation": "Операциялар пайда болған кезде, сіз оларды осында көресіз"
@@ -3820,7 +3845,7 @@
     "origin": [
       [
         "screens/SignInSmsConfirm/useSignInSmsConfirmFlow.ts",
-        116
+        97
       ]
     ],
     "translation": "Код жіберілді"
@@ -3860,11 +3885,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        297
+        301
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        314
+        318
       ],
       [
         "screens/RequisitesSettings/useRequisitesSettingsFlow.ts",
@@ -3912,11 +3937,11 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        153
+        155
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        313
+        317
       ]
     ],
     "translation": "Байланыс"
@@ -3928,7 +3953,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        854
+        844
       ]
     ],
     "translation": "Координаттар"
@@ -3940,7 +3965,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        155
+        180
       ]
     ],
     "translation": "Телефоныңызға қысқаша мәтіндік хабарландырулар"
@@ -3952,7 +3977,7 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        62
+        76
       ]
     ],
     "translation": "идеал газ"
@@ -4012,7 +4037,7 @@
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        41
+        50
       ],
       [
         "wrapper/AppHeader/AppHeader.tsx",
@@ -4040,7 +4065,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        226
+        216
       ],
       [
         "screens/EditContacts/hooks/useEditContactsCustomText.ts",
@@ -4048,7 +4073,7 @@
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        112
+        143
       ],
       [
         "screens/MenuLocation/MenuLocation.connected.tsx",
@@ -4080,7 +4105,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        250
+        253
       ]
     ],
     "translation": "Минималды өлшемі 200×200, .jpeg .jpg .heic .png форматтары, 20 МБ дейін"
@@ -4092,7 +4117,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        210
+        213
       ]
     ],
     "translation": "Ең аз 16 таңба"
@@ -4120,11 +4145,11 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        207
+        197
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        201
+        203
       ]
     ],
     "translation": "Менің орналасқан жерім"
@@ -4196,7 +4221,7 @@
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        165
+        174
       ],
       [
         "screens/PaidServices/PaidServices.connected.tsx",
@@ -4268,7 +4293,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        181
+        183
       ]
     ],
     "translation": "Тізіміңізді қарап шығып, оны шолудан кейін жариялаймыз."
@@ -4340,7 +4365,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        221
+        224
       ],
       [
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
@@ -4356,7 +4381,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        374
+        364
       ]
     ],
     "translation": "Аймақтағы картада"
@@ -4412,7 +4437,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        274
+        290
       ]
     ],
     "translation": "Сізді қызықтыратын тізімді ♡ нұқыңыз және біз оны осында сақтаймыз"
@@ -4436,7 +4461,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        215
+        205
       ]
     ],
     "translation": "Кеңейту үшін басыңыз"
@@ -4448,7 +4473,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        792
+        782
       ],
       [
         "screens/CreateListing/hooks/useListingWizardStepCtaVm.ts",
@@ -4472,7 +4497,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        308
+        312
       ]
     ],
     "translation": "Атауы"
@@ -4500,7 +4525,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        208
+        211
       ]
     ],
     "translation": "Тізім тақырыбы"
@@ -4512,7 +4537,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        214
+        204
       ]
     ],
     "translation": "Іздеу"
@@ -4524,7 +4549,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        225
+        215
       ]
     ],
     "translation": "PIN-код бойынша табу"
@@ -4640,7 +4665,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        217
+        207
       ]
     ],
     "translation": "Орналасқан жері"
@@ -4668,7 +4693,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        188
+        222
       ],
       [
         "screens/Settings/Settings.connected.tsx",
@@ -4708,7 +4733,7 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        150
+        181
       ]
     ],
     "translation": "Біздің контактілеріміз"
@@ -4848,7 +4873,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        162
+        164
       ]
     ],
     "translation": "Тізім мәліметтерін жүктеу сәтсіз аяқталды"
@@ -4860,7 +4885,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        130
+        155
       ]
     ],
     "translation": "Арналарды жүктеу сәтсіз аяқталды. Желіні тексеріп, қайталап көріңіз."
@@ -4872,7 +4897,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        222
+        225
       ]
     ],
     "translation": "Санаттар жүктелмеді"
@@ -4908,7 +4933,7 @@
     "origin": [
       [
         "screens/Payments/Payments.connected.tsx",
-        414
+        502
       ]
     ],
     "translation": "Төлемдерді жүктеу сәтсіз аяқталды"
@@ -4932,11 +4957,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        168
+        170
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        231
+        234
       ]
     ],
     "translation": "Техникалық сипаттамаларды жүктеу сәтсіз аяқталды"
@@ -4948,7 +4973,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        281
+        303
       ]
     ],
     "translation": "БАҚ бөлігін жүктеу сәтсіз аяқталды"
@@ -4960,11 +4985,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        275
+        297
       ],
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        379
+        409
       ]
     ],
     "translation": "Фотосуреттің бір бөлігін жүктеу сәтсіз аяқталды. Сіздің тізіміңіз әлі де сақталады."
@@ -4988,7 +5013,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        48
+        56
       ]
     ],
     "translation": "Хабарлама параметрлері өзгертілмеді."
@@ -5016,7 +5041,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        620
+        610
       ]
     ],
     "translation": "Координаттарды анықтау мүмкін емес. Әрекетті қайталаңыз."
@@ -5028,7 +5053,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        161
+        163
       ]
     ],
     "translation": "Орналасқан жері анықталмады"
@@ -5040,7 +5065,7 @@
     "origin": [
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        234
+        243
       ]
     ],
     "translation": "Төлемді ашу сәтсіз аяқталды"
@@ -5088,7 +5113,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        174
+        183
       ]
     ],
     "translation": "Тізімді жіберу сәтсіз аяқталды"
@@ -5192,7 +5217,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        213
+        247
       ]
     ],
     "translation": "Арнаны сақтау сәтсіз аяқталды"
@@ -5312,7 +5337,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        252
+        274
       ],
       [
         "screens/Profile/hooks/useProfileCustomText.ts",
@@ -5328,7 +5353,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        251
+        273
       ]
     ],
     "translation": "Кейбір фотосуреттер қолдау көрсетілмейтін пішімде. JPG/PNG/WebP таңдаңыз"
@@ -5340,7 +5365,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        143
+        152
       ]
     ],
     "translation": "Жаңа фотосуреттерді медианы жүктеусіз қосу мүмкін емес"
@@ -5376,11 +5401,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        234
+        237
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        325
+        329
       ]
     ],
     "translation": "Жоқ"
@@ -5432,7 +5457,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        229
+        219
       ]
     ],
     "translation": "Фотосурет жоқ"
@@ -5444,7 +5469,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        229
+        232
       ]
     ],
     "translation": "Сипаттамасы жоқ"
@@ -5468,11 +5493,11 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        533
+        523
       ],
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        579
+        569
       ]
     ],
     "translation": "Ешқандай нәтиже табылмады. Сұрауыңызды нақтылаңыз."
@@ -5512,11 +5537,11 @@
       ],
       [
         "screens/Payments/Payments.connected.tsx",
-        254
+        303
       ],
       [
         "screens/Payments/Payments.connected.tsx",
-        263
+        312
       ]
     ],
     "translation": "Ең жаңасы"
@@ -5528,7 +5553,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        246
+        262
       ]
     ],
     "translation": "Жаңа тізімдер табылмады"
@@ -5580,7 +5605,7 @@
     "origin": [
       [
         "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
-        87
+        88
       ]
     ],
     "translation": "Нөмір табылмады. Тіркеуге ауыстырылды."
@@ -5592,11 +5617,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        301
+        305
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        316
+        320
       ],
       [
         "screens/RequisitesSettings/useRequisitesSettingsFlow.ts",
@@ -5604,7 +5629,7 @@
       ],
       [
         "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
-        148
+        149
       ]
     ],
     "translation": "Телефон:"
@@ -5616,7 +5641,7 @@
     "origin": [
       [
         "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
-        111
+        112
       ]
     ],
     "translation": "Нөмір тіркелген. Жүйеге кіруге көштік."
@@ -5644,10 +5669,22 @@
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        145
+        176
       ]
     ],
     "translation": "Компания туралы"
+  },
+  "RGzetu": {
+    "translation": "Мұқаба",
+    "message": "Обложка",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        265
+      ]
+    ]
   },
   "7vh7s2": {
     "message": "Обмен",
@@ -5656,7 +5693,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        280
+        284
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -5688,7 +5725,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        261
+        264
       ]
     ],
     "translation": "Өңдеу..."
@@ -5700,7 +5737,7 @@
     "origin": [
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        176
+        185
       ]
     ],
     "translation": "жалпы сома"
@@ -5744,7 +5781,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        189
+        191
       ]
     ],
     "translation": "Тізіміңіз өшірілді"
@@ -5756,7 +5793,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        180
+        182
       ]
     ],
     "translation": "Жарнама модерациялануда"
@@ -5780,7 +5817,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        194
+        203
       ]
     ],
     "translation": "Сіздің тізіміңіз модерацияға жіберілді"
@@ -5792,7 +5829,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        379
+        369
       ]
     ],
     "translation": "Хабарландырулар"
@@ -5872,11 +5909,11 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        151
+        153
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        311
+        315
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -5908,7 +5945,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        268
+        272
       ]
     ],
     "translation": "Тізіміңіздің егжей-тегжейлерін сипаттаңыз"
@@ -6040,7 +6077,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        211
+        201
       ]
     ],
     "translation": "Картаны жою"
@@ -6312,7 +6349,7 @@
       ],
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        209
+        199
       ],
       [
         "screens/ChatDialog/ChatDialog.connected.tsx",
@@ -6324,15 +6361,15 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        240
+        243
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        199
+        215
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        237
+        246
       ],
       [
         "screens/Profile/hooks/useProfileCustomText.ts",
@@ -6384,7 +6421,7 @@
     "origin": [
       [
         "screens/SignInSmsConfirm/useSignInSmsConfirmFlow.ts",
-        148
+        129
       ]
     ],
     "translation": "Кодты қайта жіберу"
@@ -6456,7 +6493,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        218
+        234
       ]
     ],
     "translation": "Тазарту"
@@ -6468,7 +6505,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        206
+        222
       ]
     ],
     "translation": "Барлық сақталған іздеуді өшіру керек пе?"
@@ -6480,7 +6517,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        271
+        287
       ]
     ],
     "translation": "Іздеу параметрлерін тазалау"
@@ -6544,7 +6581,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        205
+        239
       ]
     ],
     "translation": "Жаңарту сәтсіз аяқталды"
@@ -6560,19 +6597,19 @@
       ],
       [
         "screens/SignInSmsConfirm/useSignInSmsConfirmFlow.ts",
-        87
+        68
       ],
       [
         "screens/SignInSmsConfirm/useSignInSmsConfirmFlow.ts",
-        126
+        107
       ],
       [
         "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
-        159
+        160
       ],
       [
         "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
-        165
+        166
       ]
     ],
     "translation": "Қате, қайталап көріңіз."
@@ -6608,11 +6645,11 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        140
+        171
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        141
+        172
       ]
     ],
     "translation": "Серіктестер үшін"
@@ -6624,7 +6661,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        248
+        251
       ]
     ],
     "translation": "Сіздің алғашқы фотосуретіңіз тізіміңіздің мұқабасында болады. Қайта реттеу үшін сүйреңіз"
@@ -6664,7 +6701,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        205
+        195
       ]
     ],
     "translation": "Қала орталығына барыңыз"
@@ -6728,7 +6765,7 @@
     "origin": [
       [
         "screens/Payments/Payments.connected.tsx",
-        395
+        483
       ],
       [
         "screens/Profile/hooks/useProfileCustomText.ts",
@@ -6822,11 +6859,11 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        220
+        223
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        232
+        235
       ],
       [
         "screens/EditContacts/hooks/useEditContactsCustomText.ts",
@@ -6838,15 +6875,15 @@
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        236
+        245
       ],
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        131
+        156
       ],
       [
         "screens/Payments/Payments.connected.tsx",
-        416
+        504
       ],
       [
         "screens/Settings/Settings.connected.tsx",
@@ -6902,15 +6939,15 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        212
-      ],
-      [
-        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         215
       ],
       [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        218
+      ],
+      [
         "screens/MenuSubcategory/MenuSubcategory.connected.tsx",
-        85
+        141
       ]
     ],
     "translation": "Кіші санат"
@@ -6922,7 +6959,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        167
+        169
       ]
     ],
     "translation": "Ерекшеліктер жүктелгенше күтіңіз"
@@ -6958,7 +6995,7 @@
     "origin": [
       [
         "screens/SignInSmsConfirm/useSignInSmsConfirmFlow.ts",
-        143
+        124
       ]
     ],
     "translation": "Растау"
@@ -7014,11 +7051,11 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        533
+        523
       ],
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        579
+        569
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -7042,7 +7079,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        199
+        201
       ]
     ],
     "translation": "Мекенжайды іздеу"
@@ -7054,7 +7091,7 @@
     "origin": [
       [
         "screens/Payments/Payments.connected.tsx",
-        73
+        93
       ]
     ],
     "translation": "Белсенді іздеу"
@@ -7066,7 +7103,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        213
+        203
       ]
     ],
     "translation": "Қаланы табу"
@@ -7078,7 +7115,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        224
+        214
       ]
     ],
     "translation": "Адресті іздеу"
@@ -7090,7 +7127,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        219
+        222
       ]
     ],
     "translation": "Санаттарды іздеу…"
@@ -7114,7 +7151,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        212
+        202
       ]
     ],
     "translation": "Іздеу тізімдері"
@@ -7174,7 +7211,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        236
+        239
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -7242,7 +7279,7 @@
     "origin": [
       [
         "screens/Payments/Payments.connected.tsx",
-        412
+        500
       ]
     ],
     "translation": "Әлі төлемдер жоқ"
@@ -7270,7 +7307,7 @@
     "origin": [
       [
         "screens/MenuSubcategory/MenuSubcategory.connected.tsx",
-        46
+        67
       ]
     ],
     "translation": "Тізімдерді көрсету"
@@ -7314,7 +7351,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        284
+        288
       ]
     ],
     "translation": "Сатып алушы «Келісімшарт бағасы» бөлімін көреді. Бағасы жасырылады."
@@ -7326,7 +7363,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        283
+        287
       ]
     ],
     "translation": "Сатып алушы «Биржаны» көреді. Мәліметтерді сипаттамада көрсетуге болады."
@@ -7338,7 +7375,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        282
+        286
       ]
     ],
     "translation": "Сатып алушы тауарларды тегін беретіндігіңізді көреді. Ешқандай баға талап етілмейді."
@@ -7402,11 +7439,11 @@
     "origin": [
       [
         "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
-        150
+        151
       ],
       [
         "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
-        150
+        151
       ]
     ],
     "translation": "SMS алу"
@@ -7466,11 +7503,11 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        158
+        189
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        159
+        190
       ],
       [
         "screens/Profile/hooks/useProfileCustomText.ts",
@@ -7486,7 +7523,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        317
+        321
       ]
     ],
     "translation": "Satib Realty анықтамасы"
@@ -7510,23 +7547,23 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        182
+        184
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        191
+        193
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        227
+        236
       ],
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        207
+        241
       ],
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        215
+        249
       ],
       [
         "screens/RequisitesSettings/RequisitesSettings.connected.tsx",
@@ -7582,7 +7619,7 @@
     "origin": [
       [
         "screens/Payments/Payments.connected.tsx",
-        190
+        229
       ]
     ],
     "translation": "Тіркелгіңізді толтыру"
@@ -7594,7 +7631,7 @@
     "origin": [
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        225
+        234
       ]
     ],
     "translation": "Толтыру сәтті аяқталды"
@@ -7606,7 +7643,7 @@
     "origin": [
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        178
+        187
       ]
     ],
     "translation": "Әмияныңызды жоғары көтеріңіз"
@@ -7750,7 +7787,7 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        135
+        166
       ]
     ],
     "translation": "Қызмет көрсету шарттары"
@@ -7762,7 +7799,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        154
+        156
       ]
     ],
     "translation": "Алдын ала қарау"
@@ -7802,7 +7839,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        210
+        200
       ]
     ],
     "translation": "Кестеде ұлғайту"
@@ -7830,15 +7867,15 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        237
+        240
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        239
+        242
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        310
+        326
       ],
       [
         "screens/MenuLocation/MenuLocation.connected.tsx",
@@ -7890,7 +7927,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        164
+        173
       ]
     ],
     "translation": "Мекенжайды тексеріп, қайталап көріңіз"
@@ -7902,7 +7939,7 @@
     "origin": [
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        226
+        235
       ]
     ],
     "translation": "Балансты тексеріңіз"
@@ -7942,7 +7979,7 @@
     "origin": [
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        235
+        244
       ]
     ],
     "translation": "Интернет байланысын тексеріп, қайталап көріңіз"
@@ -7982,7 +8019,7 @@
     "origin": [
       [
         "screens/Payments/Payments.connected.tsx",
-        415
+        503
       ]
     ],
     "translation": "Желіні тексеріп, Қайталау түймесін басыңыз"
@@ -7994,7 +8031,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        328
+        332
       ]
     ],
     "translation": "Қосылымды тексеріп, қайталап көріңіз"
@@ -8287,7 +8324,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        617
+        607
       ]
     ],
     "translation": "Құрылғы параметрлерінде геолокацияға қол жеткізуге рұқсат етіңіз."
@@ -8299,11 +8336,11 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        216
+        206
       ],
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        218
+        208
       ]
     ],
     "translation": "Көрші"
@@ -8355,7 +8392,7 @@
     "origin": [
       [
         "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
-        146
+        147
       ]
     ],
     "translation": "Тіркелу"
@@ -8367,7 +8404,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        190
+        192
       ]
     ],
     "translation": "Өңдеу қолжетімді емес. Егер бұл қате деп ойласаңыз, қолдау қызметіне хабарласыңыз."
@@ -8395,7 +8432,7 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        311
+        327
       ]
     ],
     "translation": "Редакциялау"
@@ -8407,7 +8444,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        223
+        213
       ]
     ],
     "translation": "Іздеу режімі"
@@ -8552,7 +8589,7 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        58
+        72
       ]
     ],
     "translation": "Орыс тілі"
@@ -8764,7 +8801,7 @@
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        98
+        107
       ]
     ],
     "translation": "Көп ұзамай келеді"
@@ -8872,11 +8909,11 @@
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        163
+        194
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        164
+        195
       ]
     ],
     "translation": "Қолдау"
@@ -8892,7 +8929,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        163
+        165
       ]
     ],
     "translation": "Алдымен санатты таңдаңыз"
@@ -8908,7 +8945,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        164
+        166
       ]
     ],
     "translation": "Алдымен толық санат жолын таңдаңыз"
@@ -8956,7 +8993,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        248
+        264
       ]
     ],
     "translation": "Жаңа тізімдерді электрондық пошта арқылы хабарлау"
@@ -9032,11 +9069,11 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        244
+        260
       ],
       [
         "screens/Payments/Payments.connected.tsx",
-        396
+        484
       ]
     ],
     "translation": "Келесі бойынша"
@@ -9060,7 +9097,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        228
+        244
       ]
     ],
     "translation": "Сұрыптау көрсетілмеген"
@@ -9088,7 +9125,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        260
+        276
       ]
     ],
     "translation": "Сақталған іздеу"
@@ -9100,7 +9137,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        288
+        304
       ]
     ],
     "translation": "Сақталған іздеу"
@@ -9112,7 +9149,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        278
+        294
       ]
     ],
     "translation": "Параметрлерге тез оралу және жаңартулар алу үшін іздеуіңізді сақтаңыз"
@@ -9156,7 +9193,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        208
+        198
       ]
     ],
     "translation": "Нүктені сақтау"
@@ -9203,7 +9240,7 @@
         44
       ]
     ],
-    "translation": ""
+    "translation": "Шұғыл"
   },
   "Iusv43": {
     "message": "Срочноe",
@@ -9241,7 +9278,7 @@
       ],
       [
         "screens/Payments/Payments.connected.tsx",
-        255
+        304
       ]
     ],
     "translation": "ескі"
@@ -9269,31 +9306,31 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        287
+        291
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        326
+        330
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        147
+        156
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        154
+        163
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
-        169
+        178
       ],
       [
         "screens/Payments/Payments.connected.tsx",
-        181
+        210
       ],
       [
         "screens/Payments/Payments.connected.tsx",
-        220
+        259
       ],
       [
         "screens/Profile/hooks/useProfileCustomText.ts",
@@ -9333,7 +9370,7 @@
     "origin": [
       [
         "screens/Payments/Payments.connected.tsx",
-        256
+        305
       ]
     ],
     "translation": "Сомасы: көбірек"
@@ -9345,7 +9382,7 @@
     "origin": [
       [
         "screens/Payments/Payments.connected.tsx",
-        257
+        306
       ]
     ],
     "translation": "Сомасы: төмен"
@@ -9357,7 +9394,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        289
+        293
       ],
       [
         "screens/SignInPassword/SignInPassword.connected.tsx",
@@ -9441,11 +9478,11 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        233
+        223
       ],
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        504
+        494
       ]
     ],
     "translation": "Нүкте"
@@ -9473,7 +9510,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        231
+        221
       ]
     ],
     "translation": "Картадағы нүктені картаға басу арқылы өзгертуге болады."
@@ -9485,7 +9522,7 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        64
+        78
       ]
     ],
     "translation": "Tokiqiq"
@@ -9497,7 +9534,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        272
+        288
       ]
     ],
     "translation": "Әлі таңдаулыларыңыз жоқ"
@@ -9509,7 +9546,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        276
+        292
       ]
     ],
     "translation": "Сізде әлі сақталған іздеу жоқ"
@@ -9581,7 +9618,7 @@
     "origin": [
       [
         "screens/NotificationsSettings/NotificationsSettings.connected.tsx",
-        165
+        190
       ]
     ],
     "translation": "Қолданба ішіндегі хабарландырулар"
@@ -9621,11 +9658,11 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        260
+        263
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        216
+        232
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
@@ -9717,7 +9754,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        204
+        220
       ]
     ],
     "translation": "Сақталған іздеуді өшіргіңіз келетініне сенімдісіз бе?"
@@ -9805,11 +9842,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        166
+        168
       ],
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        163
+        172
       ]
     ],
     "translation": "Картадағы мекенжайды енгізіңіз"
@@ -9885,7 +9922,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        209
+        212
       ]
     ],
     "translation": "Тақырыпты енгізіңіз. Бұл сіздің тізіміңіздің тақырыбы."
@@ -9929,7 +9966,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        281
+        285
       ]
     ],
     "translation": "1 дана үшін бағаны көрсетіңіз. Егер нақты баға маңызды болмаса, «Келісімшарт бағасы» түймесін басыңыз."
@@ -9981,7 +10018,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        217
+        220
       ]
     ],
     "translation": "Түсініктеме"
@@ -9993,7 +10030,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        216
+        219
       ]
     ],
     "translation": "Санатты нақтылау"
@@ -10017,7 +10054,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        228
+        218
       ]
     ],
     "translation": "Карта режимін сүзгілеу"
@@ -10045,7 +10082,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        251
+        254
       ]
     ],
     "translation": "Фотосы"
@@ -10073,11 +10110,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        150
+        152
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        247
+        250
       ]
     ],
     "translation": "Суреттер"
@@ -10113,7 +10150,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        149
+        151
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -10129,11 +10166,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        278
+        282
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        312
+        316
       ]
     ],
     "translation": "Бағасы"
@@ -10145,7 +10182,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        285
+        289
       ]
     ],
     "translation": "1 дана бағасы"
@@ -10157,7 +10194,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        152
+        154
       ]
     ],
     "translation": "Баға және контактілер"
@@ -10317,7 +10354,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        220
+        210
       ]
     ],
     "translation": "Ендігі"
@@ -10329,11 +10366,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        299
+        303
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        315
+        319
       ]
     ],
     "translation": "Электрондық пошта"
@@ -10393,7 +10430,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        210
+        226
       ]
     ],
     "translation": "Бұл іздеу сұрағы тізімнен жойылады."
@@ -10449,7 +10486,7 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        117
+        148
       ]
     ],
     "translation": "Тіл"
@@ -10461,7 +10498,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        249
+        239
       ]
     ],
     "translation": "Яндекс .Мап кілтсіз қолжетімді емес — қосалқы карта көрсетіледі."

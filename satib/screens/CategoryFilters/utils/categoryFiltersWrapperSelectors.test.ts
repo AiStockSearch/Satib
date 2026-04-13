@@ -22,6 +22,6 @@ describe('categoryFiltersWrapperSelectors', () => {
       chooseOnYandexMapLabel: 'Яндекс',
       chooseInWebViewMapLabel: 'WebView',
     });
-    expect(items.map((x) => x.id)).toEqual(['list', 'geo', 'yandex-map', 'webview-map']);
+    expect(items.map((x) => x.id)).toEqual(['list', 'geo', 'webview-map']);
   });
 });

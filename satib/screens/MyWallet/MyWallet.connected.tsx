@@ -1,5 +1,5 @@
 import React, { memo, useCallback, useMemo, useState } from 'react';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useQueryClient } from '@tanstack/react-query';
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
@@ -13,6 +13,7 @@ import { StatusModal } from '@/components/Modal/StatusModal';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
 import type { PaymentMethodItem, PaymentMethodSubmitPayload } from '@/components/Modal';
 import { useExternalBrowserFlow } from '@/hooks/useExternalBrowserFlow';
+import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
 import { generateIdempotencyKey } from '@/utils/idempotencyKey';
 
 import { MyWalletView } from './MyWallet.screen';
@@ -40,6 +41,7 @@ function formatAmount(value: number): string {
 export const MyWalletScreen = memo(function MyWalletScreen() {
   const { i18n } = useLingui();
   const navigation = useNavigation();
+  const { hideBottomTabs, showBottomTabs } = useBottomTabsVisibility();
   const queryClient = useQueryClient();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccessModalVisible, setIsSuccessModalVisible] = useState(false);
@@ -69,6 +71,13 @@ export const MyWalletScreen = memo(function MyWalletScreen() {
     onReturn: handleBrowserReturn,
     onFailure: handleBrowserFailure,
   });
+
+  useFocusEffect(
+    useCallback(() => {
+      hideBottomTabs();
+      return () => showBottomTabs();
+    }, [hideBottomTabs, showBottomTabs]),
+  );
 
   const onPressBack = useCallback(() => {
     if (navigation.canGoBack()) {

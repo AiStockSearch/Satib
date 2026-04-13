@@ -18,6 +18,10 @@ export function createPriceContactsWizardStyles(colors: AppRestyleTheme['colors'
       marginBottom: vs(14),
       gap: s(10),
     },
+    tabLabelText: {
+      fontSize: ms(13),
+      lineHeight: vs(13),
+    },
     modeHintText: {
       marginTop: -vs(6),
       marginBottom: vs(12),

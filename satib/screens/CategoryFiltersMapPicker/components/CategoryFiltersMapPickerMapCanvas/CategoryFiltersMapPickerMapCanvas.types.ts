@@ -24,7 +24,6 @@ export type MapPickerListingPin = {
 };
 
 export type CategoryFiltersMapPickerMapCanvasProps = {
-  useYandexMap: boolean;
   markerLat: number;
   markerLng: number;
   markerLabel: string;
@@ -34,7 +33,7 @@ export type CategoryFiltersMapPickerMapCanvasProps = {
   /** Подогнать камеру под bbox (смена мок-города / геолокация в зоне города). */
   mapRegionFitPulse?: MapRegionFitPulse | null;
   mapProviderHint?: string;
-  /** Подсказка про смену точки (например только тап на Яндексе). */
+  /** Подсказка про смену точки на карте. */
   mapInteractionHint?: string;
   vm: Pick<
     CategoryFiltersMapPickerViewModel,

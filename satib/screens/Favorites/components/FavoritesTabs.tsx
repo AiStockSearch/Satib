@@ -32,10 +32,12 @@ export const FavoritesTabs = memo(function FavoritesTabs({
           marginHorizontal: s(12),
           gap: s(18),
           marginBottom: vs(10),
+          backgroundColor: 'transparent',
         },
         tab: {},
         tabInner: {
           alignItems: 'flex-start',
+          backgroundColor: 'transparent',
         },
         underline: {
           marginTop: vs(6),

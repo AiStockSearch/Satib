@@ -39,8 +39,6 @@ export type AboutViewModel = {
     mapLongitude?: number;
   };
 
-  useYandexMap: boolean;
-
   footer: {
     legalText: string;
     telegramLabel: string;

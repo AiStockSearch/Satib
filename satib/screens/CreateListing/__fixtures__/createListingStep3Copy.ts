@@ -16,6 +16,7 @@ export const listingStep3Copy: MediaDocumentsWizardCopy = {
   videoGalleryLabel: 'Галерея видео',
   removeLabel: 'Удалить',
   compressingLabel: 'Обработка…',
+  coverBadgeLabel: 'Обложка',
 };
 
 export default listingStep3Copy;

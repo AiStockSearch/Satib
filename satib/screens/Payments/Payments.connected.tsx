@@ -6,11 +6,15 @@ import { useTheme } from '@shopify/restyle';
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
-import { buildPaymentsLedgerSortChoiceOptions, SORT_SURFACE_OPTION_TEST_ID_PREFIX } from '@/components/Feature/sort';
+import {
+  buildPaymentsLedgerSortChoiceOptions,
+  SORT_SURFACE_OPTION_TEST_ID_PREFIX,
+} from '@/components/Feature/sort';
 import { useUserMeBalanceQuery, usersApi } from '@/api/users';
 import type { AppRestyleTheme } from '@/theme';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import type { AppStackParamList } from '@/navigation/types';
+import { uiLogInfo } from '@/core/logger';
 
 import { PaymentsView } from './Payments.screen';
 import {
@@ -43,7 +47,15 @@ function parseDateInput(value: string, endOfDay: boolean): number | null {
     const day = Number(dots[1]);
     const month = Number(dots[2]) - 1;
     const year = Number(dots[3]);
-    const date = new Date(year, month, day, endOfDay ? 23 : 0, endOfDay ? 59 : 0, endOfDay ? 59 : 0, 999);
+    const date = new Date(
+      year,
+      month,
+      day,
+      endOfDay ? 23 : 0,
+      endOfDay ? 59 : 0,
+      endOfDay ? 59 : 0,
+      999
+    );
     return Number.isNaN(date.getTime()) ? null : date.getTime();
   }
 
@@ -52,7 +64,15 @@ function parseDateInput(value: string, endOfDay: boolean): number | null {
     const year = Number(iso[1]);
     const month = Number(iso[2]) - 1;
     const day = Number(iso[3]);
-    const date = new Date(year, month, day, endOfDay ? 23 : 0, endOfDay ? 59 : 0, endOfDay ? 59 : 0, 999);
+    const date = new Date(
+      year,
+      month,
+      day,
+      endOfDay ? 23 : 0,
+      endOfDay ? 59 : 0,
+      endOfDay ? 59 : 0,
+      999
+    );
     return Number.isNaN(date.getTime()) ? null : date.getTime();
   }
 
@@ -73,7 +93,10 @@ function buildSearchSummary(i18n: any, criteria: PaymentsSearchCriteria): string
   return `${i18n._(t`Поиск активен`)}: ${activeCount}`;
 }
 
-function applyPaymentsSearchCriteria(items: PaymentItemModel[], criteria: PaymentsSearchCriteria): PaymentItemModel[] {
+function applyPaymentsSearchCriteria(
+  items: PaymentItemModel[],
+  criteria: PaymentsSearchCriteria
+): PaymentItemModel[] {
   const amountFrom = normalizeNumberInput(criteria.amountFrom);
   const amountTo = normalizeNumberInput(criteria.amountTo);
   const dateFrom = parseDateInput(criteria.dateFrom, false);
@@ -149,7 +172,10 @@ const PROMOTION_SERVICE_LABELS_RU: Record<string, string> = {
   REELS: 'Reels',
 };
 
-function computePromotionUi(meta: Record<string, unknown> | null): { title?: string; validUntilText?: string } {
+function computePromotionUi(meta: Record<string, unknown> | null): {
+  title?: string;
+  validUntilText?: string;
+} {
   const services = meta?.services;
   if (!Array.isArray(services) || services.length === 0) return {};
 
@@ -157,14 +183,17 @@ function computePromotionUi(meta: Record<string, unknown> | null): { title?: str
   let maxDays = 0;
   for (const s of services) {
     if (!s || typeof s !== 'object') continue;
-    const codeRaw = String((s as any).code ?? '').trim().toUpperCase();
+    const codeRaw = String((s as any).code ?? '')
+      .trim()
+      .toUpperCase();
     const label = PROMOTION_SERVICE_LABELS_RU[codeRaw] ?? (codeRaw || null);
     if (label) labels.push(label);
     const days = Number((s as any).durationDays ?? 0);
     if (Number.isFinite(days) && days > maxDays) maxDays = Math.floor(days);
   }
 
-  const title = maxDays > 0 ? `${maxDays} дней продвижения/\n${labels.join('/')}` : labels.join('/');
+  const title =
+    maxDays > 0 ? `${maxDays} дней продвижения/\n${labels.join('/')}` : labels.join('/');
   return { title };
 }
 
@@ -180,12 +209,22 @@ function mapTxToPaymentItem(
   const isPositive = amount >= 0;
   const amountText = `${isPositive ? '' : '-'}${new Intl.NumberFormat('ru-RU').format(Math.abs(Math.floor(amount)))} ${i18n._(t`сум`)}`;
   const meta = pickMeta(tx);
-  const targetAdId = tx.type === 'PROMOTION_PURCHASE' && typeof meta?.adId === 'string' && meta.adId.trim().length > 0 ? meta.adId.trim() : undefined;
+  const targetAdId =
+    tx.type === 'PROMOTION_PURCHASE' &&
+    typeof meta?.adId === 'string' &&
+    meta.adId.trim().length > 0
+      ? meta.adId.trim()
+      : undefined;
   const targetAdTitle =
-    tx.type === 'PROMOTION_PURCHASE' && typeof meta?.adTitle === 'string' && meta.adTitle.trim().length > 0
+    tx.type === 'PROMOTION_PURCHASE' &&
+    typeof meta?.adTitle === 'string' &&
+    meta.adTitle.trim().length > 0
       ? meta.adTitle.trim()
       : undefined;
-  const detailsTitle = typeof meta?.adTitle === 'string' && meta.adTitle.trim().length > 0 ? meta.adTitle.trim() : undefined;
+  const detailsTitle =
+    typeof meta?.adTitle === 'string' && meta.adTitle.trim().length > 0
+      ? meta.adTitle.trim()
+      : undefined;
   const promotionUi = tx.type === 'PROMOTION_PURCHASE' ? computePromotionUi(meta) : {};
   const title = promotionUi.title ?? tx.description ?? i18n._(t`Пополнение счёта`);
 
@@ -229,6 +268,14 @@ function mapTxToPaymentItem(
 }
 
 export const PaymentsScreen = memo(function PaymentsScreen() {
+  useEffect(() => {
+    uiLogInfo('ui.action', {
+      actionId: 'payments.open',
+      screen: 'Payments',
+      target: 'Screen',
+    });
+  }, []);
+
   const { i18n } = useLingui();
   const theme = useTheme<AppRestyleTheme>();
   const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
@@ -247,7 +294,9 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [searchModalVisible, setSearchModalVisible] = useState(false);
   const [sortModalVisible, setSortModalVisible] = useState(false);
-  const [searchCriteria, setSearchCriteria] = useState<PaymentsSearchCriteria>(EMPTY_PAYMENTS_SEARCH_CRITERIA);
+  const [searchCriteria, setSearchCriteria] = useState<PaymentsSearchCriteria>(
+    EMPTY_PAYMENTS_SEARCH_CRITERIA
+  );
   const sortOptions = useMemo(
     () =>
       buildPaymentsLedgerSortChoiceOptions({
@@ -256,7 +305,7 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
         amountHigh: i18n._(t`Сумма: больше`),
         amountLow: i18n._(t`Сумма: меньше`),
       }),
-    [i18n, i18n.locale],
+    [i18n, i18n.locale]
   );
 
   const selectedSortLabel = useMemo(() => {
@@ -267,7 +316,9 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
     const data = balanceQuery.data as any;
     const txs = Array.isArray(data?.transactions) ? (data.transactions as BalanceTx[]) : [];
     const walletBalance =
-      typeof data?.walletBalance === 'number' && Number.isFinite(data.walletBalance) ? Math.floor(data.walletBalance) : 0;
+      typeof data?.walletBalance === 'number' && Number.isFinite(data.walletBalance)
+        ? Math.floor(data.walletBalance)
+        : 0;
     // Compute balance after each transaction for UI.
     // For desc (newest first): first item shows current balance; older items roll back by amounts.
     // For asc (oldest first): infer starting balance from current - sum(amounts), then accumulate.
@@ -293,10 +344,17 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
       });
       setRawItems(mapped);
     }
-    setNextCursor(typeof data?.nextCursor === 'string' && data.nextCursor.length > 0 ? data.nextCursor : null);
+    setNextCursor(
+      typeof data?.nextCursor === 'string' && data.nextCursor.length > 0 ? data.nextCursor : null
+    );
   }, [balanceQuery.data, i18n, order, paymentAmountSemantic]);
 
   const onPressBack = useCallback(() => {
+    uiLogInfo('ui.action', {
+      actionId: 'payments.back.press',
+      screen: 'Payments',
+      target: 'HeaderBack',
+    });
     if (navigation.canGoBack()) {
       navigation.goBack();
       return;
@@ -306,6 +364,13 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
 
   const onPressItem = useCallback(
     (item: PaymentItemModel) => {
+      uiLogInfo('ui.action', {
+        actionId: 'payments.item.press',
+        screen: 'Payments',
+        target: 'PaymentItemRow',
+        paymentId: item.id,
+        hasTargetAd: Boolean(item.targetAdId),
+      });
       if (item.targetAdId) {
         navigation.navigate(APP_ROUTER.Details, {
           itemId: item.targetAdId,
@@ -321,10 +386,20 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
   }, [balanceQuery]);
 
   const onPressSearch = useCallback(() => {
+    uiLogInfo('ui.action', {
+      actionId: 'payments.search.open',
+      screen: 'Payments',
+      target: 'SearchButton',
+    });
     setSearchModalVisible(true);
   }, []);
 
   const onPressOpenSortModal = useCallback(() => {
+    uiLogInfo('ui.action', {
+      actionId: 'payments.sort.open',
+      screen: 'Payments',
+      target: 'SortButton',
+    });
     setSortModalVisible(true);
   }, []);
 
@@ -350,21 +425,31 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
     if (isLoadingMore) return;
     setIsLoadingMore(true);
     try {
-      const data = (await usersApi.getMyBalance({ select: 'transactions', cursor: nextCursor, limit: 20, order })) as any;
+      const data = (await usersApi.getMyBalance({
+        select: 'transactions',
+        cursor: nextCursor,
+        limit: 20,
+        order,
+      })) as any;
       const txs = Array.isArray(data?.transactions) ? (data.transactions as BalanceTx[]) : [];
       const walletBalance =
-        typeof data?.walletBalance === 'number' && Number.isFinite(data.walletBalance) ? Math.floor(data.walletBalance) : 0;
+        typeof data?.walletBalance === 'number' && Number.isFinite(data.walletBalance)
+          ? Math.floor(data.walletBalance)
+          : 0;
       // For load-more we don't recompute full running balance across pages; keep current behaviour:
       // show same balanceAfter for this page as snapshot (still better than constant for all items on first page).
       setRawItems((prev) => [
         ...prev,
         ...txs.map((tx) => {
           const item = mapTxToPaymentItem(i18n, tx, walletBalance, paymentAmountSemantic);
-          const amountValue = typeof tx.amount === 'number' && Number.isFinite(tx.amount) ? Math.floor(tx.amount) : 0;
+          const amountValue =
+            typeof tx.amount === 'number' && Number.isFinite(tx.amount) ? Math.floor(tx.amount) : 0;
           return { ...item, amountValue };
         }),
       ]);
-      setNextCursor(typeof data?.nextCursor === 'string' && data.nextCursor.length > 0 ? data.nextCursor : null);
+      setNextCursor(
+        typeof data?.nextCursor === 'string' && data.nextCursor.length > 0 ? data.nextCursor : null
+      );
     } finally {
       setIsLoadingMore(false);
     }
@@ -374,20 +459,23 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
     const filtered = applyPaymentsSearchCriteria(rawItems, searchCriteria);
 
     if (selectedSortId === 'amount-high') {
-      return [...filtered].sort((a, b) => Math.abs(b.amountValue ?? 0) - Math.abs(a.amountValue ?? 0));
+      return [...filtered].sort(
+        (a, b) => Math.abs(b.amountValue ?? 0) - Math.abs(a.amountValue ?? 0)
+      );
     }
     if (selectedSortId === 'amount-low') {
-      return [...filtered].sort((a, b) => Math.abs(a.amountValue ?? 0) - Math.abs(b.amountValue ?? 0));
+      return [...filtered].sort(
+        (a, b) => Math.abs(a.amountValue ?? 0) - Math.abs(b.amountValue ?? 0)
+      );
     }
     return filtered;
   }, [rawItems, searchCriteria, selectedSortId]);
 
   const hasActiveSearch = useMemo(() => hasActiveSearchCriteria(searchCriteria), [searchCriteria]);
-  const searchSummaryText = useMemo(() => buildSearchSummary(i18n, searchCriteria), [
-    i18n,
-    i18n.locale,
-    searchCriteria,
-  ]);
+  const searchSummaryText = useMemo(
+    () => buildSearchSummary(i18n, searchCriteria),
+    [i18n, i18n.locale, searchCriteria]
+  );
 
   const viewProps = useMemo<PaymentsViewProps>(
     () => ({
@@ -456,4 +544,3 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
 
   return <PaymentsView {...viewProps} />;
 });
-

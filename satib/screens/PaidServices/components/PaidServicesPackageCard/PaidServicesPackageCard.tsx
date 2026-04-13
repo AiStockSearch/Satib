@@ -1,7 +1,8 @@
 import { useTheme } from '@shopify/restyle';
-import React, { memo, useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { PaidServicesPackagePriceColumn } from '@/components/Molecules/PaidServicesPackagePriceColumn';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
@@ -28,7 +29,8 @@ function createStyles(colors: AppRestyleTheme['colors']) {
       paddingHorizontal: s(14),
       marginBottom: vs(8),
       flexDirection: 'row',
-      alignItems: 'flex-start',
+      alignItems: 'center',
+      justifyContent: 'space-between',
     },
     cardSelected: {
       borderColor: colors.paymentCtaBg,
@@ -62,30 +64,12 @@ function createStyles(colors: AppRestyleTheme['colors']) {
     },
     title: {
       color: colors.foregroundRegular,
+      fontSize: ms(14),
+      lineHeight: vs(18),
     },
-    rightCol: {
-      alignItems: 'flex-end',
-    },
-    discountPill: {
-      backgroundColor: colors.promotionWashPrice,
-      borderRadius: ms(6),
-      paddingHorizontal: s(6),
-      paddingVertical: vs(2),
-      marginBottom: vs(4),
-    },
-    discountText: {
-      color: colors.promotionIconPrice,
-      fontSize: ms(11),
-      fontWeight: '600',
-    },
-    total: {
-      color: colors.foregroundRegular,
-      fontWeight: '700',
-    },
-    perUnit: {
-      color: colors.foregroundSubdued,
-      marginTop: vs(4),
-      fontSize: ms(12),
+    leftCluster: {
+      flexDirection: 'row',
+      flex: 1,
     },
   });
 }
@@ -111,25 +95,23 @@ export const PaidServicesPackageCard = memo(function PaidServicesPackageCard({
       accessibilityState={{ selected }}
       style={[styles.card, selected && styles.cardSelected]}
     >
-      <View style={styles.radioCol}>
-        <View style={[styles.radioOuter, selected && styles.radioOuterSelected]}>{selected ? <View style={styles.radioInner} /> : null}</View>
-      </View>
-      <View style={styles.mid}>
-        <Typography variant='body' weight='medium' style={styles.title}>
-          {title}
-        </Typography>
-      </View>
-      <View style={styles.rightCol}>
-        <View style={styles.discountPill}>
-          <Typography style={styles.discountText}>{discountLabel}</Typography>
+      <View style={styles.leftCluster}>
+        <View style={styles.radioCol}>
+          <View style={[styles.radioOuter, selected && styles.radioOuterSelected]}>{selected ? <View style={styles.radioInner} /> : null}</View>
         </View>
-        <Typography variant='body' weight='bold' style={styles.total}>
-          {totalFormatted}
-        </Typography>
-        <Typography variant='caption' style={styles.perUnit}>
-          {perUnitFormatted} {perUnitCaption}
-        </Typography>
+        <View style={styles.mid}>
+          <Typography weight='bold' style={styles.title}>
+            {title}
+          </Typography>
+        </View>
       </View>
+      <PaidServicesPackagePriceColumn
+        testID={`${testID}-price-column`}
+        discountLabel={discountLabel}
+        totalFormatted={totalFormatted}
+        perUnitFormatted={perUnitFormatted}
+        perUnitCaption={perUnitCaption}
+      />
     </Pressable>
   );
 });

@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { Pressable,  View } from 'react-native';
 import DraggableFlatList, { type RenderItemParams } from 'react-native-draggable-flatlist';
-
+import { ScrollView } from 'react-native-gesture-handler';
 import { DashedActionTile } from '@/components/Molecules/DashedActionTile';
 import { MediaSourcePickerModal } from '@/components/Molecules/MediaSourcePickerModal';
 import { Typography } from '@/components/Typography';
@@ -44,6 +44,7 @@ export function MediaDocumentsWizardView(props: MediaDocumentsWizardViewProps) {
           <DashedActionTile
             variant="grid"
             titleLines={copy.addPhotoTileTitleLines}
+            titleStyle={styles.gridAddText}
             onPress={() => onOpenSourceModal('photo')}
             disabled={isPicking}
             containerStyle={styles.gridItem}
@@ -58,11 +59,20 @@ export function MediaDocumentsWizardView(props: MediaDocumentsWizardViewProps) {
           drag={drag}
           isActive={isActive}
           removeLabel={copy.removeLabel}
+          coverBadgeLabel={copy.coverBadgeLabel}
           onRemoveAtIndex={onRemovePhotoAt}
         />
       );
     },
-    [copy.addPhotoTileTitleLines, copy.removeLabel, isPicking, onOpenSourceModal, onRemovePhotoAt, styles],
+    [
+      copy.addPhotoTileTitleLines,
+      copy.coverBadgeLabel,
+      copy.removeLabel,
+      isPicking,
+      onOpenSourceModal,
+      onRemovePhotoAt,
+      styles,
+    ],
   );
 
   return (

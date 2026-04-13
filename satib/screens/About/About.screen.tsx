@@ -80,7 +80,6 @@ export const AboutView = memo(function AboutView({
       <MarketingMapBlock
         caption={vm.map.caption}
         testID='about-marketing-map'
-        useYandexMap={vm.useYandexMap}
         latitude={vm.map.mapLatitude}
         longitude={vm.map.mapLongitude}
       />

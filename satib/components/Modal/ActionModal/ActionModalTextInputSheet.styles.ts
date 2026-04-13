@@ -24,7 +24,8 @@ export function createActionModalTextInputSheetStyles(colors: AppRestyleTheme['c
       justifyContent: 'space-between',
       alignItems: 'center',
       gap: s(12),
-      marginTop: vs(6),
+      marginTop: vs(16),
+      marginBottom: vs(20),
     },
     actionButton: {
       flex: 1,

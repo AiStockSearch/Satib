@@ -3,6 +3,7 @@ import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-nati
 
 import { PushNotificationPromptModal } from '@/components/Modal';
 import { activeDotSlot, slotFullyPreviewSeen } from '@/components/Modal/PushNotificationPromptModal';
+import { FONT_FAMILY } from '@/constants/fontFamily';
 import { appRestyleThemeLight } from '@/theme/restyleTheme';
 
 const L = appRestyleThemeLight.colors;
@@ -322,7 +323,7 @@ const styles = StyleSheet.create({
   diagramMono: {
     fontSize: 11,
     lineHeight: 16,
-    fontFamily: 'monospace',
+    fontFamily: FONT_FAMILY.spaceMono,
     color: L.notificationTitle,
   },
   modalHost: {

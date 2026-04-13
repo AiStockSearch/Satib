@@ -90,11 +90,11 @@ export type CategoryFiltersWrapperProps = {
         lat: number;
         lng: number;
         address: string;
-        source: 'yandex' | 'webview';
+        source: 'webview';
       }
     | undefined;
-  onOpenMapPicker: (source: 'yandex' | 'webview', current: { address: string; lat: string; lng: string }) => void;
-  onMapSourceSelected: (source: 'list' | 'geolocation' | 'yandex' | 'webview') => void;
+  onOpenMapPicker: (source: 'webview', current: { address: string; lat: string; lng: string }) => void;
+  onMapSourceSelected: (source: 'list' | 'geolocation' | 'webview') => void;
   onClose: () => void;
   onApplyDraft: (payload: ApplyPayloadInput) => void;
   onClear: () => void;

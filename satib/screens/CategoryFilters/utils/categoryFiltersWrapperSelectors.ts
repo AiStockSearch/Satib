@@ -13,7 +13,6 @@ export function getLocationSourceItems(values: {
   return [
     { id: 'list', label: values.selectedLocation },
     { id: 'geo', label: values.byGeolocationLabel },
-    { id: 'yandex-map', label: values.chooseOnYandexMapLabel },
     { id: 'webview-map', label: values.chooseInWebViewMapLabel },
   ];
 }

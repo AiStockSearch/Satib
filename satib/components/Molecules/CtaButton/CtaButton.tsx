@@ -67,6 +67,7 @@ export function CtaButton({
   fullWidth = false,
   leftSlot,
   rightSlot,
+  labelStyle,
 }: CtaButtonProps) {
   const theme = useTheme<AppRestyleTheme>();
   const hasLeftSlot = Boolean(leftSlot);
@@ -200,7 +201,7 @@ export function CtaButton({
                 accessible={false}
                 variant={sizeTokens.labelVariant}
                 weight={sizeTokens.labelWeight}
-                style={[baseStyles.label, labelColorStyle, loading ? stateStyles.labelLoading : undefined]}
+                style={[baseStyles.label, labelColorStyle, loading ? stateStyles.labelLoading : undefined, labelStyle]}
                 numberOfLines={2}
               >
                 {label}

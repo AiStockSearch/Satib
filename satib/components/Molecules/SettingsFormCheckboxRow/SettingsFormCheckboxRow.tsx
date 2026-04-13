@@ -35,6 +35,8 @@ function createCheckboxStyles(colors: AppRestyleTheme['colors']) {
     },
     label: {
       color: colors.settingsFormCheckboxLabel,
+      fontSize: ms(12),
+      lineHeight: vs(16),
     },
   });
 }

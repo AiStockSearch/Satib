@@ -2,9 +2,10 @@ import type { SatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
 import type { ListingWizardDraft, LocalMediaItemId } from '@/features/listing-wizard';
 import type { AdsCurrencyDto, AdsMarketDto, ResolveLocationResponseDto, UpdateAdDto } from '@/api/ads';
 
-import { regionCodeToRegionEnum } from '../build-create-ad-dto/buildCreateAdDtoFromDraft';
 import { normalizeListingAttributesForAdsApi } from '../normalizeListingAttributesForAdsApi';
 import { listingRemotePhotoServerId } from '../listingRemoteMediaIds';
+import { resolveAdsRegionFromLocation, type RegionResolveSource } from '../resolve-ads-region';
+import { extractResolvedLocationFields } from '../resolve-location/extractResolvedLocationFields';
 
 type UploadedMediaRef = {
   serverId: string;
@@ -12,7 +13,7 @@ type UploadedMediaRef = {
 };
 
 export type BuildUpdateAdDtoResult =
-  | { ok: true; payload: UpdateAdDto }
+  | { ok: true; payload: UpdateAdDto; regionResolveSource: RegionResolveSource }
   | {
       ok: false;
       reason:
@@ -21,7 +22,11 @@ export type BuildUpdateAdDtoResult =
         | 'missing_city_name'
         | 'missing_country_code'
         | 'unknown_region';
+      regionResolveSource?: RegionResolveSource;
     };
+
+type SupportedCountryCode = 'UZ' | 'TJ' | 'RU' | 'KZ';
+const STRICT_REGION_COUNTRIES: SupportedCountryCode[] = ['UZ', 'TJ'];
 
 function parsePriceAmount(input: string): number | null {
   const trimmed = String(input).trim();
@@ -60,16 +65,27 @@ export function buildUpdateAdDtoFromDraft(params: {
     return { ok: false, reason: 'missing_location' };
   }
 
-  const cityName = String(draft.location.cityName ?? '').trim();
+  const extracted = extractResolvedLocationFields(resolvedLocation);
+  const cityName = String(draft.location.cityName ?? '').trim() || extracted.cityNameRaw;
   if (!cityName) return { ok: false, reason: 'missing_city_name' };
-
-  const regionCode = resolvedLocation?.region_code ?? null;
-  const regionEnum = regionCodeToRegionEnum(regionCode);
-  if (!regionEnum) return { ok: false, reason: 'unknown_region' };
-
-  const countryCodeRaw = String(resolvedLocation?.country_code ?? '').trim().toUpperCase();
-  const countryCode = countryCodeRaw === 'UZ' || countryCodeRaw === 'TJ' ? (countryCodeRaw as 'UZ' | 'TJ') : null;
+  const countryCodeRaw = extracted.countryCodeRaw;
+  const countryCode =
+    countryCodeRaw === 'UZ' || countryCodeRaw === 'TJ' || countryCodeRaw === 'RU' || countryCodeRaw === 'KZ'
+      ? (countryCodeRaw as SupportedCountryCode)
+      : null;
   if (!countryCode) return { ok: false, reason: 'missing_country_code' };
+
+  const regionResolved = resolveAdsRegionFromLocation({
+    regionCode: extracted.regionCodeRaw,
+    regionNameRu: extracted.regionNameRuRaw,
+  });
+  const rawRegionCode = extracted.regionCodeRaw;
+  const fallbackRegionCode = extracted.regionNameRuRaw;
+  const locationRegionCode = regionResolved.region ?? (rawRegionCode || fallbackRegionCode);
+  const strictRegionRequired = STRICT_REGION_COUNTRIES.includes(countryCode);
+  if (!locationRegionCode || (strictRegionRequired && !regionResolved.region)) {
+    return { ok: false, reason: 'unknown_region', regionResolveSource: regionResolved.source };
+  }
 
   const price = parsePriceAmount(draft.priceAmount);
   const isNegotiable = Boolean(draft.options.negotiable);
@@ -98,7 +114,7 @@ export function buildUpdateAdDtoFromDraft(params: {
     description: String(draft.description ?? '').trim(),
     categoryId,
     market,
-    region: regionEnum,
+    ...(regionResolved.region ? { region: regionResolved.region } : {}),
     isNegotiable: isNegotiable || undefined,
     isExchange: isExchange || undefined,
     isFree: isFree || undefined,
@@ -111,9 +127,9 @@ export function buildUpdateAdDtoFromDraft(params: {
       address,
       lat,
       lng,
-      region_code: regionEnum,
+      region_code: locationRegionCode,
       countryCode,
-      region_name: resolvedLocation?.region_name_ru ?? undefined,
+      region_name: extracted.regionNameRuRaw || undefined,
       address_raw: address,
       provider: 'front',
       manual_coord: false,
@@ -121,5 +137,5 @@ export function buildUpdateAdDtoFromDraft(params: {
     ...(photoOrder.length > 0 ? { photoOrder } : {}),
   };
 
-  return { ok: true, payload };
+  return { ok: true, payload, regionResolveSource: regionResolved.source };
 }

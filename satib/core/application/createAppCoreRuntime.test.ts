@@ -50,6 +50,13 @@ describe('createAppCoreRuntime', () => {
 
     expect(dataStore.hydrate).toHaveBeenCalledTimes(1);
     expect(wsFactory).toHaveBeenCalledTimes(1);
+    expect(logger.info).toHaveBeenCalledWith(
+      'app.session.start',
+      expect.objectContaining({
+        sessionId: expect.stringMatching(/^sess-/),
+        sessionStartedAt: expect.any(String),
+      })
+    );
 
     runtime.dispose();
     runtime.dispose();

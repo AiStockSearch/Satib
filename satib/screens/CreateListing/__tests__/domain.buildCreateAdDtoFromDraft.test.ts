@@ -13,6 +13,10 @@ describe('regionCodeToRegionEnum', () => {
     expect(regionCodeToRegionEnum('')).toBeNull();
     expect(regionCodeToRegionEnum('unknown')).toBeNull();
   });
+
+  it('supports OSM-like code aliases', () => {
+    expect(regionCodeToRegionEnum('toshkent_shahri')).toBeNull();
+  });
 });
 
 describe('buildCreateAdDtoFromDraft', () => {
@@ -119,6 +123,110 @@ describe('buildCreateAdDtoFromDraft', () => {
     expect(res.ok).toBe(true);
     if (!res.ok) throw new Error('expected ok');
     expect(res.payload.categoryId).toBe('leaf');
+  });
+
+  it('builds payload when region_code is unknown but region_name_ru is recognized', () => {
+    const draft: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      title: ' T ',
+      description: ' D ',
+      categoryId: 'cat',
+      priceAmount: '100',
+      options: { ...initialListingWizardDraft.options, negotiable: false, exchangePossible: false },
+      characteristics: {},
+      location: { latitude: 1, longitude: 2, addressLabel: 'addr', cityName: 'Ташкент' },
+    } as any;
+
+    const res = buildCreateAdDtoFromDraft({
+      draft,
+      settings,
+      resolvedLocation: { country_code: 'UZ', region_code: 'toshkent_shahri', region_name_ru: 'Ташкент' } as any,
+    });
+
+    expect(res.ok).toBe(true);
+    if (!res.ok) throw new Error('expected ok');
+    expect(res.payload.region).toBe('TASHKENT');
+  });
+
+  it('accepts RU country and keeps provider region code when enum mapping is unavailable', () => {
+    const draft: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      title: ' T ',
+      description: ' D ',
+      categoryId: 'cat',
+      priceAmount: '100',
+      options: { ...initialListingWizardDraft.options, negotiable: false, exchangePossible: false },
+      characteristics: {},
+      location: { latitude: 55.7593, longitude: 37.6152, addressLabel: 'Москва', cityName: 'Москва' },
+    } as any;
+
+    const res = buildCreateAdDtoFromDraft({
+      draft,
+      settings,
+      resolvedLocation: { country_code: 'RU', region_code: 'RU-MOW', region_name_ru: 'Москва' } as any,
+    });
+
+    expect(res.ok).toBe(true);
+    if (!res.ok) throw new Error('expected ok');
+    expect(res.payload.location.countryCode).toBe('RU');
+    expect(res.payload.location.region_code).toBe('RU-MOW');
+    expect(res.payload.region).toBeUndefined();
+  });
+
+  it('accepts raw OSM reverse payload shape from nested address fields', () => {
+    const draft: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      title: ' T ',
+      description: ' D ',
+      categoryId: 'cat',
+      priceAmount: '100',
+      options: { ...initialListingWizardDraft.options, negotiable: false, exchangePossible: false },
+      characteristics: {},
+      location: { latitude: 55.7593, longitude: 37.6152, addressLabel: 'Москва', cityName: 'Москва' },
+    } as any;
+
+    const res = buildCreateAdDtoFromDraft({
+      draft,
+      settings,
+      resolvedLocation: {
+        address: {
+          country_code: 'ru',
+          state: 'Москва',
+          'ISO3166-2-lvl4': 'RU-MOW',
+        },
+      } as any,
+    });
+
+    expect(res.ok).toBe(true);
+    if (!res.ok) throw new Error('expected ok');
+    expect(res.payload.location.countryCode).toBe('RU');
+    expect(res.payload.location.region_code).toBe('RU-MOW');
+    expect(res.payload.location.region_name).toBe('Москва');
+  });
+
+  it('uses city fallback from nested OSM address when draft cityName is empty', () => {
+    const draft: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      title: ' T ',
+      description: ' D ',
+      categoryId: 'cat',
+      priceAmount: '100',
+      options: { ...initialListingWizardDraft.options, negotiable: false, exchangePossible: false },
+      characteristics: {},
+      location: { latitude: 55.7593, longitude: 37.6152, addressLabel: 'Москва', cityName: '' },
+    } as any;
+
+    const res = buildCreateAdDtoFromDraft({
+      draft,
+      settings,
+      resolvedLocation: {
+        address: { country_code: 'ru', city: 'Москва', state: 'Москва', 'ISO3166-2-lvl4': 'RU-MOW' },
+      } as any,
+    });
+
+    expect(res.ok).toBe(true);
+    if (!res.ok) throw new Error('expected ok');
+    expect(res.payload.location.city_name).toBe('Москва');
   });
 
   it('omits price when negotiable', () => {

@@ -1,5 +1,6 @@
 import { ConsoleLogger } from './ConsoleLogger';
 import type { LoggerFields } from './Logger';
+import { getGlobalAppLogger } from './appLoggerRuntime';
 
 type UiLogLevel = 'debug' | 'info' | 'warn' | 'error';
 
@@ -14,7 +15,28 @@ function isDevEnabled(): boolean {
 }
 
 export function uiLog(level: UiLogLevel, event: string, fields?: LoggerFields): void {
-  if (!isDevEnabled()) return;
+  const appLogger = getGlobalAppLogger();
+  if (!isDevEnabled() && !appLogger) return;
+
+  if (appLogger) {
+    switch (level) {
+      case 'debug':
+        appLogger.debug(event, fields);
+        return;
+      case 'info':
+        appLogger.info(event, fields);
+        return;
+      case 'warn':
+        appLogger.warn(event, fields);
+        return;
+      case 'error':
+        appLogger.error(event, fields);
+        return;
+      default:
+        appLogger.info(event, fields);
+    }
+  }
+
   switch (level) {
     case 'debug':
       uiLogger.debug(event, fields);

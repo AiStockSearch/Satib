@@ -1,5 +1,4 @@
 import { useTheme } from '@shopify/restyle';
-import React from 'react';
 import { StyleSheet } from 'react-native';
 
 import { AppImage } from '@/components/Molecules/AppImage';
@@ -7,7 +6,7 @@ import type { AppRestyleTheme } from '@/theme';
 
 import { vs } from '@/utils/scale';
 
-const illustration404 = require('../../../assets/images/not-found/illustration_404.png');
+const illustration404 = require('../../../assets/images/icon.png');
 
 export function NotFoundIllustration() {
   const { colors } = useTheme<AppRestyleTheme>();

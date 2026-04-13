@@ -36,13 +36,13 @@ export function ActionModalTextInputSheetScreen({
       onClose={onSecondaryPress}
       backgroundColor="transparent"
     >
-      <View style={styles.card} testID={`${testIDPrefix}-card`}>
         <ModalAppHeader
           title={title}
           closeLabel={closeLabel}
           onClose={onSecondaryPress}
           testIDPrefix={testIDPrefix}
         />
+      <View style={styles.card} testID={`${testIDPrefix}-card`}>
         <AppTextField
           label={label}
           value={value}
