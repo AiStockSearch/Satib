@@ -1,4 +1,4 @@
-import React, { memo, useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { ChatListRowMetaRight } from '@/components/Molecules/ChatListRowMetaRight/ChatListRowMetaRight';

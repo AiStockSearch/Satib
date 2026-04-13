@@ -14,7 +14,7 @@ function patchFile(path, replacements) {
 
   for (const [from, to] of replacements) {
     if (source.includes(from)) {
-      source = source.replace(from, to);
+      source = source.split(from).join(to);
       changed = true;
     }
   }
@@ -71,6 +71,7 @@ patchFile(resolve(baseDir, 'YamapCircleManager.kt'), [
     'override fun getExportedCustomDirectEventTypeConstants(): MutableMap<String, Any>?',
   ],
   ['            .build()', '            .build()\n            .toMutableMap()'],
+  ['override fun getExportedCustomBubblingEventTypeConstants(): MutableMap<String, Any>? {\n        return MapBuilder.builder<String, Any>()\n            .build()\n    }', 'override fun getExportedCustomBubblingEventTypeConstants(): MutableMap<String, Any>? {\n        return MapBuilder.builder<String, Any>()\n            .build()\n            .toMutableMap()\n    }'],
   ['            .toMutableMap()\n            .toMutableMap()', '            .toMutableMap()'],
 ]);
 
@@ -80,6 +81,7 @@ patchFile(resolve(baseDir, 'YamapPolygonManager.kt'), [
     'override fun getExportedCustomDirectEventTypeConstants(): MutableMap<String, Any>?',
   ],
   ['            .build()', '            .build()\n            .toMutableMap()'],
+  ['override fun getExportedCustomBubblingEventTypeConstants(): MutableMap<String, Any>? {\n        return MapBuilder.builder<String, Any>()\n            .build()\n    }', 'override fun getExportedCustomBubblingEventTypeConstants(): MutableMap<String, Any>? {\n        return MapBuilder.builder<String, Any>()\n            .build()\n            .toMutableMap()\n    }'],
   ['            .toMutableMap()\n            .toMutableMap()', '            .toMutableMap()'],
 ]);
 
@@ -89,6 +91,7 @@ patchFile(resolve(baseDir, 'YamapPolylineManager.kt'), [
     'override fun getExportedCustomDirectEventTypeConstants(): MutableMap<String, Any>?',
   ],
   ['            .build()', '            .build()\n            .toMutableMap()'],
+  ['override fun getExportedCustomBubblingEventTypeConstants(): MutableMap<String, Any>? {\n        return MapBuilder.builder<String, Any>()\n            .build()\n    }', 'override fun getExportedCustomBubblingEventTypeConstants(): MutableMap<String, Any>? {\n        return MapBuilder.builder<String, Any>()\n            .build()\n            .toMutableMap()\n    }'],
   ['            .toMutableMap()\n            .toMutableMap()', '            .toMutableMap()'],
 ]);
 
@@ -97,6 +100,7 @@ patchFile(resolve(baseDir, 'view/YamapView.kt'), [
   ['val p = screenPoints.getMap(i)\n            val screenPoint = ScreenPoint(p.getDouble("x").toFloat(), p.getDouble("y").toFloat())', 'val p = screenPoints.getMap(i)\n            if (p == null) continue\n            val screenPoint = ScreenPoint(p.getDouble("x").toFloat(), p.getDouble("y").toFloat())'],
   ['if ((!params!!.hasKey("lat") || params.isNull("lat")) || (!params.hasKey("lon") && params.isNull(', 'if (params == null) return\n        if ((!params.hasKey("lat") || params.isNull("lat")) || (!params.hasKey("lon") && params.isNull('],
   ['if (params!!.hasKey("horizontal") && !params.isNull("horizontal")) {', 'if (params == null) return\n        if (params.hasKey("horizontal") && !params.isNull("horizontal")) {'],
+  ['fun setLogoPadding(params: ReadableMap?) {\n        val horizontalPadding =', 'fun setLogoPadding(params: ReadableMap?) {\n        if (params == null) return\n        val horizontalPadding ='],
   ['if ((params!!.hasKey("horizontal") && !params.isNull("horizontal"))) params.getInt("horizontal") else 0', 'if ((params.hasKey("horizontal") && !params.isNull("horizontal"))) params.getInt("horizontal") else 0'],
   ['wTransports.putArray(key, Arguments.fromList(value))', 'wTransports.putArray(key, Arguments.fromList(value ?: emptyList<String?>()))'],
   ['wTransports.putArray(key, Arguments.fromList(value ?: emptyList()))', 'wTransports.putArray(key, Arguments.fromList(value ?: emptyList<String?>()))'],

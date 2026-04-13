@@ -12,7 +12,7 @@ function parseIsoTimestampMs(input: string): number | null {
   const s = String(input ?? '').trim();
   if (!s) return null;
   const ms = Date.parse(s);
-  return Number.isFinite(ms) ? ms : null;
+  return isFinite(ms) ? ms : null;
 }
 
 function resolveActivePromotionCodes(ad: AdListItemDto, nowMs: number): string[] {
@@ -34,7 +34,11 @@ function resolveActivePromotionCodes(ad: AdListItemDto, nowMs: number): string[]
   }
 
   // Убираем дубли, порядок важен для приоритизации в UI.
-  return Array.from(new Set(activeCodes));
+  const uniqueCodes: string[] = [];
+  for (const code of activeCodes) {
+    if (uniqueCodes.indexOf(code) === -1) uniqueCodes.push(code);
+  }
+  return uniqueCodes;
 }
 
 /**
