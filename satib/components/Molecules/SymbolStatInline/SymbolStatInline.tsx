@@ -19,7 +19,7 @@ export const SymbolStatInline = memo(function SymbolStatInline({ icon, value }: 
           color: theme.colors.advertisementListItemSecondary,
           fontFamily: 'Inter',
           fontWeight: 'regular',
-          fontSize: ms(12),
+          fontSize: ms(14),
           lineHeight: vs(14),
         },
       }),
@@ -28,7 +28,7 @@ export const SymbolStatInline = memo(function SymbolStatInline({ icon, value }: 
 
   return (
     <View style={styles.root}>
-      <SvgXml xml={icon} width={18} height={18} />
+      <SvgXml xml={icon} width={20} height={20} />
       <Typography variant='caption' weight='regular' style={styles.value}>
         {value}
       </Typography>

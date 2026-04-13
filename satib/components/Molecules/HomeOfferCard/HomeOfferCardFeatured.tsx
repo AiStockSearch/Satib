@@ -49,9 +49,12 @@ export const HomeOfferCardFeatured = memo(function HomeOfferCardFeatured({
 
   const imageSource = (item.image ?? fallbackImage) as ImageSourcePropType;
 
+  const cardA11yLabel = `${chipLabel}. ${item.title}`;
+
   return (
     <View
       testID={testID}
+      accessibilityLabel={cardA11yLabel}
       accessibilityHint={ctaLabel}
       style={themed.outer}
     >
@@ -77,7 +80,7 @@ export const HomeOfferCardFeatured = memo(function HomeOfferCardFeatured({
             {item.title}
           </Typography>
 
-          {onPress &&<Pressable
+          <Pressable
             accessibilityRole='button'
             accessibilityLabel={ctaLabel}
             onPress={onPress}
@@ -90,7 +93,7 @@ export const HomeOfferCardFeatured = memo(function HomeOfferCardFeatured({
             >
               {ctaLabel}
             </Typography>
-          </Pressable>}
+          </Pressable>
         </View>
       </AppImageBackground>
     </View>

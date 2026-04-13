@@ -5,6 +5,8 @@ export type AdvertisementCardCopy = {
   moderationBadge: string;
   advertiseCta: string;
   editCta: string;
+  /** Подпись для кнопки «ещё» (VoiceOver / TalkBack). */
+  moreMenuA11yLabel: string;
 };
 
 export type AdvertisementCardProps = {

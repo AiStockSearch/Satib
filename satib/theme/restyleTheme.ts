@@ -386,7 +386,7 @@ function buildAppRestyleTheme(slice: PolarisThemeSlice, scheme: 'light' | 'dark'
       promotionStatusMuted: c['color-text-secondary'],
       promotionIconTop: c['color-text-success'],
       promotionIconPrice: c['color-text-caution'],
-      promotionIconHighlight: c['color-text-info'],
+      promotionIconHighlight: figmaCta.systemSuccess,
       promotionIconUrgent: c['color-text-caution'],
       promotionIconReels: c['color-text-critical'],
       promotionIconAutorenew: c['color-text-link'],

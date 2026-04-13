@@ -10,4 +10,6 @@ export type ListingPromoPillProps = {
   borderColor: string;
   testID: string;
   sizePreset?: ListingPromoPillSizePreset;
+  /** VoiceOver / TalkBack; по умолчанию совпадает с `label`. */
+  accessibilityLabel?: string;
 };

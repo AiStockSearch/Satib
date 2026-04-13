@@ -15,5 +15,6 @@ describe('useAdvertisementCardCopy', () => {
     expect(result.current.moderationBadge.length).toBeGreaterThan(0);
     expect(result.current.advertiseCta.length).toBeGreaterThan(0);
     expect(result.current.editCta.length).toBeGreaterThan(0);
+    expect(result.current.moreMenuA11yLabel.length).toBeGreaterThan(0);
   });
 });

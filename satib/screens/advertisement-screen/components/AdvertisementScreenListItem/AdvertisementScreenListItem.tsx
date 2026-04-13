@@ -29,16 +29,23 @@ function createListItemStyles(colors: AppRestyleTheme['colors']) {
       marginBottom: vs(8),
     },
     row: { flexDirection: 'row', gap: s(10) },
-    meta: { flex: 1, paddingRight: s(5), justifyContent: 'space-between' },
+    meta: { flex: 1, paddingRight: s(5) },
     title: {
       color: colors.advertisementListItemTitleAccent,
-      letterSpacing: -0.4,
-      lineHeight: vs(14),
-      fontWeight: 'semibold',
-      fontSize: ms(14),
+      fontSize: 16,
+      lineHeight: 18,
     },
-    price: { marginVertical: vs(4), color: colors.advertisementListItemPrice, lineHeight: vs(16) },
-    secondary: { marginTop: vs(2), color: colors.advertisementListItemSecondary, lineHeight: vs(10) },
+    price: { 
+      color: colors.advertisementListItemPrice,
+      fontSize: 20,
+      lineHeight: 20,
+      marginVertical: vs(6),
+     },
+    secondary: { 
+      color: colors.advertisementListItemSecondary,
+      fontSize: 14,
+      lineHeight: 16,
+    },
     metaColumn: { flexDirection: 'column', gap: vs(3) },
   });
 }
@@ -132,22 +139,23 @@ export const AdvertisementScreenListItem = memo(function AdvertisementScreenList
         <View style={styles.meta}>
           <Typography
             onPress={handleOnPressProduct}
-            variant='caption'
             numberOfLines={2}
             weight='regular'
             style={styles.title}
           >
             {item.title}
           </Typography>
-          <Typography variant='body' weight='bold' style={styles.price}>
+          <Typography  weight='bold' style={styles.price}>
             {item.priceText}
           </Typography>
           <View style={styles.metaColumn}>
-            <Typography variant='caption' weight='regular' style={styles.secondary}>
+            <Typography  weight='regular' style={styles.secondary}>
               {item.locationText}
             </Typography>
-            <AdvertisementListingCountsRow counts={item.counts} layout={countsLayout} />
           </View>
+      <View style={{marginVertical: vs(4)}}>
+      <AdvertisementListingCountsRow counts={item.counts} layout={countsLayout} />
+        </View>
         </View>
       </View>
       <AdvertisementCardStatusSection item={item} />

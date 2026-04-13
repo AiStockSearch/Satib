@@ -76,25 +76,19 @@ function createAdvertisementCardStyles(colors: AppRestyleTheme['colors']) {
     },
     title: {
       color: colors.advertisementListItemPrice,
-      fontSize: 16,
-      lineHeight: 18,
     },
     priceBlock: {
       marginVertical: 4,
-
     },
     price: {
       marginTop: 8,
       color: colors.advertisementListItemPrice,
-      fontSize: 20,
-      lineHeight: 20,
     },
     secondaryText: {
       color: colors.advertisementListItemSecondary,
-      fontSize: 14,
-      lineHeight: 16,
     },
     countsSlot: {
+      minHeight: 60,
       marginVertical: 12,
     },
     advertiseRow: {
@@ -232,6 +226,7 @@ export const AdvertisementCard = memo(function AdvertisementCard({
           />
           <Pressable
             accessibilityRole='button'
+            accessibilityLabel={copy.moreMenuA11yLabel}
             testID={`advertisement-more-${item.id}`}
             onPress={() => onPressMore(item.id)}
             style={styles.moreButton}

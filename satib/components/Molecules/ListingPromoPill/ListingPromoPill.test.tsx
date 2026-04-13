@@ -59,4 +59,39 @@ describe('ListingPromoPill', () => {
     expect(getByText('Акция')).toBeTruthy();
     expect(queryByTestId('promo-pill-plain-icon')).toBeNull();
   });
+
+  it('applies cover preset shadow', () => {
+    const { getByTestId, getByText } = render(
+      wrap(
+        <ListingPromoPill
+          label='Срочно'
+          iconKind='lightning'
+          backgroundColor='#E8F5E9'
+          textColor='#1B5E20'
+          borderColor='#ccc'
+          testID='promo-pill-cover'
+          sizePreset='cover'
+        />,
+      ),
+    );
+    expect(getByText('Срочно')).toBeTruthy();
+    expect(getByTestId('promo-pill-cover')).toHaveStyle({ shadowOpacity: 0.25, elevation: 3 });
+  });
+
+  it('uses custom accessibilityLabel on root', () => {
+    const { getByLabelText } = render(
+      wrap(
+        <ListingPromoPill
+          label='Топ'
+          accessibilityLabel='Объявление в топе'
+          iconKind='crown'
+          backgroundColor='#E0F2F1'
+          textColor='#004D40'
+          borderColor='#ccc'
+          testID='promo-pill-a11y'
+        />,
+      ),
+    );
+    expect(getByLabelText('Объявление в топе')).toBeTruthy();
+  });
 });

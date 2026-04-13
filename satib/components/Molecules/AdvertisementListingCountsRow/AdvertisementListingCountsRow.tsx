@@ -72,7 +72,9 @@ export const AdvertisementListingCountsRow = memo(function AdvertisementListingC
 const styles = StyleSheet.create({
   root: {
     flexDirection: 'row',
-    alignItems: 'flex-start',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flex:1,
     gap: s(10),
   },
 });

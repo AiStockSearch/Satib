@@ -8,11 +8,13 @@ export const HOME_OFFER_CARD_FEATURED_DESIGN_H = 180;
 
 export type HomeOfferCardFeaturedThemeColors = Pick<
   AppRestyleTheme['colors'],
-  | 'homeOfferFeaturedBadgeBg'
+  | 'homeOfferFeaturedSurface'
   | 'homeOfferFeaturedBadgeBorder'
   | 'homeOfferFeaturedBadgeText'
   | 'homeOfferFeaturedHeadline'
-  | 'figmaBasePrimary'
+  | 'homeOfferFeaturedCtaBg'
+  | 'homeOfferFeaturedCtaText'
+  | 'homeOfferFeaturedCtaBorder'
 >;
 
 export const homeOfferCardFeaturedStaticStyles = StyleSheet.create({
@@ -56,22 +58,22 @@ export function createHomeOfferCardFeaturedThemedStyles(
     content: {
       height: cardHeight,
       alignItems: 'center',
-      left:-20,
+      left: -20,
       justifyContent: 'center',
       gap: vs(15),
       marginRight: '40%',
     },
     badge: {
       borderWidth: 1,
-      backgroundColor: 'rgba(39, 93, 127, 0.1)',
-      borderColor: '#ffffff',
+      backgroundColor: colors.homeOfferFeaturedSurface,
+      borderColor: colors.homeOfferFeaturedBadgeBorder,
       paddingHorizontal: s(10),
       paddingVertical: vs(5),
       borderRadius: s(10),
     },
     badgeLabel: {
-      color: '#275D7F',
-      fontWeight: 'semibold',
+      color: colors.homeOfferFeaturedBadgeText,
+      fontWeight: '600',
       fontSize: ms(10),
       lineHeight: ms(10),
       textAlign: 'center',
@@ -85,20 +87,20 @@ export function createHomeOfferCardFeaturedThemedStyles(
       lineHeight: ms(18),
     },
     cta: {
-      backgroundColor: colors.figmaBasePrimary,
+      backgroundColor: colors.homeOfferFeaturedCtaBg,
       paddingHorizontal: s(10),
       paddingVertical: vs(6),
       borderRadius: s(8),
       borderWidth: 1,
-      borderColor: colors.figmaBasePrimary,
+      borderColor: colors.homeOfferFeaturedCtaBorder,
       width: '80%',
       alignItems: 'center',
       justifyContent: 'center',
     },
     ctaLabel: {
-      fontWeight: 'semibold',
+      fontWeight: '600',
       fontSize: ms(16),
-      color: '#ffffff',
+      color: colors.homeOfferFeaturedCtaText,
       textAlign: 'center',
       letterSpacing: -0.2,
     },

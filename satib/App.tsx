@@ -1,6 +1,6 @@
 import MainApp from './App.main';
 
-const isCosmosEnabled = true
+const isCosmosEnabled = false
 
 const App = isCosmosEnabled
   ? // Cosmos entry should be loaded lazily only when explicitly enabled.

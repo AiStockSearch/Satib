@@ -81,7 +81,7 @@ function mkVm(params: Partial<DetailsViewModel> = {}): DetailsViewModel {
     id: params.id ?? 'ad-1',
     title: params.title ?? 'Продам велосипед',
     priceText: params.priceText ?? '1 200 000 сум',
-    statusTags: params.statusTags ?? ['Срочно'],
+    statusTags: params.statusTags ?? ['Срочноe'],
     locationTitle: params.locationTitle ?? 'Ташкент',
     locationSubtitle: params.locationSubtitle ?? 'Чиланзар',
     latitude: params.latitude ?? 41.3111,

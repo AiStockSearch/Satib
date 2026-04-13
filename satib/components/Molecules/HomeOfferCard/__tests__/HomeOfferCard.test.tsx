@@ -55,6 +55,25 @@ describe('HomeOfferCard', () => {
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 
+  it('forwards favorite props for grid variant', () => {
+    const onPressFavorite = jest.fn();
+    const { getByTestId } = renderWithRestyle(
+      <HomeOfferCard
+        item={item}
+        variant='grid'
+        onPress={() => undefined}
+        onPressFavorite={onPressFavorite}
+        isFavorite
+        favoriteRemoveA11yLabel='Убрать'
+      />
+    );
+
+    const favoriteButton = getByTestId('home-offer-card-t1-favorite');
+    expect(favoriteButton.props.accessibilityLabel).toBe('Убрать');
+    fireEvent.press(favoriteButton);
+    expect(onPressFavorite).toHaveBeenCalledTimes(1);
+  });
+
   it('uses distinct testID per item id', () => {
     const { getByTestId } = renderWithRestyle(
       <HomeOfferCard item={{ id: 'unique-id', title: 'T', subtitle: 'S' }} onPress={() => undefined} />
@@ -79,6 +98,7 @@ describe('HomeOfferCard', () => {
     expect(getByText('Для бизнеса')).toBeTruthy();
     expect(getByText('Featured title')).toBeTruthy();
     expect(getByText('Подать заявку')).toBeTruthy();
+    expect(card.props.accessibilityLabel).toBe('Для бизнеса. Featured title');
     expect(card.props.accessibilityHint).toBe('Подать заявку');
   });
 
@@ -98,6 +118,7 @@ describe('HomeOfferCard', () => {
     expect(getByText('Акция')).toBeTruthy();
     expect(getByText('Promo title')).toBeTruthy();
     expect(getByText('Custom CTA')).toBeTruthy();
+    expect(card.props.accessibilityLabel).toBe('Акция. Promo title');
     expect(card.props.accessibilityHint).toBe('Custom CTA');
   });
 
@@ -113,7 +134,7 @@ describe('HomeOfferCard', () => {
       />
     );
 
-    fireEvent.press(getByTestId('home-offer-card-feat-1'));
+    fireEvent.press(getByTestId('home-offer-card-feat-1-cta'));
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 });

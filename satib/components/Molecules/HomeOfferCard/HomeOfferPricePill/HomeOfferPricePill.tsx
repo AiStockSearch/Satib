@@ -39,17 +39,19 @@ export const HomeOfferPricePill = memo(function HomeOfferPricePill({
   if (!t) return null;
 
   return (
-    <View
-      style={[
-        styles.pill,
-        isHighlighted ? styles.pillHighlighted : styles.pillPlain,
-        isHighlighted ? themed.highlightedBg : themed.plainBg,
-      ]}
-      testID={testID}
-    >
-      <Typography weight='medium' style={[styles.text, themed.textColor]} numberOfLines={1}>
-        {t}
-      </Typography>
+    <View style={styles.row}>
+      <View
+        style={[
+          styles.pill,
+          isHighlighted ? styles.pillHighlighted : styles.pillPlain,
+          isHighlighted ? themed.highlightedBg : themed.plainBg,
+        ]}
+        testID={testID}
+      >
+        <Typography weight='medium' style={[styles.text, themed.textColor]} numberOfLines={1}>
+          {t}
+        </Typography>
+      </View>
     </View>
   );
 });

@@ -38,4 +38,16 @@ export default {
         testID="cosmos-promo-none"
       />,
     ),
+  Cover: () =>
+    wrap(
+      <ListingPromoPill
+        label="Срочно"
+        iconKind="lightning"
+        backgroundColor="#E8F5E9"
+        textColor="#2E7D32"
+        borderColor="#B2DFDB"
+        sizePreset="cover"
+        testID="cosmos-promo-cover"
+      />,
+    ),
 };

@@ -5,11 +5,27 @@ import { useLingui } from '@lingui/react';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { Pressable } from 'react-native';
 import { Typography } from '@/components/Typography';
+import { HomeOfferCardGrid } from '@/components/Molecules/HomeOfferCard';
+import type { HomeSectionItem } from '@/screens/Home/Home.types';
 import type { FavoritesViewModel } from '../Favorites.types';
-import { FavoriteCard } from './FavoriteCard';
+import type { FavoriteCardVM } from '../Favorites.types';
 import { favoritesContentStyles as styles } from './FavoritesContent.styles';
 import { FavoritesEmptyState } from './FavoritesEmptyState';
 import { SavedSearchCard } from './SavedSearchCard';
+
+function mapFavoriteToHomeItem(item: FavoriteCardVM): HomeSectionItem {
+  return {
+    id: item.id,
+    title: item.title,
+    subtitle: item.subtitle,
+    priceText: item.priceText,
+    priceKind: item.priceKind ?? 'fixed',
+    currencyCode: '',
+    image: item.imageUri ? { uri: item.imageUri } : undefined,
+    badge: item.badge,
+    promotionCodes: item.promotionCodes ?? [],
+  };
+}
 
 export const WrapperFlatList = ({
   vm,
@@ -51,17 +67,26 @@ export const WrapperFlatList = ({
         data={vm.favoriteItems}
         keyExtractor={(x) => x.id}
         numColumns={2}
-        columnWrapperStyle={styles.column}
-        contentContainerStyle={styles.content}
+        columnWrapperStyle={styles.homeLikeGridColumn}
+        contentContainerStyle={styles.homeLikeGridContent}
         showsVerticalScrollIndicator={false}
         refreshControl={
           onRefreshFavorites ? (
             <RefreshControl refreshing={Boolean(refreshingFavorites)} onRefresh={onRefreshFavorites} />
           ) : undefined
         }
-        renderItem={({ item }) => (
-          <FavoriteCard item={item} onToggleLike={onToggleLike} onPress={() => onPressFavoriteItem(item.id)} />
-        )}
+        renderItem={({ item }) => {
+          const homeItem = mapFavoriteToHomeItem(item);
+          return (
+            <HomeOfferCardGrid
+              item={homeItem}
+              testID={`home-offer-card-${item.id}`}
+              onPress={() => onPressFavoriteItem(item.id)}
+              isFavorite={item.isLiked}
+              onPressFavorite={() => onToggleLike(item.id)}
+            />
+          );
+        }}
         ListFooterComponent={<View style={footerSpace} />}
       />
     );

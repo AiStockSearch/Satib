@@ -3,19 +3,18 @@ import { s, vs } from '@/utils/scale';
 
 export const favoritesContentStyles = StyleSheet.create({
   screen: { flex: 1 },
-  content: {
+  homeLikeGridContent: {
+    paddingBottom: vs(0),
+    gap: 0,
     paddingHorizontal: s(12),
-    paddingTop: vs(10),
-    paddingBottom: vs(24),
   },
-  column: {
-    gap: s(12),
-    marginBottom: vs(14),
+  homeLikeGridColumn: {
+    justifyContent: 'space-between',
   },
   savedContent: {
     paddingHorizontal: s(12),
     paddingTop: vs(6),
-    paddingBottom: vs(24),
+    paddingBottom: vs(0),
   },
   clearButton: {
     marginTop: vs(16),

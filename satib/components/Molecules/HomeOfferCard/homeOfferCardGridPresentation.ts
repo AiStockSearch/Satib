@@ -1,6 +1,6 @@
 import type { AppRestyleTheme } from '@/theme';
 import type { HomeSectionItem } from '@/screens/Home/Home.types';
-import type { ListingPromoPillIconKind } from '@/components/Molecules/ListingPromoPill/ListingPromoPill.types';
+import type { ListingPromoPillIconKind } from '@/components/Molecules/ListingPromoPill';
 
 export type HomeOfferCardGridPromotionVm = {
   promotionCodes: string[];

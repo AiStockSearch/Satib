@@ -12,6 +12,11 @@ import {
 } from './ListingPromoPill.styles';
 import type { ListingPromoPillProps } from './ListingPromoPill.types';
 
+const ICON_XML = {
+  lightning: LISTING_PROMO_LIGHTNING_SVG,
+  crown: LISTING_PROMO_CROWN_SVG,
+} as const;
+
 export const ListingPromoPill = memo(function ListingPromoPill({
   label,
   iconKind,
@@ -20,30 +25,38 @@ export const ListingPromoPill = memo(function ListingPromoPill({
   borderColor,
   testID,
   sizePreset = 'grid',
+  accessibilityLabel,
 }: ListingPromoPillProps) {
-  const styles = useMemo(() => createListingPromoPillStyles(sizePreset), [sizePreset]);
+  const styles = useMemo(
+    () =>
+      createListingPromoPillStyles(sizePreset, {
+        backgroundColor,
+        borderColor,
+        textColor,
+      }),
+    [sizePreset, backgroundColor, borderColor, textColor]
+  );
+
+  const iconXml = iconKind === 'none' ? null : ICON_XML[iconKind];
 
   return (
-    <View style={[styles.root, { backgroundColor, borderColor }]} testID={testID}>
-      {iconKind === 'lightning' ? (
+    <View
+      accessible
+      accessibilityRole='text'
+      accessibilityLabel={accessibilityLabel ?? label}
+      style={styles.root}
+      testID={testID}
+    >
+      {iconXml ? (
         <View testID={`${testID}-icon`}>
           <SvgXml
-            xml={LISTING_PROMO_LIGHTNING_SVG}
+            xml={iconXml}
             width={LISTING_PROMO_PILL_ICON_SIZE}
             height={LISTING_PROMO_PILL_ICON_SIZE}
           />
         </View>
       ) : null}
-      {iconKind === 'crown' ? (
-        <View testID={`${testID}-icon`}>
-          <SvgXml
-            xml={LISTING_PROMO_CROWN_SVG}
-            width={LISTING_PROMO_PILL_ICON_SIZE}
-            height={LISTING_PROMO_PILL_ICON_SIZE}
-          />
-        </View>
-      ) : null}
-      <Typography weight='semibold' numberOfLines={1} style={[styles.label, { color: textColor }]}>
+      <Typography numberOfLines={1} style={styles.label} weight='regular'>
         {label}
       </Typography>
     </View>

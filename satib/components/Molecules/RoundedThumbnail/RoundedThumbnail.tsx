@@ -28,6 +28,9 @@ const styles = StyleSheet.create({
   wrap: {
     overflow: 'hidden',
     position: 'relative',
+    borderRadius:8,
+    borderWidth: 1,
+    borderColor: '#E0E0E0',
   },
   image: {
     width: '100%',

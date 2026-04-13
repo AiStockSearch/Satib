@@ -6,4 +6,5 @@ export const ADVERTISEMENT_CARD_COPY_RU: AdvertisementCardCopy = {
   moderationBadge: 'На модерации',
   advertiseCta: 'Рекламировать',
   editCta: 'Редактировать',
+  moreMenuA11yLabel: 'Меню действий',
 };

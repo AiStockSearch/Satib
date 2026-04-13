@@ -65,7 +65,7 @@ const recommendedApiPayload: { data: RecommendedAdDto[]; page: number; perPage: 
 
 function mapRecommendedToHomeItem(ad: RecommendedAdDto): HomeSectionItem {
   const subtitle = ad.addressRaw || ad.address || ad.city_name || ad.region_name || '';
-  const badge = ad.isUrgent ? 'Срочно' : ad.isHighlighted ? 'Топ' : undefined;
+  const badge = ad.isUrgent ? 'Срочноe' : ad.isHighlighted ? 'Топ' : undefined;
   return {
     id: ad.id,
     title: ad.title,

@@ -783,7 +783,7 @@
     "origin": [
       [
         "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        105
+        108
       ]
     ],
     "translation": "To'lov buyurtmasi raqami"
@@ -1284,7 +1284,7 @@
     "origin": [
       [
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
-        43
+        46
       ]
     ],
     "translation": "Profilga"
@@ -1616,7 +1616,7 @@
     "origin": [
       [
         "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        107
+        110
       ]
     ],
     "translation": "Raqamni kiriting"
@@ -1652,7 +1652,7 @@
     "origin": [
       [
         "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        114
+        117
       ]
     ],
     "translation": "Matn kiriting"
@@ -1688,7 +1688,7 @@
     "origin": [
       [
         "screens/HomeSubcategories/HomeSubcategories.connected.tsx",
-        233
+        241
       ],
       [
         "screens/NotFound/NotFound.connected.tsx",
@@ -1763,7 +1763,7 @@
     "origin": [
       [
         "screens/HomeSubcategories/HomeSubcategories.connected.tsx",
-        232
+        240
       ],
       [
         "screens/NotFound/NotFound.connected.tsx",
@@ -2431,7 +2431,7 @@
     "origin": [
       [
         "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        98
+        101
       ]
     ],
     "translation": "Sana"
@@ -2455,7 +2455,7 @@
     "origin": [
       [
         "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        91
+        94
       ]
     ],
     "translation": "Sana"
@@ -2467,11 +2467,11 @@
     "origin": [
       [
         "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        93
+        96
       ],
       [
         "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        100
+        103
       ]
     ],
     "translation": "KK.OO.YYYY"
@@ -2543,7 +2543,7 @@
     "origin": [
       [
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
-        40
+        43
       ]
     ],
     "translation": "Tafsilotlar sizning elektron pochtangizga yuborildi."
@@ -3039,7 +3039,7 @@
     "origin": [
       [
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
-        39
+        42
       ]
     ],
     "translation": "Buyurtmangiz muvaffaqiyatli joylashtirildi!"
@@ -3083,7 +3083,7 @@
       ],
       [
         "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        73
+        75
       ],
       [
         "components/Modal/ReviewActionsModal/ReviewActionsModal.connected.tsx",
@@ -4016,10 +4016,22 @@
       ],
       [
         "wrapper/AppHeader/AppHeader.tsx",
-        100
+        102
       ]
     ],
     "translation": "Menyu"
+  },
+  "hRdrk8": {
+    "message": "Меню действий",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "components/Molecules/AdvertisementCard/useAdvertisementCardCopy.ts",
+        12
+      ]
+    ],
+    "translation": "Harakatlar menyusi"
   },
   "gff53D": {
     "message": "Местоположение",
@@ -4332,7 +4344,7 @@
       ],
       [
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
-        44
+        47
       ]
     ],
     "translation": "Asosiy sahifaga"
@@ -4448,7 +4460,7 @@
       ],
       [
         "wrapper/AppHeader/AppHeader.tsx",
-        97
+        99
       ]
     ],
     "translation": "Orqaga"
@@ -4580,7 +4592,7 @@
     "origin": [
       [
         "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        78
+        81
       ]
     ],
     "translation": "Masalan: 10000"
@@ -4592,7 +4604,7 @@
     "origin": [
       [
         "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        86
+        89
       ]
     ],
     "translation": "Masalan: 500000"
@@ -5556,7 +5568,7 @@
     "origin": [
       [
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
-        41
+        44
       ]
     ],
     "translation": "... -sonli buyurtma"
@@ -5920,7 +5932,7 @@
     "origin": [
       [
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
-        38
+        41
       ]
     ],
     "translation": "To`lov"
@@ -7018,7 +7030,7 @@
       ],
       [
         "wrapper/AppHeader/AppHeader.tsx",
-        98
+        100
       ]
     ],
     "translation": "Qidiruv"
@@ -7114,7 +7126,7 @@
     "origin": [
       [
         "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        73
+        75
       ]
     ],
     "translation": "To'lovlar bo'yicha qidiruv"
@@ -7182,7 +7194,7 @@
       ],
       [
         "wrapper/AppHeader/AppHeader.tsx",
-        99
+        101
       ]
     ],
     "translation": "Qidirish..."
@@ -7806,7 +7818,7 @@
       ],
       [
         "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        121
+        124
       ],
       [
         "components/Modal/SearchableListModal/SearchableListModal.connected.tsx",
@@ -8572,7 +8584,7 @@
     "origin": [
       [
         "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        128
+        131
       ],
       [
         "screens/advertisement-screen/hooks/useAdvertisementStatusListItems.ts",
@@ -9191,7 +9203,24 @@
         44
       ]
     ],
-    "translation": "Muhim"
+    "translation": "Muhim",
+    "obsolete": true
+  },
+  "Gd84Ts": {
+    "message": "Срочноe",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/Home/hooks/useHomeCustomText.ts",
+        33
+      ],
+      [
+        "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
+        44
+      ]
+    ],
+    "translation": ""
   },
   "MKW2UU": {
     "message": "Старые",
@@ -9224,7 +9253,7 @@
     "origin": [
       [
         "screens/HomeSubcategories/HomeSubcategories.connected.tsx",
-        231
+        239
       ],
       [
         "screens/NotFound/NotFound.connected.tsx",
@@ -9280,7 +9309,7 @@
     "origin": [
       [
         "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        83
+        86
       ]
     ],
     "translation": "Miqdori"
@@ -9292,7 +9321,7 @@
     "origin": [
       [
         "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        75
+        78
       ]
     ],
     "translation": "Miqdori"
@@ -9372,7 +9401,7 @@
     "origin": [
       [
         "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        112
+        115
       ]
     ],
     "translation": "Mahsulot yoki tavsif"

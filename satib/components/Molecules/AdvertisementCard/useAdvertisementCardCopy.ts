@@ -9,5 +9,6 @@ export function useAdvertisementCardCopy(): AdvertisementCardCopy {
     moderationBadge: i18n._(t`На модерации`),
     advertiseCta: i18n._(t`Рекламировать`),
     editCta: i18n._(t`Редактировать`),
+    moreMenuA11yLabel: i18n._(t`Меню действий`),
   };
 }

@@ -41,7 +41,7 @@ export function useHomeCustomText(): HomeCustomText {
       },
       adsCopy: {
         fallbackTitle: i18n._(t`Объявление`),
-        urgentBadge: i18n._(t`Срочно`),
+        urgentBadge: i18n._(t`Срочноe`),
         highlightedBadge: i18n._(t`Топ`),
         negotiablePriceLabel: i18n._(t`Договорная`),
         exchangePriceLabel: i18n._(t`Обмен`),

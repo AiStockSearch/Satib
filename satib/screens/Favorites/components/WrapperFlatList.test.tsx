@@ -9,10 +9,17 @@ function renderWithLingui(ui: React.ReactElement) {
   return render(ui, { wrapper: ({ children }) => <LinguiProvider>{children}</LinguiProvider> });
 }
 
-jest.mock('./FavoriteCard', () => {
+jest.mock('@/components/Molecules/HomeOfferCard', () => {
   const React = require('react');
-  const { View } = require('react-native');
-  return { FavoriteCard: () => <View testID='favorite-card' /> };
+  const { Pressable, View } = require('react-native');
+  return {
+    HomeOfferCardGrid: ({ testID, onPress, onPressFavorite }) => (
+      <View testID={`${testID}-root`}>
+        <Pressable testID={testID} onPress={onPress} />
+        <Pressable testID={`${testID}-favorite`} onPress={onPressFavorite} />
+      </View>
+    ),
+  };
 });
 
 jest.mock('./SavedSearchCard', () => {
@@ -59,7 +66,7 @@ const baseVm: FavoritesViewModel = {
 
 describe('WrapperFlatList', () => {
   it('renders favorites list when active tab is favorites', () => {
-    const { getByTestId } = renderWithLingui(
+    const { getByTestId, queryByTestId } = renderWithLingui(
       <WrapperFlatList
         vm={baseVm}
         onToggleLike={() => undefined}
@@ -70,7 +77,30 @@ describe('WrapperFlatList', () => {
         footerSpace={{ height: 10 }}
       />
     );
-    expect(getByTestId('favorite-card')).toBeTruthy();
+    expect(getByTestId('home-offer-card-f1-root')).toBeTruthy();
+    expect(queryByTestId('favorite-card')).toBeNull();
+  });
+
+  it('keeps favorite card actions wired to item id', () => {
+    const onToggleLike = jest.fn();
+    const onPressFavoriteItem = jest.fn();
+    const { getByTestId } = renderWithLingui(
+      <WrapperFlatList
+        vm={baseVm}
+        onToggleLike={onToggleLike}
+        onPressFavoriteItem={onPressFavoriteItem}
+        onRemoveSavedSearch={() => undefined}
+        onClearSavedSearches={() => undefined}
+        onPressSavedSearch={() => undefined}
+        footerSpace={{ height: 10 }}
+      />
+    );
+
+    fireEvent.press(getByTestId('home-offer-card-f1'));
+    fireEvent.press(getByTestId('home-offer-card-f1-favorite'));
+
+    expect(onPressFavoriteItem).toHaveBeenCalledWith('f1');
+    expect(onToggleLike).toHaveBeenCalledWith('f1');
   });
 
   it('renders saved list and clear button action', () => {

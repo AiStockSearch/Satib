@@ -34,4 +34,32 @@ describe('mapFavoriteAdDtoToCard', () => {
     expect(vm.imageUri).toBe('https://p/1.png');
     expect(vm.title).toBe(fallback);
   });
+
+  it('maps free/exchange markers and extended location fields', () => {
+    const freeVm = mapFavoriteAdDtoToCard({
+      dto: {
+        id: '3',
+        title: 'Gift item',
+        isFree: true,
+        city: 'Nukus',
+      },
+      fallbackTitle: fallback,
+    });
+    expect(freeVm.priceKind).toBe('free');
+    expect(freeVm.priceText).toBe('Бесплатно');
+    expect(freeVm.subtitle).toBe('Nukus');
+
+    const exchangeVm = mapFavoriteAdDtoToCard({
+      dto: {
+        id: '4',
+        title: 'Swap item',
+        dealType: 'exchange',
+        address: 'улица Амира Темура',
+      },
+      fallbackTitle: fallback,
+    });
+    expect(exchangeVm.priceKind).toBe('exchange');
+    expect(exchangeVm.priceText).toBe('Обмен');
+    expect(exchangeVm.subtitle).toBe('улица Амира Темура');
+  });
 });

@@ -153,10 +153,10 @@ describe('FavoritesScreen remote sync failure', () => {
       fireEvent.press(screen.getByTestId('scenario-pin-one'));
     });
 
-    expect(screen.getByTestId('favorite-card-pay-1')).toBeTruthy();
+    expect(screen.getByTestId('home-offer-card-pay-1-root')).toBeTruthy();
 
     await act(async () => {
-      fireEvent.press(screen.getByTestId('favorite-like-pay-1'));
+      fireEvent.press(screen.getByTestId('home-offer-card-pay-1-favorite'));
     });
 
     await act(async () => {

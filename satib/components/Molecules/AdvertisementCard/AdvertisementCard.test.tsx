@@ -27,7 +27,7 @@ describe('AdvertisementCard', () => {
   it('renders active card and calls more/advertise actions', () => {
     const onPressMore = jest.fn();
     const onPressAdvertise = jest.fn();
-    const { getByTestId, getByText } = renderCard(
+    const { getByTestId, getByText, queryByTestId } = renderCard(
       <AdvertisementCard
         copy={ADVERTISEMENT_CARD_COPY_RU}
         item={{ ...baseItem, status: 'active' }}
@@ -41,6 +41,7 @@ describe('AdvertisementCard', () => {
     expect(getByTestId('advertisement-card-ad-100')).toBeTruthy();
     expect(getByText(baseItem.title)).toBeTruthy();
     expect(getByText(ADVERTISEMENT_CARD_COPY_RU.advertiseCta)).toBeTruthy();
+    expect(queryByTestId('advertisement-title-ad-100')).toBeNull();
 
     fireEvent.press(getByTestId('advertisement-more-ad-100'));
     fireEvent.press(getByText(ADVERTISEMENT_CARD_COPY_RU.advertiseCta));

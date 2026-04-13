@@ -204,13 +204,13 @@ describe('Favorites + Famous core integration', () => {
     });
 
     // Favorites tab: two pinned cards visible.
-    expect(screen.getByTestId('favorite-card-pay-1')).toBeTruthy();
-    expect(screen.getByTestId('favorite-card-pay-2')).toBeTruthy();
+    expect(screen.getByTestId('home-offer-card-pay-1-root')).toBeTruthy();
+    expect(screen.getByTestId('home-offer-card-pay-2-root')).toBeTruthy();
 
     // Heart toggle removes first pinned favorite.
-    fireEvent.press(screen.getByTestId('favorite-like-pay-1'));
+    fireEvent.press(screen.getByTestId('home-offer-card-pay-1-favorite'));
     await waitFor(() => {
-      expect(screen.queryByTestId('favorite-card-pay-1')).toBeNull();
+      expect(screen.queryByTestId('home-offer-card-pay-1-root')).toBeNull();
       expect(screen.getByTestId('probe-pinned-count').props.children).toBe(1);
     });
 

@@ -1,4 +1,2 @@
-import { vs } from '@/utils/scale';
-
-export const HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT = vs(245);
+export { HOME_OFFER_CARD_GRID_MIN_HEIGHT as HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT } from '@/components/Molecules/HomeOfferCard/homeOfferCardGrid.constants';
 

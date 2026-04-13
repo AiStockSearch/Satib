@@ -115,7 +115,7 @@ jest.mock('../hooks', () => ({
     },
     adsCopy: {
       fallbackTitle: 'Объявление',
-      urgentBadge: 'Срочно',
+      urgentBadge: 'Срочноe',
       highlightedBadge: 'Топ',
       negotiablePriceLabel: 'Договорная',
       exchangePriceLabel: 'Обмен',

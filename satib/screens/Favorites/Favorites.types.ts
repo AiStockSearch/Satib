@@ -9,8 +9,11 @@ export type FavoriteCardVM = {
   id: string;
   imageUri: string;
   priceText: string;
+  priceKind?: 'fixed' | 'negotiable' | 'exchange' | 'free';
   title: string;
   subtitle: string;
+  badge?: string;
+  promotionCodes?: string[];
   isLiked: boolean;
 };
 

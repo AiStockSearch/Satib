@@ -1,5 +1,5 @@
 import React from 'react';
-import { render } from '@testing-library/react-native';
+import { fireEvent, render } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AppRestyleProvider } from '@/theme';
@@ -12,9 +12,9 @@ const safeAreaInitialMetrics = {
   insets: { top: 47, left: 0, right: 0, bottom: 34 },
 };
 
-function withAppProviders(ui: React.ReactElement) {
+function withAppProviders(ui: React.ReactElement, scheme: 'light' | 'dark' = 'light') {
   return (
-    <AppRestyleProvider forcedScheme='light'>
+    <AppRestyleProvider forcedScheme={scheme}>
       <LinguiProvider>
         <SafeAreaProvider initialMetrics={safeAreaInitialMetrics}>{ui}</SafeAreaProvider>
       </LinguiProvider>
@@ -41,7 +41,7 @@ describe('HomeOfferCardGrid', () => {
         />
       )
     );
-    expect(getByTestId('home-offer-card-grid-badge')).toBeTruthy();
+    expect(getByTestId('grid-card-badge')).toBeTruthy();
     expect(getByText('Срочно')).toBeTruthy();
   });
 
@@ -63,8 +63,8 @@ describe('HomeOfferCardGrid', () => {
         />
       )
     );
-    expect(getByTestId('home-offer-card-grid-badge')).toBeTruthy();
-    expect(getByTestId('home-offer-card-grid-badge-icon')).toBeTruthy();
+    expect(getByTestId('grid-card-badge')).toBeTruthy();
+    expect(getByTestId('grid-card-badge-icon')).toBeTruthy();
     expect(getByText('Топ')).toBeTruthy();
   });
 
@@ -86,7 +86,7 @@ describe('HomeOfferCardGrid', () => {
         />
       )
     );
-    expect(getByTestId('home-offer-card-grid-badge-icon')).toBeTruthy();
+    expect(getByTestId('grid-card-badge-icon')).toBeTruthy();
   });
 
   it('renders price highlight when promotionCodes include PRICE_HIGHLIGHT', () => {
@@ -106,7 +106,7 @@ describe('HomeOfferCardGrid', () => {
         />
       )
     );
-    expect(getByTestId('home-offer-card-grid-price-highlight')).toBeTruthy();
+    expect(getByTestId('grid-card-price')).toBeTruthy();
   });
 
   it('renders "Договорная" when priceKind is negotiable', () => {
@@ -145,7 +145,7 @@ describe('HomeOfferCardGrid', () => {
         />
       )
     );
-    expect(queryByTestId('home-offer-card-grid-subtitle')).toBeNull();
+    expect(queryByTestId('grid-card-subtitle')).toBeNull();
   });
 
   it('renders subtitle row when subtitle is non-empty', () => {
@@ -164,8 +164,81 @@ describe('HomeOfferCardGrid', () => {
         />
       )
     );
-    expect(getByTestId('home-offer-card-grid-subtitle')).toBeTruthy();
+    expect(getByTestId('grid-card-subtitle')).toBeTruthy();
     expect(getByText('Ташкент')).toBeTruthy();
+  });
+
+  it('uses fallback accessibility label for favorite button', () => {
+    const { getByTestId } = render(
+      withAppProviders(
+        <HomeOfferCardGrid
+          item={{
+            id: 'ad-favorite',
+            title: 'Offer title',
+            subtitle: 'Subtitle',
+            priceText: '100',
+            currencyCode: 'сум',
+          }}
+          onPress={() => undefined}
+          onPressFavorite={() => undefined}
+          testID='grid-card'
+        />
+      )
+    );
+
+    expect(getByTestId('grid-card-favorite').props.accessibilityLabel).toBe('Добавить в избранное');
+  });
+
+  it('calls onPressFavorite when favorite button is pressed', () => {
+    const onPressFavorite = jest.fn();
+    const { getByTestId } = render(
+      withAppProviders(
+        <HomeOfferCardGrid
+          item={{
+            id: 'ad-favorite-press',
+            title: 'Offer title',
+            subtitle: 'Subtitle',
+            priceText: '100',
+            currencyCode: 'сум',
+          }}
+          onPress={() => undefined}
+          onPressFavorite={onPressFavorite}
+          testID='grid-card'
+        />
+      )
+    );
+
+    fireEvent.press(getByTestId('grid-card-favorite'));
+    expect(onPressFavorite).toHaveBeenCalledTimes(1);
+  });
+
+  it('renders stable in dark mode (smoke)', () => {
+    const { getByTestId, getByText } = render(
+      withAppProviders(
+        <HomeOfferCardGrid
+          item={{
+            id: 'ad-dark',
+            title: 'Dark title',
+            subtitle: 'Dark subtitle',
+            priceText: '250',
+            currencyCode: 'сум',
+            promotionCodes: ['URGENT'],
+            badge: 'Срочно',
+          }}
+          onPress={() => undefined}
+          onPressFavorite={() => undefined}
+          testID='grid-card-dark'
+        />,
+        'dark'
+      )
+    );
+
+    expect(getByTestId('grid-card-dark')).toBeTruthy();
+    expect(getByTestId('grid-card-dark-price')).toBeTruthy();
+    expect(getByTestId('grid-card-dark-favorite')).toBeTruthy();
+    expect(getByText('Dark title')).toBeTruthy();
+    expect(getByText('Dark subtitle')).toBeTruthy();
+    expect(getByText('Срочно')).toBeTruthy();
   });
 });
 

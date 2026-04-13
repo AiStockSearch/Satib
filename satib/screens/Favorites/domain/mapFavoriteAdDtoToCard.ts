@@ -9,24 +9,98 @@ export type MapFavoriteAdDtoToCardParams = {
   fallbackTitle: string;
 };
 
+function readString(source: Record<string, unknown>, keys: string[], fallback = ''): string {
+  for (const key of keys) {
+    const value = source[key];
+    if (typeof value === 'string' && value.trim()) return value.trim();
+  }
+  return fallback;
+}
+
+function toRecord(value: unknown): Record<string, unknown> {
+  if (typeof value === 'object' && value !== null) return value as Record<string, unknown>;
+  return {};
+}
+
+function readBoolean(source: Record<string, unknown>, keys: string[]): boolean {
+  for (const key of keys) {
+    const value = source[key];
+    if (typeof value === 'boolean') return value;
+    if (typeof value === 'number') return value === 1;
+    if (typeof value === 'string') {
+      const normalized = value.trim().toLowerCase();
+      if (normalized === 'true' || normalized === '1') return true;
+    }
+  }
+  return false;
+}
+
+function parsePriceKind(source: Record<string, unknown>): FavoriteCardVM['priceKind'] {
+  const rawKind = readString(source, ['priceKind', 'priceType', 'dealType', 'offerType'], '').toLowerCase();
+  if (rawKind.includes('free')) return 'free';
+  if (rawKind.includes('exchange') || rawKind.includes('swap') || rawKind.includes('barter')) return 'exchange';
+  if (rawKind.includes('negotiable') || rawKind.includes('оговор') || rawKind.includes('dogovor')) {
+    return 'negotiable';
+  }
+  if (readBoolean(source, ['isFree', 'free'])) return 'free';
+  if (readBoolean(source, ['isExchange', 'exchange'])) return 'exchange';
+  return 'fixed';
+}
+
+function parsePromotionCodes(source: Record<string, unknown>): string[] {
+  const direct = source.promotionCodes;
+  if (Array.isArray(direct)) {
+    return direct.map((code) => String(code).trim()).filter(Boolean);
+  }
+  const paidStatus = source.paidStatus;
+  if (!Array.isArray(paidStatus)) return [];
+  return paidStatus
+    .map((item) => {
+      if (typeof item === 'string') return item.trim();
+      if (typeof item === 'object' && item !== null) {
+        const rec = item as Record<string, unknown>;
+        return readString(rec, ['code', 'serviceCode'], '');
+      }
+      return '';
+    })
+    .filter(Boolean);
+}
+
+function getPriceText(price: FavoriteAdDto['price'], priceKind: FavoriteCardVM['priceKind']): string {
+  if (priceKind === 'free') return 'Бесплатно';
+  if (priceKind === 'exchange') return 'Обмен';
+  if (priceKind === 'negotiable') return 'Договорная';
+  if (typeof price === 'number' && Number.isFinite(price)) {
+    return formatListingPriceCompactText(price, '');
+  }
+  return '';
+}
+
 export function mapFavoriteAdDtoToCard({ dto, fallbackTitle }: MapFavoriteAdDtoToCardParams): FavoriteCardVM {
+  const dtoRecord = dto as Record<string, unknown>;
+  const meta = toRecord(dtoRecord.meta);
   const firstPhoto =
     Array.isArray(dto.photos) && dto.photos.length > 0
       ? String((dto.photos[0] as { url?: string | null })?.url ?? '')
       : '';
   const imageUri = (dto.previewUrl && String(dto.previewUrl)) || firstPhoto || FAVORITES_DEFAULT_IMAGE_URI;
-  const priceText =
-    typeof dto.price === 'number' && Number.isFinite(dto.price)
-      ? formatListingPriceCompactText(dto.price, '')
-      : '';
+  const priceKind = parsePriceKind({ ...dtoRecord, ...meta });
+  const priceText = getPriceText(dto.price, priceKind);
   const title = (dto.title && String(dto.title).trim()) || fallbackTitle;
-  const subtitle = (dto.region && String(dto.region)) || '';
+  const subtitle =
+    readString(dtoRecord, ['region', 'city', 'district', 'address', 'location'], '') ||
+    readString(meta, ['region', 'city', 'district', 'address', 'location'], '');
+  const badge = readString(dtoRecord, ['badge', 'promotionBadgeText'], '') || undefined;
+  const promotionCodes = parsePromotionCodes({ ...dtoRecord, ...meta });
   return {
     id: String(dto.id),
     imageUri,
     priceText,
+    priceKind,
     title,
     subtitle,
+    badge,
+    promotionCodes,
     isLiked: true,
   };
 }
