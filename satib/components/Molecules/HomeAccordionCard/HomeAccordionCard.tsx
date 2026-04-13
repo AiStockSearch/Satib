@@ -46,11 +46,24 @@ export const HomeAccordionCard = memo(function HomeAccordionCard({ item, onPress
       style={[homeAccordionCardStaticStyles.pressable, themed.pressable]}
     >
       <View style={homeAccordionCardStaticStyles.inner}>
+        {item.image ? (
           <AppImage
             source={item.image}
             containerStyle={homeAccordionCardStaticStyles.imageContainer}
             imageStyle={homeAccordionCardStaticStyles.image}
           />
+        ) : null}
+        <View style={homeAccordionCardStaticStyles.footer}>
+          <View style={[homeAccordionCardStaticStyles.scrim, themed.scrim]} />
+          <View style={homeAccordionCardStaticStyles.footerText}>
+            <Typography variant='span' weight='semibold' style={[homeAccordionCardStaticStyles.titleText, themed.title]}>
+              {item.title}
+            </Typography>
+            <Typography variant='span' weight='regular' style={[homeAccordionCardStaticStyles.subtitleText, themed.subtitle]}>
+              {item.subtitle}
+            </Typography>
+          </View>
+        </View>
       </View>
     </Pressable>
   );
