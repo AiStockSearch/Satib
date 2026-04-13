@@ -1,8 +1,28 @@
 # Decision Log
 
-**Updated**: 2026-04-13 (`/reflect` paid-services-promotion-step1-modals-locale-2026-04-13)  
+**Updated**: 2026-04-13 (`/archive` paid-services-promotion-step1-modals-locale-2026-04-13; ранее — paid-services-flow-context-promotion-calculator-2026-04-13)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### Archive (2026-04-13) — `paid-services-promotion-step1-modals-locale-2026-04-13`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-13T2359-paid-services-promotion-step1-modals-locale-2026-04-13/README.md` — TopDaysModal, домен пакетов, Lingui, Jest; snapshots reflection/ADR/R&D/cursor/tasks/progress в той же папке. Канон ADR/R&D/reflection остаётся в `memory-bank/`.
+
+### Archive (2026-04-13) — `paid-services-flow-context-promotion-calculator-2026-04-13`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-13T2325-paid-services-flow-context-promotion-calculator-2026-04-13/README.md` — in-memory flow Context+reducer, калькулятор применённых услуг, organisms на Promotion; snapshots reflection/ADR/R&D/cursor/tasks/progress в той же папке.
+
+### ADR (2026-04-13) — `paid-services-flow-context-promotion-calculator-2026-04-13`
+
+- **[ADR-20260413-paid-services-flow-in-memory-context](decisions/adr-20260413-paid-services-flow-in-memory-context.md)** — черновик многошагового флоу Paid Services: `PaidServicesFlowProvider` + `useReducer` на корне группы стеков; калькулятор как чистая проекция state.
+
+### R&D (2026-04-13) — `paid-services-flow-context-promotion-calculator-2026-04-13`
+
+- **2026-04-13** | `rnd-paid-services-flow-state-and-ui-layering-2026-04-13.md` | Сравнены params vs store vs Context и варианты размещения organisms относительно `screens/`; рекомендован Context+reducer и последующий cleanup зависимостей UI.
+
+### Reflection (2026-04-13) — `paid-services-flow-context-promotion-calculator-2026-04-13`
+
+- **Reflection:** `memory-bank/reflection/reflection-paid-services-flow-context-promotion-calculator-2026-04-13.md` — flow state, калькулятор, тесты, техдолг Organisms→screens. **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-paid-services-flow-context-promotion-calculator-2026-04-13.md`.
 
 ### ADR (2026-04-13) — `paid-services-promotion-step1-modals-locale-2026-04-13`
 
