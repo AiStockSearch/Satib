@@ -42,19 +42,34 @@
 
 - `packageId: string` — выбранный пакет с предыдущего экрана, если следующему шагу нужен контекст оплаты.
 
-## Навигация и имена маршрутов
+## Навигация: отдельный вложенный стек (обязательно)
 
-Сейчас в приложении: `PaidServices`, `PaidServicesSuccess`.
+Поток платных услуг — **не** набор соседних экранов в плоском `ProfileStack`, а **отдельный native-stack**, который **один раз монтируется** в родителе (как `CreateListingFlowStack` в `AppNavigator`).
+
+- **Родитель:** тот же контур, откуда сегодня открывают платные услуги (например `ProfileStack` в `satib/navigation/AppNavigator.tsx`): добавляется **один** экран-контейнер, например `PaidServicesFlow`.
+- **Внутри контейнера:** собственный `createNativeStackNavigator` + тип `PaidServicesStackParamList` (или эквивалентное имя). Все шаги сценария — **дочерние маршруты этого стека**: пакеты → продвижение (шаг 1) → выбор объявления → summary → оплата / успех.
+- **Плюсы:** предсказуемый `goBack` по шагам, изоляция имён маршрутов, не раздувается общий `AppStackParamList` перечислением каждого шага paid-flow.
+- **Встраивание в типы корня:** в `AppStackParamList` у контейнера значение вида `NavigatorScreenParams<PaidServicesStackParamList> | undefined` (паттерн как у `CreateListing` — сверить с текущим `types.ts`).
+
+Вариант A (params `promotionDraft`) применяется **между экранами внутри этого вложенного стека**, а не только «в плоском профиле».
+
+## Имена маршрутов (внутренний стек + контейнер)
+
+Сейчас в приложении: плоско `PaidServices`, `PaidServicesSuccess` на `ProfileStack`.
 
 **Предложение для имплементации:**
 
-| Маршрут | Назначение |
-|--------|------------|
-| `PaidServices` | Только пакеты; CTA → продвижение |
-| `PaidServicesPromotion` | Экран шага 1 по макету |
-| `PaidServicesPromotionAdSelect` (или короче `PaidServicesAdSelect`) | Заглушка следующего шага; **params:** `{ promotionDraft: PromotionDraft; packageId: string }` |
+| Уровень | Маршрут | Назначение |
+|--------|---------|------------|
+| Родитель | `PaidServicesFlow` | Единственная точка входа из меню/профиля; рендерит nested navigator |
+| Внутри стека | `PaidServicesPackages` | Пакеты объявлений; CTA **«Перейти к продвижению»** → `navigate` на экран продвижения |
+| Внутри стека | `PaidServicesPromotion` | Экран шага 1 по макету |
+| Внутри стека | `PaidServicesPromotionAdSelect` (или `PaidServicesAdSelect`) | Следующий шаг; **params:** `{ promotionDraft: PromotionDraft; packageId: string }` |
+| Внутри стека | … | summary, оплата, success — отдельные задачи |
 
-Точные ключи добавить в `APP_ROUTER` + `AppStackParamList` при реализации. Имя «AdSelect» заменить на продуктовое при появлении финального названия экрана.
+Миграция: ссылки «Платные услуги» ведут на **`PaidServicesFlow`** (initial route = пакеты). Старые ключи `PaidServices` / `PaidServicesSuccess` при желании оставить как алиасы на initial/success внутри стека или заменить по одному PR с правкой всех `navigate`.
+
+Точные строковые ключи — в `APP_ROUTER` + типах; имя «AdSelect» заменить на продуктовое при финализации.
 
 ## Архитектура UI (Satib)
 
