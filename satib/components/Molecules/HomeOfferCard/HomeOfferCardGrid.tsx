@@ -3,8 +3,8 @@ import type { ImageSourcePropType } from 'react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { SymbolView } from 'expo-symbols';
 import { useTheme } from '@shopify/restyle';
-import { SvgXml } from 'react-native-svg';
 import { AppImage } from '@/components/Molecules/AppImage';
+import { ListingPromoPill } from '@/components/Molecules/ListingPromoPill';
 import { Typography } from '@/components/Typography';
 import type { HomeSectionItem } from '@/screens/Home/Home.types';
 import type { AppRestyleTheme } from '@/theme';
@@ -12,7 +12,6 @@ import { ms, s, vs } from '@/utils/scale';
 
 import { HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT } from '@/components/Organisms/HomeRecommendationsGrid/homeRecommendationsGrid.constants';
 import { deriveHomeOfferCardGridPromotionVm } from './homeOfferCardGridPresentation';
-import { buildBadgeIconXml } from './buildBadgeIconXml';
 import { HomeOfferPricePill } from './HomeOfferPricePill';
 
 export type HomeOfferCardGridProps = {
@@ -54,16 +53,6 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
       imageContainer: {
         backgroundColor: colors.homeOfferGridImagePlaceholderBg,
       },
-      badgePill: {
-        backgroundColor: promoVm.badgeBgColor,
-        borderColor: promoVm.frameBorderColor,
-      },
-      badgeText: {
-        color: promoVm.badgeTextColor,
-      },
-      priceHighlight: {
-        backgroundColor: promoVm.priceHighlightBgColor,
-      },
       subtitleColor: {
         color: colors.foregroundSubdued,
       },
@@ -75,10 +64,7 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
     colors.foregroundRegular,
     colors.foregroundSubdued,
     colors.homeOfferGridImagePlaceholderBg,
-    promoVm.badgeBgColor,
-    promoVm.badgeTextColor,
     promoVm.frameBorderColor,
-    promoVm.priceHighlightBgColor,
   ]);
 
   const heartSymbolStyles = useMemo(
@@ -129,11 +115,16 @@ export const HomeOfferCardGrid = memo(function HomeOfferCardGrid({
         </View>
 
           {promoVm.showBadge ? (
-            <View style={[styles.badgePill, themed.badgePill]} testID='home-offer-card-grid-badge'>
-              <SvgXml xml={buildBadgeIconXml} width={vs(10)} height={vs(10)} />
-              <Typography weight='semibold' style={[styles.badgeText, themed.badgeText]} numberOfLines={1}>
-                {promoVm.badgeText}
-              </Typography>
+            <View style={styles.badgePill}>
+              <ListingPromoPill
+                label={promoVm.badgeText}
+                iconKind={promoVm.iconKind}
+                backgroundColor={promoVm.badgeBgColor}
+                textColor={promoVm.badgeTextColor}
+                borderColor={promoVm.frameBorderColor}
+                testID='home-offer-card-grid-badge'
+                sizePreset='grid'
+              />
             </View>
           ) : null}
         {showFavoriteHeart ? (
@@ -235,17 +226,6 @@ const styles = StyleSheet.create({
     zIndex: 200,
     top: vs(10),
     left: s(10),
-    paddingHorizontal: s(6),
-    paddingVertical: vs(4),
-    borderRadius: s(999),
-    flexDirection: 'row',
-    gap: s(4),
-    borderWidth: StyleSheet.hairlineWidth,
-  },
-  badgeText: {
-    fontSize: s(12),
-    lineHeight: vs(12),
-    letterSpacing: -0.2,
   },
   content: {
     paddingTop: vs(2),

@@ -45,6 +45,50 @@ describe('HomeOfferCardGrid', () => {
     expect(getByText('Срочно')).toBeTruthy();
   });
 
+  it('renders top badge with crown icon testID', () => {
+    const { getByTestId, getByText } = render(
+      withAppProviders(
+        <HomeOfferCardGrid
+          item={{
+            id: 'ad-top',
+            title: 'Test title',
+            subtitle: 'Test subtitle',
+            priceText: '100',
+            currencyCode: 'сум',
+            promotionCodes: ['TOP'],
+            badge: 'Топ',
+          }}
+          onPress={() => undefined}
+          testID='grid-card'
+        />
+      )
+    );
+    expect(getByTestId('home-offer-card-grid-badge')).toBeTruthy();
+    expect(getByTestId('home-offer-card-grid-badge-icon')).toBeTruthy();
+    expect(getByText('Топ')).toBeTruthy();
+  });
+
+  it('urgent badge exposes lightning icon testID', () => {
+    const { getByTestId } = render(
+      withAppProviders(
+        <HomeOfferCardGrid
+          item={{
+            id: 'ad-urgent-icon',
+            title: 'Test title',
+            subtitle: 'Test subtitle',
+            priceText: '100',
+            currencyCode: 'сум',
+            promotionCodes: ['URGENT'],
+            badge: 'Срочно',
+          }}
+          onPress={() => undefined}
+          testID='grid-card'
+        />
+      )
+    );
+    expect(getByTestId('home-offer-card-grid-badge-icon')).toBeTruthy();
+  });
+
   it('renders price highlight when promotionCodes include PRICE_HIGHLIGHT', () => {
     const { getByTestId } = render(
       withAppProviders(
