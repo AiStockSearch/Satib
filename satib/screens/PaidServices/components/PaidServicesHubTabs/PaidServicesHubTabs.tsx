@@ -34,14 +34,14 @@ function createStyles(colors: AppRestyleTheme['colors']) {
       backgroundColor: colors.settingsCardSurface,
     },
     tabActive: {
-      backgroundColor: colors.advertisementPromoteCtaBg,
-      borderColor: colors.advertisementPromoteCtaBg,
+      backgroundColor: colors.ctaPrimaryBg,
+      borderColor: colors.ctaPrimaryBg,
     },
     label: {
       color: colors.profileNameOnCanvas,
     },
     labelActive: {
-      color: colors.advertisementPromoteCtaLabel,
+      color: colors.ctaPrimaryLabel,
     },
   });
 }
