@@ -1,6 +1,6 @@
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
-import { useCallback, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
 import { getGlobalAppLogger, uiLogInfo, uiLogWarn } from '@/core/logger';
@@ -29,6 +29,7 @@ import {
   useCreateListingFlowOptions,
   useOptionalCreateListingPublish,
 } from '../flow/CreateListingFlowProvider';
+import type { PublishPipelineEvent } from '../domain/publishEvents';
 
 type UploadedMediaRef = {
   serverId: string;
@@ -90,8 +91,16 @@ export function usePublishListing(deps?: {
   runPersistPhase?: ListingAdPersistPhaseFn;
   runListingAdMediaPhases?: ListingAdMediaPhasesFn;
   listingAdMediaPorts?: ListingAdMediaPorts;
+  onPublishEvent?: (e: PublishPipelineEvent) => void;
 }) {
   const { i18n } = useLingui();
+  const onPublishEventRef = useRef(deps?.onPublishEvent);
+  useEffect(() => {
+    onPublishEventRef.current = deps?.onPublishEvent;
+  }, [deps?.onPublishEvent]);
+  const emit = useCallback((e: PublishPipelineEvent) => {
+    onPublishEventRef.current?.(e);
+  }, []);
   const { state: wizardState } = useListingWizard();
   const settings = deps?.settings ?? useSatibRuntimeSettings();
   const publishCtx = useOptionalCreateListingPublish();
@@ -150,6 +159,11 @@ export function usePublishListing(deps?: {
         (id) => listingRemotePhotoServerId(id) == null
       );
       if (intent.kind === 'update' && !uploadOne && hasNewLocalPhotos) {
+        emit({
+          type: 'persist_blocked',
+          intent: intent.kind === 'update' ? 'update' : 'create',
+          reason: 'missing_uploader',
+        });
         dispatch({ type: 'PUBLISH_FAIL', message: 'missing_uploader' });
         showBriefHintToast(i18n._(t`Нельзя добавить новые фото без загрузки медиа`));
         uiLogWarn('listingWizard.publish.persist.blocked', {
@@ -159,6 +173,10 @@ export function usePublishListing(deps?: {
         return;
       }
 
+      emit({
+        type: 'persist_started',
+        intent: intent.kind === 'update' ? 'update' : 'create',
+      });
       const persistResult = await runPersistPhase({
         draft: wizardState.draft,
         settings,
@@ -168,6 +186,11 @@ export function usePublishListing(deps?: {
       });
 
       if (persistResult.kind === 'blocked') {
+        emit({
+          type: 'persist_blocked',
+          intent: intent.kind === 'update' ? 'update' : 'create',
+          reason: persistResult.reason,
+        });
         dispatch({ type: 'PUBLISH_FAIL', message: persistResult.reason });
         const toastMsg =
           persistResult.reason === 'missing_location'
@@ -190,6 +213,12 @@ export function usePublishListing(deps?: {
       if (persistResult.kind === 'failed') {
         const fallbackMsg = i18n._(t`Не удалось отправить объявление`);
         const parsed = parseApiError(persistResult.error, fallbackMsg);
+        emit({
+          type: 'persist_failed',
+          intent: intent.kind === 'update' ? 'update' : 'create',
+          reason: parsed.message,
+          httpStatus: parsed.status ?? null,
+        });
         dispatch({
           type: 'PUBLISH_FAIL',
           message: parsed.message,
@@ -224,12 +253,33 @@ export function usePublishListing(deps?: {
           return { serverId: dto.id, kind: item.kind };
         };
 
+        emit({ type: 'media_prepare', total: items.length });
         const mediaAfterCreate = await runMediaPhases({
           items,
           uploadOne: createFlowUploadOne,
           concurrency,
           ports: listingAdMediaPorts,
+          onMediaItemSettled: (item, result) => {
+            const index = items.findIndex((i) => i.id === item.id);
+            emit({
+              type: 'media_item_done',
+              itemId: item.id,
+              mediaKind: item.kind,
+              index: index >= 0 ? index : 0,
+              ok: result.ok,
+              error: result.ok ? undefined : result.error,
+            });
+          },
         });
+
+        if (mediaAfterCreate.uploadBatchLog) {
+          emit({
+            type: 'media_batch_summary',
+            uploadedCount: mediaAfterCreate.uploadBatchLog.uploadedCount,
+            failedCount: mediaAfterCreate.uploadBatchLog.failedCount,
+            totalCount: mediaAfterCreate.uploadBatchLog.totalCount,
+          });
+        }
 
         if (mediaAfterCreate.kind === 'blocked_unsupported') {
           uiLogWarn('listingWizard.publish.create.media_after_create.blocked_unsupported', {
@@ -260,6 +310,11 @@ export function usePublishListing(deps?: {
         });
       }
 
+      emit({
+        type: 'persist_success',
+        intent: intent.kind === 'update' ? 'update' : 'create',
+        ...(persistResult.adId != null ? { adId: persistResult.adId } : {}),
+      });
       dispatch({ type: 'PUBLISH_SUCCESS' });
       showBriefHintToast(i18n._(t`Объявление отправлено на модерацию`));
       if (shouldShowAsyncPhotoAttachHint && !asyncPhotoAttachHintShownRef.current) {
@@ -282,6 +337,11 @@ export function usePublishListing(deps?: {
       settings,
       uploadOne,
       wizardState.draft,
+      emit,
+      items,
+      runMediaPhases,
+      concurrency,
+      listingAdMediaPorts,
     ]
   );
 
@@ -303,20 +363,38 @@ export function usePublishListing(deps?: {
         videosCount: wizardState.draft.videoIds.length,
       },
     });
+    emit({
+      type: 'publish_started',
+      photosCount: wizardState.draft.photoIds.length,
+      videosCount: wizardState.draft.videoIds.length,
+    });
     try {
       // Upload is optional for now: Swagger `POST /ads` doesn't include media.
       // If uploader is not wired yet, we still allow publishing the listing itself.
       if (!uploadOne) {
+        emit({ type: 'upload_skipped_no_uploader', totalMediaCount: items.length });
         uiLogWarn('listingWizard.publish.upload_skipped_no_uploader', {
           totalMediaCount: items.length,
         });
       }
 
+      emit({ type: 'media_prepare', total: items.length });
       const mediaResult = await runMediaPhases({
         items,
         uploadOne,
         concurrency,
         ports: listingAdMediaPorts,
+        onMediaItemSettled: (item, result) => {
+          const index = items.findIndex((i) => i.id === item.id);
+          emit({
+            type: 'media_item_done',
+            itemId: item.id,
+            mediaKind: item.kind,
+            index: index >= 0 ? index : 0,
+            ok: result.ok,
+            error: result.ok ? undefined : result.error,
+          });
+        },
       });
 
       if (mediaResult.publishMerge) {
@@ -349,6 +427,12 @@ export function usePublishListing(deps?: {
       }
 
       if (mediaResult.uploadBatchLog) {
+        emit({
+          type: 'media_batch_summary',
+          uploadedCount: mediaResult.uploadBatchLog.uploadedCount,
+          failedCount: mediaResult.uploadBatchLog.failedCount,
+          totalCount: mediaResult.uploadBatchLog.totalCount,
+        });
         uiLogInfo('listingWizard.publish.upload_batch.done', mediaResult.uploadBatchLog);
       }
 
@@ -394,6 +478,7 @@ export function usePublishListing(deps?: {
     settings,
     uploadOne,
     wizardState.draft,
+    emit,
   ]);
 
   const retryFailed = useCallback(async () => {
@@ -416,13 +501,26 @@ export function usePublishListing(deps?: {
     inFlightRef.current = true;
     const baseFailed = publishState.failedById;
     const retryIdList = retryItems.map((x) => x.id);
+    emit({ type: 'retry_started', failedCount: failedIds.length });
     dispatch({ type: 'PUBLISH_START' });
     try {
+      emit({ type: 'media_prepare', total: retryItems.length });
       const mediaResult = await runMediaPhases({
         items: retryItems,
         uploadOne,
         concurrency,
         ports: listingAdMediaPorts,
+        onMediaItemSettled: (item, result) => {
+          const index = retryItems.findIndex((i) => i.id === item.id);
+          emit({
+            type: 'media_item_done',
+            itemId: item.id,
+            mediaKind: item.kind,
+            index: index >= 0 ? index : 0,
+            ok: result.ok,
+            error: result.ok ? undefined : result.error,
+          });
+        },
       });
 
       const merged = computeRetryPublishMerge(baseFailed, retryIdList, mediaResult);
@@ -447,6 +545,12 @@ export function usePublishListing(deps?: {
       }
 
       if (mediaResult.uploadBatchLog) {
+        emit({
+          type: 'media_batch_summary',
+          uploadedCount: mediaResult.uploadBatchLog.uploadedCount,
+          failedCount: mediaResult.uploadBatchLog.failedCount,
+          totalCount: mediaResult.uploadBatchLog.totalCount,
+        });
         uiLogInfo('listingWizard.publish.retry_failed.done', {
           retryCount: mediaResult.uploadBatchLog.totalCount,
           uploadedCount: mediaResult.uploadBatchLog.uploadedCount,
@@ -512,6 +616,7 @@ export function usePublishListing(deps?: {
     runMediaPhases,
     runPersistTail,
     uploadOne,
+    emit,
   ]);
 
   const reset = useCallback(() => dispatch({ type: 'PUBLISH_RESET' }), [dispatch]);

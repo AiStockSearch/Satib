@@ -221,6 +221,77 @@ describe('usePublishListing', () => {
     expect(result.current.state.failedById[v1.id]).toBe('copy_failed');
   });
 
+  it('emits publish pipeline events in order when onPublishEvent is set', async () => {
+    const onPublishEvent = jest.fn();
+    const runPersistPhase = jest.fn(async (_input: RunListingAdPersistPhaseInput) => ({
+      kind: 'success' as const,
+      adId: 'ad-new-1',
+    }));
+
+    const p1 = createLocalMediaItem({
+      kind: 'photo',
+      localUri: 'file://p1.jpg',
+      meta: { kind: 'photo', uri: 'file://p1.jpg' },
+    });
+    const state: ListingWizardState = {
+      ...initialListingWizardState,
+      stepIndex: 6,
+      draft: {
+        ...initialListingWizardState.draft,
+        title: '0123456789012345',
+        description: '01234567890123456789012345678901234567890',
+        categoryId: 'cat',
+        location: { latitude: 41, longitude: 69, addressLabel: 'Addr', cityName: 'Ташкент' },
+        photoIds: [p1.id],
+        videoIds: [],
+        mediaById: { [p1.id]: p1 },
+      },
+    };
+
+    const uploadBatchLog = { totalCount: 1, uploadedCount: 1, failedCount: 0 };
+    const runListingAdMediaPhases = jest.fn(async () => ({
+      kind: 'success' as const,
+      mergedUploadedById: { [p1.id]: { serverId: 's1', kind: 'photo' as const } },
+      publishMerge: {
+        uploadedById: { [p1.id]: { serverId: 's1', kind: 'photo' as const } },
+        failedById: {},
+      },
+      uploadBatchLog,
+    }));
+
+    const wrapper = ({ children }: { children: React.ReactNode }) => (
+      <LinguiProvider>
+        <CreateListingFlowProvider initialWizardState={state}>{children}</CreateListingFlowProvider>
+      </LinguiProvider>
+    );
+
+    const { result } = renderHook(
+      () =>
+        usePublishListing({
+          settings: { market: 'uz', locale: 'ru', versionById: 1, versionTree: '1' } as any,
+          uploadOne: async (item) => ({ serverId: `srv-${item.id}`, kind: item.kind }),
+          runPersistPhase,
+          runListingAdMediaPhases,
+          onPublishEvent,
+        }),
+      { wrapper },
+    );
+
+    await act(async () => {
+      await result.current.publish();
+    });
+
+    const types = onPublishEvent.mock.calls.map((c) => c[0].type);
+    expect(types[0]).toBe('publish_started');
+    expect(types).toContain('media_batch_summary');
+    expect(types).toContain('persist_started');
+    expect(types.indexOf('publish_started')).toBeLessThan(types.indexOf('media_batch_summary'));
+    expect(types.indexOf('media_batch_summary')).toBeLessThan(types.indexOf('persist_started'));
+    expect(runListingAdMediaPhases).toHaveBeenCalledTimes(1);
+    expect(runPersistPhase).toHaveBeenCalledTimes(1);
+    expect(result.current.state.status).toBe('success');
+  });
+
   it('calls runPersistPhase with create intent after successful upload', async () => {
     const runPersistPhase = jest.fn(async (_input: RunListingAdPersistPhaseInput) => ({ kind: 'success' as const }));
 
