@@ -81,6 +81,25 @@ describe('PaidServices.connected', () => {
     expect(mockGoBack).toHaveBeenCalledTimes(1);
   });
 
+  it('switches to promotion tab with three rows and default pro-7 selected', () => {
+    mockCanGoBack.mockReturnValue(true);
+
+    render(
+      <LinguiProvider>
+        <PaidServicesScreen />
+      </LinguiProvider>,
+    );
+
+    act(() => {
+      capturedProps?.onChangeMainTab('promotion');
+    });
+
+    expect(capturedProps?.rows).toHaveLength(3);
+    expect(capturedProps?.rows.filter((r) => r.selected).map((r) => r.id)).toEqual(['pro-7']);
+    expect(capturedProps?.promoBannerMessage).toBeNull();
+    expect(capturedProps?.sectionTitle).toBe('Приобрести продвижение');
+  });
+
   it('opens payment sheet after terms accepted and proceed', () => {
     mockCanGoBack.mockReturnValue(true);
 

@@ -403,7 +403,7 @@
     "translation": "{0} bonuses for this top-up!"
   },
   "i+wXox": {
-    "translation": "",
+    "translation": "{count, plural, one {Favorite # listing} few {Favorite # listings} many {Favorite # listings} other {Favorite # listings}}",
     "message": "{count, plural, one {В избранном # объявление} few {В избранном # объявления} many {В избранном # объявлений} other {В избранном # объявлений}}",
     "placeholders": {
       "count": [
@@ -525,7 +525,6 @@
     "translation": "0"
   },
   "QFW07h": {
-    "translation": "",
     "message": "1 объявление",
     "placeholders": {},
     "comments": [],
@@ -534,10 +533,10 @@
         "screens/PaidServices/PaidServices.connected.tsx",
         30
       ]
-    ]
+    ],
+    "translation": "1 listing"
   },
   "LAEo5e": {
-    "translation": "",
     "message": "10 объявлений",
     "placeholders": {},
     "comments": [],
@@ -546,7 +545,8 @@
         "screens/PaidServices/PaidServices.connected.tsx",
         40
       ]
-    ]
+    ],
+    "translation": "10 listings"
   },
   "B8bJpd": {
     "message": "105082, г. Ташкент,\nСпартаковская площадь, 16/15 стр. 6",
@@ -565,7 +565,6 @@
     "translation": "105082, Tashkent,\n16/15 Spartakovskaya Square, bld. 6"
   },
   "Sp9RnU": {
-    "translation": "",
     "message": "15 объявлений",
     "placeholders": {},
     "comments": [],
@@ -574,10 +573,10 @@
         "screens/PaidServices/PaidServices.connected.tsx",
         42
       ]
-    ]
+    ],
+    "translation": "15 listings"
   },
   "VTg1Tm": {
-    "translation": "",
     "message": "2 объявления",
     "placeholders": {},
     "comments": [],
@@ -586,10 +585,10 @@
         "screens/PaidServices/PaidServices.connected.tsx",
         32
       ]
-    ]
+    ],
+    "translation": "2. ANNOUNCEMENTS"
   },
   "T6Zp50": {
-    "translation": "",
     "message": "3 объявления",
     "placeholders": {},
     "comments": [],
@@ -598,10 +597,10 @@
         "screens/PaidServices/PaidServices.connected.tsx",
         34
       ]
-    ]
+    ],
+    "translation": "3 listings"
   },
   "CpNx1z": {
-    "translation": "",
     "message": "30 объявлений",
     "placeholders": {},
     "comments": [],
@@ -610,7 +609,8 @@
         "screens/PaidServices/PaidServices.connected.tsx",
         44
       ]
-    ]
+    ],
+    "translation": "30 listings"
   },
   "1iJ+i3": {
     "message": "5 объявлений",
@@ -629,7 +629,6 @@
     "translation": "5 listings"
   },
   "R8TJv7": {
-    "translation": "",
     "message": "7 объявлений",
     "placeholders": {},
     "comments": [],
@@ -638,7 +637,8 @@
         "screens/PaidServices/PaidServices.connected.tsx",
         38
       ]
-    ]
+    ],
+    "translation": "7 listings"
   },
   "lt5b8n": {
     "message": "App Store",
@@ -653,16 +653,16 @@
     "translation": "App Store"
   },
   "8O9shh": {
-    "translation": "",
     "message": "ClickUZ",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServices/PaidServices.connected.tsx",
-        183
+        184
       ]
-    ]
+    ],
+    "translation": "ClickUZ"
   },
   "/ITcnz": {
     "message": "day",
@@ -801,28 +801,28 @@
     "translation": "O'zbekcha"
   },
   "aMvtCR": {
-    "translation": "",
     "message": "Payme",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServices/PaidServices.connected.tsx",
-        189
+        190
       ]
-    ]
+    ],
+    "translation": "Payme"
   },
   "7H9ooD": {
-    "translation": "",
     "message": "PAYNET",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServices/PaidServices.connected.tsx",
-        177
+        178
       ]
-    ]
+    ],
+    "translation": "PAYNET"
   },
   "uO9WLl": {
     "message": "Push",
@@ -837,7 +837,7 @@
     "translation": "Push"
   },
   "/kf9sv": {
-    "translation": "",
+    "translation": "I & D",
     "message": "R&D",
     "placeholders": {},
     "comments": [],
@@ -1215,7 +1215,7 @@
         38
       ]
     ],
-    "translation": ""
+    "translation": "{count} listing in favorites"
   },
   "7/8m9t": {
     "message": "В избранном {count} объявлений",
@@ -1235,7 +1235,7 @@
         45
       ]
     ],
-    "translation": ""
+    "translation": "{count} listings in favorites"
   },
   "UUpAYq": {
     "message": "В избранном {count} объявления",
@@ -1251,7 +1251,7 @@
         40
       ]
     ],
-    "translation": ""
+    "translation": "{count} listings in favorites"
   },
   "ioiHhc": {
     "message": "В ответе бэкенда нет номера телефона продавца.",
@@ -1276,6 +1276,18 @@
       ]
     ],
     "translation": "Remaining in the package"
+  },
+  "vUWTxz": {
+    "translation": "",
+    "message": "В профиль",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
+        43
+      ]
+    ]
   },
   "jLnYjR": {
     "message": "В разработке",
@@ -2042,7 +2054,7 @@
         81
       ]
     ],
-    "translation": ""
+    "translation": "Choose a city"
   },
   "UK39Uk": {
     "message": "Выберите значение",
@@ -2118,7 +2130,7 @@
         80
       ]
     ],
-    "translation": ""
+    "translation": "Please select the region"
   },
   "Qs5dG0": {
     "message": "Выберите способ оплаты",
@@ -2131,7 +2143,7 @@
       ],
       [
         "screens/PaidServices/PaidServices.connected.tsx",
-        266
+        267
       ]
     ],
     "translation": "Select your payment method"
@@ -2158,7 +2170,7 @@
         79
       ]
     ],
-    "translation": ""
+    "translation": "Select Country"
   },
   "hpyT3l": {
     "message": "Выберите страну, регион и город — объявления на экране категорий будут фильтроваться по городу (локально на устройстве).",
@@ -2170,7 +2182,7 @@
         48
       ]
     ],
-    "translation": ""
+    "translation": "Select country, region, and city — listings on the category screen will be filtered by city (locally on the device)."
   },
   "8VttKS": {
     "message": "Выберите хотя бы одну причину",
@@ -2238,7 +2250,7 @@
         165
       ]
     ],
-    "translation": ""
+    "translation": "Selected"
   },
   "79W1At": {
     "message": "Выгодное место для вашей рекламы",
@@ -2250,7 +2262,7 @@
         40
       ]
     ],
-    "translation": ""
+    "translation": "The Place for Your Adverts"
   },
   "we21Bs": {
     "message": "Выйти",
@@ -2372,10 +2384,6 @@
       [
         "screens/EditEmail/useEditEmailCustomText.ts",
         41
-      ],
-      [
-        "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
-        40
       ],
       [
         "screens/RequisitesSettings/RequisitesSettings.connected.tsx",
@@ -2535,10 +2543,10 @@
     "origin": [
       [
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
-        37
+        40
       ]
     ],
-    "translation": ""
+    "translation": "Details have been sent to your email."
   },
   "IrXtLJ": {
     "message": "Для бизнеса",
@@ -2550,7 +2558,7 @@
         41
       ]
     ],
-    "translation": ""
+    "translation": "For business use"
   },
   "CAFdOZ": {
     "message": "Для вас",
@@ -2869,8 +2877,19 @@
     "translation": "If you have any other questions, please contact us"
   },
   "CnRmH3": {
-    "translation": "",
     "message": "за день",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        127
+      ]
+    ],
+    "translation": "per Day"
+  },
+  "fo4tcL": {
+    "message": "за объявление",
     "placeholders": {},
     "comments": [],
     "origin": [
@@ -2878,19 +2897,8 @@
         "screens/PaidServices/PaidServices.connected.tsx",
         126
       ]
-    ]
-  },
-  "fo4tcL": {
-    "translation": "",
-    "message": "за объявление",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "screens/PaidServices/PaidServices.connected.tsx",
-        125
-      ]
-    ]
+    ],
+    "translation": "per listing"
   },
   "JQRsmB": {
     "message": "Заблокировать",
@@ -3031,10 +3039,10 @@
     "origin": [
       [
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
-        36
+        39
       ]
     ],
-    "translation": ""
+    "translation": "Your order has been successfully completed"
   },
   "p+2NGb": {
     "message": "Закрыть",
@@ -3159,7 +3167,7 @@
       ],
       [
         "screens/PaidServices/PaidServices.connected.tsx",
-        267
+        268
       ],
       [
         "screens/Payments/Payments.connected.tsx",
@@ -3229,7 +3237,7 @@
     "translation": "Fill in the price"
   },
   "2MoJ5R": {
-    "translation": "",
+    "translation": "There will be a selection of packages and payment (demo).",
     "message": "Здесь будет выбор пакетов и оплата (демо).",
     "placeholders": {},
     "comments": [],
@@ -3371,7 +3379,7 @@
         149
       ]
     ],
-    "translation": ""
+    "translation": "Change Location"
   },
   "MSYYL/": {
     "message": "Имя",
@@ -3466,7 +3474,6 @@
     "translation": "By using the Satib service, you agree to the terms"
   },
   "1O3e1t": {
-    "translation": "",
     "message": "Итого",
     "placeholders": {},
     "comments": [],
@@ -3479,10 +3486,10 @@
         "screens/PaidServices/PaidServices.connected.tsx",
         95
       ]
-    ]
+    ],
+    "translation": "Total"
   },
   "x9jVzp": {
-    "translation": "",
     "message": "Итого за 1 объявление",
     "placeholders": {},
     "comments": [],
@@ -3491,10 +3498,10 @@
         "screens/PaidServices/PaidServices.connected.tsx",
         66
       ]
-    ]
+    ],
+    "translation": "Total for 1 listing"
   },
   "LpyUmC": {
-    "translation": "",
     "message": "Итого за 10 объявлений",
     "placeholders": {},
     "comments": [],
@@ -3503,10 +3510,10 @@
         "screens/PaidServices/PaidServices.connected.tsx",
         76
       ]
-    ]
+    ],
+    "translation": "Total for 10 listings"
   },
   "YN9yf4": {
-    "translation": "",
     "message": "Итого за 14 дней",
     "placeholders": {},
     "comments": [],
@@ -3515,10 +3522,10 @@
         "screens/PaidServices/PaidServices.connected.tsx",
         93
       ]
-    ]
+    ],
+    "translation": "Total for 14 days"
   },
   "QmrqDQ": {
-    "translation": "",
     "message": "Итого за 15 объявлений",
     "placeholders": {},
     "comments": [],
@@ -3527,10 +3534,10 @@
         "screens/PaidServices/PaidServices.connected.tsx",
         78
       ]
-    ]
+    ],
+    "translation": "Total for 15 listings"
   },
   "bffo5V": {
-    "translation": "",
     "message": "Итого за 2 объявления",
     "placeholders": {},
     "comments": [],
@@ -3539,10 +3546,10 @@
         "screens/PaidServices/PaidServices.connected.tsx",
         68
       ]
-    ]
+    ],
+    "translation": "Total for 2 listings"
   },
   "7L3wS+": {
-    "translation": "",
     "message": "Итого за 3 дня",
     "placeholders": {},
     "comments": [],
@@ -3551,10 +3558,10 @@
         "screens/PaidServices/PaidServices.connected.tsx",
         89
       ]
-    ]
+    ],
+    "translation": "Total for 3 days"
   },
   "KWHu9Q": {
-    "translation": "",
     "message": "Итого за 3 объявления",
     "placeholders": {},
     "comments": [],
@@ -3563,10 +3570,10 @@
         "screens/PaidServices/PaidServices.connected.tsx",
         70
       ]
-    ]
+    ],
+    "translation": "Total for 3 listings"
   },
   "mdCjUA": {
-    "translation": "",
     "message": "Итого за 30 объявлений",
     "placeholders": {},
     "comments": [],
@@ -3575,10 +3582,10 @@
         "screens/PaidServices/PaidServices.connected.tsx",
         80
       ]
-    ]
+    ],
+    "translation": "Total for 30 listings"
   },
   "TJc8tI": {
-    "translation": "",
     "message": "Итого за 5 объявлений",
     "placeholders": {},
     "comments": [],
@@ -3587,10 +3594,10 @@
         "screens/PaidServices/PaidServices.connected.tsx",
         72
       ]
-    ]
+    ],
+    "translation": "Total for 5 listings"
   },
   "H5duft": {
-    "translation": "",
     "message": "Итого за 7 дней",
     "placeholders": {},
     "comments": [],
@@ -3599,10 +3606,10 @@
         "screens/PaidServices/PaidServices.connected.tsx",
         91
       ]
-    ]
+    ],
+    "translation": "Total for 7 days"
   },
   "tYe8W3": {
-    "translation": "",
     "message": "Итого за 7 объявлений",
     "placeholders": {},
     "comments": [],
@@ -3611,7 +3618,8 @@
         "screens/PaidServices/PaidServices.connected.tsx",
         74
       ]
-    ]
+    ],
+    "translation": "Total for 7 listings"
   },
   "Rcbm/i": {
     "message": "К покупкам",
@@ -4180,7 +4188,7 @@
       ],
       [
         "screens/PaidServices/PaidServices.connected.tsx",
-        171
+        172
       ]
     ],
     "translation": "My wallet"
@@ -4321,6 +4329,10 @@
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         221
+      ],
+      [
+        "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
+        44
       ]
     ],
     "translation": "Back to homepage"
@@ -4711,7 +4723,7 @@
         166
       ]
     ],
-    "translation": ""
+    "translation": "Unselected"
   },
   "66KiT+": {
     "message": "Не надо печалиться, мы уже работаем над этим делом и готовим списки для отображения",
@@ -5544,10 +5556,10 @@
     "origin": [
       [
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
-        38
+        41
       ]
     ],
-    "translation": ""
+    "translation": "Job Number:"
   },
   "MdNEZT": {
     "message": "Номер не найден. Переключили на регистрацию.",
@@ -5774,28 +5786,28 @@
     "translation": "Listings"
   },
   "r5/dOo": {
-    "translation": "",
     "message": "Ознакомиться с условиями пакета объявлений",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServices/PaidServices.connected.tsx",
-        252
+        253
       ]
-    ]
+    ],
+    "translation": "Review the Listing Package Terms"
   },
   "vKMbVz": {
-    "translation": "",
     "message": "Ознакомлен(а) с условиями пакета объявлений",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServices/PaidServices.connected.tsx",
-        259
+        260
       ]
-    ]
+    ],
+    "translation": "Familiarized with the terms of the ad package"
   },
   "6ZLX/Q": {
     "message": "Ознакомьтесь с отзывами перед покупкой",
@@ -5908,10 +5920,10 @@
     "origin": [
       [
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
-        35
+        38
       ]
     ],
-    "translation": ""
+    "translation": "Payment"
   },
   "hzE+DV": {
     "message": "Оплатить {0}",
@@ -6554,16 +6566,16 @@
     "translation": "Error: please try again!"
   },
   "fkew1D": {
-    "translation": "",
     "message": "Пакеты объявлений",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServices/PaidServices.connected.tsx",
-        244
+        245
       ]
-    ]
+    ],
+    "translation": "Listings Packages"
   },
   "Y24k9F": {
     "message": "Пароль",
@@ -6658,16 +6670,16 @@
     "translation": "Go to"
   },
   "rw1MsS": {
-    "translation": "",
     "message": "Перейти к оплате",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServices/PaidServices.connected.tsx",
-        256
+        257
       ]
-    ]
+    ],
+    "translation": "Continue"
   },
   "q8oS5W": {
     "message": "Переписка с продавцом",
@@ -6732,7 +6744,7 @@
     "origin": [
       [
         "screens/PaidServices/PaidServices.connected.tsx",
-        242
+        243
       ],
       [
         "screens/Profile/hooks/useProfileCustomText.ts",
@@ -7621,7 +7633,7 @@
         69
       ]
     ],
-    "translation": ""
+    "translation": "Popular"
   },
   "JJy/kX": {
     "message": "Популярные предложения",
@@ -7824,28 +7836,28 @@
     "translation": "Apply"
   },
   "ii/B9T": {
-    "translation": "",
     "message": "Приобрести пакеты объявлений",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServices/PaidServices.connected.tsx",
-        248
+        249
       ]
-    ]
+    ],
+    "translation": "Purchase Listing Packages"
   },
   "cIzkXi": {
-    "translation": "",
     "message": "Приобрести продвижение",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServices/PaidServices.connected.tsx",
-        248
+        249
       ]
-    ]
+    ],
+    "translation": "Purchase promotion"
   },
   "0oeGRe": {
     "message": "Причина жалобы",
@@ -8004,19 +8016,18 @@
     "translation": "Seller"
   },
   "IYFj4g": {
-    "translation": "",
     "message": "Продвижение",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServices/PaidServices.connected.tsx",
-        245
+        246
       ]
-    ]
+    ],
+    "translation": "Promotion"
   },
   "4wORzg": {
-    "translation": "",
     "message": "Продвижение 14 дней",
     "placeholders": {},
     "comments": [],
@@ -8025,10 +8036,10 @@
         "screens/PaidServices/PaidServices.connected.tsx",
         57
       ]
-    ]
+    ],
+    "translation": "14 days promotion"
   },
   "CZ2Ds9": {
-    "translation": "",
     "message": "Продвижение 3 дня",
     "placeholders": {},
     "comments": [],
@@ -8037,10 +8048,10 @@
         "screens/PaidServices/PaidServices.connected.tsx",
         53
       ]
-    ]
+    ],
+    "translation": "Promotion for 3 days"
   },
   "47WqKE": {
-    "translation": "",
     "message": "Продвижение 7 дней",
     "placeholders": {},
     "comments": [],
@@ -8049,7 +8060,8 @@
         "screens/PaidServices/PaidServices.connected.tsx",
         55
       ]
-    ]
+    ],
+    "translation": "Promotion 7 days"
   },
   "cGj+fK": {
     "message": "Продлить рекламу",
@@ -8220,7 +8232,7 @@
     "translation": "Unblock User"
   },
   "IkFc/C": {
-    "translation": "",
+    "translation": "The section is in development. Partner and team materials will appear in the next updates.",
     "message": "Раздел в разработке. Материалы для партнёров и команды появятся в следующих обновлениях.",
     "placeholders": {},
     "comments": [],
@@ -8505,7 +8517,7 @@
     "translation": "Relevant"
   },
   "LE5YPG": {
-    "translation": "",
+    "translation": "Governing Regulation (RND).",
     "message": "РНД",
     "placeholders": {},
     "comments": [],
@@ -8899,7 +8911,7 @@
         67
       ]
     ],
-    "translation": ""
+    "translation": "Latest first"
   },
   "OSsUt6": {
     "message": "Сначала старые",
@@ -8911,7 +8923,7 @@
         68
       ]
     ],
-    "translation": ""
+    "translation": "Oldest first"
   },
   "4z45I5": {
     "message": "Создайте объявление и оно появится здесь",
@@ -9910,16 +9922,16 @@
     "translation": "Specify the legal address"
   },
   "40KSby": {
-    "translation": "",
     "message": "Условия пакета появятся после подключения контента.",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServices/PaidServices.connected.tsx",
-        236
+        237
       ]
-    ]
+    ],
+    "translation": "The package terms will appear after the content is connected."
   },
   "XZR99j": {
     "message": "условия публичной оферты.",
@@ -10206,16 +10218,16 @@
     "translation": "New tickets"
   },
   "moLU+G": {
-    "translation": "",
     "message": "Чем больше количество, тем дешевле",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServices/PaidServices.connected.tsx",
-        251
+        252
       ]
-    ]
+    ],
+    "translation": "The larger the quantity, the cheaper"
   },
   "dmDcfJ": {
     "message": "Читать полностью",

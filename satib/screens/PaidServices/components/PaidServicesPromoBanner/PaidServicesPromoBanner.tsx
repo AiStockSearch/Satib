@@ -1,4 +1,5 @@
 import { useTheme } from '@shopify/restyle';
+import { SymbolView } from 'expo-symbols';
 import React, { memo, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -32,9 +33,6 @@ function createStyles(colors: AppRestyleTheme['colors']) {
       alignItems: 'center',
       justifyContent: 'center',
     },
-    iconGlyph: {
-      fontSize: ms(20),
-    },
     text: {
       flex: 1,
       color: colors.foregroundRegular,
@@ -45,11 +43,12 @@ function createStyles(colors: AppRestyleTheme['colors']) {
 export const PaidServicesPromoBanner = memo(function PaidServicesPromoBanner({ message }: PaidServicesPromoBannerProps) {
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(() => createStyles(theme.colors), [theme.colors]);
+  const giftTint = theme.colors.promotionIconTop;
 
   return (
     <View style={styles.wrap} testID='paid-services-promo-banner'>
       <View style={styles.iconBox}>
-        <Typography style={styles.iconGlyph}>🎁</Typography>
+        <SymbolView name={'gift.fill' as any} size={s(22)} tintColor={giftTint} />
       </View>
       <Typography variant='body' weight='medium' style={styles.text}>
         {message}
