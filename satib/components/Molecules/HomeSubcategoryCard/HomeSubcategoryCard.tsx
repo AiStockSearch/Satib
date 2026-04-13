@@ -1,12 +1,16 @@
-import React, { memo } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import React, { memo, useMemo } from 'react';
+import { Pressable, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 import { AppImageBackground } from '@/components/Molecules/AppImage';
 
 import { Typography } from '@/components/Typography';
 
+import type { AppRestyleTheme } from '@/theme';
 import type { HomeSubcategoryCardProps } from './HomeSubcategoryCard.types';
-import { ms, s } from '@/utils/scale';
-import { SUBCATEGORIES_CARD_HEIGHT } from '@/components/Organisms/HomeSubcategoriesHorizontalGridCarousel/HomeSubcategoriesHorizontalGridCarousel.utils';
+import {
+  createHomeSubcategoryCardThemedStyles,
+  homeSubcategoryCardStaticStyles,
+} from './HomeSubcategoryCard.styles';
 
 function deriveBorderColor(backgroundColor: string | undefined): string | undefined {
   if (!backgroundColor) return undefined;
@@ -33,8 +37,11 @@ export const HomeSubcategoryCard = memo(function HomeSubcategoryCard({
   cardWidth,
   onPress,
 }: HomeSubcategoryCardProps) {
+  const { colors } = useTheme<AppRestyleTheme>();
+  const themed = useMemo(() => createHomeSubcategoryCardThemedStyles(colors), [colors]);
+
   const faceStyle = [
-    styles.cardFace,
+    homeSubcategoryCardStaticStyles.cardFace,
     { width: cardWidth, backgroundColor },
   ];
   const borderColor = deriveBorderColor(backgroundColor);
@@ -44,72 +51,39 @@ export const HomeSubcategoryCard = memo(function HomeSubcategoryCard({
       accessibilityRole='button'
       testID={`home-subcategory-${id}`}
       onPress={onPress}
-      style={({ pressed }) => [styles.pressable, borderColor ? { borderColor, borderWidth: 1 } : undefined, pressed && styles.pressed]}
+      style={({ pressed }) => [
+        homeSubcategoryCardStaticStyles.pressable,
+        borderColor ? { borderColor, borderWidth: 1 } : undefined,
+        pressed && homeSubcategoryCardStaticStyles.pressed,
+      ]}
     >
       <View style={faceStyle}>
-        <Typography
-          variant='span'
-          weight='semibold'
-          style={styles.label}
-          numberOfLines={1}
-          ellipsizeMode='tail'
-        >
-          {label}
-        </Typography>
         {image ? (
-          <View
-            style={{
-              marginHorizontal: -s(10),
-              top: 0,
-              zIndex: -2,
-              bottom: 0,
-              left: 0,
-              right: 0,
-              position: 'absolute',
-              opacity: 0.3,
-            }}
-          >
+          <View style={homeSubcategoryCardStaticStyles.imageBackdrop}>
             <AppImageBackground
               source={image}
-              style={styles.image}
-              imageStyle={styles.image}
+              style={homeSubcategoryCardStaticStyles.image}
+              imageStyle={homeSubcategoryCardStaticStyles.image}
               contentFit='cover'
             />
           </View>
         ) : null}
+        {image ? (
+          <View
+            style={[homeSubcategoryCardStaticStyles.labelScrim, themed.labelScrim]}
+            pointerEvents='none'
+          />
+        ) : null}
+        <Typography
+          variant='span'
+          weight='semibold'
+          style={[homeSubcategoryCardStaticStyles.label, themed.label]}
+          numberOfLines={2}
+          ellipsizeMode='tail'
+        >
+          {label}
+        </Typography>
       </View>
     </Pressable>
   );
-});
-
-const styles = StyleSheet.create({
-  pressable: {
-    borderRadius: ms(10),
-    overflow: 'hidden',
-  },
-  pressed: {
-    opacity: 0.9,
-  },
-  cardFace: {
-    height: SUBCATEGORIES_CARD_HEIGHT,
-    position: 'relative',
-    overflow: 'hidden',
-    borderRadius: ms(6),
-  },
-  label: {
-    position: 'absolute',
-    left: ms(13),
-    right: ms(10),
-    top: ms(13),
-    color: '#232325',
-    fontSize: ms(12),
-    lineHeight: ms(16),
-    fontWeight: '600',
-    fontFamily: 'Inter',
-    textAlign: 'left',
-  },
-  image: {
-    flex: 1,
-    overflow: 'hidden',
-  },
 });
