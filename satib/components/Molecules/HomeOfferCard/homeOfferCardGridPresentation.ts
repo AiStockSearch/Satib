@@ -1,5 +1,6 @@
 import type { AppRestyleTheme } from '@/theme';
 import type { HomeSectionItem } from '@/screens/Home/Home.types';
+import type { ListingPromoPillIconKind } from '@/components/Molecules/ListingPromoPill/ListingPromoPill.types';
 
 export type HomeOfferCardGridPromotionVm = {
   promotionCodes: string[];
@@ -9,6 +10,7 @@ export type HomeOfferCardGridPromotionVm = {
   isAdHighlighted: boolean;
   badgeText: string;
   showBadge: boolean;
+  iconKind: ListingPromoPillIconKind;
   frameBorderColor: string;
   badgeBgColor: string;
   badgeTextColor: string;
@@ -33,6 +35,7 @@ export function deriveHomeOfferCardGridPromotionVm(
   // i18n boundary: badge text must be prepared upstream (e.g. in mapper via Lingui copy).
   const badgeText = item.badge?.trim() ? item.badge.trim() : '';
   const showBadge = Boolean(badgeText);
+  const iconKind: ListingPromoPillIconKind = isUrgent ? 'lightning' : isTop ? 'crown' : 'none';
 
   const frameBorderColor = isAdHighlighted ? colors.promotionIconHighlight : colors.homeOfferGridImageBorder;
   const priceHighlightBgColor = isPriceHighlighted ? colors.promotionWashPrice : 'transparent';
@@ -51,6 +54,7 @@ export function deriveHomeOfferCardGridPromotionVm(
     isAdHighlighted,
     badgeText,
     showBadge,
+    iconKind,
     frameBorderColor,
     badgeBgColor,
     badgeTextColor,

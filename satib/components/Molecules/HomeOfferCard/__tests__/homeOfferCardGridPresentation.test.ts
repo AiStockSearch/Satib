@@ -46,5 +46,26 @@ describe('deriveHomeOfferCardGridPromotionVm', () => {
     expect(vm.isTop).toBe(true);
     expect(vm.badgeBgColor).toBe('T');
   });
+
+  it('sets iconKind lightning when URGENT is active', () => {
+    const vm = deriveHomeOfferCardGridPromotionVm({ badge: 'Срочно', promotionCodes: ['URGENT'] }, colors);
+    expect(vm.iconKind).toBe('lightning');
+  });
+
+  it('sets iconKind crown when TOP is active without URGENT', () => {
+    const vm = deriveHomeOfferCardGridPromotionVm({ badge: 'Топ', promotionCodes: ['TOP'] }, colors);
+    expect(vm.iconKind).toBe('crown');
+  });
+
+  it('URGENT wins iconKind over TOP', () => {
+    const vm = deriveHomeOfferCardGridPromotionVm({ badge: 'Срочно', promotionCodes: ['TOP', 'URGENT'] }, colors);
+    expect(vm.iconKind).toBe('lightning');
+  });
+
+  it('sets iconKind none when badge text exists but no urgent/top codes', () => {
+    const vm = deriveHomeOfferCardGridPromotionVm({ badge: 'Акция', promotionCodes: [] }, colors);
+    expect(vm.showBadge).toBe(true);
+    expect(vm.iconKind).toBe('none');
+  });
 });
 
