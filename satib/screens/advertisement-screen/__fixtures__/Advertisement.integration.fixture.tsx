@@ -127,7 +127,7 @@ export default {
                 title: 'Выделение цены',
                 statusText: 'Осталось: 1 день',
                 statusColor: appRestyleThemeLight.colors.promotionStatusInsufficient,
-                iconName: 'tag.fill',
+                iconName: 'promotionPriceGlyph',
                 iconColor: appRestyleThemeLight.colors.promotionIconPrice,
                 iconBg: appRestyleThemeLight.colors.promotionWashPrice,
               },

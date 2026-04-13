@@ -27,7 +27,7 @@ export const PROMOTION_CATALOG: Record<PromotionId, PromotionCatalogItem> = {
   price: {
     id: 'price',
     title: 'Выделение цены',
-    iconName: 'tag.fill',
+    iconName: 'promotionPriceGlyph',
     price: 10000,
     serviceCode: 'PRICE_HIGHLIGHT',
     durationDays: 1,
@@ -36,7 +36,7 @@ export const PROMOTION_CATALOG: Record<PromotionId, PromotionCatalogItem> = {
   color: {
     id: 'color',
     title: 'Выделение цветом',
-    iconName: 'pencil.and.outline',
+    iconName: 'promotionColorGlyph',
     price: 50000,
     serviceCode: 'AD_HIGHLIGHT',
     durationDays: 3,
@@ -45,7 +45,7 @@ export const PROMOTION_CATALOG: Record<PromotionId, PromotionCatalogItem> = {
   urgent: {
     id: 'urgent',
     title: 'Срочное',
-    iconName: 'bolt.fill',
+    iconName: 'promotionUrgentGlyph',
     price: 15000,
     serviceCode: 'URGENT',
     durationDays: 30,
@@ -54,7 +54,7 @@ export const PROMOTION_CATALOG: Record<PromotionId, PromotionCatalogItem> = {
   reels: {
     id: 'reels',
     title: 'Reels',
-    iconName: 'play.rectangle.fill',
+    iconName: 'promotionReelsGlyph',
     price: 7000,
     serviceCode: null,
     durationDays: null,
@@ -65,7 +65,7 @@ export const PROMOTION_CATALOG: Record<PromotionId, PromotionCatalogItem> = {
   autorenew: {
     id: 'autorenew',
     title: 'Автопродление',
-    iconName: 'arrow.triangle.2.circlepath',
+    iconName: 'promotionAutorenewGlyph',
     price: 12000,
     serviceCode: 'AUTO_RENEW',
     durationDays: 30,

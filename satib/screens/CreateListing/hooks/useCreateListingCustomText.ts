@@ -214,6 +214,60 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       runTitle: i18n._(t`Публикация…`),
       formatLogLine: (entry: PublishLogEntry): string => {
         const p = entry.messageParams ?? {};
+
+        const mediaUploadFailureDetail = (key: string): string => {
+          switch (key) {
+            case 'copy_failed':
+              return i18n._(t`не удалось скопировать файл`);
+            case 'unsupported_uri_scheme':
+              return i18n._(t`неподдерживаемый тип ссылки на файл`);
+            case 'unsupported_mime_type':
+              return i18n._(t`неподдерживаемый формат файла`);
+            case 'upload_failed':
+              return i18n._(t`сбой загрузки на сервер`);
+            default:
+              return i18n._(t`ошибка загрузки`);
+          }
+        };
+
+        const persistHttpFailureDetail = (key: string): string => {
+          switch (key) {
+            case 'http_401':
+              return i18n._(t`требуется повторный вход`);
+            case 'http_403':
+              return i18n._(t`доступ запрещён`);
+            case 'http_5xx':
+              return i18n._(t`ошибка сервера`);
+            case 'http_4xx':
+              return i18n._(t`ошибка запроса`);
+            case 'http_error':
+              return i18n._(t`сетевая ошибка`);
+            default:
+              return i18n._(t`не удалось сохранить`);
+          }
+        };
+
+        const persistBlockedReasonDetail = (key: string): string => {
+          switch (key) {
+            case 'missing_location':
+              return i18n._(t`не указано местоположение`);
+            case 'missing_country_code':
+              return i18n._(t`не указана страна`);
+            case 'unknown_region':
+              return i18n._(t`не удалось определить регион`);
+            case 'missing_category':
+              return i18n._(t`не выбрана категория`);
+            case 'missing_city_name':
+              return i18n._(t`не указан город`);
+            case 'missing_uploader':
+              return i18n._(t`загрузка файлов недоступна`);
+            case 'missing_uploaded_refs':
+              return i18n._(t`нет ссылок на загруженные файлы`);
+            default:
+              return i18n._(t`сохранение невозможно`);
+          }
+        };
+
         switch (entry.messageKey) {
           case 'listing.publishLog.publish_started':
             return i18n._(t`Начало публикации: фото {photosCount}, видео {videosCount}`, {
@@ -237,10 +291,11 @@ export function useCreateListingCustomText(): CreateListingCustomText {
           case 'listing.publishLog.media_item_fail': {
             const mediaKindLabel =
               p.mediaKind === 'photo' ? i18n._(t`фото`) : i18n._(t`видео`);
-            return i18n._(t`Файл {index} ({mediaKind}): ошибка — {error}`, {
+            const errorDetail = mediaUploadFailureDetail(String(p.errorKey ?? 'unknown'));
+            return i18n._(t`Файл {index} ({mediaKind}): {errorDetail}`, {
               index: p.index ?? 0,
               mediaKind: mediaKindLabel,
-              error: String(p.error ?? ''),
+              errorDetail,
             });
           }
           case 'listing.publishLog.media_batch_summary':
@@ -262,18 +317,25 @@ export function useCreateListingCustomText(): CreateListingCustomText {
           case 'listing.publishLog.persist_failed': {
             const intentLabel =
               p.intent === 'update' ? i18n._(t`обновление`) : i18n._(t`создание`);
-            return i18n._(t`Ошибка сохранения ({intent}): {reason} ({httpStatus})`, {
+            const failureDetail = persistHttpFailureDetail(String(p.failureKey ?? 'unknown'));
+            const httpStatusRaw = p.httpStatus;
+            const httpStatusLabel =
+              httpStatusRaw != null && String(httpStatusRaw).trim() !== ''
+                ? String(httpStatusRaw)
+                : '—';
+            return i18n._(t`Ошибка сохранения ({intent}): {failureDetail} (HTTP {httpStatus})`, {
               intent: intentLabel,
-              reason: String(p.reason ?? ''),
-              httpStatus: String(p.httpStatus ?? ''),
+              failureDetail,
+              httpStatus: httpStatusLabel,
             });
           }
           case 'listing.publishLog.persist_blocked': {
             const intentLabel =
               p.intent === 'update' ? i18n._(t`обновление`) : i18n._(t`создание`);
-            return i18n._(t`Сохранение заблокировано ({intent}): {reason}`, {
+            const reasonDetail = persistBlockedReasonDetail(String(p.reasonKey ?? 'unknown'));
+            return i18n._(t`Сохранение заблокировано ({intent}): {reasonDetail}`, {
               intent: intentLabel,
-              reason: String(p.reason ?? ''),
+              reasonDetail,
             });
           }
           case 'listing.publishLog.upload_skipped_no_uploader':

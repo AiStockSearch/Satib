@@ -1,4 +1,4 @@
-import { isPromotionStepReadyForNext, type PromotionDraft } from '../promotionDraft';
+import { isPromotionStepReadyForNext, PAID_SERVICES_TOP_DAY_OPTIONS, type PromotionDraft } from '../promotionDraft';
 
 const emptyServices = {
   top: false,
@@ -41,6 +41,35 @@ describe('isPromotionStepReadyForNext', () => {
     const draft: PromotionDraft = {
       services: { ...emptyServices, priceHighlight: true },
       top: { enabled: false },
+      previewChannel: 'mobile',
+    };
+    expect(isPromotionStepReadyForNext(draft)).toBe(true);
+  });
+
+  it('returns false when top enabled but days are not a valid package day count', () => {
+    const draft: PromotionDraft = {
+      services: { ...emptyServices, top: true },
+      top: { enabled: true, days: 14 },
+      previewChannel: 'mobile',
+    };
+    expect(isPromotionStepReadyForNext(draft)).toBe(false);
+  });
+
+  it('returns true when top enabled and days match first option (3)', () => {
+    const first = PAID_SERVICES_TOP_DAY_OPTIONS[0].days;
+    const draft: PromotionDraft = {
+      services: { ...emptyServices, top: true },
+      top: { enabled: true, days: first },
+      previewChannel: 'mobile',
+    };
+    expect(isPromotionStepReadyForNext(draft)).toBe(true);
+  });
+
+  it('returns true when top enabled and days match last option (30)', () => {
+    const last = PAID_SERVICES_TOP_DAY_OPTIONS[PAID_SERVICES_TOP_DAY_OPTIONS.length - 1].days;
+    const draft: PromotionDraft = {
+      services: { ...emptyServices, top: true },
+      top: { enabled: true, days: last },
       previewChannel: 'mobile',
     };
     expect(isPromotionStepReadyForNext(draft)).toBe(true);

@@ -3,6 +3,14 @@ import type { ComponentType } from 'react';
 import { SvgXml } from 'react-native-svg';
 
 import { FallbackIcon } from './icons/FallbackIcon';
+import {
+  PromotionAutorenewGlyphIcon,
+  PromotionColorGlyphIcon,
+  PromotionPriceGlyphIcon,
+  PromotionReelsGlyphIcon,
+  PromotionUrgentGlyphIcon,
+  PromotionTopGlyphIcon
+} from './promotionFigmaFillIcons';
 
 export type ModalIconName =
   | 'flag'
@@ -20,6 +28,12 @@ export type ModalIconName =
   | 'tag.fill'
   | 'bolt.fill'
   | 'play.rectangle.fill'
+  /** Figma-глифы услуг продвижения (PaidServices / ActivePromotions). */
+  | 'promotionPriceGlyph'
+  | 'promotionColorGlyph'
+  | 'promotionUrgentGlyph'
+  | 'promotionReelsGlyph'
+  | 'promotionAutorenewGlyph'
   // ReviewActionsModal icon names.
   | 'exclamationmark.shield'
   // ChatContextActionsModal icon names (legacy SF-symbol-like ids).
@@ -260,6 +274,7 @@ const UserBlockIcon = memo(function UserBlockIcon({ size = 20, color = 'black' }
   return renderXmlIcon(xml, size, color);
 });
 
+
 export const modalIcons: Record<ModalIconName, ComponentType<ModalIconProps>> = {
   flag: FlagIcon,
   edit: EditIcon,
@@ -275,6 +290,12 @@ export const modalIcons: Record<ModalIconName, ComponentType<ModalIconProps>> = 
   'tag.fill': TagIcon,
   'bolt.fill': BoltIcon,
   'play.rectangle.fill': PlayRectangleIcon,
+  'chart.bar.fill': PromotionTopGlyphIcon,
+  promotionPriceGlyph: PromotionPriceGlyphIcon,
+  promotionColorGlyph: PromotionColorGlyphIcon,
+  promotionUrgentGlyph: PromotionUrgentGlyphIcon,
+  promotionReelsGlyph: PromotionReelsGlyphIcon,
+  promotionAutorenewGlyph: PromotionAutorenewGlyphIcon,
   'exclamationmark.shield': WarningIcon,
   'text.bubble': TextBubbleIcon,
   'person.crop.circle.badge.xmark': UserBlockIcon,

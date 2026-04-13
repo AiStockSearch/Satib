@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { ActivePromotionsModalScreen } from './ActivePromotionsModal.screen';
 import type { ActivePromotionsModalProps } from './ActivePromotionsModal.types';
 

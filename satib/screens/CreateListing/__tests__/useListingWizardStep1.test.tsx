@@ -4,7 +4,9 @@ import * as ExpoLocation from 'expo-location';
 import type { ListingWizardLocation } from '@/features/listing-wizard';
 import { requestUserGeolocation } from '@/utils/requestUserGeolocation';
 
-import { __resetOsmReverseCacheForTests, useListingWizardStep1 } from '../hooks/useListingWizardStep1';
+import { clearOsmReverseCacheForTests } from '@/core/location-kit';
+
+import { useListingWizardStep1 } from '../hooks/useListingWizardStep1';
 
 jest.mock('@/utils/requestUserGeolocation', () => ({
   requestUserGeolocation: jest.fn(),
@@ -32,7 +34,7 @@ const EMPTY_LOCATION: ListingWizardLocation = {
 describe('useListingWizardStep1', () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    __resetOsmReverseCacheForTests();
+    clearOsmReverseCacheForTests();
     if (typeof global.fetch !== 'function') {
       (global as unknown as { fetch: typeof fetch }).fetch = jest.fn() as unknown as typeof fetch;
     }
@@ -263,7 +265,15 @@ describe('useListingWizardStep1', () => {
     });
   });
 
-  it('uses OSM cache for repeated coordinates', async () => {
+  it('uses OSM cache for repeated coordinates and preserves city/region', async () => {
+    getFetchMock().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        display_name: 'Москва, Московский Кремль',
+        address: { city: 'Москва', state: 'Москва' },
+      }),
+    } as Response);
+
     const dispatch = jest.fn();
     const { result } = renderHook(() => useListingWizardStep1(EMPTY_LOCATION, dispatch));
 
@@ -275,6 +285,16 @@ describe('useListingWizardStep1', () => {
       expect(dispatch).toHaveBeenCalledTimes(2);
     });
 
+    expect(dispatch).toHaveBeenNthCalledWith(2, {
+      type: 'DRAFT_SET_LOCATION',
+      location: expect.objectContaining({
+        latitude: 55.7558,
+        longitude: 37.6176,
+        cityName: 'Москва',
+        regionName: 'Москва',
+      }),
+    });
+
     act(() => {
       result.current.onMapPickCoordinate(55.7558, 37.6176);
     });
@@ -284,6 +304,15 @@ describe('useListingWizardStep1', () => {
     });
 
     expect(getFetchMock()).toHaveBeenCalledTimes(1);
+    expect(dispatch).toHaveBeenNthCalledWith(4, {
+      type: 'DRAFT_SET_LOCATION',
+      location: expect.objectContaining({
+        latitude: 55.7558,
+        longitude: 37.6176,
+        cityName: 'Москва',
+        regionName: 'Москва',
+      }),
+    });
   });
 
   it('sets cityName and regionName from OSM reverse geocode address fields', async () => {

@@ -1,6 +1,6 @@
 import { useTheme } from '@shopify/restyle';
 import { SymbolView } from 'expo-symbols';
-import React, { memo, useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Typography } from '@/components/Typography';
@@ -9,17 +9,20 @@ import { ms, s, vs } from '@/utils/scale';
 
 export type PaidServicesPromoBannerProps = {
   message: string;
+  /** default — нейтральный вид; success — заливка promotionWashTop, акцент promotionIconTop */
+  tone?: 'default' | 'success';
 };
 
-function createStyles(colors: AppRestyleTheme['colors']) {
+function createStyles(colors: AppRestyleTheme['colors'], tone: 'default' | 'success') {
+  const isSuccess = tone === 'success';
   return StyleSheet.create({
     wrap: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: colors.settingsCardSurface,
+      backgroundColor: isSuccess ? colors.promotionWashTop : colors.settingsCardSurface,
       borderRadius: ms(12),
       borderWidth: StyleSheet.hairlineWidth,
-      borderColor: colors.settingsCardBorder,
+      borderColor: isSuccess ? colors.promotionIconTop : colors.settingsCardBorder,
       paddingVertical: vs(10),
       paddingHorizontal: s(12),
       marginBottom: vs(12),
@@ -29,7 +32,7 @@ function createStyles(colors: AppRestyleTheme['colors']) {
       width: s(40),
       height: s(40),
       borderRadius: ms(8),
-      backgroundColor: colors.promotionWashTop,
+      backgroundColor: isSuccess ? colors.backgroundSurface : colors.promotionWashTop,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -40,9 +43,12 @@ function createStyles(colors: AppRestyleTheme['colors']) {
   });
 }
 
-export const PaidServicesPromoBanner = memo(function PaidServicesPromoBanner({ message }: PaidServicesPromoBannerProps) {
+export const PaidServicesPromoBanner = memo(function PaidServicesPromoBanner({
+  message,
+  tone = 'default',
+}: PaidServicesPromoBannerProps) {
   const theme = useTheme<AppRestyleTheme>();
-  const styles = useMemo(() => createStyles(theme.colors), [theme.colors]);
+  const styles = useMemo(() => createStyles(theme.colors, tone), [theme.colors, tone]);
   const giftTint = theme.colors.promotionIconTop;
 
   return (

@@ -15,6 +15,8 @@ export const PaidServicesPromotionStepper = memo(function PaidServicesPromotionS
   const styles = useMemo(() => createPaidServicesPromotionStepperStyles(theme.colors), [theme.colors]);
 
   return (
+    <>
+
     <View style={styles.row} testID={props.testID ?? 'paid-services-promotion-stepper'}>
       <View style={styles.step1Column}>
         <View style={styles.circleActive}>
@@ -22,9 +24,6 @@ export const PaidServicesPromotionStepper = memo(function PaidServicesPromotionS
             1
           </Typography>
         </View>
-        <Typography variant='caption' style={styles.step1Subtitle}>
-          {props.step1Subtitle}
-        </Typography>
       </View>
 
       <View style={styles.trackWrap}>
@@ -43,5 +42,9 @@ export const PaidServicesPromotionStepper = memo(function PaidServicesPromotionS
         </View>
       </View>
     </View>
+        {/* <Typography variant='caption' style={styles.step1Subtitle}>
+          {props.step1Subtitle}
+        </Typography> */}
+    </>
   );
 });

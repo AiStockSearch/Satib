@@ -1,5 +1,4 @@
 /* eslint-disable lingui/no-unlocalized-strings */
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { vs } from '@/utils/scale';
@@ -10,6 +9,11 @@ export default {
   Default: () => (
     <View style={styles.pad}>
       <PaidServicesPromoBanner message='Чем больше количество, тем дешевле' />
+    </View>
+  ),
+  Success: () => (
+    <View style={styles.pad}>
+      <PaidServicesPromoBanner tone='success' message='Чем больше дней, тем выгоднее' />
     </View>
   ),
 };

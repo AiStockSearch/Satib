@@ -15,14 +15,26 @@ export type PromotionDraft = {
   previewChannel: PromotionPreviewChannel;
 };
 
-export const PAID_SERVICES_TOP_DAY_CHOICES = [3, 7, 14] as const;
+/** Варианты «поднятия в топ»: длительность и цена первого дня (мок под макет). */
+export const PAID_SERVICES_TOP_DAY_OPTIONS = [
+  { days: 3, firstDayPriceSom: 700 },
+  { days: 5, firstDayPriceSom: 600 },
+  { days: 7, firstDayPriceSom: 500 },
+  { days: 15, firstDayPriceSom: 400 },
+  { days: 20, firstDayPriceSom: 300 },
+  { days: 30, firstDayPriceSom: 200 },
+] as const;
+
+export type PaidServicesTopDayOption = (typeof PAID_SERVICES_TOP_DAY_OPTIONS)[number];
+
+export const PAID_SERVICES_TOP_DAY_CHOICES = PAID_SERVICES_TOP_DAY_OPTIONS.map((o) => o.days) as readonly number[];
 
 export function hasAnyPromotionServiceSelected(draft: PromotionDraft): boolean {
   return Object.values(draft.services).some(Boolean);
 }
 
 function isPaidServicesTopDayChoice(days: number): boolean {
-  return (PAID_SERVICES_TOP_DAY_CHOICES as readonly number[]).includes(days);
+  return PAID_SERVICES_TOP_DAY_OPTIONS.some((o) => o.days === days);
 }
 
 export function isPromotionStepReadyForNext(draft: PromotionDraft): boolean {

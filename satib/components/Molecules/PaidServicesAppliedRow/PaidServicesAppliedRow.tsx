@@ -14,7 +14,7 @@ export const PaidServicesAppliedRow = memo(function PaidServicesAppliedRow(props
 
   return (
     <View style={styles.row} testID={props.testID}>
-      <Typography variant='body' weight='medium' style={styles.label}>
+      <Typography  weight='regular' style={styles.label}>
         {props.label}
       </Typography>
       <View style={styles.leader} />
@@ -23,7 +23,7 @@ export const PaidServicesAppliedRow = memo(function PaidServicesAppliedRow(props
           {props.variant.value}
         </Typography>
       ) : (
-        <Typography variant='body' weight='semibold' style={styles.check}>
+        <Typography  weight='semibold' style={styles.check}>
           ✓
         </Typography>
       )}

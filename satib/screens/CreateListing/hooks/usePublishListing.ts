@@ -29,7 +29,11 @@ import {
   useCreateListingFlowOptions,
   useOptionalCreateListingPublish,
 } from '../flow/CreateListingFlowProvider';
-import type { PublishPipelineEvent } from '../domain/publishEvents';
+import {
+  mediaUploadFailureLogKey,
+  persistHttpFailureLogKey,
+  type PublishPipelineEvent,
+} from '../domain/publishEvents';
 
 type UploadedMediaRef = {
   serverId: string;
@@ -216,7 +220,7 @@ export function usePublishListing(deps?: {
         emit({
           type: 'persist_failed',
           intent: intent.kind === 'update' ? 'update' : 'create',
-          reason: parsed.message,
+          failureKey: persistHttpFailureLogKey(parsed.status),
           httpStatus: parsed.status ?? null,
         });
         dispatch({
@@ -267,7 +271,7 @@ export function usePublishListing(deps?: {
               mediaKind: item.kind,
               index: index >= 0 ? index : 0,
               ok: result.ok,
-              error: result.ok ? undefined : result.error,
+              errorKey: result.ok ? undefined : mediaUploadFailureLogKey(result.error),
             });
           },
         });
@@ -392,7 +396,7 @@ export function usePublishListing(deps?: {
             mediaKind: item.kind,
             index: index >= 0 ? index : 0,
             ok: result.ok,
-            error: result.ok ? undefined : result.error,
+            errorKey: result.ok ? undefined : mediaUploadFailureLogKey(result.error),
           });
         },
       });
@@ -518,7 +522,7 @@ export function usePublishListing(deps?: {
             mediaKind: item.kind,
             index: index >= 0 ? index : 0,
             ok: result.ok,
-            error: result.ok ? undefined : result.error,
+            errorKey: result.ok ? undefined : mediaUploadFailureLogKey(result.error),
           });
         },
       });

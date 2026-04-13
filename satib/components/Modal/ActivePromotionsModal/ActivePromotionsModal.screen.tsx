@@ -64,8 +64,8 @@ export function ActivePromotionsModalScreen({
                 disabled={!onSelectItem || item.disabled}
                 testID={`active-promotions-item-${item.id}`}
               >
-                <View style={[styles.itemIconWrap, { backgroundColor: item.iconBg }]}>
-                  {React.createElement(getModalIcon(item.iconName), { size: 20, color: item.iconColor })}
+                <View style={[styles.itemIconWrap]}>
+                  {React.createElement(getModalIcon(item.iconName), { size: 20 })}
                 </View>
                 <View style={styles.itemContent}>
                   <Typography variant='body' weight='bold' family='inter' style={styles.itemTitle}>

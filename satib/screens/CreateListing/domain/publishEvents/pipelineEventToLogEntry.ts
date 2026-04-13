@@ -2,6 +2,7 @@ import { generateIdempotencyKey } from '@/utils/idempotencyKey';
 
 import type { PublishPipelineEvent } from './publishPipelineEvent';
 import type { PublishLogEntry } from './types';
+import { persistBlockedReasonLogKey } from './publishLogSanitize';
 
 /**
  * Маппинг события пайплайна в запись журнала (без `ts` — добавляет `appendPublishLogEntry`).
@@ -39,7 +40,7 @@ export function pipelineEventToLogEntry(e: PublishPipelineEvent): Omit<PublishLo
         messageParams: {
           index: e.index + 1,
           mediaKind: e.mediaKind,
-          ...(e.error ? { error: e.error } : {}),
+          ...(!e.ok && e.errorKey ? { errorKey: e.errorKey } : {}),
         },
       };
     case 'media_batch_summary':
@@ -74,7 +75,7 @@ export function pipelineEventToLogEntry(e: PublishPipelineEvent): Omit<PublishLo
         messageKey: 'listing.publishLog.persist_failed',
         messageParams: {
           intent: e.intent,
-          reason: e.reason ?? '',
+          failureKey: e.failureKey,
           httpStatus: e.httpStatus ?? '',
         },
       };
@@ -83,7 +84,7 @@ export function pipelineEventToLogEntry(e: PublishPipelineEvent): Omit<PublishLo
         id,
         kind: 'error',
         messageKey: 'listing.publishLog.persist_blocked',
-        messageParams: { intent: e.intent, reason: e.reason },
+        messageParams: { intent: e.intent, reasonKey: persistBlockedReasonLogKey(e.reason) },
       };
     case 'upload_skipped_no_uploader':
       return {

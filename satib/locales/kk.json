@@ -406,17 +406,38 @@
     "message": "{0} дн.",
     "placeholders": {
       "0": [
-        "draft.top.days"
+        "draft.top.days",
+        "opt.days"
       ]
     },
     "comments": [],
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        181
+        185
+      ],
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        214
       ]
     ],
-    "translation": ""
+    "translation": "{0} дн."
+  },
+  "pkASty": {
+    "message": "{0} сум",
+    "placeholders": {
+      "0": [
+        "opt.firstDayPriceSom"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        220
+      ]
+    ],
+    "translation": "{0} сум"
   },
   "i+wXox": {
     "translation": "{count, plural, one {Favorite # listing} few {Favorite # listings} many {Favorite # listings} other {Favorite # listings}}",
@@ -550,7 +571,7 @@
         190
       ]
     ],
-    "translation": "",
+    "translation": "1 / 2",
     "obsolete": true
   },
   "TyVuX0": {
@@ -606,6 +627,18 @@
     ],
     "translation": "105082, Ташкент,\n16/15 Спартаковская алаңы, д. 6"
   },
+  "fGsix/": {
+    "message": "15 дней",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        205
+      ]
+    ],
+    "translation": "15 дней"
+  },
   "Sp9RnU": {
     "message": "15 объявлений",
     "placeholders": {},
@@ -625,10 +658,10 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        149
+        152
       ]
     ],
-    "translation": ""
+    "translation": "2 000 сум"
   },
   "VTg1Tm": {
     "message": "2 объявления",
@@ -642,6 +675,18 @@
     ],
     "translation": "2 тізім"
   },
+  "hGBpM+": {
+    "message": "20 дней",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        208
+      ]
+    ],
+    "translation": "20 дней"
+  },
   "jCLe1h": {
     "message": "3 000 сум",
     "placeholders": {},
@@ -649,10 +694,22 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        125
+        123
       ]
     ],
-    "translation": ""
+    "translation": "3 000 сум"
+  },
+  "X4tX2M": {
+    "message": "3 дня",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        196
+      ]
+    ],
+    "translation": "3 дня"
   },
   "T6Zp50": {
     "message": "3 объявления",
@@ -665,6 +722,18 @@
       ]
     ],
     "translation": "3 тізім"
+  },
+  "nUCiC2": {
+    "message": "30 дней",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        211
+      ]
+    ],
+    "translation": "30 дней"
   },
   "CpNx1z": {
     "message": "30 объявлений",
@@ -685,10 +754,22 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        131
+        130
       ]
     ],
-    "translation": ""
+    "translation": "5 000 сум"
+  },
+  "JUfuKr": {
+    "message": "5 дней",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        199
+      ]
+    ],
+    "translation": "5 дней"
   },
   "1iJ+i3": {
     "message": "5 объявлений",
@@ -713,10 +794,22 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        143
+        144
       ]
     ],
-    "translation": ""
+    "translation": "7 000 сум"
+  },
+  "AInBH4": {
+    "message": "7 дней",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        202
+      ]
+    ],
+    "translation": "7 дней"
   },
   "R8TJv7": {
     "message": "7 объявлений",
@@ -740,7 +833,7 @@
         137
       ]
     ],
-    "translation": ""
+    "translation": "8 000 сум"
   },
   "lt5b8n": {
     "message": "App Store",
@@ -1077,14 +1170,14 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        148
+        151
       ],
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        170
+        174
       ]
     ],
-    "translation": ""
+    "translation": "Автопродление"
   },
   "sRUO+m": {
     "message": "Автопродление включено",
@@ -1105,7 +1198,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        211
+        210
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
@@ -1621,7 +1714,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        838
+        824
       ]
     ],
     "translation": "Дұрыс координаттарды енгізіңіз: ендік -90-дан 90-ға дейін және бойлық -180-ден 180-ге дейін."
@@ -1709,7 +1802,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        216
+        215
       ]
     ],
     "translation": "Орналасқан жерді енгізіңіз"
@@ -1777,6 +1870,18 @@
       ]
     ],
     "translation": "Мұнда іздейтін..."
+  },
+  "z4yRkm": {
+    "message": "Введите текст для поиска.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
+        482
+      ]
+    ],
+    "translation": "Іздеу үшін мәтін енгізіңіз."
   },
   "Bu35I4": {
     "message": "Введите телефон и пароль.",
@@ -1880,7 +1985,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        603
+        589
       ]
     ],
     "translation": "Орналасу қызметтерін қосыңыз."
@@ -2217,6 +2322,18 @@
     ],
     "translation": "Іздеуде мекенжайды таңдаңыз немесе енгізіңіз"
   },
+  "vGTHx4": {
+    "message": "Выберите количество дней в топе",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        236
+      ]
+    ],
+    "translation": "Выберите количество дней в топе"
+  },
   "J1xRF1": {
     "message": "Выберите местоположение",
     "placeholders": {},
@@ -2256,10 +2373,11 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        196
+        208
       ]
     ],
-    "translation": ""
+    "translation": "Выберите период поднятия в топ",
+    "obsolete": true
   },
   "w/ifBb": {
     "message": "Выберите регион",
@@ -2368,7 +2486,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        195
+        194
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
@@ -2396,10 +2514,10 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        183
+        187
       ]
     ],
-    "translation": ""
+    "translation": "Выбрать"
   },
   "79W1At": {
     "message": "Выгодное место для вашей рекламы",
@@ -2420,10 +2538,10 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        166
+        170
       ]
     ],
-    "translation": ""
+    "translation": "Выделение цены"
   },
   "9Efvx7": {
     "message": "Выделить цену",
@@ -2432,10 +2550,10 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        124
+        122
       ]
     ],
-    "translation": ""
+    "translation": "Выделить цену"
   },
   "we21Bs": {
     "message": "Выйти",
@@ -2492,7 +2610,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        605
+        591
       ]
     ],
     "translation": "Геолокация"
@@ -2544,7 +2662,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        197
+        196
       ],
       [
         "screens/ChatDialog/ChatDialog.connected.tsx",
@@ -2608,7 +2726,7 @@
       ],
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        198
+        238
       ]
     ],
     "translation": "Одан әрі"
@@ -2952,10 +3070,22 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        210
+        209
       ]
     ],
     "translation": "Бойлығы"
+  },
+  "Sni4xG": {
+    "message": "Дополнительные показы в формате коротких видео — охват новой аудитории",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        145
+      ]
+    ],
+    "translation": "Дополнительные показы в формате коротких видео — охват новой аудитории"
   },
   "Naf+4q": {
     "message": "Доставлено",
@@ -3341,7 +3471,7 @@
       ],
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        208
+        207
       ],
       [
         "screens/ChatDialog/ChatDialog.connected.tsx",
@@ -3390,6 +3520,10 @@
       [
         "screens/Notifications/hooks/useNotificationsScreenCopy.ts",
         20
+      ],
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        237
       ],
       [
         "screens/Payments/Payments.connected.tsx",
@@ -3458,6 +3592,18 @@
     ],
     "translation": "Баға толтырыңыз"
   },
+  "tgy0Aw": {
+    "message": "Запрос слишком длинный. Сократите до 512 символов.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
+        481
+      ]
+    ],
+    "translation": "Сұрау тым ұзын. Оны 512 таңбаға дейін қысқартыңыз."
+  },
   "2MoJ5R": {
     "translation": "Пакеттер мен төлемдердің (демо) таңдауы болады.",
     "message": "Здесь будет выбор пакетов и оплата (демо).",
@@ -3498,6 +3644,18 @@
       ]
     ],
     "translation": "Сәлеметсіз бе!"
+  },
+  "Q86Kkw": {
+    "message": "Значок «Срочно» и приоритет в выдаче — быстрее находят покупатели",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        138
+      ]
+    ],
+    "translation": "Значок «Срочно» и приоритет в выдаче — быстрее находят покупатели"
   },
   "+6VQNZ": {
     "message": "Из Home",
@@ -3957,10 +4115,22 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        230
+        229
       ]
     ],
     "translation": "Карта: Apple MapKit (реакциялық жергілікті карталар)"
+  },
+  "pG9iTO": {
+    "message": "Карточка выделяется цветом в поиске и на главной — ловит взгляд",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        131
+      ]
+    ],
+    "translation": "Карточка выделяется цветом в поиске и на главной — ловит взгляд"
   },
   "33gOjH": {
     "message": "Категории",
@@ -4077,10 +4247,10 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        194
+        233
       ]
     ],
-    "translation": ""
+    "translation": "Количество дней"
   },
   "wUCyLK": {
     "message": "Комментарий",
@@ -4185,7 +4355,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        837
+        823
       ]
     ],
     "translation": "Координаттар"
@@ -4309,7 +4479,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        215
+        214
       ],
       [
         "screens/EditContacts/hooks/useEditContactsCustomText.ts",
@@ -4389,7 +4559,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        196
+        195
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
@@ -4621,7 +4791,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        358
+        357
       ]
     ],
     "translation": "Аймақтағы картада"
@@ -4701,7 +4871,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        204
+        203
       ]
     ],
     "translation": "Кеңейту үшін басыңыз"
@@ -4713,7 +4883,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        776
+        762
       ],
       [
         "screens/CreateListing/hooks/useListingWizardStepCtaVm.ts",
@@ -4777,7 +4947,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        203
+        202
       ]
     ],
     "translation": "Іздеу"
@@ -4789,7 +4959,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        214
+        213
       ]
     ],
     "translation": "PIN-код бойынша табу"
@@ -4905,7 +5075,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        206
+        205
       ]
     ],
     "translation": "Орналасқан жері"
@@ -5305,7 +5475,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        604
+        590
       ]
     ],
     "translation": "Координаттарды анықтау мүмкін емес. Әрекетті қайталаңыз."
@@ -5833,7 +6003,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        218
+        217
       ]
     ],
     "translation": "Фотосурет жоқ"
@@ -5869,14 +6039,26 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        517
+        503
       ],
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        563
+        549
       ]
     ],
     "translation": "Ешқандай нәтиже табылмады. Сұрауыңызды нақтылаңыз."
+  },
+  "vcjnJ9": {
+    "message": "Новинка",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        146
+      ]
+    ],
+    "translation": "Новинка"
   },
   "DvuA+M": {
     "message": "Новое уведомление",
@@ -6246,6 +6428,18 @@
     ],
     "translation": ""
   },
+  "uQDb0a": {
+    "message": "Объявление чаще показывается вверху ленты — больше просмотров и откликов",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        116
+      ]
+    ],
+    "translation": "Объявление чаще показывается вверху ленты — больше просмотров и откликов"
+  },
   "/YnoWh": {
     "message": "Объявления",
     "placeholders": {},
@@ -6253,7 +6447,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        363
+        362
       ]
     ],
     "translation": "Хабарландырулар"
@@ -6485,10 +6679,10 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        119
+        114
       ]
     ],
-    "translation": ""
+    "translation": "от 12 000 сум"
   },
   "9MvIiy": {
     "message": "Ответить",
@@ -6525,7 +6719,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        200
+        199
       ]
     ],
     "translation": "Картаны жою"
@@ -6797,7 +6991,7 @@
       ],
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        198
+        197
       ],
       [
         "screens/ChatDialog/ChatDialog.connected.tsx",
@@ -7211,7 +7405,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        194
+        193
       ]
     ],
     "translation": "Қала орталығына барыңыз"
@@ -7506,10 +7700,10 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        118
+        113
       ]
     ],
-    "translation": ""
+    "translation": "Поднятие в топ"
   },
   "B9uxAt": {
     "message": "Поднятие в топ: {topDays} дней",
@@ -7522,10 +7716,10 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        162
+        166
       ]
     ],
-    "translation": ""
+    "translation": "Поднятие в топ: {topDays} дней"
   },
   "KhtsS7": {
     "message": "Поднятие в топ: не выбрано количество дней",
@@ -7534,10 +7728,10 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        163
+        167
       ]
     ],
-    "translation": ""
+    "translation": "Поднятие в топ: не выбрано количество дней"
   },
   "Fqsz73": {
     "message": "Подождите, пока загрузятся характеристики",
@@ -7638,11 +7832,15 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        517
+        483
       ],
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        563
+        503
+      ],
+      [
+        "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
+        549
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -7690,7 +7888,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        202
+        201
       ]
     ],
     "translation": "Қаланы табу"
@@ -7702,7 +7900,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        213
+        212
       ]
     ],
     "translation": "Адресті іздеу"
@@ -7738,7 +7936,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        201
+        200
       ]
     ],
     "translation": "Іздеу тізімдері"
@@ -7878,7 +8076,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        233
+        232
       ]
     ],
     "translation": ""
@@ -7918,14 +8116,14 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        142
+        143
       ],
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        169
+        173
       ]
     ],
-    "translation": ""
+    "translation": "Показы в Reels"
   },
   "nqxQXF": {
     "message": "Покупатели ещё не оставили оценок.",
@@ -8442,7 +8640,7 @@
       ],
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        193
+        232
       ]
     ],
     "translation": "Қарап алу"
@@ -8470,7 +8668,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        199
+        198
       ]
     ],
     "translation": "Кестеде ұлғайту"
@@ -8511,10 +8709,6 @@
       [
         "screens/MenuLocation/MenuLocation.connected.tsx",
         163
-      ],
-      [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        197
       ]
     ],
     "translation": "Қолдану"
@@ -8526,10 +8720,10 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        192
+        231
       ]
     ],
-    "translation": ""
+    "translation": "Применяемые услуги"
   },
   "ii/B9T": {
     "message": "Приобрести пакеты объявлений",
@@ -8719,7 +8913,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        189
+        228
       ]
     ],
     "translation": "Науқан"
@@ -8774,6 +8968,18 @@
     ],
     "translation": "Акция 7 күн",
     "obsolete": true
+  },
+  "s+4KUN": {
+    "message": "Продление без ручного действия — объявление не «потеряется» внезапно",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        153
+      ]
+    ],
+    "translation": "Продление без ручного действия — объявление не «потеряется» внезапно"
   },
   "cGj+fK": {
     "message": "Продлить рекламу",
@@ -8999,7 +9205,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        601
+        587
       ]
     ],
     "translation": "Құрылғы параметрлерінде геолокацияға қол жеткізуге рұқсат етіңіз."
@@ -9011,11 +9217,11 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        205
+        204
       ],
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        207
+        206
       ]
     ],
     "translation": "Көрші"
@@ -9119,7 +9325,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        212
+        211
       ]
     ],
     "translation": "Іздеу режімі"
@@ -9977,7 +10183,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        197
+        196
       ]
     ],
     "translation": "Нүктені сақтау"
@@ -10054,10 +10260,10 @@
       ],
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        168
+        172
       ]
     ],
-    "translation": ""
+    "translation": "Срочное объявление"
   },
   "MKW2UU": {
     "message": "Старые",
@@ -10082,6 +10288,18 @@
       ]
     ],
     "translation": "ескі"
+  },
+  "+sAUE6": {
+    "message": "Стоимость 1-го дня",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        191
+      ]
+    ],
+    "translation": "Стоимость 1-го дня"
   },
   "HT4R6Y": {
     "message": "Страница не найдена",
@@ -10278,11 +10496,11 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        222
+        221
       ],
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        488
+        467
       ]
     ],
     "translation": "Нүкте"
@@ -10310,7 +10528,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        220
+        219
       ]
     ],
     "translation": "Картадағы нүктені картаға басу арқылы өзгертуге болады."
@@ -10830,10 +11048,10 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        173
+        177
       ]
     ],
-    "translation": ""
+    "translation": "Услуги пока не выбраны"
   },
   "/MwsJl": {
     "message": "Услуги продвижения",
@@ -10842,10 +11060,10 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        191
+        230
       ]
     ],
-    "translation": ""
+    "translation": "Услуги продвижения"
   },
   "WiSewy": {
     "message": "Уточнение",
@@ -10927,7 +11145,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        217
+        216
       ]
     ],
     "translation": "Карта режимін сүзгілеу"
@@ -11059,14 +11277,14 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        130
+        129
       ],
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        167
+        171
       ]
     ],
-    "translation": ""
+    "translation": "Цветное выделение"
   },
   "DMfJfu": {
     "message": "Цена",
@@ -11095,6 +11313,18 @@
       ]
     ],
     "translation": "1 дана бағасы"
+  },
+  "SCLj5U": {
+    "message": "Цена заметнее среди похожих предложений — проще сравнить и выбрать",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        124
+      ]
+    ],
+    "translation": "Цена заметнее среди похожих предложений — проще сравнить и выбрать"
   },
   "VSh7Ls": {
     "message": "Цена и контакты",
@@ -11192,6 +11422,18 @@
     ],
     "translation": "Чаттар, жаңа хабарламалар"
   },
+  "ni8zoZ": {
+    "message": "Чем больше дней, тем выгоднее",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        48
+      ]
+    ],
+    "translation": "Чем больше дней, тем выгоднее"
+  },
   "moLU+G": {
     "message": "Чем больше количество, тем дешевле",
     "placeholders": {},
@@ -11245,16 +11487,16 @@
     "translation": "Тіркелгіңізді жою үшін алдымен қолданбаға кіріңіз."
   },
   "tKMIHA": {
-    "translation": "",
     "message": "Шаг 1: Выберите вид продвижения",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        190
+        229
       ]
-    ]
+    ],
+    "translation": "Шаг 1: Выберите вид продвижения"
   },
   "MwuHjA": {
     "message": "Широкий ассортимент",
@@ -11275,7 +11517,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        209
+        208
       ]
     ],
     "translation": "Ендігі"

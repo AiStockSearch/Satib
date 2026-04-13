@@ -12,6 +12,7 @@ import type {
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { navigateToDetailsFromHomeStack } from '@/navigation/navigateToDetailsFromHomeStack';
 import { ConsoleLogger } from '@/core/logger';
+import { resolveAddressFromLatLng, toMapReverseGeocodeResult, validateAddressSearchQuery } from '@/core/location-kit';
 import {
   applyMapTapCoordinate,
   applyMyLocationCoordinate,
@@ -61,8 +62,6 @@ import {
 } from './data/mapPickerListings';
 import { formatMapPickerPriceForDisplay } from './utils/mapPickerPriceDisplay';
 import { parseMapPickerCoordinates } from './utils/mapPickerCoordinates';
-import { formatReverseGeocodeAddressLabel } from './utils/reverseGeocodeAddress';
-
 type Props = NativeStackScreenProps<HomeStackParamList, 'CategoryFiltersMapPicker'>;
 
 /** Без params навигация падает; при открытии без аргумента (deep link, тест) — разумные значения по умолчанию. */
@@ -462,31 +461,12 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
         return candidates.slice(0, options?.limit ?? 5);
       },
       reverseByCoordinate: async (latitude, longitude) => {
-        try {
-          const list = await Location.reverseGeocodeAsync({ latitude, longitude });
-          const first = list[0];
-          if (first) {
-            const addressLabel = formatReverseGeocodeAddressLabel(first);
-            if (addressLabel.length > 0) {
-              return {
-                addressLabel,
-                city: String(first.city ?? '').trim() || undefined,
-                district: String(first.district ?? '').trim() || undefined,
-                countryCode: String(first.isoCountryCode ?? '').trim().toUpperCase() || undefined,
-              };
-            }
-          }
-        } catch {
-          // Ignore provider failure and fallback to local heuristics.
-        }
-
-        const city = tryMatchCityByCoordinates(latitude, longitude);
-        if (city) {
-          return { addressLabel: city, city };
-        }
-        return {
-          addressLabel: `${i18n._(t`Точка`)}: ${latitude.toFixed(6)}, ${longitude.toFixed(6)}`,
-        };
+        const parts = await resolveAddressFromLatLng(latitude, longitude, {
+          acceptLanguage: 'ru',
+          localHeuristic: tryMatchCityByCoordinates,
+          coordinateFallbackPointLabel: i18n._(t`Точка`),
+        });
+        return toMapReverseGeocodeResult(parts);
       },
     }),
     [i18n, i18n.locale]
@@ -494,10 +474,16 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
 
   const runAddressSearch = useCallback(
     async (query: string) => {
-      const normalizedInputQuery = normalizeMapSearchQuery(query);
-      if (!normalizedInputQuery) {
+      const validated = validateAddressSearchQuery(query);
+      if (!validated.ok) {
+        const message =
+          validated.errorKey === 'too_long'
+            ? i18n._(t`Запрос слишком длинный. Сократите до 512 символов.`)
+            : i18n._(t`Введите текст для поиска.`);
+        Alert.alert(i18n._(t`Поиск`), message);
         return;
       }
+      const normalizedInputQuery = validated.normalized;
       const nextCheckpoint = {
         stage: mapSearchStage,
         normalizedQuery: normalizedInputQuery,

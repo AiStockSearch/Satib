@@ -11,11 +11,18 @@ export type PublishPipelineEvent =
       mediaKind: 'photo' | 'video';
       index: number;
       ok: boolean;
-      error?: string;
+      /** Только при ok === false; безопасный ключ, не сырое сообщение. */
+      errorKey?: string;
     }
   | { type: 'media_batch_summary'; uploadedCount: number; failedCount: number; totalCount: number }
   | { type: 'persist_started'; intent: 'create' | 'update' }
   | { type: 'persist_success'; intent: 'create' | 'update'; adId?: string }
-  | { type: 'persist_failed'; intent: 'create' | 'update'; reason?: string; httpStatus?: number | null }
+  | {
+      type: 'persist_failed';
+      intent: 'create' | 'update';
+      /** Классификация ошибки без текста API. */
+      failureKey: string;
+      httpStatus?: number | null;
+    }
   | { type: 'persist_blocked'; intent: 'create' | 'update'; reason: string }
   | { type: 'upload_skipped_no_uploader'; totalMediaCount: number };
