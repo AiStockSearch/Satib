@@ -1,5 +1,7 @@
 import type { PromotionServiceFlags } from '@/screens/PaidServices/domain/promotionDraft';
 
+export type { PromotionPreviewChannel } from '@/screens/PaidServices/domain/promotionDraft';
+
 export type ListingPromotionPreviewPricePresentation = 'plain' | 'pill';
 
 export type ListingPromotionPreviewCardFrame = 'default' | 'emphasized';

@@ -1,9 +1,11 @@
 import { memo, useMemo, type ReactNode } from 'react';
 import { View } from 'react-native';
 
-import type { PromotionPreviewChannel } from '@/screens/PaidServices/domain/promotionDraft';
 import type { PaidServicesPromotionPreviewMockListing } from '@/screens/PaidServicesPromotion/domain/paidServicesPromotionPreviewMock';
-import type { ListingPromotionPreviewVm } from '@/screens/PaidServicesPromotion/domain/paidServicesPromotionPreview.types';
+import type {
+  ListingPromotionPreviewVm,
+  PromotionPreviewChannel,
+} from '@/screens/PaidServicesPromotion/domain/paidServicesPromotionPreview.types';
 
 import { PaidServicesPromotionPreviewDesktop } from '../PaidServicesPromotionPreviewDesktop';
 import { PaidServicesPromotionPreviewMobile } from '../PaidServicesPromotionPreviewMobile';

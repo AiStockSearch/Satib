@@ -41,9 +41,6 @@ export function createPaidServicesPromotionPreviewDesktopStyles(paint: PaidServi
       width: '100%',
       height: '100%',
     },
-    imageInner: {
-      flex: 1,
-    },
     urgentBadge: {
       position: 'absolute',
       top: s(6),

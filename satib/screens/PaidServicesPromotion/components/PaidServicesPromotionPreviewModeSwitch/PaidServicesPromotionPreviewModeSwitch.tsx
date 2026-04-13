@@ -1,7 +1,7 @@
 import { memo, useMemo } from 'react';
 import { Pressable, View } from 'react-native';
 
-import type { PromotionPreviewChannel } from '@/screens/PaidServices/domain/promotionDraft';
+import type { PromotionPreviewChannel } from '@/screens/PaidServicesPromotion/domain/paidServicesPromotionPreview.types';
 import { useTheme, type AppRestyleTheme } from '@/theme';
 
 import {
