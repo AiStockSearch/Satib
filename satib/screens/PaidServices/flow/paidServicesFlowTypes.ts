@@ -4,6 +4,7 @@ import type { PromotionDraft } from '../domain/promotionDraft';
 export type PaidServicesFlowPackagesState = {
   selectedPackageId: string;
   termsAccepted: boolean;
+  /** Отдельная продуктовая опция; UI появится позже — пока только в состоянии флоу. */
   optionB: boolean;
   /**
    * Количество поднятий для калькулятора; если не задано — в connected подставляется adsCount выбранного пакета.
@@ -28,6 +29,5 @@ export type PaidServicesFlowState = {
 export type PaidServicesFlowAction =
   | { type: 'packages/set'; payload: Partial<PaidServicesFlowPackagesState> }
   | { type: 'promotion/set'; payload: PromotionDraft }
-  | { type: 'promotion/patch'; payload: Partial<PromotionDraft> }
   | { type: 'placement/set'; payload: PaidServicesPlacementState }
   | { type: 'flowFlags/set'; payload: Partial<PaidServicesFlowFlags> };

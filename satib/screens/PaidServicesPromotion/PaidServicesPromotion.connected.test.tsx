@@ -20,12 +20,21 @@ jest.mock('./PaidServicesPromotion.screen', () => ({
 const mockGoBack = jest.fn();
 const mockNavigate = jest.fn();
 
-jest.mock('@react-navigation/native', () => ({
-  useNavigation: () => ({
-    goBack: mockGoBack,
-    navigate: mockNavigate,
-  }),
-}));
+jest.mock('@react-navigation/native', () => {
+  const React = require('react');
+  return {
+    useNavigation: () => ({
+      goBack: mockGoBack,
+      navigate: mockNavigate,
+    }),
+    useFocusEffect: (cb: () => void | (() => void)) => {
+      React.useEffect(() => {
+        const cleanup = cb();
+        return typeof cleanup === 'function' ? cleanup : undefined;
+      }, [cb]);
+    },
+  };
+});
 
 jest.mock('@shopify/restyle', () => {
   const actual = jest.requireActual('@shopify/restyle');
@@ -116,7 +125,7 @@ describe('PaidServicesPromotion.connected', () => {
     });
 
     expect(capturedProps?.isTopDaysModalVisible).toBe(false);
-    expect(capturedProps?.draft.top.days).toBeUndefined();
+    expect(capturedProps?.canProceed).toBe(false);
     expect(capturedProps?.selectedTopDays).toBeUndefined();
   });
 });

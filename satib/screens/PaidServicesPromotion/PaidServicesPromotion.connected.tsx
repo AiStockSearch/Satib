@@ -1,6 +1,6 @@
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useCallback, useMemo, useState } from 'react';
 import { useTheme } from '@shopify/restyle';
@@ -28,6 +28,14 @@ export function PaidServicesPromotionScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<PaidServicesStackParamList>>();
   const { state, dispatch } = usePaidServicesFlow();
   const draft = state.promotion;
+
+  useFocusEffect(
+    useCallback(() => {
+      if (!state.flowFlags.enteredPromotion) {
+        dispatch({ type: 'flowFlags/set', payload: { enteredPromotion: true } });
+      }
+    }, [dispatch, state.flowFlags.enteredPromotion]),
+  );
 
   const selectedPackage = useMemo(() => {
     const id = state.packages.selectedPackageId;
@@ -271,7 +279,6 @@ export function PaidServicesPromotionScreen() {
       topDaysModalCloseLabel: i18n._(t`Закрыть`),
       nextLabel: i18n._(t`Далее`),
       canProceed,
-      draft,
       serviceRows,
       appliedCalculatorRows,
       appliedPerDayLabel: i18n._(t`Сумма продвижения за 1 день`),

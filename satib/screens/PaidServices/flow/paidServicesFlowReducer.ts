@@ -9,8 +9,6 @@ export function paidServicesFlowReducer(
       return { ...state, packages: { ...state.packages, ...action.payload } };
     case 'promotion/set':
       return { ...state, promotion: action.payload };
-    case 'promotion/patch':
-      return { ...state, promotion: { ...state.promotion, ...action.payload } };
     case 'placement/set':
       return { ...state, placement: action.payload };
     case 'flowFlags/set':

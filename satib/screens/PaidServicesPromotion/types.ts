@@ -1,4 +1,4 @@
-import type { PromotionDraft, PromotionServiceFlags } from '@/screens/PaidServices/domain/promotionDraft';
+import type { PromotionServiceFlags } from '@/screens/PaidServices/domain/promotionDraft';
 
 export type PromotionServiceKey = keyof PromotionServiceFlags;
 
@@ -43,7 +43,6 @@ export type PaidServicesPromotionViewProps = {
   topDaysModalCloseLabel: string;
   nextLabel: string;
   canProceed: boolean;
-  draft: PromotionDraft;
   serviceRows: PaidServicesPromotionServiceRowVm[];
   appliedCalculatorRows: PaidServicesAppliedCalculatorRowVm[];
   appliedPerDayLabel: string;
