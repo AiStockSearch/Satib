@@ -118,6 +118,7 @@ export function HomeSubcategoriesView({
       <AppHeader
         mode='search'
         variant='light'
+        goBack={onPressBack}
         title={headerCopy.searchTitle}
         testID='home-subcategories-app-header'
         searchQuery={searchQuery}

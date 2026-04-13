@@ -81,19 +81,6 @@ export function createHomeBlocksRenderers({
     subcategories: () => (
       <View>
         <View style={homeBlocksRenderersStyles.subcategoriesHeaderRow}>
-          <Pressable
-            style={homeBlocksRenderersStyles.subcategoriesHeaderTap}
-            onPress={navigation.goBack}
-            accessibilityRole="button"
-            testID="home-subcategories-back"
-          >
-            <View style={homeBlocksRenderersStyles.backIconWrap}>
-              <SymbolView
-                name={{ ios: 'chevron.left', android: 'arrow_back', web: 'arrow_back' }}
-                size={vs(16)}
-                tintColor={subcategoriesHeaderChrome.backIconTint}
-              />
-            </View>
             <View style={homeBlocksRenderersStyles.subcategoriesTitleWrap}>
               <Typography
                 variant='title'
@@ -106,7 +93,6 @@ export function createHomeBlocksRenderers({
                 {subcategoriesSectionTitle}
               </Typography>
             </View>
-          </Pressable>
         </View>
         <HomeSubcategoriesAnimatedBlockConnected
           categories={vm.categories}

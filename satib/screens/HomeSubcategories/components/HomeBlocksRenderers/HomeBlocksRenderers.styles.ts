@@ -21,11 +21,13 @@ export const homeBlocksRenderersStyles = StyleSheet.create({
   },
   subcategoriesTitleWrap: {
     flex: 1,
+    paddingHorizontal: s(5),
+    marginTop: vs(16),
   },
   subcategoriesHeading: {
     paddingHorizontal: s(5),
-    fontSize: s(24),
-    lineHeight: s(24),
+    fontSize: s(20),
+    lineHeight: s(20),
     fontWeight: '600',
   },
   featuredToolbarWrap: {

@@ -16,6 +16,7 @@ import { AppHeaderShell } from '@/wrapper/AppHeader/parts/AppHeaderShell';
 import { AppHeaderTitleDefaultCenter, AppHeaderTitleDefaultLeft } from '@/wrapper/AppHeader/parts/AppHeaderTitleDefaultCenter';
 import { AppHeaderTitleListingCenter } from '@/wrapper/AppHeader/parts/AppHeaderTitleListingCenter';
 import { s, vs } from '@/utils/scale';
+import { useNavigation } from '@react-navigation/native';
 
 function useAppHeaderChromeColors(variant: AppHeaderVariant) {
   const { colors } = useTheme<AppRestyleTheme>();
@@ -93,6 +94,7 @@ export const AppHeader = memo(function AppHeader({
   const { borderBottom, buttonBorderColor, buttonTint, buttonBg } = chrome;
   const backgroundColor = shellBackgroundOverride ?? chrome.backgroundColor;
   const resolvedGlyphTint = actionGlyphTint ?? buttonTint;
+  const navigation = useNavigation();
 
   const backAccessibilityLabel = i18n._(t`Назад`);
   const searchAccessibilityLabel = i18n._(t`Поиск`);
@@ -164,8 +166,8 @@ export const AppHeader = memo(function AppHeader({
           ]}
         >
           {goBack && <AppHeaderLeftBack
-            canGoBack={canGoBack}
-            onPressBack={onPressBack}
+            canGoBack={true}
+            onPressBack={navigation.goBack}
             backButtonTestID={backButtonTestID}
             backAccessibilityLabel={backAccessibilityLabel}
             backgroundColor={searchFieldBg}
