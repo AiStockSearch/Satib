@@ -10,7 +10,8 @@ import { toastForGoToStepDecision } from './createListingToasts';
 export type UseCreateListingCtaHandlersInput = {
   stepIndex: ListingWizardStepIndex;
   dispatch: (action: ListingWizardAction) => void;
-  publish: () => Promise<unknown>;
+  /** На последних шагах вместо прямого `publish()` — открыть подтверждение. */
+  requestPublish: () => void;
   nextDecision: ListingWizardGoToStepDecision;
   previewDecision: ListingWizardGoToStepDecision;
   toasts: CreateListingCustomText['toasts'];
@@ -23,7 +24,7 @@ export type UseCreateListingCtaHandlersResult = {
 };
 
 export function useCreateListingCtaHandlers(input: UseCreateListingCtaHandlersInput): UseCreateListingCtaHandlersResult {
-  const { stepIndex, dispatch, publish, nextDecision, previewDecision, toasts } = input;
+  const { stepIndex, dispatch, requestPublish, nextDecision, previewDecision, toasts } = input;
 
   const onPressPrimaryCta = useCallback(() => {
     if (stepIndex >= 6) {
@@ -33,7 +34,7 @@ export function useCreateListingCtaHandlers(input: UseCreateListingCtaHandlersIn
         if (toast) showBriefHintToast(toast);
         return;
       }
-      void publish();
+      requestPublish();
       return;
     }
 
@@ -45,7 +46,7 @@ export function useCreateListingCtaHandlers(input: UseCreateListingCtaHandlersIn
     }
 
     dispatch({ type: 'WIZARD_NEXT' });
-  }, [dispatch, nextDecision, previewDecision, publish, stepIndex, toasts]);
+  }, [dispatch, nextDecision, previewDecision, requestPublish, stepIndex, toasts]);
 
   const onPressSecondaryCta = useCallback(() => {
     dispatch({ type: 'WIZARD_BACK' });

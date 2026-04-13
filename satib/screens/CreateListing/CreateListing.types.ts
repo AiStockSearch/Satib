@@ -8,6 +8,7 @@ import type { DescriptionWizardProps } from './components/DescriptionWizard/type
 import type { PriceContactsWizardProps } from './components/PriceContactsWizard/types';
 import type { ContactsWizardProps } from './components/ContactsWizard/types';
 import type { ListingPreviewWizardProps } from './components/ListingPreviewWizard/types';
+import type { PublishListingProgressEntry } from './components/PublishListingProgressModal';
 
 export type ListingWizardStepVm = {
   index: ListingWizardStepIndex;
@@ -32,6 +33,8 @@ export type CreateListingViewProps = {
   steps: ListingWizardStepVm[];
   stepProps: CreateListingWizardStepProps;
   ctaVm: ListingWizardStepCtaVm;
+  /** Итоговая блокировка primary CTA (включая модалку подтверждения и прогон публикации). */
+  ctaPrimaryDisabled: boolean;
   onPressHeaderBack: () => void;
   onPressPrimaryCta: () => void;
   onPressSecondaryCta: () => void;
@@ -50,4 +53,18 @@ export type CreateListingViewProps = {
   adBlockedModalDescription: string;
   adBlockedModalButtonLabel: string;
   onCloseAdBlockedModal: () => void;
+
+  /** Модалка подтверждения и журнала публикации. */
+  publishProgressModalVisible: boolean;
+  publishProgressModalMode: 'confirm' | 'publishRun';
+  publishProgressModalConfirmTitle: string;
+  publishProgressModalConfirmDescription: string;
+  publishProgressModalYesLabel: string;
+  publishProgressModalNoLabel: string;
+  publishProgressModalRunTitle: string;
+  publishProgressModalEntries: PublishListingProgressEntry[];
+  publishProgressModalPublishRunDismissDisabled: boolean;
+  onPublishProgressModalConfirmYes: () => void;
+  onPublishProgressModalConfirmNo: () => void;
+  publishProgressModalTestIDPrefix: string;
 };

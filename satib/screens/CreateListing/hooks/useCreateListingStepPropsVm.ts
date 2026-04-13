@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
 import { isAdBlockedApiError } from '@/api/http/httpError';
+import { uiLogInfo } from '@/core/logger';
 import type {
   ListingWizardAction,
   ListingWizardCategoryNode,
@@ -18,6 +19,12 @@ import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
 import { useListingWizardStep1 } from './useListingWizardStep1';
 import { useListingWizardStepCtaVm } from './useListingWizardStepCtaVm';
 import { useListingWizardMedia } from './useListingWizardMedia';
+import {
+  appendPublishLogEntry,
+  pipelineEventToLogEntry,
+  type PublishPipelineEvent,
+} from '../domain/publishEvents';
+import type { PublishLogEntry } from '../domain/publishEvents/types';
 import { usePublishListing } from './usePublishListing';
 import { useCreateListingFlowOptions } from '../flow/CreateListingFlowProvider';
 import { useCreateListingCustomText } from './useCreateListingCustomText';
@@ -80,7 +87,24 @@ export function useCreateListingStepPropsVm({
   });
 
   const mediaVm = useListingWizardMedia({ draft: state.draft, dispatch });
-  const publishVm = usePublishListing();
+
+  const [publishModal, setPublishModal] = useState<{
+    phase: 'closed' | 'confirm' | 'publishRun';
+    log: PublishLogEntry[];
+  }>({ phase: 'closed', log: [] });
+
+  const handlePublishEvent = useCallback((e: PublishPipelineEvent) => {
+    setPublishModal((prev) => {
+      const partial = pipelineEventToLogEntry(e);
+      const nextLog = appendPublishLogEntry(prev.log, partial);
+      return { ...prev, log: nextLog };
+    });
+  }, []);
+
+  const publishVm = usePublishListing({
+    onPublishEvent: handlePublishEvent,
+  });
+
   const [moderationModalVisible, setModerationModalVisible] = useState(false);
   const [adBlockedModalVisible, setAdBlockedModalVisible] = useState(false);
   const prevPublishStatusRef = useRef(publishVm.state.status);
@@ -93,6 +117,7 @@ export function useCreateListingStepPropsVm({
     // Открываем модалку ровно один раз на переходе в success,
     // чтобы избежать циклов "open -> close -> open" при нестабильных onClose событиях в bottomSheet.
     if (prev !== 'success' && next === 'success') {
+      setPublishModal((pm) => (pm.phase === 'publishRun' ? { phase: 'closed', log: [] } : pm));
       setModerationModalVisible(true);
     }
 
@@ -181,10 +206,30 @@ export function useCreateListingStepPropsVm({
     navigation.goBack();
   }, [navigation.goBack, publishVm.reset]);
 
+  const requestPublish = useCallback(() => {
+    uiLogInfo('listingWizard.publish.modal.open', { flowMode: flowOpts.flowMode });
+    setPublishModal({ phase: 'confirm', log: [] });
+  }, [flowOpts.flowMode]);
+
+  const onConfirmPublish = useCallback(() => {
+    uiLogInfo('listingWizard.publish.modal.confirmed', { flowMode: flowOpts.flowMode });
+    setPublishModal({ phase: 'publishRun', log: [] });
+    queueMicrotask(() => {
+      void publishVm.publish();
+    });
+  }, [flowOpts.flowMode, publishVm.publish]);
+
+  const onDismissPublishModal = useCallback(() => {
+    setPublishModal({ phase: 'closed', log: [] });
+    if (publishVm.state.status === 'failed') {
+      publishVm.reset();
+    }
+  }, [publishVm.reset, publishVm.state.status]);
+
   const { onPressPrimaryCta, onPressSecondaryCta, onPressPreviewCta } = useCreateListingCtaHandlers({
     stepIndex: state.stepIndex,
     dispatch,
-    publish: publishVm.publish,
+    requestPublish,
     nextDecision: gate.nextDecision,
     previewDecision: gate.previewDecision,
     toasts: copy.toasts,
@@ -247,6 +292,27 @@ export function useCreateListingStepPropsVm({
     ],
   );
 
+  const publishProgressEntries = useMemo(
+    () =>
+      publishModal.log.map((entry) => ({
+        id: entry.id,
+        kind: entry.kind,
+        line: copy.publishProgressModal.formatLogLine(entry),
+      })),
+    [copy.publishProgressModal, publishModal.log],
+  );
+
+  const ctaPrimaryDisabled =
+    ctaVm.primaryDisabled ||
+    publishModal.phase === 'confirm' ||
+    publishModal.phase === 'publishRun' ||
+    publishVm.isLocked ||
+    publishVm.state.status === 'uploading';
+
+  const publishProgressModalPublishRunDismissDisabled =
+    publishModal.phase === 'publishRun' &&
+    (publishVm.isLocked || publishVm.state.status === 'uploading');
+
   const categoryPickerSlotProps: CreateListingWizardPickerSlotProps = {
     categoryTreeRoot,
     treeLoading: treeQuery.isLoading,
@@ -271,6 +337,7 @@ export function useCreateListingStepPropsVm({
     steps: copy.steps,
     stepProps,
     ctaVm,
+    ctaPrimaryDisabled,
     onPressHeaderBack,
     onPressPrimaryCta,
     onPressSecondaryCta,
@@ -286,6 +353,18 @@ export function useCreateListingStepPropsVm({
       (publishVm.state.errorMessage?.trim() || copy.adBlockedModal.fallbackDescription),
     adBlockedModalButtonLabel: copy.adBlockedModal.buttonLabel,
     onCloseAdBlockedModal,
+    publishProgressModalVisible: publishModal.phase === 'confirm' || publishModal.phase === 'publishRun',
+    publishProgressModalMode: publishModal.phase === 'publishRun' ? 'publishRun' : 'confirm',
+    publishProgressModalConfirmTitle: copy.publishProgressModal.confirmTitle,
+    publishProgressModalConfirmDescription: copy.publishProgressModal.confirmDescription,
+    publishProgressModalYesLabel: copy.publishProgressModal.yesLabel,
+    publishProgressModalNoLabel: copy.publishProgressModal.noLabel,
+    publishProgressModalRunTitle: copy.publishProgressModal.runTitle,
+    publishProgressModalEntries: publishProgressEntries,
+    publishProgressModalPublishRunDismissDisabled,
+    onPublishProgressModalConfirmYes: onConfirmPublish,
+    onPublishProgressModalConfirmNo: onDismissPublishModal,
+    publishProgressModalTestIDPrefix: 'listing-wizard-publish-progress',
   };
 
   return { categoryPickerSlotProps, viewProps };

@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ListingWizardCtaDock } from '@/components/Molecules/ListingWizardCtaDock';
 import type { AppRestyleTheme } from '@/theme';
 import { AppHeader } from '@/wrapper/AppHeader';
+import { PublishListingProgressModalScreen } from './components/PublishListingProgressModal';
 import { createCreateListingStyles } from './CreateListing.styles';
 import type { CreateListingViewProps } from './CreateListing.types';
 import { renderCreateListingStep } from './steps/renderCreateListingStep';
@@ -16,10 +17,23 @@ export function CreateListingView({
   steps,
   stepProps,
   ctaVm,
+  ctaPrimaryDisabled,
   onPressHeaderBack,
   onPressPrimaryCta,
   onPressSecondaryCta,
   onPressPreviewCta,
+  publishProgressModalVisible,
+  publishProgressModalMode,
+  publishProgressModalConfirmTitle,
+  publishProgressModalConfirmDescription,
+  publishProgressModalYesLabel,
+  publishProgressModalNoLabel,
+  publishProgressModalRunTitle,
+  publishProgressModalEntries,
+  publishProgressModalPublishRunDismissDisabled,
+  onPublishProgressModalConfirmYes,
+  onPublishProgressModalConfirmNo,
+  publishProgressModalTestIDPrefix,
 }: CreateListingViewProps) {
   const theme = useTheme<AppRestyleTheme>();
   const insets = useSafeAreaInsets();
@@ -31,6 +45,7 @@ export function CreateListingView({
   const effectiveHeaderTitle = steps[stepIndex]?.title ?? headerTitle;
 
   return (
+    <>
     <View style={styles.root}>
       <AppHeader
         mode='title'
@@ -53,7 +68,7 @@ export function CreateListingView({
           primaryLabel={ctaVm.primaryLabel}
           secondaryLabel={ctaVm.secondaryLabel}
           showSecondary={ctaVm.showSecondary}
-          primaryDisabled={ctaVm.primaryDisabled}
+          primaryDisabled={ctaPrimaryDisabled}
           previewLabel={ctaVm.previewLabel}
           onPressPrimary={onPressPrimaryCta}
           onPressSecondary={onPressSecondaryCta}
@@ -61,5 +76,20 @@ export function CreateListingView({
         />
       </View>
     </View>
+    <PublishListingProgressModalScreen
+      visible={publishProgressModalVisible}
+      mode={publishProgressModalMode}
+      confirmTitle={publishProgressModalConfirmTitle}
+      confirmDescription={publishProgressModalConfirmDescription}
+      yesLabel={publishProgressModalYesLabel}
+      noLabel={publishProgressModalNoLabel}
+      runTitle={publishProgressModalRunTitle}
+      entries={publishProgressModalEntries}
+      publishRunDismissDisabled={publishProgressModalPublishRunDismissDisabled}
+      onConfirmYes={onPublishProgressModalConfirmYes}
+      onConfirmNo={onPublishProgressModalConfirmNo}
+      testIDPrefix={publishProgressModalTestIDPrefix}
+    />
+    </>
   );
 }

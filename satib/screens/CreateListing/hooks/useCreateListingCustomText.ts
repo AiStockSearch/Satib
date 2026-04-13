@@ -7,6 +7,8 @@ import {
   type ListingWizardStepIndex,
 } from '@/features/listing-wizard';
 
+import type { PublishLogEntry } from '../domain/publishEvents/types';
+
 import type { ListingWizardStepVm } from '../CreateListing.types';
 
 export type CreateListingCustomText = {
@@ -36,6 +38,14 @@ export type CreateListingCustomText = {
     /** Если сервер не прислал текст, показываем этот fallback в описании модалки. */
     fallbackDescription: string;
     buttonLabel: string;
+  };
+  publishProgressModal: {
+    confirmTitle: string;
+    confirmDescription: string;
+    yesLabel: string;
+    noLabel: string;
+    runTitle: string;
+    formatLogLine: (entry: PublishLogEntry) => string;
   };
   step0: {
     titleLabel: string;
@@ -195,6 +205,89 @@ export function useCreateListingCustomText(): CreateListingCustomText {
     [i18n, i18n.locale],
   );
 
+  const publishProgressModal = useMemo(
+    () => ({
+      confirmTitle: i18n._(t`Опубликовать объявление?`),
+      confirmDescription: i18n._(t`После отправки объявление уйдёт на модерацию.`),
+      yesLabel: i18n._(t`Да, опубликовать`),
+      noLabel: i18n._(t`Нет`),
+      runTitle: i18n._(t`Публикация…`),
+      formatLogLine: (entry: PublishLogEntry): string => {
+        const p = entry.messageParams ?? {};
+        switch (entry.messageKey) {
+          case 'listing.publishLog.publish_started':
+            return i18n._(t`Начало публикации: фото {photosCount}, видео {videosCount}`, {
+              photosCount: p.photosCount ?? 0,
+              videosCount: p.videosCount ?? 0,
+            });
+          case 'listing.publishLog.retry_started':
+            return i18n._(t`Повторная загрузка: не удалось передать {failedCount} файл(ов)`, {
+              failedCount: p.failedCount ?? 0,
+            });
+          case 'listing.publishLog.media_prepare':
+            return i18n._(t`Подготовка медиа: всего {total}`, { total: p.total ?? 0 });
+          case 'listing.publishLog.media_item_ok': {
+            const mediaKindLabel =
+              p.mediaKind === 'photo' ? i18n._(t`фото`) : i18n._(t`видео`);
+            return i18n._(t`Файл {index} ({mediaKind}) загружен`, {
+              index: p.index ?? 0,
+              mediaKind: mediaKindLabel,
+            });
+          }
+          case 'listing.publishLog.media_item_fail': {
+            const mediaKindLabel =
+              p.mediaKind === 'photo' ? i18n._(t`фото`) : i18n._(t`видео`);
+            return i18n._(t`Файл {index} ({mediaKind}): ошибка — {error}`, {
+              index: p.index ?? 0,
+              mediaKind: mediaKindLabel,
+              error: String(p.error ?? ''),
+            });
+          }
+          case 'listing.publishLog.media_batch_summary':
+            return i18n._(t`Медиа: загружено {uploaded}, ошибок {failed}, всего {total}`, {
+              uploaded: p.uploaded ?? 0,
+              failed: p.failed ?? 0,
+              total: p.total ?? 0,
+            });
+          case 'listing.publishLog.persist_started': {
+            const intentLabel =
+              p.intent === 'update' ? i18n._(t`обновление`) : i18n._(t`создание`);
+            return i18n._(t`Сохранение объявления ({intent})…`, { intent: intentLabel });
+          }
+          case 'listing.publishLog.persist_success': {
+            const intentLabel =
+              p.intent === 'update' ? i18n._(t`обновление`) : i18n._(t`создание`);
+            return i18n._(t`Объявление сохранено ({intent})`, { intent: intentLabel });
+          }
+          case 'listing.publishLog.persist_failed': {
+            const intentLabel =
+              p.intent === 'update' ? i18n._(t`обновление`) : i18n._(t`создание`);
+            return i18n._(t`Ошибка сохранения ({intent}): {reason} ({httpStatus})`, {
+              intent: intentLabel,
+              reason: String(p.reason ?? ''),
+              httpStatus: String(p.httpStatus ?? ''),
+            });
+          }
+          case 'listing.publishLog.persist_blocked': {
+            const intentLabel =
+              p.intent === 'update' ? i18n._(t`обновление`) : i18n._(t`создание`);
+            return i18n._(t`Сохранение заблокировано ({intent}): {reason}`, {
+              intent: intentLabel,
+              reason: String(p.reason ?? ''),
+            });
+          }
+          case 'listing.publishLog.upload_skipped_no_uploader':
+            return i18n._(t`Загрузка медиа пропущена (нет загрузчика), файлов: {total}`, {
+              total: p.total ?? 0,
+            });
+          default:
+            return i18n._(t`Событие публикации`);
+        }
+      },
+    }),
+    [i18n, i18n.locale],
+  );
+
   const step1 = useMemo(
     () => ({
       searchPlaceholder: i18n._(t`Адрес или место`),
@@ -334,6 +427,21 @@ export function useCreateListingCustomText(): CreateListingCustomText {
     [i18n, i18n.locale],
   );
 
-  return { steps, toasts, moderationModal, adBlockedModal, step0, step1, step2, step3, step4, step5, step6, step7, misc };
+  return {
+    steps,
+    toasts,
+    moderationModal,
+    adBlockedModal,
+    publishProgressModal,
+    step0,
+    step1,
+    step2,
+    step3,
+    step4,
+    step5,
+    step6,
+    step7,
+    misc,
+  };
 }
 

@@ -10,6 +10,7 @@ import type { AppRestyleTheme } from '@/theme';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { ListingWizardCtaDock } from '@/components/Molecules/ListingWizardCtaDock';
 import { StatusModal } from '@/components/Modal/StatusModal/StatusModal';
+import { PublishListingProgressModalScreen } from '../components/PublishListingProgressModal';
 
 import { ListingWizardCategoryPickersProvider } from '@/components/Organisms/ListingWizardCategoryPickers';
 import { createCreateListingStyles } from '../CreateListing.styles';
@@ -100,7 +101,7 @@ export function CreateListingStepShell({
             primaryLabel={viewProps.ctaVm.primaryLabel}
             secondaryLabel={viewProps.ctaVm.secondaryLabel}
             showSecondary={viewProps.ctaVm.showSecondary}
-            primaryDisabled={viewProps.ctaVm.primaryDisabled}
+            primaryDisabled={viewProps.ctaPrimaryDisabled}
             previewLabel={viewProps.ctaVm.previewLabel}
             onPressPrimary={viewProps.onPressPrimaryCta}
             onPressSecondary={viewProps.onPressSecondaryCta}
@@ -126,6 +127,20 @@ export function CreateListingStepShell({
           buttonLabel={viewProps.adBlockedModalButtonLabel}
           onClose={viewProps.onCloseAdBlockedModal}
           testIDPrefix='listing-wizard-publish-ad-blocked'
+        />
+        <PublishListingProgressModalScreen
+          visible={viewProps.publishProgressModalVisible}
+          mode={viewProps.publishProgressModalMode}
+          confirmTitle={viewProps.publishProgressModalConfirmTitle}
+          confirmDescription={viewProps.publishProgressModalConfirmDescription}
+          yesLabel={viewProps.publishProgressModalYesLabel}
+          noLabel={viewProps.publishProgressModalNoLabel}
+          runTitle={viewProps.publishProgressModalRunTitle}
+          entries={viewProps.publishProgressModalEntries}
+          publishRunDismissDisabled={viewProps.publishProgressModalPublishRunDismissDisabled}
+          onConfirmYes={viewProps.onPublishProgressModalConfirmYes}
+          onConfirmNo={viewProps.onPublishProgressModalConfirmNo}
+          testIDPrefix={viewProps.publishProgressModalTestIDPrefix}
         />
     </>
   );

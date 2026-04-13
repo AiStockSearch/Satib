@@ -219,7 +219,7 @@ describe('CreateListing integration', () => {
     expect(queryByTestId('listing-wizard-step7-root')).toBeFalsy();
   });
 
-  it('publish on last step triggers toast', async () => {
+  it('publish on last step opens confirm then triggers toast after confirm', async () => {
     const { getByTestId } = await renderTreeAsync({ testInitialState: makeValidStep0And1DraftState() });
     for (let i = 0; i < 6; i += 1) {
       act(() => {
@@ -229,6 +229,12 @@ describe('CreateListing integration', () => {
     expect(getByTestId('listing-wizard-cta-publish')).toBeTruthy();
     act(() => {
       fireEvent.press(getByTestId('listing-wizard-cta-publish'));
+    });
+    await waitFor(() => {
+      expect(getByTestId('listing-wizard-publish-progress-confirm-yes')).toBeTruthy();
+    });
+    act(() => {
+      fireEvent.press(getByTestId('listing-wizard-publish-progress-confirm-yes'));
     });
     await waitFor(() => {
       expect(jest.mocked(showBriefHintToast)).toHaveBeenCalledTimes(1);
