@@ -8,7 +8,7 @@ export type PaidServicePackageMock = {
 };
 
 export const PAID_SERVICES_MOCK_PACKAGES: readonly PaidServicePackageMock[] = [
-  { id: 'pkg-1', adsCount: 1, discountPercent: 3, totalSom: 5_780, perAdSom: 2_890 },
+  { id: 'pkg-1', adsCount: 1, discountPercent: 3, totalSom: 2_890, perAdSom: 2_890 },
   { id: 'pkg-2', adsCount: 2, discountPercent: 3, totalSom: 5_820, perAdSom: 2_910 },
   { id: 'pkg-3', adsCount: 3, discountPercent: 5, totalSom: 8_550, perAdSom: 2_850 },
   { id: 'pkg-4', adsCount: 5, discountPercent: 6, totalSom: 14_100, perAdSom: 2_820 },
