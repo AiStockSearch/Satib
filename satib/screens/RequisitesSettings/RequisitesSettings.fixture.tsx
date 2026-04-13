@@ -1,4 +1,5 @@
 /* eslint-disable lingui/no-unlocalized-strings */
+import { NavigationContainer } from '@react-navigation/native';
 import React from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -10,9 +11,11 @@ import { RequisitesSettingsView } from './RequisitesSettings.screen';
 function WithProviders({ children }: React.PropsWithChildren) {
   return (
     <SafeAreaProvider>
-      <AppRestyleProvider forcedScheme='light'>
-        <LinguiProvider>{children}</LinguiProvider>
-      </AppRestyleProvider>
+      <NavigationContainer>
+        <AppRestyleProvider forcedScheme='light'>
+          <LinguiProvider>{children}</LinguiProvider>
+        </AppRestyleProvider>
+      </NavigationContainer>
     </SafeAreaProvider>
   );
 }

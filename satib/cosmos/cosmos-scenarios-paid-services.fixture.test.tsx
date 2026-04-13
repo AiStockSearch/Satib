@@ -2,6 +2,7 @@
 /**
  * Smoke: Cosmos-фикстуры блоков экрана «Платные услуги» (по компонентам).
  */
+import { NavigationContainer } from '@react-navigation/native';
 import React from 'react';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
@@ -22,7 +23,11 @@ import paidServicesPromoBannerFixtures from '@/screens/PaidServices/components/P
 import paidServicesSuccessIntegrationFixtures from '@/screens/PaidServicesSuccess/PaidServicesSuccess.integration.fixture';
 
 function renderPaidServicesFixture(ui: React.ReactElement) {
-  return renderWithRestyle(<LinguiProvider>{ui}</LinguiProvider>);
+  return renderWithRestyle(
+    <LinguiProvider>
+      <NavigationContainer>{ui}</NavigationContainer>
+    </LinguiProvider>,
+  );
 }
 
 describe('Paid Services Cosmos fixtures', () => {

@@ -1,4 +1,5 @@
 /* eslint-disable lingui/no-unlocalized-strings */
+import { NavigationContainer } from '@react-navigation/native';
 import React from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -20,7 +21,9 @@ function rowsFromItems(
 function WithProviders({ children }: React.PropsWithChildren) {
   return (
     <SafeAreaProvider>
-      <LinguiProvider>{children}</LinguiProvider>
+      <NavigationContainer>
+        <LinguiProvider>{children}</LinguiProvider>
+      </NavigationContainer>
     </SafeAreaProvider>
   );
 }

@@ -97,7 +97,7 @@ describe('MapsSelectWizard', () => {
 
   it('renders map container', () => {
     const { getByTestId } = renderStep1();
-    expect(getByTestId('listing-wizard-step1-map')).toBeTruthy();
+    expect(getByTestId('listing-wizard-step1-map-shell')).toBeTruthy();
   });
 
   it('calls onMapPickCoordinate when pick marker is pressed', () => {
@@ -107,7 +107,7 @@ describe('MapsSelectWizard', () => {
       markerLongitude: 37.617,
       onMapPickCoordinate,
     });
-    fireEvent.press(getByTestId('listing-wizard-step1-pick-marker-press'));
+    fireEvent.press(getByTestId('listing-wizard-step1-pick-marker'));
     expect(onMapPickCoordinate).toHaveBeenCalledWith(55.7508, 37.617);
   });
 });

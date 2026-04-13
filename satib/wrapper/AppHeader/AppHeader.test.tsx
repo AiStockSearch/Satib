@@ -1,5 +1,6 @@
 /// <reference types="jest" />
 
+import { NavigationContainer } from '@react-navigation/native';
 import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -40,9 +41,11 @@ jest.mock('@/wrapper/AppHeader/parts/AppHeaderShell', () => {
 function renderHeader(ui: React.ReactElement) {
   return render(
     <SafeAreaProvider>
-      <AppRestyleProvider forcedScheme='light'>
-        <LinguiProvider>{ui}</LinguiProvider>
-      </AppRestyleProvider>
+      <NavigationContainer>
+        <AppRestyleProvider forcedScheme='light'>
+          <LinguiProvider>{ui}</LinguiProvider>
+        </AppRestyleProvider>
+      </NavigationContainer>
     </SafeAreaProvider>
   );
 }
@@ -167,18 +170,20 @@ describe('AppHeader', () => {
 
     rerender(
       <SafeAreaProvider>
-        <AppRestyleProvider forcedScheme='light'>
-          <LinguiProvider>
-            <AppHeader
-              variant='listing'
-              title='Объявление'
-              canGoBack
-              onPressBack={() => undefined}
-              withoutInsets
-              testID='hdr-padding'
-            />
-          </LinguiProvider>
-        </AppRestyleProvider>
+        <NavigationContainer>
+          <AppRestyleProvider forcedScheme='light'>
+            <LinguiProvider>
+              <AppHeader
+                variant='listing'
+                title='Объявление'
+                canGoBack
+                onPressBack={() => undefined}
+                withoutInsets
+                testID='hdr-padding'
+              />
+            </LinguiProvider>
+          </AppRestyleProvider>
+        </NavigationContainer>
       </SafeAreaProvider>
     );
 
