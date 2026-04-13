@@ -34,9 +34,9 @@ export const homeSubcategoryCardStaticStyles = StyleSheet.create({
   },
   label: {
     position: 'absolute',
-    left: ms(13),
-    right: ms(10),
-    top: ms(13),
+    left: ms(5),
+    right: ms(26),
+    top: ms(5),
     zIndex: 1,
     fontSize: ms(12),
     lineHeight: ms(16),
@@ -45,17 +45,14 @@ export const homeSubcategoryCardStaticStyles = StyleSheet.create({
     textAlign: 'left',
   },
   imageBackdrop: {
-    marginHorizontal: -s(10),
     position: 'absolute',
-    top: 0,
-    bottom: 0,
-    left: 0,
+    bottom: -20,
     right: 0,
     zIndex: -2,
-    opacity: 0.3,
   },
   image: {
-    flex: 1,
+    width:140,
+    height:110,
     overflow: 'hidden',
   },
 });
@@ -63,7 +60,7 @@ export const homeSubcategoryCardStaticStyles = StyleSheet.create({
 export function createHomeSubcategoryCardThemedStyles(colors: HomeSubcategoryCardThemeColors) {
   return StyleSheet.create({
     label: {
-      color: colors.foregroundRegular,
+      color: '#275D7F',
     },
     labelScrim: {
       backgroundColor: colors.backgroundSurface,
