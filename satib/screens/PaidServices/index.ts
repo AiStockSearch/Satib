@@ -1,1 +1,1 @@
-export { PaidServicesScreen } from './PaidServices.connected';
+export { PaidServicesFlowStack } from './flow/PaidServicesFlowStack';

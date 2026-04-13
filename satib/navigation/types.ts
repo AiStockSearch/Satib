@@ -1,6 +1,7 @@
 import type { NavigatorScreenParams } from '@react-navigation/native';
 
 import type { AdListItemDto } from '@/api/ads/ads.types';
+import type { PaidServicesStackParamList } from '@/screens/PaidServices/flow/PaidServicesFlowParamList';
 
 export type PlaceholderFeatureKey =
   | 'language'
@@ -148,8 +149,7 @@ export type AppStackParamList = {
       }
     | undefined;
   Payments: undefined;
-  PaidServices: undefined;
-  PaidServicesSuccess: undefined;
+  PaidServicesFlow: NavigatorScreenParams<PaidServicesStackParamList> | undefined;
   MyWallet: undefined;
   NotFound: undefined;
   HowToOrder: undefined;

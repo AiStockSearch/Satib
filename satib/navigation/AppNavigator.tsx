@@ -29,8 +29,7 @@ import { SettingsScreen } from '@/screens/Settings';
 import { ReviewsScreen } from '@/screens/Reviews';
 import { ChatDialogScreen } from '@/screens/ChatDialog/ChatDialog.connected';
 import { PaymentsScreen } from '@/screens/Payments';
-import { PaidServicesScreen } from '@/screens/PaidServices';
-import { PaidServicesSuccessScreen } from '@/screens/PaidServicesSuccess';
+import { PaidServicesFlowStack } from '@/screens/PaidServices/flow/PaidServicesFlowStack';
 import { MyWalletScreen } from '@/screens/MyWallet';
 import { CreateListingFlowStack } from '@/screens/CreateListing';
 import { useTheme } from '@shopify/restyle';
@@ -70,8 +69,7 @@ const SafeNotificationsSettingsScreen = makeSafeScreen(
 const SafeAdvertisementScreen = makeSafeScreen(AdvertisementScreen, APP_ROUTER.Advertisement);
 const SafeReviewsScreen = makeSafeScreen(ReviewsScreen, APP_ROUTER.Reviews);
 const SafePaymentsScreen = makeSafeScreen(PaymentsScreen, APP_ROUTER.Payments);
-const SafePaidServicesScreen = makeSafeScreen(PaidServicesScreen, APP_ROUTER.PaidServices);
-const SafePaidServicesSuccessScreen = makeSafeScreen(PaidServicesSuccessScreen, APP_ROUTER.PaidServicesSuccess);
+const SafePaidServicesFlowStack = makeSafeScreen(PaidServicesFlowStack, APP_ROUTER.PaidServicesFlow);
 const SafeMyWalletScreen = makeSafeScreen(MyWalletScreen, APP_ROUTER.MyWallet);
 const SafeChatsScreen = makeSafeScreen(ChatsScreen, APP_ROUTER.Chats);
 const SafeChatDialogScreen = makeSafeScreen(ChatDialogScreen, APP_ROUTER.ChatDialog);
@@ -125,12 +123,7 @@ const SettingsStack = () => {
       <ProfileStack.Screen name={APP_ROUTER.Advertisement} component={SafeAdvertisementScreen} options={options} />
       <ProfileStack.Screen name={APP_ROUTER.Reviews} component={SafeReviewsScreen} options={options} />
       <ProfileStack.Screen name={APP_ROUTER.Payments} component={SafePaymentsScreen} options={options} />
-      <ProfileStack.Screen name={APP_ROUTER.PaidServices} component={SafePaidServicesScreen} options={options} />
-      <ProfileStack.Screen
-        name={APP_ROUTER.PaidServicesSuccess}
-        component={SafePaidServicesSuccessScreen}
-        options={options}
-      />
+      <ProfileStack.Screen name={APP_ROUTER.PaidServicesFlow} component={SafePaidServicesFlowStack} options={options} />
       <ProfileStack.Screen name={APP_ROUTER.MyWallet} component={SafeMyWalletScreen} options={options} />
     </ProfileStack.Navigator>
   );

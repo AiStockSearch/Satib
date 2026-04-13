@@ -2,13 +2,13 @@ import React from 'react';
 import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { renderPaymentMethodIcon } from '@/assets/icons/payment';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { AppRestyleProvider } from '@/theme';
 import { appRestyleThemeLight } from '@/theme/restyleTheme';
 
-import { PaidServicesView } from './PaidServices.screen';
-import type { PaidServicesSelectableRowVm, PaidServicesViewProps } from './PaidServices.types';
+import type { PaidServicesSelectableRowVm } from '@/screens/PaidServices/PaidServices.types';
+import { PaidServicesPackagesView } from '@/screens/PaidServicesPackages/PaidServicesPackages.screen';
+import type { PaidServicesPackagesViewProps } from '@/screens/PaidServicesPackages/PaidServicesPackages.types';
 
 const L = appRestyleThemeLight.colors;
 
@@ -56,55 +56,10 @@ const singlePackageRow: PaidServicesSelectableRowVm[] = [
   },
 ];
 
-const promotionRows: PaidServicesSelectableRowVm[] = [
-  {
-    id: 'pr1',
-    title: 'Выделение цветом',
-    discountLabel: '−5%',
-    totalFormatted: '3 000 сум',
-    perUnitFormatted: '3 000 сум',
-    perUnitCaption: 'разово',
-    selected: true,
-  },
-  {
-    id: 'pr2',
-    title: 'Поднятие в топ',
-    discountLabel: '',
-    totalFormatted: '5 000 сум',
-    perUnitFormatted: '5 000 сум',
-    perUnitCaption: 'разово',
-    selected: false,
-  },
-];
-
-function buildPaymentSheet(visible: boolean, bonusEnabled = false): PaidServicesViewProps['paymentSheet'] {
-  return {
-    visible,
-    title: 'Способ оплаты',
-    closeLabel: 'Закрыть',
-    methods: [
-      { id: 'payme', title: 'Payme', subtitle: 'Карта / кошелёк', icon: renderPaymentMethodIcon('payme') },
-      { id: 'wallet', title: 'Кошелёк', icon: renderPaymentMethodIcon('wallet') },
-    ],
-    selectedMethodId: 'payme',
-    bonusEnabled,
-    bonusLabel: 'Использовать бонусы',
-    payLabel: 'Оплатить',
-    onClose: noop,
-    onSelectMethod: noop,
-    onToggleBonus: noop,
-    onPay: noop,
-  };
-}
-
-function buildProps(overrides: Partial<PaidServicesViewProps> = {}): PaidServicesViewProps {
+function buildProps(overrides: Partial<PaidServicesPackagesViewProps> = {}): PaidServicesPackagesViewProps {
   return {
     screenBg: L.walletTopUpScreenCanvas,
     title: 'Платные услуги',
-    mainTab: 'packages',
-    packagesTabLabel: 'Пакеты',
-    promotionTabLabel: 'Продвижение',
-    onChangeMainTab: noop,
     sectionTitle: 'Выберите пакет',
     rows: packageRows,
     onSelectRow: noop,
@@ -113,7 +68,7 @@ function buildProps(overrides: Partial<PaidServicesViewProps> = {}): PaidService
     onPressTermsLink: noop,
     footerSummaryLeft: 'Итого',
     footerTotalFormatted: '9 000 сум',
-    proceedLabel: 'Продолжить',
+    proceedLabel: 'Перейти к продвижению',
     proceedDisabled: true,
     onPressProceed: noop,
     termsCheckboxLabel: 'Я принимаю условия',
@@ -121,7 +76,6 @@ function buildProps(overrides: Partial<PaidServicesViewProps> = {}): PaidService
     onToggleTerms: noop,
     bottomInset: 34,
     onPressBack: noop,
-    paymentSheet: buildPaymentSheet(false),
     ...overrides,
   };
 }
@@ -140,23 +94,7 @@ export default {
   Default: () => (
     <WithProviders>
       <View style={{ flex: 1 }}>
-        <PaidServicesView {...buildProps()} />
-      </View>
-    </WithProviders>
-  ),
-
-  PromotionTab: () => (
-    <WithProviders>
-      <View style={{ flex: 1 }}>
-        <PaidServicesView
-          {...buildProps({
-            mainTab: 'promotion',
-            sectionTitle: 'Выберите услугу',
-            rows: promotionRows,
-            footerTotalFormatted: '3 000 сум',
-            promoBannerMessage: 'Акция: скидка на продвижение до конца недели.',
-          })}
-        />
+        <PaidServicesPackagesView {...buildProps()} />
       </View>
     </WithProviders>
   ),
@@ -164,7 +102,7 @@ export default {
   TermsReady: () => (
     <WithProviders>
       <View style={{ flex: 1 }}>
-        <PaidServicesView
+        <PaidServicesPackagesView
           {...buildProps({
             termsAccepted: true,
             proceedDisabled: false,
@@ -174,25 +112,11 @@ export default {
     </WithProviders>
   ),
 
-  PaymentSheetOpen: () => (
-    <WithProviders>
-      <View style={{ flex: 1 }}>
-        <PaidServicesView
-          {...buildProps({
-            termsAccepted: true,
-            proceedDisabled: false,
-            paymentSheet: buildPaymentSheet(true),
-          })}
-        />
-      </View>
-    </WithProviders>
-  ),
-
-  /** Вкладка «Пакеты» + промо-баннер (сообщение только на пакетах). */
+  /** Вкладка «Пакеты» + промо-баннер. */
   PromoBannerPackages: () => (
     <WithProviders>
       <View style={{ flex: 1 }}>
-        <PaidServicesView
+        <PaidServicesPackagesView
           {...buildProps({
             promoBannerMessage: 'Скидка 10% на все пакеты при первой покупке в приложении.',
           })}
@@ -205,7 +129,7 @@ export default {
   SinglePackageRow: () => (
     <WithProviders>
       <View style={{ flex: 1 }}>
-        <PaidServicesView
+        <PaidServicesPackagesView
           {...buildProps({
             sectionTitle: 'Доступный пакет',
             rows: singlePackageRow,
@@ -216,15 +140,15 @@ export default {
     </WithProviders>
   ),
 
-  /** Лист оплаты: бонусы включены (UI-состояние переключателя). */
-  PaymentSheetBonusOn: () => (
+  /** Промо + принятые условия (CTA активен). */
+  TermsReadyWithPromo: () => (
     <WithProviders>
       <View style={{ flex: 1 }}>
-        <PaidServicesView
+        <PaidServicesPackagesView
           {...buildProps({
             termsAccepted: true,
             proceedDisabled: false,
-            paymentSheet: buildPaymentSheet(true, true),
+            promoBannerMessage: 'Акция: скидка на пакеты до конца недели.',
           })}
         />
       </View>
