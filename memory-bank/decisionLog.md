@@ -1,8 +1,12 @@
 # Decision Log
 
-**Updated**: 2026-04-13 (`/archive` favorites-server-list-local-so)  
+**Updated**: 2026-04-13 (`/rnd` home-listing-promo-pill-badge-molecule)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### R&D (2026-04-13) — `home-listing-promo-pill-badge-molecule-2026-04-13`
+
+- **2026-04-13** | `rnd-home-listing-promo-pill-badge-molecule-2026-04-13.md` | Промо-bейдж листинга: рекомендован **Option 2** — молекула по VM (`label` + `iconKind` + цвета из темы); исправить несоответствие «Топ vs молния» при имплементации; бизнес/обложка — отдельные пресеты или существующие компоненты без сливов с `ImageCornerBadge` без ADR.
 
 ### ADR (2026-04-13) — `favorites-server-list-local-so-2026-04-13`
 
