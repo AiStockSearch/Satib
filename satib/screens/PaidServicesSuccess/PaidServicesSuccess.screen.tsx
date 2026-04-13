@@ -1,0 +1,79 @@
+import React, { memo, useMemo } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
+
+import { CtaButton } from '@/components/Molecules/CtaButton';
+import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
+import { AppHeader } from '@/wrapper/AppHeader';
+import { s, vs } from '@/utils/scale';
+
+import type { PaidServicesSuccessViewProps } from './PaidServicesSuccess.types';
+
+export const PaidServicesSuccessView = memo(function PaidServicesSuccessView({
+  screenBg,
+  title,
+  headline,
+  detailMessage,
+  orderLabel,
+  orderRef,
+  doneLabel,
+  onPressBack,
+  onPressDone,
+}: PaidServicesSuccessViewProps) {
+  const theme = useTheme<AppRestyleTheme>();
+  const themed = useMemo(
+    () =>
+      StyleSheet.create({
+        screen: { backgroundColor: screenBg },
+        detail: { color: theme.colors.foregroundSubdued, textAlign: 'center' },
+        orderLine: { color: theme.colors.foregroundRegular, textAlign: 'center' },
+      }),
+    [screenBg, theme.colors.foregroundRegular, theme.colors.foregroundSubdued],
+  );
+
+  return (
+    <View style={[styles.root, themed.screen]} testID='paid-services-success-screen'>
+      <AppHeader variant='light' title={title} canGoBack onPressBack={onPressBack} />
+      <View style={styles.content}>
+        <Typography variant='heading1' style={styles.heading}>
+          {headline}
+        </Typography>
+        <Typography variant='body' style={[styles.order, themed.orderLine]}>
+          {orderLabel} {orderRef}
+        </Typography>
+        <Typography variant='caption' style={[styles.hint, themed.detail]}>
+          {detailMessage}
+        </Typography>
+        <CtaButton
+          testID='paid-services-success-done'
+          label={doneLabel}
+          onPress={onPressDone}
+          variant='primarySolid'
+          size='m'
+        />
+      </View>
+    </View>
+  );
+});
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+  content: {
+    flex: 1,
+    paddingHorizontal: s(20),
+    paddingTop: vs(32),
+    gap: vs(12),
+  },
+  heading: {
+    textAlign: 'center',
+  },
+  order: {
+    marginTop: vs(8),
+  },
+  hint: {
+    marginBottom: vs(24),
+  },
+});

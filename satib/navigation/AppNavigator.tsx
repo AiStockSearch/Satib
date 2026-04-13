@@ -29,6 +29,8 @@ import { SettingsScreen } from '@/screens/Settings';
 import { ReviewsScreen } from '@/screens/Reviews';
 import { ChatDialogScreen } from '@/screens/ChatDialog/ChatDialog.connected';
 import { PaymentsScreen } from '@/screens/Payments';
+import { PaidServicesScreen } from '@/screens/PaidServices';
+import { PaidServicesSuccessScreen } from '@/screens/PaidServicesSuccess';
 import { MyWalletScreen } from '@/screens/MyWallet';
 import { CreateListingFlowStack } from '@/screens/CreateListing';
 import { useTheme } from '@shopify/restyle';
@@ -73,6 +75,8 @@ const SettingsStack = () => {
       <ProfileStack.Screen name={APP_ROUTER.Advertisement} component={AdvertisementScreen} options={options} />
       <ProfileStack.Screen name={APP_ROUTER.Reviews} component={ReviewsScreen} options={options} />
       <ProfileStack.Screen name={APP_ROUTER.Payments} component={PaymentsScreen} options={options} />
+      <ProfileStack.Screen name={APP_ROUTER.PaidServices} component={PaidServicesScreen} options={options} />
+      <ProfileStack.Screen name={APP_ROUTER.PaidServicesSuccess} component={PaidServicesSuccessScreen} options={options} />
       <ProfileStack.Screen name={APP_ROUTER.MyWallet} component={MyWalletScreen} options={options} />
     </ProfileStack.Navigator>
   );

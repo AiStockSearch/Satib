@@ -45,6 +45,8 @@ export const APP_ROUTER = {
   Advertisement: 'Advertisement',
   Reviews: 'Reviews',
   Payments: 'Payments',
+  PaidServices: 'PaidServices',
+  PaidServicesSuccess: 'PaidServicesSuccess',
   MyWallet: 'MyWallet',
   NotFound: 'NotFound',
   HowToOrder: 'HowToOrder',

@@ -1078,7 +1078,6 @@
     "translation": "В архив"
   },
   "R7Q2uw": {
-    "translation": "В избранном {count} объявление",
     "message": "В избранном {count} объявление",
     "placeholders": {
       "count": [
@@ -1089,12 +1088,12 @@
     "origin": [
       [
         "components/AppBottomTabs/AppBottomTabs.connected.tsx",
-        27
+        38
       ]
-    ]
+    ],
+    "translation": "В избранном {count} объявление"
   },
   "7/8m9t": {
-    "translation": "В избранном {count} объявлений",
     "message": "В избранном {count} объявлений",
     "placeholders": {
       "count": [
@@ -1105,16 +1104,16 @@
     "origin": [
       [
         "components/AppBottomTabs/AppBottomTabs.connected.tsx",
-        31
+        42
       ],
       [
         "components/AppBottomTabs/AppBottomTabs.connected.tsx",
-        36
+        45
       ]
-    ]
+    ],
+    "translation": "В избранном {count} объявлений"
   },
   "UUpAYq": {
-    "translation": "В избранном {count} объявления",
     "message": "В избранном {count} объявления",
     "placeholders": {
       "count": [
@@ -1125,9 +1124,10 @@
     "origin": [
       [
         "components/AppBottomTabs/AppBottomTabs.connected.tsx",
-        29
+        40
       ]
-    ]
+    ],
+    "translation": "В избранном {count} объявления"
   },
   "ioiHhc": {
     "message": "В ответе бэкенда нет номера телефона продавца.",
@@ -1743,7 +1743,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        182
+        210
       ]
     ],
     "translation": "Все сохранённые поиски будут удалены."
@@ -2112,6 +2112,18 @@
     ],
     "translation": "Выбрано"
   },
+  "79W1At": {
+    "message": "Выгодное место для вашей рекламы",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/Home/hooks/useHomeCustomText.ts",
+        40
+      ]
+    ],
+    "translation": "Выгодное место для вашей рекламы"
+  },
   "we21Bs": {
     "message": "Выйти",
     "placeholders": {},
@@ -2232,6 +2244,10 @@
       [
         "screens/EditEmail/useEditEmailCustomText.ts",
         41
+      ],
+      [
+        "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
+        40
       ],
       [
         "screens/RequisitesSettings/RequisitesSettings.connected.tsx",
@@ -2384,6 +2400,30 @@
     ],
     "translation": "день"
   },
+  "W9RKC+": {
+    "translation": "Детали отправлены на вашу электронную почту.",
+    "message": "Детали отправлены на вашу электронную почту.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
+        37
+      ]
+    ]
+  },
+  "IrXtLJ": {
+    "message": "Для бизнеса",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/Home/hooks/useHomeCustomText.ts",
+        41
+      ]
+    ],
+    "translation": "Для бизнеса"
+  },
   "CAFdOZ": {
     "message": "Для вас",
     "placeholders": {},
@@ -2475,7 +2515,7 @@
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
-        40
+        44
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
@@ -2823,7 +2863,7 @@
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
-        46
+        50
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
@@ -2831,6 +2871,18 @@
       ]
     ],
     "translation": "Загрузка…"
+  },
+  "d9Fqmh": {
+    "translation": "Заказ успешно оформлен!",
+    "message": "Заказ успешно оформлен!",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
+        36
+      ]
+    ]
   },
   "p+2NGb": {
     "message": "Закрыть",
@@ -2943,7 +2995,7 @@
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
-        49
+        53
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
@@ -3020,6 +3072,18 @@
     ],
     "translation": "Заполните цену"
   },
+  "2MoJ5R": {
+    "translation": "Здесь будет выбор пакетов и оплата (демо).",
+    "message": "Здесь будет выбор пакетов и оплата (демо).",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        28
+      ]
+    ]
+  },
   "UKfQk3": {
     "message": "Здесь видны только ваши отзывы к продавцам",
     "placeholders": {},
@@ -3075,11 +3139,11 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        227
+        255
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        236
+        264
       ]
     ],
     "translation": "Избранное"
@@ -3395,7 +3459,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        197
+        225
       ]
     ],
     "translation": "Категория не указана"
@@ -3407,7 +3471,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        212
+        240
       ]
     ],
     "translation": "Категория:"
@@ -4015,7 +4079,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        244
+        272
       ]
     ],
     "translation": "Нажмите ♡ на объявлении, которое вас заинтересовало, и мы сохраним его здесь"
@@ -4607,7 +4671,7 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        53
+        57
       ]
     ],
     "translation": "Не удалось обновить избранное. Попробуйте ещё раз."
@@ -5087,7 +5151,7 @@
     "origin": [
       [
         "screens/Home/hooks/useHomeCustomText.ts",
-        44
+        48
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
@@ -5131,7 +5195,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        216
+        244
       ]
     ],
     "translation": "Новые объявления не найдены"
@@ -5163,6 +5227,18 @@
       ]
     ],
     "translation": "Новый отзыв"
+  },
+  "recU0A": {
+    "translation": "Номер заказа:",
+    "message": "Номер заказа:",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
+        38
+      ]
+    ]
   },
   "MdNEZT": {
     "message": "Номер не найден. Переключили на регистрацию.",
@@ -5303,7 +5379,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        83
+        101
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -5491,6 +5567,18 @@
       ]
     ],
     "translation": "Опишите причину жалобы"
+  },
+  "EVfc+m": {
+    "translation": "Оплата",
+    "message": "Оплата",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
+        35
+      ]
+    ]
   },
   "hzE+DV": {
     "message": "Оплатить {0}",
@@ -5767,7 +5855,7 @@
     "origin": [
       [
         "screens/Home/hooks/useHomeCustomText.ts",
-        45
+        49
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
@@ -5883,7 +5971,7 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        169
+        197
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
@@ -6011,7 +6099,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        188
+        216
       ]
     ],
     "translation": "Очистить"
@@ -6023,7 +6111,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        176
+        204
       ]
     ],
     "translation": "Очистить все сохранённые поиски?"
@@ -6035,7 +6123,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        241
+        269
       ]
     ],
     "translation": "Очистить параметры поиска"
@@ -6067,7 +6155,7 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        51
+        55
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
@@ -6191,7 +6279,7 @@
     "origin": [
       [
         "screens/Home/hooks/useHomeCustomText.ts",
-        48
+        52
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
@@ -6285,6 +6373,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "screens/PaidServices/PaidServices.connected.tsx",
+        27
+      ],
       [
         "screens/Profile/hooks/useProfileCustomText.ts",
         54
@@ -6913,7 +7005,7 @@
     "origin": [
       [
         "screens/Home/hooks/useHomeCustomText.ts",
-        47
+        51
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
@@ -7313,7 +7405,7 @@
     "origin": [
       [
         "screens/Home/hooks/useHomeCustomText.ts",
-        52
+        56
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
@@ -7365,7 +7457,7 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        278
+        308
       ],
       [
         "screens/MenuLocation/MenuLocation.connected.tsx",
@@ -7718,7 +7810,7 @@
     "origin": [
       [
         "components/AppBottomTabs/AppBottomTabs.connected.tsx",
-        64
+        73
       ]
     ],
     "translation": "Разместить объявление"
@@ -7850,7 +7942,7 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        279
+        309
       ]
     ],
     "translation": "Редактировать"
@@ -8183,7 +8275,7 @@
     "origin": [
       [
         "wrapper/AppWrapper.tsx",
-        50
+        51
       ]
     ],
     "translation": "Сессия недействительна. Войдите снова."
@@ -8259,7 +8351,7 @@
     "origin": [
       [
         "screens/Home/hooks/useHomeCustomText.ts",
-        53
+        57
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
@@ -8411,7 +8503,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        218
+        246
       ]
     ],
     "translation": "Сообщать о новых объявлениях по email"
@@ -8487,7 +8579,7 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        214
+        242
       ],
       [
         "screens/Payments/Payments.connected.tsx",
@@ -8515,7 +8607,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        198
+        226
       ]
     ],
     "translation": "Сортировка не указана"
@@ -8543,7 +8635,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        230
+        258
       ]
     ],
     "translation": "Сохраненные поиски"
@@ -8555,7 +8647,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        258
+        286
       ]
     ],
     "translation": "Сохранённый поиск"
@@ -8567,7 +8659,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        248
+        276
       ]
     ],
     "translation": "Сохраните поиск, чтобы быстро возвращаться к параметрам и получать обновления"
@@ -8935,7 +9027,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        242
+        270
       ]
     ],
     "translation": "У вас пока нет избранных"
@@ -8947,7 +9039,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        246
+        274
       ]
     ],
     "translation": "У вас пока нет сохранённых поисков"
@@ -8963,7 +9055,7 @@
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
-        41
+        45
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
@@ -9063,7 +9155,7 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        186
+        214
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
@@ -9155,7 +9247,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        174
+        202
       ]
     ],
     "translation": "Удалить сохранённый поиск?"
@@ -9667,7 +9759,7 @@
     "origin": [
       [
         "components/AppBottomTabs/AppBottomTabs.connected.tsx",
-        81
+        90
       ]
     ],
     "translation": "Чаты, новые сообщения"
@@ -9807,7 +9899,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        180
+        208
       ]
     ],
     "translation": "Этот поисковый запрос будет удалён из списка."

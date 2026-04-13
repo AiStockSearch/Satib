@@ -70,6 +70,7 @@ export const PROFILE_ACTION_ROW_TEMPLATES: ProfileRowTemplate[] = [
     id: 'paid-services',
     labelKey: 'paidServices',
     leftIcon: { ios: 'wand.and.stars', android: 'auto_fix_high', web: 'auto_fix_high' } as any,
+    navigateTo: 'PaidServices',
   },
   {
     id: 'profile-settings',

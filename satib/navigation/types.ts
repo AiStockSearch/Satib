@@ -148,6 +148,8 @@ export type AppStackParamList = {
       }
     | undefined;
   Payments: undefined;
+  PaidServices: undefined;
+  PaidServicesSuccess: undefined;
   MyWallet: undefined;
   NotFound: undefined;
   HowToOrder: undefined;
