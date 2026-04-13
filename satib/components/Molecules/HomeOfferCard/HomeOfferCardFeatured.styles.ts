@@ -100,7 +100,7 @@ export function createHomeOfferCardFeaturedThemedStyles(
     ctaLabel: {
       fontWeight: '600',
       fontSize: ms(16),
-      color: colors.homeOfferFeaturedCtaText,
+      color: '#FFFFFF',
       textAlign: 'center',
       letterSpacing: -0.2,
     },

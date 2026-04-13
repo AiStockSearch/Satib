@@ -31,6 +31,7 @@ export const FavoritesTabs = memo(function FavoritesTabs({
           borderBottomWidth: 1,
           marginHorizontal: s(12),
           gap: s(18),
+          marginBottom: vs(10),
         },
         tab: {},
         tabInner: {

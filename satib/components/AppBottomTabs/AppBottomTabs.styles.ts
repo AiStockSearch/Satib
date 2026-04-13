@@ -101,8 +101,8 @@ export const styles = StyleSheet.create({
   /** Числовой бейдж таба «Избранное» (локальный счётчик pin). */
   badgeCountOuter: {
     position: 'absolute',
-    top: vs(0),
-    right: 0,
+    top: vs(-5),
+    right: vs(-8),
     minWidth: s(14),
     height: vs(14),
     paddingHorizontal: s(3),

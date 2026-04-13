@@ -62,4 +62,17 @@ describe('mapFavoriteAdDtoToCard', () => {
     expect(exchangeVm.priceText).toBe('Обмен');
     expect(exchangeVm.subtitle).toBe('улица Амира Темура');
   });
+
+  it('builds subtitle from snake_case location fields', () => {
+    const vm = mapFavoriteAdDtoToCard({
+      dto: {
+        id: '5',
+        title: 'Flat',
+        city_name: 'Ташкент',
+        district_name: 'Алмазарский р-н',
+      },
+      fallbackTitle: fallback,
+    });
+    expect(vm.subtitle).toBe('Ташкент, Алмазарский р-н');
+  });
 });

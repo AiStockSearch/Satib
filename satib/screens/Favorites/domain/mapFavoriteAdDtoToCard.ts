@@ -66,6 +66,25 @@ function parsePromotionCodes(source: Record<string, unknown>): string[] {
     .filter(Boolean);
 }
 
+function formatCityDistrict(source: Record<string, unknown>): string {
+  const city = readString(source, ['city_name', 'city'], '');
+  const district = readString(source, ['district_name', 'district'], '');
+  const region = readString(source, ['region_name', 'region'], '');
+  if (city && district) return `${city}, ${district}`;
+  if (region && city && region.toLowerCase() !== city.toLowerCase()) return `${region}, ${city}`;
+  if (city) return city;
+  if (district) return district;
+  return '';
+}
+
+function resolveSubtitle(source: Record<string, unknown>): string {
+  return (
+    readString(source, ['address', 'addressRaw', 'location_line', 'locationTitle', 'location_name', 'location'], '') ||
+    formatCityDistrict(source) ||
+    readString(source, ['region_name', 'region', 'category'], '')
+  );
+}
+
 function getPriceText(price: FavoriteAdDto['price'], priceKind: FavoriteCardVM['priceKind']): string {
   if (priceKind === 'free') return 'Бесплатно';
   if (priceKind === 'exchange') return 'Обмен';
@@ -87,9 +106,7 @@ export function mapFavoriteAdDtoToCard({ dto, fallbackTitle }: MapFavoriteAdDtoT
   const priceKind = parsePriceKind({ ...dtoRecord, ...meta });
   const priceText = getPriceText(dto.price, priceKind);
   const title = (dto.title && String(dto.title).trim()) || fallbackTitle;
-  const subtitle =
-    readString(dtoRecord, ['region', 'city', 'district', 'address', 'location'], '') ||
-    readString(meta, ['region', 'city', 'district', 'address', 'location'], '');
+  const subtitle = resolveSubtitle(dtoRecord) || resolveSubtitle(meta);
   const badge = readString(dtoRecord, ['badge', 'promotionBadgeText'], '') || undefined;
   const promotionCodes = parsePromotionCodes({ ...dtoRecord, ...meta });
   return {

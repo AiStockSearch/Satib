@@ -6,7 +6,6 @@ export const favoritesContentStyles = StyleSheet.create({
   homeLikeGridContent: {
     paddingBottom: vs(0),
     gap: 0,
-    paddingHorizontal: s(12),
   },
   homeLikeGridColumn: {
     justifyContent: 'space-between',

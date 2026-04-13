@@ -2,6 +2,7 @@ import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { fireEvent, render, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { favoritesApi } from '@/api/ads';
 
 jest.mock('@react-navigation/native', () => {
   const actual = jest.requireActual('@react-navigation/native');
@@ -169,6 +170,11 @@ function FamousIntegrationHarness() {
 describe('Favorites + Famous core integration', () => {
   jest.setTimeout(120_000);
 
+  beforeEach(() => {
+    jest.clearAllMocks();
+    (favoritesApi.listFavorites as jest.Mock).mockResolvedValue([]);
+  });
+
   it('supports 150 limit, pin/unpin, search remove and clear-all via screen controls', async () => {
     const eventBus = new EventBus();
     const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -234,6 +240,48 @@ describe('Favorites + Famous core integration', () => {
     await waitFor(() => {
       expect(screen.getByTestId('probe-search-count').props.children).toBe(0);
       expect(screen.getByTestId('favorites-empty')).toBeTruthy();
+    });
+  });
+
+  it('keeps local location subtitle when server favorite has no address fields', async () => {
+    (favoritesApi.listFavorites as jest.Mock).mockResolvedValue([
+      {
+        id: 'pay-1',
+        title: 'Listing #1',
+        price: 100000,
+        previewUrl: 'https://picsum.photos/seed/fav-1/300/300',
+      },
+    ]);
+
+    const eventBus = new EventBus();
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+
+    const screen = render(
+      <LinguiProvider>
+        <QueryClientProvider client={queryClient}>
+          <AuthProvider>
+            <AutoSignIn>
+              <AppCoreProvider eventBus={eventBus}>
+                <SearchProvider>
+                  <FamousProvider>
+                    <FavoriteRemoteSyncProvider>
+                      <FamousIntegrationHarness />
+                    </FavoriteRemoteSyncProvider>
+                  </FamousProvider>
+                </SearchProvider>
+              </AppCoreProvider>
+            </AutoSignIn>
+          </AuthProvider>
+        </QueryClientProvider>
+      </LinguiProvider>
+    );
+
+    fireEvent.press(screen.getByTestId('scenario-add-150'));
+    fireEvent.press(screen.getByTestId('scenario-pin-first-2'));
+
+    await waitFor(() => {
+      expect(screen.getByTestId('home-offer-card-pay-1-subtitle')).toBeTruthy();
+      expect(screen.getByText('Tashkent')).toBeTruthy();
     });
   });
 });

@@ -103,11 +103,27 @@ export function FavoritesScreen() {
   const favorites = useMemo<FavoriteCardVM[]>(() => {
     const pinned = new Set(famousState.pinnedPaymosIds);
     const serverDtos = favoritesListQuery.data ?? [];
+    const paymosById = new Map(famousState.paymos.map((item) => [String(item.id), item]));
     /** Список API может отставать от локального pin; показываем только то, что ещё в pinned (оптимистичное снятие ♡). */
     const serverIds = new Set(serverDtos.map((dto) => String(dto.id)));
     const serverRows = serverDtos
       .filter((dto) => pinned.has(String(dto.id)))
-      .map((dto) => mapFavoriteAdDtoToCard({ dto, fallbackTitle: favoritesFallbackTitle }));
+      .map((dto) => {
+        const serverCard = mapFavoriteAdDtoToCard({ dto, fallbackTitle: favoritesFallbackTitle });
+        const paymo = paymosById.get(String(dto.id));
+        if (!paymo || serverCard.subtitle.trim().length > 0) return serverCard;
+
+        const localCard = mapPaymosToFavorite({
+          item: paymo,
+          isLiked: true,
+          defaultImageUri: FAVORITES_DEFAULT_IMAGE_URI,
+          fallbackTitle: favoritesFallbackTitle,
+        });
+        return {
+          ...serverCard,
+          subtitle: localCard.subtitle,
+        };
+      });
     const tail = famousState.paymos
       .filter((item) => pinned.has(item.id) && !serverIds.has(item.id))
       .map((item) =>

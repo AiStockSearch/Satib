@@ -69,7 +69,7 @@ function buildAppRestyleTheme(slice: PolarisThemeSlice, scheme: 'light' | 'dark'
       tabBarBorder: c['color-border-secondary'],
       tabActiveWash: c['color-bg-fill-info-secondary'],
       tabCtaOuter: c['color-bg-surface'],
-      tabCtaInner: c['color-bg-fill-success'],
+      tabCtaInner: '#6EC684',
       /** Глиф «+» на зелёном CTA таббара */
       tabCtaGlyph: c['color-text-success-on-bg-fill'],
       tabBadgeDot: c['color-bg-fill-critical'],
@@ -553,7 +553,7 @@ function buildAppRestyleTheme(slice: PolarisThemeSlice, scheme: 'light' | 'dark'
       favoritesSavedSearchChipMutedText: c['color-text-secondary'],
       favoritesSavedSearchRemoveIcon: c['color-text-critical'],
       favoritesSavedSearchEmailIcon: c['color-text-success'],
-      favoriteHeartLiked: c['color-text-critical'],
+      favoriteHeartLiked: '#DA354D',
       /** Контур «сердца» в хедере деталей (не в избранном); семантика текста для контраста на карточке. */
       favoriteHeartHeaderOutline: c['color-text'],
       favoriteMetaSecondary: c['color-text-secondary'],
