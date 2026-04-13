@@ -1,8 +1,32 @@
 # Decision Log
 
-**Updated**: 2026-04-12 (`/archive` satib-modal-ui-review-hardening)  
+**Updated**: 2026-04-13 (`/reflect` favorites-server-list-local-so)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### ADR (2026-04-13) — `favorites-server-list-local-so-2026-04-13`
+
+- **[ADR-20260413-favorites-list-pinned-filter](decisions/adr-20260413-favorites-list-local-pinned-source-of-truth.md)** — экран «Избранное»: серверные строки из `listFavorites` показываются только при пересечении с **`pinnedPaymosIds`**; **`serverIds`** для хвоста paymos — из полного кэша списка.
+
+### Archive (2026-04-12) — `app-bottom-tabs-typography-code-review`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-12T1845-app-bottom-tabs-typography-code-review-2026-04-12/README.md` — AppBottomTabs (visible, Lingui CTA, `metrics`, layout test) + Typography; снапшоты reflection/cursor + excerpts tasks/progress.
+
+### Reflection (2026-04-12) — `app-bottom-tabs-typography-code-review`
+
+- **Reflection (Level 1, без отдельного ADR):** `memory-bank/reflection/reflection-app-bottom-tabs-typography-code-review-2026-04-12.md` — **`metrics.ts`** как thin entry для **`TAB_BAR_HEIGHT`** / clearance / **`computeFloatingCtaLeft`**; синхронизация **`visible`**; Lingui CTA в **`AppBottomTabs.connected`**; **`useWindowDimensions`**; динамика стилей через **`useMemo` + `StyleSheet.create`**; **Typography** — без cast, probe spacing через **`s()`**. **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-app-bottom-tabs-typography-code-review-2026-04-12.md`.
+
+### Archive (2026-04-12) — `advertisement-screen-layering-review`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-12T1805-advertisement-screen-layering-review-2026-04-12/README.md` — VM-колбэк **`onPressListingProduct`** + **StyleSheet** в status section; снапшоты reflection/cursor + excerpts tasks/progress.
+
+### Reflection (2026-04-12) — `advertisement-screen-layering-review`
+
+- **Reflection (Level 1, без отдельного ADR):** `memory-bank/reflection/reflection-advertisement-screen-layering-review-2026-04-12.md` — колбэк **`onPressListingProduct`** в VM вместо **`useNavigation`** в list item; **`StyleSheet.hintRow`** в **`AdvertisementCardStatusSection`**. **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-advertisement-screen-layering-review-2026-04-12.md`.
+
+### Archive (2026-04-12) — `satib-modal-onshow-appheader-search-style`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-12T2359-satib-modal-onshow-appheader-search-style-2026-04-12/README.md` — **`ModalWrapper.onShow`** lifecycle + **`AppHeaderSearchCenter`** стили; снапшоты reflection/ADR/cursor + excerpts tasks/progress.
 
 ### Archive (2026-04-12) — `satib-modal-ui-review-hardening`
 
