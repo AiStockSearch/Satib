@@ -125,7 +125,7 @@ export function createHomeBlocksRenderers({
       renderContent: () => (
         <View style={homeBlocksRenderersStyles.featuredToolbarWrap}>
           <View style={homeBlocksRenderersStyles.featuredToolbar}>
-            <View>
+            <View style={homeBlocksRenderersStyles.sortButtonWrap}>
               <CtaButton
                 label={subcategoriesToolbarCopy.sort}
                 size='s'
@@ -134,9 +134,8 @@ export function createHomeBlocksRenderers({
                 flex
                 onPress={onPressSortToolbar}
                 testID='home-subcategories-sort-button'
-              />{
-                sortToolbarActive ? <SortToolbarActiveDot /> : undefined
-              }
+              />
+              {sortToolbarActive ? <SortToolbarActiveDot /> : null}
             </View>
             <CtaButton
               label={subcategoriesToolbarCopy.filters}

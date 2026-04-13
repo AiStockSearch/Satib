@@ -29,7 +29,11 @@ export const homeBlocksRenderersStyles = StyleSheet.create({
     fontWeight: '600',
   },
   featuredToolbarWrap: {
-    marginHorizontal: 10,
+    marginHorizontal: s(10),
+  },
+  sortButtonWrap: {
+    position: 'relative',
+    flex: 1,
   },
   featuredToolbar: {
     flexDirection: 'row',

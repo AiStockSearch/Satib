@@ -22,7 +22,7 @@ export function SortToolbarActiveDot() {
   const theme = useTheme<AppRestyleTheme>();
   const dotStyle = useMemo(
     () => [BASE.wrap, { backgroundColor: theme.colors.figmaSystemError, position: 'absolute', right: 0, top: 0 }],
-    [theme.colors.highlightPrimary]
+    [theme.colors.figmaSystemError]
   );
 
   return (
