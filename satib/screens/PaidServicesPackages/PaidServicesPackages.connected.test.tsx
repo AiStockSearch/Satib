@@ -1,0 +1,109 @@
+/* eslint-disable lingui/no-unlocalized-strings */
+import React from 'react';
+import { act, render } from '@testing-library/react-native';
+
+import { LinguiProvider } from '@/i18n/LinguiProvider';
+
+import { PaidServicesPackagesScreen } from './PaidServicesPackages.connected';
+
+let capturedProps: import('./PaidServicesPackages.types').PaidServicesPackagesViewProps | undefined;
+
+jest.mock('./PaidServicesPackages.screen', () => ({
+  PaidServicesPackagesView: (props: import('./PaidServicesPackages.types').PaidServicesPackagesViewProps) => {
+    capturedProps = props;
+    return null;
+  },
+}));
+
+const mockCanGoBack = jest.fn();
+const mockGoBack = jest.fn();
+const mockNavigate = jest.fn();
+
+jest.mock('@react-navigation/native', () => ({
+  useNavigation: () => ({
+    canGoBack: mockCanGoBack,
+    goBack: mockGoBack,
+    navigate: mockNavigate,
+  }),
+  useFocusEffect: (cb: () => void | (() => void)) => {
+    cb();
+  },
+}));
+
+jest.mock('react-native-safe-area-context', () => ({
+  useSafeAreaInsets: () => ({ top: 0, bottom: 34, left: 0, right: 0 }),
+}));
+
+jest.mock('@shopify/restyle', () => {
+  const actual = jest.requireActual('@shopify/restyle');
+  return {
+    ...actual,
+    useTheme: () => ({
+      colors: {
+        settingsScreenCanvas: '#f5f5f5',
+      },
+    }),
+  };
+});
+
+jest.mock('@/components/Molecules/BriefHintToast/briefHintToast', () => ({
+  showBriefHintToast: jest.fn(),
+}));
+
+describe('PaidServicesPackages.connected', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+    capturedProps = undefined;
+  });
+
+  it('passes localized title, eight package rows, and proceed label', () => {
+    mockCanGoBack.mockReturnValue(true);
+
+    render(
+      <LinguiProvider>
+        <PaidServicesPackagesScreen />
+      </LinguiProvider>,
+    );
+
+    expect(capturedProps?.title).toBe('Платные услуги');
+    expect(capturedProps?.rows).toHaveLength(8);
+    expect(capturedProps?.rows[1]?.selected).toBe(true);
+    expect(capturedProps?.proceedLabel).toBe('Перейти к продвижению');
+    expect(capturedProps?.promoBannerMessage).toBe('Чем больше количество, тем дешевле');
+  });
+
+  it('goBack when back pressed and canGoBack', () => {
+    mockCanGoBack.mockReturnValue(true);
+
+    render(
+      <LinguiProvider>
+        <PaidServicesPackagesScreen />
+      </LinguiProvider>,
+    );
+
+    capturedProps?.onPressBack();
+    expect(mockGoBack).toHaveBeenCalledTimes(1);
+  });
+
+  it('navigates to promotion with packageId when terms accepted and CTA pressed', () => {
+    mockCanGoBack.mockReturnValue(true);
+
+    render(
+      <LinguiProvider>
+        <PaidServicesPackagesScreen />
+      </LinguiProvider>,
+    );
+
+    act(() => {
+      capturedProps?.onToggleTerms();
+    });
+    expect(capturedProps?.termsAccepted).toBe(true);
+    expect(capturedProps?.proceedDisabled).toBe(false);
+
+    act(() => {
+      capturedProps?.onPressProceed();
+    });
+
+    expect(mockNavigate).toHaveBeenCalledWith('PaidServicesPromotion', { packageId: expect.any(String) });
+  });
+});
