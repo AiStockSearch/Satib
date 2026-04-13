@@ -18,7 +18,7 @@ export const PAID_SERVICES_PROMOTION_PREVIEW_MOCK_LISTING: PaidServicesPromotion
     priceLabel: '278 878 сум',
     reelsUsername: '@yourname',
     reelsDateLabel: '8 января',
-    reelsDescription: 'description',
+    reelsDescription: 'Монитор LG 24MK400H-B 24", Full HD, как новый',
     reelsLikeCount: 158,
     reelsCommentCount: 32,
   };
