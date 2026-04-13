@@ -13,8 +13,12 @@ import {
   isPromotionStepReadyForNext,
   PAID_SERVICES_TOP_DAY_CHOICES,
   PAID_SERVICES_TOP_DAY_OPTIONS,
+  type PaidServicesTopDayOption,
   type PromotionDraft,
+  type PromotionPreviewChannel,
 } from '@/screens/PaidServices/domain/promotionDraft';
+import { buildListingPromotionPreviewVm } from '@/screens/PaidServicesPromotion/domain/buildListingPromotionPreviewVm';
+import { PAID_SERVICES_PROMOTION_PREVIEW_MOCK_LISTING } from '@/screens/PaidServicesPromotion/domain/paidServicesPromotionPreviewMock';
 import { usePaidServicesFlow } from '@/screens/PaidServices/flow/PaidServicesFlowContext';
 import { PAID_SERVICES_FLOW_ROUTER } from '@/screens/PaidServices/flow/PaidServicesFlowRouter';
 import type { PaidServicesStackParamList } from '@/screens/PaidServices/flow/PaidServicesFlowParamList';
@@ -98,6 +102,40 @@ export function PaidServicesPromotionScreen() {
   const [pendingTopDays, setPendingTopDays] = useState<number | undefined>();
 
   const canProceed = isPromotionStepReadyForNext(draft);
+
+  const previewVm = useMemo(
+    () =>
+      buildListingPromotionPreviewVm({
+        services: {
+          urgent: draft.services.urgent,
+          priceHighlight: draft.services.priceHighlight,
+          colorHighlight: draft.services.colorHighlight,
+        },
+      }),
+    [draft.services.colorHighlight, draft.services.priceHighlight, draft.services.urgent],
+  );
+
+  const previewStrings = useMemo(
+    () => ({
+      previewSectionTitle: i18n._(t`Как выглядит ваше объявление`),
+      urgentBadgeLabel: i18n._(t`Срочное`),
+      growthFooterMessage: i18n._(t`Прирост просмотров ~7–21 раз`),
+      previewModeDesktopA11y: i18n._(t`Вид на компьютере`),
+      previewModeMobileA11y: i18n._(t`Вид на телефоне`),
+      previewModeReelsA11y: i18n._(t`Вид в Reels`),
+    }),
+    [i18n],
+  );
+
+  const onChangePreviewMode = useCallback(
+    (mode: PromotionPreviewChannel) => {
+      dispatch({
+        type: 'promotion/set',
+        payload: { ...draft, previewChannel: mode },
+      });
+    },
+    [dispatch, draft],
+  );
 
   const topTierHintMessage = i18n._(t`Чем больше дней, тем выгоднее`);
 
@@ -252,8 +290,11 @@ export function PaidServicesPromotionScreen() {
         case 30:
           durationLabel = i18n._(t`30 дней`);
           break;
-        default:
-          durationLabel = i18n._(t`${opt.days} дн.`);
+        default: {
+          const fallback = opt as PaidServicesTopDayOption;
+          durationLabel = i18n._(t`${fallback.days} дн.`);
+          break;
+        }
       }
       return {
         days: opt.days,
@@ -271,7 +312,16 @@ export function PaidServicesPromotionScreen() {
       step1Subtitle: i18n._(t`Шаг 1: Выберите вид продвижения`),
       servicesTitle: i18n._(t`Услуги продвижения`),
       appliedServicesTitle: i18n._(t`Применяемые услуги`),
-      previewTitle: i18n._(t`Предпросмотр`),
+      previewSectionTitle: previewStrings.previewSectionTitle,
+      previewMode: draft.previewChannel,
+      onChangePreviewMode,
+      previewVm,
+      previewListing: PAID_SERVICES_PROMOTION_PREVIEW_MOCK_LISTING,
+      previewUrgentBadgeLabel: previewStrings.urgentBadgeLabel,
+      previewGrowthFooterMessage: previewStrings.growthFooterMessage,
+      previewModeDesktopA11y: previewStrings.previewModeDesktopA11y,
+      previewModeMobileA11y: previewStrings.previewModeMobileA11y,
+      previewModeReelsA11y: previewStrings.previewModeReelsA11y,
       topDaysLabel: i18n._(t`Количество дней`),
       topDaysValueLabel,
       topTierHintMessage,
@@ -303,12 +353,15 @@ export function PaidServicesPromotionScreen() {
       draft,
       i18n,
       isTopDaysModalVisible,
+      onChangePreviewMode,
       onCloseTopDaysModal,
       onOpenTopDaysModal,
       onPickTopDays,
       onPressBack,
       onPressNext,
       onToggleService,
+      previewStrings,
+      previewVm,
       pendingTopDays,
       serviceRows,
       topDaysModalOptions,

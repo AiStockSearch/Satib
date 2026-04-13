@@ -67,6 +67,17 @@ describe('PaidServicesPromotion.connected', () => {
   it('passes applied calculator vm from packages and promotion draft', () => {
     renderPromotion();
 
+    expect(capturedProps?.previewSectionTitle).toBeTruthy();
+    expect(capturedProps?.previewMode).toBe('mobile');
+    expect(capturedProps?.previewVm).toEqual(
+      expect.objectContaining({
+        showUrgentBadge: false,
+        pricePresentation: 'plain',
+        cardFrame: 'default',
+      }),
+    );
+    expect(capturedProps?.previewGrowthFooterMessage).toBeTruthy();
+
     expect(capturedProps?.appliedCalculatorRows?.length).toBeGreaterThan(0);
     expect(capturedProps?.appliedCalculatorRows?.[0]?.rowKey).toBe('adsCount');
     expect(capturedProps?.appliedPerDayLabel).toBeTruthy();
@@ -107,6 +118,16 @@ describe('PaidServicesPromotion.connected', () => {
     });
 
     expect(mockNavigate).toHaveBeenCalledWith(PAID_SERVICES_FLOW_ROUTER.PromotionAdSelect);
+  });
+
+  it('updates preview channel when onChangePreviewMode is called', () => {
+    renderPromotion();
+
+    act(() => {
+      capturedProps?.onChangePreviewMode('desktop');
+    });
+
+    expect(capturedProps?.previewMode).toBe('desktop');
   });
 
   it('closes top days modal without picking and leaves draft days unchanged', () => {

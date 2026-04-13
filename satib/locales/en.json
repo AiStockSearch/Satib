@@ -414,11 +414,11 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        185
+        264
       ],
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        214
+        293
       ]
     ],
     "translation": "{0} d."
@@ -434,7 +434,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        220
+        299
       ]
     ],
     "translation": "{0} som"
@@ -594,7 +594,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        25
+        26
       ]
     ],
     "translation": "1 listing"
@@ -606,7 +606,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        35
+        36
       ]
     ],
     "translation": "10 listings"
@@ -634,7 +634,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        205
+        284
       ]
     ],
     "translation": "15 days"
@@ -646,7 +646,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        37
+        38
       ]
     ],
     "translation": "15 listings"
@@ -658,7 +658,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        152
+        254
       ]
     ],
     "translation": "2,000 som"
@@ -670,7 +670,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        27
+        28
       ]
     ],
     "translation": "2. ANNOUNCEMENTS"
@@ -682,7 +682,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        208
+        287
       ]
     ],
     "translation": "20 days"
@@ -694,7 +694,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        123
+        225
       ]
     ],
     "translation": "3,000 som"
@@ -706,7 +706,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        196
+        275
       ]
     ],
     "translation": "3 days"
@@ -718,7 +718,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        29
+        30
       ]
     ],
     "translation": "3 listings"
@@ -730,7 +730,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        211
+        290
       ]
     ],
     "translation": "30 days"
@@ -742,7 +742,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        39
+        40
       ]
     ],
     "translation": "30 listings"
@@ -754,7 +754,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        130
+        232
       ]
     ],
     "translation": "5,000 som"
@@ -766,7 +766,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        199
+        278
       ]
     ],
     "translation": "5 days"
@@ -778,7 +778,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        31
+        32
       ],
       [
         "screens/Profile/hooks/useProfileCustomText.ts",
@@ -794,7 +794,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        144
+        246
       ]
     ],
     "translation": "7,000 som"
@@ -806,7 +806,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        202
+        281
       ]
     ],
     "translation": "7 days"
@@ -818,7 +818,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        33
+        34
       ]
     ],
     "translation": "7 listings"
@@ -830,7 +830,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        137
+        239
       ]
     ],
     "translation": "8,000 som"
@@ -1170,11 +1170,11 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        151
+        89
       ],
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        174
+        253
       ]
     ],
     "translation": "Auto-renewal"
@@ -1923,6 +1923,42 @@
     ],
     "translation": "Go To Homepage"
   },
+  "xQqXEG": {
+    "translation": "",
+    "message": "Вид в Reels",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        124
+      ]
+    ]
+  },
+  "FAXrFs": {
+    "translation": "",
+    "message": "Вид на компьютере",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        122
+      ]
+    ]
+  },
+  "4lO9nC": {
+    "translation": "",
+    "message": "Вид на телефоне",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        123
+      ]
+    ]
+  },
   "NYlib/": {
     "message": "видео",
     "placeholders": {},
@@ -2329,7 +2365,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        236
+        324
       ]
     ],
     "translation": "Choose how many days to stay at the top"
@@ -2514,7 +2550,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        187
+        266
       ]
     ],
     "translation": "Select"
@@ -2541,7 +2577,20 @@
         170
       ]
     ],
-    "translation": "Price highlight"
+    "translation": "Price highlight",
+    "obsolete": true
+  },
+  "l8sVLf": {
+    "translation": "",
+    "message": "Выделить цветом",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        86
+      ]
+    ]
   },
   "9Efvx7": {
     "message": "Выделить цену",
@@ -2550,7 +2599,11 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        122
+        84
+      ],
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        224
       ]
     ],
     "translation": "Highlight price"
@@ -2726,7 +2779,7 @@
       ],
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        238
+        326
       ]
     ],
     "translation": "Up Next"
@@ -3082,7 +3135,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        145
+        247
       ]
     ],
     "translation": "Extra views in short video format — reach a new audience"
@@ -3523,7 +3576,7 @@
       ],
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        237
+        325
       ],
       [
         "screens/Payments/Payments.connected.tsx",
@@ -3652,7 +3705,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        138
+        240
       ]
     ],
     "translation": "“Urgent” badge and priority in listings — buyers find you faster"
@@ -3860,7 +3913,11 @@
     "origin": [
       [
         "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        64
+        65
+      ],
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        332
       ]
     ],
     "translation": "Total"
@@ -3872,7 +3929,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        48
+        49
       ]
     ],
     "translation": "Total for 1 listing"
@@ -3884,7 +3941,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        58
+        59
       ]
     ],
     "translation": "Total for 10 listings"
@@ -3909,7 +3966,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        60
+        61
       ]
     ],
     "translation": "Total for 15 listings"
@@ -3921,7 +3978,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        50
+        51
       ]
     ],
     "translation": "Total for 2 listings"
@@ -3946,7 +4003,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        52
+        53
       ]
     ],
     "translation": "Total for 3 listings"
@@ -3958,7 +4015,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        62
+        63
       ]
     ],
     "translation": "Total for 30 listings"
@@ -3970,7 +4027,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        54
+        55
       ]
     ],
     "translation": "Total for 5 listings"
@@ -3995,7 +4052,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        56
+        57
       ]
     ],
     "translation": "Total for 7 listings"
@@ -4019,10 +4076,22 @@
     "origin": [
       [
         "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
-        39
+        40
       ]
     ],
     "translation": ""
+  },
+  "0iNby5": {
+    "translation": "",
+    "message": "Как выглядит ваше объявление",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        119
+      ]
+    ]
   },
   "10J5i1": {
     "message": "Как сделать заказ",
@@ -4127,7 +4196,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        131
+        233
       ]
     ],
     "translation": "Your card stands out in search and on the home feed"
@@ -4247,10 +4316,46 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        233
+        321
       ]
     ],
     "translation": "Number of days"
+  },
+  "jeFzlx": {
+    "translation": "",
+    "message": "Количество дней в топе",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        75
+      ]
+    ]
+  },
+  "VTXtQC": {
+    "translation": "",
+    "message": "Количество объявлений",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        63
+      ]
+    ]
+  },
+  "fzFkYe": {
+    "translation": "",
+    "message": "Количество поднятий",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        69
+      ]
+    ]
   },
   "wUCyLK": {
     "message": "Комментарий",
@@ -6055,7 +6160,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        146
+        248
       ]
     ],
     "translation": "New"
@@ -6435,7 +6540,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        116
+        218
       ]
     ],
     "translation": "Your ad appears higher in the feed more often — more views and replies"
@@ -6459,7 +6564,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        143
+        151
       ]
     ],
     "translation": "Review the Listing Package Terms"
@@ -6471,7 +6576,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        150
+        158
       ]
     ],
     "translation": "Familiarized with the terms of the ad package"
@@ -6679,7 +6784,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        114
+        216
       ]
     ],
     "translation": "from 12,000 som"
@@ -7442,7 +7547,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        147
+        155
       ]
     ],
     "translation": ""
@@ -7510,7 +7615,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        138
+        146
       ],
       [
         "screens/Profile/hooks/useProfileCustomText.ts",
@@ -7700,7 +7805,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        113
+        215
       ]
     ],
     "translation": "Boost to top"
@@ -7719,7 +7824,8 @@
         166
       ]
     ],
-    "translation": "Boost to top: {topDays} days"
+    "translation": "Boost to top: {topDays} days",
+    "obsolete": true
   },
   "KhtsS7": {
     "message": "Поднятие в топ: не выбрано количество дней",
@@ -7731,7 +7837,8 @@
         167
       ]
     ],
-    "translation": "Boost to top: number of days not selected"
+    "translation": "Boost to top: number of days not selected",
+    "obsolete": true
   },
   "Fqsz73": {
     "message": "Подождите, пока загрузятся характеристики",
@@ -8116,11 +8223,11 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        143
+        82
       ],
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        173
+        245
       ]
     ],
     "translation": "Reels impressions"
@@ -8637,10 +8744,6 @@
       [
         "screens/CreateListing/hooks/useListingWizardStepCtaVm.ts",
         45
-      ],
-      [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        232
       ]
     ],
     "translation": "Preview"
@@ -8720,7 +8823,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        231
+        310
       ]
     ],
     "translation": "Selected services"
@@ -8732,7 +8835,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        139
+        147
       ]
     ],
     "translation": "Purchase Listing Packages"
@@ -8749,6 +8852,18 @@
     ],
     "translation": "Purchase promotion",
     "obsolete": true
+  },
+  "g+WejU": {
+    "translation": "",
+    "message": "Прирост просмотров ~7–21 раз",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        121
+      ]
+    ]
   },
   "0oeGRe": {
     "message": "Причина жалобы",
@@ -8913,7 +9028,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        228
+        307
       ]
     ],
     "translation": "Promotion"
@@ -8925,7 +9040,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
-        36
+        37
       ]
     ],
     "translation": ""
@@ -8976,7 +9091,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        153
+        255
       ]
     ],
     "translation": "Renews automatically — your ad won’t suddenly “disappear”"
@@ -10249,6 +10364,18 @@
     "translation": "ASAP",
     "obsolete": true
   },
+  "XwT+sy": {
+    "translation": "",
+    "message": "Срочное",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        120
+      ]
+    ]
+  },
   "favHtA": {
     "message": "Срочное объявление",
     "placeholders": {},
@@ -10256,11 +10383,11 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        136
+        88
       ],
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        172
+        238
       ]
     ],
     "translation": "Urgent listing"
@@ -10296,7 +10423,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        191
+        270
       ]
     ],
     "translation": "First day price"
@@ -10380,6 +10507,18 @@
       ]
     ],
     "translation": "Commission for values"
+  },
+  "aY9qoh": {
+    "translation": "",
+    "message": "Сумма продвижения за 1 день",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        330
+      ]
+    ]
   },
   "q/Vmcs": {
     "message": "Сумма: больше",
@@ -11024,7 +11163,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        132
+        140
       ]
     ],
     "translation": "The package terms will appear after the content is connected."
@@ -11051,7 +11190,8 @@
         177
       ]
     ],
-    "translation": "No services selected yet"
+    "translation": "No services selected yet",
+    "obsolete": true
   },
   "/MwsJl": {
     "message": "Услуги продвижения",
@@ -11060,7 +11200,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        230
+        309
       ]
     ],
     "translation": "Promotion services"
@@ -11277,11 +11417,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        129
-      ],
-      [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        171
+        231
       ]
     ],
     "translation": "Color highlight"
@@ -11321,7 +11457,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        124
+        226
       ]
     ],
     "translation": "Price is easier to spot among similar offers — simpler to compare"
@@ -11429,7 +11565,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        48
+        139
       ]
     ],
     "translation": "The more days, the better the value"
@@ -11441,7 +11577,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        142
+        150
       ]
     ],
     "translation": "The larger the quantity, the cheaper"
@@ -11493,7 +11629,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        229
+        308
       ]
     ],
     "translation": "Step 1: Choose promotion type"

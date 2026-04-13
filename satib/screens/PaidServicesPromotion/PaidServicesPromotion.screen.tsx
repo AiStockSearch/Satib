@@ -10,12 +10,16 @@ import type { AppRestyleTheme } from '@/theme';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { ms, s, vs } from '@/utils/scale';
 
+import { PaidServicesPromotionPreviewFooter } from './components/PaidServicesPromotionPreviewFooter';
+import { PaidServicesPromotionPreviewHost } from './components/PaidServicesPromotionPreviewHost';
+import { PaidServicesPromotionPreviewModeSwitch } from './components/PaidServicesPromotionPreviewModeSwitch';
 import { PaidServicesPromotionStepper } from './components/PaidServicesPromotionStepper';
 import { TopDaysModal } from './components/TopDaysModal';
 import type { PaidServicesPromotionViewProps } from './types';
 
 export const PaidServicesPromotionView = memo(function PaidServicesPromotionView(props: PaidServicesPromotionViewProps) {
   const theme = useTheme<AppRestyleTheme>();
+
   const themed = useMemo(
     () =>
       StyleSheet.create({
@@ -55,9 +59,26 @@ export const PaidServicesPromotionView = memo(function PaidServicesPromotionView
           />
 
           <Typography weight='semibold' style={styles.sectionTitle}>
-            {props.previewTitle}
+            {props.previewSectionTitle}
           </Typography>
-          <View style={[styles.preview, themed.card]} testID='paid-services-promotion-preview' />
+          <View style={styles.previewModeSwitchSpacing}>
+            <PaidServicesPromotionPreviewModeSwitch
+              value={props.previewMode}
+              onChange={props.onChangePreviewMode}
+              desktopAccessibilityLabel={props.previewModeDesktopA11y}
+              mobileAccessibilityLabel={props.previewModeMobileA11y}
+              reelsAccessibilityLabel={props.previewModeReelsA11y}
+            />
+          </View>
+          <View style={[styles.preview, themed.card]} testID='paid-services-promotion-preview'>
+            <PaidServicesPromotionPreviewHost
+              mode={props.previewMode}
+              vm={props.previewVm}
+              listing={props.previewListing}
+              urgentBadgeLabel={props.previewUrgentBadgeLabel}
+            />
+          </View>
+          <PaidServicesPromotionPreviewFooter message={props.previewGrowthFooterMessage} />
         </ScrollView>
         <View style={styles.footer}>
           <CtaButton
@@ -96,11 +117,19 @@ const styles = StyleSheet.create({
     lineHeight: vs(24),
     marginBottom: vs(10),
   },
+  previewModeSwitchSpacing: {
+    marginBottom: vs(10),
+  },
   preview: {
-    height: vs(148),
+    minHeight: vs(148),
     borderWidth: 1,
     borderRadius: ms(14),
     marginBottom: vs(12),
+    overflow: 'hidden',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: s(10),
+    paddingVertical: vs(12),
   },
   footer: {
     paddingHorizontal: s(16),

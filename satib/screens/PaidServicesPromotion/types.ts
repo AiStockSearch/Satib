@@ -1,4 +1,9 @@
-import type { PromotionServiceFlags } from '@/screens/PaidServices/domain/promotionDraft';
+import type {
+  PromotionPreviewChannel,
+  PromotionServiceFlags,
+} from '@/screens/PaidServices/domain/promotionDraft';
+import type { PaidServicesPromotionPreviewMockListing } from '@/screens/PaidServicesPromotion/domain/paidServicesPromotionPreviewMock';
+import type { ListingPromotionPreviewVm } from '@/screens/PaidServicesPromotion/domain/paidServicesPromotionPreview.types';
 
 export type PromotionServiceKey = keyof PromotionServiceFlags;
 
@@ -34,7 +39,16 @@ export type PaidServicesPromotionViewProps = {
   step1Subtitle: string;
   servicesTitle: string;
   appliedServicesTitle: string;
-  previewTitle: string;
+  previewSectionTitle: string;
+  previewMode: PromotionPreviewChannel;
+  onChangePreviewMode: (mode: PromotionPreviewChannel) => void;
+  previewVm: ListingPromotionPreviewVm;
+  previewListing: PaidServicesPromotionPreviewMockListing;
+  previewUrgentBadgeLabel: string;
+  previewGrowthFooterMessage: string;
+  previewModeDesktopA11y: string;
+  previewModeMobileA11y: string;
+  previewModeReelsA11y: string;
   topDaysLabel: string;
   topDaysValueLabel: string;
   /** Показывается под блоком «Количество дней», только при включённом «Поднятие в топ». */
