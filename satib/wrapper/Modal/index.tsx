@@ -12,14 +12,22 @@ import { ModalScrollGetContext } from './ModalScrollGetContext';
 import { ModalScrollContext } from './provider.modal';
 import { ModalChromeProvider, useModalChrome, useOptionalModalChrome } from './provider.modalChrome';
 import { ModalLinePressableText } from './subline.modal';
+import {
+  MODAL_SHEET_SCROLL_TOP_EPSILON,
+  ModalSheetInnerScrollProvider,
+  useModalSheetInnerScrollOffset,
+  useOptionalModalSheetInnerScrollOffset,
+} from './context.modalSheetInnerScroll';
 import { ModalGestureClose } from './wrapper.gesture';
 import { ModalWrapper } from './wrapper.modal';
 import type { ModalDraftHandle, ModalGuardResult } from './draft.modal';
 
 export {
   DEFAULT_MODAL_CHROME_SHEET_RATIO,
+  MODAL_SHEET_SCROLL_TOP_EPSILON,
   ModalChromeProvider,
   ModalGestureClose,
+  ModalSheetInnerScrollProvider,
   ModalDraftWrapper,
   ModalLinePressableText,
   modalChromeCenteredOverlayMarginTop,
@@ -33,8 +41,10 @@ export {
   ModalWrapper,
   normalizeModalChromeExtras,
   useModalChrome,
+  useModalSheetInnerScrollOffset,
   useModalVisible,
   useOptionalModalChrome,
+  useOptionalModalSheetInnerScrollOffset,
 };
 
 export type { ModalDraftHandle, ModalGuardResult };

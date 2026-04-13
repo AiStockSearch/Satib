@@ -23,6 +23,8 @@ describe('PaymentsSearchModal', () => {
       </LinguiProvider>
     );
 
+    expect(getByTestId('payments-search-modal-fields-scroll')).toBeTruthy();
+
     fireEvent.changeText(getByTestId('payments-search-modal-amount-from'), '1000');
     fireEvent.changeText(getByTestId('payments-search-modal-payment-number'), '780ffa48');
     fireEvent.changeText(getByTestId('payments-search-modal-product-query'), 'MacBook');
