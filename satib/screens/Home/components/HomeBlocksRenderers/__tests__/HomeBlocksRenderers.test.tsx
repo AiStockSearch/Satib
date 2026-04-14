@@ -4,7 +4,7 @@ import { render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { HOME_FEATURED_MARKETING_PLACEHOLDER_ID } from '@/screens/Home/constants/homeFeaturedMarketingPlaceholder';
-import { isHomeBlockVisible } from '@/screens/Home/domain/homeBlockVisibility';
+import { isHomeBlockVisible, type HomeBlockVisibilityFlags } from '@/screens/Home/domain/homeBlockVisibility';
 import { getVisibleHomeBlockKinds } from '@/screens/Home/homeBlocksConfig';
 
 import { createHomeBlocksRenderers } from '../HomeBlocksRenderers';
@@ -56,10 +56,41 @@ describe('createHomeBlocksRenderers', () => {
     );
   });
 
-  it('hides reels and promoSlot when flags are false', () => {
-    expect(isHomeBlockVisible('reels', { reelsEnabled: false, promoSlotEnabled: false })).toBe(false);
-    expect(isHomeBlockVisible('promoSlot', { reelsEnabled: false, promoSlotEnabled: false })).toBe(false);
-    expect(getVisibleHomeBlockKinds()).toEqual(['subcategories', 'accordion', 'featured', 'recommendations']);
+  it('hides accordion, featured, reels and promoSlot when flags are false', () => {
+    const flags: HomeBlockVisibilityFlags = {
+      accordionEnabled: false,
+      featuredEnabled: false,
+      reelsEnabled: false,
+      promoSlotEnabled: false,
+    };
+
+    expect(isHomeBlockVisible('accordion', flags)).toBe(false);
+    expect(isHomeBlockVisible('featured', flags)).toBe(false);
+    expect(isHomeBlockVisible('reels', flags)).toBe(false);
+    expect(isHomeBlockVisible('promoSlot', flags)).toBe(false);
+    expect(getVisibleHomeBlockKinds(flags)).toEqual(['subcategories', 'recommendations']);
+  });
+
+  it('shows all blocks when all feature flags are true', () => {
+    const flags: HomeBlockVisibilityFlags = {
+      accordionEnabled: true,
+      featuredEnabled: true,
+      reelsEnabled: true,
+      promoSlotEnabled: true,
+    };
+
+    expect(isHomeBlockVisible('accordion', flags)).toBe(true);
+    expect(isHomeBlockVisible('featured', flags)).toBe(true);
+    expect(isHomeBlockVisible('reels', flags)).toBe(true);
+    expect(isHomeBlockVisible('promoSlot', flags)).toBe(true);
+    expect(getVisibleHomeBlockKinds(flags)).toEqual([
+      'subcategories',
+      'accordion',
+      'featured',
+      'recommendations',
+      'reels',
+      'promoSlot',
+    ]);
   });
 });
 

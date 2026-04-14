@@ -35,6 +35,6 @@ export const HOME_BLOCK_IDS: Record<HomeBlockKind, string> = {
 export function getVisibleHomeBlockKinds(
   flags: HomeBlockVisibilityFlags = DEFAULT_HOME_BLOCK_VISIBILITY_FLAGS
 ): HomeBlockKind[] {
-  return HOME_BLOCK_KINDS.filter((kind) => isHomeBlockVisible(kind, flags));
+  return HOME_BLOCK_KINDS.filter((kind: HomeBlockKind) => isHomeBlockVisible(kind, flags));
 }
 
