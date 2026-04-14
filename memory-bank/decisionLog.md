@@ -1,8 +1,39 @@
 # Decision Log
 
-**Updated**: 2026-04-14 (`/rnd` triple-split-component-colocation-cosmos-tests-logging-2026-04-14; ранее — /archive paid-services-promotion-full-component-cosmos-tests-2026-04-14)  
+**Updated**: 2026-04-14 (`/rnd` home-performance-audit-2026-04-14; ранее — /reflect paid-services-business-logic-review-2026-04-14)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### ADR (2026-04-14) — `paid-services-business-logic-review-2026-04-14`
+
+- **[ADR-20260414-paid-services-business-logic-review](decisions/adr-20260414-paid-services-business-logic-review.md)** — закреплён flow-root observability baseline для `PaidServices`: lifecycle events `paid_services_flow.open/close` в `PaidServicesFlowStack` как обязательный минимум business-logic hardening.
+
+### R&D (2026-04-14) — `paid-services-business-logic-review-2026-04-14`
+
+- **2026-04-14** | `rnd-home-performance-audit-2026-04-14.md` | Для `satib/screens/Home` выбран Option 2: balanced perf-pass (pinned lookup через `Set`, инкрементальная сборка feed VM, оптимизация single-section list path) с обязательными baseline/after метриками.
+- **2026-04-14** | `rnd-listing-price-presentation-factory-2026-04-14.md` | Расширен R&D scope на `HomeSubcategories/Favorites`: выбран Option 2 — унификация через `listingDisplay` factories с backward-compatible VM (`images[]/addressText/promotionToneKey` + legacy shim).
+- **2026-04-14** | `rnd-listing-price-presentation-factory-2026-04-14.md` | Зафиксирован Option 2: `price mode label` и `tone -> color token` только через фабрики `domain/listingDisplay`, без UI-дублей в карточках.
+- **2026-04-14** | `rnd-paid-services-business-logic-review-2026-04-14.md` | Сравнены 3 уровня observability hardening (без root-логов / open-close baseline / full step telemetry), выбран инкрементный Option 2 (open/close baseline + follow-up на step transitions).
+
+### Reflection (2026-04-14) — `paid-services-business-logic-review-2026-04-14`
+
+- **Reflection:** `memory-bank/reflection/reflection-paid-services-business-logic-review-2026-04-14.md` — полный цикл review-артефактов (checklist/fix-plan/report), flow lifecycle telemetry hardening и follow-up backlog на route-step observability. **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-paid-services-business-logic-review-2026-04-14.md`.
+
+### Archive (2026-04-14) — `paid-services-business-logic-review-2026-04-14`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-14T2348-paid-services-business-logic-review-2026-04-14/README.md` — business-logic review для `PaidServices` с lifecycle telemetry hardening (`paid_services_flow.open/close`) и snapshot-комплектом reflection/ADR/R&D/cursor/review/tasks/progress.
+
+### ADR (2026-04-14) — `paid-services-packages-business-logic-review-2026-04-14`
+
+- **[ADR-20260414-paid-services-packages-business-logic-review](decisions/adr-20260414-paid-services-packages-business-logic-review.md)** — закреплены contracts `copy/customStyles/stateModel` для `PaidServicesPackages`, перенос style-layer в `useCustomStyle`, расширение fixture/view/connected test coverage.
+
+### R&D (2026-04-14) — `paid-services-packages-business-logic-review-2026-04-14`
+
+- **2026-04-14** | `rnd-paid-services-packages-business-logic-review-2026-04-14.md` | Сравнены 3 подхода (точечные фиксы, полный рефактор, контрактное выравнивание), выбран Option 3 — contract alignment + тестовое усиление.
+
+### Reflection (2026-04-14) — `paid-services-packages-business-logic-review-2026-04-14`
+
+- **Reflection:** `memory-bank/reflection/reflection-paid-services-packages-business-logic-review-2026-04-14.md` — checklist/fix-plan/review, внедрение contracts, fixture+screen tests, verification green. **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-paid-services-packages-business-logic-review-2026-04-14.md`.
 
 ### ADR (2026-04-14) — `paid-services-promotion-full-component-cosmos-tests-2026-04-14`
 
@@ -1343,6 +1374,7 @@
 ## 2026-04-14
 
 - `rnd-paid-services-packages-i18n-plurals-2026-04-14.md` | `PaidServicesPackages`: рекомендован Option 3 — Lingui ICU plural с хранением plural-шаблонов в JSON-каталогах вместо ручного switch-перечисления.
+- `adr-20260414-home-subcategories-favorites-feature-flags-card-tap.md` — принято решение по гибридному UX-hardening: feature flags для visibility (`reels/promoSlot`), parity helper для двухрядных сеток и root-only card tap с изолированным favorite action.
 
 ---
 
