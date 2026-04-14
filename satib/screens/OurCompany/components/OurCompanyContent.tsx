@@ -61,14 +61,14 @@ export const OurCompanyContent = memo(function OurCompanyContent({
         rows={vm.requisitesRows}
         testID='our-company-requisites-block'
       />
-      <View style={styles.mapWrap}>
+      {/* <View style={styles.mapWrap}>
         <MarketingMapBlock
           caption={vm.mapCaption}
           testID='our-company-marketing-map'
           latitude={vm.mapLatitude}
           longitude={vm.mapLongitude}
         />
-      </View>
+      </View> */}
       <LegalFooter />
     </ScrollView>
   );

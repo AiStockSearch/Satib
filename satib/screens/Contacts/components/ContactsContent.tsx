@@ -66,14 +66,14 @@ export const ContactsContent = memo(function ContactsContent({
         handlePressRow={onPressContactRow}
       />
 
-      <View style={styles.mapWrap}>
+      {/* <View style={styles.mapWrap}>
         <MarketingMapBlock
           caption={vm.mapCaption}
           testID='contacts-marketing-map'
           latitude={vm.mapLatitude}
           longitude={vm.mapLongitude}
         />
-      </View>
+      </View> */}
 
       <LegalFooter />
     </ScrollView>

@@ -76,13 +76,12 @@ export const AboutView = memo(function AboutView({
         onPressCta={onPressContactCta}
         handlePressRow={onPressContactRow}
       />
-
+{/* 
       <MarketingMapBlock
-        caption={vm.map.caption}
-        testID='about-marketing-map'
         latitude={vm.map.mapLatitude}
         longitude={vm.map.mapLongitude}
-      />
+        testID='about-marketing-map'
+      /> */}
 
       <LegalFooter />
     </ScrollView>
