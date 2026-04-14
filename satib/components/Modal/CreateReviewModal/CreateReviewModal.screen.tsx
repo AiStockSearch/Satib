@@ -8,7 +8,7 @@ import { ModalTextField } from '@/components/Molecules/ModalTextField';
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
-import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
+import { ModalWrapper } from '@/wrapper/Modal';
 
 import { createCreateReviewModalStyles } from './CreateReviewModal.styles';
 import type { CreateReviewModalScreenProps } from './CreateReviewModal.types';

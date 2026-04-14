@@ -5,7 +5,7 @@ import { useTheme } from '@shopify/restyle';
 import { ModalAppHeader, ModalState } from '@/components/Molecules/Modal';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
-import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
+import { ModalWrapper } from '@/wrapper/Modal';
 import { getModalIcon } from '../assets';
 
 import { createActivePromotionsModalStyles } from './ActivePromotionsModal.styles';

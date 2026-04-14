@@ -6,7 +6,7 @@ import { AppImage } from '@/components/Molecules/AppImage';
 import { ModalAppHeader, ModalOptionRow, ModalState } from '@/components/Molecules/Modal';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
-import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
+import { ModalWrapper } from '@/wrapper/Modal';
 import { getModalIcon } from '../assets';
 
 import { createChatContextActionsModalStyles } from './ChatContextActionsModal.styles';

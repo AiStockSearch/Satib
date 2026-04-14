@@ -1,58 +1,149 @@
+/* eslint-disable lingui/no-unlocalized-strings */
 import React, { memo, useMemo } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { FlatList, ScrollView, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
-import { CtaButton } from '@/components/Molecules/CtaButton';
-import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { AppHeader } from '@/wrapper/AppHeader';
-import { s, vs } from '@/utils/scale';
+import { ms, s, vs } from '@/utils/scale';
+
+import type { PromotionAdSelectPageItem } from './PaidServicesPromotionAdSelect.connected';
+import type { PromotionAdSelectCalculatorRow } from './components/PromotionAdSelectCostCalculator';
+import { PromotionAdSelectCostCalculator } from './components/PromotionAdSelectCostCalculator';
+import { PromotionAdSelectCheckoutFooter } from './components/PromotionAdSelectCheckoutFooter';
+import { PromotionAdSelectHeaderSection } from './components/PromotionAdSelectHeaderSection';
+import { PromotionAdSelectListItem } from './components/PromotionAdSelectListItem';
+
+// view renders already-localized strings from connected.
 
 export type PaidServicesPromotionAdSelectViewProps = {
   screenBg: string;
   title: string;
-  packageId: string;
-  promotionDraftSummary: string;
-  mockSuccessLabel: string;
+  continueLabel: string;
+  canContinue: boolean;
+  pageItems: PromotionAdSelectPageItem[];
+  selectedAdIds: string[];
+  onToggleItem: (adId: string) => void;
+  onToggleAllOnPage: () => void;
+  stepSubtitle: string;
+  stepTitle: string;
+  selectAllLabel: string;
+  selectedCountLabel: string;
+  disabledReasonLabel: string;
+  calculatorTitle: string;
+  calculatorRows: PromotionAdSelectCalculatorRow[];
+  calculatorPerDayLabel: string;
+  calculatorPerDayValue: string;
+  calculatorPerAdLabel: string;
+  calculatorPerAdValue: string;
+  totals: {
+    perAdPrice: number;
+    selectedCount: number;
+    totalPrice: number;
+  };
   onPressBack: () => void;
-  onPressMockSuccess: () => void;
+  onPressContinue: () => void;
 };
 
 export const PaidServicesPromotionAdSelectView = memo(function PaidServicesPromotionAdSelectView({
   screenBg,
   title,
-  packageId,
-  promotionDraftSummary,
-  mockSuccessLabel,
+  continueLabel,
+  canContinue,
+  pageItems,
+  selectedAdIds,
+  onToggleItem,
+  onToggleAllOnPage,
+  stepSubtitle,
+  stepTitle,
+  selectAllLabel,
+  selectedCountLabel,
+  disabledReasonLabel,
+  calculatorTitle,
+  calculatorRows,
+  calculatorPerDayLabel,
+  calculatorPerDayValue,
+  calculatorPerAdLabel,
+  calculatorPerAdValue,
+  totals,
   onPressBack,
-  onPressMockSuccess,
+  onPressContinue,
 }: PaidServicesPromotionAdSelectViewProps) {
   const theme = useTheme<AppRestyleTheme>();
   const themed = useMemo(
-    () =>
-      StyleSheet.create({
-        screen: { backgroundColor: screenBg },
-        muted: { color: theme.colors.foregroundSubdued },
-      }),
-    [screenBg, theme.colors.foregroundSubdued],
+    () => ({
+      screen: { backgroundColor: screenBg },
+      card: {
+        backgroundColor: theme.colors.settingsCardSurface,
+        borderColor: theme.colors.settingsRowSeparator,
+      },
+      stepTitle: { color: theme.colors.foregroundRegular },
+      separator: { backgroundColor: theme.colors.settingsRowSeparator },
+    }),
+    [screenBg, theme.colors]
   );
+
+  const selectableCountOnPage = useMemo(
+    () => pageItems.filter((x) => x.selectable).length,
+    [pageItems]
+  );
+  const selectedSelectableOnPageCount = useMemo(() => {
+    const selectedSet = new Set(selectedAdIds);
+    return pageItems.filter((x) => x.selectable && selectedSet.has(x.id)).length;
+  }, [pageItems, selectedAdIds]);
+  const isSelectAllChecked =
+    selectableCountOnPage > 0 && selectedSelectableOnPageCount === selectableCountOnPage;
 
   return (
     <View style={[styles.root, themed.screen]} testID='paid-services-ad-select-screen'>
       <AppHeader variant='light' title={title} canGoBack onPressBack={onPressBack} />
-      <View style={styles.content}>
-        <Typography variant='body'>{packageId}</Typography>
-        <Typography variant='caption' style={[styles.draft, themed.muted]} testID='paid-services-ad-select-draft'>
-          {promotionDraftSummary}
-        </Typography>
-        <CtaButton
-          testID='paid-services-ad-select-mock-success'
-          label={mockSuccessLabel}
-          onPress={onPressMockSuccess}
-          variant='tertiarySolid'
-          size='m'
+      <ScrollView style={styles.content} testID='paid-services-ad-select-content'>
+        <PromotionAdSelectHeaderSection
+          stepSubtitle={stepSubtitle}
+          title={stepTitle}
+          selectAllLabel={selectAllLabel}
+          isSelectAllChecked={isSelectAllChecked}
+          onToggleAllOnPage={onToggleAllOnPage}
         />
-      </View>
+
+        <View style={[styles.listCard, themed.card]}>
+          <View style={styles.listContent}>
+            {pageItems.map((item) => {
+              return (
+                <View key={item.id}>
+                  <PromotionAdSelectListItem
+                    testID={`paid-services-ad-select-checkbox-${item.id}`}
+                    title={item.title}
+                    checked={item.checked}
+                    disabled={!item.selectable}
+                    disabledReason={!item.selectable ? disabledReasonLabel : undefined}
+                    onPress={() => onToggleItem(item.id)}
+                  />
+                  <View style={[styles.separator, themed.separator]} />
+                </View>
+              )
+            })}
+          </View>
+        </View>
+
+        <PromotionAdSelectCostCalculator
+          title={calculatorTitle}
+          rows={calculatorRows}
+          perDayLabel={calculatorPerDayLabel}
+          perDayValue={calculatorPerDayValue}
+          perAdLabel={calculatorPerAdLabel}
+          perAdValue={calculatorPerAdValue}
+        />
+      </ScrollView>
+
+      <PromotionAdSelectCheckoutFooter
+        selectedCountLabel={selectedCountLabel}
+        selectedCount={totals.selectedCount}
+        totalValue={String(totals.totalPrice)}
+        continueLabel={continueLabel}
+        canContinue={canContinue}
+        onPressContinue={onPressContinue}
+      />
     </View>
   );
 });
@@ -63,11 +154,21 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    paddingHorizontal: s(20),
-    paddingTop: vs(16),
+    paddingHorizontal: s(16),
+    paddingTop: vs(12),
     gap: vs(12),
   },
-  draft: {
-    marginTop: vs(4),
+  listCard: {
+    flex: 1,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: ms(12),
+    overflow: 'hidden',
+  },
+  listContent: {
+    paddingVertical: vs(4),
+  },
+  separator: {
+    height: StyleSheet.hairlineWidth,
+    marginLeft: s(16),
   },
 });

@@ -76,6 +76,31 @@ describe('ModalWrapper', () => {
     expect(JSON.stringify(tree.toJSON())).toContain('Content');
   });
 
+  it('calls onClose when backdrop is pressed', () => {
+    const onClose = jest.fn();
+    let tree!: {
+      root: {
+        findByProps: (props: Record<string, string>) => { props: { onPress?: () => void } };
+      };
+    };
+
+    act(() => {
+      tree = TestRenderer.create(
+        React.createElement(ModalWrapper, {
+          visible: true,
+          onClose,
+          children: React.createElement(React.Fragment, null, 'Content'),
+        })
+      );
+    });
+
+    const backdrop = tree.root.findByProps({ testID: 'modal-wrapper-backdrop' });
+    act(() => {
+      backdrop.props.onPress?.();
+    });
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
   it('uses content-fit mode for centered modal by default', () => {
     let tree!: { root: { findAllByProps: (props: Record<string, string>) => unknown[] } };
     act(() => {

@@ -6,7 +6,7 @@ import { SymbolView } from 'expo-symbols';
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
-import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
+import { ModalWrapper } from '@/wrapper/Modal';
 
 import { createPushNotificationPromptModalStyles } from './PushNotificationPromptModal.styles';
 import type { PagerDotSlot, PushNotificationPromptModalProps } from './PushNotificationPromptModal.types';

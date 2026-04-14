@@ -6,7 +6,7 @@ import { CtaButton } from '@/components/Molecules/CtaButton';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, vs } from '@/utils/scale';
-import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
+import { ModalWrapper } from '@/wrapper/Modal';
 
 import type { SavedSearchActionsSheetProps } from './SavedSearchActionsSheet.types';
 

@@ -173,7 +173,7 @@ export const ModalWrapper = ({
   return (
     <Animated.View entering={FadeIn} exiting={FadeOut} style={styles.root}>
       <View style={[styles.overlay, withCenter && styles.withCenterContext]}>
-        <Pressable style={styles.backdrop} onPress={onClose} />
+        <Pressable testID='modal-wrapper-backdrop' style={styles.backdrop} onPress={onClose} />
         <StatusBar barStyle={statusBarBarStyle} />
         {bottomSheet ? (
           <ModalGestureClose onClose={onClose}>{content}</ModalGestureClose>

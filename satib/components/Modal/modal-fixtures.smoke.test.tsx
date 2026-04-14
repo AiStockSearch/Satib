@@ -4,13 +4,13 @@ import React from 'react';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { renderWithRestyle } from '@/test-utils/renderWithRestyle';
 import modalMoleculeFixtures from '@/components/Molecules/Modal/Modal.fixture';
-import actionModalFixtures from './ActionModal/ActionModal.fixture';
+import actionModalFixtures from './ActionModal/__fixtures__/ActionModal.fixture';
 import activePromotionsModalFixtures from './ActivePromotionsModal/ActivePromotionsModal.fixture';
 import advertisementStatusesModalFixtures from './AdvertisementStatusesModal/AdvertisementStatusesModal.fixture';
 import chatCategoriesModalFixtures from './ChatCategoriesModal/ChatCategoriesModal.fixture';
 import chatContextActionsModalFixtures from './ChatContextActionsModal/ChatContextActionsModal.fixture';
 import listingActionsModalFixtures from './ListingActionsModal/ListingActionsModal.fixture';
-import paymentMethodModalFixtures from './PaymentMethodModal/PaymentMethodModal.fixture';
+import paymentMethodModalFixtures from './PaymentMethodModal/__fixtures__/PaymentMethodModal.fixture';
 import reviewActionsModalFixtures from './ReviewActionsModal/ReviewActionsModal.fixture';
 import reviewReplyModalFixtures from './ReviewReplyModal/ReviewReplyModal.fixture';
 import reviewReportModalFixtures from './ReviewReportModal/ReviewReportModal.fixture';
@@ -58,15 +58,6 @@ jest.mock('@/wrapper/Modal', () => {
 
       return children({ draft, setDraft, close: onClose, submit, reset: () => setDraft(initialDraft) });
     },
-  };
-});
-
-jest.mock('@/wrapper/Modal/wrapper.modal', () => {
-  const React = require('react');
-  const { View } = require('react-native');
-  return {
-    ModalWrapper: ({ visible, children }: { visible: boolean; children: React.ReactNode }) =>
-      visible ? React.createElement(View, { testID: 'modal-wrapper-mock' }, children) : null,
   };
 });
 

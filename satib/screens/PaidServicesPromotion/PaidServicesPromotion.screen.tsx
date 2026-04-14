@@ -3,6 +3,11 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
 import { CtaButton } from '@/components/Molecules/CtaButton';
+import {
+  PaidServicesPromotionPreview,
+  PaidServicesPromotionPreviewFooter,
+  PaidServicesPromotionPreviewModeSwitch,
+} from '@/components/Organisms/PaidServicesPromotionPreview';
 import { PaidServicesAppliedCalculatorSection } from '@/components/Organisms/PaidServicesAppliedCalculatorSection';
 import { PaidServicesPromotionServicesSection } from '@/components/Organisms/PaidServicesPromotionServicesSection';
 import { Typography } from '@/components/Typography';
@@ -10,9 +15,6 @@ import type { AppRestyleTheme } from '@/theme';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { ms, s, vs } from '@/utils/scale';
 
-import { PaidServicesPromotionPreviewFooter } from './components/PaidServicesPromotionPreviewFooter';
-import { PaidServicesPromotionPreviewHost } from './components/PaidServicesPromotionPreviewHost';
-import { PaidServicesPromotionPreviewModeSwitch } from './components/PaidServicesPromotionPreviewModeSwitch';
 import { PaidServicesPromotionStepper } from './components/PaidServicesPromotionStepper';
 import { TopDaysModal } from './components/TopDaysModal';
 import type { PaidServicesPromotionViewProps } from './types';
@@ -77,11 +79,11 @@ export const PaidServicesPromotionView = memo(function PaidServicesPromotionView
             />
           </View>
           <View style={[styles.preview, themed.card]} testID='paid-services-promotion-preview'>
-            <PaidServicesPromotionPreviewHost
-              mode={props.previewMode}
-              vm={props.previewVm}
-              listing={props.previewListing}
-              urgentBadgeLabel={props.previewUrgentBadgeLabel}
+            <PaidServicesPromotionPreview
+              previewMode={props.previewMode}
+              previewVm={props.previewVm}
+              listingCore={props.previewListing}
+              labels={{ urgentBadge: props.previewUrgentBadgeLabel }}
             />
           </View>
           <PaidServicesPromotionPreviewFooter message={props.previewGrowthFooterMessage} />

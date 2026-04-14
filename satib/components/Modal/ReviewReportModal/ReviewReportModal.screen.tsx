@@ -7,7 +7,7 @@ import { ModalTextField } from '@/components/Molecules/ModalTextField';
 import { SettingsFormCheckboxRow } from '@/components/Molecules/SettingsFormCheckboxRow/SettingsFormCheckboxRow';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
-import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
+import { ModalWrapper } from '@/wrapper/Modal';
 
 import { createReviewReportModalStyles } from './ReviewReportModal.styles';
 import type { ReviewReportModalScreenProps } from './ReviewReportModal.types';

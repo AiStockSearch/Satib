@@ -4,7 +4,7 @@ import { useTheme } from '@shopify/restyle';
 
 import { ModalAppHeader, ModalOptionRow, ModalState } from '@/components/Molecules/Modal';
 import type { AppRestyleTheme } from '@/theme';
-import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
+import { ModalWrapper } from '@/wrapper/Modal';
 import { getModalIcon } from '../assets';
 
 import { listingActionsModalStyles as styles } from './ListingActionsModal.styles';

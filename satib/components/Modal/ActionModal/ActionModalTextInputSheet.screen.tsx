@@ -6,7 +6,7 @@ import { AppTextField } from '@/components/Molecules/AppTextField/AppTextField';
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import { ModalAppHeader } from '@/components/Molecules/Modal';
 import type { AppRestyleTheme } from '@/theme';
-import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
+import { ModalWrapper } from '@/wrapper/Modal';
 
 import { createActionModalTextInputSheetStyles } from './ActionModalTextInputSheet.styles';
 import type { ActionModalTextInputSheetScreenProps } from './ActionModalTextInputSheet.types';

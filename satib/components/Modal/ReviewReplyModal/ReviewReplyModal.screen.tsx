@@ -3,7 +3,7 @@ import { View } from 'react-native';
 
 import { ModalAppHeader } from '@/components/Molecules/Modal';
 import { ModalTextField } from '@/components/Molecules/ModalTextField';
-import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
+import { ModalWrapper } from '@/wrapper/Modal';
 
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import { reviewReplyModalStyles as styles } from './ReviewReplyModal.styles';

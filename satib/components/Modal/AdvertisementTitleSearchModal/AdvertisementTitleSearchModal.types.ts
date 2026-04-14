@@ -8,3 +8,22 @@ export type AdvertisementTitleSearchModalProps = {
   testIDPrefix?: string;
 };
 
+export type AdvertisementTitleSearchModalCopy = {
+  title: string;
+  close: string;
+  label: string;
+  placeholder: string;
+  apply: string;
+  cancel: string;
+};
+
+export type AdvertisementTitleSearchModalScreenProps = {
+  visible: boolean;
+  draft: string;
+  copy: AdvertisementTitleSearchModalCopy;
+  testIDPrefix: string;
+  onClose: () => void;
+  onApply: () => void;
+  onDraftChange: (value: string) => void;
+};
+

@@ -2,7 +2,7 @@ import React from 'react';
 import { View } from 'react-native';
 
 import { ModalAppHeader, ModalOptionRow, ModalState } from '@/components/Molecules/Modal';
-import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
+import { ModalWrapper } from '@/wrapper/Modal';
 
 import { advertisementStatusesModalStyles as styles } from './AdvertisementStatusesModal.styles';
 import type { AdvertisementStatusesModalScreenProps } from './AdvertisementStatusesModal.types';

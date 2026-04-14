@@ -1,5 +1,5 @@
 import React from 'react';
-import { FlatList, Keyboard, TextInput, View } from 'react-native';
+import { FlatList, Keyboard, StyleSheet, TextInput, View } from 'react-native';
 import { useLingui } from '@lingui/react';
 import { useTheme } from '@shopify/restyle';
 
@@ -50,6 +50,17 @@ function CategoryTreeSearchModalContent({
       extraSubtract: keyboardDelta,
     });
   }, [chrome, isSearchFocused]);
+
+  const dynamicStyles = React.useMemo(() => {
+    return StyleSheet.create({
+      listMaxHeight: {
+        maxHeight: listMaxHeight,
+      },
+      listContentFocused: {
+        paddingBottom: chrome.listPaddingBottomFocused(ms(16)),
+      },
+    });
+  }, [chrome, listMaxHeight]);
 
   const renderItem = React.useCallback(
     ({ item }: { item: CategoryTreeSearchRow }) => {
@@ -118,14 +129,12 @@ function CategoryTreeSearchModalContent({
           testID='category-tree-search-modal-list'
           data={rows}
           extraData={i18n.locale}
-          style={[styles.list, { maxHeight: listMaxHeight }]}
+          style={[styles.list, dynamicStyles.listMaxHeight]}
           keyExtractor={keyExtractor}
           renderItem={renderItem}
           contentContainerStyle={[
             styles.listContent,
-            isSearchFocused && {
-              paddingBottom: chrome.listPaddingBottomFocused(ms(16)),
-            },
+            isSearchFocused ? dynamicStyles.listContentFocused : null,
           ]}
           keyboardShouldPersistTaps='handled'
         />

@@ -1,4 +1,4 @@
-export { PaymentMethodModal, PaymentMethodModalConnected, PaymentMethodModalScreen } from './PaymentMethodModal';
+export { PaymentMethodModal } from './PaymentMethodModal';
 export { SearchableListModal, SearchableListModalConnected, SearchableListModalScreen } from './SearchableListModal';
 /** Сортировка в приложении: **SortingModal** + типы/билдеры **`@/components/Feature/sort`**; legacy **SortSelectWithSearch** не экспортируется из Modal barrel. */
 export { SortingModal, SortingModalConnected, SortingModalScreen } from './SortingModal';
@@ -28,7 +28,6 @@ export type {
   PaymentMethodItem,
   PaymentMethodModalHandle,
   PaymentMethodModalProps,
-  PaymentMethodModalScreenProps,
   PaymentMethodSubmitPayload,
 } from './PaymentMethodModal';
 export type {

@@ -5,7 +5,7 @@ import { FlatList, Pressable, StyleSheet } from 'react-native';
 
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
-import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
+import { ModalWrapper } from '@/wrapper/Modal';
 
 import { categoryFiltersMapPickerLocationModalStyles as styles } from './CategoryFiltersMapPickerLocationModal.styles';
 import type { CategoryFiltersMapPickerLocationModalProps } from './CategoryFiltersMapPickerLocationModal.types';

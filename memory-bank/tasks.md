@@ -1,7 +1,142 @@
 # Tasks & Backlog
 
-**Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)* **|** ✅ **`marketing-requisites-map-yamaps-2026-04-12`** (MRM-1…MRM-8, `/build` 2026-04-12) **|** ✅ **`advertisement-screen-layering-review-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`satib-modal-ui-review-hardening-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`satib-modal-onshow-appheader-search-style-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`app-bottom-tabs-typography-code-review-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`favorites-server-list-local-so-2026-04-13`** *(ARCHIVED 2026-04-13)* **|** ✅ **`paid-services-flow-context-promotion-calculator-2026-04-13`** *(ARCHIVED 2026-04-13)* **|** ✅ **`paid-services-promotion-step1-modals-locale-2026-04-13`** *(ARCHIVED 2026-04-13)*
-**Updated**: 2026-04-13 — **`/archive` `paid-services-flow-context-promotion-calculator-2026-04-13`** → `memory-bank/archive/2026-04-13T2325-paid-services-flow-context-promotion-calculator-2026-04-13/` **|** 2026-04-13 — **`/archive` `paid-services-promotion-step1-modals-locale-2026-04-13`** → `memory-bank/archive/2026-04-13T2359-paid-services-promotion-step1-modals-locale-2026-04-13/` **|** 2026-04-13 — **`/reflect` `paid-services-flow-context-promotion-calculator-2026-04-13`** (Level 2: flow Context+reducer, калькулятор «Применяемые услуги», organisms) **|** 2026-04-13 — **`/reflect` `paid-services-promotion-icons-toggle-2026-04-13`** (Level 1, Figma promo glyphs + `SmoothToggleSwitch` в `PaidServicesPromotionServiceRow`) **|** 2026-04-13 — **`/reflect` `create-listing-step1-osm-reverse-geocode-2026-04-13`** (Level 2, Step1 reverse geocode policy: OSM -> Expo -> coords + cache) **|** 2026-04-13 — **`/reflect` `create-listing-map-shell-osm-parity-2026-04-13`** (Level 2, `MapShell` + Android OSM parity + Step3/media/i18n hardening) **|** 2026-04-13 — **`/archive` `ui-polish-profile-menu-create-listing-modals-2026-04-13`** → `memory-bank/archive/2026-04-13T1855-ui-polish-profile-menu-create-listing-modals-2026-04-13/` **|** 2026-04-13 — **`/reflect` `ui-polish-profile-menu-create-listing-modals-2026-04-13`** (Level 1, UI polish: separators/modals/media tiles) **|** 2026-04-13 — **`/archive` `firebase-disable-runtime-safe-navigation-2026-04-13`** → `memory-bank/archive/2026-04-13T2235-firebase-disable-runtime-safe-navigation-2026-04-13/` **|** 2026-04-13 — **`/archive` `home-critical-first-loading-2026-04-13`** → `memory-bank/archive/2026-04-13T2230-home-critical-first-loading-2026-04-13/` **|** 2026-04-13 — **`/archive` `my-wallet-hide-bottom-tabs-2026-04-13`** → `memory-bank/archive/2026-04-13T1827-my-wallet-hide-bottom-tabs-2026-04-13/` **|** 2026-04-13 — **`/reflect` `home-critical-first-loading-2026-04-13`** (Level 2, Home critical-first + SWR cache-first + test hardening) **|** 2026-04-13 — **`/reflect` `my-wallet-hide-bottom-tabs-2026-04-13`** (Level 1, focus-hide tab bar на `MyWallet`) **|** 2026-04-13 — **`/archive` `create-listing-android-map-crash-osm-2026-04-13`** → `memory-bank/archive/2026-04-13T1915-create-listing-android-map-crash-osm-2026-04-13/` **|** 2026-04-13 — **`/reflect` `create-listing-android-map-crash-osm-2026-04-13`** (Level 2, Android map guard + runtime-safe fallback + observability) **|** 2026-04-13 — **`/reflect` `favorites-theme-background-consistency-2026-04-13`** (Level 1, unified `backgroundSurface` + footer/spacer parity) **|** 2026-04-13 — **`/archive` `create-listing-category-picker-keyboard-dismiss-2026-04-13`** → `memory-bank/archive/2026-04-13T1755-create-listing-category-picker-keyboard-dismiss-2026-04-13/` **|** 2026-04-13 — **`/reflect` `android-prebuild-package-hardening-2026-04-13`** (Level 2, plugin + verify + CI gate) **|** 2026-04-13 — **`/reflect` `create-listing-category-picker-keyboard-dismiss-2026-04-13`** (Level 1, клавиатура: pick + submit) **|** 2026-04-13 — **`/archive` `favorites-server-list-local-so-2026-04-13`** → `memory-bank/archive/2026-04-13T1200-favorites-server-list-local-so-2026-04-13/` **|** 2026-04-13 — **`/reflect` `favorites-server-list-local-so-2026-04-13`** (канон в `memory-bank/`). **|** 2026-04-12 — **`/archive` `app-bottom-tabs-typography-code-review-2026-04-12`** → `memory-bank/archive/2026-04-12T1845-app-bottom-tabs-typography-code-review-2026-04-12/` **|** **`/archive` `advertisement-screen-layering-review-2026-04-12`** → `memory-bank/archive/2026-04-12T1805-advertisement-screen-layering-review-2026-04-12/` **|** **`/archive` `satib-modal-onshow-appheader-search-style-2026-04-12`** → `memory-bank/archive/2026-04-12T2359-satib-modal-onshow-appheader-search-style-2026-04-12/` **|** **`/archive` `satib-modal-ui-review-hardening-2026-04-12`** → `memory-bank/archive/2026-04-12T2345-satib-modal-ui-review-hardening-2026-04-12/` **|** **`/build` `satib-feature-sort-unification-2026-04-12` (FS-0…FS-9 ✅)** **|** **`/plan` `satib-feature-sort-unification-2026-04-12`** **|** **`/archive` `cta-button-molecule-factories-2026-04-12`** **|** **`/reflect` `cta-button-molecule-factories-2026-04-12`** (Level 1) **|** **`/build` `home-subcategories-sort-modal-product-backend`** (HSS-0…HSS-9) **|** **`/plan` `home-subcategories-sort-modal-product-backend`** **|** **`/rnd` `home-subcategories-sort-modal-product-backend`** **|** **`/build` `menu-location-picker-local-filter-ads`** (ML-0…ML-7) **|** **`/plan` `menu-location-picker-local-filter-ads`** **|** **`/rnd` `menu-location-picker-local-filter-ads`** **|** **`/build` `marketing-requisites-map-yamaps-2026-04-12`** **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**. **|** 📝 **`favorites-feature-module-2026-04-12`**: RFC + спека + FF-0…FF-10 (см. § ниже).
+**Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)* **|** ✅ **`marketing-requisites-map-yamaps-2026-04-12`** (MRM-1…MRM-8, `/build` 2026-04-12) **|** ✅ **`advertisement-screen-layering-review-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`satib-modal-ui-review-hardening-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`satib-modal-onshow-appheader-search-style-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`app-bottom-tabs-typography-code-review-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`favorites-server-list-local-so-2026-04-13`** *(ARCHIVED 2026-04-13)* **|** ✅ **`paid-services-flow-context-promotion-calculator-2026-04-13`** *(ARCHIVED 2026-04-13)* **|** ✅ **`paid-services-promotion-step1-modals-locale-2026-04-13`** *(ARCHIVED 2026-04-13)* **|** ✅ **`paid-services-promotion-icons-toggle-2026-04-13`** *(ARCHIVED 2026-04-14)*
+**Updated**: 2026-04-14 — **`/rnd` `paid-services-packages-i18n-plurals-2026-04-14`** (`memory-bank/creative/rnd-paid-services-packages-i18n-plurals-2026-04-14.md`, conclusion: Option 3 — Lingui ICU plural in JSON catalogs) **|** 2026-04-14 — **`/reflect` `paid-services-promotion-full-component-cosmos-tests-2026-04-14`** (Level 2, full fixtures + C-level tests + review-fixes) **|** 2026-04-14 — **`/reflect` `paid-services-promotion-config-hardening-2026-04-14`** (Level 2, presenter/config/customText hardening + plural/runtime fixes + hook tests) **|** 2026-04-14 — **`/archive` `paid-services-promotion-preview-global-organism-2026-04-14`** → `memory-bank/archive/2026-04-14T1201-paid-services-promotion-preview-global-organism-2026-04-14/` **|** 2026-04-14 — **`/reflect` `paid-services-promotion-preview-global-organism-2026-04-14`** (Level 2, preview вынесен в global organism + triple split + typed model + integration test без mock `screen`) **|** 2026-04-14 — **`/archive` `paid-services-top-days-modal-wrapper-alignment-2026-04-14`** → `memory-bank/archive/2026-04-14T0330-paid-services-top-days-modal-wrapper-alignment-2026-04-14/` **|** 2026-04-14 — **`/reflect` `paid-services-top-days-modal-wrapper-alignment-2026-04-14`** (Level 1, `TopDaysModal` -> `ModalWrapper`/`ModalAppHeader`, централизация backdrop close test в wrapper) **|** 2026-04-14 — **`/archive` `locales-untranslated-keys-translation-2026-04-14`** → `memory-bank/archive/2026-04-14T0145-locales-untranslated-keys-translation-2026-04-14/` **|** 2026-04-14 — **`/reflect` `locales-untranslated-keys-translation-2026-04-14`** (Level 1, закрытие missing translations в `satib/locales/*.json` + `lingui compile`) **|** 2026-04-14 — **`/archive` `paid-services-promotion-icons-toggle-2026-04-13`** → `memory-bank/archive/2026-04-14T0005-paid-services-promotion-icons-toggle-2026-04-13/` **|** 2026-04-13 — **`/archive` `paid-services-flow-context-promotion-calculator-2026-04-13`** → `memory-bank/archive/2026-04-13T2325-paid-services-flow-context-promotion-calculator-2026-04-13/` **|** 2026-04-13 — **`/archive` `paid-services-promotion-step1-modals-locale-2026-04-13`** → `memory-bank/archive/2026-04-13T2359-paid-services-promotion-step1-modals-locale-2026-04-13/` **|** 2026-04-13 — **`/reflect` `paid-services-flow-context-promotion-calculator-2026-04-13`** (Level 2: flow Context+reducer, калькулятор «Применяемые услуги», organisms) **|** 2026-04-13 — **`/reflect` `paid-services-promotion-icons-toggle-2026-04-13`** (Level 1, Figma promo glyphs + `SmoothToggleSwitch` в `PaidServicesPromotionServiceRow`) **|** 2026-04-13 — **`/reflect` `create-listing-step1-osm-reverse-geocode-2026-04-13`** (Level 2, Step1 reverse geocode policy: OSM -> Expo -> coords + cache) **|** 2026-04-13 — **`/reflect` `create-listing-map-shell-osm-parity-2026-04-13`** (Level 2, `MapShell` + Android OSM parity + Step3/media/i18n hardening) **|** 2026-04-13 — **`/archive` `ui-polish-profile-menu-create-listing-modals-2026-04-13`** → `memory-bank/archive/2026-04-13T1855-ui-polish-profile-menu-create-listing-modals-2026-04-13/` **|** 2026-04-13 — **`/reflect` `ui-polish-profile-menu-create-listing-modals-2026-04-13`** (Level 1, UI polish: separators/modals/media tiles) **|** 2026-04-13 — **`/archive` `firebase-disable-runtime-safe-navigation-2026-04-13`** → `memory-bank/archive/2026-04-13T2235-firebase-disable-runtime-safe-navigation-2026-04-13/` **|** 2026-04-13 — **`/archive` `home-critical-first-loading-2026-04-13`** → `memory-bank/archive/2026-04-13T2230-home-critical-first-loading-2026-04-13/` **|** 2026-04-13 — **`/archive` `my-wallet-hide-bottom-tabs-2026-04-13`** → `memory-bank/archive/2026-04-13T1827-my-wallet-hide-bottom-tabs-2026-04-13/` **|** 2026-04-13 — **`/reflect` `home-critical-first-loading-2026-04-13`** (Level 2, Home critical-first + SWR cache-first + test hardening) **|** 2026-04-13 — **`/reflect` `my-wallet-hide-bottom-tabs-2026-04-13`** (Level 1, focus-hide tab bar на `MyWallet`) **|** 2026-04-13 — **`/archive` `create-listing-android-map-crash-osm-2026-04-13`** → `memory-bank/archive/2026-04-13T1915-create-listing-android-map-crash-osm-2026-04-13/` **|** 2026-04-13 — **`/reflect` `create-listing-android-map-crash-osm-2026-04-13`** (Level 2, Android map guard + runtime-safe fallback + observability) **|** 2026-04-13 — **`/reflect` `favorites-theme-background-consistency-2026-04-13`** (Level 1, unified `backgroundSurface` + footer/spacer parity) **|** 2026-04-13 — **`/archive` `create-listing-category-picker-keyboard-dismiss-2026-04-13`** → `memory-bank/archive/2026-04-13T1755-create-listing-category-picker-keyboard-dismiss-2026-04-13/` **|** 2026-04-13 — **`/reflect` `android-prebuild-package-hardening-2026-04-13`** (Level 2, plugin + verify + CI gate) **|** 2026-04-13 — **`/reflect` `create-listing-category-picker-keyboard-dismiss-2026-04-13`** (Level 1, клавиатура: pick + submit) **|** 2026-04-13 — **`/archive` `favorites-server-list-local-so-2026-04-13`** → `memory-bank/archive/2026-04-13T1200-favorites-server-list-local-so-2026-04-13/` **|** 2026-04-13 — **`/reflect` `favorites-server-list-local-so-2026-04-13`** (канон в `memory-bank/`). **|** 2026-04-12 — **`/archive` `app-bottom-tabs-typography-code-review-2026-04-12`** → `memory-bank/archive/2026-04-12T1845-app-bottom-tabs-typography-code-review-2026-04-12/` **|** **`/archive` `advertisement-screen-layering-review-2026-04-12`** → `memory-bank/archive/2026-04-12T1805-advertisement-screen-layering-review-2026-04-12/` **|** **`/archive` `satib-modal-onshow-appheader-search-style-2026-04-12`** → `memory-bank/archive/2026-04-12T2359-satib-modal-onshow-appheader-search-style-2026-04-12/` **|** **`/archive` `satib-modal-ui-review-hardening-2026-04-12`** → `memory-bank/archive/2026-04-12T2345-satib-modal-ui-review-hardening-2026-04-12/` **|** **`/build` `satib-feature-sort-unification-2026-04-12` (FS-0…FS-9 ✅)** **|** **`/plan` `satib-feature-sort-unification-2026-04-12`** **|** **`/archive` `cta-button-molecule-factories-2026-04-12`** **|** **`/reflect` `cta-button-molecule-factories-2026-04-12`** (Level 1) **|** **`/build` `home-subcategories-sort-modal-product-backend`** (HSS-0…HSS-9) **|** **`/plan` `home-subcategories-sort-modal-product-backend`** **|** **`/rnd` `home-subcategories-sort-modal-product-backend`** **|** **`/build` `menu-location-picker-local-filter-ads`** (ML-0…ML-7) **|** **`/plan` `menu-location-picker-local-filter-ads`** **|** **`/rnd` `menu-location-picker-local-filter-ads`** **|** **`/build` `marketing-requisites-map-yamaps-2026-04-12`** **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**. **|** 📝 **`favorites-feature-module-2026-04-12`**: RFC + спека + FF-0…FF-10 (см. § ниже).
+
+## Reflect complete (2026-04-14) — `paid-services-promotion-full-component-cosmos-tests-2026-04-14`
+
+- [x] Reflection: `memory-bank/reflection/reflection-paid-services-promotion-full-component-cosmos-tests-2026-04-14.md`
+- [x] ADR: `memory-bank/decisions/adr-20260414-paid-services-promotion-full-component-cosmos-tests.md`
+- [x] R&D: `memory-bank/creative/rnd-paid-services-promotion-full-component-cosmos-tests-2026-04-14.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-paid-services-promotion-full-component-cosmos-tests-2026-04-14.md`
+- [x] Debrief sync: `activeContext.md`, `progress.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **Paid Services Promotion fixture providers helper** — вынести `renderWithFeatureProviders` (Lingui + Restyle) для fixture/view тестов, чтобы убрать дубли и снизить риск пропуска runtime-context в новых test suites. `scope: tests|mobile` `[discovered-by: reflect 2026-04-14]`
+- [ ] **`react-native-svg` warning hygiene for tests** — добавить policy/helper в jest setup для фильтрации известных шумовых SVG warning’ов с сохранением новых/неизвестных предупреждений. `scope: tests|dx` `[discovered-by: reflect 2026-04-14]`
+
+## Archive complete (2026-04-14) — `paid-services-promotion-full-component-cosmos-tests-2026-04-14`
+
+- [x] Archive README: `memory-bank/archive/2026-04-14T2359-paid-services-promotion-full-component-cosmos-tests-2026-04-14/README.md`
+- [x] Snapshot copies: reflection / ADR / R&D / cursor proposal / tasks excerpt / progress excerpt
+- [x] Tests verified before archive:
+  - `pnpm --dir satib test -- satib/screens/PaidServicesPromotion` (13 suites, 50 tests, pass)
+  - `pnpm --dir satib test -- PaidServicesPromotionStepper.fixture.test.tsx TopDaysModal.fixture.test.tsx PaidServicesPromotionServiceRow.fixture.test.tsx PaidServicesPromotionView.fixture.test.tsx` (4 suites, 11 tests, pass)
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: archive)
+
+- [ ] **[priority: medium] Paid Services fixture CI smoke target** — добавить быстрый CI target для `*.fixture.test.tsx` в `PaidServicesPromotion` как ранний сигнал UI-contract regressions после изменений feature. `scope: tests|dx` `[discovered-by: archive 2026-04-14]`
+
+
+## Reflect complete (2026-04-14) — `paid-services-promotion-config-hardening-2026-04-14`
+
+- [x] Reflection: `memory-bank/reflection/reflection-paid-services-promotion-config-hardening-2026-04-14.md`
+- [x] ADR: `memory-bank/decisions/adr-20260414-paid-services-promotion-config-hardening.md`
+- [x] R&D: `memory-bank/creative/rnd-paid-services-promotion-config-hardening-2026-04-14.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-paid-services-promotion-config-hardening-2026-04-14.md`
+- [x] Debrief sync: `activeContext.md`, `progress.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **Paid Services Promotion locale-switch integration test** — добавить feature-level тест на смену locale с проверкой `topDaysValueLabel` и `topDaysModalOptions` (исключить регресс plural/forms при runtime переключении языка). `scope: tests|mobile` `[discovered-by: reflect 2026-04-14]`
+- [ ] **Contract test `serviceMetaByKey` ↔ `serviceLabelByField`** — зафиксировать инвариант, что для каждого ключа service meta существует синхронный label в derived map (падение теста при добавлении нового ключа без синхронизации). `scope: tests|mobile` `[discovered-by: reflect 2026-04-14]`
+
+## Archive complete (2026-04-14) — `paid-services-promotion-config-hardening-2026-04-14`
+
+- [x] Archive README: `memory-bank/archive/2026-04-14T1233-paid-services-promotion-config-hardening-2026-04-14/README.md`
+- [x] Snapshot copies: reflection / ADR / R&D / cursor proposal / tasks excerpt / progress excerpt
+- [x] Tests verified before archive:
+  - `pnpm --dir satib exec jest screens/PaidServicesPromotion/__tests__/paidServicesPromotion.config.test.ts screens/PaidServicesPromotion/__tests__/usePaidServicesPromotionConfig.test.ts --runInBand --watchAll=false` (2 suites, 12 tests, pass)
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: archive)
+
+- [ ] **[priority: medium] Paid Services top-days locale switch guard** — закрепить integration coverage на runtime смену locale для `topDaysValueLabel`/`topDaysModalOptions`, чтобы исключить скрытую plural-регрессию между языками. `scope: tests|mobile` `[discovered-by: archive 2026-04-14]`
+- [ ] **[priority: low] Label map contract guard for promotion services** — добавить compile/runtime контрактный тест синхронности `serviceMetaByKey` и `serviceLabelByField` как обязательный check при расширении promotion service keys. `scope: tests|mobile` `[discovered-by: archive 2026-04-14]`
+
+## Reflect complete (2026-04-14) — `paid-services-promotion-preview-global-organism-2026-04-14`
+
+- [x] Reflection: `memory-bank/reflection/reflection-paid-services-promotion-preview-global-organism-2026-04-14.md`
+- [x] ADR: `memory-bank/decisions/adr-20260414-paid-services-promotion-preview-global-organism.md`
+- [x] R&D: `memory-bank/creative/rnd-paid-services-promotion-preview-global-organism-2026-04-14.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-paid-services-promotion-preview-global-organism-2026-04-14.md`
+- [x] Debrief sync: `activeContext.md`, `progress.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **Paid Services preview visual regression gate (Cosmos fixtures)** — добавить lightweight snapshot/smoke pipeline для состояний `DesktopDefault|MobileDefault|ReelsDefault|LongTextStress|NoBadgeOrMinimalData`, чтобы ловить визуальные регрессии после дальнейших изменений organism. `scope: tests|mobile` `[discovered-by: reflect 2026-04-14]`
+- [ ] **Preview composition consolidation** — оценить объединение `PaidServicesPromotionPreview` + mode switch + footer в единый composition API organism (опциональные slots/props), чтобы экран не склеивал preview-блок вручную. `scope: mobile|shared` `[discovered-by: reflect 2026-04-14]`
+
+## Archive complete (2026-04-14) — `paid-services-promotion-preview-global-organism-2026-04-14`
+
+- [x] Archive README: `memory-bank/archive/2026-04-14T1201-paid-services-promotion-preview-global-organism-2026-04-14/README.md`
+- [x] Snapshot copies: reflection / ADR / R&D / cursor proposal / tasks excerpt / progress excerpt
+- [x] Tests verified before archive:
+  - `pnpm --dir satib test -- PaidServicesPromotionPreview.test.tsx` (1 suite, 4 tests passed)
+  - `pnpm --dir satib test -- PaidServicesPromotionPreviewHost.test.tsx` (1 suite, 3 tests passed)
+  - `pnpm --dir satib test -- PaidServicesPromotion.connected.test.tsx` (1 suite, 4 tests passed)
+  - `pnpm --dir satib test -- PaidServicesPromotion.screen.integration.test.tsx` (1 suite, 1 test passed)
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: archive)
+
+- [ ] **[priority: medium] Paid Services preview fixture CI smoke** — добавить CI smoke шаг для прогонки critical preview fixture-сценариев, чтобы фиксировать визуальные регрессии раньше ручной QA. `scope: tests|mobile` `[discovered-by: archive 2026-04-14]`
+- [ ] **[priority: low] Preview composition API follow-up** — проработать объединение preview + mode switch + footer в единый organism entrypoint для упрощения screen wiring и уменьшения композиционного дублирования. `scope: mobile|shared` `[discovered-by: archive 2026-04-14]`
+
+## Reflect complete (2026-04-14) — `paid-services-top-days-modal-wrapper-alignment-2026-04-14`
+
+- [x] Reflection: `memory-bank/reflection/reflection-paid-services-top-days-modal-wrapper-alignment-2026-04-14.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-paid-services-top-days-modal-wrapper-alignment-2026-04-14.md`
+- [x] ADR: не требуется (Level 1, UI-layer alignment/modals infrastructure reuse без нового архитектурного контура).
+- [x] R&D: не требуется (Level 1, выбор выполнен в рамках существующего modal framework проекта).
+- [x] Debrief sync: `activeContext.md`, `progress.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **ModalWrapper adoption sweep (`satib/screens/*`)** — провести инвентаризацию feature-модалок и постепенно убрать локальный `react-native Modal` в пользу `ModalWrapper` + `ModalAppHeader`. `scope: mobile|ui` `[discovered-by: reflect 2026-04-14]`
+- [ ] **TopDaysModal integration backdrop smoke** — добавить feature-level интеграционный кейс закрытия через `modal-wrapper-backdrop` для сквозной валидации wiring в Paid Services promotion flow. `scope: tests` `[discovered-by: reflect 2026-04-14]`
+
+## Archive complete (2026-04-14) — `paid-services-top-days-modal-wrapper-alignment-2026-04-14`
+
+- [x] Archive README: `memory-bank/archive/2026-04-14T0330-paid-services-top-days-modal-wrapper-alignment-2026-04-14/README.md`
+- [x] Snapshot copies: reflection / cursor proposal / tasks excerpt / progress excerpt
+- [x] Tests verified before archive:
+  - `pnpm --dir satib test TopDaysModal.test.tsx` (1 suite, 2 tests passed)
+  - `pnpm --dir satib test wrapper.modal.test.tsx` (1 suite, 7 tests passed)
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: archive)
+
+- [ ] **[priority: medium] Modal migration guard rule** — добавить lightweight grep/guard в review checklist (или CI lint policy), чтобы новые feature-модалки не возвращались к локальному `react-native Modal` при наличии `ModalWrapper`. `scope: tests|shared` `[discovered-by: archive 2026-04-14]`
+
+## Reflect complete (2026-04-14) — `locales-untranslated-keys-translation-2026-04-14`
+
+- [x] Reflection: `memory-bank/reflection/reflection-locales-untranslated-keys-translation-2026-04-14.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-locales-untranslated-keys-translation-2026-04-14.md`
+- [x] ADR: не требуется (Level 1, локализационный контент-fix без архитектурного сдвига).
+- [x] R&D: не требуется (Level 1, без выбора между системными архитектурными альтернативами).
+- [x] Debrief sync: `activeContext.md`, `progress.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **Locales editorial QA pass for auto-MT strings (`kk/tg/uz`)** — выполнить ручную редакторскую вычитку доменных формулировок после batch перевода, с фокусом на CreateListing/PaidServices/Home. `scope: product|mobile` `[discovered-by: reflect 2026-04-14]`
+- [ ] **Locale completeness quality gate** — добавить проверку `translation !== ''` и `translation !== messageId` как обязательный pre-release script/CI check для `satib/locales/*.json`. `scope: shared|dx` `[discovered-by: reflect 2026-04-14]`
+
+## Archive complete (2026-04-14) — `locales-untranslated-keys-translation-2026-04-14`
+
+- [x] Archive README: `memory-bank/archive/2026-04-14T0145-locales-untranslated-keys-translation-2026-04-14/README.md`
+- [x] Snapshot copies: reflection / cursor proposal / tasks excerpt / progress excerpt
+- [x] Verify before archive:
+  - locale completeness check: `ru/en/kk/uz/tg` -> `0` missing
+  - `pnpm --dir satib lingui compile` (pass)
+  - lint diagnostics for `satib/locales` (no errors)
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: archive)
+
+- [ ] **Auto-translated keys report for editorial QA** — формировать список ключей, заполненных batch/MT, чтобы продукт/локализационная вычитка проходила по приоритетному списку, а не по всему каталогу. `scope: shared|product` `[discovered-by: archive 2026-04-14]`
 
 ## Archive complete (2026-04-13) — `paid-services-promotion-step1-modals-locale-2026-04-13`
 
@@ -43,19 +178,17 @@
 - [ ] **[priority: low] Persist policy spike (Paid Services):** если продукт запросит восстановление черновика после kill приложения — оценить AsyncStorage/SecureStore + версионирование схемы `PaidServicesFlowState` vs серверный черновик. `scope: mobile|product` `[discovered-by: archive 2026-04-13]`
 - [ ] **[priority: low] RFC в `memory-bank/rfc` для paid-services flow:** при расширении контрактов — дублировать/перенести **Document links** из `docs/superpowers/specs/…` в RFC hub для единого link-graph. `scope: docs` `[discovered-by: archive 2026-04-13]`
 
-## Reflect complete (2026-04-13) — `paid-services-promotion-icons-toggle-2026-04-13`
+## Archive complete (2026-04-14) — `paid-services-promotion-icons-toggle-2026-04-13`
 
-- [x] Reflection: `memory-bank/reflection/reflection-paid-services-promotion-icons-toggle-2026-04-13.md`
-- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-paid-services-promotion-icons-toggle-2026-04-13.md`
-- [x] ADR: не требуется (Level 1, Figma-глифы продвижения + `SmoothToggleSwitch` без смены доменного API).
-- [x] R&D: не требуется (Level 1).
-- [x] Debrief sync: `activeContext.md`, `progress.md`, `decisionLog.md`
+- [x] Archive README: `memory-bank/archive/2026-04-14T0005-paid-services-promotion-icons-toggle-2026-04-13/README.md`
+- [x] Snapshot copies: reflection / cursor proposal / tasks excerpt / progress excerpt
+- [x] Tests verified before archive:
+  - `pnpm --dir satib test -- PaidServicesPromotionServiceRow --watchAll=false` (1 suite / 1 test, pass)
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`
 
-### Backlog additions (discovered-by: reflect)
+### Backlog carried forward (was reflect; now § Backlog Future Sprints)
 
-- [ ] **SmoothToggleSwitch + Restyle:** опциональные props или токены темы вместо хардкода `#66c17c` / `#d7d8da` для паритета с promotion/monetization surfaces. `scope: mobile` `[discovered-by: reflect 2026-04-13]`
-- [ ] **Promotion «в топ» Figma glyph:** при появлении SVG — `promotionTopGlyph` + замена `chart.bar.fill` в каталоге и `PAID_SERVICES_PROMOTION_ROW_MODAL_ICON`. `scope: mobile` `[discovered-by: reflect 2026-04-13]`
-- [ ] **Cosmos `PaidServicesPromotionServiceRow`:** fixture-matrix по ключу услуги и on/off тумблера. `scope: tests` `[discovered-by: reflect 2026-04-13]`
+Follow-up пункты перенесены в `## Backlog (Future Sprints)` с тем же `[discovered-by: reflect 2026-04-13]`.
 
 ## Reflect complete (2026-04-13) — `create-listing-step1-osm-reverse-geocode-2026-04-13`
 
@@ -2506,6 +2639,11 @@
 
 ## Previous Tasks (Archived)
 
+- [x] **Paid Services Promotion — Figma-иконки услуг + SmoothToggleSwitch в строке** (archived 2026-04-14) [task_id: `paid-services-promotion-icons-toggle-2026-04-13`]
+  - Archive: `memory-bank/archive/2026-04-14T0005-paid-services-promotion-icons-toggle-2026-04-13/`
+  - Reflection: `memory-bank/reflection/reflection-paid-services-promotion-icons-toggle-2026-04-13.md`
+  - Cursor proposal: `memory-bank/reflection/cursor-update-proposal-paid-services-promotion-icons-toggle-2026-04-13.md`
+
 - [x] **Paid Services Promotion — шаг 1: модалка дней в топ + домен + Lingui + Jest** (archived 2026-04-13) [task_id: `paid-services-promotion-step1-modals-locale-2026-04-13`]
   - Archive: `memory-bank/archive/2026-04-13T2359-paid-services-promotion-step1-modals-locale-2026-04-13/`
   - Reflection: `memory-bank/reflection/reflection-paid-services-promotion-step1-modals-locale-2026-04-13.md`
@@ -2874,6 +3012,12 @@
 ---
 
 ## Backlog (Future Sprints)
+
+- [ ] [low] [discovered-by: reflect 2026-04-13] **SmoothToggleSwitch + Restyle:** опциональные props или токены темы вместо хардкода `#66c17c` / `#d7d8da` для паритета с promotion/monetization surfaces. Scope: `mobile`.
+
+- [ ] [low] [discovered-by: reflect 2026-04-13] **Promotion «в топ» Figma glyph:** при появлении SVG — `promotionTopGlyph` + замена `chart.bar.fill` в каталоге и `PAID_SERVICES_PROMOTION_ROW_MODAL_ICON`. Scope: `mobile`.
+
+- [ ] [low] [discovered-by: reflect 2026-04-13] **Cosmos `PaidServicesPromotionServiceRow`:** fixture-matrix по ключу услуги и on/off тумблера. Scope: `tests`.
 
 - [ ] [medium] [discovered-by: reflect 2026-04-13] **Локали kk/tg/uz для PaidServicesPromotion:** профессиональная вычитка вместо interim копии `ru` для новых msgid продвижения. Scope: `shared`.
 

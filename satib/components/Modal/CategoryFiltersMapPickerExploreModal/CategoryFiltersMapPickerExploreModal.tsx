@@ -5,7 +5,7 @@ import { FlatList, Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
-import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
+import { ModalWrapper } from '@/wrapper/Modal';
 
 import type { MapPickerListing } from '@/screens/CategoryFiltersMapPicker/data/mapPickerListings';
 import { categoryFiltersMapPickerExploreModalStyles as styles } from './CategoryFiltersMapPickerExploreModal.styles';
@@ -64,6 +64,16 @@ export const CategoryFiltersMapPickerExploreModal = memo(function CategoryFilter
 }: CategoryFiltersMapPickerExploreModalProps) {
   const { i18n } = useLingui();
   const { colors } = useTheme<AppRestyleTheme>();
+  const staticLocalStyles = useMemo(
+    () =>
+      StyleSheet.create({
+        content: {
+          width: '100%',
+          height: '100%',
+        },
+      }),
+    [],
+  );
   const themed = useMemo(
     () =>
       StyleSheet.create({
@@ -109,7 +119,7 @@ export const CategoryFiltersMapPickerExploreModal = memo(function CategoryFilter
       onClose={onClose}
       backgroundColor={colors.mapPickerChromeSurface}
     >
-      <View style={{width:'100%',height:'100%',paddingHorizontal:-20}}>
+      <View style={staticLocalStyles.content}>
         <View style={[styles.handle, themed.handle]} />
         <Typography variant="body" weight="semibold" style={[styles.title, themed.title]}>
           {title}
@@ -138,7 +148,7 @@ export const CategoryFiltersMapPickerExploreModal = memo(function CategoryFilter
             />
           )}
         />
-        </View>
+      </View>
     </ModalWrapper>
   );
 });

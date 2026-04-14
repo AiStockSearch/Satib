@@ -5,7 +5,7 @@ import { useTheme } from '@shopify/restyle';
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
-import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
+import { ModalWrapper } from '@/wrapper/Modal';
 
 import { createActionModalStyles } from './ActionModal.styles';
 import type { ActionModalScreenProps } from './ActionModal.types';

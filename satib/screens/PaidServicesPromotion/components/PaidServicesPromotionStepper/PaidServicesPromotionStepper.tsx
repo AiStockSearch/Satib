@@ -1,4 +1,4 @@
-import React, { memo, useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import { View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
@@ -16,8 +16,7 @@ export const PaidServicesPromotionStepper = memo(function PaidServicesPromotionS
 
   return (
     <>
-
-    <View style={styles.row} testID={props.testID ?? 'paid-services-promotion-stepper'}>
+      <View style={styles.row} testID={props.testID ?? 'paid-services-promotion-stepper'}>
       <View style={styles.step1Column}>
         <View style={styles.circleActive}>
           <Typography variant='body' style={styles.circleActiveText}>
@@ -41,10 +40,10 @@ export const PaidServicesPromotionStepper = memo(function PaidServicesPromotionS
           </Typography>
         </View>
       </View>
-    </View>
-        {/* <Typography variant='caption' style={styles.step1Subtitle}>
-          {props.step1Subtitle}
-        </Typography> */}
+      </View>
+      <Typography variant='caption' style={styles.step1Subtitle}>
+        {props.step1Subtitle}
+      </Typography>
     </>
   );
 });

@@ -17,9 +17,9 @@ export function PaidServicesFlowStack() {
     <PaidServicesFlowProvider>
       <Stack.Navigator screenOptions={{ headerShown: false }} initialRouteName={PAID_SERVICES_FLOW_ROUTER.Packages}>
         <Stack.Screen name={PAID_SERVICES_FLOW_ROUTER.Packages} component={PaidServicesPackagesScreen} />
-        <Stack.Screen name={PAID_SERVICES_FLOW_ROUTER.Promotion} component={PaidServicesPromotionScreen} />
+        {/* <Stack.Screen name={PAID_SERVICES_FLOW_ROUTER.Promotion} component={PaidServicesPromotionScreen} />
         <Stack.Screen name={PAID_SERVICES_FLOW_ROUTER.PromotionAdSelect} component={PaidServicesPromotionAdSelectScreen} />
-        <Stack.Screen name={PAID_SERVICES_FLOW_ROUTER.Success} component={PaidServicesSuccessScreen} />
+        <Stack.Screen name={PAID_SERVICES_FLOW_ROUTER.Success} component={PaidServicesSuccessScreen} /> */}
       </Stack.Navigator>
     </PaidServicesFlowProvider>
   );

@@ -1,7 +1,7 @@
 import React, { memo } from 'react';
 
 import { ModalState } from '@/components/Molecules/Modal/ModalState';
-import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
+import { ModalWrapper } from '@/wrapper/Modal';
 
 export type CenteredLoadingModalProps = {
   visible: boolean;

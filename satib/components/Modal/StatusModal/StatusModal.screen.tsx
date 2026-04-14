@@ -7,7 +7,7 @@ import { WarningIcon } from '@/components/Modal/assets/icons/WarningIcon';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { ms } from '@/utils/scale';
-import { ModalWrapper } from '@/wrapper/Modal/wrapper.modal';
+import { ModalWrapper } from '@/wrapper/Modal';
 
 import { createStatusModalStyles } from './StatusModal.styles';
 import type { StatusModalIconType, StatusModalScreenProps } from './StatusModal.types';

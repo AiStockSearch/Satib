@@ -1,8 +1,72 @@
 # Decision Log
 
-**Updated**: 2026-04-13 (`/archive` paid-services-promotion-step1-modals-locale-2026-04-13; ранее — paid-services-flow-context-promotion-calculator-2026-04-13)  
+**Updated**: 2026-04-14 (`/archive` paid-services-promotion-full-component-cosmos-tests-2026-04-14; ранее — /archive paid-services-promotion-config-hardening-2026-04-14)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### ADR (2026-04-14) — `paid-services-promotion-full-component-cosmos-tests-2026-04-14`
+
+- **[ADR-20260414-paid-services-promotion-full-component-cosmos-tests](decisions/adr-20260414-paid-services-promotion-full-component-cosmos-tests.md)** — закреплён подход full fixture/test hardening для `PaidServicesPromotion`: render-based fixture smoke, восстановление stepper subtitle contract, C-level screen coverage.
+
+### R&D (2026-04-14) — `paid-services-promotion-full-component-cosmos-tests-2026-04-14`
+
+- **2026-04-14** | `rnd-paid-services-promotion-full-component-cosmos-tests-2026-04-14.md` | Сравнены 3 варианта (existence-only fixtures, render-based smoke + C-level tests, visual snapshots), выбран балансный вариант с render-based smoke и поведением.
+
+### Reflection (2026-04-14) — `paid-services-promotion-full-component-cosmos-tests-2026-04-14`
+
+- **Reflection:** `memory-bank/reflection/reflection-paid-services-promotion-full-component-cosmos-tests-2026-04-14.md` — full testability pass, code-review fixes, feature suite verification. **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-paid-services-promotion-full-component-cosmos-tests-2026-04-14.md`.
+
+### Archive (2026-04-14) — `paid-services-promotion-full-component-cosmos-tests-2026-04-14`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-14T2359-paid-services-promotion-full-component-cosmos-tests-2026-04-14/README.md` — full fixture + C-level test hardening for `PaidServicesPromotion`, restored stepper subtitle render contract, snapshots reflection/ADR/R&D/cursor/tasks/progress.
+
+### ADR (2026-04-14) — `paid-services-promotion-config-hardening-2026-04-14`
+
+- **[ADR-20260414-paid-services-promotion-config-hardening](decisions/adr-20260414-paid-services-promotion-config-hardening.md)** — hardening `PaidServicesPromotion` через factory/config/customText boundary, locale-aware plural runtime и strict typed label mappings.
+
+### R&D (2026-04-14) — `paid-services-promotion-config-hardening-2026-04-14`
+
+- **2026-04-14** | `rnd-paid-services-promotion-config-hardening-2026-04-14.md` | Сравнены 3 подхода (hardcode, Lingui macro in config, externalized deps), выбран вариант с externalized i18n deps и presenter boundary.
+
+### Reflection (2026-04-14) — `paid-services-promotion-config-hardening-2026-04-14`
+
+- **Reflection:** `memory-bank/reflection/reflection-paid-services-promotion-config-hardening-2026-04-14.md` — presenter/config/customText hardening, plural edge-cases, hook-level test coverage. **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-paid-services-promotion-config-hardening-2026-04-14.md`.
+
+### Archive (2026-04-14) — `paid-services-promotion-config-hardening-2026-04-14`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-14T1233-paid-services-promotion-config-hardening-2026-04-14/README.md` — hardening `PaidServicesPromotion` config/presenter/customText, plural/runtime safety, hook-level test verification, snapshots reflection/ADR/R&D/cursor/tasks/progress.
+
+### ADR (2026-04-14) — `paid-services-promotion-preview-global-organism-2026-04-14`
+
+- **[ADR-20260414-paid-services-promotion-preview-global-organism](decisions/adr-20260414-paid-services-promotion-preview-global-organism.md)** — перенос `PaidServicesPromotionPreview*` в global organism с triple split и нейтральной model-границей вместо зависимостей от `screens/...`.
+
+### R&D (2026-04-14) — `paid-services-promotion-preview-global-organism-2026-04-14`
+
+- **2026-04-14** | `rnd-paid-services-promotion-preview-global-organism-2026-04-14.md` | Сравнены 3 варианта (оставить в screen / минимальный перенос / полный redesign), выбран минимальный перенос как лучший баланс риска и переиспользования.
+
+### Reflection (2026-04-14) — `paid-services-promotion-preview-global-organism-2026-04-14`
+
+- **Reflection:** `memory-bank/reflection/reflection-paid-services-promotion-preview-global-organism-2026-04-14.md` — global organism migration, typed API hardening, no-mock integration test. **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-paid-services-promotion-preview-global-organism-2026-04-14.md`.
+
+### Archive (2026-04-14) — `paid-services-promotion-preview-global-organism-2026-04-14`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-14T1201-paid-services-promotion-preview-global-organism-2026-04-14/README.md` — перенос preview в global organism, triple split, typed model boundary, screen integration guard, snapshots reflection/ADR/R&D/cursor/tasks/progress в архивной папке.
+
+### Reflection (2026-04-14) — `paid-services-top-days-modal-wrapper-alignment-2026-04-14`
+
+- **Reflection (Level 1, без отдельного ADR):** `memory-bank/reflection/reflection-paid-services-top-days-modal-wrapper-alignment-2026-04-14.md` — `TopDaysModal` мигрирован на `ModalWrapper` + `ModalAppHeader`; backdrop-close тест централизован в `wrapper.modal.test.tsx`, добавлен `modal-wrapper-backdrop` testID на инфраструктурный backdrop. **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-paid-services-top-days-modal-wrapper-alignment-2026-04-14.md`.
+
+### Archive (2026-04-14) — `paid-services-top-days-modal-wrapper-alignment-2026-04-14`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-14T0330-paid-services-top-days-modal-wrapper-alignment-2026-04-14/README.md` — выравнивание `TopDaysModal` на `ModalWrapper`/`ModalAppHeader`, централизация backdrop-close теста, snapshots reflection/cursor/tasks/progress в архивной папке.
+
+### Archive (2026-04-14) — `locales-untranslated-keys-translation-2026-04-14`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-14T0145-locales-untranslated-keys-translation-2026-04-14/README.md` — закрытие missing переводов в `satib/locales/*.json`, snapshots reflection/cursor/tasks/progress в архивной папке.
+
+### Reflection (2026-04-14) — `locales-untranslated-keys-translation-2026-04-14`
+
+- **Reflection (Level 1, без отдельного ADR):** `memory-bank/reflection/reflection-locales-untranslated-keys-translation-2026-04-14.md` — закрытие missing переводов в `satib/locales/*.json` (включая id-as-translation кейсы), синхронизация `*.js` через `lingui compile`, итоговый completeness-check по локалям = 0. **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-locales-untranslated-keys-translation-2026-04-14.md`.
 
 ### Archive (2026-04-13) — `paid-services-promotion-step1-modals-locale-2026-04-13`
 
@@ -1272,6 +1336,12 @@
 - `adr-20260413-create-listing-map-shell-osm-parity.md` — принято решение вынести Step1 карты в `MapShell` (slot composition + `engine=auto`: Android OSM, iOS RNM) как follow-up к map crash fix и для единообразного UI.
 - `adr-20260413-firebase-disable-runtime-safe-navigation.md` — принято решение о полном vertical decommission Firebase в `satib` и унификации navigation runtime-safe guard pattern (per-screen `Safe*` wrappers).
 - Archive snapshot: `memory-bank/archive/2026-04-13T2235-firebase-disable-runtime-safe-navigation-2026-04-13/README.md`.
+
+---
+
+## 2026-04-14
+
+- `rnd-paid-services-packages-i18n-plurals-2026-04-14.md` | `PaidServicesPackages`: рекомендован Option 3 — Lingui ICU plural с хранением plural-шаблонов в JSON-каталогах вместо ручного switch-перечисления.
 
 ---
 

@@ -2,18 +2,20 @@ import { PAID_SERVICES_DEFAULT_PACKAGE_ID } from '../domain/paidServicesMockPack
 import type { PromotionDraft } from '../domain/promotionDraft';
 import type { PaidServicesFlowState } from './paidServicesFlowTypes';
 
-const INITIAL_PROMOTION = {
-  services: {
-    top: false,
-    priceHighlight: false,
-    colorHighlight: false,
-    urgent: false,
-    reels: false,
-    autoRenew: false,
-  },
-  top: { enabled: false },
-  previewChannel: 'mobile' as const,
-} satisfies PromotionDraft;
+function createInitialPromotion(): PromotionDraft {
+  return {
+    services: {
+      top: false,
+      priceHighlight: false,
+      colorHighlight: false,
+      urgent: false,
+      reels: false,
+      autoRenew: false,
+    },
+    top: { enabled: false },
+    previewChannel: 'mobile',
+  };
+}
 
 export function createInitialPaidServicesFlowState(): PaidServicesFlowState {
   return {
@@ -24,7 +26,19 @@ export function createInitialPaidServicesFlowState(): PaidServicesFlowState {
       boostsCount: null,
     },
     placement: {},
-    promotion: INITIAL_PROMOTION,
+    promotion: createInitialPromotion(),
+    promotionAdSelection: {
+      selectedAdIds: [],
+      selectedMode: 'group',
+      singleSelectedAdId: null,
+      pricingPerAd: 0,
+      pageState: {
+        page: 1,
+        pageSize: 10,
+        hasNext: false,
+        loading: false,
+      },
+    },
     flowFlags: { enteredPromotion: false },
   };
 }
