@@ -1,11 +1,8 @@
 /* eslint-disable lingui/no-unlocalized-strings */
-import React, { memo, useMemo } from 'react';
-import { FlatList, ScrollView, StyleSheet, View } from 'react-native';
-import { useTheme } from '@shopify/restyle';
+import { memo, useMemo } from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
-import type { AppRestyleTheme } from '@/theme';
 import { AppHeader } from '@/wrapper/AppHeader';
-import { ms, s, vs } from '@/utils/scale';
 
 import type { PromotionAdSelectPageItem } from './PaidServicesPromotionAdSelect.connected';
 import type { PromotionAdSelectCalculatorRow } from './components/PromotionAdSelectCostCalculator';
@@ -17,24 +14,33 @@ import { PromotionAdSelectListItem } from './components/PromotionAdSelectListIte
 // view renders already-localized strings from connected.
 
 export type PaidServicesPromotionAdSelectViewProps = {
-  screenBg: string;
-  title: string;
-  continueLabel: string;
+  copy: {
+    title: string;
+    continueLabel: string;
+    stepSubtitle: string;
+    stepTitle: string;
+    selectAllLabel: string;
+    selectedCountLabel: string;
+    disabledReasonLabel: string;
+    calculatorTitle: string;
+    calculatorPerDayLabel: string;
+    calculatorPerAdLabel: string;
+  };
+  customStyles: {
+    screen: object;
+    content: object;
+    separator: object;
+  };
+  stateModel: {
+    status: 'loading' | 'empty' | 'error' | 'content';
+  };
   canContinue: boolean;
   pageItems: PromotionAdSelectPageItem[];
   selectedAdIds: string[];
   onToggleItem: (adId: string) => void;
   onToggleAllOnPage: () => void;
-  stepSubtitle: string;
-  stepTitle: string;
-  selectAllLabel: string;
-  selectedCountLabel: string;
-  disabledReasonLabel: string;
-  calculatorTitle: string;
   calculatorRows: PromotionAdSelectCalculatorRow[];
-  calculatorPerDayLabel: string;
   calculatorPerDayValue: string;
-  calculatorPerAdLabel: string;
   calculatorPerAdValue: string;
   totals: {
     perAdPrice: number;
@@ -46,42 +52,22 @@ export type PaidServicesPromotionAdSelectViewProps = {
 };
 
 export const PaidServicesPromotionAdSelectView = memo(function PaidServicesPromotionAdSelectView({
-  screenBg,
-  title,
-  continueLabel,
+  copy,
+  customStyles,
+  stateModel,
   canContinue,
   pageItems,
   selectedAdIds,
   onToggleItem,
   onToggleAllOnPage,
-  stepSubtitle,
-  stepTitle,
-  selectAllLabel,
-  selectedCountLabel,
-  disabledReasonLabel,
-  calculatorTitle,
   calculatorRows,
-  calculatorPerDayLabel,
   calculatorPerDayValue,
-  calculatorPerAdLabel,
   calculatorPerAdValue,
   totals,
   onPressBack,
   onPressContinue,
 }: PaidServicesPromotionAdSelectViewProps) {
-  const theme = useTheme<AppRestyleTheme>();
-  const themed = useMemo(
-    () => ({
-      screen: { backgroundColor: screenBg },
-      card: {
-        backgroundColor: theme.colors.settingsCardSurface,
-        borderColor: theme.colors.settingsRowSeparator,
-      },
-      stepTitle: { color: theme.colors.foregroundRegular },
-      separator: { backgroundColor: theme.colors.settingsRowSeparator },
-    }),
-    [screenBg, theme.colors]
-  );
+  const canRenderContent = stateModel.status === 'content';
 
   const selectableCountOnPage = useMemo(
     () => pageItems.filter((x) => x.selectable).length,
@@ -95,20 +81,18 @@ export const PaidServicesPromotionAdSelectView = memo(function PaidServicesPromo
     selectableCountOnPage > 0 && selectedSelectableOnPageCount === selectableCountOnPage;
 
   return (
-    <View style={[styles.root, themed.screen]} testID='paid-services-ad-select-screen'>
-      <AppHeader variant='light' title={title} canGoBack onPressBack={onPressBack} />
-      <ScrollView style={styles.content} testID='paid-services-ad-select-content'>
+    <View style={[styles.root, customStyles.screen]} testID='paid-services-ad-select-screen'>
+      <AppHeader variant='light' title={copy.title} canGoBack onPressBack={onPressBack} />
+      <ScrollView style={customStyles.content} testID='paid-services-ad-select-content'>
         <PromotionAdSelectHeaderSection
-          stepSubtitle={stepSubtitle}
-          title={stepTitle}
-          selectAllLabel={selectAllLabel}
+          stepSubtitle={copy.stepSubtitle}
+          title={copy.stepTitle}
+          selectAllLabel={copy.selectAllLabel}
           isSelectAllChecked={isSelectAllChecked}
           onToggleAllOnPage={onToggleAllOnPage}
         />
-
-        <View style={[styles.listCard, themed.card]}>
-          <View style={styles.listContent}>
-            {pageItems.map((item) => {
+        {canRenderContent
+          ? pageItems.map((item) => {
               return (
                 <View key={item.id}>
                   <PromotionAdSelectListItem
@@ -116,31 +100,37 @@ export const PaidServicesPromotionAdSelectView = memo(function PaidServicesPromo
                     title={item.title}
                     checked={item.checked}
                     disabled={!item.selectable}
-                    disabledReason={!item.selectable ? disabledReasonLabel : undefined}
+                    disabledReason={!item.selectable ? copy.disabledReasonLabel : undefined}
+                    images={item.display.images}
+                    priceKind={item.display.price.kind}
+                    priceText={item.display.price.text}
+                    addressText={item.display.address.text}
+                    badgeText={item.display.promotionBadgeText}
+                    activityText={item.display.statusText}
+                    isPriceHighlighted={item.display.price.isHighlighted}
                     onPress={() => onToggleItem(item.id)}
                   />
-                  <View style={[styles.separator, themed.separator]} />
+                  <View style={customStyles.separator} />
                 </View>
-              )
-            })}
-          </View>
-        </View>
+              );
+            })
+          : null}
 
         <PromotionAdSelectCostCalculator
-          title={calculatorTitle}
+          title={copy.calculatorTitle}
           rows={calculatorRows}
-          perDayLabel={calculatorPerDayLabel}
+          perDayLabel={copy.calculatorPerDayLabel}
           perDayValue={calculatorPerDayValue}
-          perAdLabel={calculatorPerAdLabel}
+          perAdLabel={copy.calculatorPerAdLabel}
           perAdValue={calculatorPerAdValue}
         />
       </ScrollView>
 
       <PromotionAdSelectCheckoutFooter
-        selectedCountLabel={selectedCountLabel}
+        selectedCountLabel={copy.selectedCountLabel}
         selectedCount={totals.selectedCount}
         totalValue={String(totals.totalPrice)}
-        continueLabel={continueLabel}
+        continueLabel={copy.continueLabel}
         canContinue={canContinue}
         onPressContinue={onPressContinue}
       />
@@ -151,24 +141,5 @@ export const PaidServicesPromotionAdSelectView = memo(function PaidServicesPromo
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-  },
-  content: {
-    flex: 1,
-    paddingHorizontal: s(16),
-    paddingTop: vs(12),
-    gap: vs(12),
-  },
-  listCard: {
-    flex: 1,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderRadius: ms(12),
-    overflow: 'hidden',
-  },
-  listContent: {
-    paddingVertical: vs(4),
-  },
-  separator: {
-    height: StyleSheet.hairlineWidth,
-    marginLeft: s(16),
   },
 });

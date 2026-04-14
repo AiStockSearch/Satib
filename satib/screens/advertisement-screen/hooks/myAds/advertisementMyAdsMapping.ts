@@ -50,7 +50,7 @@ export function mapMyAdsStatusFilterToBackend(
   }
 }
 
-function resolveMyAdsPriceText(dto: AdListItemDto): string {
+function resolveMyAdsPriceHint(dto: AdListItemDto) {
   return resolveListingPriceHintFromListDto(dto, {
     labels: {
       free: 'Бесплатно',
@@ -59,7 +59,7 @@ function resolveMyAdsPriceText(dto: AdListItemDto): string {
       missing: 'Цена не указана',
     },
     formatFixed: (amount, currency) => formatListingPriceCompactText(amount, currency),
-  }).text;
+  });
 }
 
 function readOptionalStringField(obj: unknown, field: string): string | null {
@@ -160,6 +160,7 @@ function buildUiStatusCopy(
 export function mapBackendToUiItem(dto: AdListItemDto, _sortKey: AdvertisementSortKey): AdvertisementItemModel {
   const uiStatus = mapBackendToUiStatus(dto);
   const { statusText, statusHint } = buildUiStatusCopy(uiStatus, dto);
+  const priceHint = resolveMyAdsPriceHint(dto);
 
   const photos = Array.isArray(dto.photos) ? dto.photos : [];
   const sortedPhotos = [...photos].sort((a, b) => Number(a?.position ?? 0) - Number(b?.position ?? 0));
@@ -177,7 +178,10 @@ export function mapBackendToUiItem(dto: AdListItemDto, _sortKey: AdvertisementSo
   return {
     id: String(dto.id ?? ''),
     title: String(dto.title ?? ''),
-    priceText: resolveMyAdsPriceText(dto),
+    priceText: priceHint.text,
+    priceKind: priceHint.kind === 'unknown' ? 'missing' : priceHint.kind,
+    priceAmount: typeof dto.price === 'number' && Number.isFinite(dto.price) ? dto.price : undefined,
+    priceCurrency: typeof dto.currency === 'string' ? dto.currency : undefined,
     locationText:
       String(readOptionalStringField(dto, 'addressRaw') ?? readOptionalStringField(dto, 'address') ?? '')
         .trim()

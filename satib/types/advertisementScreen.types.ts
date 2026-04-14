@@ -66,6 +66,12 @@ export type AdvertisementItemModel = {
   id: string;
   title: string;
   priceText: string;
+  /** Нормализованный тип цены для повторного использования в других фичах. */
+  priceKind?: 'fixed' | 'negotiable' | 'free' | 'exchange' | 'missing';
+  /** Сырая fixed-цена (если есть), чтобы downstream-модули могли форматировать единообразно. */
+  priceAmount?: number;
+  /** Валюта fixed-цены (если есть). */
+  priceCurrency?: string;
   locationText: string;
   createdAt?: string;
   score?: number;

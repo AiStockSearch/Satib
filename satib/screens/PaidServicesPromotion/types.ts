@@ -4,6 +4,7 @@ import type {
 } from '@/screens/PaidServices/domain/promotionDraft';
 import type { PaidServicesPromotionPreviewMockListing } from '@/screens/PaidServicesPromotion/domain/paidServicesPromotionPreviewMock';
 import type { ListingPromotionPreviewVm } from '@/screens/PaidServicesPromotion/domain/paidServicesPromotionPreview.types';
+import type { TextStyle, ViewStyle } from 'react-native';
 
 export type PromotionServiceKey = keyof PromotionServiceFlags;
 
@@ -32,36 +33,53 @@ export type PaidServicesAppliedCalculatorRowVm = {
   rowKey: string;
 };
 
-export type PaidServicesPromotionViewProps = {
-  screenBg: string;
+export type PaidServicesPromotionCopy = {
   title: string;
   /** Подпись под шагом 1 степпера (макет: «Шаг 1: …»). */
   step1Subtitle: string;
   servicesTitle: string;
   appliedServicesTitle: string;
   previewSectionTitle: string;
-  previewMode: PromotionPreviewChannel;
-  onChangePreviewMode: (mode: PromotionPreviewChannel) => void;
-  previewVm: ListingPromotionPreviewVm;
-  previewListing: PaidServicesPromotionPreviewMockListing;
   previewUrgentBadgeLabel: string;
   previewGrowthFooterMessage: string;
   previewModeDesktopA11y: string;
   previewModeMobileA11y: string;
   previewModeReelsA11y: string;
   topDaysLabel: string;
-  topDaysValueLabel: string;
   /** Показывается под блоком «Количество дней», только при включённом «Поднятие в топ». */
   topTierHintMessage: string;
   topDaysModalTitle: string;
   topDaysModalCloseLabel: string;
   nextLabel: string;
+  appliedPerDayLabel: string;
+  appliedTotalLabel: string;
+};
+
+export type PaidServicesPromotionCustomStyles = {
+  screen: ViewStyle;
+  previewCard: ViewStyle;
+  previewSectionTitle: TextStyle;
+  scrollContent: ViewStyle;
+  footer: ViewStyle;
+};
+
+export type PaidServicesPromotionStateModel = {
+  status: 'loading' | 'empty' | 'error' | 'content';
+};
+
+export type PaidServicesPromotionViewProps = {
+  copy: PaidServicesPromotionCopy;
+  customStyles: PaidServicesPromotionCustomStyles;
+  stateModel: PaidServicesPromotionStateModel;
+  previewMode: PromotionPreviewChannel;
+  onChangePreviewMode: (mode: PromotionPreviewChannel) => void;
+  previewVm: ListingPromotionPreviewVm;
+  previewListing: PaidServicesPromotionPreviewMockListing;
+  topDaysValueLabel: string;
   canProceed: boolean;
   serviceRows: PaidServicesPromotionServiceRowVm[];
   appliedCalculatorRows: PaidServicesAppliedCalculatorRowVm[];
-  appliedPerDayLabel: string;
   appliedPerDayValue: string;
-  appliedTotalLabel: string;
   appliedTotalValue: string;
   /** Карточки выбора: один тап применяет дни и закрывает модалку. */
   topDaysModalOptions: readonly PaidServicesTopDaysModalOptionVm[];

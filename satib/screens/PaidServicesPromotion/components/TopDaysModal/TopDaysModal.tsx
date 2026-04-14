@@ -6,7 +6,7 @@ import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
-import type { PaidServicesTopDaysModalOptionVm } from '../types';
+import type { PaidServicesTopDaysModalOptionVm } from '../../types';
 
 type TopDaysModalProps = {
   visible: boolean;

@@ -31,15 +31,28 @@ import {
   isAdSelectable,
   toggleAllSelectableOnPage,
 } from './domain/adSelectionRules';
+import {
+  buildListingAddressDisplay,
+  buildListingPriceDisplay,
+  buildListingPromotionTone,
+  validateListingDisplayItem,
+} from '@/domain/listingDisplay';
 
 import { PaidServicesPromotionAdSelectView } from './PaidServicesPromotionAdSelect.screen';
 import { buildAppliedCalculatorRowsVm } from '../PaidServicesPromotion/PaidServicesPromotion.config';
 import { usePaidServicesPromotionCustomText } from '../PaidServicesPromotion/usePaidServicesPromotionCustomText';
+import { useCustomStyle } from './hooks/useCustomStyle';
 
 export type PromotionAdSelectItem = {
   id: string;
   status: AdvertisementItemModel['status'] | 'archived' | 'deleted';
   title: string;
+  priceKind?: NonNullable<AdvertisementItemModel['priceKind']>;
+  priceAmount?: number;
+  priceCurrency?: string;
+  locationText?: string;
+  paidStatusCodes?: string[];
+  photoUrls?: string[];
 };
 
 export type PromotionAdSelectPageItem = {
@@ -48,6 +61,14 @@ export type PromotionAdSelectPageItem = {
   title: string;
   selectable: boolean;
   checked: boolean;
+  display: {
+    images: string[];
+    price: ReturnType<typeof buildListingPriceDisplay>;
+    address: ReturnType<typeof buildListingAddressDisplay>;
+    promotionTone: ReturnType<typeof buildListingPromotionTone>;
+    promotionBadgeText?: string;
+    statusText: string;
+  };
 };
 
 export type PromotionAdSelectVm = {
@@ -72,13 +93,46 @@ export function buildPaidServicesPromotionAdSelectVm(
   const pageOffset = (safePage - 1) * pageSize;
   const pageItems = visibleItems.slice(pageOffset, pageOffset + pageSize);
   const selectedSet = new Set(selectedAdIds);
-  const pageItemsVm = pageItems.map((item) => ({
-    id: item.id,
-    status: item.status,
-    title: item.title,
-    selectable: isAdSelectable(item.status),
-    checked: selectedSet.has(item.id),
-  }));
+  const pageItemsVm = pageItems.map((item) => {
+    const paidStatusCodes = Array.isArray(item.paidStatusCodes) ? item.paidStatusCodes : [];
+    const rawPrice = buildListingPriceDisplay({
+      mode: item.priceKind ?? 'missing',
+      amount: item.priceAmount,
+      currency: item.priceCurrency,
+      paidStatusCodes,
+    });
+    const rawAddress = buildListingAddressDisplay({
+      addressRaw: item.locationText,
+    });
+    const normalized = validateListingDisplayItem({
+      id: item.id,
+      titleText: item.title,
+      images: item.photoUrls,
+      addressText: rawAddress.text,
+    });
+
+    return {
+      id: normalized.value.id,
+      status: item.status,
+      title: normalized.value.titleText,
+      selectable: isAdSelectable(item.status),
+      checked: selectedSet.has(item.id),
+      display: {
+        images: normalized.value.images,
+        price: rawPrice,
+        address: {
+          ...rawAddress,
+          text: normalized.value.addressText,
+        },
+        promotionTone: buildListingPromotionTone({
+          promotedNow: item.status === 'advertised',
+          paidStatusCodes,
+        }),
+        promotionBadgeText: item.status === 'advertised' ? 'Рекламируется' : undefined,
+        statusText: item.status,
+      },
+    };
+  });
   const totals = buildAdSelectionTotals({
     perAdPrice: pricingPerAd,
     selectedCount: selectedAdIds.length,
@@ -205,6 +259,12 @@ export function PaidServicesPromotionAdSelectScreen() {
         id: x.id,
         status: x.status,
         title: x.title,
+        priceKind: x.priceKind,
+        priceAmount: x.priceAmount,
+        priceCurrency: x.priceCurrency,
+        locationText: x.locationText,
+        paidStatusCodes: x.paidStatusCodes,
+        photoUrls: x.photoUrls,
       })),
     [myAds.loadedItems]
   );
@@ -284,12 +344,47 @@ export function PaidServicesPromotionAdSelectScreen() {
     navigation.navigate(PAID_SERVICES_FLOW_ROUTER.Success);
   }, [navigation, vm.canContinue]);
 
+  const copy = useMemo(
+    () => ({
+      title: i18n._(t`Продвижение — выбор объявления`),
+      continueLabel: i18n._(t`Продолжить`),
+      stepSubtitle: i18n._(t`Шаг 2`),
+      stepTitle: i18n._(t`Шаг 2. Выберите объявления`),
+      selectAllLabel: i18n._(t`Выбрать все`),
+      selectedCountLabel: i18n._(t`Всего выбрано`),
+      disabledReasonLabel: i18n._(t`Недоступно для выбора`),
+      calculatorTitle: i18n._(t`Стоимость продвижения`),
+      calculatorPerDayLabel: customText.screenStrings.appliedPerDayLabel,
+      calculatorPerAdLabel: i18n._(t`Сумма за объявление`),
+    }),
+    [customText.screenStrings.appliedPerDayLabel, i18n]
+  );
+
+  const customStyles = useCustomStyle(colors.settingsScreenCanvas);
+  const stateModel = useMemo(() => {
+    const hasLoading = myAds.isOverlayLoading || myAds.isListLoading;
+    if (hasLoading) {
+      return { status: 'loading' as const };
+    }
+
+    const hasError = Boolean(myAds.overlayErrorText || myAds.errorText);
+    if (hasError) {
+      return { status: 'error' as const };
+    }
+
+    if (vm.pageItems.length === 0) {
+      return { status: 'empty' as const };
+    }
+
+    return { status: 'content' as const };
+  }, [myAds.errorText, myAds.isListLoading, myAds.isOverlayLoading, myAds.overlayErrorText, vm.pageItems.length]);
+
   const viewProps = useMemo(
     () => ({
-      screenBg: colors.settingsScreenCanvas,
-      title: i18n._(t`Продвижение — выбор объявления`),
+      copy,
+      customStyles,
+      stateModel,
       onPressBack,
-      continueLabel: i18n._(t`Продолжить`),
       onPressContinue,
       canContinue: vm.canContinue,
       selectedAdIds: vm.selectedAdIds,
@@ -298,23 +393,15 @@ export function PaidServicesPromotionAdSelectScreen() {
       onToggleItem: handlers.onToggleItem,
       onToggleAllOnPage: handlers.onToggleAllOnPage,
 
-      stepSubtitle: i18n._(t`Шаг 2`),
-      stepTitle: i18n._(t`Шаг 2. Выберите объявления`),
-      selectAllLabel: i18n._(t`Выбрать все`),
-      selectedCountLabel: i18n._(t`Всего выбрано`),
-      disabledReasonLabel: i18n._(t`Недоступно для выбора`),
-      calculatorTitle: i18n._(t`Стоимость продвижения`),
       calculatorRows: appliedCalculatorRows,
-      calculatorPerDayLabel: customText.screenStrings.appliedPerDayLabel,
       calculatorPerDayValue: formatSumAmount(i18n, appliedCalc.perDaySom),
-      calculatorPerAdLabel: i18n._(t`Сумма за объявление`),
       calculatorPerAdValue: formatSumAmount(i18n, pricingPerAdRaw),
     }),
     [
       appliedCalc.perDaySom,
       appliedCalculatorRows,
-      colors.settingsScreenCanvas,
-      customText.screenStrings.appliedPerDayLabel,
+      copy,
+      customStyles,
       i18n,
       onPressBack,
       onPressContinue,
@@ -325,6 +412,7 @@ export function PaidServicesPromotionAdSelectScreen() {
       handlers.onToggleAllOnPage,
       handlers.onToggleItem,
       pricingPerAdRaw,
+      stateModel,
     ]
   );
 

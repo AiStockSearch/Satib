@@ -1,6 +1,5 @@
-import { memo, useMemo } from 'react';
+import { memo, useCallback } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { useTheme } from '@shopify/restyle';
 
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import {
@@ -11,87 +10,78 @@ import {
 import { PaidServicesAppliedCalculatorSection } from '@/components/Organisms/PaidServicesAppliedCalculatorSection';
 import { PaidServicesPromotionServicesSection } from '@/components/Organisms/PaidServicesPromotionServicesSection';
 import { Typography } from '@/components/Typography';
-import type { AppRestyleTheme } from '@/theme';
 import { AppHeader } from '@/wrapper/AppHeader';
-import { ms, s, vs } from '@/utils/scale';
+import { vs } from '@/utils/scale';
 
 import { PaidServicesPromotionStepper } from './components/PaidServicesPromotionStepper';
 import { TopDaysModal } from './components/TopDaysModal';
 import type { PaidServicesPromotionViewProps } from './types';
 
 export const PaidServicesPromotionView = memo(function PaidServicesPromotionView(props: PaidServicesPromotionViewProps) {
-  const theme = useTheme<AppRestyleTheme>();
+  const canRenderContent = props.stateModel.status === 'content';
+  const renderContent = useCallback(
+    () => (
+      <>
+        <PaidServicesPromotionServicesSection
+          sectionTitle={props.copy.servicesTitle}
+          serviceRows={props.serviceRows}
+          topDaysLabel={props.copy.topDaysLabel}
+          topDaysValueLabel={props.topDaysValueLabel}
+          topTierHintMessage={props.copy.topTierHintMessage}
+          onToggleService={props.onToggleService}
+          onOpenTopDaysModal={props.onOpenTopDaysModal}
+        />
 
-  const themed = useMemo(
-    () =>
-      StyleSheet.create({
-        screen: { backgroundColor: props.screenBg },
-        card: {
-          backgroundColor: theme.colors.backgroundSurface,
-          borderColor: theme.colors.borderSubtle,
-        },
-        previewSectionTitle: {
-          fontSize: ms(18),
-          lineHeight: vs(24),
-          marginBottom: vs(10),
-          color: theme.colors.foregroundRegular,
-        },
-      }),
-    [props.screenBg, theme.colors],
+        <PaidServicesAppliedCalculatorSection
+          sectionTitle={props.copy.appliedServicesTitle}
+          appliedCalculatorRows={props.appliedCalculatorRows}
+          appliedPerDayLabel={props.copy.appliedPerDayLabel}
+          appliedPerDayValue={props.appliedPerDayValue}
+          appliedTotalLabel={props.copy.appliedTotalLabel}
+          appliedTotalValue={props.appliedTotalValue}
+        />
+
+        <Typography weight='semibold' style={props.customStyles.previewSectionTitle}>
+          {props.copy.previewSectionTitle}
+        </Typography>
+        <View style={styles.previewModeSwitchSpacing}>
+          <PaidServicesPromotionPreviewModeSwitch
+            value={props.previewMode}
+            onChange={props.onChangePreviewMode}
+            desktopAccessibilityLabel={props.copy.previewModeDesktopA11y}
+            mobileAccessibilityLabel={props.copy.previewModeMobileA11y}
+            reelsAccessibilityLabel={props.copy.previewModeReelsA11y}
+          />
+        </View>
+        <View style={props.customStyles.previewCard} testID='paid-services-promotion-preview'>
+          <PaidServicesPromotionPreview
+            previewMode={props.previewMode}
+            previewVm={props.previewVm}
+            listingCore={props.previewListing}
+            labels={{ urgentBadge: props.copy.previewUrgentBadgeLabel }}
+          />
+        </View>
+        <PaidServicesPromotionPreviewFooter message={props.copy.previewGrowthFooterMessage} />
+      </>
+    ),
+    [props],
   );
 
   return (
-    <View style={[styles.root, themed.screen]} testID='paid-services-promotion-screen'>
-      <AppHeader variant='light' title={props.title} canGoBack onPressBack={props.onPressBack} />
+    <View style={[styles.root, props.customStyles.screen]} testID='paid-services-promotion-screen'>
+      <AppHeader variant='light' title={props.copy.title} canGoBack onPressBack={props.onPressBack} />
       <View style={styles.body}>
-        <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-          <PaidServicesPromotionStepper testID='paid-services-promotion-stepper' step1Subtitle={props.step1Subtitle} />
-
-          <PaidServicesPromotionServicesSection
-            sectionTitle={props.servicesTitle}
-            serviceRows={props.serviceRows}
-            topDaysLabel={props.topDaysLabel}
-            topDaysValueLabel={props.topDaysValueLabel}
-            topTierHintMessage={props.topTierHintMessage}
-            onToggleService={props.onToggleService}
-            onOpenTopDaysModal={props.onOpenTopDaysModal}
+        <ScrollView contentContainerStyle={props.customStyles.scrollContent} showsVerticalScrollIndicator={false}>
+          <PaidServicesPromotionStepper
+            testID='paid-services-promotion-stepper'
+            step1Subtitle={props.copy.step1Subtitle}
           />
-
-          <PaidServicesAppliedCalculatorSection
-            sectionTitle={props.appliedServicesTitle}
-            appliedCalculatorRows={props.appliedCalculatorRows}
-            appliedPerDayLabel={props.appliedPerDayLabel}
-            appliedPerDayValue={props.appliedPerDayValue}
-            appliedTotalLabel={props.appliedTotalLabel}
-            appliedTotalValue={props.appliedTotalValue}
-          />
-
-          <Typography weight='semibold' style={themed.previewSectionTitle}>
-            {props.previewSectionTitle}
-          </Typography>
-          <View style={styles.previewModeSwitchSpacing}>
-            <PaidServicesPromotionPreviewModeSwitch
-              value={props.previewMode}
-              onChange={props.onChangePreviewMode}
-              desktopAccessibilityLabel={props.previewModeDesktopA11y}
-              mobileAccessibilityLabel={props.previewModeMobileA11y}
-              reelsAccessibilityLabel={props.previewModeReelsA11y}
-            />
-          </View>
-          <View style={[styles.preview, themed.card]} testID='paid-services-promotion-preview'>
-            <PaidServicesPromotionPreview
-              previewMode={props.previewMode}
-              previewVm={props.previewVm}
-              listingCore={props.previewListing}
-              labels={{ urgentBadge: props.previewUrgentBadgeLabel }}
-            />
-          </View>
-          <PaidServicesPromotionPreviewFooter message={props.previewGrowthFooterMessage} />
+          {canRenderContent ? renderContent() : null}
         </ScrollView>
-        <View style={styles.footer}>
+        <View style={props.customStyles.footer}>
           <CtaButton
             testID='paid-services-promotion-next'
-            label={props.nextLabel}
+            label={props.copy.nextLabel}
             onPress={props.onPressNext}
             disabled={!props.canProceed}
             fullWidth
@@ -101,8 +91,8 @@ export const PaidServicesPromotionView = memo(function PaidServicesPromotionView
       </View>
       <TopDaysModal
         visible={props.isTopDaysModalVisible}
-        title={props.topDaysModalTitle}
-        closeLabel={props.topDaysModalCloseLabel}
+        title={props.copy.topDaysModalTitle}
+        closeLabel={props.copy.topDaysModalCloseLabel}
         options={props.topDaysModalOptions}
         selected={props.selectedTopDays}
         onPick={props.onPickTopDays}
@@ -115,27 +105,7 @@ export const PaidServicesPromotionView = memo(function PaidServicesPromotionView
 const styles = StyleSheet.create({
   root: { flex: 1 },
   body: { flex: 1 },
-  scrollContent: {
-    paddingHorizontal: s(16),
-    paddingTop: vs(12),
-    paddingBottom: vs(24),
-  },
   previewModeSwitchSpacing: {
     marginBottom: vs(10),
-  },
-  preview: {
-    minHeight: vs(148),
-    borderWidth: 1,
-    borderRadius: ms(14),
-    marginBottom: vs(12),
-    overflow: 'hidden',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: s(10),
-    paddingVertical: vs(12),
-  },
-  footer: {
-    paddingHorizontal: s(16),
-    paddingBottom: vs(14),
   },
 });

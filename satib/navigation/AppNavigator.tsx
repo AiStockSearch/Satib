@@ -105,7 +105,7 @@ const SettingsStack = () => {
   );
   return (
     <ProfileStack.Navigator screenOptions={screenOptions}>
-      {/* <ProfileStack.Screen name={APP_ROUTER.Profile} component={SafeProfileScreen} options={options} />
+      <ProfileStack.Screen name={APP_ROUTER.Profile} component={SafeProfileScreen} options={options} />
       <ProfileStack.Screen name={APP_ROUTER.Settings} component={SafeSettingsScreen} options={options} />
       <ProfileStack.Screen name={APP_ROUTER.EditContacts} component={SafeEditContactsScreen} options={options} />
       <ProfileStack.Screen name={APP_ROUTER.EditEmail} component={SafeEditEmailScreen} options={options} />
@@ -122,7 +122,7 @@ const SettingsStack = () => {
       />
       <ProfileStack.Screen name={APP_ROUTER.Advertisement} component={SafeAdvertisementScreen} options={options} />
       <ProfileStack.Screen name={APP_ROUTER.Reviews} component={SafeReviewsScreen} options={options} />
-      <ProfileStack.Screen name={APP_ROUTER.Payments} component={SafePaymentsScreen} options={options} /> */}
+      <ProfileStack.Screen name={APP_ROUTER.Payments} component={SafePaymentsScreen} options={options} />
       <ProfileStack.Screen name={APP_ROUTER.PaidServicesFlow} component={SafePaidServicesFlowStack} options={options} />
       <ProfileStack.Screen name={APP_ROUTER.MyWallet} component={SafeMyWalletScreen} options={options} />
     </ProfileStack.Navigator>
@@ -212,8 +212,8 @@ export function AppNavigator() {
   );
   return (
     <Stack.Navigator screenOptions={screenOptions}>
-      {/* <Stack.Screen name={APP_ROUTER.Home} component={HomeRouteStack} options={options} /> */}
-      {/* <Stack.Screen name={APP_ROUTER.Menu} component={MenuRouteStack} options={options} /> */}
+      <Stack.Screen name={APP_ROUTER.Home} component={HomeRouteStack} options={options} />
+      <Stack.Screen name={APP_ROUTER.Menu} component={MenuRouteStack} options={options} />
       <Stack.Screen name={APP_ROUTER.Profile} component={SettingsStack} options={options} />
       <Stack.Screen name={APP_ROUTER.Chats} component={ChatRouteStack} options={options} />
       <Stack.Screen name={APP_ROUTER.Details} component={SafeDetailsScreen} options={options} />

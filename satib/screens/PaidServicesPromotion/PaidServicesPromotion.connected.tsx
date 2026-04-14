@@ -1,10 +1,12 @@
 import { useLingui } from '@lingui/react';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTheme } from '@shopify/restyle';
 
 import { formatSumAmount } from '@/components/Modal/PaymentMethodModal/PaymentMethodModal.utils';
+import { uiLogInfo } from '@/core/logger';
+import { runtimeSafeScreenDefaults, withRuntimeSafeScreen } from '@/core/runtime';
 import type { AppRestyleTheme } from '@/theme';
 import { buildAppliedCalculatorModel } from '@/screens/PaidServices/domain/paidServicesAppliedCalculator';
 import { PAID_SERVICES_MOCK_PACKAGES } from '@/screens/PaidServices/domain/paidServicesMockPackages';
@@ -23,18 +25,36 @@ import {
   buildAppliedCalculatorRowsVm,
   buildPromotionDraftByServiceToggle,
 } from './PaidServicesPromotion.config';
+import { useCustomStyle } from './hooks/useCustomStyle';
 import { PaidServicesPromotionView } from './PaidServicesPromotion.screen';
 import type { PromotionServiceKey } from './types';
 import { usePaidServicesPromotionCustomText } from './usePaidServicesPromotionCustomText';
 import { usePaidServicesPromotionConfig } from './usePaidServicesPromotionConfig';
 
-export function PaidServicesPromotionScreen() {
+function PaidServicesPromotionScreenBase() {
   const { i18n } = useLingui();
   const customText = usePaidServicesPromotionCustomText();
   const { colors } = useTheme<AppRestyleTheme>();
   const navigation = useNavigation<NativeStackNavigationProp<PaidServicesStackParamList>>();
   const { state, dispatch } = usePaidServicesFlow();
   const draft = state.promotion;
+
+  useEffect(() => {
+    uiLogInfo('ui.action', {
+      actionId: 'paid_services_promotion.open',
+      screen: 'PaidServicesPromotion',
+      target: 'Screen',
+      previewMode: draft.previewChannel,
+    });
+    return () => {
+      uiLogInfo('ui.action', {
+        actionId: 'paid_services_promotion.close',
+        screen: 'PaidServicesPromotion',
+        target: 'Screen',
+      });
+    };
+    // Open/close tracked once per mount for lifecycle diagnostics.
+  }, []);
 
   useFocusEffect(
     useCallback(() => {
@@ -97,6 +117,12 @@ export function PaidServicesPromotionScreen() {
 
   const onChangePreviewMode = useCallback(
     (mode: PromotionPreviewChannel) => {
+      uiLogInfo('ui.action', {
+        actionId: 'paid_services_promotion.preview_mode.change',
+        screen: 'PaidServicesPromotion',
+        target: 'PreviewModeSwitch',
+        previewMode: mode,
+      });
       dispatch({
         type: 'promotion/set',
         payload: { ...draft, previewChannel: mode },
@@ -108,11 +134,23 @@ export function PaidServicesPromotionScreen() {
   const topTierHintMessage = customText.topTierHintMessage;
 
   const onPressBack = useCallback(() => {
+    uiLogInfo('ui.action', {
+      actionId: 'paid_services_promotion.back.press',
+      screen: 'PaidServicesPromotion',
+      target: 'HeaderBack',
+    });
     navigation.goBack();
   }, [navigation]);
 
   const onToggleService = useCallback(
     (key: PromotionServiceKey, enabled: boolean) => {
+      uiLogInfo('ui.action', {
+        actionId: 'paid_services_promotion.service.toggle',
+        screen: 'PaidServicesPromotion',
+        target: 'ServiceToggle',
+        serviceKey: key,
+        enabled,
+      });
       const prev = draft;
       const next = buildPromotionDraftByServiceToggle(prev, key, enabled);
       dispatch({ type: 'promotion/set', payload: next });
@@ -126,12 +164,23 @@ export function PaidServicesPromotionScreen() {
   );
 
   const onOpenTopDaysModal = useCallback(() => {
+    uiLogInfo('ui.action', {
+      actionId: 'paid_services_promotion.top_days.open_modal',
+      screen: 'PaidServicesPromotion',
+      target: 'TopDaysSelector',
+    });
     setPendingTopDays((value) => value ?? draft.top.days ?? PAID_SERVICES_TOP_DAY_CHOICES[0]);
     setTopDaysModalVisible(true);
   }, [draft.top.days]);
 
   const onPickTopDays = useCallback(
     (days: number) => {
+      uiLogInfo('ui.action', {
+        actionId: 'paid_services_promotion.top_days.pick',
+        screen: 'PaidServicesPromotion',
+        target: 'TopDaysModal',
+        days,
+      });
       const prev = draft;
       dispatch({
         type: 'promotion/set',
@@ -148,12 +197,29 @@ export function PaidServicesPromotionScreen() {
   );
 
   const onCloseTopDaysModal = useCallback(() => {
+    uiLogInfo('ui.action', {
+      actionId: 'paid_services_promotion.top_days.close_modal',
+      screen: 'PaidServicesPromotion',
+      target: 'TopDaysModal',
+    });
     setPendingTopDays(undefined);
     setTopDaysModalVisible(false);
   }, []);
 
   const onPressNext = useCallback(() => {
-    if (!canProceed) return;
+    if (!canProceed) {
+      uiLogInfo('ui.action', {
+        actionId: 'paid_services_promotion.next.blocked',
+        screen: 'PaidServicesPromotion',
+        target: 'NextButton',
+      });
+      return;
+    }
+    uiLogInfo('ui.action', {
+      actionId: 'paid_services_promotion.next.press',
+      screen: 'PaidServicesPromotion',
+      target: 'NextButton',
+    });
     navigation.navigate(PAID_SERVICES_FLOW_ROUTER.PromotionAdSelect);
   }, [canProceed, navigation]);
 
@@ -168,35 +234,46 @@ export function PaidServicesPromotionScreen() {
     formatSomLabel: (value) => `${i18n.number(value)} ${customText.currencySomLabel}`,
   });
 
-  const viewProps = useMemo(
+  const copy = useMemo(
     () => ({
-      screenBg: colors.settingsScreenCanvas,
       title: customText.screenStrings.title,
       step1Subtitle: customText.screenStrings.step1Subtitle,
       servicesTitle: customText.screenStrings.servicesTitle,
       appliedServicesTitle: customText.screenStrings.appliedServicesTitle,
       previewSectionTitle: previewStrings.previewSectionTitle,
-      previewMode: draft.previewChannel,
-      onChangePreviewMode,
-      previewVm,
-      previewListing: PAID_SERVICES_PROMOTION_PREVIEW_MOCK_LISTING,
       previewUrgentBadgeLabel: previewStrings.urgentBadgeLabel,
       previewGrowthFooterMessage: previewStrings.growthFooterMessage,
       previewModeDesktopA11y: previewStrings.previewModeDesktopA11y,
       previewModeMobileA11y: previewStrings.previewModeMobileA11y,
       previewModeReelsA11y: previewStrings.previewModeReelsA11y,
       topDaysLabel: customText.screenStrings.topDaysLabel,
-      topDaysValueLabel,
       topTierHintMessage,
       topDaysModalTitle: customText.screenStrings.topDaysModalTitle,
       topDaysModalCloseLabel: customText.screenStrings.topDaysModalCloseLabel,
       nextLabel: customText.screenStrings.nextLabel,
+      appliedPerDayLabel: customText.screenStrings.appliedPerDayLabel,
+      appliedTotalLabel: customText.screenStrings.appliedTotalLabel,
+    }),
+    [customText.screenStrings, previewStrings, topTierHintMessage],
+  );
+
+  const customStyles = useCustomStyle(colors.settingsScreenCanvas);
+  const stateModel = useMemo(() => ({ status: 'content' as const }), []);
+
+  const viewProps = useMemo(
+    () => ({
+      copy,
+      customStyles,
+      stateModel,
+      previewMode: draft.previewChannel,
+      onChangePreviewMode,
+      previewVm,
+      previewListing: PAID_SERVICES_PROMOTION_PREVIEW_MOCK_LISTING,
+      topDaysValueLabel,
       canProceed,
       serviceRows,
       appliedCalculatorRows,
-      appliedPerDayLabel: customText.screenStrings.appliedPerDayLabel,
       appliedPerDayValue: formatSumAmount(i18n, appliedCalc.perDaySom),
-      appliedTotalLabel: customText.screenStrings.appliedTotalLabel,
       appliedTotalValue: formatSumAmount(i18n, appliedCalc.totalSomV1),
       topDaysModalOptions,
       selectedTopDays: pendingTopDays ?? draft.top.days,
@@ -212,7 +289,8 @@ export function PaidServicesPromotionScreen() {
       appliedCalc,
       appliedCalculatorRows,
       canProceed,
-      colors.settingsScreenCanvas,
+      copy,
+      customStyles,
       draft,
       i18n,
       isTopDaysModalVisible,
@@ -223,16 +301,19 @@ export function PaidServicesPromotionScreen() {
       onPressBack,
       onPressNext,
       onToggleService,
-      customText.screenStrings,
-      previewStrings,
       previewVm,
       pendingTopDays,
       serviceRows,
+      stateModel,
       topDaysModalOptions,
       topDaysValueLabel,
-      topTierHintMessage,
     ],
   );
 
   return <PaidServicesPromotionView {...viewProps} />;
 }
+
+export const PaidServicesPromotionScreen = withRuntimeSafeScreen(PaidServicesPromotionScreenBase, {
+  ...runtimeSafeScreenDefaults,
+  screenName: 'PaidServicesPromotion',
+});

@@ -24,7 +24,7 @@ jest.mock('../PaidServicesPromotion.screen', () => ({
             previewMode={props.previewMode}
             previewVm={props.previewVm}
             listingCore={props.previewListing}
-            labels={{ urgentBadge: props.previewUrgentBadgeLabel }}
+            labels={{ urgentBadge: props.copy.previewUrgentBadgeLabel }}
           />
         </View>
       </AppRestyleProvider>
@@ -108,7 +108,7 @@ describe('PaidServicesPromotion.connected', () => {
     renderPromotion();
 
     expect(screen.getByTestId('paid-services-promotion-preview-host')).toBeTruthy();
-    expect(capturedProps?.previewSectionTitle).toBeTruthy();
+    expect(capturedProps?.copy.previewSectionTitle).toBeTruthy();
     expect(capturedProps?.previewMode).toBe('mobile');
     expect(capturedProps?.previewVm).toEqual(
       expect.objectContaining({
@@ -117,14 +117,14 @@ describe('PaidServicesPromotion.connected', () => {
         cardFrame: 'default',
       }),
     );
-    expect(capturedProps?.previewGrowthFooterMessage).toBeTruthy();
+    expect(capturedProps?.copy.previewGrowthFooterMessage).toBeTruthy();
 
     expect(capturedProps?.appliedCalculatorRows?.length).toBeGreaterThan(0);
     expect(capturedProps?.appliedCalculatorRows?.[0]?.rowKey).toBe('adsCount');
-    expect(capturedProps?.topDaysLabel).toBe('Количество дней');
-    expect(capturedProps?.appliedPerDayLabel).toBe('Сумма продвижения за 1 день');
+    expect(capturedProps?.copy.topDaysLabel).toBe('Количество дней');
+    expect(capturedProps?.copy.appliedPerDayLabel).toBe('Сумма продвижения за 1 день');
     expect(capturedProps?.appliedPerDayValue).toMatch(/сум/u);
-    expect(capturedProps?.appliedTotalLabel).toBe('Итого');
+    expect(capturedProps?.copy.appliedTotalLabel).toBe('Итого');
     expect(capturedProps?.appliedTotalValue).toMatch(/сум/u);
   });
 
@@ -132,7 +132,7 @@ describe('PaidServicesPromotion.connected', () => {
     renderPromotion();
 
     expect(capturedProps?.serviceRows?.[0]?.description).toBeTruthy();
-    expect(capturedProps?.topTierHintMessage).toBeTruthy();
+    expect(capturedProps?.copy.topTierHintMessage).toBeTruthy();
 
     expect(capturedProps?.canProceed).toBe(false);
 

@@ -72,6 +72,38 @@ describe('resolveAdSubtitle', () => {
 });
 
 describe('mapAdToHomeItem', () => {
+  it('uses unified listing display factories for price, address and tone', () => {
+    const ad: AdListItemDto = {
+      id: '42',
+      status: 'ACTIVE',
+      paidStatus: [
+        {
+          id: 'p1',
+          code: 'URGENT',
+          activeFrom: '2020-01-01T00:00:00.000Z',
+          activeUntil: '2099-01-01T00:00:00.000Z',
+          autoRenew: false,
+          status: 'ACTIVE',
+        },
+      ],
+      title: 'Test',
+      isNegotiable: true,
+      city_name: 'Ташкент',
+      region_name: 'Алмазар',
+      photos: [],
+    };
+
+    const item = mapAdToHomeItem(ad, 0, copy) as {
+      priceText?: string;
+      addressText?: string;
+      promotionToneKey?: string;
+    };
+
+    expect(item.priceText).toBe('Договорная');
+    expect(item.addressText).toBe('Ташкент, Алмазар');
+    expect(item.promotionToneKey).toBe('caution');
+  });
+
   it('maps subtitle from category when address fields are missing', () => {
     const ad: AdListItemDto = {
       id: '42',
@@ -84,6 +116,49 @@ describe('mapAdToHomeItem', () => {
     };
     const item = mapAdToHomeItem(ad, 0, copy);
     expect(item.subtitle).toBe('Электроника');
+  });
+
+  it('falls back to previewUrl when first photo url is empty', () => {
+    const ad: AdListItemDto = {
+      id: 'img-fallback-1',
+      status: 'ACTIVE',
+      paidStatus: [],
+      photos: [{ id: 'ph-1', position: 0, url: '   ' }],
+      previewUrl: 'https://cdn.example.com/fallback.jpg',
+    };
+
+    expect(mapAdToHomeItem(ad, 0, copy).image).toEqual({
+      uri: 'https://cdn.example.com/fallback.jpg',
+    });
+  });
+
+  it('keeps urgent badge priority when urgent and top are both active', () => {
+    const ad: AdListItemDto = {
+      id: 'badge-priority-1',
+      status: 'ACTIVE',
+      paidStatus: [
+        {
+          id: 'p-urgent',
+          code: 'URGENT',
+          activeFrom: '2020-01-01T00:00:00.000Z',
+          activeUntil: '2099-01-01T00:00:00.000Z',
+          autoRenew: false,
+          status: 'ACTIVE',
+        },
+        {
+          id: 'p-top',
+          code: 'TOP',
+          activeFrom: '2020-01-01T00:00:00.000Z',
+          activeUntil: '2099-01-01T00:00:00.000Z',
+          autoRenew: false,
+          status: 'ACTIVE',
+        },
+      ],
+    };
+
+    const item = mapAdToHomeItem(ad, 0, copy);
+    expect(item.badge).toBe(copy.urgentBadge);
+    expect(item.promotionCodes).toEqual(['URGENT', 'TOP']);
   });
 
   it('treats paidStatus PINNED like TOP for badge', () => {
@@ -115,5 +190,34 @@ describe('mapAdToHomeItem', () => {
       isPinned: true,
     };
     expect(mapAdToHomeItem(ad, 0, copy).badge).toBe(copy.highlightedBadge);
+  });
+
+  it('filters out inactive paidStatus entries by time window', () => {
+    const ad: AdListItemDto = {
+      id: 'time-filter-1',
+      status: 'ACTIVE',
+      paidStatus: [
+        {
+          id: 'expired-urgent',
+          code: 'URGENT',
+          activeFrom: '2020-01-01T00:00:00.000Z',
+          activeUntil: '2020-01-02T00:00:00.000Z',
+          autoRenew: false,
+          status: 'ACTIVE',
+        },
+        {
+          id: 'active-top',
+          code: 'TOP',
+          activeFrom: '2020-01-01T00:00:00.000Z',
+          activeUntil: '2099-01-01T00:00:00.000Z',
+          autoRenew: false,
+          status: 'ACTIVE',
+        },
+      ],
+    };
+
+    const item = mapAdToHomeItem(ad, 0, copy);
+    expect(item.promotionCodes).toEqual(['TOP']);
+    expect(item.badge).toBe(copy.highlightedBadge);
   });
 });

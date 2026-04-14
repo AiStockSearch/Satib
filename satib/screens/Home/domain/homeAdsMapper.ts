@@ -1,8 +1,11 @@
 import type { ImageSourcePropType } from 'react-native';
 
-import type { AdListItemDto } from '@/api/ads';
-import { formatPriceCompactAmount } from '@/utils/formatPrice';
-import { resolveListingPriceHintFromListDto } from '@/utils/listingPrice';
+import type { AdListItemDto, PromoteAdServiceCodeDto } from '@/api/ads';
+import {
+  buildListingAddressDisplay,
+  buildListingPriceDisplay,
+  buildListingPromotionTone,
+} from '@/domain/listingDisplay';
 
 import type { HomeSectionItem } from '../Home.types';
 import type { HomeAdsMapperCopy } from '../hooks/HomeHooks.types';
@@ -54,8 +57,9 @@ function resolveActivePromotionCodes(ad: AdListItemDto, nowMs: number): string[]
  * ```
  */
 export function resolveAdImage(ad: AdListItemDto): ImageSourcePropType | undefined {
-  const photoUrl = Array.isArray(ad.photos) ? ad.photos[0]?.url : undefined;
-  const remoteUrl = photoUrl ?? ad.previewUrl ?? undefined;
+  const photoUrl = safeText(Array.isArray(ad.photos) ? ad.photos[0]?.url : undefined);
+  const previewUrl = safeText(ad.previewUrl);
+  const remoteUrl = photoUrl || previewUrl || undefined;
   return remoteUrl ? { uri: remoteUrl } : undefined;
 }
 
@@ -114,6 +118,7 @@ export function mapAdToHomeItem(
 ): HomeSectionItem {
   const urgency = ad as AdListItemDto & { isUrgent?: boolean; isHighlighted?: boolean };
   const promotionCodesRaw = resolveActivePromotionCodes(ad, Date.now());
+  const promotionCodesNormalized = promotionCodesRaw.map((code) => code.trim().toLowerCase());
   const hasCode = (code: string) => {
     const u = code.toUpperCase();
     return promotionCodesRaw.some((c) => String(c).trim().toUpperCase() === u);
@@ -125,30 +130,57 @@ export function mapAdToHomeItem(
     Boolean(ad.isPinned) ||
     Boolean(urgency.isHighlighted);
 
-  const priceHint = resolveListingPriceHintFromListDto(ad, {
-    labels: {
-      free: copy.freePriceLabel,
-      exchange: copy.exchangePriceLabel,
-      negotiable: copy.negotiablePriceLabel,
-      missing: '',
-    },
-    formatFixed: (amount) => formatPriceCompactAmount(amount),
+  const priceMode = ad.isFree
+    ? 'free'
+    : ad.isExchange
+      ? 'exchange'
+      : ad.isNegotiable
+        ? 'negotiable'
+        : typeof ad.price === 'number' && Number.isFinite(ad.price) && ad.price >= 0
+          ? 'fixed'
+          : 'missing';
+
+  const price = buildListingPriceDisplay({
+    mode: priceMode,
+    amount: ad.price ?? undefined,
+    currency: ad.currency ?? undefined,
+    paidStatusCodes: promotionCodesNormalized,
+  });
+
+  const address = buildListingAddressDisplay({
+    addressRaw: ad.addressRaw,
+    address: ad.address,
+    city: ad.city_name,
+    region: ad.region_name ?? ad.region,
+  });
+
+  const tone = buildListingPromotionTone({
+    promotedNow: ad.status === 'ADVERTISED',
+    paidStatusCodes: promotionCodesNormalized,
   });
 
   const item: HomeSectionItem = {
     id: String(ad.id ?? `home-ad-${idx}`),
     title: ad.title?.trim() || copy.fallbackTitle,
     subtitle: resolveAdSubtitle(ad),
-    priceKind: priceHint.kind === 'unknown' ? undefined : priceHint.kind,
-    priceText: priceHint.text || undefined,
+    priceKind: price.kind === 'missing' ? undefined : price.kind,
+    // Shim: сохраняем существующий API карточек Home.
+    priceText: price.kind === 'missing' ? undefined : price.text,
     currencyCode: ad.currency ?? 'сум',
     image: resolveAdImage(ad),
-    promotionCodes: promotionCodesRaw.length > 0 ? (promotionCodesRaw as any) : undefined,
+    promotionCodes:
+      promotionCodesRaw.length > 0 ? (promotionCodesRaw as PromoteAdServiceCodeDto[]) : undefined,
     badge: hasUrgent ? copy.urgentBadge : hasTop ? copy.highlightedBadge : undefined,
   };
+  const enrichedItem = item as HomeSectionItem & {
+    addressText?: string;
+    promotionToneKey?: ReturnType<typeof buildListingPromotionTone>['toneKey'];
+  };
+  enrichedItem.addressText = address.text;
+  enrichedItem.promotionToneKey = tone.toneKey;
   if (opts?.listRowKey) {
-    item.listRowKey = opts.listRowKey;
+    enrichedItem.listRowKey = opts.listRowKey;
   }
-  return item;
+  return enrichedItem;
 }
 

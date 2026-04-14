@@ -8,6 +8,7 @@ import type { AppRestyleTheme } from '@/theme';
 import { createPaidServicesPromotionStepperStyles } from './PaidServicesPromotionStepper.styles';
 import type { PaidServicesPromotionStepperProps } from './PaidServicesPromotionStepper.types';
 
+
 export const PaidServicesPromotionStepper = memo(function PaidServicesPromotionStepper(
   props: PaidServicesPromotionStepperProps,
 ) {
@@ -41,9 +42,6 @@ export const PaidServicesPromotionStepper = memo(function PaidServicesPromotionS
         </View>
       </View>
       </View>
-      <Typography variant='caption' style={styles.step1Subtitle}>
-        {props.step1Subtitle}
-      </Typography>
     </>
   );
 });
