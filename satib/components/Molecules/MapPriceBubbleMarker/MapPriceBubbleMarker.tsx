@@ -20,7 +20,7 @@ const STROKE_PATH =
 
 export const MapPriceBubbleMarker = memo(function MapPriceBubbleMarker({
   label,
-  widthDp = s(110),
+  widthDp = s(140),
   testID,
 }: MapPriceBubbleMarkerProps) {
   const height = useMemo(
