@@ -128,6 +128,15 @@ export function CreateListingStepShell({
           onClose={viewProps.onCloseAdBlockedModal}
           testIDPrefix='listing-wizard-publish-ad-blocked'
         />
+        <StatusModal
+          visible={viewProps.reverseGeocodeLimitModalVisible}
+          iconType='caution'
+          title={viewProps.reverseGeocodeLimitModalTitle}
+          description={viewProps.reverseGeocodeLimitModalDescription}
+          buttonLabel={viewProps.reverseGeocodeLimitModalButtonLabel}
+          onClose={viewProps.onCloseReverseGeocodeLimitModal}
+          testIDPrefix='listing-wizard-reverse-geocode-limit'
+        />
         <PublishListingProgressModalScreen
           visible={viewProps.publishProgressModalVisible}
           mode={viewProps.publishProgressModalMode}
