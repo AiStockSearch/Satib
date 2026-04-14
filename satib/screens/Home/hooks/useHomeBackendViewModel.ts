@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 
 import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
 
@@ -7,13 +7,24 @@ import { useHomeAdsData } from '../data/useHomeAdsData';
 import { useHomeCategoriesData } from '../data/useHomeCategoriesData';
 import { HOME_ACCORDION_LIMIT } from '../constants/homeLimits';
 import { splitCategoriesByParity } from '../domain/splitCategoriesByParity';
+import { getVisibleHomeBlockKinds } from '../homeBlocksConfig';
 import type { HomeBackendViewModelResult } from './HomeHooks.types';
 import type { HomeBackendCopy } from './HomeHooks.types';
+
+const HIDDEN_BLOCK_STATUS = {
+  isLoading: false,
+  isError: false,
+  isEmpty: true,
+} as const;
 
 export function useHomeBackendViewModel(copy: HomeBackendCopy): HomeBackendViewModelResult {
   const settings = useSatibRuntimeSettings();
   const categoriesData = useHomeCategoriesData(settings);
   const adsData = useHomeAdsData(settings, { copy: copy.adsCopy });
+  const visibleKinds = getVisibleHomeBlockKinds();
+  const showAccordion = visibleKinds.includes('accordion');
+  const showFeatured = visibleKinds.includes('featured');
+  const showRecommendations = visibleKinds.includes('recommendations');
 
   const accordionVisibleCap = useMemo(
     () => Math.max(HOME_ACCORDION_LIMIT, adsData.feedItems.length),
@@ -27,11 +38,11 @@ export function useHomeBackendViewModel(copy: HomeBackendCopy): HomeBackendViewM
       subtitle: copy.vmCopy.subtitle,
       categories: [...categoriesByParity.topRow, ...categoriesByParity.bottomRow],
       accordionTitle: copy.vmCopy.accordionTitle,
-      accordionItems: adsData.accordionItems.slice(0, accordionVisibleCap),
+      accordionItems: showAccordion ? adsData.accordionItems.slice(0, accordionVisibleCap) : [],
       featuredTitle: copy.vmCopy.featuredTitle,
-      featuredItems: adsData.featuredItems,
+      featuredItems: showFeatured ? adsData.featuredItems : [],
       recommendationsTitle: copy.vmCopy.recommendationsTitle,
-      recommendationsItems: adsData.recommendationsItems,
+      recommendationsItems: showRecommendations ? adsData.recommendationsItems : [],
     };
   }, [
     accordionVisibleCap,
@@ -40,6 +51,9 @@ export function useHomeBackendViewModel(copy: HomeBackendCopy): HomeBackendViewM
     adsData.recommendationsItems,
     categoriesData.categories,
     copy,
+    showAccordion,
+    showFeatured,
+    showRecommendations,
   ]);
 
   const hasCriticalContent = vm.featuredItems.length > 0 || vm.recommendationsItems.length > 0;
@@ -53,10 +67,10 @@ export function useHomeBackendViewModel(copy: HomeBackendCopy): HomeBackendViewM
     vm.recommendationsItems.length === 0 &&
     vm.accordionItems.length === 0;
 
-  const onRetryAll = () => {
+  const onRetryAll = useCallback(() => {
     categoriesData.onRetry();
     adsData.onRetry();
-  };
+  }, [adsData.onRetry, categoriesData.onRetry]);
 
   return useMemo(
     () => ({
@@ -69,9 +83,9 @@ export function useHomeBackendViewModel(copy: HomeBackendCopy): HomeBackendViewM
       onRetryAll,
       status: {
         subcategories: categoriesData.status,
-        featured: adsData.status.featured,
-        accordion: adsData.status.accordion,
-        recommendations: adsData.status.recommendations,
+        featured: showFeatured ? adsData.status.featured : HIDDEN_BLOCK_STATUS,
+        accordion: showAccordion ? adsData.status.accordion : HIDDEN_BLOCK_STATUS,
+        recommendations: showRecommendations ? adsData.status.recommendations : HIDDEN_BLOCK_STATUS,
       },
     }),
     [
@@ -83,6 +97,9 @@ export function useHomeBackendViewModel(copy: HomeBackendCopy): HomeBackendViewM
       isFetching,
       isInitialLoading,
       onRetryAll,
+      showAccordion,
+      showFeatured,
+      showRecommendations,
       vm,
     ]
   );

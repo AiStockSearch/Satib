@@ -1,6 +1,5 @@
 /// <reference types="jest" />
 
-import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
@@ -385,6 +384,30 @@ describe('HomeScreen (Home.connected)', () => {
     expect(famousDoubles.mergePaymos).not.toHaveBeenCalled();
     expect(famousDoubles.togglePinnedPaymosId).toHaveBeenCalledWith('r1');
     expect(favoriteSyncDoubles.enqueue).toHaveBeenCalledWith('r1');
+  });
+
+  it('uses latest pinned ids signature for recommendations favorite', () => {
+    const navigate = jest.fn();
+    mockAppNavigate = jest.fn();
+
+    const view = render(
+      <LinguiProvider>
+        <HomeScreen navigation={{ navigate } as any} route={{} as any} />
+      </LinguiProvider>
+    );
+
+    expect(view.getByLabelText('Добавить в избранное')).toBeTruthy();
+
+    resetHomeConnectedScreenDoubles();
+    pinnedPaymosIdsForTest.push('r1');
+
+    view.rerender(
+      <LinguiProvider>
+        <HomeScreen navigation={{ navigate } as any} route={{} as any} />
+      </LinguiProvider>
+    );
+
+    expect(view.getByLabelText('Убрать из избранного')).toBeTruthy();
   });
 });
 
