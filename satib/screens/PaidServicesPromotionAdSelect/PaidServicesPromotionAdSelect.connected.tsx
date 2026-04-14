@@ -12,226 +12,30 @@ import type {
   AdvertisementSortKey,
 } from '@/types/advertisementScreen.types';
 
+import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
+import { useFocusEffect } from '@react-navigation/native';
+import { uiLogInfo } from '@/core/logger';
+import { runtimeSafeScreenDefaults, withRuntimeSafeScreen } from '@/core/runtime';
+
 import { buildAppliedCalculatorModel } from '@/screens/PaidServices/domain/paidServicesAppliedCalculator';
 import { PAID_SERVICES_MOCK_PACKAGES } from '@/screens/PaidServices/domain/paidServicesMockPackages';
 import { usePaidServicesFlow } from '@/screens/PaidServices/flow/PaidServicesFlowContext';
 import { PAID_SERVICES_FLOW_ROUTER } from '@/screens/PaidServices/flow/PaidServicesFlowRouter';
 import type { PaidServicesStackParamList } from '@/screens/PaidServices/flow/PaidServicesFlowParamList';
-import type {
-  PaidServicesFlowAction,
-  PaidServicesFlowState,
-} from '@/screens/PaidServices/flow/paidServicesFlowTypes';
 
 import { useAdvertisementMyAdsPagination } from '@/screens/advertisement-screen/hooks/useAdvertisementMyAdsPagination';
 import { buildAdvertisementFallbackCatalogItem } from '@/screens/advertisement-screen/advertisementCardStatusSpec';
 
-import { buildAdSelectionTotals } from './domain/adSelectionCalculator';
-import {
-  filterVisibleAds,
-  isAdSelectable,
-  toggleAllSelectableOnPage,
-} from './domain/adSelectionRules';
-import {
-  buildListingAddressDisplay,
-  buildListingPriceDisplay,
-  buildListingPromotionTone,
-  validateListingDisplayItem,
-} from '@/domain/listingDisplay';
+import type { PromotionAdSelectItem } from './domain/promotionAdSelectVm';
+import { buildPaidServicesPromotionAdSelectVm } from './domain/promotionAdSelectVm';
+import { createPromotionAdSelectionHandlers } from './flow/promotionAdSelectionHandlers';
 
 import { PaidServicesPromotionAdSelectView } from './PaidServicesPromotionAdSelect.screen';
 import { buildAppliedCalculatorRowsVm } from '../PaidServicesPromotion/PaidServicesPromotion.config';
 import { usePaidServicesPromotionCustomText } from '../PaidServicesPromotion/usePaidServicesPromotionCustomText';
 import { useCustomStyle } from './hooks/useCustomStyle';
 
-export type PromotionAdSelectItem = {
-  id: string;
-  status: AdvertisementItemModel['status'] | 'archived' | 'deleted';
-  title: string;
-  priceKind?: NonNullable<AdvertisementItemModel['priceKind']>;
-  priceAmount?: number;
-  priceCurrency?: string;
-  locationText?: string;
-  paidStatusCodes?: string[];
-  photoUrls?: string[];
-};
-
-export type PromotionAdSelectPageItem = {
-  id: string;
-  status: PromotionAdSelectItem['status'];
-  title: string;
-  selectable: boolean;
-  checked: boolean;
-  display: {
-    images: string[];
-    price: ReturnType<typeof buildListingPriceDisplay>;
-    address: ReturnType<typeof buildListingAddressDisplay>;
-    promotionTone: ReturnType<typeof buildListingPromotionTone>;
-    promotionBadgeText?: string;
-    statusText: string;
-  };
-};
-
-export type PromotionAdSelectVm = {
-  visibleItems: PromotionAdSelectItem[];
-  pageItems: PromotionAdSelectPageItem[];
-  selectedAdIds: string[];
-  totals: ReturnType<typeof buildAdSelectionTotals>;
-  canContinue: boolean;
-};
-
-export function buildPaidServicesPromotionAdSelectVm(
-  state: PaidServicesFlowState,
-  items: PromotionAdSelectItem[]
-): PromotionAdSelectVm {
-  const visibleItems = filterVisibleAds(items);
-  const {
-    pageState: { page, pageSize },
-    selectedAdIds,
-    pricingPerAd,
-  } = state.promotionAdSelection;
-  const safePage = Math.max(1, page);
-  const pageOffset = (safePage - 1) * pageSize;
-  const pageItems = visibleItems.slice(pageOffset, pageOffset + pageSize);
-  const selectedSet = new Set(selectedAdIds);
-  const pageItemsVm = pageItems.map((item) => {
-    const paidStatusCodes = Array.isArray(item.paidStatusCodes) ? item.paidStatusCodes : [];
-    const rawPrice = buildListingPriceDisplay({
-      mode: item.priceKind ?? 'missing',
-      amount: item.priceAmount,
-      currency: item.priceCurrency,
-      paidStatusCodes,
-    });
-    const rawAddress = buildListingAddressDisplay({
-      addressRaw: item.locationText,
-    });
-    const normalized = validateListingDisplayItem({
-      id: item.id,
-      titleText: item.title,
-      images: item.photoUrls,
-      addressText: rawAddress.text,
-    });
-
-    return {
-      id: normalized.value.id,
-      status: item.status,
-      title: normalized.value.titleText,
-      selectable: isAdSelectable(item.status),
-      checked: selectedSet.has(item.id),
-      display: {
-        images: normalized.value.images,
-        price: rawPrice,
-        address: {
-          ...rawAddress,
-          text: normalized.value.addressText,
-        },
-        promotionTone: buildListingPromotionTone({
-          promotedNow: item.status === 'advertised',
-          paidStatusCodes,
-        }),
-        promotionBadgeText: item.status === 'advertised' ? 'Рекламируется' : undefined,
-        statusText: item.status,
-      },
-    };
-  });
-  const totals = buildAdSelectionTotals({
-    perAdPrice: pricingPerAd,
-    selectedCount: selectedAdIds.length,
-  });
-
-  return {
-    visibleItems,
-    pageItems: pageItemsVm,
-    selectedAdIds,
-    totals,
-    canContinue: totals.selectedCount > 0,
-  };
-}
-
-export function buildNextSelectedAdIdsOnItemToggle(params: {
-  pageItems: PromotionAdSelectPageItem[];
-  selectedAdIds: string[];
-  selectedMode: PaidServicesFlowState['promotionAdSelection']['selectedMode'];
-  adId: string;
-}): string[] {
-  const { pageItems, selectedAdIds, selectedMode, adId } = params;
-  const targetItem = pageItems.find((item) => item.id === adId);
-  if (!targetItem || !targetItem.selectable) {
-    return selectedAdIds;
-  }
-
-  if (selectedMode === 'single') {
-    return [adId];
-  }
-
-  const selectedSet = new Set(selectedAdIds);
-  if (selectedSet.has(adId)) {
-    selectedSet.delete(adId);
-  } else {
-    selectedSet.add(adId);
-  }
-  return Array.from(selectedSet);
-}
-
-export function buildNextSelectedAdIdsOnToggleAll(params: {
-  pageItems: PromotionAdSelectPageItem[];
-  selectedAdIds: string[];
-}): string[] {
-  return toggleAllSelectableOnPage(params.pageItems, params.selectedAdIds);
-}
-
-export function createPromotionAdSelectionHandlers(params: {
-  vm: PromotionAdSelectVm;
-  selectedMode: PaidServicesFlowState['promotionAdSelection']['selectedMode'];
-  dispatch: React.Dispatch<PaidServicesFlowAction>;
-}) {
-  const { vm, selectedMode, dispatch } = params;
-
-  const onToggleItem = (adId: string) => {
-    const nextSelectedAdIds = buildNextSelectedAdIdsOnItemToggle({
-      pageItems: vm.pageItems,
-      selectedAdIds: vm.selectedAdIds,
-      selectedMode,
-      adId,
-    });
-
-    if (nextSelectedAdIds === vm.selectedAdIds) {
-      return;
-    }
-
-    dispatch({
-      type: 'promotionAdSelection/set',
-      payload: {
-        selectedAdIds: nextSelectedAdIds,
-        singleSelectedAdId: selectedMode === 'single' ? (nextSelectedAdIds[0] ?? null) : null,
-      },
-    });
-  };
-
-  const onToggleAllOnPage = () => {
-    const nextSelectedAdIds = buildNextSelectedAdIdsOnToggleAll({
-      pageItems: vm.pageItems,
-      selectedAdIds: vm.selectedAdIds,
-    });
-    if (nextSelectedAdIds === vm.selectedAdIds) {
-      return;
-    }
-
-    dispatch({
-      type: 'promotionAdSelection/set',
-      payload: {
-        selectedAdIds: nextSelectedAdIds,
-        singleSelectedAdId: selectedMode === 'single' ? (nextSelectedAdIds[0] ?? null) : null,
-      },
-    });
-  };
-
-  return {
-    onToggleItem,
-    onToggleAllOnPage,
-  };
-}
-
-export function PaidServicesPromotionAdSelectScreen() {
+function PaidServicesPromotionAdSelectScreenBase() {
   const { i18n } = useLingui();
   const customText = usePaidServicesPromotionCustomText();
   const { colors } = useTheme<AppRestyleTheme>();
@@ -245,6 +49,15 @@ export function PaidServicesPromotionAdSelectScreen() {
     }
     return out;
   }, []);
+
+  const { hideBottomTabs, showBottomTabs } = useBottomTabsVisibility();
+  useFocusEffect(
+    useCallback(() => {
+      hideBottomTabs();
+      return () => showBottomTabs();
+    }, [hideBottomTabs, showBottomTabs])
+  );
+
 
   const myAds = useAdvertisementMyAdsPagination({
     selectedSortKey: 'default' satisfies AdvertisementSortKey,
@@ -321,8 +134,32 @@ export function PaidServicesPromotionAdSelectScreen() {
     [pricingPerAdRaw, state]
   );
   const vm = useMemo(
-    () => buildPaidServicesPromotionAdSelectVm(stateWithPricing, items),
-    [items, stateWithPricing]
+    () =>
+      buildPaidServicesPromotionAdSelectVm(
+        stateWithPricing,
+        items,
+        i18n._(t`Рекламируется`)
+      ),
+    [i18n, items, stateWithPricing]
+  );
+
+  useFocusEffect(
+    useCallback(() => {
+      uiLogInfo('ui.action', {
+        actionId: 'paid_services_promotion_ad_select.open',
+        screen: 'PaidServicesPromotionAdSelect',
+        target: 'Screen',
+        selectedCount: vm.selectedAdIds.length,
+        canContinue: vm.canContinue,
+      });
+      return () => {
+        uiLogInfo('ui.action', {
+          actionId: 'paid_services_promotion_ad_select.close',
+          screen: 'PaidServicesPromotionAdSelect',
+          target: 'Screen',
+        });
+      };
+    }, [vm.canContinue, vm.selectedAdIds.length])
   );
   const handlers = useMemo(
     () =>
@@ -334,15 +171,31 @@ export function PaidServicesPromotionAdSelectScreen() {
     [dispatch, state.promotionAdSelection.selectedMode, vm]
   );
   const onPressBack = useCallback(() => {
+    uiLogInfo('ui.action', {
+      actionId: 'paid_services_promotion_ad_select.back.press',
+      screen: 'PaidServicesPromotionAdSelect',
+      target: 'HeaderBack',
+    });
     navigation.goBack();
   }, [navigation]);
 
   const onPressContinue = useCallback(() => {
     if (!vm.canContinue) {
+      uiLogInfo('ui.action', {
+        actionId: 'paid_services_promotion_ad_select.continue.blocked',
+        screen: 'PaidServicesPromotionAdSelect',
+        target: 'ContinueButton',
+      });
       return;
     }
+    uiLogInfo('ui.action', {
+      actionId: 'paid_services_promotion_ad_select.continue.press',
+      screen: 'PaidServicesPromotionAdSelect',
+      target: 'ContinueButton',
+      selectedCount: vm.selectedAdIds.length,
+    });
     navigation.navigate(PAID_SERVICES_FLOW_ROUTER.Success);
-  }, [navigation, vm.canContinue]);
+  }, [navigation, vm.canContinue, vm.selectedAdIds.length]);
 
   const copy = useMemo(
     () => ({
@@ -379,6 +232,28 @@ export function PaidServicesPromotionAdSelectScreen() {
     return { status: 'content' as const };
   }, [myAds.errorText, myAds.isListLoading, myAds.isOverlayLoading, myAds.overlayErrorText, vm.pageItems.length]);
 
+  const onToggleItemLogged = useCallback(
+    (adId: string) => {
+      uiLogInfo('ui.action', {
+        actionId: 'paid_services_promotion_ad_select.item.toggle',
+        screen: 'PaidServicesPromotionAdSelect',
+        target: 'AdCheckbox',
+        adId,
+      });
+      handlers.onToggleItem(adId);
+    },
+    [handlers.onToggleItem]
+  );
+
+  const onToggleAllOnPageLogged = useCallback(() => {
+    uiLogInfo('ui.action', {
+      actionId: 'paid_services_promotion_ad_select.select_all.toggle',
+      screen: 'PaidServicesPromotionAdSelect',
+      target: 'SelectAllCheckbox',
+    });
+    handlers.onToggleAllOnPage();
+  }, [handlers.onToggleAllOnPage]);
+
   const viewProps = useMemo(
     () => ({
       copy,
@@ -390,8 +265,8 @@ export function PaidServicesPromotionAdSelectScreen() {
       selectedAdIds: vm.selectedAdIds,
       pageItems: vm.pageItems,
       totals: vm.totals,
-      onToggleItem: handlers.onToggleItem,
-      onToggleAllOnPage: handlers.onToggleAllOnPage,
+      onToggleItem: onToggleItemLogged,
+      onToggleAllOnPage: onToggleAllOnPageLogged,
 
       calculatorRows: appliedCalculatorRows,
       calculatorPerDayValue: formatSumAmount(i18n, appliedCalc.perDaySom),
@@ -409,8 +284,8 @@ export function PaidServicesPromotionAdSelectScreen() {
       vm.pageItems,
       vm.selectedAdIds,
       vm.totals,
-      handlers.onToggleAllOnPage,
-      handlers.onToggleItem,
+      onToggleAllOnPageLogged,
+      onToggleItemLogged,
       pricingPerAdRaw,
       stateModel,
     ]
@@ -418,3 +293,13 @@ export function PaidServicesPromotionAdSelectScreen() {
 
   return <PaidServicesPromotionAdSelectView {...viewProps} />;
 }
+
+export const PaidServicesPromotionAdSelectScreen = withRuntimeSafeScreen(
+  PaidServicesPromotionAdSelectScreenBase,
+  {
+    ...runtimeSafeScreenDefaults,
+    screenName: 'PaidServicesPromotionAdSelect',
+    fallbackTitle: 'Paid services ad select runtime crash',
+    alertTitle: 'Paid services ad select runtime crash',
+  }
+);

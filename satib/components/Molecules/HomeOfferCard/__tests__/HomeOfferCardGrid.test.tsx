@@ -190,6 +190,7 @@ describe('HomeOfferCardGrid', () => {
   });
 
   it('calls onPressFavorite when favorite button is pressed', () => {
+    const onPress = jest.fn();
     const onPressFavorite = jest.fn();
     const { getByTestId } = render(
       withAppProviders(
@@ -201,7 +202,7 @@ describe('HomeOfferCardGrid', () => {
             priceText: '100',
             currencyCode: 'сум',
           }}
-          onPress={() => undefined}
+          onPress={onPress}
           onPressFavorite={onPressFavorite}
           testID='grid-card'
         />
@@ -210,6 +211,30 @@ describe('HomeOfferCardGrid', () => {
 
     fireEvent.press(getByTestId('grid-card-favorite'));
     expect(onPressFavorite).toHaveBeenCalledTimes(1);
+    expect(onPress).not.toHaveBeenCalled();
+  });
+
+  it('calls onPress when root card is pressed', () => {
+    const onPress = jest.fn();
+    const { getByTestId } = render(
+      withAppProviders(
+        <HomeOfferCardGrid
+          item={{
+            id: 'ad-root-press',
+            title: 'Offer title',
+            subtitle: 'Subtitle',
+            priceText: '100',
+            currencyCode: 'сум',
+          }}
+          onPress={onPress}
+          onPressFavorite={() => undefined}
+          testID='grid-card-root'
+        />
+      )
+    );
+
+    fireEvent.press(getByTestId('grid-card-root'));
+    expect(onPress).toHaveBeenCalledTimes(1);
   });
 
   it('renders stable in dark mode (smoke)', () => {

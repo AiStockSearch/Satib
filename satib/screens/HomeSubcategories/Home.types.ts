@@ -22,6 +22,9 @@ export type HomeSectionItem = {
    */
   promotionCodes?: PromoteAdServiceCodeDto[];
   image?: ImageSourcePropType | ImageSourcePropType[];
+  images?: ImageSourcePropType[];
+  addressText?: string;
+  promotionToneKey?: 'active' | 'caution' | 'neutral';
 };
 
 export function homeSectionRowKey(item: HomeSectionItem): string {

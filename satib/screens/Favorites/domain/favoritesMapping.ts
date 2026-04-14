@@ -1,5 +1,10 @@
 import type { PaymosItem } from '@/core/datastore/types';
-import { formatListingPriceCompactText } from '@/utils/formatPrice';
+import {
+  buildListingAddressDisplay,
+  buildListingPriceDisplay,
+  buildListingPriceTone,
+  buildListingPromotionTone,
+} from '@/domain/listingDisplay';
 
 import type { FavoriteCardVM } from '../Favorites.types';
 
@@ -28,13 +33,7 @@ function toRecord(value: unknown): Record<string, unknown> {
   return {};
 }
 
-function formatPrice(price: number | null, currency: string | null): string {
-  if (price === null) return '';
-  const resolvedCurrency = (currency ?? '').trim();
-  return formatListingPriceCompactText(price, resolvedCurrency);
-}
-
-function parsePriceKind(source: Record<string, unknown>): FavoriteCardVM['priceKind'] {
+function parsePriceMode(source: Record<string, unknown>): 'fixed' | 'free' | 'exchange' | 'negotiable' {
   const rawKind = readString(source, ['priceKind', 'priceType', 'dealType', 'offerType'], '').toLowerCase();
   if (rawKind.includes('free')) return 'free';
   if (rawKind.includes('exchange') || rawKind.includes('swap') || rawKind.includes('barter')) return 'exchange';
@@ -50,15 +49,21 @@ function parsePriceKind(source: Record<string, unknown>): FavoriteCardVM['priceK
 
 function parsePromotionCodes(source: Record<string, unknown>): string[] {
   const promotionCodes = source.promotionCodes;
-  if (!Array.isArray(promotionCodes)) return [];
-  return promotionCodes.map((code) => String(code).trim()).filter(Boolean);
-}
-
-function formatDisplayPrice(priceKind: FavoriteCardVM['priceKind'], value: string): string {
-  if (priceKind === 'free') return 'Бесплатно';
-  if (priceKind === 'exchange') return 'Обмен';
-  if (priceKind === 'negotiable') return 'Договорная';
-  return value;
+  if (Array.isArray(promotionCodes)) {
+    return promotionCodes.map((code) => String(code).trim()).filter(Boolean);
+  }
+  const paidStatus = source.paidStatus;
+  if (!Array.isArray(paidStatus)) return [];
+  return paidStatus
+    .map((item) => {
+      if (typeof item === 'string') return item.trim();
+      if (typeof item === 'object' && item !== null) {
+        const rec = item as Record<string, unknown>;
+        return readString(rec, ['code', 'serviceCode'], '');
+      }
+      return '';
+    })
+    .filter(Boolean);
 }
 
 export type MapPaymosToFavoriteParams = {
@@ -85,23 +90,38 @@ export function mapPaymosToFavorite({
       : readString(meta, ['currency', 'currencyCode'], '');
   const imageUri = readString(meta, ['image', 'imageUri', 'thumbnail', 'photo'], '');
   const titleFromLabel = typeof record.label === 'string' ? record.label.trim() : '';
-  const priceKind = parsePriceKind({ ...record, ...meta });
-  const rawPriceText = readString(meta, ['priceText'], '') || formatPrice(price, currency || null);
-  const badge = readString(meta, ['badge', 'promotionBadgeText'], '') || undefined;
+  const priceDisplay = buildListingPriceDisplay({
+    mode: parsePriceMode({ ...record, ...meta }),
+    amount: price ?? undefined,
+    currency: currency || undefined,
+    paidStatusCodes: parsePromotionCodes({ ...record, ...meta }).map((code) => code.toLowerCase()),
+  });
+  const addressDisplay = buildListingAddressDisplay({
+    addressRaw: readString(meta, ['location', 'addressRaw'], '') || readString(record, ['location', 'addressRaw'], ''),
+    address: readString(meta, ['address'], '') || readString(record, ['address'], ''),
+    city: readString(meta, ['city'], '') || readString(record, ['city'], ''),
+    region: readString(meta, ['region'], '') || readString(record, ['region'], ''),
+  });
   const promotionCodes = parsePromotionCodes({ ...record, ...meta });
+  const promotionDisplay = buildListingPromotionTone({
+    promotedNow:
+      readString({ ...record, ...meta }, ['status'], '').toUpperCase() === 'ADVERTISED' ||
+      readString({ ...record, ...meta }, ['isPromotedNow'], '').toLowerCase() === 'true',
+    paidStatusCodes: promotionCodes.map((code) => code.toLowerCase()),
+  });
+  const priceTone = buildListingPriceTone(priceDisplay);
+  const badge = readString(meta, ['badge', 'promotionBadgeText'], '') || undefined;
 
   return {
     id: String(item.id),
     imageUri:
       imageUri ||
       readString(record, ['imageUri', 'image', 'photo', 'thumbnail', 'cover'], defaultImageUri),
-    priceText: formatDisplayPrice(priceKind, rawPriceText),
-    priceKind,
+    priceText: priceDisplay.text,
+    priceKind: priceDisplay.kind === 'missing' ? undefined : priceDisplay.kind,
     title: titleFromLabel || readString(record, ['title', 'name'], fallbackTitle),
-    subtitle:
-      readString(meta, ['location', 'city', 'district', 'region', 'address'], '') ||
-      readString(record, ['subtitle', 'location', 'city', 'region', 'address'], ''),
-    badge,
+    subtitle: addressDisplay.text,
+    badge: badge ?? (promotionDisplay.toneKey === 'active' || priceTone === 'highlight' ? 'Продвижение' : undefined),
     promotionCodes,
     isLiked,
   };

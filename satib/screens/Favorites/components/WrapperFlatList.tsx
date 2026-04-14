@@ -1,5 +1,5 @@
 import { View } from '@/components/Themed';
-import React from 'react';
+import React, { useMemo } from 'react';
 import { FlatList, RefreshControl } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { useLingui } from '@lingui/react';
@@ -8,6 +8,7 @@ import { Pressable } from 'react-native';
 import { Typography } from '@/components/Typography';
 import { HomeOfferCardGrid } from '@/components/Molecules/HomeOfferCard';
 import type { HomeSectionItem } from '@/screens/Home/Home.types';
+import { splitCategoriesByParity } from '@/screens/Home/domain/splitCategoriesByParity';
 import type { AppRestyleTheme } from '@/theme';
 import type { FavoritesViewModel } from '../Favorites.types';
 import type { FavoriteCardVM } from '../Favorites.types';
@@ -53,6 +54,10 @@ export const WrapperFlatList = ({
   const { i18n } = useLingui();
   const theme = useTheme<AppRestyleTheme>();
   const listBackgroundStyle = { backgroundColor: theme.colors.backgroundSurface } as const;
+  const parityFavoriteItems = useMemo(() => {
+    const rows = splitCategoriesByParity(vm.favoriteItems);
+    return [...rows.topRow, ...rows.bottomRow];
+  }, [vm.favoriteItems]);
 
   if (vm.activeTab === 'favorites') {
     if (vm.favoriteItems.length === 0) {
@@ -69,7 +74,7 @@ export const WrapperFlatList = ({
         key='favorites-grid'
         style={listBackgroundStyle}
         extraData={i18n.locale}
-        data={vm.favoriteItems}
+        data={parityFavoriteItems}
         keyExtractor={(x) => x.id}
         numColumns={2}
         columnWrapperStyle={styles.homeLikeGridColumn}

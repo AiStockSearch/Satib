@@ -6,6 +6,7 @@ import type { HomeViewModel } from '../Home.types';
 import { useHomeAdsData } from '../data/useHomeAdsData';
 import { useHomeCategoriesData } from '../data/useHomeCategoriesData';
 import { HOME_ACCORDION_LIMIT } from '../constants/homeLimits';
+import { splitCategoriesByParity } from '../domain/splitCategoriesByParity';
 import type { HomeBackendViewModelResult } from './HomeHooks.types';
 import type { HomeBackendCopy } from './HomeHooks.types';
 
@@ -19,10 +20,12 @@ export function useHomeBackendViewModel(copy: HomeBackendCopy): HomeBackendViewM
     [adsData.feedItems.length]
   );
   const vm = useMemo<HomeViewModel>(() => {
+    const categoriesByParity = splitCategoriesByParity(categoriesData.categories);
+
     return {
       title: copy.vmCopy.title,
       subtitle: copy.vmCopy.subtitle,
-      categories: categoriesData.categories,
+      categories: [...categoriesByParity.topRow, ...categoriesByParity.bottomRow],
       accordionTitle: copy.vmCopy.accordionTitle,
       accordionItems: adsData.accordionItems.slice(0, accordionVisibleCap),
       featuredTitle: copy.vmCopy.featuredTitle,

@@ -75,4 +75,24 @@ describe('mapFavoriteAdDtoToCard', () => {
     });
     expect(vm.subtitle).toBe('Ташкент, Алмазарский р-н');
   });
+
+  it('builds display fields via listingDisplay factories', () => {
+    const vm = mapFavoriteAdDtoToCard({
+      dto: {
+        id: '6',
+        title: 'Promo listing',
+        price: 12_500,
+        currency: 'UZS',
+        city_name: 'Самарканд',
+        district_name: 'Сиаб',
+        paidStatus: [{ code: 'TOP' }],
+      },
+      fallbackTitle: fallback,
+    });
+
+    expect(vm.priceKind).toBe('fixed');
+    expect(vm.priceText).toBe('12 500 сум');
+    expect(vm.subtitle).toBe('Самарканд, Сиаб');
+    expect(vm.badge).toBe('Продвижение');
+  });
 });

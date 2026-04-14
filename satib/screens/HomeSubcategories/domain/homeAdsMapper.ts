@@ -1,6 +1,7 @@
 import type { ImageSourcePropType } from 'react-native';
 
-import type { AdListItemDto } from '@/api/ads';
+import type { AdListItemDto, PromoteAdServiceCodeDto } from '@/api/ads';
+import { buildListingAddressDisplay, buildListingPromotionTone } from '@/domain/listingDisplay';
 import { formatPriceCompactAmount } from '@/utils/formatPrice';
 import { resolveListingPriceHintFromListDto } from '@/utils/listingPrice';
 
@@ -14,13 +15,18 @@ function parseIsoTimestampMs(input: string): number | null {
   return Number.isFinite(ms) ? ms : null;
 }
 
-function resolveActivePromotionCodes(ad: AdListItemDto, nowMs: number): string[] {
+function normalizePromotionCode(input: unknown): PromoteAdServiceCodeDto | null {
+  const normalized = String(input ?? '').trim().toUpperCase();
+  return normalized ? (normalized as PromoteAdServiceCodeDto) : null;
+}
+
+function resolveActivePromotionCodes(ad: AdListItemDto, nowMs: number): PromoteAdServiceCodeDto[] {
   const paid = Array.isArray(ad.paidStatus) ? ad.paidStatus : [];
   if (paid.length === 0) return [];
 
-  const activeCodes: string[] = [];
+  const activeCodes: PromoteAdServiceCodeDto[] = [];
   for (const ps of paid) {
-    const code = String(ps?.code ?? '').trim();
+    const code = normalizePromotionCode(ps?.code);
     if (!code) continue;
 
     const fromMs = parseIsoTimestampMs(String(ps?.activeFrom ?? '')) ?? null;
@@ -33,7 +39,14 @@ function resolveActivePromotionCodes(ad: AdListItemDto, nowMs: number): string[]
   }
 
   // Убираем дубли, порядок важен для приоритизации в UI.
-  return Array.from(new Set(activeCodes));
+  const uniqueCodes: PromoteAdServiceCodeDto[] = [];
+  const seen = new Set<PromoteAdServiceCodeDto>();
+  for (const code of activeCodes) {
+    if (seen.has(code)) continue;
+    seen.add(code);
+    uniqueCodes.push(code);
+  }
+  return uniqueCodes;
 }
 
 /**
@@ -95,6 +108,17 @@ export function mapAdToHomeItem(
     },
     formatFixed: (amount) => formatPriceCompactAmount(amount),
   });
+  const image = resolveAdImage(ad);
+  const address = buildListingAddressDisplay({
+    addressRaw: ad.addressRaw,
+    address: ad.address,
+    city: ad.city_name,
+    region: ad.region_name ?? ad.region,
+  });
+  const tone = buildListingPromotionTone({
+    promotedNow: ad.status === 'ADVERTISED',
+    paidStatusCodes: promotionCodesRaw,
+  });
 
   const item: HomeSectionItem = {
     id: String(ad.id ?? `home-ad-${idx}`),
@@ -103,8 +127,11 @@ export function mapAdToHomeItem(
     priceKind: priceHint.kind === 'unknown' ? undefined : priceHint.kind,
     priceText: priceHint.text || undefined,
     currencyCode: ad.currency ?? 'сум',
-    image: resolveAdImage(ad),
-    promotionCodes: promotionCodesRaw.length > 0 ? (promotionCodesRaw as any) : undefined,
+    image,
+    images: image ? [image] : undefined,
+    addressText: address.text,
+    promotionToneKey: tone.toneKey,
+    promotionCodes: promotionCodesRaw.length > 0 ? promotionCodesRaw : undefined,
     badge: hasUrgent ? copy.urgentBadge : hasTop ? copy.highlightedBadge : undefined,
   };
   if (opts?.listRowKey) {

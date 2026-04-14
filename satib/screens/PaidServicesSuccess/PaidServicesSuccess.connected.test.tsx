@@ -17,6 +17,9 @@ jest.mock('@react-navigation/native', () => ({
     goBack: mockGoBack,
     canGoBack: mockCanGoBack,
   }),
+  useFocusEffect: (callback: () => void | (() => void)) => {
+    callback();
+  },
 }));
 
 jest.mock('react-native-safe-area-context', () => ({

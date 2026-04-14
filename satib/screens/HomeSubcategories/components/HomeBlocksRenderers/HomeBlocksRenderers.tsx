@@ -165,5 +165,7 @@ export function createHomeBlocksRenderers({
         />
       ),
     }),
+    reels: () => null,
+    promoSlot: () => null,
   };
 }

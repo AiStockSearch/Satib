@@ -13,6 +13,13 @@ export type ListingPriceDisplay = {
 
 export type ListingPriceToneKey = 'default' | 'highlight' | 'free' | 'exchange' | 'negotiable';
 
+export type ListingPriceToneColorToken =
+  | 'foregroundRegular'
+  | 'promotionStatusCaution'
+  | 'figmaSystemSuccess'
+  | 'advertisementHeaderTitle'
+  | 'foregroundSubdued';
+
 export type ListingAddressPart = 'addressRaw' | 'address' | 'cityRegion' | 'fallback';
 
 export type ListingAddressDisplay = {

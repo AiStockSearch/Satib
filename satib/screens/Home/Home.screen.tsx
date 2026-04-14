@@ -9,7 +9,7 @@ import { ScreenOverlayState, type ScreenOverlayMode } from '@/components/Organis
 import { AppHeader } from '@/wrapper/AppHeader';
 import { buildHomeOverlayMode } from '@/components/Organisms/ScreenOverlayState';
 import { createHomeBlocksRenderers } from './components/HomeBlocksRenderers';
-import { HOME_BLOCK_IDS, HOME_BLOCK_KINDS } from '@/screens/Home/homeBlocksConfig';
+import { HOME_BLOCK_IDS, getVisibleHomeBlockKinds } from '@/screens/Home/homeBlocksConfig';
 import { vs } from '@/utils/scale';
 
 import type { HomeBlock, HomeViewProps } from './Home.view-props.types';
@@ -38,7 +38,7 @@ export function HomeView({
   const { colors } = useTheme<AppRestyleTheme>();
 
   const blocks = React.useMemo(
-    () => HOME_BLOCK_KINDS.map((kind) => ({ kind, id: HOME_BLOCK_IDS[kind] })) as HomeBlock[],
+    () => getVisibleHomeBlockKinds().map((kind) => ({ kind, id: HOME_BLOCK_IDS[kind] })) as HomeBlock[],
     []
   );
 

@@ -4,12 +4,17 @@ export type {
   ListingPriceBadge,
   ListingPriceDisplay,
   ListingPriceToneKey,
+  ListingPriceToneColorToken,
   ListingAddressPart,
   ListingAddressDisplay,
 } from './types';
 
 export { buildListingPriceDisplay } from './buildListingPriceDisplay';
-export { buildListingPriceTone } from './buildListingPriceTone';
+export {
+  buildListingPriceTone,
+  buildListingPriceModeLabel,
+  buildListingPriceToneColorToken,
+} from './buildListingPriceTone';
 export { buildListingPromotionTone } from './buildListingPromotionTone';
 export { buildListingAddressDisplay } from './buildListingAddressDisplay';
 export { validateListingDisplayItem } from './validateListingDisplayItem';

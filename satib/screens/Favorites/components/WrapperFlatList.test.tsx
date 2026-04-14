@@ -81,7 +81,7 @@ describe('WrapperFlatList', () => {
     expect(queryByTestId('favorite-card')).toBeNull();
   });
 
-  it('keeps favorite card actions wired to item id', () => {
+  it('navigates to details on root card press', () => {
     const onToggleLike = jest.fn();
     const onPressFavoriteItem = jest.fn();
     const { getByTestId } = renderWithLingui(
@@ -97,10 +97,31 @@ describe('WrapperFlatList', () => {
     );
 
     fireEvent.press(getByTestId('home-offer-card-f1'));
+    expect(onPressFavoriteItem).toHaveBeenCalledWith('f1');
+    expect(onPressFavoriteItem).toHaveBeenCalledTimes(1);
+    expect(onToggleLike).not.toHaveBeenCalled();
+  });
+
+  it('does not navigate to details on favorite press', () => {
+    const onToggleLike = jest.fn();
+    const onPressFavoriteItem = jest.fn();
+    const { getByTestId } = renderWithLingui(
+      <WrapperFlatList
+        vm={baseVm}
+        onToggleLike={onToggleLike}
+        onPressFavoriteItem={onPressFavoriteItem}
+        onRemoveSavedSearch={() => undefined}
+        onClearSavedSearches={() => undefined}
+        onPressSavedSearch={() => undefined}
+        footerSpace={{ height: 10 }}
+      />
+    );
+
     fireEvent.press(getByTestId('home-offer-card-f1-favorite'));
 
-    expect(onPressFavoriteItem).toHaveBeenCalledWith('f1');
     expect(onToggleLike).toHaveBeenCalledWith('f1');
+    expect(onToggleLike).toHaveBeenCalledTimes(1);
+    expect(onPressFavoriteItem).not.toHaveBeenCalled();
   });
 
   it('renders saved list and clear button action', () => {

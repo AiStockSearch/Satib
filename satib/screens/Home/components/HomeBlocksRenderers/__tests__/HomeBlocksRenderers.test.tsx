@@ -4,6 +4,8 @@ import { render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { HOME_FEATURED_MARKETING_PLACEHOLDER_ID } from '@/screens/Home/constants/homeFeaturedMarketingPlaceholder';
+import { isHomeBlockVisible } from '@/screens/Home/domain/homeBlockVisibility';
+import { getVisibleHomeBlockKinds } from '@/screens/Home/homeBlocksConfig';
 
 import { createHomeBlocksRenderers } from '../HomeBlocksRenderers';
 
@@ -39,7 +41,9 @@ describe('createHomeBlocksRenderers', () => {
       },
     });
 
-    expect(Object.keys(renderers).sort()).toEqual(['accordion', 'featured', 'recommendations', 'subcategories'].sort());
+    expect(Object.keys(renderers).sort()).toEqual(
+      ['accordion', 'featured', 'recommendations', 'subcategories', 'reels', 'promoSlot'].sort()
+    );
 
     // Smoke render a couple blocks to ensure no crash.
     render(
@@ -50,6 +54,12 @@ describe('createHomeBlocksRenderers', () => {
         </>
       </LinguiProvider>
     );
+  });
+
+  it('hides reels and promoSlot when flags are false', () => {
+    expect(isHomeBlockVisible('reels', { reelsEnabled: false, promoSlotEnabled: false })).toBe(false);
+    expect(isHomeBlockVisible('promoSlot', { reelsEnabled: false, promoSlotEnabled: false })).toBe(false);
+    expect(getVisibleHomeBlockKinds()).toEqual(['subcategories', 'accordion', 'featured', 'recommendations']);
   });
 });
 

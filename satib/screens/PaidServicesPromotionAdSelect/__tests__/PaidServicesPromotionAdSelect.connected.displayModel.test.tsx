@@ -4,9 +4,11 @@ import { createInitialPaidServicesFlowState } from '@/screens/PaidServices/flow/
 import {
   buildNextSelectedAdIdsOnItemToggle,
   buildPaidServicesPromotionAdSelectVm,
-} from '../PaidServicesPromotionAdSelect.connected';
+} from '../domain/promotionAdSelectVm';
 
 describe('PaidServicesPromotionAdSelect VM display model', () => {
+  const promotedBadgeText = 'Рекламируется';
+
   it('builds display fields for page items from listing display factories', () => {
     const state = createInitialPaidServicesFlowState();
     const vm = buildPaidServicesPromotionAdSelectVm(state, [
@@ -21,7 +23,7 @@ describe('PaidServicesPromotionAdSelect VM display model', () => {
         photoUrls: ['https://example.com/a1.jpg', 'https://example.com/a2.jpg'],
         paidStatusCodes: ['urgent'],
       },
-    ]);
+    ], promotedBadgeText);
 
     expect(vm.pageItems).toHaveLength(1);
     expect(vm.pageItems[0]).toEqual(
@@ -49,7 +51,7 @@ describe('PaidServicesPromotionAdSelect VM display model', () => {
         priceKind: 'free',
         locationText: 'Ташкент',
       },
-    ]);
+    ], promotedBadgeText);
 
     expect(vm.pageItems[0].display.price.kind).toBe('free');
     expect(vm.pageItems[0].display.price.text).toBe('Бесплатно');
@@ -64,7 +66,7 @@ describe('PaidServicesPromotionAdSelect VM display model', () => {
         title: ' ',
         locationText: ' ',
       },
-    ]);
+    ], promotedBadgeText);
 
     expect(vm.pageItems[0].title).toBe('Без названия');
     expect(vm.pageItems[0].display.address.text).toBe('Адрес не указан');
@@ -79,7 +81,7 @@ describe('PaidServicesPromotionAdSelect VM display model', () => {
         status: 'active',
         title: 'Active',
       },
-    ]);
+    ], promotedBadgeText);
 
     expect(vm.pageItems[0].selectable).toBe(false);
     expect(vm.pageItems[0].checked).toBe(false);
@@ -99,7 +101,8 @@ describe('PaidServicesPromotionAdSelect VM display model', () => {
       [
         { id: 'ad-1', status: 'moderation', title: 'One' },
         { id: 'ad-2', status: 'advertised', title: 'Two' },
-      ]
+      ],
+      promotedBadgeText
     );
 
     const next = buildNextSelectedAdIdsOnItemToggle({

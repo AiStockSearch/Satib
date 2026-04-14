@@ -102,19 +102,24 @@ const HomeOfferCardGridBase = memo(function HomeOfferCardGrid({
 
   return (
     <View style={styles.cardGrid} testID={`${testID}-root`}>
-      <View style={styles.outer}>
-        <View style={styles.imageSpacer} />
-
-        <View style={[styles.imageFrame, themed.frame]}>
-          
-          <AppImage
-            source={imageSource}
-            fallbackSource={fallbackImage}
-            containerStyle={[styles.imageContainer, themed.imageContainer]}
-            imageStyle={styles.imageFlex}
-            contentFit={!item.image ? 'contain' : 'cover'}
+      <View style={styles.contentContainer}>
+        <Pressable
+          accessibilityRole='button'
+          accessibilityLabel={mainCardA11yLabel}
+          testID={testID}
+          onPress={onPress}
+          style={styles.outer}
+        >
+          <View style={styles.imageSpacer} />
+          <View style={[styles.imageFrame, themed.frame]}>
+            <AppImage
+              source={imageSource}
+              fallbackSource={fallbackImage}
+              containerStyle={[styles.imageContainer, themed.imageContainer]}
+              imageStyle={styles.imageFlex}
+              contentFit={!item.image ? 'contain' : 'cover'}
             />
-            </View>
+          </View>
 
           {promoVm.showBadge ? (
             <View style={styles.badgePill}>
@@ -129,13 +134,7 @@ const HomeOfferCardGridBase = memo(function HomeOfferCardGrid({
               />
             </View>
           ) : null}
-        <View style={styles.contentContainer}>
-        <Pressable
-          accessibilityRole='button'
-          accessibilityLabel={mainCardA11yLabel}
-          testID={testID}
-          onPress={onPress}
-        >
+
           <View style={styles.content}>
             <View style={styles.priceClamp}>
               <HomeOfferPricePill
@@ -145,12 +144,10 @@ const HomeOfferCardGridBase = memo(function HomeOfferCardGrid({
                 testID={`${testID}-price`}
               />
             </View>
-            <View>
             <View style={styles.titleClamp}>
               <Typography weight='medium' style={[styles.titleText, themed.titleColor]} numberOfLines={2}>
                 {item.title}
               </Typography>
-            </View>
             </View>
             {subtitleText.length > 0 ? (
               <View style={styles.subtitleClamp} testID={`${testID}-subtitle`}>
@@ -165,6 +162,7 @@ const HomeOfferCardGridBase = memo(function HomeOfferCardGrid({
             ) : null}
           </View>
         </Pressable>
+
         {showFavoriteHeart ? (
           <Pressable
             accessibilityRole='button'
@@ -188,8 +186,6 @@ const HomeOfferCardGridBase = memo(function HomeOfferCardGrid({
             )}
           </Pressable>
         ) : null}
-        </View>
-
       </View>
     </View>
   );
@@ -253,8 +249,12 @@ const styles = StyleSheet.create({
   favoriteButton: {
     position: 'absolute',
     zIndex: 210,
-    top: vs(2),
+    top: vs(-4),
     right: s(2),
+    width: s(40),
+    height: s(40),
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   priceClamp: {
     overflow: 'hidden',

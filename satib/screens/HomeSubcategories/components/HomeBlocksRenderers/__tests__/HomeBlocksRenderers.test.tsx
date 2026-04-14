@@ -38,7 +38,9 @@ describe('createHomeBlocksRenderers', () => {
       sortToolbarActive: false,
     });
 
-    expect(Object.keys(renderers).sort()).toEqual(['accordion', 'featured', 'recommendations', 'subcategories'].sort());
+    expect(Object.keys(renderers).sort()).toEqual(
+      ['accordion', 'featured', 'recommendations', 'subcategories', 'reels', 'promoSlot'].sort()
+    );
 
     // Smoke render a couple blocks to ensure no crash.
     render(

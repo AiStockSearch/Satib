@@ -1,6 +1,11 @@
 import type { FavoriteAdDto } from '@/api/ads/favoritesApi';
 import { FAVORITES_DEFAULT_IMAGE_URI } from '@/constants/favorites';
-import { formatListingPriceCompactText } from '@/utils/formatPrice';
+import {
+  buildListingAddressDisplay,
+  buildListingPriceDisplay,
+  buildListingPriceTone,
+  buildListingPromotionTone,
+} from '@/domain/listingDisplay';
 
 import type { FavoriteCardVM } from '../Favorites.types';
 
@@ -35,7 +40,7 @@ function readBoolean(source: Record<string, unknown>, keys: string[]): boolean {
   return false;
 }
 
-function parsePriceKind(source: Record<string, unknown>): FavoriteCardVM['priceKind'] {
+function parsePriceMode(source: Record<string, unknown>): 'fixed' | 'free' | 'exchange' | 'negotiable' {
   const rawKind = readString(source, ['priceKind', 'priceType', 'dealType', 'offerType'], '').toLowerCase();
   if (rawKind.includes('free')) return 'free';
   if (rawKind.includes('exchange') || rawKind.includes('swap') || rawKind.includes('barter')) return 'exchange';
@@ -66,35 +71,6 @@ function parsePromotionCodes(source: Record<string, unknown>): string[] {
     .filter(Boolean);
 }
 
-function formatCityDistrict(source: Record<string, unknown>): string {
-  const city = readString(source, ['city_name', 'city'], '');
-  const district = readString(source, ['district_name', 'district'], '');
-  const region = readString(source, ['region_name', 'region'], '');
-  if (city && district) return `${city}, ${district}`;
-  if (region && city && region.toLowerCase() !== city.toLowerCase()) return `${region}, ${city}`;
-  if (city) return city;
-  if (district) return district;
-  return '';
-}
-
-function resolveSubtitle(source: Record<string, unknown>): string {
-  return (
-    readString(source, ['address', 'addressRaw', 'location_line', 'locationTitle', 'location_name', 'location'], '') ||
-    formatCityDistrict(source) ||
-    readString(source, ['region_name', 'region', 'category'], '')
-  );
-}
-
-function getPriceText(price: FavoriteAdDto['price'], priceKind: FavoriteCardVM['priceKind']): string {
-  if (priceKind === 'free') return 'Бесплатно';
-  if (priceKind === 'exchange') return 'Обмен';
-  if (priceKind === 'negotiable') return 'Договорная';
-  if (typeof price === 'number' && Number.isFinite(price)) {
-    return formatListingPriceCompactText(price, '');
-  }
-  return '';
-}
-
 export function mapFavoriteAdDtoToCard({ dto, fallbackTitle }: MapFavoriteAdDtoToCardParams): FavoriteCardVM {
   const dtoRecord = dto as Record<string, unknown>;
   const meta = toRecord(dtoRecord.meta);
@@ -103,20 +79,35 @@ export function mapFavoriteAdDtoToCard({ dto, fallbackTitle }: MapFavoriteAdDtoT
       ? String((dto.photos[0] as { url?: string | null })?.url ?? '')
       : '';
   const imageUri = (dto.previewUrl && String(dto.previewUrl)) || firstPhoto || FAVORITES_DEFAULT_IMAGE_URI;
-  const priceKind = parsePriceKind({ ...dtoRecord, ...meta });
-  const priceText = getPriceText(dto.price, priceKind);
-  const title = (dto.title && String(dto.title).trim()) || fallbackTitle;
-  const subtitle = resolveSubtitle(dtoRecord) || resolveSubtitle(meta);
-  const badge = readString(dtoRecord, ['badge', 'promotionBadgeText'], '') || undefined;
   const promotionCodes = parsePromotionCodes({ ...dtoRecord, ...meta });
+  const priceDisplay = buildListingPriceDisplay({
+    mode: parsePriceMode({ ...dtoRecord, ...meta }),
+    amount: typeof dto.price === 'number' ? dto.price : undefined,
+    currency: readString({ ...dtoRecord, ...meta }, ['currency', 'currencyCode'], '') || undefined,
+    paidStatusCodes: promotionCodes.map((code) => code.toLowerCase()),
+  });
+  const priceTone = buildListingPriceTone(priceDisplay);
+  const addressDisplay = buildListingAddressDisplay({
+    addressRaw: readString({ ...dtoRecord, ...meta }, ['addressRaw', 'location_line', 'locationTitle', 'location_name'], ''),
+    address: readString({ ...dtoRecord, ...meta }, ['address', 'location'], ''),
+    city: readString({ ...dtoRecord, ...meta }, ['city_name', 'city'], ''),
+    region: readString({ ...dtoRecord, ...meta }, ['district_name', 'district', 'region_name', 'region', 'category'], ''),
+  });
+  const promotionDisplay = buildListingPromotionTone({
+    promotedNow: readString({ ...dtoRecord, ...meta }, ['status'], '').toUpperCase() === 'ADVERTISED',
+    paidStatusCodes: promotionCodes.map((code) => code.toLowerCase()),
+  });
+  const title = (dto.title && String(dto.title).trim()) || fallbackTitle;
+  const subtitle = addressDisplay.text;
+  const badge = readString(dtoRecord, ['badge', 'promotionBadgeText'], '') || undefined;
   return {
     id: String(dto.id),
     imageUri,
-    priceText,
-    priceKind,
+    priceText: priceDisplay.text,
+    priceKind: priceDisplay.kind === 'missing' ? undefined : priceDisplay.kind,
     title,
     subtitle,
-    badge,
+    badge: badge ?? (promotionDisplay.toneKey === 'active' || priceTone === 'highlight' ? 'Продвижение' : undefined),
     promotionCodes,
     isLiked: true,
   };

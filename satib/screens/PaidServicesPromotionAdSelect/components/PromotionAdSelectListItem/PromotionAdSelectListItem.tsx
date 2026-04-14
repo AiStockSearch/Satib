@@ -1,12 +1,17 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import { memo, useMemo } from 'react';
-import { Pressable, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { SvgXml } from 'react-native-svg';
 
 import { AppImage } from '@/components/Molecules/AppImage';
 import { Typography } from '@/components/Typography';
-import { buildListingPriceTone, type ListingPriceKind, type ListingPriceToneKey } from '@/domain/listingDisplay';
+import {
+  buildListingPriceModeLabel,
+  buildListingPriceTone,
+  buildListingPriceToneColorToken,
+  type ListingPriceKind,
+} from '@/domain/listingDisplay';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
@@ -30,21 +35,6 @@ const GLYPH = '{{STROKE}}';
 const CHECK_SVG_TEMPLATE = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M13.3333 3.33333L5.66667 11L2.66667 8" stroke="${GLYPH}" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>`;
-
-function getPriceModeLabel(kind: ListingPriceKind): string | null {
-  if (kind === 'free') return 'Бесплатно';
-  if (kind === 'exchange') return 'Обмен';
-  if (kind === 'negotiable') return 'Договорная';
-  return null;
-}
-
-function getPriceToneColor(toneKey: ListingPriceToneKey, colors: AppRestyleTheme['colors']): string {
-  if (toneKey === 'highlight') return colors.promotionStatusCaution;
-  if (toneKey === 'free') return colors.figmaSystemSuccess;
-  if (toneKey === 'exchange') return colors.advertisementHeaderTitle;
-  if (toneKey === 'negotiable') return colors.foregroundSubdued;
-  return colors.foregroundRegular;
-}
 
 export const PromotionAdSelectListItem = memo(function PromotionAdSelectListItem(
   props: PromotionAdSelectListItemProps
@@ -85,7 +75,7 @@ export const PromotionAdSelectListItem = memo(function PromotionAdSelectListItem
     [props.disabled]
   );
   const imageSources = useMemo(() => props.images.map((uri) => ({ uri })), [props.images]);
-  const priceModeLabel = useMemo(() => getPriceModeLabel(props.priceKind), [props.priceKind]);
+  const priceModeLabel = useMemo(() => buildListingPriceModeLabel(props.priceKind), [props.priceKind]);
   const priceToneKey = useMemo(
     () =>
       buildListingPriceTone({
@@ -94,10 +84,10 @@ export const PromotionAdSelectListItem = memo(function PromotionAdSelectListItem
       }),
     [props.isPriceHighlighted, props.priceKind]
   );
-  const priceToneColor = useMemo(
-    () => getPriceToneColor(priceToneKey, theme.colors),
-    [priceToneKey, theme.colors]
-  );
+  const priceToneColor = useMemo(() => {
+    const colorToken = buildListingPriceToneColorToken(priceToneKey);
+    return theme.colors[colorToken];
+  }, [priceToneKey, theme.colors]);
   const priceDynamic = useMemo(
     () =>
       ({

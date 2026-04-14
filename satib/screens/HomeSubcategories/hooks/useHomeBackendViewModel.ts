@@ -6,6 +6,7 @@ import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
 import { useHomeAdsData } from '../data/useHomeAdsData';
 import { useHomeSubcategoriesCategoriesData } from '../data/useHomeSubcategoriesCategoriesData';
 import { HOME_ACCORDION_LIMIT } from '../constants/homeLimits';
+import { splitCategoriesByParity } from '@/screens/Home/domain/splitCategoriesByParity';
 import type { HomeBackendCopy, HomeBackendViewModelResult, HomeViewModel } from '../HomeSubcategories.types';
 
 export type UseHomeBackendViewModelInput = HomeBackendCopy & {
@@ -33,10 +34,12 @@ export function useHomeBackendViewModel(copy: UseHomeBackendViewModelInput): Hom
     [adsData.feedItems.length]
   );
   const vm = useMemo<HomeViewModel>(() => {
+    const categoriesByParity = splitCategoriesByParity(categoriesData.categories);
+
     return {
       title: copy.vmCopy.title,
       subtitle: copy.vmCopy.subtitle,
-      categories: categoriesData.categories,
+      categories: [...categoriesByParity.topRow, ...categoriesByParity.bottomRow],
       accordionTitle: copy.vmCopy.accordionTitle,
       accordionItems: adsData.accordionItems.slice(0, accordionVisibleCap),
       featuredTitle: copy.vmCopy.featuredTitle,

@@ -30,6 +30,7 @@ import { PaidServicesPromotionView } from './PaidServicesPromotion.screen';
 import type { PromotionServiceKey } from './types';
 import { usePaidServicesPromotionCustomText } from './usePaidServicesPromotionCustomText';
 import { usePaidServicesPromotionConfig } from './usePaidServicesPromotionConfig';
+import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
 
 function PaidServicesPromotionScreenBase() {
   const { i18n } = useLingui();
@@ -38,6 +39,15 @@ function PaidServicesPromotionScreenBase() {
   const navigation = useNavigation<NativeStackNavigationProp<PaidServicesStackParamList>>();
   const { state, dispatch } = usePaidServicesFlow();
   const draft = state.promotion;
+
+  const { hideBottomTabs, showBottomTabs } = useBottomTabsVisibility();
+  useFocusEffect(
+    useCallback(() => {
+      hideBottomTabs();
+      return () => showBottomTabs();
+    }, [hideBottomTabs, showBottomTabs])
+  );
+
 
   useEffect(() => {
     uiLogInfo('ui.action', {
