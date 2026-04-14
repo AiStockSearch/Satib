@@ -407,18 +407,18 @@
     "placeholders": {
       "0": [
         "draft.top.days",
-        "opt.days"
+        "fallback.days"
       ]
     },
     "comments": [],
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        264
+        265
       ],
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        293
+        295
       ]
     ],
     "translation": "{0} d."
@@ -434,7 +434,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        299
+        303
       ]
     ],
     "translation": "{0} som"
@@ -544,7 +544,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        449
+        465
       ]
     ],
     "translation": "998"
@@ -556,7 +556,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        445
+        461
       ]
     ],
     "translation": "0"
@@ -634,7 +634,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        284
+        285
       ]
     ],
     "translation": "15 days"
@@ -658,7 +658,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        254
+        255
       ]
     ],
     "translation": "2,000 som"
@@ -682,7 +682,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        287
+        288
       ]
     ],
     "translation": "20 days"
@@ -694,7 +694,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        225
+        226
       ]
     ],
     "translation": "3,000 som"
@@ -706,7 +706,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        275
+        276
       ]
     ],
     "translation": "3 days"
@@ -730,7 +730,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        290
+        291
       ]
     ],
     "translation": "30 days"
@@ -754,7 +754,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        232
+        233
       ]
     ],
     "translation": "5,000 som"
@@ -766,7 +766,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        278
+        279
       ]
     ],
     "translation": "5 days"
@@ -794,7 +794,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        246
+        247
       ]
     ],
     "translation": "7,000 som"
@@ -806,7 +806,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        281
+        282
       ]
     ],
     "translation": "7 days"
@@ -830,7 +830,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        239
+        240
       ]
     ],
     "translation": "8,000 som"
@@ -919,7 +919,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        459
+        475
       ]
     ],
     "translation": "example@mail.com"
@@ -967,7 +967,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        411
+        427
       ]
     ],
     "translation": "MP4 · up to 67 sec · up to 1080p · auto-optimization"
@@ -1170,11 +1170,11 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        89
+        90
       ],
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        253
+        254
       ]
     ],
     "translation": "Auto-renewal"
@@ -1202,7 +1202,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        469
+        485
       ]
     ],
     "translation": "Address"
@@ -1214,7 +1214,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        355
+        371
       ]
     ],
     "translation": "Address or place"
@@ -1238,7 +1238,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        160
+        165
       ]
     ],
     "translation": "Map Address"
@@ -1350,7 +1350,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        438
+        454
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -1370,7 +1370,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        415
+        431
       ]
     ],
     "translation": "Photo Library"
@@ -1650,7 +1650,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        457
+        473
       ],
       [
         "screens/EditContacts/hooks/useEditContactsCustomText.ts",
@@ -1814,11 +1814,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        183
+        188
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        428
+        444
       ]
     ],
     "translation": "Write at least <ph x=\"1\" type=\"1\">{0}</ph> characters"
@@ -1924,32 +1924,19 @@
     "translation": "Go To Homepage"
   },
   "xQqXEG": {
-    "translation": "",
     "message": "Вид в Reels",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        124
+        125
       ]
-    ]
+    ],
+    "translation": ""
   },
   "FAXrFs": {
-    "translation": "",
     "message": "Вид на компьютере",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        122
-      ]
-    ]
-  },
-  "4lO9nC": {
-    "translation": "",
-    "message": "Вид на телефоне",
     "placeholders": {},
     "comments": [],
     "origin": [
@@ -1957,7 +1944,20 @@
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
         123
       ]
-    ]
+    ],
+    "translation": ""
+  },
+  "4lO9nC": {
+    "message": "Вид на телефоне",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
+        124
+      ]
+    ],
+    "translation": ""
   },
   "NYlib/": {
     "message": "видео",
@@ -1966,15 +1966,15 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        285
+        301
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        293
+        309
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        412
+        428
       ]
     ],
     "translation": "video"
@@ -2309,7 +2309,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        371
+        387
       ]
     ],
     "translation": "Select One"
@@ -2337,7 +2337,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        393
+        409
       ]
     ],
     "translation": "Choose value"
@@ -2365,7 +2365,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        324
+        328
       ]
     ],
     "translation": "Choose how many days to stay at the top"
@@ -2397,7 +2397,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        407
+        423
       ]
     ],
     "translation": "Please select at least 3 photos"
@@ -2506,11 +2506,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        159
+        164
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        372
+        388
       ]
     ],
     "translation": "Select category"
@@ -2526,7 +2526,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        357
+        373
       ]
     ],
     "translation": "Selected point on the map"
@@ -2550,7 +2550,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        266
+        267
       ]
     ],
     "translation": "Select"
@@ -2581,16 +2581,16 @@
     "obsolete": true
   },
   "l8sVLf": {
-    "translation": "",
     "message": "Выделить цветом",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        86
+        87
       ]
-    ]
+    ],
+    "translation": ""
   },
   "9Efvx7": {
     "message": "Выделить цену",
@@ -2599,11 +2599,11 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        84
+        85
       ],
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        224
+        225
       ]
     ],
     "translation": "Highlight price"
@@ -2651,7 +2651,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        417
+        433
       ]
     ],
     "translation": "Video gallery"
@@ -2747,11 +2747,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        391
+        407
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        483
+        499
       ]
     ],
     "translation": "Yes"
@@ -2763,7 +2763,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        212
+        228
       ]
     ],
     "translation": "Yes, publish"
@@ -2779,7 +2779,7 @@
       ],
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        326
+        330
       ]
     ],
     "translation": "Up Next"
@@ -2955,7 +2955,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        388
+        404
       ]
     ],
     "translation": "There are no additional fields for this category."
@@ -2991,11 +2991,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        409
+        425
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        412
+        428
       ]
     ],
     "translation": "Add"
@@ -3027,7 +3027,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        410
+        426
       ]
     ],
     "translation": "Add a video review"
@@ -3039,7 +3039,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        182
+        187
       ]
     ],
     "translation": "Add at least 3 photos"
@@ -3091,7 +3091,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        486
+        502
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -3111,7 +3111,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        447
+        463
       ]
     ],
     "translation": "Contact price"
@@ -3135,7 +3135,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        247
+        248
       ]
     ],
     "translation": "Extra views in short video format — reach a new audience"
@@ -3163,7 +3163,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        238
+        254
       ]
     ],
     "translation": "Access denied"
@@ -3380,7 +3380,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        342
+        358
       ]
     ],
     "translation": "Media upload skipped (no uploader), files: {total}"
@@ -3392,7 +3392,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        263
+        279
       ]
     ],
     "translation": "File upload is unavailable"
@@ -3548,15 +3548,15 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        376
+        392
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        396
+        412
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        413
+        429
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -3576,7 +3576,7 @@
       ],
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        325
+        329
       ],
       [
         "screens/Payments/Payments.connected.tsx",
@@ -3604,7 +3604,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        185
+        190
       ]
     ],
     "translation": "Fill in your contact details"
@@ -3616,7 +3616,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        177
+        182
       ]
     ],
     "translation": "Fill in the name and select a category"
@@ -3628,7 +3628,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        181
+        186
       ]
     ],
     "translation": "Fill in the required specifications"
@@ -3640,7 +3640,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        184
+        189
       ]
     ],
     "translation": "Fill in the price"
@@ -3705,7 +3705,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        240
+        241
       ]
     ],
     "translation": "“Urgent” badge and priority in listings — buyers find you faster"
@@ -3917,7 +3917,7 @@
       ],
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        332
+        336
       ]
     ],
     "translation": "Total"
@@ -4082,16 +4082,16 @@
     "translation": ""
   },
   "0iNby5": {
-    "translation": "",
     "message": "Как выглядит ваше объявление",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        119
+        120
       ]
-    ]
+    ],
+    "translation": ""
   },
   "10J5i1": {
     "message": "Как сделать заказ",
@@ -4112,11 +4112,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        414
+        430
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        416
+        432
       ]
     ],
     "translation": "Cavity"
@@ -4152,7 +4152,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        359
+        375
       ]
     ],
     "translation": "Map is temporarily unavailable. Use address search."
@@ -4196,7 +4196,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        233
+        234
       ]
     ],
     "translation": "Your card stands out in search and on the home feed"
@@ -4240,11 +4240,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        369
+        385
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        468
+        484
       ]
     ],
     "translation": "Category"
@@ -4316,46 +4316,46 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        321
+        325
       ]
     ],
     "translation": "Number of days"
   },
   "jeFzlx": {
-    "translation": "",
     "message": "Количество дней в топе",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        75
+        76
       ]
-    ]
+    ],
+    "translation": ""
   },
   "VTXtQC": {
-    "translation": "",
     "message": "Количество объявлений",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        63
+        64
       ]
-    ]
+    ],
+    "translation": ""
   },
   "fzFkYe": {
-    "translation": "",
     "message": "Количество поднятий",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        69
+        70
       ]
-    ]
+    ],
+    "translation": ""
   },
   "wUCyLK": {
     "message": "Комментарий",
@@ -4392,11 +4392,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        456
+        472
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        473
+        489
       ],
       [
         "screens/RequisitesSettings/useRequisitesSettingsFlow.ts",
@@ -4444,11 +4444,11 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        165
+        170
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        472
+        488
       ]
     ],
     "translation": "Contact Us"
@@ -4524,7 +4524,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        302
+        318
       ]
     ],
     "translation": "Media: uploaded {uploaded}, failed {failed}, total {total}"
@@ -4624,7 +4624,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        408
+        424
       ]
     ],
     "translation": "Minimum size 200×200, .jpeg .jpg .heic .png formats, up to 20 MB"
@@ -4636,7 +4636,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        368
+        384
       ]
     ],
     "translation": "Minimum 16 characters"
@@ -4668,7 +4668,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        358
+        374
       ]
     ],
     "translation": "My Location"
@@ -4808,7 +4808,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        193
+        198
       ]
     ],
     "translation": "We'll review your listing and publish it after review."
@@ -4880,7 +4880,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        379
+        395
       ],
       [
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
@@ -5012,7 +5012,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        467
+        483
       ]
     ],
     "translation": "Name"
@@ -5040,7 +5040,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        366
+        382
       ]
     ],
     "translation": "Listing title"
@@ -5236,7 +5236,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        273
+        289
       ]
     ],
     "translation": "Starting publish: {photosCount} photo(s), {videosCount} video(s)"
@@ -5284,7 +5284,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        259
+        275
       ]
     ],
     "translation": "Category not selected"
@@ -5412,7 +5412,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        174
+        179
       ]
     ],
     "translation": "Data loading failed"
@@ -5436,7 +5436,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        380
+        396
       ]
     ],
     "translation": "Failed to load categories."
@@ -5496,11 +5496,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        180
+        185
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        389
+        405
       ]
     ],
     "translation": "Failed to load specs"
@@ -5592,7 +5592,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        173
+        178
       ]
     ],
     "translation": "Your location couldn't be found."
@@ -5604,7 +5604,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        257
+        273
       ]
     ],
     "translation": "Could not detect region"
@@ -5729,6 +5729,18 @@
     ],
     "translation": "Failed to send message. Please try again."
   },
+  "9fDu4F": {
+    "translation": "",
+    "message": "Не удалось получить адрес по карте",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        215
+      ]
+    ]
+  },
   "/3b1WY": {
     "message": "Не удалось разблокировать пользователя. Попробуйте снова",
     "placeholders": {},
@@ -5748,7 +5760,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        221
+        237
       ]
     ],
     "translation": "Could not copy file"
@@ -5760,7 +5772,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        246
+        262
       ]
     ],
     "translation": "Could not save"
@@ -5852,7 +5864,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        261
+        277
       ]
     ],
     "translation": "City not specified"
@@ -5864,7 +5876,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        255
+        271
       ]
     ],
     "translation": "Country not specified"
@@ -5876,7 +5888,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        253
+        269
       ]
     ],
     "translation": "Location not specified"
@@ -6000,7 +6012,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        223
+        239
       ]
     ],
     "translation": "Unsupported file link type"
@@ -6012,7 +6024,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        225
+        241
       ]
     ],
     "translation": "Unsupported file format"
@@ -6036,15 +6048,15 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        213
+        229
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        392
+        408
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        484
+        500
       ]
     ],
     "translation": "No"
@@ -6096,7 +6108,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        265
+        281
       ]
     ],
     "translation": "No references to uploaded files"
@@ -6120,7 +6132,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        387
+        403
       ]
     ],
     "translation": "No specifications"
@@ -6160,7 +6172,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        248
+        249
       ]
     ],
     "translation": "New"
@@ -6280,11 +6292,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        460
+        476
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        475
+        491
       ],
       [
         "screens/RequisitesSettings/useRequisitesSettingsFlow.ts",
@@ -6344,7 +6356,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        420
+        436
       ]
     ],
     "translation": "Cover"
@@ -6356,7 +6368,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        439
+        455
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -6376,19 +6388,19 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        309
+        325
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        314
+        330
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        319
+        335
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        334
+        350
       ]
     ],
     "translation": "update"
@@ -6412,7 +6424,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        419
+        435
       ]
     ],
     "translation": "Processing…"
@@ -6468,7 +6480,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        201
+        206
       ]
     ],
     "translation": "The advertisement has been locked"
@@ -6480,7 +6492,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        192
+        197
       ]
     ],
     "translation": "Your listing has been updated and but is not live. The admin must approve it before it goes live."
@@ -6528,7 +6540,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        315
+        331
       ]
     ],
     "translation": "Listing saved ({intent})"
@@ -6540,7 +6552,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        218
+        219
       ]
     ],
     "translation": "Your ad appears higher in the feed more often — more views and replies"
@@ -6632,11 +6644,11 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        163
+        168
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        470
+        486
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -6668,7 +6680,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        427
+        443
       ]
     ],
     "translation": "Describe the details of your listing"
@@ -6732,7 +6744,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        210
+        226
       ]
     ],
     "translation": "Publish listing?"
@@ -6784,7 +6796,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        216
+        217
       ]
     ],
     "translation": "from 12,000 som"
@@ -7108,7 +7120,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        398
+        414
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
@@ -7328,7 +7340,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        229
+        245
       ]
     ],
     "translation": "Upload error"
@@ -7340,7 +7352,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        242
+        258
       ]
     ],
     "translation": "Request error"
@@ -7364,7 +7376,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        240
+        256
       ]
     ],
     "translation": "Server error"
@@ -7376,7 +7388,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        326
+        342
       ]
     ],
     "translation": "Save error ({intent}): {failureDetail} (HTTP {httpStatus})"
@@ -7470,7 +7482,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        406
+        422
       ]
     ],
     "translation": "Your first photo will be on the cover of your listing. Drag to reorder"
@@ -7681,11 +7693,11 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        378
+        394
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        390
+        406
       ],
       [
         "screens/EditContacts/hooks/useEditContactsCustomText.ts",
@@ -7721,7 +7733,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        278
+        294
       ]
     ],
     "translation": "Retry upload: could not upload {failedCount} file(s)"
@@ -7749,7 +7761,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        282
+        298
       ]
     ],
     "translation": "Preparing media: {total} total"
@@ -7785,11 +7797,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        370
+        386
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        373
+        389
       ],
       [
         "screens/MenuSubcategory/MenuSubcategory.connected.tsx",
@@ -7805,7 +7817,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        215
+        216
       ]
     ],
     "translation": "Boost to top"
@@ -7847,7 +7859,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        179
+        184
       ]
     ],
     "translation": "Please wait while the specs load"
@@ -7971,7 +7983,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        356
+        372
       ]
     ],
     "translation": "Address lookup"
@@ -8019,7 +8031,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        377
+        393
       ]
     ],
     "translation": "Search Directory Categories"
@@ -8103,7 +8115,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        394
+        410
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -8223,11 +8235,11 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        82
+        83
       ],
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        245
+        246
       ]
     ],
     "translation": "Reels impressions"
@@ -8271,7 +8283,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        443
+        459
       ]
     ],
     "translation": "The Buyer will see the “Contract Price”. The price will be hidden."
@@ -8283,7 +8295,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        442
+        458
       ]
     ],
     "translation": "The buyer will see \"Exchange\". Details can be specified in the description."
@@ -8295,7 +8307,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        441
+        457
       ]
     ],
     "translation": "The buyer will see that you give the goods for free. No price is required."
@@ -8443,7 +8455,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        476
+        492
       ]
     ],
     "translation": "Satib Realty Help"
@@ -8467,11 +8479,15 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        194
+        199
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        203
+        208
+      ],
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        219
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
@@ -8639,7 +8655,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        211
+        227
       ]
     ],
     "translation": "After submission the listing will go to moderation."
@@ -8731,7 +8747,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        166
+        171
       ]
     ],
     "translation": "Preview"
@@ -8799,11 +8815,11 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        395
+        411
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        397
+        413
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
@@ -8823,7 +8839,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        310
+        314
       ]
     ],
     "translation": "Selected services"
@@ -8854,16 +8870,16 @@
     "obsolete": true
   },
   "g+WejU": {
-    "translation": "",
     "message": "Прирост просмотров ~7–21 раз",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        121
+        122
       ]
-    ]
+    ],
+    "translation": ""
   },
   "0oeGRe": {
     "message": "Причина жалобы",
@@ -8988,7 +9004,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        487
+        503
       ]
     ],
     "translation": "Please check your connection and try again"
@@ -9028,7 +9044,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        307
+        311
       ]
     ],
     "translation": "Promotion"
@@ -9091,7 +9107,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        255
+        256
       ]
     ],
     "translation": "Renews automatically — your ad won’t suddenly “disappear”"
@@ -9235,7 +9251,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        214
+        230
       ]
     ],
     "translation": "Publishing…"
@@ -9400,7 +9416,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        202
+        207
       ]
     ],
     "translation": "Editing is not available. Please contact support if you believe this is an error."
@@ -9617,7 +9633,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        227
+        243
       ]
     ],
     "translation": "Server upload failed"
@@ -9754,6 +9770,18 @@
     ],
     "translation": "Remote server did not respond"
   },
+  "kCOV31": {
+    "translation": "",
+    "message": "Сервис геокодинга временно недоступен (лимит запросов). Точка на карте сохранена. Повторите попытку примерно через час.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        217
+      ]
+    ]
+  },
   "+KbNuC": {
     "message": "Сервис не успел ответить (таймаут шлюза). Нажмите «Обновить» или повторите позже.",
     "placeholders": {},
@@ -9785,7 +9813,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        244
+        260
       ]
     ],
     "translation": "Network error"
@@ -9949,7 +9977,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        175
+        180
       ]
     ],
     "translation": "Select Category First"
@@ -9965,7 +9993,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        176
+        181
       ]
     ],
     "translation": "Please select the full category path first"
@@ -10001,7 +10029,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        346
+        362
       ]
     ],
     "translation": "Publish event"
@@ -10025,19 +10053,19 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        309
+        325
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        314
+        330
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        319
+        335
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        334
+        350
       ]
     ],
     "translation": "create"
@@ -10178,7 +10206,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        336
+        352
       ]
     ],
     "translation": "Save blocked ({intent}): {reasonDetail}"
@@ -10190,7 +10218,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        267
+        283
       ]
     ],
     "translation": "Cannot save"
@@ -10202,7 +10230,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        310
+        326
       ]
     ],
     "translation": "Saving listing ({intent})…"
@@ -10365,16 +10393,16 @@
     "obsolete": true
   },
   "XwT+sy": {
-    "translation": "",
     "message": "Срочное",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        120
+        121
       ]
-    ]
+    ],
+    "translation": ""
   },
   "favHtA": {
     "message": "Срочное объявление",
@@ -10383,11 +10411,11 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        88
+        89
       ],
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        238
+        239
       ]
     ],
     "translation": "Urgent listing"
@@ -10423,7 +10451,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        270
+        271
       ]
     ],
     "translation": "First day price"
@@ -10451,11 +10479,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        446
+        462
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        485
+        501
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
@@ -10509,16 +10537,16 @@
     "translation": "Commission for values"
   },
   "aY9qoh": {
-    "translation": "",
     "message": "Сумма продвижения за 1 день",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        330
+        334
       ]
-    ]
+    ],
+    "translation": ""
   },
   "q/Vmcs": {
     "message": "Сумма: больше",
@@ -10551,7 +10579,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        448
+        464
       ],
       [
         "screens/SignInPassword/SignInPassword.connected.tsx",
@@ -10691,7 +10719,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        236
+        252
       ]
     ],
     "translation": "Sign-in required"
@@ -10827,7 +10855,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        418
+        434
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
@@ -11011,7 +11039,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        178
+        183
       ],
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
@@ -11091,7 +11119,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        367
+        383
       ]
     ],
     "translation": "Enter a title. This is the title of your listing."
@@ -11135,7 +11163,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        440
+        456
       ]
     ],
     "translation": "Specify the price for 1 pc. If the exact price is not important, turn on the \"Contract price\"."
@@ -11200,7 +11228,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        309
+        313
       ]
     ],
     "translation": "Promotion services"
@@ -11212,7 +11240,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        375
+        391
       ]
     ],
     "translation": "Rectification"
@@ -11224,7 +11252,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        374
+        390
       ]
     ],
     "translation": "Category refinement"
@@ -11236,7 +11264,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        286
+        302
       ]
     ],
     "translation": "File {index} ({mediaKind}) uploaded"
@@ -11248,7 +11276,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        295
+        311
       ]
     ],
     "translation": "File {index} ({mediaKind}): {errorDetail}"
@@ -11313,15 +11341,15 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        285
+        301
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        293
+        309
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        409
+        425
       ]
     ],
     "translation": "photo"
@@ -11361,11 +11389,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        162
+        167
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        405
+        421
       ]
     ],
     "translation": "Photos"
@@ -11401,7 +11429,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        161
+        166
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -11417,7 +11445,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        231
+        232
       ]
     ],
     "translation": "Color highlight"
@@ -11429,11 +11457,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        437
+        453
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        471
+        487
       ]
     ],
     "translation": "Price"
@@ -11445,7 +11473,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        444
+        460
       ]
     ],
     "translation": "Price per Unit"
@@ -11457,7 +11485,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        226
+        227
       ]
     ],
     "translation": "Price is easier to spot among similar offers — simpler to compare"
@@ -11469,7 +11497,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        164
+        169
       ]
     ],
     "translation": "Price & Contacts"
@@ -11565,7 +11593,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        139
+        140
       ]
     ],
     "translation": "The more days, the better the value"
@@ -11629,7 +11657,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        308
+        312
       ]
     ],
     "translation": "Step 1: Choose promotion type"
@@ -11665,11 +11693,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        458
+        474
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        474
+        490
       ]
     ],
     "translation": "Email"

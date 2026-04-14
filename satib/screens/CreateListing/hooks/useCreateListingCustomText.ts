@@ -39,6 +39,11 @@ export type CreateListingCustomText = {
     fallbackDescription: string;
     buttonLabel: string;
   };
+  reverseGeocodeLimitModal: {
+    title: string;
+    description: string;
+    buttonLabel: string;
+  };
   publishProgressModal: {
     confirmTitle: string;
     confirmDescription: string;
@@ -200,6 +205,17 @@ export function useCreateListingCustomText(): CreateListingCustomText {
     () => ({
       title: i18n._(t`Объявление заблокировано`),
       fallbackDescription: i18n._(t`Редактирование недоступно. Обратитесь в поддержку, если считаете это ошибкой.`),
+      buttonLabel: i18n._(t`Понятно`),
+    }),
+    [i18n, i18n.locale],
+  );
+
+  const reverseGeocodeLimitModal = useMemo(
+    () => ({
+      title: i18n._(t`Не удалось получить адрес по карте`),
+      description: i18n._(
+        t`Сервис геокодинга временно недоступен (лимит запросов). Точка на карте сохранена. Повторите попытку примерно через час.`,
+      ),
       buttonLabel: i18n._(t`Понятно`),
     }),
     [i18n, i18n.locale],
@@ -494,6 +510,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
     toasts,
     moderationModal,
     adBlockedModal,
+    reverseGeocodeLimitModal,
     publishProgressModal,
     step0,
     step1,
