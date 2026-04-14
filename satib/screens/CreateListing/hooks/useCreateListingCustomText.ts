@@ -290,6 +290,8 @@ export function useCreateListingCustomText(): CreateListingCustomText {
               photosCount: p.photosCount ?? 0,
               videosCount: p.videosCount ?? 0,
             });
+          case 'listing.publishLog.publish_full_retry_started':
+            return i18n._(t`Повторная отправка объявления…`);
           case 'listing.publishLog.retry_started':
             return i18n._(t`Повторная загрузка: не удалось передать {failedCount} файл(ов)`, {
               failedCount: p.failedCount ?? 0,

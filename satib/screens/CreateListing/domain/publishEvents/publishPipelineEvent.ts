@@ -3,6 +3,7 @@
  */
 export type PublishPipelineEvent =
   | { type: 'publish_started'; photosCount: number; videosCount: number }
+  | { type: 'publish_full_retry_started' }
   | { type: 'retry_started'; failedCount: number }
   | { type: 'media_prepare'; total: number }
   | {

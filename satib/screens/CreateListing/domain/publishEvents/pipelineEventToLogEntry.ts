@@ -18,6 +18,13 @@ export function pipelineEventToLogEntry(e: PublishPipelineEvent): Omit<PublishLo
         messageKey: 'listing.publishLog.publish_started',
         messageParams: { photosCount: e.photosCount, videosCount: e.videosCount },
       };
+    case 'publish_full_retry_started':
+      return {
+        id,
+        kind: 'info',
+        messageKey: 'listing.publishLog.publish_full_retry_started',
+        messageParams: {},
+      };
     case 'retry_started':
       return {
         id,

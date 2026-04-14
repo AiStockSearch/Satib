@@ -544,7 +544,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        465
+        467
       ]
     ],
     "translation": "+998…"
@@ -556,7 +556,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        461
+        463
       ]
     ],
     "translation": "0"
@@ -919,7 +919,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        475
+        477
       ]
     ],
     "translation": "example@mail.com"
@@ -967,7 +967,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        427
+        429
       ]
     ],
     "translation": "MP4 · 67 секундқа дейін · 1080p дейін · Автоматты оңтайландыру"
@@ -1202,7 +1202,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        485
+        487
       ]
     ],
     "translation": "Мекен-жайы"
@@ -1214,7 +1214,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        371
+        373
       ]
     ],
     "translation": "Мекенжай немесе орын"
@@ -1350,7 +1350,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        454
+        456
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -1370,7 +1370,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        431
+        433
       ]
     ],
     "translation": "Фотокітапхана"
@@ -1650,7 +1650,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        473
+        475
       ],
       [
         "screens/EditContacts/hooks/useEditContactsCustomText.ts",
@@ -1818,7 +1818,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        444
+        446
       ]
     ],
     "translation": "Кем дегенде 40 таңбаны енгізіңіз"
@@ -1966,15 +1966,15 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        301
+        303
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        309
+        311
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        428
+        430
       ]
     ],
     "translation": "видео"
@@ -2309,7 +2309,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        387
+        389
       ]
     ],
     "translation": "Таңдау"
@@ -2337,7 +2337,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        409
+        411
       ]
     ],
     "translation": "Мәнді таңдаңыз"
@@ -2397,7 +2397,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        423
+        425
       ]
     ],
     "translation": "Кем дегенде 3 фотосуретті таңдаңыз"
@@ -2510,7 +2510,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        388
+        390
       ]
     ],
     "translation": "Санатты таңдау"
@@ -2526,7 +2526,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        373
+        375
       ]
     ],
     "translation": "Картадан таңдалған нүкте"
@@ -2651,7 +2651,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        433
+        435
       ]
     ],
     "translation": "Бейне галереясы"
@@ -2747,11 +2747,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        407
+        409
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        499
+        501
       ]
     ],
     "translation": "Иә"
@@ -2955,7 +2955,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        404
+        406
       ]
     ],
     "translation": "Бұл санат үшін қосымша өрістер жоқ."
@@ -2991,11 +2991,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        425
+        427
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        428
+        430
       ]
     ],
     "translation": "Қосу"
@@ -3027,7 +3027,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        426
+        428
       ]
     ],
     "translation": "Бейне шолуды қосу"
@@ -3091,7 +3091,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        502
+        504
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -3111,7 +3111,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        463
+        465
       ]
     ],
     "translation": "Келісімшарт бағасы"
@@ -3380,7 +3380,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        358
+        360
       ]
     ],
     "translation": ""
@@ -3548,15 +3548,15 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        392
+        394
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        412
+        414
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        429
+        431
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -4112,11 +4112,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        430
+        432
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        432
+        434
       ]
     ],
     "translation": "Камера"
@@ -4152,7 +4152,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        375
+        377
       ]
     ],
     "translation": "Карта уақытша қолжетімсіз. Мекенжай іздеуді пайдаланыңыз."
@@ -4240,11 +4240,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        385
+        387
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        484
+        486
       ]
     ],
     "translation": "Санат"
@@ -4392,11 +4392,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        472
+        474
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        489
+        491
       ],
       [
         "screens/RequisitesSettings/useRequisitesSettingsFlow.ts",
@@ -4448,7 +4448,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        488
+        490
       ]
     ],
     "translation": "Байланыс"
@@ -4524,7 +4524,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        318
+        320
       ]
     ],
     "translation": ""
@@ -4624,7 +4624,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        424
+        426
       ]
     ],
     "translation": "Минималды өлшемі 200×200, .jpeg .jpg .heic .png форматтары, 20 МБ дейін"
@@ -4636,7 +4636,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        384
+        386
       ]
     ],
     "translation": "Ең аз 16 таңба"
@@ -4668,7 +4668,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        374
+        376
       ]
     ],
     "translation": "Менің орналасқан жерім"
@@ -4880,7 +4880,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        395
+        397
       ],
       [
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
@@ -5012,7 +5012,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        483
+        485
       ]
     ],
     "translation": "Атауы"
@@ -5040,7 +5040,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        382
+        384
       ]
     ],
     "translation": "Тізім тақырыбы"
@@ -5436,7 +5436,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        396
+        398
       ]
     ],
     "translation": "Санаттар жүктелмеді"
@@ -5500,7 +5500,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        405
+        407
       ]
     ],
     "translation": "Техникалық сипаттамаларды жүктеу сәтсіз аяқталды"
@@ -5512,7 +5512,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        456
+        485
       ]
     ],
     "translation": "БАҚ бөлігін жүктеу сәтсіз аяқталды"
@@ -5524,11 +5524,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        450
+        479
       ],
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        582
+        611
       ]
     ],
     "translation": "Фотосуреттің бір бөлігін жүктеу сәтсіз аяқталды. Сіздің тізіміңіз әлі де сақталады."
@@ -5664,7 +5664,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        218
+        241
       ]
     ],
     "translation": "Тізімді жіберу сәтсіз аяқталды"
@@ -5730,7 +5730,6 @@
     "translation": "Хабар жіберу сәтсіз аяқталды. Әрекетті қайталаңыз."
   },
   "9fDu4F": {
-    "translation": "",
     "message": "Не удалось получить адрес по карте",
     "placeholders": {},
     "comments": [],
@@ -5739,7 +5738,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         215
       ]
-    ]
+    ],
+    "translation": ""
   },
   "/3b1WY": {
     "message": "Не удалось разблокировать пользователя. Попробуйте снова",
@@ -5960,7 +5960,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        421
+        450
       ],
       [
         "screens/Profile/hooks/useProfileCustomText.ts",
@@ -5976,7 +5976,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        420
+        449
       ]
     ],
     "translation": "Кейбір фотосуреттер қолдау көрсетілмейтін пішімде. JPG/PNG/WebP таңдаңыз"
@@ -5988,7 +5988,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        172
+        195
       ]
     ],
     "translation": "Жаңа фотосуреттерді медианы жүктеусіз қосу мүмкін емес"
@@ -6052,11 +6052,11 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        408
+        410
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        500
+        502
       ]
     ],
     "translation": "Жоқ"
@@ -6132,7 +6132,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        403
+        405
       ]
     ],
     "translation": "Сипаттамасы жоқ"
@@ -6292,11 +6292,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        476
+        478
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        491
+        493
       ],
       [
         "screens/RequisitesSettings/useRequisitesSettingsFlow.ts",
@@ -6356,7 +6356,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        436
+        438
       ]
     ],
     "translation": "Мұқаба"
@@ -6368,7 +6368,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        455
+        457
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -6388,19 +6388,19 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        325
+        327
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        330
+        332
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        335
+        337
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        350
+        352
       ]
     ],
     "translation": ""
@@ -6424,7 +6424,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        435
+        437
       ]
     ],
     "translation": "Өңдеу..."
@@ -6516,7 +6516,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        323
+        352
       ]
     ],
     "translation": "Сіздің тізіміңіз модерацияға жіберілді"
@@ -6528,7 +6528,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        293
+        312
       ]
     ],
     "translation": ""
@@ -6540,7 +6540,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        331
+        333
       ]
     ],
     "translation": ""
@@ -6648,7 +6648,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        486
+        488
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -6680,7 +6680,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        443
+        445
       ]
     ],
     "translation": "Тізіміңіздің егжей-тегжейлерін сипаттаңыз"
@@ -7120,7 +7120,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        414
+        416
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
@@ -7388,7 +7388,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        342
+        344
       ]
     ],
     "translation": ""
@@ -7482,7 +7482,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        422
+        424
       ]
     ],
     "translation": "Сіздің алғашқы фотосуретіңіз тізіміңіздің мұқабасында болады. Қайта реттеу үшін сүйреңіз"
@@ -7693,11 +7693,11 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        394
+        396
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        406
+        408
       ],
       [
         "screens/EditContacts/hooks/useEditContactsCustomText.ts",
@@ -7733,10 +7733,22 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        294
+        296
       ]
     ],
     "translation": ""
+  },
+  "iQ1ubQ": {
+    "translation": "",
+    "message": "Повторная отправка объявления…",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        294
+      ]
+    ]
   },
   "vDEvPZ": {
     "message": "Подборки по категориям и рекомендации",
@@ -7761,7 +7773,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        298
+        300
       ]
     ],
     "translation": ""
@@ -7797,11 +7809,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        386
+        388
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        389
+        391
       ],
       [
         "screens/MenuSubcategory/MenuSubcategory.connected.tsx",
@@ -7983,7 +7995,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        372
+        374
       ]
     ],
     "translation": "Мекенжайды іздеу"
@@ -8031,7 +8043,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        393
+        395
       ]
     ],
     "translation": "Санаттарды іздеу…"
@@ -8115,7 +8127,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        410
+        412
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -8283,7 +8295,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        459
+        461
       ]
     ],
     "translation": "Сатып алушы «Келісімшарт бағасы» бөлімін көреді. Бағасы жасырылады."
@@ -8295,7 +8307,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        458
+        460
       ]
     ],
     "translation": "Сатып алушы «Биржаны» көреді. Мәліметтерді сипаттамада көрсетуге болады."
@@ -8307,7 +8319,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        457
+        459
       ]
     ],
     "translation": "Сатып алушы тауарларды тегін беретіндігіңізді көреді. Ешқандай баға талап етілмейді."
@@ -8455,7 +8467,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        492
+        494
       ]
     ],
     "translation": "Satib Realty анықтамасы"
@@ -8815,11 +8827,11 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        411
+        413
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        413
+        415
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
@@ -8900,7 +8912,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        202
+        225
       ]
     ],
     "translation": "Мекенжайды тексеріп, қайталап көріңіз"
@@ -9004,7 +9016,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        503
+        505
       ]
     ],
     "translation": "Қосылымды тексеріп, қайталап көріңіз"
@@ -9771,7 +9783,6 @@
     "translation": "Сервер уақытында жауап бермеді"
   },
   "kCOV31": {
-    "translation": "",
     "message": "Сервис геокодинга временно недоступен (лимит запросов). Точка на карте сохранена. Повторите попытку примерно через час.",
     "placeholders": {},
     "comments": [],
@@ -9780,7 +9791,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         217
       ]
-    ]
+    ],
+    "translation": ""
   },
   "+KbNuC": {
     "message": "Сервис не успел ответить (таймаут шлюза). Нажмите «Обновить» или повторите позже.",
@@ -10029,7 +10041,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        362
+        364
       ]
     ],
     "translation": ""
@@ -10053,19 +10065,19 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        325
+        327
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        330
+        332
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        335
+        337
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        350
+        352
       ]
     ],
     "translation": ""
@@ -10206,7 +10218,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        352
+        354
       ]
     ],
     "translation": ""
@@ -10230,7 +10242,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        326
+        328
       ]
     ],
     "translation": ""
@@ -10479,11 +10491,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        462
+        464
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        501
+        503
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
@@ -10579,7 +10591,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        464
+        466
       ],
       [
         "screens/SignInPassword/SignInPassword.connected.tsx",
@@ -10855,7 +10867,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        434
+        436
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
@@ -11043,7 +11055,7 @@
       ],
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        201
+        224
       ]
     ],
     "translation": "Картадағы мекенжайды енгізіңіз"
@@ -11119,7 +11131,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        383
+        385
       ]
     ],
     "translation": "Тақырыпты енгізіңіз. Бұл сіздің тізіміңіздің тақырыбы."
@@ -11163,7 +11175,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        456
+        458
       ]
     ],
     "translation": "1 дана үшін бағаны көрсетіңіз. Егер нақты баға маңызды болмаса, «Келісімшарт бағасы» түймесін басыңыз."
@@ -11240,7 +11252,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        391
+        393
       ]
     ],
     "translation": "Түсініктеме"
@@ -11252,7 +11264,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        390
+        392
       ]
     ],
     "translation": "Санатты нақтылау"
@@ -11264,7 +11276,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        302
+        304
       ]
     ],
     "translation": ""
@@ -11276,7 +11288,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        311
+        313
       ]
     ],
     "translation": ""
@@ -11341,15 +11353,15 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        301
+        303
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        309
+        311
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        425
+        427
       ]
     ],
     "translation": "Фотосы"
@@ -11377,7 +11389,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
-        325
+        354
       ]
     ],
     "translation": ""
@@ -11393,7 +11405,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        421
+        423
       ]
     ],
     "translation": "Суреттер"
@@ -11457,11 +11469,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        453
+        455
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        487
+        489
       ]
     ],
     "translation": "Бағасы"
@@ -11473,7 +11485,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        460
+        462
       ]
     ],
     "translation": "1 дана бағасы"
@@ -11693,11 +11705,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        474
+        476
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        490
+        492
       ]
     ],
     "translation": "Электрондық пошта"
