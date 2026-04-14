@@ -1,6 +1,6 @@
 import { useLingui } from '@lingui/react';
 import React, { memo, useMemo } from 'react';
-import { SectionList } from 'react-native';
+import { FlatList, SectionList } from 'react-native';
 
 import type { BlockModel, BlocksSectionListProps } from './BlocksSectionList.types';
 
@@ -19,9 +19,41 @@ function BlocksSectionListInner<K extends string>({
   windowSize,
   onEndReached,
   onEndReachedThreshold,
+  useFlatListMode = false,
 }: BlocksSectionListProps<K>) {
   const { i18n } = useLingui();
   const sections = useMemo((): Array<Section<K>> => [{ title: '', data: blocks }], [blocks]);
+  const renderBlock = ({ item }: { item: BlockModel<K> }) => {
+    const renderer = renderers[item.kind];
+    if (!renderer) {
+      if (__DEV__) {
+        console.warn(`[BlocksSectionList] Missing renderer for block kind "${item.kind}" (id: "${item.id}")`);
+      }
+      return null;
+    }
+    return renderer();
+  };
+
+  if (useFlatListMode) {
+    return (
+      <FlatList
+        testID={testID}
+        data={blocks}
+        extraData={i18n.locale}
+        keyExtractor={(item) => item.id}
+        renderItem={renderBlock}
+        showsVerticalScrollIndicator={showsVerticalScrollIndicator}
+        initialNumToRender={initialNumToRender}
+        windowSize={windowSize}
+        contentContainerStyle={contentContainerStyle}
+        ItemSeparatorComponent={null}
+        ListHeaderComponent={listHeader ?? null}
+        ListFooterComponent={listFooter ?? null}
+        onEndReached={onEndReached}
+        onEndReachedThreshold={onEndReachedThreshold}
+      />
+    );
+  }
 
   return (
     <SectionList
@@ -30,7 +62,7 @@ function BlocksSectionListInner<K extends string>({
       extraData={i18n.locale}
       keyExtractor={(item) => item.id}
       renderSectionHeader={() => null}
-      renderItem={({ item }) => renderers[item.kind]?.() ?? null}
+      renderItem={renderBlock}
       stickySectionHeadersEnabled={stickySectionHeadersEnabled}
       showsVerticalScrollIndicator={showsVerticalScrollIndicator}
       initialNumToRender={initialNumToRender}

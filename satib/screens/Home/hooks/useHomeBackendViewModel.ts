@@ -86,6 +86,8 @@ export function useHomeBackendViewModel(copy: HomeBackendCopy): HomeBackendViewM
         featured: showFeatured ? adsData.status.featured : HIDDEN_BLOCK_STATUS,
         accordion: showAccordion ? adsData.status.accordion : HIDDEN_BLOCK_STATUS,
         recommendations: showRecommendations ? adsData.status.recommendations : HIDDEN_BLOCK_STATUS,
+        reels: HIDDEN_BLOCK_STATUS,
+        promoSlot: HIDDEN_BLOCK_STATUS,
       },
     }),
     [

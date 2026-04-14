@@ -84,6 +84,8 @@ export type HomeBackendViewModelResult = {
     featured: HomeBlockStatus;
     accordion: HomeBlockStatus;
     recommendations: HomeBlockStatus;
+    reels: HomeBlockStatus;
+    promoSlot: HomeBlockStatus;
   };
 };
 

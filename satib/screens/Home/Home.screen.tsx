@@ -99,6 +99,7 @@ export function HomeView({
           <BlocksSectionList
             testID='home-main-section-list'
             blocks={blocks}
+            useFlatListMode
             contentContainerStyle={styles.listContent}
             stickySectionHeadersEnabled={false}
             showsVerticalScrollIndicator={false}

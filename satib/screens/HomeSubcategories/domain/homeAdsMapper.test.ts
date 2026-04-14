@@ -39,6 +39,122 @@ describe('mapAdToHomeItem', () => {
     expect(item.subtitle).toBe('Ташкент');
   });
 
+  it('builds fixed/negotiable/free/exchange prices via listingDisplay factory', () => {
+    const fixedAd: AdListItemDto = {
+      id: 'fixed-1',
+      status: 'ACTIVE',
+      paidStatus: [],
+      price: 1250000,
+      currency: 'UZS',
+    };
+    const negotiableAd: AdListItemDto = {
+      id: 'negotiable-1',
+      status: 'ACTIVE',
+      paidStatus: [],
+      isNegotiable: true,
+    };
+    const freeAd: AdListItemDto = {
+      id: 'free-1',
+      status: 'ACTIVE',
+      paidStatus: [],
+      isFree: true,
+    };
+    const exchangeAd: AdListItemDto = {
+      id: 'exchange-1',
+      status: 'ACTIVE',
+      paidStatus: [],
+      isExchange: true,
+    };
+
+    const fixed = mapAdToHomeItem(fixedAd, 0, copy);
+    const negotiable = mapAdToHomeItem(negotiableAd, 0, copy);
+    const free = mapAdToHomeItem(freeAd, 0, copy);
+    const exchange = mapAdToHomeItem(exchangeAd, 0, copy);
+
+    expect(fixed.priceKind).toBe('fixed');
+    expect(fixed.priceText).toMatch(/сум/i);
+
+    expect(negotiable.priceKind).toBe('negotiable');
+    expect(negotiable.priceText).toBe(copy.negotiablePriceLabel);
+
+    expect(free.priceKind).toBe('free');
+    expect(free.priceText).toBe(copy.freePriceLabel);
+
+    expect(exchange.priceKind).toBe('exchange');
+    expect(exchange.priceText).toBe(copy.exchangePriceLabel);
+  });
+
+  it('builds addressText with factory fallback order', () => {
+    const ad: AdListItemDto = {
+      id: 'address-fallback',
+      status: 'ACTIVE',
+      paidStatus: [],
+      city_name: 'Ташкент',
+      region_name: 'Юнусабад',
+      addressRaw: '',
+      address: '',
+    };
+
+    const item = mapAdToHomeItem(ad, 0, copy);
+
+    expect(item.addressText).toBe('Ташкент, Юнусабад');
+    expect(item.subtitle).toBe('Ташкент, Юнусабад');
+  });
+
+  it('keeps first image in legacy image and full list in images', () => {
+    const ad: AdListItemDto = {
+      id: 'many-photos',
+      status: 'ACTIVE',
+      paidStatus: [],
+      photos: [
+        { id: 'p1', position: 0, url: 'https://cdn.example.com/1.jpg' },
+        { id: 'p2', position: 1, url: 'https://cdn.example.com/2.jpg' },
+        { id: 'p3', position: 2, url: 'https://cdn.example.com/3.jpg' },
+      ],
+    };
+
+    const item = mapAdToHomeItem(ad, 0, copy);
+
+    expect(item.images).toHaveLength(3);
+    expect(item.image).toEqual(item.images?.[0]);
+  });
+
+  it('uses previewUrl when photos are empty or invalid', () => {
+    const ad: AdListItemDto = {
+      id: 'preview-fallback',
+      status: 'ACTIVE',
+      paidStatus: [],
+      photos: [
+        { id: 'p1', position: 0, url: '   ' },
+        { id: 'p2', position: 1 },
+      ],
+      previewUrl: 'https://cdn.example.com/preview.jpg',
+    };
+
+    const item = mapAdToHomeItem(ad, 0, copy);
+
+    expect(item.images).toEqual([{ uri: 'https://cdn.example.com/preview.jpg' }]);
+    expect(item.image).toEqual({ uri: 'https://cdn.example.com/preview.jpg' });
+  });
+
+  it('returns undefined images when no valid sources exist', () => {
+    const ad: AdListItemDto = {
+      id: 'no-images',
+      status: 'ACTIVE',
+      paidStatus: [],
+      photos: [
+        { id: 'p1', position: 0, url: '' },
+        { id: 'p2', position: 1, url: '   ' },
+      ],
+      previewUrl: '   ',
+    };
+
+    const item = mapAdToHomeItem(ad, 0, copy);
+
+    expect(item.images).toBeUndefined();
+    expect(item.image).toBeUndefined();
+  });
+
   it('keeps only currently active paidStatus intervals', () => {
     const nowIso = '2026-04-14T10:00:00.000Z';
     jest.spyOn(Date, 'now').mockReturnValue(new Date(nowIso).getTime());
@@ -94,5 +210,18 @@ describe('mapAdToHomeItem', () => {
 
     expect(item.promotionCodes).toEqual(['TOP', 'URGENT']);
     expect(item.badge).toBe('Срочно');
+  });
+
+  it('returns undefined price fields when dto has no price signals', () => {
+    const ad: AdListItemDto = {
+      id: 'missing-price',
+      status: 'ACTIVE',
+      paidStatus: [],
+    };
+
+    const item = mapAdToHomeItem(ad, 0, copy);
+
+    expect(item.priceKind).toBeUndefined();
+    expect(item.priceText).toBeUndefined();
   });
 });

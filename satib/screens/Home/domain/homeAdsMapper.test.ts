@@ -104,7 +104,7 @@ describe('mapAdToHomeItem', () => {
     expect(item.promotionToneKey).toBe('caution');
   });
 
-  it('maps subtitle from category when address fields are missing', () => {
+  it('uses standardized address fallback when location fields are missing', () => {
     const ad: AdListItemDto = {
       id: '42',
       status: 'ACTIVE',
@@ -115,7 +115,7 @@ describe('mapAdToHomeItem', () => {
       category: 'Электроника',
     };
     const item = mapAdToHomeItem(ad, 0, copy);
-    expect(item.subtitle).toBe('Электроника');
+    expect(item.subtitle).toBe('Адрес не указан');
   });
 
   it('falls back to previewUrl when first photo url is empty', () => {

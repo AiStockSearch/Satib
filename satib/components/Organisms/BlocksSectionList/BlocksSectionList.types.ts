@@ -1,5 +1,5 @@
 import type React from 'react';
-import type { SectionListProps, StyleProp, ViewStyle } from 'react-native';
+import type { FlatListProps, SectionListProps, StyleProp, ViewStyle } from 'react-native';
 
 export type BlockModel<K extends string> = {
   id: string;
@@ -17,15 +17,18 @@ export type BlocksSectionListProps<K extends string> = {
   listHeader?: React.ReactElement | null;
   listFooter?: React.ReactElement | null;
 
-  /** Proxy props to SectionList. */
+  /** Proxy props to list container (SectionList/FlatList). */
   contentContainerStyle?: StyleProp<ViewStyle>;
   stickySectionHeadersEnabled?: boolean;
   showsVerticalScrollIndicator?: boolean;
   initialNumToRender?: number;
   windowSize?: number;
+  useFlatListMode?: boolean;
 
   /** Advanced: pass-through for rare cases. */
-  onEndReached?: SectionListProps<BlockModel<K>>['onEndReached'];
-  onEndReachedThreshold?: SectionListProps<BlockModel<K>>['onEndReachedThreshold'];
+  onEndReached?: SectionListProps<BlockModel<K>>['onEndReached'] | FlatListProps<BlockModel<K>>['onEndReached'];
+  onEndReachedThreshold?:
+    | SectionListProps<BlockModel<K>>['onEndReachedThreshold']
+    | FlatListProps<BlockModel<K>>['onEndReachedThreshold'];
 };
 

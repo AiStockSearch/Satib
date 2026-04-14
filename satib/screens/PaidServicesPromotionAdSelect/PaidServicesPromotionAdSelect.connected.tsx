@@ -26,9 +26,9 @@ import type { PaidServicesStackParamList } from '@/screens/PaidServices/flow/Pai
 import { useAdvertisementMyAdsPagination } from '@/screens/advertisement-screen/hooks/useAdvertisementMyAdsPagination';
 import { buildAdvertisementFallbackCatalogItem } from '@/screens/advertisement-screen/advertisementCardStatusSpec';
 
-import type { PromotionAdSelectItem } from './domain/promotionAdSelectVm';
-import { buildPaidServicesPromotionAdSelectVm } from './domain/promotionAdSelectVm';
-import { createPromotionAdSelectionHandlers } from './flow/promotionAdSelectionHandlers';
+import type { PromotionAdSelectItem } from './domain';
+import { buildPaidServicesPromotionAdSelectVm } from './domain';
+import { createPromotionAdSelectionHandlers } from './flow';
 
 import { PaidServicesPromotionAdSelectView } from './PaidServicesPromotionAdSelect.screen';
 import { buildAppliedCalculatorRowsVm } from '../PaidServicesPromotion/PaidServicesPromotion.config';

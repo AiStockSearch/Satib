@@ -1,12 +1,28 @@
 # Decision Log
 
-**Updated**: 2026-04-14 (`/rnd` home-performance-audit-2026-04-14; ранее — /reflect paid-services-business-logic-review-2026-04-14)  
+**Updated**: 2026-04-14 (`/reflect` listing-display-factories-rollout-home-subcategories-favorites-2026-04-14; ранее — /rnd home-performance-audit-2026-04-14)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
 ### ADR (2026-04-14) — `paid-services-business-logic-review-2026-04-14`
 
 - **[ADR-20260414-paid-services-business-logic-review](decisions/adr-20260414-paid-services-business-logic-review.md)** — закреплён flow-root observability baseline для `PaidServices`: lifecycle events `paid_services_flow.open/close` в `PaidServicesFlowStack` как обязательный минимум business-logic hardening.
+
+### ADR (2026-04-14) — `listing-display-factories-rollout-home-subcategories-favorites-2026-04-14`
+
+- **[ADR-20260414-listing-display-factories-rollout-home-subcategories-favorites](decisions/adr-20260414-listing-display-factories-rollout-home-subcategories-favorites.md)** — закреплён инкрементальный rollout unified `listingDisplay` factories (`price/address/tone`) в `HomeSubcategories` и `Favorites` с backward-compatible VM shim (`images[]`, `addressText`, `promotionToneKey` + legacy fields).
+
+### R&D (2026-04-14) — `listing-display-factories-rollout-home-subcategories-favorites-2026-04-14`
+
+- **2026-04-14** | `rnd-listing-display-factories-rollout-home-subcategories-favorites-2026-04-14.md` | Сравнены локальные mapper helpers, массовый full-refactor и staged rollout; выбран Option 2 — централизованные domain factories + инкрементальная миграция с контрактной совместимостью.
+
+### Reflection (2026-04-14) — `listing-display-factories-rollout-home-subcategories-favorites-2026-04-14`
+
+- **Reflection:** `memory-bank/reflection/reflection-listing-display-factories-rollout-home-subcategories-favorites-2026-04-14.md` — зафиксирован Wave-2 rollout `listingDisplay` для `HomeSubcategories/Favorites`, test hardening и follow-up backlog (`fixture matrix`, `factories init policy`). **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-listing-display-factories-rollout-home-subcategories-favorites-2026-04-14.md`.
+
+### Archive (2026-04-14) — `listing-display-factories-rollout-home-subcategories-favorites-2026-04-14`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-14T1905-listing-display-factories-rollout-home-subcategories-favorites-2026-04-14/README.md` — Wave-2 rollout unified `listingDisplay` factories для `HomeSubcategories/Favorites`, snapshots reflection/ADR/R&D/cursor/tasks/progress, verify tests green.
 
 ### R&D (2026-04-14) — `paid-services-business-logic-review-2026-04-14`
 
@@ -1375,6 +1391,12 @@
 
 - `rnd-paid-services-packages-i18n-plurals-2026-04-14.md` | `PaidServicesPackages`: рекомендован Option 3 — Lingui ICU plural с хранением plural-шаблонов в JSON-каталогах вместо ручного switch-перечисления.
 - `adr-20260414-home-subcategories-favorites-feature-flags-card-tap.md` — принято решение по гибридному UX-hardening: feature flags для visibility (`reels/promoSlot`), parity helper для двухрядных сеток и root-only card tap с изолированным favorite action.
+
+---
+
+## 2026-04-15
+
+- `rnd-home-global-pattern-isolation-2026-04-15.md` | `Home`: рекомендован Option 2 — selective extraction в global layer только зрелых паттернов (visibility/renderer/perf/navigation contracts), без полного platform DSL.
 
 ---
 

@@ -60,10 +60,10 @@ const HomeOfferCardGridBase = memo(function HomeOfferCardGrid({
         backgroundColor: colors.homeOfferGridImagePlaceholderBg,
       },
       subtitleColor: {
-        color: '#969DA3',
+        color: colors.foregroundSubdued,
       },
       titleColor: {
-        color: '#4CB1F3',
+        color: colors.foregroundRegular,
       },
     });
   }, [
@@ -83,13 +83,8 @@ const HomeOfferCardGridBase = memo(function HomeOfferCardGrid({
   );
 
   const priceLine = useMemo(() => {
-    const raw = (item.priceText ?? '').trim();
-    if (!raw) return '';
-    if (item.priceKind && item.priceKind !== 'fixed') return raw;
-    const currency = (item.currencyCode ?? '').trim();
-    if (!currency) return raw;
-    return `${raw} ${currency}`;
-  }, [item.currencyCode, item.priceKind, item.priceText]);
+    return (item.priceText ?? '').trim();
+  }, [item.priceText]);
 
   const subtitleText = (item.subtitle ?? '').trim();
 

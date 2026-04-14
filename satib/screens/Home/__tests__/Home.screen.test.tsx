@@ -1,5 +1,6 @@
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
+import { FlatList, SectionList } from 'react-native';
 
 jest.mock('react-native-reanimated', () => {
   const { View } = require('react-native');
@@ -130,14 +131,14 @@ const baseFeaturedMarketingPlaceholder: HomeViewProps['featuredMarketingPlacehol
 };
 
 function renderHomeView(
-  overrides: Partial<Omit<HomeViewProps, 'vm' | 'onPressItem' | 'onPressCategory' | 'appHeaderRightActions'>> = {},
+  overrides: Partial<Omit<HomeViewProps, 'onPressItem' | 'onPressCategory' | 'appHeaderRightActions'>> = {},
   onPressItem = jest.fn(),
   onPressCategory = jest.fn()
 ) {
   return render(
     <LinguiProvider>
       <HomeView
-        vm={minimalVm}
+        vm={overrides.vm ?? minimalVm}
         copy={overrides.copy ?? baseCopy}
         headerCopy={overrides.headerCopy ?? baseHeaderCopy}
         searchQuery={overrides.searchQuery ?? ''}
@@ -172,6 +173,13 @@ describe('HomeView (Home.screen)', () => {
     expect(getByTestId('home-accordion-block')).toBeTruthy();
     expect(getByTestId('home-featured-horizontal')).toBeTruthy();
     expect(getByTestId('home-main-section-list')).toBeTruthy();
+  });
+
+  it('renders home blocks list in flat mode', () => {
+    const { UNSAFE_getByType, UNSAFE_queryByType } = renderHomeView();
+
+    expect(UNSAFE_getByType(FlatList)).toBeTruthy();
+    expect(UNSAFE_queryByType(SectionList)).toBeNull();
   });
 
   it('shows fullscreen loader during initial loading', () => {

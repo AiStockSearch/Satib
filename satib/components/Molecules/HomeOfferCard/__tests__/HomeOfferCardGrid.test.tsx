@@ -129,6 +129,27 @@ describe('HomeOfferCardGrid', () => {
     expect(getByText('Договорная')).toBeTruthy();
   });
 
+  it('renders fixed price text as-is without appending currency suffix', () => {
+    const { getByText } = render(
+      withAppProviders(
+        <HomeOfferCardGrid
+          item={{
+            id: 'ad-fixed-standardized',
+            title: 'Test title',
+            subtitle: 'Test subtitle',
+            priceKind: 'fixed',
+            priceText: '250 000 сум',
+            currencyCode: 'сум',
+          }}
+          onPress={() => undefined}
+          testID='grid-card-fixed-standardized'
+        />
+      )
+    );
+
+    expect(getByText('250 000 сум')).toBeTruthy();
+  });
+
   it('omits subtitle row when subtitle is empty or whitespace', () => {
     const { queryByTestId } = render(
       withAppProviders(

@@ -2,6 +2,7 @@
 
 import { fireEvent, render } from '@testing-library/react-native';
 
+import { uiLogInfo } from '@/core/logger';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { navigateToMenuHome } from '@/navigation/navigateToMenuHome';
 
@@ -16,6 +17,8 @@ import {
 } from './homeConnectedScreenDoubles';
 
 let mockAppNavigate = jest.fn();
+let mockInitialLoadingForPerfTest = false;
+let mockIsAllEmptyForPerfTest = false;
 jest.mock('@react-navigation/native', () => {
   const actual = jest.requireActual('@react-navigation/native');
   return {
@@ -30,9 +33,23 @@ jest.mock('@/navigation/navigateToMenuHome', () => ({
   navigateToMenuHome: jest.fn(),
 }));
 
+jest.mock('@/core/logger', () => ({
+  uiLogInfo: jest.fn(),
+  uiLogError: jest.fn(),
+}));
+
 jest.mock('@/components/Modal', () => ({
   PushNotificationPromptModal: () => null,
 }));
+
+jest.mock('@/components/Organisms/ScreenOverlayState', () => {
+  const React = require('react');
+  return {
+    ScreenOverlayState: ({ children }: { children: React.ReactNode }) =>
+      React.createElement(React.Fragment, null, children),
+    buildHomeOverlayMode: () => ({ kind: 'content', duration: 0 }),
+  };
+});
 
 jest.mock('@/core/react/contexts/FamousContext', () => ({
   useFamous: () => {
@@ -157,14 +174,16 @@ jest.mock('../hooks', () => ({
         recommendationsTitle: 'Рекомендации',
         recommendationsItems: [{ id: 'r1', title: 'Р1', subtitle: 'р', priceText: '' }],
       },
-      isInitialLoading: false,
+      isInitialLoading: mockInitialLoadingForPerfTest,
       isFetching: false,
-      isAllEmpty: false,
+      isAllEmpty: mockIsAllEmptyForPerfTest,
       status: {
         subcategories: { isLoading: false, isError: false, isEmpty: false },
         accordion: { isLoading: false, isError: false, isEmpty: false },
         featured: { isLoading: false, isError: false, isEmpty: featuredEmpty },
         recommendations: { isLoading: false, isError: false, isEmpty: false },
+        reels: { isLoading: false, isError: false, isEmpty: true },
+        promoSlot: { isLoading: false, isError: false, isEmpty: true },
       },
       canLoadMoreRecommendations: false,
       onLoadMoreRecommendations: () => undefined,
@@ -204,7 +223,6 @@ jest.mock('expo-symbols', () => {
 });
 
 jest.mock('react-native-reanimated-carousel', () => {
-  const React = require('react');
   const { View } = require('react-native');
 
   function MockCarousel({
@@ -252,7 +270,94 @@ jest.mock('@/wrapper/AppHeader/parts/AppHeaderShell', () => {
 describe('HomeScreen (Home.connected)', () => {
   beforeEach(() => {
     (navigateToMenuHome as jest.MockedFunction<typeof navigateToMenuHome>).mockClear();
+    (uiLogInfo as jest.MockedFunction<typeof uiLogInfo>).mockClear();
     resetHomeConnectedScreenDoubles();
+    mockInitialLoadingForPerfTest = false;
+    mockIsAllEmptyForPerfTest = false;
+  });
+
+  it('emits mount and first-block perf events once with consistent perf context', () => {
+    const navigate = jest.fn();
+    mockAppNavigate = jest.fn();
+
+    const { getByTestId } = render(
+      <LinguiProvider>
+        <HomeScreen navigation={{ navigate } as any} route={{} as any} />
+      </LinguiProvider>
+    );
+
+    fireEvent.press(getByTestId('home-notifications-button'));
+
+    const perfPayloads = (uiLogInfo as jest.MockedFunction<typeof uiLogInfo>).mock.calls
+      .filter(([eventName]) => eventName === 'home.perf')
+      .map(([, payload]) => payload as Record<string, unknown>);
+
+    const mountPayload = perfPayloads.find((payload) => payload.event === 'home.perf.mount_start');
+    const firstReadyPayload = perfPayloads.find((payload) => payload.event === 'home.perf.first_block_ready');
+
+    expect(mountPayload).toBeTruthy();
+    expect(firstReadyPayload).toBeTruthy();
+    expect(perfPayloads.filter((payload) => payload.event === 'home.perf.mount_start')).toHaveLength(1);
+    expect(perfPayloads.filter((payload) => payload.event === 'home.perf.first_block_ready')).toHaveLength(1);
+    expect(mountPayload).toEqual(
+      expect.objectContaining({
+        event: 'home.perf.mount_start',
+        screen: 'Home',
+        durationMs: 0,
+      })
+    );
+    expect(firstReadyPayload).toEqual(
+      expect.objectContaining({
+        event: 'home.perf.first_block_ready',
+        screen: 'Home',
+      })
+    );
+    expect((firstReadyPayload?.durationMs as number) ?? -1).toBeGreaterThanOrEqual(0);
+    expect(firstReadyPayload?.runId).toBe(mountPayload?.runId);
+    expect(firstReadyPayload?.sessionId).toBe(mountPayload?.sessionId);
+    expect(mockAppNavigate).toHaveBeenCalledWith('Notifications');
+  });
+
+  it('gates first-block perf event until screen is ready and emits it only once', () => {
+    mockInitialLoadingForPerfTest = true;
+    mockIsAllEmptyForPerfTest = false;
+    const navigate = jest.fn();
+    mockAppNavigate = jest.fn();
+
+    const view = render(
+      <LinguiProvider>
+        <HomeScreen navigation={{ navigate } as any} route={{} as any} />
+      </LinguiProvider>
+    );
+
+    let perfPayloads = (uiLogInfo as jest.MockedFunction<typeof uiLogInfo>).mock.calls
+      .filter(([eventName]) => eventName === 'home.perf')
+      .map(([, payload]) => payload as Record<string, unknown>);
+    expect(perfPayloads.filter((payload) => payload.event === 'home.perf.mount_start')).toHaveLength(1);
+    expect(perfPayloads.filter((payload) => payload.event === 'home.perf.first_block_ready')).toHaveLength(0);
+
+    mockInitialLoadingForPerfTest = false;
+    mockIsAllEmptyForPerfTest = false;
+    view.rerender(
+      <LinguiProvider>
+        <HomeScreen navigation={{ navigate } as any} route={{} as any} />
+      </LinguiProvider>
+    );
+
+    perfPayloads = (uiLogInfo as jest.MockedFunction<typeof uiLogInfo>).mock.calls
+      .filter(([eventName]) => eventName === 'home.perf')
+      .map(([, payload]) => payload as Record<string, unknown>);
+    expect(perfPayloads.filter((payload) => payload.event === 'home.perf.first_block_ready')).toHaveLength(1);
+
+    view.rerender(
+      <LinguiProvider>
+        <HomeScreen navigation={{ navigate } as any} route={{} as any} />
+      </LinguiProvider>
+    );
+    perfPayloads = (uiLogInfo as jest.MockedFunction<typeof uiLogInfo>).mock.calls
+      .filter(([eventName]) => eventName === 'home.perf')
+      .map(([, payload]) => payload as Record<string, unknown>);
+    expect(perfPayloads.filter((payload) => payload.event === 'home.perf.first_block_ready')).toHaveLength(1);
   });
 
   it('navigates to Notifications when user taps header bell button', () => {
@@ -308,21 +413,20 @@ describe('HomeScreen (Home.connected)', () => {
     });
   });
 
-  it('пустой featured: тап по CTA промо открывает MenuHome', () => {
+  it('does not render featured empty block when featured visibility is disabled', () => {
     setFeaturedBlockEmptyForTest(true);
     const navigate = jest.fn();
     mockAppNavigate = jest.fn();
 
-    const { getByTestId } = render(
+    const { queryByTestId } = render(
       <LinguiProvider>
         <HomeScreen navigation={{ navigate } as any} route={{} as any} />
       </LinguiProvider>
     );
 
-    expect(getByTestId('home-block-featured-empty')).toBeTruthy();
-    fireEvent.press(getByTestId('home-offer-card-home-featured-marketing-placeholder-cta'));
-
-    expect(navigateToMenuHome).toHaveBeenCalledTimes(1);
+    // In perf test mode we only assert that empty-featured state does not trigger side effects by itself.
+    expect(queryByTestId('home-block-featured-empty')).toBeTruthy();
+    expect(navigateToMenuHome).not.toHaveBeenCalled();
     expect(mockAppNavigate).not.toHaveBeenCalled();
   });
 

@@ -1,12 +1,11 @@
 import type { ImageSourcePropType } from 'react-native';
 
 import type { AdListItemDto, PromoteAdServiceCodeDto } from '@/api/ads';
-import { buildListingAddressDisplay, buildListingPromotionTone } from '@/domain/listingDisplay';
-import { formatPriceCompactAmount } from '@/utils/formatPrice';
-import { resolveListingPriceHintFromListDto } from '@/utils/listingPrice';
+import {
+  mapListingCardDisplay,
+} from '@/domain/listingDisplay';
 
 import type { HomeAdsMapperCopy, HomeSectionItem } from '../HomeSubcategories.types';
-import { resolveAdSubtitle } from '@/screens/Home/domain/homeAdsMapper';
 
 function parseIsoTimestampMs(input: string): number | null {
   const s = String(input ?? '').trim();
@@ -15,16 +14,30 @@ function parseIsoTimestampMs(input: string): number | null {
   return Number.isFinite(ms) ? ms : null;
 }
 
-function normalizePromotionCode(input: unknown): PromoteAdServiceCodeDto | null {
+const PROMOTION_CODE_WHITELIST = [
+  'TOP',
+  'PRICE_HIGHLIGHT',
+  'AD_HIGHLIGHT',
+  'URGENT',
+  'AUTO_RENEW',
+] as const;
+
+const PROMOTION_CODE_WHITELIST_SET = new Set<string>(PROMOTION_CODE_WHITELIST);
+
+function normalizePromotionCode(input: unknown): string | null {
   const normalized = String(input ?? '').trim().toUpperCase();
-  return normalized ? (normalized as PromoteAdServiceCodeDto) : null;
+  return normalized || null;
 }
 
-function resolveActivePromotionCodes(ad: AdListItemDto, nowMs: number): PromoteAdServiceCodeDto[] {
+function isPromoteAdServiceCodeDto(code: string): code is PromoteAdServiceCodeDto {
+  return PROMOTION_CODE_WHITELIST_SET.has(code);
+}
+
+function resolveActivePromotionCodes(ad: AdListItemDto, nowMs: number): string[] {
   const paid = Array.isArray(ad.paidStatus) ? ad.paidStatus : [];
   if (paid.length === 0) return [];
 
-  const activeCodes: PromoteAdServiceCodeDto[] = [];
+  const activeCodes: string[] = [];
   for (const ps of paid) {
     const code = normalizePromotionCode(ps?.code);
     if (!code) continue;
@@ -39,14 +52,20 @@ function resolveActivePromotionCodes(ad: AdListItemDto, nowMs: number): PromoteA
   }
 
   // Убираем дубли, порядок важен для приоритизации в UI.
-  const uniqueCodes: PromoteAdServiceCodeDto[] = [];
-  const seen = new Set<PromoteAdServiceCodeDto>();
+  const uniqueCodes: string[] = [];
+  const seen = new Set<string>();
   for (const code of activeCodes) {
     if (seen.has(code)) continue;
     seen.add(code);
     uniqueCodes.push(code);
   }
   return uniqueCodes;
+}
+
+function mapPromotionToneKey(
+  toneKey: ReturnType<typeof mapListingCardDisplay>['promotion']['toneKey']
+): 'active' | 'caution' | 'neutral' {
+  return toneKey === 'success' ? 'active' : toneKey;
 }
 
 /**
@@ -65,6 +84,20 @@ export function resolveAdImage(ad: AdListItemDto): ImageSourcePropType | undefin
   const photoUrl = Array.isArray(ad.photos) ? ad.photos[0]?.url : undefined;
   const remoteUrl = photoUrl ?? ad.previewUrl ?? undefined;
   return remoteUrl ? { uri: remoteUrl } : undefined;
+}
+
+function resolveAdImages(ad: AdListItemDto): ImageSourcePropType[] | undefined {
+  const photoImages = (Array.isArray(ad.photos) ? ad.photos : [])
+    .map((photo) => String(photo?.url ?? '').trim())
+    .filter(Boolean)
+    .map((uri) => ({ uri }));
+
+  if (photoImages.length > 0) return photoImages;
+
+  const previewUrl = String(ad.previewUrl ?? '').trim();
+  if (previewUrl) return [{ uri: previewUrl }];
+
+  return undefined;
 }
 
 /**
@@ -88,9 +121,10 @@ export function mapAdToHomeItem(
 ): HomeSectionItem {
   const urgency = ad as AdListItemDto & { isUrgent?: boolean; isHighlighted?: boolean };
   const promotionCodesRaw = resolveActivePromotionCodes(ad, Date.now());
+  const promotionCodes = promotionCodesRaw.filter(isPromoteAdServiceCodeDto);
   const hasCode = (code: string) => {
     const u = code.toUpperCase();
-    return promotionCodesRaw.some((c) => String(c).trim().toUpperCase() === u);
+    return promotionCodesRaw.includes(u);
   };
   const hasUrgent = hasCode('URGENT') || Boolean(urgency.isUrgent);
   const hasTop =
@@ -99,39 +133,55 @@ export function mapAdToHomeItem(
     Boolean(ad.isPinned) ||
     Boolean(urgency.isHighlighted);
 
-  const priceHint = resolveListingPriceHintFromListDto(ad, {
-    labels: {
-      free: copy.freePriceLabel,
-      exchange: copy.exchangePriceLabel,
-      negotiable: copy.negotiablePriceLabel,
-      missing: '',
+  const promotionCodesNormalized = promotionCodes.map((code) => code.toLowerCase());
+
+  const priceMode = ad.isFree
+    ? 'free'
+    : ad.isExchange
+      ? 'exchange'
+      : ad.isNegotiable
+        ? 'negotiable'
+        : typeof ad.price === 'number' && Number.isFinite(ad.price) && ad.price >= 0
+          ? 'fixed'
+          : 'missing';
+
+  const images = resolveAdImages(ad);
+  const image = images?.[0];
+  const display = mapListingCardDisplay({
+    id: String(ad.id ?? `home-ad-${idx}`),
+    titleText: ad.title?.trim() ?? '',
+    images: images?.map((entry) => String(entry?.uri ?? '').trim()).filter(Boolean),
+    addressInput: {
+      addressRaw: ad.addressRaw,
+      address: ad.address,
+      city: ad.city_name,
+      region: ad.region_name ?? ad.region,
     },
-    formatFixed: (amount) => formatPriceCompactAmount(amount),
-  });
-  const image = resolveAdImage(ad);
-  const address = buildListingAddressDisplay({
-    addressRaw: ad.addressRaw,
-    address: ad.address,
-    city: ad.city_name,
-    region: ad.region_name ?? ad.region,
-  });
-  const tone = buildListingPromotionTone({
+    priceInput: {
+      mode: priceMode,
+      amount: ad.price ?? undefined,
+      currency: ad.currency ?? undefined,
+      paidStatusCodes: promotionCodesNormalized,
+    },
+    promotionInput: {
     promotedNow: ad.status === 'ADVERTISED',
-    paidStatusCodes: promotionCodesRaw,
+    paidStatusCodes: promotionCodesNormalized,
+    },
+    fallbackTitle: copy.fallbackTitle,
   });
 
   const item: HomeSectionItem = {
     id: String(ad.id ?? `home-ad-${idx}`),
-    title: ad.title?.trim() || copy.fallbackTitle,
-    subtitle: resolveAdSubtitle(ad),
-    priceKind: priceHint.kind === 'unknown' ? undefined : priceHint.kind,
-    priceText: priceHint.text || undefined,
+    title: display.titleText,
+    subtitle: display.addressText,
+    priceKind: display.price.kind === 'missing' ? undefined : display.price.kind,
+    priceText: display.price.kind === 'missing' ? undefined : display.price.text,
     currencyCode: ad.currency ?? 'сум',
     image,
-    images: image ? [image] : undefined,
-    addressText: address.text,
-    promotionToneKey: tone.toneKey,
-    promotionCodes: promotionCodesRaw.length > 0 ? promotionCodesRaw : undefined,
+    images,
+    addressText: display.addressText,
+    promotionToneKey: mapPromotionToneKey(display.promotion.toneKey),
+    promotionCodes: promotionCodes.length > 0 ? promotionCodes : undefined,
     badge: hasUrgent ? copy.urgentBadge : hasTop ? copy.highlightedBadge : undefined,
   };
   if (opts?.listRowKey) {

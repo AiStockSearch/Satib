@@ -55,6 +55,39 @@
 - [x] R&D: `memory-bank/creative/rnd-listing-price-presentation-factory-2026-04-14.md`
 - [x] Conclusion: Option 2 — rollout `listingDisplay` factories to `HomeSubcategories` + `Favorites` with backward-compatible VM (`images[]`, `addressText`, `promotionToneKey` + legacy shim fields).
 
+## R&D complete (2026-04-15) — `home-global-pattern-isolation-2026-04-15`
+
+- [x] R&D: `memory-bank/creative/rnd-home-global-pattern-isolation-2026-04-15.md`
+- [x] Conclusion: Option 2 — selective global extraction для зрелых Home паттернов (`block visibility contract`, `renderer map contract`, `perf event builder`, `navigation-as-API boundary`) без full platform DSL.
+
+## Reflect complete (2026-04-14) — `listing-display-factories-rollout-home-subcategories-favorites-2026-04-14`
+
+- [x] Reflection: `memory-bank/reflection/reflection-listing-display-factories-rollout-home-subcategories-favorites-2026-04-14.md`
+- [x] ADR: `memory-bank/decisions/adr-20260414-listing-display-factories-rollout-home-subcategories-favorites.md`
+- [x] R&D: `memory-bank/creative/rnd-listing-display-factories-rollout-home-subcategories-favorites-2026-04-14.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-listing-display-factories-rollout-home-subcategories-favorites-2026-04-14.md`
+- [x] Debrief sync: `activeContext.md`, `progress.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **HomeSubcategories/Favorites display-state fixture matrix** — добавить fixture matrix для `multi-image`, `missing-price`, `tone(active/caution/neutral)` и smoke coverage в тестах/CI. `scope: tests|mobile` `[discovered-by: reflect 2026-04-14]`
+- [ ] **Factories initialization policy alignment (`connected` vs `mapper`)** — формализовать единый policy и checklist-критерии для следующих rollout-волн, чтобы исключить архитектурный дрейф. `scope: shared|process|dx` `[discovered-by: reflect 2026-04-14]`
+
+## Archive complete (2026-04-14) — `listing-display-factories-rollout-home-subcategories-favorites-2026-04-14`
+
+- [x] Archive README: `memory-bank/archive/2026-04-14T1905-listing-display-factories-rollout-home-subcategories-favorites-2026-04-14/README.md`
+- [x] Snapshot copies: reflection / ADR / R&D / cursor proposal / tasks excerpt / progress excerpt
+- [x] Tests verified before archive:
+  - `pnpm --dir satib test --watchman=false screens/Home/domain/__tests__/homeAdsMapper.displayParity.test.ts screens/HomeSubcategories/domain/__tests__/homeAdsMapper.displayParity.test.ts screens/Favorites/domain/__tests__/favoritesDisplayMapping.parity.test.ts` (3 suites, 18 tests, pass)
+  - `pnpm --dir satib test --watchman=false screens/HomeSubcategories/__tests__/Home.connected.test.tsx` (1 suite, 9 tests, pass)
+  - `pnpm --dir satib test --watchman=false screens/Favorites/Favorites.integration.test.tsx` (1 suite, 2 tests, pass)
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: archive)
+
+- [ ] **[priority: medium] Display fixture CI smoke target (`HomeSubcategories` + `Favorites`)** — добавить CI smoke прогон display-state fixture matrix для раннего детекта regressions карточек. `scope: tests|dx` `[discovered-by: archive 2026-04-14]`
+- [ ] **[priority: low] Tone mapping contract guard (`success -> active`)** — добавить контрактный тест/правило для явной фиксации текущего mapping и сигнализации при смене дизайн-семантики. `scope: tests|mobile|shared` `[discovered-by: archive 2026-04-14]`
+
 ## Reflect complete (2026-04-14) — `paid-services-promotion-full-component-cosmos-tests-2026-04-14`
 
 - [x] Reflection: `memory-bank/reflection/reflection-paid-services-promotion-full-component-cosmos-tests-2026-04-14.md`

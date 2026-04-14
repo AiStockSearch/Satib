@@ -17,6 +17,7 @@ export {
 } from './buildListingPriceTone';
 export { buildListingPromotionTone } from './buildListingPromotionTone';
 export { buildListingAddressDisplay } from './buildListingAddressDisplay';
+export { mapListingCardDisplay } from './mapListingCardDisplay';
 export { validateListingDisplayItem } from './validateListingDisplayItem';
 export {
   LISTING_DISPLAY_ITEM_DEFAULT_VALUE,

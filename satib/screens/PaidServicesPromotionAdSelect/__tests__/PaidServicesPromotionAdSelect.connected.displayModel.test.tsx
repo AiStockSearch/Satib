@@ -4,7 +4,7 @@ import { createInitialPaidServicesFlowState } from '@/screens/PaidServices/flow/
 import {
   buildNextSelectedAdIdsOnItemToggle,
   buildPaidServicesPromotionAdSelectVm,
-} from '../domain/promotionAdSelectVm';
+} from '../domain';
 
 describe('PaidServicesPromotionAdSelect VM display model', () => {
   const promotedBadgeText = 'Рекламируется';

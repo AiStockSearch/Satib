@@ -8,11 +8,14 @@ export type FavoritesTabKey = 'favorites' | 'savedSearches';
 export type FavoriteCardVM = {
   id: string;
   imageUri: string;
+  images?: string[];
   priceText: string;
   priceKind?: 'fixed' | 'negotiable' | 'exchange' | 'free';
   title: string;
   subtitle: string;
+  addressText?: string;
   badge?: string;
+  promotionToneKey?: 'neutral' | 'active' | 'caution' | 'success';
   promotionCodes?: string[];
   isLiked: boolean;
 };

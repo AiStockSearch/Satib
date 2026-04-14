@@ -4,7 +4,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { AppHeader } from '@/wrapper/AppHeader';
 
-import type { PromotionAdSelectPageItem } from './domain/promotionAdSelectVm';
+import type { PromotionAdSelectPageItem } from './domain';
 import type { PromotionAdSelectCalculatorRow } from './components/PromotionAdSelectCostCalculator';
 import { PromotionAdSelectCostCalculator } from './components/PromotionAdSelectCostCalculator';
 import { PromotionAdSelectCheckoutFooter } from './components/PromotionAdSelectCheckoutFooter';

@@ -1,10 +1,7 @@
 import type { FavoriteAdDto } from '@/api/ads/favoritesApi';
 import { FAVORITES_DEFAULT_IMAGE_URI } from '@/constants/favorites';
 import {
-  buildListingAddressDisplay,
-  buildListingPriceDisplay,
-  buildListingPriceTone,
-  buildListingPromotionTone,
+  mapListingCardDisplay,
 } from '@/domain/listingDisplay';
 
 import type { FavoriteCardVM } from '../Favorites.types';
@@ -25,6 +22,11 @@ function readString(source: Record<string, unknown>, keys: string[], fallback = 
 function toRecord(value: unknown): Record<string, unknown> {
   if (typeof value === 'object' && value !== null) return value as Record<string, unknown>;
   return {};
+}
+
+function asFavoriteRecord(dto: FavoriteAdDto): Record<string, unknown> {
+  // Localize unsafe cast to one guarded entrypoint for dynamic DTO fields.
+  return dto as unknown as Record<string, unknown>;
 }
 
 function readBoolean(source: Record<string, unknown>, keys: string[]): boolean {
@@ -55,59 +57,92 @@ function parsePriceMode(source: Record<string, unknown>): 'fixed' | 'free' | 'ex
 function parsePromotionCodes(source: Record<string, unknown>): string[] {
   const direct = source.promotionCodes;
   if (Array.isArray(direct)) {
-    return direct.map((code) => String(code).trim()).filter(Boolean);
+    return unique(direct.map((code) => String(code).trim()));
   }
   const paidStatus = source.paidStatus;
   if (!Array.isArray(paidStatus)) return [];
-  return paidStatus
+  return unique(
+    paidStatus
+    .map((item) => {
+      if (typeof item === 'string') return item.trim();
+      if (typeof item === 'object' && item !== null) {
+        const rec = toRecord(item);
+        return readString(rec, ['code', 'serviceCode'], '');
+      }
+      return '';
+    })
+    .filter(Boolean),
+  );
+}
+
+function collectMediaUrls(source: Record<string, unknown>, key: string): string[] {
+  const raw = source[key];
+  if (!Array.isArray(raw)) return [];
+  return raw
     .map((item) => {
       if (typeof item === 'string') return item.trim();
       if (typeof item === 'object' && item !== null) {
         const rec = item as Record<string, unknown>;
-        return readString(rec, ['code', 'serviceCode'], '');
+        return readString(rec, ['url', 'uri', 'imageUrl', 'previewUrl'], '');
       }
       return '';
     })
     .filter(Boolean);
 }
 
+function unique(values: string[]): string[] {
+  return Array.from(new Set(values.map((item) => item.trim()).filter(Boolean)));
+}
+
 export function mapFavoriteAdDtoToCard({ dto, fallbackTitle }: MapFavoriteAdDtoToCardParams): FavoriteCardVM {
-  const dtoRecord = dto as Record<string, unknown>;
+  const dtoRecord = asFavoriteRecord(dto);
   const meta = toRecord(dtoRecord.meta);
-  const firstPhoto =
-    Array.isArray(dto.photos) && dto.photos.length > 0
-      ? String((dto.photos[0] as { url?: string | null })?.url ?? '')
-      : '';
-  const imageUri = (dto.previewUrl && String(dto.previewUrl)) || firstPhoto || FAVORITES_DEFAULT_IMAGE_URI;
-  const promotionCodes = parsePromotionCodes({ ...dtoRecord, ...meta });
-  const priceDisplay = buildListingPriceDisplay({
-    mode: parsePriceMode({ ...dtoRecord, ...meta }),
-    amount: typeof dto.price === 'number' ? dto.price : undefined,
-    currency: readString({ ...dtoRecord, ...meta }, ['currency', 'currencyCode'], '') || undefined,
-    paidStatusCodes: promotionCodes.map((code) => code.toLowerCase()),
+  const normalizedSource = { ...dtoRecord, ...meta };
+  const imageList = unique([
+    ...collectMediaUrls(normalizedSource, 'images'),
+    ...collectMediaUrls(normalizedSource, 'photos'),
+    readString(normalizedSource, ['previewUrl'], ''),
+  ]);
+  const imageUri = imageList[0] || FAVORITES_DEFAULT_IMAGE_URI;
+  const promotionCodes = parsePromotionCodes(normalizedSource);
+  const promotionCodesLower = promotionCodes.map((code) => code.toLowerCase());
+  const display = mapListingCardDisplay({
+    id: String(dto.id),
+    titleText: dto.title ? String(dto.title).trim() : '',
+    images: imageList,
+    addressInput: {
+      addressRaw: readString(normalizedSource, ['addressRaw', 'location_line', 'locationTitle', 'location_name'], ''),
+      address: readString(normalizedSource, ['address', 'location'], ''),
+      city: readString(normalizedSource, ['city_name', 'city'], ''),
+      region: readString(normalizedSource, ['district_name', 'district', 'region_name', 'region', 'category'], ''),
+    },
+    priceInput: {
+      mode: parsePriceMode(normalizedSource),
+      amount: typeof dto.price === 'number' ? dto.price : undefined,
+      currency: readString(normalizedSource, ['currency', 'currencyCode'], '') || undefined,
+      paidStatusCodes: promotionCodesLower,
+    },
+    promotionInput: {
+      promotedNow: readString(normalizedSource, ['status'], '').toUpperCase() === 'ADVERTISED',
+      paidStatusCodes: promotionCodesLower,
+    },
+    fallbackTitle,
   });
-  const priceTone = buildListingPriceTone(priceDisplay);
-  const addressDisplay = buildListingAddressDisplay({
-    addressRaw: readString({ ...dtoRecord, ...meta }, ['addressRaw', 'location_line', 'locationTitle', 'location_name'], ''),
-    address: readString({ ...dtoRecord, ...meta }, ['address', 'location'], ''),
-    city: readString({ ...dtoRecord, ...meta }, ['city_name', 'city'], ''),
-    region: readString({ ...dtoRecord, ...meta }, ['district_name', 'district', 'region_name', 'region', 'category'], ''),
-  });
-  const promotionDisplay = buildListingPromotionTone({
-    promotedNow: readString({ ...dtoRecord, ...meta }, ['status'], '').toUpperCase() === 'ADVERTISED',
-    paidStatusCodes: promotionCodes.map((code) => code.toLowerCase()),
-  });
-  const title = (dto.title && String(dto.title).trim()) || fallbackTitle;
-  const subtitle = addressDisplay.text;
+  const title = display.titleText;
+  const addressText = display.addressText;
+  const subtitle = addressText;
   const badge = readString(dtoRecord, ['badge', 'promotionBadgeText'], '') || undefined;
   return {
     id: String(dto.id),
     imageUri,
-    priceText: priceDisplay.text,
-    priceKind: priceDisplay.kind === 'missing' ? undefined : priceDisplay.kind,
+    images: imageList,
+    priceText: display.price.text,
+    priceKind: display.price.kind === 'missing' ? undefined : display.price.kind,
     title,
     subtitle,
-    badge: badge ?? (promotionDisplay.toneKey === 'active' || priceTone === 'highlight' ? 'Продвижение' : undefined),
+    addressText,
+    badge,
+    promotionToneKey: display.promotion.toneKey,
     promotionCodes,
     isLiked: true,
   };

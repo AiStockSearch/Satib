@@ -2,9 +2,8 @@ import type { ImageSourcePropType } from 'react-native';
 
 import type { AdListItemDto, PromoteAdServiceCodeDto } from '@/api/ads';
 import {
-  buildListingAddressDisplay,
-  buildListingPriceDisplay,
-  buildListingPromotionTone,
+  mapListingCardDisplay,
+  type ListingPromotionTone,
 } from '@/domain/listingDisplay';
 
 import type { HomeSectionItem } from '../Home.types';
@@ -140,32 +139,40 @@ export function mapAdToHomeItem(
           ? 'fixed'
           : 'missing';
 
-  const price = buildListingPriceDisplay({
-    mode: priceMode,
-    amount: ad.price ?? undefined,
-    currency: ad.currency ?? undefined,
-    paidStatusCodes: promotionCodesNormalized,
-  });
-
-  const address = buildListingAddressDisplay({
-    addressRaw: ad.addressRaw,
-    address: ad.address,
-    city: ad.city_name,
-    region: ad.region_name ?? ad.region,
-  });
-
-  const tone = buildListingPromotionTone({
-    promotedNow: ad.status === 'ADVERTISED',
-    paidStatusCodes: promotionCodesNormalized,
+  const display = mapListingCardDisplay({
+    id: String(ad.id ?? `home-ad-${idx}`),
+    titleText: ad.title?.trim() ?? '',
+    images: Array.isArray(ad.photos)
+      ? ad.photos
+          .map((photo) => String(photo?.url ?? '').trim())
+          .filter((photoUrl): photoUrl is string => Boolean(photoUrl))
+      : undefined,
+    addressInput: {
+      addressRaw: ad.addressRaw,
+      address: ad.address,
+      city: ad.city_name,
+      region: ad.region_name ?? ad.region,
+    },
+    priceInput: {
+      mode: priceMode,
+      amount: ad.price ?? undefined,
+      currency: ad.currency ?? undefined,
+      paidStatusCodes: promotionCodesNormalized,
+    },
+    promotionInput: {
+      promotedNow: ad.status === 'ADVERTISED',
+      paidStatusCodes: promotionCodesNormalized,
+    },
+    fallbackTitle: copy.fallbackTitle,
   });
 
   const item: HomeSectionItem = {
     id: String(ad.id ?? `home-ad-${idx}`),
-    title: ad.title?.trim() || copy.fallbackTitle,
-    subtitle: resolveAdSubtitle(ad),
-    priceKind: price.kind === 'missing' ? undefined : price.kind,
+    title: display.titleText,
+    subtitle: display.addressText,
+    priceKind: display.price.kind === 'missing' ? undefined : display.price.kind,
     // Shim: сохраняем существующий API карточек Home.
-    priceText: price.kind === 'missing' ? undefined : price.text,
+    priceText: display.price.kind === 'missing' ? undefined : display.price.text,
     currencyCode: ad.currency ?? 'сум',
     image: resolveAdImage(ad),
     promotionCodes:
@@ -174,10 +181,10 @@ export function mapAdToHomeItem(
   };
   const enrichedItem = item as HomeSectionItem & {
     addressText?: string;
-    promotionToneKey?: ReturnType<typeof buildListingPromotionTone>['toneKey'];
+    promotionToneKey?: ListingPromotionTone['toneKey'];
   };
-  enrichedItem.addressText = address.text;
-  enrichedItem.promotionToneKey = tone.toneKey;
+  enrichedItem.addressText = display.addressText;
+  enrichedItem.promotionToneKey = display.promotion.toneKey;
   if (opts?.listRowKey) {
     enrichedItem.listRowKey = opts.listRowKey;
   }

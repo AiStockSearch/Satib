@@ -24,7 +24,7 @@ export type HomeSectionItem = {
   image?: ImageSourcePropType | ImageSourcePropType[];
   images?: ImageSourcePropType[];
   addressText?: string;
-  promotionToneKey?: 'active' | 'caution' | 'neutral';
+  promotionToneKey?: 'active' | 'caution' | 'neutral' | 'success';
 };
 
 export function homeSectionRowKey(item: HomeSectionItem): string {
