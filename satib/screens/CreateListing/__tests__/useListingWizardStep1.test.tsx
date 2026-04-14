@@ -169,7 +169,10 @@ describe('useListingWizardStep1', () => {
 
   it('onMapPickCoordinate dispatches coords then label from OSM reverse geocode', async () => {
     const dispatch = jest.fn();
-    const { result } = renderHook(() => useListingWizardStep1(EMPTY_LOCATION, dispatch));
+    const onReverseGeocodeCoordinateFallback = jest.fn();
+    const { result } = renderHook(() =>
+      useListingWizardStep1(EMPTY_LOCATION, dispatch, { onReverseGeocodeCoordinateFallback }),
+    );
 
     act(() => {
       result.current.onMapPickCoordinate(41.5, 69.2);
@@ -197,6 +200,8 @@ describe('useListingWizardStep1', () => {
     await waitFor(() => {
       expect(result.current.searchQuery).toBe('Москва, Московский Кремль, Большая Никольская улица');
     });
+
+    expect(onReverseGeocodeCoordinateFallback).not.toHaveBeenCalled();
   });
 
   it('falls back to coordinate label when OSM reverse geocode fails', async () => {
@@ -205,7 +210,10 @@ describe('useListingWizardStep1', () => {
       json: async () => ({}),
     } as Response);
     const dispatch = jest.fn();
-    const { result } = renderHook(() => useListingWizardStep1(EMPTY_LOCATION, dispatch));
+    const onReverseGeocodeCoordinateFallback = jest.fn();
+    const { result } = renderHook(() =>
+      useListingWizardStep1(EMPTY_LOCATION, dispatch, { onReverseGeocodeCoordinateFallback }),
+    );
 
     act(() => {
       result.current.onMapPickCoordinate(41.5, 69.2);
@@ -222,6 +230,10 @@ describe('useListingWizardStep1', () => {
         latitude: 41.5,
         longitude: 69.2,
       },
+    });
+
+    await waitFor(() => {
+      expect(onReverseGeocodeCoordinateFallback).toHaveBeenCalledTimes(1);
     });
   });
 

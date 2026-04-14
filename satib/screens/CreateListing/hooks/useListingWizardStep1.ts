@@ -13,6 +13,8 @@ const SEARCH_DEBOUNCE_MS = 400;
 
 export type UseListingWizardStep1Options = {
   onGeolocationFailed?: () => void;
+  /** Вызывается после того, как OSM+Expo не дали адрес и в черновик записан координатный fallback (`coordinateOnly`). */
+  onReverseGeocodeCoordinateFallback?: () => void;
 };
 
 export function useListingWizardStep1(
@@ -28,6 +30,8 @@ export function useListingWizardStep1(
   const abortRef = useRef<AbortController | null>(null);
   const onGeolocationFailedRef = useRef(options?.onGeolocationFailed);
   onGeolocationFailedRef.current = options?.onGeolocationFailed;
+  const onReverseGeocodeCoordinateFallbackRef = useRef(options?.onReverseGeocodeCoordinateFallback);
+  onReverseGeocodeCoordinateFallbackRef.current = options?.onReverseGeocodeCoordinateFallback;
 
   useEffect(() => {
     setQuery(draftLocation.addressLabel);
@@ -100,6 +104,9 @@ export function useListingWizardStep1(
           },
         });
         setQuery(parts.label);
+        if (parts.coordinateOnly) {
+          onReverseGeocodeCoordinateFallbackRef.current?.();
+        }
       } catch {
         // сеть / отмена — оставляем координаты из предыдущего merge
       }
