@@ -34,6 +34,10 @@ import {
   persistHttpFailureLogKey,
   type PublishPipelineEvent,
 } from '../domain/publishEvents';
+import {
+  classifyListingPublishFailureSource,
+  type ListingPublishFailureSource,
+} from '../domain/classifyListingPublishFailureSource';
 
 type UploadedMediaRef = {
   serverId: string;
@@ -84,6 +88,25 @@ export function computeRetryPublishMerge(
   return {
     uploadedById: pm.uploadedById,
     failedById: nextFailed,
+  };
+}
+
+function buildPublishFailAction(
+  message: string,
+  persistHttpStatus: number | null | undefined,
+  err?: unknown
+): {
+  type: 'PUBLISH_FAIL';
+  message: string;
+  persistHttpStatus: number | null;
+  failureSource: ListingPublishFailureSource;
+} {
+  const status = persistHttpStatus ?? null;
+  return {
+    type: 'PUBLISH_FAIL',
+    message,
+    persistHttpStatus: status,
+    failureSource: classifyListingPublishFailureSource({ persistHttpStatus: status, err }),
   };
 }
 
@@ -168,7 +191,7 @@ export function usePublishListing(deps?: {
           intent: intent.kind === 'update' ? 'update' : 'create',
           reason: 'missing_uploader',
         });
-        dispatch({ type: 'PUBLISH_FAIL', message: 'missing_uploader' });
+        dispatch(buildPublishFailAction('missing_uploader', null));
         showBriefHintToast(i18n._(t`Нельзя добавить новые фото без загрузки медиа`));
         uiLogWarn('listingWizard.publish.persist.blocked', {
           reason: 'missing_uploader',
@@ -195,7 +218,7 @@ export function usePublishListing(deps?: {
           intent: intent.kind === 'update' ? 'update' : 'create',
           reason: persistResult.reason,
         });
-        dispatch({ type: 'PUBLISH_FAIL', message: persistResult.reason });
+        dispatch(buildPublishFailAction(persistResult.reason, null));
         const toastMsg =
           persistResult.reason === 'missing_location'
             ? i18n._(t`Укажите адрес на карте`)
@@ -223,11 +246,7 @@ export function usePublishListing(deps?: {
           failureKey: persistHttpFailureLogKey(parsed.status),
           httpStatus: parsed.status ?? null,
         });
-        dispatch({
-          type: 'PUBLISH_FAIL',
-          message: parsed.message,
-          persistHttpStatus: parsed.status,
-        });
+        dispatch(buildPublishFailAction(parsed.message, parsed.status, persistResult.error));
         if (!isAdBlockedApiError(parsed.status, parsed.message)) {
           showBriefHintToast(parsed.message);
         }
@@ -276,7 +295,7 @@ export function usePublishListing(deps?: {
           },
         });
 
-        if (mediaAfterCreate.uploadBatchLog) {
+        if ('uploadBatchLog' in mediaAfterCreate && mediaAfterCreate.uploadBatchLog) {
           emit({
             type: 'media_batch_summary',
             uploadedCount: mediaAfterCreate.uploadBatchLog.uploadedCount,
@@ -296,12 +315,22 @@ export function usePublishListing(deps?: {
             unsupportedCount: mediaAfterCreate.unsupportedCount,
           });
         } else {
+          const uploadBatchLog =
+            'uploadBatchLog' in mediaAfterCreate ? mediaAfterCreate.uploadBatchLog : undefined;
           const uploadedCount = Object.keys(mediaAfterCreate.mergedUploadedById).length;
           uiLogInfo('listingWizard.publish.create.media_after_create.upload.done', {
             adId: createdAdId,
             uploadedCount,
             kind: mediaAfterCreate.kind,
           });
+          if (uploadBatchLog) {
+            uiLogInfo('listingWizard.publish.create.media_after_create.upload.batch', {
+              adId: createdAdId,
+              uploadedCount: uploadBatchLog.uploadedCount,
+              failedCount: uploadBatchLog.failedCount,
+              totalCount: uploadBatchLog.totalCount,
+            });
+          }
           uiLogInfo('listingWizard.publish.create.media_after_create.attach_by_ad_id_only', {
             adId: createdAdId,
           });
@@ -410,7 +439,7 @@ export function usePublishListing(deps?: {
       }
 
       if (mediaResult.kind === 'blocked_unsupported') {
-        dispatch({ type: 'PUBLISH_FAIL', message: 'upload_failed' });
+        dispatch(buildPublishFailAction('upload_failed', null));
         const reasons = Object.values(mediaResult.publishMerge.failedById ?? {});
         const hasUnsupportedMime = reasons.includes('unsupported_mime_type');
         const hasUnsupportedUri = reasons.includes('unsupported_uri_scheme');
@@ -452,7 +481,7 @@ export function usePublishListing(deps?: {
           await runPersistTail(mediaResult.mergedUploadedById);
           return;
         }
-        dispatch({ type: 'PUBLISH_FAIL', message: 'upload_failed' });
+        dispatch(buildPublishFailAction('upload_failed', null));
         showBriefHintToast(i18n._(t`Не удалось загрузить часть медиа`));
         uiLogWarn('listingWizard.publish.upload_batch.failed', {
           failedCount: mediaResult.uploadBatchLog.failedCount,
@@ -537,7 +566,7 @@ export function usePublishListing(deps?: {
       }
 
       if (mediaResult.kind === 'blocked_unsupported') {
-        dispatch({ type: 'PUBLISH_FAIL', message: 'upload_failed' });
+        dispatch(buildPublishFailAction('upload_failed', null));
         const reasons = Object.values(mediaResult.publishMerge.failedById ?? {});
         uiLogWarn('listingWizard.publish.retry_failed.blocked_unsupported', {
           unsupportedCount: mediaResult.unsupportedCount,
@@ -571,7 +600,7 @@ export function usePublishListing(deps?: {
       if (mediaResult.kind === 'blocked_upload_partial') {
         if (!merged) {
           uiLogWarn('listingWizard.publish.retry_failed.merge_missing', {});
-          dispatch({ type: 'PUBLISH_FAIL', message: 'upload_failed' });
+          dispatch(buildPublishFailAction('upload_failed', null));
           return;
         }
         if (isPatchExistingAd) {
@@ -588,13 +617,13 @@ export function usePublishListing(deps?: {
           await runPersistTail(fullUploadedById);
           return;
         }
-        dispatch({ type: 'PUBLISH_FAIL', message: 'upload_failed' });
+        dispatch(buildPublishFailAction('upload_failed', null));
         return;
       }
 
       if (!merged) {
         uiLogWarn('listingWizard.publish.retry_failed.merge_missing', {});
-        dispatch({ type: 'PUBLISH_FAIL', message: 'upload_failed' });
+        dispatch(buildPublishFailAction('upload_failed', null));
         return;
       }
 
@@ -624,6 +653,10 @@ export function usePublishListing(deps?: {
   ]);
 
   const reset = useCallback(() => dispatch({ type: 'PUBLISH_RESET' }), [dispatch]);
+  const canRetryFailedMedia = useMemo(() => {
+    if (!uploadOne) return false;
+    return Object.keys(publishState.failedById).length > 0;
+  }, [uploadOne, publishState.failedById]);
 
   return {
     state: publishState,
@@ -631,5 +664,6 @@ export function usePublishListing(deps?: {
     retryFailed,
     reset,
     isLocked: publishState.status === 'uploading',
+    canRetryFailedMedia,
   };
 }
