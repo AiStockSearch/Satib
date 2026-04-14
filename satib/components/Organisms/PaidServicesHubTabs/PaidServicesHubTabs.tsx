@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import { s, vs } from '@/utils/scale';
 
-import type { PaidServicesMainTabId } from '../../domain/paidServicesTabId';
+import type { PaidServicesMainTabId } from '../../../screens/PaidServices/domain/paidServicesTabId';
 
 export type PaidServicesHubTabsProps = {
   active: PaidServicesMainTabId;

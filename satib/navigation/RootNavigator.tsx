@@ -115,7 +115,7 @@ export function RootNavigator() {
         </RootStack.Navigator>
       </NavigationContainer>
 
-      {isSignedIn ? (
+      {/* {isSignedIn ? (
         <AppBottomTabs
           ref={appBottomTabsRef}
           activeTab={getActiveAppTabFromRootState()}
@@ -153,7 +153,7 @@ export function RootNavigator() {
             trackTabLongPress(tab);
           }}
         />
-      ) : null}
+      ) : null} */}
     </View>
   );
 }

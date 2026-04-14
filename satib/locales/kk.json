@@ -421,7 +421,8 @@
         295
       ]
     ],
-    "translation": "{0} дн."
+    "translation": "{0} дн.",
+    "obsolete": true
   },
   "pkASty": {
     "message": "{0} сум",
@@ -437,7 +438,24 @@
         303
       ]
     ],
-    "translation": "{0} сум"
+    "translation": "{0} сум",
+    "obsolete": true
+  },
+  "eVWkvx": {
+    "translation": "",
+    "message": "{count, plural, one {# объявление} few {# объявления} many {# объявлений} other {# объявлений}}",
+    "placeholders": {
+      "count": [
+        "count"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
+        31
+      ]
+    ]
   },
   "i+wXox": {
     "translation": "{count, plural, one {Favorite # listing} few {Favorite # listings} many {Favorite # listings} other {Favorite # listings}}",
@@ -455,6 +473,22 @@
       ]
     ],
     "obsolete": true
+  },
+  "60EUCG": {
+    "translation": "",
+    "message": "{count, plural, one {Итого за # объявление} few {Итого за # объявления} many {Итого за # объявлений} other {Итого за # объявлений}}",
+    "placeholders": {
+      "count": [
+        "count"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
+        40
+      ]
+    ]
   },
   "eX2xP5": {
     "message": "{count} {unit} назад",
@@ -597,7 +631,8 @@
         26
       ]
     ],
-    "translation": "1 тізім"
+    "translation": "1 тізім",
+    "obsolete": true
   },
   "LAEo5e": {
     "message": "10 объявлений",
@@ -609,7 +644,8 @@
         36
       ]
     ],
-    "translation": "10 тізім"
+    "translation": "10 тізім",
+    "obsolete": true
   },
   "B8bJpd": {
     "message": "105082, г. Ташкент,\nСпартаковская площадь, 16/15 стр. 6",
@@ -637,7 +673,8 @@
         285
       ]
     ],
-    "translation": "15 дней"
+    "translation": "15 дней",
+    "obsolete": true
   },
   "Sp9RnU": {
     "message": "15 объявлений",
@@ -649,7 +686,8 @@
         38
       ]
     ],
-    "translation": "15 тізім"
+    "translation": "15 тізім",
+    "obsolete": true
   },
   "4I+2xn": {
     "message": "2 000 сум",
@@ -657,8 +695,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        255
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        87
       ]
     ],
     "translation": "2 000 сум"
@@ -673,7 +711,8 @@
         28
       ]
     ],
-    "translation": "2 тізім"
+    "translation": "2 тізім",
+    "obsolete": true
   },
   "hGBpM+": {
     "message": "20 дней",
@@ -685,7 +724,8 @@
         288
       ]
     ],
-    "translation": "20 дней"
+    "translation": "20 дней",
+    "obsolete": true
   },
   "jCLe1h": {
     "message": "3 000 сум",
@@ -693,8 +733,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        226
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        66
       ]
     ],
     "translation": "3 000 сум"
@@ -709,7 +749,8 @@
         276
       ]
     ],
-    "translation": "3 дня"
+    "translation": "3 дня",
+    "obsolete": true
   },
   "T6Zp50": {
     "message": "3 объявления",
@@ -721,7 +762,8 @@
         30
       ]
     ],
-    "translation": "3 тізім"
+    "translation": "3 тізім",
+    "obsolete": true
   },
   "nUCiC2": {
     "message": "30 дней",
@@ -733,7 +775,8 @@
         291
       ]
     ],
-    "translation": "30 дней"
+    "translation": "30 дней",
+    "obsolete": true
   },
   "CpNx1z": {
     "message": "30 объявлений",
@@ -745,7 +788,8 @@
         40
       ]
     ],
-    "translation": "30 тізім"
+    "translation": "30 тізім",
+    "obsolete": true
   },
   "oS6VXl": {
     "message": "5 000 сум",
@@ -753,8 +797,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        233
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        71
       ]
     ],
     "translation": "5 000 сум"
@@ -769,17 +813,14 @@
         279
       ]
     ],
-    "translation": "5 дней"
+    "translation": "5 дней",
+    "obsolete": true
   },
   "1iJ+i3": {
     "message": "5 объявлений",
     "placeholders": {},
     "comments": [],
     "origin": [
-      [
-        "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        32
-      ],
       [
         "screens/Profile/hooks/useProfileCustomText.ts",
         77
@@ -793,8 +834,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        247
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        81
       ]
     ],
     "translation": "7 000 сум"
@@ -809,7 +850,8 @@
         282
       ]
     ],
-    "translation": "7 дней"
+    "translation": "7 дней",
+    "obsolete": true
   },
   "R8TJv7": {
     "message": "7 объявлений",
@@ -821,7 +863,8 @@
         34
       ]
     ],
-    "translation": "7 тізім"
+    "translation": "7 тізім",
+    "obsolete": true
   },
   "ab5ZZD": {
     "message": "8 000 сум",
@@ -829,8 +872,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        240
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        76
       ]
     ],
     "translation": "8 000 сум"
@@ -990,8 +1033,8 @@
     "comments": [],
     "origin": [
       [
-        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        108
+        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.connected.tsx",
+        63
       ]
     ],
     "translation": "Шот-фактура №"
@@ -1181,12 +1224,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        90
-      ],
-      [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        254
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        86
       ]
     ],
     "translation": "Автопродление"
@@ -1841,8 +1880,8 @@
     "comments": [],
     "origin": [
       [
-        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        110
+        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.connected.tsx",
+        64
       ]
     ],
     "translation": "Нөміріңізді енгізіңіз"
@@ -1877,8 +1916,8 @@
     "comments": [],
     "origin": [
       [
-        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        117
+        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.connected.tsx",
+        66
       ]
     ],
     "translation": "Мұнда іздейтін..."
@@ -1941,8 +1980,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        125
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        121
       ]
     ],
     "translation": "Барабандардағы көрініс"
@@ -1953,8 +1992,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        123
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        119
       ]
     ],
     "translation": "Компьютер көрінісі"
@@ -1965,8 +2004,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        124
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        120
       ]
     ],
     "translation": "Телефон көрінісі"
@@ -2194,6 +2233,18 @@
     ],
     "translation": "Ыңғайлы және тиімді жұмыс үшін сізге қажет нәрсенің бәрі"
   },
+  "Mv/7FZ": {
+    "translation": "",
+    "message": "Всего выбрано",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
+        304
+      ]
+    ]
+  },
   "oIp0pQ": {
     "message": "Всего объявлений:",
     "placeholders": {},
@@ -2376,8 +2427,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        328
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        133
       ]
     ],
     "translation": "Выберите количество дней в топе"
@@ -2561,11 +2612,23 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        267
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        124
       ]
     ],
     "translation": "Выбрать"
+  },
+  "ksjtB/": {
+    "translation": "",
+    "message": "Выбрать все",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
+        303
+      ]
+    ]
   },
   "79W1At": {
     "message": "Выгодное место для вашей рекламы",
@@ -2602,7 +2665,8 @@
         87
       ]
     ],
-    "translation": "Бояулау"
+    "translation": "Бояулау",
+    "obsolete": true
   },
   "9Efvx7": {
     "message": "Выделить цену",
@@ -2610,12 +2674,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        85
-      ],
-      [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        225
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        65
       ]
     ],
     "translation": "Выделить цену"
@@ -2764,6 +2824,10 @@
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         523
+      ],
+      [
+        "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
+        236
       ]
     ],
     "translation": "Иә"
@@ -2790,8 +2854,8 @@
         33
       ],
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        330
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        137
       ]
     ],
     "translation": "Одан әрі"
@@ -2802,8 +2866,8 @@
     "comments": [],
     "origin": [
       [
-        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        101
+        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.connected.tsx",
+        62
       ]
     ],
     "translation": "Күні"
@@ -2826,8 +2890,8 @@
     "comments": [],
     "origin": [
       [
-        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        94
+        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.connected.tsx",
+        60
       ]
     ],
     "translation": "Күні"
@@ -2838,12 +2902,8 @@
     "comments": [],
     "origin": [
       [
-        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        96
-      ],
-      [
-        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        103
+        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.connected.tsx",
+        61
       ]
     ],
     "translation": "DD.MM.YYYYY"
@@ -2904,6 +2964,10 @@
       [
         "screens/Details/utils/formatListingMetaLine.ts",
         40
+      ],
+      [
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        109
       ]
     ],
     "translation": "күн"
@@ -2980,6 +3044,10 @@
       [
         "screens/Details/utils/formatListingMetaLine.ts",
         40
+      ],
+      [
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        111
       ]
     ],
     "translation": "күн"
@@ -2992,6 +3060,14 @@
       [
         "screens/Details/utils/formatListingMetaLine.ts",
         40
+      ],
+      [
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        110
+      ],
+      [
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        112
       ]
     ],
     "translation": "күн"
@@ -3146,8 +3222,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        248
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        82
       ]
     ],
     "translation": "Дополнительные показы в формате коротких видео — охват новой аудитории"
@@ -3291,8 +3367,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        90
+        "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
+        12
       ]
     ],
     "translation": "тізім бойынша"
@@ -3479,8 +3555,8 @@
         20
       ],
       [
-        "components/Modal/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx",
-        67
+        "components/Modal/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.connected.tsx",
+        42
       ],
       [
         "components/Modal/ChatCategoriesModal/ChatCategoriesModal.connected.tsx",
@@ -3503,8 +3579,8 @@
         90
       ],
       [
-        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        75
+        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.connected.tsx",
+        55
       ],
       [
         "components/Modal/ReviewActionsModal/ReviewActionsModal.connected.tsx",
@@ -3591,8 +3667,8 @@
         20
       ],
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        329
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        134
       ],
       [
         "screens/Payments/Payments.connected.tsx",
@@ -3720,8 +3796,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        241
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        77
       ]
     ],
     "translation": "Значок «Срочно» и приоритет в выдаче — быстрее находят покупатели"
@@ -3928,12 +4004,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        65
-      ],
-      [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        336
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        136
       ]
     ],
     "translation": "Барлығы"
@@ -3948,7 +4020,8 @@
         49
       ]
     ],
-    "translation": "1 тізімге арналған жалпы"
+    "translation": "1 тізімге арналған жалпы",
+    "obsolete": true
   },
   "LpyUmC": {
     "message": "Итого за 10 объявлений",
@@ -3960,7 +4033,8 @@
         59
       ]
     ],
-    "translation": "10 тізімге арналған барлығы"
+    "translation": "10 тізімге арналған барлығы",
+    "obsolete": true
   },
   "YN9yf4": {
     "message": "Итого за 14 дней",
@@ -3985,7 +4059,8 @@
         61
       ]
     ],
-    "translation": "15 тізімге арналған барлығы"
+    "translation": "15 тізімге арналған барлығы",
+    "obsolete": true
   },
   "bffo5V": {
     "message": "Итого за 2 объявления",
@@ -3997,7 +4072,8 @@
         51
       ]
     ],
-    "translation": "2 тізімге арналған барлығы"
+    "translation": "2 тізімге арналған барлығы",
+    "obsolete": true
   },
   "7L3wS+": {
     "message": "Итого за 3 дня",
@@ -4022,7 +4098,8 @@
         53
       ]
     ],
-    "translation": "3 тізімге арналған барлығы"
+    "translation": "3 тізімге арналған барлығы",
+    "obsolete": true
   },
   "mdCjUA": {
     "message": "Итого за 30 объявлений",
@@ -4034,7 +4111,8 @@
         63
       ]
     ],
-    "translation": "30 тізімге арналған барлығы"
+    "translation": "30 тізімге арналған барлығы",
+    "obsolete": true
   },
   "TJc8tI": {
     "message": "Итого за 5 объявлений",
@@ -4046,7 +4124,8 @@
         55
       ]
     ],
-    "translation": "5 тізімге арналған барлығы"
+    "translation": "5 тізімге арналған барлығы",
+    "obsolete": true
   },
   "H5duft": {
     "message": "Итого за 7 дней",
@@ -4071,7 +4150,8 @@
         57
       ]
     ],
-    "translation": "7 тізімге арналған барлығы"
+    "translation": "7 тізімге арналған барлығы",
+    "obsolete": true
   },
   "Rcbm/i": {
     "message": "К покупкам",
@@ -4095,7 +4175,8 @@
         40
       ]
     ],
-    "translation": "Табысқа жету (MOQ)"
+    "translation": "Табысқа жету (MOQ)",
+    "obsolete": true
   },
   "0iNby5": {
     "message": "Как выглядит ваше объявление",
@@ -4103,8 +4184,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        120
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        116
       ]
     ],
     "translation": "Сіздің тізіміңіз қалай көрінеді"
@@ -4211,8 +4292,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        234
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        72
       ]
     ],
     "translation": "Карточка выделяется цветом в поиске и на главной — ловит взгляд"
@@ -4331,8 +4412,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        325
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        132
       ]
     ],
     "translation": "Количество дней"
@@ -4343,8 +4424,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        76
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        105
       ]
     ],
     "translation": "Жоғарғы жағындағы күндер саны"
@@ -4355,8 +4436,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        64
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        102
       ]
     ],
     "translation": "Тізімдер саны"
@@ -4367,8 +4448,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        70
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        103
       ]
     ],
     "translation": "Лифттер саны"
@@ -5051,8 +5132,8 @@
     "comments": [],
     "origin": [
       [
-        "components/Modal/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx",
-        71
+        "components/Modal/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.connected.tsx",
+        43
       ],
       [
         "screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts",
@@ -5159,8 +5240,8 @@
     "comments": [],
     "origin": [
       [
-        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        81
+        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.connected.tsx",
+        57
       ]
     ],
     "translation": "Мысалы: 10000"
@@ -5171,8 +5252,8 @@
     "comments": [],
     "origin": [
       [
-        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        89
+        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.connected.tsx",
+        59
       ]
     ],
     "translation": "Мысал: 500000"
@@ -5183,8 +5264,8 @@
     "comments": [],
     "origin": [
       [
-        "components/Modal/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx",
-        73
+        "components/Modal/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.connected.tsx",
+        44
       ]
     ],
     "translation": "Мысалы: Ташкент"
@@ -5981,6 +6062,18 @@
     ],
     "translation": "Әмияндағы қаражат жеткіліксіз. Балансты толтырып, қайталап көріңіз."
   },
+  "tCDl7t": {
+    "translation": "",
+    "message": "Недоступно для выбора",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
+        305
+      ]
+    ]
+  },
   "jJG2xc": {
     "message": "Некоторые файлы нельзя загрузить — выберите их заново",
     "placeholders": {},
@@ -6199,8 +6292,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        249
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        83
       ]
     ],
     "translation": "Новинка"
@@ -6591,8 +6684,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        219
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        62
       ]
     ],
     "translation": "Объявление чаще показывается вверху ленты — больше просмотров и откликов"
@@ -6615,8 +6708,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        151
+        "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
+        9
       ]
     ],
     "translation": "Тізімдеу пакетінің шарттарын қарау"
@@ -6627,8 +6720,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        158
+        "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
+        11
       ]
     ],
     "translation": "Жарнама пакетінің шарттарымен танысу"
@@ -6835,8 +6928,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        217
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        61
       ]
     ],
     "translation": "от 12 000 сум"
@@ -7143,8 +7236,8 @@
     "comments": [],
     "origin": [
       [
-        "components/Modal/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx",
-        87
+        "components/Modal/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.connected.tsx",
+        46
       ],
       [
         "components/Modal/ReviewReportModal/ReviewReportModal.connected.tsx",
@@ -7610,8 +7703,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        155
+        "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
+        10
       ]
     ],
     "translation": "Науқанға өту"
@@ -7678,8 +7771,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        146
+        "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
+        6
       ],
       [
         "screens/Profile/hooks/useProfileCustomText.ts",
@@ -7884,8 +7977,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        216
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        60
       ]
     ],
     "translation": "Поднятие в топ"
@@ -8110,8 +8203,8 @@
     "comments": [],
     "origin": [
       [
-        "components/Modal/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx",
-        66
+        "components/Modal/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.connected.tsx",
+        41
       ]
     ],
     "translation": "Тізімді іздеу"
@@ -8134,8 +8227,8 @@
     "comments": [],
     "origin": [
       [
-        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        75
+        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.connected.tsx",
+        54
       ]
     ],
     "translation": "Төлемдер бойынша іздеу"
@@ -8302,12 +8395,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        83
-      ],
-      [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        246
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        80
       ]
     ],
     "translation": "Показы в Reels"
@@ -8866,12 +8955,12 @@
     "comments": [],
     "origin": [
       [
-        "components/Modal/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.tsx",
-        81
+        "components/Modal/AdvertisementTitleSearchModal/AdvertisementTitleSearchModal.connected.tsx",
+        45
       ],
       [
-        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        124
+        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.connected.tsx",
+        67
       ],
       [
         "components/Modal/SearchableListModal/SearchableListModal.connected.tsx",
@@ -8906,8 +8995,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        314
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        131
       ]
     ],
     "translation": "Применяемые услуги"
@@ -8918,8 +9007,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        147
+        "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
+        7
       ]
     ],
     "translation": "Сатып алу тізімдеу пакеттері"
@@ -8943,8 +9032,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        122
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        118
       ]
     ],
     "translation": "Көріністерді ұлғайту ~7–21 рет"
@@ -9127,8 +9216,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        311
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        128
       ]
     ],
     "translation": "Науқан"
@@ -9140,7 +9229,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
-        37
+        290
       ]
     ],
     "translation": "Акция — Тізімді таңдау"
@@ -9190,8 +9279,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        256
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        88
       ]
     ],
     "translation": "Продление без ручного действия — объявление не «потеряется» внезапно"
@@ -9207,6 +9296,18 @@
       ]
     ],
     "translation": "Жарнамаларды жаңарту"
+  },
+  "C5o+Jk": {
+    "translation": "",
+    "message": "Продолжить",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
+        292
+      ]
+    ]
   },
   "wxRMOP": {
     "message": "Произошла ошибка при удалении. Попробуйте снова.",
@@ -9728,8 +9829,8 @@
     "comments": [],
     "origin": [
       [
-        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        131
+        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.connected.tsx",
+        68
       ],
       [
         "screens/advertisement-screen/hooks/useAdvertisementStatusListItems.ts",
@@ -10518,8 +10619,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        121
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        117
       ]
     ],
     "translation": "Шұғыл"
@@ -10530,12 +10631,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        89
-      ],
-      [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        239
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        75
       ]
     ],
     "translation": "Срочное объявление"
@@ -10570,11 +10667,23 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        271
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        125
       ]
     ],
     "translation": "Стоимость 1-го дня"
+  },
+  "0pVqTs": {
+    "translation": "",
+    "message": "Стоимость продвижения",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
+        306
+      ]
+    ]
   },
   "HT4R6Y": {
     "message": "Страница не найдена",
@@ -10618,6 +10727,10 @@
         178
       ],
       [
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        126
+      ],
+      [
         "screens/Payments/Payments.connected.tsx",
         210
       ],
@@ -10638,11 +10751,23 @@
     "comments": [],
     "origin": [
       [
-        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        86
+        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.connected.tsx",
+        58
       ]
     ],
     "translation": "Мөлшері"
+  },
+  "hYpRiO": {
+    "translation": "",
+    "message": "Сумма за объявление",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
+        310
+      ]
+    ]
   },
   "6tMntd": {
     "message": "Сумма от",
@@ -10650,8 +10775,8 @@
     "comments": [],
     "origin": [
       [
-        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        78
+        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.connected.tsx",
+        56
       ]
     ],
     "translation": "Сомасы"
@@ -10662,8 +10787,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        334
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        135
       ]
     ],
     "translation": "1 күндік жарнаманың сомасы"
@@ -10742,8 +10867,8 @@
     "comments": [],
     "origin": [
       [
-        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.tsx",
-        115
+        "components/Modal/PaymentsSearchModal/PaymentsSearchModal.connected.tsx",
+        65
       ]
     ],
     "translation": "Тауар немесе сипаттама"
@@ -11310,8 +11435,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        140
+        "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
+        13
       ]
     ],
     "translation": "Пакет шарттары мазмұн қосылғаннан кейін пайда болады."
@@ -11347,8 +11472,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        313
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        130
       ]
     ],
     "translation": "Услуги продвижения"
@@ -11564,8 +11689,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        232
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        70
       ]
     ],
     "translation": "Цветное выделение"
@@ -11604,8 +11729,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        227
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        67
       ]
     ],
     "translation": "Цена заметнее среди похожих предложений — проще сравнить и выбрать"
@@ -11712,8 +11837,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        140
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        123
       ]
     ],
     "translation": "Чем больше дней, тем выгоднее"
@@ -11724,8 +11849,8 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPackages/PaidServicesPackages.connected.tsx",
-        150
+        "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
+        8
       ]
     ],
     "translation": "Саны неғұрлым көп болса, соғұрлым арзан болады"
@@ -11776,11 +11901,35 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotion/PaidServicesPromotion.connected.tsx",
-        312
+        "screens/PaidServicesPromotion/usePaidServicesPromotionCustomText.ts",
+        129
       ]
     ],
     "translation": "Шаг 1: Выберите вид продвижения"
+  },
+  "R881rO": {
+    "translation": "",
+    "message": "Шаг 2",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
+        301
+      ]
+    ]
+  },
+  "KpKRQj": {
+    "translation": "",
+    "message": "Шаг 2. Выберите объявления",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
+        302
+      ]
+    ]
   },
   "MwuHjA": {
     "message": "Широкий ассортимент",

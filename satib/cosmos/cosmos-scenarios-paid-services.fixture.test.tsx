@@ -16,10 +16,10 @@ jest.mock('expo-symbols', () => {
   };
 });
 
-import paidServicesHubTabsFixtures from '@/screens/PaidServices/components/PaidServicesHubTabs/PaidServicesHubTabs.fixture';
-import paidServicesPackageCardFixtures from '@/screens/PaidServices/components/PaidServicesPackageCard/PaidServicesPackageCard.fixture';
+import paidServicesHubTabsFixtures from '@/components/Organisms/PaidServicesHubTabs/PaidServicesHubTabs.fixture';
+import paidServicesPackageCardFixtures from '@/components/Organisms/PaidServicesPackageCard/PaidServicesPackageCard.fixture';
 import paidServicesIntegrationFixtures from '@/screens/PaidServices/PaidServices.integration.fixture';
-import paidServicesPromoBannerFixtures from '@/screens/PaidServices/components/PaidServicesPromoBanner/PaidServicesPromoBanner.fixture';
+import paidServicesPromoBannerFixtures from '@/components/Molecules/PaidServicesPromoBanner/PaidServicesPromoBanner.fixture';
 import paidServicesSuccessIntegrationFixtures from '@/screens/PaidServicesSuccess/PaidServicesSuccess.integration.fixture';
 
 function renderPaidServicesFixture(ui: React.ReactElement) {

@@ -1,6 +1,6 @@
 # Decision Log
 
-**Updated**: 2026-04-14 (`/archive` paid-services-promotion-full-component-cosmos-tests-2026-04-14; ранее — /archive paid-services-promotion-config-hardening-2026-04-14)  
+**Updated**: 2026-04-14 (`/rnd` triple-split-component-colocation-cosmos-tests-logging-2026-04-14; ранее — /archive paid-services-promotion-full-component-cosmos-tests-2026-04-14)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
 
@@ -11,6 +11,7 @@
 ### R&D (2026-04-14) — `paid-services-promotion-full-component-cosmos-tests-2026-04-14`
 
 - **2026-04-14** | `rnd-paid-services-promotion-full-component-cosmos-tests-2026-04-14.md` | Сравнены 3 варианта (existence-only fixtures, render-based smoke + C-level tests, visual snapshots), выбран балансный вариант с render-based smoke и поведением.
+- **2026-04-14** | `rnd-triple-split-component-colocation-cosmos-tests-logging-2026-04-14.md` | Для экранной/компонентной архитектуры закреплён Option 2: Triple Split + строгая колокация + Cosmos fixtures + A/B/C тестовая матрица + структурированное безопасное логирование.
 
 ### Reflection (2026-04-14) — `paid-services-promotion-full-component-cosmos-tests-2026-04-14`
 

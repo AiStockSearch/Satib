@@ -1,5 +1,4 @@
 /* eslint-disable lingui/no-unlocalized-strings */
-import React from 'react';
 import { act, render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
@@ -78,6 +77,15 @@ describe('PaidServicesPackages.connected', () => {
     expect(capturedProps?.rows[1]?.selected).toBe(true);
     expect(capturedProps?.proceedLabel).toBe('Перейти к продвижению');
     expect(capturedProps?.promoBannerMessage).toBe('Чем больше количество, тем дешевле');
+  });
+
+  it('builds package labels via pluralized i18n strings', () => {
+    renderPackages();
+
+    expect(capturedProps?.rows[0]?.title).toBe('1 объявление');
+    expect(capturedProps?.rows[1]?.title).toBe('2 объявления');
+    expect(capturedProps?.rows[3]?.title).toBe('5 объявлений');
+    expect(capturedProps?.footerSummaryLeft).toBe('Итого за 2 объявления');
   });
 
   it('goBack when back pressed and canGoBack', () => {

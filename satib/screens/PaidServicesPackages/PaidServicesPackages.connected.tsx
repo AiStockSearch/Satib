@@ -1,8 +1,6 @@
-import type { I18n } from '@lingui/core';
-import { t } from '@lingui/macro';
-import { useLingui } from '@lingui/react';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useLingui } from '@lingui/react';
 import { useCallback, useMemo } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@shopify/restyle';
@@ -18,53 +16,8 @@ import { PAID_SERVICES_FLOW_ROUTER } from '@/screens/PaidServices/flow/PaidServi
 import type { PaidServicesStackParamList } from '@/screens/PaidServices/flow/PaidServicesFlowParamList';
 import type { PaidServicesSelectableRowVm } from '@/screens/PaidServices/PaidServices.types';
 
+import { useCustomTeams } from './hooks/useCustomTeams';
 import { PaidServicesPackagesView } from './PaidServicesPackages.screen';
-
-function packageTitle(i18n: I18n, id: string): string {
-  switch (id) {
-    case 'pkg-1':
-      return i18n._(t`1 объявление`);
-    case 'pkg-2':
-      return i18n._(t`2 объявления`);
-    case 'pkg-3':
-      return i18n._(t`3 объявления`);
-    case 'pkg-4':
-      return i18n._(t`5 объявлений`);
-    case 'pkg-5':
-      return i18n._(t`7 объявлений`);
-    case 'pkg-6':
-      return i18n._(t`10 объявлений`);
-    case 'pkg-7':
-      return i18n._(t`15 объявлений`);
-    case 'pkg-8':
-      return i18n._(t`30 объявлений`);
-    default:
-      return '';
-  }
-}
-
-function packageFooterSummary(i18n: I18n, adsCount: number): string {
-  switch (adsCount) {
-    case 1:
-      return i18n._(t`Итого за 1 объявление`);
-    case 2:
-      return i18n._(t`Итого за 2 объявления`);
-    case 3:
-      return i18n._(t`Итого за 3 объявления`);
-    case 5:
-      return i18n._(t`Итого за 5 объявлений`);
-    case 7:
-      return i18n._(t`Итого за 7 объявлений`);
-    case 10:
-      return i18n._(t`Итого за 10 объявлений`);
-    case 15:
-      return i18n._(t`Итого за 15 объявлений`);
-    case 30:
-      return i18n._(t`Итого за 30 объявлений`);
-    default:
-      return i18n._(t`Итого`);
-  }
-}
 
 export function PaidServicesPackagesScreen() {
   const { i18n } = useLingui();
@@ -74,43 +27,44 @@ export function PaidServicesPackagesScreen() {
   const insets = useSafeAreaInsets();
   const { state, dispatch } = usePaidServicesFlow();
   const { selectedPackageId, termsAccepted } = state.packages;
+  const customTeams = useCustomTeams();
 
   useFocusEffect(
     useCallback(() => {
       hideBottomTabs();
       return () => showBottomTabs();
-    }, [hideBottomTabs, showBottomTabs]),
+    }, [hideBottomTabs, showBottomTabs])
   );
 
   const selectedPackage = useMemo(
-    () => PAID_SERVICES_MOCK_PACKAGES.find((p) => p.id === selectedPackageId) ?? PAID_SERVICES_MOCK_PACKAGES[1],
-    [selectedPackageId],
+    () =>
+      PAID_SERVICES_MOCK_PACKAGES.find((p) => p.id === selectedPackageId) ??
+      PAID_SERVICES_MOCK_PACKAGES[1],
+    [selectedPackageId]
   );
-
-  const perUnitCaptionPackages = i18n._(t`за объявление`);
 
   const packageRows: PaidServicesSelectableRowVm[] = useMemo(
     () =>
       PAID_SERVICES_MOCK_PACKAGES.map((p) => ({
         id: p.id,
-        title: packageTitle(i18n, p.id),
+        title: customTeams.packageTitle(p.adsCount),
         discountLabel: `−${p.discountPercent}%`,
         totalFormatted: formatSumAmount(i18n, p.totalSom),
         perUnitFormatted: formatSumAmount(i18n, p.perAdSom),
-        perUnitCaption: perUnitCaptionPackages,
+        perUnitCaption: customTeams.perUnitCaptionPackages,
         selected: p.id === selectedPackageId,
       })),
-    [i18n, perUnitCaptionPackages, selectedPackageId],
+    [customTeams, i18n, selectedPackageId]
   );
 
   const footerSummaryLeft = useMemo(
-    () => packageFooterSummary(i18n, selectedPackage.adsCount),
-    [i18n, selectedPackage.adsCount],
+    () => customTeams.packageFooterSummary(selectedPackage.adsCount),
+    [customTeams, selectedPackage.adsCount]
   );
 
   const footerTotalFormatted = useMemo(
     () => formatSumAmount(i18n, selectedPackage.totalSom),
-    [i18n, selectedPackage.totalSom],
+    [i18n, selectedPackage.totalSom]
   );
 
   const onPressBack = useCallback(() => {
@@ -123,7 +77,7 @@ export function PaidServicesPackagesScreen() {
     (id: string) => {
       dispatch({ type: 'packages/set', payload: { selectedPackageId: id } });
     },
-    [dispatch],
+    [dispatch]
   );
 
   const onToggleTerms = useCallback(() => {
@@ -137,25 +91,25 @@ export function PaidServicesPackagesScreen() {
   }, [dispatch, navigation, termsAccepted]);
 
   const onPressTermsLink = useCallback(() => {
-    showBriefHintToast(i18n._(t`Условия пакета появятся после подключения контента.`));
-  }, [i18n]);
+    showBriefHintToast(customTeams.termsNotAvailableToastMessage);
+  }, [customTeams.termsNotAvailableToastMessage]);
 
   const viewProps = useMemo(
     () => ({
       screenBg: colors.settingsScreenCanvas,
-      title: i18n._(t`Платные услуги`),
-      sectionTitle: i18n._(t`Приобрести пакеты объявлений`),
+      title: customTeams.title,
+      sectionTitle: customTeams.sectionTitle,
       rows: packageRows,
       onSelectRow,
-      promoBannerMessage: i18n._(t`Чем больше количество, тем дешевле`),
-      termsLinkLabel: i18n._(t`Ознакомиться с условиями пакета объявлений`),
+      promoBannerMessage: customTeams.promoBannerMessage,
+      termsLinkLabel: customTeams.termsLinkLabel,
       onPressTermsLink,
       footerSummaryLeft,
       footerTotalFormatted,
-      proceedLabel: i18n._(t`Перейти к продвижению`),
+      proceedLabel: customTeams.proceedLabel,
       proceedDisabled: !termsAccepted,
       onPressProceed,
-      termsCheckboxLabel: i18n._(t`Ознакомлен(а) с условиями пакета объявлений`),
+      termsCheckboxLabel: customTeams.termsCheckboxLabel,
       termsAccepted,
       onToggleTerms,
       bottomInset: insets.bottom,
@@ -165,7 +119,6 @@ export function PaidServicesPackagesScreen() {
       colors.settingsScreenCanvas,
       footerSummaryLeft,
       footerTotalFormatted,
-      i18n,
       insets.bottom,
       onPressBack,
       onPressProceed,
@@ -173,8 +126,9 @@ export function PaidServicesPackagesScreen() {
       onSelectRow,
       onToggleTerms,
       packageRows,
+      customTeams,
       termsAccepted,
-    ],
+    ]
   );
 
   return <PaidServicesPackagesView {...viewProps} />;
