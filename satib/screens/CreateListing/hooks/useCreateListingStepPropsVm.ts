@@ -82,8 +82,13 @@ export function useCreateListingStepPropsVm({
     showBriefHintToast(copy.toasts.geolocationFailed);
   }, [copy.toasts.geolocationFailed]);
 
+  const [reverseGeocodeLimitModalVisible, setReverseGeocodeLimitModalVisible] = useState(false);
+
   const step1Vm = useListingWizardStep1(state.draft.location, dispatch, {
     onGeolocationFailed,
+    onReverseGeocodeCoordinateFallback: () => {
+      setReverseGeocodeLimitModalVisible(true);
+    },
   });
 
   const mediaVm = useListingWizardMedia({ draft: state.draft, dispatch });
@@ -205,6 +210,10 @@ export function useCreateListingStepPropsVm({
     publishVm.reset();
     navigation.goBack();
   }, [navigation.goBack, publishVm.reset]);
+
+  const onCloseReverseGeocodeLimitModal = useCallback(() => {
+    setReverseGeocodeLimitModalVisible(false);
+  }, []);
 
   const requestPublish = useCallback(() => {
     uiLogInfo('listingWizard.publish.modal.open', { flowMode: flowOpts.flowMode });
@@ -353,6 +362,11 @@ export function useCreateListingStepPropsVm({
       (publishVm.state.errorMessage?.trim() || copy.adBlockedModal.fallbackDescription),
     adBlockedModalButtonLabel: copy.adBlockedModal.buttonLabel,
     onCloseAdBlockedModal,
+    reverseGeocodeLimitModalVisible,
+    reverseGeocodeLimitModalTitle: copy.reverseGeocodeLimitModal.title,
+    reverseGeocodeLimitModalDescription: copy.reverseGeocodeLimitModal.description,
+    reverseGeocodeLimitModalButtonLabel: copy.reverseGeocodeLimitModal.buttonLabel,
+    onCloseReverseGeocodeLimitModal,
     publishProgressModalVisible: publishModal.phase === 'confirm' || publishModal.phase === 'publishRun',
     publishProgressModalMode: publishModal.phase === 'publishRun' ? 'publishRun' : 'confirm',
     publishProgressModalConfirmTitle: copy.publishProgressModal.confirmTitle,
