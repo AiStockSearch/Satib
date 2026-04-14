@@ -1,8 +1,10 @@
 import type { RefObject } from 'react';
 import type MapView from 'react-native-maps';
-import type { Coordinates } from 'react-native-maps';
 
 import { vs } from '@/utils/scale';
+
+/** Минимальная пара широта/долгота для imperative API `react-native-maps`. */
+export type ReactNativeMapCoordinate = Readonly<{ latitude: number; longitude: number }>;
 
 export type FitReactNativeMapOptions = {
   edgePadding?: { top: number; bottom: number; left: number; right: number };
@@ -28,7 +30,7 @@ function defaultFitEdgePadding() {
 /** `react-native-maps` MapView: подогнать камеру под набор точек (как в маркетинговом превью или визарде). */
 export function fitReactNativeMapToCoordinates(
   mapRef: RefObject<MapView | null>,
-  coordinates: Coordinates[],
+  coordinates: ReactNativeMapCoordinate[],
   options?: FitReactNativeMapOptions,
 ): void {
   const map = mapRef.current;
@@ -42,7 +44,7 @@ export function fitReactNativeMapToCoordinates(
 /** `react-native-maps` MapView: плавно приблизить к точке (общий пресет «close-up»). */
 export function animateReactNativeMapToCoordinate(
   mapRef: RefObject<MapView | null>,
-  coordinate: Coordinates,
+  coordinate: ReactNativeMapCoordinate,
   options?: AnimateReactNativeMapOptions,
 ): void {
   const map = mapRef.current;

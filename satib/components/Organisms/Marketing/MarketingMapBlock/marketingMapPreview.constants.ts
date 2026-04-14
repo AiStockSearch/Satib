@@ -1,5 +1,3 @@
-import type { Coordinates } from 'react-native-maps';
-
 /** Region deltas for read-only marketing map preview (`react-native-maps` на iOS), ~city zoom. */
 export const MARKETING_MAP_GOOGLE_PREVIEW_LATITUDE_DELTA = 0.055;
 export const MARKETING_MAP_GOOGLE_PREVIEW_LONGITUDE_DELTA = 0.055;
@@ -14,7 +12,11 @@ export const MARKETING_MAP_DEMO_MOSCOW_CENTER = {
 } as const;
 
 /** Две демо-точки для read-only карты «Наши офисы» (пока нет API). */
-export type MarketingMapOfficeMarker = Coordinates & { readonly address: string };
+export type MarketingMapOfficeMarker = Readonly<{
+  latitude: number;
+  longitude: number;
+  address: string;
+}>;
 
 export const MARKETING_MAP_OFFICE_MARKERS: readonly MarketingMapOfficeMarker[] = [
   {
