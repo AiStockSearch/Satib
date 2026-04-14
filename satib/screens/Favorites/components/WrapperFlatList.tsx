@@ -1,6 +1,6 @@
 import { View } from '@/components/Themed';
-import React, { useMemo } from 'react';
-import { FlatList, RefreshControl } from 'react-native';
+import { useMemo } from 'react';
+import { FlatList, RefreshControl, StyleSheet } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { useLingui } from '@lingui/react';
 import type { StyleProp, ViewStyle } from 'react-native';
@@ -16,7 +16,16 @@ import { favoritesContentStyles as styles } from './FavoritesContent.styles';
 import { FavoritesEmptyState } from './FavoritesEmptyState';
 import { SavedSearchCard } from './SavedSearchCard';
 
-function mapFavoriteToHomeItem(item: FavoriteCardVM): HomeSectionItem {
+type HomeSectionItemWithFavoriteDisplayFields = HomeSectionItem & Pick<
+  FavoriteCardVM,
+  'images' | 'addressText' | 'promotionToneKey'
+>;
+
+type TransitionalFavoriteToHomeItemMapper = (
+  item: FavoriteCardVM
+) => HomeSectionItemWithFavoriteDisplayFields;
+
+const mapFavoriteToHomeItem: TransitionalFavoriteToHomeItemMapper = (item) => {
   return {
     id: item.id,
     title: item.title,
@@ -25,10 +34,13 @@ function mapFavoriteToHomeItem(item: FavoriteCardVM): HomeSectionItem {
     priceKind: item.priceKind ?? 'fixed',
     currencyCode: '',
     image: item.imageUri ? { uri: item.imageUri } : undefined,
+    images: item.images,
+    addressText: item.addressText,
+    promotionToneKey: item.promotionToneKey,
     badge: item.badge,
     promotionCodes: item.promotionCodes ?? [],
   };
-}
+};
 
 export const WrapperFlatList = ({
   vm,
@@ -53,11 +65,37 @@ export const WrapperFlatList = ({
 }) => {
   const { i18n } = useLingui();
   const theme = useTheme<AppRestyleTheme>();
-  const listBackgroundStyle = { backgroundColor: theme.colors.backgroundSurface } as const;
+  const themedStyles = useMemo(
+    () =>
+      StyleSheet.create({
+        listBackground: {
+          backgroundColor: theme.colors.backgroundSurface,
+        },
+        savedFooterContainer: {
+          backgroundColor: theme.colors.backgroundSurface,
+        },
+        clearButton: {
+          backgroundColor: theme.colors.backgroundSurface,
+        },
+        clearButtonText: {
+          color: theme.colors.foregroundSubdued,
+        },
+      }),
+    [theme.colors.backgroundSurface, theme.colors.foregroundSubdued]
+  );
   const parityFavoriteItems = useMemo(() => {
     const rows = splitCategoriesByParity(vm.favoriteItems);
     return [...rows.topRow, ...rows.bottomRow];
   }, [vm.favoriteItems]);
+  const parityFavoriteGridItems = useMemo(
+    () =>
+      parityFavoriteItems.map((favoriteItem) => ({
+        id: favoriteItem.id,
+        isLiked: favoriteItem.isLiked,
+        homeItem: mapFavoriteToHomeItem(favoriteItem),
+      })),
+    [parityFavoriteItems]
+  );
 
   if (vm.activeTab === 'favorites') {
     if (vm.favoriteItems.length === 0) {
@@ -72,9 +110,9 @@ export const WrapperFlatList = ({
     return (
       <FlatList
         key='favorites-grid'
-        style={listBackgroundStyle}
+        style={themedStyles.listBackground}
         extraData={i18n.locale}
-        data={parityFavoriteItems}
+        data={parityFavoriteGridItems}
         keyExtractor={(x) => x.id}
         numColumns={2}
         columnWrapperStyle={styles.homeLikeGridColumn}
@@ -85,18 +123,15 @@ export const WrapperFlatList = ({
             <RefreshControl refreshing={Boolean(refreshingFavorites)} onRefresh={onRefreshFavorites} />
           ) : undefined
         }
-        renderItem={({ item }) => {
-          const homeItem = mapFavoriteToHomeItem(item);
-          return (
-            <HomeOfferCardGrid
-              item={homeItem}
-              testID={`home-offer-card-${item.id}`}
-              onPress={() => onPressFavoriteItem(item.id)}
-              isFavorite={item.isLiked}
-              onPressFavorite={() => onToggleLike(item.id)}
-            />
-          );
-        }}
+        renderItem={({ item }) => (
+          <HomeOfferCardGrid
+            item={item.homeItem}
+            testID={`home-offer-card-${item.id}`}
+            onPress={() => onPressFavoriteItem(item.id)}
+            isFavorite={item.isLiked}
+            onPressFavorite={() => onToggleLike(item.id)}
+          />
+        )}
         ListFooterComponent={<View style={footerSpace} />}
       />
     );
@@ -115,7 +150,7 @@ export const WrapperFlatList = ({
   return (
     <FlatList
       key='saved-searches-list'
-      style={listBackgroundStyle}
+      style={themedStyles.listBackground}
       extraData={i18n.locale}
       data={vm.savedSearchItems}
       keyExtractor={(x) => x.id}
@@ -125,14 +160,14 @@ export const WrapperFlatList = ({
         <SavedSearchCard item={item} onRemove={onRemoveSavedSearch} onPress={onPressSavedSearch} />
       )}
       ListFooterComponent={
-        <View style={[styles.footer, listBackgroundStyle]}>
+        <View style={[styles.footer, themedStyles.savedFooterContainer]}>
           <Pressable
             accessibilityRole='button'
-            style={[styles.clearButton, { backgroundColor: theme.colors.backgroundSurface }]}
+            style={[styles.clearButton, themedStyles.clearButton]}
             onPress={onClearSavedSearches}
             testID='saved-search-clear-all'
           >
-            <Typography variant='button' weight='semibold' style={{ color: theme.colors.foregroundSubdued }}>
+            <Typography variant='button' weight='semibold' style={themedStyles.clearButtonText}>
               {vm.clearFiltersLabel}
             </Typography>
           </Pressable>
