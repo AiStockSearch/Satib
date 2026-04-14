@@ -4,13 +4,14 @@ import { View } from 'react-native';
 
 import { AppTextField } from '@/components/Molecules/AppTextField';
 import { Typography } from '@/components/Typography';
+import { withRuntimeSafeBlock } from '@/core/runtime';
 import { PaidServicesPromotionServiceRow } from '@/screens/PaidServicesPromotion/components/PaidServicesPromotionServiceRow';
 import type { AppRestyleTheme } from '@/theme';
 import { createPaidServicesPromotionServicesSectionStyles } from './PaidServicesPromotionServicesSection.styles';
 import type { PaidServicesPromotionServicesSectionProps } from './PaidServicesPromotionServicesSection.types';
 import PaidServicesPromoBanner from '@/components/Molecules/PaidServicesPromoBanner';
 
-export const PaidServicesPromotionServicesSection = memo(function PaidServicesPromotionServicesSection(
+const PaidServicesPromotionServicesSectionBase = memo(function PaidServicesPromotionServicesSection(
   props: PaidServicesPromotionServicesSectionProps,
 ) {
   const theme = useTheme<AppRestyleTheme>();
@@ -47,4 +48,8 @@ export const PaidServicesPromotionServicesSection = memo(function PaidServicesPr
       </View>
     </>
   );
+});
+
+export const PaidServicesPromotionServicesSection = withRuntimeSafeBlock(PaidServicesPromotionServicesSectionBase, {
+  blockName: 'PaidServicesPromotionServicesSection',
 });

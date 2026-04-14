@@ -4,6 +4,8 @@ import { act, fireEvent } from '@testing-library/react-native';
 import { renderWithRestyle } from '@/test-utils/renderWithRestyle';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { SignInSmsStartConnected } from './SignInSmsStart.connected';
+import { SignInSmsStartScreen } from './SignInSmsStart.screen';
+import type { SignInSmsStartHandlers, SignInSmsStartViewModel } from './SignInSmsStart.types';
 
 jest.mock('@/wrapper/Modal/wrapper.modal', () => {
   const React = require('react');
@@ -54,9 +56,76 @@ describe('SignInSmsStart (integration)', () => {
     expect(mockStartSms.mutate).toHaveBeenCalledTimes(0);
   });
 
+  it('renders legal disclaimer texts', () => {
+    const nav = { navigate: jest.fn() };
+    const { getByText } = renderWithRestyle(
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      <LinguiProvider>
+        <SignInSmsStartConnected navigation={nav as any} route={{ params: undefined } as any} />
+      </LinguiProvider>
+    );
+
+    expect(
+      getByText('Авторизуюсь, вы соглашаетесь с политикой обработки персональных данных и')
+    ).toBeTruthy();
+    expect(getByText('пользовательским соглашением')).toBeTruthy();
+  });
+
+  it('calls onPressUserAgreement when legal link is pressed', () => {
+    const onPressUserAgreement = jest.fn();
+    const vm: SignInSmsStartViewModel = {
+      tabLoginLabel: 'Вход',
+      tabRegisterLabel: 'Регистрация',
+      mode: 'login',
+      phoneLabel: 'Телефон',
+      phonePlaceholder: '',
+      submitLabel: 'Получить смс',
+      legalPrefixText: 'Авторизуюсь, вы соглашаетесь с политикой обработки персональных данных и',
+      legalLinkText: 'пользовательским соглашением',
+      selectedCountryTitle: 'Таджикистан',
+      selectedCountryFlag: '🇹🇯',
+      selectedDialCode: '+992',
+      isSubmitting: false,
+      errorMessage: null,
+    };
+    const handlers: SignInSmsStartHandlers = {
+      onChangeMode: jest.fn(),
+      onPressCountry: jest.fn(),
+      onChangePhone: jest.fn(),
+      onSubmit: jest.fn(),
+      onPressUserAgreement,
+    };
+
+    const { getByText, getByTestId } = renderWithRestyle(
+      <SignInSmsStartScreen
+        vm={vm}
+        handlers={handlers}
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        country={
+          {
+            code: 'tj',
+            name: 'Tajikistan',
+            dialCode: '+992',
+            flag: '🇹🇯',
+            placeholder: '+992 XX XXX XX XX',
+          } as any
+        }
+        phoneDigits=''
+      />
+    );
+
+    expect(getByText(vm.legalPrefixText)).toBeTruthy();
+    expect(getByText(vm.legalLinkText)).toBeTruthy();
+
+    fireEvent.press(getByTestId('signInSmsStart.legal.userAgreementLink'));
+    expect(onPressUserAgreement).toHaveBeenCalledTimes(1);
+  });
+
   it('submits full phone with +7 after selecting Russia', () => {
     const nav = { navigate: jest.fn() };
-    mockStartSms.mutate.mockImplementation((_input: unknown, opts?: { onSuccess?: () => void }) => opts?.onSuccess?.());
+    mockStartSms.mutate.mockImplementation((_input: unknown, opts?: { onSuccess?: () => void }) =>
+      opts?.onSuccess?.()
+    );
 
     const { getByTestId } = renderWithRestyle(
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -77,12 +146,17 @@ describe('SignInSmsStart (integration)', () => {
       { phone: '+79991234567' },
       expect.objectContaining({ onSuccess: expect.any(Function) })
     );
-    expect(nav.navigate).toHaveBeenCalledWith('SignInSmsConfirm', expect.objectContaining({ phone: '+79991234567' }));
+    expect(nav.navigate).toHaveBeenCalledWith(
+      'SignInSmsConfirm',
+      expect.objectContaining({ phone: '+79991234567' })
+    );
   });
 
   it('submits full phone with +992 after selecting Tajikistan', () => {
     const nav = { navigate: jest.fn() };
-    mockStartSms.mutate.mockImplementation((_input: unknown, opts?: { onSuccess?: () => void }) => opts?.onSuccess?.());
+    mockStartSms.mutate.mockImplementation((_input: unknown, opts?: { onSuccess?: () => void }) =>
+      opts?.onSuccess?.()
+    );
 
     const { getByTestId } = renderWithRestyle(
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -101,12 +175,17 @@ describe('SignInSmsStart (integration)', () => {
       { phone: '+992901234567' },
       expect.objectContaining({ onSuccess: expect.any(Function) })
     );
-    expect(nav.navigate).toHaveBeenCalledWith('SignInSmsConfirm', expect.objectContaining({ phone: '+992901234567' }));
+    expect(nav.navigate).toHaveBeenCalledWith(
+      'SignInSmsConfirm',
+      expect.objectContaining({ phone: '+992901234567' })
+    );
   });
 
   it('submits register flow via register mutation and navigates with mode=register', () => {
     const nav = { navigate: jest.fn() };
-    mockRegisterSms.mutate.mockImplementation((_input: unknown, opts?: { onSuccess?: () => void }) => opts?.onSuccess?.());
+    mockRegisterSms.mutate.mockImplementation(
+      (_input: unknown, opts?: { onSuccess?: () => void }) => opts?.onSuccess?.()
+    );
 
     const { getByTestId } = renderWithRestyle(
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -130,7 +209,9 @@ describe('SignInSmsStart (integration)', () => {
 
   it('shows error from register mutation when in register mode', () => {
     const nav = { navigate: jest.fn() };
-    mockRegisterSms.error = { response: { data: { message: 'Телефон уже зарегистрирован' } } } as unknown;
+    mockRegisterSms.error = {
+      response: { data: { message: 'Телефон уже зарегистрирован' } },
+    } as unknown;
 
     const { getByTestId, getByText } = renderWithRestyle(
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -148,9 +229,13 @@ describe('SignInSmsStart (integration)', () => {
     jest.useFakeTimers();
     const nav = { navigate: jest.fn() };
 
-    mockStartSms.mutate.mockImplementation((_input: unknown, opts?: { onError?: (e: unknown) => void }) => {
-      opts?.onError?.({ response: { data: { message: 'Слишком часто. Повторите через 3 сек.' } } });
-    });
+    mockStartSms.mutate.mockImplementation(
+      (_input: unknown, opts?: { onError?: (e: unknown) => void }) => {
+        opts?.onError?.({
+          response: { data: { message: 'Слишком часто. Повторите через 3 сек.' } },
+        });
+      }
+    );
 
     try {
       const { getByTestId, getByText } = renderWithRestyle(
@@ -185,10 +270,22 @@ describe('SignInSmsStart (integration)', () => {
 
   it('auto switches to register when login says not registered', () => {
     const nav = { navigate: jest.fn() };
-    mockStartSms.mutate.mockImplementation((_input: unknown, opts?: { onError?: (e: unknown) => void }) => {
-      opts?.onError?.({ response: { data: { statusCode: 401, message: 'Номер телефона не зарегистрирован', error: 'Unauthorized' } } });
-    });
-    mockRegisterSms.mutate.mockImplementation((_input: unknown, opts?: { onSuccess?: () => void }) => opts?.onSuccess?.());
+    mockStartSms.mutate.mockImplementation(
+      (_input: unknown, opts?: { onError?: (e: unknown) => void }) => {
+        opts?.onError?.({
+          response: {
+            data: {
+              statusCode: 401,
+              message: 'Номер телефона не зарегистрирован',
+              error: 'Unauthorized',
+            },
+          },
+        });
+      }
+    );
+    mockRegisterSms.mutate.mockImplementation(
+      (_input: unknown, opts?: { onSuccess?: () => void }) => opts?.onSuccess?.()
+    );
 
     const { getByTestId } = renderWithRestyle(
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -209,10 +306,22 @@ describe('SignInSmsStart (integration)', () => {
 
   it('auto switches to login when register says already registered', () => {
     const nav = { navigate: jest.fn() };
-    mockRegisterSms.mutate.mockImplementation((_input: unknown, opts?: { onError?: (e: unknown) => void }) => {
-      opts?.onError?.({ response: { data: { statusCode: 409, message: 'Такой телефон уже зарегистрирован. Войдите через SMS-код.', error: 'Conflict' } } });
-    });
-    mockStartSms.mutate.mockImplementation((_input: unknown, opts?: { onSuccess?: () => void }) => opts?.onSuccess?.());
+    mockRegisterSms.mutate.mockImplementation(
+      (_input: unknown, opts?: { onError?: (e: unknown) => void }) => {
+        opts?.onError?.({
+          response: {
+            data: {
+              statusCode: 409,
+              message: 'Такой телефон уже зарегистрирован. Войдите через SMS-код.',
+              error: 'Conflict',
+            },
+          },
+        });
+      }
+    );
+    mockStartSms.mutate.mockImplementation((_input: unknown, opts?: { onSuccess?: () => void }) =>
+      opts?.onSuccess?.()
+    );
 
     const { getByTestId } = renderWithRestyle(
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -232,4 +341,3 @@ describe('SignInSmsStart (integration)', () => {
     expect(mockStartSms.mutate).toHaveBeenCalledTimes(1);
   });
 });
-

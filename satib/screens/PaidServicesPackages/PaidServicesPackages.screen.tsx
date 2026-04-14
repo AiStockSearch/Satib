@@ -1,12 +1,10 @@
-import { useTheme } from '@shopify/restyle';
 import { memo, useCallback, useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { PaidServicesCheckoutFooter } from '@/components/Molecules/PaidServicesCheckoutFooter';
-import PaidServicesPromoBanner, { usePaidServicesPromoBannerLayout } from '@/components/Molecules/PaidServicesPromoBanner';
+import PaidServicesPromoBanner from '@/components/Molecules/PaidServicesPromoBanner';
 import { PaidServicesPackageCard } from '@/components/Organisms/PaidServicesPackageCard/PaidServicesPackageCard';
 import { Typography } from '@/components/Typography';
-import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { SvgXml } from 'react-native-svg';
@@ -20,32 +18,7 @@ const svg = `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="
 </svg>`;
 
 export const PaidServicesPackagesView = memo(function PaidServicesPackagesView(props: PaidServicesPackagesViewProps) {
-  const theme = useTheme<AppRestyleTheme>();
-  const {value,onLayout} = usePaidServicesPromoBannerLayout();
-  const themed = useMemo(
-    () =>
-      StyleSheet.create({
-        screen: { backgroundColor: props.screenBg },
-        termsLink: {
-          marginTop: vs(4),
-          marginBottom: vs(16),
-          alignSelf: 'center',
-          flexDirection: 'row',
-          alignItems: 'center',
-          gap: s(3),
-        },
-        termsLinkText: {
-          color: theme.colors.foregroundSubdued,
-          fontSize: ms(13),
-          lineHeight: vs(16),
-        },
-        scrollPad: {
-          paddingHorizontal: s(16),
-          paddingBottom: vs(24),
-        },
-      }),
-    [props.screenBg, theme.colors],
-  );
+  const canRenderContent = props.stateModel.status === 'content';
 
   const renderRow = useCallback(
     (row: PaidServicesPackagesViewProps['rows'][number]) => (
@@ -66,34 +39,36 @@ export const PaidServicesPackagesView = memo(function PaidServicesPackagesView(p
 
 
   return (
-    <View style={[styles.root, themed.screen]} testID='paid-services-packages-screen'>
-      <AppHeader variant='light' title={props.title} canGoBack onPressBack={props.onPressBack} />
+    <View style={[styles.root, props.customStyles.screen]} testID='paid-services-packages-screen'>
+      <AppHeader variant='light' title={props.copy.title} canGoBack onPressBack={props.onPressBack} />
       <View style={styles.body}>
-        <ScrollView style={styles.scroll} contentContainerStyle={themed.scrollPad} showsVerticalScrollIndicator={false}>
+        <ScrollView style={styles.scroll} contentContainerStyle={props.customStyles.scrollPad} showsVerticalScrollIndicator={false}>
           <Typography weight='semibold' style={styles.sectionTitle}>
-            {props.sectionTitle}
+            {props.copy.sectionTitle}
           </Typography>
-          {props.rows.map(renderRow)}
-          {props.promoBannerMessage ?
-          <View  onLayout={onLayout} style={{flex:1}}>
-            <PaidServicesPromoBanner width={value.width} />
-            </View>
-            : null}
-          <Pressable onPress={props.onPressTermsLink} style={themed.termsLink} testID='paid-services-packages-terms-link'>
-            <SvgXml xml={svg} width={s(18)} height={s(18)} />
-            <Typography weight='regular' style={themed.termsLinkText}>
-              {props.termsLinkLabel}
-            </Typography>
-          </Pressable>
+          {canRenderContent ? (
+            <>
+              {props.rows.map(renderRow)}
+              {props.promoBannerMessage ?
+                <PaidServicesPromoBanner />
+                : null}
+              <Pressable onPress={props.onPressTermsLink} style={props.customStyles.termsLink} testID='paid-services-packages-terms-link'>
+                <SvgXml xml={svg} width={s(18)} height={s(18)} />
+                <Typography weight='regular' style={props.customStyles.termsLinkText}>
+                  {props.copy.termsLinkLabel}
+                </Typography>
+              </Pressable>
+            </>
+          ) : null}
         </ScrollView>
         <PaidServicesCheckoutFooter
           bottomInset={props.bottomInset}
-          footerSummaryLeft={props.footerSummaryLeft}
-          footerTotalFormatted={props.footerTotalFormatted}
-          proceedLabel={props.proceedLabel}
+          footerSummaryLeft={props.copy.footerSummaryLeft}
+          footerTotalFormatted={props.copy.footerTotalFormatted}
+          proceedLabel={props.copy.proceedLabel}
           proceedDisabled={props.proceedDisabled}
           onPressProceed={props.onPressProceed}
-          termsCheckboxLabel={props.termsCheckboxLabel}
+          termsCheckboxLabel={props.copy.termsCheckboxLabel}
           termsAccepted={props.termsAccepted}
           onToggleTerms={props.onToggleTerms}
         />

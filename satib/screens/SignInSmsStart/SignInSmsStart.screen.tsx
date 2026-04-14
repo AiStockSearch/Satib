@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
@@ -20,6 +20,21 @@ function createStyles(colors: AppRestyleTheme['colors']) {
       backgroundColor: colors.backgroundRegular,
     },
     ctaWrap: { marginTop: vs(18) },
+    spacer: { flex: 1 },
+    legalWrap: {
+      alignItems: 'center',
+      paddingBottom: vs(8),
+    },
+    legalPrefix: {
+      color: colors.textSecondary,
+      textAlign: 'center',
+    },
+    legalLink: {
+      color: colors.linkPrimary,
+      textAlign: 'center',
+      textDecorationLine: 'underline',
+      marginTop: vs(4),
+    },
   });
 }
 
@@ -38,7 +53,12 @@ export function SignInSmsStartScreen({
   const styles = useMemo(() => createStyles(theme.colors), [theme.colors]);
   const insets = useSafeAreaInsets();
   return (
-    <View style={[styles.container, { paddingTop: vs(28) + insets.top }]}>
+    <View
+      style={[
+        styles.container,
+        { paddingTop: vs(28) + insets.top, paddingBottom: insets.bottom + vs(16) },
+      ]}
+    >
       <AuthSegmentedTabs
         activeId={vm.mode}
         leftLabel={vm.tabLoginLabel}
@@ -68,7 +88,19 @@ export function SignInSmsStartScreen({
           size='m'
         />
       </View>
+
+      <View style={styles.spacer} />
+
+      <View style={styles.legalWrap}>
+        <Text style={styles.legalPrefix}>{vm.legalPrefixText}</Text>
+        <Pressable
+          testID='signInSmsStart.legal.userAgreementLink'
+          accessibilityRole='link'
+          onPress={handlers.onPressUserAgreement}
+        >
+          <Text style={styles.legalLink}>{vm.legalLinkText}</Text>
+        </Pressable>
+      </View>
     </View>
   );
 }
-

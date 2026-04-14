@@ -14,7 +14,11 @@ export type SmsStartMode = 'login' | 'register';
 export type SmsStartDeps = {
   i18n: I18n;
   navigateToConfirm: (params: { phone: string; mode: SmsStartMode; initialCode?: string }) => void;
-  startSmsLogin: { mutate(input: { phone: string }, opts: MutationOptions<unknown, unknown, unknown>): void; isPending: boolean; error: unknown };
+  startSmsLogin: {
+    mutate(input: { phone: string }, opts: MutationOptions<unknown, unknown, unknown>): void;
+    isPending: boolean;
+    error: unknown;
+  };
   startSmsRegister: {
     mutate(
       input: { phone: string; lang?: PhoneCountry['lang'] },
@@ -78,7 +82,12 @@ export function useSignInSmsStartFlow(deps: SmsStartDeps) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       onError: (err: any) => {
         const mapped = mapAuthErrorToUi(err, { fallbackMessage: '', presentation: 'field' });
-        authUiLog('smsStart.submit.error', { mode, phone, key: mapped.key, retryAfterSeconds: mapped.retryAfterSeconds });
+        authUiLog('smsStart.submit.error', {
+          mode,
+          phone,
+          key: mapped.key,
+          retryAfterSeconds: mapped.retryAfterSeconds,
+        });
 
         if (mode === 'login' && mapped.key === 'NOT_REGISTERED') {
           const guardKey = `login->register:${phone}`;
@@ -86,13 +95,22 @@ export function useSignInSmsStartFlow(deps: SmsStartDeps) {
             lastAutoSwitchRef.current = guardKey;
             setMode('register');
             showBriefHintToast(deps.i18n._(t`Номер не найден. Переключили на регистрацию.`));
-            authUiLog('smsStart.autoSwitch', { from: 'login', to: 'register', phone, reason: mapped.key });
+            authUiLog('smsStart.autoSwitch', {
+              from: 'login',
+              to: 'register',
+              phone,
+              reason: mapped.key,
+            });
             deps.startSmsRegister.mutate(
               { phone, lang: country.lang },
               {
                 onSuccess: (data: any) => {
                   authUiLog('smsStart.autoSwitch.success', { mode: 'register', phone });
-                  deps.navigateToConfirm({ phone, mode: 'register', initialCode: extractDevLoginCode(data) });
+                  deps.navigateToConfirm({
+                    phone,
+                    mode: 'register',
+                    initialCode: extractDevLoginCode(data),
+                  });
                 },
                 onError: () => {
                   // Ошибку регистрации покажем как field-error через registerSms.error (react-query state)
@@ -110,13 +128,22 @@ export function useSignInSmsStartFlow(deps: SmsStartDeps) {
             lastAutoSwitchRef.current = guardKey;
             setMode('login');
             showBriefHintToast(deps.i18n._(t`Номер уже зарегистрирован. Переключили на вход.`));
-            authUiLog('smsStart.autoSwitch', { from: 'register', to: 'login', phone, reason: mapped.key });
+            authUiLog('smsStart.autoSwitch', {
+              from: 'register',
+              to: 'login',
+              phone,
+              reason: mapped.key,
+            });
             deps.startSmsLogin.mutate(
               { phone },
               {
                 onSuccess: (data: any) => {
                   authUiLog('smsStart.autoSwitch.success', { mode: 'login', phone });
-                  deps.navigateToConfirm({ phone, mode: 'login', initialCode: extractDevLoginCode(data) });
+                  deps.navigateToConfirm({
+                    phone,
+                    mode: 'login',
+                    initialCode: extractDevLoginCode(data),
+                  });
                 },
                 onError: () => {
                   // Ошибку логина покажем как field-error через startSms.error (react-query state)
@@ -148,11 +175,20 @@ export function useSignInSmsStartFlow(deps: SmsStartDeps) {
       mode,
       phoneLabel: deps.i18n._(t`Номер телефона`),
       phonePlaceholder: country.placeholder,
-      submitLabel: cooldownLeft > 0 ? `${deps.i18n._(t`Получить смс`)} (${cooldownLeft}s)` : deps.i18n._(t`Получить смс`),
+      submitLabel:
+        cooldownLeft > 0
+          ? `${deps.i18n._(t`Получить смс`)} (${cooldownLeft}s)`
+          : deps.i18n._(t`Получить смс`),
+      legalPrefixText: deps.i18n._(
+        t`Авторизуюсь, вы соглашаетесь с политикой обработки персональных данных и`
+      ),
+      legalLinkText: deps.i18n._(t`пользовательским соглашением`),
       selectedCountryTitle: country.title,
       selectedCountryFlag: country.flagEmoji,
       selectedDialCode: country.dialCode,
-      isSubmitting: (mode === 'login' ? deps.startSmsLogin.isPending : deps.startSmsRegister.isPending) || cooldownLeft > 0,
+      isSubmitting:
+        (mode === 'login' ? deps.startSmsLogin.isPending : deps.startSmsRegister.isPending) ||
+        cooldownLeft > 0,
       errorMessage:
         mode === 'login'
           ? deps.startSmsLogin.error
@@ -196,6 +232,9 @@ export function useSignInSmsStartFlow(deps: SmsStartDeps) {
         if (!canSubmit) return;
         onSubmit();
       },
+      onPressUserAgreement: () => {
+        authUiLog('smsStart.userAgreement.press');
+      },
       onCloseFlagModal: () => {
         authUiLog('smsStart.country.close');
         setFlagModalVisible(false);
@@ -209,4 +248,3 @@ export function useSignInSmsStartFlow(deps: SmsStartDeps) {
     },
   };
 }
-

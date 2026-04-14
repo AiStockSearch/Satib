@@ -77,3 +77,7 @@ export function useCustomTeams() {
     };
   }, [i18n]);
 }
+
+// Backward-compatible alias for the project naming convention:
+// useCustomText -> copy.
+export const useCustomText = useCustomTeams;

@@ -51,6 +51,11 @@ jest.mock('@/components/Molecules/BriefHintToast/briefHintToast', () => ({
   showBriefHintToast: jest.fn(),
 }));
 
+jest.mock('@/core/logger', () => ({
+  uiLogInfo: jest.fn(),
+  uiLogWarn: jest.fn(),
+}));
+
 function renderPackages() {
   return render(
     <LinguiProvider>
@@ -72,11 +77,13 @@ describe('PaidServicesPackages.connected', () => {
 
     renderPackages();
 
-    expect(capturedProps?.title).toBe('Платные услуги');
+    expect(capturedProps?.copy.title).toBe('Платные услуги');
     expect(capturedProps?.rows).toHaveLength(8);
     expect(capturedProps?.rows[1]?.selected).toBe(true);
-    expect(capturedProps?.proceedLabel).toBe('Перейти к продвижению');
+    expect(capturedProps?.copy.proceedLabel).toBe('Перейти к продвижению');
     expect(capturedProps?.promoBannerMessage).toBe('Чем больше количество, тем дешевле');
+    expect(capturedProps?.stateModel.status).toBe('content');
+    expect(capturedProps?.customStyles.screen).toBeDefined();
   });
 
   it('builds package labels via pluralized i18n strings', () => {
@@ -85,7 +92,7 @@ describe('PaidServicesPackages.connected', () => {
     expect(capturedProps?.rows[0]?.title).toBe('1 объявление');
     expect(capturedProps?.rows[1]?.title).toBe('2 объявления');
     expect(capturedProps?.rows[3]?.title).toBe('5 объявлений');
-    expect(capturedProps?.footerSummaryLeft).toBe('Итого за 2 объявления');
+    expect(capturedProps?.copy.footerSummaryLeft).toBe('Итого за 2 объявления');
   });
 
   it('goBack when back pressed and canGoBack', () => {

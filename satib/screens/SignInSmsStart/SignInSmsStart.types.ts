@@ -5,6 +5,8 @@ export type SignInSmsStartViewModel = {
   phoneLabel: string;
   phonePlaceholder: string;
   submitLabel: string;
+  legalPrefixText: string;
+  legalLinkText: string;
   selectedCountryTitle: string;
   selectedCountryFlag: string;
   selectedDialCode: string;
@@ -17,5 +19,5 @@ export type SignInSmsStartHandlers = {
   onPressCountry: () => void;
   onChangePhone: (rawNationalDigits: string) => void;
   onSubmit: () => void;
+  onPressUserAgreement: () => void;
 };
-

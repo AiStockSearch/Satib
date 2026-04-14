@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { PaidServicesPackagePriceColumn } from '@/components/Molecules/PaidServicesPackagePriceColumn';
 import { Typography } from '@/components/Typography';
+import { withRuntimeSafeBlock } from '@/core/runtime';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
@@ -74,7 +75,7 @@ function createStyles(colors: AppRestyleTheme['colors']) {
   });
 }
 
-export const PaidServicesPackageCard = memo(function PaidServicesPackageCard({
+const PaidServicesPackageCardBase = memo(function PaidServicesPackageCard({
   title,
   discountLabel,
   totalFormatted,
@@ -114,4 +115,8 @@ export const PaidServicesPackageCard = memo(function PaidServicesPackageCard({
       />
     </Pressable>
   );
+});
+
+export const PaidServicesPackageCard = withRuntimeSafeBlock(PaidServicesPackageCardBase, {
+  blockName: 'PaidServicesPackageCard',
 });

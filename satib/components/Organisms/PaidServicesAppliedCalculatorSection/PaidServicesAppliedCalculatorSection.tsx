@@ -4,12 +4,13 @@ import { useTheme } from '@shopify/restyle';
 
 import { PaidServicesAppliedRow } from '@/components/Molecules/PaidServicesAppliedRow';
 import { Typography } from '@/components/Typography';
+import { withRuntimeSafeBlock } from '@/core/runtime';
 import type { AppRestyleTheme } from '@/theme';
 
 import { createPaidServicesAppliedCalculatorSectionStyles } from './PaidServicesAppliedCalculatorSection.styles';
 import type { PaidServicesAppliedCalculatorSectionProps } from './PaidServicesAppliedCalculatorSection.types';
 
-export const PaidServicesAppliedCalculatorSection = memo(function PaidServicesAppliedCalculatorSection(
+const PaidServicesAppliedCalculatorSectionBase = memo(function PaidServicesAppliedCalculatorSection(
   props: PaidServicesAppliedCalculatorSectionProps,
 ) {
   const theme = useTheme<AppRestyleTheme>();
@@ -51,4 +52,8 @@ export const PaidServicesAppliedCalculatorSection = memo(function PaidServicesAp
       </View>
     </>
   );
+});
+
+export const PaidServicesAppliedCalculatorSection = withRuntimeSafeBlock(PaidServicesAppliedCalculatorSectionBase, {
+  blockName: 'PaidServicesAppliedCalculatorSection',
 });

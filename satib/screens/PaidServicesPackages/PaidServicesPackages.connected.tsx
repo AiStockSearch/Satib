@@ -1,9 +1,9 @@
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useLingui } from '@lingui/react';
-import { useCallback, useMemo } from 'react';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@shopify/restyle';
+import { useCallback, useEffect, useMemo } from 'react';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
 import { formatSumAmount } from '@/components/Modal/PaymentMethodModal/PaymentMethodModal.utils';
@@ -15,11 +15,14 @@ import { usePaidServicesFlow } from '@/screens/PaidServices/flow/PaidServicesFlo
 import { PAID_SERVICES_FLOW_ROUTER } from '@/screens/PaidServices/flow/PaidServicesFlowRouter';
 import type { PaidServicesStackParamList } from '@/screens/PaidServices/flow/PaidServicesFlowParamList';
 import type { PaidServicesSelectableRowVm } from '@/screens/PaidServices/PaidServices.types';
+import { uiLogInfo } from '@/core/logger';
+import { runtimeSafeScreenDefaults, withRuntimeSafeScreen } from '@/core/runtime';
 
-import { useCustomTeams } from './hooks/useCustomTeams';
+import { useCustomStyle } from './hooks/useCustomStyle';
+import { useCustomText } from './hooks/useCustomTeams';
 import { PaidServicesPackagesView } from './PaidServicesPackages.screen';
 
-export function PaidServicesPackagesScreen() {
+function PaidServicesPackagesScreenBase() {
   const { i18n } = useLingui();
   const { colors } = useTheme<AppRestyleTheme>();
   const navigation = useNavigation<NativeStackNavigationProp<PaidServicesStackParamList>>();
@@ -27,7 +30,25 @@ export function PaidServicesPackagesScreen() {
   const insets = useSafeAreaInsets();
   const { state, dispatch } = usePaidServicesFlow();
   const { selectedPackageId, termsAccepted } = state.packages;
-  const customTeams = useCustomTeams();
+  const customText = useCustomText();
+
+  useEffect(() => {
+    uiLogInfo('ui.action', {
+      actionId: 'paid_services_packages.open',
+      screen: 'PaidServicesPackages',
+      target: 'Screen',
+      selectedPackageId,
+      termsAccepted,
+    });
+    return () => {
+      uiLogInfo('ui.action', {
+        actionId: 'paid_services_packages.close',
+        screen: 'PaidServicesPackages',
+        target: 'Screen',
+      });
+    };
+    // Open/close and screen-level diagnostics are tracked once per mount.
+  }, []);
 
   useFocusEffect(
     useCallback(() => {
@@ -43,23 +64,35 @@ export function PaidServicesPackagesScreen() {
     [selectedPackageId]
   );
 
+  useEffect(() => {
+    const selectedExists = PAID_SERVICES_MOCK_PACKAGES.some((p) => p.id === selectedPackageId);
+    if (selectedExists) return;
+    uiLogInfo('ui.action', {
+      actionId: 'paid_services_packages.selection.fallback_applied',
+      screen: 'PaidServicesPackages',
+      target: 'PackageSelection',
+      selectedPackageId,
+      fallbackPackageId: PAID_SERVICES_MOCK_PACKAGES[1]?.id,
+    });
+  }, [selectedPackageId]);
+
   const packageRows: PaidServicesSelectableRowVm[] = useMemo(
     () =>
       PAID_SERVICES_MOCK_PACKAGES.map((p) => ({
         id: p.id,
-        title: customTeams.packageTitle(p.adsCount),
+        title: customText.packageTitle(p.adsCount),
         discountLabel: `−${p.discountPercent}%`,
         totalFormatted: formatSumAmount(i18n, p.totalSom),
         perUnitFormatted: formatSumAmount(i18n, p.perAdSom),
-        perUnitCaption: customTeams.perUnitCaptionPackages,
+        perUnitCaption: customText.perUnitCaptionPackages,
         selected: p.id === selectedPackageId,
       })),
-    [customTeams, i18n, selectedPackageId]
+    [customText, i18n, selectedPackageId]
   );
 
   const footerSummaryLeft = useMemo(
-    () => customTeams.packageFooterSummary(selectedPackage.adsCount),
-    [customTeams, selectedPackage.adsCount]
+    () => customText.packageFooterSummary(selectedPackage.adsCount),
+    [customText, selectedPackage.adsCount]
   );
 
   const footerTotalFormatted = useMemo(
@@ -68,6 +101,11 @@ export function PaidServicesPackagesScreen() {
   );
 
   const onPressBack = useCallback(() => {
+    uiLogInfo('ui.action', {
+      actionId: 'paid_services_packages.back.press',
+      screen: 'PaidServicesPackages',
+      target: 'HeaderBack',
+    });
     if (navigation.canGoBack()) {
       navigation.goBack();
     }
@@ -75,50 +113,94 @@ export function PaidServicesPackagesScreen() {
 
   const onSelectRow = useCallback(
     (id: string) => {
+      uiLogInfo('ui.action', {
+        actionId: 'paid_services_packages.package.select',
+        screen: 'PaidServicesPackages',
+        target: 'PackageRow',
+        packageId: id,
+      });
       dispatch({ type: 'packages/set', payload: { selectedPackageId: id } });
     },
     [dispatch]
   );
 
   const onToggleTerms = useCallback(() => {
+    const nextTermsAccepted = !termsAccepted;
+    uiLogInfo('ui.action', {
+      actionId: 'paid_services_packages.terms.toggle',
+      screen: 'PaidServicesPackages',
+      target: 'TermsCheckbox',
+      nextTermsAccepted,
+    });
     dispatch({ type: 'packages/set', payload: { termsAccepted: !termsAccepted } });
   }, [dispatch, termsAccepted]);
 
   const onPressProceed = useCallback(() => {
-    if (!termsAccepted) return;
+    if (!termsAccepted) {
+      uiLogInfo('ui.action', {
+        actionId: 'paid_services_packages.proceed.blocked_terms_unchecked',
+        screen: 'PaidServicesPackages',
+        target: 'ProceedButton',
+      });
+      return;
+    }
+    uiLogInfo('ui.action', {
+      actionId: 'paid_services_packages.proceed.press',
+      screen: 'PaidServicesPackages',
+      target: 'ProceedButton',
+      selectedPackageId,
+    });
     dispatch({ type: 'flowFlags/set', payload: { enteredPromotion: true } });
     navigation.navigate(PAID_SERVICES_FLOW_ROUTER.Promotion);
-  }, [dispatch, navigation, termsAccepted]);
+  }, [dispatch, navigation, selectedPackageId, termsAccepted]);
 
   const onPressTermsLink = useCallback(() => {
-    showBriefHintToast(customTeams.termsNotAvailableToastMessage);
-  }, [customTeams.termsNotAvailableToastMessage]);
+    uiLogInfo('ui.action', {
+      actionId: 'paid_services_packages.terms_link.press',
+      screen: 'PaidServicesPackages',
+      target: 'TermsLink',
+    });
+    showBriefHintToast(customText.termsNotAvailableToastMessage);
+  }, [customText.termsNotAvailableToastMessage]);
+
+  const copy = useMemo(
+    () => ({
+      title: customText.title,
+      sectionTitle: customText.sectionTitle,
+      termsLinkLabel: customText.termsLinkLabel,
+      footerSummaryLeft,
+      footerTotalFormatted,
+      proceedLabel: customText.proceedLabel,
+      termsCheckboxLabel: customText.termsCheckboxLabel,
+    }),
+    [customText, footerSummaryLeft, footerTotalFormatted]
+  );
+
+  const customStyles = useCustomStyle(colors.settingsScreenCanvas);
+
+  const stateModel = useMemo(() => ({ status: 'content' as const }), []);
 
   const viewProps = useMemo(
     () => ({
-      screenBg: colors.settingsScreenCanvas,
-      title: customTeams.title,
-      sectionTitle: customTeams.sectionTitle,
+      copy,
+      customStyles,
+      stateModel,
       rows: packageRows,
       onSelectRow,
-      promoBannerMessage: customTeams.promoBannerMessage,
-      termsLinkLabel: customTeams.termsLinkLabel,
+      promoBannerMessage: customText.promoBannerMessage,
       onPressTermsLink,
-      footerSummaryLeft,
-      footerTotalFormatted,
-      proceedLabel: customTeams.proceedLabel,
       proceedDisabled: !termsAccepted,
       onPressProceed,
-      termsCheckboxLabel: customTeams.termsCheckboxLabel,
       termsAccepted,
       onToggleTerms,
       bottomInset: insets.bottom,
       onPressBack,
     }),
     [
+      copy,
+      customStyles,
       colors.settingsScreenCanvas,
-      footerSummaryLeft,
-      footerTotalFormatted,
+      customText.promoBannerMessage,
       insets.bottom,
       onPressBack,
       onPressProceed,
@@ -126,10 +208,17 @@ export function PaidServicesPackagesScreen() {
       onSelectRow,
       onToggleTerms,
       packageRows,
-      customTeams,
+      stateModel,
       termsAccepted,
     ]
   );
 
   return <PaidServicesPackagesView {...viewProps} />;
 }
+
+export const PaidServicesPackagesScreen = withRuntimeSafeScreen(PaidServicesPackagesScreenBase, {
+  ...runtimeSafeScreenDefaults,
+  screenName: 'PaidServicesPackages',
+  fallbackTitle: 'Paid services packages runtime crash',
+  alertTitle: 'Paid services packages runtime crash',
+});
