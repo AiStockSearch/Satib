@@ -3,6 +3,7 @@ import React, { memo, useMemo } from 'react';
 import { Platform, View, useColorScheme } from 'react-native';
 import MapView, { Marker as RnmMarker, type MapPressEvent } from 'react-native-maps';
 
+import { buildLeafletOsmMapHtml, isValidLeafletMapCoordinate } from '@/core/maps/leafletOsmHtml';
 import { uiLogInfo } from '@/core/logger';
 import { withRuntimeSafeBlock } from '@/core/runtime';
 import type { AppRestyleTheme } from '@/theme';
@@ -10,44 +11,6 @@ import { isRncWebViewNativeAvailable } from '@/utils/isRncWebViewNativeAvailable
 
 import { createMapShellStyles } from './MapShell.styles';
 import type { MapShellEngine, MapShellProps } from './types';
-
-const OSM_LIGHT_TILES = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
-const OSM_DARK_TILES = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png';
-
-function buildOsmHtml(lat: number, lon: number, darkMode: boolean) {
-  const tiles = darkMode ? OSM_DARK_TILES : OSM_LIGHT_TILES;
-
-  return `
-<!doctype html>
-<html>
-  <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-    <style>
-      html, body, #map { margin: 0; padding: 0; width: 100%; height: 100%; background: ${darkMode ? '#111' : '#fff'}; }
-      .leaflet-control-container { display: none; }
-    </style>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  </head>
-  <body>
-    <div id="map"></div>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script>
-      const map = L.map('map', { zoomControl: false }).setView([${lat}, ${lon}], 14);
-      L.tileLayer('${tiles}', { maxZoom: 20, subdomains: 'abc' }).addTo(map);
-      const marker = L.marker([${lat}, ${lon}]).addTo(map);
-
-      function emit(lat, lng) {
-        window.ReactNativeWebView?.postMessage(JSON.stringify({ type: 'pick', latitude: lat, longitude: lng }));
-      }
-
-      map.on('click', function(e) {
-        marker.setLatLng(e.latlng);
-        emit(e.latlng.lat, e.latlng.lng);
-      });
-    </script>
-  </body>
-</html>`;
-}
 
 function resolveEngine(engine: MapShellEngine): Exclude<MapShellEngine, 'auto'> {
   if (engine !== 'auto') {
@@ -115,7 +78,14 @@ function MapShellInner({
                 mixedContentMode='always'
                 javaScriptEnabled
                 domStorageEnabled
-                source={{ html: buildOsmHtml(latitude, longitude, isDark) }}
+                source={{
+                  html: buildLeafletOsmMapHtml({
+                    latitude,
+                    longitude,
+                    darkMode: isDark,
+                    interactive: true,
+                  }),
+                }}
                 onMessage={(event) => {
                   try {
                     const payload = JSON.parse(event.nativeEvent.data) as {
@@ -126,7 +96,8 @@ function MapShellInner({
                     if (
                       payload.type === 'pick' &&
                       typeof payload.latitude === 'number' &&
-                      typeof payload.longitude === 'number'
+                      typeof payload.longitude === 'number' &&
+                      isValidLeafletMapCoordinate(payload.latitude, payload.longitude)
                     ) {
                       onPickCoordinate(payload.latitude, payload.longitude);
                     }

@@ -1,102 +1,96 @@
-import React, { memo, useMemo } from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
-import { useTheme } from '@shopify/restyle';
-import MapView, { Marker as RnmMarker, PROVIDER_GOOGLE } from 'react-native-maps';
+import { memo } from 'react';
+import { StyleSheet, View } from 'react-native';
+import MapView, { Marker as RnmMarker, Coordinates } from 'react-native-maps';
 
 import { MapPriceBubbleMarker } from '@/components/Molecules/MapPriceBubbleMarker';
 import { MAP_PRICE_BUBBLE_MARKER_ANCHOR } from '@/components/Molecules/MapPriceBubbleMarker/MapPriceBubbleMarker.styles';
-import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
-import { MARKETING_MAP_PIN_SVG } from './MarketingMapBlock.assets';
-import {
-  MARKETING_MAP_GOOGLE_PREVIEW_LATITUDE_DELTA,
-  MARKETING_MAP_GOOGLE_PREVIEW_LONGITUDE_DELTA,
-} from './marketingMapPreview.constants';
+import { useRef, useState } from 'react';
 import { MarketingMapCaption } from './MarketingMapCaption';
-import { MarketingMapPin } from './MarketingMapPin';
 
 export type MarketingMapBlockProps = {
-  caption: string;
-  /** Текст в голубом пузырьке рядом с пином; иначе берётся из caption (до «•»). */
-  markerLabel?: string;
-  /** При наличии координат рендерится read-only `MapView` (Google на Android) + маркер. */
   latitude?: number;
   longitude?: number;
   testID?: string;
 };
 
-function isFiniteCoordinate(value: number | undefined): value is number {
-  return typeof value === 'number' && Number.isFinite(value);
+export class MapRef{
+  static InitialCoords=[
+    {
+      address:'105082, г. Москва, Спартаковская площадь, д. 16/15, стр. 6'
+    },{
+      address:'115035, г. Москва, Овчинниковская набережная, д. 18/1, стр. 2'
+    }
+  ] as Coordinates&{address: string}[]
+  static animateToRegion(mapRef: React.RefObject<MapView | null>, {latitude, longitude}: Coordinates) {
+    if(!mapRef.current) return;
+    mapRef.current?.animateToRegion({
+        latitudeDelta: 0.005,
+        longitudeDelta: 0.005,
+        latitude,
+        longitude,
+    }, 220);
+  }
+  static fitToCoordinates(mapRef: React.RefObject<MapView | null>, coordinates: Coordinates[]) {
+    if(!mapRef.current) return;
+    mapRef.current?.fitToCoordinates(coordinates, {
+      edgePadding: {
+        top: vs(100),
+        bottom: vs(100),
+        left: vs(100),
+        right: vs(100),
+      },
+    });
+  }
 }
 
 export const MarketingMapBlock = memo(function MarketingMapBlock({
-  caption,
-  markerLabel: markerLabelProp,
-  latitude,
-  longitude,
   testID,
 }: MarketingMapBlockProps) {
-  const { colors } = useTheme<AppRestyleTheme>();
-  const mapViewProvider = Platform.OS === 'android' ? PROVIDER_GOOGLE : undefined;
-  const bubbleLabel = useMemo(() => {
-    if (markerLabelProp != null && markerLabelProp.trim().length > 0) {
-      return markerLabelProp.trim();
-    }
-    const trimmed = caption.trim();
-    if (!trimmed) {
-      return '—';
-    }
-    const chunk = trimmed.split('•')[0]?.trim();
-    return chunk && chunk.length > 0 ? chunk : trimmed;
-  }, [caption, markerLabelProp]);
+  const mapRef=useRef<MapView | null>(null);
+  const [state, setState] = useState<Coordinates&{address: string} | undefined>(undefined);
 
-  const showLiveMap = isFiniteCoordinate(latitude) && isFiniteCoordinate(longitude);
+  const onMapReady = () => {
+    if(!mapRef.current) return;
+    MapRef.fitToCoordinates(mapRef,MapRef.InitialCoords)
+  };
+
 
   return (
     <View style={[styles.root]} testID={testID}>
-      {showLiveMap ? (
         <MapView
-          testID={testID ? `${testID}-gmap` : undefined}
+          ref={mapRef}
+          testID={testID ? `${testID}-rnm-map` : undefined}
           style={styles.mapFill}
-          provider={mapViewProvider}
-          initialRegion={{
-            latitude,
-            longitude,
-            latitudeDelta: MARKETING_MAP_GOOGLE_PREVIEW_LATITUDE_DELTA,
-            longitudeDelta: MARKETING_MAP_GOOGLE_PREVIEW_LONGITUDE_DELTA,
-          }}
+          onMapReady={onMapReady}
           scrollEnabled={false}
-          zoomEnabled={false}
           rotateEnabled={false}
           pitchEnabled={false}
           toolbarEnabled={false}
         >
-          <RnmMarker
-            coordinate={{ latitude, longitude }}
-            anchor={MAP_PRICE_BUBBLE_MARKER_ANCHOR}
-            tracksViewChanges={false}
-          >
-            <View pointerEvents='none' collapsable={false}>
-              <MapPriceBubbleMarker
-                label={bubbleLabel}
-                widthDp={s(96)}
-                testID={testID ? `${testID}-gmap-bubble` : undefined}
-              />
-            </View>
-          </RnmMarker>
+          {MapRef.InitialCoords.map((item: Coordinates&{address: string}) => (
+            <RnmMarker
+              key={item.latitude + item.longitude}
+              coordinate={item}
+              onPress={() => {
+                setState({...item, address: item.address.split(',').slice(1,6).join(',')})
+                MapRef.animateToRegion(mapRef,item)
+              }}
+              anchor={MAP_PRICE_BUBBLE_MARKER_ANCHOR}
+              tracksViewChanges={false}
+            >
+              <View pointerEvents='none' collapsable={false}>
+                <MapPriceBubbleMarker
+                  label={item.address}
+                  widthDp={s(96)}
+                  testID={testID ? `${testID}-rnm-bubble` : undefined}
+                />
+              </View>
+            </RnmMarker>
+          ))}
         </MapView>
-      ) : (
-        <>
-          <View style={[styles.map, { backgroundColor: colors.marketingMapOverlayTint }]} />
-          <View style={styles.markersCluster} pointerEvents='none'>
-            <MarketingMapPin layout='inline' xml={MARKETING_MAP_PIN_SVG} />
-            <View style={styles.bubbleGap} />
-            <MapPriceBubbleMarker label={bubbleLabel} widthDp={s(96)} testID={testID ? `${testID}-bubble` : undefined} />
-          </View>
-        </>
-      )}
-      <MarketingMapCaption caption={caption} testID={testID ? `${testID}-caption` : undefined} />
+      {state?.address && <MarketingMapCaption caption={state?.address} testID={testID ? `${testID}-caption` : undefined} />}
     </View>
   );
 });
@@ -104,8 +98,8 @@ export const MarketingMapBlock = memo(function MarketingMapBlock({
 const styles = StyleSheet.create({
   root: {
     marginTop: vs(20),
-    marginBottom: vs(32),
-    borderRadius: ms(8),
+    marginBottom: vs(20),
+    borderRadius: ms(12),
     overflow: 'hidden',
     height: vs(343),
   },

@@ -937,7 +937,6 @@
     "translation": "Google Play"
   },
   "RMMBkg": {
-    "translation": "",
     "message": "HTTP {code}",
     "placeholders": {},
     "comments": [],
@@ -946,7 +945,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         252
       ]
-    ]
+    ],
+    "translation": "HTTP {code}"
   },
   "CTWsuc": {
     "message": "Instagram",
@@ -1945,7 +1945,7 @@
         125
       ]
     ],
-    "translation": ""
+    "translation": "View in Reels"
   },
   "FAXrFs": {
     "message": "Вид на компьютере",
@@ -1957,7 +1957,7 @@
         123
       ]
     ],
-    "translation": ""
+    "translation": "Desktop View"
   },
   "4lO9nC": {
     "message": "Вид на телефоне",
@@ -1969,7 +1969,7 @@
         124
       ]
     ],
-    "translation": ""
+    "translation": "Phone View"
   },
   "NYlib/": {
     "message": "видео",
@@ -2602,7 +2602,7 @@
         87
       ]
     ],
-    "translation": ""
+    "translation": "Highlight Item"
   },
   "9Efvx7": {
     "message": "Выделить цену",
@@ -4095,7 +4095,7 @@
         40
       ]
     ],
-    "translation": ""
+    "translation": "TO success (MOQ)"
   },
   "0iNby5": {
     "message": "Как выглядит ваше объявление",
@@ -4107,7 +4107,7 @@
         120
       ]
     ],
-    "translation": ""
+    "translation": "What your listing looks like"
   },
   "10J5i1": {
     "message": "Как сделать заказ",
@@ -4347,7 +4347,7 @@
         76
       ]
     ],
-    "translation": ""
+    "translation": "Number of days in the top"
   },
   "VTXtQC": {
     "message": "Количество объявлений",
@@ -4359,7 +4359,7 @@
         64
       ]
     ],
-    "translation": ""
+    "translation": "Amount of listings"
   },
   "fzFkYe": {
     "message": "Количество поднятий",
@@ -4371,7 +4371,7 @@
         70
       ]
     ],
-    "translation": ""
+    "translation": "- amount of ups150"
   },
   "wUCyLK": {
     "message": "Комментарий",
@@ -4534,7 +4534,6 @@
     "translation": "False information"
   },
   "0iupKU": {
-    "translation": "",
     "message": "Медиа",
     "placeholders": {},
     "comments": [],
@@ -4543,7 +4542,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         247
       ]
-    ]
+    ],
+    "translation": "Media"
   },
   "GEOspb": {
     "message": "Медиа: загружено {uploaded}, ошибок {failed}, всего {total}",
@@ -5767,7 +5767,7 @@
         226
       ]
     ],
-    "translation": ""
+    "translation": "Failed to get map address"
   },
   "/3b1WY": {
     "message": "Не удалось разблокировать пользователя. Попробуйте снова",
@@ -6434,7 +6434,6 @@
     "translation": "update"
   },
   "6UY8oG": {
-    "translation": "",
     "message": "Обновление",
     "placeholders": {},
     "comments": [],
@@ -6443,7 +6442,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         251
       ]
-    ]
+    ],
+    "translation": "Updating"
   },
   "fMoesD": {
     "message": "Обо мне",
@@ -6842,7 +6842,6 @@
     "translation": "from 12,000 som"
   },
   "Z24cUo": {
-    "translation": "",
     "message": "Ответ сервера",
     "placeholders": {},
     "comments": [],
@@ -6851,7 +6850,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         244
       ]
-    ]
+    ],
+    "translation": "Server Response"
   },
   "9MvIiy": {
     "message": "Ответить",
@@ -7614,7 +7614,7 @@
         155
       ]
     ],
-    "translation": ""
+    "translation": "Go to promotion"
   },
   "q8oS5W": {
     "message": "Переписка с продавцом",
@@ -7804,7 +7804,7 @@
         316
       ]
     ],
-    "translation": ""
+    "translation": "Resending your listing…"
   },
   "vDEvPZ": {
     "message": "Подборки по категориям и рекомендации",
@@ -8266,7 +8266,7 @@
         232
       ]
     ],
-    "translation": ""
+    "translation": "A spare card is shown."
   },
   "PNBh+n": {
     "message": "Показать на карте",
@@ -8947,7 +8947,7 @@
         122
       ]
     ],
-    "translation": ""
+    "translation": "Increase in views ~7–21 times"
   },
   "0oeGRe": {
     "message": "Причина жалобы",
@@ -8962,7 +8962,6 @@
     "translation": "Reason of Complaint"
   },
   "ccJgBU": {
-    "translation": "",
     "message": "Проверка данных",
     "placeholders": {},
     "comments": [],
@@ -8975,7 +8974,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         249
       ]
-    ]
+    ],
+    "translation": "Data validation"
   },
   "Utcr33": {
     "message": "Проверьте адрес и попробуйте ещё раз",
@@ -9143,7 +9143,7 @@
         37
       ]
     ],
-    "translation": ""
+    "translation": "Promotion — Listing Selection"
   },
   "4wORzg": {
     "message": "Продвижение 14 дней",
@@ -9864,7 +9864,7 @@
         228
       ]
     ],
-    "translation": ""
+    "translation": "The geocoding service is temporarily unavailable (request limit). The point on the map has been saved. Please try again in about an hour."
   },
   "+KbNuC": {
     "message": "Сервис не успел ответить (таймаут шлюза). Нажмите «Обновить» или повторите позже.",
@@ -9903,7 +9903,6 @@
     "translation": "Network error"
   },
   "/uDIhU": {
-    "translation": "",
     "message": "Сеть или нет соединения",
     "placeholders": {},
     "comments": [],
@@ -9912,7 +9911,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         245
       ]
-    ]
+    ],
+    "translation": "Network or no connection"
   },
   "vM69HE": {
     "message": "Скачивайте приложение!",
@@ -10167,7 +10167,6 @@
     "translation": "create"
   },
   "hYLgXi": {
-    "translation": "",
     "message": "Создание",
     "placeholders": {},
     "comments": [],
@@ -10176,7 +10175,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         250
       ]
-    ]
+    ],
+    "translation": "Creation"
   },
   "wtbajt": {
     "message": "Сообщать о новых объявлениях по email",
@@ -10295,7 +10295,6 @@
     "translation": "Sorting not specified"
   },
   "qR+x7S": {
-    "translation": "",
     "message": "Сохранение",
     "placeholders": {},
     "comments": [],
@@ -10304,7 +10303,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         248
       ]
-    ]
+    ],
+    "translation": "Backing up"
   },
   "0CEO9u": {
     "translation": "Save blocked ({intent}): {reason}",
@@ -10522,7 +10522,7 @@
         121
       ]
     ],
-    "translation": ""
+    "translation": "Urgent"
   },
   "favHtA": {
     "message": "Срочное объявление",
@@ -10666,7 +10666,7 @@
         334
       ]
     ],
-    "translation": ""
+    "translation": "Amount of promotion for 1 day"
   },
   "q/Vmcs": {
     "message": "Сумма: больше",

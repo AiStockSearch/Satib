@@ -27,6 +27,7 @@ export function useListingWizardStep1(
   const [suggestions, setSuggestions] = useState<AddressSearchSuggestion[]>([]);
   const [loading, setLoading] = useState(false);
   const requestSerialRef = useRef(0);
+  const reverseGeocodeSerialRef = useRef(0);
   const abortRef = useRef<AbortController | null>(null);
   const onGeolocationFailedRef = useRef(options?.onGeolocationFailed);
   onGeolocationFailedRef.current = options?.onGeolocationFailed;
@@ -88,11 +89,13 @@ export function useListingWizardStep1(
 
   const applyReverseGeocode = useCallback(
     async (lat: number, lng: number) => {
+      const serial = ++reverseGeocodeSerialRef.current;
       try {
         const parts = await resolveAddressFromLatLng(lat, lng, {
           acceptLanguage: 'ru',
           coordinateFallbackPointLabel: 'Точка',
         });
+        if (serial !== reverseGeocodeSerialRef.current) return;
         dispatch({
           type: 'DRAFT_SET_LOCATION',
           location: {

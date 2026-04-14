@@ -584,7 +584,7 @@
         265
       ]
     ],
-    "translation": "",
+    "translation": "1 ta muqova",
     "obsolete": true
   },
   "QFW07h": {
@@ -937,7 +937,6 @@
     "translation": "Google Play"
   },
   "RMMBkg": {
-    "translation": "",
     "message": "HTTP {code}",
     "placeholders": {},
     "comments": [],
@@ -946,7 +945,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         252
       ]
-    ]
+    ],
+    "translation": "HTTP {kod}"
   },
   "CTWsuc": {
     "message": "Instagram",
@@ -1945,7 +1945,7 @@
         125
       ]
     ],
-    "translation": ""
+    "translation": "Reels’da ko‘rish"
   },
   "FAXrFs": {
     "message": "Вид на компьютере",
@@ -1957,7 +1957,7 @@
         123
       ]
     ],
-    "translation": ""
+    "translation": "Kompyuterda ko&#39;rish"
   },
   "4lO9nC": {
     "message": "Вид на телефоне",
@@ -1969,7 +1969,7 @@
         124
       ]
     ],
-    "translation": ""
+    "translation": "Telefonda ko&#39;rish"
   },
   "NYlib/": {
     "message": "видео",
@@ -2602,7 +2602,7 @@
         87
       ]
     ],
-    "translation": ""
+    "translation": "Rang bilan ajratib ko&#39;rsatish"
   },
   "9Efvx7": {
     "message": "Выделить цену",
@@ -2778,7 +2778,7 @@
         239
       ]
     ],
-    "translation": ""
+    "translation": "Ha, nashr eting"
   },
   "BAR7Gh": {
     "message": "Далее",
@@ -3178,7 +3178,7 @@
         276
       ]
     ],
-    "translation": ""
+    "translation": "Ruxsat yoʻq"
   },
   "5R4wMx": {
     "message": "Доступно после публикации",
@@ -3395,7 +3395,7 @@
         382
       ]
     ],
-    "translation": ""
+    "translation": "Media yuklanmadi (yuklovchi yo&#39;q), fayllar: {total}"
   },
   "GuXL2t": {
     "message": "загрузка файлов недоступна",
@@ -3407,7 +3407,7 @@
         301
       ]
     ],
-    "translation": ""
+    "translation": "Fayl yuklash imkoni yo&#39;q"
   },
   "TlBaCn": {
     "message": "Загрузка...",
@@ -4095,7 +4095,7 @@
         40
       ]
     ],
-    "translation": ""
+    "translation": "Muvaffaqiyat sari (masxara)"
   },
   "0iNby5": {
     "message": "Как выглядит ваше объявление",
@@ -4107,7 +4107,7 @@
         120
       ]
     ],
-    "translation": ""
+    "translation": "Reklamangiz qanday ko&#39;rinishga ega?"
   },
   "10J5i1": {
     "message": "Как сделать заказ",
@@ -4347,7 +4347,7 @@
         76
       ]
     ],
-    "translation": ""
+    "translation": "Yuqoridagi kunlar soni"
   },
   "VTXtQC": {
     "message": "Количество объявлений",
@@ -4359,7 +4359,7 @@
         64
       ]
     ],
-    "translation": ""
+    "translation": "Reklamalar soni"
   },
   "fzFkYe": {
     "message": "Количество поднятий",
@@ -4371,7 +4371,7 @@
         70
       ]
     ],
-    "translation": ""
+    "translation": "bbs | - liftlar soni"
   },
   "wUCyLK": {
     "message": "Комментарий",
@@ -4534,7 +4534,6 @@
     "translation": "Soxta ma'lumot"
   },
   "0iupKU": {
-    "translation": "",
     "message": "Медиа",
     "placeholders": {},
     "comments": [],
@@ -4543,7 +4542,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         247
       ]
-    ]
+    ],
+    "translation": "Media"
   },
   "GEOspb": {
     "message": "Медиа: загружено {uploaded}, ошибок {failed}, всего {total}",
@@ -4555,7 +4555,7 @@
         342
       ]
     ],
-    "translation": ""
+    "translation": "Media: yuklangan {yuklangan}, xatolar {muvaffaqiyatsiz}, jami {total}"
   },
   "juCmIf": {
     "message": "Медиафайлы отсутствуют",
@@ -5267,7 +5267,7 @@
         311
       ]
     ],
-    "translation": ""
+    "translation": "Nashr boshlanishi: fotosuratlar {photosCount}, videolar {videosCount}"
   },
   "PsO5dX": {
     "message": "Наша команда поддержки всегда готова помочь в случае возникновения вопросов или проблем",
@@ -5315,7 +5315,7 @@
         297
       ]
     ],
-    "translation": ""
+    "translation": "hech qanday kategoriya tanlanmagan"
   },
   "WPRE+i": {
     "message": "Не выбрано",
@@ -5635,7 +5635,7 @@
         295
       ]
     ],
-    "translation": ""
+    "translation": "mintaqani aniqlay olmayapman"
   },
   "h2wR+p": {
     "message": "Не удалось открыть оплату",
@@ -5767,7 +5767,7 @@
         226
       ]
     ],
-    "translation": ""
+    "translation": "Xaritadan manzilni olishda xatolik yuz berdi"
   },
   "/3b1WY": {
     "message": "Не удалось разблокировать пользователя. Попробуйте снова",
@@ -5791,7 +5791,7 @@
         259
       ]
     ],
-    "translation": ""
+    "translation": "Faylni nusxalashda xatolik yuz berdi"
   },
   "9RCqt5": {
     "message": "не удалось сохранить",
@@ -5803,7 +5803,7 @@
         284
       ]
     ],
-    "translation": ""
+    "translation": "Saqlab boʻlmadi"
   },
   "McAKlM": {
     "message": "Не удалось сохранить",
@@ -5895,7 +5895,7 @@
         299
       ]
     ],
-    "translation": ""
+    "translation": "shahar ko&#39;rsatilmagan"
   },
   "DNvr5A": {
     "message": "не указана страна",
@@ -5907,7 +5907,7 @@
         293
       ]
     ],
-    "translation": ""
+    "translation": "mamlakat ko&#39;rsatilmagan"
   },
   "p7M/wz": {
     "message": "не указано местоположение",
@@ -5919,7 +5919,7 @@
         291
       ]
     ],
-    "translation": ""
+    "translation": "joylashuv ko&#39;rsatilmagan"
   },
   "dvfHU1": {
     "message": "Неверная категория",
@@ -6043,7 +6043,7 @@
         261
       ]
     ],
-    "translation": ""
+    "translation": "qo&#39;llab-quvvatlanmaydigan fayl havolasi turi"
   },
   "xK88Eq": {
     "message": "неподдерживаемый формат файла",
@@ -6055,7 +6055,7 @@
         263
       ]
     ],
-    "translation": ""
+    "translation": "qo&#39;llab-quvvatlanmaydigan fayl formati"
   },
   "22fKER": {
     "message": "Непрочитанные",
@@ -6139,7 +6139,7 @@
         303
       ]
     ],
-    "translation": ""
+    "translation": "yuklab olingan fayllarga havolalar yo&#39;q"
   },
   "s5FOnU": {
     "message": "Нет фото",
@@ -6431,10 +6431,9 @@
         374
       ]
     ],
-    "translation": ""
+    "translation": "Yangilash"
   },
   "6UY8oG": {
-    "translation": "",
     "message": "Обновление",
     "placeholders": {},
     "comments": [],
@@ -6443,7 +6442,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         251
       ]
-    ]
+    ],
+    "translation": "Yangilash"
   },
   "fMoesD": {
     "message": "Обо мне",
@@ -6571,7 +6571,7 @@
         312
       ]
     ],
-    "translation": ""
+    "translation": "Reklama yaratildi, ammo ba&#39;zi media fayllar yuklanmadi."
   },
   "kY323n": {
     "message": "Объявление сохранено ({intent})",
@@ -6583,7 +6583,7 @@
         355
       ]
     ],
-    "translation": ""
+    "translation": "Reklama saqlandi ({intent})"
   },
   "uQDb0a": {
     "message": "Объявление чаще показывается вверху ленты — больше просмотров и откликов",
@@ -6787,7 +6787,7 @@
         237
       ]
     ],
-    "translation": ""
+    "translation": "Reklama joylashtirasizmi?"
   },
   "O2jlY6": {
     "message": "Опубликовать повторно",
@@ -6842,7 +6842,6 @@
     "translation": "от 12 000 сум"
   },
   "Z24cUo": {
-    "translation": "",
     "message": "Ответ сервера",
     "placeholders": {},
     "comments": [],
@@ -6851,7 +6850,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         244
       ]
-    ]
+    ],
+    "translation": "Serverdan olingan javob:% 1"
   },
   "9MvIiy": {
     "message": "Ответить",
@@ -7395,7 +7395,7 @@
         267
       ]
     ],
-    "translation": ""
+    "translation": "Yozib qoʻyish uchun faylni yaratib boʻlmadi."
   },
   "ba8shM": {
     "message": "ошибка запроса",
@@ -7407,7 +7407,7 @@
         280
       ]
     ],
-    "translation": ""
+    "translation": "so&#39;rov xatosi"
   },
   "b55AZX": {
     "message": "Ошибка обновления",
@@ -7431,7 +7431,7 @@
         278
       ]
     ],
-    "translation": ""
+    "translation": "server xatosi"
   },
   "wKWI02": {
     "message": "Ошибка сохранения ({intent}): {failureDetail} (HTTP {httpStatus})",
@@ -7443,10 +7443,10 @@
         366
       ]
     ],
-    "translation": ""
+    "translation": "Saqlashda xatolik ({intent}): {failureDetail} (HTTP {httpStatus})"
   },
   "4fQ65J": {
-    "translation": "",
+    "translation": "Saqlashda xatolik ({intent}): {reason} ({httpStatus})",
     "message": "Ошибка сохранения ({intent}): {reason} ({httpStatus})",
     "placeholders": {},
     "comments": [],
@@ -7614,7 +7614,7 @@
         155
       ]
     ],
-    "translation": ""
+    "translation": "Reklama sahifasiga o&#39;ting"
   },
   "q8oS5W": {
     "message": "Переписка с продавцом",
@@ -7792,7 +7792,7 @@
         318
       ]
     ],
-    "translation": ""
+    "translation": "Yuklashga qayta urinish: {failedCount} ta faylni oʻtkazib boʻlmadi"
   },
   "iQ1ubQ": {
     "message": "Повторная отправка объявления…",
@@ -7804,7 +7804,7 @@
         316
       ]
     ],
-    "translation": ""
+    "translation": "Reklama qayta yuborilmoqda…"
   },
   "vDEvPZ": {
     "message": "Подборки по категориям и рекомендации",
@@ -7832,7 +7832,7 @@
         322
       ]
     ],
-    "translation": ""
+    "translation": "Media tayyorlash: jami"
   },
   "NHZJy1": {
     "message": "Поделиться",
@@ -8266,7 +8266,7 @@
         232
       ]
     ],
-    "translation": ""
+    "translation": "Zaxira karta ko&#39;rsatiladi."
   },
   "PNBh+n": {
     "message": "Показать на карте",
@@ -8726,7 +8726,7 @@
         238
       ]
     ],
-    "translation": ""
+    "translation": "Yuborilgandan so&#39;ng, reklama moderatsiya uchun yuboriladi."
   },
   "uEmyHd": {
     "message": "После удаления все ваши данные, объявления и сообщения будут безвозвратно удалены",
@@ -8947,7 +8947,7 @@
         122
       ]
     ],
-    "translation": ""
+    "translation": "Ko&#39;rishlar soni ~7–21 marta oshdi"
   },
   "0oeGRe": {
     "message": "Причина жалобы",
@@ -8962,7 +8962,6 @@
     "translation": "Shikoyat sababi"
   },
   "ccJgBU": {
-    "translation": "",
     "message": "Проверка данных",
     "placeholders": {},
     "comments": [],
@@ -8975,7 +8974,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         249
       ]
-    ]
+    ],
+    "translation": "Ma&#39;lumotlarni tekshirish"
   },
   "Utcr33": {
     "message": "Проверьте адрес и попробуйте ещё раз",
@@ -9143,7 +9143,7 @@
         37
       ]
     ],
-    "translation": ""
+    "translation": "Reklama - reklama tanlash"
   },
   "4wORzg": {
     "message": "Продвижение 14 дней",
@@ -9338,7 +9338,7 @@
         241
       ]
     ],
-    "translation": ""
+    "translation": "& Yozib qoʻyish"
   },
   "A2Gcid": {
     "message": "Разблокировать",
@@ -9720,7 +9720,7 @@
         265
       ]
     ],
-    "translation": ""
+    "translation": "serverga yuklashda xatolik"
   },
   "dWRPa3": {
     "message": "Сбросить",
@@ -9864,7 +9864,7 @@
         228
       ]
     ],
-    "translation": ""
+    "translation": "Geokodlash xizmati vaqtincha ishlamayapti (so&#39;rovlar soni cheklangan). Nuqta xaritada saqlandi. Taxminan bir soatdan keyin qayta urinib ko&#39;ring."
   },
   "+KbNuC": {
     "message": "Сервис не успел ответить (таймаут шлюза). Нажмите «Обновить» или повторите позже.",
@@ -9900,10 +9900,9 @@
         282
       ]
     ],
-    "translation": ""
+    "translation": "tarmoq xatosi"
   },
   "/uDIhU": {
-    "translation": "",
     "message": "Сеть или нет соединения",
     "placeholders": {},
     "comments": [],
@@ -9912,7 +9911,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         245
       ]
-    ]
+    ],
+    "translation": "Tarmoq yoki ulanish yo&#39;q"
   },
   "vM69HE": {
     "message": "Скачивайте приложение!",
@@ -10128,7 +10128,7 @@
         386
       ]
     ],
-    "translation": ""
+    "translation": "Nashriyot tadbiri"
   },
   "4z45I5": {
     "message": "Создайте объявление и оно появится здесь",
@@ -10164,10 +10164,9 @@
         374
       ]
     ],
-    "translation": ""
+    "translation": "Yaratilish"
   },
   "hYLgXi": {
-    "translation": "",
     "message": "Создание",
     "placeholders": {},
     "comments": [],
@@ -10176,7 +10175,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         250
       ]
-    ]
+    ],
+    "translation": "Yaratilish"
   },
   "wtbajt": {
     "message": "Сообщать о новых объявлениях по email",
@@ -10295,7 +10295,6 @@
     "translation": "Saralash ko'rsatilmagan"
   },
   "qR+x7S": {
-    "translation": "",
     "message": "Сохранение",
     "placeholders": {},
     "comments": [],
@@ -10304,10 +10303,11 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         248
       ]
-    ]
+    ],
+    "translation": "Saqlanmoqda..."
   },
   "0CEO9u": {
-    "translation": "",
+    "translation": "Saqlash bloklandi ({intent}): {reason}",
     "message": "Сохранение заблокировано ({intent}): {reason}",
     "placeholders": {},
     "comments": [],
@@ -10329,7 +10329,7 @@
         376
       ]
     ],
-    "translation": ""
+    "translation": "Saqlash bloklandi ({intent}): {reasonDetail}"
   },
   "4SGf7L": {
     "message": "сохранение невозможно",
@@ -10341,7 +10341,7 @@
         305
       ]
     ],
-    "translation": ""
+    "translation": "tejash imkonsiz"
   },
   "oGh9Zq": {
     "message": "Сохранение объявления ({intent})…",
@@ -10353,7 +10353,7 @@
         350
       ]
     ],
-    "translation": ""
+    "translation": "Reklama saqlanmoqda ({intent})…"
   },
   "jiuS25": {
     "message": "Сохранение...",
@@ -10522,7 +10522,7 @@
         121
       ]
     ],
-    "translation": ""
+    "translation": "Shoshilinch"
   },
   "favHtA": {
     "message": "Срочное объявление",
@@ -10666,7 +10666,7 @@
         334
       ]
     ],
-    "translation": ""
+    "translation": "1 kunlik aksiya miqdori"
   },
   "q/Vmcs": {
     "message": "Сумма: больше",
@@ -10842,7 +10842,7 @@
         274
       ]
     ],
-    "translation": ""
+    "translation": "qayta kirish talab qilinadi"
   },
   "P9pvLc": {
     "message": "У вас пока нет избранных",
@@ -11387,7 +11387,7 @@
         326
       ]
     ],
-    "translation": ""
+    "translation": "{index} ({mediaKind}) fayli yuklandi"
   },
   "w411a9": {
     "message": "Файл {index} ({mediaKind}): {errorDetail}",
@@ -11399,10 +11399,10 @@
         335
       ]
     ],
-    "translation": ""
+    "translation": "Fayl {index} ({mediaKind}): {errorDetail}"
   },
   "d/Z8wA": {
-    "translation": "",
+    "translation": "Fayl {index} ({mediaKind}): xato - {error}",
     "message": "Файл {index} ({mediaKind}): ошибка — {error}",
     "placeholders": {},
     "comments": [],
@@ -11500,7 +11500,7 @@
         354
       ]
     ],
-    "translation": ""
+    "translation": "Rasmlar yuklandi. Reklamaga havola serverda tugallandi."
   },
   "HT0qyx": {
     "message": "Фотографии",

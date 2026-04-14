@@ -81,6 +81,63 @@ describe('computeRetryPublishMerge', () => {
 });
 
 describe('usePublishListing', () => {
+  it('does not keep stale failed media for next publish attempt', async () => {
+    let uploadPhase: 'fail-one' | 'ok' = 'fail-one';
+    let persistFails = false;
+    const state = makeStateWithMedia();
+    const videoId = state.draft.videoIds[0]!;
+
+    const runPersistPhase = jest.fn(async (_input: RunListingAdPersistPhaseInput) => {
+      if (persistFails) {
+        return { kind: 'failed' as const, error: new Error('persist_api') };
+      }
+      return { kind: 'success' as const };
+    });
+
+    const failedOnce = new Set([videoId]);
+    const wrapper = ({ children }: { children: React.ReactNode }) => (
+      <LinguiProvider>
+        <CreateListingFlowProvider initialWizardState={state}>{children}</CreateListingFlowProvider>
+      </LinguiProvider>
+    );
+
+    const { result } = renderHook(
+      () =>
+        usePublishListing({
+          concurrency: 2,
+          settings: { market: 'uz', locale: 'ru', versionById: 1, versionTree: '1' } as any,
+          uploadOne: async (item) => {
+            if (uploadPhase === 'fail-one' && failedOnce.has(item.id)) {
+              failedOnce.delete(item.id);
+              throw new Error('temp');
+            }
+            return { serverId: `srv-${item.id}`, kind: item.kind };
+          },
+          runPersistPhase,
+        }),
+      { wrapper },
+    );
+
+    await act(async () => {
+      await result.current.publish();
+    });
+
+    expect(Object.keys(result.current.state.failedById)).toContain(videoId);
+    expect(result.current.canRetryFailedMedia).toBe(true);
+
+    uploadPhase = 'ok';
+    persistFails = true;
+
+    await act(async () => {
+      await result.current.publish();
+    });
+
+    expect(result.current.state.status).toBe('failed');
+    expect(result.current.state.errorMessage).toBe('persist_api');
+    expect(Object.keys(result.current.state.failedById)).toHaveLength(0);
+    expect(result.current.canRetryFailedMedia).toBe(false);
+  });
+
   it('keeps failedById and allows retryFailed; retry runs persist after upload success', async () => {
     const runPersistPhase = jest.fn(async (_input: RunListingAdPersistPhaseInput) => ({ kind: 'success' as const }));
 

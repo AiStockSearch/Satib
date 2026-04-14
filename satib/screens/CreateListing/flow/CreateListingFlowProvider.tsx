@@ -61,7 +61,15 @@ function reducer(_state: CreateListingPublishState, action: CreateListingPublish
         failedById: {},
       };
     case 'PUBLISH_START':
-      return { ..._state, status: 'uploading', errorMessage: null, persistHttpStatus: null, failureSource: null };
+      return {
+        ..._state,
+        status: 'uploading',
+        errorMessage: null,
+        persistHttpStatus: null,
+        failureSource: null,
+        uploadedById: {},
+        failedById: {},
+      };
     case 'PUBLISH_FAIL':
       return {
         ..._state,
@@ -71,7 +79,13 @@ function reducer(_state: CreateListingPublishState, action: CreateListingPublish
         failureSource: action.failureSource,
       };
     case 'PUBLISH_SUCCESS':
-      return { ..._state, status: 'success', errorMessage: null, persistHttpStatus: null, failureSource: null };
+      return {
+        ..._state,
+        status: 'success',
+        errorMessage: null,
+        persistHttpStatus: null,
+        failureSource: null,
+      };
     case 'PUBLISH_MERGE_UPLOAD_RESULTS':
       return {
         ..._state,

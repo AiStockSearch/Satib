@@ -16,10 +16,10 @@ export default {
   LongTextMultiline: () => (
     <MarketingMapBlock caption="Москва, Россия • Центральный офис • Пример длинной подписи под картой" />
   ),
-  GmapPreview: () => (
+  LiveMapPreview: () => (
     <MarketingMapBlock
       caption="Москва • Россия"
-      testID="cosmos-marketing-map-gmap"
+      testID="cosmos-marketing-map-live"
       latitude={55.755826}
       longitude={37.6172968}
     />

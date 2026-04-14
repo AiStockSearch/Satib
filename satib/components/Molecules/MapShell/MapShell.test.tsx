@@ -5,6 +5,8 @@ import { renderWithRestyle } from '@/test-utils/renderWithRestyle';
 
 import { MapShell } from './MapShell';
 
+let lastWebViewProps: { onMessage?: (event: { nativeEvent: { data: string } }) => void } | null = null;
+
 jest.mock('@/utils/isRncWebViewNativeAvailable', () => ({
   isRncWebViewNativeAvailable: jest.fn(() => true),
 }));
@@ -13,9 +15,10 @@ jest.mock('react-native-webview', () => {
   const React = require('react');
   const { View } = require('react-native');
   return {
-    WebView: React.forwardRef((props: { testID?: string; style?: object }, _ref: unknown) => (
-      <View testID={props.testID ?? 'mock-webview'} style={props.style} />
-    )),
+    WebView: React.forwardRef((props: { testID?: string; style?: object; onMessage?: (event: { nativeEvent: { data: string } }) => void }, _ref: unknown) => {
+      lastWebViewProps = { onMessage: props.onMessage };
+      return <View testID={props.testID ?? 'mock-webview'} style={props.style} />;
+    }),
   };
 });
 
@@ -23,6 +26,7 @@ describe('MapShell', () => {
   const originalPlatformOS = Platform.OS;
 
   afterEach(() => {
+    lastWebViewProps = null;
     Object.defineProperty(Platform, 'OS', { value: originalPlatformOS });
     jest.restoreAllMocks();
   });
@@ -74,5 +78,18 @@ describe('MapShell', () => {
     );
 
     expect(getByTestId('map-shell-osm-webview')).toBeTruthy();
+  });
+
+  it('ignores out-of-range coordinates from webview bridge', () => {
+    Object.defineProperty(Platform, 'OS', { value: 'android' });
+    const onPickCoordinate = jest.fn();
+
+    renderWithRestyle(<MapShell latitude={41.3111} longitude={69.2797} onPickCoordinate={onPickCoordinate} testID='map-shell' />);
+
+    lastWebViewProps?.onMessage?.({
+      nativeEvent: { data: JSON.stringify({ type: 'pick', latitude: 123, longitude: 456 }) },
+    });
+
+    expect(onPickCoordinate).not.toHaveBeenCalled();
   });
 });

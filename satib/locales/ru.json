@@ -937,7 +937,6 @@
     "translation": "Google Play"
   },
   "RMMBkg": {
-    "translation": "HTTP {code}",
     "message": "HTTP {code}",
     "placeholders": {},
     "comments": [],
@@ -946,7 +945,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         252
       ]
-    ]
+    ],
+    "translation": "HTTP {code}"
   },
   "CTWsuc": {
     "message": "Instagram",
@@ -4534,7 +4534,6 @@
     "translation": "Ложная информация"
   },
   "0iupKU": {
-    "translation": "Медиа",
     "message": "Медиа",
     "placeholders": {},
     "comments": [],
@@ -4543,7 +4542,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         247
       ]
-    ]
+    ],
+    "translation": "Медиа"
   },
   "GEOspb": {
     "message": "Медиа: загружено {uploaded}, ошибок {failed}, всего {total}",
@@ -6434,7 +6434,6 @@
     "translation": "обновление"
   },
   "6UY8oG": {
-    "translation": "Обновление",
     "message": "Обновление",
     "placeholders": {},
     "comments": [],
@@ -6443,7 +6442,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         251
       ]
-    ]
+    ],
+    "translation": "Обновление"
   },
   "fMoesD": {
     "message": "Обо мне",
@@ -6842,7 +6842,6 @@
     "translation": "от 12 000 сум"
   },
   "Z24cUo": {
-    "translation": "Ответ сервера",
     "message": "Ответ сервера",
     "placeholders": {},
     "comments": [],
@@ -6851,7 +6850,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         244
       ]
-    ]
+    ],
+    "translation": "Ответ сервера"
   },
   "9MvIiy": {
     "message": "Ответить",
@@ -8962,7 +8962,6 @@
     "translation": "Причина жалобы"
   },
   "ccJgBU": {
-    "translation": "Проверка данных",
     "message": "Проверка данных",
     "placeholders": {},
     "comments": [],
@@ -8975,7 +8974,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         249
       ]
-    ]
+    ],
+    "translation": "Проверка данных"
   },
   "Utcr33": {
     "message": "Проверьте адрес и попробуйте ещё раз",
@@ -9903,7 +9903,6 @@
     "translation": "сетевая ошибка"
   },
   "/uDIhU": {
-    "translation": "Сеть или нет соединения",
     "message": "Сеть или нет соединения",
     "placeholders": {},
     "comments": [],
@@ -9912,7 +9911,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         245
       ]
-    ]
+    ],
+    "translation": "Сеть или нет соединения"
   },
   "vM69HE": {
     "message": "Скачивайте приложение!",
@@ -10167,7 +10167,6 @@
     "translation": "создание"
   },
   "hYLgXi": {
-    "translation": "Создание",
     "message": "Создание",
     "placeholders": {},
     "comments": [],
@@ -10176,7 +10175,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         250
       ]
-    ]
+    ],
+    "translation": "Создание"
   },
   "wtbajt": {
     "message": "Сообщать о новых объявлениях по email",
@@ -10295,7 +10295,6 @@
     "translation": "Сортировка не указана"
   },
   "qR+x7S": {
-    "translation": "Сохранение",
     "message": "Сохранение",
     "placeholders": {},
     "comments": [],
@@ -10304,7 +10303,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         248
       ]
-    ]
+    ],
+    "translation": "Сохранение"
   },
   "0CEO9u": {
     "translation": "Сохранение заблокировано ({intent}): {reason}",

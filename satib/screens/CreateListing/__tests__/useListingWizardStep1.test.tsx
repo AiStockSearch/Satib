@@ -361,4 +361,70 @@ describe('useListingWizardStep1', () => {
       },
     });
   });
+
+  it('ignores stale reverse geocode response when user picks another coordinate', async () => {
+    let resolveFirst: ((value: Response) => void) | null = null;
+    let resolveSecond: ((value: Response) => void) | null = null;
+
+    getFetchMock()
+      .mockImplementationOnce(
+        () =>
+          new Promise<Response>((resolve) => {
+            resolveFirst = resolve;
+          }),
+      )
+      .mockImplementationOnce(
+        () =>
+          new Promise<Response>((resolve) => {
+            resolveSecond = resolve;
+          }),
+      );
+
+    const dispatch = jest.fn();
+    const { result } = renderHook(() => useListingWizardStep1(EMPTY_LOCATION, dispatch));
+
+    act(() => {
+      result.current.onMapPickCoordinate(41.5, 69.2);
+      result.current.onMapPickCoordinate(41.6, 69.3);
+    });
+
+    expect(dispatch).toHaveBeenNthCalledWith(1, {
+      type: 'DRAFT_SET_LOCATION',
+      location: { latitude: 41.5, longitude: 69.2 },
+    });
+    expect(dispatch).toHaveBeenNthCalledWith(2, {
+      type: 'DRAFT_SET_LOCATION',
+      location: { latitude: 41.6, longitude: 69.3 },
+    });
+
+    await act(async () => {
+      resolveSecond?.({
+        ok: true,
+        json: async () => ({ display_name: 'Свежий адрес' }),
+      } as Response);
+    });
+
+    await waitFor(() => {
+      expect(dispatch).toHaveBeenCalledTimes(3);
+    });
+    expect(dispatch).toHaveBeenNthCalledWith(3, {
+      type: 'DRAFT_SET_LOCATION',
+      location: {
+        addressLabel: 'Свежий адрес',
+        latitude: 41.6,
+        longitude: 69.3,
+      },
+    });
+
+    await act(async () => {
+      resolveFirst?.({
+        ok: true,
+        json: async () => ({ display_name: 'Устаревший адрес' }),
+      } as Response);
+    });
+
+    await waitFor(() => {
+      expect(dispatch).toHaveBeenCalledTimes(3);
+    });
+  });
 });

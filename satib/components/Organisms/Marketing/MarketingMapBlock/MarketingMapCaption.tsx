@@ -53,7 +53,6 @@ const styles = StyleSheet.create({
     bottom: vs(14),
     borderRadius: ms(20),
     borderWidth: 1,
-    maxWidth: s(200),
     minHeight: vs(20),
     justifyContent: 'center',
     alignItems: 'center',
