@@ -19,9 +19,16 @@ export function PublishListingProgressModalScreen({
   noLabel,
   runTitle,
   entries,
+  errorSummary,
+  showRunFooter,
+  retryEnabled,
+  closeLabel,
+  retryLabel,
   publishRunDismissDisabled,
   onConfirmYes,
   onConfirmNo,
+  onCloseRun,
+  onRetryRun,
   testIDPrefix,
 }: PublishListingProgressModalProps) {
   const theme = useTheme<AppRestyleTheme>();
@@ -30,16 +37,16 @@ export function PublishListingProgressModalScreen({
     [theme.colors],
   );
 
-  const handleClose = () => {
+  const onRequestClose = () => {
     if (mode === 'confirm' || !publishRunDismissDisabled) {
-      onConfirmNo();
+      onCloseRun();
     }
   };
 
   return (
     <ModalWrapper
       visible={visible}
-      onClose={handleClose}
+      onClose={onRequestClose}
       withCenter
       useScrollView={mode === 'publishRun'}
     >
@@ -110,6 +117,46 @@ export function PublishListingProgressModalScreen({
                 );
               })}
             </View>
+            {errorSummary ? (
+              <View style={styles.errorSummaryBox} testID={`${testIDPrefix}-error-summary`}>
+                <Typography style={styles.errorSummaryLabel}>
+                  {errorSummary.stageLabel}
+                </Typography>
+                <Typography style={styles.errorSummaryValue}>{errorSummary.message}</Typography>
+                {errorSummary.httpLine ? (
+                  <Typography style={styles.errorSummaryValue}>{errorSummary.httpLine}</Typography>
+                ) : null}
+                {errorSummary.intentLabel ? (
+                  <Typography style={styles.errorSummaryValue}>{errorSummary.intentLabel}</Typography>
+                ) : null}
+                <Typography style={styles.errorSummaryValue}>{errorSummary.sourceLabel}</Typography>
+              </View>
+            ) : null}
+            {showRunFooter ? (
+              <View style={styles.actions}>
+                <View style={styles.actionButton}>
+                  <CtaButton
+                    testID={`${testIDPrefix}-close`}
+                    label={closeLabel}
+                    onPress={onCloseRun}
+                    variant='modalSecondary'
+                    size='s'
+                    fullWidth
+                  />
+                </View>
+                <View style={styles.actionButton}>
+                  <CtaButton
+                    testID={`${testIDPrefix}-retry`}
+                    label={retryLabel}
+                    onPress={onRetryRun}
+                    disabled={!retryEnabled}
+                    variant='modalPrimary'
+                    size='s'
+                    fullWidth
+                  />
+                </View>
+              </View>
+            ) : null}
           </>
         )}
       </View>

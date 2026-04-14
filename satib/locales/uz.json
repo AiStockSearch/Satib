@@ -544,7 +544,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        467
+        489
       ]
     ],
     "translation": "+998…"
@@ -556,7 +556,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        463
+        485
       ]
     ],
     "translation": "0"
@@ -919,7 +919,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        477
+        499
       ]
     ],
     "translation": "example@mail.com"
@@ -935,6 +935,18 @@
       ]
     ],
     "translation": "Google Play"
+  },
+  "RMMBkg": {
+    "translation": "",
+    "message": "HTTP {code}",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        252
+      ]
+    ]
   },
   "CTWsuc": {
     "message": "Instagram",
@@ -967,7 +979,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        429
+        451
       ]
     ],
     "translation": "MP4 · 67 soniyagacha · 1080p gacha · avtomatik optimallashtirish"
@@ -1202,7 +1214,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        487
+        509
       ]
     ],
     "translation": "Manzil"
@@ -1214,7 +1226,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        373
+        395
       ]
     ],
     "translation": "Manzil yoki joy"
@@ -1238,7 +1250,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        165
+        176
       ]
     ],
     "translation": "Xaritadagi manzil"
@@ -1350,7 +1362,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        456
+        478
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -1370,7 +1382,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        433
+        455
       ]
     ],
     "translation": "Foto kutubxona"
@@ -1650,7 +1662,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        475
+        497
       ],
       [
         "screens/EditContacts/hooks/useEditContactsCustomText.ts",
@@ -1814,11 +1826,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        188
+        199
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        446
+        468
       ]
     ],
     "translation": "Iltimos, kamida 40 ta belgi kiriting"
@@ -1966,15 +1978,15 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        303
+        325
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        311
+        333
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        430
+        452
       ]
     ],
     "translation": "Video"
@@ -2309,7 +2321,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        389
+        411
       ]
     ],
     "translation": "Tanlang ..."
@@ -2337,7 +2349,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        411
+        433
       ]
     ],
     "translation": "Qiymatni tanlang"
@@ -2397,7 +2409,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        425
+        447
       ]
     ],
     "translation": "Kamida 3 ta rasm tanlang"
@@ -2506,11 +2518,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        164
+        175
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        390
+        412
       ]
     ],
     "translation": "Kategoriyani tanlang"
@@ -2526,7 +2538,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        375
+        397
       ]
     ],
     "translation": "Xaritadagi tanlangan nuqta"
@@ -2651,7 +2663,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        435
+        457
       ]
     ],
     "translation": "Videogalereya"
@@ -2747,11 +2759,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        409
+        431
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        501
+        523
       ]
     ],
     "translation": "Ha"
@@ -2763,7 +2775,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        228
+        239
       ]
     ],
     "translation": ""
@@ -2955,7 +2967,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        406
+        428
       ]
     ],
     "translation": "Bu kategoriya uchun qo'shimcha maydonlar yo'q."
@@ -2991,11 +3003,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        427
+        449
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        430
+        452
       ]
     ],
     "translation": "Qo'shish"
@@ -3027,7 +3039,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        428
+        450
       ]
     ],
     "translation": "Video sharhini qo'shing"
@@ -3039,7 +3051,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        187
+        198
       ]
     ],
     "translation": "Kamida 3 ta rasm qo'shing"
@@ -3091,7 +3103,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        504
+        526
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -3111,7 +3123,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        465
+        487
       ]
     ],
     "translation": "Kelishuvga asoslangan narx"
@@ -3163,7 +3175,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        254
+        276
       ]
     ],
     "translation": ""
@@ -3380,7 +3392,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        360
+        382
       ]
     ],
     "translation": ""
@@ -3392,7 +3404,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        279
+        301
       ]
     ],
     "translation": ""
@@ -3548,15 +3560,19 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        394
+        242
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        414
+        416
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        431
+        436
+      ],
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        453
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -3604,7 +3620,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        190
+        201
       ]
     ],
     "translation": "Aloqa ma'lumotlaringizni to'ldiring"
@@ -3616,7 +3632,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        182
+        193
       ]
     ],
     "translation": "Sarlavhani to'ldiring va toifani tanlang"
@@ -3628,7 +3644,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        186
+        197
       ]
     ],
     "translation": "Iltimos, kerakli ma'lumotlarni to'ldiring"
@@ -3640,7 +3656,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        189
+        200
       ]
     ],
     "translation": "Narxni to'ldiring"
@@ -4112,11 +4128,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        432
+        454
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        434
+        456
       ]
     ],
     "translation": "Kamera"
@@ -4152,7 +4168,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        377
+        399
       ]
     ],
     "translation": "Xarita vaqtincha mavjud emas. Manzil qidiruvidan foydalaning."
@@ -4240,11 +4256,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        387
+        409
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        486
+        508
       ]
     ],
     "translation": "Toifa"
@@ -4392,11 +4408,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        474
+        496
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        491
+        513
       ],
       [
         "screens/RequisitesSettings/useRequisitesSettingsFlow.ts",
@@ -4444,11 +4460,11 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        170
+        181
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        490
+        512
       ]
     ],
     "translation": "Kontaktlar"
@@ -4517,6 +4533,18 @@
     ],
     "translation": "Soxta ma'lumot"
   },
+  "0iupKU": {
+    "translation": "",
+    "message": "Медиа",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        247
+      ]
+    ]
+  },
   "GEOspb": {
     "message": "Медиа: загружено {uploaded}, ошибок {failed}, всего {total}",
     "placeholders": {},
@@ -4524,7 +4552,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        320
+        342
       ]
     ],
     "translation": ""
@@ -4624,7 +4652,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        426
+        448
       ]
     ],
     "translation": "Minimal hajmi 200×200, formatlari .jpeg .jpg .heic .png, maksimal 20 MB"
@@ -4636,7 +4664,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        386
+        408
       ]
     ],
     "translation": "Minimal 16 ta belgi"
@@ -4668,7 +4696,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        376
+        398
       ]
     ],
     "translation": "Mening joylashuvim"
@@ -4808,7 +4836,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        198
+        209
       ]
     ],
     "translation": "Biz reklamani tekshirib ko'ramiz va tekshirilgandan so'ng uni nashr etamiz."
@@ -4880,7 +4908,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        397
+        419
       ],
       [
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
@@ -5012,7 +5040,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        485
+        507
       ]
     ],
     "translation": "Nomi"
@@ -5040,7 +5068,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        384
+        406
       ]
     ],
     "translation": "Reklama sarlavhasi"
@@ -5236,7 +5264,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        289
+        311
       ]
     ],
     "translation": ""
@@ -5284,7 +5312,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        275
+        297
       ]
     ],
     "translation": ""
@@ -5412,7 +5440,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        179
+        190
       ]
     ],
     "translation": "Reklama ma'lumotlari yuklanmadi"
@@ -5436,7 +5464,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        398
+        420
       ]
     ],
     "translation": "Toifalar yuklanmadi"
@@ -5496,11 +5524,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        185
+        196
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        407
+        429
       ]
     ],
     "translation": "Texnik xususiyatlarni yuklashda xatolik yuz berdi"
@@ -5592,7 +5620,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        178
+        189
       ]
     ],
     "translation": "Joylashuvni aniqlab bo'lmadi"
@@ -5604,7 +5632,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        273
+        295
       ]
     ],
     "translation": ""
@@ -5736,7 +5764,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        215
+        226
       ]
     ],
     "translation": ""
@@ -5760,7 +5788,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        237
+        259
       ]
     ],
     "translation": ""
@@ -5772,7 +5800,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        262
+        284
       ]
     ],
     "translation": ""
@@ -5864,7 +5892,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        277
+        299
       ]
     ],
     "translation": ""
@@ -5876,7 +5904,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        271
+        293
       ]
     ],
     "translation": ""
@@ -5888,7 +5916,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        269
+        291
       ]
     ],
     "translation": ""
@@ -6012,7 +6040,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        239
+        261
       ]
     ],
     "translation": ""
@@ -6024,7 +6052,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        241
+        263
       ]
     ],
     "translation": ""
@@ -6048,15 +6076,15 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        229
+        240
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        410
+        432
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        502
+        524
       ]
     ],
     "translation": "Yo'q"
@@ -6108,7 +6136,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        281
+        303
       ]
     ],
     "translation": ""
@@ -6132,7 +6160,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        405
+        427
       ]
     ],
     "translation": "Hech qanday xususiyat yo'q"
@@ -6292,11 +6320,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        478
+        500
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        493
+        515
       ],
       [
         "screens/RequisitesSettings/useRequisitesSettingsFlow.ts",
@@ -6356,7 +6384,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        438
+        460
       ]
     ],
     "translation": "Muqova"
@@ -6368,7 +6396,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        457
+        479
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -6388,22 +6416,34 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        327
+        349
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        332
+        354
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        337
+        359
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        352
+        374
       ]
     ],
     "translation": ""
+  },
+  "6UY8oG": {
+    "translation": "",
+    "message": "Обновление",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        251
+      ]
+    ]
   },
   "fMoesD": {
     "message": "Обо мне",
@@ -6424,7 +6464,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        437
+        459
       ]
     ],
     "translation": "Ko'rib chiqish..."
@@ -6480,7 +6520,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        206
+        217
       ]
     ],
     "translation": "ko'rish | Reklama bloklandi"
@@ -6492,7 +6532,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        197
+        208
       ]
     ],
     "translation": "E'lon moderatsiya qilinmoqda."
@@ -6540,7 +6580,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        333
+        355
       ]
     ],
     "translation": ""
@@ -6644,11 +6684,11 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        168
+        179
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        488
+        510
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -6680,7 +6720,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        445
+        467
       ]
     ],
     "translation": "Reklamangiz tafsilotlarini tasvirlab bering"
@@ -6744,7 +6784,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        226
+        237
       ]
     ],
     "translation": ""
@@ -6800,6 +6840,18 @@
       ]
     ],
     "translation": "от 12 000 сум"
+  },
+  "Z24cUo": {
+    "translation": "",
+    "message": "Ответ сервера",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        244
+      ]
+    ]
   },
   "9MvIiy": {
     "message": "Ответить",
@@ -7120,7 +7172,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        416
+        438
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
@@ -7340,7 +7392,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        245
+        267
       ]
     ],
     "translation": ""
@@ -7352,7 +7404,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        258
+        280
       ]
     ],
     "translation": ""
@@ -7376,7 +7428,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        256
+        278
       ]
     ],
     "translation": ""
@@ -7388,7 +7440,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        344
+        366
       ]
     ],
     "translation": ""
@@ -7482,7 +7534,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        424
+        446
       ]
     ],
     "translation": "Birinchi fotosurat reklama muqovasida bo'ladi. Tartibni o'zgartirish uchun uni sudrab tashlang."
@@ -7693,11 +7745,15 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        396
+        243
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        408
+        418
+      ],
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        430
       ],
       [
         "screens/EditContacts/hooks/useEditContactsCustomText.ts",
@@ -7733,22 +7789,22 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        296
+        318
       ]
     ],
     "translation": ""
   },
   "iQ1ubQ": {
-    "translation": "",
     "message": "Повторная отправка объявления…",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        294
+        316
       ]
-    ]
+    ],
+    "translation": ""
   },
   "vDEvPZ": {
     "message": "Подборки по категориям и рекомендации",
@@ -7773,7 +7829,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        300
+        322
       ]
     ],
     "translation": ""
@@ -7809,11 +7865,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        388
+        410
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        391
+        413
       ],
       [
         "screens/MenuSubcategory/MenuSubcategory.connected.tsx",
@@ -7871,7 +7927,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        184
+        195
       ]
     ],
     "translation": "Texnik xususiyatlar yuklanayotganda kuting"
@@ -7995,7 +8051,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        374
+        396
       ]
     ],
     "translation": "Manzil qidiruvi"
@@ -8043,7 +8099,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        395
+        417
       ]
     ],
     "translation": "Kategoriya bo'yicha qidiruv..."
@@ -8127,7 +8183,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        412
+        434
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -8295,7 +8351,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        461
+        483
       ]
     ],
     "translation": "Xaridor \"Kelishilgan narx\"ni ko'radi. Narx yashiriladi."
@@ -8307,7 +8363,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        460
+        482
       ]
     ],
     "translation": "Xaridor \"Almashtirish\" ni ko'radi. Tafsilotlar tavsifda ko'rsatilishi mumkin."
@@ -8319,7 +8375,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        459
+        481
       ]
     ],
     "translation": "Xaridor sizning buyumni bepul berayotganingizni ko'radi. Hech qanday narx talab qilinmaydi."
@@ -8467,7 +8523,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        494
+        516
       ]
     ],
     "translation": "Satib Realtyga yordam bering"
@@ -8491,15 +8547,15 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        199
-      ],
-      [
-        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        208
+        210
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         219
+      ],
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        230
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
@@ -8667,7 +8723,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        227
+        238
       ]
     ],
     "translation": ""
@@ -8759,7 +8815,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        171
+        182
       ]
     ],
     "translation": "Oldindan ko'rish"
@@ -8827,11 +8883,11 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        413
+        435
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        415
+        437
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
@@ -8904,6 +8960,22 @@
       ]
     ],
     "translation": "Shikoyat sababi"
+  },
+  "ccJgBU": {
+    "translation": "",
+    "message": "Проверка данных",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        246
+      ],
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        249
+      ]
+    ]
   },
   "Utcr33": {
     "message": "Проверьте адрес и попробуйте ещё раз",
@@ -9016,7 +9088,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        505
+        527
       ]
     ],
     "translation": "Ulanishingizni tekshiring va qaytadan urinib ko'ring."
@@ -9263,7 +9335,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        230
+        241
       ]
     ],
     "translation": ""
@@ -9428,7 +9500,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        207
+        218
       ]
     ],
     "translation": "Tahrirlash mumkin emas. Agar bu xatolik deb hisoblasangiz, iltimos, qo'llab-quvvatlash xizmatiga murojaat qiling."
@@ -9645,7 +9717,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        243
+        265
       ]
     ],
     "translation": ""
@@ -9789,7 +9861,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        217
+        228
       ]
     ],
     "translation": ""
@@ -9825,10 +9897,22 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        260
+        282
       ]
     ],
     "translation": ""
+  },
+  "/uDIhU": {
+    "translation": "",
+    "message": "Сеть или нет соединения",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        245
+      ]
+    ]
   },
   "vM69HE": {
     "message": "Скачивайте приложение!",
@@ -9989,7 +10073,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        180
+        191
       ]
     ],
     "translation": "Avvalo, toifani tanlang"
@@ -10005,7 +10089,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        181
+        192
       ]
     ],
     "translation": "Avval kategoriyaning to'liq yo'lini tanlang"
@@ -10041,7 +10125,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        364
+        386
       ]
     ],
     "translation": ""
@@ -10065,22 +10149,34 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        327
+        349
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        332
+        354
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        337
+        359
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        352
+        374
       ]
     ],
     "translation": ""
+  },
+  "hYLgXi": {
+    "translation": "",
+    "message": "Создание",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        250
+      ]
+    ]
   },
   "wtbajt": {
     "message": "Сообщать о новых объявлениях по email",
@@ -10198,6 +10294,18 @@
     ],
     "translation": "Saralash ko'rsatilmagan"
   },
+  "qR+x7S": {
+    "translation": "",
+    "message": "Сохранение",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        248
+      ]
+    ]
+  },
   "0CEO9u": {
     "translation": "",
     "message": "Сохранение заблокировано ({intent}): {reason}",
@@ -10218,7 +10326,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        354
+        376
       ]
     ],
     "translation": ""
@@ -10230,7 +10338,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        283
+        305
       ]
     ],
     "translation": ""
@@ -10242,7 +10350,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        328
+        350
       ]
     ],
     "translation": ""
@@ -10491,11 +10599,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        464
+        486
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        503
+        525
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
@@ -10591,7 +10699,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        466
+        488
       ],
       [
         "screens/SignInPassword/SignInPassword.connected.tsx",
@@ -10731,7 +10839,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        252
+        274
       ]
     ],
     "translation": ""
@@ -10867,7 +10975,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        436
+        458
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
@@ -11051,7 +11159,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        183
+        194
       ],
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
@@ -11131,7 +11239,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        385
+        407
       ]
     ],
     "translation": "Sarlavha kiriting. Bu sizning reklamangizning sarlavhasi."
@@ -11175,7 +11283,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        458
+        480
       ]
     ],
     "translation": "Birlik narxini kiriting. Agar aniq narx muhim bo'lmasa, \"Kelishiladigan narx\" ni tanlang."
@@ -11252,7 +11360,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        393
+        415
       ]
     ],
     "translation": "Aniqlashtirish"
@@ -11264,7 +11372,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        392
+        414
       ]
     ],
     "translation": "Kategoriyani aniqlashtirish"
@@ -11276,7 +11384,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        304
+        326
       ]
     ],
     "translation": ""
@@ -11288,7 +11396,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        313
+        335
       ]
     ],
     "translation": ""
@@ -11353,15 +11461,15 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        303
+        325
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        311
+        333
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        427
+        449
       ]
     ],
     "translation": "surat:"
@@ -11401,11 +11509,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        167
+        178
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        423
+        445
       ]
     ],
     "translation": "Fotografiya"
@@ -11441,7 +11549,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        166
+        177
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -11469,11 +11577,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        455
+        477
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        489
+        511
       ]
     ],
     "translation": "Narxi"
@@ -11485,7 +11593,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        462
+        484
       ]
     ],
     "translation": "1 dona uchun narx"
@@ -11509,7 +11617,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        169
+        180
       ]
     ],
     "translation": "Narxi va kontaktlar"
@@ -11705,11 +11813,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        476
+        498
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        492
+        514
       ]
     ],
     "translation": "Elektron pochta"

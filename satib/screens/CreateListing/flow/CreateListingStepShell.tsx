@@ -146,9 +146,16 @@ export function CreateListingStepShell({
           noLabel={viewProps.publishProgressModalNoLabel}
           runTitle={viewProps.publishProgressModalRunTitle}
           entries={viewProps.publishProgressModalEntries}
+          errorSummary={viewProps.publishProgressModalErrorSummary}
+          showRunFooter={viewProps.publishProgressModalShowRunFooter}
+          retryEnabled={viewProps.publishProgressModalRetryEnabled}
+          closeLabel={viewProps.publishProgressModalCloseLabel}
+          retryLabel={viewProps.publishProgressModalRetryLabel}
           publishRunDismissDisabled={viewProps.publishProgressModalPublishRunDismissDisabled}
           onConfirmYes={viewProps.onPublishProgressModalConfirmYes}
           onConfirmNo={viewProps.onPublishProgressModalConfirmNo}
+          onCloseRun={viewProps.onPublishProgressModalClose}
+          onRetryRun={viewProps.onPublishProgressModalRetry}
           testIDPrefix={viewProps.publishProgressModalTestIDPrefix}
         />
     </>

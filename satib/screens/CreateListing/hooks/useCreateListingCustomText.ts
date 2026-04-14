@@ -50,6 +50,17 @@ export type CreateListingCustomText = {
     yesLabel: string;
     noLabel: string;
     runTitle: string;
+    closeRunLabel: string;
+    retryRunLabel: string;
+    errorSourceServer: string;
+    errorSourceNetwork: string;
+    errorSourceValidation: string;
+    stageLabelMedia: string;
+    stageLabelPersist: string;
+    stageLabelValidation: string;
+    intentCreateLabel: string;
+    intentUpdateLabel: string;
+    formatHttpLine: (code: number) => string;
     formatLogLine: (entry: PublishLogEntry) => string;
   };
   step0: {
@@ -228,6 +239,17 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       yesLabel: i18n._(t`Да, опубликовать`),
       noLabel: i18n._(t`Нет`),
       runTitle: i18n._(t`Публикация…`),
+      closeRunLabel: i18n._(t`Закрыть`),
+      retryRunLabel: i18n._(t`Повторить`),
+      errorSourceServer: i18n._(t`Ответ сервера`),
+      errorSourceNetwork: i18n._(t`Сеть или нет соединения`),
+      errorSourceValidation: i18n._(t`Проверка данных`),
+      stageLabelMedia: i18n._(t`Медиа`),
+      stageLabelPersist: i18n._(t`Сохранение`),
+      stageLabelValidation: i18n._(t`Проверка данных`),
+      intentCreateLabel: i18n._(t`Создание`),
+      intentUpdateLabel: i18n._(t`Обновление`),
+      formatHttpLine: (code: number): string => i18n._(t`HTTP {code}`, { code }),
       formatLogLine: (entry: PublishLogEntry): string => {
         const p = entry.messageParams ?? {};
 

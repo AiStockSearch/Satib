@@ -8,10 +8,29 @@ import { PublishListingProgressModalScreen } from './PublishListingProgressModal
 
 jest.mock('@/wrapper/Modal/wrapper.modal', () => {
   const React = require('react');
-  const { View } = require('react-native');
+  const { Pressable, View } = require('react-native');
   return {
-    ModalWrapper: ({ visible, children }: { visible: boolean; children: React.ReactNode }) =>
-      visible ? React.createElement(View, { testID: 'modal-wrapper-mock' }, children) : null,
+    ModalWrapper: ({
+      visible,
+      children,
+      onClose,
+    }: {
+      visible: boolean;
+      children: React.ReactNode;
+      onClose?: () => void;
+    }) =>
+      visible
+        ? React.createElement(
+            View,
+            { testID: 'modal-wrapper-mock' },
+            React.createElement(
+              Pressable,
+              { testID: 'modal-backdrop', onPress: onClose, accessibilityRole: 'button' },
+              null,
+            ),
+            children,
+          )
+        : null,
   };
 });
 
@@ -30,9 +49,16 @@ describe('PublishListingProgressModalScreen', () => {
         noLabel="Cancel"
         runTitle="Publishing..."
         entries={[]}
+        errorSummary={null}
+        showRunFooter={false}
+        retryEnabled={false}
+        closeLabel="Close"
+        retryLabel="Retry"
         publishRunDismissDisabled={false}
         onConfirmYes={onConfirmYes}
         onConfirmNo={onConfirmNo}
+        onCloseRun={onConfirmNo}
+        onRetryRun={jest.fn()}
         testIDPrefix="publish-progress"
       />,
     );
@@ -65,9 +91,16 @@ describe('PublishListingProgressModalScreen', () => {
         noLabel="unused"
         runTitle="Publishing in progress"
         entries={entries}
+        errorSummary={null}
+        showRunFooter={false}
+        retryEnabled={false}
+        closeLabel="Close"
+        retryLabel="Retry"
         publishRunDismissDisabled
         onConfirmYes={jest.fn()}
         onConfirmNo={jest.fn()}
+        onCloseRun={jest.fn()}
+        onRetryRun={jest.fn()}
         testIDPrefix="publish-progress"
       />,
     );
@@ -78,5 +111,78 @@ describe('PublishListingProgressModalScreen', () => {
     expect(getByTestId('publish-progress-log-line-2')).toBeTruthy();
     expect(getByText('Publishing in progress')).toBeTruthy();
     expect(getByText('Validation passed')).toBeTruthy();
+  });
+
+  it('renders failed summary and run footer actions', () => {
+    const onCloseRun = jest.fn();
+    const onRetryRun = jest.fn();
+
+    const { getByTestId, getByText } = renderWithRestyle(
+      <PublishListingProgressModalScreen
+        visible
+        mode="publishRun"
+        confirmTitle="unused"
+        confirmDescription="unused"
+        yesLabel="unused"
+        noLabel="unused"
+        runTitle="Publishing in progress"
+        entries={[]}
+        errorSummary={{
+          stageLabel: 'Сохранение',
+          message: 'Ошибка',
+          httpLine: 'HTTP 500',
+          intentLabel: 'Обновление',
+          sourceLabel: 'Ответ сервера',
+        }}
+        showRunFooter
+        retryEnabled
+        closeLabel="Закрыть"
+        retryLabel="Повторить"
+        publishRunDismissDisabled={false}
+        onConfirmYes={jest.fn()}
+        onConfirmNo={jest.fn()}
+        onCloseRun={onCloseRun}
+        onRetryRun={onRetryRun}
+        testIDPrefix="publish-progress"
+      />,
+    );
+
+    expect(getByTestId('publish-progress-error-summary')).toBeTruthy();
+    expect(getByText('HTTP 500')).toBeTruthy();
+    fireEvent.press(getByTestId('publish-progress-retry'));
+    fireEvent.press(getByTestId('publish-progress-close'));
+    expect(onRetryRun).toHaveBeenCalledTimes(1);
+    expect(onCloseRun).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not close on backdrop when dismiss is disabled', () => {
+    const onCloseRun = jest.fn();
+
+    const { getByTestId } = renderWithRestyle(
+      <PublishListingProgressModalScreen
+        visible
+        mode="publishRun"
+        confirmTitle="unused"
+        confirmDescription="unused"
+        yesLabel="unused"
+        noLabel="unused"
+        runTitle="Publishing in progress"
+        entries={[]}
+        errorSummary={null}
+        showRunFooter={false}
+        retryEnabled={false}
+        closeLabel="Close"
+        retryLabel="Retry"
+        publishRunDismissDisabled
+        onConfirmYes={jest.fn()}
+        onConfirmNo={jest.fn()}
+        onCloseRun={onCloseRun}
+        onRetryRun={jest.fn()}
+        testIDPrefix="publish-progress"
+      />,
+    );
+
+    fireEvent.press(getByTestId('modal-backdrop'));
+    expect(onCloseRun).not.toHaveBeenCalled();
   });
 });

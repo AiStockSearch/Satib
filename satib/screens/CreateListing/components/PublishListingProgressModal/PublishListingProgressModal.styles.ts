@@ -38,6 +38,20 @@ export function createPublishListingProgressModalStyles(colors: AppRestyleTheme[
       paddingVertical: vs(10),
       gap: vs(8),
     },
+    errorSummaryBox: {
+      borderRadius: ms(12),
+      padding: s(12),
+      backgroundColor: colors.backgroundSurface,
+      gap: vs(6),
+    },
+    errorSummaryLabel: {
+      color: colors.foregroundSubdued,
+      fontSize: ms(12),
+    },
+    errorSummaryValue: {
+      color: colors.foregroundRegular,
+      fontSize: ms(13),
+    },
     logLine: {
       fontSize: ms(13),
       lineHeight: ms(18),

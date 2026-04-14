@@ -30,9 +30,16 @@ export function CreateListingView({
   publishProgressModalNoLabel,
   publishProgressModalRunTitle,
   publishProgressModalEntries,
+  publishProgressModalErrorSummary,
+  publishProgressModalShowRunFooter,
+  publishProgressModalRetryEnabled,
+  publishProgressModalCloseLabel,
+  publishProgressModalRetryLabel,
   publishProgressModalPublishRunDismissDisabled,
   onPublishProgressModalConfirmYes,
   onPublishProgressModalConfirmNo,
+  onPublishProgressModalClose,
+  onPublishProgressModalRetry,
   publishProgressModalTestIDPrefix,
 }: CreateListingViewProps) {
   const theme = useTheme<AppRestyleTheme>();
@@ -85,9 +92,16 @@ export function CreateListingView({
       noLabel={publishProgressModalNoLabel}
       runTitle={publishProgressModalRunTitle}
       entries={publishProgressModalEntries}
+      errorSummary={publishProgressModalErrorSummary}
+      showRunFooter={publishProgressModalShowRunFooter}
+      retryEnabled={publishProgressModalRetryEnabled}
+      closeLabel={publishProgressModalCloseLabel}
+      retryLabel={publishProgressModalRetryLabel}
       publishRunDismissDisabled={publishProgressModalPublishRunDismissDisabled}
       onConfirmYes={onPublishProgressModalConfirmYes}
       onConfirmNo={onPublishProgressModalConfirmNo}
+      onCloseRun={onPublishProgressModalClose}
+      onRetryRun={onPublishProgressModalRetry}
       testIDPrefix={publishProgressModalTestIDPrefix}
     />
     </>

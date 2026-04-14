@@ -10,6 +10,14 @@ import type { ContactsWizardProps } from './components/ContactsWizard/types';
 import type { ListingPreviewWizardProps } from './components/ListingPreviewWizard/types';
 import type { PublishListingProgressEntry } from './components/PublishListingProgressModal';
 
+export type PublishProgressErrorSummaryVm = {
+  stageLabel: string;
+  message: string;
+  httpLine: string | null;
+  intentLabel: string | null;
+  sourceLabel: string;
+} | null;
+
 export type ListingWizardStepVm = {
   index: ListingWizardStepIndex;
   title: string;
@@ -70,8 +78,15 @@ export type CreateListingViewProps = {
   publishProgressModalNoLabel: string;
   publishProgressModalRunTitle: string;
   publishProgressModalEntries: PublishListingProgressEntry[];
+  publishProgressModalErrorSummary: PublishProgressErrorSummaryVm;
+  publishProgressModalShowRunFooter: boolean;
+  publishProgressModalRetryEnabled: boolean;
+  publishProgressModalCloseLabel: string;
+  publishProgressModalRetryLabel: string;
   publishProgressModalPublishRunDismissDisabled: boolean;
   onPublishProgressModalConfirmYes: () => void;
   onPublishProgressModalConfirmNo: () => void;
+  onPublishProgressModalClose: () => void;
+  onPublishProgressModalRetry: () => void;
   publishProgressModalTestIDPrefix: string;
 };

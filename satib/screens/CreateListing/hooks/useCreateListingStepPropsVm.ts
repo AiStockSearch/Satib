@@ -12,7 +12,7 @@ import type {
 import type { AppStackParamList } from '@/navigation/types';
 
 import type { CreateListingWizardPickerSlotProps } from './useCreateListingWizardConnector';
-import type { CreateListingViewProps } from '../CreateListing.types';
+import type { CreateListingViewProps, PublishProgressErrorSummaryVm } from '../CreateListing.types';
 import type { PriceContactsWizardMode } from '../components/PriceContactsWizard/types';
 import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
 
@@ -311,6 +311,99 @@ export function useCreateListingStepPropsVm({
     [copy.publishProgressModal, publishModal.log],
   );
 
+  const publishProgressModalErrorSummary = useMemo<PublishProgressErrorSummaryVm>(() => {
+    if (publishModal.phase !== 'publishRun' || publishVm.state.status !== 'failed') {
+      return null;
+    }
+
+    const sourceLabel =
+      publishVm.state.failureSource === 'server'
+        ? copy.publishProgressModal.errorSourceServer
+        : publishVm.state.failureSource === 'network'
+          ? copy.publishProgressModal.errorSourceNetwork
+          : copy.publishProgressModal.errorSourceValidation;
+
+    const stageByMessageKey = (messageKey: string): string | null => {
+      if (
+        messageKey.includes('media_') ||
+        messageKey === 'listing.publishLog.upload_skipped_no_uploader'
+      ) {
+        return copy.publishProgressModal.stageLabelMedia;
+      }
+
+      if (
+        messageKey.includes('persist_') ||
+        messageKey === 'listing.publishLog.publish_full_retry_started'
+      ) {
+        return copy.publishProgressModal.stageLabelPersist;
+      }
+
+      return null;
+    };
+
+    const lastErrorEntry = [...publishModal.log]
+      .reverse()
+      .find((entry) => entry.kind === 'error');
+    const stageFromLog = lastErrorEntry?.messageKey
+      ? stageByMessageKey(lastErrorEntry.messageKey)
+      : null;
+
+    let stageLabel = stageFromLog;
+    if (!stageLabel) {
+      if (publishVm.state.failureSource === 'server') {
+        stageLabel = copy.publishProgressModal.stageLabelPersist;
+      } else if (publishVm.state.failureSource === 'network') {
+        stageLabel = copy.publishProgressModal.stageLabelMedia;
+      } else {
+        stageLabel = copy.publishProgressModal.stageLabelValidation;
+      }
+    }
+
+    const isUpdateIntent =
+      (flowOpts.flowMode === 'edit' || flowOpts.flowMode === 'republish') &&
+      !!flowOpts.sourceAdId;
+
+    return {
+      stageLabel,
+      message: publishVm.state.errorMessage ?? '',
+      httpLine:
+        publishVm.state.persistHttpStatus != null
+          ? copy.publishProgressModal.formatHttpLine(publishVm.state.persistHttpStatus)
+          : null,
+      intentLabel: isUpdateIntent
+        ? copy.publishProgressModal.intentUpdateLabel
+        : copy.publishProgressModal.intentCreateLabel,
+      sourceLabel,
+    };
+  }, [
+    copy.publishProgressModal,
+    flowOpts.flowMode,
+    flowOpts.sourceAdId,
+    publishModal.log,
+    publishModal.phase,
+    publishVm.state.errorMessage,
+    publishVm.state.failureSource,
+    publishVm.state.persistHttpStatus,
+    publishVm.state.status,
+  ]);
+
+  const publishProgressModalShowRunFooter =
+    publishModal.phase === 'publishRun' &&
+    !(publishVm.isLocked || publishVm.state.status === 'uploading');
+  const publishProgressModalRetryEnabled = publishVm.state.status === 'failed';
+
+  const onPublishProgressModalRetry = useCallback(() => {
+    if (publishVm.state.status !== 'failed') return;
+    if (publishVm.canRetryFailedMedia) {
+      void publishVm.retryFailed();
+      return;
+    }
+    handlePublishEvent({ type: 'publish_full_retry_started' });
+    queueMicrotask(() => {
+      void publishVm.publish();
+    });
+  }, [handlePublishEvent, publishVm]);
+
   const ctaPrimaryDisabled =
     ctaVm.primaryDisabled ||
     publishModal.phase === 'confirm' ||
@@ -375,9 +468,16 @@ export function useCreateListingStepPropsVm({
     publishProgressModalNoLabel: copy.publishProgressModal.noLabel,
     publishProgressModalRunTitle: copy.publishProgressModal.runTitle,
     publishProgressModalEntries: publishProgressEntries,
+    publishProgressModalErrorSummary,
+    publishProgressModalShowRunFooter,
+    publishProgressModalRetryEnabled,
+    publishProgressModalCloseLabel: copy.publishProgressModal.closeRunLabel,
+    publishProgressModalRetryLabel: copy.publishProgressModal.retryRunLabel,
     publishProgressModalPublishRunDismissDisabled,
     onPublishProgressModalConfirmYes: onConfirmPublish,
     onPublishProgressModalConfirmNo: onDismissPublishModal,
+    onPublishProgressModalClose: onDismissPublishModal,
+    onPublishProgressModalRetry,
     publishProgressModalTestIDPrefix: 'listing-wizard-publish-progress',
   };
 
