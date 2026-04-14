@@ -54,6 +54,13 @@ export type CreateListingViewProps = {
   adBlockedModalButtonLabel: string;
   onCloseAdBlockedModal: () => void;
 
+  /** Модалка: внешний геокодинг недоступен, в черновике координатный fallback. */
+  reverseGeocodeLimitModalVisible: boolean;
+  reverseGeocodeLimitModalTitle: string;
+  reverseGeocodeLimitModalDescription: string;
+  reverseGeocodeLimitModalButtonLabel: string;
+  onCloseReverseGeocodeLimitModal: () => void;
+
   /** Модалка подтверждения и журнала публикации. */
   publishProgressModalVisible: boolean;
   publishProgressModalMode: 'confirm' | 'publishRun';
