@@ -56,6 +56,14 @@ jest.mock('@/components/Modal', () => ({
   PushNotificationPromptModal: () => null,
 }));
 
+jest.mock('../homeBlocksConfig', () => {
+  const actual = jest.requireActual('../homeBlocksConfig') as typeof import('../homeBlocksConfig');
+  return {
+    ...actual,
+    getVisibleHomeSubcategoriesBlockKinds: jest.fn(() => ['subcategories', 'featured', 'recommendations']),
+  };
+});
+
 jest.mock('@/core/react/contexts/FamousContext', () => ({
   useFamous: () => {
     const d = require('./homeSubcategoriesConnectedScreenDoubles') as typeof import('./homeSubcategoriesConnectedScreenDoubles');
@@ -352,6 +360,21 @@ describe('HomeSubcategoriesEntryScreen (HomeSubcategories.connected)', () => {
       categoryId: 'cat-real-estate',
       title: 'Недвижимость',
     });
+  });
+
+  it('does not render featured and accordion blocks when default visibility flags are false', () => {
+    const homeNav = makeHomeNavigation();
+    const { getVisibleHomeSubcategoriesBlockKinds } = require('../homeBlocksConfig') as {
+      getVisibleHomeSubcategoriesBlockKinds: jest.Mock;
+    };
+    getVisibleHomeSubcategoriesBlockKinds.mockReturnValueOnce(['subcategories', 'recommendations']);
+
+    const { queryByTestId } = renderWithProviders(
+      <HomeSubcategoriesEntryScreen navigation={homeNav as never} route={defaultRoute as never} />
+    );
+
+    expect(queryByTestId('home-subcategories-block-featured')).toBeNull();
+    expect(queryByTestId('home-subcategories-block-accordion')).toBeNull();
   });
 
   it('search menu opens MenuHome', () => {
