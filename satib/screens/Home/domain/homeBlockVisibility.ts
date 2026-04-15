@@ -14,8 +14,8 @@ export type HomeVisibilityBlockKind =
   | 'promoSlot';
 
 export const DEFAULT_HOME_BLOCK_VISIBILITY_FLAGS: HomeBlockVisibilityFlags = {
-  accordionEnabled: true,
-  featuredEnabled: true,
+  accordionEnabled: false,
+  featuredEnabled: false,
   reelsEnabled: false,
   promoSlotEnabled: false,
 };

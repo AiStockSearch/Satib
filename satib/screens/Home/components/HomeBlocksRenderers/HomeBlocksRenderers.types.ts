@@ -1,5 +1,5 @@
 import type { HomeCategory, HomeSectionItem, HomeViewModel } from '@/screens/Home/Home.types';
-import type { HomeRecommendationsFavoriteControls } from '@/screens/Home/Home.view-props.types';
+import type { HomeRecommendationsFavoriteControls } from '@/features/favorites';
 import type { HomeBlocksStatusMap } from '@/screens/Home/Home.view-props.types';
 
 export type CreateHomeBlocksRenderersParams = {

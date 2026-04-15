@@ -56,11 +56,11 @@ jest.mock('@/components/Modal', () => ({
   PushNotificationPromptModal: () => null,
 }));
 
-jest.mock('../homeBlocksConfig', () => {
-  const actual = jest.requireActual('../homeBlocksConfig') as typeof import('../homeBlocksConfig');
+jest.mock('@/screens/Home/homeBlocksConfig', () => {
+  const actual = jest.requireActual('@/screens/Home/homeBlocksConfig') as typeof import('@/screens/Home/homeBlocksConfig');
   return {
     ...actual,
-    getVisibleHomeSubcategoriesBlockKinds: jest.fn(() => ['subcategories', 'featured', 'recommendations']),
+    getVisibleHomeBlockKinds: jest.fn(() => ['subcategories', 'featured', 'recommendations']),
   };
 });
 
@@ -74,7 +74,7 @@ jest.mock('@/core/react/contexts/FamousContext', () => ({
   },
 }));
 
-jest.mock('@/features/favorites', () => {
+jest.mock('@/features/favorites/react/useFavoriteCommands', () => {
   const domain = jest.requireActual('@/features/favorites/domain') as typeof import('@/features/favorites/domain');
   return {
     useFavoriteCommands: () => {
@@ -364,10 +364,10 @@ describe('HomeSubcategoriesEntryScreen (HomeSubcategories.connected)', () => {
 
   it('does not render featured and accordion blocks when default visibility flags are false', () => {
     const homeNav = makeHomeNavigation();
-    const { getVisibleHomeSubcategoriesBlockKinds } = require('../homeBlocksConfig') as {
-      getVisibleHomeSubcategoriesBlockKinds: jest.Mock;
+    const { getVisibleHomeBlockKinds } = require('@/screens/Home/homeBlocksConfig') as {
+      getVisibleHomeBlockKinds: jest.Mock;
     };
-    getVisibleHomeSubcategoriesBlockKinds.mockReturnValueOnce(['subcategories', 'recommendations']);
+    getVisibleHomeBlockKinds.mockReturnValueOnce(['subcategories', 'recommendations']);
 
     const { queryByTestId } = renderWithProviders(
       <HomeSubcategoriesEntryScreen navigation={homeNav as never} route={defaultRoute as never} />

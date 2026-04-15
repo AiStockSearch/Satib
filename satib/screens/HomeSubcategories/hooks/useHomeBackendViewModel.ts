@@ -8,7 +8,7 @@ import { useHomeSubcategoriesCategoriesData } from '../data/useHomeSubcategories
 import { HOME_ACCORDION_LIMIT } from '../constants/homeLimits';
 import { splitCategoriesByParity } from '@/screens/Home/domain/splitCategoriesByParity';
 import type { HomeBackendCopy, HomeBackendViewModelResult, HomeViewModel } from '../HomeSubcategories.types';
-import { getVisibleHomeSubcategoriesBlockKinds } from '../homeBlocksConfig';
+import { getVisibleHomeBlockKinds } from '@/screens/Home/homeBlocksConfig';
 
 const HIDDEN_BLOCK_STATUS = {
   isLoading: false,
@@ -35,7 +35,7 @@ export function useHomeBackendViewModel(copy: UseHomeBackendViewModelInput): Hom
     sortId: copy.sortId,
     listFilterParams: copy.listFilterParams,
   });
-  const visibleKinds = getVisibleHomeSubcategoriesBlockKinds();
+  const visibleKinds = getVisibleHomeBlockKinds();
   const showSubcategories = visibleKinds.includes('subcategories');
   const showAccordion = visibleKinds.includes('accordion');
   const showFeatured = visibleKinds.includes('featured');

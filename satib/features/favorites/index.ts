@@ -37,3 +37,7 @@ export type {
 /** React: счётчик pin, isPinned, команды toggle+enqueue (FF-5). */
 export { useFavoriteCommands, useFavoriteIsPinned, useFavoritePinnedCount } from './react';
 export type { FavoriteCommands, FavoriteHybridToggleOptions } from './react';
+
+/** Home / HomeSubcategories: контракт ♡ для блока рекомендаций (Famous + remote sync). */
+export { useHomeRecommendationsFavoriteControls } from './homeRecommendations';
+export type { HomeRecommendationsFavoriteControls } from './homeRecommendations';

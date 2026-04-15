@@ -158,7 +158,8 @@ export function traceRequestError(
         }
       : null;
 
-  logger.logApiFail({
+  const isExpectedClientError = status != null && status >= 400 && status < 500;
+  const apiFailFields = {
     method,
     urlKey: url,
     requestId: config?._traceRequestId ? String(config._traceRequestId) : undefined,
@@ -167,15 +168,21 @@ export function traceRequestError(
     code: error.code ?? null,
     message: error.message,
     response: devApiHint ?? undefined,
+    // Avoid noisy stack dumps for predictable HTTP failures in mobile console.
     error: {
       name: error.name,
       message: error.message,
-      stack: error.stack,
     },
     sensitive: true,
-  });
+  };
 
-  logger.error('request.error', {
+  if (isExpectedClientError) {
+    logger.warn('api.request.fail', apiFailFields);
+  } else {
+    logger.logApiFail(apiFailFields);
+  }
+
+  const requestErrorFields = {
     scope,
     requestId: config?._traceRequestId ?? null,
     method,
@@ -187,7 +194,13 @@ export function traceRequestError(
     durationMs,
     pending: false,
     ...(devApiHint ? { apiError: devApiHint } : {}),
-  });
+  };
+
+  if (isExpectedClientError) {
+    logger.warn('request.error', requestErrorFields);
+  } else {
+    logger.error('request.error', requestErrorFields);
+  }
 }
 
 export function installHttpTracing(

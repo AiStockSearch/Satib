@@ -33,10 +33,27 @@ jest.mock('@/navigation/navigateToMenuHome', () => ({
   navigateToMenuHome: jest.fn(),
 }));
 
-jest.mock('@/core/logger', () => ({
-  uiLogInfo: jest.fn(),
-  uiLogError: jest.fn(),
-}));
+jest.mock('@/screens/Home/homeBlocksConfig', () => {
+  const actual = jest.requireActual('@/screens/Home/homeBlocksConfig') as typeof import('@/screens/Home/homeBlocksConfig');
+  return {
+    ...actual,
+    getVisibleHomeBlockKinds: jest.fn(() => [
+      'subcategories',
+      'accordion',
+      'featured',
+      'recommendations',
+    ]),
+  };
+});
+
+jest.mock('@/core/logger', () => {
+  const actual = jest.requireActual('@/core/logger') as typeof import('@/core/logger');
+  return {
+    ...actual,
+    uiLogInfo: jest.fn(),
+    uiLogError: jest.fn(),
+  };
+});
 
 jest.mock('@/components/Modal', () => ({
   PushNotificationPromptModal: () => null,
@@ -61,7 +78,7 @@ jest.mock('@/core/react/contexts/FamousContext', () => ({
   },
 }));
 
-jest.mock('@/features/favorites', () => {
+jest.mock('@/features/favorites/react/useFavoriteCommands', () => {
   const domain = jest.requireActual('@/features/favorites/domain') as typeof import('@/features/favorites/domain');
   return {
     useFavoriteCommands: () => {

@@ -7,7 +7,6 @@ import { uiLogInfo } from '@/core/logger';
 import type { HomeSectionItem } from '../Home.types';
 import { HOME_ACCORDION_LIMIT, HOME_ADS_LIMIT, HOME_FEATURED_LIMIT } from '../constants/homeLimits';
 import { mapAdToHomeItem } from '../domain';
-import { mergeHomeFeedItems } from '../domain/mergeHomeFeedItems';
 import type { SatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
 import type { HomeAdsMapperCopy } from '../hooks/HomeHooks.types';
 import { buildHomePerfEvent } from '../perf/homePerfEvents';
@@ -51,7 +50,7 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
     retry: 1,
     staleTime: CRITICAL_STALE_TIME_MS,
     gcTime: CRITICAL_GC_TIME_MS,
-    refetchOnMount: FEED_REFETCH_ON_MOUNT_POLICY,
+    refetchOnMount: 'always',
   });
 
   const adsFeedQuery = useInfiniteQuery({
@@ -66,7 +65,7 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
     retry: 1,
     staleTime: CRITICAL_STALE_TIME_MS,
     gcTime: CRITICAL_GC_TIME_MS,
-    refetchOnMount: 'always',
+    refetchOnMount: FEED_REFETCH_ON_MOUNT_POLICY,
   });
 
   const feedItemsRef = useRef<HomeSectionItem[]>([]);
@@ -91,39 +90,18 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
       return [];
     }
 
-    const copyChanged = mappedCopyRef.current !== copy;
-    const pagesCountChanged = pages.length !== mappedPagesCountRef.current;
-    const shouldRemapAll = copyChanged || !pagesCountChanged || pages.length < mappedPagesCountRef.current;
-
-    if (shouldRemapAll) {
-      const remapped = pages.flatMap((page, pageIndex) =>
-        (page.data ?? []).map((ad, rowIndex) =>
-          mapAdToHomeItem(ad, pageIndex * 1_000_000 + rowIndex, copy, {
-            listRowKey: `home-feed-${pageIndex}-${rowIndex}-${String(ad.id ?? rowIndex)}`,
-          })
-        )
-      );
-
-      feedItemsRef.current = remapped;
-      mappedPagesCountRef.current = pages.length;
-      mappedCopyRef.current = copy;
-      return remapped;
-    }
-
-    const nextPagesChunk = pages.slice(mappedPagesCountRef.current);
-    const nextItemsChunk = nextPagesChunk.flatMap((page, chunkPageIndex) => {
-      const pageIndex = mappedPagesCountRef.current + chunkPageIndex;
-      return (page.data ?? []).map((ad, rowIndex) =>
+    const remapped = pages.flatMap((page, pageIndex) =>
+      (page.data ?? []).map((ad, rowIndex) =>
         mapAdToHomeItem(ad, pageIndex * 1_000_000 + rowIndex, copy, {
           listRowKey: `home-feed-${pageIndex}-${rowIndex}-${String(ad.id ?? rowIndex)}`,
         })
-      );
-    });
-    const merged = mergeHomeFeedItems(feedItemsRef.current, nextItemsChunk);
-    feedItemsRef.current = merged;
+      )
+    );
+
+    feedItemsRef.current = remapped;
     mappedPagesCountRef.current = pages.length;
     mappedCopyRef.current = copy;
-    return merged;
+    return remapped;
   }, [adsFeedQuery.data?.pages, copy]);
 
   const accordionVisibleCap = useMemo(() => Math.max(HOME_ACCORDION_LIMIT, feedItems.length), [feedItems.length]);
@@ -169,6 +147,18 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
   };
 
   const onRetry = () => {
+    // Do not emit synthetic retry perf events when there is no real refetch work.
+    const refetchTasks: Array<Promise<unknown>> = [];
+    if (!featuredQuery.isFetching) {
+      refetchTasks.push(featuredQuery.refetch());
+    }
+    if (!adsFeedQuery.isFetching && !adsFeedQuery.isFetchingNextPage) {
+      refetchTasks.push(adsFeedQuery.refetch());
+    }
+    if (refetchTasks.length === 0) {
+      return;
+    }
+
     const startedAtMs = Date.now();
     uiLogInfo(
       'home.perf',
@@ -183,14 +173,6 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
         durationMs: 0,
       })
     );
-    // Предсказуемая политика retry: не стартуем параллельные refetch, если уже идёт fetch.
-    const refetchTasks: Array<Promise<unknown>> = [];
-    if (!featuredQuery.isFetching) {
-      refetchTasks.push(featuredQuery.refetch());
-    }
-    if (!adsFeedQuery.isFetching && !adsFeedQuery.isFetchingNextPage) {
-      refetchTasks.push(adsFeedQuery.refetch());
-    }
     void Promise.allSettled(refetchTasks).finally(() => {
       uiLogInfo(
         'home.perf',

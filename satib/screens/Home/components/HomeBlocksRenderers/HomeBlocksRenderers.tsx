@@ -1,11 +1,11 @@
-import React from 'react';
-import { vs } from 'react-native-size-matters';
+// import React from 'react';
+// import { vs } from 'react-native-size-matters';
 
-import type { HomeAccordionCardItem } from '@/components/Molecules/HomeAccordionCard';
-import { HOME_OFFER_CARD_FEATURED_DESIGN_H } from '@/components/Molecules/HomeOfferCard/HomeOfferCardFeatured.styles';
-import { HomeAccordionBlock } from '@/components/Organisms/HomeAccordionBlock';
-import { HOME_ACCORDION_PARALLAX_CAROUSEL_MIN_HEIGHT } from '@/components/Organisms/HomeAccordionParallaxCarousel/HomeAccordionParallaxCarousel';
-import { HomeFeaturedHorizontal } from '@/components/Organisms/HomeFeaturedHorizontal';
+// import type { HomeAccordionCardItem } from '@/components/Molecules/HomeAccordionCard';
+// import { HOME_OFFER_CARD_FEATURED_DESIGN_H } from '@/components/Molecules/HomeOfferCard/HomeOfferCardFeatured.styles';
+// import { HomeAccordionBlock } from '@/components/Organisms/HomeAccordionBlock';
+// import { HOME_ACCORDION_PARALLAX_CAROUSEL_MIN_HEIGHT } from '@/components/Organisms/HomeAccordionParallaxCarousel/HomeAccordionParallaxCarousel';
+// import { HomeFeaturedHorizontal } from '@/components/Organisms/HomeFeaturedHorizontal';
 import { HomeRecommendationsGrid } from '@/components/Organisms/HomeRecommendationsGrid';
 import { HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT } from '@/components/Organisms/HomeRecommendationsGrid/homeRecommendationsGrid.constants';
 import { HomeSubcategoriesAnimatedBlockConnected } from '@/components/Organisms/HomeSubcategoriesAnimatedBlock';
@@ -23,12 +23,12 @@ export function createHomeBlocksRenderers({
   onPressCategory,
   onPressItem,
   recommendationsFavorite,
-  featuredMarketingPlaceholder,
+  // featuredMarketingPlaceholder,
 }: CreateHomeBlocksRenderersParams): BlocksSectionListRenderers<HomeBlockKind> {
-  const accordionItems: HomeAccordionCardItem[] = vm.accordionItems.map((item) => ({
-    ...item,
-    image: Array.isArray(item.image) ? item.image[0] : item.image,
-  }));
+  // const accordionItems: HomeAccordionCardItem[] = vm.accordionItems.map((item) => ({
+  //   ...item,
+  //   image: Array.isArray(item.image) ? item.image[0] : item.image,
+  // }));
 
   return {
     subcategories: () => (
@@ -39,34 +39,34 @@ export function createHomeBlocksRenderers({
         loaderColor={HOME_HEADER_CHROME_FG}
       />
     ),
-    accordion: createResilientShellRenderer({
-      blockId: HOME_BLOCK_IDS.accordion,
-      loaderColor: HOME_HEADER_CHROME_FG,
-      loadingMinHeight: HOME_ACCORDION_PARALLAX_CAROUSEL_MIN_HEIGHT,
-      status: {
-        isLoading: status.accordion.isLoading,
-        isError: status.accordion.isError,
-        isEmpty: status.accordion.isEmpty || vm.accordionItems.length === 0,
-      },
-      renderContent: () => (
-          <HomeAccordionBlock
-            title={vm.accordionTitle}
-            items={accordionItems}
-            onPressItem={(card: HomeAccordionCardItem) => onPressItem({ ...card, priceText: '' })}
-          />
-        ),
-    }),
-    featured: createResilientShellRenderer({
-      blockId: HOME_BLOCK_IDS.featured,
-      loaderColor: HOME_HEADER_CHROME_FG,
-      loadingMinHeight: vs(HOME_OFFER_CARD_FEATURED_DESIGN_H),
-      status: status.featured,
-      emptyPolicy: 'render',
-      renderEmpty: () => (
-        <HomeFeaturedHorizontal items={[featuredMarketingPlaceholder]} onPressItem={onPressItem} />
-      ),
-      renderContent: () => <HomeFeaturedHorizontal items={vm.featuredItems} onPressItem={onPressItem} />,
-    }),
+    // accordion: createResilientShellRenderer({
+    //   blockId: HOME_BLOCK_IDS.accordion,
+    //   loaderColor: HOME_HEADER_CHROME_FG,
+    //   loadingMinHeight: HOME_ACCORDION_PARALLAX_CAROUSEL_MIN_HEIGHT,
+    //   status: {
+    //     isLoading: status.accordion.isLoading,
+    //     isError: status.accordion.isError,
+    //     isEmpty: status.accordion.isEmpty || vm.accordionItems.length === 0,
+    //   },
+    //   renderContent: () => (
+    //       <HomeAccordionBlock
+    //         title={vm.accordionTitle}
+    //         items={accordionItems}
+    //         onPressItem={(card: HomeAccordionCardItem) => onPressItem({ ...card, priceText: '' })}
+    //       />
+    //     ),
+    // }),
+    // featured: createResilientShellRenderer({
+    //   blockId: HOME_BLOCK_IDS.featured,
+    //   loaderColor: HOME_HEADER_CHROME_FG,
+    //   loadingMinHeight: vs(HOME_OFFER_CARD_FEATURED_DESIGN_H),
+    //   status: status.featured,
+    //   emptyPolicy: 'render',
+    //   renderEmpty: () => (
+    //     <HomeFeaturedHorizontal items={[featuredMarketingPlaceholder]} onPressItem={onPressItem} />
+    //   ),
+    //   renderContent: () => <HomeFeaturedHorizontal items={vm.featuredItems} onPressItem={onPressItem} />,
+    // }),
     recommendations: createResilientShellRenderer({
       blockId: HOME_BLOCK_IDS.recommendations,
       loaderColor: HOME_HEADER_CHROME_FG,
@@ -85,6 +85,8 @@ export function createHomeBlocksRenderers({
           />
         ),
     }),
+    accordion: () => null,
+    featured: () => null,
     reels: () => null,
     promoSlot: () => null,
   };

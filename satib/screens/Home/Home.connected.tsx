@@ -5,10 +5,9 @@ import React, { useCallback, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useNotificationUnreadCountQuery } from '@/api/notification';
-import { useFamous } from '@/core/react/contexts/FamousContext';
 import { uiLogInfo } from '@/core/logger';
 import { withRuntimeSafeScreen } from '@/core/runtime';
-import { useFavoriteCommands } from '@/features/favorites';
+import { useHomeRecommendationsFavoriteControls } from '@/features/favorites';
 import { PushNotificationPromptModal } from '@/components/Modal';
 import { navigateToMenuHome } from '@/navigation/navigateToMenuHome';
 import { navigateToNotifications } from '@/navigation/navigateToNotifications';
@@ -17,7 +16,6 @@ import { HOME_FEATURED_MARKETING_PLACEHOLDER_ID } from '@/screens/Home/constants
 
 import { HomeView } from './Home.screen';
 import type { HomeSectionItem } from './Home.types';
-import type { HomeRecommendationsFavoriteControls } from './Home.view-props.types';
 import { buildHomePerfEvent } from './perf/homePerfEvents';
 import {
   useHomeBackendViewModel,
@@ -32,16 +30,15 @@ type Props = NativeStackScreenProps<HomeStackParamList, 'HomeFeed'>;
 function HomeScreenBase({ navigation, route }: Props) {
   void route;
   const appNavigation = useNavigation<NavigationProp<AppStackParamList>>();
+
   const perfRunIdRef = React.useRef(`home-run-${Date.now()}`);
   const perfSessionIdRef = React.useRef(`home-session-${Date.now()}`);
   const mountStartMsRef = React.useRef(Date.now());
   const hasLoggedFirstBlockReadyRef = React.useRef(false);
+
   const [searchQuery, setSearchQuery] = React.useState('');
   const customText = useHomeCustomText();
-  const { state: famousState } = useFamous();
-  const { toggleFavoriteFromListingCard } = useFavoriteCommands();
-  // запрос на количество непрочитанных уведомлений
-  const unreadQuery = useNotificationUnreadCountQuery();
+
   const {
     vm,
     isInitialLoading,
@@ -93,23 +90,40 @@ function HomeScreenBase({ navigation, route }: Props) {
     );
   }, [isAllEmpty, isInitialLoading]);
 
+  // запрос на количество непрочитанных уведомлений
+  const unreadQuery = useNotificationUnreadCountQuery();
+
   // хендлеры нажатий
   const { onPressItem, onPressCategory, onPressNotifications } = useHomeNavigationHandlers(
     navigation,
     appNavigation
   );
 
-  const featuredMarketingPlaceholder = useMemo<HomeSectionItem>(
-    () => ({
-      id: HOME_FEATURED_MARKETING_PLACEHOLDER_ID,
-      listRowKey: 'home-featured-marketing-placeholder',
-      title: customText.featuredMarketingPlaceholder.title,
-      subtitle: '',
-      priceText: '',
-      badge: customText.featuredMarketingPlaceholder.badgeLabel,
-    }),
-    [customText.featuredMarketingPlaceholder]
-  );
+    // действия в правой части хедера
+    const appHeaderRightActions = useHomeHeaderActions({
+      unreadCount: unreadQuery.data?.count ?? 0,
+      onPressNotifications,
+    });
+
+  const onPressMenu = React.useCallback(() => {
+    uiLogInfo('ui.action', {
+      actionId: 'home.search.menu.open',
+      screen: 'Home',
+      target: 'SearchMenu',
+    });
+    navigateToMenuHome(appNavigation);
+  }, [appNavigation]);
+
+
+
+  const onNavigateToNotifications = React.useCallback(() => {
+    navigateToNotifications(appNavigation);
+  }, [appNavigation]);
+
+  const pushPrompt = useHomeNotificationPushPrompt({
+    copy: customText.pushPromptCopy,
+    onNavigateToNotifications,
+  });
 
   const onPressHomeCard = useCallback(
     (item: HomeSectionItem) => {
@@ -128,61 +142,23 @@ function HomeScreenBase({ navigation, route }: Props) {
     [appNavigation, onPressItem]
   );
 
-  const pinnedPaymosIdSet = useMemo(
-    () => new Set(famousState.pinnedPaymosIds.map((id) => id.trim())),
-    [famousState.pinnedPaymosIds]
-  );
+  const recommendationsFavorite = useHomeRecommendationsFavoriteControls({
+    addFavoriteA11yLabel: customText.favoritesChrome.addFavoriteAccessibilityLabel,
+    removeFavoriteA11yLabel: customText.favoritesChrome.removeFavoriteAccessibilityLabel,
+    favoriteToggleAnalytics: { screen: 'Home', target: 'FavoriteButton' },
+  });
 
-  const recommendationsFavorite = useMemo<HomeRecommendationsFavoriteControls>(
+  const featuredMarketingPlaceholder = useMemo<HomeSectionItem>(
     () => ({
-      isPinned: (adId: string) => pinnedPaymosIdSet.has(adId.trim()),
-      onToggle: (sectionItem: HomeSectionItem) => {
-        const id = sectionItem.id.trim();
-        if (!id.length) return;
-        uiLogInfo('ui.action', {
-          actionId: 'home.favorite.toggle',
-          screen: 'Home',
-          target: 'FavoriteButton',
-          itemId: id,
-        });
-        toggleFavoriteFromListingCard(sectionItem);
-      },
-      addFavoriteA11yLabel: customText.favoritesChrome.addFavoriteAccessibilityLabel,
-      removeFavoriteA11yLabel: customText.favoritesChrome.removeFavoriteAccessibilityLabel,
-      pinnedListSignature: famousState.pinnedPaymosIds.join(','),
+      id: HOME_FEATURED_MARKETING_PLACEHOLDER_ID,
+      listRowKey: 'home-featured-marketing-placeholder',
+      title: customText.featuredMarketingPlaceholder.title,
+      subtitle: '',
+      priceText: '',
+      badge: customText.featuredMarketingPlaceholder.badgeLabel,
     }),
-    [
-      customText.favoritesChrome.addFavoriteAccessibilityLabel,
-      customText.favoritesChrome.removeFavoriteAccessibilityLabel,
-      toggleFavoriteFromListingCard,
-      pinnedPaymosIdSet,
-      famousState.pinnedPaymosIds,
-    ]
+    [customText.featuredMarketingPlaceholder]
   );
-
-  const onPressMenu = React.useCallback(() => {
-    uiLogInfo('ui.action', {
-      actionId: 'home.search.menu.open',
-      screen: 'Home',
-      target: 'SearchMenu',
-    });
-    navigateToMenuHome(appNavigation);
-  }, [appNavigation]);
-
-  // действия в правой части хедера
-  const appHeaderRightActions = useHomeHeaderActions({
-    unreadCount: unreadQuery.data?.count ?? 0,
-    onPressNotifications,
-  });
-
-  const onNavigateToNotifications = React.useCallback(() => {
-    navigateToNotifications(appNavigation);
-  }, [appNavigation]);
-
-  const pushPrompt = useHomeNotificationPushPrompt({
-    copy: customText.pushPromptCopy,
-    onNavigateToNotifications,
-  });
 
   return (
     <View style={styles.root}>

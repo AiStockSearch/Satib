@@ -4,7 +4,11 @@ import { render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { HOME_FEATURED_MARKETING_PLACEHOLDER_ID } from '@/screens/Home/constants/homeFeaturedMarketingPlaceholder';
-import { isHomeBlockVisible, type HomeBlockVisibilityFlags } from '@/screens/Home/domain/homeBlockVisibility';
+import {
+  DEFAULT_HOME_BLOCK_VISIBILITY_FLAGS,
+  isHomeBlockVisible,
+  type HomeBlockVisibilityFlags,
+} from '@/screens/Home/domain/homeBlockVisibility';
 import { getVisibleHomeBlockKinds } from '@/screens/Home/homeBlocksConfig';
 
 import { createHomeBlocksRenderers } from '../HomeBlocksRenderers';
@@ -91,6 +95,14 @@ describe('createHomeBlocksRenderers', () => {
       'reels',
       'promoSlot',
     ]);
+  });
+
+  it('home block visibility bridge returns only always-visible kinds by default', () => {
+    expect(isHomeBlockVisible('subcategories', DEFAULT_HOME_BLOCK_VISIBILITY_FLAGS)).toBe(true);
+    expect(isHomeBlockVisible('recommendations', DEFAULT_HOME_BLOCK_VISIBILITY_FLAGS)).toBe(true);
+    expect(isHomeBlockVisible('accordion', DEFAULT_HOME_BLOCK_VISIBILITY_FLAGS)).toBe(false);
+    expect(isHomeBlockVisible('featured', DEFAULT_HOME_BLOCK_VISIBILITY_FLAGS)).toBe(false);
+    expect(getVisibleHomeBlockKinds()).toEqual(['subcategories', 'recommendations']);
   });
 });
 

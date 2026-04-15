@@ -1,3 +1,4 @@
+import { resolveVisibleBlockKinds } from '@/screens/_shared/blockVisibilityPolicy';
 import {
   DEFAULT_HOME_BLOCK_VISIBILITY_FLAGS,
   isHomeBlockVisible,
@@ -8,14 +9,6 @@ export const HOME_BLOCK_KINDS = [
   'subcategories',
   'accordion',
   'featured',
-  'recommendations',
-  'reels',
-  'promoSlot',
-] as const;
-export const HOME_BLOCK_KINDS_SUBCATEGORIES = [
-  'subcategories',
-  'featured',
-  'accordion',
   'recommendations',
   'reels',
   'promoSlot',
@@ -35,6 +28,8 @@ export const HOME_BLOCK_IDS: Record<HomeBlockKind, string> = {
 export function getVisibleHomeBlockKinds(
   flags: HomeBlockVisibilityFlags = DEFAULT_HOME_BLOCK_VISIBILITY_FLAGS
 ): HomeBlockKind[] {
-  return HOME_BLOCK_KINDS.filter((kind: HomeBlockKind) => isHomeBlockVisible(kind, flags));
+  return resolveVisibleBlockKinds(HOME_BLOCK_KINDS, flags, (kind, currentFlags) =>
+    isHomeBlockVisible(kind, currentFlags)
+  );
 }
 

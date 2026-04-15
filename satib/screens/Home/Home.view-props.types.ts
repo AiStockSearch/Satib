@@ -14,15 +14,8 @@ export type HomeCopy = {
   emptySubtitle: string;
 };
 
-/** ♡ на карточках блока «Рекомендации для вас» (Famous + remote sync в connected). */
-export type HomeRecommendationsFavoriteControls = {
-  isPinned: (adId: string) => boolean;
-  onToggle: (item: HomeSectionItem) => void;
-  addFavoriteA11yLabel: string;
-  removeFavoriteA11yLabel: string;
-  /** Стабильная подпись списка pinned для `FlatList.extraData` (перерисовка ♡). */
-  pinnedListSignature: string;
-};
+/** ♡ на карточках блока «Рекомендации для вас» (контракт из `@/features/favorites`). */
+export type { HomeRecommendationsFavoriteControls } from '@/features/favorites';
 
 export type HomeViewProps = {
   vm: HomeViewModel;

@@ -39,6 +39,8 @@ export function useCustomStyle(screenBg: string) {
         footer: {
           paddingHorizontal: s(16),
           paddingBottom: vs(14),
+          backgroundColor:'#ffffff',
+          padding:14
         },
       }),
     [screenBg, theme.colors],

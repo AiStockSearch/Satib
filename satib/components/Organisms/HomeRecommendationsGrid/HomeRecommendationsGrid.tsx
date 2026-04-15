@@ -7,7 +7,7 @@ import { HomeOfferCardGrid } from '@/components/Molecules/HomeOfferCard';
 import { HomeSectionHeader } from '@/components/Molecules/HomeSectionHeader';
 
 import { homeSectionRowKey, type HomeSectionItem } from '@/screens/Home/Home.types';
-import type { HomeRecommendationsFavoriteControls } from '@/screens/Home/Home.view-props.types';
+import type { HomeRecommendationsFavoriteControls } from '@/features/favorites';
 import type { AppRestyleTheme } from '@/theme';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { s, vs } from '@/utils/scale';

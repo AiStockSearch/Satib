@@ -29,7 +29,7 @@ jest.mock('../../homeBlocksConfig', () => {
   const actual = jest.requireActual('../../homeBlocksConfig') as typeof import('../../homeBlocksConfig');
   return {
     ...actual,
-    getVisibleHomeSubcategoriesBlockKinds: jest.fn(() => ['subcategories', 'featured', 'accordion', 'recommendations']),
+    getVisibleHomeBlockKinds: jest.fn(() => ['subcategories', 'featured', 'accordion', 'recommendations']),
   };
 });
 
@@ -59,10 +59,10 @@ describe('useHomeBackendViewModel (integration, HomeSubcategories)', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     mockMarket = 'UZ';
-    const { getVisibleHomeSubcategoriesBlockKinds } = require('../../homeBlocksConfig') as {
-      getVisibleHomeSubcategoriesBlockKinds: jest.Mock;
+    const { getVisibleHomeBlockKinds } = require('@/screens/Home/homeBlocksConfig') as {
+      getVisibleHomeBlockKinds: jest.Mock;
     };
-    getVisibleHomeSubcategoriesBlockKinds.mockReturnValue(['subcategories', 'featured', 'accordion', 'recommendations']);
+    getVisibleHomeBlockKinds.mockReturnValue(['subcategories', 'featured', 'accordion', 'recommendations']);
   });
 
   it('loads children via getCategoryById and builds stable vm (happy path)', async () => {
@@ -345,10 +345,10 @@ describe('useHomeBackendViewModel (integration, HomeSubcategories)', () => {
     });
     const { categoriesApi } = require('@/api/categories');
     const { adsApi } = require('@/api/ads');
-    const { getVisibleHomeSubcategoriesBlockKinds } = require('../../homeBlocksConfig') as {
-      getVisibleHomeSubcategoriesBlockKinds: jest.Mock;
+    const { getVisibleHomeBlockKinds } = require('@/screens/Home/homeBlocksConfig') as {
+      getVisibleHomeBlockKinds: jest.Mock;
     };
-    getVisibleHomeSubcategoriesBlockKinds.mockReturnValue(['subcategories']);
+    getVisibleHomeBlockKinds.mockReturnValue(['subcategories']);
 
     (categoriesApi.getCategoryById as jest.Mock).mockResolvedValue({
       id: PARENT_ID,
@@ -427,10 +427,10 @@ describe('useHomeBackendViewModel (integration, HomeSubcategories)', () => {
     });
     const { categoriesApi } = require('@/api/categories');
     const { adsApi } = require('@/api/ads');
-    const { getVisibleHomeSubcategoriesBlockKinds } = require('../../homeBlocksConfig') as {
-      getVisibleHomeSubcategoriesBlockKinds: jest.Mock;
+    const { getVisibleHomeBlockKinds } = require('@/screens/Home/homeBlocksConfig') as {
+      getVisibleHomeBlockKinds: jest.Mock;
     };
-    getVisibleHomeSubcategoriesBlockKinds.mockReturnValue(['featured', 'accordion', 'recommendations']);
+    getVisibleHomeBlockKinds.mockReturnValue(['featured', 'accordion', 'recommendations']);
 
     (categoriesApi.getCategoryById as jest.Mock).mockResolvedValue({
       id: PARENT_ID,
@@ -499,10 +499,10 @@ describe('useHomeBackendViewModel (integration, HomeSubcategories)', () => {
     });
     const { categoriesApi } = require('@/api/categories');
     const { adsApi } = require('@/api/ads');
-    const { getVisibleHomeSubcategoriesBlockKinds } = require('../../homeBlocksConfig') as {
-      getVisibleHomeSubcategoriesBlockKinds: jest.Mock;
+    const { getVisibleHomeBlockKinds } = require('@/screens/Home/homeBlocksConfig') as {
+      getVisibleHomeBlockKinds: jest.Mock;
     };
-    getVisibleHomeSubcategoriesBlockKinds.mockReturnValue(['subcategories', 'featured', 'accordion', 'recommendations']);
+    getVisibleHomeBlockKinds.mockReturnValue(['subcategories', 'featured', 'accordion', 'recommendations']);
 
     (categoriesApi.getCategoryById as jest.Mock).mockResolvedValue({
       id: PARENT_ID,

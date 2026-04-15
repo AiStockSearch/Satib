@@ -69,7 +69,7 @@ export function HomeView({
         recommendationsFavorite,
         featuredMarketingPlaceholder,
       }),
-    [featuredMarketingPlaceholder, onPressCategory, onPressItem, recommendationsFavorite, status, vm]
+    [ onPressCategory, onPressItem, recommendationsFavorite, status, vm]
   );
 
   const overlayMode: ScreenOverlayMode = buildHomeOverlayMode({ isAllEmpty, isInitialLoading, isRefreshing });

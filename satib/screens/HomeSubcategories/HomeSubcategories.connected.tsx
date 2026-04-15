@@ -1,7 +1,7 @@
 import type { NavigationProp } from '@react-navigation/native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
@@ -19,14 +19,11 @@ import type { AppRestyleTheme } from '@/theme';
 import { SortingModalConnected } from '@/components/Modal/SortingModal';
 import { useSearch } from '@/core/react/contexts/SearchContext';
 import { useNotificationUnreadCountQuery } from '@/api/notification';
-import { useFamous } from '@/core/react/contexts/FamousContext';
-import { useFavoriteCommands } from '@/features/favorites';
+import { useHomeRecommendationsFavoriteControls } from '@/features/favorites';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import type { AppStackParamList, HomeStackParamList } from '@/navigation/types';
 import { navigateToMenuHome } from '@/navigation/navigateToMenuHome';
 import { HomeSubcategoriesView } from './HomeSubcategories.screen';
-import type { HomeSectionItem } from './Home.types';
-import type { HomeRecommendationsFavoriteControls } from './Home.view-props.types';
 import { isHomeSubcategoriesSortAppliedToQuery } from './data/isHomeSubcategoriesSortAppliedToQuery';
 import { pickNormalizedSearchQueryForParentListing } from '@/utils/pickNormalizedSearchQueryForParentListing';
 
@@ -56,8 +53,6 @@ export function HomeSubcategoriesConnectedScreen({ navigation, route }: Props) {
   const [sortModalVisible, setSortModalVisible] = React.useState(false);
   const [selectedSortId, setSelectedSortId] = React.useState<string | null>(null);
   const customText = useHomeCustomText();
-  const { state: famousState } = useFamous();
-  const { toggleFavoriteFromListingCard } = useFavoriteCommands();
   const { searchQueries } = useSearch();
 
   const sortModalOptionsWithIcons = React.useMemo(
@@ -110,25 +105,10 @@ export function HomeSubcategoriesConnectedScreen({ navigation, route }: Props) {
     appNavigation
   );
 
-  const recommendationsFavorite = useMemo<HomeRecommendationsFavoriteControls>(
-    () => ({
-      isPinned: (adId: string) => famousState.pinnedPaymosIds.includes(adId.trim()),
-      onToggle: (sectionItem: HomeSectionItem) => {
-        const id = sectionItem.id.trim();
-        if (!id.length) return;
-        toggleFavoriteFromListingCard(sectionItem);
-      },
-      addFavoriteA11yLabel: customText.favoritesChrome.addFavoriteAccessibilityLabel,
-      removeFavoriteA11yLabel: customText.favoritesChrome.removeFavoriteAccessibilityLabel,
-      pinnedListSignature: famousState.pinnedPaymosIds.join(','),
-    }),
-    [
-      customText.favoritesChrome.addFavoriteAccessibilityLabel,
-      customText.favoritesChrome.removeFavoriteAccessibilityLabel,
-      toggleFavoriteFromListingCard,
-      famousState.pinnedPaymosIds,
-    ]
-  );
+  const recommendationsFavorite = useHomeRecommendationsFavoriteControls({
+    addFavoriteA11yLabel: customText.favoritesChrome.addFavoriteAccessibilityLabel,
+    removeFavoriteA11yLabel: customText.favoritesChrome.removeFavoriteAccessibilityLabel,
+  });
 
   const onPressMenu = React.useCallback(() => {
     navigateToMenuHome(appNavigation);

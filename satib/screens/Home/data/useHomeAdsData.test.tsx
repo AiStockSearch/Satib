@@ -1,4 +1,3 @@
-import React from 'react';
 import { act, render } from '@testing-library/react-native';
 
 import type { HomeAdsMapperCopy } from '../hooks/HomeHooks.types';
@@ -133,6 +132,33 @@ describe('useHomeAdsData', () => {
     expect(mockMapAdToHomeItem).toHaveBeenCalledTimes(2);
   });
 
+  it('remaps all pages when existing page content changes while appending new page', () => {
+    setupMapMock();
+    const pagesState = {
+      current: [{ data: [{ id: 'ad-1' }] }] as AdsPage[],
+    };
+
+    mockUseQuery.mockReturnValue(createFeaturedQuery());
+    mockUseInfiniteQuery.mockImplementation(() => createAdsFeedQuery(pagesState.current));
+
+    const results: Array<ReturnType<typeof useHomeAdsData>> = [];
+    let revision = 0;
+    const screen = renderHarness(results, revision);
+    expect(results.at(-1)?.feedItems.map((item) => item.id)).toEqual(['ad-1']);
+
+    pagesState.current = [{ data: [{ id: 'ad-1-updated' }] }, { data: [{ id: 'ad-2' }] }];
+    revision += 1;
+    function Harness({ revisionMarker }: { revisionMarker: number }) {
+      const data = useHomeAdsData(settings, { copy });
+      void revisionMarker;
+      results.push(data);
+      return null;
+    }
+    screen.rerender(<Harness revisionMarker={revision} />);
+
+    expect(results.at(-1)?.feedItems.map((item) => item.id)).toEqual(['ad-1-updated', 'ad-2']);
+  });
+
   it('resets on empty pages and accumulates again after reload', () => {
     setupMapMock();
     const pagesState = {
@@ -255,5 +281,34 @@ describe('useHomeAdsData', () => {
     expect(refetchDonePayload).toBeDefined();
     expect((refetchDonePayload?.durationMs ?? 0) > 0).toBe(true);
     nowSpy.mockRestore();
+  });
+
+  it('skips refetch perf logs when retry has no executable refetch tasks', async () => {
+    setupMapMock();
+    mockUseQuery.mockReturnValue({
+      ...createFeaturedQuery(),
+      isFetching: true,
+      refetch: jest.fn(),
+    });
+    mockUseInfiniteQuery.mockReturnValue({
+      ...createAdsFeedQuery([]),
+      isFetching: true,
+      isFetchingNextPage: true,
+      refetch: jest.fn(),
+    });
+
+    const results: Array<ReturnType<typeof useHomeAdsData>> = [];
+    renderHarness(results, 0);
+
+    await act(async () => {
+      results.at(-1)?.onRetry();
+      await Promise.resolve();
+    });
+
+    const perfPayloads = (uiLogInfo as jest.MockedFunction<typeof uiLogInfo>).mock.calls
+      .filter((call) => call[0] === 'home.perf')
+      .map((call) => call[1] as { event?: string });
+    expect(perfPayloads.some((payload) => payload.event === 'home.perf.refetch_start')).toBe(false);
+    expect(perfPayloads.some((payload) => payload.event === 'home.perf.refetch_done')).toBe(false);
   });
 });

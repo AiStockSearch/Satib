@@ -4,14 +4,8 @@ import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
 import type { HomeSectionItem, HomeViewModel } from './Home.types';
 import type { HomeBlockKind } from './homeBlocksConfig';
 
-/** ♡ на карточках блока «Рекомендации для вас» (Famous + remote sync в connected). */
-export type HomeRecommendationsFavoriteControls = {
-  isPinned: (adId: string) => boolean;
-  onToggle: (item: HomeSectionItem) => void;
-  addFavoriteA11yLabel: string;
-  removeFavoriteA11yLabel: string;
-  pinnedListSignature: string;
-};
+/** ♡ на карточках блока «Рекомендации для вас» (контракт из `@/features/favorites`). */
+export type { HomeRecommendationsFavoriteControls } from '@/features/favorites';
 
 /** Per-block loading/error/empty flags для SectionList (view — `HomeSubcategories.screen`). */
 export type HomeBlocksStatusMap = BlocksStatusMap<HomeBlockKind>;

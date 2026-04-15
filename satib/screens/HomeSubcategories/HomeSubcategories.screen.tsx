@@ -16,7 +16,8 @@ import {
 } from '@/components/Organisms/ScreenOverlayState';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { createHomeBlocksRenderers } from './components/HomeBlocksRenderers';
-import { HOME_BLOCK_IDS, getVisibleHomeSubcategoriesBlockKinds } from './homeBlocksConfig';
+import { HOME_BLOCK_IDS } from './homeBlocksConfig';
+import { getVisibleHomeBlockKinds } from '@/screens/Home/homeBlocksConfig';
 
 import type { HomeBlock, HomeViewProps } from './HomeSubcategories.types';
 
@@ -56,7 +57,7 @@ export function HomeSubcategoriesView({
 
   const blocks = React.useMemo(
     () =>
-      getVisibleHomeSubcategoriesBlockKinds().map((kind) => ({ kind, id: HOME_BLOCK_IDS[kind] })) as HomeBlock[],
+      getVisibleHomeBlockKinds().map((kind) => ({ kind, id: HOME_BLOCK_IDS[kind] })) as HomeBlock[],
     []
   );
 
