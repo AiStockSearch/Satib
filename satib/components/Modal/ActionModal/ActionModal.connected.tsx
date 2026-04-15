@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { ActionModalScreen } from './ActionModal.screen';
 import type { ActionModalProps } from './ActionModal.types';
 

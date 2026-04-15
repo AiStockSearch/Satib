@@ -46,14 +46,14 @@ export function ActionModalScreen({
           />
         ) : null}
 
-        <CtaButton
+        {primaryLabel && <CtaButton
           label={primaryLabel}
           onPress={onPrimaryPress}
           testID={`${testIDPrefix}-primary`}
           size='s'
           variant='destructive'
           loading={primaryLoading}
-        />
+        />}
 
         <CtaButton
           label={secondaryLabel}

@@ -33,18 +33,18 @@ export const PROFILE_FINANCE_ROW_TEMPLATES: ProfileRowTemplate[] = [
     leftIcon: { ios: 'wallet.pass', android: 'wallet', web: 'wallet' } as any,
     navigateTo: 'MyWallet',
   },
-  {
-    id: 'bonuses',
-    labelKey: 'bonuses',
-    valueKey: 'bonuses',
-    leftIcon: { ios: 'gift', android: 'redeem', web: 'redeem' } as any,
-  },
-  {
-    id: 'package-left',
-    labelKey: 'packageLeft',
-    valueKey: 'packageLeft',
-    leftIcon: { ios: 'info.circle', android: 'info', web: 'info' } as any,
-  },
+  // {
+  //   id: 'bonuses',
+  //   labelKey: 'bonuses',
+  //   valueKey: 'bonuses',
+  //   leftIcon: { ios: 'gift', android: 'redeem', web: 'redeem' } as any,
+  // },
+  // {
+  //   id: 'package-left',
+  //   labelKey: 'packageLeft',
+  //   valueKey: 'packageLeft',
+  //   leftIcon: { ios: 'info.circle', android: 'info', web: 'info' } as any,
+  // },
 ];
 
 export const PROFILE_ACTION_ROW_TEMPLATES: ProfileRowTemplate[] = [

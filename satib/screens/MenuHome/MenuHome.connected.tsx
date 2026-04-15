@@ -167,11 +167,6 @@ export const MenuHomeScreen = memo(function MenuHomeScreen() {
         onPress: () => goToAppRoute(APP_ROUTER.Policy, { variant: 'privacy' }),
       },
       {
-        id: 'menu-partners',
-        label: i18n._(t`Партнёрам`),
-        onPress: () => goToPlaceholder('partners', i18n._(t`Партнёрам`)),
-      },
-      {
         id: 'menu-our-company',
         label: i18n._(t`О компании`),
         onPress: () => goToAppRoute(APP_ROUTER.OurCompany),

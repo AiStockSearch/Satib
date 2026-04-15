@@ -186,7 +186,6 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
         visible={modalVisible}
         title={selected?.title ?? ''}
         description={selected?.message ?? ''}
-        primaryLabel={copy.hideLabel}
         secondaryLabel={copy.closeLabel}
         onPrimaryPress={onDismissSelected}
         onSecondaryPress={hideModal}
