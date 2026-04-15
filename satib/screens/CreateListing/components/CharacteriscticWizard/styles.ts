@@ -6,7 +6,6 @@ export function createCharacteriscticWizardStyles(colors: AppRestyleTheme['color
   return StyleSheet.create({
     root: {
       flex: 1,
-      paddingHorizontal: s(16),
       paddingTop: vs(10),
       paddingBottom: vs(12),
       backgroundColor: colors.listingWizardStep0Canvas,
@@ -16,6 +15,7 @@ export function createCharacteriscticWizardStyles(colors: AppRestyleTheme['color
     },
     listContent: {
       paddingBottom: vs(12),
+      paddingHorizontal: s(16),
     },
     rowWrap: {
       marginBottom: vs(10),

@@ -1,12 +1,12 @@
 import { useLingui } from '@lingui/react';
-import React, { useCallback } from 'react';
+import { useCallback } from 'react';
 import { FlatList, View } from 'react-native';
 
 import { ActionModalTextInputSheet } from '@/components/Modal/ActionModal';
 import { SearchableListModalConnected } from '@/components/Modal/SearchableListModal/SearchableListModal.connected';
+import { CtaButton } from '@/components/Molecules/CtaButton';
 import { FilterSelectField } from '@/components/Molecules/FilterSelectField/FilterSelectField';
 import { ModalState } from '@/components/Molecules/Modal';
-import { CtaButton } from '@/components/Molecules/CtaButton';
 import { Typography } from '@/components/Typography';
 import { vs } from '@/utils/scale';
 

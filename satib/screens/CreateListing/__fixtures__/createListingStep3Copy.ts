@@ -3,7 +3,7 @@ import type { MediaDocumentsWizardCopy } from '../components/MediaDocumentsWizar
 export const listingStep3Copy: MediaDocumentsWizardCopy = {
   title: 'Фотографии',
   hint: 'Первое фото будет на обложке объявления. Перетащите, чтобы изменить порядок',
-  photosPickLabel: 'Выберите минимум 3 фото',
+  photosPickLabel: 'Выберите минимум 1 фото',
   photosPickHint: 'Минимальный размер 200×200, форматы .jpeg.jpg.heic.png, до 20 МБ',
   addPhotoTileTitleLines: ['Добавить', 'фото'],
   videoPickLabel: 'Добавьте видеообзор',

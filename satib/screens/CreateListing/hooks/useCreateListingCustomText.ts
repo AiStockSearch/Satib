@@ -196,7 +196,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       characteristicsLoadError: i18n._(t`Не удалось загрузить характеристики`),
       fillRequiredCharacteristics: i18n._(t`Заполните обязательные характеристики`),
       addMinPhotos: i18n._(t`Добавьте минимум 3 фото`),
-      enterMinDescriptionLen: i18n._(t`Введите не менее 40 символов`),
+      enterMinDescriptionLen: i18n._(t`Введите не менее 20 символов`),
       fillPrice: i18n._(t`Заполните цену`),
       fillContactDetails: i18n._(t`Заполните контактные данные`),
     }),
@@ -405,7 +405,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
     () => ({
       titleLabel: i18n._(t`Название объявления`),
       titlePlaceholder: i18n._(t`Укажите название. Это заголовок вашего объявления.`),
-      titleMinLengthHint: i18n._(t`Минимум 16 символов`),
+      titleMinLengthHint: i18n._(t`Минимум 5 символов`),
       categoryRowLabel: i18n._(t`Категория`),
       subcategoryRowLabel: i18n._(t`Подкатегория`),
       subcategoryRowPlaceholder: i18n._(t`Выберите`),
@@ -444,7 +444,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
     () => ({
       title: i18n._(t`Фотографии`),
       hint: i18n._(t`Первое фото будет на обложке объявления. Перетащите, чтобы изменить порядок`),
-      photosPickLabel: i18n._(t`Выберите минимум 3 фото`),
+      photosPickLabel: i18n._(t`Выберите минимум 1 фото`),
       photosPickHint: i18n._(t`Минимальный размер 200×200, форматы .jpeg .jpg .heic .png, до 20 МБ`),
       addPhotoTileTitleLines: [i18n._(t`Добавить`), i18n._(t`фото`)] as [string, string],
       videoPickLabel: i18n._(t`Добавьте видеообзор`),
@@ -465,7 +465,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
   const step4 = useMemo(
     () => ({
       placeholder: i18n._(t`Опишите подробности вашего объявления`),
-      minLengthHint: i18n._(t`Введите не менее 40 символов`),
+      minLengthHint: i18n._(t`Введите не менее 20 символов`),
       countText: (n: number) =>
         `${Math.min(n, LISTING_WIZARD_DESCRIPTION_MAX_LEN)}/${LISTING_WIZARD_DESCRIPTION_MAX_LEN}`,
     }),

@@ -50,7 +50,8 @@ function createBaseStyles() {
       gap: vs(8),
     },
     inputRow: {
-      height: vs(38),
+      minHeight: vs(38),
+      paddingVertical:vs(6),
       borderRadius: ms(8),
       paddingLeft: s(15),
       paddingRight: s(12),

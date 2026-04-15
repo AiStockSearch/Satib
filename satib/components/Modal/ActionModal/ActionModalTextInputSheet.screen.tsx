@@ -49,7 +49,7 @@ export function ActionModalTextInputSheetScreen({
           onChangeText={onChangeText}
           placeholder={placeholder}
           testID={testIDPrefix}
-          inputProps={{ keyboardType }}
+          inputProps={{ keyboardType,multiline:true }}
         />
         <View style={styles.actions}>
           <View style={styles.actionButton}>

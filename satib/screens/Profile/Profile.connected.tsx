@@ -67,7 +67,6 @@ export const ProfileScreen = memo(function ProfileScreen() {
     staleTime: 10_000,
     retry: 1,
   });
-
   const screenBg = colors.settingsScreenCanvas;
   const separatorColor = 'transparent';
   const blockBackgroundColor = colors.settingsCardSurface;

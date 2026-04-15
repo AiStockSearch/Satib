@@ -455,7 +455,8 @@
         "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
         31
       ]
-    ]
+    ],
+    "obsolete": true
   },
   "i+wXox": {
     "translation": "{count, plural, one {Sevimli # reklama} few {Sevimli # reklama} many {Sevimli # reklama} other {Sevimli # reklama}}",
@@ -488,7 +489,8 @@
         "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
         40
       ]
-    ]
+    ],
+    "obsolete": true
   },
   "eX2xP5": {
     "message": "{count} {unit} назад",
@@ -1242,6 +1244,18 @@
     ],
     "translation": "Avtomatik yangilash yoqilgan"
   },
+  "SCHcZQ": {
+    "message": "Авторизуюсь, вы соглашаетесь с политикой обработки персональных данных и",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
+        183
+      ]
+    ],
+    "translation": ""
+  },
   "AovOpD": {
     "message": "Адрес",
     "placeholders": {},
@@ -1549,7 +1563,7 @@
     "origin": [
       [
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
-        46
+        90
       ]
     ],
     "translation": "Profilga"
@@ -1858,6 +1872,22 @@
     ],
     "translation": "Mahalliy hududga kiring"
   },
+  "a3Nwl5": {
+    "message": "Введите не менее 20 символов",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        199
+      ],
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        468
+      ]
+    ],
+    "translation": ""
+  },
   "SuhOTA": {
     "message": "Введите не менее 40 символов",
     "placeholders": {},
@@ -1872,7 +1902,8 @@
         468
       ]
     ],
-    "translation": "Iltimos, kamida 40 ta belgi kiriting"
+    "translation": "Iltimos, kamida 40 ta belgi kiriting",
+    "obsolete": true
   },
   "8L1Gn+": {
     "message": "Введите номер",
@@ -1965,7 +1996,7 @@
     "origin": [
       [
         "screens/HomeSubcategories/HomeSubcategories.connected.tsx",
-        241
+        221
       ],
       [
         "screens/NotFound/NotFound.connected.tsx",
@@ -2084,7 +2115,7 @@
     "origin": [
       [
         "screens/HomeSubcategories/HomeSubcategories.connected.tsx",
-        240
+        220
       ],
       [
         "screens/NotFound/NotFound.connected.tsx",
@@ -2234,16 +2265,16 @@
     "translation": "Qulay va samarali ishlash uchun kerak bo'lgan hamma narsa"
   },
   "Mv/7FZ": {
-    "translation": "",
     "message": "Всего выбрано",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
-        304
+        207
       ]
-    ]
+    ],
+    "translation": ""
   },
   "oIp0pQ": {
     "message": "Всего объявлений:",
@@ -2264,7 +2295,7 @@
     "origin": [
       [
         "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
-        146
+        173
       ]
     ],
     "translation": "Kirish"
@@ -2453,6 +2484,18 @@
     ],
     "translation": "Joylashuvni tanlang"
   },
+  "S139L7": {
+    "message": "Выберите минимум 1 фото",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        447
+      ]
+    ],
+    "translation": ""
+  },
   "jTEwmM": {
     "message": "Выберите минимум 3 фото",
     "placeholders": {},
@@ -2463,7 +2506,8 @@
         447
       ]
     ],
-    "translation": "Kamida 3 ta rasm tanlang"
+    "translation": "Kamida 3 ta rasm tanlang",
+    "obsolete": true
   },
   "JLnWlT": {
     "message": "Выберите период поднятия в топ",
@@ -2557,7 +2601,7 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        228
+        223
       ]
     ],
     "translation": "Rasmni tanlang"
@@ -2619,16 +2663,16 @@
     "translation": "Выбрать"
   },
   "ksjtB/": {
-    "translation": "",
     "message": "Выбрать все",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
-        303
+        206
       ]
-    ]
+    ],
+    "translation": ""
   },
   "79W1At": {
     "message": "Выгодное место для вашей рекламы",
@@ -2827,7 +2871,7 @@
       ],
       [
         "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
-        236
+        109
       ]
     ],
     "translation": "Ha"
@@ -2979,7 +3023,7 @@
     "origin": [
       [
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
-        43
+        87
       ]
     ],
     "translation": "Tafsilotlar sizning elektron pochtangizga yuborildi."
@@ -3216,6 +3260,18 @@
     ],
     "translation": "Uzunlik"
   },
+  "VddkmZ": {
+    "message": "Дополнительные",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/HomeSubcategories/components/HomeBlocksRenderers/HomeBlocksRenderers.tsx",
+        94
+      ]
+    ],
+    "translation": ""
+  },
   "Sni4xG": {
     "message": "Дополнительные показы в формате коротких видео — охват новой аудитории",
     "placeholders": {},
@@ -3368,7 +3424,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
-        12
+        42
       ]
     ],
     "translation": "reklama uchun"
@@ -3536,7 +3592,7 @@
     "origin": [
       [
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
-        42
+        86
       ]
     ],
     "translation": "Buyurtmangiz muvaffaqiyatli joylashtirildi!"
@@ -4010,6 +4066,18 @@
     ],
     "translation": "Jami"
   },
+  "NNloCT": {
+    "message": "Итого за",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
+        75
+      ]
+    ],
+    "translation": ""
+  },
   "x9jVzp": {
     "message": "Итого за 1 объявление",
     "placeholders": {},
@@ -4297,6 +4365,18 @@
       ]
     ],
     "translation": "Карточка выделяется цветом в поиске и на главной — ловит взгляд"
+  },
+  "TIFDYY": {
+    "message": "каталоги отсутсвуют",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/HomeSubcategories/components/HomeBlocksRenderers/HomeBlocksRenderers.tsx",
+        103
+      ]
+    ],
+    "translation": ""
   },
   "33gOjH": {
     "message": "Категории",
@@ -4748,7 +4828,20 @@
         408
       ]
     ],
-    "translation": "Minimal 16 ta belgi"
+    "translation": "Minimal 16 ta belgi",
+    "obsolete": true
+  },
+  "8ViQgZ": {
+    "translation": "",
+    "message": "Минимум 5 символов",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        408
+      ]
+    ]
   },
   "PTQAJf": {
     "message": "Мобильный телефон",
@@ -4993,7 +5086,7 @@
       ],
       [
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
-        47
+        91
       ]
     ],
     "translation": "Asosiy sahifaga"
@@ -5369,7 +5462,7 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        181
+        176
       ]
     ],
     "translation": "Bizning kontaktlarimiz"
@@ -5730,6 +5823,18 @@
     ],
     "translation": "To‘lovni ochishda xatolik yuz berdi"
   },
+  "w3gluM": {
+    "message": "Не удалось открыть ссылку",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/SignInSmsStart/SignInSmsStart.connected.tsx",
+        70
+      ]
+    ],
+    "translation": ""
+  },
   "8IAk+i": {
     "message": "Не удалось открыть чат",
     "placeholders": {},
@@ -6063,16 +6168,16 @@
     "translation": "Hamyoningizda mablagʻ yetarli emas. Balansingizni toʻldiring va qaytadan urinib koʻring."
   },
   "tCDl7t": {
-    "translation": "",
     "message": "Недоступно для выбора",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
-        305
+        208
       ]
-    ]
+    ],
+    "translation": ""
   },
   "jJG2xc": {
     "message": "Некоторые файлы нельзя загрузить — выберите их заново",
@@ -6389,7 +6494,7 @@
     "origin": [
       [
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
-        44
+        88
       ]
     ],
     "translation": "... -sonli buyurtma"
@@ -6401,7 +6506,7 @@
     "origin": [
       [
         "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
-        88
+        97
       ]
     ],
     "translation": "Raqam topilmadi. Ro'yxatdan o'tishga o'tkazildi."
@@ -6425,7 +6530,7 @@
       ],
       [
         "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
-        149
+        176
       ]
     ],
     "translation": "Telefon raqami"
@@ -6437,7 +6542,7 @@
     "origin": [
       [
         "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
-        112
+        130
       ]
     ],
     "translation": "Raqam allaqachon ro'yxatdan o'tgan. Kirish rejimiga o'tkazildi."
@@ -6465,7 +6570,7 @@
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        176
+        171
       ]
     ],
     "translation": "Kompaniya haqida"
@@ -6573,6 +6678,22 @@
       ]
     ],
     "translation": "Umumiy"
+  },
+  "zeCD+7": {
+    "message": "объявление",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
+        59
+      ],
+      [
+        "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
+        69
+      ]
+    ],
+    "translation": ""
   },
   "gn5JKo": {
     "message": "Объявление",
@@ -6690,6 +6811,46 @@
     ],
     "translation": "Объявление чаще показывается вверху ленты — больше просмотров и откликов"
   },
+  "7c5w3+": {
+    "message": "объявлений",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
+        61
+      ],
+      [
+        "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
+        62
+      ],
+      [
+        "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
+        71
+      ],
+      [
+        "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
+        72
+      ]
+    ],
+    "translation": ""
+  },
+  "kaQdua": {
+    "message": "объявления",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
+        60
+      ],
+      [
+        "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
+        70
+      ]
+    ],
+    "translation": ""
+  },
   "/YnoWh": {
     "message": "Объявления",
     "placeholders": {},
@@ -6709,7 +6870,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
-        9
+        39
       ]
     ],
     "translation": "Reklama paketi shartlarini ko&#39;rib chiqing"
@@ -6721,7 +6882,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
-        11
+        41
       ]
     ],
     "translation": "Men reklama paketining shartlari va qoidalarini o&#39;qib chiqdim"
@@ -6837,7 +6998,7 @@
     "origin": [
       [
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
-        41
+        85
       ]
     ],
     "translation": "To`lov"
@@ -7570,11 +7731,11 @@
       ],
       [
         "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
-        160
+        196
       ],
       [
         "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
-        166
+        202
       ]
     ],
     "translation": "Xato. Qayta urinib ko'ring."
@@ -7618,7 +7779,8 @@
         172
       ]
     ],
-    "translation": "Hamkorlarga"
+    "translation": "Hamkorlarga",
+    "obsolete": true
   },
   "L1pOm7": {
     "message": "Первое фото будет на обложке объявления. Перетащите, чтобы изменить порядок",
@@ -7704,7 +7866,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
-        10
+        40
       ]
     ],
     "translation": "Reklama sahifasiga o&#39;ting"
@@ -7772,7 +7934,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
-        6
+        36
       ],
       [
         "screens/Profile/hooks/useProfileCustomText.ts",
@@ -8528,11 +8690,11 @@
     "origin": [
       [
         "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
-        151
+        180
       ],
       [
         "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
-        151
+        181
       ]
     ],
     "translation": "SMS qabul qiling"
@@ -8573,6 +8735,18 @@
     ],
     "translation": "Foydalanuvchi bloklandi"
   },
+  "IquJsz": {
+    "message": "пользовательским соглашением",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
+        185
+      ]
+    ],
+    "translation": ""
+  },
   "wgL+DB": {
     "message": "Пользовательского соглашения",
     "placeholders": {},
@@ -8592,11 +8766,11 @@
     "origin": [
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        189
+        184
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        190
+        185
       ],
       [
         "screens/Profile/hooks/useProfileCustomText.ts",
@@ -9008,7 +9182,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
-        7
+        37
       ]
     ],
     "translation": "Reklama paketlarini sotib oling"
@@ -9229,7 +9403,7 @@
     "origin": [
       [
         "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
-        290
+        202
       ]
     ],
     "translation": "Reklama - reklama tanlash"
@@ -9298,16 +9472,16 @@
     "translation": "Reklama kengaytirish"
   },
   "C5o+Jk": {
-    "translation": "",
     "message": "Продолжить",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
-        292
+        203
       ]
-    ]
+    ],
+    "translation": ""
   },
   "wxRMOP": {
     "message": "Произошла ошибка при удалении. Попробуйте снова.",
@@ -9589,7 +9763,7 @@
     "origin": [
       [
         "screens/SignInSmsStart/useSignInSmsStartFlow.ts",
-        147
+        174
       ]
     ],
     "translation": "Ro‘yxatdan o‘tish"
@@ -9733,6 +9907,18 @@
       ]
     ],
     "translation": "Reklama bering"
+  },
+  "v+S6QU": {
+    "message": "Рекламируется",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
+        141
+      ]
+    ],
+    "translation": ""
   },
   "uSkwlr": {
     "message": "Рекомендации для вас",
@@ -10154,11 +10340,11 @@
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        194
+        189
       ],
       [
         "screens/MenuHome/MenuHome.connected.tsx",
-        195
+        190
       ]
     ],
     "translation": "Yordam xizmati"
@@ -10674,16 +10860,16 @@
     "translation": "Стоимость 1-го дня"
   },
   "0pVqTs": {
-    "translation": "",
     "message": "Стоимость продвижения",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
-        306
+        209
       ]
-    ]
+    ],
+    "translation": ""
   },
   "HT4R6Y": {
     "message": "Страница не найдена",
@@ -10692,7 +10878,7 @@
     "origin": [
       [
         "screens/HomeSubcategories/HomeSubcategories.connected.tsx",
-        239
+        219
       ],
       [
         "screens/NotFound/NotFound.connected.tsx",
@@ -10758,16 +10944,16 @@
     "translation": "Miqdori"
   },
   "hYpRiO": {
-    "translation": "",
     "message": "Сумма за объявление",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
-        310
+        211
       ]
-    ]
+    ],
+    "translation": ""
   },
   "6tMntd": {
     "message": "Сумма от",
@@ -11436,7 +11622,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
-        13
+        43
       ]
     ],
     "translation": "Paket shartlari kontent ulangandan so&#39;ng paydo bo&#39;ladi."
@@ -11850,7 +12036,7 @@
     "origin": [
       [
         "screens/PaidServicesPackages/hooks/useCustomTeams.ts",
-        8
+        38
       ]
     ],
     "translation": "Miqdori qancha ko&#39;p bo&#39;lsa, shuncha arzon"
@@ -11908,28 +12094,28 @@
     "translation": "Шаг 1: Выберите вид продвижения"
   },
   "R881rO": {
-    "translation": "",
     "message": "Шаг 2",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
-        301
+        204
       ]
-    ]
+    ],
+    "translation": ""
   },
   "KpKRQj": {
-    "translation": "",
     "message": "Шаг 2. Выберите объявления",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
-        302
+        205
       ]
-    ]
+    ],
+    "translation": ""
   },
   "MwuHjA": {
     "message": "Широкий ассортимент",

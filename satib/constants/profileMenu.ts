@@ -78,12 +78,12 @@ export const PROFILE_ACTION_ROW_TEMPLATES: ProfileRowTemplate[] = [
     leftIcon: { ios: 'person.crop.circle.badge.gearshape', android: 'manage_accounts', web: 'manage_accounts' } as any,
     navigateTo: 'Settings',
   },
-  {
-    id: 'reviews',
-    labelKey: 'reviews',
-    leftIcon: { ios: 'star', android: 'star_outline', web: 'star_outline' } as any,
-    navigateTo: 'Reviews',
-  },
+  // {
+  //   id: 'reviews',
+  //   labelKey: 'reviews',
+  //   leftIcon: { ios: 'star', android: 'star_outline', web: 'star_outline' } as any,
+  //   navigateTo: 'Reviews',
+  // },
   {
     id: 'payments',
     labelKey: 'payments',
