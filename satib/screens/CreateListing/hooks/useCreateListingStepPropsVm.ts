@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
 import { isAdBlockedApiError } from '@/api/http/httpError';
 import { uiLogInfo } from '@/core/logger';
+import { APP_ROUTER } from '@/constants/ROUTER';
 import type {
   ListingWizardAction,
   ListingWizardCategoryNode,
@@ -22,9 +23,9 @@ import { useListingWizardMedia } from './useListingWizardMedia';
 import {
   appendPublishLogEntry,
   pipelineEventToLogEntry,
+  type PublishLogEntry,
   type PublishPipelineEvent,
-} from '../domain/publishEvents';
-import type { PublishLogEntry } from '../domain/publishEvents/types';
+} from '../domain/publish';
 import { usePublishListing } from './usePublishListing';
 import { useCreateListingFlowOptions } from '../flow/CreateListingFlowProvider';
 import { useCreateListingCustomText } from './useCreateListingCustomText';
@@ -33,6 +34,8 @@ import { useCreateListingNavigationHandlers } from './useCreateListingNavigation
 import { useCreateListingWizardGate } from './useCreateListingWizardGate';
 import { useCreateListingCtaHandlers } from './useCreateListingCtaHandlers';
 import { buildCreateListingStepProps } from './buildCreateListingStepProps';
+import { createMediaPolicy } from '../domain/media';
+import { PAID_SERVICES_FLOW_ROUTER } from '@/screens/PaidServices/flow/PaidServicesFlowRouter';
 
 type NavigationLike = Pick<
   NativeStackScreenProps<AppStackParamList, 'CreateListing'>['navigation'],
@@ -63,13 +66,16 @@ export function useCreateListingStepPropsVm({
   isStep4Valid: boolean;
   isStep5Valid: boolean;
   isStep6Valid: boolean;
-}): { categoryPickerSlotProps: CreateListingWizardPickerSlotProps; viewProps: CreateListingViewProps } {
+}): {
+  categoryPickerSlotProps: CreateListingWizardPickerSlotProps;
+  viewProps: CreateListingViewProps;
+} {
   const settings = useSatibRuntimeSettings();
   const flowOpts = useCreateListingFlowOptions();
   const copy = useCreateListingCustomText();
 
   const [step5Mode, setStep5Mode] = useState<PriceContactsWizardMode>(() =>
-    state.draft.options.exchangePossible ? 'exchange' : 'price',
+    state.draft.options.exchangePossible ? 'exchange' : 'price'
   );
 
   useEffect(() => {
@@ -91,7 +97,17 @@ export function useCreateListingStepPropsVm({
     },
   });
 
-  const mediaVm = useListingWizardMedia({ draft: state.draft, dispatch });
+  const mediaPolicy = useMemo(
+    () =>
+      createMediaPolicy({
+        categoryId: state.draft.categoryId,
+        categoryPathIds: state.draft.categoryPath.map((segment) => segment.id),
+        categoryPathTitles: state.draft.categoryPath.map((segment) => segment.title),
+      }),
+    [state.draft.categoryId, state.draft.categoryPath]
+  );
+
+  const mediaVm = useListingWizardMedia({ draft: state.draft, dispatch, mediaPolicy });
 
   const [publishModal, setPublishModal] = useState<{
     phase: 'closed' | 'confirm' | 'publishRun';
@@ -113,6 +129,21 @@ export function useCreateListingStepPropsVm({
   const [moderationModalVisible, setModerationModalVisible] = useState(false);
   const [adBlockedModalVisible, setAdBlockedModalVisible] = useState(false);
   const prevPublishStatusRef = useRef(publishVm.state.status);
+  const isUpdateIntent =
+    (flowOpts.flowMode === 'edit' || flowOpts.flowMode === 'republish') && !!flowOpts.sourceAdId;
+  const handlePublishSuccessByFlowMode = useCallback(() => {
+    if (!isUpdateIntent) {
+      navigation.navigate(APP_ROUTER.PaidServicesFlow, {
+        screen: PAID_SERVICES_FLOW_ROUTER.Promotion,
+        params: {
+          source: 'hub',
+        },
+      });
+      return;
+    }
+
+    setModerationModalVisible(true);
+  }, [isUpdateIntent, navigation]);
 
   useEffect(() => {
     const prev = prevPublishStatusRef.current;
@@ -123,7 +154,7 @@ export function useCreateListingStepPropsVm({
     // чтобы избежать циклов "open -> close -> open" при нестабильных onClose событиях в bottomSheet.
     if (prev !== 'success' && next === 'success') {
       setPublishModal((pm) => (pm.phase === 'publishRun' ? { phase: 'closed', log: [] } : pm));
-      setModerationModalVisible(true);
+      handlePublishSuccessByFlowMode();
     }
 
     if (prev !== 'failed' && next === 'failed') {
@@ -133,6 +164,7 @@ export function useCreateListingStepPropsVm({
       }
     }
   }, [
+    handlePublishSuccessByFlowMode,
     publishVm.state.errorMessage,
     publishVm.state.persistHttpStatus,
     publishVm.state.status,
@@ -162,14 +194,11 @@ export function useCreateListingStepPropsVm({
 
   const isReadyToPreviewOrPublish = gate.previewDecision.allowed;
 
-  const patchPublishCta: 'none' | 'republish' | 'edit' =
-    !flowOpts.sourceAdId
-      ? 'none'
-      : flowOpts.flowMode === 'republish'
-        ? 'republish'
-        : flowOpts.flowMode === 'edit'
-          ? 'edit'
-          : 'none';
+  const patchPublishCta: 'none' | 'republish' | 'edit' = !isUpdateIntent
+    ? 'none'
+    : flowOpts.flowMode === 'republish'
+      ? 'republish'
+      : 'edit';
 
   const ctaVm = useListingWizardStepCtaVm(
     state.stepIndex,
@@ -179,7 +208,7 @@ export function useCreateListingStepPropsVm({
     isStep5Valid,
     isStep6Valid,
     isReadyToPreviewOrPublish,
-    patchPublishCta,
+    patchPublishCta
   );
 
   const step0Copy = copy.step0;
@@ -192,7 +221,7 @@ export function useCreateListingStepPropsVm({
       }
       showBriefHintToast(copy.toasts.needFullCategoryPath);
     },
-    [copy.toasts.needCategory, copy.toasts.needFullCategoryPath],
+    [copy.toasts.needCategory, copy.toasts.needFullCategoryPath]
   );
 
   const { onPressHeaderBack, onCloseModerationModal } = useCreateListingNavigationHandlers({
@@ -235,14 +264,16 @@ export function useCreateListingStepPropsVm({
     }
   }, [publishVm.reset, publishVm.state.status]);
 
-  const { onPressPrimaryCta, onPressSecondaryCta, onPressPreviewCta } = useCreateListingCtaHandlers({
-    stepIndex: state.stepIndex,
-    dispatch,
-    requestPublish,
-    nextDecision: gate.nextDecision,
-    previewDecision: gate.previewDecision,
-    toasts: copy.toasts,
-  });
+  const { onPressPrimaryCta, onPressSecondaryCta, onPressPreviewCta } = useCreateListingCtaHandlers(
+    {
+      stepIndex: state.stepIndex,
+      dispatch,
+      requestPublish,
+      nextDecision: gate.nextDecision,
+      previewDecision: gate.previewDecision,
+      toasts: copy.toasts,
+    }
+  );
 
   const stepProps = useMemo(
     () =>
@@ -268,6 +299,7 @@ export function useCreateListingStepPropsVm({
           photoIds: mediaVm.photoIds,
           videoIds: mediaVm.videoIds,
           mediaById: mediaVm.mediaById,
+          mediaPolicy,
           onAddPhotos: mediaVm.onAddPhotos,
           onRemovePhotoAt: mediaVm.onRemovePhotoAt,
           onReorderPhotos: mediaVm.onReorderPhotos,
@@ -296,9 +328,10 @@ export function useCreateListingStepPropsVm({
       step1Vm.suggestions,
       step5Mode,
       treeQuery,
+      mediaPolicy,
       mediaVm,
       schemaQuery,
-    ],
+    ]
   );
 
   const publishProgressEntries = useMemo(
@@ -308,7 +341,7 @@ export function useCreateListingStepPropsVm({
         kind: entry.kind,
         line: copy.publishProgressModal.formatLogLine(entry),
       })),
-    [copy.publishProgressModal, publishModal.log],
+    [copy.publishProgressModal, publishModal.log]
   );
 
   const publishProgressModalErrorSummary = useMemo<PublishProgressErrorSummaryVm>(() => {
@@ -341,9 +374,7 @@ export function useCreateListingStepPropsVm({
       return null;
     };
 
-    const lastErrorEntry = [...publishModal.log]
-      .reverse()
-      .find((entry) => entry.kind === 'error');
+    const lastErrorEntry = [...publishModal.log].reverse().find((entry) => entry.kind === 'error');
     const stageFromLog = lastErrorEntry?.messageKey
       ? stageByMessageKey(lastErrorEntry.messageKey)
       : null;
@@ -358,10 +389,6 @@ export function useCreateListingStepPropsVm({
         stageLabel = copy.publishProgressModal.stageLabelValidation;
       }
     }
-
-    const isUpdateIntent =
-      (flowOpts.flowMode === 'edit' || flowOpts.flowMode === 'republish') &&
-      !!flowOpts.sourceAdId;
 
     return {
       stageLabel,
@@ -452,7 +479,7 @@ export function useCreateListingStepPropsVm({
     adBlockedModalVisible,
     adBlockedModalTitle: copy.adBlockedModal.title,
     adBlockedModalDescription:
-      (publishVm.state.errorMessage?.trim() || copy.adBlockedModal.fallbackDescription),
+      publishVm.state.errorMessage?.trim() || copy.adBlockedModal.fallbackDescription,
     adBlockedModalButtonLabel: copy.adBlockedModal.buttonLabel,
     onCloseAdBlockedModal,
     reverseGeocodeLimitModalVisible,
@@ -460,7 +487,8 @@ export function useCreateListingStepPropsVm({
     reverseGeocodeLimitModalDescription: copy.reverseGeocodeLimitModal.description,
     reverseGeocodeLimitModalButtonLabel: copy.reverseGeocodeLimitModal.buttonLabel,
     onCloseReverseGeocodeLimitModal,
-    publishProgressModalVisible: publishModal.phase === 'confirm' || publishModal.phase === 'publishRun',
+    publishProgressModalVisible:
+      publishModal.phase === 'confirm' || publishModal.phase === 'publishRun',
     publishProgressModalMode: publishModal.phase === 'publishRun' ? 'publishRun' : 'confirm',
     publishProgressModalConfirmTitle: copy.publishProgressModal.confirmTitle,
     publishProgressModalConfirmDescription: copy.publishProgressModal.confirmDescription,
@@ -483,4 +511,3 @@ export function useCreateListingStepPropsVm({
 
   return { categoryPickerSlotProps, viewProps };
 }
-

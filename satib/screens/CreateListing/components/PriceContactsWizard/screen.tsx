@@ -6,91 +6,152 @@ import { SmoothToggleSwitch } from '@/components/Molecules/SmoothToggleSwitch';
 import { Typography } from '@/components/Typography';
 import { CtaButton } from '@/components/Molecules/CtaButton';
 
-import type { PriceContactsWizardMode, PriceContactsWizardViewProps } from './types';
+import type {
+  PriceContactsWizardCurrency,
+  PriceContactsWizardMode,
+  PriceContactsWizardViewProps,
+} from './types';
+
+const CURRENCY_TAB_ORDER: PriceContactsWizardCurrency[] = ['UZS', 'TJS', 'USD'];
 
 function buttonVariantByActive(isActive: boolean) {
   return isActive ? 'neutralSolid' : 'whiteSolid';
 }
 
 export function PriceContactsWizardView(props: PriceContactsWizardViewProps) {
-  const { mode, priceAmount, negotiable, copy, styles, onPressMode, onChangePriceAmount, onToggleNegotiable } = props;
+  const {
+    mode,
+    priceAmount,
+    priceCurrency,
+    negotiable,
+    copy,
+    styles,
+    onPressMode,
+    onChangePriceAmount,
+    onChangePriceCurrency,
+    onToggleNegotiable,
+  } = props;
 
   const priceEditable = useMemo(() => mode === 'price' && !negotiable, [mode, negotiable]);
   const showPriceField = useMemo(() => mode === 'price', [mode]);
   const showNegotiableToggle = useMemo(() => mode === 'price', [mode]);
+  const currencyEntries = useMemo(
+    () =>
+      CURRENCY_TAB_ORDER.map(
+        (currency) => [currency, copy.currencyOptions[currency]] as [PriceContactsWizardCurrency, string]
+      ),
+    [copy.currencyOptions]
+  );
   const modeHintText = useMemo(() => {
     if (mode === 'free') return copy.modeHintFree ?? '';
     if (mode === 'exchange') return copy.modeHintExchange ?? '';
     // mode === 'price'
     if (negotiable) return copy.modeHintNegotiable ?? '';
     return copy.modeHintPrice ?? '';
-  }, [copy.modeHintExchange, copy.modeHintFree, copy.modeHintNegotiable, copy.modeHintPrice, mode, negotiable]);
+  }, [
+    copy.modeHintExchange,
+    copy.modeHintFree,
+    copy.modeHintNegotiable,
+    copy.modeHintPrice,
+    mode,
+    negotiable,
+  ]);
 
   return (
-    <ScrollView contentContainerStyle={styles.root} testID="listing-wizard-step5-root">
+    <ScrollView contentContainerStyle={styles.root} testID='listing-wizard-step5-root'>
       {/* Alias testID для консистентных e2e/smoke тестов (step-<index>-root). */}
-      <View testID="listing-wizard-step-5-root" />
-      <View style={styles.tabsRow} testID="listing-wizard-step5-tabs">
+      <View testID='listing-wizard-step-5-root' />
+      <View style={styles.tabsRow} testID='listing-wizard-step5-tabs'>
         <CtaButton
-          testID="listing-wizard-step5-tab-price"
+          testID='listing-wizard-step5-tab-price'
           label={copy.priceTabLabel}
           onPress={() => onPressMode('price')}
           variant={buttonVariantByActive(mode === 'price')}
-          size="s"
+          size='s'
           labelStyle={styles.tabLabelText}
           flex
         />
         <CtaButton
-          testID="listing-wizard-step5-tab-free"
+          testID='listing-wizard-step5-tab-free'
           label={copy.freeTabLabel}
           onPress={() => onPressMode('free')}
           variant={buttonVariantByActive(mode === 'free')}
-          size="s"
+          size='s'
           labelStyle={styles.tabLabelText}
           flex
         />
         <CtaButton
-          testID="listing-wizard-step5-tab-exchange"
+          testID='listing-wizard-step5-tab-exchange'
           label={copy.exchangeTabLabel}
           onPress={() => onPressMode('exchange')}
           variant={buttonVariantByActive(mode === 'exchange')}
-          size="s"
+          size='s'
           labelStyle={styles.tabLabelText}
           flex
         />
       </View>
 
       {modeHintText ? (
-        <Typography style={styles.modeHintText} testID="listing-wizard-step5-mode-hint">
+        <Typography style={styles.modeHintText} testID='listing-wizard-step5-mode-hint'>
           {modeHintText}
         </Typography>
       ) : null}
 
       {showPriceField ? (
-        <AppTextField
-          testID="listing-wizard-step5-price"
-          inputTestID="listing-wizard-step5-price.input"
-          label={copy.priceLabel}
-          value={priceAmount}
-          placeholder={copy.pricePlaceholder}
-          onChangeText={onChangePriceAmount}
-          editable={priceEditable}
-          rightAccessory={
-            <Typography style={styles.currencyText} testID="listing-wizard-step5-price.currency">
-              {copy.currencySuffix}
+        <>
+          <AppTextField
+            testID='listing-wizard-step5-price'
+            inputTestID='listing-wizard-step5-price.input'
+            label={copy.priceLabel}
+            value={priceAmount}
+            placeholder={copy.pricePlaceholder}
+            onChangeText={onChangePriceAmount}
+            editable={priceEditable}
+            inputProps={{ keyboardType: 'numeric' }}
+          />
+          <View
+            style={styles.currencyTabsBlock}
+            testID='listing-wizard-step5-currency-tabs'
+          >
+            <Typography
+              style={styles.rowLabel}
+              weight='semibold'
+              testID='listing-wizard-step5-currency-label'
+            >
+              {copy.currencyLabel}
             </Typography>
-          }
-          inputProps={{ keyboardType: 'numeric' }}
-        />
+            <View style={styles.tabsRow}>
+              {currencyEntries.map(([currency, label]) => (
+                <CtaButton
+                  key={currency}
+                  testID={`listing-wizard-step5-currency-${currency}`}
+                  label={label}
+                  onPress={() => onChangePriceCurrency(currency)}
+                  variant={buttonVariantByActive(priceCurrency === currency)}
+                  size='s'
+                  labelStyle={styles.tabLabelText}
+                  flex
+                />
+              ))}
+            </View>
+          </View>
+        </>
       ) : null}
 
       {showNegotiableToggle ? (
-        <View style={[styles.row, styles.negotiableRow]} testID="listing-wizard-step5-negotiable-row">
-          <Typography style={styles.rowLabel} weight="semibold" testID="listing-wizard-step5-negotiable-label">
+        <View
+          style={[styles.row, styles.negotiableRow]}
+          testID='listing-wizard-step5-negotiable-row'
+        >
+          <Typography
+            style={styles.rowLabel}
+            weight='semibold'
+            testID='listing-wizard-step5-negotiable-label'
+          >
             {copy.negotiableLabel}
           </Typography>
           <SmoothToggleSwitch
-            testID="listing-wizard-step5-negotiable"
+            testID='listing-wizard-step5-negotiable'
             value={negotiable}
             onValueChange={onToggleNegotiable}
           />
@@ -103,4 +164,3 @@ export function PriceContactsWizardView(props: PriceContactsWizardViewProps) {
 export function isPriceContactsWizardMode(value: string): value is PriceContactsWizardMode {
   return value === 'price' || value === 'free' || value === 'exchange';
 }
-

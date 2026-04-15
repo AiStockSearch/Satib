@@ -1,13 +1,16 @@
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import { useTheme } from '@shopify/restyle';
-import React, { memo, useCallback, useMemo, useState } from 'react';
+import { memo, useCallback, useMemo, useState } from 'react';
 import { useWindowDimensions } from 'react-native';
 
-import type { LocalMediaItemId, ListingWizardMediaMeta } from '@/features/listing-wizard';
+import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
+import { uiLogWarn } from '@/core/logger';
 import { useMediaPicker } from '@/hooks/useMediaPicker';
 import type { AppRestyleTheme } from '@/theme';
 import { s } from '@/utils/scale';
+import { createMediaDocumentsWizardLogic } from '../../domain/mediaDocumentsWizardLogic';
+import { resolveVideoPolicyToastMessage } from '../../domain/mediaPolicy';
 
 import { createMediaDocumentsWizardStyles } from './styles';
 import { MediaDocumentsWizardView } from './screen';
@@ -19,10 +22,23 @@ import type {
   MediaDocumentsWizardVideoListItemVm,
 } from './types';
 
+function isPickedMediaPayload(
+  value: unknown
+): value is { uris: string[]; metaByUri: Record<string, unknown> } {
+  if (!value || typeof value !== 'object') return false;
+  const payload = value as { uris?: unknown; metaByUri?: unknown };
+  return (
+    Array.isArray(payload.uris) &&
+    payload.metaByUri != null &&
+    typeof payload.metaByUri === 'object'
+  );
+}
+
 export const MediaDocumentsWizard = memo(function MediaDocumentsWizard({
   photoIds,
   videoIds,
   mediaById,
+  mediaPolicy,
   onAddPhotos,
   onRemovePhotoAt,
   onReorderPhotos,
@@ -43,28 +59,59 @@ export const MediaDocumentsWizard = memo(function MediaDocumentsWizard({
 
   const styles = useMemo(
     () => createMediaDocumentsWizardStyles(theme.colors, { gridItemWidth }),
-    [gridItemWidth, theme.colors],
+    [gridItemWidth, theme.colors]
   );
 
   const [sourceModal, setSourceModal] = useState<MediaDocumentsWizardSourceModalVm>({
     visible: false,
     kind: 'photo',
   });
+  const wizardLogic = useMemo(
+    () =>
+      createMediaDocumentsWizardLogic({
+        photoIds,
+        videoIds,
+        mediaById,
+        videoEnabled: mediaPolicy.capabilities.video.enabled,
+        videoMaxCount: mediaPolicy.constraints.video.maxCount,
+        formatPhotoLabel: (index) => i18n._(t`Фото ${index + 1}`),
+        formatVideoLabel: (index, seconds) =>
+          seconds ? i18n._(t`Видео ${index + 1} · ${seconds} сек`) : i18n._(t`Видео ${index + 1}`),
+      }),
+    [
+      i18n,
+      mediaById,
+      mediaPolicy.capabilities.video.enabled,
+      mediaPolicy.constraints.video.maxCount,
+      photoIds,
+      videoIds,
+    ]
+  );
+  const isVideoEnabled = wizardLogic.isVideoSectionVisible();
+  const malformedVideoPickToastText = i18n._(t`Не удалось обработать выбранное видео`);
 
-  const { isPicking, pickPhotosFromGallery, takePhotoFromCamera, pickVideoFromGallery, takeVideoFromCamera } =
-    useMediaPicker({
-      // Photos: multi-select in gallery (when supported by platform).
-      allowsMultipleSelection: true,
-      maxVideoDurationSec: 67,
-      // Max size is enforced best-effort via compressor when possible.
-      // Until product provides explicit number we keep it undefined (no hard reject).
-    });
+  const {
+    isPicking,
+    pickPhotosFromGallery,
+    takePhotoFromCamera,
+    pickVideoFromGallery,
+    takeVideoFromCamera,
+  } = useMediaPicker({
+    // Photos: multi-select in gallery (when supported by platform).
+    allowsMultipleSelection: true,
+    maxVideoDurationSec: mediaPolicy.constraints.video.maxDurationSec,
+    // Max size is enforced best-effort via compressor when possible.
+    // Until product provides explicit number we keep it undefined (no hard reject).
+  });
 
   const onOpenSourceModal = useCallback(
     (kind: MediaDocumentsWizardSourceKind) => setSourceModal({ visible: true, kind }),
-    [],
+    []
   );
-  const onCloseSourceModal = useCallback(() => setSourceModal((s) => ({ ...s, visible: false })), []);
+  const onCloseSourceModal = useCallback(
+    () => setSourceModal((s) => ({ ...s, visible: false })),
+    []
+  );
 
   const onPickPhotoGallery = useCallback(async () => {
     onCloseSourceModal();
@@ -81,72 +128,107 @@ export const MediaDocumentsWizard = memo(function MediaDocumentsWizard({
   }, [onAddPhotos, onCloseSourceModal, takePhotoFromCamera]);
 
   const onPickVideoGallery = useCallback(async () => {
+    if (!isVideoEnabled) return;
     onCloseSourceModal();
-    const picked = await pickVideoFromGallery();
-    if (!picked) return;
-    // Product: single video only.
-    const uri = picked.uris[0];
-    if (!uri) return;
-    const meta = picked.metaByUri[uri];
-    if (!uri || !meta) return;
-    onAddVideo(uri, meta);
-  }, [onAddVideo, onCloseSourceModal, pickVideoFromGallery]);
+    const rawPicked = await pickVideoFromGallery();
+    if (rawPicked == null) {
+      return;
+    }
+    const picked = isPickedMediaPayload(rawPicked) ? rawPicked : null;
+    const pickDecision = wizardLogic.decideSingleVideoPick(picked);
+    if (pickDecision.nextAction !== 'apply') {
+      uiLogWarn('listing.media.pick_video_payload_invalid', {
+        source: 'gallery',
+        reason: pickDecision.errorKey,
+      });
+      showBriefHintToast(malformedVideoPickToastText);
+      return;
+    }
+    const result = onAddVideo(pickDecision.uri, pickDecision.meta);
+    if (!result.ok) {
+      const messageKey = wizardLogic.resolveVideoPolicyMessageKey(
+        result.reason,
+        mediaPolicy.messages
+      );
+      showBriefHintToast(
+        resolveVideoPolicyToastMessage({
+          messageKey,
+          maxDurationSec: mediaPolicy.constraints.video.maxDurationSec,
+          i18n,
+        })
+      );
+    }
+  }, [
+    i18n,
+    isVideoEnabled,
+    malformedVideoPickToastText,
+    mediaPolicy.constraints.video.maxDurationSec,
+    mediaPolicy.messages,
+    onAddVideo,
+    onCloseSourceModal,
+    pickVideoFromGallery,
+    wizardLogic,
+  ]);
 
   const onPickVideoCamera = useCallback(async () => {
+    if (!isVideoEnabled) return;
     onCloseSourceModal();
-    const picked = await takeVideoFromCamera();
-    if (!picked) return;
-    // Product: single video only.
-    const uri = picked.uris[0];
-    if (!uri) return;
-    const meta = picked.metaByUri[uri];
-    if (!uri || !meta) return;
-    onAddVideo(uri, meta);
-  }, [onAddVideo, onCloseSourceModal, takeVideoFromCamera]);
+    const rawPicked = await takeVideoFromCamera();
+    if (rawPicked == null) {
+      return;
+    }
+    const picked = isPickedMediaPayload(rawPicked) ? rawPicked : null;
+    const pickDecision = wizardLogic.decideSingleVideoPick(picked);
+    if (pickDecision.nextAction !== 'apply') {
+      uiLogWarn('listing.media.pick_video_payload_invalid', {
+        source: 'camera',
+        reason: pickDecision.errorKey,
+      });
+      showBriefHintToast(malformedVideoPickToastText);
+      return;
+    }
+    const result = onAddVideo(pickDecision.uri, pickDecision.meta);
+    if (!result.ok) {
+      const messageKey = wizardLogic.resolveVideoPolicyMessageKey(
+        result.reason,
+        mediaPolicy.messages
+      );
+      showBriefHintToast(
+        resolveVideoPolicyToastMessage({
+          messageKey,
+          maxDurationSec: mediaPolicy.constraints.video.maxDurationSec,
+          i18n,
+        })
+      );
+    }
+  }, [
+    i18n,
+    isVideoEnabled,
+    malformedVideoPickToastText,
+    mediaPolicy.constraints.video.maxDurationSec,
+    mediaPolicy.messages,
+    onAddVideo,
+    onCloseSourceModal,
+    takeVideoFromCamera,
+    wizardLogic,
+  ]);
 
-  const photoTiles = useMemo(() => {
-    return photoIds
-      .map((id, index) => {
-        const uri = mediaById[id]?.localUri;
-        if (!uri) return null;
-        return {
-          id,
-          index,
-          uri,
-          accessibilityLabel: i18n._(t`Фото ${index + 1}`),
-        };
-      })
-      .filter(Boolean) as Array<{ id: LocalMediaItemId; index: number; uri: string; accessibilityLabel: string }>;
-  }, [i18n, mediaById, photoIds]);
+  const photoGridItems = useMemo<MediaDocumentsWizardPhotoGridItemVm[]>(
+    () => wizardLogic.buildPhotoGridItems(),
+    [wizardLogic]
+  );
 
-  const photoGridItems = useMemo<MediaDocumentsWizardPhotoGridItemVm[]>(() => {
-    const tileItems: MediaDocumentsWizardPhotoGridItemVm[] = photoTiles.map((tile) => ({ kind: 'tile', tile }));
-    return [...tileItems, { kind: 'add' }];
-  }, [photoTiles]);
-
-  const videoRows = useMemo(() => {
-    return videoIds
-      .map((id, index) => {
-        const item = mediaById[id];
-        if (!item) return null;
-        const meta: ListingWizardMediaMeta | undefined = item.meta;
-        const seconds = meta?.durationMs ? Math.round(meta.durationMs / 1000) : null;
-        const label = seconds ? i18n._(t`Видео ${index + 1} · ${seconds} сек`) : i18n._(t`Видео ${index + 1}`);
-        return { id, index, label };
-      })
-      .filter(Boolean) as Array<{ id: LocalMediaItemId; index: number; label: string }>;
-  }, [i18n, mediaById, videoIds]);
-
-  const videoListItems = useMemo<MediaDocumentsWizardVideoListItemVm[]>(() => {
-    const rowItems: MediaDocumentsWizardVideoListItemVm[] = videoRows.map((row) => ({ kind: 'row', row }));
-    return [...rowItems, { kind: 'add' }];
-  }, [videoRows]);
+  const videoListItems = useMemo<MediaDocumentsWizardVideoListItemVm[]>(
+    () => wizardLogic.buildVideoListItems(),
+    [wizardLogic]
+  );
 
   return (
     <MediaDocumentsWizardView
       styles={styles}
       copy={copy}
       isPicking={isPicking}
+      isVideoEnabled={isVideoEnabled}
       photoGridItems={photoGridItems}
       videoListItems={videoListItems}
       sourceModal={sourceModal}
@@ -162,4 +244,3 @@ export const MediaDocumentsWizard = memo(function MediaDocumentsWizard({
     />
   );
 });
-
