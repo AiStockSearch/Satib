@@ -45,6 +45,8 @@ export function createChatDialogComposerStyles(
       width: s(30),
       borderWidth: 1,
       height: s(30),
+      borderColor:'#4CB1F3',
+      backgroundColor:'#F2F6F9',
       borderRadius: 15,
       alignItems: 'center',
       justifyContent: 'center',

@@ -31,14 +31,15 @@ export function createHomeBlocksRenderers({
   // }));
 
   return {
-    subcategories: () => (
+    subcategories: () => {
+      return(
       <HomeSubcategoriesAnimatedBlockConnected
         categories={vm.categories}
         status={status.subcategories}
         onPressCategory={onPressCategory}
         loaderColor={HOME_HEADER_CHROME_FG}
       />
-    ),
+    )},
     // accordion: createResilientShellRenderer({
     //   blockId: HOME_BLOCK_IDS.accordion,
     //   loaderColor: HOME_HEADER_CHROME_FG,

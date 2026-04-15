@@ -168,7 +168,9 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
     chatId: string | null;
     message: string;
   } | null>(null);
+  
   const [blockedSendActionPending, setBlockedSendActionPending] = useState(false);
+  const sellerPhone=detailsQuery.data?.seller.phone??undefined
 
   const askSeller = useDetailsAskSellerFlow({
     itemId: safeItemId,
@@ -224,7 +226,7 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
   const handlers = useDetailsListingHandlers({
     itemId: safeItemId,
     vm,
-    sellerPhone: detailsQuery.data?.seller.phone ?? undefined,
+    sellerPhone: sellerPhone ?? undefined,
     shareListing,
     toggleAllCharacteristics: ui.toggleAllCharacteristics,
     existingChatId: existingChat.existingChatId,
@@ -349,6 +351,7 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
         isFavorite={isFavorite}
         vm={vmWithSimilarFavorites}
         listingChrome={listingChrome}
+        sellerPhone={sellerPhone}
         listingDetailsUiCopy={listingDetailsUiCopy}
         listingMetaLine={listingMetaLine}
         detailsOverlayMode={detailsOverlayMode}
@@ -362,7 +365,7 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
         onPressBack={handlers.onPressBack}
         onPressShare={handlers.onPressShare}
         onPressFavorite={onPressFavorite}
-        onPressCall={handlers.onPressCall}
+        onPressCall={detailsQuery.data?.seller.phone?handlers.onPressCall:()=>null}
         onPressChat={handlers.onPressChat}
         onPressOpenMap={handlers.onPressOpenMap}
         onPressSeller={handlers.onPressSeller}

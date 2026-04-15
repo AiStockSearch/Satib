@@ -39,7 +39,7 @@ export const PaidServicesPromotionPreviewReels = memo(function PaidServicesPromo
 
   return (
     <View style={styles.root} testID='paid-services-promotion-preview-reels'>
-      <Image source={listing.image} style={styles.image} resizeMode='cover' />
+      <Image source={require('@/assets/images/playstore-icon.png')} style={styles.image} resizeMode='cover' />
       {vm.showUrgentBadge ? (
         <View style={styles.urgentBadge}>
           <Typography weight='semibold' style={styles.urgentBadgeText} numberOfLines={1}>
@@ -49,19 +49,19 @@ export const PaidServicesPromotionPreviewReels = memo(function PaidServicesPromo
       ) : null}
       <View style={styles.rightRail}>
         <View style={styles.railStack}>
-          <ReelsHeartGlyph color={iconColor} />
-          <Typography weight='medium' style={styles.railLabel}>
+          <ReelsHeartGlyph color={theme.colors.foregroundRegular} />
+          <Typography weight='medium' style={[styles.railLabel, { color: theme.colors.foregroundRegular }]}>
             {String(listing.reelsLikeCount)}
           </Typography>
         </View>
         <View style={styles.railStack}>
-          <ReelsCommentGlyph color={iconColor} />
-          <Typography weight='medium' style={styles.railLabel}>
+          <ReelsCommentGlyph color={theme.colors.foregroundRegular} />
+          <Typography weight='medium' style={[styles.railLabel, { color: theme.colors.foregroundRegular }]}>
             {String(listing.reelsCommentCount)}
           </Typography>
         </View>
         <View style={styles.railStack}>
-          <ReelsShareGlyph color={iconColor} />
+          <ReelsShareGlyph color={theme.colors.foregroundRegular} />
         </View>
       </View>
       <View style={styles.bottomBand}>
@@ -75,14 +75,17 @@ export const PaidServicesPromotionPreviewReels = memo(function PaidServicesPromo
             <Typography weight='semibold' style={styles.username} numberOfLines={1}>
               {listing.reelsUsername}
             </Typography>
+          </View>
+          <View style={{ borderWidth: 1, paddingHorizontal: 4, borderRadius: 4, borderColor: theme.colors.foregroundRegular }}>
             <Typography weight='regular' style={styles.date} numberOfLines={1}>
               {listing.reelsDateLabel}
             </Typography>
-            <Typography weight='regular' style={styles.description} numberOfLines={3}>
-              {listing.reelsDescription}
-            </Typography>
           </View>
         </View>
+
+        <Typography weight='regular' style={styles.description} numberOfLines={3}>
+          {listing.reelsDescription}
+        </Typography>
       </View>
     </View>
   );

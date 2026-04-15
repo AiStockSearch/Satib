@@ -3,7 +3,7 @@ import { LayoutChangeEvent, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
 
-const usePaidServicesPromoBannerLayout = () => {
+export const usePaidServicesPromoBannerLayout = () => {
   const [value, setValue] = useState({
     width: 0,
     height: 0,

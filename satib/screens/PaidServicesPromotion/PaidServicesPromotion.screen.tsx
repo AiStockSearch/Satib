@@ -1,5 +1,5 @@
 import { memo, useCallback } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, ViewStyle, View } from 'react-native';
 
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import {
@@ -17,8 +17,24 @@ import { PaidServicesPromotionStepper } from './components/PaidServicesPromotion
 import { TopDaysModal } from './components/TopDaysModal';
 import type { PaidServicesPromotionViewProps } from './types';
 
+
 export const PaidServicesPromotionView = memo(function PaidServicesPromotionView(props: PaidServicesPromotionViewProps) {
   const canRenderContent = props.stateModel.status === 'content';
+  const stylePreview = (): ViewStyle[] => {
+    switch (props.previewMode) {
+      case "desktop":
+        return [{ flex: 1 }, {}]
+      case "mobile":
+        return [{ flexDirection: 'row' }, {}]
+      case "reels":
+        return [{ flexDirection: 'row' }, {
+          paddingHorizontal: 0,
+          paddingVertical: 0,
+        }]
+      default:
+        return [{}, {}]
+    }
+  }
   const renderContent = useCallback(
     () => (
       <>
@@ -40,28 +56,32 @@ export const PaidServicesPromotionView = memo(function PaidServicesPromotionView
           appliedTotalLabel={props.copy.appliedTotalLabel}
           appliedTotalValue={props.appliedTotalValue}
         />
+        <View style={{ backgroundColor: '#FFFFFF', paddingHorizontal: vs(14), borderRadius: vs(10), paddingVertical: vs(12), paddingTop: vs(6), borderWidth: 1, borderColor: '#E4E4E4' }}>
+          <Typography weight='semibold' style={props.customStyles.previewSectionTitle}>
+            {props.copy.previewSectionTitle}
+          </Typography>
+          <View style={styles.previewModeSwitchSpacing}>
+            <PaidServicesPromotionPreviewModeSwitch
+              value={props.previewMode}
+              onChange={props.onChangePreviewMode}
+              desktopAccessibilityLabel={props.copy.previewModeDesktopA11y}
+              mobileAccessibilityLabel={props.copy.previewModeMobileA11y}
+              reelsAccessibilityLabel={props.copy.previewModeReelsA11y}
+            />
+          </View>
+          <View style={stylePreview()[0]}>
+            <View style={[props.customStyles.previewCard, stylePreview()[1]]} testID='paid-services-promotion-preview'>
+              <PaidServicesPromotionPreview
+                previewMode={props.previewMode}
+                previewVm={props.previewVm}
+                listingCore={props.previewListing}
+                labels={{ urgentBadge: props.copy.previewUrgentBadgeLabel }}
+              />
+            </View>
+          </View>
+          <PaidServicesPromotionPreviewFooter message={props.copy.previewGrowthFooterMessage} />
+        </View>
 
-        <Typography weight='semibold' style={props.customStyles.previewSectionTitle}>
-          {props.copy.previewSectionTitle}
-        </Typography>
-        <View style={styles.previewModeSwitchSpacing}>
-          <PaidServicesPromotionPreviewModeSwitch
-            value={props.previewMode}
-            onChange={props.onChangePreviewMode}
-            desktopAccessibilityLabel={props.copy.previewModeDesktopA11y}
-            mobileAccessibilityLabel={props.copy.previewModeMobileA11y}
-            reelsAccessibilityLabel={props.copy.previewModeReelsA11y}
-          />
-        </View>
-        <View style={props.customStyles.previewCard} testID='paid-services-promotion-preview'>
-          <PaidServicesPromotionPreview
-            previewMode={props.previewMode}
-            previewVm={props.previewVm}
-            listingCore={props.previewListing}
-            labels={{ urgentBadge: props.copy.previewUrgentBadgeLabel }}
-          />
-        </View>
-        <PaidServicesPromotionPreviewFooter message={props.copy.previewGrowthFooterMessage} />
       </>
     ),
     [props],
@@ -75,6 +95,7 @@ export const PaidServicesPromotionView = memo(function PaidServicesPromotionView
           <PaidServicesPromotionStepper
             testID='paid-services-promotion-stepper'
             step1Subtitle={props.copy.step1Subtitle}
+            active={[true,false]}
           />
           {canRenderContent ? renderContent() : null}
         </ScrollView>

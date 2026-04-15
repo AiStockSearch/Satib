@@ -3,13 +3,20 @@ import { View } from 'react-native';
 
 import { Typography } from '@/components/Typography';
 import { useTheme, type AppRestyleTheme } from '@/theme';
+import { SvgXml } from 'react-native-svg';
 
-import { PreviewGrowthGlyph } from './previewGrowthGlyph';
 import { createPaidServicesPromotionPreviewFooterStyles } from './PaidServicesPromotionPreviewFooter.styles';
+import { vs } from '@/utils/scale';
 
 export type PaidServicesPromotionPreviewFooterProps = {
   message: string;
 };
+
+
+const svg=`<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M16.2697 6.40218C16.2271 6.50497 16.155 6.59284 16.0625 6.65466C15.97 6.71648 15.8613 6.74948 15.75 6.74949L13.5 6.74967V10.125C13.5 10.2741 13.4407 10.4172 13.3352 10.5227C13.2298 10.6282 13.0867 10.6875 12.9375 10.6875C12.7883 10.6875 12.6452 10.6282 12.5398 10.5227C12.4343 10.4172 12.375 10.2741 12.375 10.125V6.74978L10.1251 6.74997C10.0138 6.74997 9.90505 6.71698 9.81254 6.65518C9.72003 6.59337 9.64793 6.50552 9.60535 6.40273C9.56277 6.29995 9.55162 6.18684 9.57332 6.07772C9.59502 5.9686 9.64859 5.86837 9.72726 5.78969L12.5398 2.97719C12.6453 2.87174 12.7883 2.8125 12.9375 2.8125C13.0866 2.8125 13.2297 2.87174 13.3352 2.97719L16.1476 5.78921C16.2263 5.86787 16.2799 5.96808 16.3016 6.07719C16.3233 6.1863 16.3122 6.29939 16.2697 6.40218ZM3.375 9.56247H8.43743C8.58661 9.56247 8.72969 9.5032 8.83518 9.39771C8.94067 9.29222 8.99993 9.14915 8.99993 8.99997C8.99993 8.85078 8.94067 8.70771 8.83518 8.60222C8.72969 8.49673 8.58661 8.43747 8.43743 8.43747H3.375C3.22582 8.43747 3.08274 8.49673 2.97725 8.60222C2.87176 8.70771 2.8125 8.85078 2.8125 8.99997C2.8125 9.14915 2.87176 9.29222 2.97725 9.39771C3.08274 9.5032 3.22582 9.56247 3.375 9.56247ZM3.375 5.06247H7.31243C7.46161 5.06247 7.60469 5.0032 7.71018 4.89771C7.81567 4.79222 7.87493 4.64915 7.87493 4.49997C7.87493 4.35078 7.81567 4.20771 7.71018 4.10222C7.60469 3.99673 7.46161 3.93747 7.31243 3.93747H3.375C3.22582 3.93747 3.08274 3.99673 2.97725 4.10222C2.87176 4.20771 2.8125 4.35078 2.8125 4.49997C2.8125 4.64915 2.87176 4.79222 2.97725 4.89771C3.08274 5.0032 3.22582 5.06247 3.375 5.06247ZM12.9374 12.9375H3.375C3.22582 12.9375 3.08274 12.9967 2.97725 13.1022C2.87176 13.2077 2.8125 13.3508 2.8125 13.5C2.8125 13.6491 2.87176 13.7922 2.97725 13.8977C3.08274 14.0032 3.22582 14.0625 3.375 14.0625H12.9374C13.0866 14.0625 13.2297 14.0032 13.3352 13.8977C13.4407 13.7922 13.4999 13.6491 13.4999 13.5C13.4999 13.3508 13.4407 13.2077 13.3352 13.1022C13.2297 12.9967 13.0866 12.9375 12.9374 12.9375Z" fill="#232325"/>
+</svg>
+`
 
 export const PaidServicesPromotionPreviewFooter = memo(function PaidServicesPromotionPreviewFooter({
   message,
@@ -19,14 +26,14 @@ export const PaidServicesPromotionPreviewFooter = memo(function PaidServicesProm
   const styles = useMemo(
     () =>
       createPaidServicesPromotionPreviewFooterStyles({
-        messageColor: theme.colors.foregroundSubdued,
+        messageColor: 'black',
       }),
     [theme.colors.foregroundSubdued],
   );
 
   return (
     <View style={styles.root} testID='paid-services-promotion-preview-growth-footer'>
-      <PreviewGrowthGlyph color={theme.colors.highlightPrimary} />
+      <SvgXml xml={svg} width={vs(19)} height={vs(19)}/>
       <Typography weight='regular' style={styles.message}>
         {message}
       </Typography>

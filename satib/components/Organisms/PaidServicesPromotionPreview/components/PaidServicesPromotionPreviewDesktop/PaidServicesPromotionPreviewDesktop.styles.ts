@@ -21,21 +21,19 @@ export function createPaidServicesPromotionPreviewDesktopStyles(paint: PaidServi
   return StyleSheet.create({
     root: {
       flexDirection: 'row',
-      padding: s(12),
+      // padding: s(12),
       gap: s(12),
       borderRadius: ms(14),
-      borderWidth: paint.cardBorderWidth,
-      borderColor: paint.cardBorderColor,
-      backgroundColor: paint.cardBackgroundColor,
+      maxHeight: s(140),
+      alignItems: 'flex-start',
     },
     imageWrap: {
-      width: s(88),
-      height: s(88),
+      width: s(112),
       borderRadius: ms(10),
       overflow: 'hidden',
-      borderWidth: StyleSheet.hairlineWidth,
-      borderColor: paint.imageBorderColor,
-      backgroundColor: paint.imagePlaceholderBg,
+      borderWidth: s(1),
+      backgroundColor:'#F4F4F4',
+      borderColor: '#E4E4E4',
     },
     image: {
       width: '100%',
@@ -65,7 +63,7 @@ export function createPaidServicesPromotionPreviewDesktopStyles(paint: PaidServi
     title: {
       color: paint.titleColor,
       fontSize: ms(14),
-      lineHeight: vs(18),
+      lineHeight: vs(14),
     },
     pricePlain: {
       color: paint.plainPriceColor,
@@ -77,12 +75,12 @@ export function createPaidServicesPromotionPreviewDesktopStyles(paint: PaidServi
       paddingHorizontal: s(8),
       paddingVertical: vs(4),
       borderRadius: ms(8),
-      backgroundColor: paint.pillBackgroundColor,
+      backgroundColor: '#FBE18A',
     },
     pricePillText: {
       color: paint.pillTextColor,
       fontSize: ms(14),
-      lineHeight: vs(18),
+      lineHeight: vs(14),
     },
     bar: {
       height: vs(6),

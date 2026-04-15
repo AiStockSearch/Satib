@@ -19,18 +19,17 @@ export type PaidServicesPromotionPreviewMobilePaint = {
 export function createPaidServicesPromotionPreviewMobileStyles(paint: PaidServicesPromotionPreviewMobilePaint) {
   return StyleSheet.create({
     root: {
-      borderRadius: ms(14),
-      borderWidth: paint.cardBorderWidth,
-      borderColor: paint.cardBorderColor,
-      backgroundColor: paint.cardBackgroundColor,
-      overflow: 'hidden',
+      width: s(154),
+      // height: s(234),
+      overflow: 'hidden', 
     },
     imageWrap: {
-      width: '100%',
-      aspectRatio: 16 / 10,
+      height:vs(160),
       backgroundColor: paint.imagePlaceholderBg,
-      borderBottomWidth: s(1),
-      borderBottomColor: paint.imageBorderColor,
+      borderWidth: s(1),
+      overflow:'hidden',
+      borderRadius:vs(4),
+      borderColor:'#E4E4E4'
     },
     image: {
       width: '100%',
@@ -52,9 +51,8 @@ export function createPaidServicesPromotionPreviewMobileStyles(paint: PaidServic
       lineHeight: vs(14),
     },
     body: {
-      paddingHorizontal: s(12),
-      paddingVertical: vs(10),
-      gap: vs(8),
+      marginTop:vs(4),
+      gap:vs(4)
     },
     priceRow: {
       flexDirection: 'row',
@@ -78,13 +76,13 @@ export function createPaidServicesPromotionPreviewMobileStyles(paint: PaidServic
       flex: 1,
       flexShrink: 1,
       color: paint.plainPriceColor,
-      fontSize: ms(16),
-      lineHeight: vs(20),
+      fontSize: ms(14),
+      lineHeight: vs(15),
     },
     title: {
       color: paint.titleColor,
       fontSize: ms(14),
-      lineHeight: vs(18),
+      lineHeight: vs(15),
     },
   });
 }

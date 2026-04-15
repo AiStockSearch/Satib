@@ -48,7 +48,7 @@ export const PaidServicesPromotionPreviewMobile = memo(function PaidServicesProm
   return (
     <View style={styles.root} testID='paid-services-promotion-preview-mobile'>
       <View style={styles.imageWrap}>
-        <Image source={listing.image} style={styles.image} resizeMode='cover' />
+        <Image source={require('@/assets/images/playstore-icon.png')} style={styles.image} resizeMode='cover' />
         {vm.showUrgentBadge ? (
           <View style={styles.urgentBadge}>
             <Typography weight='semibold' style={styles.urgentBadgeText} numberOfLines={1}>
@@ -72,7 +72,7 @@ export const PaidServicesPromotionPreviewMobile = memo(function PaidServicesProm
           )}
           <MobileHeartOutlineGlyph color={heartColor} />
         </View>
-        <Typography weight='semibold' style={styles.title} numberOfLines={2}>
+        <Typography weight='regular' style={styles.title} numberOfLines={2}>
           {listing.title}
         </Typography>
       </View>

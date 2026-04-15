@@ -18,16 +18,19 @@ export function createPaidServicesPromotionPreviewModeSwitchStyles(
       gap: s(8),
     },
     button: {
-      flex: 1,
+      // flex: 1,
       alignItems: 'center',
       justifyContent: 'center',
-      paddingVertical: vs(10),
+      width: s(40),
+      height: s(40),
       borderRadius: ms(12),
       borderWidth: s(1.5),
+      borderColor: paint.inactiveBorderColor,
       backgroundColor: paint.backgroundSurface,
     },
     buttonActive: {
-      borderColor: paint.activeBorderColor,
+      borderColor: paint.inactiveBorderColor,
+      backgroundColor: paint.inactiveBorderColor,
     },
     buttonInactive: {
       borderColor: paint.inactiveBorderColor,

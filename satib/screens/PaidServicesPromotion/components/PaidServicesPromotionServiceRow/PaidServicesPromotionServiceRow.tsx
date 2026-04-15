@@ -51,7 +51,7 @@ export const PaidServicesPromotionServiceRow = memo(function PaidServicesPromoti
         </View>
         <View style={styles.titleBlock}>
           <View style={styles.titleRow}>
-            <Typography weight='regular' style={[styles.titleFlex, styles.titleText]}>
+            <Typography weight='medium' style={[styles.titleFlex, styles.titleText]}>
               {row.title}
             </Typography>
             {row.badgeLabel ? (

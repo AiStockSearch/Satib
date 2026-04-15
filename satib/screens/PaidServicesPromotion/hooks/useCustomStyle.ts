@@ -15,7 +15,7 @@ export function useCustomStyle(screenBg: string) {
         previewCard: {
           minHeight: vs(148),
           borderWidth: 1,
-          borderRadius: ms(14),
+          borderRadius: ms(8),
           marginBottom: vs(12),
           overflow: 'hidden',
           alignItems: 'center',

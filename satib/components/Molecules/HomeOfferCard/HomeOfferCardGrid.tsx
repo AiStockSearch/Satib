@@ -1,25 +1,23 @@
-import React, { memo, useMemo } from 'react';
-import type { ImageSourcePropType } from 'react-native';
-import { Pressable, StyleSheet, View } from 'react-native';
-import { SymbolView } from 'expo-symbols';
-import { useTheme } from '@shopify/restyle';
 import { AppImage } from '@/components/Molecules/AppImage';
 import { ListingPromoPill } from '@/components/Molecules/ListingPromoPill';
 import { Typography } from '@/components/Typography';
 import type { HomeSectionItem } from '@/screens/Home/Home.types';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
+import { useTheme } from '@shopify/restyle';
+import { memo, useMemo } from 'react';
+import type { ImageSourcePropType } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { HOME_OFFER_CARD_GRID_MIN_HEIGHT } from './homeOfferCardGrid.constants';
+import { withRuntimeSafeBlock } from '@/core/runtime';
 import { deriveHomeOfferCardGridPromotionVm } from './homeOfferCardGridPresentation';
 import { HomeOfferPricePill } from './HomeOfferPricePill';
-import { withRuntimeSafeBlock } from '@/core/runtime';
+import { PressableLoveIsSvg } from './PressableLoveIsSvg';
 
 export type HomeOfferCardGridProps = {
   item: HomeSectionItem;
   onPress: () => void;
   testID: string;
-  /** Подпись для основной области карточки (цена + заголовок); иначе используется `item.title` (+ цена, если есть). */
   cardAccessibilityLabel?: string;
   isFavorite?: boolean;
   onPressFavorite?: () => void;
@@ -72,15 +70,6 @@ const HomeOfferCardGridBase = memo(function HomeOfferCardGrid({
     colors.homeOfferGridImagePlaceholderBg,
     promoVm.frameBorderColor,
   ]);
-
-  const heartSymbolStyles = useMemo(
-    () =>
-      StyleSheet.create({
-        sym: { opacity: 1 },
-        symPressed: { opacity: 0.65 },
-      }),
-    []
-  );
 
   const priceLine = useMemo(() => {
     return (item.priceText ?? '').trim();
@@ -159,27 +148,12 @@ const HomeOfferCardGridBase = memo(function HomeOfferCardGrid({
         </Pressable>
 
         {showFavoriteHeart ? (
-          <Pressable
-            accessibilityRole='button'
-            accessibilityLabel={favoriteA11yLabel}
-            hitSlop={ms(6)}
-            onPress={onPressFavorite}
-            style={styles.favoriteButton}
-            testID={`${testID}-favorite`}
-          >
-            {({ pressed }) => (
-              <SymbolView
-                name={{
-                  ios: isFavorite ? 'heart.fill' : 'heart',
-                  android: isFavorite ? 'favorite' : 'favorite_border',
-                  web: isFavorite ? 'favorite' : 'favorite_border',
-                }}
-                size={s(18)}
-                tintColor={isFavorite ? colors.favoriteHeartLiked : colors.favoriteHeartHeaderOutline}
-                style={pressed ? heartSymbolStyles.symPressed : heartSymbolStyles.sym}
-              />
-            )}
-          </Pressable>
+          <PressableLoveIsSvg
+            favoriteA11yLabel={favoriteA11yLabel}
+            onPressFavorite={onPressFavorite}
+            testID={testID}
+            isFavorite={isFavorite}
+          />
         ) : null}
       </View>
     </View>
@@ -190,26 +164,26 @@ export const HomeOfferCardGrid = withRuntimeSafeBlock(HomeOfferCardGridBase, {
   blockName: 'HomeOfferCardGrid',
 });
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   cardGrid: {
     overflow: 'visible',
     borderRadius: s(5),
-    flex:1,
-    maxWidth:'50%',
+    flex: 1,
+    maxWidth: '50%',
   },
   outer: {
     marginHorizontal: s(5),
     marginBottom: vs(10),
     borderTopLeftRadius: s(8),
     borderTopRightRadius: s(8),
-    overflow:'hidden',
+    overflow: 'hidden',
   },
   imageSpacer: {
     height: vs(160),
     overflow: 'hidden',
     borderTopLeftRadius: s(8),
     borderTopRightRadius: s(8),
-    
+
   },
   imageFrame: {
     borderRadius: s(8),

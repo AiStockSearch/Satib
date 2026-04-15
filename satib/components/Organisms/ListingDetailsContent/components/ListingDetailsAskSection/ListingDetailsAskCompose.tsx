@@ -1,13 +1,13 @@
+import { useTheme } from '@shopify/restyle';
 import React, { memo, useCallback, useMemo, useRef, useState } from 'react';
 import type { TextInput as RNTextInput } from 'react-native';
-import { View } from 'react-native';
+import { Keyboard, View } from 'react-native';
 import { Pressable, TextInput } from 'react-native-gesture-handler';
-import { SymbolView } from 'expo-symbols';
-import { useTheme } from '@shopify/restyle';
 
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 
+import { SendBtn } from '@/screens/ChatDialog/components/ChatDialogComposer/ChatDialogComposer';
 import type { AskSellerSubmitOptions } from '../../ListingDetailsContent.types';
 import { createListingDetailsAskComposeStyles } from './ListingDetailsAskSection.styles';
 
@@ -39,6 +39,7 @@ export const ListingDetailsAskCompose = memo(function ListingDetailsAskCompose({
     const payload = questionInputValue.trim();
     try {
       await Promise.resolve(onSubmitQuestion(payload));
+      Keyboard.dismiss()
       setQuestionInputValue('');
     } catch {
       // Ошибку показывает connected-слой; текст остаётся в поле.
@@ -61,36 +62,42 @@ export const ListingDetailsAskCompose = memo(function ListingDetailsAskCompose({
   return (
     <>
       <Typography weight='bold' style={sectionTitleStyle}>{questionTitle}</Typography>
-      <Pressable style={styles.askInputWrap} onPress={focusQuestionInput}>
-        <TextInput
-          ref={
-            questionInputRef as unknown as React.Ref<
-              React.ComponentRef<typeof TextInput>
-            >
-          }
-          style={styles.askInput}
-          value={questionInputValue}
-          onChangeText={setQuestionInputValue}
-          multiline={true}
-          placeholder={inputPlaceholder}
-          placeholderTextColor={theme.colors.listingDetailsPlaceholder}
-          testID='listing-ask-seller-input'
-        />
-        <Pressable
-          onPress={handleSubmitQuestion}
-          style={({ pressed }) => [
-            styles.sendButton,
-            !hasMessage ? styles.sendButtonDisabled : undefined,
-            pressed && hasMessage ? styles.quickQuestionChipPressed : undefined,
-          ]}
-        >
-          <SymbolView
-            name={'paperplane.fill' as any}
-            size={18}
-            tintColor={hasMessage ? theme.colors.listingDetailsSendIconActive : theme.colors.listingDetailsSendIconMuted}
+      <View style={{ position: 'relative' }}>
+        <View style={styles.askInputWrap} onTouchStart={focusQuestionInput}>
+          <TextInput
+            ref={
+              questionInputRef as unknown as React.Ref<
+                React.ComponentRef<typeof TextInput>
+              >
+            }
+            style={[styles.askInput, {
+              marginRight: 38
+            }]}
+            value={questionInputValue}
+            onChangeText={setQuestionInputValue}
+            multiline={true}
+            placeholder={inputPlaceholder}
+            placeholderTextColor={theme.colors.listingDetailsPlaceholder}
+            testID='listing-ask-seller-input'
           />
-        </Pressable>
-      </Pressable>
+          <View style={{
+            position: 'absolute',
+            bottom: 20,
+            right: 1,
+            zIndex: 1000,
+            width: 50,
+            height: 50,
+            justifyContent: 'center',
+            alignItems: 'center'
+          }}>
+            <SendBtn
+              onPressSend={handleSubmitQuestion}
+              draftMessage={questionInputValue}
+            />
+          </View>
+        </View>
+      </View>
+
       <View style={styles.quickQuestionsRow}>
         {safeQuickQuestions.map((item, index) => (
           <Pressable

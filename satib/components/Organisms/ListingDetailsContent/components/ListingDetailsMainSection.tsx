@@ -15,6 +15,7 @@ type Props = {
   statusTags: string[];
   title: string;
   priceText: string;
+  sellerPhone:string|undefined;
   onPressCall: () => void;
   onPressChat: () => void;
 };
@@ -27,6 +28,7 @@ export const ListingDetailsMainSection = memo(function ListingDetailsMainSection
   priceText,
   onPressCall,
   onPressChat,
+  sellerPhone,
 }: Props) {
   const { i18n } = useLingui();
   const theme = useTheme<AppRestyleTheme>();
@@ -102,7 +104,7 @@ export const ListingDetailsMainSection = memo(function ListingDetailsMainSection
         </Typography>
       ) : null}
       <View style={styles.actionRow}>
-        <Pressable
+        {sellerPhone && <Pressable
           accessibilityRole='button'
           accessibilityLabel={callLabel}
           onPress={onPressCall}
@@ -118,7 +120,7 @@ export const ListingDetailsMainSection = memo(function ListingDetailsMainSection
           <Typography variant='body' weight='bold' style={styles.actionButtonLabelCall}>
             {callLabel}
           </Typography>
-        </Pressable>
+        </Pressable>}
         <Pressable
           accessibilityRole='button'
           accessibilityLabel={chatLabel}

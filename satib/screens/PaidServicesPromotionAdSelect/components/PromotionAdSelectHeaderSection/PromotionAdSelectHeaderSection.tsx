@@ -42,6 +42,7 @@ export const PromotionAdSelectHeaderSection = memo(function PromotionAdSelectHea
         <PaidServicesPromotionStepper
           step1Subtitle={props.stepSubtitle}
           testID='paid-services-ad-select-stepper'
+          active={[true,true]}
         />
       </View>
 

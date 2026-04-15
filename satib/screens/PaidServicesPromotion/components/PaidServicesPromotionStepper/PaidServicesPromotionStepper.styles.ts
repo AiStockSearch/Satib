@@ -12,45 +12,40 @@ export function createPaidServicesPromotionStepperStyles(colors: AppRestyleTheme
   return StyleSheet.create({
     row: {
       flexDirection: 'row',
-      alignItems: 'flex-start',
+      justifyContent: 'flex-start',
       marginBottom: vs(16),
+      alignItems: 'center',
     },
     step1Column: {
-      alignItems: 'center',
-      width: s(112),
-      flexShrink: 0,
+      width: 40,
+      height: 40,
     },
     step2Column: {
-      alignItems: 'center',
-      width: s(40),
-      flexShrink: 0,
-      paddingTop: 0,
+      width: 40,
+      height: 40,
     },
     circleActive: {
-      width: CIRCLE,
-      height: CIRCLE,
-      borderRadius: CIRCLE / 2,
-      backgroundColor: colors.iconBackgroundDark,
-      alignItems: 'center',
+      flex: 1,
       justifyContent: 'center',
+      alignItems: 'center',
+      borderRadius: 9999,
+      backgroundColor: '#969DA3',
+      position: 'relative'
     },
     circleActiveText: {
       color: colors.foregroundContrasting,
-      fontSize: ms(14),
-      fontWeight: '700',
+      fontSize: ms(18),
     },
     circleIdle: {
       width: CIRCLE,
       height: CIRCLE,
       borderRadius: CIRCLE / 2,
-      backgroundColor: colors.borderSubtle,
+      backgroundColor: '#e4e4e4',
       alignItems: 'center',
       justifyContent: 'center',
     },
     circleIdleText: {
       color: colors.foregroundSubdued,
-      fontSize: ms(14),
-      fontWeight: '600',
     },
     step1Subtitle: {
       marginTop: vs(8),
@@ -60,7 +55,7 @@ export function createPaidServicesPromotionStepperStyles(colors: AppRestyleTheme
       lineHeight: vs(18),
     },
     trackWrap: {
-      flex: 1,
+      // flex: 1,
       height: CIRCLE,
       justifyContent: 'flex-start',
       paddingTop: TRACK_VERTICAL_OFFSET,
@@ -70,15 +65,17 @@ export function createPaidServicesPromotionStepperStyles(colors: AppRestyleTheme
     trackLineRow: {
       flexDirection: 'row',
       height: TRACK_HEIGHT,
-      width: '100%',
+      width: '60%',
+      minWidth: vs(92),
+      marginHorizontal: vs(12)
     },
     trackDone: {
-      flex: 1,
+      flex: 0.4,
       height: TRACK_HEIGHT,
       backgroundColor: colors.foregroundRegular,
     },
     trackTodo: {
-      flex: 1,
+      flex: 0.6,
       height: TRACK_HEIGHT,
       backgroundColor: colors.borderSubtle,
     },

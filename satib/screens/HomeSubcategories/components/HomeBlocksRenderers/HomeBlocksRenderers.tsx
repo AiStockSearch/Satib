@@ -10,11 +10,10 @@ import { HomeSubcategoriesAnimatedBlockConnected } from '@/components/Organisms/
 import { Typography } from '@/components/Typography';
 import { HOME_HEADER_CHROME_FG } from '@/constants/homeHeaderChrome';
 import { createResilientShellRenderer } from '@/screens/_shared/createResilientShellRenderer';
-import React from 'react';
-import { Pressable, View } from 'react-native';
-import { vs } from 'react-native-size-matters';
+import { ms, vs } from '@/utils/scale';
+import { View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
-import { SymbolView } from 'expo-symbols';
+import { t } from '@lingui/macro';
 
 import { homeSectionRowKey } from '../../HomeSubcategories.types';
 import { HOME_BLOCK_IDS, type HomeBlockKind } from '../../homeBlocksConfig';
@@ -22,6 +21,7 @@ import { homeBlocksRenderersStyles } from './HomeBlocksRenderers.styles';
 import type { CreateHomeBlocksRenderersParams, SubcategoriesHeaderChrome } from './HomeBlocksRenderers.types';
 import { SortToolbarActiveDot } from './SortToolbarActiveDot';
 import { filterSvg, sortSvg } from './sortSvg';
+import { HomeSectionHeader } from '@/components/Molecules/HomeSectionHeader';
 
 const DEFAULT_SUBCATEGORIES_HEADER_CHROME: SubcategoriesHeaderChrome = {
   backIconTint: '#000000',
@@ -78,30 +78,47 @@ export function createHomeBlocksRenderers({
       : () => null;
 
   return {
-    subcategories: () => (
-      <View>
-        <View style={homeBlocksRenderersStyles.subcategoriesHeaderRow}>
-            <View style={homeBlocksRenderersStyles.subcategoriesTitleWrap}>
-              <Typography
-                variant='title'
-                weight='semibold'
-                style={[
-                  homeBlocksRenderersStyles.subcategoriesHeading,
-                  { color: subcategoriesHeaderChrome.titleColor },
-                ]}
-              >
-                {subcategoriesSectionTitle}
-              </Typography>
+    subcategories: () => {
+      if (vm.categories.length === 0) {
+        return (
+          <View style={{paddingTop:20}}>
+            <HomeSectionHeader title={subcategoriesSectionTitle} />
+            <View style={{height:vs(90),justifyContent:'center',alignItems:'center'}}>
+            <Typography
+                  variant='title'
+                  weight='regular'
+                  style={[
+                    { color:'#242424',fontSize:ms(16),lineHeight:ms(16) },
+                  ]}
+                >
+                  {t`Дополнительные`}
+                </Typography>
+                <Typography
+                  variant='title'
+                  weight='regular'
+                  style={[
+                    { color:'#242424',fontSize:ms(16),lineHeight:ms(16) },
+                  ]}
+                >
+                  {t`каталоги отсутсвуют`}
+                </Typography>
             </View>
+          </View>
+
+        )
+      }
+      return (
+        <View style={{paddingTop:20}}>
+                      <HomeSectionHeader title={subcategoriesSectionTitle} />
+          <HomeSubcategoriesAnimatedBlockConnected
+            categories={vm.categories}
+            status={status.subcategories}
+            onPressCategory={onPressCategory}
+            loaderColor={HOME_HEADER_CHROME_FG}
+          />
         </View>
-        <HomeSubcategoriesAnimatedBlockConnected
-          categories={vm.categories}
-          status={status.subcategories}
-          onPressCategory={onPressCategory}
-          loaderColor={HOME_HEADER_CHROME_FG}
-        />
-      </View>
-    ),
+      )
+    },
     accordion: accordionRenderer,
     featured: createResilientShellRenderer({
       blockId: HOME_BLOCK_IDS.featured,

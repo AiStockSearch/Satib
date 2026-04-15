@@ -136,6 +136,7 @@ export type ListingDetailsContentProps = {
   /** Есть валидные координаты для открытия карты. */
   hasListingCoordinates: boolean;
   onPressCall: () => void;
+  sellerPhone:string|undefined;
   onPressChat: () => void;
   onPressOpenMap: () => void;
   onPressEditLocation?: () => void;

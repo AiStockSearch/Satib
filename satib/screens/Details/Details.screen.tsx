@@ -15,6 +15,7 @@ export const DetailsView = memo(function DetailsView({
   isFavorite,
   vm,
   listingChrome,
+  sellerPhone,
   listingDetailsUiCopy,
   listingMetaLine,
   detailsOverlayMode,
@@ -112,6 +113,7 @@ export const DetailsView = memo(function DetailsView({
               listingDetailsUiCopy={listingDetailsUiCopy}
               statusTags={vm.statusTags}
               title={vm.title}
+              sellerPhone={sellerPhone}
               priceText={vm.priceText}
               locationAddressLine={locationAddressLine}
               hasListingCoordinates={hasListingCoordinates}

@@ -73,6 +73,7 @@ const ListingDetailsContentBase = memo(function ListingDetailsContent({
   similarFavoriteRemoveA11yLabel,
   similarReadOnly,
   images,
+  sellerPhone,
   onActiveImageChange,
   activeImageIndex,
   footerComponent,
@@ -136,6 +137,7 @@ const ListingDetailsContentBase = memo(function ListingDetailsContent({
               callLabel={u.mainCallLabel}
               chatLabel={u.mainChatLabel}
               statusTags={statusTags}
+              sellerPhone={sellerPhone}
               title={title}
               priceText={priceText}
               onPressCall={onPressCall}
@@ -210,6 +212,7 @@ const ListingDetailsContentBase = memo(function ListingDetailsContent({
               lastSeenMissing={u.sellerLastSeenMissing}
               replyMissing={u.sellerReplyMissing}
               seller={seller}
+              
               onPressSeller={onPressSeller}
               onPressReviews={onPressSellerReviews}
               headerAction={
@@ -267,6 +270,7 @@ const ListingDetailsContentBase = memo(function ListingDetailsContent({
   }, [
     i18n.locale,
     activeImageIndex,
+    sellerPhone,
     askReadOnlyHint,
     characteristics,
     description,

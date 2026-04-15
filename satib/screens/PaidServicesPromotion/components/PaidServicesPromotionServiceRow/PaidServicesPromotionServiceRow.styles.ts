@@ -29,7 +29,6 @@ export function createPaidServicesPromotionServiceRowStyles(paint: PaidServicesP
       width: s(36),
       height: s(36),
       borderRadius: ms(10),
-      backgroundColor: paint.iconBoxBackgroundColor,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -46,7 +45,8 @@ export function createPaidServicesPromotionServiceRowStyles(paint: PaidServicesP
     titleFlex: {
       flexShrink: 1,
       fontSize: ms(14),
-      lineHeight: vs(14),
+      lineHeight: vs(15),
+      color:'#232325'
     },
     titleText: {
       color: paint.titleColor,
@@ -64,10 +64,9 @@ export function createPaidServicesPromotionServiceRowStyles(paint: PaidServicesP
     },
     price: {
       marginTop: vs(2),
-      color: paint.priceColor,
+      color:'#232325',
       fontSize: ms(16),
-      lineHeight: vs(16),
-
+      lineHeight: vs(18),
     },
     switchWrap: {
       paddingTop: vs(2),

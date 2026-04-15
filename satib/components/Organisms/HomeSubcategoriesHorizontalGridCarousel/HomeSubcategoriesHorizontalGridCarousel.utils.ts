@@ -1,7 +1,7 @@
 import type { HomeCategory } from '@/screens/Home/Home.types';
 import { s, vs } from '@/utils/scale';
 
-export const SUBCATEGORIES_GRID_COLS = 2;
+export const SUBCATEGORIES_GRID_COLS = 1;
 export const SUBCATEGORIES_GRID_ROWS = 2;
 export const SUBCATEGORIES_ITEMS_PER_PAGE = SUBCATEGORIES_GRID_COLS * SUBCATEGORIES_GRID_ROWS;
 export const SUBCATEGORIES_CARD_HEIGHT = s(96);
@@ -27,16 +27,19 @@ const SUBCATEGORIES_GRID_SINGLE_ROW_HEIGHT = SUBCATEGORIES_CARD_HEIGHT + SUBCATE
 export const SUBCATEGORIES_CAROUSEL_SINGLE_HEIGHT = SUBCATEGORIES_GRID_SINGLE_ROW_HEIGHT + SUBCATEGORIES_CAROUSEL_SCROLL_BOTTOM_PADDING;
 export const SUBCATEGORIES_CAROUSEL_MIN_HEIGHT = SUBCATEGORIES_GRID_DOUBLE_ROWS_HEIGHT + SUBCATEGORIES_CAROUSEL_SCROLL_BOTTOM_PADDING;
 
-export function chunk<T>(arr: T[], size: number): T[][] {
-  const pages: T[][] = [];
-  for (let i = 0; i < arr.length; i += size) pages.push(arr.slice(i, i + size));
-  return pages;
+export function chunk(arr: HomeCategory[]): HomeCategory[][] {
+  arr.sort((a,b)=>a.label.localeCompare(b.label))
+  const firstSlice=arr.slice(0,Math.round(arr.length/2))
+  const tailSlice=arr.slice(Math.round(arr.length/2))
+
+  return firstSlice.reduce((old:HomeCategory[][],item:HomeCategory,index:number)=>{
+      let newArr=[]
+      newArr.push(item)
+      tailSlice[index] && newArr.push(tailSlice[index])
+      return [...old,newArr]
+  },[])
 }
 
-/**
- * Разбивка на 2 строки: заполняем первый ряд до `SUBCATEGORIES_GRID_COLS`,
- * затем остаток во второй.
- */
 export function splitPageIntoRows(page: HomeCategory[]): [HomeCategory[], HomeCategory[]] {
   const row0 = page.slice(0, SUBCATEGORIES_GRID_COLS);
   const row1 = page.slice(SUBCATEGORIES_GRID_COLS, SUBCATEGORIES_GRID_COLS * SUBCATEGORIES_GRID_ROWS);

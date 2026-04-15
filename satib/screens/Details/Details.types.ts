@@ -142,6 +142,7 @@ export type UseDetailsScreenDataResult = {
 export type DetailsViewProps = {
   isFavorite: boolean;
   vm: DetailsViewModel;
+  sellerPhone?:string;
   listingChrome: DetailsListingChromeCopy;
   listingDetailsUiCopy: ListingDetailsUiCopy;
   listingMetaLine: string;

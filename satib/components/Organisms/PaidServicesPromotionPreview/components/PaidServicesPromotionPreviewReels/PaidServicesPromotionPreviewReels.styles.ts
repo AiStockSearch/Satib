@@ -14,14 +14,14 @@ export type PaidServicesPromotionPreviewReelsPaint = {
 export function createPaidServicesPromotionPreviewReelsStyles(paint: PaidServicesPromotionPreviewReelsPaint) {
   return StyleSheet.create({
     root: {
-      width: '100%',
-      aspectRatio: 9 / 16,
-      borderRadius: ms(14),
-      overflow: 'hidden',
-      backgroundColor: paint.avatarFallbackBg,
+      height: vs(242),
+      width: vs(190),
+      position:'relative',
+      overflow:'hidden'
     },
     image: {
-      ...StyleSheet.absoluteFillObject,
+      height: vs(242),
+      width: vs(190),
     },
     urgentBadge: {
       position: 'absolute',
@@ -60,13 +60,15 @@ export function createPaidServicesPromotionPreviewReelsStyles(paint: PaidService
       right: 0,
       bottom: 0,
       paddingHorizontal: s(10),
-      paddingTop: vs(16),
-      paddingBottom: vs(10),
-      backgroundColor: paint.scrimBackgroundColor,
+      // paddingTop: vs(16),
+      // paddingBottom: vs(10),
+      backgroundColor: '#ededed',
+      paddingVertical:6
+
     },
     bottomRow: {
       flexDirection: 'row',
-      alignItems: 'flex-end',
+      alignItems: 'center',
       gap: s(10),
     },
     avatar: {
@@ -90,19 +92,20 @@ export function createPaidServicesPromotionPreviewReelsStyles(paint: PaidService
       gap: vs(4),
     },
     username: {
-      color: paint.onImageText,
+      color: paint.urgentBadgeText,
       fontSize: ms(13),
       lineHeight: vs(16),
     },
     date: {
-      color: paint.onImageText,
+      color: paint.urgentBadgeText,
       fontSize: ms(11),
       lineHeight: vs(14),
     },
     description: {
-      color: paint.onImageText,
-      fontSize: ms(12),
-      lineHeight: vs(16),
+      color: paint.urgentBadgeText,
+      fontSize: ms(13),
+      lineHeight: vs(13),
+
     },
   });
 }

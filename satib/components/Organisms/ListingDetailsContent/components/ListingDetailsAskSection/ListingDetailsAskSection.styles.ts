@@ -39,6 +39,7 @@ export function createListingDetailsAskComposeStyles(theme: AppRestyleTheme['col
       alignItems: 'flex-start',
       paddingHorizontal: s(12),
       paddingTop: vs(12),
+      paddingBottom: vs(12),
     },
     askInput: { flex: 1, fontSize: 16, color: theme.listingDetailsTextPrimary },
     sendButton: { width: s(30), alignItems: 'center', justifyContent: 'center', marginTop: vs(2) },
