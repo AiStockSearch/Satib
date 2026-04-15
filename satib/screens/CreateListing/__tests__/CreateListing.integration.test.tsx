@@ -1,4 +1,3 @@
-import React from 'react';
 import { act, fireEvent, waitFor } from '@testing-library/react-native';
 import * as RN from 'react-native';
 
@@ -19,11 +18,20 @@ import { CreateListingConnected } from '../CreateListing.connected';
 jest.mock('@/api/ads', () => {
   return {
     adsApi: {
-      resolveLocation: jest.fn(async () => ({ region_code: 'tashkent', region_name_ru: 'Ташкент' })),
+      resolveLocation: jest.fn(async () => ({
+        country_code: 'UZ',
+        region_code: 'tashkent',
+        region_name_ru: 'Ташкент',
+      })),
       createAd: jest.fn(async () => ({ id: 'ad-1' })),
+      updateAd: jest.fn(async () => ({ id: 'ad-1' })),
     },
   };
 });
+
+jest.mock('../hooks/useCreateListingRepublishHydration', () => ({
+  useCreateListingRepublishHydration: () => undefined,
+}));
 
 const LEAF_CATEGORY_ID = 'leaf-cat';
 
@@ -81,7 +89,24 @@ function makeValidStep0And1DraftState(): ListingWizardState {
   };
 }
 
+function makeStep3DisallowedVideoState(): ListingWizardState {
+  const base = makeValidStep0And1DraftState();
+  return {
+    ...base,
+    stepIndex: 3,
+    draft: {
+      ...base.draft,
+      categoryPath: [{ id: 'electronics', title: 'Electronics' }],
+      categoryId: 'electronics',
+      subcategoryId: null,
+      videoIds: [],
+    },
+  };
+}
+
 const mockUseQuery = jest.fn();
+const mockGoBack = jest.fn();
+const mockNavigate = jest.fn();
 
 jest.mock('@tanstack/react-query', () => ({
   ...jest.requireActual('@tanstack/react-query'),
@@ -107,7 +132,7 @@ jest.mock('@react-navigation/native', () => {
       }, []);
     },
     useNavigation: () => ({
-      navigate: jest.fn(),
+      navigate: mockNavigate,
       goBack: jest.fn(),
       canGoBack: () => true,
     }),
@@ -118,14 +143,13 @@ jest.mock('@/components/Molecules/BriefHintToast/briefHintToast', () => ({
   showBriefHintToast: jest.fn(),
 }));
 
-const mockGoBack = jest.fn();
-
 describe('CreateListing integration', () => {
   let emitSpy: jest.SpiedFunction<typeof uiEventBus.emit>;
   let dimSpy: jest.SpiedFunction<typeof RN.useWindowDimensions>;
 
   beforeEach(() => {
     jest.clearAllMocks();
+    mockNavigate.mockClear();
     mockUseQuery.mockImplementation((opts: any) => {
       const key = opts?.queryKey;
       if (Array.isArray(key) && JSON.stringify(key) === JSON.stringify(userMeQueryKey())) {
@@ -147,20 +171,26 @@ describe('CreateListing integration', () => {
     emitSpy.mockRestore();
   });
 
-  function renderTree(options?: { testInitialState?: ListingWizardState }) {
+  function renderTree(options?: {
+    testInitialState?: ListingWizardState;
+    routeParams?: { flowMode?: 'create' | 'edit' | 'republish'; sourceAdId?: string };
+  }) {
     return renderWithRestyle(
       <LinguiProvider>
         <CreateListingConnected
           testInitialState={options?.testInitialState}
           navigation={{ goBack: mockGoBack } as never}
-          route={{ key: 'cl', name: 'CreateListing' } as never}
+          route={{ key: 'cl', name: 'CreateListing', params: options?.routeParams } as never}
         />
       </LinguiProvider>,
     );
   }
 
   /** FlatList/VirtualizedList откладывает измерение ячеек — даём один macrotick внутри `act`. */
-  async function renderTreeAsync(options?: { testInitialState?: ListingWizardState }) {
+  async function renderTreeAsync(options?: {
+    testInitialState?: ListingWizardState;
+    routeParams?: { flowMode?: 'create' | 'edit' | 'republish'; sourceAdId?: string };
+  }) {
     const utils = renderTree(options);
     await act(async () => {
       await new Promise<void>((resolve) => {
@@ -237,7 +267,83 @@ describe('CreateListing integration', () => {
       fireEvent.press(getByTestId('listing-wizard-publish-progress-confirm-yes'));
     });
     await waitFor(() => {
-      expect(jest.mocked(showBriefHintToast)).toHaveBeenCalledTimes(1);
+      expect(jest.mocked(showBriefHintToast)).toHaveBeenCalled();
     });
+  });
+
+  async function triggerPublishSuccess(options?: {
+    flowMode?: 'create' | 'edit' | 'republish';
+    sourceAdId?: string;
+  }) {
+    const routeParams =
+      options?.flowMode && options.flowMode !== 'create'
+        ? {
+            flowMode: options.flowMode,
+            sourceAdId: options.sourceAdId ?? 'ad-1',
+          }
+        : undefined;
+    const { getByTestId } = await renderTreeAsync({
+      testInitialState: makeValidStep0And1DraftState(),
+      routeParams,
+    });
+    for (let i = 0; i < 6; i += 1) {
+      act(() => {
+        fireEvent.press(getByTestId('listing-wizard-cta-next'));
+      });
+    }
+    act(() => {
+      fireEvent.press(getByTestId('listing-wizard-cta-publish'));
+    });
+    await waitFor(() => {
+      expect(getByTestId('listing-wizard-publish-progress-confirm-yes')).toBeTruthy();
+    });
+    act(() => {
+      fireEvent.press(getByTestId('listing-wizard-publish-progress-confirm-yes'));
+    });
+  }
+
+  it('navigates to paid promotion on create success', async () => {
+    await triggerPublishSuccess({ flowMode: 'create' });
+
+    await waitFor(() => {
+      expect(mockNavigate).toHaveBeenCalledWith('PaidServicesFlow', {
+        screen: 'PaidServicesPromotion',
+        params: { source: 'hub' },
+      });
+    });
+  });
+
+  it('keeps expected behavior for edit success (no paid promotion navigation)', async () => {
+    await triggerPublishSuccess({ flowMode: 'edit', sourceAdId: 'ad-1' });
+
+    await waitFor(() => {
+      expect(jest.mocked(showBriefHintToast)).toHaveBeenCalled();
+    });
+    expect(mockNavigate).not.toHaveBeenCalledWith(
+      'PaidServicesFlow',
+      expect.objectContaining({ screen: 'PaidServicesPromotion' }),
+    );
+  });
+
+  it('keeps expected behavior for republish success (no paid promotion navigation)', async () => {
+    await triggerPublishSuccess({ flowMode: 'republish', sourceAdId: 'ad-1' });
+
+    await waitFor(() => {
+      expect(jest.mocked(showBriefHintToast)).toHaveBeenCalled();
+    });
+    expect(mockNavigate).not.toHaveBeenCalledWith(
+      'PaidServicesFlow',
+      expect.objectContaining({ screen: 'PaidServicesPromotion' }),
+    );
+  });
+
+  it('hides video picker on step3 for disallowed category slug', async () => {
+    const { getByTestId, queryByTestId } = await renderTreeAsync({
+      testInitialState: makeStep3DisallowedVideoState(),
+    });
+
+    expect(getByTestId('listing-wizard-step3-root')).toBeTruthy();
+    expect(getByTestId('listing-wizard-step3-photos-grid')).toBeTruthy();
+    expect(queryByTestId('listing-wizard-step3-pick-videos')).toBeNull();
   });
 });

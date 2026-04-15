@@ -4,6 +4,19 @@ import { fireEvent, render } from '@testing-library/react-native';
 import { PriceContactsWizard } from '../components/PriceContactsWizard/connected';
 
 describe('PriceContactsWizard', () => {
+  const buildCopyFixture = () => ({
+    priceTabLabel: 'Цена',
+    freeTabLabel: 'Бесплатно',
+    exchangeTabLabel: 'Обмен',
+    priceLabel: 'Цена за 1 шт',
+    pricePlaceholder: '0',
+    currencyLabel: 'Валюта',
+    currencyOptions: { UZS: 'сум', TJS: 'сомони', USD: 'доллар' },
+    negotiableLabel: 'Договорная',
+    contactPhoneLabel: 'Телефон',
+    contactPhonePlaceholder: '+998…',
+  });
+
   it('calls onChangeMode when user switches tabs', () => {
     const onChangeMode = jest.fn();
 
@@ -11,6 +24,7 @@ describe('PriceContactsWizard', () => {
       <PriceContactsWizard
         mode="price"
         priceAmount="300000"
+        priceCurrency="UZS"
         negotiable={false}
         exchangePossible={false}
         contactPhone=""
@@ -18,17 +32,7 @@ describe('PriceContactsWizard', () => {
         onChangePriceAmount={() => undefined}
         onToggleNegotiable={() => undefined}
         onChangeContactPhone={() => undefined}
-        copy={{
-          priceTabLabel: 'Цена',
-          freeTabLabel: 'Бесплатно',
-          exchangeTabLabel: 'Обмен',
-          priceLabel: 'Цена за 1 шт',
-          pricePlaceholder: '0',
-          currencySuffix: 'сум',
-          negotiableLabel: 'Договорная',
-          contactPhoneLabel: 'Телефон',
-          contactPhonePlaceholder: '+998…',
-        }}
+        copy={buildCopyFixture()}
       />,
     );
 
@@ -46,6 +50,7 @@ describe('PriceContactsWizard', () => {
       <PriceContactsWizard
         mode="price"
         priceAmount=""
+        priceCurrency="UZS"
         negotiable={false}
         exchangePossible={false}
         contactPhone=""
@@ -53,17 +58,7 @@ describe('PriceContactsWizard', () => {
         onChangePriceAmount={() => undefined}
         onToggleNegotiable={onToggleNegotiable}
         onChangeContactPhone={() => undefined}
-        copy={{
-          priceTabLabel: 'Цена',
-          freeTabLabel: 'Бесплатно',
-          exchangeTabLabel: 'Обмен',
-          priceLabel: 'Цена за 1 шт',
-          pricePlaceholder: '0',
-          currencySuffix: 'сум',
-          negotiableLabel: 'Договорная',
-          contactPhoneLabel: 'Телефон',
-          contactPhonePlaceholder: '+998…',
-        }}
+        copy={buildCopyFixture()}
       />,
     );
 
@@ -72,22 +67,13 @@ describe('PriceContactsWizard', () => {
   });
 
   it('hides negotiable toggle for free and exchange modes', () => {
-    const baseCopy = {
-      priceTabLabel: 'Цена',
-      freeTabLabel: 'Бесплатно',
-      exchangeTabLabel: 'Обмен',
-      priceLabel: 'Цена за 1 шт',
-      pricePlaceholder: '0',
-      currencySuffix: 'сум',
-      negotiableLabel: 'Договорная цена',
-      contactPhoneLabel: 'Телефон',
-      contactPhonePlaceholder: '+998…',
-    };
+    const baseCopy = { ...buildCopyFixture(), negotiableLabel: 'Договорная цена' };
 
     const free = render(
       <PriceContactsWizard
         mode="free"
         priceAmount=""
+        priceCurrency="UZS"
         negotiable={false}
         exchangePossible={false}
         contactPhone=""
@@ -104,6 +90,7 @@ describe('PriceContactsWizard', () => {
       <PriceContactsWizard
         mode="exchange"
         priceAmount=""
+        priceCurrency="UZS"
         negotiable={false}
         exchangePossible={true}
         contactPhone=""
@@ -115,6 +102,57 @@ describe('PriceContactsWizard', () => {
       />,
     );
     expect(exchange.queryByTestId('listing-wizard-step5-negotiable-row')).toBeNull();
+  });
+
+  it('changes currency when user presses currency tab', () => {
+    const onChangePriceCurrency = jest.fn();
+    const r = render(
+      <PriceContactsWizard
+        mode="price"
+        priceAmount="300000"
+        priceCurrency="UZS"
+        negotiable={false}
+        exchangePossible={false}
+        contactPhone=""
+        onChangeMode={() => undefined}
+        onChangePriceAmount={() => undefined}
+        onChangePriceCurrency={onChangePriceCurrency}
+        onToggleNegotiable={() => undefined}
+        onChangeContactPhone={() => undefined}
+        copy={buildCopyFixture()}
+      />,
+    );
+
+    fireEvent.press(r.getByTestId('listing-wizard-step5-currency-USD'));
+    expect(onChangePriceCurrency).toHaveBeenCalledWith('USD');
+  });
+
+  it('renders currency tabs from copy.currencyOptions labels', () => {
+    const copy = {
+      ...buildCopyFixture(),
+      currencyOptions: { UZS: 'som', TJS: 'somoni', USD: 'dollar' },
+    };
+
+    const r = render(
+      <PriceContactsWizard
+        mode="price"
+        priceAmount="100"
+        priceCurrency="UZS"
+        negotiable={false}
+        exchangePossible={false}
+        contactPhone=""
+        onChangeMode={() => undefined}
+        onChangePriceAmount={() => undefined}
+        onChangePriceCurrency={() => undefined}
+        onToggleNegotiable={() => undefined}
+        onChangeContactPhone={() => undefined}
+        copy={copy}
+      />,
+    );
+
+    expect(r.getByText('som')).toBeTruthy();
+    expect(r.getByText('somoni')).toBeTruthy();
+    expect(r.getByText('dollar')).toBeTruthy();
   });
 });
 

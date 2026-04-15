@@ -2,13 +2,35 @@ import React from 'react';
 import { act, renderHook } from '@testing-library/react-native';
 
 import { CreateListingFlowProvider } from '../flow/CreateListingFlowProvider';
-import type { ListingWizardState } from '@/features/listing-wizard';
+import { ListingWizardProvider, type ListingWizardState } from '@/features/listing-wizard';
 import { createLocalMediaItem, initialListingWizardState } from '@/features/listing-wizard';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 
 import type { RunListingAdPersistPhaseInput } from '../domain';
 
 import { computeRetryPublishMerge, usePublishListing } from '../hooks/usePublishListing';
+
+const mockShowBriefHintToast = jest.fn();
+const mockNavigation = {
+  goBack: jest.fn(),
+  navigate: jest.fn(),
+};
+
+jest.mock('@react-navigation/native', () => {
+  const actual = jest.requireActual('@react-navigation/native');
+  return {
+    ...actual,
+    useNavigation: () => mockNavigation,
+  };
+});
+
+jest.mock('@/components/Molecules/BriefHintToast/briefHintToast', () => ({
+  showBriefHintToast: (...args: unknown[]) => mockShowBriefHintToast(...args),
+}));
+
+jest.mock('@/hooks/useSatibRuntimeSettings', () => ({
+  useSatibRuntimeSettings: () => ({ locale: 'ru' }),
+}));
 
 function makeStateWithMedia(): ListingWizardState {
   const p1 = createLocalMediaItem({ kind: 'photo', localUri: 'file://p1.jpg', meta: { kind: 'photo', uri: 'file://p1.jpg' } });
@@ -20,6 +42,8 @@ function makeStateWithMedia(): ListingWizardState {
     stepIndex: 6,
     draft: {
       ...initialListingWizardState.draft,
+      categoryId: 'auto',
+      categoryPath: [{ id: 'auto', title: 'Auto' }],
       photoIds: [p1.id, p2.id, p3.id],
       videoIds: [v1.id],
       mediaById: {
@@ -29,6 +53,26 @@ function makeStateWithMedia(): ListingWizardState {
         [v1.id]: v1,
       },
     },
+  };
+}
+
+function createWrapper({
+  state,
+  flowMode = 'create',
+  sourceAdId = null,
+}: {
+  state: ListingWizardState;
+  flowMode?: 'create' | 'edit';
+  sourceAdId?: string | null;
+}) {
+  return function Wrapper({ children }: { children: React.ReactNode }) {
+    return (
+      <LinguiProvider>
+        <CreateListingFlowProvider flowMode={flowMode} sourceAdId={sourceAdId}>
+          <ListingWizardProvider initialState={state}>{children}</ListingWizardProvider>
+        </CreateListingFlowProvider>
+      </LinguiProvider>
+    );
   };
 }
 
@@ -81,6 +125,10 @@ describe('computeRetryPublishMerge', () => {
 });
 
 describe('usePublishListing', () => {
+  beforeEach(() => {
+    mockShowBriefHintToast.mockReset();
+  });
+
   it('does not keep stale failed media for next publish attempt', async () => {
     let uploadPhase: 'fail-one' | 'ok' = 'fail-one';
     let persistFails = false;
@@ -95,11 +143,7 @@ describe('usePublishListing', () => {
     });
 
     const failedOnce = new Set([videoId]);
-    const wrapper = ({ children }: { children: React.ReactNode }) => (
-      <LinguiProvider>
-        <CreateListingFlowProvider initialWizardState={state}>{children}</CreateListingFlowProvider>
-      </LinguiProvider>
-    );
+    const wrapper = createWrapper({ state });
 
     const { result } = renderHook(
       () =>
@@ -146,11 +190,7 @@ describe('usePublishListing', () => {
     const photoId = state.draft.photoIds[0]!;
     const failedOnce = new Set([videoId]);
 
-    const wrapper = ({ children }: { children: React.ReactNode }) => (
-      <LinguiProvider>
-        <CreateListingFlowProvider initialWizardState={state}>{children}</CreateListingFlowProvider>
-      </LinguiProvider>
-    );
+    const wrapper = createWrapper({ state });
 
     const { result } = renderHook(
       () =>
@@ -202,11 +242,7 @@ describe('usePublishListing', () => {
     const videoId = state.draft.videoIds[0]!;
     const failedOnce = new Set([videoId]);
 
-    const wrapper = ({ children }: { children: React.ReactNode }) => (
-      <LinguiProvider>
-        <CreateListingFlowProvider initialWizardState={state}>{children}</CreateListingFlowProvider>
-      </LinguiProvider>
-    );
+    const wrapper = createWrapper({ state });
 
     const { result } = renderHook(
       () =>
@@ -246,6 +282,8 @@ describe('usePublishListing', () => {
       stepIndex: 6,
       draft: {
         ...initialListingWizardState.draft,
+        categoryId: 'auto',
+        categoryPath: [{ id: 'auto', title: 'Auto' }],
         photoIds: [p1.id],
         videoIds: [v1.id],
         mediaById: {
@@ -255,11 +293,7 @@ describe('usePublishListing', () => {
       },
     };
 
-    const wrapper = ({ children }: { children: React.ReactNode }) => (
-      <LinguiProvider>
-        <CreateListingFlowProvider initialWizardState={state}>{children}</CreateListingFlowProvider>
-      </LinguiProvider>
-    );
+    const wrapper = createWrapper({ state });
 
     const { result } = renderHook(
       () =>
@@ -316,11 +350,7 @@ describe('usePublishListing', () => {
       uploadBatchLog,
     }));
 
-    const wrapper = ({ children }: { children: React.ReactNode }) => (
-      <LinguiProvider>
-        <CreateListingFlowProvider initialWizardState={state}>{children}</CreateListingFlowProvider>
-      </LinguiProvider>
-    );
+    const wrapper = createWrapper({ state });
 
     const { result } = renderHook(
       () =>
@@ -372,11 +402,7 @@ describe('usePublishListing', () => {
       },
     };
 
-    const wrapper = ({ children }: { children: React.ReactNode }) => (
-      <LinguiProvider>
-        <CreateListingFlowProvider initialWizardState={state}>{children}</CreateListingFlowProvider>
-      </LinguiProvider>
-    );
+    const wrapper = createWrapper({ state });
 
     const { result } = renderHook(
       () =>
@@ -420,13 +446,7 @@ describe('usePublishListing', () => {
       },
     };
 
-    const wrapper = ({ children }: { children: React.ReactNode }) => (
-      <LinguiProvider>
-        <CreateListingFlowProvider flowMode="edit" sourceAdId="ad-src-42" initialWizardState={state}>
-          {children}
-        </CreateListingFlowProvider>
-      </LinguiProvider>
-    );
+    const wrapper = createWrapper({ state, flowMode: 'edit', sourceAdId: 'ad-src-42' });
 
     const { result } = renderHook(
       () =>
@@ -469,13 +489,7 @@ describe('usePublishListing', () => {
       },
     };
 
-    const wrapper = ({ children }: { children: React.ReactNode }) => (
-      <LinguiProvider>
-        <CreateListingFlowProvider flowMode="edit" sourceAdId="ad-src-42" initialWizardState={state}>
-          {children}
-        </CreateListingFlowProvider>
-      </LinguiProvider>
-    );
+    const wrapper = createWrapper({ state, flowMode: 'edit', sourceAdId: 'ad-src-42' });
 
     const { result } = renderHook(
       () =>
@@ -535,13 +549,7 @@ describe('usePublishListing', () => {
       uploadBatchLog: { totalCount: 2, uploadedCount: 1, failedCount: 1 },
     };
 
-    const wrapper = ({ children }: { children: React.ReactNode }) => (
-      <LinguiProvider>
-        <CreateListingFlowProvider flowMode="edit" sourceAdId="ad-partial-1" initialWizardState={state}>
-          {children}
-        </CreateListingFlowProvider>
-      </LinguiProvider>
-    );
+    const wrapper = createWrapper({ state, flowMode: 'edit', sourceAdId: 'ad-partial-1' });
 
     const { result } = renderHook(
       () =>
@@ -604,11 +612,7 @@ describe('usePublishListing', () => {
       uploadBatchLog: { totalCount: 2, uploadedCount: 1, failedCount: 1 },
     };
 
-    const wrapper = ({ children }: { children: React.ReactNode }) => (
-      <LinguiProvider>
-        <CreateListingFlowProvider initialWizardState={state}>{children}</CreateListingFlowProvider>
-      </LinguiProvider>
-    );
+    const wrapper = createWrapper({ state });
 
     const { result } = renderHook(
       () =>
@@ -627,6 +631,119 @@ describe('usePublishListing', () => {
     expect(runPersistPhase).toHaveBeenCalledTimes(0);
     expect(result.current.state.status).toBe('failed');
     expect(result.current.state.errorMessage).toBe('upload_failed');
+  });
+
+  it('blocks publish before upload when category policy disallows video', async () => {
+    const runPersistPhase = jest.fn(async (_input: RunListingAdPersistPhaseInput) => ({ kind: 'success' as const }));
+    const runListingAdMediaPhases = jest.fn(async () => ({
+      kind: 'success' as const,
+      mergedUploadedById: {},
+      publishMerge: { uploadedById: {}, failedById: {} },
+    }));
+    const state = makeStateWithMedia();
+    state.draft.categoryId = 'electronics';
+    state.draft.categoryPath = [{ id: 'electronics', title: 'Electronics' }];
+
+    const wrapper = createWrapper({ state });
+
+    const { result } = renderHook(
+      () =>
+        usePublishListing({
+          settings: { market: 'uz', locale: 'ru', versionById: 1, versionTree: '1' } as any,
+          uploadOne: async (item) => ({ serverId: `srv-${item.id}`, kind: item.kind }),
+          runListingAdMediaPhases,
+          runPersistPhase,
+        }),
+      { wrapper },
+    );
+
+    await act(async () => {
+      await result.current.publish();
+    });
+
+    expect(runListingAdMediaPhases).toHaveBeenCalledTimes(0);
+    expect(runPersistPhase).toHaveBeenCalledTimes(0);
+    expect(result.current.state.status).toBe('failed');
+    expect(result.current.state.errorMessage).toBe('video_not_allowed');
+    expect(mockShowBriefHintToast).toHaveBeenCalledWith('Для этой категории нельзя добавлять видео');
+  });
+
+  it('blocks publish before upload when video duration exceeds policy maxDurationSec', async () => {
+    const runPersistPhase = jest.fn(async (_input: RunListingAdPersistPhaseInput) => ({ kind: 'success' as const }));
+    const runListingAdMediaPhases = jest.fn(async () => ({
+      kind: 'success' as const,
+      mergedUploadedById: {},
+      publishMerge: { uploadedById: {}, failedById: {} },
+    }));
+    const state = makeStateWithMedia();
+    const videoId = state.draft.videoIds[0]!;
+    const video = state.draft.mediaById[videoId];
+    if (video) {
+      video.meta = { ...(video.meta ?? { kind: 'video', uri: video.localUri }), durationMs: 61_000 };
+    }
+
+    const wrapper = createWrapper({ state });
+
+    const { result } = renderHook(
+      () =>
+        usePublishListing({
+          settings: { market: 'uz', locale: 'ru', versionById: 1, versionTree: '1' } as any,
+          uploadOne: async (item) => ({ serverId: `srv-${item.id}`, kind: item.kind }),
+          runListingAdMediaPhases,
+          runPersistPhase,
+        }),
+      { wrapper },
+    );
+
+    await act(async () => {
+      await result.current.publish();
+    });
+
+    expect(runListingAdMediaPhases).toHaveBeenCalledTimes(0);
+    expect(runPersistPhase).toHaveBeenCalledTimes(0);
+    expect(result.current.state.status).toBe('failed');
+    expect(result.current.state.errorMessage).toBe('video_too_long');
+    expect(mockShowBriefHintToast).toHaveBeenCalledWith('Длительность видео не должна превышать 60 секунд');
+  });
+
+  it('blocks publish before upload when video count exceeds policy maxCount', async () => {
+    const runPersistPhase = jest.fn(async (_input: RunListingAdPersistPhaseInput) => ({ kind: 'success' as const }));
+    const runListingAdMediaPhases = jest.fn(async () => ({
+      kind: 'success' as const,
+      mergedUploadedById: {},
+      publishMerge: { uploadedById: {}, failedById: {} },
+    }));
+    const state = makeStateWithMedia();
+    const extraVideo = createLocalMediaItem({
+      kind: 'video',
+      localUri: 'file://v2.mp4',
+      meta: { kind: 'video', uri: 'file://v2.mp4', durationMs: 10_000 },
+    });
+    state.draft.videoIds = [...state.draft.videoIds, extraVideo.id];
+    state.draft.mediaById[extraVideo.id] = extraVideo;
+
+    const wrapper = createWrapper({ state });
+
+    const { result } = renderHook(
+      () =>
+        usePublishListing({
+          settings: { market: 'uz', locale: 'ru', versionById: 1, versionTree: '1' } as any,
+          uploadOne: async (item) => ({ serverId: `srv-${item.id}`, kind: item.kind }),
+          runListingAdMediaPhases,
+          runPersistPhase,
+        }),
+      { wrapper },
+    );
+
+    await act(async () => {
+      await result.current.publish();
+    });
+
+    expect(runListingAdMediaPhases).toHaveBeenCalledTimes(0);
+    expect(runPersistPhase).toHaveBeenCalledTimes(0);
+    expect(result.current.state.status).toBe('failed');
+    expect(result.current.state.errorMessage).toBe('video_limit_reached');
+    expect(mockShowBriefHintToast).toHaveBeenCalledWith('Можно добавить только одно видео');
   });
 });
 
