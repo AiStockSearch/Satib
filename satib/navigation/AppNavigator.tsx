@@ -42,6 +42,7 @@ import { MenuCategoryScreen } from '@/screens/MenuCategory';
 import { MenuSubcategoryScreen } from '@/screens/MenuSubcategory';
 import { PlaceholderScreen } from '@/screens/Placeholder';
 import { MenuLocationScreen } from '@/screens/MenuLocation';
+import { HelpScreen } from '@/screens/Help';
 const options = { headerShown: false };
 
 const Stack = createNativeStackNavigator<AppStackParamList>();
@@ -73,6 +74,7 @@ const SafePaidServicesFlowStack = makeSafeScreen(PaidServicesFlowStack, APP_ROUT
 const SafeMyWalletScreen = makeSafeScreen(MyWalletScreen, APP_ROUTER.MyWallet);
 const SafeChatsScreen = makeSafeScreen(ChatsScreen, APP_ROUTER.Chats);
 const SafeChatDialogScreen = makeSafeScreen(ChatDialogScreen, APP_ROUTER.ChatDialog);
+const SafeHelpScreen = makeSafeScreen(HelpScreen, APP_ROUTER.Help);
 const SafeHomeScreen = makeSafeScreen(HomeScreen, APP_ROUTER.HomeFeed);
 const SafeHomeSubcategoriesScreen = makeSafeScreen(HomeSubcategoriesScreen, APP_ROUTER.HomeSubcategories);
 const SafeCategoryFiltersScreen = makeSafeScreen(CategoryFiltersScreen, APP_ROUTER.CategoryFilters);
@@ -142,6 +144,7 @@ const ChatRouteStack = () => {
     <ChatStack.Navigator screenOptions={screenOptions}>
       <ChatStack.Screen name={APP_ROUTER.Chats} component={SafeChatsScreen} options={options} />
       <ChatStack.Screen name={APP_ROUTER.ChatDialog} component={SafeChatDialogScreen} options={options} />
+      <ChatStack.Screen name={APP_ROUTER.Help} component={SafeHelpScreen} options={options} />
     </ChatStack.Navigator>
   );
 };

@@ -25,21 +25,22 @@ function ChatsListCanvas({ children }: { children: React.ReactNode }) {
 }
 
 export default {
-  Default: () => <ChatSupportCard title='Служба поддержки' subtitle='Мы готовы Вам помочь 24/7' />,
+  Default: () => <ChatSupportCard title='Служба поддержки' subtitle='Мы готовы Вам помочь 24/7' onPress={() => {}} />,
   OnChatsListRow: () => (
     <ChatsListCanvas>
-      <ChatSupportCard title='Служба поддержки' subtitle='Мы готовы Вам помочь 24/7' />
+      <ChatSupportCard title='Служба поддержки' subtitle='Мы готовы Вам помочь 24/7' onPress={() => {}} />
     </ChatsListCanvas>
   ),
   LongCopy: () => (
     <ChatSupportCard
       title='Очень длинный заголовок службы поддержки для проверки переносов'
       subtitle='Подзаголовок тоже может быть длинным — в Cosmos видно градиент, отступы и текст при узкой ширине.'
+      onPress={() => {}}
     />
   ),
   Narrow: () => (
     <View style={sheet.narrow}>
-      <ChatSupportCard title='Поддержка' subtitle='24/7' />
+      <ChatSupportCard title='Поддержка' subtitle='24/7' onPress={() => {}} />
     </View>
   ),
 };

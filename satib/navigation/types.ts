@@ -97,6 +97,7 @@ export type HomeStackParamList = {
 export type ChatStackParamList = {
   Chats: undefined;
   ChatDialog: { chatId: string; title: string; listingId?: string; blockedByMe?: boolean };
+  Help: undefined;
 };
 
 export type AppStackParamList = {

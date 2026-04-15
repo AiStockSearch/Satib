@@ -43,6 +43,7 @@ export type ChatsViewProps = {
   onPressChat: (item: ChatItemModel) => void;
   onPressFilter: () => void;
   onPressSearch: () => void;
+  onPressSupport: () => void;
   /** Счётчик непрочитанных уведомлений (inbox); 0 — без бейджа. */
   notificationUnreadCount: number;
   notificationsAccessibilityLabel: string;

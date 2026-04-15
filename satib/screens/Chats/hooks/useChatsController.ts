@@ -94,6 +94,10 @@ export function useChatsController({ navigation, copy, screenBg }: UseChatsContr
     navigateToNotificationsFromChatStack(navigation);
   }, [navigation]);
 
+  const onPressSupport = useCallback(() => {
+    navigation.navigate(APP_ROUTER.Help);
+  }, [navigation]);
+
   const onPressChat = useCallback(
     (item: ChatItemModel) => {
       return navigation.navigate(APP_ROUTER.ChatDialog, {
@@ -176,6 +180,7 @@ export function useChatsController({ navigation, copy, screenBg }: UseChatsContr
       onPressChat,
       onPressFilter: showFilter,
       onPressSearch: showSearch,
+      onPressSupport,
       notificationUnreadCount: unreadQuery.data?.count ?? 0,
       notificationsAccessibilityLabel: copy.notificationsAccessibilityLabel,
       onPressNotifications,
@@ -193,6 +198,7 @@ export function useChatsController({ navigation, copy, screenBg }: UseChatsContr
       onPressChat,
       showFilter,
       showSearch,
+      onPressSupport,
       unreadQuery.data?.count,
       onPressNotifications,
     ]

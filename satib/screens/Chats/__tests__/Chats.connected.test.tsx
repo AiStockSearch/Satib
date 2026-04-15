@@ -228,5 +228,24 @@ describe('Chats.connected', () => {
     capturedProps.onPressNotifications();
     expect(mockParentNavigate).toHaveBeenCalledWith(APP_ROUTER.Notifications);
   });
+
+  it('navigates to Help when support card pressed', async () => {
+    mockCanGoBack.mockReturnValue(true);
+
+    const qc = new QueryClient({
+      defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+    });
+    render(
+      <QueryClientProvider client={qc}>
+        <LinguiProvider>
+          <ChatsScreen />
+        </LinguiProvider>
+      </QueryClientProvider>
+    );
+
+    await waitFor(() => expect(capturedProps?.onPressSupport).toBeTruthy());
+    capturedProps.onPressSupport();
+    expect(mockNavigate).toHaveBeenCalledWith(APP_ROUTER.Help);
+  });
 });
 

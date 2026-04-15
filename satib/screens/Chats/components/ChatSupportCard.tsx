@@ -1,5 +1,5 @@
 import React, { memo, useMemo } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { LinearGradient } from 'expo-linear-gradient';
 
@@ -12,6 +12,7 @@ import phonemode from '@/assets/images/phonemode';
 type ChatSupportCardProps = {
   title: string;
   subtitle: string;
+  onPress: () => void;
 };
 
 function createChatSupportCardStyles(colors: AppRestyleTheme['colors']) {
@@ -49,7 +50,7 @@ function createChatSupportCardStyles(colors: AppRestyleTheme['colors']) {
   });
 }
 
-export const ChatSupportCard = memo(function ChatSupportCard({ title, subtitle }: ChatSupportCardProps) {
+export const ChatSupportCard = memo(function ChatSupportCard({ title, subtitle, onPress }: ChatSupportCardProps) {
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(() => createChatSupportCardStyles(theme.colors), [theme.colors]);
   const gradientColors = useMemo(
@@ -58,27 +59,23 @@ export const ChatSupportCard = memo(function ChatSupportCard({ title, subtitle }
   );
 
   return (
-    <LinearGradient
-      colors={gradientColors}
-      start={{ x: 0, y: 0.5 }}
-      end={{ x: 1, y: 0.5 }}
-      style={styles.card}
-      testID='chats-support-card'
-    >
-      <View style={styles.iconCircle}>
-        <SvgXml
-          xml={phonemode}
-          width={60}
-        />
-      </View>
-      <View style={styles.textWrap}>
-        <Typography variant='body' weight='semibold' style={styles.title}>
-          {title}
-        </Typography>
-        <Typography variant='caption' weight='regular' style={styles.subtitle}>
-          {subtitle}
-        </Typography>
-      </View>
-    </LinearGradient>
+    <Pressable accessibilityRole='button' onPress={onPress} testID='chats-support-card'>
+      <LinearGradient colors={gradientColors} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={styles.card}>
+        <View style={styles.iconCircle}>
+          <SvgXml
+            xml={phonemode}
+            style={styles.icon}
+          />
+        </View>
+        <View style={styles.textWrap}>
+          <Typography variant='body' weight='semibold' style={styles.title}>
+            {title}
+          </Typography>
+          <Typography variant='caption' weight='regular' style={styles.subtitle}>
+            {subtitle}
+          </Typography>
+        </View>
+      </LinearGradient>
+    </Pressable>
   );
 });

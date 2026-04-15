@@ -87,6 +87,7 @@ export const ChatsView = memo(function ChatsView({
   onPressChat,
   onPressFilter,
   onPressSearch,
+  onPressSupport,
   notificationUnreadCount,
   notificationsAccessibilityLabel,
   onPressNotifications,
@@ -109,11 +110,11 @@ export const ChatsView = memo(function ChatsView({
   const ListHeader = useMemo(
     () => (
       <View>
-        <ChatSupportCard title={supportTitle} subtitle={supportSubtitle} />
+        <ChatSupportCard title={supportTitle} subtitle={supportSubtitle} onPress={onPressSupport} />
         <View style={styles.sectionGap} />
       </View>
     ),
-    [styles.sectionGap, supportSubtitle, supportTitle]
+    [onPressSupport, styles.sectionGap, supportSubtitle, supportTitle]
   );
 
   const ListEmptyComponent = useCallback(
