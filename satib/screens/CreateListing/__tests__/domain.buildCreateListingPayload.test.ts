@@ -1,6 +1,7 @@
 import { initialListingWizardDraft, type ListingWizardDraft, type LocalMediaItemId } from '@/features/listing-wizard';
 
 import { buildCreateListingPayload } from '../domain/build-create-payload/buildCreateListingPayload';
+import { createMediaPolicy } from '../domain/mediaPolicy';
 
 describe('buildCreateListingPayload', () => {
   it('maps uploaded refs and preserves media order; cover = first photo', () => {
@@ -89,6 +90,104 @@ describe('buildCreateListingPayload', () => {
     expect(res.ok).toBe(true);
     if (!res.ok) throw new Error('expected ok');
     expect(res.payload.priceAmount).toBeNull();
+  });
+
+  it('returns media_policy_violation when video is attached for disallowed category', () => {
+    const photo1: LocalMediaItemId = 'photo:p1';
+    const video1: LocalMediaItemId = 'video:v1';
+    const draft: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      categorySlug: 'electronics',
+      photoIds: [photo1],
+      videoIds: [video1],
+      mediaById: {
+        [photo1]: { id: photo1, kind: 'photo', localUri: 'file://p1', meta: { kind: 'photo', uri: 'file://p1' } },
+        [video1]: { id: video1, kind: 'video', localUri: 'file://v1', meta: { kind: 'video', uri: 'file://v1' } },
+      },
+    };
+
+    const res = buildCreateListingPayload({
+      draft,
+      uploadedById: {
+        [photo1]: { serverId: 'srv-p1', kind: 'photo' },
+        [video1]: { serverId: 'srv-v1', kind: 'video' },
+      },
+      mediaPolicy: createMediaPolicy({ categorySlug: 'electronics' }),
+    });
+
+    expect(res).toEqual({
+      ok: false,
+      reason: 'media_policy_violation',
+      violation: { code: 'video_not_allowed' },
+    });
+  });
+
+  it('returns media_policy_violation when video count exceeds policy maxCount', () => {
+    const photo1: LocalMediaItemId = 'photo:p1';
+    const video1: LocalMediaItemId = 'video:v1';
+    const video2: LocalMediaItemId = 'video:v2';
+    const draft: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      categorySlug: 'auto',
+      photoIds: [photo1],
+      videoIds: [video1, video2],
+      mediaById: {
+        [photo1]: { id: photo1, kind: 'photo', localUri: 'file://p1', meta: { kind: 'photo', uri: 'file://p1' } },
+        [video1]: { id: video1, kind: 'video', localUri: 'file://v1', meta: { kind: 'video', uri: 'file://v1' } },
+        [video2]: { id: video2, kind: 'video', localUri: 'file://v2', meta: { kind: 'video', uri: 'file://v2' } },
+      },
+    };
+
+    const res = buildCreateListingPayload({
+      draft,
+      uploadedById: {
+        [photo1]: { serverId: 'srv-p1', kind: 'photo' },
+        [video1]: { serverId: 'srv-v1', kind: 'video' },
+        [video2]: { serverId: 'srv-v2', kind: 'video' },
+      },
+      mediaPolicy: createMediaPolicy({ categorySlug: 'auto' }),
+    });
+
+    expect(res).toEqual({
+      ok: false,
+      reason: 'media_policy_violation',
+      violation: { code: 'video_limit_reached' },
+    });
+  });
+
+  it('returns media_policy_violation when video duration exceeds policy maxDurationSec', () => {
+    const photo1: LocalMediaItemId = 'photo:p1';
+    const video1: LocalMediaItemId = 'video:v1';
+    const draft: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      categorySlug: 'auto',
+      photoIds: [photo1],
+      videoIds: [video1],
+      mediaById: {
+        [photo1]: { id: photo1, kind: 'photo', localUri: 'file://p1', meta: { kind: 'photo', uri: 'file://p1' } },
+        [video1]: {
+          id: video1,
+          kind: 'video',
+          localUri: 'file://v1',
+          meta: { kind: 'video', uri: 'file://v1', durationMs: 61_000 },
+        },
+      },
+    };
+
+    const res = buildCreateListingPayload({
+      draft,
+      uploadedById: {
+        [photo1]: { serverId: 'srv-p1', kind: 'photo' },
+        [video1]: { serverId: 'srv-v1', kind: 'video' },
+      },
+      mediaPolicy: createMediaPolicy({ categorySlug: 'auto' }),
+    });
+
+    expect(res).toEqual({
+      ok: false,
+      reason: 'media_policy_violation',
+      violation: { code: 'video_too_long' },
+    });
   });
 });
 

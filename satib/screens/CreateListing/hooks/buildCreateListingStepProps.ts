@@ -11,6 +11,8 @@ import type { CreateListingWizardStepProps } from '../CreateListing.types';
 import type { ListingWizardCategoryNode } from '@/features/listing-wizard/domain/category-tree/types';
 import type { PriceContactsWizardMode } from '../components/PriceContactsWizard/types';
 import type { AddressSearchSuggestion, ListingWizardMediaMeta, LocalMediaItemId } from '@/features/listing-wizard';
+import type { AddVideoResult } from './useListingWizardMedia';
+import type { MediaPolicy } from '../domain/mediaPolicy';
 
 type RefetchableQuery<TData> = {
   data?: TData;
@@ -45,10 +47,11 @@ export type BuildCreateListingStepPropsInput = {
     photoIds: LocalMediaItemId[];
     videoIds: LocalMediaItemId[];
     mediaById: ListingWizardDraft['mediaById'];
+    mediaPolicy: MediaPolicy;
     onAddPhotos: (uris: string[], metaByUri: Record<string, ListingWizardMediaMeta>) => void;
     onRemovePhotoAt: (index: number) => void;
     onReorderPhotos: (ids: LocalMediaItemId[]) => void;
-    onAddVideo: (uri: string, meta: ListingWizardMediaMeta) => void;
+    onAddVideo: (uri: string, meta: ListingWizardMediaMeta) => AddVideoResult;
     onRemoveVideoAt: (index: number) => void;
   };
 
@@ -78,6 +81,16 @@ export function buildCreateListingStepProps(input: BuildCreateListingStepPropsIn
   const step1Copy = copy.step1;
   const step0Copy = copy.step0;
   const step2Copy = copy.step2;
+  const step2 = {
+    schema: (schema as never) ?? null,
+    loading: schemaQuery.isLoading,
+    errorText: schemaQuery.isError ? copy.misc.step2GenericErrorText : null,
+    characteristics: draft.characteristics,
+    onChangeCharacteristic: (key: string, value: unknown) =>
+      dispatch({ type: 'DRAFT_SET_CHARACTERISTIC', key, value: value as never }),
+    onRetry: () => void schemaQuery.refetch(),
+    copy: step2Copy,
+  };
 
   return {
     step0: {
@@ -110,20 +123,12 @@ export function buildCreateListingStepProps(input: BuildCreateListingStepPropsIn
       markerAccessibilityHint: step1Copy.markerHint,
       myLocationAccessibilityLabel: step1Copy.myLocationHint,
     },
-    step2: {
-      schema: (schema as never) ?? null,
-      loading: schemaQuery.isLoading,
-      errorText: schemaQuery.isError ? copy.misc.step2GenericErrorText : null,
-      characteristics: draft.characteristics,
-      onChangeCharacteristic: (key: string, value: unknown) =>
-        dispatch({ type: 'DRAFT_SET_CHARACTERISTIC', key, value: value as never }),
-      onRetry: () => void schemaQuery.refetch(),
-      copy: step2Copy,
-    },
+    step2,
     step3: {
       photoIds: mediaVm.photoIds,
       videoIds: mediaVm.videoIds,
       mediaById: mediaVm.mediaById,
+      mediaPolicy: mediaVm.mediaPolicy,
       onAddPhotos: mediaVm.onAddPhotos,
       onRemovePhotoAt: mediaVm.onRemovePhotoAt,
       onReorderPhotos: mediaVm.onReorderPhotos,
@@ -141,6 +146,7 @@ export function buildCreateListingStepProps(input: BuildCreateListingStepPropsIn
     step5: {
       mode: step5Mode,
       priceAmount: draft.priceAmount,
+      priceCurrency: draft.priceCurrency,
       negotiable: draft.options.negotiable,
       exchangePossible: draft.options.exchangePossible,
       contactPhone: draft.contactPhone,
@@ -162,6 +168,7 @@ export function buildCreateListingStepProps(input: BuildCreateListingStepPropsIn
         dispatch({ type: 'DRAFT_SET_OPTION', key: 'exchangePossible', value: false });
       },
       onChangePriceAmount: (v: string) => dispatch({ type: 'DRAFT_SET_PRICE_AMOUNT', priceAmount: v }),
+      onChangePriceCurrency: (v) => dispatch({ type: 'DRAFT_SET_PRICE_CURRENCY', priceCurrency: v }),
       onToggleNegotiable: (next: boolean) => {
         dispatch({ type: 'DRAFT_SET_OPTION', key: 'negotiable', value: next });
         if (next) {
@@ -186,7 +193,7 @@ export function buildCreateListingStepProps(input: BuildCreateListingStepPropsIn
       lang: settingsLocale ?? 'ru',
       yesLabel: copy.misc.yesLabel,
       noLabel: copy.misc.noLabel,
-      currencyCode: copy.misc.currencyCode,
+      currencyCode: copy.step5.currencyOptions[draft.priceCurrency],
       negotiableLabel: copy.misc.negotiableLabel,
       copy: copy.step7,
       onGoToStep: (idx: number) => {

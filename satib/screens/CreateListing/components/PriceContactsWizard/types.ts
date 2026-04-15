@@ -1,4 +1,5 @@
 export type PriceContactsWizardMode = 'price' | 'free' | 'exchange';
+export type PriceContactsWizardCurrency = 'UZS' | 'TJS' | 'USD';
 
 export type PriceContactsWizardCopy = {
   priceTabLabel: string;
@@ -12,7 +13,8 @@ export type PriceContactsWizardCopy = {
 
   priceLabel: string;
   pricePlaceholder: string;
-  currencySuffix: string;
+  currencyLabel: string;
+  currencyOptions: Record<PriceContactsWizardCurrency, string>;
 
   negotiableLabel: string;
   contactPhoneLabel: string;
@@ -23,12 +25,14 @@ export type PriceContactsWizardProps = {
   mode: PriceContactsWizardMode;
 
   priceAmount: string;
+  priceCurrency: PriceContactsWizardCurrency;
   negotiable: boolean;
   exchangePossible: boolean;
   contactPhone: string;
 
   onChangeMode: (mode: PriceContactsWizardMode) => void;
   onChangePriceAmount: (v: string) => void;
+  onChangePriceCurrency: (v: PriceContactsWizardCurrency) => void;
   onToggleNegotiable: (next: boolean) => void;
   onChangeContactPhone: (v: string) => void;
 
@@ -40,16 +44,17 @@ export type PriceContactsWizardViewStyles = {
   tabsRow: object;
   tabLabelText: object;
   modeHintText: object;
+  currencyTabsBlock: object;
   fieldBlock: object;
   row: object;
   negotiableRow: object;
   rowLabel: object;
-  currencyText: object;
 };
 
 export type PriceContactsWizardViewProps = {
   mode: PriceContactsWizardMode;
   priceAmount: string;
+  priceCurrency: PriceContactsWizardCurrency;
   negotiable: boolean;
   contactPhone: string;
   copy: PriceContactsWizardCopy;
@@ -57,6 +62,7 @@ export type PriceContactsWizardViewProps = {
 
   onPressMode: (mode: PriceContactsWizardMode) => void;
   onChangePriceAmount: (v: string) => void;
+  onChangePriceCurrency: (v: PriceContactsWizardCurrency) => void;
   onToggleNegotiable: (next: boolean) => void;
   onChangeContactPhone: (v: string) => void;
 };

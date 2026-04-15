@@ -1,3 +1,8 @@
-export { CharacteriscticWizard } from './connected';
-export type { CharacteriscticWizardProps, CharacteriscticWizardCopy } from './types';
+export { CharacteristicWizard, CharacteriscticWizard } from './connected';
+export type {
+  CharacteristicWizardProps,
+  CharacteristicWizardCopy,
+  CharacteriscticWizardProps,
+  CharacteriscticWizardCopy,
+} from './types';
 

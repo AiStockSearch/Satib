@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useMemo, useReducer } from 'react';
 
-import { ListingWizardProvider, type ListingWizardState, type LocalMediaItemId } from '@/features/listing-wizard';
+import type { LocalMediaItemId } from '@/features/listing-wizard';
 import type { ListingPublishFailureSource } from '../domain/classifyListingPublishFailureSource';
 
 export type CreateListingFlowMode = 'create' | 'republish' | 'edit';
@@ -122,13 +122,10 @@ export function useOptionalCreateListingPublish(): {
 
 export function CreateListingFlowProvider({
   children,
-  initialWizardState,
   flowMode = 'create',
   sourceAdId = null,
 }: {
   children: React.ReactNode;
-  /** Для тестов / replay; в проде не передавать. */
-  initialWizardState?: ListingWizardState;
   flowMode?: CreateListingFlowMode;
   sourceAdId?: string | null;
 }) {
@@ -147,11 +144,10 @@ export function CreateListingFlowProvider({
   );
 
   return (
-    <ListingWizardProvider initialState={initialWizardState}>
-      <CreateListingFlowOptionsContext.Provider value={flowOptions}>
-        <CreateListingPublishContext.Provider value={publishValue}>{children}</CreateListingPublishContext.Provider>
-      </CreateListingFlowOptionsContext.Provider>
-    </ListingWizardProvider>
+    <CreateListingFlowOptionsContext.Provider value={flowOptions}>
+      <CreateListingPublishContext.Provider value={publishValue}>{children}</CreateListingPublishContext.Provider>
+    </CreateListingFlowOptionsContext.Provider>
   );
 }
+
 

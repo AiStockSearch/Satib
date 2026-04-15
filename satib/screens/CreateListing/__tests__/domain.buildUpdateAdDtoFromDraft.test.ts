@@ -1,8 +1,8 @@
 import type { ListingWizardDraft } from '@/features/listing-wizard';
 import { initialListingWizardDraft } from '@/features/listing-wizard/model/listingWizardState';
 
-import { buildUpdateAdDtoFromDraft } from '../domain/build-update-ad-dto/buildUpdateAdDtoFromDraft';
-import { LISTING_REMOTE_PHOTO_ID_PREFIX } from '../domain/listingRemoteMediaIds';
+import { buildUpdateAdDtoFromDraft } from '../domain/payload';
+import { LISTING_REMOTE_PHOTO_ID_PREFIX } from '../domain/media';
 
 describe('buildUpdateAdDtoFromDraft', () => {
   const settings = { market: 'uz' } as any;
@@ -234,6 +234,38 @@ describe('buildUpdateAdDtoFromDraft', () => {
     expect(res.ok).toBe(true);
     if (res.ok) {
       expect(res.payload.location.city_name).toBe('Москва');
+    }
+  });
+
+  it('keeps success and omits price for non-numeric fixed amount in update DTO', () => {
+    const draft: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      title: '0123456789012345',
+      categoryId: 'cat',
+      description: '01234567890123456789012345678901234567890',
+      priceAmount: 'abc',
+      options: { ...initialListingWizardDraft.options, negotiable: false, exchangePossible: false },
+      location: {
+        latitude: 41,
+        longitude: 69,
+        addressLabel: 'Addr',
+        cityName: 'Ташкент',
+      },
+      photoIds: [],
+      mediaById: {},
+    };
+
+    const res = buildUpdateAdDtoFromDraft({
+      draft,
+      settings,
+      resolvedLocation: { country_code: 'UZ', region_code: 'tashkent' } as any,
+      uploadedById: {},
+    });
+
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.payload.price).toBeUndefined();
+      expect(res.payload.priceCurrency).toBeUndefined();
     }
   });
 });

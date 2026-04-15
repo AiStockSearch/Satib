@@ -7,11 +7,13 @@ function buildBaseProps(override: Partial<PriceContactsWizardProps> = {}): Price
   return {
     mode: 'price',
     priceAmount: '300000',
+    priceCurrency: 'UZS',
     negotiable: false,
     exchangePossible: false,
     contactPhone: '+99890',
     onChangeMode: () => undefined,
     onChangePriceAmount: () => undefined,
+    onChangePriceCurrency: () => undefined,
     onToggleNegotiable: () => undefined,
     onChangeContactPhone: () => undefined,
     copy: {
@@ -24,7 +26,8 @@ function buildBaseProps(override: Partial<PriceContactsWizardProps> = {}): Price
       modeHintNegotiable: 'Покупатель увидит «Договорная цена». Цена будет скрыта.',
       priceLabel: 'Цена за 1 шт',
       pricePlaceholder: '0',
-      currencySuffix: 'сум',
+      currencyLabel: 'Валюта',
+      currencyOptions: { UZS: 'сум', TJS: 'сомони', USD: 'доллар' },
       negotiableLabel: 'Договорная цена',
       contactPhoneLabel: 'Телефон',
       contactPhonePlaceholder: '+998…',

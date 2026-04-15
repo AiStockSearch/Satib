@@ -156,11 +156,13 @@ function setup(override: Partial<CreateListingViewProps> = {}) {
       step5: {
         mode: 'price',
         priceAmount: '',
+        priceCurrency: 'UZS',
         negotiable: false,
         exchangePossible: false,
         contactPhone: '',
         onChangeMode: jest.fn(),
         onChangePriceAmount: jest.fn(),
+        onChangePriceCurrency: jest.fn(),
         onToggleNegotiable: jest.fn(),
         onChangeContactPhone: jest.fn(),
         copy: {
@@ -169,7 +171,8 @@ function setup(override: Partial<CreateListingViewProps> = {}) {
           exchangeTabLabel: 'Обмен',
           priceLabel: 'Цена за 1 шт',
           pricePlaceholder: '0',
-          currencySuffix: 'сум',
+          currencyLabel: 'Валюта',
+          currencyOptions: { UZS: 'сум', TJS: 'сомони', USD: 'доллар' },
           negotiableLabel: 'Договорная',
           contactPhoneLabel: 'Телефон',
           contactPhonePlaceholder: '+998…',
@@ -379,5 +382,10 @@ describe('CreateListingView', () => {
   it('does not render pager FlatList (step navigation is stack-based)', () => {
     const { queryByTestId } = setup();
     expect(queryByTestId('listing-wizard-pager')).toBeNull();
+  });
+
+  it('renders step 2 through presentation boundary with prepared props', () => {
+    const { getByTestId } = setup({ stepIndex: 2 });
+    expect(getByTestId('listing-wizard-step-2-root')).toBeTruthy();
   });
 });

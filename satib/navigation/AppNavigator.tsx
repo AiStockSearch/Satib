@@ -231,6 +231,11 @@ export function AppNavigator() {
         component={SafeNotificationsScreen}
         options={options}
       />
+      <Stack.Screen
+        name={APP_ROUTER.PaidServicesFlow}
+        component={SafePaidServicesFlowStack}
+        options={options}
+      />
       {/* CreateListing: нижние табы скрываются через useFocusEffect + bottomTabsVisibilityLock (модалки не должны снова «показывать» табы). */}
       <Stack.Screen
         name={APP_ROUTER.CreateListing}

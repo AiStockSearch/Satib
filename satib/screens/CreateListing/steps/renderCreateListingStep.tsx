@@ -4,7 +4,7 @@ import type { ListingWizardStepIndex } from '@/features/listing-wizard';
 
 import { CatalogSelectWizard } from '../components/CatalogSelectWizardView';
 import { MapsSelectWizard } from '../components/MapsSelectWizard';
-import { CharacteriscticWizard } from '../components/CharacteriscticWizard';
+import { CharacteristicWizard } from '../components/CharacteriscticWizard';
 import { MediaDocumentsWizard } from '../components/MediaDocumentsWizard';
 import { DescriptionWizard } from '../components/DescriptionWizard';
 import { PriceContactsWizard } from '../components/PriceContactsWizard';
@@ -22,7 +22,7 @@ export function renderCreateListingStep(
     case 1:
       return <MapsSelectWizard {...stepProps.step1} />;
     case 2:
-      return <CharacteriscticWizard {...stepProps.step2} />;
+      return <CharacteristicWizard {...stepProps.step2} />;
     case 3:
       return <MediaDocumentsWizard {...stepProps.step3} />;
     case 4:

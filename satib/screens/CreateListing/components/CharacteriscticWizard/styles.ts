@@ -2,7 +2,8 @@ import { StyleSheet } from 'react-native';
 
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
-export function createCharacteriscticWizardStyles(colors: AppRestyleTheme['colors']) {
+
+export function createCharacteristicWizardStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
     root: {
       flex: 1,
@@ -16,6 +17,9 @@ export function createCharacteriscticWizardStyles(colors: AppRestyleTheme['color
     listContent: {
       paddingBottom: vs(12),
       paddingHorizontal: s(16),
+    },
+    listFooterSpacer: {
+      height: vs(120),
     },
     rowWrap: {
       marginBottom: vs(10),
@@ -51,4 +55,7 @@ export function createCharacteriscticWizardStyles(colors: AppRestyleTheme['color
     },
   });
 }
+
+// Backward-compatible export while typoed symbol is still referenced.
+export const createCharacteriscticWizardStyles = createCharacteristicWizardStyles;
 

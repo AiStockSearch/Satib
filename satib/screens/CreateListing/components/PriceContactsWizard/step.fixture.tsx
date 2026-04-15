@@ -17,7 +17,8 @@ const copy = {
   modeHintNegotiable: 'Покупатель увидит «Договорная цена». Цена будет скрыта.',
   priceLabel: 'Цена',
   pricePlaceholder: '0',
-  currencySuffix: '₽',
+  currencyLabel: 'Валюта',
+  currencyOptions: { UZS: 'сум', TJS: 'сомони', USD: 'доллар' },
   negotiableLabel: 'Торг',
   contactPhoneLabel: 'Телефон',
   contactPhonePlaceholder: '+7 (___) ___-__-__',
@@ -29,6 +30,7 @@ export default {
     const styles = useMemo(() => createPriceContactsWizardStyles(theme.colors), [theme.colors]);
     const [mode, setMode] = useState<'price' | 'free' | 'exchange'>('price');
     const [priceAmount, setPriceAmount] = useState('15000');
+    const [priceCurrency, setPriceCurrency] = useState<'UZS' | 'TJS' | 'USD'>('UZS');
     const [negotiable, setNegotiable] = useState(false);
     const [contactPhone, setContactPhone] = useState('+7 999 123-45-67');
 
@@ -36,12 +38,14 @@ export default {
       <PriceContactsWizardView
         mode={mode}
         priceAmount={priceAmount}
+        priceCurrency={priceCurrency}
         negotiable={negotiable}
         contactPhone={contactPhone}
         copy={copy}
         styles={styles}
         onPressMode={setMode}
         onChangePriceAmount={setPriceAmount}
+        onChangePriceCurrency={setPriceCurrency}
         onToggleNegotiable={setNegotiable}
         onChangeContactPhone={setContactPhone}
       />
@@ -56,12 +60,14 @@ export default {
       <PriceContactsWizardView
         mode="price"
         priceAmount="15000"
+        priceCurrency="UZS"
         negotiable={true}
         contactPhone="+7 999 123-45-67"
         copy={copy}
         styles={styles}
         onPressMode={() => undefined}
         onChangePriceAmount={() => undefined}
+        onChangePriceCurrency={() => undefined}
         onToggleNegotiable={() => undefined}
         onChangeContactPhone={() => undefined}
       />
@@ -76,12 +82,14 @@ export default {
       <PriceContactsWizardView
         mode="free"
         priceAmount=""
+        priceCurrency="UZS"
         negotiable={false}
         contactPhone="+7 999 123-45-67"
         copy={copy}
         styles={styles}
         onPressMode={() => undefined}
         onChangePriceAmount={() => undefined}
+        onChangePriceCurrency={() => undefined}
         onToggleNegotiable={() => undefined}
         onChangeContactPhone={() => undefined}
       />
@@ -96,12 +104,14 @@ export default {
       <PriceContactsWizardView
         mode="exchange"
         priceAmount=""
+        priceCurrency="UZS"
         negotiable={false}
         contactPhone="+7 999 123-45-67"
         copy={copy}
         styles={styles}
         onPressMode={() => undefined}
         onChangePriceAmount={() => undefined}
+        onChangePriceCurrency={() => undefined}
         onToggleNegotiable={() => undefined}
         onChangeContactPhone={() => undefined}
       />
@@ -116,12 +126,14 @@ export default {
       <PriceContactsWizardView
         mode="price"
         priceAmount=""
+        priceCurrency="UZS"
         negotiable={false}
         contactPhone=""
         copy={copy}
         styles={styles}
         onPressMode={() => undefined}
         onChangePriceAmount={() => undefined}
+        onChangePriceCurrency={() => undefined}
         onToggleNegotiable={() => undefined}
         onChangeContactPhone={() => undefined}
       />

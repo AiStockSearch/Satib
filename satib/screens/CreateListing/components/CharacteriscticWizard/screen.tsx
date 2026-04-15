@@ -1,4 +1,3 @@
-import { useLingui } from '@lingui/react';
 import { useCallback } from 'react';
 import { FlatList, View } from 'react-native';
 
@@ -8,11 +7,10 @@ import { CtaButton } from '@/components/Molecules/CtaButton';
 import { FilterSelectField } from '@/components/Molecules/FilterSelectField/FilterSelectField';
 import { ModalState } from '@/components/Molecules/Modal';
 import { Typography } from '@/components/Typography';
-import { vs } from '@/utils/scale';
 
-import type { CharacteriscticWizardRowVm, CharacteriscticWizardViewProps } from './types';
+import type { CharacteristicWizardRowVm, CharacteristicWizardViewProps } from './types';
 
-export function CharacteriscticWizardView(props: CharacteriscticWizardViewProps) {
+export function CharacteristicWizardView(props: CharacteristicWizardViewProps) {
   const {
     loading,
     errorText,
@@ -28,6 +26,7 @@ export function CharacteriscticWizardView(props: CharacteriscticWizardViewProps)
     onCloseActive,
     onSubmitSelection,
     onRetry,
+    inputTitle,
     inputLabel,
     inputPlaceholder,
     inputValue,
@@ -36,11 +35,10 @@ export function CharacteriscticWizardView(props: CharacteriscticWizardViewProps)
     inputKeyboardType,
   } = props;
 
-  const { i18n } = useLingui();
-  const keyExtractor = useCallback((x: CharacteriscticWizardRowVm) => x.code, []);
+  const keyExtractor = useCallback((x: CharacteristicWizardRowVm) => x.code, []);
 
   const renderItem = useCallback(
-    ({ item }: { item: CharacteriscticWizardRowVm }) => {
+    ({ item }: { item: CharacteristicWizardRowVm }) => {
       return (
         <View style={styles.rowWrap}>
           <FilterSelectField
@@ -48,12 +46,14 @@ export function CharacteriscticWizardView(props: CharacteriscticWizardViewProps)
             value={item.valueText || ''}
             testID={`listing-wizard-step2-row-${item.code}`}
             disabled={item.disabled}
+            status={item.status}
+            errorText={item.errorText}
             onPress={() => onPressRow(item.code)}
           />
         </View>
       );
     },
-    [i18n.locale, onPressRow, styles.rowWrap],
+    [onPressRow, styles.rowWrap],
   );
 
   if (loading) {
@@ -97,20 +97,18 @@ export function CharacteriscticWizardView(props: CharacteriscticWizardViewProps)
 
   return (
     <>
-    <View style={styles.root} testID="listing-wizard-step2-root">
-      <View testID="listing-wizard-step-2-root" />
-      <FlatList
-        testID="listing-wizard-step2-list"
-        style={styles.list}
-        contentContainerStyle={styles.listContent}
-        data={rows}
-        extraData={i18n.locale}
-        keyExtractor={keyExtractor}
-        renderItem={renderItem}
-        keyboardShouldPersistTaps="handled"
-        ListFooterComponent={() => <View style={{height: vs(120)}} />}
-      />
-    </View>
+      <View style={styles.root} testID="listing-wizard-step2-root">
+        <FlatList
+          testID="listing-wizard-step2-list"
+          style={styles.list}
+          contentContainerStyle={styles.listContent}
+          data={rows}
+          keyExtractor={keyExtractor}
+          renderItem={renderItem}
+          keyboardShouldPersistTaps="handled"
+          ListFooterComponent={<View style={styles.listFooterSpacer} />}
+        />
+      </View>
       <SearchableListModalConnected
         visible={isSearchableListVisible}
         onClose={onCloseActive}
@@ -131,7 +129,7 @@ export function CharacteriscticWizardView(props: CharacteriscticWizardViewProps)
 
       <ActionModalTextInputSheet
         visible={isTextModalVisible}
-        title={copy.pickValueTitle}
+        title={inputTitle}
         closeLabel={copy.closeLabel}
         label={inputLabel}
         placeholder={inputPlaceholder}
@@ -148,4 +146,7 @@ export function CharacteriscticWizardView(props: CharacteriscticWizardViewProps)
 
   );
 }
+
+// Backward-compatible export while typoed symbol is still referenced.
+export const CharacteriscticWizardView = CharacteristicWizardView;
 

@@ -34,6 +34,7 @@ export type ListingWizardAction =
   | { type: 'DRAFT_SET_PHOTO_IDS'; ids: LocalMediaItemId[] }
   | { type: 'DRAFT_SET_DESCRIPTION'; description: string }
   | { type: 'DRAFT_SET_PRICE_AMOUNT'; priceAmount: string }
+  | { type: 'DRAFT_SET_PRICE_CURRENCY'; priceCurrency: ListingWizardDraft['priceCurrency'] }
   | { type: 'DRAFT_SET_OPTION'; key: keyof ListingWizardDraft['options']; value: boolean }
   | { type: 'DRAFT_SET_CONTACT_PHONE'; contactPhone: string }
   | { type: 'DRAFT_SET_CONTACT_TYPE'; contactType: ListingWizardContactType }

@@ -12,7 +12,7 @@ const CreateListingWizardVmContext = createContext<CreateListingWizardVm | null>
 export function useCreateListingWizardVm(): CreateListingWizardVm {
   const ctx = useContext(CreateListingWizardVmContext);
   if (!ctx) {
-    throw new Error('useCreateListingWizardVm must be used within CreateListingWizardVmProvider');
+    throw new Error('useCreateListingWizardVm must be used within CreateListingProviders');
   }
   return ctx;
 }

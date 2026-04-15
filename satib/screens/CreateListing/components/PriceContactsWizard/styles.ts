@@ -29,6 +29,10 @@ export function createPriceContactsWizardStyles(colors: AppRestyleTheme['colors'
       lineHeight: ms(18),
       color: colors.foregroundSubdued,
     },
+    currencyTabsBlock: {
+      marginVertical: vs(12),
+      gap: s(10),
+    },
     fieldBlock: {
       borderRadius: ms(12),
       backgroundColor: colors.backgroundSurface,
@@ -51,11 +55,6 @@ export function createPriceContactsWizardStyles(colors: AppRestyleTheme['colors'
       fontSize: ms(14),
       lineHeight: ms(18),
       color: colors.foregroundRegular,
-    },
-    currencyText: {
-      fontSize: ms(14),
-      lineHeight: ms(18),
-      color: colors.foregroundSubdued,
     },
   });
 }

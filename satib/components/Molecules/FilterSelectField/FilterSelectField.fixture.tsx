@@ -41,4 +41,22 @@ export default {
       onPress={() => undefined}
     />
   ),
+  RequiredEmptyFallback: () => (
+    <FilterSelectField
+      label='Категория *'
+      value=''
+      testID='category-filters-cosmos-select-required-empty'
+      onPress={() => undefined}
+    />
+  ),
+  ExplicitStatusOverridesFallback: () => (
+    <FilterSelectField
+      label='Категория *'
+      value=''
+      status='success'
+      errorText='Выбрано корректно'
+      testID='category-filters-cosmos-select-required-explicit'
+      onPress={() => undefined}
+    />
+  ),
 };

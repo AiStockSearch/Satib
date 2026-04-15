@@ -4,10 +4,10 @@ import React, { useState } from 'react';
 import type { CategoryAttrDto } from '@/api/categories/categoriesApi';
 import type { ListingWizardCharacteristicValue } from '@/features/listing-wizard';
 
-import { CharacteriscticWizard } from '../components/CharacteriscticWizard';
-import type { CharacteriscticWizardCopy } from '../components/CharacteriscticWizard';
+import { CharacteristicWizard } from '../components/CharacteriscticWizard';
+import type { CharacteristicWizardCopy } from '../components/CharacteriscticWizard';
 
-const COPY: CharacteriscticWizardCopy = {
+const COPY: CharacteristicWizardCopy = {
   emptyTitle: 'Нет характеристик',
   emptyDescription: 'Для этой категории нет дополнительных полей.',
   errorTitle: 'Не удалось загрузить характеристики',
@@ -18,8 +18,10 @@ const COPY: CharacteriscticWizardCopy = {
   pickValueSearchPlaceholder: 'Поиск...',
   applyLabel: 'Применить',
   closeLabel: 'Закрыть',
+  inputValueTitle: 'Введите значение',
   inputSubmitLabel: 'Применить',
   inputCancelLabel: 'Отмена',
+  requiredFieldErrorText: 'Обязательное поле',
 };
 
 const SCHEMA: CategoryAttrDto[] = [
@@ -73,7 +75,7 @@ function StatefulReady() {
   });
 
   return (
-    <CharacteriscticWizard
+    <CharacteristicWizard
       schema={SCHEMA}
       loading={false}
       errorText={null}
@@ -86,7 +88,7 @@ function StatefulReady() {
 
 export default {
   Empty: () => (
-    <CharacteriscticWizard
+    <CharacteristicWizard
       schema={[]}
       loading={false}
       errorText={null}
@@ -96,7 +98,7 @@ export default {
     />
   ),
   Error: () => (
-    <CharacteriscticWizard
+    <CharacteristicWizard
       schema={null}
       loading={false}
       errorText='Network error'

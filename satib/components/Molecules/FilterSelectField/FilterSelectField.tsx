@@ -6,7 +6,10 @@ type FilterSelectFieldProps = {
   value: string;
   testID: string;
   onPress: () => void;
+  isRequired?: boolean;
   disabled?: boolean;
+  status?: 'default' | 'success' | 'error';
+  errorText?: string;
 };
 
 export const FilterSelectField = memo(function FilterSelectField({
@@ -14,8 +17,15 @@ export const FilterSelectField = memo(function FilterSelectField({
   value,
   testID,
   onPress,
+  isRequired,
   disabled = false,
+  status,
+  errorText,
 }: FilterSelectFieldProps) {
+  const required = isRequired ?? label.includes('*');
+  const fallbackStatus = required && value.trim().length === 0 ? 'error' : undefined;
+  const resolvedStatus = status ?? fallbackStatus;
+
   return (
       <AppTextField
         testID={testID}
@@ -24,7 +34,8 @@ export const FilterSelectField = memo(function FilterSelectField({
         mode='picker'
         editable={!disabled}
         onChangeText={() => null}
-        status={label.includes('*') &&value.length<2 ? "error" : undefined}
+        status={resolvedStatus}
+        errorText={errorText}
         onPress={disabled ? undefined : onPress}
         inputProps={{multiline:true}}
       />

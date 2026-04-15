@@ -1,5 +1,7 @@
 import type { LocalMediaItemId, ListingWizardDraft, ListingWizardMediaMeta } from '@/features/listing-wizard';
 import type { ImageStyle, TextStyle, ViewStyle } from 'react-native';
+import type { MediaPolicy } from '../../domain/mediaPolicy';
+import type { AddVideoResult } from '../../hooks/useListingWizardMedia';
 
 export type MediaDocumentsWizardCopy = {
   title: string;
@@ -24,10 +26,11 @@ export type MediaDocumentsWizardProps = {
   photoIds: LocalMediaItemId[];
   videoIds: LocalMediaItemId[];
   mediaById: ListingWizardDraft['mediaById'];
+  mediaPolicy: MediaPolicy;
   onAddPhotos: (uris: string[], metaByUri: Record<string, ListingWizardMediaMeta>) => void;
   onRemovePhotoAt: (index: number) => void;
   onReorderPhotos: (ids: LocalMediaItemId[]) => void;
-  onAddVideo: (uri: string, meta: ListingWizardMediaMeta) => void;
+  onAddVideo: (uri: string, meta: ListingWizardMediaMeta) => AddVideoResult;
   onRemoveVideoAt: (index: number) => void;
   copy: MediaDocumentsWizardCopy;
 };
@@ -102,6 +105,7 @@ export type MediaDocumentsWizardViewProps = {
   copy: MediaDocumentsWizardCopy;
 
   isPicking: boolean;
+  isVideoEnabled: boolean;
   photoGridItems: MediaDocumentsWizardPhotoGridItemVm[];
   videoListItems: MediaDocumentsWizardVideoListItemVm[];
 

@@ -1,8 +1,10 @@
+import type { TextStyle, ViewStyle } from 'react-native';
+
 import type { CategoryAttrDto } from '@/api/categories/categoriesApi';
 import type { ListingWizardCharacteristicValue } from '@/features/listing-wizard';
 import type { SearchItem, SearchSubmitPayload } from '@/components/Modal/SearchableListModal/SearchableListModal.types';
 
-export type CharacteriscticWizardCopy = {
+export type CharacteristicWizardCopy = {
   emptyTitle: string;
   emptyDescription: string;
   errorTitle: string;
@@ -13,11 +15,13 @@ export type CharacteriscticWizardCopy = {
   pickValueSearchPlaceholder: string;
   applyLabel: string;
   closeLabel: string;
+  inputValueTitle: string;
   inputSubmitLabel: string;
   inputCancelLabel: string;
+  requiredFieldErrorText: string;
 };
 
-export type CharacteriscticWizardProps = {
+export type CharacteristicWizardProps = {
   schema: CategoryAttrDto[] | null;
   loading: boolean;
   errorText?: string | null;
@@ -26,34 +30,37 @@ export type CharacteriscticWizardProps = {
   onChangeCharacteristic: (key: string, value: ListingWizardCharacteristicValue) => void;
 
   onRetry?: () => void;
-  copy: CharacteriscticWizardCopy;
+  copy: CharacteristicWizardCopy;
 };
 
-export type CharacteriscticWizardRowVm = {
+export type CharacteristicWizardRowVm = {
   code: string;
   label: string;
   valueText: string;
   disabled?: boolean;
+  status?: 'default' | 'error';
+  errorText?: string;
 };
 
-export type CharacteriscticWizardViewStyles = {
-  root: object;
-  list: object;
-  listContent: object;
-  rowWrap: object;
-  stateWrap: object;
-  stateTitle: object;
-  stateDescription: object;
-  retryButtonWrap: object;
+export type CharacteristicWizardViewStyles = {
+  root: ViewStyle;
+  list: ViewStyle;
+  listContent: ViewStyle;
+  listFooterSpacer: ViewStyle;
+  rowWrap: ViewStyle;
+  stateWrap: ViewStyle;
+  stateTitle: TextStyle;
+  stateDescription: TextStyle;
+  retryButtonWrap: ViewStyle;
 };
 
-export type CharacteriscticWizardViewProps = {
+export type CharacteristicWizardViewProps = {
   loading: boolean;
   errorText?: string | null;
-  copy: CharacteriscticWizardCopy;
-  styles: CharacteriscticWizardViewStyles;
+  copy: CharacteristicWizardCopy;
+  styles: CharacteristicWizardViewStyles;
 
-  rows: CharacteriscticWizardRowVm[];
+  rows: CharacteristicWizardRowVm[];
   onPressRow: (code: string) => void;
 
   isSearchableListVisible: boolean;
@@ -67,9 +74,17 @@ export type CharacteriscticWizardViewProps = {
 
   inputLabel: string;
   inputPlaceholder: string;
+  inputTitle: string;
   inputValue: string;
   onChangeInputValue: (text: string) => void;
   onApplyInputValue: () => void;
   inputKeyboardType: 'default' | 'numeric';
 };
+
+// Backward-compatible aliases for existing imports.
+export type CharacteriscticWizardCopy = CharacteristicWizardCopy;
+export type CharacteriscticWizardProps = CharacteristicWizardProps;
+export type CharacteriscticWizardRowVm = CharacteristicWizardRowVm;
+export type CharacteriscticWizardViewStyles = CharacteristicWizardViewStyles;
+export type CharacteriscticWizardViewProps = CharacteristicWizardViewProps;
 

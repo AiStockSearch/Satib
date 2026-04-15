@@ -2,7 +2,7 @@ import type { ListingWizardStepCtaVm } from './CreateListingCta.types';
 import type { ListingWizardStepIndex } from '@/features/listing-wizard';
 import type { CatalogSelectWizardProps } from './components/CatalogSelectWizardView/types';
 import type { MapsSelectWizardProps } from './components/MapsSelectWizard/types';
-import type { CharacteriscticWizardProps } from './components/CharacteriscticWizard/types';
+import type { CharacteristicWizardProps } from './components/CharacteriscticWizard/types';
 import type { MediaDocumentsWizardProps } from './components/MediaDocumentsWizard/types';
 import type { DescriptionWizardProps } from './components/DescriptionWizard/types';
 import type { PriceContactsWizardProps } from './components/PriceContactsWizard/types';
@@ -27,7 +27,7 @@ export type ListingWizardStepVm = {
 export type CreateListingWizardStepProps = {
   step0: CatalogSelectWizardProps;
   step1: MapsSelectWizardProps;
-  step2: CharacteriscticWizardProps;
+  step2: CharacteristicWizardProps;
   step3: MediaDocumentsWizardProps;
   step4: DescriptionWizardProps;
   step5: PriceContactsWizardProps;

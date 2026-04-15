@@ -1,11 +1,11 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import React from 'react';
 
 import type { ListingWizardState } from '@/features/listing-wizard';
 import type { AppStackParamList } from '@/navigation/types';
 
 import { ListingWizardCategoryPickersProvider } from '@/components/Organisms/ListingWizardCategoryPickers';
 import { CreateListingView } from './CreateListing.screen';
+import type { CreateListingFlowMode } from './flow/CreateListingFlowProvider';
 import { useCreateListingWizardVm } from './flow/CreateListingWizardVmContext';
 import { CreateListingProviders } from './flow/CreateListingProviders';
 
@@ -27,7 +27,7 @@ function CreateListingWizardInner() {
 
 export function CreateListingConnected({ testInitialState, ...props }: CreateListingConnectedProps) {
   const p = props.route.params;
-  const flowMode: 'create' | 'republish' | 'edit' =
+  const flowMode: CreateListingFlowMode =
     p?.flowMode === 'republish' ? 'republish' : p?.flowMode === 'edit' ? 'edit' : 'create';
   const sourceAdId = typeof p?.sourceAdId === 'string' ? p.sourceAdId : null;
 

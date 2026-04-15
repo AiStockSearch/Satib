@@ -1,79 +1,17 @@
 import { useLingui } from '@lingui/react';
 import { useTheme } from '@shopify/restyle';
-import React, { memo, useCallback, useEffect, useMemo, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { Keyboard } from 'react-native';
 
-import type { CategoryAttrDto, CategoryAttrOptionDto } from '@/api/categories/categoriesApi';
 import type { SearchItem, SearchSubmitPayload } from '@/components/Modal/SearchableListModal/SearchableListModal.types';
-import type { ListingWizardCharacteristicValue } from '@/features/listing-wizard';
 import type { AppRestyleTheme } from '@/theme';
+import { createCharacteristicWizardLogic } from '@/screens/CreateListing/domain';
 
-import { createCharacteriscticWizardStyles } from './styles';
-import { CharacteriscticWizardView } from './screen';
-import type { CharacteriscticWizardProps } from './types';
+import { createCharacteristicWizardStyles } from './styles';
+import { CharacteristicWizardView } from './screen';
+import type { CharacteristicWizardProps } from './types';
 
-type RowVm = {
-  code: string;
-  label: string;
-  valueText: string;
-  disabled?: boolean;
-  attr: CategoryAttrDto;
-};
-
-function pickTranslation(map: Record<string, string> | undefined, lang: string): string {
-  if (!map) return '';
-  return map[lang] ?? map.ru ?? Object.values(map)[0] ?? '';
-}
-
-function optionToItem(opt: CategoryAttrOptionDto, lang: string): SearchItem {
-  return {
-    id: opt.value,
-    label: pickTranslation(opt.translations, lang) || opt.value,
-    keywords: [opt.value],
-  };
-}
-
-function resolveValueText(params: {
-  attr: CategoryAttrDto;
-  value: ListingWizardCharacteristicValue | undefined;
-  lang: string;
-  copy: Pick<CharacteriscticWizardProps['copy'], 'yesLabel' | 'noLabel'>;
-}): string {
-  const { attr, value, lang, copy } = params;
-  if (attr.type === 'multiselect') {
-    if (!Array.isArray(value) || value.length === 0) return '';
-    const opts = attr.options ?? [];
-    return value
-      .map((id) => opts.find((o) => o.value === id))
-      .map((o) => (o ? pickTranslation(o.translations, lang) : ''))
-      .filter(Boolean)
-      .join(', ');
-  }
-
-  if (attr.type === 'bool') {
-    if (typeof value !== 'boolean') return '';
-    return value ? copy.yesLabel : copy.noLabel;
-  }
-
-  if (typeof value !== 'string') return '';
-
-  if (attr.type === 'select') {
-    const opt = (attr.options ?? []).find((o) => o.value === value);
-    return opt ? pickTranslation(opt.translations, lang) : value;
-  }
-
-  return value.trim();
-}
-
-function normalizeSchema(schema: CategoryAttrDto[] | null): CategoryAttrDto[] {
-  const arr = Array.isArray(schema) ? schema : [];
-  return arr
-    .filter((a) => a && a.hidden !== true && a.deprecated !== true)
-    .slice()
-    .sort((a, b) => (Number(a.order ?? 0) || 0) - (Number(b.order ?? 0) || 0));
-}
-
-export const CharacteriscticWizard = memo(function CharacteriscticWizard({
+export const CharacteristicWizard = memo(function CharacteristicWizard({
   schema,
   loading,
   errorText,
@@ -81,115 +19,67 @@ export const CharacteriscticWizard = memo(function CharacteriscticWizard({
   onChangeCharacteristic,
   onRetry,
   copy,
-}: CharacteriscticWizardProps) {
+}: CharacteristicWizardProps) {
   const { i18n } = useLingui();
   const theme = useTheme<AppRestyleTheme>();
-  const styles = useMemo(() => createCharacteriscticWizardStyles(theme.colors), [theme.colors]);
+  const styles = useMemo(() => createCharacteristicWizardStyles(theme.colors), [theme.colors]);
   const lang = i18n.locale ?? 'ru';
 
-  const normalizedSchema = useMemo(() => normalizeSchema(schema), [schema]);
+  const logic = useMemo(
+    () =>
+      createCharacteristicWizardLogic({
+        schema,
+        characteristics,
+        lang,
+        copy,
+      }),
+    [characteristics, copy, lang, schema],
+  );
 
   const [activeAttrCode, setActiveAttrCode] = useState<string | null>(null);
-  const activeAttr = useMemo(
-    () => (activeAttrCode ? normalizedSchema.find((a) => a.code === activeAttrCode) ?? null : null),
-    [activeAttrCode, normalizedSchema],
-  );
+  const activeAttr = useMemo(() => logic.getActiveAttr(activeAttrCode), [activeAttrCode, logic]);
 
   const [textModalDraft, setTextModalDraft] = useState('');
 
+  const activeAttrNeedsTextModal = logic.needsTextModal(activeAttr);
+
   useEffect(() => {
-    if (!activeAttr) return;
-    if (activeAttr.type === 'text' || activeAttr.type === 'integer' || activeAttr.type === 'decimal') {
-      const v = characteristics[activeAttr.code];
-      setTextModalDraft(typeof v === 'string' ? v : '');
-    }
-  }, [activeAttr, characteristics]);
+    if (!activeAttr || !activeAttrNeedsTextModal) return;
+    const v = characteristics[activeAttr.code];
+    setTextModalDraft(typeof v === 'string' ? v : '');
+  }, [activeAttr, activeAttrNeedsTextModal, characteristics]);
 
   const closeActive = useCallback(() => {
     Keyboard.dismiss();
     setActiveAttrCode(null);
   }, []);
 
-  const rows = useMemo<RowVm[]>(() => {
-    return normalizedSchema.map((attr) => {
-      const label = pickTranslation(attr.title, lang) || attr.code;
-      const v = characteristics[attr.code];
-      const valueText = resolveValueText({ attr, value: v, lang, copy });
-      const requiredMark = attr.is_required ? ' *' : '';
-      return {
-        code: attr.code,
-        label: `${label}${requiredMark}`,
-        valueText,
-        attr,
-      };
-    });
-  }, [characteristics, copy, lang, normalizedSchema]);
-
-  const viewRows = useMemo(
-    () => rows.map(({ attr: _attr, ...rest }) => rest),
-    [rows],
-  );
+  const viewRows = useMemo(() => logic.getRows(), [logic]);
 
   const onPressRow = useCallback((code: string) => setActiveAttrCode(code), []);
 
   const modalItems = useMemo<SearchItem[]>(() => {
-    if (!activeAttr) return [];
-    if (activeAttr.type === 'select' || activeAttr.type === 'multiselect') {
-      return (activeAttr.options ?? [])
-        .map((o) => optionToItem(o, lang))
-        .filter((x) => x.id.trim().length > 0 && x.label.trim().length > 0);
-    }
-    if (activeAttr.type === 'bool') {
-      return [
-        { id: 'true', label: copy.yesLabel, keywords: ['true', '1'] },
-        { id: 'false', label: copy.noLabel, keywords: ['false', '0'] },
-      ];
-    }
-    return [];
-  }, [activeAttr, copy.noLabel, copy.yesLabel, lang]);
+    return logic.getModalItems(activeAttr);
+  }, [activeAttr, logic]);
 
   const selectedIds = useMemo(() => {
-    if (!activeAttr) return [];
-    const v = characteristics[activeAttr.code];
-    if (activeAttr.type === 'multiselect') return Array.isArray(v) ? v : [];
-    if (activeAttr.type === 'bool') return typeof v === 'boolean' ? [String(v)] : [];
-    if (typeof v === 'string') return v.trim().length > 0 ? [v] : [];
-    return [];
-  }, [activeAttr, characteristics]);
+    return logic.getSelectedIds(activeAttr);
+  }, [activeAttr, logic]);
 
   const handleSubmitSelection = useCallback(
     (payload: SearchSubmitPayload) => {
       if (!activeAttr) return;
-      if (activeAttr.type === 'multiselect') {
-        onChangeCharacteristic(activeAttr.code, payload.selectedIds);
-        return;
-      }
-      if (activeAttr.type === 'bool') {
-        const id = payload.selectedIds[0];
-        if (id === 'true') onChangeCharacteristic(activeAttr.code, true);
-        else if (id === 'false') onChangeCharacteristic(activeAttr.code, false);
-        return;
-      }
-      const id = payload.selectedIds[0] ?? '';
-      onChangeCharacteristic(activeAttr.code, id);
+      const value = logic.normalizeSelection(activeAttr, payload);
+      if (value === null) return;
+      onChangeCharacteristic(activeAttr.code, value);
+      closeActive();
     },
-    [activeAttr, onChangeCharacteristic],
+    [activeAttr, closeActive, logic, onChangeCharacteristic],
   );
 
-  const isSelectWithoutOptions = Boolean(activeAttr?.type === 'select' && modalItems.length === 0);
-  const isSearchableListVisible = Boolean(
-    activeAttr &&
-      ((activeAttr.type === 'select' && modalItems.length > 0) ||
-        activeAttr.type === 'multiselect' ||
-        activeAttr.type === 'bool'),
-  );
-  const isTextModalVisible = Boolean(
-    activeAttr &&
-      (isSelectWithoutOptions ||
-        activeAttr.type === 'text' ||
-        activeAttr.type === 'integer' ||
-        activeAttr.type === 'decimal'),
-  );
+  const modalState = useMemo(() => logic.getModalState(activeAttr, modalItems), [activeAttr, logic, modalItems]);
+  const isSearchableListVisible = modalState.isSearchableListVisible;
+  const isTextModalVisible = modalState.isTextModalVisible;
 
   const handleTextApply = useCallback(() => {
     if (!activeAttr) return;
@@ -197,10 +87,10 @@ export const CharacteriscticWizard = memo(function CharacteriscticWizard({
     closeActive();
   }, [activeAttr, closeActive, onChangeCharacteristic, textModalDraft]);
 
-  const inputLabel = useMemo(() => (activeAttr ? pickTranslation(activeAttr.title, lang) : ''), [activeAttr, lang]);
+  const inputLabel = useMemo(() => logic.resolveInputLabel(activeAttr), [activeAttr, logic]);
 
   return (
-    <CharacteriscticWizardView
+    <CharacteristicWizardView
       loading={loading}
       errorText={errorText}
       copy={copy}
@@ -215,13 +105,19 @@ export const CharacteriscticWizard = memo(function CharacteriscticWizard({
       onCloseActive={closeActive}
       onSubmitSelection={handleSubmitSelection}
       onRetry={onRetry}
+      inputTitle={copy.inputValueTitle}
       inputLabel={inputLabel}
       inputPlaceholder={inputLabel}
       inputValue={textModalDraft}
       onChangeInputValue={setTextModalDraft}
       onApplyInputValue={handleTextApply}
-      inputKeyboardType={activeAttr?.type === 'text' ? 'default' : 'numeric'}
+      inputKeyboardType={
+        activeAttr?.type === 'integer' || activeAttr?.type === 'decimal' ? 'numeric' : 'default'
+      }
     />
   );
 });
+
+// Backward-compatible export while typoed symbol is still referenced.
+export const CharacteriscticWizard = CharacteristicWizard;
 

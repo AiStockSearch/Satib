@@ -84,6 +84,18 @@ describe('Cosmos · сценарий «поля выбора категории 
     expect(getByTestId('category-filters-cosmos-select-long')).toBeTruthy();
   });
 
+  it('FilterSelectField RequiredEmptyFallback: рендерится обязательное поле', () => {
+    const RequiredEmptyFallback = filterSelectFixtures.RequiredEmptyFallback as FixtureFn;
+    const { getByTestId } = render(<RequiredEmptyFallback />);
+    expect(getByTestId('category-filters-cosmos-select-required-empty')).toBeTruthy();
+  });
+
+  it('FilterSelectField ExplicitStatusOverridesFallback: рендерится явный статус-кейс', () => {
+    const ExplicitStatusOverridesFallback = filterSelectFixtures.ExplicitStatusOverridesFallback as FixtureFn;
+    const { getByTestId } = render(<ExplicitStatusOverridesFallback />);
+    expect(getByTestId('category-filters-cosmos-select-required-explicit')).toBeTruthy();
+  });
+
   it('NumericRangeInputs Empty: оба placeholder-инпута на месте', () => {
     const Empty = numericFixtures.Empty as FixtureFn;
     const { getByTestId } = render(<Empty />);

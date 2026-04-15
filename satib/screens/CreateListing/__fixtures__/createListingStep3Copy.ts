@@ -7,7 +7,7 @@ export const listingStep3Copy: MediaDocumentsWizardCopy = {
   photosPickHint: 'Минимальный размер 200×200, форматы .jpeg.jpg.heic.png, до 20 МБ',
   addPhotoTileTitleLines: ['Добавить', 'фото'],
   videoPickLabel: 'Добавьте видеообзор',
-  videoPickHint: 'MP4 · до 67 сек · до 1080p · автооптимизация',
+  videoPickHint: 'MP4 · до 60 сек · до 1080p · автооптимизация',
   addVideoTileTitleLines: ['Добавить', 'видео'],
   closeLabel: 'Закрыть',
   cameraLabel: 'Камера',

@@ -1,8 +1,7 @@
 /* eslint-disable lingui/no-unlocalized-strings */
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { CharacteriscticWizardView } from './screen';
+import { CharacteristicWizardView } from './screen';
 
 const copy = {
   emptyTitle: 'Нет характеристик',
@@ -15,14 +14,17 @@ const copy = {
   pickValueSearchPlaceholder: 'Поиск…',
   applyLabel: 'Применить',
   closeLabel: 'Закрыть',
+  inputValueTitle: 'Введите значение',
   inputSubmitLabel: 'Применить',
   inputCancelLabel: 'Отмена',
+  requiredFieldErrorText: 'Обязательное поле',
 };
 
 const styles = StyleSheet.create({
   root: { flex: 1, padding: 16, backgroundColor: '#fff' },
   list: { flex: 1 },
   listContent: { paddingBottom: 16 },
+  listFooterSpacer: { height: 120 },
   rowWrap: { marginBottom: 10 },
   stateWrap: { alignItems: 'center', justifyContent: 'center' },
   stateTitle: { marginBottom: 8 },
@@ -32,7 +34,7 @@ const styles = StyleSheet.create({
 
 export default {
   Loading: () => (
-    <CharacteriscticWizardView
+    <CharacteristicWizardView
       loading={true}
       errorText={null}
       copy={copy}
@@ -46,6 +48,7 @@ export default {
       modalMode="single"
       onCloseActive={() => undefined}
       onSubmitSelection={() => undefined}
+      inputTitle="Введите значение"
       inputLabel="Значение"
       inputPlaceholder="Введите…"
       inputValue=""
@@ -56,7 +59,7 @@ export default {
   ),
 
   Error: () => (
-    <CharacteriscticWizardView
+    <CharacteristicWizardView
       loading={false}
       errorText="Не удалось загрузить характеристики."
       copy={copy}
@@ -71,6 +74,7 @@ export default {
       onCloseActive={() => undefined}
       onSubmitSelection={() => undefined}
       onRetry={() => undefined}
+      inputTitle="Введите значение"
       inputLabel="Значение"
       inputPlaceholder="Введите…"
       inputValue=""
@@ -81,7 +85,7 @@ export default {
   ),
 
   Empty: () => (
-    <CharacteriscticWizardView
+    <CharacteristicWizardView
       loading={false}
       errorText={null}
       copy={copy}
@@ -95,6 +99,7 @@ export default {
       modalMode="single"
       onCloseActive={() => undefined}
       onSubmitSelection={() => undefined}
+      inputTitle="Введите значение"
       inputLabel="Значение"
       inputPlaceholder="Введите…"
       inputValue=""
@@ -105,7 +110,7 @@ export default {
   ),
 
   FewRows: () => (
-    <CharacteriscticWizardView
+    <CharacteristicWizardView
       loading={false}
       errorText={null}
       copy={copy}
@@ -123,6 +128,7 @@ export default {
       modalMode="single"
       onCloseActive={() => undefined}
       onSubmitSelection={() => undefined}
+      inputTitle="Введите значение"
       inputLabel="Значение"
       inputPlaceholder="Введите…"
       inputValue=""
@@ -134,7 +140,7 @@ export default {
 
   WithFooterPadding: () => (
     <View style={{ flex: 1 }}>
-      <CharacteriscticWizardView
+      <CharacteristicWizardView
         loading={false}
         errorText={null}
         copy={copy}
@@ -148,6 +154,7 @@ export default {
         modalMode="single"
         onCloseActive={() => undefined}
         onSubmitSelection={() => undefined}
+        inputTitle="Введите значение"
         inputLabel="Значение"
         inputPlaceholder="Введите…"
         inputValue=""

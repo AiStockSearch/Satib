@@ -1,6 +1,10 @@
-import type { ListingWizardDraft, LocalMediaItemId } from '@/features/listing-wizard';
+import type { LocalMediaItemId } from '@/features/listing-wizard';
 
-import type { BuildCreateListingPayloadResult, CreateListingUploadedMediaRef, CreateListingPayload } from './types';
+import type {
+  BuildCreateListingPayloadParams,
+  BuildCreateListingPayloadResult,
+  CreateListingPayload,
+} from './types';
 
 function parsePriceAmount(input: string): number | null {
   const trimmed = String(input).trim();
@@ -9,11 +13,25 @@ function parsePriceAmount(input: string): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
-export function buildCreateListingPayload(params: {
-  draft: ListingWizardDraft;
-  uploadedById: Record<LocalMediaItemId, CreateListingUploadedMediaRef | undefined>;
-}): BuildCreateListingPayloadResult {
+export function buildCreateListingPayload(params: BuildCreateListingPayloadParams): BuildCreateListingPayloadResult {
   const { draft, uploadedById } = params;
+
+  if (params.mediaPolicy?.pipeline.validateBeforeSubmit) {
+    if (!params.mediaPolicy.capabilities.video.enabled && draft.videoIds.length > 0) {
+      return { ok: false, reason: 'media_policy_violation', violation: { code: 'video_not_allowed' } };
+    }
+    if (draft.videoIds.length > params.mediaPolicy.constraints.video.maxCount) {
+      return { ok: false, reason: 'media_policy_violation', violation: { code: 'video_limit_reached' } };
+    }
+    for (const id of draft.videoIds) {
+      const item = draft.mediaById[id];
+      const durationMs = item?.meta?.durationMs ?? 0;
+      const durationSec = Math.ceil(durationMs / 1000);
+      if (durationSec > params.mediaPolicy.constraints.video.maxDurationSec) {
+        return { ok: false, reason: 'media_policy_violation', violation: { code: 'video_too_long' } };
+      }
+    }
+  }
 
   const missingIds: LocalMediaItemId[] = [];
 

@@ -15,11 +15,13 @@ function isNumericLike(input: string): boolean {
 export const PriceContactsWizard = memo(function PriceContactsWizard({
   mode,
   priceAmount,
+  priceCurrency,
   negotiable,
   exchangePossible: _exchangePossible,
   contactPhone,
   onChangeMode,
   onChangePriceAmount,
+  onChangePriceCurrency,
   onToggleNegotiable,
   onChangeContactPhone,
   copy,
@@ -48,12 +50,14 @@ export const PriceContactsWizard = memo(function PriceContactsWizard({
     <PriceContactsWizardView
       mode={mode}
       priceAmount={priceAmount}
+      priceCurrency={priceCurrency}
       negotiable={negotiable}
       contactPhone={contactPhone}
       copy={copy}
       styles={styles}
       onPressMode={onPressMode}
       onChangePriceAmount={onPriceChangeText}
+      onChangePriceCurrency={onChangePriceCurrency}
       onToggleNegotiable={onToggleNegotiable}
       onChangeContactPhone={onChangeContactPhone}
     />

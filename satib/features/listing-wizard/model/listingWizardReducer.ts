@@ -145,6 +145,9 @@ export function listingWizardReducer(state: ListingWizardState, action: ListingW
     case 'DRAFT_SET_PRICE_AMOUNT':
       return { ...state, draft: { ...state.draft, priceAmount: action.priceAmount } };
 
+    case 'DRAFT_SET_PRICE_CURRENCY':
+      return { ...state, draft: { ...state.draft, priceCurrency: action.priceCurrency } };
+
     case 'DRAFT_SET_OPTION':
       return {
         ...state,

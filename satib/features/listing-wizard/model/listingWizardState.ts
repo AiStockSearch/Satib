@@ -30,6 +30,7 @@ export type ListingWizardPriceOptions = {
   deliveryAvailable: boolean;
   negotiable: boolean;
 };
+export type ListingWizardPriceCurrency = 'UZS' | 'TJS' | 'USD';
 
 export type ListingWizardContactType = 'private' | 'business';
 
@@ -98,6 +99,7 @@ export type ListingWizardDraft = {
   description: string;
   /** Строка поля ввода; парсинг числа — на шаге публикации. */
   priceAmount: string;
+  priceCurrency: ListingWizardPriceCurrency;
   options: ListingWizardPriceOptions;
   contacts: ListingWizardContactsDraft;
   contactPhone: string;
@@ -128,6 +130,7 @@ export const initialListingWizardDraft: ListingWizardDraft = {
   mediaById: {},
   description: '',
   priceAmount: '',
+  priceCurrency: 'UZS',
   options: {
     exchangePossible: false,
     deliveryAvailable: false,

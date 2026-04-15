@@ -19,6 +19,7 @@ export function MediaDocumentsWizardView(props: MediaDocumentsWizardViewProps) {
     styles,
     copy,
     isPicking,
+    isVideoEnabled,
     photoGridItems,
     videoListItems,
     sourceModal,
@@ -121,54 +122,59 @@ export function MediaDocumentsWizardView(props: MediaDocumentsWizardViewProps) {
             )}
           </View>
 
-          <Typography weight="bold" style={styles.sectionTitle}>
-            {copy.videoPickLabel}
-          </Typography>
+          {isVideoEnabled ? (
+            <>
+              <Typography weight="bold" style={styles.sectionTitle}>
+                {copy.videoPickLabel}
+              </Typography>
 
-          <View>
-            {videoListItems.some((x) => x.kind === 'row') ? (
-              <View style={[styles.videoList, styles.videoListCard]} testID="listing-wizard-step3-videos-list">
-                {videoListItems.map((item) => {
-                  if (item.kind === 'add') {
-                    return (
-                      <DashedActionTile
-                        key="add-video"
-                        variant="grid"
-                        titleLines={copy.addVideoTileTitleLines}
-                        onPress={() => onOpenSourceModal('video')}
-                        disabled={isPicking}
-                        containerStyle={styles.gridItem}
-                      />
-                    );
-                  }
-                  return (
-                    <VideoRow
-                      key={item.row.id}
-                      styles={styles}
-                      row={item.row}
-                      removeLabel={copy.removeLabel}
-                      onRemoveAtIndex={onRemoveVideoAt}
-                    />
-                  );
-                })}
+              <View>
+                {videoListItems.some((x) => x.kind === 'row') ? (
+                  <View style={[styles.videoList, styles.videoListCard]} testID="listing-wizard-step3-videos-list">
+                    {videoListItems.map((item) => {
+                      if (item.kind === 'add') {
+                        return (
+                          <DashedActionTile
+                            key="add-video"
+                            variant="grid"
+                            titleLines={copy.addVideoTileTitleLines}
+                            onPress={() => onOpenSourceModal('video')}
+                            disabled={isPicking}
+                            testID="listing-wizard-step3-add-video"
+                            containerStyle={styles.gridItem}
+                          />
+                        );
+                      }
+                      return (
+                        <VideoRow
+                          key={item.row.id}
+                          styles={styles}
+                          row={item.row}
+                          removeLabel={copy.removeLabel}
+                          onRemoveAtIndex={onRemoveVideoAt}
+                        />
+                      );
+                    })}
+                  </View>
+                ) : (
+                  <Pressable
+                    style={[styles.dashedCard, styles.dashedCardVideo]}
+                    onPress={() => onOpenSourceModal('video')}
+                    disabled={isPicking}
+                    accessibilityRole="button"
+                    accessibilityLabel={copy.videoPickLabel}
+                    testID="listing-wizard-step3-pick-videos"
+                  >
+                    <Typography weight="bold" style={[styles.dashedTitle]}>
+                      {copy.videoPickLabel}
+                    </Typography>
+                    <Typography style={styles.dashedSub}>{copy.videoPickHint}</Typography>
+                    {isPicking ? <Typography style={styles.dashedSub}>{copy.compressingLabel}</Typography> : null}
+                  </Pressable>
+                )}
               </View>
-            ) : (
-              <Pressable
-                style={[styles.dashedCard, styles.dashedCardVideo]}
-                onPress={() => onOpenSourceModal('video')}
-                disabled={isPicking}
-                accessibilityRole="button"
-                accessibilityLabel={copy.videoPickLabel}
-                testID="listing-wizard-step3-pick-videos"
-              >
-                <Typography weight="bold" style={[styles.dashedTitle]}>
-                  {copy.videoPickLabel}
-                </Typography>
-                <Typography style={styles.dashedSub}>{copy.videoPickHint}</Typography>
-                {isPicking ? <Typography style={styles.dashedSub}>{copy.compressingLabel}</Typography> : null}
-              </Pressable>
-            )}
-          </View>
+            </>
+          ) : null}
         </View>
       </ScrollView>
       <MediaSourcePickerModal

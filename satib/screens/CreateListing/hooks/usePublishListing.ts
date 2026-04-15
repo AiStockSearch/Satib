@@ -25,6 +25,7 @@ import {
   type ListingAdPersistResult,
   type ListingAdMediaPorts,
 } from '../domain';
+import { createMediaPolicy, resolveVideoPolicyToastMessage } from '../domain/media';
 import {
   useCreateListingFlowOptions,
   useOptionalCreateListingPublish,
@@ -33,11 +34,9 @@ import {
   mediaUploadFailureLogKey,
   persistHttpFailureLogKey,
   type PublishPipelineEvent,
-} from '../domain/publishEvents';
-import {
   classifyListingPublishFailureSource,
   type ListingPublishFailureSource,
-} from '../domain/classifyListingPublishFailureSource';
+} from '../domain/publish';
 
 type UploadedMediaRef = {
   serverId: string;
@@ -136,6 +135,7 @@ export function usePublishListing(deps?: {
     status: 'idle' as const,
     errorMessage: null,
     persistHttpStatus: null as number | null,
+    failureSource: 'validation' as const,
     uploadedById: {},
     failedById: {},
   };
@@ -380,6 +380,66 @@ export function usePublishListing(deps?: {
 
   const publish = useCallback(async () => {
     if (inFlightRef.current || publishState.status === 'uploading') return;
+    const mediaPolicy = createMediaPolicy({
+      categoryId: wizardState.draft.categoryId,
+      categoryPathIds: wizardState.draft.categoryPath.map((segment) => segment.id),
+      categoryPathTitles: wizardState.draft.categoryPath.map((segment) => segment.title),
+    });
+    if (mediaPolicy.pipeline.validateBeforeSubmit) {
+      if (!mediaPolicy.capabilities.video.enabled && wizardState.draft.videoIds.length > 0) {
+        dispatch(buildPublishFailAction('video_not_allowed', null));
+        showBriefHintToast(
+          resolveVideoPolicyToastMessage({
+            messageKey: mediaPolicy.messages.videoNotAllowedForCategory,
+            maxDurationSec: mediaPolicy.constraints.video.maxDurationSec,
+            i18n,
+          })
+        );
+        uiLogWarn('listingWizard.publish.validation.blocked', {
+          reason: 'video_not_allowed',
+          categoryId: wizardState.draft.categoryId,
+        });
+        return;
+      }
+      if (wizardState.draft.videoIds.length > mediaPolicy.constraints.video.maxCount) {
+        dispatch(buildPublishFailAction('video_limit_reached', null));
+        showBriefHintToast(
+          resolveVideoPolicyToastMessage({
+            messageKey: mediaPolicy.messages.videoLimitReached,
+            maxDurationSec: mediaPolicy.constraints.video.maxDurationSec,
+            i18n,
+          })
+        );
+        uiLogWarn('listingWizard.publish.validation.blocked', {
+          reason: 'video_limit_reached',
+          categoryId: wizardState.draft.categoryId,
+          maxCount: mediaPolicy.constraints.video.maxCount,
+        });
+        return;
+      }
+      for (const id of wizardState.draft.videoIds) {
+        const item = wizardState.draft.mediaById[id];
+        const durationMs = item?.meta?.durationMs ?? 0;
+        const durationSec = Math.ceil(durationMs / 1000);
+        if (durationSec > mediaPolicy.constraints.video.maxDurationSec) {
+          dispatch(buildPublishFailAction('video_too_long', null));
+          showBriefHintToast(
+            resolveVideoPolicyToastMessage({
+              messageKey: mediaPolicy.messages.videoTooLong,
+              maxDurationSec: mediaPolicy.constraints.video.maxDurationSec,
+              i18n,
+            })
+          );
+          uiLogWarn('listingWizard.publish.validation.blocked', {
+            reason: 'video_too_long',
+            categoryId: wizardState.draft.categoryId,
+            maxDurationSec: mediaPolicy.constraints.video.maxDurationSec,
+            actualDurationSec: durationSec,
+          });
+          return;
+        }
+      }
+    }
     inFlightRef.current = true;
     dispatch({ type: 'PUBLISH_START' });
     uiLogInfo('listingWizard.publish.start', {

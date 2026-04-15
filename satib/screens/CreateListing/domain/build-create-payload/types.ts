@@ -1,4 +1,5 @@
-import type { LocalMediaItemId } from '@/features/listing-wizard';
+import type { ListingWizardDraft, LocalMediaItemId } from '@/features/listing-wizard';
+import type { MediaPolicy } from '../mediaPolicy/types';
 
 export type CreateListingUploadedMediaRef = {
   serverId: string;
@@ -30,7 +31,19 @@ export type CreateListingPayload = {
   };
 };
 
+export type MediaPolicyViolationCode =
+  | 'video_not_allowed'
+  | 'video_limit_reached'
+  | 'video_too_long';
+
+export type BuildCreateListingPayloadParams = {
+  draft: ListingWizardDraft;
+  uploadedById: Record<LocalMediaItemId, CreateListingUploadedMediaRef | undefined>;
+  mediaPolicy?: MediaPolicy;
+};
+
 export type BuildCreateListingPayloadResult =
   | { ok: true; payload: CreateListingPayload }
-  | { ok: false; reason: 'missing_uploaded_refs'; missingIds: LocalMediaItemId[] };
+  | { ok: false; reason: 'missing_uploaded_refs'; missingIds: LocalMediaItemId[] }
+  | { ok: false; reason: 'media_policy_violation'; violation: { code: MediaPolicyViolationCode } };
 

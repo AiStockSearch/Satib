@@ -4,16 +4,20 @@ import { BackHandler } from 'react-native';
 
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
+import { CreateListingProviders } from '../flow/CreateListingProviders';
+import { useCreateListingWizardVm } from '../flow/CreateListingWizardVmContext';
 
 jest.mock('@react-navigation/native', () => {
   const actual = jest.requireActual('@react-navigation/native');
   return {
     ...actual,
     useFocusEffect: (cb: any) => cb(),
+    useNavigation: () => ({ goBack: jest.fn(), navigate: jest.fn() }),
   };
 });
 
 jest.mock('@/features/listing-wizard', () => ({
+  ...jest.requireActual('@/features/listing-wizard'),
   LISTING_WIZARD_DESCRIPTION_MAX_LEN: 9000,
   LISTING_WIZARD_DESCRIPTION_MIN_LEN: 40,
   LISTING_WIZARD_TITLE_MAX_LEN: 80,
@@ -138,6 +142,7 @@ jest.mock('../hooks/usePublishListing', () => ({
 }));
 
 jest.mock('../flow/CreateListingFlowProvider', () => ({
+  ...jest.requireActual('../flow/CreateListingFlowProvider'),
   useCreateListingFlowOptions: () => ({ flowMode: 'create', sourceAdId: null }),
 }));
 
@@ -179,6 +184,19 @@ describe('useCreateListingWizardConnector', () => {
     });
 
     expect(navigation.navigate).toHaveBeenCalledWith(APP_ROUTER.Home, { screen: APP_ROUTER.HomeFeed });
+  });
+
+  it('wires create flow through single root provider', () => {
+    const wrapper = ({ children }: { children: React.ReactNode }) => (
+      <LinguiProvider>
+        <CreateListingProviders flowMode="create" sourceAdId={null}>
+          {children}
+        </CreateListingProviders>
+      </LinguiProvider>
+    );
+
+    const { result } = renderHook(() => useCreateListingWizardVm(), { wrapper });
+    expect(result.current.viewProps.stepIndex).toBe(0);
   });
 });
 

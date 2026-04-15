@@ -98,8 +98,10 @@ export type CreateListingCustomText = {
     pickValueSearchPlaceholder: string;
     applyLabel: string;
     closeLabel: string;
+    inputValueTitle: string;
     inputSubmitLabel: string;
     inputCancelLabel: string;
+    requiredFieldErrorText: string;
   };
   step3: {
     title: string;
@@ -134,7 +136,12 @@ export type CreateListingCustomText = {
     modeHintNegotiable?: string;
     priceLabel: string;
     pricePlaceholder: string;
-    currencySuffix: string;
+    currencyLabel: string;
+    currencyOptions: {
+      UZS: string;
+      TJS: string;
+      USD: string;
+    };
     negotiableLabel: string;
     contactPhoneLabel: string;
     contactPhonePlaceholder: string;
@@ -434,8 +441,10 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       pickValueSearchPlaceholder: i18n._(t`Поиск...`),
       applyLabel: i18n._(t`Применить`),
       closeLabel: i18n._(t`Закрыть`),
+      inputValueTitle: i18n._(t`Введите значение`),
       inputSubmitLabel: i18n._(t`Применить`),
       inputCancelLabel: i18n._(t`Отмена`),
+      requiredFieldErrorText: i18n._(t`Обязательное поле`),
     }),
     [i18n, i18n.locale],
   );
@@ -448,7 +457,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       photosPickHint: i18n._(t`Минимальный размер 200×200, форматы .jpeg .jpg .heic .png, до 20 МБ`),
       addPhotoTileTitleLines: [i18n._(t`Добавить`), i18n._(t`фото`)] as [string, string],
       videoPickLabel: i18n._(t`Добавьте видеообзор`),
-      videoPickHint: i18n._(t`MP4 · до 67 сек · до 1080p · автооптимизация`),
+      videoPickHint: i18n._(t`MP4 · до 60 сек · до 1080p · автооптимизация`),
       addVideoTileTitleLines: [i18n._(t`Добавить`), i18n._(t`видео`)] as [string, string],
       closeLabel: i18n._(t`Закрыть`),
       cameraLabel: i18n._(t`Камера`),
@@ -483,7 +492,12 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       modeHintNegotiable: i18n._(t`Покупатель увидит «Договорная цена». Цена будет скрыта.`),
       priceLabel: i18n._(t`Цена за 1 шт`),
       pricePlaceholder: i18n._(t`0`),
-      currencySuffix: i18n._(t`сум`),
+      currencyLabel: i18n._(t`Валюта`),
+      currencyOptions: {
+        UZS: i18n._(t`сум`),
+        TJS: i18n._(t`сомони`),
+        USD: i18n._(t`доллар`),
+      },
       negotiableLabel: i18n._(t`Договорная цена`),
       contactPhoneLabel: i18n._(t`Телефон`),
       contactPhonePlaceholder: i18n._(t`+998…`),

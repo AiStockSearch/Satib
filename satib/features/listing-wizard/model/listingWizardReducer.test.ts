@@ -51,6 +51,7 @@ describe('listingWizardReducer', () => {
       { type: 'DRAFT_ADD_MEDIA_ITEM', item: v1 },
       { type: 'DRAFT_SET_DESCRIPTION', description: 'Good' },
       { type: 'DRAFT_SET_PRICE_AMOUNT', priceAmount: '100000' },
+      { type: 'DRAFT_SET_PRICE_CURRENCY', priceCurrency: 'USD' },
       { type: 'DRAFT_SET_OPTION', key: 'negotiable', value: true },
       { type: 'DRAFT_SET_CONTACT_PHONE', contactPhone: '+99890' },
     ]);
@@ -61,6 +62,7 @@ describe('listingWizardReducer', () => {
     expect(s.draft.characteristics.brand).toBe('Apple');
     expect(s.draft.photoIds).toEqual([p1.id]);
     expect(s.draft.videoIds).toEqual([v1.id]);
+    expect(s.draft.priceCurrency).toBe('USD');
     expect(s.draft.options.negotiable).toBe(true);
   });
 

@@ -1,7 +1,7 @@
 import type { ListingWizardDraft } from '@/features/listing-wizard';
 import { initialListingWizardDraft } from '@/features/listing-wizard';
 
-import { buildCreateAdDtoFromDraft, regionCodeToRegionEnum } from '../domain/build-create-ad-dto/buildCreateAdDtoFromDraft';
+import { buildCreateAdDtoFromDraft, regionCodeToRegionEnum } from '../domain/payload';
 
 describe('regionCodeToRegionEnum', () => {
   it('maps known region codes', () => {
@@ -73,6 +73,27 @@ describe('buildCreateAdDtoFromDraft', () => {
     expect(res.payload.location.countryCode).toBe('UZ');
     expect(res.payload.region).toBe('TASHKENT');
     expect((res.payload.attributes as any).skip).toBeUndefined();
+  });
+
+  it('uses selected draft currency for fixed price', () => {
+    const draft: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      categoryId: 'cat',
+      priceAmount: '100',
+      priceCurrency: 'USD',
+      options: { ...initialListingWizardDraft.options, negotiable: false, exchangePossible: false },
+      location: { latitude: 1, longitude: 2, addressLabel: 'addr', cityName: 'Ташкент' },
+    } as any;
+
+    const res = buildCreateAdDtoFromDraft({
+      draft,
+      settings,
+      resolvedLocation: { country_code: 'UZ', region_code: 'tashkent' } as any,
+    });
+
+    expect(res.ok).toBe(true);
+    if (!res.ok) throw new Error('expected ok');
+    expect(res.payload.priceCurrency).toBe('USD');
   });
 
   it('sends integer attributes as JSON numbers, not strings', () => {
@@ -247,6 +268,26 @@ describe('buildCreateAdDtoFromDraft', () => {
     if (!res.ok) throw new Error('expected ok');
     expect(res.payload.price).toBeUndefined();
     expect(res.payload.isNegotiable).toBe(true);
+  });
+
+  it('keeps success and omits price for non-numeric fixed amount', () => {
+    const draft: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      categoryId: 'cat',
+      priceAmount: 'abc',
+      options: { ...initialListingWizardDraft.options, negotiable: false, exchangePossible: false },
+      location: { latitude: 1, longitude: 2, addressLabel: 'addr', cityName: 'Ташкент' },
+    } as any;
+
+    const res = buildCreateAdDtoFromDraft({
+      draft,
+      settings,
+      resolvedLocation: { country_code: 'UZ', region_code: 'tashkent' } as any,
+    });
+    expect(res.ok).toBe(true);
+    if (!res.ok) throw new Error('expected ok');
+    expect(res.payload.price).toBeUndefined();
+    expect(res.payload.priceCurrency).toBeUndefined();
   });
 });
 
