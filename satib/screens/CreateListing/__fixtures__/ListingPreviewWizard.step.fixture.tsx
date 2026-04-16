@@ -83,6 +83,8 @@ function Step7FixtureShell(params: { draft: ListingWizardDraft; schema: Category
         noLabel="Нет"
         currencyCode="сум"
         negotiableLabel="Договорная"
+        exchangeLabel="Обмен"
+        freeLabel="Бесплатно"
         copy={MOCK_COPY}
       />
     </View>

@@ -11,7 +11,18 @@ import {
 type CreateAxiosDeps = {
   baseUrl?: string | null;
   tokenManager?: { getAccessToken(): string | null; refreshAccessToken(): Promise<string> };
+  onVerifyRequired?: (payload: { reason: '401_after_retry' | '403_blocked_like'; status: number | null }) => void;
 };
+
+let runtimeOnVerifyRequired:
+  | ((payload: { reason: '401_after_retry' | '403_blocked_like'; status: number | null }) => void)
+  | undefined;
+
+export function setAuthInterceptorVerifyRequiredCallback(
+  callback: ((payload: { reason: '401_after_retry' | '403_blocked_like'; status: number | null }) => void) | undefined
+): void {
+  runtimeOnVerifyRequired = callback;
+}
 
 /**
  * Authenticated axios client:
@@ -33,7 +44,10 @@ export function createAuthenticatedAxiosClient(deps: CreateAxiosDeps = {}): Axio
   });
   installHttpTracing(client, 'auth');
   installAuthRequestInterceptor(client, { tokenManager: tm });
-  installAuthResponseInterceptor(client, { tokenManager: tm });
+  installAuthResponseInterceptor(client, {
+    tokenManager: tm,
+    onVerifyRequired: deps.onVerifyRequired ?? runtimeOnVerifyRequired,
+  });
 
   return client;
 }

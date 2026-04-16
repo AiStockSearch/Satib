@@ -2,6 +2,8 @@ const NUMERIC_STRING_ATTRIBUTE_KEYS = new Set<string>([
   'capacity_kg',
   'shutter_count',
   'plant_type',
+  'size',
+  'features',
 ]);
 
 export function isNumericStringAttributeKey(code: string | null | undefined): boolean {
@@ -11,9 +13,10 @@ export function isNumericStringAttributeKey(code: string | null | undefined): bo
 }
 
 /**
- * Черновик мастера хранит числовые характеристики (integer/decimal в схеме категории) как строки из TextInput.
- * Большинство numeric-like полей отправляем как number, но часть ключей по backend-схеме
- * строго ожидается строкой (например `capacity_kg`).
+ * Черновик хранит числовые характеристики как строки из TextInput.
+ * На API отправляем смешанно:
+ * - integer/decimal значения -> number;
+ * - известные backend-исключения -> string.
  */
 export function normalizeListingAttributesForAdsApi(input: Record<string, unknown>): Record<string, unknown> {
   const out: Record<string, unknown> = {};

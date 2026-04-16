@@ -19,6 +19,8 @@ describe('draftToPreviewDetailsVm', () => {
       noLabel: 'Нет',
       currencyCode: 'сум',
       negotiableLabel: 'Договорная',
+      exchangeLabel: 'Обмен',
+      freeLabel: 'Бесплатно',
     });
 
     expect(vm.characteristics).toEqual([]);
@@ -65,6 +67,8 @@ describe('draftToPreviewDetailsVm', () => {
       noLabel: 'Нет',
       currencyCode: 'сум',
       negotiableLabel: 'Договорная',
+      exchangeLabel: 'Обмен',
+      freeLabel: 'Бесплатно',
     });
 
     expect(vm.characteristics).toEqual([
@@ -94,6 +98,8 @@ describe('draftToPreviewDetailsVm', () => {
       noLabel: 'Нет',
       currencyCode: 'сум',
       negotiableLabel: 'Договорная',
+      exchangeLabel: 'Обмен',
+      freeLabel: 'Бесплатно',
     });
 
     expect(vm.images.map((x) => x.id)).toEqual(['photo:1', 'photo:2', 'video:1']);
@@ -114,9 +120,55 @@ describe('draftToPreviewDetailsVm', () => {
       noLabel: 'Нет',
       currencyCode: 'сум',
       negotiableLabel: 'Договорная',
+      exchangeLabel: 'Обмен',
+      freeLabel: 'Бесплатно',
     });
 
     expect(vm.priceText).toBe('Договорная');
+  });
+
+  it('uses exchange label when exchange option enabled', () => {
+    const draft: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      options: { ...initialListingWizardDraft.options, exchangePossible: true },
+      priceAmount: '',
+    };
+
+    const vm = draftToPreviewDetailsVm({
+      draft,
+      schema: [],
+      lang: 'ru',
+      yesLabel: 'Да',
+      noLabel: 'Нет',
+      currencyCode: 'сум',
+      negotiableLabel: 'Договорная',
+      exchangeLabel: 'Обмен',
+      freeLabel: 'Бесплатно',
+    });
+
+    expect(vm.priceText).toBe('Обмен');
+  });
+
+  it('uses free label when price amount is empty and no flags are enabled', () => {
+    const draft: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      options: { ...initialListingWizardDraft.options, exchangePossible: false, negotiable: false },
+      priceAmount: '',
+    };
+
+    const vm = draftToPreviewDetailsVm({
+      draft,
+      schema: [],
+      lang: 'ru',
+      yesLabel: 'Да',
+      noLabel: 'Нет',
+      currencyCode: 'сум',
+      negotiableLabel: 'Договорная',
+      exchangeLabel: 'Обмен',
+      freeLabel: 'Бесплатно',
+    });
+
+    expect(vm.priceText).toBe('Бесплатно');
   });
 });
 

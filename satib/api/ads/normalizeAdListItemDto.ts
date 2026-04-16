@@ -46,6 +46,45 @@ function pickNum(x: Record<string, unknown>, ...keys: string[]): number | undefi
   return undefined;
 }
 
+function resolvePriceAmountAndCurrency(x: Record<string, unknown>): {
+  amount?: number;
+  currency?: string;
+} {
+  const flatAmount = pickNum(x, 'price');
+  const flatCurrency = pickStr(x, 'currency');
+  if (flatAmount != null) {
+    return { amount: flatAmount, currency: flatCurrency ?? undefined };
+  }
+
+  const priceRaw = x.price;
+  if (!priceRaw || typeof priceRaw !== 'object' || Array.isArray(priceRaw)) {
+    return { amount: undefined, currency: flatCurrency ?? undefined };
+  }
+  const priceObj = priceRaw as Record<string, unknown>;
+
+  const display =
+    priceObj.display && typeof priceObj.display === 'object' && !Array.isArray(priceObj.display)
+      ? (priceObj.display as Record<string, unknown>)
+      : null;
+  const original =
+    priceObj.original && typeof priceObj.original === 'object' && !Array.isArray(priceObj.original)
+      ? (priceObj.original as Record<string, unknown>)
+      : null;
+
+  const amount =
+    (display ? pickNum(display, 'amount') : undefined) ??
+    (original ? pickNum(original, 'amount') : undefined);
+  const currency =
+    (display ? pickStr(display, 'currency') : null) ??
+    (original ? pickStr(original, 'currency') : null) ??
+    flatCurrency;
+
+  return {
+    amount,
+    currency: currency ?? undefined,
+  };
+}
+
 function normalizePhoto(raw: unknown): AdPhotoDto | null {
   if (typeof raw === 'string') {
     const url = raw.trim();
@@ -194,6 +233,7 @@ export function normalizeAdListItemDto(raw: unknown): AdListItemDto | null {
 
   const createdAt = pickStr(x, 'createdAt', 'created_at');
   const categoryIdTrail = parseCategoryIdTrail(x);
+  const normalizedPrice = resolvePriceAmountAndCurrency(x);
 
   return {
     id,
@@ -205,8 +245,8 @@ export function normalizeAdListItemDto(raw: unknown): AdListItemDto | null {
       pickStr(x, 'previewUrl', 'preview_url', 'thumbnailUrl', 'thumbnail_url', 'main_photo_url', 'mainPhotoUrl') ??
       undefined,
     views: pickNum(x, 'views'),
-    price: pickNum(x, 'price'),
-    currency: pickStr(x, 'currency') ?? undefined,
+    price: normalizedPrice.amount,
+    currency: normalizedPrice.currency,
     createdAt: createdAt ?? undefined,
     photos,
     categoryId,

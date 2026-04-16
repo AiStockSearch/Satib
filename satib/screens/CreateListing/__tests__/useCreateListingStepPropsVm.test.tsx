@@ -1,7 +1,13 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import { act, renderHook } from '@testing-library/react-native';
+import { render } from '@testing-library/react-native';
+import { I18nProvider } from '@lingui/react';
+import { i18n as linguiI18n, setupI18n } from '@lingui/core';
 
 import { useCreateListingStepPropsVm } from '../hooks/useCreateListingStepPropsVm';
+import { ListingPreviewWizard } from '../components/ListingPreviewWizard';
+import { createInitialListingWizardDraft } from '@/features/listing-wizard/model/listingWizardState';
+import { FAVORITES_DEFAULT_IMAGE_URI } from '@/constants/favorites';
 
 const mockFlowOptions = {
   flowMode: 'create' as 'create' | 'edit' | 'republish',
@@ -14,10 +20,29 @@ const mockPublishState = {
   persistHttpStatus: null as number | null,
   failureSource: null as 'network' | 'server' | 'validation' | null,
 };
+const mockUseUserMeQuery = jest.fn(() => ({ data: { name: 'Профиль Имя' } }));
 
 jest.mock('@/hooks/useSatibRuntimeSettings', () => ({
   useSatibRuntimeSettings: () => ({ locale: 'ru' }),
 }));
+
+jest.mock('@/api/users', () => ({
+  useUserMeQuery: (args: { enabled: boolean }) => mockUseUserMeQuery(args),
+}));
+
+jest.mock('@shopify/restyle', () => {
+  const actual = jest.requireActual('@shopify/restyle');
+  return {
+    ...actual,
+    useTheme: () => ({
+      colors: {
+        backgroundRegular: '#fff',
+        backgroundSurface: '#fff',
+        borderSubtle: '#ddd',
+      },
+    }),
+  };
+});
 
 jest.mock('../flow/CreateListingFlowProvider', () => ({
   useCreateListingFlowOptions: () => mockFlowOptions,
@@ -159,6 +184,12 @@ jest.mock('../hooks/usePublishListing', () => ({
   }),
 }));
 
+const mockListingPreviewWizardViewSpy = jest.fn(() => null);
+
+jest.mock('../components/ListingPreviewWizard/screen', () => ({
+  ListingPreviewWizardView: (props: unknown) => mockListingPreviewWizardViewSpy(props),
+}));
+
 describe('useCreateListingStepPropsVm publish success routing', () => {
   const navigation = {
     goBack: jest.fn(),
@@ -292,5 +323,222 @@ describe('useCreateListingStepPropsVm publish success routing', () => {
       params: { source: 'hub' },
     });
     expect(result.current.viewProps.moderationModalVisible).toBe(false);
+  });
+
+  it('disables useUserMeQuery outside preview step', () => {
+    renderHook(() =>
+      useCreateListingStepPropsVm({
+        ...(baseArgs as any),
+        state: {
+          ...baseState,
+          stepIndex: 6,
+          draft: {
+            ...baseState.draft,
+            contacts: { ...baseState.draft.contacts, name: '' },
+          },
+        },
+      }),
+    );
+
+    expect(mockUseUserMeQuery).toHaveBeenCalledWith({ enabled: false });
+  });
+
+  it('disables useUserMeQuery on preview step when name exists', () => {
+    renderHook(() =>
+      useCreateListingStepPropsVm({
+        ...(baseArgs as any),
+        state: {
+          ...baseState,
+          stepIndex: 7,
+          draft: {
+            ...baseState.draft,
+            contacts: { ...baseState.draft.contacts, name: '  Алиса  ' },
+          },
+        },
+      }),
+    );
+
+    expect(mockUseUserMeQuery).toHaveBeenCalledWith({ enabled: false });
+  });
+
+  it('enables useUserMeQuery on preview step when name is empty', () => {
+    renderHook(() =>
+      useCreateListingStepPropsVm({
+        ...(baseArgs as any),
+        state: {
+          ...baseState,
+          stepIndex: 7,
+          draft: {
+            ...baseState.draft,
+            contacts: { ...baseState.draft.contacts, name: '   ' },
+          },
+        },
+      }),
+    );
+
+    expect(mockUseUserMeQuery).toHaveBeenCalledWith({ enabled: true });
+  });
+});
+
+describe('ListingPreviewWizard preview card vm integration', () => {
+  linguiI18n.load('ru', {});
+  linguiI18n.activate('ru');
+
+  const i18n = setupI18n();
+  i18n.load('ru', {});
+  i18n.activate('ru');
+
+  const copyStub = {
+    titleLabel: '',
+    categoryLabel: '',
+    locationLabel: '',
+    descriptionLabel: '',
+    priceLabel: '',
+    contactsLabel: '',
+    contactNameLabel: '',
+    contactEmailLabel: '',
+    contactPhoneLabel: '',
+    realtyHelpLabel: '',
+  };
+
+  const renderListingPreview = (draft: ReturnType<typeof createInitialListingWizardDraft>) =>
+    render(
+      <I18nProvider i18n={i18n}>
+        <ListingPreviewWizard
+          draft={draft}
+          schema={null}
+          lang="ru"
+          yesLabel="Да"
+          noLabel="Нет"
+          currencyCode="UZS"
+          negotiableLabel="Договорная"
+          exchangeLabel="Обмен"
+          freeLabel="Бесплатно"
+          copy={copyStub}
+        />
+      </I18nProvider>,
+    );
+
+  beforeEach(() => {
+    mockListingPreviewWizardViewSpy.mockClear();
+  });
+
+  it('uses draft-first values and fallback defaults for preview card fields', () => {
+    const draft = createInitialListingWizardDraft();
+    draft.title = '  ';
+    draft.priceAmount = '';
+    draft.contacts.name = '';
+    draft.photoIds = ['photo-1'];
+    draft.mediaById = {
+      'photo-1': { id: 'photo-1', kind: 'photo', localUri: 'file:///tmp/preview-1.jpg' },
+    };
+
+    const { rerender } = renderListingPreview(draft);
+
+    const firstCallProps = mockListingPreviewWizardViewSpy.mock.calls.at(-1)?.[0] as any;
+    expect(firstCallProps.vm.title).toBe('Название объявления');
+    expect(firstCallProps.vm.priceText).toBe('Бесплатно');
+    expect(firstCallProps.vm.images[0]).toEqual(
+      expect.objectContaining({ source: { uri: 'file:///tmp/preview-1.jpg' } }),
+    );
+    expect(firstCallProps.uiState.seller.name).toBe('Вы');
+
+    const nextDraft = {
+      ...draft,
+      title: 'PlayStation 5',
+      priceAmount: '250000',
+      photoIds: [],
+      contacts: {
+        ...draft.contacts,
+        name: '  Алиса  ',
+      },
+    };
+
+    rerender(
+      <I18nProvider i18n={i18n}>
+        <ListingPreviewWizard
+          draft={nextDraft}
+          schema={null}
+          lang="ru"
+          yesLabel="Да"
+          noLabel="Нет"
+          currencyCode="UZS"
+          negotiableLabel="Договорная"
+          exchangeLabel="Обмен"
+          freeLabel="Бесплатно"
+          copy={copyStub}
+        />
+      </I18nProvider>,
+    );
+
+    const secondCallProps = mockListingPreviewWizardViewSpy.mock.calls.at(-1)?.[0] as any;
+    expect(secondCallProps.vm.title).toBe('PlayStation 5');
+    expect(secondCallProps.vm.priceText.replace(/\s/g, ' ')).toBe('250 000.00 UZS');
+    expect(secondCallProps.vm.images[0]).toEqual(
+      expect.objectContaining({ uri: FAVORITES_DEFAULT_IMAGE_URI }),
+    );
+    expect(secondCallProps.uiState.seller.name).toBe('Алиса');
+  });
+
+  it('keeps negotiable label from preview vm when draft is negotiable', () => {
+    const draft = createInitialListingWizardDraft();
+    draft.options.negotiable = true;
+    draft.priceAmount = '';
+
+    renderListingPreview(draft);
+
+    const props = mockListingPreviewWizardViewSpy.mock.calls.at(-1)?.[0] as any;
+    expect(props.vm.priceText).toBe('Договорная');
+  });
+
+  it('uses freeLabel in preview when draft has no amount and no negotiable/exchange flags', () => {
+    const draft = createInitialListingWizardDraft();
+    draft.priceAmount = '';
+    draft.options.negotiable = false;
+    draft.options.exchangePossible = false;
+
+    renderListingPreview(draft);
+
+    const props = mockListingPreviewWizardViewSpy.mock.calls.at(-1)?.[0] as any;
+    expect(props.vm.priceText).toBe('Бесплатно');
+  });
+
+  it('uses exchangeLabel in preview when draft.options.exchangePossible is true', () => {
+    const draft = createInitialListingWizardDraft();
+    draft.options.exchangePossible = true;
+    draft.options.negotiable = false;
+    draft.priceAmount = '';
+
+    renderListingPreview(draft);
+
+    const props = mockListingPreviewWizardViewSpy.mock.calls.at(-1)?.[0] as any;
+    expect(props.vm.priceText).toBe('Обмен');
+  });
+
+  it('uses profile name when preview draft contact name is empty', () => {
+    const draft = createInitialListingWizardDraft();
+    draft.contacts.name = '   ';
+    draft.photoIds = [];
+
+    render(
+      <I18nProvider i18n={i18n}>
+        <ListingPreviewWizard
+          draft={draft}
+          schema={null}
+          lang="ru"
+          yesLabel="Да"
+          noLabel="Нет"
+          currencyCode="UZS"
+          negotiableLabel="Договорная"
+          exchangeLabel="Обмен"
+          freeLabel="Бесплатно"
+          profileSellerName="Профиль Имя"
+          copy={copyStub}
+        />
+      </I18nProvider>,
+    );
+
+    const props = mockListingPreviewWizardViewSpy.mock.calls.at(-1)?.[0] as any;
+    expect(props.uiState.seller.name).toBe('Профиль Имя');
   });
 });

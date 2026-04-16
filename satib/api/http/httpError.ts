@@ -58,6 +58,11 @@ export function isAdBlockedApiError(status: number | null, message: string): boo
   return m.includes('заблокирован') || m.includes('blocked');
 }
 
+/** 403 auth-like ошибка с семантикой "blocked" (RU/EN). */
+export function isBlockedLikeAuthError(status: number | null, message: string): boolean {
+  return isAdBlockedApiError(status, message);
+}
+
 export function parseApiError(err: unknown, fallbackMessage: string): ParsedApiError {
   const dto = getHttpErrorDto(err);
   const nestedStatus =

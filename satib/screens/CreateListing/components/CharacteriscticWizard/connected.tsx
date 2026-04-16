@@ -61,8 +61,6 @@ export const CharacteristicWizard = memo(function CharacteristicWizard({
   const shouldValidateAsNumber = useMemo(() => {
     if (!activeAttr) return false;
     if (activeAttr.type !== 'integer' && activeAttr.type !== 'decimal') return false;
-    // Часть numeric-полей по backend-контракту ожидается строкой.
-    // Для таких ключей не валидируем как number на UI.
     return !isNumericStringAttributeKey(activeAttr.code);
   }, [activeAttr]);
 

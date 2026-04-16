@@ -80,5 +80,5 @@ export function Typography(props: TypographyProps) {
   const fontKey = getFontFamilyKey({ family, weight, italic });
   const fontStyle = fontFamilyStyles[fontKey];
 
-  return <Text {...textProps} style={[variantStyle, fontStyle, style]} />;
+  return <Text pointerEvents='none' {...textProps} style={[variantStyle, fontStyle, style]} />;
 }

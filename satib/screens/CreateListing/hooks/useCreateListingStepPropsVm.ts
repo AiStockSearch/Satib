@@ -16,6 +16,7 @@ import type { CreateListingWizardPickerSlotProps } from './useCreateListingWizar
 import type { CreateListingViewProps, PublishProgressErrorSummaryVm } from '../CreateListing.types';
 import type { PriceContactsWizardMode } from '../components/PriceContactsWizard/types';
 import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
+import { useUserMeQuery } from '@/api/users';
 
 import { useListingWizardStep1 } from './useListingWizardStep1';
 import { useListingWizardStepCtaVm } from './useListingWizardStepCtaVm';
@@ -41,6 +42,23 @@ type NavigationLike = Pick<
   NativeStackScreenProps<AppStackParamList, 'CreateListing'>['navigation'],
   'goBack' | 'navigate'
 >;
+
+export function resolveStep5ModeFromDraft(params: {
+  currentMode: PriceContactsWizardMode;
+  exchangePossible: boolean;
+  negotiable: boolean;
+  priceAmount: string;
+}): PriceContactsWizardMode {
+  const { currentMode, exchangePossible, negotiable, priceAmount } = params;
+  const hasPriceAmount = String(priceAmount ?? '').trim().length > 0;
+
+  if (exchangePossible) return 'exchange';
+  if (currentMode === 'exchange') return 'price';
+  if (negotiable && currentMode !== 'price') return 'price';
+  if (hasPriceAmount && currentMode === 'free') return 'price';
+
+  return currentMode;
+}
 
 export function useCreateListingStepPropsVm({
   navigation,
@@ -71,18 +89,35 @@ export function useCreateListingStepPropsVm({
   viewProps: CreateListingViewProps;
 } {
   const settings = useSatibRuntimeSettings();
+  const isPreviewStep = state.stepIndex === 7;
+  const isDraftContactNameEmpty = String(state.draft.contacts.name ?? '').trim().length === 0;
+  const meQuery = useUserMeQuery({
+    enabled: isPreviewStep && isDraftContactNameEmpty,
+  });
   const flowOpts = useCreateListingFlowOptions();
   const copy = useCreateListingCustomText();
+  const profileSellerName = String(meQuery.data?.name ?? '').trim() || undefined;
 
   const [step5Mode, setStep5Mode] = useState<PriceContactsWizardMode>(() =>
     state.draft.options.exchangePossible ? 'exchange' : 'price'
   );
 
   useEffect(() => {
-    if (state.draft.options.exchangePossible && step5Mode !== 'exchange') {
-      setStep5Mode('exchange');
+    const nextMode = resolveStep5ModeFromDraft({
+      currentMode: step5Mode,
+      exchangePossible: state.draft.options.exchangePossible,
+      negotiable: state.draft.options.negotiable,
+      priceAmount: state.draft.priceAmount,
+    });
+    if (nextMode !== step5Mode) {
+      setStep5Mode(nextMode);
     }
-  }, [state.draft.options.exchangePossible, step5Mode]);
+  }, [
+    state.draft.options.exchangePossible,
+    state.draft.options.negotiable,
+    state.draft.priceAmount,
+    step5Mode,
+  ]);
 
   const onGeolocationFailed = useCallback(() => {
     showBriefHintToast(copy.toasts.geolocationFailed);
@@ -282,6 +317,7 @@ export function useCreateListingStepPropsVm({
         dispatch,
         copy,
         settingsLocale: settings.locale,
+        profileSellerName,
         categoryTreeRoot,
         treeQuery,
         schemaQuery,
@@ -313,6 +349,7 @@ export function useCreateListingStepPropsVm({
     [
       categoryTreeRoot,
       dispatch,
+      profileSellerName,
       settings.locale,
       schemaQuery.data?.schema,
       schemaQuery.isError,

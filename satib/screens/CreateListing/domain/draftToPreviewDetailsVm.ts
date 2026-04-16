@@ -55,11 +55,18 @@ function parseCompactPriceAmount(raw: string): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
-function buildPriceText(params: { draft: ListingWizardDraft; currencyCode: string; negotiableLabel: string }): string {
-  const { draft, currencyCode, negotiableLabel } = params;
+function buildPriceText(params: {
+  draft: ListingWizardDraft;
+  currencyCode: string;
+  negotiableLabel: string;
+  exchangeLabel: string;
+  freeLabel: string;
+}): string {
+  const { draft, currencyCode, negotiableLabel, exchangeLabel, freeLabel } = params;
   if (draft.options.negotiable) return negotiableLabel;
+  if (draft.options.exchangePossible) return exchangeLabel;
   const n = parseCompactPriceAmount(draft.priceAmount);
-  if (n == null) return '';
+  if (n == null) return freeLabel;
   return formatPriceDisplay({ priceText: String(n), currencyCode });
 }
 
@@ -71,8 +78,10 @@ export function draftToPreviewDetailsVm(params: {
   noLabel: string;
   currencyCode: string;
   negotiableLabel: string;
+  exchangeLabel: string;
+  freeLabel: string;
 }): ListingPreviewDetailsVm {
-  const { draft, schema, lang, yesLabel, noLabel, currencyCode, negotiableLabel } = params;
+  const { draft, schema, lang, yesLabel, noLabel, currencyCode, negotiableLabel, exchangeLabel, freeLabel } = params;
 
   const lat = draft.location.latitude;
   const lng = draft.location.longitude;
@@ -85,7 +94,7 @@ export function draftToPreviewDetailsVm(params: {
 
   return {
     title: (draft.title ?? '').trim(),
-    priceText: buildPriceText({ draft, currencyCode, negotiableLabel }),
+    priceText: buildPriceText({ draft, currencyCode, negotiableLabel, exchangeLabel, freeLabel }),
     description: (draft.description ?? '').trim(),
     locationAddressLine: (draft.location.addressLabel ?? '').trim(),
     hasListingCoordinates,

@@ -33,4 +33,10 @@ export const categoryFiltersMapPickerMarkerCardStyles = StyleSheet.create({
     paddingVertical: vs(8),
     gap: vs(4),
   },
+  markerCardTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
+    gap: s(8),
+  },
 });

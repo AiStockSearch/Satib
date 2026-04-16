@@ -7,6 +7,11 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Keyboard } from 'react-native';
 
 export type SmsConfirmMode = 'login' | 'register';
+export type RequestSessionVerificationPayload = {
+  source: 'auth_flow';
+  reason: 'auth_error_ambiguous';
+  status: number | null;
+};
 
 export type SmsConfirmDeps = {
   i18n: I18n;
@@ -19,7 +24,11 @@ export type SmsConfirmDeps = {
   confirmRegister: { mutate(input: { phone: string; code: string }, opts: { onSuccess?: () => void; onError?: (e: unknown) => void }): void; isPending: boolean };
   resendLogin: { mutate(input: { phone: string }, opts: { onSuccess?: (data: unknown) => void; onError?: (e: unknown) => void }): void; isPending: boolean };
   resendRegister: { mutate(input: { phone: string }, opts: { onSuccess?: (data: unknown) => void; onError?: (e: unknown) => void }): void; isPending: boolean };
+  requestSessionVerification?: (payload: RequestSessionVerificationPayload) => void;
 };
+
+const FIELD_VALIDATION_KEYS = new Set(['PHONE_REQUIRED', 'PHONE_AND_CODE_REQUIRED', 'INVALID_CODE']);
+const AUTH_FLOW_KNOWN_KEYS = new Set(['NOT_REGISTERED', 'ALREADY_REGISTERED']);
 
 export function useSignInSmsConfirmFlow(deps: SmsConfirmDeps) {
   const [code, setCode] = useState('');
@@ -68,12 +77,23 @@ export function useSignInSmsConfirmFlow(deps: SmsConfirmDeps) {
         fallbackMessage: deps.i18n._(t`Ошибка. Попробуйте ещё раз.`),
         presentation: 'field',
       });
+      const status =
+        typeof (err as { response?: { status?: unknown } })?.response?.status === 'number'
+          ? ((err as { response?: { status?: number } }).response?.status ?? null)
+          : null;
       authUiLog('smsConfirm.submit.error', { mode: deps.mode, phone: deps.phone, key: mapped.key });
       if (mapped.key === 'INVALID_CODE' || mapped.key === 'PHONE_AND_CODE_REQUIRED') {
         setInlineError(mapped.message);
       } else {
         setInlineError(null);
         showBriefHintToast(mapped.message);
+      }
+      if (!FIELD_VALIDATION_KEYS.has(mapped.key) && !AUTH_FLOW_KNOWN_KEYS.has(mapped.key)) {
+        deps.requestSessionVerification?.({
+          source: 'auth_flow',
+          reason: 'auth_error_ambiguous',
+          status,
+        });
       }
       Keyboard.dismiss();
     };

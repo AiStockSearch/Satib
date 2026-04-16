@@ -1,4 +1,4 @@
-import { act, fireEvent, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, waitFor, within } from '@testing-library/react-native';
 import * as RN from 'react-native';
 
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
@@ -146,6 +146,7 @@ jest.mock('@/components/Molecules/BriefHintToast/briefHintToast', () => ({
 describe('CreateListing integration', () => {
   let emitSpy: jest.SpiedFunction<typeof uiEventBus.emit>;
   let dimSpy: jest.SpiedFunction<typeof RN.useWindowDimensions>;
+  let lastUnmount: (() => void) | null = null;
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -166,16 +167,40 @@ describe('CreateListing integration', () => {
     });
   });
 
-  afterEach(() => {
+  afterEach(async () => {
+    if (lastUnmount) {
+      lastUnmount();
+      lastUnmount = null;
+    }
+    await new Promise<void>((resolve) => {
+      setTimeout(resolve, 0);
+    });
     dimSpy.mockRestore();
     emitSpy.mockRestore();
   });
+
+  async function settleAsyncUpdates(cycles = 1) {
+    for (let i = 0; i < cycles; i += 1) {
+      await act(async () => {
+        await new Promise<void>((resolve) => {
+          setTimeout(resolve, 0);
+        });
+      });
+    }
+  }
+
+  async function pressAndWait(testId: string, getByTestId: (id: string) => any) {
+    await act(async () => {
+      fireEvent.press(getByTestId(testId));
+      await Promise.resolve();
+    });
+  }
 
   function renderTree(options?: {
     testInitialState?: ListingWizardState;
     routeParams?: { flowMode?: 'create' | 'edit' | 'republish'; sourceAdId?: string };
   }) {
-    return renderWithRestyle(
+    const utils = renderWithRestyle(
       <LinguiProvider>
         <CreateListingConnected
           testInitialState={options?.testInitialState}
@@ -184,6 +209,8 @@ describe('CreateListing integration', () => {
         />
       </LinguiProvider>,
     );
+    lastUnmount = utils.unmount;
+    return utils;
   }
 
   /** FlatList/VirtualizedList откладывает измерение ячеек — даём один macrotick внутри `act`. */
@@ -192,11 +219,7 @@ describe('CreateListing integration', () => {
     routeParams?: { flowMode?: 'create' | 'edit' | 'republish'; sourceAdId?: string };
   }) {
     const utils = renderTree(options);
-    await act(async () => {
-      await new Promise<void>((resolve) => {
-        setTimeout(resolve, 0);
-      });
-    });
+    await settleAsyncUpdates();
     return utils;
   }
 
@@ -211,9 +234,7 @@ describe('CreateListing integration', () => {
   it('primary CTA advances wizard and changes header title when step 0 valid', async () => {
     const { getByTestId } = await renderTreeAsync({ testInitialState: makeValidStep0State() });
     const titleBefore = getByTestId('listing-wizard-header-title').props.children;
-    act(() => {
-      fireEvent.press(getByTestId('listing-wizard-cta-next'));
-    });
+    await pressAndWait('listing-wizard-cta-next', getByTestId);
     const titleAfter = getByTestId('listing-wizard-header-title').props.children;
     expect(titleAfter).not.toEqual(titleBefore);
   });
@@ -225,7 +246,7 @@ describe('CreateListing integration', () => {
     expect(emitSpy).toHaveBeenCalledWith('ui:bottom-tabs:show', undefined);
   });
 
-  it('step6 invalid contacts blocks transition and shows toast', async () => {
+  it('step6 invalid contacts blocks transition to preview', async () => {
     const base = makeValidStep0And1DraftState();
     const invalidContactsState: ListingWizardState = {
       ...base,
@@ -234,38 +255,56 @@ describe('CreateListing integration', () => {
     const { getByTestId, queryByTestId } = await renderTreeAsync({ testInitialState: invalidContactsState });
     // advance to step6
     for (let i = 0; i < 6; i += 1) {
-      act(() => {
-        fireEvent.press(getByTestId('listing-wizard-cta-next'));
-      });
+      await pressAndWait('listing-wizard-cta-next', getByTestId);
     }
     // Step6 CTA should be disabled when contacts invalid.
     expect(getByTestId('listing-wizard-cta-publish').props.accessibilityState?.disabled ?? false).toBe(true);
     expect(getByTestId('listing-wizard-cta-preview').props.accessibilityState?.disabled ?? false).toBe(true);
 
     // attempt to open preview (should stay on step6)
-    act(() => {
-      fireEvent.press(getByTestId('listing-wizard-cta-preview'));
-    });
+    await pressAndWait('listing-wizard-cta-preview', getByTestId);
     expect(queryByTestId('listing-wizard-step7-root')).toBeFalsy();
+  });
+
+  it('renders draft-backed preview title and price before publish', async () => {
+    const base = makeValidStep0And1DraftState();
+    const previewState: ListingWizardState = {
+      ...base,
+      draft: {
+        ...base.draft,
+        title: 'Черновик до публикации',
+        priceAmount: '777777',
+      },
+    };
+
+    const { getByTestId, getByText } = await renderTreeAsync({ testInitialState: previewState });
+    for (let i = 0; i < 6; i += 1) {
+      await pressAndWait('listing-wizard-cta-next', getByTestId);
+    }
+
+    expect(getByTestId('listing-wizard-cta-preview').props.accessibilityState?.disabled ?? false).toBe(false);
+    await pressAndWait('listing-wizard-cta-preview', getByTestId);
+
+    await waitFor(() => {
+      expect(getByTestId('listing-wizard-step7-root')).toBeTruthy();
+    });
+    expect(getByText('Черновик до публикации')).toBeTruthy();
+    const previewRoot = getByTestId('listing-wizard-step7-root');
+    expect(within(previewRoot).getByText(/777(?:[\s\u00A0\u202F])?777(?:[.,]00)?/i)).toBeTruthy();
+    expect(within(previewRoot).getByText(/сум|uzs/i)).toBeTruthy();
   });
 
   it('publish on last step opens confirm then triggers toast after confirm', async () => {
     const { getByTestId } = await renderTreeAsync({ testInitialState: makeValidStep0And1DraftState() });
     for (let i = 0; i < 6; i += 1) {
-      act(() => {
-        fireEvent.press(getByTestId('listing-wizard-cta-next'));
-      });
+      await pressAndWait('listing-wizard-cta-next', getByTestId);
     }
     expect(getByTestId('listing-wizard-cta-publish')).toBeTruthy();
-    act(() => {
-      fireEvent.press(getByTestId('listing-wizard-cta-publish'));
-    });
+    await pressAndWait('listing-wizard-cta-publish', getByTestId);
     await waitFor(() => {
       expect(getByTestId('listing-wizard-publish-progress-confirm-yes')).toBeTruthy();
     });
-    act(() => {
-      fireEvent.press(getByTestId('listing-wizard-publish-progress-confirm-yes'));
-    });
+    await pressAndWait('listing-wizard-publish-progress-confirm-yes', getByTestId);
     await waitFor(() => {
       expect(jest.mocked(showBriefHintToast)).toHaveBeenCalled();
     });
@@ -287,20 +326,16 @@ describe('CreateListing integration', () => {
       routeParams,
     });
     for (let i = 0; i < 6; i += 1) {
-      act(() => {
-        fireEvent.press(getByTestId('listing-wizard-cta-next'));
-      });
+      await pressAndWait('listing-wizard-cta-next', getByTestId);
     }
-    act(() => {
-      fireEvent.press(getByTestId('listing-wizard-cta-publish'));
-    });
+    await pressAndWait('listing-wizard-cta-publish', getByTestId);
     await waitFor(() => {
       expect(getByTestId('listing-wizard-publish-progress-confirm-yes')).toBeTruthy();
     });
-    act(() => {
-      fireEvent.press(getByTestId('listing-wizard-publish-progress-confirm-yes'));
-    });
+    await pressAndWait('listing-wizard-publish-progress-confirm-yes', getByTestId);
+    await settleAsyncUpdates(2);
   }
+
 
   it('navigates to paid promotion on create success', async () => {
     await triggerPublishSuccess({ flowMode: 'create' });

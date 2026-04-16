@@ -16,6 +16,7 @@ export const mapPriceBubbleMarkerStyles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: s(4),
     elevation: 6,
+    zIndex: 0
   },
   bubble: {
     position: 'relative',

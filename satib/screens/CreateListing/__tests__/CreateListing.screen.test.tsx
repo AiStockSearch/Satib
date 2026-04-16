@@ -386,6 +386,6 @@ describe('CreateListingView', () => {
 
   it('renders step 2 through presentation boundary with prepared props', () => {
     const { getByTestId } = setup({ stepIndex: 2 });
-    expect(getByTestId('listing-wizard-step-2-root')).toBeTruthy();
+    expect(getByTestId('listing-wizard-step2-empty')).toBeTruthy();
   });
 });

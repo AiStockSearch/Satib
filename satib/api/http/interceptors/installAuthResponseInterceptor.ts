@@ -11,13 +11,42 @@ import {
   traceRefreshSkipped,
 } from '@/api/http/tracing';
 
+type VerifyRequiredPayload = {
+  reason: '401_after_retry' | '403_blocked_like';
+  status: number | null;
+};
+
+function isBlockedLike403(error: unknown, status: number | null): boolean {
+  if (status !== 403 || !axios.isAxiosError(error)) return false;
+
+  const responseMessage = error.response?.data;
+  const dtoMessage =
+    responseMessage &&
+    typeof responseMessage === 'object' &&
+    'message' in responseMessage &&
+    (typeof (responseMessage as { message?: unknown }).message === 'string' ||
+      (Array.isArray((responseMessage as { message?: unknown }).message) &&
+        (responseMessage as { message?: unknown[] }).message?.every((item) => typeof item === 'string')))
+      ? (responseMessage as { message?: string | string[] }).message
+      : null;
+
+  const normalized = Array.isArray(dtoMessage)
+    ? dtoMessage.join('\n').toLowerCase()
+    : typeof dtoMessage === 'string'
+      ? dtoMessage.toLowerCase()
+      : error.message.toLowerCase();
+
+  return normalized.includes('заблокирован') || normalized.includes('blocked');
+}
+
 export function installAuthResponseInterceptor(
   client: AxiosInstance,
   deps: {
     tokenManager: { refreshAccessToken(): Promise<string> };
+    onVerifyRequired?: (payload: VerifyRequiredPayload) => void;
   }
 ): void {
-  const { tokenManager: tm } = deps;
+  const { tokenManager: tm, onVerifyRequired } = deps;
   // Aggregate refresh telemetry for 401 bursts:
   // only the first ("leader") request logs refresh request/result.
   let refreshTelemetryInFlight = false;
@@ -45,6 +74,10 @@ export function installAuthResponseInterceptor(
       const status = axios.isAxiosError(error) ? error.response?.status ?? null : null;
 
       if (!isAxiosErrorWithStatus(error, 401)) {
+        if (isBlockedLike403(error, status)) {
+          onVerifyRequired?.({ reason: '403_blocked_like', status });
+        }
+
         const reason =
           axios.isAxiosError(error) && (error.code === 'ECONNABORTED' || error.message.toLowerCase().includes('timeout'))
             ? 'timeout_or_network'
@@ -96,6 +129,8 @@ export function installAuthResponseInterceptor(
       }
 
       if (config._didRetry) {
+        onVerifyRequired?.({ reason: '401_after_retry', status });
+
         traceRefreshSkipped({
           scope: 'auth',
           requestId: config._traceRequestId ?? requestId,

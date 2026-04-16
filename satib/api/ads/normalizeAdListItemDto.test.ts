@@ -166,6 +166,45 @@ describe('normalizeAdListItemDto', () => {
     expect(out!.photos![0].url).toBe('https://img.example/one.jpg');
   });
 
+  it('maps flat numeric price and currency', () => {
+    const out = normalizeAdListItemDto({
+      id: 'ad-flat-price',
+      status: 'ACTIVE',
+      paid_status: [],
+      price: 43244,
+      currency: 'UZS',
+    });
+    expect(out!.price).toBe(43244);
+    expect(out!.currency).toBe('UZS');
+  });
+
+  it('maps nested price.display amount and currency', () => {
+    const out = normalizeAdListItemDto({
+      id: 'ad-nested-display-price',
+      status: 'ACTIVE',
+      paid_status: [],
+      price: {
+        display: { amount: 43244, currency: 'UZS', is_converted: false },
+        original: { amount: 43244, currency: 'UZS' },
+      },
+    });
+    expect(out!.price).toBe(43244);
+    expect(out!.currency).toBe('UZS');
+  });
+
+  it('falls back to nested price.original amount when display missing', () => {
+    const out = normalizeAdListItemDto({
+      id: 'ad-nested-original-price',
+      status: 'ACTIVE',
+      paid_status: [],
+      price: {
+        original: { amount: 100500, currency: 'USD' },
+      },
+    });
+    expect(out!.price).toBe(100500);
+    expect(out!.currency).toBe('USD');
+  });
+
   it('synthesizes photo from main_photo_url when photos array is empty', () => {
     const out = normalizeAdListItemDto({
       id: 'ad-cover-only',

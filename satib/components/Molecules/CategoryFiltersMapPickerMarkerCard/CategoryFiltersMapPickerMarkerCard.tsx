@@ -1,80 +1,39 @@
-import { Typography } from '@/components/Typography';
 import type { MapMarkerCardStackVm } from '@/core/maps/fabric';
-import type { AppRestyleTheme } from '@/theme';
-import { useTheme } from '@shopify/restyle';
-import React, { memo, useCallback, useEffect, useMemo, useRef } from 'react';
+import { memo, useCallback, useEffect, useRef } from 'react';
 import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
-import { ScrollView, StyleSheet, View } from 'react-native';
-import { vs } from '@/utils/scale';
+import { ScrollView, View } from 'react-native';
 import { categoryFiltersMapPickerMarkerCardStyles as styles } from './CategoryFiltersMapPickerMarkerCard.styles';
+import { CategoryFiltersMapPickerMarkerCardItem } from './CategoryFiltersMapPickerMarkerCardItem';
+import { AppHeader } from '@/wrapper/AppHeader';
+import { s, vs, ms } from '@/utils/scale';
+import { Typography } from '@/components/Typography';
 
 type CategoryFiltersMapPickerMarkerCardProps = {
   markerCardStack?: MapMarkerCardStackVm;
   cardWidth: number;
   emptyMediaLabel: string;
+  callLabel: string;
+  chatLabel: string;
   onMarkerCardIndexChange?: (index: number) => void;
+  onMarkerCardCallPress?: (itemId: string) => void;
+  onMarkerCardChatPress?: (itemId: string) => void;
+  title: string;
+  addressLine: string;
 };
 
 export const CategoryFiltersMapPickerMarkerCard = memo(function CategoryFiltersMapPickerMarkerCard({
   markerCardStack,
   cardWidth,
   emptyMediaLabel,
+  callLabel,
+  chatLabel,
   onMarkerCardIndexChange,
+  onMarkerCardCallPress,
+  onMarkerCardChatPress,
+  title,
+  addressLine,
 }: CategoryFiltersMapPickerMarkerCardProps) {
-  const theme = useTheme<AppRestyleTheme>();
   const pagerRef = useRef<ScrollView | null>(null);
-
-  const themed = useMemo(
-    () =>
-      StyleSheet.create({
-        markerCardMedia: {
-          backgroundColor: theme.colors.mapPickerChromeSurfaceMuted,
-        },
-        markerCardMediaItem: {
-          backgroundColor: theme.colors.mapPickerChromeSurfaceMuted,
-        },
-        markerCardBody: {
-          backgroundColor: theme.colors.mapPickerChromeSurfaceStrong,
-        },
-        markerCardPriceText: {
-          fontSize: vs(14),
-          fontWeight: '600',
-          lineHeight: vs(16),
-          color: theme.colors.mapPickerTextPrimary,
-        },
-        markerCardTitleText: {
-          fontSize: vs(16),
-          fontWeight: '600',
-          lineHeight: vs(18),
-          color: theme.colors.ctaPrimaryBg,
-        },
-        markerCardMetaText: {
-          fontSize: vs(12),
-          fontWeight: '600',
-          lineHeight: vs(16),
-          color: theme.colors.mapPickerTextPrimary,
-        },
-        markerCardLocationText: {
-          fontSize: vs(12),
-          fontWeight: '600',
-          lineHeight: vs(16),
-          color: theme.colors.mapPickerTextMuted,
-        },
-      }),
-    [theme]
-  );
-  const sizeStyles = useMemo(
-    () =>
-      StyleSheet.create({
-        markerCardSlideWidth: {
-          width: cardWidth,
-        },
-        markerCardMediaItemWidth: {
-          width: cardWidth,
-        },
-      }),
-    [cardWidth]
-  );
 
   const onCardScrollEnd = useCallback(
     (event: NativeSyntheticEvent<NativeScrollEvent>) => {
@@ -102,7 +61,10 @@ export const CategoryFiltersMapPickerMarkerCard = memo(function CategoryFiltersM
   }, [cardWidth, markerCardStack]);
 
   if (!markerCardStack?.isVisible || markerCardStack.items.length === 0) {
-    return null;
+    return <View style={{ paddingHorizontal: s(16), }}>
+      <Typography weight='bold' style={{ fontSize: ms(16), lineHeight: vs(20) }}>{title}</Typography>
+      <Typography weight='light' style={{ fontSize: ms(14), lineHeight: vs(20) }}>{addressLine}</Typography>
+    </View>
   }
 
   return (
@@ -117,49 +79,17 @@ export const CategoryFiltersMapPickerMarkerCard = memo(function CategoryFiltersM
         snapToInterval={cardWidth}
         decelerationRate='fast'
       >
-        {markerCardStack.items.map((item) => (
-          <View key={item.id} style={[styles.markerCardSlide, sizeStyles.markerCardSlideWidth]}>
-            <View style={[styles.markerCardMedia, themed.markerCardMedia]}>
-              {item.mediaUrls.length > 0 ? (
-                <ScrollView horizontal pagingEnabled showsHorizontalScrollIndicator={false}>
-                  {item.mediaUrls.map((mediaUrl, mediaIndex) => (
-                    <View
-                      key={`${item.id}-media-${mediaIndex}`}
-                      style={[styles.markerCardMediaItem, themed.markerCardMediaItem, sizeStyles.markerCardMediaItemWidth]}
-                    >
-                      <Typography variant='caption' style={styles.markerCardMediaLabel}>
-                        {mediaUrl}
-                      </Typography>
-                    </View>
-                  ))}
-                </ScrollView>
-              ) : (
-                <View style={[styles.markerCardMediaItem, themed.markerCardMediaItem, sizeStyles.markerCardMediaItemWidth]}>
-                  <Typography variant='caption' style={styles.markerCardMediaLabel}>
-                    {emptyMediaLabel}
-                  </Typography>
-                </View>
-              )}
-            </View>
-            <View style={[styles.markerCardBody, themed.markerCardBody]}>
-              <Typography variant='heading2' weight='medium' style={themed.markerCardPriceText}>
-                {item.priceLabel}
-              </Typography>
-              <Typography variant='body' style={themed.markerCardTitleText} weight='semibold' numberOfLines={2}>
-                {item.title}
-              </Typography>
-              {item.metaLine.length > 0 ? (
-                <Typography variant='caption' style={themed.markerCardMetaText} numberOfLines={1}>
-                  {item.metaLine}
-                </Typography>
-              ) : null}
-              {item.locationLine.length > 0 ? (
-                <Typography variant='caption' style={themed.markerCardLocationText} numberOfLines={1}>
-                  {item.locationLine}
-                </Typography>
-              ) : null}
-            </View>
-          </View>
+        {markerCardStack?.items.map((item) => (
+          <CategoryFiltersMapPickerMarkerCardItem
+            key={item.id}
+            item={item}
+            cardWidth={cardWidth}
+            emptyMediaLabel={emptyMediaLabel}
+            callLabel={callLabel}
+            chatLabel={chatLabel}
+            onMarkerCardCallPress={onMarkerCardCallPress}
+            onMarkerCardChatPress={onMarkerCardChatPress}
+          />
         ))}
       </ScrollView>
     </View>

@@ -26,6 +26,7 @@ export type BuildCreateListingStepPropsInput = {
   dispatch: (action: ListingWizardAction) => void;
   copy: CreateListingCustomText;
   settingsLocale: string | null | undefined;
+  profileSellerName?: string;
 
   categoryTreeRoot: ListingWizardCategoryNode | null;
   treeQuery: RefetchableQuery<{ root?: unknown }>;
@@ -67,6 +68,7 @@ export function buildCreateListingStepProps(input: BuildCreateListingStepPropsIn
     dispatch,
     copy,
     settingsLocale,
+    profileSellerName,
     categoryTreeRoot,
     treeQuery,
     schemaQuery,
@@ -195,6 +197,9 @@ export function buildCreateListingStepProps(input: BuildCreateListingStepPropsIn
       noLabel: copy.misc.noLabel,
       currencyCode: copy.step5.currencyOptions[draft.priceCurrency],
       negotiableLabel: copy.misc.negotiableLabel,
+      exchangeLabel: copy.step5.exchangeTabLabel,
+      freeLabel: copy.step5.freeTabLabel,
+      profileSellerName,
       copy: copy.step7,
       onGoToStep: (idx: number) => {
         const safeIdx = Math.max(0, Math.min(7, idx)) as ListingWizardStepIndex;

@@ -5,11 +5,18 @@ import { useLingui } from '@lingui/react';
 
 import type { AppRestyleTheme } from '@/theme';
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
-import { draftToPreviewDetailsVm } from '@/screens/CreateListing/domain';
+import { draftToPreviewDetailsVm, PreviewCardViewModelBuilder } from '@/screens/CreateListing/domain';
+import { FAVORITES_DEFAULT_IMAGE_URI } from '@/constants/favorites';
 
 import type { ListingPreviewWizardProps } from './types';
 import { createListingPreviewWizardStyles } from './styles';
 import { ListingPreviewWizardView } from './screen';
+
+function hasValidPreviewPriceText(value: string): boolean {
+  const text = value.trim();
+  if (!text) return false;
+  return !/nan/i.test(text);
+}
 
 export function ListingPreviewWizard(props: ListingPreviewWizardProps) {
   const { i18n } = useLingui();
@@ -33,16 +40,68 @@ export function ListingPreviewWizard(props: ListingPreviewWizardProps) {
         noLabel: props.noLabel,
         currencyCode: props.currencyCode,
         negotiableLabel: props.negotiableLabel,
+        exchangeLabel: props.exchangeLabel,
+        freeLabel: props.freeLabel,
       }),
     [
       props.currencyCode,
       props.draft,
       props.lang,
       props.negotiableLabel,
+      props.exchangeLabel,
+      props.freeLabel,
       props.noLabel,
       props.schema,
       props.yesLabel,
     ],
+  );
+
+  const cardVm = useMemo(
+    () =>
+      PreviewCardViewModelBuilder.build({
+        draft: props.draft,
+        fallback: {
+          defaultTitle: i18n._(t`Название объявления`),
+          defaultPriceText: i18n._(t`Цена не указана`),
+          defaultImageUri: FAVORITES_DEFAULT_IMAGE_URI,
+          defaultSellerName: i18n._(t`Вы`),
+          profileSellerName: props.profileSellerName,
+        },
+        format: {
+          currencyCode: props.currencyCode,
+          freeLabel: props.freeLabel,
+          exchangeLabel: props.exchangeLabel,
+          negotiableLabel: props.negotiableLabel,
+        },
+      }),
+    [
+      i18n,
+      i18n.locale,
+      props.currencyCode,
+      props.draft,
+      props.exchangeLabel,
+      props.freeLabel,
+      props.negotiableLabel,
+      props.profileSellerName,
+    ],
+  );
+
+  const vmWithCardFallback = useMemo(
+    () => ({
+      ...vm,
+      title: cardVm.title,
+      priceText: hasValidPreviewPriceText(vm.priceText) ? vm.priceText : cardVm.priceText,
+      images:
+        vm.images.length > 0
+          ? vm.images
+          : [
+              {
+                id: 'listing-preview-fallback-image',
+                uri: cardVm.imageUri,
+              },
+            ],
+    }),
+    [cardVm.imageUri, cardVm.priceText, cardVm.title, vm],
   );
 
   const chromeCopy = useMemo(
@@ -108,8 +167,8 @@ export function ListingPreviewWizard(props: ListingPreviewWizardProps) {
       isAllCharacteristicsExpanded,
       seller: {
         id: '',
-        name: i18n._(t`Вы`),
-        avatarUri: undefined,
+        name: cardVm.sellerName,
+        avatarUri: cardVm.sellerAvatarUri ? { uri: cardVm.sellerAvatarUri } : undefined,
         ratingText: '',
         reviewsText: '',
         reviewsUrl: undefined,
@@ -118,7 +177,7 @@ export function ListingPreviewWizard(props: ListingPreviewWizardProps) {
       },
       listingMetaLine: '',
     }),
-    [activeImageIndex, i18n, isAllCharacteristicsExpanded, isDescriptionExpanded],
+    [activeImageIndex, cardVm.sellerAvatarUri, cardVm.sellerName, isAllCharacteristicsExpanded, isDescriptionExpanded],
   );
 
   const handlers = useMemo(
@@ -157,7 +216,7 @@ export function ListingPreviewWizard(props: ListingPreviewWizardProps) {
   return (
     <ListingPreviewWizardView
       testIDPrefix={props.testIDPrefix}
-      vm={vm}
+      vm={vmWithCardFallback}
       listingDetailsUiCopy={listingDetailsUiCopy}
       chromeCopy={chromeCopy}
       uiState={uiState}

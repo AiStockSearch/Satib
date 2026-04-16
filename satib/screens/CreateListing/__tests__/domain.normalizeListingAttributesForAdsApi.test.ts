@@ -19,17 +19,21 @@ describe('normalizeListingAttributesForAdsApi', () => {
     expect(normalizeListingAttributesForAdsApi({ diag: '1.25' })).toEqual({ diag: 1.25 });
   });
 
-  it('keeps known numeric-string attributes as strings for API schema', () => {
+  it('keeps numeric-like attributes as strings for API schema', () => {
     expect(
       normalizeListingAttributesForAdsApi({
         capacity_kg: '12',
         shutter_count: '1500',
         plant_type: '32',
+        size: '322323',
+        features: '32323',
       }),
     ).toEqual({
       capacity_kg: '12',
       shutter_count: '1500',
       plant_type: '32',
+      size: '322323',
+      features: '32323',
     });
   });
 
@@ -37,11 +41,13 @@ describe('normalizeListingAttributesForAdsApi', () => {
     expect(
       normalizeListingAttributesForAdsApi({
         schedule: 'fixed',
+        city: '  Tashkent  ',
         industry: ['medicine', 'it_telecom'],
         used: true,
       }),
     ).toEqual({
       schedule: 'fixed',
+      city: '  Tashkent  ',
       industry: ['medicine', 'it_telecom'],
       used: true,
     });
