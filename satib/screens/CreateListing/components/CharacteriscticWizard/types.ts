@@ -19,6 +19,7 @@ export type CharacteristicWizardCopy = {
   inputSubmitLabel: string;
   inputCancelLabel: string;
   requiredFieldErrorText: string;
+  invalidNumberErrorText: string;
 };
 
 export type CharacteristicWizardProps = {
@@ -79,6 +80,8 @@ export type CharacteristicWizardViewProps = {
   onChangeInputValue: (text: string) => void;
   onApplyInputValue: () => void;
   inputKeyboardType: 'default' | 'numeric';
+  inputStatus?: 'default' | 'error';
+  inputErrorText?: string;
 };
 
 // Backward-compatible aliases for existing imports.

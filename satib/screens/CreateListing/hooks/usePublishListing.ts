@@ -3,7 +3,7 @@ import { useLingui } from '@lingui/react';
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
-import { getGlobalAppLogger, uiLogInfo, uiLogWarn } from '@/core/logger';
+import { getGlobalAppLogger, uiLogError, uiLogInfo, uiLogWarn } from '@/core/logger';
 import { isAdBlockedApiError, parseApiError } from '@/api/http/httpError';
 import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
 import { filesApi } from '@/api/files/filesApi';
@@ -553,6 +553,15 @@ export function usePublishListing(deps?: {
         mediaResult.mergedUploadedById;
 
       await runPersistTail(mergedUploadedById);
+    } catch (error) {
+      const fallbackMsg = i18n._(t`Не удалось отправить объявление`);
+      dispatch(buildPublishFailAction(fallbackMsg, null, error));
+      showBriefHintToast(fallbackMsg);
+      uiLogError('listingWizard.publish.unexpected_error', {
+        error,
+        flowMode: flow.flowMode,
+        sourceAdId: flow.sourceAdId ?? undefined,
+      });
     } finally {
       inFlightRef.current = false;
     }
@@ -692,6 +701,14 @@ export function usePublishListing(deps?: {
         ...merged.uploadedById,
       };
       await runPersistTail(fullUploadedById);
+    } catch (error) {
+      const fallbackMsg = i18n._(t`Не удалось отправить объявление`);
+      dispatch(buildPublishFailAction(fallbackMsg, null, error));
+      showBriefHintToast(fallbackMsg);
+      uiLogError('listingWizard.publish.retry_failed.unexpected_error', {
+        error,
+        failedCount: failedIds.length,
+      });
     } finally {
       inFlightRef.current = false;
     }

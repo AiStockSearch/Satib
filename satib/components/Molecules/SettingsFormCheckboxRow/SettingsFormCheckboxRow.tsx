@@ -33,6 +33,15 @@ function createCheckboxStyles(colors: AppRestyleTheme['colors']) {
       justifyContent: 'center',
       backgroundColor: colors.notificationCardSurface,
     },
+    radioOuter: {
+      borderRadius: s(9),
+      backgroundColor: colors.notificationCardSurface,
+    },
+    radioInner: {
+      width: s(10),
+      height: s(10),
+      borderRadius: s(5),
+    },
     label: {
       color: colors.settingsFormCheckboxLabel,
       fontSize: ms(12),
@@ -48,6 +57,7 @@ export const SettingsFormCheckboxRow = memo(function SettingsFormCheckboxRow({
   testID,
   checkedColor: checkedColorProp,
   borderColor: borderColorProp,
+  controlType = 'checkbox',
 }: SettingsFormCheckboxRowProps) {
   const theme = useTheme<AppRestyleTheme>();
   const checkedColor =checkedColorProp ?? theme.colors.figmaSystemSuccess;
@@ -66,14 +76,45 @@ export const SettingsFormCheckboxRow = memo(function SettingsFormCheckboxRow({
     }),
     [borderColor, checked, checkedColor, theme.colors.notificationCardSurface]
   );
+  const radioOuterDynamic = useMemo(
+    () => ({
+      borderColor: checked ? checkedColor : borderColor,
+      backgroundColor: theme.colors.notificationCardSurface,
+    }),
+    [borderColor, checked, checkedColor, theme.colors.notificationCardSurface]
+  );
+  const radioInnerDynamic = useMemo(
+    () => ({
+      backgroundColor: checkedColor,
+    }),
+    [checkedColor]
+  );
 
   return (
-    <Pressable testID={testID} onPress={onToggle} accessibilityRole='checkbox' style={styles.row}>
-      <View style={[styles.square, squareDynamic]}>
-        {checked ? (
-          <SvgXml xml={checkSvg} width={s(16)} height={s(16)} />
-        ) : null}
-      </View>
+    <Pressable
+      testID={testID}
+      onPress={onToggle}
+      accessibilityRole={controlType}
+      accessibilityState={{ checked }}
+      style={styles.row}
+    >
+      {controlType === 'radio' ? (
+        <View
+          style={[
+            styles.square,
+            styles.radioOuter,
+            radioOuterDynamic,
+          ]}
+        >
+          {checked ? <View style={[styles.radioInner, radioInnerDynamic]} /> : null}
+        </View>
+      ) : (
+        <View style={[styles.square, squareDynamic]}>
+          {checked ? (
+            <SvgXml xml={checkSvg} width={s(16)} height={s(16)} />
+          ) : null}
+        </View>
+      )}
 
       <Typography weight='regular' style={[styles.label,{
         color: theme.colors.advertisementHeaderTitle,

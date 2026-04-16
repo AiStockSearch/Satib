@@ -63,17 +63,20 @@ export type { ListingWizardContextValue } from './model/ListingWizardContext';
 export { createLocalMediaItem, makeLocalMediaItemId } from './model/localMediaItem';
 export type { LocalMediaItem } from './model/localMediaItem';
 export {
+  createInitialListingWizardState,
   initialListingWizardDraft,
   initialListingWizardState,
   listingWizardReducer,
   LISTING_WIZARD_STEP_COUNT,
 } from './model/listingWizardReducer';
+export { defaultListingWizardCurrencyForMarket } from './model/listingWizardState';
 export type {
   ListingWizardCategorySegment,
   ListingWizardCharacteristicValue,
   ListingWizardContactType,
   ListingWizardContactsDraft,
   ListingWizardDraft,
+  ListingWizardMarket,
   ListingWizardLocation,
   ListingWizardMediaKind,
   ListingWizardMediaMeta,

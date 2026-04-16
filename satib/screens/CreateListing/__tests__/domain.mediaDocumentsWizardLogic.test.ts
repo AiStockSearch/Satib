@@ -41,8 +41,15 @@ describe('mediaDocumentsWizardLogic', () => {
     expect(items[0]).toMatchObject({ kind: 'row', row: { id: 'video:1', label: 'Видео 1 · 12 сек' } });
   });
 
-  it('returns empty video list when section disabled', () => {
+  it('hides add tile when video is disabled but keeps existing rows visible', () => {
     const logic = makeLogic({ videoEnabled: false });
+    expect(logic.isVideoSectionVisible()).toBe(true);
+    expect(logic.isVideoAddEnabled()).toBe(false);
+    expect(logic.buildVideoListItems()).toEqual([{ kind: 'row', row: { id: 'video:1', index: 0, label: 'Видео 1 · 12 сек' } }]);
+  });
+
+  it('hides video section when disabled and there are no existing videos', () => {
+    const logic = makeLogic({ videoEnabled: false, videoIds: [] });
     expect(logic.isVideoSectionVisible()).toBe(false);
     expect(logic.buildVideoListItems()).toEqual([]);
   });

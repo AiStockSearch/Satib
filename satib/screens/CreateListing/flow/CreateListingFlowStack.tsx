@@ -1,10 +1,11 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import type { RouteProp } from '@react-navigation/native';
-import React, { useEffect, useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
 import { clampStepIndex } from '@/features/listing-wizard/model/listingWizardState';
+import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
 import type { AppStackParamList } from '@/navigation/types';
 import { useListingWizard } from '@/features/listing-wizard';
 import { WizardStep0Connected } from '../steps/WizardStep0';
@@ -27,13 +28,14 @@ const Stack = createNativeStackNavigator<CreateListingFlowParamList>();
 function CreateListingFlowCleanupGate() {
   const { dispatch: wizardDispatch } = useListingWizard();
   const { dispatch: publishDispatch } = useCreateListingPublish();
+  const settings = useSatibRuntimeSettings();
 
   useEffect(() => {
     return () => {
-      wizardDispatch({ type: 'WIZARD_RESET' });
+      wizardDispatch({ type: 'WIZARD_RESET', market: settings.market });
       publishDispatch({ type: 'PUBLISH_RESET' });
     };
-  }, [publishDispatch, wizardDispatch]);
+  }, [publishDispatch, settings.market, wizardDispatch]);
 
   return null;
 }
@@ -42,6 +44,7 @@ function CreateListingFlowWithOptions() {
   const route = useRoute<RouteProp<AppStackParamList, 'CreateListing'>>();
   const navigation = useNavigation();
   const copy = useCreateListingCustomText();
+  const settings = useSatibRuntimeSettings();
   const p = route.params;
   const flowMode: 'create' | 'republish' | 'edit' =
     p?.flowMode === 'republish' ? 'republish' : p?.flowMode === 'edit' ? 'edit' : 'create';
@@ -53,11 +56,11 @@ function CreateListingFlowWithOptions() {
 
   const initialWizardState = useMemo(() => {
     if (!needsListItemHydration || !republishListItem || !sourceAdId) return undefined;
-    const draft = hydrateListingWizardDraftFromAdListItem(republishListItem);
+    const draft = hydrateListingWizardDraftFromAdListItem(republishListItem, { market: settings.market });
     const defaultStep = flowMode === 'edit' ? 0 : 7;
     const stepIndex = initialStep != null ? clampStepIndex(initialStep) : clampStepIndex(defaultStep);
     return { stepIndex, draft };
-  }, [flowMode, needsListItemHydration, republishListItem, sourceAdId, initialStep]);
+  }, [flowMode, initialStep, needsListItemHydration, republishListItem, settings.market, sourceAdId]);
 
   useEffect(() => {
     if (!needsListItemHydration) return;

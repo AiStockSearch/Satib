@@ -53,6 +53,10 @@ export class MediaDocumentsWizardLogic {
   constructor(private readonly context: MediaDocumentsWizardLogicContext) {}
 
   isVideoSectionVisible(): boolean {
+    return this.context.videoEnabled || this.buildVideoRows().length > 0;
+  }
+
+  isVideoAddEnabled(): boolean {
     return this.context.videoEnabled;
   }
 
@@ -93,8 +97,8 @@ export class MediaDocumentsWizardLogic {
   }
 
   buildVideoListItems(): MediaDocumentsWizardVideoListItemVm[] {
-    if (!this.context.videoEnabled) return [];
     const rowItems: MediaDocumentsWizardVideoListItemVm[] = this.buildVideoRows().map((row) => ({ kind: 'row', row }));
+    if (!this.context.videoEnabled) return rowItems;
     const canAddMoreVideos = rowItems.length < this.context.videoMaxCount;
     return canAddMoreVideos ? [...rowItems, { kind: 'add' }] : rowItems;
   }

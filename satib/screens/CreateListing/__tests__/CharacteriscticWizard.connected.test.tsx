@@ -21,6 +21,7 @@ const COPY: CharacteristicWizardCopy = {
   inputSubmitLabel: 'Apply',
   inputCancelLabel: 'Cancel',
   requiredFieldErrorText: 'Required field',
+  invalidNumberErrorText: 'Invalid number',
 };
 
 describe('CharacteristicWizard', () => {
@@ -198,6 +199,39 @@ describe('CharacteristicWizard', () => {
     await waitFor(() => {
       expect(getByTestId('listing-wizard-step2-input-card')).toBeTruthy();
     });
+  });
+
+  it('shows inline error for invalid numeric input and blocks apply', async () => {
+    const onChange = jest.fn();
+    const schema = [{ code: 'mileage', type: 'integer', title: { ru: 'Пробег' } }] as any;
+
+    const { getByTestId, queryByTestId } = renderWithRestyle(
+      <LinguiProvider>
+        <CharacteristicWizard
+          schema={schema}
+          loading={false}
+          errorText={null}
+          characteristics={{}}
+          onChangeCharacteristic={onChange}
+          copy={COPY}
+        />
+      </LinguiProvider>,
+    );
+
+    fireEvent.press(getByTestId('listing-wizard-step2-row-mileage'));
+
+    await waitFor(() => {
+      expect(getByTestId('listing-wizard-step2-input-card')).toBeTruthy();
+    });
+
+    fireEvent.changeText(getByTestId('listing-wizard-step2-input.input'), 'abc');
+    fireEvent.press(getByTestId('listing-wizard-step2-input-apply'));
+
+    await waitFor(() => {
+      expect(getByTestId('listing-wizard-step2-input.error')).toBeTruthy();
+    });
+    expect(onChange).not.toHaveBeenCalled();
+    expect(queryByTestId('listing-wizard-step2-input-card')).toBeTruthy();
   });
 
   it('resets text modal value when switching fallback select fields', async () => {

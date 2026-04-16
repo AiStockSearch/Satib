@@ -1,17 +1,37 @@
 import type { AdListItemDto } from '@/api/ads';
 import type { ListingWizardDraft } from '@/features/listing-wizard';
-import { initialListingWizardDraft } from '@/features/listing-wizard/model/listingWizardState';
+import {
+  createInitialListingWizardDraft,
+  defaultListingWizardCurrencyForMarket,
+  type ListingWizardMarket,
+} from '@/features/listing-wizard/model/listingWizardState';
 
 import { LISTING_REMOTE_PHOTO_ID_PREFIX } from '../listingRemoteMediaIds';
 import { pickListingWizardCategoryLookupId } from './pickListingWizardCategoryLookupId';
+
+function normalizeHydratedCurrency(raw: unknown): ListingWizardDraft['priceCurrency'] | null {
+  const normalized = String(raw ?? '')
+    .trim()
+    .toUpperCase();
+  if (normalized === 'UZS' || normalized === 'USD' || normalized === 'KZT' || normalized === 'TJS') {
+    return normalized;
+  }
+  if (normalized === 'SOM') return 'UZS';
+  if (normalized === 'TENGE') return 'KZT';
+  if (normalized === 'SOMONI') return 'TJS';
+  return null;
+}
 
 /**
  * Черновик мастера из элемента списка «Мои объявления» (`GET /ads/my`).
  * `categoryPath` пустой — заполняется при появлении дерева категорий (см. connector).
  * Ответ API перед гидратацией желательно прогонять через `normalizeAdListItemDto` (snake_case → camelCase).
  */
-export function hydrateListingWizardDraftFromAdListItem(dto: AdListItemDto): ListingWizardDraft {
-  const base = { ...initialListingWizardDraft };
+export function hydrateListingWizardDraftFromAdListItem(
+  dto: AdListItemDto,
+  options?: { market?: ListingWizardMarket | string | null },
+): ListingWizardDraft {
+  const base = createInitialListingWizardDraft(options?.market);
   const title = String(dto.title ?? '').trim();
   const description = String(dto.description ?? '').trim();
   const categoryId = pickListingWizardCategoryLookupId(dto);
@@ -47,6 +67,8 @@ export function hydrateListingWizardDraftFromAdListItem(dto: AdListItemDto): Lis
   const isNegotiable = Boolean(dto.isNegotiable);
   const isExchange = Boolean(dto.isExchange);
   const isFree = Boolean(dto.isFree);
+  const explicitCurrency = normalizeHydratedCurrency(dto.currency);
+  const fallbackCurrency = defaultListingWizardCurrencyForMarket(options?.market);
 
   const rawAttrs = dto.attributes;
   const characteristics: Record<string, string | string[] | boolean> =
@@ -88,6 +110,7 @@ export function hydrateListingWizardDraftFromAdListItem(dto: AdListItemDto): Lis
     photoIds,
     videoIds: [],
     priceAmount: isNegotiable || isExchange || isFree ? '' : priceStr,
+    priceCurrency: explicitCurrency ?? fallbackCurrency,
     options: {
       exchangePossible: isExchange,
       deliveryAvailable: base.options.deliveryAvailable,

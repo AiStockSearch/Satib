@@ -11,7 +11,7 @@ describe('PriceContactsWizard', () => {
     priceLabel: 'Цена за 1 шт',
     pricePlaceholder: '0',
     currencyLabel: 'Валюта',
-    currencyOptions: { UZS: 'сум', TJS: 'сомони', USD: 'доллар' },
+    currencyOptions: { UZS: 'сум', KZT: 'тенге', TJS: 'сомони', USD: 'доллар' },
     negotiableLabel: 'Договорная',
     contactPhoneLabel: 'Телефон',
     contactPhonePlaceholder: '+998…',
@@ -123,14 +123,14 @@ describe('PriceContactsWizard', () => {
       />,
     );
 
-    fireEvent.press(r.getByTestId('listing-wizard-step5-currency-USD'));
-    expect(onChangePriceCurrency).toHaveBeenCalledWith('USD');
+    fireEvent.press(r.getByTestId('listing-wizard-step5-currency-KZT'));
+    expect(onChangePriceCurrency).toHaveBeenCalledWith('KZT');
   });
 
   it('renders currency tabs from copy.currencyOptions labels', () => {
     const copy = {
       ...buildCopyFixture(),
-      currencyOptions: { UZS: 'som', TJS: 'somoni', USD: 'dollar' },
+      currencyOptions: { UZS: 'som', KZT: 'tenge', TJS: 'somoni', USD: 'dollar' },
     };
 
     const r = render(
@@ -151,6 +151,7 @@ describe('PriceContactsWizard', () => {
     );
 
     expect(r.getByText('som')).toBeTruthy();
+    expect(r.getByText('tenge')).toBeTruthy();
     expect(r.getByText('somoni')).toBeTruthy();
     expect(r.getByText('dollar')).toBeTruthy();
   });

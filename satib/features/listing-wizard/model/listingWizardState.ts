@@ -30,7 +30,8 @@ export type ListingWizardPriceOptions = {
   deliveryAvailable: boolean;
   negotiable: boolean;
 };
-export type ListingWizardPriceCurrency = 'UZS' | 'TJS' | 'USD';
+export type ListingWizardPriceCurrency = 'UZS' | 'KZT' | 'TJS' | 'USD';
+export type ListingWizardMarket = 'uz' | 'kz' | 'tj';
 
 export type ListingWizardContactType = 'private' | 'business';
 
@@ -110,49 +111,69 @@ export type ListingWizardState = {
   draft: ListingWizardDraft;
 };
 
-export const initialListingWizardDraft: ListingWizardDraft = {
-  title: '',
-  categoryPath: [],
-  categoryId: null,
-  subcategoryId: null,
-  categoryIdTrail: null,
-  categoryBreadcrumbLabel: null,
-  location: {
-    latitude: null,
-    longitude: null,
-    addressLabel: '',
-    cityName: undefined,
-    regionName: undefined,
-  },
-  characteristics: {},
-  photoIds: [],
-  videoIds: [],
-  mediaById: {},
-  description: '',
-  priceAmount: '',
-  priceCurrency: 'UZS',
-  options: {
-    exchangePossible: false,
-    deliveryAvailable: false,
-    negotiable: false,
-  },
-  contacts: {
-    type: 'private',
-    name: '',
-    email: '',
-    realtyHelpEnabled: false,
-    phone: {
-      countryId: 'uz',
-      nationalDigits: '',
-    },
-  },
-  contactPhone: '',
-};
+export function defaultListingWizardCurrencyForMarket(
+  market?: ListingWizardMarket | string | null,
+): ListingWizardPriceCurrency {
+  if (market === 'kz') return 'KZT';
+  if (market === 'tj') return 'TJS';
+  return 'UZS';
+}
 
-export const initialListingWizardState: ListingWizardState = {
-  stepIndex: 0,
-  draft: initialListingWizardDraft,
-};
+export function createInitialListingWizardDraft(
+  market?: ListingWizardMarket | string | null,
+): ListingWizardDraft {
+  return {
+    title: '',
+    categoryPath: [],
+    categoryId: null,
+    subcategoryId: null,
+    categoryIdTrail: null,
+    categoryBreadcrumbLabel: null,
+    location: {
+      latitude: null,
+      longitude: null,
+      addressLabel: '',
+      cityName: undefined,
+      regionName: undefined,
+    },
+    characteristics: {},
+    photoIds: [],
+    videoIds: [],
+    mediaById: {},
+    description: '',
+    priceAmount: '',
+    priceCurrency: defaultListingWizardCurrencyForMarket(market),
+    options: {
+      exchangePossible: false,
+      deliveryAvailable: false,
+      negotiable: false,
+    },
+    contacts: {
+      type: 'private',
+      name: '',
+      email: '',
+      realtyHelpEnabled: false,
+      phone: {
+        countryId: 'uz',
+        nationalDigits: '',
+      },
+    },
+    contactPhone: '',
+  };
+}
+
+export function createInitialListingWizardState(
+  market?: ListingWizardMarket | string | null,
+): ListingWizardState {
+  return {
+    stepIndex: 0,
+    draft: createInitialListingWizardDraft(market),
+  };
+}
+
+export const initialListingWizardDraft: ListingWizardDraft = createInitialListingWizardDraft();
+
+export const initialListingWizardState: ListingWizardState = createInitialListingWizardState();
 
 export function clampStepIndex(n: number): ListingWizardStepIndex {
   const max = LISTING_WIZARD_STEP_COUNT - 1;

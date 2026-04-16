@@ -1,4 +1,3 @@
-import React from 'react';
 import { fireEvent, waitFor } from '@testing-library/react-native';
 
 import { createLocalMediaItem, type ListingWizardDraft } from '@/features/listing-wizard';
@@ -140,6 +139,41 @@ describe('MediaDocumentsWizard', () => {
     );
 
     expect(queryByTestId('listing-wizard-step3-pick-videos')).toBeNull();
+  });
+
+  it('keeps existing republish video visible/removable while add actions are hidden when policy disables video', () => {
+    const onRemoveVideoAt = jest.fn();
+    const video = createLocalMediaItem({
+      kind: 'video',
+      localUri: 'https://cdn.example.com/old-video.mp4',
+      meta: { kind: 'video', uri: 'https://cdn.example.com/old-video.mp4', durationMs: 10_000 },
+    });
+    const mediaById: ListingWizardDraft['mediaById'] = { [video.id]: video };
+
+    const { getByTestId, queryByTestId } = renderWithRestyle(
+      <LinguiProvider>
+        <MediaDocumentsWizard
+          photoIds={[]}
+          videoIds={[video.id]}
+          mediaById={mediaById}
+          mediaPolicy={createMediaPolicy({ categorySlug: 'electronics' })}
+          onAddPhotos={() => undefined}
+          onRemovePhotoAt={() => undefined}
+          onReorderPhotos={() => undefined}
+          onAddVideo={() => ({ ok: true })}
+          onRemoveVideoAt={onRemoveVideoAt}
+          copy={copy}
+        />
+      </LinguiProvider>,
+    );
+
+    expect(getByTestId('listing-wizard-step3-videos-list')).toBeTruthy();
+    expect(getByTestId('listing-wizard-step3-video-0')).toBeTruthy();
+    expect(queryByTestId('listing-wizard-step3-add-video')).toBeNull();
+    expect(queryByTestId('listing-wizard-step3-pick-videos')).toBeNull();
+
+    fireEvent.press(getByTestId('listing-wizard-step3-video-remove-0'));
+    expect(onRemoveVideoAt).toHaveBeenCalledWith(0);
   });
 
   it('uses policy max video duration for picker', () => {

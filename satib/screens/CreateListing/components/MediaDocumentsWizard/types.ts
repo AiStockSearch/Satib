@@ -105,7 +105,8 @@ export type MediaDocumentsWizardViewProps = {
   copy: MediaDocumentsWizardCopy;
 
   isPicking: boolean;
-  isVideoEnabled: boolean;
+  isVideoSectionVisible: boolean;
+  isVideoAddEnabled: boolean;
   photoGridItems: MediaDocumentsWizardPhotoGridItemVm[];
   videoListItems: MediaDocumentsWizardVideoListItemVm[];
 

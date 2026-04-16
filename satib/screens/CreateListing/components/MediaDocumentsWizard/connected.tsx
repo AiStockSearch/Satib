@@ -87,7 +87,8 @@ export const MediaDocumentsWizard = memo(function MediaDocumentsWizard({
       videoIds,
     ]
   );
-  const isVideoEnabled = wizardLogic.isVideoSectionVisible();
+  const isVideoSectionVisible = wizardLogic.isVideoSectionVisible();
+  const isVideoAddEnabled = wizardLogic.isVideoAddEnabled();
   const malformedVideoPickToastText = i18n._(t`Не удалось обработать выбранное видео`);
 
   const {
@@ -128,7 +129,7 @@ export const MediaDocumentsWizard = memo(function MediaDocumentsWizard({
   }, [onAddPhotos, onCloseSourceModal, takePhotoFromCamera]);
 
   const onPickVideoGallery = useCallback(async () => {
-    if (!isVideoEnabled) return;
+    if (!isVideoAddEnabled) return;
     onCloseSourceModal();
     const rawPicked = await pickVideoFromGallery();
     if (rawPicked == null) {
@@ -160,7 +161,7 @@ export const MediaDocumentsWizard = memo(function MediaDocumentsWizard({
     }
   }, [
     i18n,
-    isVideoEnabled,
+    isVideoAddEnabled,
     malformedVideoPickToastText,
     mediaPolicy.constraints.video.maxDurationSec,
     mediaPolicy.messages,
@@ -171,7 +172,7 @@ export const MediaDocumentsWizard = memo(function MediaDocumentsWizard({
   ]);
 
   const onPickVideoCamera = useCallback(async () => {
-    if (!isVideoEnabled) return;
+    if (!isVideoAddEnabled) return;
     onCloseSourceModal();
     const rawPicked = await takeVideoFromCamera();
     if (rawPicked == null) {
@@ -203,7 +204,7 @@ export const MediaDocumentsWizard = memo(function MediaDocumentsWizard({
     }
   }, [
     i18n,
-    isVideoEnabled,
+    isVideoAddEnabled,
     malformedVideoPickToastText,
     mediaPolicy.constraints.video.maxDurationSec,
     mediaPolicy.messages,
@@ -228,7 +229,8 @@ export const MediaDocumentsWizard = memo(function MediaDocumentsWizard({
       styles={styles}
       copy={copy}
       isPicking={isPicking}
-      isVideoEnabled={isVideoEnabled}
+      isVideoSectionVisible={isVideoSectionVisible}
+      isVideoAddEnabled={isVideoAddEnabled}
       photoGridItems={photoGridItems}
       videoListItems={videoListItems}
       sourceModal={sourceModal}

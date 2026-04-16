@@ -18,7 +18,7 @@ const copy = {
   priceLabel: 'Цена',
   pricePlaceholder: '0',
   currencyLabel: 'Валюта',
-  currencyOptions: { UZS: 'сум', TJS: 'сомони', USD: 'доллар' },
+  currencyOptions: { UZS: 'сум', KZT: 'тенге', TJS: 'сомони', USD: 'доллар' },
   negotiableLabel: 'Торг',
   contactPhoneLabel: 'Телефон',
   contactPhonePlaceholder: '+7 (___) ___-__-__',
@@ -30,7 +30,7 @@ export default {
     const styles = useMemo(() => createPriceContactsWizardStyles(theme.colors), [theme.colors]);
     const [mode, setMode] = useState<'price' | 'free' | 'exchange'>('price');
     const [priceAmount, setPriceAmount] = useState('15000');
-    const [priceCurrency, setPriceCurrency] = useState<'UZS' | 'TJS' | 'USD'>('UZS');
+    const [priceCurrency, setPriceCurrency] = useState<'UZS' | 'KZT' | 'TJS' | 'USD'>('UZS');
     const [negotiable, setNegotiable] = useState(false);
     const [contactPhone, setContactPhone] = useState('+7 999 123-45-67');
 

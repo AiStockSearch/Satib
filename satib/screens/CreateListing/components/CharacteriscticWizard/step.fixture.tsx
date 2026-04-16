@@ -18,6 +18,7 @@ const copy = {
   inputSubmitLabel: 'Применить',
   inputCancelLabel: 'Отмена',
   requiredFieldErrorText: 'Обязательное поле',
+  invalidNumberErrorText: 'Введите корректное числовое значение',
 };
 
 const styles = StyleSheet.create({

@@ -25,6 +25,8 @@ export function ActionModalTextInputSheetScreen({
   onSecondaryPress,
   testIDPrefix,
   keyboardType,
+  inputStatus,
+  inputErrorText,
 }: ActionModalTextInputSheetScreenProps) {
   const theme = useTheme<AppRestyleTheme>();
   const styles = React.useMemo(() => createActionModalTextInputSheetStyles(theme.colors), [theme.colors]);
@@ -49,6 +51,8 @@ export function ActionModalTextInputSheetScreen({
           onChangeText={onChangeText}
           placeholder={placeholder}
           testID={testIDPrefix}
+          status={inputStatus}
+          errorText={inputErrorText}
           inputProps={{ keyboardType,multiline:true }}
         />
         <View style={styles.actions}>

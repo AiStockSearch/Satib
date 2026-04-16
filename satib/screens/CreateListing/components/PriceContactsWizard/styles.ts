@@ -33,6 +33,10 @@ export function createPriceContactsWizardStyles(colors: AppRestyleTheme['colors'
       marginVertical: vs(12),
       gap: s(10),
     },
+    currencyChecklist: {
+      flexDirection: 'column',
+      gap: vs(10),
+    },
     fieldBlock: {
       borderRadius: ms(12),
       backgroundColor: colors.backgroundSurface,

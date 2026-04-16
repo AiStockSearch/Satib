@@ -172,7 +172,7 @@ function setup(override: Partial<CreateListingViewProps> = {}) {
           priceLabel: 'Цена за 1 шт',
           pricePlaceholder: '0',
           currencyLabel: 'Валюта',
-          currencyOptions: { UZS: 'сум', TJS: 'сомони', USD: 'доллар' },
+          currencyOptions: { UZS: 'сум', KZT: 'тенге', TJS: 'сомони', USD: 'доллар' },
           negotiableLabel: 'Договорная',
           contactPhoneLabel: 'Телефон',
           contactPhonePlaceholder: '+998…',

@@ -18,7 +18,7 @@ export type ListingWizardAction =
   | { type: 'WIZARD_GO_STEP'; index: number }
   | { type: 'WIZARD_NEXT' }
   | { type: 'WIZARD_BACK' }
-  | { type: 'WIZARD_RESET' }
+  | { type: 'WIZARD_RESET'; market?: string | null }
   | { type: 'WIZARD_HYDRATE'; payload: Partial<ListingWizardDraft>; stepIndex?: ListingWizardStepIndex }
   | { type: 'DRAFT_SET_TITLE'; title: string }
   | { type: 'DRAFT_SET_CATEGORY_PATH'; path: ListingWizardCategorySegment[] }

@@ -34,6 +34,35 @@ describe('hydrateListingWizardDraftFromAdListItem', () => {
     expect(d.priceAmount).toBe('1000');
   });
 
+  it('uses market-aware KZT fallback when dto currency is missing', () => {
+    const d = hydrateListingWizardDraftFromAdListItem(
+      {
+        id: 'ad-kz',
+        title: '0123456789012345',
+        status: 'ACTIVE',
+        paidStatus: [],
+        categoryId: 'cat',
+      },
+      { market: 'kz' }
+    );
+    expect(d.priceCurrency).toBe('KZT');
+  });
+
+  it('normalizes legacy tenge currency alias to KZT', () => {
+    const d = hydrateListingWizardDraftFromAdListItem(
+      {
+        id: 'ad-kz-alias',
+        title: '0123456789012345',
+        status: 'ACTIVE',
+        paidStatus: [],
+        categoryId: 'cat',
+        currency: 'tenge',
+      },
+      { market: 'uz' }
+    );
+    expect(d.priceCurrency).toBe('KZT');
+  });
+
   it('stores category breadcrumb and id trail from DTO', () => {
     const d = hydrateListingWizardDraftFromAdListItem({
       id: 'ad-meta',

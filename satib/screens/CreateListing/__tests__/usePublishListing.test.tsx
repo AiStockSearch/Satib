@@ -62,7 +62,7 @@ function createWrapper({
   sourceAdId = null,
 }: {
   state: ListingWizardState;
-  flowMode?: 'create' | 'edit';
+  flowMode?: 'create' | 'edit' | 'republish';
   sourceAdId?: string | null;
 }) {
   return function Wrapper({ children }: { children: React.ReactNode }) {
@@ -645,6 +645,86 @@ describe('usePublishListing', () => {
     state.draft.categoryPath = [{ id: 'electronics', title: 'Electronics' }];
 
     const wrapper = createWrapper({ state });
+
+    const { result } = renderHook(
+      () =>
+        usePublishListing({
+          settings: { market: 'uz', locale: 'ru', versionById: 1, versionTree: '1' } as any,
+          uploadOne: async (item) => ({ serverId: `srv-${item.id}`, kind: item.kind }),
+          runListingAdMediaPhases,
+          runPersistPhase,
+        }),
+      { wrapper },
+    );
+
+    await act(async () => {
+      await result.current.publish();
+    });
+
+    expect(runListingAdMediaPhases).toHaveBeenCalledTimes(0);
+    expect(runPersistPhase).toHaveBeenCalledTimes(0);
+    expect(result.current.state.status).toBe('failed');
+    expect(result.current.state.errorMessage).toBe('video_not_allowed');
+    expect(mockShowBriefHintToast).toHaveBeenCalledWith('Для этой категории нельзя добавлять видео');
+  });
+
+  it('edit flow with existing videos: keeps policy block before upload', async () => {
+    const runPersistPhase = jest.fn(async (_input: RunListingAdPersistPhaseInput) => ({ kind: 'success' as const }));
+    const runListingAdMediaPhases = jest.fn(async () => ({
+      kind: 'success' as const,
+      mergedUploadedById: {},
+      publishMerge: { uploadedById: {}, failedById: {} },
+    }));
+    const state = makeStateWithMedia();
+    state.draft.categoryId = 'electronics';
+    state.draft.categoryPath = [{ id: 'electronics', title: 'Electronics' }];
+
+    const wrapper = createWrapper({ state, flowMode: 'edit', sourceAdId: 'ad-edit-1' });
+
+    const { result } = renderHook(
+      () =>
+        usePublishListing({
+          settings: { market: 'uz', locale: 'ru', versionById: 1, versionTree: '1' } as any,
+          uploadOne: async (item) => ({ serverId: `srv-${item.id}`, kind: item.kind }),
+          runListingAdMediaPhases,
+          runPersistPhase,
+        }),
+      { wrapper },
+    );
+
+    await act(async () => {
+      await result.current.publish();
+    });
+
+    expect(runListingAdMediaPhases).toHaveBeenCalledTimes(0);
+    expect(runPersistPhase).toHaveBeenCalledTimes(0);
+    expect(result.current.state.status).toBe('failed');
+    expect(result.current.state.errorMessage).toBe('video_not_allowed');
+    expect(mockShowBriefHintToast).toHaveBeenCalledWith('Для этой категории нельзя добавлять видео');
+  });
+
+  it('republish flow with existing videos blocks publish before upload when video is disallowed', async () => {
+    const runPersistPhase = jest.fn(async (_input: RunListingAdPersistPhaseInput) => ({ kind: 'success' as const }));
+    const runListingAdMediaPhases = jest.fn(async () => ({
+      kind: 'success' as const,
+      mergedUploadedById: {},
+      publishMerge: { uploadedById: {}, failedById: {} },
+    }));
+    const state = makeStateWithMedia();
+    const existingVideoId = state.draft.videoIds[0]!;
+    state.draft.mediaById[existingVideoId] = {
+      ...state.draft.mediaById[existingVideoId]!,
+      localUri: 'https://cdn.example.com/existing-video.mp4',
+      meta: {
+        kind: 'video',
+        uri: 'https://cdn.example.com/existing-video.mp4',
+        durationMs: 20_000,
+      },
+    };
+    state.draft.categoryId = 'electronics';
+    state.draft.categoryPath = [{ id: 'electronics', title: 'Electronics' }];
+
+    const wrapper = createWrapper({ state, flowMode: 'republish', sourceAdId: 'ad-republish-1' });
 
     const { result } = renderHook(
       () =>

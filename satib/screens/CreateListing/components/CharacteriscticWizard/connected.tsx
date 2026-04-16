@@ -6,6 +6,7 @@ import { Keyboard } from 'react-native';
 import type { SearchItem, SearchSubmitPayload } from '@/components/Modal/SearchableListModal/SearchableListModal.types';
 import type { AppRestyleTheme } from '@/theme';
 import { createCharacteristicWizardLogic } from '@/screens/CreateListing/domain';
+import { isNumericStringAttributeKey } from '@/screens/CreateListing/domain/normalizeListingAttributesForAdsApi';
 
 import { createCharacteristicWizardStyles } from './styles';
 import { CharacteristicWizardView } from './screen';
@@ -40,6 +41,7 @@ export const CharacteristicWizard = memo(function CharacteristicWizard({
   const activeAttr = useMemo(() => logic.getActiveAttr(activeAttrCode), [activeAttrCode, logic]);
 
   const [textModalDraft, setTextModalDraft] = useState('');
+  const [inputErrorText, setInputErrorText] = useState<string | null>(null);
 
   const activeAttrNeedsTextModal = logic.needsTextModal(activeAttr);
 
@@ -47,12 +49,34 @@ export const CharacteristicWizard = memo(function CharacteristicWizard({
     if (!activeAttr || !activeAttrNeedsTextModal) return;
     const v = characteristics[activeAttr.code];
     setTextModalDraft(typeof v === 'string' ? v : '');
+    setInputErrorText(null);
   }, [activeAttr, activeAttrNeedsTextModal, characteristics]);
 
   const closeActive = useCallback(() => {
     Keyboard.dismiss();
     setActiveAttrCode(null);
+    setInputErrorText(null);
   }, []);
+
+  const shouldValidateAsNumber = useMemo(() => {
+    if (!activeAttr) return false;
+    if (activeAttr.type !== 'integer' && activeAttr.type !== 'decimal') return false;
+    // Часть numeric-полей по backend-контракту ожидается строкой.
+    // Для таких ключей не валидируем как number на UI.
+    return !isNumericStringAttributeKey(activeAttr.code);
+  }, [activeAttr]);
+
+  const isValidNumericText = useCallback(
+    (input: string) => {
+      const value = input.trim();
+      if (!value) return false;
+      if (!shouldValidateAsNumber) return true;
+      if (activeAttr?.type === 'integer') return /^-?\d+$/.test(value);
+      if (activeAttr?.type === 'decimal') return /^-?\d+([.,]\d+)?$/.test(value);
+      return true;
+    },
+    [activeAttr?.type, shouldValidateAsNumber],
+  );
 
   const viewRows = useMemo(() => logic.getRows(), [logic]);
 
@@ -83,11 +107,33 @@ export const CharacteristicWizard = memo(function CharacteristicWizard({
 
   const handleTextApply = useCallback(() => {
     if (!activeAttr) return;
-    onChangeCharacteristic(activeAttr.code, textModalDraft.trim());
+    const nextValue = textModalDraft.trim();
+    if (!nextValue) {
+      setInputErrorText(copy.requiredFieldErrorText);
+      return;
+    }
+    if (!isValidNumericText(nextValue)) {
+      setInputErrorText(copy.invalidNumberErrorText);
+      return;
+    }
+    setInputErrorText(null);
+    onChangeCharacteristic(activeAttr.code, nextValue);
     closeActive();
-  }, [activeAttr, closeActive, onChangeCharacteristic, textModalDraft]);
+  }, [
+    activeAttr,
+    closeActive,
+    copy.invalidNumberErrorText,
+    copy.requiredFieldErrorText,
+    isValidNumericText,
+    onChangeCharacteristic,
+    textModalDraft,
+  ]);
 
   const inputLabel = useMemo(() => logic.resolveInputLabel(activeAttr), [activeAttr, logic]);
+  const handleInputValueChange = useCallback((text: string) => {
+    setTextModalDraft(text);
+    if (inputErrorText) setInputErrorText(null);
+  }, [inputErrorText]);
 
   return (
     <CharacteristicWizardView
@@ -109,11 +155,13 @@ export const CharacteristicWizard = memo(function CharacteristicWizard({
       inputLabel={inputLabel}
       inputPlaceholder={inputLabel}
       inputValue={textModalDraft}
-      onChangeInputValue={setTextModalDraft}
+      onChangeInputValue={handleInputValueChange}
       onApplyInputValue={handleTextApply}
       inputKeyboardType={
         activeAttr?.type === 'integer' || activeAttr?.type === 'decimal' ? 'numeric' : 'default'
       }
+      inputStatus={inputErrorText ? 'error' : 'default'}
+      inputErrorText={inputErrorText ?? undefined}
     />
   );
 });

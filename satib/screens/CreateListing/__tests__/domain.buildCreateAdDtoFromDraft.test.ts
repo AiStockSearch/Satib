@@ -96,6 +96,48 @@ describe('buildCreateAdDtoFromDraft', () => {
     expect(res.payload.priceCurrency).toBe('USD');
   });
 
+  it('falls back to KZT for kz market when draft currency is missing', () => {
+    const draft: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      categoryId: 'cat',
+      priceAmount: '100',
+      priceCurrency: undefined as any,
+      options: { ...initialListingWizardDraft.options, negotiable: false, exchangePossible: false },
+      location: { latitude: 1, longitude: 2, addressLabel: 'addr', cityName: 'Алматы' },
+    } as any;
+
+    const res = buildCreateAdDtoFromDraft({
+      draft,
+      settings: { ...settings, market: 'kz' } as any,
+      resolvedLocation: { country_code: 'KZ', region_code: 'ALM', region_name_ru: 'Алматы' } as any,
+    });
+
+    expect(res.ok).toBe(true);
+    if (!res.ok) throw new Error('expected ok');
+    expect(res.payload.priceCurrency).toBe('KZT');
+  });
+
+  it('falls back to market currency when draft fixed currency is invalid', () => {
+    const draft: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      categoryId: 'cat',
+      priceAmount: '100',
+      priceCurrency: 'INVALID' as any,
+      options: { ...initialListingWizardDraft.options, negotiable: false, exchangePossible: false },
+      location: { latitude: 1, longitude: 2, addressLabel: 'addr', cityName: 'Алматы' },
+    } as any;
+
+    const res = buildCreateAdDtoFromDraft({
+      draft,
+      settings: { ...settings, market: 'kz' } as any,
+      resolvedLocation: { country_code: 'KZ', region_code: 'ALM', region_name_ru: 'Алматы' } as any,
+    });
+
+    expect(res.ok).toBe(true);
+    if (!res.ok) throw new Error('expected ok');
+    expect(res.payload.priceCurrency).toBe('KZT');
+  });
+
   it('sends integer attributes as JSON numbers, not strings', () => {
     const draft: ListingWizardDraft = {
       ...initialListingWizardDraft,

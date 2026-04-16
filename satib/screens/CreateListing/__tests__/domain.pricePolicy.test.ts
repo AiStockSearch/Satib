@@ -23,4 +23,18 @@ describe('PricePolicy', () => {
 
     expect(policy.resolveCurrency({ draft, market: 'tj' as any }).currency).toBe('TJS');
   });
+
+  it('falls back to market default when draft currency is invalid', () => {
+    const policy = createPricePolicy();
+    const draft = {
+      ...initialListingWizardDraft,
+      priceAmount: '1200',
+      priceCurrency: 'INVALID_CURRENCY' as any,
+    };
+
+    expect(policy.resolveCurrency({ draft, market: 'kz' as any })).toEqual({
+      currency: 'KZT',
+      source: 'marketDefault',
+    });
+  });
 });

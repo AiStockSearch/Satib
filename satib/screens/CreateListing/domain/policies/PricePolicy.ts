@@ -39,6 +39,18 @@ function defaultCurrencyForMarket(market: AdsMarketDto): AdsCurrencyDto {
   }
 }
 
+function normalizeDraftCurrency(input: unknown): AdsCurrencyDto | null {
+  const raw = String(input ?? '')
+    .trim()
+    .toUpperCase();
+  if (!raw) return null;
+  if (raw === 'UZS' || raw === 'USD' || raw === 'KZT' || raw === 'TJS') return raw;
+  if (raw === 'SOM') return 'UZS';
+  if (raw === 'TENGE') return 'KZT';
+  if (raw === 'SOMONI') return 'TJS';
+  return null;
+}
+
 function parsePriceAmount(input: unknown): number | null {
   const raw = String(input ?? '').trim();
   if (!raw) return null;
@@ -61,7 +73,7 @@ export function createPricePolicy() {
   };
 
   const resolveCurrency = (input: PricePolicyCurrencyInput): PriceCurrencyResult => {
-    const draftCurrency = input.draft?.priceCurrency;
+    const draftCurrency = normalizeDraftCurrency(input.draft?.priceCurrency);
     if (draftCurrency) return { currency: draftCurrency, source: 'draft' };
     return { currency: defaultCurrencyForMarket(input.market), source: 'marketDefault' };
   };

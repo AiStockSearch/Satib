@@ -5,6 +5,7 @@
 import type { ListingWizardAction } from './listingWizardActions';
 import {
   clampStepIndex,
+  createInitialListingWizardState,
   initialListingWizardDraft,
   initialListingWizardState,
   LISTING_WIZARD_STEP_COUNT,
@@ -27,7 +28,7 @@ export function listingWizardReducer(state: ListingWizardState, action: ListingW
     }
 
     case 'WIZARD_RESET':
-      return { ...initialListingWizardState };
+      return createInitialListingWizardState(action.market);
 
     case 'WIZARD_HYDRATE': {
       const { stepIndex: si, payload } = action;
@@ -192,4 +193,9 @@ export function listingWizardReducer(state: ListingWizardState, action: ListingW
   }
 }
 
-export { initialListingWizardDraft, initialListingWizardState, LISTING_WIZARD_STEP_COUNT };
+export {
+  createInitialListingWizardState,
+  initialListingWizardDraft,
+  initialListingWizardState,
+  LISTING_WIZARD_STEP_COUNT,
+};

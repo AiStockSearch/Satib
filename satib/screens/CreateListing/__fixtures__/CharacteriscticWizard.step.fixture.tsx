@@ -22,6 +22,7 @@ const COPY: CharacteristicWizardCopy = {
   inputSubmitLabel: 'Применить',
   inputCancelLabel: 'Отмена',
   requiredFieldErrorText: 'Обязательное поле',
+  invalidNumberErrorText: 'Введите корректное числовое значение',
 };
 
 const SCHEMA: CategoryAttrDto[] = [

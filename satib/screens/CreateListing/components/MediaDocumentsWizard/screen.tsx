@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import { useCallback } from 'react';
 import { Pressable,  View } from 'react-native';
 import DraggableFlatList, { type RenderItemParams } from 'react-native-draggable-flatlist';
 import { ScrollView } from 'react-native-gesture-handler';
@@ -19,7 +19,8 @@ export function MediaDocumentsWizardView(props: MediaDocumentsWizardViewProps) {
     styles,
     copy,
     isPicking,
-    isVideoEnabled,
+    isVideoSectionVisible,
+    isVideoAddEnabled,
     photoGridItems,
     videoListItems,
     sourceModal,
@@ -122,7 +123,7 @@ export function MediaDocumentsWizardView(props: MediaDocumentsWizardViewProps) {
             )}
           </View>
 
-          {isVideoEnabled ? (
+          {isVideoSectionVisible ? (
             <>
               <Typography weight="bold" style={styles.sectionTitle}>
                 {copy.videoPickLabel}
@@ -133,6 +134,7 @@ export function MediaDocumentsWizardView(props: MediaDocumentsWizardViewProps) {
                   <View style={[styles.videoList, styles.videoListCard]} testID="listing-wizard-step3-videos-list">
                     {videoListItems.map((item) => {
                       if (item.kind === 'add') {
+                        if (!isVideoAddEnabled) return null;
                         return (
                           <DashedActionTile
                             key="add-video"
@@ -157,20 +159,22 @@ export function MediaDocumentsWizardView(props: MediaDocumentsWizardViewProps) {
                     })}
                   </View>
                 ) : (
-                  <Pressable
-                    style={[styles.dashedCard, styles.dashedCardVideo]}
-                    onPress={() => onOpenSourceModal('video')}
-                    disabled={isPicking}
-                    accessibilityRole="button"
-                    accessibilityLabel={copy.videoPickLabel}
-                    testID="listing-wizard-step3-pick-videos"
-                  >
-                    <Typography weight="bold" style={[styles.dashedTitle]}>
-                      {copy.videoPickLabel}
-                    </Typography>
-                    <Typography style={styles.dashedSub}>{copy.videoPickHint}</Typography>
-                    {isPicking ? <Typography style={styles.dashedSub}>{copy.compressingLabel}</Typography> : null}
-                  </Pressable>
+                  isVideoAddEnabled ? (
+                    <Pressable
+                      style={[styles.dashedCard, styles.dashedCardVideo]}
+                      onPress={() => onOpenSourceModal('video')}
+                      disabled={isPicking}
+                      accessibilityRole="button"
+                      accessibilityLabel={copy.videoPickLabel}
+                      testID="listing-wizard-step3-pick-videos"
+                    >
+                      <Typography weight="bold" style={[styles.dashedTitle]}>
+                        {copy.videoPickLabel}
+                      </Typography>
+                      <Typography style={styles.dashedSub}>{copy.videoPickHint}</Typography>
+                      {isPicking ? <Typography style={styles.dashedSub}>{copy.compressingLabel}</Typography> : null}
+                    </Pressable>
+                  ) : null
                 )}
               </View>
             </>

@@ -139,6 +139,7 @@ export type CreateListingCustomText = {
     currencyLabel: string;
     currencyOptions: {
       UZS: string;
+      KZT: string;
       TJS: string;
       USD: string;
     };
@@ -445,6 +446,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       inputSubmitLabel: i18n._(t`Применить`),
       inputCancelLabel: i18n._(t`Отмена`),
       requiredFieldErrorText: i18n._(t`Обязательное поле`),
+      invalidNumberErrorText: i18n._(t`Введите корректное числовое значение`),
     }),
     [i18n, i18n.locale],
   );
@@ -495,6 +497,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       currencyLabel: i18n._(t`Валюта`),
       currencyOptions: {
         UZS: i18n._(t`сум`),
+        KZT: i18n._(t`тенге`),
         TJS: i18n._(t`сомони`),
         USD: i18n._(t`доллар`),
       },

@@ -19,6 +19,20 @@ describe('normalizeListingAttributesForAdsApi', () => {
     expect(normalizeListingAttributesForAdsApi({ diag: '1.25' })).toEqual({ diag: 1.25 });
   });
 
+  it('keeps known numeric-string attributes as strings for API schema', () => {
+    expect(
+      normalizeListingAttributesForAdsApi({
+        capacity_kg: '12',
+        shutter_count: '1500',
+        plant_type: '32',
+      }),
+    ).toEqual({
+      capacity_kg: '12',
+      shutter_count: '1500',
+      plant_type: '32',
+    });
+  });
+
   it('keeps enums and text unchanged', () => {
     expect(
       normalizeListingAttributesForAdsApi({

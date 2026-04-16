@@ -229,7 +229,7 @@ export function useCreateListingStepPropsVm({
     goBack: navigation.goBack,
     navigate: navigation.navigate,
     onWizardBack: () => dispatch({ type: 'WIZARD_BACK' }),
-    onWizardReset: () => dispatch({ type: 'WIZARD_RESET' }),
+    onWizardReset: () => dispatch({ type: 'WIZARD_RESET', market: settings.market }),
     onPublishReset: publishVm.reset,
     setModerationModalVisible,
   });

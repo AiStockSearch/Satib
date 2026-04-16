@@ -14,6 +14,8 @@ export type ActionModalTextInputSheetScreenProps = {
   onSecondaryPress: () => void;
   testIDPrefix: string;
   keyboardType?: NonNullable<AppTextFieldProps['inputProps']>['keyboardType'];
+  inputStatus?: AppTextFieldProps['status'];
+  inputErrorText?: string;
 };
 
 export type ActionModalTextInputSheetProps = Omit<ActionModalTextInputSheetScreenProps, 'testIDPrefix'> & {

@@ -1,5 +1,5 @@
 export type PriceContactsWizardMode = 'price' | 'free' | 'exchange';
-export type PriceContactsWizardCurrency = 'UZS' | 'TJS' | 'USD';
+export type PriceContactsWizardCurrency = 'UZS' | 'KZT' | 'TJS' | 'USD';
 
 export type PriceContactsWizardCopy = {
   priceTabLabel: string;
@@ -45,6 +45,7 @@ export type PriceContactsWizardViewStyles = {
   tabLabelText: object;
   modeHintText: object;
   currencyTabsBlock: object;
+  currencyChecklist: object;
   fieldBlock: object;
   row: object;
   negotiableRow: object;

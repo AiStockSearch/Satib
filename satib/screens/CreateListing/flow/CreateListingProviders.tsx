@@ -1,6 +1,11 @@
 import React from 'react';
 
-import { ListingWizardProvider, type ListingWizardState } from '@/features/listing-wizard';
+import {
+  createInitialListingWizardState,
+  ListingWizardProvider,
+  type ListingWizardState,
+} from '@/features/listing-wizard';
+import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
 
 import { CreateListingFlowProvider, type CreateListingFlowMode } from './CreateListingFlowProvider';
 import { CreateListingWizardVmProvider } from './CreateListingWizardVmContext';
@@ -20,9 +25,13 @@ export function CreateListingProviders({
 }: {
   children: React.ReactNode;
 } & CreateListingProviderProps) {
+  const settings = useSatibRuntimeSettings();
+  const effectiveInitialWizardState =
+    initialWizardState ?? createInitialListingWizardState(settings.market);
+
   return (
     <CreateListingFlowProvider flowMode={flowMode} sourceAdId={sourceAdId}>
-      <ListingWizardProvider initialState={initialWizardState}>
+      <ListingWizardProvider initialState={effectiveInitialWizardState}>
         <CreateListingWizardVmProvider>{children}</CreateListingWizardVmProvider>
       </ListingWizardProvider>
     </CreateListingFlowProvider>

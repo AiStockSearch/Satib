@@ -1,5 +1,5 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 
 import {
   mapCategoryTreeDtoToWizardNode,
@@ -7,6 +7,7 @@ import {
 } from '@/features/listing-wizard';
 import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
 import type { AppStackParamList } from '@/navigation/types';
+import { uiLogInfo } from '@/core/logger';
 
 import type { ListingWizardCategoryPickersProviderProps } from '@/components/Organisms/ListingWizardCategoryPickers';
 import type { CreateListingViewProps } from '../CreateListing.types';
@@ -34,6 +35,20 @@ export function useCreateListingWizardConnector({ navigation }: Props): UseCreat
   const flowOpts = useCreateListingFlowOptions();
   const isHydratedFromMyAdsListItem =
     flowOpts.flowMode === 'republish' || flowOpts.flowMode === 'edit';
+  useEffect(() => {
+    uiLogInfo('create_listing.screen.open', {
+      flowMode: flowOpts.flowMode,
+      hasSourceAdId: Boolean(flowOpts.sourceAdId),
+    });
+
+    return () => {
+      uiLogInfo('create_listing.screen.close', {
+        flowMode: flowOpts.flowMode,
+        hasSourceAdId: Boolean(flowOpts.sourceAdId),
+      });
+    };
+  }, [flowOpts.flowMode, flowOpts.sourceAdId]);
+
   const treeQuery = useListingWizardCategoriesTree(settings);
 
   const categoryTreeRoot = useMemo(

@@ -33,6 +33,8 @@ export function CharacteristicWizardView(props: CharacteristicWizardViewProps) {
     onChangeInputValue,
     onApplyInputValue,
     inputKeyboardType,
+    inputStatus,
+    inputErrorText,
   } = props;
 
   const keyExtractor = useCallback((x: CharacteristicWizardRowVm) => x.code, []);
@@ -140,6 +142,8 @@ export function CharacteristicWizardView(props: CharacteristicWizardViewProps) {
         onPrimaryPress={onApplyInputValue}
         onSecondaryPress={onCloseActive}
         keyboardType={inputKeyboardType}
+        inputStatus={inputStatus}
+        inputErrorText={inputErrorText}
         testIDPrefix="listing-wizard-step2-input"
       />
     </>

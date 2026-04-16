@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { ScrollView, View } from 'react-native';
 
 import { AppTextField } from '@/components/Molecules/AppTextField';
+import { SettingsFormCheckboxRow } from '@/components/Molecules/SettingsFormCheckboxRow';
 import { SmoothToggleSwitch } from '@/components/Molecules/SmoothToggleSwitch';
 import { Typography } from '@/components/Typography';
 import { CtaButton } from '@/components/Molecules/CtaButton';
@@ -12,7 +13,7 @@ import type {
   PriceContactsWizardViewProps,
 } from './types';
 
-const CURRENCY_TAB_ORDER: PriceContactsWizardCurrency[] = ['UZS', 'TJS', 'USD'];
+const CURRENCY_TAB_ORDER: PriceContactsWizardCurrency[] = ['UZS', 'KZT', 'TJS', 'USD'];
 
 function buttonVariantByActive(isActive: boolean) {
   return isActive ? 'neutralSolid' : 'whiteSolid';
@@ -37,9 +38,9 @@ export function PriceContactsWizardView(props: PriceContactsWizardViewProps) {
   const showNegotiableToggle = useMemo(() => mode === 'price', [mode]);
   const currencyEntries = useMemo(
     () =>
-      CURRENCY_TAB_ORDER.map(
-        (currency) => [currency, copy.currencyOptions[currency]] as [PriceContactsWizardCurrency, string]
-      ),
+      CURRENCY_TAB_ORDER.map((currency) => {
+        return [currency, copy.currencyOptions[currency]] as [PriceContactsWizardCurrency, string];
+      }),
     [copy.currencyOptions]
   );
   const modeHintText = useMemo(() => {
@@ -109,10 +110,7 @@ export function PriceContactsWizardView(props: PriceContactsWizardViewProps) {
             editable={priceEditable}
             inputProps={{ keyboardType: 'numeric' }}
           />
-          <View
-            style={styles.currencyTabsBlock}
-            testID='listing-wizard-step5-currency-tabs'
-          >
+          <View style={styles.currencyTabsBlock} testID='listing-wizard-step5-currency-tabs'>
             <Typography
               style={styles.rowLabel}
               weight='semibold'
@@ -120,17 +118,15 @@ export function PriceContactsWizardView(props: PriceContactsWizardViewProps) {
             >
               {copy.currencyLabel}
             </Typography>
-            <View style={styles.tabsRow}>
+            <View style={styles.currencyChecklist}>
               {currencyEntries.map(([currency, label]) => (
-                <CtaButton
+                <SettingsFormCheckboxRow
                   key={currency}
                   testID={`listing-wizard-step5-currency-${currency}`}
                   label={label}
-                  onPress={() => onChangePriceCurrency(currency)}
-                  variant={buttonVariantByActive(priceCurrency === currency)}
-                  size='s'
-                  labelStyle={styles.tabLabelText}
-                  flex
+                  checked={priceCurrency === currency}
+                  controlType='radio'
+                  onToggle={() => onChangePriceCurrency(currency)}
                 />
               ))}
             </View>
