@@ -15,7 +15,7 @@ export function useListingDetailsSharedStyles() {
           paddingHorizontal: s(16),
           paddingVertical: vs(14),
         },
-        linkText: { color: theme.colors.listingDetailsLink, fontSize: 12 },
+        linkText: { color: theme.colors.listingDetailsLink, fontSize: 14, lineHeight: vs(14) },
       }),
     [theme]
   );

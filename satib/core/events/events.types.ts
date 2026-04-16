@@ -1,5 +1,12 @@
+export type AuthVerifyRequiredPayload = {
+  source: 'http_interceptor' | 'auth_flow' | 'bootstrap';
+  reason: '401_after_retry' | '403_blocked_like' | 'auth_error_ambiguous';
+  status: number | null;
+};
+
 export type AppEventMap = {
   'auth:unauthorized': { reason: string };
+  'auth:verify-required': AuthVerifyRequiredPayload;
   'push:received': {
     type: 'chat_message' | 'notification' | 'search_update' | string;
     chatId: string;

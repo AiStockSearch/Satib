@@ -38,7 +38,7 @@ describe('Help.connected', () => {
     mockGetParent.mockReturnValue({ navigate: mockParentNavigate });
   });
 
-  it('routes both CTAs to placeholder targets', () => {
+  it('routes support CTA to placeholder and FAQ CTA to faq screen', () => {
     mockCanGoBack.mockReturnValue(true);
 
     render(
@@ -54,10 +54,7 @@ describe('Help.connected', () => {
     });
 
     capturedProps.onPressFaq();
-    expect(mockParentNavigate).toHaveBeenCalledWith(APP_ROUTER.Menu, {
-      screen: APP_ROUTER.Placeholder,
-      params: { feature: 'help', title: 'Вопрос-ответ' },
-    });
+    expect(mockNavigate).toHaveBeenCalledWith(APP_ROUTER.Faq);
   });
 
   it('falls back to chats when parent navigation is unavailable', () => {

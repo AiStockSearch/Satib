@@ -48,12 +48,12 @@ const ListingDetailsLocationSectionBase = memo(function ListingDetailsLocationSe
         locationTitle: { fontSize: s(16), lineHeight: vs(16), color: theme.colors.listingDetailsTextPrimary },
         locationBody: {
           fontSize: s(14),
-          lineHeight: vs(20),
+          lineHeight: vs(14),
           color: theme.colors.listingDetailsTextPrimary,
         },
         hint: {
-          fontSize: s(13),
-          lineHeight: vs(18),
+          fontSize: s(12),
+          lineHeight: vs(12),
           color: theme.colors.listingDetailsTextSecondary,
         },
         linkDisabled: {

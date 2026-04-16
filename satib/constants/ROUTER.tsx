@@ -13,6 +13,7 @@ type AppRouterMap = {
   /** Nested Chats stack routes (not top-level App routes). */
   ChatDialog: keyof ChatStackParamList & 'ChatDialog';
   Help: keyof ChatStackParamList & 'Help';
+  Faq: keyof ChatStackParamList & 'Faq';
   /** Nested Home stack routes (not top-level App routes). */
   HomeSubcategories: keyof HomeStackParamList & 'HomeSubcategories';
   HomeFeed: keyof HomeStackParamList & 'HomeFeed';
@@ -40,6 +41,7 @@ export const APP_ROUTER = {
   Chats: 'Chats',
   ChatDialog: 'ChatDialog',
   Help: 'Help',
+  Faq: 'Faq',
   OurCompany: 'OurCompany',
   Contacts: 'Contacts',
   Policy: 'Policy',

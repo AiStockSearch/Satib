@@ -53,11 +53,8 @@ export function HelpScreen() {
   }, [i18n, openPlaceholder]);
 
   const onPressFaq = useCallback(() => {
-    openPlaceholder({
-      feature: 'help',
-      title: i18n._(t`Вопрос-ответ`),
-    });
-  }, [i18n, openPlaceholder]);
+    navigation.navigate(APP_ROUTER.Faq);
+  }, [navigation]);
 
   return (
     <HelpView
