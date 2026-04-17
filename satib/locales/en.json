@@ -1,4 +1,15 @@
 {
+  "Снять выбор": {
+    "translation": "",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CategoryFilters/utils/categoryFiltersVm.ts",
+        8
+      ]
+    ]
+  },
   "Фильтры": {
     "placeholders": {},
     "comments": [],
@@ -27,7 +38,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        8
+        9
       ]
     ],
     "translation": "Start search"
@@ -38,7 +49,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        9
+        10
       ]
     ],
     "translation": "Category"
@@ -49,7 +60,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        10
+        11
       ]
     ],
     "translation": "Location"
@@ -60,7 +71,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        11
+        12
       ]
     ],
     "translation": "Price, sum"
@@ -71,7 +82,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        12
+        13
       ]
     ],
     "translation": "States"
@@ -82,7 +93,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        13
+        14
       ]
     ],
     "translation": "Any"
@@ -93,7 +104,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        14
+        15
       ]
     ],
     "translation": "new"
@@ -104,7 +115,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        15
+        16
       ]
     ],
     "translation": "Used"
@@ -115,7 +126,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        16
+        17
       ]
     ],
     "translation": "Diagonal Screen"
@@ -126,7 +137,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        17
+        18
       ]
     ],
     "translation": "Processor manufacturer"
@@ -137,7 +148,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        18
+        19
       ]
     ],
     "translation": "Enter the name"
@@ -148,7 +159,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        19
+        20
       ]
     ],
     "translation": "CPU core model"
@@ -159,7 +170,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        20
+        21
       ]
     ],
     "translation": "Select Models..."
@@ -170,7 +181,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        21
+        22
       ]
     ],
     "translation": "Seller rating"
@@ -181,7 +192,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        22
+        23
       ]
     ],
     "translation": "From"
@@ -192,7 +203,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        23
+        24
       ]
     ],
     "translation": "To"
@@ -203,7 +214,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        24
+        25
       ]
     ],
     "translation": "Exchange goods"
@@ -214,7 +225,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        25
+        26
       ]
     ],
     "translation": "Select a point in Yandex.Maps"
@@ -225,7 +236,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        26
+        27
       ]
     ],
     "translation": "Open map in WebView"
@@ -236,7 +247,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        27
+        28
       ]
     ],
     "translation": "Determine by geolocation"
@@ -247,7 +258,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        28
+        29
       ]
     ],
     "translation": "Monoblocks"
@@ -258,7 +269,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        29
+        30
       ]
     ],
     "translation": "Tashkent, Mirabad district"
@@ -269,7 +280,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        30
+        31
       ]
     ],
     "translation": "Subcategorу"
@@ -280,7 +291,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        31
+        32
       ]
     ],
     "translation": "Rectification"
@@ -291,7 +302,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        32
+        33
       ]
     ],
     "translation": "Select One"
@@ -302,7 +313,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        33
+        34
       ]
     ],
     "translation": "Select category"
@@ -313,7 +324,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        34
+        35
       ]
     ],
     "translation": "Select a Sub-category (optional)"
@@ -324,7 +335,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        35
+        36
       ]
     ],
     "translation": "Category refinement"
@@ -335,7 +346,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        36
+        37
       ]
     ],
     "translation": "Search Directory Categories"
@@ -346,7 +357,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        37
+        38
       ]
     ],
     "translation": "Failed to load categories."
@@ -357,7 +368,7 @@
     "origin": [
       [
         "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        38
+        39
       ]
     ],
     "translation": "Closer"
@@ -587,7 +598,6 @@
     "translation": "998"
   },
   "iN6jYx": {
-    "translation": "",
     "message": "₸",
     "placeholders": {},
     "comments": [],
@@ -596,7 +606,8 @@
         "screens/MyWallet/MyWallet.connected.tsx",
         209
       ]
-    ]
+    ],
+    "translation": ""
   },
   "Cx0xl3": {
     "message": "0",
@@ -1031,7 +1042,6 @@
     "translation": "modal"
   },
   "b8SJq8": {
-    "translation": "",
     "message": "MP4 · до 60 сек · до 1080p · автооптимизация",
     "placeholders": {},
     "comments": [],
@@ -1040,7 +1050,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         462
       ]
-    ]
+    ],
+    "translation": ""
   },
   "P/qP/Z": {
     "message": "MP4 · до 67 сек · до 1080p · автооптимизация",
@@ -1627,7 +1638,6 @@
     "translation": "Important"
   },
   "6GEQo7": {
-    "translation": "",
     "message": "Валюта",
     "placeholders": {},
     "comments": [],
@@ -1636,7 +1646,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         497
       ]
-    ]
+    ],
+    "translation": ""
   },
   "a57uTh": {
     "message": "Ваш контактный номер",
@@ -1755,7 +1766,6 @@
     "translation": "Enter a query and press search to see listings"
   },
   "X9l1hM": {
-    "translation": "",
     "message": "Введите значение",
     "placeholders": {},
     "comments": [],
@@ -1764,7 +1774,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         445
       ]
-    ]
+    ],
+    "translation": ""
   },
   "+BS4jP": {
     "message": "Введите идентификационный код",
@@ -1843,7 +1854,6 @@
     "translation": "Please enter a valid company name"
   },
   "bns66J": {
-    "translation": "",
     "message": "Введите корректное числовое значение",
     "placeholders": {},
     "comments": [],
@@ -1852,7 +1862,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         449
       ]
-    ]
+    ],
+    "translation": ""
   },
   "9fcF53": {
     "message": "Введите корректные координаты: широта от -90 до 90 и долгота от -180 до 180.",
@@ -2259,7 +2270,6 @@
     "translation": "Log in via SMS"
   },
   "o1GiCi": {
-    "translation": "",
     "message": "Вопрос-ответ",
     "placeholders": {},
     "comments": [],
@@ -2272,7 +2282,8 @@
         "screens/Help/Help.connected.tsx",
         65
       ]
-    ]
+    ],
+    "translation": ""
   },
   "PUlyFl": {
     "message": "Время работы",
@@ -2315,7 +2326,6 @@
     "translation": "All listings"
   },
   "WRFmcv": {
-    "translation": "",
     "message": "Все ответы уже тут",
     "placeholders": {},
     "comments": [],
@@ -2324,7 +2334,8 @@
         "screens/Faq/Faq.connected.tsx",
         90
       ]
-    ]
+    ],
+    "translation": ""
   },
   "mkVm/O": {
     "message": "Все сообщения",
@@ -2524,7 +2535,6 @@
     "translation": "Select One"
   },
   "Y+rSnK": {
-    "translation": "",
     "message": "Выберите валюту пополнения",
     "placeholders": {},
     "comments": [],
@@ -2533,7 +2543,8 @@
         "screens/MyWallet/MyWallet.connected.tsx",
         272
       ]
-    ]
+    ],
+    "translation": ""
   },
   "x66Hnf": {
     "message": "Выберите город",
@@ -2554,7 +2565,7 @@
     "origin": [
       [
         "components/Modal/SearchableListModal/SearchableListModal.connected.tsx",
-        139
+        158
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
@@ -2637,7 +2648,6 @@
     "obsolete": true
   },
   "uAV/dl": {
-    "translation": "",
     "message": "Выберите нужный раздел: свяжитесь со службой поддержки или откройте вопросы и ответы.",
     "placeholders": {},
     "comments": [],
@@ -2646,7 +2656,8 @@
         "screens/Help/Help.connected.tsx",
         63
       ]
-    ]
+    ],
+    "translation": ""
   },
   "JLnWlT": {
     "message": "Выберите период поднятия в топ",
@@ -2686,7 +2697,6 @@
     "translation": "Select your payment method"
   },
   "26s/yY": {
-    "translation": "",
     "message": "Выберите способ оплаты.",
     "placeholders": {},
     "comments": [],
@@ -2695,7 +2705,8 @@
         "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
         387
       ]
-    ]
+    ],
+    "translation": ""
   },
   "w4IaNr": {
     "message": "Выберите способ пополнения",
@@ -2796,7 +2807,7 @@
     "origin": [
       [
         "components/Modal/SearchableListModal/SearchableListModal.connected.tsx",
-        165
+        184
       ]
     ],
     "translation": "Selected"
@@ -3180,7 +3191,6 @@
     "translation": "Details have been sent to your email."
   },
   "v5QIVi": {
-    "translation": "",
     "message": "Длительность видео не должна превышать {maxDurationSec} секунд",
     "placeholders": {
       "maxDurationSec": [
@@ -3193,7 +3203,8 @@
         "screens/CreateListing/domain/mediaPolicy/resolveVideoPolicyToastMessage.ts",
         17
       ]
-    ]
+    ],
+    "translation": ""
   },
   "IrXtLJ": {
     "message": "Для бизнеса",
@@ -3236,7 +3247,6 @@
     "translation": "Your listing doesn't have a location on the map."
   },
   "+q6pi9": {
-    "translation": "",
     "message": "Для этой категории нельзя добавлять видео",
     "placeholders": {},
     "comments": [],
@@ -3245,7 +3255,8 @@
         "screens/CreateListing/domain/mediaPolicy/resolveVideoPolicyToastMessage.ts",
         20
       ]
-    ]
+    ],
+    "translation": ""
   },
   "PmKOHZ": {
     "message": "Для этой категории нет дополнительных полей.",
@@ -3444,7 +3455,6 @@
     "translation": "Lon"
   },
   "FBWeFI": {
-    "translation": "",
     "message": "доллар",
     "placeholders": {},
     "comments": [],
@@ -3453,10 +3463,10 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         502
       ]
-    ]
+    ],
+    "translation": ""
   },
   "LWX9va": {
-    "translation": "",
     "message": "Доллар США (USD)",
     "placeholders": {},
     "comments": [],
@@ -3465,7 +3475,8 @@
         "screens/MyWallet/MyWallet.connected.tsx",
         233
       ]
-    ]
+    ],
+    "translation": ""
   },
   "VddkmZ": {
     "message": "Дополнительные",
@@ -3589,7 +3600,6 @@
     "translation": "Egrul"
   },
   "OPspKQ": {
-    "translation": "",
     "message": "Если вы не нашли ответ на свой вопрос, свяжитесь со службой поддержки Satib.",
     "placeholders": {},
     "comments": [],
@@ -3598,7 +3608,8 @@
         "screens/Faq/Faq.connected.tsx",
         97
       ]
-    ]
+    ],
+    "translation": ""
   },
   "8/9NVO": {
     "message": "Если у вас есть вопросы или предложения,\nпожалуйста, свяжитесь с нами",
@@ -3650,7 +3661,6 @@
     "translation": "per listing"
   },
   "yqicM4": {
-    "translation": "",
     "message": "Заблокированные",
     "placeholders": {},
     "comments": [],
@@ -3659,7 +3669,8 @@
         "screens/advertisement-screen/hooks/useAdvertisementStatusListItems.ts",
         23
       ]
-    ]
+    ],
+    "translation": ""
   },
   "JQRsmB": {
     "message": "Заблокировать",
@@ -3884,7 +3895,7 @@
       ],
       [
         "components/Modal/SearchableListModal/SearchableListModal.connected.tsx",
-        140
+        159
       ],
       [
         "components/Modal/SortingModal/SortingModal.connected.tsx",
@@ -4483,7 +4494,6 @@
     "obsolete": true
   },
   "iopmKJ": {
-    "translation": "",
     "message": "Казахстанский тенге (KZT)",
     "placeholders": {},
     "comments": [],
@@ -4492,7 +4502,8 @@
         "screens/MyWallet/MyWallet.connected.tsx",
         235
       ]
-    ]
+    ],
+    "translation": ""
   },
   "0iNby5": {
     "message": "Как выглядит ваше объявление",
@@ -5125,7 +5136,6 @@
     "translation": "My Location"
   },
   "cXGSq3": {
-    "translation": "",
     "message": "Можно добавить только одно видео",
     "placeholders": {},
     "comments": [],
@@ -5134,7 +5144,8 @@
         "screens/CreateListing/domain/mediaPolicy/resolveVideoPolicyToastMessage.ts",
         15
       ]
-    ]
+    ],
+    "translation": ""
   },
   "9oHdpI": {
     "message": "Мои объявления",
@@ -5577,7 +5588,6 @@
     "translation": "Contact"
   },
   "XYGSPK": {
-    "translation": "",
     "message": "Написать в поддержку",
     "placeholders": {},
     "comments": [],
@@ -5586,7 +5596,8 @@
         "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
         487
       ]
-    ]
+    ],
+    "translation": ""
   },
   "DAZ4bg": {
     "message": "Написать нам",
@@ -5811,7 +5822,7 @@
     "origin": [
       [
         "components/Modal/SearchableListModal/SearchableListModal.connected.tsx",
-        166
+        185
       ]
     ],
     "translation": "Unselected"
@@ -5837,7 +5848,6 @@
     "translation": "No need to be sad, we are already working on this case and preparing lists for display"
   },
   "c2UK6p": {
-    "translation": "",
     "message": "Не нашли ответ?",
     "placeholders": {},
     "comments": [],
@@ -5850,7 +5860,8 @@
         "screens/Help/Help.connected.tsx",
         62
       ]
-    ]
+    ],
+    "translation": ""
   },
   "41ICRq": {
     "message": "Не прочитано",
@@ -6105,7 +6116,6 @@
     "translation": "Failed to update favorites. Please try again."
   },
   "RNYr0Q": {
-    "translation": "",
     "message": "Не удалось обработать выбранное видео",
     "placeholders": {},
     "comments": [],
@@ -6114,7 +6124,8 @@
         "screens/CreateListing/components/MediaDocumentsWizard/connected.tsx",
         92
       ]
-    ]
+    ],
+    "translation": ""
   },
   "ym5IX8": {
     "message": "Не удалось определить координаты. Попробуйте ещё раз.",
@@ -6177,7 +6188,6 @@
     "translation": ""
   },
   "kOcBnD": {
-    "translation": "",
     "message": "Не удалось открыть страницу оплаты.",
     "placeholders": {},
     "comments": [],
@@ -6186,7 +6196,8 @@
         "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
         252
       ]
-    ]
+    ],
+    "translation": ""
   },
   "8IAk+i": {
     "message": "Не удалось открыть чат",
@@ -6305,7 +6316,6 @@
     "translation": "Failed to send message. Please try again."
   },
   "m6laCQ": {
-    "translation": "",
     "message": "Не удалось оформить продвижение",
     "placeholders": {},
     "comments": [],
@@ -6314,7 +6324,8 @@
         "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
         449
       ]
-    ]
+    ],
+    "translation": ""
   },
   "9fDu4F": {
     "message": "Не удалось получить адрес по карте",
@@ -6597,7 +6608,6 @@
     "translation": "You can't add new photos without uploading media"
   },
   "593zMO": {
-    "translation": "",
     "message": "Нельзя продолжить",
     "placeholders": {},
     "comments": [],
@@ -6606,7 +6616,8 @@
         "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
         346
       ]
-    ]
+    ],
+    "translation": ""
   },
   "KxLpae": {
     "message": "Неопубликованные",
@@ -6729,7 +6740,6 @@
     "translation": "No references to uploaded files"
   },
   "zX3qJ9": {
-    "translation": "",
     "message": "Нет услуг для отправки на сервер. Проверьте выбор на предыдущем шаге (например, Reels пока не поддерживается).",
     "placeholders": {},
     "comments": [],
@@ -6738,7 +6748,8 @@
         "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
         347
       ]
-    ]
+    ],
+    "translation": ""
   },
   "s5FOnU": {
     "message": "Нет фото",
@@ -6969,7 +6980,6 @@
     "translation": "You need to log in"
   },
   "b3uk9w": {
-    "translation": "",
     "message": "Нужна помощь?",
     "placeholders": {},
     "comments": [],
@@ -6978,7 +6988,8 @@
         "screens/Faq/Faq.connected.tsx",
         89
       ]
-    ]
+    ],
+    "translation": ""
   },
   "5wb6OC": {
     "message": "О компании",
@@ -7293,7 +7304,6 @@
     "translation": "Listings"
   },
   "ki1vMt": {
-    "translation": "",
     "message": "Обязательное поле",
     "placeholders": {},
     "comments": [],
@@ -7302,7 +7312,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         448
       ]
-    ]
+    ],
+    "translation": ""
   },
   "r5/dOo": {
     "message": "Ознакомиться с условиями пакета объявлений",
@@ -7317,7 +7328,6 @@
     "translation": "Review the Listing Package Terms"
   },
   "iSOB4H": {
-    "translation": "",
     "message": "Ознакомлен с условиями продвижения объявлений",
     "placeholders": {},
     "comments": [],
@@ -7326,7 +7336,8 @@
         "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
         486
       ]
-    ]
+    ],
+    "translation": ""
   },
   "vKMbVz": {
     "message": "Ознакомлен(а) с условиями пакета объявлений",
@@ -7457,7 +7468,6 @@
     "translation": "Payment"
   },
   "EaB8sY": {
-    "translation": "",
     "message": "Оплата продвижения",
     "placeholders": {},
     "comments": [],
@@ -7466,7 +7476,8 @@
         "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
         605
       ]
-    ]
+    ],
+    "translation": ""
   },
   "hzE+DV": {
     "message": "Оплатить {0}",
@@ -7761,7 +7772,6 @@
     "translation": "Vendor Review"
   },
   "yrdssK": {
-    "translation": "",
     "message": "Отклонённые",
     "placeholders": {},
     "comments": [],
@@ -7770,7 +7780,8 @@
         "screens/advertisement-screen/hooks/useAdvertisementStatusListItems.ts",
         22
       ]
-    ]
+    ],
+    "translation": ""
   },
   "YXqA75": {
     "message": "Откройте код этого экрана:",
@@ -8230,7 +8241,6 @@
     "translation": "Error: please try again!"
   },
   "ifJRbh": {
-    "translation": "",
     "message": "Пакет объявлений оплачен",
     "placeholders": {},
     "comments": [],
@@ -8239,7 +8249,8 @@
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
         132
       ]
-    ]
+    ],
+    "translation": ""
   },
   "fkew1D": {
     "message": "Пакеты объявлений",
@@ -8348,7 +8359,6 @@
     "translation": "Go to"
   },
   "FbD0X0": {
-    "translation": "",
     "message": "Перейти к объявлению",
     "placeholders": {},
     "comments": [],
@@ -8357,7 +8367,8 @@
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
         149
       ]
-    ]
+    ],
+    "translation": ""
   },
   "rw1MsS": {
     "message": "Перейти к оплате",
@@ -8498,7 +8509,6 @@
     "obsolete": true
   },
   "049H6i": {
-    "translation": "",
     "message": "По вашему запросу ничего не найдено. Попробуйте изменить поиск.",
     "placeholders": {},
     "comments": [],
@@ -8507,7 +8517,8 @@
         "screens/Faq/Faq.connected.tsx",
         91
       ]
-    ]
+    ],
+    "translation": ""
   },
   "CrmCHR": {
     "message": "Повторить",
@@ -8958,7 +8969,7 @@
     "origin": [
       [
         "components/Modal/SearchableListModal/SearchableListModal.connected.tsx",
-        142
+        161
       ],
       [
         "components/Molecules/SortSelectWithSearch/SortSelectWithSearch.tsx",
@@ -9694,7 +9705,7 @@
       ],
       [
         "components/Modal/SearchableListModal/SearchableListModal.connected.tsx",
-        143
+        162
       ],
       [
         "screens/ChatDialog/ChatDialog.connected.tsx",
@@ -10004,7 +10015,6 @@
     "obsolete": true
   },
   "aybr0E": {
-    "translation": "",
     "message": "Продвижение запущено",
     "placeholders": {},
     "comments": [],
@@ -10013,7 +10023,8 @@
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
         129
       ]
-    ]
+    ],
+    "translation": ""
   },
   "s+4KUN": {
     "message": "Продление без ручного действия — объявление не «потеряется» внезапно",
@@ -10410,7 +10421,6 @@
     "translation": "No rating"
   },
   "91p9r4": {
-    "translation": "",
     "message": "Рейтинг по возрастанию",
     "placeholders": {},
     "comments": [],
@@ -10423,10 +10433,10 @@
         "screens/advertisement-screen/hooks/useAdvertisementSortLabels.ts",
         39
       ]
-    ]
+    ],
+    "translation": ""
   },
   "aZQL8n": {
-    "translation": "",
     "message": "Рейтинг по убыванию",
     "placeholders": {},
     "comments": [],
@@ -10439,7 +10449,8 @@
         "screens/advertisement-screen/hooks/useAdvertisementSortLabels.ts",
         38
       ]
-    ]
+    ],
+    "translation": ""
   },
   "X8C3vY": {
     "message": "Рейтинг продавца {sellerName}",
@@ -10997,7 +11008,6 @@
     "translation": "Please select the full category path first"
   },
   "A1oDH6": {
-    "translation": "",
     "message": "Сначала дешёвые",
     "placeholders": {},
     "comments": [],
@@ -11010,10 +11020,10 @@
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
         69
       ]
-    ]
+    ],
+    "translation": ""
   },
   "W5Juc8": {
-    "translation": "",
     "message": "Сначала дорогие",
     "placeholders": {},
     "comments": [],
@@ -11026,7 +11036,8 @@
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
         70
       ]
-    ]
+    ],
+    "translation": ""
   },
   "YWHbnd": {
     "message": "Сначала новые",
@@ -11121,7 +11132,6 @@
     "translation": "Creation"
   },
   "nRToir": {
-    "translation": "",
     "message": "сомони",
     "placeholders": {},
     "comments": [],
@@ -11134,7 +11144,8 @@
         "screens/MyWallet/MyWallet.connected.tsx",
         212
       ]
-    ]
+    ],
+    "translation": ""
   },
   "wtbajt": {
     "message": "Сообщать о новых объявлениях по email",
@@ -11679,7 +11690,6 @@
     "translation": "Amount less than"
   },
   "TtvV+C": {
-    "translation": "",
     "message": "Таджикский сомони (TJS)",
     "placeholders": {},
     "comments": [],
@@ -11688,7 +11698,8 @@
         "screens/MyWallet/MyWallet.connected.tsx",
         237
       ]
-    ]
+    ],
+    "translation": ""
   },
   "N3FP7q": {
     "message": "Телефон",
@@ -11719,7 +11730,6 @@
     "translation": "The phone is unavailable."
   },
   "hDdh92": {
-    "translation": "",
     "message": "тенге",
     "placeholders": {},
     "comments": [],
@@ -11728,7 +11738,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         500
       ]
-    ]
+    ],
+    "translation": ""
   },
   "Yhum7/": {
     "message": "Товар",
@@ -12151,7 +12162,6 @@
     "translation": "Already have a review"
   },
   "PtIZFr": {
-    "translation": "",
     "message": "Узбекский сум (UZS)",
     "placeholders": {},
     "comments": [],
@@ -12160,7 +12170,8 @@
         "screens/MyWallet/MyWallet.connected.tsx",
         231
       ]
-    ]
+    ],
+    "translation": ""
   },
   "TDOMAH": {
     "message": "Укажите email",
@@ -12355,7 +12366,6 @@
     "translation": "terms of the public offer."
   },
   "1Gzoh8": {
-    "translation": "",
     "message": "услуг",
     "placeholders": {},
     "comments": [],
@@ -12364,10 +12374,10 @@
         "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
         69
       ]
-    ]
+    ],
+    "translation": ""
   },
   "mdBLl7": {
-    "translation": "",
     "message": "услуги",
     "placeholders": {},
     "comments": [],
@@ -12376,7 +12386,8 @@
         "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
         67
       ]
-    ]
+    ],
+    "translation": ""
   },
   "5BG9zg": {
     "message": "Услуги пока не выбраны",
@@ -12404,7 +12415,6 @@
     "translation": "Promotion services"
   },
   "SPdPMJ": {
-    "translation": "",
     "message": "услугу",
     "placeholders": {},
     "comments": [],
@@ -12413,7 +12423,8 @@
         "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
         64
       ]
-    ]
+    ],
+    "translation": ""
   },
   "WiSewy": {
     "message": "Уточнение",
@@ -12689,7 +12700,6 @@
     "translation": "Price & Contacts"
   },
   "lbjeh7": {
-    "translation": "",
     "message": "Цена не указана",
     "placeholders": {},
     "comments": [],
@@ -12698,7 +12708,8 @@
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
         65
       ]
-    ]
+    ],
+    "translation": ""
   },
   "SF4if4": {
     "message": "Чат",
