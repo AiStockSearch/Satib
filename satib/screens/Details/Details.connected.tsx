@@ -170,7 +170,7 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
   } | null>(null);
   
   const [blockedSendActionPending, setBlockedSendActionPending] = useState(false);
-  const sellerPhone=detailsQuery.data?.seller.phone??undefined
+  const sellerPhone=detailsQuery.data?.user.user.phone??undefined
 
   const askSeller = useDetailsAskSellerFlow({
     itemId: safeItemId,
