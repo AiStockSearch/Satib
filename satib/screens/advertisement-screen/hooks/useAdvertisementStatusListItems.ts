@@ -14,11 +14,13 @@ export function useAdvertisementStatusListItems(i18n: Pick<I18n, '_'>, loadedIte
     const byStatus = countMyAdsStatusBuckets(loadedItems);
 
     const rows: AdvertisementStatusStatItem[] = [
-      { id: 'all', label: i18n._(t`Все объявления`), count: byStatus.all },
-      { id: 'active', label: i18n._(t`Активные`), count: byStatus.active },
-      { id: 'unpublished', label: i18n._(t`Неопубликованные`), count: byStatus.unpublished },
-      { id: 'moderation', label: i18n._(t`На модерации`), count: byStatus.moderation },
-      { id: 'archive', label: i18n._(t`Архив`), count: byStatus.archive },
+      { id: 'all', label: i18n._(t`Все объявления`), count: byStatus.all, showCount: false },
+      { id: 'active', label: i18n._(t`Активные`), count: byStatus.active, showCount: false },
+      { id: 'draft', label: i18n._(t`Неопубликованные`), count: byStatus.draft, showCount: false },
+      { id: 'moderation', label: i18n._(t`На модерации`), count: byStatus.moderation, showCount: false },
+      { id: 'archive', label: i18n._(t`Архив`), count: byStatus.archive, showCount: false },
+      { id: 'rejected', label: i18n._(t`Отклонённые`), count: byStatus.rejected, showCount: false },
+      { id: 'blocked', label: i18n._(t`Заблокированные`), count: byStatus.blocked, showCount: false },
     ];
 
     if (byStatus.all === 0) {

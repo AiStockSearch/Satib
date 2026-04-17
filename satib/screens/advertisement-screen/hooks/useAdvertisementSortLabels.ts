@@ -15,12 +15,16 @@ export function useAdvertisementSortLabels(
   const selectedSortLabel = useMemo(() => {
     switch (selectedSortKey) {
       case 'default':
-        return i18n._(t`Релевантные`);
+      case 'new':
+        return i18n._(t`Новые`);
       case 'old':
         return i18n._(t`Старые`);
       case 'with-photo':
-        return i18n._(t`С фото`);
-      case 'new':
+        return 'С фото';
+      case 'positive':
+        return i18n._(t`Рейтинг по убыванию`);
+      case 'negative':
+        return i18n._(t`Рейтинг по возрастанию`);
       default:
         return i18n._(t`Новые`);
     }
@@ -30,8 +34,10 @@ export function useAdvertisementSortLabels(
     () => [
       { id: 'new', label: i18n._(t`Новые`) },
       { id: 'old', label: i18n._(t`Старые`) },
-      { id: 'with-photo', label: i18n._(t`С фото`) },
-      { id: 'reset', label: i18n._(t`Сбросить всё`) },
+      { id: 'with-photo', label: 'С фото' },
+      { id: 'positive', label: i18n._(t`Рейтинг по убыванию`) },
+      { id: 'negative', label: i18n._(t`Рейтинг по возрастанию`) },
+      { id: 'reset', label: i18n._(t`Сбросить`) },
     ],
     [i18n, i18n.locale],
   );

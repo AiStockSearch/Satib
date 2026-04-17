@@ -15,12 +15,12 @@ describe('advertisementMyAdsMapping', () => {
     it.each<
       [Parameters<typeof mapSortToBackend>[0], ReturnType<typeof mapSortToBackend>]
     >([
-      ['default', undefined],
+      ['default', 'date_desc'],
       ['new', 'date_desc'],
       ['old', 'date_asc'],
       ['positive', 'RANK_DESC'],
       ['negative', 'RANK_ASC'],
-      ['with-photo', 'date_desc'],
+      ['with-photo', 'views_desc'],
     ])('maps %s → %s', (key, expected) => {
       expect(mapSortToBackend(key)).toBe(expected);
     });
@@ -31,10 +31,12 @@ describe('advertisementMyAdsMapping', () => {
       [Parameters<typeof mapMyAdsStatusFilterToBackend>[0], ReturnType<typeof mapMyAdsStatusFilterToBackend>]
     >([
       ['all', undefined],
-      ['unpublished', undefined],
       ['active', 'ACTIVE'],
+      ['draft', 'DRAFT'],
       ['moderation', 'PENDING_MODERATION'],
       ['archive', 'ARCHIVED'],
+      ['rejected', 'REJECTED'],
+      ['blocked', 'BLOCKED'],
     ])('maps status filter %s → %s', (id, expected) => {
       expect(mapMyAdsStatusFilterToBackend(id)).toBe(expected);
     });

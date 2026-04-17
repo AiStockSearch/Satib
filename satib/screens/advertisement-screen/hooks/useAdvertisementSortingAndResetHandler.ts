@@ -8,6 +8,8 @@ const SORTING_OPTION_TO_KEY: Record<string, AdvertisementSortKey> = {
   new: 'new',
   old: 'old',
   'with-photo': 'with-photo',
+  positive: 'positive',
+  negative: 'negative',
 };
 
 const RESET_SORT_KEY: AdvertisementSortKey = 'default';
@@ -36,7 +38,7 @@ export function useAdvertisementSortingAndResetHandler(params: Params) {
       if (id === 'reset') {
         setSelectedSortKey(RESET_SORT_KEY);
         setTitleSearchValue('');
-        setSelectedStatusId('all');
+        setSelectedStatusId('active');
         setTitleSearchModalVisible(false);
         setSortModalVisible(false);
         reload();

@@ -1,7 +1,8 @@
-import React from 'react';
 import { View } from 'react-native';
+import { useTheme } from '@shopify/restyle';
 
 import { ModalAppHeader, ModalOptionRow, ModalState } from '@/components/Molecules/Modal';
+import type { AppRestyleTheme } from '@/theme';
 import { ModalWrapper } from '@/wrapper/Modal';
 
 import { advertisementStatusesModalStyles as styles } from './AdvertisementStatusesModal.styles';
@@ -9,6 +10,7 @@ import type { AdvertisementStatusesModalScreenProps } from './AdvertisementStatu
 
 export function AdvertisementStatusesModalScreen({
   visible,
+  selectedId,
   closeLabel,
   showCloseButton = true,
   onClose,
@@ -21,6 +23,7 @@ export function AdvertisementStatusesModalScreen({
   onRetry,
   onSelect,
 }: AdvertisementStatusesModalScreenProps) {
+  const theme = useTheme<AppRestyleTheme>();
   const stateKind = isLoading ? 'loading' : errorText ? 'error' : items.length === 0 ? 'empty' : null;
 
   return (
@@ -49,17 +52,19 @@ export function AdvertisementStatusesModalScreen({
                 key={item.id}
                 style={styles.row}
               >
+                <View style={item.id === selectedId ? { backgroundColor: theme.colors.modalRowSelectedWash, borderRadius: 10 } : null}>
                 <ModalOptionRow
                   item={{
                     id: item.id,
                     label: item.label,
                     ...(item.showCount === false ? {} : { trailingText: String(item.count) }),
                     leading: { type: 'none' },
-                    suppressZeroCountDisabled: item.showCount !== false,
+                    suppressZeroCountDisabled: true,
                   }}
                   onPress={onSelect}
                   testID={`advertisement-statuses-modal-option-${item.id}`}
                 />
+                </View>
               </View>
             ))}
           </View>

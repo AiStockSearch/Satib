@@ -15,6 +15,7 @@ export function pickAdvertisementScreenModalsProps(p: AdvertisementViewProps): A
     onConfirmDeactivate: p.onConfirmDeactivate,
     onCloseDeactivateModal: p.onCloseDeactivateModal,
     statusListModalVisible: p.statusListModalVisible,
+    selectedStatusListItemId: p.selectedStatusListItemId,
     onCloseStatusListModal: p.onCloseStatusListModal,
     onSelectStatusListItem: p.onSelectStatusListItem,
     statusListItems: p.statusListItems,

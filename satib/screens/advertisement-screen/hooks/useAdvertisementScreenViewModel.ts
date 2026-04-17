@@ -47,7 +47,7 @@ export function useAdvertisementScreenViewModel(): UseAdvertisementScreenViewMod
     screenCopy;
 
   const [selectedSortKey, setSelectedSortKey] = useState<AdvertisementSortKey>(DEFAULT_SORT_KEY);
-  const [selectedStatusId, setSelectedStatusId] = useState<MyAdsStatusFilterId>('all');
+  const [selectedStatusId, setSelectedStatusId] = useState<MyAdsStatusFilterId>('active');
   const [titleSearchValue, setTitleSearchValue] = useState('');
   const [titleSearchModalVisible, setTitleSearchModalVisible] = useState(false);
   const [sortModalVisible, setSortModalVisible] = useState(false);
@@ -83,7 +83,7 @@ export function useAdvertisementScreenViewModel(): UseAdvertisementScreenViewMod
    * `0` при «Все объявления» (фильтр не выбран), `1` при любом из конкретных статусов.
    * Счётчики в строках модалки «Статусы объявлений» остаются в `statusListItems[].count`.
    */
-  const headerStatusFilterBadgeCount = selectedStatusId === 'all' ? 0 : 1;
+  const headerStatusFilterBadgeCount = selectedStatusId === 'active' ? 0 : 1;
 
   const onSelectSorting = useAdvertisementSortingAndResetHandler({
     setSelectedSortKey,
@@ -162,7 +162,7 @@ export function useAdvertisementScreenViewModel(): UseAdvertisementScreenViewMod
     onPressEditListing: openCreateListingForEdit,
     onSelectStatusListItem: (id) => {
       if (id === MY_ADS_STATUS_MODAL_RESET_FILTERS_ID) {
-        setSelectedStatusId('all');
+        setSelectedStatusId('active');
         setTitleSearchValue('');
         reload();
         return;
@@ -299,6 +299,7 @@ export function useAdvertisementScreenViewModel(): UseAdvertisementScreenViewMod
       onConfirmDeactivate,
       onCloseDeactivateModal: hideDeactivateModal,
       statusListModalVisible,
+      selectedStatusListItemId: selectedStatusId,
       onCloseStatusListModal: hideStatusListModal,
       onSelectStatusListItem,
       statusListItems,
@@ -369,6 +370,7 @@ export function useAdvertisementScreenViewModel(): UseAdvertisementScreenViewMod
       onConfirmDeactivate,
       hideDeactivateModal,
       statusListModalVisible,
+      selectedStatusId,
       hideStatusListModal,
       onSelectStatusListItem,
       statusListItems,

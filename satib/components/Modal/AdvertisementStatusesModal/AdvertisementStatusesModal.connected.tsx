@@ -6,6 +6,7 @@ import type { AdvertisementStatusesModalProps } from './AdvertisementStatusesMod
 
 export function AdvertisementStatusesModalConnected({
   visible,
+  selectedId,
   closeLabel,
   showCloseButton = true,
   onClose,
@@ -17,6 +18,7 @@ export function AdvertisementStatusesModalConnected({
   return (
     <AdvertisementStatusesModalScreen
       visible={visible}
+      selectedId={selectedId}
       closeLabel={closeLabel ?? i18n._(t`Закрыть`)}
       showCloseButton={showCloseButton}
       onClose={onClose}

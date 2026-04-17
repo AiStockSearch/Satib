@@ -189,11 +189,13 @@ export function useAdvertisementActions(deps: UseAdvertisementActionsDeps = {}) 
   const statusListItems = useMemo<AdvertisementStatusStatItem[]>(
     () =>
       statusListItemsFromDeps ?? [
-        { id: 'all', label: 'Все объявления', count: 2 },
-        { id: 'active', label: 'Активные', count: 1 },
-        { id: 'unpublished', label: 'Неопубликованные', count: 0 },
-        { id: 'moderation', label: 'На модерации', count: 1 },
-        { id: 'archive', label: 'Архив', count: 0 },
+        { id: 'all', label: 'Все объявления', count: 2, showCount: false },
+        { id: 'active', label: 'Активные', count: 1, showCount: false },
+        { id: 'draft', label: 'Неопубликованные', count: 0, showCount: false },
+        { id: 'moderation', label: 'На модерации', count: 1, showCount: false },
+        { id: 'archive', label: 'Архив', count: 0, showCount: false },
+        { id: 'rejected', label: 'Отклонённые', count: 0, showCount: false },
+        { id: 'blocked', label: 'Заблокированные', count: 0, showCount: false },
       ],
     [statusListItemsFromDeps],
   );

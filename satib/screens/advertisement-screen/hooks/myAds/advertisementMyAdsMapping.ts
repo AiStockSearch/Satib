@@ -14,7 +14,7 @@ export const MY_ADS_PAGE_SIZE = 10;
 export function mapSortToBackend(sortKey: AdvertisementSortKey): GetMyAdsParams['sort'] {
   switch (sortKey) {
     case 'default':
-      return undefined;
+      return 'date_desc';
     case 'new':
       return 'date_desc';
     case 'old':
@@ -24,11 +24,18 @@ export function mapSortToBackend(sortKey: AdvertisementSortKey): GetMyAdsParams[
     case 'negative':
       return 'RANK_ASC';
     case 'with-photo':
-      return 'date_desc';
+      return 'views_desc';
   }
 }
 
-export type MyAdsStatusFilterId = 'all' | 'active' | 'unpublished' | 'moderation' | 'archive';
+export type MyAdsStatusFilterId =
+  | 'all'
+  | 'active'
+  | 'draft'
+  | 'moderation'
+  | 'archive'
+  | 'rejected'
+  | 'blocked';
 
 /** Синтетический id строки «Сбросить» в модалке статусов «Мои объявления». */
 export const MY_ADS_STATUS_MODAL_RESET_FILTERS_ID = 'reset-my-ads-filters';
@@ -37,14 +44,20 @@ export function mapMyAdsStatusFilterToBackend(
   statusId: MyAdsStatusFilterId,
 ): GetMyAdsParams['status'] {
   switch (statusId) {
+    case 'all':
+      return undefined;
     case 'active':
       return 'ACTIVE';
+    case 'draft':
+      return 'DRAFT';
     case 'moderation':
       return 'PENDING_MODERATION';
     case 'archive':
       return 'ARCHIVED';
-    case 'all':
-    case 'unpublished':
+    case 'rejected':
+      return 'REJECTED';
+    case 'blocked':
+      return 'BLOCKED';
     default:
       return undefined;
   }
@@ -158,6 +171,7 @@ function buildUiStatusCopy(
 }
 
 export function mapBackendToUiItem(dto: AdListItemDto, _sortKey: AdvertisementSortKey): AdvertisementItemModel {
+  const backendStatus = String(dto.status ?? '');
   const uiStatus = mapBackendToUiStatus(dto);
   const { statusText, statusHint } = buildUiStatusCopy(uiStatus, dto);
   const priceHint = resolveMyAdsPriceHint(dto);
@@ -194,6 +208,15 @@ export function mapBackendToUiItem(dto: AdListItemDto, _sortKey: AdvertisementSo
     photoUrls,
     thumbnailUrl,
     status: uiStatus,
+    backendStatus:
+      backendStatus === 'DRAFT' ||
+      backendStatus === 'PENDING_MODERATION' ||
+      backendStatus === 'ACTIVE' ||
+      backendStatus === 'ARCHIVED' ||
+      backendStatus === 'REJECTED' ||
+      backendStatus === 'BLOCKED'
+        ? backendStatus
+        : undefined,
     statusText,
     statusHint,
     counts: { views, likes: 0, calls: 0, messages: 0 },

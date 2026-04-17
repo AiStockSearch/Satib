@@ -24,12 +24,12 @@ describe('useAdvertisementSortLabels', () => {
   });
 
   it.each([
-    ['default', 'Релевантные'],
+    ['default', 'Новые'],
     ['new', 'Новые'],
     ['old', 'Старые'],
     ['with-photo', 'С фото'],
-    ['positive', 'Новые'],
-    ['negative', 'Новые'],
+    ['positive', 'Рейтинг по убыванию'],
+    ['negative', 'Рейтинг по возрастанию'],
   ] as const)('selectedSortLabel for %s → %s', (key, expectedLabel) => {
     const { result } = renderHook(() => useSortLabelsProbe(key as AdvertisementSortKey), { wrapper });
     expect(result.current.selectedSortLabel).toBe(expectedLabel);
@@ -37,12 +37,21 @@ describe('useAdvertisementSortLabels', () => {
 
   it('exposes modal options in fixed order', () => {
     const { result } = renderHook(() => useSortLabelsProbe('new'), { wrapper });
-    expect(result.current.sortOptions.map((o) => o.id)).toEqual(['new', 'old', 'with-photo', 'reset']);
+    expect(result.current.sortOptions.map((o) => o.id)).toEqual([
+      'new',
+      'old',
+      'with-photo',
+      'positive',
+      'negative',
+      'reset',
+    ]);
     expect(result.current.sortOptions.map((o) => o.label)).toEqual([
       'Новые',
       'Старые',
       'С фото',
-      'Сбросить всё',
+      'Рейтинг по убыванию',
+      'Рейтинг по возрастанию',
+      'Сбросить',
     ]);
   });
 });

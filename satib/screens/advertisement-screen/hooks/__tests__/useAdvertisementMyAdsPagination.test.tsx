@@ -63,7 +63,7 @@ describe('useAdvertisementMyAdsPagination (remote)', () => {
     const { rerender } = renderHook(
       (props: unknown) => {
         const { statusId, q } = props as {
-          statusId: 'all' | 'active' | 'unpublished' | 'moderation' | 'archive';
+          statusId: 'all' | 'active' | 'draft' | 'moderation' | 'archive' | 'rejected' | 'blocked';
           q: string;
         };
         return useAdvertisementMyAdsPagination({
@@ -117,7 +117,38 @@ describe('useAdvertisementMyAdsPagination (remote)', () => {
     );
   });
 
-  it('does not send sort when selectedSortKey is default (server default order)', async () => {
+  it('passes search query to backend for /ads/my (example: "велосипед")', async () => {
+    mockGetMyAds.mockResolvedValueOnce({
+      data: [buildDto('1')],
+      page: 1,
+      perPage: 10,
+      total: 1,
+    });
+
+    renderHook(() =>
+      useAdvertisementMyAdsPagination({
+        fullCatalogFallback: [],
+        selectedSortKey: 'new',
+        selectedStatusId: 'all',
+        searchQuery: 'велосипед',
+      })
+    );
+
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(mockGetMyAds).toHaveBeenCalledWith(
+      expect.objectContaining({
+        page: 1,
+        limit: 10,
+        search: 'велосипед',
+      })
+    );
+  });
+
+  it('sends deterministic defaults for selectedSortKey=default + selectedStatus=active', async () => {
     mockGetMyAds.mockResolvedValueOnce({
       data: [buildDto('1')],
       page: 1,
@@ -129,7 +160,7 @@ describe('useAdvertisementMyAdsPagination (remote)', () => {
       useAdvertisementMyAdsPagination({
         fullCatalogFallback: [],
         selectedSortKey: 'default',
-        selectedStatusId: 'all',
+        selectedStatusId: 'active',
         searchQuery: '',
       })
     );
@@ -141,8 +172,7 @@ describe('useAdvertisementMyAdsPagination (remote)', () => {
 
     const payload = mockGetMyAds.mock.calls[0]?.[0] as Record<string, unknown> | undefined;
     expect(payload).toBeDefined();
-    expect(payload?.sort).toBeUndefined();
-    expect(payload).toMatchObject({ page: 1, limit: 10 });
+    expect(payload).toMatchObject({ page: 1, limit: 10, sort: 'date_desc', status: 'ACTIVE' });
   });
 
   it('loads next page into list state on load more (cancelLoadMore ends spinner)', async () => {

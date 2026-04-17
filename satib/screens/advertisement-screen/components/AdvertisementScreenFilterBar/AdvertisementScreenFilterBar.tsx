@@ -37,12 +37,12 @@ function createStyles(colors: AppRestyleTheme['colors']) {
     },
     sortTitle: {
       color: colors.listingDetailsTextSecondary,
-      fontSize: ms(10),
-      lineHeight: vs(14),
+      fontSize: ms(12),
+      lineHeight: vs(12),
     },
     sortValue: {
       color: colors.listingDetailsTextPrimary,
-      fontSize: ms(13),
+      fontSize: ms(14),
       lineHeight: vs(16),
       marginTop: vs(1),
     },
@@ -170,6 +170,10 @@ export const AdvertisementScreenFilterBar = memo(function AdvertisementScreenFil
             placeholder={searchPlaceholder}
             onFocus={onFocus}
             onBlur={onBlur}
+            inputRowStyle={{
+              backgroundColor: '#ffffff',
+              borderColor: '#ffffff',
+            }}
             leftAccessory={<SymbolView name='magnifyingglass' size={18} tintColor={iconAccent} />}
             rightAccessory={<Pressable
               onPress={() => {
@@ -190,7 +194,7 @@ export const AdvertisementScreenFilterBar = memo(function AdvertisementScreenFil
             onPressOpenSortModal();
           }}
         >
-          <SymbolView name={sortIconName as any} size={16} tintColor={iconAccent} />
+          <SymbolView name={sortIconName as any} size={24} tintColor={iconAccent} />
         </Pressable>
       </View>
     );
@@ -208,7 +212,6 @@ export const AdvertisementScreenFilterBar = memo(function AdvertisementScreenFil
         testID='advertisement-sort-open'
         accessibilityRole='button'
       >
-        <SymbolView name={sortIconName as any} size={16} tintColor={iconAccent} />
         <View style={styles.sortTextCol}>
           <Typography weight='light' style={styles.sortTitle} numberOfLines={1}>
             {sortSectionTitle}

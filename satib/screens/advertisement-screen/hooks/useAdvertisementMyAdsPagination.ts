@@ -36,7 +36,7 @@ function buildDtoByIdMerge(rows: AdListItemDto[]): Record<string, AdListItemDto>
 type UseAdvertisementMyAdsPaginationParams = {
   selectedSortKey: AdvertisementSortKey;
   fullCatalogFallback: AdvertisementItemModel[];
-  selectedStatusId: 'all' | 'active' | 'unpublished' | 'moderation' | 'archive';
+  selectedStatusId: 'all' | 'active' | 'draft' | 'moderation' | 'archive' | 'rejected' | 'blocked';
   searchQuery: string;
 };
 

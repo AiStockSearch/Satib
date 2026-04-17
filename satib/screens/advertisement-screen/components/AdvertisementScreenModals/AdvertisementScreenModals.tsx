@@ -1,4 +1,4 @@
-import React, { memo } from 'react';
+import { memo } from 'react';
 
 import { ActionModal } from '@/components/Modal/ActionModal';
 import { ActivePromotionsModal } from '@/components/Modal/ActivePromotionsModal';
@@ -26,6 +26,7 @@ export const AdvertisementScreenModals = memo(function AdvertisementScreenModals
   onConfirmDeactivate,
   onCloseDeactivateModal,
   statusListModalVisible,
+  selectedStatusListItemId,
   onCloseStatusListModal,
   onSelectStatusListItem,
   statusListItems,
@@ -67,6 +68,7 @@ export const AdvertisementScreenModals = memo(function AdvertisementScreenModals
       />
       <AdvertisementStatusesModal
         visible={statusListModalVisible ?? false}
+        selectedId={selectedStatusListItemId}
         onClose={onCloseStatusListModal ?? noop}
         items={statusListItems ?? []}
         onSelect={onSelectStatusListItem ?? noopWithId}

@@ -15,7 +15,7 @@ export type AdvertisementStatus =
   | 'moderation'
   | 'inactive'
   | 'withdrawn';
-/** `default` — не передаём `sort` в API (порядок по умолчанию / релевантность на стороне сервера). */
+/** `default` — каноничный server default (`date_desc`) для `/ads/my`. */
 export type AdvertisementSortKey = 'default' | 'new' | 'old' | 'positive' | 'negative' | 'with-photo';
 
 export type AdvertisementCountsModel = {
@@ -86,6 +86,8 @@ export type AdvertisementItemModel = {
   /** Превью-ссылка для карточки (обычно это первый element из `photoUrls`). */
   thumbnailUrl?: string;
   status: AdvertisementStatus;
+  /** Raw backend status from `/ads/my` for status-modal counters and filtering diagnostics. */
+  backendStatus?: 'DRAFT' | 'PENDING_MODERATION' | 'ACTIVE' | 'ARCHIVED' | 'REJECTED' | 'BLOCKED';
   statusText: string;
   statusHint?: string;
   counts: AdvertisementCountsModel;
@@ -153,6 +155,7 @@ export type AdvertisementViewProps = {
   onConfirmDeactivate?: () => void;
   onCloseDeactivateModal?: () => void;
   statusListModalVisible?: boolean;
+  selectedStatusListItemId?: string;
   onCloseStatusListModal?: () => void;
   onSelectStatusListItem?: (id: string) => void;
   statusListItems?: AdvertisementStatusStatItem[];
@@ -199,6 +202,7 @@ export type AdvertisementScreenModalsProps = Pick<
   | 'onConfirmDeactivate'
   | 'onCloseDeactivateModal'
   | 'statusListModalVisible'
+  | 'selectedStatusListItemId'
   | 'onCloseStatusListModal'
   | 'onSelectStatusListItem'
   | 'statusListItems'

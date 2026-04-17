@@ -8,6 +8,7 @@ export type AdvertisementStatusStatItem = {
 
 export type AdvertisementStatusesModalScreenProps = {
   visible: boolean;
+  selectedId?: string;
   closeLabel?: string;
   showCloseButton?: boolean;
   onClose: () => void;
@@ -23,6 +24,7 @@ export type AdvertisementStatusesModalScreenProps = {
 
 export type AdvertisementStatusesModalProps = {
   visible: boolean;
+  selectedId?: string;
   closeLabel?: string;
   showCloseButton?: boolean;
   onClose: () => void;
