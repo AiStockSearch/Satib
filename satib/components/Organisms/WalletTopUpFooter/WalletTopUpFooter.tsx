@@ -12,7 +12,8 @@ type WalletTopUpFooterProps = {
   totalLabel: string;
   totalValue: string;
   topUpButtonLabel: string;
-  bonusHint: string;
+  /** Если не передано или пусто — блок с бонусом не показывается. */
+  bonusHint?: string | null;
   onPressTopUp: () => void;
   isLoading?: boolean;
 };
@@ -100,10 +101,12 @@ export const WalletTopUpFooter = memo(function WalletTopUpFooter({
         />
       </View>
 
-      <View style={styles.bonusHintWrap}>
-        <Typography style={styles.giftEmoji}>🎁</Typography>
-        <Typography style={styles.bonusHintText}>{bonusHint}</Typography>
-      </View>
+      {bonusHint?.trim() ? (
+        <View style={styles.bonusHintWrap}>
+          <Typography style={styles.giftEmoji}>🎁</Typography>
+          <Typography style={styles.bonusHintText}>{bonusHint}</Typography>
+        </View>
+      ) : null}
     </View>
   );
 });

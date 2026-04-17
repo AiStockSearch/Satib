@@ -21,7 +21,7 @@ export type MyWalletViewProps = {
   totalLabel: string;
   totalValue: string;
   topUpButtonLabel: string;
-  bonusHint: string;
+  bonusHint?: string | null;
   isLoading: boolean;
   onPressBack: () => void;
   onPressAmountChip: (chipAmount: string) => void;

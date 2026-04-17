@@ -98,7 +98,6 @@ jest.mock('@/core/react/contexts/WalletContext', () => ({
     topUpAmount: 3000,
     topUpCurrency: 'UZS',
     selectedMethodId: 'payme',
-    estimatedTopUpBonus: 150,
     isBalanceError: false,
     isBalancePending: false,
     actions: {
@@ -116,6 +115,10 @@ jest.mock('@/core/react/contexts/WalletContext', () => ({
 describe('MyWallet.connected', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    mockPaymentsTopUpMutateAsync.mockImplementation(async () => ({
+      redirectUrl: 'https://pay.test/redirect',
+      idempotencyKey: 'k',
+    }));
     capturedViewProps = undefined;
     capturedModalProps = undefined;
     mockCanGoBack.mockReturnValue(true);
@@ -169,6 +172,45 @@ describe('MyWallet.connected', () => {
       idempotencyKey: '00000000-0000-4000-8000-000000000000',
     });
     expect(mockOpenExternalUrls).toHaveBeenCalledWith(['https://pay.test/redirect']);
+  });
+
+  it('ignores second concurrent modal submit while top-up is in flight', async () => {
+    mockPaymentsTopUpMutateAsync.mockImplementation(
+      () =>
+        new Promise<{ redirectUrl: string; idempotencyKey: string }>((resolve) => {
+          setTimeout(
+            () => resolve({ redirectUrl: 'https://pay.test/redirect', idempotencyKey: 'k' }),
+            80
+          );
+        })
+    );
+
+    render(
+      <TestProviders>
+        <LinguiProvider>
+          <MyWalletScreen />
+        </LinguiProvider>
+      </TestProviders>
+    );
+
+    act(() => {
+      void capturedModalProps.onSubmit({
+        methodId: 'payme',
+        bonusEnabled: true,
+        payAmount: 3000,
+      });
+      void capturedModalProps.onSubmit({
+        methodId: 'payme',
+        bonusEnabled: true,
+        payAmount: 3000,
+      });
+    });
+
+    expect(mockPaymentsTopUpMutateAsync).toHaveBeenCalledTimes(1);
+
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 100));
+    });
   });
 
   it('maps wallet method to INTERNAL in top-up request', async () => {

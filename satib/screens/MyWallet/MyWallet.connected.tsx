@@ -64,7 +64,6 @@ export const MyWalletScreen = memo(function MyWalletScreen() {
     topUpAmount,
     topUpCurrency,
     selectedMethodId,
-    estimatedTopUpBonus,
     actions: {
       setTopUpAmountFromInput,
       setTopUpAmount,
@@ -288,7 +287,6 @@ export const MyWalletScreen = memo(function MyWalletScreen() {
       totalLabel: i18n._(t`Общая сумма`),
       totalValue,
       topUpButtonLabel: i18n._(t`Пополнить кошелёк`),
-      bonusHint: i18n._(t`${new Intl.NumberFormat('ru-RU').format(estimatedTopUpBonus)} бонусов за это пополнение!`),
       isLoading: isSubmitting,
       onPressBack,
       onPressAmountChip,
@@ -306,7 +304,6 @@ export const MyWalletScreen = memo(function MyWalletScreen() {
       amountText,
       bonusBalance,
       currencyOptions,
-      estimatedTopUpBonus,
       isSubmitting,
       i18n,
       onChangeAmount,
