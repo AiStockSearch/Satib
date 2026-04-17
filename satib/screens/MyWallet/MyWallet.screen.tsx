@@ -4,6 +4,7 @@ import { useTheme } from '@shopify/restyle';
 
 import { WalletBalanceCard } from '@/components/Organisms/WalletBalanceCard';
 import { WalletTopUpAmountSection } from '@/components/Organisms/WalletTopUpAmountSection';
+import { WalletTopUpCurrencySection } from '@/components/Organisms/WalletTopUpCurrencySection';
 import { WalletTopUpFooter } from '@/components/Organisms/WalletTopUpFooter';
 import { WalletTopUpMethodSection } from '@/components/Organisms/WalletTopUpMethodSection';
 import type { AppRestyleTheme } from '@/theme';
@@ -49,6 +50,7 @@ export const MyWalletView = memo(function MyWalletView({
   headerTitle,
   amountSectionTitle,
   methodSectionTitle,
+  currencySectionTitle,
   amountValue,
   amountSuffix,
   balanceLabel,
@@ -57,6 +59,8 @@ export const MyWalletView = memo(function MyWalletView({
   chipAmounts,
   methods,
   selectedMethodId,
+  currencyOptions,
+  selectedCurrencyId,
   totalLabel,
   totalValue,
   topUpButtonLabel,
@@ -66,6 +70,7 @@ export const MyWalletView = memo(function MyWalletView({
   onPressAmountChip,
   onChangeAmount,
   onSelectMethod,
+  onSelectCurrency,
   onPressTopUp,
 }: MyWalletViewProps) {
   const theme = useTheme<AppRestyleTheme>();
@@ -99,6 +104,13 @@ export const MyWalletView = memo(function MyWalletView({
               methods={methods}
               selectedMethodId={selectedMethodId}
               onSelectMethod={onSelectMethod}
+              isLoading={isLoading}
+            />
+            <WalletTopUpCurrencySection
+              title={currencySectionTitle}
+              options={currencyOptions}
+              selectedId={selectedCurrencyId}
+              onSelectCurrency={onSelectCurrency}
               isLoading={isLoading}
             />
             {isLoading && (

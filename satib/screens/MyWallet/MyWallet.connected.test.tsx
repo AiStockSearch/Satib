@@ -22,6 +22,7 @@ const mockApplyTopUpPayment = jest.fn();
 const mockSetTopUpAmountFromInput = jest.fn();
 const mockSetTopUpAmount = jest.fn();
 const mockSetSelectedMethodId = jest.fn();
+const mockSetTopUpCurrency = jest.fn();
 const mockPaymentsTopUpMutateAsync = jest.fn(async () => ({ redirectUrl: 'https://pay.test/redirect', idempotencyKey: 'k' }));
 const mockStartWaiting = jest.fn();
 const mockFailFlow = jest.fn();
@@ -67,6 +68,7 @@ jest.mock('@/wrapper/Modal/action.modal', () => ({
 }));
 
 jest.mock('@/api/payments', () => ({
+  ...jest.requireActual<typeof import('@/api/payments')>('@/api/payments'),
   usePaymentsTopUpMutation: () => ({
     mutateAsync: mockPaymentsTopUpMutateAsync,
   }),
@@ -94,6 +96,7 @@ jest.mock('@/core/react/contexts/WalletContext', () => ({
     walletBalance: 120000,
     bonusBalance: 5400,
     topUpAmount: 3000,
+    topUpCurrency: 'UZS',
     selectedMethodId: 'payme',
     estimatedTopUpBonus: 150,
     isBalanceError: false,
@@ -102,6 +105,7 @@ jest.mock('@/core/react/contexts/WalletContext', () => ({
       setTopUpAmountFromInput: mockSetTopUpAmountFromInput,
       setTopUpAmount: mockSetTopUpAmount,
       setSelectedMethodId: mockSetSelectedMethodId,
+      setTopUpCurrency: mockSetTopUpCurrency,
       applyTopUpPayment: mockApplyTopUpPayment,
       applyPromotionPayment: jest.fn(),
       refreshServerBalances: jest.fn(),
@@ -161,8 +165,35 @@ describe('MyWallet.connected', () => {
     expect(mockPaymentsTopUpMutateAsync).toHaveBeenCalledWith({
       amount: 3000,
       method: 'PAYME',
+      currency: 'UZS',
       idempotencyKey: '00000000-0000-4000-8000-000000000000',
     });
     expect(mockOpenExternalUrls).toHaveBeenCalledWith(['https://pay.test/redirect']);
+  });
+
+  it('maps wallet method to INTERNAL in top-up request', async () => {
+    render(
+      <TestProviders>
+        <LinguiProvider>
+          <MyWalletScreen />
+        </LinguiProvider>
+      </TestProviders>
+    );
+
+    await act(async () => {
+      await capturedModalProps.onSubmit({
+        methodId: 'wallet',
+        bonusEnabled: true,
+        payAmount: 5000,
+      });
+    });
+
+    expect(mockPaymentsTopUpMutateAsync).toHaveBeenCalledWith(
+      expect.objectContaining({
+        amount: 5000,
+        method: 'INTERNAL',
+        currency: 'UZS',
+      })
+    );
   });
 });

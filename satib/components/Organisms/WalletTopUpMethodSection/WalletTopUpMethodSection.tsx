@@ -9,7 +9,7 @@ import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
 type WalletMethod = {
-  id: 'paynet' | 'click' | 'payme';
+  id: 'wallet' | 'paynet' | 'click' | 'payme';
   title: string;
 };
 

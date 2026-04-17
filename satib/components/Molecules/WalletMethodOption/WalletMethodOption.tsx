@@ -7,7 +7,7 @@ import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
-type WalletMethodId = 'paynet' | 'click' | 'payme';
+type WalletMethodId = 'wallet' | 'paynet' | 'click' | 'payme';
 
 type WalletMethodOptionProps = {
   id: WalletMethodId;
