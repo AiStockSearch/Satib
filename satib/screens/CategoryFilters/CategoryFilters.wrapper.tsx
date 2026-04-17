@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import type { ListingWizardCategorySegment } from '@/features/listing-wizard';
 import { CategoryTreeSearchModalConnected } from '@/components/Modal/CategoryTreeSearchModal';
 import { SearchableListModalConnected } from '@/components/Modal/SearchableListModal';
@@ -7,16 +7,12 @@ import {
   buildSelectedLabelsSummary,
   resolveCategoryFilterApplyLabel,
 } from '@/screens/CategoryFilters/utils/categoryFiltersViewUtils';
+import { PROCESSOR_MANUFACTURER_OPTIONS, PROCESSOR_MODEL_OPTIONS } from '@/screens/CategoryFilters/CategoryFilters.constants';
 import {
-  getLocationSourceItems,
-  getSelectedIdsByLabel,
-} from '@/screens/CategoryFilters/utils/categoryFiltersWrapperSelectors';
-import { resolveMapSourceSelection } from '@/screens/CategoryFilters/utils/categoryFiltersSourceResolver';
-import {
-  LOCATION_OPTIONS,
-  PROCESSOR_MANUFACTURER_OPTIONS,
-  PROCESSOR_MODEL_OPTIONS,
-} from '@/screens/CategoryFilters/CategoryFilters.constants';
+  LOCATION_COUNTRY_OPTIONS,
+  formatStructuredLocationLabel,
+  getLocationDistrictOptions,
+} from '@/screens/CategoryFilters/utils/categoryFiltersLocationRegions';
 import type { CategoryFiltersWrapperProps } from './CategoryFilters.types';
 import { CategoryFiltersView } from './CategoryFilters.screen';
 
@@ -29,8 +25,8 @@ export function CategoryFiltersWrapper({
   diagonalOptions,
   initialValues,
   pickedMap,
-  onOpenMapPicker,
-  onMapSourceSelected,
+  onOpenMapPicker: _onOpenMapPicker,
+  onMapSourceSelected: _onMapSourceSelected,
   onClose,
   onApplyDraft,
   onClear,
@@ -132,6 +128,8 @@ export function CategoryFiltersWrapper({
           categoryPath: state.categoryPath,
           categoryLegacyDisplay: state.categoryLegacyDisplay,
           selectedLocation: state.selectedLocation,
+          locationCountryId: state.locationCountryId,
+          locationDistrictId: state.locationDistrictId,
           minPrice: state.minPrice,
           maxPrice: state.maxPrice,
           condition: state.condition,
@@ -153,7 +151,8 @@ export function CategoryFiltersWrapper({
         manufacturerSummary={manufacturerSummary}
         modelSummary={modelSummary}
         onOpenCategorySlot={tryOpenCategorySlot}
-        onOpenLocationSourceModal={() => update({ locationSourceModalVisible: true })}
+        onOpenLocationCountryModal={() => update({ locationCountryModalVisible: true })}
+        onOpenLocationDistrictModal={() => update({ locationDistrictModalVisible: true })}
         onSetMinPrice={(value) => update({ minPrice: value })}
         onSetMaxPrice={(value) => update({ maxPrice: value })}
         onSetCondition={(value) => update({ condition: value })}
@@ -187,7 +186,13 @@ export function CategoryFiltersWrapper({
               state.categoryPath,
               state.categoryLegacyDisplay,
             ),
+            selectedCategoryId:
+              state.categoryPath.length > 0
+                ? state.categoryPath[state.categoryPath.length - 1]!.id
+                : '',
             selectedLocation: state.selectedLocation,
+            locationCountryId: state.locationCountryId,
+            locationDistrictId: state.locationDistrictId,
             minPrice: state.minPrice,
             maxPrice: state.maxPrice,
             condition: state.condition,
@@ -219,6 +224,8 @@ export function CategoryFiltersWrapper({
         errorText={categoryTreeError ? vm.categoryTreeErrorTitle : null}
         onRetry={onCategoryTreeRetry}
         testIDPrefix='category-filters-category-modal-0'
+        selectionClearLabel={vm.categorySelectionClearLabel}
+        onSelectionClear={() => handleCategoryPick([])}
       />
       <CategoryTreeSearchModalConnected
         visible={state.categoryModalSlot === 1}
@@ -234,6 +241,8 @@ export function CategoryFiltersWrapper({
         errorText={categoryTreeError ? vm.categoryTreeErrorTitle : null}
         onRetry={onCategoryTreeRetry}
         testIDPrefix='category-filters-category-modal-1'
+        selectionClearLabel={vm.categorySelectionClearLabel}
+        onSelectionClear={() => handleCategoryPick(state.categoryPath.slice(0, 1))}
       />
       <CategoryTreeSearchModalConnected
         visible={state.categoryModalSlot === 2}
@@ -249,53 +258,64 @@ export function CategoryFiltersWrapper({
         errorText={categoryTreeError ? vm.categoryTreeErrorTitle : null}
         onRetry={onCategoryTreeRetry}
         testIDPrefix='category-filters-category-modal-2'
+        selectionClearLabel={vm.categorySelectionClearLabel}
+        onSelectionClear={() =>
+          handleCategoryPick(
+            state.categoryPath.length >= 2
+              ? state.categoryPath.slice(0, 2)
+              : state.categoryPath.length === 1
+                ? state.categoryPath.slice(0, 1)
+                : [],
+          )
+        }
       />
 
       <SearchableListModalConnected
-        visible={state.locationSourceModalVisible}
-        onClose={() => update({ locationSourceModalVisible: false })}
+        visible={state.locationCountryModalVisible}
+        onClose={() => update({ locationCountryModalVisible: false })}
         mode='single'
         searchEnabled={false}
-        title={vm.locationLabel}
-        closeLabel='Закрыть'
-        items={getLocationSourceItems({
-          selectedLocation: state.selectedLocation,
-          byGeolocationLabel: vm.byGeolocationLabel,
-          chooseOnYandexMapLabel: vm.chooseOnYandexMapLabel,
-          chooseInWebViewMapLabel: vm.chooseInWebViewMapLabel,
-        })}
+        title={vm.locationCountryRowLabel}
+        closeLabel={vm.modalCloseLabel}
+        items={LOCATION_COUNTRY_OPTIONS}
+        selectedIds={state.locationCountryId ? [state.locationCountryId] : []}
         onSubmitSelection={(payload) => {
-          const effect = resolveMapSourceSelection(payload.selectedIds[0]);
-          if (effect.type === 'open-location-list') {
-            onMapSourceSelected('list');
-            update({ locationModalVisible: true, mapSource: 'list' });
-            return;
-          }
-          if (effect.type === 'set-geolocation') {
-            onMapSourceSelected('geolocation');
-            update({ selectedLocation: vm.byGeolocationLabel, mapSource: 'geolocation' });
-            return;
-          }
-          onMapSourceSelected(effect.source);
-          onOpenMapPicker(effect.source, {
-            address: state.selectedLocation,
-            lat: state.mapLat,
-            lng: state.mapLng,
+          const id = payload.selectedIds[0];
+          const row = LOCATION_COUNTRY_OPTIONS.find((x) => x.id === id);
+          if (!row) return;
+          update({
+            locationCountryModalVisible: false,
+            locationCountryId: row.id,
+            locationDistrictId: '',
+            selectedLocation: '',
+            mapLat: '',
+            mapLng: '',
+            mapAddress: '',
+            mapSource: 'list',
           });
         }}
       />
 
       <SearchableListModalConnected
-        visible={state.locationModalVisible}
-        onClose={() => update({ locationModalVisible: false })}
+        visible={state.locationDistrictModalVisible}
+        onClose={() => update({ locationDistrictModalVisible: false })}
         mode='single'
-        title={vm.locationLabel}
-        closeLabel='Закрыть'
-        items={LOCATION_OPTIONS}
-        selectedIds={getSelectedIdsByLabel(LOCATION_OPTIONS, state.selectedLocation)}
+        searchEnabled={false}
+        title={vm.locationDistrictRowLabel}
+        closeLabel={vm.modalCloseLabel}
+        items={getLocationDistrictOptions(state.locationCountryId)}
+        selectedIds={state.locationDistrictId ? [state.locationDistrictId] : []}
         onSubmitSelection={(payload) => {
-          const selected = LOCATION_OPTIONS.find((x) => x.id === payload.selectedIds[0]);
-          if (selected) update({ selectedLocation: selected.label });
+          const id = payload.selectedIds[0];
+          const options = getLocationDistrictOptions(state.locationCountryId);
+          const selected = options.find((x) => x.id === id);
+          if (!selected) return;
+          const label = formatStructuredLocationLabel(state.locationCountryId, selected.id);
+          update({
+            locationDistrictModalVisible: false,
+            locationDistrictId: selected.id,
+            selectedLocation: label,
+          });
         }}
       />
 

@@ -5,6 +5,7 @@ export function buildCategoryFiltersVm(i18n: I18n): CategoryFiltersViewModel {
   return {
     title: i18n._('Фильтры'),
     clearLabel: i18n._('Очистить'),
+    categorySelectionClearLabel: i18n._('Снять выбор'),
     applyLabel: i18n._('Начать поиск'),
     categoryLabel: i18n._('Категория'),
     locationLabel: i18n._('Местоположение'),

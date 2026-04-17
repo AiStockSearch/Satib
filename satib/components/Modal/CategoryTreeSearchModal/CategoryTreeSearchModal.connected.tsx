@@ -26,6 +26,8 @@ export function CategoryTreeSearchModalConnected({
   onRetry,
   testIDPrefix = DEFAULT_TEST_ID_PREFIX,
   searchInputTestID,
+  selectionClearLabel,
+  onSelectionClear,
 }: CategoryTreeSearchModalProps) {
   const [pickerPrefix, setPickerPrefix] = useState<ListingWizardCategorySegment[]>(initialPrefix);
   const [query, setQuery] = useState('');
@@ -172,6 +174,8 @@ export function CategoryTreeSearchModalConnected({
       optionTestIDPrefix={testIDPrefix}
       headerTestIDPrefix={testIDPrefix}
       searchInputTestID={resolvedSearchInputTestID}
+      selectionClearLabel={selectionClearLabel}
+      onSelectionClear={onSelectionClear}
     />
   );
 }

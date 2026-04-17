@@ -19,9 +19,12 @@ const MOCK_CATEGORY_TREE: ListingWizardCategoryNode = {
 const vm: CategoryFiltersViewModel = {
   title: 'Фильтры',
   clearLabel: 'Очистить',
-  applyLabel: 'Показать 2 объявления',
+  categorySelectionClearLabel: 'Снять выбор',
+  applyLabel: 'Начать поиск',
   categoryLabel: 'Категория',
   locationLabel: 'Местоположение',
+  locationCountryRowLabel: 'Страна',
+  locationDistrictRowLabel: 'Район',
   priceLabel: 'Цена, сум',
   conditionLabel: 'Состояние',
   anyConditionLabel: 'Любое',
@@ -55,6 +58,8 @@ const vm: CategoryFiltersViewModel = {
 const initialValues = {
   category: 'Моноблоки',
   location: 'Ташкент, Мирабадский р-н',
+  locationCountryId: '',
+  locationDistrictId: '',
   minPrice: '',
   maxPrice: '',
   condition: 'any' as const,

@@ -5,11 +5,14 @@ import type { ApplyPayloadInput } from '@/screens/CategoryFilters/utils/category
 export type CategoryFiltersFormValues = Omit<ApplyPayloadInput, 'selectedCategory'> & {
   categoryPath: ListingWizardCategorySegment[];
   categoryLegacyDisplay: string;
+  locationCountryId: string;
+  locationDistrictId: string;
 };
 
 export type CategoryFiltersViewModel = {
   title: string;
   clearLabel: string;
+  categorySelectionClearLabel: string;
   applyLabel: string;
   categoryLabel: string;
   subcategoryRowLabel: string;
@@ -38,6 +41,8 @@ export type CategoryFiltersViewModel = {
   byGeolocationLabel: string;
   selectedCategory: string;
   selectedLocation: string;
+  locationCountryRowLabel: string;
+  locationDistrictRowLabel: string;
   categorySearchPlaceholder: string;
   categoryTreeErrorTitle: string;
   modalCloseLabel: string;
@@ -54,7 +59,8 @@ export type CategoryFiltersViewProps = {
   manufacturerSummary: string;
   modelSummary: string;
   onOpenCategorySlot: (slot: 0 | 1 | 2) => void;
-  onOpenLocationSourceModal: () => void;
+  onOpenLocationCountryModal: () => void;
+  onOpenLocationDistrictModal: () => void;
   onSetMinPrice: (value: string) => void;
   onSetMaxPrice: (value: string) => void;
   onSetCondition: (value: 'any' | 'new' | 'used') => void;

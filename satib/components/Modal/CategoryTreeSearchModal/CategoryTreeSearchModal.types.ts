@@ -28,6 +28,8 @@ export type CategoryTreeSearchModalScreenProps = {
   /** Префикс для `ModalAppHeader` (`${prefix}-close-button`). */
   headerTestIDPrefix: string;
   searchInputTestID: string;
+  selectionClearLabel?: string;
+  onSelectionClear?: () => void;
 };
 
 export type CategoryTreeSearchCompleteMode = 'leaf' | 'any';
@@ -48,4 +50,6 @@ export type CategoryTreeSearchModalProps = {
   onRetry?: () => void;
   testIDPrefix?: string;
   searchInputTestID?: string;
+  selectionClearLabel?: string;
+  onSelectionClear?: () => void;
 };

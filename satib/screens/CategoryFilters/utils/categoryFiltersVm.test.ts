@@ -11,6 +11,7 @@ describe('buildCategoryFiltersVm', () => {
     const vm = buildCategoryFiltersVm(i18n);
 
     expect(vm.title).toBeTruthy();
+    expect(vm.categorySelectionClearLabel).toBeTruthy();
     expect(vm.categoryLabel).toBeTruthy();
     expect(vm.chooseOnYandexMapLabel).toBeTruthy();
     expect(vm.selectedLocation).toBeTruthy();

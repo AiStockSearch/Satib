@@ -1,11 +1,11 @@
 import React from 'react';
-import { FlatList, Keyboard, StyleSheet, TextInput, View } from 'react-native';
+import { FlatList, Keyboard, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useLingui } from '@lingui/react';
 import { useTheme } from '@shopify/restyle';
 
 import { ModalAppHeader, ModalOptionRow, ModalState } from '@/components/Molecules/Modal';
 import type { AppRestyleTheme } from '@/theme';
-import { ms } from '@/utils/scale';
+import { ms, s, vs } from '@/utils/scale';
 import { ModalWrapper, useModalChrome } from '@/wrapper/Modal';
 
 import { createSearchableModalStyles } from '@/components/Modal/_shared/createSearchableModalStyles';
@@ -33,6 +33,8 @@ function CategoryTreeSearchModalContent({
   optionTestIDPrefix,
   headerTestIDPrefix,
   searchInputTestID,
+  selectionClearLabel,
+  onSelectionClear,
 }: CategoryTreeSearchModalContentProps) {
   const { i18n } = useLingui();
   const theme = useTheme<AppRestyleTheme>();
@@ -59,8 +61,18 @@ function CategoryTreeSearchModalContent({
       listContentFocused: {
         paddingBottom: chrome.listPaddingBottomFocused(ms(16)),
       },
+      selectionClearRow: {
+        paddingTop: vs(8),
+        paddingBottom: vs(6),
+        paddingHorizontal: s(4),
+      },
+      selectionClearText: {
+        color: theme.colors.modalLinkText,
+        fontSize: ms(14),
+        fontWeight: '600',
+      },
     });
-  }, [chrome, listMaxHeight]);
+  }, [chrome, listMaxHeight, theme.colors.modalLinkText]);
 
   const renderItem = React.useCallback(
     ({ item }: { item: CategoryTreeSearchRow }) => {
@@ -138,6 +150,18 @@ function CategoryTreeSearchModalContent({
           ]}
           keyboardShouldPersistTaps='handled'
         />
+      ) : null}
+
+      {onSelectionClear ? (
+        <Pressable
+          accessibilityRole='button'
+          testID={`${optionTestIDPrefix}-selection-clear`}
+          hitSlop={8}
+          onPress={onSelectionClear}
+          style={dynamicStyles.selectionClearRow}
+        >
+          <Text style={dynamicStyles.selectionClearText}>{selectionClearLabel ?? ''}</Text>
+        </Pressable>
       ) : null}
     </View>
   );
