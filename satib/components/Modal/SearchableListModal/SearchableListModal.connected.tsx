@@ -42,6 +42,7 @@ export function SearchableListModalConnected({
   onRetry,
   onChangeSelection,
   onSubmitSelection,
+  singleSelectionAllowDeselect,
   optionTestIDPrefix = DEFAULT_OPTION_TEST_ID_PREFIX,
   closeButtonTestID = DEFAULT_CLOSE_BUTTON_TEST_ID,
   submitButtonTestID = DEFAULT_SUBMIT_BUTTON_TEST_ID,
@@ -109,6 +110,16 @@ export function SearchableListModalConnected({
     if (!target || target.disabled) return;
 
     if (mode === 'single') {
+      if (
+        singleSelectionAllowDeselect
+        && activeSelectedIds.length === 1
+        && activeSelectedIds[0] === id
+      ) {
+        emitSelection([]);
+        onSubmitSelection?.({ selectedIds: [], query: queryRef.current });
+        onClose();
+        return;
+      }
       const next = [id];
       emitSelection(next);
       onSubmitSelection?.({ selectedIds: next, query: queryRef.current });
@@ -122,7 +133,15 @@ export function SearchableListModalConnected({
       ? currentSelectedIds.filter((selectedId) => selectedId !== id)
       : [...currentSelectedIds, id];
     emitSelection(next);
-  }, [emitSelection, filteredItems, mode, onClose, onSubmitSelection]);
+  }, [
+    activeSelectedIds,
+    emitSelection,
+    filteredItems,
+    mode,
+    onClose,
+    onSubmitSelection,
+    singleSelectionAllowDeselect,
+  ]);
 
   const handleSubmit = React.useCallback(() => {
     const payload: SearchSubmitPayload = {

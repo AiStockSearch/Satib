@@ -274,12 +274,26 @@ export function CategoryFiltersWrapper({
         visible={state.locationCountryModalVisible}
         onClose={() => update({ locationCountryModalVisible: false })}
         mode='single'
+        singleSelectionAllowDeselect
         searchEnabled={false}
         title={vm.locationCountryRowLabel}
         closeLabel={vm.modalCloseLabel}
         items={LOCATION_COUNTRY_OPTIONS}
         selectedIds={state.locationCountryId ? [state.locationCountryId] : []}
         onSubmitSelection={(payload) => {
+          if (!payload.selectedIds.length) {
+            update({
+              locationCountryModalVisible: false,
+              locationCountryId: '',
+              locationDistrictId: '',
+              selectedLocation: '',
+              mapLat: '',
+              mapLng: '',
+              mapAddress: '',
+              mapSource: 'list',
+            });
+            return;
+          }
           const id = payload.selectedIds[0];
           const row = LOCATION_COUNTRY_OPTIONS.find((x) => x.id === id);
           if (!row) return;
@@ -300,12 +314,21 @@ export function CategoryFiltersWrapper({
         visible={state.locationDistrictModalVisible}
         onClose={() => update({ locationDistrictModalVisible: false })}
         mode='single'
+        singleSelectionAllowDeselect
         searchEnabled={false}
         title={vm.locationDistrictRowLabel}
         closeLabel={vm.modalCloseLabel}
         items={getLocationDistrictOptions(state.locationCountryId)}
         selectedIds={state.locationDistrictId ? [state.locationDistrictId] : []}
         onSubmitSelection={(payload) => {
+          if (!payload.selectedIds.length) {
+            update({
+              locationDistrictModalVisible: false,
+              locationDistrictId: '',
+              selectedLocation: '',
+            });
+            return;
+          }
           const id = payload.selectedIds[0];
           const options = getLocationDistrictOptions(state.locationCountryId);
           const selected = options.find((x) => x.id === id);

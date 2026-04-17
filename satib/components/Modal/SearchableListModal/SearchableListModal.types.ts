@@ -82,6 +82,8 @@ export type SearchableListModalProps = {
 
   onChangeSelection?: (nextSelectedIds: string[]) => void;
   onSubmitSelection?: (payload: SearchSubmitPayload) => void;
+  /** When `mode` is `single`, tapping the already-selected item clears selection and submits `[]`. */
+  singleSelectionAllowDeselect?: boolean;
 
   optionTestIDPrefix?: string;
   closeButtonTestID?: string;
