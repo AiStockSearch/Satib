@@ -92,6 +92,7 @@ export function FaqScreen() {
         searchPlaceholder: i18n._(t`Поиск...`),
         searchSubmitLabel: i18n._(t`Найти`),
         supportTitle: i18n._(t`Не нашли ответ?`),
+        supportCta: i18n._(t`Служба поддержки`),
         supportDescription: i18n._(
           t`Если вы не нашли ответ на свой вопрос, свяжитесь со службой поддержки Satib.`
         ),
