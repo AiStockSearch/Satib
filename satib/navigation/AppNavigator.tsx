@@ -6,6 +6,7 @@ import { AboutScreen } from '@/screens/About/About.connected';
 import { HowToOrderScreen } from '@/screens/HowToOrder/HowToOrder.connected';
 import { OurCompanyScreen } from '@/screens/OurCompany/OurCompany.connected';
 import { HomeScreen } from '@/screens/Home/Home.connected';
+import { HomeSearchEntryScreen } from '@/screens/HomeSearch';
 import { HomeSubcategoriesScreen } from '@/screens/HomeSubcategories';
 import { CategoryFiltersScreen } from '@/screens/CategoryFilters';
 import { CategoryFiltersMapPickerScreen } from '@/screens/CategoryFiltersMapPicker';
@@ -78,6 +79,7 @@ const SafeChatDialogScreen = makeSafeScreen(ChatDialogScreen, APP_ROUTER.ChatDia
 const SafeHelpScreen = makeSafeScreen(HelpScreen, APP_ROUTER.Help);
 const SafeFaqScreen = makeSafeScreen(FaqScreen, APP_ROUTER.Faq);
 const SafeHomeScreen = makeSafeScreen(HomeScreen, APP_ROUTER.HomeFeed);
+const SafeHomeSearchScreen = makeSafeScreen(HomeSearchEntryScreen, APP_ROUTER.HomeSearch);
 const SafeHomeSubcategoriesScreen = makeSafeScreen(HomeSubcategoriesScreen, APP_ROUTER.HomeSubcategories);
 const SafeCategoryFiltersScreen = makeSafeScreen(CategoryFiltersScreen, APP_ROUTER.CategoryFilters);
 const SafeCategoryFiltersMapPickerScreen = makeSafeScreen(
@@ -164,6 +166,7 @@ const HomeRouteStack = () => {
   return (
     <HomeStack.Navigator screenOptions={screenOptions}>
       <HomeStack.Screen name={APP_ROUTER.HomeFeed} component={SafeHomeScreen} options={options} />
+      <HomeStack.Screen name={APP_ROUTER.HomeSearch} component={SafeHomeSearchScreen} options={options} />
       <HomeStack.Screen
         name={APP_ROUTER.HomeSubcategories}
         component={SafeHomeSubcategoriesScreen}

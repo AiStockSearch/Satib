@@ -20,6 +20,7 @@ export function HomeView({
   headerCopy,
   searchQuery,
   onChangeSearchQuery,
+  onSubmitSearchQuery,
   isInitialLoading = false,
   isRefreshing = false,
   isAllEmpty = false,
@@ -83,6 +84,7 @@ export function HomeView({
         testID='home-app-header'
         searchQuery={searchQuery}
         onChangeSearchQuery={onChangeSearchQuery}
+        onSubmitSearchQuery={onSubmitSearchQuery}
         searchPlaceholder={headerCopy.searchPlaceholder}
         searchInputTestID='home-search-input'
         searchMenuButtonTestID='home-search-menu'

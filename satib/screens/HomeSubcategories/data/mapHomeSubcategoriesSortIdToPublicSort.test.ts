@@ -2,9 +2,11 @@ import { mapHomeSubcategoriesSortIdToPublicSort } from './mapHomeSubcategoriesSo
 
 describe('mapHomeSubcategoriesSortIdToPublicSort', () => {
   it.each([
-    ['date_desc', 'date_desc'],
-    ['date_asc', 'date_asc'],
-    ['popular', 'views_desc'],
+    ['date_desc', 'createdAt:desc'],
+    ['date_asc', 'createdAt:asc'],
+    ['price_asc', 'price:asc'],
+    ['price_desc', 'price:desc'],
+    ['popular', 'views:desc'],
   ] as const)('maps %j → %j', (sortId, expected) => {
     expect(mapHomeSubcategoriesSortIdToPublicSort(sortId)).toBe(expected);
   });

@@ -72,6 +72,7 @@ export const AppHeader = memo(function AppHeader({
   rightActions = [],
   searchQuery,
   onChangeSearchQuery,
+  onSubmitSearchQuery,
   searchPlaceholder,
   onPressSearchMenu,
   searchMenuAccessibilityLabel,
@@ -179,6 +180,7 @@ export const AppHeader = memo(function AppHeader({
           <AppHeaderSearchCenter
             searchQuery={searchQuery}
             onChangeSearchQuery={onChangeSearchQuery}
+            onSubmitSearchQuery={onSubmitSearchQuery}
             placeholder={resolvedSearchPlaceholder}
             searchAccessibilityLabel={searchAccessibilityLabel}
             textColor={searchChromeTint}

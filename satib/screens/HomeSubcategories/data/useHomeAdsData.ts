@@ -48,12 +48,12 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
 
   const adsFilterKey = useMemo(() => stableSearchAdsFilterKey(listFilterParams), [listFilterParams]);
 
-  const backendSort = useMemo(() => mapHomeSubcategoriesSortIdToPublicSort(sortId), [sortId]);
+  const backendSortBy = useMemo(() => mapHomeSubcategoriesSortIdToPublicSort(sortId), [sortId]);
 
   const featuredQuery = useQuery({
     queryKey: scopeCategoryId
-      ? ['home', 'featured', 'scoped', scopeCategoryId, settings.market, settings.locale, backendSort ?? 'none', adsFilterKey]
-      : ['home', 'featured', settings.market, settings.locale, backendSort ?? 'none', adsFilterKey],
+      ? ['home', 'featured', 'scoped', scopeCategoryId, settings.market, settings.locale, backendSortBy ?? 'views:desc', adsFilterKey]
+      : ['home', 'featured', settings.market, settings.locale, backendSortBy ?? 'views:desc', adsFilterKey],
     queryFn: () =>
       scopeCategoryId
         ? adsApi
@@ -61,7 +61,6 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
               ...(listFilterParams ?? {}),
               categoryId: scopeCategoryId,
               limit: HOME_FEATURED_LIMIT,
-              sort: backendSort,
             })
             .then((page) => ({
               data: page.data,
@@ -75,8 +74,8 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
 
   const adsFeedQuery = useInfiniteQuery({
     queryKey: scopeCategoryId
-      ? ['home', 'ads-feed', 'scoped', scopeCategoryId, settings.market, settings.locale, backendSort ?? 'none', adsFilterKey]
-      : ['home', 'ads-feed', settings.market, settings.locale, backendSort ?? 'none', adsFilterKey],
+      ? ['home', 'ads-feed', 'scoped', scopeCategoryId, settings.market, settings.locale, backendSortBy ?? 'views:desc', adsFilterKey]
+      : ['home', 'ads-feed', settings.market, settings.locale, backendSortBy ?? 'views:desc', adsFilterKey],
     initialPageParam: undefined as string | undefined,
     queryFn: ({ pageParam }) =>
       adsApi.searchAds({
@@ -84,7 +83,7 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
         ...(scopeCategoryId ? { categoryId: scopeCategoryId } : {}),
         limit: HOME_ADS_LIMIT,
         cursor: pageParam,
-        sort: backendSort,
+        sortBy: backendSortBy ?? 'views:desc',
       }),
     getNextPageParam: (lastPage) => {
       if (lastPage.hasMore === false) return undefined;

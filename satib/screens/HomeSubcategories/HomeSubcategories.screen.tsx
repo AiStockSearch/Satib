@@ -42,6 +42,7 @@ export function HomeSubcategoriesView({
   overlayBackAction,
   status,
   onPressSearchMenu,
+  onSubmitSearchQuery,
   onPressItem,
   onPressCategory,
   appHeaderRightActions,
@@ -120,9 +121,10 @@ export function HomeSubcategoriesView({
       <AppHeader
         mode='search'
         variant='light'
-        goBack={onPressBack}
+        goBack={!!onPressBack ? true : undefined}
         title={headerCopy.searchTitle}
         testID='home-subcategories-app-header'
+        onSubmitSearchQuery={onSubmitSearchQuery}
         searchQuery={searchQuery}
         onChangeSearchQuery={onChangeSearchQuery}
         searchPlaceholder={headerCopy.searchPlaceholder}

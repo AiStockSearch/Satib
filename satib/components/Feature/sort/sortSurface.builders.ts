@@ -9,8 +9,9 @@ import type { SortChoiceOption, SortSurfaceKind } from './sortChoice.types';
 export const HOME_SUBCATEGORIES_FEED_SORT_ID = {
   DATE_DESC: 'date_desc',
   DATE_ASC: 'date_asc',
+  PRICE_ASC: 'price_asc',
+  PRICE_DESC: 'price_desc',
   POPULAR: 'popular',
-  RESET: 'reset',
 } as const;
 
 /** Canonical ids — aligned with `useAdvertisementSortLabels` / sorting handler. */
@@ -32,8 +33,9 @@ export const PAYMENTS_LEDGER_SORT_ID = {
 export type HomeSubcategoriesFeedSortOptionLabels = {
   dateDesc: string;
   dateAsc: string;
+  priceAsc: string;
+  priceDesc: string;
   popular: string;
-  reset: string;
 };
 
 export type AdvertisementCatalogSortOptionLabels = {
@@ -66,8 +68,9 @@ export function buildHomeSubcategoriesSortChoiceOptions(
   return [
     { id: HOME_SUBCATEGORIES_FEED_SORT_ID.DATE_DESC, label: labels.dateDesc },
     { id: HOME_SUBCATEGORIES_FEED_SORT_ID.DATE_ASC, label: labels.dateAsc },
+    { id: HOME_SUBCATEGORIES_FEED_SORT_ID.PRICE_ASC, label: labels.priceAsc },
+    { id: HOME_SUBCATEGORIES_FEED_SORT_ID.PRICE_DESC, label: labels.priceDesc },
     { id: HOME_SUBCATEGORIES_FEED_SORT_ID.POPULAR, label: labels.popular },
-    { id: HOME_SUBCATEGORIES_FEED_SORT_ID.RESET, label: labels.reset },
   ];
 }
 

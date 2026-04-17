@@ -17,6 +17,7 @@ type AppRouterMap = {
   /** Nested Home stack routes (not top-level App routes). */
   HomeSubcategories: keyof HomeStackParamList & 'HomeSubcategories';
   HomeFeed: keyof HomeStackParamList & 'HomeFeed';
+  HomeSearch: keyof HomeStackParamList & 'HomeSearch';
   /** Nested Menu stack routes (not top-level App routes). */
   MenuHome: keyof MenuStackParamList & 'MenuHome';
   MenuCategory: keyof MenuStackParamList & 'MenuCategory';
@@ -29,6 +30,7 @@ export const APP_ROUTER = {
   Home: 'Home',
   Menu: 'Menu',
   HomeFeed: 'HomeFeed',
+  HomeSearch: 'HomeSearch',
   HomeSubcategories: 'HomeSubcategories',
   MenuHome: 'MenuHome',
   MenuCategory: 'MenuCategory',

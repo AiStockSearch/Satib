@@ -47,6 +47,7 @@ export type AppHeaderProps = {
   searchQuery?: string;
   goBack?: boolean;
   onChangeSearchQuery?: (value: string) => void;
+  onSubmitSearchQuery?: (value: string) => void;
   searchPlaceholder?: string;
   /** Меню/фильтры в правой части поля поиска (иконка «гамбургер»). */
   onPressSearchMenu?: () => void;

@@ -10,6 +10,7 @@ const MENU_HIT_SLOP = ms(8);
 export type AppHeaderSearchCenterProps = {
   searchQuery?: string;
   onChangeSearchQuery?: (value: string) => void;
+  onSubmitSearchQuery?: (value: string) => void;
   placeholder: string;
   searchAccessibilityLabel: string;
   textColor: string;
@@ -31,6 +32,7 @@ export type AppHeaderSearchCenterProps = {
 export const AppHeaderSearchCenter = memo(function AppHeaderSearchCenter({
   searchQuery,
   onChangeSearchQuery,
+  onSubmitSearchQuery,
   placeholder,
   searchAccessibilityLabel,
   textColor,
@@ -100,6 +102,9 @@ export const AppHeaderSearchCenter = memo(function AppHeaderSearchCenter({
             }}
             onBlur={onBlur}
             onChangeText={onChangeSearchQuery}
+            onSubmitEditing={event => {
+              onSubmitSearchQuery?.(event.nativeEvent.text ?? searchQuery ?? '');
+            }}
             placeholder={placeholder}
             placeholderTextColor={placeholderColor}
             autoCorrect={false}

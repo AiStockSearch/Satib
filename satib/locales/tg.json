@@ -12285,5 +12285,41 @@
     ],
     "translation": "Yandex.Maps бе калид дастрас нест — корти эҳтиётӣ нишон дода мешавад.",
     "obsolete": true
+  },
+  "BB/SsW": {
+    "translation": "Ҷустуҷӯро оғоз кунед",
+    "message": "Начните поиск",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/HomeSearch/HomeSearch.connected.tsx",
+        144
+      ]
+    ]
+  },
+  "Lyg4Pu": {
+    "translation": "Барои дидани эълонҳо дархост ворид кунед ва ҷустуҷӯро пахш кунед",
+    "message": "Введите запрос и нажмите поиск, чтобы увидеть объявления",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/HomeSearch/HomeSearch.connected.tsx",
+        145
+      ]
+    ]
+  },
+  "b/lNip": {
+    "translation": "Дархостро тағйир диҳед ё филтрҳоро аз нав танзим кунед",
+    "message": "Попробуйте изменить запрос или сбросить фильтры",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/HomeSearch/HomeSearch.connected.tsx",
+        147
+      ]
+    ]
   }
 }

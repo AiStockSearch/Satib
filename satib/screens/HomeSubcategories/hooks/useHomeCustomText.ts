@@ -66,6 +66,8 @@ export function useHomeCustomText(): HomeCustomText {
       sortModalOptions: buildHomeSubcategoriesSortChoiceOptions({
         dateDesc: i18n._(t`Сначала новые`),
         dateAsc: i18n._(t`Сначала старые`),
+        priceAsc: i18n._(t`Сначала дешёвые`),
+        priceDesc: i18n._(t`Сначала дорогие`),
         popular: i18n._(t`Популярные`),
         reset: i18n._(t`Сбросить`),
       }),

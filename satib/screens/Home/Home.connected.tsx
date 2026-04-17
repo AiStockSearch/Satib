@@ -5,18 +5,18 @@ import React, { useCallback, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useNotificationUnreadCountQuery } from '@/api/notification';
+import { PushNotificationPromptModal } from '@/components/Modal';
 import { uiLogInfo } from '@/core/logger';
 import { withRuntimeSafeScreen } from '@/core/runtime';
 import { useHomeRecommendationsFavoriteControls } from '@/features/favorites';
-import { PushNotificationPromptModal } from '@/components/Modal';
 import { navigateToMenuHome } from '@/navigation/navigateToMenuHome';
 import { navigateToNotifications } from '@/navigation/navigateToNotifications';
 import type { AppStackParamList, HomeStackParamList } from '@/navigation/types';
 import { HOME_FEATURED_MARKETING_PLACEHOLDER_ID } from '@/screens/Home/constants/homeFeaturedMarketingPlaceholder';
 
+import { useHomeSearchEffect } from '../HomeSubcategories/HomeSubcategories.connected';
 import { HomeView } from './Home.screen';
 import type { HomeSectionItem } from './Home.types';
-import { buildHomePerfEvent } from './perf/homePerfEvents';
 import {
   useHomeBackendViewModel,
   useHomeCustomText,
@@ -24,6 +24,7 @@ import {
   useHomeNavigationHandlers,
   useHomeNotificationPushPrompt,
 } from './hooks';
+import { buildHomePerfEvent } from './perf/homePerfEvents';
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'HomeFeed'>;
 
@@ -35,9 +36,10 @@ function HomeScreenBase({ navigation, route }: Props) {
   const perfSessionIdRef = React.useRef(`home-session-${Date.now()}`);
   const mountStartMsRef = React.useRef(Date.now());
   const hasLoggedFirstBlockReadyRef = React.useRef(false);
-
-  const [searchQuery, setSearchQuery] = React.useState('');
   const customText = useHomeCustomText();
+  const { searchQuery,
+    navigateToHomeSearch,
+    setSearchQuery } = useHomeSearchEffect(undefined, undefined);
 
   const {
     vm,
@@ -99,11 +101,11 @@ function HomeScreenBase({ navigation, route }: Props) {
     appNavigation
   );
 
-    // действия в правой части хедера
-    const appHeaderRightActions = useHomeHeaderActions({
-      unreadCount: unreadQuery.data?.count ?? 0,
-      onPressNotifications,
-    });
+  // действия в правой части хедера
+  const appHeaderRightActions = useHomeHeaderActions({
+    unreadCount: unreadQuery.data?.count ?? 0,
+    onPressNotifications,
+  });
 
   const onPressMenu = React.useCallback(() => {
     uiLogInfo('ui.action', {
@@ -113,8 +115,6 @@ function HomeScreenBase({ navigation, route }: Props) {
     });
     navigateToMenuHome(appNavigation);
   }, [appNavigation]);
-
-
 
   const onNavigateToNotifications = React.useCallback(() => {
     navigateToNotifications(appNavigation);
@@ -165,7 +165,8 @@ function HomeScreenBase({ navigation, route }: Props) {
       <HomeView
         vm={vm}
         headerCopy={customText.headerCopy}
-        searchQuery={searchQuery}
+        searchQuery={searchQuery ?? ''}
+        onSubmitSearchQuery={navigateToHomeSearch}
         onChangeSearchQuery={setSearchQuery}
         copy={customText.screenCopy}
         isInitialLoading={isInitialLoading}

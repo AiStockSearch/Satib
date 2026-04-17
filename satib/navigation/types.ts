@@ -41,19 +41,20 @@ export type AuthStackParamList = {
 
 export type CategoryFiltersRouteParams =
   | {
-      pickedMap?: {
-        lat: number;
-        lng: number;
-        address: string;
-        source: 'webview';
-      };
-      /** Ключ сохранённого поиска (`getSavedSearchQueryKey`) — форма префиллится только этим запросом. */
-      focusSavedSearchKey?: string;
-      /** Prefill категории (drill-down с Home). */
-      initialCategoryLabel?: string;
-      /** Глобальный id листа/узла каталога — префилл `categoryPath` в фильтрах по дереву. */
-      initialCategoryId?: string;
-    }
+    pickedMap?: {
+      lat: number;
+      lng: number;
+      address: string;
+      source: 'webview';
+    };
+    /** Ключ сохранённого поиска (`getSavedSearchQueryKey`) — форма префиллится только этим запросом. */
+    focusSavedSearchKey?: string;
+    /** Prefill категории (drill-down с Home). */
+    initialCategoryLabel?: string;
+    /** Глобальный id листа/узла каталога — префилл `categoryPath` в фильтрах по дереву. */
+    initialCategoryId?: string;
+    searchQuery?: string;
+  }
   | undefined;
 
 export type MapPickerBrowseResult = {
@@ -86,6 +87,14 @@ export type CategoryFiltersMapPickerRouteParams = {
 export type HomeStackParamList = {
   /** Лента главной (имя отличается от вкладки `App` → `Home`, чтобы в логах навигации не было `Home > Home`). */
   HomeFeed: undefined;
+  HomeSearch:
+  | {
+    /** Prefill категории для перехода к фильтрам из HomeSearch. */
+    initialCategoryId?: string;
+    initialCategoryLabel?: string;
+    searchQuery?: string;
+  }
+  | undefined;
   HomeSubcategories: { categoryId: string; title?: string };
   /** Хаб категории (плитки детей, карусель, лента) из главной. */
   RealEstateCategory: { categoryId: string; title?: string } | undefined;
@@ -115,15 +124,15 @@ export type AppStackParamList = {
   EditEmail: undefined;
   RequisitesSettings: undefined;
   CreateListing:
-    | {
-        /** По умолчанию create; republish/edit — PATCH существующего объявления (edit — полный мастер с шага 0). */
-        flowMode?: 'create' | 'republish' | 'edit';
-        sourceAdId?: string;
-        initialStep?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
-        /** Снимок строки списка «Мои объявления» для гидратации (не черновик мастера). */
-        republishListItem?: AdListItemDto;
-      }
-    | undefined;
+  | {
+    /** По умолчанию create; republish/edit — PATCH существующего объявления (edit — полный мастер с шага 0). */
+    flowMode?: 'create' | 'republish' | 'edit';
+    sourceAdId?: string;
+    initialStep?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
+    /** Снимок строки списка «Мои объявления» для гидратации (не черновик мастера). */
+    republishListItem?: AdListItemDto;
+  }
+  | undefined;
   Details: {
     itemId: string;
     title?: string;
@@ -138,17 +147,17 @@ export type AppStackParamList = {
   NotificationsSettings: undefined;
   Advertisement: undefined;
   Reviews:
-    | {
-        mode?: 'my' | 'seller';
-        sellerId?: string;
-        sellerName?: string;
-        /** Объявление, по которому покупатель оставляет отзыв (с экрана Details). */
-        adId?: string;
-        adTitle?: string;
-        /** Один раз открыть модалку создания отзыва после перехода с карточки объявления. */
-        openCreateReview?: boolean;
-      }
-    | undefined;
+  | {
+    mode?: 'my' | 'seller';
+    sellerId?: string;
+    sellerName?: string;
+    /** Объявление, по которому покупатель оставляет отзыв (с экрана Details). */
+    adId?: string;
+    adTitle?: string;
+    /** Один раз открыть модалку создания отзыва после перехода с карточки объявления. */
+    openCreateReview?: boolean;
+  }
+  | undefined;
   Payments: undefined;
   PaidServicesFlow: NavigatorScreenParams<PaidServicesStackParamList> | undefined;
   MyWallet: undefined;

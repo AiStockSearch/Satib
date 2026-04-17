@@ -12285,5 +12285,41 @@
     ],
     "translation": "Яндекс .Мап кілтсіз қолжетімді емес — қосалқы карта көрсетіледі.",
     "obsolete": true
+  },
+  "BB/SsW": {
+    "translation": "Іздеуді бастаңыз",
+    "message": "Начните поиск",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/HomeSearch/HomeSearch.connected.tsx",
+        144
+      ]
+    ]
+  },
+  "Lyg4Pu": {
+    "translation": "Хабарландыруларды көру үшін сұраныс енгізіп, іздеуді басыңыз",
+    "message": "Введите запрос и нажмите поиск, чтобы увидеть объявления",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/HomeSearch/HomeSearch.connected.tsx",
+        145
+      ]
+    ]
+  },
+  "b/lNip": {
+    "translation": "Сұранысты өзгертіп көріңіз немесе сүзгілерді қалпына келтіріңіз",
+    "message": "Попробуйте изменить запрос или сбросить фильтры",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/HomeSearch/HomeSearch.connected.tsx",
+        147
+      ]
+    ]
   }
 }

@@ -12285,5 +12285,41 @@
     ],
     "translation": "Yandex.Maps kalitsiz mavjud emas — zaxira xaritasi ko'rsatiladi.",
     "obsolete": true
+  },
+  "BB/SsW": {
+    "translation": "Qidiruvni boshlang",
+    "message": "Начните поиск",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/HomeSearch/HomeSearch.connected.tsx",
+        144
+      ]
+    ]
+  },
+  "Lyg4Pu": {
+    "translation": "E'lonlarni ko'rish uchun so'rov kiriting va qidiruvni bosing",
+    "message": "Введите запрос и нажмите поиск, чтобы увидеть объявления",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/HomeSearch/HomeSearch.connected.tsx",
+        145
+      ]
+    ]
+  },
+  "b/lNip": {
+    "translation": "So'rovni o'zgartirib ko'ring yoki filtrlarni tiklang",
+    "message": "Попробуйте изменить запрос или сбросить фильтры",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/HomeSearch/HomeSearch.connected.tsx",
+        147
+      ]
+    ]
   }
 }

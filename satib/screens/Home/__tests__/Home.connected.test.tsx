@@ -447,7 +447,7 @@ describe('HomeScreen (Home.connected)', () => {
     expect(mockAppNavigate).not.toHaveBeenCalled();
   });
 
-  it('search menu opens MenuHome', () => {
+  it('search menu opens HomeSearch', () => {
     const navigate = jest.fn();
     mockAppNavigate = jest.fn();
 
@@ -459,7 +459,7 @@ describe('HomeScreen (Home.connected)', () => {
 
     fireEvent.press(getByTestId('home-search-menu'));
 
-    expect(navigateToMenuHome).toHaveBeenCalledTimes(1);
+    expect(navigate).toHaveBeenCalledWith('HomeSearch');
   });
 
   it('рекомендации: ♡ добавляет paymo в Famous и шлёт enqueue синка', () => {

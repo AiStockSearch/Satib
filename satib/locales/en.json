@@ -12285,5 +12285,41 @@
     ],
     "translation": "Yandex.Maps is not available without a key — a spare card is shown.",
     "obsolete": true
+  },
+  "BB/SsW": {
+    "translation": "Start searching",
+    "message": "Начните поиск",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/HomeSearch/HomeSearch.connected.tsx",
+        144
+      ]
+    ]
+  },
+  "Lyg4Pu": {
+    "translation": "Enter a query and press search to see listings",
+    "message": "Введите запрос и нажмите поиск, чтобы увидеть объявления",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/HomeSearch/HomeSearch.connected.tsx",
+        145
+      ]
+    ]
+  },
+  "b/lNip": {
+    "translation": "Try changing your query or resetting filters",
+    "message": "Попробуйте изменить запрос или сбросить фильтры",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/HomeSearch/HomeSearch.connected.tsx",
+        147
+      ]
+    ]
   }
 }

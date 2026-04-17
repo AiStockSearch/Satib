@@ -3,6 +3,7 @@ import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
 
 import type { HomeSectionItem, HomeViewModel } from './Home.types';
 import type { HomeBlockKind } from './homeBlocksConfig';
+import { HomeRecommendationsFavoriteControls } from './HomeSubcategories.types';
 
 /** ♡ на карточках блока «Рекомендации для вас» (контракт из `@/features/favorites`). */
 export type { HomeRecommendationsFavoriteControls } from '@/features/favorites';
@@ -26,6 +27,7 @@ export type HomeViewProps = {
     searchTitle: string;
     searchPlaceholder: string;
   };
+  onSubmitSearchQuery: (value: string) => void;
   /** Заголовок секции субкатегорий (название выбранной на главной категории). */
   subcategoriesSectionTitle: string;
   subcategoriesToolbarCopy: {
@@ -38,7 +40,7 @@ export type HomeViewProps = {
   onPressFiltersToolbar: () => void;
   /** Назад из экрана субкатегорий (верхняя кнопка в блоке). */
   onPressBack: () => void;
-  searchQuery: string;
+  searchQuery: string|undefined;
   onChangeSearchQuery: (value: string) => void;
   onPressSearchMenu?: () => void;
   isInitialLoading?: boolean;

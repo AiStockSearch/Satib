@@ -24,6 +24,7 @@ export type HomeViewProps = {
     searchTitle: string;
     searchPlaceholder: string;
   };
+  onSubmitSearchQuery: (value: string) => void;
   searchQuery: string;
   onChangeSearchQuery: (value: string) => void;
   onPressSearchMenu?: () => void;

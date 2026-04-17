@@ -102,41 +102,41 @@ export function mergeAdDetailsResponse(data: AdDetailsResponseDto, requestedId: 
     Array.isArray(data.characteristics) && data.characteristics.length > 0
       ? data.characteristics
       : (() => {
-          const attrs = x.attributes;
-          const attrPairs: Array<{ id: string; label: string; value: string }> = [];
-          if (attrs && typeof attrs === 'object' && !Array.isArray(attrs)) {
-            for (const [k, v] of Object.entries(attrs)) {
-              const key = String(k ?? '').trim();
-              if (!key) continue;
-              if (v == null) continue;
-              const label = key.replace(/_/g, ' ');
-              let value = '';
-              if (typeof v === 'boolean') value = v ? 'Да' : 'Нет';
-              else if (typeof v === 'number' && Number.isFinite(v)) value = String(v);
-              else if (typeof v === 'string') value = v.trim();
-              else value = JSON.stringify(v);
-              if (!value) continue;
-              attrPairs.push({ id: `attr:${key}`, label, value });
-            }
+        const attrs = x.attributes;
+        const attrPairs: Array<{ id: string; label: string; value: string }> = [];
+        if (attrs && typeof attrs === 'object' && !Array.isArray(attrs)) {
+          for (const [k, v] of Object.entries(attrs)) {
+            const key = String(k ?? '').trim();
+            if (!key) continue;
+            if (v == null) continue;
+            const label = key.replace(/_/g, ' ');
+            let value = '';
+            if (typeof v === 'boolean') value = v ? 'Да' : 'Нет';
+            else if (typeof v === 'number' && Number.isFinite(v)) value = String(v);
+            else if (typeof v === 'string') value = v.trim();
+            else value = JSON.stringify(v);
+            if (!value) continue;
+            attrPairs.push({ id: `attr:${key}`, label, value });
           }
-          attrPairs.sort((a, b) => a.label.localeCompare(b.label, 'ru'));
+        }
+        attrPairs.sort((a, b) => a.label.localeCompare(b.label, 'ru'));
 
-          return [
-            ...(x.price != null && x.currency
-              ? [{ id: 'price', label: 'Цена', value: formatListingPriceText(`${x.price} ${x.currency}`) }]
-              : []),
-            ...((x.city_name || x.region_name)
-              ? [
-                  {
-                    id: 'location',
-                    label: 'Локация',
-                    value: [x.city_name, x.region_name].filter(Boolean).join(', '),
-                  },
-                ]
-              : []),
-            ...attrPairs,
-          ];
-        })();
+        return [
+          ...(x.price != null && x.currency
+            ? [{ id: 'price', label: 'Цена', value: formatListingPriceText(`${x.price} ${x.currency}`) }]
+            : []),
+          ...((x.city_name || x.region_name)
+            ? [
+              {
+                id: 'location',
+                label: 'Локация',
+                value: [x.city_name, x.region_name].filter(Boolean).join(', '),
+              },
+            ]
+            : []),
+          ...attrPairs,
+        ];
+      })();
 
   const legacyPriceText =
     x.price != null && Number.isFinite(Number(x.price))
@@ -177,12 +177,12 @@ export type GetMyAdsParams = {
   search?: string;
   category_id?: string;
   status?:
-    | 'DRAFT'
-    | 'PENDING_MODERATION'
-    | 'ACTIVE'
-    | 'ARCHIVED'
-    | 'REJECTED'
-    | 'BLOCKED';
+  | 'DRAFT'
+  | 'PENDING_MODERATION'
+  | 'ACTIVE'
+  | 'ARCHIVED'
+  | 'REJECTED'
+  | 'BLOCKED';
   sort?: 'date_desc' | 'date_asc' | 'views_desc' | 'RANK_DESC' | 'RANK_ASC';
   expires_in?: 'soon' | 'expired';
   page?: number;
@@ -191,6 +191,7 @@ export type GetMyAdsParams = {
 
 /** Сортировка публичных лент (`/ads`, `/search/ads`) — тот же enum, что у `getMyAds.sort` (см. backend-handoff-search-ads-query). */
 export type PublicAdsListSort = NonNullable<GetMyAdsParams['sort']>;
+export type AdsSearchSortBy = 'views:desc' | 'price:asc' | 'price:desc' | 'createdAt:desc' | 'createdAt:asc';
 
 /**
  * Пока DTO публичных лент на стейдже не принимает `sort`, NestJS отдаёт 400:
@@ -202,11 +203,13 @@ export function publicCursorAdsQueryShouldSendSort(): boolean {
 }
 
 export type GetAdsParams = {
+  query?: string;
   categoryId?: string;
   userId?: string;
   cursor?: string;
   limit?: number;
   sort?: PublicAdsListSort;
+  sortBy?: AdsSearchSortBy;
   /** Фильтры листинга — имена согласованы с `memory-bank/backend-handoff-search-ads-query-2026-04-10.md` (camelCase). */
   minPrice?: number;
   maxPrice?: number;
@@ -227,6 +230,7 @@ export type GetAdsParams = {
  */
 export function buildCursorAdsQueryParams(params: GetAdsParams): Record<string, string | number | boolean> {
   const q: Record<string, string | number | boolean> = {};
+  if (params.query != null && params.query.trim() !== '') q.query = params.query.trim();
   if (params.categoryId != null && params.categoryId !== '') q.categoryId = params.categoryId;
   if (params.userId != null && params.userId !== '') q.userId = params.userId;
   if (params.cursor != null && params.cursor !== '') q.cursor = params.cursor;
@@ -235,6 +239,46 @@ export function buildCursorAdsQueryParams(params: GetAdsParams): Record<string, 
   if (params.minPrice != null && Number.isFinite(params.minPrice)) q.minPrice = params.minPrice;
   if (params.maxPrice != null && Number.isFinite(params.maxPrice)) q.maxPrice = params.maxPrice;
   if (params.location != null && params.location.trim() !== '') q.location = params.location.trim();
+  if (params.condition != null && params.condition !== 'any') q.condition = params.condition;
+  if (params.exchangeOnly === true) q.exchangeOnly = true;
+  if (params.ratingFrom != null && Number.isFinite(params.ratingFrom)) q.ratingFrom = params.ratingFrom;
+  if (params.ratingTo != null && Number.isFinite(params.ratingTo)) q.ratingTo = params.ratingTo;
+  if (params.lat != null && Number.isFinite(params.lat)) q.lat = params.lat;
+  if (params.lng != null && Number.isFinite(params.lng)) q.lng = params.lng;
+  if (params.radiusKm != null && Number.isFinite(params.radiusKm)) q.radiusKm = params.radiusKm;
+  return q;
+}
+
+function mapLegacyPublicSortToSearchSortBy(sort?: PublicAdsListSort): AdsSearchSortBy | undefined {
+  switch (sort) {
+    case 'date_desc':
+      return 'createdAt:desc';
+    case 'date_asc':
+      return 'createdAt:asc';
+    case 'views_desc':
+      return 'views:desc';
+    default:
+      return undefined;
+  }
+}
+
+/**
+ * `/ads/search` на backend принимает page/perPage + sortBy.
+ * Для совместимости используем cursor как номер страницы (1-based string).
+ */
+export function buildSearchAdsQueryParams(params: GetAdsParams): Record<string, string | number | boolean> {
+  const q: Record<string, string | number | boolean> = {};
+  if (params.query != null && params.query.trim() !== '') q.query = params.query.trim();
+  if (params.categoryId != null && params.categoryId !== '') q.categoryId = params.categoryId;
+  if (params.userId != null && params.userId !== '') q.userId = params.userId;
+  if (params.limit != null && Number.isFinite(params.limit)) q.perPage = Math.max(1, Math.floor(params.limit));
+  const rawPage = Number(params.cursor);
+  q.page = Number.isFinite(rawPage) && rawPage >= 1 ? Math.floor(rawPage) : 1;
+  q.sortBy = params.sortBy ?? mapLegacyPublicSortToSearchSortBy(params.sort) ?? 'views:desc';
+
+  if (params.minPrice != null && Number.isFinite(params.minPrice)) q.minPrice = params.minPrice;
+  if (params.maxPrice != null && Number.isFinite(params.maxPrice)) q.maxPrice = params.maxPrice;
+  if (params.location != null && params.location.trim() !== '') q.region = params.location.trim();
   if (params.condition != null && params.condition !== 'any') q.condition = params.condition;
   if (params.exchangeOnly === true) q.exchangeOnly = true;
   if (params.ratingFrom != null && Number.isFinite(params.ratingFrom)) q.ratingFrom = params.ratingFrom;
@@ -322,9 +366,22 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
     const data = (rawList as unknown[])
       .map((row) => normalizeAdListItemDto(row))
       .filter((v: AdListItemDto | null): v is AdListItemDto => v != null);
-    const nextCursor = typeof x.nextCursor === 'string' ? x.nextCursor : null;
-    const hasMore = typeof x.hasMore === 'boolean' ? x.hasMore : Boolean(nextCursor);
-    return { data, nextCursor, hasMore };
+    const nextCursorFromCursor = typeof x.nextCursor === 'string' ? x.nextCursor : null;
+    const hasMoreFromCursor = typeof x.hasMore === 'boolean' ? x.hasMore : Boolean(nextCursorFromCursor);
+    if (hasMoreFromCursor || nextCursorFromCursor != null) {
+      return { data, nextCursor: nextCursorFromCursor, hasMore: hasMoreFromCursor };
+    }
+
+    const page = typeof x.page === 'number' ? x.page : Number(x.page);
+    const perPage = typeof x.perPage === 'number' ? x.perPage : Number(x.perPage);
+    const total = typeof x.total === 'number' ? x.total : Number(x.total);
+    const hasPageMeta = Number.isFinite(page) && Number.isFinite(perPage) && Number.isFinite(total);
+    if (hasPageMeta) {
+      const nextPage = Math.floor(page) + 1;
+      const hasMore = Math.floor(page) * Math.floor(perPage) < Math.floor(total);
+      return { data, nextCursor: hasMore ? String(nextPage) : null, hasMore };
+    }
+    return { data, nextCursor: null, hasMore: false };
   }
 
   async function getAds(params: GetAdsParams = {}): Promise<AdsCursorPaginationResponseDto> {
@@ -336,7 +393,7 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
   }
 
   async function searchAds(params: GetAdsParams = {}): Promise<AdsCursorPaginationResponseDto> {
-    const query = buildCursorAdsQueryParams(params);
+    const query = buildSearchAdsQueryParams(params);
     if (shouldLog) logger.info('ads.search.request', redactFields({ queryKeys: Object.keys(query) }));
     const resp = await publicHttp.get(getSearchAdsPath(), { params: query });
     if (shouldLog)

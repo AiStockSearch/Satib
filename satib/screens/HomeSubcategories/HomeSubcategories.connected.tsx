@@ -1,41 +1,42 @@
 import type { NavigationProp } from '@react-navigation/native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import React, { useCallback } from 'react';
-import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
+import React, { useCallback } from 'react';
+import { Keyboard, StyleSheet, View } from 'react-native';
 
 import { buildSearchAdsFilterParamsFromNormalizedQuery } from '@/api/ads';
+import { useNotificationUnreadCountQuery } from '@/api/notification';
+import {
+  SORT_SURFACE_OPTION_TEST_ID_PREFIX,
+  withHomeSubcategoriesSortRowIcons
+} from '@/components/Feature/sort';
+import { SortingModalConnected } from '@/components/Modal/SortingModal';
+import { APP_ROUTER } from '@/constants/ROUTER';
+import { useSearch } from '@/core/react/contexts/SearchContext';
+import { useHomeRecommendationsFavoriteControls } from '@/features/favorites';
 import {
   mergeSearchAdsFilterParamsWithUserLocationPreference,
   readUserAdLocationPreference,
 } from '@/features/userAdLocationPreference';
-import {
-  HOME_SUBCATEGORIES_FEED_SORT_ID,
-  SORT_SURFACE_OPTION_TEST_ID_PREFIX,
-  withHomeSubcategoriesSortRowIcons,
-} from '@/components/Feature/sort';
-import type { AppRestyleTheme } from '@/theme';
-import { SortingModalConnected } from '@/components/Modal/SortingModal';
-import { useSearch } from '@/core/react/contexts/SearchContext';
-import { useNotificationUnreadCountQuery } from '@/api/notification';
-import { useHomeRecommendationsFavoriteControls } from '@/features/favorites';
-import { APP_ROUTER } from '@/constants/ROUTER';
-import type { AppStackParamList, HomeStackParamList } from '@/navigation/types';
+import { NavigateToHomeSearchOrFiltersOptions, navigateToHomeSearchOrFilters } from '@/navigation/navigateToHomeSearchOrFilters';
 import { navigateToMenuHome } from '@/navigation/navigateToMenuHome';
+import type { AppStackParamList, HomeStackParamList } from '@/navigation/types';
+import type { AppRestyleTheme } from '@/theme';
+import { pickNormalizedSearchQueryForParentListing } from '@/utils/pickNormalizedSearchQueryForParentListing';
 import { HomeSubcategoriesView } from './HomeSubcategories.screen';
 import { isHomeSubcategoriesSortAppliedToQuery } from './data/isHomeSubcategoriesSortAppliedToQuery';
-import { pickNormalizedSearchQueryForParentListing } from '@/utils/pickNormalizedSearchQueryForParentListing';
 
+import { HomeGlobalEmptyState } from '@/components/Organisms/HomeGlobalEmptyState';
+import { t } from '@lingui/macro';
+import { useLingui } from '@lingui/react';
+import { HomeBlocksStatusMap } from './HomeSubcategories.types';
 import {
   useHomeBackendViewModel,
   useHomeCustomText,
   useHomeHeaderActions,
   useHomeNavigationHandlers,
 } from './hooks';
-import { HomeGlobalEmptyState } from '@/components/Organisms/HomeGlobalEmptyState';
-import { t } from '@lingui/macro';
-import { useLingui } from '@lingui/react';
 
 const HOME_SUBCATEGORIES_SORT_OPTION_TEST_ID_PREFIX =
   SORT_SURFACE_OPTION_TEST_ID_PREFIX['home-subcategories-feed'];
@@ -46,14 +47,48 @@ const HOME_SUBCATEGORIES_SORT_MODAL_CLOSE_TEST_ID = `${HOME_SUBCATEGORIES_SORT_O
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'HomeSubcategories'>;
 
+
+export const useHomeSearchEffect = (categoryId: string | undefined, subcategoriesSectionTitle: string | undefined) => {
+  const [searchQuery, setSearchQuery] = React.useState<string | undefined>('');
+  const navigation = useNavigation<NavigationProp<AppStackParamList>>();
+
+  useFocusEffect(
+    React.useCallback(() => {
+      setSearchQuery('');
+    }, [])
+  )
+
+  const navigateToHomeSearch = React.useCallback((value: string) => {
+    let data: NavigateToHomeSearchOrFiltersOptions = {
+      searchQuery: value,
+    }
+    if (categoryId) {
+      data['initialCategoryId'] = categoryId;
+    }
+    if (subcategoriesSectionTitle) {
+      data['initialCategoryLabel'] = subcategoriesSectionTitle;
+    }
+    Keyboard.dismiss();
+    navigateToHomeSearchOrFilters(navigation, data);
+
+  }, [navigation, searchQuery])
+
+  return {
+    searchQuery,
+    setSearchQuery,
+    navigateToHomeSearch,
+  }
+}
+
+
 export function HomeSubcategoriesConnectedScreen({ navigation, route }: Props) {
   const appNavigation = useNavigation<NavigationProp<AppStackParamList>>();
   const theme = useTheme<AppRestyleTheme>();
-  const [searchQuery, setSearchQuery] = React.useState('');
   const [sortModalVisible, setSortModalVisible] = React.useState(false);
   const [selectedSortId, setSelectedSortId] = React.useState<string | null>(null);
   const customText = useHomeCustomText();
   const { searchQueries } = useSearch();
+
 
   const sortModalOptionsWithIcons = React.useMemo(
     () =>
@@ -66,6 +101,9 @@ export function HomeSubcategoriesConnectedScreen({ navigation, route }: Props) {
   const categoryId = route.params?.categoryId?.trim() ?? '';
   const routeTitle = route.params?.title?.trim() ?? '';
   const subcategoriesSectionTitle = routeTitle.length > 0 ? routeTitle : customText.vmCopy.title;
+  const { searchQuery,
+    setSearchQuery,
+    navigateToHomeSearch } = useHomeSearchEffect(categoryId, subcategoriesSectionTitle);
 
   const [locationPrefEpoch, setLocationPrefEpoch] = React.useState(0);
   useFocusEffect(
@@ -152,7 +190,7 @@ export function HomeSubcategoriesConnectedScreen({ navigation, route }: Props) {
   }, []);
 
   const onSelectSortOption = React.useCallback((sortId: string) => {
-    setSelectedSortId(sortId === HOME_SUBCATEGORIES_FEED_SORT_ID.RESET ? null : sortId);
+    setSelectedSortId(sortId);
     setSortModalVisible(false);
   }, []);
 
@@ -171,12 +209,13 @@ export function HomeSubcategoriesConnectedScreen({ navigation, route }: Props) {
         onPressBack={onPressBack}
         searchQuery={searchQuery}
         onChangeSearchQuery={setSearchQuery}
+        onSubmitSearchQuery={navigateToHomeSearch}
         copy={customText.screenCopy}
         isInitialLoading={isInitialLoading}
         isRefreshing={!isInitialLoading && isFetching}
         isAllEmpty={isAllEmpty}
         overlayBackAction={overlayBackAction}
-        status={status}
+        status={status as HomeBlocksStatusMap}
         canLoadMoreRecommendations={canLoadMoreRecommendations}
         onLoadMoreRecommendations={onLoadMoreRecommendations}
         onRetryAll={onRetryAll}

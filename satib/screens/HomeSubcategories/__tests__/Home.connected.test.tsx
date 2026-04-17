@@ -377,7 +377,7 @@ describe('HomeSubcategoriesEntryScreen (HomeSubcategories.connected)', () => {
     expect(queryByTestId('home-subcategories-block-accordion')).toBeNull();
   });
 
-  it('search menu opens MenuHome', () => {
+  it('search menu opens HomeSearch and preserves category context', () => {
     const homeNav = makeHomeNavigation();
 
     const { getByTestId } = renderWithProviders(
@@ -385,7 +385,10 @@ describe('HomeSubcategoriesEntryScreen (HomeSubcategories.connected)', () => {
     );
 
     fireEvent.press(getByTestId('home-subcategories-search-menu'));
-    expect(navigateToMenuHome).toHaveBeenCalledTimes(1);
+    expect(homeNav.navigate).toHaveBeenCalledWith('HomeSearch', {
+      initialCategoryId: 'hub-cat',
+      initialCategoryLabel: 'Услуги',
+    });
   });
 
   it('filters toolbar navigates to CategoryFilters with route category id and title', () => {

@@ -12285,5 +12285,41 @@
     ],
     "translation": "Яндекс.Карты недоступны без ключа — показана запасная карта.",
     "obsolete": true
+  },
+  "BB/SsW": {
+    "translation": "Начните поиск",
+    "message": "Начните поиск",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/HomeSearch/HomeSearch.connected.tsx",
+        144
+      ]
+    ]
+  },
+  "Lyg4Pu": {
+    "translation": "Введите запрос и нажмите поиск, чтобы увидеть объявления",
+    "message": "Введите запрос и нажмите поиск, чтобы увидеть объявления",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/HomeSearch/HomeSearch.connected.tsx",
+        145
+      ]
+    ]
+  },
+  "b/lNip": {
+    "translation": "Попробуйте изменить запрос или сбросить фильтры",
+    "message": "Попробуйте изменить запрос или сбросить фильтры",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/HomeSearch/HomeSearch.connected.tsx",
+        147
+      ]
+    ]
   }
 }

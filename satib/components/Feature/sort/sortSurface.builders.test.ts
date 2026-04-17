@@ -19,16 +19,20 @@ describe('sortSurface.builders', () => {
     const opts = buildHomeSubcategoriesSortChoiceOptions({
       dateDesc: 'A',
       dateAsc: 'B',
-      popular: 'C',
-      reset: 'D',
+      priceAsc: 'C',
+      priceDesc: 'D',
+      popular: 'E',
+      reset: 'F',
     });
     expect(opts.map((o) => o.id)).toEqual([
       HOME_SUBCATEGORIES_FEED_SORT_ID.DATE_DESC,
       HOME_SUBCATEGORIES_FEED_SORT_ID.DATE_ASC,
+      HOME_SUBCATEGORIES_FEED_SORT_ID.PRICE_ASC,
+      HOME_SUBCATEGORIES_FEED_SORT_ID.PRICE_DESC,
       HOME_SUBCATEGORIES_FEED_SORT_ID.POPULAR,
       HOME_SUBCATEGORIES_FEED_SORT_ID.RESET,
     ]);
-    expect(opts.map((o) => o.label)).toEqual(['A', 'B', 'C', 'D']);
+    expect(opts.map((o) => o.label)).toEqual(['A', 'B', 'C', 'D', 'E', 'F']);
   });
 
   it('buildAdvertisementCatalogSortChoiceOptions preserves ids and order', () => {
