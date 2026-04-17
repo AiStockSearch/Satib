@@ -106,7 +106,7 @@ export const ListingDetailsAskCompose = memo(function ListingDetailsAskCompose({
             onPress={() => void handleQuickQuestion(item)}
             testID={`listing-quick-question-${index}`}
           >
-            <Typography variant='caption' style={styles.quickQuestionText}>{item}</Typography>
+            <Typography weight='semibold' style={styles.quickQuestionText}>{item}</Typography>
           </Pressable>
         ))}
       </View>

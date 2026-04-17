@@ -6,7 +6,7 @@ import { CtaButton } from '@/components/Molecules/CtaButton';
 import { WarningIcon } from '@/components/Modal/assets/icons/WarningIcon';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
-import { ms } from '@/utils/scale';
+import { ms, vs } from '@/utils/scale';
 import { ModalWrapper } from '@/wrapper/Modal';
 
 import { createStatusModalStyles } from './StatusModal.styles';
@@ -180,6 +180,7 @@ export function StatusModalScreen({
             {detailsText}
           </Typography>
         ) : null}
+        <View style={{gap:vs(10)}}>
         <CtaButton
           label={buttonLabel}
           fullWidth={true}
@@ -187,17 +188,18 @@ export function StatusModalScreen({
           variant={primaryButtonVariant}
           size='s'
           testID={`${testIDPrefix}-button`}
-        />
+          />
         {secondaryButtonLabel && onSecondaryPress ? (
           <CtaButton
-            label={secondaryButtonLabel}
-            fullWidth={true}
-            onPress={onSecondaryPress}
-            variant='modalSecondary'
-            size='s'
-            testID={`${testIDPrefix}-secondary-button`}
+          label={secondaryButtonLabel}
+          fullWidth={true}
+          onPress={onSecondaryPress}
+          variant='modalSecondary'
+          size='s'
+          testID={`${testIDPrefix}-secondary-button`}
           />
         ) : null}
+        </View>
       </View>
     </ModalWrapper>
   );

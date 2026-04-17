@@ -37,7 +37,7 @@ export function createCreateReviewModalStyles(colors: AppRestyleTheme['colors'])
     starGlyphOn: {
       fontSize: ms(32),
       lineHeight: ms(36),
-      color: colors.profileRatingStarFilled,
+      color: '#F4C430',
       textAlign: 'center',
     },
     starGlyphOff: {

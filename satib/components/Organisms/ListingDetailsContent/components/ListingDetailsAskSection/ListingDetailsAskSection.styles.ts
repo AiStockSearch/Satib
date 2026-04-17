@@ -52,7 +52,7 @@ export function createListingDetailsAskComposeStyles(theme: AppRestyleTheme['col
       paddingVertical: vs(6),
     },
     quickQuestionChipPressed: { opacity: 0.88 },
-    quickQuestionText: { color: theme.listingDetailsQuickChipLabel },
+    quickQuestionText: { color: theme.listingDetailsQuickChipLabel, fontSize: 14,letterSpacing:0.24, lineHeight: vs(16) },
   });
 }
 
