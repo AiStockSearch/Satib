@@ -12,6 +12,7 @@ import type { AppRestyleTheme } from '@/theme/restyleTheme';
 import { s, vs } from '@/utils/scale';
 
 import type { OurCompanyHandlers, OurCompanyViewModel } from '../OurCompany.types';
+import { AppHeader } from '@/wrapper/AppHeader';
 
 export type OurCompanyContentProps = {
   vm: OurCompanyViewModel;
@@ -36,31 +37,26 @@ export const OurCompanyContent = memo(function OurCompanyContent({
     <ScrollView
       bounces={false}
       nestedScrollEnabled
-      contentContainerStyle={[styles.contentContainer, themed.scrollCanvas, { paddingTop: insets.top }]}
+      contentContainerStyle={[styles.contentContainer, themed.scrollCanvas]}
       showsVerticalScrollIndicator={false}
     >
-      <View style={styles.headerRow} testID='our-company-header'>
-        <Pressable
-          testID='our-company-back-button'
-          accessibilityRole='button'
-          accessibilityLabel='Назад'
-          hitSlop={10}
-          onPress={onPressBack}
-          style={[styles.backButton, themed.backButton]}
-        >
-          <SymbolView
-            name={{ ios: 'chevron.left', android: 'arrow_back', web: 'arrow_back' }}
-            size={20}
-            tintColor={colors.foregroundRegular}
-          />
-        </Pressable>
-      </View>
 
-      <MarketingRequisitesBlock
-        title={vm.requisitesTitle}
-        rows={vm.requisitesRows}
-        testID='our-company-requisites-block'
+      <AppHeader
+        title={''}
+        goBack={true}
+        canGoBack={true}
+        onPressBack={onPressBack}
+        backgroundColor='#ffffff'
+        actionGlyphTint='#000000'
       />
+
+      <View style={{ backgroundColor: '#ffffff',paddingBottom: vs(30) }}>
+        <MarketingRequisitesBlock
+          title={vm.requisitesTitle}
+          rows={vm.requisitesRows}
+          testID='our-company-requisites-block'
+        />
+      </View>
       {/* <View style={styles.mapWrap}>
         <MarketingMapBlock
           caption={vm.mapCaption}

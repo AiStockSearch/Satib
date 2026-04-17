@@ -1,4 +1,3 @@
-import React from 'react';
 
 import type { PolicyHandlers, PolicyViewModel } from './Policy.types';
 import { PolicyContent } from './components/PolicyContent';

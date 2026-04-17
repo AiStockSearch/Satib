@@ -11,6 +11,7 @@ import type { AppRestyleTheme } from '@/theme/restyleTheme';
 import { s, vs } from '@/utils/scale';
 
 import type { PolicyHandlers, PolicyViewModel } from '../Policy.types';
+import { AppHeader } from '@/wrapper/AppHeader';
 
 type PolicyContentProps = {
   vm: PolicyViewModel;
@@ -62,7 +63,7 @@ export const PolicyContent = memo(function PolicyContent({
   const themed = useMemo(
     () =>
       StyleSheet.create({
-        scrollCanvas: { backgroundColor: colors.backgroundRegular },
+        scrollCanvas: { backgroundColor: '#ffffff' },
         backButton: { backgroundColor: colors.staticInfoBackButtonBg },
         contactLink: { color: colors.staticInfoLink },
       }),
@@ -73,24 +74,16 @@ export const PolicyContent = memo(function PolicyContent({
     <ScrollView
       bounces={false}
       showsVerticalScrollIndicator={false}
-      contentContainerStyle={[styles.contentContainer, themed.scrollCanvas, { paddingTop: insets.top }]}
+      contentContainerStyle={[styles.contentContainer, themed.scrollCanvas,]}
     >
-      <View style={styles.headerRow}>
-        <Pressable
-          accessibilityRole='button'
-          testID='policy-back-button'
-          hitSlop={10}
-          onPress={onPressBack}
-          style={[styles.backButton, themed.backButton]}
-        >
-          <SymbolView
-            name={{ ios: 'chevron.left', android: 'arrow_back', web: 'arrow_back' }}
-            size={20}
-            tintColor={colors.foregroundRegular}
-          />
-        </Pressable>
-      </View>
-
+      <AppHeader
+        title={vm.title}
+        goBack={true}
+        canGoBack={true}
+        onPressBack={onPressBack}
+        backgroundColor='#ffffff'
+        actionGlyphTint='#000000'
+      />
       <View style={styles.body}>
         <Typography testID='policy-title' variant='h1' weight='semibold' style={styles.title}>
           {vm.title}

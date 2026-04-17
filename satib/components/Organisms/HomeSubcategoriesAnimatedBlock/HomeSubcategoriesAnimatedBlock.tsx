@@ -64,7 +64,7 @@ export function HomeSubcategoriesAnimatedBlock({
   return (
     <View
       testID={testID}
-      style={[styles.container, { height: applied.height, marginTop: applied.marginTop }]}
+      style={[styles.container, { height: applied.height }]}
     >
       {status.isLoading ? (
         <HomeBlockLoadingState

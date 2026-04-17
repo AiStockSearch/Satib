@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native';
 import { SUBCATEGORIES_CARD_HEIGHT } from '@/components/Organisms/HomeSubcategoriesHorizontalGridCarousel/HomeSubcategoriesHorizontalGridCarousel.utils';
 import { FONT_FAMILY } from '@/constants/fontFamily';
 import type { AppRestyleTheme } from '@/theme';
-import { ms } from '@/utils/scale';
+import { ms, vs } from '@/utils/scale';
 
 export type HomeSubcategoryCardThemeColors = Pick<
   AppRestyleTheme['colors'],
@@ -30,7 +30,7 @@ export const homeSubcategoryCardStaticStyles = StyleSheet.create({
     left: 0,
     right: 0,
     top: 0,
-    height: ms(48),
+    minHeight: ms(48),
     zIndex: 0,
   },
   label: {
@@ -39,6 +39,7 @@ export const homeSubcategoryCardStaticStyles = StyleSheet.create({
     right: ms(26),
     top: ms(5),
     zIndex: 1,
+    width:vs(100),
     fontSize: ms(14),
     lineHeight: ms(20),
     fontWeight: '700',
@@ -51,12 +52,12 @@ export const homeSubcategoryCardStaticStyles = StyleSheet.create({
   },
   imageBackdrop: {
     position: 'absolute',
-    bottom: -20,
+    bottom: -10,
     right: 0,
-    zIndex: -2,
+    zIndex: 0,
   },
   image: {
-    width:140,
+    width:110,
     height:110,
     overflow: 'hidden',
   },

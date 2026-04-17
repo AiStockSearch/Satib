@@ -14,6 +14,7 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import { linguiMemoDeps } from '@/i18n/linguiMemoDeps';
 import type {
   AppStackParamList,
+  ChatStackParamList,
   MenuStackParamList,
   PlaceholderFeatureKey,
 } from '@/navigation/types';
@@ -122,6 +123,28 @@ export const MenuHomeScreen = memo(function MenuHomeScreen() {
     []
   );
 
+  const goToChatRoute = useCallback(
+    <T extends keyof ChatStackParamList>(routeName: T, params?: ChatStackParamList[T]) => {
+      uiLogInfo('ui.action', {
+        actionId: 'menu_home.chat_route.navigate',
+        screen: 'MenuHome',
+        target: 'MenuRow',
+        routeName: String(routeName),
+      });
+      if (!rootNavigationRef.isReady()) return;
+      rootNavigationRef.dispatch(
+        CommonActions.navigate('App', {
+          screen: APP_ROUTER.Chats,
+          params: {
+            screen: routeName as never,
+            params: params as never,
+          },
+        })
+      );
+    },
+    []
+  );
+
   const onPressBack = useCallback(() => {
     uiLogInfo('ui.action', {
       actionId: 'menu_home.back.press',
@@ -182,12 +205,12 @@ export const MenuHomeScreen = memo(function MenuHomeScreen() {
       {
         id: 'menu-help',
         label: i18n._(t`Помощь`),
-        onPress: () => goToPlaceholder('help', i18n._(t`Помощь`)),
+        onPress: () => goToChatRoute(APP_ROUTER.Faq as never),
       },
       {
         id: 'menu-support',
         label: i18n._(t`Служба поддержки`),
-        onPress: () => goToPlaceholder('support', i18n._(t`Служба поддержки`)),
+        onPress: () => goToChatRoute(APP_ROUTER.Help as never),
       },
     ];
 
@@ -198,7 +221,7 @@ export const MenuHomeScreen = memo(function MenuHomeScreen() {
     ];
 
     return blocks;
-  }, [goToAppRoute, goToPlaceholder, navigation, locale, ...linguiMemoDeps(i18n)]);
+  }, [goToAppRoute, goToChatRoute, goToPlaceholder, navigation, locale, ...linguiMemoDeps(i18n)]);
   /* eslint-enable lingui/no-unlocalized-strings */
 
   return (

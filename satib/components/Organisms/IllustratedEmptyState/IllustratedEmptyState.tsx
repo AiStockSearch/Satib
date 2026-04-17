@@ -38,10 +38,10 @@ export const IllustratedEmptyState = memo(function IllustratedEmptyState({
         )
       ) : null}
 
-      <Typography variant='t' weight='bold' style={[styles.title, themed.title]}>
+      <Typography weight='bold' style={[styles.title, themed.title]}>
         {title}
       </Typography>
-      <Typography variant='caption' weight='regular' style={[styles.subtitle, themed.subtitle]}>
+      <Typography weight='regular' style={[styles.subtitle, themed.subtitle]}>
         {subtitle}
       </Typography>
     </View>
@@ -71,9 +71,13 @@ const styles = StyleSheet.create({
   title: {
     textAlign: 'center',
     marginBottom: vs(8),
+    fontSize: ms(14),
+    lineHeight: vs(15),
   },
   subtitle: {
     textAlign: 'center',
     maxWidth: s(220),
+    fontSize: ms(14),
+    lineHeight: vs(15),
   },
 });

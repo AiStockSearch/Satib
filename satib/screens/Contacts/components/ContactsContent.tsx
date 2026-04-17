@@ -9,9 +9,10 @@ import { LegalFooter } from '@/components/Organisms/LegalFooter';
 import { MarketingContactsBlock } from '@/components/Organisms/Marketing/MarketingContactsBlock';
 import { MarketingMapBlock } from '@/components/Organisms/Marketing/MarketingMapBlock';
 import type { AppRestyleTheme } from '@/theme/restyleTheme';
-import { s, vs } from '@/utils/scale';
+import { s, vs, ms } from '@/utils/scale';
 
 import type { ContactsHandlers, ContactsViewModel } from '../Contacts.types';
+import { AppHeader } from '@/wrapper/AppHeader';
 
 export type ContactsContentProps = {
   vm: ContactsViewModel;
@@ -28,35 +29,30 @@ export const ContactsContent = memo(function ContactsContent({
   const themed = useMemo(
     () =>
       StyleSheet.create({
-        scrollCanvas: { backgroundColor: colors.backgroundRegular },
+        scrollCanvas: { backgroundColor: '#ffffff' },
         backButton: { backgroundColor: colors.staticInfoBackButtonBg },
       }),
     [colors]
   );
 
   return (
+    <>
+      <AppHeader
+        title={''}
+        goBack={true}
+        canGoBack={true}
+        onPressBack={onPressBack}
+        backgroundColor='#ffffff'
+        actionGlyphTint='#000000'
+      />
     <ScrollView
       bounces={false}
       nestedScrollEnabled
-      contentContainerStyle={[styles.contentContainer, themed.scrollCanvas, { paddingTop: insets.top }]}
+      contentContainerStyle={[styles.contentContainer, themed.scrollCanvas]}
       showsVerticalScrollIndicator={false}
     >
-      <View style={styles.headerRow}>
-        <Pressable
-          accessibilityRole='button'
-          hitSlop={10}
-          onPress={onPressBack}
-          style={[styles.backButton, themed.backButton]}
-          testID='contacts-back'
-        >
-          <SymbolView
-            name={{ ios: 'chevron.left', android: 'arrow_back', web: 'arrow_back' }}
-            size={20}
-            tintColor={colors.foregroundRegular}
-          />
-        </Pressable>
-      </View>
 
+<View style={{margin:vs(16),backgroundColor: '#ededed',borderRadius: ms(16)}}>
       <MarketingContactsBlock
         title={vm.contacts.title}
         subtitle={vm.contacts.subtitle}
@@ -64,7 +60,9 @@ export const ContactsContent = memo(function ContactsContent({
         items={vm.contacts.items}
         onPressCta={onPressContactCta}
         handlePressRow={onPressContactRow}
-      />
+        />
+
+        </View>
 
       {/* <View style={styles.mapWrap}>
         <MarketingMapBlock
@@ -77,6 +75,7 @@ export const ContactsContent = memo(function ContactsContent({
 
       <LegalFooter />
     </ScrollView>
+    </>
   );
 });
 

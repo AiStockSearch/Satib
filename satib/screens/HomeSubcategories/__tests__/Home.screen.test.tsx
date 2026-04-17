@@ -162,6 +162,7 @@ function renderHomeView(
           sortToolbarActive={overrides.sortToolbarActive ?? false}
           onPressSortToolbar={overrides.onPressSortToolbar ?? jest.fn()}
           onPressFiltersToolbar={overrides.onPressFiltersToolbar ?? jest.fn()}
+          onPressShowOnMap={overrides.onPressShowOnMap ?? jest.fn()}
           onPressBack={overrides.onPressBack ?? jest.fn()}
           searchQuery={overrides.searchQuery ?? ''}
           onChangeSearchQuery={overrides.onChangeSearchQuery ?? jest.fn()}

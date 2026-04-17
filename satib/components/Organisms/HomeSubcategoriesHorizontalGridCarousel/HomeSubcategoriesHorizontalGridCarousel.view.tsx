@@ -2,6 +2,7 @@ import React, { memo } from 'react';
 import type { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { s } from '@/utils/scale';
 import { HomeSubcategoriesCarouselDots } from '@/components/Molecules/HomeSubcategoriesCarouselDots';
 import { HomeSubcategoriesCarouselPage } from '@/components/Molecules/HomeSubcategoriesCarouselPage';
 import type { HomeCategory } from '@/screens/Home/Home.types';
@@ -61,5 +62,6 @@ const styles = StyleSheet.create({
   },
   pagesContent: {
     paddingBottom: 2,
+    paddingHorizontal: s(10),
   },
 });

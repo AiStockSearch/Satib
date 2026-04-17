@@ -13,7 +13,7 @@ import type { AppStackParamList } from '@/navigation/types';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { NOT_FOUND_FOOTER_LINKS } from '@/constants/NotFoundFooterLinks';
 import type { AppRestyleTheme } from '@/theme';
-import { s, vs } from '@/utils/scale';
+import { s, vs, ms } from '@/utils/scale';
 
 function createLegalFooterStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
@@ -26,7 +26,8 @@ function createLegalFooterStyles(colors: AppRestyleTheme['colors']) {
     },
     footerText: {
       color: colors.legalFooterBodyText,
-      lineHeight: vs(14),
+      lineHeight: vs(15),
+      fontSize: ms(14),
     },
     footerTextParagraph: {
       marginTop: vs(10),
@@ -34,6 +35,8 @@ function createLegalFooterStyles(colors: AppRestyleTheme['colors']) {
     footerLink: {
       textDecorationLine: 'underline',
       color: colors.legalFooterLinkText,
+      lineHeight: vs(15),
+      fontSize: ms(14),
     },
     socialRow: {
       position: 'absolute',
@@ -67,16 +70,16 @@ export function LegalFooter() {
     <View style={styles.footer}>
       <View style={{ gap: vs(14) }}>
         <View>
-          <Typography variant='caption' weight='regular' family='inter' style={styles.footerText}>
+          <Typography  weight='regular' family='inter' style={styles.footerText}>
             <Trans>Satib — онлайн-платформа объявлений.</Trans>
           </Typography>
-          <Typography variant='caption' weight='regular' family='inter' style={styles.footerText}>
+          <Typography  weight='regular' family='inter' style={styles.footerText}>
             <Trans>© Satib, 2026. Все права защищены.</Trans>
           </Typography>
         </View>
 
         <Typography
-          variant='caption'
+          
           weight='regular'
           family='inter'
           style={[styles.footerText, styles.footerTextParagraph]}
@@ -84,7 +87,7 @@ export function LegalFooter() {
           <Trans>Используя сервис Satib, вы принимаете условия </Trans>
           <Typography
             onPress={onPressUserAgreement}
-            variant='caption'
+            
             weight='regular'
             family='inter'
             style={styles.footerLink}
@@ -94,7 +97,7 @@ export function LegalFooter() {
           <Trans> и </Trans>
           <Typography
             onPress={onPressPrivacyPolicy}
-            variant='caption'
+            
             weight='regular'
             family='inter'
             style={styles.footerLink}
@@ -103,13 +106,13 @@ export function LegalFooter() {
           </Typography>
         </Typography>
 
-        <Typography variant='caption' weight='regular' family='inter' style={styles.footerText}>
+        <Typography  weight='regular' family='inter' style={styles.footerText}>
           <Trans>
             Размещая объявления и оплачивая услуги на платформе Satib, пользователь принимает{' '}
           </Trans>
           <Typography
             onPress={onPressPublicOffer}
-            variant='caption'
+            
             weight='regular'
             family='inter'
             style={styles.footerLink}
@@ -118,7 +121,7 @@ export function LegalFooter() {
           </Typography>
         </Typography>
 
-        <Typography variant='caption' weight='regular' family='inter' style={styles.footerText}>
+        <Typography  weight='regular' family='inter' style={styles.footerText}>
           <Trans>Satib использует рекомендательные технологии для улучшения качества сервиса</Trans>
         </Typography>
       </View>

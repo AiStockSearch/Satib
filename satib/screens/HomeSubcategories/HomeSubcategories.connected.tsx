@@ -159,6 +159,27 @@ export function HomeSubcategoriesConnectedScreen({ navigation, route }: Props) {
     });
   }, [navigation, categoryId, subcategoriesSectionTitle]);
 
+  const showOnMapParams = React.useMemo(() => {
+    const locationLabel = listFilterParams.location?.trim();
+    const cityLabel = locationLabel?.includes(',') ? locationLabel.split(',')[0]?.trim() : locationLabel;
+    const activeFilterCount =
+      Object.values(listFilterParams).filter((value) => value !== undefined && value !== null && value !== '').length +
+      (selectedSortId ? 1 : 0);
+
+    return {
+      source: 'webview' as const,
+      initialAddress: locationLabel || undefined,
+      initialLat: listFilterParams.lat,
+      initialLng: listFilterParams.lng,
+      cityLabel: cityLabel || undefined,
+      activeFiltersCount: activeFilterCount > 0 ? activeFilterCount : undefined,
+    };
+  }, [listFilterParams, selectedSortId]);
+
+  const onPressShowOnMap = React.useCallback(() => {
+    navigation.navigate(APP_ROUTER.CategoryFiltersMapPicker, showOnMapParams);
+  }, [navigation, showOnMapParams]);
+
   const appHeaderRightActions = useHomeHeaderActions({
     unreadCount: unreadQuery.data?.count ?? 0,
     onPressNotifications,
@@ -206,6 +227,7 @@ export function HomeSubcategoriesConnectedScreen({ navigation, route }: Props) {
         sortToolbarActive={sortToolbarActive}
         onPressSortToolbar={onPressSortToolbar}
         onPressFiltersToolbar={onPressFiltersToolbar}
+        onPressShowOnMap={onPressShowOnMap}
         onPressBack={onPressBack}
         searchQuery={searchQuery}
         onChangeSearchQuery={setSearchQuery}

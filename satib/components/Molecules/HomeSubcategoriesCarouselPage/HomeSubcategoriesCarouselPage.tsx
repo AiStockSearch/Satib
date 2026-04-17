@@ -20,7 +20,7 @@ export const HomeSubcategoriesCarouselPage = memo(function HomeSubcategoriesCaro
 }: HomeSubcategoriesCarouselPageProps) {
   const [row0, row1] = splitPageIntoRows(pageItems);
   const rows: HomeCategory[][] = [row0, row1];
-  const cardWidth = s(140);
+  const cardWidth = s(160);
 
   return (
     <View style={[styles.page]}>

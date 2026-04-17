@@ -30,6 +30,7 @@ export function HomeSubcategoriesView({
   sortToolbarActive,
   onPressSortToolbar,
   onPressFiltersToolbar,
+  onPressShowOnMap,
   onPressBack,
   searchQuery,
   onChangeSearchQuery,
@@ -78,11 +79,6 @@ export function HomeSubcategoriesView({
       createHomeBlocksRenderers({
         vm,
         status,
-        navigation: { goBack: onPressBack },
-        subcategoriesHeaderChrome: {
-          backIconTint: theme.colors.foregroundRegular,
-          titleColor: theme.colors.foregroundRegular,
-        },
         subcategoriesSectionTitle,
         subcategoriesToolbarCopy,
         recommendationsEmptyCopy: {
@@ -91,6 +87,7 @@ export function HomeSubcategoriesView({
         },
         onPressCategory,
         onPressItem,
+        onPressShowOnMap,
         onPressSortToolbar,
         onPressFiltersToolbar,
         sortToolbarActive,
@@ -100,17 +97,16 @@ export function HomeSubcategoriesView({
       onPressCategory,
       onPressFiltersToolbar,
       onPressItem,
+      onPressShowOnMap,
       onPressSortToolbar,
       recommendationsFavorite,
       sortToolbarActive,
       status,
       subcategoriesSectionTitle,
       subcategoriesToolbarCopy,
-      onPressBack,
       copy.recommendationsEmptyDescription,
       copy.recommendationsEmptyText,
       vm,
-      theme.colors.foregroundRegular,
     ]
   );
 

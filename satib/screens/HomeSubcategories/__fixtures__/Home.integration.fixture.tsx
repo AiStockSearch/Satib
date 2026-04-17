@@ -41,12 +41,14 @@ const subcategoriesFixtureDefaults: Pick<
   | 'subcategoriesToolbarCopy'
   | 'onPressSortToolbar'
   | 'onPressFiltersToolbar'
+  | 'onPressShowOnMap'
   | 'sortToolbarActive'
 > = {
   subcategoriesSectionTitle: 'Услуги',
   subcategoriesToolbarCopy: { sort: 'Сортировать', filters: 'Фильтры' },
   onPressSortToolbar: () => undefined,
   onPressFiltersToolbar: () => undefined,
+  onPressShowOnMap: () => stubNavigate('CategoryFiltersMapPicker'),
   sortToolbarActive: false,
 };
 

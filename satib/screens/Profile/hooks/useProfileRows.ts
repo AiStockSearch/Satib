@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import type { SettingsActionRowModel } from '@/components/Molecules/SettingsActionRow';
+import { APP_ROUTER } from '@/constants/ROUTER';
 import type { AppStackParamList } from '@/navigation/types';
 import type { ProfileCopy } from './useProfileCustomText';
 import type { RoutesWithoutParams } from '@/navigation/types.helpers';
@@ -35,6 +36,17 @@ type Deps = {
   onLogoutPress: () => void;
 };
 
+function navigateProfileRoute(
+  navigation: NativeStackNavigationProp<AppStackParamList>,
+  navigateTo: RoutesWithoutParams,
+) {
+  if (navigateTo === APP_ROUTER.Faq || navigateTo === APP_ROUTER.Help) {
+    navigation.navigate(APP_ROUTER.Chats, { screen: navigateTo });
+    return;
+  }
+  navigation.navigate(navigateTo);
+}
+
 export function useProfileRows({
   navigation,
   copy,
@@ -54,7 +66,7 @@ export function useProfileRows({
           ...row,
           label: copy.labels[row.labelKey],
           value: row.valueKey ? values[row.valueKey] : undefined,
-          onPress: navigateTo ? () => navigation.navigate(navigateTo) : undefined,
+          onPress: navigateTo ? () => navigateProfileRoute(navigation, navigateTo) : undefined,
         };
       }),
     [copy.labels, financeTemplates, navigation, values],
@@ -64,10 +76,16 @@ export function useProfileRows({
     () =>
       actionTemplates.map((row) => {
         const navigateTo = row.navigateTo;
+        const onPress =
+          row.id === 'help'
+            ? () => navigation.navigate(APP_ROUTER.Chats, { screen: APP_ROUTER.Faq })
+            : navigateTo
+              ? () => navigateProfileRoute(navigation, navigateTo)
+              : undefined;
         const base: SettingsActionRowModel = {
           ...row,
           label: copy.labels[row.labelKey],
-          onPress: navigateTo ? () => navigation.navigate(navigateTo) : undefined,
+          onPress,
         };
         if (row.id === 'messages') {
           return { ...base, badgeCount: messagesBadgeCount };

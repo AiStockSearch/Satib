@@ -1,6 +1,6 @@
-import React, { memo, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
+import { memo, useMemo, useState } from 'react';
+import { Pressable, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
 import { Typography } from '@/components/Typography';
@@ -26,7 +26,7 @@ export const MarketingContactsRow = memo(function MarketingContactsRow({
     () =>
       StyleSheet.create({
         row: {
-          backgroundColor: colors.marketingContactsCardBg,
+          backgroundColor: '#ffffff',
           borderRadius: ms(16),
           paddingHorizontal: s(10),
           paddingVertical: vs(6),

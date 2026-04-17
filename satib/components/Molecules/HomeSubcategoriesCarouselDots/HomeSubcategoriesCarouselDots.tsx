@@ -39,7 +39,7 @@ export const HomeSubcategoriesCarouselDots = memo(function HomeSubcategoriesCaro
       ) : null}
       {showLeftEdge ? <View style={[styles.dot, styles.dotEllipsis]} /> : null}
 
-      {Array.from({ length: end - start + 1 }).map((_, offset) => {
+      {Array.from({ length: (end - start + 1) / 2 }).map((_, offset) => {
         const idx = start + offset;
         const isActive = idx === clampedActive;
         const distance = Math.abs(idx - clampedActive);
@@ -72,8 +72,8 @@ const styles = StyleSheet.create({
   dotsRow: {
     flexDirection: 'row',
     justifyContent: 'center',
-    marginTop: s(4),
-    gap: s(8),
+    // marginTop: s(4),
+    gap: s(4),
     alignItems: 'center',
   },
   dot: {

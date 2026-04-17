@@ -1,7 +1,7 @@
 import type { BlocksStatusMap } from '@/components/Organisms/ResilientBlockShell';
 import type { AppHeaderAction } from '@/wrapper/AppHeader/AppHeader.types';
 
-import type { HomeSectionItem, HomeViewModel } from './Home.types';
+import type { HomeViewModel } from './Home.types';
 import type { HomeBlockKind } from './homeBlocksConfig';
 import { HomeRecommendationsFavoriteControls } from './HomeSubcategories.types';
 
@@ -38,6 +38,7 @@ export type HomeViewProps = {
   sortToolbarActive: boolean;
   onPressSortToolbar: () => void;
   onPressFiltersToolbar: () => void;
+  onPressShowOnMap: () => void;
   /** Назад из экрана субкатегорий (верхняя кнопка в блоке). */
   onPressBack: () => void;
   searchQuery: string|undefined;

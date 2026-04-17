@@ -1,6 +1,6 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
-import { render } from '@testing-library/react-native';
+import { fireEvent, render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { AppRestyleProvider } from '@/theme';
@@ -27,12 +27,12 @@ describe('createHomeBlocksRenderers', () => {
     const renderers = createHomeBlocksRenderers({
       vm,
       status,
-      navigation: { goBack: () => undefined },
       subcategoriesSectionTitle: 'Услуги',
       subcategoriesToolbarCopy: { sort: 'Сортировать', filters: 'Фильтры' },
       recommendationsEmptyCopy: { text: 'empty', description: 'empty' },
       onPressCategory: () => undefined,
       onPressItem: () => undefined,
+      onPressShowOnMap: () => undefined,
       onPressSortToolbar: () => undefined,
       onPressFiltersToolbar: () => undefined,
       sortToolbarActive: false,
@@ -42,7 +42,6 @@ describe('createHomeBlocksRenderers', () => {
       ['accordion', 'featured', 'recommendations', 'subcategories', 'reels', 'promoSlot'].sort()
     );
 
-    // Smoke render a couple blocks to ensure no crash.
     render(
       <AppRestyleProvider forcedScheme='light'>
         <LinguiProvider>
@@ -75,12 +74,12 @@ describe('createHomeBlocksRenderers', () => {
     const renderersOn = createHomeBlocksRenderers({
       vm,
       status,
-      navigation: { goBack: () => undefined },
       subcategoriesSectionTitle: 'Услуги',
       subcategoriesToolbarCopy: { sort: 'Сортировать', filters: 'Фильтры' },
       recommendationsEmptyCopy: { text: 'empty', description: 'empty' },
       onPressCategory: () => undefined,
       onPressItem: () => undefined,
+      onPressShowOnMap: () => undefined,
       onPressSortToolbar: () => undefined,
       onPressFiltersToolbar: () => undefined,
       sortToolbarActive: true,
@@ -96,12 +95,12 @@ describe('createHomeBlocksRenderers', () => {
     const renderersOff = createHomeBlocksRenderers({
       vm,
       status,
-      navigation: { goBack: () => undefined },
       subcategoriesSectionTitle: 'Услуги',
       subcategoriesToolbarCopy: { sort: 'Сортировать', filters: 'Фильтры' },
       recommendationsEmptyCopy: { text: 'empty', description: 'empty' },
       onPressCategory: () => undefined,
       onPressItem: () => undefined,
+      onPressShowOnMap: () => undefined,
       onPressSortToolbar: () => undefined,
       onPressFiltersToolbar: () => undefined,
       sortToolbarActive: false,
@@ -113,6 +112,47 @@ describe('createHomeBlocksRenderers', () => {
       </AppRestyleProvider>
     );
     expect(queryByTestId('home-subcategories-sort-active-indicator')).toBeNull();
+  });
+
+  it('pressing empty-state show-on-map button calls handler', () => {
+    const onPressShowOnMap = jest.fn();
+    const vm: any = {
+      categories: [],
+      accordionTitle: 'A',
+      accordionItems: [],
+      featuredItems: [],
+      recommendationsTitle: 'R',
+      recommendationsItems: [],
+    };
+    const status: any = {
+      subcategories: { isLoading: false, isError: false, isEmpty: true },
+      accordion: { isLoading: false, isError: false, isEmpty: true },
+      featured: { isLoading: false, isError: false, isEmpty: true },
+      recommendations: { isLoading: false, isError: false, isEmpty: true },
+    };
+
+    const renderers = createHomeBlocksRenderers({
+      vm,
+      status,
+      subcategoriesSectionTitle: 'Услуги',
+      subcategoriesToolbarCopy: { sort: 'Сортировать', filters: 'Фильтры' },
+      recommendationsEmptyCopy: { text: 'empty', description: 'empty' },
+      onPressCategory: () => undefined,
+      onPressItem: () => undefined,
+      onPressShowOnMap,
+      onPressSortToolbar: () => undefined,
+      onPressFiltersToolbar: () => undefined,
+      sortToolbarActive: false,
+    });
+
+    const { getByTestId } = render(
+      <AppRestyleProvider forcedScheme='light'>
+        <LinguiProvider>{renderers.subcategories()}</LinguiProvider>
+      </AppRestyleProvider>
+    );
+
+    fireEvent.press(getByTestId('home-subcategories-show-on-map-button'));
+    expect(onPressShowOnMap).toHaveBeenCalledTimes(1);
   });
 });
 
