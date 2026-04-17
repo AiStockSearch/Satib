@@ -110,7 +110,7 @@ function createChatListItemStyles(colors: AppRestyleTheme['colors']) {
     timeWrap: {
       position: 'absolute',
       right: 10,
-      bottom: 10,
+      top: 15,
     },
   });
 }

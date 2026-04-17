@@ -15,6 +15,7 @@ import { ChatListItem } from './components/ChatListItem';
 import { ChatSupportCard } from './components/ChatSupportCard';
 import { SvgXml } from 'react-native-svg';
 import { emptyMessage } from './emptyMessage';
+import { AppTextField } from '@/components/Molecules/AppTextField';
 
 function createChatsHubStyles(colors: AppRestyleTheme['colors'], listFooterHeight: number, screenBg: string) {
   return StyleSheet.create({
@@ -24,7 +25,8 @@ function createChatsHubStyles(colors: AppRestyleTheme['colors'], listFooterHeigh
     },
     filterRow: {
       flexDirection: 'row',
-      alignItems: 'center',
+      width: '100%',
+      height: vs(42),
       justifyContent: 'space-between',
       paddingHorizontal: s(16),
       marginTop: vs(8),
@@ -152,17 +154,20 @@ export const ChatsView = memo(function ChatsView({
       />
 
       <View style={styles.filterRow}>
-        <Pressable accessibilityRole='button' onPress={onPressFilter} style={styles.filterLeft} testID='chats-filter'>
-          <Typography variant='body' weight='regular' style={styles.filterText}>
-            {filterLabel}
-          </Typography>
-          <SymbolView
-            name={{ ios: 'chevron.down', android: 'expand_more', web: 'expand_more' }}
-            size={16}
-            tintColor={chromeIcon}
+        <View style={{flex:1}}>
+        <AppTextField
+          mode='picker'
+          testID='chats-filter'
+          value={filterLabel}
+          onChangeText={() => null}
+          inputRowStyle={{
+            flex:1,
+            backgroundColor:'#ffffff',
+            borderColor:'#ffffff',
+          }}
+          onPress={onPressFilter}
           />
-        </Pressable>
-
+          </View>
         <Pressable accessibilityRole='button' onPress={onPressSearch} style={styles.searchBtn} testID='chats-search'>
           <SymbolView name='magnifyingglass' size={18} tintColor={chromeIcon} />
         </Pressable>
