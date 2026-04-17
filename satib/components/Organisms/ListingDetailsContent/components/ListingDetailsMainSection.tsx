@@ -8,6 +8,7 @@ import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 
 import { useListingDetailsSharedStyles } from './useListingDetailsSharedStyles';
+import { CtaButton } from '@/components/Molecules/CtaButton';
 
 type Props = {
   callLabel: string;
@@ -104,40 +105,21 @@ export const ListingDetailsMainSection = memo(function ListingDetailsMainSection
         </Typography>
       ) : null}
       <View style={styles.actionRow}>
-        {sellerPhone && <Pressable
-          accessibilityRole='button'
-          accessibilityLabel={callLabel}
+        <CtaButton
+          label={callLabel}
           onPress={onPressCall}
-          style={({ pressed }) => [
-            styles.actionButton,
-            {
-              backgroundColor: pressed
-                ? theme.colors.listingDetailsCtaCallBgPressed
-                : theme.colors.listingDetailsCtaCallBg,
-            },
-          ]}
-        >
-          <Typography variant='body' weight='bold' style={styles.actionButtonLabelCall}>
-            {callLabel}
-          </Typography>
-        </Pressable>}
-        <Pressable
-          accessibilityRole='button'
-          accessibilityLabel={chatLabel}
+          variant='successSolid'
+          flex={true}
+          disabled={!sellerPhone ? true : false}
+          size='s'
+        />
+        <CtaButton
+          label={chatLabel}
           onPress={onPressChat}
-          style={({ pressed }) => [
-            styles.actionButton,
-            {
-              backgroundColor: pressed
-                ? theme.colors.listingDetailsCtaChatBgPressed
-                : theme.colors.listingDetailsCtaChatBg,
-            },
-          ]}
-        >
-          <Typography variant='body' weight='bold' style={styles.actionButtonLabelChat}>
-            {chatLabel}
-          </Typography>
-        </Pressable>
+          flex={true}
+          variant='primarySolid'
+          size='s'
+        />
       </View>
     </View>
   );

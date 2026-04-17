@@ -13,7 +13,7 @@ export function useListingDetailsSharedStyles() {
         section: {
           backgroundColor: theme.colors.listingDetailsSurface,
           paddingHorizontal: s(16),
-          paddingVertical: vs(14),
+          paddingTop: vs(10),
         },
         linkText: { color: theme.colors.listingDetailsLink, fontSize: 14, lineHeight: vs(14) },
       }),

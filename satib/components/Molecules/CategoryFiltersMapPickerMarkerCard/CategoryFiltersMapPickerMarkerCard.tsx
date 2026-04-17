@@ -95,3 +95,4 @@ export const CategoryFiltersMapPickerMarkerCard = memo(function CategoryFiltersM
     </View>
   );
 });
+
