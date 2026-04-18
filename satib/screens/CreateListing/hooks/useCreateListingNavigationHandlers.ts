@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 
-import { navigateToHomeFeed } from '@/navigation/navigateToHomeFeed';
+import { navigateToHomeFeed } from '@/navigation/navigate/navigateToHomeFeed';
 import type { AppStackParamList } from '@/navigation/types';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 

@@ -25,7 +25,7 @@ import { useAuth } from '@/navigation/auth/AuthContext';
 import { useUserMeQuery } from '@/api/users';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
 import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
-import { navigateToDetailsFromChatDialog } from '@/navigation/navigateToDetailsFromChatDialog';
+import { navigateToDetailsFromChatDialog } from '@/navigation/navigate/navigateToDetailsFromChatDialog';
 
 import type { ChatDialogViewProps } from '../ChatDialog.types';
 import { filterMessagesByLocalSearch } from '../chatDialogMessageSearch';

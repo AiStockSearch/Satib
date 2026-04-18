@@ -4,7 +4,7 @@ import { fireEvent, render } from '@testing-library/react-native';
 
 import { uiLogInfo } from '@/core/logger';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
-import { navigateToMenuHome } from '@/navigation/navigateToMenuHome';
+import { navigateToMenuHome } from '@/navigation/navigate/navigateToMenuHome';
 
 import { HomeScreen } from '../Home.connected';
 

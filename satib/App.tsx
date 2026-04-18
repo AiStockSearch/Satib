@@ -1,12 +1,10 @@
 import MainApp from './App.main';
+import CosmosApp from './App.cosmos';
 
-const isCosmosEnabled = __DEV__ && process.env.EXPO_PUBLIC_COSMOS === '1';
+const isCosmosEnabled = true;
 
 const App = isCosmosEnabled
-  ? // Cosmos entry should be loaded lazily only when explicitly enabled.
-    // This keeps production EAS bundle independent from cosmos-only imports.
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
-    require('./App.cosmos').default
+  ? CosmosApp
   : MainApp;
 
 export default App;

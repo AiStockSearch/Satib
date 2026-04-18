@@ -1,4 +1,5 @@
 import type { ImageSourcePropType } from 'react-native';
+import { FALLBACK_IMAGE } from '@/constants/favorites';
 
 export type PaidServicesPromotionPreviewMockListing = {
   image: ImageSourcePropType;
@@ -13,7 +14,7 @@ export type PaidServicesPromotionPreviewMockListing = {
 
 export const PAID_SERVICES_PROMOTION_PREVIEW_MOCK_LISTING: PaidServicesPromotionPreviewMockListing =
   {
-    image: require('@/assets/images/values/image-1.png'),
+    image: FALLBACK_IMAGE,
     title: 'Монитор LG 24MK400H—24", Full HD, как новый',
     priceLabel: '278 878 сум',
     reelsUsername: '@yourname',

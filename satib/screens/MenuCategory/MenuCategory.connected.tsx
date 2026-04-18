@@ -10,9 +10,9 @@ import { categoriesApi } from '@/api/categories';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
 import type { SettingsActionRowModel } from '@/components/Molecules/SettingsActionRow';
-import { navigateToHomeSubcategoriesFromMenu } from '@/navigation/navigateToHomeSubcategoriesFromMenu';
+import { navigateToHomeSubcategoriesFromMenu } from '@/navigation/navigate/navigateToHomeSubcategoriesFromMenu';
 import type { MenuStackParamList } from '@/navigation/types';
-import { navigateToMenuHomeFromMenuStack } from '@/navigation/navigateToMenuHomeFromMenuStack';
+import { navigateToMenuHomeFromMenuStack } from '@/navigation/navigate/navigateToMenuHomeFromMenuStack';
 import type { AppRestyleTheme } from '@/theme/restyleTheme';
 
 import { MenuCategoryView } from './MenuCategory.screen';

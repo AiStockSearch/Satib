@@ -84,14 +84,6 @@ export const ComponentPressableSocialIcon = ({
         imageStyle={styles.socialIconCircle}
         contentFit='cover'
       />
-      {overlayIcon ? (
-        <AppImage
-          source={overlayIcon}
-          containerStyle={styles.socialTelegramOverlay}
-          imageStyle={styles.socialTelegramOverlay}
-          contentFit='cover'
-        />
-      ) : null}
     </ExternalLink>
   );
 };

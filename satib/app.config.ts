@@ -64,7 +64,8 @@ const config: ExpoConfig = {
     bootsplash({
       logo: './assets/images/android-icon-foreground.png',
       background: '#ffffff',
-      logoWidth: 400,
+      // react-native-bootsplash: при logo > 192dp Android-ассеты (bootsplash_logo) не генерируются.
+      logoWidth: 192,
       assetsOutput: 'assets/bootsplash',
     }),
     [

@@ -23,7 +23,7 @@ export type HomeOfferCardFeaturedProps = {
   ctaLabel: string;
 };
 
-const fallbackImage = require('@/assets/images/logo-adv.png');
+import { FALLBACK_IMAGE_ADVERTISEMENT } from '@/constants/favorites';
 
 export const HomeOfferCardFeatured = memo(function HomeOfferCardFeatured({
   item,
@@ -47,7 +47,7 @@ export const HomeOfferCardFeatured = memo(function HomeOfferCardFeatured({
     [cardHeight, cardWidth, colors],
   );
 
-  const imageSource = (item.image ?? fallbackImage) as ImageSourcePropType;
+  const imageSource = (item.image ?? FALLBACK_IMAGE_ADVERTISEMENT) as ImageSourcePropType;
 
   const cardA11yLabel = `${chipLabel}. ${item.title}`;
 
@@ -61,7 +61,7 @@ export const HomeOfferCardFeatured = memo(function HomeOfferCardFeatured({
       <AppImageBackground
         source={imageSource}
         // blurRadius={1}
-        fallbackSource={fallbackImage}
+        fallbackSource={FALLBACK_IMAGE_ADVERTISEMENT}
         style={themed.imageBackground}
         imageStyle={homeOfferCardFeaturedStaticStyles.backgroundImage}
         contentFit='cover'

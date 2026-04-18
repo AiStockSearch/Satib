@@ -1,6 +1,6 @@
 import * as Linking from 'expo-linking';
 
-import { rootNavigationRef } from '@/navigation/navigationRef';
+import { rootNavigationRef } from '@/navigation/addons/navigationRef';
 
 import type { NotificationActionResolution } from './notificationActionUrl.types';
 

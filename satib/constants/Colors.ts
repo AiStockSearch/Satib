@@ -23,3 +23,16 @@ export default {
     tabIconSelected: dark.tabIconActive,
   },
 } as const;
+
+
+export const colors = {
+  footerLink: {
+    background: '#F7F7F7',
+    text: '#969DA3',
+    link: '#969DA3',
+  },
+  mainColor:{
+    background: '#FFFFFF',
+    text:'#232325'
+  }
+}

@@ -18,7 +18,7 @@ import type {
   MenuStackParamList,
   PlaceholderFeatureKey,
 } from '@/navigation/types';
-import { rootNavigationRef } from '@/navigation/navigationRef';
+import { rootNavigationRef } from '@/navigation/addons/navigationRef';
 import type { AppRestyleTheme } from '@/theme/restyleTheme';
 import { uiLogInfo } from '@/core/logger';
 import { MenuHomeView } from './MenuHome.screen';

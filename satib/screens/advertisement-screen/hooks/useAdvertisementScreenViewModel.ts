@@ -9,7 +9,7 @@ import { useTheme } from '@shopify/restyle';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
 import { APP_ROUTER } from '@/constants/ROUTER';
-import { buildDetailsParamsFromCard } from '@/navigation/buildDetailsParams';
+import { buildDetailsParamsFromCard } from '@/navigation/addons/buildDetailsParams';
 import type { AppStackParamList } from '@/navigation/types';
 import type {
   AdvertisementItemModel,

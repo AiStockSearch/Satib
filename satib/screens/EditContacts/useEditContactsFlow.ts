@@ -12,7 +12,7 @@ import { useAuth } from '@/navigation/auth/AuthContext';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
 import { digitsOnly, getPhoneCountry } from '@/utils/phone';
 import type { AuthCountryOption } from '@/components/Molecules/AuthFlagSelectModal';
-import { navigateToHomeFeed } from '@/navigation/navigateToHomeFeed';
+import { navigateToHomeFeed } from '@/navigation/navigate/navigateToHomeFeed';
 
 import { validateEditContacts } from './EditContacts.validation';
 import type { EditContactsViewProps } from './EditContacts.types';

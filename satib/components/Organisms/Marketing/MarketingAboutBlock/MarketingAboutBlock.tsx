@@ -6,7 +6,8 @@ import { AppImageBackground } from '@/components/Molecules/AppImage';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
-import { MARKETING_ABOUT_BG } from './MarketingAboutBlock.assets';
+import { MARKETING_ABOUT_BG } from '@/constants/favorites';
+import { CtaButton } from '@/components/Molecules/CtaButton';
 
 export type MarketingAboutBlockProps = {
   pill: string;
@@ -16,28 +17,63 @@ export type MarketingAboutBlockProps = {
   onPressCta: () => void;
 };
 
-
-const ButtonAbout = memo(function ButtonAbout({
-  label,
-  onPress,
-  backgroundColor,
-  textColor,
-}: {
-  label: string;
-  onPress: () => void;
-  backgroundColor: string;
-  textColor: string;
-}) {
-  return <TouchableOpacity accessibilityRole='button'
-    testID='button-about'
-
-    onPress={onPress} style={[styles.cta, { backgroundColor }]}>
-    <Typography variant='caption' weight='semibold' style={[styles.ctaText, { color: textColor }]}>
-      {label}
-    </Typography>
-  </TouchableOpacity>
-});
-
+const useCustomStyles = () => {
+  return React.useMemo(() => {
+    return StyleSheet.create({
+      imageStyle:{
+        width: '100%',
+        height: 500,
+        borderRadius: ms(10),
+      },
+      root: {
+        position: 'relative',
+        overflow: 'hidden',
+        alignItems: 'center',
+      },
+      pill: {
+        paddingHorizontal: s(10),
+        paddingVertical: vs(6),
+        borderRadius: ms(999),
+      },
+      pillText: {
+        opacity: 0.72,
+        fontSize: ms(12),
+        lineHeight: vs(12),
+        textAlign: 'center',
+      },
+      title: {
+        textAlign: 'center',
+        marginTop: vs(18),
+        fontSize: ms(20),
+        lineHeight: vs(22),
+      },
+      description: {
+        textAlign: 'center',
+        marginTop: vs(20),
+        marginBottom: vs(25),
+        opacity: 0.7,
+        fontSize: ms(14),
+        lineHeight: vs(16),
+      },
+      cta: {
+        borderRadius: ms(14),
+        minWidth: s(210),
+        height: s(40),
+        alignItems: 'center',
+        justifyContent: 'center',
+      },
+      ctaText: {
+        fontWeight: '700',
+        fontSize: ms(14),
+        lineHeight: vs(16),
+      },
+      pillWrapper: {
+        justifyContent: 'center',
+        alignItems: 'center',
+      },
+    });
+  },[]);
+};
 
 export const MarketingAboutBlock = memo(function MarketingAboutBlock({
   pill,
@@ -47,6 +83,8 @@ export const MarketingAboutBlock = memo(function MarketingAboutBlock({
   onPressCta,
 }: MarketingAboutBlockProps) {
   const { colors } = useTheme<AppRestyleTheme>();
+
+  const styles = useCustomStyles();
   try {
     const [pillLines, setPillLines] = React.useState(1);
     const handlePressPill = () => {
@@ -56,47 +94,32 @@ export const MarketingAboutBlock = memo(function MarketingAboutBlock({
     return (
       <AppImageBackground
         source={MARKETING_ABOUT_BG}
-        imageStyle={{
-          width: '100%',
-          height: 500,
-          borderRadius: ms(10),
-          backgroundColor: colors.marketingAboutSurface,
-        }}
+        imageStyle={styles.imageStyle}
         style={[
           styles.root,
-          {
-            width: '100%',
-            height: 500,
-            borderRadius: ms(10),
-            backgroundColor: colors.marketingAboutSurface,
-          }
+          styles.imageStyle,
         ]}
       >
         <View>
-    <View style={{justifyContent:'center',alignItems:'center'}}>
-        <TouchableOpacity onPress={handlePressPill} style={[styles.pill, { backgroundColor: colors.marketingAboutPillBg }]}>
-          <Typography
-            numberOfLines={pillLines === 1 ? 1 : undefined}
-            variant='caption' weight='medium' style={styles.pillText}>
-            {pill}
+          <View style={styles.pillWrapper}>
+            <TouchableOpacity onPress={handlePressPill} style={[styles.pill, { backgroundColor: colors.marketingAboutPillBg }]}>
+              <Typography
+                numberOfLines={pillLines === 1 ? 1 : undefined}
+                weight='medium' style={styles.pillText}>
+                {pill}
+              </Typography>
+            </TouchableOpacity>
+          </View>
+
+          <Typography weight='bold' style={styles.title}>
+            {title}
           </Typography>
-        </TouchableOpacity>
-            </View>
 
-        <Typography variant='heading2' weight='bold' style={styles.title}>
-          {title}
-        </Typography>
+          <Typography style={styles.description}>
+            {description}
+          </Typography>
 
-        <Typography variant='button' style={styles.description}>
-          {description}
-        </Typography>
-
-        <ButtonAbout
-          label={ctaLabel}
-          onPress={onPressCta}
-          backgroundColor={colors.marketingAboutCtaBg}
-          textColor={colors.marketingAboutCtaLabel}
-        />
+          <CtaButton label={ctaLabel} onPress={onPressCta} size='s' variant='successSolid' />
         </View>
 
       </AppImageBackground>
@@ -131,12 +154,7 @@ export const MarketingAboutBlock = memo(function MarketingAboutBlock({
           {description}
         </Typography>
 
-        <ButtonAbout
-          label={ctaLabel}
-          onPress={onPressCta}
-          backgroundColor={colors.marketingAboutCtaBg}
-          textColor={colors.marketingAboutCtaLabel}
-        />
+        <CtaButton label={ctaLabel} onPress={onPressCta} size='m' variant='successSolid' />
       </AppImageBackground>
     );
   }

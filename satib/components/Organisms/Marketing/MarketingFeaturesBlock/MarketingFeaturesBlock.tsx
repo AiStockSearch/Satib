@@ -4,7 +4,7 @@ import { AppImageBackground } from '@/components/Molecules/AppImage';
 
 import { Typography } from '@/components/Typography';
 import { ms, s, vs } from '@/utils/scale';
-import { MARKETING_FEATURES_IMAGES } from './MarketingFeaturesBlock.assets';
+import { MARKETING_FEATURES_IMAGES } from '@/constants/favorites';
 
 export type MarketingFeaturesBlockProps = {
   title: string;
@@ -53,7 +53,6 @@ export const MarketingFeaturesBlock = memo(function MarketingFeaturesBlock({
 
 const styles = StyleSheet.create({
   root: {
-    marginTop: vs(16),
     marginHorizontal: ms(16),
   },
   title: {

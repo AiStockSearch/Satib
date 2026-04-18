@@ -16,7 +16,7 @@ import { applyNotificationActionResolution } from '@/core/notifications/applyNot
 import { clearPushStagingStore } from '@/core/notifications/pushNotificationStaging';
 import { resolveNotificationActionUrl } from '@/core/notifications/resolveNotificationActionUrl';
 import { uiLogInfo } from '@/core/logger';
-import { navigateToHomeFeed } from '@/navigation/navigateToHomeFeed';
+import { navigateToHomeFeed } from '@/navigation/navigate/navigateToHomeFeed';
 import type { AppStackParamList } from '@/navigation/types';
 import type { AppRestyleTheme } from '@/theme';
 import { NotificationsView } from './Notifications.screen';

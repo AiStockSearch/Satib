@@ -16,5 +16,3 @@ export const MARKETING_DOWNLOAD_STORE_ICONS = [
 </svg>
 `,
 ];
-
-export const MARKETING_DOWNLOAD_BG = require('@/assets/images/downloadImage.png');

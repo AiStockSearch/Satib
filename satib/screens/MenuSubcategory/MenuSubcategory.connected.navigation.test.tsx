@@ -74,7 +74,7 @@ describe('MenuSubcategoryScreen child navigation', () => {
   const { resolveMenuSubcategoryPress } =
     require('./menuSubcategoryPressResolver') as typeof import('./menuSubcategoryPressResolver');
   const { navigateToHomeSubcategoriesFromMenu } =
-    require('@/navigation/navigateToHomeSubcategoriesFromMenu') as typeof import('@/navigation/navigateToHomeSubcategoriesFromMenu');
+    require('@/navigation/navigateToHomeSubcategoriesFromMenu') as typeof import('@/navigation/navigate/navigateToHomeSubcategoriesFromMenu');
 
   const mockNavigate = jest.fn();
   const mockCanGoBack = jest.fn(() => false);

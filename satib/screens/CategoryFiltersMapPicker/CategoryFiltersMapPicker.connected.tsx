@@ -10,7 +10,7 @@ import type {
   HomeStackParamList,
 } from '@/navigation/types';
 import { APP_ROUTER } from '@/constants/ROUTER';
-import { navigateToDetailsFromHomeStack } from '@/navigation/navigateToDetailsFromHomeStack';
+import { navigateToDetailsFromHomeStack } from '@/navigation/navigate/navigateToDetailsFromHomeStack';
 import { ConsoleLogger } from '@/core/logger';
 import { resolveAddressFromLatLng, toMapReverseGeocodeResult, validateAddressSearchQuery } from '@/core/location-kit';
 import {

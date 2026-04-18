@@ -17,7 +17,7 @@ import { useFamous } from '@/core/react/contexts/FamousContext';
 import { useSearch } from '@/core/react/contexts/SearchContext';
 import { useAuth } from '@/navigation/auth/AuthContext';
 import type { AppStackParamList } from '@/navigation/types';
-import { buildDetailsParamsFromCard } from '@/navigation/buildDetailsParams';
+import { buildDetailsParamsFromCard } from '@/navigation/addons/buildDetailsParams';
 import { activateSavedSearchQuery } from '@/utils/activateSavedSearchQuery';
 import { getSavedSearchQueryKey } from '@/utils/savedSearchQueries';
 

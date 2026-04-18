@@ -5,7 +5,7 @@ import { act, render } from '@testing-library/react-native';
 import { EventBus } from '@/core/events';
 import { AppCoreProvider } from '@/core/react/AppCoreProvider';
 import { APP_ROUTER } from '@/constants/ROUTER';
-import { buildDetailsParamsFromCard } from '@/navigation/buildDetailsParams';
+import { buildDetailsParamsFromCard } from '@/navigation/addons/buildDetailsParams';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { AppRestyleProvider } from '@/theme';
 import { appRestyleThemeLight } from '@/theme/restyleTheme';

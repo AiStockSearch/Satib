@@ -1,21 +1,21 @@
 /* eslint-disable lingui/no-unlocalized-strings */
-import React, { memo, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { AppImage } from '@/components/Molecules/AppImage';
 import { useTheme } from '@shopify/restyle';
 import { SymbolView } from 'expo-symbols';
+import { memo, type ReactNode } from 'react';
+import { StyleSheet, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
-import { AppImage } from '@/components/Molecules/AppImage';
 
 import { IllustratedEmptyState } from '@/components/Organisms/IllustratedEmptyState';
 import { Typography } from '@/components/Typography';
+import { MARKETING_VALUES_IMAGES } from '@/constants/favorites';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
-
 import {
-  MARKETING_VALUES_COLORS,
-  MARKETING_VALUES_ICONS,
-  MARKETING_VALUES_IMAGES,
+    MARKETING_VALUES_COLORS,
+    MARKETING_VALUES_ICONS,
 } from './MarketingValuesBlock.assets';
+
 
 export type MarketingValuesBlockProps = {
   title: string;
@@ -80,10 +80,10 @@ export const MarketingValuesBlock = memo(function MarketingValuesBlock({
   return (
     <View style={styles.root} testID={testID}>
       <View style={styles.header}>
-        <Typography variant='heading2' weight='bold' style={[styles.title, { color: colors.foregroundRegular }]}>
+        <Typography weight='bold' style={[styles.title, { color: colors.foregroundRegular }]}>
           {title}
         </Typography>
-        <Typography variant='caption' style={[styles.subtitle, { color: colors.marketingValuesSubtitle }]}>
+        <Typography style={[styles.subtitle, { color: colors.marketingValuesSubtitle }]}>
           {subtitle}
         </Typography>
       </View>
@@ -129,9 +129,7 @@ export const MarketingValuesBlock = memo(function MarketingValuesBlock({
 
 const styles = StyleSheet.create({
   root: {
-    marginTop: vs(16),
-    borderRadius: ms(22),
-    padding: s(16),
+    paddingHorizontal: s(16),
   },
   header: {
     alignItems: 'center',

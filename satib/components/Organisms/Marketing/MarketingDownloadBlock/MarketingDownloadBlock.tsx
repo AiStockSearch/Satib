@@ -9,9 +9,9 @@ import { ms, s, vs } from '@/utils/scale';
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import { SvgXml } from 'react-native-svg';
 import {
-  MARKETING_DOWNLOAD_BG,
   MARKETING_DOWNLOAD_STORE_ICONS,
 } from './MarketingDownloadBlock.assets';
+import { MARKETING_DOWNLOAD_BG } from '@/constants/favorites';
 
 export type MarketingDownloadBlockProps = {
   title: string;
@@ -69,15 +69,9 @@ export const MarketingDownloadBlock = memo(function MarketingDownloadBlock({
 
 const styles = StyleSheet.create({
   root: {
-    marginTop: vs(52),
     borderRadius: ms(16),
     marginHorizontal: s(16),
-    // paddingTop: vs(35),
-    // paddingBottom: vs(125),
-    // paddingHorizontal: s(16),
     overflow: 'hidden',
-    // minHeight: vs(400),
-    // marginBottom: vs(52),
   },
   content: {
     width: s(273),

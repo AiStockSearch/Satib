@@ -4,8 +4,8 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { APP_ROUTER } from '@/constants/ROUTER';
 import type { ChatStackParamList } from '@/navigation/types';
-import { navigateToHomeFeedFromChatStack } from '@/navigation/navigateToHomeFeedFromChatStack';
-import { navigateToNotificationsFromChatStack } from '@/navigation/navigateToNotificationsFromChatStack';
+import { navigateToHomeFeedFromChatStack } from '@/navigation/navigate/navigateToHomeFeedFromChatStack';
+import { navigateToNotificationsFromChatStack } from '@/navigation/navigate/navigateToNotificationsFromChatStack';
 import { chatsApi } from '@/api/chats';
 import { startChatsRealtime } from '@/api/chats/chatsRealtime';
 import { getSatibServerBaseUrl } from '@/api/config';

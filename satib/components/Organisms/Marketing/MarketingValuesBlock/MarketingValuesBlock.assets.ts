@@ -22,9 +22,3 @@ export const MARKETING_VALUES_ICONS = [
 </svg>
 `,
 ];
-
-export const MARKETING_VALUES_IMAGES = [
-  require('@/assets/images/values/image.png'),
-  require('@/assets/images/values/image-1.png'),
-  require('@/assets/images/values/image-2.png'),
-];

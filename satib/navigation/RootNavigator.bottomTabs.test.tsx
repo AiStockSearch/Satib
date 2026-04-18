@@ -12,7 +12,7 @@ jest.mock('@/api/chats', () => {
 import { RootNavigator } from './RootNavigator';
 import { uiEventBus } from '@/core/events';
 
-import { rootNavigationRef } from './navigationRef';
+import { rootNavigationRef } from './addons/navigationRef';
 import { CommonActions } from '@react-navigation/native';
 
 // NOTE:

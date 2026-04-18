@@ -8,7 +8,7 @@ import { useTheme } from '@shopify/restyle';
 
 type AppImageStatus = 'loading' | 'success' | 'error';
 
-const DEFAULT_FALLBACK_SOURCE = require('@/assets/images/iconSatib.png');
+import { FALLBACK_IMAGE } from '@/constants/favorites';
 
 function isValidImageSource(source: ImageSourcePropType): boolean {
   if (!source) return false;
@@ -69,7 +69,7 @@ export const AppImage = forwardRef<React.ElementRef<typeof ExpoImage>, AppImageP
   
   backgroundColor = colors.homeOfferGridImagePlaceholderBg;
 
-  const fallbackSource = fallbackSourceProp ?? DEFAULT_FALLBACK_SOURCE;
+  const fallbackSource = fallbackSourceProp ?? FALLBACK_IMAGE;
 
   const statusLabel = useMemo(() => {
     if (!showStatusLabel) return null;

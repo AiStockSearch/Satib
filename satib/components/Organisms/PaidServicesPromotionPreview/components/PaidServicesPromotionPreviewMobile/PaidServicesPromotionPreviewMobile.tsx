@@ -8,6 +8,7 @@ import type { ListingPromotionPreviewListing, ListingPromotionPreviewVm } from '
 
 import { MobileHeartOutlineGlyph } from './mobileHeartOutlineGlyph';
 import { createPaidServicesPromotionPreviewMobileStyles } from './PaidServicesPromotionPreviewMobile.styles';
+import { FALLBACK_IMAGE } from '@/constants/favorites';
 
 export type PaidServicesPromotionPreviewMobileProps = {
   vm: ListingPromotionPreviewVm;
@@ -48,7 +49,7 @@ export const PaidServicesPromotionPreviewMobile = memo(function PaidServicesProm
   return (
     <View style={styles.root} testID='paid-services-promotion-preview-mobile'>
       <View style={styles.imageWrap}>
-        <Image source={require('@/assets/images/iconSatib.png')} style={styles.image} resizeMode='cover' />
+        <Image source={FALLBACK_IMAGE} style={styles.image} resizeMode='cover' />
         {vm.showUrgentBadge ? (
           <View style={styles.urgentBadge}>
             <Typography weight='semibold' style={styles.urgentBadgeText} numberOfLines={1}>

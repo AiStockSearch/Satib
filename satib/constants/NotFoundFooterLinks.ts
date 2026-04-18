@@ -1,5 +1,12 @@
 import type { ImageSourcePropType } from 'react-native';
 
+import {
+  IMAGE_TELEGRAM,
+  IMAGE_TELEGRAM_OVERLAY,
+  IMAGE_INSTAGRAM,
+  IMAGE_INSTAGRAM_OVERLAY
+} from '@/constants/favorites';
+import { SATIB_TELEGRAM_HREF, SATIB_INSTAGRAM_HREF } from '@/constants/links';
 export type NotFoundFooterLinkKey = 'telegram' | 'instagram';
 
 export type NotFoundFooterLinkItem = {
@@ -10,24 +17,22 @@ export type NotFoundFooterLinkItem = {
   overlayIcon?: ImageSourcePropType;
 };
 
-const TELEGRAM_HREF = process.env.EXPO_PUBLIC_SATIB_TELEGRAM_URL as string | undefined;
-const INSTAGRAM_HREF = process.env.EXPO_PUBLIC_SATIB_INSTAGRAM_URL as string | undefined;
-
 // Источник URL для футера страницы “404”.
 // Значения берутся из EXPO_PUBLIC_* окружения и могут быть undefined — тогда иконка не кликабельна.
 export const NOT_FOUND_FOOTER_LINKS: ReadonlyArray<NotFoundFooterLinkItem> = [
   {
     key: 'telegram',
-    href: TELEGRAM_HREF,
+    href: SATIB_TELEGRAM_HREF,
     testID: 'not-found-footer-telegram-link',
-    icon: require('../assets/images/icon.png'),
-    overlayIcon: require('../assets/images/icon.png'),
+    icon: IMAGE_TELEGRAM,
+    overlayIcon: IMAGE_TELEGRAM_OVERLAY,
   },
   {
     key: 'instagram',
-    href: INSTAGRAM_HREF,
+    href: SATIB_INSTAGRAM_HREF,
     testID: 'not-found-footer-instagram-link',
-    icon: require('../assets/images/icon.png'),
+    icon: IMAGE_INSTAGRAM,
+    overlayIcon: IMAGE_INSTAGRAM_OVERLAY,
   },
 ] as const;
 

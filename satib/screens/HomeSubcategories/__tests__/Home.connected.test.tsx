@@ -4,7 +4,7 @@ import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
-import { navigateToMenuHome } from '@/navigation/navigateToMenuHome';
+import { navigateToMenuHome } from '@/navigation/navigate/navigateToMenuHome';
 import { AppRestyleProvider } from '@/theme';
 
 import { HomeSubcategoriesEntryScreen } from '../HomeSubcategories.connected';

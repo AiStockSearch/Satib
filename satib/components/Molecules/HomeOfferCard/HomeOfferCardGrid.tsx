@@ -8,7 +8,7 @@ import { useTheme } from '@shopify/restyle';
 import { memo, useMemo } from 'react';
 import type { ImageSourcePropType } from 'react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
-
+import { FALLBACK_IMAGE } from '@/constants/favorites';
 import { withRuntimeSafeBlock } from '@/core/runtime';
 import { deriveHomeOfferCardGridPromotionVm } from './homeOfferCardGridPresentation';
 import { HomeOfferPricePill } from './HomeOfferPricePill';
@@ -25,7 +25,6 @@ export type HomeOfferCardGridProps = {
   favoriteRemoveA11yLabel?: string;
 };
 
-const fallbackImage = require('@/assets/images/iconSatib.png');
 const FAVORITE_ADD_FALLBACK_A11Y_LABEL = 'Добавить в избранное';
 const FAVORITE_REMOVE_FALLBACK_A11Y_LABEL = 'Удалить из избранного';
 
@@ -41,7 +40,7 @@ const HomeOfferCardGridBase = memo(function HomeOfferCardGrid({
 }: HomeOfferCardGridProps) {
   const { colors } = useTheme<AppRestyleTheme>();
   const showFavoriteHeart = Boolean(onPressFavorite);
-  const imageSource = (item.image as ImageSourcePropType | ImageSourcePropType[] | undefined) ?? fallbackImage;
+  const imageSource = (item.image as ImageSourcePropType | ImageSourcePropType[] | undefined) ?? FALLBACK_IMAGE;
 
   const promoVm = useMemo(
     () => deriveHomeOfferCardGridPromotionVm(item, colors),
@@ -98,7 +97,7 @@ const HomeOfferCardGridBase = memo(function HomeOfferCardGrid({
           <View style={[styles.imageFrame, themed.frame]}>
             <AppImage
               source={imageSource}
-              fallbackSource={fallbackImage}
+              fallbackSource={FALLBACK_IMAGE}
               containerStyle={[styles.imageContainer, themed.imageContainer]}
               imageStyle={styles.imageFlex}
               contentFit={!item.image ? 'contain' : 'cover'}

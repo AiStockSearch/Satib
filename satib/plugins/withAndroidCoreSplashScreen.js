@@ -9,11 +9,15 @@ const MARKER = '// withAndroidCoreSplashScreen';
  * `Theme.SplashScreen` и атрибуты `windowSplashScreenBackground` / `windowSplashScreenAnimatedIcon` /
  * `postSplashScreenTheme` (иначе :app:processReleaseResources падает на release-сборке).
  */
+const SPLASH_DEP = 'androidx.core:core-splashscreen';
+
 const withAndroidCoreSplashScreen = (config) =>
   withAppBuildGradle(config, (cfg) => {
-    if (cfg.modResults.language !== 'groovy') return cfg;
+    const { language } = cfg.modResults;
+    // Expo может отдавать `app/build.gradle` (groovy) или `app/build.gradle.kts` (kt).
+    if (language !== 'groovy' && language !== 'kt') return cfg;
     let { contents } = cfg.modResults;
-    if (contents.includes(MARKER) || contents.includes('androidx.core:core-splashscreen')) {
+    if (contents.includes(MARKER) || contents.includes(SPLASH_DEP)) {
       return cfg;
     }
     const needle = 'dependencies {';

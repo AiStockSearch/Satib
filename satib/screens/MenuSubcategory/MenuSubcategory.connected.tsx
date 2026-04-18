@@ -10,7 +10,7 @@ import { categoriesApi } from '@/api/categories';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
 import type { SettingsActionRowModel } from '@/components/Molecules/SettingsActionRow';
-import { navigateToHomeSubcategoriesFromMenu } from '@/navigation/navigateToHomeSubcategoriesFromMenu';
+import { navigateToHomeSubcategoriesFromMenu } from '@/navigation/navigate/navigateToHomeSubcategoriesFromMenu';
 import type { MenuStackParamList } from '@/navigation/types';
 import type { AppRestyleTheme } from '@/theme/restyleTheme';
 

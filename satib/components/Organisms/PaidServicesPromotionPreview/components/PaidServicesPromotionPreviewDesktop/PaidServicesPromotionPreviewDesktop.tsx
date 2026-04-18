@@ -1,6 +1,6 @@
 import { memo, useMemo } from 'react';
 import { Image, View } from 'react-native';
-
+import { FALLBACK_IMAGE } from '@/constants/favorites';
 import { Typography } from '@/components/Typography';
 import { useTheme, type AppRestyleTheme } from '@/theme';
 import { s } from '@/utils/scale';
@@ -59,7 +59,7 @@ export const PaidServicesPromotionPreviewDesktop = memo(function PaidServicesPro
   return (
     <View style={styles.root} testID='paid-services-promotion-preview-desktop'>
       <View style={styles.imageWrap}>
-        <Image source={require('@/assets/images/iconSatib.png')} style={styles.image} resizeMode='cover' />
+        <Image source={FALLBACK_IMAGE} style={styles.image} resizeMode='cover' />
         {vm.showUrgentBadge ? ( 
           <View style={styles.urgentBadge}>
             <Typography weight='semibold' style={styles.urgentBadgeText} numberOfLines={1}>

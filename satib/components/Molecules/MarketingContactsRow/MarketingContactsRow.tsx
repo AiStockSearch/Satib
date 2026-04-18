@@ -6,7 +6,7 @@ import { SvgXml } from 'react-native-svg';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
-
+import { colors } from '@/constants/Colors';
 export type MarketingContactsRowProps = {
   label: string;
   value: string;
@@ -21,26 +21,26 @@ export const MarketingContactsRow = memo(function MarketingContactsRow({
   onPressIcon,
 }: MarketingContactsRowProps) {
   const [expanded, setExpanded] = useState(false);
-  const { colors } = useTheme<AppRestyleTheme>();
   const themed = useMemo(
     () =>
       StyleSheet.create({
         row: {
-          backgroundColor: '#ffffff',
+          position:'relative',
+          height: vs(54),
+          backgroundColor: colors.mainColor.background,
           borderRadius: ms(16),
-          paddingHorizontal: s(10),
-          paddingVertical: vs(6),
+          paddingHorizontal: s(16),
           flexDirection: 'row',
           alignItems: 'center',
           justifyContent: 'space-between',
         },
         rowLabel: {
-          color: colors.marketingContactsLabel,
+          color: colors.footerLink.text,
           fontSize: ms(12),
           lineHeight: vs(14),
         },
         rowValue: {
-          color: colors.marketingContactsValue,
+          color: colors.mainColor.text,
           marginTop: vs(2),
           fontSize: ms(16),
           letterSpacing: -0.6,
@@ -69,7 +69,7 @@ export const MarketingContactsRow = memo(function MarketingContactsRow({
         </Typography>
       </Pressable>
       <TouchableOpacity onPress={onPressIcon} style={styles.iconButton}>
-        <SvgXml xml={iconXml} width={s(54)} height={s(54)} />
+        <SvgXml xml={iconXml} width={s(52)} height={s(52)} />
       </TouchableOpacity>
     </View>
   );
@@ -81,9 +81,11 @@ const styles = StyleSheet.create({
     paddingRight: s(10),
   },
   iconButton: {
-    top: vs(6),
     height: vs(54),
-    width: s(54),
+    width: vs(54),
+    right:0,
+    top:5,
+    position:'absolute',
     alignItems: 'center',
     justifyContent: 'center',
   },

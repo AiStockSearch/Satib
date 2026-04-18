@@ -10,9 +10,9 @@ import { APP_ROUTER } from '@/constants/ROUTER';
 import { useListingShare } from '@/hooks/useListingShare';
 import { StatusModal } from '@/components/Modal/StatusModal';
 import type { AppStackParamList } from '@/navigation/types';
-import { navigateToCategoryFiltersMapPickerBrowse } from '@/navigation/navigateToCategoryFiltersMapPickerBrowse';
-import { navigateToNestedChatDialog } from '@/navigation/navigateToNestedChatDialog';
-import { navigateToNestedReviews } from '@/navigation/navigateToNestedReviews';
+import { navigateToCategoryFiltersMapPickerBrowse } from '@/navigation/navigate/navigateToCategoryFiltersMapPickerBrowse';
+import { navigateToNestedChatDialog } from '@/navigation/navigate/navigateToNestedChatDialog';
+import { navigateToNestedReviews } from '@/navigation/navigate/navigateToNestedReviews';
 import { uiLogInfo } from '@/core/logger';
 
 import { DetailsView } from './Details.screen';

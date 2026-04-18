@@ -17,7 +17,7 @@ import { ADVERTISEMENT_STATUS_BADGE_LABEL } from '../../advertisementCardStatusS
 import { AdvertisementCardStatusSection } from './AdvertisementCardStatusSection';
 import type { AdvertisementScreenListItemProps } from './AdvertisementScreenListItem.types';
 
-const IMAGE = require('@/assets/images/iconSatib.png');
+import { FALLBACK_IMAGE } from '@/constants/favorites';
 
 function createListItemStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
@@ -73,7 +73,7 @@ export const AdvertisementScreenListItem = memo(function AdvertisementScreenList
   const thumbnailSource =
     item.thumbnailUrl && typeof item.thumbnailUrl === 'string'
       ? ({ uri: item.thumbnailUrl } as const)
-      : IMAGE;
+      : FALLBACK_IMAGE;
 
   const actionsByStatus: Record<string, ReactNode> = {
     active: (

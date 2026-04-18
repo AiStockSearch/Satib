@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { LayoutChangeEvent, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
+import PaidServicesPromoBannerSvg from '@/assets/images/image-promo';
 
 export const usePaidServicesPromoBannerLayout = () => {
   const [value, setValue] = useState({
@@ -13,9 +14,6 @@ export const usePaidServicesPromoBannerLayout = () => {
   };
   return { value, onLayout };
 };
-
-
-import PaidServicesPromoBannerSvg from '@/assets/images/image-promo';
 
 function PaidServicesPromoBanner() {
   const { value, onLayout } = usePaidServicesPromoBannerLayout();

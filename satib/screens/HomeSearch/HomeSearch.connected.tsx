@@ -16,8 +16,8 @@ import {
 import { SortingModalConnected } from '@/components/Modal/SortingModal';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
-import { buildDetailsParamsFromCard } from '@/navigation/buildDetailsParams';
-import { navigateToAppDetails } from '@/navigation/navigateToAppDetails';
+import { buildDetailsParamsFromCard } from '@/navigation/addons/buildDetailsParams';
+import { navigateToAppDetails } from '@/navigation/navigate/navigateToAppDetails';
 import type { AppStackParamList, HomeStackParamList } from '@/navigation/types';
 import { mapAdToHomeItem } from '@/screens/Home/domain/homeAdsMapper';
 import type { HomeSectionItem } from '@/screens/Home/Home.types';

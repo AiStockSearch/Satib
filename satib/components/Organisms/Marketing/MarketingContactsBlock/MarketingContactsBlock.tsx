@@ -1,6 +1,6 @@
 import React, { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { useTheme } from '@shopify/restyle';
+import { color, useTheme } from '@shopify/restyle';
 import { MarketingContactsRow } from '@/components/Molecules/MarketingContactsRow';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
@@ -8,6 +8,7 @@ import { ms, s, vs } from '@/utils/scale';
 import { MARKETING_CONTACTS_ICONS } from './MarketingContactsBlock.assets';
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import { SvgXml } from 'react-native-svg';
+import { colors } from '@/constants/Colors';
 
 export type MarketingContactsBlockProps = {
   title: string;
@@ -31,16 +32,15 @@ export const MarketingContactsBlock = memo(function MarketingContactsBlock({
   onPressCta,
   handlePressRow
 }: MarketingContactsBlockProps) {
-  const { colors } = useTheme<AppRestyleTheme>();
   return (
     <View style={[styles.root]}>
-      <Typography variant='heading2' weight='bold' style={[styles.title, { color: colors.foregroundRegular }]}>
+      <Typography variant='heading2' weight='bold' style={[styles.title, { color: colors.mainColor.text }]}>
         {title}
       </Typography>
-      <Typography variant='body' weight='regular' style={[styles.subtitle, { color: colors.marketingDownloadSubtitle }]}>
+      <Typography variant='body' weight='regular' style={[styles.subtitle, { color: colors.mainColor.text }]}>
         {subtitle}
       </Typography>
-      <View style={{marginHorizontal: s(16), marginBottom: vs(30)}}>
+      <View style={{marginHorizontal: s(16)}}>
       <CtaButton
         label={ctaLabel}
         onPress={onPressCta}
@@ -82,23 +82,26 @@ export const MarketingContactsBlock = memo(function MarketingContactsBlock({
 const styles = StyleSheet.create({
   root: {
     marginTop: vs(16),
+    backgroundColor:'#F7F7F7',
+    marginHorizontal:ms(16),
+    borderRadius:ms(16),
+    paddingTop:vs(26),
+    paddingBottom:vs(26),
+    padding:ms(6),
+    gap:vs(24)
   },
   title: {
     textAlign: 'center',
-    marginTop: vs(30),
-    marginBottom: vs(15),
   },
   subtitle: {
-    marginBottom: vs(25),
     textAlign: 'center',
     fontSize: ms(16),
     lineHeight: vs(18),
     letterSpacing: -0.6,
   },
   list: {
-    gap: vs(8),
+    gap: vs(12),
     marginHorizontal: s(16),
-    marginBottom: vs(30),
   },
 });
 

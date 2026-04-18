@@ -9,8 +9,8 @@ import { PushNotificationPromptModal } from '@/components/Modal';
 import { uiLogInfo } from '@/core/logger';
 import { withRuntimeSafeScreen } from '@/core/runtime';
 import { useHomeRecommendationsFavoriteControls } from '@/features/favorites';
-import { navigateToMenuHome } from '@/navigation/navigateToMenuHome';
-import { navigateToNotifications } from '@/navigation/navigateToNotifications';
+import { navigateToMenuHome } from '@/navigation/navigate/navigateToMenuHome';
+import { navigateToNotifications } from '@/navigation/navigate/navigateToNotifications';
 import type { AppStackParamList, HomeStackParamList } from '@/navigation/types';
 import { HOME_FEATURED_MARKETING_PLACEHOLDER_ID } from '@/screens/Home/constants/homeFeaturedMarketingPlaceholder';
 

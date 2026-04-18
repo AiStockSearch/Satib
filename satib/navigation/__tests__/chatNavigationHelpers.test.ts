@@ -1,7 +1,7 @@
 import { APP_ROUTER } from '@/constants/ROUTER';
 
-import { navigateToDetailsFromChatDialog } from '../navigateToDetailsFromChatDialog';
-import { navigateToNestedChatDialog } from '../navigateToNestedChatDialog';
+import { navigateToDetailsFromChatDialog } from '../navigate/navigateToDetailsFromChatDialog';
+import { navigateToNestedChatDialog } from '../navigate/navigateToNestedChatDialog';
 
 const mockRootNavigate = jest.fn();
 const mockRootIsReady = jest.fn();

@@ -74,7 +74,7 @@ describe('MenuCategoryScreen leaf navigation', () => {
   const { resolveMenuSubcategoryPress } =
     require('../MenuSubcategory/menuSubcategoryPressResolver') as typeof import('../MenuSubcategory/menuSubcategoryPressResolver');
   const { navigateToHomeSubcategoriesFromMenu } =
-    require('@/navigation/navigateToHomeSubcategoriesFromMenu') as typeof import('@/navigation/navigateToHomeSubcategoriesFromMenu');
+    require('@/navigation/navigateToHomeSubcategoriesFromMenu') as typeof import('@/navigation/navigate/navigateToHomeSubcategoriesFromMenu');
 
   const mockNavigate = jest.fn();
 

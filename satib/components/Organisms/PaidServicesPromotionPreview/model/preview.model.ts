@@ -1,6 +1,7 @@
 import type { ImageSourcePropType } from 'react-native';
 
 import type { PromotionPreviewChannel } from '@/screens/PaidServices/domain/promotionDraft';
+import { FALLBACK_IMAGE } from '@/constants/favorites';
 
 export type PromotionPreviewMode = PromotionPreviewChannel;
 
@@ -26,7 +27,7 @@ export type ListingPromotionPreviewListing = {
 };
 
 export const PREVIEW_LISTING_MOCK: ListingPromotionPreviewListing = {
-  image: require('@/assets/images/values/image-1.png'),
+  image: FALLBACK_IMAGE,
   title: 'Монитор LG 24MK400H—24", Full HD, как новый',
   priceLabel: '278 878 сум',
   reelsUsername: '@yourname',

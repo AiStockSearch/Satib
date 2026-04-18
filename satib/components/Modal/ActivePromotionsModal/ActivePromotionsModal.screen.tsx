@@ -2,11 +2,12 @@ import React from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
-import { ModalAppHeader, ModalState } from '@/components/Molecules/Modal';
+import { ModalAppHeader, ModalState, ModalStateKind, ModalStateProps } from '@/components/Molecules/Modal';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { ModalWrapper } from '@/wrapper/Modal';
 import { getModalIcon } from '../assets';
+import { vs } from '@/utils/scale';
 
 import { createActivePromotionsModalStyles } from './ActivePromotionsModal.styles';
 import type { ActivePromotionsModalScreenProps } from './ActivePromotionsModal.types';
@@ -29,7 +30,60 @@ export function ActivePromotionsModalScreen({
   const theme = useTheme<AppRestyleTheme>();
   const styles = React.useMemo(() => createActivePromotionsModalStyles(theme.colors), [theme.colors]);
 
-  const stateKind = isLoading ? 'loading' : errorText ? 'error' : items.length === 0 ? 'empty' : null;
+  const stateKind = React.useMemo(() => {
+    if (isLoading) return 'loading';
+    if (errorText) return 'error';
+    if (items.length === 0) return 'empty';
+    return null;
+  }, [isLoading, errorText, items.length]);
+
+  const stateContent = React.useMemo(() => {
+    if (!stateKind) return undefined;
+    return {
+      ['loading']: {
+        kind: 'loading',
+        title: '',
+        description: emptyDescription,
+        retryLabel,
+        onRetry: undefined,
+      },
+      ['error']: {
+        kind: 'error',
+        title: '',
+        description: errorText,
+        retryLabel,
+        onRetry: onRetry,
+      },
+      ['empty']: {
+        kind: 'empty',
+        title: emptyTitle,
+        description: emptyDescription,
+        retryLabel: undefined,
+        onRetry: undefined,
+      }
+    }[stateKind];
+  }, [stateKind])
+
+  if (stateKind) {
+    return (
+      <ModalWrapper visible={visible} bottomSheet onClose={onClose} backgroundColor='transparent'>
+        <View style={styles.card}>
+          <ModalAppHeader
+            title={title}
+            closeLabel={closeLabel}
+            showCloseButton={showCloseButton}
+            onClose={onClose}
+            testIDPrefix='active-promotions'
+          />
+          <ModalState
+            {...(stateContent as ModalStateProps)}
+            kind={stateContent?.kind as ModalStateKind}
+            testIDPrefix='active-promotions-state'
+          />
+        </View>
+      </ModalWrapper>
+    )
+  }
 
   return (
     <ModalWrapper visible={visible} bottomSheet onClose={onClose} backgroundColor='transparent'>
@@ -41,18 +95,9 @@ export function ActivePromotionsModalScreen({
           onClose={onClose}
           testIDPrefix='active-promotions'
         />
-        {stateKind ? (
-          <ModalState
-            kind={stateKind}
-            title={stateKind === 'empty' ? emptyTitle : undefined}
-            description={stateKind === 'error' ? errorText : emptyDescription}
-            retryLabel={retryLabel}
-            onRetry={stateKind === 'error' ? onRetry : undefined}
-            testIDPrefix='active-promotions-state'
-          />
-        ) : (
-          <ScrollView bounces={false} showsVerticalScrollIndicator={false} style={styles.list}>
-            {items.map((item) => (
+        <ScrollView bounces={false} showsVerticalScrollIndicator={false} style={styles.list}>
+          {items.map((item) => {
+            return (
               <Pressable
                 key={item.id}
                 style={[
@@ -65,19 +110,18 @@ export function ActivePromotionsModalScreen({
                 testID={`active-promotions-item-${item.id}`}
               >
                 <View style={[styles.itemIconWrap]}>
-                  {React.createElement(getModalIcon(item.iconName), { size: 20 })}
+                  {React.createElement(getModalIcon(item.iconName), { size: vs(35) })}
                 </View>
                 <View style={styles.itemContent}>
-                  <Typography variant='body' weight='bold' family='inter' style={styles.itemTitle}>
+                  <Typography weight='bold' family='inter' style={styles.itemTitle}>
                     {item.title}
                   </Typography>
                   {item.amountText ? (
-                    <Typography variant='body' weight='medium' style={styles.itemAmount}>
+                    <Typography weight='medium' style={styles.itemAmount}>
                       {item.amountText}
                     </Typography>
                   ) : null}
                   <Typography
-                    variant='body'
                     weight='light'
                     style={[styles.itemStatus, item.statusColor ? { color: item.statusColor } : null]}
                   >
@@ -90,9 +134,9 @@ export function ActivePromotionsModalScreen({
                   ) : null}
                 </View>
               </Pressable>
-            ))}
-          </ScrollView>
-        )}
+            )
+          })}
+        </ScrollView>
       </View>
     </ModalWrapper>
   );

@@ -1,15 +1,9 @@
-import React from 'react';
 import { StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
 import { AppImage } from '@/components/Molecules/AppImage';
 
 import { ms, s, vs } from '@/utils/scale';
 
-const imgSearch = require('../../assets/images/icon.png');
-const imgMenu = require('../../assets/images/icon.png');
-
-const imgUnion = require('../../assets/images/icon.png');
-const imgEllipse33 = require('../../assets/images/icon.png');
-const imgEllipse2579 = require('../../assets/images/icon.png');
+import { IMAGE_SEARCH, IMAGE_MENU, IMAGE_UNION, IMAGE_ELLIPSE33, IMAGE_ELLIPSE2579 } from '@/constants/favorites';
 
 export type NotFoundHeaderProps = {
   searchPlaceholder: string;
@@ -20,9 +14,9 @@ export type NotFoundHeaderProps = {
 function BellIcon() {
   return (
     <View style={styles.bellOuter} testID='not-found-bell-icon'>
-      <AppImage source={imgUnion} containerStyle={styles.bellUnion} imageStyle={styles.bellUnion} contentFit='contain' />
-      <AppImage source={imgEllipse33} containerStyle={styles.bellEllipse33} imageStyle={styles.bellEllipse33} contentFit='contain' />
-      <AppImage source={imgEllipse2579} containerStyle={styles.bellEllipse2579} imageStyle={styles.bellEllipse2579} contentFit='contain' />
+      <AppImage source={IMAGE_UNION} containerStyle={styles.bellUnion} imageStyle={styles.bellUnion} contentFit='contain' />
+      <AppImage source={IMAGE_ELLIPSE33} containerStyle={styles.bellEllipse33} imageStyle={styles.bellEllipse33} contentFit='contain' />
+      <AppImage source={IMAGE_ELLIPSE2579} containerStyle={styles.bellEllipse2579} imageStyle={styles.bellEllipse2579} contentFit='contain' />
     </View>
   );
 }
@@ -31,7 +25,7 @@ export function NotFoundHeader(props: NotFoundHeaderProps) {
   return (
     <View style={styles.header}>
       <View style={styles.searchBox}>
-        <AppImage source={imgSearch} containerStyle={styles.searchIcon} imageStyle={styles.searchIcon} contentFit='contain' />
+        <AppImage source={IMAGE_SEARCH} containerStyle={styles.searchIcon} imageStyle={styles.searchIcon} contentFit='contain' />
         <TextInput
           value=''
           placeholder={props.searchPlaceholder}
@@ -47,7 +41,7 @@ export function NotFoundHeader(props: NotFoundHeaderProps) {
         style={styles.menuButton}
         testID='not-found-menu-button'
       >
-        <AppImage source={imgMenu} containerStyle={styles.menuIcon} imageStyle={styles.menuIcon} contentFit='contain' />
+        <AppImage source={IMAGE_MENU} containerStyle={styles.menuIcon} imageStyle={styles.menuIcon} contentFit='contain' />
       </TouchableOpacity>
 
       <TouchableOpacity

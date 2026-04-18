@@ -1,6 +1,6 @@
 import { APP_ROUTER } from '@/constants/ROUTER';
 
-import { navigateToHomeSearchOrFilters } from '../navigateToHomeSearchOrFilters';
+import { navigateToHomeSearchOrFilters } from '../navigate/navigateToHomeSearchOrFilters';
 
 describe('navigateToHomeSearchOrFilters', () => {
   type NavigationArg = Parameters<typeof navigateToHomeSearchOrFilters>[0];

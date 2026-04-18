@@ -19,8 +19,8 @@ import {
   mergeSearchAdsFilterParamsWithUserLocationPreference,
   readUserAdLocationPreference,
 } from '@/features/userAdLocationPreference';
-import { NavigateToHomeSearchOrFiltersOptions, navigateToHomeSearchOrFilters } from '@/navigation/navigateToHomeSearchOrFilters';
-import { navigateToMenuHome } from '@/navigation/navigateToMenuHome';
+import { NavigateToHomeSearchOrFiltersOptions, navigateToHomeSearchOrFilters } from '@/navigation/navigate/navigateToHomeSearchOrFilters';
+import { navigateToMenuHome } from '@/navigation/navigate/navigateToMenuHome';
 import type { AppStackParamList, HomeStackParamList } from '@/navigation/types';
 import type { AppRestyleTheme } from '@/theme';
 import { pickNormalizedSearchQueryForParentListing } from '@/utils/pickNormalizedSearchQueryForParentListing';

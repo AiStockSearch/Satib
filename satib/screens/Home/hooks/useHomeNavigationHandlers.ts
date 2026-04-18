@@ -3,10 +3,10 @@ import type { NavigationProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import type { AppStackParamList, HomeStackParamList } from '@/navigation/types';
-import { navigateToAppDetails } from '@/navigation/navigateToAppDetails';
-import { buildDetailsParamsFromCard } from '@/navigation/buildDetailsParams';
-import { navigateToHomeSubcategories } from '@/navigation/navigateToHomeSubcategories';
-import { navigateToNotifications } from '@/navigation/navigateToNotifications';
+import { navigateToAppDetails } from '@/navigation/navigate/navigateToAppDetails';
+import { buildDetailsParamsFromCard } from '@/navigation/addons/buildDetailsParams';
+import { navigateToHomeSubcategories } from '@/navigation/navigate/navigateToHomeSubcategories';
+import { navigateToNotifications } from '@/navigation/navigate/navigateToNotifications';
 
 import type { HomeCategory, HomeSectionItem } from '../Home.types';
 

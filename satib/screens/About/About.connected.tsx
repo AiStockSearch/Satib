@@ -1,31 +1,21 @@
-import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import React, { useCallback, useMemo } from 'react';
+import type { NativeStackNavigationProp, NativeStackScreenProps } from '@react-navigation/native-stack';
+import { useCallback, useMemo } from 'react';
 
 import { MARKETING_MAP_DEMO_MOSCOW_CENTER } from '@/components/Organisms/Marketing/MarketingMapBlock/marketingMapPreview.constants';
-import type { AppStackParamList } from '@/navigation/types';
-import { useExternalBrowserFlow } from '@/hooks/useExternalBrowserFlow';
 import { APP_ROUTER } from '@/constants/ROUTER';
+import { useExternalBrowserFlow } from '@/hooks/useExternalBrowserFlow';
+import type { AppStackParamList } from '@/navigation/types';
 
+import { Linking } from 'react-native';
 import { AboutView } from './About.screen';
 import type { AboutViewModel } from './About.types';
-import { Linking } from 'react-native';
 import { useAboutCustomText } from './hooks/useAboutCustomText';
+import { useNavigation } from '@react-navigation/native';
 
 type Props = NativeStackScreenProps<AppStackParamList, 'About'>;
 
-export function AboutScreen({ navigation }: Props) {
-  const copy = useAboutCustomText();
-  const { openExternalUrls } = useExternalBrowserFlow({
-    onReturn: () => undefined,
-    onFailure: () => undefined,
-  });
-
-  const onPressAboutCta = useCallback(() => {
-    navigation.navigate(APP_ROUTER.Details, {
-      itemId: 'home-about',
-      title: copy.aboutDetailsTitle,
-    });
-  }, [copy.aboutDetailsTitle, navigation]);
+const useNavigationLinks = ({ copy }: { copy: any }) => {
+  const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
 
   const onPressContactCta = useCallback(() => {
     navigation.navigate(APP_ROUTER.Contacts);
@@ -44,6 +34,35 @@ export function AboutScreen({ navigation }: Props) {
       title: copy.downloadGooglePlayLabel,
     });
   }, [copy.downloadGooglePlayLabel, navigation]);
+
+  const onPressAboutCta = useCallback(() => {
+    navigation.navigate(APP_ROUTER.Details, {
+      itemId: 'home-about',
+      title: copy.aboutDetailsTitle,
+    });
+  }, [copy.aboutDetailsTitle, navigation]);
+
+  return {
+    onPressAboutCta,
+    onPressContactCta,
+    onPressAppStore,
+    onPressGooglePlay,
+  };
+};
+
+export function AboutScreen() {
+  const copy = useAboutCustomText();
+  const { openExternalUrls } = useExternalBrowserFlow({
+    onReturn: () => undefined,
+    onFailure: () => undefined,
+  });
+
+  const {
+    onPressAboutCta,
+    onPressContactCta,
+    onPressAppStore,
+    onPressGooglePlay
+  } = useNavigationLinks({ copy });
 
   const vm = useMemo<AboutViewModel>(() => {
     return {

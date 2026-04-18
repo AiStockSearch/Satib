@@ -31,8 +31,8 @@ export function createActivePromotionsModalStyles(colors: AppRestyleTheme['color
       opacity: 0.45,
     },
     itemIconWrap: {
-      width: s(26),
-      height: s(26),
+      width: s(35),
+      height: s(35),
       borderRadius: ms(10),
       alignItems: 'center',
       justifyContent: 'center',
@@ -44,7 +44,7 @@ export function createActivePromotionsModalStyles(colors: AppRestyleTheme['color
     },
     itemTitle: {
       color: colors.modalPromoHeadline,
-      fontSize: ms(14),
+      fontSize: ms(16),
       lineHeight: ms(16),
     },
     itemAmount: {
@@ -54,7 +54,7 @@ export function createActivePromotionsModalStyles(colors: AppRestyleTheme['color
     },
     itemStatus: {
       color: colors.modalPromoHeadline,
-      fontSize: ms(12),
+      fontSize: ms(14),
       lineHeight: ms(14),
     },
   });
