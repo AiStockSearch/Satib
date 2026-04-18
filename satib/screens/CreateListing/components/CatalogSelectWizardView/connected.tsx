@@ -7,6 +7,7 @@ import { splitCategoryBreadcrumbLabel } from '@/features/listing-wizard';
 import { createListingWizardStep0Styles } from './styles';
 import { CatalogSelectWizardView } from './screen';
 import type { CatalogSelectWizardProps } from './types';
+import { useNavigation } from '@react-navigation/native';
 
 export function CatalogSelectWizard(props: CatalogSelectWizardProps) {
   const {
@@ -26,6 +27,7 @@ export function CatalogSelectWizard(props: CatalogSelectWizardProps) {
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(() => createListingWizardStep0Styles(theme.colors), [theme.colors]);
 
+  const navigation = useNavigation<any>();
   const { openCategoryPicker, openSubcategoryPicker, openRefineCategoryPicker } =
     useListingWizardCategoryPickers();
 
@@ -63,6 +65,10 @@ export function CatalogSelectWizard(props: CatalogSelectWizardProps) {
     [onTitleChange, titleMaxLen],
   );
 
+  const nnavigationHome = useCallback(() => {
+    navigation.navigate('Home');
+  }, [navigation]);
+
   return (
     <CatalogSelectWizardView
       title={title}
@@ -83,6 +89,7 @@ export function CatalogSelectWizard(props: CatalogSelectWizardProps) {
       onPressSubcategory={openSubcategoryPicker}
       onPressRefineCategory={depth > 1 ? openRefineCategoryPicker : openSubcategoryPicker}
       copy={copy}
+      nnavigationHome={nnavigationHome}
       styles={styles}
     />
   );

@@ -1,18 +1,16 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import { useTheme } from '@shopify/restyle';
-import { SymbolView } from 'expo-symbols';
-import React, { memo, useMemo } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { memo, useMemo } from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { LegalFooter } from '@/components/Organisms/LegalFooter';
 import { MarketingContactsBlock } from '@/components/Organisms/Marketing/MarketingContactsBlock';
-import { MarketingMapBlock } from '@/components/Organisms/Marketing/MarketingMapBlock';
 import type { AppRestyleTheme } from '@/theme/restyleTheme';
-import { s, vs, ms } from '@/utils/scale';
+import { ms, s, vs } from '@/utils/scale';
 
-import type { ContactsHandlers, ContactsViewModel } from '../Contacts.types';
 import { AppHeader } from '@/wrapper/AppHeader';
+import type { ContactsHandlers, ContactsViewModel } from '../Contacts.types';
 
 export type ContactsContentProps = {
   vm: ContactsViewModel;
@@ -25,7 +23,6 @@ export const ContactsContent = memo(function ContactsContent({
   onPressContactRow,
 }: ContactsContentProps) {
   const { colors } = useTheme<AppRestyleTheme>();
-  const insets = useSafeAreaInsets();
   const themed = useMemo(
     () =>
       StyleSheet.create({
@@ -45,26 +42,25 @@ export const ContactsContent = memo(function ContactsContent({
         backgroundColor='#ffffff'
         actionGlyphTint='#000000'
       />
-    <ScrollView
-      bounces={false}
-      nestedScrollEnabled
-      contentContainerStyle={[styles.contentContainer, themed.scrollCanvas]}
-      showsVerticalScrollIndicator={false}
-    >
+      <ScrollView
+        bounces={false}
+        nestedScrollEnabled
+        contentContainerStyle={[styles.contentContainer, themed.scrollCanvas]}
+        showsVerticalScrollIndicator={false}
+      >
 
-<View style={{margin:vs(16),backgroundColor: '#ededed',borderRadius: ms(16)}}>
-      <MarketingContactsBlock
-        title={vm.contacts.title}
-        subtitle={vm.contacts.subtitle}
-        ctaLabel={vm.contacts.ctaLabel}
-        items={vm.contacts.items}
-        onPressCta={onPressContactCta}
-        handlePressRow={onPressContactRow}
-        />
-
+        <View style={{ margin: vs(0),paddingVertical:vs(16),  borderRadius: ms(16) }}>
+          <MarketingContactsBlock
+            title={vm.contacts.title}
+            subtitle={vm.contacts.subtitle}
+            ctaLabel={vm.contacts.ctaLabel}
+            items={vm.contacts.items}
+            onPressCta={onPressContactCta}
+            handlePressRow={onPressContactRow}
+          />
         </View>
 
-      {/* <View style={styles.mapWrap}>
+        {/* <View style={styles.mapWrap}>
         <MarketingMapBlock
           caption={vm.mapCaption}
           testID='contacts-marketing-map'
@@ -73,8 +69,8 @@ export const ContactsContent = memo(function ContactsContent({
         />
       </View> */}
 
-      <LegalFooter />
-    </ScrollView>
+        <LegalFooter />
+      </ScrollView>
     </>
   );
 });

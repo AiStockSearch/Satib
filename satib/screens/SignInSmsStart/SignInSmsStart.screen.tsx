@@ -9,15 +9,18 @@ import { AuthSegmentedTabs } from '@/components/Molecules/AuthSegmentedTabs';
 import { PhoneField } from '@/components/Molecules/PhoneField';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { PhoneCountry } from '@/utils/phone';
+import { Typography } from '@/components/Typography';
+import { colors as colorsConstants } from '@/constants/Colors';
+import { ms } from '@/utils/scale';
 
-function createStyles(colors: AppRestyleTheme['colors']) {
+function createStyles() {
   return StyleSheet.create({
     container: {
       flex: 1,
       paddingHorizontal: s(24),
       paddingTop: vs(28),
       justifyContent: 'flex-start',
-      backgroundColor: colors.backgroundRegular,
+      backgroundColor: colorsConstants.mainColor.background,
     },
     ctaWrap: { marginTop: vs(18) },
     spacer: { flex: 1 },
@@ -26,14 +29,19 @@ function createStyles(colors: AppRestyleTheme['colors']) {
       paddingBottom: vs(8),
     },
     legalPrefix: {
-      color: colors.textSecondary,
+      color: colorsConstants.footerLink.text,
       textAlign: 'center',
+      fontSize: ms(14),
+      lineHeight: vs(16),
+      letterSpacing: -0.6,
     },
     legalLink: {
-      color: colors.linkPrimary,
+      color: colorsConstants.footerLink.link,
       textAlign: 'center',
       textDecorationLine: 'underline',
-      marginTop: vs(4),
+      fontSize: ms(14),
+      lineHeight: vs(16),
+      letterSpacing: -0.6,
     },
   });
 }
@@ -50,7 +58,7 @@ export function SignInSmsStartScreen({
   phoneDigits: string;
 }) {
   const theme = useTheme<AppRestyleTheme>();
-  const styles = useMemo(() => createStyles(theme.colors), [theme.colors]);
+  const styles = useMemo(() => createStyles(), [theme.colors]);
   const insets = useSafeAreaInsets();
   return (
     <View
@@ -92,7 +100,7 @@ export function SignInSmsStartScreen({
       <View style={styles.spacer} />
 
       <View style={styles.legalWrap}>
-        <Text style={styles.legalPrefix}>{vm.legalPrefixText}</Text>
+        <Typography variant='body' weight='regular' style={styles.legalPrefix}>{vm.legalPrefixText}</Typography>
         <Pressable
           testID='signInSmsStart.legal.userAgreementLink'
           accessibilityRole='link'

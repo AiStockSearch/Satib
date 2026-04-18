@@ -11,6 +11,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SvgXml } from 'react-native-svg';
 import { buildBackChevronXml } from '@/wrapper/AppHeader/parts/AppHeaderLeftBack';
 import { Typography } from '@/components/Typography';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 function createStyles(colors: AppRestyleTheme['colors'], insetTop: number) {
   return StyleSheet.create({
@@ -18,7 +19,7 @@ function createStyles(colors: AppRestyleTheme['colors'], insetTop: number) {
       flex: 1,
       paddingHorizontal: s(24),
       paddingTop: vs(28) + insetTop,
-      backgroundColor: colors.backgroundRegular,
+      backgroundColor: colorsConstants.mainColor.background,
     },
     headerTextWrap: {
       marginHorizontal: s(24),
@@ -37,14 +38,14 @@ function createStyles(colors: AppRestyleTheme['colors'], insetTop: number) {
       alignItems: 'center',
     },
     title: {
-      color: colors.foregroundRegular,
+      color: colorsConstants.mainColor.text,
       marginBottom: vs(10),
       textAlign: 'center',
       fontSize: ms(22),
       lineHeight: vs(24),
     },
     subtitle: {
-      color: colors.foregroundRegular,
+      color: colorsConstants.mainColor.text,
       opacity: 0.8,
       marginBottom: vs(22),
       flexWrap: 'wrap' as const,
@@ -53,7 +54,7 @@ function createStyles(colors: AppRestyleTheme['colors'], insetTop: number) {
       lineHeight: vs(16),
     },
     hint: {
-      color: colors.foregroundRegular,
+      color: colorsConstants.footerLink.text,
       opacity: 0.55,
       marginTop: vs(10),
       textAlign: 'center',
@@ -102,7 +103,7 @@ export function SignInSmsConfirmScreen({
         <Typography variant='heading2' weight='bold' style={styles.title}>
           {vm.title}
         </Typography>
-        <Typography variant='body' style={styles.subtitle}>
+        <Typography weight='regular' style={styles.subtitle}>
           {vm.subtitle}
         </Typography>
       </View>

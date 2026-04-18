@@ -6,6 +6,7 @@ import { SvgXml } from 'react-native-svg';
 import type { AppRestyleTheme } from '@/theme';
 import { Typography } from '@/components/Typography';
 import { ms, s, vs } from '@/utils/scale';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 export type AuthResendTimerChipProps = {
   label: string;
@@ -33,13 +34,13 @@ export const AuthResendTimerChip = memo(function AuthResendTimerChip({
           paddingHorizontal: s(12),
           paddingVertical: vs(6),
           borderRadius: ms(10),
-          backgroundColor: colors.advertisementListItemHintBorder,
+          backgroundColor: colorsConstants.footerLink.background,
           flexDirection: 'row',
           alignItems: 'center',
           gap: vs(4),
         },
         text: {
-          color: colors.foregroundRegular,
+          color: colorsConstants.mainColor.text,
           opacity: 0.8,
           fontSize: ms(12),
           lineHeight: vs(14),

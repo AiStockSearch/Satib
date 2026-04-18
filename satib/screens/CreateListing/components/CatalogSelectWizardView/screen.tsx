@@ -43,6 +43,7 @@ export type CatalogSelectWizardViewProps = {
     retryLabel: string;
     goHomeLabel: string;
     treeLoadErrorDescription: string;
+    navigationHome: () => void;
   };
 
   styles: ReturnType<typeof createListingWizardStep0Styles>;
@@ -69,9 +70,10 @@ export function CatalogSelectWizardView(props: CatalogSelectWizardViewProps) {
     onPressRefineCategory,
     copy,
     styles,
+    navigationHome
   } = props;
 
-  const navigation = useNavigation<any>();
+  // const navigation = useNavigation<any>();
   return (
     <View style={styles.root} testID='listing-wizard-step-0-root'>
       {treeLoading && !hasTreeRoot ? (
@@ -80,8 +82,6 @@ export function CatalogSelectWizardView(props: CatalogSelectWizardViewProps) {
           testID='listing-wizard-step-0-tree-loading'
         />
       ) : null}
-
-    
 
       <AppTextField
         label={copy.titleLabel}
@@ -141,7 +141,7 @@ export function CatalogSelectWizardView(props: CatalogSelectWizardViewProps) {
           />
           <CtaButton
             label={copy.goHomeLabel}
-            onPress={() => navigation.navigate('Home')}
+            onPress={navigationHome}
             size="s"
             flex
             variant='linkPrimary'

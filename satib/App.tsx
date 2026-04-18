@@ -1,7 +1,7 @@
 import MainApp from './App.main';
 import CosmosApp from './App.cosmos';
 
-const isCosmosEnabled = true;
+const isCosmosEnabled = false;
 
 const App = isCosmosEnabled
   ? CosmosApp

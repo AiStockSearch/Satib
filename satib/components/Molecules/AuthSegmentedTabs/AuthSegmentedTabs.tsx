@@ -33,7 +33,7 @@ export const AuthSegmentedTabs = memo(function AuthSegmentedTabs({
         flex
         onPress={() => onChange('login')}
         variant={activeId !== 'login'?'secondary':'whiteSolid'}
-        size='m'
+        size='s'
       />
 
       <CtaButton
@@ -42,7 +42,7 @@ export const AuthSegmentedTabs = memo(function AuthSegmentedTabs({
         flex
         onPress={() => onChange('register')}
         variant={activeId === 'login'?'secondary':'whiteSolid'}
-        size='m'
+        size='s'
       />
     </View>
   );

@@ -1,14 +1,12 @@
-import React, { memo } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { color, useTheme } from '@shopify/restyle';
+import { CtaButton } from '@/components/Molecules/CtaButton';
 import { MarketingContactsRow } from '@/components/Molecules/MarketingContactsRow';
 import { Typography } from '@/components/Typography';
-import type { AppRestyleTheme } from '@/theme';
-import { ms, s, vs } from '@/utils/scale';
-import { MARKETING_CONTACTS_ICONS } from './MarketingContactsBlock.assets';
-import { CtaButton } from '@/components/Molecules/CtaButton';
-import { SvgXml } from 'react-native-svg';
 import { colors } from '@/constants/Colors';
+import { ms, s, vs } from '@/utils/scale';
+import { memo } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { SvgXml } from 'react-native-svg';
+import { MARKETING_CONTACTS_ICONS } from './MarketingContactsBlock.assets';
 
 export type MarketingContactsBlockProps = {
   title: string;
