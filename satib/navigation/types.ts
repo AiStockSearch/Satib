@@ -93,6 +93,14 @@ export type HomeStackParamList = {
     initialCategoryId?: string;
     initialCategoryLabel?: string;
     searchQuery?: string;
+    /** UUID категории для `/ads/search` после применения CategoryFilters. */
+    searchCategoryId?: string;
+    /** Регион (slug), query `region`. */
+    searchRegion?: string;
+    searchMinPrice?: number;
+    searchMaxPrice?: number;
+    /** Краткая строка фильтров под шапкой поиска. */
+    searchFiltersSummary?: string;
   }
   | undefined;
   HomeSubcategories: { categoryId: string; title?: string };

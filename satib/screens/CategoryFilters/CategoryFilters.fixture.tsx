@@ -53,11 +53,14 @@ const vm: CategoryFiltersViewModel = {
   categorySearchPlaceholder: 'Поиск по категориям…',
   categoryTreeErrorTitle: 'Не удалось загрузить категории',
   modalCloseLabel: 'Закрыть',
+  locationCountryClearA11y: 'Сбросить страну',
+  locationDistrictClearA11y: 'Сбросить регион',
 };
 
 const initialValues = {
   category: 'Моноблоки',
   location: 'Ташкент, Мирабадский р-н',
+  locationSearchRegionSlug: '',
   locationCountryId: '',
   locationDistrictId: '',
   minPrice: '',
@@ -92,6 +95,10 @@ export default {
         categoryTreeLoading={false}
         categoryTreeError={false}
         onCategoryTreeRetry={() => undefined}
+        adsRegionsTree={undefined}
+        adsRegionsTreeLoading={false}
+        adsRegionsTreeError={false}
+        onAdsRegionsTreeRetry={() => undefined}
         diagonalOptions={DIAGONAL_OPTIONS}
         initialValues={initialValues}
         pickedMap={undefined}
@@ -112,6 +119,10 @@ export default {
         categoryTreeLoading={false}
         categoryTreeError={false}
         onCategoryTreeRetry={() => undefined}
+        adsRegionsTree={undefined}
+        adsRegionsTreeLoading={false}
+        adsRegionsTreeError={false}
+        onAdsRegionsTreeRetry={() => undefined}
         diagonalOptions={DIAGONAL_OPTIONS}
         initialValues={initialValues}
         pickedMap={{ lat: 55.7558, lng: 37.6173, address: 'Москва, центр', source: 'webview' }}

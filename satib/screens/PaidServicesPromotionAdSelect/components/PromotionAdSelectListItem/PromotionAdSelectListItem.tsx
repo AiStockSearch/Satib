@@ -178,7 +178,9 @@ export const PromotionAdSelectListItem = memo(function PromotionAdSelectListItem
         accessibilityState={{ disabled: props.disabled, checked: props.checked }}
         style={[styles.row, { alignItems: 'center', justifyContent: 'space-between' }]}>
         <View style={{ flexDirection: 'row' }}>
-          <Typography weight='medium' style={[styles.activity, { color: theme.colors.advertisementHeaderTitle }]}> Выбрать объявление</Typography>
+          <Typography weight='medium' style={[styles.activity, 
+            { color: theme.colors.advertisementHeaderTitle }
+            ]}> Выбрать объявление</Typography>
         </View>
         <View style={[styles.square, squareDynamic]}>
           {props.checked ? <SvgXml xml={checkSvg} /> : null}
@@ -271,8 +273,8 @@ function createStyles(colors: AppRestyleTheme['colors']) {
     },
     activity: {
       color: colors.foregroundSubdued,
-      fontSize: ms(10),
-      lineHeight: vs(10),
+      fontSize: ms(14),
+      lineHeight: vs(14),
       letterSpacing: -0.35,
     },
     disabledReason: {

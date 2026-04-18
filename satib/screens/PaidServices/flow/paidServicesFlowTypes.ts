@@ -20,6 +20,8 @@ export type PromotionAdSelectionState = {
   selectedMode: 'group' | 'single';
   singleSelectedAdId: string | null;
   pricingPerAd: number;
+  /** Шаг 3: согласие с условиями перед «Перейти к оплате». */
+  checkoutTermsAccepted: boolean;
   pageState: {
     page: number;
     pageSize: 10 | 20;
@@ -32,8 +34,14 @@ export type PromotionAdSelectionPatch = Partial<Omit<PromotionAdSelectionState, 
   pageState?: Partial<PromotionAdSelectionState['pageState']>;
 };
 
+/** Вариант экрана успеха после оплаты на шаге выбора объявлений. */
+export type PaidServicesPostCheckoutSuccessVariant = 'promotion_single' | 'promotion_package' | null;
+
 export type PaidServicesFlowFlags = {
   enteredPromotion: boolean;
+  /** Один выбранный id — для «Перейти к объявлению»; при нескольких объявлениях не используется. */
+  lastPromotedAdId: string | null;
+  lastPaidServicesSuccessVariant: PaidServicesPostCheckoutSuccessVariant;
 };
 
 export type PaidServicesFlowState = {

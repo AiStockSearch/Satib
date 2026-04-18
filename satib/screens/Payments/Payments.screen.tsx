@@ -83,13 +83,13 @@ export const PaymentsView = memo(function PaymentsView({
         triggerTitle: {
           color: theme.colors.listingDetailsTextSecondary,
           fontSize: s(10),
-          lineHeight: s(19),
+          lineHeight: s(10),
         },
         triggerValue: {
           color: theme.colors.listingDetailsTextPrimary,
           fontSize: s(14),
-          lineHeight: s(14),
-          marginTop: -s(2),
+          lineHeight: s(18),
+          // marginTop: -s(2),
         },
       }),
     [theme.colors.listingDetailsTextPrimary, theme.colors.listingDetailsTextSecondary],
@@ -128,7 +128,6 @@ export const PaymentsView = memo(function PaymentsView({
             accessibilityRole='button'
             accessibilityLabel={`${filterLabel}, ${filterDescription}`}
           >
-            <SymbolView name='arrow.up.arrow.down' size={18} tintColor={iconTints.sort} />
             <View style={triggerStyles.triggerTextWrap}>
               <Typography weight='light' style={triggerStyles.triggerTitle}>
                 {filterLabel}

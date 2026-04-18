@@ -31,6 +31,10 @@ export function getPromoteAdPath(adId: string): string {
   return `/ads/${encodeURIComponent(adId)}/promote`;
 }
 
+export function getPromoteGroupPath(): string {
+  return '/ads/promote/group';
+}
+
 export function getBumpFreeAdPath(adId: string): string {
   return `/ads/${encodeURIComponent(adId)}/bump-free`;
 }
@@ -53,5 +57,15 @@ export function getFavoritesBulkCheckPath(): string {
 
 export function getFavoritesListPath(): string {
   return '/ads/favorites';
+}
+
+/** `GET /ads/regions` — плоский список регионов UZ/TJ (Swagger: Location). */
+export function getAdsRegionsListPath(): string {
+  return '/ads/regions';
+}
+
+/** `GET /ads/regions/tree` — регионы с городами/районами (Swagger: Location). */
+export function getAdsRegionsTreePath(): string {
+  return '/ads/regions/tree';
 }
 

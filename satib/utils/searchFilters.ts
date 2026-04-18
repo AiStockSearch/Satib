@@ -1,11 +1,14 @@
 import type { FamousSearchQuery } from '@/core/datastore/types';
 import type { ListingWizardCategorySegment } from '@/features/listing-wizard';
+import { inferLocationIdsFromLabel } from '@/screens/CategoryFilters/utils/categoryFiltersLocationRegions';
 
 export type MapSource = 'list' | 'geolocation' | 'webview';
 
 export type SearchFilterPayload = {
   category: string;
   location: string;
+  /** Slug для query `region` в GET `/ads` и `/search/ads` (из дерева регионов или статики). */
+  regionSlug?: string;
   price: {
     min: number | null;
     max: number | null;
@@ -42,6 +45,12 @@ export type CategoryFiltersInitialValues = {
   /** Если задан (например из сохранённого состояния), имеет приоритет над строкой `category`. */
   categoryPath?: ListingWizardCategorySegment[];
   location: string;
+  /** Slug региона из последнего применённого поиска (`filters.regionSlug`). */
+  locationSearchRegionSlug?: string;
+  /** Выбор страны в экране фильтров (id из LOCATION_COUNTRY_OPTIONS). */
+  locationCountryId: string;
+  /** Выбор района в экране фильтров (id из списка по стране). */
+  locationDistrictId: string;
   minPrice: string;
   maxPrice: string;
   condition: 'any' | 'new' | 'used';
@@ -83,7 +92,12 @@ export function countActiveFilterDimensions(
 ): number {
   let n = 0;
   if (applied.category !== baseline.category) n += 1;
-  if (applied.location !== baseline.location) n += 1;
+  if (
+    applied.location !== baseline.location ||
+    (applied.regionSlug?.trim() ?? '') !== (baseline.regionSlug?.trim() ?? '')
+  ) {
+    n += 1;
+  }
   if (applied.price.min !== baseline.price.min || applied.price.max !== baseline.price.max) {
     n += 1;
   }
@@ -151,6 +165,10 @@ export function normalizeFilterPayload(
     filters: {
       category: (payload.category as string | undefined) ?? '',
       location: (payload.location as string | undefined) ?? '',
+      ...(() => {
+        const rs = (payload.regionSlug as string | undefined)?.trim();
+        return rs ? { regionSlug: rs } : {};
+      })(),
       price: {
         min: rawPrice.min === null || rawPrice.min === '' ? null : toNumber(rawPrice.min, 0),
         max: rawPrice.max === null || rawPrice.max === '' ? null : toNumber(rawPrice.max, 0),
@@ -189,10 +207,21 @@ export function getInitialValuesFromSearchQueries(
   const filters = (last as { filters?: Partial<SearchFilterPayload> }).filters;
   if (!filters) return defaults;
 
+  const location = filters.location ?? defaults.location;
+  const inferred = inferLocationIdsFromLabel(location);
+
+  const savedRegionSlug =
+    typeof filters.regionSlug === 'string' && filters.regionSlug.trim() !== ''
+      ? filters.regionSlug.trim()
+      : '';
+
   const next: CategoryFiltersInitialValues = {
     category: filters.category ?? defaults.category,
     categoryPath: defaults.categoryPath,
-    location: filters.location ?? defaults.location,
+    location,
+    locationSearchRegionSlug: savedRegionSlug || (defaults.locationSearchRegionSlug ?? ''),
+    locationCountryId: inferred.countryId || defaults.locationCountryId,
+    locationDistrictId: inferred.districtId || defaults.locationDistrictId,
     minPrice: filters.price?.min == null ? '' : String(filters.price.min),
     maxPrice: filters.price?.max == null ? '' : String(filters.price.max),
     condition: filters.condition ?? defaults.condition,

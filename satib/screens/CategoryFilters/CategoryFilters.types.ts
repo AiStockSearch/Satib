@@ -1,12 +1,16 @@
 import type { ListingWizardCategoryNode, ListingWizardCategorySegment } from '@/features/listing-wizard';
 import type { CategoryFiltersInitialValues } from '@/utils/searchFilters';
 import type { ApplyPayloadInput } from '@/screens/CategoryFilters/utils/categoryFiltersViewUtils';
+import type { LocationDistrictOption } from '@/screens/CategoryFilters/utils/categoryFiltersLocationRegions';
+import type { AdsRegionsTreeItemDto } from '@/api/ads/ads.types';
 
 export type CategoryFiltersFormValues = Omit<ApplyPayloadInput, 'selectedCategory'> & {
   categoryPath: ListingWizardCategorySegment[];
   categoryLegacyDisplay: string;
   locationCountryId: string;
   locationDistrictId: string;
+  /** Список для строки «Район» и модалки (статика RU/KZ + API для UZ/TJ). */
+  locationDistrictRows: LocationDistrictOption[];
 };
 
 export type CategoryFiltersViewModel = {
@@ -43,6 +47,8 @@ export type CategoryFiltersViewModel = {
   selectedLocation: string;
   locationCountryRowLabel: string;
   locationDistrictRowLabel: string;
+  locationCountryClearA11y: string;
+  locationDistrictClearA11y: string;
   categorySearchPlaceholder: string;
   categoryTreeErrorTitle: string;
   modalCloseLabel: string;
@@ -61,6 +67,8 @@ export type CategoryFiltersViewProps = {
   onOpenCategorySlot: (slot: 0 | 1 | 2) => void;
   onOpenLocationCountryModal: () => void;
   onOpenLocationDistrictModal: () => void;
+  onClearLocationCountry: () => void;
+  onClearLocationDistrict: () => void;
   onSetMinPrice: (value: string) => void;
   onSetMaxPrice: (value: string) => void;
   onSetCondition: (value: 'any' | 'new' | 'used') => void;
@@ -81,6 +89,12 @@ export type CategoryFiltersViewProps = {
   onClear: () => void;
 };
 
+/** View props without screen-level actions — used by SectionList item renderers. */
+export type CategoryFiltersItemRenderersContext = Omit<
+  CategoryFiltersViewProps,
+  'onClose' | 'onApply' | 'onClear'
+>;
+
 export type CategoryFiltersSlotBlockedReason = 'need_category' | 'need_depth';
 
 export type CategoryFiltersWrapperProps = {
@@ -89,6 +103,10 @@ export type CategoryFiltersWrapperProps = {
   categoryTreeLoading: boolean;
   categoryTreeError: boolean;
   onCategoryTreeRetry: () => void;
+  adsRegionsTree: AdsRegionsTreeItemDto[] | undefined;
+  adsRegionsTreeLoading: boolean;
+  adsRegionsTreeError: boolean;
+  onAdsRegionsTreeRetry: () => void;
   diagonalOptions: string[];
   initialValues: CategoryFiltersInitialValues;
   pickedMap:

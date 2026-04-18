@@ -1,6 +1,10 @@
 import { useCallback, useReducer } from 'react';
 import type { ListingWizardCategorySegment } from '@/features/listing-wizard';
 import type { CategoryFiltersInitialValues, MapSource } from '@/utils/searchFilters';
+import {
+  inferLocationIdsFromLabel,
+  resolveRegionSlug,
+} from '@/screens/CategoryFilters/utils/categoryFiltersLocationRegions';
 
 export type MultiSelectModalType = 'manufacturer' | 'model' | null;
 
@@ -11,6 +15,10 @@ export type CategoryFiltersState = {
   /** Подпись из сохранённого `filters.category`, пока пользователь не выбрал узел в дереве. */
   categoryLegacyDisplay: string;
   selectedLocation: string;
+  locationCountryId: string;
+  locationDistrictId: string;
+  /** Slug региона для поиска (актуально для пунктов из `GET /ads/regions/tree`). */
+  locationSearchRegionSlug: string;
   minPrice: string;
   maxPrice: string;
   condition: 'any' | 'new' | 'used';
@@ -29,8 +37,8 @@ export type CategoryFiltersState = {
   mapLng: string;
   mapAddress: string;
   categoryModalSlot: CategoryFiltersCategoryModalSlot | null;
-  locationModalVisible: boolean;
-  locationSourceModalVisible: boolean;
+  locationCountryModalVisible: boolean;
+  locationDistrictModalVisible: boolean;
   multiSelectModalType: MultiSelectModalType;
 };
 
@@ -51,10 +59,19 @@ type CategoryFiltersStateAction =
 export function createCategoryFiltersState(initialValues: CategoryFiltersInitialValues): CategoryFiltersState {
   const path = initialValues.categoryPath ?? [];
   const hasPath = path.length > 0;
+  const inferred = inferLocationIdsFromLabel(initialValues.location);
+  const countryId = initialValues.locationCountryId || inferred.countryId;
+  const districtId = initialValues.locationDistrictId || inferred.districtId;
   return {
     categoryPath: path,
     categoryLegacyDisplay: hasPath ? '' : (initialValues.category?.trim() ?? ''),
     selectedLocation: initialValues.location,
+    locationCountryId: countryId,
+    locationDistrictId: districtId,
+    locationSearchRegionSlug:
+      (initialValues.locationSearchRegionSlug ?? '').trim() ||
+      resolveRegionSlug(countryId, districtId) ||
+      '',
     minPrice: initialValues.minPrice,
     maxPrice: initialValues.maxPrice,
     condition: initialValues.condition,
@@ -73,8 +90,8 @@ export function createCategoryFiltersState(initialValues: CategoryFiltersInitial
     mapLng: initialValues.mapLng,
     mapAddress: initialValues.mapAddress,
     categoryModalSlot: null,
-    locationModalVisible: false,
-    locationSourceModalVisible: false,
+    locationCountryModalVisible: false,
+    locationDistrictModalVisible: false,
     multiSelectModalType: null,
   };
 }
@@ -98,6 +115,9 @@ export function categoryFiltersStateReducer(
     mapLng: String(action.payload.lng),
     mapAddress: action.payload.address,
     selectedLocation: action.payload.address || action.payload.fallbackLocation,
+    locationCountryId: '',
+    locationDistrictId: '',
+    locationSearchRegionSlug: '',
   };
 }
 

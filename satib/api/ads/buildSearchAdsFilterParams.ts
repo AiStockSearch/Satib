@@ -1,6 +1,17 @@
+import {
+  ADS_SEARCH_REGION_SLUG_TO_DTO,
+  normalizeAdsSearchRegionSlugKey,
+} from '@/screens/CreateListing/domain/resolve-ads-region/resolveAdsRegionFromLocation';
+import { inferRegionSlugFromLocationLabel } from '@/screens/CategoryFilters/utils/categoryFiltersLocationRegions';
 import type { NormalizedSearchQuery } from '@/utils/searchFilters';
 
 import type { GetAdsParams } from './adsApi';
+
+function canonicalSearchRegionSlug(raw: string | undefined): string | undefined {
+  const key = normalizeAdsSearchRegionSlugKey(raw);
+  if (!key) return undefined;
+  return Object.prototype.hasOwnProperty.call(ADS_SEARCH_REGION_SLUG_TO_DTO, key) ? key : undefined;
+}
 
 /** Подмножество `GetAdsParams` без пагинации/категории — то, что маппится из сохранённого поиска. */
 export type SearchAdsFilterParams = Pick<
@@ -42,8 +53,14 @@ export function buildSearchAdsFilterParamsFromNormalizedQuery(
   const out: SearchAdsFilterParams = {};
   if (f.price.min != null && Number.isFinite(f.price.min)) out.minPrice = f.price.min;
   if (f.price.max != null && Number.isFinite(f.price.max)) out.maxPrice = f.price.max;
-  const loc = (f.location ?? '').trim() || (normalized.location ?? '').trim();
-  if (loc.length > 0) out.location = loc;
+  const labelLoc = (f.location ?? '').trim() || (normalized.location ?? '').trim();
+  const fromStored = (f.regionSlug ?? '').trim();
+  const fromInfer = inferRegionSlugFromLocationLabel(labelLoc);
+  const regionRaw = (fromStored || fromInfer || '').trim();
+  if (regionRaw.length > 0) {
+    const canonical = canonicalSearchRegionSlug(regionRaw);
+    out.location = canonical ?? regionRaw;
+  }
   if (f.condition != null && f.condition !== 'any') out.condition = f.condition;
   if (f.exchangeEnabled === true) out.exchangeOnly = true;
   const rFrom = typeof f.rating?.from === 'number' && Number.isFinite(f.rating.from) ? f.rating.from : undefined;

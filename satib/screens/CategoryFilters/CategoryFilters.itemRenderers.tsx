@@ -1,98 +1,53 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { SettingsFormCheckboxRow } from '@/components/Molecules/SettingsFormCheckboxRow';
-import { SmoothToggleSwitch } from '@/components/Molecules/SmoothToggleSwitch';
 import { Typography } from '@/components/Typography';
-import {
-  PROCESSOR_MANUFACTURER_OPTIONS,
-  PROCESSOR_MODEL_OPTIONS,
-} from '@/screens/CategoryFilters/CategoryFilters.constants';
 import type { FilterSectionItemId } from '@/screens/CategoryFilters/CategoryFilters.sections';
 import { FilterSelectField } from '@/components/Molecules/FilterSelectField/FilterSelectField';
-import { NumericRangeInputs } from '@/components/Molecules/NumericRangeInputs/NumericRangeInputs';
 import { ConditionSegmentedControl } from '@/components/Molecules/ConditionSegmentedControl/ConditionSegmentedControl';
-import { FilterAccordionBlock } from '@/components/Organisms/FilterAccordionBlock';
 import { PriceFilterBlock } from '@/components/Organisms/PriceFilterBlock/PriceFilterBlock';
-import { ProcessorAccordionBlock } from '@/components/Organisms/ProcessorAccordionBlock/ProcessorAccordionBlock';
-import type { CategoryFiltersViewProps } from '@/screens/CategoryFilters/CategoryFilters.types';
+import type { CategoryFiltersItemRenderersContext } from '@/screens/CategoryFilters/CategoryFilters.types';
+import {
+  LOCATION_COUNTRY_OPTIONS,
+  getLocationDistrictOptions,
+  inferCountryLabelFromCompoundLocationLine,
+  stripCountryPrefixFromDistrictLine,
+} from '@/screens/CategoryFilters/utils/categoryFiltersLocationRegions';
 import { s } from '@/utils/scale';
-
-type RenderContext = {
-  vm: CategoryFiltersViewProps['vm'];
-  diagonalOptions: string[];
-  values: CategoryFiltersViewProps['values'];
-  isDiagonalExpanded: boolean;
-  isRatingExpanded: boolean;
-  isManufacturerExpanded: boolean;
-  isModelExpanded: boolean;
-  manufacturerSummary: string;
-  modelSummary: string;
-  categoryFilterPrimaryTextColor: string;
-  onOpenCategorySlot: (slot: 0 | 1 | 2) => void;
-  onOpenLocationSourceModal: () => void;
-  onSetMinPrice: (value: string) => void;
-  onSetMaxPrice: (value: string) => void;
-  onSetCondition: (value: 'any' | 'new' | 'used') => void;
-  onToggleDiagonalOption: (option: string) => void;
-  onToggleDiagonalExpanded: () => void;
-  onToggleRatingExpanded: () => void;
-  onToggleManufacturerExpanded: () => void;
-  onToggleModelExpanded: () => void;
-  onOpenManufacturerModal: () => void;
-  onOpenModelModal: () => void;
-  onSetSelectedManufacturers: (value: string[]) => void;
-  onSetSelectedModels: (value: string[]) => void;
-  onSetRatingFrom: (value: string) => void;
-  onSetRatingTo: (value: string) => void;
-  onSetExchangeEnabled: (value: boolean) => void;
-};
 
 type RendererRegistry = Record<FilterSectionItemId, () => React.JSX.Element>;
 
-export function createCategoryFiltersItemRenderers(ctx: RenderContext): RendererRegistry {
+export function createCategoryFiltersItemRenderers(
+  ctx: CategoryFiltersItemRenderersContext
+): RendererRegistry {
   const {
     vm,
-    diagonalOptions,
     values,
-    isDiagonalExpanded,
-    isRatingExpanded,
-    isManufacturerExpanded,
-    isModelExpanded,
-    manufacturerSummary,
-    modelSummary,
-    categoryFilterPrimaryTextColor,
     onOpenCategorySlot,
-    onOpenLocationSourceModal,
+    onOpenLocationCountryModal,
+    onOpenLocationDistrictModal,
+    onClearLocationCountry,
+    onClearLocationDistrict,
     onSetMinPrice,
     onSetMaxPrice,
     onSetCondition,
-    onToggleDiagonalOption,
-    onToggleDiagonalExpanded,
-    onToggleRatingExpanded,
-    onToggleManufacturerExpanded,
-    onToggleModelExpanded,
-    onOpenManufacturerModal,
-    onOpenModelModal,
-    onSetSelectedManufacturers,
-    onSetSelectedModels,
-    onSetRatingFrom,
-    onSetRatingTo,
-    onSetExchangeEnabled,
   } = ctx;
   const {
-    categoryPath,
+    categoryPath: categoryPathRaw,
     categoryLegacyDisplay,
-    selectedLocation,
-    minPrice,
-    maxPrice,
-    condition,
-    selectedDiagonals,
-    selectedManufacturers,
-    selectedModels,
-    ratingFrom,
-    ratingTo,
-    exchangeEnabled,
+    condition: conditionRaw,
+    locationCountryId,
+    locationDistrictId,
+    selectedLocation: selectedLocationRaw,
+    minPrice: minPriceRaw,
+    maxPrice: maxPriceRaw,
+    locationDistrictRows: locationDistrictRowsRaw,
   } = values;
+
+  const categoryPath = categoryPathRaw ?? [];
+  const selectedLocation = selectedLocationRaw ?? '';
+  const condition = conditionRaw ?? 'any';
+  const minPrice = minPriceRaw ?? '';
+  const maxPrice = maxPriceRaw ?? '';
 
   const categoryPrimaryValue =
     (categoryPath[0]?.title ?? categoryLegacyDisplay) || vm.categorySelectPlaceholder;
@@ -109,6 +64,30 @@ export function createCategoryFiltersItemRenderers(ctx: RenderContext): Renderer
           .join(' · ')
       : '';
   const subcategoryDisabled = categoryPath.length < 1;
+
+  const countryLabelFromId = LOCATION_COUNTRY_OPTIONS.find((c) => c.id === locationCountryId)?.label;
+  const countryLabelFromLine = inferCountryLabelFromCompoundLocationLine(selectedLocation);
+  const countryLabel = countryLabelFromId ?? countryLabelFromLine ?? vm.categorySelectPlaceholder;
+  const hasCountrySelection = Boolean(locationCountryId) || Boolean(countryLabelFromLine);
+
+  const districtOptions =
+    locationDistrictRowsRaw && locationDistrictRowsRaw.length > 0
+      ? locationDistrictRowsRaw
+      : getLocationDistrictOptions(locationCountryId);
+  const districtStructuredLabel = districtOptions.find((d) => d.id === locationDistrictId)?.label?.trim();
+  const districtFallbackLine =
+    !locationCountryId && selectedLocation.trim() ? selectedLocation.trim() : '';
+  const districtSourceLine =
+    (districtStructuredLabel && districtStructuredLabel.length > 0
+      ? districtStructuredLabel
+      : locationDistrictId && selectedLocation.trim()
+        ? selectedLocation.trim()
+        : districtFallbackLine) || '';
+  const districtValue =
+    (districtSourceLine
+      ? stripCountryPrefixFromDistrictLine(locationCountryId, districtSourceLine)
+      : '') || vm.categorySelectPlaceholder;
+  const hasDistrictSelection = Boolean(locationDistrictId);
 
   return {
     category: () => (
@@ -139,10 +118,23 @@ export function createCategoryFiltersItemRenderers(ctx: RenderContext): Renderer
     location: () => (
       <View style={styles.rowBlock}>
         <FilterSelectField
-          label={vm.locationLabel}
-          value={selectedLocation}
-          testID='category-filters-select-location'
-          onPress={onOpenLocationSourceModal}
+          label={vm.locationCountryRowLabel}
+          value={countryLabel}
+          testID='category-filters-select-location-country'
+          onPress={onOpenLocationCountryModal}
+          onClear={hasCountrySelection ? onClearLocationCountry : undefined}
+          clearAccessibilityLabel={vm.locationCountryClearA11y}
+        />
+        <FilterSelectField
+          label={vm.locationDistrictRowLabel}
+          value={districtValue}
+          testID='category-filters-select-location-district'
+          disabled={!locationCountryId && !selectedLocation.trim()}
+          onPress={
+            locationCountryId ? onOpenLocationDistrictModal : onOpenLocationCountryModal
+          }
+          onClear={hasDistrictSelection ? onClearLocationDistrict : undefined}
+          clearAccessibilityLabel={vm.locationDistrictClearA11y}
         />
       </View>
     ),
@@ -154,6 +146,7 @@ export function createCategoryFiltersItemRenderers(ctx: RenderContext): Renderer
           maxPrice={maxPrice}
           onSetMinPrice={onSetMinPrice}
           onSetMaxPrice={onSetMaxPrice}
+          showSlider={false}
         />
       </View>
     ),
@@ -169,111 +162,15 @@ export function createCategoryFiltersItemRenderers(ctx: RenderContext): Renderer
         />
       </View>
     ),
-    diagonal: () => (
-      <View style={styles.rowBlock}>
-        <FilterAccordionBlock
-          expanded={isDiagonalExpanded}
-          title={vm.diagonalLabel}
-          collapsedSubtitle={
-            selectedDiagonals.length > 0 ? selectedDiagonals.join(', ') : undefined
-          }
-          toggleTestID='category-filters-diagonal-toggle'
-          onToggle={onToggleDiagonalExpanded}
-        >
-          <View style={styles.diagonalCheckboxList}>
-            {diagonalOptions.map((option) => (
-              <SettingsFormCheckboxRow
-                key={option}
-                testID={`category-filters-diagonal-${option}`}
-                label={option}
-                checked={selectedDiagonals.includes(option)}
-                onToggle={() => onToggleDiagonalOption(option)}
-              />
-            ))}
-          </View>
-        </FilterAccordionBlock>
-      </View>
-    ),
-    manufacturer: () => (
-      <View style={styles.rowBlock}>
-        <ProcessorAccordionBlock
-          expanded={isManufacturerExpanded}
-          title={vm.processorManufacturerLabel}
-          summary={manufacturerSummary}
-          toggleTestID='category-filters-manufacturer-toggle'
-          openModalTestID='category-filters-manufacturer-open-modal'
-          selectedItems={PROCESSOR_MANUFACTURER_OPTIONS.filter((option) =>
-            selectedManufacturers.includes(option.id)
-          )}
-          onToggle={onToggleManufacturerExpanded}
-          onOpenModal={onOpenManufacturerModal}
-          onRemoveItem={(id) =>
-            onSetSelectedManufacturers(selectedManufacturers.filter((item) => item !== id))
-          }
-        />
-      </View>
-    ),
-    model: () => (
-      <View style={styles.rowBlock}>
-        <ProcessorAccordionBlock
-          expanded={isModelExpanded}
-          title={vm.processorModelLabel}
-          summary={modelSummary}
-          toggleTestID='category-filters-model-toggle'
-          openModalTestID='category-filters-model-open-modal'
-          selectedItems={PROCESSOR_MODEL_OPTIONS.filter((option) => selectedModels.includes(option.id))}
-          onToggle={onToggleModelExpanded}
-          onOpenModal={onOpenModelModal}
-          onRemoveItem={(id) => onSetSelectedModels(selectedModels.filter((item) => item !== id))}
-        />
-      </View>
-    ),
-    rating: () => (
-      <View style={styles.rowBlock}>
-        <FilterAccordionBlock
-          expanded={isRatingExpanded}
-          title={vm.ratingLabel}
-          collapsedSubtitle={`${ratingFrom} — ${ratingTo}`}
-          toggleTestID='category-filters-rating-toggle'
-          onToggle={onToggleRatingExpanded}
-        >
-          <NumericRangeInputs
-            minTestID='category-filters-rating-from'
-            maxTestID='category-filters-rating-to'
-            minValue={ratingFrom}
-            maxValue={ratingTo}
-            minPlaceholder={vm.ratingFromLabel}
-            maxPlaceholder={vm.ratingToLabel}
-            onSetMin={onSetRatingFrom}
-            onSetMax={onSetRatingTo}
-          />
-        </FilterAccordionBlock>
-      </View>
-    ),
-    exchange: () => (
-      <View style={styles.rowBlock}>
-        <View style={styles.switchRow}>
-          <Typography
-            weight='light'
-            style={[styles.label, { color: categoryFilterPrimaryTextColor }]}
-          >
-            {vm.exchangeLabel}
-          </Typography>
-          <SmoothToggleSwitch
-            testID='category-filters-exchange-switch'
-            value={exchangeEnabled}
-            onValueChange={onSetExchangeEnabled}
-          />
-        </View>
-      </View>
-    ),
+    diagonal: () => <></>,
+    manufacturer: () => <></>,
+    model: () => <></>,
+    rating: () => <></>,
+    exchange: () => <></>,
   };
 }
 
 const styles = StyleSheet.create({
   rowBlock: { paddingTop: s(20), gap: s(8) },
   label: { fontSize: 16, lineHeight: 18 },
-  diagonalCheckboxList: { gap: s(4), paddingTop: s(2),paddingLeft: s(12) },
-  switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
 });
-

@@ -36,7 +36,7 @@ describe('Paid Services Cosmos fixtures', () => {
     expect(Object.keys(paidServicesPackageCardFixtures).length).toBeGreaterThan(0);
     expect(Object.keys(paidServicesPromoBannerFixtures).length).toBeGreaterThan(0);
     expect(Object.keys(paidServicesIntegrationFixtures).length).toBeGreaterThanOrEqual(5);
-    expect(Object.keys(paidServicesSuccessIntegrationFixtures).length).toBeGreaterThanOrEqual(5);
+    expect(Object.keys(paidServicesSuccessIntegrationFixtures).length).toBeGreaterThanOrEqual(7);
   });
 
   it.each([
@@ -56,6 +56,8 @@ describe('Paid Services Cosmos fixtures', () => {
     ['PaidServicesSuccess.integration.TightCopy', paidServicesSuccessIntegrationFixtures.TightCopy],
     ['PaidServicesSuccess.integration.LongOrderLabel', paidServicesSuccessIntegrationFixtures.LongOrderLabel],
     ['PaidServicesSuccess.integration.LongCtaLabels', paidServicesSuccessIntegrationFixtures.LongCtaLabels],
+    ['PaidServicesSuccess.integration.PromotionSingle', paidServicesSuccessIntegrationFixtures.PromotionSingle],
+    ['PaidServicesSuccess.integration.PromotionPackage', paidServicesSuccessIntegrationFixtures.PromotionPackage],
   ] as const)('renders %s under Restyle', (_label, Fixture) => {
     const Comp = Fixture as React.ComponentType;
     const { toJSON } = renderPaidServicesFixture(<Comp />);

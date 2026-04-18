@@ -25,7 +25,7 @@ export type HomeOfferCardGridProps = {
   favoriteRemoveA11yLabel?: string;
 };
 
-const fallbackImage = require('@/assets/images/playstore-icon.png');
+const fallbackImage = require('@/assets/images/iconSatib.png');
 const FAVORITE_ADD_FALLBACK_A11Y_LABEL = 'Добавить в избранное';
 const FAVORITE_REMOVE_FALLBACK_A11Y_LABEL = 'Удалить из избранного';
 

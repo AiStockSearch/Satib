@@ -1,4 +1,5 @@
 import type { ExpoConfig } from 'expo/config';
+import bootsplash from 'react-native-bootsplash/expo';
 
 const googleMapsAndroidKey = process.env.EXPO_PUBLIC_GOOGLE_MAPS_ANDROID_API_KEY ?? '';
 
@@ -6,6 +7,7 @@ const config: ExpoConfig = {
   name: 'satib',
   slug: 'satib',
   version: '1.0.0',
+  platforms: ['ios', 'android', 'web'],
   orientation: 'portrait',
   icon: './assets/images/playstore-icon.png',
   scheme: 'satib',
@@ -32,8 +34,8 @@ const config: ExpoConfig = {
     adaptiveIcon: {
       // Aligned with easyappicon `ic_launcher_background` (#ffffff) + foreground layer
       backgroundColor: '#ffffff',
-      foregroundImage: './assets/images/android-icon-foreground.png',
-      monochromeImage: './assets/images/android-icon-monochrome.png',
+      foregroundImage: './assets/images/playstore-icon.png',
+      monochromeImage: './assets/images/playstore-icon.png',
     },
     predictiveBackGestureEnabled: false,
     config: {
@@ -55,21 +57,16 @@ const config: ExpoConfig = {
   owner: 'slavagood',
   plugins: [
     './plugins/withAndroidPackageHardening.js',
+    './plugins/withAndroidCoreSplashScreen.js',
     './plugins/withAndroidNdk16kPageSize.js',
     'expo-web-browser',
     'expo-secure-store',
-    [
-      'expo-splash-screen',
-      {
-        image: './assets/images/playstore-icon.png',
-        resizeMode: 'contain',
-        backgroundColor: '#ffffff',
-        dark: {
-          image: './assets/images/playstore-icon.png',
-          backgroundColor: '#ffffff',
-        },
-      },
-    ],
+    bootsplash({
+      logo: './assets/images/android-icon-foreground.png',
+      background: '#ffffff',
+      logoWidth: 400,
+      assetsOutput: 'assets/bootsplash',
+    }),
     [
       'expo-notifications',
       {

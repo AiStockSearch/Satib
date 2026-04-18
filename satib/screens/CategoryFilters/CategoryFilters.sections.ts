@@ -18,8 +18,5 @@ export type FilterSection = {
 
 export const CATEGORY_FILTERS_SECTIONS: FilterSection[] = [
   { title: '', data: [{ id: 'category' }, { id: 'location' }, { id: 'price' }] },
-  { title: '', data: [{ id: 'condition' }, { id: 'diagonal' }] },
-  { title: '', data: [{ id: 'manufacturer' }, { id: 'model' }] },
-  { title: '', data: [{ id: 'rating' }, { id: 'exchange' }] },
 ];
 

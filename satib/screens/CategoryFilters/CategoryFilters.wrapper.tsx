@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { getMergedLocationDistrictOptions } from '@/screens/CategoryFilters/utils/buildLocationDistrictOptionsFromAdsTree';
 import type { ListingWizardCategorySegment } from '@/features/listing-wizard';
 import { CategoryTreeSearchModalConnected } from '@/components/Modal/CategoryTreeSearchModal';
 import { SearchableListModalConnected } from '@/components/Modal/SearchableListModal';
@@ -11,7 +12,6 @@ import { PROCESSOR_MANUFACTURER_OPTIONS, PROCESSOR_MODEL_OPTIONS } from '@/scree
 import {
   LOCATION_COUNTRY_OPTIONS,
   formatStructuredLocationLabel,
-  getLocationDistrictOptions,
 } from '@/screens/CategoryFilters/utils/categoryFiltersLocationRegions';
 import type { CategoryFiltersWrapperProps } from './CategoryFilters.types';
 import { CategoryFiltersView } from './CategoryFilters.screen';
@@ -22,6 +22,10 @@ export function CategoryFiltersWrapper({
   categoryTreeLoading,
   categoryTreeError,
   onCategoryTreeRetry,
+  adsRegionsTree,
+  adsRegionsTreeLoading: _adsRegionsTreeLoading,
+  adsRegionsTreeError: _adsRegionsTreeError,
+  onAdsRegionsTreeRetry: _onAdsRegionsTreeRetry,
   diagonalOptions,
   initialValues,
   pickedMap,
@@ -84,6 +88,28 @@ export function CategoryFiltersWrapper({
     [update],
   );
 
+  const clearLocationCountry = useCallback(() => {
+    update({
+      locationCountryId: '',
+      locationDistrictId: '',
+      locationSearchRegionSlug: '',
+      selectedLocation: '',
+      locationCountryModalVisible: false,
+      locationDistrictModalVisible: false,
+    });
+  }, [update]);
+
+  const clearLocationDistrict = useCallback(() => {
+    const row = LOCATION_COUNTRY_OPTIONS.find((c) => c.id === state.locationCountryId);
+    const onlyCountry = row?.label?.trim() ?? '';
+    update({
+      locationDistrictId: '',
+      locationSearchRegionSlug: '',
+      selectedLocation: onlyCountry,
+      locationDistrictModalVisible: false,
+    });
+  }, [state.locationCountryId, update]);
+
   const tryOpenCategorySlot = useCallback(
     (slot: 0 | 1 | 2) => {
       if (!categoryTreeRoot || categoryTreeLoading || categoryTreeError) return;
@@ -119,6 +145,11 @@ export function CategoryFiltersWrapper({
     vm.processorModelPlaceholder
   );
 
+  const locationDistrictRows = useMemo(
+    () => getMergedLocationDistrictOptions(state.locationCountryId, adsRegionsTree),
+    [adsRegionsTree, state.locationCountryId],
+  );
+
   return (
     <>
       <CategoryFiltersView
@@ -143,6 +174,7 @@ export function CategoryFiltersWrapper({
           mapLat: state.mapLat,
           mapLng: state.mapLng,
           mapAddress: state.mapAddress,
+          locationDistrictRows,
         }}
         isDiagonalExpanded={state.isDiagonalExpanded}
         isRatingExpanded={state.isRatingExpanded}
@@ -153,6 +185,8 @@ export function CategoryFiltersWrapper({
         onOpenCategorySlot={tryOpenCategorySlot}
         onOpenLocationCountryModal={() => update({ locationCountryModalVisible: true })}
         onOpenLocationDistrictModal={() => update({ locationDistrictModalVisible: true })}
+        onClearLocationCountry={clearLocationCountry}
+        onClearLocationDistrict={clearLocationDistrict}
         onSetMinPrice={(value) => update({ minPrice: value })}
         onSetMaxPrice={(value) => update({ maxPrice: value })}
         onSetCondition={(value) => update({ condition: value })}
@@ -193,6 +227,7 @@ export function CategoryFiltersWrapper({
             selectedLocation: state.selectedLocation,
             locationCountryId: state.locationCountryId,
             locationDistrictId: state.locationDistrictId,
+            locationSearchRegionSlug: state.locationSearchRegionSlug,
             minPrice: state.minPrice,
             maxPrice: state.maxPrice,
             condition: state.condition,
@@ -286,6 +321,7 @@ export function CategoryFiltersWrapper({
               locationCountryModalVisible: false,
               locationCountryId: '',
               locationDistrictId: '',
+              locationSearchRegionSlug: '',
               selectedLocation: '',
               mapLat: '',
               mapLng: '',
@@ -301,6 +337,7 @@ export function CategoryFiltersWrapper({
             locationCountryModalVisible: false,
             locationCountryId: row.id,
             locationDistrictId: '',
+            locationSearchRegionSlug: '',
             selectedLocation: '',
             mapLat: '',
             mapLng: '',
@@ -318,25 +355,30 @@ export function CategoryFiltersWrapper({
         searchEnabled={false}
         title={vm.locationDistrictRowLabel}
         closeLabel={vm.modalCloseLabel}
-        items={getLocationDistrictOptions(state.locationCountryId)}
+        items={locationDistrictRows}
         selectedIds={state.locationDistrictId ? [state.locationDistrictId] : []}
         onSubmitSelection={(payload) => {
           if (!payload.selectedIds.length) {
             update({
               locationDistrictModalVisible: false,
               locationDistrictId: '',
+              locationSearchRegionSlug: '',
               selectedLocation: '',
             });
             return;
           }
           const id = payload.selectedIds[0];
-          const options = getLocationDistrictOptions(state.locationCountryId);
-          const selected = options.find((x) => x.id === id);
+          const selected = locationDistrictRows.find((x) => x.id === id);
           if (!selected) return;
-          const label = formatStructuredLocationLabel(state.locationCountryId, selected.id);
+          const label = formatStructuredLocationLabel(
+            state.locationCountryId,
+            selected.id,
+            locationDistrictRows,
+          );
           update({
             locationDistrictModalVisible: false,
             locationDistrictId: selected.id,
+            locationSearchRegionSlug: selected.regionSlug,
             selectedLocation: label,
           });
         }}

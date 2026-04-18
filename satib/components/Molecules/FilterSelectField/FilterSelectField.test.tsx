@@ -1,5 +1,6 @@
 import React from 'react';
 import { render } from '@testing-library/react-native';
+import { AppRestyleProvider } from '@/theme';
 import { FilterSelectField } from './FilterSelectField';
 
 const mockAppTextField = jest.fn(() => null);
@@ -8,13 +9,17 @@ jest.mock('@/components/Molecules/AppTextField', () => ({
   AppTextField: (props: unknown) => mockAppTextField(props),
 }));
 
+function renderWithTheme(ui: React.ReactElement) {
+  return render(<AppRestyleProvider forcedScheme='light'>{ui}</AppRestyleProvider>);
+}
+
 describe('FilterSelectField', () => {
   beforeEach(() => {
     mockAppTextField.mockClear();
   });
 
   it('shows fallback error when required and value is empty', () => {
-    render(
+    renderWithTheme(
       <FilterSelectField
         label='Категория *'
         value=''
@@ -32,7 +37,7 @@ describe('FilterSelectField', () => {
   });
 
   it('does not show fallback error for required non-empty single-char value', () => {
-    render(
+    renderWithTheme(
       <FilterSelectField
         label='Категория *'
         value='A'
@@ -49,7 +54,7 @@ describe('FilterSelectField', () => {
   });
 
   it('does not override explicit status/errorText from caller', () => {
-    render(
+    renderWithTheme(
       <FilterSelectField
         label='Категория *'
         value=''
@@ -71,7 +76,7 @@ describe('FilterSelectField', () => {
   it('uses explicit isRequired over label marker for fallback behavior', () => {
     const onPress = () => undefined;
 
-    render(
+    renderWithTheme(
       <FilterSelectField
         label='Категория'
         isRequired
@@ -87,7 +92,7 @@ describe('FilterSelectField', () => {
       }),
     );
 
-    render(
+    renderWithTheme(
       <FilterSelectField
         label='Категория *'
         isRequired={false}
@@ -100,6 +105,26 @@ describe('FilterSelectField', () => {
     expect(mockAppTextField).toHaveBeenLastCalledWith(
       expect.objectContaining({
         status: undefined,
+      }),
+    );
+  });
+
+  it('passes rightAccessory when onClear and value are set', () => {
+    const onClear = jest.fn();
+    renderWithTheme(
+      <FilterSelectField
+        label='Страна'
+        value='Узбекистан'
+        testID='filter-select-with-clear'
+        onPress={() => undefined}
+        onClear={onClear}
+        clearAccessibilityLabel='Сбросить'
+      />,
+    );
+
+    expect(mockAppTextField).toHaveBeenCalledWith(
+      expect.objectContaining({
+        rightAccessory: expect.any(Object),
       }),
     );
   });

@@ -1,7 +1,7 @@
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import type { NavigationProp } from '@react-navigation/native';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTheme } from '@shopify/restyle';
 import React from 'react';
@@ -11,7 +11,7 @@ import type { AdListItemDto } from '@/api/ads';
 import {
   buildHomeSubcategoriesSortChoiceOptions,
   SORT_SURFACE_OPTION_TEST_ID_PREFIX,
-  withHomeSubcategoriesSortRowIcons
+  withHomeSubcategoriesSortRowIcons,
 } from '@/components/Feature/sort';
 import { SortingModalConnected } from '@/components/Modal/SortingModal';
 import { APP_ROUTER } from '@/constants/ROUTER';
@@ -25,6 +25,7 @@ import type { AppRestyleTheme } from '@/theme';
 
 import { useHomeSearchAdsData } from './data/useHomeSearchAdsData';
 import { HomeSearchView } from './HomeSearch.screen';
+import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'HomeSearch'>;
 
@@ -36,6 +37,7 @@ export function HomeSearchConnectedScreen({ route }: Props) {
   const { i18n } = useLingui();
   const theme = useTheme<AppRestyleTheme>();
   const { locale, market } = useSatibRuntimeSettings();
+  const {hideBottomTabs,showBottomTabs} = useBottomTabsVisibility();
 
   const [queryDraft, setQueryDraft] = React.useState(route.params?.searchQuery ?? '');
   const [submittedQuery, setSubmittedQuery] = React.useState(route.params?.searchQuery ?? '');
@@ -43,6 +45,18 @@ export function HomeSearchConnectedScreen({ route }: Props) {
   const [selectedSortId, setSelectedSortId] = React.useState<string | null>(null);
   const [hasSubmittedNonEmptyQuery, setHasSubmittedNonEmptyQuery] = React.useState(false);
 
+  const searchCategoryId = route.params?.searchCategoryId?.trim() ?? '';
+  const searchRegion = route.params?.searchRegion?.trim() ?? '';
+  const searchMinPrice = route.params?.searchMinPrice;
+  const searchMaxPrice = route.params?.searchMaxPrice;
+  const filterSummaryLine = route.params?.searchFiltersSummary?.trim() ?? '';
+
+  useFocusEffect(
+    React.useCallback(() => {
+      hideBottomTabs();
+      return () => showBottomTabs();
+    }, [hideBottomTabs, showBottomTabs])
+  );
   const onSubmitQuery = React.useCallback((value: string) => {
     const trimmed = value.trim();
     setQueryDraft(value);
@@ -57,7 +71,12 @@ export function HomeSearchConnectedScreen({ route }: Props) {
     sortId: selectedSortId,
     locale,
     market,
+    categoryId: searchCategoryId || undefined,
+    region: searchRegion || undefined,
+    minPrice: searchMinPrice ?? null,
+    maxPrice: searchMaxPrice ?? null,
   });
+
   const searchQuery = route.params?.searchQuery;
   const initialCategoryId = route.params?.initialCategoryId;
   const initialCategoryLabel = route.params?.initialCategoryLabel;
@@ -65,16 +84,15 @@ export function HomeSearchConnectedScreen({ route }: Props) {
   const timeoutIdRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
   React.useEffect(() => {
-    if (searchQuery && searchQuery?.length > 0) {
-      timeoutIdRef.current = setTimeout(() => {
-        onSubmitQuery(searchQuery);
-      }, 400);
-    }
+    const q = searchQuery?.trim() ?? '';
+    if (q.length === 0) return;
+    timeoutIdRef.current = setTimeout(() => {
+      onSubmitQuery(searchQuery ?? '');
+    }, 400);
     return () => {
-      clearTimeout(timeoutIdRef.current ?? (undefined as unknown as any));
-    }
-  }, [])
-
+      if (timeoutIdRef.current != null) clearTimeout(timeoutIdRef.current);
+    };
+  }, [onSubmitQuery, searchQuery]);
 
   const adsCopy = React.useMemo(
     () => ({
@@ -131,10 +149,10 @@ export function HomeSearchConnectedScreen({ route }: Props) {
 
   const onPressFilters = React.useCallback(() => {
     appNavigation.navigate(APP_ROUTER.CategoryFilters, {
-      initialCategoryId,
+      initialCategoryId: searchCategoryId || initialCategoryId,
       initialCategoryLabel,
     });
-  }, [appNavigation, initialCategoryId, initialCategoryLabel]);
+  }, [appNavigation, initialCategoryId, initialCategoryLabel, searchCategoryId]);
 
   const onPressItem = React.useCallback(
     (item: HomeSectionItem) => {
@@ -151,11 +169,18 @@ export function HomeSearchConnectedScreen({ route }: Props) {
   );
 
   const sortActive = selectedSortId != null;
-  const isInitialState = !hasSubmittedNonEmptyQuery;
+  const hasStructuralSearch =
+    searchCategoryId.length > 0 ||
+    searchRegion.length > 0 ||
+    (searchMinPrice != null && Number.isFinite(searchMinPrice)) ||
+    (searchMaxPrice != null && Number.isFinite(searchMaxPrice));
+
+  const isInitialState = !hasSubmittedNonEmptyQuery && !hasStructuralSearch;
   const isDebouncePending = submittedQuery.length > 0 && adsQuery.debouncedQuery !== submittedQuery;
   const isSearchPending = isDebouncePending || adsQuery.isLoading || adsQuery.isFetching;
   const hasCompletedSearchCycle =
-    submittedQuery.length > 0 && adsQuery.debouncedQuery === submittedQuery && adsQuery.isFetched;
+    (submittedQuery.length > 0 && adsQuery.debouncedQuery === submittedQuery && adsQuery.isFetched) ||
+    (hasStructuralSearch && adsQuery.isFetched && !adsQuery.isLoading);
 
   return (
     <View style={styles.root}>
@@ -172,6 +197,7 @@ export function HomeSearchConnectedScreen({ route }: Props) {
           sortButtonLabel: i18n._(t`Сортировать`),
           filtersButtonLabel: i18n._(t`Фильтры`),
         }}
+        filterSummaryLine={filterSummaryLine || null}
         query={queryDraft ?? ''}
         onChangeQuery={setQueryDraft}
         onSubmitQuery={onSubmitQuery}
@@ -186,8 +212,8 @@ export function HomeSearchConnectedScreen({ route }: Props) {
         onEndReached={
           adsQuery.hasNextPage && !adsQuery.isFetchingNextPage
             ? () => {
-              void adsQuery.fetchNextPage();
-            }
+                void adsQuery.fetchNextPage();
+              }
             : undefined
         }
         isFetchingNextPage={adsQuery.isFetchingNextPage}

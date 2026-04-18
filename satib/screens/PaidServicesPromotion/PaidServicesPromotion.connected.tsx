@@ -44,7 +44,6 @@ function PaidServicesPromotionScreenBase() {
   useFocusEffect(
     useCallback(() => {
       hideBottomTabs();
-      return () => showBottomTabs();
     }, [hideBottomTabs, showBottomTabs])
   );
 

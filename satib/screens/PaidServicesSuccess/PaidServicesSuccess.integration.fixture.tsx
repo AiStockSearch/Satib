@@ -18,15 +18,24 @@ function buildProps(overrides: Partial<PaidServicesSuccessViewProps> = {}): Paid
     bottomInset: 34,
     screenBg: L.walletTopUpScreenCanvas,
     title: 'Успех',
+    successVariant: null,
     headline: 'Оплата прошла успешно',
     detailMessage: 'Услуга будет активирована в течение нескольких минут.',
     orderLabel: 'Номер заказа',
     orderRef: 'CL-2026-00142',
     goProfileLabel: 'В профиль',
     goHomeLabel: 'На главную',
+    promotionSinglePrimaryLabel: 'Перейти к объявлению',
+    promotionSingleSecondaryLabel: 'Мои объявления',
+    promotionPackagePrimaryLabel: 'Разместить объявление',
+    promotionPackageSecondaryLabel: 'Вернуться на главную',
     onPressBack: noop,
     onPressGoProfile: noop,
     onPressGoHome: noop,
+    onPressPromotionSinglePrimary: noop,
+    onPressPromotionSingleSecondary: noop,
+    onPressPromotionPackagePrimary: noop,
+    onPressPromotionPackageSecondary: noop,
     ...overrides,
   };
 }
@@ -104,6 +113,32 @@ export default {
           {...buildProps({
             goProfileLabel: 'Перейти в личный кабинет и проверить статус объявления',
             goHomeLabel: 'Вернуться на главную ленту объявлений и продолжить поиск',
+          })}
+        />
+      </View>
+    </WithProviders>
+  ),
+
+  PromotionSingle: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <PaidServicesSuccessView
+          {...buildProps({
+            successVariant: 'promotion_single',
+            headline: 'Продвижение запущено',
+          })}
+        />
+      </View>
+    </WithProviders>
+  ),
+
+  PromotionPackage: () => (
+    <WithProviders>
+      <View style={{ flex: 1 }}>
+        <PaidServicesSuccessView
+          {...buildProps({
+            successVariant: 'promotion_package',
+            headline: 'Пакет объявлений оплачен',
           })}
         />
       </View>

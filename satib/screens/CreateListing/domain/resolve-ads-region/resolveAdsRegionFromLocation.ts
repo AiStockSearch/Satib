@@ -12,7 +12,11 @@ export type ResolveAdsRegionResult = {
   source: RegionResolveSource;
 };
 
-const REGION_CODE_MAP: Record<string, AdsRegionDto> = {
+/**
+ * Slug для query `region` в `GET /search/ads` (ключи совпадают с бэкендом / DTO регионов).
+ * Используйте как единственный источник slug’ов для фильтров и поиска.
+ */
+export const ADS_SEARCH_REGION_SLUG_TO_DTO: Readonly<Record<string, AdsRegionDto>> = {
   tashkent: 'TASHKENT',
   tashkent_region: 'TASHKENT_REGION',
   samarkand: 'SAMARKAND',
@@ -30,6 +34,8 @@ const REGION_CODE_MAP: Record<string, AdsRegionDto> = {
   qashqadaryo: 'QASHQADARYO',
   navoiy: 'NAVOIY',
 };
+
+const REGION_CODE_MAP: Record<string, AdsRegionDto> = ADS_SEARCH_REGION_SLUG_TO_DTO;
 
 const REGION_NAME_ALIAS_MAP: Record<string, AdsRegionDto> = {
   tashkent: 'TASHKENT',
@@ -95,6 +101,11 @@ function normalizeRegionCodeKey(value: string | null | undefined): string {
     .toLowerCase()
     .replaceAll('ё', 'е')
     .replaceAll(/\s+/g, '_');
+}
+
+/** Нормализация slug’а перед сопоставлением с `ADS_SEARCH_REGION_SLUG_TO_DTO`. */
+export function normalizeAdsSearchRegionSlugKey(value: string | null | undefined): string {
+  return normalizeRegionCodeKey(value);
 }
 
 export function resolveAdsRegionFromLocation(input: ResolveAdsRegionInput): ResolveAdsRegionResult {

@@ -36,7 +36,7 @@ describe('useHomeSearchAdsData', () => {
     jest.useRealTimers();
   });
 
-  it('does not call search for empty trimmed query', async () => {
+  it('does not call search for empty query and no structural filters', async () => {
     (adsApi.searchAds as jest.Mock).mockResolvedValue({ data: [], nextCursor: null, hasMore: false });
 
     renderHook(
@@ -91,12 +91,14 @@ describe('useHomeSearchAdsData', () => {
     });
 
     expect(adsApi.searchAds).toHaveBeenCalledTimes(1);
-    expect(adsApi.searchAds).toHaveBeenCalledWith({
-      search: 'iphone',
-      sort: 'views_desc',
-      cursor: undefined,
-      limit: 20,
-    });
+    expect(adsApi.searchAds).toHaveBeenCalledWith(
+      expect.objectContaining({
+        query: 'iphone',
+        sortBy: 'views:desc',
+        limit: 20,
+        displayCurrency: 'TJS',
+      })
+    );
   });
 
   it('calls searchAds on initial render when query is already non-empty', async () => {
@@ -122,11 +124,48 @@ describe('useHomeSearchAdsData', () => {
     });
 
     expect(adsApi.searchAds).toHaveBeenCalledTimes(1);
-    expect(adsApi.searchAds).toHaveBeenCalledWith({
-      search: 'iphone',
-      sort: 'views_desc',
-      cursor: undefined,
-      limit: 20,
+    expect(adsApi.searchAds).toHaveBeenCalledWith(
+      expect.objectContaining({
+        query: 'iphone',
+        sortBy: 'views:desc',
+        limit: 20,
+        displayCurrency: 'TJS',
+      })
+    );
+  });
+
+  it('calls searchAds when only category/region/price filters are set', async () => {
+    (adsApi.searchAds as jest.Mock).mockResolvedValue({ data: [], nextCursor: null, hasMore: false });
+
+    renderHook(
+      () =>
+        useHomeSearchAdsData({
+          query: '',
+          sortId: null,
+          locale: 'ru',
+          market: 'uz',
+          categoryId: '0dfa88ed-816e-4b12-a376-fd1efbbd8222',
+          region: 'tashkent',
+          minPrice: 100,
+          maxPrice: 5000,
+        }),
+      { wrapper: createWrapper() }
+    );
+
+    await act(async () => {
+      jest.runOnlyPendingTimers();
     });
+
+    expect(adsApi.searchAds).toHaveBeenCalledWith(
+      expect.objectContaining({
+        query: '',
+        categoryId: '0dfa88ed-816e-4b12-a376-fd1efbbd8222',
+        location: 'tashkent',
+        minPrice: 100,
+        maxPrice: 5000,
+        displayCurrency: 'UZS',
+        limit: 20,
+      })
+    );
   });
 });

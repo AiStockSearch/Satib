@@ -1,7 +1,220 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)* **|** ✅ **`marketing-requisites-map-yamaps-2026-04-12`** (MRM-1…MRM-8, `/build` 2026-04-12) **|** ✅ **`advertisement-screen-layering-review-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`satib-modal-ui-review-hardening-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`satib-modal-onshow-appheader-search-style-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`app-bottom-tabs-typography-code-review-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`favorites-server-list-local-so-2026-04-13`** *(ARCHIVED 2026-04-13)* **|** ✅ **`paid-services-flow-context-promotion-calculator-2026-04-13`** *(ARCHIVED 2026-04-13)* **|** ✅ **`paid-services-promotion-step1-modals-locale-2026-04-13`** *(ARCHIVED 2026-04-13)* **|** ✅ **`paid-services-promotion-icons-toggle-2026-04-13`** *(ARCHIVED 2026-04-14)*
-**Updated**: 2026-04-14 — **`/rnd` `home-performance-audit-2026-04-14`** (`memory-bank/creative/rnd-home-performance-audit-2026-04-14.md`, conclusion: Option 2 — balanced Home perf pass: pinned Set lookup + incremental feed VM + single-section list optimization + baseline/after metrics) **|** 2026-04-14 — **`/rnd` `listing-price-presentation-factory-2026-04-14`** (`memory-bank/creative/rnd-listing-price-presentation-factory-2026-04-14.md`, conclusion: Option 2 — mode/tone mapping only via `domain/listingDisplay` factory) **|** 2026-04-14 — **`/reflect` `paid-services-business-logic-review-2026-04-14`** (Level 2, checklist/fix-plan/review-report + flow lifecycle telemetry `paid_services_flow.open/close`) **|** 2026-04-14 — **`/reflect` `paid-services-packages-business-logic-review-2026-04-14`** (Level 2, contracts `copy/customStyles/stateModel`, fixture+view tests, checklist/fix-plan/review-report) **|** 2026-04-14 — **`/rnd` `triple-split-component-colocation-cosmos-tests-logging-2026-04-14`** (`memory-bank/creative/rnd-triple-split-component-colocation-cosmos-tests-logging-2026-04-14.md`, conclusion: Option 2 — Triple Split + strict colocation + Cosmos fixtures + A/B/C test matrix + structured logging) **|** 2026-04-14 — **`/rnd` `paid-services-packages-i18n-plurals-2026-04-14`** (`memory-bank/creative/rnd-paid-services-packages-i18n-plurals-2026-04-14.md`, conclusion: Option 3 — Lingui ICU plural in JSON catalogs) **|** 2026-04-14 — **`/reflect` `paid-services-promotion-full-component-cosmos-tests-2026-04-14`** (Level 2, full fixtures + C-level tests + review-fixes) **|** 2026-04-14 — **`/reflect` `paid-services-promotion-config-hardening-2026-04-14`** (Level 2, presenter/config/customText hardening + plural/runtime fixes + hook tests) **|** 2026-04-14 — **`/archive` `paid-services-promotion-preview-global-organism-2026-04-14`** → `memory-bank/archive/2026-04-14T1201-paid-services-promotion-preview-global-organism-2026-04-14/` **|** 2026-04-14 — **`/reflect` `paid-services-promotion-preview-global-organism-2026-04-14`** (Level 2, preview вынесен в global organism + triple split + typed model + integration test без mock `screen`) **|** 2026-04-14 — **`/archive` `paid-services-top-days-modal-wrapper-alignment-2026-04-14`** → `memory-bank/archive/2026-04-14T0330-paid-services-top-days-modal-wrapper-alignment-2026-04-14/` **|** 2026-04-14 — **`/reflect` `paid-services-top-days-modal-wrapper-alignment-2026-04-14`** (Level 1, `TopDaysModal` -> `ModalWrapper`/`ModalAppHeader`, централизация backdrop close test в wrapper) **|** 2026-04-14 — **`/archive` `locales-untranslated-keys-translation-2026-04-14`** → `memory-bank/archive/2026-04-14T0145-locales-untranslated-keys-translation-2026-04-14/` **|** 2026-04-14 — **`/reflect` `locales-untranslated-keys-translation-2026-04-14`** (Level 1, закрытие missing translations в `satib/locales/*.json` + `lingui compile`) **|** 2026-04-14 — **`/archive` `paid-services-promotion-icons-toggle-2026-04-13`** → `memory-bank/archive/2026-04-14T0005-paid-services-promotion-icons-toggle-2026-04-13/` **|** 2026-04-13 — **`/archive` `paid-services-flow-context-promotion-calculator-2026-04-13`** → `memory-bank/archive/2026-04-13T2325-paid-services-flow-context-promotion-calculator-2026-04-13/` **|** 2026-04-13 — **`/archive` `paid-services-promotion-step1-modals-locale-2026-04-13`** → `memory-bank/archive/2026-04-13T2359-paid-services-promotion-step1-modals-locale-2026-04-13/` **|** 2026-04-13 — **`/reflect` `paid-services-flow-context-promotion-calculator-2026-04-13`** (Level 2: flow Context+reducer, калькулятор «Применяемые услуги», organisms) **|** 2026-04-13 — **`/reflect` `paid-services-promotion-icons-toggle-2026-04-13`** (Level 1, Figma promo glyphs + `SmoothToggleSwitch` в `PaidServicesPromotionServiceRow`) **|** 2026-04-13 — **`/reflect` `create-listing-step1-osm-reverse-geocode-2026-04-13`** (Level 2, Step1 reverse geocode policy: OSM -> Expo -> coords + cache) **|** 2026-04-13 — **`/reflect` `create-listing-map-shell-osm-parity-2026-04-13`** (Level 2, `MapShell` + Android OSM parity + Step3/media/i18n hardening) **|** 2026-04-13 — **`/archive` `ui-polish-profile-menu-create-listing-modals-2026-04-13`** → `memory-bank/archive/2026-04-13T1855-ui-polish-profile-menu-create-listing-modals-2026-04-13/` **|** 2026-04-13 — **`/reflect` `ui-polish-profile-menu-create-listing-modals-2026-04-13`** (Level 1, UI polish: separators/modals/media tiles) **|** 2026-04-13 — **`/archive` `firebase-disable-runtime-safe-navigation-2026-04-13`** → `memory-bank/archive/2026-04-13T2235-firebase-disable-runtime-safe-navigation-2026-04-13/` **|** 2026-04-13 — **`/archive` `home-critical-first-loading-2026-04-13`** → `memory-bank/archive/2026-04-13T2230-home-critical-first-loading-2026-04-13/` **|** 2026-04-13 — **`/archive` `my-wallet-hide-bottom-tabs-2026-04-13`** → `memory-bank/archive/2026-04-13T1827-my-wallet-hide-bottom-tabs-2026-04-13/` **|** 2026-04-13 — **`/reflect` `home-critical-first-loading-2026-04-13`** (Level 2, Home critical-first + SWR cache-first + test hardening) **|** 2026-04-13 — **`/reflect` `my-wallet-hide-bottom-tabs-2026-04-13`** (Level 1, focus-hide tab bar на `MyWallet`) **|** 2026-04-13 — **`/archive` `create-listing-android-map-crash-osm-2026-04-13`** → `memory-bank/archive/2026-04-13T1915-create-listing-android-map-crash-osm-2026-04-13/` **|** 2026-04-13 — **`/reflect` `create-listing-android-map-crash-osm-2026-04-13`** (Level 2, Android map guard + runtime-safe fallback + observability) **|** 2026-04-13 — **`/reflect` `favorites-theme-background-consistency-2026-04-13`** (Level 1, unified `backgroundSurface` + footer/spacer parity) **|** 2026-04-13 — **`/archive` `create-listing-category-picker-keyboard-dismiss-2026-04-13`** → `memory-bank/archive/2026-04-13T1755-create-listing-category-picker-keyboard-dismiss-2026-04-13/` **|** 2026-04-13 — **`/reflect` `android-prebuild-package-hardening-2026-04-13`** (Level 2, plugin + verify + CI gate) **|** 2026-04-13 — **`/reflect` `create-listing-category-picker-keyboard-dismiss-2026-04-13`** (Level 1, клавиатура: pick + submit) **|** 2026-04-13 — **`/archive` `favorites-server-list-local-so-2026-04-13`** → `memory-bank/archive/2026-04-13T1200-favorites-server-list-local-so-2026-04-13/` **|** 2026-04-13 — **`/reflect` `favorites-server-list-local-so-2026-04-13`** (канон в `memory-bank/`). **|** 2026-04-12 — **`/archive` `app-bottom-tabs-typography-code-review-2026-04-12`** → `memory-bank/archive/2026-04-12T1845-app-bottom-tabs-typography-code-review-2026-04-12/` **|** **`/archive` `advertisement-screen-layering-review-2026-04-12`** → `memory-bank/archive/2026-04-12T1805-advertisement-screen-layering-review-2026-04-12/` **|** **`/archive` `satib-modal-onshow-appheader-search-style-2026-04-12`** → `memory-bank/archive/2026-04-12T2359-satib-modal-onshow-appheader-search-style-2026-04-12/` **|** **`/archive` `satib-modal-ui-review-hardening-2026-04-12`** → `memory-bank/archive/2026-04-12T2345-satib-modal-ui-review-hardening-2026-04-12/` **|** **`/build` `satib-feature-sort-unification-2026-04-12` (FS-0…FS-9 ✅)** **|** **`/plan` `satib-feature-sort-unification-2026-04-12`** **|** **`/archive` `cta-button-molecule-factories-2026-04-12`** **|** **`/reflect` `cta-button-molecule-factories-2026-04-12`** (Level 1) **|** **`/build` `home-subcategories-sort-modal-product-backend`** (HSS-0…HSS-9) **|** **`/plan` `home-subcategories-sort-modal-product-backend`** **|** **`/rnd` `home-subcategories-sort-modal-product-backend`** **|** **`/build` `menu-location-picker-local-filter-ads`** (ML-0…ML-7) **|** **`/plan` `menu-location-picker-local-filter-ads`** **|** **`/rnd` `menu-location-picker-local-filter-ads`** **|** **`/build` `marketing-requisites-map-yamaps-2026-04-12`** **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**. **|** 📝 **`favorites-feature-module-2026-04-12`**: RFC + спека + FF-0…FF-10 (см. § ниже).
+**Updated**: 2026-04-18 — **`/rnd` `location-kit-resolve-address-usage-2026-04-18`** (`memory-bank/creative/rnd-location-kit-resolve-address-usage-2026-04-18.md`, conclusion: Option 2 — единая цепочка уже в 3+ call sites; выровнять опции/localHeuristic между Step1 и Map Picker + диагностика OSM/Expo/fallback) **|** 2026-04-17 — **`/rnd` `sorting-places-inventory-2026-04-17`** (`memory-bank/creative/rnd-sorting-places-inventory-2026-04-17.md`, conclusion: Option 2 — структурная инвентаризация sort-точек по слоям: Feature/Modal/Home/HomeSearch/API/Advertisement/Payments/tests) **|** 2026-04-16 — **`/reflect` `create-listing-attributes-mixed-contract-2026-04-16`** (Level 2, hybrid attributes serialization + numeric regex alignment + FAQ export fix) **|** 2026-04-16 — **`/reflect` `create-listing-step5-mode-state-sync-2026-04-16`** (Level 2, fixed Step5 mode drift after preview/back via deterministic `resolveStep5ModeFromDraft` + regression tests) **|** 2026-04-16 — **`/reflect` `create-listing-preview-vm-builder-2026-04-16`** (Level 2, card-level `PreviewCardViewModelBuilder` + dual-source merge в `ListingPreviewWizard`, fallback matrix для `title/price/image/seller`, fix `negotiable` regression и integration hardening) **|** 2026-04-15 — **`/reflect` `create-listing-domain-logic-hardening-2026-04-15`** (Level 2, domain extraction for Step2/Step3 wizard logic, safe `Characteristic*` naming migration with temporary aliases, unified cursor rule for domain extraction+naming safety) **|** 2026-04-14 — **`/rnd` `home-performance-audit-2026-04-14`** (`memory-bank/creative/rnd-home-performance-audit-2026-04-14.md`, conclusion: Option 2 — balanced Home perf pass: pinned Set lookup + incremental feed VM + single-section list optimization + baseline/after metrics) **|** 2026-04-14 — **`/rnd` `listing-price-presentation-factory-2026-04-14`** (`memory-bank/creative/rnd-listing-price-presentation-factory-2026-04-14.md`, conclusion: Option 2 — mode/tone mapping only via `domain/listingDisplay` factory) **|** 2026-04-14 — **`/reflect` `paid-services-business-logic-review-2026-04-14`** (Level 2, checklist/fix-plan/review-report + flow lifecycle telemetry `paid_services_flow.open/close`) **|** 2026-04-14 — **`/reflect` `paid-services-packages-business-logic-review-2026-04-14`** (Level 2, contracts `copy/customStyles/stateModel`, fixture+view tests, checklist/fix-plan/review-report) **|** 2026-04-14 — **`/rnd` `triple-split-component-colocation-cosmos-tests-logging-2026-04-14`** (`memory-bank/creative/rnd-triple-split-component-colocation-cosmos-tests-logging-2026-04-14.md`, conclusion: Option 2 — Triple Split + strict colocation + Cosmos fixtures + A/B/C test matrix + structured logging) **|** 2026-04-14 — **`/rnd` `paid-services-packages-i18n-plurals-2026-04-14`** (`memory-bank/creative/rnd-paid-services-packages-i18n-plurals-2026-04-14.md`, conclusion: Option 3 — Lingui ICU plural in JSON catalogs) **|** 2026-04-14 — **`/reflect` `paid-services-promotion-full-component-cosmos-tests-2026-04-14`** (Level 2, full fixtures + C-level tests + review-fixes) **|** 2026-04-14 — **`/reflect` `paid-services-promotion-config-hardening-2026-04-14`** (Level 2, presenter/config/customText hardening + plural/runtime fixes + hook tests) **|** 2026-04-14 — **`/archive` `paid-services-promotion-preview-global-organism-2026-04-14`** → `memory-bank/archive/2026-04-14T1201-paid-services-promotion-preview-global-organism-2026-04-14/` **|** 2026-04-14 — **`/reflect` `paid-services-promotion-preview-global-organism-2026-04-14`** (Level 2, preview вынесен в global organism + triple split + typed model + integration test без mock `screen`) **|** 2026-04-14 — **`/archive` `paid-services-top-days-modal-wrapper-alignment-2026-04-14`** → `memory-bank/archive/2026-04-14T0330-paid-services-top-days-modal-wrapper-alignment-2026-04-14/` **|** 2026-04-14 — **`/reflect` `paid-services-top-days-modal-wrapper-alignment-2026-04-14`** (Level 1, `TopDaysModal` -> `ModalWrapper`/`ModalAppHeader`, централизация backdrop close test в wrapper) **|** 2026-04-14 — **`/archive` `locales-untranslated-keys-translation-2026-04-14`** → `memory-bank/archive/2026-04-14T0145-locales-untranslated-keys-translation-2026-04-14/` **|** 2026-04-14 — **`/reflect` `locales-untranslated-keys-translation-2026-04-14`** (Level 1, закрытие missing translations в `satib/locales/*.json` + `lingui compile`) **|** 2026-04-14 — **`/archive` `paid-services-promotion-icons-toggle-2026-04-13`** → `memory-bank/archive/2026-04-14T0005-paid-services-promotion-icons-toggle-2026-04-13/` **|** 2026-04-13 — **`/archive` `paid-services-flow-context-promotion-calculator-2026-04-13`** → `memory-bank/archive/2026-04-13T2325-paid-services-flow-context-promotion-calculator-2026-04-13/` **|** 2026-04-13 — **`/archive` `paid-services-promotion-step1-modals-locale-2026-04-13`** → `memory-bank/archive/2026-04-13T2359-paid-services-promotion-step1-modals-locale-2026-04-13/` **|** 2026-04-13 — **`/reflect` `paid-services-flow-context-promotion-calculator-2026-04-13`** (Level 2: flow Context+reducer, калькулятор «Применяемые услуги», organisms) **|** 2026-04-13 — **`/reflect` `paid-services-promotion-icons-toggle-2026-04-13`** (Level 1, Figma promo glyphs + `SmoothToggleSwitch` в `PaidServicesPromotionServiceRow`) **|** 2026-04-13 — **`/reflect` `create-listing-step1-osm-reverse-geocode-2026-04-13`** (Level 2, Step1 reverse geocode policy: OSM -> Expo -> coords + cache) **|** 2026-04-13 — **`/reflect` `create-listing-map-shell-osm-parity-2026-04-13`** (Level 2, `MapShell` + Android OSM parity + Step3/media/i18n hardening) **|** 2026-04-13 — **`/archive` `ui-polish-profile-menu-create-listing-modals-2026-04-13`** → `memory-bank/archive/2026-04-13T1855-ui-polish-profile-menu-create-listing-modals-2026-04-13/` **|** 2026-04-13 — **`/reflect` `ui-polish-profile-menu-create-listing-modals-2026-04-13`** (Level 1, UI polish: separators/modals/media tiles) **|** 2026-04-13 — **`/archive` `firebase-disable-runtime-safe-navigation-2026-04-13`** → `memory-bank/archive/2026-04-13T2235-firebase-disable-runtime-safe-navigation-2026-04-13/` **|** 2026-04-13 — **`/archive` `home-critical-first-loading-2026-04-13`** → `memory-bank/archive/2026-04-13T2230-home-critical-first-loading-2026-04-13/` **|** 2026-04-13 — **`/archive` `my-wallet-hide-bottom-tabs-2026-04-13`** → `memory-bank/archive/2026-04-13T1827-my-wallet-hide-bottom-tabs-2026-04-13/` **|** 2026-04-13 — **`/reflect` `home-critical-first-loading-2026-04-13`** (Level 2, Home critical-first + SWR cache-first + test hardening) **|** 2026-04-13 — **`/reflect` `my-wallet-hide-bottom-tabs-2026-04-13`** (Level 1, focus-hide tab bar на `MyWallet`) **|** 2026-04-13 — **`/archive` `create-listing-android-map-crash-osm-2026-04-13`** → `memory-bank/archive/2026-04-13T1915-create-listing-android-map-crash-osm-2026-04-13/` **|** 2026-04-13 — **`/reflect` `create-listing-android-map-crash-osm-2026-04-13`** (Level 2, Android map guard + runtime-safe fallback + observability) **|** 2026-04-13 — **`/reflect` `favorites-theme-background-consistency-2026-04-13`** (Level 1, unified `backgroundSurface` + footer/spacer parity) **|** 2026-04-13 — **`/archive` `create-listing-category-picker-keyboard-dismiss-2026-04-13`** → `memory-bank/archive/2026-04-13T1755-create-listing-category-picker-keyboard-dismiss-2026-04-13/` **|** 2026-04-13 — **`/reflect` `android-prebuild-package-hardening-2026-04-13`** (Level 2, plugin + verify + CI gate) **|** 2026-04-13 — **`/reflect` `create-listing-category-picker-keyboard-dismiss-2026-04-13`** (Level 1, клавиатура: pick + submit) **|** 2026-04-13 — **`/archive` `favorites-server-list-local-so-2026-04-13`** → `memory-bank/archive/2026-04-13T1200-favorites-server-list-local-so-2026-04-13/` **|** 2026-04-13 — **`/reflect` `favorites-server-list-local-so-2026-04-13`** (канон в `memory-bank/`). **|** 2026-04-12 — **`/archive` `app-bottom-tabs-typography-code-review-2026-04-12`** → `memory-bank/archive/2026-04-12T1845-app-bottom-tabs-typography-code-review-2026-04-12/` **|** **`/archive` `advertisement-screen-layering-review-2026-04-12`** → `memory-bank/archive/2026-04-12T1805-advertisement-screen-layering-review-2026-04-12/` **|** **`/archive` `satib-modal-onshow-appheader-search-style-2026-04-12`** → `memory-bank/archive/2026-04-12T2359-satib-modal-onshow-appheader-search-style-2026-04-12/` **|** **`/archive` `satib-modal-ui-review-hardening-2026-04-12`** → `memory-bank/archive/2026-04-12T2345-satib-modal-ui-review-hardening-2026-04-12/` **|** **`/build` `satib-feature-sort-unification-2026-04-12` (FS-0…FS-9 ✅)** **|** **`/plan` `satib-feature-sort-unification-2026-04-12`** **|** **`/archive` `cta-button-molecule-factories-2026-04-12`** **|** **`/reflect` `cta-button-molecule-factories-2026-04-12`** (Level 1) **|** **`/build` `home-subcategories-sort-modal-product-backend`** (HSS-0…HSS-9) **|** **`/plan` `home-subcategories-sort-modal-product-backend`** **|** **`/rnd` `home-subcategories-sort-modal-product-backend`** **|** **`/build` `menu-location-picker-local-filter-ads`** (ML-0…ML-7) **|** **`/plan` `menu-location-picker-local-filter-ads`** **|** **`/rnd` `menu-location-picker-local-filter-ads`** **|** **`/build` `marketing-requisites-map-yamaps-2026-04-12`** **|** **`/reflect` `menu-language-row-trailing-locale-2026-04-12`** (Level 1) **|** 2026-04-11 — **`satib-screens-inline-modals-isolation-2026-04-09`**; **ARCHIVED** color-theme-accessibility / **lingui-locale-realtime-reactivity** / **android-details-ui-parity** — пути в § **Reflect complete (2026-04-11)**. **|** 📝 **`favorites-feature-module-2026-04-12`**: RFC + спека + FF-0…FF-10 (см. § ниже).
+**Updated**: 2026-04-16 — **`/reflect` `faq-grouped-my-profile-2026-04-16`** (Level 2, grouped `my-profile` nested accordion + mode-based FAQ contract + grouped-aware search/filter/tests)
+
+## R&D complete (2026-04-18) — `location-kit-resolve-address-usage-2026-04-18`
+
+- [x] R&D: `memory-bank/creative/rnd-location-kit-resolve-address-usage-2026-04-18.md` (conclusion: Option 2 — `resolveAddressFromLatLng` уже единая reverse-цепочка в проде для Step1, Map Picker и `useOpenStreetMap`; Expo остаётся fallback внутри `expoReverse.ts`; расхождения возможны из‑за разных опций, напр. `localHeuristic` только в Map Picker)
+
+## R&D complete (2026-04-17) — `sorting-places-inventory-2026-04-17`
+
+- [x] R&D: `memory-bank/creative/rnd-sorting-places-inventory-2026-04-17.md` (conclusion: Option 2 — структурная инвентаризация sort-точек по слоям)
+
+## Reflect complete (2026-04-15) — `create-listing-post-review-fixes-2026-04-15`
+
+- [x] Reflection: `memory-bank/reflection/reflection-create-listing-post-review-fixes-2026-04-15.md`
+- [x] ADR: `memory-bank/decisions/adr-20260415-create-listing-post-review-fixes.md`
+- [x] R&D: `memory-bank/creative/rnd-create-listing-post-review-fixes-2026-04-15.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-create-listing-post-review-fixes-2026-04-15.md`
+- [x] Debrief sync: `activeContext.md`, `progress.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **CreateListing provider-contract test harness map** — вынести единый helper/док-контракт для `renderHook/render` wrappers (`CreateListingProviders` vs локальные provider stacks), чтобы исключить ложные падения после flow refactor. `scope: tests|mobile|dx` `[discovered-by: reflect 2026-04-15]`
+- [ ] **Media picker cancel/malformed shared utility** — выделить shared utility для строгого различения cancel (`null`) и malformed payload в `CreateListing` и других media flows. `scope: shared|mobile|tests` `[discovered-by: reflect 2026-04-15]`
+- [ ] **Currency options ordering contract** — зафиксировать ordering policy для `currencyOptions` (явный массив порядка или сортировка), чтобы UI не зависел от порядка ключей объекта. `scope: mobile|product|tests` `[discovered-by: reflect 2026-04-15]`
+
+## Reflect complete (2026-04-16) — `create-listing-step5-mode-state-sync-2026-04-16`
+
+- [x] Reflection: `memory-bank/reflection/reflection-create-listing-step5-mode-state-sync-2026-04-16.md`
+- [x] ADR: `memory-bank/decisions/adr-20260416-create-listing-step5-mode-state-sync.md`
+- [x] R&D: `memory-bank/creative/rnd-create-listing-step5-mode-state-sync-2026-04-16.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-create-listing-step5-mode-state-sync-2026-04-16.md`
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **CreateListing Step5 integration regression: preview-back sync scenario** — добавить integration test сценарий `step5 -> step7 -> back` с проверкой editability `price` input и работоспособности toggle `negotiable`. `scope: tests|mobile` `[discovered-by: reflect 2026-04-16]`
+- [ ] **Wizard local-mode reconciliation audit** — провести аудит шагов мастера на наличие local-mode state, зависящего от draft, и добавить deterministic resolver там, где есть drift-риск. `scope: mobile|dx|tests` `[discovered-by: reflect 2026-04-16]`
+
+## Archive complete (2026-04-16) — `create-listing-step5-mode-state-sync-2026-04-16`
+
+- [x] Archive README: `memory-bank/archive/2026-04-16T1230-create-listing-step5-mode-state-sync-2026-04-16/README.md`
+- [x] Snapshot copies: reflection / ADR / R&D / tasks excerpt / progress excerpt
+- [x] Tests verified before archive:
+  - `pnpm --dir satib test -- useCreateListingStepPropsVm.step5Mode PreviewCardViewModelBuilder draftToPreviewDetailsVm` (3 suites, 17 tests passed)
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: archive)
+
+- [ ] **[priority: medium] Step5 navigation-cycle integration gate** — закрепить CI-friendly integration test для сценария `step5 -> step7 -> back` (price input editable + negotiable toggle interactive), чтобы предотвращать повтор state-sync регрессии. `scope: tests|mobile|ci` `[discovered-by: archive 2026-04-16]`
+- [ ] **[priority: low] Wizard mode-state audit playbook** — формализовать чек-лист для локальных mode-state в multi-step wizard (когда нужен resolver, когда достаточно derive-only), и применить к остальным шагам `CreateListing`. `scope: dx|mobile|process` `[discovered-by: archive 2026-04-16]`
+
+## Reflect complete (2026-04-16) — `create-listing-preview-vm-builder-2026-04-16`
+
+- [x] Reflection: `memory-bank/reflection/reflection-create-listing-preview-vm-builder-2026-04-16.md`
+- [x] ADR: `memory-bank/decisions/adr-20260416-create-listing-preview-card-vm-builder.md`
+- [x] R&D: `memory-bank/creative/rnd-create-listing-preview-card-vm-builder-2026-04-16.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-create-listing-preview-vm-builder-2026-04-16.md`
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+## Reflect complete (2026-04-16) — `create-listing-attributes-mixed-contract-2026-04-16`
+
+- [x] Reflection: `memory-bank/reflection/reflection-create-listing-attributes-mixed-contract-2026-04-16.md`
+- [x] ADR: `memory-bank/decisions/adr-20260416-create-listing-attributes-mixed-contract.md`
+- [x] R&D: `memory-bank/creative/rnd-create-listing-attributes-mixed-contract-2026-04-16.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-create-listing-attributes-mixed-contract-2026-04-16.md`
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+## Reflect complete (2026-04-16) — `create-listing-help-faq-review-remediation-2026-04-16`
+
+- [x] Reflection: `memory-bank/reflection/reflection-create-listing-help-faq-review-remediation-2026-04-16.md`
+- [x] ADR: `memory-bank/decisions/adr-20260416-create-listing-help-faq-review-remediation.md`
+- [x] R&D: `memory-bank/creative/rnd-create-listing-help-faq-review-remediation-2026-04-16.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-create-listing-help-faq-review-remediation-2026-04-16.md`
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **CreateListing wizard query-enable policy helper** — выделить shared helper/pattern для conditional `enabled` gating в wizard hooks, чтобы исключить unconditional profile/network fetch в неактивных шагах. `scope: mobile|shared|tests` `[discovered-by: reflect 2026-04-16]`
+- [ ] **FAQ test harness stabilization (`I18nProvider` + act boundaries)** — стабилизировать `satib/screens/Faq` test harness для connected/screen suite, чтобы убрать flaky падения не по бизнес-логике. `scope: tests|mobile|dx` `[discovered-by: reflect 2026-04-16]`
+- [ ] **CreateListing publish log i18n hygiene** — формализовать policy для `uiLogInfo` message keys в `useCreateListingStepPropsVm` (или explicit lint suppression с rationale), чтобы warning-level noise не скрывал реальные локализационные ошибки. `scope: mobile|observability|dx` `[discovered-by: reflect 2026-04-16]`
+
+## Archive complete (2026-04-16) — `create-listing-help-faq-review-remediation-2026-04-16`
+
+- [x] Archive README: `memory-bank/archive/2026-04-16T1435-create-listing-help-faq-review-remediation-2026-04-16/README.md`
+- [x] Snapshot copies: reflection / ADR / R&D / cursor proposal / tasks excerpt / progress excerpt
+- [x] Tests verified before archive:
+  - `pnpm --dir satib test -- screens/CreateListing/__tests__/useCreateListingStepPropsVm.test.tsx screens/CreateListing/__tests__/CreateListing.screen.test.tsx` (2 suites, 20 tests passed)
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: archive)
+
+- [ ] **[priority: high] CreateListing step testID contract matrix smoke** — добавить lightweight integration suite по `listing-wizard-step*` testID для ключевых переходов, чтобы фиксировать breaking changes test harness при UI-эволюции шагов. `scope: tests|mobile|ci` `[discovered-by: archive 2026-04-16]`
+- [ ] **[priority: medium] Remediation warning triage policy (lint vs runtime/test blockers)** — формализовать в процессе/чеклисте разделение blocking errors и warning-debt для post-review remediation waves. `scope: dx|process|mobile` `[discovered-by: archive 2026-04-16]`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **CreateListing attributes transport contract-map** — вынести explicit map `attributeCode -> transportType` (with schema exceptions), чтобы убрать ручное поддержание исключений только в normalizer. `scope: mobile|domain|tests` `[discovered-by: reflect 2026-04-16]`
+- [ ] **Publish telemetry for attributes mismatch** — добавить структурированное событие mismatch (`field/code/typeExpected/typeSent`) без PII при `ATTRIBUTES_INVALID`, чтобы быстрее выявлять schema drift. `scope: mobile|observability|backend` `[discovered-by: reflect 2026-04-16]`
+- [ ] **Promotion cards integration check after publish** — завершить проверку и при необходимости подключение блока карточек продвижения c preselect по `createdAdId` после успешной публикации. `scope: mobile|product|shared` `[discovered-by: reflect 2026-04-16]`
+
+## Reflect complete (2026-04-16) — `faq-grouped-my-profile-2026-04-16`
+
+- [x] Reflection: `memory-bank/reflection/reflection-faq-grouped-my-profile-2026-04-16.md`
+- [x] ADR: `memory-bank/decisions/adr-20260416-faq-grouped-my-profile-nested-accordion.md`
+- [x] R&D: `memory-bank/creative/rnd-faq-grouped-my-profile-2026-04-16.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-faq-grouped-my-profile-2026-04-16.md`
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **FAQ Help->FAQ integration smoke with grouped interaction** — добавить integration/smoke тест для реального маршрута `Help -> FAQ` с проверкой поведения grouped секции `my-profile` (open section, nested single-open answers). `scope: tests|mobile|ci` `[discovered-by: reflect 2026-04-16]`
+- [ ] **faqData contract validator guard** — добавить runtime-safe validator/schema-check для `faqData.json`, чтобы ловить нарушения `mode/items/groupItems` контракта до runtime. `scope: mobile|domain|tests` `[discovered-by: reflect 2026-04-16]`
+- [ ] **FAQ interaction telemetry baseline** — ввести минимальные события observability (`faq_section_open`, `faq_group_item_open`, `faq_support_cta_tap`) для анализа FAQ funnel и эскалаций в поддержку. `scope: mobile|observability|product` `[discovered-by: reflect 2026-04-16]`
+
+## Archive complete (2026-04-16) — `faq-grouped-my-profile-2026-04-16`
+
+- [x] Archive README: `memory-bank/archive/2026-04-16T1500-faq-grouped-my-profile-2026-04-16/README.md`
+- [x] Snapshot copies: reflection / ADR / R&D / cursor proposal / tasks excerpt / progress excerpt / spec+plan snapshots
+- [x] Tests verified before archive:
+  - `pnpm --dir satib test satib/screens/Faq/__tests__/Faq.screen.test.tsx --runInBand` (3 tests passed)
+  - `pnpm --dir satib test satib/screens/Faq/__tests__/Faq.connected.test.tsx --runInBand` (6 tests passed)
+  - `pnpm --dir satib test satib/screens/Faq/domain/__tests__/filterFaqSections.test.ts --runInBand` (3 tests passed)
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: archive)
+
+- [ ] **[priority: high] FAQ Help->FAQ route integration gate in CI** — добавить стабильный integration smoke для фактического маршрута `Help -> FAQ` с grouped sequence (`open section -> open nested item -> switch nested item`). `scope: tests|mobile|ci` `[discovered-by: archive 2026-04-16]`
+- [ ] **[priority: medium] FAQ data schema preflight check** — добавить preflight/schema-check для `faqData.json` в test/runtime guard (валидность `mode/items/groupItems`) перед рендером. `scope: mobile|domain|tests` `[discovered-by: archive 2026-04-16]`
+- [ ] **[priority: medium] FAQ telemetry taxonomy rollout** — формализовать и внедрить event taxonomy для FAQ interactions (`section_open`, `group_item_open`, `support_cta_tap`) с non-PII payload. `scope: mobile|observability|product` `[discovered-by: archive 2026-04-16]`
+
+## Archive complete (2026-04-16) — `create-listing-attributes-mixed-contract-2026-04-16`
+
+- [x] Archive README: `memory-bank/archive/2026-04-16T1305-create-listing-attributes-mixed-contract-2026-04-16/README.md`
+- [x] Snapshot copies: reflection / ADR / R&D / cursor proposal / tasks excerpt / progress excerpt
+- [x] Tests verified before archive:
+  - `pnpm --dir satib test -- --watchman=false screens/CreateListing/__tests__/domain.normalizeListingAttributesForAdsApi.test.ts screens/CreateListing/__tests__/CharacteriscticWizard.connected.test.tsx` (2 suites, 14 tests passed)
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: archive)
+
+- [ ] **[priority: high] Multi-category mixed-schema publish smoke gate** — добавить CI-friendly integration smoke для нескольких категорий с различным contract expectation (`string-only` и `number`) на шаге publish. `scope: tests|mobile|ci` `[discovered-by: archive 2026-04-16]`
+- [ ] **[priority: medium] Attributes contract-map source-of-truth rollout** — внедрить централизованный `attributeCode -> transportType` контракт (с fallback/guards), чтобы исключить ручную поддержку исключений в normalizer. `scope: mobile|domain|shared|tests` `[discovered-by: archive 2026-04-16]`
+- [ ] **[priority: medium] Promotion cards post-publish preselect spike** — завершить исследование/внедрение передачи `createdAdId` в paid services flow для автоматического preselect карточки продвижения. `scope: mobile|product|shared` `[discovered-by: archive 2026-04-16]`
+
+## Archive complete (2026-04-15) — `create-listing-post-review-fixes-2026-04-15`
+
+- [x] Archive README: `memory-bank/archive/2026-04-15T2345-create-listing-post-review-fixes-2026-04-15/README.md`
+- [x] Snapshot copies: reflection / ADR / R&D / RFC-note / tasks excerpt / progress excerpt
+- [x] Tests verified before archive:
+  - `pnpm --dir satib test -- --runInBand screens/CreateListing/__tests__/MediaDocumentsWizard.connected.test.tsx screens/CreateListing/__tests__/usePublishListing.test.tsx screens/CreateListing/__tests__/CreateListing.integration.test.tsx screens/CreateListing/__tests__/PriceContactsWizard.connected.test.tsx` (4 suites, 42 tests passed)
+  - `pnpm --dir satib exec eslint screens/CreateListing/components/MediaDocumentsWizard/connected.tsx screens/CreateListing/hooks/useCreateListingStepPropsVm.ts screens/CreateListing/components/PriceContactsWizard/screen.tsx` (0 errors)
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: archive)
+
+- [ ] **[priority: high] Provider migration regression gate for CreateListing hooks** — добавить отдельный CI таргет на provider-contract тесты (`usePublishListing`, `useCreateListingStepPropsVm`) при изменениях в `flow/*Provider*`. `scope: tests|mobile|ci` `[discovered-by: archive 2026-04-15]`
+- [ ] **[priority: medium] Shared media picker cancel/malformed contract helper** — вынести общий helper для cancel-vs-malformed развилки и переиспользовать в `CreateListing` и смежных media flows (avatar/reviews). `scope: shared|mobile|tests` `[discovered-by: archive 2026-04-15]`
+- [ ] **[priority: low] Config-driven options ordering policy** — добавить guideline/rule для deterministic порядка UI options из map-конфигов (`currencyOptions` и аналоги). `scope: dx|mobile|product` `[discovered-by: archive 2026-04-15]`
+
+## Reflect complete (2026-04-15) — `create-listing-domain-logic-hardening-2026-04-15`
+
+- [x] Reflection: `memory-bank/reflection/reflection-create-listing-domain-logic-hardening-2026-04-15.md`
+- [x] ADR: `memory-bank/decisions/adr-20260415-create-listing-domain-logic-extraction-and-safe-rename.md`
+- [x] R&D: `memory-bank/creative/rnd-create-listing-domain-logic-extraction-2026-04-15.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-create-listing-domain-logic-hardening-2026-04-15.md`
+- [x] Debrief sync: `activeContext.md`, `progress.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **CreateListing media policy canonical category identity** — передавать/хранить `categorySlug` (или иной canonical identifier) в точке сборки `createMediaPolicy`, чтобы исключить misclassification по `id/path/title` fallback. `scope: mobile|domain|api` `[discovered-by: reflect 2026-04-15]`
+- [ ] **Single-source media policy validator** — вынести единый validator `validateDraftMediaAgainstPolicy` и переиспользовать в pick/pre-publish/payload слоях для устранения drift. `scope: mobile|domain|tests` `[discovered-by: reflect 2026-04-15]`
+- [ ] **Alias removal wave for `Characterisctic*` symbols** — добавить `@deprecated` и запланировать удаление временных alias-экспортов после завершения миграции импортов. `scope: mobile|dx` `[discovered-by: reflect 2026-04-15]`
+
+## Reflect complete (2026-04-15) — `create-listing-domain-logic-hardening-wave2-2026-04-15`
+
+- [x] Reflection: `memory-bank/reflection/reflection-create-listing-domain-logic-hardening-wave2-2026-04-15.md`
+- [x] ADR: `memory-bank/decisions/adr-20260415-create-listing-domain-logic-runtime-guard-extensions.md`
+- [x] R&D: `memory-bank/creative/rnd-create-listing-domain-logic-runtime-guards-wave2-2026-04-15.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-create-listing-domain-logic-hardening-wave2-2026-04-15.md`
+- [x] Debrief sync: `activeContext.md`, `progress.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **Media picker flows: shared try/catch + error telemetry policy** — унифицировать обработку исключений для `pickPhotosFromGallery`, `takePhotoFromCamera`, `pickVideoFromGallery`, `takeVideoFromCamera` с едиными `errorKey` и toast copy. `scope: mobile|domain|observability|tests` `[discovered-by: reflect 2026-04-15]`
+- [ ] **Characteristic single-select empty normalization contract** — зафиксировать поведение `normalizeSelection` при empty selectedIds (`null` vs `''`) и покрыть контрактно в domain tests + payload builder integration tests. `scope: domain|mobile|tests` `[discovered-by: reflect 2026-04-15]`
+- [ ] **Video duration rendering zero-safe contract** — закрепить policy отображения `durationMs === 0` (не терять значение на truthy-check) в `MediaDocumentsWizardLogic` и tests. `scope: mobile|domain|tests` `[discovered-by: reflect 2026-04-15]`
+
+## Archive complete (2026-04-15) — `create-listing-domain-logic-hardening-wave2-2026-04-15`
+
+- [x] Archive README: `memory-bank/archive/2026-04-15T2355-create-listing-domain-logic-hardening-wave2-2026-04-15/README.md`
+- [x] Snapshot copies: reflection / ADR / R&D / cursor proposal / tasks excerpt / progress excerpt
+- [x] Tests verified before archive:
+  - `pnpm --dir satib test --watchman=false screens/CreateListing/__tests__/CharacteriscticWizard.connected.test.tsx screens/CreateListing/__tests__/domain.characteristicPresentation.test.ts screens/CreateListing/__tests__/domain.characteristicWizardLogic.test.ts screens/CreateListing/__tests__/MediaDocumentsWizard.connected.test.tsx screens/CreateListing/__tests__/domain.mediaDocumentsWizardLogic.test.ts` (5 suites, 35 tests passed)
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: archive)
+
+- [ ] **[priority: high] Backend schema quality gate for characteristic options** — добавить server/client contract checks на `select/multiselect` attributes, чтобы `options` всегда приходили валидным массивом или явно помечались как unsupported. `scope: backend|mobile|api|tests` `[discovered-by: archive 2026-04-15]`
+- [ ] **[priority: medium] Shared picker payload guard utility** — вынести reusable helper для native media payload validation и использовать во всех media entrypoints (`CreateListing`, avatar, reviews). `scope: mobile|shared|tests` `[discovered-by: archive 2026-04-15]`
+- [ ] **[priority: low] Rule update for malformed-input handling in domain extraction** — обновить cursor/rules и checklist review так, чтобы malformed-input cases были обязательной частью domain extraction acceptance. `scope: dx|process|shared` `[discovered-by: archive 2026-04-15]`
+
+## Archive complete (2026-04-15) — `create-listing-domain-logic-hardening-2026-04-15`
+
+- [x] Archive README: `memory-bank/archive/2026-04-15T2306-create-listing-domain-logic-hardening-2026-04-15/README.md`
+- [x] Snapshot copies: reflection / ADR / R&D / cursor proposal / tasks / progress
+- [x] Tests verified before archive:
+  - `pnpm --dir satib test -- screens/CreateListing/__tests__/CharacteriscticWizard.connected.test.tsx screens/CreateListing/__tests__/domain.characteristicWizardLogic.test.ts screens/CreateListing/__tests__/domain.mediaDocumentsWizardLogic.test.ts` (3 suites, 18 tests passed)
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: archive)
+
+- [ ] **[priority: high] Media policy input contract guard** — добавить guard/telemetry на отсутствие canonical category identity в `createMediaPolicy` (например, warn event + fallback marker), чтобы быстро находить зоны misclassification до user-facing regressions. `scope: mobile|domain|observability` `[discovered-by: archive 2026-04-15]`
+- [ ] **[priority: medium] Domain validator dedup enforcement** — ввести rule/test, что media policy validation вызывается через единый validator entrypoint, без повторения в отдельных слоях. `scope: mobile|tests|dx` `[discovered-by: archive 2026-04-15]`
+- [ ] **[priority: medium] Rename migration SLA for aliases** — зафиксировать срок удаления temporary alias (`Characterisctic*`) и добавить checklist в PR template для завершения rename wave. `scope: dx|process|mobile` `[discovered-by: archive 2026-04-15]`
 
 ## Reflect complete (2026-04-14) — `paid-services-business-logic-review-2026-04-14`
 
@@ -3873,6 +4086,10 @@ Follow-up пункты перенесены в `## Backlog (Future Sprints)` с 
     - `memory-bank/archive/2026-04-14T2359-home-subcategories-favorites-feature-flags-and-card-tap-2026-04-14/README.md`
 
 ## Backlog
+
+- [ ] **CreateListing preview: NaN-guard contract test** — добавить targeted test на `hasValidPreviewPriceText` для edge-case `NaN` и malformed priceText, чтобы избежать silent regressions при смене форматтера. `scope: tests|mobile` `[discovered-by: reflect 2026-04-16]`
+- [ ] **CreateListing preview: seller avatar fallback step7 assertion** — добавить integration assertion в step7 UI на fallback avatar path (не только connected-level), чтобы закрыть e2e-gap по seller block. `scope: tests|mobile` `[discovered-by: reflect 2026-04-16]`
+- [ ] **CreateListing -> PaidServices: created ad preselect spike** — исследовать передачу `createdAdId` в `PaidServicesFlow` для предвыбора карточки продвижения после publish success (`create` mode). `scope: mobile|product|shared` `[discovered-by: reflect 2026-04-16]`
 
 - [ ] Home blocks feature flags: вынести `reelsEnabled/promoSlotEnabled` в централизованный runtime/remote config с telemetry включений (scope: shared, priority: medium) [discovered-by: reflect, archive]
 - [ ] Home/Favorites cards: выделить shared helper для interaction zones (`root press` + overlay actions) и переиспользовать в других listing cards (scope: mobile, priority: medium) [discovered-by: reflect, archive]

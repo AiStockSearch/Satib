@@ -21,6 +21,8 @@ type PriceFilterBlockProps = {
   maxPrice: string;
   onSetMinPrice: (value: string) => void;
   onSetMaxPrice: (value: string) => void;
+  /** Если false — только поля «От/До», без нижнего слайдера-«плашки». */
+  showSlider?: boolean;
 };
 
 export const PriceFilterBlock = memo(function PriceFilterBlock({
@@ -29,6 +31,7 @@ export const PriceFilterBlock = memo(function PriceFilterBlock({
   maxPrice,
   onSetMinPrice,
   onSetMaxPrice,
+  showSlider = true,
 }: PriceFilterBlockProps) {
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(
@@ -167,13 +170,15 @@ export const PriceFilterBlock = memo(function PriceFilterBlock({
         onSetMin={onSetMinPrice}
         onSetMax={onSetMaxPrice}
       />
-      <PriceRangeSlider
-        minPercent={effectiveMinPercent}
-        maxPercent={effectiveMaxPercent}
-        onTrackLayout={setPriceTrackWidth}
-        minThumbResponder={minThumbResponder}
-        maxThumbResponder={maxThumbResponder}
-      />
+      {showSlider ? (
+        <PriceRangeSlider
+          minPercent={effectiveMinPercent}
+          maxPercent={effectiveMaxPercent}
+          onTrackLayout={setPriceTrackWidth}
+          minThumbResponder={minThumbResponder}
+          maxThumbResponder={maxThumbResponder}
+        />
+      ) : null}
     </View>
   );
 });

@@ -1,5 +1,14 @@
 import { AppTextField } from '@/components/Molecules/AppTextField';
-import { memo } from 'react';
+import { Typography } from '@/components/Typography';
+import type { AppRestyleTheme } from '@/theme';
+import { useTheme } from '@shopify/restyle';
+import { memo, useMemo } from 'react';
+import { Pressable, View } from 'react-native';
+import { SvgXml } from 'react-native-svg';
+
+import { ms, s } from '@/utils/scale';
+
+const PICKER_CHEVRON_XML = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 12L10 8L6 4" stroke="#8C8C8C" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>`;
 
 type FilterSelectFieldProps = {
   label: string;
@@ -10,6 +19,9 @@ type FilterSelectFieldProps = {
   disabled?: boolean;
   status?: 'default' | 'success' | 'error';
   errorText?: string;
+  /** Показать кнопку сброса рядом с chevron (не открывает модалку по зоне ×). */
+  onClear?: () => void;
+  clearAccessibilityLabel?: string;
 };
 
 export const FilterSelectField = memo(function FilterSelectField({
@@ -21,23 +33,49 @@ export const FilterSelectField = memo(function FilterSelectField({
   disabled = false,
   status,
   errorText,
+  onClear,
+  clearAccessibilityLabel,
 }: FilterSelectFieldProps) {
-  const required = isRequired ?? label.includes('*');
+  const theme = useTheme<AppRestyleTheme>();
+  const required = isRequired ?? String(label ?? '').includes('*');
   const fallbackStatus = required && value.trim().length === 0 ? 'error' : undefined;
   const resolvedStatus = status ?? fallbackStatus;
 
+  const rightAccessory = useMemo(() => {
+    if (disabled || !onClear || !value.trim()) {
+      return undefined;
+    }
+    const muted = theme.colors.foregroundSubdued;
+    return (
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: s(6) }}>
+        <Pressable
+          accessibilityRole='button'
+          accessibilityLabel={clearAccessibilityLabel ?? 'Clear'}
+          testID={`${testID}-clear`}
+          hitSlop={10}
+          disabled={disabled}
+          onPress={onClear}
+        >
+          <Typography style={{ fontSize: ms(18), lineHeight: ms(20), color: muted }}>×</Typography>
+        </Pressable>
+        <SvgXml xml={PICKER_CHEVRON_XML} width={16} height={16} />
+      </View>
+    );
+  }, [clearAccessibilityLabel, disabled, onClear, testID, theme.colors.foregroundSubdued, value]);
+
   return (
-      <AppTextField
-        testID={testID}
-        value={value}
-        label={label}
-        mode='picker'
-        editable={!disabled}
-        onChangeText={() => null}
-        status={resolvedStatus}
-        errorText={errorText}
-        onPress={disabled ? undefined : onPress}
-        inputProps={{multiline:true}}
-      />
+    <AppTextField
+      testID={testID}
+      value={value}
+      label={label}
+      mode='picker'
+      editable={!disabled}
+      onChangeText={() => null}
+      status={resolvedStatus}
+      errorText={errorText}
+      onPress={disabled ? undefined : onPress}
+      rightAccessory={rightAccessory}
+      inputProps={{ multiline: true }}
+    />
   );
 });

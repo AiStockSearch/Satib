@@ -1,6 +1,11 @@
 import type { AxiosInstance } from 'axios';
 
-import { createAdsApi, mergeAdDetailsResponse } from './adsApi';
+import {
+  createAdsApi,
+  mergeAdDetailsResponse,
+  normalizeAdsRegionsListResponse,
+  normalizeAdsRegionsTreeResponse,
+} from './adsApi';
 import type { AdDetailsResponseDto, DirectPromoteAdDto } from './ads.types';
 
 jest.mock('@/api/http/axiosClient', () => {
@@ -136,9 +141,23 @@ describe('adsApi', () => {
       method: 'CLICK',
       services: [{ code: 'TOP', durationDays: 7 }],
       idempotencyKey: '00000000-0000-4000-8000-000000000000',
+      preferredCurrency: 'UZS',
     };
 
     await api.promoteAd('ad-1', payload);
+  });
+
+  it('calls promote group endpoint with payload', async () => {
+    const api = createAdsApi({ baseUrl: 'https://example.com' });
+    await api.promoteGroup({
+      method: 'INTERNAL',
+      preferredCurrency: 'UZS',
+      idempotencyKey: '00000000-0000-4000-8000-000000000000',
+      items: [
+        { adId: 'ad-a', services: [{ code: 'TOP', durationDays: 7 }] },
+        { adId: 'ad-b', services: [{ code: 'URGENT', durationDays: 30 }] },
+      ],
+    });
   });
 
   it('calls bump-free endpoint with empty body', async () => {
@@ -172,6 +191,52 @@ describe('adsApi', () => {
       location: { city_name: 'Ташкент', address: 'addr', region_code: 'TAS', countryCode: 'UZ' },
       market: 'uz',
     });
+  });
+});
+
+describe('normalizeAdsRegionsListResponse', () => {
+  it('returns empty for non-array input', () => {
+    expect(normalizeAdsRegionsListResponse(undefined)).toEqual([]);
+    expect(normalizeAdsRegionsListResponse({ foo: 1 })).toEqual([]);
+  });
+
+  it('keeps valid rows and drops invalid', () => {
+    expect(
+      normalizeAdsRegionsListResponse([
+        { country_code: 'UZ', code: 'tashkent', name_ru: 'Ташкент', name_uz: 'Toshkent', name_tj: 'Тошкент' },
+        { country_code: '', code: 'bad' },
+        { country_code: 'TJ', code: 'dushanbe' },
+      ]),
+    ).toEqual([
+      { country_code: 'UZ', code: 'tashkent', name_ru: 'Ташкент', name_uz: 'Toshkent', name_tj: 'Тошкент' },
+      { country_code: 'TJ', code: 'dushanbe', name_ru: '', name_uz: '', name_tj: '' },
+    ]);
+  });
+});
+
+describe('normalizeAdsRegionsTreeResponse', () => {
+  it('parses tree with children', () => {
+    const tree = normalizeAdsRegionsTreeResponse([
+      {
+        country_code: 'UZ',
+        code: 'andijan',
+        name_ru: 'Андижанская область',
+        name_uz: 'Andijon viloyati',
+        name_tj: 'Вилояти Андиҷон',
+        children: [{ code: '1703401', name_ru: 'Андижан', name_uz: 'Andijon', name_tj: 'Андиҷон' }],
+      },
+    ]);
+    expect(tree).toHaveLength(1);
+    expect(tree[0]?.code).toBe('andijan');
+    expect(tree[0]?.children).toHaveLength(1);
+    expect(tree[0]?.children[0]?.code).toBe('1703401');
+  });
+
+  it('returns empty children array when children missing', () => {
+    const tree = normalizeAdsRegionsTreeResponse([
+      { country_code: 'TJ', code: 'dushanbe', name_ru: 'Д', name_uz: 'D', name_tj: 'Д' },
+    ]);
+    expect(tree[0]?.children).toEqual([]);
   });
 });
 

@@ -2,10 +2,13 @@ import { createAuthenticatedAxiosClient, createPublicAxiosClient } from '@/api/h
 import {
   getAdDetailsPath,
   getAdsPath,
+  getAdsRegionsListPath,
+  getAdsRegionsTreePath,
   getArchiveAdPath,
   getBumpFreeAdPath,
   getMyAdsPath,
   getPromoteAdPath,
+  getPromoteGroupPath,
   getRecommendedAdsPath,
   getResolveLocationPath,
   getSearchAdsPath,
@@ -22,10 +25,15 @@ import type {
   AdsCursorPaginationResponseDto,
   AdDetailsResponseDto,
   AdDetailsSellerDto,
+  AdsRegionsListItemDto,
+  AdsRegionsTreeChildDto,
+  AdsRegionsTreeItemDto,
   ArchiveAdResponseDto,
   BumpFreeResponseDto,
   CreateAdDto,
   DirectPromoteAdDto,
+  PromoteGroupDto,
+  PromoteGroupResponseDto,
   PromoteAdResponseDto,
   ResolveLocationResponseDto,
   UpdateAdDto,
@@ -173,6 +181,58 @@ export function mergeAdDetailsResponse(data: AdDetailsResponseDto, requestedId: 
   };
 }
 
+function isNonEmptyString(v: unknown): v is string {
+  return typeof v === 'string' && v.trim().length > 0;
+}
+
+function parseAdsRegionsListItem(row: unknown): AdsRegionsListItemDto | null {
+  if (!row || typeof row !== 'object') return null;
+  const x = row as Record<string, unknown>;
+  if (!isNonEmptyString(x.country_code) || !isNonEmptyString(x.code)) return null;
+  return {
+    country_code: String(x.country_code).trim(),
+    code: String(x.code).trim(),
+    name_ru: isNonEmptyString(x.name_ru) ? String(x.name_ru).trim() : '',
+    name_uz: isNonEmptyString(x.name_uz) ? String(x.name_uz).trim() : '',
+    name_tj: isNonEmptyString(x.name_tj) ? String(x.name_tj).trim() : '',
+  };
+}
+
+function parseAdsRegionsTreeChild(row: unknown): AdsRegionsTreeChildDto | null {
+  if (!row || typeof row !== 'object') return null;
+  const x = row as Record<string, unknown>;
+  if (!isNonEmptyString(x.code)) return null;
+  return {
+    code: String(x.code).trim(),
+    name_ru: isNonEmptyString(x.name_ru) ? String(x.name_ru).trim() : '',
+    name_uz: isNonEmptyString(x.name_uz) ? String(x.name_uz).trim() : '',
+    name_tj: isNonEmptyString(x.name_tj) ? String(x.name_tj).trim() : '',
+  };
+}
+
+function parseAdsRegionsTreeItem(row: unknown): AdsRegionsTreeItemDto | null {
+  const base = parseAdsRegionsListItem(row);
+  if (!base) return null;
+  const x = row as Record<string, unknown>;
+  const rawChildren = x.children;
+  const children = Array.isArray(rawChildren)
+    ? rawChildren.map(parseAdsRegionsTreeChild).filter((c): c is AdsRegionsTreeChildDto => c != null)
+    : [];
+  return { ...base, children };
+}
+
+/** Нормализация тела `GET /ads/regions` (Swagger Location). */
+export function normalizeAdsRegionsListResponse(input: unknown): AdsRegionsListItemDto[] {
+  if (!Array.isArray(input)) return [];
+  return input.map(parseAdsRegionsListItem).filter((x): x is AdsRegionsListItemDto => x != null);
+}
+
+/** Нормализация тела `GET /ads/regions/tree` (Swagger Location). */
+export function normalizeAdsRegionsTreeResponse(input: unknown): AdsRegionsTreeItemDto[] {
+  if (!Array.isArray(input)) return [];
+  return input.map(parseAdsRegionsTreeItem).filter((x): x is AdsRegionsTreeItemDto => x != null);
+}
+
 export type GetMyAdsParams = {
   search?: string;
   category_id?: string;
@@ -213,6 +273,8 @@ export type GetAdsParams = {
   /** Фильтры листинга — имена согласованы с `memory-bank/backend-handoff-search-ads-query-2026-04-10.md` (camelCase). */
   minPrice?: number;
   maxPrice?: number;
+  /** Валюта отображения цены (Swagger: UZS, USD, KZT, TJS, …). */
+  displayCurrency?: string;
   location?: string;
   condition?: 'any' | 'new' | 'used';
   /** Только объявления с обменом (если true — параметр уходит в query). */
@@ -238,7 +300,8 @@ export function buildCursorAdsQueryParams(params: GetAdsParams): Record<string, 
   if (publicCursorAdsQueryShouldSendSort() && params.sort != null) q.sort = params.sort;
   if (params.minPrice != null && Number.isFinite(params.minPrice)) q.minPrice = params.minPrice;
   if (params.maxPrice != null && Number.isFinite(params.maxPrice)) q.maxPrice = params.maxPrice;
-  if (params.location != null && params.location.trim() !== '') q.location = params.location.trim();
+  /** Swagger: `region` (slug), не `location` — иначе Nest validation 400. */
+  if (params.location != null && params.location.trim() !== '') q.region = params.location.trim();
   if (params.condition != null && params.condition !== 'any') q.condition = params.condition;
   if (params.exchangeOnly === true) q.exchangeOnly = true;
   if (params.ratingFrom != null && Number.isFinite(params.ratingFrom)) q.ratingFrom = params.ratingFrom;
@@ -278,6 +341,9 @@ export function buildSearchAdsQueryParams(params: GetAdsParams): Record<string, 
 
   if (params.minPrice != null && Number.isFinite(params.minPrice)) q.minPrice = params.minPrice;
   if (params.maxPrice != null && Number.isFinite(params.maxPrice)) q.maxPrice = params.maxPrice;
+  if (params.displayCurrency != null && params.displayCurrency.trim() !== '') {
+    q.displayCurrency = params.displayCurrency.trim();
+  }
   if (params.location != null && params.location.trim() !== '') q.region = params.location.trim();
   if (params.condition != null && params.condition !== 'any') q.condition = params.condition;
   if (params.exchangeOnly === true) q.exchangeOnly = true;
@@ -425,6 +491,25 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
     return resp.data;
   }
 
+  async function promoteGroup(payload: PromoteGroupDto): Promise<PromoteGroupResponseDto> {
+    if (shouldLog) {
+      logger.info('ads.promoteGroup.request', redactFields({
+        method: payload?.method,
+        itemsCount: payload?.items?.length ?? 0,
+        servicesPerFirst: payload?.items?.[0]?.services?.length ?? 0,
+      }));
+    }
+    const resp = await http.post<PromoteGroupResponseDto>(getPromoteGroupPath(), payload);
+    if (shouldLog) {
+      logger.info('ads.promoteGroup.response', redactFields({
+        status: resp.status,
+        hasRedirect: Boolean((resp.data as { redirectUrl?: string })?.redirectUrl),
+        resultStatus: (resp.data as { status?: string })?.status,
+      }));
+    }
+    return resp.data;
+  }
+
   async function bumpFree(adId: string): Promise<BumpFreeResponseDto> {
     if (shouldLog) logger.info('ads.bumpFree.request', redactFields({ adId }));
     const resp = await http.post<BumpFreeResponseDto>(getBumpFreeAdPath(adId), {});
@@ -444,6 +529,30 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
     const resp = await http.post<ResolveLocationResponseDto>(getResolveLocationPath(), params);
     if (shouldLog) logger.info('ads.resolve.response', redactFields({ status: resp.status, hasRegionCode: Boolean(resp.data?.region_code) }));
     return resp.data;
+  }
+
+  async function getAdsRegionsList(): Promise<AdsRegionsListItemDto[]> {
+    if (shouldLog) logger.info('ads.regions.request', redactFields({}));
+    const resp = await http.get<unknown>(getAdsRegionsListPath());
+    if (shouldLog) {
+      logger.info(
+        'ads.regions.response',
+        redactFields({ status: resp.status, count: Array.isArray(resp.data) ? resp.data.length : 0 }),
+      );
+    }
+    return normalizeAdsRegionsListResponse(resp.data);
+  }
+
+  async function getAdsRegionsTree(): Promise<AdsRegionsTreeItemDto[]> {
+    if (shouldLog) logger.info('ads.regionsTree.request', redactFields({}));
+    const resp = await http.get<unknown>(getAdsRegionsTreePath());
+    if (shouldLog) {
+      logger.info(
+        'ads.regionsTree.response',
+        redactFields({ status: resp.status, count: Array.isArray(resp.data) ? resp.data.length : 0 }),
+      );
+    }
+    return normalizeAdsRegionsTreeResponse(resp.data);
   }
 
   async function createAd(payload: CreateAdDto): Promise<unknown> {
@@ -491,9 +600,12 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
     getMyAds,
     getMyAdById,
     promoteAd,
+    promoteGroup,
     bumpFree,
     archiveAd,
     resolveLocation,
+    getAdsRegionsList,
+    getAdsRegionsTree,
     createAd,
     updateAd,
   };

@@ -33,11 +33,15 @@ function createMyWalletScreenStyles(colors: AppRestyleTheme['colors']) {
       flex: 1,
       justifyContent: 'space-between',
     },
+    scroll: {
+      flex: 1,
+    },
     content: {
       paddingHorizontal: s(16),
       paddingTop: vs(8),
-      paddingBottom: vs(12),
+      paddingBottom: vs(28),
       gap: vs(14),
+      flexGrow: 1,
     },
     contentLocked: {
       opacity: 0.72,
@@ -83,7 +87,12 @@ export const MyWalletView = memo(function MyWalletView({
       title={headerTitle} canGoBack onPressBack={onPressBack} />
 
       <View style={styles.body}>
-        <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        <ScrollView
+          style={styles.scroll}
+          contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps='handled'
+          showsVerticalScrollIndicator
+        >
           <View style={isLoading ? styles.contentLocked : undefined}>
             <WalletBalanceCard
               balanceLabel={balanceLabel}

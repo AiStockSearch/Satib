@@ -9,6 +9,7 @@ import { ConsoleLogger, getGlobalAppLogger, redactFields } from '@/core/logger';
 
 import type {
   PaymentStatusDto,
+  PaymentsTopUpCurrencyDto,
   ServiceWithVariantsDto,
   TopUpDto,
   TopUpResponseDto,
@@ -18,25 +19,42 @@ type PaymentsApiDeps = {
   baseUrl?: string | null;
 };
 
+const TOP_UP_CURRENCIES: ReadonlySet<string> = new Set(['UZS', 'USD', 'KZT', 'TJS', 'som', 'tenge', 'somoni']);
+
+function resolveTopUpCurrency(explicit?: PaymentsTopUpCurrencyDto): PaymentsTopUpCurrencyDto {
+  if (explicit) return explicit;
+  const fromEnv = process.env.EXPO_PUBLIC_SATIB_PAYMENTS_TOP_UP_CURRENCY?.trim();
+  if (fromEnv && TOP_UP_CURRENCIES.has(fromEnv)) {
+    return fromEnv as PaymentsTopUpCurrencyDto;
+  }
+  return 'UZS';
+}
+
 export function createPaymentsApi(deps: PaymentsApiDeps = {}) {
   const http = createAuthenticatedAxiosClient({ baseUrl: deps.baseUrl });
   const logger = new ConsoleLogger({ debugEnabled: false, prefix: '[paymentsApi]' });
   const appLogger = getGlobalAppLogger();
 
   async function topUp(body: TopUpDto): Promise<TopUpResponseDto> {
+    const requestBody = {
+      amount: body.amount,
+      method: body.method,
+      idempotencyKey: body.idempotencyKey,
+      currency: resolveTopUpCurrency(body.currency),
+    };
     appLogger?.logApiStart({
       method: 'POST',
       urlKey: getPaymentsTopUpPath(),
-      body: redactFields(body as Record<string, unknown>),
+      body: redactFields(requestBody as Record<string, unknown>),
       sensitive: true,
     });
     logger.info(
       'payments.topUp.request',
-      redactFields({ endpoint: getPaymentsTopUpPath(), method: body.method })
+      redactFields({ endpoint: getPaymentsTopUpPath(), method: body.method, currency: requestBody.currency })
     );
     const startedAt = Date.now();
     try {
-      const resp = await http.post<TopUpResponseDto>(getPaymentsTopUpPath(), body);
+      const resp = await http.post<TopUpResponseDto>(getPaymentsTopUpPath(), requestBody);
       appLogger?.logApiSuccess({
         method: 'POST',
         urlKey: getPaymentsTopUpPath(),
@@ -62,7 +80,7 @@ export function createPaymentsApi(deps: PaymentsApiDeps = {}) {
         status: null,
         durationMs: Date.now() - startedAt,
         message: error instanceof Error ? error.message : 'payments.topUp.failed',
-        body: redactFields(body as Record<string, unknown>),
+        body: redactFields(requestBody as Record<string, unknown>),
         sensitive: true,
       });
       throw error;

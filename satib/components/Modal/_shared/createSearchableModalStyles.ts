@@ -23,6 +23,7 @@ export function createSearchableModalStyles(colors: AppRestyleTheme['colors']) {
     listContent: {
       gap: vs(10),
       paddingBottom: vs(28),
+      flexGrow:1,
     },
     list: {
       flexGrow: 0,

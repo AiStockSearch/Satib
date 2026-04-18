@@ -6,10 +6,11 @@ import { t } from '@lingui/macro';
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
 import { useSearch } from '@/core/react/contexts/SearchContext';
 
+import { adsApi } from '@/api/ads';
 import { categoriesApi } from '@/api/categories';
 import { findPathToCategoryId, mapCategoryTreeDtoToWizardNode } from '@/features/listing-wizard';
 import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
-import type { AppStackParamList } from '@/navigation/types';
+import type { HomeStackParamList } from '@/navigation/types';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { getSavedSearchQueryKey } from '@/utils/savedSearchQueries';
 import { getInitialValuesFromSearchQueries, normalizeFilterPayload } from '@/utils/searchFilters';
@@ -24,14 +25,17 @@ import {
 import { categoryFiltersApi } from '@/utils/categoryFiltersApi';
 import { DIAGONAL_OPTIONS } from '@/screens/CategoryFilters/CategoryFilters.constants';
 
+import { buildHomeSearchParamsFromCategoryFiltersApply } from '@/screens/CategoryFilters/utils/buildHomeSearchParamsFromCategoryFiltersApply';
 import { CategoryFiltersWrapper } from './CategoryFilters.wrapper';
-
-type Props = NativeStackScreenProps<AppStackParamList, 'CategoryFilters'>;
+import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
+import { useFocusEffect } from '@react-navigation/native';
+type Props = NativeStackScreenProps<HomeStackParamList, 'CategoryFilters'>;
 
 export function CategoryFiltersScreen({ navigation, route }: Props) {
   const { i18n } = useLingui();
   const { searchQueries, actions } = useSearch();
   const [remoteLatestQuery, setRemoteLatestQuery] = useState<FamousSearchQuery | null>(null);
+  const { hideBottomTabs, showBottomTabs } = useBottomTabsVisibility();
 
   const vm = useMemo(() => buildCategoryFiltersVm(i18n), [i18n, i18n.locale]);
   const settings = useSatibRuntimeSettings();
@@ -44,6 +48,13 @@ export function CategoryFiltersScreen({ navigation, route }: Props) {
         version: settings.versionTree,
       }),
     staleTime: 30 * 60 * 1000,
+    retry: 1,
+  });
+
+  const regionsTreeQuery = useQuery({
+    queryKey: ['ads', 'regions-tree'],
+    queryFn: () => adsApi.getAdsRegionsTree(),
+    staleTime: 60 * 60 * 1000,
     retry: 1,
   });
   const categoryTreeRoot = useMemo(
@@ -64,6 +75,13 @@ export function CategoryFiltersScreen({ navigation, route }: Props) {
     return match ? [match] : merged;
   }, [focusSavedSearchKey, remoteLatestQuery, searchQueries]);
 
+  useFocusEffect(
+    React.useCallback(() => {
+      hideBottomTabs();
+      return () => showBottomTabs();
+    }, [hideBottomTabs, showBottomTabs])
+  );
+
   useEffect(() => {
     let active = true;
     void categoryFiltersApi.loadLatest().then((query) => {
@@ -79,6 +97,9 @@ export function CategoryFiltersScreen({ navigation, route }: Props) {
     const base = getInitialValuesFromSearchQueries(queriesForInitial, {
       category: initialCategoryLabel ?? vm.selectedCategory,
       location: vm.selectedLocation,
+      locationSearchRegionSlug: '',
+      locationCountryId: '',
+      locationDistrictId: '',
       minPrice: '',
       maxPrice: '',
       condition: 'any',
@@ -138,48 +159,56 @@ export function CategoryFiltersScreen({ navigation, route }: Props) {
   );
 
   return (
-    <CategoryFiltersWrapper
-      vm={vm}
-      categoryTreeRoot={categoryTreeRoot}
-      categoryTreeLoading={treeQuery.isLoading}
-      categoryTreeError={treeQuery.isError}
-      onCategoryTreeRetry={() => void treeQuery.refetch()}
-      diagonalOptions={diagonalOptions}
-      initialValues={initialValues}
-      pickedMap={route.params?.pickedMap}
-      onOpenMapPicker={(source, current) => {
-        const loc = initialValues.location?.trim() ?? '';
-        const cityLabel = loc.includes(',') ? loc.split(',')[0]!.trim() : loc.length > 0 ? loc : undefined;
-        navigation.navigate(APP_ROUTER.CategoryFiltersMapPicker, {
-          source,
-          initialAddress: current.address,
-          initialLat: current.lat === '' ? undefined : Number(current.lat),
-          initialLng: current.lng === '' ? undefined : Number(current.lng),
-          cityLabel,
-          activeFiltersCount:
-            searchQueries.length > 0 ? Math.min(99, searchQueries.length) : current.lat ? 1 : undefined,
-        });
-      }}
-      onMapSourceSelected={(source) => {
-        trackCategoryFiltersMapSourceSelected(source);
-      }}
-      onClose={() => navigation.goBack()}
-      onClear={() => undefined}
-      onCategorySlotBlocked={onCategorySlotBlocked}
-      onApplyDraft={(draft) => {
-        const payload = buildCategoryFiltersApplyPayload(draft);
-        trackCategoryFiltersApply({
-          mapSource: payload.mapSource,
-          hasMapPoint: payload.mapPoint != null,
-        });
-        const normalized = normalizeFilterPayload(payload, i18n._(t`Фильтры`));
-        actions.addSearchQuery(normalized);
-        void categoryFiltersApi.saveLatest(normalized);
-        // if (__DEV__) {
-        //   Alert.alert(i18n._(t`Результат фильтра`), JSON.stringify(normalized, null, 2));
-        // }
-        navigation.goBack();
-      }}
-    />
+      <CategoryFiltersWrapper
+        vm={vm}
+        categoryTreeRoot={categoryTreeRoot}
+        categoryTreeLoading={treeQuery.isLoading}
+        categoryTreeError={treeQuery.isError}
+        onCategoryTreeRetry={() => void treeQuery.refetch()}
+        adsRegionsTree={regionsTreeQuery.data}
+        adsRegionsTreeLoading={regionsTreeQuery.isLoading}
+        adsRegionsTreeError={regionsTreeQuery.isError}
+        onAdsRegionsTreeRetry={() => void regionsTreeQuery.refetch()}
+        diagonalOptions={diagonalOptions}
+        initialValues={initialValues}
+        pickedMap={route.params?.pickedMap}
+        onOpenMapPicker={(source, current) => {
+          const loc = initialValues.location?.trim() ?? '';
+          const cityLabel = loc.includes(',') ? loc.split(',')[0]!.trim() : loc.length > 0 ? loc : undefined;
+          navigation.navigate(APP_ROUTER.CategoryFiltersMapPicker, {
+            source,
+            initialAddress: current.address,
+            initialLat: current.lat === '' ? undefined : Number(current.lat),
+            initialLng: current.lng === '' ? undefined : Number(current.lng),
+            cityLabel,
+            activeFiltersCount:
+              searchQueries.length > 0 ? Math.min(99, searchQueries.length) : current.lat ? 1 : undefined,
+          });
+        }}
+        onMapSourceSelected={(source) => {
+          trackCategoryFiltersMapSourceSelected(source);
+        }}
+        onClose={() => navigation.goBack()}
+        onClear={() => undefined}
+        onCategorySlotBlocked={onCategorySlotBlocked}
+        onApplyDraft={(draft) => {
+          const payload = buildCategoryFiltersApplyPayload(draft);
+          trackCategoryFiltersApply({
+            mapSource: payload.mapSource,
+            hasMapPoint: payload.mapPoint != null,
+          });
+          const normalized = normalizeFilterPayload(payload, i18n._(t`Фильтры`));
+          actions.addSearchQuery(normalized);
+          void categoryFiltersApi.saveLatest(normalized);
+          const homeSearchParams = buildHomeSearchParamsFromCategoryFiltersApply(draft);
+          navigation.navigate(APP_ROUTER.HomeSearch, {
+            searchQuery: route.params?.searchQuery ?? '',
+            initialCategoryId: homeSearchParams.searchCategoryId ?? initialCategoryId,
+            initialCategoryLabel: draft.selectedCategory,
+            ...homeSearchParams,
+          });
+        }}
+      />
+
   );
 }

@@ -54,4 +54,21 @@ describe('CategoryTreeSearchModalScreen selection clear', () => {
 
     expect(onSelectionClear).toHaveBeenCalledTimes(1);
   });
+
+  it('renders selection clear inside list footer when rows are present', () => {
+    const onSelectionClear = jest.fn();
+
+    renderWithProviders(
+      <CategoryTreeSearchModalScreen
+        {...baseProps}
+        rows={[{ id: 'a', label: 'Alpha', showChevron: false }]}
+        onSelectionClear={onSelectionClear}
+        selectionClearLabel='Снять выбор'
+      />,
+    );
+
+    fireEvent.press(screen.getByTestId('category-tree-modal-test-selection-clear'));
+
+    expect(onSelectionClear).toHaveBeenCalledTimes(1);
+  });
 });

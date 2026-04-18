@@ -7,6 +7,7 @@ import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
 type WalletAmountChipProps = {
+  amountValue: string;
   amount: string;
   onPress: (amount: string) => void;
   disabled?: boolean;
@@ -21,11 +22,12 @@ function createWalletAmountChipStyles(colors: AppRestyleTheme['colors']) {
       backgroundColor: colors.walletAmountChipBg,
       paddingHorizontal: s(10),
       paddingVertical: vs(4),
+      paddingBottom: vs(3),
     },
     amountChipText: {
       color: colors.walletAmountChipText,
-      fontSize: s(13),
-      lineHeight: vs(13),
+      fontSize: s(14),
+      lineHeight: vs(14),
     },
     amountChipDisabled: {
       opacity: 0.5,
@@ -34,6 +36,7 @@ function createWalletAmountChipStyles(colors: AppRestyleTheme['colors']) {
 }
 
 export const WalletAmountChip = memo(function WalletAmountChip({
+  amountValue,
   amount,
   onPress,
   disabled = false,
@@ -41,14 +44,26 @@ export const WalletAmountChip = memo(function WalletAmountChip({
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(() => createWalletAmountChipStyles(theme.colors), [theme.colors]);
 
+  const amountValueNumber = amountValue.replaceAll('\u00A0', '')
+  const amountNumber = amount.replaceAll(' ', '')
   return (
     <Pressable
-      style={[styles.amountChip, disabled && styles.amountChipDisabled]}
+      style={[
+        styles.amountChip,
+        disabled && styles.amountChipDisabled,
+        amountValueNumber === amountNumber && { borderWidth: 2, borderColor: theme.colors.ctaSuccessBg },
+      ]}
       onPress={() => onPress(amount)}
       disabled={disabled}
       testID={`my-wallet-chip-${amount}`}
     >
-      <Typography weight='light' style={styles.amountChipText}>
+      <Typography weight={
+        amountValueNumber === amountNumber ? 'semibold' : 'regular'}
+        style={[styles.amountChipText,
+        amountValueNumber === amountNumber && {
+          color: theme.colors.ctaSuccessBg
+        },
+        ]}>
         +{amount}
       </Typography>
     </Pressable>

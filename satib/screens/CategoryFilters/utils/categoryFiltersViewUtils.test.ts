@@ -3,6 +3,7 @@ import {
   buildSelectedLabelsSummary,
   formatCategoryPathLabel,
   resolveCategoryFilterApplyLabel,
+  resolveCategoryFiltersSearchRegionSlugForApi,
 } from '@/screens/CategoryFilters/utils/categoryFiltersViewUtils';
 
 describe('categoryFiltersViewUtils', () => {
@@ -45,6 +46,31 @@ describe('categoryFiltersViewUtils', () => {
     );
   });
 
+  it('resolveCategoryFiltersSearchRegionSlugForApi prefers API tree slug over label', () => {
+    expect(
+      resolveCategoryFiltersSearchRegionSlugForApi({
+        selectedCategory: 'X',
+        selectedLocation: 'Узбекистан, Алмалык',
+        locationCountryId: 'uz',
+        locationDistrictId: 'x',
+        locationSearchRegionSlug: 'almalyk',
+        minPrice: '',
+        maxPrice: '',
+        condition: 'any',
+        selectedDiagonals: [],
+        selectedManufacturers: [],
+        selectedModels: [],
+        ratingFrom: '0',
+        ratingTo: '10',
+        exchangeEnabled: false,
+        mapSource: 'list',
+        mapLat: '',
+        mapLng: '',
+        mapAddress: '',
+      }),
+    ).toBe('almalyk');
+  });
+
   it('builds apply payload with numeric guards and map fallback address', () => {
     const payload = buildCategoryFiltersApplyPayload({
       selectedCategory: 'Моноблоки',
@@ -71,5 +97,6 @@ describe('categoryFiltersViewUtils', () => {
       lng: 37.6173,
       address: 'Ташкент',
     });
+    expect(payload.regionSlug).toBe('tashkent');
   });
 });

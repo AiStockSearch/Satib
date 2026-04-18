@@ -58,6 +58,7 @@ export const SettingsFormCheckboxRow = memo(function SettingsFormCheckboxRow({
   checkedColor: checkedColorProp,
   borderColor: borderColorProp,
   controlType = 'checkbox',
+  disabled = false,
 }: SettingsFormCheckboxRowProps) {
   const theme = useTheme<AppRestyleTheme>();
   const checkedColor =checkedColorProp ?? theme.colors.figmaSystemSuccess;
@@ -94,9 +95,10 @@ export const SettingsFormCheckboxRow = memo(function SettingsFormCheckboxRow({
     <Pressable
       testID={testID}
       onPress={onToggle}
+      disabled={disabled}
       accessibilityRole={controlType}
-      accessibilityState={{ checked }}
-      style={styles.row}
+      accessibilityState={{ disabled, checked }}
+      style={[styles.row, disabled ? { opacity: 0.5 } : null]}
     >
       {controlType === 'radio' ? (
         <View

@@ -17,7 +17,7 @@ import { ADVERTISEMENT_STATUS_BADGE_LABEL } from '../../advertisementCardStatusS
 import { AdvertisementCardStatusSection } from './AdvertisementCardStatusSection';
 import type { AdvertisementScreenListItemProps } from './AdvertisementScreenListItem.types';
 
-const IMAGE = require('@/assets/images/playstore-icon.png');
+const IMAGE = require('@/assets/images/iconSatib.png');
 
 function createListItemStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({

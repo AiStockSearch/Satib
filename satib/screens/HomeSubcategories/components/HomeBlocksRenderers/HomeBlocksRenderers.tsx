@@ -90,6 +90,8 @@ export function createHomeBlocksRenderers({
         )
       }
       return (
+        <>
+        
         <View style={{ paddingTop: 20 }}>
           <HomeSectionHeader title={subcategoriesSectionTitle} />
           <HomeSubcategoriesAnimatedBlockConnected
@@ -97,8 +99,34 @@ export function createHomeBlocksRenderers({
             status={status.subcategories}
             onPressCategory={onPressCategory}
             loaderColor={HOME_HEADER_CHROME_FG}
-          />
+            />
         </View>
+        <View style={homeBlocksRenderersStyles.featuredToolbarWrap}>
+          <View style={homeBlocksRenderersStyles.featuredToolbar}>
+            <View style={homeBlocksRenderersStyles.sortButtonWrap}>
+              <CtaButton
+                label={subcategoriesToolbarCopy.sort}
+                size='s'
+                leftSlot={<SvgXml xml={sortSvg} />}
+                variant='tertiarySolid'
+                flex
+                onPress={onPressSortToolbar}
+                testID='home-subcategories-sort-button'
+              />
+              {sortToolbarActive ? <SortToolbarActiveDot /> : null}
+            </View>
+            <CtaButton
+              label={subcategoriesToolbarCopy.filters}
+              size='s'
+              leftSlot={<SvgXml xml={filterSvg} />}
+              variant='neutralSolid'
+              flex
+              onPress={onPressFiltersToolbar}
+              testID='home-subcategories-filters-button'
+            />
+          </View>
+        </View>
+            </>
       )
     },
     accordion: accordionRenderer,

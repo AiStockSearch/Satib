@@ -1,5 +1,5 @@
 import type { NavigationProp } from '@react-navigation/native';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useCallback, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -25,6 +25,7 @@ import {
   useHomeNotificationPushPrompt,
 } from './hooks';
 import { buildHomePerfEvent } from './perf/homePerfEvents';
+import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'HomeFeed'>;
 
@@ -40,6 +41,14 @@ function HomeScreenBase({ navigation, route }: Props) {
   const { searchQuery,
     navigateToHomeSearch,
     setSearchQuery } = useHomeSearchEffect(undefined, undefined);
+
+  const { showBottomTabs } = useBottomTabsVisibility();
+
+  useFocusEffect(
+    useCallback(() => {
+      showBottomTabs();
+    }, [showBottomTabs])
+  );
 
   const {
     vm,

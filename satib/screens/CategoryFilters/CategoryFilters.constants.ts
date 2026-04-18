@@ -18,8 +18,3 @@ export const PROCESSOR_MODEL_OPTIONS = [
   { id: 'athlon', label: 'Athlon' },
 ];
 
-export const LOCATION_OPTIONS = [
-  { id: 'tashkent-mirabad', label: 'Ташкент, Мирабадский р-н' },
-  { id: 'tashkent-yunusabad', label: 'Ташкент, Юнусабадский р-н' },
-  { id: 'samarkand', label: 'Самарканд' },
-];

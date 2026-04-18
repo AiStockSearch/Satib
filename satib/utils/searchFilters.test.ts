@@ -74,6 +74,9 @@ describe('searchFilters', () => {
     const defaults = {
       category: 'Моноблоки',
       location: 'Ташкент',
+      locationSearchRegionSlug: '',
+      locationCountryId: '',
+      locationDistrictId: '',
       minPrice: '',
       maxPrice: '',
       condition: 'any' as const,
@@ -97,6 +100,9 @@ describe('searchFilters', () => {
     const defaults = {
       category: 'Моноблоки',
       location: 'Ташкент',
+      locationSearchRegionSlug: '',
+      locationCountryId: '',
+      locationDistrictId: '',
       minPrice: '',
       maxPrice: '',
       condition: 'any' as const,
@@ -137,6 +143,8 @@ describe('searchFilters', () => {
     expect(restored.mapLat).toBe('39.6542');
     expect(restored.mapLng).toBe('66.9597');
     expect(restored.mapAddress).toBe('Самарканд, Регистан');
+    expect(restored.locationCountryId).toBe('uz');
+    expect(restored.locationDistrictId).toBe('uz-samarkand');
   });
 
   it('preserves defaults.categoryPath when merging last saved query', () => {
@@ -148,6 +156,9 @@ describe('searchFilters', () => {
       category: 'Телефоны',
       categoryPath: path,
       location: 'Ташкент',
+      locationSearchRegionSlug: '',
+      locationCountryId: '',
+      locationDistrictId: '',
       minPrice: '',
       maxPrice: '',
       condition: 'any' as const,

@@ -32,6 +32,7 @@ export function createInitialPaidServicesFlowState(): PaidServicesFlowState {
       selectedMode: 'group',
       singleSelectedAdId: null,
       pricingPerAd: 0,
+      checkoutTermsAccepted: false,
       pageState: {
         page: 1,
         pageSize: 10,
@@ -39,6 +40,10 @@ export function createInitialPaidServicesFlowState(): PaidServicesFlowState {
         loading: false,
       },
     },
-    flowFlags: { enteredPromotion: false },
+    flowFlags: {
+      enteredPromotion: false,
+      lastPromotedAdId: null,
+      lastPaidServicesSuccessVariant: null,
+    },
   };
 }

@@ -37,5 +37,7 @@ export function buildCategoryFiltersVm(i18n: I18n): CategoryFiltersViewModel {
     categorySearchPlaceholder: i18n._('Поиск по категориям…'),
     categoryTreeErrorTitle: i18n._('Не удалось загрузить категории'),
     modalCloseLabel: i18n._('Закрыть'),
+    locationCountryClearA11y: i18n._('Сбросить страну'),
+    locationDistrictClearA11y: i18n._('Сбросить регион'),
   };
 }

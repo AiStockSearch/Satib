@@ -6,5 +6,6 @@ export type SettingsFormCheckboxRowProps = {
   checkedColor?: string;
   borderColor?: string;
   controlType?: 'checkbox' | 'radio';
+  disabled?: boolean;
 };
 

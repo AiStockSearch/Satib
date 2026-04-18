@@ -1,6 +1,16 @@
 import { useFonts } from 'expo-font';
-import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
+import { TurboModuleRegistry } from 'react-native';
+
+/** Не импортируем `react-native-bootsplash` напрямую: там getEnforcing и краш без нативного модуля. */
+function hideBootSplashFade(): Promise<void> {
+  const mod = TurboModuleRegistry.get('RNBootSplash') as
+    | { hide?: (fade: boolean) => Promise<void> }
+    | null
+    | undefined;
+  if (mod?.hide == null) return Promise.resolve();
+  return mod.hide(true).catch(() => undefined);
+}
 
 export const useFontLoader = () => {
   /* eslint-disable @typescript-eslint/no-require-imports */
@@ -50,13 +60,8 @@ export const useFontLoader = () => {
   /* eslint-enable @typescript-eslint/no-require-imports */
 
   useEffect(() => {
-    // В некоторых рантаймах (например, Cosmos) splash-модуль может быть
-    // недоступен/неинициализирован — не валим приложение.
-    SplashScreen.preventAutoHideAsync().catch(() => undefined);
-  }, []);
-
-  useEffect(() => {
-    if (loaded) SplashScreen.hideAsync();
+    if (!loaded) return;
+    void hideBootSplashFade();
   }, [loaded]);
 
   return { loaded, error };

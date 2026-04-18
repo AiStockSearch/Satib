@@ -6,6 +6,9 @@ import {
 const initialValues = {
   category: 'Моноблоки',
   location: 'Ташкент',
+  locationSearchRegionSlug: '',
+  locationCountryId: '',
+  locationDistrictId: '',
   minPrice: '',
   maxPrice: '',
   condition: 'any' as const,
@@ -69,5 +72,8 @@ describe('useCategoryFiltersState reducer', () => {
     expect(next.mapLng).toBe('37.6173');
     expect(next.mapAddress).toBe('Москва, центр');
     expect(next.selectedLocation).toBe('Москва, центр');
+    expect(next.locationCountryId).toBe('');
+    expect(next.locationDistrictId).toBe('');
+    expect(next.locationSearchRegionSlug).toBe('');
   });
 });

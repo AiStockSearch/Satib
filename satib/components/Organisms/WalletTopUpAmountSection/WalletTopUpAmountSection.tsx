@@ -105,7 +105,7 @@ export const WalletTopUpAmountSection = memo(function WalletTopUpAmountSection({
 
       <View style={styles.chipsRow}>
         {chipAmounts.map((chipAmount) => (
-          <WalletAmountChip key={chipAmount} amount={chipAmount} onPress={onPressAmountChip} disabled={isLoading} />
+          <WalletAmountChip key={chipAmount} amountValue={amountValue} amount={chipAmount} onPress={onPressAmountChip} disabled={isLoading} />
         ))}
       </View>
     </View>

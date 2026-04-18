@@ -4,6 +4,8 @@ export {
   buildCursorAdsQueryParams,
   buildSearchAdsQueryParams,
   publicCursorAdsQueryShouldSendSort,
+  normalizeAdsRegionsListResponse,
+  normalizeAdsRegionsTreeResponse,
 } from './adsApi';
 export type { GetAdsParams, PublicAdsListSort, AdsSearchSortBy } from './adsApi';
 export {
@@ -40,7 +42,13 @@ export type {
   AdsMarketDto,
   AdsCurrencyDto,
   LocationInputDto,
+  AdsRegionsListItemDto,
+  AdsRegionsTreeChildDto,
+  AdsRegionsTreeItemDto,
   DirectPromoteAdDto,
+  GroupPromoteItemDto,
+  PromoteGroupDto,
+  PromoteGroupResponseDto,
   PromoteAdMethodDto,
   PromoteAdResponseDto,
   PromoteAdServiceCodeDto,

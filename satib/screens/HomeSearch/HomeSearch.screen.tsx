@@ -27,6 +27,7 @@ import type { HomeSearchViewProps } from './HomeSearch.types';
 export function HomeSearchView({
   headerCopy,
   copy,
+  filterSummaryLine,
   query,
   onChangeQuery,
   onSubmitQuery,
@@ -86,6 +87,14 @@ export function HomeSearchView({
           testID='home-search-filters-button'
         />
       </View>
+
+      {filterSummaryLine ? (
+        <View style={styles.filterSummaryWrap} testID='home-search-filter-summary'>
+          <Typography variant='caption' weight='regular' style={{ color: colors.foregroundSubdued }}>
+            {filterSummaryLine}
+          </Typography>
+        </View>
+      ) : null}
 
       {isInitialState ? (
         <KeyboardAvoidingView
@@ -149,6 +158,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: s(16),
     paddingTop: vs(12),
     paddingBottom: vs(8),
+  },
+  filterSummaryWrap: {
+    paddingHorizontal: s(16),
+    paddingBottom: vs(6),
   },
   sortButtonWrap: {
     position: 'relative',

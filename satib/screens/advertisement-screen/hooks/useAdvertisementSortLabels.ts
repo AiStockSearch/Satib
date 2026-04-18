@@ -20,7 +20,7 @@ export function useAdvertisementSortLabels(
       case 'old':
         return i18n._(t`Старые`);
       case 'with-photo':
-        return 'С фото';
+        return 'С просмотрами';
       case 'positive':
         return i18n._(t`Рейтинг по убыванию`);
       case 'negative':
@@ -34,10 +34,9 @@ export function useAdvertisementSortLabels(
     () => [
       { id: 'new', label: i18n._(t`Новые`) },
       { id: 'old', label: i18n._(t`Старые`) },
-      { id: 'with-photo', label: 'С фото' },
+      { id: 'with-photo', label: 'С просмотрами' },
       { id: 'positive', label: i18n._(t`Рейтинг по убыванию`) },
       { id: 'negative', label: i18n._(t`Рейтинг по возрастанию`) },
-      { id: 'reset', label: i18n._(t`Сбросить`) },
     ],
     [i18n, i18n.locale],
   );

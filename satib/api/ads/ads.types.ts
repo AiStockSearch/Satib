@@ -102,7 +102,28 @@ export type DirectPromoteAdDto = {
 export type PromoteAdResponseDto = {
   redirectUrl?: string;
   status?: string;
+  /** Для ответа INTERNAL (`PROCESSING_FROM_BALANCE` и т.п.) — id заказа оплаты. */
+  orderId?: string;
 };
+
+/** Элемент тела `POST /ads/promote/group` (swagger `GroupPromoteItemDto`). */
+export type GroupPromoteItemDto = {
+  adId: string;
+  services: SelectedTariffDto[];
+};
+
+/** Тело `POST /ads/promote/group` (swagger `PromoteGroupDto`). */
+export type PromoteGroupDto = {
+  items: GroupPromoteItemDto[];
+  method: PromoteAdMethodDto;
+  idempotencyKey: string;
+  preferredCurrency: AdsCurrencyDto;
+};
+
+/** Ответ группового продвижения: редирект на провайдера или статус списания с баланса. */
+export type PromoteGroupResponseDto =
+  | { redirectUrl: string; groupOrderId: string }
+  | { status: string; groupOrderId: string };
 
 export type BumpFreeResponseDto = {
   id?: string;
@@ -209,6 +230,36 @@ export type ResolveLocationResponseDto = {
   region_name_ru?: string | null;
   region_name_uz?: string | null;
   region_name_tj?: string | null;
+};
+
+// ===== Location / regions (GET /ads/regions, GET /ads/regions/tree) =====
+
+/** Элемент плоского списка `GET /ads/regions` (Swagger `RegionsItem`). */
+export type AdsRegionsListItemDto = {
+  country_code: string;
+  /** Slug региона для `region` в `/search/ads` и форм. */
+  code: string;
+  name_ru: string;
+  name_uz: string;
+  name_tj: string;
+};
+
+/** Дочерний узел (город/район) в `GET /ads/regions/tree` (Swagger `RegionChildDto`). */
+export type AdsRegionsTreeChildDto = {
+  code: string;
+  name_ru: string;
+  name_uz: string;
+  name_tj: string;
+};
+
+/** Узел дерева `GET /ads/regions/tree` (Swagger `RegionTreeItemDto`). */
+export type AdsRegionsTreeItemDto = {
+  country_code: string;
+  code: string;
+  name_ru: string;
+  name_uz: string;
+  name_tj: string;
+  children: AdsRegionsTreeChildDto[];
 };
 
 // ===== Details (витрина) =====

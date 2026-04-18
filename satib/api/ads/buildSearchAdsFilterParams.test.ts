@@ -41,12 +41,12 @@ describe('buildSearchAdsFilterParamsFromNormalizedQuery', () => {
     expect(buildSearchAdsFilterParamsFromNormalizedQuery(undefined)).toEqual({});
   });
 
-  it('maps price, location, condition, exchange, rating, mapPoint', () => {
+  it('maps price, location→region slug, condition, exchange, rating, mapPoint', () => {
     const n = baseNormalized({
       location: 'Fallback city',
       filters: {
         ...baseNormalized().filters,
-        location: '  Tashkent  ',
+        location: '  Ташкент  ',
         price: { min: 10, max: 99 },
         condition: 'new',
         exchangeEnabled: true,
@@ -57,7 +57,7 @@ describe('buildSearchAdsFilterParamsFromNormalizedQuery', () => {
     expect(buildSearchAdsFilterParamsFromNormalizedQuery(n)).toEqual({
       minPrice: 10,
       maxPrice: 99,
-      location: 'Tashkent',
+      location: 'tashkent',
       condition: 'new',
       exchangeOnly: true,
       ratingFrom: 3,
@@ -69,10 +69,21 @@ describe('buildSearchAdsFilterParamsFromNormalizedQuery', () => {
 
   it('uses normalized.location when filters.location empty', () => {
     const n = baseNormalized({
-      location: 'Samarkand',
+      location: 'Самарканд',
       filters: { ...baseNormalized().filters, location: '' },
     });
-    expect(buildSearchAdsFilterParamsFromNormalizedQuery(n)).toEqual({ location: 'Samarkand' });
+    expect(buildSearchAdsFilterParamsFromNormalizedQuery(n)).toEqual({ location: 'samarkand' });
+  });
+
+  it('prefers filters.regionSlug over label for API', () => {
+    const n = baseNormalized({
+      filters: {
+        ...baseNormalized().filters,
+        location: 'Узбекистан, Алмалык',
+        regionSlug: 'almalyk',
+      },
+    });
+    expect(buildSearchAdsFilterParamsFromNormalizedQuery(n)).toEqual({ location: 'almalyk' });
   });
 
   it('omits condition any and false exchange', () => {
@@ -128,7 +139,7 @@ describe('buildCursorAdsQueryParams', () => {
       categoryId: 'c1',
       limit: 20,
       minPrice: 100,
-      location: 'X',
+      region: 'X',
       exchangeOnly: true,
     });
   });
@@ -148,7 +159,7 @@ describe('buildCursorAdsQueryParams', () => {
       limit: 20,
       sort: 'date_desc',
       minPrice: 100,
-      location: 'X',
+      region: 'X',
       exchangeOnly: true,
     });
   });

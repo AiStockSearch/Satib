@@ -16,15 +16,18 @@ import { PromotionAdSelectListItem } from './components/PromotionAdSelectListIte
 export type PaidServicesPromotionAdSelectViewProps = {
   copy: {
     title: string;
-    continueLabel: string;
     stepSubtitle: string;
     stepTitle: string;
     selectAllLabel: string;
-    selectedCountLabel: string;
     disabledReasonLabel: string;
     calculatorTitle: string;
     calculatorPerDayLabel: string;
     calculatorPerAdLabel: string;
+    bonusRowLabel: string;
+    termsCheckboxLabel: string;
+    supportLinkLabel: string;
+    backLabel: string;
+    proceedToPaymentLabel: string;
   };
   customStyles: {
     screen: object;
@@ -34,7 +37,13 @@ export type PaidServicesPromotionAdSelectViewProps = {
   stateModel: {
     status: 'loading' | 'empty' | 'error' | 'content';
   };
-  canContinue: boolean;
+  canProceedToPayment: boolean;
+  totalSummaryLabel: string;
+  totalAmountFormatted: string;
+  bonusAmountFormatted: string;
+  checkoutTermsAccepted: boolean;
+  onToggleCheckoutTerms: () => void;
+  onPressSupportLink: () => void;
   pageItems: PromotionAdSelectPageItem[];
   selectedAdIds: string[];
   onToggleItem: (adId: string) => void;
@@ -42,20 +51,22 @@ export type PaidServicesPromotionAdSelectViewProps = {
   calculatorRows: PromotionAdSelectCalculatorRow[];
   calculatorPerDayValue: string;
   calculatorPerAdValue: string;
-  totals: {
-    perAdPrice: number;
-    selectedCount: number;
-    totalPrice: number;
-  };
   onPressBack: () => void;
-  onPressContinue: () => void;
+  onPressFooterBack: () => void;
+  onPressProceedToPayment: () => void;
 };
 
 export const PaidServicesPromotionAdSelectView = memo(function PaidServicesPromotionAdSelectView({
   copy,
   customStyles,
   stateModel,
-  canContinue,
+  canProceedToPayment,
+  totalSummaryLabel,
+  totalAmountFormatted,
+  bonusAmountFormatted,
+  checkoutTermsAccepted,
+  onToggleCheckoutTerms,
+  onPressSupportLink,
   pageItems,
   selectedAdIds,
   onToggleItem,
@@ -63,9 +74,9 @@ export const PaidServicesPromotionAdSelectView = memo(function PaidServicesPromo
   calculatorRows,
   calculatorPerDayValue,
   calculatorPerAdValue,
-  totals,
   onPressBack,
-  onPressContinue,
+  onPressFooterBack,
+  onPressProceedToPayment,
 }: PaidServicesPromotionAdSelectViewProps) {
   const canRenderContent = stateModel.status === 'content';
 
@@ -127,12 +138,20 @@ export const PaidServicesPromotionAdSelectView = memo(function PaidServicesPromo
       </ScrollView>
 
       <PromotionAdSelectCheckoutFooter
-        selectedCountLabel={copy.selectedCountLabel}
-        selectedCount={totals.selectedCount}
-        totalValue={String(totals.totalPrice)}
-        continueLabel={copy.continueLabel}
-        canContinue={canContinue}
-        onPressContinue={onPressContinue}
+        totalSummaryLabel={totalSummaryLabel}
+        totalAmountFormatted={totalAmountFormatted}
+        bonusRowLabel={copy.bonusRowLabel}
+        bonusAmountFormatted={bonusAmountFormatted}
+        termsCheckboxLabel={copy.termsCheckboxLabel}
+        termsAccepted={checkoutTermsAccepted}
+        onToggleTerms={onToggleCheckoutTerms}
+        supportLinkLabel={copy.supportLinkLabel}
+        onPressSupport={onPressSupportLink}
+        backLabel={copy.backLabel}
+        proceedToPaymentLabel={copy.proceedToPaymentLabel}
+        canProceedToPayment={canProceedToPayment}
+        onPressBack={onPressFooterBack}
+        onPressProceedToPayment={onPressProceedToPayment}
       />
     </View>
   );

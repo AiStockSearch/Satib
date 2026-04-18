@@ -39,7 +39,7 @@ export const PaidServicesPromotionPreviewReels = memo(function PaidServicesPromo
 
   return (
     <View style={styles.root} testID='paid-services-promotion-preview-reels'>
-      <Image source={require('@/assets/images/playstore-icon.png')} style={styles.image} resizeMode='cover' />
+      <Image source={require('@/assets/images/iconSatib.png')} style={styles.image} resizeMode='cover' />
       {vm.showUrgentBadge ? (
         <View style={styles.urgentBadge}>
           <Typography weight='semibold' style={styles.urgentBadgeText} numberOfLines={1}>

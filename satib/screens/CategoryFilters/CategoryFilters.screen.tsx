@@ -1,13 +1,12 @@
-import { useTheme } from '@shopify/restyle';
-import React, { memo, useMemo } from 'react';
-import { Pressable, SectionList, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLingui } from '@lingui/react';
-
-import { Typography } from '@/components/Typography';
-import type { AppRestyleTheme } from '@/theme';
+import { useTheme } from '@shopify/restyle';
+import { memo, useMemo } from 'react';
+import { KeyboardAvoidingView, SectionList, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { CtaButton } from '@/components/Molecules/CtaButton';
 import { createCategoryFiltersItemRenderers } from '@/screens/CategoryFilters/CategoryFilters.itemRenderers';
 import { CATEGORY_FILTERS_SECTIONS, type FilterSectionItem } from '@/screens/CategoryFilters/CategoryFilters.sections';
+import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 import { AppHeader } from '@/wrapper/AppHeader';
 import type { CategoryFiltersViewProps } from './CategoryFilters.types';
@@ -23,7 +22,10 @@ export const CategoryFiltersView = memo(function CategoryFiltersView({
   manufacturerSummary,
   modelSummary,
   onOpenCategorySlot,
-  onOpenLocationSourceModal,
+  onOpenLocationCountryModal,
+  onOpenLocationDistrictModal,
+  onClearLocationCountry,
+  onClearLocationDistrict,
   onSetMinPrice,
   onSetMaxPrice,
   onSetCondition,
@@ -98,9 +100,11 @@ export const CategoryFiltersView = memo(function CategoryFiltersView({
         isModelExpanded,
         manufacturerSummary,
         modelSummary,
-        categoryFilterPrimaryTextColor: theme.colors.categoryFilterPrimaryText,
         onOpenCategorySlot,
-        onOpenLocationSourceModal,
+        onOpenLocationCountryModal,
+        onOpenLocationDistrictModal,
+        onClearLocationCountry,
+        onClearLocationDistrict,
         onSetMinPrice,
         onSetMaxPrice,
         onSetCondition,
@@ -127,9 +131,11 @@ export const CategoryFiltersView = memo(function CategoryFiltersView({
       isModelExpanded,
       manufacturerSummary,
       modelSummary,
-      theme.colors.categoryFilterPrimaryText,
       onOpenCategorySlot,
-      onOpenLocationSourceModal,
+      onOpenLocationCountryModal,
+      onOpenLocationDistrictModal,
+      onClearLocationCountry,
+      onClearLocationDistrict,
       onSetMinPrice,
       onSetMaxPrice,
       onSetCondition,
@@ -164,25 +170,27 @@ export const CategoryFiltersView = memo(function CategoryFiltersView({
         ]}
         onPressBack={onClose}
       />
-
-      <SectionList
-        testID='category-filters-section-list'
-        sections={sections}
-        extraData={i18n.locale}
-        keyExtractor={(item) => item.id}
-        renderSectionHeader={() => null}
-        stickySectionHeadersEnabled={false}
-        contentContainerStyle={screenStyles.contentContainer}
-        renderItem={({ item }) => renderers[item.id]()}
-      />
-
-      <View style={[screenStyles.footer, { paddingBottom: insets.bottom + s(8) }]}>
-        <Pressable testID='category-filters-apply' style={screenStyles.applyButton} onPress={onApply}>
-          <Typography variant='t' weight='semibold' style={screenStyles.applyLabel}>
-            {vm.applyLabel}
-          </Typography>
-        </Pressable>
-      </View>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
+        <>
+          <SectionList
+            testID='category-filters-section-list'
+            sections={sections}
+            extraData={i18n.locale}
+            keyExtractor={(item) => item.id}
+            renderSectionHeader={() => null}
+            stickySectionHeadersEnabled={false}
+            contentContainerStyle={screenStyles.contentContainer}
+            renderItem={({ item }) => renderers[item.id]()}
+          />
+          <View style={[screenStyles.footer, { paddingBottom: insets.bottom + s(8) }]}>
+            <CtaButton
+              label={vm.applyLabel}
+              variant='primarySolid'
+              onPress={onApply}
+            />
+          </View>
+        </>
+      </KeyboardAvoidingView>
     </View>
   );
 });

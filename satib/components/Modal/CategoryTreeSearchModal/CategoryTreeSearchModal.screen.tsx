@@ -105,6 +105,29 @@ function CategoryTreeSearchModalContent({
 
   const keyExtractor = React.useCallback((item: CategoryTreeSearchRow) => item.id, []);
 
+  const listFooter = React.useMemo(() => {
+    if (!onSelectionClear) {
+      return null;
+    }
+    return (
+      <Pressable
+        accessibilityRole='button'
+        testID={`${optionTestIDPrefix}-selection-clear`}
+        hitSlop={8}
+        onPress={onSelectionClear}
+        style={dynamicStyles.selectionClearRow}
+      >
+        <Text style={dynamicStyles.selectionClearText}>{selectionClearLabel ?? ''}</Text>
+      </Pressable>
+    );
+  }, [
+    dynamicStyles.selectionClearRow,
+    dynamicStyles.selectionClearText,
+    onSelectionClear,
+    optionTestIDPrefix,
+    selectionClearLabel,
+  ]);
+
   return (
     <View style={styles.card}>
       <ModalAppHeader
@@ -115,54 +138,56 @@ function CategoryTreeSearchModalContent({
         testIDPrefix={headerTestIDPrefix}
       />
 
-      <TextInput
-        testID={searchInputTestID}
-        style={styles.searchInput}
-        value={query}
-        placeholder={searchPlaceholder}
-        onChangeText={onSearchChange}
-        onFocus={() => setIsSearchFocused(true)}
-        onBlur={() => setIsSearchFocused(false)}
-        placeholderTextColor={theme.colors.modalSearchPlaceholder}
-      />
-
-      {loading && rows.length === 0 ? <ModalState kind='loading' /> : null}
-
-      {!loading && errorText ? (
-        <ModalState kind='error' title={errorText} onRetry={onRetry} testIDPrefix='category-tree-search-modal' />
-      ) : null}
-
-      {!loading && !errorText && rows.length === 0 ? (
-        <ModalState kind='empty' testIDPrefix='category-tree-search-modal' />
-      ) : null}
-
-      {!errorText && rows.length > 0 ? (
-        <FlatList
-          testID='category-tree-search-modal-list'
-          data={rows}
-          extraData={i18n.locale}
-          style={[styles.list, dynamicStyles.listMaxHeight]}
-          keyExtractor={keyExtractor}
-          renderItem={renderItem}
-          contentContainerStyle={[
-            styles.listContent,
-            isSearchFocused ? dynamicStyles.listContentFocused : null,
-          ]}
-          keyboardShouldPersistTaps='handled'
+      <View style={{ flex: 1 }}>
+        <TextInput
+          testID={searchInputTestID}
+          style={styles.searchInput}
+          value={query}
+          placeholder={searchPlaceholder}
+          onChangeText={onSearchChange}
+          onFocus={() => setIsSearchFocused(true)}
+          onBlur={() => setIsSearchFocused(false)}
+          placeholderTextColor={theme.colors.modalSearchPlaceholder}
         />
-      ) : null}
 
-      {onSelectionClear ? (
-        <Pressable
-          accessibilityRole='button'
-          testID={`${optionTestIDPrefix}-selection-clear`}
-          hitSlop={8}
-          onPress={onSelectionClear}
-          style={dynamicStyles.selectionClearRow}
-        >
-          <Text style={dynamicStyles.selectionClearText}>{selectionClearLabel ?? ''}</Text>
-        </Pressable>
-      ) : null}
+        {loading && rows.length === 0 ? <ModalState kind='loading' /> : null}
+
+        {!loading && errorText ? (
+          <ModalState kind='error' title={errorText} onRetry={onRetry} testIDPrefix='category-tree-search-modal' />
+        ) : null}
+
+        {!loading && !errorText && rows.length === 0 ? (
+          <ModalState kind='empty' testIDPrefix='category-tree-search-modal' />
+        ) : null}
+        {!errorText && rows.length > 0 ? (
+          <FlatList
+            testID='category-tree-search-modal-list'
+            data={rows}
+            extraData={i18n.locale}
+            style={[styles.list, dynamicStyles.listMaxHeight]}
+            keyExtractor={keyExtractor}
+            renderItem={renderItem}
+            ListFooterComponent={listFooter}
+            contentContainerStyle={[
+              styles.listContent,
+              isSearchFocused ? dynamicStyles.listContentFocused : null,
+            ]}
+            keyboardShouldPersistTaps='handled'
+          />
+        ) : null}
+
+        {onSelectionClear && rows.length === 0 ? (
+          <Pressable
+            accessibilityRole='button'
+            testID={`${optionTestIDPrefix}-selection-clear`}
+            hitSlop={8}
+            onPress={onSelectionClear}
+            style={dynamicStyles.selectionClearRow}
+          >
+            <Text style={dynamicStyles.selectionClearText}>{selectionClearLabel ?? ''}</Text>
+          </Pressable>
+        ) : null}
+      </View>
     </View>
   );
 }

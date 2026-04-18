@@ -1,8 +1,124 @@
 # Decision Log
 
-**Updated**: 2026-04-14 (`/reflect` listing-display-factories-rollout-home-subcategories-favorites-2026-04-14; ранее — /rnd home-performance-audit-2026-04-14)  
+**Updated**: 2026-04-18 (`/rnd` location-kit-resolve-address-usage-2026-04-18)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### R&D (2026-04-18) — `location-kit-resolve-address-usage-2026-04-18`
+
+- **2026-04-18** | `rnd-location-kit-resolve-address-usage-2026-04-18.md` | Инвентаризация: `resolveAddressFromLatLng` — reverse geocode (не координаты), 3+ прод call site; Expo только в `expoReverse.ts`; рекомендация — выровнять опции/`localHeuristic` между экранами (Option 2).
+
+### R&D (2026-04-17) — `sorting-places-inventory-2026-04-17`
+
+- **2026-04-17** | `rnd-sorting-places-inventory-2026-04-17.md` | Выполнена структурная инвентаризация всех ключевых sort-точек (Feature layer, SortingModal, Home/HomeSearch маппинг, ads API, Advertisement client-sort, Payments, тесты); выбран Option 2 как каноничный способ поиска и сопровождения.
+
+### ADR (2026-04-16) — `faq-grouped-my-profile-2026-04-16`
+
+- **[ADR-20260416-faq-grouped-my-profile-nested-accordion](decisions/adr-20260416-faq-grouped-my-profile-nested-accordion.md)** — закреплён discriminated FAQ contract (`flat/grouped`) и двухуровневый state expansion (`expandedSectionId` + `expandedGroupedItemId`) для nested accordion поведения секции `Мой профиль`.
+
+### R&D (2026-04-16) — `faq-grouped-my-profile-2026-04-16`
+
+- **2026-04-16** | `rnd-faq-grouped-my-profile-2026-04-16.md` | Сравнены 3 подхода (UI special-case, discriminated contract, full tree-engine); выбран Option 2 — mode-based contract + section/item state split.
+
+### Reflection (2026-04-16) — `faq-grouped-my-profile-2026-04-16`
+
+- **Reflection:** `memory-bank/reflection/reflection-faq-grouped-my-profile-2026-04-16.md` — внедрён grouped nested accordion в FAQ (`Мой профиль`) с сохранением flat поведения остальных секций, обновлён filter/search contract и усилено покрытие `domain/connected/screen`. **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-faq-grouped-my-profile-2026-04-16.md`.
+
+### Archive (2026-04-16) — `faq-grouped-my-profile-2026-04-16`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-16T1500-faq-grouped-my-profile-2026-04-16/README.md` — archived FAQ grouped-accordion rollout для `my-profile` c snapshots reflection/ADR/R&D/cursor/tasks/progress/spec/plan и verify run (FAQ targeted tests green).
+
+### ADR (2026-04-16) — `create-listing-help-faq-review-remediation-2026-04-16`
+
+- **[ADR-20260416-create-listing-help-faq-review-remediation](decisions/adr-20260416-create-listing-help-faq-review-remediation.md)** — зафиксирована targeted remediation стратегия после preview fallback rollout: compile contract fix в `HelpViewBlock`, conditional query gating в `CreateListing`, FAQ render-log cleanup и regression hardening тестов.
+
+### R&D (2026-04-16) — `create-listing-help-faq-review-remediation-2026-04-16`
+
+- **2026-04-16** | `rnd-create-listing-help-faq-review-remediation-2026-04-16.md` | Сравнены 3 подхода (rollback, targeted remediation, broad cleanup); выбран Option 2 — локальные fixes с минимальным blast radius.
+
+### Reflection (2026-04-16) — `create-listing-help-faq-review-remediation-2026-04-16`
+
+- **Reflection:** `memory-bank/reflection/reflection-create-listing-help-faq-review-remediation-2026-04-16.md` — закрыта post-review remediation wave по `CreateListing`/`Help`/`Faq`, добавлен cursor proposal `memory-bank/reflection/cursor-update-proposal-create-listing-help-faq-review-remediation-2026-04-16.md`.
+
+### Archive (2026-04-16) — `create-listing-help-faq-review-remediation-2026-04-16`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-16T1435-create-listing-help-faq-review-remediation-2026-04-16/README.md` — post-review remediation wave по `CreateListing`/`Help`/`Faq` с snapshots reflection/ADR/R&D/cursor/tasks/progress и verify run (2 suites, 20 tests passed).
+
+### ADR (2026-04-16) — `create-listing-attributes-mixed-contract-2026-04-16`
+
+- **[ADR-20260416-create-listing-attributes-mixed-contract](decisions/adr-20260416-create-listing-attributes-mixed-contract.md)** — зафиксирован гибридный transport-контракт `CreateListing` attributes: integer/decimal-like значения сериализуются как `number`, а backend string-only исключения (`capacity_kg`, `shutter_count`, `plant_type`, `size`, `features`) отправляются как `string`.
+
+### R&D (2026-04-16) — `create-listing-attributes-mixed-contract-2026-04-16`
+
+- **2026-04-16** | `rnd-create-listing-attributes-mixed-contract-2026-04-16.md` | Сравнены 3 подхода (number-first, string-only, hybrid); выбран Option 3 — hybrid serializer + synced UI validation policy.
+
+### Reflection (2026-04-16) — `create-listing-attributes-mixed-contract-2026-04-16`
+
+- **Reflection:** `memory-bank/reflection/reflection-create-listing-attributes-mixed-contract-2026-04-16.md` — закрыт mixed-type publish инцидент (`TYPE_MISMATCH`) в `CreateListing`, обновлены contract tests и добавлен cursor proposal `memory-bank/reflection/cursor-update-proposal-create-listing-attributes-mixed-contract-2026-04-16.md`.
+
+### Archive (2026-04-16) — `create-listing-attributes-mixed-contract-2026-04-16`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-16T1305-create-listing-attributes-mixed-contract-2026-04-16/README.md` — archived mixed-contract serialization fix для `CreateListing` (`attributes`) с snapshots reflection/ADR/R&D/cursor/tasks/progress и verify run (2 suites, 14 tests passed).
+
+### ADR (2026-04-16) — `create-listing-step5-mode-state-sync-2026-04-16`
+
+- **[ADR-20260416-create-listing-step5-mode-state-sync](decisions/adr-20260416-create-listing-step5-mode-state-sync.md)** — зафиксирован deterministic reconciliation для шага `Цена и контакты`: `resolveStep5ModeFromDraft(...)` синхронизирует локальный mode с `draft.options/priceAmount` и убирает drift после `preview -> back`.
+
+### R&D (2026-04-16) — `create-listing-step5-mode-state-sync-2026-04-16`
+
+- **2026-04-16** | `rnd-create-listing-step5-mode-state-sync-2026-04-16.md` | Сравнены 3 подхода (full derive mode, локальный reconciliation, явный `priceMode` в draft); выбран Option 2 — минимально-инвазивный deterministic resolver + regression tests.
+
+### Reflection (2026-04-16) — `create-listing-step5-mode-state-sync-2026-04-16`
+
+- **Reflection:** `memory-bank/reflection/reflection-create-listing-step5-mode-state-sync-2026-04-16.md` — закрыт state-sync баг step5, добавлен regression suite `useCreateListingStepPropsVm.step5Mode.test.ts`. **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-create-listing-step5-mode-state-sync-2026-04-16.md`.
+
+### Archive (2026-04-16) — `create-listing-step5-mode-state-sync-2026-04-16`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-16T1230-create-listing-step5-mode-state-sync-2026-04-16/README.md` — fix state-sync drift `CreateListing` step5 с snapshots reflection/ADR/R&D/tasks/progress и verify run (3 suites, 17 tests passed).
+
+### ADR (2026-04-16) — `create-listing-preview-vm-builder-2026-04-16`
+
+- **[ADR-20260416-create-listing-preview-card-vm-builder](decisions/adr-20260416-create-listing-preview-card-vm-builder.md)** — зафиксирован dual-source подход для preview в `CreateListing`: full-details VM (`draftToPreviewDetailsVm`) + card-level VM (`PreviewCardViewModelBuilder`) с mode-aware price guard и независимым fallback matrix.
+
+### R&D (2026-04-16) — `create-listing-preview-vm-builder-2026-04-16`
+
+- **2026-04-16** | `rnd-create-listing-preview-card-vm-builder-2026-04-16.md` | Сравнены 3 подхода (расширять full-details mapper, card-level builder, full migration); выбран Option 2 — отдельный card builder + orchestration в connected.
+
+### Reflection (2026-04-16) — `create-listing-preview-vm-builder-2026-04-16`
+
+- **Reflection:** `memory-bank/reflection/reflection-create-listing-preview-vm-builder-2026-04-16.md` — детерминированный preview-card pipeline (`title/price/image/seller`) + regression fix для `negotiable`, тестовое усиление unit+integration. **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-create-listing-preview-vm-builder-2026-04-16.md`.
+
+### ADR (2026-04-15) — `create-listing-post-review-fixes-2026-04-15`
+
+- **[ADR-20260415-create-listing-post-review-fixes](decisions/adr-20260415-create-listing-post-review-fixes.md)** — зафиксирован targeted post-review hardening для `CreateListing`: silent cancel media picker, mode-aware publish success branch, canonical provider wiring в hook tests, config-driven currency tabs.
+
+### R&D (2026-04-15) — `create-listing-post-review-fixes-2026-04-15`
+
+- **2026-04-15** | `rnd-create-listing-post-review-fixes-2026-04-15.md` | Сравнены 3 подхода (rollback, targeted fixes, harness-first refactor); выбран Option 2 — targeted contract hardening + regression tests.
+
+### Reflection (2026-04-15) — `create-listing-post-review-fixes-2026-04-15`
+
+- **Reflection:** `memory-bank/reflection/reflection-create-listing-post-review-fixes-2026-04-15.md` — закрыты post-review regressions в `CreateListing` без rollback архитектуры; добавлен cursor proposal `memory-bank/reflection/cursor-update-proposal-create-listing-post-review-fixes-2026-04-15.md`.
+
+### Archive (2026-04-15) — `create-listing-post-review-fixes-2026-04-15`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-15T2345-create-listing-post-review-fixes-2026-04-15/README.md` — post-review stabilization wave для `CreateListing` с snapshots reflection/ADR/R&D/RFC-note/tasks/progress и verify run (4 suites, 42 tests passed).
+
+### ADR (2026-04-15) — `create-listing-domain-logic-hardening-wave2-2026-04-15`
+
+- **[ADR-20260415-create-listing-domain-logic-runtime-guard-extensions](decisions/adr-20260415-create-listing-domain-logic-runtime-guard-extensions.md)** — закреплён follow-up runtime-hardening для `CreateListing` wizard: schema-safe option guards, empty-modal prevention, malformed media-picker payload decision contracts в domain-first модели.
+
+### R&D (2026-04-15) — `create-listing-domain-logic-hardening-wave2-2026-04-15`
+
+- **2026-04-15** | `rnd-create-listing-domain-logic-runtime-guards-wave2-2026-04-15.md` | Сравнены 3 варианта guard-архитектуры (connected-only, domain-first, shared framework), выбран Option 2: domain-first guards + thin connected boundary.
+
+### Reflection (2026-04-15) — `create-listing-domain-logic-hardening-wave2-2026-04-15`
+
+- **Reflection:** `memory-bank/reflection/reflection-create-listing-domain-logic-hardening-wave2-2026-04-15.md` — post-review hardening Step2/Step3 (`CharacteristicWizard`/`MediaDocumentsWizard`), runtime-safe fallback UX и расширенные edge-case контракты. **Cursor proposal:** `memory-bank/reflection/cursor-update-proposal-create-listing-domain-logic-hardening-wave2-2026-04-15.md`.
+
+### Archive (2026-04-15) — `create-listing-domain-logic-hardening-wave2-2026-04-15`
+
+- **Immutable snapshot:** `memory-bank/archive/2026-04-15T2355-create-listing-domain-logic-hardening-wave2-2026-04-15/README.md` — follow-up runtime hardening Step2/Step3 (`CreateListing`) с snapshot-комплектом reflection/ADR/R&D/cursor/tasks/progress excerpts и verify run (5 suites, 35 tests passed).
 
 ### ADR (2026-04-14) — `paid-services-business-logic-review-2026-04-14`
 
@@ -1397,6 +1513,8 @@
 ## 2026-04-15
 
 - `rnd-home-global-pattern-isolation-2026-04-15.md` | `Home`: рекомендован Option 2 — selective extraction в global layer только зрелых паттернов (visibility/renderer/perf/navigation contracts), без полного platform DSL.
+- `adr-20260415-create-listing-domain-logic-extraction-and-safe-rename.md` — принято решение о domain-first extraction для CreateListing wizard шагов (`*Logic` contracts) и двухшаговой безопасной rename-модели (canonical symbol + temporary alias).
+- `rnd-create-listing-domain-logic-extraction-2026-04-15.md` | `CreateListing`: рекомендован Option 2 — class/factory domain extraction с typed decision contracts вместо наращивания conditions в connected/hooks.
 
 ---
 

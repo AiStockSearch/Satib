@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useQueryClient } from '@tanstack/react-query';
 import { t } from '@lingui/macro';
@@ -21,6 +21,7 @@ import { useExternalBrowserFlow } from '@/hooks/useExternalBrowserFlow';
 import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
 import { generateIdempotencyKey } from '@/utils/idempotencyKey';
 
+import { effectiveTopUpCurrencyForApi } from './walletTopUpEffectiveCurrency';
 import { MyWalletView } from './MyWallet.screen';
 import type { MyWalletViewProps, WalletTopUpMethod } from './MyWallet.types';
 
@@ -160,7 +161,7 @@ export const MyWalletScreen = memo(function MyWalletScreen() {
         const result = await topUpMutation.mutateAsync({
           amount: payload.payAmount,
           method,
-          currency: topUpCurrency,
+          currency: effectiveTopUpCurrencyForApi(method, topUpCurrency),
           idempotencyKey,
         });
         const redirect = result.redirectUrl?.trim();
@@ -219,41 +220,36 @@ export const MyWalletScreen = memo(function MyWalletScreen() {
     [amountSuffix, topUpAmount]
   );
 
-  const currencyOptions = useMemo(
-    () =>
-      WALLET_TOP_UP_CURRENCIES_ORDER.map((id) => ({
-        id,
-        label: (() => {
-          switch (id) {
-            case 'UZS':
-              return i18n._(t`Узбекский сум (UZS)`);
-            case 'USD':
-              return i18n._(t`Доллар США (USD)`);
-            case 'KZT':
-              return i18n._(t`Казахстанский тенге (KZT)`);
-            case 'TJS':
-              return i18n._(t`Таджикский сомони (TJS)`);
-            case 'som':
-              return i18n._(t`Сум (som)`);
-            case 'tenge':
-              return i18n._(t`Тенге (tenge)`);
-            case 'somoni':
-              return i18n._(t`Сомони (somoni)`);
-            default:
-              return id;
-          }
-        })(),
-      })),
-    [i18n, i18n.locale]
-  );
+  const currencyOptions = useMemo(() => {
+    const order: readonly PaymentsTopUpCurrencyDto[] =
+      selectedMethodId === 'payme' ? ['UZS'] : WALLET_TOP_UP_CURRENCIES_ORDER;
+    return order.map((id) => ({
+      id,
+      label: ((): string => {
+        switch (id) {
+          case 'UZS':
+            return i18n._(t`Узбекский сум (UZS)`);
+          case 'USD':
+            return i18n._(t`Доллар США (USD)`);
+          case 'KZT':
+            return i18n._(t`Казахстанский тенге (KZT)`);
+          case 'TJS':
+            return i18n._(t`Таджикский сомони (TJS)`);
+          default:
+            return id;
+        }
+      })(),
+    }));
+  }, [i18n, i18n.locale, selectedMethodId]);
 
   const onSelectCurrency = useCallback(
     (currencyId: string) => {
       if (isSubmitting) return;
       if (!isPaymentsTopUpCurrencyId(currencyId)) return;
+      if (selectedMethodId === 'payme' && currencyId !== 'UZS') return;
       setTopUpCurrency(currencyId);
     },
-    [isSubmitting, setTopUpCurrency]
+    [isSubmitting, selectedMethodId, setTopUpCurrency]
   );
 
   const balanceLine = useMemo(() => {
@@ -295,6 +291,7 @@ export const MyWalletScreen = memo(function MyWalletScreen() {
         if (isSubmitting) return;
         if (methodId === 'paynet') return;
         setSelectedMethodId(methodId);
+        if (methodId === 'payme') setTopUpCurrency('UZS');
       },
       onSelectCurrency,
       onPressTopUp,
@@ -314,6 +311,7 @@ export const MyWalletScreen = memo(function MyWalletScreen() {
       paymentMethods,
       selectedMethodId,
       setSelectedMethodId,
+      setTopUpCurrency,
       topUpCurrency,
       totalValue,
       balanceLine,

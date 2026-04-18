@@ -4,12 +4,26 @@ import { fireEvent, render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { APP_ROUTER } from '@/constants/ROUTER';
+import { createInitialPaidServicesFlowState } from '@/screens/PaidServices/flow/paidServicesFlowInitialState';
 
 import { PaidServicesSuccessScreen } from './PaidServicesSuccess.connected';
 
 const mockNavigate = jest.fn();
 const mockGoBack = jest.fn();
 const mockCanGoBack = jest.fn();
+
+const mockUsePaidServicesFlow = jest.fn(() => ({
+  state: createInitialPaidServicesFlowState(),
+  dispatch: jest.fn(),
+}));
+
+jest.mock('@/screens/PaidServices/flow/PaidServicesFlowContext', () => {
+  const actual = jest.requireActual('@/screens/PaidServices/flow/PaidServicesFlowContext');
+  return {
+    ...actual,
+    usePaidServicesFlow: () => mockUsePaidServicesFlow(),
+  };
+});
 
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({
@@ -44,6 +58,10 @@ describe('PaidServicesSuccess.connected', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     mockCanGoBack.mockReturnValue(true);
+    mockUsePaidServicesFlow.mockReturnValue({
+      state: createInitialPaidServicesFlowState(),
+      dispatch: jest.fn(),
+    });
   });
 
   it('navigates to Profile when user taps В профиль', () => {
@@ -77,5 +95,77 @@ describe('PaidServicesSuccess.connected', () => {
 
     fireEvent.press(getByLabelText('Назад'));
     expect(mockGoBack).toHaveBeenCalledTimes(1);
+  });
+
+  it('promotion_single primary opens Details when lastPromotedAdId is set', () => {
+    const base = createInitialPaidServicesFlowState();
+    mockUsePaidServicesFlow.mockReturnValue({
+      state: {
+        ...base,
+        flowFlags: {
+          ...base.flowFlags,
+          lastPaidServicesSuccessVariant: 'promotion_single',
+          lastPromotedAdId: 'ad-99',
+        },
+      },
+      dispatch: jest.fn(),
+    });
+
+    const { getByTestId } = render(
+      <LinguiProvider>
+        <PaidServicesSuccessScreen />
+      </LinguiProvider>,
+    );
+
+    fireEvent.press(getByTestId('paid-services-success-promotion-single-primary'));
+    expect(mockNavigate).toHaveBeenCalledWith(APP_ROUTER.Details, { itemId: 'ad-99' });
+  });
+
+  it('promotion_single primary opens Advertisement when lastPromotedAdId is missing', () => {
+    const base = createInitialPaidServicesFlowState();
+    mockUsePaidServicesFlow.mockReturnValue({
+      state: {
+        ...base,
+        flowFlags: {
+          ...base.flowFlags,
+          lastPaidServicesSuccessVariant: 'promotion_single',
+          lastPromotedAdId: null,
+        },
+      },
+      dispatch: jest.fn(),
+    });
+
+    const { getByTestId } = render(
+      <LinguiProvider>
+        <PaidServicesSuccessScreen />
+      </LinguiProvider>,
+    );
+
+    fireEvent.press(getByTestId('paid-services-success-promotion-single-primary'));
+    expect(mockNavigate).toHaveBeenCalledWith(APP_ROUTER.Advertisement);
+  });
+
+  it('promotion_package primary opens CreateListing', () => {
+    const base = createInitialPaidServicesFlowState();
+    mockUsePaidServicesFlow.mockReturnValue({
+      state: {
+        ...base,
+        flowFlags: {
+          ...base.flowFlags,
+          lastPaidServicesSuccessVariant: 'promotion_package',
+          lastPromotedAdId: null,
+        },
+      },
+      dispatch: jest.fn(),
+    });
+
+    const { getByTestId } = render(
+      <LinguiProvider>
+        <PaidServicesSuccessScreen />
+      </LinguiProvider>,
+    );
+
+    fireEvent.press(getByTestId('paid-services-success-promotion-package-primary'));
+    expect(mockNavigate).toHaveBeenCalledWith(APP_ROUTER.CreateListing, {});
   });
 });

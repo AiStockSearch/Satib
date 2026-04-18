@@ -1,9 +1,14 @@
 import type { I18n } from '@lingui/core';
 
 import type { ListingWizardCategorySegment } from '@/features/listing-wizard';
+import {
+  ADS_SEARCH_REGION_SLUG_TO_DTO,
+  normalizeAdsSearchRegionSlugKey,
+} from '@/screens/CreateListing/domain/resolve-ads-region/resolveAdsRegionFromLocation';
 import type { SearchFilterPayload } from '@/utils/searchFilters';
 import { buildCategoryFiltersVm } from '@/screens/CategoryFilters/utils/categoryFiltersVm';
 import { DIAGONAL_OPTIONS } from '@/screens/CategoryFilters/CategoryFilters.constants';
+import { inferRegionSlugFromLocationLabel, resolveRegionSlug } from './categoryFiltersLocationRegions';
 
 type Option = { id: string; label: string };
 
@@ -43,7 +48,13 @@ function toNullableFiniteNumber(value: string): number | null {
 
 export type ApplyPayloadInput = {
   selectedCategory: string;
+  /** UUID листа категории (последний выбранный узел в дереве) — для поиска на HomeSearch. */
+  selectedCategoryId?: string;
   selectedLocation: string;
+  locationCountryId?: string;
+  locationDistrictId?: string;
+  /** Slug `region` для `/search/ads` при выборе из API-дерева (UZ/TJ), если не вывести из статики. */
+  locationSearchRegionSlug?: string;
   minPrice: string;
   maxPrice: string;
   condition: SearchFilterPayload['condition'];
@@ -58,6 +69,25 @@ export type ApplyPayloadInput = {
   mapLng: string;
   mapAddress: string;
 };
+
+function canonicalSearchRegionSlug(raw: string | undefined): string | undefined {
+  const key = normalizeAdsSearchRegionSlugKey(raw);
+  if (!key) return undefined;
+  return Object.prototype.hasOwnProperty.call(ADS_SEARCH_REGION_SLUG_TO_DTO, key) ? key : undefined;
+}
+
+/**
+ * Значение для query `region` в публичных лентах: slug из дерева/статики, с fallback по подписи.
+ */
+export function resolveCategoryFiltersSearchRegionSlugForApi(input: ApplyPayloadInput): string | undefined {
+  const fromSlug = input.locationSearchRegionSlug?.trim();
+  const fromResolve = resolveRegionSlug(input.locationCountryId ?? '', input.locationDistrictId ?? '');
+  const fromLabel = inferRegionSlugFromLocationLabel(input.selectedLocation);
+  const regionRaw = (fromSlug || fromResolve || fromLabel)?.trim();
+  if (!regionRaw) return undefined;
+  const canonical = canonicalSearchRegionSlug(regionRaw);
+  return canonical ?? regionRaw;
+}
 
 /** Baseline совпадает с дефолтами CategoryFilters (пустой список savedQueries). */
 export function buildDefaultCategoryFiltersPayload(i18n: I18n): SearchFilterPayload {
@@ -82,9 +112,11 @@ export function buildDefaultCategoryFiltersPayload(i18n: I18n): SearchFilterPayl
 }
 
 export function buildCategoryFiltersApplyPayload(input: ApplyPayloadInput): SearchFilterPayload {
+  const regionSlug = resolveCategoryFiltersSearchRegionSlugForApi(input);
   return {
     category: input.selectedCategory,
     location: input.selectedLocation,
+    ...(regionSlug ? { regionSlug } : {}),
     price: {
       min: toNullableFiniteNumber(input.minPrice),
       max: toNullableFiniteNumber(input.maxPrice),

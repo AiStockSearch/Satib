@@ -101,12 +101,12 @@ export const WalletTopUpFooter = memo(function WalletTopUpFooter({
         />
       </View>
 
-      {bonusHint?.trim() ? (
+      {/* {bonusHint?.trim() ? (
         <View style={styles.bonusHintWrap}>
           <Typography style={styles.giftEmoji}>🎁</Typography>
           <Typography style={styles.bonusHintText}>{bonusHint}</Typography>
         </View>
-      ) : null}
+      ) : null} */}
     </View>
   );
 });
