@@ -1,14 +1,15 @@
-import React, { memo, useMemo } from 'react';
-import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 import { useLingui } from '@lingui/react';
 import { useTheme } from '@shopify/restyle';
+import { memo, useMemo } from 'react';
+import { FlatList, StyleSheet, View } from 'react-native';
 
 import { Typography } from '@/components/Typography';
+import { colors as colorsConstants } from '@/constants/Colors';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 
-import { useListingDetailsSharedStyles } from './useListingDetailsSharedStyles';
 import { CtaButton } from '@/components/Molecules/CtaButton';
+import { useListingDetailsSharedStyles } from './useListingDetailsSharedStyles';
 
 type Props = {
   callLabel: string;
@@ -41,7 +42,6 @@ export const ListingDetailsMainSection = memo(function ListingDetailsMainSection
       StyleSheet.create({
         tagsRow: { gap: s(8), paddingBottom: vs(8) },
         tagPill: {
-          backgroundColor: theme.colors.listingDetailsTagPillBg,
           borderRadius: s(16),
           paddingHorizontal: s(12),
           paddingVertical: vs(6),
@@ -71,8 +71,8 @@ export const ListingDetailsMainSection = memo(function ListingDetailsMainSection
           alignItems: 'center',
           justifyContent: 'center',
         },
-        actionButtonLabelCall: { color: '#FFFFFF', fontSize: 14 },
-        actionButtonLabelChat: { color: '#FFFFFF', fontSize: 14 },
+        actionButtonLabelCall: { color: colorsConstants.mainColor.text, fontSize: 14 },
+        actionButtonLabelChat: { color: colorsConstants.mainColor.text, fontSize: 14 },
       }),
     [theme]
   );

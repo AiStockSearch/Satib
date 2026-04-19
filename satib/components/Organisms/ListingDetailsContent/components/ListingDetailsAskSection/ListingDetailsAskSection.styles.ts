@@ -2,13 +2,14 @@ import { StyleSheet } from 'react-native';
 
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 export function createListingDetailsAskSectionStyles(theme: AppRestyleTheme['colors']) {
   return StyleSheet.create({
-    sectionTitle: { fontSize: s(16), lineHeight: vs(16), color: theme.listingDetailsTextPrimary },
+    sectionTitle: { fontSize: s(16), lineHeight: vs(16), color: colorsConstants.mainColor.text },
     listingMeta: {
       marginTop: vs(16),
-      color: theme.listingDetailsTextMeta,
+      color: colorsConstants.footerLink.text,
       fontSize: 12,
       lineHeight: vs(14),
     },
@@ -16,15 +17,15 @@ export function createListingDetailsAskSectionStyles(theme: AppRestyleTheme['col
       marginTop: vs(12),
       minHeight: vs(38),
       borderRadius: s(12),
-      backgroundColor: theme.listingDetailsReportRowBg,
+      backgroundColor: colorsConstants.footerLink.background,
       borderWidth: StyleSheet.hairlineWidth,
-      borderColor: theme.listingDetailsBorderFaint,
+      borderColor: colorsConstants.footerLink.text,
       alignItems: 'center',
       justifyContent: 'center',
     },
     leaveReviewButtonPressed: { opacity: 0.92 },
     leaveReviewContent: { flexDirection: 'row', alignItems: 'center', gap: s(8) },
-    leaveReviewLabel: { color: theme.listingDetailsLeaveReviewCtaLabel, fontSize: 14 },
+    leaveReviewLabel: { color: colorsConstants.mainColor.text, fontSize: vs(14)  },
   });
 }
 

@@ -4,6 +4,7 @@ import { useTheme } from '@shopify/restyle';
 
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 export function useListingDetailsSharedStyles() {
   const theme = useTheme<AppRestyleTheme>();
@@ -11,11 +12,11 @@ export function useListingDetailsSharedStyles() {
     () =>
       StyleSheet.create({
         section: {
-          backgroundColor: theme.colors.listingDetailsSurface,
+          backgroundColor: colorsConstants.mainColor.background,
           paddingHorizontal: s(16),
           paddingTop: vs(10),
         },
-        linkText: { color: theme.colors.listingDetailsLink, fontSize: 14, lineHeight: vs(14) },
+        linkText: { color: colorsConstants.external.text, fontSize: 14, lineHeight: vs(14) },
       }),
     [theme]
   );

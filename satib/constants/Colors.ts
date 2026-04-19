@@ -31,6 +31,9 @@ export const colors = {
     text: '#969DA3',
     link: '#969DA3',
   },
+  external:{
+    text:'#4CB1F3'
+  },
   mainColor:{
     background: '#FFFFFF',
     text:'#232325'

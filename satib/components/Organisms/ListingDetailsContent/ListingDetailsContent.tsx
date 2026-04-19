@@ -6,7 +6,7 @@ import { useTheme } from '@shopify/restyle';
 import type { AppRestyleTheme } from '@/theme';
 import { vs } from '@/utils/scale';
 import { withRuntimeSafeBlock } from '@/core/runtime';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 import type { ListingDetailsContentProps } from './ListingDetailsContent.types';
 import {
   ListingDetailsAskSection,
@@ -89,6 +89,7 @@ const ListingDetailsContentBase = memo(function ListingDetailsContent({
         sectionListContent: {
           gap: vs(6),
           paddingBottom: vs(24),
+          backgroundColor:colorsConstants.mainColor.background,
         },
         renderSectionFooter: { height: vs(120) },
       }),

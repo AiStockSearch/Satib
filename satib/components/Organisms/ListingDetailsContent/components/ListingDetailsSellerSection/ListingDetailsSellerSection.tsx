@@ -1,20 +1,19 @@
-import React, { memo, useMemo } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
+import { memo, useMemo } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
-
 import { AppImage } from '@/components/Molecules/AppImage';
 import { ListingDetailsRatingStars } from '@/components/Molecules/ListingDetailsRatingStars';
 import { Typography } from '@/components/Typography';
+import { colors as colorsConstants } from '@/constants/Colors';
 import { withRuntimeSafeBlock } from '@/core/runtime';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
-
 import type { ListingSellerModel } from '../../ListingDetailsContent.types';
 import { parseRatingStars } from '../../utils/parseRatingStars';
-import { useListingDetailsSharedStyles } from '../useListingDetailsSharedStyles';
 import type { ListingDetailsSectionHeaderAction } from '../ListingDetailsSectionHeader';
 import { ListingDetailsSectionHeader } from '../ListingDetailsSectionHeader';
+import { useListingDetailsSharedStyles } from '../useListingDetailsSharedStyles';
 
 type Props = {
   sectionTitle: string;
@@ -29,24 +28,21 @@ type Props = {
   reviewsDisabled?: boolean;
 };
 
-/** Placeholder подставляется в рантайме цветом из темы (`listingDetailsDecorativeIconStroke`). */
-const LDS_SVG_STROKE_TOKEN = '__LDS_ICON_STROKE__';
-
 const svg = [
   {
     key: 'lastSeenText' as const,
     svg: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<circle cx="8.00065" cy="8.00065" r="6.66667" stroke="${LDS_SVG_STROKE_TOKEN}"/>
-<path d="M8 5.33398V7.82226C8 7.93371 8.0557 8.03778 8.14843 8.09961L10 9.33398" stroke="${LDS_SVG_STROKE_TOKEN}" stroke-linecap="round"/>
+<circle cx="8.00065" cy="8.00065" r="6.66667" stroke="currentColor"/>
+<path d="M8 5.33398V7.82226C8 7.93371 8.0557 8.03778 8.14843 8.09961L10 9.33398" stroke="currentColor" stroke-linecap="round"/>
 </svg>
 `,
   },
   {
     key: 'replySpeedText' as const,
     svg: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M8 10H6V8L12 2L14 4L8 10Z" stroke="${LDS_SVG_STROKE_TOKEN}" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.5 3.5L12.5 5.5" stroke="${LDS_SVG_STROKE_TOKEN}" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M13.5 7.5V13C13.5 13.1326 13.4473 13.2598 13.3536 13.3536C13.2598 13.4473 13.1326 13.5 13 13.5H3C2.86739 13.5 2.74021 13.4473 2.64645 13.3536C2.55268 13.2598 2.5 13.1326 2.5 13V3C2.5 2.86739 2.55268 2.74021 2.64645 2.64645C2.74021 2.55268 2.86739 2.5 3 2.5H8.5" stroke="${LDS_SVG_STROKE_TOKEN}" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8 10H6V8L12 2L14 4L8 10Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.5 3.5L12.5 5.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.5 7.5V13C13.5 13.1326 13.4473 13.2598 13.3536 13.3536C13.2598 13.4473 13.1326 13.5 13 13.5H3C2.86739 13.5 2.74021 13.4473 2.64645 13.3536C2.55268 13.2598 2.5 13.1326 2.5 13V3C2.5 2.86739 2.55268 2.74021 2.64645 2.64645C2.74021 2.55268 2.86739 2.5 3 2.5H8.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 `,
   },
@@ -86,40 +82,40 @@ const ListingDetailsSellerSectionBase = memo(function ListingDetailsSellerSectio
           width: vs(44),
           height: vs(44),
           borderRadius: 100,
-          backgroundColor: theme.colors.listingDetailsAvatarImagePlaceholderBg,
+          backgroundColor: colorsConstants.footerLink.background,
         },
         avatarFallback: {
           width: vs(44),
           height: vs(44),
           borderRadius: 100,
-          backgroundColor: theme.colors.listingDetailsAvatarFallbackBg,
+          backgroundColor: colorsConstants.footerLink.background,
           alignItems: 'center',
           justifyContent: 'center',
         },
         avatarFallbackText: {
           fontSize: s(16),
           lineHeight: vs(16),
-          color: theme.colors.listingDetailsAvatarFallbackText,
+          color: colorsConstants.footerLink.background,
         },
         ratingRow: { flexDirection: 'row', alignItems: 'flex-start', gap: vs(6) },
         reviewsLink: {
           fontSize: s(14),
           lineHeight: vs(14),
-          color: theme.colors.listingDetailsReviewsInteractiveLabel,
+          color: colorsConstants.external.text,
         },
         reviewsLinkDisabled: {
           opacity: 0.45,
           textDecorationLine: 'none',
+          color: colorsConstants.footerLink.text,
         },
         spaceTop8: { fontSize: s(16), lineHeight: vs(16), color: theme.colors.listingDetailsTextPrimary },
-        spaceTop4: { fontSize: s(14), lineHeight: vs(14), color: theme.colors.listingDetailsTextPrimary },
-        spaceTop2: { fontSize: s(12), lineHeight: vs(12), color: theme.colors.listingDetailsTextSecondary },
+        spaceTop4: { fontSize: s(14), lineHeight: vs(14), color: colorsConstants.mainColor.text },
+        spaceTop2: { fontSize: s(12), lineHeight: vs(12), color: colorsConstants.footerLink.text },
       }),
     [theme],
   );
 
   const sellerInitial = seller.name.trim().charAt(0).toUpperCase() || 'A';
-  const strokeColor = theme.colors.listingDetailsDecorativeIconStroke;
   const filledStars = parseRatingStars(seller.ratingText);
   const hasRating = seller.ratingText.trim().length > 0 && filledStars > 0;
   const ratingLabel = hasRating ? seller.ratingText : ratingMissing;
@@ -150,32 +146,32 @@ const ListingDetailsSellerSectionBase = memo(function ListingDetailsSellerSectio
             </Typography>
           </Pressable>
           <View style={styles.ratingRow}>
-            <Typography weight='light' numberOfLines={1} ellipsizeMode='tail' style={styles.spaceTop4}>
+            <Typography weight='medium' numberOfLines={1} ellipsizeMode='tail' style={styles.spaceTop4}>
               {ratingLabel}
             </Typography>
             <ListingDetailsRatingStars filledStars={filledStars} hasRating={hasRating} />
-          </View>
           {reviewsDisabled ? (
             <Typography weight='medium' style={[styles.reviewsLink, styles.reviewsLinkDisabled]}>
-              {reviewsLinkLabel}
+              {reviewsLinkLabel} отзывов
             </Typography>
           ) : (
             <Pressable onPress={onPressReviews} accessibilityRole='link'>
               <Typography weight='medium' style={styles.reviewsLink}>
-                {reviewsLinkLabel}
+                {reviewsLinkLabel} отзывов
               </Typography>
             </Pressable>
           )}
+          </View>
         </View>
       </View>
       <View style={styles.metaRow}>
-        <SvgXml xml={svg[0].svg.replace(new RegExp(LDS_SVG_STROKE_TOKEN, 'g'), strokeColor)} />
+        <SvgXml xml={svg[0].svg} color={colorsConstants.footerLink.text} />
         <Typography weight='light' style={styles.spaceTop2}>
           {metaLastSeen}
         </Typography>
       </View>
       <View style={styles.metaRow}>
-        <SvgXml xml={svg[1].svg.replace(new RegExp(LDS_SVG_STROKE_TOKEN, 'g'), strokeColor)} />
+        <SvgXml xml={svg[1].svg} color={colorsConstants.footerLink.text} />
         <Typography weight='light' style={styles.spaceTop2}>
           {metaReply}
         </Typography>

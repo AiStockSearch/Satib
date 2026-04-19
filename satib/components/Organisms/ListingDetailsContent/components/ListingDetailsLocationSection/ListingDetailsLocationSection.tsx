@@ -68,7 +68,7 @@ const ListingDetailsLocationSectionBase = memo(function ListingDetailsLocationSe
   return (
     <View style={[shared.section, { gap: vs(8) }]}>
       <ListingDetailsSectionHeader title={sectionTitle} titleTextStyle={styles.locationTitle} action={headerAction} />
-      <Typography weight='light' style={styles.locationBody}>
+      <Typography weight='regular' style={styles.locationBody}>
         {addressEmpty ? addressPlaceholder : addressLine}
       </Typography>
       {addressEmpty && hasCoordinates ? (

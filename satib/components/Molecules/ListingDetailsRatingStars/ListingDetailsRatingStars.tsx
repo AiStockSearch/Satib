@@ -1,6 +1,6 @@
-import React, { memo, useMemo } from 'react';
-import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
+import { memo, useMemo } from 'react';
+import { StyleSheet, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
 import type { AppRestyleTheme } from '@/theme';
@@ -24,6 +24,7 @@ export type ListingDetailsRatingStarsProps = {
   testID?: string;
 };
 
+import { colors as colorsConstants } from '@/constants/Colors';
 /**
  * Кроссплатформенные звёзды рейтинга (SVG), цвета из семантики listing details.
  */
@@ -39,7 +40,7 @@ export const ListingDetailsRatingStars = memo(function ListingDetailsRatingStars
       const color = filled
         ? theme.colors.listingDetailsStarOn
         : hasRating
-          ? theme.colors.listingDetailsStarOff
+          ? colorsConstants.mainColor.text
           : theme.colors.listingDetailsStarEmpty;
       return { key: index, xml: buildStarSvg(filled, color) };
     });

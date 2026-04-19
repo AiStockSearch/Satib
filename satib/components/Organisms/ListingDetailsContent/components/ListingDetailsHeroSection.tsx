@@ -126,7 +126,6 @@ export const ListingDetailsHeroSection = memo(function ListingDetailsHeroSection
       height: vs(220),
       borderRadius: 0,
       borderWidth: 0,
-      backgroundColor: HOME_HEADER_CHROME_BG,
     };
     return {
       ...StyleSheet.create({
@@ -142,7 +141,6 @@ export const ListingDetailsHeroSection = memo(function ListingDetailsHeroSection
           height: s(60),
           borderRadius: s(12),
           overflow: 'hidden',
-          backgroundColor: theme.colors.homeOfferGridImagePlaceholderBg,
         },
         heroEmptyImage: {
           width: '100%',

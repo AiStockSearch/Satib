@@ -7,6 +7,7 @@ import { useTheme } from '@shopify/restyle';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 export type ListingDetailsSectionHeaderAction = {
   label: string;
@@ -26,9 +27,9 @@ export const ListingDetailsSectionHeader = memo(function ListingDetailsSectionHe
     () =>
       StyleSheet.create({
         row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: s(12) },
-        title: { flex: 1, flexShrink: 1 },
+        title: { flex: 1, flexShrink: 1, fontSize: vs(16), lineHeight: vs(16) },
         action: { flexDirection: 'row', alignItems: 'center', gap: s(6) },
-        actionLabel: { color: theme.colors.listingDetailsLink },
+        actionLabel: { color: colorsConstants.mainColor.text, fontSize: vs(14), lineHeight: vs(14) },
       }),
     [theme.colors],
   );
@@ -47,7 +48,7 @@ export const ListingDetailsSectionHeader = memo(function ListingDetailsSectionHe
           style={styles.action}
         >
           <SymbolView name={'gearshape' as any} size={16} tintColor={theme.colors.listingDetailsLink} />
-          <Typography variant='caption' weight='medium' style={styles.actionLabel}>
+          <Typography weight='medium' style={styles.actionLabel}>
             {action.label}
           </Typography>
         </Pressable>

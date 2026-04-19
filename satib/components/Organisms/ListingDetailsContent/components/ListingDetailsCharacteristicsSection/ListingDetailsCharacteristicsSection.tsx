@@ -10,6 +10,7 @@ import type { ListingCharacteristicModel } from '../../ListingDetailsContent.typ
 import { useListingDetailsSharedStyles } from '../useListingDetailsSharedStyles';
 import type { ListingDetailsSectionHeaderAction } from '../ListingDetailsSectionHeader';
 import { ListingDetailsSectionHeader } from '../ListingDetailsSectionHeader';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 type Props = {
   sectionTitle: string;
@@ -36,23 +37,23 @@ export const ListingDetailsCharacteristicsSection = memo(function ListingDetails
   const styles = useMemo(
     () =>
       StyleSheet.create({
-        characteristicsTitle: { fontSize: s(16), lineHeight: vs(16), color: theme.colors.listingDetailsTextPrimary },
+        characteristicsTitle: { fontSize: s(16), lineHeight: vs(16), color: colorsConstants.mainColor.text },
         characteristicsTable: { marginTop: vs(8), gap: vs(6), marginBottom: vs(8) },
         characteristicsRow: { flexDirection: 'row', justifyContent: 'space-between', gap: s(8) },
         characteristicsLabel: {
-          color: theme.colors.listingDetailsTextSecondary,
+          color: colorsConstants.footerLink.text,
           flex: 1,
-          fontSize: 14,
+          fontSize: vs(12),
           letterSpacing: -0.2,
-          lineHeight: vs(18),
+          lineHeight: vs(14),
         },
         characteristicsValue: {
-          color: theme.colors.listingDetailsTextPrimary,
+          color: colorsConstants.mainColor.text,
           flex: 1,
-          textAlign: 'right',
-          fontSize: 14,
+          textAlign: 'left',
+          fontSize: vs(12),
           letterSpacing: -0.2,
-          lineHeight: vs(18),
+          lineHeight: vs(14),
         },
       }),
     [theme]
@@ -67,8 +68,8 @@ export const ListingDetailsCharacteristicsSection = memo(function ListingDetails
       <View style={styles.characteristicsTable}>
         {visibleCharacteristics.map((item) => (
           <View key={item.id} style={styles.characteristicsRow}>
-            <Typography variant='body' style={styles.characteristicsLabel}>{item.label}</Typography>
-            <Typography variant='body' style={styles.characteristicsValue}>{item.value}</Typography>
+            <Typography weight="regular" style={styles.characteristicsLabel}>{item.label}</Typography>
+            <Typography weight="regular" style={styles.characteristicsValue}>{item.value}</Typography>
           </View>
         ))}
       </View>
