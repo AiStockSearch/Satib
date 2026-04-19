@@ -11,12 +11,12 @@ import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/metrics';
 import { AppStateSurface } from '@/components/Molecules/AppStateSurface';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 import type { PaymentItemModel, PaymentsViewProps } from './Payments.types';
 import { PaymentHistoryCard } from './components/PaymentHistoryCard';
 
 export const PaymentsView = memo(function PaymentsView({
-  screenBg,
   headerTitle,
   filterLabel,
   filterDescription,
@@ -81,12 +81,12 @@ export const PaymentsView = memo(function PaymentsView({
         },
         triggerTextWrap: { flex: 1, minWidth: 0, justifyContent: 'center' },
         triggerTitle: {
-          color: theme.colors.listingDetailsTextSecondary,
+          color: colorsConstants.footerLink.text,
           fontSize: s(10),
           lineHeight: s(10),
         },
         triggerValue: {
-          color: theme.colors.listingDetailsTextPrimary,
+          color: colorsConstants.mainColor.text,
           fontSize: s(14),
           lineHeight: s(18),
           // marginTop: -s(2),
@@ -116,8 +116,11 @@ export const PaymentsView = memo(function PaymentsView({
         : 'content';
 
   return (
-    <View style={[styles.screen, { backgroundColor: screenBg }]} testID='payments-screen'>
-      <AppHeader variant='light' title={headerTitle} canGoBack onPressBack={onPressBack} />
+    <>
+      <AppHeader 
+      backgroundColor={colorsConstants.mainColor.background}
+      actionGlyphTint={colorsConstants.mainColor.text}
+      title={headerTitle} canGoBack onPressBack={onPressBack} />
 
       <View style={styles.filterRow}>
         <View style={styles.filterBtn}>
@@ -207,7 +210,8 @@ export const PaymentsView = memo(function PaymentsView({
         onClose={onCloseSearchModal}
         onApply={onApplySearch}
       />
-    </View>
+    </>
+
   );
 });
 
@@ -216,7 +220,7 @@ const styles = StyleSheet.create({
     flex: 1,
     borderWidth: 1,
     minHeight: vs(38),
-    backgroundColor: 'white',
+    backgroundColor: colorsConstants.footerLink.background,
     borderColor: 'hsla(0, 0%, 0%, 0.08)',
     borderRadius: s(12),
     position: 'relative',
@@ -234,7 +238,7 @@ const styles = StyleSheet.create({
     width: vs(35),
     height: vs(35),
     borderRadius: 10,
-    backgroundColor: 'white',
+    backgroundColor: colorsConstants.footerLink.background,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -255,6 +259,6 @@ const styles = StyleSheet.create({
   },
   searchSummaryText: {
     fontSize: s(12),
-    color: 'hsla(0, 0%, 0%, 0.6)',
+    color: colorsConstants.footerLink.text,
   },
 });

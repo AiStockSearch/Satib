@@ -1,13 +1,12 @@
-import { useTheme } from '@shopify/restyle';
 import { SymbolView } from 'expo-symbols';
-import React, { memo, useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import { Typography } from '@/components/Typography';
-import type { AppRestyleTheme } from '@/theme/restyleTheme';
 import { ms, s, vs } from '@/utils/scale';
 
+import { colors as colorsConstants } from '@/constants/Colors';
 import type { AppEmptyStateProps } from './AppEmptyState.types';
 
 export const AppEmptyState = memo(function AppEmptyState({
@@ -20,16 +19,15 @@ export const AppEmptyState = memo(function AppEmptyState({
   containerStyle,
   action,
 }: AppEmptyStateProps) {
-  const { colors } = useTheme<AppRestyleTheme>();
   const themed = useMemo(
     () =>
       StyleSheet.create({
-        iconWrap: { backgroundColor: colors.modalInlineSurface },
-        icon: { color: colors.foregroundSubdued },
-        title: { color: colors.foregroundRegular },
-        subtitle: { color: colors.foregroundSubdued },
+        iconWrap: { backgroundColor: colorsConstants.mainColor.background },
+        icon: { color: colorsConstants.mainColor.text },
+        title: { color: colorsConstants.mainColor.text },
+        subtitle: { color: colorsConstants.footerLink.text },
       }),
-    [colors]
+    []
   );
 
   return (
@@ -66,11 +64,10 @@ export const AppEmptyState = memo(function AppEmptyState({
 
 const styles = StyleSheet.create({
   wrap: {
-    alignItems: 'center',
     justifyContent: 'center',
+    alignItems: 'center',
     paddingVertical: vs(14),
     paddingHorizontal: s(8),
-    minHeight: vs(50),
   },
   iconWrap: {
     width: s(72),

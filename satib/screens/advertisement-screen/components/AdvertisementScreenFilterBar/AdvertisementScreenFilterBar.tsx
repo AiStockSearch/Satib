@@ -9,6 +9,7 @@ import { ms, s, vs } from '@/utils/scale';
 
 import type { AdvertisementScreenFilterBarProps } from './AdvertisementScreenFilterBar.types';
 import { AppTextField } from '@/components/Molecules/AppTextField';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 function createStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
@@ -25,8 +26,8 @@ function createStyles(colors: AppRestyleTheme['colors']) {
       height: vs(38),
       borderRadius: s(8),
       borderWidth: 1,
-      backgroundColor: colors.advertisementFilterSurface,
-      borderColor: colors.advertisementFilterHairlineBorder,
+      backgroundColor: colorsConstants.footerLink.background,
+      borderColor: colorsConstants.footerLink.background,
       flexDirection: 'row',
       alignItems: 'center',
       paddingHorizontal: s(10),
@@ -36,12 +37,12 @@ function createStyles(colors: AppRestyleTheme['colors']) {
       flex: 1,
     },
     sortTitle: {
-      color: colors.listingDetailsTextSecondary,
+      color: colorsConstants.footerLink.text,
       fontSize: ms(12),
       lineHeight: vs(12),
     },
     sortValue: {
-      color: colors.listingDetailsTextPrimary,
+      color: colorsConstants.mainColor.text,
       fontSize: ms(14),
       lineHeight: vs(16),
       marginTop: vs(1),
@@ -56,8 +57,8 @@ function createStyles(colors: AppRestyleTheme['colors']) {
       height: vs(38),
       borderRadius: s(8),
       borderWidth: 1,
-      borderColor: colors.advertisementFilterHairlineBorder,
-      backgroundColor: colors.advertisementFilterSurface,
+      borderColor: colorsConstants.footerLink.background,
+      backgroundColor: colorsConstants.footerLink.background,
       paddingLeft: s(6),
       paddingRight: s(6),
       gap: s(6),
@@ -71,7 +72,7 @@ function createStyles(colors: AppRestyleTheme['colors']) {
       paddingVertical: vs(8),
       fontSize: ms(14),
       lineHeight: vs(18),
-      color: colors.listingDetailsTextPrimary,
+      color: colorsConstants.mainColor.text,
     },
     modalTrigger: {
       width: s(36),
@@ -91,8 +92,8 @@ function createStyles(colors: AppRestyleTheme['colors']) {
       overflow: 'hidden',
       borderRadius: s(8),
       borderWidth: 1,
-      borderColor: colors.advertisementFilterHairlineBorder,
-      backgroundColor: colors.advertisementFilterSurface,
+      borderColor: colorsConstants.footerLink.background,
+      backgroundColor: colorsConstants.footerLink.background,
     },
     sortIconOnlyBtn: {
       width: 52,
@@ -171,8 +172,8 @@ export const AdvertisementScreenFilterBar = memo(function AdvertisementScreenFil
             onFocus={onFocus}
             onBlur={onBlur}
             inputRowStyle={{
-              backgroundColor: '#ffffff',
-              borderColor: '#ffffff',
+              backgroundColor: colorsConstants.mainColor.background,
+              borderColor: colorsConstants.mainColor.background,
             }}
             leftAccessory={<SymbolView name='magnifyingglass' size={18} tintColor={iconAccent} />}
             rightAccessory={<Pressable
@@ -183,7 +184,7 @@ export const AdvertisementScreenFilterBar = memo(function AdvertisementScreenFil
             >
               <SymbolView name='xmark' size={18} tintColor={iconAccent} />
             </Pressable>}
-            placeholderTextColor={theme.colors.listingDetailsPlaceholder}
+            placeholderTextColor={colorsConstants.footerLink.text}
             testID='advertisement-filter-search-input'
           />
         </View>

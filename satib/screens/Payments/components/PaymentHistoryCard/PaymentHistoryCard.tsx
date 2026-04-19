@@ -1,11 +1,10 @@
-import React, { memo, useMemo } from 'react';
 import { useTheme } from '@shopify/restyle';
+import { memo, useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 import type { PaymentItemModel } from '../../Payments.types';
 
 type PaymentHistoryCardProps = {
@@ -14,9 +13,8 @@ type PaymentHistoryCardProps = {
 };
 
 export const PaymentHistoryCard = memo(function PaymentHistoryCard({ item, onPress }: PaymentHistoryCardProps) {
-  const theme = useTheme<AppRestyleTheme>();
-  const styles = useMemo(() => createStyles(theme.colors), [theme.colors]);
-  const detailsTitleColor = item.detailsTitleColor ?? theme.colors.paymentHistoryDetailsLink;
+  const styles = useMemo(() => createStyles(), []);
+  const detailsTitleColor = item.detailsTitleColor ?? colorsConstants.footerLink.text;
 
   return (
     <Pressable
@@ -65,7 +63,7 @@ export const PaymentHistoryCard = memo(function PaymentHistoryCard({ item, onPre
   );
 });
 
-function createStyles(colors: AppRestyleTheme['colors']) {
+function createStyles() {
   return StyleSheet.create({
     detailsRow: {
       marginTop: vs(10),
@@ -77,13 +75,13 @@ function createStyles(colors: AppRestyleTheme['colors']) {
     },
     card: {
       borderRadius: 12,
-      backgroundColor: colors.paymentHistoryCardSurface,
+      backgroundColor: colorsConstants.footerLink.background,
       paddingHorizontal: s(14),
       paddingVertical: vs(12),
     },
     cardInteractive: {
       borderWidth: 1,
-      borderColor: colors.paymentHistoryCardBorderSubtle,
+      borderColor: colorsConstants.footerLink.background,
     },
     topRow: {
       flexDirection: 'row',
@@ -91,7 +89,7 @@ function createStyles(colors: AppRestyleTheme['colors']) {
       justifyContent: 'space-between',
     },
     title: {
-      color: colors.paymentHistoryTitle,
+      color: colorsConstants.mainColor.text,
       fontSize: s(14),
       fontWeight: '500',
       lineHeight: s(14),
@@ -102,7 +100,7 @@ function createStyles(colors: AppRestyleTheme['colors']) {
       gap: s(4),
     },
     amount: {
-      color: colors.paymentHistoryAmountDefault,
+      color: colorsConstants.mainColor.text,
       fontSize: s(14),
       textTransform: 'uppercase',
       textAlign: 'right',
@@ -110,27 +108,27 @@ function createStyles(colors: AppRestyleTheme['colors']) {
       lineHeight: s(14),
     },
     balance: {
-      color: colors.paymentHistoryBalance,
+      color: colorsConstants.footerLink.text,
       fontSize: s(12),
       textAlign: 'right',
       fontWeight: '500',
       lineHeight: s(12),
     },
     detailsTitle: {
-      color: colors.paymentHistoryDetailsLink,
+      color: colorsConstants.footerLink.text,
       fontSize: s(12),
       fontWeight: '500',
       lineHeight: s(12),
       letterSpacing: -s(0.25),
     },
     validUntil: {
-      color: colors.paymentHistoryValidUntil,
+      color: colorsConstants.footerLink.text,
       fontSize: s(12),
       fontWeight: '400',
       lineHeight: s(12),
     },
     metaText: {
-      color: colors.paymentHistoryMeta,
+      color: colorsConstants.footerLink.text,
       fontSize: s(12),
       fontWeight: '400',
       lineHeight: s(12),

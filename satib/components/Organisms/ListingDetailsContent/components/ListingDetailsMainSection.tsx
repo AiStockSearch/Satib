@@ -47,7 +47,7 @@ export const ListingDetailsMainSection = memo(function ListingDetailsMainSection
           paddingVertical: vs(6),
         },
         tagText: {
-          color: theme.colors.listingDetailsTagPillText,
+          color: colorsConstants.mainColor.text,
           fontSize: s(10),
           lineHeight: vs(10),
         },
@@ -55,13 +55,13 @@ export const ListingDetailsMainSection = memo(function ListingDetailsMainSection
           marginTop: vs(6),
           fontSize: s(18),
           lineHeight: vs(18),
-          color: theme.colors.listingDetailsTextPrimary,
+          color: colorsConstants.mainColor.text,
         },
         price: {
           marginTop: vs(6),
           fontSize: s(20),
           lineHeight: vs(20),
-          color: theme.colors.listingDetailsTextPrimary,
+          color: colorsConstants.mainColor.text,
         },
         actionRow: { flexDirection: 'row', gap: s(10), marginTop: vs(14) },
         actionButton: {

@@ -5,6 +5,7 @@ import { s, vs } from '@/utils/scale';
 export const advertisementScreenStyles = StyleSheet.create({
   screen: { flex: 1 },
   listContent: {
+    flexGrow:1,
     paddingHorizontal: 0,
     paddingBottom: vs(24),
   },

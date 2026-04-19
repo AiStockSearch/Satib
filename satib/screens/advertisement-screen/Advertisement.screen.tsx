@@ -1,34 +1,31 @@
 import { useTheme } from '@shopify/restyle';
-import React, { memo, useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { colors as colorsConstants } from '@/constants/Colors';
 import type { AppRestyleTheme } from '@/theme/restyleTheme';
 import type { AdvertisementViewProps } from '@/types/advertisementScreen.types';
-
 import { AppHeader } from '@/wrapper/AppHeader';
 
-import { AdvertisementScreenFilterBar } from '@/screens/advertisement-screen/components/AdvertisementScreenFilterBar';
 import { AdvertisementSortModal, AdvertisementTitleSearchModal } from '@/components/Modal';
-import { AdvertisementMyAdsPaginatedList } from './components/AdvertisementMyAdsPaginatedList';
-import { pickAdvertisementScreenModalsProps, AdvertisementScreenModals } from './components/AdvertisementScreenModals';
+import { AdvertisementScreenFilterBar } from '@/screens/advertisement-screen/components/AdvertisementScreenFilterBar';
 import { advertisementScreenStyles } from './Advertisement.screen.styles';
+import { AdvertisementMyAdsPaginatedList } from './components/AdvertisementMyAdsPaginatedList';
+import { AdvertisementScreenModals, pickAdvertisementScreenModalsProps } from './components/AdvertisementScreenModals';
 
 const noop = () => undefined;
 const noopStr = (_: string) => undefined;
 
 export const AdvertisementScreenView = memo(function AdvertisementScreenView(props: AdvertisementViewProps) {
   const { colors } = useTheme<AppRestyleTheme>();
-  const screenThemed = useMemo(
-    () => StyleSheet.create({ root: { backgroundColor: props.screenBg } }),
-    [props.screenBg]
-  );
 
   return (
-    <View style={[advertisementScreenStyles.screen, screenThemed.root]}>
+    <View style={{ flex: 1,backgroundColor: colorsConstants.mainColor.background }}>
       <AppHeader
-        variant='light'
         title={props.headerTitle}
         canGoBack
+        backgroundColor={colorsConstants.mainColor.background}
+        actionGlyphTint={colorsConstants.mainColor.text}
         onPressBack={props.onPressBack}
         rightActions={[
           {
@@ -53,21 +50,6 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView(pro
         onPressExpandSearchModal={props.onOpenTitleSearchModal ?? noop}
       />
 
-      <AdvertisementSortModal
-        visible={props.sortModalVisible ?? false}
-        options={props.sortOptions}
-        selectedId={props.selectedSortId}
-        onSelect={props.onSelectSorting}
-        onClose={props.onCloseSortModal ?? noop}
-      />
-
-      <AdvertisementTitleSearchModal
-        visible={props.titleSearchModalVisible ?? false}
-        value={props.titleSearchValue ?? ''}
-        onClose={props.onCloseTitleSearchModal ?? noop}
-        onApply={(v) => props.onTitleSearchChange?.(v)}
-      />
-
       <AdvertisementMyAdsPaginatedList
         styles={advertisementScreenStyles}
         footerCaptionColor={colors.advertisementSecondaryBarText}
@@ -90,6 +72,22 @@ export const AdvertisementScreenView = memo(function AdvertisementScreenView(pro
       />
 
       <AdvertisementScreenModals {...pickAdvertisementScreenModalsProps(props)} />
+
+      <AdvertisementSortModal
+        visible={props.sortModalVisible ?? false}
+        options={props.sortOptions}
+        selectedId={props.selectedSortId}
+        onSelect={props.onSelectSorting}
+        onClose={props.onCloseSortModal ?? noop}
+      />
+
+      <AdvertisementTitleSearchModal
+        visible={props.titleSearchModalVisible ?? false}
+        value={props.titleSearchValue ?? ''}
+        onClose={props.onCloseTitleSearchModal ?? noop}
+        onApply={(v) => props.onTitleSearchChange?.(v)}
+      />
     </View>
+
   );
 });

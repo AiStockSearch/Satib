@@ -7,6 +7,7 @@ import { AppStateSurface } from '@/components/Molecules/AppStateSurface';
 import { HomeRefreshOverlay } from '@/components/Organisms/HomeRefreshOverlay';
 import type { CtaButtonVariant } from '@/components/Molecules/CtaButton/CtaButton.types';
 import type { AppRestyleTheme } from '@/theme';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 export type ScreenOverlayCopy = {
   emptyTitle: string;
@@ -47,8 +48,7 @@ export const ScreenOverlayState = memo(function ScreenOverlayState({
   overlayBackgroundColor,
   children,
 }: ScreenOverlayStateProps) {
-  const theme = useTheme<AppRestyleTheme>();
-  const overlayCanvasBg = overlayBackgroundColor ?? theme.colors.backgroundRegular;
+  const overlayCanvasBg = overlayBackgroundColor ?? colorsConstants.mainColor.background;
 
   const styles = useMemo(
     () =>
@@ -62,7 +62,7 @@ export const ScreenOverlayState = memo(function ScreenOverlayState({
     [],
   );
 
-  // if (mode === 'none') return (<>{children}</>);
+  if (mode === 'none') return (<>{children}</>);
 
   if (mode === 'refreshing') {
     return (

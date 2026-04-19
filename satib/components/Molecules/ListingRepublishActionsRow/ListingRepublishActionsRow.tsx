@@ -1,22 +1,30 @@
 import { SymbolView } from 'expo-symbols';
-import React, { memo, useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
-import { useTheme } from '@shopify/restyle';
 
-import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 
 import { CtaButton } from '../CtaButton';
 import type { ListingRepublishActionsRowProps } from './ListingRepublishActionsRow.types';
 
-function createStyles(colors: AppRestyleTheme['colors']) {
+import { colors as colorsConstants } from '@/constants/Colors';
+
+function createStyles() {
   return StyleSheet.create({
-    root: { marginTop: vs(10), flexDirection: 'row', alignItems: 'center', gap: s(8), alignSelf: 'stretch' },
+    root: {
+      marginTop: vs(10),
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: s(8),
+      alignSelf: 'stretch'
+    },
     trashBtn: {
       width: s(35),
       height: vs(35),
       borderRadius: 10,
-      backgroundColor: colors.figmaBgTertiary,
+      borderWidth: 1,
+      borderColor: colorsConstants.footerLink.text,
+      backgroundColor: colorsConstants.footerLink.background,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -30,9 +38,7 @@ export const ListingRepublishActionsRow = memo(function ListingRepublishActionsR
   republishTestID,
   deleteTestID,
 }: ListingRepublishActionsRowProps) {
-  const theme = useTheme<AppRestyleTheme>();
-  const styles = useMemo(() => createStyles(theme.colors), [theme.colors]);
-  const stroke = theme.colors.advertisementListStatusIconStroke;
+  const styles = useMemo(() => createStyles(), []);
 
   return (
     <View style={styles.root}>
@@ -50,7 +56,7 @@ export const ListingRepublishActionsRow = memo(function ListingRepublishActionsR
         onPress={onPressDelete}
         testID={deleteTestID}
       >
-        <SymbolView name={'trash' as any} size={16} tintColor={stroke} />
+        <SymbolView name={'trash' as any} size={22} tintColor={colorsConstants.mainColor.text} />
       </TouchableOpacity>
     </View>
   );

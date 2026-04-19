@@ -8,6 +8,7 @@ import { ms, s, vs } from '@/utils/scale';
 
 import { SvgXml } from 'react-native-svg';
 import type { AppTextFieldHandle, AppTextFieldProps } from './AppTextField.types';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 const DEFAULT_TEST_ID = 'app-text-field';
 
@@ -51,7 +52,7 @@ function createBaseStyles() {
     },
     inputRow: {
       minHeight: vs(38),
-      paddingVertical:vs(6),
+      paddingVertical: vs(6),
       borderRadius: ms(8),
       paddingLeft: s(15),
       paddingRight: s(12),
@@ -173,11 +174,11 @@ const AppTextFieldInner = forwardRef(function AppTextFieldInner(
             : colors.borderSubtle;
 
     /** Не `backgroundSurface`: на модалках/канвасе surface совпадает с подложкой — поле «пропадает». */
-    const backgroundColor = isDisabled ? colors.buttonBackgroundPlain : colors.modalTextFieldInputBg;
+    const backgroundColor = isDisabled ? colorsConstants.footerLink.background : colorsConstants.footerLink.background;
 
-    const labelColor = isDisabled ? colors.highlightPrimaryDisabled : colors.foregroundRegular;
-    const inputTextColor = isDisabled ? colors.highlightPrimaryDisabled : colors.foregroundRegular;
-    const placeholderColor = isDisabled ? colors.highlightPrimaryDisabled : colors.foregroundSubdued;
+    const labelColor = isDisabled ? colorsConstants.footerLink.text : colorsConstants.mainColor.text;
+    const inputTextColor = isDisabled ? colorsConstants.footerLink.text : colorsConstants.mainColor.text;
+    const placeholderColor = isDisabled ? colorsConstants.footerLink.text : colorsConstants.footerLink.text;
 
     return StyleSheet.create({
       label: {
@@ -192,7 +193,7 @@ const AppTextFieldInner = forwardRef(function AppTextFieldInner(
         borderColor,
       },
       inputRowActive: {
-        borderColor: colors.figmaBasePrimary,
+        borderColor: colorsConstants.mainColor.text,
       },
       input: {
         color: inputTextColor,
@@ -201,10 +202,10 @@ const AppTextFieldInner = forwardRef(function AppTextFieldInner(
         color: placeholderColor,
       },
       successIcon: {
-        tintColor: colors.figmaSystemSuccess,
+        tintColor: colorsConstants.badge.backgroundColor,
       },
       errorHelperText: {
-        color: colors.errorPrimary,
+        color: colors.dangerPrimary,
         fontSize: ms(12),
         lineHeight: ms(13),
       },
@@ -232,9 +233,9 @@ const AppTextFieldInner = forwardRef(function AppTextFieldInner(
   const isPicker = mode === 'picker' || typeof onPress === 'function';
   const showChevron = mode === 'picker';
 
-  const pressableStyle=(pressed:boolean)=>{
-    if(fakePlaceholder)return {};
-    if(pressed && !isDisabled)return themed.inputRowActive;
+  const pressableStyle = (pressed: boolean) => {
+    if (fakePlaceholder) return {};
+    if (pressed && !isDisabled) return themed.inputRowActive;
     return {}
   }
 
@@ -269,7 +270,7 @@ const AppTextFieldInner = forwardRef(function AppTextFieldInner(
             value={value}
             onChangeText={onChangeText}
             placeholder={placeholder}
-            placeholderTextColor={placeholderTextColor ?? themed.placeholder.color}
+            placeholderTextColor={placeholderTextColor ?? colorsConstants.footerLink.text}
             editable={!isDisabled && !isPicker}
             pointerEvents={isPicker ? 'none' : 'auto'}
             selectTextOnFocus={!isPicker}

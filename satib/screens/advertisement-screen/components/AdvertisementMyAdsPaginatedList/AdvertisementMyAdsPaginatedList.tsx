@@ -65,6 +65,7 @@ export const AdvertisementMyAdsPaginatedList = memo(function AdvertisementMyAdsP
     <ScrollPaginatedFlatList<AdvertisementItemModel>
       ref={listRef}
       data={items}
+      bounces={false}
       keyExtractor={(x) => x.id}
       renderItem={renderItem}
       contentContainerStyle={styles.listContent}

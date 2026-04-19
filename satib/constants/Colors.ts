@@ -24,7 +24,7 @@ export default {
   },
 } as const;
 
-const colorScheme = 'colorsDark'
+const colorScheme = 'colorsLight'
 
 export const colorsLight = {
   footerLink: {
@@ -58,6 +58,10 @@ export const colorsDark = {
   badge:{
     backgroundColor:'#6EC684',
     text:'#FFFFFF'
+  },
+  paymentsTransactionAmount: {
+    positive: '#6EC684',
+    negative: '#98989D',
   },
   external: {
     text: '#5AC8FA',

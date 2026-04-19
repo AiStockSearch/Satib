@@ -93,14 +93,12 @@ export const DetailsView = memo(function DetailsView({
 
   return (
     <>
-      <View style={styles.screen}>
         <AppHeader
-          variant='light'
           title=''
           canGoBack
           onPressBack={onPressBack}
-          backgroundColor={theme.colors.listingDetailsSurface}
-          actionGlyphTint={theme.colors.headerChromeGlyphOnPill}
+          backgroundColor={colorsConstants.mainColor.background}
+          actionGlyphTint={colorsConstants.mainColor.text}
           rightActions={headerRightActions}
         />
         <View style={styles.body}>
@@ -152,7 +150,6 @@ export const DetailsView = memo(function DetailsView({
             />
           </ScreenOverlayState>
         </View>
-      </View>
       <ListingImagePreviewModal
         imageUri={descriptionImagePreviewUri}
         onRequestClose={onCloseDescriptionImagePreview}

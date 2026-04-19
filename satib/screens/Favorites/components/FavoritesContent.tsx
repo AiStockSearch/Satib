@@ -13,7 +13,7 @@ import { FavoritesHeader } from './FavoritesHeader';
 import { FavoritesTabs } from './FavoritesTabs';
 import { WrapperFlatList } from './WrapperFlatList';
 import { favoritesContentStyles as styles } from './FavoritesContent.styles';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 
 const FavoritesContentBase = memo(function FavoritesContent({
   vm,
@@ -26,13 +26,12 @@ const FavoritesContentBase = memo(function FavoritesContent({
   onRefreshFavorites,
   refreshingFavorites,
 }: FavoritesViewProps) {
-  const theme = useTheme<AppRestyleTheme>();
   const insets = useSafeAreaInsets();
-  const footerSpace = { height: vs(34) + insets.bottom, backgroundColor: theme.colors.backgroundSurface };
+  const footerSpace = { height: vs(34) + insets.bottom, backgroundColor: colorsConstants.mainColor.background };
 
   return (
     <View
-      style={[styles.screen, { backgroundColor: theme.colors.backgroundSurface, paddingTop: insets.top }]}
+      style={[styles.screen, { backgroundColor: colorsConstants.mainColor.background, paddingTop: insets.top }]}
     >
       <FavoritesHeader title={vm.headerTitle} />
       <FavoritesTabs tabs={vm.tabs} activeTab={vm.activeTab} onSelectTab={onSelectTab} />

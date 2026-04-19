@@ -15,7 +15,7 @@ type ChatSupportCardProps = {
   onPress: () => void;
 };
 
-function createChatSupportCardStyles(colors: AppRestyleTheme['colors']) {
+function createChatSupportCardStyles() {
   return StyleSheet.create({
     card: {
       borderRadius: 10,
@@ -29,7 +29,7 @@ function createChatSupportCardStyles(colors: AppRestyleTheme['colors']) {
       width: s(42),
       height: s(42),
       borderRadius: s(21),
-      backgroundColor: colors.chatSupportIconCircleBg,
+      backgroundColor: colorsConstants.badge.backgroundColor,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -41,21 +41,20 @@ function createChatSupportCardStyles(colors: AppRestyleTheme['colors']) {
       flex: 1,
     },
     title: {
-      color: colors.figmaTextPrimary,
+      color: colorsConstants.mainColor.text,
     },
     subtitle: {
       marginTop: vs(2),
-      color: colors.figmaTextSecondary,
+      color: colorsConstants.footerLink.text,
     },
   });
 }
 
 export const ChatSupportCard = memo(function ChatSupportCard({ title, subtitle, onPress }: ChatSupportCardProps) {
-  const theme = useTheme<AppRestyleTheme>();
-  const styles = useMemo(() => createChatSupportCardStyles(theme.colors), [theme.colors]);
+  const styles = useMemo(() => createChatSupportCardStyles(), []);
   const gradientColors = useMemo(
     () => [colorsConstants.linearGradient.start, colorsConstants.linearGradient.end] as const,
-    [theme.colors.chatSupportCardGradientEnd, theme.colors.chatSupportCardGradientStart],
+    [colorsConstants.linearGradient.end, colorsConstants.linearGradient.start],
   );
 
   return (

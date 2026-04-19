@@ -1,4 +1,4 @@
-import React, { memo, type ReactElement } from 'react';
+import { memo, type ReactElement } from 'react';
 
 import { AdvertisementScreenView } from '@/screens/advertisement-screen/Advertisement.screen';
 

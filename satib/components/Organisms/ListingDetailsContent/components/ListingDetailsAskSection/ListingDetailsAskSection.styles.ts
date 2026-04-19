@@ -34,7 +34,7 @@ export function createListingDetailsAskComposeStyles(theme: AppRestyleTheme['col
     askInputWrap: {
       marginTop: vs(10),
       borderRadius: s(12),
-      backgroundColor: theme.listingDetailsInputSurface,
+      backgroundColor: colorsConstants.footerLink.background,
       minHeight: vs(120),
       flexDirection: 'row',
       alignItems: 'flex-start',
@@ -42,18 +42,18 @@ export function createListingDetailsAskComposeStyles(theme: AppRestyleTheme['col
       paddingTop: vs(12),
       paddingBottom: vs(12),
     },
-    askInput: { flex: 1, fontSize: 16, color: theme.listingDetailsTextPrimary },
+    askInput: { flex: 1, fontSize: 16, color: colorsConstants.mainColor.text },
     sendButton: { width: s(30), alignItems: 'center', justifyContent: 'center', marginTop: vs(2) },
     sendButtonDisabled: { opacity: 0.6 },
     quickQuestionsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: s(4), marginTop: vs(10) },
     quickQuestionChip: {
-      backgroundColor: theme.listingDetailsQuickChipBg,
+      backgroundColor: colorsConstants.footerLink.background,
       borderRadius: s(6),
       paddingHorizontal: s(10),
       paddingVertical: vs(6),
     },
     quickQuestionChipPressed: { opacity: 0.88 },
-    quickQuestionText: { color: theme.listingDetailsQuickChipLabel, fontSize: 14,letterSpacing:0.24, lineHeight: vs(16) },
+    quickQuestionText: { color: colorsConstants.mainColor.text, fontSize: 14,letterSpacing:0.24, lineHeight: vs(16) },
   });
 }
 

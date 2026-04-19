@@ -8,6 +8,8 @@ import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { ModalWrapper } from '@/wrapper/Modal';
 import { getModalIcon } from '../assets';
+import { useLingui } from '@lingui/react';
+import { t } from '@lingui/macro';
 
 import { createChatContextActionsModalStyles } from './ChatContextActionsModal.styles';
 import type { ChatContextActionItem, ChatContextActionsModalScreenProps } from './ChatContextActionsModal.types';
@@ -92,7 +94,7 @@ export function ChatContextActionsModalScreen({
     <ModalWrapper visible={visible} bottomSheet onClose={onClose} backgroundColor='transparent'>
       <View style={styles.card}>
         <ModalAppHeader
-          title='Действия'
+          title={t`Действия`}
           closeLabel={closeLabel}
           showCloseButton={showCloseButton}
           onClose={onClose}

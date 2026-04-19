@@ -11,6 +11,7 @@ import { buildHomeOverlayMode } from '@/components/Organisms/ScreenOverlayState'
 import { createHomeBlocksRenderers } from './components/HomeBlocksRenderers';
 import { HOME_BLOCK_IDS, getVisibleHomeBlockKinds } from '@/screens/Home/homeBlocksConfig';
 import { vs } from '@/utils/scale';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 import type { HomeBlock, HomeViewProps } from './Home.view-props.types';
 
@@ -49,12 +50,12 @@ export function HomeView({
         footerSpacer: { height: insets.bottom + vs(30) },
         shell: {
           flex: 1,
-          backgroundColor: colors.backgroundSurface,
+          backgroundColor: colorsConstants.mainColor.background,
         },
         content: {
           flex: 1,
           position: 'relative' as const,
-          backgroundColor: colors.backgroundSurface,
+          backgroundColor: colorsConstants.mainColor.background,
         },
       }),
     [colors.backgroundSurface, insets.bottom]
@@ -70,7 +71,7 @@ export function HomeView({
         recommendationsFavorite,
         featuredMarketingPlaceholder,
       }),
-    [ onPressCategory, onPressItem, recommendationsFavorite, status, vm]
+    [onPressCategory, onPressItem, recommendationsFavorite, status, vm]
   );
 
   const overlayMode: ScreenOverlayMode = buildHomeOverlayMode({ isAllEmpty, isInitialLoading, isRefreshing });
@@ -79,8 +80,9 @@ export function HomeView({
     <View style={[styles.container, dynamicStyles.shell]} testID='home-screen'>
       <AppHeader
         mode='search'
-        variant='light'
         title={headerCopy.searchTitle}
+        backgroundColor={colorsConstants.mainColor.background}
+        actionGlyphTint={colorsConstants.mainColor.text}
         testID='home-app-header'
         searchQuery={searchQuery}
         onChangeSearchQuery={onChangeSearchQuery}

@@ -1,6 +1,7 @@
 import type { AppRestyleTheme } from '@/theme';
 import type { HomeSectionItem } from '@/screens/Home/Home.types';
 import type { ListingPromoPillIconKind } from '@/components/Molecules/ListingPromoPill';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 export type HomeOfferCardGridPromotionVm = {
   promotionCodes: string[];
@@ -37,14 +38,14 @@ export function deriveHomeOfferCardGridPromotionVm(
   const showBadge = Boolean(badgeText);
   const iconKind: ListingPromoPillIconKind = isUrgent ? 'lightning' : isTop ? 'crown' : 'none';
 
-  const frameBorderColor = isAdHighlighted ? colors.promotionIconHighlight : colors.homeOfferGridImageBorder;
+  const frameBorderColor = isAdHighlighted ? colorsConstants.mainColor.background : colorsConstants.mainColor.background;
   const priceHighlightBgColor = isPriceHighlighted ? colors.promotionWashPrice : 'transparent';
-  const badgeBgColor = isUrgent ? colors.avatarUploadOverlayCircleStroke : isTop ? colors.promotionWashTop : colors.homeOfferGridSurface;
+  const badgeBgColor = isUrgent ? colorsConstants.footerLink.background : isTop ? colorsConstants.footerLink.background : colorsConstants.footerLink.background;
   const badgeTextColor = isUrgent
-    ? colors.promotionIconUrgent
+    ? colorsConstants.mainColor.text
     : isTop
-      ? colors.promotionIconTop
-      : colors.listingDetailsTextPrimary;
+      ? colorsConstants.mainColor.text
+      : colorsConstants.mainColor.text;
 
   return {
     promotionCodes,

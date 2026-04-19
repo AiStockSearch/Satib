@@ -7,6 +7,7 @@ import { Typography } from '@/components/Typography';
 import { FONT_FAMILY } from '@/constants/fontFamily';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 import type { SymbolStatInlineProps } from './SymbolStatInline.types';
 
@@ -17,7 +18,7 @@ export const SymbolStatInline = memo(function SymbolStatInline({ icon, value }: 
       StyleSheet.create({
         root: { flexDirection: 'row', alignItems: 'center', gap: s(2) },
         value: {
-          color: theme.colors.advertisementListItemSecondary,
+          color: colorsConstants.mainColor.text,
           fontFamily: FONT_FAMILY.interRegular,
           fontWeight: 'regular',
           fontSize: ms(14),
@@ -29,7 +30,7 @@ export const SymbolStatInline = memo(function SymbolStatInline({ icon, value }: 
 
   return (
     <View style={styles.root}>
-      <SvgXml xml={icon} width={20} height={20} />
+      <SvgXml xml={icon} width={20} height={20} color={colorsConstants.mainColor.text} />
       <Typography variant='caption' weight='regular' style={styles.value}>
         {value}
       </Typography>

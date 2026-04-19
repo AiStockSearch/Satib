@@ -2,6 +2,7 @@ import { StyleSheet } from 'react-native';
 
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 export function createSearchableModalStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
@@ -41,7 +42,7 @@ export function createSearchableModalStyles(colors: AppRestyleTheme['colors']) {
       overflow: 'hidden',
     },
     optionRowSelected: {
-      backgroundColor: colors.modalRowSelectedWash,
+      backgroundColor: colorsConstants.footerLink.background,
     },
     optionRowDisabled: {
       opacity: 0.55,

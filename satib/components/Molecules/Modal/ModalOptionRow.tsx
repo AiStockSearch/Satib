@@ -8,6 +8,7 @@ import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
 import type { ModalOptionItem } from './types';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 type ModalOptionRowProps = {
   item: ModalOptionItem;
@@ -25,9 +26,10 @@ function buildOptionStyles(colors: AppRestyleTheme['colors'], opaqueSurface: boo
   return StyleSheet.create({
     row: {
       minHeight: vs(38),
-      borderRadius: ms(10),
-      backgroundColor: opaqueSurface ? colors.modalRowMutedBg : 'transparent',
+      borderRadius: opaqueSurface ? ms(8) : 0,
+      backgroundColor: opaqueSurface ? colorsConstants.footerLink.background : 'transparent',
       paddingHorizontal: s(14),
+      margin: opaqueSurface ? vs(1) : 0,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
@@ -46,12 +48,12 @@ function buildOptionStyles(colors: AppRestyleTheme['colors'], opaqueSurface: boo
       flex: 1,
     },
     label: {
-      color: onSelectedWash ? colors.figmaTextPrimary : colors.modalBodyText,
+      color: onSelectedWash ? colorsConstants.mainColor.text : colorsConstants.mainColor.text,
       fontSize: ms(14),
     },
     subtitle: {
       marginTop: vs(2),
-      color: onSelectedWash ? colors.figmaTextSecondary : colors.modalSubtitleText,
+      color: onSelectedWash ? colorsConstants.mainColor.text : colorsConstants.mainColor.text,
       fontSize: ms(12),
     },
     destructiveLabel: {
@@ -63,12 +65,12 @@ function buildOptionStyles(colors: AppRestyleTheme['colors'], opaqueSurface: boo
       gap: s(8),
     },
     trailingText: {
-      color: onSelectedWash ? colors.figmaTextPrimary : colors.figmaTextTertiary,
+      color: onSelectedWash ? colorsConstants.mainColor.text : colorsConstants.mainColor.text,
       fontSize: ms(14),
       lineHeight: ms(20),
     },
     chevron: {
-      color: onSelectedWash ? colors.figmaTextSecondary : colors.modalMutedText,
+      color: onSelectedWash ? colorsConstants.mainColor.text : colorsConstants.mainColor.text,
       fontSize: ms(20),
       top: vs(1),
       lineHeight: ms(20),
@@ -95,12 +97,12 @@ function buildOptionStyles(colors: AppRestyleTheme['colors'], opaqueSurface: boo
       width: s(32),
       height: s(32),
       borderRadius: s(16),
-      backgroundColor: colors.listingDetailsBorderFaint,
+      backgroundColor: colorsConstants.mainColor.background,
       alignItems: 'center',
       justifyContent: 'center',
     },
     avatarFallbackText: {
-      color: colors.modalIconDefault,
+      color: colorsConstants.mainColor.text,
       fontSize: ms(11),
     },
   });

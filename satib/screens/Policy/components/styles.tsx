@@ -1,6 +1,6 @@
 import { s, vs } from '@/utils/scale';
 import { StyleSheet } from 'react-native';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 
 export const styles = StyleSheet.create({
   contentContainer: {
@@ -24,20 +24,24 @@ export const styles = StyleSheet.create({
   },
   title: {
     fontSize: vs(20),
-    lineHeight: vs(24)
+    lineHeight: vs(24),
+    color: colorsConstants.mainColor.text,
   },
   intro: {
     fontSize: vs(14),
-    lineHeight: vs(18)
+    lineHeight: vs(18),
+    color: colorsConstants.mainColor.text,
   },
   section: {
     gap: vs(5)
   },
   sectionHeading: {
     marginBottom: vs(10),
+    color: colorsConstants.mainColor.text,
   },
   paragraph: {
     marginBottom: vs(6),
+    color: colorsConstants.mainColor.text,
   },
   bulletRow: {
     flexDirection: 'row',
@@ -53,7 +57,8 @@ export const styles = StyleSheet.create({
   bulletText: {
     flex: 1,
     fontSize: vs(14),
-    lineHeight: vs(18)
+    lineHeight: vs(16),
+    color: colorsConstants.mainColor.text,
   },
   contactWrap: {
     marginBottom: vs(30),

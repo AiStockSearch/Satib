@@ -17,6 +17,7 @@ import { AppHeaderTitleDefaultCenter, AppHeaderTitleDefaultLeft } from '@/wrappe
 import { AppHeaderTitleListingCenter } from '@/wrapper/AppHeader/parts/AppHeaderTitleListingCenter';
 import { s, vs } from '@/utils/scale';
 import { useNavigation } from '@react-navigation/native';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 function useAppHeaderChromeColors(variant: AppHeaderVariant) {
   const { colors } = useTheme<AppRestyleTheme>();
@@ -31,7 +32,7 @@ function useAppHeaderChromeColors(variant: AppHeaderVariant) {
           textColor: colors.foregroundRegular,
           buttonBorderColor: colors.borderSubtle,
           buttonTint: colors.foregroundRegular,
-          buttonBg: header.searchFieldBg,
+          buttonBg: colorsConstants.footerLink.background,
           buttonBgTint: colors.foregroundSubdued,
         };
       case 'transparent':
@@ -41,7 +42,7 @@ function useAppHeaderChromeColors(variant: AppHeaderVariant) {
           textColor: colors.foregroundRegular,
           buttonBorderColor: colors.borderSubtle,
           buttonTint: colors.foregroundRegular,
-          buttonBg: header.searchFieldBg,
+          buttonBg: colorsConstants.footerLink.background,
           buttonBgTint: colors.foregroundSubdued,
         };
       default:

@@ -13,6 +13,7 @@ import { withRuntimeSafeBlock } from '@/core/runtime';
 import { deriveHomeOfferCardGridPromotionVm } from './homeOfferCardGridPresentation';
 import { HomeOfferPricePill } from './HomeOfferPricePill';
 import { PressableLoveIsSvg } from './PressableLoveIsSvg';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 export type HomeOfferCardGridProps = {
   item: HomeSectionItem;
@@ -50,17 +51,17 @@ const HomeOfferCardGridBase = memo(function HomeOfferCardGrid({
   const themed = useMemo(() => {
     return StyleSheet.create({
       frame: {
-        backgroundColor: colors.homeOfferGridImagePlaceholderBg,
-        borderColor: promoVm.frameBorderColor,
+        backgroundColor: colorsConstants.footerLink.background,
+        borderColor: colorsConstants.footerLink.background,
       },
       imageContainer: {
-        backgroundColor: colors.homeOfferGridImagePlaceholderBg,
+        backgroundColor: colorsConstants.footerLink.background,
       },
       subtitleColor: {
-        color: colors.foregroundSubdued,
+        color: colorsConstants.footerLink.text,
       },
       titleColor: {
-        color: colors.foregroundRegular,
+        color: colorsConstants.mainColor.text,
       },
     });
   }, [
@@ -94,7 +95,7 @@ const HomeOfferCardGridBase = memo(function HomeOfferCardGrid({
           style={styles.outer}
         >
           <View style={styles.imageSpacer} />
-          <View style={[styles.imageFrame, themed.frame]}>
+          <View style={[styles.imageFrame]}>
             <AppImage
               source={imageSource}
               fallbackSource={FALLBACK_IMAGE}
@@ -109,9 +110,6 @@ const HomeOfferCardGridBase = memo(function HomeOfferCardGrid({
               <ListingPromoPill
                 label={promoVm.badgeText}
                 iconKind={promoVm.iconKind}
-                backgroundColor={promoVm.badgeBgColor}
-                textColor={promoVm.badgeTextColor}
-                borderColor={promoVm.frameBorderColor}
                 testID={`${testID}-badge`}
                 sizePreset='grid'
               />
@@ -127,21 +125,17 @@ const HomeOfferCardGridBase = memo(function HomeOfferCardGrid({
                 testID={`${testID}-price`}
               />
             </View>
-            <View style={styles.titleClamp}>
-              <Typography weight='medium' style={[styles.titleText, themed.titleColor]} numberOfLines={2}>
+              <Typography weight='medium' style={[styles.titleText]} numberOfLines={2}>
                 {item.title}
               </Typography>
-            </View>
             {subtitleText.length > 0 ? (
-              <View style={styles.subtitleClamp} testID={`${testID}-subtitle`}>
                 <Typography
-                  weight='regular'
+                  weight='light'
                   numberOfLines={1}
-                  style={[styles.subtitleText, themed.subtitleColor]}
+                  style={[styles.subtitleText]}
                 >
                   {subtitleText}
                 </Typography>
-              </View>
             ) : null}
           </View>
         </Pressable>
@@ -151,6 +145,7 @@ const HomeOfferCardGridBase = memo(function HomeOfferCardGrid({
             favoriteA11yLabel={favoriteA11yLabel}
             onPressFavorite={onPressFavorite}
             testID={testID}
+            size={s(20)}
             isFavorite={isFavorite}
           />
         ) : null}
@@ -165,24 +160,22 @@ export const HomeOfferCardGrid = withRuntimeSafeBlock(HomeOfferCardGridBase, {
 
 export const styles = StyleSheet.create({
   cardGrid: {
-    overflow: 'visible',
-    borderRadius: s(5),
-    flex: 1,
+    flex:1,
+    borderRadius: vs(10),
     maxWidth: '50%',
+    margin:vs(2),
   },
   outer: {
-    marginHorizontal: s(5),
     marginBottom: vs(10),
-    borderTopLeftRadius: s(8),
-    borderTopRightRadius: s(8),
+    borderTopLeftRadius: s(12),
+    borderTopRightRadius: s(12),
     overflow: 'hidden',
   },
   imageSpacer: {
     height: vs(160),
     overflow: 'hidden',
-    borderTopLeftRadius: s(8),
-    borderTopRightRadius: s(8),
-
+    borderTopLeftRadius: s(6),
+    borderTopRightRadius: s(6),
   },
   imageFrame: {
     borderRadius: s(8),
@@ -208,8 +201,10 @@ export const styles = StyleSheet.create({
     left: s(4),
   },
   content: {
-    paddingTop: vs(2),
+    gap:vs(6),
     maxHeight: vs(79),
+    paddingHorizontal:vs(4),
+    paddingTop:vs(4)
   },
   contentContainer: {
     position: 'relative',
@@ -226,23 +221,28 @@ export const styles = StyleSheet.create({
   },
   priceClamp: {
     overflow: 'hidden',
+    fontSize: vs(14),
+    lineHeight: vs(14),
   },
   titleClamp: {
     marginVertical: vs(4),
     overflow: 'hidden',
   },
   titleText: {
-    fontSize: ms(14),
-    letterSpacing: -0.6,
-    lineHeight: vs(14),
+    fontSize: vs(12),
+    letterSpacing: -0.2,
+    lineHeight: vs(12),
     textTransform: 'capitalize',
+    color: colorsConstants.mainColor.text,
   },
   subtitleClamp: {
     height: vs(16),
     overflow: 'hidden',
   },
   subtitleText: {
-    fontSize: ms(12),
-    lineHeight: vs(13),
+    fontSize: vs(12),
+    lineHeight: vs(12),
+    letterSpacing: -0.7,
+    color: colorsConstants.footerLink.text,
   },
 });

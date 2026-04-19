@@ -267,6 +267,8 @@ function mapTxToPaymentItem(
   };
 }
 
+import { colors as colorsConstants } from '@/constants/Colors';
+
 export const PaymentsScreen = memo(function PaymentsScreen() {
   useEffect(() => {
     uiLogInfo('ui.action', {
@@ -281,10 +283,10 @@ export const PaymentsScreen = memo(function PaymentsScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
   const paymentAmountSemantic = useMemo(
     () => ({
-      positive: theme.colors.paymentsTransactionAmountPositive,
-      negative: theme.colors.paymentsTransactionAmountNegative,
+      positive: colorsConstants.badge.backgroundColor,
+      negative: colorsConstants.footerLink.text,
     }),
-    [theme.colors.paymentsTransactionAmountNegative, theme.colors.paymentsTransactionAmountPositive]
+    [colorsConstants.footerLink.text, colorsConstants.mainColor.text]
   );
   const [selectedSortId, setSelectedSortId] = useState('new');
   const order = selectedSortId === 'old' ? 'asc' : 'desc';

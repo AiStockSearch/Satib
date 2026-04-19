@@ -1,6 +1,7 @@
 import { StyleSheet } from 'react-native';
 
 import { ms, s, vs } from '@/utils/scale';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 export const homeOfferPricePillStyles = StyleSheet.create({
   pill: {
@@ -22,11 +23,13 @@ export const homeOfferPricePillStyles = StyleSheet.create({
   },
   suffixText: {
     marginLeft: s(4),
+    color: colorsConstants.mainColor.text,
   },
   text: {
-    fontSize: ms(12),
+    fontSize: vs(12),
     lineHeight: vs(12),
-    letterSpacing: -0.6,
+    letterSpacing: -0.7,
+    color: colorsConstants.mainColor.text,
   },
 });
 

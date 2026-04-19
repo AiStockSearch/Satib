@@ -15,6 +15,7 @@ import type { FavoriteCardVM } from '../Favorites.types';
 import { favoritesContentStyles as styles } from './FavoritesContent.styles';
 import { FavoritesEmptyState } from './FavoritesEmptyState';
 import { SavedSearchCard } from './SavedSearchCard';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 type HomeSectionItemWithFavoriteDisplayFields = HomeSectionItem & Pick<
   FavoriteCardVM,
@@ -69,16 +70,16 @@ export const WrapperFlatList = ({
     () =>
       StyleSheet.create({
         listBackground: {
-          backgroundColor: theme.colors.backgroundSurface,
+          backgroundColor: colorsConstants.mainColor.background,
         },
         savedFooterContainer: {
-          backgroundColor: theme.colors.backgroundSurface,
+          backgroundColor: colorsConstants.mainColor.background,
         },
         clearButton: {
-          backgroundColor: theme.colors.backgroundSurface,
+          backgroundColor: colorsConstants.mainColor.background,
         },
         clearButtonText: {
-          color: theme.colors.foregroundSubdued,
+          color: colorsConstants.footerLink.text,
         },
       }),
     [theme.colors.backgroundSurface, theme.colors.foregroundSubdued]
@@ -110,7 +111,9 @@ export const WrapperFlatList = ({
     return (
       <FlatList
         key='favorites-grid'
-        style={themedStyles.listBackground}
+        style={{
+          backgroundColor: colorsConstants.mainColor.background,
+        }}
         extraData={i18n.locale}
         data={parityFavoriteGridItems}
         keyExtractor={(x) => x.id}
@@ -150,7 +153,9 @@ export const WrapperFlatList = ({
   return (
     <FlatList
       key='saved-searches-list'
-      style={themedStyles.listBackground}
+      style={{
+        backgroundColor: colorsConstants.mainColor.background,
+      }}
       extraData={i18n.locale}
       data={vm.savedSearchItems}
       keyExtractor={(x) => x.id}

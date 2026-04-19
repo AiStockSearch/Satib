@@ -10,6 +10,7 @@ import { s, vs } from '@/utils/scale';
 import { useListingDetailsSharedStyles } from '../useListingDetailsSharedStyles';
 import type { ListingDetailsSectionHeaderAction } from '../ListingDetailsSectionHeader';
 import { ListingDetailsSectionHeader } from '../ListingDetailsSectionHeader';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 type Props = {
   sectionTitle: string;
@@ -45,16 +46,16 @@ const ListingDetailsLocationSectionBase = memo(function ListingDetailsLocationSe
   const styles = useMemo(
     () =>
       StyleSheet.create({
-        locationTitle: { fontSize: s(16), lineHeight: vs(16), color: theme.colors.listingDetailsTextPrimary },
+        locationTitle: { fontSize: s(16), lineHeight: vs(16), color: colorsConstants.mainColor.text },
         locationBody: {
           fontSize: s(14),
           lineHeight: vs(14),
-          color: theme.colors.listingDetailsTextPrimary,
+          color: colorsConstants.mainColor.text,
         },
         hint: {
           fontSize: s(12),
           lineHeight: vs(12),
-          color: theme.colors.listingDetailsTextSecondary,
+          color: colorsConstants.footerLink.text,
         },
         linkDisabled: {
           opacity: 0.45,

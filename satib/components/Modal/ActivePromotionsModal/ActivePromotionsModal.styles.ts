@@ -2,6 +2,7 @@ import { StyleSheet } from 'react-native';
 
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 export function createActivePromotionsModalStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
@@ -10,10 +11,11 @@ export function createActivePromotionsModalStyles(colors: AppRestyleTheme['color
       width: '100%',
     },
     list: {
+      backgroundColor:colorsConstants.mainColor.background,
       marginTop: vs(8),
     },
     itemCard: {
-      backgroundColor: colors.modalSheetCanvasBg,
+      backgroundColor: colorsConstants.footerLink.background,
       borderRadius: ms(8),
       minHeight: vs(58),
       paddingHorizontal: s(12),
@@ -43,17 +45,17 @@ export function createActivePromotionsModalStyles(colors: AppRestyleTheme['color
       gap: vs(4),
     },
     itemTitle: {
-      color: colors.modalPromoHeadline,
+      color: colorsConstants.mainColor.text,
       fontSize: ms(16),
       lineHeight: ms(16),
     },
     itemAmount: {
-      color: colors.modalBodyText,
+      color: colorsConstants.mainColor.text,
       fontSize: ms(12),
       lineHeight: ms(14),
     },
     itemStatus: {
-      color: colors.modalPromoHeadline,
+      color: colorsConstants.mainColor.text,
       fontSize: ms(14),
       lineHeight: ms(14),
     },

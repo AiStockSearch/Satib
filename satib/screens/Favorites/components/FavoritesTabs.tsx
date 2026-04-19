@@ -6,7 +6,7 @@ import { Typography } from '@/components/Typography';
 import { View } from '@/components/Themed';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 import type { FavoritesTabKey } from '../Favorites.types';
 
 export const FavoritesTabs = memo(function FavoritesTabs({
@@ -19,15 +19,15 @@ export const FavoritesTabs = memo(function FavoritesTabs({
   onSelectTab: (key: FavoritesTabKey) => void;
 }) {
   const theme = useTheme<AppRestyleTheme>();
-  const text = theme.colors.foregroundRegular;
-  const muted = theme.colors.foregroundSubdued;
+  const text = colorsConstants.mainColor.text;
+  const muted = colorsConstants.footerLink.text;
   const underline = text;
   const styles = useMemo(
     () =>
       StyleSheet.create({
         wrap: {
           flexDirection: 'row',
-          borderBottomColor: theme.colors.favoritesRowDivider,
+          borderBottomColor: colorsConstants.footerLink.background,
           borderBottomWidth: 1,
           marginHorizontal: s(12),
           gap: s(18),
@@ -69,6 +69,8 @@ export const FavoritesTabs = memo(function FavoritesTabs({
                   style={{
                     color: selected ? text : muted,
                     opacity: pressed ? 0.7 : 1,
+                    fontSize: vs(12),
+                    lineHeight: vs(16),
                   }}
                 >
                   {t.label} ({t.count})

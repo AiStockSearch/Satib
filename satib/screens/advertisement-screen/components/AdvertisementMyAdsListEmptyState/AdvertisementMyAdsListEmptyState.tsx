@@ -61,8 +61,9 @@ export const AdvertisementMyAdsListEmptyState = memo(function AdvertisementMyAds
 
 const styles = StyleSheet.create({
   wrap: {
-    paddingHorizontal: s(16),
-    paddingTop: vs(16),
+    height: '50%',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   ctaRow: {
     marginTop: vs(12),

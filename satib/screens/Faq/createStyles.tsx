@@ -11,6 +11,7 @@ export function createStyles(colors: AppRestyleTheme['colors']) {
     },
     listContent: {
       paddingTop: vs(16),
+      backgroundColor: colorsConstants.mainColor.background,
     },
     listHeader: {
       paddingHorizontal: s(16),

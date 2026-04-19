@@ -8,6 +8,7 @@ import { s, vs } from '@/utils/scale';
 import type { ProfileViewProps } from './Profile.types';
 import { AvatarUpload } from '@/components/Molecules/AvatarUpload';
 import { ProfileSummary } from '@/components/Molecules/ProfileSummary';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 export const ProfileView = memo(function ProfileView({
   screenBg,
@@ -30,7 +31,7 @@ export const ProfileView = memo(function ProfileView({
       StyleSheet.create({
         screen: {
           flex: 1,
-          backgroundColor: screenBg,
+          backgroundColor: colorsConstants.mainColor.background,
         },
         content: {
           paddingHorizontal: s(16),

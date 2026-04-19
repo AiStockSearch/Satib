@@ -4,6 +4,7 @@ import { useTheme } from '@shopify/restyle';
 
 import type { AppRestyleTheme } from '@/theme';
 import { ms } from '@/utils/scale';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 export function useModalStyles() {
   const theme = useTheme<AppRestyleTheme>();
@@ -17,13 +18,13 @@ export function useModalStyles() {
           marginBottom: ms(8),
           fontWeight: '800',
           textTransform: 'uppercase',
-          color: colors.modalWrapperTitle,
+          color: colorsConstants.mainColor.text,
         },
         description: {
           fontSize: ms(14),
           marginBottom: ms(16),
           fontWeight: '400',
-          color: colors.modalWrapperDescription,
+          color: colorsConstants.mainColor.text,
         },
         root: {
           ...StyleSheet.absoluteFillObject,
@@ -40,7 +41,7 @@ export function useModalStyles() {
           alignItems: 'center',
           paddingVertical: ms(15),
           borderBottomWidth: 1,
-          borderBottomColor: colors.modalWrapperRowDivider,
+          borderBottomColor: colorsConstants.mainColor.text,
         },
         bottomSheet: {
           bottom: 0,
@@ -67,7 +68,7 @@ export function useModalStyles() {
           borderRadius: ms(24),
           paddingHorizontal: ms(10),
           paddingVertical: ms(10),
-          backgroundColor: colors.modalWrapperSheetBg,
+          backgroundColor: colorsConstants.mainColor.background,
         },
         centeredContainer: {
           alignSelf: 'center',

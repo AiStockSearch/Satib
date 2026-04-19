@@ -1,21 +1,21 @@
-import { memo, useCallback, useMemo } from 'react';
-import { FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/metrics';
+import { AppEmptyState } from '@/components/Molecules/AppEmptyState';
+import { AppTextField } from '@/components/Molecules/AppTextField';
+import { colors as colorsConstants } from '@/constants/Colors';
+import type { AppRestyleTheme } from '@/theme';
+import { s, vs } from '@/utils/scale';
+import { AppHeader } from '@/wrapper/AppHeader';
 import { useLingui } from '@lingui/react';
 import { useTheme } from '@shopify/restyle';
 import { SymbolView } from 'expo-symbols';
-import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/metrics';
-import { AppEmptyState } from '@/components/Molecules/AppEmptyState';
-import { Typography } from '@/components/Typography';
-import type { AppRestyleTheme } from '@/theme';
-import { AppHeader } from '@/wrapper/AppHeader';
-import { s, vs } from '@/utils/scale';
-
+import { memo, useCallback, useMemo } from 'react';
+import { FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { SvgXml } from 'react-native-svg';
 import type { ChatItemModel, ChatsViewProps } from './Chats.types';
 import { ChatListItem } from './components/ChatListItem';
 import { ChatSupportCard } from './components/ChatSupportCard';
-import { SvgXml } from 'react-native-svg';
 import { emptyMessage } from './emptyMessage';
-import { AppTextField } from '@/components/Molecules/AppTextField';
+  
 
 function createChatsHubStyles(colors: AppRestyleTheme['colors'], listFooterHeight: number, screenBg: string) {
   return StyleSheet.create({
@@ -44,13 +44,13 @@ function createChatsHubStyles(colors: AppRestyleTheme['colors'], listFooterHeigh
       paddingHorizontal: s(12),
     },
     filterText: {
-      color: colors.chatsHubFilterText,
+      color: colorsConstants.footerLink.text,
     },
     searchBtn: {
       width: s(42),
       height: s(42),
       borderRadius: 10,
-      backgroundColor: colors.chatsHubFilterSurface,
+      backgroundColor: colorsConstants.footerLink.background,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -135,11 +135,12 @@ export const ChatsView = memo(function ChatsView({
   );
 
   return (
-    <View style={styles.screen}>
+    <>
       <AppHeader
-        variant='light'
         title={title}
         canGoBack
+        backgroundColor={colorsConstants.mainColor.background}
+        actionGlyphTint={colorsConstants.mainColor.text}
         onPressBack={onPressBack}
         rightActions={[
           {
@@ -162,8 +163,8 @@ export const ChatsView = memo(function ChatsView({
           onChangeText={() => null}
           inputRowStyle={{
             flex:1,
-            backgroundColor:'#ffffff',
-            borderColor:'#ffffff',
+            backgroundColor:colorsConstants.footerLink.background,
+            borderColor:colorsConstants.footerLink.background,
           }}
           onPress={onPressFilter}
           />
@@ -186,6 +187,7 @@ export const ChatsView = memo(function ChatsView({
         ItemSeparatorComponent={ItemSeparator}
         ListFooterComponent={<View style={styles.listFooter} />}
       />
-    </View>
+    </>
+
   );
 });

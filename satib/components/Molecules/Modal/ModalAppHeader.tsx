@@ -6,6 +6,7 @@ import { useTheme } from '@shopify/restyle';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 import type { ModalHeaderProps } from './types';
 
@@ -42,7 +43,7 @@ export function ModalAppHeader({
           paddingVertical: vs(4),
         },
         closeText: {
-          color: theme.colors.modalLinkText,
+          color: colorsConstants.external.text,
           fontSize: ms(12),
         },
         closeIconWrap: {
@@ -50,13 +51,13 @@ export function ModalAppHeader({
           paddingVertical: vs(4),
         },
         title: {
-          color: theme.colors.modalTitleText,
+          color: colorsConstants.mainColor.text,
           fontSize: ms(18),
           flex: 1,
         },
         subtitle: {
           marginTop: vs(4),
-          color: theme.colors.modalSubtitleText,
+          color: colorsConstants.mainColor.text,
           fontSize: ms(13),
         },
       }),

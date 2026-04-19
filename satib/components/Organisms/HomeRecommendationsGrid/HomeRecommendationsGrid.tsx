@@ -13,6 +13,7 @@ import { AppHeader } from '@/wrapper/AppHeader';
 import { s, vs } from '@/utils/scale';
 import { Typography } from '@/components/Typography';
 import { withRuntimeSafeBlock } from '@/core/runtime';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 export type HomeRecommendationsGridProps = {
   title: string;
@@ -70,6 +71,7 @@ const HomeRecommendationsGridBase = memo(function HomeRecommendationsGrid({
         },
         columnWrapper: {
           justifyContent: 'space-between',
+          marginHorizontal:vs(5)
         },
       }),
     [theme.colors]
@@ -92,7 +94,10 @@ const HomeRecommendationsGridBase = memo(function HomeRecommendationsGrid({
 
   return (
     <View style={styles.wrap} testID='home-recommendations-grid'>
-      {showTitle && titlePresentation === 'appHeader' ? <AppHeader title={title} withoutInsets /> : null}
+      {showTitle && titlePresentation === 'appHeader' ? <AppHeader title={title} withoutInsets
+      backgroundColor={colorsConstants.mainColor.background}
+      actionGlyphTint={colorsConstants.mainColor.text}
+      /> : null}
       {showTitle && titlePresentation === 'sectionHeader' ? <HomeSectionHeader title={title} /> : null}
       <FlatList
         testID='home-recommendations-grid-list'

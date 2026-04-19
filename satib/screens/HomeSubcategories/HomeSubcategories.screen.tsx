@@ -6,7 +6,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { getFloatingBottomTabClearance } from '@/components/AppBottomTabs/metrics';
 import type { AppRestyleTheme } from '@/theme';
 import { vs } from '@/utils/scale';
-
 import { HomeRecommendationsLoadMore } from '@/components/Organisms/HomeRecommendationsLoadMore';
 import { BlocksSectionList } from '@/components/Organisms/BlocksSectionList';
 import {
@@ -20,6 +19,7 @@ import { HOME_BLOCK_IDS } from './homeBlocksConfig';
 import { getVisibleHomeBlockKinds } from '@/screens/Home/homeBlocksConfig';
 
 import type { HomeBlock, HomeViewProps } from './HomeSubcategories.types';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 export function HomeSubcategoriesView({
   vm,
@@ -68,10 +68,10 @@ export function HomeSubcategoriesView({
       StyleSheet.create({
         shell: {
           flex: 1,
-          backgroundColor: theme.colors.backgroundSurface,
+          backgroundColor: colorsConstants.mainColor.background,
         },
       }),
-    [theme.colors.backgroundSurface],
+    [colorsConstants.mainColor.background],
   );
 
   const renderers = React.useMemo(
@@ -113,15 +113,17 @@ export function HomeSubcategoriesView({
   const overlayMode: ScreenOverlayMode = buildHomeOverlayMode({ isAllEmpty, isInitialLoading, isRefreshing });
 
   return (
+    <>
     <View style={[styles.container, dynamicStyles.shell]} testID='home-subcategories-screen'>
       <AppHeader
         mode='search'
-        variant='light'
         goBack={!!onPressBack ? true : undefined}
         title={headerCopy.searchTitle}
         testID='home-subcategories-app-header'
         onSubmitSearchQuery={onSubmitSearchQuery}
         searchQuery={searchQuery}
+        backgroundColor={colorsConstants.mainColor.background}
+        actionGlyphTint={colorsConstants.mainColor.text}
         onChangeSearchQuery={onChangeSearchQuery}
         searchPlaceholder={headerCopy.searchPlaceholder}
         searchInputTestID='home-subcategories-search-input'
@@ -161,6 +163,7 @@ export function HomeSubcategoriesView({
         </ScreenOverlayState>
       </View>
     </View>
+    </>
   );
 }
 

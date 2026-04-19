@@ -1,7 +1,7 @@
+import { useTheme } from '@shopify/restyle';
 import type { ReactNode } from 'react';
 import React, { memo, useMemo } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { useTheme } from '@shopify/restyle';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AdvertisementListingCountsRow } from '@/components/Molecules/AdvertisementListingCountsRow';
 import { ImageCornerBadge } from '@/components/Molecules/ImageCornerBadge';
@@ -11,38 +11,39 @@ import { ListingRepublishActionsRow } from '@/components/Molecules/ListingRepubl
 import { RoundedThumbnail } from '@/components/Molecules/RoundedThumbnail';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
-import { ms, s, vs } from '@/utils/scale';
+import { s, vs } from '@/utils/scale';
 
+import { colors as colorsConstants } from '@/constants/Colors';
+import { FALLBACK_IMAGE } from '@/constants/favorites';
 import { ADVERTISEMENT_STATUS_BADGE_LABEL } from '../../advertisementCardStatusSpec';
 import { AdvertisementCardStatusSection } from './AdvertisementCardStatusSection';
 import type { AdvertisementScreenListItemProps } from './AdvertisementScreenListItem.types';
 
-import { FALLBACK_IMAGE } from '@/constants/favorites';
-
-function createListItemStyles(colors: AppRestyleTheme['colors']) {
+function createListItemStyles() {
   return StyleSheet.create({
     card: {
       borderRadius: 12,
       paddingHorizontal: s(12),
       paddingVertical: vs(6),
-      backgroundColor: colors.advertisementCardSurface,
+      marginHorizontal: s(10),
+      backgroundColor: colorsConstants.footerLink.background,
       marginBottom: vs(8),
     },
     row: { flexDirection: 'row', gap: s(10) },
-    meta: { flex: 1, paddingRight: s(5) },
+    meta: { flex: 1, gap: vs(5) },
     title: {
-      color: colors.advertisementListItemTitleAccent,
+      color: colorsConstants.external.text,
       fontSize: 16,
       lineHeight: 18,
     },
-    price: { 
-      color: colors.advertisementListItemPrice,
+    price: {
+      color: colorsConstants.mainColor.text,
       fontSize: 20,
       lineHeight: 20,
       marginVertical: vs(6),
-     },
-    secondary: { 
-      color: colors.advertisementListItemSecondary,
+    },
+    secondary: {
+      color: colorsConstants.footerLink.text,
       fontSize: 14,
       lineHeight: 16,
     },
@@ -68,7 +69,7 @@ export const AdvertisementScreenListItem = memo(function AdvertisementScreenList
 }: AdvertisementScreenListItemProps) {
   const theme = useTheme<AppRestyleTheme>();
   const { colors } = theme;
-  const styles = useMemo(() => createListItemStyles(colors), [colors]);
+  const styles = useMemo(() => createListItemStyles(), []);
 
   const thumbnailSource =
     item.thumbnailUrl && typeof item.thumbnailUrl === 'string'
@@ -121,6 +122,8 @@ export const AdvertisementScreenListItem = memo(function AdvertisementScreenList
     ),
   };
 
+  const [smallLayout, setSmallLayout] = React.useState<boolean>(true);
+
   const actionsNode = actionsByStatus[item.status] ?? null;
 
   const countsLayout = item.status === 'inactive' ? 'inactiveNoCalls' : 'default';
@@ -137,25 +140,26 @@ export const AdvertisementScreenListItem = memo(function AdvertisementScreenList
         </RoundedThumbnail>
 
         <View style={styles.meta}>
-          <Typography
-            onPress={handleOnPressProduct}
-            numberOfLines={2}
-            weight='regular'
-            style={styles.title}
-          >
-            {item.title}
-          </Typography>
-          <Typography  weight='bold' style={styles.price}>
-            {item.priceText}
-          </Typography>
-          <View style={styles.metaColumn}>
-            <Typography  weight='regular' style={styles.secondary}>
-              {item.locationText}
+          <View style={{ gap: vs(4) }}>
+            <Typography
+              onPress={handleOnPressProduct}
+              numberOfLines={2}
+              weight='bold'
+              style={styles.title}
+            >
+              {item.title}
+            </Typography>
+            <Typography weight='bold' style={styles.price}>
+              {item.priceText}
             </Typography>
           </View>
-      <View style={{marginVertical: vs(4)}}>
-      <AdvertisementListingCountsRow counts={item.counts} layout={countsLayout} />
-        </View>
+          <Pressable onPress={() => setSmallLayout(!smallLayout)}>
+            <Typography numberOfLines={smallLayout ? 2 : undefined} weight='regular' style={styles.secondary}>
+              {item.locationText}
+            </Typography>
+          </Pressable>
+
+          <AdvertisementListingCountsRow counts={item.counts} layout={countsLayout} />
         </View>
       </View>
       <AdvertisementCardStatusSection item={item} />

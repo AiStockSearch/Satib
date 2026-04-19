@@ -29,7 +29,7 @@ export const ListingDetailsSectionHeader = memo(function ListingDetailsSectionHe
         row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: s(12) },
         title: { flex: 1, flexShrink: 1, fontSize: vs(16), lineHeight: vs(16) },
         action: { flexDirection: 'row', alignItems: 'center', gap: s(6) },
-        actionLabel: { color: colorsConstants.mainColor.text, fontSize: vs(14), lineHeight: vs(14) },
+        actionLabel: { color: colorsConstants.external.text, fontSize: vs(12), lineHeight: vs(12) },
       }),
     [theme.colors],
   );
@@ -47,7 +47,7 @@ export const ListingDetailsSectionHeader = memo(function ListingDetailsSectionHe
           hitSlop={vs(8)}
           style={styles.action}
         >
-          <SymbolView name={'gearshape' as any} size={16} tintColor={theme.colors.listingDetailsLink} />
+          <SymbolView name={'gearshape' as any} size={16} tintColor={colorsConstants.external.text} />
           <Typography weight='medium' style={styles.actionLabel}>
             {action.label}
           </Typography>

@@ -8,6 +8,7 @@ import { Typography } from '@/components/Typography';
 import { AppImage } from '@/components/Molecules/AppImage';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 import type { ChatItemModel } from '../Chats.types';
 
@@ -26,7 +27,7 @@ function createChatListItemStyles(colors: AppRestyleTheme['colors']) {
       gap: s(8),
       flex: 1,
       minHeight: vs(54),
-      backgroundColor: colors.chatListRowBg,
+      backgroundColor: colorsConstants.footerLink.background,
       borderRadius: 10,
     },
     avatar: {
@@ -46,22 +47,23 @@ function createChatListItemStyles(colors: AppRestyleTheme['colors']) {
       backgroundColor: colors.chatAvatarFemaleBg,
     },
     thumbWrap: {
-      width: s(38),
-      height: s(38),
+      width: s(45),
+      height: s(45),
       borderRadius: 8,
       overflow: 'hidden',
-      backgroundColor: colors.chatThumbPlaceholderBg,
+      backgroundColor: colorsConstants.footerLink.background,
     },
     thumb: {
       width: '100%',
       height: '100%',
     },
     avatarLetter: {
-      color: colors.chatAvatarLetterOnBrand,
+      color: colorsConstants.mainColor.text,
     },
     center: {
       flex: 1,
       minWidth: 0,
+      paddingVertical:vs(6)
     },
     metaRow: {
       flexDirection: 'row',
@@ -70,36 +72,37 @@ function createChatListItemStyles(colors: AppRestyleTheme['colors']) {
       gap: s(8),
     },
     title: {
-      color: colors.chatListTitle,
+      color: colorsConstants.mainColor.text,
       flex: 1,
+      fontSize: vs(14),
+      lineHeight: vs(14),
     },
     time: {
-      color: colors.figmaTextPrimary,
-      fontSize: s(10),
+      color: colorsConstants.mainColor.text,
+      fontSize: vs(10),
       lineHeight: vs(10),
     },
     companionName: {
-      color: colors.chatListTitle,
+      color: colorsConstants.mainColor.text,
       fontSize: s(12),
-      lineHeight: vs(12),
+      lineHeight: s(12),
       letterSpacing: -0.3,
       marginRight: s(34),
       marginBottom: vs(2),
     },
     product: {
-      color: colors.figmaTextSecondary,
-      fontSize: s(12),
-      lineHeight: vs(12),
-      letterSpacing: -0.3,
+      color: colorsConstants.footerLink.text,
+      fontSize: s(14),
+      lineHeight: s(14),
+      // letterSpacing: -0.8,
       marginRight: s(34),
-      textTransform: 'uppercase',
     },
     preview: {
       marginTop: vs(6),
-      fontSize: s(12),
-      lineHeight: vs(12),
-      letterSpacing: -0.5,
-      color: colors.modalSearchPlaceholder,
+      fontSize: s(14),
+      lineHeight: s(14),
+      letterSpacing: -0.9,
+      color: colorsConstants.footerLink.text,
     },
     avatarWrap: {
       width: s(42),

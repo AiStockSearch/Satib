@@ -51,17 +51,7 @@ export const PROMOTION_CATALOG: Record<PromotionId, PromotionCatalogItem> = {
     durationDays: 30,
     isAvailable: true,
   },
-  reels: {
-    id: 'reels',
-    title: 'Reels',
-    iconName: 'promotionReelsGlyph',
-    price: 7000,
-    serviceCode: null,
-    durationDays: null,
-    isAvailable: false,
-    unavailableReason: 'Нет подтвержденного backend-мэппинга для Reels.',
-    dangerOutline: true,
-  },
+
   autorenew: {
     id: 'autorenew',
     title: 'Автопродление',
@@ -73,5 +63,5 @@ export const PROMOTION_CATALOG: Record<PromotionId, PromotionCatalogItem> = {
   },
 };
 
-export const PROMOTION_IDS: PromotionId[] = ['top', 'price', 'color', 'urgent', 'reels', 'autorenew'];
+export const PROMOTION_IDS: PromotionId[] = ['top', 'price', 'color', 'urgent',  'autorenew'];
 

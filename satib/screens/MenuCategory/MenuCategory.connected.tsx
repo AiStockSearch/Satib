@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useQuery } from '@tanstack/react-query';
 import { useLingui } from '@lingui/react';
 import { t } from '@lingui/macro';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 import { categoriesApi } from '@/api/categories';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
@@ -144,14 +144,14 @@ export const MenuCategoryScreen = memo(function MenuCategoryScreen({ navigation,
 
   return (
     <MenuCategoryView
-      screenBg={colors.settingsScreenCanvas}
-      cardBg={colors.settingsCardSurface}
+      screenBg={colorsConstants.mainColor.background}
+      cardBg={colorsConstants.mainColor.background}
       headerTitle={headerTitle}
       onPressBack={onPressBack}
       bottomInset={insets.bottom}
       rows={rows}
       separatorColor='transparent'
-      cardBorder={colors.settingsCardBorder}
+      cardBorder={colorsConstants.mainColor.background}
     />
   );
 });

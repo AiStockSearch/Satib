@@ -8,6 +8,7 @@ import { ModalAppHeader } from '@/components/Molecules/Modal';
 import type { AppRestyleTheme } from '@/theme';
 import { vs } from '@/utils/scale';
 import { ModalWrapper } from '@/wrapper/Modal';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 import type { AdvertisementTitleSearchModalScreenProps } from './AdvertisementTitleSearchModal.types';
 
@@ -41,6 +42,11 @@ export const AdvertisementTitleSearchModalScreen = memo(function AdvertisementTi
         value={draft}
         placeholder={copy.placeholder}
         onChangeText={onDraftChange}
+        inputProps={{ keyboardType: 'default',
+          style:{
+            color: colorsConstants.footerLink.text,
+          }
+         }}
         testID={`${testIDPrefix}-input`}
       />
       <View style={styles.actions}>

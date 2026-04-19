@@ -5,6 +5,7 @@ import { useTheme } from '@shopify/restyle';
 import { Typography } from '@/components/Typography';
 import { FONT_FAMILY } from '@/constants/fontFamily';
 import type { AppRestyleTheme } from '@/theme';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 import { s, vs } from '@/utils/scale';
 
@@ -26,7 +27,7 @@ export const HomeSectionHeader = memo(function HomeSectionHeader({ title }: Home
           fontSize: 24,
           lineHeight: 26,
           fontWeight: '700',
-          color: theme.colors.foregroundRegular,
+          color: colorsConstants.mainColor.text,
         },
       }),
     [theme.colors.foregroundRegular],

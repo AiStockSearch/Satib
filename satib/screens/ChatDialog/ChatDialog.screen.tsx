@@ -7,6 +7,7 @@ import type { AppRestyleTheme } from '@/theme';
 import { ChatDialogComposer } from './components/ChatDialogComposer';
 import { ChatDialogMessagesList } from './components/ChatDialogMessagesList';
 import type { ChatDialogMessageModel, ChatDialogViewProps } from './ChatDialog.types';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 function createChatDialogScreenStyles(screenBg: string) {
   return StyleSheet.create({
@@ -88,11 +89,12 @@ export const ChatDialogView = memo(function ChatDialogView({
   return (
     <View style={styles.screen}>
       <AppHeader
-        variant='light'
         title={title}
         canGoBack
         onPressBack={onPressBack}
         onPressTitle={onPressTitle}
+        backgroundColor={colorsConstants.mainColor.background}
+        actionGlyphTint={colorsConstants.mainColor.text}
         titlePressAccessibilityLabel={titlePressAccessibilityLabel}
         titlePressTestID={titlePressTestID}
         rightActions={[

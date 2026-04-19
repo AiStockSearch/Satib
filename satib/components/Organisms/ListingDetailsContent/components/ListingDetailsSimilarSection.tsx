@@ -9,7 +9,7 @@ import { Typography } from '@/components/Typography';
 import { withRuntimeSafeBlock } from '@/core/runtime';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 import type { SimilarListingModel } from '../ListingDetailsContent.types';
 import { useListingDetailsSharedStyles } from './useListingDetailsSharedStyles';
 
@@ -148,7 +148,7 @@ const ListingDetailsSimilarSectionBase = memo(function ListingDetailsSimilarSect
           paddingVertical: vs(14),
         },
         emptyStateText: {
-          color: theme.colors.listingDetailsTextSecondary,
+          color: colorsConstants.footerLink.text,
           fontSize: s(14),
           lineHeight: vs(18),
         },
@@ -171,21 +171,18 @@ const ListingDetailsSimilarSectionBase = memo(function ListingDetailsSimilarSect
         similarImage: {
           width: '100%',
           height: vs(128),
-          backgroundColor: theme.colors.listingDetailsSimilarImagePlaceholder,
+          backgroundColor: colorsConstants.footerLink.background,
         },
         similarPrice: { marginTop: vs(8), 
-          // marginHorizontal: s(8), 
           lineHeight: vs(16),
           fontSize: s(16) },
         similarTitle: { marginTop: vs(4),
-          lineHeight: vs(14),
-          //  marginHorizontal: s(8),
-            fontSize: 14 },
+          lineHeight: vs(20),
+            fontSize: 20 },
         similarLocation: {
           marginTop: vs(4),
           lineHeight: vs(12),
-          // marginHorizontal: s(8),
-          color: theme.colors.listingDetailsTextSecondary,
+          color: colorsConstants.footerLink.text,
           fontSize: s(12),
         },
       }),
@@ -205,7 +202,7 @@ const ListingDetailsSimilarSectionBase = memo(function ListingDetailsSimilarSect
   const outlineTint = theme.colors.favoriteHeartHeaderOutline;
   return (
     <View style={shared.section}>
-      <Typography variant='title' weight='bold'>{similarTitle}</Typography>
+      <Typography variant='title' weight='bold' style={styles.similarTitle}>{similarTitle}</Typography>
       {safeSimilarItems.length === 0 ? (
         <View style={styles.emptyState}>
           <Typography style={styles.emptyStateText}>{emptyMessage}</Typography>

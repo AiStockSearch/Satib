@@ -77,7 +77,7 @@ const ListingDetailsSellerSectionBase = memo(function ListingDetailsSellerSectio
         headerInfo: { gap: vs(6), justifyContent: 'center', flex: 1, flexShrink: 1 },
         sellerNamePressable: { flexShrink: 1 },
         metaRow: { gap: vs(4), flexDirection: 'row', alignItems: 'center' },
-        sellerTitle: { fontSize: s(16), lineHeight: vs(16), color: theme.colors.listingDetailsTextPrimary },
+        sellerTitle: { fontSize: s(16), lineHeight: vs(16), color: colorsConstants.mainColor.text },
         avatarImage: {
           width: vs(44),
           height: vs(44),
@@ -108,7 +108,7 @@ const ListingDetailsSellerSectionBase = memo(function ListingDetailsSellerSectio
           textDecorationLine: 'none',
           color: colorsConstants.footerLink.text,
         },
-        spaceTop8: { fontSize: s(16), lineHeight: vs(16), color: theme.colors.listingDetailsTextPrimary },
+        spaceTop8: { fontSize: s(16), lineHeight: vs(16), color: colorsConstants.mainColor.text },
         spaceTop4: { fontSize: s(14), lineHeight: vs(14), color: colorsConstants.mainColor.text },
         spaceTop2: { fontSize: s(12), lineHeight: vs(12), color: colorsConstants.footerLink.text },
       }),
@@ -150,6 +150,7 @@ const ListingDetailsSellerSectionBase = memo(function ListingDetailsSellerSectio
               {ratingLabel}
             </Typography>
             <ListingDetailsRatingStars filledStars={filledStars} hasRating={hasRating} />
+            <View>
           {reviewsDisabled ? (
             <Typography weight='medium' style={[styles.reviewsLink, styles.reviewsLinkDisabled]}>
               {reviewsLinkLabel} отзывов
@@ -161,6 +162,7 @@ const ListingDetailsSellerSectionBase = memo(function ListingDetailsSellerSectio
               </Typography>
             </Pressable>
           )}
+          </View>
           </View>
         </View>
       </View>

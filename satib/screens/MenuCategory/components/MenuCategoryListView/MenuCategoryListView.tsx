@@ -27,7 +27,6 @@ export const MenuCategoryListView = memo(function MenuCategoryListView({
         rows={item.rows}
         backgroundColor={cardBg}
         borderColor={cardBorder}
-        separatorColor={separatorColor}
         testID='menu-category-block'
       />
     ),

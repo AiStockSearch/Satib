@@ -8,6 +8,7 @@ import { withRuntimeSafeBlock } from '@/core/runtime';
 import type { AppRestyleTheme } from '@/theme';
 import { parseDescriptionSegments, truncateDescriptionSegments } from '@/utils/parseDescriptionSegments';
 import { s, vs } from '@/utils/scale';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 import { useListingDetailsSharedStyles } from '../useListingDetailsSharedStyles';
 import type { ListingDetailsSectionHeaderAction } from '../ListingDetailsSectionHeader';
@@ -51,12 +52,12 @@ const ListingDetailsDescriptionSectionBase = memo(function ListingDetailsDescrip
   const styles = useMemo(
     () =>
       StyleSheet.create({
-        descriptionTitle: { fontSize: s(16), lineHeight: vs(16), color: theme.colors.listingDetailsTextPrimary },
+        descriptionTitle: { fontSize: s(16), lineHeight: vs(16), color: colorsConstants.mainColor.text },
         descriptionBody: { gap: vs(4) },
         description: {
           lineHeight: vs(16),
           fontSize: s(14),
-          color: theme.colors.listingDetailsTextPrimary,
+          color: colorsConstants.mainColor.text,
           letterSpacing: -0.25,
         },
         emptyHint: {
