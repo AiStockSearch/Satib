@@ -16,7 +16,7 @@ export const IMAGE_INSTAGRAM_OVERLAY = require('@/assets/images/icons/Instagram.
 export const FALLBACK_IMAGE = require('@/assets/images/iconSatib.png');
 export const MARKETING_DOWNLOAD_BG = require('@/assets/images/downloadImage.png');
 export const FALLBACK_IMAGE_ADVERTISEMENT = require('@/assets/images/logo-adv.png');
-
+export const IMAGE_HELP = require('@/assets/images/faq.png');
 export const MARKETING_FEATURES_BG = require('@/assets/images/interface.png');
 
 export const MARKETING_ABOUT_BG = require('@/assets/images/values/background.png');

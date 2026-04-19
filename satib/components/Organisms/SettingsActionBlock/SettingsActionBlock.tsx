@@ -19,15 +19,12 @@ export const SettingsActionBlock = memo(function SettingsActionBlock({
   const chevronColor = colors.foregroundSubdued;
 
   const renderRow = useCallback(
-    (row: SettingsActionRowModel, index: number) => {
-      const showSeparator = index < rows.length - 1;
+    (row: SettingsActionRowModel) => {
 
       return (
         <SettingsActionRow
           key={row.id}
           row={row}
-          showSeparator={showSeparator}
-          separatorColor={separatorColor}
           iconColor={iconColor}
           chevronColor={chevronColor}
         />
@@ -38,7 +35,7 @@ export const SettingsActionBlock = memo(function SettingsActionBlock({
 
   return (
     <View style={[styles.block]} testID={testID} accessibilityRole='summary'>
-      {rows.map((row, idx) => renderRow(row, idx))}
+      {rows.map((row, idx:number) => renderRow(row, idx))}
     </View>
   );
 });

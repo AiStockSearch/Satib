@@ -8,7 +8,6 @@ export type MenuBlockModel = {
 export type MenuHomeViewProps = {
   screenBg: string;
   cardBg: string;
-  separatorColor: string;
   cardBorder: string;
   bottomInset: number;
   headerTitle: string;

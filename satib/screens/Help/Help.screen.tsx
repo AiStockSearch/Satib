@@ -1,8 +1,6 @@
-import type { AppRestyleTheme } from '@/theme';
+import { colors as colorsConstants } from '@/constants/Colors';
 import { AppHeader } from '@/wrapper/AppHeader';
-import { useTheme } from '@shopify/restyle';
-import { memo, useMemo } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { memo } from 'react';
 import { HelpViewBlock } from './HelpViewBlock';
 
 export type HelpScreenProps = {
@@ -26,21 +24,13 @@ export const HelpView = memo(function HelpView({
   onPressSupport,
   onPressFaq,
 }: HelpScreenProps) {
-  const theme = useTheme<AppRestyleTheme>();
-  const styles = useMemo(
-    () =>
-      StyleSheet.create({
-        screen: {
-          flex: 1,
-          backgroundColor: theme.colors.backgroundRegular,
-        },
-      }),
-    [theme.colors.backgroundRegular],
-  );
 
   return (
-    <View style={styles.screen}>
-      <AppHeader variant='light' title={title} canGoBack onPressBack={onPressBack} />
+    <>
+      <AppHeader
+        backgroundColor={colorsConstants.mainColor.background}
+        actionGlyphTint={colorsConstants.mainColor.text}
+        title={title} canGoBack onPressBack={onPressBack} />
       <HelpViewBlock
         heading={heading}
         description={description}
@@ -49,6 +39,6 @@ export const HelpView = memo(function HelpView({
         onPressSupport={onPressSupport}
         onPressFaq={onPressFaq}
       />
-    </View>
+    </>
   );
 });

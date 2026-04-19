@@ -10,6 +10,7 @@ import { showBriefHintToast } from '@/components/Molecules/BriefHintToast';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 export type MarketingRequisitesRow = {
   label: string;
@@ -54,7 +55,7 @@ export const MarketingRequisitesBlock = memo(function MarketingRequisitesBlock({
   if (rows.length === 0) {
     return (
       <View style={styles.root} testID={testID}>
-        <Typography variant='heading2' weight='medium' style={[styles.title, { color: colors.foregroundRegular }]}>
+        <Typography variant='heading2' weight='medium' style={[styles.title, { color: colorsConstants.mainColor.text }]}>
           {title}
         </Typography>
 
@@ -81,7 +82,7 @@ export const MarketingRequisitesBlock = memo(function MarketingRequisitesBlock({
 
   return (
     <View style={styles.root} testID={testID}>
-      <Typography variant='heading2' weight='medium' style={[styles.title, { color: colors.foregroundRegular }]}>
+      <Typography variant='heading2' weight='medium' style={[styles.title, { color: colorsConstants.mainColor.text }]}>
         {title}
       </Typography>
 
@@ -92,22 +93,20 @@ export const MarketingRequisitesBlock = memo(function MarketingRequisitesBlock({
             style={[
               styles.row,
               index % 2 === 0
-                ? [styles.rowEven, { backgroundColor: colors.marketingRequisitesRowEven }]
-                : [styles.rowOdd, { backgroundColor: colors.marketingRequisitesRowOdd }],
+                ? [styles.rowEven, { backgroundColor: colorsConstants.mainColor.background }]
+                : [styles.rowOdd, { backgroundColor: colorsConstants.footerLink.background }],
             ]}
           >
             <Typography
-              variant='caption'
-              weight='light'
-              style={[styles.label, { color: colors.marketingRequisitesLabel }]}
+              weight='regular'
+              style={[styles.label, { color: colorsConstants.footerLink.text }]}
             >
               {row.label}
             </Typography>
             <Typography
               onPress={() => onCopyValue(row.value)}
-              variant='caption'
-              weight='regular'
-              style={[styles.value, { color: colors.marketingRequisitesValue }]}
+              weight='medium'
+              style={[styles.value, { color: colorsConstants.mainColor.text }]}
             >
               {row.value}
             </Typography>
@@ -120,10 +119,10 @@ export const MarketingRequisitesBlock = memo(function MarketingRequisitesBlock({
 
 const styles = StyleSheet.create({
   root: {
-    paddingHorizontal: s(16),
     paddingTop: vs(16),
   },
   title: {
+    paddingHorizontal: s(16),
     marginBottom: vs(25),
     fontSize: ms(24),
     lineHeight: vs(28),
@@ -137,7 +136,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     justifyContent: 'space-between',
-    paddingHorizontal: s(12),
+    paddingHorizontal: s(16),
     paddingVertical: vs(10),
     gap: s(8),
   },
@@ -149,11 +148,15 @@ const styles = StyleSheet.create({
   },
   label: {
     flex: 0.3,
+    fontSize: ms(14),
     lineHeight: vs(16),
+    letterSpacing: -0.6,
   },
   value: {
     flex: 0.7,
+    fontSize: ms(14),
     textAlign: 'left',
+    letterSpacing: -0.6,
     lineHeight: vs(16),
   },
 });

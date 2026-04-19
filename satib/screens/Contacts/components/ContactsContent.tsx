@@ -8,7 +8,7 @@ import { LegalFooter } from '@/components/Organisms/LegalFooter';
 import { MarketingContactsBlock } from '@/components/Organisms/Marketing/MarketingContactsBlock';
 import type { AppRestyleTheme } from '@/theme/restyleTheme';
 import { ms, s, vs } from '@/utils/scale';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 import { AppHeader } from '@/wrapper/AppHeader';
 import type { ContactsHandlers, ContactsViewModel } from '../Contacts.types';
 
@@ -26,8 +26,8 @@ export const ContactsContent = memo(function ContactsContent({
   const themed = useMemo(
     () =>
       StyleSheet.create({
-        scrollCanvas: { backgroundColor: '#ffffff' },
-        backButton: { backgroundColor: colors.staticInfoBackButtonBg },
+        scrollCanvas: { backgroundColor: colorsConstants.mainColor.background },
+        backButton: { backgroundColor: colorsConstants.mainColor.background },
       }),
     [colors]
   );
@@ -39,8 +39,8 @@ export const ContactsContent = memo(function ContactsContent({
         goBack={true}
         canGoBack={true}
         onPressBack={onPressBack}
-        backgroundColor='#ffffff'
-        actionGlyphTint='#000000'
+        backgroundColor={colorsConstants.mainColor.background}
+        actionGlyphTint={colorsConstants.mainColor.text}
       />
       <ScrollView
         bounces={false}
@@ -59,15 +59,6 @@ export const ContactsContent = memo(function ContactsContent({
             handlePressRow={onPressContactRow}
           />
         </View>
-
-        {/* <View style={styles.mapWrap}>
-        <MarketingMapBlock
-          caption={vm.mapCaption}
-          testID='contacts-marketing-map'
-          latitude={vm.mapLatitude}
-          longitude={vm.mapLongitude}
-        />
-      </View> */}
 
         <LegalFooter />
       </ScrollView>

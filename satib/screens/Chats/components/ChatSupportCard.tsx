@@ -2,7 +2,7 @@ import React, { memo, useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { LinearGradient } from 'expo-linear-gradient';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
@@ -54,7 +54,7 @@ export const ChatSupportCard = memo(function ChatSupportCard({ title, subtitle, 
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(() => createChatSupportCardStyles(theme.colors), [theme.colors]);
   const gradientColors = useMemo(
-    () => [theme.colors.chatSupportCardGradientStart, theme.colors.chatSupportCardGradientEnd] as const,
+    () => [colorsConstants.linearGradient.start, colorsConstants.linearGradient.end] as const,
     [theme.colors.chatSupportCardGradientEnd, theme.colors.chatSupportCardGradientStart],
   );
 

@@ -6,6 +6,5 @@ export type SettingsActionBlockProps = {
   testID?: string;
   backgroundColor: string;
   borderColor: string;
-  separatorColor: string;
 };
 

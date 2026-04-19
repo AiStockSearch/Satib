@@ -2,7 +2,7 @@ import { useTheme } from '@shopify/restyle';
 import { memo, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
@@ -26,21 +26,24 @@ export const MarketingContactsRow = memo(function MarketingContactsRow({
       StyleSheet.create({
         row: {
           position:'relative',
-          height: vs(54),
+          minHeight: vs(54),
           backgroundColor: colors.mainColor.background,
           borderRadius: ms(16),
           paddingHorizontal: s(16),
           flexDirection: 'row',
           alignItems: 'center',
           justifyContent: 'space-between',
+          gap: s(10),
+          paddingVertical: vs(10),
         },
         rowLabel: {
-          color: colors.footerLink.text,
+          color: colorsConstants.footerLink.text,
           fontSize: ms(12),
           lineHeight: vs(14),
+          letterSpacing: -0.6,
         },
         rowValue: {
-          color: colors.mainColor.text,
+          color: colorsConstants.mainColor.text,
           marginTop: vs(2),
           fontSize: ms(16),
           letterSpacing: -0.6,

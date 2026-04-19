@@ -35,10 +35,18 @@ export const colorsLight = {
   external:{
     text:'#4CB1F3'
   },
+  badge:{
+    backgroundColor:'#6EC684',
+    text:'#FFFFFF'
+  },
   mainColor:{
     background: '#FFFFFF',
     text:'#232325'
-  }
+  },
+  linearGradient: {
+    start: '#F5E0C1',
+    end: '#91CAF2',
+  },
 }
 
 export const colorsDark = {
@@ -47,12 +55,20 @@ export const colorsDark = {
     text: '#8E8E93',
     link: '#98989D',
   },
+  badge:{
+    backgroundColor:'#6EC684',
+    text:'#FFFFFF'
+  },
   external: {
     text: '#5AC8FA',
   },
   mainColor: {
     background: '#1C1C1E',
     text: '#F2F2F7',
+  },
+  linearGradient: {
+    start: '#3F362C',
+    end: '#1F3D54',
   },
 }
 

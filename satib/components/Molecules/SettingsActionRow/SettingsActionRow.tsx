@@ -8,6 +8,7 @@ import { useTheme } from '@shopify/restyle';
 import { AppRestyleTheme } from '@/theme';
 
 import type { SettingsActionRowProps } from './SettingsActionRow.types';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 function toIcon(name: unknown): React.ComponentProps<typeof SymbolView>['name'] {
   return name as React.ComponentProps<typeof SymbolView>['name'];
@@ -21,8 +22,6 @@ function badgeShown(badgeCount: unknown): badgeCount is number {
 
 export const SettingsActionRow = memo(function SettingsActionRow({
   row,
-  separatorColor,
-  showSeparator,
   iconColor,
   chevronColor,
 }: SettingsActionRowProps) {
@@ -41,7 +40,7 @@ export const SettingsActionRow = memo(function SettingsActionRow({
           paddingVertical: ms(6),
           paddingHorizontal: s(10),
           gap: s(4),
-          backgroundColor: rowSurface,
+          backgroundColor: colorsConstants.footerLink.background,
           marginBottom: vs(2),
           borderRadius: ms(10),
         },
@@ -52,30 +51,25 @@ export const SettingsActionRow = memo(function SettingsActionRow({
           minWidth: s(22),
           height: s(22),
           borderRadius: ms(999),
-          backgroundColor: colors.chatUnreadBadgeBg,
+          backgroundColor: colorsConstants.badge.backgroundColor,
           alignItems: 'center',
           justifyContent: 'center',
         },
         badgeLabel: {
-          color: colors.chatUnreadBadgeText,
+          color: colorsConstants.badge.text,
         },
         labelText: {
-          fontSize: ms(15),
-          lineHeight: ms(18),
-          letterSpacing: -0.6,
-          color: primaryText,
+          fontSize: ms(14),
+          lineHeight: ms(16),
+          letterSpacing: 0.6,
+          color: colorsConstants.mainColor.text,
         },
         valueTextThemed: {
           fontSize: ms(14),
           lineHeight: vs(14),
           maxWidth: s(118),
           letterSpacing: -0.6,
-          color: primaryText,
-        },
-        separator: {
-          height: StyleSheet.hairlineWidth,
-          width: '100%',
-          backgroundColor: separatorColor,
+          color: colorsConstants.mainColor.text,
         },
       }),
     [
@@ -83,7 +77,6 @@ export const SettingsActionRow = memo(function SettingsActionRow({
       colors.chatUnreadBadgeText,
       primaryText,
       rowSurface,
-      separatorColor,
     ]
   );
 
@@ -106,14 +99,14 @@ export const SettingsActionRow = memo(function SettingsActionRow({
         )}
 
         <View style={styles.center}>
-          <Typography variant='span' weight='regular' style={stylesThemed.labelText} numberOfLines={1}>
+          <Typography weight='regular' style={stylesThemed.labelText} numberOfLines={1}>
             {row.label}
           </Typography>
         </View>
 
         <View style={styles.right}>
           {row.value && Number(row.value) > 0 ? (
-            <Typography variant='span' weight='medium' style={stylesThemed.valueTextThemed} numberOfLines={1}>
+            <Typography weight='medium' style={stylesThemed.valueTextThemed} numberOfLines={1}>
               {row.value}
             </Typography>
           ) : null}
@@ -125,22 +118,14 @@ export const SettingsActionRow = memo(function SettingsActionRow({
               accessibilityLabel={`${row.label}, ${row.badgeCount}`}
               testID={`settings-badge-${row.id}`}
             >
-              <Typography variant='span' weight='semibold' style={[styles.badgeText, stylesThemed.badgeLabel]}>
+              <Typography weight='semibold' style={[styles.badgeText, stylesThemed.badgeLabel]}>
                 {row.badgeCount}
               </Typography>
             </View>
           ) : null}
-
           <SymbolView name={CHEVRON_RIGHT} size={s(16)} tintColor={chevronTint} />
         </View>
       </Pressable>
-      {showSeparator ? (
-        <View
-          style={stylesThemed.separator}
-          pointerEvents='none'
-          testID={`settings-row-separator-${row.id}`}
-        />
-      ) : null}
     </>
   );
 });
@@ -163,6 +148,7 @@ const styles = StyleSheet.create({
   badgeText: {
     fontSize: ms(14),
     lineHeight: vs(14),
+    paddingHorizontal:vs(6),
     letterSpacing: -0.6,
   },
 });

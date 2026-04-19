@@ -1,12 +1,12 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import React, { useCallback, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 
 import type { AppStackParamList } from '@/navigation/types';
 
-import { POLICY_OFFER_VM, POLICY_PRIVACY_VM, POLICY_TERMS_VM } from './policyViewModels';
 import { PolicyView } from './Policy.screen';
 import type { PolicyHandlers, PolicyViewModel } from './Policy.types';
+import { POLICY_OFFER_VM, POLICY_PRIVACY_VM, POLICY_TERMS_VM } from './policyViewModels';
 
 type Props = NativeStackScreenProps<AppStackParamList, 'Policy'>;
 

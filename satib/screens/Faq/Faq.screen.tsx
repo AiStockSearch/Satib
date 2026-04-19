@@ -10,6 +10,7 @@ import { memo, useCallback, useMemo } from 'react';
 import { Pressable, SectionList, View } from 'react-native';
 import type { FaqItem, FaqSection } from './types';
 import { createStyles } from './createStyles';
+import { colors as colorsConstants } from '@/constants/Colors';
 /* eslint-disable lingui/no-unlocalized-strings */
 
 type FaqViewCopy = {
@@ -17,7 +18,6 @@ type FaqViewCopy = {
   heroTitle: string;
   heroSubtitle: string;
   emptyStateText: string;
-  searchPlaceholder: string;
   supportTitle: string;
   supportDescription: string;
   supportCta: string;
@@ -195,8 +195,11 @@ export const FaqView = memo(function FaqView({
   );
 
   return (
-    <View style={styles.root}>
-      <AppHeader variant='light' title={copy.headerTitle} canGoBack onPressBack={onPressBack} />
+    <>
+      <AppHeader
+        backgroundColor={colorsConstants.mainColor.background}
+        actionGlyphTint={colorsConstants.mainColor.text}
+        title={copy.headerTitle} canGoBack onPressBack={onPressBack} />
 
       <SectionList
         testID='faq-section-list'
@@ -238,6 +241,7 @@ export const FaqView = memo(function FaqView({
           </View>
         }
       />
-    </View>
+    </>
+
   );
 });

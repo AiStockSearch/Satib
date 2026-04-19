@@ -7,6 +7,7 @@ import { memo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 import { MARKETING_CONTACTS_ICONS } from './MarketingContactsBlock.assets';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 export type MarketingContactsBlockProps = {
   title: string;
@@ -32,10 +33,14 @@ export const MarketingContactsBlock = memo(function MarketingContactsBlock({
 }: MarketingContactsBlockProps) {
   return (
     <View style={[styles.root]}>
-      <Typography variant='heading2' weight='bold' style={[styles.title, { color: colors.mainColor.text }]}>
+      <Typography variant='heading2' weight='bold' style={[styles.title, {
+        textAlign: 'center',
+        color: colors.mainColor.text }]}>
         {title}
       </Typography>
-      <Typography variant='body' weight='regular' style={[styles.subtitle, { color: colors.mainColor.text }]}>
+      <Typography variant='body' weight='regular' style={[styles.subtitle, { 
+        paddingHorizontal: s(12),
+        color: colors.mainColor.text }]}>
         {subtitle}
       </Typography>
       <View style={{marginHorizontal: s(16)}}>
@@ -80,7 +85,7 @@ export const MarketingContactsBlock = memo(function MarketingContactsBlock({
 const styles = StyleSheet.create({
   root: {
     marginTop: vs(16),
-    backgroundColor:'#F7F7F7',
+    backgroundColor:colorsConstants.footerLink.background,
     marginHorizontal:ms(16),
     borderRadius:ms(16),
     paddingTop:vs(26),
@@ -93,8 +98,8 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     textAlign: 'center',
-    fontSize: ms(16),
-    lineHeight: vs(18),
+    fontSize: vs(14),
+    lineHeight: vs(16),
     letterSpacing: -0.6,
   },
   list: {

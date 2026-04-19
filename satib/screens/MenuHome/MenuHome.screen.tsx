@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useMemo } from 'react';
+import { memo, useCallback, useMemo } from 'react';
 import type { ListRenderItemInfo } from 'react-native';
 import { StyleSheet, View } from 'react-native';
 
@@ -9,12 +9,12 @@ import { Typography } from '@/components/Typography';
 import { vs } from '@/utils/scale';
 
 import type { MenuBlockModel, MenuHomeViewProps } from './MenuHome.types';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 export const MenuHomeView = memo(function MenuHomeView({
   screenBg,
   cardBg,
   cardBorder,
-  separatorColor,
   bottomInset,
   headerTitle,
   blocks,
@@ -30,11 +30,10 @@ export const MenuHomeView = memo(function MenuHomeView({
         rows={item.rows}
         backgroundColor={cardBg}
         borderColor={cardBorder}
-        separatorColor={separatorColor}
         testID={`menu-block-${item.id}`}
       />
     ),
-    [cardBg, cardBorder, separatorColor]
+    [cardBg, cardBorder]
   );
 
   const styles = useMemo(() => {
@@ -45,6 +44,7 @@ export const MenuHomeView = memo(function MenuHomeView({
       footerWorkHours: {
         marginTop: vs(8),
         textAlign: 'center',
+        color: colorsConstants.footerLink.text,
       },
     });
   }, []);
@@ -61,7 +61,7 @@ export const MenuHomeView = memo(function MenuHomeView({
           flex
           testID='menu-support-call'
         />
-        <Typography variant='t' weight='light' style={styles.footerWorkHours}>
+        <Typography weight='light' style={styles.footerWorkHours}>
           {supportWorkHoursText}
         </Typography>
       </View>

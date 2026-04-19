@@ -1,12 +1,13 @@
 import type { AppRestyleTheme } from '@/theme';
 import { vs, s, ms } from '@/utils/scale';
 import { StyleSheet } from 'react-native';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 export function createStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
     root: {
       flex: 1,
-      backgroundColor: '#FFFFFF',
+      backgroundColor: colorsConstants.mainColor.background,
     },
     listContent: {
       paddingTop: vs(16),
@@ -22,13 +23,13 @@ export function createStyles(colors: AppRestyleTheme['colors']) {
       alignItems: 'center',
     },
     heroTitle: {
-      color: colors.foregroundRegular,
+      color: colorsConstants.mainColor.text,
       fontSize: ms(24),
       lineHeight: vs(30),
       textAlign: 'center',
     },
     heroSubtitle: {
-      color: colors.foregroundSubdued,
+      color: colorsConstants.mainColor.text,
       lineHeight: vs(18),
       textAlign: 'center',
     },
@@ -44,9 +45,9 @@ export function createStyles(colors: AppRestyleTheme['colors']) {
     sectionHeaderCard: {
       minHeight: vs(42),
       borderRadius: s(10),
-      backgroundColor: '#F4F4F4',
+      backgroundColor: colorsConstants.footerLink.background,
       borderWidth: s(1),
-      borderColor: colors.borderSubtle,
+      borderColor: colorsConstants.footerLink.background,
       paddingHorizontal: s(12),
       flexDirection: 'row',
       alignItems: 'center',
@@ -54,8 +55,8 @@ export function createStyles(colors: AppRestyleTheme['colors']) {
       gap: s(10),
     },
     sectionHeaderCardActive: {
-      backgroundColor: '#6EC684',
-      borderColor: '#6EC684',
+      backgroundColor: colorsConstants.badge.backgroundColor,
+      borderColor: colorsConstants.badge.backgroundColor,
     },
     sectionHeaderLead: {
       flexDirection: 'row',
@@ -69,27 +70,27 @@ export function createStyles(colors: AppRestyleTheme['colors']) {
       borderRadius: s(9),
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: colors.figmaBasePrimary,
+      backgroundColor: colorsConstants.mainColor.background,
     },
     sectionHeaderIconCircleActive: {
-      backgroundColor: colors.backgroundRegular,
+      backgroundColor: colorsConstants.mainColor.background,
     },
     sectionHeaderText: {
-      color: '#FFFFFF',
+      color: colorsConstants.mainColor.text,
       fontSize: ms(16),
       lineHeight: vs(18),
     },
     sectionHeaderTextInactive: {
-      color: '#242424',
+      color: colorsConstants.mainColor.text,
     },
     sectionHeaderTextActive: {
-      color: colors.backgroundRegular,
+      color: colorsConstants.mainColor.text,
     },
     sectionChevron: {
-      color: colors.foregroundSubdued,
+      color: colorsConstants.mainColor.text,
     },
     sectionChevronActive: {
-      color: colors.backgroundRegular,
+      color: colorsConstants.mainColor.text,
     },
     faqItem: {
       marginHorizontal: s(6),
@@ -101,10 +102,10 @@ export function createStyles(colors: AppRestyleTheme['colors']) {
     },
     faqItemCard: {
       borderWidth: s(1),
-      backgroundColor: '#ffffff',
+      backgroundColor: colorsConstants.mainColor.background,
       marginHorizontal: s(20),
       borderRadius: s(10),
-      borderColor: colors.borderSubtle,
+      borderColor: colorsConstants.footerLink.background,
     },
     faqQuestionRow: {
       minHeight: vs(26),
@@ -118,13 +119,13 @@ export function createStyles(colors: AppRestyleTheme['colors']) {
       flex: 1,
     },
     faqQuestion: {
-      color: colors.foregroundRegular,
+      color: colorsConstants.mainColor.text,
       lineHeight: vs(18),
       flex: 1,
       fontSize: ms(16),
     },
     faqAnswer: {
-      color: colors.foregroundSubdued,
+      color: colorsConstants.footerLink.text,
       fontSize: ms(14),
       lineHeight: vs(16),
     },
@@ -132,13 +133,13 @@ export function createStyles(colors: AppRestyleTheme['colors']) {
       paddingTop: vs(8),
     },
     faqQuestionChevron: {
-      color: colors.foregroundSubdued,
+      color: colorsConstants.mainColor.text,
       fontSize: ms(16),
       lineHeight: vs(16),
     },
     groupedItemWithDivider: {
       borderBottomWidth: s(1),
-      borderBottomColor: colors.borderSubtle,
+      borderBottomColor: colorsConstants.footerLink.background,
       paddingBottom: vs(18),
     },
     groupedItemLast: {
@@ -146,15 +147,15 @@ export function createStyles(colors: AppRestyleTheme['colors']) {
       paddingBottom: vs(16),
     },
     faqChevronTint: {
-      color: colors.foregroundSubdued,
+      color: colorsConstants.mainColor.text,
     },
     sectionCardGroupedContainer: {
-      backgroundColor: '#ffffff',
+      backgroundColor: colorsConstants.mainColor.background,
       margin: s(4),
       marginHorizontal: s(20),
       borderRadius: s(10),
       borderWidth: s(1),
-      borderColor: colors.borderSubtle,
+      borderColor: colorsConstants.footerLink.background,
     },
     listFooter: {
       marginTop: vs(10),

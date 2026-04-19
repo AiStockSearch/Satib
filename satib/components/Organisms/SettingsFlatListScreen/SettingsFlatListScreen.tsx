@@ -9,6 +9,8 @@ import { SettingsDescriptionText } from '@/components/Molecules/SettingsDescript
 import type { AppRestyleTheme } from '@/theme/restyleTheme';
 import { s, vs } from '@/utils/scale';
 
+import { colors as colorsConstants } from '@/constants/Colors';
+
 import type { SettingsFlatListScreenProps } from './SettingsFlatListScreen.types';
 
 export const SettingsFlatListScreen = memo(function SettingsFlatListScreen({
@@ -77,35 +79,36 @@ export const SettingsFlatListScreen = memo(function SettingsFlatListScreen({
   }, [footerSpacerHeight, listFooterComponent]);
 
   return (
-    <View style={[styles.screen, { backgroundColor: screenBg }]}>
-      <AppHeader variant='light' title={headerTitle} canGoBack onPressBack={onPressBack} />
-
+    <>
+      <AppHeader variant='light' title={headerTitle}
+        backgroundColor={colorsConstants.mainColor.background}
+        actionGlyphTint={colorsConstants.mainColor.text}
+        canGoBack onPressBack={onPressBack} />
       <FlatList
         data={data}
         extraData={i18n.locale}
+        bounces={false}
         keyExtractor={(x) => keyExtractor(x)}
         showsVerticalScrollIndicator={false}
         renderItem={renderItem}
-        contentContainerStyle={[styles.content, { paddingBottom: contentBottomPadding }]}
+        contentContainerStyle={[
+          styles.content, {
+          paddingBottom: contentBottomPadding,
+          flexGrow: 1,
+          backgroundColor: screenBg
+        }]}
         ListHeaderComponent={resolvedListHeaderComponent as ComponentType<FlatListProps<any>> | ReactElement<unknown, string | JSXElementConstructor<any>> | null | undefined}
-        ItemSeparatorComponent={
-          separatorHeight
-            ? () => <View style={{ height: separatorHeight }} />
-            : undefined
-        }
         ListFooterComponent={resolvedListFooterComponent}
       />
-    </View>
+    </>
   );
 });
 
 const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-  },
   content: {
     paddingHorizontal: s(16),
     paddingTop: vs(16),
+    gap: vs(12),
   },
 });
 

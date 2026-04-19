@@ -6,7 +6,8 @@ import { useTheme } from '@shopify/restyle';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useMemo } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
-import helpImage from './image.png';
+import { IMAGE_HELP } from '@/constants/favorites';
+import { colors as colorsConstants } from '@/constants/Colors';
 /* eslint-disable lingui/no-unlocalized-strings */
 
 export type HelpViewProps = {
@@ -27,7 +28,7 @@ export type HelpViewBlockProps = Pick<
 
 const NOOP_HANDLER = () => {};
 
-function createHelpStyles(colors: AppRestyleTheme['colors']) {
+function createHelpStyles() {
   return StyleSheet.create({
     content: {
       paddingHorizontal: s(16),
@@ -36,8 +37,8 @@ function createHelpStyles(colors: AppRestyleTheme['colors']) {
     card: {
       borderRadius: s(12),
       borderWidth: s(1),
-      borderColor: colors.settingsCardBorder,
-      backgroundColor: colors.settingsCardSurface,
+      borderColor: colorsConstants.footerLink.background,
+      backgroundColor: colorsConstants.mainColor.background,
       paddingHorizontal: s(16),
       paddingVertical: vs(20),
       alignItems: 'center',
@@ -53,14 +54,14 @@ function createHelpStyles(colors: AppRestyleTheme['colors']) {
       marginBottom: vs(14),
     },
     heading: {
-      color: colors.figmaTextPrimary,
+      color: colorsConstants.mainColor.text,
       textAlign: 'center',
       fontSize: ms(20),
       lineHeight: vs(26),
     },
     description: {
       marginTop: vs(8),
-      color: colors.figmaTextSecondary,
+      color: colorsConstants.mainColor.text,
       textAlign: 'center',
       fontSize: ms(14),
       lineHeight: vs(16),
@@ -99,21 +100,20 @@ export const HelpViewBlock = ({
   onPressSupport,
   onPressFaq,
 }: HelpViewBlockProps) => {
-  const theme = useTheme<AppRestyleTheme>();
-  const styles = useMemo(() => createHelpStyles(theme.colors), [theme.colors]);
+  const styles = useMemo(() => createHelpStyles(), []);
 
   return (
     <View style={styles.content}>
       <View style={styles.card}>
         <LinearGradient
-          colors={['#F5E0C1', '#91CAF2']}
+          colors={[colorsConstants.linearGradient.start, colorsConstants.linearGradient.end]}
           start={{ x: 0, y: 0.5 }}
           end={{ x: 1, y: 0.5 }}
           style={styles.gradientBackground}
         />
         <View style={styles.cardContent}>
           <View style={styles.iconCircle}>
-            <Image source={helpImage} />
+            <Image source={IMAGE_HELP} />
           </View>
           <Typography weight='semibold' style={styles.heading}>
             {heading}

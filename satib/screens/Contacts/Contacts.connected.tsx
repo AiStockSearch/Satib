@@ -1,12 +1,12 @@
-import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import React, { useCallback, useMemo } from 'react';
-import { useLingui } from '@lingui/react';
 import { t } from '@lingui/macro';
+import { useLingui } from '@lingui/react';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { useCallback, useMemo } from 'react';
 import { Linking } from 'react-native';
 
 import { MARKETING_MAP_DEMO_MOSCOW_CENTER } from '@/components/Organisms/Marketing/MarketingMapBlock/marketingMapPreview.constants';
-import type { AppStackParamList } from '@/navigation/types';
 import { useExternalBrowserFlow } from '@/hooks/useExternalBrowserFlow';
+import type { AppStackParamList } from '@/navigation/types';
 
 import { ContactsView } from './Contacts.screen';
 import type { ContactsHandlers, ContactsViewModel } from './Contacts.types';
