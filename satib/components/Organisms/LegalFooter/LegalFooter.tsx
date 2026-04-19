@@ -11,13 +11,6 @@ import { useNavigationLinks } from './useNavigationLinks';
 import { useCustomText } from './useCustomText';
 import { createLegalFooterStyles } from './createLegalFooterStyles';
 
-export const colors = {
-  footerLink: {
-    background: '#F7F7F7',
-    text: '#969DA3',
-    link: '#969DA3',
-  }
-}
 
 function LegalFooterConnected(props: any) {
   const insets = useSafeAreaInsets();

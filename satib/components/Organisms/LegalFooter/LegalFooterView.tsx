@@ -1,12 +1,11 @@
-import React from 'react';
-import { View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ComponentPressableSocialIcon } from '@/components/ExternalLink';
 import { Typography } from '@/components/Typography';
+import { colors as colorsConstants } from '@/constants/Colors';
 import { NOT_FOUND_FOOTER_LINKS } from '@/constants/NotFoundFooterLinks';
 import { vs } from '@/utils/scale';
+import { View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { createLegalFooterStyles } from './createLegalFooterStyles';
-
 export function LegalFooterView({
   styles, insets, customText, onPressPrivacyPolicy, onPressUserAgreement, onPressPublicOffer, telegramItem, instagramItem,
 }: {
@@ -97,7 +96,7 @@ export function LegalFooterView({
             testID={instagramItem.testID} />
         )}
       </View>
-      <View style={{ height: insets.bottom + vs(30) }} />
+      <View style={{ height: insets.bottom + vs(30), backgroundColor: colorsConstants.footerLink.background }} />
     </View>
   );
 }

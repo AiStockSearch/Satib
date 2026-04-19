@@ -24,8 +24,9 @@ export default {
   },
 } as const;
 
+const colorScheme = 'colorsDark'
 
-export const colors = {
+export const colorsLight = {
   footerLink: {
     background: '#F7F7F7',
     text: '#969DA3',
@@ -39,3 +40,20 @@ export const colors = {
     text:'#232325'
   }
 }
+
+export const colorsDark = {
+  footerLink: {
+    background: '#2C2C2E',
+    text: '#8E8E93',
+    link: '#98989D',
+  },
+  external: {
+    text: '#5AC8FA',
+  },
+  mainColor: {
+    background: '#1C1C1E',
+    text: '#F2F2F7',
+  },
+}
+
+export const colors = {colorsLight, colorsDark}[colorScheme]

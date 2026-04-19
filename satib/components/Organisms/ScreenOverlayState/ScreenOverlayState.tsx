@@ -45,7 +45,6 @@ export const ScreenOverlayState = memo(function ScreenOverlayState({
   copy,
   onRetry,
   overlayBackgroundColor,
-  backAction,
   children,
 }: ScreenOverlayStateProps) {
   const theme = useTheme<AppRestyleTheme>();
@@ -63,7 +62,7 @@ export const ScreenOverlayState = memo(function ScreenOverlayState({
     [],
   );
 
-  if (mode === 'none') return (<>{children}</>);
+  // if (mode === 'none') return (<>{children}</>);
 
   if (mode === 'refreshing') {
     return (

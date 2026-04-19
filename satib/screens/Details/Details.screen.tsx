@@ -1,7 +1,7 @@
 import React, { memo, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 import { ListingDetailsContent } from '@/components/Organisms/ListingDetailsContent';
 import { ListingImagePreviewModal } from '@/components/Organisms/ListingImagePreviewModal';
 import { LegalFooter } from '@/components/Organisms/LegalFooter';
@@ -51,7 +51,7 @@ export const DetailsView = memo(function DetailsView({
   const styles = useMemo(
     () =>
       StyleSheet.create({
-        screen: { flex: 1, backgroundColor: theme.colors.listingDetailsSurface },
+        screen: { flex: 1, backgroundColor: colorsConstants.mainColor.background },
         body: { flex: 1, position: 'relative' },
       }),
     [theme.colors.listingDetailsSurface]

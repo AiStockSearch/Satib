@@ -1,13 +1,12 @@
-import React, { memo, useMemo } from 'react';
-import { FlatList, Pressable, StyleSheet, View, useWindowDimensions, type ImageStyle, type ViewStyle } from 'react-native';
-import { useLingui } from '@lingui/react';
-import { useTheme } from '@shopify/restyle';
 import { AppImage } from '@/components/Molecules/AppImage';
 import { Typography } from '@/components/Typography';
-import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
+import { colors as colorsConstants } from '@/constants/Colors';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
-
+import { useLingui } from '@lingui/react';
+import { useTheme } from '@shopify/restyle';
+import React, { memo, useMemo } from 'react';
+import { FlatList, Pressable, StyleSheet, View, useWindowDimensions, type ImageStyle, type ViewStyle } from 'react-native';
 import type { ListingImageModel } from '../ListingDetailsContent.types';
 import { probeImageUrl } from '../utils';
 
@@ -115,11 +114,13 @@ export const ListingDetailsHeroSection = memo(function ListingDetailsHeroSection
   const styles = useMemo(() => {
     const heroImageCarousel: ViewStyle = {
       width: CAROUSEL_ITEM_WIDTH,
-      height: vs(328),
-      borderRadius: s(8),
+      height: vs(282),
+      borderRadius: s(16),
       marginHorizontal: s(2),
       borderWidth: 1,
-      borderColor: theme.colors.listingDetailsHeroImageBorder,
+      overflow: 'hidden',
+      borderColor: 'transparent',
+      backgroundColor: colorsConstants.mainColor.background,
     };
     const heroImageCompact: ViewStyle = {
       width: compactItemWidth,
