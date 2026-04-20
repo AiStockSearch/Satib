@@ -121,6 +121,7 @@ const AppTextFieldInner = forwardRef(function AppTextFieldInner(
     errorText,
     fakePlaceholder,
     autoFocus,
+    selectTextOnFocus,
     onSubmitEditing,
     onFocus: onFocusProp,
     onBlur: onBlurProp,
@@ -232,6 +233,7 @@ const AppTextFieldInner = forwardRef(function AppTextFieldInner(
   const rightIconName = isSuccess ? ('checkmark.circle.fill' as any) : undefined;
   const isPicker = mode === 'picker' || typeof onPress === 'function';
   const showChevron = mode === 'picker';
+  const resolvedSelectTextOnFocus = selectTextOnFocus ?? !isPicker;
 
   const pressableStyle = (pressed: boolean) => {
     if (fakePlaceholder) return {};
@@ -273,7 +275,7 @@ const AppTextFieldInner = forwardRef(function AppTextFieldInner(
             placeholderTextColor={placeholderTextColor ?? colorsConstants.footerLink.text}
             editable={!isDisabled && !isPicker}
             pointerEvents={isPicker ? 'none' : 'auto'}
-            selectTextOnFocus={!isPicker}
+            selectTextOnFocus={resolvedSelectTextOnFocus}
             autoCorrect={false}
             autoFocus={autoFocus}
             onSubmitEditing={onSubmitEditing}

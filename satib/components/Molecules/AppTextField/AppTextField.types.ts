@@ -38,6 +38,11 @@ export type AppTextFieldProps = {
    */
   errorText?: string;
   autoFocus?: boolean;
+  /**
+   * Контроль выделения текста при получении фокуса.
+   * Если не задано — используется дефолтное поведение компонента.
+   */
+  selectTextOnFocus?: boolean;
   onSubmitEditing?: TextInputProps['onSubmitEditing'];
   onFocus?: TextInputProps['onFocus'];
   onBlur?: TextInputProps['onBlur'];
@@ -58,6 +63,7 @@ export type AppTextFieldProps = {
     | 'placeholder'
     | 'placeholderTextColor'
     | 'autoFocus'
+    | 'selectTextOnFocus'
     | 'onSubmitEditing'
     | 'onFocus'
     | 'onBlur'

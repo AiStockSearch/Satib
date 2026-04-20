@@ -81,6 +81,20 @@ describe('AppTextField', () => {
     expect(getByTestId('name.input').props.editable).toBe(false);
   });
 
+  it('allows overriding selectTextOnFocus', () => {
+    const { getByTestId } = renderField(
+      <AppTextField
+        label='Имя'
+        value='Виктор'
+        onChangeText={() => undefined}
+        testID='name'
+        selectTextOnFocus={false}
+      />
+    );
+
+    expect(getByTestId('name.input').props.selectTextOnFocus).toBe(false);
+  });
+
   it('moves focus to next field on submit (ref focus chain)', () => {
     const focusSpy = jest.spyOn(TextInput.prototype, 'focus');
     const { getByTestId } = renderField(<AppTextFieldFocusChainDemo testID='chain' />);

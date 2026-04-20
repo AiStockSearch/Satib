@@ -7,7 +7,6 @@ import { CtaButton } from '@/components/Molecules/CtaButton';
 import { ModalAppHeader } from '@/components/Molecules/Modal';
 import type { AppRestyleTheme } from '@/theme';
 import { ModalWrapper } from '@/wrapper/Modal';
-import { colors as colorsConstants } from '@/constants/Colors';
 
 import { createActionModalTextInputSheetStyles } from './ActionModalTextInputSheet.styles';
 import type { ActionModalTextInputSheetScreenProps } from './ActionModalTextInputSheet.types';
@@ -52,6 +51,8 @@ export function ActionModalTextInputSheetScreen({
           onChangeText={onChangeText}
           placeholder={placeholder}
           testID={testIDPrefix}
+          autoFocus={visible}
+          selectTextOnFocus={false}
           status={inputStatus}
           errorText={inputErrorText}
           inputProps={{ keyboardType,multiline:true }}
