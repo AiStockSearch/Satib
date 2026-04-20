@@ -7,7 +7,7 @@ import { CtaButton } from '@/components/Molecules/CtaButton';
 import { AppTextField } from '@/components/Molecules/AppTextField';
 import { s, vs } from '@/utils/scale';
 import type { AppRestyleTheme } from '@/theme';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 import type { EditEmailViewProps } from './EditEmail.types';
 
 export const EditEmailView = memo(function EditEmailView({
@@ -39,7 +39,8 @@ export const EditEmailView = memo(function EditEmailView({
   return (
     <View style={[styles.screen, themedStyles.screen]}>
       <AppHeader 
-      variant='light'
+      backgroundColor={colorsConstants.mainColor.background}
+      actionGlyphTint={colorsConstants.mainColor.text} 
       title={title} canGoBack onPressBack={onPressBack} />
 
       <View style={styles.content} testID='edit-email-form'>

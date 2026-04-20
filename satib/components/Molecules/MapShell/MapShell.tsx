@@ -1,5 +1,5 @@
 import { useTheme } from '@shopify/restyle';
-import React, { memo, useMemo } from 'react';
+import React, { memo, useEffect, useMemo, useRef } from 'react';
 import { Platform, View, useColorScheme } from 'react-native';
 import MapView, { Marker as RnmMarker, type MapPressEvent } from 'react-native-maps';
 
@@ -52,6 +52,21 @@ function MapShellInner({
       theme: themeName,
     });
   }
+
+  const rnmMapRef = useRef<MapView | null>(null);
+
+  useEffect(() => {
+    if (resolvedEngine !== 'rnm') return;
+    rnmMapRef.current?.animateToRegion(
+      {
+        latitude,
+        longitude,
+        latitudeDelta: 0.02,
+        longitudeDelta: 0.02,
+      },
+      250,
+    );
+  }, [resolvedEngine, latitude, longitude]);
 
   const mapLayer =
     resolvedEngine === 'osm' ? (
@@ -115,6 +130,7 @@ function MapShellInner({
     ) : (
       <View style={styles.mapLayer} testID={`${testID}-engine-rnm`}>
         <MapView
+          ref={rnmMapRef}
           style={styles.rnmMap}
           initialRegion={{
             latitude,

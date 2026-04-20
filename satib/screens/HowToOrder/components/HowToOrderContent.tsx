@@ -11,7 +11,7 @@ import { HowToOrderStepSection } from './HowToOrderStepSection';
 import { InfoNote } from './InfoNote';
 import { HOME_HEADER_CHROME_BG } from '@/constants/homeHeaderChrome';
 import { AppHeader } from '@/wrapper/AppHeader/AppHeader';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 type HowToOrderContentProps = {
   title: string;
   supportTitle: string;
@@ -33,8 +33,9 @@ export function HowToOrderContent(props: HowToOrderContentProps) {
       title=""
       canGoBack={true}
       onPressBack={props.onPressBack}
-      variant='light'
-      mode='title'
+      backgroundColor={colorsConstants.mainColor.background}
+      actionGlyphTint={colorsConstants.mainColor.text} 
+            mode='title'
       withoutInsets={true}
       rightActions={[
         {

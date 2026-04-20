@@ -10,6 +10,7 @@ import { PublishListingProgressModalScreen } from './components/PublishListingPr
 import { createCreateListingStyles } from './CreateListing.styles';
 import type { CreateListingViewProps } from './CreateListing.types';
 import { renderCreateListingStep } from './steps/renderCreateListingStep';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 export function CreateListingView({
   headerTitle,
@@ -56,7 +57,8 @@ export function CreateListingView({
     <View style={styles.root}>
       <AppHeader
         mode='title'
-        variant='listing'
+        backgroundColor={colorsConstants.mainColor.background}
+        actionGlyphTint={colorsConstants.mainColor.text} 
         title={effectiveHeaderTitle}
         canGoBack
         goBack

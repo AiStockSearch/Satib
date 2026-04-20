@@ -53,6 +53,10 @@ export async function resolveAddressFromLatLng(
       label: osm.label,
       cityName: osm.cityName || undefined,
       regionName: osm.regionName || undefined,
+      districtName: osm.districtName || undefined,
+      postalCode: osm.postalCode || undefined,
+      street: osm.street || undefined,
+      houseNumber: osm.houseNumber || undefined,
       provider: 'osm',
       coordinateOnly: false,
     };

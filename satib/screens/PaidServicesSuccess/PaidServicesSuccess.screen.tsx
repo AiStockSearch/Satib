@@ -8,7 +8,7 @@ import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { s, vs } from '@/utils/scale';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 import type { PaidServicesSuccessViewProps } from './PaidServicesSuccess.types';
 
 export const PaidServicesSuccessView = memo(function PaidServicesSuccessView({
@@ -52,7 +52,10 @@ export const PaidServicesSuccessView = memo(function PaidServicesSuccessView({
 
   return (
     <View style={[styles.root, themed.screen]} testID='paid-services-success-screen'>
-      <AppHeader variant='light' title={title} canGoBack onPressBack={onPressBack} />
+      <AppHeader 
+          backgroundColor={colorsConstants.mainColor.background}
+          actionGlyphTint={colorsConstants.mainColor.text} 
+      title={title} canGoBack onPressBack={onPressBack} />
       <View style={[styles.content, themed.contentPad]}>
         <Typography variant='heading1' style={styles.heading}>
           {headline}

@@ -1,13 +1,12 @@
-import React from 'react';
+import { memo } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 
 import { AppTextField } from '@/components/Molecules/AppTextField/AppTextField';
 import { FilterSelectField } from '@/components/Molecules/FilterSelectField/FilterSelectField';
 
-import type { createListingWizardStep0Styles } from './styles';
-import { Typography } from '@/components/Typography';
 import { CtaButton } from '@/components/Molecules/CtaButton/CtaButton';
-import { useNavigation } from '@react-navigation/native';
+import { Typography } from '@/components/Typography';
+import type { createListingWizardStep0Styles } from './styles';
 
 export type CatalogSelectWizardViewProps = {
   title: string;
@@ -43,13 +42,54 @@ export type CatalogSelectWizardViewProps = {
     retryLabel: string;
     goHomeLabel: string;
     treeLoadErrorDescription: string;
-    navigationHome: () => void;
   };
+  navigationHome: () => void;
 
   styles: ReturnType<typeof createListingWizardStep0Styles>;
 };
 
-export function CatalogSelectWizardView(props: CatalogSelectWizardViewProps) {
+/** Кастомное сравнение: `copy` и колбэки часто меняют ссылку при тех же строках/поведении. */
+function areCatalogSelectWizardViewPropsEqual(
+  prev: CatalogSelectWizardViewProps,
+  next: CatalogSelectWizardViewProps,
+): boolean {
+  if (prev.title !== next.title) return false;
+  if (prev.onChangeTitle !== next.onChangeTitle) return false;
+  if (prev.categoryPrimaryValue !== next.categoryPrimaryValue) return false;
+  if (prev.subcategoryValue !== next.subcategoryValue) return false;
+  if (prev.subcategoryDisabled !== next.subcategoryDisabled) return false;
+  if (prev.showRefineRow !== next.showRefineRow) return false;
+  if (prev.refineValue !== next.refineValue) return false;
+  if (prev.treeLoading !== next.treeLoading) return false;
+  if (prev.hasTreeRoot !== next.hasTreeRoot) return false;
+  if (prev.treeError !== next.treeError) return false;
+  if (prev.onTreeRetry !== next.onTreeRetry) return false;
+  if (prev.titleStatus !== next.titleStatus) return false;
+  if (prev.titleErrorText !== next.titleErrorText) return false;
+  if (prev.charCountText !== next.charCountText) return false;
+  if (prev.onPressCategory !== next.onPressCategory) return false;
+  if (prev.onPressSubcategory !== next.onPressSubcategory) return false;
+  if (prev.onPressRefineCategory !== next.onPressRefineCategory) return false;
+  if (prev.navigationHome !== next.navigationHome) return false;
+  if (prev.styles !== next.styles) return false;
+
+  const pc = prev.copy;
+  const nc = next.copy;
+  if (pc === nc) return true;
+  return (
+    pc.titleLabel === nc.titleLabel &&
+    pc.titlePlaceholder === nc.titlePlaceholder &&
+    pc.categoryRowLabel === nc.categoryRowLabel &&
+    pc.subcategoryRowLabel === nc.subcategoryRowLabel &&
+    pc.subcategoryRowPlaceholder === nc.subcategoryRowPlaceholder &&
+    pc.refineCategoryRowLabel === nc.refineCategoryRowLabel &&
+    pc.retryLabel === nc.retryLabel &&
+    pc.goHomeLabel === nc.goHomeLabel &&
+    pc.treeLoadErrorDescription === nc.treeLoadErrorDescription
+  );
+}
+
+function CatalogSelectWizardViewInner(props: CatalogSelectWizardViewProps) {
   const {
     title,
     onChangeTitle,
@@ -70,7 +110,7 @@ export function CatalogSelectWizardView(props: CatalogSelectWizardViewProps) {
     onPressRefineCategory,
     copy,
     styles,
-    navigationHome
+    navigationHome,
   } = props;
 
   // const navigation = useNavigation<any>();
@@ -126,31 +166,38 @@ export function CatalogSelectWizardView(props: CatalogSelectWizardViewProps) {
       </View>
       {treeError ? (
         <View style={styles.retryBox}>
-          <Typography 
-          variant='t'
-          weight='bold'
-          style={styles.treeErrorDescription}>{copy.treeLoadErrorDescription}</Typography>
+          <Typography
+            variant='t'
+            weight='bold'
+            style={styles.treeErrorDescription}>
+            {copy.treeLoadErrorDescription}
+          </Typography>
           <View style={styles.retryButtonWrap}>
-          <CtaButton
-            label={copy.retryLabel}
-            onPress={onTreeRetry}
-            size="s"
-            flex
-            variant='dangerSubtle'
-            testID="listing-wizard-step-0-tree-retry"
-          />
-          <CtaButton
-            label={copy.goHomeLabel}
-            onPress={navigationHome}
-            size="s"
-            flex
-            variant='linkPrimary'
-            testID="listing-wizard-step-0-tree-go-home"
-          />
+            <CtaButton
+              label={copy.retryLabel}
+              onPress={onTreeRetry}
+              size="s"
+              flex
+              variant='dangerSubtle'
+              testID="listing-wizard-step-0-tree-retry"
+            />
+            <CtaButton
+              label={copy.goHomeLabel}
+              onPress={navigationHome}
+              size="s"
+              flex
+              variant='linkPrimary'
+              testID="listing-wizard-step-0-tree-go-home"
+            />
           </View>
         </View>
       ) : null}
     </View>
   );
 }
+
+export const CatalogSelectWizardView = memo(
+  CatalogSelectWizardViewInner,
+  areCatalogSelectWizardViewPropsEqual,
+);
 

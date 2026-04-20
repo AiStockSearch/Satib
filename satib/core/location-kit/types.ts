@@ -4,6 +4,10 @@ export type LocationAddressParts = {
   label: string;
   cityName?: string;
   regionName?: string;
+  districtName?: string;
+  postalCode?: string;
+  street?: string;
+  houseNumber?: string;
   countryCode?: string;
   provider: LocationAddressProvider;
   /** true только для финального fallback «Точка: lat, lng» (без OSM/Expo/heuristic адреса). */

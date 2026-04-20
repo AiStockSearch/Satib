@@ -17,6 +17,8 @@ export {
 export type { OsmReverseGeocodeCacheEntry } from './resolve/osmReverseCache';
 export { fetchOsmReverseGeocode } from './resolve/osmReverse';
 export type { OsmReverseGeocodeRow, FetchOsmReverseGeocodeOptions } from './resolve/osmReverse';
+export { fetchOsmForwardGeocodeFirst } from './resolve/osmForward';
+export type { OsmForwardGeocodeHit, FetchOsmForwardGeocodeOptions } from './resolve/osmForward';
 export { fetchExpoReverseGeocode } from './resolve/expoReverse';
 export { resolveAddressFromLatLng } from './resolve/reverseGeocodeChain';
 

@@ -105,6 +105,20 @@ jest.mock('../hooks/useListingWizardStep1', () => ({
     onSelectSuggestion: jest.fn(),
     onMapPickCoordinate: jest.fn(),
     onMyLocationPress: jest.fn(),
+    applyManualAddress: jest.fn(),
+    addressForm: {
+      regionName: '',
+      cityName: '',
+      districtName: '',
+      postalCode: '',
+      street: '',
+      houseNumber: '',
+      apartment: '',
+    },
+    submitManualAddressToMap: jest.fn().mockResolvedValue(true),
+    manualAddressMapSubmitLoading: false,
+    manualAddressMapSubmitErrorKey: null,
+    clearManualAddressMapSubmitError: jest.fn(),
   }),
 }));
 

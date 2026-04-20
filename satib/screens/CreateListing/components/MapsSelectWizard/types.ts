@@ -1,4 +1,4 @@
-import type { AddressSearchSuggestion } from '@/features/listing-wizard';
+import type { AddressSearchSuggestion, ListingWizardManualAddressForm } from '@/features/listing-wizard';
 import type React from 'react';
 
 export type MapsSelectWizardMapProps = {
@@ -16,6 +16,20 @@ export type MapsSelectWizardMapProps = {
 export type MapsSelectWizardCopy = {
   searchPlaceholder: string;
   searchAccessibilityLabel: string;
+  addressModalTitle: string;
+  addressModalSubtitle: string;
+  addressFieldPostal: string;
+  addressFieldRegion: string;
+  addressFieldCity: string;
+  addressFieldDistrict: string;
+  addressFieldStreet: string;
+  addressFieldHouse: string;
+  addressModalSubmitLabel: string;
+  addressModalCancelLabel: string;
+  addressModalCloseLabel: string;
+  addressModalGeocodeNotFound: string;
+  addressModalGeocodeEmpty: string;
+  openAddressEditorAccessibilityLabel: string;
 };
 
 export type MapsSelectWizardProps = {
@@ -28,8 +42,13 @@ export type MapsSelectWizardProps = {
   markerLongitude: number | null;
   onMapPickCoordinate: (latitude: number, longitude: number) => void;
   onMyLocationPress: () => void;
+  onApplyManualAddress: (form: ListingWizardManualAddressForm) => void;
+  addressForm: ListingWizardManualAddressForm;
+  onSubmitManualAddressToMap: (form: ListingWizardManualAddressForm) => Promise<boolean>;
+  manualAddressSubmitLoading: boolean;
+  manualAddressSubmitError: string | null;
+  onClearManualAddressMapSubmitError: () => void;
   copy: MapsSelectWizardCopy;
   markerAccessibilityHint: string;
   myLocationAccessibilityLabel: string;
 };
-

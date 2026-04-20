@@ -7,6 +7,10 @@ export type OsmReverseGeocodeRow = {
   label: string;
   cityName: string;
   regionName: string;
+  districtName: string;
+  postalCode: string;
+  street: string;
+  houseNumber: string;
 };
 
 type NominatimReverseJson = {
@@ -19,6 +23,14 @@ type NominatimReverseJson = {
     county?: string;
     state?: string;
     region?: string;
+    city_district?: string;
+    suburb?: string;
+    postcode?: string;
+    road?: string;
+    pedestrian?: string;
+    footway?: string;
+    path?: string;
+    house_number?: string;
   };
 };
 
@@ -79,6 +91,12 @@ export async function fetchOsmReverseGeocode(
       label: normalized,
       cityName: parsed.cityName,
       regionName: parsed.regionName,
+      districtName: normalizeWhitespaceAddress(data.address?.city_district ?? data.address?.suburb ?? ''),
+      postalCode: normalizeWhitespaceAddress(data.address?.postcode ?? ''),
+      street: normalizeWhitespaceAddress(
+        data.address?.road ?? data.address?.pedestrian ?? data.address?.footway ?? data.address?.path ?? '',
+      ),
+      houseNumber: normalizeWhitespaceAddress(data.address?.house_number ?? ''),
     };
     setOsmReverseCacheRow(lat, lng, row, now);
     return row;

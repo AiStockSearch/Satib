@@ -7,6 +7,7 @@ import { CtaButton } from '@/components/Molecules/CtaButton';
 import { ModalAppHeader } from '@/components/Molecules/Modal';
 import type { AppRestyleTheme } from '@/theme';
 import { ModalWrapper } from '@/wrapper/Modal';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 import { createActionModalTextInputSheetStyles } from './ActionModalTextInputSheet.styles';
 import type { ActionModalTextInputSheetScreenProps } from './ActionModalTextInputSheet.types';

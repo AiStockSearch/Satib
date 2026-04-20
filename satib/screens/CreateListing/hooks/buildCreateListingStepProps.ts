@@ -10,7 +10,12 @@ import type { CreateListingCustomText } from './useCreateListingCustomText';
 import type { CreateListingWizardStepProps } from '../CreateListing.types';
 import type { ListingWizardCategoryNode } from '@/features/listing-wizard/domain/category-tree/types';
 import type { PriceContactsWizardMode } from '../components/PriceContactsWizard/types';
-import type { AddressSearchSuggestion, ListingWizardMediaMeta, LocalMediaItemId } from '@/features/listing-wizard';
+import type {
+  AddressSearchSuggestion,
+  ListingWizardManualAddressForm,
+  ListingWizardMediaMeta,
+  LocalMediaItemId,
+} from '@/features/listing-wizard';
 import type { AddVideoResult } from './useListingWizardMedia';
 import type { MediaPolicy } from '../domain/mediaPolicy';
 
@@ -42,6 +47,12 @@ export type BuildCreateListingStepPropsInput = {
     onSelectSuggestion: (v: AddressSearchSuggestion) => void;
     onMapPickCoordinate: (latitude: number, longitude: number) => void;
     onMyLocationPress: () => void;
+    applyManualAddress: (form: ListingWizardManualAddressForm) => void;
+    addressForm: ListingWizardManualAddressForm;
+    submitManualAddressToMap: (form: ListingWizardManualAddressForm) => Promise<boolean>;
+    manualAddressMapSubmitLoading: boolean;
+    manualAddressMapSubmitErrorKey: null | 'empty_query' | 'not_found';
+    clearManualAddressMapSubmitError: () => void;
   };
 
   mediaVm: {
@@ -118,9 +129,34 @@ export function buildCreateListingStepProps(input: BuildCreateListingStepPropsIn
       markerLongitude: draft.location.longitude,
       onMapPickCoordinate: step1Vm.onMapPickCoordinate,
       onMyLocationPress: step1Vm.onMyLocationPress,
+      onApplyManualAddress: step1Vm.applyManualAddress,
+      addressForm: step1Vm.addressForm,
+      onSubmitManualAddressToMap: step1Vm.submitManualAddressToMap,
+      manualAddressSubmitLoading: step1Vm.manualAddressMapSubmitLoading,
+      manualAddressSubmitError:
+        step1Vm.manualAddressMapSubmitErrorKey === 'not_found'
+          ? step1Copy.addressModalGeocodeNotFound
+          : step1Vm.manualAddressMapSubmitErrorKey === 'empty_query'
+            ? step1Copy.addressModalGeocodeEmpty
+            : null,
+      onClearManualAddressMapSubmitError: step1Vm.clearManualAddressMapSubmitError,
       copy: {
         searchPlaceholder: step1Copy.searchPlaceholder,
         searchAccessibilityLabel: step1Copy.searchAccessibilityLabel,
+        addressModalTitle: step1Copy.addressModalTitle,
+        addressModalSubtitle: step1Copy.addressModalSubtitle,
+        addressFieldPostal: step1Copy.addressFieldPostal,
+        addressFieldRegion: step1Copy.addressFieldRegion,
+        addressFieldCity: step1Copy.addressFieldCity,
+        addressFieldDistrict: step1Copy.addressFieldDistrict,
+        addressFieldStreet: step1Copy.addressFieldStreet,
+        addressFieldHouse: step1Copy.addressFieldHouse,
+        addressModalSubmitLabel: step1Copy.addressModalSubmitLabel,
+        addressModalCancelLabel: step1Copy.addressModalCancelLabel,
+        addressModalCloseLabel: step1Copy.addressModalCloseLabel,
+        addressModalGeocodeNotFound: step1Copy.addressModalGeocodeNotFound,
+        addressModalGeocodeEmpty: step1Copy.addressModalGeocodeEmpty,
+        openAddressEditorAccessibilityLabel: step1Copy.openAddressEditorAccessibilityLabel,
       },
       markerAccessibilityHint: step1Copy.markerHint,
       myLocationAccessibilityLabel: step1Copy.myLocationHint,

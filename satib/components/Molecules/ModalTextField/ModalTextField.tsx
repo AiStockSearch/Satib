@@ -1,4 +1,4 @@
-import React, { memo, useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
@@ -24,21 +24,21 @@ function createModalTextFieldStyles(colors: AppRestyleTheme['colors']) {
     },
     label: {
       color: colors.modalTextFieldLabel,
-      fontSize: ms(16),
-      marginTop: vs(20),
+      fontSize: ms(14),
       lineHeight: ms(18),
-      fontWeight: 'regular',
+      fontWeight: '600',
     },
     input: {
-      minHeight: vs(38),
+      minHeight: vs(44),
       borderRadius: ms(10),
       paddingHorizontal: s(14),
-      paddingVertical: 0,
-      fontSize: ms(14),
-      lineHeight: ms(16),
+      paddingVertical: vs(12),
+      fontSize: ms(15),
+      lineHeight: ms(20),
       color: colors.modalTextFieldInputText,
-      paddingBottom: vs(12),
       backgroundColor: colors.modalTextFieldInputBg,
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: colors.borderSubtle,
     },
     textArea: {
       minHeight: vs(120),
@@ -71,7 +71,7 @@ export const ModalTextField = memo(function ModalTextField({
   return (
     <View style={styles.field}>
       {label ? (
-        <Typography weight='regular' style={styles.label}>
+        <Typography weight='semibold' style={styles.label}>
           {label}
         </Typography>
       ) : null}

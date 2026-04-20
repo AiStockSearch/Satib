@@ -11,7 +11,7 @@ import { s, vs } from '@/utils/scale';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { NotificationFeedListRow } from './components/NotificationFeedListRow';
 import type { NotificationsItemModel, NotificationsSectionModel, NotificationsViewProps } from './Notifications.types';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 function buildNotificationsOverlayMode({
   isFeedError,
   isAllEmpty,
@@ -120,8 +120,9 @@ export const NotificationsView = memo(function NotificationsView(props: Notifica
   return (
     <View style={styles.screen}>
       <AppHeader
-        variant='light'
-        title={copy.headerTitle}
+    backgroundColor={colorsConstants.mainColor.background}
+    actionGlyphTint={colorsConstants.mainColor.text} 
+            title={copy.headerTitle}
         canGoBack
         onPressBack={onPressBack}
         backgroundColor={screenBg}

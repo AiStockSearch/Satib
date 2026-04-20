@@ -1,7 +1,7 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { useNavigation, useRoute } from '@react-navigation/native';
+import { useFocusEffect, useNavigation, useRoute } from '@react-navigation/native';
 import type { RouteProp } from '@react-navigation/native';
-import { useEffect, useMemo } from 'react';
+import React, { useCallback, useEffect, useMemo } from 'react';
 
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
 import { clampStepIndex } from '@/features/listing-wizard/model/listingWizardState';
@@ -22,6 +22,7 @@ import type { CreateListingFlowParamList } from './CreateListingFlowParamList';
 import { useCreateListingCustomText } from '../hooks/useCreateListingCustomText';
 import { CREATE_LISTING_FLOW_ROUTER } from './CreateListingFlowRouter';
 import { CreateListingProviders } from './CreateListingProviders';
+import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
 
 const Stack = createNativeStackNavigator<CreateListingFlowParamList>();
 
@@ -41,10 +42,13 @@ function CreateListingFlowCleanupGate() {
 }
 
 function CreateListingFlowWithOptions() {
+
   const route = useRoute<RouteProp<AppStackParamList, 'CreateListing'>>();
   const navigation = useNavigation();
   const copy = useCreateListingCustomText();
   const settings = useSatibRuntimeSettings();
+  const { hideBottomTabs, showBottomTabs } = useBottomTabsVisibility();
+
   const p = route.params;
   const flowMode: 'create' | 'republish' | 'edit' =
     p?.flowMode === 'republish' ? 'republish' : p?.flowMode === 'edit' ? 'edit' : 'create';
@@ -62,6 +66,10 @@ function CreateListingFlowWithOptions() {
     return { stepIndex, draft };
   }, [flowMode, initialStep, needsListItemHydration, republishListItem, settings.market, sourceAdId]);
 
+  React.useEffect(() => {
+    hideBottomTabs();
+  }, []);
+
   useEffect(() => {
     if (!needsListItemHydration) return;
     if (!sourceAdId) return;
@@ -77,8 +85,8 @@ function CreateListingFlowWithOptions() {
   return (
     <CreateListingProviders initialWizardState={initialWizardState} flowMode={flowMode} sourceAdId={sourceAdId}>
       <CreateListingFlowCleanupGate />
-      <Stack.Navigator screenOptions={{ headerShown: false }} initialRouteName={CREATE_LISTING_FLOW_ROUTER.Step0}>
-        <Stack.Screen name={CREATE_LISTING_FLOW_ROUTER.Step0} component={WizardStep0Connected} />
+      <Stack.Navigator screenOptions={{ headerShown: false }} initialRouteName={CREATE_LISTING_FLOW_ROUTER.Step1}>
+        {/* <Stack.Screen name={CREATE_LISTING_FLOW_ROUTER.Step0} component={WizardStep0Connected} /> */}
         <Stack.Screen name={CREATE_LISTING_FLOW_ROUTER.Step1} component={WizardStep1Connected} />
         <Stack.Screen name={CREATE_LISTING_FLOW_ROUTER.Step2} component={WizardStep2Connected} />
         <Stack.Screen name={CREATE_LISTING_FLOW_ROUTER.Step3} component={WizardStep3Connected} />

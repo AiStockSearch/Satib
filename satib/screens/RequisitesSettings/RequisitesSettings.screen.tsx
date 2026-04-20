@@ -6,7 +6,7 @@ import { AppHeader } from '@/wrapper/AppHeader';
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 import type { RequisitesSettingsViewProps } from './RequisitesSettings.types';
 import { RequisitesSettingsForm } from './RequisitesSettingsForm';
 
@@ -53,7 +53,8 @@ export const RequisitesSettingsView = memo(function RequisitesSettingsView({
   return (
     <View style={screenThemed.root}>
       <AppHeader 
-      variant='light'
+     backgroundColor={colorsConstants.mainColor.background}
+     actionGlyphTint={colorsConstants.mainColor.text} 
       title={title} canGoBack onPressBack={onPressBack} />
 
       <KeyboardAvoidingView

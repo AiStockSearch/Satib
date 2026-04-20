@@ -1,13 +1,21 @@
 import { useTheme } from '@shopify/restyle';
-import React, { useCallback, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 
-import type { AppRestyleTheme } from '@/theme';
 import { useListingWizardCategoryPickers } from '@/components/Organisms/ListingWizardCategoryPickers';
 import { splitCategoryBreadcrumbLabel } from '@/features/listing-wizard';
-import { createListingWizardStep0Styles } from './styles';
-import { CatalogSelectWizardView } from './screen';
-import type { CatalogSelectWizardProps } from './types';
+import type { AppRestyleTheme } from '@/theme';
 import { useNavigation } from '@react-navigation/native';
+import { CatalogSelectWizardView } from './screen';
+import { createListingWizardStep0Styles } from './styles';
+import type { CatalogSelectWizardProps } from './types';
+
+const useNavigationActions = () => {
+  const navigation = useNavigation<any>();
+  const navigationHome = useCallback(() => {
+    navigation.navigate('Home');
+  }, [navigation]);
+  return { navigationHome };
+};
 
 export function CatalogSelectWizard(props: CatalogSelectWizardProps) {
   const {
@@ -24,12 +32,17 @@ export function CatalogSelectWizard(props: CatalogSelectWizardProps) {
     titleMinLen,
   } = props;
 
+
+  const { navigationHome } = useNavigationActions();
+
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(() => createListingWizardStep0Styles(theme.colors), [theme.colors]);
 
-  const navigation = useNavigation<any>();
-  const { openCategoryPicker, openSubcategoryPicker, openRefineCategoryPicker } =
-    useListingWizardCategoryPickers();
+  const {
+    openCategoryPicker,
+    openSubcategoryPicker,
+    openRefineCategoryPicker
+  } = useListingWizardCategoryPickers();
 
   const depth = categoryPath.length;
   const breadcrumbSegments = useMemo(
@@ -37,26 +50,59 @@ export function CatalogSelectWizard(props: CatalogSelectWizardProps) {
     [categoryBreadcrumbLabel],
   );
 
-  const categoryPrimaryValue =
-    (categoryPath[0]?.title ?? '') || breadcrumbSegments[0] || copy.subcategoryRowPlaceholder;
-  const subcategoryValue =
-    depth > 1 ? categoryPath[1]!.title : breadcrumbSegments[1] || copy.subcategoryRowPlaceholder;
-  const subcategoryDisabled = depth < 1;
+  // memoize the categoryPrimaryValue, subcategoryValue, subcategoryDisabled, showRefineRow, refineValue
+  // using useMemo
+  // and return them as an object
+  const {
+    categoryPrimaryValue,
+    subcategoryValue,
+    subcategoryDisabled,
+    showRefineRow,
+    refineValue,
+  } = useMemo(() => {
+    const breadcrumbLen = breadcrumbSegments.length;
+    const placeholder = copy.subcategoryRowPlaceholder;
+    const categoryPrimaryValue =
+      [categoryPath[0]?.title ?? '', breadcrumbSegments[0] ?? '', placeholder].find(Boolean) ?? '';
+    const subcategoryValue =
+      depth > 1 ? categoryPath[1]!.title : breadcrumbSegments[1] || placeholder;
+    const subcategoryDisabled = depth < 1;
+    const showRefineRow = depth > 2 || breadcrumbLen > 2;
+    let refineValue = '';
+    if (depth > 2) {
+      refineValue = categoryPath.slice(2).map((s) => s.title).join(' · ');
+    } else if (breadcrumbLen > 2) {
+      refineValue = breadcrumbSegments.slice(2).join(' · ');
+    }
+    return {
+      categoryPrimaryValue,
+      subcategoryValue,
+      subcategoryDisabled,
+      showRefineRow,
+      refineValue,
+    };
+  }, [breadcrumbSegments, categoryPath, copy.subcategoryRowPlaceholder, depth]);
 
-  const showRefineRow = depth > 2 || breadcrumbSegments.length > 2;
-  const refineValue = useMemo(
-    () => {
-      if (depth > 2) return categoryPath.slice(2).map((s) => s.title).join(' · ');
-      if (breadcrumbSegments.length > 2) return breadcrumbSegments.slice(2).join(' · ');
-      return '';
-    },
-    [breadcrumbSegments, categoryPath, depth],
+  // memoize the titleStatus, charCountText, titleErrorText
+  // using useMemo
+  // and return them as an object
+  const { titleStatus, charCountText, titleErrorText } = useMemo(() => {
+    const titleTrim = title.trim();
+    const showMinHint = titleTrim.length > 0 && titleTrim.length < titleMinLen;
+    return {
+      titleStatus: (showMinHint ? 'error' : 'default') as 'default' | 'error',
+      charCountText: `${Math.min(title.length, titleMaxLen)}/${titleMaxLen}`,
+      titleErrorText: showMinHint ? copy.titleMinLengthHint : undefined,
+    };
+  }, [copy.titleMinLengthHint, title, titleMaxLen, titleMinLen]);
+
+  // memoize the onPressRefineCategory
+  // using useMemo
+  // and return it as a function
+  const onPressRefineCategory = useMemo(
+    () => (depth > 1 ? openRefineCategoryPicker : openSubcategoryPicker),
+    [depth, openRefineCategoryPicker, openSubcategoryPicker],
   );
-
-  const titleTrim = title.trim();
-  const showMinHint = titleTrim.length > 0 && titleTrim.length < titleMinLen;
-  const titleStatus = showMinHint ? 'error' : 'default';
-  const charCountText = `${Math.min(title.length, titleMaxLen)}/${titleMaxLen}`;
 
   const onChangeTitle = useCallback(
     (v: string) => {
@@ -64,10 +110,6 @@ export function CatalogSelectWizard(props: CatalogSelectWizardProps) {
     },
     [onTitleChange, titleMaxLen],
   );
-
-  const nnavigationHome = useCallback(() => {
-    navigation.navigate('Home');
-  }, [navigation]);
 
   return (
     <CatalogSelectWizardView
@@ -83,13 +125,13 @@ export function CatalogSelectWizard(props: CatalogSelectWizardProps) {
       treeError={treeError}
       onTreeRetry={onTreeRetry}
       titleStatus={titleStatus}
-      titleErrorText={showMinHint ? copy.titleMinLengthHint : undefined}
+      titleErrorText={titleErrorText}
       charCountText={charCountText}
       onPressCategory={openCategoryPicker}
       onPressSubcategory={openSubcategoryPicker}
-      onPressRefineCategory={depth > 1 ? openRefineCategoryPicker : openSubcategoryPicker}
+      onPressRefineCategory={onPressRefineCategory}
       copy={copy}
-      nnavigationHome={nnavigationHome}
+      navigationHome={navigationHome}
       styles={styles}
     />
   );

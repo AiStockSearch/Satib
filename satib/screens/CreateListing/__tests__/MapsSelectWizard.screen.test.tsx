@@ -39,10 +39,40 @@ function renderStep1(extra: Partial<React.ComponentProps<typeof MapsSelectWizard
         markerLongitude={extra.markerLongitude ?? null}
         onMapPickCoordinate={extra.onMapPickCoordinate ?? jest.fn()}
         onMyLocationPress={extra.onMyLocationPress ?? jest.fn()}
+        onApplyManualAddress={extra.onApplyManualAddress ?? jest.fn()}
+        onSubmitManualAddressToMap={extra.onSubmitManualAddressToMap ?? jest.fn().mockResolvedValue(true)}
+        manualAddressSubmitLoading={extra.manualAddressSubmitLoading ?? false}
+        manualAddressSubmitError={extra.manualAddressSubmitError ?? null}
+        onClearManualAddressMapSubmitError={extra.onClearManualAddressMapSubmitError ?? jest.fn()}
+        addressForm={
+          extra.addressForm ?? {
+            regionName: '',
+            cityName: '',
+            districtName: '',
+            postalCode: '',
+            street: '',
+            houseNumber: '',
+            apartment: '',
+          }
+        }
         copy={
           extra.copy ?? {
             searchPlaceholder: 'Адрес или место',
             searchAccessibilityLabel: 'Поиск адреса',
+            addressModalTitle: 'Адрес',
+            addressModalSubtitle: 'Подсказка',
+            addressFieldPostal: 'Индекс',
+            addressFieldRegion: 'Регион',
+            addressFieldCity: 'Город',
+            addressFieldDistrict: 'Район',
+            addressFieldStreet: 'Улица',
+            addressFieldHouse: 'Дом',
+            addressModalSubmitLabel: 'Сохранить',
+            addressModalCancelLabel: 'Отмена',
+            addressModalCloseLabel: 'Закрыть',
+            addressModalGeocodeNotFound: 'Не найдено',
+            addressModalGeocodeEmpty: 'Пусто',
+            openAddressEditorAccessibilityLabel: 'Открыть',
           }
         }
         markerAccessibilityHint={extra.markerAccessibilityHint ?? 'hint'}

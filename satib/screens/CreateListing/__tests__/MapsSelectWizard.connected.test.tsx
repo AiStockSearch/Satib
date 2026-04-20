@@ -1,7 +1,7 @@
 
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
-import { fireEvent } from '@testing-library/react-native';
+import { act, fireEvent } from '@testing-library/react-native';
 
 import type { AddressSearchSuggestion } from '@/features/listing-wizard';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
@@ -13,7 +13,31 @@ import type { MapsSelectWizardCopy } from '../components/MapsSelectWizard/types'
 const MOCK_COPY: MapsSelectWizardCopy = {
   searchPlaceholder: 'Поиск адреса',
   searchAccessibilityLabel: 'Поле поиска адреса',
+  addressModalTitle: 'Адрес объявления',
+  addressModalSubtitle: 'Точка на карте не меняется.',
+  addressFieldPostal: 'Индекс',
+  addressFieldRegion: 'Регион',
+  addressFieldCity: 'Город',
+  addressFieldDistrict: 'Район',
+  addressFieldStreet: 'Улица',
+  addressFieldHouse: 'Дом',
+  addressModalSubmitLabel: 'Сохранить',
+  addressModalCancelLabel: 'Отмена',
+  addressModalCloseLabel: 'Закрыть',
+  addressModalGeocodeNotFound: 'Не найдено',
+  addressModalGeocodeEmpty: 'Пусто',
+  openAddressEditorAccessibilityLabel: 'Открыть редактор адреса',
 };
+
+const EMPTY_ADDRESS_FORM = {
+  regionName: '',
+  cityName: '',
+  districtName: '',
+  postalCode: '',
+  street: '',
+  houseNumber: '',
+  apartment: '',
+} as const;
 
 const SUGGESTION: AddressSearchSuggestion = {
   id: 's-1',
@@ -32,6 +56,11 @@ function renderStep1(extra: Extra = {}) {
   const onSelectSuggestion = extra.onSelectSuggestion ?? jest.fn();
   const onMapPickCoordinate = extra.onMapPickCoordinate ?? jest.fn();
   const onMyLocationPress = extra.onMyLocationPress ?? jest.fn();
+  const onApplyManualAddress = extra.onApplyManualAddress ?? jest.fn();
+  const onSubmitManualAddressToMap =
+    extra.onSubmitManualAddressToMap ?? jest.fn().mockResolvedValue(true);
+  const onClearManualAddressMapSubmitError = extra.onClearManualAddressMapSubmitError ?? jest.fn();
+  const addressForm = extra.addressForm ?? EMPTY_ADDRESS_FORM;
 
   return renderWithRestyle(
     <LinguiProvider>
@@ -45,6 +74,12 @@ function renderStep1(extra: Extra = {}) {
         markerLongitude={extra.markerLongitude ?? null}
         onMapPickCoordinate={onMapPickCoordinate}
         onMyLocationPress={onMyLocationPress}
+        onApplyManualAddress={onApplyManualAddress}
+        addressForm={addressForm}
+        onSubmitManualAddressToMap={onSubmitManualAddressToMap}
+        manualAddressSubmitLoading={extra.manualAddressSubmitLoading ?? false}
+        manualAddressSubmitError={extra.manualAddressSubmitError ?? null}
+        onClearManualAddressMapSubmitError={onClearManualAddressMapSubmitError}
         copy={extra.copy ?? MOCK_COPY}
         markerAccessibilityHint={extra.markerAccessibilityHint ?? 'Маркер'}
         myLocationAccessibilityLabel={extra.myLocationAccessibilityLabel ?? 'Я здесь'}
@@ -109,6 +144,29 @@ describe('MapsSelectWizard', () => {
     });
     fireEvent.press(getByTestId('listing-wizard-step1-pick-marker'));
     expect(onMapPickCoordinate).toHaveBeenCalledWith(55.7508, 37.617);
+  });
+
+  it('opens address modal and calls onSubmitManualAddressToMap when saving', async () => {
+    const onSubmitManualAddressToMap = jest.fn().mockResolvedValue(true);
+    const { getByTestId } = renderStep1({
+      searchQuery: 'Старый адрес',
+      onSubmitManualAddressToMap,
+      addressForm: { ...EMPTY_ADDRESS_FORM, cityName: 'Москва' },
+    });
+    fireEvent.press(getByTestId('listing-wizard-step1-address-open'));
+    fireEvent.changeText(getByTestId('listing-wizard-step1-address-modal-field-street'), 'Троицкая');
+    await act(async () => {
+      fireEvent.press(getByTestId('listing-wizard-step1-address-modal-save'));
+    });
+    expect(onSubmitManualAddressToMap).toHaveBeenCalledWith({
+      regionName: '',
+      cityName: 'Москва',
+      districtName: '',
+      postalCode: '',
+      street: 'Троицкая',
+      houseNumber: '',
+      apartment: '',
+    });
   });
 });
 

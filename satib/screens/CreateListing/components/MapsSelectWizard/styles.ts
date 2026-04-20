@@ -2,6 +2,7 @@ import { StyleSheet } from 'react-native';
 
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 export function createMapsSelectWizardStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
@@ -16,6 +17,8 @@ export function createMapsSelectWizardStyles(colors: AppRestyleTheme['colors']) 
     },
     searchWrap: {
       zIndex: 2,
+      flexDirection: 'row',
+      gap: s(10),
     },
     suggestionsList: {
       maxHeight: vs(180),
@@ -69,11 +72,11 @@ export function createMapsSelectWizardStyles(colors: AppRestyleTheme['colors']) 
     searchFieldWrap: {
       paddingVertical: vs(10),
       paddingHorizontal: s(10),
-      backgroundColor: colors.mapPickerChromeSurfaceStrong,
+      backgroundColor: colorsConstants.mainColor.background,
       borderRadius: ms(10),
       flex: 1,
       borderWidth: StyleSheet.hairlineWidth,
-      borderColor: colors.mapPickerChromeBorderSubtle,
+      borderColor: colorsConstants.footerLink.text,
     },
     searchInput: {
       flex: 1,
@@ -82,7 +85,44 @@ export function createMapsSelectWizardStyles(colors: AppRestyleTheme['colors']) 
       lineHeight: ms(18),
       padding: 0,
       margin: 0,
-      color: colors.mapPickerTextPrimary,
+      color: colorsConstants.mainColor.text,
+    },
+    addressOpenBtn: {
+      backgroundColor: colorsConstants.mainColor.background,
+      borderColor: colorsConstants.footerLink.text,
+      width: s(44),
+      height: s(44),
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: ms(10),
+      borderWidth: StyleSheet.hairlineWidth,
+    },
+    addressModalCard: {
+      width: '100%',
+      borderRadius: ms(16),
+      paddingHorizontal: s(12),
+      paddingBottom: vs(8),
+      backgroundColor: colors.backgroundSurface,
+    },
+    addressModalSubtitle: {
+      marginTop: vs(4),
+      marginBottom: vs(10),
+      paddingHorizontal: s(4),
+      fontSize: ms(13),
+      lineHeight: ms(19),
+      color: colors.body,
+      opacity: 0.92,
+    },
+    addressModalActions: {
+      gap: vs(10),
+      marginTop: vs(12),
+    },
+    addressModalFieldsScroll: {
+      flexGrow: 0,
+    },
+    addressModalScrollContent: {
+      flexGrow: 1,
+      paddingBottom: vs(8),
     },
   });
 }

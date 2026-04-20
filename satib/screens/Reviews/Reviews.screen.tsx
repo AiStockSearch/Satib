@@ -4,7 +4,7 @@ import { View } from 'react-native';
 
 import type { AppRestyleTheme } from '@/theme';
 import { AppHeader } from '@/wrapper/AppHeader';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 import { ReviewsHubScrollBody } from './components/ReviewsHubScrollBody';
 import { pickReviewsScreenModalsProps, ReviewsScreenModals } from './components/ReviewsScreenModals';
 import { createReviewsScreenStyles } from './Reviews.screen.styles';
@@ -17,11 +17,11 @@ export const ReviewsView = memo(function ReviewsView(props: ReviewsViewProps) {
   return (
     <View style={styles.screen}>
       <AppHeader
-        variant='light'
+        backgroundColor={colorsConstants.mainColor.background}
+        actionGlyphTint={colorsConstants.mainColor.text} 
         title={props.title}
         canGoBack
         onPressBack={props.onPressBack}
-        backgroundColor={theme.colors.settingsScreenCanvas}
       />
 
       <View style={styles.chrome}>

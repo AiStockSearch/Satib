@@ -6,7 +6,7 @@ import { CtaButton } from '@/components/Molecules/CtaButton';
 import { AppTextField } from '@/components/Molecules/AppTextField';
 import { PhoneField } from '@/components/Molecules/PhoneField';
 import { s, vs } from '@/utils/scale';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 import type { EditContactsViewProps } from './EditContacts.types';
 
 export const EditContactsView = memo(function EditContactsView({
@@ -48,7 +48,10 @@ export const EditContactsView = memo(function EditContactsView({
   );
   return (
     <View style={[styles.screen, dynamicStyles.screen]}>
-      <AppHeader variant="light" title={title} canGoBack onPressBack={onPressBack} />
+      <AppHeader 
+          backgroundColor={colorsConstants.mainColor.background}
+          actionGlyphTint={colorsConstants.mainColor.text} 
+      title={title} canGoBack onPressBack={onPressBack} />
 
       <View style={styles.content} testID="edit-contacts-form">
         <AppTextField

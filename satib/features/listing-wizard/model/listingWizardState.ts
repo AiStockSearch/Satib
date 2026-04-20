@@ -23,6 +23,27 @@ export type ListingWizardLocation = {
   cityName?: string;
   /** Регион/область человекочитаемая (не enum). */
   regionName?: string;
+  /** Район города. */
+  districtName?: string;
+  /** Почтовый индекс. */
+  postalCode?: string;
+  /** Улица. */
+  street?: string;
+  /** Дом, корпус, строение. */
+  houseNumber?: string;
+  /** Квартира / офис. */
+  apartment?: string;
+};
+
+/** Значения полей ручного ввода адреса в модалке (все строки, как в форме). */
+export type ListingWizardManualAddressForm = {
+  regionName: string;
+  cityName: string;
+  districtName: string;
+  postalCode: string;
+  street: string;
+  houseNumber: string;
+  apartment: string;
 };
 
 export type ListingWizardPriceOptions = {

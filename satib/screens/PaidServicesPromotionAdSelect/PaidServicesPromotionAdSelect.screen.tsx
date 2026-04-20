@@ -10,7 +10,7 @@ import { PromotionAdSelectCostCalculator } from './components/PromotionAdSelectC
 import { PromotionAdSelectCheckoutFooter } from './components/PromotionAdSelectCheckoutFooter';
 import { PromotionAdSelectHeaderSection } from './components/PromotionAdSelectHeaderSection';
 import { PromotionAdSelectListItem } from './components/PromotionAdSelectListItem';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 // view renders already-localized strings from connected.
 
 export type PaidServicesPromotionAdSelectViewProps = {
@@ -93,7 +93,10 @@ export const PaidServicesPromotionAdSelectView = memo(function PaidServicesPromo
 
   return (
     <View style={[styles.root, customStyles.screen]} testID='paid-services-ad-select-screen'>
-      <AppHeader variant='light' title={copy.title} canGoBack onPressBack={onPressBack} />
+      <AppHeader 
+          backgroundColor={colorsConstants.mainColor.background}
+          actionGlyphTint={colorsConstants.mainColor.text} 
+      title={copy.title} canGoBack onPressBack={onPressBack} />
       <ScrollView style={customStyles.content} testID='paid-services-ad-select-content'>
         <PromotionAdSelectHeaderSection
           stepSubtitle={copy.stepSubtitle}

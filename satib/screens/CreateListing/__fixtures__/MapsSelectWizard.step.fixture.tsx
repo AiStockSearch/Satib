@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
 
-import type { AddressSearchSuggestion } from '@/features/listing-wizard';
+import { composeListingAddressLabel, type AddressSearchSuggestion } from '@/features/listing-wizard';
 
 import { MapsSelectWizard } from '../components/MapsSelectWizard';
 import type { MapsSelectWizardCopy } from '../components/MapsSelectWizard';
@@ -10,6 +10,20 @@ import type { MapsSelectWizardCopy } from '../components/MapsSelectWizard';
 const MOCK_COPY: MapsSelectWizardCopy = {
   searchPlaceholder: 'Улица, район, город…',
   searchAccessibilityLabel: 'Поиск адреса',
+  addressModalTitle: 'Адрес объявления',
+  addressModalSubtitle: 'Точка на карте не меняется, пока вы сами не выберете другое место.',
+  addressFieldPostal: 'Индекс',
+  addressFieldRegion: 'Регион / субъект',
+  addressFieldCity: 'Город',
+  addressFieldDistrict: 'Район',
+  addressFieldStreet: 'Улица',
+  addressFieldHouse: 'Дом, корпус',
+  addressModalSubmitLabel: 'Сохранить адрес',
+  addressModalCancelLabel: 'Отмена',
+  addressModalCloseLabel: 'Закрыть',
+  addressModalGeocodeNotFound: 'Точку не нашли',
+  addressModalGeocodeEmpty: 'Введите адрес',
+  openAddressEditorAccessibilityLabel: 'Открыть полный адрес',
 };
 
 const SUG_TASHKENT: AddressSearchSuggestion = {
@@ -51,6 +65,16 @@ function Step1FixtureShell({
   const [suggestions, setSuggestions] = useState<AddressSearchSuggestion[]>(initialSuggestions);
   const [lat, setLat] = useState<number | null>(markerLatitude);
   const [lon, setLon] = useState<number | null>(markerLongitude);
+  const [addressForm, setAddressForm] = useState({
+    regionName: '',
+    cityName: '',
+    districtName: '',
+    postalCode: '',
+    street: '',
+    houseNumber: '',
+    apartment: '',
+  });
+  const [manualSubmitLoading, setManualSubmitLoading] = useState(false);
 
   return (
     <View style={{ flex: 1 }}>
@@ -72,6 +96,23 @@ function Step1FixtureShell({
           setLon(longitude);
         }}
         onMyLocationPress={() => undefined}
+        addressForm={addressForm}
+        onApplyManualAddress={(form) => {
+          setAddressForm(form);
+          setSearchQuery(composeListingAddressLabel(form));
+        }}
+        onSubmitManualAddressToMap={async (form) => {
+          setManualSubmitLoading(true);
+          setAddressForm(form);
+          setLat(41.311151);
+          setLon(69.279737);
+          setSearchQuery(composeListingAddressLabel(form));
+          setManualSubmitLoading(false);
+          return true;
+        }}
+        manualAddressSubmitLoading={manualSubmitLoading}
+        manualAddressSubmitError={null}
+        onClearManualAddressMapSubmitError={() => undefined}
         copy={MOCK_COPY}
         markerAccessibilityHint='Выбранная точка на карте'
         myLocationAccessibilityLabel='Моё местоположение'

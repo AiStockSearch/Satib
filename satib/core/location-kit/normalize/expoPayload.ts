@@ -4,6 +4,10 @@ export type ExpoReverseGeocodeFields = {
   label: string;
   cityName: string;
   regionName: string;
+  districtName: string;
+  postalCode: string;
+  street: string;
+  houseNumber: string;
   countryCode: string;
 };
 
@@ -30,6 +34,10 @@ export function formatExpoLocationGeocode(address: LocationGeocodedAddress): Exp
     label: deduped.join(', '),
     cityName: String(address.city ?? '').trim(),
     regionName: String(address.region ?? '').trim(),
+    districtName: String(address.district ?? '').trim(),
+    postalCode: String(address.postalCode ?? '').trim(),
+    street: String(address.street ?? '').trim(),
+    houseNumber: String(address.name ?? '').trim(),
     countryCode: String(address.isoCountryCode ?? '').trim().toUpperCase(),
   };
 }

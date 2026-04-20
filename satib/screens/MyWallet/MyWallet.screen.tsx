@@ -10,6 +10,7 @@ import { WalletTopUpMethodSection } from '@/components/Organisms/WalletTopUpMeth
 import type { AppRestyleTheme } from '@/theme';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { s, vs } from '@/utils/scale';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 import type { MyWalletViewProps } from './MyWallet.types';
 
@@ -83,8 +84,12 @@ export const MyWalletView = memo(function MyWalletView({
   return (
     <View style={styles.screen} testID='my-wallet-screen'>
       <AppHeader
-      variant='light'
-      title={headerTitle} canGoBack onPressBack={onPressBack} />
+        title={headerTitle}
+        canGoBack
+        onPressBack={onPressBack}
+        backgroundColor={colorsConstants.mainColor.background}
+        actionGlyphTint={colorsConstants.mainColor.text} 
+        />
 
       <View style={styles.body}>
         <ScrollView

@@ -12,7 +12,7 @@ import { PaidServicesPromotionServicesSection } from '@/components/Organisms/Pai
 import { Typography } from '@/components/Typography';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { vs } from '@/utils/scale';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 import { PaidServicesPromotionStepper } from './components/PaidServicesPromotionStepper';
 import { TopDaysModal } from './components/TopDaysModal';
 import type { PaidServicesPromotionViewProps } from './types';
@@ -89,7 +89,10 @@ export const PaidServicesPromotionView = memo(function PaidServicesPromotionView
 
   return (
     <View style={[styles.root, props.customStyles.screen]} testID='paid-services-promotion-screen'>
-      <AppHeader variant='light' title={props.copy.title} canGoBack onPressBack={props.onPressBack} />
+      <AppHeader 
+          backgroundColor={colorsConstants.mainColor.background}
+          actionGlyphTint={colorsConstants.mainColor.text} 
+      title={props.copy.title} canGoBack onPressBack={props.onPressBack} />
       <View style={styles.body}>
         <ScrollView contentContainerStyle={props.customStyles.scrollContent} showsVerticalScrollIndicator={false}>
           <PaidServicesPromotionStepper

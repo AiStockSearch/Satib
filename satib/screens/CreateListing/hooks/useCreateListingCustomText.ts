@@ -86,6 +86,20 @@ export type CreateListingCustomText = {
     markerHint: string;
     myLocationHint: string;
     mapUnavailableHint: string;
+    addressModalTitle: string;
+    addressModalSubtitle: string;
+    addressFieldPostal: string;
+    addressFieldRegion: string;
+    addressFieldCity: string;
+    addressFieldDistrict: string;
+    addressFieldStreet: string;
+    addressFieldHouse: string;
+    addressModalSubmitLabel: string;
+    addressModalCancelLabel: string;
+    addressModalCloseLabel: string;
+    addressModalGeocodeNotFound: string;
+    addressModalGeocodeEmpty: string;
+    openAddressEditorAccessibilityLabel: string;
   };
   step2: {
     emptyTitle: string;
@@ -405,6 +419,24 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       markerHint: i18n._(t`Выбранная точка на карте`),
       myLocationHint: i18n._(t`Моё местоположение`),
       mapUnavailableHint: i18n._(t`Карта временно недоступна. Используйте поиск адреса.`),
+      addressModalTitle: i18n._(t`Адрес объявления`),
+      addressModalSubtitle: i18n._(
+        t`Заполните поля и нажмите кнопку внизу экрана — мы найдём точку на карте по адресу (OpenStreetMap). При необходимости уточните место перетаскиванием маркера.`,
+      ),
+      addressFieldPostal: i18n._(t`Индекс`),
+      addressFieldRegion: i18n._(t`Регион / субъект`),
+      addressFieldCity: i18n._(t`Город`),
+      addressFieldDistrict: i18n._(t`Район`),
+      addressFieldStreet: i18n._(t`Улица`),
+      addressFieldHouse: i18n._(t`Дом, корпус`),
+      addressModalSubmitLabel: i18n._(t`Показать на карте`),
+      addressModalGeocodeNotFound: i18n._(
+        t`Точку на карте не удалось найти. Уточните город и улицу или выберите место на карте.`,
+      ),
+      addressModalGeocodeEmpty: i18n._(t`Введите хотя бы город или улицу, чтобы найти точку.`),
+      addressModalCancelLabel: i18n._(t`Сбросить`),
+      addressModalCloseLabel: i18n._(t`Закрыть`),
+      openAddressEditorAccessibilityLabel: i18n._(t`Открыть полный адрес для правки`),
     }),
     [i18n, i18n.locale],
   );

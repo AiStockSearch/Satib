@@ -9,7 +9,7 @@ import { ms, s, vs } from '@/utils/scale';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { SvgXml } from 'react-native-svg';
 import type { PaidServicesPackagesViewProps } from './PaidServicesPackages.types';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 
 const svg = `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M9 15.75C12.7279 15.75 15.75 12.7279 15.75 9C15.75 5.27208 12.7279 2.25 9 2.25C5.27208 2.25 2.25 5.27208 2.25 9C2.25 12.7279 5.27208 15.75 9 15.75Z" stroke="#45484B" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round"/>
@@ -40,7 +40,10 @@ export const PaidServicesPackagesView = memo(function PaidServicesPackagesView(p
 
   return (
     <View style={[styles.root, props.customStyles.screen]} testID='paid-services-packages-screen'>
-      <AppHeader variant='light' title={props.copy.title} canGoBack onPressBack={props.onPressBack} />
+      <AppHeader 
+          backgroundColor={colorsConstants.mainColor.background}
+          actionGlyphTint={colorsConstants.mainColor.text} 
+      title={props.copy.title} canGoBack onPressBack={props.onPressBack} />
       <View style={styles.body}>
         <ScrollView style={styles.scroll} contentContainerStyle={props.customStyles.scrollPad} showsVerticalScrollIndicator={false}>
           <Typography weight='semibold' style={styles.sectionTitle}>

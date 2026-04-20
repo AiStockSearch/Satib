@@ -39,6 +39,9 @@ export const colorsLight = {
     backgroundColor:'#6EC684',
     text:'#FFFFFF'
   },
+  dangerPrimary: {
+    text: '#DA3542',
+  },
   mainColor:{
     background: '#FFFFFF',
     text:'#232325'
@@ -59,9 +62,8 @@ export const colorsDark = {
     backgroundColor:'#6EC684',
     text:'#FFFFFF'
   },
-  paymentsTransactionAmount: {
-    positive: '#6EC684',
-    negative: '#98989D',
+  dangerPrimary: {
+    text: '#DA354D',
   },
   external: {
     text: '#5AC8FA',

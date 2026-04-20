@@ -37,7 +37,7 @@ const svg = [`
 </svg>
 `,
   `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M6 12L10 8L6 4" stroke="#8C8C8C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 `]
 
@@ -205,8 +205,8 @@ const AppTextFieldInner = forwardRef(function AppTextFieldInner(
         tintColor: colorsConstants.badge.backgroundColor,
       },
       errorHelperText: {
-        color: colors.dangerPrimary,
-        fontSize: ms(12),
+        color: colorsConstants.dangerPrimary.text,
+        fontSize: ms(13),
         lineHeight: ms(13),
       },
       errorHelperIcon: {
@@ -301,7 +301,7 @@ const AppTextFieldInner = forwardRef(function AppTextFieldInner(
         {isError && errorText ? (
           <View style={base.helperRow} testID={`${testID}.error`}>
             <View style={base.helperIconWrap}>
-              <SvgXml xml={svg[1]} width={14} height={14} />
+              <SvgXml xml={svg[1]} width={16} height={16} color={colorsConstants.dangerPrimary.text} />
             </View>
             <Typography style={themed.errorHelperText}>{errorText}</Typography>
           </View>

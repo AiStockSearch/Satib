@@ -10,7 +10,7 @@ import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 import { AppHeader } from '@/wrapper/AppHeader';
 import type { CategoryFiltersViewProps } from './CategoryFilters.types';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 export const CategoryFiltersView = memo(function CategoryFiltersView({
   vm,
   diagonalOptions,
@@ -159,6 +159,8 @@ export const CategoryFiltersView = memo(function CategoryFiltersView({
       <AppHeader
         title={vm.title}
         mode='title'
+        backgroundColor={colorsConstants.mainColor.background}
+        actionGlyphTint={colorsConstants.mainColor.text} 
         canGoBack={true}
         rightActions={[
           {

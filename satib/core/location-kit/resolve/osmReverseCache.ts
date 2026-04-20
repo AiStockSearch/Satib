@@ -5,6 +5,10 @@ export type OsmReverseGeocodeCacheEntry = {
   label: string;
   cityName: string;
   regionName: string;
+  districtName: string;
+  postalCode: string;
+  street: string;
+  houseNumber: string;
 };
 
 const osmReverseCache = new Map<string, { entry: OsmReverseGeocodeCacheEntry; createdAtMs: number }>();

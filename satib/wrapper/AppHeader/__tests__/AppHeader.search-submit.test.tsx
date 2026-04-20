@@ -8,7 +8,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import { AppRestyleProvider } from '@/theme';
 import { AppHeader } from '@/wrapper/AppHeader/AppHeader';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 const mockInsets = { top: 44, bottom: 0, left: 0, right: 0 };
 
 jest.mock('react-native-safe-area-context', () => ({
@@ -55,6 +55,8 @@ describe('AppHeader search submit', () => {
     renderHeader(
       <AppHeader
         mode='search'
+        backgroundColor={colorsConstants.mainColor.background}
+        actionGlyphTint={colorsConstants.mainColor.text} 
         title='Поиск'
         searchQuery='квартира'
         searchInputTestID='search-input'

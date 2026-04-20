@@ -31,3 +31,16 @@ export function logReverseGeocodeStepFailed(fields: {
 }): void {
   uiLogWarn('locationKit.reverse.step_failed', fields);
 }
+
+const FORWARD_FAIL_MSG_MAX = 160;
+
+export function sanitizeForwardGeocodeFailureMessage(error: unknown): string {
+  if (!(error instanceof Error)) return 'forward_geocode_failed';
+  const m = error.message.replace(/\s+/g, ' ').trim();
+  if (m.length === 0) return 'forward_geocode_failed';
+  return m.length > FORWARD_FAIL_MSG_MAX ? `${m.slice(0, FORWARD_FAIL_MSG_MAX)}…` : m;
+}
+
+export function logForwardGeocodeFailed(fields: { correlationId?: string; message: string }): void {
+  uiLogWarn('locationKit.forward.step_failed', fields);
+}

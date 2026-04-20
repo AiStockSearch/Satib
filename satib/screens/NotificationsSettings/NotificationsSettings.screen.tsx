@@ -12,7 +12,7 @@ import type {
   NotificationsSettingsRow,
   NotificationsSettingsViewProps,
 } from './NotificationsSettings.types';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 export const NotificationsSettingsView = memo(function NotificationsSettingsView({
   descriptionColor,
   headerTitle,
@@ -77,7 +77,10 @@ export const NotificationsSettingsView = memo(function NotificationsSettingsView
 
   return (
     <View style={styles.screen}>
-      <AppHeader variant='light' title={headerTitle} canGoBack onPressBack={onPressBack} />
+      <AppHeader 
+          backgroundColor={colorsConstants.mainColor.background}
+          actionGlyphTint={colorsConstants.mainColor.text} 
+      title={headerTitle} canGoBack onPressBack={onPressBack} />
       <Typography weight='light' style={[styles.description, themedStyles.description]}>
         {description}
       </Typography>
