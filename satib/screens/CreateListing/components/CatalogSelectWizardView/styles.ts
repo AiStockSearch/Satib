@@ -63,7 +63,7 @@ export function createListingWizardStep0Styles(colors: AppRestyleTheme['colors']
     titleInput: {
       minHeight: vs(80),
       color: colorsConstants.mainColor.text,
-      fontSize: ms(16),
+      fontSize: ms(14),
       fontWeight: '500',
       letterSpacing: 0.2,
       lineHeight: ms(18),

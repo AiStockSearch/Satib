@@ -2,6 +2,7 @@ import { StyleSheet } from 'react-native';
 
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 export function createCharacteristicWizardStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
@@ -9,7 +10,7 @@ export function createCharacteristicWizardStyles(colors: AppRestyleTheme['colors
       flex: 1,
       paddingTop: vs(10),
       paddingBottom: vs(12),
-      backgroundColor: colors.listingWizardStep0Canvas,
+      backgroundColor: colorsConstants.mainColor.background,
     },
     list: {
       flex: 1,
@@ -30,12 +31,13 @@ export function createCharacteristicWizardStyles(colors: AppRestyleTheme['colors
     },
     stateTitle: {
       marginBottom: vs(6),
-      color: colors.foregroundRegular,
+      color: colorsConstants.mainColor.text,
       textAlign: 'center',
     },
     stateDescription: {
-      color: colors.foregroundSubdued,
+      color: colorsConstants.footerLink.text,
       textAlign: 'center',
+      paddingHorizontal: s(30),
     },
     retryButtonWrap: {
       marginTop: vs(14),
