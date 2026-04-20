@@ -11,7 +11,7 @@ export function createStyles(colors: AppRestyleTheme['colors']) {
     },
     listContent: {
       paddingTop: vs(16),
-      backgroundColor: colorsConstants.mainColor.background,
+      backgroundColor: colorsConstants.footerLink.background,
     },
     listHeader: {
       paddingHorizontal: s(16),
@@ -46,9 +46,9 @@ export function createStyles(colors: AppRestyleTheme['colors']) {
     sectionHeaderCard: {
       minHeight: vs(42),
       borderRadius: s(10),
-      backgroundColor: colorsConstants.footerLink.background,
+      backgroundColor: colorsConstants.mainColor.background,
       borderWidth: s(1),
-      borderColor: colorsConstants.footerLink.background,
+      borderColor: colorsConstants.mainColor.background,
       paddingHorizontal: s(12),
       flexDirection: 'row',
       alignItems: 'center',
@@ -103,10 +103,10 @@ export function createStyles(colors: AppRestyleTheme['colors']) {
     },
     faqItemCard: {
       borderWidth: s(1),
-      backgroundColor: colorsConstants.footerLink.background,
+      backgroundColor: colorsConstants.mainColor.background,
       marginHorizontal: s(20),
       borderRadius: s(10),
-      borderColor: colorsConstants.footerLink.background,
+      borderColor: colorsConstants.mainColor.background,
     },
     faqQuestionRow: {
       minHeight: vs(26),
@@ -145,18 +145,19 @@ export function createStyles(colors: AppRestyleTheme['colors']) {
     },
     groupedItemLast: {
       borderBottomWidth: 0,
-      paddingBottom: vs(16),
+      paddingBottom: vs(6),
+      backgroundColor: colorsConstants.mainColor.background,
     },
     faqChevronTint: {
       color: colorsConstants.mainColor.text,
     },
     sectionCardGroupedContainer: {
-      backgroundColor: colorsConstants.mainColor.background,
+      backgroundColor: colorsConstants.footerLink.background,
       margin: s(4),
       marginHorizontal: s(20),
       borderRadius: s(10),
       borderWidth: s(1),
-      borderColor: colorsConstants.footerLink.background,
+      borderColor: colorsConstants.footerLink.text,
     },
     listFooter: {
       marginTop: vs(10),

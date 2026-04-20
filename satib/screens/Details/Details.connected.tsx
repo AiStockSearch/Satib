@@ -170,7 +170,12 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
   } | null>(null);
   
   const [blockedSendActionPending, setBlockedSendActionPending] = useState(false);
-  const sellerPhone=detailsQuery.data?.user?.user?.phone??undefined
+  const resolvedSellerPhone = useMemo(() => {
+    const directSellerPhone = (detailsQuery.data?.seller?.phone ?? '').trim();
+    if (directSellerPhone.length > 0) return directSellerPhone;
+    const legacySellerPhone = (detailsQuery.data?.user?.user?.phone ?? '').trim();
+    return legacySellerPhone.length > 0 ? legacySellerPhone : undefined;
+  }, [detailsQuery.data?.seller?.phone, detailsQuery.data?.user?.user?.phone]);
 
   const askSeller = useDetailsAskSellerFlow({
     itemId: safeItemId,
@@ -226,7 +231,7 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
   const handlers = useDetailsListingHandlers({
     itemId: safeItemId,
     vm,
-    sellerPhone: sellerPhone ?? undefined,
+    sellerPhone: resolvedSellerPhone,
     shareListing,
     toggleAllCharacteristics: ui.toggleAllCharacteristics,
     existingChatId: existingChat.existingChatId,
@@ -351,7 +356,7 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
         isFavorite={isFavorite}
         vm={vmWithSimilarFavorites}
         listingChrome={listingChrome}
-        sellerPhone={sellerPhone}
+        sellerPhone={resolvedSellerPhone}
         listingDetailsUiCopy={listingDetailsUiCopy}
         listingMetaLine={listingMetaLine}
         detailsOverlayMode={detailsOverlayMode}
@@ -365,7 +370,7 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
         onPressBack={handlers.onPressBack}
         onPressShare={handlers.onPressShare}
         onPressFavorite={onPressFavorite}
-        onPressCall={detailsQuery.data?.seller.phone?handlers.onPressCall:()=>null}
+        onPressCall={handlers.onPressCall}
         onPressChat={handlers.onPressChat}
         onPressOpenMap={handlers.onPressOpenMap}
         onPressSeller={handlers.onPressSeller}
