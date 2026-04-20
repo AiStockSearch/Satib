@@ -50,7 +50,6 @@ export function HomeView({
         footerSpacer: { height: insets.bottom + vs(30) },
         shell: {
           flex: 1,
-          backgroundColor: colorsConstants.mainColor.background,
         },
         content: {
           flex: 1,
@@ -77,7 +76,7 @@ export function HomeView({
   const overlayMode: ScreenOverlayMode = buildHomeOverlayMode({ isAllEmpty, isInitialLoading, isRefreshing });
 
   return (
-    <View style={[styles.container, dynamicStyles.shell]} testID='home-screen'>
+    <>
       <AppHeader
         mode='search'
         title={headerCopy.searchTitle}
@@ -124,7 +123,7 @@ export function HomeView({
           />
         </ScreenOverlayState>
       </View>
-    </View>
+    </>
   );
 }
 
@@ -133,7 +132,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   listContent: {
-    paddingBottom: vs(28),
+    paddingVertical: vs(18),
   },
   footerWrap: {
     flex: 1,
