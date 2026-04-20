@@ -85,8 +85,8 @@ function CreateListingFlowWithOptions() {
   return (
     <CreateListingProviders initialWizardState={initialWizardState} flowMode={flowMode} sourceAdId={sourceAdId}>
       <CreateListingFlowCleanupGate />
-      <Stack.Navigator screenOptions={{ headerShown: false }} initialRouteName={CREATE_LISTING_FLOW_ROUTER.Step1}>
-        {/* <Stack.Screen name={CREATE_LISTING_FLOW_ROUTER.Step0} component={WizardStep0Connected} /> */}
+      <Stack.Navigator screenOptions={{ headerShown: false }} initialRouteName={CREATE_LISTING_FLOW_ROUTER.Step6}>
+        <Stack.Screen name={CREATE_LISTING_FLOW_ROUTER.Step0} component={WizardStep0Connected} />
         <Stack.Screen name={CREATE_LISTING_FLOW_ROUTER.Step1} component={WizardStep1Connected} />
         <Stack.Screen name={CREATE_LISTING_FLOW_ROUTER.Step2} component={WizardStep2Connected} />
         <Stack.Screen name={CREATE_LISTING_FLOW_ROUTER.Step3} component={WizardStep3Connected} />

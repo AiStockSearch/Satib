@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Dimensions, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
 import type { AppRestyleTheme } from '@/theme';
@@ -69,6 +69,10 @@ export function useModalStyles() {
           paddingHorizontal: ms(10),
           paddingVertical: ms(10),
           backgroundColor: colorsConstants.mainColor.background,
+        },
+        bottomSheetContainer: {
+          borderBottomLeftRadius: 0,
+          borderBottomRightRadius: 0,
         },
         centeredContainer: {
           alignSelf: 'center',

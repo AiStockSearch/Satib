@@ -1,10 +1,9 @@
 import { View } from 'react-native';
-import { useTheme } from '@shopify/restyle';
 
 import { ModalAppHeader, ModalOptionRow, ModalState } from '@/components/Molecules/Modal';
-import type { AppRestyleTheme } from '@/theme';
 import { ModalWrapper } from '@/wrapper/Modal';
 
+import { colors as colorsConstants } from '@/constants/Colors';
 import { advertisementStatusesModalStyles as styles } from './AdvertisementStatusesModal.styles';
 import type { AdvertisementStatusesModalScreenProps } from './AdvertisementStatusesModal.types';
 
@@ -23,7 +22,6 @@ export function AdvertisementStatusesModalScreen({
   onRetry,
   onSelect,
 }: AdvertisementStatusesModalScreenProps) {
-  const theme = useTheme<AppRestyleTheme>();
   const stateKind = isLoading ? 'loading' : errorText ? 'error' : items.length === 0 ? 'empty' : null;
 
   return (
@@ -52,18 +50,18 @@ export function AdvertisementStatusesModalScreen({
                 key={item.id}
                 style={styles.row}
               >
-                <View style={item.id === selectedId ? { backgroundColor: theme.colors.modalRowSelectedWash, borderRadius: 10 } : null}>
-                <ModalOptionRow
-                  item={{
-                    id: item.id,
-                    label: item.label,
-                    ...(item.showCount === false ? {} : { trailingText: String(item.count) }),
-                    leading: { type: 'none' },
-                    suppressZeroCountDisabled: true,
-                  }}
-                  onPress={onSelect}
-                  testID={`advertisement-statuses-modal-option-${item.id}`}
-                />
+                <View style={item.id === selectedId ? { backgroundColor: colorsConstants.footerLink.background, borderRadius: 10 } : null}>
+                  <ModalOptionRow
+                    item={{
+                      id: item.id,
+                      label: item.label,
+                      ...(item.showCount === false ? {} : { trailingText: String(item.count) }),
+                      leading: { type: 'none' },
+                      suppressZeroCountDisabled: true,
+                    }}
+                    onPress={onSelect}
+                    testID={`advertisement-statuses-modal-option-${item.id}`}
+                  />
                 </View>
               </View>
             ))}

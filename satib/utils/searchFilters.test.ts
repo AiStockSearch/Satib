@@ -70,6 +70,19 @@ describe('searchFilters', () => {
     expect(normalized.filters.rating).toEqual({ from: 0, to: 10 });
   });
 
+  it('keeps dynamicAttributes when normalizing payload', () => {
+    const normalized = normalizeFilterPayload(
+      {
+        category: 'Электроника',
+        location: 'Ташкент',
+        dynamicAttributes: { brand: 'samsung' },
+      },
+      'Популярные'
+    );
+
+    expect(normalized.filters.dynamicAttributes).toEqual({ brand: 'samsung' });
+  });
+
   it('returns defaults for empty or legacy string query', () => {
     const defaults = {
       category: 'Моноблоки',

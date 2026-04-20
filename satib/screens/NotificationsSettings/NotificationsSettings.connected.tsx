@@ -1,39 +1,36 @@
-import React, { memo, useCallback, useMemo, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
+import { memo, useCallback, useMemo, useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useTheme } from '@shopify/restyle';
 
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
+import { parseApiError } from '@/api/http/httpError';
 import {
-  usePatchNotificationSettingsMutation,
-  useNotificationSettingsQuery,
-  type NotificationChannelSettingsPatchDto,
+    useNotificationSettingsQuery,
+    usePatchNotificationSettingsMutation,
+    type NotificationChannelSettingsPatchDto,
 } from '@/api/notification';
 import { StatusModal } from '@/components/Modal/StatusModal';
 import { APP_ROUTER } from '@/constants/ROUTER';
-import type { AppRestyleTheme } from '@/theme';
-import { parseApiError } from '@/api/http/httpError';
-import { ConsoleLogger } from '@/core/logger';
-import { uiLogInfo } from '@/core/logger';
+import { ConsoleLogger, uiLogInfo } from '@/core/logger';
 import { useAuth } from '@/navigation/auth/AuthContext';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
-
+import { colors as colorsConstants } from '@/constants/Colors';
+import { useNotificationsSettingsToggles } from './hooks/useNotificationsSettingsToggles';
+import {
+    isNotificationServerChannelId,
+    NOTIFICATION_SERVER_CHANNEL_EMAIL,
+    NOTIFICATION_SERVER_CHANNEL_PUSH,
+    NOTIFICATION_SERVER_CHANNEL_SMS,
+    NOTIFICATIONS_SETTINGS_INITIAL_ITEMS,
+} from './NotificationsSettings.constants';
 import { NotificationsSettingsView } from './NotificationsSettings.screen';
 import type {
-  NotificationsSettingsRow,
-  NotificationsSettingsViewProps,
+    NotificationsSettingsRow,
+    NotificationsSettingsViewProps,
 } from './NotificationsSettings.types';
-import {
-  NOTIFICATION_SERVER_CHANNEL_EMAIL,
-  NOTIFICATION_SERVER_CHANNEL_PUSH,
-  NOTIFICATION_SERVER_CHANNEL_SMS,
-  NOTIFICATIONS_SETTINGS_INITIAL_ITEMS,
-  isNotificationServerChannelId,
-} from './NotificationsSettings.constants';
 import { notificationsSettingsStorage } from './utils/notificationsSettingsStorage';
-import { useNotificationsSettingsToggles } from './hooks/useNotificationsSettingsToggles';
 
 const logger = new ConsoleLogger({
   debugEnabled: Boolean((globalThis as any).__DEV__) && !process.env.JEST_WORKER_ID,
@@ -42,7 +39,6 @@ const logger = new ConsoleLogger({
 
 export const NotificationsSettingsScreen = memo(function NotificationsSettingsScreen() {
   const { i18n } = useLingui();
-  const { colors } = useTheme<AppRestyleTheme>();
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const { isSignedIn } = useAuth();
@@ -218,7 +214,7 @@ export const NotificationsSettingsScreen = memo(function NotificationsSettingsSc
 
   const viewProps = useMemo<NotificationsSettingsViewProps>(
     () => ({
-      descriptionColor: colors.notificationMeta,
+      descriptionColor: colorsConstants.mainColor.text,
       headerTitle: i18n._(t`Настройки уведомлений`),
       description: i18n._(
         t`Каналы доставки синхронизируются с сервером. Категории ниже хранятся только на этом устройстве.`
@@ -228,7 +224,7 @@ export const NotificationsSettingsScreen = memo(function NotificationsSettingsSc
       onPressBack,
       onToggle: onAnyToggle,
     }),
-    [colors.notificationMeta, i18n, insets.bottom, onAnyToggle, onPressBack, rows]
+    [ i18n, insets.bottom, onAnyToggle, onPressBack, rows]
   );
 
   return (

@@ -25,6 +25,7 @@ export const ModalWrapper = ({
   withCenter = false,
   backgroundColor: backgroundColorProp,
   bottomSheet = false,
+  flattenBottomCorners = false,
   useScrollView,
   /** Доп. отступы и подсказки для `useModalChrome()` внутри модалки. */
   modalChrome,
@@ -41,6 +42,7 @@ export const ModalWrapper = ({
   backgroundColor?: string;
   withCenter?: boolean;
   bottomSheet?: boolean;
+  flattenBottomCorners?: boolean;
   useScrollView?: boolean;
   modalChrome?: ModalChromeExtras;
 }) => {
@@ -144,6 +146,7 @@ export const ModalWrapper = ({
                 exiting={FadeOut}
                 style={[
                   styles.container,
+                  flattenBottomCorners && styles.bottomSheetContainer,
                   isCenteredMode && styles.centeredContainer,
                   withCenter && dynamicStyles.centeredModal,
                 ]}
@@ -158,6 +161,7 @@ export const ModalWrapper = ({
               exiting={FadeOut}
               style={[
                 styles.container,
+                flattenBottomCorners && styles.bottomSheetContainer,
                 styles.nonScrollContent,
                 isCenteredMode && styles.centeredContainer,
                 withCenter && dynamicStyles.centeredModal,
@@ -176,7 +180,9 @@ export const ModalWrapper = ({
         <Pressable testID='modal-wrapper-backdrop' style={styles.backdrop} onPress={onClose} />
         <StatusBar barStyle={statusBarBarStyle} />
         {bottomSheet ? (
-          <ModalGestureClose onClose={onClose}>{content}</ModalGestureClose>
+          <ModalGestureClose onClose={onClose} flattenBottomCorners={flattenBottomCorners}>
+            {content}
+          </ModalGestureClose>
         ) : (
           content
         )}

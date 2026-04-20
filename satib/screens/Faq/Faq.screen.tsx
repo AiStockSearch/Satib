@@ -205,43 +205,61 @@ export const FaqView = memo(function FaqView({
         testID='faq-section-list'
         sections={sectionListSections ?? []}
         keyExtractor={keyExtractor}
+        bounces={false}
+        showsVerticalScrollIndicator={false}
         stickySectionHeadersEnabled={false}
         contentContainerStyle={styles.listContent}
         renderItem={renderFaqItem}
         renderSectionHeader={renderSectionHeader}
         renderSectionFooter={renderSectionFooter}
         ListEmptyComponent={
-          <View style={styles.sectionHeaderWrap} testID='faq-empty-state'>
-            <Typography variant='body' style={styles.heroSubtitle}>
-              {copy.emptyStateText}
-            </Typography>
-          </View>
+          <FaqEmptyStateScreen copy={copy} styles={styles} />
         }
         ListHeaderComponent={
-          <View style={styles.listHeader}>
-            <View style={styles.heroWrap}>
-              <Typography variant='heading2' weight='semibold' style={styles.heroTitle}>
-                {copy.heroTitle}
-              </Typography>
-              <Typography variant='body' style={styles.heroSubtitle}>
-                {copy.heroSubtitle}
-              </Typography>
-            </View>
-          </View>
+          <FaqHeaderScreen copy={copy} styles={styles} />
         }
         ListFooterComponent={
-          <View style={styles.listFooter}>
-            <HelpViewBlock
-              heading={copy.supportTitle}
-              description={copy.supportDescription}
-              supportCta={copy.supportCta}
-              onPressSupport={onPressSupportCta}
-            />
-            <LegalFooter />
-          </View>
+          <FaqFooterScreen copy={copy} onPressSupportCta={onPressSupportCta} styles={styles} />
         }
       />
     </>
 
   );
 });
+export const FaqEmptyStateScreen = ({ copy, styles }: { copy: FaqViewCopy, styles: ReturnType<typeof createStyles> }) => {
+  return (
+    <View style={styles.sectionHeaderWrap} testID='faq-empty-state'>
+      <Typography variant='body' style={styles.heroSubtitle}>
+        {copy.emptyStateText}
+      </Typography>
+    </View>
+  )
+}
+
+export const FaqHeaderScreen = ({ copy, styles }: { copy: FaqViewCopy, styles: ReturnType<typeof createStyles> }) => {
+  return (
+    <View style={styles.listHeader}>
+      <View style={styles.heroWrap}>
+        <Typography variant='heading2' weight='semibold' style={styles.heroTitle}>
+          {copy.heroTitle}
+        </Typography>
+        <Typography variant='body' style={styles.heroSubtitle}>
+          {copy.heroSubtitle}
+        </Typography>
+      </View>
+    </View>
+  )
+}
+export const FaqFooterScreen = ({ copy, onPressSupportCta, styles }: { copy: FaqViewCopy, onPressSupportCta: () => void, styles: ReturnType<typeof createStyles> }) => {
+  return (
+    <View style={styles.listFooter}>
+      <HelpViewBlock
+        heading={copy.supportTitle}
+        description={copy.supportDescription}
+        supportCta={copy.supportCta}
+        onPressSupport={onPressSupportCta}
+      />
+      <LegalFooter />
+    </View>
+  )
+}

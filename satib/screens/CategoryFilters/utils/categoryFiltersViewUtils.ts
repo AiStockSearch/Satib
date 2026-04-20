@@ -68,6 +68,7 @@ export type ApplyPayloadInput = {
   mapLat: string;
   mapLng: string;
   mapAddress: string;
+  dynamicAttributes?: Record<string, unknown>;
 };
 
 function canonicalSearchRegionSlug(raw: string | undefined): string | undefined {
@@ -139,5 +140,6 @@ export function buildCategoryFiltersApplyPayload(input: ApplyPayloadInput): Sear
             address: input.mapAddress.trim() || input.selectedLocation,
           }
         : null,
+    dynamicAttributes: input.dynamicAttributes ?? {},
   };
 }

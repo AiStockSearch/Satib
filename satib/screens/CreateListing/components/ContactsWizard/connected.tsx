@@ -1,21 +1,15 @@
-import { useTheme } from '@shopify/restyle';
-import React, { useMemo } from 'react';
 
-import type { AppRestyleTheme } from '@/theme';
-import { createContactsWizardStyles } from './styles';
+import { colors as colorConstants } from '@/constants/Colors';
 import { ContactsWizardView } from './screen';
+import { createContactsWizardStyles } from './styles';
 import type { ContactsWizardProps } from './types';
 
 export function ContactsWizard(props: ContactsWizardProps) {
-  const theme = useTheme<AppRestyleTheme>();
 
-  const styles = useMemo(
-    () =>
+  const styles = 
       createContactsWizardStyles({
-        backgroundCanvas: theme.colors.listingWizardStep0Canvas,
-      }),
-    [theme.colors.listingWizardStep0Canvas],
-  );
+        backgroundCanvas: colorConstants.mainColor.background,
+      })
 
   return <ContactsWizardView {...props} styles={styles} />;
 }

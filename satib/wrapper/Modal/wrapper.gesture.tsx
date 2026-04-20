@@ -10,7 +10,17 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useModalStyles } from './styles';
 
-export const ModalGestureClose = ({ children, onClose }: { children: React.ReactNode; onClose: () => void }) => {
+type ModalGestureCloseProps = {
+  children: React.ReactNode;
+  onClose: () => void;
+  flattenBottomCorners?: boolean;
+};
+
+export const ModalGestureClose = ({
+  children,
+  onClose,
+  flattenBottomCorners = false,
+}: ModalGestureCloseProps) => {
   const styles = useModalStyles();
   const translateY = useSharedValue(0);
   const keyboardHeight = useSharedValue(0);
@@ -73,6 +83,7 @@ export const ModalGestureClose = ({ children, onClose }: { children: React.React
     <Animated.View
       style={[
         styles.container,
+        flattenBottomCorners && styles.bottomSheetContainer,
         state === 'default' ? {
           maxHeight: Dimensions.get('window').height * 0.72,
         } : {

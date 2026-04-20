@@ -1,24 +1,19 @@
+import { ms, s, vs } from '@/utils/scale';
 import { SymbolView } from 'expo-symbols';
-import React, { memo, useEffect, useMemo } from 'react';
+import { memo, useEffect, useMemo } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, {
-  Easing,
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming,
+    Easing,
+    useAnimatedStyle,
+    useSharedValue,
+    withTiming,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-
-import { useTheme } from '@shopify/restyle';
-
-import type { AppRestyleTheme } from '@/theme';
-import { ms, s, vs } from '@/utils/scale';
-
 import { computeFloatingCtaLeft } from './AppBottomTabs.layout';
-import { TAB_ITEMS } from './AppBottomTabs.tabs';
-import type { AppBottomTabsViewProps } from './AppBottomTabs.types';
 import { getBottomTabsPalette } from './AppBottomTabs.palette';
 import { styles } from './AppBottomTabs.styles';
+import { TAB_ITEMS } from './AppBottomTabs.tabs';
+import type { AppBottomTabsViewProps } from './AppBottomTabs.types';
 import { AppBottomTabsTabButton } from './AppBottomTabsTabButton';
 
 export const AppBottomTabsView = memo(function AppBottomTabsView({
@@ -32,7 +27,6 @@ export const AppBottomTabsView = memo(function AppBottomTabsView({
   visible = true,
   testID,
 }: AppBottomTabsViewProps) {
-  const theme = useTheme<AppRestyleTheme>();
   const insets = useSafeAreaInsets();
   const { width: windowWidth } = useWindowDimensions();
 
@@ -55,7 +49,7 @@ export const AppBottomTabsView = memo(function AppBottomTabsView({
     opacity: opacity.value,
   }));
 
-  const palette = useMemo(() => getBottomTabsPalette(theme.colors), [theme.colors]);
+  const palette = useMemo(() => getBottomTabsPalette(), []);
 
   const marginBottom = Math.max(insets.bottom, vs(10));
   const containerSurfaceStyle = useMemo(

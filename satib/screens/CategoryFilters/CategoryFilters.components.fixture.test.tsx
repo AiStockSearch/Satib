@@ -17,6 +17,7 @@ import priceRangeSliderFixtures from '@/components/Molecules/PriceRangeSlider/Pr
 import filterAccordionFixtures from '@/components/Organisms/FilterAccordionBlock/FilterAccordionBlock.fixture';
 import priceFilterBlockFixtures from '@/components/Organisms/PriceFilterBlock/PriceFilterBlock.fixture';
 import processorAccordionFixtures from '@/components/Organisms/ProcessorAccordionBlock/ProcessorAccordionBlock.fixture';
+import { CategoryFiltersDynamicFieldRow } from '@/screens/CategoryFilters/CategoryFilters.itemRenderers';
 
 describe('CategoryFilters component fixtures (Cosmos)', () => {
   it('exports non-empty fixture maps', () => {
@@ -72,5 +73,18 @@ describe('CategoryFilters component fixtures (Cosmos)', () => {
     const { getByTestId } = render(<ExpandedWithSelection />);
     expect(getByTestId('category-filters-cosmos-proc-open-exp-checkbox-0')).toBeTruthy();
     expect(getByTestId('category-filters-cosmos-proc-open-exp-checkbox-1')).toBeTruthy();
+  });
+
+  it('renders dynamic text field row', () => {
+    const onChange = jest.fn();
+    const { getByPlaceholderText } = render(
+      <CategoryFiltersDynamicFieldRow
+        field={{ key: 'model', type: 'text', label: 'Модель' }}
+        value='A54'
+        onChange={onChange}
+      />,
+    );
+
+    expect(getByPlaceholderText('Модель')).toBeTruthy();
   });
 });

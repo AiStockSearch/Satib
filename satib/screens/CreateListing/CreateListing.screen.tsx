@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,7 +10,7 @@ import { PublishListingProgressModalScreen } from './components/PublishListingPr
 import { createCreateListingStyles } from './CreateListing.styles';
 import type { CreateListingViewProps } from './CreateListing.types';
 import { renderCreateListingStep } from './steps/renderCreateListingStep';
-import { colors as colorsConstants } from '@/constants/Colors';
+import { colors as colorConstants } from '@/constants/Colors';
 
 export function CreateListingView({
   headerTitle,
@@ -57,8 +57,8 @@ export function CreateListingView({
     <View style={styles.root}>
       <AppHeader
         mode='title'
-        backgroundColor={colorsConstants.mainColor.background}
-        actionGlyphTint={colorsConstants.mainColor.text} 
+        backgroundColor={colorConstants.mainColor.background}
+        actionGlyphTint={colorConstants.mainColor.text}
         title={effectiveHeaderTitle}
         canGoBack
         goBack

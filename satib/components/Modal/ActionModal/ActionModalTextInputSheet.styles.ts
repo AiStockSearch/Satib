@@ -1,9 +1,8 @@
 import { StyleSheet } from 'react-native';
-
-import type { AppRestyleTheme } from '@/theme';
+import { colors as colorsConstants } from '@/constants/Colors';
 import { ms, s, vs } from '@/utils/scale';
 
-export function createActionModalTextInputSheetStyles(colors: AppRestyleTheme['colors']) {
+export function createActionModalTextInputSheetStyles() {
   return StyleSheet.create({
     card: {
       width: '100%',
@@ -15,7 +14,7 @@ export function createActionModalTextInputSheetStyles(colors: AppRestyleTheme['c
       paddingHorizontal: s(18),
       paddingTop: vs(18),
       paddingBottom: vs(22),
-      backgroundColor: colors.modalSheetCanvasBg,
+      backgroundColor: colorsConstants.mainColor.background,
     },
     inputStyle: {
     },

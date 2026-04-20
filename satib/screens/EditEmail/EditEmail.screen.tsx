@@ -1,15 +1,13 @@
-import React, { memo, useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { useTheme } from '@shopify/restyle';
 
-import { AppHeader } from '@/wrapper/AppHeader';
-import { CtaButton } from '@/components/Molecules/CtaButton';
 import { AppTextField } from '@/components/Molecules/AppTextField';
-import { s, vs } from '@/utils/scale';
-import type { AppRestyleTheme } from '@/theme';
+import { CtaButton } from '@/components/Molecules/CtaButton';
 import { colors as colorsConstants } from '@/constants/Colors';
+import { s, vs } from '@/utils/scale';
+import { AppHeader } from '@/wrapper/AppHeader';
 import type { EditEmailViewProps } from './EditEmail.types';
-
+  
 export const EditEmailView = memo(function EditEmailView({
   title,
   onPressBack,
@@ -25,23 +23,22 @@ export const EditEmailView = memo(function EditEmailView({
   saveDisabled,
   saveLoading,
 }: EditEmailViewProps) {
-  const theme = useTheme<AppRestyleTheme>();
   const themedStyles = useMemo(
     () =>
       StyleSheet.create({
         screen: {
-          backgroundColor: theme.colors.backgroundRegular,
+          backgroundColor: colorsConstants.mainColor.background,
         },
       }),
-    [theme.colors.backgroundRegular],
+    [colorsConstants.mainColor.background],
   );
 
   return (
     <View style={[styles.screen, themedStyles.screen]}>
-      <AppHeader 
-      backgroundColor={colorsConstants.mainColor.background}
-      actionGlyphTint={colorsConstants.mainColor.text} 
-      title={title} canGoBack onPressBack={onPressBack} />
+      <AppHeader
+        backgroundColor={colorsConstants.mainColor.background}
+        actionGlyphTint={colorsConstants.mainColor.text}
+        title={title} canGoBack onPressBack={onPressBack} />
 
       <View style={styles.content} testID='edit-email-form'>
         <AppTextField

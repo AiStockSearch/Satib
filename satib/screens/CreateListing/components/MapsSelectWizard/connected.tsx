@@ -1,5 +1,5 @@
 import type { AddressSearchSuggestion } from '@/features/listing-wizard';
-import { colors as colorsConstants } from '@/constants/Colors';
+import { colors as colorConstants } from '@/constants/Colors';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, vs } from '@/utils/scale';
 import { useLingui } from '@lingui/react';
@@ -127,7 +127,7 @@ export function MapsSelectWizard({
                     xml={ChevronRightSvg}
                     width={ms(24)}
                     height={ms(24)}
-                    color={colorsConstants.mainColor.text}
+                    color={colorConstants.mainColor.text}
                   />
                 </Pressable>
               </View>

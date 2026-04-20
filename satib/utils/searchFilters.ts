@@ -29,6 +29,7 @@ export type SearchFilterPayload = {
     lng: number;
     address: string;
   } | null;
+  dynamicAttributes?: Record<string, unknown>;
 };
 
 export type NormalizedSearchQuery = {
@@ -64,6 +65,7 @@ export type CategoryFiltersInitialValues = {
   mapLat: string;
   mapLng: string;
   mapAddress: string;
+  dynamicAttributes?: Record<string, unknown>;
 };
 
 function arraysEqualSorted(a: string[], b: string[]): boolean {
@@ -194,6 +196,10 @@ export function normalizeFilterPayload(
               address: String((payload.mapPoint as { address?: unknown }).address ?? ''),
             }
           : null,
+      dynamicAttributes:
+        payload.dynamicAttributes && typeof payload.dynamicAttributes === 'object'
+          ? (payload.dynamicAttributes as Record<string, unknown>)
+          : {},
     },
   };
 }
@@ -242,6 +248,10 @@ export function getInitialValuesFromSearchQueries(
     mapLat: filters.mapPoint == null ? defaults.mapLat : String(filters.mapPoint.lat),
     mapLng: filters.mapPoint == null ? defaults.mapLng : String(filters.mapPoint.lng),
     mapAddress: filters.mapPoint?.address ?? defaults.mapAddress,
+    dynamicAttributes:
+      filters.dynamicAttributes && typeof filters.dynamicAttributes === 'object'
+        ? (filters.dynamicAttributes as Record<string, unknown>)
+        : (defaults.dynamicAttributes ?? {}),
   };
 
   return next;

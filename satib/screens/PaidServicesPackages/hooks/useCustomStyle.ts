@@ -1,17 +1,14 @@
-import { useTheme } from '@shopify/restyle';
 import { useMemo } from 'react';
 import { StyleSheet } from 'react-native';
 
-import type { AppRestyleTheme } from '@/theme';
+import { colors as colorsConstants } from '@/constants/Colors';
 import { ms, s, vs } from '@/utils/scale';
 
-export function useCustomStyle(screenBg: string) {
-  const theme = useTheme<AppRestyleTheme>();
-
+export function useCustomStyle() {
   return useMemo(
     () =>
       StyleSheet.create({
-        screen: { backgroundColor: screenBg },
+        screen: { backgroundColor: colorsConstants.mainColor.background },
         termsLink: {
           marginTop: vs(4),
           marginBottom: vs(16),
@@ -21,7 +18,7 @@ export function useCustomStyle(screenBg: string) {
           gap: s(3),
         },
         termsLinkText: {
-          color: theme.colors.foregroundSubdued,
+          color: colorsConstants.external.text,
           fontSize: ms(13),
           lineHeight: vs(16),
         },
@@ -30,6 +27,6 @@ export function useCustomStyle(screenBg: string) {
           paddingBottom: vs(24),
         },
       }),
-    [screenBg, theme.colors]
+    []
   );
 }

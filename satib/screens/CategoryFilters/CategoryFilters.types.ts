@@ -3,12 +3,14 @@ import type { CategoryFiltersInitialValues } from '@/utils/searchFilters';
 import type { ApplyPayloadInput } from '@/screens/CategoryFilters/utils/categoryFiltersViewUtils';
 import type { LocationDistrictOption } from '@/screens/CategoryFilters/utils/categoryFiltersLocationRegions';
 import type { AdsRegionsTreeItemDto } from '@/api/ads/ads.types';
+import type { DynamicFieldSchema } from '@/screens/CategoryFilters/domain/dynamicAttributesSchema';
 
 export type CategoryFiltersFormValues = Omit<ApplyPayloadInput, 'selectedCategory'> & {
   categoryPath: ListingWizardCategorySegment[];
   categoryLegacyDisplay: string;
   locationCountryId: string;
   locationDistrictId: string;
+  dynamicAttributes: Record<string, unknown>;
   /** Список для строки «Район» и модалки (статика RU/KZ + API для UZ/TJ). */
   locationDistrictRows: LocationDistrictOption[];
 };
@@ -58,6 +60,7 @@ export type CategoryFiltersViewProps = {
   vm: CategoryFiltersViewModel;
   diagonalOptions: string[];
   values: CategoryFiltersFormValues;
+  effectiveSchema: DynamicFieldSchema[];
   isDiagonalExpanded: boolean;
   isRatingExpanded: boolean;
   isManufacturerExpanded: boolean;
@@ -84,6 +87,8 @@ export type CategoryFiltersViewProps = {
   onSetRatingFrom: (value: string) => void;
   onSetRatingTo: (value: string) => void;
   onSetExchangeEnabled: (value: boolean) => void;
+  onSetDynamicAttribute: (fieldKey: string, value: unknown) => void;
+  onOpenDynamicAttributeModal: (fieldKey: string) => void;
   onClose: () => void;
   onApply: () => void;
   onClear: () => void;
@@ -99,6 +104,7 @@ export type CategoryFiltersSlotBlockedReason = 'need_category' | 'need_depth';
 
 export type CategoryFiltersWrapperProps = {
   vm: CategoryFiltersViewModel;
+  locale: string;
   categoryTreeRoot: ListingWizardCategoryNode | null;
   categoryTreeLoading: boolean;
   categoryTreeError: boolean;

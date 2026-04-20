@@ -2,15 +2,10 @@ import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import { SymbolView } from 'expo-symbols';
 import React, { memo, useMemo } from 'react';
-import { useTheme } from '@shopify/restyle';
-
-import type { AppRestyleTheme } from '@/theme';
-
 import { SortingModalConnected } from '../SortingModal/SortingModal.connected';
 import type { SortingOptionItem } from '../SortingModal/SortingModal.types';
-
-import type { AdvertisementSortModalProps } from './AdvertisementSortModal.types';
 import { createAdvertisementSortModalStyles } from './AdvertisementSortModal.styles';
+import type { AdvertisementSortModalProps } from './AdvertisementSortModal.types';
 
 type SymbolViewName = React.ComponentProps<typeof SymbolView>['name'];
 
@@ -29,6 +24,7 @@ function getOptionIconName(optionId: string): SymbolViewName {
   }
 }
 
+import { colors as colorsConstants } from '@/constants/Colors';
 export const AdvertisementSortModalConnected = memo(function AdvertisementSortModalConnected({
   visible,
   options,
@@ -38,9 +34,8 @@ export const AdvertisementSortModalConnected = memo(function AdvertisementSortMo
   testIDPrefix = 'advertisement-sort-modal',
 }: AdvertisementSortModalProps) {
   const { i18n } = useLingui();
-  const theme = useTheme<AppRestyleTheme>();
-  const styles = useMemo(() => createAdvertisementSortModalStyles(theme.colors), [theme.colors]);
-  const iconTint = theme.colors.advertisementListItemTitleAccent;
+  const styles = createAdvertisementSortModalStyles()
+  const iconTint = colorsConstants.external.text;
 
   const sortingOptions = useMemo<SortingOptionItem[]>(
     () =>

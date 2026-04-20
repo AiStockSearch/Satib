@@ -2,7 +2,7 @@ import { StyleSheet } from 'react-native';
 
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
-import { colors as colorsConstants } from '@/constants/Colors';
+import { colors as colorConstants } from '@/constants/Colors';
 
 export function createMapsSelectWizardStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
@@ -72,11 +72,11 @@ export function createMapsSelectWizardStyles(colors: AppRestyleTheme['colors']) 
     searchFieldWrap: {
       paddingVertical: vs(10),
       paddingHorizontal: s(10),
-      backgroundColor: colorsConstants.mainColor.background,
+      backgroundColor: colorConstants.mainColor.background,
       borderRadius: ms(10),
       flex: 1,
       borderWidth: StyleSheet.hairlineWidth,
-      borderColor: colorsConstants.footerLink.text,
+      borderColor: colorConstants.footerLink.text,
     },
     searchInput: {
       flex: 1,
@@ -85,11 +85,11 @@ export function createMapsSelectWizardStyles(colors: AppRestyleTheme['colors']) 
       lineHeight: ms(18),
       padding: 0,
       margin: 0,
-      color: colorsConstants.mainColor.text,
+      color: colorConstants.mainColor.text,
     },
     addressOpenBtn: {
-      backgroundColor: colorsConstants.mainColor.background,
-      borderColor: colorsConstants.footerLink.text,
+      backgroundColor: colorConstants.mainColor.background,
+      borderColor: colorConstants.footerLink.text,
       width: s(44),
       height: s(44),
       alignItems: 'center',

@@ -1,9 +1,10 @@
-import React, { memo, useMemo } from 'react';
-import { Modal, Pressable, StyleSheet } from 'react-native';
 import { useTheme } from '@shopify/restyle';
+import { memo, useMemo } from 'react';
+import { Modal, Pressable, StyleSheet } from 'react-native';
 
-import type { AppRestyleTheme } from '@/theme';
 import { Typography } from '@/components/Typography';
+import { colors as colorsConstants } from '@/constants/Colors';
+import type { AppRestyleTheme } from '@/theme';
 import { ms, s } from '@/utils/scale';
 
 import type { MediaSourcePickerModalProps } from './MediaSourcePickerModal.types';
@@ -28,28 +29,32 @@ export const MediaSourcePickerModal = memo(function MediaSourcePickerModal({
           flex: 1,
           justifyContent: 'center',
           alignItems: 'center',
-          backgroundColor: colors.avatarUploadPickerBackdrop,
+          backgroundColor: colorsConstants.avatarUploadPickerBackdrop,
         },
         card: {
           width: '92%',
           borderRadius: ms(18),
           padding: s(12),
           gap: s(8),
-          backgroundColor: colors.avatarUploadPickerCard,
+          backgroundColor: colorsConstants.footerLink.background,
+          borderWidth: 1,
+          borderColor: colorsConstants.mainColor.background,
         },
         closeRow: {
           alignSelf: 'flex-end',
           paddingVertical: s(4),
         },
         closeText: {
-          color: colors.avatarUploadPickerLink,
+          color: colorsConstants.external.text,
+          fontSize: ms(14),
+          lineHeight: ms(16),
         },
         action: {
           minHeight: s(48),
           borderRadius: ms(10),
           justifyContent: 'center',
           paddingHorizontal: s(14),
-          backgroundColor: colors.avatarUploadPickerRow,
+          backgroundColor: colorsConstants.mainColor.background,
         },
       }),
     [colors],
@@ -91,7 +96,10 @@ export const MediaSourcePickerModal = memo(function MediaSourcePickerModal({
                   accessibilityState={{ disabled }}
                   testID={`${testIDPrefix}.photo.camera`}
                 >
-                  <Typography>{copy.cameraLabel}</Typography>
+                  <Typography weight='medium' style={{
+                    color: colorsConstants.mainColor.text,
+                    fontSize: ms(16),
+                  }}>{copy.cameraLabel}</Typography>
                 </Pressable>
               ) : null}
               {onPickPhotoGallery ? (
@@ -104,7 +112,10 @@ export const MediaSourcePickerModal = memo(function MediaSourcePickerModal({
                   accessibilityState={{ disabled }}
                   testID={`${testIDPrefix}.photo.gallery`}
                 >
-                  <Typography>{copy.galleryLabel}</Typography>
+                  <Typography weight='medium' style={{
+                    color: colorsConstants.mainColor.text,
+                    fontSize: ms(16),
+                  }}>{copy.galleryLabel}</Typography>
                 </Pressable>
               ) : null}
             </>
@@ -120,7 +131,10 @@ export const MediaSourcePickerModal = memo(function MediaSourcePickerModal({
                   accessibilityState={{ disabled }}
                   testID={`${testIDPrefix}.video.camera`}
                 >
-                  <Typography>{copy.videoCameraLabel}</Typography>
+                  <Typography style={{
+                    color: colorsConstants.mainColor.text,
+                    fontSize: ms(16),
+                  }}>{copy.videoCameraLabel}</Typography>
                 </Pressable>
               ) : null}
               {onPickVideoGallery ? (
@@ -133,7 +147,10 @@ export const MediaSourcePickerModal = memo(function MediaSourcePickerModal({
                   accessibilityState={{ disabled }}
                   testID={`${testIDPrefix}.video.gallery`}
                 >
-                  <Typography>{copy.videoGalleryLabel}</Typography>
+                  <Typography style={{
+                    color: colorsConstants.mainColor.text,
+                    fontSize: ms(16),
+                  }}>{copy.videoGalleryLabel}</Typography>
                 </Pressable>
               ) : null}
             </>

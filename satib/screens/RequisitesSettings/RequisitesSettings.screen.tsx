@@ -1,15 +1,20 @@
-import React, { memo, useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import { KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
-import { useTheme } from '@shopify/restyle';
 
-import { AppHeader } from '@/wrapper/AppHeader';
 import { CtaButton } from '@/components/Molecules/CtaButton';
-import type { AppRestyleTheme } from '@/theme';
-import { s, vs } from '@/utils/scale';
 import { colors as colorsConstants } from '@/constants/Colors';
+import { s, vs } from '@/utils/scale';
+import { AppHeader } from '@/wrapper/AppHeader';
 import type { RequisitesSettingsViewProps } from './RequisitesSettings.types';
 import { RequisitesSettingsForm } from './RequisitesSettingsForm';
 
+
+const screenThemed = StyleSheet.create({
+  root: {
+    flex: 1,
+    backgroundColor: colorsConstants.mainColor.background,
+  },
+})
 export const RequisitesSettingsView = memo(function RequisitesSettingsView({
   title,
   onPressBack,
@@ -37,25 +42,16 @@ export const RequisitesSettingsView = memo(function RequisitesSettingsView({
   submitResult,
   onBlurField,
 }: RequisitesSettingsViewProps) {
-  const { colors } = useTheme<AppRestyleTheme>();
-
-  const screenThemed = useMemo(
-    () =>
-      StyleSheet.create({
-        root: {
-          flex: 1,
-          backgroundColor: colors.settingsScreenCanvas,
-        },
-      }),
-    [colors.settingsScreenCanvas]
-  );
 
   return (
     <View style={screenThemed.root}>
-      <AppHeader 
-     backgroundColor={colorsConstants.mainColor.background}
-     actionGlyphTint={colorsConstants.mainColor.text} 
-      title={title} canGoBack onPressBack={onPressBack} />
+      <AppHeader
+        backgroundColor={colorsConstants.mainColor.background}
+        actionGlyphTint={colorsConstants.mainColor.text}
+        title={title}
+        canGoBack
+        onPressBack={onPressBack}
+      />
 
       <KeyboardAvoidingView
         style={styles.flex}

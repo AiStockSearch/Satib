@@ -1,17 +1,15 @@
-import { useTheme } from '@shopify/restyle';
-import React, { memo, useCallback, useMemo } from 'react';
-import { SectionList, StyleSheet, View } from 'react-native';
-import { useLingui } from '@lingui/react';
-
 import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/metrics';
 import { ScreenOverlayState, type ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState';
 import { Typography } from '@/components/Typography';
-import type { AppRestyleTheme } from '@/theme';
+import { colors as colorsConstants } from '@/constants/Colors';
 import { s, vs } from '@/utils/scale';
 import { AppHeader } from '@/wrapper/AppHeader';
+import { useLingui } from '@lingui/react';
+import { memo, useCallback, useMemo } from 'react';
+import { SectionList, StyleSheet, View } from 'react-native';
 import { NotificationFeedListRow } from './components/NotificationFeedListRow';
 import type { NotificationsItemModel, NotificationsSectionModel, NotificationsViewProps } from './Notifications.types';
-import { colors as colorsConstants } from '@/constants/Colors';
+
 function buildNotificationsOverlayMode({
   isFeedError,
   isAllEmpty,
@@ -30,8 +28,8 @@ function buildNotificationsOverlayMode({
   return 'none';
 }
 
-function createNotificationsScreenStyles(params: { colors: AppRestyleTheme['colors']; contentBottomPadding: number }) {
-  const { colors, contentBottomPadding } = params;
+function createNotificationsScreenStyles(params: { contentBottomPadding: number }) {
+  const {  contentBottomPadding } = params;
   return StyleSheet.create({
     screen: {
       flex: 1,
@@ -47,7 +45,7 @@ function createNotificationsScreenStyles(params: { colors: AppRestyleTheme['colo
       paddingBottom: contentBottomPadding,
     },
     sectionTitle: {
-      color: colors.notificationSectionLabel,
+      color: colorsConstants.mainColor.text,
       fontSize: s(10),
       lineHeight: vs(11),
     },
@@ -62,7 +60,6 @@ function createNotificationsScreenStyles(params: { colors: AppRestyleTheme['colo
 
 export const NotificationsView = memo(function NotificationsView(props: NotificationsViewProps) {
   const { i18n } = useLingui();
-  const theme = useTheme<AppRestyleTheme>();
   const {
     sections,
     bottomInset,
@@ -75,15 +72,13 @@ export const NotificationsView = memo(function NotificationsView(props: Notifica
     isFeedError,
     copy,
     onReadAll,
-    screenBg,
   } = props;
   const styles = useMemo(
     () =>
       createNotificationsScreenStyles({
-        colors: theme.colors,
         contentBottomPadding: TAB_BAR_HEIGHT + bottomInset + vs(20),
       }),
-    [bottomInset, theme.colors]
+    [bottomInset]
   );
 
   const renderItem = useCallback(
@@ -120,12 +115,11 @@ export const NotificationsView = memo(function NotificationsView(props: Notifica
   return (
     <View style={styles.screen}>
       <AppHeader
-    backgroundColor={colorsConstants.mainColor.background}
-    actionGlyphTint={colorsConstants.mainColor.text} 
-            title={copy.headerTitle}
+        backgroundColor={colorsConstants.mainColor.background}
+        actionGlyphTint={colorsConstants.mainColor.text} 
+        title={copy.headerTitle}
         canGoBack
         onPressBack={onPressBack}
-        backgroundColor={screenBg}
         rightActions={
           canReadAll
             ? [

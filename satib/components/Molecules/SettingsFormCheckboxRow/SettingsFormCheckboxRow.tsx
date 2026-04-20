@@ -1,22 +1,19 @@
-import React, { memo, useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { useTheme } from '@shopify/restyle';
 import { SvgXml } from 'react-native-svg';
 
 import { Typography } from '@/components/Typography';
-import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 
+import { colors as colorsConstants } from '@/constants/Colors';
 import type { SettingsFormCheckboxRowProps } from './SettingsFormCheckboxRow.types';
 
-const GLYPH = '{{STROKE}}';
-
 const CHECK_SVG_TEMPLATE = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M13.3333 3.33333L5.66667 11L2.66667 8" stroke="${GLYPH}" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.3333 3.33333L5.66667 11L2.66667 8" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 `;
 
-function createCheckboxStyles(colors: AppRestyleTheme['colors']) {
+function createCheckboxStyles() {
   return StyleSheet.create({
     row: {
       flexDirection: 'row',
@@ -31,11 +28,11 @@ function createCheckboxStyles(colors: AppRestyleTheme['colors']) {
       borderWidth: 1,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: colors.notificationCardSurface,
+      backgroundColor: colorsConstants.footerLink.background,
     },
     radioOuter: {
       borderRadius: s(9),
-      backgroundColor: colors.notificationCardSurface,
+      backgroundColor: colorsConstants.footerLink.background,
     },
     radioInner: {
       width: s(10),
@@ -43,7 +40,7 @@ function createCheckboxStyles(colors: AppRestyleTheme['colors']) {
       borderRadius: s(5),
     },
     label: {
-      color: colors.settingsFormCheckboxLabel,
+      color: colorsConstants.mainColor.text,
       fontSize: ms(12),
       lineHeight: vs(16),
     },
@@ -60,29 +57,23 @@ export const SettingsFormCheckboxRow = memo(function SettingsFormCheckboxRow({
   controlType = 'checkbox',
   disabled = false,
 }: SettingsFormCheckboxRowProps) {
-  const theme = useTheme<AppRestyleTheme>();
-  const checkedColor =checkedColorProp ?? theme.colors.figmaSystemSuccess;
-  const borderColor = borderColorProp ?? theme.colors.settingsRowSeparator;
-  const styles = useMemo(() => createCheckboxStyles(theme.colors), [theme.colors]);
-  const checkSvg = useMemo(
-    // Галочка должна быть контрастной на `checkedColor` (обычно светлая).
-    () => CHECK_SVG_TEMPLATE.split(GLYPH).join(theme.colors.notificationCardSurface),
-    [theme.colors.notificationCardSurface]
-  );
+  const checkedColor =checkedColorProp ?? colorsConstants.badge.backgroundColor;
+  const borderColor = borderColorProp ?? colorsConstants.footerLink.text;
+  const styles = createCheckboxStyles();
 
   const squareDynamic = useMemo(
     () => ({
       borderColor: !checked ? checkedColor : borderColor,
-      backgroundColor: checked ? checkedColor : theme.colors.notificationCardSurface,
+      backgroundColor: checked ? checkedColor : colorsConstants.footerLink.background,
     }),
-    [borderColor, checked, checkedColor, theme.colors.notificationCardSurface]
+    [borderColor, checked, checkedColor, colorsConstants.footerLink.background]
   );
   const radioOuterDynamic = useMemo(
     () => ({
       borderColor: checked ? checkedColor : borderColor,
-      backgroundColor: theme.colors.notificationCardSurface,
+      backgroundColor: colorsConstants.footerLink.background,
     }),
-    [borderColor, checked, checkedColor, theme.colors.notificationCardSurface]
+    [borderColor, checked, checkedColor, colorsConstants.footerLink.background]
   );
   const radioInnerDynamic = useMemo(
     () => ({
@@ -113,13 +104,13 @@ export const SettingsFormCheckboxRow = memo(function SettingsFormCheckboxRow({
       ) : (
         <View style={[styles.square, squareDynamic]}>
           {checked ? (
-            <SvgXml xml={checkSvg} width={s(16)} height={s(16)} />
+            <SvgXml xml={CHECK_SVG_TEMPLATE} width={s(16)} height={s(16)} color={colorsConstants.mainColor.text} />
           ) : null}
         </View>
       )}
 
       <Typography weight='regular' style={[styles.label,{
-        color: theme.colors.advertisementHeaderTitle,
+        color: colorsConstants.mainColor.text,
         fontSize: ms(14),
         lineHeight: ms(16),
       }]}>

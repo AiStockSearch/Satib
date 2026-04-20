@@ -1,22 +1,18 @@
-import React, { memo, useCallback } from 'react';
+import { memo, useCallback } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import type { SettingsActionRowModel } from '@/components/Molecules/SettingsActionRow';
 import { SettingsActionRow } from '@/components/Molecules/SettingsActionRow';
-
-import type { AppRestyleTheme } from '@/theme';
-import { useTheme } from '@shopify/restyle';
+import { colors as colorsConstants } from '@/constants/Colors';
 import type { SettingsActionBlockProps } from './SettingsActionBlock.types';
 
 export const SettingsActionBlock = memo(function SettingsActionBlock({
   id,
   rows,
   testID = `settings-block-${id}`,
-  separatorColor,
 }: SettingsActionBlockProps) {
-  const { colors } = useTheme<AppRestyleTheme>();
-  const iconColor = colors.foregroundRegular;
-  const chevronColor = colors.foregroundSubdued;
+  const iconColor = colorsConstants.mainColor.text;
+  const chevronColor = colorsConstants.footerLink.text;
 
   const renderRow = useCallback(
     (row: SettingsActionRowModel) => {
@@ -30,7 +26,7 @@ export const SettingsActionBlock = memo(function SettingsActionBlock({
         />
       );
     },
-    [rows, separatorColor, iconColor, chevronColor]
+    [rows,  iconColor, chevronColor]
   );
 
   return (

@@ -1,10 +1,8 @@
 import React from 'react';
 import { View } from 'react-native';
-import { useTheme } from '@shopify/restyle';
 
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import { Typography } from '@/components/Typography';
-import type { AppRestyleTheme } from '@/theme';
 import { ModalWrapper } from '@/wrapper/Modal';
 
 import { createActionModalStyles } from './ActionModal.styles';
@@ -23,8 +21,7 @@ export function ActionModalScreen({
   tertiaryLabel,
   onTertiaryPress,
 }: ActionModalScreenProps) {
-  const theme = useTheme<AppRestyleTheme>();
-  const styles = React.useMemo(() => createActionModalStyles(theme.colors), [theme.colors]);
+  const styles = React.useMemo(() => createActionModalStyles(), []);
 
   return (
     <ModalWrapper visible={visible} bottomSheet onClose={onSecondaryPress} backgroundColor='transparent'>

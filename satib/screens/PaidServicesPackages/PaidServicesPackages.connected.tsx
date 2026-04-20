@@ -1,22 +1,20 @@
+import { useLingui } from '@lingui/react';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { useLingui } from '@lingui/react';
-import { useTheme } from '@shopify/restyle';
 import { useCallback, useEffect, useMemo } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
 import { formatSumAmount } from '@/components/Modal/PaymentMethodModal/PaymentMethodModal.utils';
+import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
 import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
-import type { AppRestyleTheme } from '@/theme';
 
-import { PAID_SERVICES_MOCK_PACKAGES } from '@/screens/PaidServices/domain/paidServicesMockPackages';
-import { usePaidServicesFlow } from '@/screens/PaidServices/flow/PaidServicesFlowContext';
-import { PAID_SERVICES_FLOW_ROUTER } from '@/screens/PaidServices/flow/PaidServicesFlowRouter';
-import type { PaidServicesStackParamList } from '@/screens/PaidServices/flow/PaidServicesFlowParamList';
-import type { PaidServicesSelectableRowVm } from '@/screens/PaidServices/PaidServices.types';
 import { uiLogInfo } from '@/core/logger';
 import { runtimeSafeScreenDefaults, withRuntimeSafeScreen } from '@/core/runtime';
+import { PAID_SERVICES_MOCK_PACKAGES } from '@/screens/PaidServices/domain/paidServicesMockPackages';
+import { usePaidServicesFlow } from '@/screens/PaidServices/flow/PaidServicesFlowContext';
+import type { PaidServicesStackParamList } from '@/screens/PaidServices/flow/PaidServicesFlowParamList';
+import { PAID_SERVICES_FLOW_ROUTER } from '@/screens/PaidServices/flow/PaidServicesFlowRouter';
+import type { PaidServicesSelectableRowVm } from '@/screens/PaidServices/PaidServices.types';
 
 import { useCustomStyle } from './hooks/useCustomStyle';
 import { useCustomText } from './hooks/useCustomTeams';
@@ -24,7 +22,6 @@ import { PaidServicesPackagesView } from './PaidServicesPackages.screen';
 
 function PaidServicesPackagesScreenBase() {
   const { i18n } = useLingui();
-  const { colors } = useTheme<AppRestyleTheme>();
   const navigation = useNavigation<NativeStackNavigationProp<PaidServicesStackParamList>>();
   const { hideBottomTabs, showBottomTabs } = useBottomTabsVisibility();
   const insets = useSafeAreaInsets();
@@ -176,7 +173,7 @@ function PaidServicesPackagesScreenBase() {
     [customText, footerSummaryLeft, footerTotalFormatted]
   );
 
-  const customStyles = useCustomStyle(colors.settingsScreenCanvas);
+  const customStyles = useCustomStyle();
 
   const stateModel = useMemo(() => ({ status: 'content' as const }), []);
 
@@ -199,7 +196,6 @@ function PaidServicesPackagesScreenBase() {
     [
       copy,
       customStyles,
-      colors.settingsScreenCanvas,
       customText.promoBannerMessage,
       insets.bottom,
       onPressBack,

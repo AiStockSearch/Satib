@@ -36,6 +36,7 @@ export type CategoryFiltersState = {
   mapLat: string;
   mapLng: string;
   mapAddress: string;
+  dynamicAttributes: Record<string, unknown>;
   categoryModalSlot: CategoryFiltersCategoryModalSlot | null;
   locationCountryModalVisible: boolean;
   locationDistrictModalVisible: boolean;
@@ -89,6 +90,7 @@ export function createCategoryFiltersState(initialValues: CategoryFiltersInitial
     mapLat: initialValues.mapLat,
     mapLng: initialValues.mapLng,
     mapAddress: initialValues.mapAddress,
+    dynamicAttributes: initialValues.dynamicAttributes ?? {},
     categoryModalSlot: null,
     locationCountryModalVisible: false,
     locationDistrictModalVisible: false,

@@ -88,6 +88,7 @@ describe('categoryFiltersViewUtils', () => {
       mapLat: '55.7558',
       mapLng: '37.6173',
       mapAddress: '',
+      dynamicAttributes: { brand: 'Samsung', model: 'A54' },
     });
 
     expect(payload.diagonal).toEqual(['21.5"']);
@@ -98,5 +99,6 @@ describe('categoryFiltersViewUtils', () => {
       address: 'Ташкент',
     });
     expect(payload.regionSlug).toBe('tashkent');
+    expect(payload.dynamicAttributes).toEqual({ brand: 'Samsung', model: 'A54' });
   });
 });

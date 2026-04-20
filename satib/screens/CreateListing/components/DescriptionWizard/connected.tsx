@@ -15,7 +15,7 @@ export const DescriptionWizard = memo(function DescriptionWizard({
   copy,
 }: DescriptionWizardProps) {
   const theme = useTheme<AppRestyleTheme>();
-  const styles = useMemo(() => createDescriptionWizardStyles(theme.colors), [theme.colors]);
+  const styles = createDescriptionWizardStyles()
 
   const onChangeText = useCallback(
     (v: string) => {

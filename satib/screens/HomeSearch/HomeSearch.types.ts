@@ -17,11 +17,13 @@ export type HomeSearchViewProps = {
   copy: HomeSearchCopy;
   /** Строка активных фильтров (категория, регион, цена) под панелью сортировки. */
   filterSummaryLine?: string | null;
+  filterSummaryTags?: { id: string; label: string }[];
   query: string;
   onChangeQuery: (value: string) => void;
   onSubmitQuery: (value: string) => void;
   onPressSort: () => void;
   onPressFilters: () => void;
+  onRemoveFilterTag?: (tagId: string) => void;
   sortActive: boolean;
   items: HomeSectionItem[];
   isInitialState: boolean;

@@ -1,7 +1,7 @@
-import type { AppRestyleTheme } from '@/theme';
 
 export type BottomTabsColorScheme = 'light' | 'dark';
 
+import { colors as colorsConstants } from '@/constants/Colors';
 export type Palette = {
   bg: string;
   text: string;
@@ -21,18 +21,18 @@ export type Palette = {
   ctaGlyph: string;
 };
 
-export function getBottomTabsPalette(colors: AppRestyleTheme['colors']): Palette {
+export function getBottomTabsPalette(): Palette {
   return {
-    bg: colors.tabBarCanvasBg,
-    text: colors.foregroundRegular,
-    muted: colors.tabMutedForeground,
-    border: colors.tabBarBorder,
-    active: colors.tabIconActive,
-    activeBg: colors.tabActiveWash,
-    ctaInnerBg: colors.tabCtaInner,
-    badgeDot: colors.tabBadgeDot,
-    badgeDotRing: colors.tabCtaOuter,
-    badgeCountText: colors.headerActionBadgeText,
-    ctaGlyph: colors.tabCtaGlyph,
+    bg: colorsConstants.footerLink.background,
+    text: colorsConstants.mainColor.text,
+    muted: colorsConstants.footerLink.text,
+    border: colorsConstants.footerLink.background,
+    active: colorsConstants.mainColor.text,
+    activeBg: colorsConstants.footerLink.background,
+    ctaInnerBg: colorsConstants.badge.backgroundColor,
+    badgeDot: colorsConstants.badge.backgroundColor,
+    badgeDotRing: colorsConstants.badge.backgroundColor,
+    badgeCountText: colorsConstants.badge.text,
+    ctaGlyph: colorsConstants.mainColor.text,
   };
 }

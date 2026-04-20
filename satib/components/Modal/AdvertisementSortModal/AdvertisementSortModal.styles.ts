@@ -1,9 +1,9 @@
 import { StyleSheet } from 'react-native';
 
-import type { AppRestyleTheme } from '@/theme';
+import { colors as colorsConstants } from '@/constants/Colors';
 import { s, vs } from '@/utils/scale';
 
-export function createAdvertisementSortModalStyles(colors: AppRestyleTheme['colors']) {
+export function createAdvertisementSortModalStyles() {
   return StyleSheet.create({
     card: {
       paddingHorizontal: s(20),
@@ -21,7 +21,7 @@ export function createAdvertisementSortModalStyles(colors: AppRestyleTheme['colo
       width: '100%',
     },
     rowSelected: {
-      backgroundColor: colors.notificationFeedTrayNeutral,
+      backgroundColor: colorsConstants.footerLink.background,
     },
     icon: {
       width: s(18),
@@ -35,7 +35,7 @@ export function createAdvertisementSortModalStyles(colors: AppRestyleTheme['colo
       justifyContent: 'center',
     },
     rowLabel: {
-      color: colors.listingDetailsTextPrimary,
+      color: colorsConstants.mainColor.text,
       fontSize: s(14),
       fontWeight: '600',
     },

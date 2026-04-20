@@ -3,9 +3,11 @@ import { StyleSheet, View } from 'react-native';
 import { Typography } from '@/components/Typography';
 import type { FilterSectionItemId } from '@/screens/CategoryFilters/CategoryFilters.sections';
 import { FilterSelectField } from '@/components/Molecules/FilterSelectField/FilterSelectField';
+import { AppTextField } from '@/components/Molecules/AppTextField';
 import { ConditionSegmentedControl } from '@/components/Molecules/ConditionSegmentedControl/ConditionSegmentedControl';
 import { PriceFilterBlock } from '@/components/Organisms/PriceFilterBlock/PriceFilterBlock';
 import type { CategoryFiltersItemRenderersContext } from '@/screens/CategoryFilters/CategoryFilters.types';
+import type { DynamicFieldSchema } from '@/screens/CategoryFilters/domain/dynamicAttributesSchema';
 import {
   LOCATION_COUNTRY_OPTIONS,
   getLocationDistrictOptions,
@@ -15,6 +17,83 @@ import {
 import { s } from '@/utils/scale';
 
 type RendererRegistry = Record<FilterSectionItemId, () => React.JSX.Element>;
+
+type CategoryFiltersDynamicFieldRowProps = {
+  field: DynamicFieldSchema;
+  value: unknown;
+  onChange: (nextValue: unknown) => void;
+  onOpenModal: () => void;
+};
+
+function asStringValue(value: unknown): string {
+  return typeof value === 'string' ? value : '';
+}
+
+function asStringArrayValue(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((entry): entry is string => typeof entry === 'string') : [];
+}
+
+function deriveSelectDisplayValue(field: DynamicFieldSchema, value: unknown): string {
+  const selectedValue = asStringValue(value);
+  if (!selectedValue) return '';
+  return field.options?.find((option) => option.id === selectedValue)?.label ?? selectedValue;
+}
+
+export function CategoryFiltersDynamicFieldRow({
+  field,
+  value,
+  onChange,
+  onOpenModal,
+}: CategoryFiltersDynamicFieldRowProps): React.JSX.Element {
+  if (field.type === 'text') {
+    return (
+      <AppTextField
+        testID={`category-filters-dynamic-${field.key}`}
+        label={field.label}
+        placeholder={field.label}
+        value={asStringValue(value)}
+        onChangeText={onChange}
+      />
+    );
+  }
+
+  if (field.type === 'select') {
+    return (
+      <FilterSelectField
+        label={field.label}
+        value={deriveSelectDisplayValue(field, value)}
+        testID={`category-filters-dynamic-${field.key}`}
+        onPress={onOpenModal}
+      />
+    );
+  }
+
+  if (field.type === 'multi-select') {
+    const selectedValues = asStringArrayValue(value);
+    const selectedLabels = selectedValues
+      .map((selectedId) => field.options?.find((option) => option.id === selectedId)?.label ?? selectedId)
+      .filter((label) => label.length > 0);
+
+    return (
+      <FilterSelectField
+        label={field.label}
+        value={selectedLabels.join(', ')}
+        testID={`category-filters-dynamic-${field.key}`}
+        onPress={onOpenModal}
+      />
+    );
+  }
+
+  return (
+    <AppTextField
+      testID={`category-filters-dynamic-${field.key}`}
+      label={field.label}
+      placeholder={field.label}
+      value={asStringValue(value)}
+      onChangeText={onChange}
+    />
+  );
+}
 
 export function createCategoryFiltersItemRenderers(
   ctx: CategoryFiltersItemRenderersContext
@@ -30,6 +109,8 @@ export function createCategoryFiltersItemRenderers(
     onSetMinPrice,
     onSetMaxPrice,
     onSetCondition,
+    onSetDynamicAttribute,
+    onOpenDynamicAttributeModal,
   } = ctx;
   const {
     categoryPath: categoryPathRaw,
@@ -88,6 +169,21 @@ export function createCategoryFiltersItemRenderers(
       ? stripCountryPrefixFromDistrictLine(locationCountryId, districtSourceLine)
       : '') || vm.categorySelectPlaceholder;
   const hasDistrictSelection = Boolean(locationDistrictId);
+
+  const dynamicRenderers = ctx.effectiveSchema.reduce<Partial<RendererRegistry>>((registry, field) => {
+    const itemId = `dynamic:${field.key}` as const;
+    registry[itemId] = () => (
+      <View style={styles.rowBlock}>
+        <CategoryFiltersDynamicFieldRow
+          field={field}
+          value={values.dynamicAttributes[field.key]}
+          onChange={(nextValue) => onSetDynamicAttribute(field.key, nextValue)}
+          onOpenModal={() => onOpenDynamicAttributeModal(field.key)}
+        />
+      </View>
+    );
+    return registry;
+  }, {});
 
   return {
     category: () => (
@@ -167,6 +263,7 @@ export function createCategoryFiltersItemRenderers(
     model: () => <></>,
     rating: () => <></>,
     exchange: () => <></>,
+    ...dynamicRenderers,
   };
 }
 

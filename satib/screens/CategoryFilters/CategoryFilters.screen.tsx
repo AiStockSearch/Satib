@@ -5,16 +5,17 @@ import { KeyboardAvoidingView, SectionList, StyleSheet, View } from 'react-nativ
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import { createCategoryFiltersItemRenderers } from '@/screens/CategoryFilters/CategoryFilters.itemRenderers';
-import { CATEGORY_FILTERS_SECTIONS, type FilterSectionItem } from '@/screens/CategoryFilters/CategoryFilters.sections';
+import { buildCategoryFilterSections, type FilterSectionItem } from '@/screens/CategoryFilters/CategoryFilters.sections';
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 import { AppHeader } from '@/wrapper/AppHeader';
-import type { CategoryFiltersViewProps } from './CategoryFilters.types';
 import { colors as colorsConstants } from '@/constants/Colors';
+import type { CategoryFiltersViewProps } from './CategoryFilters.types';
 export const CategoryFiltersView = memo(function CategoryFiltersView({
   vm,
   diagonalOptions,
   values,
+  effectiveSchema,
   isDiagonalExpanded,
   isRatingExpanded,
   isManufacturerExpanded,
@@ -41,6 +42,8 @@ export const CategoryFiltersView = memo(function CategoryFiltersView({
   onSetRatingFrom,
   onSetRatingTo,
   onSetExchangeEnabled,
+  onSetDynamicAttribute,
+  onOpenDynamicAttributeModal,
   onClose,
   onApply,
   onClear,
@@ -56,7 +59,7 @@ export const CategoryFiltersView = memo(function CategoryFiltersView({
   const screenStyles = useMemo(
     () =>
       StyleSheet.create({
-        screen: { flex: 1, backgroundColor: theme.colors.settingsScreenCanvas },
+        screen: { flex: 1, backgroundColor: colorsConstants.mainColor.background },
         contentContainer: {
           paddingHorizontal: s(16),
           paddingBottom: s(120),
@@ -67,25 +70,25 @@ export const CategoryFiltersView = memo(function CategoryFiltersView({
           left: s(0),
           right: s(0),
           bottom: s(0),
-          backgroundColor: theme.colors.settingsScreenCanvas,
+          backgroundColor: colorsConstants.mainColor.background,
           paddingHorizontal: s(16),
           paddingTop: s(10),
         },
         applyButton: {
           minHeight: vs(44),
           borderRadius: s(10),
-          backgroundColor: theme.colors.ctaPrimaryBg,
+          backgroundColor: colorsConstants.external.text,
           alignItems: 'center',
           justifyContent: 'center',
         },
-        applyLabel: { color: theme.colors.ctaPrimaryLabel },
+        applyLabel: { color: colorsConstants.mainColor.text },
       }),
     [theme.colors]
   );
 
   const sections = useMemo<Array<{ title: string; data: FilterSectionItem[] }>>(
-    () => CATEGORY_FILTERS_SECTIONS,
-    []
+    () => buildCategoryFilterSections({ dynamicSchema: effectiveSchema }),
+    [effectiveSchema]
   );
 
   const renderers = useMemo(
@@ -94,6 +97,7 @@ export const CategoryFiltersView = memo(function CategoryFiltersView({
         vm,
         diagonalOptions,
         values,
+        effectiveSchema,
         isDiagonalExpanded,
         isRatingExpanded,
         isManufacturerExpanded,
@@ -120,11 +124,14 @@ export const CategoryFiltersView = memo(function CategoryFiltersView({
         onSetRatingFrom,
         onSetRatingTo,
         onSetExchangeEnabled,
+        onSetDynamicAttribute,
+        onOpenDynamicAttributeModal,
       }),
     [
       vm,
       diagonalOptions,
       values,
+      effectiveSchema,
       isDiagonalExpanded,
       isRatingExpanded,
       isManufacturerExpanded,
@@ -151,6 +158,8 @@ export const CategoryFiltersView = memo(function CategoryFiltersView({
       onSetRatingFrom,
       onSetRatingTo,
       onSetExchangeEnabled,
+      onSetDynamicAttribute,
+      onOpenDynamicAttributeModal,
     ]
   );
 

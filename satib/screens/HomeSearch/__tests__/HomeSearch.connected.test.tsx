@@ -17,6 +17,7 @@ jest.mock('@react-navigation/native', () => {
   const actual = jest.requireActual('@react-navigation/native');
   return {
     ...actual,
+    useFocusEffect: () => undefined,
     useNavigation: () => ({
       navigate: (...args: unknown[]) => mockAppNavigate(...args),
       goBack: () => mockAppGoBack(),
@@ -74,6 +75,7 @@ function makeHomeNavigation() {
   return {
     navigate: jest.fn(),
     push: jest.fn(),
+    setParams: jest.fn(),
     goBack: jest.fn(),
     canGoBack: jest.fn(() => true),
   };
@@ -202,6 +204,92 @@ describe('HomeSearch.connected', () => {
     expect(mockAppNavigate).toHaveBeenCalledWith('CategoryFilters', {
       initialCategoryId: 'cat-1',
       initialCategoryLabel: 'Category',
+    });
+  });
+
+  it('renders search filters summary passed from CategoryFilters apply flow', () => {
+    const homeNav = makeHomeNavigation();
+    const summary = 'Электроника · Ташкент · Brand: Samsung · Model: A54';
+    const { getAllByTestId, getByText } = renderWithProviders(
+      <HomeSearchEntryScreen
+        navigation={homeNav as never}
+        route={
+          {
+            key: 'HomeSearch',
+            name: 'HomeSearch',
+            params: {
+              searchCategoryId: 'electronics',
+              searchFiltersSummary: summary,
+            },
+          } as never
+        }
+      />
+    );
+
+    expect(getAllByTestId('home-search-filter-summary')).toHaveLength(4);
+    expect(getByText('Электроника')).toBeTruthy();
+    expect(getByText('Ташкент')).toBeTruthy();
+    expect(getByText('Brand: Samsung')).toBeTruthy();
+    expect(getByText('Model: A54')).toBeTruthy();
+  });
+
+  it('removes selected filter tag and updates HomeSearch params', () => {
+    const homeNav = makeHomeNavigation();
+    const summary = 'Электроника · Ташкент · 100 — 500';
+    const { getByTestId } = renderWithProviders(
+      <HomeSearchEntryScreen
+        navigation={homeNav as never}
+        route={
+          {
+            key: 'HomeSearch',
+            name: 'HomeSearch',
+            params: {
+              searchCategoryId: 'electronics',
+              searchRegion: 'tashkent',
+              searchMinPrice: 100,
+              searchMaxPrice: 500,
+              searchFiltersSummary: summary,
+            },
+          } as never
+        }
+      />
+    );
+
+    fireEvent.press(getByTestId('home-search-filter-summary-remove-price'));
+
+    expect(homeNav.setParams).toHaveBeenCalledWith({
+      searchCategoryId: 'electronics',
+      searchRegion: 'tashkent',
+      searchFiltersSummary: 'Электроника · Ташкент',
+    });
+  });
+
+  it('removes dynamic tag and updates searchDynamicAttributes', () => {
+    const homeNav = makeHomeNavigation();
+    const summary = 'Электроника · Brand: Samsung · Model: A54';
+    const { getByTestId } = renderWithProviders(
+      <HomeSearchEntryScreen
+        navigation={homeNav as never}
+        route={
+          {
+            key: 'HomeSearch',
+            name: 'HomeSearch',
+            params: {
+              searchCategoryId: 'electronics',
+              searchDynamicAttributes: { brand: 'Samsung', model: 'A54' },
+              searchFiltersSummary: summary,
+            },
+          } as never
+        }
+      />
+    );
+
+    fireEvent.press(getByTestId('home-search-filter-summary-remove-dynamic-brand'));
+
+    expect(homeNav.setParams).toHaveBeenCalledWith({
+      searchCategoryId: 'electronics',
+      searchDynamicAttributes: { model: 'A54' },
+      searchFiltersSummary: 'Электроника · Model: A54',
     });
   });
 });

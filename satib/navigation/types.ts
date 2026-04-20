@@ -99,6 +99,7 @@ export type HomeStackParamList = {
     searchRegion?: string;
     searchMinPrice?: number;
     searchMaxPrice?: number;
+    searchDynamicAttributes?: Record<string, string | number | boolean>;
     /** Краткая строка фильтров под шапкой поиска. */
     searchFiltersSummary?: string;
   }

@@ -1,32 +1,30 @@
-import React, { memo } from 'react';
-import { useTheme } from '@shopify/restyle';
-import { useNavigation } from '@react-navigation/native';
 import { useLingui } from '@lingui/react';
+import { useNavigation } from '@react-navigation/native';
+import { memo } from 'react';
 
-import type { AppRestyleTheme } from '@/theme/restyleTheme';
 import { CenteredErrorModal, CenteredLoadingModal } from '@/components/Modal';
 import { StatusModal } from '@/components/Modal/StatusModal';
 import { AuthFlagSelectModal } from '@/components/Molecules/AuthFlagSelectModal';
 
-import { EditContactsView } from './EditContacts.screen';
-import { useEditContactsFlow } from './useEditContactsFlow';
 import { RequisitesLocationModal } from '@/components/Modal';
-import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { colors as colorsConstants } from '@/constants/Colors';
 import type { AppStackParamList } from '@/navigation/types';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { EditContactsView } from './EditContacts.screen';
 import { useEditContactsCustomText } from './hooks/useEditContactsCustomText';
+import { useEditContactsFlow } from './useEditContactsFlow';
 
 export const EditContactsScreen = memo(function EditContactsScreen() {
   const { i18n } = useLingui();
-  const { colors } = useTheme<AppRestyleTheme>();
   const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
-  const screenBg = colors.settingsScreenCanvas;
+  const screenBg = colorsConstants.mainColor.background;
   const copy = useEditContactsCustomText(i18n);
   const flow = useEditContactsFlow({ copy, navigation, screenBg });
 
   return (
     <>
       <EditContactsView {...flow.viewProps} />
-      <RequisitesLocationModal
+      {/* <RequisitesLocationModal
         visible={flow.locationModal.visible}
         onClose={flow.locationModal.hide}
         title={flow.texts.locationTitle}
@@ -34,7 +32,7 @@ export const EditContactsScreen = memo(function EditContactsScreen() {
         currentValue={flow.currentLocation}
         onSelectValue={flow.onSelectLocation}
         testIDPrefix="edit-contacts-location-modal"
-      />
+      /> */}
       <AuthFlagSelectModal
         visible={flow.phoneFlagVisible}
         selectedId={flow.viewProps.phoneCountry.id}

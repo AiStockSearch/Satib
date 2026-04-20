@@ -1,14 +1,13 @@
-import { useTheme } from '@shopify/restyle';
-import { FlatList, KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import { HomeOfferCardGrid } from '@/components/Molecules/HomeOfferCard';
 import { Typography } from '@/components/Typography';
-import { homeSectionRowKey } from '@/screens/Home/Home.types';
-import type { AppRestyleTheme } from '@/theme';
-import { s, vs } from '@/utils/scale';
-import { AppHeader } from '@/wrapper/AppHeader';
-import { SvgXml } from 'react-native-svg';
 import { colors as colorsConstants } from '@/constants/Colors';
+import { homeSectionRowKey } from '@/screens/Home/Home.types';
+import { ms, s, vs } from '@/utils/scale';
+import { AppHeader } from '@/wrapper/AppHeader';
+import { useCallback, useRef } from 'react';
+import { Animated, FlatList, KeyboardAvoidingView, Platform, Pressable, StyleSheet, View, Vibration } from 'react-native';
+import { SvgXml } from 'react-native-svg';
 
 const sortSvg = `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M4.16663 6.66654L6.07737 4.7558C6.40281 4.43036 6.93044 4.43036 7.25588 4.7558L9.16663 6.66654M6.66662 4.99987L6.66663 14.9999M11.6666 14.1665L13.5774 16.0773C13.9028 16.4027 14.4304 16.4027 14.7559 16.0773L16.6666 14.1665M14.1666 15.8332V5.83321" stroke="#45484B" stroke-width="1.25" stroke-linecap="round"/>
@@ -23,17 +22,20 @@ const filterSvg = `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" x
 </svg>
 `;
 
+import { ScrollView } from 'react-native-gesture-handler';
 import type { HomeSearchViewProps } from './HomeSearch.types';
 
 export function HomeSearchView({
   headerCopy,
   copy,
   filterSummaryLine,
+  filterSummaryTags = [],
   query,
   onChangeQuery,
   onSubmitQuery,
   onPressSort,
   onPressFilters,
+  onRemoveFilterTag,
   sortActive,
   items,
   isInitialState,
@@ -43,16 +45,45 @@ export function HomeSearchView({
   onEndReached,
   isFetchingNextPage = false,
 }: HomeSearchViewProps) {
-  const { colors } = useTheme<AppRestyleTheme>();
   const showEmptyResults = !isInitialState && !isSearchPending && hasCompletedSearchCycle && items.length === 0;
+  const tagAnimationsRef = useRef<Record<string, Animated.Value>>({});
+
+  const getTagAnimation = useCallback((tagId: string) => {
+    if (!tagAnimationsRef.current[tagId]) {
+      tagAnimationsRef.current[tagId] = new Animated.Value(1);
+    }
+    return tagAnimationsRef.current[tagId];
+  }, []);
+
+  const onPressRemoveTag = useCallback(
+    (tagId: string) => {
+      Vibration.vibrate(10);
+      const animatedValue = getTagAnimation(tagId);
+      if (process.env.NODE_ENV === 'test') {
+        onRemoveFilterTag?.(tagId);
+        return;
+      }
+      Animated.parallel([
+        Animated.timing(animatedValue, {
+          toValue: 0,
+          duration: 180,
+          useNativeDriver: true,
+        }),
+      ]).start(() => {
+        onRemoveFilterTag?.(tagId);
+        animatedValue.setValue(1);
+      });
+    },
+    [getTagAnimation, onRemoveFilterTag]
+  );
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.backgroundSurface }]} testID='home-search-screen'>
+    <View style={[styles.container, { backgroundColor: colorsConstants.mainColor.background }]} testID='home-search-screen'>
       <AppHeader
         mode='search'
         backgroundColor={colorsConstants.mainColor.background}
-        actionGlyphTint={colorsConstants.mainColor.text} 
-                title={headerCopy.title ?? ''}
+        actionGlyphTint={colorsConstants.mainColor.text}
+        title={headerCopy.title ?? ''}
         goBack
         searchQuery={query}
         onChangeSearchQuery={onChangeQuery}
@@ -74,7 +105,7 @@ export function HomeSearchView({
             onPress={onPressSort}
             testID='home-search-sort-button'
           />
-          {sortActive ? <View style={[styles.sortActiveDot, { backgroundColor: colors.figmaSystemDangerPressedBg }]} /> : null}
+          {sortActive ? <View style={[styles.sortActiveDot, { backgroundColor: colorsConstants.dangerPrimary.text }]} /> : null}
         </View>
 
         <CtaButton
@@ -83,19 +114,65 @@ export function HomeSearchView({
           flex
           variant='neutralSolid'
           leftSlot={
-          <SvgXml xml={filterSvg} width={vs(16)} height={vs(16)} />
-        }
+            <SvgXml xml={filterSvg} width={vs(16)} height={vs(16)} />
+          }
           onPress={onPressFilters}
           testID='home-search-filters-button'
         />
       </View>
 
       {filterSummaryLine ? (
-        <View style={styles.filterSummaryWrap} testID='home-search-filter-summary'>
-          <Typography variant='caption' weight='regular' style={{ color: colors.foregroundSubdued }}>
-            {filterSummaryLine}
-          </Typography>
+        <View>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{
+            paddingHorizontal: s(16),
+            paddingBottom: vs(6),
+            // backgroundColor: colorsConstants.footerLink.background,
+            maxHeight: vs(32),
+            gap: s(8),
+          }}>
+            {filterSummaryTags.map((tag) => (
+              <Animated.View
+                key={tag.id}
+                style={[
+                  styles.filterSummaryWrap,
+                  {
+                    opacity: getTagAnimation(tag.id),
+                    transform: [
+                      {
+                        scale: getTagAnimation(tag.id).interpolate({
+                          inputRange: [0, 1],
+                          outputRange: [0.86, 1],
+                        }),
+                      },
+                    ],
+                  },
+                ]}
+                testID='home-search-filter-summary'
+              >
+                <Typography weight='regular' style={{
+                  lineHeight: vs(12),
+                  fontSize: ms(12),
+                  color: colorsConstants.mainColor.text
+                }}>
+                  {tag.label}
+                </Typography>
+                {onRemoveFilterTag ? (
+                  <Pressable
+                    accessibilityRole='button'
+                    onPress={() => onPressRemoveTag(tag.id)}
+                    style={styles.filterSummaryRemoveButton}
+                    testID={`home-search-filter-summary-remove-${tag.id}`}
+                  >
+                    <Typography weight='regular' style={styles.filterSummaryRemoveText}>
+                      ×
+                    </Typography>
+                  </Pressable>
+                ) : null}
+              </Animated.View>
+            ))}
+          </ScrollView>
         </View>
+
       ) : null}
 
       {isInitialState ? (
@@ -103,28 +180,28 @@ export function HomeSearchView({
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           style={styles.initialEmptyState}
         >
-        <View style={styles.initialEmptyState} testID='home-search-initial-empty'>
-          <Typography variant='title' weight='semibold' style={styles.emptyTitle}>
-            {copy.initialEmptyTitle}
-          </Typography>
-          <Typography  weight='regular' style={[styles.emptySubtitle, { color: colors.foregroundContrasting }]}>
-            {copy.initialEmptySubtitle}
-          </Typography>
-        </View>
+          <View style={styles.initialEmptyState} testID='home-search-initial-empty'>
+            <Typography variant='title' weight='semibold' style={styles.emptyTitle}>
+              {copy.initialEmptyTitle}
+            </Typography>
+            <Typography weight='regular' style={[styles.emptySubtitle, { color: colorsConstants.mainColor.text }]}>
+              {copy.initialEmptySubtitle}
+            </Typography>
+          </View>
         </KeyboardAvoidingView>
       ) : showEmptyResults ? (
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           style={styles.initialEmptyState}
         >
-        <View style={styles.initialEmptyState} testID='home-search-results-empty'>
-          <Typography variant='title' weight='semibold' style={styles.emptyTitle}>
-            {copy.emptyResultsTitle}
-          </Typography>
-          <Typography  weight='regular' style={[styles.emptySubtitle, { color: colors.foregroundSubdued }]}>
-            {copy.emptyResultsSubtitle}
-          </Typography>
-        </View>
+          <View style={styles.initialEmptyState} testID='home-search-results-empty'>
+            <Typography variant='title' weight='semibold' style={styles.emptyTitle}>
+              {copy.emptyResultsTitle}
+            </Typography>
+            <Typography weight='regular' style={[styles.emptySubtitle, { color: colorsConstants.mainColor.text }]}>
+              {copy.emptyResultsSubtitle}
+            </Typography>
+          </View>
         </KeyboardAvoidingView>
       ) : (
         <FlatList
@@ -162,8 +239,24 @@ const styles = StyleSheet.create({
     paddingBottom: vs(8),
   },
   filterSummaryWrap: {
-    paddingHorizontal: s(16),
-    paddingBottom: vs(6),
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colorsConstants.footerLink.background,
+    paddingHorizontal: s(8),
+    paddingVertical: vs(4),
+    borderRadius: s(12),
+    borderWidth: 1,
+    borderColor: colorsConstants.footerLink.text,
+  },
+  filterSummaryRemoveButton: {
+    marginLeft: s(6),
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  filterSummaryRemoveText: {
+    color: colorsConstants.mainColor.text,
+    fontSize: ms(14),
+    lineHeight: vs(14),
   },
   sortButtonWrap: {
     position: 'relative',
@@ -184,10 +277,17 @@ const styles = StyleSheet.create({
   },
   emptyTitle: {
     textAlign: 'center',
+    marginBottom: vs(8),
+    lineHeight: vs(24),
+    fontSize: ms(18),
+    color: colorsConstants.mainColor.text,
   },
   emptySubtitle: {
     textAlign: 'center',
     marginTop: vs(8),
+    lineHeight: vs(16),
+    fontSize: ms(14),
+    color: colorsConstants.mainColor.text,
   },
   listContent: {
     paddingHorizontal: s(12),

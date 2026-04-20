@@ -1,29 +1,26 @@
+import { useNavigation } from '@react-navigation/native';
 import React, { memo, useCallback, useMemo } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
-import { useTheme } from '@shopify/restyle';
 
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 
+import { parseApiError } from '@/api/http/httpError';
+import { useDeleteAccountMutation, useUserMeQuery } from '@/api/users';
 import { ActionModal } from '@/components/Modal/ActionModal';
 import { StatusModal } from '@/components/Modal/StatusModal';
-import { useDeleteAccountMutation, useUserMeQuery } from '@/api/users';
 import type { SettingsActionRowModel } from '@/components/Molecules/SettingsActionRow';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { ConsoleLogger } from '@/core/logger';
 import { useAuth } from '@/navigation/auth/AuthContext';
-import type { AppRestyleTheme } from '@/theme';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
-import { parseApiError } from '@/api/http/httpError';
 
-import { SettingsScreenView } from './Settings.screen';
+import { colors as colorsConstants } from '@/constants/Colors';
 import { useDeleteAccountAction } from './hooks/useDeleteAccountAction';
+import { SettingsScreenView } from './Settings.screen';
 import type { SettingsBlockModel } from './Settings.types';
-
 export const SettingsScreen = memo(function SettingsScreen() {
   const { i18n } = useLingui();
-  const { colors } = useTheme<AppRestyleTheme>();
   const insets = useSafeAreaInsets();
 
   const navigation = useNavigation();
@@ -35,9 +32,9 @@ export const SettingsScreen = memo(function SettingsScreen() {
   const deleteMu = useDeleteAccountMutation();
   const userId = meQuery.data?.id ?? null;
 
-  const screenBg = colors.settingsScreenCanvas;
-  const cardBg = colors.settingsCardSurface;
-  const cardBorder = colors.settingsCardBorder;
+  const screenBg = colorsConstants.mainColor.background;
+  const cardBg = colorsConstants.mainColor.background;
+  const cardBorder = colorsConstants.mainColor.background;
   const separatorColor = 'transparent';
 
   const headerTitle = i18n._(t`Настройки профиля`);

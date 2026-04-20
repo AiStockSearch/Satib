@@ -96,6 +96,20 @@ describe('buildSearchAdsFilterParamsFromNormalizedQuery', () => {
     });
     expect(buildSearchAdsFilterParamsFromNormalizedQuery(n)).toEqual({});
   });
+
+  it('maps dynamicAttributes into search ads params', () => {
+    const n = baseNormalized({
+      filters: {
+        ...baseNormalized().filters,
+        dynamicAttributes: { rooms: '2', brand: 'Samsung', empty: '   ', none: null },
+      },
+    });
+
+    expect(buildSearchAdsFilterParamsFromNormalizedQuery(n)).toEqual({
+      rooms: '2',
+      brand: 'Samsung',
+    });
+  });
 });
 
 describe('stableSearchAdsFilterKey', () => {

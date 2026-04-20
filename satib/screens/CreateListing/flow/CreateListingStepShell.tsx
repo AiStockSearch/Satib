@@ -11,7 +11,7 @@ import { AppHeader } from '@/wrapper/AppHeader';
 import { ListingWizardCtaDock } from '@/components/Molecules/ListingWizardCtaDock';
 import { StatusModal } from '@/components/Modal/StatusModal/StatusModal';
 import { PublishListingProgressModalScreen } from '../components/PublishListingProgressModal';
-import { colors as colorsConstants } from '@/constants/Colors';
+import { colors as colorConstants } from '@/constants/Colors';
 import { ListingWizardCategoryPickersProvider } from '@/components/Organisms/ListingWizardCategoryPickers';
 import { createCreateListingStyles } from '../CreateListing.styles';
 import type { CreateListingFlowParamList } from './CreateListingFlowParamList';
@@ -82,8 +82,8 @@ export function CreateListingStepShell({
       <View style={styles.root}>
         <AppHeader
           mode='title'
-          backgroundColor={colorsConstants.mainColor.background}
-          actionGlyphTint={colorsConstants.mainColor.text} 
+          backgroundColor={colorConstants.mainColor.background}
+          actionGlyphTint={colorConstants.mainColor.text}
                     title={headerTitle}
           canGoBack
           goBack

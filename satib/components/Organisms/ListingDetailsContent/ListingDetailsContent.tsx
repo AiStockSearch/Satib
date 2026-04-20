@@ -1,12 +1,10 @@
-import React, { memo, useMemo } from 'react';
-import { SectionList, StyleSheet, View } from 'react-native';
 import { useLingui } from '@lingui/react';
-import { useTheme } from '@shopify/restyle';
+import { memo, useMemo } from 'react';
+import { SectionList, StyleSheet, View } from 'react-native';
 
-import type { AppRestyleTheme } from '@/theme';
-import { vs } from '@/utils/scale';
-import { withRuntimeSafeBlock } from '@/core/runtime';
 import { colors as colorsConstants } from '@/constants/Colors';
+import { withRuntimeSafeBlock } from '@/core/runtime';
+import { vs } from '@/utils/scale';
 import type { ListingDetailsContentProps } from './ListingDetailsContent.types';
 import {
   ListingDetailsAskSection,
@@ -29,6 +27,17 @@ type ListingDetailsSectionKey =
   | 'ask'
   | 'similar';
 
+const listStyles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  sectionListContent: {
+    gap: vs(6),
+    paddingBottom: vs(24),
+    backgroundColor: colorsConstants.mainColor.background,
+  },
+  renderSectionFooter: { height: vs(120) },
+})
 
 const ListingDetailsContentBase = memo(function ListingDetailsContent({
   mode = 'details',
@@ -79,22 +88,6 @@ const ListingDetailsContentBase = memo(function ListingDetailsContent({
   footerComponent,
 }: ListingDetailsContentProps) {
   const { i18n } = useLingui();
-  const theme = useTheme<AppRestyleTheme>();
-  const listStyles = useMemo(
-    () =>
-      StyleSheet.create({
-        container: {
-          flex: 1,
-        },
-        sectionListContent: {
-          gap: vs(6),
-          paddingBottom: vs(24),
-          backgroundColor:colorsConstants.mainColor.background,
-        },
-        renderSectionFooter: { height: vs(120) },
-      }),
-    [theme]
-  );
 
   const sections: Array<{ key: ListingDetailsSectionKey; data: [ListingDetailsSectionKey] }> = [
     { key: 'hero', data: ['hero'] },
@@ -196,10 +189,10 @@ const ListingDetailsContentBase = memo(function ListingDetailsContent({
               headerAction={
                 mode === 'previewEdit' && onPressEditCharacteristics
                   ? {
-                      label: u.editSectionLabel,
-                      onPress: onPressEditCharacteristics,
-                      testID: 'listing-preview-edit-characteristics',
-                    }
+                    label: u.editSectionLabel,
+                    onPress: onPressEditCharacteristics,
+                    testID: 'listing-preview-edit-characteristics',
+                  }
                   : undefined
               }
             />
@@ -213,7 +206,7 @@ const ListingDetailsContentBase = memo(function ListingDetailsContent({
               lastSeenMissing={u.sellerLastSeenMissing}
               replyMissing={u.sellerReplyMissing}
               seller={seller}
-              
+
               onPressSeller={onPressSeller}
               onPressReviews={onPressSellerReviews}
               headerAction={

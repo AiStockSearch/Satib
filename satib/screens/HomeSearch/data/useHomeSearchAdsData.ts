@@ -2,6 +2,7 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
 import { adsApi } from '@/api/ads';
+import { mapDynamicAttributesToSearchParams } from '@/screens/CategoryFilters/domain/mapDynamicAttributesToSearchParams';
 
 import { mapHomeSearchSortIdToPublicSort } from './mapHomeSearchSortIdToPublicSort';
 import { marketToSearchDisplayCurrency } from './marketToSearchDisplayCurrency';
@@ -22,6 +23,7 @@ export type UseHomeSearchAdsDataParams = {
   region?: string;
   minPrice?: number | null;
   maxPrice?: number | null;
+  dynamicAttributes?: Record<string, unknown>;
 };
 
 export function useHomeSearchAdsData(params: UseHomeSearchAdsDataParams) {
@@ -34,12 +36,17 @@ export function useHomeSearchAdsData(params: UseHomeSearchAdsDataParams) {
   const region = (params.region ?? '').trim();
   const minPrice = params.minPrice != null && Number.isFinite(params.minPrice) ? params.minPrice : undefined;
   const maxPrice = params.maxPrice != null && Number.isFinite(params.maxPrice) ? params.maxPrice : undefined;
+  const dynamicAttributes = useMemo(
+    () => mapDynamicAttributesToSearchParams(params.dynamicAttributes ?? {}),
+    [params.dynamicAttributes]
+  );
 
   const hasStructuralFilters =
     categoryId.length > 0 ||
     region.length > 0 ||
     minPrice != null ||
-    maxPrice != null;
+    maxPrice != null ||
+    Object.keys(dynamicAttributes).length > 0;
 
   const canSearch =
     params.enabled !== false && (debouncedQuery.length > 0 || hasStructuralFilters);
@@ -53,6 +60,7 @@ export function useHomeSearchAdsData(params: UseHomeSearchAdsDataParams) {
       region,
       minPrice ?? '',
       maxPrice ?? '',
+      JSON.stringify(dynamicAttributes),
       displayCurrency,
       backendSortBy ?? 'views:desc',
       params.locale,
@@ -69,6 +77,7 @@ export function useHomeSearchAdsData(params: UseHomeSearchAdsDataParams) {
         location: region || undefined,
         minPrice: minPrice ?? undefined,
         maxPrice: maxPrice ?? undefined,
+        ...dynamicAttributes,
         displayCurrency,
       }),
     getNextPageParam: (lastPage) => {

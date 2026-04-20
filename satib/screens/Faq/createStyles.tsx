@@ -77,7 +77,7 @@ export function createStyles(colors: AppRestyleTheme['colors']) {
       backgroundColor: colorsConstants.mainColor.background,
     },
     sectionHeaderText: {
-      color: colorsConstants.mainColor.text,
+      color: colorsConstants.mainColor.background,
       fontSize: ms(16),
       lineHeight: vs(18),
     },
@@ -103,7 +103,7 @@ export function createStyles(colors: AppRestyleTheme['colors']) {
     },
     faqItemCard: {
       borderWidth: s(1),
-      backgroundColor: colorsConstants.mainColor.background,
+      backgroundColor: colorsConstants.footerLink.background,
       marginHorizontal: s(20),
       borderRadius: s(10),
       borderColor: colorsConstants.footerLink.background,

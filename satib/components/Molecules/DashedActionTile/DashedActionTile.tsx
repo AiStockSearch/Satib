@@ -1,11 +1,9 @@
 import React, { memo, useMemo } from 'react';
 import { Pressable, StyleProp, StyleSheet, TextStyle, View, ViewStyle } from 'react-native';
-import { useTheme } from '@shopify/restyle';
 
-import type { AppRestyleTheme } from '@/theme';
 import { Typography } from '@/components/Typography';
 import { ms, s, vs } from '@/utils/scale';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 export type DashedActionTileVariant = 'card' | 'grid';
 
 export type DashedActionTileProps = {
@@ -21,6 +19,42 @@ export type DashedActionTileProps = {
   titleStyle?: StyleProp<TextStyle>;
 };
 
+
+const styles =  StyleSheet.create({
+  tile: {
+    borderRadius: ms(16),
+    borderWidth: ms(1),
+    borderStyle: 'dashed',
+    borderColor: colorsConstants.footerLink.text,
+    backgroundColor: colorsConstants.footerLink.background,
+    paddingVertical: vs(18),
+    paddingHorizontal: s(16),
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: vs(6),
+  },
+  tileFill: {
+    flex: 1,
+  },
+  title: {
+    color: colorsConstants.mainColor.text,
+    textAlign: 'center',
+  },
+  gridTitle: {
+    color: colorsConstants.external.text,
+    textAlign: 'center',
+    fontSize: ms(14),
+    lineHeight: ms(14),
+  },
+  subtitle: {
+    color: colorsConstants.footerLink.text,
+    textAlign: 'center',
+  },
+  gridTile: {
+    borderColor: colorsConstants.external.text,
+  },
+})
+
 export const DashedActionTile = memo(function DashedActionTile({
   variant = 'card',
   titleLines,
@@ -33,46 +67,7 @@ export const DashedActionTile = memo(function DashedActionTile({
   tileStyle,
   titleStyle,
 }: DashedActionTileProps) {
-  const { colors } = useTheme<AppRestyleTheme>();
 
-  const styles = useMemo(
-    () =>
-      StyleSheet.create({
-        tile: {
-          borderRadius: ms(16),
-          borderWidth: ms(1),
-          borderStyle: 'dashed',
-          borderColor: colors.borderSubtle,
-          backgroundColor: colors.backgroundSurface,
-          paddingVertical: vs(18),
-          paddingHorizontal: s(16),
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: vs(6),
-        },
-        tileFill: {
-          flex: 1,
-        },
-        title: {
-          color: colors.foregroundRegular,
-          textAlign: 'center',
-        },
-        gridTitle: {
-          color: colors.highlightPrimary,
-          textAlign: 'center',
-          fontSize: ms(14),
-          lineHeight: ms(14),
-        },
-        subtitle: {
-          color: colors.highlightPrimary,
-          textAlign: 'center',
-        },
-        gridTile: {
-          borderColor: colors.highlightPrimary,
-        },
-      }),
-    [colors],
-  );
 
   const content =
     variant === 'grid' ? (

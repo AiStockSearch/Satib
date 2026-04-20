@@ -284,7 +284,7 @@ export type GetAdsParams = {
   lat?: number;
   lng?: number;
   radiusKm?: number;
-};
+} & Record<string, string | number | boolean | undefined>;
 
 /**
  * Собирает query для курсорных листингов: только определённые поля (без `undefined` / `null`).
@@ -331,6 +331,26 @@ function mapLegacyPublicSortToSearchSortBy(sort?: PublicAdsListSort): AdsSearchS
  */
 export function buildSearchAdsQueryParams(params: GetAdsParams): Record<string, string | number | boolean> {
   const q: Record<string, string | number | boolean> = {};
+  const reservedKeys = new Set([
+    'query',
+    'categoryId',
+    'userId',
+    'cursor',
+    'limit',
+    'sort',
+    'sortBy',
+    'minPrice',
+    'maxPrice',
+    'displayCurrency',
+    'location',
+    'condition',
+    'exchangeOnly',
+    'ratingFrom',
+    'ratingTo',
+    'lat',
+    'lng',
+    'radiusKm',
+  ]);
   if (params.query != null && params.query.trim() !== '') q.query = params.query.trim();
   if (params.categoryId != null && params.categoryId !== '') q.categoryId = params.categoryId;
   if (params.userId != null && params.userId !== '') q.userId = params.userId;
@@ -352,6 +372,22 @@ export function buildSearchAdsQueryParams(params: GetAdsParams): Record<string, 
   if (params.lat != null && Number.isFinite(params.lat)) q.lat = params.lat;
   if (params.lng != null && Number.isFinite(params.lng)) q.lng = params.lng;
   if (params.radiusKm != null && Number.isFinite(params.radiusKm)) q.radiusKm = params.radiusKm;
+
+  for (const [key, value] of Object.entries(params)) {
+    if (reservedKeys.has(key)) continue;
+    if (Object.prototype.hasOwnProperty.call(q, key)) continue;
+    if (typeof value === 'string' && value.trim().length > 0) {
+      q[key] = value.trim();
+      continue;
+    }
+    if (typeof value === 'number' && Number.isFinite(value)) {
+      q[key] = value;
+      continue;
+    }
+    if (typeof value === 'boolean') {
+      q[key] = value;
+    }
+  }
   return q;
 }
 

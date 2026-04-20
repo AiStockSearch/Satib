@@ -6,7 +6,7 @@ import { SettingsFormCheckboxRow } from '@/components/Molecules/SettingsFormChec
 import { SmoothToggleSwitch } from '@/components/Molecules/SmoothToggleSwitch';
 import { Typography } from '@/components/Typography';
 import { CtaButton } from '@/components/Molecules/CtaButton';
-
+import { colorsInputStyles } from '@/constants/Colors';
 import type {
   PriceContactsWizardCurrency,
   PriceContactsWizardMode,
@@ -59,7 +59,11 @@ export function PriceContactsWizardView(props: PriceContactsWizardViewProps) {
   ]);
 
   return (
-    <ScrollView contentContainerStyle={styles.root} testID='listing-wizard-step5-root'>
+    <ScrollView
+      bounces={false}
+      contentContainerStyle={styles.root}
+      testID='listing-wizard-step5-root'
+    >
       {/* Alias testID для консистентных e2e/smoke тестов (step-<index>-root). */}
       <View testID='listing-wizard-step-5-root' />
       <View style={styles.tabsRow} testID='listing-wizard-step5-tabs'>
@@ -106,6 +110,7 @@ export function PriceContactsWizardView(props: PriceContactsWizardViewProps) {
             label={copy.priceLabel}
             value={priceAmount}
             placeholder={copy.pricePlaceholder}
+            style={colorsInputStyles.input}
             onChangeText={onChangePriceAmount}
             editable={priceEditable}
             inputProps={{ keyboardType: 'numeric' }}

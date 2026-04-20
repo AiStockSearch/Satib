@@ -2,10 +2,8 @@
 import { LegalFooter } from '@/components/Organisms/LegalFooter';
 import { MarketingRequisitesBlock } from '@/components/Organisms/Marketing/MarketingRequisitesBlock';
 import { colors as colorsConstants } from '@/constants/Colors';
-import type { AppRestyleTheme } from '@/theme/restyleTheme';
 import { s, vs } from '@/utils/scale';
-import { useTheme } from '@shopify/restyle';
-import { memo, useMemo } from 'react';
+import { memo } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 
 import { AppHeader } from '@/wrapper/AppHeader';
@@ -15,19 +13,15 @@ export type OurCompanyContentProps = {
   vm: OurCompanyViewModel;
 } & OurCompanyHandlers;
 
+const themed = StyleSheet.create({
+  scrollCanvas: { backgroundColor: colorsConstants.mainColor.background },
+  backButton: { backgroundColor: colorsConstants.mainColor.background },
+})
+
 export const OurCompanyContent = memo(function OurCompanyContent({
   vm,
   onPressBack,
 }: OurCompanyContentProps) {
-  const { colors } = useTheme<AppRestyleTheme>();
-  const themed = useMemo(
-    () =>
-      StyleSheet.create({
-        scrollCanvas: { backgroundColor: colorsConstants.mainColor.background },
-        backButton: { backgroundColor: colorsConstants.mainColor.background },
-      }),
-    [colors]
-  );
 
   return (
     <>
@@ -45,11 +39,11 @@ export const OurCompanyContent = memo(function OurCompanyContent({
         contentContainerStyle={[styles.contentContainer, themed.scrollCanvas]}
         showsVerticalScrollIndicator={false}
       >
-          <MarketingRequisitesBlock
-            title={vm.requisitesTitle}
-            rows={vm.requisitesRows}
-            testID='our-company-requisites-block'
-          />
+        <MarketingRequisitesBlock
+          title={vm.requisitesTitle}
+          rows={vm.requisitesRows}
+          testID='our-company-requisites-block'
+        />
         <LegalFooter />
       </ScrollView>
     </>

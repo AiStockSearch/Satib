@@ -161,6 +161,7 @@ export function CategoryFiltersScreen({ navigation, route }: Props) {
   return (
       <CategoryFiltersWrapper
         vm={vm}
+        locale={i18n.locale ?? 'ru'}
         categoryTreeRoot={categoryTreeRoot}
         categoryTreeLoading={treeQuery.isLoading}
         categoryTreeError={treeQuery.isError}

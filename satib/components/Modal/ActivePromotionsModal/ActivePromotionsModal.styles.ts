@@ -1,10 +1,9 @@
 import { StyleSheet } from 'react-native';
 
-import type { AppRestyleTheme } from '@/theme';
-import { ms, s, vs } from '@/utils/scale';
 import { colors as colorsConstants } from '@/constants/Colors';
+import { ms, s, vs } from '@/utils/scale';
 
-export function createActivePromotionsModalStyles(colors: AppRestyleTheme['colors']) {
+export function createActivePromotionsModalStyles() {
   return StyleSheet.create({
     card: {
       borderRadius: ms(16),
@@ -27,7 +26,7 @@ export function createActivePromotionsModalStyles(colors: AppRestyleTheme['color
     },
     itemCardDanger: {
       borderWidth: 1,
-      borderColor: colors.promotionStatusInsufficient,
+      borderColor: colorsConstants.dangerPrimary.text,
     },
     itemCardDisabled: {
       opacity: 0.45,

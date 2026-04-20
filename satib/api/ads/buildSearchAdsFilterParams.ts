@@ -2,6 +2,7 @@ import {
   ADS_SEARCH_REGION_SLUG_TO_DTO,
   normalizeAdsSearchRegionSlugKey,
 } from '@/screens/CreateListing/domain/resolve-ads-region/resolveAdsRegionFromLocation';
+import { mapDynamicAttributesToSearchParams } from '@/screens/CategoryFilters/domain/mapDynamicAttributesToSearchParams';
 import { inferRegionSlugFromLocationLabel } from '@/screens/CategoryFilters/utils/categoryFiltersLocationRegions';
 import type { NormalizedSearchQuery } from '@/utils/searchFilters';
 
@@ -26,7 +27,8 @@ export type SearchAdsFilterParams = Pick<
   | 'lat'
   | 'lng'
   | 'radiusKm'
->;
+> &
+  Record<string, string | number | boolean | undefined>;
 
 /**
  * Детерминированный ключ для React Query: одинаковые фильтры → одинаковая строка.
@@ -74,5 +76,6 @@ export function buildSearchAdsFilterParamsFromNormalizedQuery(
     out.lat = f.mapPoint.lat;
     out.lng = f.mapPoint.lng;
   }
+  Object.assign(out, mapDynamicAttributesToSearchParams(f.dynamicAttributes ?? {}));
   return out;
 }

@@ -1,4 +1,4 @@
-import React, { memo, useCallback } from 'react';
+import { memo, useCallback } from 'react';
 import type { ListRenderItemInfo } from 'react-native';
 
 import { SettingsActionBlock } from '@/components/Organisms/SettingsActionBlock';
@@ -23,7 +23,6 @@ export const SettingsScreenView = memo(function SettingsScreenView({
         rows={item.rows}
         backgroundColor={item.backgroundColor}
         borderColor={cardBorder}
-        separatorColor={separatorColor}
         testID={`settings-block-${item.id}`}
       />
     ),

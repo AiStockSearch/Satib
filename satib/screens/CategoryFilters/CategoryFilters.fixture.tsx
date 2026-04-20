@@ -1,6 +1,7 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import type { ListingWizardCategoryNode } from '@/features/listing-wizard';
 import type { CategoryFiltersViewModel } from './CategoryFilters.types';
@@ -79,9 +80,12 @@ const initialValues = {
 };
 
 function WithProviders({ children }: React.PropsWithChildren) {
+  const queryClient = new QueryClient();
   return (
     <SafeAreaProvider>
-      <LinguiProvider>{children}</LinguiProvider>
+      <LinguiProvider>
+        <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+      </LinguiProvider>
     </SafeAreaProvider>
   );
 }
@@ -91,6 +95,7 @@ export default {
     <WithProviders>
       <CategoryFiltersWrapper
         vm={vm}
+        locale='ru'
         categoryTreeRoot={MOCK_CATEGORY_TREE}
         categoryTreeLoading={false}
         categoryTreeError={false}
@@ -115,6 +120,7 @@ export default {
     <WithProviders>
       <CategoryFiltersWrapper
         vm={vm}
+        locale='ru'
         categoryTreeRoot={MOCK_CATEGORY_TREE}
         categoryTreeLoading={false}
         categoryTreeError={false}

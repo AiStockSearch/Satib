@@ -8,6 +8,8 @@ import { ms, s, vs } from '@/utils/scale';
 import { Typography } from '@/components/Typography';
 import { digitsOnly, getNationalPlaceholder, getPhoneFlagSvg } from '@/utils/phone';
 import type { PhoneFieldProps } from './PhoneField.types';
+import { colorsInputStyles } from '@/constants/Colors';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 export const PhoneField = memo(function PhoneField({
   label,
@@ -38,27 +40,29 @@ export const PhoneField = memo(function PhoneField({
     () =>
       StyleSheet.create({
         label: {
-          color: colors.foregroundRegular,
+          color: colorsConstants.mainColor.text,
           marginBottom: vs(8),
-          width: '100%',
+          fontSize: ms(14),
+          lineHeight: ms(14),
+          letterSpacing: 0,
         },
         row: {
           flexDirection: 'row',
           alignItems: 'center',
           borderRadius: ms(12),
-          backgroundColor: colors.backgroundSurface,
+          backgroundColor: colorsConstants.footerLink.background,
           borderWidth: ms(1),
-          borderColor: colors.settingsCardBorder,
+          borderColor: colorsConstants.footerLink.text,
           height: vs(38),
           gap: s(10),
           width: '100%',
           opacity: isDisabled ? 0.9 : 1,
         },
         rowIncomplete: {
-          backgroundColor: colors.settingsCardSurface,
+          backgroundColor: colorsConstants.footerLink.background,
         },
         rowError: {
-          borderColor: colors.errorPrimary,
+          borderColor: colorsConstants.dangerPrimary.text,
         },
         countryButton: {
           flexDirection: 'row',
@@ -77,19 +81,20 @@ export const PhoneField = memo(function PhoneField({
           overflow: 'hidden',
         },
         dialCode: {
-          color: colors.foregroundRegular,
+          color: colorsConstants.mainColor.text,
           fontSize: ms(14),
-          lineHeight: ms(16),
+          lineHeight: ms(14),
+          paddingTop:ms(5)
         },
         input: {
           flex: 1,
-          color: colors.foregroundRegular,
+          color: colorsConstants.mainColor.text,
           paddingVertical: 0,
           fontSize: ms(14),
-          lineHeight: ms(16),
+          lineHeight: ms(14),
         },
         error: {
-          color: colors.errorPrimary,
+          color: colorsConstants.dangerPrimary.text,
           marginTop: vs(8),
           fontSize: ms(12),
           lineHeight: ms(14),
@@ -111,10 +116,10 @@ export const PhoneField = memo(function PhoneField({
     <View style={{ width: '100%' }} testID={`${testIDPrefix}.root`}>
       <Typography
         variant='span'
-        weight='semibold'
+        weight='regular'
         style={styles.label}
-        lightColor={colors.foregroundRegular}
-        darkColor={colors.foregroundRegular}
+        lightColor={colorsConstants.mainColor.text}
+        darkColor={colorsConstants.mainColor.text}
       >
         {label}
       </Typography>
@@ -156,7 +161,7 @@ export const PhoneField = memo(function PhoneField({
           returnKeyType={returnKeyType}
           blurOnSubmit={false}
           editable={!isDisabled}
-          style={styles.input}
+          style={[styles.input, colorsInputStyles.input]}
         />
       </View>
 

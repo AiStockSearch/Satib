@@ -26,9 +26,7 @@ export const PriceContactsWizard = memo(function PriceContactsWizard({
   onChangeContactPhone,
   copy,
 }: PriceContactsWizardProps) {
-  const theme = useTheme<AppRestyleTheme>();
-
-  const styles = useMemo(() => createPriceContactsWizardStyles(theme.colors), [theme.colors]);
+  const styles = createPriceContactsWizardStyles()
 
   const onPressMode = useCallback(
     (next: PriceContactsWizardMode) => {

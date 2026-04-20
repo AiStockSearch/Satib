@@ -4,7 +4,7 @@ import { useTextFieldFocusChain } from '@/components/Molecules/AppTextField/useT
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import { ModalAppHeader } from '@/components/Molecules/Modal';
 import { Typography } from '@/components/Typography';
-import { colors as colorsConstants } from '@/constants/Colors';
+import { colors as colorConstants } from '@/constants/Colors';
 import type { ListingWizardManualAddressForm } from '@/features/listing-wizard';
 import { s, vs } from '@/utils/scale';
 import { useCallback, useMemo, useRef, useState } from 'react';
@@ -306,7 +306,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    backgroundColor: colorsConstants.mainColor.background,
+    backgroundColor: colorConstants.mainColor.background,
   },
   keyboard: {
     flex: 1,
@@ -324,7 +324,7 @@ const styles = StyleSheet.create({
   },
   submitError: {
     marginTop: vs(8),
-    color: colorsConstants.dangerPrimary.text,
+    color: colorConstants.dangerPrimary.text,
   },
   actions: {
     flexDirection: 'row',
@@ -332,7 +332,7 @@ const styles = StyleSheet.create({
     marginTop: vs(16),
   },
   clearGlyph: {
-    color: colorsConstants.footerLink.text,
+    color: colorConstants.footerLink.text,
     fontSize: vs(14),
     lineHeight: vs(14),
     paddingHorizontal: s(2),

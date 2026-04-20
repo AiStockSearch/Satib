@@ -5,7 +5,6 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTheme } from '@shopify/restyle';
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
 
 import type { AdListItemDto } from '@/api/ads';
 import {
@@ -21,6 +20,7 @@ import { navigateToAppDetails } from '@/navigation/navigate/navigateToAppDetails
 import type { AppStackParamList, HomeStackParamList } from '@/navigation/types';
 import { mapAdToHomeItem } from '@/screens/Home/domain/homeAdsMapper';
 import type { HomeSectionItem } from '@/screens/Home/Home.types';
+import { mapDynamicAttributesToSummary } from '@/screens/CategoryFilters/domain/mapDynamicAttributesToSummary';
 import type { AppRestyleTheme } from '@/theme';
 
 import { useHomeSearchAdsData } from './data/useHomeSearchAdsData';
@@ -32,7 +32,74 @@ type Props = NativeStackScreenProps<HomeStackParamList, 'HomeSearch'>;
 const HOME_SEARCH_SORT_OPTION_TEST_ID_PREFIX = `${SORT_SURFACE_OPTION_TEST_ID_PREFIX['home-subcategories-feed']}-home-search`;
 const HOME_SEARCH_SORT_MODAL_CLOSE_TEST_ID = 'home-search-sort-close-button';
 
-export function HomeSearchConnectedScreen({ route }: Props) {
+type HomeSearchFilterTagKind = 'category' | 'region' | 'price' | 'dynamic';
+
+type HomeSearchFilterTag = {
+  id: string;
+  label: string;
+  kind: HomeSearchFilterTagKind;
+  dynamicKey?: string;
+};
+
+function buildFilterSummaryTags(input: {
+  filterSummaryLine: string;
+  hasCategoryId: boolean;
+  hasRegion: boolean;
+  hasPrice: boolean;
+  dynamicAttributes: Record<string, string | number | boolean>;
+}): HomeSearchFilterTag[] {
+  const parts = input.filterSummaryLine
+    .split(' · ')
+    .map((part) => part.trim())
+    .filter(Boolean);
+  if (parts.length === 0) return [];
+
+  const tags: HomeSearchFilterTag[] = [];
+  let index = 0;
+
+  if (input.hasCategoryId && parts[index]) {
+    tags.push({ id: 'category', label: parts[index], kind: 'category' });
+    index += 1;
+  }
+  if (input.hasRegion && parts[index]) {
+    tags.push({ id: 'region', label: parts[index], kind: 'region' });
+    index += 1;
+  }
+  if (input.hasPrice && parts[index]) {
+    tags.push({ id: 'price', label: parts[index], kind: 'price' });
+    index += 1;
+  }
+
+  const dynamicSummaryByKey = new Map<string, string>();
+  Object.entries(input.dynamicAttributes).forEach(([key, value]) => {
+    const summary = mapDynamicAttributesToSummary({ [key]: value })[0];
+    if (summary) dynamicSummaryByKey.set(key, summary);
+  });
+
+  const unresolvedDynamicParts = [...parts.slice(index)];
+  const matchedDynamicKeys = new Set<string>();
+  for (const [key, summary] of dynamicSummaryByKey.entries()) {
+    const partIndex = unresolvedDynamicParts.indexOf(summary);
+    if (partIndex === -1) continue;
+    matchedDynamicKeys.add(key);
+    unresolvedDynamicParts.splice(partIndex, 1);
+    tags.push({ id: `dynamic-${key}`, label: summary, kind: 'dynamic', dynamicKey: key });
+  }
+
+  Object.entries(input.dynamicAttributes).forEach(([key, value], dynamicIndex) => {
+    if (matchedDynamicKeys.has(key)) return;
+    const summary = mapDynamicAttributesToSummary({ [key]: value })[0] ?? `${key}: ${String(value)}`;
+    tags.push({ id: `dynamic-${key}-${dynamicIndex}`, label: summary, kind: 'dynamic', dynamicKey: key });
+  });
+
+  unresolvedDynamicParts.forEach((label, dynamicIndex) => {
+    tags.push({ id: `dynamic-unmapped-${dynamicIndex}`, label, kind: 'dynamic' });
+  });
+
+  return tags;
+}
+
+export function HomeSearchConnectedScreen({ route, navigation }: Props) {
   const appNavigation = useNavigation<NavigationProp<AppStackParamList>>();
   const { i18n } = useLingui();
   const theme = useTheme<AppRestyleTheme>();
@@ -49,7 +116,22 @@ export function HomeSearchConnectedScreen({ route }: Props) {
   const searchRegion = route.params?.searchRegion?.trim() ?? '';
   const searchMinPrice = route.params?.searchMinPrice;
   const searchMaxPrice = route.params?.searchMaxPrice;
+  const searchDynamicAttributes = route.params?.searchDynamicAttributes ?? {};
   const filterSummaryLine = route.params?.searchFiltersSummary?.trim() ?? '';
+  const hasPriceFilter =
+    (searchMinPrice != null && Number.isFinite(searchMinPrice)) ||
+    (searchMaxPrice != null && Number.isFinite(searchMaxPrice));
+  const filterSummaryTags = React.useMemo(
+    () =>
+      buildFilterSummaryTags({
+        filterSummaryLine,
+        hasCategoryId: searchCategoryId.length > 0,
+        hasRegion: searchRegion.length > 0,
+        hasPrice: hasPriceFilter,
+        dynamicAttributes: searchDynamicAttributes,
+      }),
+    [filterSummaryLine, hasPriceFilter, searchCategoryId, searchDynamicAttributes, searchRegion]
+  );
 
   useFocusEffect(
     React.useCallback(() => {
@@ -75,6 +157,7 @@ export function HomeSearchConnectedScreen({ route }: Props) {
     region: searchRegion || undefined,
     minPrice: searchMinPrice ?? null,
     maxPrice: searchMaxPrice ?? null,
+    dynamicAttributes: searchDynamicAttributes,
   });
 
   const searchQuery = route.params?.searchQuery;
@@ -131,7 +214,7 @@ export function HomeSearchConnectedScreen({ route }: Props) {
         }),
         { tint: theme.colors.modalIconDefault }
       ),
-    [i18n, theme.colors.modalIconDefault]
+    [i18n]
   );
 
   const onPressSort = React.useCallback(() => {
@@ -154,6 +237,47 @@ export function HomeSearchConnectedScreen({ route }: Props) {
     });
   }, [appNavigation, initialCategoryId, initialCategoryLabel, searchCategoryId]);
 
+  const onRemoveFilterTag = React.useCallback(
+    (tagId: string) => {
+      const tag = filterSummaryTags.find((entry) => entry.id === tagId);
+      if (!tag) return;
+
+      const nextTags = filterSummaryTags.filter((entry) => entry.id !== tagId);
+      const nextSummary = nextTags.map((entry) => entry.label).join(' · ');
+      const nextParams: NonNullable<HomeStackParamList['HomeSearch']> = {
+        ...(route.params ?? {}),
+      };
+      delete nextParams.searchFiltersSummary;
+
+      if (nextSummary.length > 0) {
+        nextParams.searchFiltersSummary = nextSummary;
+      }
+
+      if (tag.kind === 'category') {
+        delete nextParams.searchCategoryId;
+      }
+      if (tag.kind === 'region') {
+        delete nextParams.searchRegion;
+      }
+      if (tag.kind === 'price') {
+        delete nextParams.searchMinPrice;
+        delete nextParams.searchMaxPrice;
+      }
+      if (tag.kind === 'dynamic' && tag.dynamicKey) {
+        const nextDynamic = { ...(nextParams.searchDynamicAttributes ?? {}) };
+        delete nextDynamic[tag.dynamicKey];
+        if (Object.keys(nextDynamic).length > 0) {
+          nextParams.searchDynamicAttributes = nextDynamic;
+        } else {
+          delete nextParams.searchDynamicAttributes;
+        }
+      }
+
+      navigation.setParams(nextParams);
+    },
+    [filterSummaryTags, navigation, route.params]
+  );
+
   const onPressItem = React.useCallback(
     (item: HomeSectionItem) => {
       navigateToAppDetails(
@@ -172,8 +296,8 @@ export function HomeSearchConnectedScreen({ route }: Props) {
   const hasStructuralSearch =
     searchCategoryId.length > 0 ||
     searchRegion.length > 0 ||
-    (searchMinPrice != null && Number.isFinite(searchMinPrice)) ||
-    (searchMaxPrice != null && Number.isFinite(searchMaxPrice));
+    hasPriceFilter ||
+    Object.keys(searchDynamicAttributes).length > 0;
 
   const isInitialState = !hasSubmittedNonEmptyQuery && !hasStructuralSearch;
   const isDebouncePending = submittedQuery.length > 0 && adsQuery.debouncedQuery !== submittedQuery;
@@ -183,7 +307,7 @@ export function HomeSearchConnectedScreen({ route }: Props) {
     (hasStructuralSearch && adsQuery.isFetched && !adsQuery.isLoading);
 
   return (
-    <View style={styles.root}>
+    <>
       <HomeSearchView
         headerCopy={{
           title: i18n._(t`Поиск`),
@@ -198,11 +322,13 @@ export function HomeSearchConnectedScreen({ route }: Props) {
           filtersButtonLabel: i18n._(t`Фильтры`),
         }}
         filterSummaryLine={filterSummaryLine || null}
+        filterSummaryTags={filterSummaryTags}
         query={queryDraft ?? ''}
         onChangeQuery={setQueryDraft}
         onSubmitQuery={onSubmitQuery}
         onPressSort={onPressSort}
         onPressFilters={onPressFilters}
+        onRemoveFilterTag={onRemoveFilterTag}
         sortActive={sortActive}
         items={items}
         isInitialState={isInitialState}
@@ -228,16 +354,10 @@ export function HomeSearchConnectedScreen({ route }: Props) {
         optionTestIDPrefix={HOME_SEARCH_SORT_OPTION_TEST_ID_PREFIX}
         closeButtonTestID={HOME_SEARCH_SORT_MODAL_CLOSE_TEST_ID}
       />
-    </View>
+    </>
   );
 }
 
 export function HomeSearchEntryScreen(props: Props) {
   return <HomeSearchConnectedScreen {...props} />;
 }
-
-const styles = StyleSheet.create({
-  root: {
-    flex: 1,
-  },
-});

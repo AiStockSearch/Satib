@@ -1,8 +1,8 @@
-import React, { useMemo } from 'react';
-import { TextInput, View, ScrollView } from 'react-native';
+import { useMemo } from 'react';
+import { ScrollView, TextInput, View } from 'react-native';
 
 import { Typography } from '@/components/Typography';
-
+import { colorsInputStyles } from '@/constants/Colors';
 import type { DescriptionWizardViewProps } from './types';
 
 export function DescriptionWizardView(props: DescriptionWizardViewProps) {
@@ -16,14 +16,14 @@ export function DescriptionWizardView(props: DescriptionWizardViewProps) {
     <ScrollView contentContainerStyle={styles.root} testID="listing-wizard-step4-root">
       {/* Alias testID для консистентных e2e/smoke тестов (step-<index>-root). */}
       <View testID="listing-wizard-step-4-root" />
-      <View style={styles.fieldWrap} testID="listing-wizard-step4-field">
+      <View style={colorsInputStyles.fieldWrap} testID="listing-wizard-step4-field">
         <TextInput
           value={description}
           onChangeText={onChangeText}
           placeholder={copy.placeholder}
           placeholderTextColor={placeholderTextColor}
           multiline
-          style={styles.input}
+          style={colorsInputStyles.input}
           testID="listing-wizard-step4-input"
           accessibilityLabel={copy.placeholder}
         />

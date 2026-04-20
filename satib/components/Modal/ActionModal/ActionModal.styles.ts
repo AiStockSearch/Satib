@@ -1,9 +1,9 @@
 import { StyleSheet } from 'react-native';
 
-import type { AppRestyleTheme } from '@/theme';
+import { colors as colorsConstants } from '@/constants/Colors';
 import { ms, vs } from '@/utils/scale';
 
-export function createActionModalStyles(colors: AppRestyleTheme['colors']) {
+export function createActionModalStyles() {
   return StyleSheet.create({
     card: {
       gap: ms(10),
@@ -14,11 +14,11 @@ export function createActionModalStyles(colors: AppRestyleTheme['colors']) {
       textAlign: 'left',
       fontSize: ms(18),
       fontWeight: 'bold',
-      color: colors.modalTitleText,
+      color: colorsConstants.mainColor.text,
     },
     description: {
       textAlign: 'left',
-      color: colors.modalMetaMuted,
+      color: colorsConstants.mainColor.text,
       fontSize: ms(14),
       lineHeight: ms(16),
       marginBottom: vs(14),

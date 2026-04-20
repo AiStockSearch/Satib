@@ -1,9 +1,17 @@
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { categoriesApi } from '@/api/categories';
 import { getMergedLocationDistrictOptions } from '@/screens/CategoryFilters/utils/buildLocationDistrictOptionsFromAdsTree';
 import type { ListingWizardCategorySegment } from '@/features/listing-wizard';
 import { CategoryTreeSearchModalConnected } from '@/components/Modal/CategoryTreeSearchModal';
 import { SearchableListModalConnected } from '@/components/Modal/SearchableListModal';
 import { useCategoryFiltersState } from '@/screens/CategoryFilters/hooks/useCategoryFiltersState';
+import type { DynamicFieldSchema } from '@/screens/CategoryFilters/domain/dynamicAttributesSchema';
+import { pruneDynamicAttributes } from '@/screens/CategoryFilters/domain/pruneDynamicAttributes';
+import {
+  mapCategorySchemaToDynamicFields,
+  resolveEffectiveDynamicSchema,
+} from '@/screens/CategoryFilters/domain/resolveEffectiveDynamicSchema';
 import {
   buildSelectedLabelsSummary,
   resolveCategoryFilterApplyLabel,
@@ -16,8 +24,20 @@ import {
 import type { CategoryFiltersWrapperProps } from './CategoryFilters.types';
 import { CategoryFiltersView } from './CategoryFilters.screen';
 
+function areDynamicAttributesEqual(
+  left: Record<string, unknown>,
+  right: Record<string, unknown>,
+): boolean {
+  const leftEntries = Object.entries(left);
+  const rightEntries = Object.entries(right);
+  if (leftEntries.length !== rightEntries.length) return false;
+
+  return leftEntries.every(([key, value]) => Object.is(value, right[key]));
+}
+
 export function CategoryFiltersWrapper({
   vm,
+  locale,
   categoryTreeRoot,
   categoryTreeLoading,
   categoryTreeError,
@@ -37,6 +57,17 @@ export function CategoryFiltersWrapper({
   onCategorySlotBlocked,
 }: CategoryFiltersWrapperProps) {
   const { state, update, reset, applyPickedMap } = useCategoryFiltersState(initialValues);
+  const [effectiveSchema, setEffectiveSchema] = useState<DynamicFieldSchema[]>([]);
+  const [dynamicAttributeModalFieldKey, setDynamicAttributeModalFieldKey] = useState<string | null>(null);
+  const leafCategoryId = state.categoryPath[state.categoryPath.length - 1]?.id ?? '';
+
+  const categorySchemaQuery = useQuery({
+    queryKey: ['category-filters', 'dynamic-schema', leafCategoryId, locale],
+    enabled: leafCategoryId.length > 0,
+    queryFn: () => categoriesApi.getCategorySchema({ id: leafCategoryId, lang: locale }),
+    staleTime: 30 * 60 * 1000,
+    retry: 1,
+  });
 
   const initialCategorySnapshotKey = useMemo(
     () =>
@@ -63,6 +94,35 @@ export function CategoryFiltersWrapper({
   useEffect(() => {
     applyPickedMap(pickedMap, vm.selectedLocation);
   }, [applyPickedMap, pickedMap, vm.selectedLocation]);
+
+  const categoryPathKey = useMemo(
+    () => JSON.stringify(state.categoryPath.map((segment) => segment.id)),
+    [state.categoryPath],
+  );
+  useEffect(() => {
+    const backendFields = mapCategorySchemaToDynamicFields(categorySchemaQuery.data?.schema, locale);
+    const nextSchema = resolveEffectiveDynamicSchema({
+      leafCategoryId,
+      categoryPathTitles: state.categoryPath.map((segment) => segment.title),
+      categoryLegacyDisplay: state.categoryLegacyDisplay,
+      backendFields,
+    });
+    setEffectiveSchema(nextSchema);
+
+    const prunedDynamicAttributes = pruneDynamicAttributes(state.dynamicAttributes, nextSchema);
+    if (!areDynamicAttributesEqual(prunedDynamicAttributes, state.dynamicAttributes)) {
+      update({ dynamicAttributes: prunedDynamicAttributes });
+    }
+  }, [
+    categoryPathKey,
+    categorySchemaQuery.data?.schema,
+    leafCategoryId,
+    locale,
+    state.categoryLegacyDisplay,
+    state.categoryPath,
+    state.dynamicAttributes,
+    update,
+  ]);
 
   const categoryModalInitial1 = useMemo(
     () => state.categoryPath.slice(0, 1),
@@ -110,6 +170,40 @@ export function CategoryFiltersWrapper({
     });
   }, [state.locationCountryId, update]);
 
+  const clearAllFilters = useCallback(() => {
+    update({
+      categoryPath: [],
+      categoryLegacyDisplay: '',
+      selectedLocation: '',
+      locationCountryId: '',
+      locationDistrictId: '',
+      locationSearchRegionSlug: '',
+      minPrice: '',
+      maxPrice: '',
+      condition: 'any',
+      selectedDiagonals: [],
+      selectedManufacturers: [],
+      selectedModels: [],
+      ratingFrom: '0',
+      ratingTo: '10',
+      exchangeEnabled: false,
+      mapSource: 'list',
+      mapLat: '',
+      mapLng: '',
+      mapAddress: '',
+      dynamicAttributes: {},
+      categoryModalSlot: null,
+      locationCountryModalVisible: false,
+      locationDistrictModalVisible: false,
+      multiSelectModalType: null,
+      isDiagonalExpanded: false,
+      isRatingExpanded: false,
+      isManufacturerExpanded: true,
+      isModelExpanded: false,
+    });
+    setDynamicAttributeModalFieldKey(null);
+  }, [update]);
+
   const tryOpenCategorySlot = useCallback(
     (slot: 0 | 1 | 2) => {
       if (!categoryTreeRoot || categoryTreeLoading || categoryTreeError) return;
@@ -150,6 +244,34 @@ export function CategoryFiltersWrapper({
     [adsRegionsTree, state.locationCountryId],
   );
 
+  const dynamicModalField = useMemo(
+    () =>
+      effectiveSchema.find(
+        (field) =>
+          field.key === dynamicAttributeModalFieldKey &&
+          (field.type === 'select' || field.type === 'multi-select')
+      ) ?? null,
+    [dynamicAttributeModalFieldKey, effectiveSchema],
+  );
+
+  const dynamicModalItems = useMemo(
+    () =>
+      (dynamicModalField?.options ?? []).map((option) => ({
+        id: option.id,
+        label: option.label,
+      })),
+    [dynamicModalField],
+  );
+
+  const dynamicModalSelectedIds = useMemo(() => {
+    if (!dynamicModalField) return [];
+    const value = state.dynamicAttributes[dynamicModalField.key];
+    if (dynamicModalField.type === 'multi-select') {
+      return Array.isArray(value) ? value.filter((entry): entry is string => typeof entry === 'string') : [];
+    }
+    return typeof value === 'string' && value.length > 0 ? [value] : [];
+  }, [dynamicModalField, state.dynamicAttributes]);
+
   return (
     <>
       <CategoryFiltersView
@@ -174,8 +296,10 @@ export function CategoryFiltersWrapper({
           mapLat: state.mapLat,
           mapLng: state.mapLng,
           mapAddress: state.mapAddress,
+          dynamicAttributes: state.dynamicAttributes,
           locationDistrictRows,
         }}
+        effectiveSchema={effectiveSchema}
         isDiagonalExpanded={state.isDiagonalExpanded}
         isRatingExpanded={state.isRatingExpanded}
         isManufacturerExpanded={state.isManufacturerExpanded}
@@ -209,9 +333,18 @@ export function CategoryFiltersWrapper({
         onSetRatingFrom={(value) => update({ ratingFrom: value })}
         onSetRatingTo={(value) => update({ ratingTo: value })}
         onSetExchangeEnabled={(value) => update({ exchangeEnabled: value })}
+        onSetDynamicAttribute={(fieldKey, value) =>
+          update({
+            dynamicAttributes: {
+              ...state.dynamicAttributes,
+              [fieldKey]: value,
+            },
+          })
+        }
+        onOpenDynamicAttributeModal={(fieldKey) => setDynamicAttributeModalFieldKey(fieldKey)}
         onClose={onClose}
         onClear={() => {
-          reset(initialValues);
+          clearAllFilters();
           onClear();
         }}
         onApply={() =>
@@ -241,6 +374,7 @@ export function CategoryFiltersWrapper({
             mapLat: state.mapLat,
             mapLng: state.mapLng,
             mapAddress: state.mapAddress,
+            dynamicAttributes: state.dynamicAttributes,
           })
         }
       />
@@ -411,6 +545,32 @@ export function CategoryFiltersWrapper({
             return;
           }
           update({ selectedModels: ids });
+        }}
+      />
+
+      <SearchableListModalConnected
+        visible={dynamicModalField != null}
+        onClose={() => setDynamicAttributeModalFieldKey(null)}
+        mode={dynamicModalField?.type === 'multi-select' ? 'multi' : 'single'}
+        title={dynamicModalField?.label ?? ''}
+        closeLabel={vm.modalCloseLabel}
+        submitLabel='Готово'
+        searchEnabled={dynamicModalItems.length > 8}
+        items={dynamicModalItems}
+        selectedIds={dynamicModalSelectedIds}
+        onSubmitSelection={(payload) => {
+          if (!dynamicModalField) return;
+          const nextValue =
+            dynamicModalField.type === 'multi-select'
+              ? payload.selectedIds
+              : (payload.selectedIds[0] ?? '');
+          update({
+            dynamicAttributes: {
+              ...state.dynamicAttributes,
+              [dynamicModalField.key]: nextValue,
+            },
+          });
+          setDynamicAttributeModalFieldKey(null);
         }}
       />
     </>

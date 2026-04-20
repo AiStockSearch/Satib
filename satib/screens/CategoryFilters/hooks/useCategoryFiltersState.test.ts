@@ -22,6 +22,7 @@ const initialValues = {
   mapLat: '',
   mapLng: '',
   mapAddress: '',
+  dynamicAttributes: {},
 };
 
 describe('useCategoryFiltersState reducer', () => {
@@ -35,6 +36,16 @@ describe('useCategoryFiltersState reducer', () => {
     expect(next.categoryLegacyDisplay).toBe('Ноутбуки');
     expect(next.exchangeEnabled).toBe(true);
     expect(next.selectedLocation).toBe('Ташкент');
+  });
+
+  it('updates dynamicAttributes via patch', () => {
+    const state = createCategoryFiltersState(initialValues);
+    const next = categoryFiltersStateReducer(state, {
+      type: 'patch',
+      payload: { dynamicAttributes: { rooms: '2' } },
+    });
+
+    expect(next.dynamicAttributes).toEqual({ rooms: '2' });
   });
 
   it('resets to initial values', () => {
