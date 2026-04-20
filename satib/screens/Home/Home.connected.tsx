@@ -170,7 +170,7 @@ function HomeScreenBase({ navigation, route }: Props) {
   );
 
   return (
-    <View style={styles.root}>
+    <>
       <HomeView
         vm={vm}
         headerCopy={customText.headerCopy}
@@ -210,7 +210,7 @@ function HomeScreenBase({ navigation, route }: Props) {
         primaryLoading={pushPrompt.primaryLoading}
         testIDPrefix='home-push-notification-prompt'
       />
-    </View>
+    </>
   );
 }
 

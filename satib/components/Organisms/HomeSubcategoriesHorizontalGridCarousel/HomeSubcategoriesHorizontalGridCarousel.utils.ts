@@ -28,16 +28,15 @@ export const SUBCATEGORIES_CAROUSEL_SINGLE_HEIGHT = SUBCATEGORIES_GRID_SINGLE_RO
 export const SUBCATEGORIES_CAROUSEL_MIN_HEIGHT = SUBCATEGORIES_GRID_DOUBLE_ROWS_HEIGHT + SUBCATEGORIES_CAROUSEL_SCROLL_BOTTOM_PADDING;
 
 export function chunk(arr: HomeCategory[]): HomeCategory[][] {
-  arr.sort((a,b)=>a.label.localeCompare(b.label))
-  const firstSlice=arr.slice(0,Math.round(arr.length/2))
-  const tailSlice=arr.slice(Math.round(arr.length/2))
+  const firstSlice = arr.slice(0, Math.round(arr.length / 2));
+  const tailSlice = arr.slice(Math.round(arr.length / 2));
 
-  return firstSlice.reduce((old:HomeCategory[][],item:HomeCategory,index:number)=>{
-      let newArr=[]
-      newArr.push(item)
-      tailSlice[index] && newArr.push(tailSlice[index])
-      return [...old,newArr]
-  },[])
+  return firstSlice.reduce((old: HomeCategory[][], item: HomeCategory, index: number) => {
+    const newArr = [];
+    newArr.push(item);
+    tailSlice[index] && newArr.push(tailSlice[index]);
+    return [...old, newArr];
+  }, []);
 }
 
 export function splitPageIntoRows(page: HomeCategory[]): [HomeCategory[], HomeCategory[]] {
