@@ -39,20 +39,22 @@ export function PaymentRedirectWebViewModal({
               onNavigationStateChange?: (navState: { url?: string }) => void;
             }>;
             return (
-              <WebView
-                source={{ uri: redirectUrl }}
-                style={styles.webview}
-                onNavigationStateChange={(navState) => {
-                  const url = String(navState?.url ?? '').toLowerCase();
-                  if (!url || !autoCloseUrlSubstrings?.length || !onAutoClose) return;
-                  const shouldAutoClose = autoCloseUrlSubstrings.some((part) =>
-                    url.includes(part.toLowerCase())
-                  );
-                  if (shouldAutoClose) {
-                    onAutoClose();
-                  }
-                }}
-              />
+              <View style={styles.webviewOuter}>
+                <WebView
+                  source={{ uri: redirectUrl }}
+                  style={styles.webview}
+                  onNavigationStateChange={(navState) => {
+                    const url = String(navState?.url ?? '').toLowerCase();
+                    if (!url || !autoCloseUrlSubstrings?.length || !onAutoClose) return;
+                    const shouldAutoClose = autoCloseUrlSubstrings.some((part) =>
+                      url.includes(part.toLowerCase())
+                    );
+                    if (shouldAutoClose) {
+                      onAutoClose();
+                    }
+                  }}
+                />
+              </View>
             );
           })()
         ) : (
@@ -88,6 +90,10 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#1D4ED8',
     fontWeight: '500',
+  },
+  webviewOuter: {
+    flex: 1,
+    paddingTop: 10,
   },
   webview: {
     flex: 1,

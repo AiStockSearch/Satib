@@ -1,102 +1,80 @@
 {
   "Выберите причину жалобы": {
-    "translation": "Выберите причину жалобы",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/Details/Details.connected.tsx",
-        77
+        82
       ]
-    ]
+    ],
+    "translation": "Выберите причину жалобы"
   },
   "Причины:": {
-    "translation": "Причины:",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/Details/Details.connected.tsx",
-        78
+        83
       ]
-    ]
+    ],
+    "translation": "Причины:"
   },
   "Спасибо": {
-    "translation": "Спасибо",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/Details/Details.connected.tsx",
-        472
+        521
       ]
-    ]
+    ],
+    "translation": "Спасибо"
   },
   "Жалоба отправлена модераторам.": {
-    "translation": "Жалоба отправлена модераторам.",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/Details/Details.connected.tsx",
-        473
+        522
       ]
-    ]
+    ],
+    "translation": "Жалоба отправлена модераторам."
   },
   "ОК": {
-    "translation": "ОК",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/Details/Details.connected.tsx",
-        474
+        523
       ]
-    ]
+    ],
+    "translation": "ОК"
   },
   "Ошибка": {
-    "translation": "Ошибка",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/Details/Details.connected.tsx",
-        481
+        530
       ]
-    ]
+    ],
+    "translation": "Ошибка"
   },
   "Понятно": {
-    "translation": "Понятно",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/Details/Details.connected.tsx",
-        483
+        532
       ]
-    ]
-  },
-  "Сбросить страну": {
-    "translation": "Сбросить страну",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        40
-      ]
-    ]
-  },
-  "Сбросить регион": {
-    "translation": "Сбросить регион",
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "screens/CategoryFilters/utils/categoryFiltersVm.ts",
-        41
-      ]
-    ]
+    ],
+    "translation": "Понятно"
   },
   "Фильтры": {
     "placeholders": {},
@@ -471,6 +449,28 @@
       ]
     ],
     "translation": "Закрыть"
+  },
+  "Сбросить страну": {
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CategoryFilters/utils/categoryFiltersVm.ts",
+        40
+      ]
+    ],
+    "translation": "Сбросить страну"
+  },
+  "Сбросить регион": {
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CategoryFilters/utils/categoryFiltersVm.ts",
+        41
+      ]
+    ],
+    "translation": "Сбросить регион"
   },
   "hACSqX": {
     "message": " и ",
@@ -1143,7 +1143,6 @@
     "translation": "Modal"
   },
   "oJHuaz": {
-    "translation": "MP4 · до 150 МБ · до 1080p · автооптимизация",
     "message": "MP4 · до 150 МБ · до 1080p · автооптимизация",
     "placeholders": {},
     "comments": [],
@@ -1152,7 +1151,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         494
       ]
-    ]
+    ],
+    "translation": "MP4 · до 150 МБ · до 1080p · автооптимизация"
   },
   "b8SJq8": {
     "message": "MP4 · до 60 сек · до 1080p · автооптимизация",
@@ -1398,7 +1398,6 @@
     "translation": "Автопродление включено"
   },
   "3ciVnl": {
-    "translation": "Авторизуйтесь, чтобы пользоваться кошельком, объявлениями и сообщениями.",
     "message": "Авторизуйтесь, чтобы пользоваться кошельком, объявлениями и сообщениями.",
     "placeholders": {},
     "comments": [],
@@ -1407,7 +1406,8 @@
         "screens/Profile/hooks/useProfileCustomText.ts",
         85
       ]
-    ]
+    ],
+    "translation": "Авторизуйтесь, чтобы пользоваться кошельком, объявлениями и сообщениями."
   },
   "SCHcZQ": {
     "message": "Авторизуюсь, вы соглашаетесь с политикой обработки персональных данных и",
@@ -1480,7 +1480,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        126
+        130
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -1490,7 +1490,6 @@
     "translation": "Адрес не указан"
   },
   "vMXyYM": {
-    "translation": "Адрес объявления",
     "message": "Адрес объявления",
     "placeholders": {},
     "comments": [],
@@ -1499,7 +1498,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         422
       ]
-    ]
+    ],
+    "translation": "Адрес объявления"
   },
   "jv4yfi": {
     "message": "Активность не указана",
@@ -1508,7 +1508,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        147
+        151
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -2119,7 +2119,8 @@
         511
       ]
     ],
-    "translation": "Введите не менее 20 символов"
+    "translation": "Введите не менее 20 символов",
+    "obsolete": true
   },
   "SuhOTA": {
     "message": "Введите не менее 40 символов",
@@ -2137,6 +2138,22 @@
     ],
     "translation": "Введите не менее 40 символов",
     "obsolete": true
+  },
+  "xjmx2Q": {
+    "translation": "Введите не менее 5 символов",
+    "message": "Введите не менее 5 символов",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        221
+      ],
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        511
+      ]
+    ]
   },
   "8L1Gn+": {
     "message": "Введите номер",
@@ -2223,7 +2240,6 @@
     "translation": "Введите ФИО контактного лица"
   },
   "Fc/uf8": {
-    "translation": "Введите хотя бы город или улицу, чтобы найти точку.",
     "message": "Введите хотя бы город или улицу, чтобы найти точку.",
     "placeholders": {},
     "comments": [],
@@ -2232,7 +2248,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         436
       ]
-    ]
+    ],
+    "translation": "Введите хотя бы город или улицу, чтобы найти точку."
   },
   "jxmNHQ": {
     "message": "Вернуться на главную",
@@ -2524,7 +2541,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        142
+        146
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -2613,11 +2630,11 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        67
+        70
       ],
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        153
+        157
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -3132,7 +3149,6 @@
     "translation": "Главная"
   },
   "oSN14/": {
-    "translation": "Город",
     "message": "Город",
     "placeholders": {},
     "comments": [],
@@ -3141,7 +3157,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         428
       ]
-    ]
+    ],
+    "translation": "Город"
   },
   "L7bZBj": {
     "message": "Город, область",
@@ -3308,7 +3325,6 @@
     "translation": "Деактивировать объявление?"
   },
   "LnTzuB": {
-    "translation": "Действия",
     "message": "Действия",
     "placeholders": {},
     "comments": [],
@@ -3317,7 +3333,8 @@
         "components/Modal/ChatContextActionsModal/ChatContextActionsModal.screen.tsx",
         97
       ]
-    ]
+    ],
+    "translation": "Действия"
   },
   "tF60sx": {
     "message": "Действия с чатом",
@@ -3581,7 +3598,6 @@
     "translation": "Добавьте ответ"
   },
   "mVvuQk": {
-    "translation": "Добавьте фото",
     "message": "Добавьте фото",
     "placeholders": {},
     "comments": [],
@@ -3594,7 +3610,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         490
       ]
-    ]
+    ],
+    "translation": "Добавьте фото"
   },
   "r8Qxxe": {
     "message": "Доверие и честность",
@@ -3681,7 +3698,6 @@
     "translation": "Доллар США (USD)"
   },
   "VJKPHu": {
-    "translation": "Дом, корпус",
     "message": "Дом, корпус",
     "placeholders": {},
     "comments": [],
@@ -3690,7 +3706,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         431
       ]
-    ]
+    ],
+    "translation": "Дом, корпус"
   },
   "VddkmZ": {
     "message": "Дополнительные",
@@ -3724,7 +3741,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        157
+        161
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -3756,7 +3773,7 @@
       ],
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        114
+        118
       ]
     ],
     "translation": "Доступно после публикации"
@@ -4145,7 +4162,7 @@
       ],
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        139
+        143
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
@@ -4243,7 +4260,6 @@
     "translation": "Заполните обязательные характеристики"
   },
   "UFttgO": {
-    "translation": "Заполните поля и нажмите кнопку внизу экрана — мы найдём точку на карте по адресу (OpenStreetMap). При необходимости уточните место перетаскиванием маркера.",
     "message": "Заполните поля и нажмите кнопку внизу экрана — мы найдём точку на карте по адресу (OpenStreetMap). При необходимости уточните место перетаскиванием маркера.",
     "placeholders": {},
     "comments": [],
@@ -4252,7 +4268,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         424
       ]
-    ]
+    ],
+    "translation": "Заполните поля и нажмите кнопку внизу экрана — мы найдём точку на карте по адресу (OpenStreetMap). При необходимости уточните место перетаскиванием маркера."
   },
   "ZFh5p3": {
     "message": "Заполните цену",
@@ -4310,7 +4327,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        150
+        154
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -4823,7 +4840,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        134
+        138
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -5220,7 +5237,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        149
+        153
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -5633,7 +5650,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        131
+        135
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -5769,7 +5786,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        64
+        67
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
@@ -5809,7 +5826,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        124
+        128
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -6097,7 +6114,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        158
+        162
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -7625,7 +7642,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        135
+        139
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
@@ -7649,7 +7666,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        136
+        140
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -7769,7 +7786,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        151
+        155
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
@@ -7961,7 +7978,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        146
+        150
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -8065,7 +8082,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        140
+        144
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -8087,7 +8104,6 @@
     "translation": "Открыть объявление"
   },
   "RLYnwn": {
-    "translation": "Открыть полный адрес для правки",
     "message": "Открыть полный адрес для правки",
     "placeholders": {},
     "comments": [],
@@ -8096,7 +8112,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         439
       ]
-    ]
+    ],
+    "translation": "Открыть полный адрес для правки"
   },
   "ji3Vms": {
     "message": "Открыть чат",
@@ -8105,7 +8122,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        113
+        117
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -8636,7 +8653,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        112
+        116
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -9032,7 +9049,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        123
+        127
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -9312,7 +9329,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        133
+        137
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
@@ -9372,7 +9389,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        155
+        159
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -9386,7 +9403,6 @@
     "translation": "Покупатель"
   },
   "twQBWS": {
-    "translation": "Покупатель увидит «Договорная цена».",
     "message": "Покупатель увидит «Договорная цена».",
     "placeholders": {},
     "comments": [],
@@ -9395,7 +9411,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         526
       ]
-    ]
+    ],
+    "translation": "Покупатель увидит «Договорная цена»."
   },
   "nlngXu": {
     "message": "Покупатель увидит «Договорная цена». Цена будет скрыта.",
@@ -9843,7 +9860,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        115
+        119
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -9859,7 +9876,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        160
+        164
       ]
     ],
     "translation": "Похожие объявления пока не отображаются в предпросмотре."
@@ -10180,11 +10197,11 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        144
+        148
       ],
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        154
+        158
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -10404,11 +10421,11 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        156
+        160
       ],
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        159
+        163
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -10574,7 +10591,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        125
+        129
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -10596,7 +10613,6 @@
     "translation": "Расскажите о товаре и сделке"
   },
   "3gAxav": {
-    "translation": "Регион / субъект",
     "message": "Регион / субъект",
     "placeholders": {},
     "comments": [],
@@ -10605,7 +10621,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         427
       ]
-    ]
+    ],
+    "translation": "Регион / субъект"
   },
   "vIhl5i": {
     "message": "Регистрация",
@@ -10646,7 +10663,7 @@
       ],
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        122
+        126
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -10678,7 +10695,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        145
+        149
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -10929,7 +10946,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        138
+        142
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -10945,7 +10962,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        143
+        147
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -11125,7 +11142,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        148
+        152
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -11453,7 +11470,7 @@
       ],
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        152
+        156
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -11714,7 +11731,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        111
+        115
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -12095,7 +12112,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        128
+        132
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -12117,7 +12134,6 @@
     "translation": "Точку на карте можно сменить тапом по карте."
   },
   "hwx/RF": {
-    "translation": "Точку на карте не удалось найти. Уточните город и улицу или выберите место на карте.",
     "message": "Точку на карте не удалось найти. Уточните город и улицу или выберите место на карте.",
     "placeholders": {},
     "comments": [],
@@ -12126,7 +12142,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         434
       ]
-    ]
+    ],
+    "translation": "Точку на карте не удалось найти. Уточните город и улицу или выберите место на карте."
   },
   "+uSKGv": {
     "message": "Тоҷикӣ",
@@ -12313,7 +12330,6 @@
     "translation": "Удалить аккаунт?"
   },
   "ulgYz0": {
-    "translation": "Удалить из избранного",
     "message": "Удалить из избранного",
     "placeholders": {},
     "comments": [],
@@ -12322,7 +12338,8 @@
         "screens/HomeSearch/HomeSearch.connected.tsx",
         492
       ]
-    ]
+    ],
+    "translation": "Удалить из избранного"
   },
   "DeZww+": {
     "message": "Удалить комментарий",
@@ -12361,7 +12378,6 @@
     "translation": "Удалить навсегда"
   },
   "pHs/uU": {
-    "translation": "Удалить объявление",
     "message": "Удалить объявление",
     "placeholders": {},
     "comments": [],
@@ -12370,7 +12386,8 @@
         "screens/advertisement-screen/hooks/useAdvertisementScreenCopy.ts",
         38
       ]
-    ]
+    ],
+    "translation": "Удалить объявление"
   },
   "rGeNPc": {
     "message": "Удалить отзыв",
@@ -12649,7 +12666,6 @@
     "translation": "Укажите юридический адрес"
   },
   "ihabzK": {
-    "translation": "Улица",
     "message": "Улица",
     "placeholders": {},
     "comments": [],
@@ -12658,7 +12674,8 @@
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         430
       ]
-    ]
+    ],
+    "translation": "Улица"
   },
   "40KSby": {
     "message": "Условия пакета появятся после подключения контента.",
@@ -12942,7 +12959,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        141
+        145
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
@@ -13026,7 +13043,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        65
+        68
       ]
     ],
     "translation": "Цена не указана"
@@ -13146,7 +13163,7 @@
     "origin": [
       [
         "screens/CreateListing/components/ListingPreviewWizard/connected.tsx",
-        137
+        141
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",

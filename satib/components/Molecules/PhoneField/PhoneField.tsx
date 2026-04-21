@@ -84,7 +84,7 @@ export const PhoneField = memo(function PhoneField({
           color: colorsConstants.mainColor.text,
           fontSize: ms(14),
           lineHeight: ms(14),
-          paddingTop:ms(5)
+          paddingTop: ms(3),
         },
         input: {
           flex: 1,

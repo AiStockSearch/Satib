@@ -121,7 +121,7 @@ export const AdvertisementScreenFilterBar = memo(function AdvertisementScreenFil
 }: AdvertisementScreenFilterBarProps) {
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(() => createStyles(theme.colors), [theme.colors]);
-  const iconAccent = theme.colors.advertisementListItemTitleAccent;
+  const iconAccent = colorsConstants.mainColor.text;
   const [focused, setFocused] = useState(false);
   /** Отложенный сброс фокуса: иначе при blur + обновлении списка/пропсов родитель не успевает применить последний onChangeText — ветка с инпутом размонтируется при ещё пустом searchValue и текст «сбрасывается». */
   const blurClearTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
