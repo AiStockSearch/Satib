@@ -1,7 +1,6 @@
 import type { NavigationProp } from '@react-navigation/native';
 
 import { APP_ROUTER } from '@/constants/ROUTER';
-import { rootNavigationRef } from '@/navigation/addons/navigationRef';
 
 import type { AppStackParamList } from '../types';
 
@@ -27,20 +26,6 @@ export function navigateToCategoryFiltersMapPickerBrowse(
     browseOnly: true,
     hideCoordinateFields: true,
   } as const;
-
-  if (rootNavigationRef.isReady()) {
-    rootNavigationRef.navigate(
-      'App',
-      {
-        screen: APP_ROUTER.Home,
-        params: {
-          screen: APP_ROUTER.CategoryFiltersMapPicker,
-          params: nestedParams,
-        },
-      } as never
-    );
-    return;
-  }
 
   navigation.navigate(
     APP_ROUTER.Home,

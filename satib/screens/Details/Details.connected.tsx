@@ -11,7 +11,7 @@ import { APP_ROUTER } from '@/constants/ROUTER';
 import { useAuth } from '@/navigation/auth/AuthContext';
 import { createAuthGate } from '@/navigation/auth/authGate';
 import { useListingShare } from '@/hooks/useListingShare';
-import { StatusModal } from '@/components/Modal/StatusModal';
+import { ReviewActionsModal, ReviewReportModal, StatusModal } from '@/components/Modal';
 import type { AppStackParamList } from '@/navigation/types';
 import { navigateToCategoryFiltersMapPickerBrowse } from '@/navigation/navigate/navigateToCategoryFiltersMapPickerBrowse';
 import { navigateToNestedChatDialog } from '@/navigation/navigate/navigateToNestedChatDialog';
@@ -28,6 +28,7 @@ import {
   useDetailsListingHandlers,
   useDetailsListingUiState,
   useDetailsMapBrowseRouteParams,
+  useDetailsReportComplaintFlow,
   useDetailsScreenData,
 } from './hooks';
 
@@ -69,8 +70,13 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
     navigation.navigate(APP_ROUTER.Home, { screen: APP_ROUTER.HomeFeed });
   }, [navigation, safeItemId]);
 
-  const { detailsOverlayCopy, listingChrome, listingDetailsUiCopy, hooksCopy } =
+  const { detailsOverlayCopy, listingChrome, listingDetailsUiCopy, hooksCopy, listingReportReasons } =
     useDetailsCustomText();
+  const reportFlow = useDetailsReportComplaintFlow(safeItemId, listingReportReasons, {
+    fallbackError: hooksCopy.listingHandlers.chatOpenErrorMessage,
+    noReasonsError: i18n._('Выберите причину жалобы'),
+    reasonsHeaderPrefix: i18n._('Причины:'),
+  });
 
   const onFavoriteToggleError = useCallback(() => {
     Alert.alert(hooksCopy.errorTitle, hooksCopy.favoriteToggleError);
@@ -183,9 +189,9 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
   const resolvedSellerPhone = useMemo(() => {
     const directSellerPhone = (detailsQuery.data?.seller?.phone ?? '').trim();
     if (directSellerPhone.length > 0) return directSellerPhone;
-    const legacySellerPhone = (detailsQuery.data?.user?.user?.phone ?? '').trim();
+    const legacySellerPhone = ((detailsQuery.data as { user?: { user?: { phone?: string | null } } } | undefined)?.user?.user?.phone ?? '').trim();
     return legacySellerPhone.length > 0 ? legacySellerPhone : undefined;
-  }, [detailsQuery.data?.seller?.phone, detailsQuery.data?.user?.user?.phone]);
+  }, [detailsQuery.data]);
 
   const askSeller = useDetailsAskSellerFlow({
     itemId: safeItemId,
@@ -300,19 +306,8 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
         { isSignedIn }
       );
     },
-    onOpenLeaveReview: ({ sellerId, sellerName, adId, adTitle }) => {
-      navigateToNestedReviews(
-        navigation,
-        {
-          mode: 'seller',
-          sellerId,
-          sellerName,
-          adId,
-          adTitle,
-          openCreateReview: true,
-        },
-        { isSignedIn }
-      );
+    onOpenLeaveReview: () => {
+      reportFlow.actions.onPressReport();
     },
     onPressSeller: () => {
       Alert.alert(hooksCopy.sellerProfileStubTitle, hooksCopy.sellerProfileStubMessage);
@@ -442,6 +437,53 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
         onClose={closeBlockedSendModal}
         iconType='error'
         testIDPrefix='details-ask-seller-blocked-modal'
+      />
+      <ReviewActionsModal
+        visible={reportFlow.state.reportModalVisible}
+        actions={listingReportReasons.map((reason) => ({ id: reason.id, label: reason.label }))}
+        onClose={() => reportFlow.actions.setReportModalVisible(false)}
+        onSelect={(id) => {
+          reportFlow.actions.setReportModalVisible(false);
+          reportFlow.actions.setReportReasonIds([id]);
+          reportFlow.actions.queueNextModal(() => reportFlow.actions.setReportFormVisible(true));
+        }}
+      />
+      <ReviewReportModal
+        visible={reportFlow.state.reportFormVisible}
+        selectedReasonIds={reportFlow.state.reportReasonIds}
+        comment={reportFlow.state.reportComment}
+        reasons={listingReportReasons}
+        submitLoading={reportFlow.reportComplaintMutation.isPending}
+        onClose={() => reportFlow.actions.setReportFormVisible(false)}
+        onCancel={() => reportFlow.actions.setReportFormVisible(false)}
+        onToggleReason={(reasonId) => {
+          const next = reportFlow.state.reportReasonIds.includes(reasonId)
+            ? reportFlow.state.reportReasonIds.filter((id) => id !== reasonId)
+            : [...reportFlow.state.reportReasonIds, reasonId];
+          reportFlow.actions.setReportReasonIds(next);
+        }}
+        onChangeComment={reportFlow.actions.setReportComment}
+        onSubmit={(payload) => {
+          reportFlow.reportComplaintMutation.mutate(payload);
+        }}
+      />
+      <StatusModal
+        visible={reportFlow.state.reportSuccessVisible}
+        title={i18n._('Спасибо')}
+        description={i18n._('Жалоба отправлена модераторам.')}
+        buttonLabel={i18n._('ОК')}
+        onClose={() => reportFlow.actions.setReportSuccessVisible(false)}
+        iconType='success'
+        testIDPrefix='details-report-success-modal'
+      />
+      <StatusModal
+        visible={reportFlow.state.reportErrorVisible}
+        title={i18n._('Ошибка')}
+        description={reportFlow.state.reportErrorMessage}
+        buttonLabel={i18n._('Понятно')}
+        onClose={() => reportFlow.actions.setReportErrorVisible(false)}
+        iconType='error'
+        testIDPrefix='details-report-error-modal'
       />
     </>
   );

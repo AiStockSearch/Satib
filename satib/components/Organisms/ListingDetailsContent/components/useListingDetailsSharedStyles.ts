@@ -14,7 +14,7 @@ export function useListingDetailsSharedStyles() {
         section: {
           backgroundColor: colorsConstants.mainColor.background,
           paddingHorizontal: s(16),
-          paddingTop: vs(10),
+
         },
         linkText: { color: colorsConstants.external.text, fontSize: 14, lineHeight: vs(14) },
       }),

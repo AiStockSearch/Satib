@@ -77,7 +77,18 @@ export function useDetailsListingHandlers({
       onShowAlert(copy.phoneUnavailableTitle, copy.phoneUnavailableMessage);
       return;
     }
-    void Linking.openURL(`tel:${phone}`);
+    const dialUrl = `tel:${phone}`;
+    void Linking.canOpenURL(dialUrl)
+      .then((supported) => {
+        if (!supported) {
+          onShowAlert(copy.phoneUnavailableTitle, copy.phoneUnavailableMessage);
+          return;
+        }
+        return Linking.openURL(dialUrl);
+      })
+      .catch(() => {
+        onShowAlert(copy.phoneUnavailableTitle, copy.phoneUnavailableMessage);
+      });
   }, [copy.phoneUnavailableMessage, copy.phoneUnavailableTitle, onShowAlert, sellerPhone]);
 
   const chatDialogTitle = (vm.title ?? '').trim() || vm.seller.name;

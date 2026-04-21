@@ -54,8 +54,9 @@ export const ListingDetailsCharacteristicsSection = memo(function ListingDetails
     [theme]
   );
 
-  const visibleCharacteristics = isExpanded ? safeCharacteristics : safeCharacteristics.slice(0, 6);
-  const hasHiddenCharacteristics = safeCharacteristics.length > 6;
+  const filteredCharacteristics = safeCharacteristics.filter((item) => item.id !== 'location');
+  const visibleCharacteristics = isExpanded ? filteredCharacteristics : filteredCharacteristics.slice(0, 6);
+  const hasHiddenCharacteristics = filteredCharacteristics.length > 6;
 
   return (
     <View style={shared.section}>

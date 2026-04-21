@@ -205,6 +205,54 @@ describe('normalizeAdListItemDto', () => {
     expect(out!.currency).toBe('USD');
   });
 
+  it('maps flat snake_case price aliases', () => {
+    const out = normalizeAdListItemDto({
+      id: 'ad-snake-price',
+      status: 'ACTIVE',
+      paid_status: [],
+      price_amount: '78000',
+      price_currency: 'UZS',
+    });
+    expect(out!.price).toBe(78000);
+    expect(out!.currency).toBe('UZS');
+  });
+
+  it('maps price object amount/value aliases', () => {
+    const amountOut = normalizeAdListItemDto({
+      id: 'ad-price-amount',
+      status: 'ACTIVE',
+      paid_status: [],
+      price: { amount: 99100, currency: 'USD' },
+    });
+    expect(amountOut!.price).toBe(99100);
+    expect(amountOut!.currency).toBe('USD');
+
+    const valueOut = normalizeAdListItemDto({
+      id: 'ad-price-value',
+      status: 'ACTIVE',
+      paid_status: [],
+      price: { value: 55000, currency: 'UZS' },
+    });
+    expect(valueOut!.price).toBe(55000);
+    expect(valueOut!.currency).toBe('UZS');
+  });
+
+  it('maps price mode flags from nested options object', () => {
+    const out = normalizeAdListItemDto({
+      id: 'ad-options-flags',
+      status: 'ACTIVE',
+      paid_status: [],
+      options: {
+        is_free: false,
+        exchange_possible: false,
+        negotiable: true,
+      },
+    });
+    expect(out!.isFree).toBe(false);
+    expect(out!.isExchange).toBe(false);
+    expect(out!.isNegotiable).toBe(true);
+  });
+
   it('synthesizes photo from main_photo_url when photos array is empty', () => {
     const out = normalizeAdListItemDto({
       id: 'ad-cover-only',

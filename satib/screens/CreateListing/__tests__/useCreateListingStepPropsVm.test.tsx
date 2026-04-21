@@ -20,7 +20,9 @@ const mockPublishState = {
   persistHttpStatus: null as number | null,
   failureSource: null as 'network' | 'server' | 'validation' | null,
 };
-const mockUseUserMeQuery = jest.fn(() => ({ data: { name: 'Профиль Имя' } }));
+const mockUseUserMeQuery = jest.fn(() => ({
+  data: { name: 'Профиль Имя', averageRating: '4.7', totalReviews: 12 },
+}));
 
 jest.mock('@/hooks/useSatibRuntimeSettings', () => ({
   useSatibRuntimeSettings: () => ({ locale: 'ru' }),
@@ -357,7 +359,7 @@ describe('useCreateListingStepPropsVm publish success routing', () => {
     expect(mockUseUserMeQuery).toHaveBeenCalledWith({ enabled: false });
   });
 
-  it('disables useUserMeQuery on preview step when name exists', () => {
+  it('enables useUserMeQuery on preview step when name exists', () => {
     renderHook(() =>
       useCreateListingStepPropsVm({
         ...(baseArgs as any),
@@ -372,7 +374,7 @@ describe('useCreateListingStepPropsVm publish success routing', () => {
       }),
     );
 
-    expect(mockUseUserMeQuery).toHaveBeenCalledWith({ enabled: false });
+    expect(mockUseUserMeQuery).toHaveBeenCalledWith({ enabled: true });
   });
 
   it('enables useUserMeQuery on preview step when name is empty', () => {
@@ -547,6 +549,8 @@ describe('ListingPreviewWizard preview card vm integration', () => {
           exchangeLabel="Обмен"
           freeLabel="Бесплатно"
           profileSellerName="Профиль Имя"
+          profileSellerRatingText="4.7"
+          profileSellerReviewsText="12"
           copy={copyStub}
         />
       </I18nProvider>,
@@ -554,5 +558,7 @@ describe('ListingPreviewWizard preview card vm integration', () => {
 
     const props = mockListingPreviewWizardViewSpy.mock.calls.at(-1)?.[0] as any;
     expect(props.uiState.seller.name).toBe('Профиль Имя');
+    expect(props.uiState.seller.ratingText).toBe('4.7');
+    expect(props.uiState.seller.reviewsText).toBe('12');
   });
 });

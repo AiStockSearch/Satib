@@ -48,7 +48,7 @@ function pickAskSellerErrorMessage(err: unknown, copy: Params['copy']): string {
 function isBlockedSendError(err: unknown): boolean {
   if (!axios.isAxiosError(err)) return false;
   const status = err.response?.status;
-  if (status !== 403 && status !== 409) return false;
+  if (status !== 409) return false;
   const dto = getHttpErrorDto(err);
   const text = [joinHttpErrorMessage(dto?.message), err.message]
     .filter(Boolean)
@@ -79,7 +79,7 @@ export function useDetailsAskSellerFlow({
   );
 
   const onSubmitQuestion = useCallback(
-    async (message: string) => {
+    async (message: string, _options?: unknown) => {
       if (!itemId.trim()) return;
       const trimmed = message.trim();
       if (!trimmed || askSubmitInFlightRef.current) return;

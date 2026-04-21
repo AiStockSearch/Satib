@@ -64,6 +64,8 @@ export type ListingPreviewWizardProps = {
   freeLabel: string;
   profileSellerName?: string;
   profileSellerAvatarUri?: string;
+  profileSellerRatingText?: string;
+  profileSellerReviewsText?: string;
   copy: ListingPreviewWizardCopy;
   onGoToStep?: (stepIndex: number) => void;
   testIDPrefix?: string;

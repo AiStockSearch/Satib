@@ -91,14 +91,21 @@ export function useCreateListingStepPropsVm({
 } {
   const settings = useSatibRuntimeSettings();
   const isPreviewStep = state.stepIndex === 7;
-  const isDraftContactNameEmpty = String(state.draft.contacts.name ?? '').trim().length === 0;
   const meQuery = useUserMeQuery({
-    enabled: isPreviewStep && isDraftContactNameEmpty,
+    enabled: isPreviewStep,
   });
   const flowOpts = useCreateListingFlowOptions();
   const copy = useCreateListingCustomText();
   const profileSellerName = String(meQuery.data?.name ?? '').trim() || undefined;
   const profileSellerAvatarUri = pickPrimaryAvatarUrl(meQuery.data);
+  const profileSellerRatingText =
+    meQuery.data?.averageRating != null && String(meQuery.data.averageRating).trim().length > 0
+      ? String(meQuery.data.averageRating).trim()
+      : undefined;
+  const profileSellerReviewsText =
+    typeof meQuery.data?.totalReviews === 'number' && Number.isFinite(meQuery.data.totalReviews)
+      ? String(Math.max(0, Math.trunc(meQuery.data.totalReviews)))
+      : undefined;
 
   const [step5Mode, setStep5Mode] = useState<PriceContactsWizardMode>(() =>
     state.draft.options.exchangePossible ? 'exchange' : 'price'
@@ -321,6 +328,8 @@ export function useCreateListingStepPropsVm({
         settingsLocale: settings.locale,
         profileSellerName,
         profileSellerAvatarUri: profileSellerAvatarUri ?? undefined,
+        profileSellerRatingText,
+        profileSellerReviewsText,
         categoryTreeRoot,
         treeQuery,
         schemaQuery,
@@ -360,6 +369,8 @@ export function useCreateListingStepPropsVm({
       dispatch,
       profileSellerName,
       profileSellerAvatarUri,
+      profileSellerRatingText,
+      profileSellerReviewsText,
       settings.locale,
       schemaQuery.data?.schema,
       schemaQuery.isError,

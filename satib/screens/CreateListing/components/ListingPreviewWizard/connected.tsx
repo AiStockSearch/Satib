@@ -171,15 +171,23 @@ export function ListingPreviewWizard(props: ListingPreviewWizardProps) {
         id: '',
         name: cardVm.sellerName,
         avatarUri: cardVm.sellerAvatarUri ? { uri: cardVm.sellerAvatarUri } : undefined,
-        ratingText: '',
-        reviewsText: '',
+        ratingText: props.profileSellerRatingText ?? '',
+        reviewsText: props.profileSellerReviewsText ?? '',
         reviewsUrl: undefined,
         lastSeenText: '',
         replySpeedText: '',
       },
       listingMetaLine: '',
     }),
-    [activeImageIndex, cardVm.sellerAvatarUri, cardVm.sellerName, isAllCharacteristicsExpanded, isDescriptionExpanded],
+    [
+      activeImageIndex,
+      cardVm.sellerAvatarUri,
+      cardVm.sellerName,
+      isAllCharacteristicsExpanded,
+      isDescriptionExpanded,
+      props.profileSellerRatingText,
+      props.profileSellerReviewsText,
+    ],
   );
 
   const handlers = useMemo(

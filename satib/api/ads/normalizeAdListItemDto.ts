@@ -46,12 +46,29 @@ function pickNum(x: Record<string, unknown>, ...keys: string[]): number | undefi
   return undefined;
 }
 
+function pickBool(x: Record<string, unknown>, ...keys: string[]): boolean | undefined {
+  for (const k of keys) {
+    const v = x[k];
+    if (typeof v === 'boolean') return v;
+    if (typeof v === 'number') {
+      if (v === 1) return true;
+      if (v === 0) return false;
+    }
+    if (typeof v === 'string') {
+      const s = v.trim().toLowerCase();
+      if (s === 'true' || s === '1') return true;
+      if (s === 'false' || s === '0') return false;
+    }
+  }
+  return undefined;
+}
+
 function resolvePriceAmountAndCurrency(x: Record<string, unknown>): {
   amount?: number;
   currency?: string;
 } {
-  const flatAmount = pickNum(x, 'price');
-  const flatCurrency = pickStr(x, 'currency');
+  const flatAmount = pickNum(x, 'price', 'price_amount', 'priceAmount');
+  const flatCurrency = pickStr(x, 'currency', 'price_currency', 'priceCurrency');
   if (flatAmount != null) {
     return { amount: flatAmount, currency: flatCurrency ?? undefined };
   }
@@ -73,15 +90,43 @@ function resolvePriceAmountAndCurrency(x: Record<string, unknown>): {
 
   const amount =
     (display ? pickNum(display, 'amount') : undefined) ??
-    (original ? pickNum(original, 'amount') : undefined);
+    (original ? pickNum(original, 'amount') : undefined) ??
+    pickNum(priceObj, 'amount', 'value');
   const currency =
     (display ? pickStr(display, 'currency') : null) ??
     (original ? pickStr(original, 'currency') : null) ??
+    pickStr(priceObj, 'currency') ??
     flatCurrency;
 
   return {
     amount,
     currency: currency ?? undefined,
+  };
+}
+
+function resolvePriceFlags(x: Record<string, unknown>): {
+  isFree: boolean;
+  isExchange: boolean;
+  isNegotiable: boolean;
+} {
+  const optionsRaw = x.options;
+  const options =
+    optionsRaw && typeof optionsRaw === 'object' && !Array.isArray(optionsRaw)
+      ? (optionsRaw as Record<string, unknown>)
+      : null;
+
+  const isFree = pickBool(x, 'isFree', 'is_free') ?? (options ? pickBool(options, 'isFree', 'is_free') : undefined);
+  const isExchange =
+    pickBool(x, 'isExchange', 'is_exchange') ??
+    (options ? pickBool(options, 'isExchange', 'is_exchange', 'exchangePossible', 'exchange_possible') : undefined);
+  const isNegotiable =
+    pickBool(x, 'isNegotiable', 'is_negotiable') ??
+    (options ? pickBool(options, 'isNegotiable', 'is_negotiable', 'negotiable') : undefined);
+
+  return {
+    isFree: Boolean(isFree),
+    isExchange: Boolean(isExchange),
+    isNegotiable: Boolean(isNegotiable),
   };
 }
 
@@ -234,6 +279,7 @@ export function normalizeAdListItemDto(raw: unknown): AdListItemDto | null {
   const createdAt = pickStr(x, 'createdAt', 'created_at');
   const categoryIdTrail = parseCategoryIdTrail(x);
   const normalizedPrice = resolvePriceAmountAndCurrency(x);
+  const priceFlags = resolvePriceFlags(x);
 
   return {
     id,
@@ -255,9 +301,9 @@ export function normalizeAdListItemDto(raw: unknown): AdListItemDto | null {
     category: category ?? undefined,
     description: pickStr(x, 'description'),
     attributes: attributes ?? undefined,
-    isFree: Boolean(x.isFree ?? x.is_free),
-    isExchange: Boolean(x.isExchange ?? x.is_exchange),
-    isNegotiable: Boolean(x.isNegotiable ?? x.is_negotiable),
+    isFree: priceFlags.isFree,
+    isExchange: priceFlags.isExchange,
+    isNegotiable: priceFlags.isNegotiable,
     isPinned: Boolean(x.isPinned ?? x.is_pinned),
     addressRaw: addressRaw ?? undefined,
     address: address ?? undefined,

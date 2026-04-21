@@ -33,6 +33,8 @@ export type BuildCreateListingStepPropsInput = {
   settingsLocale: string | null | undefined;
   profileSellerName?: string;
   profileSellerAvatarUri?: string;
+  profileSellerRatingText?: string;
+  profileSellerReviewsText?: string;
 
   categoryTreeRoot: ListingWizardCategoryNode | null;
   treeQuery: RefetchableQuery<{ root?: unknown }>;
@@ -82,6 +84,8 @@ export function buildCreateListingStepProps(input: BuildCreateListingStepPropsIn
     settingsLocale,
     profileSellerName,
     profileSellerAvatarUri,
+    profileSellerRatingText,
+    profileSellerReviewsText,
     categoryTreeRoot,
     treeQuery,
     schemaQuery,
@@ -236,6 +240,8 @@ export function buildCreateListingStepProps(input: BuildCreateListingStepPropsIn
       freeLabel: copy.step5.freeTabLabel,
       profileSellerName,
       profileSellerAvatarUri,
+      profileSellerRatingText,
+      profileSellerReviewsText,
       copy: copy.step7,
       onGoToStep: (idx: number) => {
         const safeIdx = Math.max(0, Math.min(7, idx)) as ListingWizardStepIndex;

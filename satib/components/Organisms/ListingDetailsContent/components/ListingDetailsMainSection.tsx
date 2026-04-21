@@ -47,6 +47,7 @@ export const ListingDetailsMainSection = memo(function ListingDetailsMainSection
           borderRadius: s(16),
           paddingHorizontal: s(12),
           paddingVertical: vs(6),
+          backgroundColor: colorsConstants.footerLink.background,
         },
         tagText: {
           color: colorsConstants.mainColor.text,

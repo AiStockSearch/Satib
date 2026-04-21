@@ -101,7 +101,7 @@ export function useDetailsCustomText(): DetailsCustomTextResult {
       askChatOutgoingSentStatus: i18n._(t`Доставлено`),
       askChatIncomingUnreadStatus: i18n._(t`Не прочитано`),
       askChatIncomingReadStatus: i18n._(t`Прочитано`),
-      askLeaveReviewLabel: i18n._(t`Оставить отзыв`),
+      askLeaveReviewLabel: i18n._(t`Пожаловаться`),
       similarEmptyMessage: i18n._(
         t`Похожих объявлений пока нет — блок заполняется, когда бэкенд отдаёт список в ответе карточки.`
       ),
@@ -126,7 +126,7 @@ export function useDetailsCustomText(): DetailsCustomTextResult {
           t`Не удалось отправить сообщение или открыть чат. Проверьте, что вы не автор объявления, и повторите позже.`
         ),
         forbidden403: i18n._(t`Чат недоступен (ограничение доступа или блокировка).`),
-        blockedSendTitle: i18n._(t`Пользователь заблокирован`),
+        blockedSendTitle: i18n._(t`Сообщение не отправлено`),
         blockedSendDescription: i18n._(
           t`Чтобы отправить сообщение, сначала разблокируйте пользователя.`
         ),

@@ -60,10 +60,15 @@ export function mergeAdDetailsResponse(data: AdDetailsResponseDto, requestedId: 
     region_name?: string | null;
     city_name?: string | null;
     attributes?: Record<string, unknown> | null;
+    adNumber?: number | string | null;
+    isFree?: boolean | null;
+    isExchange?: boolean | null;
+    isNegotiable?: boolean | null;
   };
   const lm = data.listingMeta;
   const listingNumber =
     (lm?.listingNumber != null && String(lm.listingNumber).trim().length > 0 && String(lm.listingNumber)) ||
+    (x.adNumber != null && String(x.adNumber).trim().length > 0 ? String(x.adNumber) : '') ||
     (typeof x.publicListingNumber === 'string' && x.publicListingNumber.trim().length > 0 ? x.publicListingNumber : '') ||
     requestedId;
   const publishedAtRaw =
@@ -133,15 +138,6 @@ export function mergeAdDetailsResponse(data: AdDetailsResponseDto, requestedId: 
           ...(x.price != null && x.currency
             ? [{ id: 'price', label: 'Цена', value: formatListingPriceText(`${x.price} ${x.currency}`) }]
             : []),
-          ...((x.city_name || x.region_name)
-            ? [
-              {
-                id: 'location',
-                label: 'Локация',
-                value: [x.city_name, x.region_name].filter(Boolean).join(', '),
-              },
-            ]
-            : []),
           ...attrPairs,
         ];
       })();
@@ -164,11 +160,18 @@ export function mergeAdDetailsResponse(data: AdDetailsResponseDto, requestedId: 
       ? data.locationTitle.trim()
       : legacyLocationTitle;
 
+  const fallbackStatusTags =
+    Array.isArray(data.statusTags) && data.statusTags.length > 0
+      ? data.statusTags
+      : [x.isFree ? 'Бесплатно' : null, x.isExchange ? 'Обмен' : null, x.isNegotiable ? 'Торг' : null].filter(
+          (tag): tag is string => Boolean(tag)
+        );
+
   return {
     ...data,
     priceText: formatListingPriceText(mergedPriceText),
     locationTitle: mergedLocationTitle,
-    statusTags: Array.isArray(data.statusTags) ? data.statusTags : [],
+    statusTags: fallbackStatusTags,
     listingMeta: {
       listingNumber,
       publishedAt: publishedAtRaw,

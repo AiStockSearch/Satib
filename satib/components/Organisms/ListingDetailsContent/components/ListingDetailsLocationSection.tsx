@@ -11,8 +11,6 @@ import { useListingDetailsSharedStyles } from './useListingDetailsSharedStyles';
 type Props = {
   sectionTitle: string;
   addressPlaceholder: string;
-  hintNoAddressButCoords: string;
-  hintDefault: string;
   openMapLabel: string;
   mapUnavailableLabel: string;
   /** Строка адреса (уже с плейсхолдером, если с бэка пусто). */
@@ -25,8 +23,6 @@ type Props = {
 export const ListingDetailsLocationSection = memo(function ListingDetailsLocationSection({
   sectionTitle,
   addressPlaceholder,
-  hintNoAddressButCoords,
-  hintDefault,
   openMapLabel,
   mapUnavailableLabel,
   addressLine,
@@ -64,11 +60,6 @@ export const ListingDetailsLocationSection = memo(function ListingDetailsLocatio
       <Typography weight='light' style={styles.locationBody}>
         {addressEmpty ? addressPlaceholder : addressLine}
       </Typography>
-      {addressEmpty && hasCoordinates ? (
-        <Typography weight='light' style={styles.hint}>{hintNoAddressButCoords}</Typography>
-      ) : (
-        <Typography weight='light' style={styles.hint}>{hintDefault}</Typography>
-      )}
       <Pressable
         onPress={onPressOpenMap}
         accessibilityRole='link'

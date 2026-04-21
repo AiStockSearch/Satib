@@ -1,14 +1,13 @@
-import React, { memo, useMemo } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { useTheme } from '@shopify/restyle';
-import { colors as colorsConstants } from '@/constants/Colors';
 import { ListingDetailsContent } from '@/components/Organisms/ListingDetailsContent';
 import { ListingImagePreviewModal } from '@/components/Organisms/ListingImagePreviewModal';
-import { LegalFooter } from '@/components/Organisms/LegalFooter';
 import { ScreenOverlayState } from '@/components/Organisms/ScreenOverlayState';
+import { colors as colorsConstants } from '@/constants/Colors';
 import type { AppRestyleTheme } from '@/theme';
+import { vs } from '@/utils/scale';
 import { AppHeader, type AppHeaderAction } from '@/wrapper/AppHeader';
-
+import { useTheme } from '@shopify/restyle';
+import { memo, useMemo } from 'react';
+import { StyleSheet, View } from 'react-native';
 import type { DetailsViewProps } from './Details.types';
 
 export const DetailsView = memo(function DetailsView({
@@ -94,65 +93,65 @@ export const DetailsView = memo(function DetailsView({
 
   return (
     <>
-        <AppHeader
-          title=''
-          canGoBack
-          onPressBack={onPressBack}
-          backgroundColor={colorsConstants.mainColor.background}
-          actionGlyphTint={colorsConstants.mainColor.text}
-          rightActions={headerRightActions}
-        />
-        <View style={styles.body}>
-          <ScreenOverlayState
-            mode={detailsOverlayMode}
-            copy={detailsOverlayCopy}
-            onRetry={onDetailsOverlayRetry}
-          >
-            <ListingDetailsContent
-              listingDetailsUiCopy={listingDetailsUiCopy}
-              statusTags={vm.statusTags}
-              title={vm.title}
-              sellerPhone={sellerPhone}
-              priceText={vm.priceText}
-              locationAddressLine={locationAddressLine}
-              hasListingCoordinates={hasListingCoordinates}
-              onPressCall={onPressCall}
-              onPressChat={onPressChat}
-              showChatAction={!hideGuestRestrictedActions}
-              onPressOpenMap={onPressOpenMap}
-              description={vm.description}
-              isDescriptionExpanded={isDescriptionExpanded}
-              onToggleDescription={onToggleDescription}
-              onPressDescriptionImage={onPressDescriptionImage}
-              characteristics={vm.characteristics}
-              isAllCharacteristicsExpanded={isAllCharacteristicsExpanded}
-              onPressAllCharacteristics={onPressAllCharacteristics}
-              seller={vm.seller}
-              onPressSeller={onPressSeller}
-              onPressSellerReviews={onPressSellerReviews}
-              questionTitle={listingChrome.questionTitle}
-              existingChatSectionTitle={listingChrome.existingChatSectionTitle}
-              openExistingChatLabel={listingChrome.openExistingChatLabel}
-              existingChatPreview={existingChatPreview}
-              onPressOpenExistingChat={onPressOpenExistingChat}
-              quickQuestions={vm.quickQuestions}
-              onSubmitQuestion={onSubmitQuestion}
-              showAskSection={!hideGuestRestrictedActions}
-              listingMetaLine={listingMetaLine}
-              onPressLeaveReview={onPressLeaveReview}
-              similarTitle={listingChrome.similarTitle}
-              similarItems={vm.similarItems}
-              onPressSimilarItem={onPressSimilarItem}
-              onToggleSimilarFavorite={onToggleSimilarFavorite}
-              similarFavoriteAddA11yLabel={listingChrome.addFavoriteAccessibilityLabel}
-              similarFavoriteRemoveA11yLabel={listingChrome.removeFavoriteAccessibilityLabel}
-              images={vm.images}
-              onActiveImageChange={onActiveImageChange}
-              activeImageIndex={activeImageIndex}
-              footerComponent={<LegalFooter />}
-            />
-          </ScreenOverlayState>
-        </View>
+      <AppHeader
+        title=''
+        canGoBack
+        onPressBack={onPressBack}
+        backgroundColor={colorsConstants.mainColor.background}
+        actionGlyphTint={colorsConstants.mainColor.text}
+        rightActions={headerRightActions}
+      />
+      <View style={styles.body}>
+        <ScreenOverlayState
+          mode={detailsOverlayMode}
+          copy={detailsOverlayCopy}
+          onRetry={onDetailsOverlayRetry}
+        >
+          <ListingDetailsContent
+            listingDetailsUiCopy={listingDetailsUiCopy}
+            statusTags={vm.statusTags}
+            title={vm.title}
+            sellerPhone={sellerPhone}
+            priceText={vm.priceText}
+            locationAddressLine={locationAddressLine}
+            hasListingCoordinates={hasListingCoordinates}
+            onPressCall={onPressCall}
+            onPressChat={onPressChat}
+            showChatAction={!hideGuestRestrictedActions}
+            onPressOpenMap={onPressOpenMap}
+            description={vm.description}
+            isDescriptionExpanded={isDescriptionExpanded}
+            onToggleDescription={onToggleDescription}
+            onPressDescriptionImage={onPressDescriptionImage}
+            characteristics={vm.characteristics}
+            isAllCharacteristicsExpanded={isAllCharacteristicsExpanded}
+            onPressAllCharacteristics={onPressAllCharacteristics}
+            seller={vm.seller}
+            onPressSeller={onPressSeller}
+            onPressSellerReviews={onPressSellerReviews}
+            questionTitle={listingChrome.questionTitle}
+            existingChatSectionTitle={listingChrome.existingChatSectionTitle}
+            openExistingChatLabel={listingChrome.openExistingChatLabel}
+            existingChatPreview={existingChatPreview}
+            onPressOpenExistingChat={onPressOpenExistingChat}
+            quickQuestions={vm.quickQuestions}
+            onSubmitQuestion={onSubmitQuestion}
+            showAskSection={!hideGuestRestrictedActions}
+            listingMetaLine={listingMetaLine}
+            onPressLeaveReview={onPressLeaveReview}
+            similarTitle={listingChrome.similarTitle}
+            similarItems={vm.similarItems}
+            onPressSimilarItem={onPressSimilarItem}
+            onToggleSimilarFavorite={onToggleSimilarFavorite}
+            similarFavoriteAddA11yLabel={listingChrome.addFavoriteAccessibilityLabel}
+            similarFavoriteRemoveA11yLabel={listingChrome.removeFavoriteAccessibilityLabel}
+            images={vm.images}
+            onActiveImageChange={onActiveImageChange}
+            activeImageIndex={activeImageIndex}
+            footerComponent={<View style={{ height: vs(60) }} />}
+          />
+        </ScreenOverlayState>
+      </View>
       <ListingImagePreviewModal
         imageUri={descriptionImagePreviewUri}
         onRequestClose={onCloseDescriptionImagePreview}
