@@ -17,6 +17,7 @@ import type { CreateListingViewProps, PublishProgressErrorSummaryVm } from '../C
 import type { PriceContactsWizardMode } from '../components/PriceContactsWizard/types';
 import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
 import { useUserMeQuery } from '@/api/users';
+import { pickPrimaryAvatarUrl } from '@/api/users/profileDisplay';
 
 import { useListingWizardStep1 } from './useListingWizardStep1';
 import { useListingWizardStepCtaVm } from './useListingWizardStepCtaVm';
@@ -97,6 +98,7 @@ export function useCreateListingStepPropsVm({
   const flowOpts = useCreateListingFlowOptions();
   const copy = useCreateListingCustomText();
   const profileSellerName = String(meQuery.data?.name ?? '').trim() || undefined;
+  const profileSellerAvatarUri = pickPrimaryAvatarUrl(meQuery.data);
 
   const [step5Mode, setStep5Mode] = useState<PriceContactsWizardMode>(() =>
     state.draft.options.exchangePossible ? 'exchange' : 'price'
@@ -318,6 +320,7 @@ export function useCreateListingStepPropsVm({
         copy,
         settingsLocale: settings.locale,
         profileSellerName,
+        profileSellerAvatarUri: profileSellerAvatarUri ?? undefined,
         categoryTreeRoot,
         treeQuery,
         schemaQuery,
@@ -356,6 +359,7 @@ export function useCreateListingStepPropsVm({
       categoryTreeRoot,
       dispatch,
       profileSellerName,
+      profileSellerAvatarUri,
       settings.locale,
       schemaQuery.data?.schema,
       schemaQuery.isError,

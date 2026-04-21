@@ -1,9 +1,8 @@
-import type { AppRestyleTheme } from '@/theme';
-import { vs, s, ms } from '@/utils/scale';
-import { StyleSheet } from 'react-native';
 import { colors as colorsConstants } from '@/constants/Colors';
+import { ms, s, vs } from '@/utils/scale';
+import { StyleSheet } from 'react-native';
 
-export function createStyles(colors: AppRestyleTheme['colors']) {
+export function createStyles() {
   return StyleSheet.create({
     root: {
       flex: 1,
@@ -152,7 +151,7 @@ export function createStyles(colors: AppRestyleTheme['colors']) {
       color: colorsConstants.mainColor.text,
     },
     sectionCardGroupedContainer: {
-      backgroundColor: colorsConstants.footerLink.background,
+      backgroundColor: colorsConstants.mainColor.background,
       margin: s(4),
       marginHorizontal: s(20),
       borderRadius: s(10),

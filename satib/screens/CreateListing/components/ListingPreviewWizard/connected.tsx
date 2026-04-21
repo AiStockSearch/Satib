@@ -66,6 +66,7 @@ export function ListingPreviewWizard(props: ListingPreviewWizardProps) {
           defaultImageUri: FAVORITES_DEFAULT_IMAGE_URI,
           defaultSellerName: i18n._(t`Вы`),
           profileSellerName: props.profileSellerName,
+          defaultSellerAvatarUri: props.profileSellerAvatarUri,
         },
         format: {
           currencyCode: props.currencyCode,
@@ -83,6 +84,7 @@ export function ListingPreviewWizard(props: ListingPreviewWizardProps) {
       props.freeLabel,
       props.negotiableLabel,
       props.profileSellerName,
+      props.profileSellerAvatarUri,
     ],
   );
 

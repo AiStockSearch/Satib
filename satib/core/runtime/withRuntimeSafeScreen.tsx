@@ -1,7 +1,8 @@
 import React from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-
 import { uiLogError } from '@/core/logger';
+import { ms } from '@/utils/scale';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 type RuntimeSafeOptions = {
   screenName: string;

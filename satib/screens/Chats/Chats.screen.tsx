@@ -50,7 +50,9 @@ function createChatsHubStyles(colors: AppRestyleTheme['colors'], listFooterHeigh
       width: s(42),
       height: s(42),
       borderRadius: 10,
-      backgroundColor: colorsConstants.footerLink.background,
+      backgroundColor: colorsConstants.mainColor.background,
+      borderColor: colorsConstants.footerLink.background,
+      borderWidth: 1,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -101,7 +103,7 @@ export const ChatsView = memo(function ChatsView({
     () => createChatsHubStyles(theme.colors, listFooterHeight, screenBg),
     [theme.colors, listFooterHeight, screenBg],
   );
-  const chromeIcon = theme.colors.chatsHubChromeIcon;
+  const chromeIcon = colorsConstants.mainColor.text;
   const renderItem = useCallback(
     ({ item }: { item: ChatItemModel }) => <ChatListItem item={item} onPress={() => onPressChat(item)} />,
     [onPressChat],
@@ -163,8 +165,9 @@ export const ChatsView = memo(function ChatsView({
           onChangeText={() => null}
           inputRowStyle={{
             flex:1,
-            backgroundColor:colorsConstants.footerLink.background,
+            backgroundColor:colorsConstants.mainColor.background,
             borderColor:colorsConstants.footerLink.background,
+            borderWidth: 1,
           }}
           onPress={onPressFilter}
           />

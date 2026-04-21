@@ -95,9 +95,11 @@ const ListingDetailsSellerSectionBase = memo(function ListingDetailsSellerSectio
         avatarFallbackText: {
           fontSize: s(16),
           lineHeight: vs(16),
-          color: colorsConstants.footerLink.background,
+          color: colorsConstants.mainColor.text,
         },
-        ratingRow: { flexDirection: 'row', alignItems: 'flex-start', gap: vs(6) },
+        ratingRow: { flexDirection: 'row', alignItems: 'flex-start', gap: vs(6), flexWrap: 'wrap' },
+        reviewsBlock: { flexShrink: 1, minWidth: 0 },
+        reviewsBlockBelow: { width: '100%' },
         reviewsLink: {
           fontSize: s(14),
           lineHeight: vs(14),
@@ -149,20 +151,20 @@ const ListingDetailsSellerSectionBase = memo(function ListingDetailsSellerSectio
             <Typography weight='medium' numberOfLines={1} ellipsizeMode='tail' style={styles.spaceTop4}>
               {ratingLabel}
             </Typography>
-            <ListingDetailsRatingStars filledStars={filledStars} hasRating={hasRating} />
-            <View>
-          {reviewsDisabled ? (
-            <Typography weight='medium' style={[styles.reviewsLink, styles.reviewsLinkDisabled]}>
-              {reviewsLinkLabel} отзывов
-            </Typography>
-          ) : (
-            <Pressable onPress={onPressReviews} accessibilityRole='link'>
-              <Typography weight='medium' style={styles.reviewsLink}>
-                {reviewsLinkLabel} отзывов
-              </Typography>
-            </Pressable>
-          )}
-          </View>
+            {hasRating ? <ListingDetailsRatingStars filledStars={filledStars} hasRating={hasRating} /> : null}
+            <View style={[styles.reviewsBlock, !hasRating ? styles.reviewsBlockBelow : null]}>
+              {reviewsDisabled ? (
+                <Typography weight='medium' style={[styles.reviewsLink, styles.reviewsLinkDisabled]}>
+                  {reviewsLinkLabel}
+                </Typography>
+              ) : (
+                <Pressable onPress={onPressReviews} accessibilityRole='link'>
+                  <Typography weight='medium' style={styles.reviewsLink}>
+                    {reviewsLinkLabel}
+                  </Typography>
+                </Pressable>
+              )}
+            </View>
           </View>
         </View>
       </View>

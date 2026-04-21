@@ -295,7 +295,7 @@ const AppTextFieldInner = forwardRef(function AppTextFieldInner(
             </View>
           ) : showChevron ? (
             <View style={base.rightIconWrap} testID={`${testID}.chevron`}>
-              <SvgXml xml={svg[2]} width={16} height={16} />
+              <SvgXml xml={svg[2]} width={16} height={16} color={colorsConstants.mainColor.text} />
             </View>
           ) : null}
         </Pressable>
