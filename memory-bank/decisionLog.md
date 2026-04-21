@@ -1,8 +1,12 @@
 # Decision Log
 
-**Updated**: 2026-04-18 (`/rnd` location-kit-resolve-address-usage-2026-04-18)  
+**Updated**: 2026-04-21 (`/rnd` my-ads-payment-methods-wallet-payme-2026-04-21)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### R&D (2026-04-21) — `my-ads-payment-methods-wallet-payme-2026-04-21`
+
+- **2026-04-21** | `rnd-my-ads-payment-methods-wallet-payme-2026-04-21.md` | Для `My Ads` выбран Option 2: включить оплату через существующий pipeline (`PaymentMethodModal` + `useAdvertisementActions`) и ограничить методы до `wallet/payme` через feature-level resolver, без нового backend-контракта в текущем scope.
 
 ### R&D (2026-04-18) — `location-kit-resolve-address-usage-2026-04-18`
 
@@ -1515,6 +1519,13 @@
 - `rnd-home-global-pattern-isolation-2026-04-15.md` | `Home`: рекомендован Option 2 — selective extraction в global layer только зрелых паттернов (visibility/renderer/perf/navigation contracts), без полного platform DSL.
 - `adr-20260415-create-listing-domain-logic-extraction-and-safe-rename.md` — принято решение о domain-first extraction для CreateListing wizard шагов (`*Logic` contracts) и двухшаговой безопасной rename-модели (canonical symbol + temporary alias).
 - `rnd-create-listing-domain-logic-extraction-2026-04-15.md` | `CreateListing`: рекомендован Option 2 — class/factory domain extraction с typed decision contracts вместо наращивания conditions в connected/hooks.
+
+---
+
+## 2026-04-21
+
+- `adr-20260421-home-search-route-params-clearing-and-nonblocking-refresh.md` — принято решение для filter-reset в `HomeSearch` очищать route params через `undefined` (merge-safe для `setParams`) вместо `delete`, и перевести `Home` refresh overlay в non-blocking режим (`pointerEvents='none'`).
+- `rnd-home-search-tag-removal-and-home-refresh-overlay-2026-04-21.md` | `HomeSearch`/`Home`: рекомендован Option 2 — локальный merge-safe hotfix + non-blocking overlay без большого архитектурного refactor.
 
 ---
 
