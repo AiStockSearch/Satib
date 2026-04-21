@@ -37,13 +37,16 @@ function BlocksSectionListInner<K extends string>({
     [renderers]
   );
 
+  const keyExtractor = useCallback((item: BlockModel<K>) => item.id, []);
+  const renderNoSectionHeader = useCallback(() => null, []);
+
   if (useFlatListMode) {
     return (
       <FlatList
         testID={testID}
         data={blocks}
         extraData={i18n.locale}
-        keyExtractor={(item) => item.id}
+        keyExtractor={keyExtractor}
         renderItem={renderBlock}
         showsVerticalScrollIndicator={showsVerticalScrollIndicator}
         initialNumToRender={initialNumToRender}
@@ -63,8 +66,8 @@ function BlocksSectionListInner<K extends string>({
       testID={testID}
       sections={sections}
       extraData={i18n.locale}
-      keyExtractor={(item) => item.id}
-      renderSectionHeader={() => null}
+      keyExtractor={keyExtractor}
+      renderSectionHeader={renderNoSectionHeader}
       renderItem={renderBlock}
       stickySectionHeadersEnabled={stickySectionHeadersEnabled}
       showsVerticalScrollIndicator={showsVerticalScrollIndicator}

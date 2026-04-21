@@ -1,8 +1,9 @@
 import { useTheme } from '@shopify/restyle';
 import { memo, useCallback, useMemo } from 'react';
-import { FlatList, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useLingui } from '@lingui/react';
 
+import { HomeOfferTwoColumnGridList } from '@/components/Molecules/HomeOfferCard/HomeOfferTwoColumnGridList';
 import { HomeOfferCardGrid } from '@/components/Molecules/HomeOfferCard';
 import { HomeSectionHeader } from '@/components/Molecules/HomeSectionHeader';
 
@@ -97,12 +98,11 @@ const HomeRecommendationsGridBase = memo(function HomeRecommendationsGrid({
         },
         gridContent: {
           paddingBottom: vs(24),
-          gap: vs(18),
           paddingHorizontal: s(12),
         },
-        columnWrapper: {
+        columnWrap: {
           justifyContent: 'space-between',
-          marginHorizontal:vs(5)
+          marginHorizontal: vs(5),
         },
       }),
     [theme.colors]
@@ -120,6 +120,8 @@ const HomeRecommendationsGridBase = memo(function HomeRecommendationsGrid({
     ),
     [onPressItem, recommendationsFavorite]
   );
+
+  const keyExtractor = useCallback((item: HomeSectionItem) => homeSectionRowKey(item), []);
 
   if (items.length === 0) {
     return (
@@ -141,16 +143,16 @@ const HomeRecommendationsGridBase = memo(function HomeRecommendationsGrid({
       actionGlyphTint={colorsConstants.mainColor.text}
       /> : null}
       {showTitle && titlePresentation === 'sectionHeader' ? <HomeSectionHeader title={title} /> : null}
-      <FlatList
+      <HomeOfferTwoColumnGridList<HomeSectionItem>
         testID='home-recommendations-grid-list'
         data={items}
         extraData={`${i18n.locale}:${recommendationsFavorite?.pinnedListSignature ?? ''}`}
-        keyExtractor={(x) => homeSectionRowKey(x)}
+        keyExtractor={keyExtractor}
         numColumns={2}
         scrollEnabled={false}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.gridContent}
-        columnWrapperStyle={styles.columnWrapper}
+        columnWrapperStyle={styles.columnWrap}
         renderItem={renderItem}
       />
     </View>

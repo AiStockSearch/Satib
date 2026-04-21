@@ -170,11 +170,15 @@ export const HomeOfferCardGrid = withRuntimeSafeBlock(HomeOfferCardGridBase, {
 });
 
 export const styles = StyleSheet.create({
+  /**
+   * В `FlatList`/`FlashList` с `numColumns={2}` ячейка уже ~половина ширины списка.
+   * `maxWidth: '50%'` относился бы к ячейке → ~25% экрана и «ломал» две колонки.
+   */
   cardGrid: {
-    flex:1,
+    flex: 1,
+    width: '100%',
     borderRadius: vs(10),
-    maxWidth: '50%',
-    margin:vs(2),
+    margin: vs(2),
   },
   outer: {
     marginBottom: vs(10),

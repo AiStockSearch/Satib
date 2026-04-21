@@ -3,6 +3,24 @@ import 'react-native-gesture-handler/jestSetup';
 
 import { __resetBottomTabsVisibilityLockForTests } from '@/utils/bottomTabsVisibilityLock';
 
+// FlashList: в Jest используем FlatList, чтобы не тянуть нативный layout RecyclerListView.
+jest.mock('@shopify/flash-list', () => {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const React = require('react');
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const RN = require('react-native');
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const actual = jest.requireActual('@shopify/flash-list');
+  function FlashListMock(props: Record<string, unknown>) {
+    const { estimatedItemSize: _e, estimatedListSize: _el, ...rest } = props;
+    return React.createElement(RN.FlatList, rest);
+  }
+  return {
+    ...actual,
+    FlashList: FlashListMock,
+  };
+});
+
 afterEach(() => {
   __resetBottomTabsVisibilityLockForTests();
 });

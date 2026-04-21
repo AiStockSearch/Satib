@@ -2,11 +2,14 @@ import { CtaButton } from '@/components/Molecules/CtaButton';
 import { HomeOfferCardGrid } from '@/components/Molecules/HomeOfferCard';
 import { Typography } from '@/components/Typography';
 import { colors as colorsConstants } from '@/constants/Colors';
-import { homeSectionRowKey } from '@/screens/Home/Home.types';
+import type { HomeRecommendationsFavoriteControls } from '@/features/favorites';
+import { HomeOfferTwoColumnGridList } from '@/components/Molecules/HomeOfferCard/HomeOfferTwoColumnGridList';
+import { homeSectionRowKey, type HomeSectionItem } from '@/screens/Home/Home.types';
 import { ms, s, vs } from '@/utils/scale';
 import { AppHeader } from '@/wrapper/AppHeader';
-import { useCallback, useRef } from 'react';
-import { ActivityIndicator, Animated, FlatList, KeyboardAvoidingView, Platform, Pressable, StyleSheet, View, Vibration } from 'react-native';
+import { memo, useCallback, useMemo, useRef } from 'react';
+import { ActivityIndicator, Animated, KeyboardAvoidingView, Platform, Pressable, StyleSheet, View, Vibration } from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
 import { SvgXml } from 'react-native-svg';
 
 const sortSvg = `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -22,8 +25,38 @@ const filterSvg = `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" x
 </svg>
 `;
 
-import { ScrollView } from 'react-native-gesture-handler';
 import type { HomeSearchViewProps } from './HomeSearch.types';
+
+const HomeSearchResultRow = memo(function HomeSearchResultRow({
+  item,
+  onPressItem,
+  recommendationsFavorite,
+}: {
+  item: HomeSectionItem;
+  onPressItem: (item: HomeSectionItem) => void;
+  recommendationsFavorite?: HomeRecommendationsFavoriteControls;
+}) {
+  const rowKey = homeSectionRowKey(item);
+  const fav = recommendationsFavorite;
+  const isFav = fav ? fav.isPinned(item.id) : false;
+
+  const handlePress = useCallback(() => onPressItem(item), [item, onPressItem]);
+  const handleFavorite = useCallback(() => {
+    fav?.onToggle(item);
+  }, [fav, item]);
+
+  return (
+    <HomeOfferCardGrid
+      item={item}
+      onPress={handlePress}
+      isFavorite={fav ? isFav : undefined}
+      onPressFavorite={fav ? handleFavorite : undefined}
+      favoriteAddA11yLabel={fav?.addFavoriteA11yLabel}
+      favoriteRemoveA11yLabel={fav?.removeFavoriteA11yLabel}
+      testID={`home-search-item-${rowKey}`}
+    />
+  );
+});
 
 export function HomeSearchView({
   headerCopy,
@@ -76,6 +109,24 @@ export function HomeSearchView({
       });
     },
     [getTagAnimation, onRemoveFilterTag]
+  );
+
+  const renderSearchResult = useCallback(
+    ({ item }: { item: HomeSectionItem }) => (
+      <HomeSearchResultRow
+        item={item}
+        onPressItem={onPressItem}
+        recommendationsFavorite={recommendationsFavorite}
+      />
+    ),
+    [onPressItem, recommendationsFavorite]
+  );
+
+  const keyExtractor = useCallback((item: HomeSectionItem) => homeSectionRowKey(item), []);
+
+  const listExtraData = useMemo(
+    () => `${isFetchingNextPage ? '1' : '0'}:${recommendationsFavorite?.pinnedListSignature ?? ''}`,
+    [isFetchingNextPage, recommendationsFavorite?.pinnedListSignature]
   );
 
   return (
@@ -229,31 +280,18 @@ export function HomeSearchView({
           </View>
         </KeyboardAvoidingView>
       ) : (
-        <FlatList
+        <HomeOfferTwoColumnGridList<HomeSectionItem>
           testID='home-search-results-list'
           data={items}
-          keyExtractor={homeSectionRowKey}
+          keyExtractor={keyExtractor}
           numColumns={2}
-          contentContainerStyle={styles.listContent}
+          contentContainerStyle={styles.listContentFlash}
           columnWrapperStyle={styles.columnWrap}
           onEndReachedThreshold={0.4}
           onEndReached={onEndReached}
-          extraData={isFetchingNextPage}
-          renderItem={({ item }) => (
-            <HomeOfferCardGrid
-              item={item}
-              onPress={() => onPressItem(item)}
-              isFavorite={recommendationsFavorite?.isPinned(item.id)}
-              onPressFavorite={
-                recommendationsFavorite
-                  ? () => recommendationsFavorite.onToggle(item)
-                  : undefined
-              }
-              favoriteAddA11yLabel={recommendationsFavorite?.addFavoriteA11yLabel}
-              favoriteRemoveA11yLabel={recommendationsFavorite?.removeFavoriteA11yLabel}
-              testID={`home-search-item-${homeSectionRowKey(item)}`}
-            />
-          )}
+          extraData={listExtraData}
+          removeClippedSubviews={Platform.OS === 'android'}
+          renderItem={renderSearchResult}
         />
       )}
     </View>
@@ -342,11 +380,11 @@ const styles = StyleSheet.create({
     fontSize: ms(14),
     color: colorsConstants.mainColor.text,
   },
-  listContent: {
+  /** FlashList `ContentStyle`: без `gap`. Для фолбэка `FlatList` см. `columnWrap`. */
+  listContentFlash: {
     paddingHorizontal: s(12),
     paddingTop: vs(8),
     paddingBottom: vs(24),
-    gap: vs(16),
   },
   columnWrap: {
     justifyContent: 'space-between',

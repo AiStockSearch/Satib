@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { FlatList, View } from 'react-native';
 
 import { ActionModalTextInputSheet } from '@/components/Modal/ActionModal';
@@ -58,6 +58,11 @@ export function CharacteristicWizardView(props: CharacteristicWizardViewProps) {
     [onPressRow, styles.rowWrap],
   );
 
+  const listFooter = useMemo(
+    () => <View style={styles.listFooterSpacer} />,
+    [styles.listFooterSpacer],
+  );
+
   if (loading) {
     return (
       <View style={[styles.root, styles.stateWrap]} testID="listing-wizard-step2-loading">
@@ -108,7 +113,7 @@ export function CharacteristicWizardView(props: CharacteristicWizardViewProps) {
           keyExtractor={keyExtractor}
           renderItem={renderItem}
           keyboardShouldPersistTaps="handled"
-          ListFooterComponent={<View style={styles.listFooterSpacer} />}
+          ListFooterComponent={listFooter}
         />
       </View>
       <SearchableListModalConnected

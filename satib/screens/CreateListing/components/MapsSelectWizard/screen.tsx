@@ -1,5 +1,5 @@
 import { useTheme } from '@shopify/restyle';
-import React, { forwardRef, memo, useMemo } from 'react';
+import React, { forwardRef, memo, useEffect, useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { MapShell } from '@/components/Molecules/MapShell';
@@ -42,9 +42,11 @@ const MapsSelectWizardMapInner = forwardRef<View, MapsSelectWizardMapProps>(func
     [theme.colors.mapPickerChromeBorder, theme.colors.mapPickerChromeSurfaceStrong],
   );
 
-  uiLogInfo('create_listing_step1_map_shell_composed', {
-    hasCoordinates: markerLatitude != null && markerLongitude != null,
-  });
+  useEffect(() => {
+    uiLogInfo('create_listing_step1_map_shell_composed', {
+      hasCoordinates: markerLatitude != null && markerLongitude != null,
+    });
+  }, [markerLatitude, markerLongitude]);
 
   return (
     <View ref={ref} style={styles.mapWrap} testID={`${mapTestID}-wrap`} collapsable={false}>
