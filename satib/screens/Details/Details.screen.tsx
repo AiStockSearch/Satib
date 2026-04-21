@@ -54,7 +54,7 @@ export const DetailsView = memo(function DetailsView({
         screen: { flex: 1, backgroundColor: colorsConstants.mainColor.background },
         body: { flex: 1, position: 'relative' },
       }),
-    [theme.colors.listingDetailsSurface]
+    []
   );
 
   const headerRightActions = useMemo<AppHeaderAction[]>(
@@ -76,7 +76,9 @@ export const DetailsView = memo(function DetailsView({
           : ({ ios: 'heart', android: 'favorite_border', web: 'favorite_border' } as const),
         onPress: onPressFavorite,
         testID: 'details-favorite-button',
-        iconTint: isFavorite ? theme.colors.favoriteHeartLiked : theme.colors.favoriteHeartHeaderOutline,
+        iconTint: isFavorite
+          ? theme.colors.favoriteHeartLiked
+          : theme.colors.favoriteHeartHeaderOutline,
       },
     ],
     [
