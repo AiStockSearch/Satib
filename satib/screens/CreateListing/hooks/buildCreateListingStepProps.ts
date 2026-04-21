@@ -211,9 +211,6 @@ export function buildCreateListingStepProps(input: BuildCreateListingStepPropsIn
       onChangePriceCurrency: (v) => dispatch({ type: 'DRAFT_SET_PRICE_CURRENCY', priceCurrency: v }),
       onToggleNegotiable: (next: boolean) => {
         dispatch({ type: 'DRAFT_SET_OPTION', key: 'negotiable', value: next });
-        if (next) {
-          dispatch({ type: 'DRAFT_SET_PRICE_AMOUNT', priceAmount: '' });
-        }
       },
       onChangeContactPhone: (v: string) => dispatch({ type: 'DRAFT_SET_CONTACT_PHONE', contactPhone: v }),
       copy: copy.step5,

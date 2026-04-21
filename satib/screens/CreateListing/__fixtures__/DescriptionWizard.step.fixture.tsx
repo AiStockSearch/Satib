@@ -6,13 +6,13 @@ export default {
   Empty: () => (
     <DescriptionWizard
       description=''
-      minLen={40}
-      maxLen={9000}
+      minLen={5}
+      maxLen={2000}
       onDescriptionChange={() => undefined}
       copy={{
         placeholder: 'Опишите подробности вашего объявления',
-        minLengthHint: 'Введите не менее 40 символов',
-        countText: (n) => `${n}/9000`,
+        minLengthHint: 'Введите не менее 5 символов',
+        countText: (n) => `${n}/2000`,
       }}
     />
   ),
@@ -21,13 +21,13 @@ export default {
     return (
       <DescriptionWizard
         description={v}
-        minLen={40}
-        maxLen={9000}
+        minLen={5}
+        maxLen={2000}
         onDescriptionChange={setV}
         copy={{
           placeholder: 'Опишите подробности вашего объявления',
-          minLengthHint: 'Введите не менее 40 символов',
-          countText: (n) => `${n}/9000`,
+          minLengthHint: 'Введите не менее 5 символов',
+          countText: (n) => `${n}/2000`,
         }}
       />
     );

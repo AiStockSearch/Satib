@@ -29,7 +29,7 @@ function makeDraft(partial: Partial<ListingWizardDraft> = {}): ListingWizardDraf
       p2: { id: 'p2', kind: 'photo', localUri: '2', meta: { kind: 'photo', uri: '2' } },
       p3: { id: 'p3', kind: 'photo', localUri: '3', meta: { kind: 'photo', uri: '3' } },
     },
-    description: 'a'.repeat(40),
+    description: 'a'.repeat(5),
     priceAmount: '',
     options: { exchangePossible: false, deliveryAvailable: false, negotiable: false },
     contacts: {
@@ -60,7 +60,7 @@ describe('listingWizardCanGoToStep', () => {
   });
 
   it('blocks to step 1 when step0 invalid', () => {
-    const d = makeDraft({ title: 'short' });
+    const d = makeDraft({ title: 'a' });
     expect(
       listingWizardCanGoToStep({
         fromIndex: 0,
@@ -144,7 +144,7 @@ describe('listingWizardCanGoToStep', () => {
   });
 
   it('blocks to step 5 when step4 invalid', () => {
-    const d = makeDraft({ description: 'short' });
+    const d = makeDraft({ description: 'abcd' });
     expect(
       listingWizardCanGoToStep({
         fromIndex: 4,

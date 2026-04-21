@@ -32,6 +32,20 @@ describe('isListingWizardStep2Valid', () => {
     expect(isListingWizardStep2Valid({ schema, characteristics: { brand: 'apple' } })).toBe(true);
   });
 
+  it('does not require optional fields even when other fields are filled', () => {
+    const schema: CategoryAttrDto[] = [
+      attr({ code: 'requiredBrand', type: 'select', is_required: true, options: [] }),
+      attr({ code: 'optionalModel', type: 'text', is_required: false }),
+    ];
+
+    expect(
+      isListingWizardStep2Valid({
+        schema,
+        characteristics: { requiredBrand: 'apple' },
+      }),
+    ).toBe(true);
+  });
+
   it('validates required multiselect as non-empty array', () => {
     const schema: CategoryAttrDto[] = [attr({ code: 'colors', type: 'multiselect', is_required: true, options: [] })];
     expect(isListingWizardStep2Valid({ schema, characteristics: {} })).toBe(false);

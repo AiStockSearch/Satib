@@ -75,8 +75,8 @@ function setup(override: Partial<CreateListingViewProps> = {}) {
           goHomeLabel: 'Home',
           treeLoadErrorDescription: 'Err',
         },
-        titleMaxLen: 80,
-        titleMinLen: 16,
+        titleMaxLen: 30,
+        titleMinLen: 2,
       },
       step1: {
         searchQuery: '',
@@ -175,13 +175,13 @@ function setup(override: Partial<CreateListingViewProps> = {}) {
       },
       step4: {
         description: '',
-        minLen: 40,
-        maxLen: 9000,
+        minLen: 5,
+        maxLen: 2000,
         onDescriptionChange: jest.fn(),
         copy: {
           placeholder: 'Describe',
           minLengthHint: 'Min',
-          countText: (n: number) => `${n}/9000`,
+          countText: (n: number) => `${n}/2000`,
         },
       },
       step5: {

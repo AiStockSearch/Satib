@@ -226,7 +226,7 @@ export function useCreateListingStepPropsVm({
     draft: state.draft,
     categoryTreeRoot,
     step2Gate,
-    minPhotos: 1,
+    minPhotos: 0,
   });
 
   const isReadyToPreviewOrPublish = gate.previewDecision.allowed;

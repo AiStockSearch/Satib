@@ -14,12 +14,25 @@ describe('isListingWizardStep0Valid', () => {
       isListingWizardStep0Valid(
         {
           ...initialListingWizardDraft,
-          title: 'short',
+          title: 'a',
           categoryPath: [{ id: 'leaf', title: 'Leaf' }],
         },
         root,
       ),
     ).toBe(false);
+  });
+
+  it('is true when title has minimum allowed length', () => {
+    expect(
+      isListingWizardStep0Valid(
+        {
+          ...initialListingWizardDraft,
+          title: 'ab',
+          categoryPath: [{ id: 'leaf', title: 'Leaf' }],
+        },
+        root,
+      ),
+    ).toBe(true);
   });
 
   it('is false when title too long', () => {

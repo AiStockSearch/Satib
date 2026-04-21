@@ -43,5 +43,33 @@ describe('useCreateListingWizardGate', () => {
       expect(gate.previewDecision.reason).toBe('step1_invalid');
     }
   });
+
+  it('does not block preview by step3 when photos are optional', () => {
+    const draft: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      title: 'ab',
+      categoryId: 'leaf',
+      categoryPath: [{ id: 'leaf', title: 'Leaf' }],
+      subcategoryId: null,
+      location: { latitude: 41.31, longitude: 69.24, addressLabel: 'Tashkent' },
+      description: 'valid',
+      contacts: {
+        ...initialListingWizardDraft.contacts,
+        name: 'User',
+        phone: { countryId: 'uz', nationalDigits: '901234567' },
+      },
+    };
+
+    const gate = useCreateListingWizardGate({
+      stepIndex: 3,
+      draft,
+      categoryTreeRoot: { id: 'root', title: 'Root', children: [{ id: 'leaf', title: 'Leaf', children: [] }] },
+      step2Gate: { status: 'ready', schema: [] },
+      minPhotos: 0,
+    });
+
+    expect(gate.nextDecision.allowed).toBe(true);
+    expect(gate.previewDecision.allowed).toBe(true);
+  });
 });
 

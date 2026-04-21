@@ -18,10 +18,10 @@ jest.mock('@react-navigation/native', () => {
 
 jest.mock('@/features/listing-wizard', () => ({
   ...jest.requireActual('@/features/listing-wizard'),
-  LISTING_WIZARD_DESCRIPTION_MAX_LEN: 9000,
-  LISTING_WIZARD_DESCRIPTION_MIN_LEN: 40,
-  LISTING_WIZARD_TITLE_MAX_LEN: 80,
-  LISTING_WIZARD_TITLE_MIN_LEN: 16,
+  LISTING_WIZARD_DESCRIPTION_MAX_LEN: 2000,
+  LISTING_WIZARD_DESCRIPTION_MIN_LEN: 5,
+  LISTING_WIZARD_TITLE_MAX_LEN: 30,
+  LISTING_WIZARD_TITLE_MIN_LEN: 2,
   isListingWizardStep0Valid: () => true,
   isListingWizardStep1Valid: () => true,
   isListingWizardStep4Valid: () => true,
