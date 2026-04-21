@@ -5,8 +5,16 @@ import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
 import { useLingui } from '@lingui/react';
 import { useTheme } from '@shopify/restyle';
-import React, { memo, useMemo } from 'react';
-import { FlatList, Pressable, StyleSheet, View, useWindowDimensions, type ImageStyle, type ViewStyle } from 'react-native';
+import React, { memo, useCallback, useMemo } from 'react';
+import {
+  FlatList,
+  Pressable,
+  StyleSheet,
+  View,
+  useWindowDimensions,
+  type ImageStyle,
+  type ViewStyle,
+} from 'react-native';
 import type { ListingImageModel } from '../ListingDetailsContent.types';
 import { probeImageUrl } from '../utils';
 
@@ -192,24 +200,49 @@ export const ListingDetailsHeroSection = memo(function ListingDetailsHeroSection
 
   if (images.length === 0) {
     return (
-      <View style={[styles.heroEmpty,{backgroundColor:theme.colors.homeOfferGridImagePlaceholderBg}]}>
-        <Typography weight='medium' style={styles.heroEmptyText}>{noMediaLabel}</Typography>
+      <View
+        style={[
+          styles.heroEmpty,
+          { backgroundColor: theme.colors.homeOfferGridImagePlaceholderBg },
+        ]}
+      >
+        <Typography weight='medium' style={styles.heroEmptyText}>
+          {noMediaLabel}
+        </Typography>
       </View>
     );
   }
 
   const heroStyle = compact ? styles.heroImageCompact : styles.heroImageCarousel;
 
-  const onMomentumScrollEnd = (event: { nativeEvent: { layoutMeasurement: { width: number }; contentOffset: { x: number } } }) => {
-    const offset = event.nativeEvent.contentOffset.x;
-    if (compact) {
-      const nextIndex = Math.round(offset / Math.max(compactItemWidth, 1));
+  const renderHeroItem = useCallback(
+    ({ item }: { item: ListingImageModel }) => (
+      <HeroImageItem
+        item={item}
+        heroImageStyle={heroStyle}
+        heroImageFillStyle={styles.heroImageFill}
+        onPressHeroImage={onPressHeroImage}
+        heroImageOpenPreviewA11yLabel={heroImageOpenPreviewA11yLabel}
+      />
+    ),
+    [heroImageOpenPreviewA11yLabel, heroStyle, onPressHeroImage, styles.heroImageFill]
+  );
+
+  const onMomentumScrollEnd = useCallback(
+    (event: {
+      nativeEvent: { layoutMeasurement: { width: number }; contentOffset: { x: number } };
+    }) => {
+      const offset = event.nativeEvent.contentOffset.x;
+      if (compact) {
+        const nextIndex = Math.round(offset / Math.max(compactItemWidth, 1));
+        onActiveImageChange(Math.min(Math.max(nextIndex, 0), images.length - 1));
+        return;
+      }
+      const nextIndex = Math.round(offset / Math.max(carouselStride, 1));
       onActiveImageChange(Math.min(Math.max(nextIndex, 0), images.length - 1));
-      return;
-    }
-    const nextIndex = Math.round(offset / Math.max(carouselStride, 1));
-    onActiveImageChange(Math.min(Math.max(nextIndex, 0), images.length - 1));
-  };
+    },
+    [carouselStride, compact, compactItemWidth, images.length, onActiveImageChange]
+  );
 
   return (
     <View style={styles.heroWrap}>
@@ -224,15 +257,7 @@ export const ListingDetailsHeroSection = memo(function ListingDetailsHeroSection
         snapToInterval={compact ? compactItemWidth : undefined}
         snapToAlignment={compact ? 'start' : undefined}
         contentContainerStyle={compact ? undefined : styles.carouselContent}
-        renderItem={({ item }) => (
-          <HeroImageItem
-            item={item}
-            heroImageStyle={heroStyle}
-            heroImageFillStyle={styles.heroImageFill}
-            onPressHeroImage={onPressHeroImage}
-            heroImageOpenPreviewA11yLabel={heroImageOpenPreviewA11yLabel}
-          />
-        )}
+        renderItem={renderHeroItem}
         onMomentumScrollEnd={onMomentumScrollEnd}
       />
       {images.length > 1 ? (
