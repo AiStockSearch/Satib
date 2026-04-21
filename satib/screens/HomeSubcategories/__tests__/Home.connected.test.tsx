@@ -17,6 +17,7 @@ import {
 } from './homeSubcategoriesConnectedScreenDoubles';
 
 let mockAppNavigate = jest.fn();
+const mockResolveListingToolbarState = jest.fn();
 const mockCanGoBack = jest.fn(() => false);
 const mockGoBack = jest.fn();
 jest.mock('@react-navigation/native', () => {
@@ -33,7 +34,7 @@ jest.mock('@react-navigation/native', () => {
   };
 });
 
-jest.mock('@/navigation/navigateToMenuHome', () => ({
+jest.mock('@/navigation/navigate/navigateToMenuHome', () => ({
   navigateToMenuHome: jest.fn(),
 }));
 
@@ -50,6 +51,10 @@ jest.mock('@/core/react/contexts/SearchContext', () => ({
 
 jest.mock('@/components/Modal/SortingModal', () => ({
   SortingModalConnected: () => null,
+}));
+
+jest.mock('@/screens/_shared/listingToolbar/listingToolbarState', () => ({
+  resolveListingToolbarState: (...args: unknown[]) => mockResolveListingToolbarState(...args),
 }));
 
 jest.mock('@/components/Modal', () => ({
@@ -291,6 +296,12 @@ describe('HomeSubcategoriesEntryScreen (HomeSubcategories.connected)', () => {
     mockAppNavigate = jest.fn();
     (navigateToMenuHome as jest.MockedFunction<typeof navigateToMenuHome>).mockClear();
     resetHomeSubcategoriesConnectedScreenDoubles();
+    mockResolveListingToolbarState.mockReset();
+    mockResolveListingToolbarState.mockReturnValue({
+      sortActive: false,
+      filtersActive: false,
+      filtersBadgeVisible: false,
+    });
   });
 
   it('invalid route: primary CTA calls MenuHome when stack cannot go back', () => {
@@ -377,7 +388,7 @@ describe('HomeSubcategoriesEntryScreen (HomeSubcategories.connected)', () => {
     expect(queryByTestId('home-subcategories-block-accordion')).toBeNull();
   });
 
-  it('search menu opens HomeSearch and preserves category context', () => {
+  it('search menu delegates to MenuHome via app navigation helper', () => {
     const homeNav = makeHomeNavigation();
 
     const { getByTestId } = renderWithProviders(
@@ -385,10 +396,13 @@ describe('HomeSubcategoriesEntryScreen (HomeSubcategories.connected)', () => {
     );
 
     fireEvent.press(getByTestId('home-subcategories-search-menu'));
-    expect(homeNav.navigate).toHaveBeenCalledWith('HomeSearch', {
-      initialCategoryId: 'hub-cat',
-      initialCategoryLabel: 'Услуги',
-    });
+    expect(navigateToMenuHome).toHaveBeenCalledTimes(1);
+    expect(navigateToMenuHome).toHaveBeenCalledWith(
+      expect.objectContaining({
+        navigate: expect.any(Function),
+      })
+    );
+    expect(homeNav.navigate).not.toHaveBeenCalled();
   });
 
   it('filters toolbar navigates to CategoryFilters with route category id and title', () => {
@@ -404,6 +418,34 @@ describe('HomeSubcategoriesEntryScreen (HomeSubcategories.connected)', () => {
       initialCategoryId: 'hub-cat',
       initialCategoryLabel: 'Услуги',
     });
+  });
+
+  it('shows filters badge when toolbar state marks filtersBadgeVisible', () => {
+    mockResolveListingToolbarState.mockReturnValue({
+      sortActive: false,
+      filtersActive: true,
+      filtersBadgeVisible: true,
+    });
+    const homeNav = makeHomeNavigation();
+    const { getByTestId } = renderWithProviders(
+      <HomeSubcategoriesEntryScreen navigation={homeNav as never} route={defaultRoute as never} />
+    );
+
+    expect(getByTestId('home-subcategories-filters-badge')).toBeTruthy();
+  });
+
+  it('does not show filters badge when only sort state is active', () => {
+    mockResolveListingToolbarState.mockReturnValue({
+      sortActive: true,
+      filtersActive: false,
+      filtersBadgeVisible: false,
+    });
+    const homeNav = makeHomeNavigation();
+    const { queryByTestId } = renderWithProviders(
+      <HomeSubcategoriesEntryScreen navigation={homeNav as never} route={defaultRoute as never} />
+    );
+
+    expect(queryByTestId('home-subcategories-filters-badge')).toBeNull();
   });
 
   it('рекомендации: ♡ добавляет paymo и шлёт enqueue синка', () => {

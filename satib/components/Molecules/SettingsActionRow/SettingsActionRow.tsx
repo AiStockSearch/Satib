@@ -1,6 +1,6 @@
 import { SymbolView } from 'expo-symbols';
 import React, { memo, useMemo } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Image, Pressable, StyleSheet, View } from 'react-native';
 
 import { Typography } from '@/components/Typography';
 import { ms, s, vs } from '@/utils/scale';
@@ -20,6 +20,10 @@ function badgeShown(badgeCount: unknown): badgeCount is number {
   return typeof badgeCount === 'number' && Number.isFinite(badgeCount) && badgeCount >= 0;
 }
 
+function hasRowValue(value: unknown): value is string {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
 export const SettingsActionRow = memo(function SettingsActionRow({
   row,
   iconColor,
@@ -35,6 +39,7 @@ export const SettingsActionRow = memo(function SettingsActionRow({
       StyleSheet.create({
         row: {
           minHeight: ms(52),
+          marginVertical: vs(2),
           flexDirection: 'row',
           alignItems: 'center',
           paddingVertical: ms(6),
@@ -65,10 +70,12 @@ export const SettingsActionRow = memo(function SettingsActionRow({
           color: colorsConstants.mainColor.text,
         },
         valueTextThemed: {
-          fontSize: ms(14),
-          lineHeight: vs(14),
+          fontSize: ms(16),
+          lineHeight: vs(16),
           maxWidth: s(118),
-          letterSpacing: -0.6,
+          paddingHorizontal: s(5),
+          textAlign:'center',
+          letterSpacing: 0.6,
           color: colorsConstants.mainColor.text,
         },
       }),
@@ -87,10 +94,19 @@ export const SettingsActionRow = memo(function SettingsActionRow({
         accessibilityLabel={row.label}
         onPress={row.onPress}
         disabled={!row.onPress}
-        style={({ pressed }) => [stylesThemed.row, pressed ? stylesThemed.rowPressed : null]}
+        style={({ pressed }) => [stylesThemed.row, pressed ? stylesThemed.rowPressed : null,row.leftImageUri ? { paddingLeft: s(5) } : { paddingLeft: s(10) }]}
         testID={`settings-row-${row.id}`}
       >
-        {row.leftIcon ? (
+        {row.leftImageUri ? (
+          <View style={styles.leftImageWrap}>
+            <Image
+              source={{ uri: row.leftImageUri }}
+              style={styles.leftImage}
+              resizeMode='contain'
+              accessibilityIgnoresInvertColors
+            />
+          </View>
+        ) : row.leftIcon ? (
           <View style={styles.left}>
             <SymbolView name={toIcon(row.leftIcon)} size={s(18)} tintColor={iconColor} />
           </View>
@@ -105,8 +121,8 @@ export const SettingsActionRow = memo(function SettingsActionRow({
         </View>
 
         <View style={styles.right}>
-          {row.value && Number(row.value) > 0 ? (
-            <Typography weight='medium' style={stylesThemed.valueTextThemed} numberOfLines={1}>
+          {hasRowValue(row.value) ? (
+            <Typography weight='regular' style={stylesThemed.valueTextThemed} numberOfLines={1}>
               {row.value}
             </Typography>
           ) : null}
@@ -136,8 +152,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  leftImageWrap: {
+    width: s(44),
+    height: s(44),
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  leftImage: {
+    width: s(44),
+    height: s(44),
+  },
   center: {
     flex: 1,
+    paddingLeft: s(10),
   },
   right: {
     flexDirection: 'row',

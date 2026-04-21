@@ -1,6 +1,7 @@
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { s } from '@/utils/scale';
 
 import { AppRestyleProvider } from '@/theme';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
@@ -254,6 +255,28 @@ describe('HomeOfferCardGrid', () => {
     fireEvent.press(getByTestId('grid-card-favorite'));
     expect(onPressFavorite).toHaveBeenCalledTimes(1);
     expect(onPress).not.toHaveBeenCalled();
+  });
+
+  it('adds safe right spacing for title when favorite button is shown', () => {
+    const { getByTestId } = render(
+      withAppProviders(
+        <HomeOfferCardGrid
+          item={{
+            id: 'ad-favorite-title-safe-space',
+            title: 'Очень длинный заголовок объявления для проверки безопасного отступа',
+            subtitle: 'Subtitle',
+            priceText: '100',
+            currencyCode: 'сум',
+          }}
+          onPress={() => undefined}
+          onPressFavorite={() => undefined}
+          testID='grid-card-title-safe-space'
+        />
+      )
+    );
+
+    const titleNode = getByTestId('grid-card-title-safe-space-title');
+    expect(JSON.stringify(titleNode.props.style)).toContain(`"paddingRight":${s(28)}`);
   });
 
   it('calls onPress when root card is pressed', () => {

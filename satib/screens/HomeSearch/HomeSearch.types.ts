@@ -26,6 +26,7 @@ export type HomeSearchViewProps = {
   onPressFilters: () => void;
   onRemoveFilterTag?: (tagId: string) => void;
   sortActive: boolean;
+  filtersBadgeVisible: boolean;
   items: HomeSectionItem[];
   isInitialState: boolean;
   isSearchPending?: boolean;

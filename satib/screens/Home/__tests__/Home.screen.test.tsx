@@ -214,6 +214,7 @@ describe('HomeView (Home.screen)', () => {
   it('shows refresh overlay while incremental fetching', () => {
     const { getByTestId } = renderHomeView({ isRefreshing: true });
     expect(getByTestId('home-refresh-overlay')).toBeTruthy();
+    expect(getByTestId('screen-overlay-refreshing').props.pointerEvents).toBe('none');
   });
 
   it('shows marketing placeholder in featured block when API list is empty', () => {

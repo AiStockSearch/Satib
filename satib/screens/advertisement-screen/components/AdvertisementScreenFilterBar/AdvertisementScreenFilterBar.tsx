@@ -6,10 +6,13 @@ import { SymbolView } from 'expo-symbols';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
+import { getCtaButtonSizeTokens } from '@/components/Molecules/CtaButton/ctaButtonSizeTokens';
 
 import type { AdvertisementScreenFilterBarProps } from './AdvertisementScreenFilterBar.types';
 import { AppTextField } from '@/components/Molecules/AppTextField';
 import { colors as colorsConstants } from '@/constants/Colors';
+
+const HOME_TOOLBAR_BUTTON_SHAPE = getCtaButtonSizeTokens('m');
 
 function createStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
@@ -23,8 +26,8 @@ function createStyles(colors: AppRestyleTheme['colors']) {
     },
     sortBtn: {
       flex: 1,
-      height: vs(38),
-      borderRadius: s(8),
+      height: HOME_TOOLBAR_BUTTON_SHAPE.height,
+      borderRadius: HOME_TOOLBAR_BUTTON_SHAPE.borderRadius,
       borderWidth: 1,
       backgroundColor: colorsConstants.footerLink.background,
       borderColor: colorsConstants.footerLink.background,
@@ -54,8 +57,8 @@ function createStyles(colors: AppRestyleTheme['colors']) {
     searchInputWrap: {
       flexDirection: 'row',
       alignItems: 'center',
-      height: vs(38),
-      borderRadius: s(8),
+      height: HOME_TOOLBAR_BUTTON_SHAPE.height,
+      borderRadius: HOME_TOOLBAR_BUTTON_SHAPE.borderRadius,
       borderWidth: 1,
       borderColor: colorsConstants.footerLink.background,
       backgroundColor: colorsConstants.footerLink.background,
@@ -90,7 +93,7 @@ function createStyles(colors: AppRestyleTheme['colors']) {
       flex: 1,
       position: 'relative' as const,
       overflow: 'hidden',
-      borderRadius: s(8),
+      borderRadius: HOME_TOOLBAR_BUTTON_SHAPE.borderRadius,
       borderWidth: 1,
       borderColor: colorsConstants.footerLink.background,
       backgroundColor: colorsConstants.footerLink.background,
@@ -100,7 +103,7 @@ function createStyles(colors: AppRestyleTheme['colors']) {
       flex: 0,
       justifyContent: 'center',
       alignItems: 'center',
-      borderRadius: s(8),
+      borderRadius: HOME_TOOLBAR_BUTTON_SHAPE.borderRadius,
     },
   });
 }

@@ -1,13 +1,12 @@
 import { useLingui } from '@lingui/react';
-import { useTheme } from '@shopify/restyle';
 import { memo, useMemo } from 'react';
 import { KeyboardAvoidingView, SectionList, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/metrics';
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import { createCategoryFiltersItemRenderers } from '@/screens/CategoryFilters/CategoryFilters.itemRenderers';
 import { buildCategoryFilterSections, type FilterSectionItem } from '@/screens/CategoryFilters/CategoryFilters.sections';
-import type { AppRestyleTheme } from '@/theme';
-import { s, vs } from '@/utils/scale';
+import { s } from '@/utils/scale';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { colors as colorsConstants } from '@/constants/Colors';
 import type { CategoryFiltersViewProps } from './CategoryFilters.types';
@@ -50,11 +49,6 @@ export const CategoryFiltersView = memo(function CategoryFiltersView({
 }: CategoryFiltersViewProps) {
   const { i18n } = useLingui();
   const insets = useSafeAreaInsets();
-  const theme = useTheme<AppRestyleTheme>();
-
-  const {
-    // keep values object stable for renderer registry deps
-  } = values;
 
   const screenStyles = useMemo(
     () =>
@@ -62,28 +56,19 @@ export const CategoryFiltersView = memo(function CategoryFiltersView({
         screen: { flex: 1, backgroundColor: colorsConstants.mainColor.background },
         contentContainer: {
           paddingHorizontal: s(16),
-          paddingBottom: s(120),
+          paddingBottom: TAB_BAR_HEIGHT + insets.bottom + s(120),
           gap: s(2),
         },
         footer: {
           position: 'absolute',
           left: s(0),
           right: s(0),
-          bottom: s(0),
-          backgroundColor: colorsConstants.mainColor.background,
+          bottom: TAB_BAR_HEIGHT,
           paddingHorizontal: s(16),
           paddingTop: s(10),
         },
-        applyButton: {
-          minHeight: vs(44),
-          borderRadius: s(10),
-          backgroundColor: colorsConstants.external.text,
-          alignItems: 'center',
-          justifyContent: 'center',
-        },
-        applyLabel: { color: colorsConstants.mainColor.text },
       }),
-    [theme.colors]
+    [insets.bottom]
   );
 
   const sections = useMemo<Array<{ title: string; data: FilterSectionItem[] }>>(
@@ -193,7 +178,10 @@ export const CategoryFiltersView = memo(function CategoryFiltersView({
             contentContainerStyle={screenStyles.contentContainer}
             renderItem={({ item }) => renderers[item.id]()}
           />
-          <View style={[screenStyles.footer, { paddingBottom: insets.bottom + s(8) }]}>
+          <View
+            testID='category-filters-apply-footer'
+            style={[screenStyles.footer, { paddingBottom: insets.bottom + s(8) }]}
+          >
             <CtaButton
               label={vm.applyLabel}
               variant='primarySolid'

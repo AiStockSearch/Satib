@@ -1,9 +1,9 @@
-import React, { memo, useMemo } from 'react';
-import { useTheme } from '@shopify/restyle';
-import { StyleSheet, TextInput, View } from 'react-native';
-
 import type { AppRestyleTheme } from '@/theme';
 import { s, vs } from '@/utils/scale';
+import { useTheme } from '@shopify/restyle';
+import { memo, useMemo } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { AppTextField } from '../AppTextField';
 
 type NumericRangeInputsProps = {
   minTestID: string;
@@ -32,31 +32,40 @@ export const NumericRangeInputs = memo(function NumericRangeInputs({
 
   return (
     <View style={styles.row}>
-      <TextInput
-        testID={minTestID}
-        value={minValue}
-        onChangeText={onSetMin}
-        keyboardType='numeric'
-        placeholder={minPlaceholder}
-        placeholderTextColor={placeholderColor}
-        style={styles.input}
-      />
-      <TextInput
-        testID={maxTestID}
-        value={maxValue}
-        onChangeText={onSetMax}
-        keyboardType='numeric'
-        placeholder={maxPlaceholder}
-        placeholderTextColor={placeholderColor}
-        style={styles.input}
-      />
+      <View style={{ width: '49%' }}>
+        <AppTextField
+          value={minValue}
+          onChangeText={onSetMin}
+          placeholder={minPlaceholder}
+          placeholderTextColor={placeholderColor}
+          
+          inputProps={{
+            testID: minTestID,
+            keyboardType: 'numeric',
+          }}
+          inputStyle={{ width: '100%', flex: 1 }}
+        />
+      </View>
+      <View style={{  width: '49%' }}>
+        <AppTextField
+          value={maxValue}
+          onChangeText={onSetMax}
+          placeholder={maxPlaceholder}
+          placeholderTextColor={placeholderColor}
+          inputProps={{
+            testID: maxTestID,
+            keyboardType: 'numeric',
+          }}
+          inputStyle={{ width: '100%' }}
+        />
+      </View>
     </View>
   );
 });
 
 function createStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
-    row: { flexDirection: 'row', gap: s(8) },
+    row: { flexDirection: 'row', gap: s(8), width: '100%' },
     input: {
       flex: 1,
       minHeight: vs(32),

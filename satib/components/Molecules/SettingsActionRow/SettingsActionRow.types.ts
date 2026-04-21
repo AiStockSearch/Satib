@@ -7,6 +7,7 @@ export type SettingsActionRowModel = {
   value?: string;
   badgeCount?: number;
   leftIcon?: React.ComponentProps<typeof SymbolView>['name'];
+  leftImageUri?: string;
   kind?: 'default' | 'logout';
   onPress?: () => void;
 };

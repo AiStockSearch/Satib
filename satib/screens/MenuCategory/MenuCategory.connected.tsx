@@ -87,6 +87,7 @@ export const MenuCategoryScreen = memo(function MenuCategoryScreen({ navigation,
       .map((x) => ({
         id: `category-${x.id}`,
         label: x.title as string,
+        leftImageUri: x.photo_url ?? undefined,
         onPress: () => {
           uiLogInfo('ui.action', {
             actionId: 'menu_category.row.press',

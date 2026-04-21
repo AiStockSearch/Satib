@@ -30,7 +30,6 @@ export const SettingsFlatListScreen = memo(function SettingsFlatListScreen({
   descriptionColor,
 
   headerTopSpacerHeight,
-  separatorHeight,
   footerSpacerHeight,
 
   extraBottomPadding,

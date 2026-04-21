@@ -57,6 +57,34 @@ type CategoryFiltersStateAction =
       };
     };
 
+export function createCategoryFiltersDefaultInitialValues(
+  initialValues: CategoryFiltersInitialValues
+): CategoryFiltersInitialValues {
+  return {
+    ...initialValues,
+    category: '',
+    categoryPath: [],
+    location: '',
+    locationCountryId: '',
+    locationDistrictId: '',
+    locationSearchRegionSlug: '',
+    minPrice: '',
+    maxPrice: '',
+    condition: 'any',
+    diagonal: [],
+    processorManufacturers: [],
+    processorModels: [],
+    ratingFrom: '0',
+    ratingTo: '10',
+    exchangeEnabled: false,
+    mapSource: 'list',
+    mapLat: '',
+    mapLng: '',
+    mapAddress: '',
+    dynamicAttributes: {},
+  };
+}
+
 export function createCategoryFiltersState(initialValues: CategoryFiltersInitialValues): CategoryFiltersState {
   const path = initialValues.categoryPath ?? [];
   const hasPath = path.length > 0;

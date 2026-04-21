@@ -29,12 +29,21 @@ import { buildHomeSearchParamsFromCategoryFiltersApply } from '@/screens/Categor
 import { CategoryFiltersWrapper } from './CategoryFilters.wrapper';
 import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
 import { useFocusEffect } from '@react-navigation/native';
+import { createCategoryFiltersDefaultInitialValues } from '@/screens/CategoryFilters/hooks/useCategoryFiltersState';
 type Props = NativeStackScreenProps<HomeStackParamList, 'CategoryFilters'>;
+
+export function deriveCityLabel(value: string): string | undefined {
+  const normalized = value.trim();
+  if (normalized.length === 0) return undefined;
+  return normalized.includes(',') ? normalized.split(',')[0]!.trim() : normalized;
+}
 
 export function CategoryFiltersScreen({ navigation, route }: Props) {
   const { i18n } = useLingui();
   const { searchQueries, actions } = useSearch();
   const [remoteLatestQuery, setRemoteLatestQuery] = useState<FamousSearchQuery | null>(null);
+  const [resetSeed, setResetSeed] = useState(0);
+  const [forceDefaultInitialValues, setForceDefaultInitialValues] = useState(false);
   const { hideBottomTabs, showBottomTabs } = useBottomTabsVisibility();
 
   const vm = useMemo(() => buildCategoryFiltersVm(i18n), [i18n, i18n.locale]);
@@ -78,7 +87,11 @@ export function CategoryFiltersScreen({ navigation, route }: Props) {
   useFocusEffect(
     React.useCallback(() => {
       hideBottomTabs();
-      return () => showBottomTabs();
+      return () => {
+        showBottomTabs();
+        setForceDefaultInitialValues(true);
+        setResetSeed((prev) => prev + 1);
+      };
     }, [hideBottomTabs, showBottomTabs])
   );
 
@@ -140,6 +153,12 @@ export function CategoryFiltersScreen({ navigation, route }: Props) {
     vm.selectedLocation,
   ]);
 
+  const defaultInitialValues = useMemo(
+    () => createCategoryFiltersDefaultInitialValues(initialValues),
+    [initialValues]
+  );
+  const effectiveInitialValues = forceDefaultInitialValues ? defaultInitialValues : initialValues;
+
   useEffect(() => {
     trackCategoryFiltersOpen({
       hasPrefill: searchQueries.length > 0,
@@ -160,6 +179,7 @@ export function CategoryFiltersScreen({ navigation, route }: Props) {
 
   return (
       <CategoryFiltersWrapper
+        key={`category-filters-wrapper-${resetSeed}`}
         vm={vm}
         locale={i18n.locale ?? 'ru'}
         categoryTreeRoot={categoryTreeRoot}
@@ -171,11 +191,10 @@ export function CategoryFiltersScreen({ navigation, route }: Props) {
         adsRegionsTreeError={regionsTreeQuery.isError}
         onAdsRegionsTreeRetry={() => void regionsTreeQuery.refetch()}
         diagonalOptions={diagonalOptions}
-        initialValues={initialValues}
+        initialValues={effectiveInitialValues}
         pickedMap={route.params?.pickedMap}
         onOpenMapPicker={(source, current) => {
-          const loc = initialValues.location?.trim() ?? '';
-          const cityLabel = loc.includes(',') ? loc.split(',')[0]!.trim() : loc.length > 0 ? loc : undefined;
+          const cityLabel = deriveCityLabel(current.address);
           navigation.navigate(APP_ROUTER.CategoryFiltersMapPicker, {
             source,
             initialAddress: current.address,
@@ -190,7 +209,11 @@ export function CategoryFiltersScreen({ navigation, route }: Props) {
           trackCategoryFiltersMapSourceSelected(source);
         }}
         onClose={() => navigation.goBack()}
-        onClear={() => undefined}
+        onClear={() => {
+          setRemoteLatestQuery(null);
+          setForceDefaultInitialValues(true);
+          setResetSeed((prev) => prev + 1);
+        }}
         onCategorySlotBlocked={onCategorySlotBlocked}
         onApplyDraft={(draft) => {
           const payload = buildCategoryFiltersApplyPayload(draft);

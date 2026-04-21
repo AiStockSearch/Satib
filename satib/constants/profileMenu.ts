@@ -45,16 +45,16 @@ export const PROFILE_FINANCE_ROW_TEMPLATES: ProfileRowTemplate[] = [
     android: 'wallet',
     web: 'wallet',
   }]),
-  generateProfileHeaderDefaults.generate(['bonuses', 'MyWallet', {
-    ios: 'gift',
-    android: 'redeem',
-    web: 'redeem',
-  }]),
-  generateProfileHeaderDefaults.generate(['packageLeft', 'MyWallet', {
-    ios: 'info.circle',
-    android: 'info',
-    web: 'info',
-  }]),
+  // generateProfileHeaderDefaults.generate(['bonuses', 'MyWallet', {
+  //   ios: 'gift',
+  //   android: 'redeem',
+  //   web: 'redeem',
+  // }]),
+  // generateProfileHeaderDefaults.generate(['packageLeft', 'MyWallet', {
+  //   ios: 'info.circle',
+  //   android: 'info',
+  //   web: 'info',
+  // }]),
 ];
 
 export const PROFILE_ACTION_ROW_TEMPLATES: ProfileRowTemplate[] = [
@@ -73,11 +73,11 @@ export const PROFILE_ACTION_ROW_TEMPLATES: ProfileRowTemplate[] = [
     android: 'notifications',
     web: 'notifications',
   }]),
-  generateProfileHeaderDefaults.generate(['paidServices', 'PaidServicesFlow', {
-    ios: 'wand.and.stars',
-    android: 'auto_fix_high',
-    web: 'auto_fix_high',
-  }]),
+  // generateProfileHeaderDefaults.generate(['paidServices', 'PaidServicesFlow', {
+  //   ios: 'wand.and.stars',
+  //   android: 'auto_fix_high',
+  //   web: 'auto_fix_high',
+  // }]),
   generateProfileHeaderDefaults.generate(['profileSettings', 'Settings', {
     ios: 'person.crop.circle.badge.gearshape',
     android: 'manage_accounts',

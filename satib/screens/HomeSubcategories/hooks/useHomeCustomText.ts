@@ -17,9 +17,7 @@ export function useHomeCustomText(): HomeCustomText {
       },
       screenCopy: {
         initialLoadingTitle: i18n._(t`Загрузка...`),
-        initialLoadingSubtitle: i18n._(
-          t`Не надо печалиться, мы уже работаем над этим делом и готовим списки для отображения`
-        ),
+        initialLoadingSubtitle: '',
         emptyTitle: i18n._(t`Добавьте объявление`),
         emptySubtitle: i18n._(t`Новые объявления появятся позже в этом разделе после модерации и утверждения`),
         emptyBackLabel: i18n._(t`Назад`),
@@ -37,11 +35,11 @@ export function useHomeCustomText(): HomeCustomText {
         subtitle: i18n._(t`Подборки по категориям и рекомендации`),
         accordionTitle: i18n._(t`Популярные предложения`),
         featuredTitle: i18n._(t`Для вас`),
-        recommendationsTitle: i18n._(t`Рекомендации для вас`),
+        recommendationsTitle: '',
       },
       adsCopy: {
         fallbackTitle: i18n._(t`Объявление`),
-        urgentBadge: i18n._(t`Срочноe`),
+        urgentBadge: i18n._(t`Срочное`),
         highlightedBadge: i18n._(t`Топ`),
         negotiablePriceLabel: i18n._(t`Договорная`),
         exchangePriceLabel: i18n._(t`Обмен`),

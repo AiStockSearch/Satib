@@ -4,6 +4,7 @@ import { HOME_OFFER_CARD_FEATURED_DESIGN_H } from '@/components/Molecules/HomeOf
 import type { BlocksSectionListRenderers } from '@/components/Organisms/BlocksSectionList';
 import { HomeAccordionBlock } from '@/components/Organisms/HomeAccordionBlock';
 import { HOME_ACCORDION_PARALLAX_CAROUSEL_MIN_HEIGHT } from '@/components/Organisms/HomeAccordionParallaxCarousel/HomeAccordionParallaxCarousel';
+import { HomeFeaturedHorizontal } from '@/components/Organisms/HomeFeaturedHorizontal';
 import { HomeRecommendationsGrid } from '@/components/Organisms/HomeRecommendationsGrid';
 import { HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT } from '@/components/Organisms/HomeRecommendationsGrid/homeRecommendationsGrid.constants';
 import { HomeSubcategoriesAnimatedBlockConnected } from '@/components/Organisms/HomeSubcategoriesAnimatedBlock';
@@ -34,6 +35,7 @@ export function createHomeBlocksRenderers({
   onPressSortToolbar,
   onPressFiltersToolbar,
   sortToolbarActive,
+  filtersBadgeVisible,
   recommendationsFavorite,
 }: CreateHomeBlocksRenderersParams): BlocksSectionListRenderers<HomeBlockKind> {
   const accordionItems: HomeAccordionCardItem[] = vm.accordionItems.map((item) => ({
@@ -91,7 +93,6 @@ export function createHomeBlocksRenderers({
       }
       return (
         <>
-        
         <View style={{ paddingTop: 20 }}>
           <HomeSectionHeader title={subcategoriesSectionTitle} />
           <HomeSubcategoriesAnimatedBlockConnected
@@ -106,7 +107,7 @@ export function createHomeBlocksRenderers({
             <View style={homeBlocksRenderersStyles.sortButtonWrap}>
               <CtaButton
                 label={subcategoriesToolbarCopy.sort}
-                size='s'
+                size='m'
                 leftSlot={<SvgXml xml={sortSvg} />}
                 variant='tertiarySolid'
                 flex
@@ -115,15 +116,23 @@ export function createHomeBlocksRenderers({
               />
               {sortToolbarActive ? <SortToolbarActiveDot /> : null}
             </View>
-            <CtaButton
-              label={subcategoriesToolbarCopy.filters}
-              size='s'
-              leftSlot={<SvgXml xml={filterSvg} />}
-              variant='neutralSolid'
-              flex
-              onPress={onPressFiltersToolbar}
-              testID='home-subcategories-filters-button'
-            />
+            <View style={homeBlocksRenderersStyles.filtersButtonWrap}>
+              <CtaButton
+                label={subcategoriesToolbarCopy.filters}
+                size='m'
+                leftSlot={<SvgXml xml={filterSvg} />}
+                variant='neutralSolid'
+                flex
+                onPress={onPressFiltersToolbar}
+                testID='home-subcategories-filters-button'
+              />
+              {filtersBadgeVisible ? (
+                <View
+                  style={homeBlocksRenderersStyles.filtersActiveDot}
+                  testID='home-subcategories-filters-badge'
+                />
+              ) : null}
+            </View>
           </View>
         </View>
             </>
@@ -135,33 +144,7 @@ export function createHomeBlocksRenderers({
       loaderColor: HOME_HEADER_CHROME_FG,
       loadingMinHeight: vs(HOME_OFFER_CARD_FEATURED_DESIGN_H),
       status: status.featured,
-      renderContent: () => (
-        <View style={homeBlocksRenderersStyles.featuredToolbarWrap}>
-          <View style={homeBlocksRenderersStyles.featuredToolbar}>
-            <View style={homeBlocksRenderersStyles.sortButtonWrap}>
-              <CtaButton
-                label={subcategoriesToolbarCopy.sort}
-                size='s'
-                leftSlot={<SvgXml xml={sortSvg} />}
-                variant='tertiarySolid'
-                flex
-                onPress={onPressSortToolbar}
-                testID='home-subcategories-sort-button'
-              />
-              {sortToolbarActive ? <SortToolbarActiveDot /> : null}
-            </View>
-            <CtaButton
-              label={subcategoriesToolbarCopy.filters}
-              size='s'
-              leftSlot={<SvgXml xml={filterSvg} />}
-              variant='neutralSolid'
-              flex
-              onPress={onPressFiltersToolbar}
-              testID='home-subcategories-filters-button'
-            />
-          </View>
-        </View>
-      ),
+      renderContent: () => <HomeFeaturedHorizontal items={vm.featuredItems} onPressItem={onPressItem} />,
     }),
     recommendations: createResilientShellRenderer({
       blockId: HOME_BLOCK_IDS.recommendations,
@@ -172,23 +155,14 @@ export function createHomeBlocksRenderers({
         isError: status.recommendations.isError,
         isEmpty: status.recommendations.isEmpty,
       },
-      emptyPolicy: 'render',
-      renderEmpty: () => (
-        <HomeRecommendationsGrid
-          title={vm.recommendationsTitle}
-          items={[]}
-          onPressItem={onPressItem}
-          recommendationsFavorite={recommendationsFavorite}
-          emptyText={recommendationsEmptyCopy.text}
-          emptyDescription={recommendationsEmptyCopy.description}
-        />
-      ),
       renderContent: () => (
         <HomeRecommendationsGrid
           title={vm.recommendationsTitle}
           items={vm.recommendationsItems}
           onPressItem={onPressItem}
           recommendationsFavorite={recommendationsFavorite}
+          emptyText={recommendationsEmptyCopy.text}
+          emptyDescription={recommendationsEmptyCopy.description}
         />
       ),
     }),

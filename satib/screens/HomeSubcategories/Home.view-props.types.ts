@@ -36,6 +36,7 @@ export type HomeViewProps = {
   };
   /** Sort maps to backend `sort` (e.g. new/old), show toolbar marker. */
   sortToolbarActive: boolean;
+  filtersBadgeVisible: boolean;
   onPressSortToolbar: () => void;
   onPressFiltersToolbar: () => void;
   onPressShowOnMap: () => void;

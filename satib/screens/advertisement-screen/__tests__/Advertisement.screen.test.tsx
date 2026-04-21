@@ -14,6 +14,7 @@ import {
   ADVERTISEMENT_MODALS_CHROME_COPY_RU,
   ADVERTISEMENT_MY_ADS_EMPTY_STATE_COPY_RU,
 } from '../advertisementScreenViewTestDefaults';
+import { getCtaButtonSizeTokens } from '@/components/Molecules/CtaButton/ctaButtonSizeTokens';
 
 jest.mock('expo-symbols', () => {
   const React = require('react');
@@ -236,5 +237,19 @@ describe('AdvertisementScreenView', () => {
 
     fireEvent.press(getByLabelText('Назад'));
     expect(onPressBack).toHaveBeenCalledTimes(1);
+  });
+
+  it('uses shared toolbar button shape token for sort trigger', () => {
+    const shape = getCtaButtonSizeTokens('m');
+    const { getByTestId } = render(
+      <LinguiProvider>
+        <AdvertisementScreenView {...buildProps()} />
+      </LinguiProvider>
+    );
+
+    expect(getByTestId('advertisement-sort-open')).toHaveStyle({
+      height: shape.height,
+      borderRadius: shape.borderRadius,
+    });
   });
 });

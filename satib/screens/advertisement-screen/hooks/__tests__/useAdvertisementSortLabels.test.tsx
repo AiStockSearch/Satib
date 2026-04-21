@@ -2,9 +2,11 @@
 import React from 'react';
 import { renderHook } from '@testing-library/react-native';
 import { useLingui } from '@lingui/react';
+import { render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import type { AdvertisementSortKey } from '@/types/advertisementScreen.types';
+import { AdvertisementSortModalConnected } from '@/components/Modal/AdvertisementSortModal/AdvertisementSortModal.connected';
 
 import { useAdvertisementSortLabels } from '../useAdvertisementSortLabels';
 
@@ -27,7 +29,7 @@ describe('useAdvertisementSortLabels', () => {
     ['default', 'Новые'],
     ['new', 'Новые'],
     ['old', 'Старые'],
-    ['with-photo', 'С фото'],
+    ['with-photo', 'С просмотрами'],
     ['positive', 'Рейтинг по убыванию'],
     ['negative', 'Рейтинг по возрастанию'],
   ] as const)('selectedSortLabel for %s → %s', (key, expectedLabel) => {
@@ -43,15 +45,63 @@ describe('useAdvertisementSortLabels', () => {
       'with-photo',
       'positive',
       'negative',
-      'reset',
     ]);
     expect(result.current.sortOptions.map((o) => o.label)).toEqual([
       'Новые',
       'Старые',
-      'С фото',
+      'С просмотрами',
       'Рейтинг по убыванию',
       'Рейтинг по возрастанию',
-      'Сбросить',
+    ]);
+  });
+});
+
+const mockSortingModalSpy = jest.fn();
+
+jest.mock('@/components/Modal/SortingModal/SortingModal.connected', () => ({
+  SortingModalConnected: (props: unknown) => {
+    mockSortingModalSpy(props);
+    return null;
+  },
+}));
+
+describe('AdvertisementSortModalConnected', () => {
+  beforeEach(() => {
+    mockSortingModalSpy.mockClear();
+  });
+
+  it('orders known option ids and keeps reset in final row', () => {
+    const options = [
+      { id: 'reset', label: 'Сбросить' },
+      { id: 'popular', label: 'Популярные' },
+      { id: 'old', label: 'Старые' },
+      { id: 'price-desc', label: 'Дорогие' },
+      { id: 'new', label: 'Новые' },
+      { id: 'price-asc', label: 'Дешевые' },
+      { id: 'with-photo', label: 'С фото' },
+    ];
+
+    render(
+      <LinguiProvider>
+        <AdvertisementSortModalConnected
+          visible
+          options={options}
+          selectedId="old"
+          onSelect={jest.fn()}
+          onClose={jest.fn()}
+        />
+      </LinguiProvider>,
+    );
+
+    const props = mockSortingModalSpy.mock.calls.at(-1)?.[0] as { options: Array<{ id: string }> };
+    expect(props.options.map((option) => option.id)).toEqual([
+      'new',
+      'old',
+      'price-asc',
+      'price-desc',
+      'popular',
+      'with-photo',
+      'reset',
     ]);
   });
 });

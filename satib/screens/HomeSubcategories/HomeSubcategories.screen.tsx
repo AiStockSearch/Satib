@@ -28,6 +28,7 @@ export function HomeSubcategoriesView({
   subcategoriesSectionTitle,
   subcategoriesToolbarCopy,
   sortToolbarActive,
+  filtersBadgeVisible,
   onPressSortToolbar,
   onPressFiltersToolbar,
   onPressShowOnMap,
@@ -91,6 +92,7 @@ export function HomeSubcategoriesView({
         onPressSortToolbar,
         onPressFiltersToolbar,
         sortToolbarActive,
+        filtersBadgeVisible,
         recommendationsFavorite,
       }),
     [
@@ -101,6 +103,7 @@ export function HomeSubcategoriesView({
       onPressSortToolbar,
       recommendationsFavorite,
       sortToolbarActive,
+      filtersBadgeVisible,
       status,
       subcategoriesSectionTitle,
       subcategoriesToolbarCopy,
@@ -139,6 +142,9 @@ export function HomeSubcategoriesView({
           backAction={overlayBackAction}
           overlayBackgroundColor={theme.colors.backgroundSurface}
         >
+          {status.subcategories.isLoading && !isInitialLoading ? (
+            <View testID='home-subcategories-categories-loading' style={styles.categoriesLoadingPlaceholder} />
+          ) : null}
           <BlocksSectionList
             testID='home-subcategories-section-list'
             blocks={blocks}
@@ -176,6 +182,9 @@ const styles = StyleSheet.create({
     position: 'relative',
   },
   listContent: {},
+  categoriesLoadingPlaceholder: {
+    height: vs(1),
+  },
   footerWrap: {
     flex: 1,
   },

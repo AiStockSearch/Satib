@@ -22,7 +22,10 @@ import type { AppStackParamList, HomeStackParamList } from '@/navigation/types';
 import { mapAdToHomeItem } from '@/screens/Home/domain/homeAdsMapper';
 import type { HomeSectionItem } from '@/screens/Home/Home.types';
 import { mapDynamicAttributesToSummary } from '@/screens/CategoryFilters/domain/mapDynamicAttributesToSummary';
+import { removeFilterTagWithGroups } from '@/screens/_shared/filterSummaryTags/removeFilterTagWithGroups';
+import { resolveListingToolbarState } from '@/screens/_shared/listingToolbar/listingToolbarState';
 import type { AppRestyleTheme } from '@/theme';
+import { uiLogInfo } from '@/core/logger/uiLog';
 
 import { useHomeSearchAdsData } from './data/useHomeSearchAdsData';
 import { HomeSearchView } from './HomeSearch.screen';
@@ -42,62 +45,94 @@ type HomeSearchFilterTag = {
   dynamicKey?: string;
 };
 
+function formatPriceSummaryLabel(minPrice?: number | null, maxPrice?: number | null): string {
+  const hasMin = minPrice != null && Number.isFinite(minPrice);
+  const hasMax = maxPrice != null && Number.isFinite(maxPrice);
+  if (hasMin && hasMax) return `${minPrice} — ${maxPrice}`;
+  if (hasMin) return `от ${minPrice}`;
+  if (hasMax) return `до ${maxPrice}`;
+  return '';
+}
+
 function buildFilterSummaryTags(input: {
   filterSummaryLine: string;
-  hasCategoryId: boolean;
-  hasRegion: boolean;
-  hasPrice: boolean;
+  categoryId?: string;
+  region?: string;
+  minPrice?: number | null;
+  maxPrice?: number | null;
   dynamicAttributes: Record<string, string | number | boolean>;
 }): HomeSearchFilterTag[] {
-  const parts = input.filterSummaryLine
+  const fallbackParts = input.filterSummaryLine
     .split(' · ')
     .map((part) => part.trim())
     .filter(Boolean);
-  if (parts.length === 0) return [];
-
   const tags: HomeSearchFilterTag[] = [];
-  let index = 0;
-
-  if (input.hasCategoryId && parts[index]) {
-    tags.push({ id: 'category', label: parts[index], kind: 'category' });
-    index += 1;
+  const knownFallbackLabels = [...fallbackParts];
+  if (input.categoryId) {
+    tags.push({
+      id: 'category',
+      label: knownFallbackLabels.shift() ?? input.categoryId,
+      kind: 'category',
+    });
   }
-  if (input.hasRegion && parts[index]) {
-    tags.push({ id: 'region', label: parts[index], kind: 'region' });
-    index += 1;
+  if (input.region) {
+    tags.push({
+      id: 'region',
+      label: knownFallbackLabels.shift() ?? input.region,
+      kind: 'region',
+    });
   }
-  if (input.hasPrice && parts[index]) {
-    tags.push({ id: 'price', label: parts[index], kind: 'price' });
-    index += 1;
-  }
-
-  const dynamicSummaryByKey = new Map<string, string>();
-  Object.entries(input.dynamicAttributes).forEach(([key, value]) => {
-    const summary = mapDynamicAttributesToSummary({ [key]: value })[0];
-    if (summary) dynamicSummaryByKey.set(key, summary);
-  });
-
-  const unresolvedDynamicParts = [...parts.slice(index)];
-  const matchedDynamicKeys = new Set<string>();
-  for (const [key, summary] of dynamicSummaryByKey.entries()) {
-    const partIndex = unresolvedDynamicParts.indexOf(summary);
-    if (partIndex === -1) continue;
-    matchedDynamicKeys.add(key);
-    unresolvedDynamicParts.splice(partIndex, 1);
-    tags.push({ id: `dynamic-${key}`, label: summary, kind: 'dynamic', dynamicKey: key });
+  const priceLabel = formatPriceSummaryLabel(input.minPrice, input.maxPrice);
+  if (priceLabel.length > 0) {
+    tags.push({
+      id: 'price',
+      label: knownFallbackLabels.shift() ?? priceLabel,
+      kind: 'price',
+    });
   }
 
+  const dynamicFallbackLabels = knownFallbackLabels;
   Object.entries(input.dynamicAttributes).forEach(([key, value], dynamicIndex) => {
-    if (matchedDynamicKeys.has(key)) return;
-    const summary = mapDynamicAttributesToSummary({ [key]: value })[0] ?? `${key}: ${String(value)}`;
-    tags.push({ id: `dynamic-${key}-${dynamicIndex}`, label: summary, kind: 'dynamic', dynamicKey: key });
+    const summaryLabel = mapDynamicAttributesToSummary({ [key]: value })[0] ?? `${key}: ${String(value)}`;
+    tags.push({
+      id: `dynamic-${key}`,
+      // Keep dynamic tag ↔ dynamic key mapping deterministic.
+      // Index-based fallback can swap labels between keys and break chip removal.
+      label: summaryLabel,
+      kind: 'dynamic',
+      dynamicKey: key,
+    });
   });
 
-  unresolvedDynamicParts.forEach((label, dynamicIndex) => {
-    tags.push({ id: `dynamic-unmapped-${dynamicIndex}`, label, kind: 'dynamic' });
-  });
+  if (Object.keys(input.dynamicAttributes).length === 0) {
+    dynamicFallbackLabels.forEach((label, dynamicIndex) => {
+      tags.push({ id: `dynamic-unmapped-${dynamicIndex}`, label, kind: 'dynamic' });
+    });
+  }
 
-  return tags;
+  const seenLabels = new Set<string>();
+  return tags.filter((tag) => {
+    const normalizedLabel = tag.label.trim();
+    if (normalizedLabel.length === 0) return false;
+    const dedupeKey = normalizedLabel.toLocaleLowerCase();
+    if (seenLabels.has(dedupeKey)) return false;
+    seenLabels.add(dedupeKey);
+    return true;
+  });
+}
+
+function getStructuredFiltersCount(input: {
+  categoryId: string;
+  region: string;
+  hasPriceFilter: boolean;
+  dynamicAttributes: Record<string, string | number | boolean>;
+}): number {
+  let count = 0;
+  if (input.categoryId.length > 0) count += 1;
+  if (input.region.length > 0) count += 1;
+  if (input.hasPriceFilter) count += 1;
+  count += Object.keys(input.dynamicAttributes).length;
+  return count;
 }
 
 export function HomeSearchConnectedScreen({ route, navigation }: Props) {
@@ -126,13 +161,34 @@ export function HomeSearchConnectedScreen({ route, navigation }: Props) {
     () =>
       buildFilterSummaryTags({
         filterSummaryLine,
-        hasCategoryId: searchCategoryId.length > 0,
-        hasRegion: searchRegion.length > 0,
-        hasPrice: hasPriceFilter,
+        categoryId: searchCategoryId || undefined,
+        region: searchRegion || undefined,
+        minPrice: searchMinPrice ?? null,
+        maxPrice: searchMaxPrice ?? null,
         dynamicAttributes: searchDynamicAttributes,
       }),
-    [filterSummaryLine, hasPriceFilter, searchCategoryId, searchDynamicAttributes, searchRegion]
+    [filterSummaryLine, hasPriceFilter, searchCategoryId, searchDynamicAttributes, searchRegion, searchMinPrice, searchMaxPrice]
   );
+  React.useEffect(() => {
+    uiLogInfo('home.search.tags.built', {
+      tagIds: filterSummaryTags.map((tag) => tag.id),
+      tagLabels: filterSummaryTags.map((tag) => tag.label),
+      searchCategoryId,
+      searchRegion,
+      searchMinPrice,
+      searchMaxPrice,
+      dynamicKeys: Object.keys(searchDynamicAttributes),
+      summary: filterSummaryLine,
+    });
+  }, [
+    filterSummaryLine,
+    filterSummaryTags,
+    searchCategoryId,
+    searchDynamicAttributes,
+    searchMaxPrice,
+    searchMinPrice,
+    searchRegion,
+  ]);
 
   useFocusEffect(
     React.useCallback(() => {
@@ -215,7 +271,7 @@ export function HomeSearchConnectedScreen({ route, navigation }: Props) {
         }),
         { tint: theme.colors.modalIconDefault }
       ),
-    [i18n]
+    [i18n, theme.colors.modalIconDefault]
   );
 
   const onPressSort = React.useCallback(() => {
@@ -233,46 +289,135 @@ export function HomeSearchConnectedScreen({ route, navigation }: Props) {
 
   const onPressFilters = React.useCallback(() => {
     appNavigation.navigate(APP_ROUTER.CategoryFilters, {
-      initialCategoryId: searchCategoryId || initialCategoryId,
+      initialCategoryId: searchCategoryId || undefined,
       initialCategoryLabel,
     });
-  }, [appNavigation, initialCategoryId, initialCategoryLabel, searchCategoryId]);
+  }, [appNavigation, initialCategoryLabel, searchCategoryId]);
 
   const onRemoveFilterTag = React.useCallback(
     (tagId: string) => {
       const tag = filterSummaryTags.find((entry) => entry.id === tagId);
       if (!tag) return;
+      uiLogInfo('home.search.tag.remove.start', {
+        tagId,
+        tagKind: tag.kind,
+        tagLabel: tag.label,
+        tagDynamicKey: tag.dynamicKey,
+        routeParamsBefore: route.params,
+      });
 
-      const nextTags = filterSummaryTags.filter((entry) => entry.id !== tagId);
-      const nextSummary = nextTags.map((entry) => entry.label).join(' · ');
       const nextParams: NonNullable<HomeStackParamList['HomeSearch']> = {
         ...(route.params ?? {}),
       };
-      delete nextParams.searchFiltersSummary;
 
-      if (nextSummary.length > 0) {
-        nextParams.searchFiltersSummary = nextSummary;
+      const helperTagId =
+        tag.kind === 'price'
+          ? 'price:min'
+          : tag.kind === 'region'
+            ? 'location'
+            : tag.kind === 'dynamic' && (tag.dynamicKey === 'brand' || tag.dynamicKey === 'model')
+              ? tag.dynamicKey
+              : tagId;
+
+      const helperState = removeFilterTagWithGroups(
+        {
+          searchCategoryId: nextParams.searchCategoryId ?? '',
+          minPrice: nextParams.searchMinPrice != null ? String(nextParams.searchMinPrice) : '',
+          maxPrice: nextParams.searchMaxPrice != null ? String(nextParams.searchMaxPrice) : '',
+          selectedLocation: nextParams.searchRegion ?? '',
+          locationCountryId: nextParams.searchRegion ? '__region__' : '',
+          locationDistrictId: nextParams.searchRegion ? '__region__' : '',
+          selectedManufacturers: nextParams.searchDynamicAttributes?.brand != null ? [String(nextParams.searchDynamicAttributes.brand)] : [],
+          selectedModels: nextParams.searchDynamicAttributes?.model != null ? [String(nextParams.searchDynamicAttributes.model)] : [],
+        },
+        helperTagId
+      );
+
+      if (tag.kind === 'category' || helperState.searchCategoryId === '') {
+        nextParams.searchCategoryId = undefined;
+        nextParams.initialCategoryId = undefined;
+        nextParams.initialCategoryLabel = undefined;
+        // Category chip is the parent context for this flow.
+        // Dropping it should also clear dependent filter chips/state.
+        nextParams.searchRegion = undefined;
+        nextParams.searchMinPrice = undefined;
+        nextParams.searchMaxPrice = undefined;
+        nextParams.searchDynamicAttributes = undefined;
+      }
+      if (tag.kind === 'region' || helperState.selectedLocation === '') {
+        nextParams.searchRegion = undefined;
+      }
+      if (tag.kind === 'price' || (helperState.minPrice === '' && helperState.maxPrice === '')) {
+        nextParams.searchMinPrice = undefined;
+        nextParams.searchMaxPrice = undefined;
       }
 
-      if (tag.kind === 'category') {
-        delete nextParams.searchCategoryId;
-      }
-      if (tag.kind === 'region') {
-        delete nextParams.searchRegion;
-      }
-      if (tag.kind === 'price') {
-        delete nextParams.searchMinPrice;
-        delete nextParams.searchMaxPrice;
-      }
+      const nextDynamic = { ...(nextParams.searchDynamicAttributes ?? {}) };
       if (tag.kind === 'dynamic' && tag.dynamicKey) {
-        const nextDynamic = { ...(nextParams.searchDynamicAttributes ?? {}) };
-        delete nextDynamic[tag.dynamicKey];
-        if (Object.keys(nextDynamic).length > 0) {
-          nextParams.searchDynamicAttributes = nextDynamic;
-        } else {
-          delete nextParams.searchDynamicAttributes;
+        if (Object.prototype.hasOwnProperty.call(nextDynamic, tag.dynamicKey)) {
+          delete nextDynamic[tag.dynamicKey];
         }
       }
+      if (tag.kind === 'dynamic' && (!tag.dynamicKey || Object.keys(nextDynamic).length > 0)) {
+        // Fallback for mismatched/legacy dynamic chips where dynamicKey may be missing
+        // or no longer aligned with the actual payload key.
+        const dynamicEntries = Object.entries(nextDynamic);
+        const matchedKeys = dynamicEntries
+          .filter(([key, value]) => {
+            const summaryLabel =
+              mapDynamicAttributesToSummary({ [key]: value })[0] ?? `${key}: ${String(value)}`;
+            return summaryLabel === tag.label;
+          })
+          .map(([key]) => key);
+
+        if (matchedKeys.length > 0) {
+          matchedKeys.forEach((key) => {
+            delete nextDynamic[key];
+          });
+        } else if (!tag.dynamicKey && dynamicEntries.length === 1) {
+          delete nextDynamic[dynamicEntries[0][0]];
+        }
+      }
+      if (helperState.selectedManufacturers.length === 0) {
+        delete nextDynamic.brand;
+      }
+      if (helperState.selectedModels.length === 0) {
+        delete nextDynamic.model;
+      }
+      if (Object.keys(nextDynamic).length > 0) {
+        nextParams.searchDynamicAttributes = nextDynamic;
+      } else {
+        nextParams.searchDynamicAttributes = undefined;
+      }
+
+      const shouldDropCategory = !nextParams.searchCategoryId;
+      const shouldDropRegion = !nextParams.searchRegion;
+      const shouldDropPrice = nextParams.searchMinPrice == null && nextParams.searchMaxPrice == null;
+      const hasBrandDynamic = nextDynamic.brand != null;
+      const hasModelDynamic = nextDynamic.model != null;
+      const nextTags = filterSummaryTags.filter((entry) => {
+        if (shouldDropCategory) return false;
+        if (entry.id === tagId) return false;
+        if (entry.kind === 'region' && shouldDropRegion) return false;
+        if (entry.kind === 'price' && shouldDropPrice) return false;
+        if (entry.kind === 'dynamic' && entry.dynamicKey === 'brand' && !hasBrandDynamic) return false;
+        if (entry.kind === 'dynamic' && entry.dynamicKey === 'model' && !hasModelDynamic) return false;
+        return true;
+      });
+
+      const nextSummary = nextTags.map((entry) => entry.label).join(' · ');
+      if (nextSummary.length > 0) {
+        nextParams.searchFiltersSummary = nextSummary;
+      } else {
+        nextParams.searchFiltersSummary = undefined;
+      }
+      uiLogInfo('home.search.tag.remove.next-params', {
+        tagId,
+        tagLabel: tag.label,
+        nextSummary,
+        nextDynamicKeys: Object.keys(nextDynamic),
+        nextParams,
+      });
 
       navigation.setParams(nextParams);
     },
@@ -299,12 +444,23 @@ export function HomeSearchConnectedScreen({ route, navigation }: Props) {
     favoriteToggleAnalytics: { screen: 'HomeSearch', target: 'FavoriteButton' },
   });
 
-  const sortActive = selectedSortId != null;
+  const dynamicAttributesCount = Object.keys(searchDynamicAttributes).length;
+  const appliedFiltersCount = getStructuredFiltersCount({
+    categoryId: searchCategoryId,
+    region: searchRegion,
+    hasPriceFilter,
+    dynamicAttributes: searchDynamicAttributes,
+  });
+  const toolbarState = resolveListingToolbarState({
+    selectedSortId: selectedSortId ?? undefined,
+    resetSortId: '__home-search-sort-reset__',
+    appliedFiltersCount,
+  });
   const hasStructuralSearch =
     searchCategoryId.length > 0 ||
     searchRegion.length > 0 ||
     hasPriceFilter ||
-    Object.keys(searchDynamicAttributes).length > 0;
+    dynamicAttributesCount > 0;
 
   const isInitialState = !hasSubmittedNonEmptyQuery && !hasStructuralSearch;
   const isDebouncePending = submittedQuery.length > 0 && adsQuery.debouncedQuery !== submittedQuery;
@@ -336,7 +492,8 @@ export function HomeSearchConnectedScreen({ route, navigation }: Props) {
         onPressSort={onPressSort}
         onPressFilters={onPressFilters}
         onRemoveFilterTag={onRemoveFilterTag}
-        sortActive={sortActive}
+        sortActive={toolbarState.sortActive}
+        filtersBadgeVisible={toolbarState.filtersBadgeVisible}
         items={items}
         isInitialState={isInitialState}
         isSearchPending={isSearchPending}

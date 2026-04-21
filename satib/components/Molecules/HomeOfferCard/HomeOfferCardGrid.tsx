@@ -130,7 +130,12 @@ const HomeOfferCardGridBase = memo(function HomeOfferCardGrid({
                 testID={`${testID}-price`}
               />
             </View>
-              <Typography weight='medium' style={[styles.titleText]} numberOfLines={2}>
+              <Typography
+                weight='medium'
+                testID={`${testID}-title`}
+                style={[styles.titleText, showFavoriteHeart && styles.titleWithFavoriteSafeSpacing]}
+                numberOfLines={2}
+              >
                 {item.title}
               </Typography>
             {subtitleText.length > 0 ? (
@@ -240,6 +245,9 @@ export const styles = StyleSheet.create({
     lineHeight: vs(12),
     textTransform: 'capitalize',
     color: colorsConstants.mainColor.text,
+  },
+  titleWithFavoriteSafeSpacing: {
+    paddingRight: s(28),
   },
   subtitleClamp: {
     height: vs(16),

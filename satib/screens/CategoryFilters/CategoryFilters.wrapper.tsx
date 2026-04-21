@@ -467,12 +467,17 @@ export function CategoryFiltersWrapper({
           const id = payload.selectedIds[0];
           const row = LOCATION_COUNTRY_OPTIONS.find((x) => x.id === id);
           if (!row) return;
+          const districtRows = getMergedLocationDistrictOptions(row.id, adsRegionsTree);
+          const defaultDistrict = districtRows[0];
+          const defaultLocationLabel = defaultDistrict
+            ? formatStructuredLocationLabel(row.id, defaultDistrict.id, districtRows)
+            : '';
           update({
             locationCountryModalVisible: false,
             locationCountryId: row.id,
-            locationDistrictId: '',
-            locationSearchRegionSlug: '',
-            selectedLocation: '',
+            locationDistrictId: defaultDistrict?.id ?? '',
+            locationSearchRegionSlug: defaultDistrict?.regionSlug ?? '',
+            selectedLocation: defaultLocationLabel,
             mapLat: '',
             mapLng: '',
             mapAddress: '',

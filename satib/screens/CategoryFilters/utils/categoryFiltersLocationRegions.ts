@@ -4,8 +4,6 @@ export type LocationOption = { id: string; label: string };
 export type LocationDistrictOption = LocationOption & { regionSlug: string };
 
 export const LOCATION_COUNTRY_OPTIONS: LocationOption[] = [
-  { id: 'ru', label: 'Россия' },
-  { id: 'kz', label: 'Казахстан' },
   { id: 'uz', label: 'Узбекистан' },
   { id: 'tj', label: 'Таджикистан' },
 ];

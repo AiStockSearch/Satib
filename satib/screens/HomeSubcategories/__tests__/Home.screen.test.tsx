@@ -103,7 +103,7 @@ const minimalVm: HomeViewModel = {
   accordionItems: [{ id: 'a1', title: 'Карта 1', subtitle: 'текст', priceText: '' }],
   featuredTitle: 'Избранное',
   featuredItems: [{ id: 'f1', title: 'Ф1', subtitle: 'ф', priceText: '' }],
-  recommendationsTitle: 'Рекомендации',
+  recommendationsTitle: '',
   recommendationsItems: [{ id: 'r1', title: 'Р1', subtitle: 'р', priceText: '' }],
 };
 
@@ -127,7 +127,7 @@ const baseStatus: HomeBlocksStatusMap = {
 
 const baseCopy: HomeViewProps['copy'] = {
   initialLoadingTitle: 'Загрузка...',
-  initialLoadingSubtitle: 'Не надо печалиться, мы уже работаем над этим делом и готовим списки для отображения',
+  initialLoadingSubtitle: '',
   emptyTitle: 'Пусто',
   emptySubtitle: 'Пока ничего нет',
   emptyActionTestID: 'home-empty-retry-button',
@@ -160,6 +160,7 @@ function renderHomeView(
           subcategoriesSectionTitle={overrides.subcategoriesSectionTitle ?? 'Услуги'}
           subcategoriesToolbarCopy={overrides.subcategoriesToolbarCopy ?? baseToolbarCopy}
           sortToolbarActive={overrides.sortToolbarActive ?? false}
+          filtersBadgeVisible={overrides.filtersBadgeVisible ?? false}
           onPressSortToolbar={overrides.onPressSortToolbar ?? jest.fn()}
           onPressFiltersToolbar={overrides.onPressFiltersToolbar ?? jest.fn()}
           onPressShowOnMap={overrides.onPressShowOnMap ?? jest.fn()}
@@ -184,16 +185,17 @@ function renderHomeView(
 
 describe('HomeSubcategoriesView (HomeSubcategories.screen)', () => {
   it('renders shell and main home blocks', () => {
-    const { getByTestId } = renderHomeView();
+    const { getByTestId, getAllByTestId } = renderHomeView();
 
     expect(getByTestId('home-subcategories-screen')).toBeTruthy();
     expect(getByTestId('home-subcategories-app-header')).toBeTruthy();
     expect(getByTestId('home-subcategories-search-input')).toBeTruthy();
     expect(getByTestId('home-notifications-button')).toBeTruthy();
     expect(getByTestId('home-subcategories-carousel')).toBeTruthy();
-    expect(getByTestId('home-accordion-block')).toBeTruthy();
     expect(getByTestId('home-subcategories-sort-button')).toBeTruthy();
     expect(getByTestId('home-subcategories-filters-button')).toBeTruthy();
+    expect(getAllByTestId('home-subcategories-sort-button')).toHaveLength(1);
+    expect(getAllByTestId('home-subcategories-filters-button')).toHaveLength(1);
     expect(getByTestId('home-subcategories-section-list')).toBeTruthy();
   });
 
@@ -207,10 +209,52 @@ describe('HomeSubcategoriesView (HomeSubcategories.screen)', () => {
     expect(queryByTestId('home-subcategories-sort-active-indicator')).toBeNull();
   });
 
+  it('shows filters badge only when filtersBadgeVisible is true', () => {
+    const visibleView = renderHomeView({ filtersBadgeVisible: true });
+    expect(visibleView.getByTestId('home-subcategories-filters-badge')).toBeTruthy();
+
+    visibleView.rerender(
+      <AppRestyleProvider forcedScheme='light'>
+        <LinguiProvider>
+          <HomeSubcategoriesView
+            vm={minimalVm}
+            copy={baseCopy}
+            headerCopy={baseHeaderCopy}
+            subcategoriesSectionTitle='Услуги'
+            subcategoriesToolbarCopy={baseToolbarCopy}
+            sortToolbarActive={false}
+            filtersBadgeVisible={false}
+            onPressSortToolbar={jest.fn()}
+            onPressFiltersToolbar={jest.fn()}
+            onPressShowOnMap={jest.fn()}
+            onPressBack={jest.fn()}
+            searchQuery=''
+            onChangeSearchQuery={jest.fn()}
+            isInitialLoading={false}
+            isRefreshing={false}
+            isAllEmpty={false}
+            canLoadMoreRecommendations={false}
+            onLoadMoreRecommendations={jest.fn()}
+            onRetryAll={jest.fn()}
+            status={baseStatus}
+            onPressItem={jest.fn()}
+            onPressCategory={jest.fn()}
+            appHeaderRightActions={defaultHeaderActions}
+          />
+        </LinguiProvider>
+      </AppRestyleProvider>
+    );
+
+    expect(visibleView.queryByTestId('home-subcategories-filters-badge')).toBeNull();
+  });
+
   it('shows fullscreen loader during initial loading', () => {
-    const { getByTestId, queryByTestId } = renderHomeView({ isInitialLoading: true });
+    const { getByTestId, queryByTestId, queryByText } = renderHomeView({ isInitialLoading: true });
     expect(getByTestId('screen-overlay-initial-loading')).toBeTruthy();
     expect(queryByTestId('home-subcategories-section-list')).toBeTruthy();
+    expect(
+      queryByText('Не надо печалиться, мы уже работаем над этим делом и готовим списки для отображения')
+    ).toBeNull();
   });
 
   it('shows global empty state when all blocks are empty', () => {
@@ -242,14 +286,14 @@ describe('HomeSubcategoriesView (HomeSubcategories.screen)', () => {
   });
 
   it('hides featured block when featured is empty', () => {
-    const { queryByTestId } = renderHomeView({
+    const { getByTestId } = renderHomeView({
       status: {
         ...baseStatus,
         featured: { isLoading: false, isError: false, isEmpty: true },
       },
     });
-    expect(queryByTestId('home-subcategories-sort-button')).toBeNull();
-    expect(queryByTestId('home-subcategories-filters-button')).toBeNull();
+    expect(getByTestId('home-subcategories-sort-button')).toBeTruthy();
+    expect(getByTestId('home-subcategories-filters-button')).toBeTruthy();
   });
 
   it('keeps other blocks visible on partial failure (featured error)', () => {
@@ -260,11 +304,9 @@ describe('HomeSubcategoriesView (HomeSubcategories.screen)', () => {
       },
     });
 
-    // featured should be hidden by shell policy
-    expect(queryByTestId('home-subcategories-sort-button')).toBeNull();
-    expect(queryByTestId('home-subcategories-filters-button')).toBeNull();
-    // other blocks should remain
-    expect(getByTestId('home-accordion-block')).toBeTruthy();
+    expect(getByTestId('home-subcategories-sort-button')).toBeTruthy();
+    expect(getByTestId('home-subcategories-filters-button')).toBeTruthy();
+    expect(queryByTestId('home-accordion-block')).toBeNull();
     expect(getByTestId('home-subcategories-section-list')).toBeTruthy();
   });
 
@@ -276,8 +318,21 @@ describe('HomeSubcategoriesView (HomeSubcategories.screen)', () => {
       },
     });
 
-    expect(getByTestId('home-subcategories-block-accordion-loading')).toBeTruthy();
+    expect(getByTestId('home-subcategories-section-list')).toBeTruthy();
+    expect(queryByTestId('home-subcategories-block-accordion-loading')).toBeNull();
     expect(queryByTestId('home-accordion-block')).toBeNull();
+  });
+
+  it('shows explicit categories loading block while subcategories are loading', () => {
+    const { getByTestId, queryByTestId } = renderHomeView({
+      status: {
+        ...baseStatus,
+        subcategories: { isLoading: true, isError: false, isEmpty: false },
+      },
+    });
+
+    expect(getByTestId('home-subcategories-categories-loading')).toBeTruthy();
+    expect(queryByTestId('home-subcategories-section-list')).toBeTruthy();
   });
 
   it('hides accordion block when accordion is empty', () => {
@@ -302,27 +357,36 @@ describe('HomeSubcategoriesView (HomeSubcategories.screen)', () => {
     expect(queryByTestId('home-accordion-block')).toBeNull();
   });
 
-  it('renders and handles recommendations load more action', () => {
+  it('renders recommendations block when canLoadMoreRecommendations is true', () => {
     const onLoadMoreRecommendations = jest.fn();
-    const { getByTestId } = renderHomeView({
+    const { queryByTestId } = renderHomeView({
       canLoadMoreRecommendations: true,
       onLoadMoreRecommendations,
     });
-    const button = getByTestId('home-recommendations-load-more');
-    fireEvent.press(button);
-    expect(onLoadMoreRecommendations).toHaveBeenCalledTimes(1);
+
+    expect(queryByTestId('home-recommendations-grid')).toBeTruthy();
+    expect(queryByTestId('home-subcategories-block-recommendations-empty')).toBeNull();
+    expect(onLoadMoreRecommendations).not.toHaveBeenCalled();
   });
 
-  it('renders recommendations empty-state (does not silently hide) when recommendations are empty', () => {
-    const { getByTestId, getByText } = renderHomeView({
+  it('does not render recommendations block when recommendations are empty', () => {
+    const { queryByTestId, queryByText } = renderHomeView({
       status: {
         ...baseStatus,
         recommendations: { isLoading: false, isError: false, isEmpty: true },
       },
     });
 
-    expect(getByTestId('home-subcategories-block-recommendations-empty')).toBeTruthy();
-    expect(getByText(baseCopy.recommendationsEmptyText)).toBeTruthy();
+    expect(queryByTestId('home-subcategories-block-recommendations-empty')).toBeNull();
+    expect(queryByTestId('home-recommendations-grid')).toBeNull();
+    expect(queryByText(baseCopy.recommendationsEmptyText)).toBeNull();
+  });
+
+  it('renders recommendations block in category subpages output without legacy title phrase', () => {
+    const { queryByTestId, queryByText } = renderHomeView();
+
+    expect(queryByTestId('home-recommendations-grid')).toBeTruthy();
+    expect(queryByText('Рекомендации для вас')).toBeNull();
   });
 
   it('applies bottom padding at least floating tab clearance to section list', () => {

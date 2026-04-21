@@ -26,6 +26,7 @@ import type { AppRestyleTheme } from '@/theme';
 import { pickNormalizedSearchQueryForParentListing } from '@/utils/pickNormalizedSearchQueryForParentListing';
 import { HomeSubcategoriesView } from './HomeSubcategories.screen';
 import { isHomeSubcategoriesSortAppliedToQuery } from './data/isHomeSubcategoriesSortAppliedToQuery';
+import { resolveListingToolbarState } from '@/screens/_shared/listingToolbar/listingToolbarState';
 
 import { HomeGlobalEmptyState } from '@/components/Organisms/HomeGlobalEmptyState';
 import { t } from '@lingui/macro';
@@ -159,12 +160,26 @@ export function HomeSubcategoriesConnectedScreen({ navigation, route }: Props) {
     });
   }, [navigation, categoryId, subcategoriesSectionTitle]);
 
+  const appliedFiltersCount = React.useMemo(
+    () =>
+      Object.values(listFilterParams).filter(
+        (value) => value !== undefined && value !== null && value !== ''
+      ).length,
+    [listFilterParams]
+  );
+  const toolbarState = React.useMemo(
+    () =>
+      resolveListingToolbarState({
+        selectedSortId: selectedSortId ?? undefined,
+        resetSortId: '__home-subcategories-sort-reset__',
+        appliedFiltersCount,
+      }),
+    [appliedFiltersCount, selectedSortId]
+  );
+
   const showOnMapParams = React.useMemo(() => {
     const locationLabel = listFilterParams.location?.trim();
     const cityLabel = locationLabel?.includes(',') ? locationLabel.split(',')[0]?.trim() : locationLabel;
-    const activeFilterCount =
-      Object.values(listFilterParams).filter((value) => value !== undefined && value !== null && value !== '').length +
-      (selectedSortId ? 1 : 0);
 
     return {
       source: 'webview' as const,
@@ -172,9 +187,9 @@ export function HomeSubcategoriesConnectedScreen({ navigation, route }: Props) {
       initialLat: listFilterParams.lat,
       initialLng: listFilterParams.lng,
       cityLabel: cityLabel || undefined,
-      activeFiltersCount: activeFilterCount > 0 ? activeFilterCount : undefined,
+      activeFiltersCount: toolbarState.filtersBadgeVisible ? appliedFiltersCount : undefined,
     };
-  }, [listFilterParams, selectedSortId]);
+  }, [appliedFiltersCount, listFilterParams, toolbarState.filtersBadgeVisible]);
 
   const onPressShowOnMap = React.useCallback(() => {
     navigation.navigate(APP_ROUTER.CategoryFiltersMapPicker, showOnMapParams);
@@ -225,6 +240,7 @@ export function HomeSubcategoriesConnectedScreen({ navigation, route }: Props) {
         subcategoriesSectionTitle={subcategoriesSectionTitle}
         subcategoriesToolbarCopy={customText.subcategoriesToolbarCopy}
         sortToolbarActive={sortToolbarActive}
+        filtersBadgeVisible={toolbarState.filtersBadgeVisible}
         onPressSortToolbar={onPressSortToolbar}
         onPressFiltersToolbar={onPressFiltersToolbar}
         onPressShowOnMap={onPressShowOnMap}

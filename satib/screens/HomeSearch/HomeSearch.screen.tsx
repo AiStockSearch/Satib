@@ -6,7 +6,7 @@ import { homeSectionRowKey } from '@/screens/Home/Home.types';
 import { ms, s, vs } from '@/utils/scale';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { useCallback, useRef } from 'react';
-import { Animated, FlatList, KeyboardAvoidingView, Platform, Pressable, StyleSheet, View, Vibration } from 'react-native';
+import { ActivityIndicator, Animated, FlatList, KeyboardAvoidingView, Platform, Pressable, StyleSheet, View, Vibration } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
 const sortSvg = `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -28,7 +28,6 @@ import type { HomeSearchViewProps } from './HomeSearch.types';
 export function HomeSearchView({
   headerCopy,
   copy,
-  filterSummaryLine,
   filterSummaryTags = [],
   query,
   onChangeQuery,
@@ -47,6 +46,7 @@ export function HomeSearchView({
   isFetchingNextPage = false,
 }: HomeSearchViewProps) {
   const showEmptyResults = !isInitialState && !isSearchPending && hasCompletedSearchCycle && items.length === 0;
+  const showSearchLoading = !isInitialState && isSearchPending;
   const tagAnimationsRef = useRef<Record<string, Animated.Value>>({});
 
   const getTagAnimation = useCallback((tagId: string) => {
@@ -94,11 +94,10 @@ export function HomeSearchView({
       />
 
       <View style={styles.toolbar}>
-        <View style={styles.sortButtonWrap}>
+        <View style={{ position: 'relative', width: '50%' }}>
           <CtaButton
             label={copy.sortButtonLabel}
-            size='s'
-            flex
+            size='m'
             variant='tertiarySolid'
             leftSlot={
               <SvgXml xml={sortSvg} width={vs(16)} height={vs(16)} />
@@ -109,25 +108,41 @@ export function HomeSearchView({
           {sortActive ? <View style={[styles.sortActiveDot, { backgroundColor: colorsConstants.dangerPrimary.text }]} /> : null}
         </View>
 
-        <CtaButton
-          label={copy.filtersButtonLabel}
-          size='s'
-          flex
-          variant='neutralSolid'
-          leftSlot={
-            <SvgXml xml={filterSvg} width={vs(16)} height={vs(16)} />
-          }
-          onPress={onPressFilters}
-          testID='home-search-filters-button'
-        />
+        <View style={{ position: 'relative', width: '50%' }}>
+
+          <CtaButton
+            label={copy.filtersButtonLabel}
+            size='m'
+            variant='neutralSolid'
+            leftSlot={
+              <SvgXml xml={filterSvg} width={vs(16)} height={vs(16)} />
+            }
+            onPress={onPressFilters}
+            testID='home-search-filters-button'
+          />
+          {filterSummaryTags.length > 0 ? (
+            <View
+              style={[styles.filtersActiveDot, { backgroundColor: colorsConstants.dangerPrimary.text }]}
+              testID='home-search-filters-badge'
+            >
+              <Typography weight='bold' style={{
+                lineHeight: vs(12),
+                fontSize: ms(12),
+                color: 'white'
+              }}>
+                {filterSummaryTags.length}
+              </Typography>
+            </View>
+          ) : null}
+        </View>
+
       </View>
 
-      {filterSummaryLine ? (
-        <View>
+      {filterSummaryTags.length > 0 ? (
+        <View testID='home-search-filter-summary-container'>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{
             paddingHorizontal: s(16),
             paddingBottom: vs(6),
-            // backgroundColor: colorsConstants.footerLink.background,
             maxHeight: vs(32),
             gap: s(8),
           }}>
@@ -190,6 +205,15 @@ export function HomeSearchView({
             </Typography>
           </View>
         </KeyboardAvoidingView>
+      ) : showSearchLoading ? (
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          style={styles.initialEmptyState}
+        >
+          <View style={styles.initialEmptyState} testID='home-search-results-loading'>
+            <ActivityIndicator size='small' color={colorsConstants.mainColor.text} />
+          </View>
+        </KeyboardAvoidingView>
       ) : showEmptyResults ? (
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -243,6 +267,7 @@ const styles = StyleSheet.create({
   toolbar: {
     flexDirection: 'row',
     gap: s(8),
+    minHeight: vs(58),
     paddingHorizontal: s(16),
     paddingTop: vs(12),
     paddingBottom: vs(8),
@@ -259,6 +284,8 @@ const styles = StyleSheet.create({
   },
   filterSummaryRemoveButton: {
     marginLeft: s(6),
+    minWidth: s(14),
+    minHeight: s(14),
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -269,6 +296,11 @@ const styles = StyleSheet.create({
   },
   sortButtonWrap: {
     position: 'relative',
+    flex: 1,
+  },
+  filtersButtonWrap: {
+    position: 'relative',
+    flex: 1,
   },
   sortActiveDot: {
     position: 'absolute',
@@ -277,6 +309,18 @@ const styles = StyleSheet.create({
     borderRadius: s(4),
     top: -s(2),
     right: -s(2),
+  },
+  filtersActiveDot: {
+    position: 'absolute',
+    minHeight: s(20),
+    minWidth: s(20),
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: s(5),
+    paddingVertical: vs(2),
+    borderRadius: s(40),
+    top: -s(4),
+    right: -s(4),
   },
   initialEmptyState: {
     flex: 1,

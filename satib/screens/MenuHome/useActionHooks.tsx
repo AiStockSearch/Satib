@@ -90,9 +90,12 @@ export const useActionHooks = () => {
     // eslint-disable-next-line lingui/no-unlocalized-strings
     const url = 'tel:+998711205500';
     void (async () => {
-      const ok = await Linking.canOpenURL(url);
-      if (!ok) return;
-      await Linking.openURL(url);
+      try {
+        await Linking.openURL(url);
+      } catch {
+        // На некоторых устройствах canOpenURL/openURL может отклоняться политикой платформы.
+        // Здесь не показываем ошибку, чтобы не ломать UX меню.
+      }
     })();
   }, []);
 

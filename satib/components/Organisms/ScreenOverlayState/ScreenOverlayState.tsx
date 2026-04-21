@@ -68,14 +68,23 @@ export const ScreenOverlayState = memo(function ScreenOverlayState({
     return (
       <>
         {children}
-        <Animated.View entering={FadeIn.duration(320)} exiting={FadeOut.duration(320)} style={[styles.wrap, {
-          zIndex: 1000,
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-        }]}>
+        <Animated.View
+          testID='screen-overlay-refreshing'
+          pointerEvents='none'
+          entering={FadeIn.duration(320)}
+          exiting={FadeOut.duration(320)}
+          style={[
+            styles.wrap,
+            {
+              zIndex: 1000,
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+            },
+          ]}
+        >
           <HomeRefreshOverlay />
         </Animated.View>
       </>
