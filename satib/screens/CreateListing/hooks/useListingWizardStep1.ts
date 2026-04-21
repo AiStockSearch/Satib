@@ -89,6 +89,11 @@ export type UseListingWizardStep1Options = {
   onGeolocationFailed?: () => void;
   /** Вызывается после того, как OSM+Expo не дали адрес и в черновик записан координатный fallback (`coordinateOnly`). */
   onReverseGeocodeCoordinateFallback?: () => void;
+  /**
+   * Текст для поля поиска карты, если геокод вернул только координаты: не подставляем строку с десятичными градусами в UI.
+   * Обычно совпадает с плейсхолдером поиска (например «Адрес или место»).
+   */
+  coordinateFallbackSearchQuery?: string;
 };
 
 export function useListingWizardStep1(
@@ -96,6 +101,7 @@ export function useListingWizardStep1(
   dispatch: React.Dispatch<ListingWizardAction>,
   options?: UseListingWizardStep1Options,
 ) {
+  const coordinateFallbackSearchQuery = options?.coordinateFallbackSearchQuery ?? '';
   const port = useMemo(() => createMockAddressSearchPort(), []);
   const [query, setQuery] = useState(draftLocation.addressLabel);
   const [suggestions, setSuggestions] = useState<AddressSearchSuggestion[]>([]);
@@ -193,15 +199,21 @@ export function useListingWizardStep1(
             apartment: undefined,
           },
         });
-        setQuery(parts.label);
         if (parts.coordinateOnly) {
+          setQuery((prev) => {
+            const t = prev.trim();
+            if (t.length > 0) return prev;
+            return coordinateFallbackSearchQuery;
+          });
           onReverseGeocodeCoordinateFallbackRef.current?.();
+        } else {
+          setQuery(parts.label);
         }
       } catch {
         // сеть / отмена — оставляем координаты из предыдущего merge
       }
     },
-    [dispatch],
+    [coordinateFallbackSearchQuery, dispatch],
   );
 
   const onMapPickCoordinate = useCallback(

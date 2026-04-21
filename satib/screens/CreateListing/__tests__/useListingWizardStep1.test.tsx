@@ -273,8 +273,12 @@ describe('useListingWizardStep1', () => {
     } as Response);
     const dispatch = jest.fn();
     const onReverseGeocodeCoordinateFallback = jest.fn();
+    const fallbackSearch = 'Адрес или место';
     const { result } = renderHook(() =>
-      useListingWizardStep1(EMPTY_LOCATION, dispatch, { onReverseGeocodeCoordinateFallback }),
+      useListingWizardStep1(EMPTY_LOCATION, dispatch, {
+        onReverseGeocodeCoordinateFallback,
+        coordinateFallbackSearchQuery: fallbackSearch,
+      }),
     );
 
     act(() => {
@@ -302,6 +306,11 @@ describe('useListingWizardStep1', () => {
     await waitFor(() => {
       expect(onReverseGeocodeCoordinateFallback).toHaveBeenCalledTimes(1);
     });
+
+    await waitFor(() => {
+      expect(result.current.searchQuery).toBe(fallbackSearch);
+    });
+    expect(result.current.searchQuery).not.toMatch(/41\.500000/);
   });
 
   it('falls back to expo reverse geocode when OSM does not return address', async () => {

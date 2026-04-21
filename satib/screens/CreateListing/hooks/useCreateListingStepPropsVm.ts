@@ -139,6 +139,7 @@ export function useCreateListingStepPropsVm({
     onReverseGeocodeCoordinateFallback: () => {
       setReverseGeocodeLimitModalVisible(true);
     },
+    coordinateFallbackSearchQuery: copy.step1?.searchPlaceholder ?? '',
   });
 
   const mediaPolicy = useMemo(
