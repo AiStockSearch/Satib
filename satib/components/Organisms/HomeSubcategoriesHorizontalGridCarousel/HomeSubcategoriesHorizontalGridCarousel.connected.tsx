@@ -5,7 +5,7 @@ import { useWindowDimensions } from 'react-native';
 import type { HomeCategory } from '@/screens/Home/Home.types';
 import { uiLogInfo } from '@/core/logger';
 
-import { chunk, SUBCATEGORIES_ITEMS_PER_PAGE } from './HomeSubcategoriesHorizontalGridCarousel.utils';
+import { chunk } from './HomeSubcategoriesHorizontalGridCarousel.utils';
 import { HomeSubcategoriesHorizontalGridCarouselView } from './HomeSubcategoriesHorizontalGridCarousel.view';
 
 export type HomeSubcategoriesHorizontalGridCarouselProps = {
@@ -24,7 +24,7 @@ export const HomeSubcategoriesHorizontalGridCarousel = memo(function HomeSubcate
   const { width: windowWidth } = useWindowDimensions();
   const [activePage, setActivePage] = useState(0);
 
-  const pages = useMemo(() => chunk(categories, SUBCATEGORIES_ITEMS_PER_PAGE), [categories]);
+  const pages = useMemo(() => chunk(categories), [categories]);
   const pageWidth = testLayoutWidth ?? windowWidth;
 
   const onMomentumScrollEnd = (e: NativeSyntheticEvent<NativeScrollEvent>) => {

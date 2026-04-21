@@ -3,7 +3,7 @@ import { s, vs } from '@/utils/scale';
 
 export const SUBCATEGORIES_GRID_COLS = 1;
 export const SUBCATEGORIES_GRID_ROWS = 2;
-export const SUBCATEGORIES_ITEMS_PER_PAGE = SUBCATEGORIES_GRID_COLS * SUBCATEGORIES_GRID_ROWS;
+export const SUBCATEGORIES_ITEMS_PER_PAGE = SUBCATEGORIES_GRID_COLS * SUBCATEGORIES_GRID_ROWS as number
 export const SUBCATEGORIES_CARD_HEIGHT = s(96);
 // В `HomeSubcategoriesCarouselPage` у каждой строки есть `marginBottom: s(8)` (в т.ч. у последней).
 export const SUBCATEGORIES_ROW_MARGIN_BOTTOM = s(8);

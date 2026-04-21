@@ -64,7 +64,7 @@ export const HomeSubcategoryCard = memo(function HomeSubcategoryCard({
               source={image}
               style={homeSubcategoryCardStaticStyles.image}
               imageStyle={homeSubcategoryCardStaticStyles.image}
-              contentFit='cover'
+              contentFit='contain'
             />
           </View>
         ) : null}

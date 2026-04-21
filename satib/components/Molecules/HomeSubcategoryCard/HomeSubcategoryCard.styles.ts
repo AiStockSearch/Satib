@@ -57,7 +57,7 @@ export const homeSubcategoryCardStaticStyles = StyleSheet.create({
     zIndex: 0,
   },
   image: {
-    width:110,
+    width:130,
     height:110,
     overflow: 'hidden',
   },
