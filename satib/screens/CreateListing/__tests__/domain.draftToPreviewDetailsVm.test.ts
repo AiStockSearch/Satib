@@ -21,6 +21,7 @@ describe('draftToPreviewDetailsVm', () => {
       negotiableLabel: 'Договорная',
       exchangeLabel: 'Обмен',
       freeLabel: 'Бесплатно',
+      priceFromPrefix: 'Цена от',
     });
 
     expect(vm.characteristics).toEqual([]);
@@ -69,6 +70,7 @@ describe('draftToPreviewDetailsVm', () => {
       negotiableLabel: 'Договорная',
       exchangeLabel: 'Обмен',
       freeLabel: 'Бесплатно',
+      priceFromPrefix: 'Цена от',
     });
 
     expect(vm.characteristics).toEqual([
@@ -100,6 +102,7 @@ describe('draftToPreviewDetailsVm', () => {
       negotiableLabel: 'Договорная',
       exchangeLabel: 'Обмен',
       freeLabel: 'Бесплатно',
+      priceFromPrefix: 'Цена от',
     });
 
     expect(vm.images.map((x) => x.id)).toEqual(['photo:1', 'photo:2', 'video:1']);
@@ -122,6 +125,7 @@ describe('draftToPreviewDetailsVm', () => {
       negotiableLabel: 'Договорная',
       exchangeLabel: 'Обмен',
       freeLabel: 'Бесплатно',
+      priceFromPrefix: 'Цена от',
     });
 
     expect(vm.priceText).toBe('Договорная');
@@ -144,6 +148,7 @@ describe('draftToPreviewDetailsVm', () => {
       negotiableLabel: 'Договорная',
       exchangeLabel: 'Обмен',
       freeLabel: 'Бесплатно',
+      priceFromPrefix: 'Цена от',
     });
 
     expect(vm.priceText).toBe('Обмен');
@@ -166,9 +171,35 @@ describe('draftToPreviewDetailsVm', () => {
       negotiableLabel: 'Договорная',
       exchangeLabel: 'Обмен',
       freeLabel: 'Бесплатно',
+      priceFromPrefix: 'Цена от',
     });
 
     expect(vm.priceText).toBe('Бесплатно');
+  });
+
+  it('prefixes formatted amount when price is positive', () => {
+    const draft: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      options: { ...initialListingWizardDraft.options, exchangePossible: false, negotiable: false },
+      priceAmount: '150000',
+    };
+
+    const vm = draftToPreviewDetailsVm({
+      draft,
+      schema: [],
+      lang: 'ru',
+      yesLabel: 'Да',
+      noLabel: 'Нет',
+      currencyCode: 'сум',
+      negotiableLabel: 'Договорная',
+      exchangeLabel: 'Обмен',
+      freeLabel: 'Бесплатно',
+      priceFromPrefix: 'Цена от',
+      priceContactsMode: 'price',
+    });
+
+    expect(vm.priceText.startsWith('Цена от ')).toBe(true);
+    expect(vm.priceText).toMatch(/150/);
   });
 
   it('shows negotiable label on price tab when amount is empty or zero', () => {
@@ -189,6 +220,7 @@ describe('draftToPreviewDetailsVm', () => {
         negotiableLabel: 'Договорная',
         exchangeLabel: 'Обмен',
         freeLabel: 'Бесплатно',
+        priceFromPrefix: 'Цена от',
         priceContactsMode: 'price',
       }).priceText,
     ).toBe('Договорная');
@@ -209,6 +241,7 @@ describe('draftToPreviewDetailsVm', () => {
         negotiableLabel: 'Договорная',
         exchangeLabel: 'Обмен',
         freeLabel: 'Бесплатно',
+        priceFromPrefix: 'Цена от',
         priceContactsMode: 'price',
       }).priceText,
     ).toBe('Договорная');

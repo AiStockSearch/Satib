@@ -434,6 +434,7 @@ describe('ListingPreviewWizard preview card vm integration', () => {
           negotiableLabel="Договорная"
           exchangeLabel="Обмен"
           freeLabel="Бесплатно"
+          priceFromPrefix="Цена от"
           copy={copyStub}
         />
       </I18nProvider>,
@@ -487,6 +488,7 @@ describe('ListingPreviewWizard preview card vm integration', () => {
           negotiableLabel="Договорная"
           exchangeLabel="Обмен"
           freeLabel="Бесплатно"
+          priceFromPrefix="Цена от"
           copy={copyStub}
         />
       </I18nProvider>,
@@ -494,7 +496,7 @@ describe('ListingPreviewWizard preview card vm integration', () => {
 
     const secondCallProps = mockListingPreviewWizardViewSpy.mock.calls.at(-1)?.[0] as any;
     expect(secondCallProps.vm.title).toBe('PlayStation 5');
-    expect(secondCallProps.vm.priceText.replace(/\s/g, ' ')).toBe('250 000.00 UZS');
+    expect(secondCallProps.vm.priceText.replace(/\s/g, ' ')).toBe('Цена от 250 000.00 UZS');
     expect(secondCallProps.vm.images[0]).toEqual(
       expect.objectContaining({ uri: FAVORITES_DEFAULT_IMAGE_URI }),
     );
@@ -566,6 +568,7 @@ describe('ListingPreviewWizard preview card vm integration', () => {
           negotiableLabel="Договорная"
           exchangeLabel="Обмен"
           freeLabel="Бесплатно"
+          priceFromPrefix="Цена от"
           profileSellerName="Профиль Имя"
           profileSellerRatingText="4.7"
           profileSellerReviewsText="12"

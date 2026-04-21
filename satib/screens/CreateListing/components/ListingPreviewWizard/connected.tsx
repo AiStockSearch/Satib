@@ -42,6 +42,7 @@ export function ListingPreviewWizard(props: ListingPreviewWizardProps) {
         negotiableLabel: props.negotiableLabel,
         exchangeLabel: props.exchangeLabel,
         freeLabel: props.freeLabel,
+        priceFromPrefix: props.priceFromPrefix,
         priceContactsMode: props.priceContactsMode,
       }),
     [
@@ -51,6 +52,7 @@ export function ListingPreviewWizard(props: ListingPreviewWizardProps) {
       props.negotiableLabel,
       props.exchangeLabel,
       props.freeLabel,
+      props.priceFromPrefix,
       props.noLabel,
       props.priceContactsMode,
       props.schema,
@@ -76,6 +78,7 @@ export function ListingPreviewWizard(props: ListingPreviewWizardProps) {
           freeLabel: props.freeLabel,
           exchangeLabel: props.exchangeLabel,
           negotiableLabel: props.negotiableLabel,
+          priceFromPrefix: props.priceFromPrefix,
         },
       }),
     [
@@ -86,6 +89,7 @@ export function ListingPreviewWizard(props: ListingPreviewWizardProps) {
       props.exchangeLabel,
       props.freeLabel,
       props.negotiableLabel,
+      props.priceFromPrefix,
       props.priceContactsMode,
       props.profileSellerName,
       props.profileSellerAvatarUri,

@@ -65,6 +65,8 @@ export type ListingPreviewWizardProps = {
   negotiableLabel: string;
   exchangeLabel: string;
   freeLabel: string;
+  /** Префикс для отображаемой цены при сумме &gt; 0 (напр. «Цена от»). */
+  priceFromPrefix: string;
   profileSellerName?: string;
   profileSellerAvatarUri?: string;
   profileSellerRatingText?: string;

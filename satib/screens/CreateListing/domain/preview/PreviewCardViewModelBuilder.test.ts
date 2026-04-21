@@ -35,6 +35,7 @@ describe('PreviewCardViewModelBuilder', () => {
         freeLabel: 'Бесплатно',
         exchangeLabel: 'Обмен',
         negotiableLabel: 'Договорная',
+        priceFromPrefix: 'Цена от',
       },
     });
 
@@ -59,6 +60,7 @@ describe('PreviewCardViewModelBuilder', () => {
         freeLabel: 'Бесплатно',
         exchangeLabel: 'Обмен',
         negotiableLabel: 'Договорная',
+        priceFromPrefix: 'Цена от',
       },
     });
 
@@ -86,6 +88,7 @@ describe('PreviewCardViewModelBuilder', () => {
         freeLabel: 'Бесплатно',
         exchangeLabel: 'Обмен',
         negotiableLabel: 'Договорная',
+        priceFromPrefix: 'Цена от',
       },
     });
 
@@ -113,6 +116,7 @@ describe('PreviewCardViewModelBuilder', () => {
         freeLabel: 'Бесплатно',
         exchangeLabel: 'Обмен',
         negotiableLabel: 'Договорная',
+        priceFromPrefix: 'Цена от',
       },
     });
 
@@ -136,6 +140,7 @@ describe('PreviewCardViewModelBuilder', () => {
         freeLabel: 'Бесплатно',
         exchangeLabel: 'Обмен',
         negotiableLabel: 'Договорная',
+        priceFromPrefix: 'Цена от',
       },
     });
 
@@ -162,6 +167,7 @@ describe('PreviewCardViewModelBuilder', () => {
         freeLabel: 'Бесплатно',
         exchangeLabel: 'Обмен',
         negotiableLabel: 'Договорная',
+        priceFromPrefix: 'Цена от',
       },
     });
 
@@ -186,6 +192,7 @@ describe('PreviewCardViewModelBuilder', () => {
         freeLabel: 'Бесплатно',
         exchangeLabel: 'Обмен',
         negotiableLabel: 'Договорная',
+        priceFromPrefix: 'Цена от',
       },
     });
 
@@ -205,6 +212,7 @@ describe('PreviewCardViewModelBuilder', () => {
         freeLabel: 'Бесплатно',
         exchangeLabel: 'Обмен',
         negotiableLabel: 'Договорная',
+        priceFromPrefix: 'Цена от',
       },
     });
 
@@ -224,6 +232,7 @@ describe('PreviewCardViewModelBuilder', () => {
         freeLabel: 'Бесплатно',
         exchangeLabel: 'Обмен',
         negotiableLabel: 'Договорная',
+        priceFromPrefix: 'Цена от',
       },
     });
 
@@ -245,6 +254,7 @@ describe('PreviewCardViewModelBuilder', () => {
         freeLabel: 'Бесплатно',
         exchangeLabel: 'Обмен',
         negotiableLabel: 'Договорная',
+        priceFromPrefix: 'Цена от',
       },
     });
 

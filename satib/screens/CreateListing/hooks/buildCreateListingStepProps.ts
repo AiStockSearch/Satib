@@ -239,6 +239,7 @@ export function buildCreateListingStepProps(input: BuildCreateListingStepPropsIn
       negotiableLabel: copy.misc.negotiableLabel,
       exchangeLabel: copy.step5.exchangeTabLabel,
       freeLabel: copy.step5.freeTabLabel,
+      priceFromPrefix: copy.misc.priceFromPrefix,
       profileSellerName,
       profileSellerAvatarUri,
       profileSellerRatingText,

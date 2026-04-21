@@ -185,6 +185,8 @@ export type CreateListingCustomText = {
     noLabel: string;
     currencyCode: string;
     negotiableLabel: string;
+    /** Префикс строки цены при фиксированной сумме &gt; 0 («Цена от …»). */
+    priceFromPrefix: string;
     step2GenericErrorText: string;
   };
 };
@@ -573,6 +575,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       noLabel: i18n._(t`Нет`),
       currencyCode: i18n._(t`сум`),
       negotiableLabel: i18n._(t`Договорная`),
+      priceFromPrefix: i18n._(t`Цена от`),
       step2GenericErrorText: i18n._(t`Проверьте соединение и попробуйте ещё раз`),
     }),
     [i18n, i18n.locale],

@@ -62,10 +62,12 @@ function buildPriceText(params: {
   negotiableLabel: string;
   exchangeLabel: string;
   freeLabel: string;
+  priceFromPrefix: string;
   /** Режим вкладки цены на шаге 5: при «цена» и сумме 0/пусто — «договорная», а не «бесплатно». */
   priceContactsMode?: PriceContactsWizardMode;
 }): string {
-  const { draft, currencyCode, negotiableLabel, exchangeLabel, freeLabel, priceContactsMode } = params;
+  const { draft, currencyCode, negotiableLabel, exchangeLabel, freeLabel, priceContactsMode, priceFromPrefix } =
+    params;
   if (draft.options.negotiable) return negotiableLabel;
   if (draft.options.exchangePossible) return exchangeLabel;
   const n = parseCompactPriceAmount(draft.priceAmount);
@@ -73,6 +75,11 @@ function buildPriceText(params: {
     return negotiableLabel;
   }
   if (n == null) return freeLabel;
+  if (n > 0) {
+    const formatted = formatPriceDisplay({ priceText: String(n), currencyCode });
+    const prefix = priceFromPrefix.trim();
+    return prefix.length > 0 ? `${prefix} ${formatted}` : formatted;
+  }
   return formatPriceDisplay({ priceText: String(n), currencyCode });
 }
 
@@ -86,6 +93,7 @@ export function draftToPreviewDetailsVm(params: {
   negotiableLabel: string;
   exchangeLabel: string;
   freeLabel: string;
+  priceFromPrefix: string;
   priceContactsMode?: PriceContactsWizardMode;
 }): ListingPreviewDetailsVm {
   const {
@@ -98,6 +106,7 @@ export function draftToPreviewDetailsVm(params: {
     negotiableLabel,
     exchangeLabel,
     freeLabel,
+    priceFromPrefix,
     priceContactsMode,
   } = params;
 
@@ -118,6 +127,7 @@ export function draftToPreviewDetailsVm(params: {
       negotiableLabel,
       exchangeLabel,
       freeLabel,
+      priceFromPrefix,
       priceContactsMode,
     }),
     description: (draft.description ?? '').trim(),

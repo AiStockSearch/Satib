@@ -90,6 +90,7 @@ function Step7FixtureShell(params: {
         negotiableLabel="Договорная"
         exchangeLabel="Обмен"
         freeLabel="Бесплатно"
+        priceFromPrefix="Цена от"
         copy={MOCK_COPY}
       />
     </View>

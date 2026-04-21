@@ -19,6 +19,7 @@ export type PreviewCardBuildInput = {
     freeLabel: string;
     exchangeLabel: string;
     negotiableLabel: string;
+    priceFromPrefix: string;
   };
 };
 
@@ -49,6 +50,11 @@ function buildPriceText(
     return format.negotiableLabel;
   }
   if (amount == null) return format.freeLabel;
+  if (amount > 0) {
+    const formatted = formatPriceDisplay({ priceText: String(amount), currencyCode: format.currencyCode });
+    const prefix = format.priceFromPrefix.trim();
+    return prefix.length > 0 ? `${prefix} ${formatted}` : formatted;
+  }
   return formatPriceDisplay({ priceText: String(amount), currencyCode: format.currencyCode });
 }
 
