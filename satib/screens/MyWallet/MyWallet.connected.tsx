@@ -14,10 +14,10 @@ import { renderPaymentMethodIcon } from '@/assets/icons/payment';
 import { ActionModal } from '@/components/Modal/ActionModal';
 import { useWallet } from '@/core/react/contexts/WalletContext';
 import { PaymentMethodModal } from '@/components/Modal/PaymentMethodModal';
+import { PaymentRedirectWebViewModal } from '@/components/Modal/PaymentRedirectWebViewModal/PaymentRedirectWebViewModal';
 import { StatusModal } from '@/components/Modal/StatusModal';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
 import type { PaymentMethodItem, PaymentMethodSubmitPayload } from '@/components/Modal';
-import { useExternalBrowserFlow } from '@/hooks/useExternalBrowserFlow';
 import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
 import { generateIdempotencyKey } from '@/utils/idempotencyKey';
 
@@ -54,6 +54,7 @@ export const MyWalletScreen = memo(function MyWalletScreen() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccessModalVisible, setIsSuccessModalVisible] = useState(false);
   const [isErrorModalVisible, setIsErrorModalVisible] = useState(false);
+  const [paymentRedirectUrl, setPaymentRedirectUrl] = useState<string | null>(null);
   /** Синхронная защита от двойного submit до срабатывания setState(isSubmitting). */
   const topUpRequestInFlightRef = useRef(false);
   const topUpMutation = usePaymentsTopUpMutation();
@@ -74,19 +75,11 @@ export const MyWalletScreen = memo(function MyWalletScreen() {
     },
   } = useWallet();
   const { visible: paymentModalVisible, show: showPaymentModal, hide: hidePaymentModal } = useModalVisible();
-  const handleBrowserReturn = useCallback(() => {
-    setIsSubmitting(false);
-    setIsSuccessModalVisible(true);
-    void invalidateUserBalanceQueries(queryClient);
-  }, [queryClient]);
-  const handleBrowserFailure = useCallback(() => {
-    setIsSubmitting(false);
-    setIsErrorModalVisible(true);
-  }, []);
-  const { startWaiting, failFlow, openExternalUrls } = useExternalBrowserFlow({
-    onReturn: handleBrowserReturn,
-    onFailure: handleBrowserFailure,
-  });
+  const {
+    visible: paymentWebViewVisible,
+    show: showPaymentWebView,
+    hide: hidePaymentWebView,
+  } = useModalVisible();
 
   useFocusEffect(
     useCallback(() => {
@@ -166,10 +159,9 @@ export const MyWalletScreen = memo(function MyWalletScreen() {
         });
         const redirect = result.redirectUrl?.trim();
         if (redirect) {
-          startWaiting();
-          const opened = await openExternalUrls([redirect]);
-          if (opened) return;
-          failFlow();
+          setPaymentRedirectUrl(redirect);
+          showPaymentWebView();
+          setIsSubmitting(false);
           return;
         }
         void invalidateUserBalanceQueries(queryClient);
@@ -184,12 +176,10 @@ export const MyWalletScreen = memo(function MyWalletScreen() {
     },
     [
       applyTopUpPayment,
-      failFlow,
       hidePaymentModal,
       isSubmitting,
-      openExternalUrls,
       queryClient,
-      startWaiting,
+      showPaymentWebView,
       topUpCurrency,
       topUpMutation,
     ]
@@ -332,6 +322,23 @@ export const MyWalletScreen = memo(function MyWalletScreen() {
         methods={modalMethods}
         initialMethodId={selectedMethodId}
         onSubmit={onSubmitTopUp}
+      />
+      <PaymentRedirectWebViewModal
+        visible={paymentWebViewVisible}
+        redirectUrl={paymentRedirectUrl}
+        autoCloseUrlSubstrings={['payment/success', 'status=success', 'result=success', 'result=ok']}
+        onAutoClose={() => {
+          hidePaymentWebView();
+          setPaymentRedirectUrl(null);
+          setIsSuccessModalVisible(true);
+          void invalidateUserBalanceQueries(queryClient);
+        }}
+        onClose={() => {
+          hidePaymentWebView();
+          setPaymentRedirectUrl(null);
+          setIsSuccessModalVisible(true);
+          void invalidateUserBalanceQueries(queryClient);
+        }}
       />
       <StatusModal
         visible={isSuccessModalVisible}

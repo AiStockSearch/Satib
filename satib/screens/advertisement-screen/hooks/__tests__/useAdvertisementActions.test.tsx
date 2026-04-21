@@ -5,7 +5,7 @@ import { act, renderHook } from '@testing-library/react-native';
 import { AppRestyleProvider } from '@/theme';
 import { adsApi } from '@/api/ads';
 
-import { useAdvertisementActions } from '../useAdvertisementActions';
+import { getAllowedPaymentMethodsForSurface, useAdvertisementActions } from '../useAdvertisementActions';
 
 const mockUseModalVisible = jest.fn();
 
@@ -41,15 +41,16 @@ function setupModalMocks() {
   const deactivate = { show: jest.fn(), hide: jest.fn(), visible: false };
   const statuses = { show: jest.fn(), hide: jest.fn(), visible: false };
   const payment = { show: jest.fn(), hide: jest.fn(), visible: false };
+  const paymentRedirect = { show: jest.fn(), hide: jest.fn(), visible: false };
   const autoRenewSuccess = { show: jest.fn(), hide: jest.fn(), visible: false };
   const autoRenewFail = { show: jest.fn(), hide: jest.fn(), visible: false };
 
   // React 19 / renderHook can render more than once; keep the sequence stable across extra renders.
-  const seq = [activePromotions, listingActions, deactivate, statuses, payment, autoRenewSuccess, autoRenewFail];
+  const seq = [activePromotions, listingActions, deactivate, statuses, payment, paymentRedirect, autoRenewSuccess, autoRenewFail];
   let i = 0;
   mockUseModalVisible.mockImplementation(() => seq[i++ % seq.length]);
 
-  return { activePromotions, listingActions, deactivate, statuses, payment, autoRenewSuccess, autoRenewFail };
+  return { activePromotions, listingActions, deactivate, statuses, payment, paymentRedirect, autoRenewSuccess, autoRenewFail };
 }
 
 function hookWrapper({ children }: { children: React.ReactNode }) {
@@ -126,10 +127,11 @@ describe('useAdvertisementActions', () => {
     expect(refs.deactivate.show).not.toHaveBeenCalled();
   });
 
-  it('allows only wallet method for promote and blocks external methods', async () => {
+  it('allows wallet and payme methods for My Ads surface', async () => {
     const refs = setupModalMocks();
     const onOpenInDevelopment = jest.fn();
     const { result } = renderHook(() => useAdvertisementActions({ onOpenInDevelopment }), { wrapper: hookWrapper });
+    expect(result.current.paymentMethodModalMethods?.map((method) => method.id)).toEqual(['wallet', 'payme']);
 
     act(() => {
       result.current.onPressAdvertise('ad-1');
@@ -140,7 +142,7 @@ describe('useAdvertisementActions', () => {
     });
     expect(mockPromoteAd).not.toHaveBeenCalled();
     expect(onOpenInDevelopment).toHaveBeenCalledWith(
-      expect.objectContaining({ description: expect.stringContaining('только оплата из кошелька') })
+      expect.objectContaining({ description: expect.stringContaining('пока не поддерживается') })
     );
 
     await act(async () => {
@@ -152,13 +154,26 @@ describe('useAdvertisementActions', () => {
     );
 
     mockPromoteAd.mockClear();
+    mockPromoteAd.mockResolvedValueOnce({ redirectUrl: 'https://example.com/payme' });
     await act(async () => {
-      await result.current.onPayAdvertise?.({ methodId: 'paynet', bonusEnabled: false, payAmount: 100 } as any);
+      await result.current.onPayAdvertise?.({ methodId: 'payme', bonusEnabled: false, payAmount: 100 } as any);
     });
-    expect(mockPromoteAd).not.toHaveBeenCalled();
-    expect(refs.payment.hide).toHaveBeenCalled();
-    expect(onOpenInDevelopment).toHaveBeenCalledWith(
-      expect.objectContaining({ description: expect.stringContaining('только оплата из кошелька') })
+    expect(mockPromoteAd).toHaveBeenCalledWith(
+      'ad-1',
+      expect.objectContaining({ method: 'PAYME' })
     );
+    expect(refs.paymentRedirect.show).toHaveBeenCalledTimes(1);
+    expect(result.current.paymentRedirectUrl).toBe('https://example.com/payme');
+    expect(result.current.paymentRedirectModalVisible).toBe(false);
+    expect(refs.payment.hide).toHaveBeenCalledTimes(3);
+  });
+
+  it('filters methods for my-ads surface resolver', () => {
+    const methods = [
+      { id: 'wallet', title: 'Wallet' },
+      { id: 'payme', title: 'Payme' },
+      { id: 'click', title: 'Click' },
+    ];
+    expect(getAllowedPaymentMethodsForSurface('my-ads', methods).map((x) => x.id)).toEqual(['wallet', 'payme']);
   });
 });

@@ -523,7 +523,19 @@ export function createAdsApi(deps: AdsApiDeps = {}) {
 
   async function promoteAd(adId: string, payload: DirectPromoteAdDto): Promise<PromoteAdResponseDto> {
     if (shouldLog) {
-      logger.info('ads.promote.request', redactFields({ adId, method: payload?.method, servicesCount: payload?.services?.length ?? 0 }));
+      logger.info(
+        'ads.promote.request',
+        redactFields({
+          adId,
+          method: payload?.method,
+          servicesCount: payload?.services?.length ?? 0,
+          services: payload?.services?.map((service) => ({
+            code: service.code,
+            durationDays: service.durationDays,
+          })),
+          preferredCurrency: payload?.preferredCurrency ?? null,
+        }),
+      );
     }
     const resp = await http.post<PromoteAdResponseDto>(getPromoteAdPath(adId), payload);
     if (shouldLog) logger.info('ads.promote.response', redactFields({ status: resp.status, resultStatus: resp.data?.status }));

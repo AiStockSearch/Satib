@@ -141,14 +141,15 @@ export const AdvertisementScreenListItem = memo(function AdvertisementScreenList
 
         <View style={styles.meta}>
           <View style={{ gap: vs(4) }}>
-            <Typography
-              onPress={handleOnPressProduct}
-              numberOfLines={2}
-              weight='bold'
-              style={styles.title}
-            >
-              {item.title}
-            </Typography>
+            <Pressable onPress={handleOnPressProduct}>
+              <Typography
+                numberOfLines={2}
+                weight='bold'
+                style={styles.title}
+              >
+                {item.title}
+              </Typography>
+            </Pressable>
             <Typography weight='bold' style={styles.price}>
               {item.priceText}
             </Typography>

@@ -29,9 +29,7 @@ function createListingModerationStyles() {
       width: s(35),
       height: vs(35),
       borderRadius: 10,
-      borderWidth: 1,
-      borderColor: colorsConstants.footerLink.text,
-      backgroundColor: colorsConstants.footerLink.background,
+      backgroundColor: 'white',
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -54,9 +52,9 @@ export const ListingModerationActionsRow = memo(function ListingModerationAction
         flex={true}
         onPress={onPressEdit}
         testID={editTestID}
-        variant='tertiarySolid'
+        variant='whiteSolid'
         size='s'
-        leftSlot={<SvgXml xml={EDIT_PEN_TEMPLATE} width={20} height={20} color={colorsConstants.footerLink.text} />}
+        leftSlot={<SvgXml xml={EDIT_PEN_TEMPLATE} width={20} height={20} color={colorsConstants.mainColor.text} />}
       />
       <TouchableOpacity
         accessibilityRole='button'
@@ -64,7 +62,7 @@ export const ListingModerationActionsRow = memo(function ListingModerationAction
         onPress={onPressDelete}
         testID={deleteTestID}
       >
-        <SymbolView name={'trash' as any} size={20} tintColor={colorsConstants.footerLink.text} />
+        <SymbolView name={'trash' as any} size={20} tintColor={colorsConstants.mainColor.text} />
       </TouchableOpacity>
     </View>
   );

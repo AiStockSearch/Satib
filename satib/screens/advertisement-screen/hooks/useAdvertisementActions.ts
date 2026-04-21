@@ -2,12 +2,14 @@ import { useCallback, useMemo, useState } from 'react';
 import { useTheme } from '@shopify/restyle';
 
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
-import type { AdvertisementStatusStatItem, ListingActionItem, PaymentMethodSubmitPayload } from '@/components/Modal';
+import type { AdvertisementStatusStatItem, ListingActionItem, PaymentMethodItem, PaymentMethodSubmitPayload } from '@/components/Modal';
 import { useWallet } from '@/core/react/contexts/WalletContext';
 import type { AppRestyleTheme } from '@/theme';
 import { adsApi } from '@/api/ads';
 import { parseApiError } from '@/api/http/httpError';
+import type { PromoteAdMethodDto } from '@/api/ads/ads.types';
 import { generateIdempotencyKey } from '@/utils/idempotencyKey';
+import { renderPaymentMethodIcon } from '@/assets/icons/payment';
 import { PROMOTION_CATALOG, PROMOTION_IDS, type PromotionId } from '../Advertisement.promotions.catalog';
 import {
   handleBackendNotReady,
@@ -17,8 +19,31 @@ import {
   withSelectedAdGuard,
 } from './useAdvertisementActions.guards';
 
+type PaymentMethodSurface = 'my-ads';
+
+const MY_ADS_ALLOWED_PAYMENT_METHOD_IDS = ['wallet', 'payme'] as const;
+type MyAdsPaymentMethodId = (typeof MY_ADS_ALLOWED_PAYMENT_METHOD_IDS)[number];
+
 function formatSum(value: number): string {
   return `${new Intl.NumberFormat('ru-RU').format(value)} сум`;
+}
+
+function isMyAdsAllowedPaymentMethod(methodId: string | null): methodId is MyAdsPaymentMethodId {
+  return MY_ADS_ALLOWED_PAYMENT_METHOD_IDS.some((id) => id === methodId);
+}
+
+function mapMyAdsUiPaymentMethodToApi(methodId: string | null): PromoteAdMethodDto | null {
+  if (methodId === 'wallet') return 'INTERNAL';
+  if (methodId === 'payme') return 'PAYME';
+  return null;
+}
+
+export function getAllowedPaymentMethodsForSurface(
+  surface: PaymentMethodSurface,
+  methods: PaymentMethodItem[],
+): PaymentMethodItem[] {
+  if (surface !== 'my-ads') return methods;
+  return methods.filter((method) => isMyAdsAllowedPaymentMethod(method.id));
 }
 
 function getPromotionColorMeta(
@@ -72,6 +97,7 @@ export function useAdvertisementActions(deps: UseAdvertisementActionsDeps = {}) 
   const [lastAutoRenewAction, setLastAutoRenewAction] = useState<'enable' | 'disable'>('enable');
   const [selectedAdId, setSelectedAdId] = useState<string | null>(null);
   const [isCommandInProgress, setIsCommandInProgress] = useState(false);
+  const [paymentRedirectUrl, setPaymentRedirectUrl] = useState<string | null>(null);
  
   const {
     visible: activePromotionsModalVisible,
@@ -97,6 +123,11 @@ export function useAdvertisementActions(deps: UseAdvertisementActionsDeps = {}) 
     visible: paymentMethodModalVisible,
     show: showPaymentMethodModal,
     hide: hidePaymentMethodModal,
+  } = useModalVisible();
+  const {
+    visible: paymentRedirectModalVisible,
+    show: showPaymentRedirectModal,
+    hide: hidePaymentRedirectModal,
   } = useModalVisible();
   const {
     visible: autoRenewSuccessModalVisible,
@@ -156,13 +187,14 @@ export function useAdvertisementActions(deps: UseAdvertisementActionsDeps = {}) 
       const catalog = PROMOTION_CATALOG[promotionId];
       const price = catalog.price;
       const promotionColorMeta = getPromotionColorMeta(promotionId, colors);
+      const disabled = !catalog.isAvailable;
 
       return {
         id: promotionId,
         title: catalog.title,
         amountText: `Пакет: ${formatSum(price)}${catalog.durationDays ? ` · ${catalog.durationDays} дн.` : ''}`,
-        disabled: !catalog.isAvailable,
-        disabledOpacity: catalog.isAvailable ? undefined : 0.45,
+        disabled,
+        disabledOpacity: disabled ? 0.45 : undefined,
         dangerOutline: Boolean(catalog.dangerOutline),
         disabledReason: catalog.unavailableReason,
         statusText: statusTextFor(promotionId),
@@ -216,6 +248,23 @@ export function useAdvertisementActions(deps: UseAdvertisementActionsDeps = {}) 
   const advertisePayAmount = useMemo(() => {
     return PROMOTION_CATALOG[selectedPromotionId]?.price ?? defaultAdvertiseAmount;
   }, [defaultAdvertiseAmount, selectedPromotionId]);
+  const paymentMethodModalMethods = useMemo<PaymentMethodItem[]>(() => {
+    const baseMethods: PaymentMethodItem[] = [
+      {
+        id: 'wallet',
+        title: 'Мой кошелек',
+        description: walletBalance < advertisePayAmount ? 'Недостаточно средств' : undefined,
+        disabled: walletBalance < advertisePayAmount,
+        icon: renderPaymentMethodIcon('wallet'),
+      },
+      {
+        id: 'payme',
+        title: 'Payme',
+        icon: renderPaymentMethodIcon('payme'),
+      },
+    ];
+    return getAllowedPaymentMethodsForSurface('my-ads', baseMethods);
+  }, [advertisePayAmount, walletBalance]);
 
   const onPressAdvertise = useCallback((id: string) => {
     setSelectedAdId(id);
@@ -357,6 +406,13 @@ export function useAdvertisementActions(deps: UseAdvertisementActionsDeps = {}) 
       }
     });
   }, [hideDeactivateModal, onDidMutateList, onOpenInDevelopment, selectedAdId]);
+
+  const onClosePaymentRedirectModal = useCallback(() => {
+    hidePaymentRedirectModal();
+    setPaymentRedirectUrl(null);
+    onDidMutateList?.();
+  }, [hidePaymentRedirectModal, onDidMutateList]);
+
   const onPayAdvertise = useCallback(
     async (payload: PaymentMethodSubmitPayload) => {
       const guardedAdId = withSelectedAdGuard(selectedAdId, onOpenInDevelopment, (adId) => adId);
@@ -372,31 +428,46 @@ export function useAdvertisementActions(deps: UseAdvertisementActionsDeps = {}) 
       const promotionServiceCode = promotion.serviceCode;
       const promotionDurationDays = promotion.durationDays;
 
-      // Product rule: пока используем только внутренний кошелёк.
-      if (payload.methodId !== 'wallet') {
+      const apiMethod = mapMyAdsUiPaymentMethodToApi(payload.methodId);
+      if (!apiMethod || !isMyAdsAllowedPaymentMethod(payload.methodId)) {
         hidePaymentMethodModal();
-        openInDevelopment(onOpenInDevelopment, 'Сейчас для продвижения доступна только оплата из кошелька.');
+        openInDevelopment(onOpenInDevelopment, 'Выбранный способ оплаты пока не поддерживается для продвижения.');
         return;
       }
 
       await runWithCommandLock(setIsCommandInProgress, async () => {
         try {
-          await adsApi.promoteAd(guardedAdId, {
-            method: 'INTERNAL',
+          const promoteResult = await adsApi.promoteAd(guardedAdId, {
+            method: apiMethod,
             services: [{ code: promotionServiceCode, durationDays: promotionDurationDays }],
             idempotencyKey: generateIdempotencyKey(),
-            preferredCurrency: null,
+            preferredCurrency: 'UZS',
           });
 
           // Wallet model: списываем только при оплате кошельком.
-          if (payload.methodId === 'wallet') {
+          if (apiMethod === 'INTERNAL') {
             applyPromotionPayment(payload);
           }
 
           hidePaymentMethodModal();
+          if (apiMethod !== 'INTERNAL') {
+            const redirect = promoteResult.redirectUrl?.trim();
+            if (redirect) {
+              setPaymentRedirectUrl(redirect);
+              showPaymentRedirectModal();
+              return;
+            }
+          }
           onDidMutateList?.();
         } catch (err) {
           const parsed = parseApiError(err, 'Не удалось оплатить продвижение');
+          if (parsed.message.includes('Некорректные тарифы продвижения')) {
+            onOpenInDevelopment?.({
+              title: 'Некорректные тарифы продвижения',
+              description: `Проверьте backend-контракт для promotion: code=${promotionServiceCode}, durationDays=${promotionDurationDays}, method=${apiMethod}.`,
+            });
+            return;
+          }
           if (handleBackendNotReady(parsed, onOpenInDevelopment, 'Оплата продвижения будет доступна после обновления сервера.')) {
             hidePaymentMethodModal();
             return;
@@ -412,6 +483,7 @@ export function useAdvertisementActions(deps: UseAdvertisementActionsDeps = {}) 
       onOpenInDevelopment,
       selectedAdId,
       selectedPromotionId,
+      showPaymentRedirectModal,
     ]
   );
 
@@ -426,6 +498,10 @@ export function useAdvertisementActions(deps: UseAdvertisementActionsDeps = {}) 
     hideStatusListModal,
     paymentMethodModalVisible,
     hidePaymentMethodModal,
+    paymentMethodModalMethods,
+    paymentRedirectModalVisible,
+    paymentRedirectUrl,
+    onClosePaymentRedirectModal,
     autoRenewSuccessModalVisible,
     hideAutoRenewSuccessModal,
     autoRenewSuccessTitle:

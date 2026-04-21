@@ -5,6 +5,7 @@ import { ActivePromotionsModal } from '@/components/Modal/ActivePromotionsModal'
 import { AdvertisementStatusesModal } from '@/components/Modal/AdvertisementStatusesModal';
 import { ListingActionsModal } from '@/components/Modal/ListingActionsModal';
 import { PaymentMethodModal } from '@/components/Modal/PaymentMethodModal';
+import { PaymentRedirectWebViewModal } from '@/components/Modal/PaymentRedirectWebViewModal/PaymentRedirectWebViewModal';
 import { StatusModal } from '@/components/Modal/StatusModal';
 
 import type { AdvertisementScreenModalsProps } from '@/types/advertisementScreen.types';
@@ -33,8 +34,12 @@ export const AdvertisementScreenModals = memo(function AdvertisementScreenModals
   paymentMethodModalVisible,
   onClosePaymentMethodModal,
   advertisePayAmount,
+  paymentMethodModalMethods,
   onPayAdvertise,
   paymentMethodModalGuard,
+  paymentRedirectModalVisible,
+  paymentRedirectUrl,
+  onClosePaymentRedirectModal,
   autoRenewSuccessModalVisible,
   onCloseAutoRenewSuccessModal,
   autoRenewSuccessTitle,
@@ -87,8 +92,16 @@ export const AdvertisementScreenModals = memo(function AdvertisementScreenModals
         visible={paymentMethodModalVisible ?? false}
         onClose={onClosePaymentMethodModal ?? noop}
         payAmount={advertisePayAmount ?? 0}
+        methods={paymentMethodModalMethods}
         guard={paymentMethodModalGuard}
         onPay={onPayAdvertise}
+      />
+      <PaymentRedirectWebViewModal
+        visible={paymentRedirectModalVisible ?? false}
+        redirectUrl={paymentRedirectUrl ?? null}
+        autoCloseUrlSubstrings={['payment/success', 'status=success', 'result=success', 'result=ok']}
+        onAutoClose={onClosePaymentRedirectModal ?? noop}
+        onClose={onClosePaymentRedirectModal ?? noop}
       />
       <StatusModal
         visible={autoRenewSuccessModalVisible ?? false}

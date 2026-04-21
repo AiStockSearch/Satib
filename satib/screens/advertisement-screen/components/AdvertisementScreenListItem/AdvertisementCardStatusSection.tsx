@@ -76,7 +76,7 @@ function createSectionStyles() {
       lineHeight: vs(14)
     },
     textMutedMain: {
-      color: colorsConstants.external.text,
+      color: colorsConstants.footerLink.text,
       fontSize: s(12),
       lineHeight: vs(14)
     },

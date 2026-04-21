@@ -2,7 +2,6 @@
 import React, { useMemo } from 'react';
 import { act, render } from '@testing-library/react-native';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { Linking } from 'react-native';
 
 import { createAppQueryClient } from '@/api/reactQuery/queryClient';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
@@ -11,6 +10,7 @@ import { MyWalletScreen } from './MyWallet.connected';
 
 let capturedViewProps: any;
 let capturedModalProps: any;
+let capturedWebViewModalProps: any;
 
 const mockCanGoBack = jest.fn();
 const mockGoBack = jest.fn();
@@ -24,9 +24,6 @@ const mockSetTopUpAmount = jest.fn();
 const mockSetSelectedMethodId = jest.fn();
 const mockSetTopUpCurrency = jest.fn();
 const mockPaymentsTopUpMutateAsync = jest.fn(async () => ({ redirectUrl: 'https://pay.test/redirect', idempotencyKey: 'k' }));
-const mockStartWaiting = jest.fn();
-const mockFailFlow = jest.fn();
-const mockOpenExternalUrls = jest.fn(async () => true);
 
 jest.mock('@react-navigation/native', () => ({
   useFocusEffect: jest.fn(),
@@ -47,6 +44,12 @@ jest.mock('@/screens/MyWallet/MyWallet.screen', () => ({
 jest.mock('@/components/Modal/PaymentMethodModal', () => ({
   PaymentMethodModal: (props: any) => {
     capturedModalProps = props;
+    return null;
+  },
+}));
+jest.mock('@/components/Modal/PaymentRedirectWebViewModal/PaymentRedirectWebViewModal', () => ({
+  PaymentRedirectWebViewModal: (props: any) => {
+    capturedWebViewModalProps = props;
     return null;
   },
 }));
@@ -76,14 +79,6 @@ jest.mock('@/api/payments', () => ({
 
 jest.mock('@/utils/idempotencyKey', () => ({
   generateIdempotencyKey: () => '00000000-0000-4000-8000-000000000000',
-}));
-
-jest.mock('@/hooks/useExternalBrowserFlow', () => ({
-  useExternalBrowserFlow: () => ({
-    startWaiting: mockStartWaiting,
-    failFlow: mockFailFlow,
-    openExternalUrls: mockOpenExternalUrls,
-  }),
 }));
 
 function TestProviders({ children }: { children: React.ReactNode }) {
@@ -121,9 +116,8 @@ describe('MyWallet.connected', () => {
     }));
     capturedViewProps = undefined;
     capturedModalProps = undefined;
+    capturedWebViewModalProps = undefined;
     mockCanGoBack.mockReturnValue(true);
-    jest.spyOn(Linking, 'canOpenURL').mockResolvedValue(true);
-    jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined as unknown as void);
   });
 
   it('opens payment modal from top-up action', () => {
@@ -171,7 +165,8 @@ describe('MyWallet.connected', () => {
       currency: 'UZS',
       idempotencyKey: '00000000-0000-4000-8000-000000000000',
     });
-    expect(mockOpenExternalUrls).toHaveBeenCalledWith(['https://pay.test/redirect']);
+    expect(capturedWebViewModalProps.redirectUrl).toBe('https://pay.test/redirect');
+    expect(capturedWebViewModalProps.visible).toBe(false);
   });
 
   it('ignores second concurrent modal submit while top-up is in flight', async () => {

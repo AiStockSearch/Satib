@@ -21,7 +21,7 @@ export const PROMOTION_CATALOG: Record<PromotionId, PromotionCatalogItem> = {
     iconName: 'chart.bar.fill',
     price: 3000,
     serviceCode: 'TOP',
-    durationDays: 30,
+    durationDays: 7,
     isAvailable: true,
   },
   price: {
@@ -30,7 +30,7 @@ export const PROMOTION_CATALOG: Record<PromotionId, PromotionCatalogItem> = {
     iconName: 'promotionPriceGlyph',
     price: 10000,
     serviceCode: 'PRICE_HIGHLIGHT',
-    durationDays: 1,
+    durationDays: 7,
     isAvailable: true,
   },
   color: {
@@ -39,7 +39,7 @@ export const PROMOTION_CATALOG: Record<PromotionId, PromotionCatalogItem> = {
     iconName: 'promotionColorGlyph',
     price: 50000,
     serviceCode: 'AD_HIGHLIGHT',
-    durationDays: 3,
+    durationDays: 7,
     isAvailable: true,
   },
   urgent: {
@@ -48,7 +48,7 @@ export const PROMOTION_CATALOG: Record<PromotionId, PromotionCatalogItem> = {
     iconName: 'promotionUrgentGlyph',
     price: 15000,
     serviceCode: 'URGENT',
-    durationDays: 30,
+    durationDays: 3,
     isAvailable: true,
   },
 
