@@ -132,6 +132,25 @@ describe('mapAdToHomeItem', () => {
     });
   });
 
+  it('passes all valid photos to card image carousel', () => {
+    const ad: AdListItemDto = {
+      id: 'img-carousel-1',
+      status: 'ACTIVE',
+      paidStatus: [],
+      photos: [
+        { id: 'ph-1', position: 0, url: 'https://cdn.example.com/1.jpg' },
+        { id: 'ph-2', position: 1, url: 'https://cdn.example.com/2.jpg' },
+        { id: 'ph-3', position: 2, url: '   ' },
+      ],
+      previewUrl: 'https://cdn.example.com/fallback.jpg',
+    };
+
+    expect(mapAdToHomeItem(ad, 0, copy).image).toEqual([
+      { uri: 'https://cdn.example.com/1.jpg' },
+      { uri: 'https://cdn.example.com/2.jpg' },
+    ]);
+  });
+
   it('keeps urgent badge priority when urgent and top are both active', () => {
     const ad: AdListItemDto = {
       id: 'badge-priority-1',
@@ -219,5 +238,18 @@ describe('mapAdToHomeItem', () => {
     const item = mapAdToHomeItem(ad, 0, copy);
     expect(item.promotionCodes).toEqual(['TOP']);
     expect(item.badge).toBe(copy.highlightedBadge);
+  });
+
+  it('uses negotiable price when dto has no price signals', () => {
+    const ad: AdListItemDto = {
+      id: 'missing-price',
+      status: 'ACTIVE',
+      paidStatus: [],
+    };
+
+    const item = mapAdToHomeItem(ad, 0, copy);
+
+    expect(item.priceKind).toBe('negotiable');
+    expect(item.priceText).toBe(copy.negotiablePriceLabel);
   });
 });

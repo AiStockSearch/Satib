@@ -57,7 +57,7 @@ function createChatsHubStyles(colors: AppRestyleTheme['colors'], listFooterHeigh
       justifyContent: 'center',
     },
     content: {
-      paddingHorizontal: s(16),
+      paddingHorizontal: s(12),
       paddingBottom: vs(12),
       flexGrow: 1,
     },
@@ -108,8 +108,6 @@ export const ChatsView = memo(function ChatsView({
     ({ item }: { item: ChatItemModel }) => <ChatListItem item={item} onPress={() => onPressChat(item)} />,
     [onPressChat],
   );
-
-  const ItemSeparator = useCallback(() => <View style={styles.itemGap} />, [styles.itemGap]);
 
   const ListHeader = useMemo(
     () => (
@@ -187,7 +185,6 @@ export const ChatsView = memo(function ChatsView({
         contentContainerStyle={styles.content}
         ListHeaderComponent={ListHeader}
         ListEmptyComponent={ListEmptyComponent}
-        ItemSeparatorComponent={ItemSeparator}
         ListFooterComponent={<View style={styles.listFooter} />}
       />
     </>

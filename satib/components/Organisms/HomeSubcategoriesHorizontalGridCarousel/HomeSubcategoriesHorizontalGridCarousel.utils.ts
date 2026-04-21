@@ -54,50 +54,31 @@ const cardBgPoolRgb = [
   'rgb(253,239,243)',
 ];
 
-function getKeywordCardBg(label: string): string | null {
-  const normalized = label.trim().toLowerCase();
-  if (!normalized) return null;
+const categoryPaletteByLabel: Record<string, string> = {
+  'недвижимость': '#EEFAE1',
+  'электроника': '#ECFAF2',
+  'для дома и дачи': '#ECFAF2',
+  'мебель': '#F9F2E8',
+  'хобби и отдых': '#F9F2E8',
+  'строительство': '#F4F4FE',
+  'бизнес и оборудование': '#ECFAF2',
+  'животные': '#FFFBE3',
+  'транспорт': '#EFF4FF',
+  'страхование и кредитование': '#FFF7E4',
+  'работа': '#E8F6FF',
+  'личные вещи': '#E8F6FF',
+  'услуги': '#FFF4F4',
+};
 
-  if (
-    normalized.includes('электрон') ||
-    normalized.includes('техник') ||
-    normalized.includes('гаджет') ||
-    normalized.includes('digital')
-  ) {
-    return 'rgb(234,241,255)';
-  }
-  if (
-    normalized.includes('услуг') ||
-    normalized.includes('service') ||
-    normalized.includes('сервис')
-  ) {
-    return 'rgb(233,247,238)';
-  }
-  if (
-    normalized.includes('транспорт') ||
-    normalized.includes('авто') ||
-    normalized.includes('машин') ||
-    normalized.includes('car')
-  ) {
-    return 'rgb(255,240,230)';
-  }
-  if (
-    normalized.includes('недвиж') ||
-    normalized.includes('дом') ||
-    normalized.includes('квартир') ||
-    normalized.includes('estate')
-  ) {
-    return 'rgb(240,232,255)';
-  }
-
-  return null;
+function normalizeCategoryLabel(label: string): string {
+  return label.trim().toLowerCase().replace(/ё/g, 'е');
 }
 
-export function getCardBg(id: string, label?: string | null) {
-  const keywordBg = getKeywordCardBg(label ?? '');
-  if (keywordBg) return keywordBg;
 
-  let hash = 0;
-  for (let i = 0; i < id.length; i += 1) hash = (hash + id.charCodeAt(i) * 17) % cardBgPoolRgb.length;
-  return cardBgPoolRgb[hash] ?? cardBgPoolRgb[0];
+export function getCardBg(id: string, label?: string | null) {
+  const normalizedLabel = normalizeCategoryLabel(label ?? '');
+  const categoryPaletteColor = categoryPaletteByLabel[normalizedLabel];
+  if (categoryPaletteColor) return categoryPaletteColor;
+
+  return '#F5f5f5';
 }

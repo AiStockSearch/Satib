@@ -1,10 +1,11 @@
 import { SymbolView } from 'expo-symbols';
 import React, { memo, useMemo } from 'react';
-import { StyleSheet, Text as RNText, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 
 import { Typography } from '@/components/Typography';
 import { FONT_FAMILY } from '@/constants/fontFamily';
+import { colors as colorsConstants } from '@/constants/Colors';
 import type { AppRestyleTheme } from '@/theme';
 import { ms, s, vs } from '@/utils/scale';
 import { withRuntimeSafeBlock } from '@/core/runtime';
@@ -15,11 +16,25 @@ function toIcon(name: unknown): React.ComponentProps<typeof SymbolView>['name'] 
   return name as React.ComponentProps<typeof SymbolView>['name'];
 }
 
+function toReviewsLabel(reviewsCount: number): string {
+  const value = Number.isFinite(reviewsCount) ? Math.max(0, Math.trunc(reviewsCount)) : 0;
+  const mod10 = value % 10;
+  const mod100 = value % 100;
+  const suffix =
+    mod10 === 1 && mod100 !== 11
+      ? 'отзыв'
+      : mod10 >= 2 && mod10 <= 4 && !(mod100 >= 12 && mod100 <= 14)
+        ? 'отзыва'
+        : 'отзывов';
+  return `${value} ${suffix}`;
+}
+
 function createProfileSummaryStyles(colors: AppRestyleTheme['colors']) {
   return StyleSheet.create({
     wrap: {
       justifyContent: 'center',
       flex: 1,
+      gap:vs(4)
     },
     name: {
       fontSize: ms(16),
@@ -28,15 +43,12 @@ function createProfileSummaryStyles(colors: AppRestyleTheme['colors']) {
       color: colors.profileNameOnCanvas,
     },
     ratingRow: {
-      marginTop: vs(2),
       flexDirection: 'row',
       alignItems: 'center',
       gap: s(6),
     },
     ratingLine: {
-      flexShrink: 1,
       flexDirection: 'row',
-      flexWrap: 'wrap',
       alignItems: 'center',
     },
     ratingText: {
@@ -50,6 +62,10 @@ function createProfileSummaryStyles(colors: AppRestyleTheme['colors']) {
     },
     reviewsLine: {
       color: colors.profileReviewsMuted,
+      fontWeight: '500',
+    },
+    reviewsLink: {
+      color: colorsConstants.external.text,
       fontWeight: '500',
     },
     starsOuter: {
@@ -81,11 +97,12 @@ const ProfileSummaryBase = memo(function ProfileSummary({
   name,
   rating,
   reviewsCount,
+  onPressReviews,
   testID = 'settings-profile-summary',
 }: ProfileSummaryProps) {
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(() => createProfileSummaryStyles(theme.colors), [theme.colors]);
-  const filledStarTint = theme.colors.profileRatingStarFilled;
+  const filledStarTint = theme.colors.listingDetailsStarOn;
   const emptyStarTint = theme.colors.profileRatingStarEmpty;
   const starIcon = useMemo(
     () => toIcon({ ios: 'star.fill', android: 'star', web: 'star' }),
@@ -99,6 +116,7 @@ const ProfileSummaryBase = memo(function ProfileSummary({
   const starGap = -s(1);
   const totalStarsWidth = starSize * starsCount + starGap * (starsCount - 1);
   const ratingLabel = Number.isFinite(rating) ? rating.toFixed(1) : '0.0';
+  const reviewsLabel = toReviewsLabel(reviewsCount);
 
   return (
     <View style={styles.wrap} testID={testID}>
@@ -135,11 +153,18 @@ const ProfileSummaryBase = memo(function ProfileSummary({
           </View>
         </View>
 
-        <RNText style={styles.ratingLine}>
-          <RNText style={[styles.ratingText, styles.ratingValue]}>{`${ratingLabel}\u00a0\u00a0`}</RNText>
-          <RNText style={[styles.ratingText, styles.reviewsLine]}>{`${reviewsCount} отзывов`}</RNText>
-        </RNText>
+        <View style={styles.ratingLine}>
+          <Typography style={[styles.ratingText, styles.ratingValue]}>{ratingLabel}</Typography>
+        </View>
       </View>
+      
+          {onPressReviews ? (
+            <Pressable onPress={onPressReviews} accessibilityRole='link' testID={`${testID}-reviews-link`}>
+              <Typography style={[styles.ratingText, styles.reviewsLink]}>{reviewsLabel}</Typography>
+            </Pressable>
+          ) : (
+            <Typography style={[styles.ratingText, styles.reviewsLine]}>{reviewsLabel}</Typography>
+          )}
     </View>
   );
 });

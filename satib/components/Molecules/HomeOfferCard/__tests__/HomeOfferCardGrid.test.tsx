@@ -45,8 +45,8 @@ describe('HomeOfferCardGrid', () => {
     expect(getByText('Срочно')).toBeTruthy();
   });
 
-  it('renders top badge with crown icon testID', () => {
-    const { getByTestId, getByText } = render(
+  it('hides TOP badge when TOP promotion is active', () => {
+    const { queryByTestId, queryByText } = render(
       withAppProviders(
         <HomeOfferCardGrid
           item={{
@@ -63,9 +63,30 @@ describe('HomeOfferCardGrid', () => {
         />
       )
     );
-    expect(getByTestId('grid-card-badge')).toBeTruthy();
-    expect(getByTestId('grid-card-badge-icon')).toBeTruthy();
-    expect(getByText('Топ')).toBeTruthy();
+    expect(queryByTestId('grid-card-badge')).toBeNull();
+    expect(queryByText('Топ')).toBeNull();
+  });
+
+  it('hides top badge when AD_HIGHLIGHT is active', () => {
+    const { queryByTestId } = render(
+      withAppProviders(
+        <HomeOfferCardGrid
+          item={{
+            id: 'ad-top-highlight',
+            title: 'Test title',
+            subtitle: 'Test subtitle',
+            priceText: '100',
+            currencyCode: 'сум',
+            promotionCodes: ['TOP', 'AD_HIGHLIGHT'],
+            badge: 'Топ',
+          }}
+          onPress={() => undefined}
+          testID='grid-card'
+        />
+      )
+    );
+
+    expect(queryByTestId('grid-card-badge')).toBeNull();
   });
 
   it('urgent badge exposes lightning icon testID', () => {

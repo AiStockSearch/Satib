@@ -212,7 +212,7 @@ describe('mapAdToHomeItem', () => {
     expect(item.badge).toBe('Срочно');
   });
 
-  it('returns undefined price fields when dto has no price signals', () => {
+  it('uses negotiable price when dto has no price signals', () => {
     const ad: AdListItemDto = {
       id: 'missing-price',
       status: 'ACTIVE',
@@ -221,7 +221,7 @@ describe('mapAdToHomeItem', () => {
 
     const item = mapAdToHomeItem(ad, 0, copy);
 
-    expect(item.priceKind).toBeUndefined();
-    expect(item.priceText).toBeUndefined();
+    expect(item.priceKind).toBe('negotiable');
+    expect(item.priceText).toBe(copy.negotiablePriceLabel);
   });
 });

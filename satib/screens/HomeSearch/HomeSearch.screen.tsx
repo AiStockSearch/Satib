@@ -42,6 +42,7 @@ export function HomeSearchView({
   isSearchPending = false,
   hasCompletedSearchCycle = false,
   onPressItem,
+  recommendationsFavorite,
   onEndReached,
   isFetchingNextPage = false,
 }: HomeSearchViewProps) {
@@ -218,6 +219,14 @@ export function HomeSearchView({
             <HomeOfferCardGrid
               item={item}
               onPress={() => onPressItem(item)}
+              isFavorite={recommendationsFavorite?.isPinned(item.id)}
+              onPressFavorite={
+                recommendationsFavorite
+                  ? () => recommendationsFavorite.onToggle(item)
+                  : undefined
+              }
+              favoriteAddA11yLabel={recommendationsFavorite?.addFavoriteA11yLabel}
+              favoriteRemoveA11yLabel={recommendationsFavorite?.removeFavoriteA11yLabel}
               testID={`home-search-item-${homeSectionRowKey(item)}`}
             />
           )}

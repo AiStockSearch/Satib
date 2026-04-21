@@ -3,7 +3,6 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
 import { ChatListRowMetaRight } from '@/components/Molecules/ChatListRowMetaRight/ChatListRowMetaRight';
 
-import { SymbolView } from 'expo-symbols';
 import { Typography } from '@/components/Typography';
 import { AppImage } from '@/components/Molecules/AppImage';
 import type { AppRestyleTheme } from '@/theme';
@@ -22,29 +21,12 @@ function createChatListItemStyles(colors: AppRestyleTheme['colors']) {
     row: {
       flexDirection: 'row',
       alignItems: 'flex-start',
-      paddingHorizontal: s(8),
-      paddingVertical: vs(4),
+      paddingHorizontal: s(10),
+      paddingVertical: vs(10),
       gap: s(8),
       flex: 1,
       minHeight: vs(54),
-      backgroundColor: colorsConstants.footerLink.background,
-      borderRadius: 10,
-    },
-    avatar: {
-      width: s(34),
-      height: s(34),
-      borderRadius: s(17),
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    avatarBgDefault: {
-      backgroundColor: colors.chatAvatarSupportBg,
-    },
-    avatarBgPerson: {
-      backgroundColor: colors.chatAvatarPersonBg,
-    },
-    avatarBgFemale: {
-      backgroundColor: colors.chatAvatarFemaleBg,
+      backgroundColor: colorsConstants.mainColor.background,
     },
     thumbWrap: {
       width: s(45),
@@ -57,13 +39,9 @@ function createChatListItemStyles(colors: AppRestyleTheme['colors']) {
       width: '100%',
       height: '100%',
     },
-    avatarLetter: {
-      color: colorsConstants.mainColor.text,
-    },
     center: {
       flex: 1,
       minWidth: 0,
-      paddingVertical:vs(6)
     },
     metaRow: {
       flexDirection: 'row',
@@ -84,24 +62,23 @@ function createChatListItemStyles(colors: AppRestyleTheme['colors']) {
     },
     companionName: {
       color: colorsConstants.mainColor.text,
-      fontSize: s(12),
-      lineHeight: s(12),
+      fontSize: s(14),
+      lineHeight: s(16),
       letterSpacing: -0.3,
       marginRight: s(34),
       marginBottom: vs(2),
     },
     product: {
-      color: colorsConstants.footerLink.text,
+      color: colorsConstants.mainColor.text,
       fontSize: s(14),
-      lineHeight: s(14),
-      // letterSpacing: -0.8,
+      lineHeight: s(16),
       marginRight: s(34),
     },
     preview: {
-      marginTop: vs(6),
       fontSize: s(14),
-      lineHeight: s(14),
+      lineHeight: s(16),
       letterSpacing: -0.9,
+      marginTop: vs(6),
       color: colorsConstants.footerLink.text,
     },
     avatarWrap: {
@@ -122,54 +99,20 @@ export const ChatListItem = memo(function ChatListItem({ item, onPress }: ChatLi
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(() => createChatListItemStyles(theme.colors), [theme.colors]);
 
-  const avatarBgStyle =
-    item.avatarVariant === 'person'
-      ? styles.avatarBgPerson
-      : item.avatarVariant === 'female'
-        ? styles.avatarBgFemale
-        : styles.avatarBgDefault;
-
-  const personGlyphTint = theme.colors.chatAvatarGlyphMuted;
-  const femaleGlyphTint = theme.colors.chatAvatarGlyphAccent;
-
   return (
     <Pressable style={styles.row} testID={`chat-item-${item.id}`} accessibilityRole='button' onPress={onPress}>
       <View style={styles.avatarWrap}>
-        {item.productThumbUri ? (
-          <View style={styles.thumbWrap}>
-            <AppImage
-              source={{ uri: item.productThumbUri }}
-              containerStyle={styles.thumb}
-              imageStyle={styles.thumb}
-              contentFit='cover'
-            />
-          </View>
-        ) : (
-          <View style={[styles.avatar, avatarBgStyle]}>
-            {item.avatarVariant === 'person' ? (
-              <SymbolView
-                name={{ ios: 'person.crop.circle', android: 'person', web: 'person' }}
-                size={18}
-                tintColor={personGlyphTint}
-              />
-            ) : item.avatarVariant === 'female' ? (
-              <SymbolView
-                name={{ ios: 'person.crop.circle.fill', android: 'person', web: 'person' }}
-                size={18}
-                tintColor={femaleGlyphTint}
-              />
-            ) : item.avatarLetter ? (
-              <Typography variant='caption' weight='semibold' style={styles.avatarLetter}>
-                {item.avatarLetter}
-              </Typography>
-            ) : (
-              <SymbolView name={{ ios: 'person', android: 'person', web: 'person' }} size={18} tintColor={personGlyphTint} />
-            )}
-          </View>
-        )}
+        <View style={styles.thumbWrap}>
+          <AppImage
+            source={item.productThumbUri ? { uri: item.productThumbUri } : undefined}
+            containerStyle={styles.thumb}
+            imageStyle={styles.thumb}
+            contentFit='cover'
+          />
+        </View>
       </View>
       <View style={styles.timeWrap}>
-        <Typography variant='caption' weight='regular' style={styles.time}>
+        <Typography  weight='regular' style={styles.time}>
           {item.timeText}
         </Typography>
       </View>
@@ -181,10 +124,10 @@ export const ChatListItem = memo(function ChatListItem({ item, onPress }: ChatLi
             testID={`chat-item-${item.id}-meta`}
           />
         </View>
-        <Typography weight='regular' style={styles.companionName} numberOfLines={1}>
+        <Typography weight='bold' style={styles.companionName} numberOfLines={1}>
           {item.title}
         </Typography>
-        <Typography weight='bold' style={styles.product} numberOfLines={1}>
+        <Typography weight='medium' style={styles.product} numberOfLines={1}>
           {item.productText}
         </Typography>
         <Typography weight='regular' style={styles.preview} numberOfLines={2}>

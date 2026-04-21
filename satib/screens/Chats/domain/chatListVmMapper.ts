@@ -24,7 +24,11 @@ export function formatTimeHHmm(iso: string | null): string {
  * - Функция не делает сетевых вызовов и детерминирована относительно входных данных.
  */
 export function mapChatToVm(dto: ChatListItemDto, rowTitle: string, labels: ChatListVmLabels): ChatItemModel {
-  const letterSource = rowTitle.trim() || '?';
+  const peerName = String(dto.peer?.name ?? '').trim();
+  const peerSurname = String(dto.peer?.surname ?? '').trim();
+  const peerDisplay = [peerName, peerSurname].filter(Boolean).join(' ').trim();
+  const resolvedTitle = peerDisplay || rowTitle.trim();
+  const letterSource = resolvedTitle || '?';
   const adTitle = dto.ad?.title ?? labels.fallbackAdTitle;
   const priceText =
     dto.ad?.price?.value != null && dto.ad?.price?.currency ? `${dto.ad.price.value} ${dto.ad.price.currency}` : '';
@@ -34,14 +38,19 @@ export function mapChatToVm(dto: ChatListItemDto, rowTitle: string, labels: Chat
   const dialogHeaderTitle = adHeadline || rowTitle.trim() || letterSource;
   const listingRaw = dto.ad?.id != null ? String(dto.ad.id).trim() : '';
   const listingId = listingRaw.length > 0 ? listingRaw : undefined;
-  const thumbRaw = dto.ad?.imageUrl != null ? String(dto.ad.imageUrl).trim() : '';
+  const thumbRaw =
+    dto.ad?.photoUrl != null
+      ? String(dto.ad.photoUrl).trim()
+      : dto.ad?.imageUrl != null
+        ? String(dto.ad.imageUrl).trim()
+        : '';
   const productThumbUri = thumbRaw.length > 0 ? thumbRaw : undefined;
 
   return {
     id: dto.chatId,
     avatarLetter: letterSource.slice(0, 1).toUpperCase(),
     avatarVariant: 'default',
-    title: rowTitle,
+    title: resolvedTitle || labels.fallbackChat,
     dialogHeaderTitle,
     listingId,
     productThumbUri,
@@ -49,11 +58,11 @@ export function mapChatToVm(dto: ChatListItemDto, rowTitle: string, labels: Chat
     productText,
     previewText: dto.lastMessagePreview ?? '',
     timeText: formatTimeHHmm(dto.lastMessageAt ?? dto.lastActivityAt),
-    unreadCount: dto.isUnread ? 1 : 0,
+    unreadCount: dto.unreadCount ?? (dto.isUnread ? 1 : 0),
     isPinned: Boolean(dto.pinnedAt),
     isRead: !dto.isUnread,
     hasProductThumb: Boolean(dto.ad?.id),
-    blockedByMe: dto.blockedByMe,
+    blockedByMe: dto.blockedByMe ?? dto.isPeerBlockedByMe,
   };
 }
 

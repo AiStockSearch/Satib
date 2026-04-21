@@ -26,18 +26,19 @@ describe('chatListVmMapper', () => {
       lastMessageAt: null,
       lastMessagePreview: 'hi',
       lastMessageSenderId: null,
+      peer: { id: 'u1', name: 'Фирдавс', surname: null, avatarUrl: null },
       blockedByMe: true,
       ad: {
         id: 'listing-1',
         title: 'Квартира в центре',
         price: { value: 10, currency: 'USD' },
-        imageUrl: 'https://example.com/ad.webp',
+        photoUrl: 'https://example.com/ad.webp',
       },
     };
 
     const vm = mapChatToVm(dto, 'Алиса', labels);
     expect(vm.id).toBe('c1');
-    expect(vm.title).toBe('Алиса');
+    expect(vm.title).toBe('Фирдавс');
     expect(vm.dialogHeaderTitle).toBe('Квартира в центре');
     expect(vm.listingId).toBe('listing-1');
     expect(vm.productThumbUri).toBe('https://example.com/ad.webp');
@@ -63,7 +64,7 @@ describe('chatListVmMapper', () => {
       lastMessageAt: null,
       lastMessagePreview: null,
       lastMessageSenderId: null,
-      ad: { id: 'x', title: '   ', price: null, imageUrl: '   ' },
+      ad: { id: 'x', title: '   ', price: null, photoUrl: '   ' },
     };
 
     const vm = mapChatToVm(dto, 'Боб', labels);

@@ -47,7 +47,7 @@ function resolveActivePromotionCodes(ad: AdListItemDto, nowMs: number): string[]
  * Resolves the primary image for a Home ad card.
  *
  * Constraints:
- * - prefers the first `photos[].url` when present
+ * - prefers all valid `photos[].url` values when present
  * - falls back to `previewUrl` when photos are missing
  *
  * Example:
@@ -56,10 +56,16 @@ function resolveActivePromotionCodes(ad: AdListItemDto, nowMs: number): string[]
  * ```
  */
 export function resolveAdImage(ad: AdListItemDto): ImageSourcePropType | undefined {
-  const photoUrl = safeText(Array.isArray(ad.photos) ? ad.photos[0]?.url : undefined);
+  const photoUrls = Array.isArray(ad.photos)
+    ? ad.photos
+        .map((photo) => safeText(photo?.url))
+        .filter((photoUrl): photoUrl is string => Boolean(photoUrl))
+    : [];
   const previewUrl = safeText(ad.previewUrl);
-  const remoteUrl = photoUrl || previewUrl || undefined;
-  return remoteUrl ? { uri: remoteUrl } : undefined;
+  if (photoUrls.length > 0) {
+    return photoUrls.map((uri) => ({ uri }));
+  }
+  return previewUrl ? { uri: previewUrl } : undefined;
 }
 
 function formatListItemCityDistrict(ad: AdListItemDto): string {
@@ -170,9 +176,9 @@ export function mapAdToHomeItem(
     id: String(ad.id ?? `home-ad-${idx}`),
     title: display.titleText,
     subtitle: display.addressText,
-    priceKind: display.price.kind === 'missing' ? undefined : display.price.kind,
-    // Shim: сохраняем существующий API карточек Home.
-    priceText: display.price.kind === 'missing' ? undefined : display.price.text,
+    priceKind: display.price.kind === 'missing' ? 'negotiable' : display.price.kind,
+    // Если цена отсутствует, UI должен показывать "Договорная".
+    priceText: display.price.kind === 'missing' ? copy.negotiablePriceLabel : display.price.text,
     currencyCode: ad.currency ?? 'сум',
     image: resolveAdImage(ad),
     promotionCodes:

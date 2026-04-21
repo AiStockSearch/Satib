@@ -171,6 +171,17 @@ export type ChatAdSnapshotDto = {
   price: { value: number | null; currency: string | null } | null;
   /** Превью объявления в списке чатов (если бэкенд отдаёт). */
   imageUrl?: string | null;
+  /** Новый контракт chat-list: картинка объявления в поле `photoUrl`. */
+  photoUrl?: string | null;
+};
+
+export type ChatPeerSnapshotDto = {
+  id: string;
+  name?: string | null;
+  surname?: string | null;
+  avatarUrl?: string | null;
+  isBlocked?: boolean;
+  isDeleted?: boolean;
 };
 
 export type ChatListItemDto = {
@@ -190,6 +201,12 @@ export type ChatListItemDto = {
   lastMessageSenderId: string | null;
   /** Optional server flag: current user blocked peer in this chat. */
   blockedByMe?: boolean;
+  /** Новый контракт chat-list: current user blocked peer in this chat. */
+  isPeerBlockedByMe?: boolean;
+  /** Новый контракт chat-list: счётчик непрочитанных сообщений. */
+  unreadCount?: number;
+  /** Новый контракт chat-list: снапшот собеседника. */
+  peer?: ChatPeerSnapshotDto | null;
   ad: ChatAdSnapshotDto | null;
 };
 

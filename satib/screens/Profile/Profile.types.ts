@@ -7,6 +7,7 @@ export type ProfileViewProps = {
   rating: number;
   /** Количество отзывов. */
   reviewsCount: number;
+  onPressReviews?: () => void;
 
   avatarUri: string | null;
   onAvatarUriChange: (uri: string | null, meta?: { assetId?: string }) => Promise<void>;

@@ -175,19 +175,15 @@ describe('Reviews.connected', () => {
     });
   });
 
-  it('canReplyToReviews false on outgoing tab', async () => {
+  it('hides my-tabs and keeps incoming tab active', async () => {
     mockCanGoBack.mockReturnValue(true);
     mockUserMe = { data: { id: 'seller-1' }, isSuccess: true };
 
     renderReviews();
 
-    await waitFor(() => expect(capturedProps.showMyTabs).toBe(true));
-
-    capturedProps.onChangeMyTab('outgoing');
-
     await waitFor(() => {
-      expect(capturedProps.myActiveTab).toBe('outgoing');
-      expect(capturedProps.canReplyToReviews).toBe(false);
+      expect(capturedProps.showMyTabs).toBe(false);
+      expect(capturedProps.myActiveTab).toBe('incoming');
     });
   });
 

@@ -38,13 +38,13 @@ describe('deriveHomeOfferCardGridPromotionVm', () => {
 
   it('uses highlight border color when AD_HIGHLIGHT active', () => {
     const vm = deriveHomeOfferCardGridPromotionVm({ badge: undefined, promotionCodes: ['AD_HIGHLIGHT'] }, colors);
-    expect(vm.frameBorderColor).toBe('H');
+    expect(vm.frameBorderColor).toBe('#4CB1F3');
   });
 
   it('treats PINNED like TOP for top styling', () => {
     const vm = deriveHomeOfferCardGridPromotionVm({ badge: 'Топ', promotionCodes: ['pinned'] }, colors);
     expect(vm.isTop).toBe(true);
-    expect(vm.badgeBgColor).toBe('T');
+    expect(vm.badgeBgColor).toBe('#F7F7F7');
   });
 
   it('sets iconKind lightning when URGENT is active', () => {
@@ -66,6 +66,11 @@ describe('deriveHomeOfferCardGridPromotionVm', () => {
     const vm = deriveHomeOfferCardGridPromotionVm({ badge: 'Акция', promotionCodes: [] }, colors);
     expect(vm.showBadge).toBe(true);
     expect(vm.iconKind).toBe('none');
+  });
+
+  it('hides TOP badge when TOP promotion is active', () => {
+    const vm = deriveHomeOfferCardGridPromotionVm({ badge: 'Топ', promotionCodes: ['TOP'] }, colors);
+    expect(vm.showBadge).toBe(false);
   });
 });
 

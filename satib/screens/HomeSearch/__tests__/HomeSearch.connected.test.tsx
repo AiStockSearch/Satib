@@ -34,6 +34,16 @@ jest.mock('@/hooks/useSatibRuntimeSettings', () => ({
   useSatibRuntimeSettings: () => ({ locale: 'ru', market: 'tj', versionTree: '0', versionById: 0 }),
 }));
 
+jest.mock('@/features/favorites', () => ({
+  useHomeRecommendationsFavoriteControls: () => ({
+    isPinned: () => false,
+    onToggle: jest.fn(),
+    addFavoriteA11yLabel: 'Добавить в избранное',
+    removeFavoriteA11yLabel: 'Удалить из избранного',
+    pinnedListSignature: '',
+  }),
+}));
+
 jest.mock('@/components/Modal/SortingModal', () => ({
   SortingModalConnected: ({ visible }: { visible: boolean }) => {
     if (!visible) return null;

@@ -29,7 +29,7 @@ function createChatSupportCardStyles() {
       width: s(42),
       height: s(42),
       borderRadius: s(21),
-      backgroundColor: colorsConstants.badge.backgroundColor,
+      backgroundColor: 'white',
       alignItems: 'center',
       justifyContent: 'center',
     },

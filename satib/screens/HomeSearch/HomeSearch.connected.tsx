@@ -15,6 +15,7 @@ import {
 import { SortingModalConnected } from '@/components/Modal/SortingModal';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
+import { useHomeRecommendationsFavoriteControls } from '@/features/favorites';
 import { buildDetailsParamsFromCard } from '@/navigation/addons/buildDetailsParams';
 import { navigateToAppDetails } from '@/navigation/navigate/navigateToAppDetails';
 import type { AppStackParamList, HomeStackParamList } from '@/navigation/types';
@@ -292,6 +293,12 @@ export function HomeSearchConnectedScreen({ route, navigation }: Props) {
     [appNavigation]
   );
 
+  const recommendationsFavorite = useHomeRecommendationsFavoriteControls({
+    addFavoriteA11yLabel: i18n._(t`Добавить в избранное`),
+    removeFavoriteA11yLabel: i18n._(t`Удалить из избранного`),
+    favoriteToggleAnalytics: { screen: 'HomeSearch', target: 'FavoriteButton' },
+  });
+
   const sortActive = selectedSortId != null;
   const hasStructuralSearch =
     searchCategoryId.length > 0 ||
@@ -335,6 +342,7 @@ export function HomeSearchConnectedScreen({ route, navigation }: Props) {
         isSearchPending={isSearchPending}
         hasCompletedSearchCycle={hasCompletedSearchCycle}
         onPressItem={onPressItem}
+        recommendationsFavorite={recommendationsFavorite}
         onEndReached={
           adsQuery.hasNextPage && !adsQuery.isFetchingNextPage
             ? () => {

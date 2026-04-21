@@ -1,5 +1,6 @@
 import type { AppHeaderProps } from '@/wrapper/AppHeader/AppHeader.types';
 import type { HomeSectionItem } from '@/screens/Home/Home.types';
+import type { HomeRecommendationsFavoriteControls } from '@/features/favorites';
 
 export type HomeSearchHeaderCopy = Pick<AppHeaderProps, 'title' | 'searchPlaceholder'>;
 
@@ -30,6 +31,7 @@ export type HomeSearchViewProps = {
   isSearchPending?: boolean;
   hasCompletedSearchCycle?: boolean;
   onPressItem: (item: HomeSectionItem) => void;
+  recommendationsFavorite?: HomeRecommendationsFavoriteControls;
   onEndReached?: () => void;
   isFetchingNextPage?: boolean;
 };

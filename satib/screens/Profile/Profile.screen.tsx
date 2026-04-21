@@ -1,28 +1,28 @@
-import React, { memo, useMemo } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@shopify/restyle';
+import { memo, useMemo } from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { SettingsActionBlock } from '@/components/Organisms/SettingsActionBlock';
 import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/metrics';
-import { s, vs, ms } from '@/utils/scale';
+import { SettingsActionBlock } from '@/components/Organisms/SettingsActionBlock';
+import { ms, s, vs } from '@/utils/scale';
 
-import type { ProfileViewProps } from './Profile.types';
 import { AvatarUpload } from '@/components/Molecules/AvatarUpload';
 import { ProfileSummary } from '@/components/Molecules/ProfileSummary';
+import { Typography } from '@/components/Typography';
 import { colors as colorsConstants } from '@/constants/Colors';
 import type { AppRestyleTheme } from '@/theme';
+import type { ProfileViewProps } from './Profile.types';
 
 export const ProfileView = memo(function ProfileView({
-  screenBg,
   name,
   rating,
   reviewsCount,
+  onPressReviews,
   avatarUri,
   onAvatarUriChange,
   financeRows,
   actionRows,
   logoutRows,
-  separatorColor,
   blockBackgroundColor,
   blockBorderColor,
   bottomInset,
@@ -74,8 +74,11 @@ export const ProfileView = memo(function ProfileView({
           <View style={styles.heroRow}>
             <View style={themedStyles.guestAvatarSlot} />
             <View style={styles.guestHeroText}>
-              <ProfileSummary name={name} rating={rating} reviewsCount={reviewsCount} />
-              {guestHint ? <Text style={themedStyles.guestHint}>{guestHint}</Text> : null}
+              <ProfileSummary name={name} rating={rating} reviewsCount={reviewsCount} onPressReviews={onPressReviews} />
+              {guestHint ? 
+              <Typography weight='regular' style={themedStyles.guestHint}>
+                {guestHint}
+              </Typography> : null}
             </View>
           </View>
 
@@ -84,7 +87,6 @@ export const ProfileView = memo(function ProfileView({
           <SettingsActionBlock
             id='profile-guest-cta'
             rows={actionRows}
-            separatorColor={separatorColor}
             backgroundColor={blockBackgroundColor}
             borderColor={blockBorderColor}
           />
@@ -101,7 +103,7 @@ export const ProfileView = memo(function ProfileView({
       >
         <View style={styles.heroRow}>
           <AvatarUpload initialUri={avatarUri} onUriChange={onAvatarUriChange} />
-          <ProfileSummary name={name} rating={rating} reviewsCount={reviewsCount} />
+          <ProfileSummary name={name} rating={rating} reviewsCount={reviewsCount} onPressReviews={onPressReviews} />
         </View>
 
         <View style={styles.blockGap} />
@@ -109,7 +111,6 @@ export const ProfileView = memo(function ProfileView({
         <SettingsActionBlock
           id='profile-finance'
           rows={financeRows}
-          separatorColor={separatorColor}
           backgroundColor={blockBackgroundColor}
           borderColor={blockBorderColor}
         />
@@ -119,7 +120,6 @@ export const ProfileView = memo(function ProfileView({
         <SettingsActionBlock
           id='profile-actions'
           rows={actionRows}
-          separatorColor={separatorColor}
           backgroundColor={blockBackgroundColor}
           borderColor={blockBorderColor}
         />
@@ -129,7 +129,6 @@ export const ProfileView = memo(function ProfileView({
         <SettingsActionBlock
           id='profile-logout'
           rows={logoutRows}
-          separatorColor={separatorColor}
           backgroundColor={blockBackgroundColor}
           borderColor={blockBorderColor}
         />

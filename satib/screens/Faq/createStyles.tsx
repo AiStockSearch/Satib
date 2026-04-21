@@ -155,8 +155,6 @@ export function createStyles() {
       margin: s(4),
       marginHorizontal: s(20),
       borderRadius: s(10),
-      borderWidth: s(1),
-      borderColor: colorsConstants.footerLink.text,
     },
     listFooter: {
       marginTop: vs(10),

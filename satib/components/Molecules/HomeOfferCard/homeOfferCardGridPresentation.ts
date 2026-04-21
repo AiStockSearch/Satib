@@ -35,10 +35,11 @@ export function deriveHomeOfferCardGridPromotionVm(
 
   // i18n boundary: badge text must be prepared upstream (e.g. in mapper via Lingui copy).
   const badgeText = item.badge?.trim() ? item.badge.trim() : '';
-  const showBadge = Boolean(badgeText);
+  const hideTopBadgeForTopPromotion = isTop && !isUrgent;
+  const showBadge = Boolean(badgeText) && !hideTopBadgeForTopPromotion;
   const iconKind: ListingPromoPillIconKind = isUrgent ? 'lightning' : isTop ? 'crown' : 'none';
 
-  const frameBorderColor = isAdHighlighted ? colorsConstants.mainColor.background : colorsConstants.mainColor.background;
+  const frameBorderColor = isAdHighlighted ? colorsConstants.external.text : colorsConstants.footerLink.background;
   const priceHighlightBgColor = isPriceHighlighted ? colors.promotionWashPrice : 'transparent';
   const badgeBgColor = isUrgent ? colorsConstants.footerLink.background : isTop ? colorsConstants.footerLink.background : colorsConstants.footerLink.background;
   const badgeTextColor = isUrgent

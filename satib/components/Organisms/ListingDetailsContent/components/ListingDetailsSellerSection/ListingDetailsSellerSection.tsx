@@ -28,6 +28,22 @@ type Props = {
   reviewsDisabled?: boolean;
 };
 
+function toReviewsLabel(raw: string, fallback: string): string {
+  const base = raw.trim().length > 0 ? raw.trim() : fallback;
+  if (!base) return '';
+  if (/[A-Za-zА-Яа-яЁё]/.test(base)) return base;
+
+  const match = base.match(/^(\d+)(\+)?$/);
+  if (!match) return base;
+
+  const value = Number(match[1]);
+  const withPlus = match[2] ? '+' : '';
+  const mod10 = value % 10;
+  const mod100 = value % 100;
+  const word = mod10 === 1 && mod100 !== 11 ? 'отзыв' : mod10 >= 2 && mod10 <= 4 && !(mod100 >= 12 && mod100 <= 14) ? 'отзыва' : 'отзывов';
+  return `${match[1]}${withPlus} ${word}`;
+}
+
 const svg = [
   {
     key: 'lastSeenText' as const,
@@ -121,7 +137,7 @@ const ListingDetailsSellerSectionBase = memo(function ListingDetailsSellerSectio
   const filledStars = parseRatingStars(seller.ratingText);
   const hasRating = seller.ratingText.trim().length > 0 && filledStars > 0;
   const ratingLabel = hasRating ? seller.ratingText : ratingMissing;
-  const reviewsLinkLabel = seller.reviewsText.trim().length > 0 ? seller.reviewsText : reviewsDefault;
+  const reviewsLinkLabel = toReviewsLabel(seller.reviewsText, reviewsDefault);
   const metaLastSeen = seller.lastSeenText.trim().length > 0 ? seller.lastSeenText : lastSeenMissing;
   const metaReply = seller.replySpeedText.trim().length > 0 ? seller.replySpeedText : replyMissing;
 

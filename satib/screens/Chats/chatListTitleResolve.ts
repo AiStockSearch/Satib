@@ -33,7 +33,17 @@ export function resolveChatListRowTitle(
   const id = companionId.trim();
   if (!id) return labels.fallbackChat;
 
-  const display = query.data ? buildProfileDisplayName(query.data).trim() : '';
+  const profileDisplay = query.data ? buildProfileDisplayName(query.data).trim() : '';
+  const raw = query.data as Record<string, unknown> | undefined;
+  const altDisplay =
+    typeof raw?.fullName === 'string'
+      ? raw.fullName.trim()
+      : typeof raw?.displayName === 'string'
+        ? raw.displayName.trim()
+        : typeof raw?.username === 'string'
+          ? raw.username.trim()
+          : '';
+  const display = profileDisplay || altDisplay;
   if (display) return display;
 
   const uuid = isLikelyUuid(id);

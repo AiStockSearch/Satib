@@ -660,7 +660,7 @@ export function useReviewsHubFlow({
       onRefresh,
       listRefreshing: isRefreshing,
       listLoadingMore: activeQuery.isFetchingNextPage,
-      showMyTabs: !isSellerMode && meSuccess,
+      showMyTabs: false,
       myActiveTab: myTab,
       onChangeMyTab,
       incomingTabLabel: i18n._(t`Обо мне`),

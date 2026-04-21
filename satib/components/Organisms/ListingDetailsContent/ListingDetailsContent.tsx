@@ -320,6 +320,7 @@ const ListingDetailsContentBase = memo(function ListingDetailsContent({
     <SectionList
       style={listStyles.container}
       sections={sections}
+      bounces={false}
       extraData={i18n.locale}
       keyExtractor={(item) => item}
       stickySectionHeadersEnabled={false}

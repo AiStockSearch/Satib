@@ -186,6 +186,9 @@ export const ListingDetailsHeroSection = memo(function ListingDetailsHeroSection
         carouselContent: {
           paddingHorizontal: s(16),
         },
+        heroWrap: {
+          position: 'relative',
+        },
       }),
       heroImageCarousel,
       heroImageCompact,
@@ -214,7 +217,7 @@ export const ListingDetailsHeroSection = memo(function ListingDetailsHeroSection
   };
 
   return (
-    <>
+    <View style={styles.heroWrap}>
       <FlatList
         horizontal
         data={images}
@@ -238,12 +241,16 @@ export const ListingDetailsHeroSection = memo(function ListingDetailsHeroSection
         onMomentumScrollEnd={onMomentumScrollEnd}
       />
       {images.length > 1 ? (
-        <View style={styles.dotsRow}>
+        <View style={styles.dotsRow} testID='listing-hero-dots'>
           {images.map((item, index) => (
-            <View key={item.id} style={[styles.dot, index === activeImageIndex ? styles.dotActive : undefined]} />
+            <View
+              key={item.id}
+              testID={`listing-hero-dot-${index}`}
+              style={[styles.dot, index === activeImageIndex ? styles.dotActive : undefined]}
+            />
           ))}
         </View>
       ) : null}
-    </>
+    </View>
   );
 });

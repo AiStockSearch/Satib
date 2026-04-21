@@ -4,13 +4,14 @@ import { useTheme } from '@shopify/restyle';
 import { AppImageBackground } from '@/components/Molecules/AppImage';
 
 import { Typography } from '@/components/Typography';
-
+  
 import type { AppRestyleTheme } from '@/theme';
 import type { HomeSubcategoryCardProps } from './HomeSubcategoryCard.types';
 import {
   createHomeSubcategoryCardThemedStyles,
   homeSubcategoryCardStaticStyles,
 } from './HomeSubcategoryCard.styles';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 function deriveBorderColor(backgroundColor: string | undefined): string | undefined {
   if (!backgroundColor) return undefined;
@@ -76,7 +77,7 @@ export const HomeSubcategoryCard = memo(function HomeSubcategoryCard({
         ) : null}
         <Typography
           weight='bold'
-          style={[homeSubcategoryCardStaticStyles.label, themed.label]}
+          style={[homeSubcategoryCardStaticStyles.label, { color: colorsConstants.mainColor.text }]}
           numberOfLines={2}
           ellipsizeMode='tail'
         >

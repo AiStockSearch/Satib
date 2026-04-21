@@ -3,7 +3,7 @@ import { ListingPromoPill } from '@/components/Molecules/ListingPromoPill';
 import { Typography } from '@/components/Typography';
 import type { HomeSectionItem } from '@/screens/Home/Home.types';
 import type { AppRestyleTheme } from '@/theme';
-import { ms, s, vs } from '@/utils/scale';
+import { s, vs } from '@/utils/scale';
 import { useTheme } from '@shopify/restyle';
 import { memo, useMemo } from 'react';
 import type { ImageSourcePropType } from 'react-native';
@@ -54,6 +54,11 @@ const HomeOfferCardGridBase = memo(function HomeOfferCardGrid({
         backgroundColor: colorsConstants.footerLink.background,
         borderColor: colorsConstants.footerLink.background,
       },
+      imageFrame: {
+        borderColor: promoVm.frameBorderColor,
+        borderWidth: promoVm.isAdHighlighted ? 1 : 0,
+        padding:s(3),
+      },
       imageContainer: {
         backgroundColor: colorsConstants.footerLink.background,
       },
@@ -85,7 +90,7 @@ const HomeOfferCardGridBase = memo(function HomeOfferCardGrid({
     : (favoriteAddA11yLabel ?? FAVORITE_ADD_FALLBACK_A11Y_LABEL);
 
   return (
-    <View style={styles.cardGrid} testID={`${testID}-root`}>
+    <View style={[styles.cardGrid,themed.imageFrame]} testID={`${testID}-root`}>
       <View style={styles.contentContainer}>
         <Pressable
           accessibilityRole='button'
@@ -95,7 +100,7 @@ const HomeOfferCardGridBase = memo(function HomeOfferCardGrid({
           style={styles.outer}
         >
           <View style={styles.imageSpacer} />
-          <View style={[styles.imageFrame]}>
+          <View style={[styles.imageFrame]} testID={`${testID}-image-frame`}>
             <AppImage
               source={imageSource}
               fallbackSource={FALLBACK_IMAGE}
@@ -132,6 +137,7 @@ const HomeOfferCardGridBase = memo(function HomeOfferCardGrid({
                 <Typography
                   weight='light'
                   numberOfLines={1}
+                  testID={`${testID}-subtitle`}
                   style={[styles.subtitleText]}
                 >
                   {subtitleText}

@@ -35,9 +35,9 @@ export const homeSubcategoryCardStaticStyles = StyleSheet.create({
   },
   label: {
     position: 'absolute',
-    left: ms(5),
+    left: ms(10),
     right: ms(26),
-    top: ms(5),
+    top: ms(10),
     zIndex: 1,
     width:vs(100),
     fontSize: ms(14),

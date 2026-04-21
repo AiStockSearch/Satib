@@ -41,6 +41,7 @@ import { useProfileCustomText } from './hooks/useProfileCustomText';
 import { useProfileAvatarUpload } from './hooks/useProfileAvatarUpload';
 import { useProfileRows } from './hooks/useProfileRows';
 import { createProfileLogoutHandler } from './domain/createProfileLogoutHandler';
+import { APP_ROUTER } from '@/constants/ROUTER';
 
 const ProfileGuestPanel = memo(function ProfileGuestPanel() {
   React.useEffect(() => {
@@ -84,6 +85,7 @@ const ProfileGuestPanel = memo(function ProfileGuestPanel() {
       name: PROFILE_HEADER_DEFAULTS.fullName,
       rating: 0,
       reviewsCount: 0,
+      onPressReviews: undefined,
       avatarUri: null,
       onAvatarUriChange: onAvatarNoOp,
       financeRows: [],
@@ -219,6 +221,10 @@ const ProfileSignedInPanel = memo(function ProfileSignedInPanel() {
     return c > 0 ? c : undefined;
   }, [notificationUnreadQuery.data?.count]);
 
+  const onPressReviews = useCallback(() => {
+    navigation.navigate(APP_ROUTER.Reviews, { mode: 'my' });
+  }, [navigation]);
+
   const { financeRows, actionRows, logoutRows } = useProfileRows({
     navigation,
     copy,
@@ -271,6 +277,7 @@ const ProfileSignedInPanel = memo(function ProfileSignedInPanel() {
       name: displayName,
       rating: displayRating,
       reviewsCount: displayReviewsCount,
+      onPressReviews,
       avatarUri,
       onAvatarUriChange,
       financeRows,
@@ -287,6 +294,7 @@ const ProfileSignedInPanel = memo(function ProfileSignedInPanel() {
       displayName,
       displayRating,
       displayReviewsCount,
+      onPressReviews,
       avatarUri,
       onAvatarUriChange,
       financeRows,

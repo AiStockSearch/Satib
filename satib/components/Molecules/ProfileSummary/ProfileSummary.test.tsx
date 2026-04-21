@@ -1,6 +1,6 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
-import { render } from '@testing-library/react-native';
+import { fireEvent, render } from '@testing-library/react-native';
 
 import { AppRestyleProvider } from '@/theme';
 
@@ -17,7 +17,8 @@ describe('ProfileSummary', () => {
     );
 
     expect(getByText('Виктор Андреев')).toBeTruthy();
-    expect(getByText('4.9\u00a0\u00a0 75 отзывов')).toBeTruthy();
+    expect(getByText('4.9')).toBeTruthy();
+    expect(getByText('75 отзывов')).toBeTruthy();
   });
 
   it('uses default and custom testID', () => {
@@ -35,7 +36,8 @@ describe('ProfileSummary', () => {
 
   it('rounds rating to one decimal with toFixed(1)', () => {
     const { getByText } = renderSummary(<ProfileSummary name='A' rating={4.95} reviewsCount={1} />);
-    expect(getByText('5.0\u00a0\u00a0 1 отзывов')).toBeTruthy();
+    expect(getByText('5.0')).toBeTruthy();
+    expect(getByText('1 отзыв')).toBeTruthy();
   });
 
   it('renders correctly in dark theme', () => {
@@ -44,6 +46,29 @@ describe('ProfileSummary', () => {
       'dark'
     );
     expect(getByText('Dark User')).toBeTruthy();
-    expect(getByText('3.2\u00a0\u00a0 4 отзывов')).toBeTruthy();
+    expect(getByText('3.2')).toBeTruthy();
+    expect(getByText('4 отзыва')).toBeTruthy();
+  });
+
+  it('renders russian reviews plural forms', () => {
+    const { getByText, rerender } = renderSummary(<ProfileSummary name='A' rating={1} reviewsCount={5} />);
+    expect(getByText('5 отзывов')).toBeTruthy();
+
+    rerender(
+      <AppRestyleProvider forcedScheme='light'>
+        <ProfileSummary name='A' rating={1} reviewsCount={2} />
+      </AppRestyleProvider>
+    );
+    expect(getByText('2 отзыва')).toBeTruthy();
+  });
+
+  it('calls onPressReviews when reviews link tapped', () => {
+    const onPressReviews = jest.fn();
+    const { getByTestId } = renderSummary(
+      <ProfileSummary name='A' rating={4.1} reviewsCount={3} onPressReviews={onPressReviews} testID='profile-summary' />
+    );
+
+    fireEvent.press(getByTestId('profile-summary-reviews-link'));
+    expect(onPressReviews).toHaveBeenCalledTimes(1);
   });
 });

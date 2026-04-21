@@ -174,5 +174,56 @@ describe('DetailsView', () => {
     );
     expect(getByTestId('details-share-button')).toBeTruthy();
   });
+
+  it('shows hero page indicator when listing has multiple images', () => {
+    const vmWithManyImages: DetailsViewModel = {
+      ...minimalVm,
+      images: [
+        { id: 'i1', uri: 'https://example.com/1.png' },
+        { id: 'i2', uri: 'https://example.com/2.png' },
+      ],
+    };
+
+    const { getByTestId } = renderDetails(
+      <DetailsView
+        isFavorite={false}
+        vm={vmWithManyImages}
+        listingChrome={listingChrome}
+        listingDetailsUiCopy={listingDetailsUiCopy}
+        listingMetaLine='No. 1 • today • 1 view'
+        detailsOverlayMode='none'
+        detailsOverlayCopy={overlayCopy}
+        onDetailsOverlayRetry={() => undefined}
+        locationAddressLine='Loc'
+        hasListingCoordinates
+        activeImageIndex={0}
+        isDescriptionExpanded={false}
+        isAllCharacteristicsExpanded={false}
+        onPressBack={() => undefined}
+        onPressShare={() => undefined}
+        onPressFavorite={() => undefined}
+        onPressCall={() => undefined}
+        onPressChat={() => undefined}
+        onPressOpenMap={() => undefined}
+        onPressSeller={() => undefined}
+        onPressSellerReviews={() => undefined}
+        onToggleDescription={() => undefined}
+        descriptionImagePreviewUri={null}
+        onCloseDescriptionImagePreview={() => undefined}
+        onPressDescriptionImage={() => undefined}
+        onPressAllCharacteristics={() => undefined}
+        onPressLeaveReview={() => undefined}
+        onPressSimilarItem={() => undefined}
+        onSubmitQuestion={() => undefined}
+        onActiveImageChange={() => undefined}
+        existingChatPreview={null}
+        onPressOpenExistingChat={() => undefined}
+      />
+    );
+
+    expect(getByTestId('listing-hero-dots')).toBeTruthy();
+    expect(getByTestId('listing-hero-dot-0')).toBeTruthy();
+    expect(getByTestId('listing-hero-dot-1')).toBeTruthy();
+  });
 });
 

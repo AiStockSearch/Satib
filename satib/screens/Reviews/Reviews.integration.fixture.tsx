@@ -1,7 +1,7 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 /**
  * React Cosmos — экран «Отзывы» (`ReviewsView`).
- * Сценарии: Default, SellerWithReplyAndLoggedActions, WithHubTabs, OutgoingTabYouLabel,
+ * Сценарии: Default, SellerWithReplyAndLoggedActions,
  * InitialLoadingOverlay, EmptyOverlay, RefreshingOverlay, ListPullToRefresh,
  * LongListForScroll, LoadingMoreFooter, WithCreateReviewCta, IncomingWithSellerReply,
  * BuyerViewNoReplyCta, ReviewActionsModalOpen, ReviewReportModalOpen, ReviewReportModalSubmitting,
@@ -13,7 +13,7 @@ import { StyleSheet, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
-import type { ReviewItemModel, ReviewsDistributionItem, ReviewsMyTabId, ReviewsViewProps } from './Reviews.types';
+import type { ReviewItemModel, ReviewsDistributionItem, ReviewsViewProps } from './Reviews.types';
 import { ReviewsView } from './Reviews.screen';
 
 const LOG_PREFIX = '[Cosmos:Reviews]';
@@ -25,7 +25,6 @@ function log(action: string, detail?: string) {
 
 const noop = () => undefined;
 const noopId = (_id: string) => undefined;
-const noopTab = (_tab: ReviewsMyTabId) => undefined;
 
 const distribution: ReviewsDistributionItem[] = [
   { stars: 5, percent: 73 },
@@ -93,7 +92,7 @@ function buildProps(overrides: Partial<ReviewsViewProps> = {}): ReviewsViewProps
     listLoadingMore: false,
     showMyTabs: false,
     myActiveTab: 'incoming',
-    onChangeMyTab: noopTab,
+    onChangeMyTab: noop,
     incomingTabLabel: 'Обо мне',
     outgoingTabLabel: 'Мои оценки',
     reviewActionsModalVisible: false,
@@ -170,45 +169,6 @@ export default {
             onPressBack: () => log('onPressBack'),
             onPressReviewMore: (id) => log('onPressReviewMore', id),
             onPressReviewReply: (id) => log('onPressReviewReply', id),
-          })}
-        />
-      </View>
-    </WithProviders>
-  ),
-
-  WithHubTabs: () => (
-    <WithProviders>
-      <View style={styles.root}>
-        <ReviewsView
-          {...buildProps({
-            showMyTabs: true,
-            myActiveTab: 'incoming',
-            onChangeMyTab: (t) => log('onChangeMyTab', t),
-          })}
-        />
-      </View>
-    </WithProviders>
-  ),
-
-  OutgoingTabYouLabel: () => (
-    <WithProviders>
-      <View style={styles.root}>
-        <ReviewsView
-          {...buildProps({
-            showMyTabs: true,
-            myActiveTab: 'outgoing',
-            summarySubtitle: 'Оценки продавцам',
-            reviews: [
-              {
-                id: 'o1',
-                authorName: 'Вы',
-                dateText: '10.06.2024',
-                productText: 'Наушники',
-                rating: 5,
-                text: 'Всё супер',
-                listKind: 'outgoing',
-              },
-            ],
           })}
         />
       </View>
