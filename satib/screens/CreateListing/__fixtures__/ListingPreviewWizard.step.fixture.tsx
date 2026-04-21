@@ -72,11 +72,16 @@ const MINIMAL_DRAFT: ListingWizardDraft = {
   characteristics: {},
 };
 
-function Step7FixtureShell(params: { draft: ListingWizardDraft; schema: CategoryAttrDto[] | null }) {
+function Step7FixtureShell(params: {
+  draft: ListingWizardDraft;
+  schema: CategoryAttrDto[] | null;
+  priceContactsMode: 'price' | 'free' | 'exchange';
+}) {
   return (
     <View style={{ flex: 1 }}>
       <ListingPreviewWizard
         draft={params.draft}
+        priceContactsMode={params.priceContactsMode}
         schema={params.schema}
         lang="ru"
         yesLabel="Да"
@@ -92,7 +97,7 @@ function Step7FixtureShell(params: { draft: ListingWizardDraft; schema: Category
 }
 
 export default {
-  FullDraft: () => <Step7FixtureShell draft={FULL_DRAFT} schema={SCHEMA} />,
-  MinimalDraft: () => <Step7FixtureShell draft={MINIMAL_DRAFT} schema={null} />,
+  FullDraft: () => <Step7FixtureShell draft={FULL_DRAFT} schema={SCHEMA} priceContactsMode="price" />,
+  MinimalDraft: () => <Step7FixtureShell draft={MINIMAL_DRAFT} schema={null} priceContactsMode="free" />,
 };
 

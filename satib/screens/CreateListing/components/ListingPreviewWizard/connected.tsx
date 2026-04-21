@@ -42,6 +42,7 @@ export function ListingPreviewWizard(props: ListingPreviewWizardProps) {
         negotiableLabel: props.negotiableLabel,
         exchangeLabel: props.exchangeLabel,
         freeLabel: props.freeLabel,
+        priceContactsMode: props.priceContactsMode,
       }),
     [
       props.currencyCode,
@@ -51,6 +52,7 @@ export function ListingPreviewWizard(props: ListingPreviewWizardProps) {
       props.exchangeLabel,
       props.freeLabel,
       props.noLabel,
+      props.priceContactsMode,
       props.schema,
       props.yesLabel,
     ],
@@ -60,6 +62,7 @@ export function ListingPreviewWizard(props: ListingPreviewWizardProps) {
     () =>
       PreviewCardViewModelBuilder.build({
         draft: props.draft,
+        priceContactsMode: props.priceContactsMode,
         fallback: {
           defaultTitle: i18n._(t`Название объявления`),
           defaultPriceText: i18n._(t`Цена не указана`),
@@ -83,6 +86,7 @@ export function ListingPreviewWizard(props: ListingPreviewWizardProps) {
       props.exchangeLabel,
       props.freeLabel,
       props.negotiableLabel,
+      props.priceContactsMode,
       props.profileSellerName,
       props.profileSellerAvatarUri,
     ],

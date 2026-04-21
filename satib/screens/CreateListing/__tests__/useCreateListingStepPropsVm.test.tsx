@@ -417,11 +417,15 @@ describe('ListingPreviewWizard preview card vm integration', () => {
     realtyHelpLabel: '',
   };
 
-  const renderListingPreview = (draft: ReturnType<typeof createInitialListingWizardDraft>) =>
+  const renderListingPreview = (
+    draft: ReturnType<typeof createInitialListingWizardDraft>,
+    priceContactsMode: 'price' | 'free' | 'exchange' = 'free',
+  ) =>
     render(
       <I18nProvider i18n={i18n}>
         <ListingPreviewWizard
           draft={draft}
+          priceContactsMode={priceContactsMode}
           schema={null}
           lang="ru"
           yesLabel="Да"
@@ -474,6 +478,7 @@ describe('ListingPreviewWizard preview card vm integration', () => {
       <I18nProvider i18n={i18n}>
         <ListingPreviewWizard
           draft={nextDraft}
+          priceContactsMode="price"
           schema={null}
           lang="ru"
           yesLabel="Да"
@@ -513,10 +518,22 @@ describe('ListingPreviewWizard preview card vm integration', () => {
     draft.options.negotiable = false;
     draft.options.exchangePossible = false;
 
-    renderListingPreview(draft);
+    renderListingPreview(draft, 'free');
 
     const props = mockListingPreviewWizardViewSpy.mock.calls.at(-1)?.[0] as any;
     expect(props.vm.priceText).toBe('Бесплатно');
+  });
+
+  it('shows negotiable label on price tab when amount is empty', () => {
+    const draft = createInitialListingWizardDraft();
+    draft.priceAmount = '';
+    draft.options.negotiable = false;
+    draft.options.exchangePossible = false;
+
+    renderListingPreview(draft, 'price');
+
+    const props = mockListingPreviewWizardViewSpy.mock.calls.at(-1)?.[0] as any;
+    expect(props.vm.priceText).toBe('Договорная');
   });
 
   it('uses exchangeLabel in preview when draft.options.exchangePossible is true', () => {
@@ -540,6 +557,7 @@ describe('ListingPreviewWizard preview card vm integration', () => {
       <I18nProvider i18n={i18n}>
         <ListingPreviewWizard
           draft={draft}
+          priceContactsMode="free"
           schema={null}
           lang="ru"
           yesLabel="Да"

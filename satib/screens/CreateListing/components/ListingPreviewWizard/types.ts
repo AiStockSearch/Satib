@@ -1,5 +1,6 @@
 import type { ListingWizardDraft } from '@/features/listing-wizard';
 import type { CategoryAttrDto } from '@/api/categories/categoriesApi';
+import type { PriceContactsWizardMode } from '../PriceContactsWizard/types';
 import type { ListingDetailsUiCopy, ListingSellerModel } from '@/components/Organisms/ListingDetailsContent';
 import type { ListingPreviewDetailsVm } from '@/screens/CreateListing/domain';
 
@@ -54,6 +55,8 @@ export type ListingPreviewWizardHandlers = {
 
 export type ListingPreviewWizardProps = {
   draft: ListingWizardDraft;
+  /** Режим вкладки цены/бесплатно/обмен (шаг 5) — влияет на превью цены. */
+  priceContactsMode: PriceContactsWizardMode;
   schema: CategoryAttrDto[] | null;
   lang: string;
   yesLabel: string;

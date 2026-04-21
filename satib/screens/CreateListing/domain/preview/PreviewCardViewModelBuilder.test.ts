@@ -229,4 +229,25 @@ describe('PreviewCardViewModelBuilder', () => {
 
     expect(vm.priceText).toBe('Договорная');
   });
+
+  it('uses negotiable label on price tab when amount is empty', () => {
+    const draft = createInitialListingWizardDraft();
+    draft.priceAmount = '';
+    draft.options.negotiable = false;
+    draft.options.exchangePossible = false;
+
+    const vm = PreviewCardViewModelBuilder.build({
+      draft,
+      priceContactsMode: 'price',
+      fallback,
+      format: {
+        currencyCode: 'UZS',
+        freeLabel: 'Бесплатно',
+        exchangeLabel: 'Обмен',
+        negotiableLabel: 'Договорная',
+      },
+    });
+
+    expect(vm.priceText).toBe('Договорная');
+  });
 });

@@ -1,6 +1,7 @@
 import type { CategoryAttrDto } from '@/api/categories/categoriesApi';
 import type { ListingCharacteristicModel, ListingImageModel } from '@/components/Organisms/ListingDetailsContent';
 import type { ListingWizardDraft, LocalMediaItemId } from '@/features/listing-wizard';
+import type { PriceContactsWizardMode } from '../components/PriceContactsWizard/types';
 import { formatPriceDisplay } from '@/utils/formatPrice';
 import {
   normalizeCharacteristicsSchema,
@@ -61,11 +62,16 @@ function buildPriceText(params: {
   negotiableLabel: string;
   exchangeLabel: string;
   freeLabel: string;
+  /** Режим вкладки цены на шаге 5: при «цена» и сумме 0/пусто — «договорная», а не «бесплатно». */
+  priceContactsMode?: PriceContactsWizardMode;
 }): string {
-  const { draft, currencyCode, negotiableLabel, exchangeLabel, freeLabel } = params;
+  const { draft, currencyCode, negotiableLabel, exchangeLabel, freeLabel, priceContactsMode } = params;
   if (draft.options.negotiable) return negotiableLabel;
   if (draft.options.exchangePossible) return exchangeLabel;
   const n = parseCompactPriceAmount(draft.priceAmount);
+  if (priceContactsMode === 'price' && (n === null || n === 0)) {
+    return negotiableLabel;
+  }
   if (n == null) return freeLabel;
   return formatPriceDisplay({ priceText: String(n), currencyCode });
 }
@@ -80,8 +86,20 @@ export function draftToPreviewDetailsVm(params: {
   negotiableLabel: string;
   exchangeLabel: string;
   freeLabel: string;
+  priceContactsMode?: PriceContactsWizardMode;
 }): ListingPreviewDetailsVm {
-  const { draft, schema, lang, yesLabel, noLabel, currencyCode, negotiableLabel, exchangeLabel, freeLabel } = params;
+  const {
+    draft,
+    schema,
+    lang,
+    yesLabel,
+    noLabel,
+    currencyCode,
+    negotiableLabel,
+    exchangeLabel,
+    freeLabel,
+    priceContactsMode,
+  } = params;
 
   const lat = draft.location.latitude;
   const lng = draft.location.longitude;
@@ -94,7 +112,14 @@ export function draftToPreviewDetailsVm(params: {
 
   return {
     title: (draft.title ?? '').trim(),
-    priceText: buildPriceText({ draft, currencyCode, negotiableLabel, exchangeLabel, freeLabel }),
+    priceText: buildPriceText({
+      draft,
+      currencyCode,
+      negotiableLabel,
+      exchangeLabel,
+      freeLabel,
+      priceContactsMode,
+    }),
     description: (draft.description ?? '').trim(),
     locationAddressLine: (draft.location.addressLabel ?? '').trim(),
     hasListingCoordinates,

@@ -1,8 +1,11 @@
 import type { ListingWizardDraft } from '@/features/listing-wizard';
+import type { PriceContactsWizardMode } from '@/screens/CreateListing/components/PriceContactsWizard/types';
 import { formatPriceDisplay } from '@/utils/formatPrice';
 
 export type PreviewCardBuildInput = {
   draft: ListingWizardDraft;
+  /** См. draftToPreviewDetailsVm — вкладка «цена» с нулём показывает договорную. */
+  priceContactsMode?: PriceContactsWizardMode;
   fallback: {
     defaultTitle: string;
     defaultPriceText: string;
@@ -37,10 +40,14 @@ function parseCompactPriceAmount(raw: string): number | null {
 function buildPriceText(
   draft: ListingWizardDraft,
   format: PreviewCardBuildInput['format'],
+  priceContactsMode: PriceContactsWizardMode | undefined,
 ): string {
   if (draft.options.negotiable) return format.negotiableLabel;
   if (draft.options.exchangePossible) return format.exchangeLabel;
   const amount = parseCompactPriceAmount(draft.priceAmount);
+  if (priceContactsMode === 'price' && (amount === null || amount === 0)) {
+    return format.negotiableLabel;
+  }
   if (amount == null) return format.freeLabel;
   return formatPriceDisplay({ priceText: String(amount), currencyCode: format.currencyCode });
 }
@@ -67,7 +74,8 @@ function resolveSellerName(input: PreviewCardBuildInput): string {
 export class PreviewCardViewModelBuilder {
   static build(input: PreviewCardBuildInput): PreviewCardViewModel {
     const title = String(input.draft.title ?? '').trim() || input.fallback.defaultTitle;
-    const priceText = buildPriceText(input.draft, input.format) || input.fallback.defaultPriceText;
+    const priceText =
+      buildPriceText(input.draft, input.format, input.priceContactsMode) || input.fallback.defaultPriceText;
     const imageUri = pickDraftImageUri(input.draft) || input.fallback.defaultImageUri;
     const sellerName = resolveSellerName(input);
 

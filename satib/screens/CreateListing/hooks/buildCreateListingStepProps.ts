@@ -230,6 +230,7 @@ export function buildCreateListingStepProps(input: BuildCreateListingStepPropsIn
     },
     step7: {
       draft: draft as never,
+      priceContactsMode: step5Mode,
       schema: (schema as never) ?? null,
       lang: settingsLocale ?? 'ru',
       yesLabel: copy.misc.yesLabel,

@@ -593,6 +593,7 @@ describe('useListingWizardStep1', () => {
       });
     });
     expect(ok).toBe(false);
+    expect(result.current.manualAddressMapSubmitErrorKey).toBe('not_found');
     expect(dispatch).toHaveBeenCalledWith(
       expect.objectContaining({
         type: 'DRAFT_SET_LOCATION',

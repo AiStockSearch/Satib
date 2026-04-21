@@ -170,5 +170,48 @@ describe('draftToPreviewDetailsVm', () => {
 
     expect(vm.priceText).toBe('Бесплатно');
   });
+
+  it('shows negotiable label on price tab when amount is empty or zero', () => {
+    const emptyAmount: ListingWizardDraft = {
+      ...initialListingWizardDraft,
+      options: { ...initialListingWizardDraft.options, exchangePossible: false, negotiable: false },
+      priceAmount: '',
+    };
+
+    expect(
+      draftToPreviewDetailsVm({
+        draft: emptyAmount,
+        schema: [],
+        lang: 'ru',
+        yesLabel: 'Да',
+        noLabel: 'Нет',
+        currencyCode: 'сум',
+        negotiableLabel: 'Договорная',
+        exchangeLabel: 'Обмен',
+        freeLabel: 'Бесплатно',
+        priceContactsMode: 'price',
+      }).priceText,
+    ).toBe('Договорная');
+
+    const zeroAmount: ListingWizardDraft = {
+      ...emptyAmount,
+      priceAmount: '0',
+    };
+
+    expect(
+      draftToPreviewDetailsVm({
+        draft: zeroAmount,
+        schema: [],
+        lang: 'ru',
+        yesLabel: 'Да',
+        noLabel: 'Нет',
+        currencyCode: 'сум',
+        negotiableLabel: 'Договорная',
+        exchangeLabel: 'Обмен',
+        freeLabel: 'Бесплатно',
+        priceContactsMode: 'price',
+      }).priceText,
+    ).toBe('Договорная');
+  });
 });
 
