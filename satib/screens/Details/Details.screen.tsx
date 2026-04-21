@@ -12,6 +12,7 @@ import { AppHeader, type AppHeaderAction } from '@/wrapper/AppHeader';
 import type { DetailsViewProps } from './Details.types';
 
 export const DetailsView = memo(function DetailsView({
+  hideGuestRestrictedActions = false,
   isFavorite,
   vm,
   listingChrome,
@@ -117,6 +118,7 @@ export const DetailsView = memo(function DetailsView({
               hasListingCoordinates={hasListingCoordinates}
               onPressCall={onPressCall}
               onPressChat={onPressChat}
+              showChatAction={!hideGuestRestrictedActions}
               onPressOpenMap={onPressOpenMap}
               description={vm.description}
               isDescriptionExpanded={isDescriptionExpanded}
@@ -135,6 +137,7 @@ export const DetailsView = memo(function DetailsView({
               onPressOpenExistingChat={onPressOpenExistingChat}
               quickQuestions={vm.quickQuestions}
               onSubmitQuestion={onSubmitQuestion}
+              showAskSection={!hideGuestRestrictedActions}
               listingMetaLine={listingMetaLine}
               onPressLeaveReview={onPressLeaveReview}
               similarTitle={listingChrome.similarTitle}

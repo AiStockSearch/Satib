@@ -10,6 +10,7 @@ import { chatsApi } from '@/api/chats';
 import { startChatsRealtime } from '@/api/chats/chatsRealtime';
 import { getSatibServerBaseUrl } from '@/api/config';
 import { useNotificationUnreadCountQuery } from '@/api/notification';
+import { useAuth } from '@/navigation/auth/AuthContext';
 import type { SearchItem, SearchSubmitPayload } from '@/components/Modal/SearchableListModal';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
 
@@ -53,6 +54,7 @@ export type UseChatsControllerResult = {
 };
 
 export function useChatsController({ navigation, copy, screenBg }: UseChatsControllerParams): UseChatsControllerResult {
+  const { isSignedIn } = useAuth();
   const qc = useQueryClient();
   const unreadQuery = useNotificationUnreadCountQuery();
   const { visible: filterVisible, show: showFilter, hide: hideFilter } = useModalVisible();
@@ -91,8 +93,8 @@ export function useChatsController({ navigation, copy, screenBg }: UseChatsContr
   }, [navigation]);
 
   const onPressNotifications = useCallback(() => {
-    navigateToNotificationsFromChatStack(navigation);
-  }, [navigation]);
+    navigateToNotificationsFromChatStack(navigation, { isSignedIn });
+  }, [isSignedIn, navigation]);
 
   const onPressSupport = useCallback(() => {
     navigation.navigate(APP_ROUTER.Help);

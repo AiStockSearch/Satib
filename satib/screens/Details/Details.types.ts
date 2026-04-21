@@ -140,6 +140,7 @@ export type UseDetailsScreenDataResult = {
 };
 
 export type DetailsViewProps = {
+  hideGuestRestrictedActions?: boolean;
   isFavorite: boolean;
   vm: DetailsViewModel;
   sellerPhone?:string;

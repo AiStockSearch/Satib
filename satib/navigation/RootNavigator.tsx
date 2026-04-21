@@ -14,6 +14,7 @@ import { useChatsTabUnreadIndicator } from '@/api/chats';
 import { AppBottomTabs } from '@/components/AppBottomTabs';
 import { useColorScheme } from '@/components/useColorScheme';
 import { useAuth } from '@/navigation/auth/AuthContext';
+import { createAuthGate } from '@/navigation/auth/authGate';
 
 import { APP_ROUTER } from '@/constants/ROUTER';
 import { uiEventBus } from '@/core/events';
@@ -34,6 +35,13 @@ export function RootNavigator() {
   );
   const { isSignedIn, isAuthResolved } = useAuth();
   const unreadChats = useChatsTabUnreadIndicator(isSignedIn);
+  const authGate = createAuthGate({
+    isSignedIn,
+    navigateToAuth: () => {
+      if (!rootNavigationRef.isReady()) return;
+      rootNavigationRef.dispatch(CommonActions.navigate('Auth'));
+    },
+  });
   const [, forceRerender] = useState(0);
 
   const handleStateChange = useCallback(() => {
@@ -66,19 +74,16 @@ export function RootNavigator() {
         onStateChange={handleStateChange}
       >
         <RootStack.Navigator>
-          {isSignedIn ? (
-            <RootStack.Screen
-              name='App'
-              component={SafeAppNavigator}
-              options={{ headerShown: false }}
-            />
-          ) : (
-            <RootStack.Screen
-              name='Auth'
-              component={SafeAuthNavigator}
-              options={{ headerShown: false }}
-            />
-          )}
+          <RootStack.Screen
+            name='App'
+            component={SafeAppNavigator}
+            options={{ headerShown: false }}
+          />
+          <RootStack.Screen
+            name='Auth'
+            component={SafeAuthNavigator}
+            options={{ headerShown: false }}
+          />
 
           <RootStack.Screen
             name='Modal'
@@ -88,12 +93,12 @@ export function RootNavigator() {
         </RootStack.Navigator>
       </NavigationContainer>
 
-      {isSignedIn ? (
-        <AppBottomTabs
-          ref={appBottomTabsRef}
-          activeTab={getActiveAppTabFromRootState()}
-          unreadChats={unreadChats}
-          onCtaPress={() => {
+      <AppBottomTabs
+        ref={appBottomTabsRef}
+        activeTab={getActiveAppTabFromRootState()}
+        unreadChats={unreadChats}
+        onCtaPress={() => {
+          authGate.guardRoute(APP_ROUTER.CreateListing, () => {
             if (!rootNavigationRef.isReady()) return;
             trackCtaPress();
             rootNavigationRef.dispatch(
@@ -101,8 +106,10 @@ export function RootNavigator() {
                 screen: APP_ROUTER.CreateListing,
               })
             );
-          }}
-          onTabPress={(tab) => {
+          });
+        }}
+        onTabPress={(tab) => {
+          authGate.guardRoute(tab, () => {
             if (!rootNavigationRef.isReady()) return;
             trackTabPress(tab);
             // По требованию: повторный тап по активному табу → "переходим на данный стак" (reset к корню).
@@ -120,13 +127,13 @@ export function RootNavigator() {
                 ],
               })
             );
-          }}
-          onTabLongPress={(tab) => {
-            if (!rootNavigationRef.isReady()) return;
-            trackTabLongPress(tab);
-          }}
-        />
-      ) : null}
+          });
+        }}
+        onTabLongPress={(tab) => {
+          if (!rootNavigationRef.isReady()) return;
+          trackTabLongPress(tab);
+        }}
+      />
     </View>
   );
 }

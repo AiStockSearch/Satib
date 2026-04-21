@@ -14,6 +14,7 @@ import { useListingDetailsSharedStyles } from './useListingDetailsSharedStyles';
 type Props = {
   callLabel: string;
   chatLabel: string;
+  showChatAction?: boolean;
   statusTags: string[];
   title: string;
   priceText: string;
@@ -25,6 +26,7 @@ type Props = {
 export const ListingDetailsMainSection = memo(function ListingDetailsMainSection({
   callLabel,
   chatLabel,
+  showChatAction = true,
   statusTags,
   title,
   priceText,
@@ -113,13 +115,15 @@ export const ListingDetailsMainSection = memo(function ListingDetailsMainSection
           disabled={!sellerPhone ? true : false}
           size='s'
         />
-        <CtaButton
-          label={chatLabel}
-          onPress={onPressChat}
-          flex={true}
-          variant='primarySolid'
-          size='s'
-        />
+        {showChatAction ? (
+          <CtaButton
+            label={chatLabel}
+            onPress={onPressChat}
+            flex={true}
+            variant='primarySolid'
+            size='s'
+          />
+        ) : null}
       </View>
     </View>
   );

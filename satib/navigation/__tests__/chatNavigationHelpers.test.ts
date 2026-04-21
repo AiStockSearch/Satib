@@ -2,14 +2,28 @@ import { APP_ROUTER } from '@/constants/ROUTER';
 
 import { navigateToDetailsFromChatDialog } from '../navigate/navigateToDetailsFromChatDialog';
 import { navigateToNestedChatDialog } from '../navigate/navigateToNestedChatDialog';
+import { navigateToNestedReviews } from '../navigate/navigateToNestedReviews';
 
 const mockRootNavigate = jest.fn();
 const mockRootIsReady = jest.fn();
+const mockRootDispatch = jest.fn();
+const mockCommonNavigate = jest.fn((name: unknown, params?: unknown) => ({
+  type: 'NAVIGATE',
+  name,
+  params,
+}));
 
-jest.mock('../navigationRef', () => ({
+jest.mock('@react-navigation/native', () => ({
+  CommonActions: {
+    navigate: (...args: unknown[]) => mockCommonNavigate(...args),
+  },
+}));
+
+jest.mock('../addons/navigationRef', () => ({
   rootNavigationRef: {
     navigate: (...args: unknown[]) => mockRootNavigate(...args),
     isReady: () => mockRootIsReady(),
+    dispatch: (...args: unknown[]) => mockRootDispatch(...args),
   },
 }));
 
@@ -53,6 +67,52 @@ describe('chat navigation helpers', () => {
       },
     });
     expect(fallbackNavigate).not.toHaveBeenCalled();
+  });
+
+  it('redirects guest to Auth for nested ChatDialog helper', () => {
+    mockRootIsReady.mockReturnValue(true);
+    const fallbackNavigate = jest.fn();
+    const fallbackDispatch = jest.fn();
+
+    navigateToNestedChatDialog(
+      { navigate: fallbackNavigate, dispatch: fallbackDispatch } as any,
+      { chatId: 'c-1', title: 'Chat' },
+      { isSignedIn: false }
+    );
+
+    expect(mockCommonNavigate).toHaveBeenCalledWith('Auth');
+    expect(mockRootDispatch).toHaveBeenCalledWith({
+      type: 'NAVIGATE',
+      name: 'Auth',
+      params: undefined,
+    });
+    expect(mockRootNavigate).not.toHaveBeenCalledWith(
+      'App',
+      expect.objectContaining({ screen: APP_ROUTER.Chats })
+    );
+  });
+
+  it('redirects guest to Auth for nested Reviews helper', () => {
+    mockRootIsReady.mockReturnValue(true);
+    const fallbackNavigate = jest.fn();
+    const fallbackDispatch = jest.fn();
+
+    navigateToNestedReviews(
+      { navigate: fallbackNavigate, dispatch: fallbackDispatch } as any,
+      { mode: 'seller', sellerId: 's1', sellerName: 'Seller' },
+      { isSignedIn: false }
+    );
+
+    expect(mockCommonNavigate).toHaveBeenCalledWith('Auth');
+    expect(mockRootDispatch).toHaveBeenCalledWith({
+      type: 'NAVIGATE',
+      name: 'Auth',
+      params: undefined,
+    });
+    expect(mockRootNavigate).not.toHaveBeenCalledWith(
+      'App',
+      expect.objectContaining({ screen: APP_ROUTER.Profile })
+    );
   });
 });
 

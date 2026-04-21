@@ -8,10 +8,19 @@ export type ChatStackNavigationForNotifications = Pick<NativeStackNavigationProp
 type AppNavigation = NativeStackNavigationProp<AppStackParamList>;
 type GetParent = () => AppNavigation | undefined | null;
 
-export function navigateToNotificationsFromChatStack(navigation: ChatStackNavigationForNotifications): void;
-export function navigateToNotificationsFromChatStack(getParent: GetParent): void;
-export function navigateToNotificationsFromChatStack(arg: ChatStackNavigationForNotifications | GetParent): void {
+export function navigateToNotificationsFromChatStack(
+  navigation: ChatStackNavigationForNotifications,
+  options?: { isSignedIn?: boolean }
+): void;
+export function navigateToNotificationsFromChatStack(
+  getParent: GetParent,
+  options?: { isSignedIn?: boolean }
+): void;
+export function navigateToNotificationsFromChatStack(
+  arg: ChatStackNavigationForNotifications | GetParent,
+  options?: { isSignedIn?: boolean }
+): void {
   const parent = typeof arg === 'function' ? arg() : arg.getParent<AppNavigation>();
-  if (parent) navigateToNotifications(parent.navigate);
+  if (parent) navigateToNotifications(parent.navigate, options);
 }
 

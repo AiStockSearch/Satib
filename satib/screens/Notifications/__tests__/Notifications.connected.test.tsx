@@ -37,6 +37,7 @@ jest.mock('@/components/Modal/ActionModal', () => ({
 const mockCanGoBack = jest.fn();
 const mockGoBack = jest.fn();
 const mockNavigate = jest.fn();
+let mockIsSignedIn = true;
 
 jest.mock('@react-navigation/native', () => {
   const React = require('react');
@@ -53,6 +54,15 @@ jest.mock('@react-navigation/native', () => {
     },
   };
 });
+
+jest.mock('@/navigation/auth/AuthContext', () => ({
+  useAuth: () => ({
+    isSignedIn: mockIsSignedIn,
+    isAuthResolved: true,
+    signIn: jest.fn(),
+    signOut: jest.fn(),
+  }),
+}));
 
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, right: 0, bottom: 7, left: 0 }),
@@ -94,6 +104,7 @@ describe('Notifications.connected', () => {
     mockApplyNotificationActionResolution.mockClear();
     capturedProps = undefined;
     capturedActionModalProps = undefined;
+    mockIsSignedIn = true;
 
     jest.useFakeTimers();
     jest.setSystemTime(new Date('2026-03-25T10:00:00.000Z'));
@@ -304,7 +315,8 @@ describe('Notifications.connected', () => {
     });
 
     expect(mockApplyNotificationActionResolution).toHaveBeenCalledWith(
-      expect.objectContaining({ kind: 'navigate', payload: expect.objectContaining({ screen: 'Notifications' }) })
+      expect.objectContaining({ kind: 'navigate', payload: expect.objectContaining({ screen: 'Notifications' }) }),
+      { isSignedIn: true }
     );
   });
 });

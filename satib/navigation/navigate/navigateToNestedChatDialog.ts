@@ -1,8 +1,10 @@
 import type { NavigationProp } from '@react-navigation/native';
+import { CommonActions } from '@react-navigation/native';
 
 import { APP_ROUTER } from '@/constants/ROUTER';
 
 import { rootNavigationRef } from '@/navigation/addons/navigationRef';
+import { createAuthGate } from '@/navigation/auth/authGate';
 
 import type { AppStackParamList, RootStackParamList } from '../types';
 
@@ -21,8 +23,25 @@ export type OpenChatDialogParams = {
  */
 export function navigateToNestedChatDialog(
   navigation: NavigationProp<AppStackParamList>,
-  params: OpenChatDialogParams
+  params: OpenChatDialogParams,
+  options?: { isSignedIn?: boolean }
 ): void {
+  const authGate = createAuthGate({
+    isSignedIn: options?.isSignedIn !== false,
+    navigateToAuth: () => {
+      if (!rootNavigationRef.isReady()) {
+        navigation.dispatch(CommonActions.navigate('Auth'));
+        return;
+      }
+      rootNavigationRef.dispatch(CommonActions.navigate('Auth'));
+    },
+  });
+  let handled = false;
+  authGate.guardRoute(APP_ROUTER.Chats, () => {
+    handled = true;
+  });
+  if (!handled) return;
+
   if (rootNavigationRef.isReady()) {
     const appParams: RootStackParamList['App'] = {
       screen: APP_ROUTER.Chats,

@@ -2,11 +2,14 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { Alert } from 'react-native';
 import { useLingui } from '@lingui/react';
+import { CommonActions } from '@react-navigation/native';
 
 import { useEventBusListener } from '@/core/react/AppCoreProvider';
 import { useFamous } from '@/core/react/contexts/FamousContext';
 import { useFavoriteCommands } from '@/features/favorites';
 import { APP_ROUTER } from '@/constants/ROUTER';
+import { useAuth } from '@/navigation/auth/AuthContext';
+import { createAuthGate } from '@/navigation/auth/authGate';
 import { useListingShare } from '@/hooks/useListingShare';
 import { StatusModal } from '@/components/Modal/StatusModal';
 import type { AppStackParamList } from '@/navigation/types';
@@ -32,6 +35,13 @@ type Props = NativeStackScreenProps<AppStackParamList, 'Details'>;
 
 export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: Props) {
   const { i18n } = useLingui();
+  const { isSignedIn } = useAuth();
+  const authGate = createAuthGate({
+    isSignedIn,
+    navigateToAuth: () => {
+      navigation.dispatch(CommonActions.navigate('Auth'));
+    },
+  });
   const { itemId, title, priceHint } = route.params;
   const safeItemId = itemId.trim();
   React.useEffect(() => {
@@ -190,7 +200,11 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
       forbidden403: hooksCopy.askSeller.forbidden403,
     },
     onOpenChat: (chatId, title) => {
-      navigateToNestedChatDialog(navigation, { chatId, title, listingId: safeItemId });
+      navigateToNestedChatDialog(
+        navigation,
+        { chatId, title, listingId: safeItemId },
+        { isSignedIn }
+      );
     },
     onShowError: (title, message) => {
       Alert.alert(title, message);
@@ -255,7 +269,7 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
       navigation.push(APP_ROUTER.Details, { itemId: id, priceHint: undefined });
     },
     onOpenChatDialog: ({ chatId, title, listingId }) => {
-      navigateToNestedChatDialog(navigation, { chatId, title, listingId });
+      navigateToNestedChatDialog(navigation, { chatId, title, listingId }, { isSignedIn });
     },
     onOpenMapPickerBrowse: ({
       lat,
@@ -274,23 +288,31 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
       });
     },
     onOpenSellerReviews: ({ sellerId, sellerName, adId, adTitle }) => {
-      navigateToNestedReviews(navigation, {
-        mode: 'seller',
-        sellerId,
-        sellerName,
-        adId,
-        adTitle,
-      });
+      navigateToNestedReviews(
+        navigation,
+        {
+          mode: 'seller',
+          sellerId,
+          sellerName,
+          adId,
+          adTitle,
+        },
+        { isSignedIn }
+      );
     },
     onOpenLeaveReview: ({ sellerId, sellerName, adId, adTitle }) => {
-      navigateToNestedReviews(navigation, {
-        mode: 'seller',
-        sellerId,
-        sellerName,
-        adId,
-        adTitle,
-        openCreateReview: true,
-      });
+      navigateToNestedReviews(
+        navigation,
+        {
+          mode: 'seller',
+          sellerId,
+          sellerName,
+          adId,
+          adTitle,
+          openCreateReview: true,
+        },
+        { isSignedIn }
+      );
     },
     onPressSeller: () => {
       Alert.alert(hooksCopy.sellerProfileStubTitle, hooksCopy.sellerProfileStubMessage);
@@ -345,14 +367,32 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
       itemId: safeItemId,
     });
     const title = (vm.title ?? '').trim() || vm.seller.name;
-    navigateToNestedChatDialog(navigation, { chatId: id, title, listingId: safeItemId });
-  }, [existingChat.existingChatId, navigation, safeItemId, vm.seller.name, vm.title]);
+    navigateToNestedChatDialog(
+      navigation,
+      { chatId: id, title, listingId: safeItemId },
+      { isSignedIn }
+    );
+  }, [existingChat.existingChatId, isSignedIn, navigation, safeItemId, vm.seller.name, vm.title]);
+
+  const onPressChatGuarded = useCallback(() => {
+    authGate.guardRoute(APP_ROUTER.Chats, handlers.onPressChat);
+  }, [authGate, handlers.onPressChat]);
+
+  const onSubmitQuestionGuarded = useCallback(
+    (message: string, options?: Parameters<typeof askSeller.onSubmitQuestion>[1]) => {
+      authGate.guardRoute(APP_ROUTER.Chats, () => {
+        void askSeller.onSubmitQuestion(message, options);
+      });
+    },
+    [askSeller, authGate]
+  );
 
   if (safeItemId.length === 0) return null;
 
   return (
     <>
       <DetailsView
+        hideGuestRestrictedActions={!isSignedIn}
         isFavorite={isFavorite}
         vm={vmWithSimilarFavorites}
         listingChrome={listingChrome}
@@ -371,7 +411,7 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
         onPressShare={handlers.onPressShare}
         onPressFavorite={onPressFavorite}
         onPressCall={handlers.onPressCall}
-        onPressChat={handlers.onPressChat}
+        onPressChat={onPressChatGuarded}
         onPressOpenMap={handlers.onPressOpenMap}
         onPressSeller={handlers.onPressSeller}
         onPressSellerReviews={handlers.onPressSellerReviews}
@@ -383,7 +423,7 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
         onPressLeaveReview={handlers.onPressLeaveReview}
         onPressSimilarItem={handlers.onPressSimilarItem}
         onToggleSimilarFavorite={onToggleSimilarFavorite}
-        onSubmitQuestion={askSeller.onSubmitQuestion}
+        onSubmitQuestion={onSubmitQuestionGuarded}
         onActiveImageChange={ui.setActiveImageIndex}
         existingChatPreview={existingChatPreview}
         onPressOpenExistingChat={onPressOpenExistingChat}

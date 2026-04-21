@@ -26,12 +26,14 @@ import {
 } from './hooks';
 import { buildHomePerfEvent } from './perf/homePerfEvents';
 import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
+import { useAuth } from '@/navigation/auth/AuthContext';
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'HomeFeed'>;
 
 function HomeScreenBase({ navigation, route }: Props) {
   void route;
   const appNavigation = useNavigation<NavigationProp<AppStackParamList>>();
+  const { isSignedIn } = useAuth();
 
   const perfRunIdRef = React.useRef(`home-run-${Date.now()}`);
   const perfSessionIdRef = React.useRef(`home-session-${Date.now()}`);
@@ -107,7 +109,8 @@ function HomeScreenBase({ navigation, route }: Props) {
   // хендлеры нажатий
   const { onPressItem, onPressCategory, onPressNotifications } = useHomeNavigationHandlers(
     navigation,
-    appNavigation
+    appNavigation,
+    { isSignedIn }
   );
 
   // действия в правой части хедера
@@ -126,8 +129,8 @@ function HomeScreenBase({ navigation, route }: Props) {
   }, [appNavigation]);
 
   const onNavigateToNotifications = React.useCallback(() => {
-    navigateToNotifications(appNavigation);
-  }, [appNavigation]);
+    navigateToNotifications(appNavigation, { isSignedIn });
+  }, [appNavigation, isSignedIn]);
 
   const pushPrompt = useHomeNotificationPushPrompt({
     copy: customText.pushPromptCopy,

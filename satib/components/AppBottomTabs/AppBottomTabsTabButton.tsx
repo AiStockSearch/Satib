@@ -3,7 +3,8 @@ import React, { memo, useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useLingui } from '@lingui/react';
 
-import { ms, s } from '@/utils/scale';
+import { ms, s } from '@/utils/scale';  
+import { colors as colorsConstants } from '@/constants/Colors';
 
 import type { Palette } from './AppBottomTabs.palette';
 import type { AppBottomTabsIconBadge } from './AppBottomTabs.types';
@@ -41,10 +42,10 @@ export const AppBottomTabsTabButton = memo(function AppBottomTabsTabButton({
     () =>
       isActive
         ? StyleSheet.create({
-            wash: { backgroundColor: palette.activeBg },
+            wash: { backgroundColor: colorsConstants.external.text },
           }).wash
         : undefined,
-    [isActive, palette.activeBg]
+    [isActive]
   );
 
   const badgeRingStyle = useMemo(

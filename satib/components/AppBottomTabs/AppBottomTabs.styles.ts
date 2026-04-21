@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 
 import { ms, s, vs } from '@/utils/scale';
-
+import { colors as colorsConstants } from '@/constants/Colors';
 export const TAB_BAR_HEIGHT = vs(40);
 
 /**

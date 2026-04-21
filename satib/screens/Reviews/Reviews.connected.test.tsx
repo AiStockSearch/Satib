@@ -20,14 +20,19 @@ jest.mock('./Reviews.screen', () => ({
 const mockCanGoBack = jest.fn();
 const mockGoBack = jest.fn();
 const mockNavigate = jest.fn();
+const mockDispatch = jest.fn();
 
 let mockRouteParams: Record<string, unknown> | undefined;
 
 jest.mock('@react-navigation/native', () => ({
+  CommonActions: {
+    navigate: jest.fn((name: unknown, params?: unknown) => ({ type: 'NAVIGATE', name, params })),
+  },
   useNavigation: () => ({
     canGoBack: mockCanGoBack,
     goBack: mockGoBack,
     navigate: mockNavigate,
+    dispatch: mockDispatch,
   }),
   useRoute: () => ({
     get params() {
@@ -37,9 +42,19 @@ jest.mock('@react-navigation/native', () => ({
 }));
 
 let mockUserMe: { data?: { id?: string; averageRating?: number | null }; isSuccess: boolean };
+let mockIsSignedIn = true;
 
 jest.mock('@/api/users', () => ({
   useUserMeQuery: () => mockUserMe,
+}));
+
+jest.mock('@/navigation/auth/AuthContext', () => ({
+  useAuth: () => ({
+    isSignedIn: mockIsSignedIn,
+    isAuthResolved: true,
+    signIn: jest.fn(),
+    signOut: jest.fn(),
+  }),
 }));
 
 jest.mock('@/api/reviews', () => ({
@@ -77,6 +92,7 @@ describe('Reviews.connected', () => {
     capturedProps = undefined;
     mockRouteParams = undefined;
     mockUserMe = { data: undefined, isSuccess: false };
+    mockIsSignedIn = true;
   });
 
   it('passes view data', async () => {
@@ -172,6 +188,29 @@ describe('Reviews.connected', () => {
     await waitFor(() => {
       expect(capturedProps.myActiveTab).toBe('outgoing');
       expect(capturedProps.canReplyToReviews).toBe(false);
+    });
+  });
+
+  it('guest create review action redirects to Auth', async () => {
+    mockCanGoBack.mockReturnValue(true);
+    mockIsSignedIn = false;
+    mockRouteParams = {
+      mode: 'seller',
+      sellerId: 'seller-99',
+      sellerName: 'Продавец',
+      adId: 'ad-1',
+      adTitle: 'Товар',
+    };
+
+    renderReviews();
+    await waitFor(() => expect(capturedProps).toBeDefined());
+
+    capturedProps.onPressCreateReview();
+
+    expect(mockDispatch).toHaveBeenCalledWith({
+      type: 'NAVIGATE',
+      name: 'Auth',
+      params: undefined,
     });
   });
 });

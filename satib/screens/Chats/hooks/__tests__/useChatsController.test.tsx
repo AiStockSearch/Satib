@@ -27,6 +27,8 @@ const navigation = {
 } as any as import('@react-navigation/native-stack').NativeStackNavigationProp<ChatStackParamList>;
 
 const mockGetChats = jest.fn<Promise<ChatListItemDto[]>, [any]>();
+const mockNavigateToNotificationsFromChatStack = jest.fn();
+let mockIsSignedIn = true;
 
 jest.mock('@/api/chats', () => {
   const actual = jest.requireActual('@/api/chats');
@@ -42,6 +44,20 @@ jest.mock('@/api/chats/chatsRealtime', () => ({
 
 jest.mock('@/api/notification', () => ({
   useNotificationUnreadCountQuery: () => ({ data: { count: 0 } }),
+}));
+
+jest.mock('@/navigation/auth/AuthContext', () => ({
+  useAuth: () => ({
+    isSignedIn: mockIsSignedIn,
+    isAuthResolved: true,
+    signIn: jest.fn(),
+    signOut: jest.fn(),
+  }),
+}));
+
+jest.mock('@/navigation/navigate/navigateToNotificationsFromChatStack', () => ({
+  navigateToNotificationsFromChatStack: (...args: unknown[]) =>
+    mockNavigateToNotificationsFromChatStack(...args),
 }));
 
 const copy: ChatsCopy = {
@@ -79,6 +95,7 @@ function wrapper({ children }: { children: React.ReactNode }) {
 describe('useChatsController', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    mockIsSignedIn = true;
     jest.spyOn(usersApi, 'getUserById').mockImplementation(async (id: string) => ({
       id,
       phone: '+998',
@@ -162,6 +179,24 @@ describe('useChatsController', () => {
       APP_ROUTER.ChatDialog,
       expect.objectContaining({ chatId: '1' })
     );
+  });
+
+  it('passes auth state to notifications helper from chats header', async () => {
+    mockIsSignedIn = false;
+    const { result } = renderHook(
+      () => useChatsController({ navigation, copy, screenBg: '#fff' }),
+      { wrapper }
+    );
+
+    await waitFor(() => expect(result.current.viewProps).toBeDefined());
+
+    act(() => {
+      result.current.viewProps.onPressNotifications();
+    });
+
+    expect(mockNavigateToNotificationsFromChatStack).toHaveBeenCalledWith(navigation, {
+      isSignedIn: false,
+    });
   });
 });
 

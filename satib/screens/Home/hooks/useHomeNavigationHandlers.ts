@@ -12,8 +12,15 @@ import type { HomeCategory, HomeSectionItem } from '../Home.types';
 
 type HomeNavigation = NativeStackNavigationProp<HomeStackParamList, 'HomeFeed'>;
 type AppNavigation = NavigationProp<AppStackParamList>;
+type UseHomeNavigationHandlersOptions = {
+  isSignedIn?: boolean;
+};
 
-export function useHomeNavigationHandlers(homeNavigation: Pick<HomeNavigation, 'push'>, appNavigation: AppNavigation) {
+export function useHomeNavigationHandlers(
+  homeNavigation: Pick<HomeNavigation, 'push'>,
+  appNavigation: AppNavigation,
+  options?: UseHomeNavigationHandlersOptions
+) {
   const onPressItem = useCallback(
     (item: HomeSectionItem) => {
       navigateToAppDetails(
@@ -39,8 +46,8 @@ export function useHomeNavigationHandlers(homeNavigation: Pick<HomeNavigation, '
   );
 
   const onPressNotifications = useCallback(() => {
-    navigateToNotifications(appNavigation);
-  }, [appNavigation]);
+    navigateToNotifications(appNavigation, { isSignedIn: options?.isSignedIn });
+  }, [appNavigation, options?.isSignedIn]);
 
   return {
     onPressItem,

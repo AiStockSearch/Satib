@@ -5,6 +5,7 @@ import type { RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { I18n } from '@lingui/core';
 import { t } from '@lingui/macro';
+import { CommonActions } from '@react-navigation/native';
 
 import { reviewsApi } from '@/api/reviews';
 import { useUserMeQuery } from '@/api/users';
@@ -12,6 +13,9 @@ import type { CreateReviewReportBody, ReviewDto, ReviewPublicDto } from '@/api/r
 import type { ReviewReportPayload } from '@/components/Modal';
 import type { ReviewActionItem } from '@/components/Modal/ReviewActionsModal/ReviewActionsModal.types';
 import type { AppStackParamList } from '@/navigation/types';
+import { useAuth } from '@/navigation/auth/AuthContext';
+import { createAuthGate } from '@/navigation/auth/authGate';
+import { REVIEWS_ACTIONS } from '@/navigation/auth/accessPolicy';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
 
 import { flattenReviewPages, useIncomingReviewsInfinite, useOutgoingReviewsInfinite } from '../data/useReviewsInfiniteQueries';
@@ -43,6 +47,13 @@ export function useReviewsHubFlow({
   route,
   queryClient,
 }: UseReviewsHubFlowArgs): ReviewsViewProps {
+  const { isSignedIn } = useAuth();
+  const authGate = createAuthGate({
+    isSignedIn,
+    navigateToAuth: () => {
+      navigation.dispatch(CommonActions.navigate('Auth'));
+    },
+  });
   const { visible: reviewActionsModalVisible, show: showReviewActionsModal, hide: hideReviewActionsModal } = useModalVisible();
   const { visible: reviewReportModalVisible, show: showReviewReportModal, hide: hideReviewReportModal } = useModalVisible();
   const { visible: reviewReplyModalVisible, show: showReviewReplyModal, hide: hideReviewReplyModal } = useModalVisible();
@@ -331,18 +342,22 @@ export function useReviewsHubFlow({
 
   const onPressReviewMore = useCallback(
     (reviewId: string) => {
-      setSelectedReviewId(reviewId);
-      showReviewActionsModal();
+      authGate.guardAction(REVIEWS_ACTIONS.ReportReview, () => {
+        setSelectedReviewId(reviewId);
+        showReviewActionsModal();
+      });
     },
-    [showReviewActionsModal]
+    [authGate, showReviewActionsModal]
   );
 
   const onPressReviewReply = useCallback(
     (reviewId: string) => {
-      setSelectedReviewId(reviewId);
-      showReviewReplyModal();
+      authGate.guardAction(REVIEWS_ACTIONS.ReplyToReview, () => {
+        setSelectedReviewId(reviewId);
+        showReviewReplyModal();
+      });
     },
-    [showReviewReplyModal]
+    [authGate, showReviewReplyModal]
   );
 
   const selectedReviewDto = useMemo<ReviewPublicDto | null>(() => {
@@ -462,23 +477,31 @@ export function useReviewsHubFlow({
         return;
       }
       if (actionId === 'reply') {
-        hideReviewActionsModal();
-        showReviewReplyModal();
+        authGate.guardAction(REVIEWS_ACTIONS.ReplyToReview, () => {
+          hideReviewActionsModal();
+          showReviewReplyModal();
+        });
         return;
       }
       if (actionId === 'report') {
-        hideReviewActionsModal();
-        showReviewReportModal();
+        authGate.guardAction(REVIEWS_ACTIONS.ReportReview, () => {
+          hideReviewActionsModal();
+          showReviewReportModal();
+        });
         return;
       }
       if (actionId === 'delete-review' && id && isMyBuyerReview) {
-        hideReviewActionsModal();
-        setDeleteConfirm({ kind: 'review', id });
+        authGate.guardAction(REVIEWS_ACTIONS.DeleteReview, () => {
+          hideReviewActionsModal();
+          setDeleteConfirm({ kind: 'review', id });
+        });
         return;
       }
       if (actionId === 'delete-reply' && id && canDeleteMyReply) {
-        hideReviewActionsModal();
-        setDeleteConfirm({ kind: 'reply', id });
+        authGate.guardAction(REVIEWS_ACTIONS.DeleteReview, () => {
+          hideReviewActionsModal();
+          setDeleteConfirm({ kind: 'reply', id });
+        });
         return;
       }
       hideReviewActionsModal();
@@ -488,6 +511,7 @@ export function useReviewsHubFlow({
       hideReviewActionsModal,
       showReviewReplyModal,
       showReviewReportModal,
+      authGate,
       i18n,
       i18n.locale,
       isMyBuyerReview,
@@ -512,6 +536,10 @@ export function useReviewsHubFlow({
 
   const onSubmitReviewReport = useCallback(
     (payload: ReviewReportPayload) => {
+      if (!isSignedIn) {
+        authGate.redirectToAuth();
+        return;
+      }
       const id = selectedReviewId;
       if (hasLiveListData && id) {
         reportMutation.mutate({ reviewId: id, body: buildReviewReportRequestBody(payload, reportReasons) });
@@ -522,7 +550,7 @@ export function useReviewsHubFlow({
       setReviewReportComment('');
       setSelectedReviewId(null);
     },
-    [hasLiveListData, selectedReviewId, reportMutation, hideReviewReportModal, reportReasons]
+    [authGate, hasLiveListData, hideReviewReportModal, isSignedIn, reportMutation, reportReasons, selectedReviewId]
   );
 
   const onCancelReviewReport = useCallback(() => {
@@ -530,6 +558,10 @@ export function useReviewsHubFlow({
   }, [hideReviewReportModal]);
 
   const onSubmitReviewReply = useCallback(() => {
+    if (!isSignedIn) {
+      authGate.redirectToAuth();
+      return;
+    }
     const id = selectedReviewId;
     const text = reviewReplyText.trim();
     if (hasLiveListData && id && text.length > 0 && isMySellerContext) {
@@ -539,11 +571,22 @@ export function useReviewsHubFlow({
     hideReviewReplyModal();
     setReviewReplyText('');
     setSelectedReviewId(null);
-  }, [hasLiveListData, selectedReviewId, reviewReplyText, isMySellerContext, replyMutation, hideReviewReplyModal]);
+  }, [
+    authGate,
+    hasLiveListData,
+    hideReviewReplyModal,
+    isMySellerContext,
+    isSignedIn,
+    replyMutation,
+    reviewReplyText,
+    selectedReviewId,
+  ]);
 
   const onPressCreateReview = useCallback(() => {
-    showCreateReviewModal();
-  }, [showCreateReviewModal]);
+    authGate.guardAction(REVIEWS_ACTIONS.CreateReview, () => {
+      showCreateReviewModal();
+    });
+  }, [authGate, showCreateReviewModal]);
 
   const onCloseCreateReviewModal = useCallback(() => {
     hideCreateReviewModal();
@@ -552,6 +595,10 @@ export function useReviewsHubFlow({
   }, [hideCreateReviewModal]);
 
   const onSubmitCreateReview = useCallback(() => {
+    if (!isSignedIn) {
+      authGate.redirectToAuth();
+      return;
+    }
     const text = createReviewComment.trim();
     if (adIdFromRoute.length === 0 || text.length === 0 || createReviewRating < 1) return;
     createReviewMutation.mutate({
@@ -559,7 +606,7 @@ export function useReviewsHubFlow({
       rating: createReviewRating,
       comment: text,
     });
-  }, [adIdFromRoute, createReviewComment, createReviewRating, createReviewMutation]);
+  }, [adIdFromRoute, authGate, createReviewComment, createReviewMutation, createReviewRating, isSignedIn]);
 
   const onChangeMyTab = useCallback(
     (tab: ReviewsMyTabId) => {

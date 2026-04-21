@@ -27,9 +27,11 @@ jest.mock('@/components/useColorScheme', () => ({
   useColorScheme: () => 'light',
 }));
 
+let mockIsSignedIn = true;
+
 jest.mock('@/navigation/auth/AuthContext', () => ({
   useAuth: () => ({
-    isSignedIn: true,
+    isSignedIn: mockIsSignedIn,
     isAuthResolved: true,
     signIn: jest.fn(),
     signOut: jest.fn(),
@@ -48,7 +50,7 @@ jest.mock('@/utils/bottomTabsAnalytics', () => ({
   trackTabLongPress: (...args: unknown[]) => mockTrackTabLongPress(...args),
 }));
 
-jest.mock('./navigationRef', () => ({
+jest.mock('./addons/navigationRef', () => ({
   rootNavigationRef: {
     isReady: jest.fn(() => true),
     getRootState: jest.fn(() => ({
@@ -74,16 +76,10 @@ jest.mock('../components/AppBottomTabs/bottomTabsRef', () => ({
   },
 }));
 
-jest.mock('./AppNavigator', () => ({
-  AppNavigator: () => null,
-}));
-
-jest.mock('./AuthNavigator', () => ({
-  AuthNavigator: () => null,
-}));
-
-jest.mock('@/screens/ModalScreen', () => ({
-  ModalScreen: () => null,
+jest.mock('./addons/SafeDetailsScreen', () => ({
+  SafeAppNavigator: () => null,
+  SafeAuthNavigator: () => null,
+  SafeModalScreen: () => null,
 }));
 
 jest.mock('@/components/AppBottomTabs', () => ({
@@ -134,6 +130,15 @@ jest.mock('@react-navigation/native', () => {
   };
 });
 
+jest.mock('@react-navigation/native-stack', () => {
+  return {
+    createNativeStackNavigator: () => ({
+      Navigator: ({ children }: { children: React.ReactNode }) => children,
+      Screen: () => null,
+    }),
+  };
+});
+
 jest.mock('@react-navigation/stack', () => {
   return {
     createStackNavigator: () => ({
@@ -146,6 +151,7 @@ jest.mock('@react-navigation/stack', () => {
 describe('RootNavigator (bottom tabs integration)', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    mockIsSignedIn = true;
     (rootNavigationRef.isReady as jest.Mock).mockReturnValue(true);
   });
 
@@ -183,6 +189,40 @@ describe('RootNavigator (bottom tabs integration)', () => {
       params: { screen: 'CreateListing' },
     });
     expect(mockTrackCtaPress).toHaveBeenCalled();
+  });
+
+  it('гость при тапе по защищенному табу уходит на Auth', () => {
+    mockIsSignedIn = false;
+    const { dispatch } = rootNavigationRef;
+    const navigateMock = CommonActions.navigate as jest.Mock;
+
+    const { getByTestId } = render(<RootNavigator />);
+    fireEvent.press(getByTestId('bottom-tab-Favorites'));
+
+    expect(navigateMock).toHaveBeenCalledWith('Auth');
+    expect(dispatch).toHaveBeenCalledWith({
+      type: 'NAVIGATE',
+      name: 'Auth',
+      params: undefined,
+    });
+    expect(mockTrackTabPress).not.toHaveBeenCalled();
+  });
+
+  it('гость при тапе по CTA уходит на Auth', () => {
+    mockIsSignedIn = false;
+    const { dispatch } = rootNavigationRef;
+    const navigateMock = CommonActions.navigate as jest.Mock;
+
+    const { getByTestId } = render(<RootNavigator />);
+    fireEvent.press(getByTestId('bottom-tab-cta'));
+
+    expect(navigateMock).toHaveBeenCalledWith('Auth');
+    expect(dispatch).toHaveBeenCalledWith({
+      type: 'NAVIGATE',
+      name: 'Auth',
+      params: undefined,
+    });
+    expect(mockTrackCtaPress).not.toHaveBeenCalled();
   });
 
   it('если rootNavigationRef.isReady() = false, то dispatch не вызывается', () => {

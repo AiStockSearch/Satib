@@ -49,6 +49,7 @@ const ListingDetailsContentBase = memo(function ListingDetailsContent({
   hasListingCoordinates,
   onPressCall,
   onPressChat,
+  showChatAction = true,
   onPressOpenMap,
   onPressEditLocation,
   description,
@@ -71,6 +72,7 @@ const ListingDetailsContentBase = memo(function ListingDetailsContent({
   onPressOpenExistingChat,
   quickQuestions,
   onSubmitQuestion,
+  showAskSection = true,
   listingMetaLine,
   onPressLeaveReview,
   askReadOnlyHint,
@@ -96,7 +98,7 @@ const ListingDetailsContentBase = memo(function ListingDetailsContent({
     { key: 'description', data: ['description'] },
     { key: 'characteristics', data: ['characteristics'] },
     { key: 'seller', data: ['seller'] },
-    { key: 'ask', data: ['ask'] },
+    ...(showAskSection ? ([{ key: 'ask', data: ['ask'] }] as const) : []),
     { key: 'similar', data: ['similar'] },
   ];
 
@@ -136,6 +138,7 @@ const ListingDetailsContentBase = memo(function ListingDetailsContent({
               priceText={priceText}
               onPressCall={onPressCall}
               onPressChat={onPressChat}
+              showChatAction={showChatAction}
             />
           );
         case 'location':
@@ -282,6 +285,7 @@ const ListingDetailsContentBase = memo(function ListingDetailsContent({
     onPressAllCharacteristics,
     onPressCall,
     onPressChat,
+    showChatAction,
     onPressDescriptionImage,
     onPressEditCharacteristics,
     onPressEditDescription,
@@ -297,6 +301,7 @@ const ListingDetailsContentBase = memo(function ListingDetailsContent({
     similarFavoriteAddA11yLabel,
     similarFavoriteRemoveA11yLabel,
     onSubmitQuestion,
+    showAskSection,
     onToggleDescription,
     openExistingChatLabel,
     priceText,

@@ -138,6 +138,7 @@ export type ListingDetailsContentProps = {
   onPressCall: () => void;
   sellerPhone:string|undefined;
   onPressChat: () => void;
+  showChatAction?: boolean;
   onPressOpenMap: () => void;
   onPressEditLocation?: () => void;
   description: string;
@@ -163,6 +164,7 @@ export type ListingDetailsContentProps = {
   onPressOpenExistingChat: () => void;
   quickQuestions: string[];
   onSubmitQuestion: (message: string, options?: AskSellerSubmitOptions) => void | Promise<void>;
+  showAskSection?: boolean;
   /** Готовая строка «№ … • дата • просмотры» из connected (Lingui + locale). */
   listingMetaLine: string;
   onPressLeaveReview: () => void;

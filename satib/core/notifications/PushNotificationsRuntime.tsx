@@ -55,7 +55,7 @@ export function PushNotificationsRuntime({ eventBus }: { eventBus: EventBus }): 
         if (!url) return;
 
         const resolution = resolveNotificationActionUrl(url);
-        applyNotificationActionResolution(resolution);
+        applyNotificationActionResolution(resolution, { isSignedIn });
       },
     });
 

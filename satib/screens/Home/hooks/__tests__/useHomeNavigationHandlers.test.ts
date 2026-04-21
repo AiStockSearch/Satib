@@ -5,17 +5,17 @@ import { renderHook } from '@testing-library/react-native';
 import { useHomeNavigationHandlers } from '../useHomeNavigationHandlers';
 
 const mockNavigateToAppDetails = jest.fn();
-jest.mock('@/navigation/navigateToAppDetails', () => ({
+jest.mock('@/navigation/navigate/navigateToAppDetails', () => ({
   navigateToAppDetails: (...args: unknown[]) => mockNavigateToAppDetails(...args),
 }));
 
 const mockNavigateToHomeSubcategories = jest.fn();
-jest.mock('@/navigation/navigateToHomeSubcategories', () => ({
+jest.mock('@/navigation/navigate/navigateToHomeSubcategories', () => ({
   navigateToHomeSubcategories: (...args: unknown[]) => mockNavigateToHomeSubcategories(...args),
 }));
 
 const mockNavigateToNotifications = jest.fn();
-jest.mock('@/navigation/navigateToNotifications', () => ({
+jest.mock('@/navigation/navigate/navigateToNotifications', () => ({
   navigateToNotifications: (...args: unknown[]) => mockNavigateToNotifications(...args),
 }));
 
@@ -56,11 +56,13 @@ describe('useHomeNavigationHandlers', () => {
     const homeNavigate = jest.fn() as any;
     const appNavigation = { navigate: jest.fn() } as any;
 
-    const { result } = renderHook(() => useHomeNavigationHandlers(homeNavigate, appNavigation));
+    const { result } = renderHook(() =>
+      useHomeNavigationHandlers(homeNavigate, appNavigation, { isSignedIn: false })
+    );
 
     result.current.onPressNotifications();
 
-    expect(mockNavigateToNotifications).toHaveBeenCalledWith(appNavigation);
+    expect(mockNavigateToNotifications).toHaveBeenCalledWith(appNavigation, { isSignedIn: false });
   });
 });
 

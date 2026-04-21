@@ -18,6 +18,7 @@ import { resolveNotificationActionUrl } from '@/core/notifications/resolveNotifi
 import { uiLogInfo } from '@/core/logger';
 import { navigateToHomeFeed } from '@/navigation/navigate/navigateToHomeFeed';
 import type { AppStackParamList } from '@/navigation/types';
+import { useAuth } from '@/navigation/auth/AuthContext';
 import type { AppRestyleTheme } from '@/theme';
 import { NotificationsView } from './Notifications.screen';
 import type { NotificationsViewProps } from './Notifications.types';
@@ -31,6 +32,7 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
   const { colors } = useTheme<AppRestyleTheme>();
   const insets = useSafeAreaInsets();
   const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
+  const { isSignedIn } = useAuth();
 
   const screenBg = colors.settingsScreenCanvas;
   const stylesDynamic = useMemo(
@@ -126,8 +128,8 @@ export const NotificationsScreen = memo(function NotificationsScreen() {
     });
     const resolution = resolveNotificationActionUrl(url);
     hideModal();
-    applyNotificationActionResolution(resolution);
-  }, [hideModal, selected?.actionUrl]);
+    applyNotificationActionResolution(resolution, { isSignedIn });
+  }, [hideModal, isSignedIn, selected?.actionUrl]);
 
   const actionTertiaryLabel =
     selectedActionResolution.kind !== 'none'
