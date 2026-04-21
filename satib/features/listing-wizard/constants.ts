@@ -1,5 +1,5 @@
 /** Минимальная длина названия объявления (шаг 0), после trim. */
-export const LISTING_WIZARD_TITLE_MIN_LEN = 2;
+export const LISTING_WIZARD_TITLE_MIN_LEN = 5;
 
 /** Максимальная длина названия объявления (шаг 0), после trim. */
 export const LISTING_WIZARD_TITLE_MAX_LEN = 30;

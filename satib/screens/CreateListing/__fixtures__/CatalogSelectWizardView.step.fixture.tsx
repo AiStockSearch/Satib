@@ -13,10 +13,12 @@ import { ListingWizardCategoryPickersProvider } from '@/components/Organisms/Lis
 import { CatalogSelectWizard } from '../components/CatalogSelectWizardView';
 import type { CatalogSelectWizardCopy } from '../components/CatalogSelectWizardView';
 
+const TITLE_MIN_LENGTH_HINT = `Минимум ${LISTING_WIZARD_TITLE_MIN_LEN} символов`;
+
 const MOCK_COPY: CatalogSelectWizardCopy = {
   titleLabel: 'Название объявления',
   titlePlaceholder: 'Укажите название. Это заголовок вашего объявления.',
-  titleMinLengthHint: 'Минимум 16 символов',
+  titleMinLengthHint: TITLE_MIN_LENGTH_HINT,
   categoryRowLabel: 'Категория',
   subcategoryRowLabel: 'Подкатегория',
   subcategoryRowPlaceholder: 'Выберите',
@@ -99,11 +101,11 @@ export default {
   Loading: () => <Step0FixtureShell treeLoading categoryTreeRoot={null} />,
   TreeError: () => <Step0FixtureShell treeError categoryTreeRoot={null} />,
   ReadyEmpty: () => <Step0FixtureShell />,
-  TitleBelowMin: () => <Step0FixtureShell initialTitle='Короткое' />,
-  /** Валидный title (16+) + путь до листа в SAMPLE_TREE. */
+  TitleBelowMin: () => <Step0FixtureShell initialTitle='Коро' />,
+  /** Валидный title (≥ min length) + путь до листа в SAMPLE_TREE. */
   SelectedLeafPath: () => (
     <Step0FixtureShell
-      initialTitle='0123456789012345'
+      initialTitle='01234'
       initialPath={[
         { id: 'cat-a', title: 'Категория A' },
         { id: 'leaf-1', title: 'Лист категории' },

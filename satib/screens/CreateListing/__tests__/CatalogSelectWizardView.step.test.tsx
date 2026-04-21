@@ -27,10 +27,12 @@ import { ListingWizardCategoryPickersProvider } from '@/components/Organisms/Lis
 import { CatalogSelectWizard } from '../components/CatalogSelectWizardView';
 import type { CatalogSelectWizardCopy } from '../components/CatalogSelectWizardView/types';
 
+const TITLE_MIN_LENGTH_HINT = `Минимум ${LISTING_WIZARD_TITLE_MIN_LEN} символов`;
+
 const MOCK_COPY: CatalogSelectWizardCopy = {
   titleLabel: 'Название',
   titlePlaceholder: 'Введите название',
-  titleMinLengthHint: 'Минимум 16 символов',
+  titleMinLengthHint: TITLE_MIN_LENGTH_HINT,
   categoryRowLabel: 'Категория',
   subcategoryRowLabel: 'Подкатегория',
   subcategoryRowPlaceholder: 'Выберите',
@@ -138,11 +140,11 @@ describe('CatalogSelectWizard', () => {
 
   it('shows min-length hint when title is non-empty but shorter than titleMinLen', () => {
     const { getByTestId, getByText } = renderStep0({
-      title: 'short',
+      title: 'abcd',
       titleMinLen: LISTING_WIZARD_TITLE_MIN_LEN,
     });
     expect(getByTestId('listing-wizard-step-0-title')).toBeTruthy();
-    expect(getByText('Минимум 16 символов')).toBeTruthy();
+    expect(getByText(TITLE_MIN_LENGTH_HINT)).toBeTruthy();
   });
 
   it('shows character count from controlled title prop', () => {

@@ -21,7 +21,7 @@ jest.mock('@/features/listing-wizard', () => ({
   LISTING_WIZARD_DESCRIPTION_MAX_LEN: 2000,
   LISTING_WIZARD_DESCRIPTION_MIN_LEN: 5,
   LISTING_WIZARD_TITLE_MAX_LEN: 30,
-  LISTING_WIZARD_TITLE_MIN_LEN: 2,
+  LISTING_WIZARD_TITLE_MIN_LEN: 5,
   isListingWizardStep0Valid: () => true,
   isListingWizardStep1Valid: () => true,
   isListingWizardStep4Valid: () => true,
