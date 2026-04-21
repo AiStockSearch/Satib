@@ -6,6 +6,7 @@ import { EventBus } from '@/core/events';
 import { FavoriteRemoteSyncProvider } from '@/core/favorites/FavoriteRemoteSyncContext';
 import { AppCoreProvider } from '@/core/react/AppCoreProvider';
 import { FamousProvider } from '@/core/react/contexts/FamousContext';
+import { AuthProvider } from '@/navigation/auth/AuthContext';
 
 import { DetailsScreen } from '../Details.connected';
 
@@ -13,6 +14,7 @@ type StatusModalProps = {
   visible: boolean;
   secondaryButtonLabel?: string;
   onSecondaryPress?: () => void;
+  testIDPrefix?: string;
 };
 
 const statusModalCalls: StatusModalProps[] = [];
@@ -28,15 +30,16 @@ jest.mock('@lingui/react', () => ({
   useLingui: () => ({ i18n: { _: (value: unknown) => String(value) } }),
 }));
 
-jest.mock('@/components/Modal/StatusModal', () => {
-  const React = require('react');
-  return {
-    StatusModal: (props: StatusModalProps) => {
+jest.mock('@/components/Modal', () => ({
+  StatusModal: (props: StatusModalProps) => {
+    if (props.testIDPrefix === 'details-ask-seller-blocked-modal') {
       statusModalCalls.push(props);
-      return null;
-    },
-  };
-});
+    }
+    return null;
+  },
+  ReviewActionsModal: () => null,
+  ReviewReportModal: () => null,
+}));
 
 jest.mock('../Details.screen', () => {
   const React = require('react');
@@ -59,6 +62,7 @@ jest.mock('../hooks', () => ({
     detailsOverlayCopy: {},
     listingChrome: {},
     listingDetailsUiCopy: {},
+    listingReportReasons: [],
     hooksCopy: {
       errorTitle: 'Ошибка',
       favoriteToggleError: 'fav',
@@ -127,6 +131,30 @@ jest.mock('../hooks', () => ({
       onRetryAfterUnblock: mockRetryAfterUnblock,
     };
   },
+  useDetailsReportComplaintFlow: () => ({
+    listingReportReasons: [],
+    reportComplaintMutation: { isPending: false, mutate: jest.fn() },
+    state: {
+      reportModalVisible: false,
+      reportFormVisible: false,
+      reportSuccessVisible: false,
+      reportErrorVisible: false,
+      reportErrorMessage: '',
+      reportReasonIds: [],
+      reportComment: '',
+    },
+    actions: {
+      setReportModalVisible: jest.fn(),
+      setReportFormVisible: jest.fn(),
+      setReportSuccessVisible: jest.fn(),
+      setReportErrorVisible: jest.fn(),
+      setReportErrorMessage: jest.fn(),
+      setReportReasonIds: jest.fn(),
+      setReportComment: jest.fn(),
+      onPressReport: jest.fn(),
+      queueNextModal: jest.fn(),
+    },
+  }),
   useDetailsListingHandlers: () => ({
     onPressBack: jest.fn(),
     onPressShare: jest.fn(),
@@ -155,21 +183,23 @@ describe('DetailsScreen blocked modal fallback', () => {
     const eventBus = new EventBus();
     return render(
       <QueryClientProvider client={qc}>
-        <AppCoreProvider eventBus={eventBus}>
-          <FamousProvider>
-            <FavoriteRemoteSyncProvider>
-              <DetailsScreen
-                route={{ key: 'k', name: 'Details', params: { itemId: 'ad-1' } } as never}
-                navigation={{
-                  navigate: mockNavigate,
-                  goBack: mockGoBack,
-                  canGoBack: () => true,
-                  push: jest.fn(),
-                } as never}
-              />
-            </FavoriteRemoteSyncProvider>
-          </FamousProvider>
-        </AppCoreProvider>
+        <AuthProvider>
+          <AppCoreProvider eventBus={eventBus}>
+            <FamousProvider>
+              <FavoriteRemoteSyncProvider>
+                <DetailsScreen
+                  route={{ key: 'k', name: 'Details', params: { itemId: 'ad-1' } } as never}
+                  navigation={{
+                    navigate: mockNavigate,
+                    goBack: mockGoBack,
+                    canGoBack: () => true,
+                    push: jest.fn(),
+                  } as never}
+                />
+              </FavoriteRemoteSyncProvider>
+            </FamousProvider>
+          </AppCoreProvider>
+        </AuthProvider>
       </QueryClientProvider>
     );
   }

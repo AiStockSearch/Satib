@@ -70,8 +70,13 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
     navigation.navigate(APP_ROUTER.Home, { screen: APP_ROUTER.HomeFeed });
   }, [navigation, safeItemId]);
 
-  const { detailsOverlayCopy, listingChrome, listingDetailsUiCopy, hooksCopy, listingReportReasons } =
-    useDetailsCustomText();
+  const {
+    detailsOverlayCopy,
+    listingChrome,
+    listingDetailsUiCopy,
+    hooksCopy,
+    listingReportReasons,
+  } = useDetailsCustomText();
   const reportFlow = useDetailsReportComplaintFlow(safeItemId, listingReportReasons, {
     fallbackError: hooksCopy.listingHandlers.chatOpenErrorMessage,
     noReasonsError: i18n._('Выберите причину жалобы'),
@@ -184,12 +189,15 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
     chatId: string | null;
     message: string;
   } | null>(null);
-  
+
   const [blockedSendActionPending, setBlockedSendActionPending] = useState(false);
   const resolvedSellerPhone = useMemo(() => {
     const directSellerPhone = (detailsQuery.data?.seller?.phone ?? '').trim();
     if (directSellerPhone.length > 0) return directSellerPhone;
-    const legacySellerPhone = ((detailsQuery.data as { user?: { user?: { phone?: string | null } } } | undefined)?.user?.user?.phone ?? '').trim();
+    const legacySellerPhone = (
+      (detailsQuery.data as { user?: { user?: { phone?: string | null } } } | undefined)?.user?.user
+        ?.phone ?? ''
+    ).trim();
     return legacySellerPhone.length > 0 ? legacySellerPhone : undefined;
   }, [detailsQuery.data]);
 
@@ -248,14 +256,8 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
     }
   }, [askSeller, blockedSendActionPending, blockedSendPayload, closeBlockedSendModal, navigation]);
 
-  const handlers = useDetailsListingHandlers({
-    itemId: safeItemId,
-    vm,
-    sellerPhone: resolvedSellerPhone,
-    shareListing,
-    toggleAllCharacteristics: ui.toggleAllCharacteristics,
-    existingChatId: existingChat.existingChatId,
-    copy: {
+  const listingHandlersCopy = useMemo(
+    () => ({
       phoneUnavailableTitle: hooksCopy.listingHandlers.phoneUnavailableTitle,
       phoneUnavailableMessage: hooksCopy.listingHandlers.phoneUnavailableMessage,
       chatOpenErrorTitle: hooksCopy.errorTitle,
@@ -263,58 +265,105 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
       chatMissingIdMessage: hooksCopy.listingHandlers.chatMissingIdMessage,
       mapUnavailableTitle: hooksCopy.listingHandlers.mapUnavailableTitle,
       mapUnavailableMessage: hooksCopy.listingHandlers.mapUnavailableMessage,
-    },
-    onGoBack: () => {
-      if (navigation.canGoBack()) {
-        navigation.goBack();
-        return;
-      }
-      navigation.navigate(APP_ROUTER.Home, { screen: APP_ROUTER.HomeFeed });
-    },
-    onOpenSimilarItem: (id) => {
+    }),
+    [
+      hooksCopy.errorTitle,
+      hooksCopy.listingHandlers.chatMissingIdMessage,
+      hooksCopy.listingHandlers.chatOpenErrorMessage,
+      hooksCopy.listingHandlers.mapUnavailableMessage,
+      hooksCopy.listingHandlers.mapUnavailableTitle,
+      hooksCopy.listingHandlers.phoneUnavailableMessage,
+      hooksCopy.listingHandlers.phoneUnavailableTitle,
+    ]
+  );
+
+  const onGoBack = useCallback(() => {
+    if (navigation.canGoBack()) {
+      navigation.goBack();
+      return;
+    }
+    navigation.navigate(APP_ROUTER.Home, { screen: APP_ROUTER.HomeFeed });
+  }, [navigation]);
+
+  const onOpenSimilarItem = useCallback(
+    (id: string) => {
       navigation.push(APP_ROUTER.Details, { itemId: id, priceHint: undefined });
     },
-    onOpenChatDialog: ({ chatId, title, listingId }) => {
-      navigateToNestedChatDialog(navigation, { chatId, title, listingId }, { isSignedIn });
+    [navigation]
+  );
+
+  const onOpenChatDialog = useCallback(
+    (args: { chatId: string; title: string; listingId: string }) => {
+      navigateToNestedChatDialog(navigation, args, { isSignedIn });
     },
-    onOpenMapPickerBrowse: ({
-      lat,
-      lng,
-      initialAddress,
-      browseReturnItemId,
-      browseReturnTitle,
+    [isSignedIn, navigation]
+  );
+
+  const onOpenMapPickerBrowse = useCallback(
+    (args: {
+      lat: number;
+      lng: number;
+      initialAddress?: string;
+      browseReturnItemId: string;
+      browseReturnTitle: string;
     }) => {
       navigateToCategoryFiltersMapPickerBrowse(navigation, {
         source: 'webview',
-        initialLat: lat,
-        initialLng: lng,
-        initialAddress,
-        browseReturnItemId,
-        browseReturnTitle,
+        initialLat: args.lat,
+        initialLng: args.lng,
+        initialAddress: args.initialAddress,
+        browseReturnItemId: args.browseReturnItemId,
+        browseReturnTitle: args.browseReturnTitle,
       });
     },
-    onOpenSellerReviews: ({ sellerId, sellerName, adId, adTitle }) => {
+    [navigation]
+  );
+
+  const onOpenSellerReviews = useCallback(
+    (args: { sellerId: string; sellerName: string; adId: string; adTitle: string }) => {
       navigateToNestedReviews(
         navigation,
         {
           mode: 'seller',
-          sellerId,
-          sellerName,
-          adId,
-          adTitle,
+          sellerId: args.sellerId,
+          sellerName: args.sellerName,
+          adId: args.adId,
+          adTitle: args.adTitle,
         },
         { isSignedIn }
       );
     },
-    onOpenLeaveReview: () => {
-      reportFlow.actions.onPressReport();
-    },
-    onPressSeller: () => {
-      Alert.alert(hooksCopy.sellerProfileStubTitle, hooksCopy.sellerProfileStubMessage);
-    },
-    onShowAlert: (title, message) => {
-      Alert.alert(title, message);
-    },
+    [isSignedIn, navigation]
+  );
+
+  const onOpenLeaveReview = useCallback(() => {
+    reportFlow.actions.onPressReport();
+  }, [reportFlow.actions.onPressReport]);
+
+  const onPressSellerStub = useCallback(() => {
+    Alert.alert(hooksCopy.sellerProfileStubTitle, hooksCopy.sellerProfileStubMessage);
+  }, [hooksCopy.sellerProfileStubMessage, hooksCopy.sellerProfileStubTitle]);
+
+  const onShowAlert = useCallback((title: string, message: string) => {
+    Alert.alert(title, message);
+  }, []);
+
+  const handlers = useDetailsListingHandlers({
+    itemId: safeItemId,
+    vm,
+    sellerPhone: resolvedSellerPhone,
+    shareListing,
+    toggleAllCharacteristics: ui.toggleAllCharacteristics,
+    existingChatId: existingChat.existingChatId,
+    copy: listingHandlersCopy,
+    onGoBack,
+    onOpenSimilarItem,
+    onOpenChatDialog,
+    onOpenMapPickerBrowse,
+    onOpenSellerReviews,
+    onOpenLeaveReview,
+    onPressSeller: onPressSellerStub,
+    onShowAlert,
   });
 
   const detailsOverlayMode = useMemo(() => buildDetailsOverlayMode(detailsQuery), [detailsQuery]);
