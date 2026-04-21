@@ -3,6 +3,7 @@ import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import React, { useCallback, useMemo, useState } from 'react';
 import { useLoginByPasswordMutation } from '@/api/auth/useAuthMutations';
+import { navigateToAppAfterSignIn } from '@/navigation/navigate/navigateToAppAfterSignIn';
 import { useAuth } from '@/navigation/auth/AuthContext';
 import type { AuthStackParamList } from '@/navigation/types';
 import { SignInPasswordScreen } from './SignInPassword.screen';
@@ -36,6 +37,7 @@ export function SignInPasswordConnected({ navigation }: Props) {
       {
         onSuccess: () => {
           signIn();
+          navigateToAppAfterSignIn();
         },
       }
     );

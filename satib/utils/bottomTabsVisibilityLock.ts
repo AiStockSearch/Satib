@@ -20,6 +20,16 @@ export function bottomTabsReleaseHidden(): void {
   }
 }
 
+/**
+ * После `CommonActions.reset` корня пары hide/release с размонтированных экранов могут
+ * потеряться — счётчик не обнуляется и табы не показываются. Сбрасываем глубину и
+ * эмитим show (например после входа/выхода на главную).
+ */
+export function ensureBottomTabsVisible(): void {
+  hideRequestDepth = 0;
+  uiEventBus.emit('ui:bottom-tabs:show', undefined);
+}
+
 /** Только для Jest — сброс между тестами. */
 export function __resetBottomTabsVisibilityLockForTests(): void {
   hideRequestDepth = 0;

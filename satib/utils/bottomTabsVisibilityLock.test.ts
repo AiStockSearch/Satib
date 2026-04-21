@@ -4,6 +4,7 @@ import {
   __resetBottomTabsVisibilityLockForTests,
   bottomTabsAcquireHidden,
   bottomTabsReleaseHidden,
+  ensureBottomTabsVisible,
 } from './bottomTabsVisibilityLock';
 
 describe('bottomTabsVisibilityLock', () => {
@@ -22,6 +23,17 @@ describe('bottomTabsVisibilityLock', () => {
     bottomTabsReleaseHidden();
     expect(emitSpy).toHaveBeenCalledTimes(2);
     expect(emitSpy).toHaveBeenLastCalledWith('ui:bottom-tabs:show', undefined);
+    emitSpy.mockRestore();
+  });
+
+  it('ensureBottomTabsVisible resets depth and emits show', () => {
+    const emitSpy = jest.spyOn(uiEventBus, 'emit');
+    bottomTabsAcquireHidden();
+    bottomTabsAcquireHidden();
+    emitSpy.mockClear();
+    ensureBottomTabsVisible();
+    expect(emitSpy).toHaveBeenCalledTimes(1);
+    expect(emitSpy).toHaveBeenCalledWith('ui:bottom-tabs:show', undefined);
     emitSpy.mockRestore();
   });
 });

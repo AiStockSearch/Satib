@@ -1,4 +1,5 @@
-import React, { memo, useMemo } from 'react';
+import React, { memo, useCallback, useMemo } from 'react';
+import { CommonActions } from '@react-navigation/native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -8,7 +9,6 @@ import { useTheme } from '@shopify/restyle';
 import { chatsApi, DETAILS_CHATS_LIST_QUERY_KEY } from '@/api/chats';
 import { filesApi } from '@/api/files/filesApi';
 import { useNotificationUnreadCountQuery } from '@/api/notification';
-import { ActionModal } from '@/components/Modal/ActionModal';
 import {
   buildProfileDisplayName,
   parseAverageRating,
@@ -24,10 +24,15 @@ import {
   PROFILE_HEADER_DEFAULTS,
   PROFILE_LOGOUT_ROW_TEMPLATE,
 } from '@/constants/profileMenu';
+import { rootNavigationRef } from '@/navigation/addons/navigationRef';
 import { useAuth } from '@/navigation/auth/AuthContext';
+import { resetRootToAppHome } from '@/navigation/navigate/navigateToAppAfterSignIn';
 import type { AppStackParamList } from '@/navigation/types';
 import { useModalVisible } from '@/wrapper/Modal/action.modal';
 import { uiLogInfo } from '@/core/logger';
+
+import { ActionModal } from '@/components/Modal/ActionModal';
+import type { SettingsActionRowModel } from '@/components/Molecules/SettingsActionRow';
 
 import { ProfileView } from './Profile.screen';
 import type { ProfileViewProps } from './Profile.types';
@@ -37,7 +42,78 @@ import { useProfileAvatarUpload } from './hooks/useProfileAvatarUpload';
 import { useProfileRows } from './hooks/useProfileRows';
 import { createProfileLogoutHandler } from './domain/createProfileLogoutHandler';
 
-export const ProfileScreen = memo(function ProfileScreen() {
+const ProfileGuestPanel = memo(function ProfileGuestPanel() {
+  React.useEffect(() => {
+    uiLogInfo('ui.action', {
+      actionId: 'profile.guest.open',
+      screen: 'Profile',
+      target: 'Screen',
+    });
+  }, []);
+
+  const { colors } = useTheme<AppRestyleTheme>();
+  const insets = useSafeAreaInsets();
+  const copy = useProfileCustomText();
+  const screenBg = colors.settingsScreenCanvas;
+  const separatorColor = 'transparent';
+  const blockBackgroundColor = colors.settingsCardSurface;
+  const blockBorderColor = colors.settingsCardBorder;
+
+  const actionRows = useMemo<SettingsActionRowModel[]>(
+    () => [
+      {
+        id: 'guest-sign-in',
+        label: copy.guest.signInCta,
+        leftIcon: { ios: 'person.crop.circle', android: 'account_circle', web: 'account_circle' },
+        onPress: () => {
+          if (!rootNavigationRef.isReady()) return;
+          rootNavigationRef.dispatch(CommonActions.navigate('Auth'));
+        },
+      },
+    ],
+    [copy.guest.signInCta]
+  );
+
+  const onAvatarNoOp = useCallback(async () => {
+    // guest: загрузка аватара недоступна
+  }, []);
+
+  const viewProps = useMemo<ProfileViewProps>(
+    () => ({
+      screenBg,
+      name: PROFILE_HEADER_DEFAULTS.fullName,
+      rating: 0,
+      reviewsCount: 0,
+      avatarUri: null,
+      onAvatarUriChange: onAvatarNoOp,
+      financeRows: [],
+      actionRows,
+      logoutRows: [],
+      separatorColor,
+      blockBackgroundColor,
+      blockBorderColor,
+      bottomInset: insets.bottom,
+      topInset: insets.top,
+      isGuest: true,
+      guestHint: copy.guest.signInHint,
+    }),
+    [
+      actionRows,
+      blockBackgroundColor,
+      blockBorderColor,
+      copy.guest.signInHint,
+      insets.bottom,
+      insets.top,
+      onAvatarNoOp,
+      screenBg,
+      separatorColor,
+    ]
+  );
+
+  return <ProfileView {...viewProps} />;
+});
+
+const ProfileSignedInPanel = memo(function ProfileSignedInPanel() {
   React.useEffect(() => {
     uiLogInfo('ui.action', {
       actionId: 'profile.open',
@@ -50,20 +126,19 @@ export const ProfileScreen = memo(function ProfileScreen() {
   const insets = useSafeAreaInsets();
   const navigation = useNavigation<NativeStackNavigationProp<AppStackParamList>>();
   const qc = useQueryClient();
-  const { signOut, isSignedIn } = useAuth();
+  const { signOut } = useAuth();
   const copy = useProfileCustomText();
-  const meQuery = useUserMeQuery({ enabled: isSignedIn });
+  const meQuery = useUserMeQuery();
   const { walletBalance, bonusBalance, isBalanceError, isBalancePending } = useWallet();
   const {
     visible: logoutModalVisible,
     show: showLogoutModal,
     hide: hideLogoutModal,
   } = useModalVisible();
-  const notificationUnreadQuery = useNotificationUnreadCountQuery({ enabled: isSignedIn });
+  const notificationUnreadQuery = useNotificationUnreadCountQuery();
   const chatsListQuery = useQuery({
     queryKey: DETAILS_CHATS_LIST_QUERY_KEY,
     queryFn: () => chatsApi.getChats({ filter: 'all', search: '' }),
-    enabled: isSignedIn,
     staleTime: 10_000,
     retry: 1,
   });
@@ -77,7 +152,7 @@ export const ProfileScreen = memo(function ProfileScreen() {
     if (isBalanceError) {
       return { balance: '—', bonuses: '—', packageLeft };
     }
-    if (isSignedIn && isBalancePending) {
+    if (isBalancePending) {
       return {
         balance: '…',
         bonuses: '…',
@@ -96,28 +171,29 @@ export const ProfileScreen = memo(function ProfileScreen() {
     copy.units.sum,
     isBalanceError,
     isBalancePending,
-    isSignedIn,
     walletBalance,
   ]);
 
+  const meData = meQuery.data;
+
   const displayName = useMemo(() => {
-    const built = buildProfileDisplayName(meQuery.data);
+    const built = buildProfileDisplayName(meData);
     if (built) return built;
     if (meQuery.isError) return '—';
     return PROFILE_HEADER_DEFAULTS.fullName;
-  }, [meQuery.data, meQuery.isError]);
+  }, [meData, meQuery.isError]);
 
   const displayRating = useMemo(() => {
-    if (meQuery.data?.averageRating != null) {
-      return parseAverageRating(meQuery.data.averageRating);
+    if (meData?.averageRating != null) {
+      return parseAverageRating(meData.averageRating);
     }
     if (meQuery.isError) return 0;
-    return Number.parseFloat(PROFILE_HEADER_DEFAULTS.rating);
-  }, [meQuery.data, meQuery.isError]);
+    return Number.parseFloat(PROFILE_HEADER_DEFAULTS.rating) || 0;
+  }, [meData, meQuery.isError]);
 
-  const displayReviewsCount = meQuery.data?.totalReviews ?? PROFILE_HEADER_DEFAULTS.reviewsCount;
+  const displayReviewsCount = meData?.totalReviews ?? PROFILE_HEADER_DEFAULTS.reviewsCount;
 
-  const baseAvatarUri = useMemo(() => pickPrimaryAvatarUrl(meQuery.data), [meQuery.data]);
+  const baseAvatarUri = useMemo(() => pickPrimaryAvatarUrl(meData), [meData]);
   const { avatarUri, onAvatarUriChange } = useProfileAvatarUpload({
     copy,
     baseAvatarUri,
@@ -131,19 +207,17 @@ export const ProfileScreen = memo(function ProfileScreen() {
   });
 
   const messagesBadgeCount = useMemo(() => {
-    if (!isSignedIn) return undefined;
     const list = chatsListQuery.data;
     if (list == null) return undefined;
     const n = list.filter((c) => c.isUnread).length;
     return n > 0 ? n : undefined;
-  }, [chatsListQuery.data, isSignedIn]);
+  }, [chatsListQuery.data]);
 
   const notificationsBadgeCount = useMemo(() => {
-    if (!isSignedIn) return undefined;
     const c = notificationUnreadQuery.data?.count;
     if (c == null) return undefined;
     return c > 0 ? c : undefined;
-  }, [isSignedIn, notificationUnreadQuery.data?.count]);
+  }, [notificationUnreadQuery.data?.count]);
 
   const { financeRows, actionRows, logoutRows } = useProfileRows({
     navigation,
@@ -169,6 +243,9 @@ export const ProfileScreen = memo(function ProfileScreen() {
       createProfileLogoutHandler({
         hideLogoutModal,
         signOut,
+        onLocalSignOut: () => {
+          resetRootToAppHome();
+        },
         logoutRemote: async () => {
           const [{ authApi }, { tokenManager }] = await Promise.all([
             import('@/api/auth/authApi'),
@@ -238,4 +315,12 @@ export const ProfileScreen = memo(function ProfileScreen() {
       />
     </>
   );
+});
+
+export const ProfileScreen = memo(function ProfileScreen() {
+  const { isSignedIn } = useAuth();
+  if (!isSignedIn) {
+    return <ProfileGuestPanel />;
+  }
+  return <ProfileSignedInPanel />;
 });

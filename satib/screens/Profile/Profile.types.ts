@@ -20,5 +20,11 @@ export type ProfileViewProps = {
   blockBorderColor: string;
   bottomInset: number;
   topInset: number;
+  /**
+   * Гостевой режим: без блоков кошелька, одна CTA «Войти», без кнопки «Выйти».
+   * Сохраняем экран, если маршрут остался Profile при isSignedIn=false.
+   */
+  isGuest?: boolean;
+  /** Подзаголовок в шапке (только при isGuest). */
+  guestHint?: string;
 };
-

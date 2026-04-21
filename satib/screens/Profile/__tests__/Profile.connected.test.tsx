@@ -10,6 +10,14 @@ import { WalletProvider } from '@/core/react/contexts/WalletContext';
 import { AppRestyleProvider } from '@/theme';
 import { APP_ROUTER } from '@/constants/ROUTER';
 
+const mockRootNavDispatch = jest.fn();
+jest.mock('@/navigation/addons/navigationRef', () => ({
+  rootNavigationRef: {
+    isReady: () => true,
+    dispatch: (...args: unknown[]) => mockRootNavDispatch(...args),
+  },
+}));
+
 import { ProfileScreen } from '../Profile.connected';
 
 const mockUpdateMe = jest.fn(async () => {});
@@ -93,14 +101,16 @@ jest.mock('@/components/Modal/ActionModal', () => ({
   ActionModal: () => null,
 }));
 
+const mockUseAuth = jest.fn(() => ({
+  signOut: jest.fn(),
+  isSignedIn: true,
+}));
+
 jest.mock('@/navigation/auth/AuthContext', () => {
   const actual = jest.requireActual('@/navigation/auth/AuthContext') as typeof import('@/navigation/auth/AuthContext');
   return {
     ...actual,
-    useAuth: () => ({
-      signOut: jest.fn(),
-      isSignedIn: true,
-    }),
+    useAuth: () => mockUseAuth(),
   };
 });
 
@@ -142,6 +152,7 @@ function renderProfile() {
 describe('Profile.connected', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    mockUseAuth.mockReturnValue({ signOut: jest.fn(), isSignedIn: true });
     capturedProps = undefined;
   });
 
@@ -166,10 +177,20 @@ describe('Profile.connected', () => {
   it('navigates to Advertisement from row action', () => {
     renderProfile();
 
-    const myAds = capturedProps.actionRows.find((x: any) => x.id === 'my-advertisements');
+    const myAds = capturedProps.actionRows.find((x: any) => x.id === 'myAdvertisements');
     myAds.onPress();
 
     expect(mockNavigate).toHaveBeenCalledWith(APP_ROUTER.Advertisement);
+  });
+
+  it('guest: single sign-in row and no logout block', () => {
+    mockUseAuth.mockReturnValue({ signOut: jest.fn(), isSignedIn: false });
+    renderProfile();
+    expect(capturedProps.isGuest).toBe(true);
+    expect(capturedProps.financeRows).toHaveLength(0);
+    expect(capturedProps.logoutRows).toHaveLength(0);
+    expect(capturedProps.actionRows).toHaveLength(1);
+    expect(capturedProps.actionRows[0]!.id).toBe('guest-sign-in');
   });
 
   it('uploads avatar on avatar uri change and applies returned url', async () => {

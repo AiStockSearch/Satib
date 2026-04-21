@@ -61,6 +61,20 @@ describe('createProfileLogoutHandler', () => {
     expect(clearTokens).toHaveBeenCalledTimes(1);
   });
 
+  it('invokes onLocalSignOut after signOut', () => {
+    const onLocalSignOut = jest.fn();
+    const onConfirm = createProfileLogoutHandler({
+      hideLogoutModal: jest.fn(),
+      signOut: jest.fn(),
+      onLocalSignOut,
+      logoutRemote: jest.fn(async () => {}),
+      shouldClearTokens: jest.fn(async () => false),
+      clearTokens: jest.fn(async () => {}),
+    });
+    onConfirm();
+    expect(onLocalSignOut).toHaveBeenCalledTimes(1);
+  });
+
   it('cookie: does not clear tokens', async () => {
     const hideLogoutModal = jest.fn();
     const signOut = jest.fn();

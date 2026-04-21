@@ -84,6 +84,7 @@ export const AppBottomTabsView = memo(function AppBottomTabsView({
 
   return (
     <Animated.View
+      pointerEvents={visible ? 'box-none' : 'none'}
       style={[styles.container, containerAnimStyle, containerSurfaceStyle]}
       testID={testID}
     >

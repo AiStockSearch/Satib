@@ -4,6 +4,7 @@ import {
   useRegisterSmsStartMutation,
   useStartSmsLoginMutation,
 } from '@/api/auth/useAuthMutations';
+import { navigateToAppAfterSignIn } from '@/navigation/navigate/navigateToAppAfterSignIn';
 import { useAuth } from '@/navigation/auth/AuthContext';
 import { uiLogInfo } from '@/core/logger';
 import type { AuthStackParamList } from '@/navigation/types';
@@ -49,6 +50,7 @@ export function SignInSmsConfirmConnected({ route, navigation }: Props) {
         mode,
       });
       signIn();
+      navigateToAppAfterSignIn();
     },
     goBack: () => {
       uiLogInfo('ui.action', {

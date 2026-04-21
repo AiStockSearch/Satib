@@ -38,6 +38,10 @@ export type ProfileCopy = {
   placeholders: {
     packageLeft: string;
   };
+  guest: {
+    signInCta: string;
+    signInHint: string;
+  };
 };
 
 export function useProfileCustomText(): ProfileCopy {
@@ -75,6 +79,10 @@ export function useProfileCustomText(): ProfileCopy {
     },
     placeholders: {
       packageLeft: i18n._(t`5 объявлений`),
+    },
+    guest: {
+      signInCta: i18n._(t`Войти`),
+      signInHint: i18n._(t`Авторизуйтесь, чтобы пользоваться кошельком, объявлениями и сообщениями.`),
     },
   };
 }
