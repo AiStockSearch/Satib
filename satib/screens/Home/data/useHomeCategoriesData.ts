@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 
 import { categoriesApi } from '@/api/categories';
 
@@ -54,7 +54,7 @@ export function useHomeCategoriesData(settings: SatibRuntimeSettings): HomeCateg
   const isFetchingAny = categoriesTreeQuery.isFetching || categoriesOffersQuery.isFetching;
   const isErrorAny = categoriesTreeQuery.isError || categoriesOffersQuery.isError;
 
-  const onRetry = () => {
+  const onRetry = useCallback(() => {
     // Предсказуемая политика retry: не стартуем параллельные refetch, если уже идёт fetch.
     if (!categoriesTreeQuery.isFetching) {
       void categoriesTreeQuery.refetch();
@@ -62,7 +62,12 @@ export function useHomeCategoriesData(settings: SatibRuntimeSettings): HomeCateg
     if (!categoriesOffersQuery.isFetching) {
       void categoriesOffersQuery.refetch();
     }
-  };
+  }, [
+    categoriesOffersQuery.isFetching,
+    categoriesOffersQuery.refetch,
+    categoriesTreeQuery.isFetching,
+    categoriesTreeQuery.refetch,
+  ]);
 
   const categoriesTreeReady = categoriesTreeQuery.isFetched;
 

@@ -1,5 +1,5 @@
 import { useTheme } from '@shopify/restyle';
-import React, { memo, useMemo } from 'react';
+import { memo, useCallback, useMemo } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { useLingui } from '@lingui/react';
 
@@ -25,6 +25,37 @@ export type HomeRecommendationsGridProps = {
   emptyText?: string;
   emptyDescription?: string;
 };
+
+const HomeRecommendationsGridItem = memo(function HomeRecommendationsGridItem({
+  item,
+  onPressItem,
+  recommendationsFavorite,
+}: {
+  item: HomeSectionItem;
+  onPressItem: (item: HomeSectionItem) => void;
+  recommendationsFavorite?: HomeRecommendationsFavoriteControls;
+}) {
+  const rowKey = homeSectionRowKey(item);
+  const fav = recommendationsFavorite;
+  const isFav = fav ? fav.isPinned(item.id) : false;
+
+  const handlePress = useCallback(() => onPressItem(item), [item, onPressItem]);
+  const handleFavorite = useCallback(() => {
+    fav?.onToggle(item);
+  }, [fav, item]);
+
+  return (
+    <HomeOfferCardGrid
+      item={item}
+      onPress={handlePress}
+      testID={`home-offer-card-${rowKey}`}
+      isFavorite={fav ? isFav : undefined}
+      onPressFavorite={fav ? handleFavorite : undefined}
+      favoriteAddA11yLabel={fav?.addFavoriteA11yLabel}
+      favoriteRemoveA11yLabel={fav?.removeFavoriteA11yLabel}
+    />
+  );
+});
 
 const HomeRecommendationsGridBase = memo(function HomeRecommendationsGrid({
   title,
@@ -79,6 +110,17 @@ const HomeRecommendationsGridBase = memo(function HomeRecommendationsGrid({
 
   const showTitle = title.length > 0;
 
+  const renderItem = useCallback(
+    ({ item }: { item: HomeSectionItem }) => (
+      <HomeRecommendationsGridItem
+        item={item}
+        onPressItem={onPressItem}
+        recommendationsFavorite={recommendationsFavorite}
+      />
+    ),
+    [onPressItem, recommendationsFavorite]
+  );
+
   if (items.length === 0) {
     return (
       <View style={styles.empty}>
@@ -109,22 +151,7 @@ const HomeRecommendationsGridBase = memo(function HomeRecommendationsGrid({
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.gridContent}
         columnWrapperStyle={styles.columnWrapper}
-        renderItem={({ item }) => {
-          const rowKey = homeSectionRowKey(item);
-          const fav = recommendationsFavorite;
-          const isFav = fav ? fav.isPinned(item.id) : false;
-          return (
-            <HomeOfferCardGrid
-              item={item}
-              onPress={() => onPressItem(item)}
-              testID={`home-offer-card-${rowKey}`}
-              isFavorite={fav ? isFav : undefined}
-              onPressFavorite={fav ? () => fav.onToggle(item) : undefined}
-              favoriteAddA11yLabel={fav?.addFavoriteA11yLabel}
-              favoriteRemoveA11yLabel={fav?.removeFavoriteA11yLabel}
-            />
-          );
-        }}
+        renderItem={renderItem}
       />
     </View>
   );

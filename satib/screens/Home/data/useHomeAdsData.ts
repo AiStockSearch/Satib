@@ -1,5 +1,5 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
-import { useMemo, useRef } from 'react';
+import { useCallback, useMemo, useRef } from 'react';
 
 import { adsApi } from '@/api/ads';
 import { uiLogInfo } from '@/core/logger';
@@ -35,7 +35,6 @@ export type HomeAdsData = {
 };
 
 export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeAdsDataOptions): HomeAdsData {
-  const FEED_REFETCH_ON_MOUNT_POLICY: true = true;
   const adsEnabled = options.enabled !== false;
   const copy = options.copy;
   const CRITICAL_STALE_TIME_MS = 2 * 60_000;
@@ -50,7 +49,7 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
     retry: 1,
     staleTime: CRITICAL_STALE_TIME_MS,
     gcTime: CRITICAL_GC_TIME_MS,
-    refetchOnMount: 'always',
+    refetchOnMount: true,
   });
 
   const adsFeedQuery = useInfiniteQuery({
@@ -65,7 +64,7 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
     retry: 1,
     staleTime: CRITICAL_STALE_TIME_MS,
     gcTime: CRITICAL_GC_TIME_MS,
-    refetchOnMount: FEED_REFETCH_ON_MOUNT_POLICY,
+    refetchOnMount: true,
   });
 
   const feedItemsRef = useRef<HomeSectionItem[]>([]);
@@ -112,7 +111,7 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
   ]);
   const recommendationsItems = useMemo(() => feedItems, [feedItems]);
 
-  const onLoadMoreRecommendations = () => {
+  const onLoadMoreRecommendations = useCallback(() => {
     if (adsFeedQuery.hasNextPage && !adsFeedQuery.isFetchingNextPage) {
       const startedAtMs = Date.now();
       uiLogInfo(
@@ -144,9 +143,9 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
         );
       });
     }
-  };
+  }, [adsFeedQuery.hasNextPage, adsFeedQuery.isFetchingNextPage, adsFeedQuery.fetchNextPage]);
 
-  const onRetry = () => {
+  const onRetry = useCallback(() => {
     // Do not emit synthetic retry perf events when there is no real refetch work.
     const refetchTasks: Array<Promise<unknown>> = [];
     if (!featuredQuery.isFetching) {
@@ -188,7 +187,13 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
         })
       );
     });
-  };
+  }, [
+    adsFeedQuery.isFetching,
+    adsFeedQuery.isFetchingNextPage,
+    adsFeedQuery.refetch,
+    featuredQuery.isFetching,
+    featuredQuery.refetch,
+  ]);
 
   const featuredLoading = featuredQuery.isLoading && featuredItems.length === 0;
   const featuredError = featuredQuery.isError;

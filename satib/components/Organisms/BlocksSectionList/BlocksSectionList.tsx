@@ -1,5 +1,5 @@
 import { useLingui } from '@lingui/react';
-import React, { memo, useMemo } from 'react';
+import React, { memo, useCallback, useMemo } from 'react';
 import { FlatList, SectionList } from 'react-native';
 
 import type { BlockModel, BlocksSectionListProps } from './BlocksSectionList.types';
@@ -23,16 +23,19 @@ function BlocksSectionListInner<K extends string>({
 }: BlocksSectionListProps<K>) {
   const { i18n } = useLingui();
   const sections = useMemo((): Array<Section<K>> => [{ title: '', data: blocks }], [blocks]);
-  const renderBlock = ({ item }: { item: BlockModel<K> }) => {
-    const renderer = renderers[item.kind];
-    if (!renderer) {
-      if (__DEV__) {
-        console.warn(`[BlocksSectionList] Missing renderer for block kind "${item.kind}" (id: "${item.id}")`);
+  const renderBlock = useCallback(
+    ({ item }: { item: BlockModel<K> }) => {
+      const renderer = renderers[item.kind];
+      if (!renderer) {
+        if (__DEV__) {
+          console.warn(`[BlocksSectionList] Missing renderer for block kind "${item.kind}" (id: "${item.id}")`);
+        }
+        return null;
       }
-      return null;
-    }
-    return renderer();
-  };
+      return renderer();
+    },
+    [renderers]
+  );
 
   if (useFlatListMode) {
     return (
