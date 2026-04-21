@@ -9,7 +9,7 @@ import { createDescriptionWizardStyles } from './styles';
 
 const copy = {
   placeholder: 'Опишите товар…',
-  minLengthHint: 'Минимум 20 символов',
+  minLengthHint: 'Минимум 5 символов',
   countText: (n: number) => `${n}/2000`,
 };
 
@@ -22,7 +22,7 @@ export default {
     return (
       <DescriptionWizardView
         description={value}
-        minLen={20}
+        minLen={5}
         copy={copy}
         styles={styles}
         placeholderTextColor={theme.colors.foregroundSubdued}
@@ -39,7 +39,7 @@ export default {
     return (
       <DescriptionWizardView
         description={value}
-        minLen={20}
+        minLen={5}
         copy={copy}
         styles={styles}
         placeholderTextColor={theme.colors.foregroundSubdued}
@@ -58,7 +58,7 @@ export default {
     return (
       <DescriptionWizardView
         description={value}
-        minLen={20}
+        minLen={5}
         copy={copy}
         styles={styles}
         placeholderTextColor={theme.colors.foregroundSubdued}
@@ -80,7 +80,7 @@ export default {
     return (
       <DescriptionWizardView
         description={value}
-        minLen={20}
+        minLen={5}
         copy={copy}
         styles={styles}
         placeholderTextColor={theme.colors.foregroundSubdued}
@@ -97,7 +97,7 @@ export default {
     return (
       <DescriptionWizardView
         description={value}
-        minLen={20}
+        minLen={5}
         copy={copy}
         styles={styles}
         placeholderTextColor={theme.colors.foregroundSubdued}
