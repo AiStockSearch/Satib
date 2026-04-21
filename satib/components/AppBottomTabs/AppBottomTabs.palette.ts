@@ -33,6 +33,6 @@ export function getBottomTabsPalette(): Palette {
     badgeDot: colorsConstants.badge.backgroundColor,
     badgeDotRing: colorsConstants.badge.backgroundColor,
     badgeCountText: colorsConstants.badge.text,
-    ctaGlyph: colorsConstants.mainColor.text,
+    ctaGlyph: 'white',
   };
 }

@@ -5,7 +5,7 @@ import {
     NavigationContainer,
 } from '@react-navigation/native';
 import { useTheme } from '@shopify/restyle';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import 'react-native-gesture-handler';
 import 'react-native-reanimated';
@@ -16,15 +16,28 @@ import { useColorScheme } from '@/components/useColorScheme';
 import { useAuth } from '@/navigation/auth/AuthContext';
 import { createAuthGate } from '@/navigation/auth/authGate';
 
+import { AppImage } from '@/components/Molecules/AppImage';
+import { FALLBACK_IMAGE } from '@/constants/favorites';
 import { APP_ROUTER } from '@/constants/ROUTER';
-import { uiEventBus } from '@/core/events';
+import { useBottomTabsBackground } from '@/hooks/useBottomTabsBackground';
 import type { AppRestyleTheme } from '@/theme';
 import { trackCtaPress, trackTabLongPress, trackTabPress } from '@/utils/bottomTabsAnalytics';
+import Animated, { FadeIn } from 'react-native-reanimated';
 import { appBottomTabsRef } from '../components/AppBottomTabs/bottomTabsRef';
+import { getActiveAppTabFromRootState } from './addons/getActiveAppTabFromRootState';
 import { rootNavigationRef } from './addons/navigationRef';
 import { SafeAppNavigator, SafeAuthNavigator, SafeModalScreen } from './addons/SafeDetailsScreen';
 import { RootStack } from './addons/stackCteate';
-import { getActiveAppTabFromRootState } from './addons/getActiveAppTabFromRootState';
+
+const IsAuthResolvedComponent = () => {
+  return (
+    <View style={{flex:1,backgroundColor: 'white'}}>
+      <Animated.View entering={FadeIn} style={{flex:1,backgroundColor: 'white'}}>
+        <AppImage source={FALLBACK_IMAGE} contentFit='contain' containerStyle={{flex:1,backgroundColor: 'white'}} />
+      </Animated.View>
+    </View>
+  );
+}
 
 export function RootNavigator() {
   const colorScheme = useColorScheme();
@@ -34,7 +47,9 @@ export function RootNavigator() {
     [colors.backgroundRegular],
   );
   const { isSignedIn, isAuthResolved } = useAuth();
+  useBottomTabsBackground();
   const unreadChats = useChatsTabUnreadIndicator(isSignedIn);
+
   const authGate = createAuthGate({
     isSignedIn,
     navigateToAuth: () => {
@@ -48,22 +63,11 @@ export function RootNavigator() {
     forceRerender((x) => x + 1);
   }, []);
 
-  useEffect(() => {
-    const unsubHide = uiEventBus.on('ui:bottom-tabs:hide', () => {
-      appBottomTabsRef.current?.setVisible(false);
-    });
-    const unsubShow = uiEventBus.on('ui:bottom-tabs:show', () => {
-      appBottomTabsRef.current?.setVisible(true);
-    });
-
-    return () => {
-      unsubHide();
-      unsubShow();
-    };
-  }, []);
 
   if (!isAuthResolved) {
-    return <View style={rootSurfaceStyle} />;
+    return (
+      <IsAuthResolvedComponent/>
+    );
   }
 
   return (

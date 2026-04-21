@@ -3,13 +3,14 @@ import React, { memo, useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useLingui } from '@lingui/react';
 
-import { ms, s } from '@/utils/scale';  
+import { ms, s } from '@/utils/scale';
 import { colors as colorsConstants } from '@/constants/Colors';
 
 import type { Palette } from './AppBottomTabs.palette';
 import type { AppBottomTabsIconBadge } from './AppBottomTabs.types';
 import type { AppBottomTabsTabItem } from './AppBottomTabs.tabs';
 import { styles } from './AppBottomTabs.styles';
+import { Typography } from '@/components/Typography';
 
 export type AppBottomTabsTabButtonProps = {
   item: AppBottomTabsTabItem;
@@ -29,7 +30,7 @@ export const AppBottomTabsTabButton = memo(function AppBottomTabsTabButton({
   iconBadge,
 }: AppBottomTabsTabButtonProps) {
   const { i18n } = useLingui();
-  const iconColor = isActive ? palette.active : palette.muted;
+  const iconColor = isActive ? colorsConstants.mainColor.background : colorsConstants.footerLink.text;
 
   const activeEdgeStyle =
     isActive && item.activeShape === 'left'
@@ -42,8 +43,8 @@ export const AppBottomTabsTabButton = memo(function AppBottomTabsTabButton({
     () =>
       isActive
         ? StyleSheet.create({
-            wash: { backgroundColor: colorsConstants.external.text },
-          }).wash
+          wash: { backgroundColor: colorsConstants.external.text },
+        }).wash
         : undefined,
     [isActive]
   );
@@ -68,18 +69,22 @@ export const AppBottomTabsTabButton = memo(function AppBottomTabsTabButton({
     () =>
       StyleSheet.create({
         surface: {
-          backgroundColor: palette.badgeDot,
-          borderColor: palette.badgeDotRing,
+          backgroundColor: colorsConstants.dangerPrimary.text,
+          borderColor: colorsConstants.dangerPrimary.text,
           borderWidth: StyleSheet.hairlineWidth * 2,
         },
       }).surface,
-    [palette.badgeDot, palette.badgeDotRing]
+    [colorsConstants.dangerPrimary.text]
   );
 
   const badgeCountTextStyle = useMemo(
     () =>
       StyleSheet.create({
-        label: { ...styles.badgeCountText, color: palette.badgeCountText },
+        label: { color: colorsConstants.badge.text,
+           fontSize: ms(10),
+           lineHeight: ms(10),
+           includeFontPadding: false,
+           textAlignVertical: 'center' },
       }).label,
     [palette.badgeCountText]
   );
@@ -124,9 +129,9 @@ export const AppBottomTabsTabButton = memo(function AppBottomTabsTabButton({
               accessibilityLabel={iconBadge.accessibilityLabel}
               accessible
             >
-              <Text testID={`bottom-tab-${item.key}-badge-count`} style={badgeCountTextStyle}>
+              <Typography weight='semibold' style={badgeCountTextStyle}>
                 {countLabel}
-              </Text>
+              </Typography>
             </View>
           ) : null}
         </View>
