@@ -28,6 +28,7 @@ import type { AppRestyleTheme } from '@/theme';
 import { uiLogInfo } from '@/core/logger/uiLog';
 
 import { useHomeSearchAdsData } from './data/useHomeSearchAdsData';
+import { initialHomeSearchUiReducerState, reduceHomeSearchUi } from './flow/homeSearchUi.reducer';
 import { HomeSearchView } from './HomeSearch.screen';
 import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
 
@@ -142,11 +143,24 @@ export function HomeSearchConnectedScreen({ route, navigation }: Props) {
   const { locale, market } = useSatibRuntimeSettings();
   const {hideBottomTabs,showBottomTabs} = useBottomTabsVisibility();
 
-  const [queryDraft, setQueryDraft] = React.useState(route.params?.searchQuery ?? '');
-  const [submittedQuery, setSubmittedQuery] = React.useState(route.params?.searchQuery ?? '');
-  const [sortModalVisible, setSortModalVisible] = React.useState(false);
-  const [selectedSortId, setSelectedSortId] = React.useState<string | null>(null);
-  const [hasSubmittedNonEmptyQuery, setHasSubmittedNonEmptyQuery] = React.useState(false);
+  const routeSearchSeed = route.params?.searchQuery ?? '';
+  const [searchUi, dispatchSearchUi] = React.useReducer(
+    reduceHomeSearchUi,
+    undefined,
+    () =>
+      initialHomeSearchUiReducerState({
+        queryDraft: routeSearchSeed,
+        submittedQuery: routeSearchSeed,
+      }),
+  );
+
+  const {
+    queryDraft,
+    submittedQuery,
+    selectedSortId,
+    sortModalOpen: sortModalVisible,
+    hasSubmittedNonEmptyQuery,
+  } = searchUi;
 
   const searchCategoryId = route.params?.searchCategoryId?.trim() ?? '';
   const searchRegion = route.params?.searchRegion?.trim() ?? '';
@@ -198,11 +212,11 @@ export function HomeSearchConnectedScreen({ route, navigation }: Props) {
   );
   const onSubmitQuery = React.useCallback((value: string) => {
     const trimmed = value.trim();
-    setQueryDraft(value);
-    setSubmittedQuery(trimmed);
-    if (trimmed.length > 0) {
-      setHasSubmittedNonEmptyQuery(true);
-    }
+    dispatchSearchUi({
+      type: 'COMMIT_TEXT_SEARCH',
+      draft: value,
+      submittedTrimmed: trimmed,
+    });
   }, []);
 
   const adsQuery = useHomeSearchAdsData({
@@ -233,6 +247,42 @@ export function HomeSearchConnectedScreen({ route, navigation }: Props) {
       if (timeoutIdRef.current != null) clearTimeout(timeoutIdRef.current);
     };
   }, [onSubmitQuery, searchQuery]);
+
+  const dynamicAttributesCount = Object.keys(searchDynamicAttributes).length;
+  const hasStructuralSearch =
+    searchCategoryId.length > 0 ||
+    searchRegion.length > 0 ||
+    hasPriceFilter ||
+    dynamicAttributesCount > 0;
+
+  /** Лендинг с фильтрами из маршрута: выводим фазу из `initial` без текстового submit. */
+  React.useEffect(() => {
+    if (!hasStructuralSearch) return;
+    if (searchUi.phase !== 'initial') return;
+    dispatchSearchUi({ type: 'COMMIT_STRUCTURAL_ONLY' });
+  }, [hasStructuralSearch, searchUi.phase]);
+
+  const isDebouncePending = submittedQuery.length > 0 && adsQuery.debouncedQuery !== submittedQuery;
+  const isSearchPending = isDebouncePending || adsQuery.isLoading || adsQuery.isFetching;
+  const hasCompletedSearchCycle =
+    (submittedQuery.length > 0 && adsQuery.debouncedQuery === submittedQuery && adsQuery.isFetched) ||
+    (hasStructuralSearch && adsQuery.isFetched && !adsQuery.isLoading);
+
+  const prevSearchPendingRef = React.useRef(false);
+
+  React.useEffect(() => {
+    if (hasCompletedSearchCycle && searchUi.phase === 'pending') {
+      dispatchSearchUi({ type: 'ADS_SESSION_READY' });
+    }
+  }, [hasCompletedSearchCycle, searchUi.phase]);
+
+  React.useEffect(() => {
+    const prev = prevSearchPendingRef.current;
+    prevSearchPendingRef.current = isSearchPending;
+    if (searchUi.phase === 'ready' && !prev && isSearchPending) {
+      dispatchSearchUi({ type: 'ADS_REFRESH_STARTED' });
+    }
+  }, [isSearchPending, searchUi.phase]);
 
   const adsCopy = React.useMemo(
     () => ({
@@ -275,16 +325,15 @@ export function HomeSearchConnectedScreen({ route, navigation }: Props) {
   );
 
   const onPressSort = React.useCallback(() => {
-    setSortModalVisible(true);
+    dispatchSearchUi({ type: 'OPEN_SORT_MODAL' });
   }, []);
 
   const onCloseSortModal = React.useCallback(() => {
-    setSortModalVisible(false);
+    dispatchSearchUi({ type: 'CLOSE_SORT_MODAL' });
   }, []);
 
   const onSelectSortOption = React.useCallback((sortId: string) => {
-    setSelectedSortId(sortId);
-    setSortModalVisible(false);
+    dispatchSearchUi({ type: 'PICK_SORT_APPLIED', sortId });
   }, []);
 
   const onPressFilters = React.useCallback(() => {
@@ -444,7 +493,6 @@ export function HomeSearchConnectedScreen({ route, navigation }: Props) {
     favoriteToggleAnalytics: { screen: 'HomeSearch', target: 'FavoriteButton' },
   });
 
-  const dynamicAttributesCount = Object.keys(searchDynamicAttributes).length;
   const appliedFiltersCount = getStructuredFiltersCount({
     categoryId: searchCategoryId,
     region: searchRegion,
@@ -456,18 +504,7 @@ export function HomeSearchConnectedScreen({ route, navigation }: Props) {
     resetSortId: '__home-search-sort-reset__',
     appliedFiltersCount,
   });
-  const hasStructuralSearch =
-    searchCategoryId.length > 0 ||
-    searchRegion.length > 0 ||
-    hasPriceFilter ||
-    dynamicAttributesCount > 0;
-
   const isInitialState = !hasSubmittedNonEmptyQuery && !hasStructuralSearch;
-  const isDebouncePending = submittedQuery.length > 0 && adsQuery.debouncedQuery !== submittedQuery;
-  const isSearchPending = isDebouncePending || adsQuery.isLoading || adsQuery.isFetching;
-  const hasCompletedSearchCycle =
-    (submittedQuery.length > 0 && adsQuery.debouncedQuery === submittedQuery && adsQuery.isFetched) ||
-    (hasStructuralSearch && adsQuery.isFetched && !adsQuery.isLoading);
 
   return (
     <>
@@ -487,7 +524,7 @@ export function HomeSearchConnectedScreen({ route, navigation }: Props) {
         filterSummaryLine={filterSummaryLine || null}
         filterSummaryTags={filterSummaryTags}
         query={queryDraft ?? ''}
-        onChangeQuery={setQueryDraft}
+        onChangeQuery={(value) => dispatchSearchUi({ type: 'SET_QUERY_DRAFT', draft: value })}
         onSubmitQuery={onSubmitQuery}
         onPressSort={onPressSort}
         onPressFilters={onPressFilters}

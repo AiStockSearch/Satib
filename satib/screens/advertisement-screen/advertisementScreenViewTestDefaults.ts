@@ -10,6 +10,7 @@ export const ADVERTISEMENT_LIST_ITEM_ACTIONS_COPY_RU: AdvertisementListItemActio
   advertiseAdvertised: 'Продлить рекламу',
   editModeration: 'Редактировать',
   republish: 'Опубликовать повторно',
+  deleteListing: 'Удалить объявление',
 };
 
 export const ADVERTISEMENT_MY_ADS_EMPTY_STATE_COPY_RU: AdvertisementMyAdsEmptyStateCopy = {

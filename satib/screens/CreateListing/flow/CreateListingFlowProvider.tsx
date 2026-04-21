@@ -1,7 +1,27 @@
-import React, { createContext, useContext, useMemo, useReducer } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useRef,
+  useSyncExternalStore,
+} from 'react';
 
-import type { LocalMediaItemId } from '@/features/listing-wizard';
-import type { ListingPublishFailureSource } from '../domain/classifyListingPublishFailureSource';
+import { StateMachineEngine } from '@/xstate';
+
+import {
+  createInitialPublishMachineContext,
+  createListingPublishSchema,
+  machineSnapshotToPublishState,
+  type CreateListingPublishAction,
+  type CreateListingPublishMachineContext,
+  type CreateListingPublishMachineEvent,
+  type CreateListingPublishState,
+  type PublishStatus,
+} from './createListingPublish.schema';
+import { dispatchCreateListingPublish } from './createListingPublishDispatch';
+
+export type { CreateListingPublishAction, CreateListingPublishState, UploadedMediaRef } from './createListingPublish.schema';
 
 export type CreateListingFlowMode = 'create' | 'republish' | 'edit';
 
@@ -18,83 +38,6 @@ const CreateListingFlowOptionsContext = createContext<CreateListingFlowOptions>(
 
 export function useCreateListingFlowOptions(): CreateListingFlowOptions {
   return useContext(CreateListingFlowOptionsContext);
-}
-
-type PublishStatus = 'idle' | 'uploading' | 'failed' | 'success';
-
-type UploadedMediaRef = {
-  serverId: string;
-  kind: 'photo' | 'video';
-};
-
-export type CreateListingPublishState = {
-  status: PublishStatus;
-  errorMessage: string | null;
-  /** HTTP-статус последней ошибки persist (create/update), если известен. */
-  persistHttpStatus: number | null;
-  failureSource: ListingPublishFailureSource | null;
-  uploadedById: Record<LocalMediaItemId, UploadedMediaRef>;
-  failedById: Record<LocalMediaItemId, string>;
-};
-
-type CreateListingPublishAction =
-  | { type: 'PUBLISH_RESET' }
-  | { type: 'PUBLISH_START' }
-  | { type: 'PUBLISH_FAIL'; message: string; persistHttpStatus?: number | null; failureSource: ListingPublishFailureSource }
-  | { type: 'PUBLISH_SUCCESS' }
-  | {
-      type: 'PUBLISH_MERGE_UPLOAD_RESULTS';
-      uploadedById: Record<LocalMediaItemId, UploadedMediaRef>;
-      failedById: Record<LocalMediaItemId, string>;
-    }
-  | { type: 'PUBLISH_CLEAR_FAILED' };
-
-function reducer(_state: CreateListingPublishState, action: CreateListingPublishAction): CreateListingPublishState {
-  switch (action.type) {
-    case 'PUBLISH_RESET':
-      return {
-        status: 'idle',
-        errorMessage: null,
-        persistHttpStatus: null,
-        failureSource: null,
-        uploadedById: {},
-        failedById: {},
-      };
-    case 'PUBLISH_START':
-      return {
-        ..._state,
-        status: 'uploading',
-        errorMessage: null,
-        persistHttpStatus: null,
-        failureSource: null,
-        uploadedById: {},
-        failedById: {},
-      };
-    case 'PUBLISH_FAIL':
-      return {
-        ..._state,
-        status: 'failed',
-        errorMessage: action.message,
-        persistHttpStatus: action.persistHttpStatus ?? null,
-        failureSource: action.failureSource,
-      };
-    case 'PUBLISH_SUCCESS':
-      return {
-        ..._state,
-        status: 'success',
-        errorMessage: null,
-        persistHttpStatus: null,
-        failureSource: null,
-      };
-    case 'PUBLISH_MERGE_UPLOAD_RESULTS':
-      return {
-        ..._state,
-        uploadedById: { ..._state.uploadedById, ...action.uploadedById },
-        failedById: { ...action.failedById },
-      };
-    case 'PUBLISH_CLEAR_FAILED':
-      return { ..._state, failedById: {} };
-  }
 }
 
 const CreateListingPublishContext = createContext<{
@@ -129,15 +72,38 @@ export function CreateListingFlowProvider({
   flowMode?: CreateListingFlowMode;
   sourceAdId?: string | null;
 }) {
-  const [publishState, publishDispatch] = useReducer(reducer, {
-    status: 'idle',
-    errorMessage: null,
-    persistHttpStatus: null,
-    failureSource: null,
-    uploadedById: {},
-    failedById: {},
-  });
-  const publishValue = useMemo(() => ({ state: publishState, dispatch: publishDispatch }), [publishState]);
+  const engineRef = useRef<StateMachineEngine<
+    PublishStatus,
+    CreateListingPublishMachineEvent,
+    CreateListingPublishMachineContext
+  > | null>(null);
+  if (engineRef.current == null) {
+    engineRef.current = new StateMachineEngine(
+      createListingPublishSchema(),
+      createInitialPublishMachineContext(),
+      {},
+    );
+  }
+  const engine = engineRef.current;
+
+  const subscribe = useCallback((onStoreChange: () => void) => engine.subscribe(onStoreChange), [engine]);
+  const getMachineSnapshot = useCallback(() => engine.getSnapshot(), [engine]);
+
+  const machineSnapshot = useSyncExternalStore(subscribe, getMachineSnapshot, getMachineSnapshot);
+
+  const publishState = useMemo(
+    () => machineSnapshotToPublishState(machineSnapshot),
+    [machineSnapshot],
+  );
+
+  const dispatch = useCallback(
+    (action: CreateListingPublishAction) => {
+      dispatchCreateListingPublish(engine, action);
+    },
+    [engine],
+  );
+
+  const publishValue = useMemo(() => ({ state: publishState, dispatch }), [publishState, dispatch]);
   const flowOptions = useMemo<CreateListingFlowOptions>(
     () => ({ flowMode, sourceAdId: sourceAdId ?? null }),
     [flowMode, sourceAdId],
@@ -149,5 +115,3 @@ export function CreateListingFlowProvider({
     </CreateListingFlowOptionsContext.Provider>
   );
 }
-
-

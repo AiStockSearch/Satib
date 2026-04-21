@@ -31,6 +31,8 @@ export type AdvertisementListItemActionsCopy = {
   advertiseAdvertised: string;
   editModeration: string;
   republish: string;
+  /** Подпись для кнопки удаления (иконка корзины), для accessibility и локализации. */
+  deleteListing: string;
 };
 
 /** Тексты empty / loading / error для списка объявлений. */

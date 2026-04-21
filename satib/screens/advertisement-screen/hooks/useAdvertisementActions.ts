@@ -1,7 +1,7 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useSyncExternalStore } from 'react';
 import { useTheme } from '@shopify/restyle';
 
-import { useModalVisible } from '@/wrapper/Modal/action.modal';
+import { StateMachineEngine } from '@/xstate';
 import type { AdvertisementStatusStatItem, ListingActionItem, PaymentMethodItem, PaymentMethodSubmitPayload } from '@/components/Modal';
 import { useWallet } from '@/core/react/contexts/WalletContext';
 import type { AppRestyleTheme } from '@/theme';
@@ -11,6 +11,14 @@ import type { PromoteAdMethodDto } from '@/api/ads/ads.types';
 import { generateIdempotencyKey } from '@/utils/idempotencyKey';
 import { renderPaymentMethodIcon } from '@/assets/icons/payment';
 import { PROMOTION_CATALOG, PROMOTION_IDS, type PromotionId } from '../Advertisement.promotions.catalog';
+import {
+  advertisementActionsMachineSchema,
+  advertisementMachineSnapshotToModalFlags,
+  createInitialAdvertisementActionsMachineContext,
+  type AdvertisementActionsEvent,
+  type AdvertisementActionsMachineContext,
+  type AdvertisementActionsState,
+} from '../flow/advertisementActionsMachine.schema';
 import {
   handleBackendNotReady,
   hasOnlyKnownPaidStatusCodes,
@@ -92,65 +100,64 @@ export function useAdvertisementActions(deps: UseAdvertisementActionsDeps = {}) 
     walletBalance,
     actions: { applyPromotionPayment },
   } = useWallet();
-  const [selectedPromotionId, setSelectedPromotionId] = useState<PromotionId>('top');
-  const [isAutoRenewEnabled, setIsAutoRenewEnabled] = useState(false);
-  const [lastAutoRenewAction, setLastAutoRenewAction] = useState<'enable' | 'disable'>('enable');
-  const [selectedAdId, setSelectedAdId] = useState<string | null>(null);
-  const [isCommandInProgress, setIsCommandInProgress] = useState(false);
-  const [paymentRedirectUrl, setPaymentRedirectUrl] = useState<string | null>(null);
- 
-  const {
-    visible: activePromotionsModalVisible,
-    show: showActivePromotionsModal,
-    hide: hideActivePromotionsModal,
-  } = useModalVisible();
-  const {
-    visible: listingActionsModalVisible,
-    show: showListingActionsModal,
-    hide: hideListingActionsModal,
-  } = useModalVisible();
-  const {
-    visible: deactivateModalVisible,
-    show: showDeactivateModal,
-    hide: hideDeactivateModal,
-  } = useModalVisible();
-  const {
-    visible: statusListModalVisible,
-    show: showStatusListModal,
-    hide: hideStatusListModal,
-  } = useModalVisible();
-  const {
-    visible: paymentMethodModalVisible,
-    show: showPaymentMethodModal,
-    hide: hidePaymentMethodModal,
-  } = useModalVisible();
-  const {
-    visible: paymentRedirectModalVisible,
-    show: showPaymentRedirectModal,
-    hide: hidePaymentRedirectModal,
-  } = useModalVisible();
-  const {
-    visible: autoRenewSuccessModalVisible,
-    show: showAutoRenewSuccessModal,
-    hide: hideAutoRenewSuccessModal,
-  } = useModalVisible();
-  const {
-    visible: autoRenewFailModalVisible,
-    show: showAutoRenewFailModal,
-    hide: hideAutoRenewFailModal,
-  } = useModalVisible();
 
-  const onPressDelete = useCallback((id: string) => {
-    setSelectedAdId(id);
-    showDeactivateModal();
-  }, [showDeactivateModal]);
-  const onPressMore = useCallback((id: string) => {
-    setSelectedAdId(id);
-    showListingActionsModal();
-  }, [showListingActionsModal]);
-  const onPressHeaderStatus = useCallback(() => {
-    showStatusListModal();
-  }, [showStatusListModal]);
+  const engineRef = useRef<StateMachineEngine<
+    AdvertisementActionsState,
+    AdvertisementActionsEvent,
+    AdvertisementActionsMachineContext
+  > | null>(null);
+  if (engineRef.current == null) {
+    engineRef.current = new StateMachineEngine(
+      advertisementActionsMachineSchema,
+      createInitialAdvertisementActionsMachineContext(),
+      {},
+    );
+  }
+  const engine = engineRef.current;
+
+  const subscribe = useCallback((onStoreChange: () => void) => engine.subscribe(onStoreChange), [engine]);
+  const getMachineSnapshot = useCallback(() => engine.getSnapshot(), [engine]);
+  const machineSnapshot = useSyncExternalStore(subscribe, getMachineSnapshot, getMachineSnapshot);
+
+  const send = useCallback(
+    (event: AdvertisementActionsEvent) => {
+      engine.send(event);
+    },
+    [engine],
+  );
+
+  const { selectedAdId, selectedPromotionId, isAutoRenewEnabled, lastAutoRenewAction, paymentRedirectUrl } =
+    machineSnapshot.context;
+
+  const modalFlags = useMemo(
+    () => advertisementMachineSnapshotToModalFlags(machineSnapshot),
+    [machineSnapshot],
+  );
+
+  const hideActivePromotionsModal = useCallback(() => send('CLOSE_ACTIVE_PROMOTIONS'), [send]);
+  const hideListingActionsModal = useCallback(() => send('CLOSE_LISTING_ACTIONS'), [send]);
+  const hideDeactivateModal = useCallback(() => send('CLOSE_DEACTIVATE'), [send]);
+  const hideStatusListModal = useCallback(() => send('CLOSE_STATUS_LIST'), [send]);
+  const hidePaymentMethodModal = useCallback(() => send('CLOSE_PAYMENT_METHOD'), [send]);
+  const hidePaymentRedirectModal = useCallback(() => send('CLOSE_PAYMENT_REDIRECT'), [send]);
+  const hideAutoRenewSuccessModal = useCallback(() => send('CLOSE_AUTO_RENEW_SUCCESS'), [send]);
+  const hideAutoRenewFailModal = useCallback(() => send('CLOSE_AUTO_RENEW_FAIL'), [send]);
+
+  const onPressDelete = useCallback(
+    (id: string) => {
+      engine.mergeContext({ selectedAdId: id });
+      send('OPEN_DEACTIVATE');
+    },
+    [engine, send],
+  );
+  const onPressMore = useCallback(
+    (id: string) => {
+      engine.mergeContext({ selectedAdId: id });
+      send('OPEN_LISTING_ACTIONS');
+    },
+    [engine, send],
+  );
+  const onPressHeaderStatus = useCallback(() => send('OPEN_STATUS_LIST'), [send]);
 
   const getPaidStatusInfo = useCallback(
     (adId: string | null) => {
@@ -233,11 +240,10 @@ export function useAdvertisementActions(deps: UseAdvertisementActionsDeps = {}) 
   );
   const onSelectStatusListItem = useCallback(
     (_id: string) => {
-      // В первую очередь закрываем модалку, а затем уведомляем connected слой о выборе.
       hideStatusListModal();
       onSelectStatusListItemFromDeps?.(_id);
     },
-    [hideStatusListModal, onSelectStatusListItemFromDeps]
+    [hideStatusListModal, onSelectStatusListItemFromDeps],
   );
 
   const defaultAdvertiseAmount = useMemo(() => {
@@ -266,58 +272,69 @@ export function useAdvertisementActions(deps: UseAdvertisementActionsDeps = {}) 
     return getAllowedPaymentMethodsForSurface('my-ads', baseMethods);
   }, [advertisePayAmount, walletBalance]);
 
-  const onPressAdvertise = useCallback((id: string) => {
-    setSelectedAdId(id);
-    const paidInfo = getPaidStatusInfo(id);
-    if (paidInfo.raw && !paidInfo.known) {
-      openInDevelopment(onOpenInDevelopment, `Неизвестный paidStatus из backend: ${paidInfo.raw}. Нужен маппинг paidStatus → UI-пакеты.`);
-      return;
-    }
-    showActivePromotionsModal();
-  }, [getPaidStatusInfo, onOpenInDevelopment, showActivePromotionsModal]);
+  const onPressAdvertise = useCallback(
+    (id: string) => {
+      engine.mergeContext({ selectedAdId: id });
+      const paidInfo = getPaidStatusInfo(id);
+      if (paidInfo.raw && !paidInfo.known) {
+        openInDevelopment(
+          onOpenInDevelopment,
+          `Неизвестный paidStatus из backend: ${paidInfo.raw}. Нужен маппинг paidStatus → UI-пакеты.`,
+        );
+        return;
+      }
+      send('SHOW_ACTIVE_PROMOTIONS');
+    },
+    [engine, getPaidStatusInfo, onOpenInDevelopment, send],
+  );
+
   const runAutoRenew = useCallback(async () => {
-    hideAutoRenewFailModal();
+    send('CLOSE_AUTO_RENEW_FAIL');
 
     const guardedAdId = withSelectedAdGuard(selectedAdId, onOpenInDevelopment, (adId) => adId);
     if (!guardedAdId) return;
 
     if (isAutoRenewEnabled) {
-      // Пока backend контракт toggle-off не уточнён — не делаем сетевой вызов.
       openInDevelopment(onOpenInDevelopment, 'Отключение автопродления требует уточнения backend-контракта (toggle-off).');
       return;
     }
     const payAmount = PROMOTION_CATALOG.autorenew.price;
     const isSuccess = walletBalance >= payAmount;
     if (isSuccess) {
-      await runWithCommandLock(setIsCommandInProgress, async () => {
-        try {
-          await adsApi.bumpFree(guardedAdId);
-          applyPromotionPayment({ methodId: 'wallet', payAmount, bonusEnabled: false });
-          setIsAutoRenewEnabled(true);
-          setLastAutoRenewAction('enable');
-          showAutoRenewSuccessModal();
-          onDidMutateList?.();
-        } catch (err) {
-          const parsed = parseApiError(err, 'Не удалось включить автопродление');
-          // UX: используем существующую fail-модалку; подробности пока не выводим в UI.
-          if (handleBackendNotReady(parsed, onOpenInDevelopment, 'Функция автопродления будет доступна после обновления сервера.')) {
-            return;
+      await runWithCommandLock(
+        (v) => engine.mergeContext({ commandInProgress: v }),
+        async () => {
+          try {
+            await adsApi.bumpFree(guardedAdId);
+            applyPromotionPayment({ methodId: 'wallet', payAmount, bonusEnabled: false });
+            engine.mergeContext({
+              isAutoRenewEnabled: true,
+              lastAutoRenewAction: 'enable',
+            });
+            send('OPEN_AUTO_RENEW_SUCCESS');
+            onDidMutateList?.();
+          } catch (err) {
+            const parsed = parseApiError(err, 'Не удалось включить автопродление');
+            if (
+              handleBackendNotReady(parsed, onOpenInDevelopment, 'Функция автопродления будет доступна после обновления сервера.')
+            ) {
+              return;
+            }
+            send('OPEN_AUTO_RENEW_FAIL');
           }
-          showAutoRenewFailModal();
-        }
-      });
+        },
+      );
       return;
     }
-    showAutoRenewFailModal();
+    send('OPEN_AUTO_RENEW_FAIL');
   }, [
     applyPromotionPayment,
-    hideAutoRenewFailModal,
+    engine,
     isAutoRenewEnabled,
     onDidMutateList,
     onOpenInDevelopment,
     selectedAdId,
-    showAutoRenewFailModal,
-    showAutoRenewSuccessModal,
+    send,
     walletBalance,
   ]);
 
@@ -329,11 +346,11 @@ export function useAdvertisementActions(deps: UseAdvertisementActionsDeps = {}) 
         return;
       }
       if (!(promotionId in PROMOTION_CATALOG)) return;
-      setSelectedPromotionId(promotionId as PromotionId);
+      engine.mergeContext({ selectedPromotionId: promotionId as PromotionId });
       hideActivePromotionsModal();
-      showPaymentMethodModal();
+      send('OPEN_PAYMENT_METHOD');
     },
-    [hideActivePromotionsModal, onOpenInDevelopment, showPaymentMethodModal]
+    [engine, hideActivePromotionsModal, onOpenInDevelopment, send],
   );
   const onSelectListingAction = useCallback(
     (id: string) => {
@@ -355,15 +372,18 @@ export function useAdvertisementActions(deps: UseAdvertisementActionsDeps = {}) 
         hideListingActionsModal();
         const paidInfo = getPaidStatusInfo(selectedAdId);
         if (paidInfo.raw && !paidInfo.known) {
-          openInDevelopment(onOpenInDevelopment, `Неизвестный paidStatus из backend: ${paidInfo.raw}. Нужен маппинг paidStatus → UI-пакеты.`);
+          openInDevelopment(
+            onOpenInDevelopment,
+            `Неизвестный paidStatus из backend: ${paidInfo.raw}. Нужен маппинг paidStatus → UI-пакеты.`,
+          );
           return;
         }
-        showActivePromotionsModal();
+        send('SHOW_ACTIVE_PROMOTIONS');
         return;
       }
       if (id === 'deactivate') {
         hideListingActionsModal();
-        showDeactivateModal();
+        send('OPEN_DEACTIVATE');
         return;
       }
       if (id === 'autorenew') {
@@ -380,8 +400,7 @@ export function useAdvertisementActions(deps: UseAdvertisementActionsDeps = {}) 
       onPressEditListing,
       runAutoRenew,
       selectedAdId,
-      showActivePromotionsModal,
-      showDeactivateModal,
+      send,
     ],
   );
   const onConfirmDeactivate = useCallback(async () => {
@@ -390,26 +409,28 @@ export function useAdvertisementActions(deps: UseAdvertisementActionsDeps = {}) 
     const guardedAdId = withSelectedAdGuard(selectedAdId, onOpenInDevelopment, (adId) => adId);
     if (!guardedAdId) return;
 
-    await runWithCommandLock(setIsCommandInProgress, async () => {
-      try {
-        await adsApi.archiveAd(guardedAdId);
-        onDidMutateList?.();
-      } catch (err) {
-        const parsed = parseApiError(err, 'Не удалось деактивировать объявление');
-        if (handleBackendNotReady(parsed, onOpenInDevelopment, 'Функция деактивации будет доступна после обновления сервера.')) {
-          return;
+    await runWithCommandLock(
+      (v) => engine.mergeContext({ commandInProgress: v }),
+      async () => {
+        try {
+          await adsApi.archiveAd(guardedAdId);
+          onDidMutateList?.();
+        } catch (err) {
+          const parsed = parseApiError(err, 'Не удалось деактивировать объявление');
+          if (handleBackendNotReady(parsed, onOpenInDevelopment, 'Функция деактивации будет доступна после обновления сервера.')) {
+            return;
+          }
+          onOpenInDevelopment?.({
+            title: 'Ошибка',
+            description: parsed.message,
+          });
         }
-        onOpenInDevelopment?.({
-          title: 'Ошибка',
-          description: parsed.message,
-        });
-      }
-    });
-  }, [hideDeactivateModal, onDidMutateList, onOpenInDevelopment, selectedAdId]);
+      },
+    );
+  }, [engine, hideDeactivateModal, onDidMutateList, onOpenInDevelopment, selectedAdId]);
 
   const onClosePaymentRedirectModal = useCallback(() => {
     hidePaymentRedirectModal();
-    setPaymentRedirectUrl(null);
     onDidMutateList?.();
   }, [hidePaymentRedirectModal, onDidMutateList]);
 
@@ -435,74 +456,73 @@ export function useAdvertisementActions(deps: UseAdvertisementActionsDeps = {}) 
         return;
       }
 
-      await runWithCommandLock(setIsCommandInProgress, async () => {
-        try {
-          const promoteResult = await adsApi.promoteAd(guardedAdId, {
-            method: apiMethod,
-            services: [{ code: promotionServiceCode, durationDays: promotionDurationDays }],
-            idempotencyKey: generateIdempotencyKey(),
-            preferredCurrency: 'UZS',
-          });
+      await runWithCommandLock(
+        (v) => engine.mergeContext({ commandInProgress: v }),
+        async () => {
+          try {
+            const promoteResult = await adsApi.promoteAd(guardedAdId, {
+              method: apiMethod,
+              services: [{ code: promotionServiceCode, durationDays: promotionDurationDays }],
+              idempotencyKey: generateIdempotencyKey(),
+              preferredCurrency: 'UZS',
+            });
 
-          // Wallet model: списываем только при оплате кошельком.
-          if (apiMethod === 'INTERNAL') {
-            applyPromotionPayment(payload);
-          }
+            if (apiMethod === 'INTERNAL') {
+              applyPromotionPayment(payload);
+            }
 
-          hidePaymentMethodModal();
-          if (apiMethod !== 'INTERNAL') {
-            const redirect = promoteResult.redirectUrl?.trim();
-            if (redirect) {
-              setPaymentRedirectUrl(redirect);
-              showPaymentRedirectModal();
+            hidePaymentMethodModal();
+            if (apiMethod !== 'INTERNAL') {
+              const redirect = promoteResult.redirectUrl?.trim();
+              if (redirect) {
+                engine.mergeContext({ paymentRedirectUrl: redirect });
+                send('OPEN_PAYMENT_REDIRECT');
+                return;
+              }
+            }
+            onDidMutateList?.();
+          } catch (err) {
+            const parsed = parseApiError(err, 'Не удалось оплатить продвижение');
+            if (parsed.message.includes('Некорректные тарифы продвижения')) {
+              onOpenInDevelopment?.({
+                title: 'Некорректные тарифы продвижения',
+                description: `Проверьте backend-контракт для promotion: code=${promotionServiceCode}, durationDays=${promotionDurationDays}, method=${apiMethod}.`,
+              });
               return;
             }
+            if (handleBackendNotReady(parsed, onOpenInDevelopment, 'Оплата продвижения будет доступна после обновления сервера.')) {
+              hidePaymentMethodModal();
+              return;
+            }
+            onOpenInDevelopment?.({ title: 'Ошибка', description: parsed.message });
           }
-          onDidMutateList?.();
-        } catch (err) {
-          const parsed = parseApiError(err, 'Не удалось оплатить продвижение');
-          if (parsed.message.includes('Некорректные тарифы продвижения')) {
-            onOpenInDevelopment?.({
-              title: 'Некорректные тарифы продвижения',
-              description: `Проверьте backend-контракт для promotion: code=${promotionServiceCode}, durationDays=${promotionDurationDays}, method=${apiMethod}.`,
-            });
-            return;
-          }
-          if (handleBackendNotReady(parsed, onOpenInDevelopment, 'Оплата продвижения будет доступна после обновления сервера.')) {
-            hidePaymentMethodModal();
-            return;
-          }
-          onOpenInDevelopment?.({ title: 'Ошибка', description: parsed.message });
-        }
-      });
+        },
+      );
     },
     [
       applyPromotionPayment,
+      engine,
       hidePaymentMethodModal,
       onDidMutateList,
       onOpenInDevelopment,
       selectedAdId,
       selectedPromotionId,
-      showPaymentRedirectModal,
-    ]
+      send,
+    ],
   );
 
+  const isCommandInProgress = machineSnapshot.context.commandInProgress;
+
   return {
-    activePromotionsModalVisible,
+    ...modalFlags,
     hideActivePromotionsModal,
-    listingActionsModalVisible,
     hideListingActionsModal,
-    deactivateModalVisible,
     hideDeactivateModal,
-    statusListModalVisible,
     hideStatusListModal,
-    paymentMethodModalVisible,
     hidePaymentMethodModal,
     paymentMethodModalMethods,
-    paymentRedirectModalVisible,
     paymentRedirectUrl,
     onClosePaymentRedirectModal,
-    autoRenewSuccessModalVisible,
     hideAutoRenewSuccessModal,
     autoRenewSuccessTitle:
       lastAutoRenewAction === 'disable' ? 'Автопродление отключено' : 'Автопродление включено',
@@ -510,7 +530,6 @@ export function useAdvertisementActions(deps: UseAdvertisementActionsDeps = {}) 
       lastAutoRenewAction === 'disable'
         ? 'Автопродление больше не будет применяться к объявлению'
         : 'Объявление будет продлеваться автоматически',
-    autoRenewFailModalVisible,
     hideAutoRenewFailModal,
     runAutoRenew,
     onPressDelete,

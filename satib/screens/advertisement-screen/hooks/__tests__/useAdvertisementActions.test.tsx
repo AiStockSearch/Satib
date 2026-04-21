@@ -7,12 +7,6 @@ import { adsApi } from '@/api/ads';
 
 import { getAllowedPaymentMethodsForSurface, useAdvertisementActions } from '../useAdvertisementActions';
 
-const mockUseModalVisible = jest.fn();
-
-jest.mock('@/wrapper/Modal/action.modal', () => ({
-  useModalVisible: () => mockUseModalVisible(),
-}));
-
 jest.mock('@/api/ads', () => {
   const actual = jest.requireActual('@/api/ads');
   return {
@@ -35,24 +29,6 @@ jest.mock('@/core/react/contexts/WalletContext', () => ({
 
 const mockPromoteAd = adsApi.promoteAd as unknown as jest.Mock;
 
-function setupModalMocks() {
-  const activePromotions = { show: jest.fn(), hide: jest.fn(), visible: false };
-  const listingActions = { show: jest.fn(), hide: jest.fn(), visible: false };
-  const deactivate = { show: jest.fn(), hide: jest.fn(), visible: false };
-  const statuses = { show: jest.fn(), hide: jest.fn(), visible: false };
-  const payment = { show: jest.fn(), hide: jest.fn(), visible: false };
-  const paymentRedirect = { show: jest.fn(), hide: jest.fn(), visible: false };
-  const autoRenewSuccess = { show: jest.fn(), hide: jest.fn(), visible: false };
-  const autoRenewFail = { show: jest.fn(), hide: jest.fn(), visible: false };
-
-  // React 19 / renderHook can render more than once; keep the sequence stable across extra renders.
-  const seq = [activePromotions, listingActions, deactivate, statuses, payment, paymentRedirect, autoRenewSuccess, autoRenewFail];
-  let i = 0;
-  mockUseModalVisible.mockImplementation(() => seq[i++ % seq.length]);
-
-  return { activePromotions, listingActions, deactivate, statuses, payment, paymentRedirect, autoRenewSuccess, autoRenewFail };
-}
-
 function hookWrapper({ children }: { children: React.ReactNode }) {
   return <AppRestyleProvider forcedScheme='light'>{children}</AppRestyleProvider>;
 }
@@ -63,72 +39,72 @@ describe('useAdvertisementActions', () => {
     mockPromoteAd.mockResolvedValue({ status: 'ok' });
   });
 
-  it('opens delete/listing/status modals from handlers', () => {
-    const refs = setupModalMocks();
-    const { result } = renderHook(() => useAdvertisementActions(), { wrapper: hookWrapper });
-
+  it('opens delete, listing-actions, and status modals from handlers (one surface at a time)', () => {
+    const { result: deleteHook } = renderHook(() => useAdvertisementActions(), { wrapper: hookWrapper });
     act(() => {
-      result.current.onPressDelete('ad-1');
-      result.current.onPressMore('ad-1');
-      result.current.onPressHeaderStatus();
+      deleteHook.current.onPressDelete('ad-1');
     });
+    expect(deleteHook.current.deactivateModalVisible).toBe(true);
 
-    expect(refs.deactivate.show).toHaveBeenCalledTimes(1);
-    expect(refs.listingActions.show).toHaveBeenCalledTimes(1);
-    expect(refs.statuses.show).toHaveBeenCalledTimes(1);
+    const { result: moreHook } = renderHook(() => useAdvertisementActions(), { wrapper: hookWrapper });
+    act(() => {
+      moreHook.current.onPressMore('ad-1');
+    });
+    expect(moreHook.current.listingActionsModalVisible).toBe(true);
+
+    const { result: statusHook } = renderHook(() => useAdvertisementActions(), { wrapper: hookWrapper });
+    act(() => {
+      statusHook.current.onPressHeaderStatus();
+    });
+    expect(statusHook.current.statusListModalVisible).toBe(true);
   });
 
   it('routes listing action to promotions flow', () => {
-    const refs = setupModalMocks();
     const { result } = renderHook(() => useAdvertisementActions(), { wrapper: hookWrapper });
 
     act(() => {
       result.current.onSelectListingAction('promotions');
     });
 
-    expect(refs.listingActions.hide).toHaveBeenCalledTimes(1);
-    expect(refs.activePromotions.show).toHaveBeenCalledTimes(1);
-    expect(refs.deactivate.show).not.toHaveBeenCalled();
+    expect(result.current.listingActionsModalVisible).toBe(false);
+    expect(result.current.activePromotionsModalVisible).toBe(true);
+    expect(result.current.deactivateModalVisible).toBe(false);
   });
 
   it('routes listing action to deactivate flow and confirm closes modal', () => {
-    const refs = setupModalMocks();
     const { result } = renderHook(() => useAdvertisementActions(), { wrapper: hookWrapper });
 
     act(() => {
       result.current.onSelectListingAction('deactivate');
     });
 
-    expect(refs.listingActions.hide).toHaveBeenCalledTimes(1);
-    expect(refs.deactivate.show).toHaveBeenCalledTimes(1);
+    expect(result.current.listingActionsModalVisible).toBe(false);
+    expect(result.current.deactivateModalVisible).toBe(true);
   });
 
   it('hides status modal on status selection', () => {
-    const refs = setupModalMocks();
     const { result } = renderHook(() => useAdvertisementActions(), { wrapper: hookWrapper });
 
     act(() => {
       result.current.onSelectStatusListItem('active');
     });
 
-    expect(refs.statuses.hide).toHaveBeenCalledTimes(1);
+    expect(result.current.statusListModalVisible).toBe(false);
   });
 
   it('only closes listing actions for non-special action', () => {
-    const refs = setupModalMocks();
     const { result } = renderHook(() => useAdvertisementActions(), { wrapper: hookWrapper });
 
     act(() => {
       result.current.onSelectListingAction('edit');
     });
 
-    expect(refs.listingActions.hide).toHaveBeenCalledTimes(1);
-    expect(refs.activePromotions.show).not.toHaveBeenCalled();
-    expect(refs.deactivate.show).not.toHaveBeenCalled();
+    expect(result.current.listingActionsModalVisible).toBe(false);
+    expect(result.current.activePromotionsModalVisible).toBe(false);
+    expect(result.current.deactivateModalVisible).toBe(false);
   });
 
   it('allows wallet and payme methods for My Ads surface', async () => {
-    const refs = setupModalMocks();
     const onOpenInDevelopment = jest.fn();
     const { result } = renderHook(() => useAdvertisementActions({ onOpenInDevelopment }), { wrapper: hookWrapper });
     expect(result.current.paymentMethodModalMethods?.map((method) => method.id)).toEqual(['wallet', 'payme']);
@@ -142,7 +118,7 @@ describe('useAdvertisementActions', () => {
     });
     expect(mockPromoteAd).not.toHaveBeenCalled();
     expect(onOpenInDevelopment).toHaveBeenCalledWith(
-      expect.objectContaining({ description: expect.stringContaining('пока не поддерживается') })
+      expect.objectContaining({ description: expect.stringContaining('пока не поддерживается') }),
     );
 
     await act(async () => {
@@ -150,7 +126,7 @@ describe('useAdvertisementActions', () => {
     });
     expect(mockPromoteAd).toHaveBeenLastCalledWith(
       'ad-1',
-      expect.objectContaining({ method: 'INTERNAL' })
+      expect.objectContaining({ method: 'INTERNAL' }),
     );
 
     mockPromoteAd.mockClear();
@@ -160,12 +136,11 @@ describe('useAdvertisementActions', () => {
     });
     expect(mockPromoteAd).toHaveBeenCalledWith(
       'ad-1',
-      expect.objectContaining({ method: 'PAYME' })
+      expect.objectContaining({ method: 'PAYME' }),
     );
-    expect(refs.paymentRedirect.show).toHaveBeenCalledTimes(1);
     expect(result.current.paymentRedirectUrl).toBe('https://example.com/payme');
-    expect(result.current.paymentRedirectModalVisible).toBe(false);
-    expect(refs.payment.hide).toHaveBeenCalledTimes(3);
+    expect(result.current.paymentRedirectModalVisible).toBe(true);
+    expect(result.current.paymentMethodModalVisible).toBe(false);
   });
 
   it('filters methods for my-ads surface resolver', () => {

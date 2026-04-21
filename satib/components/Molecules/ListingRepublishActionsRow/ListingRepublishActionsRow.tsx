@@ -35,6 +35,7 @@ export const ListingRepublishActionsRow = memo(function ListingRepublishActionsR
   republishLabel,
   onPressRepublish,
   onPressDelete,
+  deleteAccessibilityLabel,
   republishTestID,
   deleteTestID,
 }: ListingRepublishActionsRowProps) {
@@ -52,6 +53,7 @@ export const ListingRepublishActionsRow = memo(function ListingRepublishActionsR
       />
       <TouchableOpacity
         accessibilityRole='button'
+        accessibilityLabel={deleteAccessibilityLabel}
         style={styles.trashBtn}
         onPress={onPressDelete}
         testID={deleteTestID}

@@ -9,6 +9,7 @@ export default {
   Default: () => (
     <ListingModerationActionsRow
       editLabel='Редактировать'
+      deleteAccessibilityLabel='Удалить объявление'
       editTestID='cosmos-listing-edit'
       deleteTestID='cosmos-listing-delete'
       onPressEdit={noop}
@@ -18,6 +19,7 @@ export default {
   ShortLabels: () => (
     <ListingModerationActionsRow
       editLabel='Edit'
+      deleteAccessibilityLabel='Delete listing'
       editTestID='cosmos-listing-edit-en'
       deleteTestID='cosmos-listing-del-en'
       onPressEdit={noop}
@@ -27,6 +29,7 @@ export default {
   LongEdit: () => (
     <ListingModerationActionsRow
       editLabel='Изменить текст и фото'
+      deleteAccessibilityLabel='Удалить объявление'
       editTestID='cosmos-listing-edit-long'
       deleteTestID='cosmos-listing-delete-long'
       onPressEdit={noop}
@@ -36,6 +39,7 @@ export default {
   DraftStyle: () => (
     <ListingModerationActionsRow
       editLabel='Доработать черновик'
+      deleteAccessibilityLabel='Удалить объявление'
       editTestID='cosmos-listing-edit-draft'
       deleteTestID='cosmos-listing-delete-draft'
       onPressEdit={noop}
@@ -45,6 +49,7 @@ export default {
   Resubmit: () => (
     <ListingModerationActionsRow
       editLabel='Отправить повторно'
+      deleteAccessibilityLabel='Удалить объявление'
       editTestID='cosmos-listing-edit-resubmit'
       deleteTestID='cosmos-listing-delete-resubmit'
       onPressEdit={noop}

@@ -35,6 +35,7 @@ export function useAdvertisementScreenCopy(): AdvertisementScreenCopy {
         advertiseAdvertised: i18n._(t`Продлить рекламу`),
         editModeration: i18n._(t`Редактировать`),
         republish: i18n._(t`Опубликовать повторно`),
+        deleteListing: i18n._(t`Удалить объявление`),
       },
       myAdsEmptyStateCopy: {
         loadingTitle: i18n._(t`Загрузка…`),

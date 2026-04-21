@@ -231,7 +231,3 @@ const HomeScreenGuarded = withRuntimeSafeScreen(HomeScreenInner, {
 
 export { HomeScreenGuarded as HomeScreen };
 export default HomeScreenGuarded;
-
-const styles = StyleSheet.create({
-  root: { flex: 1 },
-});

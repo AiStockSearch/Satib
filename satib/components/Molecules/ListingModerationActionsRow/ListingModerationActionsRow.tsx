@@ -40,6 +40,7 @@ export const ListingModerationActionsRow = memo(function ListingModerationAction
   editLabel,
   onPressEdit,
   onPressDelete,
+  deleteAccessibilityLabel,
   editTestID,
   deleteTestID,
 }: ListingModerationActionsRowProps) {
@@ -58,6 +59,7 @@ export const ListingModerationActionsRow = memo(function ListingModerationAction
       />
       <TouchableOpacity
         accessibilityRole='button'
+        accessibilityLabel={deleteAccessibilityLabel}
         style={styles.trashBtn}
         onPress={onPressDelete}
         testID={deleteTestID}

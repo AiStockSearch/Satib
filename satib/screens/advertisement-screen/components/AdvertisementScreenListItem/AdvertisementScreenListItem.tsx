@@ -96,6 +96,7 @@ export const AdvertisementScreenListItem = memo(function AdvertisementScreenList
     moderation: (
       <ListingModerationActionsRow
         editLabel={listItemActionsCopy.editModeration}
+        deleteAccessibilityLabel={listItemActionsCopy.deleteListing}
         onPressEdit={() => onPressEdit(item.id)}
         onPressDelete={() => onPressDelete(item.id)}
         editTestID={`advertisement-edit-${item.id}`}
@@ -105,6 +106,7 @@ export const AdvertisementScreenListItem = memo(function AdvertisementScreenList
     inactive: (
       <ListingRepublishActionsRow
         republishLabel={listItemActionsCopy.republish}
+        deleteAccessibilityLabel={listItemActionsCopy.deleteListing}
         onPressRepublish={() => (onPressRepublish ?? onPressAdvertise)(item.id)}
         onPressDelete={() => onPressDelete(item.id)}
         republishTestID={`advertisement-republish-${item.id}`}
@@ -114,6 +116,7 @@ export const AdvertisementScreenListItem = memo(function AdvertisementScreenList
     withdrawn: (
       <ListingRepublishActionsRow
         republishLabel={listItemActionsCopy.republish}
+        deleteAccessibilityLabel={listItemActionsCopy.deleteListing}
         onPressRepublish={() => (onPressRepublish ?? onPressAdvertise)(item.id)}
         onPressDelete={() => onPressDelete(item.id)}
         republishTestID={`advertisement-republish-${item.id}`}

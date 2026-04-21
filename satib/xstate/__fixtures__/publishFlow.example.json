@@ -1,0 +1,31 @@
+{
+  "id": "createListingPublish",
+  "initialState": "idle",
+  "metadata": { "version": 1 },
+  "context": { "attempt": 0 },
+  "states": {
+    "idle": {
+      "meta": { "titleKey": "listing.publish.idle" },
+      "on": {
+        "START": { "target": "uploading", "assign": { "errorMessage": null }, "actions": ["logStart"] }
+      }
+    },
+    "uploading": {
+      "meta": { "titleKey": "listing.publish.uploading", "primaryDisabled": true },
+      "on": {
+        "SUCCESS": { "target": "success", "actions": ["logSuccess"] },
+        "FAIL": { "target": "failed", "assign": { "errorMessage": "generic" }, "actions": ["logFailure"] }
+      }
+    },
+    "failed": {
+      "meta": { "titleKey": "listing.publish.failed", "retryEvent": "RESET" },
+      "on": {
+        "RESET": { "target": "idle", "actions": ["clearError"] }
+      }
+    },
+    "success": {
+      "meta": { "titleKey": "listing.publish.success" },
+      "on": {}
+    }
+  }
+}

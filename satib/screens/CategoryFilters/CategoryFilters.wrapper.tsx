@@ -6,7 +6,6 @@ import type { ListingWizardCategorySegment } from '@/features/listing-wizard';
 import { CategoryTreeSearchModalConnected } from '@/components/Modal/CategoryTreeSearchModal';
 import { SearchableListModalConnected } from '@/components/Modal/SearchableListModal';
 import { useCategoryFiltersState } from '@/screens/CategoryFilters/hooks/useCategoryFiltersState';
-import type { DynamicFieldSchema } from '@/screens/CategoryFilters/domain/dynamicAttributesSchema';
 import { pruneDynamicAttributes } from '@/screens/CategoryFilters/domain/pruneDynamicAttributes';
 import {
   mapCategorySchemaToDynamicFields,
@@ -57,7 +56,6 @@ export function CategoryFiltersWrapper({
   onCategorySlotBlocked,
 }: CategoryFiltersWrapperProps) {
   const { state, update, reset, applyPickedMap } = useCategoryFiltersState(initialValues);
-  const [effectiveSchema, setEffectiveSchema] = useState<DynamicFieldSchema[]>([]);
   const [dynamicAttributeModalFieldKey, setDynamicAttributeModalFieldKey] = useState<string | null>(null);
   const leafCategoryId = state.categoryPath[state.categoryPath.length - 1]?.id ?? '';
 
@@ -95,34 +93,28 @@ export function CategoryFiltersWrapper({
     applyPickedMap(pickedMap, vm.selectedLocation);
   }, [applyPickedMap, pickedMap, vm.selectedLocation]);
 
-  const categoryPathKey = useMemo(
-    () => JSON.stringify(state.categoryPath.map((segment) => segment.id)),
-    [state.categoryPath],
-  );
-  useEffect(() => {
+  const effectiveSchema = useMemo(() => {
     const backendFields = mapCategorySchemaToDynamicFields(categorySchemaQuery.data?.schema, locale);
-    const nextSchema = resolveEffectiveDynamicSchema({
+    return resolveEffectiveDynamicSchema({
       leafCategoryId,
       categoryPathTitles: state.categoryPath.map((segment) => segment.title),
       categoryLegacyDisplay: state.categoryLegacyDisplay,
       backendFields,
     });
-    setEffectiveSchema(nextSchema);
-
-    const prunedDynamicAttributes = pruneDynamicAttributes(state.dynamicAttributes, nextSchema);
-    if (!areDynamicAttributesEqual(prunedDynamicAttributes, state.dynamicAttributes)) {
-      update({ dynamicAttributes: prunedDynamicAttributes });
-    }
   }, [
-    categoryPathKey,
     categorySchemaQuery.data?.schema,
     leafCategoryId,
     locale,
     state.categoryLegacyDisplay,
     state.categoryPath,
-    state.dynamicAttributes,
-    update,
   ]);
+
+  useEffect(() => {
+    const prunedDynamicAttributes = pruneDynamicAttributes(state.dynamicAttributes, effectiveSchema);
+    if (!areDynamicAttributesEqual(prunedDynamicAttributes, state.dynamicAttributes)) {
+      update({ dynamicAttributes: prunedDynamicAttributes });
+    }
+  }, [effectiveSchema, state.dynamicAttributes, update]);
 
   const categoryModalInitial1 = useMemo(
     () => state.categoryPath.slice(0, 1),
