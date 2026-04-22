@@ -8,6 +8,8 @@ import type { VehicleResolvedKeys } from '@/features/vehicle-attributes/domain/v
 import type { ListingWizardCharacteristicValue } from '@/features/listing-wizard';
 import type { SearchItem, SearchSubmitPayload } from '@/components/Modal/SearchableListModal/SearchableListModal.types';
 
+export type { CharacteristicWizardRowVm } from '@/screens/CreateListing/domain/characteristicWizardLogic';
+
 export type CharacteristicWizardCopy = {
   emptyTitle: string;
   emptyDescription: string;
@@ -26,6 +28,7 @@ export type CharacteristicWizardCopy = {
   invalidNumberErrorText: string;
 };
 
+/** Пропсы каскада транспорта с родителя (шаг 2 мастера); модалка списка поднимается в `connected`. */
 export type CharacteristicWizardVehicleCascadeProps = {
   keys: VehicleResolvedKeys;
   kind: VehicleKind | null;
@@ -52,15 +55,6 @@ export type CharacteristicWizardProps = {
   vehicleCascade?: CharacteristicWizardVehicleCascadeProps | undefined;
 };
 
-export type CharacteristicWizardRowVm = {
-  code: string;
-  label: string;
-  valueText: string;
-  disabled?: boolean;
-  status?: 'default' | 'error';
-  errorText?: string;
-};
-
 export type CharacteristicWizardViewStyles = {
   root: ViewStyle;
   list: ViewStyle;
@@ -83,25 +77,15 @@ export type CharacteristicWizardViewProps = {
 
   rows: CharacteristicWizardRowVm[];
   onPressRow: (code: string) => void;
+  onChangeInlineText: (code: string, value: string) => void;
 
   isSearchableListVisible: boolean;
-  isTextModalVisible: boolean;
   modalItems: SearchItem[];
   selectedIds: string[];
   modalMode: 'single' | 'multi';
   onCloseActive: () => void;
   onSubmitSelection: (payload: SearchSubmitPayload) => void;
   onRetry?: () => void;
-
-  inputLabel: string;
-  inputPlaceholder: string;
-  inputTitle: string;
-  inputValue: string;
-  onChangeInputValue: (text: string) => void;
-  onApplyInputValue: () => void;
-  inputKeyboardType: 'default' | 'numeric';
-  inputStatus?: 'default' | 'error';
-  inputErrorText?: string;
 };
 
 // Backward-compatible aliases for existing imports.

@@ -7,6 +7,25 @@ import {
 
 import type { HomeAdsMapperCopy, HomeSectionItem } from '../HomeSubcategories.types';
 
+function readAddressCandidate(ad: AdListItemDto, keys: string[]): string {
+  const record = ad as Record<string, unknown>;
+  for (const key of keys) {
+    const value = record[key];
+    if (typeof value === 'string' && value.trim().length > 0) return value.trim();
+  }
+  const locationRecord =
+    typeof record.location === 'object' && record.location != null && !Array.isArray(record.location)
+      ? (record.location as Record<string, unknown>)
+      : null;
+  if (locationRecord) {
+    for (const key of keys) {
+      const value = locationRecord[key];
+      if (typeof value === 'string' && value.trim().length > 0) return value.trim();
+    }
+  }
+  return '';
+}
+
 function parseIsoTimestampMs(input: string): number | null {
   const s = String(input ?? '').trim();
   if (!s) return null;
@@ -152,8 +171,9 @@ export function mapAdToHomeItem(
     titleText: ad.title?.trim() ?? '',
     images: images?.map((entry) => String(entry?.uri ?? '').trim()).filter(Boolean),
     addressInput: {
-      addressRaw: ad.addressRaw,
-      address: ad.address,
+      addressRaw: readAddressCandidate(ad, ['addressRaw', 'address_raw']),
+      address: readAddressCandidate(ad, ['address']),
+      locationLine: ad.location_line,
       city: ad.city_name,
       region: ad.region_name ?? ad.region,
     },

@@ -7,8 +7,14 @@ export {
   resolveCharacteristicValueText,
 } from '../characteristicPresentation';
 
-export { createCharacteristicWizardLogic, CharacteristicWizardLogic } from '../characteristicWizardLogic';
+export {
+  createCharacteristicWizardLogic,
+  CharacteristicWizardLogic,
+  resolveCharacteristicInlineEdit,
+  usesInlineTextCharacteristic,
+} from '../characteristicWizardLogic';
 export type {
+  CharacteristicInlineEditKind,
   CharacteristicWizardModalState,
   CharacteristicWizardRowVm,
 } from '../characteristicWizardLogic';

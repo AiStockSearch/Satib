@@ -20,7 +20,11 @@ type CharacteristicWizardCopyLike = {
 export type CharacteristicWizardRowVm = {
   code: string;
   label: string;
+  /** Подпись без суффикса обязательности — для placeholder инлайн-поля. */
+  placeholder: string;
   valueText: string;
+  /** Ввод в списке без пикера/листа: текст, свободный select или число без enum-опций. */
+  inlineEdit?: 'text' | 'integer' | 'decimal';
   status: 'default' | 'error';
   errorText?: string;
 };
@@ -36,6 +40,22 @@ type CharacteristicWizardContext = {
   lang: string;
   copy: CharacteristicWizardCopyLike;
 };
+
+export type CharacteristicInlineEditKind = 'text' | 'integer' | 'decimal';
+
+/** Текст, свободный select и числа без enum-опций — инлайн; с опциями — список/пикер. */
+export function resolveCharacteristicInlineEdit(attr: CategoryAttrDto): CharacteristicInlineEditKind | null {
+  if (hasCharacteristicOptions(attr)) return null;
+  if (attr.type === 'text' || attr.type === 'select') return 'text';
+  if (attr.type === 'integer') return 'integer';
+  if (attr.type === 'decimal') return 'decimal';
+  return null;
+}
+
+/** @deprecated Используйте resolveCharacteristicInlineEdit(attr) === 'text' */
+export function usesInlineTextCharacteristic(attr: CategoryAttrDto): boolean {
+  return resolveCharacteristicInlineEdit(attr) === 'text';
+}
 
 function optionToItem(opt: CategoryAttrOptionDto, lang: string): SearchItem {
   return {
@@ -64,7 +84,8 @@ export class CharacteristicWizardLogic {
   getRows(): CharacteristicWizardRowVm[] {
     const { characteristics, lang, copy } = this.context;
     return this.normalizedSchema.map((attr) => {
-      const label = pickCharacteristicTranslation(attr.title, lang) || attr.code;
+      const titleLabel = pickCharacteristicTranslation(attr.title, lang) || attr.code;
+      const label = `${titleLabel}${attr.is_required ? ' *' : ''}`;
       const value = characteristics[attr.code];
       const valueText = resolveCharacteristicValueText({
         attr,
@@ -74,25 +95,22 @@ export class CharacteristicWizardLogic {
         noLabel: copy.noLabel,
       });
       const isRequiredMissing = isMissingRequiredCharacteristicValue(attr, value);
+      const inlineEdit = resolveCharacteristicInlineEdit(attr) ?? undefined;
       return {
         code: attr.code,
-        label: `${label}${attr.is_required ? ' *' : ''}`,
+        label,
+        placeholder: titleLabel,
         valueText,
+        inlineEdit,
         status: isRequiredMissing ? 'error' : 'default',
         errorText: isRequiredMissing ? copy.requiredFieldErrorText : undefined,
       };
     });
   }
 
-  needsTextModal(attr: CategoryAttrDto | null): boolean {
-    if (!attr) return false;
-    const hasOptions = hasCharacteristicOptions(attr);
-    return (
-      (attr.type === 'select' && !hasOptions) ||
-      attr.type === 'text' ||
-      attr.type === 'integer' ||
-      attr.type === 'decimal'
-    );
+  /** Раньше открывала лист ввода числа; теперь числа без опций — инлайн. Оставлено для совместимости вызовов. */
+  needsTextModal(_attr: CategoryAttrDto | null): boolean {
+    return false;
   }
 
   getModalItems(attr: CategoryAttrDto | null): SearchItem[] {

@@ -6,6 +6,8 @@ import {
   applyVehicleSelectionPatch,
   omitVehicleKeysFromDynamicSchema,
   resolveVehicleFieldKeysFromDynamicSchema,
+  useVehicleCascadeSearchableModal,
+  type VehicleCascadeModalSlot,
 } from '@/features/vehicle-attributes';
 import { getMergedLocationDistrictOptions } from '@/screens/CategoryFilters/utils/buildLocationDistrictOptionsFromAdsTree';
 import type { ListingWizardCategorySegment } from '@/features/listing-wizard';
@@ -64,6 +66,7 @@ export function CategoryFiltersWrapper({
   const { state, update, reset, applyPickedMap } = useCategoryFiltersState(initialValues);
   const [dynamicAttributeModalFieldKey, setDynamicAttributeModalFieldKey] = useState<string | null>(null);
   const [vehicleKind, setVehicleKind] = useState<VehicleKind | null>(null);
+  const [vehicleModalSlot, setVehicleModalSlot] = useState<VehicleCascadeModalSlot | null>(null);
   const leafCategoryId = state.categoryPath[state.categoryPath.length - 1]?.id ?? '';
 
   const categorySchemaQuery = useQuery({
@@ -128,10 +131,14 @@ export function CategoryFiltersWrapper({
 
   useEffect(() => {
     setVehicleKind(null);
+    setVehicleModalSlot(null);
   }, [leafCategoryId]);
 
   useEffect(() => {
-    if (!vehicleCascadeEnabled) setVehicleKind(null);
+    if (!vehicleCascadeEnabled) {
+      setVehicleKind(null);
+      setVehicleModalSlot(null);
+    }
   }, [vehicleCascadeEnabled]);
 
   useEffect(() => {
@@ -219,6 +226,7 @@ export function CategoryFiltersWrapper({
       isModelExpanded: false,
     });
     setVehicleKind(null);
+    setVehicleModalSlot(null);
     setDynamicAttributeModalFieldKey(null);
   }, [update]);
 
@@ -287,6 +295,10 @@ export function CategoryFiltersWrapper({
       yearValue: stringifyDyn(state.dynamicAttributes[vehicleKeys.yearKey]),
       makeValue: stringifyDyn(state.dynamicAttributes[vehicleKeys.makeKey]),
       modelValue: stringifyDyn(state.dynamicAttributes[vehicleKeys.modelKey]),
+      onOpenKind: () => setVehicleModalSlot('kind'),
+      onOpenYear: () => setVehicleModalSlot('year'),
+      onOpenMake: () => setVehicleModalSlot('make'),
+      onOpenModel: () => setVehicleModalSlot('model'),
       onSelectKind: (k: VehicleKind) => {
         setVehicleKind(k);
         update({
@@ -326,6 +338,33 @@ export function CategoryFiltersWrapper({
       },
     };
   }, [state.dynamicAttributes, stringifyDyn, update, vehicleKeys, vehicleKind]);
+
+  const closeVehicleModal = useCallback(() => setVehicleModalSlot(null), []);
+
+  const vehicleCascadeModalProps = useVehicleCascadeSearchableModal({
+    slot: vehicleKeys ? vehicleModalSlot : null,
+    kind: vehicleKind,
+    yearValue: vehicleKeys ? stringifyDyn(state.dynamicAttributes[vehicleKeys.yearKey]) : '',
+    makeValue: vehicleKeys ? stringifyDyn(state.dynamicAttributes[vehicleKeys.makeKey]) : '',
+    modelValue: vehicleKeys ? stringifyDyn(state.dynamicAttributes[vehicleKeys.modelKey]) : '',
+    copy: vm.vehicleCascade,
+    closeLabel: vm.modalCloseLabel,
+    submitLabel: vm.vehicleApplyLabel,
+    searchPlaceholder: vm.vehiclePickSearchPlaceholder,
+    onClose: closeVehicleModal,
+    onSelectKind: (k) => {
+      vehicleCascadeHandlers?.onSelectKind(k);
+    },
+    onSelectYear: (value) => {
+      vehicleCascadeHandlers?.onSelectYear(value);
+    },
+    onSelectMake: (value) => {
+      vehicleCascadeHandlers?.onSelectMake(value);
+    },
+    onSelectModel: (value) => {
+      vehicleCascadeHandlers?.onSelectModel(value);
+    },
+  });
 
   const dynamicModalItems = useMemo(
     () =>
@@ -653,6 +692,8 @@ export function CategoryFiltersWrapper({
           setDynamicAttributeModalFieldKey(null);
         }}
       />
+
+      <SearchableListModalConnected {...vehicleCascadeModalProps} />
     </>
   );
 }

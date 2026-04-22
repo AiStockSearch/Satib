@@ -178,10 +178,10 @@ describe('CharacteristicWizard', () => {
     });
   });
 
-  it('shows text modal for numeric field without options', async () => {
+  it('renders integer field without options as inline input', () => {
     const schema = [{ code: 'mileage', type: 'integer', title: { ru: 'Пробег' } }] as any;
 
-    const { getByTestId } = renderWithRestyle(
+    const { getByTestId, queryByTestId } = renderWithRestyle(
       <LinguiProvider>
         <CharacteristicWizard
           schema={schema}
@@ -194,18 +194,15 @@ describe('CharacteristicWizard', () => {
       </LinguiProvider>,
     );
 
-    fireEvent.press(getByTestId('listing-wizard-step2-row-mileage'));
-
-    await waitFor(() => {
-      expect(getByTestId('listing-wizard-step2-input-card')).toBeTruthy();
-    });
+    expect(getByTestId('listing-wizard-step2-row-mileage.input')).toBeTruthy();
+    expect(queryByTestId('listing-wizard-step2-input-card')).toBeNull();
   });
 
-  it('shows inline error for invalid numeric input and blocks apply', async () => {
+  it('shows inline error for invalid numeric input and blocks parent update', async () => {
     const onChange = jest.fn();
     const schema = [{ code: 'mileage', type: 'integer', title: { ru: 'Пробег' } }] as any;
 
-    const { getByTestId, queryByTestId } = renderWithRestyle(
+    const { getByTestId } = renderWithRestyle(
       <LinguiProvider>
         <CharacteristicWizard
           schema={schema}
@@ -218,23 +215,15 @@ describe('CharacteristicWizard', () => {
       </LinguiProvider>,
     );
 
-    fireEvent.press(getByTestId('listing-wizard-step2-row-mileage'));
+    fireEvent.changeText(getByTestId('listing-wizard-step2-row-mileage.input'), 'abc');
 
     await waitFor(() => {
-      expect(getByTestId('listing-wizard-step2-input-card')).toBeTruthy();
-    });
-
-    fireEvent.changeText(getByTestId('listing-wizard-step2-input.input'), 'abc');
-    fireEvent.press(getByTestId('listing-wizard-step2-input-apply'));
-
-    await waitFor(() => {
-      expect(getByTestId('listing-wizard-step2-input.error')).toBeTruthy();
+      expect(getByTestId('listing-wizard-step2-row-mileage.error')).toBeTruthy();
     });
     expect(onChange).not.toHaveBeenCalled();
-    expect(queryByTestId('listing-wizard-step2-input-card')).toBeTruthy();
   });
 
-  it('resets text modal value when switching fallback select fields', async () => {
+  it('renders free-text select fields as inline inputs bound to characteristics', () => {
     const schema = [
       { code: 'brand', type: 'select', title: { ru: 'Марка' } },
       { code: 'model', type: 'select', title: { ru: 'Модель' } },
@@ -253,16 +242,8 @@ describe('CharacteristicWizard', () => {
       </LinguiProvider>,
     );
 
-    fireEvent.press(getByTestId('listing-wizard-step2-row-model'));
-    await waitFor(() => {
-      expect(getByTestId('listing-wizard-step2-input.input').props.value).toBe('DX-200');
-    });
-    fireEvent.press(getByTestId('listing-wizard-step2-input-cancel'));
-
-    fireEvent.press(getByTestId('listing-wizard-step2-row-brand'));
-    await waitFor(() => {
-      expect(getByTestId('listing-wizard-step2-input.input').props.value).toBe('Hydai');
-    });
+    expect(getByTestId('listing-wizard-step2-row-brand.input').props.value).toBe('Hydai');
+    expect(getByTestId('listing-wizard-step2-row-model.input').props.value).toBe('DX-200');
   });
 });
 

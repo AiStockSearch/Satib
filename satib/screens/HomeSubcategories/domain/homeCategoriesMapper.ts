@@ -21,10 +21,22 @@ export type CategoryTreeNode = {
  * ```
  */
 export function mapAdToOfferItem(ad: AdListItemDto, fallbackTitle: string): HomeSectionItem {
+  const adRecord = ad as Record<string, unknown>;
+  const locationRecord =
+    typeof adRecord.location === 'object' && adRecord.location != null && !Array.isArray(adRecord.location)
+      ? (adRecord.location as Record<string, unknown>)
+      : null;
+  const resolvedAddress =
+    safeText(ad.address) ||
+    safeText((adRecord.address as string | undefined) ?? '') ||
+    safeText((locationRecord?.address as string | undefined) ?? '') ||
+    safeText(ad.addressRaw) ||
+    safeText((adRecord.address_raw as string | undefined) ?? '') ||
+    safeText((locationRecord?.address_raw as string | undefined) ?? '');
   return {
     id: String(ad.id ?? ''),
     title: safeText(ad.title) || fallbackTitle,
-    subtitle: safeText(ad.addressRaw) || safeText(ad.address) || safeText(ad.city_name) || '',
+    subtitle: resolvedAddress || safeText(ad.city_name) || '',
     priceText: ad.price != null ? String(ad.price) : '',
   };
 }

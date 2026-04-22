@@ -235,4 +235,73 @@ describe('useDetailsMapListingsStream', () => {
     expect(result.current.streamItems).toEqual([]);
     expect(result.current.markers).toEqual([]);
   });
+
+  it('uses nested location lat/lng when locationSnapshot is absent', async () => {
+    mockSearchAds.mockResolvedValueOnce({
+      data: [
+        {
+          id: 'nested',
+          title: 'Nested location ad',
+          status: 'ACTIVE',
+          paidStatus: [],
+          price: 1000,
+          currency: 'UZS',
+          location: {
+            lat: 41.311081,
+            lng: 69.240562,
+            address: 'Tashkent',
+          },
+        },
+      ],
+      hasMore: false,
+      nextCursor: null,
+    });
+
+    const { result } = renderHook(() =>
+      useDetailsMapListingsStream({
+        source: 'search',
+        query: { query: 'q', sortBy: 'views:desc' } as any,
+      })
+    );
+
+    await waitFor(() => expect(result.current.isInitLoading).toBe(false));
+
+    expect(result.current.markers).toHaveLength(1);
+    expect(result.current.markers[0]?.baseLat).toBeCloseTo(41.311081, 6);
+    expect(result.current.markers[0]?.baseLng).toBeCloseTo(69.240562, 6);
+  });
+
+  it('uses geojson location coordinates when lat/lng fields are absent', async () => {
+    mockSearchAds.mockResolvedValueOnce({
+      data: [
+        {
+          id: 'geojson',
+          title: 'Geojson location ad',
+          status: 'ACTIVE',
+          paidStatus: [],
+          price: 1000,
+          currency: 'UZS',
+          location: {
+            type: 'Point',
+            coordinates: [69.240562, 41.311081],
+          },
+        },
+      ],
+      hasMore: false,
+      nextCursor: null,
+    });
+
+    const { result } = renderHook(() =>
+      useDetailsMapListingsStream({
+        source: 'search',
+        query: { query: 'q', sortBy: 'views:desc' } as any,
+      })
+    );
+
+    await waitFor(() => expect(result.current.isInitLoading).toBe(false));
+
+    expect(result.current.markers).toHaveLength(1);
+    expect(result.current.markers[0]?.baseLat).toBeCloseTo(41.311081, 6);
+    expect(result.current.markers[0]?.baseLng).toBeCloseTo(69.240562, 6);
+  });
 });

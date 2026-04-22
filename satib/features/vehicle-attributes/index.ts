@@ -10,3 +10,7 @@ export {
   shouldOfferVehicleCascadeFromDynamicSchema,
 } from './domain/shouldOfferVehicleCascade';
 export { useVehicleAttributesQueries } from './hooks/useVehicleAttributesQueries';
+export {
+  useVehicleCascadeSearchableModal,
+  type VehicleCascadeModalSlot,
+} from './hooks/useVehicleCascadeSearchableModal';

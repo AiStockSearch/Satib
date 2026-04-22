@@ -138,6 +138,9 @@ export function mapPaymosToFavorite({
     addressInput: {
       addressRaw: readString(meta, ['location', 'addressRaw'], '') || readString(record, ['location', 'addressRaw'], ''),
       address: readString(meta, ['address'], '') || readString(record, ['address'], ''),
+      locationLine:
+        readString(meta, ['locationLine', 'location_line', 'locationTitle'], '') ||
+        readString(record, ['locationLine', 'location_line', 'locationTitle'], ''),
       city: readString(meta, ['city'], '') || readString(record, ['city'], ''),
       region: readString(meta, ['region'], '') || readString(record, ['region'], ''),
     },

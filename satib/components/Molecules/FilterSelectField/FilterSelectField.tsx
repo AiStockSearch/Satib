@@ -2,8 +2,8 @@ import { AppTextField } from '@/components/Molecules/AppTextField';
 import { Typography } from '@/components/Typography';
 import type { AppRestyleTheme } from '@/theme';
 import { useTheme } from '@shopify/restyle';
-import { memo, useMemo } from 'react';
-import { Pressable, View } from 'react-native';
+import { memo, useCallback, useMemo } from 'react';
+import { Keyboard, Pressable, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
 import { ms, s } from '@/utils/scale';
@@ -41,6 +41,11 @@ export const FilterSelectField = memo(function FilterSelectField({
   const fallbackStatus = required && value.trim().length === 0 ? 'error' : undefined;
   const resolvedStatus = status ?? fallbackStatus;
 
+  const handlePickerPress = useCallback(() => {
+    Keyboard.dismiss();
+    onPress();
+  }, [onPress]);
+
   const rightAccessory = useMemo(() => {
     if (disabled || !onClear || !value.trim()) {
       return undefined;
@@ -54,7 +59,10 @@ export const FilterSelectField = memo(function FilterSelectField({
           testID={`${testID}-clear`}
           hitSlop={10}
           disabled={disabled}
-          onPress={onClear}
+          onPress={() => {
+            Keyboard.dismiss();
+            onClear();
+          }}
         >
           <Typography style={{ fontSize: ms(18), lineHeight: ms(20), color: muted }}>×</Typography>
         </Pressable>
@@ -73,7 +81,7 @@ export const FilterSelectField = memo(function FilterSelectField({
       onChangeText={() => null}
       status={resolvedStatus}
       errorText={errorText}
-      onPress={disabled ? undefined : onPress}
+      onPress={disabled ? undefined : handlePickerPress}
       rightAccessory={rightAccessory}
       inputProps={{ multiline: true }}
     />

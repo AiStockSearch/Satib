@@ -1,5 +1,4 @@
 import type { VehicleKind } from '@/api/ads/vehicleAttributes.types';
-import type { VehicleResolvedKeys } from '@/features/vehicle-attributes/domain/vehicleCascadeState';
 
 export type VehicleCascadeCopy = {
   kindLabel: string;
@@ -19,17 +18,13 @@ export type VehicleCascadeCopy = {
 };
 
 export type VehicleCascadeBlockProps = {
-  keys: VehicleResolvedKeys;
   kind: VehicleKind | null;
   yearValue: string;
   makeValue: string;
   modelValue: string;
-  onSelectKind: (kind: VehicleKind) => void;
-  onSelectYear: (year: string) => void;
-  onSelectMake: (make: string) => void;
-  onSelectModel: (model: string) => void;
+  onOpenKind: () => void;
+  onOpenYear: () => void;
+  onOpenMake: () => void;
+  onOpenModel: () => void;
   copy: VehicleCascadeCopy;
-  closeLabel: string;
-  submitLabel: string;
-  searchPlaceholder: string;
 };

@@ -113,6 +113,7 @@ export function mapFavoriteAdDtoToCard({ dto, fallbackTitle }: MapFavoriteAdDtoT
     addressInput: {
       addressRaw: readString(normalizedSource, ['addressRaw', 'location_line', 'locationTitle', 'location_name'], ''),
       address: readString(normalizedSource, ['address', 'location'], ''),
+      locationLine: readString(normalizedSource, ['location_line', 'locationLine', 'locationTitle'], ''),
       city: readString(normalizedSource, ['city_name', 'city'], ''),
       region: readString(normalizedSource, ['district_name', 'district', 'region_name', 'region', 'category'], ''),
     },

@@ -100,7 +100,7 @@ describe('mapAdToHomeItem', () => {
     };
 
     expect(item.priceText).toBe('Договорная');
-    expect(item.addressText).toBe('Ташкент, Алмазар');
+    expect(item.addressText).toBe('Ташкент');
     expect(item.promotionToneKey).toBe('caution');
   });
 

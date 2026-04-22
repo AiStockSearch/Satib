@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useLayoutEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { VehicleCascadeBlock } from '@/features/vehicle-attributes';
@@ -8,7 +8,10 @@ import { FilterSelectField } from '@/components/Molecules/FilterSelectField/Filt
 import { AppTextField } from '@/components/Molecules/AppTextField';
 import { ConditionSegmentedControl } from '@/components/Molecules/ConditionSegmentedControl/ConditionSegmentedControl';
 import { PriceFilterBlock } from '@/components/Organisms/PriceFilterBlock/PriceFilterBlock';
-import type { CategoryFiltersItemRenderersContext } from '@/screens/CategoryFilters/CategoryFilters.types';
+import type {
+  CategoryFiltersItemRenderersContext,
+  CategoryFiltersSectionListItemLayout,
+} from '@/screens/CategoryFilters/CategoryFilters.types';
 import type { DynamicFieldSchema } from '@/screens/CategoryFilters/domain/dynamicAttributesSchema';
 import {
   LOCATION_COUNTRY_OPTIONS,
@@ -18,13 +21,18 @@ import {
 } from '@/screens/CategoryFilters/utils/categoryFiltersLocationRegions';
 import { s } from '@/utils/scale';
 
-type RendererRegistry = Record<FilterSectionItemId, () => React.JSX.Element>;
+type RendererRegistry = Record<
+  FilterSectionItemId,
+  (layout: CategoryFiltersSectionListItemLayout) => React.JSX.Element
+>;
 
 type CategoryFiltersDynamicFieldRowProps = {
   field: DynamicFieldSchema;
   value: unknown;
   onChange: (nextValue: unknown) => void;
   onOpenModal: () => void;
+  textFieldScroll?: CategoryFiltersItemRenderersContext['textFieldScroll'];
+  sectionListLayout?: CategoryFiltersSectionListItemLayout;
 };
 
 function asStringValue(value: unknown): string {
@@ -46,15 +54,35 @@ export function CategoryFiltersDynamicFieldRow({
   value,
   onChange,
   onOpenModal,
+  textFieldScroll,
+  sectionListLayout,
 }: CategoryFiltersDynamicFieldRowProps): React.JSX.Element {
+  const dynamicTextFieldId = `category-filters-dynamic-${field.key}`;
+
+  const registerTextRow = field.type !== 'select' && field.type !== 'multi-select';
+
+  useLayoutEffect(() => {
+    if (!registerTextRow || !textFieldScroll || !sectionListLayout) return;
+    textFieldScroll.registerField(dynamicTextFieldId, {
+      mode: 'sectionList',
+      sectionIndex: sectionListLayout.sectionIndex,
+      itemIndex: sectionListLayout.itemIndex,
+    });
+  }, [dynamicTextFieldId, registerTextRow, sectionListLayout, textFieldScroll]);
+
+  const onTextFocus = registerTextRow
+    ? () => textFieldScroll?.scheduleFocusScroll(dynamicTextFieldId)
+    : undefined;
+
   if (field.type === 'text') {
     return (
       <AppTextField
-        testID={`category-filters-dynamic-${field.key}`}
+        testID={dynamicTextFieldId}
         label={field.label}
         placeholder={field.label}
         value={asStringValue(value)}
         onChangeText={onChange}
+        onFocus={onTextFocus}
       />
     );
   }
@@ -88,11 +116,12 @@ export function CategoryFiltersDynamicFieldRow({
 
   return (
     <AppTextField
-      testID={`category-filters-dynamic-${field.key}`}
+      testID={dynamicTextFieldId}
       label={field.label}
       placeholder={field.label}
       value={asStringValue(value)}
       onChangeText={onChange}
+      onFocus={onTextFocus}
     />
   );
 }
@@ -177,22 +206,18 @@ export function createCategoryFiltersItemRenderers(
   const vehicleRenderer: Partial<RendererRegistry> =
     vehicleCascadeEnabled && vehicleCascade
       ? {
-          'vehicle-cascade': () => (
+          'vehicle-cascade': (_layout) => (
             <View style={styles.rowBlock}>
               <VehicleCascadeBlock
-                keys={vehicleCascade.keys}
                 kind={vehicleCascade.kind}
                 yearValue={vehicleCascade.yearValue}
                 makeValue={vehicleCascade.makeValue}
                 modelValue={vehicleCascade.modelValue}
-                onSelectKind={vehicleCascade.onSelectKind}
-                onSelectYear={vehicleCascade.onSelectYear}
-                onSelectMake={vehicleCascade.onSelectMake}
-                onSelectModel={vehicleCascade.onSelectModel}
+                onOpenKind={vehicleCascade.onOpenKind}
+                onOpenYear={vehicleCascade.onOpenYear}
+                onOpenMake={vehicleCascade.onOpenMake}
+                onOpenModel={vehicleCascade.onOpenModel}
                 copy={vm.vehicleCascade}
-                closeLabel={vm.modalCloseLabel}
-                submitLabel={vm.vehicleApplyLabel}
-                searchPlaceholder={vm.vehiclePickSearchPlaceholder}
               />
             </View>
           ),
@@ -201,13 +226,15 @@ export function createCategoryFiltersItemRenderers(
 
   const dynamicRenderers = ctx.effectiveSchema.reduce<Partial<RendererRegistry>>((registry, field) => {
     const itemId = `dynamic:${field.key}` as const;
-    registry[itemId] = () => (
+    registry[itemId] = (layout) => (
       <View style={styles.rowBlock}>
         <CategoryFiltersDynamicFieldRow
           field={field}
           value={values.dynamicAttributes[field.key]}
           onChange={(nextValue) => onSetDynamicAttribute(field.key, nextValue)}
           onOpenModal={() => onOpenDynamicAttributeModal(field.key)}
+          textFieldScroll={ctx.textFieldScroll}
+          sectionListLayout={layout}
         />
       </View>
     );
@@ -215,7 +242,7 @@ export function createCategoryFiltersItemRenderers(
   }, {});
 
   return {
-    category: () => (
+    category: (_layout) => (
       <View style={styles.rowBlock}>
         <FilterSelectField
           label={vm.categoryLabel}
@@ -240,7 +267,7 @@ export function createCategoryFiltersItemRenderers(
         ) : null}
       </View>
     ),
-    location: () => (
+    location: (_layout) => (
       <View style={styles.rowBlock}>
         <FilterSelectField
           label={vm.locationCountryRowLabel}
@@ -263,7 +290,7 @@ export function createCategoryFiltersItemRenderers(
         />
       </View>
     ),
-    price: () => (
+    price: (layout) => (
       <View style={styles.rowBlock}>
         <PriceFilterBlock
           label={vm.priceLabel}
@@ -272,10 +299,21 @@ export function createCategoryFiltersItemRenderers(
           onSetMinPrice={onSetMinPrice}
           onSetMaxPrice={onSetMaxPrice}
           showSlider={false}
+          textFieldSectionScroll={
+            ctx.textFieldScroll
+              ? {
+                  ...ctx.textFieldScroll,
+                  sectionIndex: layout.sectionIndex,
+                  itemIndex: layout.itemIndex,
+                  minFieldId: 'category-filters-price-min',
+                  maxFieldId: 'category-filters-price-max',
+                }
+              : undefined
+          }
         />
       </View>
     ),
-    condition: () => (
+    condition: (_layout) => (
       <View style={styles.rowBlock}>
         <Typography weight='light' style={styles.label}>
           {vm.conditionLabel}
@@ -287,11 +325,11 @@ export function createCategoryFiltersItemRenderers(
         />
       </View>
     ),
-    diagonal: () => <></>,
-    manufacturer: () => <></>,
-    model: () => <></>,
-    rating: () => <></>,
-    exchange: () => <></>,
+    diagonal: (_layout) => <></>,
+    manufacturer: (_layout) => <></>,
+    model: (_layout) => <></>,
+    rating: (_layout) => <></>,
+    exchange: (_layout) => <></>,
     ...vehicleRenderer,
     ...dynamicRenderers,
   };

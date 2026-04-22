@@ -42,20 +42,13 @@ export default {
       styles={styles}
       rows={[]}
       onPressRow={() => undefined}
+      onChangeInlineText={() => undefined}
       isSearchableListVisible={false}
-      isTextModalVisible={false}
       modalItems={[]}
       selectedIds={[]}
       modalMode="single"
       onCloseActive={() => undefined}
       onSubmitSelection={() => undefined}
-      inputTitle="Введите значение"
-      inputLabel="Значение"
-      inputPlaceholder="Введите…"
-      inputValue=""
-      onChangeInputValue={() => undefined}
-      onApplyInputValue={() => undefined}
-      inputKeyboardType="default"
     />
   ),
 
@@ -67,21 +60,14 @@ export default {
       styles={styles}
       rows={[]}
       onPressRow={() => undefined}
+      onChangeInlineText={() => undefined}
       isSearchableListVisible={false}
-      isTextModalVisible={false}
       modalItems={[]}
       selectedIds={[]}
       modalMode="single"
       onCloseActive={() => undefined}
       onSubmitSelection={() => undefined}
       onRetry={() => undefined}
-      inputTitle="Введите значение"
-      inputLabel="Значение"
-      inputPlaceholder="Введите…"
-      inputValue=""
-      onChangeInputValue={() => undefined}
-      onApplyInputValue={() => undefined}
-      inputKeyboardType="default"
     />
   ),
 
@@ -93,20 +79,13 @@ export default {
       styles={styles}
       rows={[]}
       onPressRow={() => undefined}
+      onChangeInlineText={() => undefined}
       isSearchableListVisible={false}
-      isTextModalVisible={false}
       modalItems={[]}
       selectedIds={[]}
       modalMode="single"
       onCloseActive={() => undefined}
       onSubmitSelection={() => undefined}
-      inputTitle="Введите значение"
-      inputLabel="Значение"
-      inputPlaceholder="Введите…"
-      inputValue=""
-      onChangeInputValue={() => undefined}
-      onApplyInputValue={() => undefined}
-      inputKeyboardType="default"
     />
   ),
 
@@ -117,25 +96,37 @@ export default {
       copy={copy}
       styles={styles}
       rows={[
-        { code: 'condition', label: 'Состояние', valueText: 'Новый' },
-        { code: 'brand', label: 'Бренд', valueText: 'Nike' },
-        { code: 'size', label: 'Размер', valueText: 'M', disabled: false },
+        {
+          code: 'condition',
+          label: 'Состояние',
+          placeholder: 'Состояние',
+          valueText: 'Новый',
+          status: 'default',
+        },
+        {
+          code: 'brand',
+          label: 'Бренд',
+          placeholder: 'Бренд',
+          valueText: 'Nike',
+          status: 'default',
+        },
+        {
+          code: 'size',
+          label: 'Размер',
+          placeholder: 'Размер',
+          valueText: 'M',
+          status: 'default',
+          disabled: false,
+        },
       ]}
       onPressRow={() => undefined}
+      onChangeInlineText={() => undefined}
       isSearchableListVisible={false}
-      isTextModalVisible={false}
       modalItems={[]}
       selectedIds={[]}
       modalMode="single"
       onCloseActive={() => undefined}
       onSubmitSelection={() => undefined}
-      inputTitle="Введите значение"
-      inputLabel="Значение"
-      inputPlaceholder="Введите…"
-      inputValue=""
-      onChangeInputValue={() => undefined}
-      onApplyInputValue={() => undefined}
-      inputKeyboardType="default"
     />
   ),
 
@@ -146,22 +137,24 @@ export default {
         errorText={null}
         copy={copy}
         styles={styles}
-        rows={[{ code: 'color', label: 'Цвет', valueText: 'Чёрный' }]}
+        rows={[
+          {
+            code: 'color',
+            label: 'Цвет',
+            placeholder: 'Цвет',
+            valueText: 'Чёрный',
+            status: 'default',
+            inlineEdit: 'text',
+          },
+        ]}
         onPressRow={() => undefined}
+        onChangeInlineText={() => undefined}
         isSearchableListVisible={false}
-        isTextModalVisible={false}
         modalItems={[]}
         selectedIds={[]}
         modalMode="single"
         onCloseActive={() => undefined}
         onSubmitSelection={() => undefined}
-        inputTitle="Введите значение"
-        inputLabel="Значение"
-        inputPlaceholder="Введите…"
-        inputValue=""
-        onChangeInputValue={() => undefined}
-        onApplyInputValue={() => undefined}
-        inputKeyboardType="default"
       />
     </View>
   ),

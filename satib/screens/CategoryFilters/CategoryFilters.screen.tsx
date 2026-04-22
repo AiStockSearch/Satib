@@ -1,8 +1,9 @@
 import { useLingui } from '@lingui/react';
-import { memo, useMemo } from 'react';
+import { memo, useCallback, useMemo, useRef } from 'react';
 import { KeyboardAvoidingView, SectionList, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/metrics';
+import { useTextFieldAutoScroll } from '@/components/Molecules/AppTextField/useTextFieldAutoScroll';
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import { createCategoryFiltersItemRenderers } from '@/screens/CategoryFilters/CategoryFilters.itemRenderers';
 import { buildCategoryFilterSections, type FilterSectionItem } from '@/screens/CategoryFilters/CategoryFilters.sections';
@@ -51,6 +52,31 @@ export const CategoryFiltersView = memo(function CategoryFiltersView({
 }: CategoryFiltersViewProps) {
   const { i18n } = useLingui();
   const insets = useSafeAreaInsets();
+  const listRef = useRef<SectionList<FilterSectionItem, { title: string; data: FilterSectionItem[] }>>(null);
+
+  const scrollToLocation = useCallback(
+    (p: { sectionIndex: number; itemIndex: number; viewPosition?: number; animated?: boolean }) => {
+      listRef.current?.scrollToLocation(p);
+    },
+    []
+  );
+
+  const autoScroll = useTextFieldAutoScroll({
+    scroller: { mode: 'sectionList', scrollToLocation },
+    viewPosition: 0.25,
+  });
+
+  const textFieldScroll = useMemo(
+    () => ({
+      registerField: autoScroll.registerField,
+      scheduleFocusScroll: (id: string) => {
+        setTimeout(() => {
+          autoScroll.onFieldFocus(id);
+        }, 40);
+      },
+    }),
+    [autoScroll]
+  );
 
   const screenStyles = useMemo(
     () =>
@@ -119,6 +145,7 @@ export const CategoryFiltersView = memo(function CategoryFiltersView({
         onOpenDynamicAttributeModal,
         vehicleCascadeEnabled,
         vehicleCascade,
+        textFieldScroll,
       }),
     [
       vm,
@@ -155,6 +182,7 @@ export const CategoryFiltersView = memo(function CategoryFiltersView({
       onSetExchangeEnabled,
       onSetDynamicAttribute,
       onOpenDynamicAttributeModal,
+      textFieldScroll,
     ]
   );
 
@@ -179,6 +207,7 @@ export const CategoryFiltersView = memo(function CategoryFiltersView({
       <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
         <>
           <SectionList
+            ref={listRef}
             testID='category-filters-section-list'
             sections={sections}
             extraData={i18n.locale}
@@ -186,7 +215,10 @@ export const CategoryFiltersView = memo(function CategoryFiltersView({
             renderSectionHeader={() => null}
             stickySectionHeadersEnabled={false}
             contentContainerStyle={screenStyles.contentContainer}
-            renderItem={({ item }) => renderers[item.id]()}
+            renderItem={({ item, index, section }) => {
+              const sectionIndex = sections.indexOf(section);
+              return renderers[item.id]({ sectionIndex, itemIndex: index });
+            }}
           />
           <View
             testID='category-filters-apply-footer'

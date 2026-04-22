@@ -5,7 +5,20 @@ import type { LocationDistrictOption } from '@/screens/CategoryFilters/utils/cat
 import type { AdsRegionsTreeItemDto } from '@/api/ads/ads.types';
 import type { VehicleKind } from '@/api/ads/vehicleAttributes.types';
 import type { VehicleCascadeCopy, VehicleResolvedKeys } from '@/features/vehicle-attributes';
+import type { TextFieldScrollMeta } from '@/components/Molecules/AppTextField/useTextFieldAutoScroll';
 import type { DynamicFieldSchema } from '@/screens/CategoryFilters/domain/dynamicAttributesSchema';
+
+/** Индексы элемента в `SectionList` для `scrollToLocation`. */
+export type CategoryFiltersSectionListItemLayout = {
+  sectionIndex: number;
+  itemIndex: number;
+};
+
+/** Привязка текстовых полей к автоскроллу списка фильтров (внутренний контракт экрана). */
+export type CategoryFiltersTextFieldScrollBinding = {
+  registerField: (id: string, meta: TextFieldScrollMeta) => void;
+  scheduleFocusScroll: (id: string) => void;
+};
 
 export type CategoryFiltersFormValues = Omit<ApplyPayloadInput, 'selectedCategory'> & {
   categoryPath: ListingWizardCategorySegment[];
@@ -102,6 +115,10 @@ export type CategoryFiltersViewProps = {
     yearValue: string;
     makeValue: string;
     modelValue: string;
+    onOpenKind: () => void;
+    onOpenYear: () => void;
+    onOpenMake: () => void;
+    onOpenModel: () => void;
     onSelectKind: (kind: VehicleKind) => void;
     onSelectYear: (value: string) => void;
     onSelectMake: (value: string) => void;
@@ -116,7 +133,9 @@ export type CategoryFiltersViewProps = {
 export type CategoryFiltersItemRenderersContext = Omit<
   CategoryFiltersViewProps,
   'onClose' | 'onApply' | 'onClear'
->;
+> & {
+  textFieldScroll?: CategoryFiltersTextFieldScrollBinding;
+};
 
 export type CategoryFiltersSlotBlockedReason = 'need_category' | 'need_depth';
 

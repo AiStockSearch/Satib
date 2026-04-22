@@ -97,8 +97,8 @@ describe('mapAdToHomeItem', () => {
 
     const item = mapAdToHomeItem(ad, 0, copy);
 
-    expect(item.addressText).toBe('Ташкент, Юнусабад');
-    expect(item.subtitle).toBe('Ташкент, Юнусабад');
+    expect(item.addressText).toBe('Ташкент');
+    expect(item.subtitle).toBe('Ташкент');
   });
 
   it('keeps first image in legacy image and full list in images', () => {

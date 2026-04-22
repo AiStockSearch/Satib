@@ -45,6 +45,8 @@ export function useDetailsScreenData({
     staleTime: 60_000,
   });
 
+  console.log('detailsQuery', detailsQuery.data);
+
   const sellerIdForProfile = (detailsQuery.data?.seller?.id ?? '').trim();
   const sellerProfileQuery = useQuery({
     queryKey: userByIdQueryKey(sellerIdForProfile),

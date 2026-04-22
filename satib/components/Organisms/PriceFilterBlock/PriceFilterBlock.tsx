@@ -1,6 +1,7 @@
 import { useTheme } from '@shopify/restyle';
 import React, { memo, useMemo, useRef, useState } from 'react';
 import { PanResponder, StyleSheet, View } from 'react-native';
+import type { TextFieldScrollMeta } from '@/components/Molecules/AppTextField/useTextFieldAutoScroll';
 import { Typography } from '@/components/Typography';
 import { NumericRangeInputs } from '@/components/Molecules/NumericRangeInputs/NumericRangeInputs';
 import { PriceRangeSlider } from '@/components/Molecules/PriceRangeSlider/PriceRangeSlider';
@@ -15,6 +16,15 @@ import {
   valueToPercent,
 } from './priceSliderMath';
 
+export type PriceFilterBlockTextFieldSectionScroll = {
+  registerField: (id: string, meta: TextFieldScrollMeta) => void;
+  scheduleFocusScroll: (id: string) => void;
+  sectionIndex: number;
+  itemIndex: number;
+  minFieldId: string;
+  maxFieldId: string;
+};
+
 type PriceFilterBlockProps = {
   label: string;
   minPrice: string;
@@ -23,6 +33,8 @@ type PriceFilterBlockProps = {
   onSetMaxPrice: (value: string) => void;
   /** Если false — только поля «От/До», без нижнего слайдера-«плашки». */
   showSlider?: boolean;
+  /** Прокрутка `SectionList` к строке с ценой при фокусе в полях «От/До». */
+  textFieldSectionScroll?: PriceFilterBlockTextFieldSectionScroll;
 };
 
 export const PriceFilterBlock = memo(function PriceFilterBlock({
@@ -32,6 +44,7 @@ export const PriceFilterBlock = memo(function PriceFilterBlock({
   onSetMinPrice,
   onSetMaxPrice,
   showSlider = true,
+  textFieldSectionScroll,
 }: PriceFilterBlockProps) {
   const theme = useTheme<AppRestyleTheme>();
   const styles = useMemo(
@@ -169,6 +182,7 @@ export const PriceFilterBlock = memo(function PriceFilterBlock({
         maxPlaceholder='До'
         onSetMin={onSetMinPrice}
         onSetMax={onSetMaxPrice}
+        textFieldSectionScroll={textFieldSectionScroll}
       />
       {showSlider ? (
         <PriceRangeSlider

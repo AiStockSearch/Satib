@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { adsApi } from '@/api/ads';
+import { normalizeAdListItemDto } from '@/api/ads/normalizeAdListItemDto';
 import { getHttpErrorDto, joinHttpErrorMessage } from '@/api/http/httpError';
 import { mapListingCardDisplay } from '@/domain/listingDisplay';
 import { uiLogInfo } from '@/core/logger';
@@ -32,7 +33,34 @@ export type DetailsMapStreamItem = {
 const INITIAL_PER_PAGE = 50;
 const MAX_STREAM_PAGES = 100;
 
+function readGeoPair(raw: unknown): { latitude?: number; longitude?: number } {
+  if (!raw || typeof raw !== 'object') {
+    return {};
+  }
+  const src = raw as Record<string, unknown>;
+  const coords =
+    (Array.isArray(src.coordinates) ? src.coordinates : undefined) ??
+    (Array.isArray((src.geometry as any)?.coordinates) ? (src.geometry as any).coordinates : undefined);
+  if (Array.isArray(coords) && coords.length >= 2) {
+    const lng = Number(coords[0]);
+    const lat = Number(coords[1]);
+    return {
+      latitude: Number.isFinite(lat) ? lat : undefined,
+      longitude: Number.isFinite(lng) ? lng : undefined,
+    };
+  }
+  return {
+    latitude: Number(src.latitude ?? src.lat),
+    longitude: Number(src.longitude ?? src.lng ?? src.lon),
+  };
+}
+
 function mapAdToStreamItem(ad: any): DetailsMapStreamItem | null {
+  const normalized = normalizeAdListItemDto(ad);
+  const fromLocation = readGeoPair(ad?.location);
+  const fromGeo = readGeoPair(ad?.geo);
+  const fromMapPoint = readGeoPair(ad?.mapPoint);
+  const fromCoordinates = readGeoPair(ad?.coordinates);
   const id = String(ad?.id ?? '').trim();
   const titleText = String(ad?.title ?? '').trim();
   const photos = Array.isArray(ad?.photos)
@@ -80,10 +108,36 @@ function mapAdToStreamItem(ad: any): DetailsMapStreamItem | null {
 
   const urgentLabel = display.price.badges.includes('urgent') ? 'Срочно' : ad?.isPinned ? 'Топ' : undefined;
   const rawLatitude = Number(
-    ad?.locationSnapshot?.latitude ?? ad?.latitude ?? ad?.lat ?? NaN
+    normalized?.locationSnapshot?.latitude ??
+      normalized?.latitude ??
+      ad?.locationSnapshot?.latitude ??
+      ad?.locationSnapshot?.lat ??
+      fromLocation.latitude ??
+      fromGeo.latitude ??
+      fromMapPoint.latitude ??
+      fromCoordinates.latitude ??
+      ad?.location?.latitude ??
+      ad?.location?.lat ??
+      ad?.latitude ??
+      ad?.lat ??
+      NaN
   );
   const rawLongitude = Number(
-    ad?.locationSnapshot?.longitude ?? ad?.longitude ?? ad?.lng ?? NaN
+    normalized?.locationSnapshot?.longitude ??
+      normalized?.longitude ??
+      ad?.locationSnapshot?.longitude ??
+      ad?.locationSnapshot?.lng ??
+      fromLocation.longitude ??
+      fromGeo.longitude ??
+      fromMapPoint.longitude ??
+      fromCoordinates.longitude ??
+      ad?.location?.longitude ??
+      ad?.location?.lng ??
+      ad?.location?.lon ??
+      ad?.longitude ??
+      ad?.lng ??
+      ad?.lon ??
+      NaN
   );
   const latitude = Number.isFinite(rawLatitude) && rawLatitude !== 0 ? rawLatitude : undefined;
   const longitude = Number.isFinite(rawLongitude) && rawLongitude !== 0 ? rawLongitude : undefined;

@@ -7,6 +7,7 @@ import { validateListingDisplayItem } from './validateListingDisplayItem';
 type ListingCardAddressInput = {
   addressRaw?: string | null;
   address?: string | null;
+  locationLine?: string | null;
   city?: string | null;
   region?: string | null;
 };

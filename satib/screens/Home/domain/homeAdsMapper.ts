@@ -10,6 +10,25 @@ import type { HomeSectionItem } from '../Home.types';
 import type { HomeAdsMapperCopy } from '../hooks/HomeHooks.types';
 import { safeText } from './homeText';
 
+function readAddressCandidate(ad: AdListItemDto, keys: string[]): string {
+  const record = ad as Record<string, unknown>;
+  for (const key of keys) {
+    const value = record[key];
+    if (typeof value === 'string' && value.trim().length > 0) return value.trim();
+  }
+  const locationRecord =
+    typeof record.location === 'object' && record.location != null && !Array.isArray(record.location)
+      ? (record.location as Record<string, unknown>)
+      : null;
+  if (locationRecord) {
+    for (const key of keys) {
+      const value = locationRecord[key];
+      if (typeof value === 'string' && value.trim().length > 0) return value.trim();
+    }
+  }
+  return '';
+}
+
 function parseIsoTimestampMs(input: string): number | null {
   const s = String(input ?? '').trim();
   if (!s) return null;
@@ -90,9 +109,9 @@ function formatListItemCityDistrict(ad: AdListItemDto): string {
  * ```
  */
 export function resolveAdSubtitle(ad: AdListItemDto): string {
+  const resolvedAddress = readAddressCandidate(ad, ['address', 'addressRaw', 'address_raw']);
   return (
-    safeText(ad.address) ||
-    safeText(ad.addressRaw) ||
+    resolvedAddress ||
     safeText(ad.location_line) ||
     formatListItemCityDistrict(ad) ||
     safeText(ad.region_name) ||
@@ -154,8 +173,9 @@ export function mapAdToHomeItem(
           .filter((photoUrl): photoUrl is string => Boolean(photoUrl))
       : undefined,
     addressInput: {
-      addressRaw: ad.addressRaw,
-      address: ad.address,
+      addressRaw: readAddressCandidate(ad, ['addressRaw', 'address_raw']),
+      address: readAddressCandidate(ad, ['address']),
+      locationLine: ad.location_line,
       city: ad.city_name,
       region: ad.region_name ?? ad.region,
     },

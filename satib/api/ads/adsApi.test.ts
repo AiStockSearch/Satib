@@ -105,6 +105,30 @@ describe('mergeAdDetailsResponse', () => {
     expect(out.locationTitle).toBe('Center');
   });
 
+  it('prefers full address over mixed locationTitle when address fields exist', () => {
+    const raw = minimalDetails({ locationTitle: 'Москва, Республика Каракалпакстан' }) as AdDetailsResponseDto & {
+      addressRaw: string;
+      address: string;
+    };
+    raw.addressRaw = 'Охотный Ряд, улица Охотный Ряд, 18, Тверской район, Москва, Россия';
+    raw.address = 'Охотный Ряд, улица Охотный Ряд, 18, Тверской район, Москва, Россия';
+
+    const out = mergeAdDetailsResponse(raw, 'ad-1');
+    expect(out.locationTitle).toBe('Охотный Ряд, улица Охотный Ряд, 18, Тверской район, Москва, Россия');
+  });
+
+  it('uses city_name when address contains only city and district', () => {
+    const raw = minimalDetails({ locationTitle: 'г. Ташкент, Мирзо-Улугбекский район' }) as AdDetailsResponseDto & {
+      addressRaw: string;
+      city_name: string;
+    };
+    raw.addressRaw = 'г. Ташкент, Мирзо-Улугбекский район';
+    raw.city_name = 'Ташкент';
+
+    const out = mergeAdDetailsResponse(raw, 'ad-1');
+    expect(out.locationTitle).toBe('Ташкент');
+  });
+
   it('normalizes undefined statusTags to empty array', () => {
     const raw = { ...minimalDetails(), statusTags: undefined } as unknown as AdDetailsResponseDto;
     const out = mergeAdDetailsResponse(raw, 'ad-1');

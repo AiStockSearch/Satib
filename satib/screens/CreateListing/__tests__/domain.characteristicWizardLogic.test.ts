@@ -89,7 +89,43 @@ describe('characteristicWizardLogic', () => {
     const textState = logic.getModalState(textAttr, logic.getModalItems(textAttr));
 
     expect(boolState).toEqual({ isSearchableListVisible: true, isTextModalVisible: false });
-    expect(textState).toEqual({ isSearchableListVisible: false, isTextModalVisible: true });
+    expect(textState).toEqual({ isSearchableListVisible: false, isTextModalVisible: false });
+  });
+
+  it('marks text and free-text select rows for inline editing', () => {
+    const logic = createCharacteristicWizardLogic({
+      schema,
+      characteristics: { description: '', brand: 'x' },
+      lang: 'ru',
+      copy,
+    });
+    const rows = logic.getRows();
+    const descRow = rows.find((r) => r.code === 'description');
+    const brandRow = rows.find((r) => r.code === 'brand');
+    expect(descRow?.inlineEdit).toBe('text');
+    expect(descRow?.placeholder).toBe('Описание');
+    expect(brandRow?.inlineEdit).toBeUndefined();
+  });
+
+  it('marks integer without options for inline numeric editing', () => {
+    const engineSchema = [
+      {
+        code: 'engine_volume',
+        type: 'decimal',
+        title: { ru: 'Объём, л' },
+        order: 1,
+      },
+    ] as CategoryAttrDto[];
+
+    const logic = createCharacteristicWizardLogic({
+      schema: engineSchema,
+      characteristics: {},
+      lang: 'ru',
+      copy,
+    });
+    const row = logic.getRows()[0];
+    expect(row?.code).toBe('engine_volume');
+    expect(row?.inlineEdit).toBe('decimal');
   });
 
   it('does not open empty modal for malformed multiselect without options', () => {

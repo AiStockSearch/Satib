@@ -95,6 +95,7 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
     sellerReviewsForms: hooksCopy.sellerReviewsForms,
     onFavoriteToggleError,
   });
+
   const {
     vm,
     vmForView,

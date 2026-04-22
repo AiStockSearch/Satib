@@ -1,8 +1,9 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useRef } from 'react';
 import { FlatList, View } from 'react-native';
 
-import { ActionModalTextInputSheet } from '@/components/Modal/ActionModal';
 import { SearchableListModalConnected } from '@/components/Modal/SearchableListModal/SearchableListModal.connected';
+import { AppTextField } from '@/components/Molecules/AppTextField';
+import { useTextFieldAutoScroll } from '@/components/Molecules/AppTextField/useTextFieldAutoScroll';
 import { CtaButton } from '@/components/Molecules/CtaButton';
 import { FilterSelectField } from '@/components/Molecules/FilterSelectField/FilterSelectField';
 import { ModalState } from '@/components/Molecules/Modal';
@@ -19,29 +20,68 @@ export function CharacteristicWizardView(props: CharacteristicWizardViewProps) {
     listHeader,
     rows,
     onPressRow,
+    onChangeInlineText,
     isSearchableListVisible,
-    isTextModalVisible,
     modalItems,
     selectedIds,
     modalMode,
     onCloseActive,
     onSubmitSelection,
     onRetry,
-    inputTitle,
-    inputLabel,
-    inputPlaceholder,
-    inputValue,
-    onChangeInputValue,
-    onApplyInputValue,
-    inputKeyboardType,
-    inputStatus,
-    inputErrorText,
   } = props;
+
+  const listRef = useRef<FlatList<CharacteristicWizardRowVm>>(null);
+
+  const scrollToIndex = useCallback((p: { index: number; viewPosition?: number; animated?: boolean }) => {
+    listRef.current?.scrollToIndex(p);
+  }, []);
+
+  const autoScroll = useTextFieldAutoScroll({
+    scroller: { mode: 'flatList', scrollToIndex },
+    viewPosition: 0.25,
+  });
+
+  const onScrollToIndexFailed = useCallback((info: { index: number; averageItemLength: number }) => {
+    const offset = Math.max(0, info.averageItemLength * info.index);
+    setTimeout(() => {
+      listRef.current?.scrollToOffset({ offset, animated: true });
+    }, 120);
+  }, []);
+
+  const scheduleScrollToFocusedField = useCallback(
+    (fieldId: string) => {
+      setTimeout(() => {
+        autoScroll.onFieldFocus(fieldId);
+      }, 40);
+    },
+    [autoScroll],
+  );
 
   const keyExtractor = useCallback((x: CharacteristicWizardRowVm) => x.code, []);
 
   const renderItem = useCallback(
-    ({ item }: { item: CharacteristicWizardRowVm }) => {
+    ({ item, index }: { item: CharacteristicWizardRowVm; index: number }) => {
+      if (item.inlineEdit) {
+        autoScroll.registerField(item.code, { mode: 'flatList', itemIndex: index });
+        const keyboardType =
+          item.inlineEdit === 'integer' ? 'numeric' : item.inlineEdit === 'decimal' ? 'decimal-pad' : 'default';
+        return (
+          <View style={styles.rowWrap}>
+            <AppTextField
+              testID={`listing-wizard-step2-row-${item.code}`}
+              label={item.label}
+              value={item.valueText}
+              placeholder={item.placeholder}
+              onChangeText={(text) => onChangeInlineText(item.code, text)}
+              status={item.status}
+              errorText={item.errorText}
+              editable={!item.disabled}
+              onFocus={() => scheduleScrollToFocusedField(item.code)}
+              inputProps={{ keyboardType }}
+            />
+          </View>
+        );
+      }
       return (
         <View style={styles.rowWrap}>
           <FilterSelectField
@@ -56,7 +96,7 @@ export function CharacteristicWizardView(props: CharacteristicWizardViewProps) {
         </View>
       );
     },
-    [onPressRow, styles.rowWrap],
+    [autoScroll, onChangeInlineText, onPressRow, scheduleScrollToFocusedField, styles.rowWrap],
   );
 
   const listFooter = useMemo(
@@ -107,6 +147,7 @@ export function CharacteristicWizardView(props: CharacteristicWizardViewProps) {
     <>
       <View style={styles.root} testID="listing-wizard-step2-root">
         <FlatList
+          ref={listRef}
           testID="listing-wizard-step2-list"
           style={styles.list}
           contentContainerStyle={styles.listContent}
@@ -114,8 +155,10 @@ export function CharacteristicWizardView(props: CharacteristicWizardViewProps) {
           keyExtractor={keyExtractor}
           renderItem={renderItem}
           keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="on-drag"
           ListHeaderComponent={listHeader ?? undefined}
           ListFooterComponent={listFooter}
+          onScrollToIndexFailed={onScrollToIndexFailed}
         />
       </View>
       <SearchableListModalConnected
@@ -134,24 +177,6 @@ export function CharacteristicWizardView(props: CharacteristicWizardViewProps) {
         closeButtonTestID="listing-wizard-step2-pick-close-button"
         submitButtonTestID="listing-wizard-step2-pick-submit-button"
         searchInputTestID="listing-wizard-step2-pick-search-input"
-      />
-
-      <ActionModalTextInputSheet
-        visible={isTextModalVisible}
-        title={inputTitle}
-        closeLabel={copy.closeLabel}
-        label={inputLabel}
-        placeholder={inputPlaceholder}
-        value={inputValue}
-        onChangeText={onChangeInputValue}
-        primaryLabel={copy.inputSubmitLabel}
-        secondaryLabel={copy.inputCancelLabel}
-        onPrimaryPress={onApplyInputValue}
-        onSecondaryPress={onCloseActive}
-        keyboardType={inputKeyboardType}
-        inputStatus={inputStatus}
-        inputErrorText={inputErrorText}
-        testIDPrefix="listing-wizard-step2-input"
       />
     </>
 

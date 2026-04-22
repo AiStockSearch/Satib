@@ -20,7 +20,7 @@ export type ListingPriceToneColorToken =
   | 'advertisementHeaderTitle'
   | 'foregroundSubdued';
 
-export type ListingAddressPart = 'addressRaw' | 'address' | 'cityRegion' | 'fallback';
+export type ListingAddressPart = 'address' | 'addressRaw' | 'locationLine' | 'cityRegion' | 'fallback';
 
 export type ListingAddressDisplay = {
   text: string;

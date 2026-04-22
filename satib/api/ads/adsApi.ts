@@ -69,6 +69,9 @@ export function mergeAdDetailsResponse(data: AdDetailsResponseDto, requestedId: 
     currency?: string | null;
     region_name?: string | null;
     city_name?: string | null;
+    address?: string | null;
+    addressRaw?: string | null;
+    addressNorm?: string | null;
     attributes?: Record<string, unknown> | null;
     adNumber?: number | string | null;
     isFree?: boolean | null;
@@ -165,8 +168,13 @@ export function mergeAdDetailsResponse(data: AdDetailsResponseDto, requestedId: 
     .filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
     .map((v) => v.trim())
     .join(', ');
+  const fullAddressTitle = [x.address, x.addressRaw, x.addressNorm]
+    .filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+    .map((v) => v.trim())[0];
   const mergedLocationTitle =
-    typeof data.locationTitle === 'string' && data.locationTitle.trim().length > 0
+    typeof fullAddressTitle === 'string' && fullAddressTitle.length > 0
+      ? normalizeDetailsLocationTitle(fullAddressTitle, x.city_name)
+      : typeof data.locationTitle === 'string' && data.locationTitle.trim().length > 0
       ? data.locationTitle.trim()
       : legacyLocationTitle;
 
@@ -192,6 +200,27 @@ export function mergeAdDetailsResponse(data: AdDetailsResponseDto, requestedId: 
     quickQuestions,
     characteristics,
   };
+}
+
+function normalizeDetailsLocationTitle(rawAddress: string, cityName?: string | null): string {
+  const address = String(rawAddress ?? '').trim();
+  if (!address) return '';
+
+  const city = String(cityName ?? '').trim();
+  if (!city) return address;
+
+  const addressLower = address.toLowerCase();
+  const cityLower = city.toLowerCase();
+  const hasCity = addressLower.includes(cityLower);
+  const hasDistrict = /район|р-н/.test(addressLower);
+  const hasStreetLikeToken = /улиц|ул\.|просп|пр-т|проезд|дом|д\.|кв\.|корп|мкр|переул|шоссе|наб\./.test(addressLower);
+  const hasHouseNumber = /\d/.test(addressLower);
+
+  if (hasCity && hasDistrict && !hasStreetLikeToken && !hasHouseNumber) {
+    return city;
+  }
+
+  return address;
 }
 
 function isNonEmptyString(v: unknown): v is string {

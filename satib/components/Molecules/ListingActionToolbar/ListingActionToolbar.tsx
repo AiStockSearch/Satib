@@ -61,7 +61,7 @@ export function ListingActionToolbar({
             label={showOnMapLabel ?? ''}
             size='s'
             variant='successSolid'
-            onPress={onPressShowOnMap ?? (() => {})}
+            onPress={onPressShowOnMap ?? (() => { })}
             testID={testIDs?.showOnMapButton}
           />
         </View>
