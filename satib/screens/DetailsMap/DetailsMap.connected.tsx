@@ -16,6 +16,7 @@ import { Typography } from '@/components/Typography';
 import { colors as colorConstants } from '@/constants/Colors';
 import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
 import { useFocusEffect } from '@react-navigation/native';
+import { useQueryClient } from '@tanstack/react-query';
 import { s, vs } from '@/utils/scale';
 import { formatListingPriceText } from '@/utils/formatPrice';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -50,6 +51,7 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
   });
   const streamMode = stream.streamMode;
   const mapCard = useDetailsMapCard(streamMode ? stream.selectedId : null);
+  const queryClient = useQueryClient();
 
   useEffect(() => {
     if (!streamMode || !stream.selectedId) {
@@ -208,6 +210,15 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
         m.baseLng === selectedMarker.baseLng,
     ).length;
   }, [selectedMarker, stream.markers, stream.selectedId, streamMode]);
+  const markersGroupedCount = useMemo(() => {
+    if (!streamMode || stream.markers.length === 0) {
+      return 0;
+    }
+    const groups = new Set(
+      stream.markers.map((m) => `${m.baseLat.toFixed(6)},${m.baseLng.toFixed(6)}`),
+    );
+    return groups.size;
+  }, [stream.markers, streamMode]);
 
   const safeLatitude = useMemo(() => {
     if (streamMode && selectedMarker) {
@@ -326,6 +337,22 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
     if (!streamMode) {
       return;
     }
+    uiLogInfo('details_map.markers.loaded', {
+      countTotal: stream.streamItems.length,
+      countWithCoords: stream.markers.length,
+      countGrouped: markersGroupedCount,
+    });
+  }, [
+    markersGroupedCount,
+    stream.markers.length,
+    stream.streamItems.length,
+    streamMode,
+  ]);
+
+  useEffect(() => {
+    if (!streamMode) {
+      return;
+    }
     uiLogInfo('details_map.stream.item_changed', {
       itemId: effectiveItemId,
       hasImages: safeImageUris.length > 0,
@@ -350,19 +377,22 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
     if (!streamMode || !stream.selectedId) {
       return;
     }
+    const cacheHit =
+      queryClient.getQueryData(['ads', 'details', stream.selectedId]) != null;
     uiLogInfo('details_map.marker.selected', {
-      itemId: stream.selectedId,
+      id: stream.selectedId,
       groupSize: selectedMarkerGroupSize,
+      cacheHit,
     });
-  }, [selectedMarkerGroupSize, stream.selectedId, streamMode]);
+  }, [queryClient, selectedMarkerGroupSize, stream.selectedId, streamMode]);
 
   useEffect(() => {
     if (!streamMode || !mapCard.error) {
       return;
     }
     uiLogWarn('details_map.card.fetch.error', {
-      itemId: stream.selectedId ?? effectiveItemId,
-      error: mapCard.error.message || 'unknown',
+      id: stream.selectedId ?? effectiveItemId,
+      errorMessage: mapCard.error.message || 'unknown',
     });
   }, [effectiveItemId, mapCard.error, stream.selectedId, streamMode]);
 
@@ -476,6 +506,20 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
           fontSize: s(12),
           lineHeight: vs(14),
           color: colorConstants.external.text,
+        },
+        loadingPlaceholder: {
+          marginTop: vs(6),
+          borderRadius: s(8),
+          paddingHorizontal: s(10),
+          paddingVertical: vs(8),
+          backgroundColor: colorConstants.footerLink.background,
+        },
+        loadingPlaceholderBar: {
+          width: '60%',
+          height: vs(8),
+          borderRadius: s(4),
+          backgroundColor: colorConstants.mainColor.background,
+          opacity: 0.7,
         },
         actionsRow: {
           marginTop: vs(12),
@@ -773,7 +817,10 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
             <Typography style={styles.imagesCollapsedHint}>{stream.error}</Typography>
           ) : null}
           {streamMode && mapCard.isLoading ? (
-            <Typography style={styles.imagesCollapsedHint}>Загрузка карточки…</Typography>
+            <View style={styles.loadingPlaceholder} testID='details-map-card-loading-placeholder'>
+              <Typography style={styles.imagesCollapsedHint}>Загрузка карточки…</Typography>
+              <View style={styles.loadingPlaceholderBar} />
+            </View>
           ) : null}
           {streamMode && mapCard.error ? (
             <View style={{ marginTop: vs(6), gap: vs(4) }}>
@@ -781,6 +828,7 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
                 {joinHttpErrorMessage(mapCard.error.message) || 'Не удалось загрузить карточку'}
               </Typography>
               <Pressable
+                testID='details-map-card-retry'
                 onPress={() => {
                   void mapCard.refetch();
                 }}

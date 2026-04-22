@@ -71,6 +71,20 @@ jest.mock('@/components/Molecules/MapPriceBubbleMarker', () => ({
 
 const mockSetSelectedId = jest.fn();
 let mockSelectedId: string | null = 'a';
+let mockStreamState = {
+  streamMode: true,
+  streamItems: [
+    { id: 'a', priceLabel: '1 000', title: 'A' },
+    { id: 'b', priceLabel: '2 000', title: 'B' },
+  ],
+  markers: [
+    { id: 'a', displayLat: 55, displayLng: 37, baseLat: 55, baseLng: 37 },
+    { id: 'b', displayLat: 55.0001, displayLng: 37.0001, baseLat: 55, baseLng: 37 },
+  ],
+  isInitLoading: false,
+  error: null as string | null,
+};
+const mockCurrentItem = { id: 'a', priceLabel: '1 000', title: 'A', address: 'Addr', imageUris: [] };
 jest.mock('@/api/ads/favoritesApi', () => ({
   favoritesApi: {
     check: jest.fn().mockResolvedValue({ isFavorite: false }),
@@ -87,26 +101,33 @@ jest.mock('@/api/chats', () => ({
 
 jest.mock('../hooks/useDetailsMapListingsStream', () => ({
   useDetailsMapListingsStream: () => ({
-    streamMode: true,
-    streamItems: [
-      { id: 'a', priceLabel: '1 000', title: 'A' },
-      { id: 'b', priceLabel: '2 000', title: 'B' },
-    ],
-    markers: [
-      { id: 'a', displayLat: 55, displayLng: 37, baseLat: 55, baseLng: 37 },
-      { id: 'b', displayLat: 55.0001, displayLng: 37.0001, baseLat: 55, baseLng: 37 },
-    ],
+    streamMode: mockStreamState.streamMode,
+    streamItems: mockStreamState.streamItems,
+    markers: mockStreamState.markers,
     selectedId: mockSelectedId,
     setSelectedId: mockSetSelectedId,
-    isInitLoading: false,
-    error: null,
-    currentItem: { id: 'a', priceLabel: '1 000', title: 'A', address: 'Addr', imageUris: [] },
+    isInitLoading: mockStreamState.isInitLoading,
+    error: mockStreamState.error,
+    currentItem: mockCurrentItem,
   }),
 }));
 
 const mockPrefetch = jest.fn().mockResolvedValue(undefined);
 const mockRefetch = jest.fn().mockResolvedValue(undefined);
 const mockUseDetailsMapCard = jest.fn();
+let mockCardState: {
+  card: undefined;
+  isLoading: boolean;
+  error: Error | null;
+  refetch: typeof mockRefetch;
+  prefetchCard: typeof mockPrefetch;
+} = {
+  card: undefined,
+  isLoading: false,
+  error: null,
+  refetch: mockRefetch,
+  prefetchCard: mockPrefetch,
+};
 jest.mock('../hooks/useDetailsMapCard', () => ({
   useDetailsMapCard: (id: string | null) => mockUseDetailsMapCard(id),
 }));
@@ -121,6 +142,19 @@ describe('DetailsMapScreen (stream mode)', () => {
   beforeEach(() => {
     queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     mockSelectedId = 'a';
+    mockStreamState = {
+      streamMode: true,
+      streamItems: [
+        { id: 'a', priceLabel: '1 000', title: 'A' },
+        { id: 'b', priceLabel: '2 000', title: 'B' },
+      ],
+      markers: [
+        { id: 'a', displayLat: 55, displayLng: 37, baseLat: 55, baseLng: 37 },
+        { id: 'b', displayLat: 55.0001, displayLng: 37.0001, baseLat: 55, baseLng: 37 },
+      ],
+      isInitLoading: false,
+      error: null,
+    };
     mockSetSelectedId.mockReset();
     mockSetSelectedId.mockImplementation((id: string | null) => {
       mockSelectedId = id;
@@ -128,13 +162,14 @@ describe('DetailsMapScreen (stream mode)', () => {
     mockPrefetch.mockClear();
     mockRefetch.mockClear();
     mockUseDetailsMapCard.mockReset();
-    mockUseDetailsMapCard.mockImplementation(() => ({
+    mockCardState = {
       card: undefined,
       isLoading: false,
       error: null,
       refetch: mockRefetch,
       prefetchCard: mockPrefetch,
-    }));
+    };
+    mockUseDetailsMapCard.mockImplementation(() => mockCardState);
   });
 
   function renderScreen() {
@@ -201,5 +236,26 @@ describe('DetailsMapScreen (stream mode)', () => {
     );
     expect(mockUseDetailsMapCard).toHaveBeenCalledWith('b');
     expect(mockPrefetch).toHaveBeenCalledWith('b');
+  });
+
+  it('renders empty-state hint when stream has no markers', () => {
+    mockStreamState.markers = [];
+    mockStreamState.streamItems = [];
+    renderScreen();
+    expect(screen.getByText('Ничего не найдено на карте')).toBeTruthy();
+  });
+
+  it('shows card loading placeholder when mapCard is loading', () => {
+    mockCardState = { ...mockCardState, isLoading: true };
+    renderScreen();
+    expect(screen.getByTestId('details-map-card-loading-placeholder')).toBeTruthy();
+  });
+
+  it('shows error with retry and triggers refetch', () => {
+    mockCardState = { ...mockCardState, error: new Error('boom') };
+    renderScreen();
+    expect(screen.getByText('boom')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('details-map-card-retry'));
+    expect(mockRefetch).toHaveBeenCalled();
   });
 });
