@@ -2,6 +2,8 @@
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { chatsApi } from '@/api/chats';
+import { APP_ROUTER } from '@/constants/ROUTER';
 
 import { DetailsMapScreen } from '../DetailsMap.connected';
 
@@ -135,6 +137,7 @@ jest.mock('../hooks/useDetailsMapCard', () => ({
 const mockCanGoBack = jest.fn(() => true);
 const mockGoBack = jest.fn();
 const mockNavigate = jest.fn();
+const mockCreateChat = chatsApi.createChat as jest.MockedFunction<typeof chatsApi.createChat>;
 
 describe('DetailsMapScreen (stream mode)', () => {
   let queryClient: QueryClient;
@@ -161,6 +164,8 @@ describe('DetailsMapScreen (stream mode)', () => {
     });
     mockPrefetch.mockClear();
     mockRefetch.mockClear();
+    mockCreateChat.mockClear();
+    mockNavigate.mockClear();
     mockUseDetailsMapCard.mockReset();
     mockCardState = {
       card: undefined,
@@ -172,7 +177,7 @@ describe('DetailsMapScreen (stream mode)', () => {
     mockUseDetailsMapCard.mockImplementation(() => mockCardState);
   });
 
-  function renderScreen() {
+  function renderScreen(paramsOverride?: Partial<Record<string, unknown>>) {
     return render(
       <QueryClientProvider client={queryClient}>
         <DetailsMapScreen
@@ -187,6 +192,7 @@ describe('DetailsMapScreen (stream mode)', () => {
                 address: 'Addr',
                 source: 'search',
                 query: { query: 'q', sortBy: 'views:desc' },
+                ...paramsOverride,
               },
             } as any
           }
@@ -257,5 +263,23 @@ describe('DetailsMapScreen (stream mode)', () => {
     expect(screen.getByText('boom')).toBeTruthy();
     fireEvent.press(screen.getByTestId('details-map-card-retry'));
     expect(mockRefetch).toHaveBeenCalled();
+  });
+
+  it('in stream mode ignores route existingChatId and creates chat for selected item', async () => {
+    renderScreen({ existingChatId: 'legacy-chat-id' });
+    fireEvent.press(screen.getByText('Написать'));
+    await waitFor(() => {
+      expect(mockCreateChat).toHaveBeenCalledWith('a');
+    });
+    expect(mockNavigate).toHaveBeenCalledWith(
+      APP_ROUTER.Chats,
+      expect.objectContaining({
+        screen: APP_ROUTER.ChatDialog,
+        params: expect.objectContaining({
+          chatId: 'c1',
+          listingId: 'a',
+        }),
+      }),
+    );
   });
 });

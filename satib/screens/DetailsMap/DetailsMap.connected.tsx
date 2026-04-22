@@ -602,7 +602,7 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
       hasExistingChatId: Boolean(String(existingChatId ?? '').trim()),
     });
     const existing = String(existingChatId ?? '').trim();
-    if (existing) {
+    if (!streamMode && existing) {
       openChatDialog(existing);
       return;
     }
@@ -621,7 +621,7 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
           joinHttpErrorMessage(getHttpErrorDto(err)?.message) || 'Не удалось открыть чат';
         Alert.alert('Чат', message);
       });
-  }, [effectiveItemId, existingChatId, openChatDialog]);
+  }, [effectiveItemId, existingChatId, openChatDialog, streamMode]);
 
   useEffect(() => {
     if (!effectiveItemId) {
