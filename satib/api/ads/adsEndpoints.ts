@@ -69,3 +69,14 @@ export function getAdsRegionsTreePath(): string {
   return '/ads/regions/tree';
 }
 
+export function getVehicleYearsPath(): string {
+  return '/ads/attributes/vehicle-years';
+}
+
+export function getVehicleMakesPath(): string {
+  return '/ads/attributes/vehicle-makes';
+}
+
+export function getVehicleModelsPath(): string {
+  return '/ads/attributes/vehicle-models';
+}

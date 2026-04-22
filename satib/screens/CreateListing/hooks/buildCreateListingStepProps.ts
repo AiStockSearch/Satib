@@ -18,6 +18,8 @@ import type {
 } from '@/features/listing-wizard';
 import type { AddVideoResult } from './useListingWizardMedia';
 import type { MediaPolicy } from '../domain/mediaPolicy';
+import type { VehicleKind } from '@/api/ads/vehicleAttributes.types';
+import type { VehicleResolvedKeys } from '@/features/vehicle-attributes';
 
 type RefetchableQuery<TData> = {
   data?: TData;
@@ -74,6 +76,16 @@ export type BuildCreateListingStepPropsInput = {
   setStep5Mode: (mode: PriceContactsWizardMode) => void;
 
   step6Handlers: {};
+
+  /** Каскад марок/моделей (только при наличии year+make+brand в схеме категории). */
+  listingVehicleCascade?: {
+    keys: VehicleResolvedKeys;
+    kind: VehicleKind | null;
+    onKindSelect: (kind: VehicleKind) => void;
+    onYearSelect: (value: string) => void;
+    onMakeSelect: (value: string) => void;
+    onModelSelect: (value: string) => void;
+  } | null;
 };
 
 export function buildCreateListingStepProps(input: BuildCreateListingStepPropsInput): CreateListingWizardStepProps {
@@ -95,6 +107,7 @@ export function buildCreateListingStepProps(input: BuildCreateListingStepPropsIn
     step5Mode,
     setStep5Mode,
     step6Handlers: _step6Handlers,
+    listingVehicleCascade,
   } = input;
 
   const step1Copy = copy.step1;
@@ -109,6 +122,16 @@ export function buildCreateListingStepProps(input: BuildCreateListingStepPropsIn
       dispatch({ type: 'DRAFT_SET_CHARACTERISTIC', key, value: value as never }),
     onRetry: () => void schemaQuery.refetch(),
     copy: step2Copy,
+    vehicleCascade:
+      listingVehicleCascade != null
+        ? {
+            ...listingVehicleCascade,
+            copy: step2Copy.vehicleCascade,
+            closeLabel: step2Copy.closeLabel,
+            submitLabel: step2Copy.applyLabel,
+            searchPlaceholder: step2Copy.pickValueSearchPlaceholder,
+          }
+        : undefined,
   };
 
   return {

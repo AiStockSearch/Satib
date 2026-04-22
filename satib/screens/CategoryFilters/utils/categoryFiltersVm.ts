@@ -39,5 +39,23 @@ export function buildCategoryFiltersVm(i18n: I18n): CategoryFiltersViewModel {
     modalCloseLabel: i18n._('Закрыть'),
     locationCountryClearA11y: i18n._('Сбросить страну'),
     locationDistrictClearA11y: i18n._('Сбросить регион'),
+    vehiclePickSearchPlaceholder: i18n._('Поиск...'),
+    vehicleApplyLabel: i18n._('Применить'),
+    vehicleCascade: {
+      kindLabel: i18n._('Вид транспорта'),
+      yearLabel: i18n._('Год выпуска'),
+      makeLabel: i18n._('Марка'),
+      modelLabel: i18n._('Модель'),
+      emptyList: i18n._('Не удалось загрузить список'),
+      retryLabel: i18n._('Повторить'),
+      kindAuto: i18n._('Легковой'),
+      kindTruck: i18n._('Грузовой'),
+      kindMoto: i18n._('Мото'),
+      kindBoat: i18n._('Водный'),
+      modalKindTitle: i18n._('Вид транспорта'),
+      modalYearTitle: i18n._('Год выпуска'),
+      modalMakeTitle: i18n._('Марка'),
+      modalModelTitle: i18n._('Модель'),
+    },
   };
 }

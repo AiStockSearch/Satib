@@ -26,6 +26,13 @@ export {
   type FavoriteAdDto,
 } from './favoritesApi';
 export { FAVORITES_LIST_QUERY_KEY } from './favoritesQueryKeys';
+export { vehicleAttributesApi, createVehicleAttributesApi } from './vehicleAttributesApi';
+export type { VehicleKind, VehicleYearItemDto, VehicleOptionItemDto } from './vehicleAttributes.types';
+export {
+  vehicleYearsQueryKey,
+  vehicleMakesQueryKey,
+  vehicleModelsQueryKey,
+} from './vehicleAttributesQueryKeys';
 export * from './adsEndpoints';
 export type {
   AdListItemDto,

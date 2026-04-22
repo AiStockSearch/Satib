@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import type { VehicleKind } from '@/api/ads/vehicleAttributes.types';
 import { categoriesApi } from '@/api/categories';
+import {
+  applyVehicleSelectionPatch,
+  omitVehicleKeysFromDynamicSchema,
+  resolveVehicleFieldKeysFromDynamicSchema,
+} from '@/features/vehicle-attributes';
 import { getMergedLocationDistrictOptions } from '@/screens/CategoryFilters/utils/buildLocationDistrictOptionsFromAdsTree';
 import type { ListingWizardCategorySegment } from '@/features/listing-wizard';
 import { CategoryTreeSearchModalConnected } from '@/components/Modal/CategoryTreeSearchModal';
@@ -57,6 +63,7 @@ export function CategoryFiltersWrapper({
 }: CategoryFiltersWrapperProps) {
   const { state, update, reset, applyPickedMap } = useCategoryFiltersState(initialValues);
   const [dynamicAttributeModalFieldKey, setDynamicAttributeModalFieldKey] = useState<string | null>(null);
+  const [vehicleKind, setVehicleKind] = useState<VehicleKind | null>(null);
   const leafCategoryId = state.categoryPath[state.categoryPath.length - 1]?.id ?? '';
 
   const categorySchemaQuery = useQuery({
@@ -108,6 +115,24 @@ export function CategoryFiltersWrapper({
     state.categoryLegacyDisplay,
     state.categoryPath,
   ]);
+
+  const vehicleKeys = useMemo(
+    () => resolveVehicleFieldKeysFromDynamicSchema(effectiveSchema),
+    [effectiveSchema],
+  );
+  const vehicleCascadeEnabled = Boolean(vehicleKeys);
+  const effectiveSchemaForUi = useMemo(
+    () => (vehicleKeys ? omitVehicleKeysFromDynamicSchema(effectiveSchema, vehicleKeys) : effectiveSchema),
+    [effectiveSchema, vehicleKeys],
+  );
+
+  useEffect(() => {
+    setVehicleKind(null);
+  }, [leafCategoryId]);
+
+  useEffect(() => {
+    if (!vehicleCascadeEnabled) setVehicleKind(null);
+  }, [vehicleCascadeEnabled]);
 
   useEffect(() => {
     const prunedDynamicAttributes = pruneDynamicAttributes(state.dynamicAttributes, effectiveSchema);
@@ -193,6 +218,7 @@ export function CategoryFiltersWrapper({
       isManufacturerExpanded: true,
       isModelExpanded: false,
     });
+    setVehicleKind(null);
     setDynamicAttributeModalFieldKey(null);
   }, [update]);
 
@@ -238,13 +264,68 @@ export function CategoryFiltersWrapper({
 
   const dynamicModalField = useMemo(
     () =>
-      effectiveSchema.find(
+      effectiveSchemaForUi.find(
         (field) =>
           field.key === dynamicAttributeModalFieldKey &&
           (field.type === 'select' || field.type === 'multi-select')
       ) ?? null,
-    [dynamicAttributeModalFieldKey, effectiveSchema],
+    [dynamicAttributeModalFieldKey, effectiveSchemaForUi],
   );
+
+  const stringifyDyn = useCallback((v: unknown) => {
+    if (v == null) return '';
+    if (typeof v === 'string') return v;
+    if (typeof v === 'number' && Number.isFinite(v)) return String(v);
+    return '';
+  }, []);
+
+  const vehicleCascadeHandlers = useMemo(() => {
+    if (!vehicleKeys) return undefined;
+    return {
+      keys: vehicleKeys,
+      kind: vehicleKind,
+      yearValue: stringifyDyn(state.dynamicAttributes[vehicleKeys.yearKey]),
+      makeValue: stringifyDyn(state.dynamicAttributes[vehicleKeys.makeKey]),
+      modelValue: stringifyDyn(state.dynamicAttributes[vehicleKeys.modelKey]),
+      onSelectKind: (k: VehicleKind) => {
+        setVehicleKind(k);
+        update({
+          dynamicAttributes: applyVehicleSelectionPatch({
+            keys: vehicleKeys,
+            attrs: state.dynamicAttributes as Record<string, unknown>,
+            action: { type: 'setKind' },
+          }),
+        });
+      },
+      onSelectYear: (value: string) => {
+        update({
+          dynamicAttributes: applyVehicleSelectionPatch({
+            keys: vehicleKeys,
+            attrs: state.dynamicAttributes as Record<string, unknown>,
+            action: { type: 'setYear', value },
+          }),
+        });
+      },
+      onSelectMake: (value: string) => {
+        update({
+          dynamicAttributes: applyVehicleSelectionPatch({
+            keys: vehicleKeys,
+            attrs: state.dynamicAttributes as Record<string, unknown>,
+            action: { type: 'setMake', value },
+          }),
+        });
+      },
+      onSelectModel: (value: string) => {
+        update({
+          dynamicAttributes: applyVehicleSelectionPatch({
+            keys: vehicleKeys,
+            attrs: state.dynamicAttributes as Record<string, unknown>,
+            action: { type: 'setModel', value },
+          }),
+        });
+      },
+    };
+  }, [state.dynamicAttributes, stringifyDyn, update, vehicleKeys, vehicleKind]);
 
   const dynamicModalItems = useMemo(
     () =>
@@ -291,7 +372,9 @@ export function CategoryFiltersWrapper({
           dynamicAttributes: state.dynamicAttributes,
           locationDistrictRows,
         }}
-        effectiveSchema={effectiveSchema}
+        effectiveSchema={effectiveSchemaForUi}
+        vehicleCascadeEnabled={vehicleCascadeEnabled}
+        vehicleCascade={vehicleCascadeHandlers}
         isDiagonalExpanded={state.isDiagonalExpanded}
         isRatingExpanded={state.isRatingExpanded}
         isManufacturerExpanded={state.isManufacturerExpanded}

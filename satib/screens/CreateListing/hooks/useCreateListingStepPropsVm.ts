@@ -1,6 +1,14 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import type { VehicleKind } from '@/api/ads/vehicleAttributes.types';
+import type { CategoryAttrDto } from '@/api/categories/categoriesApi';
+import {
+  applyVehicleSelectionPatch,
+  omitVehicleCodesFromCategorySchema,
+  resolveVehicleFieldKeysFromCategoryAttrs,
+  type VehicleResolvedKeys,
+} from '@/features/vehicle-attributes';
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
 import { isAdBlockedApiError } from '@/api/http/httpError';
 import { uiLogInfo } from '@/core/logger';
@@ -37,6 +45,7 @@ import { useCreateListingWizardGate } from './useCreateListingWizardGate';
 import { useCreateListingCtaHandlers } from './useCreateListingCtaHandlers';
 import { buildCreateListingStepProps } from './buildCreateListingStepProps';
 import { createMediaPolicy } from '../domain/media';
+import { normalizeCharacteristicsSchema } from '../domain/characteristicPresentation';
 import { PAID_SERVICES_FLOW_ROUTER } from '@/screens/PaidServices/flow/PaidServicesFlowRouter';
 
 type NavigationLike = Pick<
@@ -61,6 +70,16 @@ export function resolveStep5ModeFromDraft(params: {
   return currentMode;
 }
 
+function dispatchVehicleTrio(
+  dispatch: React.Dispatch<ListingWizardAction>,
+  keys: VehicleResolvedKeys,
+  patch: Record<string, unknown>,
+) {
+  for (const k of [keys.yearKey, keys.makeKey, keys.modelKey]) {
+    dispatch({ type: 'DRAFT_SET_CHARACTERISTIC', key: k, value: patch[k] as never });
+  }
+}
+
 export function useCreateListingStepPropsVm({
   navigation,
   state,
@@ -73,6 +92,8 @@ export function useCreateListingStepPropsVm({
   isStep4Valid,
   isStep5Valid,
   isStep6Valid,
+  vehicleKind,
+  setVehicleKind,
 }: {
   navigation: NavigationLike;
   state: ListingWizardState;
@@ -85,6 +106,8 @@ export function useCreateListingStepPropsVm({
   isStep4Valid: boolean;
   isStep5Valid: boolean;
   isStep6Valid: boolean;
+  vehicleKind: VehicleKind | null;
+  setVehicleKind: React.Dispatch<React.SetStateAction<VehicleKind | null>>;
 }): {
   categoryPickerSlotProps: CreateListingWizardPickerSlotProps;
   viewProps: CreateListingViewProps;
@@ -322,6 +345,96 @@ export function useCreateListingStepPropsVm({
     }
   );
 
+  const normalizedCategorySchema = useMemo(
+    () => normalizeCharacteristicsSchema((schemaQuery.data?.schema as CategoryAttrDto[] | null) ?? null),
+    [schemaQuery.data?.schema],
+  );
+
+  const listingVehicleKeys = useMemo(
+    () => resolveVehicleFieldKeysFromCategoryAttrs(normalizedCategorySchema),
+    [normalizedCategorySchema],
+  );
+
+  const schemaForStep2 = useMemo(
+    () =>
+      listingVehicleKeys
+        ? omitVehicleCodesFromCategorySchema(normalizedCategorySchema, listingVehicleKeys)
+        : normalizedCategorySchema,
+    [listingVehicleKeys, normalizedCategorySchema],
+  );
+
+  const onVehicleKindSelect = useCallback(
+    (k: VehicleKind) => {
+      setVehicleKind(k);
+      if (!listingVehicleKeys) return;
+      const patch = applyVehicleSelectionPatch({
+        keys: listingVehicleKeys,
+        attrs: state.draft.characteristics as Record<string, unknown>,
+        action: { type: 'setKind' },
+      });
+      dispatchVehicleTrio(dispatch, listingVehicleKeys, patch);
+    },
+    [dispatch, listingVehicleKeys, setVehicleKind, state.draft.characteristics],
+  );
+
+  const onVehicleYearSelect = useCallback(
+    (value: string) => {
+      if (!listingVehicleKeys) return;
+      const patch = applyVehicleSelectionPatch({
+        keys: listingVehicleKeys,
+        attrs: state.draft.characteristics as Record<string, unknown>,
+        action: { type: 'setYear', value },
+      });
+      dispatchVehicleTrio(dispatch, listingVehicleKeys, patch);
+    },
+    [dispatch, listingVehicleKeys, state.draft.characteristics],
+  );
+
+  const onVehicleMakeSelect = useCallback(
+    (value: string) => {
+      if (!listingVehicleKeys) return;
+      const patch = applyVehicleSelectionPatch({
+        keys: listingVehicleKeys,
+        attrs: state.draft.characteristics as Record<string, unknown>,
+        action: { type: 'setMake', value },
+      });
+      dispatchVehicleTrio(dispatch, listingVehicleKeys, patch);
+    },
+    [dispatch, listingVehicleKeys, state.draft.characteristics],
+  );
+
+  const onVehicleModelSelect = useCallback(
+    (value: string) => {
+      if (!listingVehicleKeys) return;
+      const patch = applyVehicleSelectionPatch({
+        keys: listingVehicleKeys,
+        attrs: state.draft.characteristics as Record<string, unknown>,
+        action: { type: 'setModel', value },
+      });
+      dispatchVehicleTrio(dispatch, listingVehicleKeys, patch);
+    },
+    [dispatch, listingVehicleKeys, state.draft.characteristics],
+  );
+
+  const listingVehicleCascade = useMemo(() => {
+    if (!listingVehicleKeys) return null;
+    return {
+      keys: listingVehicleKeys,
+      kind: vehicleKind,
+      onKindSelect: onVehicleKindSelect,
+      onYearSelect: onVehicleYearSelect,
+      onMakeSelect: onVehicleMakeSelect,
+      onModelSelect: onVehicleModelSelect,
+    };
+  }, [
+    listingVehicleKeys,
+    onVehicleKindSelect,
+    onVehicleMakeSelect,
+    onVehicleModelSelect,
+    onVehicleYearSelect,
+    vehicleKind,
+  ]);
+
   const stepProps = useMemo(
     () =>
       buildCreateListingStepProps({
@@ -336,7 +449,7 @@ export function useCreateListingStepPropsVm({
         categoryTreeRoot,
         treeQuery,
         schemaQuery,
-        schema: schemaQuery.data?.schema ?? null,
+        schema: schemaForStep2,
         step1Vm: {
           searchQuery: step1Vm.searchQuery,
           setSearchQuery: step1Vm.setSearchQuery,
@@ -366,14 +479,17 @@ export function useCreateListingStepPropsVm({
         step5Mode,
         setStep5Mode,
         step6Handlers: {},
+        listingVehicleCascade,
       }),
     [
       categoryTreeRoot,
       dispatch,
+      listingVehicleCascade,
       profileSellerName,
       profileSellerAvatarUri,
       profileSellerRatingText,
       profileSellerReviewsText,
+      schemaForStep2,
       settings.locale,
       schemaQuery.data?.schema,
       schemaQuery.isError,

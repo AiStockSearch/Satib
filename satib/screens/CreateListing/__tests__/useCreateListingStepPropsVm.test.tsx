@@ -256,6 +256,8 @@ describe('useCreateListingStepPropsVm publish success routing', () => {
     isStep4Valid: true,
     isStep5Valid: true,
     isStep6Valid: true,
+    vehicleKind: null as import('@/api/ads/vehicleAttributes.types').VehicleKind | null,
+    setVehicleKind: jest.fn(),
   };
 
   const publishSuccessAndGetResult = () => {

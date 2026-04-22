@@ -1,6 +1,7 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
+import type { VehicleKind } from '@/api/ads/vehicleAttributes.types';
 import {
   mapCategoryTreeDtoToWizardNode,
   useListingWizard,
@@ -59,6 +60,12 @@ export function useCreateListingWizardConnector({ navigation }: Props): UseCreat
   const schemaCategoryId = state.draft.subcategoryId ?? state.draft.categoryId;
   const schemaQuery = useListingWizardCategorySchema({ categoryId: schemaCategoryId, locale: settings.locale });
 
+  const [vehicleKind, setVehicleKind] = useState<VehicleKind | null>(null);
+
+  useEffect(() => {
+    setVehicleKind(null);
+  }, [schemaCategoryId]);
+
   useCreateListingTabsChrome();
 
   useCreateListingRepublishHydration({
@@ -86,6 +93,8 @@ export function useCreateListingWizardConnector({ navigation }: Props): UseCreat
     isStep4Valid,
     isStep5Valid,
     isStep6Valid,
+    vehicleKind,
+    setVehicleKind,
   });
 
   return { categoryPickerSlotProps, viewProps };

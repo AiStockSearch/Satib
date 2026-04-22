@@ -16,6 +16,7 @@ export function CharacteristicWizardView(props: CharacteristicWizardViewProps) {
     errorText,
     copy,
     styles,
+    listHeader,
     rows,
     onPressRow,
     isSearchableListVisible,
@@ -91,7 +92,7 @@ export function CharacteristicWizardView(props: CharacteristicWizardViewProps) {
     );
   }
 
-  if (rows.length === 0) {
+  if (rows.length === 0 && !listHeader) {
     return (
       <View style={[styles.root, styles.stateWrap]} testID="listing-wizard-step2-empty">
         <Typography style={styles.stateTitle} weight="bold">
@@ -113,6 +114,7 @@ export function CharacteristicWizardView(props: CharacteristicWizardViewProps) {
           keyExtractor={keyExtractor}
           renderItem={renderItem}
           keyboardShouldPersistTaps="handled"
+          ListHeaderComponent={listHeader ?? undefined}
           ListFooterComponent={listFooter}
         />
       </View>

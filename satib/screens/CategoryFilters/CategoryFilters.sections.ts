@@ -10,6 +10,7 @@ export type FilterSectionItemId =
   | 'model'
   | 'rating'
   | 'exchange'
+  | 'vehicle-cascade'
   | `dynamic:${string}`;
 
 export type FilterSectionItem = { id: FilterSectionItemId };
@@ -25,16 +26,20 @@ const BASE_CATEGORY_FILTERS_SECTIONS: FilterSection[] = [
 
 export function buildCategoryFilterSections(input: {
   dynamicSchema: DynamicFieldSchema[];
+  includeVehicleCascade?: boolean;
 }): FilterSection[] {
-  if (input.dynamicSchema.length === 0) {
+  if (input.dynamicSchema.length === 0 && !input.includeVehicleCascade) {
     return BASE_CATEGORY_FILTERS_SECTIONS;
   }
+
+  const vehiclePrefix = input.includeVehicleCascade ? [{ id: 'vehicle-cascade' as const }] : [];
 
   return [
     {
       title: '',
       data: [
         ...BASE_CATEGORY_FILTERS_SECTIONS[0].data,
+        ...vehiclePrefix,
         ...input.dynamicSchema.map((field) => ({ id: `dynamic:${field.key}` as const })),
       ],
     },

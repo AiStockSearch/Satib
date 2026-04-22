@@ -8,9 +8,18 @@ import type { AppRestyleTheme } from '@/theme';
 import { createCharacteristicWizardLogic } from '@/screens/CreateListing/domain';
 import { isNumericStringAttributeKey } from '@/screens/CreateListing/domain/normalizeListingAttributesForAdsApi';
 
+import { VehicleCascadeBlock } from '@/features/vehicle-attributes';
+
 import { createCharacteristicWizardStyles } from './styles';
 import { CharacteristicWizardView } from './screen';
 import type { CharacteristicWizardProps } from './types';
+
+function asVehicleAttrString(value: unknown): string {
+  if (value == null) return '';
+  if (typeof value === 'string') return value;
+  if (typeof value === 'number' && Number.isFinite(value)) return String(value);
+  return '';
+}
 
 export const CharacteristicWizard = memo(function CharacteristicWizard({
   schema,
@@ -20,6 +29,7 @@ export const CharacteristicWizard = memo(function CharacteristicWizard({
   onChangeCharacteristic,
   onRetry,
   copy,
+  vehicleCascade,
 }: CharacteristicWizardProps) {
   const { i18n } = useLingui();
   const theme = useTheme<AppRestyleTheme>();
@@ -133,12 +143,35 @@ export const CharacteristicWizard = memo(function CharacteristicWizard({
     if (inputErrorText) setInputErrorText(null);
   }, [inputErrorText]);
 
+  const listHeader = useMemo(() => {
+    if (!vehicleCascade) return undefined;
+    const { keys } = vehicleCascade;
+    return (
+      <VehicleCascadeBlock
+        keys={keys}
+        kind={vehicleCascade.kind}
+        yearValue={asVehicleAttrString(characteristics[keys.yearKey])}
+        makeValue={asVehicleAttrString(characteristics[keys.makeKey])}
+        modelValue={asVehicleAttrString(characteristics[keys.modelKey])}
+        onSelectKind={vehicleCascade.onKindSelect}
+        onSelectYear={vehicleCascade.onYearSelect}
+        onSelectMake={vehicleCascade.onMakeSelect}
+        onSelectModel={vehicleCascade.onModelSelect}
+        copy={vehicleCascade.copy}
+        closeLabel={vehicleCascade.closeLabel}
+        submitLabel={vehicleCascade.submitLabel}
+        searchPlaceholder={vehicleCascade.searchPlaceholder}
+      />
+    );
+  }, [characteristics, vehicleCascade]);
+
   return (
     <CharacteristicWizardView
       loading={loading}
       errorText={errorText}
       copy={copy}
       styles={styles}
+      listHeader={listHeader}
       rows={viewRows}
       onPressRow={onPressRow}
       isSearchableListVisible={isSearchableListVisible}

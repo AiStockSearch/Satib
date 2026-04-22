@@ -43,6 +43,8 @@ export const CategoryFiltersView = memo(function CategoryFiltersView({
   onSetExchangeEnabled,
   onSetDynamicAttribute,
   onOpenDynamicAttributeModal,
+  vehicleCascadeEnabled,
+  vehicleCascade,
   onClose,
   onApply,
   onClear,
@@ -72,8 +74,12 @@ export const CategoryFiltersView = memo(function CategoryFiltersView({
   );
 
   const sections = useMemo<Array<{ title: string; data: FilterSectionItem[] }>>(
-    () => buildCategoryFilterSections({ dynamicSchema: effectiveSchema }),
-    [effectiveSchema]
+    () =>
+      buildCategoryFilterSections({
+        dynamicSchema: effectiveSchema,
+        includeVehicleCascade: Boolean(vehicleCascadeEnabled),
+      }),
+    [effectiveSchema, vehicleCascadeEnabled]
   );
 
   const renderers = useMemo(
@@ -111,12 +117,16 @@ export const CategoryFiltersView = memo(function CategoryFiltersView({
         onSetExchangeEnabled,
         onSetDynamicAttribute,
         onOpenDynamicAttributeModal,
+        vehicleCascadeEnabled,
+        vehicleCascade,
       }),
     [
       vm,
       diagonalOptions,
       values,
       effectiveSchema,
+      vehicleCascade,
+      vehicleCascadeEnabled,
       isDiagonalExpanded,
       isRatingExpanded,
       isManufacturerExpanded,

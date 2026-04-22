@@ -56,6 +56,24 @@ const vm: CategoryFiltersViewModel = {
   modalCloseLabel: 'Закрыть',
   locationCountryClearA11y: 'Сбросить страну',
   locationDistrictClearA11y: 'Сбросить регион',
+  vehiclePickSearchPlaceholder: 'Поиск...',
+  vehicleApplyLabel: 'Применить',
+  vehicleCascade: {
+    kindLabel: 'Вид транспорта',
+    yearLabel: 'Год',
+    makeLabel: 'Марка',
+    modelLabel: 'Модель',
+    emptyList: 'Ошибка загрузки',
+    retryLabel: 'Повторить',
+    kindAuto: 'Легковой',
+    kindTruck: 'Грузовой',
+    kindMoto: 'Мото',
+    kindBoat: 'Водный',
+    modalKindTitle: 'Вид транспорта',
+    modalYearTitle: 'Год',
+    modalMakeTitle: 'Марка',
+    modalModelTitle: 'Модель',
+  },
 };
 
 const initialValues = {

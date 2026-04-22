@@ -10,6 +10,7 @@ import {
 import type { PublishLogEntry } from '../domain/publishEvents/types';
 
 import type { ListingWizardStepVm } from '../CreateListing.types';
+import type { VehicleCascadeCopy } from '@/features/vehicle-attributes';
 
 export type CreateListingCustomText = {
   steps: ListingWizardStepVm[];
@@ -122,6 +123,8 @@ export type CreateListingCustomText = {
     inputSubmitLabel: string;
     inputCancelLabel: string;
     requiredFieldErrorText: string;
+    invalidNumberErrorText: string;
+    vehicleCascade: VehicleCascadeCopy;
   };
   step3: {
     title: string;
@@ -498,6 +501,22 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       inputCancelLabel: i18n._(t`Отмена`),
       requiredFieldErrorText: i18n._(t`Обязательное поле`),
       invalidNumberErrorText: i18n._(t`Введите корректное числовое значение`),
+      vehicleCascade: {
+        kindLabel: i18n._(t`Вид транспорта`),
+        yearLabel: i18n._(t`Год выпуска`),
+        makeLabel: i18n._(t`Марка`),
+        modelLabel: i18n._(t`Модель`),
+        emptyList: i18n._(t`Не удалось загрузить список`),
+        retryLabel: i18n._(t`Повторить`),
+        kindAuto: i18n._(t`Легковой`),
+        kindTruck: i18n._(t`Грузовой`),
+        kindMoto: i18n._(t`Мото`),
+        kindBoat: i18n._(t`Водный`),
+        modalKindTitle: i18n._(t`Вид транспорта`),
+        modalYearTitle: i18n._(t`Год выпуска`),
+        modalMakeTitle: i18n._(t`Марка`),
+        modalModelTitle: i18n._(t`Модель`),
+      },
     }),
     [i18n, i18n.locale],
   );

@@ -1,6 +1,10 @@
+import type { ReactNode } from 'react';
 import type { TextStyle, ViewStyle } from 'react-native';
 
 import type { CategoryAttrDto } from '@/api/categories/categoriesApi';
+import type { VehicleKind } from '@/api/ads/vehicleAttributes.types';
+import type { VehicleCascadeCopy } from '@/features/vehicle-attributes/components/VehicleCascadeBlock.types';
+import type { VehicleResolvedKeys } from '@/features/vehicle-attributes/domain/vehicleCascadeState';
 import type { ListingWizardCharacteristicValue } from '@/features/listing-wizard';
 import type { SearchItem, SearchSubmitPayload } from '@/components/Modal/SearchableListModal/SearchableListModal.types';
 
@@ -22,6 +26,19 @@ export type CharacteristicWizardCopy = {
   invalidNumberErrorText: string;
 };
 
+export type CharacteristicWizardVehicleCascadeProps = {
+  keys: VehicleResolvedKeys;
+  kind: VehicleKind | null;
+  onKindSelect: (kind: VehicleKind) => void;
+  onYearSelect: (value: string) => void;
+  onMakeSelect: (value: string) => void;
+  onModelSelect: (value: string) => void;
+  copy: VehicleCascadeCopy;
+  closeLabel: string;
+  submitLabel: string;
+  searchPlaceholder: string;
+};
+
 export type CharacteristicWizardProps = {
   schema: CategoryAttrDto[] | null;
   loading: boolean;
@@ -32,6 +49,7 @@ export type CharacteristicWizardProps = {
 
   onRetry?: () => void;
   copy: CharacteristicWizardCopy;
+  vehicleCascade?: CharacteristicWizardVehicleCascadeProps | undefined;
 };
 
 export type CharacteristicWizardRowVm = {
@@ -60,6 +78,8 @@ export type CharacteristicWizardViewProps = {
   errorText?: string | null;
   copy: CharacteristicWizardCopy;
   styles: CharacteristicWizardViewStyles;
+
+  listHeader?: ReactNode;
 
   rows: CharacteristicWizardRowVm[];
   onPressRow: (code: string) => void;

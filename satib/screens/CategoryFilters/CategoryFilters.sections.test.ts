@@ -24,5 +24,19 @@ describe('CATEGORY_FILTERS_SECTIONS', () => {
 
     expect(sections[0]?.data.some((item) => item.id === 'dynamic:rooms')).toBe(true);
   });
+
+  it('prepends vehicle-cascade when includeVehicleCascade is true', () => {
+    const sections = buildCategoryFilterSections({
+      dynamicSchema: [
+        { key: 'year', type: 'text', label: 'Год' },
+        { key: 'brand', type: 'select', label: 'Марка', options: [] },
+        { key: 'model', type: 'text', label: 'Модель' },
+      ],
+      includeVehicleCascade: true,
+    });
+    const ids = sections[0]?.data.map((item) => item.id) ?? [];
+    expect(ids).toContain('vehicle-cascade');
+    expect(ids.indexOf('vehicle-cascade')).toBeLessThan(ids.indexOf('dynamic:year'));
+  });
 });
 

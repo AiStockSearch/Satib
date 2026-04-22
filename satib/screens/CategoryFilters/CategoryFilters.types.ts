@@ -3,6 +3,8 @@ import type { CategoryFiltersInitialValues } from '@/utils/searchFilters';
 import type { ApplyPayloadInput } from '@/screens/CategoryFilters/utils/categoryFiltersViewUtils';
 import type { LocationDistrictOption } from '@/screens/CategoryFilters/utils/categoryFiltersLocationRegions';
 import type { AdsRegionsTreeItemDto } from '@/api/ads/ads.types';
+import type { VehicleKind } from '@/api/ads/vehicleAttributes.types';
+import type { VehicleCascadeCopy, VehicleResolvedKeys } from '@/features/vehicle-attributes';
 import type { DynamicFieldSchema } from '@/screens/CategoryFilters/domain/dynamicAttributesSchema';
 
 export type CategoryFiltersFormValues = Omit<ApplyPayloadInput, 'selectedCategory'> & {
@@ -54,6 +56,9 @@ export type CategoryFiltersViewModel = {
   categorySearchPlaceholder: string;
   categoryTreeErrorTitle: string;
   modalCloseLabel: string;
+  vehicleCascade: VehicleCascadeCopy;
+  vehiclePickSearchPlaceholder: string;
+  vehicleApplyLabel: string;
 };
 
 export type CategoryFiltersViewProps = {
@@ -89,6 +94,19 @@ export type CategoryFiltersViewProps = {
   onSetExchangeEnabled: (value: boolean) => void;
   onSetDynamicAttribute: (fieldKey: string, value: unknown) => void;
   onOpenDynamicAttributeModal: (fieldKey: string) => void;
+  /** Каскад транспортных атрибутов (вид → год → марка → модель). */
+  vehicleCascadeEnabled?: boolean;
+  vehicleCascade?: {
+    keys: VehicleResolvedKeys;
+    kind: VehicleKind | null;
+    yearValue: string;
+    makeValue: string;
+    modelValue: string;
+    onSelectKind: (kind: VehicleKind) => void;
+    onSelectYear: (value: string) => void;
+    onSelectMake: (value: string) => void;
+    onSelectModel: (value: string) => void;
+  };
   onClose: () => void;
   onApply: () => void;
   onClear: () => void;

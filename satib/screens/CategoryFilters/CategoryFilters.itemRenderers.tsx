@@ -1,5 +1,7 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
+
+import { VehicleCascadeBlock } from '@/features/vehicle-attributes';
 import { Typography } from '@/components/Typography';
 import type { FilterSectionItemId } from '@/screens/CategoryFilters/CategoryFilters.sections';
 import { FilterSelectField } from '@/components/Molecules/FilterSelectField/FilterSelectField';
@@ -111,6 +113,8 @@ export function createCategoryFiltersItemRenderers(
     onSetCondition,
     onSetDynamicAttribute,
     onOpenDynamicAttributeModal,
+    vehicleCascadeEnabled,
+    vehicleCascade,
   } = ctx;
   const {
     categoryPath: categoryPathRaw,
@@ -169,6 +173,31 @@ export function createCategoryFiltersItemRenderers(
       ? stripCountryPrefixFromDistrictLine(locationCountryId, districtSourceLine)
       : '') || vm.categorySelectPlaceholder;
   const hasDistrictSelection = Boolean(locationDistrictId);
+
+  const vehicleRenderer: Partial<RendererRegistry> =
+    vehicleCascadeEnabled && vehicleCascade
+      ? {
+          'vehicle-cascade': () => (
+            <View style={styles.rowBlock}>
+              <VehicleCascadeBlock
+                keys={vehicleCascade.keys}
+                kind={vehicleCascade.kind}
+                yearValue={vehicleCascade.yearValue}
+                makeValue={vehicleCascade.makeValue}
+                modelValue={vehicleCascade.modelValue}
+                onSelectKind={vehicleCascade.onSelectKind}
+                onSelectYear={vehicleCascade.onSelectYear}
+                onSelectMake={vehicleCascade.onSelectMake}
+                onSelectModel={vehicleCascade.onSelectModel}
+                copy={vm.vehicleCascade}
+                closeLabel={vm.modalCloseLabel}
+                submitLabel={vm.vehicleApplyLabel}
+                searchPlaceholder={vm.vehiclePickSearchPlaceholder}
+              />
+            </View>
+          ),
+        }
+      : {};
 
   const dynamicRenderers = ctx.effectiveSchema.reduce<Partial<RendererRegistry>>((registry, field) => {
     const itemId = `dynamic:${field.key}` as const;
@@ -263,6 +292,7 @@ export function createCategoryFiltersItemRenderers(
     model: () => <></>,
     rating: () => <></>,
     exchange: () => <></>,
+    ...vehicleRenderer,
     ...dynamicRenderers,
   };
 }
