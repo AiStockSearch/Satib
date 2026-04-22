@@ -17,6 +17,7 @@ import { colors as colorConstants } from '@/constants/Colors';
 import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
 import { useFocusEffect } from '@react-navigation/native';
 import { s, vs } from '@/utils/scale';
+import { formatListingPriceText } from '@/utils/formatPrice';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, Linking, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
@@ -24,8 +25,9 @@ import MapView, { Marker } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { PressableLoveIsSvg } from '@/components/Molecules/HomeOfferCard/PressableLoveIsSvg';
 import { useDetailsMapListingsStream } from './hooks/useDetailsMapListingsStream';
-type Props = NativeStackScreenProps<AppStackParamList, 'DetailsMap'>;
+import { useDetailsMapCard } from './hooks/useDetailsMapCard';
 
+type Props = NativeStackScreenProps<AppStackParamList, 'DetailsMap'>;
 
 export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, route }: Props) {
   const {
@@ -47,22 +49,228 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
     initialItemId: route.params.initialItemId,
   });
   const streamMode = stream.streamMode;
-  const activeStreamItem = streamMode ? stream.currentItem : null;
-  const safeAddress = String(activeStreamItem?.address ?? address ?? '').trim();
-  const safePriceLabel = String(activeStreamItem?.priceLabel ?? priceLabel ?? '').trim() || 'Цена не указана';
-  const safeTitle = String(activeStreamItem?.title ?? title ?? '').trim();
-  const safeUrgentLabel = String(activeStreamItem?.urgentLabel ?? urgentLabel ?? '').trim();
-  const safeSellerPhone = String(activeStreamItem?.sellerPhone ?? sellerPhone ?? '').trim();
-  const safeCharacteristics = String(activeStreamItem?.characteristicsLine ?? characteristicsLine ?? '').trim();
-  const safeImageUris = (activeStreamItem?.imageUris ?? imageUris ?? []).map((uri) => String(uri ?? '').trim()).filter(Boolean);
-  const safeItemId = String(activeStreamItem?.id ?? itemId ?? '').trim();
-  const effectiveItemId = safeItemId || itemId;
-  const safeLatitude = Number(activeStreamItem?.latitude ?? latitude ?? NaN);
-  const safeLongitude = Number(activeStreamItem?.longitude ?? longitude ?? NaN);
+  const mapCard = useDetailsMapCard(streamMode ? stream.selectedId : null);
+
+  useEffect(() => {
+    if (!streamMode || !stream.selectedId) {
+      return;
+    }
+    void mapCard.prefetchCard(stream.selectedId);
+  }, [mapCard.prefetchCard, stream.selectedId, streamMode]);
+
+  const effectiveItemId = useMemo(() => {
+    if (streamMode) {
+      const selected = String(stream.selectedId ?? '').trim();
+      if (selected.length > 0) {
+        return selected;
+      }
+    }
+    return String(itemId ?? '').trim();
+  }, [itemId, stream.selectedId, streamMode]);
+
+  const displayFields = useMemo(() => {
+    const routeAddress = String(address ?? '').trim();
+    const routePrice =
+      String(priceLabel ?? '').trim() || 'Цена не указана';
+    const routeTitle = String(title ?? '').trim();
+    const routeUrgent = String(urgentLabel ?? '').trim();
+    const routePhone = String(sellerPhone ?? '').trim();
+    const routeChars = String(characteristicsLine ?? '').trim();
+    const routeImages = (imageUris ?? [])
+      .map((uri) => String(uri ?? '').trim())
+      .filter(Boolean);
+
+    if (!streamMode) {
+      return {
+        safeAddress: routeAddress,
+        safePriceLabel: routePrice,
+        safeTitle: routeTitle,
+        safeUrgentLabel: routeUrgent,
+        safeSellerPhone: routePhone,
+        safeCharacteristics: routeChars,
+        safeImageUris: routeImages,
+      };
+    }
+
+    const selId = stream.selectedId;
+    const card = mapCard.card;
+    const streamItem = stream.currentItem;
+
+    if (card && selId && card.id === selId) {
+      const addressParts = [card.locationTitle, card.locationSubtitle]
+        .map((x) => String(x ?? '').trim())
+        .filter((x) => x.length > 0);
+      const safeAddress =
+        addressParts.length > 0 ? addressParts.join(', ') : 'Адрес не указан';
+      const safePriceLabel =
+        formatListingPriceText(card.priceText ?? '') || 'Цена не указана';
+      const safeTitle = String(card.title ?? '').trim();
+      const matchedUrgent = (card.statusTags ?? []).find((tag) =>
+        /сроч/i.test(String(tag)),
+      );
+      const safeUrgentLabel = matchedUrgent
+        ? String(matchedUrgent).trim()
+        : '';
+      const safeCharacteristics = (card.characteristics ?? [])
+        .map((it) => String(it.value ?? '').trim())
+        .filter((v) => v.length > 0)
+        .slice(0, 3)
+        .join(' · ');
+      const safeImageUris = (card.images ?? [])
+        .map((im) => String(im.uri ?? '').trim())
+        .filter((u) => u.length > 0)
+        .slice(0, 5);
+      const safeSellerPhone = String(card.seller?.phone ?? '').trim();
+      return {
+        safeAddress,
+        safePriceLabel,
+        safeTitle,
+        safeUrgentLabel,
+        safeSellerPhone,
+        safeCharacteristics,
+        safeImageUris,
+      };
+    }
+
+    if (streamItem && selId && streamItem.id === selId) {
+      return {
+        safeAddress: String(streamItem.address ?? '').trim(),
+        safePriceLabel:
+          String(streamItem.priceLabel ?? '').trim() || 'Цена не указана',
+        safeTitle: String(streamItem.title ?? '').trim(),
+        safeUrgentLabel: String(streamItem.urgentLabel ?? '').trim(),
+        safeSellerPhone: String(streamItem.sellerPhone ?? '').trim(),
+        safeCharacteristics: String(
+          streamItem.characteristicsLine ?? '',
+        ).trim(),
+        safeImageUris: (streamItem.imageUris ?? [])
+          .map((uri) => String(uri ?? '').trim())
+          .filter(Boolean),
+      };
+    }
+
+    return {
+      safeAddress: routeAddress,
+      safePriceLabel: routePrice,
+      safeTitle: routeTitle,
+      safeUrgentLabel: routeUrgent,
+      safeSellerPhone: routePhone,
+      safeCharacteristics: routeChars,
+      safeImageUris: routeImages,
+    };
+  }, [
+    address,
+    characteristicsLine,
+    imageUris,
+    mapCard.card,
+    priceLabel,
+    sellerPhone,
+    stream.currentItem,
+    stream.selectedId,
+    streamMode,
+    title,
+    urgentLabel,
+  ]);
+
+  const {
+    safeAddress,
+    safePriceLabel,
+    safeTitle,
+    safeUrgentLabel,
+    safeSellerPhone,
+    safeCharacteristics,
+    safeImageUris,
+  } = displayFields;
+
+  const priceLabelById = useMemo(() => {
+    const m = new Map<string, string>();
+    for (const it of stream.streamItems) {
+      m.set(it.id, it.priceLabel || 'Цена не указана');
+    }
+    return m;
+  }, [stream.streamItems]);
+
+  const selectedMarker = useMemo(() => {
+    if (!streamMode || !stream.selectedId) {
+      return null;
+    }
+    return (
+      stream.markers.find((mk) => mk.id === stream.selectedId) ?? null
+    );
+  }, [stream.markers, stream.selectedId, streamMode]);
+
+  const safeLatitude = useMemo(() => {
+    if (streamMode && selectedMarker) {
+      return selectedMarker.displayLat;
+    }
+    if (streamMode && stream.currentItem) {
+      const la = Number(stream.currentItem.latitude ?? NaN);
+      if (Number.isFinite(la) && la !== 0) {
+        return la;
+      }
+    }
+    if (
+      streamMode &&
+      mapCard.card &&
+      stream.selectedId &&
+      mapCard.card.id === stream.selectedId
+    ) {
+      const la = Number(mapCard.card.latitude);
+      if (Number.isFinite(la) && la !== 0) {
+        return la;
+      }
+    }
+    return Number(latitude ?? NaN);
+  }, [
+    latitude,
+    mapCard.card,
+    selectedMarker,
+    stream.currentItem,
+    stream.selectedId,
+    streamMode,
+  ]);
+
+  const safeLongitude = useMemo(() => {
+    if (streamMode && selectedMarker) {
+      return selectedMarker.displayLng;
+    }
+    if (streamMode && stream.currentItem) {
+      const lo = Number(stream.currentItem.longitude ?? NaN);
+      if (Number.isFinite(lo) && lo !== 0) {
+        return lo;
+      }
+    }
+    if (
+      streamMode &&
+      mapCard.card &&
+      stream.selectedId &&
+      mapCard.card.id === stream.selectedId
+    ) {
+      const lo = Number(mapCard.card.longitude);
+      if (Number.isFinite(lo) && lo !== 0) {
+        return lo;
+      }
+    }
+    return Number(longitude ?? NaN);
+  }, [
+    longitude,
+    mapCard.card,
+    selectedMarker,
+    stream.currentItem,
+    stream.selectedId,
+    streamMode,
+  ]);
+
   const fallbackLatitude = 41.2995;
   const fallbackLongitude = 69.2401;
-  const hasActiveCoords = Number.isFinite(safeLatitude) && safeLatitude !== 0 && Number.isFinite(safeLongitude) && safeLongitude !== 0;
-  const lastValidCoordsRef = useRef<{ latitude: number; longitude: number } | null>(null);
+  const hasActiveCoords =
+    Number.isFinite(safeLatitude) &&
+    safeLatitude !== 0 &&
+    Number.isFinite(safeLongitude) &&
+    safeLongitude !== 0;
+  const lastValidCoordsRef = useRef<{ latitude: number; longitude: number } | null>(
+    null,
+  );
   if (hasActiveCoords) {
     lastValidCoordsRef.current = { latitude: safeLatitude, longitude: safeLongitude };
   }
@@ -88,7 +296,7 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
       return () => {
         showBottomTabs();
       };
-    }, [hideBottomTabs, showBottomTabs])
+    }, [hideBottomTabs, showBottomTabs]),
   );
 
   useEffect(() => {
@@ -102,10 +310,12 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
     return () => {
       uiLogInfo('details_map.close', { itemId: effectiveItemId });
     };
-  }, [effectiveItemId, safeAddress.length, safeImageUris.length, safeLatitude, safeLongitude]);
+  }, [effectiveItemId, latitude, longitude, safeAddress.length, safeImageUris.length]);
 
   useEffect(() => {
-    if (!streamMode) return;
+    if (!streamMode) {
+      return;
+    }
     uiLogInfo('details_map.stream.item_changed', {
       itemId: effectiveItemId,
       hasCoords: hasActiveCoords,
@@ -114,7 +324,15 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
       markerLatitude: mapLatitude,
       markerLongitude: mapLongitude,
     });
-  }, [effectiveItemId, hasActiveCoords, mapLatitude, mapLongitude, safeLatitude, safeLongitude, streamMode]);
+  }, [
+    effectiveItemId,
+    hasActiveCoords,
+    mapLatitude,
+    mapLongitude,
+    safeLatitude,
+    safeLongitude,
+    streamMode,
+  ]);
 
   const styles = useMemo(
     () =>
@@ -137,7 +355,6 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
           height: vs(80),
           borderRadius: s(8),
           overflow: 'hidden',
-          // backgroundColor: colorConstants.footerLink.background,
         },
         imageScrollContent: {
           alignItems: 'stretch',
@@ -154,7 +371,7 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
         image: {
           width: '100%',
           height: '100%',
-          resizeMode:'cover'
+          resizeMode: 'cover',
         },
         urgentBadgeWrap: {
           position: 'absolute',
@@ -252,7 +469,7 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
           lineHeight: vs(17),
         },
       }),
-    [insets.bottom]
+    [insets.bottom],
   );
 
   const onPressBack = () => {
@@ -265,7 +482,10 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
   };
 
   const onPressCall = useCallback(() => {
-    uiLogInfo('details_map.call.tap', { itemId: effectiveItemId, hasSellerPhone: Boolean(safeSellerPhone) });
+    uiLogInfo('details_map.call.tap', {
+      itemId: effectiveItemId,
+      hasSellerPhone: Boolean(safeSellerPhone),
+    });
     if (!safeSellerPhone) {
       uiLogWarn('details_map.call.blocked_missing_phone', { itemId: effectiveItemId });
       Alert.alert('Телефон', 'Номер продавца не указан');
@@ -281,7 +501,7 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
         return Linking.openURL(dialUrl);
       })
       .catch(() => Alert.alert('Телефон', 'Не удалось открыть звонок'));
-  }, [safeSellerPhone]);
+  }, [effectiveItemId, safeSellerPhone]);
 
   const openChatDialog = useCallback(
     (chatId: string) => {
@@ -294,12 +514,17 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
         },
       });
     },
-    [effectiveItemId, navigation, safeTitle]
+    [effectiveItemId, navigation, safeTitle],
   );
 
   const onPressChat = useCallback(() => {
-    if (!effectiveItemId) return;
-    uiLogInfo('details_map.chat.tap', { itemId: effectiveItemId, hasExistingChatId: Boolean(String(existingChatId ?? '').trim()) });
+    if (!effectiveItemId) {
+      return;
+    }
+    uiLogInfo('details_map.chat.tap', {
+      itemId: effectiveItemId,
+      hasExistingChatId: Boolean(String(existingChatId ?? '').trim()),
+    });
     const existing = String(existingChatId ?? '').trim();
     if (existing) {
       openChatDialog(existing);
@@ -316,32 +541,50 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
         openChatDialog(chatId);
       })
       .catch((err: unknown) => {
-        const message = joinHttpErrorMessage(getHttpErrorDto(err)?.message) || 'Не удалось открыть чат';
+        const message =
+          joinHttpErrorMessage(getHttpErrorDto(err)?.message) || 'Не удалось открыть чат';
         Alert.alert('Чат', message);
       });
   }, [effectiveItemId, existingChatId, openChatDialog]);
 
   useEffect(() => {
-    if (!effectiveItemId) return;
+    if (!effectiveItemId) {
+      return;
+    }
+    const id = effectiveItemId;
+    const fromCard = mapCard.card;
+    if (streamMode && fromCard && fromCard.id === id) {
+      setIsFavorite(Boolean(fromCard.isFavorite));
+      return;
+    }
+
     let mounted = true;
     void favoritesApi
-      .check(effectiveItemId)
+      .check(id)
       .then((resp) => {
-        if (!mounted) return;
+        if (!mounted) {
+          return;
+        }
         setIsFavorite(Boolean(resp.isFavorite));
       })
       .catch(() => {
-        if (!mounted) return;
+        if (!mounted) {
+          return;
+        }
         setIsFavorite(false);
       });
     return () => {
       mounted = false;
     };
-  }, [effectiveItemId]);
+  }, [effectiveItemId, mapCard.card, streamMode]);
 
   const onToggleFavorite = useCallback(() => {
-    if (!effectiveItemId) return;
-    if (isFavoriteLoading) return;
+    if (!effectiveItemId) {
+      return;
+    }
+    if (isFavoriteLoading) {
+      return;
+    }
     uiLogInfo('details_map.favorite.tap', { itemId: effectiveItemId, nextFavorite: !isFavorite });
     setIsFavoriteLoading(true);
     const task = isFavorite ? favoritesApi.remove(effectiveItemId) : favoritesApi.add(effectiveItemId);
@@ -354,7 +597,8 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
           itemId: effectiveItemId,
           error: joinHttpErrorMessage(getHttpErrorDto(err)?.message) || 'unknown',
         });
-        const message = joinHttpErrorMessage(getHttpErrorDto(err)?.message) || 'Не удалось обновить избранное';
+        const message =
+          joinHttpErrorMessage(getHttpErrorDto(err)?.message) || 'Не удалось обновить избранное';
         Alert.alert('Избранное', message);
       })
       .finally(() => {
@@ -370,10 +614,9 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
       top: 0,
       right: 0,
       left: 0,
-      // Центр камеры становится на высоте 1/3 экрана.
       bottom: Math.round(screenHeight / 3),
     }),
-    [screenHeight]
+    [screenHeight],
   );
 
   const focusMarkerToTopThird = useCallback(() => {
@@ -382,29 +625,51 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
       {
         center: { latitude: mapLatitude, longitude: mapLongitude },
       },
-      { duration: 280 }
+      { duration: 280 },
     );
   }, [effectiveItemId, mapLatitude, mapLongitude]);
 
   useEffect(() => {
-    if (!Number.isFinite(mapLatitude) || !Number.isFinite(mapLongitude)) return;
+    if (!Number.isFinite(mapLatitude) || !Number.isFinite(mapLongitude)) {
+      return;
+    }
     mapRef.current?.animateCamera(
       {
         center: { latitude: mapLatitude, longitude: mapLongitude },
       },
-      { duration: 220 }
+      { duration: 220 },
     );
   }, [mapLatitude, mapLongitude]);
 
-  const onPressMarker = useCallback(() => {
-    uiLogInfo('details_map.marker.tap', { itemId: effectiveItemId, hasImages: safeImageUris.length > 0 });
-    if (safeImageUris.length === 0) return;
+  const onPressStreamMarker = useCallback(
+    (markerId: string) => {
+      uiLogInfo('details_map.marker.tap', {
+        itemId: markerId,
+        hasImages: safeImageUris.length > 0,
+      });
+      stream.setSelectedId(markerId);
+      setIsImagesExpanded(false);
+    },
+    [safeImageUris.length, stream.setSelectedId],
+  );
+
+  const onPressSingleMarker = useCallback(() => {
+    uiLogInfo('details_map.marker.tap', {
+      itemId: effectiveItemId,
+      hasImages: safeImageUris.length > 0,
+    });
+    if (safeImageUris.length === 0) {
+      return;
+    }
     setIsImagesExpanded(true);
     focusMarkerToTopThird();
-  }, [focusMarkerToTopThird, safeImageUris.length]);
+  }, [effectiveItemId, focusMarkerToTopThird, safeImageUris.length]);
 
   const onPressCard = useCallback(() => {
-    uiLogInfo('details_map.card.tap', { itemId: effectiveItemId, hasImages: safeImageUris.length > 0 });
+    uiLogInfo('details_map.card.tap', {
+      itemId: effectiveItemId,
+      hasImages: safeImageUris.length > 0,
+    });
     if (safeImageUris.length > 0) {
       const startIndex = Math.max(0, Math.min(activeImageIndex, safeImageUris.length - 1));
       setGalleryStartIndex(startIndex);
@@ -412,7 +677,7 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
       return;
     }
     focusMarkerToTopThird();
-  }, [activeImageIndex, focusMarkerToTopThird, safeImageUris.length]);
+  }, [activeImageIndex, effectiveItemId, focusMarkerToTopThird, safeImageUris.length]);
 
   return (
     <View style={styles.root}>
@@ -433,40 +698,40 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
             focusMarkerToTopThird();
           }}
           onPress={() => {
-            uiLogInfo('details_map.map.tap', { itemId: effectiveItemId, imagesExpanded: isImagesExpanded });
+            uiLogInfo('details_map.map.tap', {
+              itemId: effectiveItemId,
+              imagesExpanded: isImagesExpanded,
+            });
             setIsImagesExpanded(false);
           }}
         >
-          <Marker
-            coordinate={{ latitude: mapLatitude, longitude: mapLongitude }}
-            draggable={false}
-            anchor={MAP_PRICE_BUBBLE_MARKER_ANCHOR}
-            onPress={onPressMarker}
-          >
-            <MapPriceBubbleMarker label={safePriceLabel} />
-          </Marker>
+          {streamMode
+            ? stream.markers.map((m) => {
+                const label = priceLabelById.get(m.id) ?? 'Цена не указана';
+                return (
+                  <Marker
+                    key={m.id}
+                    coordinate={{ latitude: m.displayLat, longitude: m.displayLng }}
+                    draggable={false}
+                    anchor={MAP_PRICE_BUBBLE_MARKER_ANCHOR}
+                    onPress={() => onPressStreamMarker(m.id)}
+                  >
+                    <MapPriceBubbleMarker label={label} />
+                  </Marker>
+                );
+              })
+            : (
+                <Marker
+                  coordinate={{ latitude: mapLatitude, longitude: mapLongitude }}
+                  draggable={false}
+                  anchor={MAP_PRICE_BUBBLE_MARKER_ANCHOR}
+                  onPress={onPressSingleMarker}
+                >
+                  <MapPriceBubbleMarker label={safePriceLabel} />
+                </Marker>
+              )}
         </MapView>
         <Pressable style={styles.listingCard} onPress={onPressCard}>
-          {streamMode ? (
-            <View style={[styles.actionsRow, { marginTop: 0, marginBottom: vs(6) }]}>
-              <Pressable
-                style={[styles.actionBtn, styles.chatBtn]}
-                onPress={stream.goPrev}
-              >
-                <Typography weight='medium' style={styles.actionText}>
-                  Назад
-                </Typography>
-              </Pressable>
-              <Pressable
-                style={[styles.actionBtn, styles.callBtn]}
-                onPress={stream.goNext}
-              >
-                <Typography weight='medium' style={styles.actionText}>
-                  Вперед
-                </Typography>
-              </Pressable>
-            </View>
-          ) : null}
           {streamMode && stream.isInitLoading ? (
             <Typography style={styles.imagesCollapsedHint}>Загрузка объявлений…</Typography>
           ) : null}
@@ -568,4 +833,3 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
     </View>
   );
 });
-
