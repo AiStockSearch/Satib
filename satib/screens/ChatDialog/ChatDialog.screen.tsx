@@ -29,6 +29,7 @@ export const ChatDialogView = memo(function ChatDialogView({
   isLoadingMore,
   onLoadMore,
   draftMessage,
+  composerStatusHint,
   showComposer = true,
   onPressTitle,
   titlePressAccessibilityLabel,
@@ -121,6 +122,7 @@ export const ChatDialogView = memo(function ChatDialogView({
         {showComposer ? (
           <ChatDialogComposer
             draftMessage={draftMessage}
+            composerStatusHint={composerStatusHint}
             placeholder={copy.messagePlaceholder}
             onChangeDraftMessage={onChangeDraftMessage}
             onPressSend={onPressSend}

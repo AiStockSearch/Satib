@@ -215,6 +215,19 @@ jest.mock('react-native-maps', () => {
   };
 });
 
+jest.mock('@react-native-community/netinfo', () => ({
+  __esModule: true,
+  default: {
+    addEventListener: jest.fn(() => jest.fn()),
+    fetch: jest.fn(() =>
+      Promise.resolve({
+        isConnected: true,
+        isInternetReachable: true,
+      }),
+    ),
+  },
+}));
+
 // Fail-fast on any unexpected network access in unit/integration tests.
 // Tests that intentionally use fetch should override `globalThis.fetch` locally.
 globalThis.fetch = jest.fn(async (...args: unknown[]) => {

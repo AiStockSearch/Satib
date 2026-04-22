@@ -17,8 +17,7 @@ import {
   writeChatBlockedByMe,
 } from '@/api/chats';
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
-import { getSatibServerBaseUrl } from '@/api/config';
-import { startChatsRealtime } from '@/api/chats/chatsRealtime';
+import { chatRealtimeBus } from '@/api/chats/chatRealtimeBus';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import type { ChatStackParamList } from '@/navigation/types';
 import { useAuth } from '@/navigation/auth/AuthContext';
@@ -153,12 +152,34 @@ export function useChatDialogController(): UseChatDialogControllerResult {
     navigation.replace(APP_ROUTER.Chats as 'Chats');
   }, [chatId, i18n, navigation]);
 
-  React.useEffect(() => {
-    const enabled = String(process.env.EXPO_PUBLIC_SATIB_CHAT_REALTIME ?? '').trim() === '1';
-    const baseUrl = getSatibServerBaseUrl();
-    const stop = startChatsRealtime({ enabled, serverUrl: baseUrl, queryClient: qc });
-    return () => stop?.();
-  }, [qc]);
+  const [companionTypingHint, setCompanionTypingHint] = useState<string | null>(null);
+  const typingClearTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    const unsub = chatRealtimeBus.on('chat:typing', (p) => {
+      if (p.chatId !== chatId) return;
+      const mine = normalizeChatUserId(myUserId);
+      const actor = normalizeChatUserId(p.userId ?? undefined);
+      if (mine && actor && actor === mine) return;
+      if (typingClearTimerRef.current) {
+        clearTimeout(typingClearTimerRef.current);
+        typingClearTimerRef.current = null;
+      }
+      if (!p.typing) {
+        setCompanionTypingHint(null);
+        return;
+      }
+      setCompanionTypingHint(i18n._(t`Собеседник печатает…`));
+      typingClearTimerRef.current = setTimeout(() => {
+        setCompanionTypingHint(null);
+        typingClearTimerRef.current = null;
+      }, 4000);
+    });
+    return () => {
+      unsub();
+      if (typingClearTimerRef.current) clearTimeout(typingClearTimerRef.current);
+    };
+  }, [chatId, i18n, myUserId]);
 
   const messagesQuery = useInfiniteQuery({
     queryKey: ['chats', 'messages', chatId],
@@ -391,6 +412,7 @@ export function useChatDialogController(): UseChatDialogControllerResult {
         void messagesQuery.fetchNextPage();
       },
       draftMessage,
+      composerStatusHint: companionTypingHint,
       onPressBack,
       onPressMenu,
       onPressTitle: listingId ? onPressListingTitle : undefined,
@@ -412,6 +434,7 @@ export function useChatDialogController(): UseChatDialogControllerResult {
       listingId,
       onPressListingTitle,
       draftMessage,
+      companionTypingHint,
       flatMessages,
       tailMessageId,
       scrollToMessageRequest,

@@ -38,10 +38,6 @@ jest.mock('@/api/chats', () => {
   };
 });
 
-jest.mock('@/api/chats/chatsRealtime', () => ({
-  startChatsRealtime: () => () => undefined,
-}));
-
 jest.mock('@/api/notification', () => ({
   useNotificationUnreadCountQuery: () => ({ data: { count: 0 } }),
 }));

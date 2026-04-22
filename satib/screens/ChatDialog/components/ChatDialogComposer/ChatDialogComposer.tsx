@@ -1,6 +1,6 @@
 import { useTheme } from '@shopify/restyle';
 import { memo, useMemo } from 'react';
-import { KeyboardAvoidingView, Pressable, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Pressable, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { AppRestyleTheme } from '@/theme';
@@ -11,6 +11,7 @@ import { createChatDialogComposerStyles } from './ChatDialogComposer.styles';
 
 export type ChatDialogComposerProps = {
   draftMessage: string;
+  composerStatusHint?: string | null;
   placeholder: string;
   onChangeDraftMessage: (text: string) => void;
   onPressSend: () => void;
@@ -59,6 +60,7 @@ export const SendBtn = ({ onPressSend, draftMessage }: {
 
 export const ChatDialogComposer = memo(function ChatDialogComposer({
   draftMessage,
+  composerStatusHint,
   placeholder,
   onChangeDraftMessage,
   onPressSend,
@@ -78,6 +80,11 @@ export const ChatDialogComposer = memo(function ChatDialogComposer({
       behavior='padding'
       keyboardVerticalOffset={insets.bottom * 2 + vs(20)}
     >
+      {composerStatusHint ? (
+        <View style={styles.statusHint} accessibilityLiveRegion='polite'>
+          <Text style={[styles.statusHintText, { color: theme.colors.chatDialogMetaTime }]}>{composerStatusHint}</Text>
+        </View>
+      ) : null}
       <View style={styles.inputBarWrap}>
         <View style={styles.inputBar}>
           <TextInput

@@ -1,11 +1,159 @@
 {
+  "Поиск...": {
+    "translation": "",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CategoryFilters/utils/categoryFiltersVm.ts",
+        42
+      ]
+    ]
+  },
+  "Применить": {
+    "translation": "",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CategoryFilters/utils/categoryFiltersVm.ts",
+        43
+      ]
+    ]
+  },
+  "Вид транспорта": {
+    "translation": "",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CategoryFilters/utils/categoryFiltersVm.ts",
+        45
+      ],
+      [
+        "screens/CategoryFilters/utils/categoryFiltersVm.ts",
+        55
+      ]
+    ]
+  },
+  "Год выпуска": {
+    "translation": "",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CategoryFilters/utils/categoryFiltersVm.ts",
+        46
+      ],
+      [
+        "screens/CategoryFilters/utils/categoryFiltersVm.ts",
+        56
+      ]
+    ]
+  },
+  "Марка": {
+    "translation": "",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CategoryFilters/utils/categoryFiltersVm.ts",
+        47
+      ],
+      [
+        "screens/CategoryFilters/utils/categoryFiltersVm.ts",
+        57
+      ]
+    ]
+  },
+  "Модель": {
+    "translation": "",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CategoryFilters/utils/categoryFiltersVm.ts",
+        48
+      ],
+      [
+        "screens/CategoryFilters/utils/categoryFiltersVm.ts",
+        58
+      ]
+    ]
+  },
+  "Не удалось загрузить список": {
+    "translation": "",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CategoryFilters/utils/categoryFiltersVm.ts",
+        49
+      ]
+    ]
+  },
+  "Повторить": {
+    "translation": "",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CategoryFilters/utils/categoryFiltersVm.ts",
+        50
+      ]
+    ]
+  },
+  "Легковой": {
+    "translation": "",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CategoryFilters/utils/categoryFiltersVm.ts",
+        51
+      ]
+    ]
+  },
+  "Грузовой": {
+    "translation": "",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CategoryFilters/utils/categoryFiltersVm.ts",
+        52
+      ]
+    ]
+  },
+  "Мото": {
+    "translation": "",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CategoryFilters/utils/categoryFiltersVm.ts",
+        53
+      ]
+    ]
+  },
+  "Водный": {
+    "translation": "",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CategoryFilters/utils/categoryFiltersVm.ts",
+        54
+      ]
+    ]
+  },
   "Выберите причину жалобы": {
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/Details/Details.connected.tsx",
-        82
+        81
       ]
     ],
     "translation": ""
@@ -16,7 +164,7 @@
     "origin": [
       [
         "screens/Details/Details.connected.tsx",
-        83
+        82
       ]
     ],
     "translation": ""
@@ -27,18 +175,7 @@
     "origin": [
       [
         "screens/Details/Details.connected.tsx",
-        521
-      ]
-    ],
-    "translation": ""
-  },
-  "Жалоба отправлена модераторам.": {
-    "placeholders": {},
-    "comments": [],
-    "origin": [
-      [
-        "screens/Details/Details.connected.tsx",
-        522
+        599
       ]
     ],
     "translation": ""
@@ -49,7 +186,7 @@
     "origin": [
       [
         "screens/Details/Details.connected.tsx",
-        523
+        601
       ]
     ],
     "translation": ""
@@ -60,7 +197,7 @@
     "origin": [
       [
         "screens/Details/Details.connected.tsx",
-        530
+        608
       ]
     ],
     "translation": ""
@@ -71,7 +208,7 @@
     "origin": [
       [
         "screens/Details/Details.connected.tsx",
-        532
+        610
       ]
     ],
     "translation": ""
@@ -472,6 +609,18 @@
     ],
     "translation": ""
   },
+  "Жалоба отправлена модераторам.": {
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/Details/Details.connected.tsx",
+        522
+      ]
+    ],
+    "translation": "",
+    "obsolete": true
+  },
   "hACSqX": {
     "message": " и ",
     "placeholders": {},
@@ -693,7 +842,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        540
+        576
       ]
     ],
     "translation": "+998..."
@@ -717,7 +866,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        530
+        566
       ]
     ],
     "translation": "0"
@@ -1089,7 +1238,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        550
+        586
       ]
     ],
     "translation": "example@mail.com"
@@ -1113,7 +1262,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        276
+        286
       ]
     ],
     "translation": "HTTP {code}"
@@ -1149,7 +1298,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        496
+        532
       ]
     ],
     "translation": ""
@@ -1428,11 +1577,11 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        210
+        211
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        560
+        596
       ]
     ],
     "translation": "Суроға"
@@ -1444,7 +1593,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        419
+        439
       ]
     ],
     "translation": "Суроға ё ҷой"
@@ -1468,7 +1617,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        200
+        210
       ]
     ],
     "translation": "Адрес дар харита"
@@ -1496,7 +1645,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        424
+        444
       ]
     ],
     "translation": ""
@@ -1592,7 +1741,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        523
+        559
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -1600,7 +1749,7 @@
       ],
       [
         "screens/HomeSearch/HomeSearch.connected.tsx",
-        294
+        322
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
@@ -1616,7 +1765,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        500
+        536
       ]
     ],
     "translation": "Китобхонаи суратҳо"
@@ -1724,7 +1873,7 @@
     "origin": [
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
-        139
+        144
       ]
     ],
     "translation": "Ang tugon ng backend ay hindi naglalaman ng numero ng telepono ng seller."
@@ -1784,7 +1933,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        531
+        567
       ]
     ],
     "translation": ""
@@ -1812,6 +1961,18 @@
       ]
     ],
     "translation": "Ҷавоби шумо"
+  },
+  "wcxEne": {
+    "translation": "",
+    "message": "Ваша жалоба успешно добавлена, проверяется модератором.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/Details/hooks/useDetailsCustomText.ts",
+        140
+      ]
+    ]
   },
   "2DyguN": {
     "message": "Ваша надежная платформа\nдля размещения и поиска\nобъявлений!",
@@ -1900,7 +2061,7 @@
     "origin": [
       [
         "screens/HomeSearch/HomeSearch.connected.tsx",
-        518
+        599
       ]
     ],
     "translation": "Барои дидани эълонҳо дархост ворид кунед ва ҷустуҷӯро пахш кунед"
@@ -1912,7 +2073,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        479
+        499
       ]
     ],
     "translation": ""
@@ -1936,7 +2097,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        548
+        584
       ],
       [
         "screens/EditContacts/hooks/useEditContactsCustomText.ts",
@@ -2000,7 +2161,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        483
+        503
       ]
     ],
     "translation": ""
@@ -2012,7 +2173,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        824
+        826
       ]
     ],
     "translation": "Координатҳои дурустро ворид кунед: latitude -90 то 90 ва longitude -180 то 180."
@@ -2100,7 +2261,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        215
+        216
       ]
     ],
     "translation": "Ҷойгиршавиро ворид кунед"
@@ -2146,11 +2307,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        223
+        233
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        513
+        549
       ]
     ],
     "translation": ""
@@ -2210,7 +2371,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        482
+        483
       ]
     ],
     "translation": "Барои ҷустуҷӯ матн ворид кунед."
@@ -2246,7 +2407,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        438
+        458
       ]
     ],
     "translation": ""
@@ -2258,7 +2419,7 @@
     "origin": [
       [
         "screens/HomeSubcategories/HomeSubcategories.connected.tsx",
-        298
+        301
       ],
       [
         "screens/NotFound/NotFound.connected.tsx",
@@ -2307,6 +2468,22 @@
     ],
     "translation": "Намуди телефон"
   },
+  "WD0Dbk": {
+    "translation": "",
+    "message": "Вид транспорта",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        505
+      ],
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        515
+      ]
+    ]
+  },
   "NYlib/": {
     "message": "видео",
     "placeholders": {},
@@ -2314,15 +2491,15 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        349
+        359
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        357
+        367
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        497
+        533
       ]
     ],
     "translation": "Видео"
@@ -2369,10 +2546,22 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        589
+        590
       ]
     ],
     "translation": "Paganahin ang mga serbisyo sa lok"
+  },
+  "eji0Fc": {
+    "translation": "",
+    "message": "Водный",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        514
+      ]
+    ]
   },
   "s7dgq0": {
     "message": "Возможно, она была удалена или вы перешли по устаревшей ссылке",
@@ -2381,7 +2570,7 @@
     "origin": [
       [
         "screens/HomeSubcategories/HomeSubcategories.connected.tsx",
-        297
+        300
       ],
       [
         "screens/NotFound/NotFound.connected.tsx",
@@ -2529,7 +2718,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        228
+        233
       ]
     ],
     "translation": "Ang lahat ng mga naka-save na paghahanap ay tang"
@@ -2683,6 +2872,18 @@
     ],
     "translation": "Hindi ka pa pa rin ang anumang mga review"
   },
+  "ysZLnZ": {
+    "translation": "",
+    "message": "Вы уже оставили отзыв по этому объявлению.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/Reviews/hooks/useReviewsHubFlow.ts",
+        324
+      ]
+    ]
+  },
   "+c1BvW": {
     "message": "Вы уже оставляли отзыв к этому объявлению.",
     "placeholders": {},
@@ -2693,7 +2894,8 @@
         321
       ]
     ],
-    "translation": "Mayroon ka na mayroon kang pag-uulat para sa listahan na ito."
+    "translation": "Mayroon ka na mayroon kang pag-uulat para sa listahan na ito.",
+    "obsolete": true
   },
   "HAJsVG": {
     "message": "Выберите",
@@ -2702,7 +2904,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        453
+        473
       ]
     ],
     "translation": "Интихоб кардан"
@@ -2742,7 +2944,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        475
+        495
       ]
     ],
     "translation": "Маъноро интихоб кунед"
@@ -2949,11 +3151,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        199
+        209
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        454
+        474
       ]
     ],
     "translation": "Интихоби категория"
@@ -2965,11 +3167,11 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        194
+        195
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        421
+        441
       ]
     ],
     "translation": "Нуқтаи интихобшуда дар харита"
@@ -3103,7 +3305,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        502
+        538
       ]
     ],
     "translation": "Видео Галерея"
@@ -3115,7 +3317,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        591
+        592
       ]
     ],
     "translation": "Ҷуғрофия"
@@ -3148,6 +3350,22 @@
     ],
     "translation": "АСОСӢ"
   },
+  "kD/K5l": {
+    "translation": "",
+    "message": "Год выпуска",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        506
+      ],
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        516
+      ]
+    ]
+  },
   "oSN14/": {
     "message": "Город",
     "placeholders": {},
@@ -3155,7 +3373,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        430
+        450
       ]
     ],
     "translation": ""
@@ -3179,7 +3397,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        196
+        197
       ],
       [
         "screens/ChatDialog/ChatDialog.connected.tsx",
@@ -3204,6 +3422,18 @@
     ],
     "translation": "Тайёр"
   },
+  "9sWZiu": {
+    "translation": "",
+    "message": "Грузовой",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        512
+      ]
+    ]
+  },
   "uCRKXZ": {
     "message": "Да",
     "placeholders": {},
@@ -3211,11 +3441,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        473
+        493
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        574
+        610
       ],
       [
         "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
@@ -3231,7 +3461,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        263
+        273
       ]
     ],
     "translation": "Oo, mag-publish"
@@ -3439,7 +3669,7 @@
     "origin": [
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
-        143
+        148
       ]
     ],
     "translation": "Ang iyong listahan ay walang lokasyon sa mapa."
@@ -3463,7 +3693,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        470
+        490
       ]
     ],
     "translation": "Walang karagdagang mga patlang para sa kategorya na ito."
@@ -3511,11 +3741,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        494
+        530
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        497
+        533
       ]
     ],
     "translation": "Иловакунӣ"
@@ -3535,7 +3765,7 @@
       ],
       [
         "screens/HomeSearch/HomeSearch.connected.tsx",
-        491
+        520
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
@@ -3551,7 +3781,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        495
+        531
       ]
     ],
     "translation": "Magdagdag ng isang video na review"
@@ -3604,11 +3834,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        222
+        232
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        492
+        528
       ]
     ],
     "translation": ""
@@ -3632,7 +3862,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        577
+        613
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -3640,7 +3870,7 @@
       ],
       [
         "screens/HomeSearch/HomeSearch.connected.tsx",
-        292
+        320
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
@@ -3656,7 +3886,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        538
+        574
       ]
     ],
     "translation": "Нархи шартнома"
@@ -3668,7 +3898,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        209
+        210
       ]
     ],
     "translation": "Дарозӣ"
@@ -3680,7 +3910,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        536
+        572
       ]
     ],
     "translation": ""
@@ -3704,7 +3934,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        433
+        453
       ]
     ],
     "translation": ""
@@ -3757,7 +3987,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        300
+        310
       ]
     ],
     "translation": "Даромадан рад карда шуд"
@@ -3789,7 +4019,7 @@
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        528
+        531
       ]
     ],
     "translation": "Дигар"
@@ -3922,7 +4152,7 @@
     "origin": [
       [
         "screens/ChatDialog/hooks/useChatDialogController.ts",
-        367
+        388
       ]
     ],
     "translation": "Корвандро манъ кунед"
@@ -3998,7 +4228,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        406
+        416
       ]
     ],
     "translation": "Nagpasok ang pag-upload ng media (walang pag-upload), {total} na mga file"
@@ -4010,7 +4240,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        325
+        335
       ]
     ],
     "translation": "hindi magagamit ang pag-upload ng file"
@@ -4142,7 +4372,7 @@
       ],
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        207
+        208
       ],
       [
         "screens/ChatDialog/ChatDialog.connected.tsx",
@@ -4166,15 +4396,11 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        266
+        276
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        440
-      ],
-      [
-        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        458
+        460
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
@@ -4183,6 +4409,10 @@
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         498
+      ],
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        534
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -4230,7 +4460,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        225
+        235
       ]
     ],
     "translation": "Пур кардани ҷузъиёти тамосҳои шумо"
@@ -4242,7 +4472,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        217
+        227
       ]
     ],
     "translation": "Номро пур кунед ва категорияро интихоб кунед"
@@ -4254,7 +4484,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        221
+        231
       ]
     ],
     "translation": "Ð  Ð ° Ð ¼ Ð ¾ Ð ¸ Ñ"
@@ -4266,7 +4496,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        426
+        446
       ]
     ],
     "translation": ""
@@ -4278,7 +4508,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        224
+        234
       ]
     ],
     "translation": "Пур кардани нарх"
@@ -4290,7 +4520,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        481
+        482
       ]
     ],
     "translation": "Дархост аз ҳад дароз аст. То 512 символ кутоҳ кунед."
@@ -4315,7 +4545,7 @@
     "origin": [
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        632
+        635
       ]
     ],
     "translation": "Танҳо фикру мулоҳизаҳои шумо ба фурӯшандагон дар ин ҷо намоён аст"
@@ -4375,11 +4605,11 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        273
+        278
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        282
+        287
       ]
     ],
     "translation": "Mga Paborito"
@@ -4471,7 +4701,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        428
+        448
       ],
       [
         "screens/RequisitesSettings/useRequisitesSettingsFlow.ts",
@@ -4788,11 +5018,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        499
+        535
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        501
+        537
       ]
     ],
     "translation": "Индикатори ҷараёни дастгоҳи камера"
@@ -4828,7 +5058,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        423
+        443
       ]
     ],
     "translation": "Харита муваққатан дастнорас аст. Ҷустуҷӯи суроғаро истифода баред."
@@ -4848,7 +5078,7 @@
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
-        142
+        147
       ]
     ],
     "translation": "Корт дастнорас аст"
@@ -4860,7 +5090,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        229
+        230
       ]
     ],
     "translation": "Харита: Apple MapKit (вокуниш-native- харитаҳо)"
@@ -4929,11 +5159,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        451
+        471
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        559
+        595
       ]
     ],
     "translation": "Категория"
@@ -4945,7 +5175,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        243
+        248
       ]
     ],
     "translation": "Ягон категория муайян нашудааст"
@@ -4957,7 +5187,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        258
+        263
       ]
     ],
     "translation": "Аломатҳо: @ action"
@@ -5069,7 +5299,7 @@
     "origin": [
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        444
+        447
       ]
     ],
     "translation": "Ang komento ay mabanggal na tanggalin."
@@ -5081,11 +5311,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        547
+        583
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        564
+        600
       ],
       [
         "screens/RequisitesSettings/useRequisitesSettingsFlow.ts",
@@ -5133,11 +5363,11 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        205
+        215
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        563
+        599
       ]
     ],
     "translation": "Тамосҳо"
@@ -5149,7 +5379,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        823
+        825
       ]
     ],
     "translation": "& Координатҳо"
@@ -5178,6 +5408,18 @@
     ],
     "translation": "Қазақша"
   },
+  "diR/54": {
+    "translation": "",
+    "message": "Легковой",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        511
+      ]
+    ]
+  },
   "nDb5qr": {
     "message": "Личный кабинет",
     "placeholders": {},
@@ -5201,10 +5443,26 @@
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        525
+        528
       ]
     ],
     "translation": "Ахбороти нодуруст"
+  },
+  "u+yBUZ": {
+    "translation": "",
+    "message": "Марка",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        507
+      ],
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        517
+      ]
+    ]
   },
   "0iupKU": {
     "message": "Медиа",
@@ -5213,7 +5471,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        271
+        281
       ]
     ],
     "translation": "Мултимедиа"
@@ -5225,7 +5483,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        366
+        376
       ]
     ],
     "translation": "Media: {uploaded} uploaded, {fail} error, {total} total"
@@ -5285,7 +5543,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        214
+        215
       ],
       [
         "screens/EditContacts/hooks/useEditContactsCustomText.ts",
@@ -5325,7 +5583,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        493
+        529
       ]
     ],
     "translation": "Андозаи ҳадди ақал 200×200, .jpeg .jpg .heic .png форматҳои, то 20 MB"
@@ -5350,7 +5608,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        450
+        470
       ]
     ],
     "translation": ""
@@ -5371,6 +5629,22 @@
     ],
     "translation": "Рақами телефони мобилӣ"
   },
+  "LjjPtv": {
+    "translation": "",
+    "message": "Модель",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        508
+      ],
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        518
+      ]
+    ]
+  },
   "W4krdK": {
     "message": "Моё местоположение",
     "placeholders": {},
@@ -5378,11 +5652,11 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        195
+        196
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        422
+        442
       ]
     ],
     "translation": "Aking Lokasyon"
@@ -5430,7 +5704,7 @@
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        622
+        625
       ]
     ],
     "translation": "Aking Mga Pagkukunan"
@@ -5442,7 +5716,7 @@
     "origin": [
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        667
+        670
       ]
     ],
     "translation": "Рейтинги ман"
@@ -5503,6 +5777,18 @@
     ],
     "translation": "Москва • Русия"
   },
+  "Iyd65w": {
+    "translation": "",
+    "message": "Мото",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        513
+      ]
+    ]
+  },
   "eq9xR0": {
     "message": "Мы готовы Вам помочь 24/7",
     "placeholders": {},
@@ -5550,7 +5836,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        233
+        243
       ]
     ],
     "translation": "Ikinalulungkahi namin ang iyong listahan at i-publish ito pagkat"
@@ -5622,7 +5908,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        461
+        481
       ],
       [
         "screens/PaidServicesSuccess/PaidServicesSuccess.connected.tsx",
@@ -5638,7 +5924,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        357
+        358
       ]
     ],
     "translation": "Дар харита дар минтақа"
@@ -5694,7 +5980,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        290
+        295
       ]
     ],
     "translation": "Mag-click ♡ sa listahan na iyong nais mong intereso at i-save ito dito"
@@ -5718,7 +6004,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        203
+        204
       ]
     ],
     "translation": "Барои васеъ кардан зер кунед"
@@ -5730,7 +6016,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        762
+        763
       ],
       [
         "screens/CreateListing/hooks/useListingWizardStepCtaVm.ts",
@@ -5758,7 +6044,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        558
+        594
       ]
     ],
     "translation": "Ном"
@@ -5790,7 +6076,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        448
+        468
       ]
     ],
     "translation": "Сарлавҳаи рӯйхат"
@@ -5802,7 +6088,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        202
+        203
       ]
     ],
     "translation": "Ёфтан:"
@@ -5814,7 +6100,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        213
+        214
       ]
     ],
     "translation": "Ёфтан бо PIN"
@@ -5930,7 +6216,7 @@
     "origin": [
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        527
+        530
       ]
     ],
     "translation": "Қоидаҳои платформаро вайрон мекунад"
@@ -5942,7 +6228,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        205
+        206
       ]
     ],
     "translation": "Маҳаллӣ"
@@ -5998,7 +6284,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        335
+        345
       ]
     ],
     "translation": "Оғози ҷойгиршавӣ: акс {photosCount}, видео {videosCount}"
@@ -6010,7 +6296,7 @@
     "origin": [
       [
         "screens/HomeSearch/HomeSearch.connected.tsx",
-        517
+        598
       ]
     ],
     "translation": "Ҷустуҷӯро оғоз кунед"
@@ -6058,7 +6344,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        321
+        331
       ]
     ],
     "translation": "ягон категория интихоб нашудааст"
@@ -6130,7 +6416,7 @@
     "origin": [
       [
         "screens/ChatDialog/hooks/useChatDialogController.ts",
-        329
+        350
       ]
     ],
     "translation": "Хатогӣ дар бойгонии чат, лутфан бори дигар кӯшиш кунед"
@@ -6154,7 +6440,7 @@
     "origin": [
       [
         "screens/ChatDialog/hooks/useChatDialogController.ts",
-        295
+        316
       ]
     ],
     "translation": "Хатои бастани корванд, лутфан бори дигар кӯшиш кунед"
@@ -6194,11 +6480,11 @@
       ],
       [
         "screens/advertisement-screen/hooks/useAdvertisementScreenViewModel.ts",
-        212
+        213
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        214
+        224
       ]
     ],
     "translation": "Ҷузъиёти рӯйхатро пурбор карда нашуд"
@@ -6222,7 +6508,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        462
+        482
       ]
     ],
     "translation": "Категорияҳо бор карда нашуданд"
@@ -6263,6 +6549,18 @@
     ],
     "translation": "Боркунии пардохтҳо қатъ гардид"
   },
+  "dY51ya": {
+    "translation": "",
+    "message": "Не удалось загрузить список",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        509
+      ]
+    ]
+  },
   "VfyBa0": {
     "message": "Не удалось загрузить уведомления",
     "placeholders": {},
@@ -6282,11 +6580,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        220
+        230
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        471
+        491
       ]
     ],
     "translation": "Не удалось загрузку список"
@@ -6350,7 +6648,7 @@
     "origin": [
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
-        115
+        116
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
@@ -6378,7 +6676,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        590
+        591
       ]
     ],
     "translation": "Координатаҳоро муайян карда натавонист. Mangyaring subukan muli."
@@ -6390,7 +6688,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        213
+        223
       ]
     ],
     "translation": "Ҷойгиршавӣ муайян карда нашуд"
@@ -6402,7 +6700,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        319
+        329
       ]
     ],
     "translation": "минтақа муайян карда нашуд"
@@ -6450,7 +6748,7 @@
     "origin": [
       [
         "screens/ChatDialog/hooks/useChatDialogController.ts",
-        152
+        151
       ]
     ],
     "translation": "QShortcut"
@@ -6462,7 +6760,7 @@
     "origin": [
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
-        140
+        145
       ]
     ],
     "translation": "Кушодани чат қатъ гардид. Mangyaring subukan muli."
@@ -6478,6 +6776,18 @@
       ]
     ],
     "translation": "Hindi namin na magpadala ng iyong ulat."
+  },
+  "S66Y8F": {
+    "translation": "",
+    "message": "Не удалось отправить жалобу. Попробуйте ещё раз.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/Details/hooks/useDetailsCustomText.ts",
+        139
+      ]
+    ]
   },
   "3Mzoe0": {
     "message": "Не удалось отправить объявление",
@@ -6518,7 +6828,7 @@
     "origin": [
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        329
+        332
       ]
     ],
     "translation": "Ang mga feedback ay hindi maipadala."
@@ -6530,7 +6840,7 @@
     "origin": [
       [
         "screens/ChatDialog/hooks/useChatDialogController.ts",
-        254
+        275
       ]
     ],
     "translation": "Фиристодани иттилоот қатъ карда шуд"
@@ -6542,7 +6852,7 @@
     "origin": [
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
-        126
+        127
       ]
     ],
     "translation": "Фиристодани иттилоот ё кушодани чат қатъ гардид. Tiyakin na hindi mo ang lumikha ng listahan at subukan muli mamaya."
@@ -6554,7 +6864,7 @@
     "origin": [
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
-        121
+        122
       ]
     ],
     "translation": "Иттилоот фиристода нашуд. Mangyaring subukan muli."
@@ -6578,7 +6888,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        250
+        260
       ]
     ],
     "translation": "Адреси харита гирифта нашуд"
@@ -6590,7 +6900,7 @@
     "origin": [
       [
         "screens/ChatDialog/hooks/useChatDialogController.ts",
-        312
+        333
       ]
     ],
     "translation": "Hindi mai-unlock ang gumagamit, mangyaring subukan muli"
@@ -6602,7 +6912,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        283
+        293
       ]
     ],
     "translation": "нусхабардории файл қатъ шуд"
@@ -6614,7 +6924,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        308
+        318
       ]
     ],
     "translation": "Захира хароб гашт"
@@ -6682,7 +6992,7 @@
     "origin": [
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        415
+        418
       ]
     ],
     "translation": "Hindi tanggalin ang komento."
@@ -6694,7 +7004,7 @@
     "origin": [
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        396
+        399
       ]
     ],
     "translation": "Hindi tanggalin ang pagtatanghal."
@@ -6706,7 +7016,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        323
+        333
       ]
     ],
     "translation": "шаҳр муайян нашудааст"
@@ -6718,7 +7028,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        317
+        327
       ]
     ],
     "translation": "кишвар муайян нашудааст"
@@ -6730,7 +7040,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        315
+        325
       ]
     ],
     "translation": "lokasyon hindi tinukoy"
@@ -6882,7 +7192,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        285
+        295
       ]
     ],
     "translation": "намуди истиноди файли пуштибонӣнашуда"
@@ -6894,7 +7204,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        287
+        297
       ]
     ],
     "translation": "формати файли пуштибонӣнашуда"
@@ -6918,15 +7228,15 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        264
+        274
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        474
+        494
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        575
+        611
       ]
     ],
     "translation": "Не"
@@ -6938,7 +7248,7 @@
     "origin": [
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
-        146
+        151
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
@@ -6966,7 +7276,7 @@
     "origin": [
       [
         "screens/ChatDialog/hooks/useChatDialogController.ts",
-        205
+        226
       ]
     ],
     "translation": "Walang mga tugma sa pagitan ng mga na-download na mensahe"
@@ -6978,7 +7288,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        327
+        337
       ]
     ],
     "translation": "walang mga link sa nai-upload na mga file"
@@ -7002,7 +7312,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        217
+        218
       ]
     ],
     "translation": "Walang larawan"
@@ -7014,7 +7324,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        469
+        489
       ]
     ],
     "translation": "Бидуни хусусиятҳо"
@@ -7030,7 +7340,7 @@
       ],
       [
         "screens/HomeSearch/HomeSearch.connected.tsx",
-        519
+        600
       ]
     ],
     "translation": "Натиҷаҳои умумӣ аз% 1"
@@ -7042,11 +7352,11 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        503
+        504
       ],
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        549
+        550
       ]
     ],
     "translation": "Walang nahanap na mga resulta. Pakisuri ang iyong kahilingan."
@@ -7062,6 +7372,18 @@
       ]
     ],
     "translation": "Новинка"
+  },
+  "4XCUMa": {
+    "translation": "",
+    "message": "Новое объявление",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        432
+      ]
+    ]
   },
   "DvuA+M": {
     "message": "Новое уведомление",
@@ -7118,7 +7440,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        262
+        267
       ]
     ],
     "translation": "Walang bagong mga listahan"
@@ -7182,11 +7504,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        551
+        587
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        566
+        602
       ],
       [
         "screens/RequisitesSettings/useRequisitesSettingsFlow.ts",
@@ -7258,7 +7580,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        505
+        541
       ]
     ],
     "translation": "Сарпӯш"
@@ -7270,7 +7592,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        524
+        560
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -7278,7 +7600,7 @@
       ],
       [
         "screens/HomeSearch/HomeSearch.connected.tsx",
-        293
+        321
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
@@ -7294,19 +7616,19 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        373
-      ],
-      [
-        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        378
-      ],
-      [
-        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         383
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        398
+        388
+      ],
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        393
+      ],
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        408
       ]
     ],
     "translation": "Обновление"
@@ -7318,7 +7640,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        275
+        285
       ]
     ],
     "translation": "Обновление"
@@ -7330,7 +7652,7 @@
     "origin": [
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        666
+        669
       ]
     ],
     "translation": "Дар бораи ман"
@@ -7342,7 +7664,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        504
+        540
       ]
     ],
     "translation": "Коркард"
@@ -7390,7 +7712,7 @@
       ],
       [
         "screens/HomeSearch/HomeSearch.connected.tsx",
-        289
+        317
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
@@ -7418,7 +7740,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        241
+        251
       ]
     ],
     "translation": "Ang iyong listahan ay hindi pinagana"
@@ -7430,7 +7752,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        232
+        242
       ]
     ],
     "translation": "Ang ad ay ilalim ng moderasyon"
@@ -7478,7 +7800,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        379
+        389
       ]
     ],
     "translation": "Рӯйхати захирашуда ({ният})"
@@ -7542,7 +7864,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        362
+        363
       ]
     ],
     "translation": "Mga listahan"
@@ -7554,7 +7876,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        482
+        502
       ]
     ],
     "translation": ""
@@ -7602,7 +7924,7 @@
     "origin": [
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        631
+        634
       ]
     ],
     "translation": "Пеш аз он ки шумо харид кунед, тафсирҳоро хонед"
@@ -7614,11 +7936,11 @@
     "origin": [
       [
         "screens/ChatDialog/hooks/useChatDialogController.ts",
-        468
+        491
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
-        133
+        134
       ]
     ],
     "translation": "OK"
@@ -7646,11 +7968,11 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        203
+        213
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        561
+        597
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -7682,7 +8004,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        512
+        548
       ]
     ],
     "translation": "Paglalarawan ng mga detalye ng iyong listahan"
@@ -7758,7 +8080,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        261
+        271
       ]
     ],
     "translation": "I-publish ang iyong listahan?"
@@ -7794,7 +8116,7 @@
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        689
+        692
       ]
     ],
     "translation": "Навиштани тафсир"
@@ -7818,7 +8140,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        268
+        278
       ]
     ],
     "translation": "Ҷавоби & хидматрасон:"
@@ -7830,11 +8152,11 @@
     "origin": [
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        457
+        460
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        650
+        653
       ]
     ],
     "translation": "Посух додан"
@@ -7846,7 +8168,7 @@
     "origin": [
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        633
+        636
       ]
     ],
     "translation": "Ҷавоб додан ба тафсирҳо барои эҷоди эътимод"
@@ -7858,7 +8180,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        199
+        200
       ]
     ],
     "translation": "Нест кардани корт"
@@ -7870,7 +8192,7 @@
     "origin": [
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
-        147
+        152
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
@@ -7886,7 +8208,7 @@
     "origin": [
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        437
+        440
       ]
     ],
     "translation": "Ин баррасӣ ба таври доимӣ нест карда мешавад."
@@ -7922,7 +8244,7 @@
     "origin": [
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        524
+        527
       ]
     ],
     "translation": "Шарҳи дорои таҳқир ё дағалӣ"
@@ -7934,7 +8256,7 @@
     "origin": [
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
-        148
+        153
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
@@ -7950,7 +8272,7 @@
     "origin": [
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
-        149
+        154
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
@@ -7994,7 +8316,7 @@
     "origin": [
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        627
+        630
       ]
     ],
     "translation": "Mga review ng customer tungkol sa iyo"
@@ -8006,7 +8328,7 @@
     "origin": [
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        622
+        625
       ]
     ],
     "translation": "Шаҳодатномаи фурӯшанда"
@@ -8098,7 +8420,7 @@
     "origin": [
       [
         "screens/ChatDialog/hooks/useChatDialogController.ts",
-        397
+        419
       ]
     ],
     "translation": "Гузариш ба рӯйхат"
@@ -8110,7 +8432,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        441
+        461
       ]
     ],
     "translation": ""
@@ -8154,7 +8476,7 @@
       ],
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        197
+        198
       ],
       [
         "screens/ChatDialog/ChatDialog.connected.tsx",
@@ -8166,11 +8488,11 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        481
+        501
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        215
+        220
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
@@ -8182,11 +8504,11 @@
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        439
+        442
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        446
+        449
       ],
       [
         "screens/Settings/Settings.connected.tsx",
@@ -8286,7 +8608,7 @@
     "origin": [
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        626
+        629
       ]
     ],
     "translation": "Рейтингҳое, ки шумо ба фурӯшандагон медиҳед"
@@ -8298,7 +8620,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        234
+        239
       ]
     ],
     "translation": "Холӣ кардан"
@@ -8310,7 +8632,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        222
+        227
       ]
     ],
     "translation": "Тоза кардани ҳамаи ҷустуҷӯҳои захирашуда?"
@@ -8322,7 +8644,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        287
+        292
       ]
     ],
     "translation": "Тоза кардани имконоти ҷустуҷӯ"
@@ -8334,7 +8656,7 @@
     "origin": [
       [
         "screens/ChatDialog/hooks/useChatDialogController.ts",
-        204
+        225
       ],
       [
         "screens/Chats/hooks/useChatsCopy.ts",
@@ -8350,7 +8672,7 @@
     "origin": [
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
-        114
+        115
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
@@ -8378,15 +8700,15 @@
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        328
+        331
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        395
+        398
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        414
+        417
       ]
     ],
     "translation": "Хато"
@@ -8398,7 +8720,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        291
+        301
       ]
     ],
     "translation": "Пурбор крадани хатогӣ"
@@ -8410,7 +8732,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        304
+        314
       ]
     ],
     "translation": "дархости хатогӣ"
@@ -8434,7 +8756,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        302
+        312
       ]
     ],
     "translation": "хатои сервер"
@@ -8446,7 +8768,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        390
+        400
       ]
     ],
     "translation": "Нигоҳ доштани хатогӣ ({ният}): {failDetail} (HTTP {httpStatus})"
@@ -8553,7 +8875,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        491
+        527
       ]
     ],
     "translation": "Ang iyong unang larawan ay magagamit sa cover ng iyong listahan. I-drag upang muli ang pag-order"
@@ -8593,7 +8915,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        193
+        194
       ]
     ],
     "translation": "Гузариш ба маркази шаҳр"
@@ -8605,7 +8927,7 @@
     "origin": [
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
-        135
+        136
       ]
     ],
     "translation": "Гузариш ба чатҳо"
@@ -8646,6 +8968,18 @@
     ],
     "translation": "Гузариш ба таблиғот"
   },
+  "o35S2m": {
+    "translation": "",
+    "message": "Перейти на главную",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        616
+      ]
+    ]
+  },
   "q8oS5W": {
     "message": "Переписка с продавцом",
     "placeholders": {},
@@ -8669,7 +9003,7 @@
     "origin": [
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
-        118
+        119
       ]
     ],
     "translation": "Гузариш ба саҳифаи фурӯшанда бо экрани алоҳида пайваст карда мешавад."
@@ -8787,15 +9121,19 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        267
+        277
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        460
+        480
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        472
+        492
+      ],
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        510
       ],
       [
         "screens/EditContacts/hooks/useEditContactsCustomText.ts",
@@ -8831,7 +9169,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        342
+        352
       ]
     ],
     "translation": "Боргирии дубора: {failCount} файл(ҳо) бор карда нашуд"
@@ -8843,7 +9181,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        340
+        350
       ]
     ],
     "translation": "Baguhin ang iyong listahan…"
@@ -8871,7 +9209,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        346
+        356
       ]
     ],
     "translation": "Омодасозии ВАО: Total {total}"
@@ -8907,11 +9245,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        452
+        472
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        455
+        475
       ],
       [
         "screens/MenuSubcategory/MenuSubcategory.connected.tsx",
@@ -8969,7 +9307,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        219
+        229
       ]
     ],
     "translation": "Mangyaring maghintay habang mag-upload ng mga specs"
@@ -9021,11 +9359,11 @@
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        459
+        462
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        468
+        471
       ]
     ],
     "translation": "Гузориш"
@@ -9065,15 +9403,15 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        483
+        484
       ],
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        503
+        504
       ],
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        549
+        550
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -9081,7 +9419,7 @@
       ],
       [
         "screens/HomeSearch/HomeSearch.connected.tsx",
-        513
+        594
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
@@ -9101,7 +9439,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        420
+        440
       ]
     ],
     "translation": "Ҷустуҷӯи суроғаҳо"
@@ -9125,7 +9463,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        201
+        202
       ]
     ],
     "translation": "Ҷустуҷӯи шаҳр"
@@ -9137,7 +9475,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        212
+        213
       ]
     ],
     "translation": "Адреси ҷустуҷӯӣ"
@@ -9149,7 +9487,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        459
+        479
       ]
     ],
     "translation": "Ҷустуҷӯи категорияҳо..."
@@ -9173,7 +9511,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        200
+        201
       ]
     ],
     "translation": "Mga listahan sa paghahan"
@@ -9201,7 +9539,7 @@
       ],
       [
         "screens/ChatDialog/hooks/useChatDialogController.ts",
-        364
+        385
       ]
     ],
     "translation": "Ҷустуҷӯи иттилоот"
@@ -9233,7 +9571,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        476
+        496
       ],
       [
         "screens/Home/hooks/useHomeCustomText.ts",
@@ -9241,7 +9579,7 @@
       ],
       [
         "screens/HomeSearch/HomeSearch.connected.tsx",
-        514
+        595
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
@@ -9310,6 +9648,18 @@
     ],
     "translation": "Ҳанӯз пардохт нест"
   },
+  "Iv1Gov": {
+    "translation": "",
+    "message": "Пока нет рекомендаций — попробуйте открыть другие объявления.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/Details/hooks/useDetailsCustomText.ts",
+        106
+      ]
+    ]
+  },
   "BOyNcJ": {
     "message": "Показана запасная карта.",
     "placeholders": {},
@@ -9317,10 +9667,22 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        232
+        233
       ]
     ],
     "translation": "Корти эҳтиётӣ нишон дода шудааст."
+  },
+  "M3V3uR": {
+    "translation": "",
+    "message": "Показать ещё",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/Details/hooks/useDetailsCustomText.ts",
+        108
+      ]
+    ]
   },
   "PNBh+n": {
     "message": "Показать на карте",
@@ -9333,15 +9695,23 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        434
+        454
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
         78
       ],
       [
+        "screens/HomeSearch/HomeSearch.connected.tsx",
+        613
+      ],
+      [
         "screens/HomeSubcategories/components/HomeBlocksRenderers/HomeBlocksRenderers.tsx",
-        83
+        86
+      ],
+      [
+        "screens/HomeSubcategories/components/HomeBlocksRenderers/HomeBlocksRenderers.tsx",
+        119
       ]
     ],
     "translation": "Ipakita sa mapa"
@@ -9409,7 +9779,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        528
+        564
       ]
     ],
     "translation": ""
@@ -9434,7 +9804,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        527
+        563
       ]
     ],
     "translation": "Ang bumuo ay makakakita ng \"Exchange\". Ang mga detalye ay maaaring tukoy sa paglalarawan."
@@ -9446,7 +9816,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        526
+        562
       ]
     ],
     "translation": "Харидор мебинад, ки шумо молро ройгон медиҳед. Walang kinakailangan ang halaga."
@@ -9543,11 +9913,11 @@
       ],
       [
         "screens/ChatDialog/hooks/useChatDialogController.ts",
-        261
+        282
       ],
       [
         "screens/ChatDialog/hooks/useChatDialogController.ts",
-        467
+        490
       ]
     ],
     "translation": "Корбар масдуд шуд"
@@ -9604,7 +9974,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        567
+        603
       ]
     ],
     "translation": "Кӯмаки Satib Realty"
@@ -9624,19 +9994,19 @@
       ],
       [
         "screens/ChatDialog/hooks/useChatDialogController.ts",
-        468
+        491
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        234
+        244
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        243
+        253
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        254
+        264
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
@@ -9676,19 +10046,19 @@
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        322
+        325
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        330
+        333
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        397
+        400
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        416
+        419
       ],
       [
         "screens/Settings/Settings.connected.tsx",
@@ -9740,7 +10110,7 @@
     "origin": [
       [
         "screens/HomeSearch/HomeSearch.connected.tsx",
-        520
+        601
       ]
     ],
     "translation": "Дархостро тағйир диҳед ё филтрҳоро аз нав танзим кунед"
@@ -9776,7 +10146,7 @@
     "origin": [
       [
         "screens/HomeSearch/HomeSearch.connected.tsx",
-        320
+        348
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
@@ -9820,7 +10190,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        262
+        272
       ]
     ],
     "translation": "Баъд аз фиристодан, рӯйхати шумо барои мӯътадил пешниҳод карда мешавад."
@@ -9891,7 +10261,8 @@
         106
       ]
     ],
-    "translation": "Walang katulad na mga ad ngayon — ang block ay nap ډک kapag nagbibigay ang backend ng listahan sa tugon ng card."
+    "translation": "Walang katulad na mga ad ngayon — ang block ay nap ډک kapag nagbibigay ang backend ng listahan sa tugon ng card.",
+    "obsolete": true
   },
   "Y0MlEd": {
     "message": "Правила сервиса",
@@ -9912,7 +10283,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        206
+        216
       ]
     ],
     "translation": "Пешнамоиш"
@@ -9952,7 +10323,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        198
+        199
       ]
     ],
     "translation": "Калон кардани андоза дар харита"
@@ -9980,15 +10351,15 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        477
+        497
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        480
+        500
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        326
+        331
       ],
       [
         "screens/MenuLocation/MenuLocation.connected.tsx",
@@ -10065,11 +10436,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        270
+        280
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        273
+        283
       ]
     ],
     "translation": "Тасдиқоти иттилоот"
@@ -10185,7 +10556,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        579
+        615
       ]
     ],
     "translation": "Pakisuri ang iyong koneksyon at subukan mul"
@@ -10323,12 +10694,23 @@
     "comments": [],
     "origin": [
       [
-        "screens/PaidServicesPromotionAdSelect/PaidServicesPromotionAdSelect.connected.tsx",
-        203
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        431
       ]
     ],
+    "translation": ""
+  },
+  "483veT": {
     "translation": "",
-    "obsolete": true
+    "message": "Продолжить подачу объявления?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        429
+      ]
+    ]
   },
   "wxRMOP": {
     "message": "Произошла ошибка при удалении. Попробуйте снова.",
@@ -10409,7 +10791,7 @@
     "origin": [
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
-        116
+        117
       ]
     ],
     "translation": "Mga Profile ng Merchant"
@@ -10457,7 +10839,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        265
+        275
       ]
     ],
     "translation": "Амали лоиҳа - алоқаи ҷамъиятӣ"
@@ -10469,7 +10851,7 @@
     "origin": [
       [
         "screens/ChatDialog/hooks/useChatDialogController.ts",
-        469
+        492
       ]
     ],
     "translation": "Қулфкушоӣ"
@@ -10481,7 +10863,7 @@
     "origin": [
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
-        134
+        135
       ]
     ],
     "translation": "Кушодани & фиристодан"
@@ -10493,7 +10875,7 @@
     "origin": [
       [
         "screens/ChatDialog/hooks/useChatDialogController.ts",
-        367
+        388
       ]
     ],
     "translation": "Истифодабарандаро ғайрифаъол кунед"
@@ -10547,7 +10929,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        587
+        588
       ]
     ],
     "translation": "Pagpapahintulutan ng access sa geolocation sa iyong mga setting ng device."
@@ -10559,15 +10941,15 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        204
+        205
       ],
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        206
+        207
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        431
+        451
       ]
     ],
     "translation": "Ҳамсоягӣ"
@@ -10619,7 +11001,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        429
+        449
       ]
     ],
     "translation": ""
@@ -10643,7 +11025,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        242
+        252
       ]
     ],
     "translation": "Ang pag-edit ay hindi magagamit. Mangyaring makipag-ugnay sa suporta kung gumana mo ito"
@@ -10671,7 +11053,7 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        327
+        332
       ]
     ],
     "translation": "Таҳрир"
@@ -10683,7 +11065,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        211
+        212
       ]
     ],
     "translation": "Ҷустуҷӯ"
@@ -10747,7 +11129,7 @@
     "origin": [
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        625
+        628
       ]
     ],
     "translation": "Рейтинги {sellerName}"
@@ -10893,7 +11275,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        289
+        299
       ]
     ],
     "translation": "натавонистам серверро бор кунам"
@@ -10913,7 +11295,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        439
+        459
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
@@ -11006,7 +11388,7 @@
     "origin": [
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
-        123
+        124
       ]
     ],
     "translation": "Сервер идентификатори чатро барнагардонд. Mangyaring i-update ang app o subukan muli mamaya."
@@ -11018,7 +11400,7 @@
     "origin": [
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
-        141
+        146
       ]
     ],
     "translation": "Сервер идентификатори чатро барнагардонд. Mangyaring subukan muli."
@@ -11042,7 +11424,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        252
+        262
       ]
     ],
     "translation": "Ang serbisyong geocoding ay awtomatikong hindi magagamit (limitasyon ng kahilingan). Нуқта дар харита захира карда шуд. Mangyaring subukan muli sa isang oras."
@@ -11078,7 +11460,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        306
+        316
       ]
     ],
     "translation": "хатои шабака"
@@ -11090,7 +11472,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        269
+        279
       ]
     ],
     "translation": "Шабака ё пайвастшавӣ нест"
@@ -11270,7 +11652,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        215
+        225
       ]
     ],
     "translation": "Лутфан, аввал категорияро интихоб кунед"
@@ -11286,7 +11668,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        216
+        226
       ]
     ],
     "translation": "Лутфан, аввал масири пурраи категорияро интихоб кунед"
@@ -11298,7 +11680,7 @@
     "origin": [
       [
         "screens/HomeSearch/HomeSearch.connected.tsx",
-        318
+        346
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
@@ -11314,7 +11696,7 @@
     "origin": [
       [
         "screens/HomeSearch/HomeSearch.connected.tsx",
-        319
+        347
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
@@ -11330,7 +11712,7 @@
     "origin": [
       [
         "screens/HomeSearch/HomeSearch.connected.tsx",
-        316
+        344
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
@@ -11346,7 +11728,7 @@
     "origin": [
       [
         "screens/HomeSearch/HomeSearch.connected.tsx",
-        317
+        345
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
@@ -11355,6 +11737,18 @@
     ],
     "translation": "Калонтарин якум"
   },
+  "LWIwAM": {
+    "translation": "",
+    "message": "Собеседник печатает…",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/ChatDialog/hooks/useChatDialogController.ts",
+        172
+      ]
+    ]
+  },
   "jCEpdr": {
     "message": "Событие публикации",
     "placeholders": {},
@@ -11362,7 +11756,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        410
+        420
       ]
     ],
     "translation": "I-publish ang Kaganapan"
@@ -11386,19 +11780,19 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        373
-      ],
-      [
-        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        378
-      ],
-      [
-        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
         383
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        398
+        388
+      ],
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        393
+      ],
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        408
       ]
     ],
     "translation": "махлуқот"
@@ -11410,7 +11804,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        274
+        284
       ]
     ],
     "translation": "Эҷод кардан"
@@ -11422,7 +11816,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        535
+        571
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
@@ -11438,7 +11832,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        264
+        269
       ]
     ],
     "translation": "I-ulat ang mga bagong listahan sa pamamag"
@@ -11450,11 +11844,11 @@
     "origin": [
       [
         "screens/ChatDialog/hooks/useChatDialogController.ts",
-        467
+        490
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
-        129
+        130
       ]
     ],
     "translation": "Иттилоот фиристода нашуд"
@@ -11498,7 +11892,7 @@
     "origin": [
       [
         "screens/HomeSearch/HomeSearch.connected.tsx",
-        521
+        602
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
@@ -11522,7 +11916,7 @@
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        260
+        265
       ],
       [
         "screens/Payments/Payments.connected.tsx",
@@ -11550,7 +11944,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        244
+        249
       ]
     ],
     "translation": "Наметавонам сертификатро пурбор кунам"
@@ -11562,7 +11956,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        272
+        282
       ]
     ],
     "translation": "Захира шуда истодааст"
@@ -11587,7 +11981,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        400
+        410
       ]
     ],
     "translation": "Нигоҳ доштани блок ({ният}): {reasonDetail}"
@@ -11599,7 +11993,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        329
+        339
       ]
     ],
     "translation": "захира кардан имконнопазир аст"
@@ -11611,7 +12005,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        374
+        384
       ]
     ],
     "translation": "Pag-save ng ad ({ENTION})…"
@@ -11639,7 +12033,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        276
+        281
       ]
     ],
     "translation": "Ҷустуҷӯҳои захирашуда"
@@ -11651,7 +12045,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        304
+        309
       ]
     ],
     "translation": "Ҷустуҷӯи захирашуда"
@@ -11663,7 +12057,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        294
+        299
       ]
     ],
     "translation": "I-save ang iyong paghahanap upang mabilis na bumalik sa mga setting at"
@@ -11707,7 +12101,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        196
+        197
       ]
     ],
     "translation": "Нигоҳ доштани нуқта"
@@ -11719,7 +12113,7 @@
     "origin": [
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        526
+        529
       ]
     ],
     "translation": "Spam o Advertising"
@@ -11768,7 +12162,7 @@
       ],
       [
         "screens/HomeSearch/HomeSearch.connected.tsx",
-        290
+        318
       ]
     ],
     "translation": "Фаврӣ"
@@ -11856,7 +12250,7 @@
     "origin": [
       [
         "screens/HomeSubcategories/HomeSubcategories.connected.tsx",
-        296
+        299
       ],
       [
         "screens/NotFound/NotFound.connected.tsx",
@@ -11872,11 +12266,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        533
+        569
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        576
+        612
       ],
       [
         "screens/MyWallet/MyWallet.connected.tsx",
@@ -11996,7 +12390,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        539
+        575
       ],
       [
         "screens/SignInPassword/SignInPassword.connected.tsx",
@@ -12012,7 +12406,7 @@
     "origin": [
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
-        138
+        143
       ]
     ],
     "translation": "Телефон дастнорас аст"
@@ -12024,7 +12418,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        534
+        570
       ]
     ],
     "translation": ""
@@ -12040,7 +12434,7 @@
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        649
+        652
       ]
     ],
     "translation": "PRODUCT"
@@ -12080,7 +12474,7 @@
       ],
       [
         "screens/HomeSearch/HomeSearch.connected.tsx",
-        291
+        319
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
@@ -12096,11 +12490,11 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        221
+        222
       ],
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        467
+        468
       ]
     ],
     "translation": "Нуқта"
@@ -12128,7 +12522,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        219
+        220
       ]
     ],
     "translation": "Maaari mong baguhin ang punto sa mapa sa pamamagitan ng pag-click sa mapa."
@@ -12140,7 +12534,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        436
+        456
       ]
     ],
     "translation": ""
@@ -12164,10 +12558,22 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        298
+        308
       ]
     ],
     "translation": "аз нав ворид кардан лозим аст"
+  },
+  "a/cRXF": {
+    "translation": "",
+    "message": "У вас есть незавершенное объявление. Продолжить его или начать новое?",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "screens/CreateListing/hooks/useCreateListingCustomText.ts",
+        430
+      ]
+    ]
   },
   "P9pvLc": {
     "message": "У вас пока нет избранных",
@@ -12176,7 +12582,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        288
+        293
       ]
     ],
     "translation": "Wala ka pa rin ang anumang mga paborito"
@@ -12188,7 +12594,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        292
+        297
       ]
     ],
     "translation": "Wala ka ng anumang naka-save na mga paghahanap"
@@ -12300,19 +12706,19 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        503
+        539
       ],
       [
         "screens/Favorites/Favorites.connected.tsx",
-        232
+        237
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        438
+        441
       ],
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        445
+        448
       ]
     ],
     "translation": "Нест кардан"
@@ -12336,7 +12742,7 @@
     "origin": [
       [
         "screens/HomeSearch/HomeSearch.connected.tsx",
-        492
+        521
       ]
     ],
     "translation": ""
@@ -12348,7 +12754,7 @@
     "origin": [
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        455
+        458
       ]
     ],
     "translation": "Нест кардани Шарх"
@@ -12360,7 +12766,7 @@
     "origin": [
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        443
+        446
       ]
     ],
     "translation": "Нест кардани Шарх"
@@ -12396,7 +12802,7 @@
     "origin": [
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        464
+        467
       ]
     ],
     "translation": "Нест кардани тафсир"
@@ -12408,7 +12814,7 @@
     "origin": [
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        436
+        439
       ]
     ],
     "translation": "Tanggalin ang pagtatanghal?"
@@ -12420,7 +12826,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        220
+        225
       ]
     ],
     "translation": "Sigurado ka bang gusto mong tanggalin ang naka-save na paghahan"
@@ -12444,7 +12850,7 @@
     "origin": [
       [
         "screens/ChatDialog/hooks/useChatDialogController.ts",
-        369
+        390
       ]
     ],
     "translation": "Tanggalin ang chat"
@@ -12480,7 +12886,7 @@
     "origin": [
       [
         "screens/Reviews/hooks/useReviewsHubFlow.ts",
-        320
+        323
       ]
     ],
     "translation": "Mayroon na isang review"
@@ -12520,7 +12926,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        218
+        228
       ],
       [
         "screens/CreateListing/hooks/usePublishListing.ts",
@@ -12600,7 +13006,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        449
+        469
       ]
     ],
     "translation": "Сарлавҳаро ворид кунед. Ин сарлавҳаи рӯйхат аст."
@@ -12644,7 +13050,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        525
+        561
       ]
     ],
     "translation": "Нархро барои 1 компютер муайян кунед. Агар нархи дақиқ муҳим набошад, \"Нархи шартнома\" -ро фаъол кунед."
@@ -12672,7 +13078,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        432
+        452
       ]
     ],
     "translation": ""
@@ -12770,7 +13176,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        457
+        477
       ]
     ],
     "translation": "Тафсилот"
@@ -12782,7 +13188,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        456
+        476
       ]
     ],
     "translation": "Тозакунии категорияҳо"
@@ -12794,7 +13200,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        350
+        360
       ]
     ],
     "translation": "Файли {mediaKind} ({mediaKind}) бор карда шуд"
@@ -12806,7 +13212,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        359
+        369
       ]
     ],
     "translation": "Файл {индекс} ({mediaKind}): {errorDetail}"
@@ -12843,7 +13249,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        216
+        217
       ]
     ],
     "translation": "Ҳолати харитаи филтр"
@@ -12859,7 +13265,7 @@
       ],
       [
         "screens/HomeSearch/HomeSearch.connected.tsx",
-        522
+        603
       ],
       [
         "screens/HomeSubcategories/hooks/useHomeCustomText.ts",
@@ -12875,15 +13281,15 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        349
+        359
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        357
+        367
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        494
+        530
       ]
     ],
     "translation": "Сурат"
@@ -12923,11 +13329,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        202
+        212
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        490
+        526
       ]
     ],
     "translation": "Mga Larawan"
@@ -12939,15 +13345,15 @@
     "origin": [
       [
         "screens/ChatDialog/hooks/useChatDialogController.ts",
-        293
+        314
       ],
       [
         "screens/ChatDialog/hooks/useChatDialogController.ts",
-        310
+        331
       ],
       [
         "screens/ChatDialog/hooks/useChatDialogController.ts",
-        327
+        348
       ]
     ],
     "translation": "Хусусият пас аз навсозии сервер дастрас хоҳад буд"
@@ -12963,7 +13369,7 @@
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        201
+        211
       ],
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
@@ -12991,11 +13397,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        522
+        558
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        562
+        598
       ]
     ],
     "translation": "Нарх"
@@ -13007,7 +13413,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        529
+        565
       ]
     ],
     "translation": "Нарх барои 1 дона"
@@ -13031,7 +13437,7 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        204
+        214
       ]
     ],
     "translation": "Нарх & Тамосҳо"
@@ -13049,16 +13455,16 @@
     "translation": ""
   },
   "nRpy/L": {
-    "translation": "",
     "message": "Цена от",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        578
+        614
       ]
-    ]
+    ],
+    "translation": ""
   },
   "SF4if4": {
     "message": "Чат",
@@ -13067,7 +13473,7 @@
     "origin": [
       [
         "screens/ChatDialog/hooks/useChatDialogController.ts",
-        379
+        400
       ],
       [
         "screens/Chats/hooks/useChatsCopy.ts",
@@ -13099,7 +13505,7 @@
     "origin": [
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
-        128
+        129
       ]
     ],
     "translation": "Чат дастнорас аст (маҳдуд ё басташуда)."
@@ -13191,7 +13597,7 @@
     "origin": [
       [
         "screens/Details/hooks/useDetailsCustomText.ts",
-        131
+        132
       ]
     ],
     "translation": "Upang magpadala ng isang mensahe, unlock ang gumagamit."
@@ -13263,7 +13669,7 @@
     "origin": [
       [
         "screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx",
-        208
+        209
       ]
     ],
     "translation": "Вусъат"
@@ -13275,11 +13681,11 @@
     "origin": [
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        549
+        585
       ],
       [
         "screens/CreateListing/hooks/useCreateListingCustomText.ts",
-        565
+        601
       ]
     ],
     "translation": "Хонандаи почта"
@@ -13339,7 +13745,7 @@
     "origin": [
       [
         "screens/Favorites/Favorites.connected.tsx",
-        226
+        231
       ]
     ],
     "translation": "Ang query sa paghahanap na ito ay mula sa listahan."

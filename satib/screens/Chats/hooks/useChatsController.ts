@@ -1,14 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 
 import { APP_ROUTER } from '@/constants/ROUTER';
 import type { ChatStackParamList } from '@/navigation/types';
 import { navigateToHomeFeedFromChatStack } from '@/navigation/navigate/navigateToHomeFeedFromChatStack';
 import { navigateToNotificationsFromChatStack } from '@/navigation/navigate/navigateToNotificationsFromChatStack';
 import { chatsApi } from '@/api/chats';
-import { startChatsRealtime } from '@/api/chats/chatsRealtime';
-import { getSatibServerBaseUrl } from '@/api/config';
 import { useNotificationUnreadCountQuery } from '@/api/notification';
 import { useAuth } from '@/navigation/auth/AuthContext';
 import type { SearchItem, SearchSubmitPayload } from '@/components/Modal/SearchableListModal';
@@ -55,19 +53,11 @@ export type UseChatsControllerResult = {
 
 export function useChatsController({ navigation, copy, screenBg }: UseChatsControllerParams): UseChatsControllerResult {
   const { isSignedIn } = useAuth();
-  const qc = useQueryClient();
   const unreadQuery = useNotificationUnreadCountQuery();
   const { visible: filterVisible, show: showFilter, hide: hideFilter } = useModalVisible();
   const { visible: searchVisible, show: showSearch, hide: hideSearch } = useModalVisible();
   const [filter, setFilter] = useState<ChatsFilterId>('all');
   const [searchQuery, setSearchQuery] = useState('');
-
-  useEffect(() => {
-    const enabled = String(process.env.EXPO_PUBLIC_SATIB_CHAT_REALTIME ?? '').trim() === '1';
-    const baseUrl = getSatibServerBaseUrl();
-    const stop = startChatsRealtime({ enabled, serverUrl: baseUrl, queryClient: qc });
-    return () => stop?.();
-  }, [qc]);
 
   const chatsQuery = useQuery({
     queryKey: ['chats', 'list', { filter, search: searchQuery }],

@@ -11,6 +11,14 @@ export function createChatDialogComposerStyles(
     composerKeyboardWrap: {
       width: '100%',
     },
+    statusHint: {
+      paddingHorizontal: s(12),
+      paddingBottom: vs(4),
+    },
+    statusHintText: {
+      fontSize: s(12),
+      lineHeight: vs(14),
+    },
     inputBarWrap: {
       paddingHorizontal: s(12),
       paddingTop: vs(8),

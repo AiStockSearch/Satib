@@ -31,6 +31,8 @@ export type ChatDialogViewProps = {
   isLoadingMore?: boolean;
   onLoadMore?: () => void;
   draftMessage: string;
+  /** Подсказка над композером (например «печатает» по Socket.IO). */
+  composerStatusHint?: string | null;
   showComposer?: boolean;
   /** Вкл. после контракта upload вложений (CH-M13). */
   attachmentActionsEnabled?: boolean;
