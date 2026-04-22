@@ -1,6 +1,6 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react-native';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import { DetailsMapScreen } from '../DetailsMap.connected';
@@ -154,6 +154,13 @@ describe('DetailsMapScreen (stream mode)', () => {
     renderScreen();
     expect(screen.queryByText('Назад')).toBeNull();
     expect(screen.queryByText('Вперед')).toBeNull();
+  });
+
+  it('prefetches card by initially selected id on mount', async () => {
+    renderScreen();
+    await waitFor(() => {
+      expect(mockPrefetch).toHaveBeenCalledWith('a');
+    });
   });
 
   it('renders a marker per stream marker and selects on marker press', () => {

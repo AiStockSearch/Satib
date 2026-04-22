@@ -318,6 +318,7 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
     }
     uiLogInfo('details_map.stream.item_changed', {
       itemId: effectiveItemId,
+      hasImages: safeImageUris.length > 0,
       hasCoords: hasActiveCoords,
       latitude: hasActiveCoords ? safeLatitude : null,
       longitude: hasActiveCoords ? safeLongitude : null,
@@ -329,6 +330,7 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
     hasActiveCoords,
     mapLatitude,
     mapLongitude,
+    safeImageUris.length,
     safeLatitude,
     safeLongitude,
     streamMode,
@@ -645,12 +647,11 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
     (markerId: string) => {
       uiLogInfo('details_map.marker.tap', {
         itemId: markerId,
-        hasImages: safeImageUris.length > 0,
       });
       stream.setSelectedId(markerId);
       setIsImagesExpanded(false);
     },
-    [safeImageUris.length, stream.setSelectedId],
+    [stream.setSelectedId],
   );
 
   const onPressSingleMarker = useCallback(() => {
