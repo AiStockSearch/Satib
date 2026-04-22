@@ -1,8 +1,12 @@
 # Decision Log
 
-**Updated**: 2026-04-21 (`/rnd` my-ads-payment-methods-wallet-payme-2026-04-21)  
+**Updated**: 2026-04-22 (`/rnd` listing-location-persistence-and-cache-validation-2026-04-22 addendum)  
 **Scope**: Carelink Mobile development decisions  
 **Archive**: Decisions from completed features; see `archive/` for older decisions
+
+### R&D addendum (2026-04-22) — `listing-location-persistence-and-cache-validation-2026-04-22`
+
+- **2026-04-22** | `rnd-listing-location-persistence-and-cache-validation-2026-04-22.md` | Уточнён scope: в `CreateListing` использовать только `resolveAddressFromLatLng` + `fetchForwardGeocodeFirst`; сохранять `lat/lng` и адресный snapshot для всех объявлений; перед submit выполнять strict match-validation.
 
 ### R&D (2026-04-21) — `my-ads-payment-methods-wallet-payme-2026-04-21`
 

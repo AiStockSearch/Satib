@@ -39,6 +39,7 @@ export type YandexGeocodeHit = {
   latitude: number;
   longitude: number;
   displayName: string;
+  countryCode?: string;
   street?: string;
   houseNumber?: string;
   cityName?: string;
@@ -148,6 +149,7 @@ function toHit(geoObject: YandexGeoObject, fallbackLabel: string): YandexGeocode
     latitude: pos.latitude,
     longitude: pos.longitude,
     displayName: displayName || fallbackLabel,
+    countryCode: pickComponent(components, ['country_code'])?.toUpperCase(),
     street: pickComponent(components, ['street']),
     houseNumber: pickComponent(components, ['house']),
     cityName: pickComponent(components, ['locality', 'province']),
@@ -197,25 +199,33 @@ export async function fetchYandexForwardGeocodeFirst(
   query: string,
   options: FetchYandexGeocodeOptions,
 ): Promise<YandexGeocodeHit | null> {
+  const list = await fetchYandexForwardGeocodeCandidates(query, options);
+  return list[0] ?? null;
+}
+
+export async function fetchYandexForwardGeocodeCandidates(
+  query: string,
+  options: FetchYandexGeocodeOptions,
+): Promise<YandexGeocodeHit[]> {
   hydrateYandexCacheIfNeeded();
   const q = normalizeWhitespaceAddress(query);
   if (!q) {
-    return null;
+    return [];
   }
   if (options.signal?.aborted) {
-    return null;
+    return [];
   }
   const cacheKey = buildForwardCacheKey(q, options.acceptLanguage);
   if (yandexForwardCache.has(cacheKey)) {
     uiLogInfo('locationKit.yandex.forward.cache_hit', { cacheKey });
     const cached = yandexForwardCache.get(cacheKey);
-    return cached ? { ...cached } : null;
+    return cached ? [{ ...cached }] : [];
   }
   uiLogInfo('locationKit.yandex.forward.cache_miss', { cacheKey });
-  const hit = await fetchYandex(q, options);
+  const hit = await fetchYandex(q, { ...options, results: 5 });
   rememberCacheEntry(yandexForwardCache, cacheKey, hit, YANDEX_FORWARD_CACHE_LIMIT);
   persistYandexCache(YANDEX_FORWARD_STORAGE_KEY, yandexForwardCache, YANDEX_FORWARD_CACHE_LIMIT);
-  return hit;
+  return hit ? [hit] : [];
 }
 
 export async function fetchYandexReverseGeocode(

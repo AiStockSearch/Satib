@@ -3,6 +3,7 @@ const OSM_REVERSE_CACHE_TTL_MS = 5 * 60 * 1000;
 /** Полная строка обратного геокода OSM (кэшируем целиком, чтобы city/region не терялись). */
 export type OsmReverseGeocodeCacheEntry = {
   label: string;
+  countryCode: string;
   cityName: string;
   regionName: string;
   districtName: string;

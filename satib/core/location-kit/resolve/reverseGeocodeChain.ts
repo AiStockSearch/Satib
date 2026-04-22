@@ -4,10 +4,15 @@ import {
   logReverseGeocodeStart,
 } from '../logging';
 import type { LocationAddressParts, ResolveAddressFromLatLngOptions } from '../types';
-import { fetchExpoReverseGeocode } from './expoReverse';
-import { resolveYandexGeocodeConfig } from './geocodeProvider';
-import { fetchOsmReverseGeocode } from './osmReverse';
-import { fetchYandexReverseGeocode } from './yandexGeocode';
+import {
+  createDefaultLayerContext,
+  createReverseGeocodePipeline,
+} from './pipeline/layers';
+import { setReverseHistory } from './pipeline/historyCache';
+import { hasRequiredAddressFields } from './pipeline/requiredFields';
+import type { ReverseGeocodeLayerInput } from './pipeline/types';
+
+const resolveViaPipeline = createReverseGeocodePipeline();
 
 export async function resolveAddressFromLatLng(
   latitude: number,
@@ -19,122 +24,37 @@ export async function resolveAddressFromLatLng(
   const acceptLanguage = options?.acceptLanguage ?? 'ru';
   const correlationId = options?.correlationId;
   const pointLabel = options?.coordinateFallbackPointLabel ?? 'Точка';
-  const t0 = Date.now();
-
-  if (options?.signal?.aborted) {
-    const label = formatCoordinateFallbackLabel(lat, lng, pointLabel);
-    logReverseGeocodeOutcome({
-      correlationId,
-      provider: 'fallback',
-      latencyMs: Date.now() - t0,
-      degraded: true,
-      labelLength: label.length,
-    });
-    return {
-      label,
-      provider: 'fallback',
-      coordinateOnly: true,
-    };
-  }
+  const startedAtMs = Date.now();
 
   logReverseGeocodeStart({ correlationId, lat, lng });
-
-  const yandex = resolveYandexGeocodeConfig();
-  if (yandex.enabled) {
-    const byYandex = await fetchYandexReverseGeocode(lat, lng, {
-      apiKey: yandex.apiKey,
-      acceptLanguage: acceptLanguage === 'ru' ? 'ru_RU' : 'en_US',
-      signal: options?.signal,
-      correlationId,
-    });
-    if (byYandex?.displayName) {
-      logReverseGeocodeOutcome({
-        correlationId,
-        provider: 'yandex',
-        latencyMs: Date.now() - t0,
-        labelLength: byYandex.displayName.length,
-      });
-      return {
-        label: byYandex.displayName,
-        cityName: byYandex.cityName || undefined,
-        regionName: byYandex.regionName || undefined,
-        districtName: byYandex.districtName || undefined,
-        postalCode: byYandex.postalCode || undefined,
-        street: byYandex.street || undefined,
-        houseNumber: byYandex.houseNumber || undefined,
-        provider: 'yandex',
-        coordinateOnly: false,
-      };
-    }
-  }
-
-  const osm = await fetchOsmReverseGeocode(lat, lng, {
+  const input: ReverseGeocodeLayerInput = {
+    lat,
+    lng,
     acceptLanguage,
-    signal: options?.signal,
+    pointLabel,
+    startedAtMs,
+    options,
+  };
+  const context = createDefaultLayerContext({
     correlationId,
+    abortSignal: options?.signal,
   });
-  if (osm?.label) {
-    logReverseGeocodeOutcome({
-      correlationId,
-      provider: 'osm',
-      latencyMs: Date.now() - t0,
-      labelLength: osm.label.length,
-    });
-    return {
-      label: osm.label,
-      cityName: osm.cityName || undefined,
-      regionName: osm.regionName || undefined,
-      districtName: osm.districtName || undefined,
-      postalCode: osm.postalCode || undefined,
-      street: osm.street || undefined,
-      houseNumber: osm.houseNumber || undefined,
-      provider: 'osm',
-      coordinateOnly: false,
-    };
-  }
-
-  const expo = await fetchExpoReverseGeocode(lat, lng, {
-    correlationId,
-    signal: options?.signal,
-  });
-  if (expo) {
-    logReverseGeocodeOutcome({
-      correlationId,
-      provider: 'expo',
-      latencyMs: Date.now() - t0,
-      labelLength: expo.label.length,
-    });
-    return expo;
-  }
-
-  const heuristic = options?.localHeuristic?.(lat, lng);
-  if (heuristic && heuristic.trim().length > 0) {
-    const h = heuristic.trim();
-    logReverseGeocodeOutcome({
-      correlationId,
-      provider: 'local_heuristic',
-      latencyMs: Date.now() - t0,
-      labelLength: h.length,
-    });
-    return {
-      label: h,
-      cityName: h,
-      provider: 'fallback',
-      coordinateOnly: false,
-    };
-  }
-
-  const label = formatCoordinateFallbackLabel(lat, lng, pointLabel);
-  logReverseGeocodeOutcome({
-    correlationId,
-    provider: 'fallback',
-    latencyMs: Date.now() - t0,
-    degraded: true,
-    labelLength: label.length,
-  });
-  return {
-    label,
+  const resolved = await resolveViaPipeline(input, context);
+  const fallbackLabel = formatCoordinateFallbackLabel(lat, lng, pointLabel);
+  const result: LocationAddressParts = resolved ?? {
+    label: fallbackLabel,
     provider: 'fallback',
     coordinateOnly: true,
   };
+  logReverseGeocodeOutcome({
+    correlationId,
+    provider: result.provider,
+    latencyMs: Date.now() - startedAtMs,
+    degraded: result.coordinateOnly === true,
+    labelLength: result.label.length,
+  });
+  if (!result.coordinateOnly && hasRequiredAddressFields(result)) {
+    setReverseHistory(lat, lng, result, Date.now());
+  }
+  return result;
 }

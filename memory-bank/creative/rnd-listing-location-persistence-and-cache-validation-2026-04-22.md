@@ -63,6 +63,21 @@ Rationale: он дает самый практичный баланс скоро
 
 If inconclusive: выполнить короткий spike на 2 экранах (`CreateListing submit`, `Details map open`) с telemetry compare до/после snapshot-read policy.
 
+## Addendum (2026-04-22) — clarified flow scope
+
+- В `CreateListing` оставляем только 2 метода из `location-kit`:
+  - reverse: `resolveAddressFromLatLng` (`lat/lng -> address`)
+  - forward: `fetchForwardGeocodeFirst` (`address -> lat/lng`)
+- Перед отправкой на backend всегда прогоняем `validateListingCoordinateAddressMatch` для `addressLabel + lat/lng + district/street/house/city/country/postal`.
+- Для `Home` и `HomeSearch` принимаем policy: сохранять `locationSnapshot` для **всех** объявлений (не выборочно), чтобы `Details -> Показать на карте` читало только persisted/cache данные без runtime geocode в hot path.
+- Если snapshot уже есть и проходит валидацию — переиспользуем; если неполный — сохраняем координаты и доступные адресные поля, а полную нормализацию добираем в create/edit или backend re-validation.
+
+### Mapping to current `location-kit`
+
+- Экспорт reverse/forward методов уже есть в `satib/core/location-kit/index.ts`.
+- Локальный cache-store (`locationCacheStore`) уже поддерживает необходимые поля snapshot (`lat/lng`, `addressLabel`, `countryCode`, `districtName`, `cityName`, `street`, `houseNumber`, `postalCode`).
+- Валидатор согласован с flow publish (`validateListingCoordinateAddressMatch`) и покрывает ключевые ошибки (`missing_coordinates`, `missing_required_fields`, `house_mismatch`).
+
 ## Impact on RFC / ADR
 - Feeds into RFC: будущий RFC по `listing location snapshot` для create/edit + listings feed contracts.
 - Creates/updates ADR: рекомендуется новый ADR о `listing-level location snapshot as SoT`.

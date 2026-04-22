@@ -1,6 +1,7 @@
 import * as Location from 'expo-location';
 
 import { clearOsmReverseCacheForTests } from '../resolve/osmReverseCache';
+import { clearReverseHistoryForTests } from '../resolve/pipeline/historyCache';
 import { resolveAddressFromLatLng } from '../resolve/reverseGeocodeChain';
 
 jest.mock('expo-location', () => ({
@@ -10,18 +11,30 @@ jest.mock('expo-location', () => ({
 describe('resolveAddressFromLatLng', () => {
   beforeEach(() => {
     clearOsmReverseCacheForTests();
+    clearReverseHistoryForTests();
     globalThis.fetch = jest.fn() as unknown as typeof fetch;
     (Location.reverseGeocodeAsync as jest.Mock).mockReset();
   });
 
   afterEach(() => {
     clearOsmReverseCacheForTests();
+    clearReverseHistoryForTests();
   });
 
-  it('uses OSM when display_name present', async () => {
+  it('uses OSM when display_name present and required fields complete', async () => {
     (globalThis.fetch as jest.Mock).mockResolvedValue({
       ok: true,
-      json: async () => ({ display_name: 'Osm Addr', address: { city: 'C' } }),
+      json: async () => ({
+        display_name: 'Osm Addr',
+        address: {
+          city: 'C',
+          city_district: 'D',
+          postcode: '100000',
+          road: 'Road',
+          house_number: '10',
+          country_code: 'uz',
+        },
+      }),
     });
     const r = await resolveAddressFromLatLng(41, 69, { acceptLanguage: 'ru' });
     expect(r.provider).toBe('osm');
@@ -33,10 +46,10 @@ describe('resolveAddressFromLatLng', () => {
     (Location.reverseGeocodeAsync as jest.Mock).mockResolvedValue([
       {
         city: 'ExpoCity',
-        district: null,
+        district: 'ExpoDistrict',
         street: 'S',
-        name: null,
-        postalCode: null,
+        name: '1',
+        postalCode: '100001',
         region: 'R',
         country: 'U',
         isoCountryCode: 'UZ',
@@ -83,5 +96,31 @@ describe('resolveAddressFromLatLng', () => {
     expect(r.provider).toBe('fallback');
     expect(globalThis.fetch).not.toHaveBeenCalled();
     expect(Location.reverseGeocodeAsync).not.toHaveBeenCalled();
+  });
+
+  it('uses history layer on repeated coordinates after successful complete resolution', async () => {
+    (Location.reverseGeocodeAsync as jest.Mock).mockResolvedValue([
+      {
+        city: 'ExpoCity',
+        district: 'ExpoDistrict',
+        street: 'ExpoStreet',
+        name: '7A',
+        postalCode: '100002',
+        region: 'ExpoRegion',
+        country: 'Uzbekistan',
+        isoCountryCode: 'UZ',
+      },
+    ]);
+    const first = await resolveAddressFromLatLng(50, 60, { acceptLanguage: 'ru' });
+    expect(first.provider).toBe('expo');
+
+    (Location.reverseGeocodeAsync as jest.Mock).mockClear();
+    (globalThis.fetch as jest.Mock).mockClear();
+
+    const second = await resolveAddressFromLatLng(50, 60, { acceptLanguage: 'ru' });
+    expect(second.provider).toBe('expo');
+    expect(second.label).toBe(first.label);
+    expect(Location.reverseGeocodeAsync).not.toHaveBeenCalled();
+    expect(globalThis.fetch).not.toHaveBeenCalled();
   });
 });

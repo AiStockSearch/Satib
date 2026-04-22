@@ -5,6 +5,7 @@ import { getOsmReverseCachedRow, setOsmReverseCacheRow } from './osmReverseCache
 
 export type OsmReverseGeocodeRow = {
   label: string;
+  countryCode: string;
   cityName: string;
   regionName: string;
   districtName: string;
@@ -31,6 +32,7 @@ type NominatimReverseJson = {
     footway?: string;
     path?: string;
     house_number?: string;
+    country_code?: string;
   };
 };
 
@@ -89,6 +91,7 @@ export async function fetchOsmReverseGeocode(
     const parsed = parseOsmAddressParts(data);
     const row: OsmReverseGeocodeRow = {
       label: normalized,
+      countryCode: normalizeWhitespaceAddress(data.address?.country_code ?? '').toUpperCase(),
       cityName: parsed.cityName,
       regionName: parsed.regionName,
       districtName: normalizeWhitespaceAddress(data.address?.city_district ?? data.address?.suburb ?? ''),
