@@ -13,6 +13,23 @@ import { chatRealtimeBus } from './chatRealtimeBus';
 const CHAT_SOCKET_NAMESPACE = '/ws/chat';
 const CHAT_SOCKET_IO_PATH = '/ws/chat/socket.io/';
 
+export function isSatibChatRealtimeEnabled(): boolean {
+  return String(process.env.EXPO_PUBLIC_SATIB_CHAT_REALTIME ?? '').trim() === '1';
+}
+
+/** Исходящее `chat:typing` (сервер ожидает payload с `chatId` / `typing`). */
+export function emitChatTypingIfConnected(payload: { chatId: string; typing: boolean }): void {
+  const s = socket;
+  if (!s?.connected) return;
+  const chatId = payload.chatId.trim();
+  if (!chatId) return;
+  try {
+    s.emit('chat:typing', { chatId, typing: payload.typing });
+  } catch (e) {
+    chatSocketLogger.debug('chat:typing.emit.failed', { message: e instanceof Error ? e.message : String(e) });
+  }
+}
+
 const chatSocketLogger = new ConsoleLogger({
   debugEnabled: __DEV__,
   prefix: '[chatSocket]',

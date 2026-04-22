@@ -6,7 +6,7 @@ import { io, type Socket } from 'socket.io-client';
 import { tokenManager } from '@/core/auth';
 
 import { chatRealtimeBus } from './chatRealtimeBus';
-import { stopChatSocket, syncChatSocketFromAppState } from './chatSocketService';
+import { emitChatTypingIfConnected, stopChatSocket, syncChatSocketFromAppState } from './chatSocketService';
 
 jest.mock('socket.io-client', () => ({ io: jest.fn() }));
 jest.mock('@/api/config', () => ({
@@ -105,6 +105,21 @@ describe('chatSocketService', () => {
 
     expect(spy).toHaveBeenCalled();
     spy.mockRestore();
+  });
+
+  it('emitChatTypingIfConnected emits chat:typing when socket is connected', () => {
+    const fake = createFakeSocket();
+    ioMock.mockReturnValue(fake);
+    const qc = new QueryClient();
+    syncChatSocketFromAppState({
+      queryClient: qc,
+      isSignedIn: true,
+      networkOnline: true,
+      enabled: true,
+    });
+    fake.connected = true;
+    emitChatTypingIfConnected({ chatId: '  room-9  ', typing: true });
+    expect(fake.emit).toHaveBeenCalledWith('chat:typing', { chatId: 'room-9', typing: true });
   });
 
   it('emits typing on chat:typing for matching chatId', () => {

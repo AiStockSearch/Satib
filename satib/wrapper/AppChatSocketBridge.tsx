@@ -2,7 +2,7 @@ import NetInfo, { type NetInfoState } from '@react-native-community/netinfo';
 import { useQueryClient } from '@tanstack/react-query';
 import React, { useEffect, useState } from 'react';
 
-import { syncChatSocketFromAppState } from '@/api/chats/chatSocketService';
+import { isSatibChatRealtimeEnabled, syncChatSocketFromAppState } from '@/api/chats/chatSocketService';
 import { useAuth } from '@/navigation/auth/AuthContext';
 
 function computeOnline(state: NetInfoState): boolean {
@@ -35,7 +35,7 @@ export function AppChatSocketBridge(): null {
   }, []);
 
   useEffect(() => {
-    const enabled = String(process.env.EXPO_PUBLIC_SATIB_CHAT_REALTIME ?? '').trim() === '1';
+    const enabled = isSatibChatRealtimeEnabled();
     syncChatSocketFromAppState({
       queryClient,
       isSignedIn,

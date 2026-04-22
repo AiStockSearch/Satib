@@ -18,6 +18,7 @@ import {
 } from '@/api/chats';
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
 import { chatRealtimeBus } from '@/api/chats/chatRealtimeBus';
+import { emitChatTypingIfConnected, isSatibChatRealtimeEnabled } from '@/api/chats/chatSocketService';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import type { ChatStackParamList } from '@/navigation/types';
 import { useAuth } from '@/navigation/auth/AuthContext';
@@ -35,6 +36,8 @@ import { buildChatSearchModalItems } from '../domain/buildChatSearchModalItems';
 const CHAT_SEARCH_ROW_CLEAR = '__clear__';
 const CHAT_SEARCH_ROW_NOMATCH = '__nomatch__';
 const MESSAGE_SEARCH_PREVIEW_MAX_LEN = 100;
+const OUTGOING_TYPING_DEBOUNCE_MS = 450;
+const OUTGOING_TYPING_IDLE_STOP_MS = 3000;
 
 const CHAT_DIALOG_MENU_IDS = {
   SEARCH_MESSAGES: 'search-messages',
@@ -117,15 +120,8 @@ export function useChatDialogController(): UseChatDialogControllerResult {
   );
   const scrollJumpNonceRef = useRef(0);
   const LIMIT = 50;
-
-  const { hideBottomTabs, showBottomTabs } = useBottomTabsVisibility();
-  useFocusEffect(
-    useCallback(() => {
-      hideBottomTabs();
-      setReadSyncNonce((n) => n + 1);
-      return () => showBottomTabs();
-    }, [hideBottomTabs, showBottomTabs])
-  );
+  const outgoingTypingDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const outgoingTypingIdleRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const { chatId, title, listingId: listingIdRaw, blockedByMe: blockedByMeParam } = route.params;
   const listingId = (listingIdRaw ?? '').trim();
@@ -134,6 +130,59 @@ export function useChatDialogController(): UseChatDialogControllerResult {
     return false;
   });
   const effectiveBlockedByMe = blockedByMeLocal;
+
+  const clearOutgoingTypingTimers = useCallback(() => {
+    if (outgoingTypingDebounceRef.current) {
+      clearTimeout(outgoingTypingDebounceRef.current);
+      outgoingTypingDebounceRef.current = null;
+    }
+    if (outgoingTypingIdleRef.current) {
+      clearTimeout(outgoingTypingIdleRef.current);
+      outgoingTypingIdleRef.current = null;
+    }
+  }, []);
+
+  const flushOutgoingTypingFalse = useCallback(() => {
+    clearOutgoingTypingTimers();
+    const id = String(chatId).trim();
+    if (!id || effectiveBlockedByMe) return;
+    emitChatTypingIfConnected({ chatId: id, typing: false });
+  }, [chatId, clearOutgoingTypingTimers, effectiveBlockedByMe]);
+
+  const onComposerDraftChange = useCallback(
+    (text: string) => {
+      setDraftMessage(text);
+      if (effectiveBlockedByMe || !String(chatId).trim()) return;
+      clearOutgoingTypingTimers();
+      if (!isSatibChatRealtimeEnabled()) return;
+      const id = String(chatId).trim();
+      if (!text.trim()) {
+        emitChatTypingIfConnected({ chatId: id, typing: false });
+        return;
+      }
+      outgoingTypingDebounceRef.current = setTimeout(() => {
+        outgoingTypingDebounceRef.current = null;
+        emitChatTypingIfConnected({ chatId: id, typing: true });
+      }, OUTGOING_TYPING_DEBOUNCE_MS);
+      outgoingTypingIdleRef.current = setTimeout(() => {
+        outgoingTypingIdleRef.current = null;
+        emitChatTypingIfConnected({ chatId: id, typing: false });
+      }, OUTGOING_TYPING_IDLE_STOP_MS);
+    },
+    [chatId, clearOutgoingTypingTimers, effectiveBlockedByMe],
+  );
+
+  const { hideBottomTabs, showBottomTabs } = useBottomTabsVisibility();
+  useFocusEffect(
+    useCallback(() => {
+      hideBottomTabs();
+      setReadSyncNonce((n) => n + 1);
+      return () => {
+        flushOutgoingTypingFalse();
+        showBottomTabs();
+      };
+    }, [flushOutgoingTypingFalse, hideBottomTabs, showBottomTabs]),
+  );
 
   useEffect(() => {
     const fromQuery = readChatBlockedByMe(qc, chatId);
@@ -267,6 +316,7 @@ export function useChatDialogController(): UseChatDialogControllerResult {
   const sendMutation = useMutation({
     mutationFn: (content: string) => chatsApi.sendMessage(chatId, content),
     onSuccess: () => {
+      flushOutgoingTypingFalse();
       void qc.invalidateQueries({ queryKey: ['chats', 'messages', chatId] });
       void qc.invalidateQueries({ queryKey: ['chats', 'list'] });
     },
@@ -418,10 +468,11 @@ export function useChatDialogController(): UseChatDialogControllerResult {
       onPressTitle: listingId ? onPressListingTitle : undefined,
       titlePressAccessibilityLabel: listingId ? i18n._(t`Открыть объявление`) : undefined,
       titlePressTestID: listingId ? 'chat-dialog-listing-title' : undefined,
-      onChangeDraftMessage: setDraftMessage,
+      onChangeDraftMessage: onComposerDraftChange,
       onPressSend: () => {
         const text = draftMessage.trim();
         if (!text || !chatId) return;
+        flushOutgoingTypingFalse();
         setDraftMessage('');
         sendMutation.mutate(text);
       },
@@ -430,7 +481,9 @@ export function useChatDialogController(): UseChatDialogControllerResult {
     [
       chatId,
       copy,
+      flushOutgoingTypingFalse,
       handleScrollToMessageRequestHandled,
+      onComposerDraftChange,
       listingId,
       onPressListingTitle,
       draftMessage,
