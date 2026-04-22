@@ -327,8 +327,13 @@ export function createChatsApi(deps: ChatsApiDeps = {}) {
     return resp.data;
   }
 
-  async function sendMessage(chatId: string, content: string): Promise<MessageDto> {
-    const tempId = generateIdempotencyKey();
+  async function sendMessage(
+    chatId: string,
+    content: string,
+    opts?: { tempId?: string },
+  ): Promise<MessageDto> {
+    const raw = opts?.tempId?.trim();
+    const tempId = raw && raw.length > 0 ? raw : generateIdempotencyKey();
     const payload: CreateMessageDto = { content, tempId };
     if (shouldLog)
       logger.info('chats.messages.send.request', redactFields({ chatId, contentLength: content.length, tempId }));

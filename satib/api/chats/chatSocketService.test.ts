@@ -6,7 +6,13 @@ import { io, type Socket } from 'socket.io-client';
 import { tokenManager } from '@/core/auth';
 
 import { chatRealtimeBus } from './chatRealtimeBus';
-import { emitChatTypingIfConnected, stopChatSocket, syncChatSocketFromAppState } from './chatSocketService';
+import {
+  emitChatReadIfConnected,
+  emitChatSendMessageIfConnected,
+  emitChatTypingIfConnected,
+  stopChatSocket,
+  syncChatSocketFromAppState,
+} from './chatSocketService';
 
 jest.mock('socket.io-client', () => ({ io: jest.fn() }));
 jest.mock('@/api/config', () => ({
@@ -105,6 +111,36 @@ describe('chatSocketService', () => {
 
     expect(spy).toHaveBeenCalled();
     spy.mockRestore();
+  });
+
+  it('emitChatReadIfConnected emits chat:read when connected', () => {
+    const fake = createFakeSocket();
+    ioMock.mockReturnValue(fake);
+    const qc = new QueryClient();
+    syncChatSocketFromAppState({
+      queryClient: qc,
+      isSignedIn: true,
+      networkOnline: true,
+      enabled: true,
+    });
+    fake.connected = true;
+    emitChatReadIfConnected({ chatId: ' c1 ', messageId: ' m1 ' });
+    expect(fake.emit).toHaveBeenCalledWith('chat:read', { chatId: 'c1', messageId: 'm1' });
+  });
+
+  it('emitChatSendMessageIfConnected emits chat:sendMessage when connected', () => {
+    const fake = createFakeSocket();
+    ioMock.mockReturnValue(fake);
+    const qc = new QueryClient();
+    syncChatSocketFromAppState({
+      queryClient: qc,
+      isSignedIn: true,
+      networkOnline: true,
+      enabled: true,
+    });
+    fake.connected = true;
+    emitChatSendMessageIfConnected({ chatId: 'c1', content: 'hi', tempId: 'tmp-uuid' });
+    expect(fake.emit).toHaveBeenCalledWith('chat:sendMessage', { chatId: 'c1', content: 'hi', tempId: 'tmp-uuid' });
   });
 
   it('emitChatTypingIfConnected emits chat:typing when socket is connected', () => {

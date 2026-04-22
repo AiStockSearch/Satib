@@ -30,6 +30,34 @@ export function emitChatTypingIfConnected(payload: { chatId: string; typing: boo
   }
 }
 
+/** Исходящее `chat:read` (дублирует PATCH read для realtime-контуров). */
+export function emitChatReadIfConnected(payload: { chatId: string; messageId: string }): void {
+  const s = socket;
+  if (!s?.connected) return;
+  const chatId = payload.chatId.trim();
+  const messageId = payload.messageId.trim();
+  if (!chatId || !messageId) return;
+  try {
+    s.emit('chat:read', { chatId, messageId });
+  } catch (e) {
+    chatSocketLogger.debug('chat:read.emit.failed', { message: e instanceof Error ? e.message : String(e) });
+  }
+}
+
+/** Исходящее `chat:sendMessage` — тот же `tempId`, что и у REST, для идемпотентности на сервере. */
+export function emitChatSendMessageIfConnected(payload: { chatId: string; content: string; tempId: string }): void {
+  const s = socket;
+  if (!s?.connected) return;
+  const chatId = payload.chatId.trim();
+  const tempId = payload.tempId.trim();
+  if (!chatId || !tempId) return;
+  try {
+    s.emit('chat:sendMessage', { chatId, content: payload.content, tempId });
+  } catch (e) {
+    chatSocketLogger.debug('chat:sendMessage.emit.failed', { message: e instanceof Error ? e.message : String(e) });
+  }
+}
+
 const chatSocketLogger = new ConsoleLogger({
   debugEnabled: __DEV__,
   prefix: '[chatSocket]',

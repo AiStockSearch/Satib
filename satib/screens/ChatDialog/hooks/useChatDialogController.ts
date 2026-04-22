@@ -18,7 +18,13 @@ import {
 } from '@/api/chats';
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
 import { chatRealtimeBus } from '@/api/chats/chatRealtimeBus';
-import { emitChatTypingIfConnected, isSatibChatRealtimeEnabled } from '@/api/chats/chatSocketService';
+import {
+  emitChatReadIfConnected,
+  emitChatSendMessageIfConnected,
+  emitChatTypingIfConnected,
+  isSatibChatRealtimeEnabled,
+} from '@/api/chats/chatSocketService';
+import { generateIdempotencyKey } from '@/utils/idempotencyKey';
 import { APP_ROUTER } from '@/constants/ROUTER';
 import type { ChatStackParamList } from '@/navigation/types';
 import { useAuth } from '@/navigation/auth/AuthContext';
@@ -302,11 +308,18 @@ export function useChatDialogController(): UseChatDialogControllerResult {
       return;
     }
     let cancelled = false;
+    const cid = String(chatId).trim();
     void (async () => {
-      await Promise.allSettled(incomingMessageIds.map((id) => chatsApi.markMessageRead(id)));
-      if (!cancelled) {
-        invalidateChatsOnRemoteUpdate(qc, chatId);
+      const results = await Promise.allSettled(incomingMessageIds.map((id) => chatsApi.markMessageRead(id)));
+      if (cancelled) return;
+      if (isSatibChatRealtimeEnabled() && cid) {
+        results.forEach((res, idx) => {
+          if (res.status === 'fulfilled' && res.value?.ok) {
+            emitChatReadIfConnected({ chatId: cid, messageId: incomingMessageIds[idx] });
+          }
+        });
       }
+      invalidateChatsOnRemoteUpdate(qc, chatId);
     })();
     return () => {
       cancelled = true;
@@ -314,7 +327,14 @@ export function useChatDialogController(): UseChatDialogControllerResult {
   }, [chatId, myUserId, messagesQuery.isSuccess, incomingMessagesFingerprint, readSyncNonce, qc]);
 
   const sendMutation = useMutation({
-    mutationFn: (content: string) => chatsApi.sendMessage(chatId, content),
+    mutationFn: async (content: string) => {
+      const tempId = generateIdempotencyKey();
+      const id = String(chatId).trim();
+      if (isSatibChatRealtimeEnabled() && id) {
+        emitChatSendMessageIfConnected({ chatId: id, content, tempId });
+      }
+      return chatsApi.sendMessage(chatId, content, { tempId });
+    },
     onSuccess: () => {
       flushOutgoingTypingFalse();
       void qc.invalidateQueries({ queryKey: ['chats', 'messages', chatId] });
