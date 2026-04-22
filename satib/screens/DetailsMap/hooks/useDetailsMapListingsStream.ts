@@ -129,6 +129,11 @@ export function useDetailsMapListingsStream(params: {
   error: string | null;
   currentItemId: string | null;
   streamItems: DetailsMapStreamItem[];
+  currentItem: DetailsMapStreamItem | null;
+  canGoPrev: boolean;
+  canGoNext: boolean;
+  goPrev: () => void;
+  goNext: () => void;
 } {
   const { source, query, initialItemId } = params;
   const streamMode = Boolean(source && query);
@@ -137,7 +142,7 @@ export function useDetailsMapListingsStream(params: {
   streamParamsRef.current = { source, query };
 
   const [streamItems, setStreamItems] = useState<DetailsMapStreamItem[]>([]);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedIdState] = useState<string | null>(null);
   const [isInitLoading, setIsInitLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -171,6 +176,34 @@ export function useDetailsMapListingsStream(params: {
   }, []);
 
   const rawPoints = useMemo(() => toRawMarkerPoints(streamItems), [streamItems]);
+  const selectableIds = useMemo(() => rawPoints.map((p) => p.id), [rawPoints]);
+
+  const normalizeSelectedId = useCallback(
+    (nextId: string | null, prevId: string | null): string | null => {
+      if (nextId == null) {
+        return null;
+      }
+      const normalized = String(nextId).trim();
+      if (!normalized) {
+        return null;
+      }
+      if (selectableIds.includes(normalized)) {
+        return normalized;
+      }
+      if (prevId && selectableIds.includes(prevId)) {
+        return prevId;
+      }
+      return selectableIds[0] ?? null;
+    },
+    [selectableIds]
+  );
+
+  const setSelectedId = useCallback(
+    (nextId: string | null) => {
+      setSelectedIdState((prevId) => normalizeSelectedId(nextId, prevId));
+    },
+    [normalizeSelectedId]
+  );
 
   const markers = useMemo((): DisplayMarkerPoint[] => {
     if (rawPoints.length === 0) {
@@ -193,7 +226,7 @@ export function useDetailsMapListingsStream(params: {
     setIsInitLoading(true);
     setError(null);
     setStreamItems([]);
-    setSelectedId(null);
+    setSelectedIdState(null);
 
     const run = async () => {
       const merged: DetailsMapStreamItem[] = [];
@@ -226,12 +259,12 @@ export function useDetailsMapListingsStream(params: {
       const initial = String(initialItemId ?? '').trim();
       if (raw.length > 0) {
         if (initial && raw.some((p) => p.id === initial)) {
-          setSelectedId(initial);
+          setSelectedIdState(initial);
         } else {
-          setSelectedId(raw[0]!.id);
+          setSelectedIdState(raw[0]!.id);
         }
       } else {
-        setSelectedId(null);
+        setSelectedIdState(null);
       }
       uiLogInfo('details_map.stream.init.loaded', {
         source,
@@ -260,6 +293,31 @@ export function useDetailsMapListingsStream(params: {
     };
   }, [fetchPage, streamMode, streamRequestKey]);
 
+  useEffect(() => {
+    setSelectedIdState((prevId) => normalizeSelectedId(prevId, prevId));
+  }, [normalizeSelectedId]);
+
+  const currentItem = useMemo(
+    () => streamItems.find((item) => item.id === selectedId) ?? null,
+    [selectedId, streamItems]
+  );
+
+  const selectedIndex = useMemo(() => selectableIds.indexOf(selectedId ?? ''), [selectableIds, selectedId]);
+  const canGoPrev = selectedIndex > 0;
+  const canGoNext = selectedIndex >= 0 && selectedIndex < selectableIds.length - 1;
+
+  const goPrev = useCallback(() => {
+    if (!canGoPrev) return;
+    const prevId = selectableIds[selectedIndex - 1] ?? null;
+    setSelectedId(prevId);
+  }, [canGoPrev, selectableIds, selectedIndex, setSelectedId]);
+
+  const goNext = useCallback(() => {
+    if (!canGoNext) return;
+    const nextId = selectableIds[selectedIndex + 1] ?? null;
+    setSelectedId(nextId);
+  }, [canGoNext, selectableIds, selectedIndex, setSelectedId]);
+
   return {
     markers,
     selectedId,
@@ -269,5 +327,10 @@ export function useDetailsMapListingsStream(params: {
     error,
     currentItemId: selectedId,
     streamItems,
+    currentItem,
+    canGoPrev,
+    canGoNext,
+    goPrev,
+    goNext,
   };
 }

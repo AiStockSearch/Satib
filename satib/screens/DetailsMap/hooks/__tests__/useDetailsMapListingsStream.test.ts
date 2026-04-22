@@ -88,6 +88,9 @@ describe('useDetailsMapListingsStream', () => {
     expect(result.current.markers).toHaveLength(2);
     expect(result.current.selectedId).toBe('first');
     expect(result.current.currentItemId).toBe('first');
+    expect(result.current.currentItem?.id).toBe('first');
+    expect(result.current.canGoPrev).toBe(false);
+    expect(result.current.canGoNext).toBe(true);
 
     const selected = result.current.markers.find((m) => m.id === 'first');
     const other = result.current.markers.find((m) => m.id === 'second');
@@ -150,6 +153,71 @@ describe('useDetailsMapListingsStream', () => {
     expect(
       mX!.displayLat !== 10 || mX!.displayLng !== 20
     ).toBe(true);
+  });
+
+  it('ignores invalid selected id and keeps previous valid selection', async () => {
+    mockSearchAds.mockResolvedValueOnce({
+      data: [adWithCoords('x', 10, 20), adWithCoords('y', 11, 21)],
+      hasMore: false,
+      nextCursor: null,
+    });
+
+    const { result } = renderHook(() =>
+      useDetailsMapListingsStream({
+        source: 'search',
+        query: { query: 'q', sortBy: 'views:desc' } as any,
+      })
+    );
+
+    await waitFor(() => expect(result.current.isInitLoading).toBe(false));
+    expect(result.current.selectedId).toBe('x');
+
+    act(() => {
+      result.current.setSelectedId('missing-id');
+    });
+
+    expect(result.current.selectedId).toBe('x');
+    expect(result.current.currentItem?.id).toBe('x');
+  });
+
+  it('supports legacy goPrev/goNext navigation based on stream order', async () => {
+    mockSearchAds.mockResolvedValueOnce({
+      data: [adWithCoords('a', 1, 2), adWithCoords('b', 3, 4), adWithCoords('c', 5, 6)],
+      hasMore: false,
+      nextCursor: null,
+    });
+
+    const { result } = renderHook(() =>
+      useDetailsMapListingsStream({
+        source: 'search',
+        query: { query: 'q', sortBy: 'views:desc' } as any,
+      })
+    );
+
+    await waitFor(() => expect(result.current.isInitLoading).toBe(false));
+    expect(result.current.selectedId).toBe('a');
+    expect(result.current.canGoPrev).toBe(false);
+    expect(result.current.canGoNext).toBe(true);
+
+    act(() => {
+      result.current.goNext();
+    });
+    expect(result.current.selectedId).toBe('b');
+    expect(result.current.currentItem?.id).toBe('b');
+    expect(result.current.canGoPrev).toBe(true);
+    expect(result.current.canGoNext).toBe(true);
+
+    act(() => {
+      result.current.goNext();
+    });
+    expect(result.current.selectedId).toBe('c');
+    expect(result.current.canGoNext).toBe(false);
+
+    act(() => {
+      result.current.goPrev();
+    });
+    expect(result.current.selectedId).toBe('b');
+    expect(result.current.currentItem?.id).toBe('b');
   });
 
   it('exposes a safe error message when searchAds rejects', async () => {
