@@ -1,10 +1,16 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { adsApi } from '@/api/ads';
 import { getHttpErrorDto, joinHttpErrorMessage } from '@/api/http/httpError';
 import { mapListingCardDisplay } from '@/domain/listingDisplay';
 import { uiLogInfo } from '@/core/logger';
 import type { AppStackParamList } from '@/navigation/types';
+
+import {
+  buildDisplayMarkers,
+  type DisplayMarkerPoint,
+  type RawMarkerPoint,
+} from './detailsMapMarkerJitter';
 
 type DetailsMapParams = AppStackParamList['DetailsMap'];
 type StreamSource = NonNullable<DetailsMapParams['source']>;
@@ -22,6 +28,9 @@ export type DetailsMapStreamItem = {
   latitude?: number;
   longitude?: number;
 };
+
+const INITIAL_PER_PAGE = 50;
+const MAX_STREAM_PAGES = 100;
 
 function mapAdToStreamItem(ad: any): DetailsMapStreamItem | null {
   const id = String(ad?.id ?? '').trim();
@@ -52,6 +61,7 @@ function mapAdToStreamItem(ad: any): DetailsMapStreamItem | null {
     addressInput: {
       addressRaw: ad?.addressRaw ?? ad?.locationSnapshot?.addressLabel ?? null,
       address: ad?.address ?? ad?.location_line ?? null,
+      locationLine: ad?.location_line ?? ad?.locationLine ?? null,
       city: ad?.city_name ?? ad?.locationSnapshot?.cityName ?? null,
       region: ad?.district_name ?? ad?.region_name ?? ad?.locationSnapshot?.districtName ?? null,
     },
@@ -70,16 +80,10 @@ function mapAdToStreamItem(ad: any): DetailsMapStreamItem | null {
 
   const urgentLabel = display.price.badges.includes('urgent') ? 'Срочно' : ad?.isPinned ? 'Топ' : undefined;
   const rawLatitude = Number(
-    ad?.locationSnapshot?.latitude ??
-      ad?.latitude ??
-      ad?.lat ??
-      NaN
+    ad?.locationSnapshot?.latitude ?? ad?.latitude ?? ad?.lat ?? NaN
   );
   const rawLongitude = Number(
-    ad?.locationSnapshot?.longitude ??
-      ad?.longitude ??
-      ad?.lng ??
-      NaN
+    ad?.locationSnapshot?.longitude ?? ad?.longitude ?? ad?.lng ?? NaN
   );
   const latitude = Number.isFinite(rawLatitude) && rawLatitude !== 0 ? rawLatitude : undefined;
   const longitude = Number.isFinite(rawLongitude) && rawLongitude !== 0 ? rawLongitude : undefined;
@@ -103,91 +107,148 @@ function mapAdToStreamItem(ad: any): DetailsMapStreamItem | null {
   };
 }
 
+function toRawMarkerPoints(items: readonly DetailsMapStreamItem[]): RawMarkerPoint[] {
+  const out: RawMarkerPoint[] = [];
+  for (const it of items) {
+    if (it.latitude == null || it.longitude == null) continue;
+    out.push({ id: it.id, baseLat: it.latitude, baseLng: it.longitude });
+  }
+  return out;
+}
+
 export function useDetailsMapListingsStream(params: {
   source?: StreamSource;
   query?: StreamQuery;
   initialItemId?: string;
-}) {
+}): {
+  markers: DisplayMarkerPoint[];
+  selectedId: string | null;
+  setSelectedId: (id: string | null) => void;
+  streamMode: boolean;
+  isInitLoading: boolean;
+  error: string | null;
+  currentItemId: string | null;
+  streamItems: DetailsMapStreamItem[];
+} {
   const { source, query, initialItemId } = params;
   const streamMode = Boolean(source && query);
 
-  const [items, setItems] = useState<DetailsMapStreamItem[]>([]);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [leftPage, setLeftPage] = useState(1);
-  const [rightPage, setRightPage] = useState(1);
-  const [hasForwardData, setHasForwardData] = useState(true);
+  const streamParamsRef = useRef({ source, query });
+  streamParamsRef.current = { source, query };
+
+  const [streamItems, setStreamItems] = useState<DetailsMapStreamItem[]>([]);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [isInitLoading, setIsInitLoading] = useState(false);
-  const [isStepLoading, setIsStepLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchPage = useCallback(
-    async (page: number, perPage: number) => {
-      if (!source || !query) return null;
-      const cursor = String(Math.max(1, page));
-      if (source === 'search') {
-        const q = query as any;
-        return adsApi.searchAds({
-          query: String(q.query ?? '').trim() || undefined,
-          sortBy: q.sortBy ?? 'views:desc',
-          cursor,
-          limit: perPage,
-          categoryId: String(q.categoryId ?? '').trim() || undefined,
-          location: String(q.region ?? '').trim() || undefined,
-          minPrice: typeof q.minPrice === 'number' ? q.minPrice : undefined,
-          maxPrice: typeof q.maxPrice === 'number' ? q.maxPrice : undefined,
-          ...(q.dynamicAttributes ?? {}),
-          displayCurrency: String(q.displayCurrency ?? '').trim() || undefined,
-        });
-      }
-      const q = query as any;
+  const fetchPage = useCallback(async (page: number, perPage: number) => {
+    const { source: s, query: q0 } = streamParamsRef.current;
+    if (!s || !q0) return null;
+    const cursor = String(Math.max(1, page));
+    if (s === 'search') {
+      const q = q0 as any;
       return adsApi.searchAds({
-        ...(q.listFilterParams ?? {}),
+        query: String(q.query ?? '').trim() || undefined,
         sortBy: q.sortBy ?? 'views:desc',
         cursor,
         limit: perPage,
         categoryId: String(q.categoryId ?? '').trim() || undefined,
+        location: String(q.region ?? '').trim() || undefined,
+        minPrice: typeof q.minPrice === 'number' ? q.minPrice : undefined,
+        maxPrice: typeof q.maxPrice === 'number' ? q.maxPrice : undefined,
+        ...(q.dynamicAttributes ?? {}),
+        displayCurrency: String(q.displayCurrency ?? '').trim() || undefined,
       });
-    },
-    [query, source]
+    }
+    const q = q0 as any;
+    return adsApi.searchAds({
+      ...(q.listFilterParams ?? {}),
+      sortBy: q.sortBy ?? 'views:desc',
+      cursor,
+      limit: perPage,
+      categoryId: String(q.categoryId ?? '').trim() || undefined,
+    });
+  }, []);
+
+  const rawPoints = useMemo(() => toRawMarkerPoints(streamItems), [streamItems]);
+
+  const markers = useMemo((): DisplayMarkerPoint[] => {
+    if (rawPoints.length === 0) {
+      return [];
+    }
+    const jitterFor = selectedId ?? rawPoints[0]!.id;
+    return buildDisplayMarkers(rawPoints, jitterFor);
+  }, [rawPoints, selectedId]);
+
+  const streamRequestKey = useMemo(
+    () => JSON.stringify({ s: source ?? null, q: query ?? null, initialItemId: initialItemId ?? null }),
+    [source, query, initialItemId]
   );
 
   useEffect(() => {
-    if (!streamMode) return;
+    if (!streamMode) {
+      return;
+    }
     let cancelled = false;
     setIsInitLoading(true);
     setError(null);
-    setItems([]);
-    setActiveIndex(0);
-    setLeftPage(1);
-    setRightPage(1);
-    setHasForwardData(true);
+    setStreamItems([]);
+    setSelectedId(null);
 
-    void fetchPage(1, 3)
-      .then((resp) => {
-        if (cancelled || !resp) return;
-        const mapped = (resp.data ?? []).map(mapAdToStreamItem).filter(Boolean) as DetailsMapStreamItem[];
-        uiLogInfo('details_map.stream.init.loaded', {
-          source,
-          page: 1,
-          perPage: 3,
-          count: mapped.length,
-          ids: mapped.map((x) => x.id),
-        });
-        setItems(mapped);
-        const initialIdx = mapped.findIndex((x) => x.id === initialItemId);
-        const safeInitialIndex = initialIdx >= 0 ? initialIdx : Math.min(1, Math.max(0, mapped.length - 1));
-        setActiveIndex(safeInitialIndex);
-        setLeftPage(1);
-        setRightPage(Math.max(1, mapped.length));
-        // Some backend responses set `hasMore: false` on page=1 even when next items exist.
-        // Treat a full initial window as forward-capable, then verify on step-by-step requests.
-        setHasForwardData(
-          resp.hasMore === true || Boolean(resp.nextCursor) || mapped.length >= 3
-        );
-      })
+    const run = async () => {
+      const merged: DetailsMapStreamItem[] = [];
+      let page = 1;
+      for (let n = 0; n < MAX_STREAM_PAGES; n += 1) {
+        if (cancelled) return;
+        const resp = await fetchPage(page, INITIAL_PER_PAGE);
+        if (cancelled || !resp) {
+          return;
+        }
+        const batch = (resp.data ?? [])
+          .map(mapAdToStreamItem)
+          .filter(Boolean) as DetailsMapStreamItem[];
+        merged.push(...batch);
+        if (batch.length === 0) {
+          break;
+        }
+        const hasMoreFromApi =
+          Boolean(resp.hasMore) || Boolean(typeof resp.nextCursor === 'string' && resp.nextCursor.length > 0);
+        if (!hasMoreFromApi) {
+          break;
+        }
+        page += 1;
+      }
+      if (cancelled) {
+        return;
+      }
+      setStreamItems(merged);
+      const raw = toRawMarkerPoints(merged);
+      const initial = String(initialItemId ?? '').trim();
+      if (raw.length > 0) {
+        if (initial && raw.some((p) => p.id === initial)) {
+          setSelectedId(initial);
+        } else {
+          setSelectedId(raw[0]!.id);
+        }
+      } else {
+        setSelectedId(null);
+      }
+      uiLogInfo('details_map.stream.init.loaded', {
+        source,
+        pages: 'cursor_stream',
+        count: merged.length,
+        withCoords: raw.length,
+        ids: merged.map((x) => x.id),
+      });
+    };
+
+    void run()
       .catch((err: unknown) => {
         if (cancelled) return;
-        setError(joinHttpErrorMessage(getHttpErrorDto(err)?.message) || 'Не удалось загрузить объявления на карте');
+        setError(
+          joinHttpErrorMessage(getHttpErrorDto(err)?.message) ||
+            'Не удалось загрузить объявления на карте'
+        );
       })
       .finally(() => {
         if (cancelled) return;
@@ -197,114 +258,16 @@ export function useDetailsMapListingsStream(params: {
     return () => {
       cancelled = true;
     };
-  }, [fetchPage, initialItemId, streamMode]);
-
-  const goNext = useCallback(() => {
-    if (!streamMode || isStepLoading) return;
-    if (!hasForwardData) return;
-    const targetPage = rightPage + 1;
-    uiLogInfo('details_map.stream.next.request', {
-      leftPage,
-      rightPage,
-      targetPage,
-      currentIds: items.map((x) => x.id),
-    });
-    setIsStepLoading(true);
-    setError(null);
-    void fetchPage(targetPage, 1)
-      .then((resp) => {
-        const incoming = (resp?.data ?? []).map(mapAdToStreamItem).filter(Boolean) as DetailsMapStreamItem[];
-        if (incoming.length === 0) {
-          setHasForwardData(false);
-          return;
-        }
-        const candidate = incoming[0];
-        setItems((prev) => {
-          const nextWindow = prev.length >= 3 ? [prev[1], prev[2], candidate] : [...prev, candidate];
-          uiLogInfo('details_map.stream.next.applied', {
-            targetPage,
-            candidateId: candidate.id,
-            nextIds: nextWindow.map((x) => x.id),
-          });
-          return nextWindow;
-        });
-        setLeftPage((prev) => prev + (items.length >= 3 ? 1 : 0));
-        setRightPage(targetPage);
-        setActiveIndex((prev) => {
-          const nextLen = items.length >= 3 ? 3 : items.length + 1;
-          return nextLen >= 2 ? 1 : 0;
-        });
-        // Keep moving forward while server confirms more pages or still returns one-item steps.
-        setHasForwardData(
-          resp?.hasMore === true || Boolean(resp?.nextCursor) || incoming.length > 0
-        );
-      })
-      .catch((err: unknown) => {
-        setError(joinHttpErrorMessage(getHttpErrorDto(err)?.message) || 'Не удалось загрузить следующий элемент');
-      })
-      .finally(() => {
-        setIsStepLoading(false);
-      });
-  }, [fetchPage, hasForwardData, isStepLoading, items, rightPage, streamMode]);
-
-  const goPrev = useCallback(() => {
-    if (!streamMode || isStepLoading) return;
-    if (leftPage <= 1) return;
-    const targetPage = leftPage - 1;
-    uiLogInfo('details_map.stream.prev.request', {
-      leftPage,
-      rightPage,
-      targetPage,
-      currentIds: items.map((x) => x.id),
-    });
-    setIsStepLoading(true);
-    setError(null);
-    void fetchPage(targetPage, 1)
-      .then((resp) => {
-        const incoming = (resp?.data ?? []).map(mapAdToStreamItem).filter(Boolean) as DetailsMapStreamItem[];
-        if (incoming.length === 0) return;
-        const candidate = incoming[0];
-        setItems((prev) => {
-          const nextWindow = prev.length >= 3 ? [candidate, prev[0], prev[1]] : [candidate, ...prev];
-          uiLogInfo('details_map.stream.prev.applied', {
-            targetPage,
-            candidateId: candidate.id,
-            nextIds: nextWindow.map((x) => x.id),
-          });
-          return nextWindow;
-        });
-        setLeftPage(targetPage);
-        setRightPage((prev) => (items.length >= 3 ? prev - 1 : prev));
-        setActiveIndex((prev) => {
-          const nextLen = items.length >= 3 ? 3 : items.length + 1;
-          return nextLen >= 2 ? 1 : 0;
-        });
-      })
-      .catch((err: unknown) => {
-        setError(joinHttpErrorMessage(getHttpErrorDto(err)?.message) || 'Не удалось загрузить предыдущий элемент');
-      })
-      .finally(() => {
-        setIsStepLoading(false);
-      });
-  }, [fetchPage, isStepLoading, items.length, leftPage, streamMode]);
-
-  const windowItems = useMemo(() => {
-    return items;
-  }, [items]);
-
-  const currentItem = items[activeIndex] ?? null;
+  }, [fetchPage, streamMode, streamRequestKey]);
 
   return {
+    markers,
+    selectedId,
+    setSelectedId,
     streamMode,
-    currentItem,
-    windowItems,
-    centerIndex: activeIndex,
     isInitLoading,
-    isNextLoading: isStepLoading,
     error,
-    canGoPrev: leftPage > 1,
-    canGoNext: hasForwardData,
-    goPrev,
-    goNext,
+    currentItemId: selectedId,
+    streamItems,
   };
 }
