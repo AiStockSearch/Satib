@@ -1,15 +1,16 @@
-import React, { useCallback, useMemo } from 'react';
-import { Text, View } from 'react-native';
-import { RectButton } from 'react-native-gesture-handler';
 import { useTheme } from '@shopify/restyle';
+import { useCallback, useMemo } from 'react';
+import { Keyboard, Text, View } from 'react-native';
+import { RectButton } from 'react-native-gesture-handler';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { CtaButton } from '@/components/Molecules/CtaButton';
 import { ModalAppHeader } from '@/components/Molecules/Modal';
 import { ModalTextField } from '@/components/Molecules/ModalTextField';
-import { CtaButton } from '@/components/Molecules/CtaButton';
 import { Typography } from '@/components/Typography';
+import { colors as colorsConstants } from '@/constants/Colors';
 import type { AppRestyleTheme } from '@/theme';
-import { ModalWrapper } from '@/wrapper/Modal';
-
+import { s, vs } from '@/utils/scale';
 import { createCreateReviewModalStyles } from './CreateReviewModal.styles';
 import type { CreateReviewModalScreenProps } from './CreateReviewModal.types';
 
@@ -32,16 +33,24 @@ export function CreateReviewModalScreen({
   onSubmit,
 }: CreateReviewModalScreenProps) {
   const theme = useTheme<AppRestyleTheme>();
+  const insets=useSafeAreaInsets()
   const styles = useMemo(() => createCreateReviewModalStyles(theme.colors), [theme.colors]);
   const canSubmit = rating >= 1 && rating <= 5 && comment.trim().length > 0 && !submitLoading;
 
   const handleSubmit = useCallback(() => {
     if (!canSubmit) return;
+    Keyboard.dismiss();
     onSubmit();
   }, [canSubmit, onSubmit]);
 
+  if (!visible) return null;
+
   return (
-    <ModalWrapper visible={visible} onClose={onClose} bottomSheet>
+    <View style={{ 
+      paddingTop:insets.top+vs(16),
+      paddingBottom:insets.bottom+vs(16),
+      paddingHorizontal:s(16),
+      flex: 1, backgroundColor: colorsConstants.mainColor.background, position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 10000 }}>
       <View style={styles.card}>
         <ModalAppHeader
           title={title}
@@ -99,6 +108,6 @@ export function CreateReviewModalScreen({
           variant='primarySolid'
         />
       </View>
-    </ModalWrapper>
+    </View>
   );
 }

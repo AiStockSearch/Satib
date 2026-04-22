@@ -315,10 +315,13 @@ export function useReviewsHubFlow({
     },
     onError: (err: unknown) => {
       if (axios.isAxiosError(err) && err.response?.status === 409) {
+        hideCreateReviewModal();
+        setCreateReviewComment('');
+        setCreateReviewRating(5);
         setFeedbackModal({
           iconType: 'info',
           title: i18n._(t`Уже есть отзыв`),
-          description: i18n._(t`Вы уже оставляли отзыв к этому объявлению.`),
+          description: i18n._(t`Вы уже оставили отзыв по этому объявлению.`),
           buttonLabel: i18n._(t`Понятно`),
         });
         return;

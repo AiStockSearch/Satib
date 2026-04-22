@@ -72,6 +72,7 @@ export {
   LISTING_WIZARD_STEP_COUNT,
 } from './model/listingWizardReducer';
 export { defaultListingWizardCurrencyForMarket } from './model/listingWizardState';
+export { hasListingWizardDraftProgress } from './model/listingWizardState';
 export type {
   ListingWizardCategorySegment,
   ListingWizardCharacteristicValue,

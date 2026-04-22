@@ -1,6 +1,7 @@
 import type { NavigatorScreenParams } from '@react-navigation/native';
 
 import type { AdListItemDto } from '@/api/ads/ads.types';
+import type { AdLocationSnapshotDto } from '@/api/ads/ads.types';
 import type { PaidServicesStackParamList } from '@/screens/PaidServices/flow/PaidServicesFlowParamList';
 
 export type PlaceholderFeatureKey =
@@ -81,6 +82,8 @@ export type CategoryFiltersMapPickerRouteParams = {
   hideCoordinateFields?: boolean;
   /** true — скрыть только поле адреса (координаты остаются), если форма видна. */
   hideAddressField?: boolean;
+  /** true — скрыть кнопку выбора режима (поиск по адресу/пин/моё местоположение). */
+  hideTopBarFilter?: boolean;
 };
 
 /** Экраны стека «Дом» (HomeRouteStack): фильтры и map picker живут только здесь. */
@@ -145,12 +148,26 @@ export type AppStackParamList = {
   Details: {
     itemId: string;
     title?: string;
+    locationSnapshot?: AdLocationSnapshotDto;
     mapPickerBrowseResult?: MapPickerBrowseResult;
     /**
      * Bridge v1: локализованный fallback цены/лейбла из карточки списка.
      * Нужен, потому что `AdDetailsResponseDto` пока не содержит `isFree/isExchange/isNegotiable`.
      */
     priceHint?: { kind: 'fixed' | 'free' | 'exchange' | 'negotiable' | 'unknown'; text: string };
+  };
+  DetailsMap: {
+    itemId: string;
+    title?: string;
+    latitude: number;
+    longitude: number;
+    address: string;
+    priceLabel?: string;
+    urgentLabel?: string;
+    imageUris?: string[];
+    characteristicsLine?: string;
+    sellerPhone?: string;
+    existingChatId?: string;
   };
   Notifications: undefined;
   NotificationsSettings: undefined;

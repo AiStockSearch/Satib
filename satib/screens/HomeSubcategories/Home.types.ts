@@ -1,6 +1,7 @@
 import type { ImageSourcePropType } from 'react-native';
 
 import type { PromoteAdServiceCodeDto } from '@/api/ads';
+import type { AdLocationSnapshotDto } from '@/api/ads/ads.types';
 
 export type HomeSectionItem = {
   id: string;
@@ -25,6 +26,7 @@ export type HomeSectionItem = {
   images?: ImageSourcePropType[];
   addressText?: string;
   promotionToneKey?: 'active' | 'caution' | 'neutral' | 'success';
+  locationSnapshot?: AdLocationSnapshotDto;
 };
 
 export function homeSectionRowKey(item: HomeSectionItem): string {

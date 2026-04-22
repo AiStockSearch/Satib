@@ -42,16 +42,31 @@ const EMPTY_LOCATION: ListingWizardLocation = {
 describe('useListingWizardStep1', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    mockedReverseGeocodeAsync.mockReset();
+    mockedReverseGeocodeAsync.mockImplementation(async () => {
+      throw new Error('no geocode in unit tests');
+    });
     (LocationKit.fetchForwardGeocodeFirst as jest.Mock).mockReset();
     (LocationKit.fetchForwardGeocodeFirst as jest.Mock).mockResolvedValue(null);
     LocationKit.clearOsmReverseCacheForTests();
+    LocationKit.clearReverseHistoryForTests();
     if (typeof global.fetch !== 'function') {
       (global as unknown as { fetch: typeof fetch }).fetch = jest.fn() as unknown as typeof fetch;
     }
     getFetchMock().mockResolvedValue({
       ok: true,
-      json: async () => ({ display_name: 'Москва, Московский Кремль, Большая Никольская улица' }),
+      json: async () => ({
+        display_name: 'Москва, Московский Кремль, Большая Никольская улица',
+        address: {
+          city: 'Москва',
+          state: 'Москва',
+        },
+      }),
     } as Response);
+  });
+
+  afterEach(() => {
+    LocationKit.clearReverseHistoryForTests();
   });
 
   it('initializes searchQuery from draft addressLabel', () => {
@@ -251,6 +266,8 @@ describe('useListingWizardStep1', () => {
         addressLabel: 'Москва, Московский Кремль, Большая Никольская улица',
         latitude: 41.5,
         longitude: 69.2,
+        cityName: 'Москва',
+        regionName: 'Москва',
         street: undefined,
         houseNumber: undefined,
         apartment: undefined,
@@ -354,6 +371,52 @@ describe('useListingWizardStep1', () => {
         apartment: undefined,
         postalCode: '109012',
         districtName: 'Тверской район',
+      },
+    });
+  });
+
+  it('does not copy street text into houseNumber when expo returns duplicated street in name', async () => {
+    getFetchMock().mockResolvedValue({
+      ok: false,
+      json: async () => ({}),
+    } as Response);
+    mockedReverseGeocodeAsync.mockResolvedValue([
+      {
+        city: 'Москва',
+        district: 'Район Арбат',
+        street: 'Староваганьковский переулок',
+        name: 'Староваганьковский переулок',
+        postalCode: '119019',
+        region: 'Москва',
+        country: 'Россия',
+        isoCountryCode: 'RU',
+      } as ExpoLocation.LocationGeocodedAddress,
+    ]);
+
+    const dispatch = jest.fn();
+    const { result } = renderHook(() => useListingWizardStep1(EMPTY_LOCATION, dispatch));
+
+    act(() => {
+      result.current.onMapPickCoordinate(55.749933, 37.612387);
+    });
+
+    await waitFor(() => {
+      expect(dispatch).toHaveBeenCalledTimes(2);
+    });
+
+    expect(dispatch).toHaveBeenNthCalledWith(2, {
+      type: 'DRAFT_SET_LOCATION',
+      location: {
+        addressLabel: 'Москва, Район Арбат, Староваганьковский переулок, 119019, Москва, Россия',
+        latitude: 55.749933,
+        longitude: 37.612387,
+        cityName: 'Москва',
+        regionName: 'Москва',
+        street: 'Староваганьковский переулок',
+        houseNumber: undefined,
+        apartment: undefined,
+        postalCode: '119019',
+        districtName: 'Район Арбат',
       },
     });
   });
@@ -547,7 +610,7 @@ describe('useListingWizardStep1', () => {
         location: expect.objectContaining({
           latitude: 55.75,
           longitude: 37.62,
-          addressLabel: 'Москва, Тверская улица, 1',
+          addressLabel: '1, Тверская, Москва',
           street: 'Тверская',
         }),
       }),
@@ -642,6 +705,104 @@ describe('useListingWizardStep1', () => {
           longitude: 55.96,
           street: 'улица Ленина',
           houseNumber: '25',
+        }),
+      }),
+    );
+  });
+
+  it('submitManualAddressToMap retries with fallback queries when first query has no hit', async () => {
+    (LocationKit.fetchForwardGeocodeFirst as jest.Mock)
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce({
+        latitude: 55.75,
+        longitude: 37.62,
+        displayName: 'Москва, Тверская, 1',
+      });
+
+    const dispatch = jest.fn();
+    const { result } = renderHook(() => useListingWizardStep1(EMPTY_LOCATION, dispatch));
+
+    let ok = false;
+    await act(async () => {
+      ok = await result.current.submitManualAddressToMap({
+        regionName: 'Москва',
+        cityName: 'Москва',
+        districtName: 'Тверской район',
+        postalCode: '103073',
+        street: 'Тверская',
+        houseNumber: '1',
+        apartment: '',
+      });
+    });
+
+    expect(ok).toBe(true);
+    expect(LocationKit.fetchForwardGeocodeFirst).toHaveBeenCalledTimes(2);
+    expect((LocationKit.fetchForwardGeocodeFirst as jest.Mock).mock.calls[0][0]).toBe(
+      'Тверская, 1, Москва, Москва, 103073',
+    );
+    expect((LocationKit.fetchForwardGeocodeFirst as jest.Mock).mock.calls[1][0]).toBe(
+      'Тверская, 1, Москва, Москва',
+    );
+  });
+
+  it('submitManualAddressToMap excludes non-numeric house fragment from forward query', async () => {
+    (LocationKit.fetchForwardGeocodeFirst as jest.Mock).mockResolvedValue(null);
+
+    const dispatch = jest.fn();
+    const { result } = renderHook(() => useListingWizardStep1(EMPTY_LOCATION, dispatch));
+
+    await act(async () => {
+      await result.current.submitManualAddressToMap({
+        regionName: 'Москва',
+        cityName: 'Москва',
+        districtName: 'Тверской район',
+        postalCode: '103073',
+        street: 'Троицкий мост',
+        houseNumber: 'Александровс',
+        apartment: '',
+      });
+    });
+
+    expect(LocationKit.fetchForwardGeocodeFirst).toHaveBeenCalled();
+    expect((LocationKit.fetchForwardGeocodeFirst as jest.Mock).mock.calls[0][0]).toBe(
+      'Троицкий мост, Москва, Москва, 103073',
+    );
+  });
+
+  it('submitManualAddressToMap accepts partial house match when building is omitted in hit', async () => {
+    (LocationKit.fetchForwardGeocodeFirst as jest.Mock).mockResolvedValue({
+      latitude: 55.757,
+      longitude: 37.611,
+      displayName: 'Россия, Москва, Никитский переулок, дом 7',
+      street: 'Никитский переулок',
+      houseNumber: '7',
+      cityName: 'Москва',
+      regionName: 'Москва',
+    });
+    const dispatch = jest.fn();
+    const { result } = renderHook(() => useListingWizardStep1(EMPTY_LOCATION, dispatch));
+
+    let ok = false;
+    await act(async () => {
+      ok = await result.current.submitManualAddressToMap({
+        regionName: 'Москва',
+        cityName: 'Москва',
+        districtName: 'Тверской район',
+        postalCode: '125375',
+        street: 'Никитский переулок',
+        houseNumber: '7 с2',
+        apartment: '',
+      });
+    });
+
+    expect(ok).toBe(true);
+    expect(dispatch).toHaveBeenCalledWith(
+      expect.objectContaining({
+        type: 'DRAFT_SET_LOCATION',
+        location: expect.objectContaining({
+          latitude: 55.757,
+          longitude: 37.611,
+          street: 'Никитский переулок',
         }),
       }),
     );

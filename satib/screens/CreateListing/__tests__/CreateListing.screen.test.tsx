@@ -274,6 +274,8 @@ function setup(override: Partial<CreateListingViewProps> = {}) {
       },
     },
     onPressHeaderBack: jest.fn(),
+    onPressHeaderHome: jest.fn(),
+    headerHomeAccessibilityLabel: 'Home',
     onPressPrimaryCta: jest.fn(),
     onPressSecondaryCta: jest.fn(),
     ctaVm: buildCtaVm(),
@@ -397,19 +399,23 @@ describe('CreateListingView', () => {
 
   it('invokes header back and footer handlers', () => {
     const onPressHeaderBack = jest.fn();
+    const onPressHeaderHome = jest.fn();
     const onPressPrimaryCta = jest.fn();
     const onPressSecondaryCta = jest.fn();
     const { getByTestId } = setup({
       stepIndex: 1,
       ctaVm: buildCtaVm({ showSecondary: true }),
       onPressHeaderBack,
+      onPressHeaderHome,
       onPressPrimaryCta,
       onPressSecondaryCta,
     });
     fireEvent.press(getByTestId('listing-wizard-header-back'));
+    fireEvent.press(getByTestId('listing-wizard-header-home'));
     fireEvent.press(getByTestId('listing-wizard-cta-back'));
     fireEvent.press(getByTestId('listing-wizard-cta-next'));
     expect(onPressHeaderBack).toHaveBeenCalledTimes(1);
+    expect(onPressHeaderHome).toHaveBeenCalledTimes(1);
     expect(onPressSecondaryCta).toHaveBeenCalledTimes(1);
     expect(onPressPrimaryCta).toHaveBeenCalledTimes(1);
   });

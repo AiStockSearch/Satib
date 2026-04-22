@@ -24,6 +24,7 @@ import type { HomeSectionItem } from '@/screens/Home/Home.types';
 import { mapDynamicAttributesToSummary } from '@/screens/CategoryFilters/domain/mapDynamicAttributesToSummary';
 import { removeFilterTagWithGroups } from '@/screens/_shared/filterSummaryTags/removeFilterTagWithGroups';
 import { resolveListingToolbarState } from '@/screens/_shared/listingToolbar/listingToolbarState';
+import { isRealEstateCategoryContext } from '@/screens/_shared/listingToolbar/isRealEstateCategoryContext';
 import type { AppRestyleTheme } from '@/theme';
 import { uiLogInfo } from '@/core/logger/uiLog';
 
@@ -481,6 +482,7 @@ export function HomeSearchConnectedScreen({ route, navigation }: Props) {
           itemId: item.id,
           title: item.title,
           price: { priceKind: item.priceKind ?? null, priceText: item.priceText ?? null },
+          locationSnapshot: item.locationSnapshot,
         })
       );
     },
@@ -504,6 +506,24 @@ export function HomeSearchConnectedScreen({ route, navigation }: Props) {
     resetSortId: '__home-search-sort-reset__',
     appliedFiltersCount,
   });
+  const shouldShowOnMap = React.useMemo(
+    () =>
+      isRealEstateCategoryContext({
+        categoryId: searchCategoryId,
+        labels: [initialCategoryLabel, filterSummaryTags.find((tag) => tag.kind === 'category')?.label],
+      }),
+    [filterSummaryTags, initialCategoryLabel, searchCategoryId]
+  );
+  const onPressShowOnMap = React.useCallback(() => {
+    const locationLabel = searchRegion.trim();
+    const cityLabel = locationLabel.includes(',') ? locationLabel.split(',')[0]?.trim() : locationLabel;
+    appNavigation.navigate(APP_ROUTER.CategoryFiltersMapPicker, {
+      source: 'webview',
+      initialAddress: locationLabel || undefined,
+      cityLabel: cityLabel || undefined,
+      activeFiltersCount: toolbarState.filtersBadgeVisible ? appliedFiltersCount : undefined,
+    });
+  }, [appNavigation, appliedFiltersCount, searchRegion, toolbarState.filtersBadgeVisible]);
   const isInitialState = !hasSubmittedNonEmptyQuery && !hasStructuralSearch;
 
   return (
@@ -528,6 +548,9 @@ export function HomeSearchConnectedScreen({ route, navigation }: Props) {
         onSubmitQuery={onSubmitQuery}
         onPressSort={onPressSort}
         onPressFilters={onPressFilters}
+        showOnMap={shouldShowOnMap}
+        showOnMapLabel={i18n._(t`Показать на карте`)}
+        onPressShowOnMap={onPressShowOnMap}
         onRemoveFilterTag={onRemoveFilterTag}
         sortActive={toolbarState.sortActive}
         filtersBadgeVisible={toolbarState.filtersBadgeVisible}

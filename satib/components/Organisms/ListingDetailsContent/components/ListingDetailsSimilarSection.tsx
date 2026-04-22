@@ -113,22 +113,30 @@ const SimilarCard = memo(function SimilarCard({
 type Props = {
   similarTitle: string;
   emptyMessage: string;
+  loadMoreLabel: string;
   similarItems: SimilarListingModel[];
   onPressSimilarItem: (id: string) => void;
   onToggleSimilarFavorite?: (id: string) => void;
   similarFavoriteAddA11yLabel?: string;
   similarFavoriteRemoveA11yLabel?: string;
+  canLoadMore?: boolean;
+  isLoadingMore?: boolean;
+  onLoadMore?: () => void;
   readOnly?: boolean;
 };
 
 const ListingDetailsSimilarSectionBase = memo(function ListingDetailsSimilarSection({
   similarTitle,
   emptyMessage,
+  loadMoreLabel,
   similarItems,
   onPressSimilarItem,
   onToggleSimilarFavorite,
   similarFavoriteAddA11yLabel,
   similarFavoriteRemoveA11yLabel,
+  canLoadMore,
+  isLoadingMore,
+  onLoadMore,
   readOnly,
 }: Props) {
   const safeSimilarItems = similarItems ?? [];
@@ -185,6 +193,19 @@ const ListingDetailsSimilarSectionBase = memo(function ListingDetailsSimilarSect
           color: colorsConstants.footerLink.text,
           fontSize: s(12),
         },
+        loadMoreButton: {
+          marginTop: vs(10),
+          borderRadius: s(10),
+          paddingVertical: vs(10),
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundColor: colorsConstants.footerLink.background,
+        },
+        loadMoreText: {
+          color: colorsConstants.mainColor.text,
+          fontSize: s(14),
+          lineHeight: vs(16),
+        },
       }),
     [theme]
   );
@@ -208,22 +229,36 @@ const ListingDetailsSimilarSectionBase = memo(function ListingDetailsSimilarSect
           <Typography style={styles.emptyStateText}>{emptyMessage}</Typography>
         </View>
       ) : (
-        <View style={styles.similarGrid}>
-          {safeSimilarItems.map((item) => (
-            <SimilarCard
-              key={item.id}
-              item={item}
-              onPress={onPressSimilarItem}
-              sx={cardSx}
-              readOnly={readOnly}
-              onToggleFavorite={onToggleSimilarFavorite}
-              favoriteAddA11yLabel={similarFavoriteAddA11yLabel}
-              favoriteRemoveA11yLabel={similarFavoriteRemoveA11yLabel}
-              likedTint={likedTint}
-              outlineTint={outlineTint}
-            />
-          ))}
-        </View>
+        <>
+          <View style={styles.similarGrid}>
+            {safeSimilarItems.map((item) => (
+              <SimilarCard
+                key={item.id}
+                item={item}
+                onPress={onPressSimilarItem}
+                sx={cardSx}
+                readOnly={readOnly}
+                onToggleFavorite={onToggleSimilarFavorite}
+                favoriteAddA11yLabel={similarFavoriteAddA11yLabel}
+                favoriteRemoveA11yLabel={similarFavoriteRemoveA11yLabel}
+                likedTint={likedTint}
+                outlineTint={outlineTint}
+              />
+            ))}
+          </View>
+          {canLoadMore && !readOnly && onLoadMore ? (
+            <Pressable
+              style={styles.loadMoreButton}
+              onPress={onLoadMore}
+              disabled={Boolean(isLoadingMore)}
+              testID='details-similar-load-more'
+            >
+              <Typography weight='medium' style={styles.loadMoreText}>
+                {isLoadingMore ? '...' : loadMoreLabel}
+              </Typography>
+            </Pressable>
+          ) : null}
+        </>
       )}
     </View>
   );

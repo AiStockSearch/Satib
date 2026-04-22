@@ -54,7 +54,17 @@ export function mergeAdDetailsResponse(data: AdDetailsResponseDto, requestedId: 
     views?: number;
     publicListingNumber?: string;
     photos?: Array<{ id: string; url: string }> | null;
-    user?: { user?: { id?: string; name?: string | null; phone?: string | null; totalReviews?: number | null; rating?: number | null } | null; avatarUrl?: string | null } | null;
+    user?: {
+      user?: {
+        id?: string;
+        name?: string | null;
+        phone?: string | null;
+        totalReviews?: number | null;
+        rating?: number | null;
+      } | null;
+      phone?: string | null;
+      avatarUrl?: string | null;
+    } | null;
     price?: number | null;
     currency?: string | null;
     region_name?: string | null;
@@ -96,7 +106,7 @@ export function mergeAdDetailsResponse(data: AdDetailsResponseDto, requestedId: 
     reviewsUrl: s?.reviewsUrl ?? null,
     lastSeenText: s?.lastSeenText ?? '',
     replySpeedText: s?.replySpeedText ?? '',
-    phone: s?.phone ?? null,
+    phone: s?.phone ?? legacyUser?.phone ?? x.user?.phone ?? null,
   };
 
   const images =

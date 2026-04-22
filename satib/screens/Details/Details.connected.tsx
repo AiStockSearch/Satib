@@ -1,6 +1,6 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { memo, useCallback, useMemo, useRef, useState } from 'react';
-import { Alert } from 'react-native';
+import { Alert, Linking } from 'react-native';
 import { useLingui } from '@lingui/react';
 import { CommonActions } from '@react-navigation/native';
 
@@ -13,7 +13,6 @@ import { createAuthGate } from '@/navigation/auth/authGate';
 import { useListingShare } from '@/hooks/useListingShare';
 import { ReviewActionsModal, ReviewReportModal, StatusModal } from '@/components/Modal';
 import type { AppStackParamList } from '@/navigation/types';
-import { navigateToCategoryFiltersMapPickerBrowse } from '@/navigation/navigate/navigateToCategoryFiltersMapPickerBrowse';
 import { navigateToNestedChatDialog } from '@/navigation/navigate/navigateToNestedChatDialog';
 import { navigateToNestedReviews } from '@/navigation/navigate/navigateToNestedReviews';
 import { uiLogInfo } from '@/core/logger';
@@ -78,7 +77,7 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
     listingReportReasons,
   } = useDetailsCustomText();
   const reportFlow = useDetailsReportComplaintFlow(safeItemId, listingReportReasons, {
-    fallbackError: hooksCopy.listingHandlers.chatOpenErrorMessage,
+    fallbackError: hooksCopy.reportComplaint.fallbackSubmitError,
     noReasonsError: i18n._('Выберите причину жалобы'),
     reasonsHeaderPrefix: i18n._('Причины:'),
   });
@@ -91,11 +90,21 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
     itemId: safeItemId,
     title,
     mapBrowseResult,
+    locationSnapshot: route.params.locationSnapshot,
     priceHint,
     sellerReviewsForms: hooksCopy.sellerReviewsForms,
     onFavoriteToggleError,
   });
-  const { vm, vmForView, isFavorite, onPressFavorite, detailsQuery } = screenData;
+  const {
+    vm,
+    vmForView,
+    isFavorite,
+    onPressFavorite,
+    detailsQuery,
+    canLoadMoreSimilar,
+    isLoadingMoreSimilar,
+    onLoadMoreSimilar,
+  } = screenData;
 
   const { state: famousState } = useFamous();
   const { toggleFavoriteFromSimilarRow, togglePinnedWithRemoteSync } = useFavoriteCommands();
@@ -192,13 +201,13 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
 
   const [blockedSendActionPending, setBlockedSendActionPending] = useState(false);
   const resolvedSellerPhone = useMemo(() => {
-    const directSellerPhone = (detailsQuery.data?.seller?.phone ?? '').trim();
-    if (directSellerPhone.length > 0) return directSellerPhone;
     const legacySellerPhone = (
       (detailsQuery.data as { user?: { user?: { phone?: string | null } } } | undefined)?.user?.user
         ?.phone ?? ''
     ).trim();
-    return legacySellerPhone.length > 0 ? legacySellerPhone : undefined;
+    if (legacySellerPhone.length > 0) return legacySellerPhone;
+    const directSellerPhone = (detailsQuery.data?.seller?.phone ?? '').trim();
+    return directSellerPhone.length > 0 ? directSellerPhone : undefined;
   }, [detailsQuery.data]);
 
   const askSeller = useDetailsAskSellerFlow({
@@ -299,24 +308,65 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
     [isSignedIn, navigation]
   );
 
-  const onOpenMapPickerBrowse = useCallback(
+  const onOpenMapPreview = useCallback(
     (args: {
       lat: number;
       lng: number;
-      initialAddress?: string;
-      browseReturnItemId: string;
-      browseReturnTitle: string;
+      address: string;
+      priceLabel?: string;
+      itemId: string;
+      title: string;
+      urgentLabel?: string;
+      imageUris?: string[];
+      characteristicsLine?: string;
+      sellerPhone?: string;
+      existingChatId?: string;
     }) => {
-      navigateToCategoryFiltersMapPickerBrowse(navigation, {
-        source: 'webview',
-        initialLat: args.lat,
-        initialLng: args.lng,
-        initialAddress: args.initialAddress,
-        browseReturnItemId: args.browseReturnItemId,
-        browseReturnTitle: args.browseReturnTitle,
+      uiLogInfo('details.map_preview.route.open', {
+        itemId: args.itemId,
+        latitude: args.lat,
+        longitude: args.lng,
+        hasAddress: Boolean(args.address?.trim()),
+        hasImages: Boolean(args.imageUris?.length),
+        hasUrgentLabel: Boolean(args.urgentLabel?.trim()),
+      });
+      navigation.navigate(APP_ROUTER.DetailsMap, {
+        itemId: args.itemId,
+        title: args.title,
+        latitude: args.lat,
+        longitude: args.lng,
+        address: args.address,
+        priceLabel: args.priceLabel,
+        urgentLabel: args.urgentLabel,
+        imageUris: args.imageUris,
+        characteristicsLine: args.characteristicsLine,
+        sellerPhone: args.sellerPhone,
+        existingChatId: args.existingChatId,
       });
     },
     [navigation]
+  );
+
+  const mapCardCharacteristicsLine = useMemo(() => {
+    const values = (vmForView.characteristics ?? [])
+      .map((it) => String(it.value ?? '').trim())
+      .filter((v) => v.length > 0)
+      .slice(0, 3);
+    return values.join(' · ');
+  }, [vmForView.characteristics]);
+
+  const mapCardUrgentLabel = useMemo(() => {
+    const matched = (vmForView.statusTags ?? []).find((tag) => /сроч/i.test(String(tag)));
+    return matched ? String(matched).trim() : undefined;
+  }, [vmForView.statusTags]);
+
+  const mapCardImageUris = useMemo(
+    () =>
+      (vmForView.images ?? [])
+        .map((image) => String(image.uri ?? '').trim())
+        .filter((uri) => uri.length > 0)
+        .slice(0, 5),
+    [vmForView.images]
   );
 
   const onOpenSellerReviews = useCallback(
@@ -341,7 +391,19 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
   }, [reportFlow.actions.onPressReport]);
 
   const onPressSellerStub = useCallback(() => {
-    Alert.alert(hooksCopy.sellerProfileStubTitle, hooksCopy.sellerProfileStubMessage);
+    if(resolvedSellerPhone)  {
+      const dialUrl = `tel:${resolvedSellerPhone}`;
+      void Linking.canOpenURL(dialUrl)
+        .then((supported) => {
+          if (!supported) {
+            // Alert.alert(hooksCopy.sellerProfileStubTitle, hooksCopy.sellerProfileStubMessage);
+            return;
+          }
+          return Linking.openURL(dialUrl);
+        })
+      return;
+    }
+    // Alert.alert(hooksCopy.sellerProfileStubTitle, hooksCopy.sellerProfileStubMessage);
   }, [hooksCopy.sellerProfileStubMessage, hooksCopy.sellerProfileStubTitle]);
 
   const onShowAlert = useCallback((title: string, message: string) => {
@@ -350,7 +412,7 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
 
   const handlers = useDetailsListingHandlers({
     itemId: safeItemId,
-    vm,
+    vm: vmForView,
     sellerPhone: resolvedSellerPhone,
     shareListing,
     toggleAllCharacteristics: ui.toggleAllCharacteristics,
@@ -359,7 +421,15 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
     onGoBack,
     onOpenSimilarItem,
     onOpenChatDialog,
-    onOpenMapPickerBrowse,
+    onOpenMapPreview: (args) =>
+      onOpenMapPreview({
+        ...args,
+        imageUris: mapCardImageUris,
+        urgentLabel: mapCardUrgentLabel,
+        characteristicsLine: mapCardCharacteristicsLine,
+        sellerPhone: resolvedSellerPhone,
+        existingChatId: existingChat.existingChatId ?? undefined,
+      }),
     onOpenSellerReviews,
     onOpenLeaveReview,
     onPressSeller: onPressSellerStub,
@@ -463,10 +533,17 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
         descriptionImagePreviewUri={ui.descriptionImagePreviewUri}
         onCloseDescriptionImagePreview={ui.onCloseDescriptionImagePreview}
         onPressDescriptionImage={ui.onPressDescriptionImage}
+        onPressHeroImage={ui.onPressHeroImage}
+        isHeroGalleryVisible={ui.isHeroGalleryVisible}
+        heroGalleryStartIndex={ui.heroGalleryStartIndex}
+        onCloseHeroGallery={ui.onCloseHeroGallery}
         onPressAllCharacteristics={handlers.onPressAllCharacteristics}
         onPressLeaveReview={handlers.onPressLeaveReview}
         onPressSimilarItem={handlers.onPressSimilarItem}
         onToggleSimilarFavorite={onToggleSimilarFavorite}
+        canLoadMoreSimilar={canLoadMoreSimilar}
+        isLoadingMoreSimilar={isLoadingMoreSimilar}
+        onLoadMoreSimilar={onLoadMoreSimilar}
         onSubmitQuestion={onSubmitQuestionGuarded}
         onActiveImageChange={ui.setActiveImageIndex}
         existingChatPreview={existingChatPreview}
@@ -519,7 +596,7 @@ export const DetailsScreen = memo(function DetailsScreen({ route, navigation }: 
       <StatusModal
         visible={reportFlow.state.reportSuccessVisible}
         title={i18n._('Спасибо')}
-        description={i18n._('Жалоба отправлена модераторам.')}
+        description={hooksCopy.reportComplaint.successDescription}
         buttonLabel={i18n._('ОК')}
         onClose={() => reportFlow.actions.setReportSuccessVisible(false)}
         iconType='success'

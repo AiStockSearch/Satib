@@ -25,6 +25,7 @@ export function navigateToCategoryFiltersMapPickerBrowse(
     ...params,
     browseOnly: true,
     hideCoordinateFields: true,
+    hideTopBarFilter: true,
   } as const;
 
   navigation.navigate(

@@ -36,10 +36,20 @@ export function hydrateListingWizardDraftFromAdListItem(
   const description = String(dto.description ?? '').trim();
   const categoryId = pickListingWizardCategoryLookupId(dto);
 
-  const lat = typeof dto.latitude === 'number' && Number.isFinite(dto.latitude) ? dto.latitude : null;
-  const lng = typeof dto.longitude === 'number' && Number.isFinite(dto.longitude) ? dto.longitude : null;
+  const lat =
+    typeof dto.locationSnapshot?.latitude === 'number' && Number.isFinite(dto.locationSnapshot.latitude)
+      ? dto.locationSnapshot.latitude
+      : typeof dto.latitude === 'number' && Number.isFinite(dto.latitude)
+        ? dto.latitude
+        : null;
+  const lng =
+    typeof dto.locationSnapshot?.longitude === 'number' && Number.isFinite(dto.locationSnapshot.longitude)
+      ? dto.locationSnapshot.longitude
+      : typeof dto.longitude === 'number' && Number.isFinite(dto.longitude)
+        ? dto.longitude
+        : null;
   const addressLabel =
-    String(dto.addressRaw ?? dto.address ?? '')
+    String(dto.locationSnapshot?.addressLabel ?? dto.addressRaw ?? dto.address ?? '')
       .trim()
       .replace(/\s+/g, ' ') ||
     [dto.city_name, dto.region_name].filter(Boolean).join(', ').trim();
@@ -98,6 +108,10 @@ export function hydrateListingWizardDraftFromAdListItem(
       longitude: lng,
       addressLabel,
       cityName: typeof dto.city_name === 'string' ? dto.city_name : undefined,
+      districtName: dto.locationSnapshot?.districtName,
+      street: dto.locationSnapshot?.street,
+      houseNumber: dto.locationSnapshot?.houseNumber,
+      postalCode: dto.locationSnapshot?.postalCode,
       regionName:
         typeof dto.region_name === 'string'
           ? dto.region_name

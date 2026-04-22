@@ -84,6 +84,7 @@ export type ListingDetailsUiCopy = {
   askChatIncomingUnreadStatus: string;
   askChatIncomingReadStatus: string;
   similarEmptyMessage: string;
+  similarLoadMoreLabel: string;
 };
 
 /** Опции отправки вопроса продавцу (экран Details). Сейчас не используются — чат открывается сразу после успешной отправки. */
@@ -145,6 +146,7 @@ export type ListingDetailsContentProps = {
   isDescriptionExpanded: boolean;
   onToggleDescription: () => void;
   onPressDescriptionImage: (uri: string) => void;
+  onPressHeroImage?: (index: number) => void;
   onPressEditDescription?: () => void;
   characteristics: ListingCharacteristicModel[];
   isAllCharacteristicsExpanded: boolean;
@@ -177,6 +179,9 @@ export type ListingDetailsContentProps = {
   onToggleSimilarFavorite?: (id: string) => void;
   similarFavoriteAddA11yLabel?: string;
   similarFavoriteRemoveA11yLabel?: string;
+  canLoadMoreSimilar?: boolean;
+  isLoadingMoreSimilar?: boolean;
+  onLoadMoreSimilar?: () => void;
   /** Если true — карточки похожих только для просмотра (без тапа) */
   similarReadOnly?: boolean;
   images: ListingImageModel[];

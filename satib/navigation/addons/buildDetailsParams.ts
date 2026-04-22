@@ -1,4 +1,5 @@
 import type { AppStackParamList } from '../types';
+import type { AdLocationSnapshotDto } from '@/api/ads/ads.types';
 
 type DetailsParams = AppStackParamList['Details'];
 
@@ -11,6 +12,7 @@ export function buildDetailsParamsFromCard(input: {
   itemId: string;
   title?: string;
   price?: DetailsPriceSource;
+  locationSnapshot?: AdLocationSnapshotDto;
 }): DetailsParams {
   const priceText = (input.price?.priceText ?? '').trim();
   const priceKind = (input.price?.priceKind ?? null) || null;
@@ -24,6 +26,7 @@ export function buildDetailsParamsFromCard(input: {
     itemId: input.itemId,
     title: input.title,
     priceHint,
+    ...(input.locationSnapshot ? { locationSnapshot: input.locationSnapshot } : {}),
   };
 }
 

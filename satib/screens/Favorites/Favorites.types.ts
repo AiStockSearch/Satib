@@ -1,5 +1,6 @@
 import type React from 'react';
 import type { SymbolView } from 'expo-symbols';
+import type { AdLocationSnapshotDto } from '@/api/ads/ads.types';
 
 export type SymbolViewName = React.ComponentProps<typeof SymbolView>['name'];
 
@@ -17,6 +18,7 @@ export type FavoriteCardVM = {
   badge?: string;
   promotionToneKey?: 'neutral' | 'active' | 'caution' | 'success';
   promotionCodes?: string[];
+  locationSnapshot?: AdLocationSnapshotDto;
   isLiked: boolean;
 };
 

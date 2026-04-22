@@ -9,6 +9,7 @@ import {
   SafeAboutScreen,
   SafeContactsScreen,
   SafeCreateListingFlowStack,
+  SafeDetailsMapScreen,
   SafeDetailsScreen,
   SafeFavoritesScreen,
   SafeNotificationsScreen,
@@ -35,6 +36,7 @@ export function AppNavigator() {
       <Stack.Screen name={APP_ROUTER.Profile} component={SettingsStack} options={options} />
       <Stack.Screen name={APP_ROUTER.Chats} component={ChatRouteStack} options={options} />
       <Stack.Screen name={APP_ROUTER.Details} component={SafeDetailsScreen} options={options} />
+      <Stack.Screen name={APP_ROUTER.DetailsMap} component={SafeDetailsMapScreen} options={options} />
       <Stack.Screen name={APP_ROUTER.Favorites} component={SafeFavoritesScreen} options={options} />
 
       <Stack.Screen name={APP_ROUTER.OurCompany} component={SafeOurCompanyScreen} options={options} />

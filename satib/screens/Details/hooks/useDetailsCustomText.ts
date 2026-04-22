@@ -103,8 +103,9 @@ export function useDetailsCustomText(): DetailsCustomTextResult {
       askChatIncomingReadStatus: i18n._(t`Прочитано`),
       askLeaveReviewLabel: i18n._(t`Пожаловаться`),
       similarEmptyMessage: i18n._(
-        t`Похожих объявлений пока нет — блок заполняется, когда бэкенд отдаёт список в ответе карточки.`
+        t`Пока нет рекомендаций — попробуйте открыть другие объявления.`
       ),
+      similarLoadMoreLabel: i18n._(t`Показать ещё`),
     }),
     [i18n, i18n.locale]
   );
@@ -133,6 +134,10 @@ export function useDetailsCustomText(): DetailsCustomTextResult {
         blockedSendPrimaryLabel: i18n._(t`ОК`),
         blockedSendSecondaryLabel: i18n._(t`Разблокировать и отправить`),
         blockedSendNoChatSecondaryLabel: i18n._(t`Перейти в чаты`),
+      },
+      reportComplaint: {
+        fallbackSubmitError: i18n._(t`Не удалось отправить жалобу. Попробуйте ещё раз.`),
+        successDescription: i18n._(t`Ваша жалоба успешно добавлена, проверяется модератором.`),
       },
       listingHandlers: {
         phoneUnavailableTitle: i18n._(t`Телефон недоступен`),

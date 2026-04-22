@@ -36,6 +36,8 @@ export type AppImageProps = Omit<ExpoImageProps, 'source' | 'style'> & {
   renderError?: () => React.ReactNode;
   renderFallback?: () => React.ReactNode;
   onStatusChange?: (status: AppImageStatus) => void;
+  onPress?: () => void;
+  carouselTapBehavior?: 'next' | 'none';
 };
 
 export const AppImage = forwardRef<React.ElementRef<typeof ExpoImage>, AppImageProps>(function AppImage(
@@ -54,6 +56,8 @@ export const AppImage = forwardRef<React.ElementRef<typeof ExpoImage>, AppImageP
     renderError,
     renderFallback,
     onStatusChange,
+    onPress,
+    carouselTapBehavior = 'next',
     onLoadStart,
     onLoad,
     onError,
@@ -140,10 +144,16 @@ export const AppImage = forwardRef<React.ElementRef<typeof ExpoImage>, AppImageP
     });
   }, [fade, hasCarousel, normalizedSources.length]);
 
+  const pressHandler = useMemo(() => {
+    if (onPress) return onPress;
+    if (hasCarousel && carouselTapBehavior === 'next') return onPressNext;
+    return undefined;
+  }, [carouselTapBehavior, hasCarousel, onPress, onPressNext]);
+
   return (
     <Pressable
-      onPress={hasCarousel ? onPressNext : undefined}
-      disabled={!hasCarousel}
+      onPress={pressHandler}
+      disabled={!pressHandler}
       style={[styles.container, { backgroundColor, borderRadius }, containerStyle]}
     >
       {resolvedSource ? (

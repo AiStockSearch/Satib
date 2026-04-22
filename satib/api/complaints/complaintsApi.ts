@@ -5,15 +5,14 @@ import { ConsoleLogger, redactFields } from '@/core/logger';
 export type ComplaintTypeDto = 'AD' | 'USER' | 'REVIEW';
 
 export type CreateComplaintDto = {
-  type: ComplaintTypeDto;
+  objectType: ComplaintTypeDto;
   objectId: string;
-  reason?: string;
-  text?: string;
+  reason: string;
 };
 
 export type ComplaintDto = {
   id: string;
-  type: ComplaintTypeDto;
+  objectType: ComplaintTypeDto;
   objectId: string;
   status?: string;
   complainantId?: string | null;
@@ -33,7 +32,10 @@ export function createComplaintsApi(deps: ComplaintsApiDeps = {}) {
 
   async function createComplaint(body: CreateComplaintDto): Promise<ComplaintDto> {
     if (shouldLog) {
-      logger.info('complaints.create.request', redactFields({ type: body.type, objectId: body.objectId, reasonLen: body.reason?.length, textLen: body.text?.length }));
+      logger.info(
+        'complaints.create.request',
+        redactFields({ objectType: body.objectType, objectId: body.objectId, reasonLen: body.reason.length })
+      );
     }
     const resp = await http.post<ComplaintDto>(getComplaintsCreatePath(), body);
     if (shouldLog) {

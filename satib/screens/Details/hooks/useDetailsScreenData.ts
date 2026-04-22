@@ -1,22 +1,25 @@
 import { useMemo } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { adsApi, favoritesApi } from '@/api/ads';
 import { usersApi } from '@/api/users';
 import { userByIdQueryKey } from '@/api/users/userQueryKeys';
 import type { MapPickerBrowseResult } from '@/navigation/types';
 import type { ReviewsCountWordForms } from '@/screens/Reviews/utils/formatReviewsCountLabel';
+import { formatListingPriceText } from '@/utils/formatPrice';
 
 import type { DetailsViewModel, UseDetailsScreenDataResult } from '../Details.types';
 import { mergeListingSellerWithUserProfile } from '../utils/mergeListingSellerWithUserProfile';
 import { emptyDetailsFallback, toDetailsViewModel } from '../utils/toDetailsViewModel';
 import { useHybridFavorite, type HybridFavoritePaymoSnapshot } from './useHybridFavorite';
-import { useResolvedListingAddress } from './useResolvedListingAddress';
+import type { AdLocationSnapshotDto } from '@/api/ads/ads.types';
+import { resolveAdSubtitle } from '@/screens/Home/domain';
 
 type Params = {
   itemId: string;
   title: string | undefined;
   mapBrowseResult: MapPickerBrowseResult | null;
+  locationSnapshot?: AdLocationSnapshotDto;
   priceHint?: { kind: 'fixed' | 'free' | 'exchange' | 'negotiable' | 'unknown'; text: string };
   sellerReviewsForms: ReviewsCountWordForms;
   onFavoriteToggleError?: () => void;
@@ -26,6 +29,7 @@ export function useDetailsScreenData({
   itemId,
   title,
   mapBrowseResult,
+  locationSnapshot,
   priceHint,
   sellerReviewsForms,
   onFavoriteToggleError,
@@ -46,6 +50,19 @@ export function useDetailsScreenData({
     queryKey: userByIdQueryKey(sellerIdForProfile),
     queryFn: () => usersApi.getUserById(sellerIdForProfile),
     enabled: detailsQuery.isSuccess && sellerIdForProfile.length > 0,
+    retry: 1,
+    staleTime: 60_000,
+  });
+
+  const fallbackRecommendationsQuery = useInfiniteQuery({
+    queryKey: ['ads', 'details', 'fallback-recommendations', itemId],
+    initialPageParam: undefined as string | undefined,
+    queryFn: ({ pageParam }) => adsApi.getAds({ limit: 12, cursor: pageParam }),
+    getNextPageParam: (lastPage) => {
+      if (lastPage.hasMore === false) return undefined;
+      return lastPage.nextCursor ?? undefined;
+    },
+    enabled: isItemIdReady && detailsQuery.isSuccess && (detailsQuery.data?.similarItems?.length ?? 0) === 0,
     retry: 1,
     staleTime: 60_000,
   });
@@ -79,21 +96,85 @@ export function useDetailsScreenData({
       : emptyDetailsFallback(itemId, title);
   }, [detailsQuery.data, itemId, priceHint?.text, sellerProfileQuery.data, sellerReviewsForms, title]);
 
-  const resolvedAddress = useResolvedListingAddress({ latitude: vm.latitude, longitude: vm.longitude });
+  const vmWithFallbackSimilarItems = useMemo<DetailsViewModel>(() => {
+    if (vm.similarItems.length > 0) return vm;
+    const fallbackRows = (fallbackRecommendationsQuery.data?.pages ?? [])
+      .flatMap((page) => page.data ?? [])
+      .filter((ad) => String(ad.id ?? '').trim().length > 0)
+      .filter((ad) => String(ad.id).trim() !== itemId.trim())
+      .map((ad) => {
+        const priceText = ad.isFree
+          ? 'Бесплатно'
+          : ad.isExchange
+            ? 'Обмен'
+            : ad.isNegotiable || ad.price == null
+              ? 'Договорная'
+              : formatListingPriceText(String(ad.price));
+        const imageUri =
+          (Array.isArray(ad.photos) ? String(ad.photos[0]?.url ?? '').trim() : '') ||
+          String(ad.previewUrl ?? '').trim();
+        return {
+          id: String(ad.id),
+          title: String(ad.title ?? '').trim(),
+          priceText,
+          locationText: resolveAdSubtitle(ad),
+          imageUri,
+          isFavorite: false,
+        };
+      })
+      .filter((item) => item.imageUri.length > 0);
+    if (fallbackRows.length === 0) return vm;
+    return {
+      ...vm,
+      similarItems: fallbackRows,
+    };
+  }, [fallbackRecommendationsQuery.data?.pages, itemId, vm]);
+
+  const canLoadMoreSimilar = useMemo(() => {
+    if (vm.similarItems.length > 0) return false;
+    return Boolean(fallbackRecommendationsQuery.hasNextPage);
+  }, [fallbackRecommendationsQuery.hasNextPage, vm.similarItems.length]);
+
+  const isLoadingMoreSimilar = useMemo(() => {
+    if (vm.similarItems.length > 0) return false;
+    return fallbackRecommendationsQuery.isFetchingNextPage;
+  }, [fallbackRecommendationsQuery.isFetchingNextPage, vm.similarItems.length]);
+
+  const onLoadMoreSimilar = useMemo(
+    () => () => {
+      if (!fallbackRecommendationsQuery.hasNextPage || fallbackRecommendationsQuery.isFetchingNextPage) return;
+      void fallbackRecommendationsQuery.fetchNextPage();
+    },
+    [
+      fallbackRecommendationsQuery.fetchNextPage,
+      fallbackRecommendationsQuery.hasNextPage,
+      fallbackRecommendationsQuery.isFetchingNextPage,
+    ]
+  );
 
   const vmForView = useMemo(() => {
     if (!mapBrowseResult) {
-      if (!resolvedAddress) return vm;
+      const snapshotAddress = String(locationSnapshot?.addressLabel ?? '').trim();
+      if (!snapshotAddress) return vmWithFallbackSimilarItems;
       return {
-        ...vm,
-        locationTitle: resolvedAddress,
+        ...vmWithFallbackSimilarItems,
+        locationTitle: snapshotAddress,
+        locationSubtitle: vmWithFallbackSimilarItems.locationSubtitle,
+        latitude: locationSnapshot?.latitude ?? vmWithFallbackSimilarItems.latitude,
+        longitude: locationSnapshot?.longitude ?? vmWithFallbackSimilarItems.longitude,
       };
     }
     return {
-      ...vm,
+      ...vmWithFallbackSimilarItems,
       locationTitle: `${mapBrowseResult.address} (${mapBrowseResult.lat.toFixed(4)}, ${mapBrowseResult.lng.toFixed(4)})`,
     };
-  }, [mapBrowseResult, resolvedAddress, vm]);
+  }, [
+    locationSnapshot?.addressLabel,
+    locationSnapshot?.latitude,
+    locationSnapshot?.longitude,
+    mapBrowseResult,
+    vmWithFallbackSimilarItems,
+  ]);
 
   const baseIsFavorite = favoriteQuery.data?.isFavorite ?? detailsQuery.data?.isFavorite ?? false;
 
@@ -129,6 +210,9 @@ export function useDetailsScreenData({
     favoriteQuery,
     vm,
     vmForView,
+    canLoadMoreSimilar,
+    isLoadingMoreSimilar,
+    onLoadMoreSimilar,
     isFavorite: favorite.isFavorite,
     onPressFavorite: favorite.onPressFavorite,
   };

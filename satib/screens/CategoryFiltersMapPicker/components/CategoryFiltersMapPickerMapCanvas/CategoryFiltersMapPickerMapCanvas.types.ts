@@ -65,4 +65,5 @@ export type CategoryFiltersMapPickerMapCanvasProps = {
   onTopBarSubmitQuery: () => void;
   onTopBarPressBack: () => void;
   onTopBarPressFilter: () => void;
+  hideTopBarFilterButton?: boolean;
 };

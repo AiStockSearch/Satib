@@ -10,7 +10,6 @@ import { PublishListingProgressModalScreen } from './components/PublishListingPr
 import { createCreateListingStyles } from './CreateListing.styles';
 import type { CreateListingViewProps } from './CreateListing.types';
 import { renderCreateListingStep } from './steps/renderCreateListingStep';
-import { colors as colorConstants } from '@/constants/Colors';
 
 export function CreateListingView({
   headerTitle,
@@ -20,6 +19,8 @@ export function CreateListingView({
   ctaVm,
   ctaPrimaryDisabled,
   onPressHeaderBack,
+  onPressHeaderHome,
+  headerHomeAccessibilityLabel,
   onPressPrimaryCta,
   onPressSecondaryCta,
   onPressPreviewCta,
@@ -51,18 +52,31 @@ export function CreateListingView({
   );
 
   const effectiveHeaderTitle = steps[stepIndex]?.title ?? headerTitle;
+  const headerRightActions = useMemo(
+    () => [
+      {
+        key: 'go-home',
+        accessibilityLabel: headerHomeAccessibilityLabel,
+        icon: stepIndex === 0 ? 'house.fill' : 'xmark',
+        onPress: onPressHeaderHome,
+        testID: 'listing-wizard-header-home',
+      },
+    ],
+    [headerHomeAccessibilityLabel, onPressHeaderHome, stepIndex],
+  );
 
   return (
     <>
     <View style={styles.root}>
       <AppHeader
         mode='title'
-        backgroundColor={colorConstants.mainColor.background}
-        actionGlyphTint={colorConstants.mainColor.text}
+        backgroundColor={theme.colors.headerListingCanvasBg}
+        actionGlyphTint={theme.colors.headerChromeGlyphOnPill}
         title={effectiveHeaderTitle}
         canGoBack
         goBack
         onPressBack={onPressHeaderBack}
+        rightActions={headerRightActions}
         backButtonTestID='listing-wizard-header-back'
         titleTestID='listing-wizard-header-title'
         testID='listing-wizard-screen-header'

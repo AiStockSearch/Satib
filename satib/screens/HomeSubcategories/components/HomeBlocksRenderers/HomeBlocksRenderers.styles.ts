@@ -1,7 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { vs } from 'react-native-size-matters';
 
-import { colors as colorsConstants } from '@/constants/Colors';
 import { s } from '@/utils/scale';
 
 export const homeBlocksRenderersStyles = StyleSheet.create({
@@ -33,28 +32,5 @@ export const homeBlocksRenderersStyles = StyleSheet.create({
   },
   featuredToolbarWrap: {
     marginHorizontal: s(10),
-  },
-  sortButtonWrap: {
-    position: 'relative',
-    flex: 1,
-  },
-  filtersButtonWrap: {
-    position: 'relative',
-    flex: 1,
-  },
-  filtersActiveDot: {
-    position: 'absolute',
-    width: s(8),
-    height: s(8),
-    borderRadius: s(4),
-    top: -s(2),
-    right: -s(2),
-    backgroundColor: colorsConstants.dangerPrimary.text,
-  },
-  featuredToolbar: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    gap: s(10),
-    marginVertical: vs(10),
   },
 });

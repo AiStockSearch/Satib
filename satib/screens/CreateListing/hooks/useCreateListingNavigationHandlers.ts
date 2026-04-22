@@ -40,6 +40,10 @@ export function useCreateListingNavigationHandlers(input: {
     navigateToHomeFeed(navigate);
   }, [navigate, onPublishReset, onWizardReset, setModerationModalVisible]);
 
-  return { onPressHeaderBack, onCloseModerationModal };
+  const onPressHeaderHome = useCallback(() => {
+    navigateToHomeFeed(navigate);
+  }, [navigate]);
+
+  return { onPressHeaderBack, onCloseModerationModal, onPressHeaderHome };
 }
 

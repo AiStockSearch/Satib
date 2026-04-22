@@ -37,7 +37,16 @@ describe('runListingAdPersistPhase', () => {
       categoryId: 'cat',
       priceAmount: '10',
       options: { ...initialListingWizardDraft.options, negotiable: false, exchangePossible: false },
-      location: { latitude: 1, longitude: 2, addressLabel: 'addr', cityName: 'Ташкент' },
+      location: {
+        latitude: 1,
+        longitude: 2,
+        addressLabel: 'ул. Навои, дом 10',
+        cityName: 'Ташкент',
+        districtName: 'Юнусабадский район',
+        street: 'Навои',
+        houseNumber: '10',
+        postalCode: '100000',
+      },
     } as any;
     const resolved = { region_code: 'tashkent', region_name_ru: 'Ташкент', country_code: 'UZ' };
     const resolveLocation = jest.fn(async () => resolved);
@@ -67,8 +76,12 @@ describe('runListingAdPersistPhase', () => {
       location: {
         latitude: 41,
         longitude: 69,
-        addressLabel: 'Addr',
+        addressLabel: 'ул. Абая, дом 7',
         cityName: 'Ташкент',
+        districtName: 'Шайхантахурский район',
+        street: 'Абая',
+        houseNumber: '7',
+        postalCode: '100011',
       },
       photoIds: [`${LISTING_REMOTE_PHOTO_ID_PREFIX}a`],
       mediaById: {},
@@ -94,7 +107,16 @@ describe('runListingAdPersistPhase', () => {
     const draft: ListingWizardDraft = {
       ...initialListingWizardDraft,
       categoryId: 'cat',
-      location: { latitude: 1, longitude: 2, addressLabel: 'addr', cityName: 'Ташкент' },
+      location: {
+        latitude: 1,
+        longitude: 2,
+        addressLabel: 'ул. Фирдавси, дом 15',
+        cityName: 'Ташкент',
+        districtName: 'Яшнабадский район',
+        street: 'Фирдавси',
+        houseNumber: '15',
+        postalCode: '100015',
+      },
     } as any;
     const err = new Error('net');
     const resolveLocation = jest.fn(async () => {
@@ -115,7 +137,16 @@ describe('runListingAdPersistPhase', () => {
   it('returns blocked when builder rejects draft', async () => {
     const draft: ListingWizardDraft = {
       ...initialListingWizardDraft,
-      location: { latitude: 1, longitude: 2, addressLabel: 'addr', cityName: 'Ташкент' },
+      location: {
+        latitude: 1,
+        longitude: 2,
+        addressLabel: 'ул. Мукими, дом 5',
+        cityName: 'Ташкент',
+        districtName: 'Яккасарайский район',
+        street: 'Мукими',
+        houseNumber: '5',
+        postalCode: '100100',
+      },
     } as any;
     const resolveLocation = jest.fn(async () => ({ region_code: 'tashkent', country_code: 'UZ' }));
 

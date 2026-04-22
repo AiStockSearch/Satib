@@ -39,6 +39,7 @@ export type HomeViewProps = {
   filtersBadgeVisible: boolean;
   onPressSortToolbar: () => void;
   onPressFiltersToolbar: () => void;
+  showOnMap?: boolean;
   onPressShowOnMap: () => void;
   /** Назад из экрана субкатегорий (верхняя кнопка в блоке). */
   onPressBack: () => void;

@@ -202,3 +202,22 @@ export function clampStepIndex(n: number): ListingWizardStepIndex {
   if (n > max) return max as ListingWizardStepIndex;
   return n as ListingWizardStepIndex;
 }
+
+export function hasListingWizardDraftProgress(draft: ListingWizardDraft): boolean {
+  if (String(draft.title ?? '').trim().length > 0) return true;
+  if (draft.categoryPath.length > 0) return true;
+  if (draft.categoryId != null || draft.subcategoryId != null) return true;
+  if (draft.location.latitude != null || draft.location.longitude != null) return true;
+  if (String(draft.location.addressLabel ?? '').trim().length > 0) return true;
+  if (Object.keys(draft.characteristics).length > 0) return true;
+  if (draft.photoIds.length > 0 || draft.videoIds.length > 0) return true;
+  if (Object.keys(draft.mediaById).length > 0) return true;
+  if (String(draft.description ?? '').trim().length > 0) return true;
+  if (String(draft.priceAmount ?? '').trim().length > 0) return true;
+  if (draft.options.exchangePossible || draft.options.deliveryAvailable || draft.options.negotiable) return true;
+  if (String(draft.contacts.name ?? '').trim().length > 0) return true;
+  if (String(draft.contacts.email ?? '').trim().length > 0) return true;
+  if (String(draft.contacts.phone.nationalDigits ?? '').trim().length > 0) return true;
+  if (String(draft.contactPhone ?? '').trim().length > 0) return true;
+  return false;
+}

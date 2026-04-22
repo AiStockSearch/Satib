@@ -114,6 +114,7 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
   const browseOnly = params.browseOnly === true;
   const hideCoordinateFields = params.hideCoordinateFields === true;
   const hideAddressField = params.hideAddressField === true;
+  const hideTopBarFilter = params.hideTopBarFilter === true;
   const useNativeMap = resolveUseNativeMap({
     source: params.source,
   });
@@ -770,6 +771,7 @@ export function CategoryFiltersMapPickerScreen({ navigation, route }: Props) {
       onTopBarSubmitQuery={onTopBarSubmitQuery}
       onTopBarPressBack={onTopBarPressBack}
       onTopBarPressFilters={() => setMapModeModalVisible(true)}
+      hideTopBarFilter={hideTopBarFilter}
       mapModeModalVisible={mapModeModalVisible}
       onCloseMapModeModal={() => setMapModeModalVisible(false)}
       onSelectMapMode={onSelectMapMode}

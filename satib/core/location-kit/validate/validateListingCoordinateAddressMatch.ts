@@ -45,7 +45,7 @@ export function validateListingCoordinateAddressMatch(
   options?: ValidateListingCoordinateAddressMatchOptions,
 ): ValidateListingCoordinateAddressMatchResult {
   const label = String(value.addressLabel ?? '').trim();
-  if (!label) {
+  if (!label && options?.requireFullAddress) {
     return { ok: false, errorKey: 'empty_label' };
   }
 
@@ -78,6 +78,11 @@ export function validateListingCoordinateAddressMatch(
   const houseFromLabel = extractHouseToken(label);
   if (houseFromLabel) {
     const house = String(value.houseNumber ?? '').trim().toLowerCase();
+    // В relaxed-режиме (publish flow) не блокируем публикацию по house-mismatch:
+    // у reverse/geocode нередко расходятся house tokens между строкой адреса и structured house.
+    if (!options?.requireFullAddress) {
+      return { ok: true };
+    }
     if (!house || house !== houseFromLabel) {
       return { ok: false, errorKey: 'house_mismatch' };
     }

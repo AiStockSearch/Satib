@@ -57,6 +57,7 @@ export const CategoryFiltersMapPickerMapCanvas = memo(function CategoryFiltersMa
   onTopBarSubmitQuery,
   onTopBarPressBack,
   onTopBarPressFilter,
+  hideTopBarFilterButton = false,
 }: CategoryFiltersMapPickerMapCanvasProps) {
   const theme = useTheme<AppRestyleTheme>();
   const mapEngineRef = useRef<CategoryFiltersMapPickerMapEngineRef | null>(null);
@@ -300,19 +301,21 @@ export const CategoryFiltersMapPickerMapCanvas = memo(function CategoryFiltersMa
             style={[styles.topBarInput, themed.topBarInput]}
           />
         </View>
-        <Pressable
-          testID='category-map-picker-top-filter'
-          accessibilityRole='button'
-          accessibilityLabel={topBarFilterAccessibilityLabel}
-          style={[styles.topBarFilterBtn, themed.topBarFilterBtn]}
-          onPress={onTopBarPressFilter}
-        >
-          <SymbolView
-            name={{ ios: 'line.3.horizontal.decrease', android: 'tune', web: 'tune' }}
-            size={18}
-            tintColor={theme.colors.mapPickerTextSecondary}
-          />
-        </Pressable>
+        {!hideTopBarFilterButton ? (
+          <Pressable
+            testID='category-map-picker-top-filter'
+            accessibilityRole='button'
+            accessibilityLabel={topBarFilterAccessibilityLabel}
+            style={[styles.topBarFilterBtn, themed.topBarFilterBtn]}
+            onPress={onTopBarPressFilter}
+          >
+            <SymbolView
+              name={{ ios: 'line.3.horizontal.decrease', android: 'tune', web: 'tune' }}
+              size={18}
+              tintColor={theme.colors.mapPickerTextSecondary}
+            />
+          </Pressable>
+        ) : null}
       </View>
       <View style={styles.mapControlsColumn}>
         <Pressable

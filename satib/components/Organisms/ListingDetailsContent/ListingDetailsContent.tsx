@@ -56,6 +56,7 @@ const ListingDetailsContentBase = memo(function ListingDetailsContent({
   isDescriptionExpanded,
   onToggleDescription,
   onPressDescriptionImage,
+  onPressHeroImage,
   onPressEditDescription,
   characteristics,
   isAllCharacteristicsExpanded,
@@ -82,6 +83,9 @@ const ListingDetailsContentBase = memo(function ListingDetailsContent({
   onToggleSimilarFavorite,
   similarFavoriteAddA11yLabel,
   similarFavoriteRemoveA11yLabel,
+  canLoadMoreSimilar,
+  isLoadingMoreSimilar,
+  onLoadMoreSimilar,
   similarReadOnly,
   images,
   sellerPhone,
@@ -123,7 +127,7 @@ const ListingDetailsContentBase = memo(function ListingDetailsContent({
               images={images}
               activeImageIndex={activeImageIndex}
               onActiveImageChange={onActiveImageChange}
-              onPressHeroImage={onPressDescriptionImage}
+              onPressHeroImage={onPressHeroImage}
               heroImageOpenPreviewA11yLabel={u.descriptionImageOpenPreviewA11yLabel}
             />
           );
@@ -254,11 +258,15 @@ const ListingDetailsContentBase = memo(function ListingDetailsContent({
             <ListingDetailsSimilarSection
               similarTitle={similarTitle}
               emptyMessage={u.similarEmptyMessage}
+              loadMoreLabel={u.similarLoadMoreLabel}
               similarItems={similarItems}
               onPressSimilarItem={onPressSimilarItem}
               onToggleSimilarFavorite={onToggleSimilarFavorite}
               similarFavoriteAddA11yLabel={similarFavoriteAddA11yLabel}
               similarFavoriteRemoveA11yLabel={similarFavoriteRemoveA11yLabel}
+              canLoadMore={canLoadMoreSimilar}
+              isLoadingMore={isLoadingMoreSimilar}
+              onLoadMore={onLoadMoreSimilar}
               readOnly={mode === 'previewEdit' ? true : similarReadOnly}
             />
           );
@@ -287,6 +295,7 @@ const ListingDetailsContentBase = memo(function ListingDetailsContent({
     onPressChat,
     showChatAction,
     onPressDescriptionImage,
+    onPressHeroImage,
     onPressEditCharacteristics,
     onPressEditDescription,
     onPressEditLocation,
@@ -300,6 +309,9 @@ const ListingDetailsContentBase = memo(function ListingDetailsContent({
     onToggleSimilarFavorite,
     similarFavoriteAddA11yLabel,
     similarFavoriteRemoveA11yLabel,
+    canLoadMoreSimilar,
+    isLoadingMoreSimilar,
+    onLoadMoreSimilar,
     onSubmitQuestion,
     showAskSection,
     onToggleDescription,

@@ -207,6 +207,7 @@ export function mapBackendToUiItem(dto: AdListItemDto, _sortKey: AdvertisementSo
     paidStatusCodes,
     photoUrls,
     thumbnailUrl,
+    locationSnapshot: dto.locationSnapshot,
     status: uiStatus,
     backendStatus:
       backendStatus === 'DRAFT' ||

@@ -5,6 +5,7 @@ import { Linking } from 'react-native';
 import { SATIB_LISTING_WEB_BASE_URL } from '@/constants/links';
 import { chatsApi } from '@/api/chats';
 import { getHttpErrorDto, joinHttpErrorMessage } from '@/api/http/httpError';
+import { uiLogInfo, uiLogWarn } from '@/core/logger';
 
 import type { DetailsViewModel } from '../Details.types';
 
@@ -30,12 +31,13 @@ type Params = {
   onGoBack: () => void;
   onOpenSimilarItem: (id: string) => void;
   onOpenChatDialog: (args: { chatId: string; title: string; listingId: string }) => void;
-  onOpenMapPickerBrowse: (args: {
+  onOpenMapPreview: (args: {
     lat: number;
     lng: number;
-    initialAddress?: string;
-    browseReturnItemId: string;
-    browseReturnTitle: string;
+    address: string;
+    priceLabel?: string;
+    itemId: string;
+    title: string;
   }) => void;
   onOpenSellerReviews: (args: { sellerId: string; sellerName: string; adId: string; adTitle: string }) => void;
   onOpenLeaveReview: (args: { sellerId: string; sellerName: string; adId: string; adTitle: string }) => void;
@@ -54,7 +56,7 @@ export function useDetailsListingHandlers({
   onGoBack,
   onOpenSimilarItem,
   onOpenChatDialog,
-  onOpenMapPickerBrowse,
+  onOpenMapPreview,
   onOpenSellerReviews,
   onOpenLeaveReview,
   onPressSeller,
@@ -87,7 +89,7 @@ export function useDetailsListingHandlers({
         return Linking.openURL(dialUrl);
       })
       .catch(() => {
-        onShowAlert(copy.phoneUnavailableTitle, copy.phoneUnavailableMessage);
+        onShowAlert(copy.phoneUnavailableTitle, phone ?? '');
       });
   }, [copy.phoneUnavailableMessage, copy.phoneUnavailableTitle, onShowAlert, sellerPhone]);
 
@@ -129,26 +131,49 @@ export function useDetailsListingHandlers({
   ]);
 
   const onPressOpenMap = useCallback(() => {
+    uiLogInfo('details.open_map.tap', {
+      itemId: vm.id,
+      hasLat: Number.isFinite(vm.latitude),
+      hasLng: Number.isFinite(vm.longitude),
+    });
     const hasCoords =
       Number.isFinite(vm.latitude) &&
       Number.isFinite(vm.longitude) &&
       !(vm.latitude === 0 && vm.longitude === 0);
     if (!hasCoords) {
+      uiLogWarn('details.open_map.blocked_missing_coordinates', {
+        itemId: vm.id,
+        latitude: vm.latitude,
+        longitude: vm.longitude,
+      });
       onShowAlert(copy.mapUnavailableTitle, copy.mapUnavailableMessage);
       return;
     }
-    const initialAddress = [vm.locationTitle, vm.locationSubtitle].filter(Boolean).join(', ');
-    onOpenMapPickerBrowse({
+    const titleAddress = String(vm.locationTitle ?? '').trim();
+    const subtitleAddress = String(vm.locationSubtitle ?? '').trim();
+    const displayAddress =
+      titleAddress.length > 0
+        ? titleAddress
+        : subtitleAddress.length > 0
+          ? subtitleAddress
+          : '';
+    onOpenMapPreview({
       lat: vm.latitude,
       lng: vm.longitude,
-      initialAddress: initialAddress.length > 0 ? initialAddress : undefined,
-      browseReturnItemId: vm.id,
-      browseReturnTitle: vm.title,
+      address: displayAddress,
+      priceLabel: String(vm.priceText ?? '').trim() || undefined,
+      itemId: vm.id,
+      title: vm.title,
+    });
+    uiLogInfo('details.open_map.navigate', {
+      itemId: vm.id,
+      addressLength: displayAddress.length,
+      hasPriceLabel: Boolean(String(vm.priceText ?? '').trim()),
     });
   }, [
     copy.mapUnavailableMessage,
     copy.mapUnavailableTitle,
-    onOpenMapPickerBrowse,
+    onOpenMapPreview,
     onShowAlert,
     vm.id,
     vm.latitude,

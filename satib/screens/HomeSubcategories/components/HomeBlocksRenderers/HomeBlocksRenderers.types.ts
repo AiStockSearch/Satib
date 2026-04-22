@@ -13,6 +13,7 @@ export type CreateHomeBlocksRenderersParams = {
   };
   onPressCategory: (category: HomeCategory) => void;
   onPressItem: (item: HomeSectionItem) => void;
+  showOnMap?: boolean;
   onPressShowOnMap: () => void;
   onPressSortToolbar: () => void;
   onPressFiltersToolbar: () => void;

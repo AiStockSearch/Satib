@@ -26,6 +26,7 @@ import { PaymentsScreen } from '@/screens/Payments';
 import { PaidServicesFlowStack } from '@/screens/PaidServices/flow/PaidServicesFlowStack';
 import { MyWalletScreen } from '@/screens/MyWallet';
 import { CreateListingFlowStack } from '@/screens/CreateListing';
+import { DetailsMapScreen } from '@/screens/DetailsMap';
 import type { ComponentType } from 'react';
 import { runtimeSafeScreenDefaults, withRuntimeSafeScreen } from '@/core/runtime';
 import { MenuHomeScreen } from '@/screens/MenuHome';
@@ -78,6 +79,7 @@ export const SafeMenuSubcategoryScreen = makeSafeScreen(MenuSubcategoryScreen, A
 export const SafeMenuLocationScreen = makeSafeScreen(MenuLocationScreen, APP_ROUTER.MenuLocation);
 export const SafePlaceholderScreen = makeSafeScreen(PlaceholderScreen, APP_ROUTER.Placeholder);
 export const SafeDetailsScreen = makeSafeScreen(DetailsScreen, APP_ROUTER.Details);
+export const SafeDetailsMapScreen = makeSafeScreen(DetailsMapScreen, APP_ROUTER.DetailsMap);
 export const SafeFavoritesScreen = makeSafeScreen(FavoritesScreen, APP_ROUTER.Favorites);
 export const SafeOurCompanyScreen = makeSafeScreen(OurCompanyScreen, APP_ROUTER.OurCompany);
 export const SafePolicyScreen = makeSafeScreen(PolicyScreen, APP_ROUTER.Policy);

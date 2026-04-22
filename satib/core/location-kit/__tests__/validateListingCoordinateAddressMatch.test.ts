@@ -10,13 +10,30 @@ describe('validateListingCoordinateAddressMatch', () => {
     expect(result).toEqual({ ok: true });
   });
 
-  it('fails when house in label differs from structured house', () => {
+  it('returns ok without address label in relaxed mode', () => {
     const result = validateListingCoordinateAddressMatch({
-      addressLabel: 'Ташкент, ул. Навои, дом 10',
+      addressLabel: '',
       latitude: 41.31,
       longitude: 69.27,
-      houseNumber: '12',
     });
+    expect(result).toEqual({ ok: true });
+  });
+
+  it('fails when house in label differs from structured house', () => {
+    const result = validateListingCoordinateAddressMatch(
+      {
+        addressLabel: 'Ташкент, ул. Навои, дом 10',
+        latitude: 41.31,
+        longitude: 69.27,
+        countryCode: 'UZ',
+        districtName: 'Юнусабадский район',
+        cityName: 'Ташкент',
+        street: 'Навои',
+        houseNumber: '12',
+        postalCode: '100000',
+      },
+      { requireFullAddress: true },
+    );
     expect(result).toEqual({ ok: false, errorKey: 'house_mismatch' });
   });
 
@@ -38,5 +55,25 @@ describe('validateListingCoordinateAddressMatch', () => {
         expect.arrayContaining(['countryCode', 'districtName', 'street', 'postalCode']),
       );
     }
+  });
+
+  it('allows missing houseNumber in relaxed mode', () => {
+    const result = validateListingCoordinateAddressMatch({
+      addressLabel: 'Ташкент, ул. Навои, дом 10',
+      latitude: 41.31,
+      longitude: 69.27,
+      houseNumber: '',
+    });
+    expect(result).toEqual({ ok: true });
+  });
+
+  it('allows house mismatch in relaxed mode', () => {
+    const result = validateListingCoordinateAddressMatch({
+      addressLabel: 'Ташкент, ул. Навои, дом 10',
+      latitude: 41.31,
+      longitude: 69.27,
+      houseNumber: '12',
+    });
+    expect(result).toEqual({ ok: true });
   });
 });

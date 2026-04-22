@@ -154,8 +154,8 @@ export function createListingAssemblerOrchestrator() {
 
     const priceMode = pricePolicy.resolvePriceMode(input.draft);
     const priceFields = pricePolicy.buildPriceFields({ draft: input.draft, market: input.settings.market as AdsMarketDto });
-    if ('errorKey' in priceFields) {
-      return { ok: false, result: invalid(priceFields.errorKey ?? 'invalid_price_amount', 'fix_price') };
+    if ('errorKey' in priceFields && typeof priceFields.errorKey === 'string') {
+      return { ok: false, result: invalid(priceFields.errorKey || 'invalid_price_amount', 'fix_price') };
     }
 
     const contactsMeta = contactsPolicy.buildContactsMeta({ draft: input.draft, userId: null });

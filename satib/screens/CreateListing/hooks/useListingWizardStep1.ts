@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { fetchForwardGeocodeFirst, resolveAddressFromLatLng } from '@/core/location-kit';
+import { uiLogInfo, uiLogWarn } from '@/core/logger';
 import {
   composeListingAddressLabel,
   createAddressSearchPortWithFallback,
@@ -13,6 +14,42 @@ import {
 import { requestUserGeolocation } from '@/utils/requestUserGeolocation';
 
 const SEARCH_DEBOUNCE_MS = 400;
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function normalizeForCompare(value: string): string {
+  return value.trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+function isLikelyHouseNumber(value: string): boolean {
+  // House identifiers in our markets should contain at least one digit (e.g. 12, 7A, 14/1).
+  return /\d/.test(value);
+}
+
+function sanitizeHouseNumber(rawHouseNumber: string | undefined, street: string | undefined): string | undefined {
+  const house = String(rawHouseNumber ?? '').trim();
+  if (!house) return undefined;
+  if (!isLikelyHouseNumber(house)) return undefined;
+
+  const streetText = String(street ?? '').trim();
+  if (!streetText) return house;
+
+  const streetNormalized = normalizeForCompare(streetText);
+  const houseNormalized = normalizeForCompare(house);
+
+  if (houseNormalized === streetNormalized) {
+    return undefined;
+  }
+
+  const stripped = house
+    .replace(new RegExp(`^${escapeRegExp(streetText)}\\s*,\\s*`, 'i'), '')
+    .trim();
+  if (!stripped) return undefined;
+
+  return normalizeForCompare(stripped) === streetNormalized ? undefined : stripped;
+}
 
 /** Сбрасываем ручные поля при новом выборе из поиска/геокодера, чтобы не смешивать с прошлым вводом. */
 const STRUCTURED_ADDRESS_RESET: Pick<
@@ -84,6 +121,220 @@ function trimForm(form: ListingWizardManualAddressForm): Pick<
     houseNumber: t(form.houseNumber) || undefined,
     apartment: t(form.apartment) || undefined,
   };
+}
+
+function compactAddressPart(value: string | undefined): string | undefined {
+  const raw = String(value ?? '').trim();
+  if (!raw) return undefined;
+  const hadNoiseToken = /(^|[\s,])[_-]+($|[\s,])/.test(raw);
+  const cleaned = raw
+    .replace(/[,\s]+/g, ' ')
+    .split(' ')
+    .filter((token) => token !== '_' && token !== '-')
+    .join(' ')
+    .trim();
+  if (cleaned !== raw || hadNoiseToken) {
+    uiLogInfo('createListing.step1.address_part.compacted', {
+      rawLength: raw.length,
+      cleanedLength: cleaned.length,
+      hadNoiseToken,
+      becameEmpty: cleaned.length === 0,
+    });
+  }
+  return cleaned.length > 0 ? cleaned : undefined;
+}
+
+function buildUnifiedAddressLabel(input: {
+  houseNumber?: string;
+  street?: string;
+  districtName?: string;
+  cityName?: string;
+  regionName?: string;
+  postalCode?: string;
+  fallbackLabel?: string;
+}): string {
+  const house = compactAddressPart(input.houseNumber);
+  const street = compactAddressPart(input.street);
+  const district = compactAddressPart(input.districtName);
+  const city = compactAddressPart(input.cityName);
+  const region = compactAddressPart(input.regionName);
+  const postal = compactAddressPart(input.postalCode);
+  const parts = [house, street, district, city, region, postal].filter(Boolean) as string[];
+  const dedup: string[] = [];
+  const seen = new Set<string>();
+  for (const part of parts) {
+    const key = normalizeToken(part);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    dedup.push(part);
+  }
+  if (dedup.length > 1) return dedup.join(', ');
+  return String(input.fallbackLabel ?? '').trim();
+}
+
+function normalizeToken(value: string | undefined): string {
+  return String(value ?? '')
+    .toLowerCase()
+    .replace(/ё/g, 'е')
+    .replace(/[^\p{L}\p{N}\s-]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function includesNormalized(haystack: string | undefined, needle: string | undefined): boolean {
+  const h = normalizeToken(haystack);
+  const n = normalizeToken(needle);
+  if (!n) return true;
+  if (!h) return false;
+  return h.includes(n);
+}
+
+function toRad(value: number): number {
+  return (value * Math.PI) / 180;
+}
+
+function distanceMeters(aLat: number, aLng: number, bLat: number, bLng: number): number {
+  const earthRadius = 6371000;
+  const dLat = toRad(bLat - aLat);
+  const dLng = toRad(bLng - aLng);
+  const lat1 = toRad(aLat);
+  const lat2 = toRad(bLat);
+  const hav =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  const c = 2 * Math.atan2(Math.sqrt(hav), Math.sqrt(1 - hav));
+  return earthRadius * c;
+}
+
+type ParsedHouse = {
+  primary: string;
+  secondary?: string;
+};
+
+function parseHouseToken(value: string | undefined): ParsedHouse | null {
+  const raw = normalizeToken(value);
+  if (!raw) return null;
+
+  const explicit = raw.match(
+    /(?:дом\s*)?(\d+[a-zа-я]?)(?:\s*(?:с|стр|строение|к|корпус)\s*(\d+[a-zа-я]?))?/i,
+  );
+  if (explicit) {
+    return {
+      primary: explicit[1],
+      secondary: explicit[2] || undefined,
+    };
+  }
+
+  const slash = raw.match(/(\d+[a-zа-я]?)[\/-](\d+[a-zа-я]?)/i);
+  if (slash) {
+    return {
+      primary: slash[1],
+      secondary: slash[2],
+    };
+  }
+
+  const simple = raw.match(/(\d+[a-zа-я]?)/i);
+  if (!simple) return null;
+  return { primary: simple[1] };
+}
+
+function matchHouseWithPartialSupport(input: {
+  expectedHouse?: string;
+  actualHouse?: string;
+  displayName?: string;
+}): { ok: boolean; partial: boolean } {
+  const expected = parseHouseToken(input.expectedHouse);
+  if (!expected) return { ok: true, partial: false };
+
+  const exactByText =
+    includesNormalized(input.actualHouse, input.expectedHouse) ||
+    includesNormalized(input.displayName, input.expectedHouse);
+  if (exactByText) return { ok: true, partial: false };
+
+  const candidate = parseHouseToken(input.actualHouse) ?? parseHouseToken(input.displayName);
+  if (!candidate) return { ok: false, partial: false };
+  if (candidate.primary !== expected.primary) return { ok: false, partial: false };
+
+  // Частичный матч допустим: основной номер совпал, но строение/корпус потерялись.
+  if (expected.secondary && !candidate.secondary) return { ok: true, partial: true };
+  if (!expected.secondary) return { ok: true, partial: false };
+  return { ok: candidate.secondary === expected.secondary, partial: false };
+}
+
+function isForwardHitCompatible(input: {
+  cityName?: string;
+  street?: string;
+  houseNumber?: string;
+  queryUsed?: string | null;
+  hit: {
+    displayName?: string;
+    cityName?: string;
+    street?: string;
+    houseNumber?: string;
+  };
+}): boolean {
+  const expectedCity = compactAddressPart(input.cityName);
+  const expectedStreet = compactAddressPart(input.street);
+  const expectedHouse = sanitizeHouseNumber(input.houseNumber, input.street);
+  const display = String(input.hit.displayName ?? '').trim();
+  const actualCity = String(input.hit.cityName ?? '').trim();
+  const actualStreet = String(input.hit.street ?? '').trim();
+  const actualHouse = String(input.hit.houseNumber ?? '').trim();
+
+  if (expectedCity) {
+    const cityOk =
+      includesNormalized(actualCity, expectedCity) ||
+      includesNormalized(display, expectedCity) ||
+      includesNormalized(input.queryUsed ?? '', expectedCity);
+    if (!cityOk) return false;
+  }
+
+  if (expectedStreet) {
+    const streetOk =
+      includesNormalized(actualStreet, expectedStreet) ||
+      includesNormalized(display, expectedStreet) ||
+      includesNormalized(input.queryUsed ?? '', expectedStreet);
+    if (!streetOk) return false;
+  }
+
+  if (expectedHouse) {
+    const house = matchHouseWithPartialSupport({
+      expectedHouse,
+      actualHouse,
+      displayName: display,
+    });
+    if (!house.ok) return false;
+  }
+
+  return true;
+}
+
+function buildForwardGeocodeQueries(input: Pick<
+  ListingWizardLocation,
+  'street' | 'houseNumber' | 'cityName' | 'regionName' | 'districtName' | 'postalCode'
+>): string[] {
+  const street = compactAddressPart(input.street);
+  const houseNumber = sanitizeHouseNumber(input.houseNumber, street);
+  const city = compactAddressPart(input.cityName);
+  const region = compactAddressPart(input.regionName);
+  const district = compactAddressPart(input.districtName);
+  const postalCode = compactAddressPart(input.postalCode);
+
+  const variants = [
+    [street, houseNumber, city, region, postalCode],
+    [street, houseNumber, city, region],
+    [street, houseNumber, city],
+    [street, city, region],
+    [street, city],
+  ];
+
+  const dedup = new Set<string>();
+  for (const parts of variants) {
+    const query = parts.filter(Boolean).join(', ').trim();
+    if (!query) continue;
+    dedup.add(query);
+  }
+  return [...dedup];
 }
 
 export type UseListingWizardStep1Options = {
@@ -202,17 +453,41 @@ export function useListingWizardStep1(
 
   const applyReverseGeocode = useCallback(
     async (lat: number, lng: number) => {
+      uiLogInfo('createListing.step1.reverse.pick_coordinate', {
+        latitude: lat,
+        longitude: lng,
+      });
       const serial = ++reverseGeocodeSerialRef.current;
       try {
         const parts = await resolveAddressFromLatLng(lat, lng, {
           acceptLanguage: 'ru',
           coordinateFallbackPointLabel: 'Точка',
         });
+        const normalizedHouseNumber = sanitizeHouseNumber(parts.houseNumber, parts.street);
+        const normalizedReverseLabel = buildUnifiedAddressLabel({
+          houseNumber: normalizedHouseNumber,
+          street: parts.street,
+          districtName: parts.districtName,
+          cityName: parts.cityName,
+          regionName: parts.regionName,
+          postalCode: parts.postalCode,
+          fallbackLabel: parts.label,
+        });
         if (serial !== reverseGeocodeSerialRef.current) return;
+        uiLogInfo('createListing.step1.reverse.resolved', {
+          latitude: lat,
+          longitude: lng,
+          labelLength: String(parts.label ?? '').trim().length,
+          provider: parts.provider ?? 'unknown',
+          coordinateOnly: Boolean(parts.coordinateOnly),
+          hasCityName: Boolean(String(parts.cityName ?? '').trim()),
+          hasStreet: Boolean(String(parts.street ?? '').trim()),
+          hasHouseNumber: Boolean(String(parts.houseNumber ?? '').trim()),
+        });
         dispatch({
           type: 'DRAFT_SET_LOCATION',
           location: {
-            addressLabel: parts.label,
+            addressLabel: normalizedReverseLabel || parts.label,
             latitude: lat,
             longitude: lng,
             ...(parts.cityName ? { cityName: parts.cityName } : { cityName: undefined }),
@@ -220,7 +495,7 @@ export function useListingWizardStep1(
             ...(parts.districtName ? { districtName: parts.districtName } : { districtName: undefined }),
             ...(parts.postalCode ? { postalCode: parts.postalCode } : { postalCode: undefined }),
             ...(parts.street ? { street: parts.street } : { street: undefined }),
-            ...(parts.houseNumber ? { houseNumber: parts.houseNumber } : { houseNumber: undefined }),
+            ...(normalizedHouseNumber ? { houseNumber: normalizedHouseNumber } : { houseNumber: undefined }),
             apartment: undefined,
           },
         });
@@ -232,7 +507,7 @@ export function useListingWizardStep1(
           });
           onReverseGeocodeCoordinateFallbackRef.current?.();
         } else {
-          setQuery(parts.label);
+          setQuery(normalizedReverseLabel || parts.label);
         }
       } catch {
         // сеть / отмена — оставляем координаты из предыдущего merge
@@ -299,6 +574,17 @@ export function useListingWizardStep1(
       const patch = trimForm(form);
       const merged: ListingWizardLocation = { ...draftLocation, ...patch };
       const label = composeListingAddressLabel(merged);
+      const forwardQueries = buildForwardGeocodeQueries(merged);
+      uiLogInfo('createListing.step1.forward.submit', {
+        hasRegionName: Boolean(patch.regionName),
+        hasCityName: Boolean(patch.cityName),
+        hasDistrictName: Boolean(patch.districtName),
+        hasStreet: Boolean(patch.street),
+        hasHouseNumber: Boolean(patch.houseNumber),
+        hasPostalCode: Boolean(patch.postalCode),
+        queryLength: label.trim().length,
+        fallbackQueryCount: forwardQueries.length,
+      });
 
       const endLoading = () => {
         if (serial === manualAddressMapSubmitSerialRef.current) {
@@ -307,16 +593,66 @@ export function useListingWizardStep1(
       };
 
       if (!label.trim()) {
+        uiLogWarn('createListing.step1.forward.blocked_empty_query');
         setManualAddressMapSubmitErrorKey('empty_query');
         endLoading();
         return false;
       }
 
       try {
-        const hit = await fetchForwardGeocodeFirst(label, {
-          acceptLanguage: 'ru',
-          signal: ac.signal,
-        });
+        const queries = forwardQueries.length > 0 ? forwardQueries : [label];
+        let hit: Awaited<ReturnType<typeof fetchForwardGeocodeFirst>> | null = null;
+        let queryUsed: string | null = null;
+        const hasStreetInput = Boolean(String(patch.street ?? '').trim());
+
+        for (const query of queries) {
+          if (hasStreetInput && query.length < 20) {
+            uiLogInfo('createListing.step1.forward.query_skip_too_short', {
+              queryLength: query.length,
+            });
+            continue;
+          }
+          uiLogInfo('createListing.step1.forward.query_try', {
+            queryLength: query.length,
+          });
+          const candidate = await fetchForwardGeocodeFirst(query, {
+            acceptLanguage: 'ru',
+            signal: ac.signal,
+          });
+          if (
+            candidate &&
+            isForwardHitCompatible({
+              cityName: patch.cityName,
+              street: patch.street,
+              houseNumber: patch.houseNumber,
+              queryUsed: query,
+              hit: candidate,
+            })
+          ) {
+            const expectedHouse = sanitizeHouseNumber(patch.houseNumber, patch.street);
+            const houseMatch = matchHouseWithPartialSupport({
+              expectedHouse,
+              actualHouse: candidate.houseNumber,
+              displayName: candidate.displayName,
+            });
+            if (houseMatch.partial) {
+              uiLogInfo('createListing.step1.forward.hit_partial_house_match', {
+                queryLength: query.length,
+              });
+            }
+            hit = candidate;
+            queryUsed = query;
+            break;
+          }
+          if (candidate) {
+            uiLogWarn('createListing.step1.forward.hit_rejected_mismatch', {
+              queryLength: query.length,
+              hasCandidateCity: Boolean(String(candidate.cityName ?? '').trim()),
+              hasCandidateStreet: Boolean(String(candidate.street ?? '').trim()),
+              hasCandidateHouse: Boolean(String(candidate.houseNumber ?? '').trim()),
+            });
+          }
+        }
 
         if (serial !== manualAddressMapSubmitSerialRef.current) {
           endLoading();
@@ -329,6 +665,12 @@ export function useListingWizardStep1(
         }
 
         if (!hit) {
+          uiLogWarn('createListing.step1.forward.not_found', {
+            queryLength: label.length,
+            hasCityName: Boolean(patch.cityName),
+            hasStreet: Boolean(patch.street),
+            triedQueries: queries.length,
+          });
           dispatch({
             type: 'DRAFT_SET_LOCATION',
             location: { ...patch, addressLabel: label },
@@ -340,29 +682,80 @@ export function useListingWizardStep1(
         }
 
         const displayLabel = hit.displayName || label;
+        uiLogInfo('createListing.step1.forward.hit', {
+          hasDisplayName: Boolean(hit.displayName),
+          hasStreet: Boolean(hit.street),
+          hasHouseNumber: Boolean(hit.houseNumber),
+          hasCityName: Boolean(hit.cityName),
+          hasRegionName: Boolean(hit.regionName),
+          queryUsedLength: queryUsed?.length ?? null,
+        });
+        if (Number.isFinite(merged.latitude) && Number.isFinite(merged.longitude)) {
+          const deltaMeters = Math.round(
+            distanceMeters(
+              Number(merged.latitude),
+              Number(merged.longitude),
+              Number(hit.latitude),
+              Number(hit.longitude),
+            ),
+          );
+          const isMismatch = deltaMeters > 300;
+          uiLogInfo('createListing.step1.forward.roundtrip_compare', {
+            inputLatitude: Number(merged.latitude),
+            inputLongitude: Number(merged.longitude),
+            outputLatitude: Number(hit.latitude),
+            outputLongitude: Number(hit.longitude),
+            deltaMeters,
+            mismatchThresholdMeters: 300,
+            isMismatch,
+          });
+          if (isMismatch) {
+            uiLogWarn('createListing.step1.forward.roundtrip_mismatch', {
+              deltaMeters,
+              queryUsedLength: queryUsed?.length ?? null,
+              hasStreetInput: Boolean(String(patch.street ?? '').trim()),
+              hasHouseInput: Boolean(String(patch.houseNumber ?? '').trim()),
+            });
+          }
+        }
         const patchWithForwardDetails = {
           ...patch,
           ...(patch.street ? {} : hit.street ? { street: hit.street } : {}),
-          ...(patch.houseNumber ? {} : hit.houseNumber ? { houseNumber: hit.houseNumber } : {}),
+          ...(patch.houseNumber
+            ? {}
+            : (() => {
+                const normalizedHouseNumber = sanitizeHouseNumber(hit.houseNumber, patch.street || hit.street);
+                return normalizedHouseNumber ? { houseNumber: normalizedHouseNumber } : {};
+              })()),
           ...(patch.cityName ? {} : hit.cityName ? { cityName: hit.cityName } : {}),
           ...(patch.regionName ? {} : hit.regionName ? { regionName: hit.regionName } : {}),
           ...(patch.districtName ? {} : hit.districtName ? { districtName: hit.districtName } : {}),
           ...(patch.postalCode ? {} : hit.postalCode ? { postalCode: hit.postalCode } : {}),
         };
+        const unifiedForwardLabel = buildUnifiedAddressLabel({
+          houseNumber: patchWithForwardDetails.houseNumber,
+          street: patchWithForwardDetails.street,
+          districtName: patchWithForwardDetails.districtName,
+          cityName: patchWithForwardDetails.cityName,
+          regionName: patchWithForwardDetails.regionName,
+          postalCode: patchWithForwardDetails.postalCode,
+          fallbackLabel: displayLabel,
+        });
         dispatch({
           type: 'DRAFT_SET_LOCATION',
           location: {
             ...patchWithForwardDetails,
-            addressLabel: displayLabel,
+            addressLabel: unifiedForwardLabel || displayLabel,
             latitude: hit.latitude,
             longitude: hit.longitude,
           },
         });
-        setQuery(displayLabel);
+        setQuery(unifiedForwardLabel || displayLabel);
         endLoading();
         return true;
       } catch (e) {
         if (e instanceof DOMException && e.name === 'AbortError') {
+          uiLogInfo('createListing.step1.forward.aborted');
           endLoading();
           return false;
         }
@@ -370,6 +763,10 @@ export function useListingWizardStep1(
           endLoading();
           return false;
         }
+        uiLogWarn('createListing.step1.forward.failed', {
+          error: e instanceof Error ? e.message : String(e),
+          queryLength: label.length,
+        });
         dispatch({
           type: 'DRAFT_SET_LOCATION',
           location: { ...patch, addressLabel: label },

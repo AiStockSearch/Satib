@@ -199,6 +199,14 @@ describe('HomeSubcategoriesView (HomeSubcategories.screen)', () => {
     expect(getByTestId('home-subcategories-section-list')).toBeTruthy();
   });
 
+  it('shows map CTA for subcategories and handles press', () => {
+    const onPressShowOnMap = jest.fn();
+    const { getByTestId } = renderHomeView({ onPressShowOnMap });
+
+    fireEvent.press(getByTestId('home-subcategories-show-on-map-button'));
+    expect(onPressShowOnMap).toHaveBeenCalledTimes(1);
+  });
+
   it('shows sort active indicator when sortToolbarActive', () => {
     const { getByTestId } = renderHomeView({ sortToolbarActive: true });
     expect(getByTestId('home-subcategories-sort-active-indicator')).toBeTruthy();

@@ -1,6 +1,7 @@
 import type { RefObject } from 'react';
 import type { AdvertisementStatusStatItem, ListingActionItem, PromotionItem } from '@/components/Modal';
 import type { SortChoiceOption } from '@/components/Feature/sort';
+import type { AdLocationSnapshotDto } from '@/api/ads/ads.types';
 
 import type { ScrollPaginatedFlatListHandle } from '@/wrapper/ScrollPaginatedFlatList';
 import type { PaymentMethodModalProps } from '@/components/Modal/PaymentMethodModal/PaymentMethodModal.types';
@@ -87,6 +88,7 @@ export type AdvertisementItemModel = {
   photoUrls?: string[];
   /** Превью-ссылка для карточки (обычно это первый element из `photoUrls`). */
   thumbnailUrl?: string;
+  locationSnapshot?: AdLocationSnapshotDto;
   status: AdvertisementStatus;
   /** Raw backend status from `/ads/my` for status-modal counters and filtering diagnostics. */
   backendStatus?: 'DRAFT' | 'PENDING_MODERATION' | 'ACTIVE' | 'ARCHIVED' | 'REJECTED' | 'BLOCKED';

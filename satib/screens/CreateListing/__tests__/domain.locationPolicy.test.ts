@@ -20,6 +20,22 @@ describe('LocationPolicy', () => {
     }
   });
 
+  it('returns valid when coordinates exist even if address is empty', () => {
+    const policy = createLocationPolicy();
+
+    const result = policy.validateLocation({
+      draft: {
+        location: {
+          latitude: 55.75,
+          longitude: 37.61,
+          addressLabel: '',
+        },
+      },
+    });
+
+    expect(result).toEqual({ isValid: true });
+  });
+
   it('prefers resolved location ids over draft ids when building location fields', () => {
     const policy = createLocationPolicy();
 

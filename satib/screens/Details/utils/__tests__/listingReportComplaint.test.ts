@@ -16,7 +16,7 @@ describe('listingReportComplaint', () => {
     ]);
   });
 
-  it('buildListingComplaintBody uses localized reason labels and header', () => {
+  it('buildListingComplaintBody maps to complaints contract and keeps context in reason', () => {
     const catalog = [
       { id: 'wrong-category', label: 'Wrong category' },
       { id: 'fraud', label: 'Fraud' },
@@ -33,10 +33,11 @@ describe('listingReportComplaint', () => {
       { reasonsHeaderPrefix: 'Reasons:' }
     );
     expect(body.objectId).toBe('ad-1');
-    expect(body.reason).toBe('other');
-    expect(body.text.toLowerCase()).toContain('note');
-    expect(body.text).toContain('Reasons:');
-    expect(body.text).toContain('Other');
+    expect(body.objectType).toBe('AD');
+    expect(body.reason).toContain('other');
+    expect(body.reason.toLowerCase()).toContain('note');
+    expect(body.reason).toContain('Reasons:');
+    expect(body.reason).toContain('Other');
   });
 
   it('buildListingComplaintBody Russian header contains prefix and label', () => {
@@ -55,8 +56,8 @@ describe('listingReportComplaint', () => {
       Array.from(catalog),
       { reasonsHeaderPrefix: 'Причины:' }
     );
-    expect(body.text).toContain('Причины');
-    expect(body.text).toContain('мошенничеств');
+    expect(body.reason).toContain('Причины');
+    expect(body.reason).toContain('мошенничеств');
   });
 });
 

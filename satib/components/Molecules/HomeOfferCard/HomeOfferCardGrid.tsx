@@ -107,6 +107,8 @@ const HomeOfferCardGridBase = memo(function HomeOfferCardGrid({
               containerStyle={[styles.imageContainer, themed.imageContainer]}
               imageStyle={styles.imageFlex}
               contentFit={!item.image ? 'contain' : 'cover'}
+              onPress={onPress}
+              carouselTapBehavior='none'
             />
           </View>
 

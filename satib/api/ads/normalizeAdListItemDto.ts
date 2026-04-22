@@ -1,4 +1,4 @@
-import type { AdListItemDto, AdPhotoDto, AdPaidStatusDto } from './ads.types';
+import type { AdListItemDto, AdLocationSnapshotDto, AdPhotoDto, AdPaidStatusDto } from './ads.types';
 
 function pickStr(x: Record<string, unknown>, ...keys: string[]): string | null {
   for (const k of keys) {
@@ -61,6 +61,36 @@ function pickBool(x: Record<string, unknown>, ...keys: string[]): boolean | unde
     }
   }
   return undefined;
+}
+
+function buildLocationSnapshot(input: {
+  latitude?: number;
+  longitude?: number;
+  addressRaw?: string | null;
+  address?: string | null;
+  cityName?: string | null;
+  districtName?: string | null;
+  countryCode?: string | null;
+  street?: string | null;
+  houseNumber?: string | null;
+  postalCode?: string | null;
+}): AdLocationSnapshotDto | undefined {
+  const latitude = input.latitude;
+  const longitude = input.longitude;
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return undefined;
+  const addressLabel = String(input.addressRaw ?? input.address ?? '').trim();
+  if (!addressLabel) return undefined;
+  return {
+    latitude,
+    longitude,
+    addressLabel,
+    countryCode: pickStr(input as unknown as Record<string, unknown>, 'countryCode') ?? undefined,
+    districtName: pickStr(input as unknown as Record<string, unknown>, 'districtName') ?? undefined,
+    cityName: pickStr(input as unknown as Record<string, unknown>, 'cityName') ?? undefined,
+    street: pickStr(input as unknown as Record<string, unknown>, 'street') ?? undefined,
+    houseNumber: pickStr(input as unknown as Record<string, unknown>, 'houseNumber') ?? undefined,
+    postalCode: pickStr(input as unknown as Record<string, unknown>, 'postalCode') ?? undefined,
+  };
 }
 
 function resolvePriceAmountAndCurrency(x: Record<string, unknown>): {
@@ -207,6 +237,10 @@ export function normalizeAdListItemDto(raw: unknown): AdListItemDto | null {
   );
 
   const loc = x.location;
+  let countryCode = pickStr(x, 'country_code', 'countryCode');
+  let street = pickStr(x, 'street', 'street_name');
+  let houseNumber = pickStr(x, 'house_number', 'houseNumber');
+  let postalCode = pickStr(x, 'postal_code', 'postalCode', 'zip');
   if (loc && typeof loc === 'object' && !Array.isArray(loc)) {
     const L = loc as Record<string, unknown>;
     latitude = latitude ?? pickNum(L, 'latitude', 'lat');
@@ -218,6 +252,10 @@ export function normalizeAdListItemDto(raw: unknown): AdListItemDto | null {
       districtName ??
       pickStr(L, 'district_name', 'districtName', 'district', 'area_name', 'rayon', 'microdistrict', 'locality_name');
     regionName = regionName ?? pickStr(L, 'region_name', 'regionName');
+    countryCode = countryCode ?? pickStr(L, 'country_code', 'countryCode');
+    street = street ?? pickStr(L, 'street', 'street_name');
+    houseNumber = houseNumber ?? pickStr(L, 'house_number', 'houseNumber');
+    postalCode = postalCode ?? pickStr(L, 'postal_code', 'postalCode', 'zip');
     locationLine =
       locationLine ??
       pickStr(L, 'location_line', 'locationLine', 'location_text', 'display_location', 'geo_title');
@@ -280,6 +318,18 @@ export function normalizeAdListItemDto(raw: unknown): AdListItemDto | null {
   const categoryIdTrail = parseCategoryIdTrail(x);
   const normalizedPrice = resolvePriceAmountAndCurrency(x);
   const priceFlags = resolvePriceFlags(x);
+  const locationSnapshot = buildLocationSnapshot({
+    latitude,
+    longitude,
+    addressRaw,
+    address,
+    cityName,
+    districtName,
+    countryCode,
+    street,
+    houseNumber,
+    postalCode,
+  });
 
   return {
     id,
@@ -314,5 +364,6 @@ export function normalizeAdListItemDto(raw: unknown): AdListItemDto | null {
     region: regionFlat ?? undefined,
     latitude,
     longitude,
+    locationSnapshot,
   };
 }

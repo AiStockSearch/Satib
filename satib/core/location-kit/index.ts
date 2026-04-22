@@ -40,6 +40,11 @@ export { clearReverseHistoryForTests } from './resolve/pipeline/historyCache';
 export { clearForwardHistoryForTests } from './resolve/forwardHistoryCache';
 export { createLocationCacheStore } from './cache/locationCacheStore';
 export type { LocationCacheStore, LocationCacheKey, CachedLocation, CacheStats } from './cache/locationCacheStore';
+export {
+  LOCATION_HISTORY_TTL_MS,
+  LOCATION_HISTORY_MAX_ENTRIES,
+  locationHistoryCacheStore,
+} from './cache/locationCacheSingleton';
 export { withLayerTelemetry } from './resolve/pipeline/interceptors';
 export { toLocationAddressFromOsm, toLocationAddressFromYandex } from './resolve/pipeline/adapters';
 export type { Layer, LayerContext, ReverseGeocodeLayer, ReverseGeocodeLayerInput } from './resolve/pipeline/types';

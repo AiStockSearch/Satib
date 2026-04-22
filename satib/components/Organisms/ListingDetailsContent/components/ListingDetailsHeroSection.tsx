@@ -23,8 +23,8 @@ type Props = {
   images: ListingImageModel[];
   activeImageIndex: number;
   onActiveImageChange: (index: number) => void;
-  /** Открыть полноэкранное превью (pinch/pan) по нажатию на снимок с URL. */
-  onPressHeroImage?: (uri: string) => void;
+  /** Открыть полноэкранную галерею по индексу текущего снимка. */
+  onPressHeroImage?: (index: number) => void;
   heroImageOpenPreviewA11yLabel?: string;
 };
 
@@ -39,12 +39,14 @@ const HeroImageItem = memo(function HeroImageItem({
   heroImageFillStyle,
   onPressHeroImage,
   heroImageOpenPreviewA11yLabel,
+  index,
 }: {
   item: ListingImageModel;
   heroImageStyle: ViewStyle;
   heroImageFillStyle: ImageStyle;
-  onPressHeroImage?: (uri: string) => void;
+  onPressHeroImage?: (index: number) => void;
   heroImageOpenPreviewA11yLabel?: string;
+  index: number;
 }) {
   const resolvedSource = item.uri
     ? {
@@ -91,7 +93,7 @@ const HeroImageItem = memo(function HeroImageItem({
     return (
       <Pressable
         style={heroImageStyle}
-        onPress={() => onPressHeroImage(item.uri!)}
+        onPress={() => onPressHeroImage(index)}
         accessibilityRole='button'
         accessibilityLabel={heroImageOpenPreviewA11yLabel}
         testID={`listing-hero-image-${item.id}`}
@@ -198,27 +200,13 @@ export const ListingDetailsHeroSection = memo(function ListingDetailsHeroSection
     };
   }, [compactItemWidth, theme]);
 
-  if (images.length === 0) {
-    return (
-      <View
-        style={[
-          styles.heroEmpty,
-          { backgroundColor: theme.colors.homeOfferGridImagePlaceholderBg },
-        ]}
-      >
-        <Typography weight='medium' style={styles.heroEmptyText}>
-          {noMediaLabel}
-        </Typography>
-      </View>
-    );
-  }
-
   const heroStyle = compact ? styles.heroImageCompact : styles.heroImageCarousel;
 
   const renderHeroItem = useCallback(
-    ({ item }: { item: ListingImageModel }) => (
+    ({ item, index }: { item: ListingImageModel; index: number }) => (
       <HeroImageItem
         item={item}
+        index={index}
         heroImageStyle={heroStyle}
         heroImageFillStyle={styles.heroImageFill}
         onPressHeroImage={onPressHeroImage}
@@ -243,6 +231,8 @@ export const ListingDetailsHeroSection = memo(function ListingDetailsHeroSection
     },
     [carouselStride, compact, compactItemWidth, images.length, onActiveImageChange]
   );
+
+  if (images.length === 0) return null;
 
   return (
     <View style={styles.heroWrap}>

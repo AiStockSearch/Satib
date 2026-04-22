@@ -178,6 +178,8 @@ export function useCreateListingStepPropsVm({
     (flowOpts.flowMode === 'edit' || flowOpts.flowMode === 'republish') && !!flowOpts.sourceAdId;
   const handlePublishSuccessByFlowMode = useCallback(() => {
     if (!isUpdateIntent) {
+      dispatch({ type: 'WIZARD_RESET', market: settings.market });
+      publishVm.reset();
       navigation.navigate(APP_ROUTER.PaidServicesFlow, {
         screen: PAID_SERVICES_FLOW_ROUTER.Promotion,
         params: {
@@ -188,7 +190,7 @@ export function useCreateListingStepPropsVm({
     }
 
     setModerationModalVisible(true);
-  }, [isUpdateIntent, navigation]);
+  }, [dispatch, isUpdateIntent, navigation, publishVm, settings.market]);
 
   useEffect(() => {
     const prev = prevPublishStatusRef.current;
@@ -269,7 +271,7 @@ export function useCreateListingStepPropsVm({
     [copy.toasts.needCategory, copy.toasts.needFullCategoryPath]
   );
 
-  const { onPressHeaderBack, onCloseModerationModal } = useCreateListingNavigationHandlers({
+  const { onPressHeaderBack, onCloseModerationModal, onPressHeaderHome } = useCreateListingNavigationHandlers({
     stepIndex: state.stepIndex,
     goBack: navigation.goBack,
     navigate: navigation.navigate,
@@ -533,6 +535,8 @@ export function useCreateListingStepPropsVm({
     ctaVm,
     ctaPrimaryDisabled,
     onPressHeaderBack,
+    onPressHeaderHome,
+    headerHomeAccessibilityLabel: copy.misc.headerGoHomeAccessibilityLabel,
     onPressPrimaryCta,
     onPressSecondaryCta,
     onPressPreviewCta,

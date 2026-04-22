@@ -127,6 +127,28 @@ describe('mergeAdDetailsResponse', () => {
     expect(labels).toContain('position name');
     expect(out.characteristics.some((c) => c.value === 'Да')).toBe(true);
   });
+
+  it('fills seller.phone from legacy nested user.user.phone when seller.phone is empty', () => {
+    const raw = minimalDetails() as AdDetailsResponseDto & {
+      user: { user: { phone: string } };
+    };
+    raw.user = { user: { phone: '+998901112233' } };
+    raw.seller.phone = null;
+
+    const out = mergeAdDetailsResponse(raw, 'ad-1');
+    expect(out.seller.phone).toBe('+998901112233');
+  });
+
+  it('fills seller.phone from legacy user.phone when seller.phone is empty', () => {
+    const raw = minimalDetails() as AdDetailsResponseDto & {
+      user: { phone: string };
+    };
+    raw.user = { phone: '+998977770011' };
+    raw.seller.phone = null;
+
+    const out = mergeAdDetailsResponse(raw, 'ad-1');
+    expect(out.seller.phone).toBe('+998977770011');
+  });
 });
 
 describe('adsApi', () => {

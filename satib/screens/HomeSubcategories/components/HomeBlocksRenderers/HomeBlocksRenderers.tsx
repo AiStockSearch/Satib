@@ -1,6 +1,6 @@
-import { CtaButton } from '@/components/Molecules/CtaButton';
 import type { HomeAccordionCardItem } from '@/components/Molecules/HomeAccordionCard';
 import { HOME_OFFER_CARD_FEATURED_DESIGN_H } from '@/components/Molecules/HomeOfferCard/HomeOfferCardFeatured.styles';
+import { ListingActionToolbar } from '@/components/Molecules/ListingActionToolbar';
 import type { BlocksSectionListRenderers } from '@/components/Organisms/BlocksSectionList';
 import { HomeAccordionBlock } from '@/components/Organisms/HomeAccordionBlock';
 import { HOME_ACCORDION_PARALLAX_CAROUSEL_MIN_HEIGHT } from '@/components/Organisms/HomeAccordionParallaxCarousel/HomeAccordionParallaxCarousel';
@@ -13,15 +13,11 @@ import { createResilientShellRenderer } from '@/screens/_shared/createResilientS
 import { vs } from '@/utils/scale';
 import { t } from '@lingui/macro';
 import { View } from 'react-native';
-import { SvgXml } from 'react-native-svg';
-
 import { HomeSectionHeader } from '@/components/Molecules/HomeSectionHeader';
 import { homeSectionRowKey } from '../../HomeSubcategories.types';
 import { HOME_BLOCK_IDS, type HomeBlockKind } from '../../homeBlocksConfig';
 import { homeBlocksRenderersStyles } from './HomeBlocksRenderers.styles';
 import type { CreateHomeBlocksRenderersParams } from './HomeBlocksRenderers.types';
-import { SortToolbarActiveDot } from './SortToolbarActiveDot';
-import { filterSvg, sortSvg } from './sortSvg';
 
 export function createHomeBlocksRenderers({
   vm,
@@ -31,6 +27,7 @@ export function createHomeBlocksRenderers({
   recommendationsEmptyCopy,
   onPressCategory,
   onPressItem,
+  showOnMap = true,
   onPressShowOnMap,
   onPressSortToolbar,
   onPressFiltersToolbar,
@@ -78,65 +75,60 @@ export function createHomeBlocksRenderers({
         return (
           <View style={{ paddingTop: 20 }}>
             <HomeSectionHeader title={subcategoriesSectionTitle} />
-            <View style={{ marginHorizontal: vs(14), justifyContent: 'center', alignItems: 'center' }}>
-              <CtaButton
-                label={t`Показать на карте`}
-                size='s'
-                variant='successSolid'
-                testID='home-subcategories-show-on-map-button'
-                onPress={onPressShowOnMap}
+            <View style={homeBlocksRenderersStyles.featuredToolbarWrap}>
+              <ListingActionToolbar
+                sortLabel={subcategoriesToolbarCopy.sort}
+                filtersLabel={subcategoriesToolbarCopy.filters}
+                onPressSort={onPressSortToolbar}
+                onPressFilters={onPressFiltersToolbar}
+                sortActive={sortToolbarActive}
+                filtersBadgeVisible={filtersBadgeVisible}
+                showOnMapLabel={showOnMap ? t`Показать на карте` : undefined}
+                onPressShowOnMap={showOnMap ? onPressShowOnMap : undefined}
+                testIDs={{
+                  sortButton: 'home-subcategories-sort-button',
+                  filtersButton: 'home-subcategories-filters-button',
+                  sortActiveIndicator: 'home-subcategories-sort-active-indicator',
+                  filtersBadge: 'home-subcategories-filters-badge',
+                  showOnMapButton: 'home-subcategories-show-on-map-button',
+                }}
               />
             </View>
           </View>
-
-        )
+        );
       }
       return (
         <>
-        <View style={{ paddingTop: 20 }}>
-          <HomeSectionHeader title={subcategoriesSectionTitle} />
-          <HomeSubcategoriesAnimatedBlockConnected
-            categories={vm.categories}
-            status={status.subcategories}
-            onPressCategory={onPressCategory}
-            loaderColor={HOME_HEADER_CHROME_FG}
+          <View style={{ paddingTop: 20 }}>
+            <HomeSectionHeader title={subcategoriesSectionTitle} />
+            <HomeSubcategoriesAnimatedBlockConnected
+              categories={vm.categories}
+              status={status.subcategories}
+              onPressCategory={onPressCategory}
+              loaderColor={HOME_HEADER_CHROME_FG}
             />
-        </View>
-        <View style={homeBlocksRenderersStyles.featuredToolbarWrap}>
-          <View style={homeBlocksRenderersStyles.featuredToolbar}>
-            <View style={homeBlocksRenderersStyles.sortButtonWrap}>
-              <CtaButton
-                label={subcategoriesToolbarCopy.sort}
-                size='m'
-                leftSlot={<SvgXml xml={sortSvg} />}
-                variant='tertiarySolid'
-                flex
-                onPress={onPressSortToolbar}
-                testID='home-subcategories-sort-button'
-              />
-              {sortToolbarActive ? <SortToolbarActiveDot /> : null}
-            </View>
-            <View style={homeBlocksRenderersStyles.filtersButtonWrap}>
-              <CtaButton
-                label={subcategoriesToolbarCopy.filters}
-                size='m'
-                leftSlot={<SvgXml xml={filterSvg} />}
-                variant='neutralSolid'
-                flex
-                onPress={onPressFiltersToolbar}
-                testID='home-subcategories-filters-button'
-              />
-              {filtersBadgeVisible ? (
-                <View
-                  style={homeBlocksRenderersStyles.filtersActiveDot}
-                  testID='home-subcategories-filters-badge'
-                />
-              ) : null}
-            </View>
           </View>
-        </View>
-            </>
-      )
+          <View style={homeBlocksRenderersStyles.featuredToolbarWrap}>
+            <ListingActionToolbar
+              sortLabel={subcategoriesToolbarCopy.sort}
+              filtersLabel={subcategoriesToolbarCopy.filters}
+              onPressSort={onPressSortToolbar}
+              onPressFilters={onPressFiltersToolbar}
+              sortActive={sortToolbarActive}
+              filtersBadgeVisible={filtersBadgeVisible}
+              showOnMapLabel={showOnMap ? t`Показать на карте` : undefined}
+              onPressShowOnMap={showOnMap ? onPressShowOnMap : undefined}
+              testIDs={{
+                sortButton: 'home-subcategories-sort-button',
+                filtersButton: 'home-subcategories-filters-button',
+                sortActiveIndicator: 'home-subcategories-sort-active-indicator',
+                filtersBadge: 'home-subcategories-filters-badge',
+                showOnMapButton: 'home-subcategories-show-on-map-button',
+              }}
+            />
+          </View>
+        </>
+      );
     },
     accordion: accordionRenderer,
     featured: createResilientShellRenderer({

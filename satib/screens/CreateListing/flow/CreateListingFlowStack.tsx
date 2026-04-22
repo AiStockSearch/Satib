@@ -1,13 +1,15 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import type { RouteProp } from '@react-navigation/native';
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
+import { Alert } from 'react-native';
 
 import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefHintToast';
 import { clampStepIndex } from '@/features/listing-wizard/model/listingWizardState';
 import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
 import type { AppStackParamList } from '@/navigation/types';
-import { useListingWizard } from '@/features/listing-wizard';
+import { hasListingWizardDraftProgress, useListingWizard } from '@/features/listing-wizard';
+import type { ListingWizardState } from '@/features/listing-wizard';
 import { WizardStep0Connected } from '../steps/WizardStep0';
 import { WizardStep1Connected } from '../steps/WizardStep1';
 import { WizardStep2Connected } from '../steps/WizardStep2';
@@ -24,18 +26,67 @@ import { CREATE_LISTING_FLOW_ROUTER } from './CreateListingFlowRouter';
 import { CreateListingProviders } from './CreateListingProviders';
 
 const Stack = createNativeStackNavigator<CreateListingFlowParamList>();
+let cachedCreateListingDraftState: ListingWizardState | null = null;
 
-function CreateListingFlowCleanupGate() {
-  const { dispatch: wizardDispatch } = useListingWizard();
+function CreateListingFlowCleanupGate({ flowMode }: { flowMode: 'create' | 'republish' | 'edit' }) {
+  const { state: wizardState } = useListingWizard();
   const { dispatch: publishDispatch } = useCreateListingPublish();
-  const settings = useSatibRuntimeSettings();
 
   useEffect(() => {
     return () => {
-      wizardDispatch({ type: 'WIZARD_RESET', market: settings.market });
+      if (flowMode === 'create' && hasListingWizardDraftProgress(wizardState.draft)) {
+        cachedCreateListingDraftState = wizardState;
+      } else {
+        cachedCreateListingDraftState = null;
+      }
       publishDispatch({ type: 'PUBLISH_RESET' });
     };
-  }, [publishDispatch, settings.market, wizardDispatch]);
+  }, [flowMode, publishDispatch, wizardState]);
+
+  return null;
+}
+
+function CreateListingDraftResumeGate({
+  flowMode,
+}: {
+  flowMode: 'create' | 'republish' | 'edit';
+}) {
+  const { state, dispatch } = useListingWizard();
+  const copy = useCreateListingCustomText();
+  const settings = useSatibRuntimeSettings();
+  const promptedRef = useRef(false);
+
+  useEffect(() => {
+    if (flowMode !== 'create') return;
+    if (!cachedCreateListingDraftState) return;
+    if (promptedRef.current) return;
+    if (!hasListingWizardDraftProgress(state.draft)) return;
+    promptedRef.current = true;
+
+    Alert.alert(copy.resumeDraftDialog.title, copy.resumeDraftDialog.description, [
+      {
+        text: copy.resumeDraftDialog.continueLabel,
+        style: 'cancel',
+      },
+      {
+        text: copy.resumeDraftDialog.startNewLabel,
+        style: 'destructive',
+        onPress: () => {
+          cachedCreateListingDraftState = null;
+          dispatch({ type: 'WIZARD_RESET', market: settings.market });
+        },
+      },
+    ]);
+  }, [
+    copy.resumeDraftDialog.continueLabel,
+    copy.resumeDraftDialog.description,
+    copy.resumeDraftDialog.startNewLabel,
+    copy.resumeDraftDialog.title,
+    dispatch,
+    flowMode,
+    settings.market,
+    state.draft,
+  ]);
 
   return null;
 }
@@ -57,6 +108,9 @@ function CreateListingFlowWithOptions() {
   const needsListItemHydration = flowMode === 'republish' || flowMode === 'edit';
 
   const initialWizardState = useMemo(() => {
+    if (flowMode === 'create' && cachedCreateListingDraftState) {
+      return cachedCreateListingDraftState;
+    }
     if (!needsListItemHydration || !republishListItem || !sourceAdId) return undefined;
     const draft = hydrateListingWizardDraftFromAdListItem(republishListItem, { market: settings.market });
     const defaultStep = flowMode === 'edit' ? 0 : 7;
@@ -78,7 +132,8 @@ function CreateListingFlowWithOptions() {
 
   return (
     <CreateListingProviders initialWizardState={initialWizardState} flowMode={flowMode} sourceAdId={sourceAdId}>
-      <CreateListingFlowCleanupGate />
+      <CreateListingFlowCleanupGate flowMode={flowMode} />
+      <CreateListingDraftResumeGate flowMode={flowMode} />
       <Stack.Navigator screenOptions={{ headerShown: false }} initialRouteName={CREATE_LISTING_FLOW_ROUTER.Step0}>
         <Stack.Screen name={CREATE_LISTING_FLOW_ROUTER.Step0} component={WizardStep0Connected} />
         <Stack.Screen name={CREATE_LISTING_FLOW_ROUTER.Step1} component={WizardStep1Connected} />

@@ -53,6 +53,7 @@ export const APP_ROUTER = {
   RequisitesSettings: 'RequisitesSettings',
   CreateListing: 'CreateListing',
   Details: 'Details',
+  DetailsMap: 'DetailsMap',
   Notifications: 'Notifications',
   NotificationsSettings: 'NotificationsSettings',
   Advertisement: 'Advertisement',

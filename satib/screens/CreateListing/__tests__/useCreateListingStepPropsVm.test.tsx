@@ -25,7 +25,7 @@ const mockUseUserMeQuery = jest.fn(() => ({
 }));
 
 jest.mock('@/hooks/useSatibRuntimeSettings', () => ({
-  useSatibRuntimeSettings: () => ({ locale: 'ru' }),
+  useSatibRuntimeSettings: () => ({ locale: 'ru', market: 'uz' }),
 }));
 
 jest.mock('@/api/users', () => ({
@@ -98,6 +98,9 @@ jest.mock('../hooks/useCreateListingCustomText', () => ({
       intentCreateLabel: 'Create',
       formatHttpLine: (status: number) => `HTTP ${status}`,
       formatLogLine: (entry: { messageKey?: string; id: string }) => entry.messageKey ?? entry.id,
+    },
+    misc: {
+      headerGoHomeAccessibilityLabel: 'На главную',
     },
   }),
 }));
@@ -178,6 +181,7 @@ jest.mock('../hooks/useCreateListingNavigationHandlers', () => ({
   useCreateListingNavigationHandlers: () => ({
     onPressHeaderBack: jest.fn(),
     onCloseModerationModal: jest.fn(),
+    onPressHeaderHome: jest.fn(),
   }),
 }));
 

@@ -144,6 +144,15 @@ export function mapFavoriteAdDtoToCard({ dto, fallbackTitle }: MapFavoriteAdDtoT
     badge,
     promotionToneKey: display.promotion.toneKey,
     promotionCodes,
+    locationSnapshot:
+      Number.isFinite(Number((normalizedSource as Record<string, unknown>).latitude)) &&
+      Number.isFinite(Number((normalizedSource as Record<string, unknown>).longitude))
+        ? {
+            latitude: Number((normalizedSource as Record<string, unknown>).latitude),
+            longitude: Number((normalizedSource as Record<string, unknown>).longitude),
+            addressLabel: addressText,
+          }
+        : undefined,
     isLiked: true,
   };
 }

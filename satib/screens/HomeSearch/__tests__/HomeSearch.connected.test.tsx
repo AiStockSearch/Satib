@@ -240,6 +240,56 @@ describe('HomeSearch.connected', () => {
     });
   });
 
+  it('shows map CTA and opens map picker for real-estate context', () => {
+    const homeNav = makeHomeNavigation();
+    const { getByTestId } = renderWithProviders(
+      <HomeSearchEntryScreen
+        navigation={homeNav as never}
+        route={
+          {
+            key: 'HomeSearch',
+            name: 'HomeSearch',
+            params: {
+              searchCategoryId: 'cat-real-estate',
+              initialCategoryLabel: 'Недвижимость',
+              searchRegion: 'Ташкент, Мирзо-Улугбек',
+            },
+          } as never
+        }
+      />
+    );
+
+    fireEvent.press(getByTestId('home-search-show-on-map-button'));
+
+    expect(mockAppNavigate).toHaveBeenCalledWith('CategoryFiltersMapPicker', {
+      source: 'webview',
+      initialAddress: 'Ташкент, Мирзо-Улугбек',
+      cityLabel: 'Ташкент',
+      activeFiltersCount: undefined,
+    });
+  });
+
+  it('hides map CTA for non-real-estate categories', () => {
+    const homeNav = makeHomeNavigation();
+    const { queryByTestId } = renderWithProviders(
+      <HomeSearchEntryScreen
+        navigation={homeNav as never}
+        route={
+          {
+            key: 'HomeSearch',
+            name: 'HomeSearch',
+            params: {
+              searchCategoryId: 'transport',
+              initialCategoryLabel: 'Транспорт',
+            },
+          } as never
+        }
+      />
+    );
+
+    expect(queryByTestId('home-search-show-on-map-button')).toBeNull();
+  });
+
   it('keeps filters indicator state tied to filters only when search query is present', () => {
     const homeNav = makeHomeNavigation();
     const { queryByTestId } = renderWithProviders(

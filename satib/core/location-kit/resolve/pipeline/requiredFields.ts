@@ -5,12 +5,5 @@ function hasText(value: unknown): boolean {
 }
 
 export function hasRequiredAddressFields(parts: LocationAddressParts): boolean {
-  return (
-    hasText(parts.countryCode) &&
-    hasText(parts.districtName) &&
-    hasText(parts.cityName) &&
-    hasText(parts.street) &&
-    hasText(parts.houseNumber) &&
-    hasText(parts.postalCode)
-  );
+  return hasText(parts.label);
 }

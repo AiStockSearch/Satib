@@ -11,7 +11,6 @@ import { AppHeader } from '@/wrapper/AppHeader';
 import { ListingWizardCtaDock } from '@/components/Molecules/ListingWizardCtaDock';
 import { StatusModal } from '@/components/Modal/StatusModal/StatusModal';
 import { PublishListingProgressModalScreen } from '../components/PublishListingProgressModal';
-import { colors as colorConstants } from '@/constants/Colors';
 import { ListingWizardCategoryPickersProvider } from '@/components/Organisms/ListingWizardCategoryPickers';
 import { createCreateListingStyles } from '../CreateListing.styles';
 import type { CreateListingFlowParamList } from './CreateListingFlowParamList';
@@ -75,6 +74,18 @@ export function CreateListingStepShell({
   const onPressHeaderBack = useCallback(() => {
     viewProps.onPressHeaderBack();
   }, [viewProps]);
+  const headerRightActions = useMemo(
+    () => [
+      {
+        key: 'go-home',
+        accessibilityLabel: viewProps.headerHomeAccessibilityLabel,
+        icon: stepIndex === 0 ? 'house.fill' : 'xmark',
+        onPress: viewProps.onPressHeaderHome,
+        testID: 'listing-wizard-header-home',
+      },
+    ],
+    [stepIndex, viewProps.headerHomeAccessibilityLabel, viewProps.onPressHeaderHome],
+  );
 
   return (
     <>
@@ -82,12 +93,13 @@ export function CreateListingStepShell({
       <View style={styles.root}>
         <AppHeader
           mode='title'
-          backgroundColor={colorConstants.mainColor.background}
-          actionGlyphTint={colorConstants.mainColor.text}
-                    title={headerTitle}
+          backgroundColor={theme.colors.headerListingCanvasBg}
+          actionGlyphTint={theme.colors.headerChromeGlyphOnPill}
+          title={headerTitle}
           canGoBack
           goBack
           onPressBack={onPressHeaderBack}
+          rightActions={headerRightActions}
           backButtonTestID='listing-wizard-header-back'
           titleTestID='listing-wizard-header-title'
           testID='listing-wizard-screen-header'

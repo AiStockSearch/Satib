@@ -199,6 +199,7 @@ export function useAdvertisementScreenViewModel(): UseAdvertisementScreenViewMod
           itemId: item.id,
           title: item.title,
           price: { priceText: item.priceText },
+          locationSnapshot: item.locationSnapshot,
         }),
       );
     },

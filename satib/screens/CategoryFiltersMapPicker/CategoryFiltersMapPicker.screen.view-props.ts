@@ -29,6 +29,7 @@ export type CategoryFiltersMapPickerViewProps = {
   onTopBarSubmitQuery: () => void;
   onTopBarPressBack: () => void;
   mapModeModalVisible: boolean;
+  hideTopBarFilter?: boolean;
   onCloseMapModeModal: () => void;
   onSelectMapMode: (mode: MapPinFlowMode) => void;
   citySearchQuery: string;

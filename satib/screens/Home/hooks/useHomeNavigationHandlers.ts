@@ -29,6 +29,7 @@ export function useHomeNavigationHandlers(
           itemId: item.id,
           title: item.title,
           price: { priceKind: item.priceKind ?? null, priceText: item.priceText ?? null },
+          locationSnapshot: item.locationSnapshot,
         })
       );
     },

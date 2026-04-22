@@ -71,6 +71,10 @@ export type DetailsCustomTextResult = {
       blockedSendSecondaryLabel: string;
       blockedSendNoChatSecondaryLabel: string;
     };
+    reportComplaint: {
+      fallbackSubmitError: string;
+      successDescription: string;
+    };
     listingHandlers: {
       phoneUnavailableTitle: string;
       phoneUnavailableMessage: string;
@@ -135,6 +139,9 @@ export type UseDetailsScreenDataResult = {
   favoriteQuery: UseQueryResult<CheckFavoriteResponseDto, Error>;
   vm: DetailsViewModel;
   vmForView: DetailsViewModel;
+  canLoadMoreSimilar: boolean;
+  isLoadingMoreSimilar: boolean;
+  onLoadMoreSimilar: () => void;
   isFavorite: boolean;
   onPressFavorite: () => void;
 };
@@ -167,10 +174,17 @@ export type DetailsViewProps = {
   descriptionImagePreviewUri: string | null;
   onCloseDescriptionImagePreview: () => void;
   onPressDescriptionImage: (uri: string) => void;
+  onPressHeroImage?: (index: number) => void;
+  isHeroGalleryVisible?: boolean;
+  heroGalleryStartIndex?: number;
+  onCloseHeroGallery?: () => void;
   onPressAllCharacteristics: () => void;
   onPressLeaveReview: () => void;
   onPressSimilarItem: (id: string) => void;
   onToggleSimilarFavorite?: (id: string) => void;
+  canLoadMoreSimilar?: boolean;
+  isLoadingMoreSimilar?: boolean;
+  onLoadMoreSimilar?: () => void;
   onSubmitQuestion: (message: string, options?: AskSellerSubmitOptions) => void | Promise<void>;
   onActiveImageChange: (index: number) => void;
   existingChatPreview: ListingDetailsAskExistingChatPreview | null;

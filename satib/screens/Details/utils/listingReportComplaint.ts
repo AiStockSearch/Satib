@@ -27,7 +27,9 @@ export function buildListingComplaintBody(
   const labels = catalog.filter((r) => idSet.has(r.id)).map((r) => r.label);
   const header = labels.length > 0 ? `${copy.reasonsHeaderPrefix} ${labels.join('; ')}` : '';
   const body = payload.comment.trim();
-  const text = [header, body].filter(Boolean).join('\n\n').slice(0, 4000);
-  const reason = payload.reasons.join(',');
-  return { type: 'AD' as const, objectId: itemId, reason, text };
+  const reason = [payload.reasons.join(','), header, body]
+    .filter((part) => part.trim().length > 0)
+    .join(' | ')
+    .slice(0, 1000);
+  return { objectType: 'AD' as const, objectId: itemId, reason };
 }

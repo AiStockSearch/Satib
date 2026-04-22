@@ -19,14 +19,31 @@ export async function resolveAddressFromLatLng(
   longitude: number,
   options?: ResolveAddressFromLatLngOptions,
 ): Promise<LocationAddressParts> {
-  const lat = Number.isFinite(latitude) ? latitude : 0;
-  const lng = Number.isFinite(longitude) ? longitude : 0;
+  const hasFiniteCoordinates = Number.isFinite(latitude) && Number.isFinite(longitude);
+  const lat = hasFiniteCoordinates ? latitude : 0;
+  const lng = hasFiniteCoordinates ? longitude : 0;
   const acceptLanguage = options?.acceptLanguage ?? 'ru';
   const correlationId = options?.correlationId;
   const pointLabel = options?.coordinateFallbackPointLabel ?? 'Точка';
   const startedAtMs = Date.now();
 
   logReverseGeocodeStart({ correlationId, lat, lng });
+  if (!hasFiniteCoordinates) {
+    const fallbackLabel = formatCoordinateFallbackLabel(lat, lng, pointLabel);
+    logReverseGeocodeOutcome({
+      correlationId,
+      provider: 'fallback',
+      latencyMs: Date.now() - startedAtMs,
+      degraded: true,
+      labelLength: fallbackLabel.length,
+    });
+    return {
+      label: fallbackLabel,
+      provider: 'fallback',
+      coordinateOnly: true,
+    };
+  }
+
   const input: ReverseGeocodeLayerInput = {
     lat,
     lng,

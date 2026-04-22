@@ -44,6 +44,8 @@ export type CreateListingViewProps = {
   /** Итоговая блокировка primary CTA (включая модалку подтверждения и прогон публикации). */
   ctaPrimaryDisabled: boolean;
   onPressHeaderBack: () => void;
+  onPressHeaderHome: () => void;
+  headerHomeAccessibilityLabel: string;
   onPressPrimaryCta: () => void;
   onPressSecondaryCta: () => void;
   onPressPreviewCta?: () => void;

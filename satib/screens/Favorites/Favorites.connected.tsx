@@ -148,7 +148,12 @@ export function FavoritesScreen() {
       if (!item) return;
       navigation.navigate(
         APP_ROUTER.Details,
-        buildDetailsParamsFromCard({ itemId: id, title: item.title, price: { priceText: item.priceText } })
+        buildDetailsParamsFromCard({
+          itemId: id,
+          title: item.title,
+          price: { priceText: item.priceText },
+          locationSnapshot: item.locationSnapshot,
+        })
       );
     },
     [favorites, navigation]

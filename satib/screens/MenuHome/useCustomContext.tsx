@@ -51,7 +51,7 @@ export const useCustomContext = ({
       {
         id: 'menu-language',
         label: i18n._(t`Язык`),
-        value: locale.toUpperCase(),
+        value: locale === 'tg' ? 'TJ' : locale.toUpperCase(),
         onPress: () => setLanguageModalVisible(true),
       },
       {

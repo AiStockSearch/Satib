@@ -22,6 +22,18 @@ export type AdPaidStatusDto = {
   lastTickAt?: string | null;
 };
 
+export type AdLocationSnapshotDto = {
+  latitude: number;
+  longitude: number;
+  addressLabel: string;
+  countryCode?: string;
+  districtName?: string;
+  cityName?: string;
+  street?: string;
+  houseNumber?: string;
+  postalCode?: string;
+};
+
 export type AdListItemDto = {
   id: string;
   title?: string | null;
@@ -62,6 +74,7 @@ export type AdListItemDto = {
   region?: string;
   latitude?: number;
   longitude?: number;
+  locationSnapshot?: AdLocationSnapshotDto;
 };
 
 export type AdListResponseDto = {
@@ -178,6 +191,10 @@ export type LocationInputDto = {
   manual_coord?: boolean;
   provider?: string;
   building_id?: string;
+  district_name?: string;
+  street?: string;
+  house_number?: string;
+  postal_code?: string;
 };
 
 export type CreateAdDto = {

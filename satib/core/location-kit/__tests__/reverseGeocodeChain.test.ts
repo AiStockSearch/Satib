@@ -98,6 +98,18 @@ describe('resolveAddressFromLatLng', () => {
     expect(Location.reverseGeocodeAsync).not.toHaveBeenCalled();
   });
 
+  it('returns coordinate fallback for non-finite coordinates without calling providers', async () => {
+    const r = await resolveAddressFromLatLng(Number.NaN, Number.POSITIVE_INFINITY, {
+      acceptLanguage: 'ru',
+      coordinateFallbackPointLabel: 'Pt',
+    });
+    expect(r.coordinateOnly).toBe(true);
+    expect(r.provider).toBe('fallback');
+    expect(r.label.startsWith('Pt:')).toBe(true);
+    expect(globalThis.fetch).not.toHaveBeenCalled();
+    expect(Location.reverseGeocodeAsync).not.toHaveBeenCalled();
+  });
+
   it('uses history layer on repeated coordinates after successful complete resolution', async () => {
     (Location.reverseGeocodeAsync as jest.Mock).mockResolvedValue([
       {

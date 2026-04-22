@@ -63,6 +63,12 @@ export type CreateListingCustomText = {
     formatHttpLine: (code: number) => string;
     formatLogLine: (entry: PublishLogEntry) => string;
   };
+  resumeDraftDialog: {
+    title: string;
+    description: string;
+    continueLabel: string;
+    startNewLabel: string;
+  };
   step0: {
     titleLabel: string;
     titlePlaceholder: string;
@@ -188,6 +194,7 @@ export type CreateListingCustomText = {
     /** Префикс строки цены при фиксированной сумме &gt; 0 («Цена от …»). */
     priceFromPrefix: string;
     step2GenericErrorText: string;
+    headerGoHomeAccessibilityLabel: string;
   };
 };
 
@@ -414,6 +421,16 @@ export function useCreateListingCustomText(): CreateListingCustomText {
     [i18n, i18n.locale],
   );
 
+  const resumeDraftDialog = useMemo(
+    () => ({
+      title: i18n._(t`Продолжить подачу объявления?`),
+      description: i18n._(t`У вас есть незавершенное объявление. Продолжить его или начать новое?`),
+      continueLabel: i18n._(t`Продолжить`),
+      startNewLabel: i18n._(t`Новое объявление`),
+    }),
+    [i18n, i18n.locale],
+  );
+
   const step1 = useMemo(
     () => ({
       searchPlaceholder: i18n._(t`Адрес или место`),
@@ -577,6 +594,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
       negotiableLabel: i18n._(t`Договорная`),
       priceFromPrefix: i18n._(t`Цена от`),
       step2GenericErrorText: i18n._(t`Проверьте соединение и попробуйте ещё раз`),
+      headerGoHomeAccessibilityLabel: i18n._(t`Перейти на главную`),
     }),
     [i18n, i18n.locale],
   );
@@ -588,6 +606,7 @@ export function useCreateListingCustomText(): CreateListingCustomText {
     adBlockedModal,
     reverseGeocodeLimitModal,
     publishProgressModal,
+    resumeDraftDialog,
     step0,
     step1,
     step2,

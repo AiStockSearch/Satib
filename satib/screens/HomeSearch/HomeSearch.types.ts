@@ -24,6 +24,9 @@ export type HomeSearchViewProps = {
   onSubmitQuery: (value: string) => void;
   onPressSort: () => void;
   onPressFilters: () => void;
+  showOnMap?: boolean;
+  showOnMapLabel?: string;
+  onPressShowOnMap?: () => void;
   onRemoveFilterTag?: (tagId: string) => void;
   sortActive: boolean;
   filtersBadgeVisible: boolean;

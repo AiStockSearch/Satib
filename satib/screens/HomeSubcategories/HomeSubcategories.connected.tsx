@@ -27,6 +27,7 @@ import { pickNormalizedSearchQueryForParentListing } from '@/utils/pickNormalize
 import { HomeSubcategoriesView } from './HomeSubcategories.screen';
 import { isHomeSubcategoriesSortAppliedToQuery } from './data/isHomeSubcategoriesSortAppliedToQuery';
 import { resolveListingToolbarState } from '@/screens/_shared/listingToolbar/listingToolbarState';
+import { isRealEstateCategoryContext } from '@/screens/_shared/listingToolbar/isRealEstateCategoryContext';
 
 import { HomeGlobalEmptyState } from '@/components/Organisms/HomeGlobalEmptyState';
 import { t } from '@lingui/macro';
@@ -176,6 +177,14 @@ export function HomeSubcategoriesConnectedScreen({ navigation, route }: Props) {
       }),
     [appliedFiltersCount, selectedSortId]
   );
+  const shouldShowOnMap = React.useMemo(
+    () =>
+      isRealEstateCategoryContext({
+        categoryId,
+        labels: [routeTitle, subcategoriesSectionTitle],
+      }),
+    [categoryId, routeTitle, subcategoriesSectionTitle]
+  );
 
   const showOnMapParams = React.useMemo(() => {
     const locationLabel = listFilterParams.location?.trim();
@@ -243,6 +252,7 @@ export function HomeSubcategoriesConnectedScreen({ navigation, route }: Props) {
         filtersBadgeVisible={toolbarState.filtersBadgeVisible}
         onPressSortToolbar={onPressSortToolbar}
         onPressFiltersToolbar={onPressFiltersToolbar}
+        showOnMap={shouldShowOnMap}
         onPressShowOnMap={onPressShowOnMap}
         onPressBack={onPressBack}
         searchQuery={searchQuery}

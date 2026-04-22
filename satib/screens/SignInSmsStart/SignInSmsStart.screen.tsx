@@ -23,9 +23,9 @@ function createStyles() {
       backgroundColor: colorsConstants.mainColor.background,
     },
     ctaWrap: { marginTop: vs(18) },
-    spacer: { flex: 1 },
     legalWrap: {
       alignItems: 'center',
+      marginTop: vs(24),
       paddingBottom: vs(8),
     },
     legalPrefix: {
@@ -96,8 +96,6 @@ export function SignInSmsStartScreen({
           size='m'
         />
       </View>
-
-      <View style={styles.spacer} />
 
       <View style={styles.legalWrap}>
         <Typography variant='body' weight='regular' style={styles.legalPrefix}>{vm.legalPrefixText}</Typography>

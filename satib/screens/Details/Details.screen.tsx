@@ -1,4 +1,5 @@
 import { ListingDetailsContent } from '@/components/Organisms/ListingDetailsContent';
+import { ListingImageGalleryModal } from '@/components/Organisms/ListingImageGalleryModal';
 import { ListingImagePreviewModal } from '@/components/Organisms/ListingImagePreviewModal';
 import { ScreenOverlayState } from '@/components/Organisms/ScreenOverlayState';
 import { colors as colorsConstants } from '@/constants/Colors';
@@ -38,10 +39,17 @@ export const DetailsView = memo(function DetailsView({
   descriptionImagePreviewUri,
   onCloseDescriptionImagePreview,
   onPressDescriptionImage,
+  onPressHeroImage = () => undefined,
+  isHeroGalleryVisible = false,
+  heroGalleryStartIndex = 0,
+  onCloseHeroGallery = () => undefined,
   onPressAllCharacteristics,
   onPressLeaveReview,
   onPressSimilarItem,
   onToggleSimilarFavorite,
+  canLoadMoreSimilar = false,
+  isLoadingMoreSimilar = false,
+  onLoadMoreSimilar = () => undefined,
   onSubmitQuestion,
   onActiveImageChange,
   existingChatPreview,
@@ -125,6 +133,7 @@ export const DetailsView = memo(function DetailsView({
             isDescriptionExpanded={isDescriptionExpanded}
             onToggleDescription={onToggleDescription}
             onPressDescriptionImage={onPressDescriptionImage}
+            onPressHeroImage={onPressHeroImage}
             characteristics={vm.characteristics}
             isAllCharacteristicsExpanded={isAllCharacteristicsExpanded}
             onPressAllCharacteristics={onPressAllCharacteristics}
@@ -145,6 +154,9 @@ export const DetailsView = memo(function DetailsView({
             similarItems={vm.similarItems}
             onPressSimilarItem={onPressSimilarItem}
             onToggleSimilarFavorite={onToggleSimilarFavorite}
+            canLoadMoreSimilar={canLoadMoreSimilar}
+            isLoadingMoreSimilar={isLoadingMoreSimilar}
+            onLoadMoreSimilar={onLoadMoreSimilar}
             similarFavoriteAddA11yLabel={listingChrome.addFavoriteAccessibilityLabel}
             similarFavoriteRemoveA11yLabel={listingChrome.removeFavoriteAccessibilityLabel}
             images={vm.images}
@@ -158,6 +170,12 @@ export const DetailsView = memo(function DetailsView({
         imageUri={descriptionImagePreviewUri}
         onRequestClose={onCloseDescriptionImagePreview}
         closeLabel={listingDetailsUiCopy.descriptionImagePreviewCloseLabel}
+      />
+      <ListingImageGalleryModal
+        visible={isHeroGalleryVisible}
+        imageUris={vm.images.map((image) => String(image.uri ?? '').trim()).filter((uri) => uri.length > 0)}
+        initialIndex={heroGalleryStartIndex}
+        onRequestClose={onCloseHeroGallery}
       />
     </>
   );

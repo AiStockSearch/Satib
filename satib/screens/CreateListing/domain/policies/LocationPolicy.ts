@@ -23,10 +23,9 @@ export function createLocationPolicy() {
   return {
     validateLocation(input: { draft: LocationDraftInput }) {
       const location = input?.draft?.location;
-      const hasAddress = String(location?.addressLabel ?? '').trim().length > 0;
       const hasCoords = hasFiniteCoordinates(location);
 
-      if (!hasCoords || !hasAddress) {
+      if (!hasCoords) {
         return { isValid: false as const, errorKey: 'missing_location' as const };
       }
 

@@ -36,6 +36,7 @@ export const CategoryFiltersMapPickerView = memo(function CategoryFiltersMapPick
   onTopBarSubmitQuery,
   onTopBarPressBack,
   onTopBarPressFilters,
+  hideTopBarFilter,
   mapModeModalVisible,
   onCloseMapModeModal,
   onSelectMapMode,
@@ -133,6 +134,7 @@ export const CategoryFiltersMapPickerView = memo(function CategoryFiltersMapPick
           onTopBarSubmitQuery={onTopBarSubmitQuery}
           onTopBarPressBack={onTopBarPressBack}
           onTopBarPressFilter={onTopBarPressFilters}
+          hideTopBarFilterButton={hideTopBarFilter}
         />
       </View>
         <ModalWrapper visible={mapModeModalVisible} bottomSheet onClose={onCloseMapModeModal}>
