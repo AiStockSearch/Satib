@@ -46,7 +46,9 @@ export function HomeOfferTwoColumnGridList<T extends HomeSectionItem>({
   scrollEnabled = true,
   ...rest
 }: HomeOfferTwoColumnGridListProps<T>) {
-  const useFlashList = FLASH_LIST_NATIVE_LINKED && scrollEnabled !== false;
+  // На iOS в ряде экранов FlashList с numColumns даёт нестабильную раскладку (одна колонка / битая ширина).
+  // Для стабильного двухколоночного UX используем FlatList, Android оставляем на FlashList.
+  const useFlashList = Platform.OS === 'android' && FLASH_LIST_NATIVE_LINKED && scrollEnabled !== false;
 
   if (useFlashList) {
     return (

@@ -157,17 +157,20 @@ export type AppStackParamList = {
     priceHint?: { kind: 'fixed' | 'free' | 'exchange' | 'negotiable' | 'unknown'; text: string };
   };
   DetailsMap: {
-    itemId: string;
+    itemId?: string;
     title?: string;
-    latitude: number;
-    longitude: number;
-    address: string;
+    latitude?: number;
+    longitude?: number;
+    address?: string;
     priceLabel?: string;
     urgentLabel?: string;
     imageUris?: string[];
     characteristicsLine?: string;
     sellerPhone?: string;
     existingChatId?: string;
+    source?: DetailsMapStreamSource;
+    query?: DetailsMapStreamQuery;
+    initialItemId?: string;
   };
   Notifications: undefined;
   NotificationsSettings: undefined;
@@ -192,4 +195,30 @@ export type AppStackParamList = {
   RealEstateCategory: { categoryId: string; title?: string } | undefined;
   CategoryFilters: CategoryFiltersRouteParams;
   CategoryFiltersMapPicker: CategoryFiltersMapPickerRouteParams;
+};
+
+export type DetailsMapStreamSource = 'search' | 'subcategory';
+
+export type DetailsMapSearchQuery = {
+  query?: string;
+  sortBy?: 'views:desc' | 'price:asc' | 'price:desc' | 'createdAt:desc' | 'createdAt:asc';
+  categoryId?: string;
+  region?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  dynamicAttributes?: Record<string, string | number | boolean>;
+  displayCurrency?: string;
+};
+
+export type DetailsMapSubcategoryQuery = {
+  sortBy?: 'views:desc' | 'price:asc' | 'price:desc' | 'createdAt:desc' | 'createdAt:asc';
+  categoryId?: string;
+  listFilterParams?: Record<string, string | number | boolean | undefined>;
+};
+
+export type DetailsMapStreamQuery = DetailsMapSearchQuery | DetailsMapSubcategoryQuery;
+
+export type DetailsMapStreamContext = {
+  source: DetailsMapStreamSource;
+  query: DetailsMapStreamQuery;
 };

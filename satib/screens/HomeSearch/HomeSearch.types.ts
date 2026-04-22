@@ -38,4 +38,6 @@ export type HomeSearchViewProps = {
   recommendationsFavorite?: HomeRecommendationsFavoriteControls;
   onEndReached?: () => void;
   isFetchingNextPage?: boolean;
+  canLoadMore?: boolean;
+  onPressLoadMore?: () => void;
 };

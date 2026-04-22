@@ -98,11 +98,14 @@ const HomeRecommendationsGridBase = memo(function HomeRecommendationsGrid({
         },
         gridContent: {
           paddingBottom: vs(24),
-          paddingHorizontal: s(12),
+          paddingHorizontal: s(8),
         },
         columnWrap: {
-          justifyContent: 'space-between',
-          marginHorizontal: vs(5),
+          justifyContent: 'flex-start',
+        },
+        gridCell: {
+          width: '50%',
+          paddingHorizontal: s(4),
         },
       }),
     [theme.colors]
@@ -112,13 +115,15 @@ const HomeRecommendationsGridBase = memo(function HomeRecommendationsGrid({
 
   const renderItem = useCallback(
     ({ item }: { item: HomeSectionItem }) => (
-      <HomeRecommendationsGridItem
-        item={item}
-        onPressItem={onPressItem}
-        recommendationsFavorite={recommendationsFavorite}
-      />
+      <View style={styles.gridCell}>
+        <HomeRecommendationsGridItem
+          item={item}
+          onPressItem={onPressItem}
+          recommendationsFavorite={recommendationsFavorite}
+        />
+      </View>
     ),
-    [onPressItem, recommendationsFavorite]
+    [onPressItem, recommendationsFavorite, styles.gridCell]
   );
 
   const keyExtractor = useCallback((item: HomeSectionItem) => homeSectionRowKey(item), []);

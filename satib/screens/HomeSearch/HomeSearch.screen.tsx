@@ -1,5 +1,6 @@
 import { ListingActionToolbar } from '@/components/Molecules/ListingActionToolbar';
 import { HomeOfferCardGrid } from '@/components/Molecules/HomeOfferCard';
+import { HomeRecommendationsLoadMore } from '@/components/Organisms/HomeRecommendationsLoadMore';
 import { Typography } from '@/components/Typography';
 import { colors as colorsConstants } from '@/constants/Colors';
 import type { HomeRecommendationsFavoriteControls } from '@/features/favorites';
@@ -67,6 +68,8 @@ export function HomeSearchView({
   recommendationsFavorite,
   onEndReached,
   isFetchingNextPage = false,
+  canLoadMore = false,
+  onPressLoadMore,
 }: HomeSearchViewProps) {
   const showEmptyResults = !isInitialState && !isSearchPending && hasCompletedSearchCycle && items.length === 0;
   const showSearchLoading = !isInitialState && isSearchPending;
@@ -207,6 +210,7 @@ export function HomeSearchView({
 
       ) : null}
 
+
       {isInitialState ? (
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -257,6 +261,14 @@ export function HomeSearchView({
           extraData={listExtraData}
           removeClippedSubviews={Platform.OS === 'android'}
           renderItem={renderSearchResult}
+          ListFooterComponent={
+            <View style={styles.footerWrap}>
+              <HomeRecommendationsLoadMore
+                visible={items.length > 0 && canLoadMore}
+                onPress={onPressLoadMore}
+              />
+            </View>
+          }
         />
       )}
     </View>
@@ -325,5 +337,9 @@ const styles = StyleSheet.create({
   },
   columnWrap: {
     justifyContent: 'space-between',
+  },
+  footerWrap: {
+    paddingTop: vs(8),
+    paddingBottom: vs(16),
   },
 });

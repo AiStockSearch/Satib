@@ -29,6 +29,8 @@ import type { AppRestyleTheme } from '@/theme';
 import { uiLogInfo } from '@/core/logger/uiLog';
 
 import { useHomeSearchAdsData } from './data/useHomeSearchAdsData';
+import { mapHomeSearchSortIdToPublicSort } from './data/mapHomeSearchSortIdToPublicSort';
+import { marketToSearchDisplayCurrency } from './data/marketToSearchDisplayCurrency';
 import { initialHomeSearchUiReducerState, reduceHomeSearchUi } from './flow/homeSearchUi.reducer';
 import { HomeSearchView } from './HomeSearch.screen';
 import { useBottomTabsVisibility } from '@/hooks/useBottomTabsVisibility';
@@ -168,6 +170,10 @@ export function HomeSearchConnectedScreen({ route, navigation }: Props) {
   const searchMinPrice = route.params?.searchMinPrice;
   const searchMaxPrice = route.params?.searchMaxPrice;
   const searchDynamicAttributes = route.params?.searchDynamicAttributes ?? {};
+  const searchDynamicAttributesKey = React.useMemo(
+    () => JSON.stringify(searchDynamicAttributes),
+    [searchDynamicAttributes]
+  );
   const filterSummaryLine = route.params?.searchFiltersSummary?.trim() ?? '';
   const hasPriceFilter =
     (searchMinPrice != null && Number.isFinite(searchMinPrice)) ||
@@ -220,6 +226,15 @@ export function HomeSearchConnectedScreen({ route, navigation }: Props) {
     });
   }, []);
 
+  const backendSortBy = React.useMemo(
+    () => mapHomeSearchSortIdToPublicSort(selectedSortId),
+    [selectedSortId]
+  );
+  const displayCurrency = React.useMemo(
+    () => marketToSearchDisplayCurrency(market),
+    [market]
+  );
+
   const adsQuery = useHomeSearchAdsData({
     query: submittedQuery,
     sortId: selectedSortId,
@@ -233,8 +248,8 @@ export function HomeSearchConnectedScreen({ route, navigation }: Props) {
   });
 
   const searchQuery = route.params?.searchQuery;
-  const initialCategoryId = route.params?.initialCategoryId;
   const initialCategoryLabel = route.params?.initialCategoryLabel;
+  const [hideLoadMoreByResponse, setHideLoadMoreByResponse] = React.useState(false);
 
   const timeoutIdRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -248,6 +263,18 @@ export function HomeSearchConnectedScreen({ route, navigation }: Props) {
       if (timeoutIdRef.current != null) clearTimeout(timeoutIdRef.current);
     };
   }, [onSubmitQuery, searchQuery]);
+
+  React.useEffect(() => {
+    setHideLoadMoreByResponse(false);
+  }, [
+    submittedQuery,
+    selectedSortId,
+    searchCategoryId,
+    searchRegion,
+    searchMinPrice,
+    searchMaxPrice,
+    searchDynamicAttributesKey,
+  ]);
 
   const dynamicAttributesCount = Object.keys(searchDynamicAttributes).length;
   const hasStructuralSearch =
@@ -515,16 +542,50 @@ export function HomeSearchConnectedScreen({ route, navigation }: Props) {
     [filterSummaryTags, initialCategoryLabel, searchCategoryId]
   );
   const onPressShowOnMap = React.useCallback(() => {
-    const locationLabel = searchRegion.trim();
-    const cityLabel = locationLabel.includes(',') ? locationLabel.split(',')[0]?.trim() : locationLabel;
-    appNavigation.navigate(APP_ROUTER.CategoryFiltersMapPicker, {
-      source: 'webview',
-      initialAddress: locationLabel || undefined,
-      cityLabel: cityLabel || undefined,
-      activeFiltersCount: toolbarState.filtersBadgeVisible ? appliedFiltersCount : undefined,
+    appNavigation.navigate(APP_ROUTER.DetailsMap, {
+      source: 'search',
+      query: {
+        query: submittedQuery || undefined,
+        sortBy: backendSortBy ?? 'views:desc',
+        categoryId: searchCategoryId || undefined,
+        region: searchRegion || undefined,
+        minPrice: searchMinPrice ?? undefined,
+        maxPrice: searchMaxPrice ?? undefined,
+        dynamicAttributes: searchDynamicAttributes as Record<string, string | number | boolean>,
+        displayCurrency,
+      },
     });
-  }, [appNavigation, appliedFiltersCount, searchRegion, toolbarState.filtersBadgeVisible]);
+  }, [
+    appNavigation,
+    backendSortBy,
+    displayCurrency,
+    searchCategoryId,
+    searchDynamicAttributes,
+    searchMaxPrice,
+    searchMinPrice,
+    searchRegion,
+    submittedQuery,
+  ]);
   const isInitialState = !hasSubmittedNonEmptyQuery && !hasStructuralSearch;
+  const canLoadMore = Boolean(adsQuery.hasNextPage) && !hideLoadMoreByResponse;
+  const handleLoadMore = React.useCallback(async () => {
+    if (!canLoadMore || adsQuery.isFetchingNextPage) return;
+
+    const prevPagesCount = adsQuery.data?.pages.length ?? 0;
+    try {
+      const result = await adsQuery.fetchNextPage();
+      const pages = result.data?.pages ?? [];
+      const hasAppendedPage = pages.length > prevPagesCount;
+      const appendedPage = hasAppendedPage ? pages[pages.length - 1] : undefined;
+      const appendedItemsCount = Array.isArray(appendedPage?.data) ? appendedPage.data.length : 0;
+
+      if (!hasAppendedPage || appendedItemsCount === 0) {
+        setHideLoadMoreByResponse(true);
+      }
+    } catch {
+      setHideLoadMoreByResponse(true);
+    }
+  }, [adsQuery, canLoadMore]);
 
   return (
     <>
@@ -560,14 +621,10 @@ export function HomeSearchConnectedScreen({ route, navigation }: Props) {
         hasCompletedSearchCycle={hasCompletedSearchCycle}
         onPressItem={onPressItem}
         recommendationsFavorite={recommendationsFavorite}
-        onEndReached={
-          adsQuery.hasNextPage && !adsQuery.isFetchingNextPage
-            ? () => {
-                void adsQuery.fetchNextPage();
-              }
-            : undefined
-        }
+        onEndReached={canLoadMore && !adsQuery.isFetchingNextPage ? () => void handleLoadMore() : undefined}
         isFetchingNextPage={adsQuery.isFetchingNextPage}
+        canLoadMore={canLoadMore}
+        onPressLoadMore={canLoadMore && !adsQuery.isFetchingNextPage ? () => void handleLoadMore() : undefined}
       />
 
       <SortingModalConnected

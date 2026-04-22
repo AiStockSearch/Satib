@@ -58,10 +58,10 @@ export function ListingActionToolbar({
       {hasShowOnMapAction ? (
         <View style={listingActionToolbarStyles.showOnMapWrap}>
           <CtaButton
-            label={showOnMapLabel}
+            label={showOnMapLabel ?? ''}
             size='s'
             variant='successSolid'
-            onPress={onPressShowOnMap}
+            onPress={onPressShowOnMap ?? (() => {})}
             testID={testIDs?.showOnMapButton}
           />
         </View>

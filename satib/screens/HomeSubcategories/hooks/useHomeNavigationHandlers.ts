@@ -13,7 +13,10 @@ import type { HomeCategory, HomeSectionItem } from '../HomeSubcategories.types';
 type HomeNavigation = NativeStackNavigationProp<HomeStackParamList>;
 type AppNavigation = NavigationProp<AppStackParamList>;
 
-export function useHomeNavigationHandlers(homeNavigation: Pick<HomeNavigation, 'push'>, appNavigation: AppNavigation) {
+export function useHomeNavigationHandlers(
+  homeNavigation: Pick<HomeNavigation, 'push'>,
+  appNavigation: AppNavigation
+) {
   const onPressItem = useCallback(
     (item: HomeSectionItem) => {
       navigateToAppDetails(

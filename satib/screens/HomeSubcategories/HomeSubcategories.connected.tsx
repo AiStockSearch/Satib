@@ -186,23 +186,16 @@ export function HomeSubcategoriesConnectedScreen({ navigation, route }: Props) {
     [categoryId, routeTitle, subcategoriesSectionTitle]
   );
 
-  const showOnMapParams = React.useMemo(() => {
-    const locationLabel = listFilterParams.location?.trim();
-    const cityLabel = locationLabel?.includes(',') ? locationLabel.split(',')[0]?.trim() : locationLabel;
-
-    return {
-      source: 'webview' as const,
-      initialAddress: locationLabel || undefined,
-      initialLat: listFilterParams.lat,
-      initialLng: listFilterParams.lng,
-      cityLabel: cityLabel || undefined,
-      activeFiltersCount: toolbarState.filtersBadgeVisible ? appliedFiltersCount : undefined,
-    };
-  }, [appliedFiltersCount, listFilterParams, toolbarState.filtersBadgeVisible]);
-
   const onPressShowOnMap = React.useCallback(() => {
-    navigation.navigate(APP_ROUTER.CategoryFiltersMapPicker, showOnMapParams);
-  }, [navigation, showOnMapParams]);
+    appNavigation.navigate(APP_ROUTER.DetailsMap, {
+      source: 'subcategory',
+      query: {
+        categoryId: categoryId || undefined,
+        sortBy: 'views:desc',
+        listFilterParams,
+      },
+    });
+  }, [appNavigation, categoryId, listFilterParams]);
 
   const appHeaderRightActions = useHomeHeaderActions({
     unreadCount: unreadQuery.data?.count ?? 0,

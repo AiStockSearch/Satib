@@ -1,5 +1,5 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { adsApi } from '@/api/ads';
 import { stableSearchAdsFilterKey, type SearchAdsFilterParams } from '@/api/ads/buildSearchAdsFilterParams';
@@ -94,6 +94,11 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
     staleTime: 60_000,
     gcTime: 30 * 60_000,
   });
+  const [hideLoadMoreByResponse, setHideLoadMoreByResponse] = useState(false);
+
+  useEffect(() => {
+    setHideLoadMoreByResponse(false);
+  }, [scopeCategoryId, settings.market, settings.locale, backendSortBy, adsFilterKey]);
 
   const featuredItems = useMemo(
     () =>
@@ -123,11 +128,27 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
   ]);
   const recommendationsItems = useMemo(() => feedItems, [feedItems]);
 
-  const onLoadMoreRecommendations = useCallback(() => {
-    if (adsFeedQuery.hasNextPage && !adsFeedQuery.isFetchingNextPage) {
-      void adsFeedQuery.fetchNextPage();
+  const canLoadMoreRecommendations = Boolean(adsFeedQuery.hasNextPage) && !hideLoadMoreByResponse;
+  const onLoadMoreRecommendations = useCallback(async () => {
+    if (!canLoadMoreRecommendations || adsFeedQuery.isFetchingNextPage) {
+      return;
     }
-  }, [adsFeedQuery]);
+
+    const prevPagesCount = adsFeedQuery.data?.pages.length ?? 0;
+    try {
+      const result = await adsFeedQuery.fetchNextPage();
+      const pages = result.data?.pages ?? [];
+      const hasAppendedPage = pages.length > prevPagesCount;
+      const appendedPage = hasAppendedPage ? pages[pages.length - 1] : undefined;
+      const appendedItemsCount = Array.isArray(appendedPage?.data) ? appendedPage.data.length : 0;
+
+      if (!hasAppendedPage || appendedItemsCount === 0) {
+        setHideLoadMoreByResponse(true);
+      }
+    } catch {
+      setHideLoadMoreByResponse(true);
+    }
+  }, [adsFeedQuery, canLoadMoreRecommendations]);
 
   const onRetry = useCallback(() => {
     // Предсказуемая политика retry: не стартуем параллельные refetch, если уже идёт fetch.
@@ -148,7 +169,7 @@ export function useHomeAdsData(settings: SatibRuntimeSettings, options: UseHomeA
     feedItems,
     accordionItems,
     recommendationsItems,
-    canLoadMoreRecommendations: Boolean(adsFeedQuery.hasNextPage),
+    canLoadMoreRecommendations,
     onLoadMoreRecommendations,
     status: {
       featured: {

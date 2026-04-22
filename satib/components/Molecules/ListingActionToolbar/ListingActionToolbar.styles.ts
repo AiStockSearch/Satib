@@ -6,6 +6,7 @@ import { s, vs } from '@/utils/scale';
 export const listingActionToolbarStyles = StyleSheet.create({
   container: {
     gap: vs(10),
+    flex:1,
   },
   showOnMapWrap: {
     alignItems: 'center',
@@ -19,6 +20,7 @@ export const listingActionToolbarStyles = StyleSheet.create({
   buttonWrap: {
     position: 'relative',
     flex: 1,
+    minHeight: vs(40),
   },
   sortActiveDot: {
     position: 'absolute',

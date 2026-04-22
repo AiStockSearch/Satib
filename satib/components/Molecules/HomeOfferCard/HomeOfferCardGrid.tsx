@@ -178,8 +178,9 @@ export const styles = StyleSheet.create({
    */
   cardGrid: {
     flex: 1,
-    width: '100%',
+    // width: '100%',
     borderRadius: vs(10),
+    // maxWidth: '50%',
     margin: vs(2),
   },
   outer: {
