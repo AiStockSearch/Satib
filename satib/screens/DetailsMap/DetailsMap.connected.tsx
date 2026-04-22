@@ -198,6 +198,16 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
       stream.markers.find((mk) => mk.id === stream.selectedId) ?? null
     );
   }, [stream.markers, stream.selectedId, streamMode]);
+  const selectedMarkerGroupSize = useMemo(() => {
+    if (!streamMode || !stream.selectedId || !selectedMarker) {
+      return 0;
+    }
+    return stream.markers.filter(
+      (m) =>
+        m.baseLat === selectedMarker.baseLat &&
+        m.baseLng === selectedMarker.baseLng,
+    ).length;
+  }, [selectedMarker, stream.markers, stream.selectedId, streamMode]);
 
   const safeLatitude = useMemo(() => {
     if (streamMode && selectedMarker) {
@@ -335,6 +345,26 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
     safeLongitude,
     streamMode,
   ]);
+
+  useEffect(() => {
+    if (!streamMode || !stream.selectedId) {
+      return;
+    }
+    uiLogInfo('details_map.marker.selected', {
+      itemId: stream.selectedId,
+      groupSize: selectedMarkerGroupSize,
+    });
+  }, [selectedMarkerGroupSize, stream.selectedId, streamMode]);
+
+  useEffect(() => {
+    if (!streamMode || !mapCard.error) {
+      return;
+    }
+    uiLogWarn('details_map.card.fetch.error', {
+      itemId: stream.selectedId ?? effectiveItemId,
+      error: mapCard.error.message || 'unknown',
+    });
+  }, [effectiveItemId, mapCard.error, stream.selectedId, streamMode]);
 
   const styles = useMemo(
     () =>
@@ -733,11 +763,33 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
               )}
         </MapView>
         <Pressable style={styles.listingCard} onPress={onPressCard}>
+          {streamMode && !stream.isInitLoading && stream.markers.length === 0 ? (
+            <Typography style={styles.imagesCollapsedHint}>Ничего не найдено на карте</Typography>
+          ) : null}
           {streamMode && stream.isInitLoading ? (
             <Typography style={styles.imagesCollapsedHint}>Загрузка объявлений…</Typography>
           ) : null}
           {streamMode && stream.error ? (
             <Typography style={styles.imagesCollapsedHint}>{stream.error}</Typography>
+          ) : null}
+          {streamMode && mapCard.isLoading ? (
+            <Typography style={styles.imagesCollapsedHint}>Загрузка карточки…</Typography>
+          ) : null}
+          {streamMode && mapCard.error ? (
+            <View style={{ marginTop: vs(6), gap: vs(4) }}>
+              <Typography style={styles.imagesCollapsedHint}>
+                {joinHttpErrorMessage(mapCard.error.message) || 'Не удалось загрузить карточку'}
+              </Typography>
+              <Pressable
+                onPress={() => {
+                  void mapCard.refetch();
+                }}
+              >
+                <Typography weight='medium' style={styles.imagesCollapsedHint}>
+                  Повторить
+                </Typography>
+              </Pressable>
+            </View>
           ) : null}
           {safeImageUris.length > 0 ? (
             isImagesExpanded ? (

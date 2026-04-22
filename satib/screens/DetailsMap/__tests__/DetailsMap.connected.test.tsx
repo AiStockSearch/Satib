@@ -70,6 +70,7 @@ jest.mock('@/components/Molecules/MapPriceBubbleMarker', () => ({
 }));
 
 const mockSetSelectedId = jest.fn();
+let mockSelectedId: string | null = 'a';
 jest.mock('@/api/ads/favoritesApi', () => ({
   favoritesApi: {
     check: jest.fn().mockResolvedValue({ isFavorite: false }),
@@ -95,7 +96,7 @@ jest.mock('../hooks/useDetailsMapListingsStream', () => ({
       { id: 'a', displayLat: 55, displayLng: 37, baseLat: 55, baseLng: 37 },
       { id: 'b', displayLat: 55.0001, displayLng: 37.0001, baseLat: 55, baseLng: 37 },
     ],
-    selectedId: 'a',
+    selectedId: mockSelectedId,
     setSelectedId: mockSetSelectedId,
     isInitLoading: false,
     error: null,
@@ -104,14 +105,10 @@ jest.mock('../hooks/useDetailsMapListingsStream', () => ({
 }));
 
 const mockPrefetch = jest.fn().mockResolvedValue(undefined);
+const mockRefetch = jest.fn().mockResolvedValue(undefined);
+const mockUseDetailsMapCard = jest.fn();
 jest.mock('../hooks/useDetailsMapCard', () => ({
-  useDetailsMapCard: () => ({
-    card: undefined,
-    isLoading: false,
-    error: null,
-    refetch: jest.fn(),
-    prefetchCard: mockPrefetch,
-  }),
+  useDetailsMapCard: (id: string | null) => mockUseDetailsMapCard(id),
 }));
 
 const mockCanGoBack = jest.fn(() => true);
@@ -123,8 +120,21 @@ describe('DetailsMapScreen (stream mode)', () => {
 
   beforeEach(() => {
     queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    mockSelectedId = 'a';
     mockSetSelectedId.mockReset();
+    mockSetSelectedId.mockImplementation((id: string | null) => {
+      mockSelectedId = id;
+    });
     mockPrefetch.mockClear();
+    mockRefetch.mockClear();
+    mockUseDetailsMapCard.mockReset();
+    mockUseDetailsMapCard.mockImplementation(() => ({
+      card: undefined,
+      isLoading: false,
+      error: null,
+      refetch: mockRefetch,
+      prefetchCard: mockPrefetch,
+    }));
   });
 
   function renderScreen() {
@@ -164,10 +174,32 @@ describe('DetailsMapScreen (stream mode)', () => {
   });
 
   it('renders a marker per stream marker and selects on marker press', () => {
-    renderScreen();
+    const view = renderScreen();
     const markers = screen.getAllByTestId('map-marker');
     expect(markers).toHaveLength(2);
     fireEvent.press(markers[1]!);
     expect(mockSetSelectedId).toHaveBeenCalledWith('b');
+    view.rerender(
+      <QueryClientProvider client={queryClient}>
+        <DetailsMapScreen
+          navigation={{ canGoBack: mockCanGoBack, goBack: mockGoBack, navigate: mockNavigate } as any}
+          route={
+            {
+              params: {
+                itemId: 'a',
+                title: 'T',
+                latitude: 55,
+                longitude: 37,
+                address: 'Addr',
+                source: 'search',
+                query: { query: 'q', sortBy: 'views:desc' },
+              },
+            } as any
+          }
+        />
+      </QueryClientProvider>,
+    );
+    expect(mockUseDetailsMapCard).toHaveBeenCalledWith('b');
+    expect(mockPrefetch).toHaveBeenCalledWith('b');
   });
 });
