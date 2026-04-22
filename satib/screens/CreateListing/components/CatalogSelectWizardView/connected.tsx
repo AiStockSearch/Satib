@@ -41,7 +41,6 @@ export function CatalogSelectWizard(props: CatalogSelectWizardProps) {
   const {
     openCategoryPicker,
     openSubcategoryPicker,
-    openRefineCategoryPicker
   } = useListingWizardCategoryPickers();
 
   const depth = categoryPath.length;
@@ -50,15 +49,12 @@ export function CatalogSelectWizard(props: CatalogSelectWizardProps) {
     [categoryBreadcrumbLabel],
   );
 
-  // memoize the categoryPrimaryValue, subcategoryValue, subcategoryDisabled, showRefineRow, refineValue
-  // using useMemo
-  // and return them as an object
+  // memoize the categoryPrimaryValue, subcategoryValue and subcategoryDisabled
+  // using useMemo and return them as an object
   const {
     categoryPrimaryValue,
     subcategoryValue,
     subcategoryDisabled,
-    showRefineRow,
-    refineValue,
   } = useMemo(() => {
     const breadcrumbLen = breadcrumbSegments.length;
     const placeholder = copy.subcategoryRowPlaceholder;
@@ -67,19 +63,10 @@ export function CatalogSelectWizard(props: CatalogSelectWizardProps) {
     const subcategoryValue =
       depth > 1 ? categoryPath[1]!.title : breadcrumbSegments[1] || placeholder;
     const subcategoryDisabled = depth < 1;
-    const showRefineRow = depth > 2 || breadcrumbLen > 2;
-    let refineValue = '';
-    if (depth > 2) {
-      refineValue = categoryPath.slice(2).map((s) => s.title).join(' · ');
-    } else if (breadcrumbLen > 2) {
-      refineValue = breadcrumbSegments.slice(2).join(' · ');
-    }
     return {
       categoryPrimaryValue,
       subcategoryValue,
       subcategoryDisabled,
-      showRefineRow,
-      refineValue,
     };
   }, [breadcrumbSegments, categoryPath, copy.subcategoryRowPlaceholder, depth]);
 
@@ -96,14 +83,6 @@ export function CatalogSelectWizard(props: CatalogSelectWizardProps) {
     };
   }, [copy.titleMinLengthHint, title, titleMaxLen, titleMinLen]);
 
-  // memoize the onPressRefineCategory
-  // using useMemo
-  // and return it as a function
-  const onPressRefineCategory = useMemo(
-    () => (depth > 1 ? openRefineCategoryPicker : openSubcategoryPicker),
-    [depth, openRefineCategoryPicker, openSubcategoryPicker],
-  );
-
   const onChangeTitle = useCallback(
     (v: string) => {
       onTitleChange(v.length > titleMaxLen ? v.slice(0, titleMaxLen) : v);
@@ -118,8 +97,6 @@ export function CatalogSelectWizard(props: CatalogSelectWizardProps) {
       categoryPrimaryValue={categoryPrimaryValue}
       subcategoryValue={subcategoryValue}
       subcategoryDisabled={subcategoryDisabled}
-      showRefineRow={showRefineRow}
-      refineValue={refineValue}
       treeLoading={treeLoading}
       hasTreeRoot={Boolean(categoryTreeRoot)}
       treeError={treeError}
@@ -129,7 +106,6 @@ export function CatalogSelectWizard(props: CatalogSelectWizardProps) {
       charCountText={charCountText}
       onPressCategory={openCategoryPicker}
       onPressSubcategory={openSubcategoryPicker}
-      onPressRefineCategory={onPressRefineCategory}
       copy={copy}
       navigationHome={navigationHome}
       styles={styles}

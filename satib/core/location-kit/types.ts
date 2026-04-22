@@ -1,4 +1,4 @@
-export type LocationAddressProvider = 'osm' | 'expo' | 'fallback';
+export type LocationAddressProvider = 'yandex' | 'osm' | 'expo' | 'fallback';
 
 export type LocationAddressParts = {
   label: string;

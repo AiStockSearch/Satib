@@ -32,8 +32,6 @@ export default {
         categoryPrimaryValue={baseCopy.subcategoryRowPlaceholder}
         subcategoryValue={baseCopy.subcategoryRowPlaceholder}
         subcategoryDisabled={true}
-        showRefineRow={false}
-        refineValue=''
         treeLoading={false}
         hasTreeRoot={true}
         treeError={false}
@@ -42,7 +40,7 @@ export default {
         charCountText='0/80'
         onPressCategory={() => undefined}
         onPressSubcategory={() => undefined}
-        onPressRefineCategory={() => undefined}
+        navigationHome={() => undefined}
         copy={baseCopy}
         styles={styles}
       />
@@ -61,8 +59,6 @@ export default {
         categoryPrimaryValue='Одежда'
         subcategoryValue='Куртки'
         subcategoryDisabled={false}
-        showRefineRow={false}
-        refineValue=''
         treeLoading={false}
         hasTreeRoot={true}
         treeError={false}
@@ -71,14 +67,14 @@ export default {
         charCountText='13/80'
         onPressCategory={() => undefined}
         onPressSubcategory={() => undefined}
-        onPressRefineCategory={() => undefined}
+        navigationHome={() => undefined}
         copy={baseCopy}
         styles={styles}
       />
     );
   },
 
-  WithRefineRow: () => {
+  FilledDeepPath: () => {
     const theme = useTheme<AppRestyleTheme>();
     const styles = useMemo(() => createListingWizardStep0Styles(theme.colors), [theme.colors]);
     const [title, setTitle] = useState('Диван раскладной');
@@ -90,8 +86,6 @@ export default {
         categoryPrimaryValue='Мебель'
         subcategoryValue='Диваны'
         subcategoryDisabled={false}
-        showRefineRow={true}
-        refineValue='Угловые · Для гостиной'
         treeLoading={false}
         hasTreeRoot={true}
         treeError={false}
@@ -100,7 +94,7 @@ export default {
         charCountText='16/80'
         onPressCategory={() => undefined}
         onPressSubcategory={() => undefined}
-        onPressRefineCategory={() => undefined}
+        navigationHome={() => undefined}
         copy={baseCopy}
         styles={styles}
       />
@@ -119,8 +113,6 @@ export default {
         categoryPrimaryValue={baseCopy.subcategoryRowPlaceholder}
         subcategoryValue={baseCopy.subcategoryRowPlaceholder}
         subcategoryDisabled={true}
-        showRefineRow={false}
-        refineValue=''
         treeLoading={true}
         hasTreeRoot={false}
         treeError={false}
@@ -129,7 +121,7 @@ export default {
         charCountText='0/80'
         onPressCategory={() => undefined}
         onPressSubcategory={() => undefined}
-        onPressRefineCategory={() => undefined}
+        navigationHome={() => undefined}
         copy={baseCopy}
         styles={styles}
       />
@@ -148,8 +140,6 @@ export default {
         categoryPrimaryValue='Мебель'
         subcategoryValue='Столы'
         subcategoryDisabled={false}
-        showRefineRow={false}
-        refineValue=''
         treeLoading={false}
         hasTreeRoot={false}
         treeError={true}
@@ -158,7 +148,7 @@ export default {
         charCountText='4/80'
         onPressCategory={() => undefined}
         onPressSubcategory={() => undefined}
-        onPressRefineCategory={() => undefined}
+        navigationHome={() => undefined}
         copy={baseCopy}
         styles={styles}
       />

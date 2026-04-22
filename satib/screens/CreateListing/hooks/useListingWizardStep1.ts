@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { fetchOsmForwardGeocodeFirst, resolveAddressFromLatLng } from '@/core/location-kit';
+import { fetchForwardGeocodeFirst, resolveAddressFromLatLng } from '@/core/location-kit';
 import {
   composeListingAddressLabel,
+  createAddressSearchPortWithFallback,
   createMockAddressSearchPort,
   type AddressSearchSuggestion,
   type ListingWizardAction,
@@ -102,9 +103,13 @@ export function useListingWizardStep1(
   options?: UseListingWizardStep1Options,
 ) {
   const coordinateFallbackSearchQuery = options?.coordinateFallbackSearchQuery ?? '';
-  const port = useMemo(() => createMockAddressSearchPort(), []);
+  const port = useMemo(
+    () => createAddressSearchPortWithFallback() ?? createMockAddressSearchPort(),
+    [],
+  );
   const [query, setQuery] = useState(draftLocation.addressLabel);
   const [suggestions, setSuggestions] = useState<AddressSearchSuggestion[]>([]);
+  const [recentSuggestions, setRecentSuggestions] = useState<AddressSearchSuggestion[]>([]);
   const [loading, setLoading] = useState(false);
   const requestSerialRef = useRef(0);
   const reverseGeocodeSerialRef = useRef(0);
@@ -124,12 +129,30 @@ export function useListingWizardStep1(
     setQuery(draftLocation.addressLabel);
   }, [draftLocation.addressLabel, draftLocation.latitude, draftLocation.longitude]);
 
+  const mergeRecentSuggestions = useCallback(
+    (next: AddressSearchSuggestion[]) => {
+      if (next.length === 0) return;
+      setRecentSuggestions((prev) => {
+        const seen = new Set<string>();
+        const merged: AddressSearchSuggestion[] = [];
+        for (const item of [...next, ...prev]) {
+          if (seen.has(item.id)) continue;
+          seen.add(item.id);
+          merged.push(item);
+          if (merged.length >= 12) break;
+        }
+        return merged;
+      });
+    },
+    [],
+  );
+
   useEffect(() => {
     const handle = setTimeout(() => {
       const q = query.trim();
       abortRef.current?.abort();
       if (!q) {
-        setSuggestions([]);
+        setSuggestions(recentSuggestions);
         setLoading(false);
         return;
       }
@@ -142,6 +165,7 @@ export function useListingWizardStep1(
         .then((list) => {
           if (serial !== requestSerialRef.current) return;
           setSuggestions(list);
+          mergeRecentSuggestions(list);
         })
         .catch((err: unknown) => {
           if (err instanceof DOMException && err.name === 'AbortError') return;
@@ -153,7 +177,7 @@ export function useListingWizardStep1(
         });
     }, SEARCH_DEBOUNCE_MS);
     return () => clearTimeout(handle);
-  }, [query, port]);
+  }, [mergeRecentSuggestions, port, query, recentSuggestions]);
 
   const selectSuggestion = useCallback(
     (s: AddressSearchSuggestion) => {
@@ -171,8 +195,9 @@ export function useListingWizardStep1(
       });
       setQuery(s.formattedLabel);
       setSuggestions([]);
+      mergeRecentSuggestions([s]);
     },
-    [dispatch],
+    [dispatch, mergeRecentSuggestions],
   );
 
   const applyReverseGeocode = useCallback(
@@ -288,7 +313,7 @@ export function useListingWizardStep1(
       }
 
       try {
-        const hit = await fetchOsmForwardGeocodeFirst(label, {
+        const hit = await fetchForwardGeocodeFirst(label, {
           acceptLanguage: 'ru',
           signal: ac.signal,
         });

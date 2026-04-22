@@ -16,9 +16,6 @@ export type CatalogSelectWizardViewProps = {
   subcategoryValue: string;
   subcategoryDisabled: boolean;
 
-  showRefineRow: boolean;
-  refineValue: string;
-
   treeLoading: boolean;
   hasTreeRoot: boolean;
   treeError: boolean;
@@ -30,8 +27,6 @@ export type CatalogSelectWizardViewProps = {
 
   onPressCategory: () => void;
   onPressSubcategory: () => void;
-  onPressRefineCategory: () => void;
-
   copy: {
     titleLabel: string;
     titlePlaceholder: string;
@@ -58,8 +53,6 @@ function areCatalogSelectWizardViewPropsEqual(
   if (prev.categoryPrimaryValue !== next.categoryPrimaryValue) return false;
   if (prev.subcategoryValue !== next.subcategoryValue) return false;
   if (prev.subcategoryDisabled !== next.subcategoryDisabled) return false;
-  if (prev.showRefineRow !== next.showRefineRow) return false;
-  if (prev.refineValue !== next.refineValue) return false;
   if (prev.treeLoading !== next.treeLoading) return false;
   if (prev.hasTreeRoot !== next.hasTreeRoot) return false;
   if (prev.treeError !== next.treeError) return false;
@@ -69,7 +62,6 @@ function areCatalogSelectWizardViewPropsEqual(
   if (prev.charCountText !== next.charCountText) return false;
   if (prev.onPressCategory !== next.onPressCategory) return false;
   if (prev.onPressSubcategory !== next.onPressSubcategory) return false;
-  if (prev.onPressRefineCategory !== next.onPressRefineCategory) return false;
   if (prev.navigationHome !== next.navigationHome) return false;
   if (prev.styles !== next.styles) return false;
 
@@ -96,8 +88,6 @@ function CatalogSelectWizardViewInner(props: CatalogSelectWizardViewProps) {
     categoryPrimaryValue,
     subcategoryValue,
     subcategoryDisabled,
-    showRefineRow,
-    refineValue,
     treeLoading,
     hasTreeRoot,
     treeError,
@@ -107,7 +97,6 @@ function CatalogSelectWizardViewInner(props: CatalogSelectWizardViewProps) {
     charCountText,
     onPressCategory,
     onPressSubcategory,
-    onPressRefineCategory,
     copy,
     styles,
     navigationHome,
@@ -155,14 +144,6 @@ function CatalogSelectWizardViewInner(props: CatalogSelectWizardViewProps) {
           disabled={subcategoryDisabled}
           onPress={onPressSubcategory}
         />
-        {showRefineRow ? (
-          <FilterSelectField
-            label={copy.refineCategoryRowLabel}
-            value={refineValue || copy.subcategoryRowPlaceholder}
-            testID='listing-wizard-step-0-refine-category'
-            onPress={onPressRefineCategory}
-          />
-        ) : null}
       </View>
       {treeError ? (
         <View style={styles.retryBox}>

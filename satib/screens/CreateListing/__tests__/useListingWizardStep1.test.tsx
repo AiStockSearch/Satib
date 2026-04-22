@@ -22,7 +22,7 @@ jest.mock('@/core/location-kit', () => {
   const actual = jest.requireActual<typeof import('@/core/location-kit')>('@/core/location-kit');
   return {
     ...actual,
-    fetchOsmForwardGeocodeFirst: jest.fn().mockResolvedValue(null),
+    fetchForwardGeocodeFirst: jest.fn().mockResolvedValue(null),
   };
 });
 
@@ -42,8 +42,8 @@ const EMPTY_LOCATION: ListingWizardLocation = {
 describe('useListingWizardStep1', () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    (LocationKit.fetchOsmForwardGeocodeFirst as jest.Mock).mockReset();
-    (LocationKit.fetchOsmForwardGeocodeFirst as jest.Mock).mockResolvedValue(null);
+    (LocationKit.fetchForwardGeocodeFirst as jest.Mock).mockReset();
+    (LocationKit.fetchForwardGeocodeFirst as jest.Mock).mockResolvedValue(null);
     LocationKit.clearOsmReverseCacheForTests();
     if (typeof global.fetch !== 'function') {
       (global as unknown as { fetch: typeof fetch }).fetch = jest.fn() as unknown as typeof fetch;
@@ -92,7 +92,7 @@ describe('useListingWizardStep1', () => {
     expect(result.current.searchLoading).toBe(false);
   });
 
-  it('clears suggestions when query is empty after debounce', async () => {
+  it('restores recent suggestions when query is empty after debounce', async () => {
     const dispatch = jest.fn();
     const { result } = renderHook(() => useListingWizardStep1(EMPTY_LOCATION, dispatch));
 
@@ -108,7 +108,7 @@ describe('useListingWizardStep1', () => {
     });
 
     await waitFor(() => {
-      expect(result.current.suggestions).toEqual([]);
+      expect(result.current.suggestions.length).toBeGreaterThan(0);
       expect(result.current.searchLoading).toBe(false);
     });
   });
@@ -520,7 +520,7 @@ describe('useListingWizardStep1', () => {
   });
 
   it('submitManualAddressToMap sets coordinates from forward geocode hit', async () => {
-    (LocationKit.fetchOsmForwardGeocodeFirst as jest.Mock).mockResolvedValue({
+    (LocationKit.fetchForwardGeocodeFirst as jest.Mock).mockResolvedValue({
       latitude: 55.75,
       longitude: 37.62,
       displayName: 'Москва, Тверская улица, 1',
@@ -571,12 +571,12 @@ describe('useListingWizardStep1', () => {
       });
     });
     expect(ok).toBe(false);
-    expect(LocationKit.fetchOsmForwardGeocodeFirst).not.toHaveBeenCalled();
+    expect(LocationKit.fetchForwardGeocodeFirst).not.toHaveBeenCalled();
     expect(dispatch).not.toHaveBeenCalled();
   });
 
   it('submitManualAddressToMap saves text without coords when forward geocode finds nothing', async () => {
-    (LocationKit.fetchOsmForwardGeocodeFirst as jest.Mock).mockResolvedValue(null);
+    (LocationKit.fetchForwardGeocodeFirst as jest.Mock).mockResolvedValue(null);
     const dispatch = jest.fn();
     const { result } = renderHook(() => useListingWizardStep1(EMPTY_LOCATION, dispatch));
 
@@ -610,7 +610,7 @@ describe('useListingWizardStep1', () => {
   });
 
   it('submitManualAddressToMap fills street and houseNumber from forward hit when fields are empty', async () => {
-    (LocationKit.fetchOsmForwardGeocodeFirst as jest.Mock).mockResolvedValue({
+    (LocationKit.fetchForwardGeocodeFirst as jest.Mock).mockResolvedValue({
       latitude: 54.73,
       longitude: 55.96,
       displayName: 'Россия, Республика Башкортостан, Уфа, улица Ленина, 25',

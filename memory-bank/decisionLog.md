@@ -1529,6 +1529,12 @@
 
 ---
 
+## 2026-04-22
+
+- `rnd-listing-location-persistence-and-cache-validation-2026-04-22.md` | `CreateListing` + `Home/HomeSearch` + `Details`: рекомендован Option 2 — persisted listing-level `locationSnapshot` как SoT для `lat/lng + address`, с обязательной валидацией соответствия перед submit.
+
+---
+
 ## Status Overview
 
 - **Total Decisions Made**: X

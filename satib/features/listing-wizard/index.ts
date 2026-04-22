@@ -30,6 +30,7 @@ export type {
   ReverseGeocodeResult,
 } from './data/addressSearchTypes';
 export { createMockAddressSearchPort } from './data/mockAddressSearchPort';
+export { createAddressSearchPortWithFallback, createYandexAddressSearchPort } from './data/yandexAddressSearchPort';
 export {
   categoryPathEndsAtLeaf,
   collectNodesInSubtree,

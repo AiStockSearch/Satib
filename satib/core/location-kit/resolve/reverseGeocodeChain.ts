@@ -5,7 +5,9 @@ import {
 } from '../logging';
 import type { LocationAddressParts, ResolveAddressFromLatLngOptions } from '../types';
 import { fetchExpoReverseGeocode } from './expoReverse';
+import { resolveYandexGeocodeConfig } from './geocodeProvider';
 import { fetchOsmReverseGeocode } from './osmReverse';
+import { fetchYandexReverseGeocode } from './yandexGeocode';
 
 export async function resolveAddressFromLatLng(
   latitude: number,
@@ -36,6 +38,35 @@ export async function resolveAddressFromLatLng(
   }
 
   logReverseGeocodeStart({ correlationId, lat, lng });
+
+  const yandex = resolveYandexGeocodeConfig();
+  if (yandex.enabled) {
+    const byYandex = await fetchYandexReverseGeocode(lat, lng, {
+      apiKey: yandex.apiKey,
+      acceptLanguage: acceptLanguage === 'ru' ? 'ru_RU' : 'en_US',
+      signal: options?.signal,
+      correlationId,
+    });
+    if (byYandex?.displayName) {
+      logReverseGeocodeOutcome({
+        correlationId,
+        provider: 'yandex',
+        latencyMs: Date.now() - t0,
+        labelLength: byYandex.displayName.length,
+      });
+      return {
+        label: byYandex.displayName,
+        cityName: byYandex.cityName || undefined,
+        regionName: byYandex.regionName || undefined,
+        districtName: byYandex.districtName || undefined,
+        postalCode: byYandex.postalCode || undefined,
+        street: byYandex.street || undefined,
+        houseNumber: byYandex.houseNumber || undefined,
+        provider: 'yandex',
+        coordinateOnly: false,
+      };
+    }
+  }
 
   const osm = await fetchOsmReverseGeocode(lat, lng, {
     acceptLanguage,

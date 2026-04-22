@@ -16,7 +16,7 @@ export function logReverseGeocodeStart(fields: { correlationId?: string; lat: nu
 
 export function logReverseGeocodeOutcome(fields: {
   correlationId?: string;
-  provider: 'osm' | 'expo' | 'fallback' | 'local_heuristic';
+  provider: 'yandex' | 'osm' | 'expo' | 'fallback' | 'local_heuristic';
   latencyMs: number;
   degraded?: boolean;
   labelLength?: number;
@@ -26,7 +26,7 @@ export function logReverseGeocodeOutcome(fields: {
 
 export function logReverseGeocodeStepFailed(fields: {
   correlationId?: string;
-  step: 'osm' | 'expo';
+  step: 'yandex' | 'osm' | 'expo';
   message: string;
 }): void {
   uiLogWarn('locationKit.reverse.step_failed', fields);
