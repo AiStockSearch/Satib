@@ -8,6 +8,7 @@ import {
 import {
   REALTY_MAP_BBOX_LIMITS,
   REALTY_MAP_VIEWPORT_DEBOUNCE_MS,
+  type RealtyMapAddressOption,
   type RealtyMapController,
   type RealtyMapRegion,
 } from '@/screens/RealtyMap/RealtyMap.types';
@@ -38,10 +39,23 @@ function useDebouncedValue<T>(value: T, delayMs: number): T {
   return debouncedValue;
 }
 
-export function useRealtyMapController(): RealtyMapController {
+type RealtyMapControllerActions = {
+  onMyLocation?: () => void;
+  onZoomIn?: () => void;
+  onZoomOut?: () => void;
+  onAddressSelect?: (address: RealtyMapAddressOption) => void;
+};
+
+type RealtyMapControllerOptions = {
+  actions?: RealtyMapControllerActions;
+};
+
+export function useRealtyMapController(options?: RealtyMapControllerOptions): RealtyMapController {
   const [mapReady, setMapReady] = useState(false);
   const [bboxInput, setBboxInput] = useState<BoundingBox | null>(null);
   const [lastFetchBboxKey, setLastFetchBboxKey] = useState<string | null>(null);
+  const [isAddressSearchVisible, setIsAddressSearchVisible] = useState(false);
+  const [selectedAddress, setSelectedAddress] = useState<RealtyMapAddressOption | null>(null);
   const debouncedBbox = useDebouncedValue(bboxInput, REALTY_MAP_VIEWPORT_DEBOUNCE_MS);
 
   const onMapReady = useCallback(() => {
@@ -61,6 +75,47 @@ export function useRealtyMapController(): RealtyMapController {
     [mapReady],
   );
 
+  const onMyLocationPress = useCallback(() => {
+    if (!mapReady) {
+      return;
+    }
+    options?.actions?.onMyLocation?.();
+  }, [mapReady, options?.actions]);
+
+  const onZoomInPress = useCallback(() => {
+    if (!mapReady) {
+      return;
+    }
+    options?.actions?.onZoomIn?.();
+  }, [mapReady, options?.actions]);
+
+  const onZoomOutPress = useCallback(() => {
+    if (!mapReady) {
+      return;
+    }
+    options?.actions?.onZoomOut?.();
+  }, [mapReady, options?.actions]);
+
+  const onOpenAddressSearch = useCallback(() => {
+    setIsAddressSearchVisible(true);
+  }, []);
+
+  const onCloseAddressSearch = useCallback(() => {
+    setIsAddressSearchVisible(false);
+  }, []);
+
+  const onSelectAddress = useCallback(
+    (address: RealtyMapAddressOption) => {
+      if (!mapReady) {
+        return;
+      }
+      setSelectedAddress(address);
+      setIsAddressSearchVisible(false);
+      options?.actions?.onAddressSelect?.(address);
+    },
+    [mapReady, options?.actions],
+  );
+
   useEffect(() => {
     if (!debouncedBbox) {
       setLastFetchBboxKey(null);
@@ -75,12 +130,35 @@ export function useRealtyMapController(): RealtyMapController {
       mapReady,
       bboxInput,
       debouncedBbox,
+      isAddressSearchVisible,
+      selectedAddress,
       onMapReady,
       onRegionChangeComplete,
+      onMyLocationPress,
+      onZoomInPress,
+      onZoomOutPress,
+      onOpenAddressSearch,
+      onCloseAddressSearch,
+      onSelectAddress,
       debug: {
         lastFetchBboxKey,
       },
     }),
-    [bboxInput, debouncedBbox, lastFetchBboxKey, mapReady, onMapReady, onRegionChangeComplete],
+    [
+      bboxInput,
+      debouncedBbox,
+      isAddressSearchVisible,
+      lastFetchBboxKey,
+      mapReady,
+      onCloseAddressSearch,
+      onMapReady,
+      onMyLocationPress,
+      onOpenAddressSearch,
+      onRegionChangeComplete,
+      onSelectAddress,
+      onZoomInPress,
+      onZoomOutPress,
+      selectedAddress,
+    ],
   );
 }

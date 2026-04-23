@@ -30,8 +30,23 @@ export type RealtyMapControllerDebugState = {
   lastFetchBboxKey: string | null;
 };
 
+export type RealtyMapAddressOption = {
+  id: string;
+  label: string;
+  latitude: number;
+  longitude: number;
+};
+
 export type RealtyMapController = RealtyMapControllerState & {
   onMapReady: () => void;
   onRegionChangeComplete: (region: RealtyMapRegion) => void;
+  isAddressSearchVisible?: boolean;
+  selectedAddress?: RealtyMapAddressOption | null;
+  onMyLocationPress?: () => void;
+  onZoomInPress?: () => void;
+  onZoomOutPress?: () => void;
+  onOpenAddressSearch?: () => void;
+  onCloseAddressSearch?: () => void;
+  onSelectAddress?: (address: RealtyMapAddressOption) => void;
   debug: RealtyMapControllerDebugState;
 };
