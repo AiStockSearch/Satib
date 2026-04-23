@@ -16,7 +16,7 @@ export function logReverseGeocodeStart(fields: { correlationId?: string; lat: nu
 
 export function logReverseGeocodeOutcome(fields: {
   correlationId?: string;
-  provider: 'yandex' | 'osm' | 'expo' | 'fallback' | 'local_heuristic';
+  provider: 'backend' | 'yandex' | 'osm' | 'expo' | 'fallback' | 'local_heuristic';
   latencyMs: number;
   degraded?: boolean;
   labelLength?: number;
@@ -26,7 +26,7 @@ export function logReverseGeocodeOutcome(fields: {
 
 export function logReverseGeocodeStepFailed(fields: {
   correlationId?: string;
-  step: 'yandex' | 'osm' | 'expo';
+  step: 'backend' | 'yandex' | 'osm' | 'expo';
   message: string;
 }): void {
   uiLogWarn('locationKit.reverse.step_failed', fields);
@@ -43,4 +43,29 @@ export function sanitizeForwardGeocodeFailureMessage(error: unknown): string {
 
 export function logForwardGeocodeFailed(fields: { correlationId?: string; message: string }): void {
   uiLogWarn('locationKit.forward.step_failed', fields);
+}
+
+/** Backend geo reverse HTTP failure (4xx/5xx) — отдельное событие для дашбордов/алертов. */
+export function logGeoReverseHttpError(fields: { status: number; correlationId?: string }): void {
+  uiLogWarn('geo.reverse.http_error', fields);
+}
+
+/** Backend geo suggest HTTP failure (4xx/5xx). */
+export function logGeoSuggestHttpError(fields: { status: number; correlationId?: string }): void {
+  uiLogWarn('geo.suggest.http_error', fields);
+}
+
+/** Клиентский guard: запрос короче серверного минимума (см. RFC `geo/suggest`). */
+export function logGeoSuggestShortQuery(fields: { queryLength: number; correlationId?: string }): void {
+  uiLogInfo('geo.suggest.short_query', fields);
+}
+
+/** Цепочка ушла с primary backend на следующий провайдер (reverse/forward). */
+export function logGeoProviderFallback(fields: {
+  stage: 'reverse' | 'forward';
+  reason: 'backend_miss' | 'backend_incomplete' | 'backend_empty_candidates';
+  correlationId?: string;
+  resolvedProvider?: string;
+}): void {
+  uiLogInfo('geo.provider.fallback', fields);
 }

@@ -162,7 +162,7 @@ const ListingDetailsContentBase = memo(function ListingDetailsContent({
                   ? { label: u.editSectionLabel, onPress: onPressEditLocation, testID: 'listing-preview-edit-location' }
                   : undefined
               }
-              hideOpenMapLink={mode === 'previewEdit'}
+              hideOpenMapLink={mode === 'previewEdit' || !hasListingCoordinates}
             />
           );
         case 'description':

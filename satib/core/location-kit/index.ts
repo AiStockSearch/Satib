@@ -20,6 +20,16 @@ export type { OsmReverseGeocodeRow, FetchOsmReverseGeocodeOptions } from './reso
 export { fetchOsmForwardGeocodeFirst } from './resolve/osmForward';
 export { fetchOsmForwardGeocodeCandidates } from './resolve/osmForward';
 export type { OsmForwardGeocodeHit, FetchOsmForwardGeocodeOptions } from './resolve/osmForward';
+export {
+  fetchGeoBackendReverse,
+  fetchGeoBackendSuggest,
+  fetchGeoBackendSuggestCandidates,
+  isGeoBackendConfigured,
+} from './resolve/geoBackend';
+export type {
+  GeoBackendReverseResponse,
+  GeoBackendSuggestItem,
+} from './resolve/geoBackend';
 export { fetchForwardGeocodeFirst } from './resolve/forwardGeocodeFactory';
 export {
   fetchYandexForwardGeocodeFirst,
@@ -46,13 +56,21 @@ export {
   locationHistoryCacheStore,
 } from './cache/locationCacheSingleton';
 export { withLayerTelemetry } from './resolve/pipeline/interceptors';
-export { toLocationAddressFromOsm, toLocationAddressFromYandex } from './resolve/pipeline/adapters';
+export {
+  toLocationAddressFromGeoBackend,
+  toLocationAddressFromOsm,
+  toLocationAddressFromYandex,
+} from './resolve/pipeline/adapters';
 export type { Layer, LayerContext, ReverseGeocodeLayer, ReverseGeocodeLayerInput } from './resolve/pipeline/types';
 
 export { formatCoordinateFallbackLabel } from './format/formatCoordinateFallback';
 export { toMapReverseGeocodeResult } from './format/toMapReverseGeocodeResult';
 
 export {
+  logGeoProviderFallback,
+  logGeoReverseHttpError,
+  logGeoSuggestHttpError,
+  logGeoSuggestShortQuery,
   logReverseGeocodeOutcome,
   logReverseGeocodeStart,
   logReverseGeocodeStepFailed,

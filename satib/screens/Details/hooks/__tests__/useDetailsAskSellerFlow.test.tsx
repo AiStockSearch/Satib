@@ -188,7 +188,7 @@ describe('useDetailsAskSellerFlow', () => {
   it('opens blocked-send modal callback for 403 blocked error with known chatId', async () => {
     mockSendMessage.mockRejectedValueOnce({
       isAxiosError: true,
-      response: { status: 403 },
+      response: { status: 409 },
       message: 'User blocked',
     });
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -231,7 +231,7 @@ describe('useDetailsAskSellerFlow', () => {
     mockCreateChat.mockResolvedValueOnce({ chatId: 'chat-456' });
     mockSendMessage.mockRejectedValueOnce({
       isAxiosError: true,
-      response: { status: 403 },
+      response: { status: 409 },
       message: 'User blocked',
     });
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -273,7 +273,7 @@ describe('useDetailsAskSellerFlow', () => {
   it('opens blocked-send modal callback when createChat fails with blocked 403', async () => {
     mockCreateChat.mockRejectedValueOnce({
       isAxiosError: true,
-      response: { status: 403 },
+      response: { status: 409 },
       message: 'Пользователь заблокирован',
     });
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });

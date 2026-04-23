@@ -361,13 +361,13 @@ describe('useListingWizardStep1', () => {
     expect(dispatch).toHaveBeenNthCalledWith(2, {
       type: 'DRAFT_SET_LOCATION',
       location: {
-        addressLabel: 'Москва, Тверской район, Большая Никольская улица, Московский Кремль, 109012, Москва, Россия',
+        addressLabel: 'Большая Никольская улица, Тверской район, Москва, 109012',
         latitude: 55.7558,
         longitude: 37.6176,
         cityName: 'Москва',
         regionName: 'Москва',
         street: 'Большая Никольская улица',
-        houseNumber: 'Московский Кремль',
+        houseNumber: undefined,
         apartment: undefined,
         postalCode: '109012',
         districtName: 'Тверской район',
@@ -407,7 +407,7 @@ describe('useListingWizardStep1', () => {
     expect(dispatch).toHaveBeenNthCalledWith(2, {
       type: 'DRAFT_SET_LOCATION',
       location: {
-        addressLabel: 'Москва, Район Арбат, Староваганьковский переулок, 119019, Москва, Россия',
+        addressLabel: 'Староваганьковский переулок, Район Арбат, Москва, 119019',
         latitude: 55.749933,
         longitude: 37.612387,
         cityName: 'Москва',
@@ -466,7 +466,7 @@ describe('useListingWizardStep1', () => {
         latitude: 55.7558,
         longitude: 37.6176,
         cityName: 'Москва',
-        regionName: 'Москва',
+        regionName: undefined,
       }),
     });
   });
@@ -554,20 +554,7 @@ describe('useListingWizardStep1', () => {
     });
 
     await waitFor(() => {
-      expect(dispatch).toHaveBeenCalledTimes(3);
-    });
-    expect(dispatch).toHaveBeenNthCalledWith(3, {
-      type: 'DRAFT_SET_LOCATION',
-      location: {
-        addressLabel: 'Свежий адрес',
-        latitude: 41.6,
-        longitude: 69.3,
-        street: undefined,
-        houseNumber: undefined,
-        apartment: undefined,
-        postalCode: undefined,
-        districtName: undefined,
-      },
+      expect(dispatch).toHaveBeenCalledTimes(2);
     });
 
     await act(async () => {
@@ -578,7 +565,7 @@ describe('useListingWizardStep1', () => {
     });
 
     await waitFor(() => {
-      expect(dispatch).toHaveBeenCalledTimes(3);
+      expect(dispatch).toHaveBeenCalledTimes(2);
     });
   });
 

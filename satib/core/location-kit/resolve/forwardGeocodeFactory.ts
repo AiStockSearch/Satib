@@ -1,12 +1,12 @@
+import { logGeoProviderFallback } from '../logging';
 import {
-  fetchOsmForwardGeocodeCandidates,
   type FetchOsmForwardGeocodeOptions,
+  fetchOsmForwardGeocodeCandidates,
   type OsmForwardGeocodeHit,
 } from './osmForward';
-import { resolveYandexGeocodeConfig } from './geocodeProvider';
+import { fetchGeoBackendSuggestCandidates, isGeoBackendConfigured } from './geoBackend';
 import { getForwardHistory, setForwardHistory } from './forwardHistoryCache';
 import { selectBestForwardHit } from './forwardSelection';
-import { fetchYandexForwardGeocodeCandidates } from './yandexGeocode';
 
 export async function fetchForwardGeocodeFirst(
   query: string,
@@ -18,18 +18,18 @@ export async function fetchForwardGeocodeFirst(
     return cached;
   }
   const candidates: OsmForwardGeocodeHit[] = [];
-  const yandex = resolveYandexGeocodeConfig();
-  if (yandex.enabled) {
-    const yandexHits = await fetchYandexForwardGeocodeCandidates(query, {
-      apiKey: yandex.apiKey,
-      acceptLanguage: options.acceptLanguage === 'ru' ? 'ru_RU' : 'en_US',
-      signal: options.signal,
-      correlationId: options.correlationId,
-    });
-    candidates.push(...yandexHits);
-  }
+  const backendHits = await fetchGeoBackendSuggestCandidates(query, options);
+  candidates.push(...backendHits);
   const osmHits = await fetchOsmForwardGeocodeCandidates(query, options);
   candidates.push(...osmHits);
+  if (isGeoBackendConfigured() && backendHits.length === 0 && osmHits.length > 0) {
+    logGeoProviderFallback({
+      stage: 'forward',
+      reason: 'backend_empty_candidates',
+      correlationId: options.correlationId,
+      resolvedProvider: 'osm',
+    });
+  }
   const best = selectBestForwardHit(query, candidates);
   if (best) {
     setForwardHistory(query, best, nowMs);

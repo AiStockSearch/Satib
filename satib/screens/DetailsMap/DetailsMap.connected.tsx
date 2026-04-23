@@ -35,6 +35,7 @@ const arrowLeftIcon = `
 `;
 
 export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, route }: Props) {
+  const routeParams = (route.params ?? {}) as AppStackParamList['DetailsMap'];
   const {
     latitude,
     longitude,
@@ -47,11 +48,11 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
     existingChatId,
     characteristicsLine,
     itemId,
-  } = route.params;
+  } = routeParams;
   const stream = useDetailsMapListingsStream({
-    source: route.params.source,
-    query: route.params.query,
-    initialItemId: route.params.initialItemId,
+    source: routeParams.source,
+    query: routeParams.query,
+    initialItemId: routeParams.initialItemId,
   });
   const streamMode = stream.streamMode;
   const mapCard = useDetailsMapCard(streamMode ? stream.selectedId : null);
@@ -312,6 +313,7 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
   const [isImagesExpanded, setIsImagesExpanded] = useState(false);
   const [isGalleryVisible, setIsGalleryVisible] = useState(false);
   const [galleryStartIndex, setGalleryStartIndex] = useState(0);
+  const [isMapReady, setIsMapReady] = useState(false);
   const [isFavorite, setIsFavorite] = useState(false);
   const [isFavoriteLoading, setIsFavoriteLoading] = useState(false);
   const insets = useSafeAreaInsets();
@@ -416,7 +418,7 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
       navigation.goBack();
       return;
     }
-    navigation.navigate(APP_ROUTER.Details, { itemId: effectiveItemId, title: route.params.title });
+    navigation.navigate(APP_ROUTER.Details, { itemId: effectiveItemId, title: routeParams.title });
   };
 
   const onPressCall = useCallback(() => {
@@ -558,6 +560,9 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
   );
 
   const focusMarkerToTopThird = useCallback(() => {
+    if (!isMapReady) {
+      return;
+    }
     uiLogInfo('details_map.marker.focus_top_third', { itemId: effectiveItemId });
     mapRef.current?.animateCamera(
       {
@@ -565,19 +570,43 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
       },
       { duration: 280 },
     );
-  }, [effectiveItemId, mapLatitude, mapLongitude]);
+  }, [effectiveItemId, isMapReady, mapLatitude, mapLongitude]);
+
+  const isSelectedMarkerReady = useMemo(() => {
+    if (!streamMode) {
+      return hasActiveCoords;
+    }
+    if (!stream.selectedId) {
+      return false;
+    }
+    if (selectedMarker && selectedMarker.id === stream.selectedId) {
+      return true;
+    }
+    if (stream.currentItem && stream.currentItem.id === stream.selectedId) {
+      return true;
+    }
+    if (mapCard.card && mapCard.card.id === stream.selectedId) {
+      return true;
+    }
+    return false;
+  }, [
+    hasActiveCoords,
+    mapCard.card,
+    selectedMarker,
+    stream.currentItem,
+    stream.selectedId,
+    streamMode,
+  ]);
 
   useEffect(() => {
-    if (!Number.isFinite(mapLatitude) || !Number.isFinite(mapLongitude)) {
+    if (!isMapReady || !Number.isFinite(mapLatitude) || !Number.isFinite(mapLongitude)) {
       return;
     }
-    mapRef.current?.animateCamera(
-      {
-        center: { latitude: mapLatitude, longitude: mapLongitude },
-      },
-      { duration: 220 },
-    );
-  }, [mapLatitude, mapLongitude]);
+    if (!isSelectedMarkerReady) {
+      return;
+    }
+    focusMarkerToTopThird();
+  }, [focusMarkerToTopThird, isMapReady, isSelectedMarkerReady, mapLatitude, mapLongitude]);
 
   const onPressStreamMarker = useCallback(
     (markerId: string) => {
@@ -641,8 +670,8 @@ export const DetailsMapScreen = memo(function DetailsMapScreen({ navigation, rou
             longitudeDelta: 0.012,
           }}
           onMapReady={() => {
+            setIsMapReady(true);
             uiLogInfo('details_map.map.ready', { itemId: effectiveItemId });
-            focusMarkerToTopThird();
           }}
           onPress={() => {
             uiLogInfo('details_map.map.tap', {

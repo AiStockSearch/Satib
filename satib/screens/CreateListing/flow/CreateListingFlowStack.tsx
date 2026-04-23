@@ -8,7 +8,7 @@ import { showBriefHintToast } from '@/components/Molecules/BriefHintToast/briefH
 import { clampStepIndex } from '@/features/listing-wizard/model/listingWizardState';
 import { useSatibRuntimeSettings } from '@/hooks/useSatibRuntimeSettings';
 import type { AppStackParamList } from '@/navigation/types';
-import { hasListingWizardDraftProgress, useListingWizard } from '@/features/listing-wizard';
+import { useListingWizard } from '@/features/listing-wizard';
 import type { ListingWizardState } from '@/features/listing-wizard';
 import { WizardStep0Connected } from '../steps/WizardStep0';
 import { WizardStep1Connected } from '../steps/WizardStep1';
@@ -28,13 +28,22 @@ import { CreateListingProviders } from './CreateListingProviders';
 const Stack = createNativeStackNavigator<CreateListingFlowParamList>();
 let cachedCreateListingDraftState: ListingWizardState | null = null;
 
+function hasResumeDraftTrigger(state: ListingWizardState | null): boolean {
+  if (!state) return false;
+  const draft = state.draft;
+  if (String(draft.title ?? '').trim().length > 0) return true;
+  if (draft.categoryPath.length > 0) return true;
+  if (draft.categoryId != null || draft.subcategoryId != null) return true;
+  return false;
+}
+
 function CreateListingFlowCleanupGate({ flowMode }: { flowMode: 'create' | 'republish' | 'edit' }) {
   const { state: wizardState } = useListingWizard();
   const { dispatch: publishDispatch } = useCreateListingPublish();
 
   useEffect(() => {
     return () => {
-      if (flowMode === 'create' && hasListingWizardDraftProgress(wizardState.draft)) {
+      if (flowMode === 'create' && hasResumeDraftTrigger(wizardState)) {
         cachedCreateListingDraftState = wizardState;
       } else {
         cachedCreateListingDraftState = null;
@@ -60,7 +69,12 @@ function CreateListingDraftResumeGate({
     if (flowMode !== 'create') return;
     if (!cachedCreateListingDraftState) return;
     if (promptedRef.current) return;
-    if (!hasListingWizardDraftProgress(state.draft)) return;
+    if (!hasResumeDraftTrigger(cachedCreateListingDraftState)) {
+      cachedCreateListingDraftState = null;
+      dispatch({ type: 'WIZARD_RESET', market: settings.market });
+      return;
+    }
+    if (!hasResumeDraftTrigger(state)) return;
     promptedRef.current = true;
 
     Alert.alert(copy.resumeDraftDialog.title, copy.resumeDraftDialog.description, [
@@ -85,7 +99,7 @@ function CreateListingDraftResumeGate({
     dispatch,
     flowMode,
     settings.market,
-    state.draft,
+    state,
   ]);
 
   return null;
@@ -108,9 +122,10 @@ function CreateListingFlowWithOptions() {
   const needsListItemHydration = flowMode === 'republish' || flowMode === 'edit';
 
   const initialWizardState = useMemo(() => {
-    if (flowMode === 'create' && cachedCreateListingDraftState) {
+    if (flowMode === 'create' && hasResumeDraftTrigger(cachedCreateListingDraftState)) {
       return cachedCreateListingDraftState;
     }
+    if (flowMode === 'create') cachedCreateListingDraftState = null;
     if (!needsListItemHydration || !republishListItem || !sourceAdId) return undefined;
     const draft = hydrateListingWizardDraftFromAdListItem(republishListItem, { market: settings.market });
     const defaultStep = flowMode === 'edit' ? 0 : 7;

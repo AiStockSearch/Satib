@@ -251,18 +251,17 @@ describe('DetailsMapScreen (stream mode)', () => {
     expect(screen.getByText('Ничего не найдено на карте')).toBeTruthy();
   });
 
-  it('shows card loading placeholder when mapCard is loading', () => {
+  it('shows refreshing overlay when mapCard is loading and card data exists', () => {
     mockCardState = { ...mockCardState, isLoading: true };
     renderScreen();
-    expect(screen.getByTestId('details-map-card-loading-placeholder')).toBeTruthy();
+    expect(screen.getByTestId('home-refresh-overlay')).toBeTruthy();
   });
 
-  it('shows error with retry and triggers refetch', () => {
+  it('does not replace existing card with error state when card data exists', () => {
     mockCardState = { ...mockCardState, error: new Error('boom') };
     renderScreen();
-    expect(screen.getByText('boom')).toBeTruthy();
-    fireEvent.press(screen.getByTestId('details-map-card-retry'));
-    expect(mockRefetch).toHaveBeenCalled();
+    expect(screen.queryByText('boom')).toBeNull();
+    expect(screen.queryByTestId('details-map-card-retry')).toBeNull();
   });
 
   it('in stream mode ignores route existingChatId and creates chat for selected item', async () => {

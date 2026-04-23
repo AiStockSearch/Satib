@@ -79,6 +79,10 @@ jest.mock('../hooks', () => ({
         blockedSendSecondaryLabel: 'unblock-send',
         blockedSendNoChatSecondaryLabel: 'go-chats',
       },
+      reportComplaint: {
+        fallbackSubmitError: 'report-fallback',
+        successDescription: 'report-success',
+      },
       listingHandlers: {
         phoneUnavailableTitle: 'p1',
         phoneUnavailableMessage: 'p2',

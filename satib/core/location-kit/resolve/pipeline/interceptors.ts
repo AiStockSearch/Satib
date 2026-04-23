@@ -1,8 +1,13 @@
-import { logReverseGeocodeStepFailed, sanitizeReverseGeocodeFailureMessage } from '../../logging';
+import {
+  logGeoProviderFallback,
+  logReverseGeocodeStepFailed,
+  sanitizeReverseGeocodeFailureMessage,
+} from '../../logging';
+import { isGeoBackendConfigured } from '../geoBackend';
 
 import type { Layer, LayerContext } from './types';
 
-type LayerName = 'history' | 'yandex' | 'osm' | 'expo' | 'local_heuristic' | 'fallback';
+type LayerName = 'history' | 'backend' | 'yandex' | 'osm' | 'expo' | 'local_heuristic' | 'fallback';
 
 function getLatencyMs(startedAtMs: number): number {
   return Math.max(0, Date.now() - startedAtMs);
@@ -19,6 +24,13 @@ export function withLayerTelemetry<TInput extends { startedAtMs: number }, TOutp
         return null;
       }
       const result = await layer(input, context);
+      if (layerName === 'backend' && !result && isGeoBackendConfigured()) {
+        logGeoProviderFallback({
+          stage: 'reverse',
+          reason: 'backend_miss',
+          correlationId: context.correlationId,
+        });
+      }
       context.logger?.info('locationKit.reverse.layer', {
         layer: layerName,
         hit: Boolean(result),
@@ -28,7 +40,12 @@ export function withLayerTelemetry<TInput extends { startedAtMs: number }, TOutp
       });
       return result;
     } catch (error) {
-      if (layerName === 'yandex' || layerName === 'osm' || layerName === 'expo') {
+      if (
+        layerName === 'backend' ||
+        layerName === 'yandex' ||
+        layerName === 'osm' ||
+        layerName === 'expo'
+      ) {
         logReverseGeocodeStepFailed({
           correlationId: context.correlationId,
           step: layerName,

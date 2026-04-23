@@ -1,12 +1,103 @@
 # Tasks & Backlog
 
 **Status**: ✅ **`react-cosmos-coverage-max-2026-04-06` v1 закрыт** (**CC-Z.2** ✅ reflection) **|** ✅ SC-M1–M10 **|** ✅ QG-M1–M8 **|** ✅ **`satib-integrated-ship-2026-04-06`** *(ARCHIVED)* **|** ✅ **`marketing-requisites-map-yamaps-2026-04-12`** (MRM-1…MRM-8, `/build` 2026-04-12) **|** ✅ **`advertisement-screen-layering-review-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`satib-modal-ui-review-hardening-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`satib-modal-onshow-appheader-search-style-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`app-bottom-tabs-typography-code-review-2026-04-12`** *(ARCHIVED 2026-04-12)* **|** ✅ **`favorites-server-list-local-so-2026-04-13`** *(ARCHIVED 2026-04-13)* **|** ✅ **`paid-services-flow-context-promotion-calculator-2026-04-13`** *(ARCHIVED 2026-04-13)* **|** ✅ **`paid-services-promotion-step1-modals-locale-2026-04-13`** *(ARCHIVED 2026-04-13)* **|** ✅ **`paid-services-promotion-icons-toggle-2026-04-13`** *(ARCHIVED 2026-04-14)*
-**Updated**: 2026-04-22 — **`/rnd` `listing-location-persistence-and-cache-validation-2026-04-22`** (`memory-bank/creative/rnd-listing-location-persistence-and-cache-validation-2026-04-22.md`, conclusion: Option 2 — persisted listing-level `locationSnapshot` как SoT для CreateListing/Home/HomeSearch/Details; addendum: в CreateListing оставить только `resolveAddressFromLatLng` + `fetchForwardGeocodeFirst`, сохранять `lat/lng` для всех объявлений и валидировать поля перед submit) **|** 2026-04-21 — **`/rnd` `my-ads-payment-methods-wallet-payme-2026-04-21`** (`memory-bank/creative/rnd-my-ads-payment-methods-wallet-payme-2026-04-21.md`, conclusion: Option 2 — ограничить `My Ads` до `wallet/payme` через feature-level resolver с reuse текущего payment pipeline) **|** 2026-04-21 — **`/reflect` `home-search-tag-removal-home-refresh-overlay-2026-04-21`** (Level 2, route-param clear policy `undefined` вместо `delete` для `setParams` merge; non-blocking Home refresh overlay `pointerEvents='none'`; targeted tests green) **|** 2026-04-18 — **`/rnd` `location-kit-resolve-address-usage-2026-04-18`** (`memory-bank/creative/rnd-location-kit-resolve-address-usage-2026-04-18.md`, conclusion: Option 2 — единая цепочка уже в 3+ call sites; выровнять опции/localHeuristic между Step1 и Map Picker + диагностика OSM/Expo/fallback) **|** 2026-04-17 — **`/rnd` `sorting-places-inventory-2026-04-17`** (`memory-bank/creative/rnd-sorting-places-inventory-2026-04-17.md`, conclusion: Option 2 — структурная инвентаризация sort-точек по слоям: Feature/Modal/Home/HomeSearch/API/Advertisement/Payments/tests) **|** 2026-04-16 — **`/reflect` `create-listing-attributes-mixed-contract-2026-04-16`** (Level 2, hybrid attributes serialization + numeric regex alignment + FAQ export fix) **|** 2026-04-16 — **`/reflect` `create-listing-step5-mode-state-sync-2026-04-16`** (Level 2, fixed Step5 mode drift after preview/back via deterministic `resolveStep5ModeFromDraft` + regression tests) **|** 2026-04-16 — **`/reflect` `create-listing-preview-vm-builder-2026-04-16`** (Level 2, card-level `PreviewCardViewModelBuilder` + dual-source merge в `ListingPreviewWizard`, fallback matrix для `title/price/image/seller`, fix `negotiable` regression и integration hardening) **|** 2026-04-15 — **`/reflect` `create-listing-domain-logic-hardening-2026-04-15`** (Level 2, domain extraction for Step2/Step3 wizard logic, safe `Characteristic*` naming migration with temporary aliases, unified cursor rule for domain extraction+naming safety) **|** 2026-04-14 — **`/rnd` `home-performance-audit-2026-04-14`** (`memory-bank/creative/rnd-home-performance-audit-2026-04-14.md`, conclusion: Option 2 — balanced Home perf pass: pinned Set lookup + incremental feed VM + single-section list optimization + baseline/after metrics)
+**Updated**: 2026-04-22 — **`/reflect` `details-complaint-submit-contract-alignment-2026-04-22`** (Level 2, complaints payload contract aligned to backend `objectType/objectId/reason`; Details report flow decoupled from chat fallback copy; targeted tests + runtime API probe green) **|** 2026-04-22 — **`/van` `listing-location-snapshot-rollout-2026-04-22`** (source: `memory-bank/creative/rnd-listing-location-persistence-and-cache-validation-2026-04-22.md`, complexity: Level 2, route: `/plan`, focus: persisted `locationSnapshot` rollout for `CreateListing/Home/HomeSearch/Details`) **|** 2026-04-22 — **`/rnd` `listing-location-persistence-and-cache-validation-2026-04-22`** (`memory-bank/creative/rnd-listing-location-persistence-and-cache-validation-2026-04-22.md`, conclusion: Option 2 — persisted listing-level `locationSnapshot` как SoT для CreateListing/Home/HomeSearch/Details; addendum: в CreateListing оставить только `resolveAddressFromLatLng` + `fetchForwardGeocodeFirst`, сохранять `lat/lng` для всех объявлений и валидировать поля перед submit) **|** 2026-04-21 — **`/rnd` `my-ads-payment-methods-wallet-payme-2026-04-21`** (`memory-bank/creative/rnd-my-ads-payment-methods-wallet-payme-2026-04-21.md`, conclusion: Option 2 — ограничить `My Ads` до `wallet/payme` через feature-level resolver с reuse текущего payment pipeline) **|** 2026-04-21 — **`/reflect` `home-search-tag-removal-home-refresh-overlay-2026-04-21`** (Level 2, route-param clear policy `undefined` вместо `delete` для `setParams` merge; non-blocking Home refresh overlay `pointerEvents='none'`; targeted tests green) **|** 2026-04-18 — **`/rnd` `location-kit-resolve-address-usage-2026-04-18`** (`memory-bank/creative/rnd-location-kit-resolve-address-usage-2026-04-18.md`, conclusion: Option 2 — единая цепочка уже в 3+ call sites; выровнять опции/localHeuristic между Step1 и Map Picker + диагностика OSM/Expo/fallback) **|** 2026-04-17 — **`/rnd` `sorting-places-inventory-2026-04-17`** (`memory-bank/creative/rnd-sorting-places-inventory-2026-04-17.md`, conclusion: Option 2 — структурная инвентаризация sort-точек по слоям: Feature/Modal/Home/HomeSearch/API/Advertisement/Payments/tests) **|** 2026-04-16 — **`/reflect` `create-listing-attributes-mixed-contract-2026-04-16`** (Level 2, hybrid attributes serialization + numeric regex alignment + FAQ export fix) **|** 2026-04-16 — **`/reflect` `create-listing-step5-mode-state-sync-2026-04-16`** (Level 2, fixed Step5 mode drift after preview/back via deterministic `resolveStep5ModeFromDraft` + regression tests) **|** 2026-04-16 — **`/reflect` `create-listing-preview-vm-builder-2026-04-16`** (Level 2, card-level `PreviewCardViewModelBuilder` + dual-source merge в `ListingPreviewWizard`, fallback matrix для `title/price/image/seller`, fix `negotiable` regression и integration hardening) **|** 2026-04-15 — **`/reflect` `create-listing-domain-logic-hardening-2026-04-15`** (Level 2, domain extraction for Step2/Step3 wizard logic, safe `Characteristic*` naming migration with temporary aliases, unified cursor rule for domain extraction+naming safety) **|** 2026-04-14 — **`/rnd` `home-performance-audit-2026-04-14`** (`memory-bank/creative/rnd-home-performance-audit-2026-04-14.md`, conclusion: Option 2 — balanced Home perf pass: pinned Set lookup + incremental feed VM + single-section list optimization + baseline/after metrics)
 **Updated**: 2026-04-16 — **`/reflect` `faq-grouped-my-profile-2026-04-16`** (Level 2, grouped `my-profile` nested accordion + mode-based FAQ contract + grouped-aware search/filter/tests)
+
+## VAN init (2026-04-23) — `create-listing-geo-backend-yandex-replacement-2026-04-23`
+
+- [x] Source context: `/van` intake (user priority: заменить Yandex геосервисы на backend `geo/reverse` + `geo/suggest` для `CreateListing` / `location-kit`)
+- [x] Complexity: Level 3 (cross-layer migration: location providers, contracts, tests, rollout safety)
+- [x] Route decision: RFC-first (`/step1_business` -> `/step2_scan` -> `/step3_data` -> `/step4_edge` -> `/generate_rfc` -> `/sync_rfc` -> `/microtasks`)
+- [x] `/step2_scan`: runtime-contract discovery complete (public swagger for `geo/*` отсутствует; endpoints в модульных docs не объявлены). Live probe зафиксирован:
+  - `GET /serverApi/geo/reverse?lat&lng` -> `200`, payload с полями `address_raw`, `address_norm{...}`, `regionId`, `region_code`, `city`, `country`, `countryCode`, `metro`, `geocode_precision`, `geocode_confidence`
+  - `GET /serverApi/geo/suggest?query` -> `200` array (`title/subtitle/position{lat,lon}/kind/tags/formattedAddress/...`), `400` при коротком query (`Слишком короткий запрос`)
+- [x] `/step2_scan`: impact map captured (`core/location-kit/*`, `features/listing-wizard/data/yandexAddressSearchPort.ts`, `screens/CreateListing/hooks/useListingWizardStep1.ts`, `hooks/useOpenStreetMap.ts`, `screens/CategoryFiltersMapPicker/CategoryFiltersMapPicker.connected.tsx`, tests in `core/location-kit/__tests__` and `screens/CreateListing/__tests__`)
+- [x] `/step3_data`: contracts/data-flow drafted
+  - Runtime provider contract target: `GeoReverseResponse` + `GeoSuggestItem[]` (source: live backend probe, not swagger file)
+  - Provider chain target: `geo-backend -> osm -> expo -> coordinate-fallback`
+  - Primary migration touchpoints: `reverseGeocodeChain`, `forwardGeocodeFactory`, `addressSearchPort`, `useListingWizardStep1`, `useOpenStreetMap`
+  - New dependency constraints: `query` min-length guard for suggest (>=2), response normalization (`position.lon` -> internal `longitude`)
+  - Test strategy: isolated adapter tests first (`reverse/suggest mapping + guardrails`), then integration tests for `CreateListing` step1 and map picker flows
+- [x] `/step4_edge`: edge/error checklist captured
+  - Reverse success + empty address components (`address_norm` partial/null) -> fallback labeling without crash
+  - Suggest short query (`400`) + network timeout -> deterministic UI state (`not_found`, no stale suggestion race)
+  - Provider outage -> mandatory degradation path OSM/Expo, no hard-block in step1
+  - Coordinate drift risk (`forward` roundtrip mismatch) -> telemetry + threshold guard preserved
+  - Abort/cancel concurrency (`AbortController`, serial refs) -> no stale overwrite of draft location
+- [x] `/generate_rfc`: `memory-bank/rfc/rfc-create-listing-geo-backend-yandex-replacement-2026-04-23.md`
+- [x] `/sync_rfc`: RFC синхронизирован с задачами + context; добавлены ADR/R&D и microtask decomposition ready.
+- [ ] Next command: `/reflect` — закрыть инкремент `create-listing-geo-backend-yandex-replacement-2026-04-23` (B1–B7 + verification).
+
+### Microtasks (sync_rfc 2026-04-23)
+
+- [x] **CL-GEO-B1 (backend adapter contracts)** — добавлен `geoBackend` adapter (`reverse/suggest`) + runtime parser/types (`GeoBackendReverseResponse`, `GeoBackendSuggestItem`). `scope: mobile|shared|contracts|tests`
+- [x] **CL-GEO-B2 (reverse pipeline order)** — backend provider встроен в reverse chain как primary (`backend -> osm -> expo -> fallback`) с сохранением abort + correlation semantics. `scope: mobile|shared|tests`
+- [x] **CL-GEO-B3 (forward/suggest provider swap)** — `CreateListing` address search port переключён с Yandex на backend suggest (с query guard `<2`). `scope: mobile|shared|tests`
+- [x] **CL-GEO-B4 (mapping normalization)** — унифицирован мэппинг `position.lon -> longitude`, `address_norm -> LocationAddressParts`, provider labels (`backend`). `scope: mobile|shared|contracts|tests`
+- [x] **CL-GEO-B5 (isolated tests)** — обновлены/пройдены unit tests для pipeline order и forward provider chain. `scope: tests|mobile|shared|ci`
+- [x] **CL-GEO-B6 (integration tests)** — обновлены `useListingWizardStep1` integration expectations под новый reverse/fallback contract; suite green. `scope: tests|mobile|ci`
+- [x] **CL-GEO-B7 (observability + rollout)** — добавлены события `geo.suggest.short_query`, `geo.reverse.http_error`, `geo.suggest.http_error`, `geo.provider.fallback` (reverse при miss backend при включённом geo; forward при пустом suggest + hit OSM); gating HTTP вызовов через `isGeoBackendConfigured()` внутри `fetchGeoBackend*`; rollout checklist в `progress.md`.
+
+### Build verification (2026-04-23, CL-GEO-B1..B6)
+
+- ✅ `pnpm --dir satib test -- --runInBand core/location-kit/__tests__/reverseGeocodeChain.test.ts core/location-kit/__tests__/forwardGeocodeFactory.test.ts core/location-kit/__tests__/layerOrder.test.ts screens/CreateListing/__tests__/useListingWizardStep1.test.tsx`
+
+### Build verification (2026-04-23, CL-GEO-B7)
+
+- ✅ `pnpm --dir satib test -- --runInBand core/location-kit/__tests__/geoBackendObservability.test.ts core/location-kit/__tests__/reverseGeocodeChain.test.ts core/location-kit/__tests__/forwardGeocodeFactory.test.ts core/location-kit/__tests__/layerOrder.test.ts screens/CreateListing/__tests__/useListingWizardStep1.test.tsx`
+
+## Reflect complete (2026-04-22) — `details-complaint-submit-contract-alignment-2026-04-22`
+
+- [x] Reflection: `memory-bank/reflection/reflection-details-complaint-submit-contract-alignment-2026-04-22.md`
+- [x] ADR: `memory-bank/decisions/adr-20260422-details-complaint-submit-contract-alignment.md`
+- [x] R&D: `memory-bank/creative/rnd-details-complaint-submit-contract-alignment-2026-04-22.md`
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-details-complaint-submit-contract-alignment-2026-04-22.md`
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **Complaints API contract smoke test** — добавить API-layer тест на payload shape (`objectType/objectId/reason`) и отрицательный кейс для legacy полей (`type/text`) чтобы предотвращать обратный drift. `scope: tests|mobile|api` `[discovered-by: reflect 2026-04-22]`
+- [ ] **Details complaint/report integration smoke** — покрыть интеграционный сценарий `Details -> Report complaint` (success modal / error modal) с проверкой доменно-верных copy и request payload mapper. `scope: tests|mobile|ci` `[discovered-by: reflect 2026-04-22]`
+- [ ] **Swagger vs runtime contract guardrail** — формализовать lightweight process check: при изменении DTO сравнивать swagger и runtime validator через dev probe, документировать расхождения в handoff. `scope: process|api|mobile` `[discovered-by: reflect 2026-04-22]`
+
+## VAN init (2026-04-22) — `listing-location-snapshot-rollout-2026-04-22`
+
+- [x] Source context: `memory-bank/creative/rnd-listing-location-persistence-and-cache-validation-2026-04-22.md`
+- [x] Complexity: Level 2 (enhancement, cross-screen data contract + persistence policy)
+- [x] Route decision: `/plan` (scope clear, RFC intake not required at this stage)
+- [ ] Next command: `/plan` — декомпозировать rollout на microtasks (`CreateListing submit validation`, `Home/HomeSearch snapshot ingest`, `Details map read-from-snapshot`, `contract/tests`).
 
 ## R&D complete (2026-04-22) — `listing-location-persistence-and-cache-validation-2026-04-22`
 
 - [x] R&D: `memory-bank/creative/rnd-listing-location-persistence-and-cache-validation-2026-04-22.md` (conclusion: Option 2 — persisted `locationSnapshot` для всех объявлений как единый источник `lat/lng + address` в CreateListing/Home/HomeSearch/Details; strict validation перед submit; addendum: в create-flow использовать только `resolveAddressFromLatLng` + `fetchForwardGeocodeFirst`)
+
+## Reflect complete (2026-04-22) — `home-recommendations-photo-tap-navigation-2026-04-22`
+
+- [x] Reflection: `memory-bank/reflection/reflection-home-recommendations-photo-tap-navigation-2026-04-22.md`
+- [x] ADR: not required (Level 1, localized UI/interaction fix)
+- [x] R&D: not required (Level 1; documented in reflection)
+- [x] Cursor proposal: `memory-bank/reflection/cursor-update-proposal-home-recommendations-photo-tap-navigation-2026-04-22.md`
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`
+
+### Backlog additions (discovered-by: reflect)
+
+- [ ] **Listing-card tap-precedence guideline** — формализовать единый guideline/checklist для поверхностей с кликабельной карточкой и внутренним image pressable (`card tap` vs `image tap` vs `favorite tap`). `scope: mobile|dx|ui` `[discovered-by: reflect 2026-04-22]`
+- [ ] **Recommendations card multi-image interaction smoke** — добавить integration smoke для сценария multi-image карточки в рекомендациях (tap image/card/favorite handlers). `scope: tests|mobile|ci` `[discovered-by: reflect 2026-04-22]`
+
+## Archive complete (2026-04-22) — `location-kit-unified-history-cache-2026-04-22`
+
+- [x] Archive README: `memory-bank/archive/2026-04-22T2350-location-kit-unified-history-cache-2026-04-22/README.md`
+- [x] Snapshot copies: reflection / ADR / R&D / cursor proposal / tasks excerpt / progress excerpt
+- [x] Tests verified before archive:
+  - `pnpm --dir satib test -- --runInBand core/location-kit/__tests__/locationCacheStore.test.ts core/location-kit/__tests__/forwardGeocodeFactory.test.ts core/location-kit/__tests__/reverseGeocodeChain.test.ts`
+- [x] Debrief sync: `tasks.md`, `progress.md`, `activeContext.md`, `decisionLog.md`
+
+### Backlog additions (discovered-by: archive)
+
+- [ ] **[priority: high] Location snapshot DTO contract rollout gate** — формализовать и внедрить единый backend/mobile контракт `locationSnapshot` как SoT для `CreateListing/Home/HomeSearch/Details`, включая migration checklist и contract tests. `scope: backend|mobile|contracts|tests` `[discovered-by: archive 2026-04-22]`
+- [ ] **[priority: medium] Geocode cache telemetry counters** — добавить метрики `location_cache.hit/miss/evict/expire` и `geocode.provider.fallback` для мониторинга эффекта singleton cache policy в проде. `scope: mobile|shared|observability|tests` `[discovered-by: archive 2026-04-22]`
+- [ ] **[priority: medium] Forward query-pointer integrity guard** — добавить guard-test/maintenance задачу для `query -> locationKey` указателей, чтобы исключить orphan pointers после TTL/LRU pruning. `scope: mobile|shared|tests|reliability` `[discovered-by: archive 2026-04-22]`
 
 ## R&D complete (2026-04-21) — `my-ads-payment-methods-wallet-payme-2026-04-21`
 
