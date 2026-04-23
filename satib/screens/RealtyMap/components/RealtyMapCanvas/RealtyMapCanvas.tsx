@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, useMemo, useState } from 'react';
+import React, { forwardRef, memo, useEffect, useMemo, useState } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import MapView, { Marker, type Region } from 'react-native-maps';
@@ -65,6 +65,7 @@ const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasRef | null, RealtyMapCanv
       onMapReady,
       onRegionChangeComplete,
       markers = [],
+      activeListingId,
       onActiveListingChange,
     },
     ref,
@@ -101,6 +102,38 @@ const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasRef | null, RealtyMapCanv
         }),
       [],
     );
+
+    useEffect(() => {
+      if (!activeListingId) {
+        return;
+      }
+
+      const matchingCluster = markerClusters.find((cluster) =>
+        cluster.markers.some((marker) => marker.listingId === activeListingId),
+      );
+      if (!matchingCluster) {
+        return;
+      }
+
+      const nextActiveIndex = matchingCluster.markers.findIndex((marker) => marker.listingId === activeListingId);
+      if (nextActiveIndex < 0) {
+        return;
+      }
+
+      if (matchingCluster.markers.length <= 1) {
+        setClusterItems([]);
+        return;
+      }
+
+      setClusterItems((previousClusterItems) => {
+        const isSameCluster =
+          previousClusterItems.length === matchingCluster.markers.length &&
+          previousClusterItems.every((item, index) => item.listingId === matchingCluster.markers[index]?.listingId);
+
+        return isSameCluster ? previousClusterItems : matchingCluster.markers;
+      });
+      setClusterActiveIndex(nextActiveIndex);
+    }, [activeListingId, markerClusters]);
 
     return (
       <View style={styles.mapWrap}>

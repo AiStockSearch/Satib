@@ -1,6 +1,7 @@
 /* eslint-disable lingui/no-unlocalized-strings */
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
+import { FlatList } from 'react-native';
 
 import type { MapMarker } from '@/api/ads/ads.types';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
@@ -88,6 +89,25 @@ describe('RealtyMarker and cluster carousel', () => {
     expect(onIndexChange).toHaveBeenCalled();
   });
 
+  it('syncs carousel scroll position when activeIndex changes externally', () => {
+    const scrollToIndexSpy = jest.spyOn(FlatList.prototype, 'scrollToIndex');
+    const items = [createMarker({ listingId: 'a' }), createMarker({ listingId: 'b', latitude: 41.32 })];
+    const onIndexChange = jest.fn();
+
+    const { rerender } = renderWithLingui(
+      <RealtyClusterCardCarousel visible items={items} activeIndex={0} onIndexChange={onIndexChange} />,
+    );
+
+    rerender(
+      <LinguiProvider>
+        <RealtyClusterCardCarousel visible items={items} activeIndex={1} onIndexChange={onIndexChange} />
+      </LinguiProvider>,
+    );
+
+    expect(scrollToIndexSpy).toHaveBeenCalledWith({ index: 1, animated: true });
+    scrollToIndexSpy.mockRestore();
+  });
+
   it('opens cluster carousel from map canvas on cluster marker press', () => {
     const clusteredMarkers = [
       createMarker({ listingId: '1', latitude: 41.3, longitude: 69.2 }),
@@ -131,5 +151,41 @@ describe('RealtyMarker and cluster carousel', () => {
     });
 
     expect(onActiveListingChange).toHaveBeenCalledWith('2');
+  });
+
+  it('syncs cluster carousel selection from external active listing id updates', () => {
+    const onActiveListingChange = jest.fn();
+    const clusteredMarkers = [
+      createMarker({ listingId: '1', latitude: 41.3, longitude: 69.2 }),
+      createMarker({ listingId: '2', latitude: 41.3, longitude: 69.2 }),
+    ];
+
+    const { getByTestId, rerender } = renderWithLingui(
+      <RealtyMapCanvas
+        onMapReady={jest.fn()}
+        onRegionChangeComplete={jest.fn()}
+        onActiveListingChange={onActiveListingChange}
+        markers={clusteredMarkers}
+        activeListingId='1'
+        testID='realty-map-canvas'
+      />,
+    );
+
+    rerender(
+      <LinguiProvider>
+        <RealtyMapCanvas
+          onMapReady={jest.fn()}
+          onRegionChangeComplete={jest.fn()}
+          onActiveListingChange={onActiveListingChange}
+          markers={clusteredMarkers}
+          activeListingId='2'
+          testID='realty-map-canvas'
+        />
+      </LinguiProvider>,
+    );
+
+    fireEvent.press(getByTestId('realty-cluster-carousel-focus-active'));
+
+    expect(onActiveListingChange).toHaveBeenLastCalledWith('2');
   });
 });

@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useMemo, useRef } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useRef } from 'react';
 import { t } from '@lingui/macro';
 import { useLingui } from '@lingui/react';
 import { Dimensions, FlatList, Pressable, StyleSheet, View } from 'react-native';
@@ -64,6 +64,15 @@ export const RealtyClusterCardCarousel = memo(function RealtyClusterCardCarousel
     },
     [activeIndex, cardWidth, items.length, onIndexChange],
   );
+
+  useEffect(() => {
+    if (!visible || items.length === 0) {
+      return;
+    }
+
+    const nextIndex = Math.max(0, Math.min(items.length - 1, activeIndex));
+    listRef.current?.scrollToIndex({ index: nextIndex, animated: true });
+  }, [activeIndex, cardWidth, items.length, visible]);
 
   const renderItem = useCallback(
     ({ item }: { item: ClusterCardItem }) => (
