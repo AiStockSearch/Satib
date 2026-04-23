@@ -27,6 +27,14 @@ function createController(overrides?: Partial<RealtyMapController>): RealtyMapCo
     debouncedBbox: null,
     onMapReady: jest.fn(),
     onRegionChangeComplete: jest.fn(),
+    onMyLocationPress: jest.fn(),
+    onZoomInPress: jest.fn(),
+    onZoomOutPress: jest.fn(),
+    onOpenAddressSearch: jest.fn(),
+    onCloseAddressSearch: jest.fn(),
+    onSelectAddress: jest.fn(),
+    isAddressSearchVisible: false,
+    selectedAddress: null,
     debug: {
       lastFetchBboxKey: null,
     },
@@ -50,6 +58,32 @@ describe('RealtyMap.screen', () => {
     const { getByTestId } = renderRealtyMapScreen(<RealtyMapScreen controller={createController({ mapReady: false })} />);
 
     expect(getByTestId('realty-map-loading')).toBeTruthy();
+  });
+
+  it('renders controls and wires callbacks from controller', () => {
+    const controller = createController({ mapReady: true });
+    const { getByTestId } = renderRealtyMapScreen(<RealtyMapScreen controller={controller} />);
+
+    fireEvent.press(getByTestId('realty-map-control-my-location'));
+    fireEvent.press(getByTestId('realty-map-control-zoom-in'));
+    fireEvent.press(getByTestId('realty-map-control-zoom-out'));
+    fireEvent.press(getByTestId('realty-map-control-address-search'));
+
+    expect(controller.onMyLocationPress).toHaveBeenCalledTimes(1);
+    expect(controller.onZoomInPress).toHaveBeenCalledTimes(1);
+    expect(controller.onZoomOutPress).toHaveBeenCalledTimes(1);
+    expect(controller.onOpenAddressSearch).toHaveBeenCalledTimes(1);
+  });
+
+  it('renders address modal when visibility flag is enabled and wires close/select', () => {
+    const controller = createController({ mapReady: true, isAddressSearchVisible: true });
+    const { getByTestId } = renderRealtyMapScreen(<RealtyMapScreen controller={controller} />);
+
+    fireEvent.press(getByTestId('realty-map-address-result-0'));
+    fireEvent.press(getByTestId('realty-map-address-close'));
+
+    expect(controller.onSelectAddress).toHaveBeenCalledTimes(1);
+    expect(controller.onCloseAddressSearch).toHaveBeenCalledTimes(1);
   });
 
   it('renders local crash fallback and supports retry reset', () => {

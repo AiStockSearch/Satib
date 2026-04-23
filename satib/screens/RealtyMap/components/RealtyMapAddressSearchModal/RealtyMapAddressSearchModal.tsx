@@ -52,6 +52,9 @@ export const RealtyMapAddressSearchModal = memo(function RealtyMapAddressSearchM
           paddingVertical: 6,
           paddingHorizontal: 8,
         },
+        emptyState: {
+          paddingVertical: 8,
+        },
       }),
     [],
   );
@@ -61,16 +64,22 @@ export const RealtyMapAddressSearchModal = memo(function RealtyMapAddressSearchM
       <View style={styles.backdrop}>
         <View style={styles.container}>
           <Typography weight='semiBold'>{i18n._(t`Поиск по адресу`)}</Typography>
-          {options.map((address, index) => (
-            <Pressable
-              key={address.id}
-              testID={`realty-map-address-result-${index}`}
-              style={styles.item}
-              onPress={() => onSelectAddress(address)}
-            >
-              <Typography>{address.label}</Typography>
-            </Pressable>
-          ))}
+          {options.length ? (
+            options.map((address, index) => (
+              <Pressable
+                key={address.id}
+                testID={`realty-map-address-result-${index}`}
+                style={styles.item}
+                onPress={() => onSelectAddress(address)}
+              >
+                <Typography>{address.label}</Typography>
+              </Pressable>
+            ))
+          ) : (
+            <View testID='realty-map-address-empty-state' style={styles.emptyState}>
+              <Typography>{i18n._(t`Ничего не найдено`)}</Typography>
+            </View>
+          )}
           <Pressable testID='realty-map-address-close' style={styles.closeButton} onPress={onClose}>
             <Typography>{i18n._(t`Закрыть`)}</Typography>
           </Pressable>

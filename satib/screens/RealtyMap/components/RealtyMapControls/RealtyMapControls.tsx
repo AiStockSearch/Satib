@@ -49,17 +49,17 @@ export const RealtyMapControls = memo(function RealtyMapControls({
   return (
     <View style={styles.root}>
       <Pressable testID='realty-map-control-address-search' style={styles.button} onPress={onOpenAddressSearch}>
-        <Typography>{i18n._(t`Поиск адреса`)}</Typography>
+        <Typography>{i18n._(t`Поиск по адресу`)}</Typography>
       </Pressable>
       <View style={styles.row}>
         <Pressable testID='realty-map-control-my-location' style={styles.button} onPress={onMyLocationPress}>
-          <Typography>{i18n._(t`Моё место`)}</Typography>
+          <Typography>{i18n._(t`Моя геолокация`)}</Typography>
         </Pressable>
         <Pressable testID='realty-map-control-zoom-in' style={styles.button} onPress={onZoomIn}>
-          <Typography>{i18n._(t`Приблизить`)}</Typography>
+          <Typography>{i18n._(t`Zoom in`)}</Typography>
         </Pressable>
         <Pressable testID='realty-map-control-zoom-out' style={styles.button} onPress={onZoomOut}>
-          <Typography>{i18n._(t`Отдалить`)}</Typography>
+          <Typography>{i18n._(t`Zoom out`)}</Typography>
         </Pressable>
       </View>
     </View>

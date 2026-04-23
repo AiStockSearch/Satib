@@ -40,6 +40,22 @@ describe('RealtyMap controls and address modal', () => {
     expect(onOpenAddressSearch).toHaveBeenCalledTimes(1);
   });
 
+  it('renders spec-compliant control labels', () => {
+    const { getByText } = renderWithLingui(
+      <RealtyMapControls
+        onMyLocationPress={jest.fn()}
+        onZoomIn={jest.fn()}
+        onZoomOut={jest.fn()}
+        onOpenAddressSearch={jest.fn()}
+      />,
+    );
+
+    expect(getByText('Моя геолокация')).toBeTruthy();
+    expect(getByText('Zoom in')).toBeTruthy();
+    expect(getByText('Zoom out')).toBeTruthy();
+    expect(getByText('Поиск по адресу')).toBeTruthy();
+  });
+
   it('selects address in modal and closes in controller when map is ready', () => {
     const selectedFromAction = jest.fn();
     const { result } = renderHookWithLingui(() =>
@@ -83,6 +99,15 @@ describe('RealtyMap controls and address modal', () => {
 
     fireEvent.press(getByTestId('realty-map-address-close'));
     expect(result.current.isAddressSearchVisible).toBe(false);
+  });
+
+  it('renders empty state in address modal when options list is empty', () => {
+    const { getByTestId, queryByTestId } = renderWithLingui(
+      <RealtyMapAddressSearchModal visible onClose={jest.fn()} onSelectAddress={jest.fn()} options={[]} />,
+    );
+
+    expect(getByTestId('realty-map-address-empty-state')).toBeTruthy();
+    expect(queryByTestId('realty-map-address-result-0')).toBeNull();
   });
 
   it('guards map commands and address selection while map is not ready', () => {
