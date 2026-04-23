@@ -172,6 +172,9 @@ export type AppStackParamList = {
     query?: DetailsMapStreamQuery;
     initialItemId?: string;
   };
+  RealtyMap: {
+    initialSubcategory?: 'all' | 'buy-home' | 'travel' | 'long-rent' | 'commercial' | 'other';
+  } | undefined;
   Notifications: undefined;
   NotificationsSettings: undefined;
   Advertisement: undefined;

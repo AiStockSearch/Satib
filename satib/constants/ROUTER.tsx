@@ -54,6 +54,7 @@ export const APP_ROUTER = {
   CreateListing: 'CreateListing',
   Details: 'Details',
   DetailsMap: 'DetailsMap',
+  RealtyMap: 'RealtyMap',
   Notifications: 'Notifications',
   NotificationsSettings: 'NotificationsSettings',
   Advertisement: 'Advertisement',

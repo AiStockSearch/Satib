@@ -15,6 +15,7 @@ import {
   SafeNotificationsScreen,
   SafeOurCompanyScreen,
   SafePaidServicesFlowStack,
+  SafeRealtyMapScreen,
   SafePolicyScreen
 } from './addons/SafeDetailsScreen';
 import { SettingsStack } from './Route/SettingsStack';
@@ -37,6 +38,7 @@ export function AppNavigator() {
       <Stack.Screen name={APP_ROUTER.Chats} component={ChatRouteStack} options={options} />
       <Stack.Screen name={APP_ROUTER.Details} component={SafeDetailsScreen} options={options} />
       <Stack.Screen name={APP_ROUTER.DetailsMap} component={SafeDetailsMapScreen} options={options} />
+      <Stack.Screen name={APP_ROUTER.RealtyMap} component={SafeRealtyMapScreen} options={options} />
       <Stack.Screen name={APP_ROUTER.Favorites} component={SafeFavoritesScreen} options={options} />
 
       <Stack.Screen name={APP_ROUTER.OurCompany} component={SafeOurCompanyScreen} options={options} />
