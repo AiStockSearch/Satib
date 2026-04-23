@@ -44,6 +44,27 @@ function createMarker(overrides?: Partial<MapMarker>): MapMarker {
 }
 
 describe('RealtyMarker and cluster carousel', () => {
+  it('renders marker color semantics per realty subcategory', () => {
+    const expectations: Array<{ subcategorySlug: string; color: string }> = [
+      { subcategorySlug: 'buy-home', color: '#2E7D32' },
+      { subcategorySlug: 'travel', color: '#EF6C00' },
+      { subcategorySlug: 'long-rent', color: '#1565C0' },
+      { subcategorySlug: 'commercial', color: '#6A1B9A' },
+      { subcategorySlug: 'other', color: '#00838F' },
+    ];
+
+    for (const { subcategorySlug, color } of expectations) {
+      const marker = createMarker({
+        listingId: `listing-${subcategorySlug}`,
+        subcategorySlug,
+      });
+      const { getByTestId, unmount } = renderWithLingui(<RealtyMarker marker={marker} />);
+
+      expect(getByTestId(`realty-marker-${marker.listingId}`)).toHaveStyle({ backgroundColor: color });
+      unmount();
+    }
+  });
+
   it('renders favorite heart for favorite marker', () => {
     const marker = createMarker({ isFavorite: true });
     const { getByTestId } = renderWithLingui(<RealtyMarker marker={marker} />);
@@ -85,5 +106,30 @@ describe('RealtyMarker and cluster carousel', () => {
     expect(queryByTestId('realty-cluster-carousel')).toBeNull();
     fireEvent.press(getByTestId('realty-map-cluster-0'));
     expect(getByTestId('realty-cluster-carousel')).toBeTruthy();
+  });
+
+  it('updates active listing id when cluster carousel index changes', () => {
+    const onActiveListingChange = jest.fn();
+    const clusteredMarkers = [
+      createMarker({ listingId: '1', latitude: 41.3, longitude: 69.2 }),
+      createMarker({ listingId: '2', latitude: 41.3, longitude: 69.2 }),
+    ];
+
+    const { getByTestId } = renderWithLingui(
+      <RealtyMapCanvas
+        onMapReady={jest.fn()}
+        onRegionChangeComplete={jest.fn()}
+        onActiveListingChange={onActiveListingChange}
+        markers={clusteredMarkers}
+        testID='realty-map-canvas'
+      />,
+    );
+
+    fireEvent.press(getByTestId('realty-map-cluster-0'));
+    fireEvent(getByTestId('realty-cluster-carousel-list'), 'momentumScrollEnd', {
+      nativeEvent: { contentOffset: { x: 500 } },
+    });
+
+    expect(onActiveListingChange).toHaveBeenCalledWith('2');
   });
 });

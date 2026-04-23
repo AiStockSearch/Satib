@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
+import type { MapMarker } from '@/api/ads/ads.types';
 import {
   clampBoundingBoxToLimits,
   serializeBoundingBox,
@@ -56,6 +57,8 @@ export function useRealtyMapController(options?: RealtyMapControllerOptions): Re
   const [lastFetchBboxKey, setLastFetchBboxKey] = useState<string | null>(null);
   const [isAddressSearchVisible, setIsAddressSearchVisible] = useState(false);
   const [selectedAddress, setSelectedAddress] = useState<RealtyMapAddressOption | null>(null);
+  const [selectedListingId, setSelectedListingId] = useState<string | null>(null);
+  const [markerDataset] = useState<MapMarker[]>([]);
   const debouncedBbox = useDebouncedValue(bboxInput, REALTY_MAP_VIEWPORT_DEBOUNCE_MS);
 
   const onMapReady = useCallback(() => {
@@ -116,6 +119,10 @@ export function useRealtyMapController(options?: RealtyMapControllerOptions): Re
     [mapReady, options?.actions],
   );
 
+  const onActiveListingChange = useCallback((listingId: string | null) => {
+    setSelectedListingId(listingId);
+  }, []);
+
   useEffect(() => {
     if (!debouncedBbox) {
       setLastFetchBboxKey(null);
@@ -130,10 +137,13 @@ export function useRealtyMapController(options?: RealtyMapControllerOptions): Re
       mapReady,
       bboxInput,
       debouncedBbox,
+      markerDataset,
+      selectedListingId,
       isAddressSearchVisible,
       selectedAddress,
       onMapReady,
       onRegionChangeComplete,
+      onActiveListingChange,
       onMyLocationPress,
       onZoomInPress,
       onZoomOutPress,
@@ -147,9 +157,11 @@ export function useRealtyMapController(options?: RealtyMapControllerOptions): Re
     [
       bboxInput,
       debouncedBbox,
+      markerDataset,
       isAddressSearchVisible,
       lastFetchBboxKey,
       mapReady,
+      onActiveListingChange,
       onCloseAddressSearch,
       onMapReady,
       onMyLocationPress,
@@ -158,6 +170,7 @@ export function useRealtyMapController(options?: RealtyMapControllerOptions): Re
       onSelectAddress,
       onZoomInPress,
       onZoomOutPress,
+      selectedListingId,
       selectedAddress,
     ],
   );

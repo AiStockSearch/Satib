@@ -24,6 +24,8 @@ export type RealtyMapCanvasProps = {
   onMapReady: () => void;
   onRegionChangeComplete: (region: RealtyMapRegion) => void;
   markers?: RealtyMapMarkerItem[];
+  activeListingId?: string | null;
+  onActiveListingChange?: (listingId: string | null) => void;
 };
 
 const INITIAL_REGION: Region = {
@@ -56,10 +58,23 @@ function clusterMarkers(markers: RealtyMapMarkerItem[]): MarkerCluster[] {
 }
 
 const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasRef | null, RealtyMapCanvasProps>(
-  function RealtyMapCanvasInner({ style, testID, onMapReady, onRegionChangeComplete, markers = [] }, ref) {
+  function RealtyMapCanvasInner(
+    {
+      style,
+      testID,
+      onMapReady,
+      onRegionChangeComplete,
+      markers = [],
+      onActiveListingChange,
+    },
+    ref,
+  ) {
     const [clusterItems, setClusterItems] = useState<RealtyMapMarkerItem[]>([]);
     const [clusterActiveIndex, setClusterActiveIndex] = useState(0);
     const markerClusters = useMemo(() => clusterMarkers(markers), [markers]);
+    const updateActiveListing = (listingId: string | null) => {
+      onActiveListingChange?.(listingId);
+    };
 
     const styles = useMemo(
       () =>
@@ -107,6 +122,7 @@ const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasRef | null, RealtyMapCanv
                   onPress={() => {
                     setClusterItems(cluster.markers);
                     setClusterActiveIndex(0);
+                    updateActiveListing(cluster.markers[0]?.listingId ?? null);
                   }}
                 >
                   <Pressable
@@ -115,6 +131,7 @@ const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasRef | null, RealtyMapCanv
                     onPress={() => {
                       setClusterItems(cluster.markers);
                       setClusterActiveIndex(0);
+                      updateActiveListing(cluster.markers[0]?.listingId ?? null);
                     }}
                   >
                     <Text style={styles.clusterMarkerCount}>{cluster.markers.length}</Text>
@@ -128,7 +145,10 @@ const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasRef | null, RealtyMapCanv
               <Marker
                 key={`marker-${marker.listingId}`}
                 coordinate={{ latitude: marker.latitude, longitude: marker.longitude }}
-                onPress={() => setClusterItems([])}
+                onPress={() => {
+                  setClusterItems([]);
+                  updateActiveListing(marker.listingId);
+                }}
               >
                 <RealtyMarker marker={marker} />
               </Marker>
@@ -139,7 +159,10 @@ const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasRef | null, RealtyMapCanv
           visible={clusterItems.length > 0}
           items={clusterItems}
           activeIndex={clusterActiveIndex}
-          onIndexChange={setClusterActiveIndex}
+          onIndexChange={(nextIndex) => {
+            setClusterActiveIndex(nextIndex);
+            updateActiveListing(clusterItems[nextIndex]?.listingId ?? null);
+          }}
         />
       </View>
     );

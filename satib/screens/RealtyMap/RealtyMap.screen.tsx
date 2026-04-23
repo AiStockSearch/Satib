@@ -45,6 +45,9 @@ export const RealtyMapScreen = memo(function RealtyMapScreen({ controller, Canva
           style={styles.map}
           onMapReady={controller.onMapReady}
           onRegionChangeComplete={controller.onRegionChangeComplete}
+          markers={controller.markerDataset}
+          activeListingId={controller.selectedListingId}
+          onActiveListingChange={controller.onActiveListingChange}
         />
       </RealtyMapCrashBoundary>
       <RealtyMapControls

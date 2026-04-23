@@ -3,6 +3,7 @@ import { fireEvent, render } from '@testing-library/react-native';
 
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import type { RealtyMapController } from '@/screens/RealtyMap/RealtyMap.types';
+import type { RealtyMapCanvasProps } from '@/screens/RealtyMap/components/RealtyMapCanvas/RealtyMapCanvas';
 
 import { RealtyMapScreen } from '../RealtyMap.screen';
 
@@ -25,8 +26,11 @@ function createController(overrides?: Partial<RealtyMapController>): RealtyMapCo
     mapReady: false,
     bboxInput: null,
     debouncedBbox: null,
+    markerDataset: [],
+    selectedListingId: null,
     onMapReady: jest.fn(),
     onRegionChangeComplete: jest.fn(),
+    onActiveListingChange: jest.fn(),
     onMyLocationPress: jest.fn(),
     onZoomInPress: jest.fn(),
     onZoomOutPress: jest.fn(),
@@ -73,6 +77,36 @@ describe('RealtyMap.screen', () => {
     expect(controller.onZoomInPress).toHaveBeenCalledTimes(1);
     expect(controller.onZoomOutPress).toHaveBeenCalledTimes(1);
     expect(controller.onOpenAddressSearch).toHaveBeenCalledTimes(1);
+  });
+
+  it('passes marker dataset and active listing contract props to canvas', () => {
+    const markerDataset = [
+      {
+        listingId: 'listing-1',
+        latitude: 41.31,
+        longitude: 69.24,
+        price: null,
+        currency: null,
+        priceLabel: '120 000',
+        categorySlug: 'realty',
+        subcategorySlug: 'buy-home',
+        isFavorite: false,
+        title: 'Listing 1',
+      },
+    ];
+    const controller = createController({
+      mapReady: true,
+      markerDataset,
+      selectedListingId: 'listing-1',
+    });
+    const CanvasProbe = jest.fn((_props: RealtyMapCanvasProps) => null);
+
+    renderRealtyMapScreen(<RealtyMapScreen controller={controller} CanvasComponent={CanvasProbe} />);
+
+    const firstCallProps = CanvasProbe.mock.calls[0]?.[0] as RealtyMapCanvasProps;
+    expect(firstCallProps.markers).toBe(markerDataset);
+    expect(firstCallProps.activeListingId).toBe('listing-1');
+    expect(firstCallProps.onActiveListingChange).toBe(controller.onActiveListingChange);
   });
 
   it('renders empty-state address modal when visibility flag is enabled and wires close', () => {

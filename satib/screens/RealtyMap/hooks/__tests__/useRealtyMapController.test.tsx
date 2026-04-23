@@ -50,7 +50,25 @@ describe('useRealtyMapController', () => {
     expect(result.current.mapReady).toBe(false);
     expect(result.current.bboxInput).toBeNull();
     expect(result.current.debouncedBbox).toBeNull();
+    expect(result.current.markerDataset).toEqual([]);
+    expect(result.current.selectedListingId).toBeNull();
     expect(result.current.debug.lastFetchBboxKey).toBeNull();
+  });
+
+  it('updates selected listing id via active listing contract callback', () => {
+    const { result } = renderHook(() => useRealtyMapController());
+
+    act(() => {
+      result.current.onActiveListingChange?.('listing-42');
+    });
+
+    expect(result.current.selectedListingId).toBe('listing-42');
+
+    act(() => {
+      result.current.onActiveListingChange?.(null);
+    });
+
+    expect(result.current.selectedListingId).toBeNull();
   });
 
   it('starts pipeline after mapReady and exposes debounced bbox key', () => {
