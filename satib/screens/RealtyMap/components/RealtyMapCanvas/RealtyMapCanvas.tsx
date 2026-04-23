@@ -104,7 +104,12 @@ const RealtyMapCanvasInner = forwardRef<RealtyMapCanvasRef | null, RealtyMapCanv
     );
 
     useEffect(() => {
-      if (!activeListingId) {
+      if (activeListingId === null) {
+        setClusterItems([]);
+        setClusterActiveIndex(0);
+        return;
+      }
+      if (typeof activeListingId !== 'string' || activeListingId.length === 0) {
         return;
       }
 

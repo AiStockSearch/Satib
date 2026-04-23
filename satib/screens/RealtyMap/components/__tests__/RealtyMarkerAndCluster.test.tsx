@@ -188,4 +188,56 @@ describe('RealtyMarker and cluster carousel', () => {
 
     expect(onActiveListingChange).toHaveBeenLastCalledWith('2');
   });
+
+  it('closes and clears cluster carousel on external deselect', () => {
+    const onActiveListingChange = jest.fn();
+    const clusteredMarkers = [
+      createMarker({ listingId: '1', latitude: 41.3, longitude: 69.2 }),
+      createMarker({ listingId: '2', latitude: 41.3, longitude: 69.2 }),
+    ];
+
+    const { getByTestId, queryByTestId, rerender } = renderWithLingui(
+      <RealtyMapCanvas
+        onMapReady={jest.fn()}
+        onRegionChangeComplete={jest.fn()}
+        onActiveListingChange={onActiveListingChange}
+        markers={clusteredMarkers}
+        activeListingId='2'
+        testID='realty-map-canvas'
+      />,
+    );
+
+    expect(getByTestId('realty-cluster-carousel')).toBeTruthy();
+
+    rerender(
+      <LinguiProvider>
+        <RealtyMapCanvas
+          onMapReady={jest.fn()}
+          onRegionChangeComplete={jest.fn()}
+          onActiveListingChange={onActiveListingChange}
+          markers={clusteredMarkers}
+          activeListingId={null}
+          testID='realty-map-canvas'
+        />
+      </LinguiProvider>,
+    );
+
+    expect(queryByTestId('realty-cluster-carousel')).toBeNull();
+
+    rerender(
+      <LinguiProvider>
+        <RealtyMapCanvas
+          onMapReady={jest.fn()}
+          onRegionChangeComplete={jest.fn()}
+          onActiveListingChange={onActiveListingChange}
+          markers={clusteredMarkers}
+          activeListingId='1'
+          testID='realty-map-canvas'
+        />
+      </LinguiProvider>,
+    );
+
+    fireEvent.press(getByTestId('realty-cluster-carousel-focus-active'));
+    expect(onActiveListingChange).toHaveBeenLastCalledWith('1');
+  });
 });
