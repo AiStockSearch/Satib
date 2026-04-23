@@ -1,4 +1,4 @@
-import type { ScreenOverlayCopy, ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState';
+import type { ScreenOverlayCopy, ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState/wrapper/WrapperOverlayScreenState';
 
 import type { ReviewsScreenStyles } from '../../Reviews.screen.styles';
 import type { ReviewItemModel, ReviewsDistributionItem, ReviewsMyTabId } from '../../Reviews.types';

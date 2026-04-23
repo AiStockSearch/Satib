@@ -5,9 +5,7 @@ import type { BlocksSectionListRenderers } from '@/components/Organisms/BlocksSe
 import { HomeAccordionBlock } from '@/components/Organisms/HomeAccordionBlock';
 import { HOME_ACCORDION_PARALLAX_CAROUSEL_MIN_HEIGHT } from '@/components/Organisms/HomeAccordionParallaxCarousel/HomeAccordionParallaxCarousel';
 import { HomeFeaturedHorizontal } from '@/components/Organisms/HomeFeaturedHorizontal';
-import { HomeRecommendationsGrid } from '@/components/Organisms/HomeRecommendationsGrid';
 import { HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT } from '@/components/Organisms/HomeRecommendationsGrid/homeRecommendationsGrid.constants';
-import { HomeSubcategoriesAnimatedBlockConnected } from '@/components/Organisms/HomeSubcategoriesAnimatedBlock';
 import { HOME_HEADER_CHROME_FG } from '@/constants/homeHeaderChrome';
 import { createResilientShellRenderer } from '@/screens/_shared/createResilientShellRenderer';
 import { vs } from '@/utils/scale';
@@ -18,6 +16,8 @@ import { homeSectionRowKey } from '../../HomeSubcategories.types';
 import { HOME_BLOCK_IDS, type HomeBlockKind } from '../../homeBlocksConfig';
 import { homeBlocksRenderersStyles } from './HomeBlocksRenderers.styles';
 import type { CreateHomeBlocksRenderersParams } from './HomeBlocksRenderers.types';
+import { SubcategoriesBlockWrapper } from './SubcategoriesBlockWrapper';
+import { RecommendationsBlockWrapper } from './RecommendationsBlockWrapper';
 
 export function createHomeBlocksRenderers({
   vm,
@@ -101,7 +101,7 @@ export function createHomeBlocksRenderers({
         <>
           <View style={{ paddingTop: 20 }}>
             <HomeSectionHeader title={subcategoriesSectionTitle} />
-            <HomeSubcategoriesAnimatedBlockConnected
+            <SubcategoriesBlockWrapper
               categories={vm.categories}
               status={status.subcategories}
               onPressCategory={onPressCategory}
@@ -148,13 +148,18 @@ export function createHomeBlocksRenderers({
         isEmpty: status.recommendations.isEmpty,
       },
       renderContent: () => (
-        <HomeRecommendationsGrid
+        <RecommendationsBlockWrapper
           title={vm.recommendationsTitle}
           items={vm.recommendationsItems}
           onPressItem={onPressItem}
           recommendationsFavorite={recommendationsFavorite}
           emptyText={recommendationsEmptyCopy.text}
           emptyDescription={recommendationsEmptyCopy.description}
+          status={{
+            isLoading: status.recommendations.isLoading,
+            isError: status.recommendations.isError,
+            isEmpty: status.recommendations.isEmpty,
+          }}
         />
       ),
     }),

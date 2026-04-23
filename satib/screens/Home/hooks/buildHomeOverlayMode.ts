@@ -1,2 +1,2 @@
-export { buildHomeOverlayMode } from '@/components/Organisms/ScreenOverlayState';
+export { buildHomeOverlayMode } from '@/components/Organisms/ScreenOverlayState/wrapper/buildHomeOverlayMode';
 

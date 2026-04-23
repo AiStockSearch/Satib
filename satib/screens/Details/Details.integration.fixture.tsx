@@ -3,7 +3,7 @@ import React from 'react';
 import { Alert } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import type { ScreenOverlayCopy, ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState';
+import type { ScreenOverlayCopy, ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState/wrapper/WrapperOverlayScreenState';
 import { LinguiProvider } from '@/i18n/LinguiProvider';
 import type { ListingDetailsAskExistingChatPreview, ListingDetailsUiCopy } from '@/components/Organisms/ListingDetailsContent';
 import type { DetailsListingChromeCopy, DetailsViewModel } from './Details.types';

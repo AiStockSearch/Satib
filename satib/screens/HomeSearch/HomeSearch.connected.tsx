@@ -38,6 +38,7 @@ type Props = NativeStackScreenProps<HomeStackParamList, 'HomeSearch'>;
 
 const HOME_SEARCH_SORT_OPTION_TEST_ID_PREFIX = `${SORT_SURFACE_OPTION_TEST_ID_PREFIX['home-subcategories-feed']}-home-search`;
 const HOME_SEARCH_SORT_MODAL_CLOSE_TEST_ID = 'home-search-sort-close-button';
+const UUID_V4_OR_V1_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 type HomeSearchFilterTagKind = 'category' | 'region' | 'price' | 'dynamic';
 
@@ -136,6 +137,12 @@ function getStructuredFiltersCount(input: {
   if (input.hasPriceFilter) count += 1;
   count += Object.keys(input.dynamicAttributes).length;
   return count;
+}
+
+function sanitizeUuid(value: string | undefined | null): string | undefined {
+  const normalized = String(value ?? '').trim();
+  if (normalized.length === 0) return undefined;
+  return UUID_V4_OR_V1_REGEX.test(normalized) ? normalized : undefined;
 }
 
 export function HomeSearchConnectedScreen({ route, navigation }: Props) {
@@ -536,10 +543,11 @@ export function HomeSearchConnectedScreen({ route, navigation }: Props) {
     [filterSummaryTags, initialCategoryLabel, searchCategoryId]
   );
   const onPressShowOnMap = React.useCallback(() => {
+    const mapCategoryId = sanitizeUuid(route.params?.initialCategoryId) ?? sanitizeUuid(searchCategoryId);
     appNavigation.navigate(APP_ROUTER.RealtyMap, {
-      categoryId: 'cat-real-estate',
+      categoryId: mapCategoryId,
     });
-  }, [appNavigation]);
+  }, [appNavigation, route.params?.initialCategoryId, searchCategoryId]);
   const isInitialState = !hasSubmittedNonEmptyQuery && !hasStructuralSearch;
   const canLoadMore = Boolean(adsQuery.hasNextPage) && !hideLoadMoreByResponse;
   const handleLoadMore = React.useCallback(async () => {

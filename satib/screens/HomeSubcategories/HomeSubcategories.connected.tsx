@@ -188,9 +188,9 @@ export function HomeSubcategoriesConnectedScreen({ navigation, route }: Props) {
 
   const onPressShowOnMap = React.useCallback(() => {
     appNavigation.navigate(APP_ROUTER.RealtyMap, {
-      categoryId: 'cat-real-estate',
+      categoryId: categoryId || undefined,
     });
-  }, [appNavigation]);
+  }, [appNavigation, categoryId]);
 
   const appHeaderRightActions = useHomeHeaderActions({
     unreadCount: unreadQuery.data?.count ?? 0,

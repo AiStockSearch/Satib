@@ -3,7 +3,7 @@ import { useLingui } from '@lingui/react';
 import { useMemo } from 'react';
 
 import type { ReviewReportReasonItem } from '@/components/Modal';
-import type { ScreenOverlayCopy } from '@/components/Organisms/ScreenOverlayState';
+import type { ScreenOverlayCopy } from '@/components/Organisms/ScreenOverlayState/wrapper/WrapperOverlayScreenState';
 import type { ListingDetailsUiCopy } from '@/components/Organisms/ListingDetailsContent';
 
 import type { DetailsCustomTextResult, DetailsListingChromeCopy } from '../Details.types';

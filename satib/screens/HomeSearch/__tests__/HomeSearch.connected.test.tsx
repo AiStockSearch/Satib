@@ -241,6 +241,8 @@ describe('HomeSearch.connected', () => {
   });
 
   it('shows map CTA and opens RealtyMap for real-estate context', () => {
+    const parentRealEstateUuid = '0dfa88ed-816e-4b12-a376-fd1efbbd8222';
+    const leafCategoryUuid = 'f1a75f6b-2f4c-4326-9d01-7cf4ef230f2f';
     const homeNav = makeHomeNavigation();
     const { getByTestId } = renderWithProviders(
       <HomeSearchEntryScreen
@@ -250,7 +252,8 @@ describe('HomeSearch.connected', () => {
             key: 'HomeSearch',
             name: 'HomeSearch',
             params: {
-              searchCategoryId: 'cat-real-estate',
+              initialCategoryId: parentRealEstateUuid,
+              searchCategoryId: leafCategoryUuid,
               initialCategoryLabel: 'Недвижимость',
               searchRegion: 'Ташкент, Мирзо-Улугбек',
             },
@@ -262,7 +265,7 @@ describe('HomeSearch.connected', () => {
     fireEvent.press(getByTestId('home-search-show-on-map-button'));
 
     expect(mockAppNavigate).toHaveBeenCalledWith('RealtyMap', {
-      categoryId: 'cat-real-estate',
+      categoryId: parentRealEstateUuid,
     });
   });
 

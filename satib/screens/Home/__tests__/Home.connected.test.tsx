@@ -59,15 +59,6 @@ jest.mock('@/components/Modal', () => ({
   PushNotificationPromptModal: () => null,
 }));
 
-jest.mock('@/components/Organisms/ScreenOverlayState', () => {
-  const React = require('react');
-  return {
-    ScreenOverlayState: ({ children }: { children: React.ReactNode }) =>
-      React.createElement(React.Fragment, null, children),
-    buildHomeOverlayMode: () => ({ kind: 'content', duration: 0 }),
-  };
-});
-
 jest.mock('@/core/react/contexts/FamousContext', () => ({
   useFamous: () => {
     const d = require('./homeConnectedScreenDoubles') as typeof import('./homeConnectedScreenDoubles');

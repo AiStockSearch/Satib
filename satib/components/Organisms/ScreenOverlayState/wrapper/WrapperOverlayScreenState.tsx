@@ -3,10 +3,26 @@ import { StyleSheet, View, type ViewStyle } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
 import { AppStateSurface } from '@/components/Molecules/AppStateSurface';
+import type { CtaButtonVariant } from '@/components/Molecules/CtaButton/CtaButton.types';
 import { HomeRefreshOverlay } from '@/components/Organisms/HomeRefreshOverlay';
 import { OverlayErrorBoundary } from './OverlayErrorBoundary';
+import { colors as colorsConstants } from '@/constants/Colors';
 
 export type ScreenOverlayMode = 'refreshing' | 'initialLoading' | 'error' | 'empty' | 'none';
+export type ScreenOverlayCopy = {
+  emptyTitle: string;
+  emptySubtitle: string;
+  initialLoadingTitle: string;
+  initialLoadingSubtitle: string;
+  emptyActionLabel?: string;
+  emptyActionVariant?: CtaButtonVariant;
+  emptyActionTestID?: string;
+  errorTitle?: string;
+  errorSubtitle?: string;
+  errorActionLabel?: string;
+  errorActionVariant?: CtaButtonVariant;
+  errorActionTestID?: string;
+};
 
 type RenderSlot = React.ReactNode | (() => React.ReactNode);
 
@@ -68,7 +84,9 @@ export function WrapperOverlayScreenState({
   children,
   mode,
   title,
-  customStyles,
+  customStyles = {
+    backgroundColor: colorsConstants.mainColor.background,
+  },
   renderers,
   pointerEventsMode = 'auto',
   withErrorBoundary = true,
@@ -164,5 +182,6 @@ const styles = StyleSheet.create({
   overlay: {
     ...StyleSheet.absoluteFillObject,
     zIndex: 1,
+    backgroundColor: colorsConstants.mainColor.background,
   },
 });

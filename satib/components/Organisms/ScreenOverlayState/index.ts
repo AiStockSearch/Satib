@@ -1,4 +1,5 @@
-export { ScreenOverlayState } from './ScreenOverlayState';
-export type { ScreenOverlayCopy, ScreenOverlayMode, ScreenOverlayStateProps } from './ScreenOverlayState';
-export { buildHomeOverlayMode } from './buildHomeOverlayMode';
+export { WrapperOverlayScreenState } from './wrapper/WrapperOverlayScreenState';
+export type { ScreenOverlayCopy, ScreenOverlayMode } from './wrapper/WrapperOverlayScreenState';
+export { buildHomeOverlayMode } from './wrapper/buildHomeOverlayMode';
+export { resolveOverlayMode } from './wrapper/resolveOverlayMode';
 

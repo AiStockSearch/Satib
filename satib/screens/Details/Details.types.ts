@@ -13,7 +13,7 @@ import type {
   ListingSellerModel,
   SimilarListingModel,
 } from '@/components/Organisms/ListingDetailsContent';
-import type { ScreenOverlayCopy, ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState';
+import type { ScreenOverlayCopy, ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState/wrapper/WrapperOverlayScreenState';
 
 export type { AskSellerSubmitOptions };
 

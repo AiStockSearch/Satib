@@ -1,5 +1,6 @@
 import { TAB_BAR_HEIGHT } from '@/components/AppBottomTabs/metrics';
-import { ScreenOverlayState, type ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState';
+import { AppStateSurface } from '@/components/Molecules/AppStateSurface';
+import { WrapperOverlayScreenState, type ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState/wrapper/WrapperOverlayScreenState';
 import { Typography } from '@/components/Typography';
 import { colors as colorsConstants } from '@/constants/Colors';
 import { s, vs } from '@/utils/scale';
@@ -135,18 +136,59 @@ export const NotificationsView = memo(function NotificationsView(props: Notifica
         }
       />
       <View style={styles.chrome}>
-        <ScreenOverlayState
+        <WrapperOverlayScreenState
           mode={overlayMode}
-          onRetry={onRefresh}
-          copy={{
-            emptyTitle: copy.emptyTitle,
-            emptySubtitle: copy.emptySubtitle,
-            initialLoadingTitle: copy.initialLoadingTitle,
-            initialLoadingSubtitle: copy.initialLoadingSubtitle,
-            errorTitle: copy.feedErrorTitle,
-            errorSubtitle: copy.feedErrorSubtitle,
-            emptyActionTestID: 'notifications-empty-retry',
-            errorActionTestID: 'notifications-feed-error-retry',
+          title={{
+            initialLoading: {
+              title: copy.initialLoadingTitle,
+              subtitle: copy.initialLoadingSubtitle,
+            },
+            error: {
+              title: copy.feedErrorTitle,
+              subtitle: copy.feedErrorSubtitle,
+            },
+            empty: {
+              title: copy.emptyTitle,
+              subtitle: copy.emptySubtitle,
+            },
+          }}
+          renderers={{
+            error: (
+              <AppStateSurface
+                status='error'
+                title={copy.feedErrorTitle}
+                subtitle={copy.feedErrorSubtitle}
+                testID='screen-overlay-error'
+                retryAction={
+                  onRefresh
+                    ? {
+                        label: 'Обновить',
+                        onPress: onRefresh,
+                        testID: 'notifications-feed-error-retry',
+                      }
+                    : undefined
+                }
+                illustration={null}
+              />
+            ),
+            empty: (
+              <AppStateSurface
+                status='empty'
+                title={copy.emptyTitle}
+                subtitle={copy.emptySubtitle}
+                testID='screen-overlay-empty'
+                retryAction={
+                  onRefresh
+                    ? {
+                        label: 'Обновить',
+                        onPress: onRefresh,
+                        testID: 'notifications-empty-retry',
+                      }
+                    : undefined
+                }
+                illustration={null}
+              />
+            ),
           }}
         >
           <SectionList
@@ -165,7 +207,7 @@ export const NotificationsView = memo(function NotificationsView(props: Notifica
             refreshing={Boolean(isRefreshing)}
             onRefresh={onRefresh}
           />
-        </ScreenOverlayState>
+        </WrapperOverlayScreenState>
       </View>
     </View>
   );

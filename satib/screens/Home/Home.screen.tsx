@@ -1,17 +1,15 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { useTheme } from '@shopify/restyle';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import type { AppRestyleTheme } from '@/theme';
 import { HomeRecommendationsLoadMore } from '@/components/Organisms/HomeRecommendationsLoadMore';
 import { BlocksSectionList } from '@/components/Organisms/BlocksSectionList';
-import { ScreenOverlayState, type ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState';
 import { AppHeader } from '@/wrapper/AppHeader';
-import { buildHomeOverlayMode } from '@/components/Organisms/ScreenOverlayState';
+import { buildHomeOverlayMode } from '@/components/Organisms/ScreenOverlayState/wrapper/buildHomeOverlayMode';
 import { createHomeBlocksRenderers } from './components/HomeBlocksRenderers';
 import { HOME_BLOCK_IDS, getVisibleHomeBlockKinds } from '@/screens/Home/homeBlocksConfig';
 import { vs } from '@/utils/scale';
 import { colors as colorsConstants } from '@/constants/Colors';
+import { HomeScreenOverlayWrapper } from './components/HomeScreenOverlayWrapper';
 
 import type { HomeBlock, HomeViewProps } from './Home.view-props.types';
 
@@ -37,7 +35,6 @@ export function HomeView({
   featuredMarketingPlaceholder,
 }: HomeViewProps) {
   const insets = useSafeAreaInsets();
-  const { colors } = useTheme<AppRestyleTheme>();
 
   const blocks = React.useMemo(
     () => getVisibleHomeBlockKinds().map((kind) => ({ kind, id: HOME_BLOCK_IDS[kind] })) as HomeBlock[],
@@ -57,7 +54,7 @@ export function HomeView({
           backgroundColor: colorsConstants.mainColor.background,
         },
       }),
-    [colors.backgroundSurface, insets.bottom]
+    [insets.bottom]
   );
 
   const renderers = React.useMemo(
@@ -73,7 +70,7 @@ export function HomeView({
     [onPressCategory, onPressItem, recommendationsFavorite, status, vm]
   );
 
-  const overlayMode: ScreenOverlayMode = buildHomeOverlayMode({ isAllEmpty, isInitialLoading, isRefreshing });
+  const overlayMode = buildHomeOverlayMode({ isAllEmpty, isInitialLoading, isRefreshing });
 
   return (
     <>
@@ -93,11 +90,10 @@ export function HomeView({
         rightActions={appHeaderRightActions}
       />
       <View style={dynamicStyles.content}>
-        <ScreenOverlayState
+        <HomeScreenOverlayWrapper
           mode={overlayMode}
           copy={copy}
           onRetry={onRetryAll}
-          overlayBackgroundColor={colors.backgroundSurface}
         >
           <BlocksSectionList
             testID='home-main-section-list'
@@ -121,7 +117,7 @@ export function HomeView({
               </View>
             }
           />
-        </ScreenOverlayState>
+        </HomeScreenOverlayWrapper>
       </View>
     </>
   );

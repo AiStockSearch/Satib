@@ -29,8 +29,8 @@ const DEFAULT_INITIAL_REGION: Region = {
 const ZOOM_STEP_RATIO = 0.7;
 const MIN_REGION_DELTA = 0.0005;
 const MAX_REGION_DELTA = 120;
-const REALTY_CATEGORY_ID = 'cat-real-estate';
 const CATEGORY_PRELOAD_LIMIT = 200;
+const UUID_V4_OR_V1_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 function mapAdListItemToMapMarker(item: AdListItemDto): MapMarker | null {
   const lat = Number(item.latitude ?? item.locationSnapshot?.latitude ?? NaN);
@@ -52,11 +52,18 @@ function mapAdListItemToMapMarker(item: AdListItemDto): MapMarker | null {
   };
 }
 
+function sanitizeUuid(value: string | undefined | null): string | undefined {
+  const normalized = String(value ?? '').trim();
+  if (normalized.length === 0) return undefined;
+  return UUID_V4_OR_V1_REGEX.test(normalized) ? normalized : undefined;
+}
+
 export const RealtyMapConnected = memo(function RealtyMapConnected() {
   const route = useRoute();
   const params = route.params as HomeStackParamList['RealtyMap'] | undefined;
   const selectedSubcategory: RealtySubcategoryFilter = params?.initialSubcategory ?? 'all';
-  const selectedCategoryId = (params?.categoryId ?? REALTY_CATEGORY_ID).trim() || REALTY_CATEGORY_ID;
+  const selectedCategoryId = sanitizeUuid(params?.categoryId);
+  const selectedCategoryIdKey = selectedCategoryId ?? '';
   const canvasRef = useRef<RealtyMapCanvasHandle | null>(null);
   const mergedMarkersRef = useRef<MapMarker[]>([]);
   const [initialRegion, setInitialRegion] = useState<Region>(DEFAULT_INITIAL_REGION);
@@ -127,15 +134,16 @@ export const RealtyMapConnected = memo(function RealtyMapConnected() {
     enabled: controller.mapReady && Boolean(controller.debouncedBbox),
   });
   const initialCategoryQuery = useQuery({
-    queryKey: realtyMapQueryKeys.categoryInitial(selectedCategoryId),
+    queryKey: realtyMapQueryKeys.categoryInitial(selectedCategoryIdKey),
     queryFn: async () => {
+      if (!selectedCategoryId) return [];
       const response = await adsApi.searchAds({
         categoryId: selectedCategoryId,
         limit: CATEGORY_PRELOAD_LIMIT,
       });
       return response.data.map(mapAdListItemToMapMarker).filter((item): item is MapMarker => item != null);
     },
-    enabled: selectedCategoryId.length > 0,
+    enabled: Boolean(selectedCategoryId),
     staleTime: 60_000,
     gcTime: 10 * 60_000,
   });

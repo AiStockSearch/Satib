@@ -6,9 +6,7 @@
 // import { HomeAccordionBlock } from '@/components/Organisms/HomeAccordionBlock';
 // import { HOME_ACCORDION_PARALLAX_CAROUSEL_MIN_HEIGHT } from '@/components/Organisms/HomeAccordionParallaxCarousel/HomeAccordionParallaxCarousel';
 // import { HomeFeaturedHorizontal } from '@/components/Organisms/HomeFeaturedHorizontal';
-import { HomeRecommendationsGrid } from '@/components/Organisms/HomeRecommendationsGrid';
 import { HOME_RECOMMENDATIONS_GRID_MIN_HEIGHT } from '@/components/Organisms/HomeRecommendationsGrid/homeRecommendationsGrid.constants';
-import { HomeSubcategoriesAnimatedBlockConnected } from '@/components/Organisms/HomeSubcategoriesAnimatedBlock';
 import { createResilientShellRenderer } from '@/screens/_shared/createResilientShellRenderer';
 
 import type { BlocksSectionListRenderers } from '@/components/Organisms/BlocksSectionList';
@@ -16,6 +14,8 @@ import { HOME_HEADER_CHROME_FG } from '@/constants/homeHeaderChrome';
 import type { CreateHomeBlocksRenderersParams } from './HomeBlocksRenderers.types';
 
 import { HOME_BLOCK_IDS, type HomeBlockKind } from '@/screens/Home/homeBlocksConfig';
+import { SubcategoriesBlockWrapper } from './SubcategoriesBlockWrapper';
+import { RecommendationsBlockWrapper } from './RecommendationsBlockWrapper';
 
 export function createHomeBlocksRenderers({
   vm,
@@ -33,7 +33,7 @@ export function createHomeBlocksRenderers({
   return {
     subcategories: () => {
       return(
-      <HomeSubcategoriesAnimatedBlockConnected
+      <SubcategoriesBlockWrapper
         categories={vm.categories}
         status={status.subcategories}
         onPressCategory={onPressCategory}
@@ -78,11 +78,16 @@ export function createHomeBlocksRenderers({
         isEmpty: status.recommendations.isEmpty,
       },
       renderContent: () => (
-          <HomeRecommendationsGrid
+          <RecommendationsBlockWrapper
             title={vm.recommendationsTitle}
             items={vm.recommendationsItems}
             onPressItem={onPressItem}
             recommendationsFavorite={recommendationsFavorite}
+            status={{
+              isLoading: status.recommendations.isLoading,
+              isError: status.recommendations.isError,
+              isEmpty: status.recommendations.isEmpty,
+            }}
           />
         ),
     }),

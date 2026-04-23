@@ -9,10 +9,11 @@ import { homeSectionRowKey, type HomeSectionItem } from '@/screens/Home/Home.typ
 import { ms, s, vs } from '@/utils/scale';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { memo, useCallback, useMemo, useRef } from 'react';
-import { ActivityIndicator, Animated, KeyboardAvoidingView, Platform, Pressable, StyleSheet, View, Vibration } from 'react-native';
+import { Animated, Platform, Pressable, StyleSheet, View, Vibration } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 
 import type { HomeSearchViewProps } from './HomeSearch.types';
+import { HomeSearchResultsOverlay } from './components/HomeSearchResultsOverlay';
 
 const HomeSearchResultRow = memo(function HomeSearchResultRow({
   item,
@@ -71,8 +72,6 @@ export function HomeSearchView({
   canLoadMore = false,
   onPressLoadMore,
 }: HomeSearchViewProps) {
-  const showEmptyResults = !isInitialState && !isSearchPending && hasCompletedSearchCycle && items.length === 0;
-  const showSearchLoading = !isInitialState && isSearchPending;
   const tagAnimationsRef = useRef<Record<string, Animated.Value>>({});
 
   const getTagAnimation = useCallback((tagId: string) => {
@@ -211,44 +210,13 @@ export function HomeSearchView({
       ) : null}
 
 
-      {isInitialState ? (
-        <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          style={styles.initialEmptyState}
-        >
-          <View style={styles.initialEmptyState} testID='home-search-initial-empty'>
-            <Typography variant='title' weight='semibold' style={styles.emptyTitle}>
-              {copy.initialEmptyTitle}
-            </Typography>
-            <Typography weight='regular' style={[styles.emptySubtitle, { color: colorsConstants.mainColor.text }]}>
-              {copy.initialEmptySubtitle}
-            </Typography>
-          </View>
-        </KeyboardAvoidingView>
-      ) : showSearchLoading ? (
-        <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          style={styles.initialEmptyState}
-        >
-          <View style={styles.initialEmptyState} testID='home-search-results-loading'>
-            <ActivityIndicator size='small' color={colorsConstants.mainColor.text} />
-          </View>
-        </KeyboardAvoidingView>
-      ) : showEmptyResults ? (
-        <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          style={styles.initialEmptyState}
-        >
-          <View style={styles.initialEmptyState} testID='home-search-results-empty'>
-            <Typography variant='title' weight='semibold' style={styles.emptyTitle}>
-              {copy.emptyResultsTitle}
-            </Typography>
-            <Typography weight='regular' style={[styles.emptySubtitle, { color: colorsConstants.mainColor.text }]}>
-              {copy.emptyResultsSubtitle}
-            </Typography>
-          </View>
-        </KeyboardAvoidingView>
-      ) : (
+      <HomeSearchResultsOverlay
+        copy={copy}
+        isInitialState={isInitialState}
+        isSearchPending={isSearchPending}
+        hasCompletedSearchCycle={hasCompletedSearchCycle}
+        itemsCount={items.length}
+      >
         <HomeOfferTwoColumnGridList<HomeSectionItem>
           testID='home-search-results-list'
           data={items}
@@ -270,7 +238,7 @@ export function HomeSearchView({
             </View>
           }
         />
-      )}
+      </HomeSearchResultsOverlay>
     </View>
   );
 }
@@ -308,26 +276,6 @@ const styles = StyleSheet.create({
     color: colorsConstants.mainColor.text,
     fontSize: ms(14),
     lineHeight: vs(14),
-  },
-  initialEmptyState: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: s(28),
-  },
-  emptyTitle: {
-    textAlign: 'center',
-    marginBottom: vs(8),
-    lineHeight: vs(24),
-    fontSize: ms(18),
-    color: colorsConstants.mainColor.text,
-  },
-  emptySubtitle: {
-    textAlign: 'center',
-    marginTop: vs(8),
-    lineHeight: vs(16),
-    fontSize: ms(14),
-    color: colorsConstants.mainColor.text,
   },
   /** FlashList `ContentStyle`: без `gap`. Для фолбэка `FlatList` см. `columnWrap`. */
   listContentFlash: {

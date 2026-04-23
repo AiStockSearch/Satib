@@ -1,4 +1,4 @@
-import type { ScreenOverlayMode } from './ScreenOverlayState';
+import type { ScreenOverlayMode } from './WrapperOverlayScreenState';
 
 export function buildHomeOverlayMode(params: {
   isAllEmpty: boolean;

@@ -1,7 +1,8 @@
 import { ListingDetailsContent } from '@/components/Organisms/ListingDetailsContent';
 import { ListingImageGalleryModal } from '@/components/Organisms/ListingImageGalleryModal';
 import { ListingImagePreviewModal } from '@/components/Organisms/ListingImagePreviewModal';
-import { ScreenOverlayState } from '@/components/Organisms/ScreenOverlayState';
+import { AppStateSurface } from '@/components/Molecules/AppStateSurface';
+import { WrapperOverlayScreenState } from '@/components/Organisms/ScreenOverlayState/wrapper/WrapperOverlayScreenState';
 import { colors as colorsConstants } from '@/constants/Colors';
 import type { AppRestyleTheme } from '@/theme';
 import { vs } from '@/utils/scale';
@@ -112,10 +113,62 @@ export const DetailsView = memo(function DetailsView({
         rightActions={headerRightActions}
       />
       <View style={styles.body}>
-        <ScreenOverlayState
+        <WrapperOverlayScreenState
           mode={detailsOverlayMode}
-          copy={detailsOverlayCopy}
-          onRetry={onDetailsOverlayRetry}
+          title={{
+            initialLoading: {
+              title: detailsOverlayCopy.initialLoadingTitle,
+              subtitle: detailsOverlayCopy.initialLoadingSubtitle,
+            },
+            error: {
+              title: detailsOverlayCopy.errorTitle ?? detailsOverlayCopy.emptyTitle,
+              subtitle: detailsOverlayCopy.errorSubtitle ?? detailsOverlayCopy.emptySubtitle,
+            },
+            empty: {
+              title: detailsOverlayCopy.emptyTitle,
+              subtitle: detailsOverlayCopy.emptySubtitle,
+            },
+          }}
+          renderers={{
+            error: (
+              <AppStateSurface
+                status='error'
+                title={detailsOverlayCopy.errorTitle ?? detailsOverlayCopy.emptyTitle}
+                subtitle={detailsOverlayCopy.errorSubtitle ?? detailsOverlayCopy.emptySubtitle}
+                testID='screen-overlay-error'
+                retryAction={
+                  onDetailsOverlayRetry
+                    ? {
+                        label: detailsOverlayCopy.errorActionLabel ?? detailsOverlayCopy.emptyActionLabel ?? 'Обновить',
+                        onPress: onDetailsOverlayRetry,
+                        testID: detailsOverlayCopy.errorActionTestID ?? detailsOverlayCopy.emptyActionTestID,
+                        variant: detailsOverlayCopy.errorActionVariant ?? detailsOverlayCopy.emptyActionVariant,
+                      }
+                    : undefined
+                }
+                illustration={null}
+              />
+            ),
+            empty: (
+              <AppStateSurface
+                status='empty'
+                title={detailsOverlayCopy.emptyTitle}
+                subtitle={detailsOverlayCopy.emptySubtitle}
+                testID='screen-overlay-empty'
+                retryAction={
+                  onDetailsOverlayRetry
+                    ? {
+                        label: detailsOverlayCopy.emptyActionLabel ?? 'Обновить',
+                        onPress: onDetailsOverlayRetry,
+                        testID: detailsOverlayCopy.emptyActionTestID,
+                        variant: detailsOverlayCopy.emptyActionVariant,
+                      }
+                    : undefined
+                }
+                illustration={null}
+              />
+            ),
+          }}
         >
           <ListingDetailsContent
             listingDetailsUiCopy={listingDetailsUiCopy}
@@ -164,7 +217,7 @@ export const DetailsView = memo(function DetailsView({
             activeImageIndex={activeImageIndex}
             footerComponent={<View style={{ height: vs(60) }} />}
           />
-        </ScreenOverlayState>
+        </WrapperOverlayScreenState>
       </View>
       <ListingImagePreviewModal
         imageUri={descriptionImagePreviewUri}

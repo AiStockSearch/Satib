@@ -3,7 +3,7 @@ import React from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { View } from 'react-native';
 
-import { ScreenOverlayState } from './ScreenOverlayState';
+import { WrapperOverlayScreenState } from './wrapper/WrapperOverlayScreenState';
 
 const copy = {
   emptyTitle: 'Пусто',
@@ -16,23 +16,73 @@ export default {
   Empty: () => (
     <SafeAreaProvider>
       <View style={{ flex: 1 }}>
-        <ScreenOverlayState mode="empty" copy={copy} onRetry={() => undefined} children={null} />
+        <WrapperOverlayScreenState
+          mode='empty'
+          title={{
+            initialLoading: {
+              title: copy.initialLoadingTitle,
+              subtitle: copy.initialLoadingSubtitle,
+            },
+            error: {
+              title: copy.emptyTitle,
+              subtitle: copy.emptySubtitle,
+            },
+            empty: {
+              title: copy.emptyTitle,
+              subtitle: copy.emptySubtitle,
+            },
+          }}
+          children={null}
+        />
       </View>
     </SafeAreaProvider>
   ),
   InitialLoading: () => (
     <SafeAreaProvider>
       <View style={{ flex: 1 }}>
-        <ScreenOverlayState mode="initialLoading" copy={copy} children={null} />
+        <WrapperOverlayScreenState
+          mode='initialLoading'
+          title={{
+            initialLoading: {
+              title: copy.initialLoadingTitle,
+              subtitle: copy.initialLoadingSubtitle,
+            },
+            error: {
+              title: copy.emptyTitle,
+              subtitle: copy.emptySubtitle,
+            },
+            empty: {
+              title: copy.emptyTitle,
+              subtitle: copy.emptySubtitle,
+            },
+          }}
+          children={null}
+        />
       </View>
     </SafeAreaProvider>
   ),
   Refreshing: () => (
     <SafeAreaProvider>
       <View style={{ flex: 1 }}>
-        <ScreenOverlayState mode="refreshing" copy={copy} children={null} />
+        <WrapperOverlayScreenState
+          mode='refreshing'
+          title={{
+            initialLoading: {
+              title: copy.initialLoadingTitle,
+              subtitle: copy.initialLoadingSubtitle,
+            },
+            error: {
+              title: copy.emptyTitle,
+              subtitle: copy.emptySubtitle,
+            },
+            empty: {
+              title: copy.emptyTitle,
+              subtitle: copy.emptySubtitle,
+            },
+          }}
+          children={null}
+        />
       </View>
     </SafeAreaProvider>
   ),
 };
-

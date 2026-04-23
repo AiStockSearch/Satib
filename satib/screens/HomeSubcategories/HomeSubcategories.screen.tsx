@@ -1,22 +1,17 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { useTheme } from '@shopify/restyle';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { getFloatingBottomTabClearance } from '@/components/AppBottomTabs/metrics';
-import type { AppRestyleTheme } from '@/theme';
 import { vs } from '@/utils/scale';
 import { HomeRecommendationsLoadMore } from '@/components/Organisms/HomeRecommendationsLoadMore';
 import { BlocksSectionList } from '@/components/Organisms/BlocksSectionList';
-import {
-  buildHomeOverlayMode,
-  ScreenOverlayState,
-  type ScreenOverlayMode,
-} from '@/components/Organisms/ScreenOverlayState';
+import { buildHomeOverlayMode } from '@/components/Organisms/ScreenOverlayState/wrapper/buildHomeOverlayMode';
 import { AppHeader } from '@/wrapper/AppHeader';
 import { createHomeBlocksRenderers } from './components/HomeBlocksRenderers';
 import { HOME_BLOCK_IDS } from './homeBlocksConfig';
 import { getVisibleHomeBlockKinds } from '@/screens/Home/homeBlocksConfig';
+import { HomeSubcategoriesScreenOverlayWrapper } from './components/HomeSubcategoriesScreenOverlayWrapper';
 
 import type { HomeBlock, HomeViewProps } from './HomeSubcategories.types';
 import { colors as colorsConstants } from '@/constants/Colors';
@@ -52,7 +47,6 @@ export function HomeSubcategoriesView({
   recommendationsFavorite,
 }: HomeViewProps) {
   const insets = useSafeAreaInsets();
-  const theme = useTheme<AppRestyleTheme>();
 
   const listBottomPadding = React.useMemo(
     () => getFloatingBottomTabClearance(insets.bottom),
@@ -116,7 +110,7 @@ export function HomeSubcategoriesView({
     ]
   );
 
-  const overlayMode: ScreenOverlayMode = buildHomeOverlayMode({ isAllEmpty, isInitialLoading, isRefreshing });
+  const overlayMode = buildHomeOverlayMode({ isAllEmpty, isInitialLoading, isRefreshing });
 
   return (
     <>
@@ -138,12 +132,11 @@ export function HomeSubcategoriesView({
         rightActions={appHeaderRightActions}
       />
       <View style={styles.content}>
-        <ScreenOverlayState
+        <HomeSubcategoriesScreenOverlayWrapper
           mode={overlayMode}
           copy={copy}
           onRetry={onRetryAll}
           backAction={overlayBackAction}
-          overlayBackgroundColor={theme.colors.backgroundSurface}
         >
           {status.subcategories.isLoading && !isInitialLoading ? (
             <View testID='home-subcategories-categories-loading' style={styles.categoriesLoadingPlaceholder} />
@@ -169,7 +162,7 @@ export function HomeSubcategoriesView({
               </View>
             }
           />
-        </ScreenOverlayState>
+        </HomeSubcategoriesScreenOverlayWrapper>
       </View>
     </View>
     </>

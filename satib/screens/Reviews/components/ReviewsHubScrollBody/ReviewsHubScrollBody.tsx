@@ -2,7 +2,8 @@ import React, { memo, useCallback, useMemo } from 'react';
 import { ActivityIndicator, FlatList, RefreshControl, View, type ViewStyle } from 'react-native';
 import { useLingui } from '@lingui/react';
 
-import { ScreenOverlayState } from '@/components/Organisms/ScreenOverlayState';
+import { AppStateSurface } from '@/components/Molecules/AppStateSurface';
+import { WrapperOverlayScreenState } from '@/components/Organisms/ScreenOverlayState/wrapper/WrapperOverlayScreenState';
 
 import { ReviewItemCard } from '../ReviewItemCard';
 import { ReviewsListHeader } from '../ReviewsListHeader';
@@ -118,7 +119,63 @@ export const ReviewsHubScrollBody = memo(function ReviewsHubScrollBody({
   );
 
   return (
-    <ScreenOverlayState mode={overlayMode} copy={overlayCopy} onRetry={onOverlayRetry}>
+    <WrapperOverlayScreenState
+      mode={overlayMode}
+      title={{
+        initialLoading: {
+          title: overlayCopy.initialLoadingTitle,
+          subtitle: overlayCopy.initialLoadingSubtitle,
+        },
+        error: {
+          title: overlayCopy.errorTitle ?? overlayCopy.emptyTitle,
+          subtitle: overlayCopy.errorSubtitle ?? overlayCopy.emptySubtitle,
+        },
+        empty: {
+          title: overlayCopy.emptyTitle,
+          subtitle: overlayCopy.emptySubtitle,
+        },
+      }}
+      renderers={{
+        error: (
+          <AppStateSurface
+            status='error'
+            title={overlayCopy.errorTitle ?? overlayCopy.emptyTitle}
+            subtitle={overlayCopy.errorSubtitle ?? overlayCopy.emptySubtitle}
+            testID='screen-overlay-error'
+            retryAction={
+              onOverlayRetry
+                ? {
+                    label: overlayCopy.errorActionLabel ?? overlayCopy.emptyActionLabel ?? 'Обновить',
+                    onPress: onOverlayRetry,
+                    testID: overlayCopy.errorActionTestID ?? overlayCopy.emptyActionTestID,
+                    variant: overlayCopy.errorActionVariant ?? overlayCopy.emptyActionVariant,
+                  }
+                : undefined
+            }
+            illustration={null}
+          />
+        ),
+        empty: (
+          <AppStateSurface
+            status='empty'
+            title={overlayCopy.emptyTitle}
+            subtitle={overlayCopy.emptySubtitle}
+            testID='screen-overlay-empty'
+            retryAction={
+              onOverlayRetry
+                ? {
+                    label: overlayCopy.emptyActionLabel ?? 'Обновить',
+                    onPress: onOverlayRetry,
+                    testID: overlayCopy.emptyActionTestID,
+                    variant: overlayCopy.emptyActionVariant,
+                  }
+                : undefined
+            }
+            illustration={null}
+          />
+        ),
+      }}
+    >
       <FlatList
         data={reviews}
         extraData={i18n.locale}
@@ -134,6 +191,6 @@ export const ReviewsHubScrollBody = memo(function ReviewsHubScrollBody({
         ItemSeparatorComponent={itemSeparator}
         ListFooterComponent={listFooter}
       />
-    </ScreenOverlayState>
+    </WrapperOverlayScreenState>
   );
 });

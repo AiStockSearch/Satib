@@ -1,4 +1,4 @@
-import type { ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState';
+import type { ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState/wrapper/WrapperOverlayScreenState';
 
 /**
  * Как Home: сначала стартовая загрузка, затем пусто (в т.ч. ошибка без данных), затем refreshing.

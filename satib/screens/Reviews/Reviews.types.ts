@@ -1,7 +1,7 @@
 import type { CtaButtonVariant } from '@/components/Molecules/CtaButton/CtaButton.types';
 import type { ReviewReportPayload, StatusModalIconType } from '@/components/Modal';
 import type { ReviewActionItem } from '@/components/Modal/ReviewActionsModal';
-import type { ScreenOverlayCopy, ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState';
+import type { ScreenOverlayCopy, ScreenOverlayMode } from '@/components/Organisms/ScreenOverlayState/wrapper/WrapperOverlayScreenState';
 
 export type ReviewsMyTabId = 'incoming' | 'outgoing';
 
